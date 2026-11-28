@@ -9,6 +9,26 @@ Ergänzung zum Skill `pruefung-pdf-zu-md-konvertieren`: bekannte Besonderheiten 
     Schüler-/Lösungsdatei, `ohimi`/`cas` = Prüfungsteil A/B, `wlk`/`gk` = Kursart.
 - **NW Gymnasium, Teil A:** Die Teilaufgaben einer Pflichtaufgabe mischen Themenbereiche (z. B. A1
   a–d Analysis, e–f LinAlg). Lösung: Split in `a1-analysis.md` und `a1-linalg.md`.
+- **NW Gymnasium (`nw allg gym`) 2021–2023:** Eine PDF je Kurs und Termin (`HT`, Nachtermin `N1` bzw. Kopfzeile `NT`)
+  mit Aufgabenstellung, Modelllösung und Bewertungsbogen je Aufgabe. Teil A (ohne Hilfsmittel) gibt es in drei
+  Varianten A1–A3: Die Analysis-Teilaufgaben (LK a–d, GK a–c, je 5 BE) sind identisch; A1 ergänzt zwei
+  Teilaufgaben Analytische Geometrie, A2 zwei Teilaufgaben Stochastik, A3 je eine davon. Identisches wird nur
+  einmal übertragen (`a1-analysis.md`, `a1-linalg.md`, `a2-stochastik.md`, Dateiname über `datei` in der Spec).
+  Die A3-Zuordnung steht nur als Tabelle in `_index.md`. Vor der Zuordnung die Varianten per Textvergleich
+  prüfen: Welche A1-/A2-Teilaufgabe in A3 steckt, wechselt je Prüfung. Teil B (CAS): B1/B2 Analysis
+  (LK 40, GK 35 BE), B3 Analytische Geometrie, B4 Stochastik, B5 „weitere (kurze) Analysisaufgabe“
+  (LK je 25, GK je 20 BE). `gesamtpunkte` LK 120, GK 100 (Teil A + drei Aufgaben aus Teil B).
+- **NW Gymnasium 2020:** Anderer Aufbau. Teil A ist eine einzige A1 ohne Varianten (a–d je 6 BE = 24: a–b
+  Analysis, c Analytische Geometrie, d Stochastik). Sie steht in einer Datei `a1.md` mit `themenbereich`
+  pro Teilaufgabe. Teil B: fünf Aufgaben je 40 BE (B1/B2 Analysis, B3 Vektorielle Geometrie, B4 Stochastik
+  mit Schwerpunkt Matrizen, B5 Stochastik). `gesamtpunkte` laut Notenschlüssel: LK 144 (24 + 3 × 40), GK 104
+  (24 + 2 × 40). GK- und LK-Aufgaben desselben Termins haben oft denselben Kontext, aber andere Teilaufgaben.
+  Den Text nur dort übernehmen, wo er nachweislich wörtlich gleich ist.
+- **Textextraktion und Betragsstriche:** `get_text()` verliert Betragsstriche (z. B. NW GK 2021 HT B1 a)(3):
+  $|f(x)| < 0{,}1$ erschien als $f(x) < 0{,}1$). Eine scheinbare Unstimmigkeit im Erwartungshorizont daher
+  immer erst am Seitenbild prüfen.
+- **NW Gymnasium, Tools:** Die Tools liefen mit dem System-`python`, nicht mit `.venv`. Gerenderte Seiten heißen
+  `seite-NN.png` (mit führender Null); `--clip` erwartet Punkt-Koordinaten (pt = px bei 110 dpi × 0,6545).
 - **NW Berufliches Gymnasium WuV:** Teil A hat 4 Pflicht- und 4 Wahlaufgaben (2 aus 4), jede als
   eigene Datei. Die 5 Punkte Darstellungsleistung sind keiner Aufgabe zugeordnet; sie zählen nur
   in `gesamtpunkte` des Index.

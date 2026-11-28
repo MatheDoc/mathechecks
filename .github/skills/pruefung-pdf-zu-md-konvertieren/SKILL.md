@@ -107,6 +107,10 @@ Das Skript erzeugt Ordnerstruktur, `_index.md` und je Aufgabe eine Stub-Datei mi
 Frontmatter. Trage Teilaufgaben, Punkte und `themen` (Schritt 8) schon in der Spec ein. Dann
 musst du im Frontmatter später nur noch `erwartungshorizont` und `enthaelt_grafik` anpassen.
 
+Der Dateiname einer Aufgabe ergibt sich aus `aufgabe` (`"1.2"` → `a1-2.md`). Bei gesplitteten
+oder deduplizierten Aufgaben (z. B. `a1-analysis`, `a2-stochastik`) setzt du je Aufgabe das
+optionale Feld `datei` (Dateiname ohne `.md`). Die `id` der Aufgabe folgt demselben Namen.
+
 > ⚠️ `scaffold.py` überschreibt vorhandene Dateien ohne Rückfrage. Führe es nur für neue
 > Prüfungen aus, niemals über bereits transkribierte Ordner.
 
