@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python _data/warmup/validate_warmup.py*)",
+      "Bash(python test/test_coverage.py*)",
+      "Bash(python moodle/test_to_moodle.py*)",
+      "Bash(python aufgaben/run.py*)",
+      "Bash(python -m aufgaben.cli *)",
+      "Bash(bundle exec jekyll build*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/post_edit_check.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
