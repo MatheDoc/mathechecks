@@ -5,7 +5,7 @@
 Diese Datei ist die kanonische Spezifikation für die check-, lernbereichs- und gebietsübergreifende Trefferquote in MatheChecks. Sie beschreibt den umgesetzten Stand; Änderungen am Verhalten werden hier mitgepflegt.
 
 - Feed-Mechanik (Session-Fortschritt, Empfehlung, Tagesziel) bleibt in `docs/plattform/feed.md`.
-- Tabellen- und RPC-Grenzen zum produktiven System bleiben in `docs/plattform/benutzerverwaltung-mvp.md`.
+- Tabellen- und RPC-Grenzen zum produktiven System bleiben in `docs/plattform/datenbank.md`.
 - Begriffe in `docs/glossary.md`.
 
 ## Zielbild

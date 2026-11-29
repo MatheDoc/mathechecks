@@ -11,7 +11,7 @@ Stand: Die Benutzerverwaltung ist vorläufig abgeschlossen und in Betrieb. Spezi
 
 - `feed.md`: Session-Fortschritt, Empfehlung, Tagesziel (normativ)
 - `quoten.md`: Quoten und Abschluss-Popup
-- `benutzerverwaltung-mvp.md`: Tabellen, RPCs, Sicherheitsmodell (enthält auch Historie)
+- `datenbank.md`: Tabellen, RPCs, Sicherheitsmodell, Schreibflüsse
 - Begriffe: `docs/glossary.md`; Betrieb, CLI und Deploy: `supabase/README.md`
 
 ## Grundsätze
