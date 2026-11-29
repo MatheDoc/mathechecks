@@ -2,7 +2,7 @@
 
     videos\\.venv\\Scripts\\python videos\\aufnahme.py <szene.py>
 
-Voraussetzung ist ein gerenderter Entwurf der Szene (render.py). Die Seite zeigt je Abschnitt den
+Fehlt der Entwurf der Szene oder ist er älter als die Szene, wird er vor dem Start neu gerendert. Die Seite zeigt je Abschnitt den
 stummen Videoausschnitt und den Sprechtext und nimmt dazu das Mikrofon auf. Die Aufnahmen landen als
 MP3 unter videos/aufnahmen/<gebiet>/<lernbereich>/<nr>-<name>/ und werden von render.py automatisch verwendet.
 """
@@ -238,7 +238,16 @@ def main() -> int:
     Seite.szene = args.szene.resolve()
     Seite.check = check_aus_pfad(Seite.szene)
     Seite.ordner = AUFNAHMEN / ablage(Seite.szene)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Seite)
+    # Die Seite zeigt die Sprechtexte aus dem Bericht des letzten Entwurfs: Ist er älter als die Szene
+    # oder fehlt er, zuerst neu rendern, damit nie veraltete Texte eingesprochen werden.
+    daten = Seite.daten(Seite.__new__(Seite))
+    if daten.get("fehler") or daten.get("veraltet"):
+        print("Entwurf fehlt oder ist älter als die Szene: rendere neu …", flush=True)
+        ergebnis = Seite.rendere(Seite.__new__(Seite), final=False)
+        print(ergebnis["ausgabe"], flush=True)
+        if not ergebnis["ok"]:
+            return 1
+    server =ThreadingHTTPServer(("127.0.0.1", args.port), Seite)
     adresse = f"http://localhost:{args.port}/"
     print(f"Aufnahme für {Seite.check['check_id']}: {adresse}  (Beenden mit Strg+C)")
     if not args.ohne_browser:

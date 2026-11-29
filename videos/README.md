@@ -148,7 +148,7 @@ Erst wenn Bild und Text stehen (Entwurf mit der Entwurfsstimme abgenommen), wird
 videos\.venv\Scripts\python videos\aufnahme.py videos\checks\<gebiet>\<lernbereich>\<NN>-<sammlung>.py
 ```
 
-Das öffnet eine lokale Seite im Browser (beim ersten Mal das Mikrofon freigeben). Sie zeigt je Sprechabschnitt den stummen Videoausschnitt und groß den Sprechtext.
+Das öffnet eine lokale Seite im Browser (beim ersten Mal das Mikrofon freigeben). Sie zeigt je Sprechabschnitt den stummen Videoausschnitt und groß den Sprechtext. Die Texte stammen aus dem Bericht des letzten Entwurfs; fehlt er oder ist er älter als die Szene, rendert `aufnahme.py` den Entwurf vor dem Start neu.
 
 | Taste | Wirkung |
 |---|---|
