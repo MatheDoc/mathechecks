@@ -181,7 +181,3 @@ Modul „Video“ in jedem Lernbereich (`lernbereiche/<gebiet>/<lb>/video.md`, R
 - **Ende:** Statt der YouTube-Vorschläge erscheint eine eigene Fläche mit „Warm-Up“ (falls vorhanden), „Training“ und „Nochmal“.
 - Fehlt das Vorschaubild, zeigt die Karte stattdessen den Kompetenzsatz.
 - **Cache:** nach Änderungen an `video.js` den `?v=` des Imports in `assets/js/app.js` und den von `app.js` in `_layouts/module.html` erhöhen; nach Änderungen an `video.css` `page_css` in allen `video.md`.
-
-## Offen
-
-- `abspann.mp4` und `abspann.pptx` sind der frühere Abspann und werden von den neuen Videos nicht verwendet
