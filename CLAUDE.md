@@ -45,7 +45,7 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 
 ## Skills
 
-Skills liegen in `.claude/skills/<name>/SKILL.md` und werden mit `/<name>` aufgerufen.
+Skills liegen in `.claude/skills/<name>/SKILL.md`. Claude zieht sie selbst heran, wenn die Aufgabe passt; aufrufbar auch mit `/<name>`.
 
 - `/lernbereich-erstellen`: Lernbereich anlegen, überarbeiten oder gezielt ändern, mit Abgleich gegen die Musterprüfungen
 - `/video-erstellen`: Erklärvideo für einen Check

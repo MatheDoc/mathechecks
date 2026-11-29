@@ -1,7 +1,6 @@
 ---
 name: systemprompt-klausur
-description: Verbindliche Regeln für automatisiert erstellte Klausuren (Zielformat klausuren/templates/template.md)
-disable-model-invocation: true
+description: Verbindliche Regeln für automatisiert erstellte Klausuren (Zielformat klausuren/templates/template.md). Wird von prompt-klausur-erstellen geladen; verwenden, wenn an einer Klausur gearbeitet wird.
 ---
 # Systemprompt: Klausur-Erstellung
 

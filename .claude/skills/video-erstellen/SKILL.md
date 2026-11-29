@@ -1,7 +1,6 @@
 ---
 name: video-erstellen
-description: Erklärvideo (Kurzvideo im Hochformat) für einen Check erstellen oder überarbeiten – Inhalt im Chat vorstellen, Szene schreiben, rendern, prüfen.
-disable-model-invocation: true
+description: Erklärvideo (Kurzvideo im Hochformat) für einen Check erstellen oder überarbeiten – Inhalt im Chat vorstellen, Szene schreiben, rendern, prüfen. Verwenden, wenn ein Erklärvideo oder eine Manim-Szene unter videos/ entsteht oder geändert wird.
 ---
 # Erklärvideo erstellen oder überarbeiten
 

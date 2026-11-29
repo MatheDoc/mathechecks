@@ -1,7 +1,6 @@
 ---
 name: prompt-klausur-erstellen
-description: Klausur aus Themen, Lernbereichen/Checks und Musterprüfungen gemäß config.yml erzeugen
-disable-model-invocation: true
+description: Klausur aus Themen, Lernbereichen/Checks und Musterprüfungen gemäß klausuren/<slug>/config.yml erzeugen. Verwenden, wenn eine Klausur erstellt oder überarbeitet werden soll.
 ---
 # Prompt: Klausur erstellen
 

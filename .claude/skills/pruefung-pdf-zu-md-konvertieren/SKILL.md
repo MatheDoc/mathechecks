@@ -1,7 +1,6 @@
 ---
 name: pruefung-pdf-zu-md-konvertieren
-description: Konvertiert Abitur-Musterprüfungen (PDF) in strukturierte Markdown-Dateien mit validiertem YAML-Frontmatter (Inventar, Scaffold, Grafiken, Transkription, Validierung).
-disable-model-invocation: true
+description: Konvertiert Abitur-Musterprüfungen (PDF) in strukturierte Markdown-Dateien mit validiertem YAML-Frontmatter (Inventar, Scaffold, Grafiken, Transkription, Validierung). Verwenden, wenn Musterprüfungen aus muster-pruefungen/ als PDF nach Markdown übertragen werden sollen.
 argument-hint: "PDF-Datei(en) oder Ordner unter muster-pruefungen/abitur/pruefungen/"
 ---
 # Skill: Musterprüfung PDF → Markdown

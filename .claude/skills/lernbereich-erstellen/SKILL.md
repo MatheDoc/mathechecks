@@ -1,7 +1,6 @@
 ---
 name: lernbereich-erstellen
-description: Lernbereich neu anlegen, vollständig überarbeiten oder gezielt ändern (Checks, Skript, Beispiele, Aufgaben, Test) mit Abgleich gegen die Abitur-Musterprüfungen.
-disable-model-invocation: true
+description: Lernbereich neu anlegen, vollständig überarbeiten oder gezielt ändern (Checks, Skript, Beispiele, Aufgaben, Test) mit Abgleich gegen die Abitur-Musterprüfungen. Verwenden, wenn ein Lernbereich oder mehrere Checks davon angelegt, überarbeitet oder umgebaut werden.
 ---
 # Lernbereich erstellen oder überarbeiten
 
