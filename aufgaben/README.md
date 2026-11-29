@@ -12,7 +12,9 @@ aufgaben/
 ├── core/
 │   ├── models.py           # Datenmodell (Task, Frage, Antwort)
 │   ├── io.py               # JSON-Schreib-Funktionen
+│   ├── latex.py            # LaTeX-Formatierung von Funktionstermen
 │   ├── placeholders.py     # Platzhalter-Auflösung (Plotly etc.)
+│   ├── tolerances.py       # Rundungs- und Toleranzregeln
 │   └── validation.py       # Batch-Plausibilitätsprüfung
 ├── generators/
 │   ├── base.py             # Abstrakte Basisklasse TaskGenerator
@@ -24,7 +26,7 @@ aufgaben/
 ├── exports/
 │   └── json/               # Ausgabeverzeichnis (gebiet/lernbereich/sammlung.json)
 ├── preview/                # Lokale HTML-Vorschau der erzeugten Aufgaben
-├── runtime/                # JS-Rendering für die Website
+├── runtime/                # JS-Rendering für Website und Vorschau (task-render.js, task-visuals.js)
 └── tools/
     └── validate_binomial_semantics.py
 ```
@@ -211,7 +213,7 @@ Beispiel:
 }
 ```
 
-Wenn `visual.spec` vorhanden ist, kann die Web-Vorschau (`preview.js`) das Diagramm clientseitig rendern.
+Wenn `visual.spec` vorhanden ist, rendert `runtime/task-visuals.js` das Diagramm clientseitig, auf der Website wie in der Vorschau (`preview/`).
 
 ### Visuelle Spec-Typen (`visual.spec.type`)
 
@@ -225,12 +227,18 @@ Eigene kompakte Spec-Typen sind gegenüber rohen `"plotly"`-Trace-Arrays bevorzu
 | `market-abschoepfung` | Abschöpfung durch einen Teilmarkt mit festem Preis: `params.price` (Teilmarktpreis P), `params.xP` (Menge zu P), `eqX`, `eqP`, `maxX`, `maxY`; zeigt KR<sub>1</sub>, KR<sub>2</sub> und den grau schraffierten abgeschöpften Betrag (Rechteck zwischen p_G und P über [0; x_P]). Achsen nur mit x_G, p_G und dem Zahlenwert von P beschriftet (optimales x_2/p_2 wird nicht verraten) |
 | `expression-curves` | Beliebige Terme (`curves[].term`, Variable z. B. `x`/`t`, `^` und `exp(...)` erlaubt, keine Exponentialschreibweise wie `1e-5`), plus `extraTraces` (z. B. Punkte) und freies `layout` (z. B. `dtick`-Gitter, gestrichelte `shapes`). Genutzt u. a. für `renten-graphisch` (Marktgleichgewicht auf Gitterpunkt, Kästchenwert = `dtick_x·dtick_y`) und Produktlebenszyklus |
 | `economic-curves` | Erlös-, Kosten-, Gewinnfunktion |
+| `polynomial-curves` | Kurven aus `curves[]` mit eigenem `layout` |
+| `linear-function`, `quadratic-function` | wie `polynomial-curves`, aber festes Koordinatensystem $[-8;8]^2$ mit Gitter 1 |
+| `ab-tree` | Baumdiagramm mit zwei Ereignissen: `pa`, `pba`, `pbna`, `givenSlots` (sichtbare Felder) |
+| `tree-choice` | Auswahl zwischen mehreren Baumdiagrammen: `options[]`, `labels[]` |
+| `binomial-histogramm-einzeln`, `binomial-histogramm-kumuliert` | Histogramm der Binomialverteilung: `n`, `p` |
+| `verflechtungsdiagramm` | Verflechtungsdiagramm mehrstufiger Produktionsprozesse |
 | `plotly` | Fallback: explizite Trace-Arrays mit x/y-Werten |
 | `vft` | Vier-Felder-Tafel als DOM-Tabelle (kein Plotly) |
 | `venn` | Venn-Diagramm mit Ereignissen $A$, $B$ in $X$; `markiert` = Liste der markierten Teilflächen `a` ($A\cap\overline{B}$), `ab` ($A\cap B$), `b` ($\overline{A}\cap B$), `n` ($\overline{A}\cap\overline{B}$); Builder `assets/js/visuals/venn.js` (ohne Hover, verrät keine Lösung) |
 | `wkt-tabelle` | Diskrete Wahrscheinlichkeitsverteilung (x-Zeile + P-Zeile, `null` = leere Zelle) |
 
-Neue Diagrammtypen erhalten einen eigenen Branch in `preview.js` (`renderVisual` → `else if (specType === '...')`). Tabellendaten nie als HTML in `einleitung` hartcodieren, sondern als `visual` mit passendem `spec.type` übergeben.
+Neue Diagrammtypen erhalten einen eigenen Branch in `runtime/task-visuals.js` (`renderVisual` bzw. `buildPlotlyFigure` → `else if (specType === '...')`). Tabellendaten nie als HTML in `einleitung` hartcodieren, sondern als `visual` mit passendem `spec.type` übergeben.
 
 ### Parameter-Format für Funktionen in Specs
 
