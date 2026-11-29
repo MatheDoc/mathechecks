@@ -37,7 +37,7 @@ Verbindlich: `docs/inhalte.md` (Ziele), `docs/datenmodell.md` (Ablage), `docs/gl
 | Startseite | `_data/start/<lb>.yml` |
 | Widget | Technik in `docs/widgets.md` |
 
-Bei gelöschten oder umbenannten Sammlungen und Checks die verwaisten Exporte, Beispiele, Tests und Moodle-Dateien entfernen bzw. umbenennen.
+Bei gelöschten oder umbenannten Sammlungen und Checks die verwaisten Exporte, Beispiele, Tests, Warm-Ups, Videoszenen und Moodle-Dateien entfernen bzw. umbenennen. Geänderte `check_id`s brauchen eine Migration für die Nutzerdaten (siehe `docs/inhalte.md`, Abschnitt Checks).
 
 ## 4. Prüfen
 

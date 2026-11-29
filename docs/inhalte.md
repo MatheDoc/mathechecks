@@ -21,6 +21,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 - Reihenfolge (`Nummer`) = didaktische Progression, z. B. graphisch → rechnerisch.
 - Pro Check gibt es genau eine Aufgabensammlung, ein Beispiel, einen Test und einen Abschnitt mit Check-Anker im Skript.
 - `check_id` ist der Primärschlüssel für Nutzerfortschritt. Checks umnummerieren, löschen oder umdeuten nur nach Rückfrage.
+- Werden Checks umnummeriert, gestrichen oder zusammengelegt, braucht es eine Supabase-Migration, die die Nutzerdaten umschlüsselt (Vorlage: `supabase/migrations/20261127120000_rentenrechnung_check_03_streichen.sql`; Zusammenlegen: `20261126140000_binomialverteilung_checks_zusammenlegen.sql`).
 
 
 ## Skript (`skript.md`)
