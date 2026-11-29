@@ -131,6 +131,7 @@ Graph-Terme werden mit math.js ausgewertet (Dezimalpunkt, z. B. `0.5x^3-6x^2`).
   - Umformungen mit `align*` untereinander, **eine Zeile pro `=`**. Nicht zusätzlich mitten im Term umbrechen (keine Fortsetzungszeilen wie `&\quad+30x+48`): Abgesetzte Formeln dürfen horizontal scrollen, auch in den schmalen Lösungskästen (`danach`, etwa 190 px).
   - Keine `\text{…}`-Erklärungen in abgesetzten Formeln.
   - Umformungsangaben mit `\quad|` statt `&&|`.
+  - Ein `visual` nur verwenden, wenn es echten Mehrwert hat (Baum, Graph …), nicht für reine Begriffslisten: Auf dem Handy rutscht es unter die Schritte, auf dem Desktop nimmt es den Zuordnen-Spalten den Platz. Ereignisse ($A$: …, $B$: …) deshalb als Liste im Kartentext (`text`) nennen, Gegenereignisse $\overline{A}$, $\overline{B}$ nicht extra aufführen.
   - Antwortoptionen und Zuordnungen können nicht scrollen: Lange Gleichungen dort nach dem `=` mit `<br>` umbrechen (`'$600=$<br>$2\,600\cdot 1{,}04^n$'`).
 - **YAML in einfachen Anführungszeichen:** Apostroph verdoppeln (`'K''(1)'`), für zweite Ableitungen `K^{\prime\prime}` schreiben.
 - **Dezimalzahlen:** LaTeX `0{,}5`, aber `loesung: 0.5`. `<` in HTML-Texten als `&lt;` schreiben.
