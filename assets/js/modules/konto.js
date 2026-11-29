@@ -603,6 +603,19 @@ async function handleCredentialAuth(event, supabase) {
     throw error;
   }
 
+  // Supabase meldet eine bereits bestätigte Adresse nicht als Fehler, sondern
+  // liefert einen User ohne Identitäten und verschickt keine Mail.
+  if (Array.isArray(data?.user?.identities) && data.user.identities.length === 0) {
+    setSignedOutAuthMode("login");
+    const passwordInput = document.querySelector("[data-konto-auth-password-input]");
+    if (passwordInput) passwordInput.value = "";
+    setStatus(
+      "Zu dieser E-Mail-Adresse gibt es schon ein Konto (z. B. über Google). Melde dich damit an oder setze über „Passwort vergessen“ ein Passwort.",
+      "error"
+    );
+    return;
+  }
+
   form?.reset();
 
   if (data?.session) {

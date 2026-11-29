@@ -6,6 +6,7 @@ Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabas
 
 - Tabellen und RPCs im Gesamtzusammenhang stehen in `docs/plattform/datenbank.md`.
 - Quoten und Abschluss-Popup stehen in `docs/plattform/quoten.md`.
+- Zielbild: Der Feed soll zum Erzeuger des Formats „Festigen“ werden (Konzept, noch nicht umgesetzt: `docs/plattform/lernformate.md`).
 
 ## Leitidee
 

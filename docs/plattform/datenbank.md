@@ -64,4 +64,4 @@ Interne Hilfsfunktionen ohne Nutzer-Freigabe, u. a.: `credit_session_activity` (
 
 ## Offene Fragen
 
-- Wird `warmup` eine Session-Aktivität (Feed-Kette)? Teil der Grundsatzfrage zur Feed-Architektur.
+- Wird `warmup` eine Session-Aktivität (Feed-Kette)? Teil der Grundsatzfrage zur Feed-Architektur, Konzept in `lernformate.md`.

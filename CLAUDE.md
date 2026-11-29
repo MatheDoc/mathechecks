@@ -34,7 +34,7 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 | `docs/glossary.md` | Begriffe (Session, Feed, Quote, XP …) |
 | `docs/widgets.md` | Skript-Widgets |
 | `docs/rechner-architektur.md` | Taschenrechner |
-| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase) |
+| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase); Zielbild Lernformate (`lernformate.md`, Konzept) |
 
 ## LaTeX-Konvention
 

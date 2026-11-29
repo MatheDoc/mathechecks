@@ -9,7 +9,7 @@ body_class: page-dashboard
 published: true
 noindex: true
 permalink: /konto.html
-module_script: /assets/js/modules/konto.js?v=20261007-password-toggle
+module_script: /assets/js/modules/konto.js?v=20261129-signup-vorhanden
 page_css: /assets/css/konto.css?v=20261007-password-toggle
 ---
 

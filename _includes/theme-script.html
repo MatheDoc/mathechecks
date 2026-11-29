@@ -48,6 +48,7 @@
         function setFullscreen(isFullscreen) {
             localStorage.setItem(FULLSCREEN_KEY, isFullscreen ? 'on' : 'off');
             applyFullscreenState(isFullscreen);
+            document.querySelector('.topbar-actions-menu')?.removeAttribute('open');
         }
 
         applyFullscreenState(localStorage.getItem(FULLSCREEN_KEY) === 'on');

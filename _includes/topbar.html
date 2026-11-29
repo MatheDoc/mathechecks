@@ -149,6 +149,13 @@
                     <span class="topbar-nav-glyph" aria-hidden="true">🧮</span>
                     <span>Taschenrechner</span>
                 </button>
+                {% if page.module_key %}
+                <button class="topbar-actions-item topbar-fullscreen-item" data-fullscreen-enter="true" type="button"
+                    role="menuitem" aria-label="Vollbild">
+                    <span class="topbar-nav-glyph" aria-hidden="true">⛶</span>
+                    <span>Vollbild</span>
+                </button>
+                {% endif %}
                 <button class="topbar-actions-item" id="themeToggleMenu" data-theme-toggle="true" type="button"
                     role="menuitem" aria-label="Light / Dark Mode wechseln">
                     <span class="topbar-nav-glyph" aria-hidden="true">🌗</span>

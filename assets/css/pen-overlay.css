@@ -137,6 +137,9 @@
 body.module-fullscreen #fullscreenEnterBtn,
 body:not(.module-fullscreen) #fullscreenExitBtn { display: none; }
 
+/* Menüeintrag „Vollbild“ im Drei-Punkte-Menü: nur mobil (siehe unten) */
+.topbar-actions-item.topbar-fullscreen-item { display: none; }
+
 /* ── Laserstift: Icon in Leuchtfarbe ── */
 #pen-btn-laser { color: #ff4a26; }
 #pen-btn-laser:hover,
@@ -297,11 +300,23 @@ html.light #pen-btn-toggle.active {
 
 /* ── Mobile ── */
 @media (max-width: 680px) {
-  /* Stift ist mobil aus; die Leiste bleibt nur für den Vollbild-Button sichtbar */
+  /* Stift ist mobil aus. Schwebend läge der Vollbild-Button über den Aktionen im
+     Kartenkopf (oben) bzw. über Weiter/Zurück (unten). Daher mobil: Einstieg über
+     das Drei-Punkte-Menü, schwebend nur der Ausstieg, mit eigenem Streifen oben. */
   #pen-toolbar {
     right: 8px;
     gap: 5px;
   }
+
+  #pen-toolbar #fullscreenEnterBtn { display: none; }
+
+  .topbar-actions-item.topbar-fullscreen-item { display: flex; }
+
+  body.module-fullscreen #pen-toolbar { top: 6px; }
+
+  html body.module-fullscreen.page-module { --module-top-row-h: 52px; }
+
+  body.module-fullscreen.page-module .mod-main { padding-top: 52px; }
 
   #pen-btn-toggle,
   #pen-toolbar .pen-tool {
