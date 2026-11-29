@@ -123,7 +123,7 @@ Im aktuellen Projekt lief der MVP bewusst remote-first, weil Docker lokal noch f
 - `_config.yml` enthält `supabase_url` und `supabase_anon_key`; Topbar und `konto.html` lesen diese Werte zur Laufzeit.
 - `konto.html` deckt aktuell E-Mail-/Passwort-Anmeldung, Registrierung, OAuth-Anmeldung über konfigurierte externe Provider, lokalen Logout, Passwortänderung und bestätigte Kontolöschung ab.
 - `dashboard.html` liest, speichert und löscht die aktive Lern-Session über Supabase; die primäre Feed-Karte zeigt die Empfehlung aus `get_feed_recommendation(...)`, der Session-Fortschritt kommt aus `session_activity_completions`.
-- Die Migration `migrations/20261121120000_feed_simplification.sql` vereinfacht den Feed: jede abgeschlossene Aktivität zählt über `record_user_activity(...)` bzw. `complete_session_start(...)` für die Session; Cursor, Lock und Zeitfenster entfallen (Spezifikation: `.github/feed.md`); `migrations/20261121130000_feed_legacy_cleanup.sql` entfernt die zugehörigen Tabellen, Spalten, Funktionen und Systemwerte.
+- Die Migration `migrations/20261121120000_feed_simplification.sql` vereinfacht den Feed: jede abgeschlossene Aktivität zählt über `record_user_activity(...)` bzw. `complete_session_start(...)` für die Session; Cursor, Lock und Zeitfenster entfallen (Spezifikation: `docs/plattform/feed.md`); `migrations/20261121130000_feed_legacy_cleanup.sql` entfernt die zugehörigen Tabellen, Spalten, Funktionen und Systemwerte.
 - `supabase start` ist noch nicht möglich, weil Docker lokal fehlt.
 
 ## Aktueller MVP-Stand

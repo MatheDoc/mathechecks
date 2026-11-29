@@ -63,7 +63,7 @@ Aktueller Stand mit v2-Grundlage:
 
 - `learning_sessions`: aktive Lernkonfiguration eines Benutzers plus Planungsparameter wie Zieltermin, Zeitzone, Freigabelimit und Parallelitätsgrenze.
 - `session_check_state`: Mitgliedschaft der Checks in einer Session.
-- `session_activity_completions`: eine Gutschrift je abgeschlossener Session-Aktivität (`start`, `training`, `test`, `recall`, `feynman`, `flashcards`); Quelle des Session-Fortschritts (siehe `.github/feed.md`).
+- `session_activity_completions`: eine Gutschrift je abgeschlossener Session-Aktivität (`start`, `training`, `test`, `recall`, `feynman`, `flashcards`); Quelle des Session-Fortschritts (siehe `docs/plattform/feed.md`).
 - `user_retention_scopes`: nutzerweite Retention-Scope-Projektion für Flashcards nach Ende einer Core-Session.
 - `user_feed_activity_counters`: user-scoped Zähler neuer Session-Gutschriften und Retention-Runden; Referenzgröße für serverseitige Retention-Abstände.
 - Flashcard-Tabellen: user-scoped Retention-Zustände für Kartenfälligkeiten; sessionseitige Kartenstände nur noch als Historie.
@@ -75,7 +75,7 @@ Der freie Flashcards-Aufruf persistiert keinen Spaced-Repetition-Zustand. In Ret
 
 ## `_data/checks.json` — Feldsemantik
 
-Verantwortung: inhaltliche Felder → Content-Agent; `Sammlung` → Python-Agent.
+`Sammlung` gehört zum Aufgabengenerator (`aufgaben/`), alle übrigen Felder sind Inhalt.
 
 | Feld | Verantwortung | Beschreibung |
 |---|---|---|
@@ -91,5 +91,5 @@ Verantwortung: inhaltliche Felder → Content-Agent; `Sammlung` → Python-Agent
 | `skript_anchor` | Content | Schema: `check-<gebiet>-<lernbereich>-<NN>` |
 | `Flashtyp` | Content | `einzeln` oder `gruppiert` |
 | `questionOrder` | Content | `shuffle` (Standard) oder `fixed` |
-| `Sammlung` | Python-Agent | Slug der Aufgabensammlung |
+| `Sammlung` | Generator | Slug der Aufgabensammlung |
 | `video` | Content | Optional: YouTube-ID des Erklärvideos (11 Zeichen, z. B. aus `youtube.com/shorts/<ID>`); nur bei Checks mit hochgeladenem Video, steuert das Modul Video |

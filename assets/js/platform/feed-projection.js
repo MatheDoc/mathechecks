@@ -89,7 +89,7 @@ function prioritizeManualRetentionEntries(retentionEntries = []) {
   };
 }
 
-// Didaktische Kettenreihenfolge je Check (siehe .github/feed.md).
+// Didaktische Kettenreihenfolge je Check (siehe docs/plattform/feed.md).
 export const FEED_STEP_ORDER = {
   training: 1,
   test: 2,

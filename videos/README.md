@@ -2,7 +2,7 @@
 
 Kurzvideos im Hochformat (YouTube Shorts, TikTok), eines pro Check, erzeugt mit [Manim](https://www.manim.community/) und `manim-voiceover`.
 
-Stand: Pilot mit 44 Videos. Der Ordner ist von Jekyll ausgeschlossen; die fertigen Videos liegen auf YouTube und erscheinen auf der Website im Modul „Video“ (siehe „Einbindung in die Website“). Arbeitsauftrag für die KI: Skill `video-erstellen` (`.github/skills/video-erstellen/SKILL.md`), Rolle `agent-video`.
+Stand: Pilot mit 44 Videos. Der Ordner ist von Jekyll ausgeschlossen; die fertigen Videos liegen auf YouTube und erscheinen auf der Website im Modul „Video“ (siehe „Einbindung in die Website“). Arbeitsauftrag für die KI: Skill `video-erstellen` (`.claude/skills/video-erstellen/SKILL.md`).
 
 ## Vorlagen
 
@@ -73,7 +73,7 @@ Zusätzlich nötig: LaTeX (MiKTeX) für die Formeln und eine Internetverbindung 
    Ausgegeben werden Dauer, Wortzahl und alle Objekte außerhalb des sichtbaren Bereichs.
 3. **Prüfbogen** durchsehen: `media/pruefung/<check_id>/pruefbogen.md` zeigt je Sprechabschnitt das Standbild mit dem Sprechtext (Überlappungen, Lesbarkeit, fachliche Richtigkeit). Er wird bei jedem Entwurf neu erzeugt.
 4. **Einsprechen** (wenn das Video die eigene Stimme bekommen soll): siehe „Eigene Stimme einsprechen“.
-5. **Final** rendern (1080 × 1920, 30 Bilder pro Sekunde) mit `--final`. Das Video landet in `ausgabe/<gebiet>/<lernbereich>/` und heißt `<NN> <Schlagwort> <Lernbereichsname>.mp4`, etwa `02 LGS 3x3 Lineare Gleichungssysteme.mp4`. YouTube übernimmt den Dateinamen beim Hochladen als Titel und ersetzt Bindestriche durch Leerzeichen; Schlagwort und Lernbereichsname aus `_data/checks.json` müssen deshalb als Dateiname taugen (Regel in `.github/datenmodell.md`). Ein früheres Video des Checks wird ersetzt. Bei Randverstößen oder unvollständigen Aufnahmen wird nichts ausgegeben. Zusätzlich entsteht das Vorschaubild der Website `assets/img/videos/<check_id>.webp` (Bild und Frage am Ende des ersten Sprechabschnitts, 720 × 1280); es gehört ins Repo.
+5. **Final** rendern (1080 × 1920, 30 Bilder pro Sekunde) mit `--final`. Das Video landet in `ausgabe/<gebiet>/<lernbereich>/` und heißt `<NN> <Schlagwort> <Lernbereichsname>.mp4`, etwa `02 LGS 3x3 Lineare Gleichungssysteme.mp4`. YouTube übernimmt den Dateinamen beim Hochladen als Titel und ersetzt Bindestriche durch Leerzeichen; Schlagwort und Lernbereichsname aus `_data/checks.json` müssen deshalb als Dateiname taugen (Regel in `docs/datenmodell.md`). Ein früheres Video des Checks wird ersetzt. Bei Randverstößen oder unvollständigen Aufnahmen wird nichts ausgegeben. Zusätzlich entsteht das Vorschaubild der Website `assets/img/videos/<check_id>.webp` (Bild und Frage am Ende des ersten Sprechabschnitts, 720 × 1280); es gehört ins Repo.
 6. **Hochladen** auf YouTube (als Short) und die Video-ID im Feld `video` des Checks in `_data/checks.json` eintragen (die 11 Zeichen aus `youtube.com/shorts/<ID>`). Damit erscheint das Video im Modul „Video“.
 
 ## Regeln für ein Video

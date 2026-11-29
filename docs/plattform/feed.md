@@ -4,8 +4,8 @@
 
 Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabase/migrations/20261121120000_feed_simplification.sql` (neues Modell) und `20261121130000_feed_legacy_cleanup.sql` (Altlasten des Cursor-Feeds entfernt).
 
-- Tabellen und RPCs im Gesamtzusammenhang stehen in `.github/benutzerverwaltung-mvp.md`.
-- Quoten und Abschluss-Popup stehen in `.github/quoten.md`.
+- Tabellen und RPCs im Gesamtzusammenhang stehen in `docs/plattform/benutzerverwaltung-mvp.md`.
+- Quoten und Abschluss-Popup stehen in `docs/plattform/quoten.md`.
 
 ## Leitidee
 

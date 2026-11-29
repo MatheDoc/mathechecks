@@ -40,7 +40,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 - **Aufwand verhältnismäßig:** Selten verlangte Teilfragen bekommen keinen langen Spezialabschnitt. Alltagsbezüge höchstens ein Satz.
 - **LLM-tauglich:** explizite Bezüge, keine vagen Verweise wie „siehe oben“.
 - **Graphen:** `{% include graph.html … %}`. Gestrichelte Linien (z. B. Asymptoten) über `"dash":"dash"`. Optional `xdtick`/`ydtick` (z. B. `xdtick=2 ydtick=2`): festes Gitter ab 0 zum Ablesen. Flächeninhalte werden mit Rechtecken (oder Dreiecken, Trapezen) abgeschätzt, nicht durch Kästchenzählen.
-- **Widgets** einsetzen, wenn Interaktion einen Zusammenhang erfahrbar macht (Parameter, Fläche, Wertetabelle). Sie werden im Text vorbereitet und mit einem konkreten Arbeitsauftrag eingebettet („Schiebe … Wann …? Warum …?“). Die Beobachtung wird danach im Text eingeordnet. Technik: `widgets.md`, Umsetzung durch `agent-frontend-ux`.
+- **Widgets** einsetzen, wenn Interaktion einen Zusammenhang erfahrbar macht (Parameter, Fläche, Wertetabelle). Sie werden im Text vorbereitet und mit einem konkreten Arbeitsauftrag eingebettet („Schiebe … Wann …? Warum …?“). Die Beobachtung wird danach im Text eingeordnet. Technik: `docs/widgets.md`.
 - **Check-Anker:** `{% include check-anker.html nummer="N" %}` blendet Tipps, Beispiel und eine Aufgabe ein. Der Skripttext muss zu allen drei passen.
 - Nur `##` und `###` verwenden.
 
@@ -73,10 +73,10 @@ Abrufhilfen für Skript-Anker, Recall (Antworten werden verdeckt abgefragt) und 
 
 ## Training, Test, Warm-Up, Erklärvideo
 
-- **Training:** Aufgaben werden per Generator erzeugt (`aufgaben/README.md`, `agent-python-aufgaben`). Sie sind bewusst nicht an das Skript-Szenario gebunden.
+- **Training:** Aufgaben werden per Generator erzeugt (`aufgaben/README.md`). Sie sind bewusst nicht an das Skript-Szenario gebunden.
 - **Test:** 10 Single-Choice-Fragen pro Check ohne Hilfsmittel, Regeln in `test/README.md`.
-- **Warm-Up:** Regeln in `_data/warmup/README.md`, umgesetzt durch `agent-warmup`.
-- **Erklärvideo:** Regeln in `videos/README.md`, umgesetzt durch `agent-video` nach Skill `video-erstellen`.
+- **Warm-Up:** Regeln in `_data/warmup/README.md`.
+- **Erklärvideo:** Regeln in `videos/README.md`, Ablauf im Skill `video-erstellen`.
 
 
 ## Fertig, wenn

@@ -1,32 +1,64 @@
-# MatheChecks – Claude Code
+# MatheChecks
 
-Die maßgeblichen Projektanweisungen liegen in `.github/` und werden parallel von GitHub Copilot genutzt.
-Diese Datei bindet sie nur ein und ergänzt Claude-spezifische Hinweise. Inhaltliche Regeln **nicht hier**, sondern in `.github/` pflegen.
+Lernplattform für Mathematik (Sekundarstufe II), gebaut mit Jekyll, Plattformfunktionen über Supabase.
+Gebiete: Analysis, Lineare Algebra, Stochastik, Finanzmathematik.
 
-@.github/copilot-instructions.md
+Sprache: Deutsch. Priorität: fachliche Korrektheit, dann didaktische Wirksamkeit.
 
-## Hinweise für Claude Code
+## Arbeitsweise
 
-### Skills
-Die Skills liegen in `.github/skills/<name>/SKILL.md`. Unter `.claude/skills/<name>/SKILL.md` liegen nur Verweise darauf, damit sie als `/<name>` aufrufbar sind.
-Neue oder geänderte Skills: Inhalt in `.github/skills/` pflegen, in `.claude/skills/` nur den Verweis anlegen bzw. `name`/`description` abgleichen.
+- Kleine, gezielte Änderungen. Bestehende Struktur respektieren, keine großen Umbauten ohne Rückfrage.
+- Klare Rechenfehler ohne Rückfrage korrigieren und die Korrektur in der Antwort kurz nennen.
+- Alle Zahlen in Inhalten (Skript, Beispiele, Tests, Warm-Ups, Videos) per Python nachrechnen, nie im Kopf.
+- `check_id` ist der Primärschlüssel für Nutzerfortschritt: Checks umnummerieren, löschen oder umdeuten nur nach Rückfrage.
+- Übergabe am Ende: was geändert wurde, betroffene Dateien, wie es geprüft wurde, offene Punkte.
 
-### Rollen (Copilot-Agenten)
-`.github/agents/agent-<rolle>.md` sind Rollenbeschreibungen mit Pflichtlektüre. Wenn eine Aufgabe in den Zuständigkeitsbereich einer Rolle fällt, die Rollendatei und ihre Pflichtlektüre lesen, bevor gearbeitet wird:
+## Inhaltliche Struktur
 
-| Aufgabe | Rolle |
+- **Lernbereiche** (`lernbereiche/<gebiet>/<lernbereich>/`) sind in **Checks** gegliedert. Ein Check = eine überprüfbare Kompetenz.
+- Zuordnung der Checks zu Lernbereichen und Modulen: `_data/checks.json`.
+- Module pro Lernbereich (Reihenfolge der Navigation): `start`, `kompetenzliste`, dann pro Check `video`, `warmup`, `training`, `recall`, `feynman`, `test`, danach `skript`, `flashcards`.
+- Pro Check: ein Kompetenzlisteneintrag, eine Aufgabensammlung (`aufgaben/exports/json/`, Python-generiert), Tipps, ein Beispiel (`beispiele/`), ein Test (`test/`), ein Check-Anker im Skript; optional Warm-Up und Video.
+- Ziel jedes Lernbereichs: Vorbereitung auf die Abituraufgaben seines Themas (Musterprüfungen in `muster-pruefungen/abitur/pruefungen-md/`, Index `_themen.json`).
+
+## Wo was steht
+
+Regeln zu einem Ordner stehen in dessen `README.md`. Liegt daneben eine `CLAUDE.md`, wird sie automatisch geladen, sobald Dateien dort gelesen werden. Ordnerübergreifende Regeln liegen in `.claude/rules/` und werden über Pfadmuster geladen.
+
+Referenzdokumente in `docs/`, bei Bedarf lesen:
+
+| Dokument | Wann lesen |
 |---|---|
-| Checks, Skripte, Beispiele, Tipps, Tests, Abiturbezug, Fachsprache | `agent-content-didaktik.md` |
-| Lernbereich anlegen/überarbeiten (steuert den Ablauf) | `agent-lernbereich.md` |
-| Python-Aufgabengeneratoren, JSON-Export in `aufgaben/` | `agent-python-aufgaben.md` |
-| Frontend, Layouts, Includes, CSS, UX | `agent-frontend-ux.md` |
-| Datenbank, Benutzerverwaltung, Session-State, Feed, Migration | `agent-plattform-architektur.md` |
-| Warm-Ups pro Check | `agent-warmup.md` |
-| Klausuren | `agent-klausuren.md` |
-| Erklärvideos (Manim) | `agent-video.md` |
+| `docs/datenmodell.md` | Wo welche Inhalte liegen, Feldsemantik von `checks.json` |
+| `docs/inhalte.md` | Inhaltsstandards für Checks, Skript, Beispiele, Tipps, Abiturbezug |
+| `docs/glossary.md` | Begriffe (Session, Feed, Quote, XP …) |
+| `docs/widgets.md` | Skript-Widgets |
+| `docs/rechner-architektur.md` | Taschenrechner |
+| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase) |
 
-Wenn eine Rolle „an Fachagenten delegiert“, heißt das hier: die Rollendatei des Fachagenten lesen und ihre Regeln anwenden.
+## LaTeX-Konvention
 
-### Sonstiges
-- `muster-pruefungen/` und `klausuren/` sind gitignored (eigene private Repos), aber lokal vorhanden und lesbar.
-- `_site/` ist Build-Ausgabe von Jekyll – nicht bearbeiten.
+- Inline `$...$`, Display `$$...$$`. Dezimalkomma in LaTeX mit Klammern: `$0{,}5$`; im reinen Text ohne: `0,5`.
+- In JSON-Strings Backslashes escapen: `"$ p=\\frac{k}{n} $"`.
+- Replacement-Strings ohne `$` und ohne `{,}`: `"{1:NUMERICAL:=0,1461:0,0001}"`.
+- Terme: Koeffizient 1 weglassen (`t` statt `1t`), Klammern nur um mehrgliedrige Faktoren (`1{,}5te^{-0{,}1t}`, aber `(t+2)e^{-t}`).
+
+## Skills
+
+Skills liegen in `.claude/skills/<name>/SKILL.md` und werden mit `/<name>` aufgerufen.
+
+- `/lernbereich-erstellen`: Lernbereich anlegen, überarbeiten oder gezielt ändern, mit Abgleich gegen die Musterprüfungen
+- `/video-erstellen`: Erklärvideo für einen Check
+- `/prompt-klausur-erstellen`: Klausur aus `klausuren/<slug>/config.yml` (Regeln: `systemprompt-klausur`)
+- `/pruefung-pdf-zu-md-konvertieren`: Abitur-Musterprüfung (PDF) nach Markdown
+
+## Prüfen
+
+- Jekyll-Build: `bundle exec jekyll build` (Ausgabe `_site/` nie bearbeiten)
+- Aufgaben: `python aufgaben/run.py <filter>`
+- Tests: `python test/test_coverage.py`
+- Warm-Ups: `python _data/warmup/validate_warmup.py`
+
+## Sonstiges
+
+- `muster-pruefungen/` und `klausuren/` sind eigene private Repos, im Hauptrepo gitignored, lokal vorhanden und lesbar. Dort keine Dateien für Claude ablegen; Regeln dazu stehen in `.claude/rules/`.

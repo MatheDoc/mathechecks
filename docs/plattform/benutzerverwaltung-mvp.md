@@ -1,6 +1,6 @@
 # Benutzerverwaltung & Session-MVP
 
-Stand: Juni 2026
+Stand: Juni 2026, fortgeschrieben bis zur Feed-Vereinfachung (2026-11). Die Benutzerverwaltung ist vorläufig abgeschlossen und in Betrieb; das Dokument enthält auch Historie. Maßgeblich für den Feed ist `feed.md`.
 
 Diese Datei beschreibt die erste persistente Plattform-Stufe für MatheChecks, den aktuellen checkbezogenen Feed-Schnitt und die additive v2-Grundlage für Planungsziel, Freigabelimits und Retention nach Ende einer Core-Session.
 Sie umfasst Benutzer, Profile, Lern-Sessions, `session_check_state` als erste Check-Pipeline-Projektion, additive Planungsparameter und schlanke Fortschrittsschreibpfade für Training, Recall, Feynman und Flashcards.
@@ -8,7 +8,7 @@ Sie umfasst Benutzer, Profile, Lern-Sessions, `session_check_state` als erste Ch
 ## Dokumentgrenzen
 
 - Diese Datei beschreibt fachliches Zielbild, Datenmodell, Sicherheitsmodell und MVP-Scope.
-- `.github/feed.md` ist die kanonische Feed-Zieldoku; diese Datei trägt dafür nur die additive Datenmodell- und Migrationssicht.
+- `docs/plattform/feed.md` ist die kanonische Feed-Zieldoku; diese Datei trägt dafür nur die additive Datenmodell- und Migrationssicht.
 - `supabase/README.md` dokumentiert dagegen CLI-Workflow, lokales vs. gehostetes Setup, Dashboard-Schritte und SMTP.
 - Die Trennung ist bewusst sinnvoll: Architektur und Betriebs-Runbook ändern sich oft in unterschiedlichem Tempo.
 
@@ -62,7 +62,7 @@ Für Produktion sollte ein eigenes SMTP-Setup verwendet werden. Der eingebaute M
 - Die Folge-Migration für den schlanken Session-Schreibpfad über `save_active_learning_session(...)` ist im Remote-Projekt bereits aktiv.
 - Die Migration für `learning_activity_attempts` ergänzt einen ersten Fortschrittsschreibpfad für Recall und Feynman.
 - Die Migration `session_check_state_v1` führt eine materialisierte Check-Pipeline ein und erweitert `save_active_learning_session(...)` um die synchronisierten Check-Zeilen.
-- Seit der Feed-Vereinfachung (`20261121120000_feed_simplification.sql`) ist `session_check_state` nur noch Mitgliedschaft; der Session-Fortschritt liegt in `session_activity_completions` (siehe `.github/feed.md`).
+- Seit der Feed-Vereinfachung (`20261121120000_feed_simplification.sql`) ist `session_check_state` nur noch Mitgliedschaft; der Session-Fortschritt liegt in `session_activity_completions` (siehe `docs/plattform/feed.md`).
 - Die Flashcards-Folge-Migration führte `session_activity_state` und session-scoped Flashcard-Runden ein; beides ist seit `20261121130000_feed_legacy_cleanup.sql` entfernt bzw. stillgelegt (die Kartenstände bleiben als Historie für die Retention).
 - `complete_session_start(...)` schließt die Start-Aktivität eines Lernbereichs für die aktive Session ab (idempotent); alle übrigen Aktivitäten werden über `record_user_activity(...)` gutgeschrieben.
 - `get_or_create_retention_flashcard_round(...)`, `record_retention_flashcard_review(...)` und `resolve_retention_flashcard_round(...)` ergänzen den user-scoped Retention-Schreibpfad außerhalb des Core-Cursors; die Durchgänge können auch während einer aktiven Core-Session sichtbar werden.
@@ -81,7 +81,7 @@ Für Produktion sollte ein eigenes SMTP-Setup verwendet werden. Der eingebaute M
 
 ## Feed-Vereinfachung (2026-11)
 
-Der frühere Core-Feed mit Cursor, Sticky-Lock, materialisierten Zeitfenstern und `activity_key`-Pflicht für Abschlüsse ist abgelöst. Normativ ist `.github/feed.md`:
+Der frühere Core-Feed mit Cursor, Sticky-Lock, materialisierten Zeitfenstern und `activity_key`-Pflicht für Abschlüsse ist abgelöst. Normativ ist `docs/plattform/feed.md`:
 
 - Fortschritt = `session_activity_completions` (eine Zeile je abgeschlossener Aktivität und Session), geschrieben über `credit_session_activity(...)`.
 - Empfehlung = zustandslose Lesefunktion `get_feed_recommendation(...)`.
@@ -213,7 +213,7 @@ Aktuelle Schlüssel:
 
 `feed.recommendation_gap_hours` ist der empfohlene Abstand `G` zwischen zwei Schritten derselben Check-Kette (Feed-Empfehlung, Zieldatum-Vorschlag).
 
-`feed.retention_activity_base_gap` steuert für Retention-Scopes sowohl den ersten serverseitigen Due-Abstand `N` als auch die weiteren linearen Wiederkehr-Abstände `2N`, `3N`, `4N`, ... nach abgeschlossenen Retention-Runden. Die `proficiency.*`-Werte steuern das Quoten-Read-Model (Spezifikation in `.github/quoten.md`).
+`feed.retention_activity_base_gap` steuert für Retention-Scopes sowohl den ersten serverseitigen Due-Abstand `N` als auch die weiteren linearen Wiederkehr-Abstände `2N`, `3N`, `4N`, ... nach abgeschlossenen Retention-Runden. Die `proficiency.*`-Werte steuern das Quoten-Read-Model (Spezifikation in `docs/plattform/quoten.md`).
 
 ### 4b. `public.user_feed_activity_counters`
 
@@ -464,7 +464,7 @@ Diese Objekte können später ergänzt werden, ohne das Grundmodell zu brechen.
 
 ### Interne Hilfsfunktionen (kein direkter Nutzer-Grant)
 
-- `credit_session_activity(p_user_id uuid, p_activity_type text, p_lernbereich_slug text, p_check_id text)` — schreibt eine Session-Gutschrift (siehe `.github/feed.md`)
+- `credit_session_activity(p_user_id uuid, p_activity_type text, p_lernbereich_slug text, p_check_id text)` — schreibt eine Session-Gutschrift (siehe `docs/plattform/feed.md`)
 - `session_activity_items(p_session_id uuid)` — alle Aktivitäten einer Session mit Abschlusszeitpunkt
 - `session_feed_recommendations(p_session_id uuid)` — sortierte Kandidaten der Empfehlung
 - `handle_session_lernbereich_completion(p_session_id uuid, p_user_id uuid, p_lernbereich_slug text)` — aktiviert die Flashcards-Wiederholung nach vollständigem Lernbereich
@@ -487,7 +487,7 @@ Diese Objekte können später ergänzt werden, ohne das Grundmodell zu brechen.
 - Jede abgeschlossene Aktivität einer Session-Aktivität zählt einmal, unabhängig von Reihenfolge und Einstieg.
 - Retention-Flashcards laufen weiterhin mit Feed-Kontext (`?feed=1&activity_key=retention:…`) und serverseitigen Runden.
 - `warmup` ist bewusst noch keine Session-Aktivität.
-- Details: `.github/feed.md`.
+- Details: `docs/plattform/feed.md`.
 
 ## Sicherheitsmodell
 

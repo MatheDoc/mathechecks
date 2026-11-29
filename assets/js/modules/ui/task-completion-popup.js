@@ -1,5 +1,5 @@
 // Einheitliches Abschluss-Popup aller Session-Aktivitäten (Start/Training/Test/Recall/Feynman/Flashcards).
-// Spezifikation: .github/quoten.md (Abschluss-Popup, Quotendelta), .github/feed.md (Nächste Aktion).
+// Spezifikation: docs/plattform/quoten.md (Abschluss-Popup, Quotendelta), docs/plattform/feed.md (Nächste Aktion).
 
 import { goToNextFeedActivity } from "./feed-card-controls.js?v=20261121-feed-simple";
 
