@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Diese Datei ist die kanonische Spezifikation für die check-, lernbereichs- und gebietsübergreifende Trefferquote in MatheChecks. Sie ist normativ für die Weiterentwicklung. Wo der aktuelle Code noch abweicht, gilt dieses Dokument.
+Diese Datei ist die kanonische Spezifikation für die check-, lernbereichs- und gebietsübergreifende Trefferquote in MatheChecks. Sie beschreibt den umgesetzten Stand; Änderungen am Verhalten werden hier mitgepflegt.
 
 - Feed-Mechanik (Session-Fortschritt, Empfehlung, Tagesziel) bleibt in `docs/plattform/feed.md`.
 - Tabellen- und RPC-Grenzen zum produktiven System bleiben in `docs/plattform/benutzerverwaltung-mvp.md`.
@@ -168,15 +168,6 @@ Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (
 11. Eine Frage mit zwei Feldern, eines sofort richtig und eines aufgelöst, ergibt Fragescore `0.5`.
 12. Eine Frage mit zwei Feldern, eines sofort richtig und eines im zweiten Versuch richtig, ergibt Fragescore `0.75`.
 13. Teilfragen bleiben im Taskscore gleich gewichtet, unabhängig von ihrer Feldanzahl.
-
-## Konkrete nächste Schritte
-
-1. (a) Read-Model und `system_settings`-Parameter bereitstellen.
-2. (b) Gate von global auf Per-Frage umstellen.
-3. (c) Freies Abschluss-Control und Drei-Modi-Popup mit Delta.
-4. (d) Per-Frage-Auto-Lösung und Weiterprobieren/Lösung-anzeigen.
-5. (e) Dashboard-Worklist.
-6. Legacy entfernen und `glossary.md`/`benutzerverwaltung-mvp.md` nachziehen.
 
 ## Recall-Quote (separates, paralleles Read-Model)
 
