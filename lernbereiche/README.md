@@ -2,9 +2,9 @@
 
 Jeder Lernbereich besteht aus einem definierten Set an Seiten.
 
-Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `start`, `kompetenzliste`, `video`, `warmup`, `training`, `recall`, `feynman`, `test`, `skript`, `flashcards`.
+Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `start`, `kompetenzliste`, `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`, `flashcards`.
 
-Die sechs Module von `video` bis `test` gibt es pro Check, in dieser didaktischen Reihenfolge. Die Empfehlungsreihenfolge des Feeds ist davon getrennt geregelt (`docs/plattform/feed.md`).
+Die sechs Module von `video` bis `feynman` gibt es pro Check, in dieser didaktischen Reihenfolge. Training, Test, Recall und Feynman bilden zugleich die Kette, nach der der Feed empfiehlt (`docs/plattform/feed.md`); Video und Warm-Up sind optionale Einstiege ohne Feed.
 
 `video` und `warmup` sind in jedem Lernbereich als Reiter vorhanden, enthalten aber nur die Checks mit vorhandenem Video bzw. Warm-Up-Daten (→ `videos/README.md`, `_data/warmup/README.md`).
 
@@ -21,9 +21,9 @@ Zusätzlich, nicht verlinkt:
 | **Video** | Kurzes Erklärvideo pro Check (Hochformat) | Kernidee zeigen, auf das Training vorbereiten | Pro Check vor dem Warm-Up; noch nicht für alle Checks vorhanden, nicht im Feed |
 | **Warm-Up** | Geführter Einstieg in einen Check | Lernen am vorgerechneten Beispiel, Fading | Pro Check nach dem Video, vor dem Training; noch nicht für alle Checks vorhanden, nicht im Feed |
 | **Training** | Interaktive Aufgaben | Üben mit formativem Feedback | Zu jeder Kompetenz in der Kompetenzliste gibt es genau eine Aufgabensammlung im Training |
-| **Recall** | Geführter Abruf der Kernideen eines Checks | Active Recall mit Selbstüberprüfung | Pro Check nach dem Training |
+| **Test** | 10 Single-Choice-Fragen pro Check, ohne Hilfsmittel | Schneller Kompetenz-Abruf mit Erfolgsquote | Pro Check nach dem Training |
+| **Recall** | Geführter Abruf der Kernideen eines Checks | Active Recall mit Selbstüberprüfung | Pro Check nach dem Test |
 | **Feynman** | Erklären einer Technik/eines Sachverhalts | Elaboration und tieferes Verständnis | Pro Check nach dem Recall |
-| **Test** | 10 Single-Choice-Fragen pro Check, ohne Hilfsmittel | Schneller Kompetenz-Abruf mit Erfolgsquote | Pro Check nach dem Feynman |
 | **Skript** | Mathematische Inhalte | Einführen, Verstehen, Nachschlagen, Beispiele mit Fading | Zu jedem Check gibt es einen Check-Anker |
 | **Flashcards** | Begriffe, Formeln, Zusammenhänge wiederholen | Retrieval Practice, Spaced Repetition | Karteninhalt aus Aufgaben; im Feed serverseitige Durchgänge und Fälligkeiten, frei ohne Persistenz |
 

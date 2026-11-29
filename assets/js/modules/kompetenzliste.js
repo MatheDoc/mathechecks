@@ -114,7 +114,7 @@ function renderRow(check) {
     const feynmanItem = feynmanHref ? renderCardMenuLinkMarkup({ emoji: "🎓", label: "Feynman", href: feynmanHref, tone: "feynman" }) : "";
     const testItem = testHref ? renderCardMenuLinkMarkup({ emoji: "🎯", label: "Test", href: testHref, tone: "test" }) : "";
     const skriptItem = skriptHref ? renderCardMenuLinkMarkup({ emoji: "📖", label: "Skript", href: skriptHref, tone: "skript" }) : "";
-    const menuItems = trainingItem + recallItem + feynmanItem + testItem + skriptItem;
+    const menuItems = trainingItem + testItem + recallItem + feynmanItem + skriptItem;
     const actionsMenu = menuItems ? renderCardActionsMenuMarkup(menuItems) : "";
 
     return `

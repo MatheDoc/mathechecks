@@ -17,7 +17,7 @@ Sprache: Deutsch. Priorität: fachliche Korrektheit, dann didaktische Wirksamkei
 
 - **Lernbereiche** (`lernbereiche/<gebiet>/<lernbereich>/`) sind in **Checks** gegliedert. Ein Check = eine überprüfbare Kompetenz.
 - Zuordnung der Checks zu Lernbereichen und Modulen: `_data/checks.json`.
-- Module pro Lernbereich (Reihenfolge der Navigation): `start`, `kompetenzliste`, dann pro Check `video`, `warmup`, `training`, `recall`, `feynman`, `test`, danach `skript`, `flashcards`.
+- Module pro Lernbereich (Reihenfolge der Navigation): `start`, `kompetenzliste`, dann pro Check `video`, `warmup`, `training`, `test`, `recall`, `feynman`, danach `skript`, `flashcards`.
 - Pro Check: ein Kompetenzlisteneintrag, eine Aufgabensammlung (`aufgaben/exports/json/`, Python-generiert), Tipps, ein Beispiel (`beispiele/`), ein Test (`test/`), ein Check-Anker im Skript; optional Warm-Up und Video.
 - Ziel jedes Lernbereichs: Vorbereitung auf die Abituraufgaben seines Themas (Musterprüfungen in `muster-pruefungen/abitur/pruefungen-md/`, Index `_themen.json`).
 

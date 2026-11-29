@@ -1,7 +1,7 @@
 # Test-Aktivität
 
 Kurze Single-Choice-Fragen pro Check für den schnellen Kompetenz-Abruf.
-Ausgabeformate: Test-Modul der Plattform (letztes Glied der Check-Kette) und Moodle-XML.
+Ausgabeformate: Test-Modul der Plattform (zweites Glied der Check-Kette nach dem Training) und Moodle-XML.
 
 ## Ablage
 
