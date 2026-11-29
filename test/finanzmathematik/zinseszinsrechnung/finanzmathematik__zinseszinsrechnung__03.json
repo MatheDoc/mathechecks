@@ -17,7 +17,7 @@
         },
         {
             "frage": "Bei einem Zinssatzwechsel ist der Zinssatz der zweiten Phase gesucht. Welcher Rechenweg ist richtig?",
-            "antworten": ["Zuerst \\(K_{n_1}\\) vorwärts aus \\(K_0\\) berechnen, dann in Phase 2 nach \\(q_2^{n_2}\\) auflösen und die \\(n_2\\)-te Wurzel ziehen", "Den Logarithmus der Laufzeit bilden", "Den Durchschnitt der beiden Laufzeiten bilden", "\\(K_n\\) durch \\(K_0\\) teilen und durch die Gesamtlaufzeit dividieren"],
+            "antworten": ["Erst \\(K_{n_1}\\) berechnen, dann \\(q_2\\) über die \\(n_2\\)-te Wurzel", "Den Logarithmus der Laufzeit bilden", "Den Durchschnitt der beiden Laufzeiten bilden", "\\(K_n\\) durch \\(K_0\\) teilen und durch die Gesamtlaufzeit dividieren"],
             "fehler": ["Der Logarithmus wird gebraucht, wenn eine Laufzeit gesucht ist", "Laufzeiten sagen nichts über den Zinssatz aus", "Das wäre lineare Verzinsung"]
         },
         {

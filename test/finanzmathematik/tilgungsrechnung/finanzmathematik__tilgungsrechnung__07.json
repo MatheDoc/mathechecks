@@ -2,7 +2,7 @@
     "fragen": [
         {
             "frage": "Was ist eine Sondertilgung?",
-            "antworten": ["Eine zusätzliche Tilgungszahlung, die die Restschuld über die planmäßige Tilgung hinaus verringert", "Eine erhöhte Zinszahlung", "Das Aussetzen der Tilgung", "Eine Verlängerung der Laufzeit"],
+            "antworten": ["Eine zusätzliche Zahlung, die die Restschuld verringert", "Eine erhöhte Zinszahlung", "Das Aussetzen der Tilgung", "Eine Verlängerung der Laufzeit"],
             "fehler": ["Sondertilgung betrifft die Schuld, nicht die Zinsen", "Das ist eine Tilgungspause", "Sondertilgung verkürzt eher die Laufzeit"]
         },
         {
@@ -47,7 +47,7 @@
         },
         {
             "frage": "Was haben Sondertilgung, Tilgungspause und Zinssatzwechsel gemeinsam?",
-            "antworten": ["Die aktuelle Restschuld wird als neues \\(K_0\\) und die Restlaufzeit als neues \\(n\\) in die Annuitätenformel eingesetzt", "Die Darlehenssumme wird neu festgelegt", "Der Zinssatz wird halbiert", "Die Annuität bleibt immer gleich"],
+            "antworten": ["Annuität neu berechnen: Restschuld als \\(K_0\\), Restlaufzeit als \\(n\\)", "Die Darlehenssumme wird neu festgelegt", "Der Zinssatz wird halbiert", "Die Annuität bleibt immer gleich"],
             "fehler": ["Die ursprüngliche Darlehenssumme spielt keine Rolle mehr", "Der Zinssatz ändert sich nur beim Zinssatzwechsel", "Die Annuität wird in der Regel angepasst"]
         }
     ]
