@@ -1,0 +1,133 @@
+# Warm-Up zu Check 05 „Inverse 3x3“ (Matrizenrechnung)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__matrizenrechnung__05
+abschluss: '<p>Feste Reihenfolge: unter der Diagonalen Spalte für Spalte von links, darüber von rechts, zum Schluss teilen. Jede Umformung gilt auch rechts vom Strich. Zur Kontrolle: $A$ mal eine Spalte von $A^{-1}$ ergibt die passende Spalte von $E_3$.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Gauß-Jordan mit drei Zeilen'
+    text: '<p>Bei einer $3\times 3$-Matrix bleibt es beim Gauß-Jordan-Algorithmus: $(A\mid E_3)$ umformen, bis links $E_3$ steht. Damit keine Umformung eine schon erzeugte $0$ zerstört, hält man eine feste Reihenfolge ein.</p>'
+    visual:
+      typ: matrix
+      name: '$(A\mid E_3)=$'
+      trenn: 3
+      ops: []
+      zeilen:
+        - [1, 2, 0, 1, 0, 0]
+        - [0, 1, 1, 0, 1, 0]
+        - [1, 2, 1, 0, 0, 1]
+    schritte:
+      - typ: aufdecken
+        frage: '1. Unter der Diagonalen, Spalte für Spalte von links'
+        knopf: 'Umformen'
+        text: '<p>Spalte $1$: In $II$ steht schon eine $0$, für $III$ hilft $III-I$. In Spalte $2$ ist unter der Diagonalen danach bereits alles $0$.</p>'
+        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, 0, 1, 0], [0, 0, 1, -1, 0, 1]], ops: ['', '', '$III-I$'], zeilen: [2] }
+      - typ: aufdecken
+        frage: '2. Über der Diagonalen, jetzt von der letzten Spalte aus'
+        knopf: 'Umformen'
+        text: '<p>Spalte $3$: $II-III$. Danach Spalte $2$: $I-2\cdot II$ mit der neuen Zeile $II$.</p>'
+        zeige: { werte: [[1, 0, 0, -1, -2, 2], [0, 1, 0, 1, 1, -1], [0, 0, 1, -1, 0, 1]], ops: ['$I-2\cdot II$', '$II-III$', ''], zeilen: [0, 1] }
+      - typ: auswahl
+        frage: '3. wäre: jede Zeile durch ihren Diagonaleintrag teilen. Schau ins Bild: Warum entfällt das hier?'
+        optionen:
+          - 'Auf der Diagonalen stehen schon Einsen.'
+          - 'Rechts stehen nur ganze Zahlen.'
+          - 'Die Matrix hat keine Inverse.'
+        korrekt: 0
+        hinweis: 'Schau dir links die Einträge von oben links nach unten rechts an.'
+        zeige: { spalten: [3, 4, 5] }
+        danach: '$$A^{-1}=\begin{pmatrix}-1&-2&2\\1&1&-1\\-1&0&1\end{pmatrix}$$<p><strong>Merke:</strong> erst unten (links → rechts), dann oben (rechts → links), dann teilen. Jede Umformung auch rechts vom Strich.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Schritt für Schritt'
+    text: '<p>Gesucht ist die Inverse von $A=\begin{pmatrix}1&5&8\\1&4&7\\3&10&18\end{pmatrix}$.</p>'
+    visual:
+      typ: matrix
+      name: '$(A\mid E_3)=$'
+      trenn: 3
+      ops: []
+      zeilen:
+        - [1, 5, 8, 1, 0, 0]
+        - [1, 4, 7, 0, 1, 0]
+        - [3, 10, 18, 0, 0, 1]
+    schritte:
+      - typ: auswahl
+        frage: '<strong>Unten, Spalte 1:</strong> Welche Umformungen erzeugen die Nullen unter der $1$?'
+        optionen:
+          - '$II-I$ und $III-3\cdot I$'
+          - '$II-I$ und $III-3\cdot II$'
+          - '$I-II$ und $III-3\cdot I$'
+        korrekt: 0
+        hinweis: 'In Spalte $1$ wird nur mit Zeile $I$ gerechnet. Es soll $1-1=0$ und $3-3\cdot 1=0$ herauskommen.'
+        zeige: { werte: [[1, 5, 8, 1, 0, 0], [0, -1, -1, -1, 1, 0], [0, -5, -6, -3, 0, 1]], ops: ['', '$II-I$', '$III-3\cdot I$'], zeilen: [1, 2] }
+      - typ: aufdecken
+        frage: '<strong>Unten, Spalte 2:</strong> Unter der $-1$ steht eine $-5$.'
+        knopf: 'Umformen'
+        text: '<p>$III-5\cdot II$, denn $-5-5\cdot(-1)=0$. Gerechnet wird mit Zeile $II$, damit die $0$ in Spalte $1$ erhalten bleibt.</p>'
+        zeige: { werte: [[1, 5, 8, 1, 0, 0], [0, -1, -1, -1, 1, 0], [0, 0, -1, 2, -5, 1]], ops: ['', '', '$III-5\cdot II$'], zeilen: [2] }
+      - typ: auswahl
+        frage: '<strong>Oben, Spalte 3:</strong> Über der $-1$ unten rechts sollen Nullen entstehen. Welche Umformungen passen?'
+        optionen:
+          - '$I+8\cdot III$ und $II-III$'
+          - '$I-8\cdot III$ und $II+III$'
+          - '$I+8\cdot II$ und $II-III$'
+        korrekt: 0
+        hinweis: 'Rechne mit Zeile $III$: $8+8\cdot(-1)=0$ und $-1-(-1)=0$.'
+        zeige: { werte: [[1, 5, 0, 17, -40, 8], [0, -1, 0, -3, 6, -1], [0, 0, -1, 2, -5, 1]], ops: ['$I+8\cdot III$', '$II-III$', ''], zeilen: [0, 1] }
+      - typ: aufdecken
+        frage: '<strong>Oben, Spalte 2</strong>'
+        knopf: 'Umformen'
+        text: '<p>$I+5\cdot II$, denn $5+5\cdot(-1)=0$.</p>'
+        zeige: { werte: [[1, 0, 0, 2, -10, 3], [0, -1, 0, -3, 6, -1], [0, 0, -1, 2, -5, 1]], ops: ['$I+5\cdot II$', '', ''], zeilen: [0] }
+      - typ: aufdecken
+        frage: '<strong>Teilen</strong>'
+        knopf: 'Umformen'
+        text: '<p>$II$ und $III$ durch $-1$ teilen, also mit $-1$ multiplizieren:</p>$$A^{-1}=\begin{pmatrix}2&-10&3\\3&-6&1\\-2&5&-1\end{pmatrix}$$'
+        zeige: { werte: [[1, 0, 0, 2, -10, 3], [0, 1, 0, 3, -6, 1], [0, 0, 1, -2, 5, -1]], ops: ['', '$II\cdot(-1)$', '$III\cdot(-1)$'], zeilen: [1, 2] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gesucht ist die Inverse von $A=\begin{pmatrix}1&2&0\\1&3&1\\2&5&2\end{pmatrix}$.</p>'
+    visual:
+      typ: matrix
+      name: '$(A\mid E_3)=$'
+      trenn: 3
+      ops: []
+      zeilen:
+        - [1, 2, 0, 1, 0, 0]
+        - [1, 3, 1, 0, 1, 0]
+        - [2, 5, 2, 0, 0, 1]
+    schritte:
+      - typ: auswahl
+        frage: '<strong>Unten, Spalte 1:</strong> Welche Umformungen passen?'
+        optionen:
+          - '$II-I$ und $III-2\cdot I$'
+          - '$II-I$ und $III-2\cdot II$'
+          - '$II+I$ und $III+2\cdot I$'
+        korrekt: 0
+        hinweis: 'Rechne nur mit Zeile $I$: $1-1=0$ und $2-2\cdot 1=0$.'
+        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, -1, 1, 0], [0, 1, 2, -2, 0, 1]], ops: ['', '$II-I$', '$III-2\cdot I$'], zeilen: [1, 2] }
+      - typ: eingabe
+        frage: '<strong>Unten, Spalte 2:</strong> $III-II$ ergibt links $(0\;\;0\;\;1)$. Was steht rechts vom Strich?'
+        layout: zeile
+        felder:
+          - { label: '$\mid$', loesung: -1, aria: 'rechts 1' }
+          - { loesung: -1, aria: 'rechts 2' }
+          - { loesung: 1, aria: 'rechts 3' }
+        hinweis: 'Im Bild: rechts in $III$ steht $(-2\;\;0\;\;1)$, rechts in $II$ $(-1\;\;1\;\;0)$. Spaltenweise abziehen, z. B. $-2-(-1)$.'
+        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, -1, 1, 0], [0, 0, 1, -1, -1, 1]], ops: ['', '', '$III-II$'], zeilen: [2] }
+      - typ: eingabe
+        frage: 'Erzeuge jetzt die Nullen über der Diagonalen. Wie lautet die erste Zeile von $A^{-1}$?'
+        layout: zeile
+        felder:
+          - { label: '$($', loesung: 1, aria: 'Eintrag 1' }
+          - { loesung: -4, aria: 'Eintrag 2' }
+          - { loesung: 2, einheit: '$)$', aria: 'Eintrag 3' }
+        hinweis: 'Erst Spalte $3$: $II-III$. Dann Spalte $2$: $I-2\cdot II$ mit der neuen Zeile $II$.'
+        zeige: { werte: [[1, 0, 0, 1, -4, 2], [0, 1, 0, 0, 2, -1], [0, 0, 1, -1, -1, 1]], ops: ['$I-2\cdot II$', '$II-III$', ''], zeilen: [0, 1] }
+        danach: '<p>Die Diagonale besteht schon aus Einsen, Teilen entfällt:</p>$$A^{-1}=\begin{pmatrix}1&-4&2\\0&2&-1\\-1&-1&1\end{pmatrix}$$'

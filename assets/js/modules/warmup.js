@@ -385,33 +385,72 @@ function createNumberLineVisual(spec) {
   };
 }
 
+// Matrixeintrag als Text: Dezimalkomma, echtes Minuszeichen.
+function formatMatrixValue(value) {
+  return String(value).replace(".", ",").replace("-", "−");
+}
+
+// Klammermatrix als Tabelle (gemeinsam für matrix und produkt).
+function buildMatrixTable(rows, split = Infinity) {
+  const table = el("table", "cw-matrix__table");
+  const tbody = el("tbody");
+  const cells = rows.map((row, rowIndex) => {
+    const tr = el("tr", "cw-matrix__row");
+    tr.dataset.row = String(rowIndex);
+    const rowCells = row.map((value, colIndex) => {
+      const td = el("td", colIndex < split ? "cw-matrix__cell cw-matrix__cell--a" : "cw-matrix__cell cw-matrix__cell--y");
+      if (colIndex === split) td.classList.add("cw-matrix__cell--bar");
+      td.dataset.col = String(colIndex);
+      td.textContent = formatMatrixValue(value);
+      tr.appendChild(td);
+      return td;
+    });
+    tbody.appendChild(tr);
+    return rowCells;
+  });
+  table.appendChild(tbody);
+  return { table, tbody, cells };
+}
+
 function createMatrixVisual(spec) {
   const node = el("div", "cw-matrix");
   const rows = spec.zeilen || [];
-  const split = Number(spec.trenn ?? (rows[0]?.length ?? 1) - 1);
+  // trenn: false = reine Matrix ohne Trennstrich
+  const split = spec.trenn === false ? Infinity : Number(spec.trenn ?? (rows[0]?.length ?? 1) - 1);
   const state = { zeilen: new Set(), spalten: new Set(), bereich: null };
   let selection = null;
 
   const wrap = el("div", "cw-matrix__wrap");
   if (spec.name) wrap.appendChild(el("span", "cw-matrix__name", spec.name));
-  const table = el("table", "cw-matrix__table");
-  const tbody = el("tbody");
-  const rowNodes = rows.map((row, rowIndex) => {
-    const tr = el("tr", "cw-matrix__row");
-    tr.dataset.row = String(rowIndex);
-    row.forEach((value, colIndex) => {
-      const td = el("td", colIndex < split ? "cw-matrix__cell cw-matrix__cell--a" : "cw-matrix__cell cw-matrix__cell--y");
-      if (colIndex === split) td.classList.add("cw-matrix__cell--bar");
-      td.dataset.col = String(colIndex);
-      td.textContent = String(value).replace("-", "−");
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-    return tr;
-  });
-  table.appendChild(tbody);
+  const { table, tbody, cells } = buildMatrixTable(rows, split);
+  const rowNodes = cells.map((rowCells, rowIndex) => tbody.children[rowIndex]);
   wrap.appendChild(table);
+
+  // ops: Spalte mit Zeilenumformungen rechts neben der Matrix (nur wenn die Karte sie vorsieht)
+  let opCells = null;
+  if ("ops" in spec) {
+    const opsTable = el("table", "cw-matrix__ops");
+    const opsBody = el("tbody");
+    opCells = rows.map(() => {
+      const tr = el("tr");
+      const td = el("td", "cw-matrix__op");
+      tr.appendChild(td);
+      opsBody.appendChild(tr);
+      return td;
+    });
+    opsTable.appendChild(opsBody);
+    wrap.appendChild(opsTable);
+  }
   node.appendChild(wrap);
+
+  function setOps(ops) {
+    if (!opCells) return;
+    opCells.forEach((td, rowIndex) => {
+      td.innerHTML = (ops || [])[rowIndex] || "";
+    });
+    typeset(node);
+  }
+  setOps(spec.ops);
 
   function sync() {
     node.dataset.bereich = state.bereich || "";
@@ -441,6 +480,14 @@ function createMatrixVisual(spec) {
     render: sync,
     apply(zeige) {
       if (!zeige) return;
+      // werte: neuer Stand aller Einträge (bleibt); ops, zeilen, spalten, bereich gelten bis zum nächsten zeige
+      if (Array.isArray(zeige.werte)) {
+        zeige.werte.forEach((row, rowIndex) => row.forEach((value, colIndex) => {
+          const td = cells[rowIndex]?.[colIndex];
+          if (td) td.textContent = formatMatrixValue(value);
+        }));
+      }
+      setOps(zeige.ops);
       state.zeilen = new Set(zeige.zeilen || []);
       state.spalten = new Set(zeige.spalten || []);
       state.bereich = zeige.bereich || null;
@@ -456,6 +503,84 @@ function createMatrixVisual(spec) {
     },
     stopSelection() {
       selection = null;
+      sync();
+    },
+  };
+}
+
+// Produkt A · B = C nebeneinander. zeige.markiere [i, j] hebt Zeile i von A, Spalte j von B und c_ij hervor,
+// zeige.eintraege [[i, j] …] deckt Einträge von C auf (bleiben sichtbar), zeige.alle deckt alle auf,
+// zeige.rechnung blendet die Rechnung zum markierten Eintrag ein. Fehlende Schlüssel lassen den Stand unverändert.
+function createProductVisual(spec) {
+  const a = spec.a || [];
+  const b = spec.b || [];
+  const inner = b.length;
+  const c = a.map((row) => (b[0] || []).map((_, j) => row.reduce((sum, value, k) => sum + value * b[k][j], 0)));
+  const names = spec.namen || ["$A$", "$B$", "$A\\cdot B$"];
+  const state = { markiere: null, sichtbar: new Set(), rechnung: false };
+  const key = (i, j) => `${i},${j}`;
+
+  const node = el("div", "cw-produkt");
+  const row = el("div", "cw-produkt__row");
+  const block = (parent, rows, name, fill) => {
+    const item = el("div", "cw-produkt__item");
+    item.appendChild(el("div", "cw-produkt__name", name));
+    const built = buildMatrixTable(fill ? rows.map((r) => r.map(() => "?")) : rows);
+    item.appendChild(built.table);
+    if (spec.dimensionen) item.appendChild(el("div", "cw-produkt__dim", `${rows.length} × ${rows[0]?.length ?? 0}`));
+    parent.appendChild(item);
+    return built.cells;
+  };
+  const cellsA = block(row, a, names[0], false);
+  row.appendChild(el("span", "cw-produkt__op", "·"));
+  const cellsB = block(row, b, names[1], false);
+  // "= C" als Einheit, damit beim Umbruch das Gleichheitszeichen mitwandert
+  const result = el("div", "cw-produkt__group");
+  result.appendChild(el("span", "cw-produkt__op", "="));
+  row.appendChild(result);
+  const cellsC = block(result, c, names[2], true);
+  node.appendChild(row);
+  const caption = el("div", "cw-produkt__rechnung");
+  node.appendChild(caption);
+
+  const tex = (value) => String(value).replace(".", "{,}");
+  const factor = (value) => (value < 0 ? `(${tex(value)})` : tex(value));
+
+  function sync() {
+    const [mi, mj] = state.markiere || [-1, -1];
+    cellsA.forEach((cells, i) => cells.forEach((td) => td.classList.toggle("is-hit", i === mi)));
+    cellsB.forEach((cells) => cells.forEach((td, j) => td.classList.toggle("is-hit", j === mj)));
+    cellsC.forEach((cells, i) => cells.forEach((td, j) => {
+      const shown = state.sichtbar.has(key(i, j));
+      td.textContent = shown ? formatMatrixValue(c[i][j]) : "?";
+      td.classList.toggle("is-open", !shown);
+      td.classList.toggle("is-target", i === mi && j === mj);
+    }));
+    if (state.rechnung && state.markiere) {
+      const terms = Array.from({ length: inner }, (_, k) => `${factor(a[mi][k])}\\cdot ${factor(b[k][mj])}`).join("+");
+      const result = state.sichtbar.has(key(mi, mj)) ? tex(c[mi][mj]) : "\\;?";
+      caption.innerHTML = `$$c_{${mi + 1}${mj + 1}}=${terms}=${result}$$`;
+      caption.hidden = false;
+      typeset(caption);
+    } else {
+      caption.innerHTML = "";
+      caption.hidden = true;
+    }
+  }
+
+  (spec.sichtbar || []).forEach(([i, j]) => state.sichtbar.add(key(i, j)));
+  if (spec.markiere) state.markiere = spec.markiere;
+  if (spec.rechnung) state.rechnung = true;
+
+  return {
+    node,
+    render: sync,
+    apply(zeige) {
+      if (!zeige) return;
+      if ("markiere" in zeige) state.markiere = zeige.markiere || null;
+      if ("rechnung" in zeige) state.rechnung = Boolean(zeige.rechnung);
+      (zeige.eintraege || []).forEach(([i, j]) => state.sichtbar.add(key(i, j)));
+      if (zeige.alle) c.forEach((cells, i) => cells.forEach((_, j) => state.sichtbar.add(key(i, j))));
       sync();
     },
   };
@@ -512,6 +637,7 @@ function createVisual(spec) {
   if (spec.typ === "histogramm") return createHistogramVisual(spec);
   if (spec.typ === "zahlenstrahl") return createNumberLineVisual(spec);
   if (spec.typ === "matrix") return createMatrixVisual(spec);
+  if (spec.typ === "produkt") return createProductVisual(spec);
   if (spec.typ === "liste") return createListVisual(spec);
   return null;
 }
@@ -934,6 +1060,8 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
     steps.querySelectorAll(".cw-step.is-active").forEach((node) => node.classList.remove("is-active"));
     stepNode.classList.add("is-active");
     steps.appendChild(stepNode);
+    // vorher: Bildänderung, sobald der Schritt erscheint (zeige: sobald er erledigt ist)
+    if (spec.vorher) applyVisual(spec.vorher);
     typeset(stepNode).then(() => {
       if (current > 0) scrollIntoViewSoft(stepNode);
     });

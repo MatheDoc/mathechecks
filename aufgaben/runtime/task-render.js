@@ -1,6 +1,6 @@
 import { answerToPreview, answerToSolution, evaluateAnswerFields } from "./answers.js?v=20260908-strict-user-number";
 import { renderVisual } from "./task-visuals.js?v=20261127-tree-choice3";
-import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261108-speech-preview";
+import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261201-tab-skip";
 
 const TASK_UI_STATE_PREFIX = "task-ui-state-v1::";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

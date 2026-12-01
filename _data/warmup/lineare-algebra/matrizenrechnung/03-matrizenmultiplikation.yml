@@ -1,0 +1,154 @@
+# Warm-Up zu Check 03 „Multiplikation“ (Matrizenrechnung)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__matrizenrechnung__03
+abschluss: '<p>Zuerst die Dimensionen in der gegebenen Reihenfolge vergleichen: Die inneren Zahlen müssen gleich sein, die äußeren ergeben das Ergebnis. Dann für jeden Eintrag $c_{ij}$ Zeile $i$ von $A$ mal Spalte $j$ von $B$; $A^2=A\cdot A$ gibt es nur für quadratische Matrizen.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Zeile mal Spalte'
+    text: '<p>Matrizen multipliziert man nicht Eintrag für Eintrag. Jeder Eintrag des Ergebnisses entsteht aus einer <strong>Zeile</strong> von $A$ und einer <strong>Spalte</strong> von $B$: paarweise multiplizieren, dann addieren.</p>'
+    visual:
+      typ: produkt
+      a: [[1, 2], [3, 0]]
+      b: [[4, 1], [1, 2]]
+    schritte:
+      - typ: aufdecken
+        frage: 'Der Eintrag oben links, $c_{11}$'
+        vorher: { markiere: [0, 0], rechnung: true }
+        knopf: 'Ausrechnen'
+        text: '<p>Zeile $1$ von $A$ mal Spalte $1$ von $B$: $1\cdot 4+2\cdot 1=6$. Das Ergebnis steht in Zeile $1$ und Spalte $1$ von $A\cdot B$.</p>'
+        zeige: { eintraege: [[0, 0]] }
+      - typ: aufdecken
+        frage: 'Der Eintrag $c_{21}$'
+        vorher: { markiere: [1, 0] }
+        knopf: 'Ausrechnen'
+        text: '<p>Jetzt Zeile $2$ von $A$ mal Spalte $1$ von $B$: $3\cdot 4+0\cdot 1=12$.</p><p>Allgemein: <strong>$c_{ij}$ ist Zeile $i$ von $A$ mal Spalte $j$ von $B$.</strong> So entstehen auch $c_{12}=5$ und $c_{22}=3$.</p>'
+        zeige: { alle: true, markiere: null, rechnung: false }
+      - typ: auswahl
+        frage: 'Zeile mal Spalte funktioniert nur, wenn …'
+        optionen:
+          - 'die Zeilen von $A$ so lang sind wie die Spalten von $B$.'
+          - '$A$ und $B$ dieselbe Dimension haben.'
+          - '$A$ und $B$ quadratisch sind.'
+        korrekt: 0
+        hinweis: 'Beim paarweisen Multiplizieren braucht jeder Eintrag der Zeile einen Partner in der Spalte.'
+        danach: '<p>Die Zeilenlänge von $A$ ist ihre Spaltenanzahl, die Spaltenlänge von $B$ ihre Zeilenanzahl. Also:</p>$$\underbrace{A}_{m\times\mathbf{n}}\cdot\underbrace{B}_{\mathbf{n}\times p}=\underbrace{C}_{m\times p}$$<p><strong>Merke:</strong> Zeile mal Spalte. Die inneren Zahlen müssen gleich sein, die äußeren geben die Dimension des Ergebnisses.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Matrix mal Vektor'
+    text: '<p>Ein Vektor ist eine Matrix mit einer Spalte. $A$ ist eine $2\times 3$-Matrix, $\vec{v}$ eine $3\times 1$-Matrix.</p>'
+    visual:
+      typ: produkt
+      a: [[2, -1, 3], [0, 4, 1]]
+      b: [[1], [0], [2]]
+      namen: ['$A$', '$\vec{v}$', '$A\cdot\vec{v}$']
+      dimensionen: true
+    schritte:
+      - typ: auswahl
+        frage: 'Welche der Produkte $A\cdot\vec{v}$ und $\vec{v}\cdot A$ sind definiert?'
+        optionen:
+          - 'nur $A\cdot\vec{v}$'
+          - 'nur $\vec{v}\cdot A$'
+          - 'beide'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Schreibe die Dimensionen in der Reihenfolge des Produkts nebeneinander und vergleiche die inneren Zahlen.'
+        danach: '<p>$(2\times\underline{3})\cdot(\underline{3}\times 1)$ passt, Ergebnis $2\times 1$. $(3\times\underline{1})\cdot(\underline{2}\times 3)$ passt nicht.</p>'
+      - typ: aufdecken
+        frage: 'Jede Zeile von $A$ mal $\vec{v}$'
+        vorher: { markiere: [0, 0], rechnung: true }
+        knopf: 'Ausrechnen'
+        text: '<p>Zeile $1$ liefert $8$, Zeile $2$ liefert $0\cdot 1+4\cdot 0+1\cdot 2=2$:</p>$$A\cdot\vec{v}=\begin{pmatrix}8\\2\end{pmatrix}$$'
+        zeige: { alle: true }
+
+  - phase: vormachen
+    titel: 'Matrix mal Matrix'
+    text: '<p>$(2\times 3)\cdot(3\times 2)$: Das Produkt ist definiert, das Ergebnis ist eine $2\times 2$-Matrix.</p>'
+    visual:
+      typ: produkt
+      a: [[2, -1, 3], [0, 4, 1]]
+      b: [[1, 5], [-2, 0], [3, 1]]
+      dimensionen: true
+    schritte:
+      - typ: aufdecken
+        frage: '$c_{11}$: Zeile $1$ von $A$ mal Spalte $1$ von $B$'
+        vorher: { markiere: [0, 0], rechnung: true }
+        knopf: 'Ausrechnen'
+        text: '<p>Drei Paare, drei Produkte, eine Summe.</p>'
+        zeige: { eintraege: [[0, 0]] }
+      - typ: eingabe
+        frage: 'Berechne $c_{21}$. Zeile und Spalte sind im Bild markiert.'
+        vorher: { markiere: [1, 0], rechnung: false }
+        felder:
+          - { label: '$c_{21}=$', loesung: -5 }
+        hinweis: '$0\cdot 1+4\cdot(-2)+1\cdot 3$'
+        zeige: { eintraege: [[1, 0]], rechnung: true }
+      - typ: aufdecken
+        frage: 'Die zweite Spalte von $A\cdot B$'
+        vorher: { markiere: [0, 1], rechnung: true }
+        knopf: 'Ausrechnen'
+        text: '<p>Beide Zeilen von $A$ mal Spalte $2$ von $B$: $c_{12}=13$ und $c_{22}=0\cdot 5+4\cdot 0+1\cdot 1=1$.</p><p>$A\cdot B$ ist quadratisch, also gibt es auch $(A\cdot B)^2=(A\cdot B)\cdot(A\cdot B)$.</p>'
+        zeige: { alle: true }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Was kommt heraus?'
+    text: '<p>Ordne jedem Produkt die Dimension des Ergebnisses zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Produkt'
+        titel_rechts: 'Ergebnis'
+        paare:
+          - { links: '$(2\times 3)\cdot(3\times 2)$', rechts: '$2\times 2$' }
+          - { links: '$(3\times 2)\cdot(3\times 2)$', rechts: 'nicht definiert' }
+          - { links: '$(1\times 3)\cdot(3\times 1)$', rechts: '$1\times 1$, eine Zahl' }
+          - { links: '$(3\times 1)\cdot(1\times 3)$', rechts: '$3\times 3$' }
+        hilfe: 'Innere Zahlen gleich? Dann bilden die äußeren Zahlen die Dimension.'
+        danach: '<p>Zeile mal Spalte ergibt eine Zahl, Spalte mal Zeile eine ganze Matrix. Die Reihenfolge zählt.</p>'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>$(3\times 2)\cdot(2\times 2)$ ergibt eine $3\times 2$-Matrix.</p>'
+    visual:
+      typ: produkt
+      a: [[2, -1], [0, 3], [1, 4]]
+      b: [[1, 2], [-1, 0]]
+      dimensionen: true
+    schritte:
+      - typ: eingabe
+        frage: 'Berechne $c_{11}$. Die Rechnung steht im Bild.'
+        vorher: { markiere: [0, 0], rechnung: true }
+        felder:
+          - { label: '$c_{11}=$', loesung: 3 }
+        hinweis: '$2\cdot 1=2$ und $(-1)\cdot(-1)=1$, dann addieren.'
+        zeige: { eintraege: [[0, 0]] }
+      - typ: auswahl
+        frage: 'Welche Zeile und welche Spalte brauchst du für $c_{32}$?'
+        vorher: { markiere: null, rechnung: false }
+        optionen:
+          - 'Zeile $3$ von $A$, Spalte $2$ von $B$'
+          - 'Zeile $2$ von $A$, Spalte $3$ von $B$'
+          - 'Zeile $3$ von $B$, Spalte $2$ von $A$'
+        korrekt: 0
+        hinweis: 'Der erste Index nennt die Zeile von $A$, der zweite die Spalte von $B$.'
+        zeige: { markiere: [2, 1] }
+      - typ: eingabe
+        frage: 'Jetzt ohne Vorgabe: Berechne $c_{32}$.'
+        felder:
+          - { label: '$c_{32}=$', loesung: 2 }
+        hinweis: 'Zeile $3$ von $A$ ist $(1\;\;4)$, Spalte $2$ von $B$ enthält $2$ und $0$.'
+        zeige: { alle: true, rechnung: true }
+      - typ: auswahl
+        frage: 'Für $B=\begin{pmatrix}1&2\\-1&0\end{pmatrix}$: Was ist $B^2$?'
+        vorher: { markiere: null, rechnung: false }
+        optionen:
+          - '$\begin{pmatrix}-1&2\\-1&-2\end{pmatrix}$'
+          - '$\begin{pmatrix}1&4\\1&0\end{pmatrix}$'
+          - 'nicht definiert'
+        korrekt: 0
+        hinweis: '$B^2=B\cdot B$, also Zeile mal Spalte, nicht jeden Eintrag quadrieren.'
+        danach: '<p>$B^2=B\cdot B$. Die quadrierten Einträge ergeben etwas ganz anderes.</p>'

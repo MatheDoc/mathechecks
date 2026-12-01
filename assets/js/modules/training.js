@@ -10,7 +10,7 @@ import {
 } from "../state/check-state-store.js?v=20261121-feed-simple";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261121-feed-simple";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261127-tree-choice3";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261201-tab-skip";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
@@ -18,7 +18,7 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261201-gauss-split";
 import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
-import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261108-speech-preview";
+import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261201-tab-skip";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";

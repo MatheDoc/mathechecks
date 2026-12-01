@@ -1,0 +1,154 @@
+# Warm-Up zu Check 04 „Inverse 2x2“ (Matrizenrechnung)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__matrizenrechnung__04
+abschluss: '<p>$(A\mid E)$ umformen, bis links $E$ steht; rechts steht dann $A^{-1}$. Jede Umformung gilt für die ganze Zeile; entsteht links eine Nullzeile, gibt es keine Inverse. Ist ein Parameter gesucht, setzt du $A\cdot B=E$ und prüfst alle Einträge.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Der Gauß-Jordan-Algorithmus'
+    text: '<p>Die <strong>Inverse</strong> $A^{-1}$ ist die Matrix mit $A\cdot A^{-1}=E$. Man findet sie so: $A$ und die Einheitsmatrix $E$ nebeneinanderschreiben und mit Zeilenumformungen wie beim LGS links $E$ erzeugen. Rechts entsteht dabei $A^{-1}$.</p>'
+    visual:
+      typ: matrix
+      name: '$(A\mid E)=$'
+      trenn: 2
+      ops: []
+      zeilen:
+        - [2, 1, 1, 0]
+        - [4, 3, 0, 1]
+    schritte:
+      - typ: aufdecken
+        frage: '1. Unter der Diagonalen eine $0$'
+        knopf: 'Umformen'
+        text: '<p>$II-2\cdot I$, und zwar für die <strong>ganze</strong> Zeile, links und rechts vom Strich.</p>'
+        zeige: { werte: [[2, 1, 1, 0], [0, 1, -2, 1]], ops: ['', '$II-2\cdot I$'], zeilen: [1] }
+      - typ: aufdecken
+        frage: '2. Über der Diagonalen eine $0$'
+        knopf: 'Umformen'
+        text: '<p>$I-II$, denn $1-1=0$.</p>'
+        zeige: { werte: [[2, 0, 3, -1], [0, 1, -2, 1]], ops: ['$I-II$', ''], zeilen: [0] }
+      - typ: aufdecken
+        frage: '3. Diagonale auf $1$ bringen'
+        knopf: 'Umformen'
+        text: '<p>Zeile $I$ durch $2$ teilen.</p>'
+        zeige: { werte: [[1, 0, 1.5, -0.5], [0, 1, -2, 1]], ops: ['$I:2$', ''], zeilen: [0] }
+      - typ: auswahl
+        frage: 'Links steht jetzt $E$. Schau ins Bild: Was ist $A^{-1}$?'
+        optionen:
+          - '$\begin{pmatrix}1{,}5&-0{,}5\\-2&1\end{pmatrix}$'
+          - '$\begin{pmatrix}2&1\\4&3\end{pmatrix}$'
+          - '$\begin{pmatrix}1&0\\0&1\end{pmatrix}$'
+        korrekt: 0
+        hinweis: 'Die Inverse steht rechts vom Strich.'
+        zeige: { spalten: [2, 3] }
+        danach: '<p><strong>Merke:</strong> $(A\mid E)\sim\cdots\sim(E\mid A^{-1})$. Erst die $0$ unten, dann die $0$ oben, zum Schluss die Diagonale auf $1$.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Schritt für Schritt'
+    text: '<p>Gesucht ist die Inverse von $A=\begin{pmatrix}1&2\\2&3\end{pmatrix}$.</p>'
+    visual:
+      typ: matrix
+      name: '$(A\mid E)=$'
+      trenn: 2
+      ops: []
+      zeilen:
+        - [1, 2, 1, 0]
+        - [2, 3, 0, 1]
+    schritte:
+      - typ: auswahl
+        frage: 'Unter der Diagonalen soll eine $0$ entstehen. Welche Umformung passt?'
+        optionen:
+          - '$II-2\cdot I$'
+          - '$II-I$'
+          - '$I-2\cdot II$'
+        korrekt: 0
+        hinweis: 'In Zeile $II$ steht vorne eine $2$. Es soll $2-2\cdot 1=0$ herauskommen.'
+        zeige: { werte: [[1, 2, 1, 0], [0, -1, -2, 1]], ops: ['', '$II-2\cdot I$'], zeilen: [1] }
+      - typ: aufdecken
+        frage: 'Die $-1$ auf der Diagonalen soll $1$ werden.'
+        knopf: 'Umformen'
+        text: '<p>Zeile $II$ mit $-1$ multiplizieren. Die Diagonale darf man auch schon vor der letzten $0$ auf $1$ bringen.</p>'
+        zeige: { werte: [[1, 2, 1, 0], [0, 1, 2, -1]], ops: ['', '$II\cdot(-1)$'], zeilen: [1] }
+      - typ: auswahl
+        frage: 'Jetzt über der Diagonalen eine $0$. Welche Umformung passt?'
+        optionen:
+          - '$I-2\cdot II$'
+          - '$I-II$'
+          - '$II-2\cdot I$'
+        korrekt: 0
+        hinweis: 'Oben in Spalte $2$ steht eine $2$, darunter eine $1$. Es soll $2-2\cdot 1=0$ herauskommen.'
+        zeige: { werte: [[1, 0, -3, 2], [0, 1, 2, -1]], ops: ['$I-2\cdot II$', ''], zeilen: [0] }
+        danach: '<p>Links steht $E$, also</p>$$A^{-1}=\begin{pmatrix}-3&2\\2&-1\end{pmatrix}$$<p>Probe: $A\cdot A^{-1}=E$.</p>'
+
+  - phase: vormachen
+    titel: 'Inverse mit Parameter'
+    text: '<p>Manchmal ist eine Matrix schon gegeben, und man soll prüfen, ob sie die Inverse ist. Für welches $t$ ist $B$ die Inverse von $A$?</p>$$A=\begin{pmatrix}3&1\\5&2\end{pmatrix},\quad B=\begin{pmatrix}2&-1\\t&3\end{pmatrix}$$'
+    schritte:
+      - typ: aufdecken
+        frage: 'Prüfen heißt: $A\cdot B$ berechnen.'
+        knopf: 'Produkt zeigen'
+        text: '$$A\cdot B=\begin{pmatrix}6+t&0\\10+2t&1\end{pmatrix}$$'
+      - typ: auswahl
+        frage: 'Welche Bedingung liefert der Eintrag oben links?'
+        optionen:
+          - '$6+t=1$'
+          - '$6+t=0$'
+          - '$6+t=E$'
+        korrekt: 0
+        hinweis: 'Vergleiche mit $E=\begin{pmatrix}1&0\\0&1\end{pmatrix}$. Was steht dort oben links?'
+        danach: '<p>$6+t=1$ ergibt $t=-5$. Auch unten links muss es passen: $10+2\cdot(-5)=0$. Also ist $t=-5$.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gesucht ist die Inverse von $A=\begin{pmatrix}2&1\\4&4\end{pmatrix}$.</p>'
+    visual:
+      typ: matrix
+      name: '$(A\mid E)=$'
+      trenn: 2
+      ops: []
+      zeilen:
+        - [2, 1, 1, 0]
+        - [4, 4, 0, 1]
+    schritte:
+      - typ: eingabe
+        frage: '$II-2\cdot I$ ergibt links $(0\;\;2)$. Was steht rechts vom Strich?'
+        layout: zeile
+        felder:
+          - { label: '$\mid$', loesung: -2, aria: 'rechts 1' }
+          - { loesung: 1, aria: 'rechts 2' }
+        hinweis: 'Rechts in $II$ steht $(0\;\;1)$, rechts in $I$ $(1\;\;0)$. Spaltenweise: $0-2\cdot 1$ und $1-2\cdot 0$.'
+        zeige: { werte: [[2, 1, 1, 0], [0, 2, -2, 1]], ops: ['', '$II-2\cdot I$'], zeilen: [1] }
+      - typ: auswahl
+        frage: 'Jetzt über der Diagonalen eine $0$. Welche Umformung passt ohne Brüche?'
+        optionen:
+          - '$2\cdot I-II$'
+          - '$I-II$'
+          - '$I-2\cdot II$'
+        korrekt: 0
+        hinweis: 'In Spalte $2$ steht oben eine $1$, unten eine $2$. Mache daraus zwei gleich große Zahlen.'
+        zeige: { werte: [[4, 0, 4, -1], [0, 2, -2, 1]], ops: ['$2\cdot I-II$', ''], zeilen: [0] }
+      - typ: eingabe
+        frage: 'Teile jede Zeile durch ihren Diagonaleintrag und lies $A^{-1}$ ab.'
+        felder:
+          - { label: 'Zeile 1, Spalte 1:', loesung: 1 }
+          - { label: 'Zeile 1, Spalte 2:', loesung: -0.25 }
+          - { label: 'Zeile 2, Spalte 1:', loesung: -1 }
+          - { label: 'Zeile 2, Spalte 2:', loesung: 0.5 }
+        hinweis: 'Zeile $I$ durch $4$, Zeile $II$ durch $2$, auch rechts vom Strich.'
+        zeige: { werte: [[1, 0, 1, -0.25], [0, 1, -1, 0.5]], ops: ['$I:4$', '$II:2$'] }
+        danach: '$$A^{-1}=\begin{pmatrix}1&-0{,}25\\-1&0{,}5\end{pmatrix}$$'
+
+  - phase: mitmachen
+    titel: 'Parameter: jetzt du'
+    text: '$$A=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad B=\begin{pmatrix}1&-1\\t+1&2\end{pmatrix}$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Für welches $t$ ist $B$ die Inverse von $A$? Berechne den Eintrag oben links von $A\cdot B$ und setze ihn gleich $1$.'
+        felder:
+          - { label: '$t=$', loesung: -2 }
+        hinweis: 'Oben links: $2\cdot 1+1\cdot(t+1)=t+3$. Aus $t+3=1$ folgt $t$.'
+        danach: '<p>Mit $t=-2$ passt auch unten links: $1\cdot 1+1\cdot(-1)=0$.</p>'

@@ -11,6 +11,10 @@
       ],
       processEscapes: true,
     },
+    options: {
+      // Formeln nicht per Tab ansteuerbar: Tab springt direkt zum nächsten Eingabefeld.
+      menuOptions: { settings: { inTabOrder: false } },
+    },
   };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>

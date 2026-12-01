@@ -1,0 +1,75 @@
+# Warm-Up zu Check 02 „Addition und Vielfache“ (Matrizenrechnung)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__matrizenrechnung__02
+abschluss: '<p>Alles geschieht Eintrag für Eintrag, wie bei Termen mit Zahlen: erst vervielfachen, dann addieren. Bei negativem $\lambda$ und negativen Einträgen Klammern setzen.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Eintrag für Eintrag'
+    text: '<p>Zwei Matrizen <strong>gleicher Dimension</strong> addiert man, indem man die Einträge an gleicher Stelle addiert:</p>$$\begin{pmatrix}3&-1\\2&4\end{pmatrix}+\begin{pmatrix}1&5\\-2&0\end{pmatrix}=\begin{pmatrix}4&4\\0&4\end{pmatrix}$$'
+    schritte:
+      - typ: aufdecken
+        frage: 'Und eine Matrix mal eine Zahl?'
+        knopf: 'Erklären'
+        text: '<p>Jeder Eintrag wird mit der Zahl $\lambda$ multipliziert:</p>$$3\cdot\begin{pmatrix}2&-1\\0&4\end{pmatrix}=\begin{pmatrix}6&-3\\0&12\end{pmatrix}$$<p>Ein Minus vor einer Matrix ändert jedes Vorzeichen, denn $-A=(-1)\cdot A$.</p>'
+      - typ: auswahl
+        frage: 'Eine $2\times 3$-Matrix und eine $3\times 2$-Matrix haben beide $6$ Einträge. Kann man sie addieren?'
+        optionen:
+          - 'Nein'
+          - 'Ja'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Gibt es zu jedem Eintrag einen Partner an gleicher Stelle?'
+        danach: '<p>Es fehlen Partner an gleicher Stelle, die Summe ist nicht definiert.</p><p><strong>Merke:</strong> Addieren nur bei gleicher Dimension, Vervielfachen immer, beides Eintrag für Eintrag.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Erst vervielfachen, dann subtrahieren'
+    text: '<p>Berechne $2\cdot A-B$ mit</p>$$A=\begin{pmatrix}1&0&-1\\3&2&1\end{pmatrix},\quad B=\begin{pmatrix}1&-2&0\\4&1&-3\end{pmatrix}$$<p>Beide sind $2\times 3$-Matrizen, die Rechnung ist also definiert.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Wie bei Zahlen gilt: Punkt vor Strich.'
+        knopf: '$2\cdot A$ zeigen'
+        text: '$$2\cdot A=\begin{pmatrix}2&0&-2\\6&4&2\end{pmatrix}$$'
+      - typ: auswahl
+        frage: 'Jetzt $B$ eintragsweise abziehen. Was ergibt sich in Zeile $1$, Spalte $2$?'
+        optionen:
+          - '$2$'
+          - '$-2$'
+          - '$0$'
+        korrekt: 0
+        hinweis: 'Dort steht $0-(-2)$. Minus mal Minus ergibt Plus.'
+        danach: '$$2\cdot A-B=\begin{pmatrix}1&2&-2\\2&3&5\end{pmatrix}$$'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Wo wird vervielfacht?'
+    text: '<p>Oben links steht in $A$ die $3$, in $B$ die $-1$. Es ist $\lambda=-2$. Ordne jedem Ausdruck seinen Eintrag oben links zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Ausdruck'
+        titel_rechts: 'Eintrag oben links'
+        paare:
+          - { links: '$\lambda\cdot(A+B)$', rechts: '$-4$' }
+          - { links: '$\lambda\cdot A+B$', rechts: '$-7$' }
+          - { links: '$A+\lambda\cdot B$', rechts: '$5$' }
+          - { links: '$-A+\lambda\cdot B$', rechts: '$-1$' }
+        hilfe: 'Die Klammer zuerst, sonst vervielfacht $\lambda$ nur die Matrix direkt dahinter. Zum Beispiel $\lambda\cdot A+B$: $-2\cdot 3+(-1)$.'
+        danach: '<p>Mit Klammer wird die Summe vervielfacht, ohne Klammer nur die Matrix direkt hinter $\lambda$.</p>'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '$$A=\begin{pmatrix}2&-1\\0&4\end{pmatrix},\quad B=\begin{pmatrix}1&3\\-2&-1\end{pmatrix},\quad \lambda=-3$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Berechne $A+\lambda\cdot B$.'
+        felder:
+          - { label: 'Zeile 1, Spalte 1:', loesung: -1 }
+          - { label: 'Zeile 1, Spalte 2:', loesung: -10 }
+          - { label: 'Zeile 2, Spalte 1:', loesung: 6 }
+          - { label: 'Zeile 2, Spalte 2:', loesung: 7 }
+        hinweis: 'Erst $-3\cdot B$ berechnen, z. B. $-3\cdot(-2)=6$. Dann zu $A$ addieren.'
+        danach: '$$A+\lambda\cdot B=\begin{pmatrix}-1&-10\\6&7\end{pmatrix}$$'

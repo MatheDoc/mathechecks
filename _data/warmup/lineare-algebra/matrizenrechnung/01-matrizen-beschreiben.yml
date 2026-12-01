@@ -1,0 +1,131 @@
+# Warm-Up zu Check 01 „Matrizen beschreiben“ (Matrizenrechnung)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__matrizenrechnung__01
+abschluss: '<p>Zeile vor Spalte: bei $m\times n$ wie bei $a_{ij}$. Bei einer Bildungsvorschrift gehst du Zeile für Zeile vor und prüfst bei Fallunterscheidungen für jeden Eintrag, ob er auf, über oder unter der Hauptdiagonale liegt.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Zeile zuerst'
+    text: '<p>Eine <strong>Matrix</strong> ist ein rechteckiges Zahlenschema aus Zeilen und Spalten.</p>'
+    visual:
+      typ: matrix
+      name: '$A=$'
+      trenn: false
+      zeilen:
+        - [3, 0, -2]
+        - [1, 4, 5]
+    schritte:
+      - typ: aufdecken
+        frage: 'Wie beschreibt man die Größe einer Matrix?'
+        knopf: 'Erklären'
+        text: '<p>$A$ hat $2$ Zeilen und $3$ Spalten. Man nennt sie eine <strong>$2\times 3$-Matrix</strong>, die Zeilenzahl steht immer zuerst.</p>'
+      - typ: aufdecken
+        frage: 'Und wie benennt man einen einzelnen Eintrag?'
+        knopf: 'Erklären'
+        text: '<p>$a_{ij}$ ist der Eintrag in Zeile $i$ und Spalte $j$. Im Bild markiert: Zeile $2$ und Spalte $1$. Wo sie sich kreuzen, steht $a_{21}=1$.</p>'
+        zeige: { zeilen: [1], spalten: [0] }
+      - typ: auswahl
+        frage: 'Welche Zahl ist dann $a_{12}$?'
+        optionen:
+          - '$0$'
+          - '$1$'
+          - '$4$'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Der erste Index ist die Zeile: Zeile $1$, Spalte $2$.'
+        zeige: { zeilen: [0], spalten: [1] }
+        danach: '<p>$a_{12}=0$, aber $a_{21}=1$: Die Reihenfolge der Indizes zählt.</p><p><strong>Merke:</strong> Erst Zeile, dann Spalte, bei $m\times n$ genauso wie bei $a_{ij}$.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Dimension und Einträge ablesen'
+    text: '<p>Gegeben ist die Matrix $B$ im Bild.</p>'
+    visual:
+      typ: matrix
+      name: '$B=$'
+      trenn: false
+      zeilen:
+        - [4, -1, 0, 2]
+        - [7, 3, -5, 1]
+        - [0, 6, 8, -3]
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Dimension hat $B$?'
+        optionen:
+          - '$3\times 4$'
+          - '$4\times 3$'
+          - '$12$'
+        korrekt: 0
+        hinweis: 'Zähle zuerst die Zeilen (waagerecht), dann die Spalten (senkrecht).'
+      - typ: aufdecken
+        frage: 'Gesucht sind $b_{23}$ und $b_{32}$.'
+        knopf: 'Ablesen'
+        text: '<p>$b_{23}$: Zeile $2$, Spalte $3$, also $b_{23}=-5$.</p><p>$b_{32}$: Zeile $3$, Spalte $2$, also $b_{32}=6$ (im Bild markiert).</p>'
+        zeige: { zeilen: [2], spalten: [1] }
+
+  - phase: vormachen
+    titel: 'Matrix aus einer Bildungsvorschrift'
+    text: '<p>Die $2\times 3$-Matrix $A=(a_{ij})$ ist gegeben durch $a_{ij}=2i-j$. Für jeden Eintrag setzt man Zeilennummer $i$ und Spaltennummer $j$ ein.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Zeile 1</strong> ($i=1$, $j=1,2,3$)'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}a_{11}&=2\cdot 1-1=1\\ a_{12}&=2\cdot 1-2=0\\ a_{13}&=2\cdot 1-3=-1\end{align*}$$'
+      - typ: eingabe
+        frage: '<strong>Zeile 2</strong>: Setze $i=2$ ein.'
+        layout: zeile
+        felder:
+          - { label: '$a_{21}=$', loesung: 3, aria: 'a21' }
+          - { label: '$a_{22}=$', loesung: 2, aria: 'a22' }
+          - { label: '$a_{23}=$', loesung: 1, aria: 'a23' }
+        hinweis: 'Zum Beispiel $a_{21}=2\cdot 2-1$.'
+        danach: '$$A=\begin{pmatrix}1&0&-1\\3&2&1\end{pmatrix}$$'
+
+  - phase: vormachen
+    titel: 'Vorschrift mit Fällen'
+    text: '<p>Oft hängt die Vorschrift davon ab, wo ein Eintrag liegt. Das Bild zeigt es für eine $3\times 3$-Matrix: Auf der Hauptdiagonale gilt $i=j$, darüber $i&lt;j$, darunter $i&gt;j$.</p>'
+    visual:
+      typ: matrix
+      trenn: false
+      zeilen:
+        - ['i = j', 'i < j', 'i < j']
+        - ['i > j', 'i = j', 'i < j']
+        - ['i > j', 'i > j', 'i = j']
+    schritte:
+      - typ: aufdecken
+        frage: 'Die $3\times 3$-Matrix mit $$a_{ij}=\begin{cases}j & \text{für } i\le j\\ 0 & \text{für } i&gt;j\end{cases}$$'
+        knopf: 'Aufstellen'
+        text: '<p>Auf und über der Diagonale steht die Spaltennummer $j$, darunter $0$:</p>$$\begin{pmatrix}1&2&3\\0&2&3\\0&0&3\end{pmatrix}$$'
+        zeige: { zeilen: [1, 2] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welcher Eintrag, welcher Wert?'
+    text: '<p>Für die Matrix gilt $a_{ij}=3i-j$. Ordne jedem Eintrag seinen Wert zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Eintrag'
+        titel_rechts: 'Wert'
+        paare:
+          - { links: '$a_{12}$', rechts: '$1$' }
+          - { links: '$a_{21}$', rechts: '$5$' }
+          - { links: '$a_{13}$', rechts: '$0$' }
+          - { links: '$a_{31}$', rechts: '$8$' }
+        hilfe: '$i$ ist der erste Index, $j$ der zweite. Zum Beispiel $a_{12}=3\cdot 1-2$.'
+        danach: '<p>$a_{12}$ und $a_{21}$ sind verschieden: $i$ und $j$ nie vertauschen.</p>'
+
+  - phase: mitmachen
+    titel: 'Jetzt du: Vorschrift mit Fällen'
+    text: '<p>$A=(a_{ij})$ ist eine $3\times 2$-Matrix mit</p>$$a_{ij}=\begin{cases}i\cdot j & \text{für } i=j\\ i-j & \text{für } i&gt;j\\ 0 & \text{für } i&lt;j\end{cases}$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Prüfe für jeden Eintrag zuerst, welcher Fall gilt.'
+        felder:
+          - { label: '$a_{12}=$', loesung: 0 }
+          - { label: '$a_{22}=$', loesung: 4 }
+          - { label: '$a_{32}=$', loesung: 1 }
+        hinweis: '$a_{12}$: $1&lt;2$. $a_{22}$: $i=j$, also $2\cdot 2$. $a_{32}$: $3&gt;2$, also $3-2$.'
+        danach: '$$A=\begin{pmatrix}1&0\\1&4\\2&1\end{pmatrix}$$<p>Die $3\times 2$-Matrix hat $3$ Zeilen und $2$ Spalten.</p>'

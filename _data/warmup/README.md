@@ -84,7 +84,7 @@ karten:
 
 ### Schritte
 
-Gemeinsame Felder: `frage` (Kopfzeile), `hinweis` (bei falscher Antwort), `danach` (erscheint nach Erledigung), `zeige` (Bildänderung nach Erledigung).
+Gemeinsame Felder: `frage` (Kopfzeile), `hinweis` (bei falscher Antwort), `danach` (erscheint nach Erledigung), `zeige` (Bildänderung nach Erledigung), `vorher` (Bildänderung, sobald der Schritt erscheint, z. B. den zu berechnenden Eintrag hervorheben).
 
 | `typ` | Felder | Verhalten |
 |---|---|---|
@@ -105,7 +105,8 @@ Gemeinsame Felder: `frage` (Kopfzeile), `hinweis` (bei falscher Antwort), `danac
 | `baum` | `pa`, `pba`, `pbna`, `gegeben[]` (Felder 1–10), `modus` (`slots`/`numeric`), `dezimal`, `dezimal_blatt` | `slots: [n…]` füllt Platzhalter |
 | `histogramm` | `n`, `p`, `kumuliert`, `bereiche[]` (je `[a, b]`), `gegen[]` (orange), `werte[]`, `kMin`, `kMax`, `p_anzeigen` (beschriftet $n$ und das aktuelle $p$) | `bereiche`/`gegen` **ersetzen**, `werte: [k…]` beschriftet Balken, `p` wechselt die Verteilung (z. B. $p_0\to p_1$) |
 | `zahlenstrahl` | `n`, `p` (dann automatisch $Bcd$-Zeile), `bereiche[]`, `marke` | `bereiche` ersetzt, `marke` setzt (`null` entfernt), `p` ändert |
-| `matrix` | `name`, `trenn`, `zeilen[][]` | `zeilen`, `spalten`, `bereich` (`A`/`Ay`) heben hervor |
+| `matrix` | `name`, `trenn` (Spalte des Trennstrichs, Standard vor der letzten; `false` = reine Matrix ohne Strich), `zeilen[][]` (Zahlen oder kurzer Text), `ops[]` (Spalte für Zeilenumformungen rechts daneben, LaTeX je Zeile, `''` = leer) | `zeilen`, `spalten`, `bereich` (`A`/`Ay`) heben hervor; `werte` ersetzt alle Einträge (bleibt), `ops` setzt die Umformungen (z. B. Gauß-Jordan Schritt für Schritt) |
+| `produkt` | `a[][]`, `b[][]` (Ergebnis $C$ rechnet der Abspieler), `namen` (drei Beschriftungen, Standard $A$, $B$, $A\cdot B$), `dimensionen` (zeigt $m\times n$ unter jeder Matrix), `sichtbar[]`, `markiere`, `rechnung` | `markiere: [i, j]` (ab 0) hebt Zeile von $A$, Spalte von $B$ und $c_{ij}$ hervor, `null` hebt auf; `eintraege: [[i, j]…]` deckt Einträge von $C$ auf, `alle: true` alle; `rechnung: true` zeigt die Rechnung zum markierten Eintrag. Nur angegebene Schlüssel ändern den Stand |
 | `liste` | `titel`, `eintraege[] {id, text, gleichung, erledigt}` | `eintraege: [id…]` hakt ab, zeigt Gleichung |
 
 Graph-Terme werden mit math.js ausgewertet (Dezimalpunkt, z. B. `0.5x^3-6x^2`).

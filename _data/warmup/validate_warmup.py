@@ -41,7 +41,7 @@ STEP_TYPES = {"text", "aufdecken", "auswahl", "eingabe", "zuordnen", "markieren"
 QUESTION_TYPES = {"auswahl", "eingabe", "zuordnen", "markieren"}
 MAX_IDEE_QUESTIONS = 2
 MAX_STEPS = 15
-VISUAL_TYPES = {"graph", "baum", "matrix", "liste", "histogramm", "zahlenstrahl"}
+VISUAL_TYPES = {"graph", "baum", "matrix", "produkt", "liste", "histogramm", "zahlenstrahl"}
 MATRIX_AREAS = {"A", "Ay"}
 TREE_SLOTS = range(1, 11)
 
@@ -52,6 +52,11 @@ def is_number(value) -> bool:
 
 def is_index(value, length: int) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and 0 <= value < length
+
+
+def is_number_matrix(value) -> bool:
+    return (isinstance(value, list) and value and all(isinstance(z, list) and z for z in value)
+            and len({len(z) for z in value}) == 1 and all(is_number(x) for z in value for x in z))
 
 
 def iter_strings(value):
@@ -129,8 +134,25 @@ class Visual:
             if any(len(z) != self.cols for z in zeilen):
                 problems.append(f"{where}: matrix.zeilen haben unterschiedlich viele Spalten")
             trenn = spec.get("trenn")
-            if trenn is not None and not is_index(trenn, self.cols):
+            if trenn is not None and trenn is not False and not is_index(trenn, self.cols):
                 problems.append(f"{where}: matrix.trenn {trenn!r} außerhalb der Spalten")
+            if "ops" in spec:
+                self.check_ops(spec["ops"], f"{where}: matrix.ops", problems)
+        elif self.typ == "produkt":
+            a, b = spec.get("a"), spec.get("b")
+            if not (is_number_matrix(a) and is_number_matrix(b)):
+                problems.append(f"{where}: produkt braucht a und b als rechteckige Zahlenmatrizen")
+                return
+            if len(a[0]) != len(b):
+                problems.append(f"{where}: produkt nicht definiert (Spalten von a {len(a[0])} ≠ Zeilen von b {len(b)})")
+            self.rows, self.cols = len(a), len(b[0])
+            namen = spec.get("namen")
+            if namen is not None and not (isinstance(namen, list) and len(namen) == 3):
+                problems.append(f"{where}: produkt.namen braucht drei Einträge (A, B, Ergebnis)")
+            for pos in spec.get("sichtbar") or []:
+                self.check_pos(pos, f"{where}: produkt.sichtbar", problems)
+            if spec.get("markiere") is not None:
+                self.check_pos(spec["markiere"], f"{where}: produkt.markiere", problems)
         elif self.typ == "baum":
             for key in ("pa", "pba", "pbna"):
                 if not is_number(spec.get(key)):
@@ -188,6 +210,14 @@ class Visual:
                     and rng[0] <= rng[1]):
                 problems.append(f"{where} enthält {rng!r} (erwartet [a, b] mit 0 ≤ a ≤ b ≤ {self.n})")
 
+    def check_pos(self, pos, where: str, problems: list[str]) -> None:
+        if not (isinstance(pos, list) and len(pos) == 2 and is_index(pos[0], self.rows) and is_index(pos[1], self.cols)):
+            problems.append(f"{where}: {pos!r} ist kein Eintrag [i, j] des Ergebnisses ({self.rows}×{self.cols}, ab 0)")
+
+    def check_ops(self, ops, where: str, problems: list[str]) -> None:
+        if not isinstance(ops, list) or len(ops) > self.rows or not all(isinstance(op, str) for op in ops):
+            problems.append(f"{where}: Liste von höchstens {self.rows} Texten erwartet ('' = keine Umformung)")
+
     def check_zeige(self, zeige, where: str, problems: list[str]) -> None:
         if not isinstance(zeige, dict):
             problems.append(f"{where}: zeige ist kein Objekt")
@@ -198,7 +228,8 @@ class Visual:
         allowed = {
             "graph": {"punkte", "flaechen"},
             "liste": {"eintraege"},
-            "matrix": {"zeilen", "spalten", "bereich"},
+            "matrix": {"zeilen", "spalten", "bereich", "werte", "ops"},
+            "produkt": {"markiere", "eintraege", "alle", "rechnung"},
             "baum": {"slots"},
             "histogramm": {"bereiche", "gegen", "werte", "p"},
             "zahlenstrahl": {"bereiche", "marke", "p"},
@@ -227,6 +258,18 @@ class Visual:
                     problems.append(f"{where}: zeige.spalten enthält {ref!r} (Matrix hat {self.cols} Spalten)")
             if "bereich" in zeige and zeige["bereich"] not in MATRIX_AREAS:
                 problems.append(f"{where}: zeige.bereich {zeige['bereich']!r} (erlaubt A, Ay)")
+            if "werte" in zeige:
+                werte = zeige["werte"]
+                if not (isinstance(werte, list) and len(werte) == self.rows
+                        and all(isinstance(z, list) and len(z) == self.cols for z in werte)):
+                    problems.append(f"{where}: zeige.werte muss {self.rows}×{self.cols} sein wie die Matrix")
+            if "ops" in zeige:
+                self.check_ops(zeige["ops"], f"{where}: zeige.ops", problems)
+        elif self.typ == "produkt":
+            if zeige.get("markiere") is not None:
+                self.check_pos(zeige["markiere"], f"{where}: zeige.markiere", problems)
+            for pos in zeige.get("eintraege") or []:
+                self.check_pos(pos, f"{where}: zeige.eintraege", problems)
         elif self.typ == "baum":
             for ref in zeige.get("slots") or []:
                 if ref not in TREE_SLOTS:
@@ -310,6 +353,8 @@ def validate_step(step, where: str, visual: Visual, problems: list[str]) -> None
 
     if "zeige" in step:
         visual.check_zeige(step["zeige"], where, problems)
+    if "vorher" in step:
+        visual.check_zeige(step["vorher"], f"{where}.vorher", problems)
 
 
 def validate_file(path: Path, checks_by_id: dict) -> list[str]:

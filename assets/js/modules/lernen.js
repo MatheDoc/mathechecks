@@ -12,8 +12,8 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { hasVideoForCheck, renderVideoCardForCheck } from "./video.js?v=20261130-leiste";
-import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261130-leiste";
-import { renderTrainingCardForCheck } from "./training.js?v=20261201-gauss-split";
+import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261201-produkt";
+import { renderTrainingCardForCheck } from "./training.js?v=20261201-tab-skip";
 import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261201-gauss-split";
 
 const STORAGE_KEY = "mathechecks.lernen.v1";

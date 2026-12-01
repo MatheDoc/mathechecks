@@ -1,0 +1,103 @@
+# Warm-Up zu Check 06 „Matrizengleichungen“ (Matrizenrechnung)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__matrizenrechnung__06
+abschluss: '<p>Erst formal nach $X$ auflösen: Summanden auf die andere Seite, dann mit der Inversen von der Seite multiplizieren, auf der die Matrix neben $X$ steht. Kommt $X$ mehrfach vor, mit $E$ ausklammern. Danach einsetzen und in dieser Reihenfolge ausrechnen.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Von welcher Seite?'
+    text: '<p>Eine <strong>Matrizengleichung</strong> enthält eine unbekannte Matrix $X$. Man löst sie fast wie $5\cdot x=10$: Statt zu teilen, multipliziert man mit der Inversen.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Wie löst man $A\cdot X=B$?'
+        knopf: 'Erklären'
+        text: '<p>$A$ steht <strong>links</strong> von $X$. Also multipliziert man beide Seiten von links mit $A^{-1}$ und nutzt $A^{-1}\cdot A=E$:</p>$$\begin{align*}A\cdot X&=B\\ A^{-1}\cdot A\cdot X&=A^{-1}\cdot B\\ X&=A^{-1}\cdot B\end{align*}$$<p>Die Reihenfolge zählt: $A^{-1}\cdot B$ ist im Allgemeinen nicht $B\cdot A^{-1}$.</p>'
+      - typ: auswahl
+        frage: 'Und bei $X\cdot A=B$?'
+        optionen:
+          - '$X=B\cdot A^{-1}$'
+          - '$X=A^{-1}\cdot B$'
+          - '$X=\frac{B}{A}$'
+        korrekt: 0
+        hinweis: 'Hier steht $A$ rechts von $X$. Damit $A\cdot A^{-1}=E$ entsteht, muss $A^{-1}$ rechts dazukommen, auf beiden Seiten.'
+        danach: '<p><strong>Merke:</strong> Mit $A^{-1}$ auf der Seite multiplizieren, auf der $A$ neben $X$ steht.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Auflösen, dann rechnen'
+    text: '<p>Löse $A\cdot X+B=C$ mit</p>$$A=\begin{pmatrix}1&2\\3&5\end{pmatrix},\quad B=\begin{pmatrix}0&1\\-2&3\end{pmatrix},\quad C=\begin{pmatrix}6&5\\11&6\end{pmatrix}$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Erst formal nach $X$ auflösen. Was kommt heraus?'
+        optionen:
+          - '$X=A^{-1}\cdot(C-B)$'
+          - '$X=(C-B)\cdot A^{-1}$'
+          - '$X=A^{-1}\cdot C-B$'
+        korrekt: 0
+        hinweis: 'Zuerst $B$ abziehen, dann von links mit $A^{-1}$ multiplizieren, denn $A$ steht links von $X$.'
+        danach: '$$\begin{align*}A\cdot X+B&=C\quad|-B\\ A\cdot X&=C-B\quad|A^{-1}\cdot\\ X&=A^{-1}\cdot(C-B)\end{align*}$$'
+      - typ: aufdecken
+        frage: '$C-B$ und $A^{-1}$ bestimmen'
+        knopf: 'Rechnung zeigen'
+        text: '$$C-B=\begin{pmatrix}6&4\\13&3\end{pmatrix}$$<p>Mit dem Gauß-Jordan-Algorithmus:</p>$$A^{-1}=\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$$'
+      - typ: eingabe
+        frage: 'Jetzt $A^{-1}\cdot(C-B)$. Wie lautet der Eintrag oben links von $X$?'
+        felder:
+          - { label: '$x_{11}=$', loesung: -4 }
+        hinweis: 'Zeile $1$ von $A^{-1}$ mal Spalte $1$ von $C-B$: $-5\cdot 6+2\cdot 13$.'
+        danach: '$$X=\begin{pmatrix}-4&-14\\5&9\end{pmatrix}$$<p>Probe: $A\cdot X+B$ ergibt $C$.</p>'
+
+  - phase: vormachen
+    titel: 'X kommt zweimal vor'
+    text: '<p>Bei $A\cdot X+X=B$ klammert man $X$ aus. Eine Matrix plus eine Zahl ist aber nicht definiert. Deshalb schreibt man $X=E\cdot X$:</p>$$\begin{align*}A\cdot X+E\cdot X&=B\\ (A+E)\cdot X&=B\\ X&=(A+E)^{-1}\cdot B\end{align*}$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Wie löst man dann $X\cdot A+X=B$?'
+        optionen:
+          - '$X=B\cdot(A+E)^{-1}$'
+          - '$X=(A+E)^{-1}\cdot B$'
+          - '$X=B\cdot(A+1)^{-1}$'
+        korrekt: 0
+        hinweis: '$X$ steht links, also wird nach rechts ausgeklammert: $X\cdot(A+E)=B$.'
+        danach: '<p>$X\cdot(A+E)=B$, also von rechts mit $(A+E)^{-1}$ multiplizieren.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Lösung passt?'
+    text: '<p>Ordne jeder Gleichung die nach $X$ aufgelöste Form zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Gleichung'
+        titel_rechts: 'aufgelöst'
+        paare:
+          - { links: '$A\cdot X=B$', rechts: '$X=A^{-1}\cdot B$' }
+          - { links: '$X\cdot A=B$', rechts: '$X=B\cdot A^{-1}$' }
+          - { links: '$A=B-C\cdot X$', rechts: '$X=C^{-1}\cdot(B-A)$' }
+          - { links: '$(X+B)\cdot A=C$', rechts: '$X=C\cdot A^{-1}-B$' }
+        hilfe: 'Erst den Summanden ohne $X$ auf die andere Seite bringen, dann mit der Inversen von der passenden Seite multiplizieren.'
+        danach: '<p>Bei $A=B-C\cdot X$ zuerst $C\cdot X$ allein bringen: $C\cdot X=B-A$. Bei $(X+B)\cdot A=C$ zuerst mit $A^{-1}$ von rechts, dann $B$ abziehen.</p>'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Löse $X\cdot A+B=C$ mit</p>$$A=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad B=\begin{pmatrix}1&0\\2&1\end{pmatrix},\quad C=\begin{pmatrix}5&3\\1&0\end{pmatrix}$$<p>Es ist $A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Nach $X$ aufgelöst:'
+        optionen:
+          - '$X=(C-B)\cdot A^{-1}$'
+          - '$X=A^{-1}\cdot(C-B)$'
+          - '$X=C\cdot A^{-1}-B$'
+        korrekt: 0
+        hinweis: 'Erst $B$ abziehen. $A$ steht rechts von $X$, also von rechts mit $A^{-1}$ multiplizieren.'
+        danach: '$$C-B=\begin{pmatrix}4&3\\-1&-1\end{pmatrix}$$'
+      - typ: eingabe
+        frage: 'Berechne $X=(C-B)\cdot A^{-1}$. Wie lautet die erste Zeile von $X$?'
+        layout: zeile
+        felder:
+          - { label: '$($', loesung: 1, aria: 'x11' }
+          - { loesung: 2, einheit: '$)$', aria: 'x12' }
+        hinweis: 'Zeile $1$ von $C-B$ ist $(4\;\;3)$. Mit Spalte $1$ von $A^{-1}$: $4\cdot 1+3\cdot(-1)$. Achte auf die Reihenfolge: $(C-B)$ steht vorne.'
+        danach: '$$X=\begin{pmatrix}1&2\\0&-1\end{pmatrix}$$<p>In falscher Reihenfolge, $A^{-1}\cdot(C-B)$, käme in Zeile $1$ dagegen $(5\;\;4)$ heraus.</p>'
