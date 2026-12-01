@@ -1,0 +1,54 @@
+{
+    "fragen": [
+        {
+            "frage": "Die \\(2\\times2\\)-Matrix \\(A\\) hat die Einträge \\(a_{ij}=i+2j\\). Welchen Wert hat \\(a_{21}\\)?",
+            "antworten": ["\\(4\\)", "\\(5\\)", "\\(3\\)", "\\(6\\)"],
+            "fehler": ["Zeilen- und Spaltenindex vertauscht", "Faktor \\(2\\) vor \\(j\\) vergessen", "Faktor \\(2\\) auf \\(i+j\\) angewendet"]
+        },
+        {
+            "frage": "Welche \\(3\\times3\\)-Matrix hat die Einträge \\(a_{ij}=1\\) für \\(i=j\\) und \\(a_{ij}=0\\) für \\(i\\neq j\\)?",
+            "antworten": ["Die Einheitsmatrix \\(E_3\\)", "Die Nullmatrix", "Die Matrix aus lauter Einsen", "Eine Matrix mit Einsen nur in der ersten Zeile"],
+            "fehler": ["Fall \\(i=j\\) übersehen", "Fallunterscheidung ignoriert", "\\(i=j\\) als „Zeile 1“ gedeutet"]
+        },
+        {
+            "frage": "Welche Dimension hat die Matrix \\(\\begin{pmatrix}1&0&4\\\\2&5&-1\\end{pmatrix}\\)?",
+            "antworten": ["\\(2\\times3\\)", "\\(3\\times2\\)", "\\(6\\)", "\\(2\\times2\\)"],
+            "fehler": ["Zeilen- und Spaltenzahl vertauscht", "Anzahl der Einträge statt Dimension", "Nur die Zeilenzahl betrachtet"]
+        },
+        {
+            "frage": "Für \\(A=\\begin{pmatrix}3&0&-2\\\\1&4&5\\end{pmatrix}\\): Welchen Wert hat \\(a_{23}\\)?",
+            "antworten": ["\\(5\\)", "\\(-2\\)", "\\(4\\)", "\\(1\\)"],
+            "fehler": ["Zeile und Spalte vertauscht gelesen (Zeile 1)", "Eintrag \\(a_{22}\\) abgelesen", "Eintrag \\(a_{21}\\) abgelesen"]
+        },
+        {
+            "frage": "Was bezeichnet \\(a_{ij}\\) in einer Matrix \\(A\\)?",
+            "antworten": ["Den Eintrag in Zeile \\(i\\) und Spalte \\(j\\)", "Den Eintrag in Spalte \\(i\\) und Zeile \\(j\\)", "Das Produkt \\(i\\cdot j\\)", "Die Anzahl der Zeilen und Spalten"],
+            "fehler": ["Reihenfolge der Indizes vertauscht", "Indizes als Rechenvorschrift gedeutet", "Einträge mit Dimension verwechselt"]
+        },
+        {
+            "frage": "Wie viele Einträge hat eine \\(3\\times4\\)-Matrix?",
+            "antworten": ["\\(12\\)", "\\(7\\)", "\\(3\\)", "\\(4\\)"],
+            "fehler": ["Zeilen- und Spaltenzahl addiert", "Nur die Zeilen gezählt", "Nur die Spalten gezählt"]
+        },
+        {
+            "frage": "Welche Matrix ist quadratisch?",
+            "antworten": ["eine \\(3\\times3\\)-Matrix", "eine \\(2\\times3\\)-Matrix", "eine \\(3\\times1\\)-Matrix", "eine \\(1\\times3\\)-Matrix"],
+            "fehler": ["Quadratisch mit „mehrere Zeilen“ verwechselt", "Spaltenvektor für quadratisch gehalten", "Zeilenvektor für quadratisch gehalten"]
+        },
+        {
+            "frage": "Wie heißt eine Matrix mit nur einer Spalte?",
+            "antworten": ["Spaltenvektor", "Zeilenvektor", "Einheitsmatrix", "Nullmatrix"],
+            "fehler": ["Zeile und Spalte verwechselt", "Einheitsmatrix mit Vektor verwechselt", "Nullmatrix mit Vektor verwechselt"]
+        },
+        {
+            "frage": "Die \\(2\\times2\\)-Matrix \\(A\\) hat die Einträge \\(a_{ij}=i\\cdot j\\). Welche Matrix ist \\(A\\)?",
+            "antworten": ["\\(\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}\\)", "\\(\\begin{pmatrix}2&3\\\\3&4\\end{pmatrix}\\)", "\\(\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\)", "\\(\\begin{pmatrix}1&1\\\\2&2\\end{pmatrix}\\)"],
+            "fehler": ["\\(i+j\\) statt \\(i\\cdot j\\) gerechnet", "\\(i-j\\) statt \\(i\\cdot j\\) gerechnet", "Nur die Zeilennummer eingesetzt"]
+        },
+        {
+            "frage": "Die \\(2\\times2\\)-Matrix \\(A\\) hat \\(a_{ij}=1\\) für \\(i<j\\) und \\(a_{ij}=0\\) sonst. Welcher Eintrag ist \\(1\\)?",
+            "antworten": ["\\(a_{12}\\)", "\\(a_{21}\\)", "\\(a_{11}\\)", "\\(a_{22}\\)"],
+            "fehler": ["Bedingung \\(i<j\\) umgekehrt", "Ersten Diagonaleintrag gewählt (\\(i=j\\))", "Letzten Diagonaleintrag gewählt (\\(i=j\\))"]
+        }
+    ]
+}

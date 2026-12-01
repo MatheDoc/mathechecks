@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/matrizenrechnung/beispiele/05-matrizengleichungen.html
+permalink: /lernbereiche/lineare-algebra/matrizenrechnung/beispiele/06-matrizengleichungen.html
 ---
 
 Löse die Matrizengleichung $A \cdot X + B = C$ nach $X$ mit

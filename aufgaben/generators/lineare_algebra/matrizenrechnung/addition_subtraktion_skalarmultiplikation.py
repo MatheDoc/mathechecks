@@ -39,42 +39,6 @@ def _build_operations():
     ]
 
 
-# Bildungsvorschriften für a_ij (i = Zeile, j = Spalte, beide ab 1)
-_VORSCHRIFTEN = [
-    (r"a_{ij} = i + j", lambda i, j: i + j),
-    (r"a_{ij} = 2i - j", lambda i, j: 2 * i - j),
-    (r"a_{ij} = i \cdot j", lambda i, j: i * j),
-    (r"a_{ij} = i - j", lambda i, j: i - j),
-    (r"a_{ij} = j - 2i", lambda i, j: j - 2 * i),
-    (r"a_{ij} = i^2 - j", lambda i, j: i * i - j),
-    (r"a_{ij} = \begin{cases} 1 & \text{für } i = j \\ i \cdot j & \text{für } i \neq j \end{cases}",
-     lambda i, j: 1 if i == j else i * j),
-    (r"a_{ij} = \begin{cases} 0 & \text{für } i = j \\ i - j & \text{für } i > j \\ i + j & \text{für } i < j \end{cases}",
-     lambda i, j: 0 if i == j else (i - j if i > j else i + j)),
-    (r"a_{ij} = \begin{cases} i & \text{für } i \leq j \\ -j & \text{für } i > j \end{cases}",
-     lambda i, j: i if i <= j else -j),
-]
-
-
-def _bildungsvorschrift_task(rng: random.Random, seen: set) -> Task | None:
-    rows, cols = rng.choice(_DIMENSIONS)
-    vorschrift_latex, func = rng.choice(_VORSCHRIFTEN)
-    sig = ("bv", rows, cols, vorschrift_latex)
-    if sig in seen:
-        return None
-    seen.add(sig)
-    A = [[func(i + 1, j + 1) for j in range(cols)] for i in range(rows)]
-    einleitung = (
-        f"Die Matrix $ A = (a_{{ij}}) $ ist eine $ {rows} \\times {cols} $-Matrix mit "
-        f"$$ {vorschrift_latex} $$"
-    )
-    fragen, antworten = entry_questions(
-        A,
-        question_template="Bestimmen Sie die Matrix $ A = {matrix} $.",
-    )
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
-
-
 def _rechen_task(rng: random.Random, seen: set, operations) -> Task | None:
     rows, cols = rng.choice(_DIMENSIONS)
     A = random_matrix(rng, rows, cols)
@@ -111,13 +75,9 @@ class AddSubSkalarGenerator(TaskGenerator):
         seen: set[tuple] = set()
         operations = _build_operations()
 
-        for index in range(count):
-            # Jede dritte Aufgabe: Matrix aus einer Bildungsvorschrift aufstellen
+        for _ in range(count):
             for _ in range(300):
-                if index % 3 == 0:
-                    task = _bildungsvorschrift_task(rng, seen)
-                else:
-                    task = _rechen_task(rng, seen, operations)
+                task = _rechen_task(rng, seen, operations)
                 if task is not None:
                     tasks.append(task)
                     break

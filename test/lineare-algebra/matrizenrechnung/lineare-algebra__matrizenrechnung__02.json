@@ -16,11 +16,6 @@
             "fehler": ["Statt zu subtrahieren addiert", "Subtraktionsreihenfolge vertauscht", "Vorzeichen von \\(-2\\) übersehen"]
         },
         {
-            "frage": "Die \\(2\\times2\\)-Matrix \\(A\\) hat die Einträge \\(a_{ij}=i+2j\\). Welchen Wert hat \\(a_{21}\\)?",
-            "antworten": ["\\(4\\)", "\\(5\\)", "\\(3\\)", "\\(6\\)"],
-            "fehler": ["Zeilen- und Spaltenindex vertauscht", "Faktor \\(2\\) vor \\(j\\) vergessen", "Faktor \\(2\\) auf \\(i+j\\) angewendet"]
-        },
-        {
             "frage": "Was entsteht bei der Skalarmultiplikation \\(0\\cdot A\\)?",
             "antworten": ["Die Nullmatrix mit derselben Dimension wie \\(A\\)", "Die Zahl \\(0\\)", "Die Einheitsmatrix derselben Größe", "Die Matrix \\(A\\)"],
             "fehler": ["Matrixergebnis mit einem Skalar verwechselt", "Nullmatrix mit Einheitsmatrix verwechselt", "Wirkung des Skalars null übersehen"]
@@ -36,11 +31,6 @@
             "fehler": ["Neutrales Element der Multiplikation gewählt", "Inverse mit neutralem Element verwechselt", "Zahl \\(1\\) mit neutralem Element der Addition verwechselt"]
         },
         {
-            "frage": "Welche \\(3\\times3\\)-Matrix hat die Einträge \\(a_{ij}=1\\) für \\(i=j\\) und \\(a_{ij}=0\\) für \\(i\\neq j\\)?",
-            "antworten": ["Die Einheitsmatrix \\(E_3\\)", "Die Nullmatrix", "Die Matrix aus lauter Einsen", "Eine Matrix mit Einsen nur in der ersten Zeile"],
-            "fehler": ["Fall \\(i=j\\) übersehen", "Fallunterscheidung ignoriert", "\\(i=j\\) als „Zeile 1“ gedeutet"]
-        },
-        {
             "frage": "Welche Dimension hat \\(2A-B\\), wenn \\(A\\) und \\(B\\) beide \\(3\\times2\\)-Matrizen sind?",
             "antworten": ["\\(3\\times2\\)", "\\(2\\times3\\)", "\\(3\\times3\\)", "\\(2\\times2\\)"],
             "fehler": ["Zeilen- und Spaltenzahl vertauscht", "Zeilenzahl fälschlich quadriert", "Spaltenzahl fälschlich für beide Dimensionen verwendet"]
@@ -49,6 +39,16 @@
             "frage": "Welches Gesetz beschreibt \\(2(A+B)=2A+2B\\)?",
             "antworten": ["Distributivgesetz", "Kommutativgesetz", "Assoziativgesetz", "Gesetz vom neutralen Element"],
             "fehler": ["Vertauschung mit Verteilung verwechselt", "Umklammerung mit Verteilung verwechselt", "Neutrales Element mit Verteilung verwechselt"]
+        },
+        {
+            "frage": "Welchen Wert hat \\((2A-B)_{22}\\), wenn \\(a_{22}=3\\) und \\(b_{22}=-2\\) gilt?",
+            "antworten": ["\\(8\\)", "\\(4\\)", "\\(5\\)", "\\(10\\)"],
+            "fehler": ["Vorzeichen von \\(b_{22}\\) übersehen", "Faktor \\(2\\) vergessen", "Faktor \\(2\\) auch auf \\(B\\) angewendet"]
+        },
+        {
+            "frage": "Für welche Matrizen ist \\(A+B\\) nicht definiert?",
+            "antworten": ["\\(A\\): \\(2\\times3\\), \\(B\\): \\(3\\times2\\)", "\\(A\\): \\(2\\times3\\), \\(B\\): \\(2\\times3\\)", "\\(A\\): \\(3\\times3\\), \\(B\\): \\(3\\times3\\)", "\\(A\\): \\(1\\times2\\), \\(B\\): \\(1\\times2\\)"],
+            "fehler": ["Gleiche Dimension für unpassend gehalten", "Quadratische Matrizen für unpassend gehalten", "Zeilenvektoren für nicht addierbar gehalten"]
         }
     ]
 }

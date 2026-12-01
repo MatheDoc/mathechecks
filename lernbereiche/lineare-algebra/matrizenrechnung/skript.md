@@ -28,9 +28,9 @@ Vieles funktioniert dabei wie bei Zahlen, manches aber nicht. Addieren und Vervi
 
 ## Grundbegriffe und lineare Rechenoperationen
 
-Zuerst geht es um die Sprache, mit der man Matrizen und ihre Einträge beschreibt, und um die Rechenarten, die Eintrag für Eintrag funktionieren.
+Zuerst geht es um die Sprache, mit der man Matrizen und ihre Einträge beschreibt, dann um die Rechenarten, die Eintrag für Eintrag funktionieren.
 
-### Matrizen beschreiben, addieren und vervielfachen
+### Matrizen beschreiben
 
 **Dimension und Einträge:** Eine Matrix mit $m$ Zeilen und $n$ Spalten heißt $m \times n$-Matrix (gesprochen „$m$ kreuz $n$“). Die Zeilenzahl steht immer zuerst. Den Eintrag in der $i$-ten Zeile und $j$-ten Spalte bezeichnet man mit $a_{ij}$. Für
 
@@ -66,6 +66,12 @@ $$
 
 Bildungsvorschriften dürfen auch Fallunterscheidungen enthalten. Die Vorschrift $a_{ij} = 1$ für $i = j$ und $a_{ij} = 0$ für $i \neq j$ beschreibt gerade die Einheitsmatrix: Einsen dort, wo Zeilen- und Spaltennummer übereinstimmen, also auf der Hauptdiagonale. Beim Aufstellen geht man am besten Zeile für Zeile vor und prüft für jeden Eintrag, welcher Fall gilt.
 
+{% include check-anker.html nummer="1" %}
+
+### Matrizen addieren, subtrahieren und vervielfachen
+
+Matrizen derselben Dimension lassen sich Eintrag für Eintrag verrechnen. Dabei kommt es auf die Bezeichnungen aus dem Beschreiben von Matrizen an: Einträge „an gleicher Stelle“ sind Einträge mit gleichem Index $ij$.
+
 **Addition und Subtraktion:** Zwei Matrizen **gleicher Dimension** werden addiert bzw. subtrahiert, indem man die Einträge an gleicher Stelle addiert bzw. subtrahiert:
 
 $$
@@ -82,7 +88,9 @@ $$
 
 **Rechenregeln:** Weil alles Eintrag für Eintrag geschieht, gelten die vertrauten Regeln: $A + B = B + A$, $(A + B) + C = A + (B + C)$, $A + O = A$ und $\lambda \cdot (A + B) = \lambda \cdot A + \lambda \cdot B$. Ausdrücke wie $2 \cdot A - B$ berechnet man wie Terme mit Zahlen: erst die Vervielfachung, dann die Subtraktion. Ein Minuszeichen vor einer Matrix ändert das Vorzeichen jedes Eintrags, denn $-A = (-1) \cdot A$.
 
-{% include check-anker.html nummer="1" %}
+„$2 \cdot A - B$ bedeutet dasselbe wie $2 \cdot (A - B)$.“ Stimmt das? Nein. Ohne Klammer wird nur $A$ verdoppelt; bei $2 \cdot (A - B)$ wird auch $B$ mit $2$ multipliziert. Für die Einträge in Zeile 2 und Spalte 2 mit $a_{22} = 4$ und $b_{22} = -1$ ergibt sich $2 \cdot 4 - (-1) = 9$, mit Klammer dagegen $2 \cdot (4 - (-1)) = 10$. Besonders bei negativen Einträgen lohnt es sich, Subtraktionen mit Klammer zu schreiben.
+
+{% include check-anker.html nummer="2" %}
 
 ## Matrizenmultiplikation
 
@@ -146,7 +154,7 @@ Bei nicht quadratischen Matrizen kann sogar nur eines der beiden Produkte defini
 
 **Einheitsmatrix:** Die Einheitsmatrix spielt die Rolle der Zahl $1$: Für eine quadratische Matrix $A$ gilt $A \cdot E = E \cdot A = A$.
 
-{% include check-anker.html nummer="2" %}
+{% include check-anker.html nummer="3" %}
 
 ## Die inverse Matrix
 
@@ -229,7 +237,7 @@ und schon der erste Eintrag des Produkts mit $A$ ist $2 \cdot \frac{1}{2} + 1 \c
 
   liefert $II - 2 \cdot I$ links die Zeile $\begin{pmatrix} 0 & 0 \end{pmatrix}$. Der Grund: Die zweite Zeile ist ein Vielfaches der ersten, die Matrix hat keinen vollen Rang.
 
-{% include check-anker.html nummer="3" %}
+{% include check-anker.html nummer="4" %}
 
 ### Inverse einer 3×3-Matrix
 
@@ -274,7 +282,7 @@ $$
 
 Für $4 \times 4$-Matrizen und größere funktioniert das Verfahren genauso, ist per Hand aber aufwendig. Solche Inversen bestimmt man mit dem Rechner.
 
-{% include check-anker.html nummer="4" %}
+{% include check-anker.html nummer="5" %}
 
 ## Matrizengleichungen
 
@@ -312,7 +320,7 @@ $$
 3. Die Matrizen in der richtigen Reihenfolge einsetzen und ausrechnen.
 4. Probe: $X$ in die Ausgangsgleichung einsetzen.
 
-{% include check-anker.html nummer="5" %}
+{% include check-anker.html nummer="6" %}
 
 ## Ausblick
 

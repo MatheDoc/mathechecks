@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/matrizenrechnung/beispiele/02-matrizenmultiplikation.html
+permalink: /lernbereiche/lineare-algebra/matrizenrechnung/beispiele/03-matrizenmultiplikation.html
 ---
 
 Gegeben sind die Matrizen und der Vektor

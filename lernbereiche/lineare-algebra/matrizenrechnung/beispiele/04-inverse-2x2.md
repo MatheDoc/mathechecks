@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/matrizenrechnung/beispiele/03-inverse-2x2.html
+permalink: /lernbereiche/lineare-algebra/matrizenrechnung/beispiele/04-inverse-2x2.html
 ---
 
 Gesucht ist die Inverse der Matrix
