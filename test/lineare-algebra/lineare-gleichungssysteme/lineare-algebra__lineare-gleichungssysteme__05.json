@@ -1,0 +1,54 @@
+{
+    "fragen": [
+        {
+            "frage": "In der Stufenform eines LGS mit drei Unbekannten lautet die letzte Zeile \\((r-3)\\cdot x_3=5\\). Für welches \\(r\\) hat das LGS keine Lösung?",
+            "antworten": ["\\(r=3\\)", "\\(r=5\\)", "\\(r=-3\\)", "für kein \\(r\\)"],
+            "fehler": ["rechte Seite statt Koeffizient null gesetzt", "Vorzeichenfehler beim Nullsetzen von \\(r-3\\)", "Fall \\(0=5\\) übersehen"]
+        },
+        {
+            "frage": "In der Stufenform eines LGS mit drei Unbekannten lautet die letzte Zeile \\((r-3)\\cdot x_3=5\\). Wie viele Lösungen hat das LGS für \\(r=4\\)?",
+            "antworten": ["genau eine Lösung", "keine Lösung", "unendlich viele Lösungen", "zwei Lösungen"],
+            "fehler": ["Fall \\(r=3\\) mit \\(r=4\\) verwechselt", "Parameter mit freiem Parameter \\(t\\) verwechselt", "lineares LGS kann nicht genau zwei Lösungen haben"]
+        },
+        {
+            "frage": "In der Stufenform eines LGS mit drei Unbekannten lautet die letzte Zeile \\((r+2)\\cdot x_3=r+2\\). Wie viele Lösungen hat das LGS für \\(r=-2\\)?",
+            "antworten": ["unendlich viele Lösungen", "keine Lösung", "genau eine Lösung", "zwei Lösungen"],
+            "fehler": ["\\(0=0\\) als Widerspruch gedeutet", "durch \\(r+2=0\\) geteilt", "lineares LGS kann nicht genau zwei Lösungen haben"]
+        },
+        {
+            "frage": "In der Stufenform lautet die letzte Zeile \\((r+2)\\cdot x_3=r+2\\). Was folgt für \\(r\\neq-2\\)?",
+            "antworten": ["\\(x_3=1\\)", "\\(x_3=0\\)", "\\(x_3=r+2\\)", "das LGS hat keine Lösung"],
+            "fehler": ["Division falsch ausgeführt", "nur eine Seite durch \\(r+2\\) geteilt", "Fall \\(r=-2\\) auf alle \\(r\\) übertragen"]
+        },
+        {
+            "frage": "Die letzte Zeile der Stufenform lautet \\(a\\cdot x_3=b\\). Wann hat das LGS keine Lösung?",
+            "antworten": ["\\(a=0\\) und \\(b\\neq0\\)", "\\(a\\neq0\\) und \\(b=0\\)", "\\(a=0\\) und \\(b=0\\)", "\\(b=0\\)"],
+            "fehler": ["Rollen von \\(a\\) und \\(b\\) vertauscht", "Fall unendlich vieler Lösungen gewählt", "Bedingung an \\(a\\) vergessen"]
+        },
+        {
+            "frage": "Die letzte Zeile der Stufenform lautet \\(a\\cdot x_3=b\\). Wann hat das LGS unendlich viele Lösungen?",
+            "antworten": ["\\(a=0\\) und \\(b=0\\)", "\\(a=0\\) und \\(b\\neq0\\)", "\\(a\\neq0\\)", "\\(b\\neq0\\)"],
+            "fehler": ["Fall ohne Lösung gewählt", "Fall genau einer Lösung gewählt", "rechte Seite allein betrachtet"]
+        },
+        {
+            "frage": "Warum darf man \\((r-1)\\cdot x_3=4\\) nicht ohne Fallunterscheidung durch \\(r-1\\) teilen?",
+            "antworten": ["Für \\(r=1\\) wäre das eine Division durch 0", "Weil \\(r\\) negativ sein kann", "Weil \\(x_3\\) dann 0 wäre", "Man darf immer durch \\(r-1\\) teilen"],
+            "fehler": ["Vorzeichen ist für die Division unerheblich", "Ergebnis der Division falsch gedeutet", "Sonderfall übersehen"]
+        },
+        {
+            "frage": "In der Stufenform eines LGS lautet die letzte Zeile \\(0\\cdot x_3=r-4\\). Für welche \\(r\\) ist das LGS lösbar?",
+            "antworten": ["nur für \\(r=4\\)", "für alle \\(r\\)", "für kein \\(r\\)", "nur für \\(r=0\\)"],
+            "fehler": ["rechte Seite nicht beachtet", "Fall \\(0=0\\) übersehen", "Koeffizient statt rechter Seite null gesetzt"]
+        },
+        {
+            "frage": "Die letzte Zeile der Stufenform lautet \\((r-2)(r+1)\\cdot x_3=1\\). Für welche \\(r\\) gibt es keine Lösung?",
+            "antworten": ["\\(r=2\\) und \\(r=-1\\)", "nur \\(r=2\\)", "\\(r=-2\\) und \\(r=1\\)", "nur \\(r=-1\\)"],
+            "fehler": ["einen Faktor vergessen", "Vorzeichenfehler beim Nullsetzen", "einen Faktor vergessen"]
+        },
+        {
+            "frage": "Ein Koeffizient des LGS enthält den Parameter \\(r\\). Wie wird \\(r\\) im Gauß-Algorithmus behandelt?",
+            "antworten": ["wie eine Zahl mitgeführt", "vorher \\(r=0\\) gesetzt", "die Zeile mit \\(r\\) gestrichen", "die Zeile durch \\(r\\) geteilt"],
+            "fehler": ["Sonderfall statt allgemeiner Fall untersucht", "Information verworfen", "Division ohne Fallunterscheidung"]
+        }
+    ]
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}-x_{2}+x_{3}&=1\\\\x_{1}+x_{2}&=5\\\\2x_{1}-4x_{2}+(7-r)x_{3}&=-5\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-2$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}+x_{2}+x_{3}&=1\\\\-x_{1}+x_{3}&=-5\\\\2x_{1}+x_{2}+(r-5)x_{3}&=6\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-4$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=5:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}-3x_{2}-x_{3}&=-2\\\\-2x_{1}+7x_{2}+x_{3}&=7\\\\2x_{1}-7x_{2}+(r-3)x_{3}&=-r-9\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-2$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=2:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}+x_{2}+2x_{3}&=2\\\\-2x_{1}-4x_{2}-2x_{3}&=-2\\\\x_{1}-x_{2}+(1-r)x_{3}&=2r+10\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-2$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-3:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}-2x_{2}+2x_{3}&=4\\\\2x_{1}-5x_{2}+5x_{3}&=8\\\\-x_{1}+x_{2}+(2r+9)x_{3}&=-r-3\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=5$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-5:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}-3x_{2}+2x_{3}&=2\\\\x_{1}-2x_{2}+4x_{3}&=7\\\\-x_{1}+4x_{2}+(2r+8)x_{3}&=-r-1\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=2$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-4:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}+2x_{2}-x_{3}&=4\\\\2x_{1}+6x_{2}+x_{3}&=5\\\\x_{1}-2x_{2}+(r-8)x_{3}&=6\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-2$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}-x_{1}+2x_{2}+3x_{3}&=0\\\\x_{1}-4x_{3}&=5\\\\-2x_{1}+8x_{2}+(2r+2)x_{3}&=10\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-3$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}-x_{1}+2x_{2}+3x_{3}&=5\\\\-2x_{1}+5x_{2}+5x_{3}&=8\\\\-2x_{1}+5x_{2}+(6-r)x_{3}&=5\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-3$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}+3x_{2}-2x_{3}&=5\\\\-2x_{1}-4x_{2}+7x_{3}&=-4\\\\-x_{1}-x_{2}+(r+3)x_{3}&=3-r\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=0$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=2:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}-3x_{2}+x_{3}&=-6\\\\2x_{1}-8x_{2}+x_{3}&=-6\\\\-x_{1}+5x_{2}+(1-r)x_{3}&=7-r\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-3$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}+3x_{2}+2x_{3}&=0\\\\-x_{1}-4x_{2}&=-2\\\\-x_{1}-4x_{2}+(r+5)x_{3}&=r+3\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=3$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-5:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}2x_{1}-3x_{3}&=4\\\\-2x_{1}-x_{2}+x_{3}&=-5\\\\2x_{1}+x_{2}+(r+1)x_{3}&=7\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=2$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-2:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}2x_{1}+3x_{2}-2x_{3}&=6\\\\4x_{1}+7x_{2}-5x_{3}&=10\\\\2x_{1}+5x_{2}+(2r-12)x_{3}&=r-2\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-3$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}2x_{1}+x_{2}-3x_{3}&=3\\\\4x_{1}+x_{2}-4x_{3}&=6\\\\2x_{1}+2x_{2}+(r-4)x_{3}&=7-r\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=1$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-1:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}-x_{3}&=2\\\\-x_{1}+x_{2}+4x_{3}&=-6\\\\-x_{1}-2x_{2}-(r+7)x_{3}&=4-r\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-5$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-2:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}+3x_{2}+2x_{3}&=-1\\\\2x_{1}+4x_{2}+3x_{3}&=4\\\\2x_{1}+4x_{2}+(2r+7)x_{3}&=10\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=4$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-2:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}-3x_{2}+x_{3}&=0\\\\x_{1}-4x_{2}-x_{3}&=1\\\\x_{1}-2x_{2}+(8-r)x_{3}&=-1\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=-4$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=5:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}x_{1}+x_{2}+x_{3}&=1\\\\2x_{1}+3x_{2}+4x_{3}&=-1\\\\-x_{1}-2x_{2}+(r-1)x_{3}&=-3\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=4$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-2:0}",
+      "{1:MC:~=keine Lösung~genau eine Lösung~unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist das folgende lineare Gleichungssystem mit dem Parameter $r \\in \\mathbb{R}$: \\( \\begin{align}-x_{1}-3x_{2}-x_{3}&=-2\\\\-2x_{1}-7x_{2}-x_{3}&=-2\\\\-2x_{1}-5x_{2}+(2r+5)x_{3}&=-6\\\\ \\end{align} \\)",
+    "fragen": [
+      "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+      "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+      "Geben Sie an, wie viele Lösungen das LGS für $r=0$ besitzt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-4:0}",
+      "{1:MC:~keine Lösung~genau eine Lösung~=unendlich viele Lösungen}",
+      "{1:MC:~keine Lösung~=genau eine Lösung~unendlich viele Lösungen}"
+    ]
+  }
+]

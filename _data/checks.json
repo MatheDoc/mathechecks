@@ -2440,6 +2440,10 @@
             {
                 "cue": "Rückwärtseinsetzen",
                 "response": "Gleichungen nacheinander lösen"
+            },
+            {
+                "cue": "Diagonalform",
+                "response": "Gauß nach oben fortsetzen, bis jede Zeile nur noch eine Variable enthält; Lösung rechts vom Strich ablesen"
             }
         ]
     },
@@ -2449,40 +2453,12 @@
         "LernbereichAnzeigename": "Lineare Gleichungssysteme",
         "Nummer": 3,
         "check_id": "lineare-algebra__lineare-gleichungssysteme__03",
-        "Ich kann": "eindeutig lösbare lineare Gleichungssysteme mit 4 Unbekannten und 4 Gleichungen lösen.",
-        "Sammlung": "lgs-loesen-4x4",
-        "Schlagwort": "LGS 4x4",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-lineare-gleichungssysteme-03",
-        "questionOrder": "fixed",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Gauß-Algorithmus",
-                "response": "schrittweise auf obere Dreiecksform umformen"
-            },
-            {
-                "cue": "elementare Zeilenumformungen",
-                "response": "Zeilenvielfache addieren, evtl. Zeilen tauschen"
-            },
-            {
-                "cue": "Rückwärtseinsetzen",
-                "response": "Gleichungen nacheinander lösen"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "lineare-gleichungssysteme",
-        "LernbereichAnzeigename": "Lineare Gleichungssysteme",
-        "Nummer": 4,
-        "check_id": "lineare-algebra__lineare-gleichungssysteme__04",
         "video": "XSmn5cIhXp8",
-        "Ich kann": "mehrdeutig lösbare lineare Gleichungssysteme mit einem Parameter lösen.",
+        "Ich kann": "lineare Gleichungssysteme mit unendlich vielen Lösungen lösen und die Lösung mit einem Parameter angeben.",
         "Sammlung": "lgs-parameter",
         "Schlagwort": "LGS mit Parameter",
         "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-lineare-gleichungssysteme-04",
+        "skript_anchor": "check-lineare-algebra-lineare-gleichungssysteme-03",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
@@ -2497,6 +2473,10 @@
             {
                 "cue": "Rückwärtseinsetzen",
                 "response": "Gleichungen in Abhängigkeit von $t$ nacheinander lösen"
+            },
+            {
+                "cue": "Lösungsvektor",
+                "response": "$\\vec x = \\vec a + t\\cdot \\vec b$: konstante Anteile in $\\vec a$, Faktoren von $t$ in $\\vec b$"
             }
         ]
     },
@@ -2504,14 +2484,14 @@
         "Gebiet": "lineare-algebra",
         "Lernbereich": "lineare-gleichungssysteme",
         "LernbereichAnzeigename": "Lineare Gleichungssysteme",
-        "Nummer": 5,
-        "check_id": "lineare-algebra__lineare-gleichungssysteme__05",
+        "Nummer": 4,
+        "check_id": "lineare-algebra__lineare-gleichungssysteme__04",
         "video": "Pxyj4ptqjqk",
         "Ich kann": "mit Hilfe des Rang-Kriteriums die Anzahl der Lösungen eines linearen Gleichungssystems bestimmen.",
         "Sammlung": "lgs-rangkriterium",
         "Schlagwort": "Rangkriterium",
         "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-lineare-gleichungssysteme-05",
+        "skript_anchor": "check-lineare-algebra-lineare-gleichungssysteme-04",
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
@@ -2538,6 +2518,38 @@
             {
                 "cue": "$rg(A) = rg(A|y) < n$",
                 "response": "unendlich viele Lösungen"
+            }
+        ]
+    },
+    {
+        "Gebiet": "lineare-algebra",
+        "Lernbereich": "lineare-gleichungssysteme",
+        "LernbereichAnzeigename": "Lineare Gleichungssysteme",
+        "Nummer": 5,
+        "check_id": "lineare-algebra__lineare-gleichungssysteme__05",
+        "Ich kann": "die Lösbarkeit eines linearen Gleichungssystems in Abhängigkeit von einem Parameter untersuchen.",
+        "Sammlung": "lgs-parameterabhaengig",
+        "Schlagwort": "Parameterabhängige LGS",
+        "Flashtyp": "gruppiert",
+        "skript_anchor": "check-lineare-algebra-lineare-gleichungssysteme-05",
+        "questionOrder": "fixed",
+        "tippOrder": "fixed",
+        "Tipps": [
+            {
+                "cue": "1. Schritt",
+                "response": "Gauß-Algorithmus durchführen, den Parameter wie eine Zahl mitführen"
+            },
+            {
+                "cue": "2. Schritt",
+                "response": "letzte Zeile in der Form $a \\cdot x_3 = b$ betrachten, $a$ und $b$ hängen vom Parameter ab"
+            },
+            {
+                "cue": "3. Schritt",
+                "response": "$a \\neq 0$: genau eine Lösung; $a = 0$ und $b \\neq 0$: keine Lösung; $a = b = 0$: unendlich viele Lösungen"
+            },
+            {
+                "cue": "Beachte",
+                "response": "nicht durch einen Term mit Parameter teilen, ohne den Fall „Term $= 0$“ getrennt zu prüfen"
             }
         ]
     },

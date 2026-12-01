@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/beispiele/05-lgs-rangkriterium.html
+permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/beispiele/04-lgs-rangkriterium.html
 ---
 Gegeben ist die bereits in Zeilenstufenform vorliegende erweiterte Koeffizientenmatrix
 

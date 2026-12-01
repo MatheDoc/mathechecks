@@ -30,13 +30,15 @@ Mit dem Zinsfaktor lässt sich ein Jahr Verzinsung als eine einzige Multiplikati
 
 ## Die Zinseszinsformel
 
+### Die Zinseszinsformel anwenden und umstellen
+
 Im Zentrum dieses Lernbereichs steht die **Zinseszinsformel**:
 
 $$
 K_n = K_0 \cdot q^n
 $$
 
-Das folgende Widget zeigt die Herleitung dieser Formelam Zeitstrahl (voreingestellt ist Lenas Anlage): Über jedem Jahr steht das Kapital, darunter die Zinsen und der Zinsfaktor, mit dem von einem Jahr zum nächsten multipliziert wird. Der große Bogen fasst alle $n$ Jahresschritte zu einer einzigen Multiplikation mit $q^n$ zusammen.
+Das folgende Widget zeigt die Herleitung dieser Formel am Zeitstrahl (voreingestellt ist Lenas Anlage): Über jedem Jahr steht das Kapital, darunter die Zinsen und der Zinsfaktor, mit dem von einem Jahr zum nächsten multipliziert wird. Der große Bogen fasst alle $n$ Jahresschritte zu einer einzigen Multiplikation mit $q^n$ zusammen.
 
 {% include widgets/widget-zinseszins-herleitung.html %}
 
@@ -46,15 +48,25 @@ $$
 K_6 = 3\,000 \cdot 1{,}03^6 \approx 3\,000 \cdot 1{,}1941 \approx 3\,582{,}16\,\text{€}
 $$
 
+Ist nicht $K_n$, sondern eine andere Größe gesucht, wird die Formel nach ihr umgestellt:
+
+- $K_0$ gesucht: durch $q^n$ teilen. Damit Lena in sechs Jahren 4 000 € hat, müsste sie heute $\frac{4\,000}{1{,}03^6} \approx 3\,349{,}94$ € anlegen.
+- $p$ gesucht: durch $K_0$ teilen und die $n$-te Wurzel ziehen, das liefert $q$ und damit $p$. Sollen aus 3 000 € in sechs Jahren 3 600 € werden, ist $q = \sqrt[6]{1{,}2} \approx 1{,}0309$, also ein Zinssatz von gut 3,09 %.
+- $n$ gesucht: durch $K_0$ teilen und logarithmieren. Aus $1{,}03^n = \frac{4\,000}{3\,000}$ folgt $n \approx 9{,}73$: Weil die Zinsen am Jahresende gutgeschrieben werden, hat Lena nach zehn Jahren mehr als 4 000 €.
+
 {% include check-anker.html nummer="1" %}
 
-## Sachaufgaben zur Zinseszinsrechnung
+### Sachaufgaben zur Zinseszinsrechnung
 
 In Textaufgaben steht die gesuchte Größe nicht dabei. Deshalb ist zunächst zu klären, welche Werte gegeben sind und welche Größe gesucht ist. Hierbei helfen Signalwörter: „Kapital nach $n$ Jahren“ → $K_n$, „heute anlegen“ → $K_0$, „nach wie vielen Jahren“ → $n$, „mit welchem Zinssatz“ → $p$.
 
+Bei Lena könnte gefragt sein: „Nach wie vielen Jahren hat sich das Geld verdoppelt?“ Gegeben sind $K_0 = 3\,000$ € und $p = 3$, gesucht ist $n$ mit $K_n = 6\,000$ €. Aus $3\,000 \cdot 1{,}03^n = 6\,000$ folgt $1{,}03^n = 2$ und $n \approx 23{,}45$: Nach 24 Jahren hat sich Lenas Geld verdoppelt. Das Anfangskapital kürzt sich dabei heraus – bei 3 % verdoppelt sich jeder Betrag in dieser Zeit.
+
 {% include check-anker.html nummer="2" %}
 
-## Zinssatzwechsel
+## Zinsphasen und Zahlungszeitpunkte
+
+### Zinssatzwechsel
 
 Lenas Bank bietet eine Alternative an: in den ersten zwei Jahren 2 %, danach vier Jahre lang 3,5 %. Die Laufzeit zerfällt damit in zwei Zinsphasen mit eigenem Zinsfaktor:
 
@@ -94,7 +106,7 @@ Das Alternativangebot bringt also fast genau so viel wie die durchgehenden 3 % (
 
 {% include check-anker.html nummer="3" %}
 
-## Kapitalvergleich
+### Kapitalvergleich
 
 Lenas Tante möchte ebenfalls etwas beisteuern und stellt drei Varianten zur Wahl: 3 000 € sofort, oder 1 500 € sofort und 1 900 € in vier Jahren, oder 3 600 € in sechs Jahren. Welches Angebot ist am meisten wert?
 

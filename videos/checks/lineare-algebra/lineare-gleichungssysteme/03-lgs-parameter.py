@@ -1,4 +1,4 @@
-"""Check 04 – LGS mit Parameter.
+"""Check 03 – LGS mit Parameter.
 
 Kernidee: Der Gauß-Algorithmus liefert eine Nullzeile, also 0 = 0. Damit ist x_3 frei wählbar: x_3 = t,
 dann rückwärts einsetzen mit t. Jedes t liefert eine Lösung.

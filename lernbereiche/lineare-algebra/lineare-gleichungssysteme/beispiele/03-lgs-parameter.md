@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/beispiele/04-lgs-parameter.html
+permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/beispiele/03-lgs-parameter.html
 ---
 Gegeben ist das folgende LGS:
 

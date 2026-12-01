@@ -25,7 +25,9 @@ Zwei Dinge muss Jonas mit seiner Bank klären:
 
 Vorschüssige Größen werden mit einem Querstrich gekennzeichnet: $\overline{R}_n$, $\overline{R}_0$.
 
-## Rentenendwert
+## Rentenendwert und Rentenbarwert
+
+### Rentenendwert
 
 Wie viel Guthaben hat Jonas nach fünf Jahren, wenn er nachschüssig zahlt? Die erste Rate wird am Ende des ersten Jahres eingezahlt und danach noch vier Jahre verzinst, die zweite drei Jahre, … , die fünfte gar nicht mehr. Jede Rate wird also einzeln mit der Zinseszinsformel aufgezinst:
 
@@ -74,7 +76,7 @@ Beim Rechnen werden die bekannten Werte eingesetzt und anschließend nach der ve
 
 {% include check-anker.html nummer="1" %}
 
-## Rentenbarwert
+### Rentenbarwert
 
 Jonas' Tante macht ein Angebot: Statt dass er fünf Jahre lang spart, gibt sie ihm heute einmalig 5 600 €. Ist das mehr oder weniger wert als sein Sparplan? Um das zu vergleichen, wird gefragt, welcher Betrag heute angelegt werden müsste, damit daraus alle fünf Raten gezahlt werden könnten – das ist der **Rentenbarwert**. Dazu muss der Rentenendwert nur auf den Zeitpunkt $0$ abgezinst werden, genau wie eine Einmalzahlung mit der Zinseszinsformel:
 
@@ -96,7 +98,9 @@ Der Barwert unterscheidet sich vom Endwert nur durch den zusätzlichen Faktor $q
 
 {% include check-anker.html nummer="2" %}
 
-## Die vier Rentenformeln im Überblick
+### Sachaufgaben zur Rentenrechnung
+
+In Sachaufgaben entscheidet der Text, welche der vier Rentenformeln gebraucht wird:
 
 | | Endwert (Ende der Laufzeit) | Barwert (heute) |
 |---|---|---|
@@ -105,9 +109,7 @@ Der Barwert unterscheidet sich vom Endwert nur durch den zusätzlichen Faktor $q
 
 Merkhilfe: Der Querstrich steht für vorschüssig – jede Rate wird ein Jahr länger verzinst, deshalb der zusätzliche Faktor $q$ im Zähler. Der Barwert entsteht aus dem Endwert durch Abzinsen, deshalb steht beim Barwert zusätzlich $q^n$ im Nenner.
 
-## Sachaufgaben zur Rentenrechnung
-
-In Sachaufgaben entscheidet der Text, welche der vier Formeln gebraucht wird. Drei Fragen sind zu klären:
+Drei Fragen sind zu klären:
 
 1. Wann wird gezahlt? Jahresanfang → vorschüssig, Jahresende → nachschüssig.
 2. Zu welchem Zeitpunkt wird bewertet? Guthaben am Ende → Endwert, heute nötiger oder angelegter Betrag → Barwert.
@@ -117,7 +119,9 @@ Bei Jonas könnte zum Beispiel gefragt sein, wie lange er 1 200 € nachschüssi
 
 {% include check-anker.html nummer="3" %}
 
-## Kapitalauf- und -abbau
+## Startkapital und Raten kombinieren
+
+### Kapitalauf- und -abbau
 
 Jonas hat bereits 800 € auf dem Konto, bevor er mit den Einzahlungen beginnt. Dieses Startkapital wächst fünf Jahre lang mit Zinseszins, während gleichzeitig die Raten dazukommen. Beide Anteile werden getrennt bewertet und addiert – Zinseszins- und Rentenendwertformel werden kombiniert:
 
@@ -133,13 +137,23 @@ Einzahlungen erhöhen das Kapital ($+$, **Kapitalaufbau**), Entnahmen verringern
 
 {% include check-anker.html nummer="4" %}
 
-## Sachaufgaben zum Kapitalauf- und -abbau
+### Sachaufgaben zum Kapitalauf- und -abbau
 
 Typische Fragen sind „Wie hoch ist das Guthaben nach $n$ Jahren?“ oder „Wie lange reicht das Kapital bei jährlicher Entnahme?“ (Kapitalabbau mit $E_n = 0$). Entscheidend ist, die Kombination zu erkennen: ein Startkapital *und* regelmäßige Zahlungen.
 
+Angenommen, Jonas lässt seine 7 212,72 € nach den fünf Jahren auf dem Konto und entnimmt jeweils am Jahresende 1 000 € für Versicherung und Wartung seines Autos. Wie lange reicht das Geld? Gesucht ist $n$ mit $E_n = 0$:
+
+$$
+0 = 7\,212{,}72 \cdot 1{,}025^n - \frac{1\,000 \cdot (1{,}025^n - 1)}{0{,}025}
+$$
+
+Ausklammern von $1{,}025^n$ liefert $1{,}025^n \approx 1{,}22$ und $n \approx 8{,}05$: Das Kapital reicht für acht volle Entnahmen, im neunten Jahr bleibt nur noch ein kleiner Rest.
+
 {% include check-anker.html nummer="5" %}
 
-## Kapitalvergleich
+## Angebote vergleichen
+
+### Kapitalvergleich
 
 Die Tante überlegt es sich noch einmal und stellt Jonas drei Varianten zur Wahl:
 
@@ -156,5 +170,7 @@ B_C = R_0 \approx 5\,574{,}99\,\text{€}.
 $$
 
 Als Empfänger wählt Jonas das Angebot mit dem höchsten Barwert, also B – obwohl C mit insgesamt 6 000 € die größte Summe verspricht.
+
+Beginnt eine Rente erst später, wird ihr Rentenbarwert zunächst auf den Zeitpunkt vor der ersten Rate bezogen und anschließend zusätzlich abgezinst. Würde die Tante die fünf Raten erst ab dem Ende des dritten Jahres zahlen, läge der Rentenbarwert am Ende des zweiten Jahres; heute wäre Angebot C dann nur noch $\frac{5\,574{,}99}{1{,}025^2} \approx 5\,306{,}36$ € wert.
 
 {% include check-anker.html nummer="6" %}

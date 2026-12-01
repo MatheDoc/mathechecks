@@ -1,4 +1,4 @@
-"""Check 05 – Rangkriterium.
+"""Check 04 – Rangkriterium.
 
 Kernidee: Zeilen zählen, die nicht nur Nullen enthalten: links vom Strich (rg(A)) und mit der Spalte hinter
 dem Strich (rg(A|y)); das Ergebnis mit n, der Anzahl der Spalten von A, vergleichen. Jeder Fall wird an der

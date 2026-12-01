@@ -1090,541 +1090,6 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie viele Spalten hat die erweiterte Koeffizientenmatrix eines 4×4-LGS?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(5\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Spalte der rechten Seiten vergessen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Zeilen und Spalten addiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(16\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Anzahl der Koeffizienten gezählt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-02</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Bei einem 4×4-LGS: Wie viele Einträge müssen unter dem ersten Pivot null werden?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur letzte Zeile berücksichtigt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>3×3-Struktur angenommen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Pivot selbst mitgezählt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-03</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Bei einem 4×4-LGS ist die erste Spalte unter dem Pivot eliminiert. Welches Teilsystem bleibt für die nächste Stufe?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ein 3×3-System in \(x_2,x_3,x_4\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein 2×2-System in \(x_3,x_4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Eine Eliminationsstufe übersprungen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein 3×3-System in \(x_1,x_2,x_3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Bereits eliminierte Variable beibehalten</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein 4×4-System ohne rechte Seiten</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Rechte Seiten fälschlich entfernt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Bei einem 4×4-LGS: Wie viele Einträge werden unter dem zweiten Pivot in Spalte 2 eliminiert?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur die letzte Zeile berücksichtigt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Erste Eliminationsstufe wiederholt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Pivot und obere Zeile mitgezählt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-05</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Nach den ersten beiden Eliminationsstufen steht unter dem dritten Pivot noch ein Eintrag. Wo liegt er?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>In Zeile IV, Spalte 3</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>In Zeile III, Spalte 4</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Eintrag rechts statt unterhalb des Pivots gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>In Zeile II, Spalte 3</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Dritten Pivot selbst gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>In Zeile IV, Spalte 4</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Diagonaleintrag statt zu eliminierendem Eintrag gewählt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-06</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(III=(0\;0\;1\;1\mid3)\) und \(IV=(0\;0\;2\;3\mid8)\). Was ergibt \(IV-2III\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((0\;0\;0\;1\mid2)\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;0\;0\;2\mid5)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Zeile III nur einmal subtrahiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;0\;1\;2\mid5)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Faktor 2 nicht auf alle Einträge angewendet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;0\;0\;1\mid8)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Rechte Seite nicht umgeformt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-07</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstruktur kennzeichnet die obere Dreiecksform eines 4×4-LGS?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Unter den vier Diagonaleinträgen stehen insgesamt sechs Nullen.</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Unter den Diagonaleinträgen stehen insgesamt drei Nullen.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur letzte Eliminationsstufe gezählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur in der ersten Spalte stehen Nullen.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur erste Eliminationsstufe beschrieben</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Auch oberhalb der Diagonalen müssen alle Einträge null sein.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Reduzierte Zeilenstufenform mit Dreiecksform verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-08</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Die vierte Zeile lautet \(2x_4=6\). Welcher Wert wird beim Rückwärtseinsetzen zuerst bestimmt?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_4=3\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_3=3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>3×3-Rückwärtseinsetzen angenommen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_4=4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Falsch dividiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Mit der ersten Variable begonnen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-09</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_3+x_4=5\) und \(x_4=3\). Wie groß ist \(x_3\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>3 addiert statt subtrahiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenfehler</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Bekannten Wert nicht eingesetzt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__03-10</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>In welcher Reihenfolge werden die Variablen aus einer 4-zeiligen oberen Dreiecksform bestimmt?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_4,x_3,x_2,x_1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_3,x_2,x_1,x_4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Mit der dritten statt der letzten Zeile begonnen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1,x_2,x_3,x_4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorwärtseinsetzen statt Rückwärtseinsetzen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_4,x_2,x_3,x_1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Zeilenreihenfolge beim Rückwärtseinsetzen vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="category">
-    <category>
-      <text>$course$/lineare-algebra/lineare-gleichungssysteme/lineare-algebra__lineare-gleichungssysteme__04</text>
-    </category>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-01</text>
-    </name>
-    <questiontext format="html">
       <text><![CDATA[<p>Beim Gauß-Algorithmus entsteht die Zeile \(0=0\). Was bedeutet sie?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
@@ -1675,7 +1140,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-02</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Ein lösbares LGS mit drei Variablen hat nur zwei Pivotzeilen. Welche Festlegung ist möglich?</p>]]></text>
@@ -1728,7 +1193,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-03</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Wertemenge ist für einen freien Parameter \(t\) vorgesehen?</p>]]></text>
@@ -1781,7 +1246,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-04</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(-x_2-t=-2\). Welche Darstellung von \(x_2\) ist richtig?</p>]]></text>
@@ -1834,7 +1299,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-05</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(x_1+x_2+2x_3=5\), \(x_2=2-t\) und \(x_3=t\). Wie lautet \(x_1\)?</p>]]></text>
@@ -1887,7 +1352,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-06</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Lösungsdarstellung gehört zu \(x_1=3-t\), \(x_2=2-t\), \(x_3=t\)?</p>]]></text>
@@ -1940,7 +1405,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-07</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \((x_1,x_2,x_3)=(3-t,2-t,t)\) wird \(t=1\) gewählt. Welcher Lösungspunkt entsteht?</p>]]></text>
@@ -1993,7 +1458,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-08</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Ein lösbares LGS mit drei Variablen besitzt zwei Pivotvariablen. Wie viele freie Parameter werden benötigt?</p>]]></text>
@@ -2046,7 +1511,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-09</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Beim Gauß-Algorithmus entsteht die Zeile \(0=3\). Welche Folgerung ist richtig?</p>]]></text>
@@ -2099,7 +1564,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__04-10</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__03-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(x_1+x_3=4\) und \(x_3=t\). Wie lautet \(x_1\)?</p>]]></text>
@@ -2152,12 +1617,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/lineare-algebra/lineare-gleichungssysteme/lineare-algebra__lineare-gleichungssysteme__05</text>
+      <text>$course$/lineare-algebra/lineare-gleichungssysteme/lineare-algebra__lineare-gleichungssysteme__04</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-01</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Koeffizientenmatrix in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist \(rg(A)\)?</p>]]></text>
@@ -2210,7 +1675,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-02</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>In \((A\mid y)\) tritt die Zeile \((0\;0\mid1)\) auf. Wie wirkt sie auf die Ränge?</p>]]></text>
@@ -2263,7 +1728,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-03</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Die Koeffizientenmatrix \(A\) hat vier Spalten. Wie groß ist die Variablenanzahl \(n\)?</p>]]></text>
@@ -2316,7 +1781,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-04</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Rangbedingung bedeutet: genau eine Lösung?</p>]]></text>
@@ -2369,7 +1834,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-05</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Rangbedingung bedeutet: unendlich viele Lösungen?</p>]]></text>
@@ -2422,7 +1887,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-06</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Rangbedingung bedeutet: keine Lösung?</p>]]></text>
@@ -2475,7 +1940,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-07</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(rg(A)=3\), \(rg(A\mid y)=3\) und \(n=3\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
@@ -2528,7 +1993,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-08</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(rg(A)=2\), \(rg(A\mid y)=2\) und \(n=4\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
@@ -2581,7 +2046,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-09</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(rg(A)=2\) und \(rg(A\mid y)=3\). Welche Folgerung ist richtig?</p>]]></text>
@@ -2634,7 +2099,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>lineare-algebra__lineare-gleichungssysteme__05-10</text>
+      <text>lineare-algebra__lineare-gleichungssysteme__04-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Ein LGS hat drei Variablen und es gilt \(rg(A)=rg(A\mid y)=2\). Welche Aussage ist richtig?</p>]]></text>
@@ -2682,6 +2147,541 @@
       <text><![CDATA[<p>Ohne die Anzahl der Gleichungen ist keine Aussage möglich.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Rangkriterium liefert bereits eine eindeutige Folgerung</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/lineare-algebra/lineare-gleichungssysteme/lineare-algebra__lineare-gleichungssysteme__05</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In der Stufenform eines LGS mit drei Unbekannten lautet die letzte Zeile \((r-3)\cdot x_3=5\). Für welches \(r\) hat das LGS keine Lösung?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(r=3\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(r=5\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>rechte Seite statt Koeffizient null gesetzt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(r=-3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichenfehler beim Nullsetzen von \(r-3\)</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>für kein \(r\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fall \(0=5\) übersehen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In der Stufenform eines LGS mit drei Unbekannten lautet die letzte Zeile \((r-3)\cdot x_3=5\). Wie viele Lösungen hat das LGS für \(r=4\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>genau eine Lösung</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>keine Lösung</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fall \(r=3\) mit \(r=4\) verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>unendlich viele Lösungen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Parameter mit freiem Parameter \(t\) verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>zwei Lösungen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>lineares LGS kann nicht genau zwei Lösungen haben</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-03</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In der Stufenform eines LGS mit drei Unbekannten lautet die letzte Zeile \((r+2)\cdot x_3=r+2\). Wie viele Lösungen hat das LGS für \(r=-2\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>unendlich viele Lösungen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>keine Lösung</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\(0=0\) als Widerspruch gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>genau eine Lösung</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>durch \(r+2=0\) geteilt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>zwei Lösungen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>lineares LGS kann nicht genau zwei Lösungen haben</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In der Stufenform lautet die letzte Zeile \((r+2)\cdot x_3=r+2\). Was folgt für \(r\neq-2\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(x_3=1\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x_3=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Division falsch ausgeführt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x_3=r+2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>nur eine Seite durch \(r+2\) geteilt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>das LGS hat keine Lösung</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fall \(r=-2\) auf alle \(r\) übertragen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-05</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Die letzte Zeile der Stufenform lautet \(a\cdot x_3=b\). Wann hat das LGS keine Lösung?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(a=0\) und \(b\neq0\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a\neq0\) und \(b=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Rollen von \(a\) und \(b\) vertauscht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=0\) und \(b=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fall unendlich vieler Lösungen gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(b=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Bedingung an \(a\) vergessen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Die letzte Zeile der Stufenform lautet \(a\cdot x_3=b\). Wann hat das LGS unendlich viele Lösungen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(a=0\) und \(b=0\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=0\) und \(b\neq0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fall ohne Lösung gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a\neq0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fall genau einer Lösung gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(b\neq0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>rechte Seite allein betrachtet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-07</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Warum darf man \((r-1)\cdot x_3=4\) nicht ohne Fallunterscheidung durch \(r-1\) teilen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Für \(r=1\) wäre das eine Division durch 0</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Weil \(r\) negativ sein kann</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen ist für die Division unerheblich</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Weil \(x_3\) dann 0 wäre</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Ergebnis der Division falsch gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Man darf immer durch \(r-1\) teilen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Sonderfall übersehen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In der Stufenform eines LGS lautet die letzte Zeile \(0\cdot x_3=r-4\). Für welche \(r\) ist das LGS lösbar?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>nur für \(r=4\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>für alle \(r\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>rechte Seite nicht beachtet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>für kein \(r\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fall \(0=0\) übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>nur für \(r=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Koeffizient statt rechter Seite null gesetzt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Die letzte Zeile der Stufenform lautet \((r-2)(r+1)\cdot x_3=1\). Für welche \(r\) gibt es keine Lösung?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(r=2\) und \(r=-1\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>nur \(r=2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>einen Faktor vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(r=-2\) und \(r=1\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichenfehler beim Nullsetzen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>nur \(r=-1\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>einen Faktor vergessen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>lineare-algebra__lineare-gleichungssysteme__05-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Ein Koeffizient des LGS enthält den Parameter \(r\). Wie wird \(r\) im Gauß-Algorithmus behandelt?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>wie eine Zahl mitgeführt</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>vorher \(r=0\) gesetzt</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Sonderfall statt allgemeiner Fall untersucht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>die Zeile mit \(r\) gestrichen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Information verworfen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>die Zeile durch \(r\) geteilt</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Division ohne Fallunterscheidung</p>]]></text>
       </feedback>
     </answer>
   </question>
