@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Wie viele Spalten hat die erweiterte Koeffizientenmatrix eines 4×4-LGS?",
-            "antworten": ["\\(5\\)", "\\(4\\)", "\\(8\\)", "\\(16\\)"],
-            "fehler": ["Spalte der rechten Seiten vergessen", "Zeilen und Spalten addiert", "Anzahl der Koeffizienten gezählt"]
+            "frage": "Beim Gauß-Algorithmus entsteht die Zeile \\(0=0\\). Was bedeutet sie?",
+            "antworten": ["Die Zeile liefert keine zusätzliche Bedingung.", "Das LGS hat keine Lösung.", "Alle Variablen sind 0.", "Das LGS ist eindeutig lösbar."],
+            "fehler": ["Identität mit Widerspruch verwechselt", "Nullzeile als Variablenwert gedeutet", "Eindeutigkeit folgt nicht aus einer Nullzeile"]
         },
         {
-            "frage": "Bei einem 4×4-LGS: Wie viele Einträge müssen unter dem ersten Pivot null werden?",
-            "antworten": ["\\(3\\)", "\\(1\\)", "\\(2\\)", "\\(4\\)"],
-            "fehler": ["Nur letzte Zeile berücksichtigt", "3×3-Struktur angenommen", "Pivot selbst mitgezählt"]
+            "frage": "Ein lösbares LGS mit drei Variablen hat nur zwei Pivotzeilen. Welche Festlegung ist möglich?",
+            "antworten": ["\\(x_3=t\\)", "\\(x_3=0\\) zwingend", "\\(x_1=x_2=x_3\\)", "\\(t=0\\) zwingend"],
+            "fehler": ["Freie Variable unnötig festgelegt", "Gleichheit der Variablen folgt nicht", "Parameter darf beliebige Werte annehmen"]
         },
         {
-            "frage": "Bei einem 4×4-LGS ist die erste Spalte unter dem Pivot eliminiert. Welches Teilsystem bleibt für die nächste Stufe?",
-            "antworten": ["Ein 3×3-System in \\(x_2,x_3,x_4\\)", "Ein 2×2-System in \\(x_3,x_4\\)", "Ein 3×3-System in \\(x_1,x_2,x_3\\)", "Ein 4×4-System ohne rechte Seiten"],
-            "fehler": ["Eine Eliminationsstufe übersprungen", "Bereits eliminierte Variable beibehalten", "Rechte Seiten fälschlich entfernt"]
+            "frage": "Welche Wertemenge ist für einen freien Parameter \\(t\\) vorgesehen?",
+            "antworten": ["\\(t\\in\\mathbb{R}\\)", "\\(t>0\\)", "\\(t\\in\\{0,1\\}\\)", "\\(t=1\\)"],
+            "fehler": ["Parameter unnötig auf positive Werte beschränkt", "Parameter unnötig auf zwei Werte beschränkt", "Parameter unnötig festgelegt"]
         },
         {
-            "frage": "Bei einem 4×4-LGS: Wie viele Einträge werden unter dem zweiten Pivot in Spalte 2 eliminiert?",
-            "antworten": ["\\(2\\)", "\\(1\\)", "\\(3\\)", "\\(4\\)"],
-            "fehler": ["Nur die letzte Zeile berücksichtigt", "Erste Eliminationsstufe wiederholt", "Pivot und obere Zeile mitgezählt"]
+            "frage": "Es gilt \\(-x_2-t=-2\\). Welche Darstellung von \\(x_2\\) ist richtig?",
+            "antworten": ["\\(x_2=2-t\\)", "\\(x_2=-2-t\\)", "\\(x_2=2+t\\)", "\\(x_2=t-2\\)"],
+            "fehler": ["Vorzeichen der Konstanten falsch", "Vorzeichen von \\(t\\) falsch", "Gleichung nicht korrekt mit \\(-1\\) multipliziert"]
         },
         {
-            "frage": "Nach den ersten beiden Eliminationsstufen steht unter dem dritten Pivot noch ein Eintrag. Wo liegt er?",
-            "antworten": ["In Zeile IV, Spalte 3", "In Zeile III, Spalte 4", "In Zeile II, Spalte 3", "In Zeile IV, Spalte 4"],
-            "fehler": ["Eintrag rechts statt unterhalb des Pivots gewählt", "Dritten Pivot selbst gewählt", "Diagonaleintrag statt zu eliminierendem Eintrag gewählt"]
+            "frage": "Es gilt \\(x_1+x_2+2x_3=5\\), \\(x_2=2-t\\) und \\(x_3=t\\). Wie lautet \\(x_1\\)?",
+            "antworten": ["\\(x_1=3-t\\)", "\\(x_1=3+t\\)", "\\(x_1=7-t\\)", "\\(x_1=3-3t\\)"],
+            "fehler": ["Vorzeichen des Parameterterms falsch", "Konstante addiert statt subtrahiert", "Parameterterme falsch zusammengefasst"]
         },
         {
-            "frage": "Es gilt \\(III=(0\\;0\\;1\\;1\\mid3)\\) und \\(IV=(0\\;0\\;2\\;3\\mid8)\\). Was ergibt \\(IV-2III\\)?",
-            "antworten": ["\\((0\\;0\\;0\\;1\\mid2)\\)", "\\((0\\;0\\;0\\;2\\mid5)\\)", "\\((0\\;0\\;1\\;2\\mid5)\\)", "\\((0\\;0\\;0\\;1\\mid8)\\)"],
-            "fehler": ["Zeile III nur einmal subtrahiert", "Faktor 2 nicht auf alle Einträge angewendet", "Rechte Seite nicht umgeformt"]
+            "frage": "Welche Lösungsdarstellung gehört zu \\(x_1=3-t\\), \\(x_2=2-t\\), \\(x_3=t\\)?",
+            "antworten": ["\\((x_1,x_2,x_3)=(3-t,2-t,t)\\)", "\\((x_1,x_2,x_3)=(3+t,2-t,t)\\)", "\\((x_1,x_2,x_3)=(3-t,2+t,t)\\)", "\\((x_1,x_2,x_3)=(3-t,2-t,0)\\)"],
+            "fehler": ["Vorzeichen bei \\(x_1\\) geändert", "Vorzeichen bei \\(x_2\\) geändert", "Freie Variable festgelegt"]
         },
         {
-            "frage": "Welche Nullstruktur kennzeichnet die obere Dreiecksform eines 4×4-LGS?",
-            "antworten": ["Unter den vier Diagonaleinträgen stehen insgesamt sechs Nullen.", "Unter den Diagonaleinträgen stehen insgesamt drei Nullen.", "Nur in der ersten Spalte stehen Nullen.", "Auch oberhalb der Diagonalen müssen alle Einträge null sein."],
-            "fehler": ["Nur letzte Eliminationsstufe gezählt", "Nur erste Eliminationsstufe beschrieben", "Reduzierte Zeilenstufenform mit Dreiecksform verwechselt"]
+            "frage": "Für \\((x_1,x_2,x_3)=(3-t,2-t,t)\\) wird \\(t=1\\) gewählt. Welcher Lösungspunkt entsteht?",
+            "antworten": ["\\((2,1,1)\\)", "\\((4,3,1)\\)", "\\((2,3,1)\\)", "\\((3,2,1)\\)"],
+            "fehler": ["Parameter addiert statt subtrahiert", "Vorzeichen nur bei \\(x_2\\) falsch", "Parameter nicht in \\(x_1\\) und \\(x_2\\) eingesetzt"]
         },
         {
-            "frage": "Die vierte Zeile lautet \\(2x_4=6\\). Welcher Wert wird beim Rückwärtseinsetzen zuerst bestimmt?",
-            "antworten": ["\\(x_4=3\\)", "\\(x_3=3\\)", "\\(x_4=4\\)", "\\(x_1=3\\)"],
-            "fehler": ["3×3-Rückwärtseinsetzen angenommen", "Falsch dividiert", "Mit der ersten Variable begonnen"]
+            "frage": "Ein lösbares LGS mit drei Variablen besitzt zwei Pivotvariablen. Wie viele freie Parameter werden benötigt?",
+            "antworten": ["Einer", "Keiner", "Zwei", "Drei"],
+            "fehler": ["Eindeutigkeit angenommen", "Pivotvariablen mit freien Variablen verwechselt", "Alle Variablen als frei behandelt"]
         },
         {
-            "frage": "Es gilt \\(x_3+x_4=5\\) und \\(x_4=3\\). Wie groß ist \\(x_3\\)?",
-            "antworten": ["\\(2\\)", "\\(8\\)", "\\(-2\\)", "\\(5\\)"],
-            "fehler": ["3 addiert statt subtrahiert", "Vorzeichenfehler", "Bekannten Wert nicht eingesetzt"]
+            "frage": "Beim Gauß-Algorithmus entsteht die Zeile \\(0=3\\). Welche Folgerung ist richtig?",
+            "antworten": ["Das LGS hat keine Lösung.", "Eine Variable ist frei wählbar.", "Es gilt \\(t=3\\).", "Das LGS hat genau eine Lösung."],
+            "fehler": ["Widerspruch mit Identität verwechselt", "Rechte Seite als Parameterwert gedeutet", "Widerspruch übersehen"]
         },
         {
-            "frage": "In welcher Reihenfolge werden die Variablen aus einer 4-zeiligen oberen Dreiecksform bestimmt?",
-            "antworten": ["\\(x_4,x_3,x_2,x_1\\)", "\\(x_3,x_2,x_1,x_4\\)", "\\(x_1,x_2,x_3,x_4\\)", "\\(x_4,x_2,x_3,x_1\\)"],
-            "fehler": ["Mit der dritten statt der letzten Zeile begonnen", "Vorwärtseinsetzen statt Rückwärtseinsetzen", "Zeilenreihenfolge beim Rückwärtseinsetzen vertauscht"]
+            "frage": "Es gilt \\(x_1+x_3=4\\) und \\(x_3=t\\). Wie lautet \\(x_1\\)?",
+            "antworten": ["\\(x_1=4-t\\)", "\\(x_1=4+t\\)", "\\(x_1=t-4\\)", "\\(x_1=\\frac{4}{t}\\)"],
+            "fehler": ["Vorzeichen beim Umstellen falsch", "Seitenwechsel falsch ausgeführt", "Addition mit Division verwechselt"]
         }
     ]
 }
