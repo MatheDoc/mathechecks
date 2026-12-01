@@ -1,17 +1,17 @@
-import { initTrainingModule } from "./modules/training.js?v=20261201-hypothesentest";
+import { initTrainingModule } from "./modules/training.js?v=20261201-gauss-split";
 import { initRecallModule } from "./modules/recall.js?v=20261130-leiste";
 import { initFeynmanModule } from "./modules/feynman.js?v=20261130-einheitlich";
 import { initTestModule } from "./modules/test.js?v=20261130-leiste";
 import { initFlashcardsModule } from "./modules/flashcards.js?v=20261130-auto-popup";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261201-hypothesentest";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261201-gauss-split";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
-import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261201-hypothesentest";
+import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261201-gauss-split";
 import { initStartModule } from "./modules/start.js?v=20261130-auto-popup";
 import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261130-leiste";
 import { initWarmupModule } from "./modules/warmup.js?v=20261130-leiste";
 import { initVideoModule } from "./modules/video.js?v=20261130-leiste";
-import "./modules/ui/tool-panel.js?v=20261201-hypothesentest"; // Werkzeugleiste aller Modulseiten
-import { initLernenModule } from "./modules/lernen.js?v=20261201-hypothesentest";
+import "./modules/ui/tool-panel.js?v=20261201-gauss-split"; // Werkzeugleiste aller Modulseiten
+import { initLernenModule } from "./modules/lernen.js?v=20261201-gauss-split";
 import { initFeedActivityGuard } from "./modules/ui/feed-activity-guard.js?v=20260516-feed-dialog-polish";
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20260925-session-scope";
 

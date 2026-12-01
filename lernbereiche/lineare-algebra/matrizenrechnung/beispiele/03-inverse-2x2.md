@@ -9,7 +9,7 @@ $$
 A = \begin{pmatrix}1 & 2 \\ 2 & 3\end{pmatrix}.
 $$
 
-Wir starten mit der erweiterten Matrix $(A\mid E_2)$ und formen diese mit Hilfe der elementaren Zeilenumforumgen zu $(E_2\mid A^{-1})$ um:
+Wir starten mit der erweiterten Matrix $(A\mid E_2)$ und formen diese mit Hilfe der elementaren Zeilenumformungen zu $(E_2\mid A^{-1})$ um:
 
 $$
 \begin{pmatrix}

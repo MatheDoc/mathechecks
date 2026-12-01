@@ -1,7 +1,9 @@
 <div class="skript-widget gauss-widget"
      data-id="{{ include.id }}"
      data-matrix='{{ include.matrix }}'
-     data-steps='{{ include.steps }}'>
+     data-steps='{{ include.steps }}'{% if include.split %}
+     data-split="{{ include.split }}"{% endif %}{% if include.done %}
+     data-done="{{ include.done }}"{% endif %}>
     <div class="gauss-history"></div>
     <div class="gauss-step-label"></div>
     <div class="gauss-controls">

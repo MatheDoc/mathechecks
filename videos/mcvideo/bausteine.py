@@ -886,8 +886,60 @@ def wortlaut(*zeilen: str, signal: tuple[str, ...] = (), groesse: float = 32) ->
     return VGroup(*bild).arrange(DOWN, buff=0.2, aligned_edge=LEFT)
 
 
-def _zahl(wert: float) -> str:
-    """Zahl als TeX mit Dezimalkomma."""
+class Parameterterm:
+    """Ganzzahliger Term c·r + k mit einem Parameter, als Eintrag einer ErweiterteMatrix.
+
+    Rechnet wie eine Zahl (Summe, Differenz, Vielfaches), damit Zeilenumformungen den Parameter mitführen.
+    """
+
+    def __init__(self, c: int, k: int = 0, name: str = "r") -> None:
+        self.c, self.k, self.name = c, k, name
+
+    def _neu(self, c: int, k: int) -> "Parameterterm | int":
+        return Parameterterm(c, k, self.name) if c else k
+
+    def __add__(self, other: "Parameterterm | int") -> "Parameterterm | int":
+        if isinstance(other, Parameterterm):
+            return self._neu(self.c + other.c, self.k + other.k)
+        return self._neu(self.c, self.k + other)
+
+    __radd__ = __add__
+
+    def __neg__(self) -> "Parameterterm":
+        return Parameterterm(-self.c, -self.k, self.name)
+
+    def __sub__(self, other: "Parameterterm | int") -> "Parameterterm | int":
+        return self + (-other)
+
+    def __rsub__(self, other: int) -> "Parameterterm | int":
+        return (-self) + other
+
+    def __mul__(self, faktor: int) -> "Parameterterm | int":
+        return self._neu(faktor * self.c, faktor * self.k)
+
+    __rmul__ = __mul__
+
+    def wert(self, r: float) -> float:
+        return self.c * r + self.k
+
+    def tex(self) -> str:
+        """Etwa r-4, -r+2, 2r, r."""
+        teil = {1: "", -1: "-"}.get(self.c, str(self.c)) + self.name
+        if self.k > 0:
+            teil += f"+{self.k}"
+        elif self.k < 0:
+            teil += f"-{-self.k}"
+        return teil
+
+    def koeffizient(self) -> str:
+        """Als Faktor vor einer Unbekannten: r ohne Klammer, mehrgliedrig in Klammern."""
+        return self.tex() if self.k == 0 else f"({self.tex()})"
+
+
+def _zahl(wert: float | Parameterterm) -> str:
+    """Zahl als TeX mit Dezimalkomma (ein Parameterterm als Term)."""
+    if isinstance(wert, Parameterterm):
+        return wert.tex()
     return f"{wert:g}".replace(".", "{,}")
 
 
@@ -1125,11 +1177,15 @@ class ErweiterteMatrix(VGroup):
         """Vielfaches der Zeile i als TeX, etwa „4·I“; der Faktor 1 entfällt."""
         return (rf"{faktor}\cdot" if faktor != 1 else "") + cls.zeilenname(i)
 
-    def gleichungen(self, groesse: float = 52) -> VGroup:
+    def gleichungen(self, groesse: float = 52, spaltenweise: bool = False) -> VGroup:
         """Das LGS der Matrix als Gleichungen, am Gleichheitszeichen ausgerichtet; Lage wie die Matrix setzen.
 
+        spaltenweise: Unbekannte, Rechenzeichen und Gleichheitszeichen stehen in Spalten untereinander, auch wenn
+        einer Gleichung eine Unbekannte fehlt (Koeffizient 0). Koeffizienten dürfen Parameterterme sein.
         Gegenstück zu aus_gleichungen(): Die Koeffizienten wandern von dort in die Matrix.
         """
+        if spaltenweise:
+            return self._gleichungen_spaltenweise(groesse)
         zeilen = VGroup()
         self._quellen: list[list[VGroup | None]] = []
         for werte in self.werte:
@@ -1154,6 +1210,82 @@ class ErweiterteMatrix(VGroup):
         zeilen.arrange(DOWN, buff=0.5)
         for zeile in zeilen:
             zeile.shift((zeilen[0][-2].get_x() - zeile[-2].get_x()) * RIGHT)
+        self._gleichungen = zeilen
+        return zeilen
+
+    def _gleichungen_spaltenweise(self, groesse: float) -> VGroup:
+        """gleichungen() mit Spalten: je Unbekannte eine rechtsbündige Spalte, Rechenzeichen und = mittig dazwischen."""
+        zeilen = VGroup()
+        self._quellen = []
+        rollen_je_zeile: list[list[tuple[str, int]]] = []
+        for werte in self.werte:
+            teile: list[str] = []
+            rollen: list[tuple[str, int]] = []  # ("op", j), ("term", j), ("eq", 0), ("rhs", 0)
+            stellen: list[list[int] | None] = []
+            erster = True
+            for j, a in enumerate(werte[:-1], start=1):
+                if not isinstance(a, Parameterterm) and a == 0:
+                    stellen.append(None)
+                    continue
+                negativ = not isinstance(a, Parameterterm) and a < 0
+                stelle: list[int] = []
+                if negativ or not erster:
+                    teile.append("-" if negativ else "+")
+                    rollen.append(("op", j) if j > 1 else ("term", j))
+                    if negativ:
+                        stelle.append(len(teile) - 1)
+                if isinstance(a, Parameterterm):
+                    teile.append(a.koeffizient() + (r"\," if a.k == 0 else ""))
+                    rollen.append(("term", j))
+                    stelle.append(len(teile) - 1)
+                elif abs(a) != 1:
+                    teile.append(_zahl(abs(a)))
+                    rollen.append(("term", j))
+                    stelle.append(len(teile) - 1)
+                else:
+                    stelle = []
+                teile.append(f"x_{j}")
+                rollen.append(("term", j))
+                stellen.append(stelle or None)
+                erster = False
+            teile += ["=", _zahl(werte[-1])]
+            rollen += [("eq", 0), ("rhs", 0)]
+            zeile = formel(*teile, groesse=groesse)
+            zeilen.add(zeile)
+            rollen_je_zeile.append(rollen)
+            self._quellen.append([VGroup(*[zeile[k] for k in stelle]) if stelle else None for stelle in stellen])
+
+        def gruppe(zeile: MathTex, rollen: list[tuple[str, int]], rolle: tuple[str, int]) -> VGroup:
+            return VGroup(*[teil for teil, r in zip(zeile, rollen) if r == rolle])
+
+        spalten = len(self.werte[0]) - 1
+        breite = {
+            rolle: max((gruppe(z, r, rolle).width for z, r in zip(zeilen, rollen_je_zeile)), default=0)
+            for rolle in [*[(art, j) for j in range(1, spalten + 1) for art in ("op", "term")], ("eq", 0)]
+        }
+        luecke = 0.45 * zeilen[0][-1].height  # Abstand um Rechen- und Gleichheitszeichen
+        orte: dict[tuple[str, int], float] = {}  # op/eq: Mitte, term: rechter Rand, rhs: linker Rand
+        x = 0.0
+        for j in range(1, spalten + 1):
+            if j > 1:
+                orte[("op", j)] = x + luecke + breite[("op", j)] / 2
+                x += 2 * luecke + breite[("op", j)]
+            x += breite[("term", j)]
+            orte[("term", j)] = x
+        orte[("eq", 0)] = x + luecke + breite[("eq", 0)] / 2
+        orte[("rhs", 0)] = x + 2 * luecke + breite[("eq", 0)]
+        for zeile, rollen in zip(zeilen, rollen_je_zeile):
+            for rolle in dict.fromkeys(rollen):
+                teil = gruppe(zeile, rollen, rolle)
+                if rolle[0] == "term":
+                    teil.shift((orte[rolle] - teil.get_right()[0]) * RIGHT)
+                elif rolle[0] == "rhs":
+                    teil.shift((orte[rolle] - teil.get_left()[0]) * RIGHT)
+                else:
+                    teil.set_x(orte[rolle])
+        zeilen.arrange(DOWN, buff=0.5)
+        for zeile, rollen in zip(zeilen, rollen_je_zeile):
+            zeile.shift((zeilen[0][-2].get_x() - zeile[rollen.index(("eq", 0))].get_x()) * RIGHT)
         self._gleichungen = zeilen
         return zeilen
 

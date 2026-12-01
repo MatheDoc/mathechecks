@@ -62,9 +62,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((A^T\mid E_2)\)</p>]]></text>
+      <text><![CDATA[<p>\((A\mid A)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Matrix unnötig transponiert</p>]]></text>
+        <text><![CDATA[<p>Einheitsmatrix durch \(A\) ersetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__matrizenrechnung__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Dimension hat die erweiterte Matrix \((A\mid E_2)\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\) und \(B=\begin{pmatrix}1&-1\\t&2\end{pmatrix}\): Für welches \(t\) ist \(B\) die Inverse von \(A\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\times4\)</p>]]></text>
+      <text><![CDATA[<p>\(t=-1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\times2\)</p>]]></text>
+      <text><![CDATA[<p>\(t=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen und Spalten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenfehler</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\times2\)</p>]]></text>
+      <text><![CDATA[<p>\(t=-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte nicht mitgezählt</p>]]></text>
+        <text><![CDATA[<p>Eintrag \((AB)_{11}\) mit \(0\) statt \(1\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\times4\)</p>]]></text>
+      <text><![CDATA[<p>\(t=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen- und Spaltenzahl verdoppelt</p>]]></text>
+        <text><![CDATA[<p>Nur die Diagonale von \(B\) betrachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -315,9 +315,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A^T\)</p>]]></text>
+      <text><![CDATA[<p>\(-A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse mit Transponierter verwechselt</p>]]></text>
+        <text><![CDATA[<p>Inverse mit der negativen Matrix verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -497,7 +497,7 @@
       <text>lineare-algebra__matrizenrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Operation ist eine elementare Zeilenumformung?</p>]]></text>
+      <text><![CDATA[<p>Welche Eigenschaft verhindert sicher, dass eine Matrix eine Inverse besitzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ein Vielfaches einer Zeile zu einer anderen Zeile addieren</p>]]></text>
+      <text><![CDATA[<p>Sie ist nicht quadratisch.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur die linke Hälfte einer Zeile verändern</p>]]></text>
+      <text><![CDATA[<p>Sie enthält eine Null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umformung nicht auf die gesamte Zeile angewendet</p>]]></text>
+        <text><![CDATA[<p>Einzelne Nulleinträge mit Nullzeile verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zwei Spalten der linken Hälfte vertauschen</p>]]></text>
+      <text><![CDATA[<p>Sie hat negative Einträge.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spalten- statt Zeilenumformung gewählt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen für Invertierbarkeit gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Einen einzelnen Eintrag ersetzen</p>]]></text>
+      <text><![CDATA[<p>Ihre Inverse enthielte Brüche.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Keinen zulässigen Zeilenschritt verwendet</p>]]></text>
+        <text><![CDATA[<p>Brüche in der Inversen sind erlaubt</p>]]></text>
       </feedback>
     </answer>
   </question>

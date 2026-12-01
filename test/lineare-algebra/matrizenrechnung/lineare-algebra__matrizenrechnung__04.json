@@ -7,8 +7,8 @@
         },
         {
             "frage": "Welche Matrix steht beim Gauß-Jordan-Ansatz zur Inversenberechnung rechts neben der 3×3-Matrix \\(A\\)?",
-            "antworten": ["\\(E_3\\)", "\\(O\\)", "\\(A^{-1}\\)", "\\(A^T\\)"],
-            "fehler": ["Einheitsmatrix durch Nullmatrix ersetzt", "Gesuchtes Ergebnis bereits eingesetzt", "Transponierte statt Einheitsmatrix verwendet"]
+            "antworten": ["\\(E_3\\)", "\\(O\\)", "\\(A^{-1}\\)", "\\(A\\)"],
+            "fehler": ["Einheitsmatrix durch Nullmatrix ersetzt", "Gesuchtes Ergebnis bereits eingesetzt", "Matrix \\(A\\) doppelt statt Einheitsmatrix"]
         },
         {
             "frage": "Wie viele Pivotspalten müssen links nacheinander bearbeitet werden, damit \\(E_3\\) entsteht?",

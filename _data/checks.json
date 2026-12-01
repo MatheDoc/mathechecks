@@ -2559,25 +2559,29 @@
         "LernbereichAnzeigename": "Matrizenrechnung",
         "Nummer": 1,
         "check_id": "lineare-algebra__matrizenrechnung__01",
-        "Ich kann": "Matrizen addieren, subtrahieren und skalar multiplizieren.",
+        "Ich kann": "Matrizen beschreiben, aus einer Bildungsvorschrift aufstellen sowie addieren, subtrahieren und mit einer Zahl multiplizieren.",
         "Sammlung": "addition-subtraktion-skalarmultiplikation",
-        "Schlagwort": "Addition, Subtr., Skalar",
+        "Schlagwort": "Grundbegriffe und Addition",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-lineare-algebra-matrizenrechnung-01",
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Matrizenaddition bzw. -subtraktion",
-                "response": "elementweise addieren bzw. subtrahieren"
+                "cue": "$a_{ij}$",
+                "response": "Eintrag in Zeile $i$ und Spalte $j$"
             },
             {
-                "cue": "Skalarmultiplikation",
-                "response": "jeden Eintrag mit dem Skalar multiplizieren"
+                "cue": "$m \\times n$-Matrix",
+                "response": "$m$ Zeilen und $n$ Spalten"
             },
             {
-                "cue": "Matrizen können miteinander addiert bzw. subtrahiert werden, falls",
-                "response": "sie die gleiche Anzahl an Zeilen und Spalten haben"
+                "cue": "Matrizen addieren bzw. subtrahieren",
+                "response": "eintragsweise, nur bei gleicher Dimension"
+            },
+            {
+                "cue": "Matrix mit einer Zahl multiplizieren",
+                "response": "jeden Eintrag mit der Zahl multiplizieren"
             }
         ]
     },
@@ -2587,7 +2591,7 @@
         "LernbereichAnzeigename": "Matrizenrechnung",
         "Nummer": 2,
         "check_id": "lineare-algebra__matrizenrechnung__02",
-        "Ich kann": "zwei Matrizen miteinander multiplizieren.",
+        "Ich kann": "entscheiden, ob ein Produkt von Matrizen definiert ist, und Produkte von Matrizen und Vektoren sowie Potenzen von Matrizen berechnen.",
         "Sammlung": "matrizenmultiplikation",
         "Schlagwort": "Multiplikation",
         "Flashtyp": "gruppiert",
@@ -2596,16 +2600,24 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Merkregel",
-                "response": "Zeilen von $A$ mal Spalten von $B$"
-            },
-            {
-                "cue": "Matrizen $A$ und $B$ können miteinander multipliziert werden, falls",
+                "cue": "$A \\cdot B$ ist definiert, falls",
                 "response": "Spaltenanzahl von $A$ = Zeilenanzahl von $B$"
             },
             {
+                "cue": "Dimension von $A \\cdot B$ für $A$: $m \\times n$ und $B$: $n \\times p$",
+                "response": "$m \\times p$"
+            },
+            {
+                "cue": "Merkregel",
+                "response": "Zeile von $A$ mal Spalte von $B$"
+            },
+            {
+                "cue": "$A^2$",
+                "response": "$A \\cdot A$, nur für quadratische Matrizen"
+            },
+            {
                 "cue": "Beachte",
-                "response": "Matrizenmultiplikation ist nicht kommutativ: $AB \\neq BA$"
+                "response": "im Allgemeinen $A \\cdot B \\neq B \\cdot A$"
             }
         ]
     },
@@ -2615,25 +2627,25 @@
         "LernbereichAnzeigename": "Matrizenrechnung",
         "Nummer": 3,
         "check_id": "lineare-algebra__matrizenrechnung__03",
-        "Ich kann": "das Inverse einer 2x2-Matrix berechnen.",
+        "Ich kann": "prüfen, ob zwei Matrizen zueinander invers sind, und die Inverse einer 2x2-Matrix berechnen.",
         "Sammlung": "inverse-2x2",
         "Schlagwort": "Inverse 2x2",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-lineare-algebra-matrizenrechnung-03",
         "questionOrder": "fixed",
-        "tippOrder": "fixed",
+        "tippOrder": "shuffle",
         "Tipps": [
             {
+                "cue": "$B$ ist die Inverse von $A$, falls",
+                "response": "$A \\cdot B = E$"
+            },
+            {
                 "cue": "Gauß-Jordan-Algorithmus",
-                "response": "$(A|E)$ durch elementare Zeilenumformungen auf $(E|A^{-1})$ bringen"
+                "response": "$(A \\mid E)$ durch Zeilenumformungen auf $(E \\mid A^{-1})$ bringen"
             },
             {
-                "cue": "Inverse existiert nur, falls",
-                "response": "keine Nullzeile entsteht"
-            },
-            {
-                "cue": "$A^{-1}$ ist die Inverse von $A$, falls",
-                "response": "$A \\cdot A^{-1} = E$"
+                "cue": "$A$ hat keine Inverse, falls",
+                "response": "$A$ nicht quadratisch ist oder links eine Nullzeile entsteht"
             }
         ]
     },
@@ -2643,25 +2655,33 @@
         "LernbereichAnzeigename": "Matrizenrechnung",
         "Nummer": 4,
         "check_id": "lineare-algebra__matrizenrechnung__04",
-        "Ich kann": "das Inverse einer 3x3-Matrix berechnen.",
+        "Ich kann": "die Inverse einer 3x3-Matrix berechnen.",
         "Sammlung": "inverse-3x3",
         "Schlagwort": "Inverse 3x3",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-lineare-algebra-matrizenrechnung-04",
         "questionOrder": "fixed",
-        "tippOrder": "shuffle",
+        "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Gauß-Jordan-Algorithmus",
-                "response": "$(A|E)$ durch elementare Zeilenumformungen auf $(E|A^{-1})$ bringen"
+                "cue": "1.",
+                "response": "$(A \\mid E)$ aufstellen"
             },
             {
-                "cue": "Inverse existiert nur, falls",
-                "response": "keine Nullzeile entsteht"
+                "cue": "2.",
+                "response": "Spalte für Spalte unterhalb der Diagonale Nullen erzeugen"
             },
             {
-                "cue": "$A^{-1}$ ist die Inverse von $A$, falls",
-                "response": "$A \\cdot A^{-1} = E$"
+                "cue": "3.",
+                "response": "oberhalb der Diagonale Nullen erzeugen"
+            },
+            {
+                "cue": "4.",
+                "response": "Diagonaleinträge durch Teilen auf 1 bringen"
+            },
+            {
+                "cue": "5.",
+                "response": "$A^{-1}$ rechts ablesen, Probe $A \\cdot A^{-1} = E$"
             }
         ]
     },
@@ -2671,153 +2691,29 @@
         "LernbereichAnzeigename": "Matrizenrechnung",
         "Nummer": 5,
         "check_id": "lineare-algebra__matrizenrechnung__05",
-        "Ich kann": "das Inverse einer 4x4-Matrix berechnen.",
-        "Sammlung": "inverse-4x4",
-        "Schlagwort": "Inverse 4x4",
+        "Ich kann": "lineare Matrizengleichungen nach der unbekannten Matrix auflösen und lösen.",
+        "Sammlung": "matrizengleichungen",
+        "Schlagwort": "Matrizengleichungen",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-lineare-algebra-matrizenrechnung-05",
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Gauß-Jordan-Algorithmus",
-                "response": "$(A|E)$ durch elementare Zeilenumformungen auf $(E|A^{-1})$ bringen"
+                "cue": "aus $A \\cdot X = B$ folgt",
+                "response": "$X = A^{-1} \\cdot B$"
             },
             {
-                "cue": "Inverse existiert nur, falls",
-                "response": "keine Nullzeile entsteht"
+                "cue": "aus $X \\cdot A = B$ folgt",
+                "response": "$X = B \\cdot A^{-1}$"
             },
             {
-                "cue": "$A^{-1}$ ist die Inverse von $A$, falls",
-                "response": "$A \\cdot A^{-1} = E$"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "matrizenrechnung",
-        "LernbereichAnzeigename": "Matrizenrechnung",
-        "Nummer": 6,
-        "check_id": "lineare-algebra__matrizenrechnung__06",
-        "Ich kann": "lineare Matrizengleichungen lösen.",
-        "Sammlung": "matrizengleichungen",
-        "Schlagwort": "Matrizengleichungen",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-matrizenrechnung-06",
-        "questionOrder": "fixed",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "elementare Rechenregeln",
-                "response": "Klammer vor Punkt vor Strich"
+                "cue": "$A \\cdot X + X$ ausklammern",
+                "response": "$(A + E) \\cdot X$"
             },
             {
-                "cue": "aus $XA=B$ folgt",
-                "response": "$X=BA^{-1}$"
-            },
-            {
-                "cue": "aus $AX=B$ folgt",
-                "response": "$X=A^{-1}B$"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "matrizenrechnung",
-        "LernbereichAnzeigename": "Matrizenrechnung",
-        "Nummer": 7,
-        "check_id": "lineare-algebra__matrizenrechnung__07",
-        "Ich kann": "die Transponierte einer Matrix bestimmen.",
-        "Sammlung": "transponierte",
-        "Schlagwort": "Transponierte",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-matrizenrechnung-07",
-        "questionOrder": "fixed",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Merkregel",
-                "response": "Zeilen und Spalten vertauschen"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "matrizenrechnung",
-        "LernbereichAnzeigename": "Matrizenrechnung",
-        "Nummer": 8,
-        "check_id": "lineare-algebra__matrizenrechnung__08",
-        "Ich kann": "die Determinante einer 2x2-Matrix berechnen.",
-        "Sammlung": "determinante-2x2",
-        "Schlagwort": "Determinante 2x2",
-        "Flashtyp": "einzeln",
-        "skript_anchor": "check-lineare-algebra-matrizenrechnung-08",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$",
-                "response": "$ad-bc$"
-            },
-            {
-                "cue": "Merkregel",
-                "response": "Produkt der Hauptdiagonale minus Produkt der Nebendiagonale"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "matrizenrechnung",
-        "LernbereichAnzeigename": "Matrizenrechnung",
-        "Nummer": 9,
-        "check_id": "lineare-algebra__matrizenrechnung__09",
-        "Ich kann": "die Determinante einer 3x3-Matrix berechnen.",
-        "Sammlung": "determinante-3x3",
-        "Schlagwort": "Determinante 3x3",
-        "Flashtyp": "einzeln",
-        "skript_anchor": "check-lineare-algebra-matrizenrechnung-09",
-        "questionOrder": "shuffle",
-        "tippOrder": "fixed",
-        "Tipps": [
-            {
-                "cue": "Regel von Sarrus 1. Schritt",
-                "response": "erste zwei Spalten rechts anfügen"
-            },
-            {
-                "cue": "Regel von Sarrus 2. Schritt",
-                "response": "Diagonalen von links oben → Produkte addieren"
-            },
-            {
-                "cue": "Regel von Sarrus 3. Schritt",
-                "response": "Diagonalen von rechts oben → Produkte subtrahieren"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "matrizenrechnung",
-        "LernbereichAnzeigename": "Matrizenrechnung",
-        "Nummer": 10,
-        "check_id": "lineare-algebra__matrizenrechnung__10",
-        "Ich kann": "die Determinante einer 4x4-Matrix berechnen.",
-        "Sammlung": "determinante-4x4",
-        "Schlagwort": "Determinante 4x4",
-        "Flashtyp": "einzeln",
-        "skript_anchor": "check-lineare-algebra-matrizenrechnung-10",
-        "questionOrder": "shuffle",
-        "tippOrder": "fixed",
-        "Tipps": [
-            {
-                "cue": "Laplace-Entwicklung 1. Schritt",
-                "response": "Zeile oder Spalte mit vielen Nullen auswählen"
-            },
-            {
-                "cue": "Laplace-Entwicklung 2. Schritt",
-                "response": "jedes Element der Zeile oder Spalte mit $(-1)^{i+j}$ und $\\det(A_{ij})$ multiplizieren"
-            },
-            {
-                "cue": "Laplace-Entwicklung 3. Schritt",
-                "response": "alle Produkte addieren"
+                "cue": "Beachte",
+                "response": "$A^{-1}$ auf der Seite multiplizieren, auf der $A$ steht"
             }
         ]
     },

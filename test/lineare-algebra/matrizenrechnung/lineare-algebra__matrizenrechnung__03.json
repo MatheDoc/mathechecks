@@ -2,13 +2,13 @@
     "fragen": [
         {
             "frage": "Mit welchem Ansatz beginnt der Gauß-Jordan-Algorithmus für eine \\(2\\times2\\)-Matrix \\(A\\)?",
-            "antworten": ["\\((A\\mid E_2)\\)", "\\((E_2\\mid A)\\)", "\\((A\\mid O)\\)", "\\((A^T\\mid E_2)\\)"],
-            "fehler": ["Linke und rechte Hälfte vertauscht", "Einheitsmatrix durch Nullmatrix ersetzt", "Matrix unnötig transponiert"]
+            "antworten": ["\\((A\\mid E_2)\\)", "\\((E_2\\mid A)\\)", "\\((A\\mid O)\\)", "\\((A\\mid A)\\)"],
+            "fehler": ["Linke und rechte Hälfte vertauscht", "Einheitsmatrix durch Nullmatrix ersetzt", "Einheitsmatrix durch \\(A\\) ersetzt"]
         },
         {
-            "frage": "Welche Dimension hat die erweiterte Matrix \\((A\\mid E_2)\\)?",
-            "antworten": ["\\(2\\times4\\)", "\\(4\\times2\\)", "\\(2\\times2\\)", "\\(4\\times4\\)"],
-            "fehler": ["Zeilen und Spalten vertauscht", "Rechte Hälfte nicht mitgezählt", "Zeilen- und Spaltenzahl verdoppelt"]
+            "frage": "Für \\(A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}1&-1\\\\t&2\\end{pmatrix}\\): Für welches \\(t\\) ist \\(B\\) die Inverse von \\(A\\)?",
+            "antworten": ["\\(t=-1\\)", "\\(t=1\\)", "\\(t=-2\\)", "\\(t=0\\)"],
+            "fehler": ["Vorzeichenfehler", "Eintrag \\((AB)_{11}\\) mit \\(0\\) statt \\(1\\) verglichen", "Nur die Diagonale von \\(B\\) betrachtet"]
         },
         {
             "frage": "Für \\(A=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}\\): Welcher linke Zeilenteil entsteht aus \\(Z_2\\leftarrow Z_2-2Z_1\\)?",
@@ -27,8 +27,8 @@
         },
         {
             "frage": "Der Gauß-Jordan-Ansatz \\((A\\mid E_2)\\) wird zu \\((E_2\\mid B)\\). Was ist \\(B\\)?",
-            "antworten": ["\\(A^{-1}\\)", "\\(A^T\\)", "\\(A\\)", "\\(E_2\\)"],
-            "fehler": ["Inverse mit Transponierter verwechselt", "Ursprüngliche Matrix statt Ergebnis abgelesen", "Linke Hälfte statt rechter Hälfte abgelesen"]
+            "antworten": ["\\(A^{-1}\\)", "\\(-A\\)", "\\(A\\)", "\\(E_2\\)"],
+            "fehler": ["Inverse mit der negativen Matrix verwechselt", "Ursprüngliche Matrix statt Ergebnis abgelesen", "Linke Hälfte statt rechter Hälfte abgelesen"]
         },
         {
             "frage": "Welche Gleichung kontrolliert eine berechnete Inverse \\(B\\) von \\(A\\)?",
@@ -46,9 +46,9 @@
             "fehler": ["Rechte Hälfte ohne Begründung als Einheitsmatrix angesehen", "Nullzeile fälschlich als Pivotzeile angesehen", "Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt"]
         },
         {
-            "frage": "Welche Operation ist eine elementare Zeilenumformung?",
-            "antworten": ["Ein Vielfaches einer Zeile zu einer anderen Zeile addieren", "Nur die linke Hälfte einer Zeile verändern", "Zwei Spalten der linken Hälfte vertauschen", "Einen einzelnen Eintrag ersetzen"],
-            "fehler": ["Umformung nicht auf die gesamte Zeile angewendet", "Spalten- statt Zeilenumformung gewählt", "Keinen zulässigen Zeilenschritt verwendet"]
+            "frage": "Welche Eigenschaft verhindert sicher, dass eine Matrix eine Inverse besitzt?",
+            "antworten": ["Sie ist nicht quadratisch.", "Sie enthält eine Null.", "Sie hat negative Einträge.", "Ihre Inverse enthielte Brüche."],
+            "fehler": ["Einzelne Nulleinträge mit Nullzeile verwechselt", "Vorzeichen für Invertierbarkeit gehalten", "Brüche in der Inversen sind erlaubt"]
         }
     ]
 }

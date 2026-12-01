@@ -27,8 +27,8 @@
         },
         {
             "frage": "Warum darf man aus \\(AX=B\\) nicht allgemein \\(X=BA^{-1}\\) folgern?",
-            "antworten": ["Weil \\(A^{-1}\\) links von \\(AX\\) multipliziert werden muss.", "Weil Matrizen nie invertierbar sind.", "Weil \\(AX\\) immer gleich \\(XA\\) ist.", "Weil \\(B\\) zuerst transponiert werden muss."],
-            "fehler": ["Existenz invertierbarer Matrizen verneint", "Nichtkommutativität ins Gegenteil verkehrt", "Transposition ohne Anlass eingeführt"]
+            "antworten": ["Weil \\(A^{-1}\\) links von \\(AX\\) multipliziert werden muss.", "Weil Matrizen nie invertierbar sind.", "Weil \\(AX\\) immer gleich \\(XA\\) ist.", "Weil \\(B\\) zuerst invertiert werden muss."],
+            "fehler": ["Existenz invertierbarer Matrizen verneint", "Nichtkommutativität ins Gegenteil verkehrt", "Inverse der falschen Matrix für nötig gehalten"]
         },
         {
             "frage": "Welche Probe passt zur Lösung von \\(XA=B\\)?",
@@ -41,9 +41,9 @@
             "fehler": ["Mit zwei multipliziert statt durch zwei geteilt", "Skalargleichung unnötig mit Matrixinverser gelöst", "Skalar fälschlich als Matrixterm subtrahiert"]
         },
         {
-            "frage": "Aus \\(AX=B\\) und \\(A=E\\) folgt:",
-            "antworten": ["\\(X=B\\)", "\\(X=E\\)", "\\(X=B^{-1}\\)", "\\(X=O\\)"],
-            "fehler": ["Rechte Seite ignoriert", "B unnötig invertiert", "Einheitsmatrix mit Nullmatrix verwechselt"]
+            "frage": "Wie lässt sich \\(AX+X=B\\) durch Ausklammern umschreiben?",
+            "antworten": ["\\((A+E)X=B\\)", "\\((A+1)X=B\\)", "\\(X(A+E)=B\\)", "\\(AX^2=B\\)"],
+            "fehler": ["Zahl \\(1\\) statt Einheitsmatrix addiert", "\\(X\\) auf der falschen Seite ausgeklammert", "Summe mit Produkt verwechselt"]
         },
         {
             "frage": "Welche Voraussetzung braucht die Auflösung \\(X=A^{-1}B\\)?",

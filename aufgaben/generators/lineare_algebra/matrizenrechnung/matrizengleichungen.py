@@ -1,4 +1,5 @@
 import random
+from fractions import Fraction
 
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import mc
@@ -119,6 +120,19 @@ def _type_xplusb_a_eq_c(rng, A, A_inv, X):
             {"A": A, "B": B, "C": C})
 
 
+def _type_ax_plus_x_eq_b(rng, A, A_inv, X):
+    """A · X + X = B  =>  (A + E) · X = B  =>  X = (A + E)⁻¹ · B
+
+    Die invertierbare Matrix wird als A + E vorgegeben, A selbst ist dann M − E.
+    """
+    M = A
+    A_given = [[M[i][j] - (1 if i == j else 0) for j in range(2)] for i in range(2)]
+    B = mat_mul(M, X)
+    return (r"A \cdot X + X = B",
+            r"(A + E)^{-1} \cdot B",
+            {"A": A_given, "B": B})
+
+
 _EQUATION_TYPES = [
     _type_ax_eq_b,
     _type_xa_eq_b,
@@ -128,28 +142,74 @@ _EQUATION_TYPES = [
     _type_a_eq_b_minus_xc,
     _type_a_bplusx_eq_c,
     _type_xplusb_a_eq_c,
+    _type_ax_plus_x_eq_b,
 ]
 
 
-def _build_distractors(correct: str, rng: random.Random) -> list[str]:
-    """Build 3 plausible but wrong solution forms."""
-    pool = [
-        r"A^{-1} \cdot B",
-        r"B \cdot A^{-1}",
-        r"A^{-1} \cdot (C - B)",
-        r"(C - B) \cdot A^{-1}",
-        r"C^{-1} \cdot (B - A)",
-        r"(B - A) \cdot C^{-1}",
-        r"A^{-1} \cdot C - B",
-        r"C \cdot A^{-1} - B",
-        r"A^{-1} \cdot (B - C)",
-        r"(B - C) \cdot A^{-1}",
-        r"B \cdot A^{-1} - C",
-        r"A^{-1} \cdot B - C",
-    ]
-    candidates = [d for d in pool if d != correct]
-    rng.shuffle(candidates)
-    return candidates[:3]
+# Typische Fehler je Gleichungstyp; nur Matrizen, die in der Gleichung vorkommen.
+_DISTRAKTOREN = {
+    r"A \cdot X = B": [
+        r"B \cdot A^{-1}", r"B^{-1} \cdot A", r"A \cdot B"],
+    r"X \cdot A = B": [
+        r"A^{-1} \cdot B", r"A \cdot B^{-1}", r"B \cdot A"],
+    r"A \cdot X + B = C": [
+        r"(C - B) \cdot A^{-1}", r"A^{-1} \cdot (C + B)", r"A^{-1} \cdot C - B"],
+    r"X \cdot A + B = C": [
+        r"A^{-1} \cdot (C - B)", r"(C + B) \cdot A^{-1}", r"C \cdot A^{-1} - B"],
+    r"A = B - C \cdot X": [
+        r"(B - A) \cdot C^{-1}", r"C^{-1} \cdot (A - B)", r"C^{-1} \cdot B - A"],
+    r"A = B - X \cdot C": [
+        r"C^{-1} \cdot (B - A)", r"(A - B) \cdot C^{-1}", r"B \cdot C^{-1} - A"],
+    r"A \cdot (B + X) = C": [
+        r"A^{-1} \cdot (C - B)", r"C \cdot A^{-1} - B", r"A^{-1} \cdot C + B"],
+    r"(X + B) \cdot A = C": [
+        r"(C - B) \cdot A^{-1}", r"A^{-1} \cdot C - B", r"C \cdot A^{-1} + B"],
+    r"A \cdot X + X = B": [
+        r"B \cdot (A + E)^{-1}", r"(A - E)^{-1} \cdot B", r"A^{-1} \cdot B - E"],
+}
+
+
+class _M:
+    """Minimale 2×2-Matrix mit exakten Brüchen, um Lösungsterme auszuwerten."""
+
+    def __init__(self, rows):
+        self.r = [[Fraction(v) for v in row] for row in rows]
+
+    def __add__(self, o):
+        return _M([[self.r[i][j] + o.r[i][j] for j in range(2)] for i in range(2)])
+
+    def __sub__(self, o):
+        return _M([[self.r[i][j] - o.r[i][j] for j in range(2)] for i in range(2)])
+
+    def __mul__(self, o):
+        return _M([[sum(self.r[i][k] * o.r[k][j] for k in range(2)) for j in range(2)] for i in range(2)])
+
+    def inv(self):
+        (a, b), (c, d) = self.r
+        det = a * d - b * c
+        if det == 0:
+            raise ZeroDivisionError
+        return _M([[d / det, -b / det], [-c / det, a / det]])
+
+    def __eq__(self, o):
+        return isinstance(o, _M) and self.r == o.r
+
+
+def _evaluate(term_latex: str, given: dict) -> "_M | None":
+    expr = term_latex.replace(r"\cdot", "*").replace("^{-1}", ".inv()")
+    env = {name: _M(m) for name, m in given.items()}
+    env["E"] = _M([[1, 0], [0, 1]])
+    try:
+        return eval(expr, {"__builtins__": {}}, env)
+    except ZeroDivisionError:
+        return None
+
+
+def _build_distractors(eq_latex: str, correct: str) -> list[str]:
+    """Drei typische Fehllösungen zur Gleichung."""
+    distractors = _DISTRAKTOREN[eq_latex]
+    assert correct not in distractors and len(distractors) == 3
+    return list(distractors)
 
 
 class MatrizengleichungenGenerator(TaskGenerator):
@@ -160,13 +220,13 @@ class MatrizengleichungenGenerator(TaskGenerator):
         tasks: list[Task] = []
         seen: set[tuple] = set()
 
-        for _ in range(count):
+        for index in range(count):
             for _ in range(300):
                 A = _random_invertible_2x2(rng)
                 A_inv = _inverse_2x2_det1(A)
                 X = random_matrix(rng, 2, 2, low=-5, high=5)
 
-                eq_func = rng.choice(_EQUATION_TYPES)
+                eq_func = _EQUATION_TYPES[index % len(_EQUATION_TYPES)]
                 eq_latex, solution_latex, given = eq_func(rng, A, A_inv, X)
 
                 # Check that all matrix entries stay reasonable
@@ -194,7 +254,12 @@ class MatrizengleichungenGenerator(TaskGenerator):
                 )
 
                 # Frage 1: MC for solution form
-                distractors = _build_distractors(solution_latex, rng)
+                distractors = _build_distractors(eq_latex, solution_latex)
+                # Lösungsterm muss X liefern, kein Distraktor darf zufällig X liefern
+                if _evaluate(solution_latex, given) != _M(X):
+                    raise AssertionError(f"Lösungsterm passt nicht: {eq_latex}")
+                if any(_evaluate(d, given) == _M(X) for d in distractors):
+                    continue
                 options = distractors + [solution_latex]
                 rng.shuffle(options)
                 correct_idx = options.index(solution_latex)

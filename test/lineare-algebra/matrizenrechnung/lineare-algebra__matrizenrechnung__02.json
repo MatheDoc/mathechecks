@@ -37,18 +37,18 @@
         },
         {
             "frage": "Was gilt für eine passende Einheitsmatrix \\(E\\)?",
-            "antworten": ["\\(AE=A\\)", "\\(AE=E\\)", "\\(AE=O\\)", "\\(AE=A^T\\)"],
-            "fehler": ["Einheitsmatrix fälschlich als absorbierend angesehen", "Einheitsmatrix mit Nullmatrix verwechselt", "Multiplikation mit Transposition verwechselt"]
+            "antworten": ["\\(AE=A\\)", "\\(AE=E\\)", "\\(AE=O\\)", "\\(AE=2A\\)"],
+            "fehler": ["Einheitsmatrix fälschlich als absorbierend angesehen", "Einheitsmatrix mit Nullmatrix verwechselt", "Einheitsmatrix wie die Zahl \\(2\\) behandelt"]
         },
         {
-            "frage": "Für \\(A=\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}3&4\\\\0&5\\end{pmatrix}\\): Welchen Wert hat \\((AB)_{21}\\)?",
-            "antworten": ["\\(6\\)", "\\(0\\)", "\\(3\\)", "\\(10\\)"],
-            "fehler": ["Nur zweiten Faktor der Zeile verwendet", "Erste statt zweite Zeile von \\(A\\) verwendet", "Faktoren in der Reihenfolge \\(BA\\) multipliziert"]
+            "frage": "Für \\(A=\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}\\): Welche Matrix ist \\(A^2\\)?",
+            "antworten": ["\\(\\begin{pmatrix}4&3\\\\0&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}4&1\\\\0&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}4&2\\\\0&2\\end{pmatrix}\\)", "\\(A^2\\) ist nicht definiert."],
+            "fehler": ["Jeden Eintrag einzeln quadriert", "\\(2A\\) statt \\(A\\cdot A\\) berechnet", "Potenzen nur für Zahlen angenommen"]
         },
         {
-            "frage": "Welche Rechenregel ist korrekt?",
-            "antworten": ["\\(A(B+C)=AB+AC\\)", "\\(A(B+C)=AB+C\\)", "\\(A(B+C)=BA+CA\\)", "\\(A(B+C)=AB+BC\\)"],
-            "fehler": ["Faktor \\(A\\) nicht auf beide Summanden verteilt", "Multiplikationsreihenfolge geändert", "Beim zweiten Summanden den falschen Faktor verwendet"]
+            "frage": "\\(\\vec{z}\\) ist ein Zeilenvektor mit 3 Einträgen, \\(A\\) eine \\(3\\times2\\)-Matrix und \\(\\vec{s}\\) ein Spaltenvektor mit 2 Einträgen. Was ist \\(\\vec{z}\\cdot A\\cdot\\vec{s}\\)?",
+            "antworten": ["Eine Zahl (\\(1\\times1\\))", "Eine \\(3\\times2\\)-Matrix", "Ein Zeilenvektor mit 2 Einträgen", "Nicht definiert"],
+            "fehler": ["Dimension von \\(A\\) übernommen", "Nach dem ersten Produkt aufgehört", "Dimensionen der Faktoren falsch verglichen"]
         }
     ]
 }

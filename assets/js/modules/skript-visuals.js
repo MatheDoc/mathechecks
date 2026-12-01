@@ -617,10 +617,10 @@ function gaussFormatSignedCell(value) {
     return value < 0 ? `(${formatted})` : formatted;
 }
 
-function gaussRenderMatrixLatex(matrix, highlightSet) {
+function gaussRenderMatrixLatex(matrix, highlightSet, split) {
     const nCols = matrix[0].length;
-    const valueCols = nCols - 1;
-    const colSpec = "r".repeat(valueCols) + "|r";
+    const leftCols = Number.isInteger(split) && split > 0 && split < nCols ? split : nCols - 1;
+    const colSpec = "r".repeat(leftCols) + "|" + "r".repeat(nCols - leftCols);
     const body = matrix
         .map((row, i) => row.map((value, j) => {
             const text = gaussFormatCell(value);
@@ -719,6 +719,8 @@ function initGaussSchritteWidgets(root) {
             matrices.push(next);
         });
 
+        const split = Number.parseInt(widget.dataset.split ?? "", 10);
+        const doneText = widget.dataset.done;
         const totalSteps = steps.length;
         let stepIndex = 0;
 
@@ -756,7 +758,7 @@ function initGaussSchritteWidgets(root) {
                 }
 
                 parts.push('<div class="gauss-row">');
-                parts.push(`<div class="gauss-matrix">\\[ ${gaussRenderMatrixLatex(matrix, highlight)} \\]</div>`);
+                parts.push(`<div class="gauss-matrix">\\[ ${gaussRenderMatrixLatex(matrix, highlight, split)} \\]</div>`);
                 if (appliedStep) {
                     parts.push(
                         `<div class="gauss-ops">\\[ ${gaussRenderOpsLatex(opsByRowFor(appliedStep), matrix.length)} \\]</div>`,
@@ -772,7 +774,8 @@ function initGaussSchritteWidgets(root) {
                 labelNode.textContent = `Nächste Umformung (${stepIndex + 1} von ${totalSteps})${title}`;
                 labelNode.dataset.state = "active";
             } else {
-                labelNode.textContent = `Zeilenstufenform nach ${totalSteps} Umformung${totalSteps === 1 ? "" : "en"} erreicht.`;
+                labelNode.textContent = doneText
+                    || `Zeilenstufenform nach ${totalSteps} Umformung${totalSteps === 1 ? "" : "en"} erreicht.`;
                 labelNode.dataset.state = "done";
             }
 

@@ -433,9 +433,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(AE=A^T\)</p>]]></text>
+      <text><![CDATA[<p>\(AE=2A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multiplikation mit Transposition verwechselt</p>]]></text>
+        <text><![CDATA[<p>Einheitsmatrix wie die Zahl \(2\) behandelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__matrizenrechnung__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A=\begin{pmatrix}1&0\\2&1\end{pmatrix}\) und \(B=\begin{pmatrix}3&4\\0&5\end{pmatrix}\): Welchen Wert hat \((AB)_{21}\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(A=\begin{pmatrix}2&1\\0&1\end{pmatrix}\): Welche Matrix ist \(A^2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}4&3\\0&1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}4&1\\0&1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur zweiten Faktor der Zeile verwendet</p>]]></text>
+        <text><![CDATA[<p>Jeden Eintrag einzeln quadriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}4&2\\0&2\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste statt zweite Zeile von \(A\) verwendet</p>]]></text>
+        <text><![CDATA[<p>\(2A\) statt \(A\cdot A\) berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(10\)</p>]]></text>
+      <text><![CDATA[<p>\(A^2\) ist nicht definiert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktoren in der Reihenfolge \(BA\) multipliziert</p>]]></text>
+        <text><![CDATA[<p>Potenzen nur für Zahlen angenommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__matrizenrechnung__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Rechenregel ist korrekt?</p>]]></text>
+      <text><![CDATA[<p>\(\vec{z}\) ist ein Zeilenvektor mit 3 Einträgen, \(A\) eine \(3\times2\)-Matrix und \(\vec{s}\) ein Spaltenvektor mit 2 Einträgen. Was ist \(\vec{z}\cdot A\cdot\vec{s}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(A(B+C)=AB+AC\)</p>]]></text>
+      <text><![CDATA[<p>Eine Zahl (\(1\times1\))</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(B+C)=AB+C\)</p>]]></text>
+      <text><![CDATA[<p>Eine \(3\times2\)-Matrix</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor \(A\) nicht auf beide Summanden verteilt</p>]]></text>
+        <text><![CDATA[<p>Dimension von \(A\) übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(B+C)=BA+CA\)</p>]]></text>
+      <text><![CDATA[<p>Ein Zeilenvektor mit 2 Einträgen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multiplikationsreihenfolge geändert</p>]]></text>
+        <text><![CDATA[<p>Nach dem ersten Produkt aufgehört</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A(B+C)=AB+BC\)</p>]]></text>
+      <text><![CDATA[<p>Nicht definiert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim zweiten Summanden den falschen Faktor verwendet</p>]]></text>
+        <text><![CDATA[<p>Dimensionen der Faktoren falsch verglichen</p>]]></text>
       </feedback>
     </answer>
   </question>

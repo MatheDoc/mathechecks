@@ -1,8 +1,27 @@
 import random
+from fractions import Fraction
 
 
 def numerical_int(value: int) -> str:
     return f"{{1:NUMERICAL:={value}:0}}"
+
+
+def format_exact(value) -> str:
+    """Ganzzahl oder abbrechender Bruch als Dezimalzahl mit Komma (ohne Rundung)."""
+    frac = Fraction(value)
+    if frac.denominator == 1:
+        return str(frac.numerator)
+    for decimals in range(1, 7):
+        scaled = frac * 10 ** decimals
+        if scaled.denominator == 1:
+            text = f"{float(frac):.{decimals}f}"
+            return text.replace(".", ",")
+    raise ValueError(f"{value} ist kein abbrechender Dezimalbruch")
+
+
+def numerical_exact(value) -> str:
+    """NUMERICAL-Feld für ganze oder abbrechende Dezimalwerte, Toleranz 0."""
+    return f"{{1:NUMERICAL:={format_exact(value)}:0}}"
 
 
 def random_matrix(rng: random.Random, rows: int, cols: int,
@@ -10,8 +29,14 @@ def random_matrix(rng: random.Random, rows: int, cols: int,
     return [[rng.randint(low, high) for _ in range(cols)] for _ in range(rows)]
 
 
+def _latex_entry(value) -> str:
+    if isinstance(value, Fraction):
+        return format_exact(value).replace(",", "{,}")
+    return str(value)
+
+
 def matrix_to_latex(matrix: list[list[int]]) -> str:
-    rows = [" & ".join(str(v) for v in row) for row in matrix]
+    rows = [" & ".join(_latex_entry(v) for v in row) for row in matrix]
     return r"\begin{pmatrix} " + r" \\ ".join(rows) + r" \end{pmatrix}"
 
 
@@ -165,7 +190,7 @@ def entry_questions(
     latex_rows = [" & ".join(v for v in row) for row in var_names]
     var_matrix_latex = r"\begin{pmatrix} " + r" \\ ".join(latex_rows) + r" \end{pmatrix}"
     if question_template is None:
-        frage = f"Bestimme die Ergebnismatrix $ {var_matrix_latex} $."
+        frage = f"Bestimmen Sie die Ergebnismatrix $ {var_matrix_latex} $."
     else:
         frage = question_template.format(matrix=var_matrix_latex)
 
@@ -176,7 +201,7 @@ def entry_questions(
         for j in range(cols):
             var = var_names[i][j]
             val = matrix[i][j]
-            row_parts.append(f"\\( {var}= \\){numerical_int(val)}")
+            row_parts.append(f"\\( {var}= \\){numerical_exact(val)}")
         answer_parts.append("".join(row_parts))
     antwort = "<br>".join(answer_parts) + "<br>"
 

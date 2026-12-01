@@ -105,7 +105,7 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
 - **Test:** 10 Single-Choice-Fragen pro Check ohne Hilfsmittel, Regeln in `test/README.md`.
 - **Warm-Up:** Regeln in `_data/warmup/README.md`.
 - **Erklärvideo:** Regeln in `videos/README.md`, Ablauf im Skill `video-erstellen`.
-- **Vorbereitung aufs Training:** Video und Warm-Up eines Checks zusammen reichen als Vorbereitung auf eine typische Trainingsaufgabe. Wer beide durchgemacht hat, soll die Standardaufgabe des Checks selbst lösen können; Spezialfälle, die nur einzelne Varianten betreffen, müssen nicht abgedeckt sein. Hintergrund: Format „Check lernen“ in `docs/plattform/lernformate.md`.
+- **Vorbereitung aufs Training:** Video und Warm-Up eines Checks zusammen reichen als Vorbereitung auf eine typische Trainingsaufgabe. Wer beide durchgemacht hat, soll die Standardaufgabe des Checks selbst lösen können; Spezialfälle, die nur einzelne Varianten betreffen, müssen nicht abgedeckt sein. Video, Warm-Up (Phase Zuschauen) und Beispiel orientieren sich standardmäßig am selben Musterbeispiel; Variation bringen Mitmachen und Training. Hintergrund: Format „Check lernen“ in `docs/plattform/lernformate.md`.
 
 
 ## Fertig, wenn

@@ -179,7 +179,7 @@
       <text>lineare-algebra__matrizenrechnung__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welchen Wert hat der Eintrag \((3A)_{22}\), wenn \(a_{22}=-2\) gilt?</p>]]></text>
+      <text><![CDATA[<p>Die \(2\times2\)-Matrix \(A\) hat die Einträge \(a_{ij}=i+2j\). Welchen Wert hat \(a_{21}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(-6\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Skalar addiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Zeilen- und Spaltenindex vertauscht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Faktor \(2\) vor \(j\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen verloren</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Eintrag nicht mit dem Skalar multipliziert</p>]]></text>
+        <text><![CDATA[<p>Faktor \(2\) auf \(i+j\) angewendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -380,9 +380,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die transponierte Matrix</p>]]></text>
+      <text><![CDATA[<p>Die Matrix aus lauter Einsen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Transponieren mit Addieren verwechselt</p>]]></text>
+        <text><![CDATA[<p>Zahl \(1\) mit neutralem Element der Addition verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__matrizenrechnung__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(A-B=C\). Wie lautet der Eintrag \(c_{ij}\)?</p>]]></text>
+      <text><![CDATA[<p>Welche \(3\times3\)-Matrix hat die Einträge \(a_{ij}=1\) für \(i=j\) und \(a_{ij}=0\) für \(i\neq j\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a_{ij}-b_{ij}\)</p>]]></text>
+      <text><![CDATA[<p>Die Einheitsmatrix \(E_3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(b_{ij}-a_{ij}\)</p>]]></text>
+      <text><![CDATA[<p>Die Nullmatrix</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
+        <text><![CDATA[<p>Fall \(i=j\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a_{ij}+b_{ij}\)</p>]]></text>
+      <text><![CDATA[<p>Die Matrix aus lauter Einsen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addition statt Subtraktion verwendet</p>]]></text>
+        <text><![CDATA[<p>Fallunterscheidung ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a_{ij}\cdot b_{ij}\)</p>]]></text>
+      <text><![CDATA[<p>Eine Matrix mit Einsen nur in der ersten Zeile</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Elementweise Multiplikation statt Subtraktion verwendet</p>]]></text>
+        <text><![CDATA[<p>\(i=j\) als „Zeile 1“ gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -539,9 +539,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Transpositionsgesetz</p>]]></text>
+      <text><![CDATA[<p>Gesetz vom neutralen Element</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Transponieren mit Skalarmultiplikation verwechselt</p>]]></text>
+        <text><![CDATA[<p>Neutrales Element mit Verteilung verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

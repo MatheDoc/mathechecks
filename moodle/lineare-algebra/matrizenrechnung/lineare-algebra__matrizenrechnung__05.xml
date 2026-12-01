@@ -20,7 +20,7 @@
       <text>lineare-algebra__matrizenrechnung__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Dimension hat der Ansatz \((A\mid E_4)\) für eine \(4\times4\)-Matrix?</p>]]></text>
+      <text><![CDATA[<p>Aus \(AX=B\) folgt für invertierbares \(A\):</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4\times8\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\times4\)</p>]]></text>
+      <text><![CDATA[<p>\(X=BA^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen und Spalten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\times4\)</p>]]></text>
+      <text><![CDATA[<p>\(X=AB^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte nicht mitgezählt</p>]]></text>
+        <text><![CDATA[<p>Falsche Matrix invertiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\times8\)</p>]]></text>
+      <text><![CDATA[<p>\(X=B^{-1}A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Dimensionen verdoppelt</p>]]></text>
+        <text><![CDATA[<p>Falsche Matrix invertiert und Reihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__matrizenrechnung__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie viele Pivotstufen sind links nötig, um \(E_4\) zu erzeugen?</p>]]></text>
+      <text><![CDATA[<p>Aus \(XA=B\) folgt für invertierbares \(A\):</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(X=BA^{-1}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Pivotspalte ausgelassen</p>]]></text>
+        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(X=B^{-1}A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spalten bis zur Trennlinie gezählt</p>]]></text>
+        <text><![CDATA[<p>Falsche Matrix invertiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(X=AB^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spalten beider Hälften gezählt</p>]]></text>
+        <text><![CDATA[<p>Falsche Matrix invertiert und Reihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__matrizenrechnung__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der aktuellen ersten Spalte steht oben \(0\), darunter steht \(1\). Was ist ein geeigneter nächster Schritt?</p>]]></text>
+      <text><![CDATA[<p>Wie wird \(AX+C=B\) zuerst nach dem Produkt mit \(X\) umgestellt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die erste Zeile mit der Zeile tauschen, die dort \(1\) enthält.</p>]]></text>
+      <text><![CDATA[<p>\(AX=B-C\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die erste Spalte mit der zweiten Spalte tauschen.</p>]]></text>
+      <text><![CDATA[<p>\(AX=B+C\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenoperation statt Zeilentausch gewählt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die erste Zeile durch \(0\) teilen.</p>]]></text>
+      <text><![CDATA[<p>\(AX=C-B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Division durch null vorgeschlagen</p>]]></text>
+        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur rechts eine Zeile tauschen.</p>]]></text>
+      <text><![CDATA[<p>\(AX=BC\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilentausch nicht auf die gesamte erweiterte Matrix angewendet</p>]]></text>
+        <text><![CDATA[<p>Addition durch Multiplikation ersetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__matrizenrechnung__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der erste Pivot einer \(4\times4\)-Matrix ist gesetzt. Wie viele Einträge liegen direkt darunter in derselben Spalte?</p>]]></text>
+      <text><![CDATA[<p>Welche Lösung gehört zu \(AX+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}(B-C)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(X=(B-C)A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Situation einer \(3\times3\)-Matrix verwendet</p>]]></text>
+        <text><![CDATA[<p>Inverse wegen der Faktorposition rechts multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A(B-C)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivot selbst mitgezählt</p>]]></text>
+        <text><![CDATA[<p>Mit \(A\) statt mit \(A^{-1}\) multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}(B+C)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte mitgezählt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__matrizenrechnung__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Pivotwahl hält eine Umformung besonders einfach?</p>]]></text>
+      <text><![CDATA[<p>Welche Lösung gehört zu \(XA+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Eine verfügbare Zeile mit Pivotwert \(1\) nach oben tauschen</p>]]></text>
+      <text><![CDATA[<p>\(X=(B-C)A^{-1}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Stets die Zeile mit dem größten Zeilenindex wählen</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}(B-C)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenindex statt günstigen Pivotwert verwendet</p>]]></text>
+        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine Null als Pivot verwenden</p>]]></text>
+      <text><![CDATA[<p>\(X=(B+C)A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Null fälschlich als Pivot gewählt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur in der rechten Hälfte nach einer \(1\) suchen</p>]]></text>
+      <text><![CDATA[<p>\(X=(B-C)A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivot in der falschen Hälfte gesucht</p>]]></text>
+        <text><![CDATA[<p>Mit \(A\) statt mit \(A^{-1}\) multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__matrizenrechnung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach drei Pivotstufen hat die letzte Zeile links die Form \((0\;0\;0\;-1)\). Was ist der nächste Schritt?</p>]]></text>
+      <text><![CDATA[<p>Warum darf man aus \(AX=B\) nicht allgemein \(X=BA^{-1}\) folgern?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die gesamte vierte Zeile mit \(-1\) multiplizieren</p>]]></text>
+      <text><![CDATA[<p>Weil \(A^{-1}\) links von \(AX\) multipliziert werden muss.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die vierte Zeile löschen</p>]]></text>
+      <text><![CDATA[<p>Weil Matrizen nie invertierbar sind.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Benötigte Pivotzeile entfernt</p>]]></text>
+        <text><![CDATA[<p>Existenz invertierbarer Matrizen verneint</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur den letzten linken Eintrag auf \(1\) setzen</p>]]></text>
+      <text><![CDATA[<p>Weil \(AX\) immer gleich \(XA\) ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte der Zeile nicht mit umgeformt</p>]]></text>
+        <text><![CDATA[<p>Nichtkommutativität ins Gegenteil verkehrt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die vierte Spalte mit \(-1\) multiplizieren</p>]]></text>
+      <text><![CDATA[<p>Weil \(B\) zuerst invertiert werden muss.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenoperation statt Zeilenoperation gewählt</p>]]></text>
+        <text><![CDATA[<p>Inverse der falschen Matrix für nötig gehalten</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__matrizenrechnung__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was muss eine Zeilenumformung am \(4\times8\)-Schema erfassen?</p>]]></text>
+      <text><![CDATA[<p>Welche Probe passt zur Lösung von \(XA=B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Alle acht Einträge der betroffenen Zeile</p>]]></text>
+      <text><![CDATA[<p>Den berechneten Wert für \(X\) in \(XA\) einsetzen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur die ersten vier Einträge</p>]]></text>
+      <text><![CDATA[<p>Nur \(A^{-1}A\) berechnen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechte Hälfte nicht mit umgeformt</p>]]></text>
+        <text><![CDATA[<p>Nur die Inverse, nicht die Gleichung kontrolliert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur die letzten vier Einträge</p>]]></text>
+      <text><![CDATA[<p>\(AX\) berechnen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linke Hälfte nicht mit umgeformt</p>]]></text>
+        <text><![CDATA[<p>Faktorreihenfolge der Ausgangsgleichung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur den Pivoteintrag</p>]]></text>
+      <text><![CDATA[<p>\(X+A\) berechnen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenoperation auf einen Eintrag beschränkt</p>]]></text>
+        <text><![CDATA[<p>Addition statt Multiplikation geprüft</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__matrizenrechnung__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am Ende steht \((E_4\mid B)\). Welche Größe hat die abzulesende Inverse \(B\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(2X=A\). Welche Matrix ist \(X\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4\times4\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac12 A\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\times8\)</p>]]></text>
+      <text><![CDATA[<p>\(2A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesamtes erweitertes Schema als Inverse gelesen</p>]]></text>
+        <text><![CDATA[<p>Mit zwei multipliziert statt durch zwei geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\times4\)</p>]]></text>
+      <text><![CDATA[<p>\(A^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Dimension des Ansatzes vertauscht</p>]]></text>
+        <text><![CDATA[<p>Skalargleichung unnötig mit Matrixinverser gelöst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\times3\)</p>]]></text>
+      <text><![CDATA[<p>\(A-2E\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größe einer \(3\times3\)-Inversen verwendet</p>]]></text>
+        <text><![CDATA[<p>Skalar fälschlich als Matrixterm subtrahiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__matrizenrechnung__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei der Kontrolle \(AB=E_4\): Welchen Wert muss \((AB)_{41}\) haben?</p>]]></text>
+      <text><![CDATA[<p>Wie lässt sich \(AX+X=B\) durch Ausklammern umschreiben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0\)</p>]]></text>
+      <text><![CDATA[<p>\((A+E)X=B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\((A+1)X=B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag außerhalb der Hauptdiagonale mit einem Diagonaleintrag verwechselt</p>]]></text>
+        <text><![CDATA[<p>Zahl \(1\) statt Einheitsmatrix addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(X(A+E)=B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilenindex als Wert verwendet</p>]]></text>
+        <text><![CDATA[<p>\(X\) auf der falschen Seite ausgeklammert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-1\)</p>]]></text>
+      <text><![CDATA[<p>\(AX^2=B\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des letzten Pivots übernommen</p>]]></text>
+        <text><![CDATA[<p>Summe mit Produkt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__matrizenrechnung__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei vollständiger Reduktion bleibt links die Zeile \((0\;0\;0\;0)\). Welche Aussage stimmt?</p>]]></text>
+      <text><![CDATA[<p>Welche Voraussetzung braucht die Auflösung \(X=A^{-1}B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Es fehlt ein vierter Pivot; \(A\) ist nicht invertierbar.</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist invertierbar.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die rechte Hälfte ist bereits \(A^{-1}\).</p>]]></text>
+      <text><![CDATA[<p>\(B\) ist invertierbar.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse trotz fehlendem Pivot abgelesen</p>]]></text>
+        <text><![CDATA[<p>Inverse der falschen Matrix vorausgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Nullzeile wird zur vierten Zeile von \(E_4\).</p>]]></text>
+      <text><![CDATA[<p>\(A=B\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullzeile mit einer Zeile der Einheitsmatrix verwechselt</p>]]></text>
+        <text><![CDATA[<p>Gleichheit der Matrizen unnötig verlangt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Zeilentausch mit sich selbst erzeugt den Pivot.</p>]]></text>
+      <text><![CDATA[<p>\(A\) ist eine Nullmatrix.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilentausch kann keinen fehlenden Pivot erzeugen</p>]]></text>
+        <text><![CDATA[<p>Nullmatrix fälschlich als invertierbar angesehen</p>]]></text>
       </feedback>
     </answer>
   </question>
