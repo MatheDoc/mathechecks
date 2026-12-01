@@ -5,7 +5,7 @@
 # μ bekannt → n·p durch μ ersetzen: σ² = μ·(1−p), nach p umstellen, dann n = μ/p.
 # Training: 20 Aufgaben, je zur Hälfte p und σ bzw. μ und σ gegeben. Eingaben: μ exakt, n ganzzahlig,
 # p in % auf eine ganze Zahl. Falle: Quadrieren vergessen (μ·(1−p) = σ).
-# Nachgerechnet: 4,6476²/0,09 ≈ 240,002; 10,6653²/175 ≈ 0,65; Mitmachen: n = 210, p = 0,3, σ ≈ 6,6408
+# Nachgerechnet: 4,6476²/0,09 ≈ 240,002; 10,6654²/175 ≈ 0,65 (σ = √(500·0,35·0,65) ≈ 10,6654); Mitmachen: n = 210, p = 0,3, σ ≈ 6,6408
 # (6,6408²/0,21 ≈ 210,001); n = 400, p = 0,15, μ = 60, σ ≈ 7,1414 (1 − 7,1414²/60 ≈ 0,1500).
 
 check_id: stochastik__binomialverteilung__08
@@ -67,7 +67,7 @@ karten:
 
   - phase: vormachen
     titel: 'μ und σ gegeben'
-    text: '<p><em>Vor einer Wahl wird untersucht, wie viele Befragte noch unentschlossen sind. Die Auswertung liefert $\mu=175$ und $\sigma=10{,}6653$. Wie groß ist die Wahrscheinlichkeit, dass ein Wahlberechtigter unentschlossen ist? Wie viele wurden befragt?</em></p>'
+    text: '<p><em>Vor einer Wahl wird untersucht, wie viele Befragte noch unentschlossen sind. Die Auswertung liefert $\mu=175$ und $\sigma=10{,}6654$. Wie groß ist die Wahrscheinlichkeit, dass ein Wahlberechtigter unentschlossen ist? Wie viele wurden befragt?</em></p>'
     visual:
       typ: liste
       titel: 'Wahl'
@@ -78,15 +78,15 @@ karten:
       - typ: auswahl
         frage: 'Welche Gleichung ist der richtige Ansatz?'
         optionen:
-          - '$10{,}6653^2=175\cdot (1-p)$'
-          - '$10{,}6653=175\cdot (1-p)$'
-          - '$10{,}6653^2=175\cdot p\cdot (1-p)$'
+          - '$10{,}6654^2=175\cdot (1-p)$'
+          - '$10{,}6654=175\cdot (1-p)$'
+          - '$10{,}6654^2=175\cdot p\cdot (1-p)$'
         korrekt: 0
         hinweis: 'Quadrieren nicht vergessen. Und $n\cdot p$ ist schon $\mu=175$, ein weiteres $p$ kommt nicht dazu.'
       - typ: aufdecken
         frage: 'Nach $p$ umstellen, dann $n$ berechnen.'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}113{,}7486&=175\cdot (1-p)\quad|:175\\ 0{,}65&\approx 1-p\\ p&=0{,}35\\ n&=\frac{\mu}{p}=\frac{175}{0{,}35}=500\end{align*}$$<p>Ein Wahlberechtigter ist mit $35\,\%$ unentschlossen, befragt wurden $500$.</p>'
+        text: '$$\begin{align*}113{,}7508&=175\cdot (1-p)\quad|:175\\ 0{,}65&\approx 1-p\\ p&=0{,}35\\ n&=\frac{\mu}{p}=\frac{175}{0{,}35}=500\end{align*}$$<p>Ein Wahlberechtigter ist mit $35\,\%$ unentschlossen, befragt wurden $500$.</p>'
         zeige: { eintraege: [p, n] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────

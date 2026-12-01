@@ -1,0 +1,468 @@
+/* ════════════════════════════════════════════════════════════
+   Lernformate – Player, Prototyp „Check lernen“ (Präfix lernen-)
+   Nur über page_css eingebunden: lernen.md
+   (dazu warmup.css und video.css über page_css_extra).
+   Logik: assets/js/modules/lernen.js, Konzept: docs/plattform/lernformate.md
+   ════════════════════════════════════════════════════════════ */
+
+/* Bühne: genau so hoch wie der Platz unter der Player-Zeile (--check-stage-height aus shared.css,
+   berücksichtigt auch Vollbild). Die Seite scrollt nicht, gescrollt wird nur in der Karte.
+   Jede Aktivität: Karte füllt die Höhe, Maße wie in der Bibliothek (Tokens --stage-gap,
+   --stage-actions-h aus shared.css). So sind alle Karten gleich hoch und gleich weit oben. */
+.lernen-root {
+    --lernen-accent: var(--accent);
+    --lernen-ok: var(--green);
+    --lernen-gap: var(--stage-gap, 12px);
+    --lernen-actions-h: var(--stage-actions-h, 0px);
+    height: var(--check-stage-height, calc(100dvh - 132px));
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    padding: var(--lernen-gap) 0;
+    color: var(--text-body);
+}
+
+.mod-content:has(.lernen-root) {
+    min-height: 0;
+    padding-bottom: 0;
+}
+
+/* Auswahl (ohne check_id): normale Seite mit Scrollen */
+.lernen-root:has(> .lernen-chooser) {
+    height: auto;
+    padding-bottom: 48px;
+}
+
+/* ─── Schrittleiste (in der Reiterzeile der Checks) ─────────── */
+
+.lernen-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lernen-bar .check-jump-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.lernen-bar[hidden] {
+    display: none;
+}
+
+.lernen-exit {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lernen-exit:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.lernen-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lernen-step__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.lernen-step.active .lernen-step__mark {
+    border-color: transparent;
+    background: var(--lernen-accent, var(--accent));
+    color: #fff;
+}
+
+.lernen-step[data-state="done"] .lernen-step__mark {
+    border-color: transparent;
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+/* Verbindungslinien zwischen den Schritten: Ablauf statt Reiter */
+.lernen-step-line {
+    flex: 0 0 32px;
+    align-self: center;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--border);
+}
+
+.lernen-step-line[data-done="true"] {
+    background: color-mix(in srgb, var(--green) 70%, var(--border));
+}
+
+/* ─── Aktivitäten ────────────────────────────────────────── */
+
+/* Ausgeblendete Aktivitäten bleiben im Dokument (Stand beim Zurückspringen); Modulklassen setzen display. */
+.lernen-root > .lernen-activity[hidden],
+.lernen-root > .lernen-finish-host[hidden] {
+    display: none;
+}
+
+.lernen-activity,
+.lernen-finish-host {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--lernen-gap);
+    padding: 0 0 calc(var(--lernen-actions-h) + var(--lernen-gap));
+    box-sizing: border-box;
+}
+
+/* Warm-Up: der Abspieler setzt padding: 0 (warmup.css); Abstand unten wie bei allen Aktivitäten */
+.lernen-activity--warmup.cw-root.cw-player {
+    padding-bottom: calc(var(--lernen-actions-h) + var(--lernen-gap));
+}
+
+/* Training und Video: die Sektion der Bibliothek (bühnenhoch) füllt hier die Karte der Bühne */
+.lernen-activity > .check-viewport-item {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    padding: 0;
+    align-items: stretch;
+}
+
+.lernen-activity .check-viewport-item--scroll-card > .check-card {
+    height: 100%;
+    max-height: 100%;
+}
+
+/* Video: Reserve unten wie bei allen Aktivitäten (Skalierung auf Kartenhöhe: video.css) */
+.lernen-activity--video.vid-root {
+    padding-bottom: calc(var(--lernen-actions-h) + var(--lernen-gap));
+}
+
+/* Beispiel (Ersatz ohne Warm-Up) und Abschluss: Inhalt scrollt innerhalb der Bühne */
+.lernen-beispiel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    align-content: start;
+    gap: 14px;
+}
+
+.lernen-finish-host {
+    overflow-y: auto;
+}
+
+/* ─── Weiter/Überspringen (rechte Zone der Player-Zeile) ── */
+
+.lernen-next {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lernen-next[hidden],
+.lernen-next__pause[hidden] {
+    display: none;
+}
+
+.lernen-next__btn.lernen-btn {
+    padding: 7px 14px;
+    font-size: 0.88rem;
+}
+
+.lernen-next__btn.lernen-btn--ghost {
+    border-color: transparent;
+    color: var(--text-dim);
+}
+
+.lernen-next__pause {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.lernen-next__pause:hover {
+    color: var(--text);
+    background: var(--surface);
+}
+
+.lernen-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.14s, filter 0.14s, opacity 0.14s;
+}
+
+.lernen-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.lernen-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.lernen-btn--primary {
+    border-color: transparent;
+    background: var(--lernen-accent, var(--accent));
+    color: #fff;
+}
+
+.lernen-btn--primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.lernen-btn--ghost {
+    background: transparent;
+}
+
+/* Übergang: Weiter-Knopf füllt sich (Dauer aus --lernen-countdown, gesetzt in lernen.js) */
+.lernen-btn.lernen-countdown {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    animation: lernen-fill var(--lernen-countdown, 8s) linear forwards;
+}
+
+@keyframes lernen-fill {
+    to {
+        background-size: 100% 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lernen-btn.lernen-countdown {
+        animation: none;
+        background-size: 100% 100%;
+    }
+}
+
+/* ─── Abschluss ──────────────────────────────────────────── */
+
+.lernen-finish.check-card {
+    flex: 1 1 auto;
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    align-content: start;
+    padding: 28px;
+}
+
+.lernen-finish__kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lernen-accent, var(--accent));
+}
+
+.lernen-finish__title {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.lernen-finish__check,
+.lernen-finish__result,
+.lernen-finish__note {
+    margin: 0;
+}
+
+.lernen-finish__note {
+    color: var(--text-dim);
+    max-width: 60ch;
+}
+
+/* „Dein Durchlauf“: Rückmeldung je Schritt */
+.lernen-summary__title {
+    margin: 8px 0 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.lernen-summary {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    width: min(100%, 520px);
+}
+
+.lernen-summary__item {
+    --tone: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border-left: 3px solid var(--tone);
+    background: var(--surface);
+}
+
+.lernen-summary__item[data-tone="ok"] { --tone: var(--green); }
+.lernen-summary__item[data-tone="mid"] { --tone: var(--amber); }
+.lernen-summary__item[data-tone="low"] { --tone: var(--rose); }
+
+.lernen-summary__label {
+    font-weight: 600;
+}
+
+.lernen-summary__value {
+    color: var(--text-dim);
+    text-align: right;
+}
+
+.lernen-finish__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* ─── Auswahl ohne check_id ──────────────────────────────── */
+
+.lernen-chooser {
+    display: grid;
+    gap: 12px;
+}
+
+.lernen-chooser__title,
+.lernen-chooser__intro {
+    margin: 0;
+}
+
+.lernen-chooser__intro {
+    color: var(--text-dim);
+}
+
+.lernen-chooser__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.lernen-chooser__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel-solid);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.14s, border-color 0.14s;
+}
+
+.lernen-chooser__item:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--lernen-accent, var(--accent)) 55%, var(--border));
+}
+
+.lernen-chooser__nr {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--lernen-accent, var(--accent)) 18%, transparent);
+    font-weight: 700;
+}
+
+.lernen-chooser__text {
+    flex: 1 1 auto;
+    display: grid;
+    gap: 2px;
+}
+
+.lernen-chooser__text span {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+}
+
+.lernen-chooser__state {
+    flex: 0 0 auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background: var(--surface);
+    color: var(--text-dim);
+}
+
+.lernen-chooser__state[data-state="erarbeitet"] {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+@media (max-width: 680px) {
+    /* Platz für die Schritte: Beenden und Überspringen nur als Symbol */
+    .lernen-exit__label {
+        display: none;
+    }
+
+    .lernen-bar {
+        gap: 4px;
+    }
+
+    .lernen-step-line {
+        flex-basis: 14px;
+    }
+
+    /* „Weiter zum Warm-Up“ → „Weiter“, „Überspringen“ → Pfeil */
+    .lernen-next__target {
+        display: none;
+    }
+
+    .lernen-next__btn.lernen-btn {
+        padding: 7px 12px;
+    }
+
+    .lernen-finish.check-card {
+        padding: 20px;
+    }
+
+    .lernen-chooser__item {
+        padding: 12px 14px;
+    }
+}

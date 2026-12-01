@@ -1,6 +1,6 @@
 import { completeSessionStart } from "../platform/progress-client.js?v=20261121-feed-simple";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261121-feed-simple";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261121-feed-simple";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
 // Start ist sofort abschließbar: Wer die Orientierung geöffnet hat, kann sie abhaken.
 function attachStartCompletion(root, { lernbereich = "" } = {}) {
@@ -13,15 +13,13 @@ function attachStartCompletion(root, { lernbereich = "" } = {}) {
         cardSelector: "[data-start-feed-card]",
         stepLabel: "Start",
         persistKey: `start:${lernbereich}`,
+        manual: true,
         onComplete: () => {
             if (!completionPromise) {
                 completionPromise = completeSessionStart({ lernbereichSlug: lernbereich });
             }
             void completionPromise.finally(() => {
-                showTaskCompletionPopup({
-                    mode: "start",
-                    onStay: () => control?.setReady(true),
-                });
+                showTaskCompletionPopup({ mode: "start" });
             });
         },
     });

@@ -17,24 +17,16 @@
     color: var(--text-body);
 }
 
-/* ─── Player-Layout: feste Kartenhöhe, Navigation darunter ─ */
-/* Höhe = Bühne zwischen Kopfleiste, Modul-Reitern und Check-Navigation
-   (--check-stage-height aus shared.css, berücksichtigt auch Vollbild). */
-
-/* Modul-Layout: .mod-content hat sonst min-height: 100 % plus Innenabstand unten
-   und wäre dadurch um die Höhe der Modul-Reiter zu hoch (Seite scrollt). */
-.mod-content:has(.cw-player) {
-    min-height: 0;
-    padding-bottom: 0;
-}
-
+/* ─── Abspieler: füllt die Bühne (Bibliothek: ui/check-stage.js, Player: lernen.js) ─ */
+/* Kartenmaß und Bühnenhöhe kommen von außen (cards.css .check-stage, lernen.css); die Navigation
+   ist Fußzeile der Karte. */
 .cw-root.cw-player {
-    height: var(--check-stage-height, calc(100dvh - 184px));
+    height: 100%;
+    min-height: 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 12px 0;
+    padding: 0;
 }
 
 .cw-stage {
@@ -277,7 +269,9 @@
     grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 960px) {
+/* Zwei Spalten (Text | Bild), sobald der Kartenkörper breit genug ist – nicht die Fensterbreite
+   (offene Werkzeugspalte, Player). Gleiche Schwelle wie die Trainingsaufgaben (task-render.css). */
+@container card-body (min-width: 760px) {
     .cw-page__layout.has-visual {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: start;
@@ -754,14 +748,14 @@
 }
 
 /* ─── Abgehakte Listeneinträge im Schritt (schmal) ───────── */
-/* Unter 960 px steht die Liste nicht neben, sondern unter den Schritten.
+/* Unter 760 px Kartenkörperbreite steht die Liste nicht neben, sondern unter den Schritten.
    Neu abgehakte Einträge erscheinen deshalb zusätzlich im Schritt. */
 
 .cw-echo {
     display: none;
 }
 
-@media (max-width: 959.98px) {
+@container card-body (max-width: 759.98px) {
     .cw-echo {
         display: grid;
         gap: 6px;
@@ -1111,13 +1105,16 @@
     color: var(--text-dim);
 }
 
-/* ─── Navigation (fest unter der Karte) ──────────────────── */
+/* ─── Navigation (Fußzeile der Karte) ─────────────────────── */
 
 .cw-nav {
     flex: 0 0 auto;
     display: flex;
     align-items: center;
     gap: 10px;
+    margin: 0 var(--dcc-header-body-pad-x);
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
 }
 
 .cw-nav__spacer {

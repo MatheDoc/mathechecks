@@ -22,7 +22,7 @@ async function typesetNode(node, retries = 4) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Card-Wrapper (shared by Tipps & Beispiel)                          */
+/*  Card-Wrapper                                                       */
 /* ------------------------------------------------------------------ */
 
 function createAnkerCard(check, label, moduleTone) {
@@ -53,57 +53,6 @@ function createAnkerCard(check, label, moduleTone) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Tipps rendern                                                      */
-/* ------------------------------------------------------------------ */
-
-function normalizeTipp(raw) {
-    if (raw && typeof raw === "object") {
-        return {
-            cue: typeof raw.cue === "string" ? raw.cue.trim() : "",
-            response: typeof raw.response === "string" ? raw.response.trim() : "",
-        };
-    }
-    return { cue: "", response: typeof raw === "string" ? raw.trim() : "" };
-}
-
-function appendTippLine(li, item) {
-    if (item.cue) {
-        const cue = document.createElement("span");
-        cue.className = "recall-tipp__cue";
-        cue.textContent = item.cue;
-        li.appendChild(cue);
-    }
-
-    const response = document.createElement("span");
-    response.className = "recall-tipp__response";
-    response.textContent = item.response;
-    li.appendChild(response);
-}
-
-function renderTipps(container, check) {
-    const tipps = Array.isArray(check?.Tipps)
-        ? check.Tipps.map(normalizeTipp).filter((tipp) => tipp.response)
-        : [];
-    if (tipps.length === 0) {
-        container.hidden = true;
-        return;
-    }
-
-    const { card, body } = createAnkerCard(check, "Tipps", "recall");
-
-    const ul = document.createElement("ul");
-    ul.className = "recall-list recall-list--tips";
-    for (const tipp of tipps) {
-        const li = document.createElement("li");
-        li.className = "recall-list__item";
-        appendTippLine(li, tipp);
-        ul.appendChild(li);
-    }
-    body.appendChild(ul);
-    container.appendChild(card);
-}
-
-/* ------------------------------------------------------------------ */
 /*  Beispiel rendern (fetch Jekyll-processed HTML)                     */
 /* ------------------------------------------------------------------ */
 
@@ -125,7 +74,7 @@ async function renderBeispiel(container, check) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Hauptfunktion: alle .check-anker Elemente hydrieren                */
+/*  Hauptfunktion: alle .check-anker Elemente hydrieren (nur Beispiel) */
 /* ------------------------------------------------------------------ */
 
 export async function initCheckAnker({ root, lernbereich }) {
@@ -147,10 +96,7 @@ export async function initCheckAnker({ root, lernbereich }) {
         const check = checkByNummer.get(nummer);
         if (!check) return;
 
-        const tippsEl = node.querySelector(".check-anker__tipps");
         const beispielEl = node.querySelector(".check-anker__beispiel");
-
-        if (tippsEl) renderTipps(tippsEl, check);
         if (beispielEl) await renderBeispiel(beispielEl, check);
     });
 

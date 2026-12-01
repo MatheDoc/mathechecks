@@ -1,14 +1,13 @@
 {% comment %}
-Warm-Up pro Check (Modul-Reiter zwischen Video und Training). Daten: _data/warmup/<gebiet>/<lernbereich>/<NN>-<sammlung>.yml.
-Titel, Kompetenz, Nummer und Trainingslink ergänzt assets/js/modules/warmup.js aus checks.json.
-Auswahl des Checks über #check-<Nummer>. Format: _data/warmup/README.md
+Warm-Up pro Check (Modul-Reiter zwischen Video und Training). Daten: _data/warmup/<gebiet>/<lernbereich>/<NN>-<sammlung>.yml,
+geladen als lernbereiche/<gebiet>/<lb>/warmup-data.json. Titel, Kompetenz und Nummer ergänzt assets/js/modules/warmup.js aus checks.json.
+Ein Check zur Zeit in fester Bühne (ui/check-stage.js), Auswahl über die Reiter bzw. #check-<Nummer>. Format: _data/warmup/README.md
 {% endcomment %}
 <div class="check-jump-nav-wrap">
     <nav id="warmup-jump-nav" class="check-jump-nav" aria-label="Check-Navigation"></nav>
 </div>
 <div class="page-shell w-work">
-    <section id="warmup-root" class="cw-root" data-lernbereich="{{ page.lernbereich | default: '' | escape }}">
+    <section id="warmup-root" class="warmup-root" data-lernbereich="{{ page.lernbereich | default: '' | escape }}">
         <p class="module-status">Das Warm-Up wird geladen …</p>
     </section>
 </div>
-<script type="application/json" id="warmup-data">{{ site.data.warmup[page.gebiet][page.lernbereich] | jsonify }}</script>

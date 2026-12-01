@@ -1,0 +1,7 @@
+{%- comment -%}
+Warm-Up-Daten eines Lernbereichs als JSON (für den Player, assets/js/modules/lernen.js).
+Je Lernbereich eine Stub-Datei lernbereiche/<gebiet>/<lb>/warmup-data.json mit gebiet und lernbereich.
+Quelle bleibt _data/warmup/<gebiet>/<lb>/; ohne Warm-Ups entsteht {}.
+{%- endcomment -%}
+{%- assign wu = site.data.warmup[page.gebiet][page.lernbereich] -%}
+{%- if wu -%}{{ wu | jsonify }}{%- else -%}{}{%- endif -%}

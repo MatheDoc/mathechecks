@@ -5,10 +5,10 @@
 // Kein Fortschritt, kein Feed, keine XP. Einbindung und Datenschutz: videos/README.md
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
+import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 
 const JUMP_NAV_ID = "video-jump-nav";
-const WARMUP_IDS_ID = "video-warmup-ids";
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
 const VISIBLE_RATIO = 0.4;
@@ -91,20 +91,7 @@ function buildPoster(entry, vorschauBase) {
   return poster;
 }
 
-function linkButton(label, href, primary = false) {
-  const link = el("a", `vid-btn${primary ? " vid-btn--primary" : ""}`, `${label} <span aria-hidden="true">→</span>`);
-  link.href = href;
-  return link;
-}
-
-function buildNextLinks(entry) {
-  const links = [];
-  if (entry.warmup_url) links.push(linkButton("Warm-Up", entry.warmup_url, true));
-  links.push(linkButton("Training", entry.training_url, !entry.warmup_url));
-  return links;
-}
-
-function renderCard(entry, { vorschauBase }) {
+function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onEnded = null }) {
   const section = el("section", "check-viewport-item check-viewport-item--scroll-card");
   section.id = `check-${entry.nummer}`;
   section.dataset.checkId = entry.check_id;
@@ -136,9 +123,9 @@ function renderCard(entry, { vorschauBase }) {
   ende.hidden = true;
   const replay = el("button", "vid-btn vid-btn--ghost", `${REPLAY_ICON} Nochmal`);
   replay.type = "button";
-  const endeLinks = el("div", "vid-end__links");
-  endeLinks.append(...buildNextLinks(entry));
-  ende.append(el("span", "vid-end__kicker", "Jetzt bist du dran."), endeLinks, replay);
+  // Jede Einheit steht in der Bibliothek für sich: am Ende nur „Nochmal“, keine Links zu anderen Aktivitäten
+  // (Übergänge regeln die Lernformate). Im Player (endOverlay: false) übernimmt dessen Übergangsleiste.
+  ende.append(replay);
 
   frame.append(host, poster, ende, status);
 
@@ -151,7 +138,7 @@ function renderCard(entry, { vorschauBase }) {
 
   const showEnd = (visible) => {
     ended = visible;
-    ende.hidden = !visible;
+    ende.hidden = !visible || !endOverlay;
     frame.classList.toggle("is-ended", visible);
   };
 
@@ -160,6 +147,7 @@ function renderCard(entry, { vorschauBase }) {
       player.playVideo();
       return;
     }
+    if (typeof onPlay === "function") onPlay();
     frame.classList.add("is-loading");
     poster.disabled = true;
     let YT;
@@ -194,7 +182,10 @@ function renderCard(entry, { vorschauBase }) {
         },
         onStateChange: (event) => {
           if (event.data === YT.PlayerState.PLAYING) pauseOthers(player);
-          if (event.data === YT.PlayerState.ENDED) showEnd(true);
+          if (event.data === YT.PlayerState.ENDED) {
+            showEnd(true);
+            if (typeof onEnded === "function") onEnded();
+          }
           else if (event.data === YT.PlayerState.PLAYING && ended) showEnd(false);
         },
         onError: () => {
@@ -215,6 +206,7 @@ function renderCard(entry, { vorschauBase }) {
   });
 
   frame.pauseVideo = () => pausePlayer(player);
+  section.replayVideo = () => replay.click();
   return section;
 }
 
@@ -234,16 +226,7 @@ function bindPauseWhenHidden(frames) {
 
 /* ───────────────────────── Modul: Auswahl pro Lernbereich ───────────────────────── */
 
-function readWarmupIds() {
-  try {
-    const ids = JSON.parse(document.getElementById(WARMUP_IDS_ID)?.textContent || "[]");
-    return new Set(Array.isArray(ids) ? ids.map(String) : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function buildEntries(checks, warmupIds) {
+function buildEntries(checks) {
   return checks
     .map((check) => {
       const video = String(check?.video || "").trim();
@@ -256,35 +239,10 @@ function buildEntries(checks, warmupIds) {
         nummer,
         titel: String(check.Schlagwort || "").trim(),
         kompetenz: String(check["Ich kann"] || "").trim(),
-        training_url: `training.html#check-${nummer}`,
-        warmup_url: warmupIds.has(checkId) ? `warmup.html#check-${nummer}` : "",
       };
     })
     .filter(Boolean)
     .sort((a, b) => a.nummer - b.nummer);
-}
-
-function scrollModMainToEl(target) {
-  const container = document.querySelector(".mod-main");
-  if (!container) {
-    target.scrollIntoView({ behavior: "auto", block: "start" });
-    return;
-  }
-  const tabNav = container.querySelector(".mod-tab-nav");
-  const jumpNavWrap = container.querySelector(".check-jump-nav-wrap");
-  const offset = (tabNav ? tabNav.offsetHeight : 0) + (jumpNavWrap ? jumpNavWrap.offsetHeight : 0);
-  const y = container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - offset;
-  container.scrollTo({ top: Math.max(0, y), behavior: "auto" });
-}
-
-function setJumpNavActive(navNode, checkId) {
-  if (!navNode) return;
-  navNode.querySelectorAll(".check-jump-tab").forEach((tab) => {
-    const active = tab.dataset.checkId === checkId;
-    tab.classList.toggle("active", active);
-    if (active) tab.setAttribute("aria-current", "true");
-    else tab.removeAttribute("aria-current");
-  });
 }
 
 function renderJumpNav(navNode, entries) {
@@ -297,49 +255,27 @@ function renderJumpNav(navNode, entries) {
     tab.textContent = `${entry.nummer}. ${entry.titel || "Check"}`;
     navNode.appendChild(tab);
   });
-  navNode.addEventListener("click", (event) => {
-    const tab = event.target.closest(".check-jump-tab");
-    if (!tab) return;
-    event.preventDefault();
-    const target = document.getElementById(tab.getAttribute("href").slice(1));
-    if (!target) return;
-    setJumpNavActive(navNode, tab.dataset.checkId);
-    scrollModMainToEl(target);
-  });
   enhanceCheckJumpNav(navNode);
 }
 
-// Aktiven Reiter beim Scrollen mitführen (wie in Feynman und Recall)
-function bindJumpNavScrollSync(navNode, sections) {
-  if (!navNode || !sections.length) return;
-  const update = () => {
-    const offsetTop = 210;
-    let passed = null;
-    let upcoming = null;
-    let upcomingDistance = Number.POSITIVE_INFINITY;
-    sections.forEach((section) => {
-      const distance = section.getBoundingClientRect().top - offsetTop;
-      if (distance <= 0) {
-        passed = section;
-      } else if (distance < upcomingDistance) {
-        upcomingDistance = distance;
-        upcoming = section;
-      }
-    });
-    setJumpNavActive(navNode, (passed || upcoming || sections[0]).dataset.checkId);
+// Einzelne Videokarte für den Player (Format „Check lernen“, lernen.js).
+// Ohne Endbild: Nochmal und Weiter stehen in der Übergangsleiste des Players. Ohne Video: null.
+export function hasVideoForCheck(check) {
+  return YOUTUBE_ID.test(String(check?.video || "").trim());
+}
+
+export function renderVideoCardForCheck(check, { vorschauBase = "/assets/img/videos/", onPlay = null, onEnded = null } = {}) {
+  if (!hasVideoForCheck(check)) return null;
+  const entry = {
+    check_id: String(check.check_id || ""),
+    video: String(check.video).trim(),
+    nummer: Number(check.Nummer),
+    titel: String(check.Schlagwort || "").trim(),
+    kompetenz: String(check["Ich kann"] || "").trim(),
   };
-  let ticking = false;
-  const onChange = () => {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      ticking = false;
-      update();
-    });
-  };
-  (document.querySelector(".mod-main") || window).addEventListener("scroll", onChange, { passive: true });
-  window.addEventListener("resize", onChange);
-  update();
+  const section = renderCard(entry, { vorschauBase, endOverlay: false, onPlay, onEnded });
+  window.MathJax?.typesetPromise?.([section]).catch(() => {});
+  return section;
 }
 
 export async function initVideoModule({ root, lernbereich, preferredCheckId = "" } = {}) {
@@ -357,7 +293,7 @@ export async function initVideoModule({ root, lernbereich, preferredCheckId = ""
     return;
   }
 
-  const entries = buildEntries(checks, readWarmupIds());
+  const entries = buildEntries(checks);
   if (!entries.length) {
     root.innerHTML = '<p class="module-status">Für diesen Lernbereich gibt es noch keine Videos.</p>';
     return;
@@ -368,13 +304,5 @@ export async function initVideoModule({ root, lernbereich, preferredCheckId = ""
   root.replaceChildren(...sections);
   window.MathJax?.typesetPromise?.([root]).catch(() => {});
   bindPauseWhenHidden(sections.map((section) => section.querySelector(".vid-frame")));
-  bindJumpNavScrollSync(navNode, sections);
-
-  // Sprung per #check-<Nummer> übernimmt app.js (scrollToTargetId)
-  const preferred = String(preferredCheckId || "").trim();
-  const preferredSection = preferred ? sections.find((section) => section.dataset.checkId === preferred) : null;
-  if (preferredSection) {
-    setJumpNavActive(navNode, preferred);
-    scrollModMainToEl(preferredSection);
-  }
+  initCheckStage({ root, navNode, sections, checks, preferredCheckId: String(preferredCheckId || "").trim() });
 }

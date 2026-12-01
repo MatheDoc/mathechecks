@@ -30,11 +30,13 @@ Ziel: klare, robuste, mobil nutzbare Lernoberfläche, konsistent mit dem bestehe
 
 - In der UI heißt es „Warm-Up“, der technische `module_key` ist `warmup`.
 - `skript` und `start` sind gleich gestaltet (Seiten direkt aus Markdown).
-- `training`, `recall`, `feynman` und `video` erzeugen ihren Inhalt per JavaScript, eine Karte pro Check (`cards.css`); Training-Karten sind breiter.
-- `warmup` und `flashcards` zeigen jeweils nur eine aktive Karte.
+- `training`, `test`, `recall`, `feynman`, `video` und `warmup` erzeugen ihren Inhalt per JavaScript, eine Karte pro Check (`cards.css`). Sie zeigen einen Check zur Zeit in fester Bühne, gewechselt wird über die Reiterleiste (`ui/check-stage.js`, auch `#check-N`); kein Scrollen durch alle Checks. Navigation innerhalb einer Karte (Warm-Up) ist Fußzeile der Karte.
+- Kartenmaß systemweit einheitlich (Bibliothek und Lernformate): Seitenbreite `w-work`, eine Kartenhöhe, Scrollen nur in der Karte. Unterschiede im Inhalt regelt das Modul innerhalb der Karte (z. B. größere Schrift im Test, Video mittig). Ausnahme: Skript (Lesetext in natürlicher Länge). Flashcards und Kompetenzliste bleiben schmal (`w-read`), weil sie aus der Bibliothek fallen.
+- `flashcards` zeigt nur eine aktive Karte.
 - `kompetenzliste` zeigt pro Check eine kompakte Karte in einer Liste.
 - `warmup`, `kompetenzliste` und `flashcards` nutzen ebenfalls das Card-Design (`check-card`) mit modulspezifischen Anpassungen. Module arbeiten mit Modul-Systemfarben.
-- Check-Anker im Skript blenden Tipps, Beispiel und eine Aufgabe ein. Skript-Widgets: `docs/widgets.md`. Taschenrechner: `docs/rechner-architektur.md`.
+- Check-Anker im Skript blenden das Beispiel des Checks ein (keine Tipps, keine Aufgabe).
+- Karten haben kein ⋮-Menü. Werkzeuge (Tipps, Beispiel, KI-Hilfe, Notizen, Rechner, Stift, Vollbild) stehen in der Werkzeugleiste rechts (`ui/tool-panel.js`, Freigabe je Modul, siehe `docs/rechner-architektur.md`); die Aufgabenwahl ist das Abzeichen „#n“ im Kartenkopf (`createCardTaskChooser`). Nichts in einer Karte verlässt die Seite. Stift = flüchtig auf dem Inhalt, Notizen = gespeichert je Check (Abgrenzung: `docs/rechner-architektur.md`). Skript-Widgets: `docs/widgets.md`. Taschenrechner: `docs/rechner-architektur.md`.
 - Warm-Up-Abspieler und Video-Modul: Technik und Cache-Regeln in `_data/warmup/README.md` bzw. `videos/README.md`.
 
 ## Cache

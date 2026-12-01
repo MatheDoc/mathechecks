@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: lineare-gleichungssysteme
 gebiet: lineare-algebra
-page_css: /assets/css/warmup.css?v=20261127-echo
+page_css: /assets/css/warmup.css?v=20261130-container
 permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/warmup.html
 ---
 

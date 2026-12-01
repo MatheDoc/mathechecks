@@ -148,85 +148,34 @@
     }
 }
 
+.task-completion-popup__summary {
+    margin: 10px 0 0;
+    color: var(--text-body, #e8e8f0);
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+/* Einziger Knopf „OK“: Popup schließen, auf der Seite bleiben */
 .task-completion-popup__actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    display: flex;
+    justify-content: flex-end;
     margin-top: 18px;
 }
 
-.task-completion-popup__button {
-    min-height: 58px;
-    border-radius: 10px;
-    border: 1px solid var(--border, #2c2c3a);
-    background: transparent;
-    color: var(--text-body, #e8e8f0);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 9px 12px;
-    cursor: pointer;
-    text-align: left;
-}
-
-.task-completion-popup__button:hover,
-.task-completion-popup__button:focus-visible {
-    outline: none;
-    background: var(--surface-hi);
-    color: var(--text);
-}
-
-.task-completion-popup__button--primary {
-    border-color: color-mix(in srgb, var(--teal) 36%, var(--border));
+.task-completion-popup__ok {
+    min-width: 120px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--teal) 36%, var(--border));
+    background: color-mix(in srgb, var(--teal) 14%, transparent);
     color: var(--teal);
-    background: color-mix(in srgb, var(--teal) 10%, transparent);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
 }
 
-.task-completion-popup__button--secondary {
-    border-color: color-mix(in srgb, var(--rose) 26%, var(--border));
-    color: color-mix(in srgb, var(--rose) 78%, var(--text));
-    background: color-mix(in srgb, var(--rose) 8%, transparent);
-}
-
-.task-completion-popup__button--neutral {
-    color: var(--text-body, #e8e8f0);
-}
-
-.task-completion-popup__button:disabled {
-    opacity: 0.6;
-    cursor: progress;
-}
-
-.task-completion-popup__button-icon {
-    flex: 0 0 auto;
-    margin-top: 2px;
-}
-
-.task-completion-popup__button-copy {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-}
-
-.task-completion-popup__button-label {
-    line-height: 1.25;
-}
-
-.task-completion-popup__button-detail {
-    color: var(--text-dim);
-    font-size: 0.74rem;
-    font-weight: 600;
-    line-height: 1.25;
-}
-
-@media (max-width: 520px) {
-    .task-completion-popup__actions {
-        grid-template-columns: 1fr;
-    }
+.task-completion-popup__ok:hover,
+.task-completion-popup__ok:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--teal) 22%, transparent);
 }

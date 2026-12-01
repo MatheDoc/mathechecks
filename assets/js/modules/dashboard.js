@@ -1,4 +1,4 @@
-import { initCardMenuDismiss, runCardMenuItemFeedbackAction } from "./ui/card-actions-menu.js";
+import { initCardMenuDismiss, runCardMenuItemFeedbackAction } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { getUserRecallProficiency, getUserFeynmanProficiency, getUserTestProficiency } from "../platform/progress-client.js?v=20261121-feed-simple";
 import {
   FEED_STEP_ORDER,

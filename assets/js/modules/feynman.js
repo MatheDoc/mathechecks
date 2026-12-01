@@ -7,32 +7,22 @@ import { answerToSolution, replaceAnswerPlaceholders } from "../../../../aufgabe
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261127-tree-choice3";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
-import { renderCardActionsMenuMarkup, initCardMenuDismiss, runCardMenuItemFeedbackAction, createCardTaskPicker } from "./ui/card-actions-menu.js";
+import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261121-feed-simple";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
+import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261108-speech-preview";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261121-feed-simple";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
 
 const FY_BEISPIEL_CACHE = new Map();
 const FY_STATE_PREFIX = "feynman-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
-const feynmanJumpNavScrollCleanup = new WeakMap();
 const FEYNMAN_EVALUATION_TIMEOUT_MS = 75000;
 const FEYNMAN_SCORE_THRESHOLDS = { good: 0.8, partial: 0.5 };
 const FEYNMAN_IMPROVEMENT_WEIGHT = 0.5;
-
-function scrollModMainToEl(el) {
-  const container = document.querySelector(".mod-main");
-  if (!container) { el.scrollIntoView({ behavior: "auto", block: "start" }); return; }
-  const tabNav = container.querySelector(".mod-tab-nav");
-  const jumpNavWrap = container.querySelector(".check-jump-nav-wrap");
-  const offset = (tabNav ? tabNav.offsetHeight : 0) + (jumpNavWrap ? jumpNavWrap.offsetHeight : 0);
-  const y = container.scrollTop + el.getBoundingClientRect().top - container.getBoundingClientRect().top - offset;
-  container.scrollTo({ top: Math.max(0, y), behavior: "auto" });
-}
 
 function getTabScopeId() {
   try {
@@ -760,15 +750,6 @@ Wenn die wesentlichen Aspekte abgedeckt sind oder nach 6 Runden:
 `;
 }
 
-async function copyToClipboard(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function renderCard(entry, aiAccess = null) {
   const check = entry?.check || entry;
   const titel = check.Schlagwort || `Check ${check.Nummer}`;
@@ -778,10 +759,6 @@ function renderCard(entry, aiAccess = null) {
   const evaluationBlocked = isAiEvaluationBlocked(aiAccess);
   const feynmanTaskMarkup = renderFeynmanTaskMarkup(entry, cardAnchorId, aiAccess);
 
-  const kiMenuItem = `<button type="button" class="check-card__actions-item" role="menuitem" data-fy-ki-menu><span class="check-card__actions-icon" aria-hidden="true">✨</span><span>KI-Lernpartner kopieren</span></button>`;
-  const hasAlternativeTask = Array.isArray(entry?.scorableTasks) && entry.scorableTasks.length > 1;
-  const newTaskMenuItem = `<button type="button" class="check-card__actions-item" role="menuitem" data-fy-new-task${hasAlternativeTask ? "" : " disabled"}><span class="check-card__actions-icon" aria-hidden="true">🔀</span><span>Neue Aufgabe</span></button>`;
-  const actionsMenu = renderCardActionsMenuMarkup(`${kiMenuItem}${newTaskMenuItem}`);
 
   return `
     <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card" data-fy-check-viewport data-check-id="${escapeHtml(
@@ -799,7 +776,6 @@ function renderCard(entry, aiAccess = null) {
   })}
           <div class="check-card__header-actions">
             <span class="check-card__rate-badge" aria-label="Feynman-Quote">–</span>
-            ${actionsMenu}
           </div>
         </div>
         <div class="check-card__body">
@@ -808,6 +784,7 @@ function renderCard(entry, aiAccess = null) {
           <div class="module-flow-action-row">
             <button class="module-action-button${evaluationBlocked ? " module-action-button--locked" : ""}" type="button" data-fy-run-evaluation${evaluationBlocked ? " disabled" : ""}>Antworten auswerten</button>
           </div>
+          <p class="fy-ki-copy"><button type="button" class="fy-ki-copy__btn" data-fy-ki-copy>Lieber mit einer KI deiner Wahl üben? Auftrag kopieren</button><span class="fy-ki-copy__status" data-fy-ki-copy-status role="status"></span></p>
           <div data-fy-eval-status class="recall-eval-status"></div>
         </div>
         </div>
@@ -831,96 +808,6 @@ function renderJumpNav(navNode, checks, activeCheckId) {
     .join("");
 
   enhanceCheckJumpNav(navNode);
-
-  if (navNode.dataset.activeBinding !== "1") {
-    navNode.dataset.activeBinding = "1";
-    navNode.addEventListener("click", (event) => {
-      const target = event.target.closest(".check-jump-tab");
-      if (!target) return;
-      event.preventDefault();
-      navNode.querySelectorAll(".check-jump-tab.active").forEach((el) => el.classList.remove("active"));
-      target.classList.add("active");
-      const href = target.getAttribute("href");
-      const targetId = href?.startsWith("#") ? href.slice(1) : null;
-      if (targetId) {
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) scrollModMainToEl(targetEl);
-      }
-    });
-  }
-}
-
-function setJumpNavActive(navNode, checkId) {
-  if (!navNode || !checkId) return;
-
-  const tabs = Array.from(navNode.querySelectorAll(".check-jump-tab"));
-  let matched = false;
-  tabs.forEach((tab) => {
-    const isActive = tab.dataset.checkId === checkId;
-    tab.classList.toggle("active", isActive);
-    if (isActive) matched = true;
-  });
-
-  if (!matched && tabs[0]) {
-    tabs[0].classList.add("active");
-  }
-}
-
-function bindJumpNavScrollSync(navNode, cardNodes) {
-  if (!navNode) return;
-
-  const existingCleanup = feynmanJumpNavScrollCleanup.get(navNode);
-  if (typeof existingCleanup === "function") {
-    existingCleanup();
-    feynmanJumpNavScrollCleanup.delete(navNode);
-  }
-
-  const cards = Array.from(cardNodes || []).filter((card) => card?.dataset?.checkId);
-  if (cards.length === 0) return;
-
-  const updateActiveFromScroll = () => {
-    const offsetTop = 210;
-    let passedCard = null;
-    let upcomingCard = null;
-    let upcomingDistance = Number.POSITIVE_INFINITY;
-
-    cards.forEach((card) => {
-      const top = card.getBoundingClientRect().top;
-      const distance = top - offsetTop;
-      if (distance <= 0) {
-        passedCard = card;
-        return;
-      }
-      if (distance < upcomingDistance) {
-        upcomingDistance = distance;
-        upcomingCard = card;
-      }
-    });
-
-    const activeCard = passedCard || upcomingCard || cards[0];
-    setJumpNavActive(navNode, activeCard?.dataset?.checkId || "");
-  };
-
-  let ticking = false;
-  const scrollContainer = document.querySelector(".mod-main");
-  const scrollSource = scrollContainer || window;
-  const onViewportChange = () => {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      ticking = false;
-      updateActiveFromScroll();
-    });
-  };
-
-  scrollSource.addEventListener("scroll", onViewportChange, { passive: true });
-  window.addEventListener("resize", onViewportChange);
-  updateActiveFromScroll();
-
-  feynmanJumpNavScrollCleanup.set(navNode, () => {
-    scrollSource.removeEventListener("scroll", onViewportChange);
-    window.removeEventListener("resize", onViewportChange);
-  });
 }
 
 function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = null) {
@@ -1124,11 +1011,6 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
         previousRate: rates.previousRate,
         newRate: rates.newRate,
         runRate: rates.runRate ?? null,
-        onRepeat: resetFeynmanCard,
-        onDashboard: () => window.location.assign("/dashboard.html"),
-        onStay: () => {
-          if (freeCompletionControl) freeCompletionControl.setReady(false);
-        },
       });
     }
 
@@ -1287,58 +1169,39 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
 
     section?.addEventListener("feynman:reset-request", resetFeynmanCard);
 
-    const kiButton = card.querySelector("[data-fy-ki-menu]");
-    if (kiButton && check) {
-      kiButton.addEventListener("click", async (event) => {
-        event.stopPropagation();
-        await runCardMenuItemFeedbackAction(kiButton, {
-          pendingLabel: "Wird erstellt…",
-          successLabel: "Kopiert!",
-          errorLabel: "Fehler",
-          pendingIcon: "✨",
-          action: async () => {
-            const beispielHtml = await fetchBeispielHtml(check);
-            const agentPrompt = buildKiAgentPrompt(check, beispielHtml);
-            return copyToClipboard(agentPrompt);
-          },
-        });
+    // Die Feynman-Aktivität ist selbst der KI-Lernpartner. Ersatz für eigene KI (z. B. ohne Konto):
+    // Auftrag kopieren, unauffällig unter „Antworten auswerten“.
+    const kiCopy = card.querySelector("[data-fy-ki-copy]");
+    const kiCopyStatus = card.querySelector("[data-fy-ki-copy-status]");
+    if (kiCopy && check) {
+      kiCopy.addEventListener("click", async () => {
+        kiCopy.disabled = true;
+        if (kiCopyStatus) kiCopyStatus.textContent = " Wird erstellt …";
+        try {
+          await navigator.clipboard.writeText(buildKiAgentPrompt(check, await fetchBeispielHtml(check)));
+          if (kiCopyStatus) kiCopyStatus.textContent = " Kopiert. In einen KI-Chat einfügen.";
+        } catch {
+          if (kiCopyStatus) kiCopyStatus.textContent = " Kopieren hat nicht geklappt.";
+        } finally {
+          kiCopy.disabled = false;
+        }
       });
+    } else if (kiCopy) {
+      kiCopy.closest(".fy-ki-copy")?.remove();
     }
 
-    const newTaskButton = card.querySelector("[data-fy-new-task]");
-    newTaskButton?.addEventListener("click", () => {
-      resetFeynmanCard();
-    });
-
+    // Aufgabenwahl im Kartenkopf: „#n“ öffnet „Zufällige Aufgabe“ und die wählbaren Nummern
     const scorablePool = Array.isArray(entry?.scorableTasks) ? entry.scorableTasks : [];
-    const actionsPopover = card.querySelector(".check-card__actions-popover");
-    if (actionsPopover && scorablePool.length > 1 && entry.totalTasks > 1) {
-      taskPicker = createCardTaskPicker({
+    if (scorablePool.length > 1 && entry.totalTasks > 1) {
+      taskPicker = createCardTaskChooser({
         total: entry.totalTasks,
         current: Number(entry.taskIndex),
         enabledIndices: scorablePool.map(({ index: poolIndex }) => poolIndex),
         onSelect: selectFeynmanTask,
-        chipAnchor: card.querySelector(".check-card__rate-badge"),
+        onRandom: resetFeynmanCard,
       });
-      actionsPopover.appendChild(taskPicker.element);
+      card.querySelector(".check-card__rate-badge")?.before(taskPicker.element);
     }
-  });
-}
-
-function bindCheckPositionPersistence(root, lernbereich, state) {
-  const cards = root.querySelectorAll("[data-fy-check-viewport][data-check-id]");
-  cards.forEach((card) => {
-    const checkId = card.getAttribute("data-check-id") || "";
-    if (!checkId) return;
-
-    const remember = () => {
-      state.selectedCheckId = checkId;
-      saveFeynmanState(lernbereich, state);
-    };
-
-    card.addEventListener("pointerdown", remember);
-    card.addEventListener("focusin", remember);
-    card.addEventListener("click", remember);
   });
 }
 
@@ -1371,14 +1234,18 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
 
   root.innerHTML = cardEntries.map((entry) => renderCard(entry, aiAccess)).join("");
   hydrateFeynmanTaskVisuals(root, cardEntries);
-  const selectedSection = Array.from(root.querySelectorAll("[data-fy-check-viewport][data-check-id]"))
-    .find((section) => section.dataset.checkId === selectedCheckId) || null;
-  if (selectedSection && preferredSelected) {
-    setJumpNavActive(navNode, selectedCheckId);
-    scrollModMainToEl(selectedSection);
-  }
-  initCardMenuDismiss(root);
-  bindJumpNavScrollSync(navNode, root.querySelectorAll("[data-fy-check-viewport][data-check-id]"));
+  initCheckStage({
+    root,
+    navNode,
+    sections: root.querySelectorAll("[data-fy-check-viewport][data-check-id]"),
+    checks,
+    preferredCheckId: preferredSelected ? selectedCheckId : "",
+    lastCheckId: selectedCheckId,
+    onChange: (checkId) => {
+      state.selectedCheckId = checkId;
+      saveFeynmanState(lernbereich, state);
+    },
+  });
   applyInitialReveal(root);
   initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess);
   getUserFeynmanProficiency().then((proficiency) => {
@@ -1389,6 +1256,5 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
     });
   });
   enhanceSpeechInputs(root, ".fy-explain-input");
-  bindCheckPositionPersistence(root, lernbereich, state);
   await renderMath(root);
 }

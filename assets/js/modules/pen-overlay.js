@@ -261,6 +261,15 @@ function findAnchorEl(clientX, clientY) {
   return content || null;
 }
 
+/**
+ * Strich gerade nicht zeichenbar: Anker entfernt oder ausgeblendet (z. B. anderer Check auf der Bühne,
+ * ui/check-stage.js, oder ausgeblendeter Schritt im Player). Ausgeblendete Striche bleiben erhalten und
+ * erscheinen wieder, sobald ihr Check sichtbar ist.
+ */
+function isStrokeHidden(s) {
+  return Boolean(s.anchorEl) && (!s.anchorEl.isConnected || s.anchorEl.getClientRects().length === 0);
+}
+
 /** Aktueller Viewport-Versatz eines Ankers (Fallback: Scroll-Container). */
 function anchorOffset(anchorEl) {
   if (anchorEl && anchorEl.isConnected) {
@@ -340,6 +349,11 @@ const _contentObserver = new MutationObserver(() => {
 });
 _contentObserver.observe(_contentRoot, { childList: true, subtree: true });
 
+// Ein-/Ausblenden und Verschieben ohne Scroll (Check-Wechsel auf der Bühne, Schritt im Player,
+// geöffnete Werkzeugspalte) → neu zeichnen, damit Striche ihrem Inhalt folgen.
+new MutationObserver(() => requestRedraw()).observe(_contentRoot, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+new ResizeObserver(() => requestRedraw()).observe(_contentRoot);
+
 function pruneOrphanStrokes() {
   const before = strokes.length;
   strokes = strokes.filter(s => !s.anchorEl || s.anchorEl.isConnected);
@@ -359,7 +373,7 @@ function redraw() {
 
   for (let i = 0; i < strokes.length; i++) {
     const s = strokes[i];
-    if (s.anchorEl && !s.anchorEl.isConnected) continue; // verwaist → nicht zeichnen
+    if (isStrokeHidden(s)) continue; // verwaist oder ausgeblendet → nicht zeichnen
     renderStroke(ctx, s, selectedIds.has(i));
   }
   if (liveStroke && liveStroke.tool !== 'laser') renderStroke(ctx, liveStroke, false);
@@ -384,7 +398,7 @@ function renderLaserLayer() {
   );
 
   for (const s of laserStrokes) {
-    if (s.anchorEl && !s.anchorEl.isConnected) continue;
+    if (isStrokeHidden(s)) continue;
     const t = s.fadeStart === null ? 0 : (now - s.fadeStart) / LASER_FADE_MS;
     renderStroke(ctx, s, false, 1 - t * t * (3 - 2 * t)); // weiches Ausblenden
   }
@@ -638,6 +652,11 @@ function onDown(e) {
   if (!isDrawingPointer(e)) return;      // Finger → Seite scrollen lassen
   if (e.button !== 0) return;            // nur Hauptknopf / Stiftspitze
   if (isPenUiTarget(e)) return;          // Toolbar bedienen, nicht zeichnen
+  // Der Stift wirkt nur auf dem Seiteninhalt: Werkzeugleiste, Spalte (Rechner, Tipps, Beispiel, Notizen)
+  // und Kopfzeile bleiben im Stiftmodus normal bedienbar.
+  if (!e.target?.closest?.(ANCHOR_ROOT_SEL)) return;
+  // Reiterleiste (Checks, Schritte im Player) ist Bedienung, kein Inhalt
+  if (e.target.closest('.check-jump-nav-wrap')) return;
   e.preventDefault();
   suppressNextClick = true;
   capturePointer(e);                     // Scroll-Geste für Pen/Maus unterdrücken
@@ -867,7 +886,7 @@ function triggerScratchErase(scratchStroke) {
 
   strokes.forEach((s, i) => {
     if (s.tool === 'eraser') return;
-    if (s.anchorEl && !s.anchorEl.isConnected) return;
+    if (isStrokeHidden(s)) return;
     const vp = strokeViewportPoints(s);
     if (!bboxOverlaps(bbox, strokeBBox(vp))) return;
     if (strokesCross(scratchVp, vp) || strokesNear(scratchVp, vp, ERASE_HIT_RADIUS)) {
@@ -975,7 +994,7 @@ function pointInPolygon(x, y, poly) {
 function findStrokesInLasso(lasso) {
   const ids = new Set();
   strokes.forEach((s, i) => {
-    if (s.anchorEl && !s.anchorEl.isConnected) return;
+    if (isStrokeHidden(s)) return;
     const vp = strokeViewportPoints(s);
     if (vp.some(pt => pointInPolygon(pt.x, pt.y, lasso))) ids.add(i);
   });
@@ -1112,7 +1131,7 @@ function setPenMode(on) {
   if (toggle) {
     toggle.classList.toggle('active', on);
     toggle.setAttribute('aria-pressed', String(on));
-    toggle.title = on ? 'Stiftmodus beenden' : 'Stiftmodus aktivieren';
+    toggle.title = on ? 'Stift beenden' : 'Stift: auf der Seite markieren (wird nicht gespeichert)';
   }
   document.querySelectorAll('.pen-tool').forEach(el => el.classList.toggle('visible', on));
 

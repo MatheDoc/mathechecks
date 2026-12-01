@@ -101,18 +101,19 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 
 ### Abschluss-Controls
 
-- Alle Aktivitäten (`start`, `training`, `test`, `recall`, `feynman`, `flashcards`) teilen sich ein **einheitliches** Abschluss-Icon (Haken-Symbol) im Karten-Header – egal ob aus dem Feed oder frei geöffnet. Es pulsiert grün, sobald die Aktivität abschließbar ist (Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor; `start`: sofort) und öffnet das Abschluss-Popup. Ein eigenes Feed-Icon gibt es auf Check-Karten nicht mehr. `kompetenzliste` bekommt **kein** Abschluss-Control.
+- `warmup`, `training`, `test`, `recall` und `feynman` öffnen das Abschluss-Popup **von selbst**, sobald die Aktivität fertig ist (Warm-Up: letzte Karte; Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; Test: Durchgang beendet; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor), einmal je Durchgang. Ein beim Laden wiederhergestellter fertiger Stand öffnet kein Popup. Baustein: `attachFreeCompletionControl` (`ui/feed-card-controls.js`).
+- `start` und `flashcards` behalten das Haken-Icon im Karten-Header (Start hat kein anderes Abschlusssignal; Flashcards sollen als Format aus der Bibliothek fallen). `kompetenzliste` bekommt **kein** Abschluss-Control. Im Player (`lernformate.md`) gibt es weder Haken noch Popup.
 - Nur Retention-Flashcards nutzen noch den Feed-Entscheidungsdialog (eigene Serverrunden).
 
 ### Abschluss-Popup
 
-- Das Popup orientiert sich gestalterisch am Feed-Entscheidungsdialog (Eyebrow, Titel, zweispaltige Aktionsbuttons mit Icon, Label und Detailzeile).
+- Aufbau: Eyebrow, Titel, Quotendelta bzw. beim Warm-Up eine Zusammenfassung („x von y Schritten auf Anhieb“), ein Knopf „OK“. Man bleibt auf der Seite.
 - Trainings-Abschluss zeigt das **Quotendelta** des Checks, egal ob der Check zur Session gehört.
 - Aufwärts-Delta (z. B. 60 % → 80 %) wird motivierend animiert dargestellt.
 - Abwärts-Delta wird sachlich und ohne Demotivation dargestellt.
-- Folge-Optionen: `Nächste Aktion` (öffnet die aktuelle Feed-Empfehlung), `Zum Dashboard`, `Wiederholen` und `Auf Seite bleiben`. `Wiederholen` lädt im Training eine neue Variante (neuer Taskscore); bei `recall` und `feynman` startet es einen neuen Durchgang. Die Session-Gutschrift ist beim Öffnen des Popups bereits gespeichert; die Optionen sind reine Navigation.
+- Keine Folge-Optionen: Übergänge zwischen Aktivitäten regeln die Lernformate. Eine neue Aufgabe wählt man am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer). Die Session-Gutschrift ist beim Öffnen des Popups bereits gespeichert.
 - `recall` und `feynman` zeigen ihr eigenes Quotendelta, aber verändern die Trainingsquote nicht.
-- **Ungewerteter Durchgang:** Wurde die globale Aktion „alle Lösungen einblenden" (Drei-Punkte-/Toolbar-Menü der Aufgabe) genutzt, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und statt des Quotendeltas erscheint ein kurzer Hinweis im Popup. Ein solcher Durchgang zählt auch nicht für den Session-Fortschritt.
+- **Ungewerteter Durchgang:** Wurde die globale Aktion „Alle Lösungen zeigen“ (Textknopf am Ende der Trainingsaufgabe) genutzt, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und statt des Quotendeltas erscheint ein kurzer Hinweis im Popup. Ein solcher Durchgang zählt auch nicht für den Session-Fortschritt.
 
 ### Per-Frage-Fluss im Training
 

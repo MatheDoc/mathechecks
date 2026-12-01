@@ -1,17 +1,17 @@
-import { initTrainingModule } from "./modules/training.js?v=20261127-tree-choice3";
-import { initRecallModule } from "./modules/recall.js?v=20261121-feed-simple";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261127-tree-choice3";
-import { initTestModule } from "./modules/test.js?v=20261121-feed-simple";
-import { initFlashcardsModule } from "./modules/flashcards.js?v=20261127-tree-choice3";
-import { initScriptTaskDuplicatesModule } from "./modules/script-task-duplicates.js?v=20261127-tree-choice3";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261128-oekonomie9";
+import { initTrainingModule } from "./modules/training.js?v=20261130-einheitlich";
+import { initRecallModule } from "./modules/recall.js?v=20261130-leiste";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261130-einheitlich";
+import { initTestModule } from "./modules/test.js?v=20261130-leiste";
+import { initFlashcardsModule } from "./modules/flashcards.js?v=20261130-auto-popup";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261130-nur-beispiel";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261128-oekonomie9";
-import { initStartModule } from "./modules/start.js?v=20261121-feed-simple";
-import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261129-test-nach-training";
-import { initWarmupModule } from "./modules/warmup.js?v=20261127-echo";
-import { initVideoModule } from "./modules/video.js?v=20261128-video-list";
-import { getChecksByLernbereich } from "./data/checks-repo.js?v=20260523-checks-url-fix";
+import { initStartModule } from "./modules/start.js?v=20261130-auto-popup";
+import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261130-leiste";
+import { initWarmupModule } from "./modules/warmup.js?v=20261130-leiste";
+import { initVideoModule } from "./modules/video.js?v=20261130-leiste";
+import "./modules/ui/tool-panel.js?v=20261130-einheitlich"; // Werkzeugleiste aller Modulseiten
+import { initLernenModule } from "./modules/lernen.js?v=20261130-einheitlich";
 import { initFeedActivityGuard } from "./modules/ui/feed-activity-guard.js?v=20260516-feed-dialog-polish";
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20260925-session-scope";
 
@@ -98,108 +98,6 @@ function getPageContext() {
       }
       : null,
   };
-}
-
-function setNoteCardExpanded(noteNode, expanded) {
-  if (!noteNode) return;
-
-  const toggleButton = noteNode.querySelector(".mc-note__toggle");
-  const contentNode = noteNode.querySelector(".mc-note__content");
-  const isExpanded = Boolean(expanded);
-
-  noteNode.dataset.noteOpen = isExpanded ? "true" : "false";
-  if (toggleButton) {
-    toggleButton.setAttribute("aria-expanded", isExpanded ? "true" : "false");
-  }
-  if (contentNode) {
-    contentNode.hidden = !isExpanded;
-  }
-}
-
-async function initSkriptInfoCards(root, lernbereich = "") {
-  if (!root) return;
-
-  const titleByKey = new Map();
-  if (lernbereich) {
-    try {
-      const checks = await getChecksByLernbereich(lernbereich);
-      checks.forEach((check) => {
-        const title = String(check?.Schlagwort || "").trim();
-        if (!title) return;
-
-        const checkId = String(check?.check_id || "").trim().toLowerCase();
-        const nummer = Number.isFinite(Number(check?.Nummer)) ? String(Number(check.Nummer)) : "";
-        const nummerPadded = nummer ? nummer.padStart(2, "0") : "";
-
-        if (checkId) titleByKey.set(checkId, title);
-        if (nummer) titleByKey.set(nummer, title);
-        if (nummerPadded) titleByKey.set(nummerPadded, title);
-      });
-    } catch {
-      // Keep existing note title if check metadata cannot be loaded.
-    }
-  }
-
-  const noteNodes = Array.from(root.querySelectorAll(".mc-note"));
-  noteNodes.forEach((noteNode) => {
-    const toggleButton = noteNode.querySelector(".mc-note__toggle");
-    const contentNode = noteNode.querySelector(".mc-note__content");
-    const titleNode = noteNode.querySelector(".mc-note__title");
-    if (!toggleButton || !contentNode) return;
-
-    if (titleNode && titleNode.dataset.normalized !== "true") {
-      const keyCandidates = [
-        String(noteNode.dataset?.check || "").trim().toLowerCase(),
-        String(noteNode.dataset?.key || "").trim().toLowerCase(),
-        String(noteNode.id || "").replace(/^check-/, "").trim().toLowerCase(),
-      ].filter(Boolean);
-
-      const mappedTitle = keyCandidates
-        .map((key) => titleByKey.get(key) || "")
-        .find((value) => String(value).trim());
-
-      const cleanTitle = String(mappedTitle || titleNode.textContent || "")
-        .replace(/\s*:\s*$/, "")
-        .replace(/\s+/g, " ")
-        .trim();
-
-      if (cleanTitle) {
-        titleNode.textContent = cleanTitle;
-      }
-      titleNode.dataset.normalized = "true";
-    }
-
-    if (noteNode.dataset.noteBound !== "true") {
-      noteNode.dataset.noteBound = "true";
-      toggleButton.addEventListener("click", () => {
-        const isOpen = noteNode.dataset.noteOpen === "true";
-        setNoteCardExpanded(noteNode, !isOpen);
-      });
-    }
-
-    setNoteCardExpanded(noteNode, noteNode.dataset.noteOpen === "true");
-  });
-}
-
-function openNoteCardIfPresent(target) {
-  if (!target) return;
-
-  const noteNode =
-    target.matches?.(".mc-note")
-      ? target
-      : target.querySelector?.(".mc-note") || target.closest?.(".mc-note");
-  if (noteNode) {
-    setNoteCardExpanded(noteNode, true);
-    return;
-  }
-
-  const details =
-    target.matches?.("details")
-      ? target
-      : target.querySelector?.("details.mc-note__card") || target.closest?.("details.mc-note__card");
-  if (details && details.tagName === "DETAILS") {
-    details.open = true;
-  }
 }
 
 function resolveScrollTargetId(context) {
@@ -383,7 +281,6 @@ function scrollToTargetId(targetId, retries = 8) {
 
   const target = document.getElementById(targetId);
   if (target) {
-    openNoteCardIfPresent(target);
     requestAnimationFrame(() => {
       suppressScrollSaveFor(900);
       target.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: "start", inline: "nearest" });
@@ -403,7 +300,6 @@ function scrollToSkriptTargetId(targetId, retries = 8, behavior = "auto") {
 
   const target = document.getElementById(targetId);
   if (target) {
-    openNoteCardIfPresent(target);
     requestAnimationFrame(() => {
       suppressScrollSaveFor(900);
 
@@ -554,6 +450,15 @@ async function bootstrap() {
     return;
   }
 
+  if (context.moduleKey === "lernen") {
+    const root = document.getElementById("lernen-root");
+    if (!root) return;
+    // Player für Lernformate (Format „Check lernen“); Check per ?check_id=, ohne: Auswahl.
+    // Format, Check und Lernbereich liest der Player selbst aus der URL.
+    await initLernenModule({ root });
+    return;
+  }
+
   if (context.moduleKey === "kompetenzliste") {
     const root = document.getElementById("kompetenzliste-root");
     await initKompetenzlisteModule({
@@ -649,15 +554,7 @@ async function bootstrap() {
     }
 
     initSkriptVisuals(scriptContentRoot);
-    await Promise.all([
-      initSkriptInfoCards(scriptContentRoot, context.lernbereich),
-      initCheckAnker({ root: scriptContentRoot, lernbereich: context.lernbereich }),
-      initScriptTaskDuplicatesModule({
-        root: scriptContentRoot,
-        lernbereich: context.lernbereich,
-        usePersistedState: true,
-      }),
-    ]);
+    await initCheckAnker({ root: scriptContentRoot, lernbereich: context.lernbereich });
   }
 
   await typesetMath(contentRoot);

@@ -1,5 +1,7 @@
 {% assign show_lb_switch = false %}
 {% if page.module_key %}{% assign show_lb_switch = true %}{% endif %}
+{% comment %} Player (lernen.html): nur Logo, Stufe und Menü {% endcomment %}
+{% if page.hide_lb_switch %}{% assign show_lb_switch = false %}{% endif %}
 {% if include.show_lb_switch or page.show_lb_switch %}{% assign show_lb_switch = true %}{% endif %}
 {% assign header_context = page.page_context | default: "" %}
 {% assign show_header_status = page.topbar_status | default: false %}
@@ -144,6 +146,25 @@
                     <span class="topbar-nav-glyph" aria-hidden="true">🗂️</span>
                     <span>Lernbereiche</span>
                 </a>
+                {% if page.module_key %}
+                {% comment %} Werkzeuge zum Check, nur schmal sichtbar (breit: Werkzeugleiste); gesperrte ausgegraut: ui/tool-panel.js {% endcomment %}
+                <button class="topbar-actions-item topbar-tool-item" data-tool-menu="tipps" type="button" role="menuitem">
+                    <span class="topbar-nav-glyph" aria-hidden="true">💡</span>
+                    <span>Tipps zum Check</span>
+                </button>
+                <button class="topbar-actions-item topbar-tool-item" data-tool-menu="beispiel" type="button" role="menuitem">
+                    <span class="topbar-nav-glyph" aria-hidden="true">📖</span>
+                    <span>Beispiel zum Check</span>
+                </button>
+                <button class="topbar-actions-item topbar-tool-item" data-tool-menu="ki" type="button" role="menuitem">
+                    <span class="topbar-nav-glyph" aria-hidden="true">✨</span>
+                    <span>KI-Hilfe zur Aufgabe</span>
+                </button>
+                <button class="topbar-actions-item topbar-tool-item" data-tool-menu="notizen" type="button" role="menuitem">
+                    <span class="topbar-nav-glyph" aria-hidden="true">📝</span>
+                    <span>Meine Notizen zum Check</span>
+                </button>
+                {% endif %}
                 <button class="topbar-actions-item" id="calculatorToggleMenu" type="button" role="menuitem"
                     aria-label="Taschenrechner">
                     <span class="topbar-nav-glyph" aria-hidden="true">🧮</span>

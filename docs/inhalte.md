@@ -26,7 +26,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 
 ## Skript (`skript.md`)
 
-**Rolle des Skripttexts:** Der Text zwischen den Check-Ankern führt durch das Thema. Er erklärt, motiviert, bettet Widgets ein und benennt typische Fehler. Konkrete Rechenwege stehen in den Beispielen, Abrufhilfen in den Tipps, Übung in den Aufgaben.
+**Rolle des Skripttexts:** Der Text zwischen den Check-Ankern führt durch das Thema. Er erklärt, motiviert, bettet Widgets ein und benennt typische Fehler. Konkrete Rechenwege stehen in den Beispielen; das Beispiel eines Checks erscheint im Skript am Check-Anker. Abrufhilfen (Tipps) und Übung (Aufgaben) gehören nicht ins Skript, sondern zu den Aufgaben und in die Lernformate.
 
 - **Einstieg:** Ein konkretes Szenario mit Zahlen wird sofort für den ersten Begriff genutzt. Am besten beginnt es mit einer Frage oder Entscheidung aus dem Sachkontext, auf die der eingeführte Begriff die Antwort ist. Keine Eingangsfrage, die erst am Ende aufgelöst wird.
   - Einführungsbeispiel (Standard): trägt den Einstieg und darf danach auslaufen, ohne Rückblick-Abschnitt.
@@ -42,7 +42,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 - **LLM-tauglich:** explizite Bezüge, keine vagen Verweise wie „siehe oben“.
 - **Graphen:** `{% include graph.html … %}`. Gestrichelte Linien (z. B. Asymptoten) über `"dash":"dash"`. Optional `xdtick`/`ydtick` (z. B. `xdtick=2 ydtick=2`): festes Gitter ab 0 zum Ablesen. Flächeninhalte werden mit Rechtecken (oder Dreiecken, Trapezen) abgeschätzt, nicht durch Kästchenzählen.
 - **Widgets** einsetzen, wenn Interaktion einen Zusammenhang erfahrbar macht (Parameter, Fläche, Wertetabelle). Sie werden im Text vorbereitet und mit einem konkreten Arbeitsauftrag eingebettet („Schiebe … Wann …? Warum …?“). Die Beobachtung wird danach im Text eingeordnet. Technik: `docs/widgets.md`.
-- **Check-Anker:** `{% include check-anker.html nummer="N" %}` blendet Tipps, Beispiel und eine Aufgabe ein. Der Skripttext muss zu allen drei passen.
+- **Check-Anker:** `{% include check-anker.html nummer="N" %}` blendet das Beispiel des Checks ein und ist Sprungziel der Check-Reiter. Der Skripttext muss zum Beispiel passen.
 - Nur `##` und `###` verwenden.
 
 
@@ -57,7 +57,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 
 ## Tipps (`Tipps` in `_data/checks.json`)
 
-Abrufhilfen für Skript-Anker, Recall (Antworten werden verdeckt abgefragt) und KI-Kontext in Training und Feynman.
+Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskarte, den Ersatzweg im Player und den KI-Kontext in Training und Feynman. Nicht im Skript.
 
 - Format: `{"cue": …, "response": …}`, dazu `tippOrder`: `shuffle` oder `fixed`.
 - Typen:

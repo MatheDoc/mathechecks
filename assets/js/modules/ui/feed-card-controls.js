@@ -518,21 +518,45 @@ function writePulseDone(storageKey) {
   }
 }
 
+function attachAutoCompletion(section, card, { onComplete } = {}) {
+  card.querySelector(".card-complete-menu")?.remove();
+  // Eingaben in der Sektion (auch nach Neuaufbau der Karte) zählen als eigene Bearbeitung.
+  if (section.dataset.autoCompleteBound !== "true") {
+    section.dataset.autoCompleteBound = "true";
+    ["pointerdown", "keydown"].forEach((type) => section.addEventListener(type, () => {
+      section.dataset.autoCompleteActed = "true";
+    }, true));
+  }
+  let ready = false;
+  const setReady = (next) => {
+    const isReady = Boolean(next);
+    const acted = section.dataset.autoCompleteActed === "true";
+    if (isReady && !ready && acted && typeof onComplete === "function") onComplete();
+    ready = isReady;
+  };
+  return { setReady };
+}
+
 /**
- * Einheitliches Abschluss-Icon im Karten-Header fuer freie Modulaufrufe.
- * Spiegelt Platzierung und Pulsoptik des Feed-Icons, ist aber visuell ein
- * Abschluss-Haken (kein Feed-Signal) und oeffnet kein Feed-Entscheidungsdialog.
+ * Abschluss freier Modulaufrufe (Bibliothek).
+ * Standard (auto): kein Bedienelement. Sobald das Modul „abschließbar“ meldet (setReady(true) nach
+ * eigener Bearbeitung), ruft der Baustein onComplete einmal auf (Abschluss-Popup). Erneut erst nach
+ * setReady(false), z. B. bei einer neuen Aufgabe. Wird ein gespeicherter Stand beim Laden wiederhergestellt
+ * (noch keine Eingabe in der Karte), wird nur still „abschließbar“ gesetzt.
+ * manual: true (Start, Flashcards): Haken-Icon im Kartenkopf wie bisher, Klick ruft onComplete.
  * @param {HTMLElement} section
  * @param {object} options
  * @param {string} options.cardSelector
  * @param {string} [options.stepLabel]
  * @param {function} [options.onComplete]
- * @param {string|function(): string} [options.persistKey] Merkt den Klick dauerhaft (localStorage), damit das Pulsieren auch nach Reload aus bleibt.
- * @returns {{ menu: HTMLElement, trigger: HTMLButtonElement, setReady: (ready: boolean) => void } | null}
+ * @param {string|function(): string} [options.persistKey] Nur manual: merkt den Klick dauerhaft (localStorage), damit das Pulsieren auch nach Reload aus bleibt.
+ * @param {boolean} [options.manual]
+ * @returns {{ menu?: HTMLElement, trigger?: HTMLButtonElement, setReady: (ready: boolean) => void } | null}
  */
-export function attachFreeCompletionControl(section, { cardSelector, stepLabel = "Abschluss", onComplete, persistKey = "" } = {}) {
+export function attachFreeCompletionControl(section, { cardSelector, stepLabel = "Abschluss", onComplete, persistKey = "", manual = false } = {}) {
   const card = section?.querySelector?.(cardSelector || ".check-card");
   if (!card) return null;
+  if (!manual) return attachAutoCompletion(section, card, { onComplete });
 
   const headerActions = ensureHeaderActions(card);
   if (!headerActions) return null;

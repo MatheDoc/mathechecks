@@ -65,33 +65,7 @@ function clearCardMenuItemFeedbackReset(item) {
 
 /* ── Imperative (DOM) API ─────────────────────────────── */
 
-export function createCardActionsMenu() {
-    const menu = document.createElement("details");
-    menu.className = "check-card__actions-menu";
-
-    const trigger = document.createElement("summary");
-    trigger.className = "check-card__actions-trigger";
-    trigger.setAttribute("aria-label", "Aktionen");
-    trigger.innerHTML = DOTS_HTML;
-
-    const popover = document.createElement("div");
-    popover.className = "check-card__actions-popover";
-    popover.setAttribute("role", "menu");
-
-    menu.appendChild(trigger);
-    menu.appendChild(popover);
-
-    /* close on outside click */
-    document.addEventListener("click", (e) => {
-        if (!menu.hasAttribute("open")) return;
-        if (menu.contains(e.target)) return;
-        menu.removeAttribute("open");
-    });
-
-    return { menu, popover };
-}
-
-export function createCardMenuItem({ emoji, label, onClick, closeOnClick = true }) {
+function createCardMenuItem({ emoji, label, onClick, closeOnClick = true }) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "check-card__actions-item";
@@ -111,43 +85,28 @@ export function createCardMenuItem({ emoji, label, onClick, closeOnClick = true 
 }
 
 /**
- * Menüeintrag "Aufgabe wählen" mit ausklappbarem Nummernraster (Reihenfolge wie in der Sammlung).
- * enabledIndices (optional): nur diese 0-basierten Indizes sind wählbar.
+ * Aufgabenwahl im Kartenkopf: Das Abzeichen „#n“ öffnet „Zufällige Aufgabe“ und das Nummernraster
+ * (Reihenfolge wie in der Sammlung). enabledIndices (optional): nur diese 0-basierten Indizes sind wählbar.
  */
-export function createCardTaskPicker({
-    total,
-    current = -1,
-    enabledIndices = null,
-    onSelect,
-    emoji = "🔢",
-    label = "Aufgabe wählen",
-    chipAnchor = null,
-}) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "check-card__task-picker";
+export function createCardTaskChooser({ total, current = -1, enabledIndices = null, onSelect, onRandom = null }) {
+    const chooser = document.createElement("details");
+    chooser.className = "check-card__actions-menu check-card__task-chooser";
+
+    const chip = document.createElement("summary");
+    chip.className = "check-card__task-chip";
+
+    const popover = document.createElement("div");
+    popover.className = "check-card__actions-popover";
+    popover.setAttribute("role", "menu");
+
+    if (typeof onRandom === "function") {
+        popover.appendChild(createCardMenuItem({ emoji: "🔀", label: "Zufällige Aufgabe", onClick: onRandom }));
+    }
 
     const grid = document.createElement("div");
     grid.className = "check-card__task-picker-grid";
     grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", "Aufgabe auswählen");
-    grid.hidden = true;
-
-    const toggle = createCardMenuItem({
-        emoji,
-        label,
-        closeOnClick: false,
-        onClick: () => {
-            grid.hidden = !grid.hidden;
-            toggle.setAttribute("aria-expanded", String(!grid.hidden));
-        },
-    });
-    toggle.setAttribute("aria-expanded", "false");
-
-    const collapseGrid = () => {
-        grid.hidden = true;
-        toggle.setAttribute("aria-expanded", "false");
-    };
-
     const enabledSet = Array.isArray(enabledIndices) ? new Set(enabledIndices) : null;
     const buttons = [];
     for (let index = 0; index < total; index += 1) {
@@ -158,51 +117,29 @@ export function createCardTaskPicker({
         btn.setAttribute("aria-label", `Aufgabe ${index + 1}`);
         if (enabledSet && !enabledSet.has(index)) btn.disabled = true;
         btn.addEventListener("click", () => {
-            wrapper.closest("details")?.removeAttribute("open");
-            collapseGrid();
+            chooser.removeAttribute("open");
             if (btn.getAttribute("aria-pressed") === "true") return;
             onSelect?.(index);
         });
         buttons.push(btn);
         grid.appendChild(btn);
     }
+    popover.appendChild(grid);
+    chooser.append(chip, popover);
 
-    // Kleines Chip im Header: zeigt die aktuelle Aufgabennummer und öffnet direkt das Raster.
-    let chip = null;
-    if (chipAnchor) {
-        chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "check-card__task-chip";
-        chip.addEventListener("click", (event) => {
-            event.stopPropagation();
-            const menu = wrapper.closest("details");
-            if (!menu) return;
-            if (menu.hasAttribute("open") && !grid.hidden) {
-                menu.removeAttribute("open");
-                return;
-            }
-            menu.setAttribute("open", "");
-            grid.hidden = false;
-            toggle.setAttribute("aria-expanded", "true");
-        });
-        chipAnchor.before(chip);
-    }
+    document.addEventListener("click", (event) => {
+        if (chooser.hasAttribute("open") && !chooser.contains(event.target)) chooser.removeAttribute("open");
+    });
 
     const setCurrent = (currentIndex) => {
-        buttons.forEach((btn, index) => {
-            btn.setAttribute("aria-pressed", String(index === currentIndex));
-        });
-        if (chip) {
-            const number = currentIndex + 1;
-            chip.textContent = `#${number}`;
-            chip.setAttribute("aria-label", `Aufgabe ${number} – andere Aufgabe wählen`);
-            chip.title = `Aufgabe ${number} – andere Aufgabe wählen`;
-        }
+        buttons.forEach((btn, index) => btn.setAttribute("aria-pressed", String(index === currentIndex)));
+        const number = currentIndex + 1;
+        chip.textContent = `#${number}`;
+        chip.setAttribute("aria-label", `Aufgabe ${number} – andere Aufgabe wählen`);
+        chip.title = `Aufgabe ${number} – andere Aufgabe wählen`;
     };
     setCurrent(current);
-
-    wrapper.append(toggle, grid);
-    return { element: wrapper, setCurrent };
+    return { element: chooser, setCurrent };
 }
 
 export async function runCardMenuItemFeedbackAction(
@@ -262,15 +199,6 @@ export async function runCardMenuItemFeedbackAction(
 
     menuItemFeedbackResetTimers.set(item, resetId);
     return wasSuccessful;
-}
-
-export function createCardMenuLink({ emoji, label, href }) {
-    const a = document.createElement("a");
-    a.className = "check-card__actions-item";
-    a.setAttribute("role", "menuitem");
-    a.href = href;
-    a.innerHTML = `<span class="check-card__actions-icon" aria-hidden="true">${emoji}</span><span>${escapeAttr(label)}</span>`;
-    return a;
 }
 
 /* ── Markup (template-literal) API ────────────────────── */

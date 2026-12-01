@@ -38,6 +38,7 @@ Ist-Stand der persistenten Plattform: welche Tabelle und welche RPC wofür da is
 | `retention_flashcard_card_state`, `retention_flashcard_rounds`, `retention_flashcard_round_cards` | Flashcard-Wiederholung über die Session hinaus: Kartenfälligkeit, Durchgänge, Kartenliste je Durchgang |
 | `session_flashcard_*` | frühere session-gebundene Flashcard-Zustände; nur noch Historie, keine Schreibpfade |
 | `user_ai_request_counters` | KI-Anfragen je Nutzer und Tag |
+| `user_check_notes` | eigene Notiz je Nutzer und Check (Text, höchstens 20 000 Zeichen, `updated_at`); Werkzeug „Notizen“. Lesen per RLS, Schreiben nur über `save_check_note`. Bei Umnummerierung von Checks mit umschlüsseln |
 | `system_settings` | zentrale Systemwerte mit Kurzbeschreibung (`feed.*`, `proficiency.*`, `xp.*` …) |
 
 ## RPCs für angemeldete Nutzer
@@ -45,6 +46,7 @@ Ist-Stand der persistenten Plattform: welche Tabelle und welche RPC wofür da is
 | Bereich | RPCs |
 |---|---|
 | Konto | `update_own_profile`, `delete_current_user_account` |
+| Notizen | `save_check_note` (speichert, leerer Text löscht; ältere Fassung überschreibt keine neuere) |
 | Session | `save_active_learning_session`, `delete_active_learning_session`, `finish_learning_session`, `create_shared_session`, `get_shared_session` |
 | Aktivität | `record_user_activity` (alle Module), `complete_session_start` (Start eines Lernbereichs), `award_xp` |
 | Feed | `get_feed_recommendation`, `feed_attention_summary`, `get_current_feed_activity_completion_count`, `bump_feed_activity_completion_count` |
@@ -61,6 +63,7 @@ Interne Hilfsfunktionen ohne Nutzer-Freigabe, u. a.: `credit_session_activity` (
 - **Session speichern:** Das Frontend löst die enthaltenen `check_id`s aus `checks.json` auf und übergibt sie an `save_active_learning_session`. Die RPC legt die aktive Session an oder ersetzt ihre Auswahl atomar. Eine leere Auswahl beendet die Session als `aborted`.
 - **Aktivität abschließen:** Das Modul ruft `record_user_activity` auf (Start: `complete_session_start`). Das schreibt das Ereignis und, falls die Aktivität zur aktiven Session gehört, die Gutschrift. Ist danach ein Lernbereich vollständig, startet seine Flashcard-Retention.
 - **XP:** `award_xp` sofort je richtiger Teilantwort bzw. KI-Auswertung.
+- **Notizen:** `assets/js/modules/ui/notes-store.js` speichert jede Notiz im Browser und mit Konto über `save_check_note`. Beim Öffnen werden Browser- und Konto-Fassung verglichen, die neuere gewinnt (auch ein geleerter Stand). Ohne Konto bleiben Notizen im Browser.
 
 ## Offene Fragen
 

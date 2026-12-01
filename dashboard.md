@@ -9,7 +9,7 @@ page_css: /assets/css/dashboard.css?v=20261121-feed-button
 published: true
 noindex: true
 permalink: /dashboard.html
-module_script: /assets/js/modules/dashboard.js?v=20261121-feed-button
+module_script: /assets/js/modules/dashboard.js?v=20261130-leiste
 ---
 
 {% include dashboard/content.html %}

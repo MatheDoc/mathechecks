@@ -166,7 +166,7 @@ python -m aufgaben.cli validate-binomial
 | Aspekt | Quelle | Ort |
 |---|---|---|
 | Aufgabenauswahl (welche der ~20) | Frontend | `assets/js/modules/training.js` |
-| Fragen-Reihenfolge | `questionOrder` in `checks.json` | Frontend (`training.js`, `script-task-duplicates.js`) |
+| Fragen-Reihenfolge | `questionOrder` in `checks.json` | Frontend (`training.js`) |
 | Aufgabenerzeugung | Generatoren / statische JSON | `aufgaben/` (CLI) |
 
 ### Regeln

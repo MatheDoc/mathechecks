@@ -1,0 +1,304 @@
+/* ════════════════════════════════════════════════════════════
+   Werkzeugleiste am rechten Rand und Werkzeug-Spalte (Präfix tool-)
+   Markup: _includes/tool-rail.html, _includes/calculator.html (Spalte)
+   Logik: assets/js/modules/ui/tool-panel.js
+   Breit (≥ 681 px): feste Leiste rechts unter der Kopfzeile, Spalte (Rechner, Tipps, Beispiel, KI)
+   öffnet links daneben. Schmal: keine Leiste, Werkzeuge im ⋮-Menü der Kopfzeile, Spalte als Vollbild.
+   ════════════════════════════════════════════════════════════ */
+
+@media (min-width: 681px) {
+    html:has(.tool-rail) {
+        --tool-rail-w: 56px;
+    }
+
+    /* Inhalt rückt um Leiste (und ggf. angedockte Spalte, calculator.css) ein */
+    .shell > :not(.topbar, .calculator-overlay, .tool-rail) {
+        margin-right: calc(var(--tool-rail-w, 0px) + var(--calculator-dock-offset, 0px));
+    }
+
+    .tool-rail {
+        position: fixed;
+        top: var(--calculator-dock-top, var(--sticky-topbar-h, 72px));
+        right: 0;
+        bottom: 0;
+        z-index: 66;
+        width: var(--tool-rail-w);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 0;
+        border-left: 1px solid var(--border);
+        background: var(--bg);
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .tool-rail__group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .tool-rail__sep {
+        flex: 0 0 auto;
+        width: 24px;
+        height: 1px;
+        margin: 4px 0;
+        background: var(--border);
+    }
+
+    /* Stift-Werkzeuge stehen in der Leiste statt schwebend (pen-overlay.css) */
+    .tool-rail #pen-toolbar {
+        position: static;
+        top: auto;
+        right: auto;
+        z-index: auto;
+    }
+
+    /* Ruhige Leiste: Knöpfe ohne Schatten und Rand, Zustand über Fläche */
+    .tool-rail .pen-fab:not(.pen-color-dot) {
+        box-shadow: none;
+        border-color: transparent;
+        background: transparent;
+    }
+
+    .tool-rail .pen-fab:not(.pen-color-dot):hover {
+        transform: none;
+        background: var(--surface-hi);
+        color: var(--text);
+    }
+
+    .tool-rail__btn[aria-pressed="true"] {
+        background: color-mix(in srgb, var(--accent) 18%, transparent) !important;
+        color: var(--text);
+    }
+
+    /* Gesperrt (aria-disabled, damit der Tooltip mit dem Grund erscheint) */
+    .tool-rail__btn[aria-disabled="true"] {
+        opacity: 0.32;
+        cursor: not-allowed;
+    }
+
+    .tool-rail .tool-rail__btn[aria-disabled="true"]:hover {
+        background: transparent;
+        color: var(--text-dim);
+    }
+
+    .tool-rail #pen-btn-toggle.active {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    /* Rechner und Vollbild stehen in der Leiste; im ⋮-Menü nur schmal */
+    html:has(.tool-rail) #calculatorToggleMenu,
+    .topbar-tool-item {
+        display: none;
+    }
+}
+
+@media (max-width: 680px) {
+    /* Keine Leiste: Werkzeuge im ⋮-Menü; die Stift-Leiste bleibt mobil wie in pen-overlay.css */
+    .tool-rail {
+        display: contents;
+    }
+
+    .tool-rail__group,
+    .tool-rail__sep,
+    .tool-rail__btn {
+        display: none;
+    }
+}
+
+.topbar-tool-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ─── Spalte: Tipps, Beispiel, KI ─────────────────────────── */
+
+.calculator-overlay .calculator-container[hidden],
+.tool-ref[hidden] {
+    display: none;
+}
+
+.tool-ref {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-body);
+}
+
+.tool-ref__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px 10px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tool-ref__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.tool-ref__title small {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.tool-ref__close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+
+.tool-ref__close:hover {
+    background: var(--surface-hi);
+    color: var(--text);
+}
+
+.tool-ref__close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.tool-ref__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px 16px 24px;
+    line-height: 1.6;
+    overscroll-behavior: contain;
+}
+
+.tool-ref__body .tool-tipps {
+    margin: 0;
+}
+
+/* Beispiel in der Spalte: Lesetext wie im Skript (dort .page-skript-md), hier ohne dessen Seitenstile */
+.tool-ref__body p {
+    margin: 0 0 10px;
+}
+
+.tool-ref__body ol,
+.tool-ref__body ul:not(.tool-tipps) {
+    margin: 0 0 12px;
+    padding-left: 1.5em;
+    list-style-position: outside;
+}
+
+.tool-ref__body ol {
+    list-style-type: decimal;
+}
+
+.tool-ref__body ul:not(.tool-tipps) {
+    list-style-type: disc;
+}
+
+.tool-ref__body li {
+    margin-bottom: 6px;
+}
+
+.tool-ref__body li > p {
+    margin: 0;
+}
+
+.tool-ref__body mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* KI: Hinweis und Knopf zum Kopieren des Prompts */
+.tool-ki {
+    display: grid;
+    gap: 12px;
+}
+
+.tool-ki p {
+    margin: 0;
+}
+
+.tool-ki__btn {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tool-ki__btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.tool-ki__status {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+}
+
+/* Notizen: Text je Check (notes-store.js); füllt die Spalte */
+.tool-ref__body:has(.tool-notes) {
+    display: flex;
+}
+
+.tool-notes {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+
+.tool-notes__input {
+    flex: 1 1 auto;
+    min-height: 200px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.55;
+    resize: none;
+}
+
+.tool-notes__input:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.tool-notes__status {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+}

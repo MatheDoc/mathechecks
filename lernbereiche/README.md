@@ -11,6 +11,7 @@ Die sechs Module von `video` bis `feynman` gibt es pro Check, in dieser didaktis
 Zusätzlich, nicht verlinkt:
 
 - `vertiefung.md` – Platzhalter mit Ideen für weiterführende Fragen, ohne Navigation.
+- `warmup-data.json` – Stub, der die Warm-Up-Daten des Lernbereichs als JSON ausliefert (einziger Ladeweg für Warm-Up-Modul und Player). Gehört zu jedem Lernbereich, auch ohne Warm-Ups.
 
 → Ablage der Inhalte: `docs/datenmodell.md` · Inhaltliche Ziele: `docs/inhalte.md`
 

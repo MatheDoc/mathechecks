@@ -60,12 +60,12 @@ Insgesamt 3–8 Karten, bei kurzen Checks ist auch 1 Karte pro Phase angebracht.
 |---|---|
 | `_data/warmup/<gebiet>/<lernbereich>/<NN>-<sammlung>.yml` | Eine Datendatei pro Check; Namen wie in `checks.json` (`Gebiet`, `Lernbereich`, `Nummer`, `Sammlung`) |
 | `lernbereiche/<gebiet>/<lb>/warmup.md` | Modulseite pro Lernbereich (`module_key: warmup`, `page_css: /assets/css/warmup.css?v=…`); für einen neuen Lernbereich eine vorhandene kopieren |
-| `_includes/module/warmup-content.html` | Check-Navigation und eingebettete Daten (`#warmup-data`) |
+| `_includes/module/warmup-content.html` | Check-Navigation und Bühne; Daten lädt `warmup.js` aus `lernbereiche/<gebiet>/<lb>/warmup-data.json` |
 | `assets/js/modules/warmup.js` | Gemeinsamer Abspieler für alle Warm-Ups; neue Interaktionen nur als allgemeine Schritt- oder Bildtypen (auch im Prüfskript eintragen) |
 | `assets/css/warmup.css` | Styling (Präfix `cw-`) |
 | `_data/warmup/validate_warmup.py` | Prüfskript |
 
-- **Metadaten:** `titel`, `kompetenz`, `nummer` und `training_url` ergänzt der Abspieler aus `checks.json` über `check_id`. Sie gehören nicht in die Datendatei; das Prüfskript lehnt sie ab.
+- **Metadaten:** `titel`, `kompetenz` und `nummer` ergänzt der Abspieler aus `checks.json` über `check_id`. Sie gehören nicht in die Datendatei; das Prüfskript lehnt sie ab.
 - **Ablauf:** Die Schritte einer Karte erscheinen nacheinander. Der nächste erscheint erst, wenn der vorige gelöst oder aufgedeckt ist. „Weiter“ wird aktiv, wenn alle Schritte der Karte erledigt sind.
 
 
@@ -143,7 +143,7 @@ Graph-Terme werden mit math.js ausgewertet (Dezimalpunkt, z. B. `0.5x^3-6x^2`).
 ### Test-Checkliste
 
 - [ ] Prüfskript ohne Fehler, Warnungen geprüft
-- [ ] Alles bis „Weiter zum Training“ durchspielbar, keine JS-Fehler; Check-Wechsel per `#check-<Nummer>` funktioniert
+- [ ] Alles bis zur letzten Karte durchspielbar, keine JS-Fehler; Check-Wechsel per `#check-<Nummer>` funktioniert
 - [ ] Jede Auswahl einmal falsch, jede Eingabe einmal falsch (Dezimalkomma, negative Zahlen); `zeige` an der richtigen Stelle
 - [ ] Keine MathJax-Fehler; Desktop (≥ 960 px) und Handy (360–390 px) ohne seitliches Scrollen; Hell- und Dunkelmodus
 - [ ] Fachlich nachgerechnet, Begriffe wie im Skript

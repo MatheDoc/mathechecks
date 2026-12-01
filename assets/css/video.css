@@ -10,10 +10,6 @@
     /* Hintergrund der Videos (videos/mcvideo/theme.py), in beiden Farbschemata gleich */
     --vid-screen-bg: #0f0f14;
     --vid-on-screen: #f2f2f5;
-    /* Innenabstand der Kartenfläche, Kartenkopf und Kartenrand: Das Video passt in eine Kartenfläche
-       (--check-stage-height aus shared.css, wie in Training/Recall/Feynman) */
-    --vid-card-chrome: 124px;
-    padding-bottom: 48px;
     color: var(--text-body);
 }
 
@@ -23,12 +19,26 @@
     justify-items: center;
 }
 
+/* In fester Bühne (Bibliothek: .check-stage, Player: .lernen-activity): so hoch wie der Kartenkörper */
+.check-stage .vid-body.check-card__body,
+.lernen-activity--video .vid-body.check-card__body {
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.check-stage .vid-frame,
+.lernen-activity--video .vid-frame {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+}
+
 /* ─── Video im Hochformat ─────────────────────────────────── */
 
 .vid-frame {
     position: relative;
-    width: min(100%, calc((var(--check-stage-height, calc(100dvh - 132px)) - var(--vid-card-chrome)) * 9 / 16));
-    min-width: 220px;
     aspect-ratio: 9 / 16;
     border-radius: 18px;
     overflow: hidden;
@@ -216,17 +226,6 @@
     display: none;
 }
 
-.vid-end__kicker {
-    font-size: 1.3rem;
-    font-weight: 800;
-}
-
-.vid-end__links {
-    display: grid;
-    gap: 10px;
-    width: min(100%, 220px);
-}
-
 .vid-end .vid-btn {
     justify-content: center;
 }
@@ -335,10 +334,6 @@
 /* ─── Handy: Video so groß wie möglich ────────────────────── */
 
 @media (max-width: 680px) {
-    .vid-root {
-        --vid-card-chrome: 112px;
-    }
-
     .vid-frame {
         border-radius: 14px;
     }

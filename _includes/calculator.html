@@ -626,4 +626,16 @@
             </div>
         </section>
     </div>
+    <!-- Werkzeuge zum Check (Tipps, Beispiel, KI) in derselben Spalte wie der Rechner; Auswahl über die
+         Werkzeugleiste (_includes/tool-rail.html, assets/js/modules/ui/tool-panel.js). -->
+    <section class="tool-ref" id="toolRef" role="region" aria-labelledby="toolRefTitle" hidden>
+        <div class="tool-ref__head">
+            <p class="tool-ref__title" id="toolRefTitle"></p>
+            <button type="button" class="tool-ref__close" id="toolRefClose" aria-label="Spalte schließen" title="Schließen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+        <div class="tool-ref__body" id="toolRefBody"></div>
+    </section>
 </div>

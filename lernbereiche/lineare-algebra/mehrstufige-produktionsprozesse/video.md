@@ -9,7 +9,7 @@ module_key: video
 published: true
 lernbereich: mehrstufige-produktionsprozesse
 gebiet: lineare-algebra
-page_css: /assets/css/video.css?v=20261128-video-list
+page_css: /assets/css/video.css?v=20261130-buehne
 permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/video.html
 ---
 

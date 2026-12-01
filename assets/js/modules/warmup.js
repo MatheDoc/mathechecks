@@ -1,8 +1,9 @@
 // Warm-Up: geführter Einstieg in einen Check mit Fading (Modul-Reiter, kein Feed).
 // Bei Abschluss wird ein Ereignis 'warmup' mit den Versuchen je bewertetem Schritt gespeichert (Quote, XP).
-// Daten: <script type="application/json" id="warmup-data"> mit allen Warm-Ups des Lernbereichs
-// (aus _data/warmup/<gebiet>/<lernbereich>/*.yml). Titel, Kompetenz, Nummer und Trainingslink
-// kommen aus checks.json. Auswahl des Checks über #check-<Nummer> oder ?check_id=.
+// Daten: lernbereiche/<gebiet>/<lb>/warmup-data.json mit allen Warm-Ups des Lernbereichs
+// (aus _data/warmup/<gebiet>/<lernbereich>/*.yml), einziger Ladeweg für Bibliothek und Player
+// (loadWarmupData). Titel, Kompetenz und Nummer kommen aus checks.json. Auswahl des Checks über
+// die Reiter, #check-<Nummer> oder ?check_id=.
 // Format und Leitlinien: _data/warmup/README.md
 
 import { buildGraphFigure } from "../visuals/graph.js";
@@ -11,10 +12,11 @@ import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "..
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261127-theme-live-switch";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
+import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { awardXp, recordUserActivity } from "../platform/progress-client.js?v=20261121-feed-simple";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
-const DATA_ID = "warmup-data";
 const JUMP_NAV_ID = "warmup-jump-nav";
 
 const PHASES = [
@@ -1000,12 +1002,12 @@ function renderPhaseBar(phasesNode, pages, activeIndex) {
 
 function buildFinish(data) {
   const finish = el("div", "cw-finish");
-  finish.appendChild(el("span", "cw-finish__kicker", "Bereit fürs Training"));
+  finish.appendChild(el("span", "cw-finish__kicker", "Das Wichtigste"));
   finish.appendChild(el("div", "cw-finish__text", data.abschluss || "<p>Weiter geht es mit echten Trainingsaufgaben.</p>"));
   return finish;
 }
 
-function renderPlayer(root, data, { lernbereich = "" } = {}) {
+function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onResults = null, contextKey = "free", popup = true } = {}) {
   root.innerHTML = "";
   root.classList.add("cw-player");
 
@@ -1013,26 +1015,24 @@ function renderPlayer(root, data, { lernbereich = "" } = {}) {
   const phases = el("ol", "cw-phases");
   phases.setAttribute("aria-label", "Ablauf");
   const body = el("div", "check-card__body cw-body");
-  card.append(buildCardHeader(data), phases, body);
-
   const stage = el("div", "cw-stage");
   stage.appendChild(card);
 
+  // Navigation als Fußzeile der Karte (nicht darunter): mehr Höhe, gleiches Kartenmaß wie die anderen Module
   const nav = el("nav", "cw-nav");
   nav.setAttribute("aria-label", "Warm-Up-Navigation");
   const backButton = el("button", "cw-btn cw-btn--ghost", "<span aria-hidden=\"true\">←</span> Zurück");
   backButton.type = "button";
   const nextButton = el("button", "cw-btn cw-btn--primary", "Weiter <span aria-hidden=\"true\">→</span>");
   nextButton.type = "button";
-  const trainingButton = el("button", "cw-btn cw-btn--primary", "Weiter zum Training <span aria-hidden=\"true\">→</span>");
-  trainingButton.type = "button";
-  trainingButton.addEventListener("click", () => {
-    if (data.training_url) window.location.href = data.training_url;
-  });
-  nav.append(backButton, el("span", "cw-nav__spacer"), nextButton, trainingButton);
-  root.append(stage, nav);
+  // Kein Knopf „Weiter zum Training“: In der Bibliothek steht das Warm-Up für sich,
+  // Übergänge regeln die Lernformate (Player, lernen.js).
+  nav.append(backButton, el("span", "cw-nav__spacer"), nextButton);
+  card.append(buildCardHeader(data), phases, body, nav);
+  root.append(stage);
 
   let active = 0;
+  let finishReadyNotified = false;
   const cards = data.karten || [];
   const stepResults = [];
   let recorded = false;
@@ -1040,18 +1040,29 @@ function renderPlayer(root, data, { lernbereich = "" } = {}) {
   function recordCompletion() {
     if (recorded) return;
     recorded = true;
+    const summary = {
+      gradedCount: stepResults.length,
+      firstTryCount: stepResults.filter((step) => !step.revealed && step.attempts === 1).length,
+      revealedCount: stepResults.filter((step) => step.revealed).length,
+    };
     void recordUserActivity({
       activityType: "warmup",
       lernbereichSlug: lernbereich,
       checkId: data.check_id,
-      contextKey: "free",
-      details: {
-        steps: stepResults,
-        gradedCount: stepResults.length,
-        firstTryCount: stepResults.filter((step) => !step.revealed && step.attempts === 1).length,
-        revealedCount: stepResults.filter((step) => step.revealed).length,
-      },
+      contextKey,
+      details: { steps: stepResults, ...summary },
     });
+    if (typeof onResults === "function") onResults(summary);
+    // Bibliothek: Abschluss-Popup mit Zusammenfassung; im Player übernimmt dessen Übergang.
+    if (popup) {
+      const revealed = summary.revealedCount ? `, ${summary.revealedCount} mit Lösung` : "";
+      showTaskCompletionPopup({
+        mode: "warmup",
+        summary: summary.gradedCount
+          ? `${summary.firstTryCount} von ${summary.gradedCount} Schritten auf Anhieb gelöst${revealed}.`
+          : "Alle Karten durchgearbeitet.",
+      });
+    }
   }
 
   const pages = cards.map((entry, index) =>
@@ -1087,10 +1098,13 @@ function renderPlayer(root, data, { lernbereich = "" } = {}) {
     const isLast = active === pages.length - 1;
     backButton.disabled = active === 0;
     nextButton.hidden = isLast;
-    trainingButton.hidden = !isLast;
     const complete = Boolean(pages[active]?.isComplete());
     nextButton.disabled = !complete;
-    trainingButton.disabled = !complete;
+    // Player: letzte Karte fertig → Übergang anbieten (einmalig)
+    if (isLast && complete && typeof onFinishReady === "function" && !finishReadyNotified) {
+      finishReadyNotified = true;
+      onFinishReady();
+    }
     renderPhaseBar(phases, pages, active);
   }
 
@@ -1130,56 +1144,52 @@ function mergeWithChecks(rawData, checks) {
         nummer,
         titel: String(check.Schlagwort || "").trim(),
         kompetenz: String(check["Ich kann"] || "").trim(),
-        training_url: `training.html#check-${nummer}`,
       };
     })
     .filter(Boolean)
     .sort((a, b) => a.nummer - b.nummer);
 }
 
-function resolveEntryFromLocation(entries, preferredCheckId = "") {
-  const preferred = String(preferredCheckId || "").trim();
-  if (preferred) {
-    const byId = entries.find((entry) => entry.check_id === preferred);
-    if (byId) return byId;
-  }
-  const rawHash = window.location.hash || "";
-  const hash = decodeURIComponent(rawHash.startsWith("#") ? rawHash.slice(1) : rawHash);
-  const match = /^check-(\d+)$/.exec(hash);
-  if (match) {
-    const nummer = Number(match[1]);
-    const byNummer = entries.find((entry) => entry.nummer === nummer);
-    if (byNummer) return byNummer;
-  }
-  return entries[0] || null;
-}
-
-function renderJumpNav(navNode, entries, activeCheckId) {
+function renderJumpNav(navNode, entries) {
   if (!navNode) return;
   navNode.innerHTML = "";
   entries.forEach((entry) => {
-    const tab = el("a", `check-jump-tab${entry.check_id === activeCheckId ? " active" : ""}`);
+    const tab = el("a", "check-jump-tab");
     tab.href = `#${anchorIdFor(entry)}`;
     tab.dataset.checkId = entry.check_id;
     tab.textContent = `${entry.nummer}. ${entry.titel || "Check"}`;
-    if (entry.check_id === activeCheckId) tab.setAttribute("aria-current", "true");
     navNode.appendChild(tab);
   });
   enhanceCheckJumpNav(navNode);
 }
 
+// Warm-Up-Daten eines Lernbereichs (Stub lernbereiche/<gebiet>/<lb>/warmup-data.json, Layout warmup-data).
+const warmupDataCache = new Map();
+
+export function loadWarmupData(gebiet, lernbereich) {
+  const url = `/lernbereiche/${gebiet}/${lernbereich}/warmup-data.json`;
+  if (!warmupDataCache.has(url)) {
+    warmupDataCache.set(url, fetch(url).then((response) => (response.ok ? response.json() : {})).catch(() => ({})));
+  }
+  return warmupDataCache.get(url);
+}
+
+// Warm-Up eines einzelnen Checks für den Player (Format „Check lernen“, lernen.js).
+// onFinishReady meldet die fertige letzte Karte, onResults die Auswertung.
+export function hasWarmupForCheck(check, warmupData) {
+  return mergeWithChecks(warmupData, [check]).length > 0;
+}
+
+export function renderWarmupForCheck(root, check, { warmupData = null, lernbereich = "", onFinishReady = null, onResults = null, contextKey = "free" } = {}) {
+  const entry = mergeWithChecks(warmupData, [check])[0];
+  if (!root || !entry) return false;
+  renderPlayer(root, entry, { lernbereich, onFinishReady, onResults, contextKey, popup: false });
+  return true;
+}
+
 export async function initWarmupModule({ root, lernbereich, preferredCheckId = "" } = {}) {
   if (!root) return;
-  const dataNode = document.getElementById(DATA_ID);
   const navNode = document.getElementById(JUMP_NAV_ID);
-
-  let rawData;
-  try {
-    rawData = JSON.parse(dataNode?.textContent || "null");
-  } catch (error) {
-    root.innerHTML = `<p class="module-status">Warm-Up-Daten fehlerhaft: ${error.message}</p>`;
-    return;
-  }
 
   let checks = [];
   try {
@@ -1188,6 +1198,7 @@ export async function initWarmupModule({ root, lernbereich, preferredCheckId = "
     root.innerHTML = `<p class="module-status">${error.message}</p>`;
     return;
   }
+  const rawData = checks.length ? await loadWarmupData(checks[0].Gebiet, lernbereich) : {};
 
   const entries = mergeWithChecks(rawData, checks);
   if (!entries.length) {
@@ -1195,17 +1206,29 @@ export async function initWarmupModule({ root, lernbereich, preferredCheckId = "
     return;
   }
 
-  let activeCheckId = "";
-  const show = (entry) => {
-    if (!entry || entry.check_id === activeCheckId) return;
-    activeCheckId = entry.check_id;
-    renderJumpNav(navNode, entries, activeCheckId);
-    renderPlayer(root, entry, { lernbereich });
-  };
-
-  show(resolveEntryFromLocation(entries, preferredCheckId));
-
-  window.addEventListener("hashchange", () => {
-    show(resolveEntryFromLocation(entries));
+  // Ein Check zur Zeit (ui/check-stage.js); jedes Warm-Up wird beim ersten Aufruf aufgebaut und behält
+  // beim Wechseln seinen Stand.
+  renderJumpNav(navNode, entries);
+  const entryById = new Map(entries.map((entry) => [entry.check_id, entry]));
+  const sections = entries.map((entry) => {
+    const section = el("section", "check-viewport-item cw-stage-item");
+    section.id = anchorIdFor(entry);
+    section.dataset.checkId = entry.check_id;
+    return section;
+  });
+  root.replaceChildren(...sections);
+  initCheckStage({
+    root,
+    navNode,
+    sections,
+    checks,
+    preferredCheckId: String(preferredCheckId || "").trim(),
+    onChange: (checkId) => {
+      const section = sections.find((node) => node.dataset.checkId === checkId);
+      if (!section || section.firstChild) return;
+      const host = el("div", "cw-root");
+      section.appendChild(host);
+      renderPlayer(host, entryById.get(checkId), { lernbereich });
+    },
   });
 }

@@ -15,7 +15,7 @@ Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabas
 - Jede einmal durchgemachte Aktivität einer Session zählt für den Session-Fortschritt, egal ob sie aus dem Feed oder aus der freien Navigation gestartet wurde.
 - Der Session-Fortschritt ist rein quantitativ („Aktivität einmal durchgemacht“). Qualität zeigen die Quoten im Dashboard; gezielte Wiederholungen verbessern die Quote, nicht den Fortschritt.
 - Der Feed empfiehlt die didaktisch sinnvollste nächste offene Aktivität. Er sperrt nichts, hat keinen Cursor, keinen Sticky-Lock und keine gespeicherten Zeitfenster.
-- Check-Karten haben kein Feed-Icon und keinen Feed-Modus mehr. Alle Aktivitäten laufen gleich: Abschluss über das pulsierende Haken-Icon, danach das Abschluss-Popup.
+- Check-Karten haben kein Feed-Icon und keinen Feed-Modus mehr. Alle Aktivitäten laufen gleich: Sobald eine Aktivität fertig ist, öffnet sich das Abschluss-Popup von selbst (Start und Flashcards: weiterhin über das Haken-Icon).
 
 ## Aktivitäten einer Session
 
@@ -33,11 +33,11 @@ Didaktische Kettenreihenfolge je Check: `training` → `test` → `recall` → `
 
 ## Wann gilt eine Aktivität als abgeschlossen?
 
-Sobald das Modul die Aktivität als durchgemacht meldet (das Haken-Icon wird abschließbar bzw. der Durchgang wird gespeichert):
+Sobald das Modul die Aktivität als durchgemacht meldet (das Abschluss-Popup öffnet sich bzw. der Durchgang wird gespeichert):
 
-- `training`: Aufgabe vollständig bearbeitet (auch im Skript). Ein Durchgang mit global eingeblendeten Lösungen wird nicht gewertet und zählt nicht.
+- `training`: Aufgabe vollständig bearbeitet. Ein Durchgang mit global eingeblendeten Lösungen wird nicht gewertet und zählt nicht.
 - `test`: Testdurchgang beendet.
-- `recall`, `feynman`: Durchgang über das Haken-Icon abgeschlossen; das Ergebnis fließt nur in die Quote.
+- `recall`, `feynman`: KI-Auswertung des Durchgangs liegt vor (Popup öffnet sich); das Ergebnis fließt nur in die Quote.
 - `flashcards`: Durchgang beendet (frei oder Retention).
 - `start`: Klick auf das Haken-Icon der Startseite.
 
@@ -93,14 +93,7 @@ Der rote Punkt mit Zahl im Header ist ein schlichtes Tagessignal („heute noch 
 
 ## Abschluss-Popup
 
-Einheitlich für alle Aktivitäten (`assets/js/modules/ui/task-completion-popup.js`):
-
-- **Nächste Aktion**: lädt die aktuelle Empfehlung und öffnet sie. Entfällt bei einem ungewerteten Trainingsdurchgang (alle Lösungen eingeblendet), weil dieser nicht zählt.
-- **Zum Dashboard**
-- **Wiederholen**: neuer Durchgang bzw. neue Variante (falls das Modul es anbietet).
-- **Auf Seite bleiben**
-
-Die Gutschrift ist zu diesem Zeitpunkt bereits gespeichert; das Popup entscheidet nur über die Navigation.
+Einheitlich für alle Aktivitäten (`assets/js/modules/ui/task-completion-popup.js`), Details in `quoten.md`. Es enthält nur noch „OK“: keine „Nächste Aktion“ mehr, weil Übergänge zwischen Aktivitäten ausschließlich die Lernformate regeln (`lernformate.md`). Die Gutschrift ist beim Öffnen bereits gespeichert.
 
 ## Links und Module
 

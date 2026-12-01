@@ -1,24 +1,14 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261121-feed-simple";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261121-feed-simple";
+import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
 const TEST_STATE_PREFIX = "test-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
 const TEST_QUESTION_SECONDS = 20;
-const testJumpNavScrollCleanup = new WeakMap();
-
-function scrollModMainToEl(el) {
-  const container = document.querySelector(".mod-main");
-  if (!container) { el.scrollIntoView({ behavior: "auto", block: "start" }); return; }
-  const tabNav = container.querySelector(".mod-tab-nav");
-  const jumpNavWrap = container.querySelector(".check-jump-nav-wrap");
-  const offset = (tabNav ? tabNav.offsetHeight : 0) + (jumpNavWrap ? jumpNavWrap.offsetHeight : 0);
-  const y = container.scrollTop + el.getBoundingClientRect().top - container.getBoundingClientRect().top - offset;
-  container.scrollTo({ top: Math.max(0, y), behavior: "auto" });
-}
 
 function getTabScopeId() {
   try {
@@ -203,7 +193,7 @@ function renderCard(check) {
   const checkNummer = formatCheckNumber(check?.Nummer);
 
   return `
-    <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card check-viewport-item--narrow" data-test-check-viewport data-check-id="${escapeHtml(checkId)}">
+    <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card" data-test-check-viewport data-check-id="${escapeHtml(checkId)}">
       <article class="check-card check-card--test" data-test-card>
         <div class="check-card__header">
           ${renderCheckMetaRowMarkup({
@@ -267,96 +257,6 @@ function renderJumpNav(navNode, checks, activeCheckId) {
     .join("");
 
   enhanceCheckJumpNav(navNode);
-
-  if (navNode.dataset.activeBinding !== "1") {
-    navNode.dataset.activeBinding = "1";
-    navNode.addEventListener("click", (event) => {
-      const target = event.target.closest(".check-jump-tab");
-      if (!target) return;
-      event.preventDefault();
-      navNode.querySelectorAll(".check-jump-tab.active").forEach((el) => el.classList.remove("active"));
-      target.classList.add("active");
-      const href = target.getAttribute("href");
-      const targetId = href?.startsWith("#") ? href.slice(1) : null;
-      if (targetId) {
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) scrollModMainToEl(targetEl);
-      }
-    });
-  }
-}
-
-function setJumpNavActive(navNode, checkId) {
-  if (!navNode || !checkId) return;
-
-  const tabs = Array.from(navNode.querySelectorAll(".check-jump-tab"));
-  let matched = false;
-  tabs.forEach((tab) => {
-    const isActive = tab.dataset.checkId === checkId;
-    tab.classList.toggle("active", isActive);
-    if (isActive) matched = true;
-  });
-
-  if (!matched && tabs[0]) {
-    tabs[0].classList.add("active");
-  }
-}
-
-function bindJumpNavScrollSync(navNode, cardNodes) {
-  if (!navNode) return;
-
-  const existingCleanup = testJumpNavScrollCleanup.get(navNode);
-  if (typeof existingCleanup === "function") {
-    existingCleanup();
-    testJumpNavScrollCleanup.delete(navNode);
-  }
-
-  const cards = Array.from(cardNodes || []).filter((card) => card?.dataset?.checkId);
-  if (cards.length === 0) return;
-
-  const updateActiveFromScroll = () => {
-    const offsetTop = 210;
-    let passedCard = null;
-    let upcomingCard = null;
-    let upcomingDistance = Number.POSITIVE_INFINITY;
-
-    cards.forEach((card) => {
-      const top = card.getBoundingClientRect().top;
-      const distance = top - offsetTop;
-      if (distance <= 0) {
-        passedCard = card;
-        return;
-      }
-      if (distance < upcomingDistance) {
-        upcomingDistance = distance;
-        upcomingCard = card;
-      }
-    });
-
-    const activeCard = passedCard || upcomingCard || cards[0];
-    setJumpNavActive(navNode, activeCard?.dataset?.checkId || "");
-  };
-
-  let ticking = false;
-  const scrollContainer = document.querySelector(".mod-main");
-  const scrollSource = scrollContainer || window;
-  const onViewportChange = () => {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      ticking = false;
-      updateActiveFromScroll();
-    });
-  };
-
-  scrollSource.addEventListener("scroll", onViewportChange, { passive: true });
-  window.addEventListener("resize", onViewportChange);
-  updateActiveFromScroll();
-
-  testJumpNavScrollCleanup.set(navNode, () => {
-    scrollSource.removeEventListener("scroll", onViewportChange);
-    window.removeEventListener("resize", onViewportChange);
-  });
 }
 
 function buildTestCompletionDetails(results, source = "complete") {
@@ -627,11 +527,6 @@ function initInteractiveTestCards(root, lernbereich) {
         previousRate: rates.previousRate,
         newRate: rates.newRate,
         runRate: rates.runRate ?? null,
-        onRepeat: resetTestCard,
-        onDashboard: () => window.location.assign("/dashboard.html"),
-        onStay: () => {
-          if (freeCompletionControl) freeCompletionControl.setReady(false);
-        },
       });
     }
 
@@ -772,13 +667,18 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
     section.__testCheck = byId.get(section.dataset.checkId) || null;
   });
 
-  const selectedSection = Array.from(root.querySelectorAll("[data-test-check-viewport][data-check-id]"))
-    .find((section) => section.dataset.checkId === selectedCheckId) || null;
-  if (selectedSection && preferredSelected) {
-    setJumpNavActive(navNode, selectedCheckId);
-    scrollModMainToEl(selectedSection);
-  }
-  bindJumpNavScrollSync(navNode, root.querySelectorAll("[data-test-check-viewport][data-check-id]"));
+  initCheckStage({
+    root,
+    navNode,
+    sections: root.querySelectorAll("[data-test-check-viewport][data-check-id]"),
+    checks,
+    preferredCheckId: preferredSelected ? selectedCheckId : "",
+    lastCheckId: selectedCheckId,
+    onChange: (checkId) => {
+      state.selectedCheckId = checkId;
+      saveTestState(lernbereich, state);
+    },
+  });
   applyInitialReveal(root);
   initInteractiveTestCards(root, lernbereich);
   getUserTestProficiency().then((proficiency) => {

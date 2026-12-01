@@ -2,9 +2,9 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/task-render.css?v=20261127-tree-choice3";
-@import "./task-completion.css?v=20261121-feed-simple";
-@import "./cards.css?v=20261121-topbar-picker";
+@import "../../../aufgaben/runtime/task-render.css?v=20261130-container";
+@import "./task-completion.css?v=20261130-auto-popup";
+@import "./cards.css?v=20261130-container";
 @import "./dashboard.css?v=20261121-feed-button";
 @import "./speech-input.css?v=20261108-fields";
 
@@ -2053,6 +2053,11 @@ body.page-module {
   --check-container-pad-y: 20px;
   --check-stage-extra-trim: 0px;
   --check-stage-height: calc(100dvh - var(--module-top-row-h) - var(--module-check-nav-h) - var(--check-stage-extra-trim));
+  /* Einheitliches Kartenmaß (docs/plattform/lernformate.md): Karte = Bühne − Abstand oben − 2 × Abstand unten.
+     --stage-actions-h hält Platz für eine Aktionszeile unter der Karte frei; derzeit keine (Warm-Up-Navigation
+     ist Fußzeile der Karte), daher 0. */
+  --stage-gap: 12px;
+  --stage-actions-h: 0px;
   min-height: 100dvh;
   overflow-x: hidden;
   overflow-y: hidden;
@@ -2300,9 +2305,11 @@ html.light .mod-start-content {
   box-sizing: border-box;
 }
 
+/* Seitenrand: 24px (früher 54px als Platz für die schwebende Stift-Leiste; die steht jetzt in der
+   Werkzeugleiste rechts, tool-rail.css) */
 .w-read,
 .w-work {
-  padding: 0 54px;
+  padding: 0 24px;
 }
 
 @media (max-width: 680px) {
@@ -3116,6 +3123,28 @@ html.light .mod-start-content {
   }
 }
 
+/* Breite Karte (einheitliches Kartenmaß, docs/plattform/lernformate.md): Test und Recall nutzen
+   die Fläche mit etwas größerer Schrift statt schmaler Spalte. */
+@media (min-width: 900px) {
+  .test-question {
+    font-size: 1.1rem;
+  }
+
+  .test-answer {
+    height: 108px;
+    padding: 10px 16px;
+    font-size: 1rem;
+  }
+
+  .test-answer--long {
+    font-size: .86rem;
+  }
+
+  .recall-prompt {
+    font-size: 1.08rem;
+  }
+}
+
 .recall-list {
   display: grid;
   gap: 8px;
@@ -3184,22 +3213,6 @@ html.light .recall-list--user .recall-list__item {
   display: block;
 }
 
-/* Skript/Check-Anker: ab 680px Cue und Response in einer Zeile */
-@media (min-width: 680px) {
-
-  .check-anker__tipps .recall-tipp__cue,
-  .check-anker__tipps .recall-tipp__response {
-    display: inline;
-  }
-
-  .check-anker__tipps .recall-tipp__cue {
-    margin-bottom: 0;
-  }
-
-  .check-anker__tipps .recall-tipp__cue::after {
-    content: ": ";
-  }
-}
 
 /* Schrittweises Einblenden der Tipps im Memorize-Schritt */
 .recall-list--stepped .recall-tipp {
@@ -3412,7 +3425,7 @@ html.light .recall-list--user .recall-list__item {
 }
 
 /* .check-card__runtime-task wird nur wegen gemeinsamer Card-Variablen
-   mitgenutzt; ab 1080px definiert task-render.css dafuer ein zweispaltiges
+   mitgenutzt; ab 760px Kartenkörperbreite definiert task-render.css dafuer ein zweispaltiges
    Trainings-Layout (Intro-Spalte | Fragenliste). Fuer Recall sollen die
    Kernpunkte aber immer einspaltig untereinander stehen. */
 .recall-cue-list.check-card__runtime-task {
@@ -5266,15 +5279,6 @@ html.light .roulette-widget__event {
   border-radius: 12px;
 }
 
-.page-skript-md .mod-content .check-anker__tipps {
-  margin: 16px 0;
-}
-
-.page-skript-md .mod-content .check-anker__tipps .recall-list {
-  margin-bottom: 0;
-  padding-left: 0;
-}
-
 .page-skript-md .mod-content .check-anker__beispiel {
   margin: 16px 0;
 }
@@ -5389,166 +5393,17 @@ body.page-legal .shell-main mjx-container[display="true"] {
   font-weight: 600;
 }
 
-/* Reusable info/help note include (used in skript content) */
-.mod-content .mc-note {
-  margin: 14px 0;
-}
-
-.mod-content .mc-note+.mc-note-task {
-  margin: 2px 0 18px;
-  width: 100%;
-}
-
-.mod-content .mc-note+.mc-note-task .check-card {
-  margin: 0;
-}
-
-/* Keep duplicated training cards inside skript visually identical to training cards. */
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__header-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  flex: 1;
-}
-
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__header-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__title {
-  margin: 0;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__title--training {
-  color: var(--mt-training, var(--accent));
-}
-
-/* Override the skript ol/ul list-style for embedded task QA lists. */
-.page-skript-md .mod-content .check-card__runtime-task .qa-list {
-  list-style: none;
-}
-
-/* Restrict list-marker reset to embedded task content only (not normal skript lists). */
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__runtime-task .frage ul,
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__runtime-task .frage ol,
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__runtime-task .answer-preview ul,
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__runtime-task .answer-preview ol {
-  list-style: none;
-  margin: 0;
-  padding-left: 0;
-}
-
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__runtime-task .frage li,
-.page-skript-md .mod-content .mc-note+.mc-note-task .check-card__runtime-task .answer-preview li {
-  margin: 0;
-  padding: 0;
-}
-
-/* Anchor positioning for training -> skript links (sticky-safe, no visual lock/hide). */
+/* Sprungziele im Skript (Check-Reiter, #check-N): sticky-sicher positionieren. */
 .page-skript-md .mod-content {
   --mc-anchor-offset: calc(var(--module-sticky-top) + 63px);
 }
 
-.page-skript-md .mod-content .mc-note[id],
 .page-skript-md .mod-content [id^="check-"] {
   scroll-margin-top: var(--mc-anchor-offset);
 }
 
 .page-skript-md .mod-content :target {
   scroll-margin-top: var(--mc-anchor-offset);
-}
-
-.mod-content .mc-note__summary {
-  cursor: default;
-  margin-bottom: 0;
-}
-
-.mod-content .mc-note__head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
-}
-
-.page-skript-md .mod-content .mc-note__title.check-card__title--skript {
-  color: var(--mt-skript, var(--green));
-}
-
-.mod-content .mc-note__icon {
-  color: var(--text-muted);
-  transition: color 160ms, background-color 160ms, border-color 160ms;
-}
-
-.mod-content .mc-note__toggle {
-  cursor: pointer;
-}
-
-.mod-content .mc-note[data-note-open="true"] .mc-note__summary {
-  margin-bottom: 12px;
-}
-
-.mod-content .mc-note[data-note-open="true"] .mc-note__icon {
-  color: var(--text-dim);
-  background: var(--surface-hi);
-  border-color: var(--border);
-}
-
-.mod-content .mc-note__content[hidden] {
-  display: none;
-}
-
-.mod-content .mc-note__content {
-  padding: 0;
-  line-height: 1.6;
-  color: var(--text-dim);
-}
-
-.mod-content .mc-note__content> :first-child {
-  margin-top: 0;
-}
-
-.mod-content .mc-note__content> :last-child {
-  margin-bottom: 0;
-}
-
-.mod-content .mc-note--hilfe .mc-note__summary {
-  color: inherit;
-}
-
-.mod-content .mc-note--hilfe .mc-note__summary:hover {
-  color: inherit;
-}
-
-.mod-content .mc-note--hilfe .mc-note__head {
-  color: var(--green);
-}
-
-.mod-content .mc-note--beispiel .mc-note__summary {
-  color: inherit;
-}
-
-.mod-content .mc-note--beispiel .mc-note__summary:hover {
-  color: inherit;
-}
-
-.mod-content .mc-note--beispiel .mc-note__head {
-  color: var(--teal);
 }
 
 /* Worked example with fading */

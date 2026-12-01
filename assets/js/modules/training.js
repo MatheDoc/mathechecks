@@ -14,26 +14,18 @@ import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/ta
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
-import { createCardActionsMenu, createCardMenuItem, createCardMenuLink, createCardTaskPicker, runCardMenuItemFeedbackAction } from "./ui/card-actions-menu.js";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261121-feed-simple";
+import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
+import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261130-einheitlich";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261108-speech-preview";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261121-feed-simple";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261121-feed-simple";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
 const TR_BEISPIEL_CACHE = new Map();
-
-function scrollModMainToEl(el) {
-  const container = document.querySelector(".mod-main");
-  if (!container) { el.scrollIntoView({ behavior: "auto", block: "start" }); return; }
-  const tabNav = container.querySelector(".mod-tab-nav");
-  const jumpNavWrap = container.querySelector(".check-jump-nav-wrap");
-  const offset = (tabNav ? tabNav.offsetHeight : 0) + (jumpNavWrap ? jumpNavWrap.offsetHeight : 0);
-  const y = container.scrollTop + el.getBoundingClientRect().top - container.getBoundingClientRect().top - offset;
-  container.scrollTo({ top: Math.max(0, y), behavior: "auto" });
-}
 
 async function renderMath(targetNode, retries = 4) {
   if (!targetNode) return;
@@ -141,12 +133,6 @@ function pickRandomTaskIndex(currentIndex, totalCount) {
   return nextIndex;
 }
 
-function getScriptPageHref() {
-  const path = window.location?.pathname || "";
-  if (!path.endsWith("training.html")) return "";
-  return path.replace(/training\.html$/, "skript.html");
-}
-
 function getTrainingBaseOrigin() {
   const origin = String(window.location?.origin || "").trim();
   if (/^https?:\/\//i.test(origin) && !/localhost|127\.0\.0\.1/i.test(origin)) {
@@ -164,32 +150,6 @@ function buildTrainingCheckUrl(check) {
 
   const origin = getTrainingBaseOrigin();
   return `${origin}/lernbereiche/${encodeURIComponent(gebiet)}/${encodeURIComponent(lernbereich)}/training.html#${encodeURIComponent(anchor)}`;
-}
-
-function getSkriptCheckAnchorId(check) {
-  const nummer = Number(check?.Nummer);
-  if (!Number.isFinite(nummer) || nummer <= 0) return "";
-  return `check-${nummer}`;
-}
-
-function buildSkriptTippsHref(check) {
-  const anchorId = getSkriptCheckAnchorId(check);
-  if (!anchorId) return "";
-
-  const path = window.location?.pathname || "";
-  if (path.endsWith("skript.html")) {
-    return `#${encodeURIComponent(anchorId)}`;
-  }
-
-  const scriptPageHref = getScriptPageHref();
-  if (scriptPageHref) {
-    return `${scriptPageHref}#${encodeURIComponent(anchorId)}`;
-  }
-
-  const gebiet = String(check?.Gebiet || "").trim();
-  const lernbereich = String(check?.Lernbereich || "").trim();
-  if (!gebiet || !lernbereich) return "";
-  return `/lernbereiche/${gebiet}/${lernbereich}/skript.html#${encodeURIComponent(anchorId)}`;
 }
 
 async function fetchBeispielHtml(check) {
@@ -1052,15 +1012,6 @@ Wenn keine Fragen mehr gestellt werden oder du denkst, dass der Lernende dazu be
 `;
 }
 
-async function copyToClipboard(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function createTrainingCardHeader(check, titleText = check.Schlagwort || check["Ich kann"] || `Check ${check.Nummer}`) {
   const header = document.createElement("div");
   header.className = "check-card__header";
@@ -1086,18 +1037,10 @@ function createTrainingCardHeader(check, titleText = check.Schlagwort || check["
   rateBadge.setAttribute("aria-label", "Trainingsquote");
   headerRight.appendChild(rateBadge);
 
-  const { menu: actionsMenu, popover: actionsPopover } = createCardActionsMenu();
-  headerRight.appendChild(actionsMenu);
-
-  const skriptTippsHref = buildSkriptTippsHref(check);
-  if (skriptTippsHref) {
-    const tippsItem = createCardMenuLink({ emoji: "💡", label: "Tipps", href: skriptTippsHref });
-    actionsPopover.appendChild(tippsItem);
-  }
-
+  // Tipps, Beispiel und KI stehen in der Werkzeugleiste (ui/tool-panel.js), die Aufgabenwahl am Abzeichen „#n“.
   header.appendChild(headerLeft);
   header.appendChild(headerRight);
-  return { header, actionsPopover, rateBadge };
+  return { header, rateBadge };
 }
 
 /** Setzt die Trainingsquote im Header-Badge. rate = number (0–100) oder null. */
@@ -1112,14 +1055,6 @@ function updateCheckRateBadge(badgeEl, rate) {
   }
 }
 
-export {
-  buildTrainingKiAgentPrompt,
-  buildSkriptTippsHref,
-  createTrainingCardHeader,
-  updateCheckRateBadge,
-  copyToClipboard as copyTrainingPromptToClipboard,
-  fetchBeispielHtml as fetchTrainingBeispielHtml,
-};
 
 function createTaskCardNode(
   check,
@@ -1136,7 +1071,7 @@ function createTaskCardNode(
   const card = document.createElement("article");
   card.className = "check-card check-card--training";
 
-  const { header, actionsPopover, rateBadge } = createTrainingCardHeader(check, titel);
+  const { header, rateBadge } = createTrainingCardHeader(check, titel);
   card.appendChild(header);
 
   const body = document.createElement("div");
@@ -1154,32 +1089,18 @@ function createTaskCardNode(
 
   let runtimeTaskNode = null;
 
-  const aiAgentItem = createCardMenuItem({
-    emoji: "✨",
-    label: "KI-Erkläragent kopieren",
-    closeOnClick: false,
-    onClick: async () => {
-      await runCardMenuItemFeedbackAction(aiAgentItem, {
-        pendingLabel: "Wird erstellt…",
-        successLabel: "Kopiert!",
-        errorLabel: "Fehler",
-        pendingIcon: "✨",
-        action: async () => {
-          const beispielHtml = await fetchBeispielHtml(check);
-          const prompt = buildTrainingKiAgentPrompt({
-            check,
-            task: effectiveAufgabe,
-            taskIndex,
-            totalTasks,
-            runtimeTaskNode,
-            beispielHtml,
-          });
-          return copyToClipboard(prompt);
-        },
-      });
-    },
+  // KI-Erklärer: Auftrag mit Aufgabe, Tipps und Beispiel für die Werkzeugleiste (Werkzeug „KI-Hilfe“)
+  registerKiPrompt(getCheckId(check), {
+    intro: "Der KI-Erklärer kennt diese Aufgabe samt Tipps und Musterbeispiel. Er hilft dir mit Rückfragen und Hinweisen weiter, damit du den Lösungsweg selbst findest.",
+    build: async () => buildTrainingKiAgentPrompt({
+      check,
+      task: effectiveAufgabe,
+      taskIndex,
+      totalTasks,
+      runtimeTaskNode,
+      beispielHtml: await fetchBeispielHtml(check),
+    }),
   });
-  actionsPopover.appendChild(aiAgentItem);
 
   runtimeTaskNode = renderRuntimeTask(effectiveAufgabe, {
     index: 0,
@@ -1209,41 +1130,35 @@ function createTaskCardNode(
     return label.includes("neue aufgabe");
   });
 
-  if (runtimeSolutionBtn) {
-    const isHidden = () => {
-      const label = (runtimeSolutionBtn.getAttribute("aria-label") || runtimeSolutionBtn.title || "").toLowerCase();
-      return label.includes("ausblenden");
-    };
-
-    const solutionItem = createCardMenuItem({
-      emoji: "👁️",
-      label: isHidden() ? "Lösungen ausblenden" : "Lösungen einblenden",
-      onClick: () => {
-        runtimeSolutionBtn.click();
-        const labelSpan = solutionItem.querySelector("span:last-child");
-        if (labelSpan) labelSpan.textContent = isHidden() ? "Lösungen ausblenden" : "Lösungen einblenden";
-      },
-    });
-    actionsPopover.appendChild(solutionItem);
-  }
-
-  if (runtimeReloadBtn) {
-    const reloadItem = createCardMenuItem({
-      emoji: "🔀",
-      label: "Neue Aufgabe",
-      onClick: () => runtimeReloadBtn.click(),
-    });
-    actionsPopover.appendChild(reloadItem);
-  }
-
+  // Aufgabenwahl im Kartenkopf: „#n“ öffnet „Zufällige Aufgabe“ und das Nummernraster
   if (typeof onSelectTask === "function" && totalTasks > 1) {
-    const picker = createCardTaskPicker({
+    const chooser = createCardTaskChooser({
       total: totalTasks,
       current: taskIndex,
       onSelect: onSelectTask,
-      chipAnchor: rateBadge,
+      onRandom: runtimeReloadBtn ? () => runtimeReloadBtn.click() : null,
     });
-    actionsPopover.appendChild(picker.element);
+    rateBadge.before(chooser.element);
+  }
+
+  // Alle Lösungen auf einmal: selten gebraucht, macht den Durchgang ungewertet; daher als Textknopf am Ende
+  if (runtimeSolutionBtn) {
+    const isShown = () => {
+      const label = (runtimeSolutionBtn.getAttribute("aria-label") || runtimeSolutionBtn.title || "").toLowerCase();
+      return label.includes("ausblenden");
+    };
+    const solutionsToggle = document.createElement("button");
+    solutionsToggle.type = "button";
+    solutionsToggle.className = "check-card__solutions-toggle";
+    const syncLabel = () => {
+      solutionsToggle.textContent = isShown() ? "Lösungen ausblenden" : "Alle Lösungen zeigen (Durchgang wird nicht gewertet)";
+    };
+    syncLabel();
+    solutionsToggle.addEventListener("click", () => {
+      runtimeSolutionBtn.click();
+      syncLabel();
+    });
+    body.appendChild(solutionsToggle);
   }
 
   if (runtimeToolbar) {
@@ -1259,6 +1174,11 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     onTaskIndexChange = null,
     readPersistedState = true,
     onTaskCompleted = null,
+    // Player (lernen.js): onReady meldet „abschließbar“, onFreeComplete ersetzt das Abschluss-Popup.
+    onReady = null,
+    onFreeComplete = null,
+    // Player: ohne Abschluss-Haken in der Karte; fertig ist die Aufgabe, wenn alles gelöst oder aufgedeckt ist.
+    freeComplete = true,
   } = options;
 
   const hasTasks = Array.isArray(sammlung) && sammlung.length > 0;
@@ -1301,6 +1221,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
   let latestRates = null;
 
   const attachFreeCompleteControl = () => {
+    if (!freeComplete) return;
     freeCompleteControl = attachFreeCompletionControl(viewportNode, {
       cardSelector: ".check-card--training",
       stepLabel: "Training",
@@ -1315,6 +1236,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
   const markFreeCompleteReady = () => {
     freeCompleteReady = true;
     if (freeCompleteControl) freeCompleteControl.setReady(true);
+    if (typeof onReady === "function") onReady(latestRates);
   };
 
   const openFreeCompletionPopup = async () => {
@@ -1324,6 +1246,10 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
       const newRate = proficiency.ok ? extractCheckProficiencyRate(proficiency.data, checkId) : null;
       rates = { previousRate: null, newRate };
     }
+    if (typeof onFreeComplete === "function") {
+      onFreeComplete(rates);
+      return;
+    }
     showTaskCompletionPopup({
       mode: "training",
       showQuote: true,
@@ -1331,12 +1257,6 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
       previousRate: rates.previousRate,
       newRate: rates.newRate,
       runRate: rates.runRate ?? null,
-      onRepeat: () => reloadCurrentTask(),
-      onDashboard: () => window.location.assign("/dashboard.html"),
-      onStay: () => {
-        freeCompleteReady = false;
-        if (freeCompleteControl) freeCompleteControl.setReady(false);
-      },
     });
   };
 
@@ -1466,7 +1386,6 @@ function bindShell(root) {
   };
 }
 
-const trainingJumpNavScrollCleanup = new WeakMap();
 
 function renderTrainingJumpNav(navNode, checks, activeCheckId = "") {
   if (!navNode) return;
@@ -1482,96 +1401,6 @@ function renderTrainingJumpNav(navNode, checks, activeCheckId = "") {
     .join("");
 
   enhanceCheckJumpNav(navNode);
-
-  if (navNode.dataset.activeBinding !== "1") {
-    navNode.dataset.activeBinding = "1";
-    navNode.addEventListener("click", (event) => {
-      const target = event.target.closest(".check-jump-tab");
-      if (!target) return;
-      event.preventDefault();
-      navNode.querySelectorAll(".check-jump-tab.active").forEach((el) => el.classList.remove("active"));
-      target.classList.add("active");
-      const href = target.getAttribute("href");
-      const targetId = href?.startsWith("#") ? href.slice(1) : null;
-      if (targetId) {
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) scrollModMainToEl(targetEl);
-      }
-    });
-  }
-}
-
-function setTrainingJumpNavActive(navNode, checkId) {
-  if (!navNode || !checkId) return;
-
-  const tabs = Array.from(navNode.querySelectorAll(".check-jump-tab"));
-  let matched = false;
-  tabs.forEach((tab) => {
-    const isActive = tab.dataset.checkId === checkId;
-    tab.classList.toggle("active", isActive);
-    if (isActive) matched = true;
-  });
-
-  if (!matched && tabs[0]) {
-    tabs[0].classList.add("active");
-  }
-}
-
-function bindTrainingJumpNavScrollSync(navNode, cardNodes) {
-  if (!navNode) return;
-
-  const existingCleanup = trainingJumpNavScrollCleanup.get(navNode);
-  if (typeof existingCleanup === "function") {
-    existingCleanup();
-    trainingJumpNavScrollCleanup.delete(navNode);
-  }
-
-  const cards = Array.from(cardNodes || []).filter((card) => card?.dataset?.checkId);
-  if (cards.length === 0) return;
-
-  const updateActiveFromScroll = () => {
-    const offsetTop = 210;
-    let passedCard = null;
-    let upcomingCard = null;
-    let upcomingDistance = Number.POSITIVE_INFINITY;
-
-    cards.forEach((card) => {
-      const top = card.getBoundingClientRect().top;
-      const distance = top - offsetTop;
-      if (distance <= 0) {
-        passedCard = card;
-        return;
-      }
-      if (distance < upcomingDistance) {
-        upcomingDistance = distance;
-        upcomingCard = card;
-      }
-    });
-
-    const activeCard = passedCard || upcomingCard || cards[0];
-    setTrainingJumpNavActive(navNode, activeCard?.dataset?.checkId || "");
-  };
-
-  let ticking = false;
-  const scrollContainer = document.querySelector(".mod-main");
-  const scrollSource = scrollContainer || window;
-  const onViewportChange = () => {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      ticking = false;
-      updateActiveFromScroll();
-    });
-  };
-
-  scrollSource.addEventListener("scroll", onViewportChange, { passive: true });
-  window.addEventListener("resize", onViewportChange);
-  updateActiveFromScroll();
-
-  trainingJumpNavScrollCleanup.set(navNode, () => {
-    scrollSource.removeEventListener("scroll", onViewportChange);
-    window.removeEventListener("resize", onViewportChange);
-  });
 }
 
 function setTaskMessage(taskHost, message, isError = false) {
@@ -1579,6 +1408,63 @@ function setTaskMessage(taskHost, message, isError = false) {
   const color = isError ? "var(--rose)" : "var(--text-dim)";
   taskHost.innerHTML = `<p class="module-status" style="color:${color};">${message}</p>`;
   finalizeTaskRender(taskHost);
+}
+
+// Speichert eine vollständig bearbeitete Trainingsaufgabe und liefert die Quoten vorher/nachher.
+async function recordCompletedTrainingTask(lernbereich, { checkId: completedCheckId, taskIndex: completedTaskIndex, checkableCount, revealedCount, questionAttempts, questionFields, solutionsRevealedGlobally }, contextKey = "free") {
+  const before = await getUserCheckProficiency();
+  const previousRate = before.ok ? extractCheckProficiencyRate(before.data, completedCheckId) : null;
+
+  // Globale "alle Lösungen einblenden"-Aktion: Versuch wird nicht gewertet,
+  // Quote bleibt unverändert.
+  if (solutionsRevealedGlobally) {
+    return { previousRate, newRate: previousRate, quoteUnchanged: true };
+  }
+
+  await recordUserActivity({
+    activityType: "training",
+    lernbereichSlug: lernbereich,
+    checkId: completedCheckId,
+    contextKey,
+    details: {
+      taskIndex: completedTaskIndex,
+      checkable_count: checkableCount,
+      question_attempts: Array.isArray(questionAttempts) ? questionAttempts : [],
+      question_fields: questionFields,
+      revealed_count: revealedCount,
+    },
+  });
+
+  const after = await getUserCheckProficiency();
+  const newRate = after.ok ? extractCheckProficiencyRate(after.data, completedCheckId) : null;
+  const runRate = after.ok ? extractCheckLastTaskScore(after.data, completedCheckId) : null;
+  return { previousRate, newRate, runRate };
+}
+
+// Eine Trainingskarte für einen einzelnen Check (Player, Format „Check lernen“, lernen.js).
+// Zufällige Aufgabe, kein gespeicherter Bearbeitungsstand; Wertung und Gutschrift wie im Modul.
+export async function renderTrainingCardForCheck(host, check, { onReady = null, onFreeComplete = null, contextKey = "free", freeComplete = true } = {}) {
+  if (!host || !check) return null;
+  const sammlung = await getAufgabenSammlung(check.Sammlung, {
+    gebiet: check.Gebiet,
+    lernbereich: check.Lernbereich,
+  });
+  const totalTaskCount = Array.isArray(sammlung) ? sammlung.length : 0;
+  const node = createBrowseTaskCardNode(check, sammlung, {
+    initialTaskIndex: pickRandomTaskIndex(-1, totalTaskCount),
+    readPersistedState: false,
+    onTaskCompleted: (payload) => recordCompletedTrainingTask(check.Lernbereich || "", payload, contextKey),
+    onReady,
+    onFreeComplete,
+    freeComplete,
+  });
+  host.replaceChildren(node);
+  getUserCheckProficiency().then((proficiency) => {
+    if (!proficiency.ok) return;
+    updateCheckRateBadge(node.querySelector(".check-card__rate-badge"), extractCheckProficiencyRate(proficiency.data, getCheckId(check)));
+  });
+  finalizeTaskRender(host);
+  return node;
 }
 
 export async function initTrainingModule({
@@ -1652,35 +1538,7 @@ export async function initTrainingModule({
               saveTaskIndexForCheck(lernbereich, checkId, taskIndex);
               persist();
             },
-            onTaskCompleted: async ({ checkId: completedCheckId, taskIndex: completedTaskIndex, checkableCount, revealedCount, questionAttempts, questionFields, solutionsRevealedGlobally }) => {
-              const before = await getUserCheckProficiency();
-              const previousRate = before.ok ? extractCheckProficiencyRate(before.data, completedCheckId) : null;
-
-              // Globale "alle Lösungen einblenden"-Aktion: Versuch wird nicht gewertet,
-              // Quote bleibt unverändert.
-              if (solutionsRevealedGlobally) {
-                return { previousRate, newRate: previousRate, quoteUnchanged: true };
-              }
-
-              await recordUserActivity({
-                activityType: "training",
-                lernbereichSlug: lernbereich,
-                checkId: completedCheckId,
-                contextKey: "free",
-                details: {
-                  taskIndex: completedTaskIndex,
-                  checkable_count: checkableCount,
-                  question_attempts: Array.isArray(questionAttempts) ? questionAttempts : [],
-                  question_fields: questionFields,
-                  revealed_count: revealedCount,
-                },
-              });
-
-              const after = await getUserCheckProficiency();
-              const newRate = after.ok ? extractCheckProficiencyRate(after.data, completedCheckId) : null;
-              const runRate = after.ok ? extractCheckLastTaskScore(after.data, completedCheckId) : null;
-              return { previousRate, newRate, runRate };
-            },
+            onTaskCompleted: (payload) => recordCompletedTrainingTask(lernbereich, payload),
           });
         } catch (error) {
           const card = document.createElement("article");
@@ -1709,21 +1567,18 @@ export async function initTrainingModule({
       });
     });
 
-    if (activeCheckId) {
-      const cardNodes = Array.from(
-        shell.taskHost.querySelectorAll(".check-viewport-item[data-check-id]")
-      );
-      const targetCard = cardNodes.find((card) => card.dataset.checkId === activeCheckId);
-      if (targetCard) {
-        setTrainingJumpNavActive(shell.jumpNav, activeCheckId);
-        scrollModMainToEl(targetCard);
-      }
-    }
-
-    bindTrainingJumpNavScrollSync(
-      shell.jumpNav,
-      shell.taskHost.querySelectorAll(".check-viewport-item[data-check-id]")
-    );
+    initCheckStage({
+      root: shell.taskHost,
+      navNode: shell.jumpNav,
+      sections: shell.taskHost.querySelectorAll(".check-viewport-item[data-check-id]"),
+      checks,
+      preferredCheckId: preferredId,
+      lastCheckId: state.selectedCheckId || "",
+      onChange: (checkId) => {
+        state.selectedCheckId = checkId;
+        persist();
+      },
+    });
     finalizeTaskRender(shell.taskHost);
   }
 

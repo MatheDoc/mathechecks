@@ -4,25 +4,15 @@ import { createRunXpTracker } from "../platform/xp-awards.js?v=20261121-feed-sim
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261121-feed-simple";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
+import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261108-speech-preview";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261121-feed-simple";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
-const recallJumpNavScrollCleanup = new WeakMap();
 const RECALL_EVALUATION_TIMEOUT_MS = 30000;
-
-function scrollModMainToEl(el) {
-  const container = document.querySelector(".mod-main");
-  if (!container) { el.scrollIntoView({ behavior: "auto", block: "start" }); return; }
-  const tabNav = container.querySelector(".mod-tab-nav");
-  const jumpNavWrap = container.querySelector(".check-jump-nav-wrap");
-  const offset = (tabNav ? tabNav.offsetHeight : 0) + (jumpNavWrap ? jumpNavWrap.offsetHeight : 0);
-  const y = container.scrollTop + el.getBoundingClientRect().top - container.getBoundingClientRect().top - offset;
-  container.scrollTo({ top: Math.max(0, y), behavior: "auto" });
-}
 
 function getTabScopeId() {
   try {
@@ -327,7 +317,7 @@ function renderCard(check, aiAccess = null) {
       `;
 
   return `
-    <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card check-viewport-item--narrow" data-recall-check-viewport data-check-id="${escapeHtml(
+    <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card" data-recall-check-viewport data-check-id="${escapeHtml(
     checkId
   )}" data-recall-ref-count="${fixedTipps.length}">
       <article class="check-card check-card--recall" data-recall-card>
@@ -408,96 +398,6 @@ function renderJumpNav(navNode, checks, activeCheckId) {
     .join("");
 
   enhanceCheckJumpNav(navNode);
-
-  if (navNode.dataset.activeBinding !== "1") {
-    navNode.dataset.activeBinding = "1";
-    navNode.addEventListener("click", (event) => {
-      const target = event.target.closest(".check-jump-tab");
-      if (!target) return;
-      event.preventDefault();
-      navNode.querySelectorAll(".check-jump-tab.active").forEach((el) => el.classList.remove("active"));
-      target.classList.add("active");
-      const href = target.getAttribute("href");
-      const targetId = href?.startsWith("#") ? href.slice(1) : null;
-      if (targetId) {
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) scrollModMainToEl(targetEl);
-      }
-    });
-  }
-}
-
-function setJumpNavActive(navNode, checkId) {
-  if (!navNode || !checkId) return;
-
-  const tabs = Array.from(navNode.querySelectorAll(".check-jump-tab"));
-  let matched = false;
-  tabs.forEach((tab) => {
-    const isActive = tab.dataset.checkId === checkId;
-    tab.classList.toggle("active", isActive);
-    if (isActive) matched = true;
-  });
-
-  if (!matched && tabs[0]) {
-    tabs[0].classList.add("active");
-  }
-}
-
-function bindJumpNavScrollSync(navNode, cardNodes) {
-  if (!navNode) return;
-
-  const existingCleanup = recallJumpNavScrollCleanup.get(navNode);
-  if (typeof existingCleanup === "function") {
-    existingCleanup();
-    recallJumpNavScrollCleanup.delete(navNode);
-  }
-
-  const cards = Array.from(cardNodes || []).filter((card) => card?.dataset?.checkId);
-  if (cards.length === 0) return;
-
-  const updateActiveFromScroll = () => {
-    const offsetTop = 210;
-    let passedCard = null;
-    let upcomingCard = null;
-    let upcomingDistance = Number.POSITIVE_INFINITY;
-
-    cards.forEach((card) => {
-      const top = card.getBoundingClientRect().top;
-      const distance = top - offsetTop;
-      if (distance <= 0) {
-        passedCard = card;
-        return;
-      }
-      if (distance < upcomingDistance) {
-        upcomingDistance = distance;
-        upcomingCard = card;
-      }
-    });
-
-    const activeCard = passedCard || upcomingCard || cards[0];
-    setJumpNavActive(navNode, activeCard?.dataset?.checkId || "");
-  };
-
-  let ticking = false;
-  const scrollContainer = document.querySelector(".mod-main");
-  const scrollSource = scrollContainer || window;
-  const onViewportChange = () => {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      ticking = false;
-      updateActiveFromScroll();
-    });
-  };
-
-  scrollSource.addEventListener("scroll", onViewportChange, { passive: true });
-  window.addEventListener("resize", onViewportChange);
-  updateActiveFromScroll();
-
-  recallJumpNavScrollCleanup.set(navNode, () => {
-    scrollSource.removeEventListener("scroll", onViewportChange);
-    window.removeEventListener("resize", onViewportChange);
-  });
 }
 
 function revealComparePanel(comparePanel) {
@@ -783,11 +683,6 @@ function initInteractiveRecallCards(root, lernbereich) {
         previousRate: rates.previousRate,
         newRate: rates.newRate,
         runRate: rates.runRate ?? null,
-        onRepeat: resetRecallCard,
-        onDashboard: () => window.location.assign("/dashboard.html"),
-        onStay: () => {
-          if (freeCompletionControl) freeCompletionControl.setReady(false);
-        },
       });
     }
 
@@ -1128,13 +1023,18 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
   const aiAccess = await resolveAiEvaluationAccess("recall_evaluate");
 
   root.innerHTML = checks.map((check) => renderCard(check, aiAccess)).join("");
-  const selectedSection = Array.from(root.querySelectorAll("[data-recall-check-viewport][data-check-id]"))
-    .find((section) => section.dataset.checkId === selectedCheckId) || null;
-  if (selectedSection && preferredSelected) {
-    setJumpNavActive(navNode, selectedCheckId);
-    scrollModMainToEl(selectedSection);
-  }
-  bindJumpNavScrollSync(navNode, root.querySelectorAll("[data-recall-check-viewport][data-check-id]"));
+  initCheckStage({
+    root,
+    navNode,
+    sections: root.querySelectorAll("[data-recall-check-viewport][data-check-id]"),
+    checks,
+    preferredCheckId: preferredSelected ? selectedCheckId : "",
+    lastCheckId: selectedCheckId,
+    onChange: (checkId) => {
+      state.selectedCheckId = checkId;
+      saveRecallState(lernbereich, state);
+    },
+  });
   applyInitialReveal(root);
   initInteractiveRecallCards(root, lernbereich);
   getUserRecallProficiency().then((proficiency) => {

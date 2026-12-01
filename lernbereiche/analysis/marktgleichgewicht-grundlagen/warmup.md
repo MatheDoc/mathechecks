@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: marktgleichgewicht-grundlagen
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261127-echo
+page_css: /assets/css/warmup.css?v=20261130-container
 permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/warmup.html
 ---
 

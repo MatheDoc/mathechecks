@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/stochastik/binomialverteilung/beispiele/07-kennzahlen-mu.html
 ---
-In allen drei Fällen sind zwei der drei Größen $n$, $p$ und $\mu$ gegeben. Die dritte folgt aus $\mu=n\cdot p$, danach wird $\sigma=\sqrt{n\cdot p\cdot (1-p)}$ berechnet.
+Für eine binomialverteilte Zufallsgröße $X$ hängen Erwartungswert und Standardabweichung über $\mu=n\cdot p$ und $\sigma=\sqrt{n\cdot p\cdot (1-p)}$ von $n$ und $p$ ab. In den drei folgenden Aufgaben sind jeweils zwei der drei Größen $n$, $p$ und $\mu$ gegeben: Die dritte folgt aus $\mu=n\cdot p$, danach wird $\sigma$ berechnet.
 
 **$n$ und $p$ gegeben.** Eine Münze wird 20-mal geworfen. Die Anzahl der Kopf-Würfe ist binomialverteilt mit $n=20$ und $p=0{,}5$. Wie viele Kopf-Würfe sind zu erwarten, und wie groß ist die Standardabweichung?
 

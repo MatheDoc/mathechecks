@@ -82,8 +82,8 @@ html.light .calculator-overlay {
         --calculator-dock-offset: var(--calculator-dock-w);
     }
 
-    html.calculator-open .shell > :not(.topbar, .calculator-overlay) {
-        margin-right: var(--calculator-dock-offset);
+    html.calculator-open .shell > :not(.topbar, .calculator-overlay, .tool-rail) {
+        margin-right: calc(var(--calculator-dock-offset) + var(--tool-rail-w, 0px));
     }
 }
 
@@ -102,7 +102,8 @@ html.calculator-resizing * {
 .calculator-overlay {
     position: fixed;
     top: var(--calculator-dock-top);
-    right: 0;
+    /* Werkzeugleiste (tool-rail.css) bleibt rechts daneben sichtbar */
+    right: var(--tool-rail-w, 0px);
     bottom: 0;
     left: 0;
     display: none;

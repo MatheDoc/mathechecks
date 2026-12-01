@@ -1,7 +1,7 @@
-// Einheitliches Abschluss-Popup aller Session-Aktivitäten (Start/Training/Test/Recall/Feynman/Flashcards).
-// Spezifikation: docs/plattform/quoten.md (Abschluss-Popup, Quotendelta), docs/plattform/feed.md (Nächste Aktion).
-
-import { goToNextFeedActivity } from "./feed-card-controls.js?v=20261121-feed-simple";
+// Einheitliches Abschluss-Popup freier Aktivitäten (Bibliothek): Start, Warm-Up, Training, Test, Recall,
+// Feynman, Flashcards. Zeigt Quote bzw. Zusammenfassung, einziger Knopf „OK“; man bleibt auf der Seite.
+// Übergänge zu anderen Aktivitäten regeln die Lernformate (docs/plattform/lernformate.md).
+// Spezifikation Quotendelta: docs/plattform/quoten.md.
 
 const OVERLAY_CLASS = "task-completion-overlay";
 
@@ -79,47 +79,17 @@ function buildQuoteDelta(previousRate, newRate, { labelText = "Deine Quote für 
   return wrap;
 }
 
-function buildDialogButton({ variant = "primary", icon = "", label = "", detail = "" } = {}) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = `task-completion-popup__button task-completion-popup__button--${variant}`;
-
-  const iconNode = document.createElement("span");
-  iconNode.className = "task-completion-popup__button-icon";
-  iconNode.setAttribute("aria-hidden", "true");
-  iconNode.textContent = icon;
-  button.appendChild(iconNode);
-
-  const copy = document.createElement("span");
-  copy.className = "task-completion-popup__button-copy";
-
-  const labelNode = document.createElement("span");
-  labelNode.className = "task-completion-popup__button-label";
-  labelNode.textContent = label;
-  copy.appendChild(labelNode);
-
-  if (detail) {
-    const detailNode = document.createElement("span");
-    detailNode.className = "task-completion-popup__button-detail";
-    detailNode.textContent = detail;
-    copy.appendChild(detailNode);
-  }
-
-  button.appendChild(copy);
-  return button;
-}
-
 /**
  * Zeigt das Abschluss-Popup.
  * @param {object} options
- * @param {("start"|"training"|"test"|"recall"|"feynman"|"flashcards")} options.mode
+ * @param {("start"|"warmup"|"training"|"test"|"recall"|"feynman"|"flashcards")} options.mode
  * @param {boolean} options.showQuote   Quotendelta anzeigen.
  * @param {number|null} options.previousRate
  * @param {number|null} options.newRate
  * @param {number|null} options.runRate    Score des aktuellen Durchgangs (Prozent).
- * @param {function} options.onRepeat   Callback fuer "Wiederholen" (ohne Callback: Button entfaellt).
- * @param {function} options.onDashboard Callback fuer "Zum Dashboard".
- * @param {function} options.onStay     Callback fuer "Auf Seite bleiben" (Popup schliessen, Zustand behalten).
+ * @param {string} options.summary  Zusammenfassung ohne Quote (z. B. Warm-Up), reiner Text.
+ * @param {function} options.onClose  Nach „OK“ bzw. Schließen.
+ * Ältere Optionen (onRepeat, onDashboard, onStay) werden ignoriert: keine Wahlmöglichkeiten im Popup.
  */
 export function showTaskCompletionPopup({
   mode = "training",
@@ -128,9 +98,8 @@ export function showTaskCompletionPopup({
   previousRate = null,
   newRate = null,
   runRate = null,
-  onRepeat = null,
-  onDashboard = null,
-  onStay = null,
+  summary = "",
+  onClose = null,
 } = {}) {
   closeExistingPopups();
 
@@ -147,18 +116,25 @@ export function showTaskCompletionPopup({
   eyebrow.textContent = "Abschluss";
   popup.appendChild(eyebrow);
 
+  const TITLES = {
+    training: "Aufgabe abgeschlossen",
+    recall: "Recall abgeschlossen",
+    test: "Test abgeschlossen",
+    start: "Start abgeschlossen",
+    warmup: "Warm-Up abgeschlossen",
+    feynman: "Feynman abgeschlossen",
+  };
   const heading = document.createElement("h2");
   heading.className = "task-completion-popup__title";
-  heading.textContent = mode === "training"
-    ? "Aufgabe abgeschlossen"
-    : mode === "recall"
-      ? "Recall abgeschlossen"
-      : mode === "test"
-        ? "Test abgeschlossen"
-        : mode === "start"
-          ? "Start abgeschlossen"
-          : "Durchgang abgeschlossen";
+  heading.textContent = TITLES[mode] || "Durchgang abgeschlossen";
   popup.appendChild(heading);
+
+  if (summary) {
+    const summaryNode = document.createElement("p");
+    summaryNode.className = "task-completion-popup__summary";
+    summaryNode.textContent = summary;
+    popup.appendChild(summaryNode);
+  }
 
   if (showQuote && !quoteUnchanged) {
     popup.appendChild(buildQuoteDelta(previousRate, newRate, {
@@ -180,68 +156,26 @@ export function showTaskCompletionPopup({
     popup.appendChild(note);
   }
 
-  const close = () => overlay.remove();
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    overlay.remove();
+    document.removeEventListener("keydown", onKey);
+    if (typeof onClose === "function") onClose();
+  };
+  const onKey = (event) => {
+    if (event.key === "Escape") close();
+  };
 
   const actions = document.createElement("div");
-  actions.className = "task-completion-popup__actions";
-
-  // Ein ungewerteter Durchgang schreibt keine Session-Gutschrift; "Nächste Aktion" würde hierher zurückführen.
-  if (!quoteUnchanged) {
-    const nextBtn = buildDialogButton({
-      variant: "primary",
-      icon: "\u2705",
-      label: "N\u00e4chste Aktion",
-      detail: "Empfehlung aus deiner Session",
-    });
-    nextBtn.addEventListener("click", () => {
-      nextBtn.disabled = true;
-      void goToNextFeedActivity().finally(close);
-    });
-    actions.appendChild(nextBtn);
-  }
-
-  const dashboardBtn = buildDialogButton({
-    variant: "secondary",
-    icon: "\u2197",
-    label: "Zum Dashboard",
-    detail: "\u00dcbersicht",
-  });
-  dashboardBtn.addEventListener("click", () => {
-    close();
-    if (typeof onDashboard === "function") {
-      onDashboard();
-      return;
-    }
-    window.location.assign("/dashboard.html");
-  });
-  actions.appendChild(dashboardBtn);
-
-  if (typeof onRepeat === "function") {
-    const repeatDetail = mode === "training" ? "Neue Variante" : "Neuer Durchgang";
-    const repeatBtn = buildDialogButton({
-      variant: "neutral",
-      icon: "\u21ba",
-      label: "Wiederholen",
-      detail: repeatDetail,
-    });
-    repeatBtn.addEventListener("click", () => {
-      close();
-      onRepeat();
-    });
-    actions.appendChild(repeatBtn);
-  }
-
-  const stayBtn = buildDialogButton({
-    variant: "neutral",
-    icon: "\u2713",
-    label: "Auf Seite bleiben",
-    detail: mode === "start" || mode === "flashcards" ? "Weiter ansehen" : "Antworten ansehen",
-  });
-  stayBtn.addEventListener("click", () => {
-    close();
-    if (typeof onStay === "function") onStay();
-  });
-  actions.appendChild(stayBtn);
+  actions.className = "task-completion-popup__actions task-completion-popup__actions--single";
+  const okBtn = document.createElement("button");
+  okBtn.type = "button";
+  okBtn.className = "task-completion-popup__ok";
+  okBtn.textContent = "OK";
+  okBtn.addEventListener("click", close);
+  actions.appendChild(okBtn);
 
   popup.appendChild(actions);
   overlay.appendChild(popup);
@@ -249,15 +183,12 @@ export function showTaskCompletionPopup({
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) close();
   });
-  document.addEventListener(
-    "keydown",
-    (event) => {
-      if (event.key === "Escape") close();
-    },
-    { once: true }
-  );
+  document.addEventListener("keydown", onKey);
 
   document.body.appendChild(overlay);
-  requestAnimationFrame(() => overlay.classList.add("is-visible"));
+  requestAnimationFrame(() => {
+    overlay.classList.add("is-visible");
+    okBtn.focus({ preventScroll: true });
+  });
   return { close };
 }

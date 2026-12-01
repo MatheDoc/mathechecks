@@ -1161,6 +1161,7 @@ html.light .check-card__runtime-task {
     border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
 }
 
+/* Vorschau (aufgaben/preview): Fensterbreite */
 @media (min-width: 1080px) {
     .task {
         display: grid;
@@ -1188,7 +1189,11 @@ html.light .check-card__runtime-task {
         min-width: 0;
         align-self: start;
     }
+}
 
+/* Karten (Training, Feynman, Player): Breite des Kartenkörpers entscheidet, nicht die Fensterbreite,
+   damit z. B. eine offene Werkzeugspalte auf eine Spalte umschaltet. Container: cards.css (.check-card__body). */
+@container card-body (min-width: 760px) {
     .check-card__runtime-task {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
