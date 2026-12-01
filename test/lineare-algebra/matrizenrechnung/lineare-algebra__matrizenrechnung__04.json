@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Welche Dimension hat der Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) für eine \\(3\\times3\\)-Matrix?",
-            "antworten": ["\\(3\\times6\\)", "\\(6\\times3\\)", "\\(3\\times3\\)", "\\(6\\times6\\)"],
-            "fehler": ["Zeilen und Spalten vertauscht", "Rechte Hälfte nicht mitgezählt", "Beide Dimensionen verdoppelt"]
+            "frage": "Mit welchem Ansatz beginnt der Gauß-Jordan-Algorithmus für eine \\(2\\times2\\)-Matrix \\(A\\)?",
+            "antworten": ["\\((A\\mid E_2)\\)", "\\((E_2\\mid A)\\)", "\\((A\\mid O)\\)", "\\((A\\mid A)\\)"],
+            "fehler": ["Linke und rechte Hälfte vertauscht", "Einheitsmatrix durch Nullmatrix ersetzt", "Einheitsmatrix durch \\(A\\) ersetzt"]
         },
         {
-            "frage": "Welche Matrix steht beim Gauß-Jordan-Ansatz zur Inversenberechnung rechts neben der 3×3-Matrix \\(A\\)?",
-            "antworten": ["\\(E_3\\)", "\\(O\\)", "\\(A^{-1}\\)", "\\(A\\)"],
-            "fehler": ["Einheitsmatrix durch Nullmatrix ersetzt", "Gesuchtes Ergebnis bereits eingesetzt", "Matrix \\(A\\) doppelt statt Einheitsmatrix"]
+            "frage": "Für \\(A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}\\) und \\(B=\\begin{pmatrix}1&-1\\\\t&2\\end{pmatrix}\\): Für welches \\(t\\) ist \\(B\\) die Inverse von \\(A\\)?",
+            "antworten": ["\\(t=-1\\)", "\\(t=1\\)", "\\(t=-2\\)", "\\(t=0\\)"],
+            "fehler": ["Vorzeichenfehler", "Eintrag \\((AB)_{11}\\) mit \\(0\\) statt \\(1\\) verglichen", "Nur die Diagonale von \\(B\\) betrachtet"]
         },
         {
-            "frage": "Wie viele Pivotspalten müssen links nacheinander bearbeitet werden, damit \\(E_3\\) entsteht?",
-            "antworten": ["\\(3\\)", "\\(2\\)", "\\(4\\)", "\\(6\\)"],
-            "fehler": ["Eine Pivotspalte ausgelassen", "Trennspalte mitgezählt", "Spalten beider Hälften gezählt"]
+            "frage": "Für \\(A=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}\\): Welcher linke Zeilenteil entsteht aus \\(Z_2\\leftarrow Z_2-2Z_1\\)?",
+            "antworten": ["\\((0\\;-1)\\)", "\\((0\\;1)\\)", "\\((1\\;1)\\)", "\\((2\\;-1)\\)"],
+            "fehler": ["Subtraktionsvorzeichen beim zweiten Eintrag verloren", "Erste Zeile nur einmal subtrahiert", "Ersten Eintrag nicht eliminiert"]
         },
         {
-            "frage": "Links beginnen die ersten Einträge der Zeilen mit \\(1,1,3\\). Welche Umformung eliminiert den ersten Eintrag in \\(Z_3\\)?",
-            "antworten": ["\\(Z_3\\leftarrow Z_3-3Z_1\\)", "\\(Z_3\\leftarrow Z_3-Z_1\\)", "\\(Z_1\\leftarrow Z_1-3Z_3\\)", "\\(Z_3\\leftarrow 3Z_3-Z_1\\)"],
-            "fehler": ["Falsches Vielfaches der Pivotzeile verwendet", "Falsche Zielzeile verändert", "Linearkombination eliminiert den Eintrag nicht"]
+            "frage": "Die zweite Zeile beginnt links mit \\((0\\;-1)\\). Welche Umformung erzeugt dort den Pivot \\(1\\)?",
+            "antworten": ["\\(Z_2\\leftarrow -Z_2\\)", "\\(Z_2\\leftarrow Z_2+Z_1\\)", "\\(Z_1\\leftrightarrow Z_2\\)", "\\(Z_2\\leftarrow 2Z_2\\)"],
+            "fehler": ["Addition beseitigt den Pivotwert nicht gezielt", "Zeilentausch ändert das Vorzeichen nicht", "Skalierung mit falschem Faktor"]
         },
         {
-            "frage": "Eine 3×3-Matrix wird durch Vorwärtselimination in obere Dreiecksform gebracht. Welches Nullmuster ist das Ziel?",
-            "antworten": ["\\(\\begin{pmatrix}*&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&0&0\\\\*&*&0\\\\*&*&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}0&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&*&0\\\\0&*&0\\\\0&0&0\\end{pmatrix}\\)"],
-            "fehler": ["Obere statt untere Einträge eliminiert", "Ersten Pivot fälschlich zu null gemacht", "Dritten Pivot fälschlich als null vorausgesetzt"]
+            "frage": "Links steht \\(\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}\\). Welche Umformung macht den Eintrag über dem zweiten Pivot zu null?",
+            "antworten": ["\\(Z_1\\leftarrow Z_1-2Z_2\\)", "\\(Z_1\\leftarrow Z_1+2Z_2\\)", "\\(Z_2\\leftarrow Z_2-2Z_1\\)", "\\(Z_1\\leftarrow 2Z_1-Z_2\\)"],
+            "fehler": ["Vorzeichen bei der Elimination vertauscht", "Falsche Zielzeile verändert", "Falsche Linearkombination gewählt"]
         },
         {
-            "frage": "Der dritte Pivot links ist \\(-1\\). Welcher Mikroschritt normiert ihn?",
-            "antworten": ["Die gesamte dritte Zeile mit \\(-1\\) multiplizieren", "Nur den linken Pivoteintrag durch \\(-1\\) teilen", "Die dritte Spalte mit \\(-1\\) multiplizieren", "Die dritte Zeile zur ersten addieren"],
-            "fehler": ["Zeilenumformung nicht auf die rechte Hälfte angewendet", "Spaltenoperation statt Zeilenoperation verwendet", "Pivot nicht normiert"]
+            "frage": "Der Gauß-Jordan-Ansatz \\((A\\mid E_2)\\) wird zu \\((E_2\\mid B)\\). Was ist \\(B\\)?",
+            "antworten": ["\\(A^{-1}\\)", "\\(-A\\)", "\\(A\\)", "\\(E_2\\)"],
+            "fehler": ["Inverse mit der negativen Matrix verwechselt", "Ursprüngliche Matrix statt Ergebnis abgelesen", "Linke Hälfte statt rechter Hälfte abgelesen"]
         },
         {
-            "frage": "Am Ende steht \\((E_3\\mid B)\\). Wo wird \\(A^{-1}\\) abgelesen?",
-            "antworten": ["Als gesamte rechte \\(3\\times3\\)-Hälfte \\(B\\)", "Als letzte Spalte von \\(B\\)", "Als linke Hälfte \\(E_3\\)", "Als Hauptdiagonale von \\(B\\)"],
-            "fehler": ["Nur eine Spalte statt der ganzen Inversen abgelesen", "Einheitsmatrix statt Inverse abgelesen", "Nur Diagonaleinträge statt der Matrix abgelesen"]
+            "frage": "Welche Gleichung kontrolliert eine berechnete Inverse \\(B\\) von \\(A\\)?",
+            "antworten": ["\\(AB=E_2\\)", "\\(A+B=E_2\\)", "\\(AB=O\\)", "\\(A-B=E_2\\)"],
+            "fehler": ["Addition statt Multiplikation verwendet", "Einheitsmatrix mit Nullmatrix verwechselt", "Subtraktion statt Multiplikation verwendet"]
         },
         {
-            "frage": "Bei der Kontrolle \\(AB=E_3\\): Welchen Wert muss der Eintrag \\((AB)_{23}\\) haben?",
-            "antworten": ["\\(0\\)", "\\(1\\)", "\\(2\\)", "\\(3\\)"],
-            "fehler": ["Nebendiagonale mit Hauptdiagonale verwechselt", "Zeilenindex als Wert verwendet", "Spaltenindex als Wert verwendet"]
+            "frage": "Für \\(A=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}\\): Welche Matrix ist \\(A^{-1}\\)?",
+            "antworten": ["\\(\\begin{pmatrix}\\frac12&0\\\\0&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix}\\)", "\\(\\begin{pmatrix}-2&0\\\\0&-1\\end{pmatrix}\\)"],
+            "fehler": ["Diagonaleinträge nicht invertiert", "Diagonaleinträge nur vertauscht", "Vorzeichenwechsel mit Invertieren verwechselt"]
         },
         {
-            "frage": "Welche Beobachtung bei vollständiger Reduktion zeigt, dass \\(A\\) nicht invertierbar ist?",
-            "antworten": ["In der linken Hälfte bleibt eine Nullzeile; \\(E_3\\) ist nicht erreichbar.", "In der rechten Hälfte tritt eine Null auf.", "Ein Pivot ist vor der Normierung nicht \\(1\\).", "Eine Zeile wird getauscht."],
-            "fehler": ["Einzelne Null rechts fälschlich als Ausschlusskriterium verwendet", "Nicht normierten Pivot fälschlich als endgültiges Hindernis angesehen", "Zulässigen Zeilentausch fälschlich als Nichtinvertierbarkeit gedeutet"]
+            "frage": "Bei der Reduktion von \\((A\\mid E_2)\\) entsteht links eine Nullzeile. Welche Folgerung ist richtig?",
+            "antworten": ["Die linke Hälfte kann nicht zu \\(E_2\\) werden; \\(A\\) ist nicht invertierbar.", "Die rechte Hälfte ist automatisch \\(E_2\\).", "Die Nullzeile wird als Pivotzeile verwendet.", "Die Inverse ist die Nullmatrix."],
+            "fehler": ["Rechte Hälfte ohne Begründung als Einheitsmatrix angesehen", "Nullzeile fälschlich als Pivotzeile angesehen", "Nichtinvertierbarkeit mit Nullmatrix als Inverse verwechselt"]
         },
         {
-            "frage": "Welche Rechnung liefert den Eintrag \\((AB)_{31}\\) bei der Inversenkontrolle?",
-            "antworten": ["3. Zeile von \\(A\\) mal 1. Spalte von \\(B\\)", "3. Spalte von \\(A\\) mal 1. Zeile von \\(B\\)", "1. Zeile von \\(A\\) mal 3. Spalte von \\(B\\)", "3. Zeile von \\(B\\) mal 1. Spalte von \\(A\\)"],
-            "fehler": ["Zeile und Spalte vertauscht", "Indizes vertauscht", "Faktorreihenfolge vertauscht"]
+            "frage": "Welche Eigenschaft verhindert sicher, dass eine Matrix eine Inverse besitzt?",
+            "antworten": ["Sie ist nicht quadratisch.", "Sie enthält eine Null.", "Sie hat negative Einträge.", "Ihre Inverse enthielte Brüche."],
+            "fehler": ["Einzelne Nulleinträge mit Nullzeile verwechselt", "Vorzeichen für Invertierbarkeit gehalten", "Brüche in der Inversen sind erlaubt"]
         }
     ]
 }

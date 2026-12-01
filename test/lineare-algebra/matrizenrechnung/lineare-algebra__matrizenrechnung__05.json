@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Aus \\(AX=B\\) folgt für invertierbares \\(A\\):",
-            "antworten": ["\\(X=A^{-1}B\\)", "\\(X=BA^{-1}\\)", "\\(X=AB^{-1}\\)", "\\(X=B^{-1}A\\)"],
-            "fehler": ["Inverse auf der falschen Seite multipliziert", "Falsche Matrix invertiert", "Falsche Matrix invertiert und Reihenfolge vertauscht"]
+            "frage": "Welche Dimension hat der Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) für eine \\(3\\times3\\)-Matrix?",
+            "antworten": ["\\(3\\times6\\)", "\\(6\\times3\\)", "\\(3\\times3\\)", "\\(6\\times6\\)"],
+            "fehler": ["Zeilen und Spalten vertauscht", "Rechte Hälfte nicht mitgezählt", "Beide Dimensionen verdoppelt"]
         },
         {
-            "frage": "Aus \\(XA=B\\) folgt für invertierbares \\(A\\):",
-            "antworten": ["\\(X=BA^{-1}\\)", "\\(X=A^{-1}B\\)", "\\(X=B^{-1}A\\)", "\\(X=AB^{-1}\\)"],
-            "fehler": ["Inverse auf der falschen Seite multipliziert", "Falsche Matrix invertiert", "Falsche Matrix invertiert und Reihenfolge vertauscht"]
+            "frage": "Welche Matrix steht beim Gauß-Jordan-Ansatz zur Inversenberechnung rechts neben der 3×3-Matrix \\(A\\)?",
+            "antworten": ["\\(E_3\\)", "\\(O\\)", "\\(A^{-1}\\)", "\\(A\\)"],
+            "fehler": ["Einheitsmatrix durch Nullmatrix ersetzt", "Gesuchtes Ergebnis bereits eingesetzt", "Matrix \\(A\\) doppelt statt Einheitsmatrix"]
         },
         {
-            "frage": "Wie wird \\(AX+C=B\\) zuerst nach dem Produkt mit \\(X\\) umgestellt?",
-            "antworten": ["\\(AX=B-C\\)", "\\(AX=B+C\\)", "\\(AX=C-B\\)", "\\(AX=BC\\)"],
-            "fehler": ["Vorzeichen beim Umstellen nicht geändert", "Subtraktionsreihenfolge vertauscht", "Addition durch Multiplikation ersetzt"]
+            "frage": "Wie viele Pivotspalten müssen links nacheinander bearbeitet werden, damit \\(E_3\\) entsteht?",
+            "antworten": ["\\(3\\)", "\\(2\\)", "\\(4\\)", "\\(6\\)"],
+            "fehler": ["Eine Pivotspalte ausgelassen", "Trennspalte mitgezählt", "Spalten beider Hälften gezählt"]
         },
         {
-            "frage": "Welche Lösung gehört zu \\(AX+C=B\\), wenn \\(A\\) invertierbar ist?",
-            "antworten": ["\\(X=A^{-1}(B-C)\\)", "\\(X=(B-C)A^{-1}\\)", "\\(X=A(B-C)\\)", "\\(X=A^{-1}(B+C)\\)"],
-            "fehler": ["Inverse wegen der Faktorposition rechts multipliziert", "Mit \\(A\\) statt mit \\(A^{-1}\\) multipliziert", "Vorzeichen beim Umstellen nicht geändert"]
+            "frage": "Links beginnen die ersten Einträge der Zeilen mit \\(1,1,3\\). Welche Umformung eliminiert den ersten Eintrag in \\(Z_3\\)?",
+            "antworten": ["\\(Z_3\\leftarrow Z_3-3Z_1\\)", "\\(Z_3\\leftarrow Z_3-Z_1\\)", "\\(Z_1\\leftarrow Z_1-3Z_3\\)", "\\(Z_3\\leftarrow 3Z_3-Z_1\\)"],
+            "fehler": ["Falsches Vielfaches der Pivotzeile verwendet", "Falsche Zielzeile verändert", "Linearkombination eliminiert den Eintrag nicht"]
         },
         {
-            "frage": "Welche Lösung gehört zu \\(XA+C=B\\), wenn \\(A\\) invertierbar ist?",
-            "antworten": ["\\(X=(B-C)A^{-1}\\)", "\\(X=A^{-1}(B-C)\\)", "\\(X=(B+C)A^{-1}\\)", "\\(X=(B-C)A\\)"],
-            "fehler": ["Inverse auf der falschen Seite multipliziert", "Vorzeichen beim Umstellen nicht geändert", "Mit \\(A\\) statt mit \\(A^{-1}\\) multipliziert"]
+            "frage": "Eine 3×3-Matrix wird durch Vorwärtselimination in obere Dreiecksform gebracht. Welches Nullmuster ist das Ziel?",
+            "antworten": ["\\(\\begin{pmatrix}*&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&0&0\\\\*&*&0\\\\*&*&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}0&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&*&0\\\\0&*&0\\\\0&0&0\\end{pmatrix}\\)"],
+            "fehler": ["Obere statt untere Einträge eliminiert", "Ersten Pivot fälschlich zu null gemacht", "Dritten Pivot fälschlich als null vorausgesetzt"]
         },
         {
-            "frage": "Warum darf man aus \\(AX=B\\) nicht allgemein \\(X=BA^{-1}\\) folgern?",
-            "antworten": ["Weil \\(A^{-1}\\) links von \\(AX\\) multipliziert werden muss.", "Weil Matrizen nie invertierbar sind.", "Weil \\(AX\\) immer gleich \\(XA\\) ist.", "Weil \\(B\\) zuerst invertiert werden muss."],
-            "fehler": ["Existenz invertierbarer Matrizen verneint", "Nichtkommutativität ins Gegenteil verkehrt", "Inverse der falschen Matrix für nötig gehalten"]
+            "frage": "Der dritte Pivot links ist \\(-1\\). Welcher Mikroschritt normiert ihn?",
+            "antworten": ["Die gesamte dritte Zeile mit \\(-1\\) multiplizieren", "Nur den linken Pivoteintrag durch \\(-1\\) teilen", "Die dritte Spalte mit \\(-1\\) multiplizieren", "Die dritte Zeile zur ersten addieren"],
+            "fehler": ["Zeilenumformung nicht auf die rechte Hälfte angewendet", "Spaltenoperation statt Zeilenoperation verwendet", "Pivot nicht normiert"]
         },
         {
-            "frage": "Welche Probe passt zur Lösung von \\(XA=B\\)?",
-            "antworten": ["Den berechneten Wert für \\(X\\) in \\(XA\\) einsetzen und mit \\(B\\) vergleichen", "Nur \\(A^{-1}A\\) berechnen", "\\(AX\\) berechnen und mit \\(B\\) vergleichen", "\\(X+A\\) berechnen und mit \\(B\\) vergleichen"],
-            "fehler": ["Nur die Inverse, nicht die Gleichung kontrolliert", "Faktorreihenfolge der Ausgangsgleichung vertauscht", "Addition statt Multiplikation geprüft"]
+            "frage": "Am Ende steht \\((E_3\\mid B)\\). Wo wird \\(A^{-1}\\) abgelesen?",
+            "antworten": ["Als gesamte rechte \\(3\\times3\\)-Hälfte \\(B\\)", "Als letzte Spalte von \\(B\\)", "Als linke Hälfte \\(E_3\\)", "Als Hauptdiagonale von \\(B\\)"],
+            "fehler": ["Nur eine Spalte statt der ganzen Inversen abgelesen", "Einheitsmatrix statt Inverse abgelesen", "Nur Diagonaleinträge statt der Matrix abgelesen"]
         },
         {
-            "frage": "Es gilt \\(2X=A\\). Welche Matrix ist \\(X\\)?",
-            "antworten": ["\\(\\frac12 A\\)", "\\(2A\\)", "\\(A^{-1}\\)", "\\(A-2E\\)"],
-            "fehler": ["Mit zwei multipliziert statt durch zwei geteilt", "Skalargleichung unnötig mit Matrixinverser gelöst", "Skalar fälschlich als Matrixterm subtrahiert"]
+            "frage": "Bei der Kontrolle \\(AB=E_3\\): Welchen Wert muss der Eintrag \\((AB)_{23}\\) haben?",
+            "antworten": ["\\(0\\)", "\\(1\\)", "\\(2\\)", "\\(3\\)"],
+            "fehler": ["Nebendiagonale mit Hauptdiagonale verwechselt", "Zeilenindex als Wert verwendet", "Spaltenindex als Wert verwendet"]
         },
         {
-            "frage": "Wie lässt sich \\(AX+X=B\\) durch Ausklammern umschreiben?",
-            "antworten": ["\\((A+E)X=B\\)", "\\((A+1)X=B\\)", "\\(X(A+E)=B\\)", "\\(AX^2=B\\)"],
-            "fehler": ["Zahl \\(1\\) statt Einheitsmatrix addiert", "\\(X\\) auf der falschen Seite ausgeklammert", "Summe mit Produkt verwechselt"]
+            "frage": "Welche Beobachtung bei vollständiger Reduktion zeigt, dass \\(A\\) nicht invertierbar ist?",
+            "antworten": ["In der linken Hälfte bleibt eine Nullzeile; \\(E_3\\) ist nicht erreichbar.", "In der rechten Hälfte tritt eine Null auf.", "Ein Pivot ist vor der Normierung nicht \\(1\\).", "Eine Zeile wird getauscht."],
+            "fehler": ["Einzelne Null rechts fälschlich als Ausschlusskriterium verwendet", "Nicht normierten Pivot fälschlich als endgültiges Hindernis angesehen", "Zulässigen Zeilentausch fälschlich als Nichtinvertierbarkeit gedeutet"]
         },
         {
-            "frage": "Welche Voraussetzung braucht die Auflösung \\(X=A^{-1}B\\)?",
-            "antworten": ["\\(A\\) ist invertierbar.", "\\(B\\) ist invertierbar.", "\\(A=B\\).", "\\(A\\) ist eine Nullmatrix."],
-            "fehler": ["Inverse der falschen Matrix vorausgesetzt", "Gleichheit der Matrizen unnötig verlangt", "Nullmatrix fälschlich als invertierbar angesehen"]
+            "frage": "Welche Rechnung liefert den Eintrag \\((AB)_{31}\\) bei der Inversenkontrolle?",
+            "antworten": ["3. Zeile von \\(A\\) mal 1. Spalte von \\(B\\)", "3. Spalte von \\(A\\) mal 1. Zeile von \\(B\\)", "1. Zeile von \\(A\\) mal 3. Spalte von \\(B\\)", "3. Zeile von \\(B\\) mal 1. Spalte von \\(A\\)"],
+            "fehler": ["Zeile und Spalte vertauscht", "Indizes vertauscht", "Faktorreihenfolge vertauscht"]
         }
     ]
 }
