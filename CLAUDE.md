@@ -58,6 +58,7 @@ Skills liegen in `.claude/skills/<name>/SKILL.md`. Claude zieht sie selbst heran
 - Aufgaben: `python aufgaben/run.py <filter>`
 - Tests: `python test/test_coverage.py`
 - Warm-Ups: `python _data/warmup/validate_warmup.py`
+- Skript-Gliederung: `python lernbereiche/validate_skript.py <filter>`
 
 ## Sonstiges
 

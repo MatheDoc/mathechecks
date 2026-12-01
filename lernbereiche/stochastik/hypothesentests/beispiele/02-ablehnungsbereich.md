@@ -9,7 +9,7 @@ Ein Versandhändler weiß aus Erfahrung, dass 40 % aller Bestellungen mit Expres
 Es wird vermutet, dass der Anteil der Expressbestellungen gesunken ist.
 
 |Nullhypothese | Gegenhypothese |
-| $H_0: p=0{,}4$ | $H_1: p<0{,}4$ |
+| $H_0: p\geq 0{,}4$ | $H_1: p<0{,}4$ |
 | $A=\\{k+1,k+2,\ldots,200\\}$ | $\overline{A}=\\{0,1,2,\ldots,k\\}$ |
 
 Gesucht ist das größte $k$, sodass $P(X\leq k)\leq 0{,}05$.
@@ -33,7 +33,7 @@ Werden höchstens 68 Expressbestellungen gezählt, gehen wir also von einem gesu
 Nun wird umgekehrt vermutet, dass der Anteil der Expressbestellungen gestiegen ist.
 
 |Nullhypothese | Gegenhypothese |
-| $H_0: p=0{,}4$ | $H_1: p>0{,}4$ |
+| $H_0: p\leq 0{,}4$ | $H_1: p>0{,}4$ |
 | $A=\\{0,1,2,\ldots,k-1\\}$ | $\overline{A}=\\{k,k+1,\ldots,200\\}$ |
 
 Gesucht ist das kleinste $k$, sodass $P(X\geq k)\leq 0{,}05$.

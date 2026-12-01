@@ -28,11 +28,11 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 
 **Rolle des Skripttexts:** Der Text zwischen den Check-Ankern führt durch das Thema. Er erklärt, motiviert, bettet Widgets ein und benennt typische Fehler. Konkrete Rechenwege stehen in den Beispielen; das Beispiel eines Checks erscheint im Skript am Check-Anker. Abrufhilfen (Tipps) und Übung (Aufgaben) gehören nicht ins Skript, sondern zu den Aufgaben und in die Lernformate.
 
-- **Einstieg:** Ein konkretes Szenario mit Zahlen wird sofort für den ersten Begriff genutzt. Am besten beginnt es mit einer Frage oder Entscheidung aus dem Sachkontext, auf die der eingeführte Begriff die Antwort ist. Keine Eingangsfrage, die erst am Ende aufgelöst wird.
-  - Einführungsbeispiel (Standard): trägt den Einstieg und darf danach auslaufen, ohne Rückblick-Abschnitt.
-  - Leitbeispiel: ein Zahlensatz, der in jedem Abschnitt weitergerechnet wird (z. B. Finanzmathematik).
+- **Einstieg und Szenario:** Die Einführung beschreibt ein konkretes Szenario mit Zahlen und nutzt es sofort für den ersten Begriff. Am besten beginnt es mit einer Frage oder Entscheidung aus dem Sachkontext, auf die der eingeführte Begriff die Antwort ist. Keine Eingangsfrage, die erst am Ende aufgelöst wird.
+  - Leitszenario (Standard): Die Check-Abschnitte greifen das Szenario der Einführung auf, mit neuen Teilfragen und Werten. So steht in der Einführung allgemein, worum es geht, und im Check-Abschnitt das Spezifische (z. B. Produktlebenszyklus, Hypothesentests, Finanzmathematik).
+  - Wo ein Szenario nicht durch alle Checks trägt (eher innermathematische Lernbereiche wie lineare oder quadratische Funktionen), darf ein Check-Abschnitt ein eigenes kurzes Beispiel einführen; die Einführung beschreibt dann das gemeinsame Thema.
 - **Zahlen im Szenario:** plausibel. Keine zufälligen Übereinstimmungen von Größen, die im Allgemeinen verschieden sind (z. B. Startwert = Grenzwert).
-- **Pro Check ein Abschnitt** (`##`/`###`): Idee, Bedeutung im Sachzusammenhang, Sonderfälle und typische Fehler werden erklärt, bevor der Check-Anker folgt. Ein Abschnitt besteht nie nur aus Anker oder Tabelle.
+- **Pro Check ein Abschnitt:** Idee, Bedeutung im Sachzusammenhang, Sonderfälle und typische Fehler werden erklärt, bevor der Check-Anker folgt. Ein Abschnitt besteht nie nur aus Anker oder Tabelle. Gliederung: Unterabschnitt „Gliederung nach Checks“.
 - **Rechnen:** Vollständige Rechenwege gehören ins Beispiel. Der Skripttext rechnet nicht vor, was das Beispiel des Checks gleich danach vorführt. Er nutzt das Szenario für Bedeutung, Graph, Sonderfälle und typische Fehler und nennt höchstens einzelne Ergebnisse, wenn sie einen Zusammenhang zeigen (z. B. Schätzwert und exakter Wert).
 - **Denkanstöße:** Vor einer Erklärung darf eine kurze Vorhersage- oder Prüffrage stehen („Was schätzt du …?“). Sie wird im direkt folgenden Absatz aufgelöst.
 - **Typische Fehler:** gern als Aussage zum Prüfen formulieren („‚…‘ Stimmt das?“) und sofort auflösen, sonst als knappe Liste.
@@ -43,7 +43,33 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 - **Graphen:** `{% include graph.html … %}`. Gestrichelte Linien (z. B. Asymptoten) über `"dash":"dash"`. Optional `xdtick`/`ydtick` (z. B. `xdtick=2 ydtick=2`): festes Gitter ab 0 zum Ablesen. Flächeninhalte werden mit Rechtecken (oder Dreiecken, Trapezen) abgeschätzt, nicht durch Kästchenzählen.
 - **Widgets** einsetzen, wenn Interaktion einen Zusammenhang erfahrbar macht (Parameter, Fläche, Wertetabelle). Sie werden im Text vorbereitet und mit einem konkreten Arbeitsauftrag eingebettet („Schiebe … Wann …? Warum …?“). Die Beobachtung wird danach im Text eingeordnet. Technik: `docs/widgets.md`.
 - **Check-Anker:** `{% include check-anker.html nummer="N" %}` blendet das Beispiel des Checks ein und ist Sprungziel der Check-Reiter. Der Skripttext muss zum Beispiel passen.
-- Nur `##` und `###` verwenden.
+- **Beispiele im Text:** keine eigenen `Beispiel`-Abschnitte mit Rechenweg; das Beispiel des Checks kommt über den Anker.
+
+### Gliederung nach Checks
+
+Ein Check ist systemweit eine didaktische Einheit; im Skript entspricht ihm genau ein `###`-Abschnitt. Formate wie Skript lernen und Arbeitsblatt schneiden das Skript daran entlang. Die Gliederung ergibt sich allein aus Überschriften und Check-Ankern, ohne weitere Marker.
+
+| Element | Form | Anker |
+|---|---|---|
+| Seitentitel | ein `#` ganz oben | – |
+| Einführung | verbindlich, erster `##`-Abschnitt, ohne `###` | – |
+| Themenblock | `##`, enthält einen oder mehrere `###`-Abschnitte (Checks, Exkurse) | – |
+| Check-Abschnitt | `###`, genau ein Check | endet mit seinem Anker |
+| Exkurs | `### Exkurs: …` in einem Themenblock | – |
+
+- **Check-Abschnitt:** reicht von der `###`-Überschrift bis einschließlich Anker. Der Anker ist sein letztes Element; danach folgt eine Überschrift oder das Seitenende.
+  - Die Überschrift öffnet den Check und benennt seinen Inhalt; der Anker schließt ihn ab, ordnet ihn der `Nummer` zu, blendet das Beispiel ein und ist Sprungziel der Check-Reiter.
+  - Jeder Check hat genau einen Abschnitt, die Abschnitte folgen der `Nummer`.
+  - Anker stehen nur am Ende von Check-Abschnitten, nie in Einführung, Blockeinleitung oder Exkurs.
+- **Themenblock:** Der Text zwischen `##` und dem ersten `###` ist eine kurze Hinführung (1–3 Sätze). Was ein Check braucht, steht in seinem `###`, denn Formate zeigen die Blockeinleitung nicht immer. Ein Block mit nur einem Check ist erlaubt, auch wenn es formal wirkt.
+- **Einführung:** führt Thema und Szenario ein (siehe Einstieg und Szenario). Formate zeigen sie vor dem ersten Check; Formate, die einzelne Checks herauslösen (z. B. Arbeitsblatt), stellen sie voran. Check-Abschnitte dürfen sie voraussetzen.
+- **Exkurs:** Inhalt ohne eigenen Check (Hintergrund, Herleitung, Überblick, Weiterführendes), knapp. Steht zwischen zwei Check-Abschnitten oder am Ende eines Blocks, nie mitten in einem Check. Reicht bis zur nächsten Überschrift. Kein Check-Abschnitt setzt einen Exkurs voraus; Formate dürfen ihn überspringen und können ihn am Präfix „Exkurs:“ erkennen und optisch absetzen. Ein Block darf nur aus Exkursen bestehen (z. B. am Ende des Skripts).
+- **Keine weiteren Ebenen:** kein `####`, keine `###` ohne Anker außer Exkursen. Innerhalb eines Check-Abschnitts gliedern fettgedruckte Einstiege (`**Sonderfall:** …`).
+- **Eigenständigkeit:** Ein Check-Abschnitt setzt die Begriffe und Methoden der Einführung und früherer Checks voraus, nicht aber deren Text. Er knüpft mit einem Satz an das Szenario an und nennt die Werte und Bezeichnungen, die er benutzt, selbst. Bezüge auf frühere Checks über den Begriff, nicht über die Lage („oben“, „im vorigen Abschnitt“). Eigene, vollständig eigenständige Fassungen je Check werden nicht geschrieben.
+- **Vorbereitung auf die Aktivitäten:** Formate kombinieren den Check-Abschnitt mit Beispiel, Tipps, Training, Test und Recall des Checks, in statischen Formaten (Arbeitsblatt) auch mit einer Übung aus den Tipps (z. B. Lückentext zu Cue und Response). Der Abschnitt bereitet darauf vor, ohne auf die Aktivitäten zu verweisen: Was Tipps, Aufgaben und Testfragen des Checks voraussetzen, ist hier (oder in der Einführung und früheren Checks) erklärt, mit denselben Begriffen und Bezeichnungen.
+- **Widgets:** stehen im Check-Abschnitt, für den sie am meisten leisten. Ein späterer Check-Abschnitt darf dasselbe Widget erneut einbinden, mit eigener `id`, eigener Voreinstellung und eigenem Arbeitsauftrag, sofern das Widget mehrere Instanzen unterstützt (`docs/widgets.md`). Kein Verweis auf ein Widget in einem anderen Abschnitt. Widgets stehen nicht in Blockeinleitungen.
+- **Umfang:** Richtwert 3–6 Minuten Lesezeit je Check-Abschnitt ohne Beispiel, abhängig vom Umfang des Checks. Deutlich kürzere oder längere Abschnitte deuten auf einen ungünstigen Zuschnitt und werden gemeldet, nicht stillschweigend gekürzt.
+- **Prüfung:** `python lernbereiche/validate_skript.py [<filter>]` prüft die Struktur (Fehler) und meldet Umfang, lange Blockeinleitungen und Beispiele im Skripttext (Hinweise). Eigenständigkeit, Passung zum Beispiel und Vorbereitung auf die Aktivitäten bleiben Durchsicht.
 
 
 ## Beispiele (`beispiele/<NN>-<sammlung>.md`)
@@ -69,6 +95,7 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
   - Prozess-Tipps: `1. …`, `2. …` mit `tippOrder: fixed`
 - Meist 2–6 Tipps. Stichwortartig, keine vollständigen Sätze, kein Rechenschritt, keine Frageform.
 - Die `response` muss ohne weiteren Kontext abrufbar und prüfbar sein.
+- Tipps fassen die Kernpunkte des Check-Abschnitts im Skript zusammen; was sie abfragen, ist dort erklärt.
 - Inline-LaTeX ist erlaubt.
 
 
@@ -86,4 +113,5 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
 - alle Zahlen in Skript, Beispielen und Tests nachgerechnet sind,
 - der Generator-Batch läuft und Stichproben der Aufgaben korrekt sind,
 - `python test/test_coverage.py` für den Lernbereich keine Fehler meldet und die Moodle-XMLs neu erzeugt sind (nur die Dateien des Lernbereichs übernehmen),
+- `python lernbereiche/validate_skript.py <lb>` keine Fehler meldet,
 - `bundle exec jekyll build` fehlerfrei läuft und Skript und Widgets im Browser geprüft sind.

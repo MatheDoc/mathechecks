@@ -10,7 +10,7 @@ Ein Getränkehersteller druckt in einen Teil seiner Kronkorken einen Gewinncode.
 Gesucht: der bisherige Anteil $p_0$
 
 |Nullhypothese | Gegenhypothese |
-| $H_0: p=p_0$ | $H_1: p<p_0$ |
+| $H_0: p\geq p_0$ | $H_1: p<p_0$ |
 | $A=\\{23,24,\ldots,80\\}$ | $\overline{A}=\\{0,1,\ldots,22\\}$ |
 
 Der Fehler 1. Art tritt ein, wenn $H_0$ zutrifft, das Ergebnis aber im Ablehnungsbereich liegt. Es muss also gelten:
@@ -38,7 +38,7 @@ Bisher tragen 40 % der Kronkorken einen Gewinncode. Es wird vermutet, dass diese
 Gesucht: der Stichprobenumfang $n$
 
 |Nullhypothese | Gegenhypothese |
-| $H_0: p=0{,}4$ | $H_1: p<0{,}4$ |
+| $H_0: p\geq 0{,}4$ | $H_1: p<0{,}4$ |
 | $A=\\{33,34,\ldots,n\\}$ | $\overline{A}=\\{0,1,\ldots,32\\}$ |
 
 Der Fehler 2. Art tritt ein, wenn tatsächlich $p=0{,}28$ gilt, das Ergebnis aber im Annahmebereich liegt. Es muss also gelten:

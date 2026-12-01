@@ -1090,8 +1090,12 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
+                "cue": "Wahl der Hypothesen",
+                "response": "was nachgewiesen werden soll, in \\( H_1 \\); \\( H_0 \\) ist das Gegenteil"
+            },
+            {
                 "cue": "Hypothesen",
-                "response": "\\( H_0: p=p_0 \\), \\( H_1: p<p_0 \\) (linksseitig) oder \\( H_1: p>p_0 \\) (rechtsseitig)"
+                "response": "\\( H_0: p\\geq p_0 \\), \\( H_1: p<p_0 \\) (linksseitig) oder \\( H_0: p\\leq p_0 \\), \\( H_1: p>p_0 \\) (rechtsseitig); gerechnet mit \\( p_0 \\)"
             },
             {
                 "cue": "Ablehnungsbereich",

@@ -391,7 +391,7 @@
       <text>stochastik__hypothesentests__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(H_0:p=0{,}4\) und \(H_1:p>0{,}4\). Um \(P(\text{Fehler 1. Art})\) zu berechnen, welcher Wert für \(p\) wird verwendet?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(H_0:p\leq 0{,}4\) und \(H_1:p>0{,}4\). Um \(P(\text{Fehler 1. Art})\) zu berechnen, welcher Wert für \(p\) wird verwendet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>stochastik__hypothesentests__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(H_0:p=0{,}4\) und tatsächlich \(p_1=0{,}3\). Um \(P(\text{Fehler 2. Art})\) zu berechnen, welcher Wert für \(p\) wird verwendet?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(H_0:p\geq 0{,}4\) und tatsächlich \(p_1=0{,}3\). Um \(P(\text{Fehler 2. Art})\) zu berechnen, welcher Wert für \(p\) wird verwendet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -632,7 +632,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(H_0:p=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(H_0:p\leq 0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -646,7 +646,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(H_0:p<0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Testrichtung statt Ausgangswert notiert</p>]]></text>
+        <text><![CDATA[<p>Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

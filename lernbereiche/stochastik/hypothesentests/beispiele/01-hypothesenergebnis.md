@@ -9,7 +9,7 @@ Ein Versandhändler weiß aus Erfahrung, dass 40 % aller Bestellungen mit Expres
 Es wird vermutet, dass der Anteil der Expressbestellungen gesunken ist. Werden höchstens 70 Expressbestellungen gezählt, geht man von einem gesunkenen Anteil aus.
 
 |Nullhypothese | Gegenhypothese |
-| $H_0: p=0{,}4$ | $H_1: p<0{,}4$ |
+| $H_0: p\geq 0{,}4$ | $H_1: p<0{,}4$ |
 | $A=\\{71,72,\ldots,200\\}$ | $\overline{A}=\\{0,1,\ldots,70\\}$ |
 
 *Entscheidung:* In der Stichprobe werden 69 Expressbestellungen gezählt. Da $69\in\overline{A}$, wird $H_0$ verworfen: Man geht davon aus, dass der Anteil gesunken ist.
@@ -37,7 +37,7 @@ $$
 Nun wird umgekehrt vermutet, dass der Anteil der Expressbestellungen gestiegen ist. Werden mindestens 91 Expressbestellungen gezählt, geht man von einem gestiegenen Anteil aus.
 
 |Nullhypothese | Gegenhypothese |
-| $H_0: p=0{,}4$ | $H_1: p>0{,}4$ |
+| $H_0: p\leq 0{,}4$ | $H_1: p>0{,}4$ |
 | $A=\\{0,1,\ldots,90\\}$ | $\overline{A}=\\{91,92,\ldots,200\\}$ |
 
 *Entscheidung:* In der Stichprobe werden 88 Expressbestellungen gezählt. Da $88\in A$, wird $H_0$ beibehalten: Man geht weiterhin von einem Anteil von 40 % aus.

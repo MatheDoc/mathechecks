@@ -64,9 +64,7 @@ Die Namen und Grenzen der Phasen werden in der Literatur nicht einheitlich verwe
 
 Statt des Absatzes (ME pro Monat) wird manchmal der **Umsatz** (GE pro Jahr) betrachtet, meist mit $u(t)$ bezeichnet. Die Mathematik bleibt dieselbe, nur die Einheiten und Formulierungen ändern sich.
 
-### Funktionstyp und Ende des Zyklus
-
-Produktlebenszyklusfunktionen sind meist ein Produkt aus einem Polynom $p(t)$ und einer fallenden $e$-Funktion, eventuell mit einem konstanten Summanden $d\ge 0$:
+**Funktionstyp und Ende des Zyklus:** Produktlebenszyklusfunktionen sind meist ein Produkt aus einem Polynom $p(t)$ und einer fallenden $e$-Funktion, eventuell mit einem konstanten Summanden $d\ge 0$:
 
 $$
 a(t)=p(t)\cdot e^{-ct}+d \qquad (c>0)
@@ -81,7 +79,7 @@ Da $e^{-ct}$ für große $t$ schneller gegen $0$ geht, als jedes Polynom wächst
 
 ### Der Graph der Absatzfunktion
 
-Die Kennzahlen eines Produktlebenszyklus entsprechen typischen Merkmalen des Graphen:
+Die Kennzahlen eines Produktlebenszyklus entsprechen typischen Merkmalen des Graphen. Das gilt genauso für eine Umsatzfunktion $u$:
 
 | Frage im Sachzusammenhang | Merkmal des Graphen von $a$ |
 |---|---|
@@ -94,7 +92,7 @@ Die Kennzahlen eines Produktlebenszyklus entsprechen typischen Merkmalen des Gra
 
 Bei der Spielkonsole liest man ab: Bei der Markteinführung wird noch nichts abgesetzt ($a(0)=0$), nach $8$ Monaten ist der Absatz mit ca. $13{,}2$ ME/Monat am höchsten, und langfristig pendelt er sich bei $4$ ME/Monat ein.
 
-Achtung bei Randstellen: Ist ein Graph schon bei $t=0$ rechtsgekrümmt, steigt der Absatz von Anfang an degressiv. Dann gibt es keinen Wendepunkt mit stärkstem Anstieg, und der stärkste Anstieg liegt bei der Markteinführung.
+Achtung bei Randstellen: Ist ein Graph schon bei $t=0$ rechtsgekrümmt, steigt der Absatz von Anfang an degressiv. Dann gibt es keinen Wendepunkt mit stärkstem Anstieg, und der stärkste Anstieg liegt bei der Markteinführung. Ebenso beim höchsten Absatz: Fällt der Graph von Anfang an, gibt es keinen Hochpunkt, und der höchste Absatz ist $a(0)$.
 
 {% include check-anker.html nummer="1" %}
 
@@ -103,29 +101,30 @@ Achtung bei Randstellen: Ist ein Graph schon bei $t=0$ rechtsgekrümmt, steigt d
 Die Ableitung $a'(t)$ ist die momentane **Änderungsrate** des monatlichen Absatzes (Einheit: ME/Monat pro Monat). Ihr Graph zeigt, *wie schnell* sich der Absatz ändert, aber nicht, *wie hoch* er ist:
 
 - $a'(t)>0$: Der Absatz nimmt zu. $a'(t)<0$: Der Absatz nimmt ab.
-- Nullstelle von $a'$ mit Vorzeichenwechsel von $+$ nach $-$: Zeitpunkt des höchsten Absatzes.
+- Nullstelle von $a'$ mit Vorzeichenwechsel von $+$ nach $-$: Zeitpunkt des höchsten Absatzes. Berührt der Graph von $a'$ die $t$-Achse nur, ohne Vorzeichenwechsel, hat $a$ dort kein Extremum: Der Absatz steigt bzw. sinkt danach weiter.
 - Hochpunkt bzw. Tiefpunkt von $a'$: Zeitpunkt des stärksten Anstiegs bzw. Rückgangs, also die Wendestellen von $a$. Auch hier können Randstellen die Extremwerte liefern.
 
-Bei der Spielkonsole ist $a'(t)=(-0{,}25t^2+1{,}75t+2)\cdot e^{-0{,}25t}$. Der Graph von $a'$ hat seinen Hochpunkt bei $t\approx 1{,}48$, seine Nullstelle mit Vorzeichenwechsel bei $t=8$ und seinen Tiefpunkt bei $t\approx 13{,}52$. Das sind genau die Phasengrenzen von oben.
+Bei der Spielkonsole ist $a'(t)=(-0{,}25t^2+1{,}75t+2)\cdot e^{-0{,}25t}$. Der Graph von $a'$ hat seinen Hochpunkt bei $t\approx 1{,}48$, seine Nullstelle mit Vorzeichenwechsel bei $t=8$ und seinen Tiefpunkt bei $t\approx 13{,}52$. Das sind genau die Phasengrenzen aus der Einführung.
 
 {% include check-anker.html nummer="2" %}
 
 ## Kennzahlen rechnerisch bestimmen
 
-Für die rechnerische Bestimmung braucht man $a$, $a'$ und $a^{\prime\prime}$ (die Ableitungen werden mit Produkt- und Kettenregel gebildet und in Aufgaben oft vorgegeben). Entscheidend ist eine Eigenschaft der $e$-Funktion:
+### Kennzahlen ohne Integral berechnen
+
+Für die rechnerische Bestimmung braucht man $a$, $a'$ und $a^{\prime\prime}$. Die Ableitungen werden mit Produkt- und Kettenregel gebildet und in Aufgaben oft vorgegeben. Bei der Spielkonsole:
+
+$$
+a'(t)=(-0{,}25t^2+1{,}75t+2)\cdot e^{-0{,}25t} \qquad a^{\prime\prime}(t)=(0{,}0625t^2-0{,}9375t+1{,}25)\cdot e^{-0{,}25t}
+$$
+
+Entscheidend ist eine Eigenschaft der $e$-Funktion:
 
 $$
 e^{-ct}>0 \text{ für alle } t \qquad\Rightarrow\qquad p(t)\cdot e^{-ct}=0 \quad\Leftrightarrow\quad p(t)=0
 $$
 
-Bei Gleichungen wie $a'(t)=0$ oder $a^{\prime\prime}(t)=0$ genügt es deshalb, den Klammerterm null zu setzen. Bei der Spielkonsole:
-
-$$
-\begin{align*}
-a'(t)=0 \quad&\Leftrightarrow\quad -0{,}25t^2+1{,}75t+2=0 \quad\Leftrightarrow\quad t^2-7t-8=0 \quad\Leftrightarrow\quad t=-1 \ \text{ oder } \ t=8\\
-a^{\prime\prime}(t)=0 \quad&\Leftrightarrow\quad 0{,}0625t^2-0{,}9375t+1{,}25=0 \quad\Leftrightarrow\quad t^2-15t+20=0 \quad\Leftrightarrow\quad t\approx 1{,}48 \ \text{ oder } \ t\approx 13{,}52
-\end{align*}
-$$
+Bei Gleichungen wie $a'(t)=0$ oder $a^{\prime\prime}(t)=0$ genügt es deshalb, den Klammerterm null zu setzen. Bei der Spielkonsole liefert $a'(t)=0$ die Kandidaten $t=-1$ und $t=8$, und $a^{\prime\prime}(t)=0$ liefert $t\approx 1{,}48$ und $t\approx 13{,}52$: genau die Phasengrenzen aus der Einführung.
 
 Ob tatsächlich ein Hochpunkt bzw. eine Wendestelle vorliegt, zeigt der **Vorzeichenwechsel** des Klammerterms: $-0{,}25t^2+1{,}75t+2$ wechselt bei $t=8$ von $+$ nach $-$, also liegt dort ein Maximum ($t=-1$ liegt außerhalb des Zeitraums). Alternativ prüft man $a^{\prime\prime}(8)<0$. Kandidaten außerhalb des betrachteten Zeitraums werden verworfen, und die Randstellen (z. B. $t=0$) werden immer mitgeprüft.
 
@@ -135,7 +134,11 @@ Häufig wird auch nach einem Zeitraum gefragt, in dem der Absatz über einem Sch
 
 {% include check-anker.html nummer="3" %}
 
-## Gesamtabsatz als Fläche unter dem Graphen
+## Gesamtabsatz
+
+Bisher ging es um den monatlichen Absatz $a(t)$, eine Rate in ME/Monat. Jetzt geht es um die Menge, die in einem Zeitraum insgesamt abgesetzt wird.
+
+### Gesamtabsatz als Fläche unter dem Graphen
 
 Wie viele Konsolen werden im ersten Halbjahr *insgesamt* verkauft? Die Funktionswerte $a(t)$ beantworten das nicht, denn sie geben nur an, wie viel *pro Monat* verkauft wird.
 
@@ -163,7 +166,7 @@ Der **durchschnittliche monatliche Absatz** ist die Höhe des Rechtecks, das üb
 
 {% include check-anker.html nummer="4" %}
 
-## Kennzahlen mit Integralen berechnen
+### Kennzahlen mit Integralen berechnen
 
 Mit dem Rechner werden die Integrale exakt bestimmt. Man muss dabei genau unterscheiden zwischen dem **monatlichen Absatz** $a(t)$ (Funktionswert, ME/Monat) und dem **Gesamtabsatz** (Integral, ME).
 

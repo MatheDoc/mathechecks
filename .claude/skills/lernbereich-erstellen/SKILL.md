@@ -13,7 +13,7 @@ Verbindlich: `docs/inhalte.md` (Ziele), `docs/datenmodell.md` (Ablage), `docs/gl
 
 ## 1. Bestand und Abitur sichten
 
-- Überarbeitung: Checks, `skript.md`, Beispiele, je eine Stichprobe aus jeder Aufgabensammlung und die Tests lesen.
+- Überarbeitung: Checks, `skript.md`, Beispiele, je eine Stichprobe aus jeder Aufgabensammlung und die Tests lesen. Gliederung des Skripts mit `python lernbereiche/validate_skript.py <lb>` prüfen.
 - Abitur: alle Teilaufgaben zum Slug aus `_themen.json` samt Erwartungshorizont lesen.
 - Prüfen, ob passende Teilaufgaben ungetaggt sind. Dann `themen` im Frontmatter der Prüfungsdatei ergänzen und `_themen.json` über `muster-pruefungen/abitur/pruefungen/schema/validate_frontmatter.py` neu erzeugen.
 
@@ -21,6 +21,7 @@ Verbindlich: `docs/inhalte.md` (Ziele), `docs/datenmodell.md` (Ablage), `docs/gl
 
 - Tabelle: Aufgabentyp im Abitur | Fundstellen | abdeckender Check (vorhanden / fehlt / anderes Thema).
 - Vorschlag zur Check-Einteilung und zu Widgets, dazu gefundene fachliche Fehler.
+- Gliederung des Skripts nach `docs/inhalte.md`, „Gliederung nach Checks“: Themenblöcke (`##`), je Check ein `###` mit Anker am Ende, Exkurse (`### Exkurs: …`). Inhalte ohne Check entweder einem Check zuordnen, als Exkurs kennzeichnen oder streichen.
 - Änderungen am Zuschnitt der Checks oder an `check_id`s erst nach Zustimmung umsetzen. Klare Rechenfehler sofort korrigieren.
 
 ## 3. Umsetzen
@@ -46,7 +47,7 @@ Abschnitt „Fertig, wenn“ in `docs/inhalte.md`.
 
 1. Die Stelle und die betroffenen Checks lesen.
 2. Ändern. Rückfragen und Sofortkorrekturen wie in Abschnitt 2.
-3. Konsistenz der betroffenen Checks prüfen: `Ich kann` und Tipps, Skript-Abschnitt, Beispiel, Aufgabensammlung, Test, ggf. Warm-Up. Abweichungen mitändern oder als offenen Punkt melden.
+3. Konsistenz der betroffenen Checks prüfen: `Ich kann` und Tipps, Skript-Abschnitt (Gliederung nach Checks), Beispiel, Aufgabensammlung, Test, ggf. Warm-Up. Abweichungen mitändern oder als offenen Punkt melden.
 4. Nur die Punkte aus „Fertig, wenn“ prüfen, die die geänderten Dateien betreffen.
 
 ## Ausgabe

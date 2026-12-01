@@ -97,7 +97,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(H_0:p=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(H_0:p\leq 0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -111,7 +111,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(H_0:p<0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Testrichtung statt Ausgangswert notiert</p>]]></text>
+        <text><![CDATA[<p>Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

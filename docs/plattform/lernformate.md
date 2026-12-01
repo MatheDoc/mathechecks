@@ -160,7 +160,7 @@ Daneben wirkt die verdeckte Wiederholung des Players (Abruffragen zu Beginn eine
 | Plan bis Termin | Heutige Session: Lernbereiche plus Zieldatum, daraus ein Tagesvorschlag, der aus den anderen Formaten schöpft |
 | Kompetenzübersicht | Die Checks eines Lernbereichs oder einer Auswahl als Liste „das wird erwartet“, mit Stand je Check und Selbsteinschätzung; Einstieg in die anderen Formate. Löst das Modul Kompetenzliste ab und trägt die Startseite des Lernbereichs; im Unterricht als Vorschau auf eine Klausur nutzbar |
 | Feed | Der heutige Feed als Format: zustandslose Empfehlung der nächsten Aktivität über eine Auswahl; geht in Festigen auf |
-| Arbeitsblatt | Zusammenstellung als PDF für den analogen Unterricht: Skriptabschnitte, Beispiele, feste Aufgaben, optional Lösungen. Braucht wie Skript lernen ein nach Checks gegliedertes Skript und den Regler „Aufgabe: fest“ |
+| Arbeitsblatt | Zusammenstellung als PDF für den analogen Unterricht: Skriptabschnitte, Beispiele, feste Aufgaben, optional Lösungen. Aus den Tipps lässt sich eine statische Übung bauen (z. B. Lückentext zu Cue und Response). Braucht wie Skript lernen ein nach Checks gegliedertes Skript und den Regler „Aufgabe: fest“ |
 
 ## Konto
 
@@ -207,7 +207,7 @@ Weiter in getrennten Strängen:
 | Strang | Inhalt | Abhängigkeit |
 |---|---|---|
 | A Lernformate | Grundsatzgespräch (Modul und Format, Lernplan, Zugang), dann Kompetenzübersicht mit Einstieg, Test mit Lernenden, Diagnose, Festigen/Feed mit Flashcards, Skript lernen, Klausur, Arbeitsblatt | Lernplan vor Formaten über Lernbereiche hinweg |
-| B Skript | Prüfung der Skripte auf passende Check-Abschnitte (Auswertung), dann Überarbeitung je Lernbereich mit `/lernbereich-erstellen` | Voraussetzung für Skript lernen und Arbeitsblatt |
+| B Skript | Zielstruktur festgelegt (`docs/inhalte.md`, „Gliederung nach Checks“: `##` Themenblock, `###` je Check mit Anker, `### Exkurs: …`; Prüfskript `lernbereiche/validate_skript.py`, 2026-12-01). Umgestellt: Produktlebenszyklus, Hypothesentests. Offen: übrige Lernbereiche (Auswertung, dann Überarbeitung mit `/lernbereich-erstellen`) | Voraussetzung für Skript lernen und Arbeitsblatt |
 | C KI-Agent | KI-Hilfe in der Werkzeugleiste live (Edge Function wie Recall/Feynman), Limits, Kosten, Datenschutz bei Minderjährigen; später rollenspezifische Agenten je Modul | unabhängig |
 | D Design | einheitliches Farbschema statt vieler Modulfarben (Vorbild Video), Icons statt Emojis, Feinschliff | am Ende |
 | E Aufräumen | Feed-Reste nach Festigen abbauen (Kartensteuerung, Haken bei Start und Flashcards), Ladezeit großer Lernbereiche, Dokument in Zielbild und Umsetzungsstand trennen | mit A |

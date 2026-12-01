@@ -7,8 +7,8 @@
         },
         {
             "frage": "Welche Nullhypothese gehört zur Gegenhypothese \\(H_1:p>0{,}3\\)?",
-            "antworten": ["\\(H_0:p=0{,}3\\)", "\\(H_0:p>0{,}3\\)", "\\(H_0:p<0{,}3\\)", "\\(H_0:p=0{,}7\\)"],
-            "fehler": ["Gegenhypothese als Nullhypothese wiederholt", "Testrichtung statt Ausgangswert notiert", "Gegenwahrscheinlichkeit statt Ausgangswert verwendet"]
+            "antworten": ["\\(H_0:p\\leq 0{,}3\\)", "\\(H_0:p>0{,}3\\)", "\\(H_0:p<0{,}3\\)", "\\(H_0:p=0{,}7\\)"],
+            "fehler": ["Gegenhypothese als Nullhypothese wiederholt", "Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen", "Gegenwahrscheinlichkeit statt Ausgangswert verwendet"]
         },
         {
             "frage": "Bei einem linksseitigen Test bezeichnet \\(k\\) die größte Trefferzahl, bei der \\(H_0\\) verworfen wird. Wie lautet der Ablehnungsbereich?",

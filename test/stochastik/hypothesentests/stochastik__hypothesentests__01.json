@@ -36,12 +36,12 @@
             "fehler": ["Fehler 2. und 1. Art vertauscht", "Eine richtige Entscheidung als Fehler bezeichnet", "Eine richtige Entscheidung als Fehler bezeichnet"]
         },
         {
-            "frage": "Es gilt \\(H_0:p=0{,}4\\) und \\(H_1:p>0{,}4\\). Um \\(P(\\text{Fehler 1. Art})\\) zu berechnen, welcher Wert für \\(p\\) wird verwendet?",
+            "frage": "Es gilt \\(H_0:p\\leq 0{,}4\\) und \\(H_1:p>0{,}4\\). Um \\(P(\\text{Fehler 1. Art})\\) zu berechnen, welcher Wert für \\(p\\) wird verwendet?",
             "antworten": ["\\(p=0{,}4\\)", "Ein beliebiger Wert \\(p>0{,}4\\)", "\\(p=0{,}6\\)", "Der beobachtete Anteil"],
             "fehler": ["Fehler 1. Art unter der Gegenhypothese berechnet", "Gegenwahrscheinlichkeit verwendet", "Stichprobenergebnis als Populationsparameter eingesetzt"]
         },
         {
-            "frage": "Es gilt \\(H_0:p=0{,}4\\) und tatsächlich \\(p_1=0{,}3\\). Um \\(P(\\text{Fehler 2. Art})\\) zu berechnen, welcher Wert für \\(p\\) wird verwendet?",
+            "frage": "Es gilt \\(H_0:p\\geq 0{,}4\\) und tatsächlich \\(p_1=0{,}3\\). Um \\(P(\\text{Fehler 2. Art})\\) zu berechnen, welcher Wert für \\(p\\) wird verwendet?",
             "antworten": ["\\(p=0{,}3\\)", "\\(p=0{,}4\\)", "\\(p=0{,}7\\)", "\\(p=0{,}1\\)"],
             "fehler": ["Fehler 2. Art unter der Nullhypothese berechnet", "Gegenwahrscheinlichkeit verwendet", "Differenz der beiden Parameterwerte verwendet"]
         },

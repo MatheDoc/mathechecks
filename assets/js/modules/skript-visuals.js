@@ -15,6 +15,7 @@ import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } f
 import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261025-abschoepfung";
 import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261127-venn";
 import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261128-oekonomie9";
+import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261201-hypothesentest";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261127-theme-live-switch";
 
 function parseNum(raw) {
@@ -1464,6 +1465,75 @@ function initVennWidgets(root) {
     });
 }
 
+function initHypothesentestWidgets(root) {
+    const fmt = (z, stellen = 4) => z.toFixed(stellen).replace(".", ",");
+
+    root.querySelectorAll(".ht-widget").forEach((widget) => {
+        if (widget.dataset.bound === "true") return;
+        widget.dataset.bound = "true";
+
+        const nSlider = widget.querySelector(".ht-nSlider");
+        const kSlider = widget.querySelector(".ht-kSlider");
+        const p1Slider = widget.querySelector(".ht-p1Slider");
+        const nWert = widget.querySelector(".ht-nWert");
+        const kWert = widget.querySelector(".ht-kWert");
+        const p1Wert = widget.querySelector(".ht-p1Wert");
+        const info = widget.querySelector(".ht-info");
+        const plotAlpha = widget.querySelector(".ht-plotAlpha");
+        const plotBeta = widget.querySelector(".ht-plotBeta");
+        if (!nSlider || !kSlider || !p1Slider || !plotAlpha || !plotBeta) return;
+
+        const p0 = parseFloat(widget.dataset.p0);
+        const seite = widget.dataset.seite === "links" ? "links" : "rechts";
+        nSlider.min = widget.dataset.nmin;
+        nSlider.max = widget.dataset.nmax;
+        nSlider.value = widget.dataset.n;
+        kSlider.max = widget.dataset.n;
+        kSlider.value = widget.dataset.k;
+        p1Slider.value = widget.dataset.p1;
+
+        function update() {
+            const n = parseInt(nSlider.value, 10);
+            kSlider.max = n;
+            if (parseInt(kSlider.value, 10) > n) kSlider.value = n;
+            const k = parseInt(kSlider.value, 10);
+            const p1 = parseFloat(p1Slider.value);
+
+            nWert.textContent = n;
+            kWert.textContent = k;
+            p1Wert.textContent = fmt(p1, 2);
+
+            const { pmf0, pmf1, alpha, beta } = berechneHypothesentest({ n, p0, p1, k, seite });
+            const bereich = sichtbarerBereich([pmf0, pmf1], n, k);
+            const ymax = Math.max(...pmf0, ...pmf1);
+            const ablehnung = seite === "links" ? `{0, …, ${k}}` : `{${k}, …, ${n}}`;
+            const annahme = seite === "links" ? `{${k + 1}, …, ${n}}` : `{0, …, ${k - 1}}`;
+
+            if (info) {
+                info.innerHTML = `Ablehnungsbereich: ${ablehnung}<br>`
+                    + `<strong>Fehler 1. Art</strong> (H₀ stimmt, p = ${fmt(p0, 2)}, Ergebnis im Ablehnungsbereich): ${fmt(alpha)}<br>`
+                    + `<strong>Fehler 2. Art</strong> (p = ${fmt(p1, 2)}, Ergebnis im Annahmebereich ${annahme}): ${fmt(beta)}`;
+            }
+
+            const figA = buildHypothesentestFigure({
+                pmf: pmf0, k, seite, markiere: "ablehnung", bereich, ymax,
+                titel: `Wenn H₀ stimmt (p = ${fmt(p0, 2)}): Fehler 1. Art rot`,
+            });
+            const figB = buildHypothesentestFigure({
+                pmf: pmf1, k, seite, markiere: "annahme", bereich, ymax,
+                titel: `Wenn tatsächlich p = ${fmt(p1, 2)}: Fehler 2. Art orange`,
+            });
+            plotlyRender(plotAlpha, figA.data, figA.layout);
+            plotlyRender(plotBeta, figB.data, figB.layout);
+        }
+
+        nSlider.addEventListener("input", update);
+        kSlider.addEventListener("input", update);
+        p1Slider.addEventListener("input", update);
+        update();
+    });
+}
+
 export function initSkriptVisuals(root) {
     if (!root) return;
 
@@ -1483,6 +1553,7 @@ export function initSkriptVisuals(root) {
     initAbschoepfungWidgets(root);
     initOekonomischeFunktionenWidgets(root);
     initVennWidgets(root);
+    initHypothesentestWidgets(root);
 
     /* ---- Venn-Diagramme (statisch) ---- */
     root.querySelectorAll(".venn-auto").forEach((div) => {
