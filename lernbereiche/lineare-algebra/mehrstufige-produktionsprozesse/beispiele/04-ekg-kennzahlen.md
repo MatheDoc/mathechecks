@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/beispiele/06-ekg-kennzahlen.html
+permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/beispiele/04-ekg-kennzahlen.html
 ---
 Gegeben:
 
@@ -61,3 +61,18 @@ Gewinn:
 $$
 G = DB - K_f = 146600 - 10000 = 136600
 $$
+
+**Frage:** Bei unverändertem Preis von Beta soll der Gewinn 150000 GE betragen. Bestimmen Sie den dafür nötigen Preis von Alpha.
+
+**Lösung:** Mit dem gesuchten Preis $p_1$ für Alpha gilt
+
+$$
+\begin{align*}
+G &= p_1 \cdot 100 + 800 \cdot 200 - K_v - K_f \\
+150000 &= 100\,p_1 + 160000 - 63400 - 10000 \\
+150000 &= 100\,p_1 + 86600 \\
+p_1 &= 634
+\end{align*}
+$$
+
+Alpha muss für **634 GE** je ME verkauft werden.

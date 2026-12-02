@@ -10,7 +10,8 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 7265 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=525:0}\\( b= \\){1:NUMERICAL:=136:0}<br>",
@@ -21,136 +22,12 @@
       "{1:NUMERICAL:=7513:0}",
       "{1:NUMERICAL:=13843:0}",
       "{1:NUMERICAL:=8030:0}",
-      "{1:NUMERICAL:=6330:0}"
+      "{1:NUMERICAL:=6330:0}",
+      "{1:NUMERICAL:=1014:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}5&3\\\\6&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}7&8&8\\\\3&9&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}44&67&67\\\\48&66&66\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}5\\\\1\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&3&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}479&878&1085\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=481:0}\\( b= \\){1:NUMERICAL:=694:0}\\( c= \\){1:NUMERICAL:=694:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-2:0}\\( b= \\){1:NUMERICAL:=184:0}\\( c= \\){1:NUMERICAL:=391:0}<br>",
-      "{1:NUMERICAL:=6876:0}",
-      "{1:NUMERICAL:=1017:0}",
-      "{1:NUMERICAL:=64:0}",
-      "{1:NUMERICAL:=11357:0}",
-      "{1:NUMERICAL:=10868:0}",
-      "{1:NUMERICAL:=2911:0}",
-      "{1:NUMERICAL:=-489:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}9&1\\\\7&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}2&4&1\\\\9&6&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}27&42&15\\\\68&64&43\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\4\\\\2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}7&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}2&2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3500\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}828&608&414\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=672:0}\\( b= \\){1:NUMERICAL:=694:0}\\( c= \\){1:NUMERICAL:=423:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=156:0}\\( b= \\){1:NUMERICAL:=-86:0}\\( c= \\){1:NUMERICAL:=-9:0}<br>",
-      "{1:NUMERICAL:=7274:0}",
-      "{1:NUMERICAL:=1016:0}",
-      "{1:NUMERICAL:=36:0}",
-      "{1:NUMERICAL:=11826:0}",
-      "{1:NUMERICAL:=9056:0}",
-      "{1:NUMERICAL:=730:0}",
-      "{1:NUMERICAL:=-2770:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}6&5&7&9\\\\7&9&2&8\\\\9&4&7&6\\\\2&2&6&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}8&5&9\\\\4&8&1\\\\1&6&4\\\\2&5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}93&157&141\\\\110&159&128\\\\107&149&149\\\\46&102&92\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\6\\\\4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&5&2&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}8&2&4&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&6&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3000\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}2143&2673&3005\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1731:0}\\( b= \\){1:NUMERICAL:=2756:0}\\( c= \\){1:NUMERICAL:=2451:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=412:0}\\( b= \\){1:NUMERICAL:=-83:0}\\( c= \\){1:NUMERICAL:=554:0}<br>",
-      "{1:NUMERICAL:=40112:0}",
-      "{1:NUMERICAL:=1740:0}",
-      "{1:NUMERICAL:=67:0}",
-      "{1:NUMERICAL:=44919:0}",
-      "{1:NUMERICAL:=47345:0}",
-      "{1:NUMERICAL:=5426:0}",
-      "{1:NUMERICAL:=2426:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}6&5&2\\\\6&7&8\\\\7&6&5\\\\2&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}7&2&3\\\\5&8&7\\\\7&9&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}81&70&63\\\\133&140&107\\\\114&107&88\\\\41&45&39\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}6\\\\7\\\\6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&2&3&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&8&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}5&6&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=2100\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1574&1247&898\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1300:0}\\( b= \\){1:NUMERICAL:=1285:0}\\( c= \\){1:NUMERICAL:=1070:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=274:0}\\( b= \\){1:NUMERICAL:=-38:0}\\( c= \\){1:NUMERICAL:=-172:0}<br>",
-      "{1:NUMERICAL:=20909:0}",
-      "{1:NUMERICAL:=2204:0}",
-      "{1:NUMERICAL:=102:0}",
-      "{1:NUMERICAL:=25315:0}",
-      "{1:NUMERICAL:=23561:0}",
-      "{1:NUMERICAL:=346:0}",
-      "{1:NUMERICAL:=-1754:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}9&4&3&5\\\\3&6&1&7\\\\5&5&2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}2&4\\\\1&3\\\\6&7\\\\8&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}80&99\\\\74&79\\\\83&91\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&1&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}3&4&6&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3100\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}798&978\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=943:0}\\( b= \\){1:NUMERICAL:=1130:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-145:0}\\( b= \\){1:NUMERICAL:=-152:0}<br>",
-      "{1:NUMERICAL:=8973:0}",
-      "{1:NUMERICAL:=558:0}",
-      "{1:NUMERICAL:=86:0}",
-      "{1:NUMERICAL:=12717:0}",
-      "{1:NUMERICAL:=8160:0}",
-      "{1:NUMERICAL:=-1457:0}",
-      "{1:NUMERICAL:=-4557:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&4\\\\5&3\\\\3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}7&8&3&5\\\\4&8&5&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}72&96&44&68\\\\47&64&30&46\\\\49&80&44&64\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\5\\\\3\\\\2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}2&1&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}9&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&1&1&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1200\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}458&480&400&556\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&6&2&7\\\\8&8&3&9\\\\9&5&1&7\\\\3&6&5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}8&3&3&4\\\\4&7&2&4\\\\7&9&1&7\\\\6&2&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}104&83&51&57\\\\171&125&79&94\\\\141&85&66&70\\\\119&108&50&77\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\6\\\\6\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&2&4&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}7&8&2&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&4&6&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3300\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}2680&2212&1112&1442\\end{matrix}\\right) \\)",
     "fragen": [
       "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
       "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
@@ -160,47 +37,24 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 8193 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=395:0}\\( b= \\){1:NUMERICAL:=561:0}\\( c= \\){1:NUMERICAL:=279:0}\\( d= \\){1:NUMERICAL:=421:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=63:0}\\( b= \\){1:NUMERICAL:=-81:0}\\( c= \\){1:NUMERICAL:=121:0}\\( d= \\){1:NUMERICAL:=135:0}<br>",
-      "{1:NUMERICAL:=3896:0}",
-      "{1:NUMERICAL:=1350:0}",
-      "{1:NUMERICAL:=28:0}",
-      "{1:NUMERICAL:=6474:0}",
-      "{1:NUMERICAL:=5628:0}",
-      "{1:NUMERICAL:=354:0}",
-      "{1:NUMERICAL:=-846:0}"
+      "\\( a= \\){1:NUMERICAL:=2276:0}\\( b= \\){1:NUMERICAL:=1781:0}\\( c= \\){1:NUMERICAL:=1029:0}\\( d= \\){1:NUMERICAL:=1313:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=404:0}\\( b= \\){1:NUMERICAL:=431:0}\\( c= \\){1:NUMERICAL:=83:0}\\( d= \\){1:NUMERICAL:=129:0}<br>",
+      "{1:NUMERICAL:=43964:0}",
+      "{1:NUMERICAL:=2434:0}",
+      "{1:NUMERICAL:=137:0}",
+      "{1:NUMERICAL:=49835:0}",
+      "{1:NUMERICAL:=54158:0}",
+      "{1:NUMERICAL:=7623:0}",
+      "{1:NUMERICAL:=4323:0}",
+      "{1:NUMERICAL:=1207:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}5&4\\\\7&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&6\\\\3&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}32&38\\\\31&44\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}9&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}4&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3300\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}722&1340\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=597:0}\\( b= \\){1:NUMERICAL:=777:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=125:0}\\( b= \\){1:NUMERICAL:=563:0}<br>",
-      "{1:NUMERICAL:=6696:0}",
-      "{1:NUMERICAL:=304:0}",
-      "{1:NUMERICAL:=50:0}",
-      "{1:NUMERICAL:=10350:0}",
-      "{1:NUMERICAL:=10928:0}",
-      "{1:NUMERICAL:=3878:0}",
-      "{1:NUMERICAL:=578:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}4&6&8&6\\\\4&9&2&2\\\\7&3&3&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}3&8&2&6\\\\9&3&5&8\\\\4&6&8&6\\\\6&8&5&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}134&146&132&138\\\\113&87&79&114\\\\72&99&63&90\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\5\\\\2\\\\1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}2&2&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&4&4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&1&3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=4600\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1162&2063&1011&1326\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}2&8&9&4\\\\7&6&2&2\\\\6&8&8&5\\\\9&4&8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&6&4&2\\\\5&6&9&6\\\\4&8&5&2\\\\3&8&2&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}90&164&133&86\\\\51&110&96&62\\\\93&188&146&96\\\\64&150&114&62\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}3\\\\3\\\\6\\\\1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&2&7&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&5&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&8&7&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=4500\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1354&3074&2223&1713\\end{matrix}\\right) \\)",
     "fragen": [
       "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
       "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
@@ -210,47 +64,51 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag -1298 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1275:0}\\( b= \\){1:NUMERICAL:=1514:0}\\( c= \\){1:NUMERICAL:=1101:0}\\( d= \\){1:NUMERICAL:=1440:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-113:0}\\( b= \\){1:NUMERICAL:=549:0}\\( c= \\){1:NUMERICAL:=-90:0}\\( d= \\){1:NUMERICAL:=-114:0}<br>",
-      "{1:NUMERICAL:=12361:0}",
-      "{1:NUMERICAL:=1365:0}",
-      "{1:NUMERICAL:=36:0}",
-      "{1:NUMERICAL:=18362:0}",
-      "{1:NUMERICAL:=15987:0}",
-      "{1:NUMERICAL:=2225:0}",
-      "{1:NUMERICAL:=-2375:0}"
+      "\\( a= \\){1:NUMERICAL:=1471:0}\\( b= \\){1:NUMERICAL:=3066:0}\\( c= \\){1:NUMERICAL:=2395:0}\\( d= \\){1:NUMERICAL:=1502:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=-117:0}\\( b= \\){1:NUMERICAL:=8:0}\\( c= \\){1:NUMERICAL:=-172:0}\\( d= \\){1:NUMERICAL:=211:0}<br>",
+      "{1:NUMERICAL:=28213:0}",
+      "{1:NUMERICAL:=1177:0}",
+      "{1:NUMERICAL:=93:0}",
+      "{1:NUMERICAL:=33983:0}",
+      "{1:NUMERICAL:=28335:0}",
+      "{1:NUMERICAL:=-1148:0}",
+      "{1:NUMERICAL:=-5648:0}",
+      "{1:NUMERICAL:=1304:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}9&4&1&6\\\\7&5&3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&5&2\\\\5&6&8\\\\4&9&6\\\\6&2&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}96&90&74\\\\107&106&93\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}1\\\\9\\\\4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}8&5&8&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&2&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3500\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1793&1670&1602\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}5&6&7\\\\6&4&2\\\\3&6&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}8&6&5&6\\\\5&2&8&3\\\\1&5&2&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}77&77&87&111\\\\70&54&66&66\\\\59&55&73&81\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\3\\\\5\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}6&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&5&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&2&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3200\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1493&1079&1372&1793\\end{matrix}\\right) \\)",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
       "Berechnen Sie die Rohstoffkosten.",
       "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
       "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn 1649 GE betragen. Bestimmen Sie den dafür nötigen Preis von E4."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1395:0}\\( b= \\){1:NUMERICAL:=1384:0}\\( c= \\){1:NUMERICAL:=1195:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=398:0}\\( b= \\){1:NUMERICAL:=286:0}\\( c= \\){1:NUMERICAL:=407:0}<br>",
-      "{1:NUMERICAL:=16503:0}",
-      "{1:NUMERICAL:=2071:0}",
+      "\\( a= \\){1:NUMERICAL:=1019:0}\\( b= \\){1:NUMERICAL:=953:0}\\( c= \\){1:NUMERICAL:=1172:0}\\( d= \\){1:NUMERICAL:=1363:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=474:0}\\( b= \\){1:NUMERICAL:=126:0}\\( c= \\){1:NUMERICAL:=200:0}\\( d= \\){1:NUMERICAL:=430:0}<br>",
+      "{1:NUMERICAL:=15875:0}",
+      "{1:NUMERICAL:=952:0}",
       "{1:NUMERICAL:=57:0}",
-      "{1:NUMERICAL:=22131:0}",
-      "{1:NUMERICAL:=23231:0}",
-      "{1:NUMERICAL:=4600:0}",
-      "{1:NUMERICAL:=1100:0}"
+      "{1:NUMERICAL:=20084:0}",
+      "{1:NUMERICAL:=21448:0}",
+      "{1:NUMERICAL:=4564:0}",
+      "{1:NUMERICAL:=1364:0}",
+      "{1:NUMERICAL:=1888:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}2&5&5\\\\9&8&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}7&5\\\\5&5\\\\7&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}74&50\\\\117&91\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}5&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}9&1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=6900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}876&956\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&4&6&1\\\\9&5&3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&5\\\\3&8\\\\4&5\\\\3&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}42&80\\\\39&103\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&4&8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=4800\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}481&936\\end{matrix}\\right) \\)",
     "fragen": [
       "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
       "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
@@ -260,47 +118,24 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag -1330 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=942:0}\\( b= \\){1:NUMERICAL:=677:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-66:0}\\( b= \\){1:NUMERICAL:=279:0}<br>",
-      "{1:NUMERICAL:=4746:0}",
-      "{1:NUMERICAL:=502:0}",
-      "{1:NUMERICAL:=21:0}",
-      "{1:NUMERICAL:=12169:0}",
-      "{1:NUMERICAL:=6532:0}",
-      "{1:NUMERICAL:=1263:0}",
-      "{1:NUMERICAL:=-5637:0}"
+      "\\( a= \\){1:NUMERICAL:=524:0}\\( b= \\){1:NUMERICAL:=1063:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=-43:0}\\( b= \\){1:NUMERICAL:=-127:0}<br>",
+      "{1:NUMERICAL:=9814:0}",
+      "{1:NUMERICAL:=1232:0}",
+      "{1:NUMERICAL:=63:0}",
+      "{1:NUMERICAL:=15909:0}",
+      "{1:NUMERICAL:=9919:0}",
+      "{1:NUMERICAL:=-1190:0}",
+      "{1:NUMERICAL:=-5990:0}",
+      "{1:NUMERICAL:=461:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}6&3&9&5\\\\8&6&9&8\\\\4&6&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&9&1&3\\\\8&2&4&9\\\\4&2&9&9\\\\2&4&5&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}76&98&124&131\\\\108&134&153&167\\\\70&78&72&82\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}5\\\\3\\\\5\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}9&4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&7&2&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}4&3&3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1000\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1905&2114&2531&3171\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1824:0}\\( b= \\){1:NUMERICAL:=2203:0}\\( c= \\){1:NUMERICAL:=2441:0}\\( d= \\){1:NUMERICAL:=2693:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=81:0}\\( b= \\){1:NUMERICAL:=-89:0}\\( c= \\){1:NUMERICAL:=90:0}\\( d= \\){1:NUMERICAL:=478:0}<br>",
-      "{1:NUMERICAL:=34725:0}",
-      "{1:NUMERICAL:=1223:0}",
-      "{1:NUMERICAL:=65:0}",
-      "{1:NUMERICAL:=37013:0}",
-      "{1:NUMERICAL:=38035:0}",
-      "{1:NUMERICAL:=2022:0}",
-      "{1:NUMERICAL:=1022:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}1&6\\\\4&3\\\\8&2\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&5\\\\5&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}34&23\\\\31&29\\\\42&46\\\\21&23\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}6&3&4&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}9&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=6900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}989&604\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&1\\\\5&2\\\\6&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&4\\\\2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}5&17\\\\9&30\\\\18&54\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}1&4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}3&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=7600\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}523&1083\\end{matrix}\\right) \\)",
     "fragen": [
       "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
       "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
@@ -310,122 +145,24 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn -2070 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=566:0}\\( b= \\){1:NUMERICAL:=514:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=423:0}\\( b= \\){1:NUMERICAL:=90:0}<br>",
-      "{1:NUMERICAL:=5928:0}",
-      "{1:NUMERICAL:=621:0}",
-      "{1:NUMERICAL:=87:0}",
-      "{1:NUMERICAL:=13536:0}",
-      "{1:NUMERICAL:=10713:0}",
-      "{1:NUMERICAL:=4077:0}",
-      "{1:NUMERICAL:=-2823:0}"
+      "\\( a= \\){1:NUMERICAL:=160:0}\\( b= \\){1:NUMERICAL:=489:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=363:0}\\( b= \\){1:NUMERICAL:=594:0}<br>",
+      "{1:NUMERICAL:=3823:0}",
+      "{1:NUMERICAL:=182:0}",
+      "{1:NUMERICAL:=58:0}",
+      "{1:NUMERICAL:=11663:0}",
+      "{1:NUMERICAL:=9673:0}",
+      "{1:NUMERICAL:=5610:0}",
+      "{1:NUMERICAL:=-1990:0}",
+      "{1:NUMERICAL:=503:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}1&8&6&9\\\\3&7&2&5\\\\6&9&6&6\\\\3&5&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&5\\\\5&8\\\\7&2\\\\8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}158&90\\\\101&80\\\\159&120\\\\73&64\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}1\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}9&7&7&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}4&8&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}3706&2793\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=3853:0}\\( b= \\){1:NUMERICAL:=2753:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-147:0}\\( b= \\){1:NUMERICAL:=40:0}<br>",
-      "{1:NUMERICAL:=11727:0}",
-      "{1:NUMERICAL:=371:0}",
-      "{1:NUMERICAL:=14:0}",
-      "{1:NUMERICAL:=13512:0}",
-      "{1:NUMERICAL:=12085:0}",
-      "{1:NUMERICAL:=-27:0}",
-      "{1:NUMERICAL:=-1427:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&3&5\\\\3&3&3\\\\5&2&6\\\\6&4&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&6\\\\7&6\\\\8&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}69&106\\\\48&60\\\\67&90\\\\66&92\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}1\\\\2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}7&1&4&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}7&5&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=2800\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}870&2037\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1037:0}\\( b= \\){1:NUMERICAL:=1482:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-167:0}\\( b= \\){1:NUMERICAL:=555:0}<br>",
-      "{1:NUMERICAL:=3623:0}",
-      "{1:NUMERICAL:=354:0}",
-      "{1:NUMERICAL:=24:0}",
-      "{1:NUMERICAL:=6801:0}",
-      "{1:NUMERICAL:=4944:0}",
-      "{1:NUMERICAL:=943:0}",
-      "{1:NUMERICAL:=-1857:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}1&7&4\\\\8&5&9\\\\1&7&4\\\\2&1&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&7\\\\9&1\\\\1&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}71&18\\\\86&70\\\\71&18\\\\23&21\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}8\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&1&8&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&4&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=2300\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1000&673\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1092:0}\\( b= \\){1:NUMERICAL:=420:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-92:0}\\( b= \\){1:NUMERICAL:=253:0}<br>",
-      "{1:NUMERICAL:=10090:0}",
-      "{1:NUMERICAL:=695:0}",
-      "{1:NUMERICAL:=51:0}",
-      "{1:NUMERICAL:=13136:0}",
-      "{1:NUMERICAL:=11365:0}",
-      "{1:NUMERICAL:=529:0}",
-      "{1:NUMERICAL:=-1771:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}7&4&7\\\\2&1&5\\\\4&9&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}3&3&9&4\\\\7&5&7&2\\\\4&4&8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}77&69&147&43\\\\33&31&65&15\\\\111&93&171&43\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\4\\\\1\\\\4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}6&8&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&3&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&8&3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=4000\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1379&1536&2193&882\\end{matrix}\\right) \\)",
-    "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
-      "Berechnen Sie den Erlös.",
-      "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
-    ],
-    "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1221:0}\\( b= \\){1:NUMERICAL:=1084:0}\\( c= \\){1:NUMERICAL:=2179:0}\\( d= \\){1:NUMERICAL:=580:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=158:0}\\( b= \\){1:NUMERICAL:=452:0}\\( c= \\){1:NUMERICAL:=14:0}\\( d= \\){1:NUMERICAL:=302:0}<br>",
-      "{1:NUMERICAL:=18952:0}",
-      "{1:NUMERICAL:=806:0}",
-      "{1:NUMERICAL:=66:0}",
-      "{1:NUMERICAL:=23824:0}",
-      "{1:NUMERICAL:=24276:0}",
-      "{1:NUMERICAL:=4452:0}",
-      "{1:NUMERICAL:=452:0}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}4&6&4&3\\\\4&4&3&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&3&2\\\\6&4&7\\\\4&3&3\\\\5&1&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}71&51&77\\\\60&41&65\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\9\\\\1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}1&3&5&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&9&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=5700\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1056&724&1527\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}4&6&8&6\\\\4&9&2&2\\\\7&3&3&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}3&8&2\\\\6&9&3\\\\5&8&4\\\\6&8&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}124&198&94\\\\88&145&55\\\\66&123&47\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}6\\\\8\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}2&1&2&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&6&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3700\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1273&1973&1020\\end{matrix}\\right) \\)",
     "fragen": [
       "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
       "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
@@ -435,22 +172,24 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 6790 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=875:0}\\( b= \\){1:NUMERICAL:=613:0}\\( c= \\){1:NUMERICAL:=941:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=181:0}\\( b= \\){1:NUMERICAL:=111:0}\\( c= \\){1:NUMERICAL:=586:0}<br>",
-      "{1:NUMERICAL:=7698:0}",
-      "{1:NUMERICAL:=410:0}",
-      "{1:NUMERICAL:=100:0}",
-      "{1:NUMERICAL:=13908:0}",
-      "{1:NUMERICAL:=10155:0}",
-      "{1:NUMERICAL:=1947:0}",
-      "{1:NUMERICAL:=-3753:0}"
+      "\\( a= \\){1:NUMERICAL:=921:0}\\( b= \\){1:NUMERICAL:=1562:0}\\( c= \\){1:NUMERICAL:=658:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=352:0}\\( b= \\){1:NUMERICAL:=411:0}\\( c= \\){1:NUMERICAL:=362:0}<br>",
+      "{1:NUMERICAL:=20395:0}",
+      "{1:NUMERICAL:=795:0}",
+      "{1:NUMERICAL:=122:0}",
+      "{1:NUMERICAL:=25012:0}",
+      "{1:NUMERICAL:=28522:0}",
+      "{1:NUMERICAL:=7210:0}",
+      "{1:NUMERICAL:=3510:0}",
+      "{1:NUMERICAL:=1203:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}4&6\\\\4&3\\\\7&9\\\\8&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}9&5&7&6\\\\3&3&9&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}54&38&82&30\\\\45&29&55&27\\\\90&62&130&51\\\\81&49&83&51\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}5\\\\2\\\\8\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}7&3&7&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}1&3&4&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1796&1497&2516&1548\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}2&2\\\\4&7\\\\9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&6&7&5\\\\3&7&4&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}8&26&22&20\\\\25&73&56&55\\\\21&82&79&65\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\5\\\\6\\\\8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&9&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&1&9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3000\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}744&1704&1384&1103\\end{matrix}\\right) \\)",
     "fragen": [
       "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
       "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
@@ -460,22 +199,24 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 5598 GE betragen. Bestimmen Sie den dafür nötigen Preis von E4."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1615:0}\\( b= \\){1:NUMERICAL:=1077:0}\\( c= \\){1:NUMERICAL:=2146:0}\\( d= \\){1:NUMERICAL:=948:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=181:0}\\( b= \\){1:NUMERICAL:=420:0}\\( c= \\){1:NUMERICAL:=370:0}\\( d= \\){1:NUMERICAL:=600:0}<br>",
-      "{1:NUMERICAL:=32637:0}",
-      "{1:NUMERICAL:=1318:0}",
-      "{1:NUMERICAL:=78:0}",
-      "{1:NUMERICAL:=37933:0}",
-      "{1:NUMERICAL:=42938:0}",
-      "{1:NUMERICAL:=8905:0}",
-      "{1:NUMERICAL:=5005:0}"
+      "\\( a= \\){1:NUMERICAL:=398:0}\\( b= \\){1:NUMERICAL:=1304:0}\\( c= \\){1:NUMERICAL:=1125:0}\\( d= \\){1:NUMERICAL:=1009:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=346:0}\\( b= \\){1:NUMERICAL:=400:0}\\( c= \\){1:NUMERICAL:=259:0}\\( d= \\){1:NUMERICAL:=94:0}<br>",
+      "{1:NUMERICAL:=21147:0}",
+      "{1:NUMERICAL:=894:0}",
+      "{1:NUMERICAL:=97:0}",
+      "{1:NUMERICAL:=25138:0}",
+      "{1:NUMERICAL:=27136:0}",
+      "{1:NUMERICAL:=4998:0}",
+      "{1:NUMERICAL:=1998:0}",
+      "{1:NUMERICAL:=1178:0}"
     ]
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}2&1&7&5\\\\9&4&1&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&1&3&7\\\\4&8&8&6\\\\8&5&4&8\\\\5&4&2&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}87&65&52&96\\\\58&66&73&115\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}6\\\\9\\\\7\\\\8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}6&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}9&6&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}6&8&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=2100\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1230&1225&708&1124\\end{matrix}\\right) \\)",
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&3\\\\5&2\\\\2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&9&8&2\\\\7&5&5&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}61&87&79&31\\\\39&55&50&20\\\\45&43&41&29\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\3\\\\2\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}5&4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&1&8&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=6900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1181&1637&1324&930\\end{matrix}\\right) \\)",
     "fragen": [
       "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
       "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
@@ -485,18 +226,317 @@
       "Berechnen Sie die gesamten Kosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
-      "Berechnen Sie den Gewinn."
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 6126 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=839:0}\\( b= \\){1:NUMERICAL:=753:0}\\( c= \\){1:NUMERICAL:=701:0}\\( d= \\){1:NUMERICAL:=1181:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=391:0}\\( b= \\){1:NUMERICAL:=472:0}\\( c= \\){1:NUMERICAL:=7:0}\\( d= \\){1:NUMERICAL:=-57:0}<br>",
-      "{1:NUMERICAL:=22926:0}",
-      "{1:NUMERICAL:=3070:0}",
-      "{1:NUMERICAL:=170:0}",
-      "{1:NUMERICAL:=28266:0}",
-      "{1:NUMERICAL:=32353:0}",
-      "{1:NUMERICAL:=6187:0}",
-      "{1:NUMERICAL:=4087:0}"
+      "\\( a= \\){1:NUMERICAL:=907:0}\\( b= \\){1:NUMERICAL:=1072:0}\\( c= \\){1:NUMERICAL:=1000:0}\\( d= \\){1:NUMERICAL:=521:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=274:0}\\( b= \\){1:NUMERICAL:=565:0}\\( c= \\){1:NUMERICAL:=324:0}\\( d= \\){1:NUMERICAL:=409:0}<br>",
+      "{1:NUMERICAL:=13596:0}",
+      "{1:NUMERICAL:=484:0}",
+      "{1:NUMERICAL:=90:0}",
+      "{1:NUMERICAL:=21070:0}",
+      "{1:NUMERICAL:=20476:0}",
+      "{1:NUMERICAL:=6306:0}",
+      "{1:NUMERICAL:=-594:0}",
+      "{1:NUMERICAL:=1234:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&6&9\\\\8&4&6\\\\1&7&1\\\\9&1&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}8&2&4&9\\\\4&2&9&9\\\\2&4&5&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}106&64&131&135\\\\92&48&98&114\\\\38&20&72&73\\\\82&32&60&93\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}5\\\\3\\\\5\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}9&4&9&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}7&2&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}4&3&3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1000\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}2309&1080&2728&3454\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn 977 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=2228:0}\\( b= \\){1:NUMERICAL:=1169:0}\\( c= \\){1:NUMERICAL:=2638:0}\\( d= \\){1:NUMERICAL:=2976:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=81:0}\\( b= \\){1:NUMERICAL:=-89:0}\\( c= \\){1:NUMERICAL:=90:0}\\( d= \\){1:NUMERICAL:=478:0}<br>",
+      "{1:NUMERICAL:=35753:0}",
+      "{1:NUMERICAL:=947:0}",
+      "{1:NUMERICAL:=65:0}",
+      "{1:NUMERICAL:=37765:0}",
+      "{1:NUMERICAL:=38787:0}",
+      "{1:NUMERICAL:=2022:0}",
+      "{1:NUMERICAL:=1022:0}",
+      "{1:NUMERICAL:=1065:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&2\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&5&5&3\\\\9&3&6&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}50&46&52&30\\\\25&23&26&15\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\2\\\\9\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&3&1&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=5500\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}971&959&1010&884\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn 1929 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=611:0}\\( b= \\){1:NUMERICAL:=541:0}\\( c= \\){1:NUMERICAL:=617:0}\\( d= \\){1:NUMERICAL:=362:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=360:0}\\( b= \\){1:NUMERICAL:=418:0}\\( c= \\){1:NUMERICAL:=393:0}\\( d= \\){1:NUMERICAL:=522:0}<br>",
+      "{1:NUMERICAL:=8925:0}",
+      "{1:NUMERICAL:=1165:0}",
+      "{1:NUMERICAL:=75:0}",
+      "{1:NUMERICAL:=15665:0}",
+      "{1:NUMERICAL:=17544:0}",
+      "{1:NUMERICAL:=7379:0}",
+      "{1:NUMERICAL:=1879:0}",
+      "{1:NUMERICAL:=984:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}6&3&5&4\\\\1&4&5&5\\\\8&7&2&8\\\\1&1&3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}7&7&7\\\\4&8&4\\\\1&8&2\\\\1&1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}63&110&80\\\\33&84&53\\\\94&136&120\\\\23&48&53\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}8\\\\2\\\\8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&5&3&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}3&5&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}6&4&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1100\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1206&1842&1255\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn 5158 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=760:0}\\( b= \\){1:NUMERICAL:=1389:0}\\( c= \\){1:NUMERICAL:=1097:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=446:0}\\( b= \\){1:NUMERICAL:=453:0}\\( c= \\){1:NUMERICAL:=158:0}<br>",
+      "{1:NUMERICAL:=16436:0}",
+      "{1:NUMERICAL:=1110:0}",
+      "{1:NUMERICAL:=88:0}",
+      "{1:NUMERICAL:=18734:0}",
+      "{1:NUMERICAL:=23372:0}",
+      "{1:NUMERICAL:=5738:0}",
+      "{1:NUMERICAL:=4638:0}",
+      "{1:NUMERICAL:=1320:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}1&4\\\\2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&7&8\\\\8&3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}37&19&12\\\\66&35&23\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\3\\\\1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}7&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}530&175&397\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn -4209 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=612:0}\\( b= \\){1:NUMERICAL:=345:0}\\( c= \\){1:NUMERICAL:=252:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=-82:0}\\( b= \\){1:NUMERICAL:=-170:0}\\( c= \\){1:NUMERICAL:=145:0}<br>",
+      "{1:NUMERICAL:=4656:0}",
+      "{1:NUMERICAL:=842:0}",
+      "{1:NUMERICAL:=73:0}",
+      "{1:NUMERICAL:=9471:0}",
+      "{1:NUMERICAL:=4632:0}",
+      "{1:NUMERICAL:=-939:0}",
+      "{1:NUMERICAL:=-4839:0}",
+      "{1:NUMERICAL:=620:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&5&4&1\\\\8&4&5&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&2&7&2\\\\2&8&5&6\\\\7&4&7&2\\\\1&5&4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}71&77&113&63\\\\79&88&127&86\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\3\\\\3\\\\9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&7&2&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}4&8&1&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1362&870&1472&1138\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 4995 GE betragen. Bestimmen Sie den dafür nötigen Preis von E4."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=893:0}\\( b= \\){1:NUMERICAL:=1026:0}\\( c= \\){1:NUMERICAL:=1442:0}\\( d= \\){1:NUMERICAL:=955:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=469:0}\\( b= \\){1:NUMERICAL:=-156:0}\\( c= \\){1:NUMERICAL:=30:0}\\( d= \\){1:NUMERICAL:=183:0}<br>",
+      "{1:NUMERICAL:=22014:0}",
+      "{1:NUMERICAL:=1878:0}",
+      "{1:NUMERICAL:=144:0}",
+      "{1:NUMERICAL:=27436:0}",
+      "{1:NUMERICAL:=29526:0}",
+      "{1:NUMERICAL:=5490:0}",
+      "{1:NUMERICAL:=2090:0}",
+      "{1:NUMERICAL:=1083:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&1\\\\4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&8&4\\\\8&4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}20&28&18\\\\64&56&52\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\3\\\\4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}797&518&831\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn 852 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=299:0}\\( b= \\){1:NUMERICAL:=318:0}\\( c= \\){1:NUMERICAL:=256:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=498:0}\\( b= \\){1:NUMERICAL:=200:0}\\( c= \\){1:NUMERICAL:=575:0}<br>",
+      "{1:NUMERICAL:=2840:0}",
+      "{1:NUMERICAL:=292:0}",
+      "{1:NUMERICAL:=42:0}",
+      "{1:NUMERICAL:=7074:0}",
+      "{1:NUMERICAL:=8066:0}",
+      "{1:NUMERICAL:=4892:0}",
+      "{1:NUMERICAL:=992:0}",
+      "{1:NUMERICAL:=762:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}9&1&4&9\\\\1&3&5&1\\\\7&9&5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}6&5\\\\9&3\\\\4&6\\\\4&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}115&99\\\\57&47\\\\167&110\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&7&6&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1600\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}2821&1919\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Gewinn -1241 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=2726:0}\\( b= \\){1:NUMERICAL:=2023:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=95:0}\\( b= \\){1:NUMERICAL:=-104:0}<br>",
+      "{1:NUMERICAL:=35465:0}",
+      "{1:NUMERICAL:=1722:0}",
+      "{1:NUMERICAL:=102:0}",
+      "{1:NUMERICAL:=38889:0}",
+      "{1:NUMERICAL:=37018:0}",
+      "{1:NUMERICAL:=-271:0}",
+      "{1:NUMERICAL:=-1871:0}",
+      "{1:NUMERICAL:=1989:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}4&1&3&4\\\\5&4&6&9\\\\2&2&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&9&4\\\\1&5&1\\\\1&3&7\\\\4&8&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}40&82&70\\\\71&155&138\\\\41&87&73\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}6\\\\8\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}4&2&4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&7&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=5400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1382&2515&1870\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 5727 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=992:0}\\( b= \\){1:NUMERICAL:=2116:0}\\( c= \\){1:NUMERICAL:=1851:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=390:0}\\( b= \\){1:NUMERICAL:=399:0}\\( c= \\){1:NUMERICAL:=19:0}<br>",
+      "{1:NUMERICAL:=30367:0}",
+      "{1:NUMERICAL:=1618:0}",
+      "{1:NUMERICAL:=150:0}",
+      "{1:NUMERICAL:=37535:0}",
+      "{1:NUMERICAL:=37762:0}",
+      "{1:NUMERICAL:=5627:0}",
+      "{1:NUMERICAL:=227:0}",
+      "{1:NUMERICAL:=1890:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&2&6\\\\2&4&3\\\\8&4&1\\\\1&9&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&3&2\\\\9&1&1\\\\6&7&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}86&68&48\\\\62&31&23\\\\74&35&25\\\\133&68&51\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}3\\\\4\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}7&7&1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}2&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&6&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1938&1296&795\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 2368 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=1677:0}\\( b= \\){1:NUMERICAL:=1021:0}\\( c= \\){1:NUMERICAL:=743:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=261:0}\\( b= \\){1:NUMERICAL:=275:0}\\( c= \\){1:NUMERICAL:=52:0}<br>",
+      "{1:NUMERICAL:=12556:0}",
+      "{1:NUMERICAL:=211:0}",
+      "{1:NUMERICAL:=63:0}",
+      "{1:NUMERICAL:=14230:0}",
+      "{1:NUMERICAL:=14973:0}",
+      "{1:NUMERICAL:=2143:0}",
+      "{1:NUMERICAL:=743:0}",
+      "{1:NUMERICAL:=840:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}6&7&4&7\\\\6&3&5&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&3&2&1\\\\5&7&8&5\\\\3&7&2&1\\\\3&5&7&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}92&130&125&80\\\\75&109&95&61\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}8\\\\9\\\\5\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&6&3&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&9&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=7100\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}971&1699&1109&1108\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 3178 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=964:0}\\( b= \\){1:NUMERICAL:=1368:0}\\( c= \\){1:NUMERICAL:=1288:0}\\( d= \\){1:NUMERICAL:=822:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=7:0}\\( b= \\){1:NUMERICAL:=331:0}\\( c= \\){1:NUMERICAL:=-179:0}\\( d= \\){1:NUMERICAL:=286:0}<br>",
+      "{1:NUMERICAL:=26646:0}",
+      "{1:NUMERICAL:=2156:0}",
+      "{1:NUMERICAL:=128:0}",
+      "{1:NUMERICAL:=36030:0}",
+      "{1:NUMERICAL:=31928:0}",
+      "{1:NUMERICAL:=2998:0}",
+      "{1:NUMERICAL:=-4102:0}",
+      "{1:NUMERICAL:=1719:0}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}7&6\\\\9&1\\\\5&3\\\\9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&2\\\\8&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}83&56\\\\53&25\\\\49&31\\\\77&46\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}2&9&7&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}9&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=7600\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1505&1349\\end{matrix}\\right) \\)",
+    "fragen": [
+      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
+      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
+      "Berechnen Sie die Rohstoffkosten.",
+      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
+      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
+      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie den Erlös.",
+      "Berechnen Sie den Deckungsbeitrag.",
+      "Berechnen Sie den Gewinn.",
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 760 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+    ],
+    "antworten": [
+      "\\( a= \\){1:NUMERICAL:=1594:0}\\( b= \\){1:NUMERICAL:=910:0}<br>",
+      "\\( a= \\){1:NUMERICAL:=-89:0}\\( b= \\){1:NUMERICAL:=439:0}<br>",
+      "{1:NUMERICAL:=4802:0}",
+      "{1:NUMERICAL:=186:0}",
+      "{1:NUMERICAL:=20:0}",
+      "{1:NUMERICAL:=12608:0}",
+      "{1:NUMERICAL:=5708:0}",
+      "{1:NUMERICAL:=700:0}",
+      "{1:NUMERICAL:=-6900:0}",
+      "{1:NUMERICAL:=1535:0}"
     ]
   }
 ]

@@ -211,16 +211,17 @@ def produktionsvektor_latex(sz: ProduktionsSzenario) -> str:
     return spaltenvektor_latex(zeilen)
 
 
-def einleitung_text(sz: ProduktionsSzenario) -> str:
-    """Erzeugt die Einleitung für eine Aufgabe."""
+def einleitung_text(sz: ProduktionsSzenario, mit_bereich: bool = True) -> str:
+    """Erzeugt die Einleitung für eine Aufgabe (optional ohne zulässigen Bereich)."""
     m_latex = produktionsvektor_latex(sz)
     kv_latex = zeilenvektor_latex(sz.kv)
     p_latex = zeilenvektor_latex(sz.p)
+    bereich = f"mit \\( t \\in [{sz.t_min};\\,{sz.t_max}] \\), " if mit_bereich else ""
 
     return (
         f"Gegeben ist der mehrdeutige Produktionsvektor "
         f"\\( \\vec{{m}}(t) = {m_latex} \\) "
-        f"mit \\( t \\in [{sz.t_min};\\,{sz.t_max}] \\), "
+        f"{bereich}"
         f"der Vektor der variablen Stückkosten "
         f"\\( \\vec{{k}}_v = {kv_latex} \\) "
         f"und der Preisvektor "

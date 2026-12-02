@@ -6,14 +6,18 @@
       "b",
       "c",
       "d",
-      "e"
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z3 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z3, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0}",
       "{1:NUMERICAL:=6:0}",
       "{1:NUMERICAL:=3:0}",
       "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=8:0}"
+      "{1:NUMERICAL:=8:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=0:0}"
     ],
     "visual": {
       "type": "plot",
@@ -90,19 +94,1740 @@
     }
   },
   {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 7 & 3 \\\\ 3 & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 6 & a & 0 \\\\ 1 & 0 & 5 \\end{pmatrix}\n$$",
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 3 & 3 & 0 \\\\ 5 & 8 & 3 \\\\ 8 & d & 8 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} a & 0 \\\\ 3 & 5 \\\\ 6 & 0 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
-      "e"
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z3 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z3, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=8:0}",
+      "{1:NUMERICAL:=8:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=0:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "3"
+          ],
+          [
+            0,
+            1,
+            "3"
+          ],
+          [
+            1,
+            0,
+            "5"
+          ],
+          [
+            1,
+            1,
+            "b"
+          ],
+          [
+            1,
+            2,
+            "3"
+          ],
+          [
+            2,
+            0,
+            "8"
+          ],
+          [
+            2,
+            1,
+            "3"
+          ],
+          [
+            2,
+            2,
+            "c"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "2"
+          ],
+          [
+            1,
+            0,
+            "3"
+          ],
+          [
+            1,
+            1,
+            "5"
+          ],
+          [
+            2,
+            0,
+            "e"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 0 & 4 & d \\\\ 4 & 0 & 4 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 5 & 4 \\\\ b & 0 \\\\ 6 & 4 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=0:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            1,
+            "4"
+          ],
+          [
+            0,
+            2,
+            "3"
+          ],
+          [
+            1,
+            0,
+            "c"
+          ],
+          [
+            1,
+            2,
+            "a"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "5"
+          ],
+          [
+            0,
+            1,
+            "e"
+          ],
+          [
+            1,
+            0,
+            "3"
+          ],
+          [
+            2,
+            0,
+            "6"
+          ],
+          [
+            2,
+            1,
+            "4"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} a & e \\\\ d & 5 \\\\ 6 & 8 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} c & 4 & 3 \\\\ 0 & 3 & 5 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=7:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=0:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "3"
+          ],
+          [
+            0,
+            1,
+            "7"
+          ],
+          [
+            1,
+            0,
+            "5"
+          ],
+          [
+            1,
+            1,
+            "5"
+          ],
+          [
+            2,
+            0,
+            "6"
+          ],
+          [
+            2,
+            1,
+            "8"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "2"
+          ],
+          [
+            0,
+            1,
+            "4"
+          ],
+          [
+            0,
+            2,
+            "3"
+          ],
+          [
+            1,
+            1,
+            "3"
+          ],
+          [
+            1,
+            2,
+            "b"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 7 & 8 & 1 \\\\ 1 & 1 & 7 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 5 & 4 & 6 \\\\ 0 & 6 & 1 \\\\ 0 & e & 6 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z3 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z3, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=7:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=0:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "d"
+          ],
+          [
+            0,
+            1,
+            "8"
+          ],
+          [
+            0,
+            2,
+            "1"
+          ],
+          [
+            1,
+            0,
+            "b"
+          ],
+          [
+            1,
+            1,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "7"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "5"
+          ],
+          [
+            0,
+            1,
+            "a"
+          ],
+          [
+            0,
+            2,
+            "c"
+          ],
+          [
+            1,
+            1,
+            "6"
+          ],
+          [
+            1,
+            2,
+            "1"
+          ],
+          [
+            2,
+            1,
+            "5"
+          ],
+          [
+            2,
+            2,
+            "6"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} e & 8 \\\\ a & 5 \\\\ 3 & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 1 & 1 \\\\ 0 & 4 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=0:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "4"
+          ],
+          [
+            0,
+            1,
+            "8"
+          ],
+          [
+            1,
+            0,
+            "4"
+          ],
+          [
+            1,
+            1,
+            "5"
+          ],
+          [
+            2,
+            0,
+            "b"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "c"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            1,
+            "d"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 1 & c \\\\ 0 & 6 \\\\ 6 & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} e & a \\\\ 1 & 6 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z1 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=6:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "1"
+          ],
+          [
+            0,
+            1,
+            "5"
+          ],
+          [
+            1,
+            1,
+            "b"
+          ],
+          [
+            2,
+            0,
+            "6"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "4"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            0,
+            "d"
+          ],
+          [
+            1,
+            1,
+            "6"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 8 & 8 & 0 \\\\ d & 4 & 4 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 6 & 0 \\\\ e & 4 \\\\ 6 & a \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z1 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z3, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=8:0}",
+      "{1:NUMERICAL:=6:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "8"
+          ],
+          [
+            0,
+            1,
+            "8"
+          ],
+          [
+            1,
+            0,
+            "5"
+          ],
+          [
+            1,
+            1,
+            "4"
+          ],
+          [
+            1,
+            2,
+            "b"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "c"
+          ],
+          [
+            1,
+            0,
+            "1"
+          ],
+          [
+            1,
+            1,
+            "4"
+          ],
+          [
+            2,
+            0,
+            "6"
+          ],
+          [
+            2,
+            1,
+            "4"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 3 & b \\\\ 4 & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 5 & 6 & 0 \\\\ 1 & c & e \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=1:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "3"
+          ],
+          [
+            0,
+            1,
+            "3"
+          ],
+          [
+            1,
+            0,
+            "d"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "5"
+          ],
+          [
+            0,
+            1,
+            "a"
+          ],
+          [
+            1,
+            0,
+            "1"
+          ],
+          [
+            1,
+            1,
+            "2"
+          ],
+          [
+            1,
+            2,
+            "2"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 0 & 7 \\\\ d & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} a & c \\\\ 2 & 2 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z1 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=7:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=2:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            1,
+            "b"
+          ],
+          [
+            1,
+            0,
+            "4"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "1"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            0,
+            "2"
+          ],
+          [
+            1,
+            1,
+            "e"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 6 & 2 & 7 \\\\ 6 & 0 & 4 \\\\ 6 & 4 & 6 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} e & 2 \\\\ 1 & 3 \\\\ 1 & 4 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=7:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=3:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "6"
+          ],
+          [
+            0,
+            1,
+            "d"
+          ],
+          [
+            0,
+            2,
+            "b"
+          ],
+          [
+            1,
+            0,
+            "a"
+          ],
+          [
+            1,
+            2,
+            "c"
+          ],
+          [
+            2,
+            0,
+            "6"
+          ],
+          [
+            2,
+            1,
+            "4"
+          ],
+          [
+            2,
+            2,
+            "6"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "5"
+          ],
+          [
+            0,
+            1,
+            "2"
+          ],
+          [
+            1,
+            0,
+            "1"
+          ],
+          [
+            1,
+            1,
+            "3"
+          ],
+          [
+            2,
+            0,
+            "1"
+          ],
+          [
+            2,
+            1,
+            "4"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 6 & a & 6 \\\\ e & 6 & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 3 & 4 & 3 \\\\ 3 & 6 & 1 \\\\ 0 & 3 & 1 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z3, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=6:0}",
       "{1:NUMERICAL:=6:0}",
       "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=0:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "b"
+          ],
+          [
+            0,
+            1,
+            "5"
+          ],
+          [
+            0,
+            2,
+            "6"
+          ],
+          [
+            1,
+            0,
+            "4"
+          ],
+          [
+            1,
+            1,
+            "6"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "3"
+          ],
+          [
+            0,
+            1,
+            "4"
+          ],
+          [
+            0,
+            2,
+            "3"
+          ],
+          [
+            1,
+            0,
+            "3"
+          ],
+          [
+            1,
+            1,
+            "c"
+          ],
+          [
+            1,
+            2,
+            "1"
+          ],
+          [
+            2,
+            1,
+            "d"
+          ],
+          [
+            2,
+            2,
+            "1"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 1 & 1 & e \\\\ a & 0 & d \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 1 & 4 \\\\ 1 & 1 \\\\ c & 6 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z1 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z1, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=1:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "1"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            2,
+            "2"
+          ],
+          [
+            1,
+            0,
+            "5"
+          ],
+          [
+            1,
+            2,
+            "3"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "1"
+          ],
+          [
+            0,
+            1,
+            "b"
+          ],
+          [
+            1,
+            0,
+            "1"
+          ],
+          [
+            1,
+            1,
+            "1"
+          ],
+          [
+            2,
+            0,
+            "6"
+          ],
+          [
+            2,
+            1,
+            "6"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 4 & e \\\\ 0 & 3 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 2 & 4 \\\\ 3 & 2 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z1 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z1, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=4:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "b"
+          ],
+          [
+            0,
+            1,
+            "3"
+          ],
+          [
+            1,
+            1,
+            "a"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "d"
+          ],
+          [
+            0,
+            1,
+            "4"
+          ],
+          [
+            1,
+            0,
+            "3"
+          ],
+          [
+            1,
+            1,
+            "c"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 0 & c \\\\ 7 & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 4 & 6 \\\\ 3 & 4 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z1 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E1 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=7:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=3:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            1,
+            "5"
+          ],
+          [
+            1,
+            0,
+            "e"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "a"
+          ],
+          [
+            0,
+            1,
+            "b"
+          ],
+          [
+            1,
+            0,
+            "3"
+          ],
+          [
+            1,
+            1,
+            "d"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 0 & 5 & d \\\\ 7 & 0 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} a & 3 & 4 \\\\ 4 & 2 & 0 \\\\ b & 5 & 6 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E3 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=8:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=0:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "stufe1": [
+          [
+            0,
+            1,
+            "5"
+          ],
+          [
+            0,
+            2,
+            "8"
+          ],
+          [
+            1,
+            0,
+            "7"
+          ],
+          [
+            2,
+            2,
+            "1"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "5"
+          ],
+          [
+            0,
+            1,
+            "3"
+          ],
+          [
+            0,
+            2,
+            "e"
+          ],
+          [
+            1,
+            0,
+            "c"
+          ],
+          [
+            1,
+            1,
+            "2"
+          ],
+          [
+            2,
+            0,
+            "4"
+          ],
+          [
+            2,
+            1,
+            "5"
+          ],
+          [
+            2,
+            2,
+            "6"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 7 & a & e \\\\ 7 & 1 & 5 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 3 & b \\\\ 4 & 4 \\\\ c & 6 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z1 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z3, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=7:0}",
+      "{1:NUMERICAL:=7:0}",
+      "{1:NUMERICAL:=6:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "7"
+          ],
+          [
+            0,
+            1,
+            "4"
+          ],
+          [
+            0,
+            2,
+            "7"
+          ],
+          [
+            1,
+            0,
+            "7"
+          ],
+          [
+            1,
+            1,
+            "d"
+          ],
+          [
+            1,
+            2,
+            "5"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "3"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            1,
+            0,
+            "4"
+          ],
+          [
+            1,
+            1,
+            "4"
+          ],
+          [
+            2,
+            0,
+            "6"
+          ],
+          [
+            2,
+            1,
+            "6"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 1 & 3 & 4 \\\\ 1 & 0 & b \\\\ 5 & 3 & 3 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 5 & 0 \\\\ 3 & a \\\\ 3 & 1 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R2, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z3, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=5:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=1:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "1"
+          ],
+          [
+            0,
+            1,
+            "d"
+          ],
+          [
+            0,
+            2,
+            "4"
+          ],
+          [
+            1,
+            0,
+            "1"
+          ],
+          [
+            1,
+            2,
+            "2"
+          ],
+          [
+            2,
+            0,
+            "c"
+          ],
+          [
+            2,
+            1,
+            "3"
+          ],
+          [
+            2,
+            2,
+            "e"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "5"
+          ],
+          [
+            1,
+            0,
+            "3"
+          ],
+          [
+            1,
+            1,
+            "1"
+          ],
+          [
+            2,
+            0,
+            "3"
+          ],
+          [
+            2,
+            1,
+            "1"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 2 & 0 & 6 \\\\ 5 & 6 & e \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 6 & 2 \\\\ b & 6 \\\\ d & c \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=6:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=4:0}",
+      "{1:NUMERICAL:=0:0}",
+      "{1:NUMERICAL:=6:0}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "verflechtungsdiagramm",
+        "rohstoffe": [
+          "R1",
+          "R2"
+        ],
+        "zwischenprodukte": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "endprodukte": [
+          "E1",
+          "E2"
+        ],
+        "stufe1": [
+          [
+            0,
+            0,
+            "2"
+          ],
+          [
+            0,
+            2,
+            "6"
+          ],
+          [
+            1,
+            0,
+            "5"
+          ],
+          [
+            1,
+            1,
+            "a"
+          ],
+          [
+            1,
+            2,
+            "4"
+          ]
+        ],
+        "stufe2": [
+          [
+            0,
+            0,
+            "6"
+          ],
+          [
+            0,
+            1,
+            "2"
+          ],
+          [
+            1,
+            0,
+            "4"
+          ],
+          [
+            1,
+            1,
+            "6"
+          ],
+          [
+            2,
+            0,
+            "3"
+          ],
+          [
+            2,
+            1,
+            "1"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 3 & 6 \\\\ 0 & e \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 1 & c & a \\\\ 6 & 5 & 2 \\end{pmatrix}\n$$",
+    "fragen": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von R1, die für die Herstellung von einer Mengeneinheit von Z2 benötigt werden.",
+      "Bestimmen Sie die Anzahl der Mengeneinheiten von Z2, die für die Herstellung von einer Mengeneinheit von E2 benötigt werden."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=3:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=1:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=2:0}",
+      "{1:NUMERICAL:=6:0}",
       "{1:NUMERICAL:=5:0}"
     ],
     "visual": {
@@ -126,1087 +1851,20 @@
           [
             0,
             0,
-            "7"
-          ],
-          [
-            0,
-            1,
-            "d"
-          ],
-          [
-            1,
-            0,
-            "3"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "c"
-          ],
-          [
-            0,
-            1,
-            "5"
-          ],
-          [
-            1,
-            0,
-            "b"
-          ],
-          [
-            1,
-            2,
-            "e"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 0 & 2 \\\\ 7 & 8 \\\\ 7 & 4 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 3 & 1 & 0 \\\\ a & 0 & c \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=7:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2",
-          "R3"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            1,
-            "b"
-          ],
-          [
-            1,
-            0,
-            "e"
-          ],
-          [
-            1,
-            1,
-            "8"
-          ],
-          [
-            2,
-            0,
-            "7"
-          ],
-          [
-            2,
-            1,
-            "4"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
             "3"
           ],
           [
             0,
             1,
-            "d"
-          ],
-          [
-            1,
-            0,
-            "4"
-          ],
-          [
-            1,
-            2,
-            "1"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 8 & 0 \\\\ c & 6 \\\\ 0 & 5 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} b & e \\\\ 2 & 6 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=7:0}",
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=1:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2",
-          "R3"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "8"
-          ],
-          [
-            1,
-            0,
-            "7"
-          ],
-          [
-            1,
-            1,
-            "6"
-          ],
-          [
-            2,
-            1,
-            "a"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "3"
-          ],
-          [
-            0,
-            1,
-            "1"
-          ],
-          [
-            1,
-            0,
-            "d"
-          ],
-          [
-            1,
-            1,
-            "6"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} e & 5 \\\\ 5 & 6 \\\\ 8 & 4 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 4 & 3 \\\\ 0 & b \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=7:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2",
-          "R3"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "7"
-          ],
-          [
-            0,
-            1,
-            "5"
-          ],
-          [
-            1,
-            0,
-            "5"
-          ],
-          [
-            1,
-            1,
-            "6"
-          ],
-          [
-            2,
-            0,
-            "c"
-          ],
-          [
-            2,
-            1,
-            "d"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "4"
-          ],
-          [
-            0,
-            1,
-            "a"
-          ],
-          [
-            1,
-            1,
-            "3"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} b & 0 & 5 \\\\ 3 & 8 & a \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 1 & 1 & 1 \\\\ 4 & 5 & 4 \\\\ 6 & 0 & 6 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=4:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2",
-          "Z3"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "1"
-          ],
-          [
-            0,
-            2,
-            "5"
-          ],
-          [
-            1,
-            0,
-            "3"
-          ],
-          [
-            1,
-            1,
-            "8"
-          ],
-          [
-            1,
-            2,
-            "8"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "1"
-          ],
-          [
-            0,
-            1,
-            "1"
-          ],
-          [
-            0,
-            2,
-            "1"
-          ],
-          [
-            1,
-            0,
-            "e"
-          ],
-          [
-            1,
-            1,
-            "5"
-          ],
-          [
-            1,
-            2,
-            "d"
-          ],
-          [
-            2,
-            0,
-            "c"
-          ],
-          [
-            2,
-            2,
-            "6"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 0 & 6 \\\\ 8 & 3 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 2 & e \\\\ 5 & 2 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=4:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
-          [
-            0,
-            1,
-            "c"
-          ],
-          [
-            1,
-            0,
-            "d"
-          ],
-          [
-            1,
-            1,
-            "b"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "2"
-          ],
-          [
-            0,
-            1,
-            "4"
-          ],
-          [
-            1,
-            0,
-            "a"
-          ],
-          [
-            1,
-            1,
-            "2"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 5 & 0 & 2 \\\\ a & 8 & 5 \\\\ d & 0 & 1 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 3 & 2 \\\\ b & 2 \\\\ e & 1 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=4:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2",
-          "R3"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2",
-          "Z3"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "5"
-          ],
-          [
-            0,
-            2,
-            "c"
-          ],
-          [
-            1,
-            0,
-            "1"
-          ],
-          [
-            1,
-            1,
-            "8"
-          ],
-          [
-            1,
-            2,
-            "5"
-          ],
-          [
-            2,
-            0,
-            "1"
-          ],
-          [
-            2,
-            2,
-            "1"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "3"
-          ],
-          [
-            0,
-            1,
-            "2"
-          ],
-          [
-            1,
-            0,
-            "5"
-          ],
-          [
-            1,
-            1,
-            "2"
-          ],
-          [
-            2,
-            0,
-            "4"
-          ],
-          [
-            2,
-            1,
-            "1"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 1 & 4 \\\\ 2 & 1 \\\\ 8 & a \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} d & b & 2 \\\\ c & 1 & 1 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=8:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2",
-          "R3"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "1"
-          ],
-          [
-            0,
-            1,
-            "4"
-          ],
-          [
-            1,
-            0,
-            "2"
-          ],
-          [
-            1,
-            1,
-            "1"
-          ],
-          [
-            2,
-            0,
-            "e"
-          ],
-          [
-            2,
-            1,
-            "8"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "5"
-          ],
-          [
-            0,
-            1,
-            "4"
-          ],
-          [
-            0,
-            2,
-            "2"
-          ],
-          [
-            1,
-            0,
             "6"
           ],
           [
             1,
             1,
-            "1"
-          ],
-          [
-            1,
-            2,
-            "1"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 2 & 2 & 0 \\\\ 6 & 3 & 3 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} b & 1 & 5 \\\\ c & 0 & 1 \\\\ e & 2 & 2 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=2:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2",
-          "Z3"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
             "2"
-          ],
-          [
-            0,
-            1,
-            "2"
-          ],
-          [
-            1,
-            0,
-            "6"
-          ],
-          [
-            1,
-            1,
-            "a"
-          ],
-          [
-            1,
-            2,
-            "d"
           ]
         ],
         "stufe2": [
-          [
-            0,
-            0,
-            "6"
-          ],
-          [
-            0,
-            1,
-            "1"
-          ],
-          [
-            0,
-            2,
-            "5"
-          ],
-          [
-            1,
-            0,
-            "6"
-          ],
-          [
-            1,
-            2,
-            "1"
-          ],
-          [
-            2,
-            0,
-            "2"
-          ],
-          [
-            2,
-            1,
-            "2"
-          ],
-          [
-            2,
-            2,
-            "2"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 4 & 3 \\\\ 0 & 7 \\\\ 0 & 4 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} b & d & a \\\\ 2 & 1 & 4 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=3:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2",
-          "R3"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "4"
-          ],
-          [
-            0,
-            1,
-            "e"
-          ],
-          [
-            1,
-            1,
-            "7"
-          ],
-          [
-            2,
-            1,
-            "4"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "1"
-          ],
-          [
-            0,
-            1,
-            "1"
-          ],
-          [
-            0,
-            2,
-            "2"
-          ],
-          [
-            1,
-            0,
-            "2"
-          ],
-          [
-            1,
-            1,
-            "1"
-          ],
-          [
-            1,
-            2,
-            "c"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 0 & 0 & a \\\\ 4 & 4 & 6 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 0 & 5 & 2 \\\\ 5 & 2 & 3 \\\\ 2 & 0 & 3 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=2:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2",
-          "Z3"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            2,
-            "8"
-          ],
-          [
-            1,
-            0,
-            "b"
-          ],
-          [
-            1,
-            1,
-            "4"
-          ],
-          [
-            1,
-            2,
-            "d"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            1,
-            "5"
-          ],
-          [
-            0,
-            2,
-            "2"
-          ],
-          [
-            1,
-            0,
-            "c"
-          ],
-          [
-            1,
-            1,
-            "2"
-          ],
-          [
-            1,
-            2,
-            "3"
-          ],
-          [
-            2,
-            0,
-            "e"
-          ],
-          [
-            2,
-            2,
-            "3"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 7 & 6 \\\\ 6 & b \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 3 & 2 \\\\ d & e \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=6:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "7"
-          ],
-          [
-            0,
-            1,
-            "c"
-          ],
-          [
-            1,
-            0,
-            "6"
-          ],
-          [
-            1,
-            1,
-            "5"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "3"
-          ],
-          [
-            0,
-            1,
-            "a"
-          ],
-          [
-            1,
-            0,
-            "3"
-          ],
-          [
-            1,
-            1,
-            "6"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 6 & 1 \\\\ 0 & 4 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 1 & 2 \\\\ 3 & c \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=1:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
           [
             0,
             0,
@@ -1218,583 +1876,24 @@
             "1"
           ],
           [
+            0,
+            2,
+            "3"
+          ],
+          [
+            1,
+            0,
+            "6"
+          ],
+          [
             1,
             1,
+            "5"
+          ],
+          [
+            1,
+            2,
             "d"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "e"
-          ],
-          [
-            0,
-            1,
-            "a"
-          ],
-          [
-            1,
-            0,
-            "3"
-          ],
-          [
-            1,
-            1,
-            "2"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} c & 2 & 8 \\\\ 0 & 0 & 8 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 1 & 4 \\\\ 3 & 2 \\\\ 4 & 2 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=2:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2",
-          "Z3"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "3"
-          ],
-          [
-            0,
-            1,
-            "a"
-          ],
-          [
-            0,
-            2,
-            "b"
-          ],
-          [
-            1,
-            2,
-            "8"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "d"
-          ],
-          [
-            0,
-            1,
-            "4"
-          ],
-          [
-            1,
-            0,
-            "3"
-          ],
-          [
-            1,
-            1,
-            "2"
-          ],
-          [
-            2,
-            0,
-            "4"
-          ],
-          [
-            2,
-            1,
-            "e"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1, R2 und R3 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1 und E2 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 4 & 7 \\\\ 5 & 4 \\\\ 2 & 7 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} e & 2 \\\\ 1 & 2 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=1:0}",
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=7:0}",
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=1:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2",
-          "R3"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "4"
-          ],
-          [
-            0,
-            1,
-            "c"
-          ],
-          [
-            1,
-            0,
-            "5"
-          ],
-          [
-            1,
-            1,
-            "4"
-          ],
-          [
-            2,
-            0,
-            "2"
-          ],
-          [
-            2,
-            1,
-            "7"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "1"
-          ],
-          [
-            0,
-            1,
-            "d"
-          ],
-          [
-            1,
-            0,
-            "a"
-          ],
-          [
-            1,
-            1,
-            "b"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 2 & b \\\\ 6 & 8 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} d & 0 & 4 \\\\ 0 & 6 & c \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=7:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=2:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "e"
-          ],
-          [
-            0,
-            1,
-            "7"
-          ],
-          [
-            1,
-            0,
-            "a"
-          ],
-          [
-            1,
-            1,
-            "8"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "6"
-          ],
-          [
-            0,
-            2,
-            "4"
-          ],
-          [
-            1,
-            1,
-            "6"
-          ],
-          [
-            1,
-            2,
-            "6"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1 und Z2 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} c & 7 \\\\ 2 & 0 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 0 & e & 5 \\\\ d & 4 & b \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=7:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=3:0}",
-      "{1:NUMERICAL:=1:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "8"
-          ],
-          [
-            0,
-            1,
-            "a"
-          ],
-          [
-            1,
-            0,
-            "2"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            1,
-            "1"
-          ],
-          [
-            0,
-            2,
-            "5"
-          ],
-          [
-            1,
-            0,
-            "3"
-          ],
-          [
-            1,
-            1,
-            "4"
-          ],
-          [
-            1,
-            2,
-            "4"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} 1 & 6 & a \\\\ 0 & e & 4 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 5 & d & 5 \\\\ 6 & 0 & c \\\\ 2 & 4 & 0 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=8:0}",
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=4:0}",
-      "{1:NUMERICAL:=4:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2",
-          "Z3"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "1"
-          ],
-          [
-            0,
-            1,
-            "6"
-          ],
-          [
-            0,
-            2,
-            "8"
-          ],
-          [
-            1,
-            1,
-            "4"
-          ],
-          [
-            1,
-            2,
-            "4"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "5"
-          ],
-          [
-            0,
-            1,
-            "4"
-          ],
-          [
-            0,
-            2,
-            "b"
-          ],
-          [
-            1,
-            0,
-            "6"
-          ],
-          [
-            1,
-            2,
-            "5"
-          ],
-          [
-            2,
-            0,
-            "2"
-          ],
-          [
-            2,
-            1,
-            "4"
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "In einem zweistufigen Produktionsprozess werden die Rohstoffe R1 und R2 zu den Zwischenprodukten Z1, Z2 und Z3 verarbeitet, aus denen die Endprodukte E1, E2 und E3 hergestellt werden.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nRZ = \\begin{pmatrix} a & 3 & 8 \\\\ 7 & c & 1 \\end{pmatrix}, \\quad ZE = \\begin{pmatrix} 2 & 6 & 4 \\\\ e & 4 & 0 \\\\ 6 & 2 & 2 \\end{pmatrix}\n$$",
-    "fragen": [
-      "a",
-      "b",
-      "c",
-      "d",
-      "e"
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=2:0}",
-      "{1:NUMERICAL:=5:0}",
-      "{1:NUMERICAL:=6:0}",
-      "{1:NUMERICAL:=2:0}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "verflechtungsdiagramm",
-        "rohstoffe": [
-          "R1",
-          "R2"
-        ],
-        "zwischenprodukte": [
-          "Z1",
-          "Z2",
-          "Z3"
-        ],
-        "endprodukte": [
-          "E1",
-          "E2",
-          "E3"
-        ],
-        "stufe1": [
-          [
-            0,
-            0,
-            "5"
-          ],
-          [
-            0,
-            1,
-            "3"
-          ],
-          [
-            0,
-            2,
-            "8"
-          ],
-          [
-            1,
-            0,
-            "7"
-          ],
-          [
-            1,
-            1,
-            "5"
-          ],
-          [
-            1,
-            2,
-            "1"
-          ]
-        ],
-        "stufe2": [
-          [
-            0,
-            0,
-            "2"
-          ],
-          [
-            0,
-            1,
-            "6"
-          ],
-          [
-            0,
-            2,
-            "4"
-          ],
-          [
-            1,
-            0,
-            "2"
-          ],
-          [
-            1,
-            1,
-            "4"
-          ],
-          [
-            2,
-            0,
-            "d"
-          ],
-          [
-            2,
-            1,
-            "2"
-          ],
-          [
-            2,
-            2,
-            "b"
           ]
         ]
       }

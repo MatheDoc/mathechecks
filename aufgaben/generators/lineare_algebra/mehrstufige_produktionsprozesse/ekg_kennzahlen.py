@@ -3,7 +3,7 @@
 Alle drei Produktionsmatrizen, ein Mengenvektor m, Kostenvektoren
 k_R, k_Z, k_E, Fixkosten K_fix und der Preisvektor p sind gegeben.
 
-9 Fragen:
+10 Fragen:
   1. Vektor der variablen Stückkosten k_v
   2. Vektor der Stückdeckungsbeiträge db
   3. Rohstoffkosten
@@ -13,6 +13,7 @@ k_R, k_Z, k_E, Fixkosten K_fix und der Preisvektor p sind gegeben.
   7. Erlös
   8. Deckungsbeitrag
   9. Gewinn
+ 10. Rückwärts: Preis eines Endprodukts für vorgegebenen Gewinn bzw. Deckungsbeitrag
 """
 
 import random
@@ -101,6 +102,17 @@ class EkgKennzahlenGenerator(TaskGenerator):
                 if any(abs(v) > 100000 for v in [rohstoffkosten, K_total, erloesval]):
                     continue
 
+                # Rückwärtsfrage: Preis eines Endprodukts für vorgegebenen Gewinn/DB
+                j_rw = rng.randrange(nE)
+                p_neu = p[j_rw] + rng.choice([-1, 1]) * rng.randint(2, 20) * 5
+                if p_neu <= 0:
+                    continue
+                aenderung = (p_neu - p[j_rw]) * m[j_rw]
+                if rng.random() < 0.5:
+                    groesse, ziel = "der Gewinn", gewinn + aenderung
+                else:
+                    groesse, ziel = "der Deckungsbeitrag", deckungsbeitrag + aenderung
+
                 sig = (
                     tuple(tuple(row) for row in rz),
                     tuple(tuple(row) for row in ze),
@@ -136,6 +148,8 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     "Berechnen Sie den Erlös.",
                     "Berechnen Sie den Deckungsbeitrag.",
                     "Berechnen Sie den Gewinn.",
+                    f"Bei sonst unveränderten Preisen soll {groesse} {ziel} GE "
+                    f"betragen. Bestimmen Sie den dafür nötigen Preis von E{j_rw + 1}.",
                 ]
                 antworten = [
                     antwort_zeilenvektor(k_v),
@@ -147,6 +161,7 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     numerical_int(erloesval),
                     numerical_int(deckungsbeitrag),
                     numerical_int(gewinn),
+                    numerical_int(p_neu),
                 ]
 
                 tasks.append(Task(

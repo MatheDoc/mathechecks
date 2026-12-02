@@ -20,7 +20,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel liefert den Rohstoffbedarf aus einem gegebenen Endproduktvektor?</p>]]></text>
+      <text><![CDATA[<p>Welche Formel beschreibt den Vektor der variablen Stückkosten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\vec{r}=RE\cdot\vec{m}\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_v=\vec{k}_R\cdot RE+\vec{k}_Z\cdot ZE+\vec{k}_E\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{r}=\vec{m}\cdot RE\)</p>]]></text>
+      <text><![CDATA[<p>\(K_v=\vec{k}_R\cdot RE+\vec{k}_Z\cdot ZE+\vec{k}_E\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vektor und Matrix in falscher Reihenfolge multipliziert</p>]]></text>
+        <text><![CDATA[<p>Vektor der Stückkosten mit gesamten variablen Kosten verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{r}=RE^{-1}\cdot\vec{m}\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_v=\vec{k}_R+\vec{k}_Z+\vec{k}_E\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse trotz Richtung Output → Input verwendet</p>]]></text>
+        <text><![CDATA[<p>Produktionsbedarf der Kostenanteile ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{m}=RE\cdot\vec{r}\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_v=\vec{k}_R\cdot RZ+\vec{k}_Z\cdot RE+\vec{k}_E\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Input und Output in der Gleichung vertauscht</p>]]></text>
+        <text><![CDATA[<p>RE und ZE den falschen Kostenstufen zugeordnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel liefert die Zwischenproduktmengen aus einem gegebenen Endproduktvektor?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(\vec{k}_v=\begin{pmatrix}3&5\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}2\\4\end{pmatrix}\). Wie groß sind die gesamten variablen Kosten \(K_v\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\vec{z}=ZE\cdot\vec{m}\)</p>]]></text>
+      <text><![CDATA[<p>\(26\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{z}=RZ\cdot\vec{m}\)</p>]]></text>
+      <text><![CDATA[<p>\(14\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Produktionsmatrix gewählt</p>]]></text>
+        <text><![CDATA[<p>Alle Komponenten nur addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{z}=ZE^{-1}\cdot\vec{m}\)</p>]]></text>
+      <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse trotz Richtung Output → Input verwendet</p>]]></text>
+        <text><![CDATA[<p>Nur zweite Produktkomponente berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{m}=ZE\cdot\vec{z}\)</p>]]></text>
+      <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Input und Output vertauscht</p>]]></text>
+        <text><![CDATA[<p>Nur Stückkosten miteinander addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel liefert den Rohstoffbedarf aus einem gegebenen Zwischenproduktvektor?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(\vec{p}=\begin{pmatrix}8&6\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}3\\2\end{pmatrix}\). Wie groß ist der Erlös \(E\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\vec{r}=RZ\cdot\vec{z}\)</p>]]></text>
+      <text><![CDATA[<p>\(36\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{r}=ZE\cdot\vec{z}\)</p>]]></text>
+      <text><![CDATA[<p>\(19\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Produktionsstufe gewählt</p>]]></text>
+        <text><![CDATA[<p>Preise und Mengen nur addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{r}=RZ^{-1}\cdot\vec{z}\)</p>]]></text>
+      <text><![CDATA[<p>\(40\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse trotz Richtung Output → Input verwendet</p>]]></text>
+        <text><![CDATA[<p>Nur ersten Preis mit beiden Mengen multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\vec{z}=RZ\cdot\vec{r}\)</p>]]></text>
+      <text><![CDATA[<p>\(14\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Input und Output vertauscht</p>]]></text>
+        <text><![CDATA[<p>Nur die Preise addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(RE=\begin{pmatrix}2&1\\0&3\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}2\\1\end{pmatrix}\). Wie groß ist \(\vec{r}\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(\vec{p}=\begin{pmatrix}10&9\end{pmatrix}\) und \(\vec{k}_v=\begin{pmatrix}6&4\end{pmatrix}\). Wie lautet \(\vec{db}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}5\\3\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}4&5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}4\\5\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}16&13\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenweise statt zeilenweise skalar multipliziert</p>]]></text>
+        <text><![CDATA[<p>Preis und variable Stückkosten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}3\\3\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}-4&-5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Zeilensummen gebildet</p>]]></text>
+        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}4\\3\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}5&4\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beitrag des zweiten Endprodukts zur ersten Rohstoffmenge übersehen</p>]]></text>
+        <text><![CDATA[<p>Komponenten vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die erste Zeile von \(RE\) lautet \(\begin{pmatrix}3&2\end{pmatrix}\), \(\vec{m}=\begin{pmatrix}4\\1\end{pmatrix}\). Wie groß ist \(r_1\)?</p>]]></text>
+      <text><![CDATA[<p>Der Erlös beträgt \(E=90\), die gesamten variablen Kosten betragen \(K_v=55\). Wie groß ist \(DB\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(14\)</p>]]></text>
+      <text><![CDATA[<p>\(35\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(11\)</p>]]></text>
+      <text><![CDATA[<p>\(145\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedarfswerte über Kreuz den Produktionsmengen zugeordnet (\(3\cdot1+2\cdot4\))</p>]]></text>
+        <text><![CDATA[<p>Erlös und variable Kosten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(25\)</p>]]></text>
+      <text><![CDATA[<p>\(-35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Produktionsmengen mit beiden Bedarfswerten multipliziert</p>]]></text>
+        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(10\)</p>]]></text>
+      <text><![CDATA[<p>\(55\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Komponenten nur addiert</p>]]></text>
+        <text><![CDATA[<p>Variable Kosten unverändert als Deckungsbeitrag übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(ZE=\begin{pmatrix}1&2\\3&0\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}2\\3\end{pmatrix}\). Wie groß ist \(\vec{z}\)?</p>]]></text>
+      <text><![CDATA[<p>Es werden 10 ME von E1 verkauft. Um wie viel GE muss der Preis von E1 steigen, damit der Gewinn um 50 GE wächst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}8\\6\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}5\\6\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(50\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Matrix und Vektor komponentenweise addiert</p>]]></text>
+        <text><![CDATA[<p>Gewinnänderung direkt als Preisänderung übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}3\\3\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(500\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Zeilensummen von \(ZE\) gebildet</p>]]></text>
+        <text><![CDATA[<p>mit der Menge multipliziert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}2\\0\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Hauptdiagonale berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Menge durch Gewinnänderung geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(RZ=\begin{pmatrix}2&0\\0&4\end{pmatrix}\) und \(\vec{z}=\begin{pmatrix}3\\2\end{pmatrix}\). Wie groß ist \(\vec{r}\)?</p>]]></text>
+      <text><![CDATA[<p>Der Erlös beträgt \(E=120\), die Gesamtkosten betragen \(K=95\). Wie groß ist der Gewinn \(G\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}6\\8\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(25\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}5\\6\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(215\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedarfswerte und Mengen addiert</p>]]></text>
+        <text><![CDATA[<p>Erlös und Kosten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}3\\2\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(-25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produktionsmatrix nicht angewendet</p>]]></text>
+        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}8\\6\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(95\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ergebniskomponenten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Gesamtkosten als Gewinn übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) hat das Format \(3\times2\), \(\vec{m}\) besitzt 2 Komponenten. Wie viele Komponenten hat \(\vec{r}=RE\cdot\vec{m}\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Zuordnung ist fachlich richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>3</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_v\): variable Stückkosten; \(K_v\): gesamte variable Kosten</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>2</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_v\): gesamte variable Kosten; \(K_v\): variable Stückkosten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Spaltenzahl statt Zeilenzahl des Ergebnisses verwendet</p>]]></text>
+        <text><![CDATA[<p>Stückgröße und Gesamtgröße vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>5</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_v\): Fixkosten; \(K_v\): Gesamtkosten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Dimensionen addiert</p>]]></text>
+        <text><![CDATA[<p>Variable Kosten mit Fix- und Gesamtkosten verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>6</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_v\): Verkaufspreise; \(K_v\): Erlös</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Dimensionen multipliziert</p>]]></text>
+        <text><![CDATA[<p>Kosten mit Preisen und Erlös verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wo steht der Outputvektor bei einer Berechnung Output → Input?</p>]]></text>
+      <text><![CDATA[<p>Es gelten \(\vec{k}_R\cdot RE=\begin{pmatrix}4&6\end{pmatrix}\), \(\vec{k}_Z\cdot ZE=\begin{pmatrix}3&2\end{pmatrix}\) und \(\vec{k}_E=\begin{pmatrix}1&5\end{pmatrix}\). Wie lautet \(\vec{k}_v\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Rechts von der Produktionsmatrix</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}8&13\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Links von der Produktionsmatrix</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}7&8\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multiplikationsreihenfolge vertauscht</p>]]></text>
+        <text><![CDATA[<p>Fertigungskosten der zweiten Stufe nicht addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Als Exponent der Produktionsmatrix</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}12&60\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vektor fälschlich als Potenz verwendet</p>]]></text>
+        <text><![CDATA[<p>Alle Komponenten miteinander multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Reihenfolge ist beliebig</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}13&8\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nichtkommutativität der Matrizenmultiplikation übersehen</p>]]></text>
+        <text><![CDATA[<p>Komponenten vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es werden nur 2 ME von E2 produziert. Wie berechnet man den Rohstoffbedarf aus \(RE\) besonders schnell?</p>]]></text>
+      <text><![CDATA[<p>Der Deckungsbeitrag beträgt \(DB=50\), die Fixkosten betragen \(K_f=18\). Wie groß ist der Gewinn?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die 2. Spalte von \(RE\) mit 2 multiplizieren.</p>]]></text>
+      <text><![CDATA[<p>\(32\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die 2. Zeile von \(RE\) mit 2 multiplizieren.</p>]]></text>
+      <text><![CDATA[<p>\(68\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeile statt Outputspalte verwendet</p>]]></text>
+        <text><![CDATA[<p>Fixkosten zum Deckungsbeitrag addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die 2. Spalte von \(RE\) durch 2 teilen.</p>]]></text>
+      <text><![CDATA[<p>\(-32\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedarf trotz doppelter Menge halbiert</p>]]></text>
+        <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die 2. Zeile von \(RE\) durch 2 teilen.</p>]]></text>
+      <text><![CDATA[<p>\(50\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeile und Division zugleich falsch verwendet</p>]]></text>
+        <text><![CDATA[<p>Fixkosten nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
   </question>

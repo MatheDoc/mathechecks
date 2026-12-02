@@ -742,17 +742,6 @@
             ]
         },
         {
-            "generator": "lineare_algebra.mehrstufige_produktionsprozesse.matrizenelemente_interpretation",
-            "seed": 4203,
-            "targets": [
-                {
-                    "gebiet": "lineare-algebra",
-                    "lernbereich": "mehrstufige-produktionsprozesse",
-                    "sammlung": "matrizenelemente-interpretation"
-                }
-            ]
-        },
-        {
             "generator": "lineare_algebra.mehrstufige_produktionsprozesse.bestimmung_produktionsmatrizen",
             "seed": 4204,
             "targets": [
@@ -764,24 +753,13 @@
             ]
         },
         {
-            "generator": "lineare_algebra.mehrstufige_produktionsprozesse.bestimmung_input",
+            "generator": "lineare_algebra.mehrstufige_produktionsprozesse.input_output",
             "seed": 4205,
             "targets": [
                 {
                     "gebiet": "lineare-algebra",
                     "lernbereich": "mehrstufige-produktionsprozesse",
-                    "sammlung": "bestimmung-input"
-                }
-            ]
-        },
-        {
-            "generator": "lineare_algebra.mehrstufige_produktionsprozesse.bestimmung_output",
-            "seed": 4206,
-            "targets": [
-                {
-                    "gebiet": "lineare-algebra",
-                    "lernbereich": "mehrstufige-produktionsprozesse",
-                    "sammlung": "bestimmung-output"
+                    "sammlung": "input-output-lager"
                 }
             ]
         },

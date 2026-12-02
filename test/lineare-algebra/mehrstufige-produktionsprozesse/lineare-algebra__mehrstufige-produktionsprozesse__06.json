@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Welche Formel beschreibt den Vektor der variablen Stückkosten?",
-            "antworten": ["\\(\\vec{k}_v=\\vec{k}_R\\cdot RE+\\vec{k}_Z\\cdot ZE+\\vec{k}_E\\)", "\\(K_v=\\vec{k}_R\\cdot RE+\\vec{k}_Z\\cdot ZE+\\vec{k}_E\\)", "\\(\\vec{k}_v=\\vec{k}_R+\\vec{k}_Z+\\vec{k}_E\\)", "\\(\\vec{k}_v=\\vec{k}_R\\cdot RZ+\\vec{k}_Z\\cdot RE+\\vec{k}_E\\)"],
-            "fehler": ["Vektor der Stückkosten mit gesamten variablen Kosten verwechselt", "Produktionsbedarf der Kostenanteile ignoriert", "RE und ZE den falschen Kostenstufen zugeordnet"]
+            "frage": "Es gilt \\(m_3=t\\). Welche Gleichung beschreibt die Bedingung „Von E3 werden 12 ME produziert“?",
+            "antworten": ["\\(t=12\\)", "\\(3t=12\\)", "\\(t+3=12\\)", "\\(m_3=3\\)"],
+            "fehler": ["Produktnummer als Faktor verwendet", "Produktnummer zum Parameter addiert", "Produktnummer als Mengenwert verwendet"]
         },
         {
-            "frage": "Gegeben sind \\(\\vec{k}_v=\\begin{pmatrix}3&5\\end{pmatrix}\\) und \\(\\vec{m}=\\begin{pmatrix}2\\\\4\\end{pmatrix}\\). Wie groß sind die gesamten variablen Kosten \\(K_v\\)?",
-            "antworten": ["\\(26\\)", "\\(14\\)", "\\(20\\)", "\\(8\\)"],
-            "fehler": ["Alle Komponenten nur addiert", "Nur zweite Produktkomponente berücksichtigt", "Nur Stückkosten miteinander addiert"]
+            "frage": "Es gilt \\(m_1=10+t\\) und \\(m_2=8-t\\). Welche Gleichung bedeutet „Von E1 doppelt so viel wie von E2“?",
+            "antworten": ["\\(10+t=2(8-t)\\)", "\\(2(10+t)=8-t\\)", "\\(10+t=8-t+2\\)", "\\(10+t=\\frac{1}{2}(8-t)\\)"],
+            "fehler": ["Doppelte Menge dem falschen Produkt zugeordnet", "Verhältnis als Differenz übersetzt", "Verhältnis umgekehrt"]
         },
         {
-            "frage": "Gegeben sind \\(\\vec{p}=\\begin{pmatrix}8&6\\end{pmatrix}\\) und \\(\\vec{m}=\\begin{pmatrix}3\\\\2\\end{pmatrix}\\). Wie groß ist der Erlös \\(E\\)?",
-            "antworten": ["\\(36\\)", "\\(19\\)", "\\(40\\)", "\\(14\\)"],
-            "fehler": ["Preise und Mengen nur addiert", "Nur ersten Preis mit beiden Mengen multipliziert", "Nur die Preise addiert"]
+            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}4+t\\\\7-2t\\\\t\\end{pmatrix}\\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?",
+            "antworten": ["\\((4+t)+(7-2t)+t=15\\)", "\\((4+t)(7-2t)t=15\\)", "\\(4+t=15\\)", "\\(4+7=15\\)"],
+            "fehler": ["Gesamtmenge als Produkt der Komponenten gebildet", "Nur erste Produktmenge berücksichtigt", "Parameteranteile vor dem Aufstellen weggelassen"]
         },
         {
-            "frage": "Gegeben sind \\(\\vec{p}=\\begin{pmatrix}10&9\\end{pmatrix}\\) und \\(\\vec{k}_v=\\begin{pmatrix}6&4\\end{pmatrix}\\). Wie lautet \\(\\vec{db}\\)?",
-            "antworten": ["\\(\\begin{pmatrix}4&5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}16&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}-4&-5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}5&4\\end{pmatrix}\\)"],
-            "fehler": ["Preis und variable Stückkosten addiert", "Subtraktionsreihenfolge vertauscht", "Komponenten vertauscht"]
+            "frage": "Es gilt \\(K_v(t)=50+4t\\). Für welchen Wert von \\(t\\) betragen die gesamten variablen Kosten 70 GE?",
+            "antworten": ["\\(t=5\\)", "\\(t=20\\)", "\\(t=17{,}5\\)", "\\(t=4\\)"],
+            "fehler": ["Zielwert und Konstantenanteil nur subtrahiert, aber nicht durch 4 geteilt", "Konstantenanteil vor dem Teilen nicht abgezogen", "Koeffizient direkt als Parameter übernommen"]
         },
         {
-            "frage": "Der Erlös beträgt \\(E=90\\), die gesamten variablen Kosten betragen \\(K_v=55\\). Wie groß ist \\(DB\\)?",
-            "antworten": ["\\(35\\)", "\\(145\\)", "\\(-35\\)", "\\(55\\)"],
-            "fehler": ["Erlös und variable Kosten addiert", "Subtraktionsreihenfolge vertauscht", "Variable Kosten unverändert als Deckungsbeitrag übernommen"]
+            "frage": "Aus einer Bedingung folgt \\(t=7\\), zulässig ist aber nur \\(0\\le t\\le5\\). Was ist das Ergebnis?",
+            "antworten": ["Die Bedingung ist im zulässigen Bereich nicht erfüllbar.", "\\(t=7\\) ist die gesuchte zulässige Lösung.", "Man setzt stattdessen \\(t=5\\).", "Man setzt stattdessen \\(t=0\\)."],
+            "fehler": ["Definitionsbereich nicht geprüft", "Unzulässige Lösung eigenmächtig auf obere Grenze geändert", "Unzulässige Lösung eigenmächtig auf untere Grenze geändert"]
         },
         {
-            "frage": "Es gelten \\(K_v=70\\) und \\(K_f=20\\). Wie groß sind die Gesamtkosten \\(K\\)?",
-            "antworten": ["\\(90\\)", "\\(50\\)", "\\(1400\\)", "\\(70\\)"],
-            "fehler": ["Fixkosten von variablen Kosten abgezogen", "Variable Kosten und Fixkosten multipliziert", "Fixkosten nicht berücksichtigt"]
+            "frage": "Die Gleichung liefert \\(t=2{,}5\\), eine Produktionsmenge ist \\(m_3=t\\), und alle Produktionsmengen müssen ganzzahlig sein. Was folgt?",
+            "antworten": ["Die Bedingung ist nicht exakt mit ganzzahligen Produktionsmengen erfüllbar.", "\\(t=2{,}5\\) ist ohne weitere Prüfung zulässig.", "Man rundet immer auf \\(t=3\\).", "Man rundet immer auf \\(t=2\\)."],
+            "fehler": ["Ganzzahligkeitsbedingung nicht geprüft", "Nicht exakte Lösung durch Aufrunden erzwungen", "Nicht exakte Lösung durch Abrunden erzwungen"]
         },
         {
-            "frage": "Der Erlös beträgt \\(E=120\\), die Gesamtkosten betragen \\(K=95\\). Wie groß ist der Gewinn \\(G\\)?",
-            "antworten": ["\\(25\\)", "\\(215\\)", "\\(-25\\)", "\\(95\\)"],
-            "fehler": ["Erlös und Kosten addiert", "Subtraktionsreihenfolge vertauscht", "Gesamtkosten als Gewinn übernommen"]
+            "frage": "Es gilt \\(m_1=10+t\\) und \\(m_2=8-t\\). Für welches \\(t\\) gilt \\(m_1=2m_2\\)?",
+            "antworten": ["\\(t=2\\)", "\\(t=-2\\)", "\\(t=6\\)", "\\(t=1\\)"],
+            "fehler": ["Vorzeichen beim Zusammenfassen vertauscht", "Nur die Differenz der Konstanten verwendet", "Durch den falschen Koeffizienten geteilt"]
         },
         {
-            "frage": "Welche Zuordnung ist fachlich richtig?",
-            "antworten": ["\\(\\vec{k}_v\\): variable Stückkosten; \\(K_v\\): gesamte variable Kosten", "\\(\\vec{k}_v\\): gesamte variable Kosten; \\(K_v\\): variable Stückkosten", "\\(\\vec{k}_v\\): Fixkosten; \\(K_v\\): Gesamtkosten", "\\(\\vec{k}_v\\): Verkaufspreise; \\(K_v\\): Erlös"],
-            "fehler": ["Stückgröße und Gesamtgröße vertauscht", "Variable Kosten mit Fix- und Gesamtkosten verwechselt", "Kosten mit Preisen und Erlös verwechselt"]
+            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}5+t\\\\9-2t\\\\t\\end{pmatrix}\\). Für welche zulässigen \\(t\\) beträgt die Gesamtmenge 14 ME?",
+            "antworten": ["Für jedes zulässige \\(t\\)", "Nur für \\(t=0\\)", "Nur für \\(t=14\\)", "Für kein \\(t\\)"],
+            "fehler": ["Identisch erfüllte Gleichung auf einen Randwert beschränkt", "Zielwert direkt als Parameter eingesetzt", "Konstante Gesamtmenge nicht erkannt"]
         },
         {
-            "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}4&6\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}3&2\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}1&5\\end{pmatrix}\\). Wie lautet \\(\\vec{k}_v\\)?",
-            "antworten": ["\\(\\begin{pmatrix}8&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}7&8\\end{pmatrix}\\)", "\\(\\begin{pmatrix}12&60\\end{pmatrix}\\)", "\\(\\begin{pmatrix}13&8\\end{pmatrix}\\)"],
-            "fehler": ["Fertigungskosten der zweiten Stufe nicht addiert", "Alle Komponenten miteinander multipliziert", "Komponenten vertauscht"]
+            "frage": "Es gilt \\(E(t)=100+5t\\) und \\(0\\le t\\le8\\). Für welchen zulässigen Wert beträgt der Erlös 130 GE?",
+            "antworten": ["\\(t=6\\)", "\\(t=30\\)", "\\(t=26\\)", "\\(t=8\\)"],
+            "fehler": ["Nach dem Subtrahieren nicht durch 5 geteilt", "Zielwert durch 5 geteilt, ohne 100 abzuziehen", "Obere Intervallgrenze statt Gleichungslösung gewählt"]
         },
         {
-            "frage": "Der Deckungsbeitrag beträgt \\(DB=50\\), die Fixkosten betragen \\(K_f=18\\). Wie groß ist der Gewinn?",
-            "antworten": ["\\(32\\)", "\\(68\\)", "\\(-32\\)", "\\(50\\)"],
-            "fehler": ["Fixkosten zum Deckungsbeitrag addiert", "Subtraktionsreihenfolge vertauscht", "Fixkosten nicht berücksichtigt"]
+            "frage": "Für \\(\\vec{m}=\\begin{pmatrix}2+t\\\\10-t\\end{pmatrix}\\) wurde \\(t=4\\) bestimmt. Welcher Produktionsvektor folgt?",
+            "antworten": ["\\(\\vec{m}=\\begin{pmatrix}6\\\\6\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}4\\\\4\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}6\\\\14\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}-2\\\\6\\end{pmatrix}\\)"],
+            "fehler": ["Parameter direkt als beide Komponenten übernommen", "Vorzeichen in der zweiten Komponente vertauscht", "Vorzeichen in der ersten Komponente vertauscht"]
         }
     ]
 }

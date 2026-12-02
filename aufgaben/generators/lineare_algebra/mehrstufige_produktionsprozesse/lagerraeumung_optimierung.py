@@ -1,4 +1,4 @@
-"""Check 6: Minimierung/Maximierung bei Lagerräumung."""
+"""Check 5: Zulässiger Bereich und Minimierung/Maximierung bei Lagerräumung."""
 
 import random
 
@@ -68,6 +68,8 @@ class LagerraeumungOptimierungGenerator(TaskGenerator):
                 max_db = optimum_linear(c0_db, c1_db, sz.t_min, sz.t_max, maximize=True)
 
                 fragen = [
+                    "Bestimmen Sie den ökonomisch sinnvollen Bereich "
+                    "\\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
                     f"Bestimmen Sie die maximale Menge, die von E{idx_max + 1} produziert werden könnte.",
                     f"Bestimmen Sie die minimale Menge, die von E{idx_min + 1} produziert werden müsste.",
                     "Bestimmen Sie die minimalen variablen Kosten.",
@@ -76,6 +78,8 @@ class LagerraeumungOptimierungGenerator(TaskGenerator):
                 ]
 
                 antworten = [
+                    f"\\( t_{{min}}= \\){numerical_int(sz.t_min)} "
+                    f"\\( t_{{max}}= \\){numerical_int(sz.t_max)}",
                     numerical_int(max_menge),
                     numerical_int(min_menge),
                     numerical_int(min_kv),
@@ -84,7 +88,7 @@ class LagerraeumungOptimierungGenerator(TaskGenerator):
                 ]
 
                 tasks.append(Task(
-                    einleitung=einleitung_text(sz),
+                    einleitung=einleitung_text(sz, mit_bereich=False),
                     fragen=fragen,
                     antworten=antworten,
                 ))

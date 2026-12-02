@@ -1,6 +1,13 @@
-"""Check 7: Bestimmung konkreter Produktionsvektoren bei Lagerräumung."""
+"""Check 6: Bestimmung konkreter Produktionsvektoren bei Lagerräumung.
+
+Drei Teilfragen zum mehrdeutigen Produktionsvektor m(t):
+  1. Mengenvorgabe:    von E_i genau w ME
+  2. Mengenverhältnis: von E_i k-mal so viele ME wie von E_j
+  3. Geldvorgabe:      variable Kosten, Erlös oder Deckungsbeitrag betragen w GE
+"""
 
 import random
+from fractions import Fraction
 
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
@@ -10,17 +17,37 @@ from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.shared 
     erzeuge_szenario,
     koeff_deckungsbeitrag,
     koeff_erloes,
-    koeff_summe,
     koeff_variable_kosten,
     komponente,
     numerical_int,
-    t_fuer_zielwert,
 )
+
+_VIELFACHES = {2: "doppelt so viele", 3: "dreimal so viele"}
 
 
 def _szenario_signatur(sz: ProduktionsSzenario) -> tuple:
     return (tuple(sz.a), tuple(sz.b), sz.t_min, sz.t_max,
             tuple(sz.kv), tuple(sz.p))
+
+
+def _verhaeltnis_kandidaten(sz: ProduktionsSzenario) -> list[tuple[int, int, int, int]]:
+    """(i, j, k, t) mit m_i(t) = k · m_j(t), t ganzzahlig im Inneren, beide Mengen > 0."""
+    kandidaten = []
+    for i in range(4):
+        for j in range(4):
+            if i == j:
+                continue
+            for k in _VIELFACHES:
+                nenner = sz.b[i] - k * sz.b[j]
+                if nenner == 0:
+                    continue
+                t = Fraction(k * sz.a[j] - sz.a[i], nenner)
+                if t.denominator != 1 or not (sz.t_min < t < sz.t_max):
+                    continue
+                t = int(t)
+                if komponente(sz, j, t) > 0:
+                    kandidaten.append((i, j, k, t))
+    return kandidaten
 
 
 class LagerraeumungParameterGenerator(TaskGenerator):
@@ -38,76 +65,48 @@ class LagerraeumungParameterGenerator(TaskGenerator):
                 if sig in seen:
                     continue
 
-                # --- Frage 1: t so dass E_i genau {wert} ME ---
-                # Wähle ein Endprodukt mit b_i != 0
-                nonzero = [i for i in range(4) if sz.b[i] != 0]
-                idx1 = rng.choice(nonzero)
-                # Wähle ein t im zulässigen Bereich (nicht am Rand, wenn möglich)
                 inner_min = sz.t_min + 1 if sz.t_max - sz.t_min > 2 else sz.t_min
                 inner_max = sz.t_max - 1 if sz.t_max - sz.t_min > 2 else sz.t_max
+
+                # --- Frage 1: Mengenvorgabe ---
+                idx1 = rng.choice([i for i in range(4) if sz.b[i] != 0])
                 t1 = rng.randint(inner_min, inner_max)
                 wert1 = komponente(sz, idx1, t1)
 
-                # --- Frage 2: t so dass Gesamtmenge = {wert} ME ---
-                c0_s, c1_s = koeff_summe(sz)
-                if c1_s == 0:
+                # --- Frage 2: Mengenverhältnis ---
+                kandidaten = _verhaeltnis_kandidaten(sz)
+                if not kandidaten:
                     continue
-                t2 = rng.randint(inner_min, inner_max)
-                wert2 = c0_s + c1_s * t2
+                i2, j2, k2, t2 = rng.choice(kandidaten)
 
-                # --- Frage 3: t so dass variable Kosten = {wert} GE ---
-                c0_kv, c1_kv = koeff_variable_kosten(sz)
-                if c1_kv == 0:
+                # --- Frage 3: Geldvorgabe ---
+                groesse, koeff = rng.choice([
+                    ("die variablen Kosten", koeff_variable_kosten),
+                    ("der Erlös", koeff_erloes),
+                    ("der Deckungsbeitrag", koeff_deckungsbeitrag),
+                ])
+                c0, c1 = koeff(sz)
+                if c1 == 0:
                     continue
                 t3 = rng.randint(inner_min, inner_max)
-                wert3 = c0_kv + c1_kv * t3
+                wert3 = c0 + c1 * t3
+                verb = "betragen" if groesse.startswith("die") else "beträgt"
 
-                # --- Frage 4: t so dass Erlös = {wert} GE ---
-                c0_e, c1_e = koeff_erloes(sz)
-                if c1_e == 0:
-                    continue
-                t4 = rng.randint(inner_min, inner_max)
-                wert4 = c0_e + c1_e * t4
+                seen.add(sig)
+                fragen = [
+                    f"Bestimmen Sie \\( t \\) so, dass von E{idx1 + 1} genau {wert1} ME produziert werden.",
+                    f"Bestimmen Sie \\( t \\) so, dass von E{i2 + 1} {_VIELFACHES[k2]} ME "
+                    f"produziert werden wie von E{j2 + 1}.",
+                    f"Bestimmen Sie \\( t \\) so, dass {groesse} {wert3} GE {verb}.",
+                ]
+                antworten = [numerical_int(t1), numerical_int(t2), numerical_int(t3)]
 
-                # --- Frage 5: t so dass Deckungsbeitrag = {wert} GE ---
-                c0_db, c1_db = koeff_deckungsbeitrag(sz)
-                if c1_db == 0:
-                    continue
-                t5 = rng.randint(inner_min, inner_max)
-                wert5 = c0_db + c1_db * t5
-
-                # Verifikation: alle t-Werte ganzzahlig und im Bereich
-                # (ist per Konstruktion erfüllt, aber zur Sicherheit)
-                for t_val in (t1, t2, t3, t4, t5):
-                    if not (sz.t_min <= t_val <= sz.t_max):
-                        break
-                else:
-                    # Sicherstellen, dass die t-Werte unterschiedlich genug sind
-                    # (verschiedene Fragen können gleiche t-Werte haben, das ist ok)
-                    seen.add(sig)
-
-                    fragen = [
-                        f"Bestimmen Sie \\( t \\) so, dass von E{idx1 + 1} genau {wert1} ME produziert werden.",
-                        f"Bestimmen Sie \\( t \\) so, dass insgesamt {wert2} ME der Endprodukte produziert werden.",
-                        f"Bestimmen Sie \\( t \\) so, dass die variablen Kosten {wert3} GE betragen.",
-                        f"Bestimmen Sie \\( t \\) so, dass der Erlös {wert4} GE beträgt.",
-                        f"Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag {wert5} GE beträgt.",
-                    ]
-
-                    antworten = [
-                        numerical_int(t1),
-                        numerical_int(t2),
-                        numerical_int(t3),
-                        numerical_int(t4),
-                        numerical_int(t5),
-                    ]
-
-                    tasks.append(Task(
-                        einleitung=einleitung_text(sz),
-                        fragen=fragen,
-                        antworten=antworten,
-                    ))
-                    break
+                tasks.append(Task(
+                    einleitung=einleitung_text(sz),
+                    fragen=fragen,
+                    antworten=antworten,
+                ))
+                break
             else:
                 raise ValueError(
                     "Konnte keine weitere Aufgabe für Lagerräumung-Parameter erzeugen."

@@ -2760,7 +2760,7 @@
         "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
         "Nummer": 1,
         "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__01",
-        "Ich kann": "fehlende Werte im Verflechtungsdiagramm anhand der Produktionsmatrizen bestimmen und umgekehrt.",
+        "Ich kann": "Verflechtungsdiagramme und Produktionsmatrizen ineinander übertragen und ihre Einträge im Sachzusammenhang interpretieren.",
         "Sammlung": "verflechtungsdiagramm-matrizen",
         "Schlagwort": "Diagramm ↔ Matrizen",
         "Flashtyp": "gruppiert",
@@ -2769,12 +2769,20 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Verflechtungsdiagramm, Zahl am Pfeil von Input-Produkt \\( i \\) zu Output-Produkt \\( j \\) ist",
-                "response": "die benötigte Menge von Input-Produkt \\( i \\) für 1 ME von Output-Produkt \\( j \\)"
+                "cue": "Zahl am Pfeil von Input \\( i \\) zu Output \\( j \\)",
+                "response": "benötigte ME von Input \\( i \\) für 1 ME von Output \\( j \\)"
             },
             {
-                "cue": "Produktionsmatrizen, \\( a_{ij} \\) ist",
-                "response": "die benötigte Menge von Input-Produkt \\( i \\) für 1 ME von Output-Produkt \\( j \\)"
+                "cue": "Produktionsmatrix: Zeilen und Spalten",
+                "response": "Zeile = Input, Spalte = Output"
+            },
+            {
+                "cue": "Eintrag \\( a_{ij} \\) einer Produktionsmatrix",
+                "response": "benötigte ME von Input \\( i \\) für 1 ME von Output \\( j \\)"
+            },
+            {
+                "cue": "kein Pfeil im Verflechtungsdiagramm",
+                "response": "Eintrag 0 in der Produktionsmatrix"
             }
         ]
     },
@@ -2784,31 +2792,11 @@
         "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
         "Nummer": 2,
         "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__02",
-        "Ich kann": "die Elemente von Produktionsmatrizen interpretieren.",
-        "Sammlung": "matrizenelemente-interpretation",
-        "Schlagwort": "Produktionsmatrizen interpret.",
-        "Flashtyp": "einzeln",
-        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-02",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Element in der $i$-ten Zeile und $j$-ten Spalte \\( a_{ij} \\) ist",
-                "response": "die benötigte Menge von Input-Produkt \\( i \\) für 1 ME von Output-Produkt \\( j \\)"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "mehrstufige-produktionsprozesse",
-        "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
-        "Nummer": 3,
-        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__03",
-        "Ich kann": "bei einem 2-stufigen MPP aus zwei gegebenen Produktionsmatrizen die dritte berechnen.",
+        "Ich kann": "bei einem zweistufigen Produktionsprozess aus zwei gegebenen Produktionsmatrizen die dritte berechnen.",
         "Sammlung": "bestimmung-produktionsmatrizen",
         "Schlagwort": "Dritte Matrix berechnen",
         "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-03",
+        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-02",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
@@ -2830,69 +2818,49 @@
         "Gebiet": "lineare-algebra",
         "Lernbereich": "mehrstufige-produktionsprozesse",
         "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
+        "Nummer": 3,
+        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__03",
+        "Ich kann": "benötigte Inputs und herstellbare Outputs berechnen und mit dem Lagerbestand abgleichen, auch bei vorgegebenem Mengenverhältnis.",
+        "Sammlung": "input-output-lager",
+        "Schlagwort": "Input, Output, Lager",
+        "Flashtyp": "einzeln",
+        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-03",
+        "questionOrder": "shuffle",
+        "tippOrder": "shuffle",
+        "Tipps": [
+            {
+                "cue": "Input aus Output",
+                "response": "Produktionsmatrix · Outputvektor, z. B. $\\vec{r} = RE\\cdot \\vec{m}$"
+            },
+            {
+                "cue": "Output aus Input (Lager vollständig räumen)",
+                "response": "Inverse · Inputvektor, z. B. $\\vec{m} = RE^{-1}\\cdot \\vec{r}$"
+            },
+            {
+                "cue": "Nachbestellmenge",
+                "response": "Bedarf − Lagerbestand, falls positiv; sonst 0"
+            },
+            {
+                "cue": "Endprodukte im Verhältnis $2:3:1$",
+                "response": "Ansatz $\\vec{m} = \\begin{pmatrix} 2x \\\\ 3x \\\\ x \\end{pmatrix}$"
+            },
+            {
+                "cue": "Höchstmenge im Verhältnis",
+                "response": "kleinste obere Grenze für $x$ aus Bedarf ≤ Lagerbestand (Engpass)"
+            }
+        ]
+    },
+    {
+        "Gebiet": "lineare-algebra",
+        "Lernbereich": "mehrstufige-produktionsprozesse",
+        "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
         "Nummer": 4,
         "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__04",
-        "Ich kann": "ausgehend von herzustellenden Zwischen- oder Endprodukten die dafür benötigten Rohstoffe oder Zwischenprodukte berechnen.",
-        "Sammlung": "bestimmung-input",
-        "Schlagwort": "Input-Bestimmung",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-04",
-        "questionOrder": "fixed",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Rohstoffe aus Endprodukten",
-                "response": "$RE\\cdot \\vec{m} = \\vec{r}$"
-            },
-            {
-                "cue": "Rohstoffe aus Zwischenprodukten",
-                "response": "$RZ\\cdot \\vec{z} = \\vec{r}$"
-            },
-            {
-                "cue": "Zwischenprodukte aus Endprodukten",
-                "response": "$ZE\\cdot \\vec{m} = \\vec{z}$"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "mehrstufige-produktionsprozesse",
-        "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
-        "Nummer": 5,
-        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__05",
-        "Ich kann": "ausgehend von verfügbaren Rohstoffen oder Zwischenprodukten die daraus herstellbaren Zwischen- oder Endprodukte berechnen (wenn das Lager vollständig geräumt werden soll).",
-        "Sammlung": "bestimmung-output",
-        "Schlagwort": "Output-Bestimmung",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-05",
-        "questionOrder": "fixed",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Endprodukte aus Rohstoffen",
-                "response": "$\\vec{m} = RE^{-1}\\cdot \\vec{r}$"
-            },
-            {
-                "cue": "Zwischenprodukte aus Rohstoffen",
-                "response": "$\\vec{z} = RZ^{-1}\\cdot \\vec{r}$"
-            },
-            {
-                "cue": "Endprodukte aus Zwischenprodukten",
-                "response": "$\\vec{m} = ZE^{-1}\\cdot \\vec{z}$"
-            }
-        ]
-    },
-    {
-        "Gebiet": "lineare-algebra",
-        "Lernbereich": "mehrstufige-produktionsprozesse",
-        "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
-        "Nummer": 6,
-        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__06",
-        "Ich kann": "Kennzahlen mehrstufiger Produktionsprozesse berechnen.",
+        "Ich kann": "Kosten, Erlös, Deckungsbeitrag und Gewinn mehrstufiger Produktionsprozesse berechnen und einen Preis für einen vorgegebenen Gewinn bestimmen.",
         "Sammlung": "ekg-kennzahlen",
         "Schlagwort": "MPP-Kennzahlen",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-06",
+        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-04",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
@@ -2901,11 +2869,11 @@
                 "response": "$\\vec{k}_v = \\vec{k}_R \\cdot RE + \\vec{k}_Z \\cdot ZE + \\vec{k}_E$"
             },
             {
-                "cue": "Stückkosten",
+                "cue": "variable Kosten",
                 "response": "$K_v = \\vec{k}_v \\cdot \\vec{m}$"
             },
             {
-                "cue": "Erlöse",
+                "cue": "Erlös",
                 "response": "$E = \\vec{p} \\cdot \\vec{m}$"
             },
             {
@@ -2913,7 +2881,7 @@
                 "response": "$\\vec{db} = \\vec{p} - \\vec{k}_v$"
             },
             {
-                "cue": "Stückdeckungsbeitrag",
+                "cue": "Deckungsbeitrag",
                 "response": "$DB = \\vec{db} \\cdot \\vec{m} = E - K_v$"
             },
             {
@@ -2926,27 +2894,27 @@
         "Gebiet": "lineare-algebra",
         "Lernbereich": "mehrstufige-produktionsprozesse",
         "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
-        "Nummer": 7,
-        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__07",
-        "Ich kann": "bei mehrdeutigen Produktionsvektoren verschiedene Kennzahlen minimieren bzw. maximieren.",
+        "Nummer": 5,
+        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__05",
+        "Ich kann": "bei mehrdeutigen Produktionsvektoren den zulässigen Bereich bestimmen und Kennzahlen minimieren bzw. maximieren.",
         "Sammlung": "lagerraeumung-optimierung",
         "Schlagwort": "Lagerräumung optimieren",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-07",
-        "questionOrder": "shuffle",
+        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-05",
+        "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
                 "cue": "1. Schritt",
-                "response": "Kennzahl in Abhängigkeit von $t$ ausdrücken"
+                "response": "alle Komponenten von $\\vec{m}(t) \\geq 0$ → zulässiger Bereich für $t$"
             },
             {
                 "cue": "2. Schritt",
-                "response": "Definitionsbereich von $t$ beachten"
+                "response": "Kennzahl als Funktion von $t$: $a + bt$"
             },
             {
                 "cue": "3. Schritt",
-                "response": "Minimum oder Maximum durch Vergleich der Kennzahl auf dem Definitionsbereich bestimmen"
+                "response": "Optimum am Rand des zulässigen Bereichs, je nach Vorzeichen von $b$"
             }
         ]
     },
@@ -2954,23 +2922,23 @@
         "Gebiet": "lineare-algebra",
         "Lernbereich": "mehrstufige-produktionsprozesse",
         "LernbereichAnzeigename": "Mehrstufige Produktionsprozesse",
-        "Nummer": 8,
-        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__08",
-        "Ich kann": "bei mehrdeutigen Produktionsvektoren und gegebenen Bedingungen konkrete Produktionsvektoren  bestimmen.",
+        "Nummer": 6,
+        "check_id": "lineare-algebra__mehrstufige-produktionsprozesse__06",
+        "Ich kann": "bei mehrdeutigen Produktionsvektoren den Produktionsvektor zu einer Mengen-, Verhältnis- oder Kostenvorgabe bestimmen.",
         "Sammlung": "lagerraeumung-parameter",
         "Schlagwort": "Lagerräumung Parameter",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-08",
+        "skript_anchor": "check-lineare-algebra-mehrstufige-produktionsprozesse-06",
         "questionOrder": "shuffle",
         "tippOrder": "fixed",
         "Tipps": [
             {
                 "cue": "1. Schritt",
-                "response": "gegebene Bedingung als Gleichung in Abhängigkeit von $t$ formulieren"
+                "response": "Vorgabe als Gleichung in $t$, z. B. $m_4 = 2\\cdot m_1$"
             },
             {
                 "cue": "2. Schritt",
-                "response": "nach $t$ auflösen und mit Definitionsbereich abgleichen"
+                "response": "nach $t$ auflösen und mit zulässigem Bereich abgleichen"
             }
         ]
     },

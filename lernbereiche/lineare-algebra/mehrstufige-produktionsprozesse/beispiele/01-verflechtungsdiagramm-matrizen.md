@@ -28,3 +28,11 @@ $$
 **$b$:** In $RZ$ steht $b$ in der 3. Zeile (R3 = Glas) und 1. Spalte (Z1 = Chip). Der Pfeil von R3 nach Z1 im Diagramm zeigt den Wert 1. Also ist $b = 1$.
 
 **$c$:** Der Pfeil mit $c$ führt im Diagramm von Z1 (Chip) nach E2 (Beta). In $ZE$ steht der zugehörige Wert in der 1. Zeile und 2. Spalte. Dort liest man 3 ab. Also ist $c = 3$.
+
+**Frage:** Bestimmen Sie die Anzahl der ME von R2, die für die Herstellung von 1 ME Z2 benötigt werden.
+
+**Lösung:** Zeile = Input R2 (Lithium), Spalte = Output Z2 (Akku): Der Eintrag in der 2. Zeile und 2. Spalte von $RZ$ ist $4$. Für 1 Akku werden **4 ME Lithium** benötigt.
+
+**Frage:** Bestimmen Sie die Anzahl der ME von R2, die für die Herstellung von 1 ME Z1 benötigt werden.
+
+**Lösung:** Der Eintrag in der 2. Zeile und 1. Spalte von $RZ$ ist $0$; im Diagramm führt kein Pfeil von R2 nach Z1. Für einen Chip wird **kein Lithium** benötigt.

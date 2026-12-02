@@ -1,9 +1,10 @@
-"""Check 1: Verflechtungsdiagramm ↔ Produktionsmatrizen.
+"""Check 1: Verflechtungsdiagramm ↔ Produktionsmatrizen, Einträge interpretieren.
 
 Ein Verflechtungsdiagramm (mit Lücken) und die beiden Produktionsmatrizen
 RZ und ZE (ebenfalls mit Lücken) sind gegeben. Jeder gesuchte Wert ist in
 genau einer Darstellung sichtbar und in der anderen als Unbekannte
-markiert. Die Schüler bestimmen die fehlenden Werte.
+markiert. Die Schüler bestimmen die fehlenden Werte und beantworten
+zwei Interpretationsfragen (je ein Eintrag aus RZ und ZE, auch 0 möglich).
 """
 
 import random
@@ -174,6 +175,22 @@ def _create_task(rng, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
     # --- Fragen / Antworten ---
     fragen = [UNKNOWN_LABELS[idx] for idx, *_ in slots]
     antworten = [f"{{1:NUMERICAL:={v}:0}}" for _, _, _, _, v, _ in slots]
+
+    # --- Interpretation: je ein Eintrag aus RZ und ZE, der keine Unbekannte ist ---
+    for name, mat, inp, out in (("rz", rz, "R", "Z"), ("ze", ze, "Z", "E")):
+        frei = [(i, j) for i in range(len(mat)) for j in range(len(mat[0]))
+                if (name, i, j) not in slot_lookup]
+        if not frei:
+            frei = [(i, j) for i in range(len(mat)) for j in range(len(mat[0]))]
+        nullen = [(i, j) for i, j in frei if mat[i][j] == 0]
+        # Ein fehlender Pfeil (Eintrag 0) ist eine typische Stolperstelle
+        i, j = rng.choice(nullen) if nullen and rng.random() < 0.35 else rng.choice(frei)
+        fragen.append(
+            f"Bestimmen Sie die Anzahl der Mengeneinheiten von {inp}{i + 1}, "
+            f"die für die Herstellung von einer Mengeneinheit von {out}{j + 1} "
+            f"benötigt werden."
+        )
+        antworten.append(f"{{1:NUMERICAL:={mat[i][j]}:0}}")
 
     return Task(
         einleitung=einleitung,

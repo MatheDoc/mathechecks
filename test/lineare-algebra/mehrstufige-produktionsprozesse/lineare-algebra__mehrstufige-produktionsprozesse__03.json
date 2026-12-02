@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Welche Beziehung berechnet die Rohstoff-Endprodukt-Matrix?",
-            "antworten": ["\\(RE=RZ\\cdot ZE\\)", "\\(RE=ZE\\cdot RZ\\)", "\\(RE=RZ+ZE\\)", "\\(RE=RZ^{-1}\\cdot ZE\\)"],
-            "fehler": ["Multiplikationsreihenfolge vertauscht", "Produkt durch Addition ersetzt", "RZ unnötig invertiert"]
+            "frage": "Welche Formel liefert den Rohstoffbedarf aus einem gegebenen Endproduktvektor?",
+            "antworten": ["\\(\\vec{r}=RE\\cdot\\vec{m}\\)", "\\(\\vec{r}=\\vec{m}\\cdot RE\\)", "\\(\\vec{r}=RE^{-1}\\cdot\\vec{m}\\)", "\\(\\vec{m}=RE\\cdot\\vec{r}\\)"],
+            "fehler": ["Vektor und Matrix in falscher Reihenfolge multipliziert", "Inverse trotz Richtung Output → Input verwendet", "Input und Output in der Gleichung vertauscht"]
         },
         {
-            "frage": "\\(RE\\) und eine invertierbare Matrix \\(ZE\\) sind gegeben. Wie berechnet man \\(RZ\\)?",
-            "antworten": ["\\(RZ=RE\\cdot ZE^{-1}\\)", "\\(RZ=ZE^{-1}\\cdot RE\\)", "\\(RZ=RE\\cdot ZE\\)", "\\(RZ=RE^{-1}\\cdot ZE\\)"],
-            "fehler": ["Inverse auf der falschen Seite multipliziert", "Ohne Inverse multipliziert", "Falsche Matrix invertiert"]
+            "frage": "Gegeben sind \\(RE=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}\\) und \\(\\vec{m}=\\begin{pmatrix}2\\\\1\\end{pmatrix}\\). Wie groß ist \\(\\vec{r}\\)?",
+            "antworten": ["\\(\\begin{pmatrix}5\\\\3\\end{pmatrix}\\)", "\\(\\begin{pmatrix}4\\\\5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}3\\\\3\\end{pmatrix}\\)", "\\(\\begin{pmatrix}4\\\\3\\end{pmatrix}\\)"],
+            "fehler": ["Spaltenweise statt zeilenweise skalar multipliziert", "Nur die Zeilensummen gebildet", "Beitrag des zweiten Endprodukts zur ersten Rohstoffmenge übersehen"]
         },
         {
-            "frage": "\\(RE\\) und eine invertierbare Matrix \\(RZ\\) sind gegeben. Wie berechnet man \\(ZE\\)?",
-            "antworten": ["\\(ZE=RZ^{-1}\\cdot RE\\)", "\\(ZE=RE\\cdot RZ^{-1}\\)", "\\(ZE=RZ\\cdot RE\\)", "\\(ZE=RZ^{-1}\\cdot RE^{-1}\\)"],
-            "fehler": ["Inverse auf der falschen Seite multipliziert", "Ohne korrekte Umstellung multipliziert", "Beide gegebenen Matrizen invertiert"]
+            "frage": "\\(RE\\) ist quadratisch und invertierbar. Welche Formel liefert bei vollständiger Lagerräumung \\(\\vec{m}\\) aus \\(\\vec{r}\\)?",
+            "antworten": ["\\(\\vec{m}=RE^{-1}\\cdot\\vec{r}\\)", "\\(\\vec{m}=RE\\cdot\\vec{r}\\)", "\\(\\vec{m}=\\vec{r}\\cdot RE^{-1}\\)", "\\(\\vec{r}=RE^{-1}\\cdot\\vec{m}\\)"],
+            "fehler": ["Ohne Inverse multipliziert", "Matrix und Vektor in falscher Reihenfolge multipliziert", "Input und Output vertauscht"]
         },
         {
-            "frage": "\\(RZ\\) hat das Format \\(2\\times3\\), \\(ZE\\) das Format \\(3\\times4\\). Welches Format hat \\(RE\\)?",
-            "antworten": ["\\(2\\times4\\)", "\\(3\\times3\\)", "\\(4\\times2\\)", "\\(2\\times3\\)"],
-            "fehler": ["Innere Dimensionen als Ergebnisformat verwendet", "Zeilen und Spalten des Ergebnisses vertauscht", "Format der ersten Matrix übernommen"]
+            "frage": "\\(ZE\\) ist quadratisch und invertierbar. Welche Formel liefert \\(\\vec{m}\\) aus \\(\\vec{z}\\)?",
+            "antworten": ["\\(\\vec{m}=ZE^{-1}\\cdot\\vec{z}\\)", "\\(\\vec{m}=ZE\\cdot\\vec{z}\\)", "\\(\\vec{z}=ZE^{-1}\\cdot\\vec{m}\\)", "\\(\\vec{m}=RZ^{-1}\\cdot\\vec{z}\\)"],
+            "fehler": ["Ohne Inverse multipliziert", "Input und Output vertauscht", "Falsche Produktionsmatrix gewählt"]
         },
         {
-            "frage": "\\(RZ\\) ist eine invertierbare \\(3\\times3\\)-Matrix und \\(RE\\) eine \\(3\\times2\\)-Matrix. Welches Format hat \\(ZE\\)?",
-            "antworten": ["\\(3\\times2\\)", "\\(2\\times3\\)", "\\(3\\times3\\)", "\\(2\\times2\\)"],
-            "fehler": ["Zeilen und Spalten vertauscht", "Format der invertierten Matrix übernommen", "Nur die Spaltenzahlen berücksichtigt"]
+            "frage": "Gegeben sind \\(RE=\\begin{pmatrix}2&0\\\\0&4\\end{pmatrix}\\) und \\(\\vec{r}=\\begin{pmatrix}6\\\\8\\end{pmatrix}\\). Welcher Produktionsvektor räumt das Lager vollständig?",
+            "antworten": ["\\(\\vec{m}=\\begin{pmatrix}3\\\\2\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}12\\\\32\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}4\\\\4\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}2\\\\3\\end{pmatrix}\\)"],
+            "fehler": ["Mit RE statt mit der Inversen multipliziert", "Rohstoffmengen durch falsche Werte geteilt", "Ergebniskomponenten vertauscht"]
         },
         {
-            "frage": "\\(RE\\) hat das Format \\(3\\times2\\), \\(ZE\\) ist eine invertierbare \\(2\\times2\\)-Matrix. Welches Format hat \\(RZ=RE\\cdot ZE^{-1}\\)?",
-            "antworten": ["\\(3\\times2\\)", "\\(2\\times3\\)", "\\(3\\times3\\)", "\\(2\\times2\\)"],
-            "fehler": ["Ergebnisformat vertauscht", "Äußere Dimension fälschlich verdoppelt", "Format der rechten Matrix übernommen"]
+            "frage": "Für einen Auftrag werden die Rohstoffe \\(\\vec{r}=\\begin{pmatrix}50\\\\30\\end{pmatrix}\\) benötigt, im Lager liegen \\(\\begin{pmatrix}40\\\\35\\end{pmatrix}\\). Welche Mengen müssen nachbestellt werden?",
+            "antworten": ["\\(\\begin{pmatrix}10\\\\0\\end{pmatrix}\\)", "\\(\\begin{pmatrix}-10\\\\5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}10\\\\-5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}40\\\\35\\end{pmatrix}\\)"],
+            "fehler": ["Lager − Bedarf statt Fehlmengen angegeben", "Überschuss als negative Nachbestellung angegeben", "Lagerbestand statt Fehlmenge angegeben"]
         },
         {
-            "frage": "Die erste Zeile von \\(RZ\\) ist \\(\\begin{pmatrix}2&1\\end{pmatrix}\\), die zweite Spalte von \\(ZE\\) ist \\(\\begin{pmatrix}3\\\\4\\end{pmatrix}\\). Wie groß ist \\((RE)_{1,2}\\)?",
-            "antworten": ["\\(10\\)", "\\(7\\)", "\\(11\\)", "\\(24\\)"],
-            "fehler": ["Passende Komponenten nur addiert", "Zweites Produkt mit falschem Faktor berechnet", "Alle vier Zahlen miteinander multipliziert"]
+            "frage": "Wie prüft man, ob der Lagerbestand \\(\\vec{r}_L\\) für einen Auftrag \\(\\vec{m}\\) reicht?",
+            "antworten": ["\\(RE\\cdot\\vec{m}\\) komponentenweise mit \\(\\vec{r}_L\\) vergleichen", "Summe von \\(RE\\cdot\\vec{m}\\) mit Summe von \\(\\vec{r}_L\\) vergleichen", "Prüfen, ob \\(RE\\) invertierbar ist", "\\(\\vec{m}\\) komponentenweise mit \\(\\vec{r}_L\\) vergleichen"],
+            "fehler": ["Engpass einzelner Rohstoffe übersehen", "Invertierbarkeit statt Bedarf geprüft", "Endprodukte direkt mit Rohstoffen verglichen"]
         },
         {
-            "frage": "Für einen Eintrag von \\(RE\\) werden die Beiträge \\(1\\cdot4\\) und \\(2\\cdot1\\) addiert. Welchen Wert hat der Eintrag?",
-            "antworten": ["\\(6\\)", "\\(8\\)", "\\(7\\)", "\\(3\\)"],
-            "fehler": ["Beide Teilprodukte miteinander multipliziert", "Beim zweiten Beitrag Faktoren addiert statt multipliziert", "Nur die beiden Koeffizienten addiert"]
+            "frage": "Die Endprodukte E1, E2, E3 sollen im Verhältnis \\(2:3:1\\) hergestellt werden. Welcher Ansatz passt?",
+            "antworten": ["\\(\\vec{m}=\\begin{pmatrix}2x\\\\3x\\\\x\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}2\\\\3\\\\1\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}x\\\\3x\\\\2x\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}2+x\\\\3+x\\\\1+x\\end{pmatrix}\\)"],
+            "fehler": ["nur eine Verhältniseinheit statt Vielfaches", "Reihenfolge der Verhältniszahlen vertauscht", "Verhältnis additiv statt multiplikativ gedeutet"]
         },
         {
-            "frage": "Welche Reihenfolge bildet fachlich den Weg Endprodukte → Zwischenprodukte → Rohstoffe ab?",
-            "antworten": ["\\(RZ\\cdot ZE\\)", "\\(ZE\\cdot RZ\\)", "\\(RZ^{-1}\\cdot ZE\\)", "\\(ZE^{-1}\\cdot RZ\\)"],
-            "fehler": ["Produktionsstufen in umgekehrter Reihenfolge verknüpft", "Erste Stufe unnötig invertiert", "Zweite Stufe unnötig invertiert"]
+            "frage": "Bei Produktion im Verhältnis beträgt der Rohstoffbedarf \\(\\begin{pmatrix}5x\\\\4x\\end{pmatrix}\\), im Lager liegen \\(\\begin{pmatrix}100\\\\60\\end{pmatrix}\\). Wie groß ist \\(x\\) höchstens?",
+            "antworten": ["\\(15\\)", "\\(20\\)", "\\(35\\)", "\\(160\\)"],
+            "fehler": ["größter statt kleinster Quotient (Engpass übersehen)", "Quotienten addiert", "Lagerbestände addiert"]
         },
         {
-            "frage": "Welche Voraussetzung braucht die Formel \\(ZE=RZ^{-1}\\cdot RE\\)?",
-            "antworten": ["\\(RZ\\) ist invertierbar.", "\\(RZ\\) hat nur nichtnegative Einträge.", "\\(RE\\) ist quadratisch und invertierbar.", "\\(ZE\\) hat gleich viele Zeilen und Spalten."],
-            "fehler": ["Nichtnegativität mit Invertierbarkeit verwechselt", "Falsche Matrix auf Invertierbarkeit geprüft", "Gesuchte statt zu invertierende Matrix geprüft"]
+            "frage": "Für 1 ME E1 und 1 ME E2 werden 2 bzw. 3 ME Z1 benötigt. Vorrätige 100 ME Z1 sollen vollständig verbraucht werden, E1 und E2 im Verhältnis \\(1:1\\). Wie groß ist \\(x\\) in \\(\\vec{m}=\\begin{pmatrix}x\\\\x\\end{pmatrix}\\)?",
+            "antworten": ["\\(20\\)", "\\(50\\)", "\\(500\\)", "\\(40\\)"],
+            "fehler": ["nur den Bedarf von E1 berücksichtigt", "multipliziert statt dividiert", "durch 2,5 statt durch 5 geteilt"]
         }
     ]
 }

@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/beispiele/07-lagerraeumung-optimierung.html
+permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/beispiele/05-lagerraeumung-optimierung.html
 ---
 Gegeben: Der mehrdeutige Produktionsvektor lautet
 

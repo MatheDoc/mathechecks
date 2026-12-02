@@ -20,7 +20,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Beziehung berechnet die Rohstoff-Endprodukt-Matrix?</p>]]></text>
+      <text><![CDATA[<p>Welche Formel liefert den Rohstoffbedarf aus einem gegebenen Endproduktvektor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(RE=RZ\cdot ZE\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{r}=RE\cdot\vec{m}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RE=ZE\cdot RZ\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{r}=\vec{m}\cdot RE\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Multiplikationsreihenfolge vertauscht</p>]]></text>
+        <text><![CDATA[<p>Vektor und Matrix in falscher Reihenfolge multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RE=RZ+ZE\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{r}=RE^{-1}\cdot\vec{m}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produkt durch Addition ersetzt</p>]]></text>
+        <text><![CDATA[<p>Inverse trotz Richtung Output → Input verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RE=RZ^{-1}\cdot ZE\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=RE\cdot\vec{r}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>RZ unnötig invertiert</p>]]></text>
+        <text><![CDATA[<p>Input und Output in der Gleichung vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) und eine invertierbare Matrix \(ZE\) sind gegeben. Wie berechnet man \(RZ\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(RE=\begin{pmatrix}2&1\\0&3\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}2\\1\end{pmatrix}\). Wie groß ist \(\vec{r}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(RZ=RE\cdot ZE^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}5\\3\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RZ=ZE^{-1}\cdot RE\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}4\\5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
+        <text><![CDATA[<p>Spaltenweise statt zeilenweise skalar multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RZ=RE\cdot ZE\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}3\\3\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Inverse multipliziert</p>]]></text>
+        <text><![CDATA[<p>Nur die Zeilensummen gebildet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RZ=RE^{-1}\cdot ZE\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}4\\3\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Matrix invertiert</p>]]></text>
+        <text><![CDATA[<p>Beitrag des zweiten Endprodukts zur ersten Rohstoffmenge übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) und eine invertierbare Matrix \(RZ\) sind gegeben. Wie berechnet man \(ZE\)?</p>]]></text>
+      <text><![CDATA[<p>\(RE\) ist quadratisch und invertierbar. Welche Formel liefert bei vollständiger Lagerräumung \(\vec{m}\) aus \(\vec{r}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(ZE=RZ^{-1}\cdot RE\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=RE^{-1}\cdot\vec{r}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(ZE=RE\cdot RZ^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=RE\cdot\vec{r}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
+        <text><![CDATA[<p>Ohne Inverse multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(ZE=RZ\cdot RE\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\vec{r}\cdot RE^{-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne korrekte Umstellung multipliziert</p>]]></text>
+        <text><![CDATA[<p>Matrix und Vektor in falscher Reihenfolge multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(ZE=RZ^{-1}\cdot RE^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{r}=RE^{-1}\cdot\vec{m}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide gegebenen Matrizen invertiert</p>]]></text>
+        <text><![CDATA[<p>Input und Output vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RZ\) hat das Format \(2\times3\), \(ZE\) das Format \(3\times4\). Welches Format hat \(RE\)?</p>]]></text>
+      <text><![CDATA[<p>\(ZE\) ist quadratisch und invertierbar. Welche Formel liefert \(\vec{m}\) aus \(\vec{z}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\times4\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=ZE^{-1}\cdot\vec{z}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\times3\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=ZE\cdot\vec{z}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Innere Dimensionen als Ergebnisformat verwendet</p>]]></text>
+        <text><![CDATA[<p>Ohne Inverse multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\times2\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{z}=ZE^{-1}\cdot\vec{m}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen und Spalten des Ergebnisses vertauscht</p>]]></text>
+        <text><![CDATA[<p>Input und Output vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\times3\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=RZ^{-1}\cdot\vec{z}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Format der ersten Matrix übernommen</p>]]></text>
+        <text><![CDATA[<p>Falsche Produktionsmatrix gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RZ\) ist eine invertierbare \(3\times3\)-Matrix und \(RE\) eine \(3\times2\)-Matrix. Welches Format hat \(ZE\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(RE=\begin{pmatrix}2&0\\0&4\end{pmatrix}\) und \(\vec{r}=\begin{pmatrix}6\\8\end{pmatrix}\). Welcher Produktionsvektor räumt das Lager vollständig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\times2\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}3\\2\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\times3\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}12\\32\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilen und Spalten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Mit RE statt mit der Inversen multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\times3\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}4\\4\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Format der invertierten Matrix übernommen</p>]]></text>
+        <text><![CDATA[<p>Rohstoffmengen durch falsche Werte geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\times2\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}2\\3\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Spaltenzahlen berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Ergebniskomponenten vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) hat das Format \(3\times2\), \(ZE\) ist eine invertierbare \(2\times2\)-Matrix. Welches Format hat \(RZ=RE\cdot ZE^{-1}\)?</p>]]></text>
+      <text><![CDATA[<p>Für einen Auftrag werden die Rohstoffe \(\vec{r}=\begin{pmatrix}50\\30\end{pmatrix}\) benötigt, im Lager liegen \(\begin{pmatrix}40\\35\end{pmatrix}\). Welche Mengen müssen nachbestellt werden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\times2\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}10\\0\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\times3\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}-10\\5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ergebnisformat vertauscht</p>]]></text>
+        <text><![CDATA[<p>Lager − Bedarf statt Fehlmengen angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\times3\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}10\\-5\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Äußere Dimension fälschlich verdoppelt</p>]]></text>
+        <text><![CDATA[<p>Überschuss als negative Nachbestellung angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\times2\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}40\\35\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Format der rechten Matrix übernommen</p>]]></text>
+        <text><![CDATA[<p>Lagerbestand statt Fehlmenge angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die erste Zeile von \(RZ\) ist \(\begin{pmatrix}2&1\end{pmatrix}\), die zweite Spalte von \(ZE\) ist \(\begin{pmatrix}3\\4\end{pmatrix}\). Wie groß ist \((RE)_{1,2}\)?</p>]]></text>
+      <text><![CDATA[<p>Wie prüft man, ob der Lagerbestand \(\vec{r}_L\) für einen Auftrag \(\vec{m}\) reicht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(10\)</p>]]></text>
+      <text><![CDATA[<p>\(RE\cdot\vec{m}\) komponentenweise mit \(\vec{r}_L\) vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7\)</p>]]></text>
+      <text><![CDATA[<p>Summe von \(RE\cdot\vec{m}\) mit Summe von \(\vec{r}_L\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Passende Komponenten nur addiert</p>]]></text>
+        <text><![CDATA[<p>Engpass einzelner Rohstoffe übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(11\)</p>]]></text>
+      <text><![CDATA[<p>Prüfen, ob \(RE\) invertierbar ist</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweites Produkt mit falschem Faktor berechnet</p>]]></text>
+        <text><![CDATA[<p>Invertierbarkeit statt Bedarf geprüft</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(24\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}\) komponentenweise mit \(\vec{r}_L\) vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle vier Zahlen miteinander multipliziert</p>]]></text>
+        <text><![CDATA[<p>Endprodukte direkt mit Rohstoffen verglichen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für einen Eintrag von \(RE\) werden die Beiträge \(1\cdot4\) und \(2\cdot1\) addiert. Welchen Wert hat der Eintrag?</p>]]></text>
+      <text><![CDATA[<p>Die Endprodukte E1, E2, E3 sollen im Verhältnis \(2:3:1\) hergestellt werden. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}2x\\3x\\x\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}2\\3\\1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Teilprodukte miteinander multipliziert</p>]]></text>
+        <text><![CDATA[<p>nur eine Verhältniseinheit statt Vielfaches</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}x\\3x\\2x\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim zweiten Beitrag Faktoren addiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Reihenfolge der Verhältniszahlen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}2+x\\3+x\\1+x\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die beiden Koeffizienten addiert</p>]]></text>
+        <text><![CDATA[<p>Verhältnis additiv statt multiplikativ gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Reihenfolge bildet fachlich den Weg Endprodukte → Zwischenprodukte → Rohstoffe ab?</p>]]></text>
+      <text><![CDATA[<p>Bei Produktion im Verhältnis beträgt der Rohstoffbedarf \(\begin{pmatrix}5x\\4x\end{pmatrix}\), im Lager liegen \(\begin{pmatrix}100\\60\end{pmatrix}\). Wie groß ist \(x\) höchstens?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(RZ\cdot ZE\)</p>]]></text>
+      <text><![CDATA[<p>\(15\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(ZE\cdot RZ\)</p>]]></text>
+      <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produktionsstufen in umgekehrter Reihenfolge verknüpft</p>]]></text>
+        <text><![CDATA[<p>größter statt kleinster Quotient (Engpass übersehen)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RZ^{-1}\cdot ZE\)</p>]]></text>
+      <text><![CDATA[<p>\(35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Stufe unnötig invertiert</p>]]></text>
+        <text><![CDATA[<p>Quotienten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(ZE^{-1}\cdot RZ\)</p>]]></text>
+      <text><![CDATA[<p>\(160\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweite Stufe unnötig invertiert</p>]]></text>
+        <text><![CDATA[<p>Lagerbestände addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Voraussetzung braucht die Formel \(ZE=RZ^{-1}\cdot RE\)?</p>]]></text>
+      <text><![CDATA[<p>Für 1 ME E1 und 1 ME E2 werden 2 bzw. 3 ME Z1 benötigt. Vorrätige 100 ME Z1 sollen vollständig verbraucht werden, E1 und E2 im Verhältnis \(1:1\). Wie groß ist \(x\) in \(\vec{m}=\begin{pmatrix}x\\x\end{pmatrix}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(RZ\) ist invertierbar.</p>]]></text>
+      <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RZ\) hat nur nichtnegative Einträge.</p>]]></text>
+      <text><![CDATA[<p>\(50\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nichtnegativität mit Invertierbarkeit verwechselt</p>]]></text>
+        <text><![CDATA[<p>nur den Bedarf von E1 berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(RE\) ist quadratisch und invertierbar.</p>]]></text>
+      <text><![CDATA[<p>\(500\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Matrix auf Invertierbarkeit geprüft</p>]]></text>
+        <text><![CDATA[<p>multipliziert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(ZE\) hat gleich viele Zeilen und Spalten.</p>]]></text>
+      <text><![CDATA[<p>\(40\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesuchte statt zu invertierende Matrix geprüft</p>]]></text>
+        <text><![CDATA[<p>durch 2,5 statt durch 5 geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>

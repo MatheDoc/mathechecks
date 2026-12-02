@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/beispiele/03-bestimmung-produktionsmatrizen.html
+permalink: /lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/beispiele/02-bestimmung-produktionsmatrizen.html
 ---
 Gegeben:
 
