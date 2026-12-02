@@ -22,6 +22,7 @@ from manim import (
     MathTex,
     Mobject,
     RoundedRectangle,
+    Transform,
     TransformFromCopy,
     VGroup,
     interpolate_color,
@@ -236,12 +237,9 @@ class MCSzene(VoiceoverScene):
         if farben is None:
             farben = {j: t.HERVOR for j in range(zeile)}
         oben, mitte, strich, unten = rechnung = matrix.nebenrechnung(y, zeile, faktor, basis, farben)
-        neu = [a - faktor * b for a, b in zip(matrix.werte[zeile], matrix.werte[basis])]
+        neu = matrix.ergebnis(matrix.werte[zeile], faktor, matrix.werte[basis])
         with self.sprich(sprechtext):
-            self.play(
-                matrix.umformung(zeile, matrix.zeilenname(zeile) + "-" + matrix.vielfaches(faktor, basis)),
-                run_time=0.5,
-            )
+            self.play(matrix.umformung(zeile, matrix.umformungstext(zeile, faktor, basis)), run_time=0.5)
             self.play(TransformFromCopy(matrix.zeile(zeile), oben[0]), FadeIn(oben[1]), run_time=0.7)
             self.play(FadeIn(mitte, shift=0.15 * DOWN), run_time=0.5)
             self.warte_bis(0.7)
@@ -251,6 +249,41 @@ class MCSzene(VoiceoverScene):
             matrix.umformen(zeile, neu, farben), matrix.benennen(zeile), FadeOut(rechnung, shift=0.25 * UP),
             run_time=0.8,
         )
+
+    def umformungen(
+        self,
+        matrix: ErweiterteMatrix,
+        schritte: Sequence[tuple[int, int] | tuple[int, int, int]],
+        sprechtext: str,
+        farben: dict[int, dict[int, str]] | None = None,
+        beginn: float = 0.3,
+    ) -> None:
+        """Mehrere Zeilenumformungen auf einmal, ohne Nebenrechnung (Gauß-Jordan).
+
+        schritte: (zeile, faktor, basis) für „zeile − faktor · basis“ oder (zeile, faktor) für „zeile · faktor“.
+        Alle beziehen sich auf den Stand vor dem Schritt. Eine Kopie der Basiszeile wandert in die Zielzeile, dann
+        stehen dort die neuen Werte. farben: je Zeile die Spalten, die danach gefärbt sind (etwa die neue Null).
+        beginn: Anteil des Sprechtexts, bis die Zeilen umgeformt werden.
+        """
+        vorher = [list(werte) for werte in matrix.werte]
+        notizen, wanderer, neu = [], [], []
+        for schritt in schritte:
+            zeile, faktor, *basis = schritt
+            b = basis[0] if basis else None
+            notizen.append(matrix.umformung(zeile, matrix.umformungstext(zeile, faktor, b)))
+            neu.append((zeile, matrix.ergebnis(vorher[zeile], faktor, vorher[b] if b is not None else None)))
+            if b is not None:
+                kopie = matrix.zeile(b).copy().set_color(t.HERVOR)
+                ziel = kopie.copy().set_y(matrix.eintraege[zeile][0].get_y()).set_opacity(0)
+                wanderer.append(Transform(kopie, ziel, remover=True))
+        with self.sprich(sprechtext):
+            self.play(*notizen, run_time=0.5)
+            self.warte_bis(beginn)
+            if wanderer:
+                self.play(*wanderer, run_time=0.8)
+            self.play(*[matrix.umformen(zeile, werte, (farben or {}).get(zeile)) for zeile, werte in neu], run_time=0.7)
+        self.wait(0.3)
+        self.play(*[matrix.benennen(zeile) for zeile, _ in neu], run_time=0.4)
 
     # ---------- Ton ----------
     @contextmanager

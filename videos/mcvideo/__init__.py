@@ -5,6 +5,7 @@ from .bausteine import (
     Dezimalzahl,
     ErweiterteMatrix,
     Histogramm,
+    Matrix,
     Parameterterm,
     Phasenstrahl,
     Punktefeld,
@@ -36,6 +37,7 @@ from .bausteine import (
     welle,
     wortlaut,
     zeichnen,
+    zeile_mal_spalte,
 )
 from .szene import MCSzene
 
@@ -45,6 +47,7 @@ __all__ = [
     "ErweiterteMatrix",
     "Histogramm",
     "MCSzene",
+    "Matrix",
     "Parameterterm",
     "Phasenstrahl",
     "Punktefeld",
@@ -77,4 +80,5 @@ __all__ = [
     "welle",
     "wortlaut",
     "zeichnen",
+    "zeile_mal_spalte",
 ]

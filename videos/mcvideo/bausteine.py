@@ -1083,10 +1083,12 @@ class Tilgungsplan(VGroup):
 
 
 class ErweiterteMatrix(VGroup):
-    """Erweiterte Koeffizientenmatrix (A | b). Rechts stehen die Zeilennamen I, II, III und die Umformungen.
+    """Erweiterte Koeffizientenmatrix (A | b) oder (A | E). Rechts stehen die Zeilennamen I, II, III und die Umformungen.
 
     breiteste_umformung: längste Umformung des Videos als TeX. Sie reserviert rechts Platz, damit
     die Matrix beim Einpassen nicht zu groß wird.
+    links: Anzahl der Spalten vor dem Strich; ohne Angabe steht nur die letzte Spalte rechts (LGS).
+    Für (A | E) einer 3×3-Matrix also links=3.
     """
 
     NAMEN = ("I", "II", "III", "IV", "V")
@@ -1098,13 +1100,15 @@ class ErweiterteMatrix(VGroup):
         groesse: float = t.S_FORMEL,
         spalte: float = 1.0,
         zeile: float = 0.95,
+        links: int | None = None,
     ) -> None:
         super().__init__()
         self._groesse = groesse
         self._spalte = spalte
         self.werte = [list(werte) for werte in zeilen]  # aktueller Stand, umformen() hält ihn mit
         anzahl = len(zeilen[0])
-        xs = [j * spalte for j in range(anzahl - 1)] + [(anzahl - 1) * spalte + 0.3]
+        self.links = anzahl - 1 if links is None else links
+        xs = [j * spalte + (0.3 if j >= self.links else 0) for j in range(anzahl)]
         ys = [-i * zeile for i in range(len(zeilen))]
         self.eintraege = [
             [formel(_zahl(wert), groesse=groesse).move_to([x, y, 0]) for wert, x in zip(werte, xs)]
@@ -1116,7 +1120,7 @@ class ErweiterteMatrix(VGroup):
             ArcBetweenPoints(np.array([links, oben, 0]), np.array([links, unten, 0]), angle=0.6),
             ArcBetweenPoints(np.array([rechts, unten, 0]), np.array([rechts, oben, 0]), angle=0.6),
         ).set_stroke(t.TEXT, width=3.5)
-        mitte = (xs[-2] + xs[-1]) / 2
+        mitte = (xs[self.links - 1] + xs[self.links]) / 2
         self.strich = Line([mitte, oben - 0.12, 0], [mitte, unten + 0.12, 0], color=t.ACHSE, stroke_width=2.5)
         self.namen = [
             formel(self.zeilenname(i), groesse=0.8 * groesse, farbe=t.TEXT_LEISE).move_to([rechts + 0.5, y, 0], aligned_edge=LEFT)
@@ -1176,6 +1180,34 @@ class ErweiterteMatrix(VGroup):
     def vielfaches(cls, faktor: int, i: int) -> str:
         """Vielfaches der Zeile i als TeX, etwa „4·I“; der Faktor 1 entfällt."""
         return (rf"{faktor}\cdot" if faktor != 1 else "") + cls.zeilenname(i)
+
+    @classmethod
+    def umformungstext(cls, zeile: int, faktor: int, basis: int | None = None) -> str:
+        """Umformung als TeX: „II−2·I“ für zeile − faktor·basis (negativer Faktor: „I+8·III“);
+        ohne basis die Multiplikation der Zeile mit faktor, etwa „·(−1)“."""
+        if basis is None:
+            return rf"\cdot({faktor})" if faktor < 0 else rf"\cdot {faktor}"
+        zeichen = "-" if faktor > 0 else "+"
+        return cls.zeilenname(zeile) + zeichen + cls.vielfaches(abs(faktor), basis)
+
+    @staticmethod
+    def ergebnis(oben: list, faktor: int, basis: list | None = None) -> list:
+        """Neue Zeile nach umformungstext(): oben − faktor·basis, ohne basis faktor·oben."""
+        if basis is None:
+            return [faktor * a for a in oben]
+        return [a - faktor * b for a, b in zip(oben, basis)]
+
+    def links_block(self) -> VGroup:
+        """Einträge vor dem Strich (bei (A | E) die Matrix A)."""
+        return VGroup(*[eintrag for werte in self.eintraege for eintrag in werte[:self.links]])
+
+    def rechts_block(self) -> VGroup:
+        """Einträge hinter dem Strich (bei (A | E) am Ende die Inverse)."""
+        return VGroup(*[eintrag for werte in self.eintraege for eintrag in werte[self.links:]])
+
+    def entfaerben(self) -> Animation:
+        """Alle Einträge wieder in der Grundfarbe."""
+        return AnimationGroup(*[eintrag.animate.set_color(t.TEXT) for werte in self.eintraege for eintrag in werte])
 
     def gleichungen(self, groesse: float = 52, spaltenweise: bool = False) -> VGroup:
         """Das LGS der Matrix als Gleichungen, am Gleichheitszeichen ausgerichtet; Lage wie die Matrix setzen.
@@ -1316,19 +1348,147 @@ class ErweiterteMatrix(VGroup):
         """Schriftliche Rechnung „zeile − faktor · basis“ in den Spalten der Matrix; y ist die Höhe der oberen Zeile.
 
         Ergibt vier Teile: obere Zeile (mit Namen), abgezogene Zeile (mit Minus und Namen), Rechenstrich, Ergebnis.
+        Bei negativem Faktor wird das Vielfache addiert (Plus statt Minus).
         """
         oben = self.werte[zeile]
-        abzug = [faktor * wert for wert in self.werte[basis]]
-        ergebnis = [a - b for a, b in zip(oben, abzug)]
+        abzug = [abs(faktor) * wert for wert in self.werte[basis]]
+        ergebnis = self.ergebnis(oben, faktor, self.werte[basis])
         links, rechts = self.klammern.get_left()[0], self.klammern.get_right()[0]
         y_abzug = y - zeilenabstand
-        minus = self.randnotiz("-", y_abzug, t.TEXT).set_x(links)
+        minus = self.randnotiz("-" if faktor > 0 else "+", y_abzug, t.TEXT).set_x(links)
         return VGroup(
             VGroup(self.zahlenzeile(oben, y, farben), self.randnotiz(self.zeilenname(zeile), y)),
-            VGroup(minus, self.zahlenzeile(abzug, y_abzug), self.randnotiz(self.vielfaches(faktor, basis), y_abzug)),
+            VGroup(minus, self.zahlenzeile(abzug, y_abzug), self.randnotiz(self.vielfaches(abs(faktor), basis), y_abzug)),
             Line([links - 0.15, y_abzug - 0.5, 0], [rechts + 0.15, y_abzug - 0.5, 0], color=t.ACHSE, stroke_width=2.5),
             self.zahlenzeile(ergebnis, y - 2 * zeilenabstand - 0.2, farben),
         )
+
+
+class Matrix(VGroup):
+    """Matrix in runden Klammern; Einträge einzeln ansprechbar (Zeilen, Spalten, Ziffern einsetzen).
+
+    werte: Zahlen oder TeX-Strings (etwa "a_{11}" als Platzhalter). Die Spalten stehen mindestens spalte
+    auseinander und rücken bei breiten Einträgen weiter auseinander.
+    """
+
+    def __init__(
+        self,
+        werte: list[list[float | str]],
+        groesse: float = t.S_FORMEL,
+        spalte: float = 0.9,
+        zeile: float = 0.85,
+        farbe: str = t.TEXT,
+    ) -> None:
+        super().__init__()
+        self._groesse = groesse
+        self.werte = [list(reihe) for reihe in werte]
+        roh = [[formel(self._tex(wert), groesse=groesse, farbe=farbe) for wert in reihe] for reihe in werte]
+        breiten = [max(roh[i][j].width for i in range(len(roh))) for j in range(len(roh[0]))]
+        xs = [0.0]
+        for j in range(1, len(breiten)):
+            xs.append(xs[-1] + max(spalte, (breiten[j - 1] + breiten[j]) / 2 + 0.4))
+        ys = [-i * zeile for i in range(len(roh))]
+        self.eintraege = [[e.move_to([x, y, 0]) for e, x in zip(reihe, xs)] for reihe, y in zip(roh, ys)]
+        oben, unten = ys[0] + 0.5, ys[-1] - 0.5
+        links, rechts = xs[0] - breiten[0] / 2 - 0.3, xs[-1] + breiten[-1] / 2 + 0.3
+        winkel = 0.6 if len(roh) > 1 else 0.9
+        self.klammern = VGroup(
+            ArcBetweenPoints(np.array([links, oben, 0]), np.array([links, unten, 0]), angle=winkel),
+            ArcBetweenPoints(np.array([rechts, unten, 0]), np.array([rechts, oben, 0]), angle=winkel),
+        ).set_stroke(t.TEXT, width=3.5)
+        self._spanne = self._klammerabstand()
+        self.add(self.klammern, *[e for reihe in self.eintraege for e in reihe])
+
+    def _klammerabstand(self) -> float:
+        return self.klammern[1].get_x() - self.klammern[0].get_x()
+
+    def massstab(self) -> float:
+        """Aktuelle Größe im Verhältnis zur Größe beim Anlegen (nach Einpassen kleiner)."""
+        return self._klammerabstand() / self._spanne
+
+    @staticmethod
+    def _tex(wert: float | str) -> str:
+        return wert if isinstance(wert, str) else _zahl(wert)
+
+    @property
+    def m(self) -> int:
+        return len(self.eintraege)
+
+    @property
+    def n(self) -> int:
+        return len(self.eintraege[0])
+
+    def zeile(self, i: int) -> VGroup:
+        return VGroup(*self.eintraege[i])
+
+    def spalte(self, j: int) -> VGroup:
+        return VGroup(*[reihe[j] for reihe in self.eintraege])
+
+    def alle(self) -> VGroup:
+        return VGroup(*[e for reihe in self.eintraege for e in reihe])
+
+    def nummern(self, groesse: float = 30, farbe: str = t.TEXT_LEISE) -> VGroup:
+        """Zeilennummern links neben und Spaltennummern über der Matrix: VGroup(zeilen, spalten)."""
+        s = self.massstab()
+        zeilen = VGroup(*[
+            text(str(i + 1), groesse=groesse * s, farbe=farbe).move_to([self.klammern.get_left()[0] - 0.4 * s, reihe[0].get_y(), 0])
+            for i, reihe in enumerate(self.eintraege)
+        ])
+        spalten = VGroup(*[
+            text(str(j + 1), groesse=groesse * s, farbe=farbe).move_to([e.get_x(), self.klammern.get_top()[1] + 0.3 * s, 0])
+            for j, e in enumerate(self.eintraege[0])
+        ])
+        return VGroup(zeilen, spalten)
+
+    def eintrag_neu(self, i: int, j: int, wert: float | str, farbe: str = t.TEXT) -> MathTex:
+        """Neuer Eintrag an der Stelle (i, j) in passender Größe, noch nicht eingesetzt."""
+        return formel(self._tex(wert), groesse=self._groesse * self.massstab(), farbe=farbe).move_to(self.eintraege[i][j])
+
+    def setze(self, i: int, j: int, wert: float | str, farbe: str = t.TEXT) -> Animation:
+        """Ersetzt den Eintrag (i, j), etwa einen Platzhalter durch die Zahl."""
+        self.werte[i][j] = wert
+        return Transform(self.eintraege[i][j], self.eintrag_neu(i, j, wert, farbe))
+
+
+def zeile_mal_spalte(
+    a: Matrix, i: int, b: Matrix, j: int, groesse: float = 40,
+    farbe_zeile: str = t.ROSE, farbe_spalte: str = t.BLAU, zwischen: bool = False,
+) -> MathTex:
+    """Rechnung „Zeile i von a mal Spalte j von b“ als Formel, etwa 2·1+(−1)·0+3·2=8.
+
+    Faktoren aus der Zeile in farbe_zeile, aus der Spalte in farbe_spalte; das Ergebnis bleibt weiß.
+    Die Formel hat das Attribut quellen: Paare (Eintrag der Matrix, Teil der Formel) für TransformFromCopy,
+    und ergebnis (letzter Teil). zwischen: die einzelnen Produkte vor dem Ergebnis zeigen (2+2+9).
+    """
+    def faktor(wert: float) -> str:
+        return f"({_zahl(wert)})" if wert < 0 else _zahl(wert)
+
+    teile: list[str] = []
+    rollen: list[tuple[str, int]] = []
+    for k in range(a.n):
+        if k:
+            teile.append("+")
+            rollen.append(("op", k))
+        teile += [faktor(a.werte[i][k]), r"\cdot", faktor(b.werte[k][j])]
+        rollen += [("a", k), ("op", k), ("b", k)]
+    produkte = [a.werte[i][k] * b.werte[k][j] for k in range(a.n)]
+    if zwischen:
+        summe = "".join((_zahl(p) if q == 0 else (f"+{_zahl(p)}" if p >= 0 else f"-{_zahl(-p)}")) for q, p in enumerate(produkte))
+        teile += ["=", summe]
+        rollen += [("op", 0), ("op", 0)]
+    teile += ["=", _zahl(sum(produkte))]
+    rollen += [("op", 0), ("erg", 0)]
+    rechnung = formel(*teile, groesse=groesse)
+    rechnung.quellen = []
+    for teil, (rolle, k) in zip(rechnung, rollen):
+        if rolle == "a":
+            teil.set_color(farbe_zeile)
+            rechnung.quellen.append((a.eintraege[i][k], teil))
+        elif rolle == "b":
+            teil.set_color(farbe_spalte)
+            rechnung.quellen.append((b.eintraege[k][j], teil))
+    rechnung.ergebnis = rechnung[-1]
+    return rechnung
 
 
 class Punktefeld(VGroup):
