@@ -12,7 +12,16 @@ def binom_cdf(n: int, p: float, k: int) -> float:
         return 0.0
     if k >= n:
         return 1.0
-    return sum(binom_pmf(n=n, p=p, k=i) for i in range(k + 1))
+    return min(1.0, math.fsum(binom_pmf(n=n, p=p, k=i) for i in range(k + 1)))
+
+
+def binom_sf(n: int, p: float, k: int) -> float:
+    """P(X >= k), direkt als Summe – kein 1 - cdf, damit winzige Werte nicht zu 0 oder -0 kollabieren."""
+    if k <= 0:
+        return 1.0
+    if k > n:
+        return 0.0
+    return min(1.0, math.fsum(binom_pmf(n=n, p=p, k=i) for i in range(k, n + 1)))
 
 
 def prob_exactly(n: int, p: float, k: int) -> float:
@@ -20,11 +29,7 @@ def prob_exactly(n: int, p: float, k: int) -> float:
 
 
 def prob_at_least(n: int, p: float, k: int) -> float:
-    if k <= 0:
-        return 1.0
-    if k > n:
-        return 0.0
-    return 1.0 - binom_cdf(n=n, p=p, k=k - 1)
+    return binom_sf(n=n, p=p, k=k)
 
 
 def prob_less_than(n: int, p: float, k: int) -> float:
@@ -40,13 +45,13 @@ def prob_between_open_closed(n: int, p: float, lower_open: int, upper_closed: in
     end = min(end, n)
     if start > end:
         return 0.0
-    return sum(binom_pmf(n=n, p=p, k=i) for i in range(start, end + 1))
+    return min(1.0, math.fsum(binom_pmf(n=n, p=p, k=i) for i in range(start, end + 1)))
 
 
 def prob_at_most_or_at_least(n: int, p: float, at_most: int, at_least: int) -> float:
     left = binom_cdf(n=n, p=p, k=at_most)
-    right = 1.0 - binom_cdf(n=n, p=p, k=at_least - 1)
-    return left + right
+    right = binom_sf(n=n, p=p, k=at_least)
+    return min(1.0, left + right)
 
 
 def percent_to_threshold_floor(n: int, percent_value: int) -> int:
@@ -83,34 +88,18 @@ def min_successes_for_max_failure_percent(n: int, percent_value: int) -> int:
     return n - max_failures
 
 
-def is_probability_boundary(value: float, epsilon: float = 1e-12) -> bool:
-    return value <= epsilon or value >= (1.0 - epsilon)
+def rounds_to_extreme_without_boundary(value: float, decimals: int = 4) -> bool:
+    """True, wenn der Wert gerundet wie 0 oder 1 aussieht (z. B. 0,0000 oder 1,0000).
 
-
-def rounds_to_extreme_without_boundary(
-    value: float,
-    decimals: int = 4,
-    epsilon: float = 1e-12,
-) -> bool:
-    if is_probability_boundary(value=value, epsilon=epsilon):
-        return False
+    Exakte Randwerte sind nicht ausgenommen: Im Float sind 0 bzw. 1 nicht von
+    winzigen Abweichungen (1e-20) zu unterscheiden, und kein Generator braucht sie.
+    """
     rounded = round(value, decimals)
     return rounded <= 0.0 or rounded >= 1.0
 
 
-def violates_probability_rounding_policy(
-    probabilities: list[float],
-    decimals: int = 4,
-    epsilon: float = 1e-12,
-) -> bool:
-    return any(
-        rounds_to_extreme_without_boundary(
-            value=value,
-            decimals=decimals,
-            epsilon=epsilon,
-        )
-        for value in probabilities
-    )
+def violates_probability_rounding_policy(probabilities: list[float], decimals: int = 4) -> bool:
+    return any(rounds_to_extreme_without_boundary(value=value, decimals=decimals) for value in probabilities)
 
 
 def mix_generator_tasks(generator_classes: list, count: int, seed: int | None) -> list:

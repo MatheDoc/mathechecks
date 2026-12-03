@@ -6,6 +6,7 @@ from aufgaben.core.placeholders import numerical
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.stochastik.binomialverteilung.shared import (
     binom_cdf,
+    binom_sf,
     rounds_to_extreme_without_boundary,
 )
 from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS
@@ -16,12 +17,12 @@ def _alpha_left(n: int, p0: float, k: int) -> float:
 
 
 def _alpha_right(n: int, p0: float, k: int) -> float:
-    return 1.0 - binom_cdf(n=n, p=p0, k=k - 1)
+    return binom_sf(n=n, p=p0, k=k)
 
 
 def _beta_left(n: int, p1: float, k: int) -> float:
     """P(X > k | p1) = 1 - P(X <= k | p1)"""
-    return 1.0 - binom_cdf(n=n, p=p1, k=k)
+    return binom_sf(n=n, p=p1, k=k + 1)
 
 
 def _beta_right(n: int, p1: float, k: int) -> float:

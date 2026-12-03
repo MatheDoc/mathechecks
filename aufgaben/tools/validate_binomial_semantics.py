@@ -85,15 +85,20 @@ def check_percent_failure_boundaries() -> None:
 
 
 def check_rounding_policy() -> None:
-    values_ok = [0.0, 1.0, 0.1234, 0.9998]
+    values_ok = [0.1234, 0.9998, 0.00006]
     if violates_probability_rounding_policy(values_ok, decimals=4):
         raise AssertionError("Rundungspolicy meldet fälschlich einen Verstoß bei gültigen Werten.")
 
     tiny_positive = 0.9**100
     almost_one = 1.0 - tiny_positive
-    values_bad = [tiny_positive, almost_one]
-    if not violates_probability_rounding_policy(values_bad, decimals=4):
-        raise AssertionError("Rundungspolicy erkennt erwarteten Verstoß nicht.")
+    for value in [tiny_positive, almost_one, 0.0, 1.0]:
+        if not violates_probability_rounding_policy([value], decimals=4):
+            raise AssertionError(f"Rundungspolicy erkennt erwarteten Verstoß nicht: {value!r}")
+
+    # Fall aus bereichswahrscheinlichkeiten-berechnung: P(X >= 58), n=91, p=0,21 ist ~1e-20 > 0
+    tail = prob_at_least(n=91, p=0.21, k=58)
+    if not tail > 0.0:
+        raise AssertionError(f"Oberer Rand kollabiert zu {tail!r} statt eines winzigen positiven Werts.")
 
 
 def main() -> None:

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from aufgaben.generators.stochastik.binomialverteilung.shared import (
     binom_cdf,
+    binom_sf,
     rounds_to_extreme_without_boundary,
 )
 from aufgaben.generators.stochastik.binomialverteilung.textbausteine import ScenarioTemplate, SCENARIOS
@@ -73,14 +74,14 @@ def _sample_right_case(rng: random.Random) -> tuple[int, float, int, float]:
         critical = math.ceil(mu + z * sigma)
         critical = max(2, min(n - 1, critical))
 
-        alpha = 1.0 - binom_cdf(n=n, p=p0, k=critical - 1)
+        alpha = binom_sf(n=n, p=p0, k=critical)
         if 0.005 <= alpha <= 0.2 and not rounds_to_extreme_without_boundary(alpha, decimals=4):
             return n, p0, critical, alpha
 
     n = 80
     p0 = 0.35
     critical = 34
-    alpha = 1.0 - binom_cdf(n=n, p=p0, k=critical - 1)
+    alpha = binom_sf(n=n, p=p0, k=critical)
     return n, p0, critical, alpha
 
 
@@ -90,11 +91,11 @@ def _sample_p1_left(rng: random.Random, n: int, p0: float, critical: int) -> tup
         p1 = round(p0 - delta, 2)
         if p1 <= 0.0:
             continue
-        beta = 1.0 - binom_cdf(n=n, p=p1, k=critical)
+        beta = binom_sf(n=n, p=p1, k=critical + 1)
         if 0.05 <= beta <= 0.95 and not rounds_to_extreme_without_boundary(beta, decimals=4):
             return p1, beta
     p1 = max(0.05, round(p0 - 0.10, 2))
-    return p1, 1.0 - binom_cdf(n=n, p=p1, k=critical)
+    return p1, binom_sf(n=n, p=p1, k=critical + 1)
 
 
 def _sample_p1_right(rng: random.Random, n: int, p0: float, critical: int) -> tuple[float, float]:
@@ -200,7 +201,7 @@ def _find_critical_left(n: int, p0: float, alpha_req: float) -> tuple[int, float
 def _find_critical_right(n: int, p0: float, alpha_req: float) -> tuple[int, float] | None:
     """Kleinstes k mit P(X ≥ k; n, p0) ≤ alpha_req."""
     for k in range(1, n + 1):
-        val = 1.0 - binom_cdf(n=n, p=p0, k=k - 1)
+        val = binom_sf(n=n, p=p0, k=k)
         if val <= alpha_req:
             if rounds_to_extreme_without_boundary(val, decimals=4):
                 return None
