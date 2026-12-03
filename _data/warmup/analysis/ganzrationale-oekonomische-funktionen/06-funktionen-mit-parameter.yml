@@ -1,0 +1,150 @@
+# Warm-Up zu Check 06 „Funktionen mit Parameter“ (Ganzrationale ökonomische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__ganzrationale-oekonomische-funktionen__06
+abschluss: '<p>Frag dich bei jeder Teilaufgabe, was bekannt und was gesucht ist: Eine vorgegebene Menge setzt du für $x$ ein und löst nach dem Parameter auf. Beim Einfluss überlegst du, ob der Graph von $G$ höher oder tiefer liegt.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Ein Buchstabe statt einer Zahl'
+    text: '<p>Ein Unternehmen ist alleiniger Anbieter eines Produkts. Seine Kosten hängen vom Rohstoffpreis ab. Deshalb steht in der Kostenfunktion an einer Stelle keine Zahl, sondern der <strong>Parameter</strong> $a$:</p>$$K_a(x)=0{,}5x^3-6x^2+ax+48$$<p>mit $24\le a\le 60$. Der Parameter steht für eine feste Zahl, die nur noch nicht festgelegt ist: Für $a=30$ heißt der Summand $30x$, für $a=45$ heißt er $45x$.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Wie rechnet man damit?'
+        text: '<p>Wie mit einer Zahl. Die Variable bleibt die Menge $x$, abgeleitet wird also nach $x$: Aus $30x$ wird $30$, aus $ax$ wird $a$.</p>$$K_a''(x)=1{,}5x^2-12x+a$$<p><strong>Merke:</strong> Mit einem Parameter rechnest du wie mit einer Zahl. Beim Ableiten fällt nur weg, was kein $x$ enthält.</p>'
+
+  - phase: orientierung
+    titel: 'Was ändert sich, was bleibt?'
+    text: '<p>Der Preis folgt $p(x)=-6x+84$. Damit gehört zu jedem Wert von $a$ auch eine eigene Gewinnfunktion $G_a$. Das Bild zeigt sie für drei Werte von $a$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-0.5x^3+54x-48', name: 'G<sub>30</sub>', xmin: 0, xmax: 10.3, color: '#1f77b4' }
+        - { term: '-0.5x^3+39x-48', name: 'G<sub>45</sub>', xmin: 0, xmax: 9, color: '#ff7f0e' }
+        - { term: '-0.5x^3+24x-48', name: 'G<sub>60</sub>', xmin: 0, xmax: 7.5, color: '#9467bd' }
+      xMin: -0.3
+      xMax: 11
+      yMin: -100
+      yMax: 200
+      xSchritt: 1
+      ySchritt: 40
+      xAchse: 'x in ME'
+      yAchse: 'Gewinn in GE'
+      punkte:
+        - { id: h30, x: 6, y: 168, label: '(6 | 168)', hilfslinie: true, ax: 50, ay: -12 }
+        - { id: h60, x: 4, y: 16, label: '(4 | 16)', hilfslinie: true, ax: 40, ay: 30 }
+        - { id: y0, x: 0, y: -48, label: '(0 | −48)', ax: 60, ay: 14 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was passiert bei größerem Parameter?'
+        text: '<p>Der Rohstoff wird teurer: Bei jeder Menge $x>0$ steigen die Kosten, der Gewinn sinkt. Der Graph liegt deshalb tiefer, und der Hochpunkt wandert nach links unten.</p><p>Von $a=30$ zu $a=60$ sinkt die gewinnmaximale Menge von $6$ auf $4$ ME und der maximale Gewinn von $168$ auf $16$ GE.</p>'
+        zeige: { punkte: [h30, h60] }
+      - typ: auswahl
+        frage: 'Schau dir die ersten Nullstellen an, die Gewinnschwellen. Was passiert mit der Gewinnschwelle, wenn $a$ größer wird?'
+        optionen:
+          - 'Sie nimmt zu.'
+          - 'Sie nimmt ab.'
+          - 'Sie bleibt gleich.'
+        mischen: false
+        korrekt: 0
+        hinweis: 'Vergleiche, wo $G_{30}$ und $G_{60}$ die $x$-Achse zum ersten Mal schneiden.'
+        danach: '<p>Die Gewinnschwelle rückt nach rechts, die Gewinngrenze nach links: Die Gewinnzone wird von beiden Seiten kleiner.</p>'
+      - typ: aufdecken
+        knopf: 'Und was bleibt gleich?'
+        text: '<p>Der Punkt auf der $y$-Achse: Bei $x=0$ spielt $a$ keine Rolle, die Fixkosten bleiben $48$ GE. Gleich bleibt auch jede Kennzahl, in deren Gleichung $a$ nicht vorkommt, etwa Höchstpreis und Sättigungsmenge.</p><p><strong>Merke:</strong> Überlege, ob der Graph bei größerem Parameter höher oder tiefer liegt. Daran siehst du, wohin Hochpunkt und Nullstellen wandern.</p>'
+        zeige: { punkte: [y0] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Gewinnfunktion aufstellen und ableiten'
+    text: '<p>Gegeben sind</p>$$\begin{align*}p(x)&=-6x+84\\ K_a(x)&=0{,}5x^3-6x^2+ax+48\end{align*}$$'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>1. Aufstellen</strong> wie mit festen Zahlen'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}E(x)&=-6x^2+84x\\ G_a(x)&=E(x)-K_a(x)\\ &=-0{,}5x^3+(84-a)x-48\end{align*}$$<p>Die Summanden mit $x$ sind zusammengefasst: $84x-ax=(84-a)x$.</p>'
+      - typ: auswahl
+        frage: '<strong>2. Ableiten</strong> nach $x$: Was wird aus $(84-a)x$?'
+        optionen:
+          - '$84-a$'
+          - '$84$'
+          - '$-x$'
+        korrekt: 0
+        hinweis: 'Die Klammer $84-a$ ist eine feste Zahl vor dem $x$, so wie die $54$ in $54x$.'
+        danach: '$$\begin{align*}G_a''(x)&=-1{,}5x^2+84-a\\ G_a^{\prime\prime}(x)&=-3x\end{align*}$$'
+
+  - phase: vormachen
+    titel: 'Parameter aus einer Bedingung'
+    text: '<p>Die gewinnmaximale Menge soll $5$ ME betragen. Welcher Wert von $a$ gehört dazu?</p>$$G_a''(x)=-1{,}5x^2+84-a$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Gleichung liefert $a$?'
+        optionen:
+          - '$G_a''(5)=0$'
+          - '$G_a(5)=0$'
+          - '$G_5''(x)=0$'
+        korrekt: 0
+        hinweis: 'Für die gewinnmaximale Menge gilt die Bedingung an $G_a''$. Die $5$ ist eine Menge und gehört an die Stelle von $x$.'
+        danach: '<p>Die Bedingung ist dieselbe wie bei festen Zahlen. Nur ist jetzt $x$ bekannt und $a$ gesucht.</p>'
+      - typ: eingabe
+        frage: 'Einsetzen ergibt $$-1{,}5\cdot 5^2+84-a=0$$ Löse nach $a$ auf.'
+        felder:
+          - { label: '$a=$', loesung: 46.5 }
+        hinweis: 'Rechne zuerst $-1{,}5\cdot 25+84$ aus und stelle dann nach $a$ um.'
+        danach: '<p>$46{,}5-a=0$, also $a=46{,}5$. Wegen $G_a^{\prime\prime}(5)=-15&lt;0$ liegt wirklich ein Maximum vor.</p>'
+      - typ: aufdecken
+        frage: 'Andere Vorgaben, gleiche Idee'
+        knopf: 'Ansätze zeigen'
+        text: '<ul><li><strong>bei $x_0$ weder Gewinn noch Verlust:</strong><br>$G_a(x_0)=0$</li><li><strong>Übergang degressiv → progressiv bei $x_0$:</strong><br>$K_a^{\prime\prime}(x_0)=0$</li><li><strong>bei $x_0$ Gewinn:</strong> erst die Grenze aus $G_a(x_0)=0$, dann die Richtung prüfen</li></ul><p>Beispiel: $G_a(6)=348-6a$ ist null für $a=58$ und positiv für $a&lt;58$. Bei $6$ ME gibt es also nur für $a&lt;58$ Gewinn.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Was ist bekannt, was gesucht?'
+    text: '<p>Ein anderes Unternehmen ist ebenfalls alleiniger Anbieter. Hier hängt der Höchstpreis von der Marktlage ab:</p>$$p_c(x)=-4x+c$$<p>mit $40\le c\le 80$. Ordne jeder Aufgabe ihren Ansatz zu. Achte darauf, ob eine Menge oder ein Wert von $c$ vorgegeben ist.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Aufgabe'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: 'gewinnmaximale Menge soll $6$ ME betragen', rechts: '$G_c''(6)=0$' }
+          - { links: 'bei $2$ ME weder Gewinn noch Verlust', rechts: '$G_c(2)=0$' }
+          - { links: 'gewinnmaximale Menge für $c=50$', rechts: '$G_{50}''(x)=0$' }
+          - { links: 'Sättigungsmenge in Abhängigkeit von $c$', rechts: '$p_c(x)=0$' }
+
+  - phase: mitmachen
+    titel: 'Jetzt rechnest du'
+    text: '<p>Für dieses Unternehmen gilt mit $40\le c\le 80$:</p>$$\begin{align*}p_c(x)&=-4x+c\\ G_c(x)&=-0{,}5x^3+2x^2+(c-30)x-40\end{align*}$$'
+    schritte:
+      - typ: eingabe
+        frage: '<strong>Gewinnmaximale Menge $6$ ME</strong> – der Ansatz steht da: $G_c''(6)=0$'
+        felder:
+          - { label: '$c=$', loesung: 60 }
+        hinweis: 'Leite zuerst nach $x$ ab, aus $(c-30)x$ wird $c-30$. Setze dann $x=6$ ein.'
+        danach: '<p>$-54+24+c-30=0$, also $c=60$. $G_c^{\prime\prime}(6)=-14&lt;0$ bestätigt das Maximum.</p>'
+      - typ: eingabe
+        frage: '<strong>Weder Gewinn noch Verlust bei $2$ ME</strong> – jetzt ohne Vorgabe.'
+        felder:
+          - { label: '$c=$', loesung: 48 }
+        hinweis: 'Setze $x=2$ in $G_c$ ein und löse $G_c(2)=0$ nach $c$ auf.'
+        danach: '<p>$G_c(2)=2c-96$, und das ist null für $c=48$.</p>'
+      - typ: auswahl
+        frage: '<strong>Gewinn bei $2$ ME:</strong> Für welche Werte von $c$ wird er erzielt?'
+        optionen:
+          - 'für $c&lt;48$'
+          - 'für $c>48$'
+        mischen: false
+        korrekt: 1
+        hinweis: 'Ein größeres $c$ bedeutet bei jeder Menge einen höheren Preis.'
+        danach: '<p>$G_c(2)=2c-96$ ist positiv für $c>48$. Im Zweifel hilft ein Testwert: $G_{60}(2)=24>0$.</p>'
+      - typ: auswahl
+        frage: '<strong>Einfluss:</strong> Wie verändert sich die Gewinnschwelle, wenn $c$ größer wird?'
+        optionen:
+          - 'Zunahme'
+          - 'Abnahme'
+          - 'keine Änderung'
+        mischen: false
+        korrekt: 1
+        hinweis: 'Bei größerem $c$ ist der Gewinn bei jeder Menge $x>0$ höher, der Graph von $G_c$ liegt also höher. Wohin rückt dann die erste Nullstelle?'
+        danach: '<p>Die Gewinnzone wird größer: Die Gewinnschwelle nimmt ab, Gewinngrenze und maximaler Gewinn nehmen zu. Die Fixkosten bleiben $40$ GE.</p>'
