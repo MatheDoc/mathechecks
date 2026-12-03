@@ -9,6 +9,7 @@
 import { buildGraphFigure } from "../visuals/graph.js";
 import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
+import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261127-theme-live-switch";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
@@ -586,6 +587,125 @@ function createProductVisual(spec) {
   };
 }
 
+// Verflechtungsdiagramm eines zweistufigen Prozesses, optional mit den beiden Produktionsmatrizen darunter.
+// stufe1/stufe2: Pfeile [von, nach, wert] (Indizes ab 0); ohne Pfeil ist der Matrixeintrag 0.
+// luecken ersetzen einen Wert im Diagramm oder in der Matrix durch einen Namen, bis zeige.loese ihn einsetzt.
+// zeige.markiere [[stufe, von, nach] …] hebt Pfeil, Knoten und Matrixeintrag hervor ([] hebt auf),
+// zeige.nur ("diagramm" oder "matrix") beschränkt das auf eine Darstellung, zeige.matrizen blendet die Matrizen ein.
+function createFlowVisual(spec) {
+  const stufen = spec.stufen || [[], [], []];
+  const kanten = [spec.stufe1 || [], spec.stufe2 || []];
+  const key = (stufe, von, nach) => `${stufe}:${von}:${nach}`;
+  const luecken = new Map((spec.luecken || []).map((luecke) => [key(luecke.stufe, luecke.von, luecke.nach), luecke]));
+  const geloest = new Set();
+  const state = {
+    markiere: [],
+    nur: null,
+    matrizen: Array.isArray(spec.matrizen) && spec.matrizen_zeigen !== false,
+  };
+
+  const node = el("div", "cw-verflechtung");
+  const plot = el("div", "cw-plot cw-plot--verflechtung");
+  const matrixBox = el("div", "cw-verflechtung__matrizen");
+  matrixBox.hidden = true;
+  node.append(plot, matrixBox);
+  let matrixCells = null;
+
+  const offeneLuecke = (stufe, von, nach, ort) => {
+    const luecke = luecken.get(key(stufe, von, nach));
+    return luecke && luecke.ort === ort && !geloest.has(luecke.name) ? luecke : null;
+  };
+  const wert = (stufe, von, nach) => kanten[stufe - 1].find(([i, j]) => i === von && j === nach)?.[2] ?? 0;
+
+  function buildMatrices() {
+    matrixCells = [1, 2].map((stufe) => {
+      const rows = stufen[stufe - 1].map((_, i) => stufen[stufe].map((__, j) => wert(stufe, i, j)));
+      const wrap = el("div", "cw-matrix__wrap");
+      wrap.appendChild(el("span", "cw-matrix__name", spec.matrizen[stufe - 1]));
+      const { table, cells } = buildMatrixTable(rows);
+      wrap.appendChild(table);
+      matrixBox.appendChild(wrap);
+      return cells;
+    });
+    typeset(matrixBox);
+  }
+
+  function syncMatrices() {
+    matrixBox.hidden = !state.matrizen;
+    if (!state.matrizen) return;
+    if (!matrixCells) buildMatrices();
+    const hit = new Set(state.nur === "diagramm" ? [] : state.markiere.map(([s, i, j]) => key(s, i, j)));
+    matrixCells.forEach((cells, index) => cells.forEach((row, i) => row.forEach((td, j) => {
+      const luecke = offeneLuecke(index + 1, i, j, "matrix");
+      td.textContent = luecke ? luecke.name : formatMatrixValue(wert(index + 1, i, j));
+      td.classList.toggle("is-unknown", Boolean(luecke));
+      td.classList.toggle("is-target", hit.has(key(index + 1, i, j)));
+    })));
+  }
+
+  function render() {
+    syncMatrices();
+    if (!node.isConnected || !window.Plotly) return;
+    const beschriftet = (stufe) => ([von, nach, value]) => [
+      von,
+      nach,
+      offeneLuecke(stufe, von, nach, "diagramm")?.name ?? formatMatrixValue(value),
+    ];
+    const figure = buildVerflechtungsdiagrammFigure({
+      rohstoffe: stufen[0],
+      zwischenprodukte: stufen[1],
+      endprodukte: stufen[2],
+      stufe1: kanten[0].map(beschriftet(1)),
+      stufe2: kanten[1].map(beschriftet(2)),
+    });
+    const marks = state.nur === "matrix" ? [] : state.markiere;
+    if (marks.length) {
+      const accent = getComputedStyle(node).getPropertyValue("--cw-accent").trim() || "#e17a13";
+      const hit = new Set(marks.map(([s, i, j]) => key(s, i, j)));
+      // Der Builder legt Linien und Beschriftungen in der Reihenfolge der Pfeile an: erst Stufe 1, dann Stufe 2.
+      const order = [...kanten[0].map(([i, j]) => key(1, i, j)), ...kanten[1].map(([i, j]) => key(2, i, j))];
+      order.forEach((edgeKey, index) => {
+        const on = hit.has(edgeKey);
+        const shape = figure.layout.shapes[index];
+        const annotation = figure.layout.annotations[index];
+        if (!shape || !annotation) return;
+        shape.opacity = on ? 1 : 0.4;
+        annotation.opacity = on ? 1 : 0.6;
+        if (on) {
+          shape.line = { width: 4, color: accent };
+          annotation.bordercolor = accent;
+          annotation.borderwidth = 2;
+        }
+      });
+      const offset = [0, stufen[0].length, stufen[0].length + stufen[1].length];
+      const nodeHit = new Set(marks.flatMap(([s, i, j]) => [offset[s - 1] + i, offset[s] + j]));
+      const marker = figure.data[0].marker;
+      const perNode = (on, off) => figure.data[0].x.map((_, index) => (nodeHit.has(index) ? on : off));
+      marker.opacity = perNode(1, 0.6);
+      marker.line = { width: perNode(4, 2), color: perNode(accent, "gray") };
+    }
+    figure.layout.height = 300;
+    plotlyRender(plot, figure.data, figure.layout);
+  }
+
+  if (state.matrizen) syncMatrices();
+
+  return {
+    node,
+    render,
+    apply(zeige) {
+      if (!zeige) return;
+      if ("markiere" in zeige) {
+        state.markiere = zeige.markiere || [];
+        state.nur = zeige.nur || null;
+      }
+      (zeige.loese || []).forEach((name) => geloest.add(name));
+      if ("matrizen" in zeige) state.matrizen = Boolean(zeige.matrizen) && Array.isArray(spec.matrizen);
+      render();
+    },
+  };
+}
+
 function createListVisual(spec) {
   const node = el("div", "cw-brief");
   if (spec.titel) node.appendChild(el("div", "cw-brief__title", spec.titel));
@@ -638,6 +758,7 @@ function createVisual(spec) {
   if (spec.typ === "zahlenstrahl") return createNumberLineVisual(spec);
   if (spec.typ === "matrix") return createMatrixVisual(spec);
   if (spec.typ === "produkt") return createProductVisual(spec);
+  if (spec.typ === "verflechtung") return createFlowVisual(spec);
   if (spec.typ === "liste") return createListVisual(spec);
   return null;
 }

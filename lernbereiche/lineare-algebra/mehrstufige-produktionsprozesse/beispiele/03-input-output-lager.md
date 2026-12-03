@@ -10,9 +10,9 @@ ZE = \begin{pmatrix} 2 & 3 \\ 1 & 2 \\ 1 & 2 \end{pmatrix}, \quad
 RE = \begin{pmatrix} 13 & 21 \\ 4 & 8 \\ 8 & 15 \end{pmatrix}
 $$
 
-Rohstoffe: R1 (Silizium), R2 (Lithium), R3 (Glas); Zwischenprodukte: Z1 (Chip), Z2 (Akku), Z3 (Display); Endprodukte: E1 (Alpha), E2 (Beta).
+In einem zweistufigen Produktionsprozess werden aus den Rohstoffen R1, R2 und R3 die Zwischenprodukte Z1, Z2 und Z3 und daraus die Endprodukte E1 und E2 hergestellt.
 
-**Frage:** Es sollen 100 ME Alpha und 200 ME Beta produziert werden. Bestimmen Sie die benötigten Rohstoffe.
+**Frage:** Es sollen 100 ME E1 und 200 ME E2 produziert werden. Bestimmen Sie die benötigten Rohstoffe.
 
 **Lösung:** Vom Output zum Input wird multipliziert:
 
@@ -25,9 +25,9 @@ $$
 \end{align*}
 $$
 
-Es werden **5500 ME Silizium**, **2000 ME Lithium** und **3800 ME Glas** benötigt.
+Es werden **5500 ME R1**, **2000 ME R2** und **3800 ME R3** benötigt.
 
-**Frage:** Im Lager liegen 2000 ME Silizium, 800 ME Lithium und 900 ME Glas. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimmen Sie die herstellbaren Zwischenprodukte.
+**Frage:** Im Lager liegen 2000 ME R1, 800 ME R2 und 900 ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimmen Sie die herstellbaren Zwischenprodukte.
 
 **Lösung:** Gesucht ist $\vec{z}$ mit $RZ \cdot \vec{z} = \vec{r}$. Da $RZ$ quadratisch und invertierbar ist:
 
@@ -39,9 +39,9 @@ $$
 \end{align*}
 $$
 
-Es können **300 Chips**, **200 Akkus** und **100 Displays** hergestellt werden.
+Es können **300 ME Z1**, **200 ME Z2** und **100 ME Z3** hergestellt werden.
 
-**Frage:** Für den Auftrag über 100 ME Alpha und 200 ME Beta liegen 6000 ME Silizium, 1800 ME Lithium und 3800 ME Glas im Lager. Bestimmen Sie die Nachbestellmengen.
+**Frage:** Für den Auftrag über 100 ME E1 und 200 ME E2 liegen 6000 ME R1, 1800 ME R2 und 3800 ME R3 im Lager. Bestimmen Sie die Nachbestellmengen.
 
 **Lösung:** Lagerbestand minus Bedarf (Bedarf aus der ersten Frage):
 
@@ -49,9 +49,9 @@ $$
 \begin{pmatrix} 6000 \\ 1800 \\ 3800 \end{pmatrix} - \begin{pmatrix} 5500 \\ 2000 \\ 3800 \end{pmatrix} = \begin{pmatrix} 500 \\ -200 \\ 0 \end{pmatrix}
 $$
 
-Nur die negative Komponente fehlt: Es müssen **200 ME Lithium** nachbestellt werden; Silizium und Glas reichen.
+Nur die negative Komponente fehlt: Es müssen **200 ME R2** nachbestellt werden; R1 und R3 reichen.
 
-**Frage:** Mit demselben Lagerbestand sollen Alpha und Beta im Verhältnis $1:2$ hergestellt werden. Bestimmen Sie die höchstens herstellbaren Mengen.
+**Frage:** Mit demselben Lagerbestand sollen E1 und E2 im Verhältnis $1:2$ hergestellt werden. Bestimmen Sie die höchstens herstellbaren Mengen.
 
 **Lösung:** Ansatz
 
@@ -71,9 +71,9 @@ $$
 55x \leq 6000 \;\Rightarrow\; x \leq 109{,}1, \qquad 20x \leq 1800 \;\Rightarrow\; x \leq 90, \qquad 38x \leq 3800 \;\Rightarrow\; x \leq 100
 $$
 
-Der Engpass ist Lithium, also $x = 90$. Es können höchstens **90 ME Alpha** und **180 ME Beta** hergestellt werden.
+Der Engpass ist R2, also $x = 90$. Es können höchstens **90 ME E1** und **180 ME E2** hergestellt werden.
 
-**Frage:** Von den Chips (Z1) sind noch 1600 ME vorrätig, die vollständig verbraucht werden sollen; Akkus und Displays werden passend hergestellt. Alpha und Beta sollen im Verhältnis $1:1$ produziert werden. Bestimmen Sie die Endproduktmengen.
+**Frage:** Von Z1 sind noch 1600 ME vorrätig, die vollständig verbraucht werden sollen; Z2 und Z3 werden passend hergestellt. E1 und E2 sollen im Verhältnis $1:1$ produziert werden. Bestimmen Sie die Endproduktmengen.
 
 **Lösung:** Ansatz
 
@@ -81,10 +81,10 @@ $$
 \vec{m} = \begin{pmatrix} x \\ x \end{pmatrix}.
 $$
 
-Nur die Chip-Zeile von $ZE$ ist vorgegeben:
+Nur die Z1-Zeile von $ZE$ liefert eine Bedingung:
 
 $$
 2x + 3x = 1600 \quad\Rightarrow\quad x = 320
 $$
 
-Es werden **320 ME Alpha** und **320 ME Beta** produziert.
+Es werden **320 ME E1** und **320 ME E2** produziert.

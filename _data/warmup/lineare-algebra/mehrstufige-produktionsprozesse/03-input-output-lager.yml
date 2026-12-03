@@ -1,0 +1,128 @@
+# Warm-Up zu Check 03 „Input, Output, Lager“ (Mehrstufige Produktionsprozesse)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__mehrstufige-produktionsprozesse__03
+abschluss: '<p>Die Produktionsmatrix rechnet Output in Input um, für die Gegenrichtung brauchst du die Inverse. Lagerbestände vergleichst du Gut für Gut, ein Mengenverhältnis setzt du mit $x$ an. Fehlt die passende Matrix, berechne sie zuerst, zum Beispiel $RE=RZ\cdot ZE$.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Vom Output zum Input'
+    text: '<p>Ein Unternehmen fertigt aus den Rohstoffen R1, R2 und R3 über Zwischenprodukte die Endprodukte E1 und E2. Die Matrix $RE$ gibt an, wie viele ME jedes Rohstoffs in 1 ME eines Endprodukts stecken. Bestellt sind $100$ ME E1 und $200$ ME E2.</p>'
+    visual:
+      typ: produkt
+      a: [[13, 21], [4, 8], [8, 15]]
+      b: [[100], [200]]
+      namen: ['$RE$', '$\vec{m}$', '$\vec{r}$']
+    schritte:
+      - typ: aufdecken
+        frage: 'Wie viel R1 wird gebraucht?'
+        vorher: { markiere: [0, 0], rechnung: true }
+        knopf: 'Ausrechnen'
+        text: '<p>Je ME E1 sind es $13$ ME R1, je ME E2 $21$ ME R1. Für den ganzen Auftrag: $13\cdot 100+21\cdot 200=5500$ ME R1. Das ist Zeile 1 von $RE$ mal Mengenvektor $\vec{m}$.</p>'
+        zeige: { eintraege: [[0, 0]] }
+      - typ: aufdecken
+        frage: 'Alle drei Rohstoffe'
+        knopf: 'Zeigen'
+        text: '$$\vec{r}=RE\cdot\vec{m}$$<p><strong>Merke:</strong> Produktionsmatrix mal Outputvektor ergibt den Inputvektor. Das gilt für jede Stufe: $\vec{z}=ZE\cdot\vec{m}$ und $\vec{r}=RZ\cdot\vec{z}$.</p>'
+        zeige: { alle: true, markiere: null, rechnung: false }
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vom Input zum Output'
+    text: '<p>Im Lager liegen $2000$ ME R1, $800$ ME R2 und $900$ ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden.</p>$$RZ=\begin{pmatrix}5&2&1\\0&4&0\\1&0&6\end{pmatrix},\quad\vec{r}=\begin{pmatrix}2000\\800\\900\end{pmatrix}$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Jetzt ist der Input $\vec{r}$ bekannt und der Output $\vec{z}$ gesucht. Welche Rechnung liefert $\vec{z}$?'
+        optionen:
+          - '$\vec{z}=RZ^{-1}\cdot\vec{r}$'
+          - '$\vec{z}=RZ\cdot\vec{r}$'
+          - '$\vec{z}=\vec{r}\cdot RZ^{-1}$'
+        korrekt: 0
+        hinweis: 'Es gilt weiterhin $RZ\cdot\vec{z}=\vec{r}$. Diese Gleichung wird nach $\vec{z}$ aufgelöst, und $RZ$ steht links von $\vec{z}$.'
+        danach: '$$\begin{align*}RZ\cdot\vec{z}&=\vec{r}\\ \vec{z}&=RZ^{-1}\cdot\vec{r}\end{align*}$$<p>Der Taschenrechner liefert</p>$$\vec{z}=\begin{pmatrix}300\\200\\100\end{pmatrix}$$<p>Es entstehen $300$ ME Z1, $200$ ME Z2 und $100$ ME Z3. Die Matrix selbst rechnet immer nur vom Output zum Input.</p>'
+
+  - phase: vormachen
+    titel: 'Reicht das Lager?'
+    text: '<p>Für den Auftrag über $100$ ME E1 und $200$ ME E2 werden $5500$ ME R1, $2000$ ME R2 und $3800$ ME R3 benötigt. Im Lager liegen $6000$ ME R1, $1800$ ME R2 und $3800$ ME R3.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Vergleiche Rohstoff für Rohstoff: Wie viel muss nachbestellt werden? Trage $0$ ein, wenn der Bestand reicht.'
+        felder:
+          - { label: 'R1:', loesung: 0, einheit: 'ME' }
+          - { label: 'R2:', loesung: 200, einheit: 'ME' }
+          - { label: 'R3:', loesung: 0, einheit: 'ME' }
+        hinweis: 'Rechne Lagerbestand minus Bedarf. Nur wo das Ergebnis negativ ist, fehlt etwas.'
+        danach: '$$\begin{pmatrix}6000\\1800\\3800\end{pmatrix}-\begin{pmatrix}5500\\2000\\3800\end{pmatrix}=\begin{pmatrix}500\\-200\\0\end{pmatrix}$$<p>Nur R2 fehlt: $200$ ME nachbestellen. Der Überschuss bei R1 gleicht das nicht aus.</p>'
+
+  - phase: vormachen
+    titel: 'Produktion im Verhältnis'
+    text: '<p>Mit demselben Lagerbestand ($6000$ ME R1, $1800$ ME R2, $3800$ ME R3) sollen E1 und E2 im Verhältnis $1:2$ hergestellt werden, und zwar so viel wie möglich.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Ansatz mit $x$'
+        knopf: 'Zeigen'
+        text: '<p>Verhältnis $1:2$ heißt: von E2 doppelt so viel wie von E1.</p>$$\vec{m}=\begin{pmatrix}x\\2x\end{pmatrix}$$<p>Der Rohstoffbedarf hängt dann von $x$ ab:</p>$$\begin{align*}RE\cdot\begin{pmatrix}x\\2x\end{pmatrix}&=\begin{pmatrix}13x+42x\\4x+16x\\8x+30x\end{pmatrix}\\&=\begin{pmatrix}55x\\20x\\38x\end{pmatrix}\end{align*}$$'
+      - typ: auswahl
+        frage: 'Der Bedarf darf den Bestand nicht übersteigen: $$\begin{align*}55x&\le 6000\\20x&\le 1800\\38x&\le 3800\end{align*}$$ Das ergibt $x\le 109{,}1$, $x\le 90$ und $x\le 100$. Welches $x$ ist das größte mögliche?'
+        optionen:
+          - '$x=90$'
+          - '$x=100$'
+          - '$x=109$'
+        mischen: false
+        korrekt: 0
+        hinweis: 'Alle drei Bedingungen müssen gleichzeitig gelten.'
+        danach: '<p>Die kleinste Grenze entscheidet. R2 ist der <strong>Engpass</strong>. Mit $x=90$ entstehen höchstens $90$ ME E1 und $180$ ME E2.</p>'
+      - typ: aufdecken
+        frage: 'Variante: Nur ein Bestand ist vorgegeben'
+        knopf: 'Zeigen'
+        text: '<p>Von Z1 sind $1600$ ME vorrätig und sollen vollständig verbraucht werden, alles andere wird passend beschafft. E1 und E2 sollen im Verhältnis $1:1$ entstehen, also $\vec{m}=\begin{pmatrix}x\\x\end{pmatrix}$.</p><p>Dann zählt nur die Zeile von Z1 in $ZE$, sie lautet $(2\;\;3)$. Statt Ungleichungen entsteht eine Gleichung:</p>$$\begin{align*}2x+3x&=1600\\ x&=320\end{align*}$$<p>Es werden je $320$ ME E1 und E2 hergestellt.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Rechnung passt?'
+    text: '<p>Ordne jeder Situation die passende Rechnung zu. Achte auf die Richtung und auf die Stufe.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Situation'
+        titel_rechts: 'Rechnung'
+        paare:
+          - { links: 'Auftrag über Endprodukte, gesucht: Rohstoffe', rechts: '$RE\cdot\vec{m}$' }
+          - { links: 'Auftrag über Endprodukte, gesucht: Zwischenprodukte', rechts: '$ZE\cdot\vec{m}$' }
+          - { links: 'Rohstofflager vollständig zu Zwischenprodukten verarbeiten', rechts: '$RZ^{-1}\cdot\vec{r}$' }
+          - { links: 'Rohstofflager vollständig zu Endprodukten verarbeiten', rechts: '$RE^{-1}\cdot\vec{r}$' }
+        hilfe: 'Ist der Output bekannt, wird mit der Matrix multipliziert. Ist der Input bekannt, mit ihrer Inversen.'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Ein Unternehmen stellt aus den Rohstoffen R1 und R2 die Endprodukte E1 und E2 her.</p>$$RE=\begin{pmatrix}3&2\\1&4\end{pmatrix}$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Es sollen $20$ ME E1 und $10$ ME E2 hergestellt werden. Berechne den Rohstoffbedarf $\vec{r}=RE\cdot\vec{m}$.'
+        felder:
+          - { label: 'R1:', loesung: 80, einheit: 'ME' }
+          - { label: 'R2:', loesung: 60, einheit: 'ME' }
+        hinweis: 'Zeile mal Mengenvektor, für R1 also $3\cdot 20+2\cdot 10$.'
+      - typ: eingabe
+        frage: 'Im Lager liegen $100$ ME R1 und $45$ ME R2. Wie viel muss für diesen Auftrag nachbestellt werden?'
+        felder:
+          - { label: 'R1:', loesung: 0, einheit: 'ME' }
+          - { label: 'R2:', loesung: 15, einheit: 'ME' }
+        hinweis: 'Vergleiche Bedarf ($80$ und $60$ ME) und Bestand für jeden Rohstoff einzeln.'
+      - typ: auswahl
+        frage: 'Neuer Plan: E1 und E2 im Verhältnis $2:1$. Welcher Ansatz passt?'
+        optionen:
+          - '$\vec{m}=\begin{pmatrix}2x\\x\end{pmatrix}$'
+          - '$\vec{m}=\begin{pmatrix}x\\2x\end{pmatrix}$'
+          - '$\vec{m}=\begin{pmatrix}2\\1\end{pmatrix}$'
+        korrekt: 0
+        hinweis: 'Die erste Zahl des Verhältnisses gehört zu E1.'
+        danach: '<p>Der Bedarf ist dann $RE\cdot\begin{pmatrix}2x\\x\end{pmatrix}=\begin{pmatrix}8x\\6x\end{pmatrix}$.</p>'
+      - typ: eingabe
+        frage: 'Im Lager liegen $200$ ME R1 und $90$ ME R2. Wie viele ME können im Verhältnis $2:1$ höchstens hergestellt werden?'
+        felder:
+          - { label: 'E1:', loesung: 30, einheit: 'ME' }
+          - { label: 'E2:', loesung: 15, einheit: 'ME' }
+        hinweis: 'Aus $8x\le 200$ und $6x\le 90$ folgt $x\le 25$ und $x\le 15$. Die kleinere Grenze entscheidet. Danach $x$ in $\vec{m}$ einsetzen.'
+        danach: '<p>R2 ist der Engpass: $x=15$, also $30$ ME E1 und $15$ ME E2.</p>'

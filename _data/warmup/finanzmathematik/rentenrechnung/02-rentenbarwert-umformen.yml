@@ -9,20 +9,20 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Vom Endwert zum Barwert'
-    text: '<p>Der <strong>Rentenbarwert</strong> ist der Wert aller Raten <strong>heute</strong>, zu Beginn der Laufzeit: der Betrag, den man heute einmal anlegen müsste, um am Ende dasselbe Guthaben zu haben.</p><p>Jonas zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € zu $2{,}5\,\%$ ein. Sein Rentenendwert ist $R_3=3\,690{,}75$ €.</p>'
+    text: '<p>Der <strong>Rentenbarwert</strong> ist der Wert aller Raten <strong>heute</strong>, zu Beginn der Laufzeit: der Betrag, den man heute einmal anlegen müsste, um am Ende dasselbe Guthaben zu haben.</p><p>Eine Sparerin zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € zu $2{,}5\,\%$ ein. Ihr Rentenendwert ist $R_3=3\,690{,}75$ €.</p>'
     visual:
       typ: liste
       titel: 'Vom Endwert zum Barwert'
       eintraege:
         - { id: ab, text: 'Endwert abzinsen', gleichung: '$R_0=\dfrac{R_n}{q^n}$' }
-        - { id: bsp, text: 'Jonas', gleichung: '$R_0=\dfrac{3\,690{,}75}{1{,}025^3}\approx 3\,427{,}23$ €' }
+        - { id: bsp, text: 'Sparerin', gleichung: '$R_0=\dfrac{3\,690{,}75}{1{,}025^3}\approx 3\,427{,}23$ €' }
         - { id: fn, text: 'nachschüssig', gleichung: '$R_0=\dfrac{r\cdot(q^n-1)}{q^n\cdot(q-1)}$' }
         - { id: fv, text: 'vorschüssig', gleichung: '$\overline{R}_0=\dfrac{r\cdot q\cdot(q^n-1)}{q^n\cdot(q-1)}$' }
     schritte:
       - typ: aufdecken
         frage: 'Wie kommt man vom Endwert zum Barwert?'
         knopf: 'Abzinsen'
-        text: '<p>Wie bei einer Einmalzahlung in der Zinseszinsrechnung: Der Endwert wird durch $q^n$ geteilt, also $n$ Jahre <strong>abgezinst</strong>. Legt Jonas heute rund $3\,427{,}23$ € an, hat er nach $3$ Jahren ebenfalls $3\,690{,}75$ €.</p>'
+        text: '<p>Wie bei einer Einmalzahlung in der Zinseszinsrechnung: Der Endwert wird durch $q^n$ geteilt, also $n$ Jahre <strong>abgezinst</strong>. Legt sie heute rund $3\,427{,}23$ € an, hat sie nach $3$ Jahren ebenfalls $3\,690{,}75$ €.</p>'
         zeige: { eintraege: [ab, bsp] }
       - typ: aufdecken
         frage: 'Jetzt die Endwertformel für $R_n$ einsetzen.'

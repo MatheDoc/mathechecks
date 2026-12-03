@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Erst die Menge, dann der Preis'
-    text: '<p>Als Monopolist kann Velotec Menge und Preis nicht getrennt festlegen: Zu jeder Menge gehört über $p(x)=-6x+84$ genau ein Preis. Das Diagramm zeigt $p$ und die Gewinnfunktion $G$.</p>'
+    text: '<p>Ein Monopolist kann Menge und Preis nicht getrennt festlegen: Zu jeder Menge gehört über $p(x)=-6x+84$ genau ein Preis. Das Diagramm zeigt $p$ und die Gewinnfunktion $G$.</p>'
     visual:
       typ: graph
       funktionen:
@@ -28,24 +28,24 @@ karten:
         - { id: c, x: 6, y: 48, label: 'C(6 | 48)', hilfslinie: true, ax: 50, ay: -30 }
     schritte:
       - typ: aufdecken
-        knopf: 'Welche Menge wählt Velotec?'
+        knopf: 'Welche Menge wählt der Monopolist?'
         text: '<p>Die Menge mit dem größten Gewinn: den $x$-Wert des Hochpunkts von $G$, also die <strong>gewinnmaximale Menge</strong> $x_{Gmax}=6$ ME.</p>'
         zeige: { punkte: [hp] }
       - typ: auswahl
-        frage: 'Welchen Preis kann Velotec für diese $6$ ME verlangen? Schau im Diagramm nach.'
+        frage: 'Welchen Preis kann er für diese $6$ ME verlangen? Schau im Diagramm nach.'
         optionen:
           - '$48$ GE/ME'
           - '$168$ GE/ME'
           - '$84$ GE/ME'
         korrekt: 0
         hinweis: 'Der Preis steht nicht an $G$, sondern an der Preis-Absatz-Funktion $p$.'
-        danach: '<p>Richtig: $p(6)=48$ ist der <strong>gewinnmaximale Preis</strong>. Menge und Preis zusammen bilden den <strong>Cournotschen Punkt</strong> $C(6\mid 48)$: 600 Anhänger zu je 480 €.</p><p><strong>Merke:</strong> $C\bigl(x_{Gmax}\mid p(x_{Gmax})\bigr)$ liegt auf dem Graphen von $p$, nicht auf dem von $G$.</p>'
+        danach: '<p>Richtig: $p(6)=48$ ist der <strong>gewinnmaximale Preis</strong>. Menge und Preis zusammen bilden den <strong>Cournotschen Punkt</strong> $C(6\mid 48)$.</p><p><strong>Merke:</strong> $C\bigl(x_{Gmax}\mid p(x_{Gmax})\bigr)$ liegt auf dem Graphen von $p$, nicht auf dem von $G$.</p>'
         zeige: { punkte: [c] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Cournotscher Punkt berechnen'
-    text: '<p>Rechnerisch für Velotec mit</p>$$\begin{align*}p(x)&=-6x+84\\ G(x)&=-0{,}5x^3+54x-48\end{align*}$$'
+    text: '<p>Rechnerisch mit</p>$$\begin{align*}p(x)&=-6x+84\\ G(x)&=-0{,}5x^3+54x-48\end{align*}$$'
     schritte:
       - typ: aufdecken
         frage: '<strong>1. Gewinnmaximale Menge</strong>'

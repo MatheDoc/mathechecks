@@ -1,16 +1,22 @@
 """Check 1: Verflechtungsdiagramm ↔ Produktionsmatrizen, Einträge interpretieren.
 
 Ein Verflechtungsdiagramm (mit Lücken) und die beiden Produktionsmatrizen
-RZ und ZE (ebenfalls mit Lücken) sind gegeben. Jeder gesuchte Wert ist in
+der Stufen (ebenfalls mit Lücken) sind gegeben. Jeder gesuchte Wert ist in
 genau einer Darstellung sichtbar und in der anderen als Unbekannte
 markiert. Die Schüler bestimmen die fehlenden Werte und beantworten
-zwei Interpretationsfragen (je ein Eintrag aus RZ und ZE, auch 0 möglich).
+zwei Interpretationsfragen (je ein Eintrag je Stufe, auch 0 möglich).
+
+Güter und Matrizen heißen nach dem Sachkontext (siehe szenarien.py).
 """
 
 import random
 
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
+from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
+    Kontext,
+    kontext_folge,
+)
 
 UNKNOWN_LABELS = {index: label for index, label in enumerate("abcdefgh", 1)}
 
@@ -104,14 +110,7 @@ def _build_edges(mat, matrix_name, n_rows, n_cols, slot_lookup):
     return edges
 
 
-def _join_labels(labels):
-    """'R1, R2 und R3' – deutsche Aufzählung."""
-    if len(labels) <= 1:
-        return labels[0] if labels else ""
-    return ", ".join(labels[:-1]) + " und " + labels[-1]
-
-
-def _create_task(rng, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
+def _create_task(rng, kontext: Kontext, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
     all_nz = nz_rz + nz_ze
     slot_entries = rng.sample(all_nz, NUM_SLOTS)
 
@@ -138,9 +137,10 @@ def _create_task(rng, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
     stufe1 = _build_edges(rz, "rz", nR, nZ, slot_lookup)
     stufe2 = _build_edges(ze, "ze", nZ, nE, slot_lookup)
 
-    r_labels = [f"R{k + 1}" for k in range(nR)]
-    z_labels = [f"Z{k + 1}" for k in range(nZ)]
-    e_labels = [f"E{k + 1}" for k in range(nE)]
+    s1, s2, s3 = kontext.stufen
+    r_labels = s1.namen(nR)
+    z_labels = s2.namen(nZ)
+    e_labels = s3.namen(nE)
 
     visual = {
         "type": "plot",
@@ -158,17 +158,15 @@ def _create_task(rng, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
     rz_tex = _latex_matrix(rz, "rz", slot_lookup)
     ze_tex = _latex_matrix(ze, "ze", slot_lookup)
 
+    name_rz, name_ze = kontext.matrix("RZ"), kontext.matrix("ZE")
     einleitung = (
-        f"In einem zweistufigen Produktionsprozess werden "
-        f"die Rohstoffe {_join_labels(r_labels)} "
-        f"zu den Zwischenprodukten {_join_labels(z_labels)} verarbeitet, "
-        f"aus denen die Endprodukte {_join_labels(e_labels)} hergestellt werden.\n\n"
-        f"Das Verflechtungsdiagramm und die Produktionsmatrizen "
-        f"enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. "
+        f"{kontext.prozess_text(nR, nZ, nE)}\n\n"
+        f"Das Verflechtungsdiagramm und die Produktionsmatrizen ${name_rz}$ und "
+        f"${name_ze}$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. "
         f"Bestimmen Sie die fehlenden Werte.\n\n"
         f"$$\n"
-        f"RZ = \\begin{{pmatrix}} {rz_tex} \\end{{pmatrix}}, \\quad "
-        f"ZE = \\begin{{pmatrix}} {ze_tex} \\end{{pmatrix}}\n"
+        f"{name_rz} = \\begin{{pmatrix}} {rz_tex} \\end{{pmatrix}}, \\quad "
+        f"{name_ze} = \\begin{{pmatrix}} {ze_tex} \\end{{pmatrix}}\n"
         f"$$"
     )
 
@@ -176,8 +174,8 @@ def _create_task(rng, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
     fragen = [UNKNOWN_LABELS[idx] for idx, *_ in slots]
     antworten = [f"{{1:NUMERICAL:={v}:0}}" for _, _, _, _, v, _ in slots]
 
-    # --- Interpretation: je ein Eintrag aus RZ und ZE, der keine Unbekannte ist ---
-    for name, mat, inp, out in (("rz", rz, "R", "Z"), ("ze", ze, "Z", "E")):
+    # --- Interpretation: je ein Eintrag je Stufe, der keine Unbekannte ist ---
+    for name, mat, inp, out in (("rz", rz, s1, s2), ("ze", ze, s2, s3)):
         frei = [(i, j) for i in range(len(mat)) for j in range(len(mat[0]))
                 if (name, i, j) not in slot_lookup]
         if not frei:
@@ -186,9 +184,8 @@ def _create_task(rng, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
         # Ein fehlender Pfeil (Eintrag 0) ist eine typische Stolperstelle
         i, j = rng.choice(nullen) if nullen and rng.random() < 0.35 else rng.choice(frei)
         fragen.append(
-            f"Bestimmen Sie die Anzahl der Mengeneinheiten von {inp}{i + 1}, "
-            f"die für die Herstellung von einer Mengeneinheit von {out}{j + 1} "
-            f"benötigt werden."
+            f"Bestimmen Sie, wie viele ME von {inp.name(i)} für die Herstellung "
+            f"von 1 ME von {out.name(j)} benötigt werden."
         )
         antworten.append(f"{{1:NUMERICAL:={mat[i][j]}:0}}")
 
@@ -212,10 +209,11 @@ class VerflechtungsdiagrammMatrizenGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        kontexte = kontext_folge(seed, count)
         tasks: list[Task] = []
         seen: set[tuple] = set()
 
-        for _ in range(count):
+        for kontext in kontexte:
             for _ in range(500):
                 result = _generate_scenario(rng)
                 if result is None:
@@ -231,7 +229,7 @@ class VerflechtungsdiagrammMatrizenGenerator(TaskGenerator):
                 seen.add(sig)
 
                 tasks.append(
-                    _create_task(rng, nR, nZ, nE, rz, ze, nz_rz, nz_ze)
+                    _create_task(rng, kontext, nR, nZ, nE, rz, ze, nz_rz, nz_ze)
                 )
                 break
             else:

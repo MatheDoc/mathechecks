@@ -9,16 +9,16 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Die Annuitätenformel'
-    text: '<p>Mara nimmt ein Darlehen von $K_0=60\,000$ € zu $5\,\%$ auf. Sie zahlt jedes Jahr denselben Betrag, die <strong>Annuität</strong> $A$. Darin stecken die Zinsen und die Tilgung: $A=Z_k+T_k$.</p>'
+    text: '<p>Ein Kreditnehmer nimmt ein Darlehen von $K_0=60\,000$ € zu $5\,\%$ auf. Er zahlt jedes Jahr denselben Betrag, die <strong>Annuität</strong> $A$. Darin stecken die Zinsen und die Tilgung: $A=Z_k+T_k$.</p>'
     schritte:
       - typ: aufdecken
-        frage: 'Wie hoch muss $A$ sein, damit Mara nach $10$ Jahren schuldenfrei ist?'
+        frage: 'Wie hoch muss $A$ sein, damit er nach $10$ Jahren schuldenfrei ist?'
         knopf: 'Annuitätenformel zeigen'
         text: '$$\begin{align*}A&=\frac{K_0\cdot q^n\cdot(q-1)}{q^n-1}\\ A&=\frac{60\,000\cdot 1{,}05^{10}\cdot 0{,}05}{1{,}05^{10}-1}\\ &\approx 7\,770{,}27\,\text{€}\end{align*}$$<p>Umgekehrt liefert dieselbe Formel die Darlehenssumme $K_0$, wenn $A$ bekannt ist.</p>'
 
   - phase: orientierung
     titel: 'Laufzeit: erst die Tilgung'
-    text: '<p>Mara könnte auch $9\,000$ € pro Jahr zahlen. Wie lange dauert es dann? In der Annuitätenformel steht $n$ zweimal. Einfacher geht es über die Tilgung.</p>'
+    text: '<p>Er könnte auch $9\,000$ € pro Jahr zahlen. Wie lange dauert es dann? In der Annuitätenformel steht $n$ zweimal. Einfacher geht es über die Tilgung.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Wie hängen Annuität und Tilgung zusammen?'

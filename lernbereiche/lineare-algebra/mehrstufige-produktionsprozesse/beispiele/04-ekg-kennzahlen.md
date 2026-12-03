@@ -62,9 +62,9 @@ $$
 G = DB - K_f = 146600 - 10000 = 136600
 $$
 
-**Frage:** Bei unverändertem Preis von Beta soll der Gewinn 150000 GE betragen. Bestimmen Sie den dafür nötigen Preis von Alpha.
+**Frage:** Bei unverändertem Preis von E2 soll der Gewinn 150000 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1.
 
-**Lösung:** Mit dem gesuchten Preis $p_1$ für Alpha gilt
+**Lösung:** Mit dem gesuchten Preis $p_1$ für E1 gilt
 
 $$
 \begin{align*}
@@ -75,4 +75,4 @@ p_1 &= 634
 \end{align*}
 $$
 
-Alpha muss für **634 GE** je ME verkauft werden.
+E1 muss für **634 GE** je ME verkauft werden.

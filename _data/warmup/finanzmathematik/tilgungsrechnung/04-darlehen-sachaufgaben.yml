@@ -9,22 +9,22 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Vier Fragen, vier Formeln'
-    text: '<p>Mara nimmt für ihr Café ein Annuitätendarlehen über $60\,000$ € zu $5\,\%$ auf. In Sachaufgaben geht es immer um dieselben Größen: Darlehenssumme $K_0$, Zinssatz $p$, Laufzeit $n$ und Annuität $A$. Welche Formel passt, verrät die Frage.</p>'
+    text: '<p>Ein Unternehmen nimmt ein Annuitätendarlehen über $60\,000$ € zu $5\,\%$ auf. In Sachaufgaben geht es immer um dieselben Größen: Darlehenssumme $K_0$, Zinssatz $p$, Laufzeit $n$ und Annuität $A$. Welche Formel passt, verrät die Frage.</p>'
     schritte:
       - typ: aufdecken
-        frage: '<strong>1.</strong> Mara will das Darlehen in $10$ Jahren durch <strong>gleich hohe Jahresraten</strong> tilgen. Wie hoch ist die Rate?'
+        frage: '<strong>1.</strong> Das Unternehmen will das Darlehen in $10$ Jahren durch <strong>gleich hohe Jahresraten</strong> tilgen. Wie hoch ist die Rate?'
         knopf: 'Formel zeigen'
         text: '<p>Gesucht ist die <strong>Annuität $A$</strong> → Annuitätenformel:</p>$$A=\frac{K_0\cdot q^n\cdot(q-1)}{q^n-1}$$'
       - typ: aufdecken
-        frage: '<strong>2.</strong> Mara kann $10$ Jahre lang jährlich höchstens $7\,000$ € zahlen. <strong>Welcher Kredit ist möglich?</strong>'
+        frage: '<strong>2.</strong> Das Unternehmen kann $10$ Jahre lang jährlich höchstens $7\,000$ € zahlen. <strong>Welcher Kredit ist möglich?</strong>'
         knopf: 'Formel zeigen'
         text: '<p>Jetzt ist $A$ gegeben, gesucht ist die <strong>Darlehenssumme $K_0$</strong> → Annuitätenformel nach $K_0$ aufgelöst:</p>$$K_0=\frac{A\cdot(q^n-1)}{q^n\cdot(q-1)}$$'
       - typ: aufdecken
-        frage: '<strong>3.</strong> Mara zahlt jährlich $9\,000$ €. <strong>Nach wie vielen Jahren</strong> ist das Darlehen getilgt?'
+        frage: '<strong>3.</strong> Das Unternehmen zahlt jährlich $9\,000$ €. <strong>Nach wie vielen Jahren</strong> ist das Darlehen getilgt?'
         knopf: 'Formel zeigen'
         text: '<p>Gesucht ist die <strong>Laufzeit $n$</strong>. Dafür brauchst du die Tilgung $T_1$ im 1. Jahr (Annuität minus Zinsen des 1. Jahres) und löst dann nach $n$ auf:</p>$$A=T_1\cdot q^n$$'
       - typ: aufdecken
-        frage: '<strong>4.</strong> Mara zahlt jährlich $7\,770{,}27$ €. <strong>Wie viel schuldet sie noch nach $5$ Jahren?</strong>'
+        frage: '<strong>4.</strong> Das Unternehmen zahlt jährlich $7\,770{,}27$ €. <strong>Wie viel schuldet es noch nach $5$ Jahren?</strong>'
         knopf: 'Formel zeigen'
         text: '<p>Gesucht ist die <strong>Restschuld $RK_k$</strong> mit $k=5$ → Restschuldformel:</p>$$RK_k=K_0\cdot q^k-\frac{A\cdot(q^k-1)}{q-1}$$'
         danach: '<p><strong>Merke:</strong> Erst klären, welche Größen gegeben sind und welche gesucht ist, dann die passende Formel wählen.</p>'

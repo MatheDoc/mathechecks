@@ -1,0 +1,91 @@
+# Warm-Up zu Check 02 „Dritte Matrix berechnen“ (Mehrstufige Produktionsprozesse)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__mehrstufige-produktionsprozesse__02
+abschluss: '<p>Geh immer von $RZ\cdot ZE=RE$ aus. Fehlt $RE$, wird multipliziert. Fehlt eine Stufenmatrix, multiplizierst du mit der Inversen der bekannten Stufenmatrix, und zwar von der Seite, auf der sie steht.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Zwei Stufen zusammenfassen'
+    text: '<p>$RZ$ gibt an, wie viele ME der Rohstoffe für 1 ME eines Zwischenprodukts nötig sind, $ZE$, wie viele ME der Zwischenprodukte für 1 ME eines Endprodukts. Gesucht ist der direkte Weg: Wie viele ME R1 stecken in 1 ME E1?</p>'
+    visual:
+      typ: produkt
+      a: [[5, 2, 1], [0, 4, 0], [1, 0, 6]]
+      b: [[2, 3], [1, 2], [1, 2]]
+      namen: ['$RZ$', '$ZE$', '$RE$']
+    schritte:
+      - typ: aufdecken
+        frage: 'R1 für 1 ME E1'
+        vorher: { markiere: [0, 0], rechnung: true }
+        knopf: 'Ausrechnen'
+        text: '<p>Spalte 1 von $ZE$: 1 ME E1 besteht aus $2$ ME Z1, $1$ ME Z2 und $1$ ME Z3. Zeile 1 von $RZ$: Diese brauchen je ME $5$, $2$ und $1$ ME R1. Zusammen sind das $5\cdot 2+2\cdot 1+1\cdot 1=13$ ME R1, also Zeile mal Spalte.</p>'
+        zeige: { eintraege: [[0, 0]] }
+      - typ: aufdecken
+        frage: 'Alle Rohstoffe, beide Endprodukte'
+        knopf: 'Zeigen'
+        text: '<p>Jeder Eintrag entsteht so. Zusammen bilden sie die <strong>Rohstoff-Endprodukt-Matrix</strong></p>$$RE=RZ\cdot ZE$$<p><strong>Merke:</strong> Die Reihenfolge ist fest. Die Buchstaben schließen sich in der Mitte: R<strong>Z</strong>·<strong>Z</strong>E = RE.</p>'
+        zeige: { alle: true, markiere: null, rechnung: false }
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Eine Stufenmatrix fehlt'
+    text: '<p>Bekannt sind $RZ$ und $RE$, gesucht ist $ZE$.</p>$$RZ=\begin{pmatrix}5&2&1\\0&4&0\\1&0&6\end{pmatrix},\quad RE=\begin{pmatrix}13&21\\4&8\\8&15\end{pmatrix}$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Es gilt $RZ\cdot ZE=RE$. Wie löst du nach $ZE$ auf?'
+        optionen:
+          - '$ZE=RZ^{-1}\cdot RE$'
+          - '$ZE=RE\cdot RZ^{-1}$'
+          - '$ZE=RE-RZ$'
+        korrekt: 0
+        hinweis: '$RZ$ steht links von $ZE$. Die Inverse muss deshalb auf beiden Seiten von links dazukommen.'
+        danach: '$$\begin{align*}RZ\cdot ZE&=RE\quad|RZ^{-1}\cdot\\ ZE&=RZ^{-1}\cdot RE\end{align*}$$'
+      - typ: aufdecken
+        frage: 'Ausrechnen'
+        knopf: 'Ergebnis zeigen'
+        text: '<p>Die Inverse und das Produkt $RZ^{-1}\cdot RE$ liefert der Taschenrechner:</p>$$ZE=\begin{pmatrix}2&3\\1&2\\1&2\end{pmatrix}$$<p>Probe mit Zeile mal Spalte: $5\cdot 2+2\cdot 1+1\cdot 1=13$, der Eintrag oben links von $RE$.</p>'
+      - typ: aufdecken
+        frage: 'Und wenn $RZ$ fehlt?'
+        knopf: 'Zeigen'
+        text: '<p>Dann sind $ZE$ und $RE$ bekannt. $ZE$ steht rechts von $RZ$, also kommt die Inverse von rechts dazu:</p>$$\begin{align*}RZ\cdot ZE&=RE\quad|\cdot ZE^{-1}\\ RZ&=RE\cdot ZE^{-1}\end{align*}$$<p>Voraussetzung in beiden Fällen: Die bekannte Stufenmatrix ist quadratisch und invertierbar.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du, mit anderen Namen'
+    text: '<p>In Aufgaben heißen Güter und Matrizen nach dem Sachzusammenhang. Ein Bootshersteller fertigt aus Kunststoffen (K) zunächst Luftkammern (L) und daraus Schlauchboote (S). Gegeben sind</p>$$KL=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad KS=\begin{pmatrix}7&4\\5&3\end{pmatrix}$$<p>Gesucht ist $LS$.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Gleichung verbindet die drei Matrizen?'
+        optionen:
+          - '$KL\cdot LS=KS$'
+          - '$LS\cdot KL=KS$'
+          - '$KL\cdot KS=LS$'
+        korrekt: 0
+        hinweis: 'Wie bei $RZ\cdot ZE=RE$: Die Buchstaben schließen sich in der Mitte.'
+      - typ: auswahl
+        frage: 'Nach $LS$ aufgelöst:'
+        optionen:
+          - '$LS=KL^{-1}\cdot KS$'
+          - '$LS=KS\cdot KL^{-1}$'
+          - '$LS=KS\cdot KL$'
+        korrekt: 0
+        hinweis: '$KL$ steht links von $LS$, also von links mit $KL^{-1}$ multiplizieren.'
+        danach: '<p>Es ist $KL^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$.</p>'
+      - typ: eingabe
+        frage: 'Berechne $LS=KL^{-1}\cdot KS$. Wie lautet die erste Zeile von $LS$?'
+        layout: zeile
+        felder:
+          - { label: '$($', loesung: 2, aria: 'Eintrag in Zeile 1, Spalte 1' }
+          - { loesung: 1, einheit: '$)$', aria: 'Eintrag in Zeile 1, Spalte 2' }
+        hinweis: 'Zeile 1 von $KL^{-1}$ ist $(1\;\;-1)$. Mit Spalte 1 von $KS$: $1\cdot 7+(-1)\cdot 5$.'
+        danach: '$$LS=\begin{pmatrix}2&1\\3&2\end{pmatrix}$$<p>In falscher Reihenfolge, $KS\cdot KL^{-1}$, käme in Zeile 1 dagegen $(3\;\;1)$ heraus.</p>'
+      - typ: auswahl
+        frage: 'In einer anderen Aufgabe sind $LS$ und $KS$ gegeben. Wie berechnest du $KL$?'
+        optionen:
+          - '$KL=KS\cdot LS^{-1}$'
+          - '$KL=LS^{-1}\cdot KS$'
+          - '$KL=KS\cdot LS$'
+        korrekt: 0
+        hinweis: 'In $KL\cdot LS=KS$ steht $LS$ rechts von $KL$.'

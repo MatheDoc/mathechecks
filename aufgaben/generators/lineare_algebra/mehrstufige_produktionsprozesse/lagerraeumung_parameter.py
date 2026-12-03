@@ -21,6 +21,9 @@ from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.shared 
     komponente,
     numerical_int,
 )
+from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
+    kontext_folge,
+)
 
 _VIELFACHES = {2: "doppelt so viele", 3: "dreimal so viele"}
 
@@ -58,7 +61,8 @@ class LagerraeumungParameterGenerator(TaskGenerator):
         tasks: list[Task] = []
         seen: set[tuple] = set()
 
-        for _ in range(count):
+        for kontext in kontext_folge(seed, count):
+            gut = kontext.stufen[2]
             for _ in range(300):
                 sz = erzeuge_szenario(rng)
                 sig = _szenario_signatur(sz)
@@ -94,15 +98,15 @@ class LagerraeumungParameterGenerator(TaskGenerator):
 
                 seen.add(sig)
                 fragen = [
-                    f"Bestimmen Sie \\( t \\) so, dass von E{idx1 + 1} genau {wert1} ME produziert werden.",
-                    f"Bestimmen Sie \\( t \\) so, dass von E{i2 + 1} {_VIELFACHES[k2]} ME "
-                    f"produziert werden wie von E{j2 + 1}.",
+                    f"Bestimmen Sie \\( t \\) so, dass von {gut.name(idx1)} genau {wert1} ME produziert werden.",
+                    f"Bestimmen Sie \\( t \\) so, dass von {gut.name(i2)} {_VIELFACHES[k2]} ME "
+                    f"produziert werden wie von {gut.name(j2)}.",
                     f"Bestimmen Sie \\( t \\) so, dass {groesse} {wert3} GE {verb}.",
                 ]
                 antworten = [numerical_int(t1), numerical_int(t2), numerical_int(t3)]
 
                 tasks.append(Task(
-                    einleitung=einleitung_text(sz),
+                    einleitung=einleitung_text(sz, kontext),
                     fragen=fragen,
                     antworten=antworten,
                 ))

@@ -1,19 +1,21 @@
-"""Check 6: Erlöse, Kosten, Gewinn – Kennzahlen.
+"""Check 4: Erlöse, Kosten, Gewinn – Kennzahlen.
 
-Alle drei Produktionsmatrizen, ein Mengenvektor m, Kostenvektoren
-k_R, k_Z, k_E, Fixkosten K_fix und der Preisvektor p sind gegeben.
+Gegeben sind alle drei Produktionsmatrizen, die produzierten Mengen, die
+Verkaufspreise und die Fixkosten (im Text) sowie die Kosten je ME aller
+Güter (als Tabelle, visual „tabelle“). Güter und Matrizen heißen nach dem
+Sachkontext (siehe szenarien.py).
 
 10 Fragen:
-  1. Vektor der variablen Stückkosten k_v
-  2. Vektor der Stückdeckungsbeiträge db
-  3. Rohstoffkosten
+  1. variable Stückkosten der Güter der letzten Stufe
+  2. Stückdeckungsbeiträge
+  3. Kosten der Güter der ersten Stufe (Rohstoffkosten)
   4. Fertigungskosten der ersten Produktionsstufe
   5. Fertigungskosten der zweiten Produktionsstufe
-  6. Gesamte Kosten
+  6. Gesamtkosten
   7. Erlös
   8. Deckungsbeitrag
   9. Gewinn
- 10. Rückwärts: Preis eines Endprodukts für vorgegebenen Gewinn bzw. Deckungsbeitrag
+ 10. Rückwärts: Preis eines Guts für vorgegebenen Gewinn bzw. Deckungsbeitrag
 """
 
 import random
@@ -21,15 +23,17 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.mpp_shared import (
-    antwort_zeilenvektor,
+    antwort_gueter,
     dot,
     einleitung_matrizen,
     erzeuge_mpp_triple,
     mat_vec,
     numerical_int,
-    spaltenvektor_latex,
-    var_zeilenvektor_latex,
-    zeilenvektor_latex,
+)
+from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
+    aufzaehlung,
+    kontext_folge,
+    mengen_text,
 )
 
 
@@ -53,7 +57,7 @@ class EkgKennzahlenGenerator(TaskGenerator):
         tasks: list[Task] = []
         seen: set[tuple] = set()
 
-        for _ in range(count):
+        for kontext in kontext_folge(seed, count):
             for _ in range(300):
                 result = erzeuge_mpp_triple(rng)
                 if result is None:
@@ -122,38 +126,55 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     continue
                 seen.add(sig)
 
-                # Einleitung
-                einleitung = einleitung_matrizen(
-                    {"RZ": rz, "ZE": ze, "RE": re},
-                    extras={
-                        "m": spaltenvektor_latex("m", m),
-                        "k_R": zeilenvektor_latex("k_R", k_R),
-                        "k_Z": zeilenvektor_latex("k_Z", k_Z),
-                        "k_E": zeilenvektor_latex("k_E", k_E),
-                        "K_fix": f"\\( K_{{fix}}={K_fix}\\)",
-                        "p": zeilenvektor_latex("p", p),
-                    },
+                # Einleitung: Mengen, Preise und Fixkosten im Text, Kosten je ME als Tabelle
+                s1, s2, s3 = kontext.stufen
+                namen1, namen2, namen3 = s1.namen(nR), s2.namen(nZ), s3.namen(nE)
+                preise = aufzaehlung(
+                    [f"{pj} GE/ME für {name}" for name, pj in zip(namen3, p)]
                 )
+                einleitung = (
+                    f"{kontext.prozess_text(nR, nZ, nE)}</p> <p>"
+                    + einleitung_matrizen(
+                        {kontext.matrix(name): mat
+                         for name, mat in (("RZ", rz), ("ZE", ze), ("RE", re))}
+                    )
+                    + f"</p> <p>Es werden {mengen_text(namen3, m)} hergestellt und "
+                    f"verkauft. Die Verkaufspreise betragen {preise}, die Fixkosten "
+                    f"{K_fix} GE. Die Tabelle enthält die Kosten der {s1.plural} "
+                    f"sowie die Fertigungskosten der {s2.plural} und der "
+                    f"{s3.plural}, jeweils in GE/ME."
+                )
+                visual = {
+                    "type": "plot",
+                    "spec": {
+                        "type": "tabelle",
+                        "bloecke": [
+                            {"kopf": namen1, "zeilen": [k_R]},
+                            {"kopf": namen2, "zeilen": [k_Z]},
+                            {"kopf": namen3, "zeilen": [k_E]},
+                        ],
+                    },
+                }
 
                 # Fragen & Antworten
                 fragen = [
-                    f"Berechnen Sie den Vektor der variablen Stückkosten "
-                    f"{var_zeilenvektor_latex('k_v', nE)}.",
-                    f"Berechnen Sie den Vektor der Stückdeckungsbeiträge "
-                    f"{var_zeilenvektor_latex('db', nE)}.",
-                    "Berechnen Sie die Rohstoffkosten.",
-                    "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-                    "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-                    "Berechnen Sie die gesamten Kosten.",
+                    f"Berechnen Sie die variablen Stückkosten der {s3.plural}.",
+                    f"Berechnen Sie die Stückdeckungsbeiträge der {s3.plural}.",
+                    f"Berechnen Sie die Kosten, die für die {s1.plural} insgesamt anfallen.",
+                    f"Berechnen Sie die Fertigungskosten, die für die {s2.plural} "
+                    f"insgesamt anfallen.",
+                    f"Berechnen Sie die Fertigungskosten, die für die {s3.plural} "
+                    f"insgesamt anfallen.",
+                    "Berechnen Sie die Gesamtkosten.",
                     "Berechnen Sie den Erlös.",
                     "Berechnen Sie den Deckungsbeitrag.",
                     "Berechnen Sie den Gewinn.",
                     f"Bei sonst unveränderten Preisen soll {groesse} {ziel} GE "
-                    f"betragen. Bestimmen Sie den dafür nötigen Preis von E{j_rw + 1}.",
+                    f"betragen. Bestimmen Sie den dafür nötigen Preis von {namen3[j_rw]}.",
                 ]
                 antworten = [
-                    antwort_zeilenvektor(k_v),
-                    antwort_zeilenvektor(db),
+                    antwort_gueter(namen3, k_v),
+                    antwort_gueter(namen3, db),
                     numerical_int(rohstoffkosten),
                     numerical_int(fk1),
                     numerical_int(fk2),
@@ -168,6 +189,7 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     einleitung=einleitung,
                     fragen=fragen,
                     antworten=antworten,
+                    visual=visual,
                 ))
                 break
             else:

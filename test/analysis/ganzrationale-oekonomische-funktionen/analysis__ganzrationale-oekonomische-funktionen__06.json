@@ -1,0 +1,54 @@
+{
+    "fragen": [
+        {
+            "frage": "Wie lautet die Ableitung von \\(G_a(x)=-x^3+ax^2-20\\) nach \\(x\\)?",
+            "antworten": ["\\(-3x^2+2ax\\)", "\\(-3x^2+2x\\)", "\\(-3x^2+x^2\\)", "\\(-3x^2+2ax-20\\)"],
+            "fehler": ["Parameter beim Ableiten weggelassen", "Parameter mitabgeleitet, aus \\(a\\) wurde 1", "Konstanten Summanden nicht wegfallen lassen"]
+        },
+        {
+            "frage": "Es gilt \\(G_a'(x)=-3x^2+2ax\\). Die gewinnmaximale Menge soll \\(4\\) ME betragen. Wie groß ist \\(a\\)?",
+            "antworten": ["\\(a=6\\)", "\\(a=12\\)", "\\(a=4\\)", "\\(a=-6\\)"],
+            "fehler": ["Nur durch 4 statt durch 8 geteilt", "Vorgegebene Menge als Parameterwert übernommen", "Vorzeichenfehler beim Auflösen"]
+        },
+        {
+            "frage": "Die gewinnmaximale Menge \\(x_0\\) ist vorgegeben, gesucht ist der Parameter \\(a\\). Welcher Ansatz passt?",
+            "antworten": ["\\(G_a'(x_0)=0\\) nach \\(a\\) auflösen", "\\(G_a(x_0)=0\\) nach \\(a\\) auflösen", "\\(G_a'(a)=0\\) nach \\(x\\) auflösen", "\\(G_a''(x_0)=0\\) nach \\(a\\) auflösen"],
+            "fehler": ["Gewinn statt Grenzgewinn null gesetzt", "Menge und Parameter vertauscht", "Zweite statt erste Ableitung verwendet"]
+        },
+        {
+            "frage": "Es gilt \\(p_a(x)=-2x+a\\). Wie groß ist die Sättigungsmenge in Abhängigkeit von \\(a\\)?",
+            "antworten": ["\\(s_m=\\frac{a}{2}\\)", "\\(s_m=2a\\)", "\\(s_m=a\\)", "\\(s_m=\\frac{a}{4}\\)"],
+            "fehler": ["Multipliziert statt durch 2 geteilt", "Höchstpreis statt Sättigungsmenge angegeben", "Erlösmaximale Menge statt Sättigungsmenge angegeben"]
+        },
+        {
+            "frage": "Es gilt \\(G_a(2)=10-2a\\). Für welchen Wert von \\(a\\) entsteht bei \\(2\\) ME weder Gewinn noch Verlust?",
+            "antworten": ["\\(a=5\\)", "\\(a=10\\)", "\\(a=2\\)", "\\(a=-5\\)"],
+            "fehler": ["Nicht durch 2 geteilt", "Menge als Parameterwert übernommen", "Vorzeichenfehler beim Auflösen"]
+        },
+        {
+            "frage": "Es gilt \\(G_a(2)=10-2a\\). Für welche Werte von \\(a\\) wird bei \\(2\\) ME Gewinn erzielt?",
+            "antworten": ["für \\(a<5\\)", "für \\(a>5\\)", "nur für \\(a=5\\)", "für \\(a<10\\)"],
+            "fehler": ["Richtung der Ungleichung nicht geprüft", "Grenze mit dem Bereich verwechselt", "Grenze falsch berechnet"]
+        },
+        {
+            "frage": "Es gilt \\(K_a''(x)=6x-2a\\). Bei welcher Menge liegt der Übergang vom degressiven zum progressiven Kostenwachstum?",
+            "antworten": ["\\(x_w=\\frac{a}{3}\\)", "\\(x_w=3a\\)", "\\(x_w=\\frac{a}{6}\\)", "\\(x_w=-\\frac{a}{3}\\)"],
+            "fehler": ["Kehrwert beim Auflösen gebildet", "Faktor 2 vor dem Parameter übersehen", "Vorzeichenfehler beim Auflösen"]
+        },
+        {
+            "frage": "Es gilt \\(K_a'(x)=3x^2-12x+a\\). Wie verändert sich die Wendestelle von \\(K_a\\), wenn \\(a\\) größer wird?",
+            "antworten": ["Sie bleibt gleich.", "Sie wird größer.", "Sie wird kleiner.", "Sie liegt immer bei \\(x=a\\)."],
+            "fehler": ["Übersehen, dass der Parameter beim Ableiten wegfällt", "Übersehen, dass der Parameter beim Ableiten wegfällt", "Parameter mit der Variablen verwechselt"]
+        },
+        {
+            "frage": "In \\(K_a(x)=x^3-6x^2+ax+40\\) wird \\(a\\) größer. Was passiert mit den Fixkosten?",
+            "antworten": ["Sie bleiben gleich.", "Sie steigen.", "Sie sinken.", "Sie steigen um \\(a\\)."],
+            "fehler": ["Variable Kosten mit Fixkosten verwechselt", "Richtung vertauscht und variable Kosten mit Fixkosten verwechselt", "Parameter als konstanten Summanden gedeutet"]
+        },
+        {
+            "frage": "Wird \\(a\\) größer, sinkt der Gewinn \\(G_a(x)\\) bei jeder Menge \\(x>0\\). Was folgt für die Gewinnzone?",
+            "antworten": ["Sie wird kleiner.", "Sie wird größer.", "Sie bleibt gleich.", "Sie verschiebt sich nach rechts."],
+            "fehler": ["Richtung vertauscht", "Gewinnzone für unabhängig vom Parameter gehalten", "Nur die Gewinnschwelle beachtet, nicht die Gewinngrenze"]
+        }
+    ]
+}

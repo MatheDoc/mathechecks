@@ -141,6 +141,12 @@
     width: var(--task-table-col-width, 6.5rem);
 }
 
+/* Datentabelle (visual "tabelle"): kurze Werte, schmale Spalten */
+.task .table-scroll>table.daten-tabelle,
+.check-card__runtime-task .table-scroll>table.daten-tabelle {
+    --task-table-col-width: 4rem;
+}
+
 .task .table-scroll,
 .check-card__runtime-task .table-scroll {
     display: block;

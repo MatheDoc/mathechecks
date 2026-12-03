@@ -105,6 +105,8 @@ def main() -> int:
     parser.add_argument("szene", type=Path, help="Pfad zur Szenendatei")
     parser.add_argument("--final", action="store_true", help="in voller Auflösung nach videos/ausgabe/ rendern")
     args = parser.parse_args()
+    # Bei umgeleiteter Ausgabe (cp1252) darf ein Zeichen wie „↔“ im Schlagwort den Lauf nicht abbrechen.
+    sys.stdout.reconfigure(errors="replace")
 
     szene = args.szene.resolve()
     check = check_aus_pfad(szene)

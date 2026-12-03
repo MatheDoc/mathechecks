@@ -1,9 +1,10 @@
-"""Check 3: Bestimmung von Produktionsmatrizen.
+"""Check 2: Bestimmung von Produktionsmatrizen.
 
-Jede Aufgabe enthält drei Teilfragen mit jeweils zwei gegebenen Matrizen.
-Mit jeweils neuen Matrizen ist einmal RE, einmal RZ und einmal ZE gesucht.
+Jede Aufgabe enthält drei Teilfragen mit jeweils zwei gegebenen Matrizen
+und eigenem Sachkontext. Mit jeweils neuen Matrizen ist einmal die
+Gesamtmatrix und je einmal eine der beiden Stufenmatrizen gesucht.
 
-Fälle:
+Fälle (interne Namen RZ, ZE, RE; angezeigt werden die Namen des Kontexts):
   RE gesucht  → RE = RZ · ZE                   (immer möglich)
   RZ gesucht  → RZ = RE · ZE⁻¹                 (ZE invertierbar)
   ZE gesucht  → ZE = RZ⁻¹ · RE                 (RZ invertierbar)
@@ -19,6 +20,12 @@ from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.mpp_sha
     matrix_latex,
     var_matrix_latex,
 )
+from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
+    kontext_folge,
+)
+
+_GESUCHT = ("RE", "RZ", "ZE")
+_BRAUCHE_INV = {"RE": None, "RZ": "ZE", "ZE": "RZ"}
 
 
 class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
@@ -29,22 +36,17 @@ class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        kontexte = iter(kontext_folge(seed, 3 * count, abstand=3))
         tasks: list[Task] = []
         seen: set[tuple] = set()
 
         for _ in range(count):
             fragen: list[str] = []
             antworten: list[str] = []
-            for gesucht in ("RE", "RZ", "ZE"):
-                if gesucht == "RE":
-                    brauche_inv = None
-                elif gesucht == "RZ":
-                    brauche_inv = "ZE"
-                else:  # ZE
-                    brauche_inv = "RZ"
-
+            for gesucht in _GESUCHT:
+                kontext = next(kontexte)
                 for _ in range(300):
-                    result = erzeuge_mpp_triple(rng, brauche_inv=brauche_inv)
+                    result = erzeuge_mpp_triple(rng, brauche_inv=_BRAUCHE_INV[gesucht])
                     if result is None:
                         continue
                     nR, nZ, nE, rz, ze, re = result
@@ -57,26 +59,17 @@ class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
                         continue
                     seen.add(sig)
 
-                    if gesucht == "RE":
-                        teile = {"RZ": rz, "ZE": ze}
-                        gesuchte_matrix = re
-                        rows, cols = nR, nE
-                    elif gesucht == "RZ":
-                        teile = {"ZE": ze, "RE": re}
-                        gesuchte_matrix = rz
-                        rows, cols = nR, nZ
-                    else:  # ZE
-                        teile = {"RZ": rz, "RE": re}
-                        gesuchte_matrix = ze
-                        rows, cols = nZ, nE
-
+                    alle = {"RZ": rz, "ZE": ze, "RE": re}
                     gegeben = r"\(;\quad\)".join(
-                        matrix_latex(name, matrix)
-                        for name, matrix in teile.items()
+                        matrix_latex(kontext.matrix(name), alle[name])
+                        for name in ("RZ", "ZE", "RE")
+                        if name != gesucht
                     )
+                    gesuchte_matrix = alle[gesucht]
                     fragen.append(
+                        f"{kontext.prozess_text(nR, nZ, nE)}\n"
                         f"Gegeben: {gegeben}.\n"
-                        f"Gesucht: {var_matrix_latex(gesucht, rows, cols)}."
+                        f"Gesucht: {var_matrix_latex(kontext.matrix(gesucht), len(gesuchte_matrix), len(gesuchte_matrix[0]))}."
                     )
                     antworten.append(antwort_matrix(gesuchte_matrix))
                     break
@@ -86,7 +79,7 @@ class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
                     )
 
             tasks.append(Task(
-                einleitung="Berechnen Sie die fehlende Produktionsmatrix.",
+                einleitung="Berechnen Sie jeweils die fehlende Produktionsmatrix.",
                 fragen=fragen,
                 antworten=antworten,
             ))

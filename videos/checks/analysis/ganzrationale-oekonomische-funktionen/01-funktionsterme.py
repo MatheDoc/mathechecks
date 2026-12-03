@@ -2,7 +2,7 @@
 
 Kernidee: Zwei Gleichungen verbinden die vier Funktionen, E(x) = p(x) · x und G(x) = E(x) − K(x);
 die gesuchte Funktion ergibt sich durch Umstellen (beim Abziehen die ganze Klammer).
-Beispiel: Velotec aus dem Musterbeispiel des Checks, ohne Abweichung (Polypol: E und G gegeben, Monopol: p und K
+Beispiel: Musterbeispiel des Checks, ohne Abweichung (Polypol: E und G gegeben, Monopol: p und K
 gegeben, zum Schluss p aus E durch Division). Die übrigen Kombinationen des Trainings folgen denselben Umstellungen.
 """
 from manim import BOLD, DOWN, UP, FadeIn, FadeOut, VGroup, Write

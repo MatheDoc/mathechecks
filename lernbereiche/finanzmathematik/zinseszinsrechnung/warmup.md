@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: zinseszinsrechnung
 gebiet: finanzmathematik
-page_css: /assets/css/warmup.css?v=20261201-produkt
+page_css: /assets/css/warmup.css?v=20261203-verflechtung
 permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/warmup.html
 ---
 

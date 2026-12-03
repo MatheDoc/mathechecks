@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Gewinn ist der Abstand von Erlös und Kosten'
-    text: '<p>Velotec verkauft Anhänger zum Marktpreis. Das Diagramm zeigt Erlös $E$, Kosten $K$ und Gewinn $G=E-K$ bis zur Kapazitätsgrenze von $13$ ME.</p>'
+    text: '<p>Ein Unternehmen verkauft sein Produkt zum Marktpreis. Das Diagramm zeigt Erlös $E$, Kosten $K$ und Gewinn $G=E-K$ bis zur Kapazitätsgrenze von $13$ ME.</p>'
     visual:
       typ: graph
       funktionen:
@@ -33,7 +33,7 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Zeig mir den Gewinn'
-        text: '<p>Liegt $E$ über $K$, macht Velotec Gewinn (blau). Wo sich $E$ und $K$ schneiden, ist der Gewinn null: Dort hat $G$ seine Nullstellen, die <strong>Gewinnschwelle</strong> und die <strong>Gewinngrenze</strong>.</p>'
+        text: '<p>Liegt $E$ über $K$, macht das Unternehmen Gewinn (blau). Wo sich $E$ und $K$ schneiden, ist der Gewinn null: Dort hat $G$ seine Nullstellen, die <strong>Gewinnschwelle</strong> und die <strong>Gewinngrenze</strong>.</p>'
         zeige: { flaechen: [abstand], punkte: [gs, gg] }
       - typ: auswahl
         frage: 'Schau dir die blaue Fläche an. Wo ist der Abstand zwischen $E$ und $K$ am größten?'
@@ -92,7 +92,7 @@ karten:
 
   - phase: vormachen
     titel: 'Monopol: Preis-Absatz-Funktion dazu'
-    text: '<p>Als Monopolist hat Velotec die Preis-Absatz-Funktion $p(x)=-6x+84$. Die Kosten bleiben gleich.</p>'
+    text: '<p>Im Monopol gilt bei gleichen Kosten die Preis-Absatz-Funktion $p(x)=-6x+84$.</p>'
     visual:
       typ: graph
       funktionen:

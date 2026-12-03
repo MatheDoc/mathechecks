@@ -53,7 +53,7 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
 - **Erlösmaximale Menge:** Nullstelle von $E'$ bei 7 ME.
 - **Grenzgewinn bei 9 ME:** $E'(9)-K'(9)=-24-43{,}5=-67{,}5$ GE/ME. $K'$ liegt über $E'$, der Gewinn fällt hier bereits.
 
-**Grenzgewinnfunktion:** Das Diagramm zeigt den Graphen von $G'$ für Velotec im Polypol.
+**Grenzgewinnfunktion:** Das Diagramm zeigt den Graphen der Grenzgewinnfunktion $G'$ im Angebotspolypol.
 
 {% include graph.html
    funktionen='[

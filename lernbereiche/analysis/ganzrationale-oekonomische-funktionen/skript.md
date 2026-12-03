@@ -251,3 +251,78 @@ Mit der Gewinnfunktion lassen sich viele Entscheidungen begründen. Der Ansatz e
 - **Patent läuft aus:** Kommen Konkurrenten auf den Markt, gilt wieder ein fester Marktpreis. Velotec rechnet dann wie im Polypol und verdient mit 32 GE/ME nur noch etwa 96 GE statt 168 GE.
 
 {% include check-anker.html nummer=5 %}
+
+## Ökonomische Funktionen mit Parameter
+
+Bisher stand in jeder Funktion an jeder Stelle eine feste Zahl. Manche Größen sind aber nicht genau bekannt oder ändern sich, zum Beispiel Rohstoffpreise. An ihrer Stelle steht dann ein Buchstabe, ein **Parameter**.
+
+### Parameter bestimmen und ihren Einfluss beurteilen
+
+Velotecs Faltanhänger besteht zum großen Teil aus Aluminium, und der Aluminiumpreis schwankt. Als Monopolist rechnet Velotec weiter mit $p(x)=-6x+84$. In der Kostenfunktion hängt aber der Koeffizient vor $x$ vom Aluminiumpreis ab. Statt der festen Zahl 30 steht dort der Parameter $a$:
+
+$$
+K_a(x) = 0{,}5x^3 - 6x^2 + ax + 48 \qquad \text{mit } 24 \le a \le 60
+$$
+
+Zu jedem Wert von $a$ gehört eine eigene Kostenfunktion, zum heutigen Aluminiumpreis etwa $K_{30}$. Alle zusammen bilden eine **Funktionenschar**. Der Index am Funktionsnamen zeigt an, dass die Funktion von einem Parameter abhängt. Die Variable bleibt die Menge $x$. Der Parameter $a$ ist in jeder Marktlage eine feste Zahl, nur ist sie noch nicht festgelegt.
+
+**Rechnen mit Parameter.** Mit $a$ wird gerechnet wie mit einer Zahl. Die Gewinnfunktion wird wie gewohnt aufgestellt, abgeleitet wird nach $x$:
+
+$$
+G_a(x) = -0{,}5x^3 + (84-a)x - 48, \qquad G_a'(x) = -1{,}5x^2 + 84 - a
+$$
+
+„Beim Ableiten wird aus $ax$ der Term $x$, weil $a$ wegfällt.“ Stimmt das? Nein. Aus $ax$ wird $a$, so wie aus $30x$ die Zahl $30$ wird. Nur ein Summand, der $x$ gar nicht enthält, fällt beim Ableiten weg.
+
+**Einfluss des Parameters.** Was passiert mit Velotecs Gewinn, wenn Aluminium teurer wird? Die Abbildung zeigt die Gewinnfunktionen für vier Werte von $a$. Wie verändern sich der Hochpunkt und die Nullstellen, wenn $a$ größer wird? Und was haben alle vier Graphen gemeinsam?
+
+{% include graph.html
+   funktionen='[
+    {"name":"G<sub>24</sub>(x)", "term":"-0.5*x^3+60*x-48", "beschreibung":"G<sub>24</sub>(x)"},
+    {"name":"G<sub>30</sub>(x)", "term":"-0.5*x^3+54*x-48", "beschreibung":"G<sub>30</sub>(x)"},
+    {"name":"G<sub>45</sub>(x)", "term":"-0.5*x^3+39*x-48", "beschreibung":"G<sub>45</sub>(x)"},
+    {"name":"G<sub>60</sub>(x)", "term":"-0.5*x^3+24*x-48", "beschreibung":"G<sub>60</sub>(x)"}
+   ]'
+   titel="Gewinnfunktionen für verschiedene Werte von a"
+   xachse="Menge x in ME"
+   yachse="Gewinn in GE"
+   xmin=0
+   xmax=11
+   ymin=-100
+   ymax=225
+   xdtick=1
+   ydtick=25
+%}
+
+Je größer $a$ ist, desto tiefer liegt der Graph, denn bei jeder Menge $x>0$ steigen die Kosten und der Gewinn sinkt. Der Hochpunkt wandert nach links unten: Die gewinnmaximale Menge sinkt von 6 ME bei $a=30$ auf 4 ME bei $a=60$, der maximale Gewinn von 168 GE auf 16 GE. Die Gewinnzone wird kleiner, die Gewinnschwelle rückt also nach rechts und die Gewinngrenze nach links. Gemeinsam ist allen Graphen der Punkt auf der $y$-Achse: Bei $x=0$ spielt $a$ keine Rolle, die Fixkosten bleiben 48 GE.
+
+**Kennzahl in Abhängigkeit vom Parameter.** Wie genau hängt die gewinnmaximale Menge von $a$ ab? Die Bedingung $G_a'(x)=0$ wird wie gewohnt nach $x$ aufgelöst, der Parameter bleibt dabei im Ergebnis stehen:
+
+$$
+x_{Gmax} = \sqrt{\frac{84-a}{1{,}5}}
+$$
+
+Für $a=30$ ergibt sich wieder 6 ME. Am Term ist auch die Richtung abzulesen: Wird $a$ größer, wird der Bruch kleiner und damit die gewinnmaximale Menge.
+
+Manche Kennzahlen hängen gar nicht vom Parameter ab. Die zweite Ableitung $K_a''(x)=3x-12$ enthält $a$ nicht mehr. Der Übergang vom degressiven zum progressiven Kostenwachstum liegt deshalb für jeden Aluminiumpreis bei 4 ME. Auch Höchstpreis und Sättigungsmenge bleiben gleich, weil $a$ in $p$ nicht vorkommt.
+
+**Parameter aus einer Bedingung bestimmen.** Oft ist die Frage umgekehrt: Eine Kennzahl ist vorgegeben, gesucht ist der passende Wert von $a$. Bei welchem Aluminiumpreis liegt Velotecs Gewinnmaximum bei 5 ME? Die Bedingung ist dieselbe wie bei festen Zahlen. Nur ist jetzt $x$ bekannt und $a$ gesucht: Die Menge wird eingesetzt und die Gleichung nach $a$ aufgelöst.
+
+| Vorgabe | Gleichung für $a$ |
+|---|---|
+| gewinnmaximale Menge $x_0$ | $G_a'(x_0)=0$, danach $G_a''(x_0)<0$ prüfen |
+| bei $x_0$ weder Gewinn noch Verlust | $G_a(x_0)=0$ |
+| Übergang vom degressiven zum progressiven Kostenwachstum bei $x_0$ | $K_a''(x_0)=0$ |
+
+Für Velotec führt $G_a'(5)=0$ auf $a=46{,}5$.
+
+**Parameterbereich.** Für welche Aluminiumpreise erzielt Velotec bei 6 ME noch Gewinn? Zuerst wird die Grenze bestimmt: $G_a(6)=0$ gilt für $a=58$. Dann wird entschieden, auf welcher Seite der Gewinn positiv ist. Weil der Gewinn mit wachsendem $a$ sinkt, erzielt Velotec bei 6 ME nur für $a<58$ Gewinn. Im Zweifel hilft ein Testwert, zum Beispiel $G_{30}(6)=168>0$.
+
+Typische Fehler:
+
+- für $a$ statt für $x$ einsetzen: Die vorgegebene Menge gehört an die Stelle von $x$.
+- nach $a$ ableiten oder $a$ beim Ableiten wie eine Variable behandeln
+- die hinreichende Bedingung weglassen, wenn eine gewinnmaximale Menge vorgegeben ist
+- beim Parameterbereich nur die Grenze angeben, ohne die Richtung zu prüfen
+
+{% include check-anker.html nummer=6 %}

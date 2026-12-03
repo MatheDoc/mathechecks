@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Startkapital plus Raten'
-    text: '<p>Jonas hat bereits $800$ € auf dem Konto. Dann zahlt er $5$ Jahre lang jeweils am Jahresende $1\,200$ € ein, Zinssatz $2{,}5\,\%$, also $q=1{,}025$.</p><p>Auf dem Konto liegt jetzt zweierlei Geld: das <strong>Startkapital</strong> $K_0$ und die <strong>Raten</strong> $r$.</p>'
+    text: '<p>Eine Sparerin hat bereits $800$ € auf dem Konto. Dann zahlt sie $5$ Jahre lang jeweils am Jahresende $1\,200$ € ein, Zinssatz $2{,}5\,\%$, also $q=1{,}025$.</p><p>Auf dem Konto liegt jetzt zweierlei Geld: das <strong>Startkapital</strong> $K_0$ und die <strong>Raten</strong> $r$.</p>'
     visual:
       typ: liste
       titel: 'Kontostand'
@@ -20,12 +20,12 @@ karten:
         - { id: ab, text: 'danach 3 Jahre lang $1\,500$ € entnehmen', gleichung: '$E_3\approx 3\,153{,}87$ €' }
     schritte:
       - typ: aufdecken
-        frage: 'Wie viel hat Jonas nach 5 Jahren?'
+        frage: 'Wie viel hat sie nach 5 Jahren?'
         knopf: 'Beide Anteile bewerten'
         text: '<p>Beide Anteile werden getrennt auf das Ende von Jahr 5 bezogen: Das Startkapital wächst mit der Zinseszinsformel, die Raten bewertet die Rentenendwertformel. Zusammen ergeben sie das <strong>Endkapital</strong> $E_n$:</p>$$\begin{align*}E_n&=K_0\cdot q^n+R_n\\ E_5&\approx 905{,}13+6\,307{,}59\\ &=7\,212{,}72\,\text{€}\end{align*}$$'
         zeige: { eintraege: [k, r, e] }
       - typ: auswahl
-        frage: 'Jonas lässt die $7\,212{,}72$ € liegen und <strong>entnimmt</strong> nun $3$ Jahre lang jeweils am Jahresende $1\,500$ €. Wie wird der Rentenanteil $R_3$ jetzt verrechnet?'
+        frage: 'Sie lässt die $7\,212{,}72$ € liegen und <strong>entnimmt</strong> nun $3$ Jahre lang jeweils am Jahresende $1\,500$ €. Wie wird der Rentenanteil $R_3$ jetzt verrechnet?'
         optionen:
           - 'Er wird vom aufgezinsten Kapital abgezogen.'
           - 'Er wird wie beim Einzahlen addiert.'

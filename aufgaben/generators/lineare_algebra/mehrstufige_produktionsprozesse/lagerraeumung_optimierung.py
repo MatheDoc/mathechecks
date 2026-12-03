@@ -19,6 +19,9 @@ from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.shared 
     optimum_t,
     variable_kosten,
 )
+from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
+    kontext_folge,
+)
 
 
 def _szenario_signatur(sz: ProduktionsSzenario) -> tuple:
@@ -34,7 +37,8 @@ class LagerraeumungOptimierungGenerator(TaskGenerator):
         tasks: list[Task] = []
         seen: set[tuple] = set()
 
-        for _ in range(count):
+        for kontext in kontext_folge(seed, count):
+            gut = kontext.stufen[2]
             for _ in range(300):
                 sz = erzeuge_szenario(rng)
                 sig = _szenario_signatur(sz)
@@ -70,8 +74,8 @@ class LagerraeumungOptimierungGenerator(TaskGenerator):
                 fragen = [
                     "Bestimmen Sie den ökonomisch sinnvollen Bereich "
                     "\\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-                    f"Bestimmen Sie die maximale Menge, die von E{idx_max + 1} produziert werden könnte.",
-                    f"Bestimmen Sie die minimale Menge, die von E{idx_min + 1} produziert werden müsste.",
+                    f"Bestimmen Sie die maximale Menge, die von {gut.name(idx_max)} produziert werden könnte.",
+                    f"Bestimmen Sie die minimale Menge, die von {gut.name(idx_min)} produziert werden müsste.",
                     "Bestimmen Sie die minimalen variablen Kosten.",
                     "Bestimmen Sie den maximalen Erlös.",
                     "Bestimmen Sie den maximalen Deckungsbeitrag.",
@@ -88,7 +92,7 @@ class LagerraeumungOptimierungGenerator(TaskGenerator):
                 ]
 
                 tasks.append(Task(
-                    einleitung=einleitung_text(sz, mit_bereich=False),
+                    einleitung=einleitung_text(sz, kontext, mit_bereich=False),
                     fragen=fragen,
                     antworten=antworten,
                 ))

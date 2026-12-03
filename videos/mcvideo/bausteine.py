@@ -10,6 +10,7 @@ from manim import (
     LEFT,
     NORMAL,
     ORIGIN,
+    PI,
     RIGHT,
     SEMIBOLD,
     UP,
@@ -36,9 +37,11 @@ from manim import (
     SVGMobject,
     Text,
     Transform,
+    Triangle,
     UpdateFromAlphaFunc,
     VGroup,
     VMobject,
+    angle_of_vector,
     interpolate,
     rate_functions,
 )
@@ -139,6 +142,22 @@ def reihe(*teile: Mobject, abstand: float = 0.25, grundlinie: bool = False) -> V
         for teil in teile[1:]:
             teil.shift((erste - _grundlinie(teil)) * UP)
     return zeile
+
+
+def untereinander(*zeilen: MathTex, abstand: float = 0.45, an: str = "=") -> VGroup:
+    """Formelzeilen untereinander, ausgerichtet am Gleichheitszeichen.
+
+    Jede Zeile ist eine formel(...) aus mehreren Teilen; ausgerichtet wird am ersten Teil mit dem TeX an
+    (etwa "=" oder r"\\leq").
+    """
+    block = VGroup(*zeilen).arrange(DOWN, buff=abstand)
+    x = None
+    for zeile in zeilen:
+        marke = next(teil for teil in zeile if teil.get_tex_string() == an)
+        if x is None:
+            x = marke.get_x()
+        zeile.shift((x - marke.get_x()) * RIGHT)
+    return block
 
 
 def legende(*paare: tuple[Mobject, Mobject], abstand: float = 0.4) -> VGroup:
@@ -1427,18 +1446,29 @@ class Matrix(VGroup):
     def alle(self) -> VGroup:
         return VGroup(*[e for reihe in self.eintraege for e in reihe])
 
-    def nummern(self, groesse: float = 30, farbe: str = t.TEXT_LEISE) -> VGroup:
-        """Zeilennummern links neben und Spaltennummern über der Matrix: VGroup(zeilen, spalten)."""
+    def nummern(
+        self,
+        groesse: float = 30,
+        farbe: str = t.TEXT_LEISE,
+        zeilen: Iterable[str] | None = None,
+        spalten: Iterable[str] | None = None,
+    ) -> VGroup:
+        """Zeilennummern links neben und Spaltennummern über der Matrix: VGroup(zeilen, spalten).
+
+        zeilen, spalten: Namen statt der Nummern, etwa die Güter einer Produktionsmatrix (R1, R2, …).
+        """
         s = self.massstab()
-        zeilen = VGroup(*[
-            text(str(i + 1), groesse=groesse * s, farbe=farbe).move_to([self.klammern.get_left()[0] - 0.4 * s, reihe[0].get_y(), 0])
-            for i, reihe in enumerate(self.eintraege)
+        namen_z = list(zeilen) if zeilen is not None else [str(i + 1) for i in range(self.m)]
+        namen_s = list(spalten) if spalten is not None else [str(j + 1) for j in range(self.n)]
+        links = VGroup(*[
+            text(name, groesse=groesse * s, farbe=farbe).move_to([self.klammern.get_left()[0] - 0.4 * s, reihe[0].get_y(), 0])
+            for name, reihe in zip(namen_z, self.eintraege)
         ])
-        spalten = VGroup(*[
-            text(str(j + 1), groesse=groesse * s, farbe=farbe).move_to([e.get_x(), self.klammern.get_top()[1] + 0.3 * s, 0])
-            for j, e in enumerate(self.eintraege[0])
+        oben = VGroup(*[
+            text(name, groesse=groesse * s, farbe=farbe).move_to([e.get_x(), self.klammern.get_top()[1] + 0.3 * s, 0])
+            for name, e in zip(namen_s, self.eintraege[0])
         ])
-        return VGroup(zeilen, spalten)
+        return VGroup(links, oben)
 
     def eintrag_neu(self, i: int, j: int, wert: float | str, farbe: str = t.TEXT) -> MathTex:
         """Neuer Eintrag an der Stelle (i, j) in passender Größe, noch nicht eingesetzt."""
@@ -1489,6 +1519,246 @@ def zeile_mal_spalte(
             rechnung.quellen.append((b.eintraege[k][j], teil))
     rechnung.ergebnis = rechnung[-1]
     return rechnung
+
+
+class Verflechtungsdiagramm(VGroup):
+    """Verflechtungsdiagramm eines zweistufigen Produktionsprozesses, aufgebaut wie auf der Website: oben die
+    Rohstoffe, in der Mitte die Zwischenprodukte, unten die Endprodukte; am Pfeil steht der Bedarf.
+
+    Ein Pfeil heißt (stufe, von, nach): Stufe 1 oder 2, Indizes ab 0, also (1, 0, 1) für R1 → Z2. Dasselbe Tripel
+    nennt den Eintrag der Produktionsmatrix der Stufe (Zeile von, Spalte nach), auch wenn es keinen Pfeil gibt
+    (Eintrag 0).
+
+    stufen: Namen der Güter je Ebene. stufe1, stufe2: Pfeile (von, nach, wert).
+    luecken: Pfeil → Name (TeX, etwa "c") eines gesuchten Werts; am Pfeil steht der Name, bis loese() den Wert einsetzt.
+    """
+
+    _RAND = 0.12   # äußere Knoten: Abstand vom Rand als Anteil der Breite, wie auf der Website
+    _RADIUS = 0.36
+    _KASTEN = 0.46
+    _G_NAME = 26
+    _G_WERT = 32
+
+    def __init__(
+        self,
+        stufen: tuple[Iterable[str], Iterable[str], Iterable[str]],
+        stufe1: Iterable[tuple[int, int, float]],
+        stufe2: Iterable[tuple[int, int, float]],
+        luecken: Mapping[tuple[int, int, int], str] | None = None,
+        breite: float = 7.0,
+        hoehe: float = 3.8,
+    ) -> None:
+        super().__init__()
+        self.stufen = [list(namen) for namen in stufen]
+        self.bedarf = {
+            (stufe, von, nach): wert
+            for stufe, pfeile in ((1, stufe1), (2, stufe2)) for von, nach, wert in pfeile
+        }
+        self._luecken = {pfeil: ("diagramm", name) for pfeil, name in (luecken or {}).items()}
+        self.matrizen: dict[int, Matrix] = {}
+        self.raender: dict[int, VGroup] = {}
+
+        self.knoten: dict[tuple[int, int], VGroup] = {}
+        for ebene, namen in enumerate(self.stufen):
+            for i, name in enumerate(namen):
+                anteil = 0.5 if len(namen) == 1 else self._RAND + i * (1 - 2 * self._RAND) / (len(namen) - 1)
+                kreis = Circle(
+                    radius=self._RADIUS, stroke_color=t.ACHSE, stroke_width=3, fill_color=t.FELD, fill_opacity=1,
+                ).move_to([anteil * breite, hoehe * (1 - ebene / 2), 0])
+                schrift = text(name, groesse=self._G_NAME, gewicht=SEMIBOLD).move_to(kreis)
+                self.knoten[(ebene, i)] = VGroup(kreis, schrift).set_z_index(2)
+
+        self.pfeile: dict[tuple[int, int, int], VGroup] = {}
+        self.schilder: dict[tuple[int, int, int], VGroup] = {}
+        laenge = 0.22
+        lage = {stufe: self._lage(stufe, hoehe / 2) for stufe in (1, 2)}
+        for (stufe, von, nach), wert in self.bedarf.items():
+            start, ziel = self.knoten[(stufe - 1, von)][0].get_center(), self.knoten[(stufe, nach)][0].get_center()
+            richtung = (ziel - start) / np.linalg.norm(ziel - start)
+            ende = ziel - self._RADIUS * richtung
+            strich = Line(start + self._RADIUS * richtung, ende - 0.8 * laenge * richtung, color=t.ACHSE, stroke_width=3)
+            spitze = Triangle(color=t.ACHSE, fill_opacity=1, stroke_width=0)
+            spitze.stretch_to_fit_height(laenge).stretch_to_fit_width(0.75 * laenge)
+            spitze.rotate(angle_of_vector(richtung) - PI / 2)
+            spitze.shift(ende - spitze.get_vertices()[0])
+            self.pfeile[(stufe, von, nach)] = VGroup(strich, spitze)
+
+            _, name = self._luecken.get((stufe, von, nach), (None, None))
+            zahl = formel(name or _zahl(wert), groesse=self._G_WERT)
+            kasten = RoundedRectangle(
+                width=max(zahl.width + 0.24, self._KASTEN), height=self._KASTEN, corner_radius=0.08,
+                stroke_color=t.ACHSE, stroke_width=1.5, fill_color=t.FLAECHE, fill_opacity=1,
+            )
+            self.schilder[(stufe, von, nach)] = VGroup(kasten, zahl).move_to(
+                start + lage[stufe] * (ziel - start)).set_z_index(1)
+        self.add(*self.pfeile.values(), *self.schilder.values(), *self.knoten.values())
+
+    def _lage(self, stufe: int, abstand: float) -> float:
+        """Lage der Werte auf den Pfeilen einer Stufe als Anteil der Strecke ab dem Input.
+
+        Alle Werte einer Stufe stehen auf einer Höhe, knapp unter den Inputs wie auf der Website. Dort, wo sich
+        zwei Pfeile kreuzen, lägen ihre Werte aufeinander; gewählt wird deshalb der Anteil, bei dem die Werte
+        am weitesten auseinander stehen. abstand: Höhenabstand der beiden Ebenen.
+        """
+        frei = (self._RADIUS + self._KASTEN / 2 + 0.04) / abstand  # darüber berührt der Kasten den Knoten nicht
+        enden = [
+            (self.knoten[(stufe - 1, von)][0].get_x(), self.knoten[(stufe, nach)][0].get_x())
+            for s, von, nach in self.bedarf if s == stufe
+        ]
+
+        def luft(anteil: float) -> float:
+            orte = sorted((1 - anteil) * start + anteil * ziel for start, ziel in enden)
+            return min((b - a for a, b in zip(orte, orte[1:])), default=math.inf)
+
+        return max(np.linspace(frei, 0.5, 41), key=lambda anteil: (round(luft(anteil), 3), -anteil))
+
+    def _massstab(self) -> float:
+        """Aktuelle Größe im Verhältnis zur Größe beim Anlegen (nach Einpassen kleiner)."""
+        return self.knoten[(0, 0)][0].width / (2 * self._RADIUS)
+
+    def wert(self, stufe: int, von: int, nach: int) -> MathTex:
+        """Die Zahl (oder der Name des gesuchten Werts) am Pfeil."""
+        return self.schilder[(stufe, von, nach)][1]
+
+    def matrix(self, stufe: int, luecken: Mapping[tuple[int, int], str] | None = None, **optionen: float) -> Matrix:
+        """Produktionsmatrix der Stufe aus den Pfeilen; ohne Pfeil steht 0. markiere() färbt sie mit.
+
+        luecken: (zeile, spalte) → Name eines gesuchten Werts, der in der Matrix statt der Zahl steht.
+        optionen: wie bei Matrix (groesse, spalte, zeile).
+        """
+        luecken = dict(luecken or {})
+        for (i, j), name in luecken.items():
+            self._luecken[(stufe, i, j)] = ("matrix", name)
+        werte = [
+            [luecken.get((i, j), self.bedarf.get((stufe, i, j), 0)) for j in range(len(self.stufen[stufe]))]
+            for i in range(len(self.stufen[stufe - 1]))
+        ]
+        self.matrizen[stufe] = Matrix(werte, **optionen)
+        return self.matrizen[stufe]
+
+    def randnamen(self, stufe: int, groesse: float = 30) -> VGroup:
+        """Namen der Inputs links neben und der Outputs über der Matrix der Stufe: VGroup(zeilen, spalten).
+
+        Zeile = Input, Spalte = Output. markiere() färbt die Namen mit.
+        """
+        self.raender[stufe] = self.matrizen[stufe].nummern(
+            groesse=groesse, zeilen=self.stufen[stufe - 1], spalten=self.stufen[stufe],
+        )
+        return self.raender[stufe]
+
+    def aufbau(self) -> list[Animation]:
+        """Das Diagramm entsteht von oben nach unten: Ebene, Pfeile, Ebene, Pfeile, Ebene."""
+
+        def ebene(nr: int) -> Animation:
+            return AnimationGroup(*[FadeIn(knoten, scale=0.6) for (e, _), knoten in self.knoten.items() if e == nr])
+
+        def stufe(nr: int) -> Animation:
+            return AnimationGroup(*[
+                schritt for pfeil, (strich, spitze) in self.pfeile.items() if pfeil[0] == nr
+                for schritt in (Create(strich), FadeIn(spitze), FadeIn(self.schilder[pfeil]))
+            ])
+
+        return [LaggedStart(ebene(0), stufe(1), ebene(1), stufe(2), ebene(2), lag_ratio=0.45)]
+
+    def betone(self, ebene: int) -> Animation:
+        """Die Knoten einer Ebene (0 bis 2) pulsieren kurz."""
+        return AnimationGroup(*[
+            teil.animate(rate_func=rate_functions.there_and_back).scale(1.3)
+            for (e, _), knoten in self.knoten.items() if e == ebene for teil in knoten
+        ])
+
+    def markiere(
+        self,
+        *pfeile: tuple[int, int, int],
+        farbe: str = t.HERVOR,
+        von: str | None = None,
+        nach: str | None = None,
+        nur: str | None = None,
+    ) -> Animation:
+        """Hebt Pfeile mit ihrem Wert, ihre beiden Knoten und den Eintrag in der Matrix gemeinsam hervor; alles
+        Übrige im Diagramm tritt zurück. Ohne Angaben: Grundzustand.
+
+        Zu einem Tripel ohne Pfeil treten nur die Knoten hervor, in der Matrix der Eintrag 0.
+        von, nach: eigene Farben für Input (Knoten und Zeilenname) und Output (Knoten und Spaltenname).
+        nur: "diagramm" oder "matrix" beschränkt die Hervorhebung auf eine Darstellung.
+        """
+        im_bild = set() if nur == "matrix" else set(pfeile)
+        in_matrix = set() if nur == "diagramm" else set(pfeile)
+        farbe_von, farbe_nach = von or farbe, nach or farbe
+        schritte = []
+        for pfeil, (strich, spitze) in self.pfeile.items():
+            an = pfeil in im_bild
+            deckkraft = 1.0 if an or not im_bild else 0.3
+            kasten, zahl = self.schilder[pfeil]
+            schritte += [
+                strich.animate.set_stroke(farbe if an else t.ACHSE, width=5 if an else 3, opacity=deckkraft),
+                spitze.animate.set_fill(farbe if an else t.ACHSE, opacity=deckkraft),
+                kasten.animate.set_stroke(farbe if an else t.ACHSE, width=2.5 if an else 1.5, opacity=deckkraft),
+                zahl.animate.set_fill(farbe if an else t.TEXT, opacity=1.0 if an or not im_bild else 0.45),
+            ]
+        toene = {(stufe - 1, i): farbe_von for stufe, i, _ in im_bild}
+        toene.update({(stufe, j): farbe_nach for stufe, _, j in im_bild})
+        for ort, (kreis, schrift) in self.knoten.items():
+            ton = toene.get(ort)
+            deckkraft = 1.0 if ton or not im_bild else 0.45
+            schritte += [
+                kreis.animate.set_stroke(ton or t.ACHSE, width=5 if ton else 3, opacity=deckkraft),
+                schrift.animate.set_fill(ton or t.TEXT, opacity=deckkraft),
+            ]
+        for stufe, matrix in self.matrizen.items():
+            treffer = {(i, j) for s, i, j in in_matrix if s == stufe}
+            schritte += [
+                eintrag.animate.set_color(farbe if (i, j) in treffer else t.TEXT)
+                for i, reihe in enumerate(matrix.eintraege) for j, eintrag in enumerate(reihe)
+            ]
+            if stufe in self.raender:
+                zeilen, spalten = self.raender[stufe]
+                schritte += [
+                    name.animate.set_color(farbe_von if i in {z for z, _ in treffer} else t.TEXT_LEISE)
+                    for i, name in enumerate(zeilen)
+                ]
+                schritte += [
+                    name.animate.set_color(farbe_nach if j in {s for _, s in treffer} else t.TEXT_LEISE)
+                    for j, name in enumerate(spalten)
+                ]
+        return AnimationGroup(*schritte)
+
+    def loese(self, stufe: int, von: int, nach: int, farbe: str = t.HERVOR) -> Animation:
+        """Setzt einen gesuchten Wert ein: Er wandert aus der anderen Darstellung an seinen Platz, vom Pfeil in die
+        Matrix oder aus der Matrix an den Pfeil. Braucht die Matrix der Stufe (matrix())."""
+        ort, _ = self._luecken.pop((stufe, von, nach))
+        wert = self.bedarf.get((stufe, von, nach), 0)
+        matrix = self.matrizen[stufe]
+        eintrag = matrix.eintraege[von][nach]
+        if ort == "matrix":
+            matrix.werte[von][nach] = wert
+            platz, neu = eintrag, matrix.eintrag_neu(von, nach, wert, farbe)
+            quelle = self.wert(stufe, von, nach) if (stufe, von, nach) in self.schilder else None
+        else:
+            platz, quelle = self.wert(stufe, von, nach), eintrag
+            neu = formel(_zahl(wert), groesse=self._G_WERT * self._massstab(), farbe=farbe).move_to(platz).set_z_index(1)
+        schritte = [Transform(platz, neu)]
+        if quelle is not None:
+            schritte.append(Transform(quelle.copy().set_z_index(3), neu.copy().set_z_index(3), remover=True))
+        return AnimationGroup(*schritte)
+
+    def umbenennen(self, stufen: tuple[Iterable[str], Iterable[str], Iterable[str]]) -> Animation:
+        """Die Güter bekommen andere Namen (im Sachzusammenhang etwa K, L, S), im Diagramm und am Rand der Matrizen.
+        Im Grundzustand aufrufen (nach markiere() ohne Angaben)."""
+        self.stufen = [list(namen) for namen in stufen]
+
+        def neu(alt: Mobject, name: str, farbe: str, gewicht: str = NORMAL) -> Animation:
+            ziel = text(name, groesse=self._G_NAME, farbe=farbe, gewicht=gewicht)
+            ziel.scale_to_fit_height(alt.height).move_to(alt).set_z_index(alt.z_index)
+            return Transform(alt, ziel)
+
+        schritte = [
+            neu(schrift, self.stufen[ebene][i], t.TEXT, SEMIBOLD) for (ebene, i), (_, schrift) in self.knoten.items()
+        ]
+        for stufe, raender in self.raender.items():
+            for namen, ebene in zip(raender, (stufe - 1, stufe)):
+                schritte += [neu(alt, name, t.TEXT_LEISE) for alt, name in zip(namen, self.stufen[ebene])]
+        return AnimationGroup(*schritte)
 
 
 class Punktefeld(VGroup):

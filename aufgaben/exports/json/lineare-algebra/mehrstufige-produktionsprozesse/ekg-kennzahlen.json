@@ -1,21 +1,21 @@
 [
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}7&3\\\\8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&1\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}40&10\\\\36&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}5&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}1&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1700\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1099&494\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Pharmaunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Wirkstoffen W1 und W2 zunächst die Granulate G1 und G2 und daraus die Tabletten T1 und T2.</p> <p>Gegeben:</p> <p>\\( WG = \\left(\\begin{matrix}7&3\\\\8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GT = \\left(\\begin{matrix}4&1\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WT = \\left(\\begin{matrix}40&10\\\\36&9\\end{matrix}\\right) \\)</p> <p>Es werden 9 ME T1 und 8 ME T2 hergestellt und verkauft. Die Verkaufspreise betragen 1099 GE/ME für T1 und 494 GE/ME für T2, die Fixkosten 1700 GE. Die Tabelle enthält die Kosten der Wirkstoffe sowie die Fertigungskosten der Granulate und der Tabletten, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Tabletten.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Tabletten.",
+      "Berechnen Sie die Kosten, die für die Wirkstoffe insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Granulate insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Tabletten insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 7265 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 7265 GE betragen. Bestimmen Sie den dafür nötigen Preis von T1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=525:0}\\( b= \\){1:NUMERICAL:=136:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=574:0}\\( b= \\){1:NUMERICAL:=358:0}<br>",
+      "T1: {1:NUMERICAL:=525:0} \\(\\quad\\) T2: {1:NUMERICAL:=136:0}",
+      "T1: {1:NUMERICAL:=574:0} \\(\\quad\\) T2: {1:NUMERICAL:=358:0}",
       "{1:NUMERICAL:=5368:0}",
       "{1:NUMERICAL:=396:0}",
       "{1:NUMERICAL:=49:0}",
@@ -24,25 +24,69 @@
       "{1:NUMERICAL:=8030:0}",
       "{1:NUMERICAL:=6330:0}",
       "{1:NUMERICAL:=1014:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "W1",
+              "W2"
+            ],
+            "zeilen": [
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "G1",
+              "G2"
+            ],
+            "zeilen": [
+              [
+                8,
+                1
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "T1",
+              "T2"
+            ],
+            "zeilen": [
+              [
+                1,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&6&2&7\\\\8&8&3&9\\\\9&5&1&7\\\\3&6&5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}8&3&3&4\\\\4&7&2&4\\\\7&9&1&7\\\\6&2&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}104&83&51&57\\\\171&125&79&94\\\\141&85&66&70\\\\119&108&50&77\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\6\\\\6\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&2&4&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}7&8&2&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&4&6&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3300\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}2680&2212&1112&1442\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Safthersteller fertigt in einem zweistufigen Produktionsprozess aus den Früchten F1, F2, F3 und F4 zunächst die Direktsäfte D1, D2, D3 und D4 und daraus die Smoothies S1, S2, S3 und S4.</p> <p>Gegeben:</p> <p>\\( FD = \\left(\\begin{matrix}3&6&2&7\\\\8&8&3&9\\\\9&5&1&7\\\\3&6&5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( DS = \\left(\\begin{matrix}8&3&3&4\\\\4&7&2&4\\\\7&9&1&7\\\\6&2&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FS = \\left(\\begin{matrix}104&83&51&57\\\\171&125&79&94\\\\141&85&66&70\\\\119&108&50&77\\end{matrix}\\right) \\)</p> <p>Es werden 9 ME S1, 6 ME S2, 6 ME S3 und 7 ME S4 hergestellt und verkauft. Die Verkaufspreise betragen 2680 GE/ME für S1, 2212 GE/ME für S2, 1112 GE/ME für S3 und 1442 GE/ME für S4, die Fixkosten 3300 GE. Die Tabelle enthält die Kosten der Früchte sowie die Fertigungskosten der Direktsäfte und der Smoothies, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Smoothies.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Smoothies.",
+      "Berechnen Sie die Kosten, die für die Früchte insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Direktsäfte insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Smoothies insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 8193 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 8193 GE betragen. Bestimmen Sie den dafür nötigen Preis von S3."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=2276:0}\\( b= \\){1:NUMERICAL:=1781:0}\\( c= \\){1:NUMERICAL:=1029:0}\\( d= \\){1:NUMERICAL:=1313:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=404:0}\\( b= \\){1:NUMERICAL:=431:0}\\( c= \\){1:NUMERICAL:=83:0}\\( d= \\){1:NUMERICAL:=129:0}<br>",
+      "S1: {1:NUMERICAL:=2276:0} \\(\\quad\\) S2: {1:NUMERICAL:=1781:0} \\(\\quad\\) S3: {1:NUMERICAL:=1029:0} \\(\\quad\\) S4: {1:NUMERICAL:=1313:0}",
+      "S1: {1:NUMERICAL:=404:0} \\(\\quad\\) S2: {1:NUMERICAL:=431:0} \\(\\quad\\) S3: {1:NUMERICAL:=83:0} \\(\\quad\\) S4: {1:NUMERICAL:=129:0}",
       "{1:NUMERICAL:=43964:0}",
       "{1:NUMERICAL:=2434:0}",
       "{1:NUMERICAL:=137:0}",
@@ -51,25 +95,81 @@
       "{1:NUMERICAL:=7623:0}",
       "{1:NUMERICAL:=4323:0}",
       "{1:NUMERICAL:=1207:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "zeilen": [
+              [
+                4,
+                2,
+                4,
+                7
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "zeilen": [
+              [
+                7,
+                8,
+                2,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "zeilen": [
+              [
+                7,
+                4,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}2&8&9&4\\\\7&6&2&2\\\\6&8&8&5\\\\9&4&8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&6&4&2\\\\5&6&9&6\\\\4&8&5&2\\\\3&8&2&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}90&164&133&86\\\\51&110&96&62\\\\93&188&146&96\\\\64&150&114&62\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}3\\\\3\\\\6\\\\1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&2&7&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&5&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&8&7&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=4500\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1354&3074&2223&1713\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Farbenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pigmenten P1, P2, P3 und P4 zunächst die Basisfarben B1, B2, B3 und B4 und daraus die Lacke L1, L2, L3 und L4.</p> <p>Gegeben:</p> <p>\\( PB = \\left(\\begin{matrix}2&8&9&4\\\\7&6&2&2\\\\6&8&8&5\\\\9&4&8&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BL = \\left(\\begin{matrix}1&6&4&2\\\\5&6&9&6\\\\4&8&5&2\\\\3&8&2&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PL = \\left(\\begin{matrix}90&164&133&86\\\\51&110&96&62\\\\93&188&146&96\\\\64&150&114&62\\end{matrix}\\right) \\)</p> <p>Es werden 3 ME L1, 3 ME L2, 6 ME L3 und 1 ME L4 hergestellt und verkauft. Die Verkaufspreise betragen 1354 GE/ME für L1, 3074 GE/ME für L2, 2223 GE/ME für L3 und 1713 GE/ME für L4, die Fixkosten 4500 GE. Die Tabelle enthält die Kosten der Pigmente sowie die Fertigungskosten der Basisfarben und der Lacke, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Lacke.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Lacke.",
+      "Berechnen Sie die Kosten, die für die Pigmente insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Basisfarben insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Lacke insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag -1298 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag -1298 GE betragen. Bestimmen Sie den dafür nötigen Preis von L1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1471:0}\\( b= \\){1:NUMERICAL:=3066:0}\\( c= \\){1:NUMERICAL:=2395:0}\\( d= \\){1:NUMERICAL:=1502:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-117:0}\\( b= \\){1:NUMERICAL:=8:0}\\( c= \\){1:NUMERICAL:=-172:0}\\( d= \\){1:NUMERICAL:=211:0}<br>",
+      "L1: {1:NUMERICAL:=1471:0} \\(\\quad\\) L2: {1:NUMERICAL:=3066:0} \\(\\quad\\) L3: {1:NUMERICAL:=2395:0} \\(\\quad\\) L4: {1:NUMERICAL:=1502:0}",
+      "L1: {1:NUMERICAL:=-117:0} \\(\\quad\\) L2: {1:NUMERICAL:=8:0} \\(\\quad\\) L3: {1:NUMERICAL:=-172:0} \\(\\quad\\) L4: {1:NUMERICAL:=211:0}",
       "{1:NUMERICAL:=28213:0}",
       "{1:NUMERICAL:=1177:0}",
       "{1:NUMERICAL:=93:0}",
@@ -78,25 +178,81 @@
       "{1:NUMERICAL:=-1148:0}",
       "{1:NUMERICAL:=-5648:0}",
       "{1:NUMERICAL:=1304:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "P1",
+              "P2",
+              "P3",
+              "P4"
+            ],
+            "zeilen": [
+              [
+                3,
+                2,
+                7,
+                6
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ],
+            "zeilen": [
+              [
+                6,
+                5,
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "L1",
+              "L2",
+              "L3",
+              "L4"
+            ],
+            "zeilen": [
+              [
+                7,
+                8,
+                7,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}5&6&7\\\\6&4&2\\\\3&6&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}8&6&5&6\\\\5&2&8&3\\\\1&5&2&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}77&77&87&111\\\\70&54&66&66\\\\59&55&73&81\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\3\\\\5\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}6&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&5&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&2&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3200\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1493&1079&1372&1793\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Getränkehersteller fertigt in einem zweistufigen Produktionsprozess aus den Aromen A1, A2 und A3 zunächst die Sirupe S1, S2 und S3 und daraus die Limonaden L1, L2, L3 und L4.</p> <p>Gegeben:</p> <p>\\( AS = \\left(\\begin{matrix}5&6&7\\\\6&4&2\\\\3&6&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( SL = \\left(\\begin{matrix}8&6&5&6\\\\5&2&8&3\\\\1&5&2&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( AL = \\left(\\begin{matrix}77&77&87&111\\\\70&54&66&66\\\\59&55&73&81\\end{matrix}\\right) \\)</p> <p>Es werden 4 ME L1, 3 ME L2, 5 ME L3 und 3 ME L4 hergestellt und verkauft. Die Verkaufspreise betragen 1493 GE/ME für L1, 1079 GE/ME für L2, 1372 GE/ME für L3 und 1793 GE/ME für L4, die Fixkosten 3200 GE. Die Tabelle enthält die Kosten der Aromen sowie die Fertigungskosten der Sirupe und der Limonaden, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Limonaden.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Limonaden.",
+      "Berechnen Sie die Kosten, die für die Aromen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Sirupe insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Limonaden insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn 1649 GE betragen. Bestimmen Sie den dafür nötigen Preis von E4."
+      "Bei sonst unveränderten Preisen soll der Gewinn 1649 GE betragen. Bestimmen Sie den dafür nötigen Preis von L4."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1019:0}\\( b= \\){1:NUMERICAL:=953:0}\\( c= \\){1:NUMERICAL:=1172:0}\\( d= \\){1:NUMERICAL:=1363:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=474:0}\\( b= \\){1:NUMERICAL:=126:0}\\( c= \\){1:NUMERICAL:=200:0}\\( d= \\){1:NUMERICAL:=430:0}<br>",
+      "L1: {1:NUMERICAL:=1019:0} \\(\\quad\\) L2: {1:NUMERICAL:=953:0} \\(\\quad\\) L3: {1:NUMERICAL:=1172:0} \\(\\quad\\) L4: {1:NUMERICAL:=1363:0}",
+      "L1: {1:NUMERICAL:=474:0} \\(\\quad\\) L2: {1:NUMERICAL:=126:0} \\(\\quad\\) L3: {1:NUMERICAL:=200:0} \\(\\quad\\) L4: {1:NUMERICAL:=430:0}",
       "{1:NUMERICAL:=15875:0}",
       "{1:NUMERICAL:=952:0}",
       "{1:NUMERICAL:=57:0}",
@@ -105,25 +261,77 @@
       "{1:NUMERICAL:=4564:0}",
       "{1:NUMERICAL:=1364:0}",
       "{1:NUMERICAL:=1888:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "A1",
+              "A2",
+              "A3"
+            ],
+            "zeilen": [
+              [
+                6,
+                1,
+                7
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "zeilen": [
+              [
+                5,
+                5,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "L1",
+              "L2",
+              "L3",
+              "L4"
+            ],
+            "zeilen": [
+              [
+                7,
+                2,
+                4,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&4&6&1\\\\9&5&3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&5\\\\3&8\\\\4&5\\\\3&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}42&80\\\\39&103\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&4&8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}7&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=4800\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}481&936\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Tierfutterhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährstoffen N1 und N2 zunächst die Vormischungen V1, V2, V3 und V4 und daraus die Futtersorten F1 und F2.</p> <p>Gegeben:</p> <p>\\( NV = \\left(\\begin{matrix}3&4&6&1\\\\9&5&3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( VF = \\left(\\begin{matrix}1&5\\\\3&8\\\\4&5\\\\3&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( NF = \\left(\\begin{matrix}42&80\\\\39&103\\end{matrix}\\right) \\)</p> <p>Es werden 7 ME F1 und 7 ME F2 hergestellt und verkauft. Die Verkaufspreise betragen 481 GE/ME für F1 und 936 GE/ME für F2, die Fixkosten 4800 GE. Die Tabelle enthält die Kosten der Nährstoffe sowie die Fertigungskosten der Vormischungen und der Futtersorten, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Futtersorten.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Futtersorten.",
+      "Berechnen Sie die Kosten, die für die Nährstoffe insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Vormischungen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Futtersorten insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag -1330 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag -1330 GE betragen. Bestimmen Sie den dafür nötigen Preis von F1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=524:0}\\( b= \\){1:NUMERICAL:=1063:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-43:0}\\( b= \\){1:NUMERICAL:=-127:0}<br>",
+      "F1: {1:NUMERICAL:=524:0} \\(\\quad\\) F2: {1:NUMERICAL:=1063:0}",
+      "F1: {1:NUMERICAL:=-43:0} \\(\\quad\\) F2: {1:NUMERICAL:=-127:0}",
       "{1:NUMERICAL:=9814:0}",
       "{1:NUMERICAL:=1232:0}",
       "{1:NUMERICAL:=63:0}",
@@ -132,25 +340,73 @@
       "{1:NUMERICAL:=-1190:0}",
       "{1:NUMERICAL:=-5990:0}",
       "{1:NUMERICAL:=461:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "N1",
+              "N2"
+            ],
+            "zeilen": [
+              [
+                8,
+                3
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "V1",
+              "V2",
+              "V3",
+              "V4"
+            ],
+            "zeilen": [
+              [
+                5,
+                4,
+                8,
+                5
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "F1",
+              "F2"
+            ],
+            "zeilen": [
+              [
+                7,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&1\\\\5&2\\\\6&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&4\\\\2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}5&17\\\\9&30\\\\18&54\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}1&4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}3&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=7600\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}523&1083\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Teehersteller fertigt in einem zweistufigen Produktionsprozess aus den Kräutern K1, K2 und K3 zunächst die Mischungen M1 und M2 und daraus die Teesorten T1 und T2.</p> <p>Gegeben:</p> <p>\\( KM = \\left(\\begin{matrix}3&1\\\\5&2\\\\6&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MT = \\left(\\begin{matrix}1&4\\\\2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KT = \\left(\\begin{matrix}5&17\\\\9&30\\\\18&54\\end{matrix}\\right) \\)</p> <p>Es werden 4 ME T1 und 7 ME T2 hergestellt und verkauft. Die Verkaufspreise betragen 523 GE/ME für T1 und 1083 GE/ME für T2, die Fixkosten 7600 GE. Die Tabelle enthält die Kosten der Kräuter sowie die Fertigungskosten der Mischungen und der Teesorten, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Teesorten.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Teesorten.",
+      "Berechnen Sie die Kosten, die für die Kräuter insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Mischungen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Teesorten insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn -2070 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Gewinn -2070 GE betragen. Bestimmen Sie den dafür nötigen Preis von T1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=160:0}\\( b= \\){1:NUMERICAL:=489:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=363:0}\\( b= \\){1:NUMERICAL:=594:0}<br>",
+      "T1: {1:NUMERICAL:=160:0} \\(\\quad\\) T2: {1:NUMERICAL:=489:0}",
+      "T1: {1:NUMERICAL:=363:0} \\(\\quad\\) T2: {1:NUMERICAL:=594:0}",
       "{1:NUMERICAL:=3823:0}",
       "{1:NUMERICAL:=182:0}",
       "{1:NUMERICAL:=58:0}",
@@ -159,25 +415,71 @@
       "{1:NUMERICAL:=5610:0}",
       "{1:NUMERICAL:=-1990:0}",
       "{1:NUMERICAL:=503:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "K1",
+              "K2",
+              "K3"
+            ],
+            "zeilen": [
+              [
+                1,
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "M1",
+              "M2"
+            ],
+            "zeilen": [
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "T1",
+              "T2"
+            ],
+            "zeilen": [
+              [
+                4,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}4&6&8&6\\\\4&9&2&2\\\\7&3&3&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}3&8&2\\\\6&9&3\\\\5&8&4\\\\6&8&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}124&198&94\\\\88&145&55\\\\66&123&47\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}6\\\\8\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}2&1&2&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&6&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3700\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1273&1973&1020\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Kofferhersteller fertigt in einem zweistufigen Produktionsprozess aus den Granulaten G1, G2 und G3 zunächst die Formteile F1, F2, F3 und F4 und daraus die Koffer K1, K2 und K3.</p> <p>Gegeben:</p> <p>\\( GF = \\left(\\begin{matrix}4&6&8&6\\\\4&9&2&2\\\\7&3&3&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FK = \\left(\\begin{matrix}3&8&2\\\\6&9&3\\\\5&8&4\\\\6&8&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GK = \\left(\\begin{matrix}124&198&94\\\\88&145&55\\\\66&123&47\\end{matrix}\\right) \\)</p> <p>Es werden 6 ME K1, 8 ME K2 und 5 ME K3 hergestellt und verkauft. Die Verkaufspreise betragen 1273 GE/ME für K1, 1973 GE/ME für K2 und 1020 GE/ME für K3, die Fixkosten 3700 GE. Die Tabelle enthält die Kosten der Granulate sowie die Fertigungskosten der Formteile und der Koffer, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Koffer.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Koffer.",
+      "Berechnen Sie die Kosten, die für die Granulate insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Formteile insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Koffer insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 6790 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 6790 GE betragen. Bestimmen Sie den dafür nötigen Preis von K1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=921:0}\\( b= \\){1:NUMERICAL:=1562:0}\\( c= \\){1:NUMERICAL:=658:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=352:0}\\( b= \\){1:NUMERICAL:=411:0}\\( c= \\){1:NUMERICAL:=362:0}<br>",
+      "K1: {1:NUMERICAL:=921:0} \\(\\quad\\) K2: {1:NUMERICAL:=1562:0} \\(\\quad\\) K3: {1:NUMERICAL:=658:0}",
+      "K1: {1:NUMERICAL:=352:0} \\(\\quad\\) K2: {1:NUMERICAL:=411:0} \\(\\quad\\) K3: {1:NUMERICAL:=362:0}",
       "{1:NUMERICAL:=20395:0}",
       "{1:NUMERICAL:=795:0}",
       "{1:NUMERICAL:=122:0}",
@@ -186,25 +488,77 @@
       "{1:NUMERICAL:=7210:0}",
       "{1:NUMERICAL:=3510:0}",
       "{1:NUMERICAL:=1203:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "G1",
+              "G2",
+              "G3"
+            ],
+            "zeilen": [
+              [
+                3,
+                2,
+                5
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "zeilen": [
+              [
+                2,
+                1,
+                2,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "K1",
+              "K2",
+              "K3"
+            ],
+            "zeilen": [
+              [
+                9,
+                6,
+                4
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}2&2\\\\4&7\\\\9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}1&6&7&5\\\\3&7&4&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}8&26&22&20\\\\25&73&56&55\\\\21&82&79&65\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\5\\\\6\\\\8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&9&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&1&9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3000\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}744&1704&1384&1103\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Sportartikelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Garnen G1, G2 und G3 zunächst die Webstoffe W1 und W2 und daraus die Trikots T1, T2, T3 und T4.</p> <p>Gegeben:</p> <p>\\( GW = \\left(\\begin{matrix}2&2\\\\4&7\\\\9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WT = \\left(\\begin{matrix}1&6&7&5\\\\3&7&4&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GT = \\left(\\begin{matrix}8&26&22&20\\\\25&73&56&55\\\\21&82&79&65\\end{matrix}\\right) \\)</p> <p>Es werden 2 ME T1, 5 ME T2, 6 ME T3 und 8 ME T4 hergestellt und verkauft. Die Verkaufspreise betragen 744 GE/ME für T1, 1704 GE/ME für T2, 1384 GE/ME für T3 und 1103 GE/ME für T4, die Fixkosten 3000 GE. Die Tabelle enthält die Kosten der Garne sowie die Fertigungskosten der Webstoffe und der Trikots, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Trikots.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Trikots.",
+      "Berechnen Sie die Kosten, die für die Garne insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Webstoffe insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Trikots insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 5598 GE betragen. Bestimmen Sie den dafür nötigen Preis von E4."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 5598 GE betragen. Bestimmen Sie den dafür nötigen Preis von T4."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=398:0}\\( b= \\){1:NUMERICAL:=1304:0}\\( c= \\){1:NUMERICAL:=1125:0}\\( d= \\){1:NUMERICAL:=1009:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=346:0}\\( b= \\){1:NUMERICAL:=400:0}\\( c= \\){1:NUMERICAL:=259:0}\\( d= \\){1:NUMERICAL:=94:0}<br>",
+      "T1: {1:NUMERICAL:=398:0} \\(\\quad\\) T2: {1:NUMERICAL:=1304:0} \\(\\quad\\) T3: {1:NUMERICAL:=1125:0} \\(\\quad\\) T4: {1:NUMERICAL:=1009:0}",
+      "T1: {1:NUMERICAL:=346:0} \\(\\quad\\) T2: {1:NUMERICAL:=400:0} \\(\\quad\\) T3: {1:NUMERICAL:=259:0} \\(\\quad\\) T4: {1:NUMERICAL:=94:0}",
       "{1:NUMERICAL:=21147:0}",
       "{1:NUMERICAL:=894:0}",
       "{1:NUMERICAL:=97:0}",
@@ -213,25 +567,75 @@
       "{1:NUMERICAL:=4998:0}",
       "{1:NUMERICAL:=1998:0}",
       "{1:NUMERICAL:=1178:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "G1",
+              "G2",
+              "G3"
+            ],
+            "zeilen": [
+              [
+                4,
+                9,
+                6
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "W1",
+              "W2"
+            ],
+            "zeilen": [
+              [
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "T1",
+              "T2",
+              "T3",
+              "T4"
+            ],
+            "zeilen": [
+              [
+                3,
+                1,
+                9,
+                4
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&3\\\\5&2\\\\2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&9&8&2\\\\7&5&5&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}61&87&79&31\\\\39&55&50&20\\\\45&43&41&29\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\3\\\\2\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}5&4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&1&8&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=6900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1181&1637&1324&930\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Möbelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Hölzern H1, H2 und H3 zunächst die Platten P1 und P2 und daraus die Schränke S1, S2, S3 und S4.</p> <p>Gegeben:</p> <p>\\( HP = \\left(\\begin{matrix}8&3\\\\5&2\\\\2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PS = \\left(\\begin{matrix}5&9&8&2\\\\7&5&5&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( HS = \\left(\\begin{matrix}61&87&79&31\\\\39&55&50&20\\\\45&43&41&29\\end{matrix}\\right) \\)</p> <p>Es werden 7 ME S1, 3 ME S2, 2 ME S3 und 5 ME S4 hergestellt und verkauft. Die Verkaufspreise betragen 1181 GE/ME für S1, 1637 GE/ME für S2, 1324 GE/ME für S3 und 930 GE/ME für S4, die Fixkosten 6900 GE. Die Tabelle enthält die Kosten der Hölzer sowie die Fertigungskosten der Platten und der Schränke, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Schränke.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Schränke.",
+      "Berechnen Sie die Kosten, die für die Hölzer insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Platten insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Schränke insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 6126 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 6126 GE betragen. Bestimmen Sie den dafür nötigen Preis von S3."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=907:0}\\( b= \\){1:NUMERICAL:=1072:0}\\( c= \\){1:NUMERICAL:=1000:0}\\( d= \\){1:NUMERICAL:=521:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=274:0}\\( b= \\){1:NUMERICAL:=565:0}\\( c= \\){1:NUMERICAL:=324:0}\\( d= \\){1:NUMERICAL:=409:0}<br>",
+      "S1: {1:NUMERICAL:=907:0} \\(\\quad\\) S2: {1:NUMERICAL:=1072:0} \\(\\quad\\) S3: {1:NUMERICAL:=1000:0} \\(\\quad\\) S4: {1:NUMERICAL:=521:0}",
+      "S1: {1:NUMERICAL:=274:0} \\(\\quad\\) S2: {1:NUMERICAL:=565:0} \\(\\quad\\) S3: {1:NUMERICAL:=324:0} \\(\\quad\\) S4: {1:NUMERICAL:=409:0}",
       "{1:NUMERICAL:=13596:0}",
       "{1:NUMERICAL:=484:0}",
       "{1:NUMERICAL:=90:0}",
@@ -240,25 +644,75 @@
       "{1:NUMERICAL:=6306:0}",
       "{1:NUMERICAL:=-594:0}",
       "{1:NUMERICAL:=1234:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "H1",
+              "H2",
+              "H3"
+            ],
+            "zeilen": [
+              [
+                5,
+                4,
+                9
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "P1",
+              "P2"
+            ],
+            "zeilen": [
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "zeilen": [
+              [
+                8,
+                1,
+                8,
+                3
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&6&9\\\\8&4&6\\\\1&7&1\\\\9&1&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}8&2&4&9\\\\4&2&9&9\\\\2&4&5&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}106&64&131&135\\\\92&48&98&114\\\\38&20&72&73\\\\82&32&60&93\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}5\\\\3\\\\5\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}9&4&9&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}7&2&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}4&3&3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1000\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}2309&1080&2728&3454\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Müslihersteller fertigt in einem zweistufigen Produktionsprozess aus den Getreidesorten G1, G2, G3 und G4 zunächst die Flockenmischungen F1, F2 und F3 und daraus die Müslis M1, M2, M3 und M4.</p> <p>Gegeben:</p> <p>\\( GF = \\left(\\begin{matrix}8&6&9\\\\8&4&6\\\\1&7&1\\\\9&1&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FM = \\left(\\begin{matrix}8&2&4&9\\\\4&2&9&9\\\\2&4&5&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GM = \\left(\\begin{matrix}106&64&131&135\\\\92&48&98&114\\\\38&20&72&73\\\\82&32&60&93\\end{matrix}\\right) \\)</p> <p>Es werden 5 ME M1, 3 ME M2, 5 ME M3 und 3 ME M4 hergestellt und verkauft. Die Verkaufspreise betragen 2309 GE/ME für M1, 1080 GE/ME für M2, 2728 GE/ME für M3 und 3454 GE/ME für M4, die Fixkosten 1000 GE. Die Tabelle enthält die Kosten der Getreidesorten sowie die Fertigungskosten der Flockenmischungen und der Müslis, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Müslis.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Müslis.",
+      "Berechnen Sie die Kosten, die für die Getreidesorten insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Flockenmischungen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Müslis insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn 977 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+      "Bei sonst unveränderten Preisen soll der Gewinn 977 GE betragen. Bestimmen Sie den dafür nötigen Preis von M2."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=2228:0}\\( b= \\){1:NUMERICAL:=1169:0}\\( c= \\){1:NUMERICAL:=2638:0}\\( d= \\){1:NUMERICAL:=2976:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=81:0}\\( b= \\){1:NUMERICAL:=-89:0}\\( c= \\){1:NUMERICAL:=90:0}\\( d= \\){1:NUMERICAL:=478:0}<br>",
+      "M1: {1:NUMERICAL:=2228:0} \\(\\quad\\) M2: {1:NUMERICAL:=1169:0} \\(\\quad\\) M3: {1:NUMERICAL:=2638:0} \\(\\quad\\) M4: {1:NUMERICAL:=2976:0}",
+      "M1: {1:NUMERICAL:=81:0} \\(\\quad\\) M2: {1:NUMERICAL:=-89:0} \\(\\quad\\) M3: {1:NUMERICAL:=90:0} \\(\\quad\\) M4: {1:NUMERICAL:=478:0}",
       "{1:NUMERICAL:=35753:0}",
       "{1:NUMERICAL:=947:0}",
       "{1:NUMERICAL:=65:0}",
@@ -267,25 +721,79 @@
       "{1:NUMERICAL:=2022:0}",
       "{1:NUMERICAL:=1022:0}",
       "{1:NUMERICAL:=1065:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "G1",
+              "G2",
+              "G3",
+              "G4"
+            ],
+            "zeilen": [
+              [
+                9,
+                4,
+                9,
+                6
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "zeilen": [
+              [
+                7,
+                2,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "M1",
+              "M2",
+              "M3",
+              "M4"
+            ],
+            "zeilen": [
+              [
+                4,
+                3,
+                3,
+                7
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&2\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&5&5&3\\\\9&3&6&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}50&46&52&30\\\\25&23&26&15\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\2\\\\9\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&3&1&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=5500\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}971&959&1010&884\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Kosmetikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pflanzenextrakten P1 und P2 zunächst die Grundmischungen G1 und G2 und daraus die Cremes C1, C2, C3 und C4.</p> <p>Gegeben:</p> <p>\\( PG = \\left(\\begin{matrix}8&2\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GC = \\left(\\begin{matrix}4&5&5&3\\\\9&3&6&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PC = \\left(\\begin{matrix}50&46&52&30\\\\25&23&26&15\\end{matrix}\\right) \\)</p> <p>Es werden 4 ME C1, 2 ME C2, 9 ME C3 und 3 ME C4 hergestellt und verkauft. Die Verkaufspreise betragen 971 GE/ME für C1, 959 GE/ME für C2, 1010 GE/ME für C3 und 884 GE/ME für C4, die Fixkosten 5500 GE. Die Tabelle enthält die Kosten der Pflanzenextrakte sowie die Fertigungskosten der Grundmischungen und der Cremes, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Cremes.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Cremes.",
+      "Berechnen Sie die Kosten, die für die Pflanzenextrakte insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Grundmischungen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Cremes insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn 1929 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+      "Bei sonst unveränderten Preisen soll der Gewinn 1929 GE betragen. Bestimmen Sie den dafür nötigen Preis von C2."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=611:0}\\( b= \\){1:NUMERICAL:=541:0}\\( c= \\){1:NUMERICAL:=617:0}\\( d= \\){1:NUMERICAL:=362:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=360:0}\\( b= \\){1:NUMERICAL:=418:0}\\( c= \\){1:NUMERICAL:=393:0}\\( d= \\){1:NUMERICAL:=522:0}<br>",
+      "C1: {1:NUMERICAL:=611:0} \\(\\quad\\) C2: {1:NUMERICAL:=541:0} \\(\\quad\\) C3: {1:NUMERICAL:=617:0} \\(\\quad\\) C4: {1:NUMERICAL:=362:0}",
+      "C1: {1:NUMERICAL:=360:0} \\(\\quad\\) C2: {1:NUMERICAL:=418:0} \\(\\quad\\) C3: {1:NUMERICAL:=393:0} \\(\\quad\\) C4: {1:NUMERICAL:=522:0}",
       "{1:NUMERICAL:=8925:0}",
       "{1:NUMERICAL:=1165:0}",
       "{1:NUMERICAL:=75:0}",
@@ -294,25 +802,73 @@
       "{1:NUMERICAL:=7379:0}",
       "{1:NUMERICAL:=1879:0}",
       "{1:NUMERICAL:=984:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "P1",
+              "P2"
+            ],
+            "zeilen": [
+              [
+                8,
+                5
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "G1",
+              "G2"
+            ],
+            "zeilen": [
+              [
+                8,
+                5
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "C1",
+              "C2",
+              "C3",
+              "C4"
+            ],
+            "zeilen": [
+              [
+                9,
+                3,
+                1,
+                8
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}6&3&5&4\\\\1&4&5&5\\\\8&7&2&8\\\\1&1&3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}7&7&7\\\\4&8&4\\\\1&8&2\\\\1&1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}63&110&80\\\\33&84&53\\\\94&136&120\\\\23&48&53\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}8\\\\2\\\\8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}3&5&3&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}3&5&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}6&4&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1100\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1206&1842&1255\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Fahrradhersteller fertigt in einem zweistufigen Produktionsprozess aus den Werkstoffen W1, W2, W3 und W4 zunächst die Baugruppen B1, B2, B3 und B4 und daraus die Fahrräder F1, F2 und F3.</p> <p>Gegeben:</p> <p>\\( WB = \\left(\\begin{matrix}6&3&5&4\\\\1&4&5&5\\\\8&7&2&8\\\\1&1&3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BF = \\left(\\begin{matrix}7&7&7\\\\4&8&4\\\\1&8&2\\\\1&1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WF = \\left(\\begin{matrix}63&110&80\\\\33&84&53\\\\94&136&120\\\\23&48&53\\end{matrix}\\right) \\)</p> <p>Es werden 8 ME F1, 2 ME F2 und 8 ME F3 hergestellt und verkauft. Die Verkaufspreise betragen 1206 GE/ME für F1, 1842 GE/ME für F2 und 1255 GE/ME für F3, die Fixkosten 1100 GE. Die Tabelle enthält die Kosten der Werkstoffe sowie die Fertigungskosten der Baugruppen und der Fahrräder, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Fahrräder.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Fahrräder.",
+      "Berechnen Sie die Kosten, die für die Werkstoffe insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Baugruppen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Fahrräder insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn 5158 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+      "Bei sonst unveränderten Preisen soll der Gewinn 5158 GE betragen. Bestimmen Sie den dafür nötigen Preis von F3."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=760:0}\\( b= \\){1:NUMERICAL:=1389:0}\\( c= \\){1:NUMERICAL:=1097:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=446:0}\\( b= \\){1:NUMERICAL:=453:0}\\( c= \\){1:NUMERICAL:=158:0}<br>",
+      "F1: {1:NUMERICAL:=760:0} \\(\\quad\\) F2: {1:NUMERICAL:=1389:0} \\(\\quad\\) F3: {1:NUMERICAL:=1097:0}",
+      "F1: {1:NUMERICAL:=446:0} \\(\\quad\\) F2: {1:NUMERICAL:=453:0} \\(\\quad\\) F3: {1:NUMERICAL:=158:0}",
       "{1:NUMERICAL:=16436:0}",
       "{1:NUMERICAL:=1110:0}",
       "{1:NUMERICAL:=88:0}",
@@ -321,25 +877,79 @@
       "{1:NUMERICAL:=5738:0}",
       "{1:NUMERICAL:=4638:0}",
       "{1:NUMERICAL:=1320:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "W1",
+              "W2",
+              "W3",
+              "W4"
+            ],
+            "zeilen": [
+              [
+                3,
+                5,
+                3,
+                3
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ],
+            "zeilen": [
+              [
+                3,
+                5,
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "zeilen": [
+              [
+                6,
+                4,
+                4
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}1&4\\\\2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&7&8\\\\8&3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}37&19&12\\\\66&35&23\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\3\\\\1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}7&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}530&175&397\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Elektronikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bauelementen B1 und B2 zunächst die Platinen P1 und P2 und daraus die Steuergeräte S1, S2 und S3.</p> <p>Gegeben:</p> <p>\\( BP = \\left(\\begin{matrix}1&4\\\\2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PS = \\left(\\begin{matrix}5&7&8\\\\8&3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BS = \\left(\\begin{matrix}37&19&12\\\\66&35&23\\end{matrix}\\right) \\)</p> <p>Es werden 7 ME S1, 3 ME S2 und 1 ME S3 hergestellt und verkauft. Die Verkaufspreise betragen 530 GE/ME für S1, 175 GE/ME für S2 und 397 GE/ME für S3, die Fixkosten 3900 GE. Die Tabelle enthält die Kosten der Bauelemente sowie die Fertigungskosten der Platinen und der Steuergeräte, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Steuergeräte.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Steuergeräte.",
+      "Berechnen Sie die Kosten, die für die Bauelemente insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Platinen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Steuergeräte insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn -4209 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Gewinn -4209 GE betragen. Bestimmen Sie den dafür nötigen Preis von S1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=612:0}\\( b= \\){1:NUMERICAL:=345:0}\\( c= \\){1:NUMERICAL:=252:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-82:0}\\( b= \\){1:NUMERICAL:=-170:0}\\( c= \\){1:NUMERICAL:=145:0}<br>",
+      "S1: {1:NUMERICAL:=612:0} \\(\\quad\\) S2: {1:NUMERICAL:=345:0} \\(\\quad\\) S3: {1:NUMERICAL:=252:0}",
+      "S1: {1:NUMERICAL:=-82:0} \\(\\quad\\) S2: {1:NUMERICAL:=-170:0} \\(\\quad\\) S3: {1:NUMERICAL:=145:0}",
       "{1:NUMERICAL:=4656:0}",
       "{1:NUMERICAL:=842:0}",
       "{1:NUMERICAL:=73:0}",
@@ -348,25 +958,71 @@
       "{1:NUMERICAL:=-939:0}",
       "{1:NUMERICAL:=-4839:0}",
       "{1:NUMERICAL:=620:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "B1",
+              "B2"
+            ],
+            "zeilen": [
+              [
+                7,
+                4
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "P1",
+              "P2"
+            ],
+            "zeilen": [
+              [
+                8,
+                5
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "zeilen": [
+              [
+                9,
+                1,
+                7
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&5&4&1\\\\8&4&5&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&2&7&2\\\\2&8&5&6\\\\7&4&7&2\\\\1&5&4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}71&77&113&63\\\\79&88&127&86\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}9\\\\3\\\\3\\\\9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&7&2&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}4&8&1&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1362&870&1472&1138\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Düngemittelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährsalzen N1 und N2 zunächst die Konzentrate K1, K2, K3 und K4 und daraus die Dünger D1, D2, D3 und D4.</p> <p>Gegeben:</p> <p>\\( NK = \\left(\\begin{matrix}8&5&4&1\\\\8&4&5&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KD = \\left(\\begin{matrix}4&2&7&2\\\\2&8&5&6\\\\7&4&7&2\\\\1&5&4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ND = \\left(\\begin{matrix}71&77&113&63\\\\79&88&127&86\\end{matrix}\\right) \\)</p> <p>Es werden 9 ME D1, 3 ME D2, 3 ME D3 und 9 ME D4 hergestellt und verkauft. Die Verkaufspreise betragen 1362 GE/ME für D1, 870 GE/ME für D2, 1472 GE/ME für D3 und 1138 GE/ME für D4, die Fixkosten 3400 GE. Die Tabelle enthält die Kosten der Nährsalze sowie die Fertigungskosten der Konzentrate und der Dünger, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Dünger.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Dünger.",
+      "Berechnen Sie die Kosten, die für die Nährsalze insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Konzentrate insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Dünger insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 4995 GE betragen. Bestimmen Sie den dafür nötigen Preis von E4."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 4995 GE betragen. Bestimmen Sie den dafür nötigen Preis von D4."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=893:0}\\( b= \\){1:NUMERICAL:=1026:0}\\( c= \\){1:NUMERICAL:=1442:0}\\( d= \\){1:NUMERICAL:=955:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=469:0}\\( b= \\){1:NUMERICAL:=-156:0}\\( c= \\){1:NUMERICAL:=30:0}\\( d= \\){1:NUMERICAL:=183:0}<br>",
+      "D1: {1:NUMERICAL:=893:0} \\(\\quad\\) D2: {1:NUMERICAL:=1026:0} \\(\\quad\\) D3: {1:NUMERICAL:=1442:0} \\(\\quad\\) D4: {1:NUMERICAL:=955:0}",
+      "D1: {1:NUMERICAL:=469:0} \\(\\quad\\) D2: {1:NUMERICAL:=-156:0} \\(\\quad\\) D3: {1:NUMERICAL:=30:0} \\(\\quad\\) D4: {1:NUMERICAL:=183:0}",
       "{1:NUMERICAL:=22014:0}",
       "{1:NUMERICAL:=1878:0}",
       "{1:NUMERICAL:=144:0}",
@@ -375,25 +1031,77 @@
       "{1:NUMERICAL:=5490:0}",
       "{1:NUMERICAL:=2090:0}",
       "{1:NUMERICAL:=1083:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "N1",
+              "N2"
+            ],
+            "zeilen": [
+              [
+                4,
+                7
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "K1",
+              "K2",
+              "K3",
+              "K4"
+            ],
+            "zeilen": [
+              [
+                5,
+                7,
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "zeilen": [
+              [
+                4,
+                8,
+                1,
+                9
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}3&1\\\\4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&8&4\\\\8&4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}20&28&18\\\\64&56&52\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}4\\\\3\\\\4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&2&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=3900\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}797&518&831\\end{matrix}\\right) \\)",
+    "einleitung": "Eine Großbäckerei fertigt in einem zweistufigen Produktionsprozess aus den Mehlsorten M1 und M2 zunächst die Teige T1 und T2 und daraus die Brote B1, B2 und B3.</p> <p>Gegeben:</p> <p>\\( MT = \\left(\\begin{matrix}3&1\\\\4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( TB = \\left(\\begin{matrix}4&8&4\\\\8&4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MB = \\left(\\begin{matrix}20&28&18\\\\64&56&52\\end{matrix}\\right) \\)</p> <p>Es werden 4 ME B1, 3 ME B2 und 4 ME B3 hergestellt und verkauft. Die Verkaufspreise betragen 797 GE/ME für B1, 518 GE/ME für B2 und 831 GE/ME für B3, die Fixkosten 3900 GE. Die Tabelle enthält die Kosten der Mehlsorten sowie die Fertigungskosten der Teige und der Brote, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Brote.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Brote.",
+      "Berechnen Sie die Kosten, die für die Mehlsorten insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Teige insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Brote insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn 852 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Gewinn 852 GE betragen. Bestimmen Sie den dafür nötigen Preis von B1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=299:0}\\( b= \\){1:NUMERICAL:=318:0}\\( c= \\){1:NUMERICAL:=256:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=498:0}\\( b= \\){1:NUMERICAL:=200:0}\\( c= \\){1:NUMERICAL:=575:0}<br>",
+      "B1: {1:NUMERICAL:=299:0} \\(\\quad\\) B2: {1:NUMERICAL:=318:0} \\(\\quad\\) B3: {1:NUMERICAL:=256:0}",
+      "B1: {1:NUMERICAL:=498:0} \\(\\quad\\) B2: {1:NUMERICAL:=200:0} \\(\\quad\\) B3: {1:NUMERICAL:=575:0}",
       "{1:NUMERICAL:=2840:0}",
       "{1:NUMERICAL:=292:0}",
       "{1:NUMERICAL:=42:0}",
@@ -402,25 +1110,71 @@
       "{1:NUMERICAL:=4892:0}",
       "{1:NUMERICAL:=992:0}",
       "{1:NUMERICAL:=762:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "M1",
+              "M2"
+            ],
+            "zeilen": [
+              [
+                4,
+                3
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "T1",
+              "T2"
+            ],
+            "zeilen": [
+              [
+                4,
+                1
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "B1",
+              "B2",
+              "B3"
+            ],
+            "zeilen": [
+              [
+                3,
+                2,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}9&1&4&9\\\\1&3&5&1\\\\7&9&5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}6&5\\\\9&3\\\\4&6\\\\4&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}115&99\\\\57&47\\\\167&110\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}7\\\\9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}5&7&6&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1600\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}2821&1919\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Spielwarenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bausteinen B1, B2 und B3 zunächst die Module M1, M2, M3 und M4 und daraus die Sets S1 und S2.</p> <p>Gegeben:</p> <p>\\( BM = \\left(\\begin{matrix}9&1&4&9\\\\1&3&5&1\\\\7&9&5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MS = \\left(\\begin{matrix}6&5\\\\9&3\\\\4&6\\\\4&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BS = \\left(\\begin{matrix}115&99\\\\57&47\\\\167&110\\end{matrix}\\right) \\)</p> <p>Es werden 7 ME S1 und 9 ME S2 hergestellt und verkauft. Die Verkaufspreise betragen 2821 GE/ME für S1 und 1919 GE/ME für S2, die Fixkosten 1600 GE. Die Tabelle enthält die Kosten der Bausteine sowie die Fertigungskosten der Module und der Sets, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Sets.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Sets.",
+      "Berechnen Sie die Kosten, die für die Bausteine insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Module insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Sets insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Gewinn -1241 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+      "Bei sonst unveränderten Preisen soll der Gewinn -1241 GE betragen. Bestimmen Sie den dafür nötigen Preis von S2."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=2726:0}\\( b= \\){1:NUMERICAL:=2023:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=95:0}\\( b= \\){1:NUMERICAL:=-104:0}<br>",
+      "S1: {1:NUMERICAL:=2726:0} \\(\\quad\\) S2: {1:NUMERICAL:=2023:0}",
+      "S1: {1:NUMERICAL:=95:0} \\(\\quad\\) S2: {1:NUMERICAL:=-104:0}",
       "{1:NUMERICAL:=35465:0}",
       "{1:NUMERICAL:=1722:0}",
       "{1:NUMERICAL:=102:0}",
@@ -429,25 +1183,75 @@
       "{1:NUMERICAL:=-271:0}",
       "{1:NUMERICAL:=-1871:0}",
       "{1:NUMERICAL:=1989:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "B1",
+              "B2",
+              "B3"
+            ],
+            "zeilen": [
+              [
+                8,
+                3,
+                9
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "M1",
+              "M2",
+              "M3",
+              "M4"
+            ],
+            "zeilen": [
+              [
+                5,
+                7,
+                6,
+                3
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2"
+            ],
+            "zeilen": [
+              [
+                3,
+                9
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}4&1&3&4\\\\5&4&6&9\\\\2&2&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&9&4\\\\1&5&1\\\\1&3&7\\\\4&8&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}40&82&70\\\\71&155&138\\\\41&87&73\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}6\\\\8\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}4&8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}4&2&4&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}9&7&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=5400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1382&2515&1870\\end{matrix}\\right) \\)",
+    "einleitung": "Eine Schokoladenfabrik fertigt in einem zweistufigen Produktionsprozess aus den Kakaosorten K1, K2 und K3 zunächst die Schokoladenmassen S1, S2, S3 und S4 und daraus die Tafeln T1, T2 und T3.</p> <p>Gegeben:</p> <p>\\( KS = \\left(\\begin{matrix}4&1&3&4\\\\5&4&6&9\\\\2&2&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ST = \\left(\\begin{matrix}5&9&4\\\\1&5&1\\\\1&3&7\\\\4&8&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KT = \\left(\\begin{matrix}40&82&70\\\\71&155&138\\\\41&87&73\\end{matrix}\\right) \\)</p> <p>Es werden 6 ME T1, 8 ME T2 und 5 ME T3 hergestellt und verkauft. Die Verkaufspreise betragen 1382 GE/ME für T1, 2515 GE/ME für T2 und 1870 GE/ME für T3, die Fixkosten 5400 GE. Die Tabelle enthält die Kosten der Kakaosorten sowie die Fertigungskosten der Schokoladenmassen und der Tafeln, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Tafeln.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Tafeln.",
+      "Berechnen Sie die Kosten, die für die Kakaosorten insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Schokoladenmassen insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Tafeln insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 5727 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 5727 GE betragen. Bestimmen Sie den dafür nötigen Preis von T3."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=992:0}\\( b= \\){1:NUMERICAL:=2116:0}\\( c= \\){1:NUMERICAL:=1851:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=390:0}\\( b= \\){1:NUMERICAL:=399:0}\\( c= \\){1:NUMERICAL:=19:0}<br>",
+      "T1: {1:NUMERICAL:=992:0} \\(\\quad\\) T2: {1:NUMERICAL:=2116:0} \\(\\quad\\) T3: {1:NUMERICAL:=1851:0}",
+      "T1: {1:NUMERICAL:=390:0} \\(\\quad\\) T2: {1:NUMERICAL:=399:0} \\(\\quad\\) T3: {1:NUMERICAL:=19:0}",
       "{1:NUMERICAL:=30367:0}",
       "{1:NUMERICAL:=1618:0}",
       "{1:NUMERICAL:=150:0}",
@@ -456,25 +1260,77 @@
       "{1:NUMERICAL:=5627:0}",
       "{1:NUMERICAL:=227:0}",
       "{1:NUMERICAL:=1890:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "K1",
+              "K2",
+              "K3"
+            ],
+            "zeilen": [
+              [
+                4,
+                8,
+                5
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "zeilen": [
+              [
+                4,
+                2,
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "zeilen": [
+              [
+                9,
+                7,
+                8
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}8&2&6\\\\2&4&3\\\\8&4&1\\\\1&9&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&3&2\\\\9&1&1\\\\6&7&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}86&68&48\\\\62&31&23\\\\74&35&25\\\\133&68&51\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}3\\\\4\\\\5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}7&7&1&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}2&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&6&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=1400\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1938&1296&795\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Textilunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Fasern F1, F2, F3 und F4 zunächst die Garne G1, G2 und G3 und daraus die Stoffe S1, S2 und S3.</p> <p>Gegeben:</p> <p>\\( FG = \\left(\\begin{matrix}8&2&6\\\\2&4&3\\\\8&4&1\\\\1&9&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GS = \\left(\\begin{matrix}4&3&2\\\\9&1&1\\\\6&7&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FS = \\left(\\begin{matrix}86&68&48\\\\62&31&23\\\\74&35&25\\\\133&68&51\\end{matrix}\\right) \\)</p> <p>Es werden 3 ME S1, 4 ME S2 und 5 ME S3 hergestellt und verkauft. Die Verkaufspreise betragen 1938 GE/ME für S1, 1296 GE/ME für S2 und 795 GE/ME für S3, die Fixkosten 1400 GE. Die Tabelle enthält die Kosten der Fasern sowie die Fertigungskosten der Garne und der Stoffe, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Stoffe.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Stoffe.",
+      "Berechnen Sie die Kosten, die für die Fasern insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Garne insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Stoffe insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 2368 GE betragen. Bestimmen Sie den dafür nötigen Preis von E3."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 2368 GE betragen. Bestimmen Sie den dafür nötigen Preis von S3."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1677:0}\\( b= \\){1:NUMERICAL:=1021:0}\\( c= \\){1:NUMERICAL:=743:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=261:0}\\( b= \\){1:NUMERICAL:=275:0}\\( c= \\){1:NUMERICAL:=52:0}<br>",
+      "S1: {1:NUMERICAL:=1677:0} \\(\\quad\\) S2: {1:NUMERICAL:=1021:0} \\(\\quad\\) S3: {1:NUMERICAL:=743:0}",
+      "S1: {1:NUMERICAL:=261:0} \\(\\quad\\) S2: {1:NUMERICAL:=275:0} \\(\\quad\\) S3: {1:NUMERICAL:=52:0}",
       "{1:NUMERICAL:=12556:0}",
       "{1:NUMERICAL:=211:0}",
       "{1:NUMERICAL:=63:0}",
@@ -483,25 +1339,77 @@
       "{1:NUMERICAL:=2143:0}",
       "{1:NUMERICAL:=743:0}",
       "{1:NUMERICAL:=840:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "zeilen": [
+              [
+                7,
+                7,
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "G1",
+              "G2",
+              "G3"
+            ],
+            "zeilen": [
+              [
+                2,
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "zeilen": [
+              [
+                3,
+                6,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}6&7&4&7\\\\6&3&5&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}4&3&2&1\\\\5&7&8&5\\\\3&7&2&1\\\\3&5&7&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}92&130&125&80\\\\75&109&95&61\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}8\\\\9\\\\5\\\\3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}8&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}6&6&3&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}3&9&4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=7100\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}971&1699&1109&1108\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Papierhersteller fertigt in einem zweistufigen Produktionsprozess aus den Faserstoffen F1 und F2 zunächst die Papiere P1, P2, P3 und P4 und daraus die Kartonagen K1, K2, K3 und K4.</p> <p>Gegeben:</p> <p>\\( FP = \\left(\\begin{matrix}6&7&4&7\\\\6&3&5&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PK = \\left(\\begin{matrix}4&3&2&1\\\\5&7&8&5\\\\3&7&2&1\\\\3&5&7&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FK = \\left(\\begin{matrix}92&130&125&80\\\\75&109&95&61\\end{matrix}\\right) \\)</p> <p>Es werden 8 ME K1, 9 ME K2, 5 ME K3 und 3 ME K4 hergestellt und verkauft. Die Verkaufspreise betragen 971 GE/ME für K1, 1699 GE/ME für K2, 1109 GE/ME für K3 und 1108 GE/ME für K4, die Fixkosten 7100 GE. Die Tabelle enthält die Kosten der Faserstoffe sowie die Fertigungskosten der Papiere und der Kartonagen, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b&c&d\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Kartonagen.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Kartonagen.",
+      "Berechnen Sie die Kosten, die für die Faserstoffe insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Papiere insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Kartonagen insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 3178 GE betragen. Bestimmen Sie den dafür nötigen Preis von E2."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 3178 GE betragen. Bestimmen Sie den dafür nötigen Preis von K2."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=964:0}\\( b= \\){1:NUMERICAL:=1368:0}\\( c= \\){1:NUMERICAL:=1288:0}\\( d= \\){1:NUMERICAL:=822:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=7:0}\\( b= \\){1:NUMERICAL:=331:0}\\( c= \\){1:NUMERICAL:=-179:0}\\( d= \\){1:NUMERICAL:=286:0}<br>",
+      "K1: {1:NUMERICAL:=964:0} \\(\\quad\\) K2: {1:NUMERICAL:=1368:0} \\(\\quad\\) K3: {1:NUMERICAL:=1288:0} \\(\\quad\\) K4: {1:NUMERICAL:=822:0}",
+      "K1: {1:NUMERICAL:=7:0} \\(\\quad\\) K2: {1:NUMERICAL:=331:0} \\(\\quad\\) K3: {1:NUMERICAL:=-179:0} \\(\\quad\\) K4: {1:NUMERICAL:=286:0}",
       "{1:NUMERICAL:=26646:0}",
       "{1:NUMERICAL:=2156:0}",
       "{1:NUMERICAL:=128:0}",
@@ -510,25 +1418,77 @@
       "{1:NUMERICAL:=2998:0}",
       "{1:NUMERICAL:=-4102:0}",
       "{1:NUMERICAL:=1719:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "F1",
+              "F2"
+            ],
+            "zeilen": [
+              [
+                8,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "P1",
+              "P2",
+              "P3",
+              "P4"
+            ],
+            "zeilen": [
+              [
+                6,
+                6,
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "K1",
+              "K2",
+              "K3",
+              "K4"
+            ],
+            "zeilen": [
+              [
+                3,
+                9,
+                4,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    }
   },
   {
-    "einleitung": "Gegeben:</p> <p>\\( RZ = \\left(\\begin{matrix}7&6\\\\9&1\\\\5&3\\\\9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ZE = \\left(\\begin{matrix}5&2\\\\8&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( RE = \\left(\\begin{matrix}83&56\\\\53&25\\\\49&31\\\\77&46\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{m} = \\left(\\begin{matrix}2\\\\2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_R} = \\left(\\begin{matrix}2&9&7&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_Z} = \\left(\\begin{matrix}9&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( \\vec{k_E} = \\left(\\begin{matrix}8&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( K_{fix}=7600\\)\\(;\\quad\\)\\( \\vec{p} = \\left(\\begin{matrix}1505&1349\\end{matrix}\\right) \\)",
+    "einleitung": "Ein Bootshersteller fertigt in einem zweistufigen Produktionsprozess aus den Kunststoffen K1, K2, K3 und K4 zunächst die Luftkammern L1 und L2 und daraus die Schlauchboote S1 und S2.</p> <p>Gegeben:</p> <p>\\( KL = \\left(\\begin{matrix}7&6\\\\9&1\\\\5&3\\\\9&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( LS = \\left(\\begin{matrix}5&2\\\\8&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KS = \\left(\\begin{matrix}83&56\\\\53&25\\\\49&31\\\\77&46\\end{matrix}\\right) \\)</p> <p>Es werden 2 ME S1 und 2 ME S2 hergestellt und verkauft. Die Verkaufspreise betragen 1505 GE/ME für S1 und 1349 GE/ME für S2, die Fixkosten 7600 GE. Die Tabelle enthält die Kosten der Kunststoffe sowie die Fertigungskosten der Luftkammern und der Schlauchboote, jeweils in GE/ME.",
     "fragen": [
-      "Berechnen Sie den Vektor der variablen Stückkosten \\( \\vec{k_v} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie den Vektor der Stückdeckungsbeiträge \\( \\vec{db} = \\left(\\begin{matrix}a&b\\end{matrix}\\right) \\).",
-      "Berechnen Sie die Rohstoffkosten.",
-      "Berechnen Sie die Fertigungskosten der ersten Produktionsstufe.",
-      "Berechnen Sie die Fertigungskosten der zweiten Produktionsstufe.",
-      "Berechnen Sie die gesamten Kosten.",
+      "Berechnen Sie die variablen Stückkosten der Schlauchboote.",
+      "Berechnen Sie die Stückdeckungsbeiträge der Schlauchboote.",
+      "Berechnen Sie die Kosten, die für die Kunststoffe insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Luftkammern insgesamt anfallen.",
+      "Berechnen Sie die Fertigungskosten, die für die Schlauchboote insgesamt anfallen.",
+      "Berechnen Sie die Gesamtkosten.",
       "Berechnen Sie den Erlös.",
       "Berechnen Sie den Deckungsbeitrag.",
       "Berechnen Sie den Gewinn.",
-      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 760 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1."
+      "Bei sonst unveränderten Preisen soll der Deckungsbeitrag 760 GE betragen. Bestimmen Sie den dafür nötigen Preis von S1."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1594:0}\\( b= \\){1:NUMERICAL:=910:0}<br>",
-      "\\( a= \\){1:NUMERICAL:=-89:0}\\( b= \\){1:NUMERICAL:=439:0}<br>",
+      "S1: {1:NUMERICAL:=1594:0} \\(\\quad\\) S2: {1:NUMERICAL:=910:0}",
+      "S1: {1:NUMERICAL:=-89:0} \\(\\quad\\) S2: {1:NUMERICAL:=439:0}",
       "{1:NUMERICAL:=4802:0}",
       "{1:NUMERICAL:=186:0}",
       "{1:NUMERICAL:=20:0}",
@@ -537,6 +1497,54 @@
       "{1:NUMERICAL:=700:0}",
       "{1:NUMERICAL:=-6900:0}",
       "{1:NUMERICAL:=1535:0}"
-    ]
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "K1",
+              "K2",
+              "K3",
+              "K4"
+            ],
+            "zeilen": [
+              [
+                2,
+                9,
+                7,
+                7
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "L1",
+              "L2"
+            ],
+            "zeilen": [
+              [
+                9,
+                2
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "S1",
+              "S2"
+            ],
+            "zeilen": [
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    }
   }
 ]

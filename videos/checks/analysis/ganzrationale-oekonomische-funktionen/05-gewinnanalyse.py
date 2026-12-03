@@ -2,7 +2,7 @@
 
 Kernidee: Die gewinnmaximale Menge kommt aus G, der gewinnmaximale Preis aus p. Beide zusammen bilden den Cournotschen
 Punkt C(x_Gmax | p(x_Gmax)); er liegt auf p, nicht auf G.
-Beispiel: Velotec aus dem Musterbeispiel des Checks (Preis-Absatz-Funktion aus Höchstpreis und Preisrückgang,
+Beispiel: Musterbeispiel des Checks (Preis-Absatz-Funktion aus Höchstpreis und Preisrückgang,
 C(6 | 48)). Dazu die Fixkostenerhöhung aus dem Skript (+52 GE): G rutscht nach unten, G' und damit C bleiben,
 G_max sinkt auf 116 GE, höchstens tragbar sind 48 + 168 = 216 GE.
 Didaktisch reduziert: Von den acht Bausteinen des Trainings stehen Mindestgewinn, Lage einer Absatzmenge und
@@ -100,7 +100,7 @@ class Video(MCSzene):
         gewinn2 = rechnung(r"G(x)=-0{,}5x^3+54x-48")
         auf = self.tafel(text_p, preis_fkt, erloes, gewinn, gewinn2, abstand=0.4)
         with self.sprich(
-            "Velotec ist Monopolist. Höchstpreis 84, mit jeder weiteren ME sinkt der Preis um 6: "
+            "Ein Unternehmen ist Monopolist. Höchstpreis 84, mit jeder weiteren ME sinkt der Preis um 6: "
             "p von x gleich minus 6 x plus 84."
         ):
             self.play(auftritt(text_p), run_time=0.8)
@@ -154,7 +154,7 @@ class Video(MCSzene):
             rechnung(r"p(6)=-6\cdot 6+84=", r"48"),
             reihe(text("Cournotscher Punkt", groesse=38), formel(r"C(6\mid 48)", groesse=54, farbe=HERVOR),
                   abstand=0.3, grundlinie=True),
-            leise("600 Anhänger zu je 480 €"),
+            leise("6 ME zu je 48 GE/ME"),
             abstand=0.4,
         )
         preis[2][1].set_color(HERVOR)
@@ -170,7 +170,7 @@ class Video(MCSzene):
             self.play(Create(waagrecht), run_time=0.6)
         with self.sprich(
             "Zusammen: der Cournotsche Punkt C 6 48. Er liegt auf p, nicht auf G. "
-            "Also 600 Anhänger zu je 480 €."
+            "Also 6 ME zu je 48 GE pro ME."
         ):
             self.play(auftritt(preis[3]), FadeIn(name_c), run_time=0.6)
             self.warte_bis(0.35)

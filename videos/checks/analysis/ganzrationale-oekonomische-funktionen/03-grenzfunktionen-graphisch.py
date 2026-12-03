@@ -2,7 +2,7 @@
 
 Kernidee: Der senkrechte Abstand von E' und K' ist der Grenzgewinn G'. Wo er null wird (K' läuft von unten durch E'),
 ist der Gewinn maximal; der Tiefpunkt von K' ist der Übergang vom degressiven zum progressiven Kostenwachstum.
-Beispiel: Velotec aus dem Musterbeispiel des Checks, ohne Abweichung. Zuerst Polypol (E' = 32), dann wird der Abstand
+Beispiel: Musterbeispiel des Checks, ohne Abweichung. Zuerst Polypol (E' = 32), dann wird der Abstand
 zum Graphen von G' (Nullstelle 8,16, Hochpunkt (4 | 26)), am Ende kippt E' ins Monopol (E'(x) = −12x + 84:
 Nullstelle 7 = erlösmaximale Menge, Schnitt bei 6 = gewinnmaximale Menge).
 Farben wie in Check 02: Kurven weiß mit Namen, die besprochene hell, die Kennzahl orange.
@@ -97,7 +97,7 @@ class Video(MCSzene):
 
         # ---------- Bedeutung ----------
         bedeutung = self.tafel(
-            merkmal("Velotec im Angebotspolypol"),
+            merkmal("Angebotspolypol"),
             legende(
                 (formel("E'", groesse=52), text("Grenzerlös", groesse=38)),
                 (formel("K'", groesse=52), text("Grenzkosten", groesse=38)),

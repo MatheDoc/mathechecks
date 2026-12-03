@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Vom Graphen zur Gleichung'
-    text: '<p>Die Kennzahlen kennst du schon vom Graphen der Spielkonsole. Jetzt ist kein Graph gegeben, sondern die Funktionen $a$, $a''$ und $a^{\prime\prime}$. Jedes Merkmal des Graphen wird zu einer Rechnung.</p>'
+    text: '<p>Das Bild zeigt den monatlichen Absatz $a(t)$ eines neuen Produkts in ME/Monat, $t$ in Monaten seit der Markteinführung. Am Graphen liest man die Kennzahlen ab. Oft ist aber kein Graph gegeben, sondern die Funktionen $a$, $a''$ und $a^{\prime\prime}$. Jedes Merkmal des Graphen wird zu einer Rechnung.</p>'
     visual:
       typ: graph
       funktionen:
@@ -31,7 +31,7 @@ karten:
         text: '<ul><li>Absatz bei Markteinführung: $a(0)$ berechnen.</li><li>Hochpunkt: waagrechte Tangente, also $a''(t)=0$.</li><li>Wendepunkte (stärkster Anstieg bzw. Rückgang): $a^{\prime\prime}(t)=0$.</li></ul><p>Ob wirklich ein Hoch- bzw. Wendepunkt vorliegt, zeigt jeweils der <strong>Vorzeichenwechsel</strong>.</p>'
         zeige: { punkte: [start, hp, w1, w2] }
       - typ: auswahl
-        frage: 'Bei der Spielkonsole liefert $a''(t)=0$ die Lösungen $t=-1$ und $t=8$. Schau in den Graphen: Welche ist der Zeitpunkt des höchsten Absatzes?'
+        frage: 'Hier liefert $a''(t)=0$ die Lösungen $t=-1$ und $t=8$. Schau in den Graphen: Welche ist der Zeitpunkt des höchsten Absatzes?'
         optionen:
           - '$t=8$'
           - '$t=-1$'

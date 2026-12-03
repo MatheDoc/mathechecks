@@ -2,7 +2,7 @@
 
 Kernidee: Jede Kennzahl liegt auf genau einer der vier Kurven. Erst fragen „auf welcher Kurve?“, dann das Merkmal
 ablesen (Achsenabschnitt, Nullstelle, Hochpunkt, Wendepunkt); bei Mengen den x-Wert, bei Beträgen den y-Wert.
-Beispiel: Velotec aus dem Musterbeispiel des Checks, ohne Abweichung. Hauptgraph ist das Angebotsmonopol, am Ende
+Beispiel: Musterbeispiel des Checks, ohne Abweichung. Hauptgraph ist das Angebotsmonopol, am Ende
 wandern p, E und G ins Polypol (Marktpreis, maximaler Erlös an der Kapazitätsgrenze 13 ME).
 Farben: Kurven weiß mit Namen, die besprochene Kurve hell, die übrigen gedämpft; die Kennzahl orange.
 Fixkosten und gewinnmaximaler Preis werden im Training nicht abgefragt und fehlen.
@@ -114,7 +114,7 @@ class Video(MCSzene):
 
         # ---------- Sachzusammenhang ----------
         frage = self.tafel(
-            merkmal("Velotec im Angebotsmonopol"),
+            merkmal("Angebotsmonopol"),
             legende(
                 (formel("p", groesse=52), text("Preis", groesse=38)),
                 (formel("E", groesse=52), text("Erlös", groesse=38)),
@@ -126,7 +126,7 @@ class Video(MCSzene):
             abstand=0.5,
         )
         with self.sprich(
-            "Preis, Erlös, Kosten und Gewinn von Velotec im Monopol. "
+            "Preis, Erlös, Kosten und Gewinn eines Unternehmens im Monopol. "
             "Für jede Kennzahl fragst du: Auf welcher Kurve liegt sie?"
         ):
             self.play(auftritt(frage[0]), auftritt(frage[1]), run_time=0.6)

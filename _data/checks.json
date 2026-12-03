@@ -1346,6 +1346,46 @@
     },
     {
         "Gebiet": "analysis",
+        "Lernbereich": "ganzrationale-oekonomische-funktionen",
+        "LernbereichAnzeigename": "Ganzrationale ökonomische Funktionen",
+        "Nummer": 6,
+        "check_id": "analysis__ganzrationale-oekonomische-funktionen__06",
+        "Ich kann": "Parameter ökonomischer Funktionen aus Bedingungen bestimmen und ihren Einfluss auf Kennzahlen beurteilen.",
+        "Sammlung": "funktionen-mit-parameter",
+        "Schlagwort": "Funktionen mit Parameter",
+        "Flashtyp": "einzeln",
+        "skript_anchor": "check-analysis-ganzrationale-oekonomische-funktionen-06",
+        "questionOrder": "shuffle",
+        "tippOrder": "shuffle",
+        "Tipps": [
+            {
+                "cue": "Parameter beim Ableiten nach $x$",
+                "response": "wie eine feste Zahl behandeln, z. B. $(ax^2)'=2ax$ und $(ax)'=a$"
+            },
+            {
+                "cue": "gewinnmaximale Menge $x_0$ vorgegeben, Parameter $a$ gesucht",
+                "response": "$G_a'(x_0)=0$ nach $a$ auflösen, $G_a''(x_0)<0$ prüfen"
+            },
+            {
+                "cue": "weder Gewinn noch Verlust bei $x_0$, Parameter $a$ gesucht",
+                "response": "$G_a(x_0)=0$ nach $a$ auflösen"
+            },
+            {
+                "cue": "Kennzahl in Abhängigkeit vom Parameter",
+                "response": "Gleichung nach $x$ auflösen, der Parameter bleibt im Ergebnis stehen"
+            },
+            {
+                "cue": "Kennzahl hängt nicht vom Parameter ab",
+                "response": "Parameter kommt in der Gleichung für die Kennzahl nicht vor"
+            },
+            {
+                "cue": "größerer Parameter erhöht den Gewinn bei jeder Menge $x>0$",
+                "response": "Gewinnzone wird größer, maximaler Gewinn steigt"
+            }
+        ]
+    },
+    {
+        "Gebiet": "analysis",
         "Lernbereich": "ertragsgesetzliche-kostenfunktionen",
         "LernbereichAnzeigename": "Ertragsgesetzliche Kostenfunktionen",
         "Nummer": 1,

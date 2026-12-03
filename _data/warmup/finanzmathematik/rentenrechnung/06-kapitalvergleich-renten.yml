@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Zahlungen vergleichbar machen'
-    text: '<p>Jonas'' Tante bietet ihm drei Varianten an (Zinssatz $2{,}5\,\%$):</p><ul><li>A: $5\,600$ € sofort</li><li>B: $2\,500$ € sofort und $3\,500$ € in drei Jahren</li><li>C: fünf Jahre lang jeweils am Jahresende $1\,200$ €</li></ul>'
+    text: '<p>Ein Erbe kann zwischen drei Auszahlungsvarianten wählen (Zinssatz $2{,}5\,\%$):</p><ul><li>A: $5\,600$ € sofort</li><li>B: $2\,500$ € sofort und $3\,500$ € in drei Jahren</li><li>C: fünf Jahre lang jeweils am Jahresende $1\,200$ €</li></ul>'
     visual:
       typ: liste
       titel: 'Barwerte (Wert heute)'
@@ -29,7 +29,7 @@ karten:
         text: '<p>Eine spätere Einmalzahlung wird wie in der Zinseszinsrechnung abgezinst: $K_0=\frac{K_n}{q^n}$. Eine Rente bewertet der Rentenbarwert aus Check 2.</p>'
         zeige: { eintraege: [b, c] }
       - typ: auswahl
-        frage: 'Jonas <strong>bekommt</strong> das Geld. Welches Angebot sollte er wählen?'
+        frage: 'Der Erbe <strong>bekommt</strong> das Geld. Welches Angebot sollte er wählen?'
         optionen:
           - 'Angebot A'
           - 'Angebot B'

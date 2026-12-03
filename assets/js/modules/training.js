@@ -10,7 +10,7 @@ import {
 } from "../state/check-state-store.js?v=20261121-feed-simple";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261121-feed-simple";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261201-tab-skip";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261203-tabelle";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
@@ -819,7 +819,7 @@ function buildVisualContext(task, runtimeTaskNode = null) {
   const diagrammTitel = spec?.title || layout?.title || "";
   if (diagrammTitel) {
     lines.push(`Diagramm: ${diagrammTitel}`);
-  } else if (specType && !["vft", "wkt-tabelle"].includes(specType)) {
+  } else if (specType && !["vft", "wkt-tabelle", "tabelle"].includes(specType)) {
     lines.push(`Diagrammtyp: ${specType}`);
   }
 
@@ -884,6 +884,18 @@ function buildVisualContext(task, runtimeTaskNode = null) {
     const pVals = Array.isArray(spec.p) ? spec.p : [];
     if (xVals.length > 0) lines.push(`x-Werte: ${xVals.join(", ")}`);
     if (pVals.length > 0) lines.push(`P(X=x_i): ${pVals.join(", ")}`);
+  }
+
+  // ── tabelle (allgemeine Datentabelle, ggf. aus mehreren Blöcken) ──
+  if (specType === "tabelle") {
+    if (!diagrammTitel) lines.push("Tabelle");
+    const bloecke = Array.isArray(spec.bloecke) ? spec.bloecke : [spec];
+    bloecke.forEach((block) => {
+      const kopf = Array.isArray(block?.kopf) ? block.kopf : [];
+      const zeilen = Array.isArray(block?.zeilen) ? block.zeilen.filter(Array.isArray) : [];
+      if (kopf.length > 0) lines.push(`  ${kopf.join(" | ")}`);
+      zeilen.forEach((zeile) => lines.push(`  ${zeile.join(" | ")}`));
+    });
   }
 
   // ── verflechtungsdiagramm ──

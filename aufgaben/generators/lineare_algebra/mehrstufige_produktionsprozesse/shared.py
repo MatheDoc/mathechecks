@@ -6,6 +6,11 @@ import random
 from dataclasses import dataclass
 from fractions import Fraction
 
+from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
+    Kontext,
+    aufzaehlung,
+)
+
 
 # ---------------------------------------------------------------------------
 # Datenmodell
@@ -211,18 +216,20 @@ def produktionsvektor_latex(sz: ProduktionsSzenario) -> str:
     return spaltenvektor_latex(zeilen)
 
 
-def einleitung_text(sz: ProduktionsSzenario, mit_bereich: bool = True) -> str:
+def einleitung_text(sz: ProduktionsSzenario, kontext: Kontext, mit_bereich: bool = True) -> str:
     """Erzeugt die Einleitung für eine Aufgabe (optional ohne zulässigen Bereich)."""
     m_latex = produktionsvektor_latex(sz)
     kv_latex = zeilenvektor_latex(sz.kv)
     p_latex = zeilenvektor_latex(sz.p)
-    bereich = f"mit \\( t \\in [{sz.t_min};\\,{sz.t_max}] \\), " if mit_bereich else ""
+    bereich = f" mit \\( t \\in [{sz.t_min};\\,{sz.t_max}] \\)" if mit_bereich else ""
+    s1, _, s3 = kontext.stufen
 
     return (
-        f"Gegeben ist der mehrdeutige Produktionsvektor "
-        f"\\( \\vec{{m}}(t) = {m_latex} \\) "
-        f"{bereich}"
-        f"der Vektor der variablen Stückkosten "
+        f"{kontext.betrieb} stellt die {s3.plural} {aufzaehlung(s3.namen(4))} her. "
+        f"Das Lager der {s1.plural} soll vollständig geräumt werden. Dafür ergibt "
+        f"sich der mehrdeutige Produktionsvektor "
+        f"\\( \\vec{{m}}(t) = {m_latex} \\){bereich}. "
+        f"Gegeben sind außerdem der Vektor der variablen Stückkosten "
         f"\\( \\vec{{k}}_v = {kv_latex} \\) "
         f"und der Preisvektor "
         f"\\( \\vec{{p}} = {p_latex} \\)."

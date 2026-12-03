@@ -1,0 +1,127 @@
+# Warm-Up zu Check 04 „MPP-Kennzahlen“ (Mehrstufige Produktionsprozesse)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__mehrstufige-produktionsprozesse__04
+abschluss: '<p>Bestimme zuerst die variablen Stückkosten:</p>$$\vec{k}_v=\vec{k}_R\cdot RE+\vec{k}_Z\cdot ZE+\vec{k}_E$$<p>Stückgröße mal Mengenvektor ergibt die Gesamtgröße. Vom Deckungsbeitrag gehen noch die Fixkosten ab.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Was kostet 1 ME eines Endprodukts?'
+    text: '<p>Ein Unternehmen stellt aus drei Rohstoffen über drei Zwischenprodukte die Endprodukte E1 und E2 her. Kosten entstehen auf jeder Stufe, jeweils in GE je ME:</p><table class="cw-table"><tr><th>R1</th><th>R2</th><th>R3</th><th>Z1</th><th>Z2</th><th>Z3</th><th>E1</th><th>E2</th></tr><tr><td>2</td><td>8</td><td>3</td><td>10</td><td>15</td><td>5</td><td>20</td><td>25</td></tr></table><p>Die Kosten der Rohstoffe stehen im Vektor $\vec{k}_R$, die Fertigungskosten der Zwischenprodukte in $\vec{k}_Z$ und die der Endprodukte in $\vec{k}_E$.</p>'
+    visual:
+      typ: produkt
+      a: [[2, 8, 3]]
+      b: [[13, 21], [4, 8], [8, 15]]
+      namen: ['$\vec{k}_R$', '$RE$', '$\vec{k}_R\cdot RE$']
+    schritte:
+      - typ: aufdecken
+        frage: 'Rohstoffkosten für 1 ME E1'
+        vorher: { markiere: [0, 0], rechnung: true }
+        knopf: 'Ausrechnen'
+        text: '<p>Spalte 1 von $RE$ sagt: In 1 ME E1 stecken $13$ ME R1, $4$ ME R2 und $8$ ME R3. Das kostet $2\cdot 13+8\cdot 4+3\cdot 8=82$ GE: Zeilenvektor $\vec{k}_R$ mal Spalte 1 von $RE$.</p>'
+        zeige: { eintraege: [[0, 0]] }
+      - typ: aufdecken
+        frage: 'Alle Kosten je ME Endprodukt'
+        knopf: 'Zusammenfassen'
+        text: '<p>Ebenso rechnet $ZE$ die Fertigungskosten der Zwischenprodukte um: $\vec{k}_Z\cdot ZE=\begin{pmatrix}40&70\end{pmatrix}$. Der Vektor $\vec{k}_E=\begin{pmatrix}20&25\end{pmatrix}$ gilt schon je ME Endprodukt. Die Summe der drei Zeilenvektoren ist der Vektor der <strong>variablen Stückkosten</strong>:</p>$$\begin{align*}\vec{k}_v&=\vec{k}_R\cdot RE+\vec{k}_Z\cdot ZE+\vec{k}_E\\&=\begin{pmatrix}142&246\end{pmatrix}\end{align*}$$<p><strong>Merke:</strong> Die Matrizen rechnen die Kosten jeder Stufe auf 1 ME Endprodukt um. Erst dann wird addiert.</p>'
+        zeige: { alle: true, markiere: null, rechnung: false }
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Von Stückgrößen zu Gesamtgrößen'
+    text: '<p>Es werden $100$ ME E1 und $200$ ME E2 hergestellt und verkauft. Die Preise betragen $500$ GE/ME für E1 und $800$ GE/ME für E2, die Fixkosten $10\,000$ GE. Die variablen Stückkosten sind $\vec{k}_v=\begin{pmatrix}142&246\end{pmatrix}$.</p>'
+    visual:
+      typ: liste
+      titel: 'Kennzahlen'
+      eintraege:
+        - { id: kv, text: 'variable Kosten', gleichung: '$K_v=\vec{k}_v\cdot\vec{m}$' }
+        - { id: e, text: 'Erlös', gleichung: '$E=\vec{p}\cdot\vec{m}$' }
+        - { id: db, text: 'Deckungsbeitrag', gleichung: '$DB=E-K_v=\vec{db}\cdot\vec{m}$' }
+        - { id: g, text: 'Gewinn', gleichung: '$G=DB-K_f=E-K$' }
+    schritte:
+      - typ: aufdecken
+        frage: 'Variable Kosten und Erlös'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Stückgröße mal Menge, für beide Endprodukte:</p>$$\begin{align*}K_v&=142\cdot 100+246\cdot 200\\&=63\,400\\E&=500\cdot 100+800\cdot 200\\&=210\,000\end{align*}$$'
+        zeige: { eintraege: [kv, e] }
+      - typ: eingabe
+        frage: 'Der Deckungsbeitrag ist Erlös minus variable Kosten (ohne Tausenderpunkt eintragen).'
+        felder:
+          - { label: '$DB=$', loesung: 146600, einheit: 'GE' }
+        hinweis: 'Rechne $210\,000-63\,400$.'
+        danach: '<p>Je ME bleiben die <strong>Stückdeckungsbeiträge</strong> $\vec{db}=\vec{p}-\vec{k}_v$, hier $358$ und $554$ GE. Auch $\vec{db}\cdot\vec{m}$ ergibt $146\,600$ GE.</p>'
+        zeige: { eintraege: [db] }
+      - typ: eingabe
+        frage: 'Vom Deckungsbeitrag gehen noch die Fixkosten ab. Wie hoch ist der Gewinn?'
+        felder:
+          - { label: '$G=$', loesung: 136600, einheit: 'GE' }
+        hinweis: 'Rechne $146\,600-10\,000$.'
+        danach: '<p>Die Gesamtkosten sind $K=K_v+K_f=73\,400$ GE. Auch $E-K$ ergibt $136\,600$ GE.</p>'
+        zeige: { eintraege: [g] }
+
+  - phase: vormachen
+    titel: 'Was kostet eine einzelne Stufe?'
+    text: '<p>Gefragt sein kann auch, was die Rohstoffe oder die Fertigung einer Stufe insgesamt kosten. Dafür braucht man die Mengen dieser Stufe. Mit $100$ ME E1 und $200$ ME E2 sowie</p>$$RE=\begin{pmatrix}13&21\\4&8\\8&15\end{pmatrix},\quad ZE=\begin{pmatrix}2&3\\1&2\\1&2\end{pmatrix}$$'
+    schritte:
+      - typ: aufdecken
+        frage: 'Mengen der Stufe mal Kosten je ME'
+        knopf: 'Rechnung zeigen'
+        text: '<p><strong>Rohstoffe:</strong> $\vec{r}=RE\cdot\vec{m}$ ergibt $5500$, $2000$ und $3800$ ME. Je ME kosten sie $2$, $8$ und $3$ GE, zusammen $\vec{k}_R\cdot\vec{r}=38\,400$ GE.</p><p><strong>Zwischenprodukte:</strong> $\vec{z}=ZE\cdot\vec{m}$ ergibt $800$, $500$ und $500$ ME. Ihre Fertigung kostet $\vec{k}_Z\cdot\vec{z}=18\,000$ GE.</p><p><strong>Endprodukte:</strong> Die Mengen stehen in $\vec{m}$. Ihre Fertigung kostet $\vec{k}_E\cdot\vec{m}=7000$ GE.</p><p>Probe: Zusammen sind das $63\,400$ GE, also die variablen Kosten $K_v$.</p>'
+
+  - phase: vormachen
+    titel: 'Rückwärts: Preis für einen Gewinn'
+    text: '<p>Der Gewinn soll $150\,000$ GE betragen. Der Preis von E2 bleibt bei $800$ GE/ME. Gesucht ist der Preis $p_1$ von E1.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Gleichung mit der Unbekannten $p_1$'
+        knopf: 'Aufstellen'
+        text: '<p>E2 bringt weiterhin $800\cdot 200=160\,000$ GE Erlös, E1 jetzt $100\cdot p_1$. Die Gesamtkosten bleiben $K=73\,400$ GE. Wegen $160\,000-73\,400=86\,600$ gilt:</p>$$\begin{align*}E-K&=G\\100\,p_1+86\,600&=150\,000\end{align*}$$'
+      - typ: eingabe
+        frage: 'Löse nach $p_1$ auf.'
+        felder:
+          - { label: '$p_1=$', loesung: 634, einheit: 'GE/ME' }
+        hinweis: 'Erst $86\,600$ abziehen, dann durch $100$ teilen.'
+        danach: '<p>Kontrolle: Der Gewinn steigt um $13\,400$ GE. Bei $100$ ME sind das $134$ GE mehr je ME, also $500+134=634$.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Rechnung passt?'
+    text: '<p>Ordne jeder gesuchten Größe ihre Rechnung zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Gesucht'
+        titel_rechts: 'Rechnung'
+        paare:
+          - { links: 'variable Stückkosten', rechts: '$\vec{k}_R\cdot RE+\vec{k}_Z\cdot ZE$<br>$+\,\vec{k}_E$' }
+          - { links: 'Stückdeckungsbeiträge', rechts: '$\vec{p}-\vec{k}_v$' }
+          - { links: 'Deckungsbeitrag', rechts: '$\vec{db}\cdot\vec{m}$' }
+          - { links: 'Rohstoffkosten insgesamt', rechts: '$\vec{k}_R\cdot RE\cdot\vec{m}$' }
+          - { links: 'Fertigungskosten der Zwischenprodukte insgesamt', rechts: '$\vec{k}_Z\cdot ZE\cdot\vec{m}$' }
+        hilfe: 'Stückgrößen sind Vektoren. Gesamtgrößen sind Zahlen und enthalten den Mengenvektor $\vec{m}$.'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Ein Unternehmen stellt aus zwei Rohstoffen über zwei Zwischenprodukte die Endprodukte E1 und E2 her.</p>$$RE=\begin{pmatrix}3&4\\4&7\end{pmatrix},\quad ZE=\begin{pmatrix}2&1\\1&3\end{pmatrix}$$<p>Kosten in GE je ME:</p><table class="cw-table"><tr><th>R1</th><th>R2</th><th>Z1</th><th>Z2</th><th>E1</th><th>E2</th></tr><tr><td>4</td><td>2</td><td>4</td><td>6</td><td>6</td><td>8</td></tr></table>'
+    schritte:
+      - typ: eingabe
+        frage: 'Die Tabelle liefert $\vec{k}_R=\begin{pmatrix}4&2\end{pmatrix}$. Berechne $\vec{k}_R\cdot RE$, die Rohstoffkosten je ME Endprodukt.'
+        layout: zeile
+        felder:
+          - { label: '$($', loesung: 20, aria: 'Rohstoffkosten je ME E1' }
+          - { loesung: 30, einheit: '$)$', aria: 'Rohstoffkosten je ME E2' }
+        hinweis: 'Zeilenvektor mal Spalte, für E1 also $4\cdot 3+2\cdot 4$.'
+        danach: '<p>Außerdem ist $\vec{k}_Z\cdot ZE=\begin{pmatrix}14&22\end{pmatrix}$.</p>'
+      - typ: eingabe
+        frage: 'Bestimme die variablen Stückkosten $\vec{k}_v$.'
+        felder:
+          - { label: 'E1:', loesung: 40, einheit: 'GE/ME' }
+          - { label: 'E2:', loesung: 60, einheit: 'GE/ME' }
+        hinweis: 'Es sind drei Summanden: Zu $\vec{k}_R\cdot RE$ und $\vec{k}_Z\cdot ZE$ kommt noch $\vec{k}_E$ aus der Tabelle.'
+      - typ: eingabe
+        frage: 'Es werden $10$ ME E1 und $20$ ME E2 verkauft, zu $70$ GE/ME und $100$ GE/ME. Die Fixkosten betragen $500$ GE. Berechne den Gewinn.'
+        felder:
+          - { label: '$G=$', loesung: 600, einheit: 'GE' }
+        hinweis: 'Die Stückdeckungsbeiträge sind $\vec{p}-\vec{k}_v$, also $30$ und $40$ GE. Dann $DB=30\cdot 10+40\cdot 20$ und die Fixkosten abziehen.'
+        danach: '<p>$DB=1100$ GE, also $G=1100-500=600$ GE.</p>'

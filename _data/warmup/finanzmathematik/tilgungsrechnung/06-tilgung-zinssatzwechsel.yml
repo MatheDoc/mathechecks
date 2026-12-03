@@ -9,12 +9,12 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Ein neues Darlehen ab dem Wechsel'
-    text: '<p>Mara hat $60\,000$ € zu $5\,\%$ für $10$ Jahre aufgenommen und zahlt jährlich $A=7\,770{,}27$ €. Nach $5$ Jahren läuft die Zinsbindung aus, die Bank bietet für den Rest $4\,\%$ an. Die Gesamtlaufzeit von $10$ Jahren soll bleiben.</p>'
+    text: '<p>Ein Kreditnehmer hat $60\,000$ € zu $5\,\%$ für $10$ Jahre aufgenommen und zahlt jährlich $A=7\,770{,}27$ €. Nach $5$ Jahren läuft die Zinsbindung aus, die Bank bietet für den Rest $4\,\%$ an. Die Gesamtlaufzeit von $10$ Jahren soll bleiben.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Was passiert beim Wechsel?'
         knopf: 'Erklärung zeigen'
-        text: '<p>Nach $5$ Jahren schuldet Mara noch $RK_5\approx 33\,641{,}25$ € (Restschuldformel). Ab jetzt tut die Bank so, als würde Mara <strong>diesen Betrag neu leihen</strong>, zum neuen Zinssatz $4\,\%$.</p>'
+        text: '<p>Nach $5$ Jahren schuldet er noch $RK_5\approx 33\,641{,}25$ € (Restschuldformel). Ab jetzt tut die Bank so, als würde er <strong>diesen Betrag neu leihen</strong>, zum neuen Zinssatz $4\,\%$.</p>'
       - typ: auswahl
         frage: 'Welche Laufzeit hat dieses „neue Darlehen“?'
         optionen:

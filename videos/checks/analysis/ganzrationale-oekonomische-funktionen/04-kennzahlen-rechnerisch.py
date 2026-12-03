@@ -2,7 +2,7 @@
 
 Kernidee: Erst die Kennzahl einem mathematischen Merkmal zuordnen (Wendestelle, Nullstelle, Maximalstelle,
 Funktionswert), dann nach dem bekannten Verfahren rechnen; nur Lösungen im ökonomischen Definitionsbereich zählen.
-Beispiel: Velotec im Angebotsmonopol aus dem Musterbeispiel des Checks, ohne Abweichung (Graphen von K und G auf der
+Beispiel: Angebotsmonopol aus dem Musterbeispiel des Checks, ohne Abweichung (Graphen von K und G auf der
 Bühne). Didaktisch reduziert: gerechnet werden x_w, Gewinnschwelle/-grenze, x_Gmax und G_max; Höchstpreis,
 Sättigungsmenge und erlösmaximale Menge stehen nur in der Kurzfassung (dasselbe Muster), das Polypol als kurzer Fall
 (maximaler Erlös an der Kapazitätsgrenze, Marktpreis direkt aus p).

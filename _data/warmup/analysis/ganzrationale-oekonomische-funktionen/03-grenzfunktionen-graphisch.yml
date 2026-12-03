@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Lohnt sich eine ME mehr?'
-    text: '<p>Die <strong>Grenzfunktionen</strong> sind die Ableitungen: $E''(x)$ ist ungefähr der Erlös, $K''(x)$ ungefähr die Kosten einer zusätzlichen ME, beide in GE/ME.</p><p>Bei Velotec im Polypol ist $E''(x)=32$ und $K''(x)=1{,}5x^2-12x+30$.</p>'
+    text: '<p>Die <strong>Grenzfunktionen</strong> sind die Ableitungen: $E''(x)$ ist ungefähr der Erlös, $K''(x)$ ungefähr die Kosten einer zusätzlichen ME, beide in GE/ME.</p><p>Ein Unternehmen im Polypol hat $E''(x)=32$ und $K''(x)=1{,}5x^2-12x+30$.</p>'
     visual:
       typ: graph
       funktionen:
@@ -91,7 +91,7 @@ karten:
 
   - phase: vormachen
     titel: 'Nur der Grenzgewinn gegeben'
-    text: '<p>Manchmal ist direkt $G''$ gezeichnet, hier für Velotec im Polypol: $G''(x)=-1{,}5x^2+12x+2$.</p>'
+    text: '<p>Manchmal ist direkt $G''$ gezeichnet, hier für ein Unternehmen im Polypol: $G''(x)=-1{,}5x^2+12x+2$.</p>'
     visual:
       typ: graph
       funktionen:

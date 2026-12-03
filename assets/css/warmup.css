@@ -1142,7 +1142,8 @@
     color: var(--text-dim);
 }
 
-.cw-produkt .cw-matrix__cell {
+.cw-produkt .cw-matrix__cell,
+.cw-verflechtung .cw-matrix__cell {
     min-width: 1.9em;
     padding: 5px 7px;
 }
@@ -1159,7 +1160,8 @@
     color: var(--text-dim);
 }
 
-.cw-produkt .cw-matrix__cell.is-target {
+.cw-produkt .cw-matrix__cell.is-target,
+.cw-verflechtung .cw-matrix__cell.is-target {
     background: color-mix(in srgb, var(--cw-accent) 48%, transparent);
     color: var(--text);
     font-weight: 700;
@@ -1171,6 +1173,40 @@
 .cw-produkt__rechnung {
     overflow-x: auto;
     text-align: center;
+}
+
+/* ─── Verflechtungsdiagramm mit Produktionsmatrizen ──────── */
+
+.cw-verflechtung {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cw-plot--verflechtung {
+    min-height: 300px;
+}
+
+.cw-verflechtung__matrizen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+    padding: 4px 8px 14px;
+}
+
+.cw-verflechtung__matrizen .cw-matrix__wrap {
+    margin: 0;
+}
+
+/* Unbekannte (a, b, …) statt eines Werts */
+.cw-verflechtung .cw-matrix__cell.is-unknown {
+    color: var(--cw-accent);
+    font-style: italic;
+    font-weight: 700;
+}
+
+.cw-verflechtung .cw-matrix__cell.is-unknown.is-target {
+    color: var(--text);
 }
 
 /* ─── Formelzeile & Tabelle in Texten ────────────────────── */

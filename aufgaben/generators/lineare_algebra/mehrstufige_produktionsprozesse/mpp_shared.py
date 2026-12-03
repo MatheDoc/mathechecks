@@ -46,7 +46,7 @@ def dot(a: list[int], b: list[int]) -> int:
 # ---------------------------------------------------------------------------
 
 def matrix_latex(name: str, mat: list[list[int]]) -> str:
-    r"""``\( RZ = \left(\begin{matrix}...\end{matrix}\right) \)``."""
+    r"""``\( KL = \left(\begin{matrix}...\end{matrix}\right) \)``."""
     rows = len(mat)
     cols = len(mat[0])
     row_strs = [
@@ -55,32 +55,6 @@ def matrix_latex(name: str, mat: list[list[int]]) -> str:
     ]
     inner = "\\\\".join(row_strs)
     return rf"\( {name} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
-
-
-def spaltenvektor_latex(name: str, vec: list[int]) -> str:
-    r"""``\( \vec{r} = \left(\begin{matrix}...\end{matrix}\right) \)``."""
-    inner = "\\\\".join(str(v) for v in vec)
-    return rf"\( \vec{{{name}}} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
-
-
-def zeilenvektor_latex(name: str, vec: list[int]) -> str:
-    r"""``\( \vec{k_R} = \left(\begin{matrix}1&2&3\end{matrix}\right) \)``."""
-    inner = "&".join(str(v) for v in vec)
-    return rf"\( \vec{{{name}}} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
-
-
-def var_spaltenvektor_latex(name: str, n: int, start: str = "a") -> str:
-    r"""Spaltenvektor mit Variablen: ``\( \vec{r} = \left(\begin{matrix}a\\b\\c\end{matrix}\right) \)``."""
-    chars = [chr(ord(start) + i) for i in range(n)]
-    inner = "\\\\".join(chars)
-    return rf"\( \vec{{{name}}} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
-
-
-def var_zeilenvektor_latex(name: str, n: int, start: str = "a") -> str:
-    r"""Zeilenvektor mit Variablen."""
-    chars = [chr(ord(start) + i) for i in range(n)]
-    inner = "&".join(chars)
-    return rf"\( \vec{{{name}}} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
 
 
 def var_matrix_latex(name: str, rows: int, cols: int) -> str:
@@ -113,22 +87,11 @@ def antwort_matrix(mat: list[list[int]]) -> str:
     return "<br>".join(row_parts) + "<br>"
 
 
-def antwort_spaltenvektor(vec: list[int], start: str = "a") -> str:
-    """Erzeuge kompakte Moodle-Antwort für einen Spaltenvektor."""
-    parts = []
-    for i, v in enumerate(vec):
-        var = chr(ord(start) + i)
-        parts.append(f"\\( {var}= \\){numerical_int(v)}")
-    return " ".join(parts)
-
-
-def antwort_zeilenvektor(vec: list[int], start: str = "a") -> str:
-    """Erzeuge kompakte Moodle-Antwort für einen Zeilenvektor."""
-    parts = []
-    for i, v in enumerate(vec):
-        var = chr(ord(start) + i)
-        parts.append(f"\\( {var}= \\){numerical_int(v)}")
-    return "".join(parts) + "<br>"
+def antwort_gueter(namen: list[str], werte: list[int]) -> str:
+    """Antwortfelder, nach den Gütern benannt: ``K1: {…}  K2: {…}``."""
+    return r" \(\quad\) ".join(
+        f"{name}: {numerical_int(wert)}" for name, wert in zip(namen, werte)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -212,26 +175,12 @@ def erzeuge_mpp_triple(
     return nR, nZ, nE, rz, ze, re
 
 
-def einleitung_matrizen(
-    teile: dict[str, list[list[int]] | list[int]],
-    extras: dict[str, str] | None = None,
-) -> str:
-    """Baue den 'Gegeben:'-Einleitungstext aus gegebenen Matrizen/Vektoren.
+def einleitung_matrizen(teile: dict[str, list[list[int]]]) -> str:
+    """Baue den 'Gegeben:'-Einleitungstext aus den gegebenen Matrizen.
 
-    teile: Mapping Name → Matrix/Vektor, z. B. {"RZ": [[...]], "ZE": [[...]]}
-    extras: zusätzliche LaTeX-Fragmente als Schlüssel→LaTeX-String
-
-    Matrizen (list[list[int]]) werden als Matrix-LaTeX, Vektoren (list[int])
-    als Spaltenvektor-LaTeX dargestellt.
+    teile: Mapping Anzeigename → Matrix, z. B. {"KL": [[...]], "LS": [[...]]}
     """
-    parts: list[str] = []
-    for name, data in teile.items():
-        if isinstance(data[0], list):
-            parts.append(matrix_latex(name, data))  # type: ignore[arg-type]
-        else:
-            parts.append(spaltenvektor_latex(name, data))  # type: ignore[arg-type]
-    if extras:
-        for _name, latex in extras.items():
-            parts.append(latex)
-    joined = r"\(;\quad\)".join(parts)
+    joined = r"\(;\quad\)".join(
+        matrix_latex(name, mat) for name, mat in teile.items()
+    )
     return f"Gegeben:</p> <p>{joined}"

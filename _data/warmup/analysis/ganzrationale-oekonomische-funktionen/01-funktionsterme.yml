@@ -27,7 +27,7 @@ karten:
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Polypol: Kosten aus Erlös und Gewinn'
-    text: '<p>Velotec verkauft Fahrradanhänger zum Marktpreis. Bekannt sind</p>$$\begin{align*}E(x)&=32x\\ G(x)&=-0{,}5x^3+6x^2+2x-48\end{align*}$$'
+    text: '<p>Ein Unternehmen verkauft sein Produkt zum Marktpreis. Bekannt sind</p>$$\begin{align*}E(x)&=32x\\ G(x)&=-0{,}5x^3+6x^2+2x-48\end{align*}$$'
     schritte:
       - typ: auswahl
         frage: 'Wie lautet die <strong>Preis-Absatz-Funktion</strong>?'
@@ -45,7 +45,7 @@ karten:
 
   - phase: vormachen
     titel: 'Monopol: Erlös und Gewinn'
-    text: '<p>Als Monopolist hat Velotec die Preis-Absatz-Funktion und die Kostenfunktion</p>$$\begin{align*}p(x)&=-6x+84\\ K(x)&=0{,}5x^3-6x^2+30x+48\end{align*}$$'
+    text: '<p>Ein Monopolist hat die Preis-Absatz-Funktion und die Kostenfunktion</p>$$\begin{align*}p(x)&=-6x+84\\ K(x)&=0{,}5x^3-6x^2+30x+48\end{align*}$$'
     schritte:
       - typ: aufdecken
         frage: '<strong>Erlösfunktion:</strong> $E(x)=p(x)\cdot x$'

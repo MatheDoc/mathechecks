@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: bedingte-wahrscheinlichkeiten
 gebiet: stochastik
-page_css: /assets/css/warmup.css?v=20261201-produkt
+page_css: /assets/css/warmup.css?v=20261203-verflechtung
 permalink: /lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/warmup.html
 ---
 

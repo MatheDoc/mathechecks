@@ -11,7 +11,7 @@ karten:
   # ── Phase A: Idee ──────────────────────────────────────────
   - phase: orientierung
     titel: 'Warum die Balken steigen'
-    text: '<p>Wieder der Bogenschütze mit $10$ Schüssen und $p=0{,}4$, diesmal als <strong>kumuliertes Histogramm</strong>. Fährst du über einen Balken oder tippst ihn an, erscheint sein Wert.</p>'
+    text: '<p>Ein Bogenschütze trifft mit der Wahrscheinlichkeit $p=0{,}4$ und schießt $10$-mal. $X$ zählt die Treffer. Das Bild zeigt die Verteilung als <strong>kumuliertes Histogramm</strong>. Fährst du über einen Balken oder tippst ihn an, erscheint sein Wert.</p>'
     visual:
       typ: histogramm
       kumuliert: true

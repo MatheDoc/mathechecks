@@ -1,0 +1,134 @@
+# Warm-Up zu Check 01 „Diagramm ↔ Matrizen“ (Mehrstufige Produktionsprozesse)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: lineare-algebra__mehrstufige-produktionsprozesse__01
+abschluss: '<p>Die Zahl am Pfeil von Input $i$ zu Output $j$ steht in Zeile $i$ und Spalte $j$ der Matrix: So viele ME des Inputs braucht 1 ME des Outputs. Fehlt ein Pfeil, steht dort eine $0$.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Pfeil und Matrixeintrag'
+    text: '<p>In einem zweistufigen Produktionsprozess entstehen aus Rohstoffen (R1, R2) zuerst Zwischenprodukte (Z1, Z2) und daraus Endprodukte (E1, E2). Das <strong>Verflechtungsdiagramm</strong> zeigt, was wofür gebraucht wird.</p>'
+    visual:
+      typ: verflechtung
+      stufen: [[R1, R2], [Z1, Z2], [E1, E2]]
+      stufe1: [[0, 0, 4], [0, 1, 3], [1, 1, 2]]
+      stufe2: [[0, 0, 2], [0, 1, 1], [1, 0, 1], [1, 1, 3]]
+      matrizen: ['$RZ=$', '$ZE=$']
+      matrizen_zeigen: false
+      luecken:
+        - { name: '?', stufe: 1, von: 1, nach: 0, ort: matrix }
+    schritte:
+      - typ: aufdecken
+        frage: 'Die $3$ am Pfeil von R1 nach Z2'
+        vorher: { markiere: [[1, 0, 1]] }
+        knopf: 'Erklären'
+        text: '<p>Ein Pfeil zeigt vom Input zum Output. Die Zahl daran ist der Bedarf: Für <strong>1 ME</strong> Z2 werden $3$ ME R1 benötigt.</p>'
+      - typ: aufdecken
+        frage: 'Dieselbe Zahl in der Matrix'
+        knopf: 'Matrizen zeigen'
+        text: '<p>Die <strong>Produktionsmatrix</strong> $RZ$ sammelt alle Zahlen der ersten Stufe, $ZE$ die der zweiten. Immer gilt: <strong>Zeile = Input, Spalte = Output.</strong> Der Pfeil von R1 nach Z2 steht deshalb in $RZ$ in Zeile 1 und Spalte 2.</p>'
+        zeige: { matrizen: true, markiere: [[1, 0, 1]] }
+      - typ: auswahl
+        frage: 'Von R2 führt kein Pfeil zu Z1. Was gehört in $RZ$ in Zeile 2 und Spalte 1?'
+        vorher: { markiere: [[1, 1, 0]] }
+        optionen:
+          - '$0$'
+          - '$1$'
+          - 'nichts, das Feld bleibt leer'
+        korrekt: 0
+        hinweis: 'Wie viele ME R2 braucht man für 1 ME Z1, wenn R2 gar nicht in Z1 eingeht?'
+        danach: '<p><strong>Merke:</strong> Die Zahl am Pfeil von Input $i$ zu Output $j$ steht in Zeile $i$ und Spalte $j$ der Matrix. Kein Pfeil bedeutet Eintrag $0$.</p>'
+        zeige: { loese: ['?'], markiere: [[1, 1, 0]] }
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Fehlende Werte bestimmen'
+    text: '<p>Ein Unternehmen stellt aus drei Rohstoffen drei Zwischenprodukte und daraus zwei Endprodukte her. Im Diagramm und in den Matrizen fehlen die Werte $a$, $b$ und $c$. Jeder fehlende Wert steht in der anderen Darstellung.</p>'
+    visual:
+      typ: verflechtung
+      stufen: [[R1, R2, R3], [Z1, Z2, Z3], [E1, E2]]
+      stufe1: [[0, 0, 5], [0, 1, 2], [0, 2, 1], [1, 1, 4], [2, 0, 1], [2, 2, 6]]
+      stufe2: [[0, 0, 2], [0, 1, 3], [1, 0, 1], [1, 1, 2], [2, 0, 1], [2, 1, 2]]
+      matrizen: ['$RZ=$', '$ZE=$']
+      luecken:
+        - { name: a, stufe: 1, von: 0, nach: 1, ort: matrix }
+        - { name: b, stufe: 1, von: 2, nach: 0, ort: matrix }
+        - { name: c, stufe: 2, von: 0, nach: 1, ort: diagramm }
+    schritte:
+      - typ: aufdecken
+        frage: '$a$ steht in $RZ$ in Zeile 1 und Spalte 2.'
+        vorher: { markiere: [[1, 0, 1]], nur: matrix }
+        knopf: 'Im Diagramm ablesen'
+        text: '<p>Zeile 1 gehört zum Input R1, Spalte 2 zum Output Z2. Am Pfeil von R1 nach Z2 steht $2$, also $a=2$.</p>'
+        zeige: { markiere: [[1, 0, 1]], loese: [a] }
+      - typ: eingabe
+        frage: '$b$ steht in $RZ$ in Zeile 3 und Spalte 1. Lies den Wert am passenden Pfeil ab.'
+        vorher: { markiere: [[1, 2, 0]], nur: matrix }
+        felder:
+          - { label: '$b=$', loesung: 1 }
+        hinweis: 'Zeile 3 ist der Input R3, Spalte 1 der Output Z1. Suche den Pfeil von R3 nach Z1.'
+        zeige: { markiere: [[1, 2, 0]], loese: [b] }
+      - typ: auswahl
+        frage: '$c$ steht am Pfeil von Z1 nach E2. Wo steht der Wert in den Matrizen?'
+        vorher: { markiere: [[2, 0, 1]], nur: diagramm }
+        optionen:
+          - 'in $ZE$, Zeile 1 und Spalte 2'
+          - 'in $ZE$, Zeile 2 und Spalte 1'
+          - 'in $RZ$, Zeile 1 und Spalte 2'
+        korrekt: 0
+        hinweis: 'Der Pfeil gehört zur zweiten Stufe. Der Input Z1 bestimmt die Zeile, der Output E2 die Spalte.'
+        danach: '<p>Dort steht $3$, also $c=3$.</p>'
+        zeige: { markiere: [[2, 0, 1]], loese: [c] }
+      - typ: aufdecken
+        frage: 'Wie viele ME R2 braucht man für 1 ME Z2, wie viele für 1 ME Z1?'
+        vorher: { markiere: [[1, 1, 1], [1, 1, 0]] }
+        knopf: 'Ablesen'
+        text: '<p>Der Input R2 gehört zu Zeile 2 von $RZ$. In Spalte 2 (Z2) steht $4$: Für 1 ME Z2 werden $4$ ME R2 benötigt. In Spalte 1 (Z1) steht $0$, im Diagramm fehlt der Pfeil: Für Z1 wird kein R2 benötigt.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Andere Namen, dieselbe Regel'
+    text: '<p>In Aufgaben heißen die Güter nach dem Sachzusammenhang. Ein Bootshersteller fertigt aus den Kunststoffen K1 und K2 zunächst die Luftkammern L1 und L2 und daraus die Schlauchboote S1 und S2. Die Matrizen heißen nach ihren Stufen: $KL$ und $LS$.</p><p>Ordne jedem Pfeil seinen Platz zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Pfeil'
+        titel_rechts: 'Eintrag'
+        paare:
+          - { links: 'von K1 nach L2', rechts: '$KL$: Zeile 1, Spalte 2' }
+          - { links: 'von K2 nach L1', rechts: '$KL$: Zeile 2, Spalte 1' }
+          - { links: 'von L1 nach S2', rechts: '$LS$: Zeile 1, Spalte 2' }
+          - { links: 'von L2 nach S1', rechts: '$LS$: Zeile 2, Spalte 1' }
+        hilfe: 'Die Buchstaben des Pfeils nennen die Matrix. Der Input bestimmt die Zeile, der Output die Spalte.'
+        danach: '<p>$KL$ entspricht $RZ$, $LS$ entspricht $ZE$. Es bleibt bei Zeile = Input, Spalte = Output.</p>'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Diagramm und Matrizen des Bootsherstellers enthalten die Unbekannten $a$ und $b$.</p>'
+    visual:
+      typ: verflechtung
+      stufen: [[K1, K2], [L1, L2], [S1, S2]]
+      stufe1: [[0, 0, 2], [0, 1, 5], [1, 1, 3]]
+      stufe2: [[0, 0, 4], [0, 1, 1], [1, 0, 2], [1, 1, 6]]
+      matrizen: ['$KL=$', '$LS=$']
+      luecken:
+        - { name: a, stufe: 1, von: 0, nach: 1, ort: matrix }
+        - { name: b, stufe: 2, von: 1, nach: 0, ort: diagramm }
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme $a$ und $b$.'
+        layout: zeile
+        felder:
+          - { label: '$a=$', loesung: 5 }
+          - { label: '$b=$', loesung: 2 }
+        hinweis: '$a$ steht in $KL$ in Zeile 1 und Spalte 2, gehört also zum Pfeil von K1 nach L2. $b$ steht am Pfeil von L2 nach S1, also in $LS$ in Zeile 2 und Spalte 1.'
+        zeige: { loese: [a, b], markiere: [] }
+      - typ: eingabe
+        frage: 'Wie viele ME von K2 werden für 1 ME von L1 benötigt, wie viele ME von L1 für 1 ME von S2?'
+        felder:
+          - { label: 'K2 für L1:', loesung: 0, einheit: 'ME' }
+          - { label: 'L1 für S2:', loesung: 1, einheit: 'ME' }
+        hinweis: 'Der Input bestimmt die Zeile, der Output die Spalte. Führt kein Pfeil vom Input zum Output, ist der Bedarf $0$.'
+        danach: '<p>Von K2 führt kein Pfeil zu L1: $0$ ME. In $LS$ steht in Zeile 1 und Spalte 2 die $1$.</p>'
+        zeige: { markiere: [[1, 1, 0], [2, 0, 1]] }

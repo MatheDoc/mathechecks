@@ -649,6 +649,55 @@ function buildWktTable(spec) {
     return table;
 }
 
+/**
+ * Allgemeine Datentabelle. `bloecke` ist eine Liste von { kopf, zeilen }, die
+ * untereinander in einer Tabelle stehen (z. B. Kosten je ME, ein Block je
+ * Produktionsstufe); ohne `bloecke` bilden `kopf` und `zeilen` einen Block.
+ * Kürzere Zeilen werden mit leeren Zellen aufgefüllt.
+ */
+function buildDatenTabelle(spec) {
+    const bloecke = (Array.isArray(spec?.bloecke) ? spec.bloecke : [spec]).map((block) => ({
+        kopf: Array.isArray(block?.kopf) ? block.kopf : [],
+        zeilen: Array.isArray(block?.zeilen) ? block.zeilen.filter(Array.isArray) : [],
+    }));
+    const spalten = Math.max(
+        0,
+        ...bloecke.flatMap((block) => [block.kopf.length, ...block.zeilen.map((z) => z.length)])
+    );
+    const zeile = (tag, werte) => {
+        const tr = document.createElement("tr");
+        for (let i = 0; i < spalten; i += 1) {
+            const wert = werte[i];
+            const el = document.createElement(tag);
+            el.textContent =
+                typeof wert === "number" ? String(wert).replace(".", ",") : String(wert ?? "");
+            tr.appendChild(el);
+        }
+        return tr;
+    };
+
+    const table = document.createElement("table");
+    table.classList.add("daten-tabelle");
+    const tbody = document.createElement("tbody");
+    bloecke.forEach((block) => {
+        if (block.kopf.length) tbody.appendChild(zeile("th", block.kopf));
+        block.zeilen.forEach((werte) => tbody.appendChild(zeile("td", werte)));
+    });
+    table.appendChild(tbody);
+    return table;
+}
+
+function appendScrollTable(wrapper, tbl) {
+    const tableWrapper = document.createElement("div");
+    tableWrapper.className = "intro";
+    const scrollWrapper = document.createElement("div");
+    scrollWrapper.className = "table-scroll";
+    ensureEqualColumns(tbl);
+    scrollWrapper.appendChild(tbl);
+    tableWrapper.appendChild(scrollWrapper);
+    wrapper.appendChild(tableWrapper);
+}
+
 function buildVftTable(spec) {
     const slots = typeof spec?.slots === "object" && spec.slots ? spec.slots : {};
     const givenSlots = new Set(Array.isArray(spec?.givenSlots) ? spec.givenSlots.map(Number) : []);
@@ -740,28 +789,17 @@ export function renderVisual(task, wrapper) {
     const specType = String(spec?.type ?? "").toLowerCase();
 
     if (specType === "vft") {
-        const tableWrapper = document.createElement("div");
-        tableWrapper.className = "intro";
-        const scrollWrapper = document.createElement("div");
-        scrollWrapper.className = "table-scroll";
-        const tbl = buildVftTable(spec);
-        ensureEqualColumns(tbl);
-        scrollWrapper.appendChild(tbl);
-        tableWrapper.appendChild(scrollWrapper);
-        wrapper.appendChild(tableWrapper);
+        appendScrollTable(wrapper, buildVftTable(spec));
         return;
     }
 
     if (specType === "wkt-tabelle") {
-        const tableWrapper = document.createElement("div");
-        tableWrapper.className = "intro";
-        const scrollWrapper = document.createElement("div");
-        scrollWrapper.className = "table-scroll";
-        const tbl = buildWktTable(spec);
-        ensureEqualColumns(tbl);
-        scrollWrapper.appendChild(tbl);
-        tableWrapper.appendChild(scrollWrapper);
-        wrapper.appendChild(tableWrapper);
+        appendScrollTable(wrapper, buildWktTable(spec));
+        return;
+    }
+
+    if (specType === "tabelle") {
+        appendScrollTable(wrapper, buildDatenTabelle(spec));
         return;
     }
 

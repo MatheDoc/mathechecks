@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Ein Jahr Zinsen, eine Multiplikation'
-    text: '<p>Bei der <strong>Zinseszinsrechnung</strong> werden die Zinsen am Ende jedes Jahres zum Kapital addiert und im nächsten Jahr mitverzinst. Auch die Zinsen bringen also Zinsen.</p><p>Lena legt $3\,000$ € zu $3\,\%$ pro Jahr an. Nach einem Jahr kommen $90$ € Zinsen dazu, das Guthaben beträgt $3\,090$ €.</p>'
+    text: '<p>Bei der <strong>Zinseszinsrechnung</strong> werden die Zinsen am Ende jedes Jahres zum Kapital addiert und im nächsten Jahr mitverzinst. Auch die Zinsen bringen also Zinsen.</p><p>Eine Anlegerin legt $3\,000$ € zu $3\,\%$ pro Jahr an. Nach einem Jahr kommen $90$ € Zinsen dazu, das Guthaben beträgt $3\,090$ €.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Das geht auch in einem Schritt.'
@@ -24,7 +24,7 @@ karten:
         korrekt: 0
         hinweis: '$\frac{2{,}5}{100}=0{,}025$. Dazu kommt die $1$ für das Kapital selbst.'
       - typ: auswahl
-        frage: 'Lena lässt das Geld $6$ Jahre liegen. Wie berechnest du ihr Kapital?'
+        frage: 'Sie lässt das Geld $6$ Jahre liegen. Wie berechnest du ihr Kapital?'
         optionen:
           - '$3\,000\cdot 1{,}03^6$'
           - '$3\,000\cdot 1{,}03\cdot 6$'

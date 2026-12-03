@@ -8,7 +8,8 @@ Geprüft wird u. a.:
 - auswahl: korrekt ist ein Index innerhalb der Optionen
 - eingabe: jedes Feld hat eine numerische loesung
 - zuordnen/markieren: Pflichtfelder vorhanden, markieren nur mit Matrix-Bild und gültigen Zeilen
-- zeige: verweist nur auf vorhandene Punkt-/Eintrags-ids, Matrixzeilen/-spalten, Baumfelder 1–10
+- zeige: verweist nur auf vorhandene Punkt-/Eintrags-ids, Matrixzeilen/-spalten, Baumfelder 1–10,
+  Pfeile und Lücken eines Verflechtungsdiagramms
   bzw. Bereiche [a, b] und Werte mit 0 ≤ a ≤ b ≤ n (Histogramm, Zahlenstrahl)
 - Modulseite lernbereiche/<gebiet>/<lernbereich>/warmup.md existiert
 - kein "</script" in Texten (die Daten werden in <script type="application/json"> eingebettet)
@@ -41,8 +42,9 @@ STEP_TYPES = {"text", "aufdecken", "auswahl", "eingabe", "zuordnen", "markieren"
 QUESTION_TYPES = {"auswahl", "eingabe", "zuordnen", "markieren"}
 MAX_IDEE_QUESTIONS = 2
 MAX_STEPS = 15
-VISUAL_TYPES = {"graph", "baum", "matrix", "produkt", "liste", "histogramm", "zahlenstrahl"}
+VISUAL_TYPES = {"graph", "baum", "matrix", "produkt", "verflechtung", "liste", "histogramm", "zahlenstrahl"}
 MATRIX_AREAS = {"A", "Ay"}
+FLOW_PLACES = {"diagramm", "matrix"}
 TREE_SLOTS = range(1, 11)
 
 
@@ -80,6 +82,9 @@ class Visual:
         self.rows = 0
         self.cols = 0
         self.n = 0
+        self.stufen: list[int] = []
+        self.edges: set = set()
+        self.has_matrices = False
         if spec is None:
             return
         if not isinstance(spec, dict):
@@ -153,6 +158,53 @@ class Visual:
                 self.check_pos(pos, f"{where}: produkt.sichtbar", problems)
             if spec.get("markiere") is not None:
                 self.check_pos(spec["markiere"], f"{where}: produkt.markiere", problems)
+        elif self.typ == "verflechtung":
+            stufen = spec.get("stufen")
+            if not (isinstance(stufen, list) and len(stufen) == 3
+                    and all(isinstance(s, list) and s and all(isinstance(n, str) for n in s) for s in stufen)):
+                problems.append(f"{where}: verflechtung.stufen braucht drei nichtleere Listen von Namen")
+                return
+            self.stufen = [len(s) for s in stufen]
+            for stufe in (1, 2):
+                kanten = spec.get(f"stufe{stufe}")
+                if not isinstance(kanten, list) or not kanten:
+                    problems.append(f"{where}: verflechtung.stufe{stufe} fehlt oder ist leer")
+                    continue
+                for kante in kanten:
+                    if not (isinstance(kante, list) and len(kante) == 3 and self.is_flow_pos([stufe, *kante[:2]])
+                            and is_number(kante[2]) and kante[2] > 0):
+                        problems.append(f"{where}: verflechtung.stufe{stufe} enthält {kante!r} "
+                                        "(erwartet [von, nach, wert] mit Indizes ab 0 und wert > 0)")
+                    elif (stufe, kante[0], kante[1]) in self.edges:
+                        problems.append(f"{where}: verflechtung.stufe{stufe}: Pfeil {kante[:2]!r} doppelt")
+                    else:
+                        self.edges.add((stufe, kante[0], kante[1]))
+            matrizen = spec.get("matrizen")
+            if matrizen is not None and not (isinstance(matrizen, list) and len(matrizen) == 2
+                                             and all(isinstance(name, str) for name in matrizen)):
+                problems.append(f"{where}: verflechtung.matrizen braucht zwei Namen (Stufe 1, Stufe 2)")
+            self.has_matrices = matrizen is not None
+            if "matrizen_zeigen" in spec and not (isinstance(spec["matrizen_zeigen"], bool) and self.has_matrices):
+                problems.append(f"{where}: verflechtung.matrizen_zeigen muss true oder false sein und braucht matrizen")
+            belegt = set()
+            for i, luecke in enumerate(spec.get("luecken") or []):
+                ort = luecke.get("ort") if isinstance(luecke, dict) else None
+                pos = [luecke.get(key) for key in ("stufe", "von", "nach")] if isinstance(luecke, dict) else None
+                if not (pos and isinstance(luecke.get("name"), str) and luecke["name"]
+                        and self.is_flow_pos(pos) and ort in FLOW_PLACES):
+                    problems.append(f"{where}: verflechtung.luecken[{i}] braucht name, stufe, von, nach und "
+                                    "ort (diagramm oder matrix)")
+                    continue
+                if luecke["name"] in self.ids:
+                    problems.append(f"{where}: verflechtung.luecken: name {luecke['name']!r} doppelt")
+                self.ids.add(luecke["name"])
+                if tuple(pos) in belegt:
+                    problems.append(f"{where}: verflechtung.luecken[{i}]: Stelle {pos!r} doppelt")
+                belegt.add(tuple(pos))
+                if ort == "diagramm" and tuple(pos) not in self.edges:
+                    problems.append(f"{where}: verflechtung.luecken[{i}]: an {pos!r} gibt es keinen Pfeil")
+                if ort == "matrix" and not self.has_matrices:
+                    problems.append(f"{where}: verflechtung.luecken[{i}]: ort matrix braucht matrizen")
         elif self.typ == "baum":
             for key in ("pa", "pba", "pbna"):
                 if not is_number(spec.get(key)):
@@ -214,6 +266,11 @@ class Visual:
         if not (isinstance(pos, list) and len(pos) == 2 and is_index(pos[0], self.rows) and is_index(pos[1], self.cols)):
             problems.append(f"{where}: {pos!r} ist kein Eintrag [i, j] des Ergebnisses ({self.rows}×{self.cols}, ab 0)")
 
+    def is_flow_pos(self, pos) -> bool:
+        """[stufe, von, nach]: Stufe 1 oder 2, Indizes der Güter ab 0."""
+        return (isinstance(pos, list) and len(pos) == 3 and pos[0] in (1, 2) and not isinstance(pos[0], bool)
+                and is_index(pos[1], self.stufen[pos[0] - 1]) and is_index(pos[2], self.stufen[pos[0]]))
+
     def check_ops(self, ops, where: str, problems: list[str]) -> None:
         if not isinstance(ops, list) or len(ops) > self.rows or not all(isinstance(op, str) for op in ops):
             problems.append(f"{where}: Liste von höchstens {self.rows} Texten erwartet ('' = keine Umformung)")
@@ -230,6 +287,7 @@ class Visual:
             "liste": {"eintraege"},
             "matrix": {"zeilen", "spalten", "bereich", "werte", "ops"},
             "produkt": {"markiere", "eintraege", "alle", "rechnung"},
+            "verflechtung": {"markiere", "nur", "loese", "matrizen"},
             "baum": {"slots"},
             "histogramm": {"bereiche", "gegen", "werte", "p"},
             "zahlenstrahl": {"bereiche", "marke", "p"},
@@ -270,6 +328,26 @@ class Visual:
                 self.check_pos(zeige["markiere"], f"{where}: zeige.markiere", problems)
             for pos in zeige.get("eintraege") or []:
                 self.check_pos(pos, f"{where}: zeige.eintraege", problems)
+        elif self.typ == "verflechtung":
+            if not self.stufen:
+                return
+            if "markiere" in zeige:
+                if not isinstance(zeige["markiere"], list):
+                    problems.append(f"{where}: zeige.markiere muss eine Liste sein, für „keine Markierung“ [] schreiben")
+                else:
+                    for pos in zeige["markiere"]:
+                        if not self.is_flow_pos(pos):
+                            problems.append(f"{where}: zeige.markiere enthält {pos!r} (erwartet [stufe, von, nach], Indizes ab 0)")
+            if "nur" in zeige:
+                if zeige["nur"] not in FLOW_PLACES or "markiere" not in zeige:
+                    problems.append(f"{where}: zeige.nur (diagramm oder matrix) gehört zu zeige.markiere")
+                elif zeige["nur"] == "matrix" and not self.has_matrices:
+                    problems.append(f"{where}: zeige.nur matrix braucht verflechtung.matrizen")
+            for ref in zeige.get("loese") or []:
+                if ref not in self.ids:
+                    problems.append(f"{where}: zeige.loese verweist auf unbekannte Lücke {ref!r}")
+            if "matrizen" in zeige and not (isinstance(zeige["matrizen"], bool) and self.has_matrices):
+                problems.append(f"{where}: zeige.matrizen muss true oder false sein und braucht verflechtung.matrizen")
         elif self.typ == "baum":
             for ref in zeige.get("slots") or []:
                 if ref not in TREE_SLOTS:

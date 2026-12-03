@@ -11,7 +11,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 - Jeder im Abitur verlangte Aufgabentyp des Themas ist durch einen Check abgedeckt.
 - Checks sind didaktische Einheiten, kein Abbild einzelner Abituraufgaben. Einführende und weiterführende Checks sind erlaubt.
 - Sachkontexte, Einheiten, Bezeichnungen, Funktionstypen und Operatoren orientieren sich am Abitur.
-- Aufgabentypen, die zu einem anderen Thema gehören (z. B. Parameterscharen, Regression), werden nicht aufgenommen, sondern im Chat gemeldet.
+- Aufgabentypen, die zu einem anderen Thema gehören (z. B. Regression, Funktionenscharen ohne ökonomischen Bezug), werden nicht aufgenommen, sondern im Chat gemeldet. Parameter in ökonomischen Funktionen gehören zum jeweiligen Lernbereich.
 - Inhalte, die im Abitur nicht vorkommen, nur aufnehmen, wenn sie das Verständnis tragen, und knapp halten.
 
 
@@ -77,6 +77,7 @@ Ein Check ist systemweit eine didaktische Einheit; im Skript entspricht ihm gena
 - Front Matter wie in bestehenden Beispielen: `layout: null` und `permalink` passend zum Dateinamen.
 - Aufgabenstellung zuerst, dann der vollständige Rechenweg mit kurzen Zwischentexten. Rechnungen in `$$ \begin{align*} … \end{align*} $$`.
 - Bei Graphenbezug ein Diagramm einbinden.
+- Eigenständig und unabhängig vom Skript-Szenario (siehe „Training, Test, Warm-Up, Erklärvideo“). Ein Beispiel darf einen eigenen konkreten Kontext haben (Unternehmen, Produkt), führt ihn aber selbst ein.
 - Nur Methoden verwenden, die im Skript bis zu diesem Check eingeführt sind.
 - Alle Zahlen per Skript nachrechnen.
 
@@ -105,6 +106,9 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
 - **Test:** 10 Single-Choice-Fragen pro Check ohne Hilfsmittel, Regeln in `test/README.md`.
 - **Warm-Up:** Regeln in `_data/warmup/README.md`.
 - **Erklärvideo:** Regeln in `videos/README.md`, Ablauf im Skill `video-erstellen`.
+- **Unabhängig vom Skript-Szenario:** Beispiel, Warm-Up und Video stehen jeweils für sich. Sie übernehmen keine Namen, Unternehmen, Personen oder Einheitenvereinbarungen aus dem Szenario der Skript-Einführung (z. B. „1 ME = 100 Stück“) und setzen weder das Skript noch andere Beispiele, Warm-Ups oder Videos voraus (kein „wieder …“, „wie zuvor“). Was sie brauchen, nennen sie selbst. Funktionen und Zahlen dürfen dieselben sein wie im Skript.
+  - Warm-Up und Video bleiben allgemein: „ein Unternehmen“, „ein Monopolist“, „ein neues Produkt“ statt eines Firmen- oder Personennamens.
+  - Konkrete Unternehmen und Personen gehören ins Skript-Szenario, in Trainingsaufgaben und gegebenenfalls in ein Beispiel (dann dort eingeführt, nicht das des Skripts).
 - **Vorbereitung aufs Training:** Video und Warm-Up eines Checks zusammen reichen als Vorbereitung auf eine typische Trainingsaufgabe. Wer beide durchgemacht hat, soll die Standardaufgabe des Checks selbst lösen können; Spezialfälle, die nur einzelne Varianten betreffen, müssen nicht abgedeckt sein. Video, Warm-Up (Phase Zuschauen) und Beispiel orientieren sich standardmäßig am selben Musterbeispiel; Variation bringen Mitmachen und Training. Hintergrund: Format „Check lernen“ in `docs/plattform/lernformate.md`.
 
 

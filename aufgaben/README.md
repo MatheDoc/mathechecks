@@ -21,7 +21,7 @@ aufgaben/
 │   ├── registry.py         # Auto-Discovery aller Generatoren
 │   ├── analysis/           # Generatoren für Analysis
 │   ├── stochastik/         # Generatoren für Stochastik
-│   ├── lineare_algebra/    # Generatoren für Lineare Algebra
+│   ├── lineare_algebra/    # Generatoren für Lineare Algebra (mehrstufige_produktionsprozesse/szenarien.py: 20 Sachkontexte, Güter und Matrizen nach Kontext benannt)
 │   └── finanzmathematik/   # Generatoren für Finanzmathematik (shared.py: Formeln/Formatierung, szenarien.py: 20 Textszenarien)
 ├── exports/
 │   └── json/               # Ausgabeverzeichnis (gebiet/lernbereich/sammlung.json)
@@ -237,6 +237,7 @@ Eigene kompakte Spec-Typen sind gegenüber rohen `"plotly"`-Trace-Arrays bevorzu
 | `vft` | Vier-Felder-Tafel als DOM-Tabelle (kein Plotly) |
 | `venn` | Venn-Diagramm mit Ereignissen $A$, $B$ in $X$; `markiert` = Liste der markierten Teilflächen `a` ($A\cap\overline{B}$), `ab` ($A\cap B$), `b` ($\overline{A}\cap B$), `n` ($\overline{A}\cap\overline{B}$); Builder `assets/js/visuals/venn.js` (ohne Hover, verrät keine Lösung) |
 | `wkt-tabelle` | Diskrete Wahrscheinlichkeitsverteilung (x-Zeile + P-Zeile, `null` = leere Zelle) |
+| `tabelle` | Allgemeine Datentabelle: `kopf` (Kopfzeile) und `zeilen` (Liste von Zeilen); mehrere Blöcke untereinander über `bloecke: [{kopf, zeilen}, …]` (z. B. Kosten je ME, ein Block je Produktionsstufe). Schmale Spalten, daher nur für kurze Werte |
 
 Neue Diagrammtypen erhalten einen eigenen Branch in `runtime/task-visuals.js` (`renderVisual` bzw. `buildPlotlyFigure` → `else if (specType === '...')`). Tabellendaten nie als HTML in `einleitung` hartcodieren, sondern als `visual` mit passendem `spec.type` übergeben.
 
@@ -273,6 +274,7 @@ Der `sammlung`-Name bestimmt direkt den Dateinamen der JSON-Ausgabe (z. B. `kenn
   - Im Aufgabentext ist der Zinssatz $p$ gegeben (z. B. 3,25 %), gerechnet wird mit $q = 1 + \frac{p}{100}$. Nur jährliche Verzinsung.
   - Innermathematische Checks: allgemeine Einleitung ohne Zahlen, pro gesuchter Größe eine Teilfrage mit eigenem Zahlensatz; vor-/nachschüssig zufällig. Vermischte Sachaufgaben ebenso, Reihenfolge der Teilfragen zufällig.
   - Textszenarien: gemeinsamer Pool (privat und Unternehmen) mit Betragsstufe pro Szenario; Beträge als Vielfache von 100/1 000/10 000 je Stufe.
+- **Mehrstufige Produktionsprozesse** (`szenarien.py`): Formulierungen wie im Abitur. Güter heißen nach ihrer Gattung im Kontext (Anfangsbuchstabe und Nummer, z. B. Kunststoffe K1, K2), nicht R, Z, E; die Wörter Rohstoff, Zwischenprodukt, Endprodukt kommen nicht vor. Matrizen heißen nach dem Buchstabenpaar der Stufen (`KL`, `LS`, `KS`, analog zu `RZ`, `ZE`, `RE` im Skript). Mengen stehen im Fließtext („5 ME S1 und 10 ME S2“), Kosten je ME in einer Tabelle (`visual` `tabelle`), Antwortfelder sind nach den Gütern benannt. Jeder der 20 Kontexte kommt je Sammlung gleich oft vor.
 - **Diagramme:**
   - Werte so wählen, dass Graphen ihr typisches Erscheinungsbild im Sachzusammenhang haben.
   - Gesuchte Werte müssen gut abgelesen werden können.

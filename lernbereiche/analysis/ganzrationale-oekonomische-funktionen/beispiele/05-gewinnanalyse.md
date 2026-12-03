@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiele/05-gewinnanalyse.html
 ---
-Velotec ist alleinige Anbieterin eines patentierten Faltanhängers. Es gilt $K(x)=0{,}5x^3-6x^2+30x+48$. Der Höchstpreis beträgt 84 GE/ME, mit jeder zusätzlich abgesetzten ME sinkt der erzielbare Preis um 6 GE/ME.
+Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(x)=0{,}5x^3-6x^2+30x+48$. Der Höchstpreis beträgt 84 GE/ME, mit jeder zusätzlich abgesetzten ME sinkt der erzielbare Preis um 6 GE/ME.
 
 - Funktionen aufstellen
 
@@ -27,7 +27,7 @@ Velotec ist alleinige Anbieterin eines patentierten Faltanhängers. Es gilt $K(x
     \end{align*}
     $$
 
-    Der zugehörige Preis ist $p(6)=-6\cdot6+84=48$. Der Cournotsche Punkt ist $C(6\mid 48)$: Velotec verdient am meisten, wenn es 600 Anhänger zu je 480 € anbietet.
+    Der zugehörige Preis ist $p(6)=-6\cdot6+84=48$. Der Cournotsche Punkt ist $C(6\mid 48)$: Das Unternehmen verdient am meisten, wenn es 6 ME zu je 48 GE/ME anbietet. Der maximale Gewinn beträgt $G(6)=-0{,}5\cdot6^3+54\cdot6-48=168$ GE.
 
 - Mengenbereich mit einem Gewinn von mindestens 100 GE
 
@@ -43,7 +43,7 @@ Velotec ist alleinige Anbieterin eines patentierten Faltanhängers. Es gilt $K(x
 
 - Patent läuft aus
 
-    Nach Ablauf des Patents bieten weitere Unternehmen den Anhänger an, der Marktpreis liegt dann bei 32 GE/ME. Es gilt nun $G_P(x)=32x-K(x)=-0{,}5x^3+6x^2+2x-48$ mit $G_P^{\prime}(x)=-1{,}5x^2+12x+2$ und $G_P^{\prime\prime}(x)=-3x+12$:
+    Nach Ablauf des Patents bieten weitere Unternehmen das Produkt an, der Marktpreis liegt dann bei 32 GE/ME. Es gilt nun $G_P(x)=32x-K(x)=-0{,}5x^3+6x^2+2x-48$ mit $G_P^{\prime}(x)=-1{,}5x^2+12x+2$ und $G_P^{\prime\prime}(x)=-3x+12$:
 
     $$
     \begin{align*}

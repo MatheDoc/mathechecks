@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Viele Raten, ein Endwert'
-    text: '<p>Bei einer <strong>Rente</strong> wird mehrere Jahre lang jedes Jahr derselbe Betrag eingezahlt, die <strong>Rate</strong> $r$. Jede Rate wird mit Zinseszins verzinst, aber unterschiedlich lange.</p><p>Jonas zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € auf ein Konto mit $2{,}5\,\%$ Zinsen, also $q=1{,}025$.</p>'
+    text: '<p>Bei einer <strong>Rente</strong> wird mehrere Jahre lang jedes Jahr derselbe Betrag eingezahlt, die <strong>Rate</strong> $r$. Jede Rate wird mit Zinseszins verzinst, aber unterschiedlich lange.</p><p>Eine Sparerin zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € auf ein Konto mit $2{,}5\,\%$ Zinsen, also $q=1{,}025$.</p>'
     visual:
       typ: liste
       titel: 'Wert am Ende von Jahr 3'
@@ -41,7 +41,7 @@ karten:
         text: '$$\begin{align*}R_3&=1\,260{,}75+1\,230+1\,200\\ &=3\,690{,}75\end{align*}$$<p>Bei $20$ Raten wäre das mühsam. Die <strong>Rentenendwertformel</strong> fasst die Summe in einem Schritt zusammen:</p>$$\begin{align*}R_n&=\frac{r\cdot(q^n-1)}{q-1}\\ R_3&=\frac{1\,200\cdot(1{,}025^3-1)}{0{,}025}\\ &=3\,690{,}75\,\text{€}\end{align*}$$'
         zeige: { eintraege: [sum] }
       - typ: aufdecken
-        frage: 'Und wenn Jonas jeweils am Jahres<strong>anfang</strong> zahlt?'
+        frage: 'Und wenn sie jeweils am Jahres<strong>anfang</strong> zahlt?'
         knopf: 'Vorschüssig zeigen'
         text: '<p>Dann liegt jede Rate ein Jahr länger auf dem Konto und wird einmal mehr mit $q$ verzinst. Diese Rente heißt <strong>vorschüssig</strong> (mit Querstrich), die erste <strong>nachschüssig</strong>:</p>$$\overline{R}_n=\frac{r\cdot q\cdot(q^n-1)}{q-1}$$<p><strong>Merke:</strong></p><ul><li>Vorschüssig (Jahresanfang) steht im Zähler zusätzlich der Faktor $q$.</li><li>Die Formel verbindet $R_n$, $r$, $q$ und $n$. Kennst du drei davon, berechnest du die vierte. Wie du umformst, hängt davon ab, wo sie steht.</li></ul>'
         zeige: { eintraege: [vor] }

@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: matrizenrechnung
 gebiet: lineare-algebra
-page_css: /assets/css/warmup.css?v=20261201-produkt
+page_css: /assets/css/warmup.css?v=20261203-verflechtung
 permalink: /lernbereiche/lineare-algebra/matrizenrechnung/warmup.html
 ---
 
