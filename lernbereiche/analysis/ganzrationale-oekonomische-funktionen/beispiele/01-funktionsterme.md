@@ -14,13 +14,13 @@ K(x)&=E(x)-G(x)\\
 \end{align*}
 $$
 
-**Angebotsmonopol:** Gegeben sind $p(x)=-6x+84$ und $K(x)=0{,}5x^3-6x^2+30x+48$. Dann ist
+**Angebotsmonopol:** Gegeben sind $p(x)=-8x+108$ und $K(x)=0{,}5x^3-6x^2+30x+48$. Dann ist
 
 $$
 \begin{align*}
 E(x)&=p(x)\cdot x\\
-&=(-6x+84)\cdot x\\
-&=-6x^2+84x
+&=(-8x+108)\cdot x\\
+&=-8x^2+108x
 \end{align*}
 $$
 
@@ -29,10 +29,10 @@ und
 $$
 \begin{align*}
 G(x)&=E(x)-K(x)\\
-&=-6x^2+84x-(0{,}5x^3-6x^2+30x+48)\\
-&=-6x^2+84x-0{,}5x^3+6x^2-30x-48\\
-&=-0{,}5x^3+54x-48.
+&=-8x^2+108x-(0{,}5x^3-6x^2+30x+48)\\
+&=-8x^2+108x-0{,}5x^3+6x^2-30x-48\\
+&=-0{,}5x^3-2x^2+78x-48.
 \end{align*}
 $$
 
-Ist umgekehrt $E$ gegeben, ergibt sich die Preis-Absatz-Funktion durch Division: $p(x)=\frac{E(x)}{x}=\frac{-6x^2+84x}{x}=-6x+84$.
+Ist umgekehrt $E$ gegeben, ergibt sich die Preis-Absatz-Funktion durch Division: $p(x)=\frac{E(x)}{x}=\frac{-8x^2+108x}{x}=-8x+108$.

@@ -25,7 +25,7 @@ In ökonomischen Aufgaben rechnen wir mit **Mengeneinheiten (ME)** und **Geldein
 Die **Preis-Absatz-Funktion** $p$ gibt an, zu welchem Preis (in GE/ME) die Menge $x$ abgesetzt wird.
 
 - Im **Angebotspolypol** gibt es viele Anbieter, der Preis wird vom Markt bestimmt. $p$ ist konstant, bei Velotec $p(x)=32$. Man spricht vom **Marktpreis**.
-- Im **Angebotsmonopol** gibt es nur einen Anbieter. Er kann den Preis selbst festlegen, aber je höher der Preis, desto weniger wird gekauft. $p$ ist deshalb monoton fallend. In diesem Lernbereich ist $p$ dann linear, zum Beispiel $p(x)=-6x+84$.
+- Im **Angebotsmonopol** gibt es nur einen Anbieter. Er kann den Preis selbst festlegen, aber je höher der Preis, desto weniger wird gekauft. $p$ ist deshalb monoton fallend. In diesem Lernbereich ist $p$ dann linear, zum Beispiel $p(x)=-8x+108$.
 
 ### Erlösfunktion
 
@@ -59,12 +59,12 @@ Für Velotec im Polypol ist $G(x) = 32x - (0{,}5x^3 - 6x^2 + 30x + 48) = -0{,}5x
 
 ### Velotec wird Monopolist
 
-Velotec entwickelt einen faltbaren Lastenanhänger mit patentierter Kupplung. Niemand sonst darf ihn anbieten, Velotec ist alleinige Anbieterin und legt den Preis selbst fest. Die Marktforschung ergibt die Preis-Absatz-Funktion $p(x)=-6x+84$: Verlangt Velotec 60 GE/ME, also 600 € pro Anhänger, werden 4 ME abgesetzt. Die Produktion läuft auf denselben Anlagen, die Kostenfunktion bleibt gleich.
+Velotec entwickelt einen faltbaren Lastenanhänger mit patentierter Kupplung. Niemand sonst darf ihn anbieten, Velotec ist alleinige Anbieterin und legt den Preis selbst fest. Die Marktforschung ergibt die Preis-Absatz-Funktion $p(x)=-8x+108$: Verlangt Velotec 60 GE/ME, also 600 € pro Anhänger, werden 6 ME abgesetzt. Die Produktion läuft auf denselben Anlagen, die Kostenfunktion bleibt gleich.
 
 Im Monopol ist der Erlös kein lineares Produkt mehr, denn der Preis hängt selbst von $x$ ab:
 
 $$
-E(x) = (-6x+84)\cdot x = -6x^2+84x, \qquad G(x) = -0{,}5x^3 + 54x - 48.
+E(x) = (-8x+108)\cdot x = -8x^2+108x, \qquad G(x) = -0{,}5x^3 - 2x^2 + 78x - 48.
 $$
 
 Der Graph von $E$ ist eine nach unten geöffnete Parabel. Mehr verkaufen bringt also nicht immer mehr Erlös, weil dafür der Preis sinken muss.
@@ -132,9 +132,9 @@ Im Graphen ist der Gewinn als Abstand zwischen Erlös- und Kostenkurve zu sehen.
 
 Ist $K(x)$ größer als $E(x)$, liegt die Kostenkurve über der Erlöskurve und $G(x)$ ist negativ. Wo sich die beiden Kurven schneiden, verschwindet der Abstand: Hier liegen Gewinnschwelle und Gewinngrenze, also die Nullstellen von $G$. Der Gewinn ist maximal, wo die Erlöskurve am weitesten über der Kostenkurve liegt. Diese Stelle ist der Hochpunkt von $G$.
 
-Im Monopol erzielt Velotec schon bei 2 ME Gewinn, weil der Preis dort $p(2)=72$ beträgt und damit weit über dem Marktpreis von 32 liegt. Dafür lässt sich höchstens die Sättigungsmenge von 14 ME absetzen. Insgesamt lohnt sich das Patent: Der maximale Gewinn steigt von etwa 96 GE im Polypol auf 168 GE im Monopol.
+Im Monopol erzielt Velotec schon bei 2 ME Gewinn, weil der Preis dort $p(2)=92$ beträgt und damit weit über dem Marktpreis von 32 liegt. Dafür lässt sich höchstens die Sättigungsmenge von 13,5 ME absetzen. Insgesamt lohnt sich das Patent: Der maximale Gewinn steigt von etwa 96 GE im Polypol auf 240 GE im Monopol.
 
-„Der Gewinn ist dort am größten, wo der Erlös am größten ist.“ Stimmt das? Nein. Im Monopol liegt das Erlösmaximum bei 7 ME, das Gewinnmaximum aber schon bei 6 ME. Rechts von 6 ME steigen die Kosten stärker als der Erlös, auch wenn der Erlös noch wächst.
+„Der Gewinn ist dort am größten, wo der Erlös am größten ist.“ Stimmt das? Nein. Im Monopol liegt das Erlösmaximum bei 6,75 ME, das Gewinnmaximum aber schon bei 6 ME. Rechts von 6 ME steigen die Kosten stärker als der Erlös, auch wenn der Erlös noch wächst.
 
 Beim Ablesen hilft die Frage, auf welcher Kurve die Kennzahl liegt:
 
@@ -157,7 +157,7 @@ Velotec produziert im Polypol gerade 4 ME. Lohnt es sich, noch etwas mehr herzus
 
 Grenzgrößen sind Beträge pro Mengeneinheit und werden wie Preise in GE/ME angegeben. Deshalb zeichnet man sie in ein eigenes Diagramm.
 
-Bei Velotec gilt $K'(x)=1{,}5x^2-12x+30$. Im Polypol ist $E'(x)=32$: Jede zusätzliche ME bringt genau den Marktpreis ein, die Grenzerlösgerade ist die Preisgerade. Im Monopol ist $E'(x)=-12x+84$. Die Gerade fällt doppelt so steil wie $p(x)=-6x+84$, denn um eine ME mehr abzusetzen, muss Velotec den Preis für *alle* Anhänger senken.
+Bei Velotec gilt $K'(x)=1{,}5x^2-12x+30$. Im Polypol ist $E'(x)=32$: Jede zusätzliche ME bringt genau den Marktpreis ein, die Grenzerlösgerade ist die Preisgerade. Im Monopol ist $E'(x)=-16x+108$. Die Gerade fällt doppelt so steil wie $p(x)=-8x+108$, denn um eine ME mehr abzusetzen, muss Velotec den Preis für *alle* Anhänger senken.
 
 Das Widget zeigt links die Gesamtgrößen $E$, $K$ und $G$, rechts die Grenzgrößen. Beide Balken gehören zur selben Menge $x$.
 
@@ -173,7 +173,7 @@ Solange $E'(x)>K'(x)$ ist, bringt eine weitere ME mehr Erlös als Kosten: $G'(x)
 Weitere Kennzahlen lassen sich direkt ablesen:
 
 - **Tiefpunkt von $K'$:** Hier steigen die Kosten am langsamsten. Seine Stelle ist der Übergang vom degressiven zum progressiven Kostenwachstum, bei Velotec $x_w=4$ ME. Der $y$-Wert sind die minimalen Grenzkosten, hier 6 GE/ME.
-- **Nullstelle von $E'$ (Monopol):** Bis dort steigt der Erlös, danach fällt er. Das ist die erlösmaximale Menge, bei Velotec 7 ME, also genau die halbe Sättigungsmenge.
+- **Nullstelle von $E'$ (Monopol):** Bis dort steigt der Erlös, danach fällt er. Das ist die erlösmaximale Menge, bei Velotec 6,75 ME, also genau die halbe Sättigungsmenge.
 - **Konstanter Wert von $E'$ (Polypol):** Er ist der Marktpreis.
 - **Senkrechter Abstand von $E'$ und $K'$:** Er ist der Grenzgewinn an dieser Stelle.
 
@@ -219,7 +219,7 @@ $$
 C\bigl(x_{Gmax}\mid p(x_{Gmax})\bigr).
 $$
 
-Für Velotec ist $C(6\mid 48)$: Am meisten verdient das Unternehmen, wenn es 600 Faltanhänger zu je 480 € anbietet.
+Für Velotec ist $C(6\mid 60)$: Am meisten verdient das Unternehmen, wenn es 600 Faltanhänger zu je 600 € anbietet.
 
 „Der Cournotsche Punkt ist der Hochpunkt der Gewinnfunktion.“ Stimmt das? Nein. Er liegt auf dem Graphen von $p$, nicht auf dem von $G$. Seine $x$-Koordinate ist zwar die gewinnmaximale Menge, die $y$-Koordinate ist aber ein Preis in GE/ME und kein Gewinn.
 
@@ -234,21 +234,21 @@ Die Miete für die Fertigungshalle steigt. Was bedeutet das für Velotecs Gewinn
 
 {% include widgets/widget-oekonomische-funktionen.html id="of-fixkosten" marktform="monopol" umschalten="false" menge=6 gewinnzone="true" cournot="true" %}
 
-Die Fixkosten sind der konstante Summand von $K$ und gehen mit negativem Vorzeichen in $G$ ein. Steigen sie um 52 GE, verschiebt sich der Graph von $G$ um 52 GE nach unten. Die Gewinnzone wird kleiner: Die Gewinnschwelle rückt von 0,90 ME auf etwa 1,92 ME, die Gewinngrenze von 9,92 ME auf etwa 9,30 ME. Der maximale Gewinn sinkt genau um 52 GE auf 116 GE.
+Die Fixkosten sind der konstante Summand von $K$ und gehen mit negativem Vorzeichen in $G$ ein. Steigen sie um 52 GE, verschiebt sich der Graph von $G$ um 52 GE nach unten. Die Gewinnzone wird kleiner: Die Gewinnschwelle rückt von 0,63 ME auf etwa 1,34 ME, die Gewinngrenze von 10,27 ME auf etwa 9,82 ME. Der maximale Gewinn sinkt genau um 52 GE auf 188 GE.
 
-Die gewinnmaximale Menge bleibt dagegen bei 6 ME. Beim Ableiten fällt der konstante Summand weg, $G'$ und damit die Gleichung $G'(x)=0$ ändern sich nicht. Weil die Menge gleich bleibt, bleibt auch der Preis $p(6)=48$ und damit der ganze Cournotsche Punkt.
+Die gewinnmaximale Menge bleibt dagegen bei 6 ME. Beim Ableiten fällt der konstante Summand weg, $G'$ und damit die Gleichung $G'(x)=0$ ändern sich nicht. Weil die Menge gleich bleibt, bleibt auch der Preis $p(6)=60$ und damit der ganze Cournotsche Punkt.
 
-Gewinn ist nur möglich, solange $G_{max}>0$ gilt. Die Fixkosten dürfen also höchstens um den bisherigen maximalen Gewinn steigen, bei Velotec auf $48+168=216$ GE.
+Gewinn ist nur möglich, solange $G_{max}>0$ gilt. Die Fixkosten dürfen also höchstens um den bisherigen maximalen Gewinn steigen, bei Velotec auf $48+240=288$ GE.
 
 ### Weitere Fragen an die Gewinnfunktion
 
 Mit der Gewinnfunktion lassen sich viele Entscheidungen begründen. Der Ansatz ergibt sich jeweils aus der Frage:
 
 - **Mindestgewinn:** Bei welchen Mengen beträgt der Gewinn mindestens $c$ GE? Die Gleichung $G(x)=c$ liefert die Grenzen des Mengenbereichs.
-- **Grenzgewinn:** $G'(x_0)$ gibt an, wie stark der Gewinn bei $x_0$ wächst. Bei Velotec ist $G'(4)=30$: Eine zusätzliche ME bringt dort ungefähr 30 GE mehr Gewinn. Ist $G'(x_0)>0$, ist das Gewinnmaximum noch nicht erreicht, ist $G'(x_0)<0$, ist es überschritten.
+- **Grenzgewinn:** $G'(x_0)$ gibt an, wie stark der Gewinn bei $x_0$ wächst. Bei Velotec ist $G'(4)=38$: Eine zusätzliche ME bringt dort ungefähr 38 GE mehr Gewinn. Ist $G'(x_0)>0$, ist das Gewinnmaximum noch nicht erreicht, ist $G'(x_0)<0$, ist es überschritten.
 - **Grenzerlös gleich Grenzkosten:** Die Gleichung $E'(x)=K'(x)$ ist eine andere Schreibweise für $G'(x)=0$, also die notwendige Bedingung für das Gewinnmaximum.
-- **Lohnt sich eine Maßnahme?** Eine Werbekampagne soll Velotecs Absatz von 4 ME auf 6 ME steigern. Der Gewinn wächst dadurch um $G(6)-G(4)=168-136=32$ GE. Kostet die Kampagne 40 GE, lohnt sie sich nicht. Verglichen wird der Gewinnzuwachs, nicht der neue Gesamtgewinn.
-- **Patent läuft aus:** Kommen Konkurrenten auf den Markt, gilt wieder ein fester Marktpreis. Velotec rechnet dann wie im Polypol und verdient mit 32 GE/ME nur noch etwa 96 GE statt 168 GE.
+- **Lohnt sich eine Maßnahme?** Eine Werbekampagne soll Velotecs Absatz von 4 ME auf 6 ME steigern. Der Gewinn wächst dadurch um $G(6)-G(4)=240-200=40$ GE. Kostet die Kampagne 50 GE, lohnt sie sich nicht. Verglichen wird der Gewinnzuwachs, nicht der neue Gesamtgewinn.
+- **Patent läuft aus:** Kommen Konkurrenten auf den Markt, gilt wieder ein fester Marktpreis. Velotec rechnet dann wie im Polypol und verdient mit 32 GE/ME nur noch etwa 96 GE statt 240 GE.
 
 {% include check-anker.html nummer=5 %}
 
@@ -258,10 +258,10 @@ Bisher stand in jeder Funktion an jeder Stelle eine feste Zahl. Manche Größen 
 
 ### Parameter bestimmen und ihren Einfluss beurteilen
 
-Velotecs Faltanhänger besteht zum großen Teil aus Aluminium, und der Aluminiumpreis schwankt. Als Monopolist rechnet Velotec weiter mit $p(x)=-6x+84$. In der Kostenfunktion hängt aber der Koeffizient vor $x$ vom Aluminiumpreis ab. Statt der festen Zahl 30 steht dort der Parameter $a$:
+Velotecs Faltanhänger besteht zum großen Teil aus Aluminium, und der Aluminiumpreis schwankt. Als Monopolist rechnet Velotec weiter mit $p(x)=-8x+108$. In der Kostenfunktion hängt aber der Koeffizient vor $x$ vom Aluminiumpreis ab. Statt der festen Zahl 30 steht dort der Parameter $a$:
 
 $$
-K_a(x) = 0{,}5x^3 - 6x^2 + ax + 48 \qquad \text{mit } 24 \le a \le 60
+K_a(x) = 0{,}5x^3 - 6x^2 + ax + 48 \qquad \text{mit } 24 \le a \le 72
 $$
 
 Zu jedem Wert von $a$ gehört eine eigene Kostenfunktion, zum heutigen Aluminiumpreis etwa $K_{30}$. Alle zusammen bilden eine **Funktionenschar**. Der Index am Funktionsnamen zeigt an, dass die Funktion von einem Parameter abhängt. Die Variable bleibt die Menge $x$. Der Parameter $a$ ist in jeder Marktlage eine feste Zahl, nur ist sie noch nicht festgelegt.
@@ -269,7 +269,7 @@ Zu jedem Wert von $a$ gehört eine eigene Kostenfunktion, zum heutigen Aluminium
 **Rechnen mit Parameter.** Mit $a$ wird gerechnet wie mit einer Zahl. Die Gewinnfunktion wird wie gewohnt aufgestellt, abgeleitet wird nach $x$:
 
 $$
-G_a(x) = -0{,}5x^3 + (84-a)x - 48, \qquad G_a'(x) = -1{,}5x^2 + 84 - a
+G_a(x) = -0{,}5x^3 - 2x^2 + (108-a)x - 48, \qquad G_a'(x) = -1{,}5x^2 - 4x + 108 - a
 $$
 
 „Beim Ableiten wird aus $ax$ der Term $x$, weil $a$ wegfällt.“ Stimmt das? Nein. Aus $ax$ wird $a$, so wie aus $30x$ die Zahl $30$ wird. Nur ein Summand, der $x$ gar nicht enthält, fällt beim Ableiten weg.
@@ -278,10 +278,10 @@ $$
 
 {% include graph.html
    funktionen='[
-    {"name":"G<sub>24</sub>(x)", "term":"-0.5*x^3+60*x-48", "beschreibung":"G<sub>24</sub>(x)"},
-    {"name":"G<sub>30</sub>(x)", "term":"-0.5*x^3+54*x-48", "beschreibung":"G<sub>30</sub>(x)"},
-    {"name":"G<sub>45</sub>(x)", "term":"-0.5*x^3+39*x-48", "beschreibung":"G<sub>45</sub>(x)"},
-    {"name":"G<sub>60</sub>(x)", "term":"-0.5*x^3+24*x-48", "beschreibung":"G<sub>60</sub>(x)"}
+    {"name":"G<sub>24</sub>(x)", "term":"-0.5*x^3-2*x^2+84*x-48", "beschreibung":"G<sub>24</sub>(x)"},
+    {"name":"G<sub>30</sub>(x)", "term":"-0.5*x^3-2*x^2+78*x-48", "beschreibung":"G<sub>30</sub>(x)"},
+    {"name":"G<sub>48</sub>(x)", "term":"-0.5*x^3-2*x^2+60*x-48", "beschreibung":"G<sub>48</sub>(x)"},
+    {"name":"G<sub>68</sub>(x)", "term":"-0.5*x^3-2*x^2+40*x-48", "beschreibung":"G<sub>68</sub>(x)"}
    ]'
    titel="Gewinnfunktionen für verschiedene Werte von a"
    xachse="Menge x in ME"
@@ -289,20 +289,20 @@ $$
    xmin=0
    xmax=11
    ymin=-100
-   ymax=225
+   ymax=300
    xdtick=1
-   ydtick=25
+   ydtick=50
 %}
 
-Je größer $a$ ist, desto tiefer liegt der Graph, denn bei jeder Menge $x>0$ steigen die Kosten und der Gewinn sinkt. Der Hochpunkt wandert nach links unten: Die gewinnmaximale Menge sinkt von 6 ME bei $a=30$ auf 4 ME bei $a=60$, der maximale Gewinn von 168 GE auf 16 GE. Die Gewinnzone wird kleiner, die Gewinnschwelle rückt also nach rechts und die Gewinngrenze nach links. Gemeinsam ist allen Graphen der Punkt auf der $y$-Achse: Bei $x=0$ spielt $a$ keine Rolle, die Fixkosten bleiben 48 GE.
+Je größer $a$ ist, desto tiefer liegt der Graph, denn bei jeder Menge $x>0$ steigen die Kosten und der Gewinn sinkt. Der Hochpunkt wandert nach links unten: Die gewinnmaximale Menge sinkt von 6 ME bei $a=30$ auf 4 ME bei $a=68$, der maximale Gewinn von 240 GE auf 48 GE. Die Gewinnzone wird kleiner, die Gewinnschwelle rückt also nach rechts und die Gewinngrenze nach links. Gemeinsam ist allen Graphen der Punkt auf der $y$-Achse: Bei $x=0$ spielt $a$ keine Rolle, die Fixkosten bleiben 48 GE.
 
-**Kennzahl in Abhängigkeit vom Parameter.** Wie genau hängt die gewinnmaximale Menge von $a$ ab? Die Bedingung $G_a'(x)=0$ wird wie gewohnt nach $x$ aufgelöst, der Parameter bleibt dabei im Ergebnis stehen:
+**Kennzahl in Abhängigkeit vom Parameter.** Wie genau hängt die gewinnmaximale Menge von $a$ ab? Die Bedingung $G_a'(x)=0$ wird wie gewohnt nach $x$ aufgelöst, hier mit der Lösungsformel. Der Parameter bleibt dabei im Ergebnis stehen, die negative Lösung entfällt:
 
 $$
-x_{Gmax} = \sqrt{\frac{84-a}{1{,}5}}
+x_{Gmax} = \frac{-4+\sqrt{664-6a}}{3}
 $$
 
-Für $a=30$ ergibt sich wieder 6 ME. Am Term ist auch die Richtung abzulesen: Wird $a$ größer, wird der Bruch kleiner und damit die gewinnmaximale Menge.
+Für $a=30$ ergibt sich wieder $\frac{-4+22}{3}=6$ ME. Am Term ist auch die Richtung abzulesen: Wird $a$ größer, wird der Term unter der Wurzel kleiner und damit die gewinnmaximale Menge.
 
 Manche Kennzahlen hängen gar nicht vom Parameter ab. Die zweite Ableitung $K_a''(x)=3x-12$ enthält $a$ nicht mehr. Der Übergang vom degressiven zum progressiven Kostenwachstum liegt deshalb für jeden Aluminiumpreis bei 4 ME. Auch Höchstpreis und Sättigungsmenge bleiben gleich, weil $a$ in $p$ nicht vorkommt.
 
@@ -314,9 +314,9 @@ Manche Kennzahlen hängen gar nicht vom Parameter ab. Die zweite Ableitung $K_a'
 | bei $x_0$ weder Gewinn noch Verlust | $G_a(x_0)=0$ |
 | Übergang vom degressiven zum progressiven Kostenwachstum bei $x_0$ | $K_a''(x_0)=0$ |
 
-Für Velotec führt $G_a'(5)=0$ auf $a=46{,}5$.
+Für Velotec führt $G_a'(5)=0$ auf $a=50{,}5$.
 
-**Parameterbereich.** Für welche Aluminiumpreise erzielt Velotec bei 6 ME noch Gewinn? Zuerst wird die Grenze bestimmt: $G_a(6)=0$ gilt für $a=58$. Dann wird entschieden, auf welcher Seite der Gewinn positiv ist. Weil der Gewinn mit wachsendem $a$ sinkt, erzielt Velotec bei 6 ME nur für $a<58$ Gewinn. Im Zweifel hilft ein Testwert, zum Beispiel $G_{30}(6)=168>0$.
+**Parameterbereich.** Für welche Aluminiumpreise erzielt Velotec bei 6 ME noch Gewinn? Zuerst wird die Grenze bestimmt: $G_a(6)=420-6a=0$ gilt für $a=70$. Dann wird entschieden, auf welcher Seite der Gewinn positiv ist. Weil der Gewinn mit wachsendem $a$ sinkt, erzielt Velotec bei 6 ME nur für $a<70$ Gewinn. Im Zweifel hilft ein Testwert, zum Beispiel $G_{30}(6)=240>0$.
 
 Typische Fehler:
 

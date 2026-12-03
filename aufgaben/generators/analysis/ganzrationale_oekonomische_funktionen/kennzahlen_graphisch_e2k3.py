@@ -88,6 +88,8 @@ def _sample_template_scaled_parameters(
 
         g2 = a2 - k2
         g1 = a1 - k1
+        if abs(g2) < 1e-9:  # x²-Glied von G darf sich nicht aufheben
+            continue
         discr = 4.0 * (g2 ** 2) + 12.0 * k3 * g1
         if discr <= 0.0:
             continue

@@ -85,9 +85,9 @@ Bei gleicher Kostenfunktion gelten nun
 
 $$
 \begin{align*}
-p(x)&=-6x+84\\
-E(x)&=-6x^2+84x\\
-G(x)&=-0{,}5x^3+54x-48
+p(x)&=-8x+108\\
+E(x)&=-8x^2+108x\\
+G(x)&=-0{,}5x^3-2x^2+78x-48
 \end{align*}
 $$
 
@@ -96,39 +96,39 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
 - Höchstpreis
 
     $$
-    p(0) = 84
+    p(0) = 108
     $$
 
-    Der Höchstpreis beträgt 84 GE.
+    Der Höchstpreis beträgt 108 GE.
 
 - Sättigungsmenge
 
     $$
-    -6x+84=0 \Rightarrow x=14
+    -8x+108=0 \Rightarrow x=13{,}5
     $$
 
-    Die Sättigungsmenge beträgt 14 ME.
+    Die Sättigungsmenge beträgt 13,5 ME.
 
 - Erlösmaximale Menge
 
-    Extremstelle von $E$ mit $E^{\prime}(x)=-12x+84$ und $E^{\prime\prime}(x)=-12$:
+    Extremstelle von $E$ mit $E^{\prime}(x)=-16x+108$ und $E^{\prime\prime}(x)=-16$:
 
     $$
     \begin{align*}
-    \text{Notwendige Bedingung: }& -12x+84=0 \Rightarrow x=7\\
-    \text{Hinreichende Bedingung: }& E^{\prime\prime}(7)=-12<0 \text{ (Maximum)}
+    \text{Notwendige Bedingung: }& -16x+108=0 \Rightarrow x=6{,}75\\
+    \text{Hinreichende Bedingung: }& E^{\prime\prime}(6{,}75)=-16<0 \text{ (Maximum)}
     \end{align*}
     $$
 
-    Die erlösmaximale Menge beträgt 7 ME.
+    Die erlösmaximale Menge beträgt 6,75 ME.
 
 - Maximaler Erlös
 
     $$
-    E(7)=-6\cdot7^2+84\cdot7=294
+    E(6{,}75)=-8\cdot6{,}75^2+108\cdot6{,}75=364{,}5
     $$
 
-    Der maximale Erlös beträgt 294 GE.
+    Der maximale Erlös beträgt 364,5 GE.
 
 - Gewinnschwelle, Gewinngrenze, gewinnmaximale Menge und maximaler Gewinn
 
@@ -136,11 +136,11 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
 
     $$
     \begin{align*}
-    G(x)=0 &\Rightarrow x_1\approx-10{,}81,\ x_2\approx0{,}90,\ x_3\approx9{,}92\\
-    G^{\prime}(x)=-1{,}5x^2+54=0 &\Rightarrow x_1=-6,\ x_2=6\\
-    G^{\prime\prime}(6)=-3\cdot6=-18&<0 \text{ (Maximum)}\\
-    G(6)=-0{,}5\cdot6^3+54\cdot6-48&=168
+    G(x)=0 &\Rightarrow x_1\approx-14{,}90,\ x_2\approx0{,}63,\ x_3\approx10{,}27\\
+    G^{\prime}(x)=-1{,}5x^2-4x+78=0 &\Rightarrow x_1\approx-8{,}67,\ x_2=6\\
+    G^{\prime\prime}(6)=-3\cdot6-4=-22&<0 \text{ (Maximum)}\\
+    G(6)=-0{,}5\cdot6^3-2\cdot6^2+78\cdot6-48&=240
     \end{align*}
     $$
 
-    Die Gewinnschwelle liegt bei 0,90 ME, die Gewinngrenze bei 9,92 ME. Die gewinnmaximale Menge beträgt 6 ME, der maximale Gewinn 168 GE.
+    Die Gewinnschwelle liegt bei 0,63 ME, die Gewinngrenze bei 10,27 ME. Die gewinnmaximale Menge beträgt 6 ME, der maximale Gewinn 240 GE.

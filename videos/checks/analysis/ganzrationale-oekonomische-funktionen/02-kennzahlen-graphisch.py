@@ -2,7 +2,7 @@
 
 Kernidee: Jede Kennzahl liegt auf genau einer der vier Kurven. Erst fragen „auf welcher Kurve?“, dann das Merkmal
 ablesen (Achsenabschnitt, Nullstelle, Hochpunkt, Wendepunkt); bei Mengen den x-Wert, bei Beträgen den y-Wert.
-Beispiel: Musterbeispiel des Checks, ohne Abweichung. Hauptgraph ist das Angebotsmonopol, am Ende
+Beispiel: Musterbeispiel des Checks (Monopol p(x) = -8x + 108, damit sich in G kein x²-Glied aufhebt). Hauptgraph ist das Angebotsmonopol, am Ende
 wandern p, E und G ins Polypol (Marktpreis, maximaler Erlös an der Kapazitätsgrenze 13 ME).
 Farben: Kurven weiß mit Namen, die besprochene Kurve hell, die übrigen gedämpft; die Kennzahl orange.
 Fixkosten und gewinnmaximaler Preis werden im Training nicht abgefragt und fehlen.
@@ -35,11 +35,11 @@ KAP = 13  # Kapazitätsgrenze im Polypol
 
 
 def p_mono(x):
-    return -6 * x + 84
+    return -8 * x + 108
 
 
 def e_mono(x):
-    return -6 * x**2 + 84 * x
+    return -8 * x**2 + 108 * x
 
 
 def k(x):
@@ -58,11 +58,11 @@ def wurzeln(koeff):
     return sorted(w.real for w in np.roots(koeff) if abs(w.imag) < 1e-9 and w.real > 0)
 
 
-X_GS, X_GG = wurzeln([-0.5, 0, 54, -48])
-assert abs(X_GS - 0.90) < 0.005 and abs(X_GG - 9.92) < 0.005
-assert g_mono(6) == 168 and e_mono(7) == 294 and k(4) == 104 and 32 * KAP == 416
+X_GS, X_GG = wurzeln([-0.5, -2, 78, -48])
+assert abs(X_GS - 0.63) < 0.005 and abs(X_GG - 10.27) < 0.005
+assert g_mono(6) == 240 and e_mono(6.75) == 364.5 and p_mono(13.5) == 0 and k(4) == 104 and 32 * KAP == 416
 K_ENDE = wurzeln([0.5, -6, 30, 48 - Y_MAX])[0]
-G_ENDE = wurzeln([-0.5, 0, 54, -48 - Y_MIN])[-1]
+G_ENDE = wurzeln([-0.5, -2, 78, -48 - Y_MIN])[-1]
 GP_ENDE = min(KAP, wurzeln([-0.5, 6, 2, -48 - Y_MIN])[-1])
 
 LEISE = 0.25  # Deckkraft der gedämpften Kurven
@@ -91,8 +91,8 @@ class Video(MCSzene):
             return achsen.plot(f, x_range=[von, bis], color=GRAPH, stroke_width=5)
 
         self.kurven = {
-            "p": kurve(p_mono, 0, 14),
-            "E": kurve(e_mono, 0, 14),
+            "p": kurve(p_mono, 0, 13.5),
+            "E": kurve(e_mono, 0, 13.5),
             "K": kurve(k, 0, K_ENDE),
             "G": kurve(g_mono, 0, G_ENDE),
         }
@@ -136,16 +136,16 @@ class Video(MCSzene):
         self.play(FadeOut(frage, shift=0.25 * UP), run_time=0.4)
 
         # ---------- auf p ----------
-        ort_ph, ort_sm = achsen.c2p(0, 84), achsen.c2p(14, 0)
+        ort_ph, ort_sm = achsen.c2p(0, 108), achsen.c2p(13.5, 0)
         punkt_ph = Dot(ort_ph, color=HERVOR, radius=0.12).set_z_index(3)
         punkt_sm = Dot(ort_sm, color=HERVOR, radius=0.12).set_z_index(3)
         auf_p = self.kennzahlen(
             "auf p", "Achsenabschnitt und Nullstelle",
-            ("Höchstpreis", "84", "GE/ME"),
-            ("Sättigungsmenge", "14", "ME"),
+            ("Höchstpreis", "108", "GE/ME"),
+            ("Sättigungsmenge", "13{,}5", "ME"),
         )
         with self.sprich(
-            "Auf p: Der y-Achsenabschnitt ist der Höchstpreis, 84 GE pro ME, die Nullstelle die Sättigungsmenge, 14 ME."
+            "Auf p: Der y-Achsenabschnitt ist der Höchstpreis, 108 GE pro ME, die Nullstelle die Sättigungsmenge, 13,5 ME."
         ):
             self.play(self.fokus("p"), auftritt(auf_p[0]), run_time=0.6)
             self.warte_bis(0.15)
@@ -156,16 +156,16 @@ class Video(MCSzene):
         self.play(FadeOut(auf_p, shift=0.25 * UP), FadeOut(punkt_ph), FadeOut(punkt_sm), run_time=0.4)
 
         # ---------- auf E ----------
-        ort_e = achsen.c2p(7, 294)
+        ort_e = achsen.c2p(6.75, 364.5)
         punkt_e = Dot(ort_e, color=HERVOR, radius=0.12).set_z_index(3)
-        linien_e = self.hilfslinien(7, 294)
+        linien_e = self.hilfslinien(6.75, 364.5)
         auf_e = self.kennzahlen(
             "auf E", "Hochpunkt",
-            ("erlösmaximale Menge", "7", "ME"),
-            ("maximaler Erlös", "294", "GE"),
+            ("erlösmaximale Menge", "6{,}75", "ME"),
+            ("maximaler Erlös", "364{,}5", "GE"),
         )
         with self.sprich(
-            "Auf E: Der Hochpunkt liefert erlösmaximale Menge, 7 ME, und maximalen Erlös, 294 GE."
+            "Auf E: Der Hochpunkt liefert erlösmaximale Menge, 6,75 ME, und maximalen Erlös, 364,5 GE."
         ):
             self.play(self.fokus("E"), auftritt(auf_e[0]), run_time=0.6)
             self.play(GrowFromCenter(punkt_e), welle(ort_e, HERVOR), auftritt(auf_e[1]), run_time=0.7)
@@ -201,11 +201,11 @@ class Video(MCSzene):
         punkt_gg = Dot(ort_gg, color=HERVOR, radius=0.12).set_z_index(3)
         auf_g1 = self.kennzahlen(
             "auf G", "Nullstellen",
-            ("Gewinnschwelle", r"\approx 0{,}9", "ME"),
-            ("Gewinngrenze", r"\approx 9{,}9", "ME"),
+            ("Gewinnschwelle", r"\approx 0{,}6", "ME"),
+            ("Gewinngrenze", r"\approx 10{,}3", "ME"),
         )
         with self.sprich(
-            "Auf G: Die Nullstellen sind Gewinnschwelle und Gewinngrenze, etwa 0,9 und 9,9 ME."
+            "Auf G: Die Nullstellen sind Gewinnschwelle und Gewinngrenze, etwa 0,6 und 10,3 ME."
         ):
             self.play(self.fokus("G"), auftritt(auf_g1[0]), run_time=0.6)
             self.play(auftritt(auf_g1[1]), run_time=0.5)
@@ -217,18 +217,18 @@ class Video(MCSzene):
         self.play(FadeOut(auf_g1[1:], shift=0.25 * UP), FadeOut(punkt_gs), FadeOut(punkt_gg), run_time=0.4)
 
         # ---------- auf G: Hochpunkt ----------
-        ort_g = achsen.c2p(6, 168)
+        ort_g = achsen.c2p(6, 240)
         punkt_g = Dot(ort_g, color=HERVOR, radius=0.12).set_z_index(3)
-        linien_g = self.hilfslinien(6, 168)
+        linien_g = self.hilfslinien(6, 240)
         auf_g2 = self.kennzahlen(
             "auf G", "Hochpunkt",
             ("gewinnmaximale Menge", "6", "ME"),
-            ("maximaler Gewinn", "168", "GE"),
+            ("maximaler Gewinn", "240", "GE"),
         )
         auf_g2[0].move_to(auf_g1[0])
         with self.sprich(
             "Am Hochpunkt ist der x-Wert die gewinnmaximale Menge, 6 ME, "
-            "der y-Wert der maximale Gewinn, 168 GE."
+            "der y-Wert der maximale Gewinn, 240 GE."
         ):
             self.play(GrowFromCenter(punkt_g), welle(ort_g, HERVOR), auftritt(auf_g2[1]), run_time=0.7)
             self.warte_bis(0.3)

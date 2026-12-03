@@ -744,6 +744,9 @@ def _sample_e2k3_parameters(
         g2 = a2 - k2
         g1 = a1 - k1
         g0 = -k0
+        # Das x²-Glied von G darf sich nicht zufällig aufheben.
+        if abs(g2) < 1e-9:
+            continue
 
         all_coeffs = [a2, a1, k3, k2, k1, k0, g3, g2, g1, g0]
         # Sig-digit rule is soft: rechnerisch prefers <=3, graphisch has no hard limit.

@@ -53,40 +53,40 @@ karten:
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Monopol: Grenzerlös fällt'
-    text: '<p>Im Monopol ist $E(x)=-6x^2+84x$, also $E''(x)=-12x+84$. Die Grenzkosten bleiben gleich.</p>'
+    text: '<p>Im Monopol ist $E(x)=-8x^2+108x$, also $E''(x)=-16x+108$. Die Grenzkosten bleiben gleich.</p>'
     visual:
       typ: graph
       funktionen:
-        - { term: '-12x+84', name: 'E′(x)', xmin: 0, xmax: 12, color: '#2ca02c' }
+        - { term: '-16x+108', name: 'E′(x)', xmin: 0, xmax: 10.5, color: '#2ca02c' }
         - { term: '1.5x^2-12x+30', name: 'K′(x)', xmin: 0, xmax: 11, color: '#d62728' }
       xMin: -0.3
       xMax: 12.5
       yMin: -60
-      yMax: 90
+      yMax: 120
       xSchritt: 1
-      ySchritt: 10
+      ySchritt: 20
       xAchse: 'x in ME'
       yAchse: 'GE/ME'
       punkte:
         - { id: s, x: 6, y: 12, label: 'Schnittpunkt', hilfslinie: true, ax: 50, ay: -30 }
-        - { id: n, x: 7, y: 0, label: 'Nullstelle von E′', ax: 60, ay: 20 }
-        - { id: e9, x: 9, y: -24, hilfslinie: true }
+        - { id: n, x: 6.75, y: 0, label: 'Nullstelle von E′', ax: 60, ay: 20 }
+        - { id: e9, x: 9, y: -36, hilfslinie: true }
         - { id: k9, x: 9, y: 43.5, hilfslinie: true }
     schritte:
       - typ: aufdecken
         frage: '<strong>Gewinnmaximale und erlösmaximale Menge</strong>'
         knopf: 'Ablesen'
-        text: '<p>$E''$ und $K''$ schneiden sich bei $6$ ME: gewinnmaximale Menge.</p><p>$E''$ hat bei $7$ ME eine Nullstelle: Bis dort steigt der Erlös, danach fällt er. Das ist die <strong>erlösmaximale Menge</strong>.</p>'
+        text: '<p>$E''$ und $K''$ schneiden sich bei $6$ ME: gewinnmaximale Menge.</p><p>$E''$ hat bei $6{,}75$ ME eine Nullstelle: Bis dort steigt der Erlös, danach fällt er. Das ist die <strong>erlösmaximale Menge</strong>.</p>'
         zeige: { punkte: [s, n] }
       - typ: auswahl
-        frage: '<strong>Grenzgewinn bei 9 ME:</strong> $E''(9)=-24$ und $K''(9)=43{,}5$. Welcher Wert stimmt?'
+        frage: '<strong>Grenzgewinn bei 9 ME:</strong> $E''(9)=-36$ und $K''(9)=43{,}5$. Welcher Wert stimmt?'
         optionen:
-          - '$G''(9)=-67{,}5$ GE/ME'
-          - '$G''(9)=19{,}5$ GE/ME'
-          - '$G''(9)=67{,}5$ GE/ME'
+          - '$G''(9)=-79{,}5$ GE/ME'
+          - '$G''(9)=7{,}5$ GE/ME'
+          - '$G''(9)=79{,}5$ GE/ME'
         korrekt: 0
         hinweis: 'Rechne $E''(9)-K''(9)$ und achte auf das Minus von $E''(9)$.'
-        danach: '<p>$-24-43{,}5=-67{,}5$. Der Grenzgewinn ist negativ, der Gewinn fällt bei $9$ ME bereits.</p>'
+        danach: '<p>$-36-43{,}5=-79{,}5$. Der Grenzgewinn ist negativ, der Gewinn fällt bei $9$ ME bereits.</p>'
         zeige: { punkte: [e9, k9] }
 
   - phase: vormachen

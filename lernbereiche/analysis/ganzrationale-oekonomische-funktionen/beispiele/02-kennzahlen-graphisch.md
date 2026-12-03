@@ -32,25 +32,25 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
 
 {% include graph.html
    funktionen='[
-    {"name":"E(x)", "term":"-6*x^2+84*x", "beschreibung":"Erlösfunktion", "color":"#2ca02c"},
+    {"name":"E(x)", "term":"-8*x^2+108*x", "beschreibung":"Erlösfunktion", "color":"#2ca02c"},
     {"name":"K(x)", "term":"0.5*x^3-6*x^2+30*x+48", "beschreibung":"Kostenfunktion", "color":"#d62728"},
-    {"name":"G(x)", "term":"-0.5*x^3+54*x-48", "beschreibung":"Gewinnfunktion", "color":"#1f77b4"},
-    {"name":"p(x)", "term":"-6*x+84", "beschreibung":"Preis-Absatz-Funktion", "color":"#ff7f0e"}
+    {"name":"G(x)", "term":"-0.5*x^3-2*x^2+78*x-48", "beschreibung":"Gewinnfunktion", "color":"#1f77b4"},
+    {"name":"p(x)", "term":"-8*x+108", "beschreibung":"Preis-Absatz-Funktion", "color":"#ff7f0e"}
    ]'
    punkte='[
-     {"x":0,"y":84,"text":"Höchstpreis 84 GE"},
-     {"x":14,"y":0,"text":"Sättigungsmenge 14 ME"},
-     {"x":7,"y":294,"text":"erlösmaximale Menge 7 ME, maximaler Erlös 294 GE"},
+     {"x":0,"y":108,"text":"Höchstpreis 108 GE"},
+     {"x":13.5,"y":0,"text":"Sättigungsmenge 13,5 ME"},
+     {"x":6.75,"y":364.5,"text":"erlösmaximale Menge 6,75 ME, maximaler Erlös 364,5 GE"},
      {"x":4,"y":104,"text":"Übergang vom degressiven zum progressiven Kostenwachstum bei 4 ME"},
-     {"x":0.9,"y":0,"text":"Gewinnschwelle 0,90 ME"},
-     {"x":9.92,"y":0,"text":"Gewinngrenze 9,92 ME"},
-     {"x":6,"y":168,"text":"gewinnmaximale Menge 6 ME, maximaler Gewinn 168 GE"}
+     {"x":0.63,"y":0,"text":"Gewinnschwelle 0,63 ME"},
+     {"x":10.27,"y":0,"text":"Gewinngrenze 10,27 ME"},
+     {"x":6,"y":240,"text":"gewinnmaximale Menge 6 ME, maximaler Gewinn 240 GE"}
    ]'
    titel="Ökonomische Funktionen (Monopol)"
    xachse="Menge x in ME"
    yachse="Betrag y in GE"
    xmin=0
-   xmax=14.5
+   xmax=14
    ymin=-100
-   ymax=350
+   ymax=400
 %}

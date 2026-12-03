@@ -2,8 +2,8 @@
 {%- assign of_marktform = include.marktform | default: 'polypol' -%}
 {%- assign of_preis = include.preis | default: 32 -%}
 {%- assign of_kap = include.kapazitaet | default: 13 -%}
-{%- assign of_ph = include.ph | default: 84 -%}
-{%- assign of_sm = include.sm | default: 14 -%}
+{%- assign of_ph = include.ph | default: 108 -%}
+{%- assign of_sm = include.sm | default: 13.5 -%}
 {%- assign of_kf = include.kf | default: 48 -%}
 <div class="skript-widget of-widget" id="{{ of_id | escape }}"
     data-marktform="{{ of_marktform | escape }}"
@@ -19,7 +19,7 @@
     data-ygrenz-min-polypol="{{ include.ygrenz_min_polypol | default: 0 }}"
     data-ygrenz-max-polypol="{{ include.ygrenz_max_polypol | default: 60 }}"
     data-ygrenz-min-monopol="{{ include.ygrenz_min_monopol | default: -40 }}"
-    data-ygrenz-max-monopol="{{ include.ygrenz_max_monopol | default: 100 }}"
+    data-ygrenz-max-monopol="{{ include.ygrenz_max_monopol | default: 120 }}"
     data-ymin-polypol="{{ include.ymin_polypol | default: -150 }}"
     data-ymax-polypol="{{ include.ymax_polypol | default: 600 }}"
     data-ymin-monopol="{{ include.ymin_monopol | default: -150 }}"
@@ -42,7 +42,7 @@
         <div class="of-gruppe" data-gruppe="monopol">
             <div class="widget-row">
                 <label>Höchstpreis $ p_H $ = <span class="of-phWert"></span></label>
-                <input type="range" class="of-ph" min="60" max="100" step="1" value="{{ of_ph }}" aria-label="Höchstpreis">
+                <input type="range" class="of-ph" min="70" max="130" step="1" value="{{ of_ph }}" aria-label="Höchstpreis">
             </div>
             <div class="widget-row">
                 <label>Sättigungsmenge $ s_m $ = <span class="of-smWert"></span></label>
@@ -51,7 +51,7 @@
         </div>
         <div class="widget-row of-zeileKf">
             <label>Fixkosten $ K_f $ = <span class="of-kfWert"></span></label>
-            <input type="range" class="of-kf" min="10" max="240" step="2" value="{{ of_kf }}" aria-label="Fixkosten">
+            <input type="range" class="of-kf" min="10" max="300" step="2" value="{{ of_kf }}" aria-label="Fixkosten">
         </div>
         <div class="widget-row">
             <label>Menge $ x $ = <span class="of-mengeWert"></span></label>

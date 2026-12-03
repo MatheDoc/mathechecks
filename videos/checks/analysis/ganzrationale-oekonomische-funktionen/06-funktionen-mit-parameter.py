@@ -2,8 +2,8 @@
 
 Kernidee: Mit dem Parameter rechnest du wie mit einer Zahl. Ist eine Menge vorgegeben, kommt sie für x hinein und
 gelöst wird nach a. Den Einfluss zeigt der Graph von G: Liegt er bei größerem a höher oder tiefer?
-Beispiel: Musterbeispiel des Checks (Monopol, p(x)=-6x+84, K_a(x)=0,5x^3-6x^2+ax+48, 24<=a<=60): G_a'(5)=0 ergibt
-a=46,5, G_a(6)=348-6a ergibt a=58 (Gewinn für a<58), der Übergang bei 4 ME hängt nicht von a ab.
+Beispiel: Musterbeispiel des Checks (Monopol, p(x)=-8x+108, K_a(x)=0,5x^3-6x^2+ax+48, 24<=a<=72): G_a'(5)=0 ergibt
+a=50,5, G_a(6)=420-6a ergibt a=70 (Gewinn für a<70), der Übergang bei 4 ME hängt nicht von a ab.
 Didaktisch reduziert: Kennzahl als Term in a nur in der Kurzfassung; Kennzahl für festen Parameterwert,
 Parameter im Höchstpreis und die Polypol-Variante fehlen bewusst.
 """
@@ -41,28 +41,28 @@ from mcvideo import (
 )
 from mcvideo.theme import GRAPH, HERVOR, TEXT_LEISE
 
-X_MAX, Y_MIN, Y_MAX = 11, -100, 225
-A_MIN, A_MAX = 24, 60
+X_MAX, Y_MIN, Y_MAX = 11, -100, 300
+A_MIN, A_MAX = 24, 72
 
 
 def g(x, a):
-    return -0.5 * x**3 + (84 - a) * x - 48
+    return -0.5 * x**3 - 2 * x**2 + (108 - a) * x - 48
 
 
 def x_gmax(a):
-    return ((84 - a) / 1.5) ** 0.5
+    return (-4 + (664 - 6 * a) ** 0.5) / 3
 
 
 def ende(a):
     """Rechter Rand des Graphen: G_a erreicht dort den unteren Rand des Koordinatensystems."""
-    w = max(r.real for r in np.roots([-0.5, 0, 84 - a, -48 - Y_MIN]) if abs(r.imag) < 1e-9)
+    w = max(r.real for r in np.roots([-0.5, -2, 108 - a, -48 - Y_MIN]) if abs(r.imag) < 1e-9)
     return min(w, X_MAX)
 
 
-assert abs(84 - 1.5 * 25 - 46.5) < 1e-9 and abs(g(5, 46.5) - 77) < 1e-9
-assert all(abs(g(6, a) - (348 - 6 * a)) < 1e-9 for a in (0, 1, 30))
-assert abs(g(6, 58)) < 1e-9 and abs(g(2, 58)) < 1e-9
-assert abs(x_gmax(30) - 6) < 1e-9 and abs(x_gmax(60) - 4) < 1e-9 and abs(g(4, 60) - 16) < 1e-9
+assert abs(-1.5 * 25 - 20 + 108 - 50.5) < 1e-9 and abs(g(5, 50.5) - 127) < 1e-9 and -3 * 5 - 4 == -19
+assert all(abs(g(6, a) - (420 - 6 * a)) < 1e-9 for a in (0, 1, 30))
+assert abs(g(6, 70)) < 1e-9 and abs(g(6, 30) - 240) < 1e-9
+assert abs(x_gmax(30) - 6) < 1e-9 and abs(x_gmax(68) - 4) < 1e-9 and abs(g(4, 68) - 48) < 1e-9
 
 
 def titel(inhalt: str):
@@ -80,7 +80,7 @@ def rechnung(*tex: str, groesse: float = 50):
 class Video(MCSzene):
     def inhalt(self) -> None:
         achsen = self.achsen(
-            x=(0, X_MAX, 1), y=(Y_MIN, Y_MAX, 25), x_zahlen=(2, 4, 6, 8, 10), y_zahlen=(-50, 50, 100, 150, 200),
+            x=(0, X_MAX, 1), y=(Y_MIN, Y_MAX, 25), x_zahlen=(2, 4, 6, 8, 10), y_zahlen=(-50, 50, 100, 150, 200, 250),
         )
 
         def kurve(a):
@@ -106,10 +106,10 @@ class Video(MCSzene):
         # ---------- Rechnen mit dem Parameter ----------
         start = self.tafel(
             leise("Kosten hängen vom Rohstoffpreis ab"),
-            rechnung(r"p(x)=-6x+84"),
+            rechnung(r"p(x)=-8x+108"),
             rechnung(r"G_a(x)=E(x)-K_a(x)"),
-            rechnung(r"G_a(x)=-0{,}5x^3+", r"(84-a)", r"x-48"),
-            rechnung(r"G_a'(x)=-1{,}5x^2+", r"84-a"),
+            rechnung(r"G_a(x)=-0{,}5x^3-2x^2+", r"(108-a)", r"x-48"),
+            rechnung(r"G_a'(x)=-1{,}5x^2-4x+", r"108-a"),
             abstand=0.4,
         )
         with self.sprich(
@@ -121,7 +121,7 @@ class Video(MCSzene):
             self.play(welle(kopf[1].get_center(), HERVOR), run_time=0.8)
         with self.sprich(
             "Mit a rechnen wir wie mit einer Zahl. Abgeleitet wird nach x: "
-            "Aus 84 minus a mal x wird 84 minus a."
+            "Aus 108 minus a mal x wird 108 minus a."
         ):
             self.play(Write(start[2]), run_time=0.8)
             self.play(Write(start[3]), run_time=1.0)
@@ -133,15 +133,15 @@ class Video(MCSzene):
         self.play(FadeOut(start, shift=0.25 * UP), run_time=0.4)
 
         # ---------- Gewinnmaximale Menge vorgegeben ----------
-        ort_max = achsen.c2p(5, 77)
+        ort_max = achsen.c2p(5, 127)
         punkt_max = Dot(ort_max, color=HERVOR, radius=0.12).set_z_index(3)
         linie_5 = self.senkrechte(achsen, 5)
         maximum = self.tafel(
             titel("Gewinnmaximale Menge 5 ME"),
             rechnung(r"G_a'(5)=0"),
-            rechnung(r"-1{,}5\cdot 5^2+84-a=0"),
-            rechnung(r"a=", r"46{,}5"),
-            reihe(formel(r"G_a''(5)=-15<0", groesse=46), leise("Maximum", 34), abstand=0.3, grundlinie=True),
+            rechnung(r"-1{,}5\cdot 5^2-4\cdot 5+108-a=0"),
+            rechnung(r"a=", r"50{,}5"),
+            reihe(formel(r"G_a''(5)=-19<0", groesse=46), leise("Maximum", 34), abstand=0.3, grundlinie=True),
             abstand=0.38,
         )
         maximum[3][1].set_color(HERVOR)
@@ -154,10 +154,10 @@ class Video(MCSzene):
             self.warte_bis(0.7)
             self.play(Write(maximum[2]), run_time=1.0)
         with self.sprich(
-            "Das ergibt a gleich 46,5. G zwei Strich ist dort negativ, also ein Maximum."
+            "Das ergibt a gleich 50,5. G zwei Strich ist dort negativ, also ein Maximum."
         ):
             self.play(
-                Write(maximum[3]), Transform(graph, kurve(46.5)), Transform(name_g, name(46.5, "G_{46{,}5}")),
+                Write(maximum[3]), Transform(graph, kurve(50.5)), Transform(name_g, name(50.5, "G_{50{,}5}")),
                 FadeOut(glanz), run_time=1.2,
             )
             self.play(GrowFromCenter(punkt_max), welle(ort_max, HERVOR), run_time=0.6)
@@ -172,17 +172,17 @@ class Video(MCSzene):
         null = self.tafel(
             titel("Weder Gewinn noch Verlust"),
             leise("bei 6 ME"),
-            rechnung(r"G_a(6)=-0{,}5\cdot 6^3+(84-a)\cdot 6-48", groesse=44),
-            rechnung(r"G_a(6)=348-6a=0"),
-            rechnung(r"a=", r"58"),
-            reihe(leise("Gewinn bei 6 ME für"), formel(r"a<58", groesse=50, farbe=HERVOR), abstand=0.25,
+            rechnung(r"G_a(6)=-0{,}5\cdot 6^3-2\cdot 6^2+(108-a)\cdot 6-48", groesse=40),
+            rechnung(r"G_a(6)=420-6a=0"),
+            rechnung(r"a=", r"70"),
+            reihe(leise("Gewinn bei 6 ME für"), formel(r"a<70", groesse=50, farbe=HERVOR), abstand=0.25,
                   grundlinie=True),
             abstand=0.36,
         )
         null[4][1].set_color(HERVOR)
         with self.sprich(
             "Bei 6 ME soll weder Gewinn noch Verlust entstehen: "
-            "G a von 6 gleich 348 minus 6 a gleich 0, also a gleich 58."
+            "G a von 6 gleich 420 minus 6 a gleich 0, also a gleich 70."
         ):
             self.play(auftritt(null[0]), auftritt(null[1]), run_time=0.6)
             self.warte_bis(0.3)
@@ -191,11 +191,11 @@ class Video(MCSzene):
             self.play(Write(null[3]), run_time=0.9)
             self.warte_bis(0.8)
             self.play(
-                Write(null[4]), Transform(graph, kurve(58)), Transform(name_g, name(58, "G_{58}")),
+                Write(null[4]), Transform(graph, kurve(70)), Transform(name_g, name(70, "G_{70}")),
                 GrowFromCenter(punkt_null), run_time=1.1,
             )
         with self.sprich(
-            "Gewinn gibt es dort also nur für a kleiner als 58."
+            "Gewinn gibt es dort also nur für a kleiner als 70."
         ):
             self.play(welle(ort_null, HERVOR), run_time=0.7)
             self.warte_bis(0.3)

@@ -31,27 +31,27 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
 
 {% include graph.html
    funktionen='[
-    {"name":"E′(x)", "term":"-12*x+84", "beschreibung":"Grenzerlösfunktion", "color":"#2ca02c"},
+    {"name":"E′(x)", "term":"-16*x+108", "beschreibung":"Grenzerlösfunktion", "color":"#2ca02c"},
     {"name":"K′(x)", "term":"1.5*x^2-12*x+30", "beschreibung":"Grenzkostenfunktion", "color":"#d62728"}
    ]'
    punkte='[
      {"x":4,"y":6,"text":"Tiefpunkt von K′: x_w = 4 ME"},
      {"x":6,"y":12,"text":"Schnittpunkt von E′ und K′: gewinnmaximale Menge 6 ME"},
-     {"x":7,"y":0,"text":"Nullstelle von E′: erlösmaximale Menge 7 ME"}
+     {"x":6.75,"y":0,"text":"Nullstelle von E′: erlösmaximale Menge 6,75 ME"}
    ]'
    titel="Grenzfunktionen (Monopol)"
    xachse="Menge x in ME"
    yachse="GE/ME"
    xmin=0
    xmax=14
-   ymin=-40
-   ymax=90
+   ymin=-60
+   ymax=120
 %}
 
 - **Übergang vom degressiven zum progressiven Kostenwachstum:** unverändert bei 4 ME, da $K'$ gleich bleibt.
 - **Gewinnmaximale Menge:** $E'$ und $K'$ schneiden sich bei 6 ME.
-- **Erlösmaximale Menge:** Nullstelle von $E'$ bei 7 ME.
-- **Grenzgewinn bei 9 ME:** $E'(9)-K'(9)=-24-43{,}5=-67{,}5$ GE/ME. $K'$ liegt über $E'$, der Gewinn fällt hier bereits.
+- **Erlösmaximale Menge:** Nullstelle von $E'$ bei 6,75 ME.
+- **Grenzgewinn bei 9 ME:** $E'(9)-K'(9)=-36-43{,}5=-79{,}5$ GE/ME. $K'$ liegt über $E'$, der Gewinn fällt hier bereits.
 
 **Grenzgewinnfunktion:** Das Diagramm zeigt den Graphen der Grenzgewinnfunktion $G'$ im Angebotspolypol.
 

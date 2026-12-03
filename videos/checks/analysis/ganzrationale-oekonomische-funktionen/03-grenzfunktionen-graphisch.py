@@ -2,9 +2,9 @@
 
 Kernidee: Der senkrechte Abstand von E' und K' ist der Grenzgewinn G'. Wo er null wird (K' läuft von unten durch E'),
 ist der Gewinn maximal; der Tiefpunkt von K' ist der Übergang vom degressiven zum progressiven Kostenwachstum.
-Beispiel: Musterbeispiel des Checks, ohne Abweichung. Zuerst Polypol (E' = 32), dann wird der Abstand
-zum Graphen von G' (Nullstelle 8,16, Hochpunkt (4 | 26)), am Ende kippt E' ins Monopol (E'(x) = −12x + 84:
-Nullstelle 7 = erlösmaximale Menge, Schnitt bei 6 = gewinnmaximale Menge).
+Beispiel: Musterbeispiel des Checks. Zuerst Polypol (E' = 32), dann wird der Abstand
+zum Graphen von G' (Nullstelle 8,16, Hochpunkt (4 | 26)), am Ende kippt E' ins Monopol (E'(x) = −16x + 108:
+Nullstelle 6,75 = erlösmaximale Menge, Schnitt bei 6 = gewinnmaximale Menge).
 Farben wie in Check 02: Kurven weiß mit Namen, die besprochene hell, die Kennzahl orange.
 Alle drei Aufgabenarten des Trainings sind abgedeckt; „Gewinn steigt/fällt bei x“ über das Vorzeichen von G'.
 """
@@ -46,12 +46,12 @@ def gs(x):  # G'(x) im Polypol
 
 
 def es_mono(x):  # E'(x) im Monopol
-    return -12 * x + 84
+    return -16 * x + 108
 
 
 X_GMAX = (12 + math.sqrt(144 + 12)) / 3
 assert abs(X_GMAX - 8.16) < 0.005 and ks(4) == 6 and gs(4) == 26
-assert es_mono(7) == 0 and es_mono(6) == ks(6) == 12
+assert es_mono(6.75) == 0 and es_mono(6) == ks(6) == 12
 K_ENDE = (12 + math.sqrt(144 - 6 * (30 - Y_MAX))) / 3  # K'(x) = Y_MAX
 G_ENDE = (12 + math.sqrt(144 + 6 * (PREIS - 30 - Y_MIN))) / 3  # G'(x) = Y_MIN
 
@@ -243,9 +243,9 @@ class Video(MCSzene):
         )
 
         # ---------- Monopol ----------
-        e_neu = achsen.plot(es_mono, x_range=[2, 10], color=GRAPH, stroke_width=5)
-        e_name_neu = formel("E'", groesse=40).next_to(achsen.c2p(10, es_mono(10)), RIGHT, buff=0.12)
-        ort_e, ort_m = achsen.c2p(7, 0), achsen.c2p(6, 12)
+        e_neu = achsen.plot(es_mono, x_range=[3.1, 9.2], color=GRAPH, stroke_width=5)
+        e_name_neu = formel("E'", groesse=40).next_to(achsen.c2p(9.2, es_mono(9.2)), RIGHT, buff=0.12)
+        ort_e, ort_m = achsen.c2p(6.75, 0), achsen.c2p(6, 12)
         punkt_e = Dot(ort_e, color=HERVOR, radius=0.12).set_z_index(3)
         punkt_m = Dot(ort_m, color=HERVOR, radius=0.12).set_z_index(3)
         linie_m = DashedLine(achsen.c2p(6, 0), ort_m, color=HERVOR, stroke_width=3, dash_length=0.12)
@@ -253,14 +253,14 @@ class Video(MCSzene):
             titel("Im Angebotsmonopol"),
             merkmal("Nullstelle von E′, Schnittpunkt"),
             legende(
-                zeile("erlösmaximale Menge", "7", "ME"),
+                zeile("erlösmaximale Menge", "6{,}75", "ME"),
                 zeile("gewinnmaximale Menge", "6", "ME"),
                 abstand=0.4,
             ),
             abstand=0.4,
         )
         with self.sprich(
-            "Im Monopol fällt E Strich. Die Nullstelle ist die erlösmaximale Menge, 7 ME, "
+            "Im Monopol fällt E Strich. Die Nullstelle ist die erlösmaximale Menge, 6,75 ME, "
             "der Schnitt mit K Strich die gewinnmaximale Menge, 6 ME."
         ):
             self.play(auftritt(mono[0]), auftritt(mono[1]),

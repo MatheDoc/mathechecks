@@ -2,7 +2,7 @@
 
 Kernidee: Erst die Kennzahl einem mathematischen Merkmal zuordnen (Wendestelle, Nullstelle, Maximalstelle,
 Funktionswert), dann nach dem bekannten Verfahren rechnen; nur Lösungen im ökonomischen Definitionsbereich zählen.
-Beispiel: Angebotsmonopol aus dem Musterbeispiel des Checks, ohne Abweichung (Graphen von K und G auf der
+Beispiel: Angebotsmonopol aus dem Musterbeispiel des Checks (p(x) = -8x + 108, G mit x²-Glied; Graphen von K und G auf der
 Bühne). Didaktisch reduziert: gerechnet werden x_w, Gewinnschwelle/-grenze, x_Gmax und G_max; Höchstpreis,
 Sättigungsmenge und erlösmaximale Menge stehen nur in der Kurzfassung (dasselbe Muster), das Polypol als kurzer Fall
 (maximaler Erlös an der Kapazitätsgrenze, Marktpreis direkt aus p).
@@ -22,18 +22,19 @@ def k(x):
 
 
 def g(x):
-    return -0.5 * x**3 + 54 * x - 48
+    return -0.5 * x**3 - 2 * x**2 + 78 * x - 48
 
 
 def wurzeln(koeff):
     return sorted(w.real for w in np.roots(koeff) if abs(w.imag) < 1e-9)
 
 
-X1, X_GS, X_GG = wurzeln([-0.5, 0, 54, -48])
-assert abs(X1 + 10.81) < 0.005 and abs(X_GS - 0.90) < 0.005 and abs(X_GG - 9.92) < 0.005
-assert g(6) == 168 and k(4) == 104 and -3 * 6 == -18
+X1, X_GS, X_GG = wurzeln([-0.5, -2, 78, -48])
+assert abs(X1 + 14.90) < 0.005 and abs(X_GS - 0.63) < 0.005 and abs(X_GG - 10.27) < 0.005
+assert g(6) == 240 and k(4) == 104 and -3 * 6 - 4 == -22
+assert abs(wurzeln([-1.5, -4, 78])[0] + 26 / 3) < 1e-9 and abs(wurzeln([-1.5, -4, 78])[1] - 6) < 1e-9
 K_ENDE = [w for w in wurzeln([0.5, -6, 30, 48 - Y_MAX]) if w > 0][0]
-G_ENDE = wurzeln([-0.5, 0, 54, -48 - Y_MIN])[-1]
+G_ENDE = wurzeln([-0.5, -2, 78, -48 - Y_MIN])[-1]
 
 
 def titel(inhalt: str):
@@ -126,12 +127,12 @@ class Video(MCSzene):
         ort_gs, ort_gg = achsen.c2p(X_GS, 0), achsen.c2p(X_GG, 0)
         punkt_gs = Dot(ort_gs, color=HERVOR, radius=0.12).set_z_index(3)
         punkt_gg = Dot(ort_gg, color=HERVOR, radius=0.12).set_z_index(3)
-        loesungen = rechnung(r"x_1\approx-10{,}81", r"\ \ x_2\approx0{,}90", r"\ \ x_3\approx9{,}92", groesse=46)
+        loesungen = rechnung(r"x_1\approx-14{,}90", r"\ \ x_2\approx0{,}63", r"\ \ x_3\approx10{,}27", groesse=46)
         streich = Line(loesungen[0].get_left(), loesungen[0].get_right(), color=TEXT_LEISE, stroke_width=4)
         null = self.tafel(
             titel("Gewinnschwelle, -grenze"),
             merkmal("Nullstellen von G"),
-            rechnung(r"-0{,}5x^3+54x-48=0"),
+            rechnung(r"-0{,}5x^3-2x^2+78x-48=0"),
             VGroup(loesungen, streich),
             merkmal("Mengen sind nicht negativ."),
             abstand=0.38,
@@ -144,7 +145,7 @@ class Video(MCSzene):
             self.warte_bis(0.55)
             self.play(Write(null[2]), run_time=1.0)
         with self.sprich(
-            "Die negative Lösung verwerfen wir. Gewinnschwelle 0,90 ME, Gewinngrenze 9,92 ME."
+            "Die negative Lösung verwerfen wir. Gewinnschwelle 0,63 ME, Gewinngrenze 10,27 ME."
         ):
             self.play(Write(loesungen), run_time=1.0)
             self.warte_bis(0.2)
@@ -159,23 +160,23 @@ class Video(MCSzene):
         self.play(FadeOut(null, shift=0.25 * UP), FadeOut(punkt_gs), FadeOut(punkt_gg), run_time=0.4)
 
         # ---------- Gewinnmaximum ----------
-        ort_g = achsen.c2p(6, 168)
+        ort_g = achsen.c2p(6, 240)
         punkt_g = Dot(ort_g, color=HERVOR, radius=0.12).set_z_index(3)
         linie_x = DashedLine(achsen.c2p(6, 0), ort_g, color=HERVOR, stroke_width=3, dash_length=0.12)
-        linie_y = DashedLine(achsen.c2p(0, 168), ort_g, color=HERVOR, stroke_width=3, dash_length=0.12)
+        linie_y = DashedLine(achsen.c2p(0, 240), ort_g, color=HERVOR, stroke_width=3, dash_length=0.12)
         maximum = self.tafel(
             titel("Gewinnmaximum"),
             merkmal("Maximalstelle von G"),
-            rechnung(r"G'(x)=-1{,}5x^2+54"),
-            rechnung(r"G'(x)=0\ \Rightarrow\ x=\pm 6"),
-            rechnung(r"G''(6)=-3\cdot 6=-18<0"),
+            rechnung(r"G'(x)=-1{,}5x^2-4x+78"),
+            rechnung(r"G'(x)=0\ \Rightarrow\ x_1\approx-8{,}67,\ x_2=6"),
+            rechnung(r"G''(6)=-3\cdot 6-4=-22<0"),
             ergebnis("gewinnmaximale Menge", "6", "ME"),
-            rechnung(r"G(6)=-0{,}5\cdot 6^3+54\cdot 6-48"),
-            ergebnis("maximaler Gewinn", "168", "GE"),
+            rechnung(r"G(6)=-0{,}5\cdot 6^3-2\cdot 6^2+78\cdot 6-48", groesse=44),
+            ergebnis("maximaler Gewinn", "240", "GE"),
             abstand=0.28,
         )
         with self.sprich(
-            "Die gewinnmaximale Menge ist die Maximalstelle von G. G Strich gleich 0 ergibt plus minus 6. "
+            "Die gewinnmaximale Menge ist die Maximalstelle von G. G Strich gleich 0 ergibt minus 8,67 und 6, die negative Lösung entfällt. "
             "G zwei Strich von 6 ist negativ: Maximum bei 6 ME."
         ):
             self.play(auftritt(maximum[0]), run_time=0.5)
@@ -188,7 +189,7 @@ class Video(MCSzene):
             self.warte_bis(0.85)
             self.play(Create(linie_x), GrowFromCenter(punkt_g), welle(ort_g, HERVOR), auftritt(maximum[5]),
                       run_time=0.7)
-        with self.sprich("Der maximale Gewinn ist ein Funktionswert: G von 6 gleich 168 GE."):
+        with self.sprich("Der maximale Gewinn ist ein Funktionswert: G von 6 gleich 240 GE."):
             self.warte_bis(0.2)
             self.play(Write(maximum[6]), run_time=1.0)
             self.warte_bis(0.65)

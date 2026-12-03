@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Ein Buchstabe statt einer Zahl'
-    text: '<p>Ein Unternehmen ist alleiniger Anbieter eines Produkts. Seine Kosten hängen vom Rohstoffpreis ab. Deshalb steht in der Kostenfunktion an einer Stelle keine Zahl, sondern der <strong>Parameter</strong> $a$:</p>$$K_a(x)=0{,}5x^3-6x^2+ax+48$$<p>mit $24\le a\le 60$. Der Parameter steht für eine feste Zahl, die nur noch nicht festgelegt ist: Für $a=30$ heißt der Summand $30x$, für $a=45$ heißt er $45x$.</p>'
+    text: '<p>Ein Unternehmen ist alleiniger Anbieter eines Produkts. Seine Kosten hängen vom Rohstoffpreis ab. Deshalb steht in der Kostenfunktion an einer Stelle keine Zahl, sondern der <strong>Parameter</strong> $a$:</p>$$K_a(x)=0{,}5x^3-6x^2+ax+48$$<p>mit $24\le a\le 72$. Der Parameter steht für eine feste Zahl, die nur noch nicht festgelegt ist: Für $a=30$ heißt der Summand $30x$, für $a=45$ heißt er $45x$.</p>'
     schritte:
       - typ: aufdecken
         knopf: 'Wie rechnet man damit?'
@@ -17,30 +17,30 @@ karten:
 
   - phase: orientierung
     titel: 'Was ändert sich, was bleibt?'
-    text: '<p>Der Preis folgt $p(x)=-6x+84$. Damit gehört zu jedem Wert von $a$ auch eine eigene Gewinnfunktion $G_a$. Das Bild zeigt sie für drei Werte von $a$.</p>'
+    text: '<p>Der Preis folgt $p(x)=-8x+108$. Damit gehört zu jedem Wert von $a$ auch eine eigene Gewinnfunktion $G_a$. Das Bild zeigt sie für drei Werte von $a$.</p>'
     visual:
       typ: graph
       funktionen:
-        - { term: '-0.5x^3+54x-48', name: 'G<sub>30</sub>', xmin: 0, xmax: 10.3, color: '#1f77b4' }
-        - { term: '-0.5x^3+39x-48', name: 'G<sub>45</sub>', xmin: 0, xmax: 9, color: '#ff7f0e' }
-        - { term: '-0.5x^3+24x-48', name: 'G<sub>60</sub>', xmin: 0, xmax: 7.5, color: '#9467bd' }
+        - { term: '-0.5x^3-2x^2+78x-48', name: 'G<sub>30</sub>', xmin: 0, xmax: 10.3, color: '#1f77b4' }
+        - { term: '-0.5x^3-2x^2+60x-48', name: 'G<sub>48</sub>', xmin: 0, xmax: 8.7, color: '#ff7f0e' }
+        - { term: '-0.5x^3-2x^2+40x-48', name: 'G<sub>68</sub>', xmin: 0, xmax: 6.5, color: '#9467bd' }
       xMin: -0.3
       xMax: 11
       yMin: -100
-      yMax: 200
+      yMax: 280
       xSchritt: 1
       ySchritt: 40
       xAchse: 'x in ME'
       yAchse: 'Gewinn in GE'
       punkte:
-        - { id: h30, x: 6, y: 168, label: '(6 | 168)', hilfslinie: true, ax: 50, ay: -12 }
-        - { id: h60, x: 4, y: 16, label: '(4 | 16)', hilfslinie: true, ax: 40, ay: 30 }
+        - { id: h30, x: 6, y: 240, label: '(6 | 240)', hilfslinie: true, ax: 50, ay: -12 }
+        - { id: h68, x: 4, y: 48, label: '(4 | 48)', hilfslinie: true, ax: 40, ay: 30 }
         - { id: y0, x: 0, y: -48, label: '(0 | −48)', ax: 60, ay: 14 }
     schritte:
       - typ: aufdecken
         knopf: 'Was passiert bei größerem Parameter?'
-        text: '<p>Der Rohstoff wird teurer: Bei jeder Menge $x>0$ steigen die Kosten, der Gewinn sinkt. Der Graph liegt deshalb tiefer, und der Hochpunkt wandert nach links unten.</p><p>Von $a=30$ zu $a=60$ sinkt die gewinnmaximale Menge von $6$ auf $4$ ME und der maximale Gewinn von $168$ auf $16$ GE.</p>'
-        zeige: { punkte: [h30, h60] }
+        text: '<p>Der Rohstoff wird teurer: Bei jeder Menge $x>0$ steigen die Kosten, der Gewinn sinkt. Der Graph liegt deshalb tiefer, und der Hochpunkt wandert nach links unten.</p><p>Von $a=30$ zu $a=68$ sinkt die gewinnmaximale Menge von $6$ auf $4$ ME und der maximale Gewinn von $240$ auf $48$ GE.</p>'
+        zeige: { punkte: [h30, h68] }
       - typ: auswahl
         frage: 'Schau dir die ersten Nullstellen an, die Gewinnschwellen. Was passiert mit der Gewinnschwelle, wenn $a$ größer wird?'
         optionen:
@@ -49,7 +49,7 @@ karten:
           - 'Sie bleibt gleich.'
         mischen: false
         korrekt: 0
-        hinweis: 'Vergleiche, wo $G_{30}$ und $G_{60}$ die $x$-Achse zum ersten Mal schneiden.'
+        hinweis: 'Vergleiche, wo $G_{30}$ und $G_{68}$ die $x$-Achse zum ersten Mal schneiden.'
         danach: '<p>Die Gewinnschwelle rückt nach rechts, die Gewinngrenze nach links: Die Gewinnzone wird von beiden Seiten kleiner.</p>'
       - typ: aufdecken
         knopf: 'Und was bleibt gleich?'
@@ -59,25 +59,25 @@ karten:
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Gewinnfunktion aufstellen und ableiten'
-    text: '<p>Gegeben sind</p>$$\begin{align*}p(x)&=-6x+84\\ K_a(x)&=0{,}5x^3-6x^2+ax+48\end{align*}$$'
+    text: '<p>Gegeben sind</p>$$\begin{align*}p(x)&=-8x+108\\ K_a(x)&=0{,}5x^3-6x^2+ax+48\end{align*}$$'
     schritte:
       - typ: aufdecken
         frage: '<strong>1. Aufstellen</strong> wie mit festen Zahlen'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}E(x)&=-6x^2+84x\\ G_a(x)&=E(x)-K_a(x)\\ &=-0{,}5x^3+(84-a)x-48\end{align*}$$<p>Die Summanden mit $x$ sind zusammengefasst: $84x-ax=(84-a)x$.</p>'
+        text: '$$\begin{align*}E(x)&=-8x^2+108x\\ G_a(x)&=E(x)-K_a(x)\\ &=-0{,}5x^3-2x^2+(108-a)x-48\end{align*}$$<p>Die Summanden mit $x$ sind zusammengefasst: $108x-ax=(108-a)x$.</p>'
       - typ: auswahl
-        frage: '<strong>2. Ableiten</strong> nach $x$: Was wird aus $(84-a)x$?'
+        frage: '<strong>2. Ableiten</strong> nach $x$: Was wird aus $(108-a)x$?'
         optionen:
-          - '$84-a$'
-          - '$84$'
+          - '$108-a$'
+          - '$108$'
           - '$-x$'
         korrekt: 0
-        hinweis: 'Die Klammer $84-a$ ist eine feste Zahl vor dem $x$, so wie die $54$ in $54x$.'
-        danach: '$$\begin{align*}G_a''(x)&=-1{,}5x^2+84-a\\ G_a^{\prime\prime}(x)&=-3x\end{align*}$$'
+        hinweis: 'Die Klammer $108-a$ ist eine feste Zahl vor dem $x$, so wie die $78$ in $78x$.'
+        danach: '$$\begin{align*}G_a''(x)&=-1{,}5x^2-4x+108-a\\ G_a^{\prime\prime}(x)&=-3x-4\end{align*}$$'
 
   - phase: vormachen
     titel: 'Parameter aus einer Bedingung'
-    text: '<p>Die gewinnmaximale Menge soll $5$ ME betragen. Welcher Wert von $a$ gehört dazu?</p>$$G_a''(x)=-1{,}5x^2+84-a$$'
+    text: '<p>Die gewinnmaximale Menge soll $5$ ME betragen. Welcher Wert von $a$ gehört dazu?</p>$$G_a''(x)=-1{,}5x^2-4x+108-a$$'
     schritte:
       - typ: auswahl
         frage: 'Welche Gleichung liefert $a$?'
@@ -89,15 +89,15 @@ karten:
         hinweis: 'Für die gewinnmaximale Menge gilt die Bedingung an $G_a''$. Die $5$ ist eine Menge und gehört an die Stelle von $x$.'
         danach: '<p>Die Bedingung ist dieselbe wie bei festen Zahlen. Nur ist jetzt $x$ bekannt und $a$ gesucht.</p>'
       - typ: eingabe
-        frage: 'Einsetzen ergibt $$-1{,}5\cdot 5^2+84-a=0$$ Löse nach $a$ auf.'
+        frage: 'Einsetzen ergibt $$-1{,}5\cdot 5^2-4\cdot 5+108-a=0$$ Löse nach $a$ auf.'
         felder:
-          - { label: '$a=$', loesung: 46.5 }
-        hinweis: 'Rechne zuerst $-1{,}5\cdot 25+84$ aus und stelle dann nach $a$ um.'
-        danach: '<p>$46{,}5-a=0$, also $a=46{,}5$. Wegen $G_a^{\prime\prime}(5)=-15&lt;0$ liegt wirklich ein Maximum vor.</p>'
+          - { label: '$a=$', loesung: 50.5 }
+        hinweis: 'Rechne zuerst $-1{,}5\cdot 25-20+108$ aus und stelle dann nach $a$ um.'
+        danach: '<p>$50{,}5-a=0$, also $a=50{,}5$. Wegen $G_a^{\prime\prime}(5)=-19&lt;0$ liegt wirklich ein Maximum vor.</p>'
       - typ: aufdecken
         frage: 'Andere Vorgaben, gleiche Idee'
         knopf: 'Ansätze zeigen'
-        text: '<ul><li><strong>bei $x_0$ weder Gewinn noch Verlust:</strong><br>$G_a(x_0)=0$</li><li><strong>Übergang degressiv → progressiv bei $x_0$:</strong><br>$K_a^{\prime\prime}(x_0)=0$</li><li><strong>bei $x_0$ Gewinn:</strong> erst die Grenze aus $G_a(x_0)=0$, dann die Richtung prüfen</li></ul><p>Beispiel: $G_a(6)=348-6a$ ist null für $a=58$ und positiv für $a&lt;58$. Bei $6$ ME gibt es also nur für $a&lt;58$ Gewinn.</p>'
+        text: '<ul><li><strong>bei $x_0$ weder Gewinn noch Verlust:</strong><br>$G_a(x_0)=0$</li><li><strong>Übergang degressiv → progressiv bei $x_0$:</strong><br>$K_a^{\prime\prime}(x_0)=0$</li><li><strong>bei $x_0$ Gewinn:</strong> erst die Grenze aus $G_a(x_0)=0$, dann die Richtung prüfen</li></ul><p>Beispiel: $G_a(6)=420-6a$ ist null für $a=70$ und positiv für $a&lt;70$. Bei $6$ ME gibt es also nur für $a&lt;70$ Gewinn.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen

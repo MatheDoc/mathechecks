@@ -202,6 +202,9 @@ def _basis(rng: random.Random, art: str, markt: str, sym: str) -> _Schar | None:
         h = uniform_sig(rng, 1.15 * stueck_min, 1.9 * stueck_min)
     else:
         b = rng.choice([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8])
+        # Das x²-Glied von G (−b − k2) darf sich nicht zufällig aufheben.
+        if art != "Q" and abs(b + k2) < 1e-9:
+            return None
         h = uniform_sig(rng, 2.5 * x_w * b, 6.0 * x_w * b)
         if h <= k1:
             return None
@@ -223,6 +226,9 @@ def _basis(rng: random.Random, art: str, markt: str, sym: str) -> _Schar | None:
     except ValueError:  # kein Wert mit zwei z?hlenden Stellen im Intervall
         return None
     schar.lo, schar.hi = _f(lo), _f(hi)
+    # Schar Q: Für a = b verschwindet das x²-Glied von G_a; dieser Wert soll nicht im Bereich liegen.
+    if art == "Q" and markt == "monopol" and schar.lo <= schar.b <= schar.hi:
+        return None
 
     if not _bereich_gueltig(schar):
         return None

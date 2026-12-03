@@ -2,8 +2,8 @@
 
 Kernidee: Zwei Gleichungen verbinden die vier Funktionen, E(x) = p(x) · x und G(x) = E(x) − K(x);
 die gesuchte Funktion ergibt sich durch Umstellen (beim Abziehen die ganze Klammer).
-Beispiel: Musterbeispiel des Checks, ohne Abweichung (Polypol: E und G gegeben, Monopol: p und K
-gegeben, zum Schluss p aus E durch Division). Die übrigen Kombinationen des Trainings folgen denselben Umstellungen.
+Beispiel: Musterbeispiel des Checks (Polypol: E und G gegeben, Monopol: p und K gegeben, zum Schluss p aus E
+durch Division). Abweichung: p(x) = -4x + 84 statt -6x + 84, damit sich in G keine x²-Glieder zufällig aufheben. Die übrigen Kombinationen des Trainings folgen denselben Umstellungen.
 """
 from manim import BOLD, DOWN, UP, FadeIn, FadeOut, VGroup, Write
 
@@ -23,9 +23,9 @@ def k(x: float) -> float:
 for _x in (0.0, 1.0, 2.5, 7.0):
     _g_poly = -0.5 * _x**3 + 6 * _x**2 + 2 * _x - 48
     assert abs(32 * _x - _g_poly - k(_x)) < 1e-9
-    _e_mono = (-6 * _x + 84) * _x
-    assert abs(_e_mono - (-6 * _x**2 + 84 * _x)) < 1e-9
-    assert abs(_e_mono - k(_x) - (-0.5 * _x**3 + 54 * _x - 48)) < 1e-9
+    _e_mono = (-4 * _x + 84) * _x
+    assert abs(_e_mono - (-4 * _x**2 + 84 * _x)) < 1e-9
+    assert abs(_e_mono - k(_x) - (-0.5 * _x**3 + 2 * _x**2 + 54 * _x - 48)) < 1e-9
 
 
 def titel(inhalt: str):
@@ -112,16 +112,16 @@ class Video(MCSzene):
         self.play(FadeOut(poly, shift=0.25 * UP), run_time=0.4)
 
         # ---------- Monopol ----------
-        p_mono = formel(r"p(x)=-6x+84", groesse=G_GEGEBEN, farbe=TEXT_LEISE)
+        p_mono = formel(r"p(x)=-4x+84", groesse=G_GEGEBEN, farbe=TEXT_LEISE)
         k_mono = formel(r"K(x)=0{,}5x^3-6x^2+30x+48", groesse=G_GEGEBEN, farbe=TEXT_LEISE)
-        erl = gesucht(r"E(x)", r"=(-6x+84)\cdot x")
-        erl2 = formel(r"=-6x^2+84x", groesse=G_RECHNUNG)
-        gew1 = formel(r"G(x)", r"=-6x^2+84x", groesse=G_RECHNUNG)
+        erl = gesucht(r"E(x)", r"=(-4x+84)\cdot x")
+        erl2 = formel(r"=-4x^2+84x", groesse=G_RECHNUNG)
+        gew1 = formel(r"G(x)", r"=-4x^2+84x", groesse=G_RECHNUNG)
         gew1b = formel(r"-(", r"0{,}5x^3-6x^2+30x+48", r")", groesse=G_RECHNUNG)
         gew1[0].set_color(HERVOR)
         gew1b[0].set_color(HERVOR)
         gew1b[2].set_color(HERVOR)
-        gew3 = gesucht(r"G(x)", r"=-0{,}5x^3+54x-48")
+        gew3 = gesucht(r"G(x)", r"=-0{,}5x^3+2x^2+54x-48")
         mono = self.tafel(titel("Angebotsmonopol"), p_mono, k_mono, erl, erl2, gew1, gew1b, gew3, abstand=0.3)
         with self.sprich(
             "Im Monopol fällt der Preis mit der Menge. Erlös ist p mal x: eine Parabel."
@@ -132,7 +132,7 @@ class Video(MCSzene):
             self.play(Write(erl), welle(erloes[2].get_center(), HERVOR), run_time=1.0)
             self.play(Write(erl2), run_time=0.7)
         with self.sprich(
-            "Gewinn ist E minus K, wieder mit Klammer. Die x-Quadrat-Glieder heben sich auf."
+            "Gewinn ist E minus K, wieder mit Klammer. Dann fassen wir gleiche Potenzen zusammen."
         ):
             self.play(Write(gew1), Write(gew1b), welle(gewinn.get_center(), HERVOR), run_time=1.2)
             self.warte_bis(0.55)
@@ -143,9 +143,9 @@ class Video(MCSzene):
         # ---------- Rückweg: p aus E ----------
         rueck = self.tafel(
             titel("Preis aus dem Erlös"),
-            formel(r"E(x)=-6x^2+84x", groesse=G_GEGEBEN, farbe=TEXT_LEISE),
-            gesucht(r"p(x)", r"=\frac{E(x)}{x}=\frac{-6x^2+84x}{x}"),
-            formel(r"=-6x+84", groesse=G_RECHNUNG),
+            formel(r"E(x)=-4x^2+84x", groesse=G_GEGEBEN, farbe=TEXT_LEISE),
+            gesucht(r"p(x)", r"=\frac{E(x)}{x}=\frac{-4x^2+84x}{x}"),
+            formel(r"=-4x+84", groesse=G_RECHNUNG),
             abstand=0.45,
         )
         with self.sprich("Ist E gegeben, teilst du durch x und erhältst den Preis."):

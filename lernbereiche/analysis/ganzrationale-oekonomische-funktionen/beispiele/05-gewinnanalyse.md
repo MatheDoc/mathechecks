@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiele/05-gewinnanalyse.html
 ---
-Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(x)=0{,}5x^3-6x^2+30x+48$. Der Höchstpreis beträgt 84 GE/ME, mit jeder zusätzlich abgesetzten ME sinkt der erzielbare Preis um 6 GE/ME.
+Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(x)=0{,}5x^3-6x^2+30x+48$. Der Höchstpreis beträgt 108 GE/ME, mit jeder zusätzlich abgesetzten ME sinkt der erzielbare Preis um 8 GE/ME.
 
 - Funktionen aufstellen
 
@@ -10,36 +10,36 @@ Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(
 
     $$
     \begin{align*}
-    p(x)&=-6x+84\\
-    E(x)&=p(x)\cdot x=-6x^2+84x\\
-    G(x)&=E(x)-K(x)=-0{,}5x^3+54x-48
+    p(x)&=-8x+108\\
+    E(x)&=p(x)\cdot x=-8x^2+108x\\
+    G(x)&=E(x)-K(x)=-0{,}5x^3-2x^2+78x-48
     \end{align*}
     $$
 
 - Cournotscher Punkt
 
-    Zuerst die gewinnmaximale Menge mit $G^{\prime}(x)=-1{,}5x^2+54$ und $G^{\prime\prime}(x)=-3x$:
+    Zuerst die gewinnmaximale Menge mit $G^{\prime}(x)=-1{,}5x^2-4x+78$ und $G^{\prime\prime}(x)=-3x-4$:
 
     $$
     \begin{align*}
-    \text{Notwendige Bedingung: }& -1{,}5x^2+54=0 \Rightarrow x_1=-6,\ x_2=6\\
-    \text{Hinreichende Bedingung: }& G^{\prime\prime}(6)=-18<0 \text{ (Maximum)}
+    \text{Notwendige Bedingung: }& -1{,}5x^2-4x+78=0 \Rightarrow x_1\approx-8{,}67,\ x_2=6\\
+    \text{Hinreichende Bedingung: }& G^{\prime\prime}(6)=-22<0 \text{ (Maximum)}
     \end{align*}
     $$
 
-    Der zugehörige Preis ist $p(6)=-6\cdot6+84=48$. Der Cournotsche Punkt ist $C(6\mid 48)$: Das Unternehmen verdient am meisten, wenn es 6 ME zu je 48 GE/ME anbietet. Der maximale Gewinn beträgt $G(6)=-0{,}5\cdot6^3+54\cdot6-48=168$ GE.
+    Der zugehörige Preis ist $p(6)=-8\cdot6+108=60$. Der Cournotsche Punkt ist $C(6\mid 60)$: Das Unternehmen verdient am meisten, wenn es 6 ME zu je 60 GE/ME anbietet. Der maximale Gewinn beträgt $G(6)=-0{,}5\cdot6^3-2\cdot6^2+78\cdot6-48=240$ GE.
 
-- Mengenbereich mit einem Gewinn von mindestens 100 GE
+- Mengenbereich mit einem Gewinn von mindestens 200 GE
 
     $$
     \begin{align*}
-    G(x)&=100\\
-    -0{,}5x^3+54x-48&=100\\
-    -0{,}5x^3+54x-148&=0 \Rightarrow x_1\approx-11{,}56,\ x_2\approx2{,}99,\ x_3\approx8{,}57
+    G(x)&=200\\
+    -0{,}5x^3-2x^2+78x-48&=200\\
+    -0{,}5x^3-2x^2+78x-248&=0 \Rightarrow x_1\approx-15{,}83,\ x_2=4,\ x_3\approx7{,}83
     \end{align*}
     $$
 
-    $x_1$ liegt nicht im ökonomischen Definitionsbereich. Zwischen den beiden anderen Lösungen liegt der Hochpunkt von $G$, dort ist der Gewinn größer als 100 GE. Bei Absatzmengen zwischen 2,99 ME und 8,57 ME beträgt der Gewinn mindestens 100 GE.
+    $x_1$ liegt nicht im ökonomischen Definitionsbereich. Zwischen den beiden anderen Lösungen liegt der Hochpunkt von $G$, dort ist der Gewinn größer als 200 GE. Bei Absatzmengen zwischen 4 ME und 7,83 ME beträgt der Gewinn mindestens 200 GE.
 
 - Patent läuft aus
 
@@ -53,4 +53,4 @@ Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(
     \end{align*}
     $$
 
-    Die gewinnmaximale Menge steigt auf 8,16 ME, der maximale Gewinn sinkt um $168-96{,}16=71{,}84$ GE.
+    Die gewinnmaximale Menge steigt auf 8,16 ME, der maximale Gewinn sinkt um $240-96{,}16=143{,}84$ GE.

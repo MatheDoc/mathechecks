@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiele/06-funktionen-mit-parameter.html
 ---
-Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funktion $p(x)=-6x+84$. Die Kosten hängen von den Rohstoffpreisen ab und werden durch $K_a(x)=0{,}5x^3-6x^2+ax+48$ mit $24\le a\le 60$ beschrieben.
+Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funktion $p(x)=-8x+108$. Die Kosten hängen von den Rohstoffpreisen ab und werden durch $K_a(x)=0{,}5x^3-6x^2+ax+48$ mit $24\le a\le 72$ beschrieben.
 
 - Funktionen aufstellen
 
@@ -10,10 +10,10 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
 
     $$
     \begin{align*}
-    E(x)&=p(x)\cdot x=-6x^2+84x\\
-    G_a(x)&=E(x)-K_a(x)=-0{,}5x^3+(84-a)x-48\\
-    G_a^{\prime}(x)&=-1{,}5x^2+84-a\\
-    G_a^{\prime\prime}(x)&=-3x
+    E(x)&=p(x)\cdot x=-8x^2+108x\\
+    G_a(x)&=E(x)-K_a(x)=-0{,}5x^3-2x^2+(108-a)x-48\\
+    G_a^{\prime}(x)&=-1{,}5x^2-4x+108-a\\
+    G_a^{\prime\prime}(x)&=-3x-4
     \end{align*}
     $$
 
@@ -37,13 +37,13 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
     $$
     \begin{align*}
     G_a^{\prime}(5)&=0\\
-    -1{,}5\cdot 5^2+84-a&=0\\
-    46{,}5-a&=0\\
-    a&=46{,}5
+    -1{,}5\cdot 5^2-4\cdot 5+108-a&=0\\
+    50{,}5-a&=0\\
+    a&=50{,}5
     \end{align*}
     $$
 
-    Wegen $G_a^{\prime\prime}(5)=-15<0$ liegt ein Maximum vor. Der maximale Gewinn beträgt für diesen Wert $G_{46{,}5}(5)=-0{,}5\cdot 5^3+37{,}5\cdot 5-48=77$ GE.
+    Wegen $G_a^{\prime\prime}(5)=-19<0$ liegt ein Maximum vor. Der maximale Gewinn beträgt für diesen Wert $G_{50{,}5}(5)=-0{,}5\cdot 5^3-2\cdot 5^2+57{,}5\cdot 5-48=127$ GE.
 
 - Parameterbereich für Gewinn bei 6 ME
 
@@ -52,13 +52,13 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
     $$
     \begin{align*}
     G_a(6)&=0\\
-    -0{,}5\cdot 6^3+(84-a)\cdot 6-48&=0\\
-    348-6a&=0\\
-    a&=58
+    -0{,}5\cdot 6^3-2\cdot 6^2+(108-a)\cdot 6-48&=0\\
+    420-6a&=0\\
+    a&=70
     \end{align*}
     $$
 
-    Der Term $348-6a$ ist positiv, solange $a$ kleiner als 58 ist. Bei 6 ME wird also nur für kleinere Werte von $a$ Gewinn erzielt.
+    Der Term $420-6a$ ist positiv, solange $a$ kleiner als 70 ist. Bei 6 ME wird also nur für kleinere Werte von $a$ Gewinn erzielt.
 
 - Einfluss des Parameters auf die gewinnmaximale Menge
 
@@ -66,9 +66,10 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
 
     $$
     \begin{align*}
-    -1{,}5x^2+84-a&=0\\
-    x^2&=\frac{84-a}{1{,}5}\\
-    x_{Gmax}&=\sqrt{\frac{84-a}{1{,}5}}
+    -1{,}5x^2-4x+108-a&=0 \quad |\cdot(-2)\\
+    3x^2+8x+2a-216&=0\\
+    x_{1,2}&=\frac{-8\pm\sqrt{8^2-4\cdot 3\cdot(2a-216)}}{2\cdot 3}=\frac{-8\pm\sqrt{2656-24a}}{6}\\
+    x_{Gmax}&=\frac{-4+\sqrt{664-6a}}{3}
     \end{align*}
     $$
 

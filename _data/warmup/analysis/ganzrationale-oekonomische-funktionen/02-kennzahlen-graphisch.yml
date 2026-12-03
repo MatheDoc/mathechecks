@@ -92,32 +92,32 @@ karten:
 
   - phase: vormachen
     titel: 'Monopol: Preis-Absatz-Funktion dazu'
-    text: '<p>Im Monopol gilt bei gleichen Kosten die Preis-Absatz-Funktion $p(x)=-6x+84$.</p>'
+    text: '<p>Im Monopol gilt bei gleichen Kosten die Preis-Absatz-Funktion $p(x)=-8x+108$.</p>'
     visual:
       typ: graph
       funktionen:
-        - { term: '-6x+84', name: 'p(x)', xmin: 0, xmax: 14, color: '#ff7f0e' }
-        - { term: '-6x^2+84x', name: 'E(x)', xmin: 0, xmax: 14, color: '#2ca02c' }
+        - { term: '-8x+108', name: 'p(x)', xmin: 0, xmax: 13.5, color: '#ff7f0e' }
+        - { term: '-8x^2+108x', name: 'E(x)', xmin: 0, xmax: 13.5, color: '#2ca02c' }
         - { term: '0.5x^3-6x^2+30x+48', name: 'K(x)', xmin: 0, xmax: 13, color: '#d62728' }
-        - { term: '-0.5x^3+54x-48', name: 'G(x)', xmin: 0, xmax: 13, color: '#1f77b4' }
+        - { term: '-0.5x^3-2x^2+78x-48', name: 'G(x)', xmin: 0, xmax: 13, color: '#1f77b4' }
       xMin: -0.3
-      xMax: 14.5
+      xMax: 14
       yMin: -80
-      yMax: 350
+      yMax: 400
       xSchritt: 1
       ySchritt: 50
       xAchse: 'x in ME'
       yAchse: 'GE bzw. GE/ME'
       punkte:
-        - { id: ph, x: 0, y: 84, label: 'Höchstpreis', ax: 50, ay: -30 }
-        - { id: sm, x: 14, y: 0, label: 'Sättigungsmenge', ax: -40, ay: -40 }
-        - { id: emax, x: 7, y: 294, label: 'Hochpunkt von E', hilfslinie: true, ax: 50, ay: -20 }
-        - { id: gmax, x: 6, y: 168, label: 'Hochpunkt von G', hilfslinie: true, ax: -50, ay: -30 }
+        - { id: ph, x: 0, y: 108, label: 'Höchstpreis', ax: 50, ay: -30 }
+        - { id: sm, x: 13.5, y: 0, label: 'Sättigungsmenge', ax: -40, ay: -40 }
+        - { id: emax, x: 6.75, y: 364.5, label: 'Hochpunkt von E', hilfslinie: true, ax: 50, ay: -20 }
+        - { id: gmax, x: 6, y: 240, label: 'Hochpunkt von G', hilfslinie: true, ax: -50, ay: -30 }
     schritte:
       - typ: aufdecken
         frage: '<strong>An $p$:</strong> Höchstpreis und Sättigungsmenge'
         knopf: 'Ablesen'
-        text: '<p>$y$-Achsenabschnitt von $p$: Höchstpreis $84$ GE/ME. Nullstelle von $p$: Sättigungsmenge $14$ ME.</p>'
+        text: '<p>$y$-Achsenabschnitt von $p$: Höchstpreis $108$ GE/ME. Nullstelle von $p$: Sättigungsmenge $13{,}5$ ME.</p>'
         zeige: { punkte: [ph, sm] }
       - typ: auswahl
         frage: 'Im Monopol hat $E$ einen Hochpunkt. Schau ihn dir an: Liegt das Erlösmaximum bei derselben Menge wie das Gewinnmaximum?'
@@ -127,7 +127,7 @@ karten:
           - 'Nein, das Erlösmaximum liegt weiter links.'
         korrekt: 0
         hinweis: 'Vergleiche die $x$-Werte der Hochpunkte von $E$ und $G$.'
-        danach: '<p>Erlösmaximum bei $(7\mid 294)$, Gewinnmaximum bei $(6\mid 168)$. Nach $6$ ME steigen die Kosten stärker als der Erlös.</p>'
+        danach: '<p>Erlösmaximum bei $(6{,}75\mid 364{,}5)$, Gewinnmaximum bei $(6\mid 240)$. Nach $6$ ME steigen die Kosten stärker als der Erlös.</p>'
         zeige: { punkte: [emax, gmax] }
 
   # ── Phase C: Mitmachen ────────────────────────────────────
