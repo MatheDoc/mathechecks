@@ -4,13 +4,23 @@
 
 Der k-Means Algorithmus gruppiert Datenpunkte zu Clustern.
 
-## Bildungsplan
+## Bildungsplan (Zitat)
 
 > Sie nutzen das arithmetische Mittel zum Clustern von Daten mit einer Veränderlichen und verwenden dabei auch den k-Means Algorithmus (Z 5). Bei Daten mit zwei Veränderlichen visualisieren sie Cluster in Streudiagrammen (Z 6). Sie identifizieren die Bedeutung von Cluster-Algorithmen in privaten und beruflichen Kontexten (Z 7).
 
 ## Einordnung
 
 Der k-Means Algorithmus schließt sich natürlich an die Idee des arithmetischen Mittels an. Möglich sind Bezüge zur Standardabweichung. Er bereitet auf iterative Optimierungsverfahren wie das Gradientenverfahren für neuronale Netze und den Simplex-Algorithmus vor.
+
+## Unterrichtsgang (Kontext KI)
+
+Zu klären: Was wird konkret in der Schule gemacht (vermutlich Klasse 11 bzw. Orientierungsaufgaben)?
+
+1. **Vorlauf Statistik:** arithmetisches Mittel, Standardabweichung.
+2. **k-Means einführen:** dreistufige Iteration (Abstände → Zuordnung → neue Mittelwerte) rechnerisch an eindimensionalen Daten.
+3. **Graphische Erweiterung:** Cluster in Streudiagrammen, Zuordnung über Mittelsenkrechten.
+4. **Bedeutung im Kontext KI:** Clustering in privaten und beruflichen Kontexten (Z 7), Güte als zu minimierende Größe als Ausblick auf Optimierungsverfahren.
+5. **Klausur:** siehe Aufgabentypen, abgestuft nach Schwierigkeit.
 
 ## Hinweise
 
@@ -42,7 +52,19 @@ Der k-Means Algorithmus schließt sich natürlich an die Idee des arithmetischen
     - Punkte den Clustern zuordnen
         - eindimensional: Abtände messen und vergleichen
         - zweidimensional: Mittelsekrechten zwischen Clusterzentren einzeichnen und Punkte entsprechend zuordnen, geht gut bei 2, aber auch 3 Zentren
-    - keine Bestimmung der neuen Clusterzentren möglich
+    - keine Bestimmung der neuen Clusterzentren möglich (Zentren werden je Schritt vorgegeben)
+    - mehrere Schritte zeichnerisch ausführen lassen: pro Schritt gegebene Zentren, Einteilung per Mittelsenkrechten
+    - bei 3 Zentren schneiden sich die drei Mittelsenkrechten in einem Punkt (Umkreismittelpunkt); relevant sind nur die drei Halbgeraden ab diesem Punkt
+- Interpretation gegebener k-Means-Bilder (anspruchsvoller)
+    - Ergebnisbild beurteilen: Ist der Zustand stationär? Passt die Zuordnung zu den Zentren?
+    - zwei Ergebnisse (verschiedene Startzentren) vergleichen
+    - Cluster im Sachkontext deuten
+
+## Schwierigkeitsstufen für Klausuraufgaben
+
+1. Rechnerisch, eindimensional: Iteration nach Schema ausführen (Grundniveau).
+2. Zeichnerisch: Zuordnung über Abstände bzw. Mittelsenkrechten bei gegebenen Zentren (2 oder 3 Zentren).
+3. Interpretation: gegebene k-Means-Bilder/Ergebnisse beurteilen und im Kontext deuten.
 
 ## Ablauf einer Iteration
 
