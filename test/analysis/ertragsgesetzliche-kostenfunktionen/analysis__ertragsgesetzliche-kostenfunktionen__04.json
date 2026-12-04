@@ -1,143 +1,143 @@
 {
     "fragen": [
         {
-            "frage": "Welcher Ansatz bestimmt das Betriebsminimum \\(x_{BM}\\) als Extremstelle?",
+            "frage": "Gegeben ist \\(K(x)=x^3-4x^2+6x+8\\). Wie lautet die variable Stückkostenfunktion?",
             "antworten": [
-                "\\(k_v'(x)=0\\)",
-                "\\(k'(x)=0\\)",
-                "\\(k_v(x)=0\\)",
-                "\\(K''(x)=0\\)"
+                "\\(k_v(x)=x^2-4x+6\\)",
+                "\\(k_v(x)=x^2-4x+6+\\frac{8}{x}\\)",
+                "\\(k_v(x)=3x^2-8x+6\\)",
+                "\\(k_v(x)=x^3-4x^2+6x\\)"
             ],
             "fehler": [
-                "Ansatz für das Betriebsoptimum statt für das Betriebsminimum gewählt",
-                "Minimum der variablen Stückkosten mit deren Nullstelle verwechselt",
-                "Wendestellenansatz der Kostenfunktion statt Extremstellenansatz von \\(k_v\\) gewählt"
+                "Fixkostenanteil fälschlich in die variablen Stückkosten übernommen",
+                "Grenzkosten statt variable Stückkosten gebildet",
+                "Variable Gesamtkosten nicht durch \\(x\\) geteilt"
             ]
         },
         {
-            "frage": "Welcher Ansatz bestimmt das Betriebsoptimum \\(x_{BO}\\) als Extremstelle?",
+            "frage": "Gegeben ist \\(k_v(x)=x^2-6x+12\\). Wie lautet \\(k_v'(x)\\)?",
             "antworten": [
-                "\\(k'(x)=0\\)",
-                "\\(k_v'(x)=0\\)",
-                "\\(k(x)=0\\)",
-                "\\(K'(x)=0\\)"
+                "\\(k_v'(x)=2x-6\\)",
+                "\\(k_v'(x)=x-6\\)",
+                "\\(k_v'(x)=2x+6\\)",
+                "\\(k_v'(x)=2x-6+12\\)"
             ],
             "fehler": [
-                "Ansatz für das Betriebsminimum statt für das Betriebsoptimum gewählt",
-                "Minimum der Stückkosten mit deren Nullstelle verwechselt",
-                "Extremstelle der Kostenfunktion statt Minimum der Stückkosten gesucht"
+                "Faktor \\(2\\) beim Ableiten von \\(x^2\\) vergessen",
+                "Vorzeichen des linearen Terms beim Ableiten vertauscht",
+                "Konstanten Term beim Ableiten beibehalten"
             ]
         },
         {
-            "frage": "Das Betriebsminimum \\(x_{BM}\\) ist bekannt. Welcher Ansatz liefert die kurzfristige Preisuntergrenze?",
+            "frage": "Für das Betriebsminimum gilt \\(k_v'(x)=2x-6\\). Welche Menge ist \\(x_{BM}\\)?",
             "antworten": [
-                "\\(KPU=k_v(x_{BM})\\)",
-                "\\(KPU=k(x_{BM})\\)",
-                "\\(KPU=K'(x_{BM})\\)",
-                "\\(KPU=k_v'(x_{BM})\\)"
+                "\\(3\\)",
+                "\\(-3\\)",
+                "\\(6\\)",
+                "\\(2\\)"
             ],
             "fehler": [
-                "Gesamte Stückkosten statt variable Stückkosten eingesetzt",
-                "Grenzkosten statt variable Stückkosten berechnet",
-                "Extremstellenbedingung statt y-Wert der variablen Stückkosten verwendet"
+                "Vorzeichen beim Lösen von \\(2x-6=0\\) vertauscht",
+                "Konstanten Term ohne Division durch \\(2\\) übernommen",
+                "Koeffizienten von \\(x\\) als Lösung übernommen"
             ]
         },
         {
-            "frage": "Das Betriebsoptimum \\(x_{BO}\\) ist bekannt. Welcher Ansatz liefert die langfristige Preisuntergrenze?",
+            "frage": "Es gilt \\(x_{BM}=3\\) und \\(k_v(x)=x^2-6x+12\\). Wie groß ist die kurzfristige Preisuntergrenze?",
             "antworten": [
-                "\\(LPU=k(x_{BO})\\)",
-                "\\(LPU=k_v(x_{BO})\\)",
-                "\\(LPU=K'(x_{BO})\\)",
-                "\\(LPU=k'(x_{BO})\\)"
+                "\\(3\\)",
+                "\\(9\\)",
+                "\\(12\\)",
+                "\\(39\\)"
             ],
             "fehler": [
-                "Variable Stückkosten statt gesamte Stückkosten eingesetzt",
-                "Grenzkosten statt Stückkosten berechnet",
-                "Extremstellenbedingung statt y-Wert der Stückkosten verwendet"
+                "Nur den quadratischen Term \\(3^2\\) berechnet",
+                "Konstanten Term als Ergebnis übernommen",
+                "Minuszeichen des linearen Terms beim Einsetzen als Pluszeichen gelesen"
             ]
         },
         {
-            "frage": "Welche notwendige Bedingung gehört zur Wendestelle \\(x_w\\) der Kostenfunktion?",
+            "frage": "Wie lautet die Ableitung von \\(f(x)=\\frac{1}{x}\\)?",
             "antworten": [
-                "\\(K''(x_w)=0\\)",
-                "\\(K'(x_w)=0\\)",
-                "\\(K'''(x_w)=0\\)",
-                "\\(K(x_w)=0\\)"
+                "\\(f'(x)=-\\frac{1}{x^2}\\)",
+                "\\(f'(x)=\\frac{1}{x^2}\\)",
+                "\\(f'(x)=-\\frac{1}{x}\\)",
+                "\\(f'(x)=1\\)"
             ],
             "fehler": [
-                "Extremstellenbedingung von \\(K\\) statt Wendestellenbedingung gewählt",
-                "Dritte Ableitung fälschlich als notwendige Gleichung null gesetzt",
-                "Wendestelle mit Nullstelle der Kostenfunktion verwechselt"
+                "Minuszeichen der Potenzregel vergessen",
+                "Exponent beim Ableiten nicht verändert",
+                "Kehrwertterm fälschlich wie \\(x\\) abgeleitet"
             ]
         },
         {
-            "frage": "Welche Zusatzbedingung bestätigt bei einer kubischen Kostenfunktion die mit \\(K''(x_w)=0\\) gefundene Wendestelle?",
+            "frage": "Wie lautet die Ableitung von \\(g(x)=\\frac{1}{x^2}\\)?",
             "antworten": [
-                "\\(K'''(x_w)\\neq 0\\)",
-                "\\(K'''(x_w)=0\\)",
-                "\\(K'(x_w)=0\\)",
-                "\\(K(x_w)=0\\)"
+                "\\(g'(x)=-\\frac{2}{x^3}\\)",
+                "\\(g'(x)=\\frac{2}{x^3}\\)",
+                "\\(g'(x)=-\\frac{1}{x^3}\\)",
+                "\\(g'(x)=-\\frac{2}{x}\\)"
             ],
             "fehler": [
-                "Hinreichende Wendestellenbedingung mit Gleichheit null formuliert",
-                "Extremstellenbedingung von \\(K\\) statt Wendestellenprüfung gewählt",
-                "Wendestellenprüfung mit Nullstellenprüfung von \\(K\\) verwechselt"
+                "Minuszeichen der Potenzregel vergessen",
+                "Faktor \\(2\\) beim Ableiten vergessen",
+                "Exponent im Nenner beim Ableiten nicht erhöht"
             ]
         },
         {
-            "frage": "Welcher Schnittpunktansatz liefert alternativ das Betriebsminimum als positive Lösung?",
+            "frage": "Für die Wendestelle gilt \\(K''(x)=6x-12\\). Welche Menge ist \\(x_w\\)?",
             "antworten": [
-                "\\(K'(x)=k_v(x)\\)",
-                "\\(K'(x)=k(x)\\)",
-                "\\(K(x)=k_v(x)\\)",
-                "\\(k(x)=k_v(x)\\)"
+                "\\(2\\)",
+                "\\(-2\\)",
+                "\\(12\\)",
+                "\\(6\\)"
             ],
             "fehler": [
-                "Schnittpunktansatz für das Betriebsoptimum gewählt",
-                "Gesamtkosten statt Grenzkosten mit variablen Stückkosten gleichgesetzt",
-                "Stückkosten und variable Stückkosten statt Grenzkosten gleichgesetzt"
+                "Vorzeichen beim Lösen von \\(6x-12=0\\) vertauscht",
+                "Konstanten Term ohne Division durch \\(6\\) übernommen",
+                "Koeffizienten von \\(x\\) als Lösung übernommen"
             ]
         },
         {
-            "frage": "Welcher Schnittpunktansatz liefert alternativ das Betriebsoptimum?",
+            "frage": "Gegeben ist \\(K(x)=x^3-3x^2+5x+4\\). Wie lautet die Grenzkostenfunktion?",
             "antworten": [
-                "\\(K'(x)=k(x)\\)",
-                "\\(K'(x)=k_v(x)\\)",
-                "\\(K(x)=k(x)\\)",
-                "\\(k'(x)=k(x)\\)"
+                "\\(K'(x)=3x^2-6x+5\\)",
+                "\\(K'(x)=x^2-3x+5\\)",
+                "\\(K'(x)=3x^2+6x+5\\)",
+                "\\(K'(x)=3x^2-6x+5+4\\)"
             ],
             "fehler": [
-                "Schnittpunktansatz für das Betriebsminimum gewählt",
-                "Gesamtkosten statt Grenzkosten mit Stückkosten gleichgesetzt",
-                "Ableitung der Stückkosten statt Grenzkosten mit Stückkosten gleichgesetzt"
+                "Exponenten ohne ihre Faktoren verringert",
+                "Vorzeichen beim Ableiten des quadratischen Terms vertauscht",
+                "Fixkosten beim Ableiten beibehalten"
             ]
         },
         {
-            "frage": "Welche Größe ist der y-Wert des Tiefpunkts von \\(k_v\\)?",
+            "frage": "Für das Betriebsoptimum gilt \\(k'(x)=2x-8\\). Welche Menge ist \\(x_{BO}\\)?",
             "antworten": [
-                "die kurzfristige Preisuntergrenze",
-                "das Betriebsminimum",
-                "die langfristige Preisuntergrenze",
-                "das Betriebsoptimum"
+                "\\(4\\)",
+                "\\(-4\\)",
+                "\\(8\\)",
+                "\\(2\\)"
             ],
             "fehler": [
-                "y-Wert des Tiefpunkts mit dessen x-Wert verwechselt",
-                "Tiefpunkt von \\(k_v\\) dem Minimum von \\(k\\) zugeordnet",
-                "Tiefpunkt von \\(k_v\\) dem x-Wert des Minimums von \\(k\\) zugeordnet"
+                "Vorzeichen beim Lösen von \\(2x-8=0\\) vertauscht",
+                "Konstanten Term ohne Division durch \\(2\\) übernommen",
+                "Koeffizienten von \\(x\\) als Lösung übernommen"
             ]
         },
         {
-            "frage": "Welche Größe ist der y-Wert des Tiefpunkts von \\(k\\)?",
+            "frage": "Es gilt \\(x_{BO}=4\\) und \\(k(4)=7\\). Wie groß ist die langfristige Preisuntergrenze?",
             "antworten": [
-                "die langfristige Preisuntergrenze",
-                "das Betriebsoptimum",
-                "die kurzfristige Preisuntergrenze",
-                "das Betriebsminimum"
+                "\\(7\\)",
+                "\\(4\\)",
+                "\\(11\\)",
+                "\\(3\\)"
             ],
             "fehler": [
-                "y-Wert des Tiefpunkts mit dessen x-Wert verwechselt",
-                "Tiefpunkt von \\(k\\) dem Minimum von \\(k_v\\) zugeordnet",
-                "Tiefpunkt von \\(k\\) dem x-Wert des Minimums von \\(k_v\\) zugeordnet"
+                "Menge des Betriebsoptimums statt zugehörigen Stückkostenwert übernommen",
+                "Menge und Stückkostenwert addiert",
+                "Menge vom Stückkostenwert abgezogen"
             ]
         }
     ]
