@@ -77,8 +77,7 @@ class Video(MCSzene):
         )
         with self.sprich(
             "Ohne Zurücklegen ändert sich die Box: Erst sind 2 von 5 Losen Gewinne, "
-            "nach einem Gewinn nur noch 1 von 4. p ist nicht konstant. "
-            "Genauso, wenn jemand mit der Zeit müde wird."
+            "nach einem Gewinn nur noch 1 von 4. p ist nicht konstant."
         ):
             self.play(FadeIn(box), auftritt(block[0]), run_time=0.6)
             self.play(box.markiere(1, 2), run_time=0.5)

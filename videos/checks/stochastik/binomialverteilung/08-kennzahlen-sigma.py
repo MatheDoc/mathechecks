@@ -42,7 +42,7 @@ class Video(MCSzene):
             abstand=0.45,
         )
         with self.sprich(
-            "Jetzt ist die Standardabweichung gegeben. Die gesuchte Größe steckt unter der Wurzel. "
+            "Ist die Standardabweichung gegeben, steckt die gesuchte Größe unter der Wurzel. "
             "Also quadrieren wir zuerst: Sigma Quadrat ist n mal p mal 1 minus p."
         ):
             self.play(auftritt(idee[0]), run_time=0.5)
@@ -68,7 +68,7 @@ class Video(MCSzene):
             stelle=quadrat[2],
             rechnung_ab=(0.25, 0.45, 0.62, 0.85),
             sprechtext="Jedes zehnte Bauteil einer Maschine ist defekt, Sigma ist 4,6476. "
-                       "Wir setzen ein und teilen durch 0,09. "
+                       "Wir setzen ein, quadrieren und teilen durch 0,09. "
                        "n ist etwa 240, als Anzahl eine ganze Zahl. Dann ist mü gleich 24.",
         )
 
@@ -91,9 +91,9 @@ class Video(MCSzene):
                 formel(r"n=\frac{175}{0{,}35}=500", groesse=G_FORMEL, farbe=HERVOR),
             ],
             stelle=mit_mu[3],
-            rechnung_ab=(0.2, 0.42, 0.6, 0.8),
-            sprechtext="Bei einer Wahlumfrage ist mü 175 und Sigma 10,6653. "
-                       "Wir teilen durch 175: 1 minus p ist 0,65, "
+            rechnung_ab=(0.35, 0.55, 0.7, 0.85),
+            sprechtext="Bei einer Wahlumfrage sind im Mittel 175 Befragte unentschlossen, Sigma ist 10,6653. "
+                       "Wir quadrieren und teilen durch 175: 1 minus p ist 0,65, "
                        "also p gleich 35 %. Und n ist mü durch p, also 500.",
         )
 

@@ -39,9 +39,9 @@ class Video(MCSzene):
             abstand=0.5,
         )
         with self.sprich(
-            "Zuerst berechnen wir mü und Sigma: mü ist 7,5, Sigma etwa 2,29. "
-            "Gefragt ist, wie weit X von mü abweicht: um einen festen Wert, einen Prozentsatz von mü "
-            "oder ein Vielfaches von Sigma."
+            "Bei n gleich 25 und p gleich 0,3 ist mü 7,5, Sigma etwa 2,29. "
+            "Gefragt ist die Wahrscheinlichkeit für eine Abweichung von mü: um einen festen Wert, "
+            "einen Prozentsatz von mü oder ein Vielfaches von Sigma."
         ):
             self.play(Write(idee[0]), FadeIn(mu), run_time=0.8)
             self.warte_bis(0.25)
@@ -73,10 +73,10 @@ class Video(MCSzene):
                 formel(r"P(X\leq 6)+P(X\geq 9)\approx 0{,}6637", groesse=G_FORMEL),
             ],
             grenzen=(6.75, 8.25), bereiche=[(0, 6), (9, 25)],
-            sprechtext="Mindestens 10 %: Die Abweichung ist 10 % von mü, also 0,75. "
-                       "Mindestens heißt außerhalb: links abrunden, rechts aufrunden und beide Seiten addieren. "
+            sprechtext="Mindestens 10 %: Die Abweichung ist 10 % von mü, also 0,75. Die Grenzen sind 6,75 und 8,25. "
+                       "Mindestens heißt außerhalb: links abrunden auf 6, rechts aufrunden auf 9, beide Seiten addieren. "
                        "Ergebnis: 0,6637.",
-            ab=(0.12, 0.35, 0.55, 0.85),
+            ab=(0.12, 0.3, 0.5, 0.88),
         )
 
         # ---------- Sigma ----------
@@ -88,9 +88,9 @@ class Video(MCSzene):
                 formel(r"P(3\leq X\leq 12)\approx 0{,}9736", groesse=G_FORMEL),
             ],
             grenzen=(2.92, 12.08), bereiche=[(3, 12)],
-            sprechtext="Höchstens die doppelte Standardabweichung: Die Abweichung ist etwa 4,58. "
-                       "Innerhalb liegen 3 bis 12, das ergibt 0,9736.",
-            ab=(0.12, 0.3, 0.5, 0.8),
+            sprechtext="Höchstens die doppelte Standardabweichung: Die Abweichung ist etwa 4,58, "
+                       "die Grenzen sind 2,92 und 12,08. Innerhalb liegen 3 bis 12, das ergibt 0,9736.",
+            ab=(0.12, 0.35, 0.55, 0.8),
         )
 
         # ---------- Kurzfassung ----------

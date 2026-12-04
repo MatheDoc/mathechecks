@@ -51,12 +51,13 @@ class Video(MCSzene):
         aufgabe = self.tafel(
             text("Restaurant: 61 % vegetarisch", groesse=44, gewicht=BOLD),
             wortlaut("Wie viele Bestellungen mindestens,", "damit mindestens 144 vegetarische",
-                     "mit mindestens 29 % dabei sind?", signal=("Bestellungen",), groesse=34),
+                     "dabei sind, mit einer Wahrscheinlichkeit", "von mindestens 29 %?",
+                     signal=("Bestellungen",), groesse=38),
             abstand=0.5,
         )
         with self.sprich(
             "61 % der Gäste eines Restaurants bestellen vegetarisch. Wie viele Bestellungen brauchen wir "
-            "mindestens, damit mit mindestens 29 % mindestens 144 vegetarische dabei sind?"
+            "mindestens, damit mit einer Wahrscheinlichkeit von mindestens 29 % mindestens 144 vegetarische dabei sind?"
         ):
             self.play(auftritt(aufgabe[0]), run_time=0.5)
             self.warte_bis(0.3)
@@ -89,8 +90,8 @@ class Video(MCSzene):
             tab, uebergang=3, ungleichung=r"P(X\geq 144)\geq 0{,}29",
             ergebnis=formel("n=229", groesse=G_FORMEL + 6, farbe=HERVOR),
             vergleich=(r"0{,}2753<0{,}29", r"0{,}3042\geq 0{,}29"),
-            sprechtext="In der Wertetabelle suchen wir den Übergang: Bei 228 ist es zu wenig, "
-                       "bei 229 reicht es. Das kleinste n ist 229.",
+            sprechtext="In der Wertetabelle suchen wir den Übergang: Bei 228 liegt die Wahrscheinlichkeit unter 0,29, "
+                       "bei 229 darüber. Das kleinste n ist 229.",
         )
         self.play(FadeOut(tab), FadeOut(kopf), run_time=0.4)
 
@@ -108,7 +109,7 @@ class Video(MCSzene):
         )
         block[2][0][0].set_color(HERVOR)
         with self.sprich(
-            "Genauso mit p: Bei 200 Bestellungen sollen mit mindestens 50 % "
+            "Jetzt ist p gesucht: Bei 200 Bestellungen sollen mit einer Wahrscheinlichkeit von mindestens 50 % "
             "mindestens 130 vegetarisch sein. Größeres p macht das wahrscheinlicher."
         ):
             self.play(FadeIn(kopf_p), FadeIn(tab_p[0]), auftritt(block[0]), run_time=0.6)
@@ -122,8 +123,8 @@ class Video(MCSzene):
             tab_p, uebergang=2, ungleichung=r"P(X\geq 130)\geq 0{,}5",
             ergebnis=formel("p=0{,}65", groesse=G_FORMEL + 6, farbe=HERVOR),
             vergleich=(r"0{,}4151<0{,}5", r"0{,}5325\geq 0{,}5"),
-            sprechtext="Wir erhöhen p in Hundertsteln: Bei 0,64 reicht es nicht, "
-                       "bei 0,65 schon.",
+            sprechtext="Wir erhöhen p in Hundertsteln: Bei 0,64 liegt die Wahrscheinlichkeit unter 0,5, "
+                       "bei 0,65 darüber. Das kleinste p ist 0,65.",
         )
 
         # ---------- Kurzfassung ----------

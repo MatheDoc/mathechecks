@@ -46,12 +46,13 @@ class Video(MCSzene):
         idee = self.tafel(
             reihe(formel(r"\mu", groesse=72), text("Erwartungswert", groesse=G_TEXT), abstand=0.3),
             reihe(formel(r"\sigma", groesse=72), text("Standardabweichung", groesse=G_TEXT), abstand=0.3),
-            text("2 der Größen gegeben", groesse=44, gewicht=BOLD),
+            reihe(text("2 von", groesse=44, gewicht=BOLD), formel(r"n,\ p,\ \mu", groesse=60),
+                  text("gegeben", groesse=44, gewicht=BOLD), abstand=0.25, grundlinie=True),
             abstand=0.5,
         )
         with self.sprich(
             "Der Erwartungswert mü ist n mal p. Die Standardabweichung Sigma ist die Wurzel aus n mal p mal 1 minus p. "
-            "2 der Größen sind gegeben, den Rest berechnen wir."
+            "Von n, p und mü sind 2 gegeben, den Rest berechnen wir."
         ):
             self.play(auftritt(idee[0]), welle(self.mu, HERVOR), run_time=0.6)
             self.warte_bis(0.3)
@@ -101,9 +102,9 @@ class Video(MCSzene):
                 ergebnis(r"\sigma=\sqrt{80\cdot 0{,}15\cdot 0{,}85}\approx 3{,}19"),
             ],
             fehlt=N,
-            rechnung_ab=(0.35, 0.6, 0.8),
-            sprechtext="15 % parken ohne Parkschein, im Mittel sollen 12 erwischt werden. "
-                       "Jetzt fehlt n: 12 durch 0,15 ist 80. "
+            rechnung_ab=(0.5, 0.68, 0.85),
+            sprechtext="15 % parken ohne Parkschein, im Mittel werden 12 erwischt. "
+                       "Wie viele Autos werden kontrolliert? Wir stellen um: 12 durch 0,15 ist 80. "
                        "Sigma ist etwa 3,19.",
         )
 

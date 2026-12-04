@@ -42,7 +42,7 @@ class Video(MCSzene):
             text("Ein kleiner Teil kommt zu spät.", groesse=G_TEXT),
             abstand=0.4,
         )
-        with self.sprich("Ein kleiner Teil der Pakete wird zu spät geliefert. Jemand rechnet so."):
+        with self.sprich("Ein kleiner Teil der Pakete wird zu spät geliefert. Dazu gehört diese Rechnung."):
             self.play(auftritt(lage[0]), run_time=0.5)
             self.warte_bis(0.3)
             self.play(auftritt(lage[1]), run_time=0.5)
@@ -76,16 +76,19 @@ class Video(MCSzene):
         )
         block = self.tafel(text("Wahrscheinlichkeiten", groesse=G_TEXT, farbe=TEXT_LEISE), wkt, abstand=0.5)
         with self.sprich(
-            "0,1 hat den Exponenten 2, gehört also zu den verspäteten Paketen: "
-            "Das ist die Wahrscheinlichkeit, dass ein Paket zu spät kommt. "
-            "0,9 ist die Wahrscheinlichkeit, dass ein Paket pünktlich kommt."
+            "Nur ein kleiner Teil kommt zu spät: 0,1 ist die Wahrscheinlichkeit, dass ein Paket zu spät kommt. "
+            "Sie steht hoch 2, für die 2 verspäteten Pakete. "
+            "0,9 ist die Wahrscheinlichkeit, dass ein Paket pünktlich kommt, hoch 6 für die 6 pünktlichen."
         ):
             self.play(auftritt(block[0]), run_time=0.4)
-            self.play(bernoulli[P].animate.set_color(HERVOR), welle(bernoulli[K], HERVOR), run_time=0.6)
-            self.warte_bis(0.35)
-            self.play(auftritt(wkt[0]), run_time=0.5)
-            self.warte_bis(0.72)
+            self.warte_bis(0.15)
+            self.play(bernoulli[P].animate.set_color(HERVOR), auftritt(wkt[0]), run_time=0.6)
+            self.warte_bis(0.45)
+            self.play(welle(bernoulli[K], HERVOR), run_time=0.6)
+            self.warte_bis(0.62)
             self.play(auftritt(wkt[1]), bernoulli[Q].animate.set_color(BLAU), run_time=0.6)
+            self.warte_bis(0.88)
+            self.play(welle(bernoulli[NK], BLAU), run_time=0.6)
         self.wait(0.5)
         self.play(FadeOut(block, shift=0.25 * UP), run_time=0.4)
 
@@ -133,22 +136,24 @@ class Video(MCSzene):
 
         # ---------- Kurzfassung ----------
         punkte = aufzaehlung(
-            (text("Anzahlen", groesse=G_TEXT, farbe=TEXT_LEISE),
-             reihe(formel("n,\\ k,\\ n-k", groesse=54), abstand=0.2)),
-            (text("ein Versuch", groesse=G_TEXT, farbe=TEXT_LEISE),
-             reihe(formel("p,\\ 1-p", groesse=54), abstand=0.2)),
+            (text("Koeffizient", groesse=G_TEXT, farbe=TEXT_LEISE),
+             text("Möglichkeiten", groesse=G_TEXT)),
+            (text("Exponenten", groesse=G_TEXT, farbe=TEXT_LEISE),
+             reihe(text("Anzahlen", groesse=G_TEXT), formel("k,\\ n-k", groesse=54), abstand=0.25, grundlinie=True)),
+            (text("Basen", groesse=G_TEXT, farbe=TEXT_LEISE),
+             reihe(text("ein Versuch", groesse=G_TEXT), formel("p,\\ 1-p", groesse=54), abstand=0.25, grundlinie=True)),
             (text("Ergebnis", groesse=G_TEXT, farbe=TEXT_LEISE),
-             reihe(text("genau", groesse=G_TEXT), formel("k", groesse=46), text("von", groesse=G_TEXT),
-                   formel("n", groesse=46), abstand=0.18, grundlinie=True)),
+             reihe(text("genau", groesse=G_TEXT), formel("k", groesse=54), text("Treffer", groesse=G_TEXT),
+                   abstand=0.18, grundlinie=True)),
             abstand=0.6,
         )
         self.tafel(punkte)
         with self.sprich(
-            "Kurz gesagt: Im Koeffizienten und in den Exponenten stehen Anzahlen. "
-            "Die Basen sind Wahrscheinlichkeiten für einen einzelnen Versuch. "
-            "Das Ergebnis gilt für genau k Treffer von n."
+            "Kurz gesagt: Der Koeffizient zählt die Möglichkeiten. "
+            "In den Exponenten stehen Anzahlen, in den Basen Wahrscheinlichkeiten für einen Versuch. "
+            "Das Ergebnis: die Wahrscheinlichkeit für genau k Treffer."
         ):
-            for punkt, beginn in zip(punkte, (0.1, 0.42, 0.72)):
+            for punkt, beginn in zip(punkte, (0.08, 0.3, 0.55, 0.8)):
                 self.warte_bis(beginn)
                 self.play(auftritt(punkt), run_time=0.5)
 

@@ -40,7 +40,7 @@ class Video(MCSzene):
             abstand=0.4,
         )
         with self.sprich(
-            "Im kumulierten Histogramm ist jeder Balken die Wahrscheinlichkeit für höchstens diese Anzahl. "
+            "Im kumulierten Histogramm ist der Balken über k die Wahrscheinlichkeit für höchstens k Treffer. "
             "Deshalb wachsen die Balken bis 1. Höchstens 2 liest du direkt ab: etwa 0,17."
         ):
             self.play(auftritt(idee[0]), run_time=0.5)
@@ -76,8 +76,8 @@ class Video(MCSzene):
                 formel(r"\approx 1-0{,}95=0{,}05", groesse=G_FORMEL),
             ],
             balken=[(6, BLAU)],
-            sprechtext="Mindestens 7 ist der Rest über Balken 6: 1 minus 0,95, "
-                       "also 0,05.",
+            sprechtext="Mindestens 7 ist alles außer höchstens 6. Also 1 minus Balken 6: "
+                       "1 minus 0,95, gleich 0,05.",
         )
         self.fall(
             wortlaut("mehr als 3 und höchstens 7", signal=("mehr als 3", "höchstens 7"), groesse=44),
@@ -86,8 +86,8 @@ class Video(MCSzene):
                 formel(r"\approx 0{,}99-0{,}38=0{,}61", groesse=G_FORMEL),
             ],
             balken=[(7, HERVOR), (3, BLAU)],
-            sprechtext="Mehr als 3 und höchstens 7: Balken 7 minus Balken 3, "
-                       "0,99 minus 0,38, also 0,61.",
+            sprechtext="Mehr als 3 und höchstens 7: Balken 7 umfasst 0 bis 7, davon ziehen wir Balken 3 ab, "
+                       "also 0 bis 3. 0,99 minus 0,38, gleich 0,61.",
         )
 
         # ---------- Kurzfassung ----------

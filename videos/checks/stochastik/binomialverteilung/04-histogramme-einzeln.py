@@ -39,7 +39,7 @@ class Video(MCSzene):
         )
         with self.sprich(
             "Das Histogramm zeigt eine Binomialverteilung mit n gleich 10. "
-            "Die Höhe jedes Balkens ist die Wahrscheinlichkeit für genau diese Anzahl von Treffern."
+            "Die Höhe des Balkens über k ist die Wahrscheinlichkeit für genau k Treffer."
         ):
             self.play(auftritt(idee[0]), run_time=0.5)
             self.warte_bis(0.5)
@@ -71,7 +71,8 @@ class Video(MCSzene):
                 formel(r"\approx 0{,}04+0{,}01+0+0\approx 0{,}05", groesse=G_FORMEL),
             ],
             bereiche=[(7, 10)], ablesen=[7, 8],
-            sprechtext="Mindestens 7: Die Balken von 7 bis 10 sind sehr niedrig, zusammen etwa 0,05.",
+            sprechtext="Mindestens 7: Wir lesen 0,04 und 0,01 ab, die Balken über 9 und 10 sind fast 0. "
+                       "Zusammen etwa 0,05.",
         )
         self.fall(
             wortlaut("höchstens 6", signal=("höchstens 6",), groesse=44),
@@ -80,8 +81,8 @@ class Video(MCSzene):
                 formel(r"\approx 1-0{,}05=0{,}95", groesse=G_FORMEL),
             ],
             bereiche=[(0, 6)], ablesen=[],
-            sprechtext="Höchstens 6 wären 7 Balken. Schneller geht es mit dem Rest: "
-                       "1 minus 0,05, also 0,95.",
+            sprechtext="Höchstens 6 wären 7 Balken. Schneller: Den Rest ab 7 kennen wir schon, etwa 0,05. "
+                       "Also 1 minus 0,05, gleich 0,95.",
         )
 
         # ---------- Kurzfassung ----------
