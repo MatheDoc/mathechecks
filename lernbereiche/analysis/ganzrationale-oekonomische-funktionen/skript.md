@@ -195,8 +195,8 @@ Aus dem Graphen lassen sich die Kennzahlen nur ungefähr ablesen. Genau werden s
 |---|---|---|
 | $y$-Achsenabschnitt | $f(0)$ berechnen | $p_H$, $K_f$ |
 | Nullstelle | $f(x)=0$ lösen | $s_m$, $x_{GS}$, $x_{GG}$ |
-| Maximalstelle | $f'(x)=0$ lösen, $f''(x)<0$ prüfen | $x_{Emax}$ (Monopol), $x_{Gmax}$ |
-| Wendestelle | $f''(x)=0$ lösen, $f'''(x)\neq 0$ prüfen | $x_w$ |
+| Maximalstelle | $f'(x)=0$ lösen, $f^{\prime\prime}(x)<0$ prüfen | $x_{Emax}$ (Monopol), $x_{Gmax}$ |
+| Wendestelle | $f^{\prime\prime}(x)=0$ lösen, $f^{\prime\prime\prime}(x)\neq 0$ prüfen | $x_w$ |
 | Funktionswert | Stelle einsetzen | $E_{max}$, $G_{max}$, $p_{max}$ |
 
 Dabei zählt nur der **ökonomische Definitionsbereich**: Mengen sind nicht negativ, im Polypol höchstens so groß wie die Kapazitätsgrenze und im Monopol höchstens so groß wie die Sättigungsmenge. Die Gleichung $G(x)=0$ hat bei Velotec drei Lösungen, eine davon negativ. Sie wird verworfen, die beiden positiven sind Gewinnschwelle und Gewinngrenze.
@@ -304,15 +304,15 @@ $$
 
 Für $a=30$ ergibt sich wieder $\frac{-4+22}{3}=6$ ME. Am Term ist auch die Richtung abzulesen: Wird $a$ größer, wird der Term unter der Wurzel kleiner und damit die gewinnmaximale Menge.
 
-Manche Kennzahlen hängen gar nicht vom Parameter ab. Die zweite Ableitung $K_a''(x)=3x-12$ enthält $a$ nicht mehr. Der Übergang vom degressiven zum progressiven Kostenwachstum liegt deshalb für jeden Aluminiumpreis bei 4 ME. Auch Höchstpreis und Sättigungsmenge bleiben gleich, weil $a$ in $p$ nicht vorkommt.
+Manche Kennzahlen hängen gar nicht vom Parameter ab. Die zweite Ableitung $K_a^{\prime\prime}(x)=3x-12$ enthält $a$ nicht mehr. Der Übergang vom degressiven zum progressiven Kostenwachstum liegt deshalb für jeden Aluminiumpreis bei 4 ME. Auch Höchstpreis und Sättigungsmenge bleiben gleich, weil $a$ in $p$ nicht vorkommt.
 
 **Parameter aus einer Bedingung bestimmen.** Oft ist die Frage umgekehrt: Eine Kennzahl ist vorgegeben, gesucht ist der passende Wert von $a$. Bei welchem Aluminiumpreis liegt Velotecs Gewinnmaximum bei 5 ME? Die Bedingung ist dieselbe wie bei festen Zahlen. Nur ist jetzt $x$ bekannt und $a$ gesucht: Die Menge wird eingesetzt und die Gleichung nach $a$ aufgelöst.
 
 | Vorgabe | Gleichung für $a$ |
 |---|---|
-| gewinnmaximale Menge $x_0$ | $G_a'(x_0)=0$, danach $G_a''(x_0)<0$ prüfen |
+| gewinnmaximale Menge $x_0$ | $G_a'(x_0)=0$, danach $G_a^{\prime\prime}(x_0)<0$ prüfen |
 | bei $x_0$ weder Gewinn noch Verlust | $G_a(x_0)=0$ |
-| Übergang vom degressiven zum progressiven Kostenwachstum bei $x_0$ | $K_a''(x_0)=0$ |
+| Übergang vom degressiven zum progressiven Kostenwachstum bei $x_0$ | $K_a^{\prime\prime}(x_0)=0$ |
 
 Für Velotec führt $G_a'(5)=0$ auf $a=50{,}5$.
 

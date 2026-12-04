@@ -41,6 +41,7 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 - Inline `$...$`, Display `$$...$$`. Dezimalkomma in LaTeX mit Klammern: `$0{,}5$`; im reinen Text ohne: `0,5`.
 - In JSON-Strings Backslashes escapen: `"$ p=\\frac{k}{n} $"`.
 - Replacement-Strings ohne `$` und ohne `{,}`: `"{1:NUMERICAL:=0,1461:0,0001}"`.
+- Höhere Ableitungen in Markdown-LaTeX nicht mit `''`/`'''` schreiben (wird falsch gerendert), sondern `f^{\prime\prime}(x)`, `f^{\prime\prime\prime}(x)`; einfacher Strich `f'(x)` ist unproblematisch.
 - Terme: Koeffizient 1 weglassen (`t` statt `1t`), Klammern nur um mehrgliedrige Faktoren (`1{,}5te^{-0{,}1t}`, aber `(t+2)e^{-t}`).
 
 ## Skills

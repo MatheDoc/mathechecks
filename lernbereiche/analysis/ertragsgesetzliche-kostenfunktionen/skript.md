@@ -98,7 +98,7 @@ Nur $K$ erfüllt alle Kriterien. Die anderen Funktionen scheitern jeweils an ein
 
 Den $y$-Achsenabschnitt zeigt $K'$ nicht: $f$ unterscheidet sich von $K$ nur in der Konstanten, beide haben dieselbe Ableitung.
 
-**Rechnerischer Nachweis.** Fixkosten und Wendestelle sind schnell geprüft: $K(0)=48>0$, und $K''(x)=3x-12=0$ liefert $x_w=4>0$. Für die Monotonie werden die Nullstellen von $K'(x)=1{,}5x^2-12x+30$ gesucht. Nach Division durch $1{,}5$ liefert die $pq$-Formel
+**Rechnerischer Nachweis.** Fixkosten und Wendestelle sind schnell geprüft: $K(0)=48>0$, und $K^{\prime\prime}(x)=3x-12=0$ liefert $x_w=4>0$. Für die Monotonie werden die Nullstellen von $K'(x)=1{,}5x^2-12x+30$ gesucht. Nach Division durch $1{,}5$ liefert die $pq$-Formel
 
 $$
 x_{1,2}=4\pm\sqrt{16-20}=4\pm\sqrt{-4}.
@@ -106,7 +106,7 @@ $$
 
 Der Term unter der Wurzel ist negativ, $K'$ hat keine Nullstelle und ist wegen des positiven Leitkoeffizienten überall positiv. Ist der Term unter der Wurzel gleich null, hat $K$ einen Sattelpunkt und wächst trotzdem monoton. Ist er positiv, hat $K$ einen Hoch- und einen Tiefpunkt und fällt dazwischen, so wie $g$.
 
-„$K''(x)=0$ hat eine positive Lösung, also ist $K$ ertragsgesetzlich.“ Stimmt das? Nein. Auch $g$ hat die Wendestelle 4, fällt aber in einem Bereich. Jedes Kriterium muss einzeln geprüft werden, entscheidend ist meist die Monotonie.
+„$K^{\prime\prime}(x)=0$ hat eine positive Lösung, also ist $K$ ertragsgesetzlich.“ Stimmt das? Nein. Auch $g$ hat die Wendestelle 4, fällt aber in einem Bereich. Jedes Kriterium muss einzeln geprüft werden, entscheidend ist meist die Monotonie.
 
 {% include check-anker.html nummer="1" %}
 
@@ -138,7 +138,7 @@ Zu jedem Wert von $a$ gehört eine eigene Kostenfunktion, zusammen bilden sie ei
 
 $K_{40}$ und $K_{30}$ steigen überall. $K_{24}$ hat bei 4 ME eine waagerechte Tangente, steigt aber weiter. $K_{15}$ fällt in einem Bereich und ist nicht ertragsgesetzlich. Wo genau liegt die Grenze?
 
-**Grundidee.** Die Kriterien werden in Abhängigkeit von $a$ geprüft. Fixkosten und Wendestelle hängen hier nicht von $a$ ab: $K_a(0)=48>0$ und $K_a''(x)=3x-12$ liefert immer $x_w=4$. Es entscheidet die Monotonie. Die Nullstellen von $K_a'(x)=1{,}5x^2-12x+a$ ergeben sich nach Division durch $1{,}5$ mit der $pq$-Formel:
+**Grundidee.** Die Kriterien werden in Abhängigkeit von $a$ geprüft. Fixkosten und Wendestelle hängen hier nicht von $a$ ab: $K_a(0)=48>0$ und $K_a^{\prime\prime}(x)=3x-12$ liefert immer $x_w=4$. Es entscheidet die Monotonie. Die Nullstellen von $K_a'(x)=1{,}5x^2-12x+a$ ergeben sich nach Division durch $1{,}5$ mit der $pq$-Formel:
 
 $$
 x_{1,2}=4\pm\sqrt{16-\tfrac{2}{3}a}
@@ -164,7 +164,7 @@ Für $K(x)=ax^3+bx^2+cx+d$ lassen sich die Kriterien allgemein in Bedingungen an
 
 - Fixkosten: $K(0)=d>0$.
 - Leitkoeffizient: $a>0$, sonst fiele $K$ für große $x$.
-- Wendestelle: $K''(x)=6ax+2b=0$ liefert $x_w=-\frac{b}{3a}$. Wegen $a>0$ ist $x_w>0$ genau dann, wenn $b<0$.
+- Wendestelle: $K^{\prime\prime}(x)=6ax+2b=0$ liefert $x_w=-\frac{b}{3a}$. Wegen $a>0$ ist $x_w>0$ genau dann, wenn $b<0$.
 - Monotonie: $K'(x)=3ax^2+2bx+c$ hat nach Division durch $3a$ die Nullstellen $x_{1,2}=-\frac{b}{3a}\pm\sqrt{\left(\frac{b}{3a}\right)^2-\frac{c}{3a}}$. Der Term unter der Wurzel ist nicht positiv, wenn $b^2\leq 3ac$.
 
 $K$ ist also genau dann ertragsgesetzlich, wenn $a>0$, $b<0$, $b^2\leq 3ac$ und $d>0$. Für Velotec: $(-6)^2=36\leq 3\cdot 0{,}5\cdot 30=45$.
@@ -236,17 +236,17 @@ Velotecs Kostenfunktion ist $K(x)=0{,}5x^3-6x^2+30x+48$, mit den Stückkosten $k
 
 | Kennzahl | gesucht ist | Ansatz |
 |---|---|---|
-| Übergang vom degressiven zum progressiven Kostenanstieg $x_w$ | Wendestelle von $K$ | $K''(x)=0$ |
+| Übergang vom degressiven zum progressiven Kostenanstieg $x_w$ | Wendestelle von $K$ | $K^{\prime\prime}(x)=0$ |
 | Betriebsminimum $x_{BM}$ | Tiefpunktstelle von $k_v$ | $k_v'(x)=0$ |
 | kurzfristige Preisuntergrenze $KPU$ | Funktionswert von $k_v$ | $k_v(x_{BM})$ |
 | Betriebsoptimum $x_{BO}$ | Tiefpunktstelle von $k$ | $k'(x)=0$ |
 | langfristige Preisuntergrenze $LPU$ | Funktionswert von $k$ | $k(x_{BO})$ |
 
-Bei den Extremstellen zeigt die hinreichende Bedingung ($k_v''>0$ bzw. $k''>0$), dass ein Minimum vorliegt.
+Bei den Extremstellen zeigt die hinreichende Bedingung ($k_v^{\prime\prime}>0$ bzw. $k^{\prime\prime}>0$), dass ein Minimum vorliegt.
 
 **Ableiten der Stückkosten.** Der Summand $\frac{48}{x}=48x^{-1}$ wird mit der Potenzregel abgeleitet: $\left(\frac{48}{x}\right)'=-\frac{48}{x^2}$. Für das Betriebsoptimum führt $k'(x)=x-6-\frac{48}{x^2}=0$ nach Multiplikation mit $x^2$ auf die Gleichung dritten Grades $x^3-6x^2-48=0$. Sie wird mit dem Taschenrechner gelöst, bei Velotec ist $x_{BO}\approx 6{,}98$ ME.
 
-**Ansatz deuten.** Oft ist der Ansatz gegeben und muss gedeutet werden. Die Gleichung $k_v'(6)=0$ heißt: Das Betriebsminimum liegt bei 6 ME. $k_v(6)=12$ heißt: Die kurzfristige Preisuntergrenze beträgt 12 GE/ME. Und $K''(4)=0$ heißt: Bei 4 ME geht der degressive in den progressiven Kostenanstieg über. Auch die Schnittpunkteigenschaft liefert einen Ansatz: $K'(x)=k(x)$ führt auf dieselbe Gleichung wie $k'(x)=0$.
+**Ansatz deuten.** Oft ist der Ansatz gegeben und muss gedeutet werden. Die Gleichung $k_v'(6)=0$ heißt: Das Betriebsminimum liegt bei 6 ME. $k_v(6)=12$ heißt: Die kurzfristige Preisuntergrenze beträgt 12 GE/ME. Und $K^{\prime\prime}(4)=0$ heißt: Bei 4 ME geht der degressive in den progressiven Kostenanstieg über. Auch die Schnittpunkteigenschaft liefert einen Ansatz: $K'(x)=k(x)$ führt auf dieselbe Gleichung wie $k'(x)=0$.
 
 „Die langfristige Preisuntergrenze ist $k(x_{BM})$.“ Stimmt das? Nein. Zu jeder Preisuntergrenze gehört ihre eigene Menge: $KPU=k_v(x_{BM})$, aber $LPU=k(x_{BO})$. Ein zweiter typischer Fehler: Die Preisuntergrenze wird in $K$ statt in $k_v$ oder $k$ eingesetzt. $K(6)=120$ sind Gesamtkosten in GE, kein Preis pro ME.
 
@@ -276,11 +276,11 @@ Velotec plant eine Produktionslinie für Lastenanhänger. Die Kostenfunktion ist
 
 Gesucht ist eine ertragsgesetzliche Kostenfunktion $K(x)=ax^3+bx^2+cx+d$. Sie hat vier unbekannte Koeffizienten, gebraucht werden also vier Gleichungen.
 
-**Informationen übersetzen.** Jede Information wird in eine Gleichung für $K$, $K'$, $K''$, $k_v$ oder $k$ übersetzt. Dafür werden die allgemeinen Funktionen aufgestellt:
+**Informationen übersetzen.** Jede Information wird in eine Gleichung für $K$, $K'$, $K^{\prime\prime}$, $k_v$ oder $k$ übersetzt. Dafür werden die allgemeinen Funktionen aufgestellt:
 
 $$
 \begin{align*}
-K(x)&=ax^3+bx^2+cx+d & K'(x)&=3ax^2+2bx+c & K''(x)&=6ax+2b\\
+K(x)&=ax^3+bx^2+cx+d & K'(x)&=3ax^2+2bx+c & K^{\prime\prime}(x)&=6ax+2b\\
 k_v(x)&=ax^2+bx+c & k(x)&=ax^2+bx+c+\frac{d}{x}
 \end{align*}
 $$
@@ -290,13 +290,13 @@ $$
 | Fixkosten $F$ | $K(0)=F$, also $d=F$ |
 | Kosten für $x_0$ ME | $K(x_0)=\ldots$ |
 | Grenzkosten bei $x_0$ ME | $K'(x_0)=\ldots$ |
-| Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$ | $K''(x_0)=0$ |
+| Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$ | $K^{\prime\prime}(x_0)=0$ |
 | Betriebsminimum bei $x_0$ | $k_v'(x_0)=0$ |
 | kurzfristige Preisuntergrenze $P$ im Betriebsminimum $x_0$ | $k_v(x_0)=P$ |
 | Betriebsoptimum bei $x_0$ | $k'(x_0)=0$ |
 | langfristige Preisuntergrenze $P$ im Betriebsoptimum $x_0$ | $k(x_0)=P$ |
 
-Die Information „Übergang bei 5 ME“ wird so zu $K''(5)=0$, also $30a+2b=0$. Für Velotec entstehen vier lineare Gleichungen in $a$, $b$, $c$ und $d$. Das Gleichungssystem wird mit dem Gauß-Algorithmus oder dem Taschenrechner gelöst. Es ergibt sich $K(x)=0{,}5x^3-7{,}5x^2+45x+60$. Zum Schluss lohnt sich eine Probe: Erfüllt die Funktion alle vier Informationen, und ist sie ertragsgesetzlich?
+Die Information „Übergang bei 5 ME“ wird so zu $K^{\prime\prime}(5)=0$, also $30a+2b=0$. Für Velotec entstehen vier lineare Gleichungen in $a$, $b$, $c$ und $d$. Das Gleichungssystem wird mit dem Gauß-Algorithmus oder dem Taschenrechner gelöst. Es ergibt sich $K(x)=0{,}5x^3-7{,}5x^2+45x+60$. Zum Schluss lohnt sich eine Probe: Erfüllt die Funktion alle vier Informationen, und ist sie ertragsgesetzlich?
 
 „Das Betriebsminimum liegt bei 6 ME, also $K'(6)=0$.“ Stimmt das? Nein. Das Betriebsminimum ist die Tiefpunktstelle der variablen Stückkosten, die Bedingung lautet $k_v'(6)=0$. $K'(6)=0$ hieße, dass die Gesamtkosten bei 6 ME eine waagerechte Tangente haben.
 
@@ -367,7 +367,7 @@ Ob eine Kennzahl überhaupt vom Parameter abhängt, zeigt die Stelle, an der er 
 | Betriebsminimum bei $x_0$ | $k_{v,a}'(x_0)=0$ |
 | Betriebsoptimum bei $x_0$ | $k_a'(x_0)=0$ |
 | kurzfristige Preisuntergrenze $P$ | $KPU(a)=P$ |
-| Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$ | $K_a''(x_0)=0$ |
+| Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$ | $K_a^{\prime\prime}(x_0)=0$ |
 
 Soll das Betriebsminimum zum Beispiel bei 5 ME liegen, folgt aus $x_{BM}=a$ sofort $a=5$.
 

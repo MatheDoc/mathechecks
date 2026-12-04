@@ -1,0 +1,151 @@
+# Warm-Up zu Check 01 „Ertragsgesetzlichen Verlauf prüfen“ (Ertragsgesetzliche Kostenfunktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__ertragsgesetzliche-kostenfunktionen__01
+abschluss: '<p>Im Training entscheidest du, ob eine Funktion ertragsgesetzlich ist, und wenn nicht, woran sie scheitert. Prüfe zuerst die schnellen Kriterien (Leitkoeffizient, Fixkosten, Wendestelle), dann die Monotonie mit der $pq$-Formel.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Erst degressiv, dann progressiv'
+    text: '<p>Viele Kostenfunktionen steigen zuerst immer langsamer und dann immer schneller. Diesen Verlauf nennt man <strong>ertragsgesetzlich</strong>, zum Beispiel</p>$$K(x)=0{,}5x^3-6x^2+30x+48$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.5x^3-6x^2+30x+48', name: 'K(x)', xmin: 0, xmax: 10 }
+      xMin: -0.5
+      xMax: 10
+      yMin: 0
+      yMax: 260
+      xAchse: 'x in ME'
+      yAchse: 'K in GE'
+      punkte:
+        - { id: w, x: 4, y: 104, label: 'Wendepunkt', ax: 40, ay: 40 }
+        - { id: fix, x: 0, y: 48, label: 'Fixkosten', ax: 50, ay: -30 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Wo ist der Wechsel?'
+        text: '<p>Bis $4$ ME steigen die Kosten immer langsamer (<strong>degressiv</strong>), danach immer schneller (<strong>progressiv</strong>). Der Wechsel liegt an der Wendestelle $x_w=4$.</p>'
+        zeige: { punkte: [w] }
+      - typ: aufdecken
+        knopf: 'Kriterien zeigen'
+        text: '<p>Ertragsgesetzlich ist $K$, wenn alle vier Kriterien erfüllt sind:</p><ul><li><strong>Funktionsart:</strong> ganzrational dritten Grades mit positivem Leitkoeffizienten</li><li><strong>Fixkosten:</strong> $K(0)>0$</li><li><strong>Monotonie:</strong> $K$ ist monoton wachsend</li><li><strong>Wendestelle:</strong> $x_w>0$</li></ul>'
+        zeige: { punkte: [fix] }
+
+  - phase: orientierung
+    titel: 'Woran scheitern diese Funktionen?'
+    text: '<p>Neben $K$ zeigt das Bild drei weitere Funktionen dritten Grades. Jede verletzt genau ein Kriterium.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.5x^3-6x^2+30x+48', name: 'K(x)', xmin: 0, xmax: 10 }
+        - { term: '0.5x^3-6x^2+30x-50', name: 'f(x)', xmin: 0, xmax: 10 }
+        - { term: '0.5x^3-6x^2+15x+48', name: 'g(x)', xmin: 0, xmax: 10 }
+        - { term: '0.5x^3+1.5x^2+7.5x+90', name: 'h(x)', xmin: -3, xmax: 5 }
+      xMin: -3
+      xMax: 10
+      yMin: -60
+      yMax: 260
+      xAchse: 'x in ME'
+      yAchse: 'K in GE'
+      punkte:
+        - { id: g, x: 4, y: 44, label: 'g fällt', ax: 20, ay: 40 }
+        - { id: f, x: 0, y: -50, label: 'negativer y-Abschnitt', ax: 90, ay: -30 }
+        - { id: h, x: -1, y: 83.5, label: 'Wendestelle −1', ax: -10, ay: -50 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Woran scheitern $f$ und $h$?'
+        text: '<p>$f$ hat einen negativen $y$-Achsenabschnitt, also negative Fixkosten. $h$ hat die Wendestelle $-1$: Für $x\geq 0$ steigen die Kosten nur progressiv.</p>'
+        zeige: { punkte: [f, h] }
+      - typ: auswahl
+        frage: 'Schau dir $g$ an. Welches Kriterium verletzt $g$?'
+        optionen:
+          - '$g$ fällt in einem Bereich, ist also nicht monoton wachsend.'
+          - '$g$ hat negative Fixkosten.'
+          - '$g$ hat eine negative Wendestelle.'
+        korrekt: 0
+        hinweis: 'Verfolge $g$ von links nach rechts.'
+        danach: '<p>Genau. Dabei hat $g$ positive Fixkosten und sogar dieselbe Wendestelle $x_w=4$ wie $K$. Erfüllte Kriterien reichen also nicht, <strong>jedes</strong> muss geprüft werden.</p>'
+        zeige: { punkte: [g] }
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Die schnellen Kriterien'
+    text: '<p>Ist $$K(x)=0{,}5x^3-6x^2+30x+48$$ ertragsgesetzlich? Drei Kriterien sind schnell geprüft.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Funktionsart</strong> und <strong>Fixkosten</strong>'
+        knopf: 'Prüfen'
+        text: '<p>$K$ ist ganzrational dritten Grades, der Leitkoeffizient $0{,}5$ ist positiv ✓. Der $y$-Achsenabschnitt $K(0)=48$ ist positiv ✓.</p>'
+      - typ: auswahl
+        frage: '<strong>Wendestelle</strong> – welcher Ansatz passt?'
+        optionen:
+          - '$K^{\prime\prime}(x)=0$'
+          - '$K''(x)=0$'
+          - '$K(x)=0$'
+        korrekt: 0
+        hinweis: 'Wendestellen sind Nullstellen der zweiten Ableitung.'
+        danach: '$$\begin{align*}K^{\prime\prime}(x)=3x-12&=0\\ x&=4\end{align*}$$<p>Mit $K^{\prime\prime\prime}(4)=3>0$ ist $x_w=4$ positiv ✓.</p>'
+
+  - phase: vormachen
+    titel: 'Monotonie mit der pq-Formel'
+    text: '<p>Die Monotonie entscheidet meist. $K$ wächst monoton, wenn es keine zwei Extremstellen gibt. Deshalb werden die Nullstellen von $K''$ gesucht.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Gibt es Extremstellen?'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}1{,}5x^2-12x+30&=0 \quad|:1{,}5\\ x^2-8x+20&=0\\ x_{1,2}&=4\pm\sqrt{16-20}\\ x_{1,2}&=4\pm\sqrt{-4}\end{align*}$$'
+      - typ: auswahl
+        frage: 'Der Term unter der Wurzel ist negativ. Was folgt daraus?'
+        optionen:
+          - 'Es gibt keine Extremstellen, $K$ ist monoton wachsend.'
+          - 'Es gibt zwei Extremstellen, $K$ ist nicht monoton.'
+          - 'Darüber sagt der Term nichts.'
+        korrekt: 0
+        hinweis: 'Aus einer negativen Zahl kann man keine Wurzel ziehen.'
+        danach: '<p>Wegen des positiven Leitkoeffizienten ist $K''$ überall positiv ✓. Alle vier Kriterien sind erfüllt: $K$ ist ertragsgesetzlich. Ist der Term gleich null, hat $K$ einen Sattelpunkt und wächst trotzdem monoton.</p>'
+      - typ: aufdecken
+        frage: 'Zum Vergleich: $$g(x)=0{,}5x^3-6x^2+15x+48$$'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}1{,}5x^2-12x+15&=0 \quad|:1{,}5\\ x^2-8x+10&=0\\ x_{1,2}&=4\pm\sqrt{6}\end{align*}$$<p>Der Term unter der Wurzel ist positiv: Es gibt zwei Extremstellen bei etwa $1{,}55$ und $6{,}45$, dazwischen fällt $g$. Nicht ertragsgesetzlich.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Was folgt aus dem Befund?'
+    text: '<p>Ordne jedem Rechenergebnis zu, was es für die Kostenfunktion bedeutet.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Befund'
+        titel_rechts: 'Folgerung'
+        paare:
+          - { links: '$K(0)=-20$', rechts: 'negative Fixkosten' }
+          - { links: 'Leitkoeffizient $-0{,}5$', rechts: 'fällt für große $x$' }
+          - { links: '$K^{\prime\prime}(x)=0$ für $x=-2$', rechts: 'negative Wendestelle' }
+          - { links: '$x_{1,2}=4\pm\sqrt{6}$', rechts: 'Extremstellen: nicht monoton wachsend' }
+          - { links: '$x_{1,2}=4\pm\sqrt{-4}$', rechts: 'keine Extremstellen: monoton wachsend' }
+        danach: '<p>Schon ein verletztes Kriterium genügt: Dann ist die Funktion nicht ertragsgesetzlich.</p>'
+
+  - phase: mitmachen
+    titel: 'Neue Funktion – du prüfst'
+    text: '<p>Ist diese Funktion ertragsgesetzlich?</p>$$K(x)=2x^3-24x^2+90x+40$$<p>Leitkoeffizient $2$ und Fixkosten $40$ sind positiv.</p>'
+    schritte:
+      - typ: eingabe
+        frage: '<strong>Wendestelle</strong> – der Ansatz steht da: $K^{\prime\prime}(x)=12x-48=0$'
+        felder:
+          - { label: '$x_w=$', loesung: 4, einheit: 'ME' }
+        hinweis: 'Löse $12x=48$.'
+      - typ: eingabe
+        frage: '<strong>Monotonie</strong> – leite ab, setze $K''(x)=0$, teile durch den Vorfaktor von $x^2$ und wende die $pq$-Formel an. Welcher Wert steht unter der Wurzel?'
+        felder:
+          - { label: 'Term unter der Wurzel:', loesung: 1 }
+        hinweis: '$K''(x)=6x^2-48x+90$. Nach Division durch $6$: $x^2-8x+15=0$. Unter der Wurzel steht $16-15$.'
+      - typ: auswahl
+        frage: 'Ist $K$ ertragsgesetzlich?'
+        optionen:
+          - 'Nein: Es gibt Extremstellen, $K$ ist nicht monoton wachsend.'
+          - 'Ja: Fixkosten und Wendestelle sind positiv.'
+          - 'Ja: Die Extremstellen sind positiv.'
+        korrekt: 0
+        hinweis: 'Der Term unter der Wurzel ist positiv. Was bedeutet das für die Nullstellen von $K''$?'
+        danach: '<p>$x_{1,2}=4\pm 1$: Zwischen dem Hochpunkt bei $3$ ME und dem Tiefpunkt bei $5$ ME fällt $K$ von $148$ GE auf $140$ GE.</p>'

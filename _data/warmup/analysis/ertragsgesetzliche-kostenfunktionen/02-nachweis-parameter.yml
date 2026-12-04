@@ -1,0 +1,138 @@
+# Warm-Up zu Check 02 „Ertragsgesetzlichkeit bei Funktionenscharen“ (Ertragsgesetzliche Kostenfunktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__ertragsgesetzliche-kostenfunktionen__02
+abschluss: '<p>Im Training wählst du die Parameterwerte aus, für die die Schar ertragsgesetzlich ist. Für die Monotonie muss der Term unter der Wurzel $\leq 0$ sein. Steht der Parameter vor $x^2$, prüfst du zusätzlich die Wendestelle.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Eine Funktion für jedes a'
+    text: '<p>In</p>$$K_a(x)=x^3-9x^2+ax+60$$<p>steht statt einer festen Zahl der Parameter $a$. Zu jedem Wert von $a$ gehört eine eigene Kostenfunktion, zusammen bilden sie eine <strong>Funktionenschar</strong>. Das Bild zeigt drei davon.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x^3-9x^2+15x+60', name: 'K<sub>15</sub>(x)', xmin: 0, xmax: 7 }
+        - { term: 'x^3-9x^2+27x+60', name: 'K<sub>27</sub>(x)', xmin: 0, xmax: 7 }
+        - { term: 'x^3-9x^2+40x+60', name: 'K<sub>40</sub>(x)', xmin: 0, xmax: 7 }
+      xMin: -0.3
+      xMax: 7
+      yMin: 0
+      yMax: 260
+      xSchritt: 1
+      xAchse: 'x in ME'
+      yAchse: 'K in GE'
+      punkte:
+        - { id: hp, x: 1, y: 67, label: 'Hochpunkt', ax: 10, ay: -40 }
+        - { id: tp, x: 5, y: 35, label: 'Tiefpunkt', ax: 40, ay: 20 }
+        - { id: sp, x: 3, y: 87, label: 'Sattelpunkt', ax: -40, ay: -40 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was hängt von $a$ ab?'
+        text: '<p>Die Fixkosten $K_a(0)=60$ sind für jedes $a$ positiv. Auch die Wendestelle hängt nicht von $a$ ab: $K_a^{\prime\prime}(x)=6x-18$ liefert immer $x_w=3$. Offen ist nur die <strong>Monotonie</strong>.</p>'
+      - typ: auswahl
+        frage: 'Schau dir die drei Graphen an. Welche Funktion ist nicht monoton wachsend?'
+        optionen:
+          - '$K_{15}$'
+          - '$K_{27}$'
+          - '$K_{40}$'
+        korrekt: 0
+        hinweis: 'Suche einen Bereich, in dem ein Graph fällt.'
+        danach: '<p>Genau: $K_{15}$ fällt zwischen $1$ und $5$ ME. $K_{27}$ hat bei $3$ ME eine waagerechte Tangente, steigt aber weiter. Ein solcher Sattelpunkt ist erlaubt.</p>'
+        zeige: { punkte: [hp, tp, sp] }
+      - typ: aufdecken
+        knopf: 'Wo liegt die Grenze?'
+        text: '<p>Die Monotonie prüfst du wie ohne Parameter mit der $pq$-Formel für $K_a''(x)=0$. Nur steht unter der Wurzel jetzt ein Term mit $a$.</p><p><strong>Merksatz:</strong> $K_a$ wächst monoton, wenn der Term unter der Wurzel $\leq 0$ ist. Diese Bedingung ist eine Ungleichung für $a$.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Parameter vor x'
+    text: '<p>Für welche $a$ ist</p>$$K_a(x)=x^3-9x^2+ax+60$$<p>ertragsgesetzlich? Fixkosten und Wendestelle passen für jedes $a$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Nullstellen von $K_a''(x)=3x^2-18x+a$'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}3x^2-18x+a&=0 \quad|:3\\ x^2-6x+\tfrac{a}{3}&=0\\ x_{1,2}&=3\pm\sqrt{9-\tfrac{a}{3}}\end{align*}$$'
+      - typ: auswahl
+        frage: 'Für welche $a$ wächst $K_a$ monoton?'
+        optionen:
+          - '$9-\frac{a}{3}\leq 0$'
+          - '$9-\frac{a}{3}&lt;0$'
+          - '$9-\frac{a}{3}\geq 0$'
+        korrekt: 0
+        hinweis: 'Ist der Term gleich null, hat $K_a$ einen Sattelpunkt, und der ist erlaubt.'
+        danach: '$$\begin{align*}9-\tfrac{a}{3}&\leq 0 \quad|+\tfrac{a}{3}\\ 9&\leq\tfrac{a}{3} \quad|\cdot 3\\ 27&\leq a\end{align*}$$<p>$K_a$ ist für $a\geq 27$ ertragsgesetzlich. $K_{27}$ liegt genau auf der Grenze.</p>'
+
+  - phase: vormachen
+    titel: 'Parameter vor x²'
+    text: '<p>Für welche $a$ ist</p>$$K_a(x)=x^3-ax^2+48x+60$$<p>ertragsgesetzlich? Jetzt hängt auch die Wendestelle von $a$ ab.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Wendestelle</strong>'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}K_a^{\prime\prime}(x)=6x-2a&=0\\ x_w&=\tfrac{a}{3}\end{align*}$$<p>Die Wendestelle ist nur für $a>0$ positiv.</p>'
+      - typ: aufdecken
+        frage: '<strong>Monotonie</strong>'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}3x^2-2ax+48&=0 \quad|:3\\ x^2-\tfrac{2a}{3}x+16&=0\\ x_{1,2}&=\tfrac{a}{3}\pm\sqrt{\tfrac{a^2}{9}-16}\end{align*}$$<p>Bedingung:</p>$$\begin{align*}\tfrac{a^2}{9}-16&\leq 0 \quad|\cdot 9\\ a^2-144&\leq 0\end{align*}$$'
+      - typ: auswahl
+        frage: 'Welche $a$ erfüllen $a^2\leq 144$?'
+        optionen:
+          - '$-12\leq a\leq 12$'
+          - '$a\leq 12$'
+          - '$a\geq 12$'
+        korrekt: 0
+        hinweis: 'Denk auch an negative Zahlen: $(-12)^2=144$. Und was ist mit $a=-20$?'
+        danach: '<p>Eine quadratische Ungleichung hat zwei Grenzen. Zusammen mit $a>0$ aus der Wendestelle ist $K_a$ für $0&lt;a\leq 12$ ertragsgesetzlich.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Werte erfüllen die Bedingung?'
+    text: '<p>Die Bedingung „Term unter der Wurzel $\leq 0$“ führt auf verschiedene Ungleichungen. Ordne jeder ihre Lösung zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Bedingung'
+        titel_rechts: 'Lösung'
+        paare:
+          - { links: '$9-\frac{a}{3}\leq 0$', rechts: '$a\geq 27$' }
+          - { links: '$a^2-144\leq 0$', rechts: '$-12\leq a\leq 12$' }
+          - { links: '$36-a^2\leq 0$', rechts: '$a\leq -6$ oder $a\geq 6$' }
+          - { links: '$100+a^2\leq 0$', rechts: 'für kein $a$' }
+        danach: '<p>Terme wie $36-a^2$ entstehen, wenn $a^2$ vor $x$ steht. Ist der Term für jedes $a$ positiv, gibt es immer Extremstellen, und keine Funktion der Schar ist ertragsgesetzlich.</p>'
+
+  - phase: mitmachen
+    titel: 'Parameter vor x – du rechnest'
+    text: '<p>Gegeben ist</p>$$K_a(x)=x^3-12x^2+ax+50$$<p>Fixkosten $50$ und Wendestelle $x_w=4$ passen für jedes $a$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Setze $K_a''(x)=3x^2-24x+a=0$, teile durch $3$ und wende die $pq$-Formel an. Wie lautet der Term unter der Wurzel?'
+        felder:
+          - { label: 'Term unter der Wurzel:', einheit: '$-\;\frac{a}{3}$', loesung: 16 }
+        hinweis: 'Nach dem Teilen: $x^2-8x+\frac{a}{3}=0$. Unter der Wurzel steht $\left(\frac{-8}{2}\right)^2-\frac{a}{3}$.'
+      - typ: eingabe
+        frage: 'Für welche $a$ ist $K_a$ ertragsgesetzlich?'
+        felder:
+          - { label: '$a\geq$', loesung: 48 }
+        hinweis: 'Löse $16-\frac{a}{3}\leq 0$: zuerst $\frac{a}{3}$ addieren, dann mit $3$ multiplizieren.'
+
+  - phase: mitmachen
+    titel: 'Parameter vor x² – ohne Vorgabe'
+    text: '<p>Gegeben ist</p>$$K_a(x)=0{,}5x^3-ax^2+24x+30$$<p>mit</p>$$K_a''(x)=1{,}5x^2-2ax+24$$'
+    schritte:
+      - typ: eingabe
+        frage: '<strong>Monotonie:</strong> Für welche $a$ ist der Term unter der Wurzel nicht positiv?'
+        layout: zeile
+        felder:
+          - { einheit: '$\leq a\leq$', loesung: -6 }
+          - { loesung: 6 }
+        hinweis: 'Teile durch $1{,}5$: $x^2-\frac{4a}{3}x+16=0$. Unter der Wurzel steht $\frac{4a^2}{9}-16$. Aus $\frac{4a^2}{9}\leq 16$ folgt $a^2\leq 36$.'
+      - typ: auswahl
+        frage: 'Die Wendestelle ist $x_w=\frac{2a}{3}$. Für welche $a$ ist $K_a$ ertragsgesetzlich?'
+        optionen:
+          - '$0&lt;a\leq 6$'
+          - '$-6\leq a\leq 6$'
+          - '$a\leq 6$'
+        korrekt: 0
+        hinweis: 'Die Wendestelle muss positiv sein.'
+        danach: '<p>$K_a^{\prime\prime}(x)=3x-2a=0$ liefert $x_w=\frac{2a}{3}$. Positiv ist sie nur für $a>0$.</p>'

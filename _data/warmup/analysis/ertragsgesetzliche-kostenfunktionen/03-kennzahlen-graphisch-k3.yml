@@ -1,0 +1,155 @@
+# Warm-Up zu Check 03 „Kostenkennzahlen graphisch bestimmen“ (Ertragsgesetzliche Kostenfunktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__ertragsgesetzliche-kostenfunktionen__03
+abschluss: '<p>Im Training liest du alle fünf Kennzahlen aus einem Diagramm ab. Mengen sind $x$-Werte, Preisuntergrenzen sind $y$-Werte, und ein flacher Tiefpunkt lässt sich am Schnittpunkt mit $K''$ genauer ablesen.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Drei Kurven, drei Tiefpunkte'
+    text: '<p>Aus einer Kostenfunktion $K$ entstehen drei Kurven: die Grenzkosten $K''$, die Stückkosten $k$ und die variablen Stückkosten $k_v$. Die Kostenkennzahlen liest du an ihren Tiefpunkten ab.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '1.5x^2-12x+30', name: 'K′(x)', xmin: 0, xmax: 12 }
+        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
+        - { term: '0.5x^2-6x+30+48/x', name: 'k(x)', xmin: 1, xmax: 12 }
+      xMin: -0.3
+      xMax: 12
+      yMin: 0
+      yMax: 50
+      xAchse: 'x in ME'
+      yAchse: 'GE/ME'
+      punkte:
+        - { id: w, x: 4, y: 6, label: 'Tiefpunkt von K′', ax: -60, ay: 10 }
+        - { id: bm, x: 6, y: 12, label: 'Tiefpunkt von k<sub>v</sub>', ax: 70, ay: 26 }
+        - { id: bo, x: 6.98, y: 19.36, label: 'Tiefpunkt von k', ax: 66, ay: -30 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was unterscheidet $k$ und $k_v$?'
+        text: '<p>Beide geben Kosten pro ME an. $k$ enthält zusätzlich die Fixkosten pro ME. Deshalb liegt $k$ immer über $k_v$ und steigt für kleine Mengen stark an.</p>'
+      - typ: aufdecken
+        knopf: 'Zeig mir die Tiefpunkte'
+        text: '<ul><li>Tiefpunkt von $k_v$: $x$-Wert = <strong>Betriebsminimum</strong> (in ME), $y$-Wert = <strong>kurzfristige Preisuntergrenze</strong> (in GE/ME)</li><li>Tiefpunkt von $k$: $x$-Wert = <strong>Betriebsoptimum</strong>, $y$-Wert = <strong>langfristige Preisuntergrenze</strong></li></ul>'
+        zeige: { punkte: [bm, bo] }
+      - typ: auswahl
+        frage: 'Schau dir die Grenzkostenkurve $K''$ an. Was fällt dir auf?'
+        optionen:
+          - 'Sie geht genau durch beide Tiefpunkte.'
+          - 'Sie hat ihren Tiefpunkt beim Betriebsminimum.'
+          - 'Sie schneidet $k_v$ und $k$ überhaupt nicht.'
+        korrekt: 0
+        hinweis: 'Verfolge die Kurve $K''$ und achte auf die beiden markierten Punkte.'
+        danach: '<p>Genau. Betriebsminimum und Betriebsoptimum sind also auch die Schnittstellen von $K''$ mit $k_v$ bzw. $k$. Der Tiefpunkt von $K''$ selbst liegt beim <strong>Übergang vom degressiven zum progressiven Kostenwachstum</strong>.</p>'
+        zeige: { punkte: [w] }
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Fünf Kennzahlen ablesen'
+    text: '<p>Bestimme aus dem Diagramm die fünf Kostenkennzahlen.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '1.5x^2-12x+30', name: 'K′(x)', xmin: 0, xmax: 12 }
+        - { term: '0.5x^2-6x+30', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 12 }
+        - { term: '0.5x^2-6x+30+48/x', name: 'k(x)', xmin: 1, xmax: 12 }
+      xMin: -0.3
+      xMax: 12
+      yMin: 0
+      yMax: 50
+      xSchritt: 1
+      ySchritt: 5
+      xAchse: 'x in ME'
+      yAchse: 'GE/ME'
+      punkte:
+        - { id: bm, x: 6, y: 12, label: '(6 | 12)', hilfslinie: true, ax: 50, ay: 30 }
+        - { id: bo, x: 6.98, y: 19.36, label: '(7 | 19,4)', hilfslinie: true, ax: 60, ay: -30 }
+        - { id: w, x: 4, y: 6, label: '(4 | 6)', hilfslinie: true, ax: -50, ay: 10 }
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Betriebsminimum</strong> und <strong>kurzfristige Preisuntergrenze</strong>'
+        knopf: 'Ablesen'
+        text: '<p>Der Tiefpunkt von $k_v$ liegt bei $(6\mid 12)$. Das Betriebsminimum beträgt $6$ ME, die kurzfristige Preisuntergrenze $12$ GE/ME.</p>'
+        zeige: { punkte: [bm] }
+      - typ: auswahl
+        frage: 'Der Tiefpunkt von $k$ ist sehr flach. Wie liest du das <strong>Betriebsoptimum</strong> am genauesten ab?'
+        optionen:
+          - 'als Schnittstelle von $K''$ und $k$'
+          - 'als Schnittstelle von $k$ und $k_v$'
+          - 'als Stelle des Tiefpunkts von $K''$'
+        korrekt: 0
+        hinweis: 'Welche Kurve geht durch den Tiefpunkt von $k$?'
+        danach: '<p>Der Schnittpunkt liegt bei etwa $(7\mid 19{,}4)$. Betriebsoptimum etwa $7$ ME, langfristige Preisuntergrenze etwa $19{,}4$ GE/ME.</p>'
+        zeige: { punkte: [bo] }
+      - typ: auswahl
+        frage: 'Welcher Wert gibt die Menge beim <strong>Übergang vom degressiven zum progressiven Kostenwachstum</strong> an?'
+        optionen:
+          - '$4$ ME: die Stelle des Tiefpunkts von $K''$'
+          - '$6$: der $y$-Wert des Tiefpunkts von $K''$'
+          - '$6$ ME: das Betriebsminimum'
+        korrekt: 0
+        hinweis: 'Gesucht ist eine Menge, also ein $x$-Wert. Der Übergang ist die Wendestelle von $K$.'
+        danach: '<p>$K$ selbst ist nicht abgebildet. Seine Wendestelle erkennst du am Tiefpunkt von $K''$: Dort steigen die Kosten am langsamsten.</p>'
+        zeige: { punkte: [w] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Wo steht welche Kennzahl?'
+    text: '<p>Ordne jeder Kennzahl ihre Stelle im Diagramm zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Kennzahl'
+        titel_rechts: 'im Diagramm'
+        paare:
+          - { links: 'Betriebsminimum', rechts: '$x$-Wert des Tiefpunkts von $k_v$' }
+          - { links: 'kurzfristige Preisuntergrenze', rechts: '$y$-Wert des Tiefpunkts von $k_v$' }
+          - { links: 'Betriebsoptimum', rechts: '$x$-Wert des Tiefpunkts von $k$' }
+          - { links: 'langfristige Preisuntergrenze', rechts: '$y$-Wert des Tiefpunkts von $k$' }
+          - { links: 'Übergang degressiv → progressiv', rechts: '$x$-Wert des Tiefpunkts von $K''$' }
+        danach: '<p>Mengen sind $x$-Werte in ME, Preisuntergrenzen sind $y$-Werte in GE/ME.</p>'
+
+  - phase: mitmachen
+    titel: 'Neues Diagramm'
+    text: '<p>Das Diagramm gehört zu einer anderen Kostenfunktion. Die Kennzahlen sind ganze Zahlen.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.75x^2-12x+64', name: 'K′(x)', xmin: 0, xmax: 22 }
+        - { term: '0.25x^2-6x+64', name: 'k<sub>v</sub>(x)', xmin: 0, xmax: 22 }
+        - { term: '0.25x^2-6x+64+196/x', name: 'k(x)', xmin: 2.5, xmax: 22 }
+      xMin: -0.5
+      xMax: 22
+      yMin: 0
+      yMax: 80
+      xSchritt: 2
+      ySchritt: 10
+      xAchse: 'x in ME'
+      yAchse: 'GE/ME'
+      punkte:
+        - { id: bm, x: 12, y: 28, label: '(12 | 28)', hilfslinie: true, ax: 40, ay: 30 }
+        - { id: w, x: 8, y: 16, label: '(8 | 16)', hilfslinie: true, ax: -40, ay: 20 }
+        - { id: bo, x: 14, y: 43, label: '(14 | 43)', hilfslinie: true, ax: 50, ay: -30 }
+    schritte:
+      - typ: auswahl
+        frage: 'Für die <strong>kurzfristige Preisuntergrenze</strong> notiert jemand $12$. Was ist schiefgegangen?'
+        optionen:
+          - 'Der $x$-Wert statt des $y$-Werts wurde abgelesen.'
+          - 'Der Tiefpunkt von $k$ statt von $k_v$ wurde genommen.'
+          - 'Der Tiefpunkt von $K''$ wurde abgelesen.'
+        korrekt: 0
+        hinweis: 'Suche den Tiefpunkt von $k_v$. Welche seiner Koordinaten ist $12$?'
+        danach: '<p>Die kurzfristige Preisuntergrenze ist der $y$-Wert: $28$ GE/ME. Die $12$ ME sind das Betriebsminimum.</p>'
+        zeige: { punkte: [bm] }
+      - typ: eingabe
+        frage: '<strong>Übergang degressiv → progressiv</strong> – lies die Stelle des Tiefpunkts von $K''$ ab.'
+        felder:
+          - { label: '$x_w=$', loesung: 8, einheit: 'ME', toleranz: 0.5, zeige: { punkte: [w] } }
+        hinweis: 'Gesucht ist der $x$-Wert des tiefsten Punkts der Kurve $K''$.'
+      - typ: eingabe
+        frage: '<strong>Betriebsoptimum</strong> und <strong>langfristige Preisuntergrenze</strong> – jetzt ohne Vorgabe.'
+        felder:
+          - { label: '$x_{BO}=$', loesung: 14, einheit: 'ME', toleranz: 0.5 }
+          - { label: '$LPU=$', loesung: 43, einheit: 'GE/ME', toleranz: 1.5, zeige: { punkte: [bo] } }
+        hinweis: 'Gesucht ist der Tiefpunkt von $k$. Genauer liest du ihn am Schnittpunkt von $K''$ und $k$ ab.'
