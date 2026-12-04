@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/03-kennzahlen-graphisch-k3.html
 ---
-Die Kostenkennzahlen lassen wie folgt graphisch veranschaulichen.
+Die Kostenkennzahlen lassen sich wie folgt graphisch veranschaulichen.
 
 {% include graph.html
    funktionen='[
@@ -12,8 +12,8 @@ Die Kostenkennzahlen lassen wie folgt graphisch veranschaulichen.
    ]'
    punkte='[
      {"x":4,"y":6,"text":"Übergang von einem degressiven zu einem progressiven Kostenwachstum"},
-     {"x":6,"y":12,"text":"BM und LPU"},
-     {"x":6.98,"y":19.36,"text":"BO und KPU"}
+     {"x":6,"y":12,"text":"BM und KPU"},
+     {"x":6.98,"y":19.36,"text":"BO und LPU"}
    ]'
    titel="Kostenfunktionen"
    xachse="Menge x in ME"

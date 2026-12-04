@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/01-nachweis.html
 ---
-Welche Funktionen haben einen ertragsgesetzlichen Verkauf?
+Welche Funktionen haben einen ertragsgesetzlichen Verlauf?
 
 - $K_1(x)=3x^2+4x+2$
 
@@ -14,18 +14,18 @@ Welche Funktionen haben einen ertragsgesetzlichen Verkauf?
 
 - $K_3(x)=0{,}5x^3-6x^2+15x+48$
 
-    Um zu prüfen, ob $K_3(x)=0{,}5x^3-6x^2+15x+48$ monoton wachsend ist, können wir versuchen Extremstellen zu bestimmen. **Wenn es Extremstellen gibt, dann ist die Funktion nicht monoton wachsend.** Wir berechnen $K_3'(x)=1{,}5x^2-12x^2+15$. Die notwendige Bedignung für Extrema lautet:
+    Um zu prüfen, ob $K_3(x)=0{,}5x^3-6x^2+15x+48$ monoton wachsend ist, können wir versuchen Extremstellen zu bestimmen. **Wenn es Extremstellen gibt, dann ist die Funktion nicht monoton wachsend.** Wir berechnen $K_3'(x)=1{,}5x^2-12x+15$. Die notwendige Bedingung für Extrema lautet:
 
     $$
     \begin{align*}
-    1{,}5x^2-12x^2+15&=0\quad |:(1{,}5)\\
-    5x^2-8x^2+10&=0\quad |\text{ pq-Formel}\\
-    x_{1,2}=-\frac{-8}{2}\pm\sqrt{\left(\frac{-8}{2}\right)^2-10}\\
-    x_{1,2}=4\pm\sqrt{6}
+    1{,}5x^2-12x+15&=0\quad |:(1{,}5)\\
+    x^2-8x+10&=0\quad |\text{ pq-Formel}\\
+    x_{1,2}&=-\frac{-8}{2}\pm\sqrt{\left(\frac{-8}{2}\right)^2-10}\\
+    x_{1,2}&=4\pm\sqrt{6}
     \end{align*}
     $$
 
-    Da der Term unter Wurzel positiv ist, existieren die einfachen Nullstellen $x_1$ und $x_2$. Es liegen also Extrema vor. 👉 nicht-ertragsgesetzlich ❌
+    Da der Term unter der Wurzel positiv ist, existieren die einfachen Nullstellen $x_1$ und $x_2$. Es liegen also Extrema vor. 👉 nicht-ertragsgesetzlich ❌
 
     (Wären beide Extremstellen negativ, so könnte durchaus im ökonomischen Definitionsbereich ein monotones Wachstum vorliegen. Da aber die Wendestelle positiv sein muss, können wir annehmen, dass zumindest die größere Extremstelle positiv ist.)
 
@@ -56,14 +56,14 @@ Welche Funktionen haben einen ertragsgesetzlichen Verkauf?
 
     $$
     \begin{align*}
-    1{,}5x^2-12x^2+30&=0\quad |:(1{,}5)\\
-    x^2-8x^2+20&=0\quad |\text{ pq-Formel}\\
-    x_{1,2}=-\frac{-8}{2}\pm\sqrt{\left(\frac{-8}{2}\right)^2-20}\\
-    x_{1,2}=4\pm\sqrt{-4}
+    1{,}5x^2-12x+30&=0\quad |:(1{,}5)\\
+    x^2-8x+20&=0\quad |\text{ pq-Formel}\\
+    x_{1,2}&=-\frac{-8}{2}\pm\sqrt{\left(\frac{-8}{2}\right)^2-20}\\
+    x_{1,2}&=4\pm\sqrt{-4}
     \end{align*}
     $$
 
-    Da der Term unter Wurzel negativ ist, existieren keine Extremstellen. Die Funktion $K_5(x)$ ist also monoton, und zwar monoton wachsend, weil z.B. der Leitkoeffizient $0{,}5>0$ ist. ✔️
+    Da der Term unter der Wurzel negativ ist, existieren keine Extremstellen. Die Funktion $K_5(x)$ ist also monoton, und zwar monoton wachsend, weil z.B. der Leitkoeffizient $0{,}5>0$ ist. ✔️
 
     - Wir berechnen die Wendestelle: Es ist $K_5^{\prime\prime}(x)=3x-12$. Die notwendige Bedingung lautet:
 

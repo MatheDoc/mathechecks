@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/analysis</text>
+    </category>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/analysis/ertragsgesetzliche-kostenfunktionen</text>
+    </category>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/analysis/ertragsgesetzliche-kostenfunktionen/analysis__ertragsgesetzliche-kostenfunktionen__06</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+75x+128\): Wie lautet die variable Stückkostenfunktion?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(k_v(x)=x^2-ax+75\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(k_v(x)=x^2-ax+75+\frac{128}{x}\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fixkosten mit durch \(x\) geteilt: Stückkosten statt variabler Stückkosten</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(k_v(x)=x^3-ax^2+75x\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Variable Kosten nicht durch \(x\) geteilt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(k_v(x)=3x^2-2ax+75\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Ableitung statt Division durch \(x\) gebildet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Für \(k_v(x)=x^2-ax+75\) mit \(a>0\): Wo liegt das Betriebsminimum?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(x_{BM}=\frac{a}{2}\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x_{BM}=a\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Faktor 2 aus der Ableitung \(2x\) vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x_{BM}=2a\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Beim Auflösen mit 2 multipliziert statt geteilt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x_{BM}=75-\frac{a^2}{4}\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kurzfristige Preisuntergrenze statt Betriebsminimum angegeben</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-03</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Das Betriebsminimum liegt bei \(x_{BM}=\frac{a}{2}\). Für welches \(a\) liegt es bei 6 ME?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(a=12\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Durch 2 geteilt statt mit 2 multipliziert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=6\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Menge und Parameter gleichgesetzt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=36\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Menge quadriert</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Für welche \(a>0\) gilt \(75-\frac{a^2}{4}<50\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(a>10\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a<10\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Beim Multiplizieren mit einer negativen Zahl das Ungleichheitszeichen nicht umgedreht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a>5\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Faktor 4 falsch verrechnet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a>100\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wurzel nicht gezogen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-05</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Für welches \(a>0\) beträgt die kurzfristige Preisuntergrenze \(KPU=75-\frac{a^2}{4}\) genau 59 GE/ME?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(a=8\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=4\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Mit 4 nicht multipliziert, nur Wurzel aus 16 gezogen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=16\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wurzel nicht gezogen und Faktor 4 vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a=64\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wurzel nicht gezogen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Die kurzfristige Preisuntergrenze sinkt, wenn \(a\) größer wird, und ist für \(a=10\) gleich dem Konkurrenzpreis. Wann liegt sie darunter?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>für \(a>10\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>für \(a<10\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Richtung der Abhängigkeit nicht berücksichtigt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>für \(a\geq 10\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Grenze mitgezählt, obwohl die Preisuntergrenze dort gleich dem Preis ist</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>nur für \(a=10\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nur die Grenze statt des Bereichs angegeben</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-07</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welche Gleichung liefert den Parameter, wenn das Betriebsoptimum bei 8 ME liegen soll?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(k_a'(8)=0\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(k_a(8)=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Minimalstelle mit Nullstelle der Stückkosten verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(k_v'(8)=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Betriebsminimum statt Betriebsoptimum angesetzt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(K_a'(8)=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Extremstelle der Kostenfunktion statt der Stückkosten gesucht</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Was wird beim Ableiten von \(k_a(x)=x^2-ax+75+\frac{128}{x}\) nach \(x\) aus \(-ax\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(-a\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(-x\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nach dem Parameter statt nach \(x\) abgeleitet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Parameter wie eine Variable wegfallen lassen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(-2a\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Potenzregel falsch angewendet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Bei \(K_a(x)=x^3-6x^2+ax+50\) wird \(a\) größer. Wie ändert sich das Betriebsminimum?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Es bleibt gleich.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Es wird größer.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Übersehen, dass \(k_v'(x)=2x-6\) den Parameter nicht enthält</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Es wird kleiner.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Übersehen, dass \(k_v'(x)=2x-6\) den Parameter nicht enthält</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Es wird null.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Betriebsminimum mit der Preisuntergrenze verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__ertragsgesetzliche-kostenfunktionen__06-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Bei \(K_a(x)=x^3-6x^2+12x+a\) gibt \(a\) die Fixkosten an. Wie ändert sich die kurzfristige Preisuntergrenze, wenn \(a\) größer wird?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Sie bleibt gleich.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Sie steigt.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Übersehen, dass \(k_v\) die Fixkosten nicht enthält</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Sie sinkt.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kurz- und langfristige Preisuntergrenze verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Sie steigt um \(a\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fixkosten zu den variablen Stückkosten gezählt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

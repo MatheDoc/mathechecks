@@ -1,8 +1,8 @@
-# Warm-Up zu Check 05 „Kostenkennzahlen berechnen“ (Ertragsgesetzliche Kostenfunktionen)
+# Warm-Up zu Check 04 „Kostenkennzahlen berechnen“ (Ertragsgesetzliche Kostenfunktionen)
 # titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
 # Format und Leitlinien: _data/warmup/README.md
 
-check_id: analysis__ertragsgesetzliche-kostenfunktionen__05
+check_id: analysis__ertragsgesetzliche-kostenfunktionen__04
 abschluss: '<p>Im Training bekommst du eine Kostenfunktion und bestimmst genau diese fünf Kennzahlen. Für Betriebsminimum und Betriebsoptimum wählst du den Weg selbst: Extremstelle oder Schnittstelle mit $K''$.</p>'
 karten:
 
@@ -142,7 +142,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Welcher Ansatz gehört wozu?'
-    text: '<p>Fünf Kennzahlen – ordne jeder ihren Ansatz zu.</p>'
+    text: '<p>Fünf Kennzahlen – ordne jeder ihren Ansatz zu. Danach liest du einen Ansatz in umgekehrter Richtung.</p>'
     schritte:
       - typ: zuordnen
         titel_links: 'Kennzahl'
@@ -154,6 +154,15 @@ karten:
           - { links: 'Betriebsoptimum', rechts: '$k''(x)=0$ oder $K''(x)=k(x)$' }
           - { links: 'langfristige Preisuntergrenze', rechts: '$k(x_{BO})$' }
         danach: '<p>Betriebsminimum und kurzfristige Preisuntergrenze gehören zu $k_v$: Kurzfristig müssen nur die variablen Kosten gedeckt sein. Betriebsoptimum und langfristige Preisuntergrenze gehören zu $k$: Langfristig müssen auch die Fixkosten gedeckt sein.</p>'
+      - typ: auswahl
+        frage: 'Jetzt umgekehrt, wie im Abitur: Für die Kostenfunktion vom Anfang gilt $k_v''(6)=0$. Was bedeutet diese Gleichung?'
+        optionen:
+          - 'Bei 6 ME sind die variablen Stückkosten minimal (Betriebsminimum).'
+          - 'Bei 6 ME betragen die variablen Stückkosten 0 GE/ME.'
+          - 'Bei 6 ME sind die Stückkosten minimal (Betriebsoptimum).'
+        korrekt: 0
+        hinweis: 'Zwei Dinge beachten: Null ist die Ableitung, nicht $k_v$ selbst. Und es geht um $k_v$, nicht um $k$.'
+        danach: '<p>Genau: Die Stelle ist das Betriebsminimum. Der zugehörige Wert $k_v(6)=12$ GE/ME ist die kurzfristige Preisuntergrenze.</p>'
 
   - phase: mitmachen
     titel: 'Neue Funktion – Betriebsminimum'

@@ -1,9 +1,9 @@
-# Warm-Up zu Check 06 „Kostenfunktion aufstellen“ (Ertragsgesetzliche Kostenfunktionen)
+# Warm-Up zu Check 05 „Kostenfunktion aufstellen“ (Ertragsgesetzliche Kostenfunktionen)
 # titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
 # Format und Leitlinien: _data/warmup/README.md
 
-check_id: analysis__ertragsgesetzliche-kostenfunktionen__06
-abschluss: '<p>Im Training bekommst du vier Informationen und bestimmst $a$, $b$, $c$ und $d$. Der Plan bleibt immer gleich: Jede Information wird zu einer Gleichung, dann löst du das Gleichungssystem mit dem Taschenrechner. Selten kommt die Wendestelle vor: „Die Wendestelle beträgt 4 ME“ wird zu $K^{\prime\prime}(4)=0$.</p>'
+check_id: analysis__ertragsgesetzliche-kostenfunktionen__05
+abschluss: '<p>Im Training bekommst du vier Informationen und bestimmst $a$, $b$, $c$ und $d$. Der Plan bleibt immer gleich: Jede Information wird zu einer Gleichung, dann löst du das Gleichungssystem mit dem Taschenrechner. Häufig ist der Übergang vom degressiven zum progressiven Kostenanstieg angegeben: Er liegt an der Wendestelle, also wird „bei 4 ME“ zu $K^{\prime\prime}(4)=0$.</p>'
 karten:
 
   # ── Phase A: Orientierung ──────────────────────────────────
@@ -141,12 +141,12 @@ karten:
         titel_rechts: 'Bedingung'
         paare:
           - { links: 'Fixkosten 100 GE', rechts: '$K(0)=100$' }
-          - { links: 'Kosten bei 5 ME: 300 GE', rechts: '$K(5)=300$' }
+          - { links: 'Übergang degressiv → progressiv bei 3 ME', rechts: '$K^{\prime\prime}(3)=0$' }
           - { links: 'Stückkosten bei 5 ME: 60 GE/ME', rechts: '$k(5)=60$' }
           - { links: 'variable Stückkosten bei 5 ME: 40 GE/ME', rechts: '$k_v(5)=40$' }
           - { links: 'Betriebsminimum bei 4 ME', rechts: '$k_v''(4)=0$' }
           - { links: 'Betriebsoptimum bei 6 ME', rechts: '$k''(6)=0$' }
-        danach: '<p>Faustregel: Kosten → $K$, Stückkosten → $k$, variable Stückkosten → $k_v$. Bei einer Minimalstelle ist die Ableitung null.</p>'
+        danach: '<p>Faustregel: Kosten → $K$, Stückkosten → $k$, variable Stückkosten → $k_v$. Bei einer Minimalstelle ist die Ableitung null, beim Übergang degressiv → progressiv die zweite Ableitung von $K$.</p>'
 
   - phase: mitmachen
     titel: 'Neuer Steckbrief – du übersetzt'

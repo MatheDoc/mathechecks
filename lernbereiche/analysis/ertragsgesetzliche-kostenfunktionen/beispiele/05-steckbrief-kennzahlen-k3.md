@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/06-steckbrief-kennzahlen-k3.html
+permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/05-steckbrief-kennzahlen-k3.html
 ---
 Gegeben: Für eine ertragsgesetzliche Kostenfunktion $K(x)$ sei bekannt:
 
@@ -17,7 +17,7 @@ Um die gegebenen Informationen verwerten zu können, werden wir noch weitere Fun
 - Ableitung der variablen Stückkosten: $k_v'(x)=2ax+b$
 - Grenzkosten: $K'(x)=3ax^2+2bx+c$
 
-Nun müssen Gleichungen finden, die den Vorgaben 1 - 4 entsprechen. Erwähnenswert ist die 2. Vorgabe. Da das Betriebsminimum eine Extremstelle der variablen Stückkostenfunktion $k_v(x)$ ist, gilt $k_v'(6)=0$.
+Nun müssen wir Gleichungen finden, die den Vorgaben 1 - 4 entsprechen. Erwähnenswert ist die 2. Vorgabe. Da das Betriebsminimum eine Extremstelle der variablen Stückkostenfunktion $k_v(x)$ ist, gilt $k_v'(6)=0$.
 
 Aus den Vorgaben 1 - 4 erhalten wir folgende Gleichungen:
 

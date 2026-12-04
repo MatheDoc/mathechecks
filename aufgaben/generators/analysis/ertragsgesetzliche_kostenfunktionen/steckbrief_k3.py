@@ -53,6 +53,11 @@ def _rank_of_matrix(rows: list[list[float]], eps: float = 1e-9) -> int:
     return rank
 
 
+# Dritte Information je Aufgabe: 5 = Übergang degressiv/progressiv (im Abitur fast immer dabei),
+# 4 = Grenzkosten, 6 = Betriebsminimum, 7 = Betriebsoptimum
+DRITTE_INFO = (5, 6, 5, 7, 5, 4, 5, 5, 6, 5)
+
+
 class ErtragsgesetzlicheKostenSteckbriefK3Generator(TaskGenerator):
     """Erzeugt Steckbriefaufgaben für kubische ertragsgesetzliche Kostenfunktionen."""
 
@@ -63,7 +68,8 @@ class ErtragsgesetzlicheKostenSteckbriefK3Generator(TaskGenerator):
         tasks: list[Task] = []
         used: set[tuple[float, float, float, float]] = set()
 
-        for _ in range(count):
+        for index in range(count):
+            dritte_info = DRITTE_INFO[index % len(DRITTE_INFO)]
             while True:
                 (
                     k3,
@@ -98,9 +104,9 @@ class ErtragsgesetzlicheKostenSteckbriefK3Generator(TaskGenerator):
                 x_var = float(rng.randint(max(2, int(x_wende)), max(3, int(3 * x_wende))))
                 x_grenz = float(rng.randint(max(2, int(x_wende)), max(3, int(3 * x_wende))))
                 x_wende_formulierungen = [
-                    f"Der Übergang vom degressiven zum progressiven Kostenwachstum findet bei {_format_number(x_wende)} ME statt.",
-                    f"Die Wendestelle beträgt {_format_number(x_wende)} ME.",
-                    f"Die Kostenzunahme ist bei {_format_number(x_wende)} ME am geringsten.",
+                    f"Der Übergang von einer degressiven zu einer progressiven Kostensteigerung liegt bei {_format_number(x_wende)} ME.",
+                    f"Bei {_format_number(x_wende)} ME wechselt der Kostenverlauf von einem degressiven zu einem progressiven Anstieg.",
+                    f"Der Kostenanstieg ist bei {_format_number(x_wende)} ME am geringsten.",
                 ]
 
                 clues: dict[int, tuple[str, list[float], float]] = {
@@ -171,9 +177,12 @@ class ErtragsgesetzlicheKostenSteckbriefK3Generator(TaskGenerator):
                     selected = [
                         rng.randint(0, 1),
                         rng.randint(2, 3),
-                        rng.randint(4, 7),
+                        dritte_info,
                     ]
-                    if selected[2] in {4, 5}:
+                    if selected[2] == 5:
+                        # wie im Abitur auch mit Grenzkosten kombiniert
+                        selected.append(rng.choice([4, 6, 7]))
+                    elif selected[2] == 4:
                         selected.append(rng.randint(6, 7))
                     elif selected[2] == 6:
                         selected.append(8)

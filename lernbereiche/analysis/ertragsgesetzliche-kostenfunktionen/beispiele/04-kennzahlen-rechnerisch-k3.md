@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/05-kennzahlen-rechnerisch-k3.html
+permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/04-kennzahlen-rechnerisch-k3.html
 ---
 Berechnung Kostenkennzahlen für $K(x)=0{,}5x^3 - 6x^2 + 30x + 48$:
 

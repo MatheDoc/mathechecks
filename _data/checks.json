@@ -1434,23 +1434,27 @@
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-ertragsgesetzliche-kostenfunktionen-02",
         "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
+        "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Funktionsart",
-                "response": "ganzrationale Funktion 3. Grades"
-            },
-            {
-                "cue": "$y$-Achsenabschnitt",
-                "response": "positiv"
+                "cue": "Grundidee",
+                "response": "Fixkosten, Leitkoeffizient und Wendestelle prüfen, entscheidend ist meist die Monotonie"
             },
             {
                 "cue": "Monotonie",
-                "response": "monoton wachsend"
+                "response": "Nullstellen von $K_a'$ mit der $pq$-Formel: $x_{1,2}=x_s\\pm\\sqrt{D(a)}$"
             },
             {
-                "cue": "Wendestelle",
-                "response": "positiv"
+                "cue": "Bedingung",
+                "response": "$K_a$ monoton wachsend $\\Leftrightarrow$ Term unter der Wurzel $D(a)\\leq 0$"
+            },
+            {
+                "cue": "Ungleichung",
+                "response": "$D(a)\\leq 0$ ist linear oder quadratisch in $a$; quadratisch: beide Lösungen beachten"
+            },
+            {
+                "cue": "Parameter vor $x^2$",
+                "response": "Wendestelle hängt von $a$ ab: $x_w>0$ zusätzlich prüfen"
             }
         ]
     },
@@ -1494,7 +1498,7 @@
             },
             {
                 "cue": "Übergang degressiv/progressiv $x_w$",
-                "response": "Extremstelle von $K''$"
+                "response": "Tiefpunktstelle von $K'$"
             }
         ]
     },
@@ -1504,43 +1508,11 @@
         "LernbereichAnzeigename": "Ertragsgesetzliche Kostenfunktionen",
         "Nummer": 4,
         "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__04",
-        "Ich kann": "den Ansatz zur Berechnung von Kostenkennzahlen angeben.",
-        "Sammlung": "kennzahlen-ansatz",
-        "Schlagwort": "Kostenansätze",
-        "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-ertragsgesetzliche-kostenfunktionen-04",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Extremstellen ($BM$ und $BO$)",
-                "response": "notwendige Bedingung: $f^{\\prime}(x) = 0$, hinreichende Bedingung: $f^{\\prime\\prime}(x) \\neq 0$"
-            },
-            {
-                "cue": "Schnittstellen ($BM$ und $BO$)",
-                "response": "Gleichsetzen der Funktionsgleichungen"
-            },
-            {
-                "cue": "$y$-Werte ($KPU$ und $LPU$)",
-                "response": "$f(x)$ berechnen"
-            },
-            {
-                "cue": "Wendestellen ($x_w$)",
-                "response": "notwendige Bedingung: $f^{\\prime\\prime}(x) = 0$, hinreichende Bedingung: $f^{\\prime\\prime\\prime}(x) \\neq 0$"
-            }
-        ]
-    },
-    {
-        "Gebiet": "analysis",
-        "Lernbereich": "ertragsgesetzliche-kostenfunktionen",
-        "LernbereichAnzeigename": "Ertragsgesetzliche Kostenfunktionen",
-        "Nummer": 5,
-        "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__05",
         "Ich kann": "Kennzahlen ertragsgesetzlicher Kostenfunktionen berechnen.",
         "Sammlung": "kennzahlen-rechnerisch-k3",
         "Schlagwort": "Kostenkennzahlen berechnen",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-ertragsgesetzliche-kostenfunktionen-05",
+        "skript_anchor": "check-analysis-ertragsgesetzliche-kostenfunktionen-04",
         "questionOrder": "shuffle",
         "tippOrder": "fixed",
         "Tipps": [
@@ -1570,13 +1542,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "ertragsgesetzliche-kostenfunktionen",
         "LernbereichAnzeigename": "Ertragsgesetzliche Kostenfunktionen",
-        "Nummer": 6,
-        "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__06",
+        "Nummer": 5,
+        "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__05",
         "Ich kann": "Gleichungen ertragsgesetzlicher Kostenfunktionen aufstellen.",
         "Sammlung": "steckbrief-kennzahlen-k3",
         "Schlagwort": "Kostenfunktion aufstellen",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-ertragsgesetzliche-kostenfunktionen-06",
+        "skript_anchor": "check-analysis-ertragsgesetzliche-kostenfunktionen-05",
         "questionOrder": "shuffle",
         "tippOrder": "fixed",
         "Tipps": [
@@ -1595,6 +1567,50 @@
             {
                 "cue": "4. Lösung",
                 "response": "lineares Gleichungssystem mit Taschenrechner oder Gauß-Algorithmus lösen"
+            },
+            {
+                "cue": "Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$",
+                "response": "$K''(x_0)=0$"
+            }
+        ]
+    },
+    {
+        "Gebiet": "analysis",
+        "Lernbereich": "ertragsgesetzliche-kostenfunktionen",
+        "LernbereichAnzeigename": "Ertragsgesetzliche Kostenfunktionen",
+        "Nummer": 6,
+        "check_id": "analysis__ertragsgesetzliche-kostenfunktionen__06",
+        "Ich kann": "Kostenkennzahlen in Abhängigkeit von einem Parameter bestimmen und Parameter aus Bedingungen berechnen.",
+        "Sammlung": "kennzahlen-parameter",
+        "Schlagwort": "Kostenkennzahlen mit Parameter",
+        "Flashtyp": "einzeln",
+        "skript_anchor": "check-analysis-ertragsgesetzliche-kostenfunktionen-06",
+        "questionOrder": "shuffle",
+        "tippOrder": "shuffle",
+        "Tipps": [
+            {
+                "cue": "Parameter beim Ableiten nach $x$",
+                "response": "wie eine feste Zahl behandeln, z. B. $(ax^2)'=2ax$"
+            },
+            {
+                "cue": "Kennzahl in Abhängigkeit vom Parameter",
+                "response": "Ansatz wie gewohnt nach $x$ auflösen, der Parameter bleibt im Ergebnis stehen"
+            },
+            {
+                "cue": "Betriebsminimum oder Betriebsoptimum $x_0$ vorgegeben, Parameter gesucht",
+                "response": "$k_v'(x_0)=0$ bzw. $k'(x_0)=0$ nach dem Parameter auflösen"
+            },
+            {
+                "cue": "kurzfristige Preisuntergrenze vorgegeben, Parameter gesucht",
+                "response": "$k_v(x_{BM})$ in Abhängigkeit vom Parameter aufstellen, gleich dem Wert setzen, auflösen"
+            },
+            {
+                "cue": "Parameterbereich",
+                "response": "Grenze aus einer Gleichung bestimmen, Richtung mit einem Testwert prüfen"
+            },
+            {
+                "cue": "Parameter nur in den Fixkosten",
+                "response": "Betriebsminimum und kurzfristige Preisuntergrenze bleiben gleich"
             }
         ]
     },

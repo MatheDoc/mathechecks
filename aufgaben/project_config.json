@@ -522,6 +522,17 @@
             ]
         },
         {
+            "generator": "analysis.ertragsgesetzliche_kostenfunktionen.nachweis_parameter",
+            "seed": 1094,
+            "targets": [
+                {
+                    "gebiet": "analysis",
+                    "lernbereich": "ertragsgesetzliche-kostenfunktionen",
+                    "sammlung": "nachweis-parameter"
+                }
+            ]
+        },
+        {
             "generator": "analysis.ertragsgesetzliche_kostenfunktionen.kennzahlen_graphisch_k3",
             "seed": 1091,
             "targets": [
@@ -551,6 +562,17 @@
                     "gebiet": "analysis",
                     "lernbereich": "ertragsgesetzliche-kostenfunktionen",
                     "sammlung": "steckbrief-kennzahlen-k3"
+                }
+            ]
+        },
+        {
+            "generator": "analysis.ertragsgesetzliche_kostenfunktionen.kennzahlen_parameter",
+            "seed": 1095,
+            "targets": [
+                {
+                    "gebiet": "analysis",
+                    "lernbereich": "ertragsgesetzliche-kostenfunktionen",
+                    "sammlung": "kennzahlen-parameter"
                 }
             ]
         },
@@ -1440,21 +1462,6 @@
             "gebiet": "analysis",
             "lernbereich": "ertragsgesetzliche-kostenfunktionen",
             "sammlung": "nachweis"
-        },
-        {
-            "gebiet": "analysis",
-            "lernbereich": "ertragsgesetzliche-kostenfunktionen",
-            "sammlung": "nachweis-parameter"
-        },
-        {
-            "gebiet": "analysis",
-            "lernbereich": "ertragsgesetzliche-kostenfunktionen",
-            "sammlung": "kennzahlen-definition"
-        },
-        {
-            "gebiet": "analysis",
-            "lernbereich": "ertragsgesetzliche-kostenfunktionen",
-            "sammlung": "kennzahlen-ansatz"
         },
         {
             "gebiet": "analysis",

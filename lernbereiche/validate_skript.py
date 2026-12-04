@@ -29,7 +29,7 @@ EXKURS = 'Exkurs:'
 
 def lesezeit(text):
     text = re.sub(r'\{%.*?%\}', ' ', text, flags=re.S)
-    text = re.sub(r'<[^>]+>', ' ', text)
+    text = re.sub(r'</?[A-Za-z][^<>$]*>', ' ', text)
     return len(text.split()) / WOERTER_PRO_MINUTE
 
 

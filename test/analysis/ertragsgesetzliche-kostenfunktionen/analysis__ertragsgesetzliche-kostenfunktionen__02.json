@@ -1,17 +1,17 @@
 {
     "fragen": [
         {
-            "frage": "Für \\(K_a(0)=a+4\\): Welche Bedingung sichert positive Fixkosten?",
+            "frage": "Für \\(K_a(x)=x^3-ax^2+12x+50\\) gilt \\(x_{1,2}=\\frac{a}{3}\\pm\\sqrt{\\frac{a^2}{9}-4}\\). Wann ist der Wurzelterm nicht positiv?",
             "antworten": [
-                "\\(a>-4\\)",
-                "\\(a<-4\\)",
-                "\\(a>4\\)",
-                "\\(a\\geq -4\\)"
+                "\\(-6\\leq a\\leq 6\\)",
+                "\\(a\\leq -6\\) oder \\(a\\geq 6\\)",
+                "\\(a\\leq 6\\)",
+                "\\(-36\\leq a\\leq 36\\)"
             ],
             "fehler": [
-                "Ungleichungsrichtung beim Umstellen vertauscht",
-                "Vorzeichen der Konstante beim Umstellen nicht gewechselt",
-                "Null als Fixkosten zugelassen"
+                "Ungleichungsrichtung vertauscht",
+                "Negative Lösung der quadratischen Ungleichung vergessen",
+                "Wurzel aus \\(36\\) nicht gezogen"
             ]
         },
         {
@@ -57,31 +57,31 @@
             ]
         },
         {
-            "frage": "Bei \\(K_t(x)=tx^3-3x^2+4x+5\\): Welche notwendige Bedingung gilt für den Leitkoeffizienten?",
+            "frage": "Für \\(K_a(x)=x^3-ax^2+12x+50\\) gilt \\(K_a'\\geq 0\\) genau für \\(-6\\leq a\\leq 6\\) und \\(x_w=\\frac{a}{3}\\). Wann ist \\(K_a\\) ertragsgesetzlich?",
             "antworten": [
-                "\\(t>0\\)",
-                "\\(t<0\\)",
-                "\\(t=0\\)",
-                "\\(t\\leq0\\)"
+                "\\(0<a\\leq 6\\)",
+                "\\(-6\\leq a\\leq 6\\)",
+                "\\(0\\leq a\\leq 6\\)",
+                "\\(a>0\\)"
             ],
             "fehler": [
-                "Negativen Leitkoeffizienten zugelassen",
-                "Kubischen Term durch \\(t=0\\) entfernt",
-                "Nicht positiven Leitkoeffizienten zugelassen"
+                "Bedingung an die Wendestelle nicht geprüft",
+                "Wendestelle null als positiv zugelassen",
+                "Monotoniebedingung nicht berücksichtigt"
             ]
         },
         {
-            "frage": "Bei \\(K_t(x)=x^3-3x^2+4x+t-2\\): Für welche Parameter sind die Fixkosten positiv?",
+            "frage": "Die Monotoniebedingung lautet \\(a^2\\geq 16\\). Welcher Parameterbereich folgt?",
             "antworten": [
-                "\\(t>2\\)",
-                "\\(t<2\\)",
-                "\\(t>-2\\)",
-                "\\(t\\geq2\\)"
+                "\\(a\\leq -4\\) oder \\(a\\geq 4\\)",
+                "\\(a\\geq 4\\)",
+                "\\(-4\\leq a\\leq 4\\)",
+                "\\(a\\geq 16\\)"
             ],
             "fehler": [
-                "Ungleichungsrichtung beim Umstellen vertauscht",
-                "Vorzeichen der Konstante beim Umstellen nicht gewechselt",
-                "Fixkosten null fälschlich als positiv zugelassen"
+                "Negative Lösung der quadratischen Ungleichung vergessen",
+                "Lösungsmenge einer Ungleichung mit \\(\\geq\\) als Intervall angegeben",
+                "Wurzel nicht gezogen"
             ]
         },
         {

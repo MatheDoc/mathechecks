@@ -1,0 +1,144 @@
+{
+    "fragen": [
+        {
+            "frage": "Für \\(K_a(x)=x^3-ax^2+75x+128\\): Wie lautet die variable Stückkostenfunktion?",
+            "antworten": [
+                "\\(k_v(x)=x^2-ax+75\\)",
+                "\\(k_v(x)=x^2-ax+75+\\frac{128}{x}\\)",
+                "\\(k_v(x)=x^3-ax^2+75x\\)",
+                "\\(k_v(x)=3x^2-2ax+75\\)"
+            ],
+            "fehler": [
+                "Fixkosten mit durch \\(x\\) geteilt: Stückkosten statt variabler Stückkosten",
+                "Variable Kosten nicht durch \\(x\\) geteilt",
+                "Ableitung statt Division durch \\(x\\) gebildet"
+            ]
+        },
+        {
+            "frage": "Für \\(k_v(x)=x^2-ax+75\\) mit \\(a>0\\): Wo liegt das Betriebsminimum?",
+            "antworten": [
+                "\\(x_{BM}=\\frac{a}{2}\\)",
+                "\\(x_{BM}=a\\)",
+                "\\(x_{BM}=2a\\)",
+                "\\(x_{BM}=75-\\frac{a^2}{4}\\)"
+            ],
+            "fehler": [
+                "Faktor 2 aus der Ableitung \\(2x\\) vergessen",
+                "Beim Auflösen mit 2 multipliziert statt geteilt",
+                "Kurzfristige Preisuntergrenze statt Betriebsminimum angegeben"
+            ]
+        },
+        {
+            "frage": "Das Betriebsminimum liegt bei \\(x_{BM}=\\frac{a}{2}\\). Für welches \\(a\\) liegt es bei 6 ME?",
+            "antworten": [
+                "\\(a=12\\)",
+                "\\(a=3\\)",
+                "\\(a=6\\)",
+                "\\(a=36\\)"
+            ],
+            "fehler": [
+                "Durch 2 geteilt statt mit 2 multipliziert",
+                "Menge und Parameter gleichgesetzt",
+                "Menge quadriert"
+            ]
+        },
+        {
+            "frage": "Für welche \\(a>0\\) gilt \\(75-\\frac{a^2}{4}<50\\)?",
+            "antworten": [
+                "\\(a>10\\)",
+                "\\(a<10\\)",
+                "\\(a>5\\)",
+                "\\(a>100\\)"
+            ],
+            "fehler": [
+                "Beim Multiplizieren mit einer negativen Zahl das Ungleichheitszeichen nicht umgedreht",
+                "Faktor 4 falsch verrechnet",
+                "Wurzel nicht gezogen"
+            ]
+        },
+        {
+            "frage": "Für welches \\(a>0\\) beträgt die kurzfristige Preisuntergrenze \\(KPU=75-\\frac{a^2}{4}\\) genau 59 GE/ME?",
+            "antworten": [
+                "\\(a=8\\)",
+                "\\(a=4\\)",
+                "\\(a=16\\)",
+                "\\(a=64\\)"
+            ],
+            "fehler": [
+                "Mit 4 nicht multipliziert, nur Wurzel aus 16 gezogen",
+                "Wurzel nicht gezogen und Faktor 4 vergessen",
+                "Wurzel nicht gezogen"
+            ]
+        },
+        {
+            "frage": "Die kurzfristige Preisuntergrenze sinkt, wenn \\(a\\) größer wird, und ist für \\(a=10\\) gleich dem Konkurrenzpreis. Wann liegt sie darunter?",
+            "antworten": [
+                "für \\(a>10\\)",
+                "für \\(a<10\\)",
+                "für \\(a\\geq 10\\)",
+                "nur für \\(a=10\\)"
+            ],
+            "fehler": [
+                "Richtung der Abhängigkeit nicht berücksichtigt",
+                "Grenze mitgezählt, obwohl die Preisuntergrenze dort gleich dem Preis ist",
+                "Nur die Grenze statt des Bereichs angegeben"
+            ]
+        },
+        {
+            "frage": "Welche Gleichung liefert den Parameter, wenn das Betriebsoptimum bei 8 ME liegen soll?",
+            "antworten": [
+                "\\(k_a'(8)=0\\)",
+                "\\(k_a(8)=0\\)",
+                "\\(k_v'(8)=0\\)",
+                "\\(K_a'(8)=0\\)"
+            ],
+            "fehler": [
+                "Minimalstelle mit Nullstelle der Stückkosten verwechselt",
+                "Betriebsminimum statt Betriebsoptimum angesetzt",
+                "Extremstelle der Kostenfunktion statt der Stückkosten gesucht"
+            ]
+        },
+        {
+            "frage": "Was wird beim Ableiten von \\(k_a(x)=x^2-ax+75+\\frac{128}{x}\\) nach \\(x\\) aus \\(-ax\\)?",
+            "antworten": [
+                "\\(-a\\)",
+                "\\(-x\\)",
+                "\\(0\\)",
+                "\\(-2a\\)"
+            ],
+            "fehler": [
+                "Nach dem Parameter statt nach \\(x\\) abgeleitet",
+                "Parameter wie eine Variable wegfallen lassen",
+                "Potenzregel falsch angewendet"
+            ]
+        },
+        {
+            "frage": "Bei \\(K_a(x)=x^3-6x^2+ax+50\\) wird \\(a\\) größer. Wie ändert sich das Betriebsminimum?",
+            "antworten": [
+                "Es bleibt gleich.",
+                "Es wird größer.",
+                "Es wird kleiner.",
+                "Es wird null."
+            ],
+            "fehler": [
+                "Übersehen, dass \\(k_v'(x)=2x-6\\) den Parameter nicht enthält",
+                "Übersehen, dass \\(k_v'(x)=2x-6\\) den Parameter nicht enthält",
+                "Betriebsminimum mit der Preisuntergrenze verwechselt"
+            ]
+        },
+        {
+            "frage": "Bei \\(K_a(x)=x^3-6x^2+12x+a\\) gibt \\(a\\) die Fixkosten an. Wie ändert sich die kurzfristige Preisuntergrenze, wenn \\(a\\) größer wird?",
+            "antworten": [
+                "Sie bleibt gleich.",
+                "Sie steigt.",
+                "Sie sinkt.",
+                "Sie steigt um \\(a\\)."
+            ],
+            "fehler": [
+                "Übersehen, dass \\(k_v\\) die Fixkosten nicht enthält",
+                "Kurz- und langfristige Preisuntergrenze verwechselt",
+                "Fixkosten zu den variablen Stückkosten gezählt"
+            ]
+        }
+    ]
+}

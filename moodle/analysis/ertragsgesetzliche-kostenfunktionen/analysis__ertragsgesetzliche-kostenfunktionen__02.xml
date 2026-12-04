@@ -20,7 +20,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(0)=a+4\): Welche Bedingung sichert positive Fixkosten?</p>]]></text>
+      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+12x+50\) gilt \(x_{1,2}=\frac{a}{3}\pm\sqrt{\frac{a^2}{9}-4}\). Wann ist der Wurzelterm nicht positiv?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a>-4\)</p>]]></text>
+      <text><![CDATA[<p>\(-6\leq a\leq 6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a<-4\)</p>]]></text>
+      <text><![CDATA[<p>\(a\leq -6\) oder \(a\geq 6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungleichungsrichtung beim Umstellen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Ungleichungsrichtung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>4\)</p>]]></text>
+      <text><![CDATA[<p>\(a\leq 6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Konstante beim Umstellen nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Negative Lösung der quadratischen Ungleichung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a\geq -4\)</p>]]></text>
+      <text><![CDATA[<p>\(-36\leq a\leq 36\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Null als Fixkosten zugelassen</p>]]></text>
+        <text><![CDATA[<p>Wurzel aus \(36\) nicht gezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(K_t(x)=tx^3-3x^2+4x+5\): Welche notwendige Bedingung gilt für den Leitkoeffizienten?</p>]]></text>
+      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+12x+50\) gilt \(K_a'\geq 0\) genau für \(-6\leq a\leq 6\) und \(x_w=\frac{a}{3}\). Wann ist \(K_a\) ertragsgesetzlich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t>0\)</p>]]></text>
+      <text><![CDATA[<p>\(0<a\leq 6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t<0\)</p>]]></text>
+      <text><![CDATA[<p>\(-6\leq a\leq 6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negativen Leitkoeffizienten zugelassen</p>]]></text>
+        <text><![CDATA[<p>Bedingung an die Wendestelle nicht geprüft</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=0\)</p>]]></text>
+      <text><![CDATA[<p>\(0\leq a\leq 6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kubischen Term durch \(t=0\) entfernt</p>]]></text>
+        <text><![CDATA[<p>Wendestelle null als positiv zugelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t\leq0\)</p>]]></text>
+      <text><![CDATA[<p>\(a>0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht positiven Leitkoeffizienten zugelassen</p>]]></text>
+        <text><![CDATA[<p>Monotoniebedingung nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(K_t(x)=x^3-3x^2+4x+t-2\): Für welche Parameter sind die Fixkosten positiv?</p>]]></text>
+      <text><![CDATA[<p>Die Monotoniebedingung lautet \(a^2\geq 16\). Welcher Parameterbereich folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t>2\)</p>]]></text>
+      <text><![CDATA[<p>\(a\leq -4\) oder \(a\geq 4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t<2\)</p>]]></text>
+      <text><![CDATA[<p>\(a\geq 4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ungleichungsrichtung beim Umstellen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Negative Lösung der quadratischen Ungleichung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t>-2\)</p>]]></text>
+      <text><![CDATA[<p>\(-4\leq a\leq 4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Konstante beim Umstellen nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Lösungsmenge einer Ungleichung mit \(\geq\) als Intervall angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t\geq2\)</p>]]></text>
+      <text><![CDATA[<p>\(a\geq 16\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fixkosten null fälschlich als positiv zugelassen</p>]]></text>
+        <text><![CDATA[<p>Wurzel nicht gezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
