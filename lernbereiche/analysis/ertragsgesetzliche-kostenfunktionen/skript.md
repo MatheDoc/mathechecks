@@ -310,7 +310,7 @@ Hängt ein Koeffizient der Kostenfunktion von einer veränderlichen Größe ab, 
 
 ### Kostenkennzahlen in Abhängigkeit von einem Parameter
 
-Velotec plant, die Fertigung zu modernisieren. Je nach Ausbaustufe sinken die Kosten bei großen Stückzahlen unterschiedlich stark. Das Controlling bildet das mit einem Parameter $a$ vor $x^2$ ab:
+Velotecs Kosten hängen von den Produktionsbedingungen ab, die sich ändern können. Das Controlling bildet das mit einem Parameter $a$ vor $x^2$ ab:
 
 $$
 K_a(x)=0{,}5x^3-ax^2+30x+48 \qquad \text{mit } 0 < a\leq\sqrt{45}\approx 6{,}7
@@ -332,7 +332,7 @@ $$
 
 Für $a=6$ liefert das wieder $x_{BM}=6$ ME und $KPU=12$ GE/ME.
 
-**Einfluss des Parameters.** Die Grafik zeigt die variablen Stückkosten für drei Ausbaustufen. Wie bewegt sich der Tiefpunkt, wenn $a$ größer wird?
+**Einfluss des Parameters.** Die Grafik zeigt die variablen Stückkosten für drei Werte von $a$. Wie bewegt sich der Tiefpunkt, wenn $a$ größer wird?
 
 {% include graph.html
    funktionen='[
@@ -371,7 +371,7 @@ Ob eine Kennzahl überhaupt vom Parameter abhängt, zeigt die Stelle, an der er 
 
 Soll das Betriebsminimum zum Beispiel bei 5 ME liegen, folgt aus $x_{BM}=a$ sofort $a=5$.
 
-**Parameterbereich.** Ein Konkurrent bietet Fahrradanhänger für 22 GE/ME an. Für welche Ausbaustufen liegt Velotecs kurzfristige Preisuntergrenze darunter? Zuerst wird die Grenze bestimmt: $30-\frac{a^2}{2}=22$ gilt für $a=4$. Dann wird die Richtung entschieden. Weil die kurzfristige Preisuntergrenze mit wachsendem $a$ sinkt, liegt sie für $a>4$ unter 22 GE/ME. Zusammen mit dem Definitionsbereich gilt das für $4 < a\leq\sqrt{45}$. Ein Testwert bestätigt die Richtung: Für $a=6$ ist $KPU=12<22$.
+**Parameterbereich.** Ein Konkurrent bietet Fahrradanhänger für 22 GE/ME an. Für welche Werte von $a$ liegt Velotecs kurzfristige Preisuntergrenze darunter? Zuerst wird die Grenze bestimmt: $30-\frac{a^2}{2}=22$ gilt für $a=4$. Dann wird die Richtung entschieden. Weil die kurzfristige Preisuntergrenze mit wachsendem $a$ sinkt, liegt sie für $a>4$ unter 22 GE/ME. Zusammen mit dem Definitionsbereich gilt das für $4 < a\leq\sqrt{45}$. Ein Testwert bestätigt die Richtung: Für $a=6$ ist $KPU=12<22$.
 
 Typische Fehler:
 

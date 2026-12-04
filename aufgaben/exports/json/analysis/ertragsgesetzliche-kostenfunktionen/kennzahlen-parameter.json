@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Die Rösterei Bohnenwerk verkauft Espressobohnen auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+29x+31$ und $2\\le a\\le 4$ beschrieben. Der Wert des Parameters $a$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Rösterei Bohnenwerk verkauft Espressobohnen auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+29x+31$ und $2\\le a\\le 4$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum in Abhängigkeit von $a$.",
       "Die kurzfristige Preisuntergrenze soll 12,8 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
@@ -17,7 +17,7 @@
     ]
   },
   {
-    "einleitung": "Die Agrargenossenschaft Elbtal verkauft Speisekartoffeln an den Großhandel, der Preis ergibt sich am Markt. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}2x^3-1{,}2x^2+ax+200$ und $2{,}6\\le a\\le 5{,}9$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Agrargenossenschaft Elbtal verkauft Speisekartoffeln an den Großhandel, der Preis ergibt sich am Markt. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}2x^3-1{,}2x^2+ax+200$ und $2{,}6\\le a\\le 5{,}9$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum.",
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
@@ -34,7 +34,7 @@
     ]
   },
   {
-    "einleitung": "Die Brauerei Hopfenhof verkauft ihr Pils auf einem Markt mit zahlreichen Konkurrenten. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=0{,}1x^3-cx^2+9{,}4x+100$ und $0{,}9\\le c\\le 1{,}6$ beschrieben. Der Wert des Parameters $c$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Brauerei Hopfenhof verkauft ihr Pils auf einem Markt mit zahlreichen Konkurrenten. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=0{,}1x^3-cx^2+9{,}4x+100$ und $0{,}9\\le c\\le 1{,}6$ beschrieben. Der Parameter $c$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
       "Das Betriebsminimum soll bei 6,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "einleitung": "Die Textilfirma Nordfaden produziert Baumwoll-T-Shirts, wie sie auch viele andere Hersteller anbieten. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}2x^3-2{,}4x^2+17x+t$ und $25\\le t\\le 69$ beschrieben. Der Wert des Parameters $t$ hängt von der Miete für die Produktionshalle ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Textilfirma Nordfaden produziert Baumwoll-T-Shirts, wie sie auch viele andere Hersteller anbieten. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}2x^3-2{,}4x^2+17x+t$ und $25\\le t\\le 69$ beschrieben. Der Parameter $t$ gibt die Fixkosten an. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze.",
       "Das Betriebsoptimum soll bei 7,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
@@ -68,273 +68,273 @@
     ]
   },
   {
-    "einleitung": "Die Solaris GmbH verkauft Standard-Solarmodule auf einem stark umkämpften Markt. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}5x^3-ax^2+91x+50$ und $7{,}1\\le a\\le 10$ beschrieben. Der Wert des Parameters $a$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Solaris GmbH verkauft Standard-Solarmodule auf einem stark umkämpften Markt. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=2x^3-ax^2+83x+83$ und $14\\le a\\le 21$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum in Abhängigkeit von $a$.",
-      "Die kurzfristige Preisuntergrenze soll 50,5 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Das Betriebsoptimum soll bei 10 ME liegen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Die kurzfristige Preisuntergrenze soll 51 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Das Betriebsoptimum soll bei 5 ME liegen. Bestimmen Sie den zugehörigen Wert von $a$.",
       "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
     ],
     "antworten": [
-      "{1:MC:~\\( x_{BM}=\\frac{a}{2} \\)~\\( x_{BM}=2a \\)~\\( x_{BM}=\\frac{2}{3}a \\)~=\\( x_{BM}=a \\)}",
-      "{1:NUMERICAL:=9:0,027}",
-      "{1:NUMERICAL:=9,5:0,029}",
+      "{1:MC:~=\\( x_{BM}=\\frac{a}{4} \\)~\\( x_{BM}=\\frac{a}{6} \\)~\\( x_{BM}=\\frac{a}{2} \\)~\\( x_{BM}=\\frac{a}{8} \\)}",
+      "{1:NUMERICAL:=16:0,048}",
+      "{1:NUMERICAL:=16,68:0,05}",
       "{1:MC:~Zunahme~=Abnahme~keine Änderung}",
       "{1:MC:~=Zunahme~Abnahme~keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Spielwaren GmbH Holzwurm verkauft Holzbausteine zum marktüblichen Preis. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=x^3-6x^2+ax+96$ und $12\\le a\\le 26$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Spielwaren GmbH Holzwurm verkauft Holzbausteine zum marktüblichen Preis. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}2x^3-3{,}6x^2+ax+390$ und $22\\le a\\le 53$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum.",
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
       "Die kurzfristige Preisuntergrenze soll 6,5 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Bestimmen Sie die langfristige Preisuntergrenze für $a=22$.",
-      "Geben Sie an, wie sich das Betriebsoptimum verändert, wenn $a$ größer wird."
+      "Bestimmen Sie die langfristige Preisuntergrenze für $a=42$.",
+      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=3:0,1}",
-      "{1:MC:~\\( KPU=9-a \\)~\\( KPU=a-18 \\)~=\\( KPU=a-9 \\)~\\( KPU=a+9 \\)}",
-      "{1:NUMERICAL:=15,5:0,046}",
-      "{1:NUMERICAL:=36,1964:0,109}",
+      "{1:NUMERICAL:=9:0,1}",
+      "{1:MC:~\\( KPU=a+16,2 \\)~\\( KPU=16,2-a \\)~=\\( KPU=a-16,2 \\)~\\( KPU=a-32,4 \\)}",
+      "{1:NUMERICAL:=22,7:0,068}",
+      "{1:NUMERICAL:=58,6571:0,176}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Möbelmanufaktur Lindner verkauft Esstische zum üblichen Marktpreis. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=0{,}2x^3-cx^2+35x+61$ und $2{,}3\\le c\\le 4{,}5$ beschrieben. Der Wert des Parameters $c$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Möbelmanufaktur Lindner verkauft Esstische zum üblichen Marktpreis. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=x^3-cx^2+470x+360$ und $18\\le c\\le 34$ beschrieben. Der Parameter $c$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
-      "Das Betriebsminimum soll bei 6,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Ein Konkurrent bietet das Produkt für 10,8 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
-      "Das Betriebsoptimum soll bei 10 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Das Betriebsminimum soll bei 15 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Ein Konkurrent bietet das Produkt für 274 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Das Betriebsoptimum soll bei 12 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $c$ größer wird."
     ],
     "antworten": [
-      "{1:MC:~=\\( KPU=35-\\frac{5}{4}c^2 \\)~\\( KPU=35+\\frac{5}{4}c^2 \\)~\\( KPU=35-\\frac{5}{2}c^2 \\)~\\( KPU=35-\\frac{5}{2}c \\)}",
-      "{1:NUMERICAL:=2,6:0,01}",
-      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=4,4:0,013}",
-      "{1:NUMERICAL:=3,39:0,01}",
+      "{1:MC:~=\\( KPU=470-\\frac{c^2}{4} \\)~\\( KPU=470+\\frac{c^2}{4} \\)~\\( KPU=470-\\frac{c}{2} \\)~\\( KPU=470-\\frac{c^2}{2} \\)}",
+      "{1:NUMERICAL:=30:0,09}",
+      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=28:0,084}",
+      "{1:NUMERICAL:=21,5:0,065}",
       "{1:MC:~=Zunahme~Abnahme~keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=2x^3-12x^2+38x+t$ und $85\\le t\\le 320$ beschrieben. Der Wert des Parameters $t$ hängt von der Miete für die Produktionshalle ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}1x^3-1{,}5x^2+9{,}9x+t$ und $90\\le t\\le 320$ beschrieben. Der Parameter $t$ gibt die Fixkosten an. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze.",
-      "Das Betriebsoptimum soll bei 5,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
-      "Der Marktpreis beträgt 51,5 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
-      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird.",
-      "Geben Sie an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird."
+      "Das Betriebsoptimum soll bei 14 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
+      "Der Marktpreis beträgt 21,6 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
+      "Geben Sie an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
+      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=20:0,06}",
-      "{1:NUMERICAL:=302,5:0,907}",
-      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=121,5:0,364}",
+      "{1:NUMERICAL:=4,275:0,05}",
+      "{1:NUMERICAL:=254,8:0,764}",
+      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=185,9:0,558}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Mühle Kornblume verkauft Weizenmehl auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}25x^3-ax^2+40x+53$ und $3{,}5\\le a\\le 5{,}4$ beschrieben. Der Wert des Parameters $a$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Mühle Kornblume verkauft Weizenmehl auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=x^3-ax^2+160x+160$ und $12\\le a\\le 21$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum in Abhängigkeit von $a$.",
-      "Die kurzfristige Preisuntergrenze soll 15 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Das Betriebsoptimum soll bei 10 ME liegen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Die kurzfristige Preisuntergrenze soll 111 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Das Betriebsoptimum soll bei 8 ME liegen. Bestimmen Sie den zugehörigen Wert von $a$.",
       "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
     ],
     "antworten": [
-      "{1:MC:~=\\( x_{BM}=2a \\)~\\( x_{BM}=\\frac{4}{3}a \\)~\\( x_{BM}=4a \\)~\\( x_{BM}=a \\)}",
-      "{1:NUMERICAL:=5:0,015}",
-      "{1:NUMERICAL:=4,47:0,013}",
+      "{1:MC:~=\\( x_{BM}=\\frac{a}{2} \\)~\\( x_{BM}=\\frac{a}{4} \\)~\\( x_{BM}=a \\)~\\( x_{BM}=\\frac{a}{3} \\)}",
+      "{1:NUMERICAL:=14:0,042}",
+      "{1:NUMERICAL:=13,5:0,041}",
       "{1:MC:~Zunahme~=Abnahme~keine Änderung}",
       "{1:MC:~=Zunahme~Abnahme~keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}25x^3-7{,}5x^2+ax+47$ und $87\\le a\\le 150$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}5x^3-3x^2+ax+220$ und $7{,}2\\le a\\le 12$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum.",
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
-      "Ein Konkurrent bietet das Produkt für 89,5 GE/ME an. Bestimmen Sie die Werte von $a$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
-      "Bestimmen Sie die langfristige Preisuntergrenze für $a=97$.",
-      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
+      "Ein Konkurrent bietet das Produkt für 7 GE/ME an. Bestimmen Sie die Werte von $a$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Bestimmen Sie die langfristige Preisuntergrenze für $a=8{,}4$.",
+      "Geben Sie an, wie sich das Betriebsoptimum verändert, wenn $a$ größer wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=15:0,1}",
-      "{1:MC:~\\( KPU=56,25-a \\)~\\( KPU=a-112,5 \\)~=\\( KPU=a-56,25 \\)~\\( KPU=a+56,25 \\)}",
-      "$ a $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=145,75:0,437}",
-      "{1:NUMERICAL:=43,8419:0,132}",
+      "{1:NUMERICAL:=3:0,1}",
+      "{1:MC:~\\( KPU=4,5-a \\)~=\\( KPU=a-4,5 \\)~\\( KPU=a-9 \\)~\\( KPU=a+4,5 \\)}",
+      "$ a $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=11,5:0,035}",
+      "{1:NUMERICAL:=43,2751:0,13}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=0{,}25x^3-cx^2+23x+49$ und $2\\le c\\le 4$ beschrieben. Der Wert des Parameters $c$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=0{,}5x^3-cx^2+290x+280$ und $10\\le c\\le 20$ beschrieben. Der Parameter $c$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
-      "Das Betriebsminimum soll bei 6,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Ein Konkurrent bietet das Produkt für 7,79 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
-      "Das Betriebsoptimum soll bei 7 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Das Betriebsminimum soll bei 18,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Ein Konkurrent bietet das Produkt für 218 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Das Betriebsoptimum soll bei 20 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
       "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $c$ größer wird."
     ],
     "antworten": [
-      "{1:MC:~=\\( KPU=23-c^2 \\)~\\( KPU=23-2c \\)~\\( KPU=23+c^2 \\)~\\( KPU=23-2c^2 \\)}",
-      "{1:NUMERICAL:=3,25:0,01}",
-      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=3,9:0,012}",
-      "{1:NUMERICAL:=2,5:0,01}",
+      "{1:MC:~\\( KPU=290+\\frac{c^2}{2} \\)~\\( KPU=290-c \\)~\\( KPU=290-c^2 \\)~=\\( KPU=290-\\frac{c^2}{2} \\)}",
+      "{1:NUMERICAL:=18,5:0,056}",
+      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=12:0,036}",
+      "{1:NUMERICAL:=19,3:0,058}",
       "{1:MC:~Zunahme~=Abnahme~keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Klangwerk AG stellt Bluetooth-Lautsprecher her, die sich kaum von denen anderer Anbieter unterscheiden. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}1x^3-1{,}2x^2+7{,}2x+t$ und $70\\le t\\le 170$ beschrieben. Der Wert des Parameters $t$ hängt von der Miete für die Produktionshalle ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Klangwerk AG stellt Bluetooth-Lautsprecher her, die sich kaum von denen anderer Anbieter unterscheiden. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}1x^3-1{,}8x^2+18x+t$ und $16\\le t\\le 57$ beschrieben. Der Parameter $t$ gibt die Fixkosten an. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze.",
       "Das Betriebsoptimum soll bei 11 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
-      "Der Marktpreis beträgt 13,2 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
+      "Der Marktpreis beträgt 12 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird.",
       "Geben Sie an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=3,6:0,05}",
-      "{1:NUMERICAL:=121:0,363}",
+      "{1:NUMERICAL:=9,9:0,05}",
+      "{1:NUMERICAL:=48,4:0,145}",
+      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=20:0,06}",
+      "{1:MC:~Zunahme~Abnahme~=keine Änderung}",
+      "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
+    ]
+  },
+  {
+    "einleitung": "Die Mühle Kornblume verkauft Weizenmehl auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}1x^3-ax^2+50x+140$ und $1{,}9\\le a\\le 3{,}7$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "fragen": [
+      "Bestimmen Sie das Betriebsminimum in Abhängigkeit von $a$.",
+      "Die kurzfristige Preisuntergrenze soll 33,1 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Das Betriebsoptimum soll bei 20 ME liegen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird.",
+      "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird."
+    ],
+    "antworten": [
+      "{1:MC:~\\( x_{BM}=\\frac{5}{2}a \\)~=\\( x_{BM}=5a \\)~\\( x_{BM}=10a \\)~\\( x_{BM}=\\frac{10}{3}a \\)}",
+      "{1:NUMERICAL:=2,6:0,01}",
+      "{1:NUMERICAL:=3,65:0,011}",
+      "{1:MC:~=Zunahme~Abnahme~keine Änderung}",
+      "{1:MC:~Zunahme~=Abnahme~keine Änderung}"
+    ]
+  },
+  {
+    "einleitung": "Die Textilfirma Nordfaden produziert Baumwoll-T-Shirts, wie sie auch viele andere Hersteller anbieten. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}5x^3-12x^2+ax+35$ und $110\\le a\\le 250$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "fragen": [
+      "Bestimmen Sie das Betriebsminimum.",
+      "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
+      "Die kurzfristige Preisuntergrenze soll 59,5 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Bestimmen Sie die langfristige Preisuntergrenze für $a=150$.",
+      "Geben Sie an, wie sich das Betriebsoptimum verändert, wenn $a$ größer wird."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=12:0,1}",
+      "{1:MC:~=\\( KPU=a-72 \\)~\\( KPU=a-144 \\)~\\( KPU=72-a \\)~\\( KPU=a+72 \\)}",
+      "{1:NUMERICAL:=131,5:0,395}",
+      "{1:NUMERICAL:=80,8883:0,243}",
+      "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
+    ]
+  },
+  {
+    "einleitung": "Die Spielwaren GmbH Holzwurm verkauft Holzbausteine zum marktüblichen Preis. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=0{,}25x^3-cx^2+47x+250$ und $3{,}5\\le c\\le 5{,}6$ beschrieben. Der Parameter $c$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "fragen": [
+      "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
+      "Das Betriebsminimum soll bei 7,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Ein Konkurrent bietet das Produkt für 31 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Das Betriebsoptimum soll bei 12,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $c$ größer wird."
+    ],
+    "antworten": [
+      "{1:MC:~\\( KPU=47-2c \\)~=\\( KPU=47-c^2 \\)~\\( KPU=47-2c^2 \\)~\\( KPU=47+c^2 \\)}",
+      "{1:NUMERICAL:=3,75:0,011}",
+      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=4:0,012}",
+      "{1:NUMERICAL:=4,65:0,014}",
+      "{1:MC:~Zunahme~=Abnahme~keine Änderung}"
+    ]
+  },
+  {
+    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}1x^3-1{,}2x^2+8x+t$ und $31\\le t\\le 87$ beschrieben. Der Parameter $t$ gibt die Fixkosten an. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "fragen": [
+      "Bestimmen Sie die kurzfristige Preisuntergrenze.",
+      "Das Betriebsoptimum soll bei 9 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
+      "Der Marktpreis beträgt 14 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
+      "Geben Sie an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
+      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4,4:0,05}",
+      "{1:NUMERICAL:=48,6:0,146}",
       "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=80:0,24}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Mühle Kornblume verkauft Weizenmehl auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=2x^3-ax^2+150x+41$ und $15\\le a\\le 27$ beschrieben. Der Wert des Parameters $a$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}5x^3-ax^2+13x+68$ und $2\\le a\\le 3{,}9$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum in Abhängigkeit von $a$.",
-      "Die kurzfristige Preisuntergrenze soll 78 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
+      "Die kurzfristige Preisuntergrenze soll 5,78 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
       "Das Betriebsoptimum soll bei 5 ME liegen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird.",
-      "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird."
-    ],
-    "antworten": [
-      "{1:MC:~\\( x_{BM}=\\frac{a}{8} \\)~\\( x_{BM}=\\frac{a}{6} \\)~=\\( x_{BM}=\\frac{a}{4} \\)~\\( x_{BM}=\\frac{a}{2} \\)}",
-      "{1:NUMERICAL:=24:0,072}",
-      "{1:NUMERICAL:=18,36:0,055}",
-      "{1:MC:~=Zunahme~Abnahme~keine Änderung}",
-      "{1:MC:~Zunahme~=Abnahme~keine Änderung}"
-    ]
-  },
-  {
-    "einleitung": "Die Textilfirma Nordfaden produziert Baumwoll-T-Shirts, wie sie auch viele andere Hersteller anbieten. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=2x^3-12x^2+ax+41$ und $25\\le a\\le 62$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
-    "fragen": [
-      "Bestimmen Sie das Betriebsminimum.",
-      "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
-      "Die kurzfristige Preisuntergrenze soll 17 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Bestimmen Sie die langfristige Preisuntergrenze für $a=47$.",
-      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=3:0,1}",
-      "{1:MC:~=\\( KPU=a-18 \\)~\\( KPU=a+18 \\)~\\( KPU=18-a \\)~\\( KPU=a-36 \\)}",
-      "{1:NUMERICAL:=35:0,105}",
-      "{1:NUMERICAL:=41,0577:0,123}",
-      "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
-    ]
-  },
-  {
-    "einleitung": "Die Spielwaren GmbH Holzwurm verkauft Holzbausteine zum marktüblichen Preis. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=0{,}2x^3-cx^2+14x+80$ und $1{,}7\\le c\\le 2{,}7$ beschrieben. Der Wert des Parameters $c$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
-    "fragen": [
-      "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
-      "Das Betriebsminimum soll bei 6,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Ein Konkurrent bietet das Produkt für 9 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
-      "Das Betriebsoptimum soll bei 8 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $c$ größer wird."
-    ],
-    "antworten": [
-      "{1:MC:~=\\( KPU=14-\\frac{5}{4}c^2 \\)~\\( KPU=14+\\frac{5}{4}c^2 \\)~\\( KPU=14-\\frac{5}{2}c \\)~\\( KPU=14-\\frac{5}{2}c^2 \\)}",
-      "{1:NUMERICAL:=2,6:0,01}",
-      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=2:0,01}",
-      "{1:NUMERICAL:=1,95:0,01}",
-      "{1:MC:~Zunahme~=Abnahme~keine Änderung}"
-    ]
-  },
-  {
-    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}5x^3-3x^2+9{,}4x+t$ und $42\\le t\\le 120$ beschrieben. Der Wert des Parameters $t$ hängt von der Miete für die Produktionshalle ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
-    "fragen": [
-      "Bestimmen Sie die kurzfristige Preisuntergrenze.",
-      "Das Betriebsoptimum soll bei 5 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
-      "Der Marktpreis beträgt 27,4 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
-      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird.",
-      "Geben Sie an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=4,9:0,05}",
-      "{1:NUMERICAL:=50:0,15}",
-      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=108:0,324}",
-      "{1:MC:~Zunahme~Abnahme~=keine Änderung}",
-      "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
-    ]
-  },
-  {
-    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}1x^3-ax^2+18x+48$ und $1{,}3\\le a\\le 2$ beschrieben. Der Wert des Parameters $a$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
-    "fragen": [
-      "Bestimmen Sie das Betriebsminimum in Abhängigkeit von $a$.",
-      "Die kurzfristige Preisuntergrenze soll 11,6 GE/ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Das Betriebsoptimum soll bei 10 ME liegen. Bestimmen Sie den zugehörigen Wert von $a$.",
       "Geben Sie an, wie sich die langfristige Preisuntergrenze verändert, wenn $a$ größer wird.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
     ],
     "antworten": [
-      "{1:MC:~\\( x_{BM}=10a \\)~\\( x_{BM}=\\frac{10}{3}a \\)~=\\( x_{BM}=5a \\)~\\( x_{BM}=\\frac{5}{2}a \\)}",
-      "{1:NUMERICAL:=1,6:0,01}",
-      "{1:NUMERICAL:=1,52:0,01}",
+      "{1:MC:~\\( x_{BM}=\\frac{2}{3}a \\)~\\( x_{BM}=2a \\)~=\\( x_{BM}=a \\)~\\( x_{BM}=\\frac{a}{2} \\)}",
+      "{1:NUMERICAL:=3,8:0,011}",
+      "{1:NUMERICAL:=2,28:0,01}",
       "{1:MC:~Zunahme~=Abnahme~keine Änderung}",
       "{1:MC:~=Zunahme~Abnahme~keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Rösterei Bohnenwerk verkauft Espressobohnen auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}25x^3-1{,}5x^2+ax+22$ und $3{,}5\\le a\\le 7{,}7$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Rösterei Bohnenwerk verkauft Espressobohnen auf einem Markt mit vielen Anbietern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_a$ mit $K_a(x)=0{,}2x^3-4{,}8x^2+ax+130$ und $44\\le a\\le 87$ beschrieben. Der Parameter $a$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie das Betriebsminimum.",
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
-      "Ein Konkurrent bietet das Produkt für 1,5 GE/ME an. Bestimmen Sie die Werte von $a$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
-      "Bestimmen Sie die langfristige Preisuntergrenze für $a=5{,}5$.",
+      "Ein Konkurrent bietet das Produkt für 58 GE/ME an. Bestimmen Sie die Werte von $a$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Bestimmen Sie die langfristige Preisuntergrenze für $a=64$.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $a$ größer wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=3:0,1}",
-      "{1:MC:~\\( KPU=a-4,5 \\)~\\( KPU=2,25-a \\)~=\\( KPU=a-2,25 \\)~\\( KPU=a+2,25 \\)}",
-      "$ a $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=3,75:0,011}",
-      "{1:NUMERICAL:=8,6416:0,05}",
+      "{1:NUMERICAL:=12:0,1}",
+      "{1:MC:~\\( KPU=a-57,6 \\)~=\\( KPU=a-28,8 \\)~\\( KPU=a+28,8 \\)~\\( KPU=28,8-a \\)}",
+      "$ a $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=86,8:0,26}",
+      "{1:NUMERICAL:=45,2669:0,136}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=2x^3-cx^2+120x+73$ und $13\\le c\\le 26$ beschrieben. Der Wert des Parameters $c$ hängt von den Energiekosten ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_c$ mit $K_c(x)=x^3-cx^2+200x+96$ und $12\\le c\\le 23$ beschrieben. Der Parameter $c$ beschreibt die Produktionsbedingungen. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
-      "Das Betriebsminimum soll bei 6 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Ein Konkurrent bietet das Produkt für 79,5 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
-      "Das Betriebsoptimum soll bei 5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Das Betriebsminimum soll bei 9,5 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
+      "Ein Konkurrent bietet das Produkt für 136 GE/ME an. Bestimmen Sie die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Das Betriebsoptimum soll bei 8 ME liegen. Bestimmen Sie den zugehörigen Wert von $c$.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $c$ größer wird."
     ],
     "antworten": [
-      "{1:MC:~\\( KPU=120-\\frac{c}{4} \\)~\\( KPU=120+\\frac{c^2}{8} \\)~\\( KPU=120-\\frac{c^2}{4} \\)~=\\( KPU=120-\\frac{c^2}{8} \\)}",
-      "{1:NUMERICAL:=24:0,072}",
-      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=18:0,054}",
-      "{1:NUMERICAL:=17,08:0,051}",
+      "{1:MC:~\\( KPU=200-\\frac{c^2}{2} \\)~\\( KPU=200-\\frac{c}{2} \\)~=\\( KPU=200-\\frac{c^2}{4} \\)~\\( KPU=200+\\frac{c^2}{4} \\)}",
+      "{1:NUMERICAL:=19:0,057}",
+      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=16:0,048}",
+      "{1:NUMERICAL:=14,5:0,044}",
       "{1:MC:~=Zunahme~Abnahme~keine Änderung}"
     ]
   },
   {
-    "einleitung": "Die Klangwerk AG stellt Bluetooth-Lautsprecher her, die sich kaum von denen anderer Anbieter unterscheiden. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}1x^3-0{,}9x^2+4x+t$ und $220\\le t\\le 680$ beschrieben. Der Wert des Parameters $t$ hängt von der Miete für die Produktionshalle ab. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Klangwerk AG stellt Bluetooth-Lautsprecher her, die sich kaum von denen anderer Anbieter unterscheiden. Die Kosten werden durch die ertragsgesetzliche Kostenfunktion $K_t$ mit $K_t(x)=0{,}25x^3-1{,}5x^2+3{,}8x+t$ und $190\\le t\\le 420$ beschrieben. Der Parameter $t$ gibt die Fixkosten an. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
     "fragen": [
       "Bestimmen Sie die kurzfristige Preisuntergrenze.",
-      "Das Betriebsoptimum soll bei 14 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
-      "Der Marktpreis beträgt 44,5 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
+      "Das Betriebsoptimum soll bei 9 ME liegen. Bestimmen Sie den zugehörigen Wert von $t$.",
+      "Der Marktpreis beträgt 48,8 GE/ME. Bestimmen Sie die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
       "Geben Sie an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
       "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=1,975:0,05}",
-      "{1:NUMERICAL:=372,4:1,117}",
-      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=472,5:1,417}",
+      "{1:NUMERICAL:=1,55:0,05}",
+      "{1:NUMERICAL:=243:0,729}",
+      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=350:1,05}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]

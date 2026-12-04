@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/06-kennzahlen-parameter.html
 ---
-Die Kosten eines Unternehmens hängen von den Energiekosten ab und werden durch die ertragsgesetzliche Kostenfunktion $K_a(x)=x^3-ax^2+75x+128$ mit $0<a\le 15$ beschrieben ($x$ in ME, Kosten in GE).
+Die Kosten eines Unternehmens werden durch die ertragsgesetzliche Kostenfunktion $K_a(x)=x^3-ax^2+75x+128$ mit $0<a\le 15$ beschrieben ($x$ in ME, Kosten in GE). Der Parameter $a$ beschreibt die Produktionsbedingungen.
 
 - Funktionen aufstellen
 

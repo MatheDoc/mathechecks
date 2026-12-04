@@ -26,6 +26,7 @@ Betriebsoptimum (Gleichung dritten Grades) numerisch.
 
 from __future__ import annotations
 
+from collections import Counter
 import math
 import random
 from dataclasses import dataclass
@@ -63,11 +64,14 @@ EINFLUSS = {
     "L": {BM: GLEICH, KPU: ZUNAHME, BO: GLEICH, LPU: ZUNAHME, XW: GLEICH},
     "F": {BM: GLEICH, KPU: GLEICH, BO: ZUNAHME, LPU: ZUNAHME, XW: GLEICH},
 }
-GRUND = {
-    "Q": "von den Energiekosten",
-    "L": "von den Rohstoffpreisen",
-    "F": "von der Miete für die Produktionshalle",
+# Bedeutung des Parameters bewusst allgemein: Bei Q senkt ein größerer Wert die Kosten,
+# ein konkreter Kostentreiber (z. B. Energiepreis) passte sachlich nicht.
+BEDEUTUNG = {
+    "Q": "Der Parameter ${sym}$ beschreibt die Produktionsbedingungen.",
+    "L": "Der Parameter ${sym}$ beschreibt die Produktionsbedingungen.",
+    "F": "Der Parameter ${sym}$ gibt die Fixkosten an.",
 }
+MAX_BO_WIEDERHOLUNG = 2  # gleiche vorgegebene Menge im Betriebsoptimum höchstens so oft je Batch
 
 
 def _f(value) -> Fraction:
@@ -233,8 +237,8 @@ def _basis(rng: random.Random, art: str, sym: str) -> _Schar | None:
 
 # ── Fragen: jede liefert (frage, antwort) oder None ───────────────────────────
 
-def _neu_belegt() -> dict:
-    return {"a": set(), "x": set(), "thema": set()}
+def _neu_belegt(bo_genutzt: Counter) -> dict:
+    return {"a": set(), "x": set(), "thema": set(), "bo_genutzt": bo_genutzt, "bo_x0": None}
 
 
 def _f_bm_term(s: _Schar, rng, belegt):
@@ -382,7 +386,10 @@ def _f_param_bo(s: _Schar, rng, belegt):
         a = _a_aus_bo(s, x0)
         if not s.im_bereich(a) or a in belegt["a"] or x0 in belegt["x"]:
             continue
+        if belegt["bo_genutzt"][x0] >= MAX_BO_WIEDERHOLUNG:
+            continue
         assert abs(s.bo(a) - float(x0)) < 1e-6
+        belegt["bo_x0"] = x0
         belegt["a"].add(a)
         belegt["x"].add(x0)
         belegt["thema"].add(BO)
@@ -498,7 +505,7 @@ def _einleitung(s: _Schar, szenario) -> str:
     return (
         f"{szenario.satz('polypol')} Die Kosten werden durch die ertragsgesetzliche Kostenfunktion "
         f"$K_{sym}$ mit $K_{sym}(x)={term}$ und ${bereich}$ beschrieben. "
-        f"Der Wert des Parameters ${sym}$ hängt {GRUND[s.art]} ab. "
+        f"{BEDEUTUNG[s.art].replace('{sym}', sym)} "
         "Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. "
         "Runden Sie auf zwei Nachkommastellen."
     )
@@ -520,6 +527,7 @@ class ErtragsgesetzlicheKostenKennzahlenParameterGenerator(TaskGenerator):
         anzahl = {art: 0 for art in EINFLUSS}
         tasks: list[Task] = []
         used: set = set()
+        bo_genutzt: Counter = Counter()
 
         while len(tasks) < count:
             index = len(tasks)
@@ -533,7 +541,7 @@ class ErtragsgesetzlicheKostenKennzahlenParameterGenerator(TaskGenerator):
                 key = (art, schar.k3, schar.k2, schar.k1, schar.k0)
                 if key in used:
                     continue
-                belegt = _neu_belegt()
+                belegt = _neu_belegt(bo_genutzt)
                 teile = []
                 for frage in auswahl:
                     ergebnis = frage(schar, rng, belegt)
@@ -542,6 +550,8 @@ class ErtragsgesetzlicheKostenKennzahlenParameterGenerator(TaskGenerator):
                     teile.append(ergebnis)
                 if len(teile) == len(auswahl):
                     used.add(key)
+                    if belegt["bo_x0"] is not None:
+                        bo_genutzt[belegt["bo_x0"]] += 1
                     break
             else:
                 raise ValueError(f"Keine passende Schar für Variante {art}.")
