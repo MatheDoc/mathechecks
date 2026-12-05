@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lernformate – Prototyp</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/bausteine.css">
+<script>
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('lf-proto-v1') || '{}');
+      if (s.theme === 'light') document.documentElement.classList.add('light');
+    } catch (e) {}
+  })();
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+    svg: { fontCache: 'global' },
+    startup: { typeset: false }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/bausteine-1.js"></script>
+<script defer src="js/bausteine-2.js"></script>
+<script defer src="js/bausteine-3.js"></script>
+<script defer src="js/formate-1.js"></script>
+<script defer src="js/formate-2.js"></script>
+<script defer src="js/formate-3.js"></script>
+<script defer src="js/player.js"></script>
+<script defer src="js/hub.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="toasts" aria-live="polite"></div>
+</body>
+</html>
