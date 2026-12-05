@@ -444,7 +444,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In welcher Reihenfolge werden die Größen für \(PR\) subtrahiert?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(KR=50\) GE und \(PR=12\) GE. Ist die Konsumentenrente mehr als 4-mal so groß wie die Produzentenrente?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Umsatz minus Angebotsbereitschaft</p>]]></text>
+      <text><![CDATA[<p>Ja, denn \(4\cdot 12=48<50\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Angebotsbereitschaft minus Umsatz</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(50-12=38<48\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtraktionsreihenfolge der Produzentenrente vertauscht</p>]]></text>
+        <text><![CDATA[<p>Differenz statt Vielfaches verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zahlungsbereitschaft minus Umsatz</p>]]></text>
+      <text><![CDATA[<p>Nein, denn \(4\cdot 50=200>12\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Reihenfolge der Konsumentenrente statt der Produzentenrente gewählt</p>]]></text>
+        <text><![CDATA[<p>Vielfaches der falschen Rente gebildet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Umsatz minus Zahlungsbereitschaft</p>]]></text>
+      <text><![CDATA[<p>Ohne \(x_G\) und \(p_G\) nicht entscheidbar.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produzentenrente fälschlich mit der Nachfrageseite gebildet</p>]]></text>
+        <text><![CDATA[<p>nicht erkannt, dass der Vergleich nur die beiden Renten braucht</p>]]></text>
       </feedback>
     </answer>
   </question>

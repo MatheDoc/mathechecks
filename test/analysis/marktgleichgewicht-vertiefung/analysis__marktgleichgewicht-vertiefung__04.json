@@ -113,17 +113,17 @@
             ]
         },
         {
-            "frage": "In welcher Reihenfolge werden die Größen für \\(PR\\) subtrahiert?",
+            "frage": "Es gilt \\(KR=50\\) GE und \\(PR=12\\) GE. Ist die Konsumentenrente mehr als 4-mal so groß wie die Produzentenrente?",
             "antworten": [
-                "Umsatz minus Angebotsbereitschaft",
-                "Angebotsbereitschaft minus Umsatz",
-                "Zahlungsbereitschaft minus Umsatz",
-                "Umsatz minus Zahlungsbereitschaft"
+                "Ja, denn \\(4\\cdot 12=48<50\\).",
+                "Nein, denn \\(50-12=38<48\\).",
+                "Nein, denn \\(4\\cdot 50=200>12\\).",
+                "Ohne \\(x_G\\) und \\(p_G\\) nicht entscheidbar."
             ],
             "fehler": [
-                "Subtraktionsreihenfolge der Produzentenrente vertauscht",
-                "Reihenfolge der Konsumentenrente statt der Produzentenrente gewählt",
-                "Produzentenrente fälschlich mit der Nachfrageseite gebildet"
+                "Differenz statt Vielfaches verglichen",
+                "Vielfaches der falschen Rente gebildet",
+                "nicht erkannt, dass der Vergleich nur die beiden Renten braucht"
             ]
         },
         {

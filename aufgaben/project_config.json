@@ -665,6 +665,17 @@
             ]
         },
         {
+            "generator": "analysis.marktgleichgewicht_vertiefung.parameter",
+            "seed": 1311,
+            "targets": [
+                {
+                    "gebiet": "analysis",
+                    "lernbereich": "marktgleichgewicht-vertiefung",
+                    "sammlung": "parameter"
+                }
+            ]
+        },
+        {
             "generator": "lineare_algebra.lineare_gleichungssysteme.rangkriterium",
             "seed": 4011,
             "targets": [

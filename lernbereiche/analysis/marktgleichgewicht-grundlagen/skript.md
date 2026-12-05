@@ -1,7 +1,7 @@
 ﻿---
 layout: module
 title: "Marktgleichgewicht erklärt – Gleichgewichtspreis und -menge berechnen"
-description: "Marktgleichgewicht erklärt: Angebots- und Nachfragefunktion, Gleichgewichtspreis und -menge berechnen, Marktsituationen deuten – mit Beispielen."
+description: "Marktgleichgewicht erklärt: Angebots- und Nachfragefunktion, Gleichgewichtspreis und -menge graphisch und rechnerisch bestimmen, Nachfrage- und Angebotsüberschuss bei festgelegtem Preis – mit interaktivem Widget und Beispielen."
 page_context: Lernbereich
 nav: dashboard
 body_class: page-module
@@ -16,159 +16,127 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/skript.html
 
 ## Einführung
 
-Auf einem Markt treffen Anbieter und Nachfrager zusammen. Ihr Verhalten lässt sich mithilfe mathematischer Funktionen modellieren. In Abhängigkeit von der Menge $x$ betrachten wir folgende Preisfunktionen:
+Zu welchem Preis werden Fahrradhelme verkauft? Kein einzelner Hersteller legt ihn fest. Auf dem Markt für Fahrradhelme gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Der Preis entsteht dort, wo die Wünsche beider Seiten zusammenpassen. Um das zu beschreiben, betrachten wir zwei Funktionen, beide in Abhängigkeit von der Menge $x$.
 
-### Die Nachfragefunktion
+Die **Nachfragefunktion** $p_N$ gibt an, zu welchem Preis die Konsumenten insgesamt die Menge $x$ kaufen. Für den Helmmarkt gilt das Modell
 
-Die Nachfragefunktion $p_N(x)$ gibt an, wie hoch der Preis in Geldeinheiten (GE) pro nachgefragter Mengeneinheit (ME) ist. Da es keine negativen Preise geben kann, gilt stets $p_N(x)\geq0$. Weil die nachgefragte Menge in der Regel nur dann steigt, wenn der Preis sinkt, ist die Nachfragefunktion monoton fallend.
+$$
+p_N(x)=-0{,}12x+360.
+$$
 
-### Die Angebotsfunktion
+Je niedriger der Preis, desto mehr Helme werden gekauft: $p_N$ ist monoton fallend. Die **Angebotsfunktion** $p_A$ gibt an, zu welchem Preis die Produzenten insgesamt die Menge $x$ anbieten:
 
-Die Angebotsfunktion $p_A(x)$ gibt an, wie hoch der Preis in Geldeinheiten (GE) pro angebotener Mengeneinheit (ME) ist. Auch hier gilt $p_A(x)\geq0$, da negative Preise nicht sinnvoll sind. Da Produzenten nur dann bereit sind, mehr anzubieten, wenn der Preis steigt, ist die Angebotsfunktion monoton steigend.
+$$
+p_A(x)=0{,}04x+40.
+$$
 
-## Kennzahlen
+Je höher der Preis, desto mehr Helme lohnt es sich herzustellen: $p_A$ ist monoton steigend.
 
-Das Zusammenspiel von Nachfrage- und Angebotsfunktion wird mit Hilfe folgender Kennzahlen beschrieben und analysiert.
+Dabei ist $x$ die Anzahl der Helme und $p_N(x)$ bzw. $p_A(x)$ der Preis pro Helm in €. So bedeutet $p_N(1000)=240$: Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt. In Aufgaben werden Mengen oft allgemein in Mengeneinheiten (ME) und Beträge in Geldeinheiten (GE) angegeben, Preise dann in GE/ME. Hier ist einfach 1 ME = 1 Helm und 1 GE = 1 €. Mengen und Preise sind nie negativ. Die Funktionen werden deshalb nur für $x\geq 0$ und nur dort betrachtet, wo ihre Werte nicht negativ sind.
 
-|Kennzahl| Symbol | Beschreibung| Definition|
+## Marktgleichgewicht
+
+Aus den beiden Funktionen lassen sich Kennzahlen ablesen und berechnen, die den Markt beschreiben. Die wichtigste ist das Marktgleichgewicht.
+
+### Kennzahlen graphisch bestimmen
+
+Im Diagramm des Helmmarkts sind die Graphen von $p_N$ und $p_A$ Geraden. Die Kennzahlen des Marktes sind besondere Punkte dieser Geraden:
+
+| Kennzahl | Symbol | Bedeutung | im Graphen |
 |---|---|---|---|
-|Gleichgewichtsmenge| $x_G$| Menge, bei der nachgefragter und angebotener Preis gleich sind| Schnittstelle von $p_N$ und $p_A$|
-|Gleichgewichtspreis| $p_G$| Preis, bei der nachgefragte und angebotene Menge gleich sind| y-Wert des Schnittpunkts von $p_N$ und $p_A$|
-|Höchstpreis| $p_H$| Maximaler Preis, den ein Konsument zu zahlen bereit ist| y-Achsenabschnitt von $p_N$|
-|Sättigungsmenge| $x_S$| Absatzmenge, bei der trotz Preis null keine Nachfrage mehr besteht| Nullstelle von $p_N$|
-|Mindestangebotspreis| $p_M$| Preis, ab dem Produzenten bereits, das Produkt anzubieten| y-Achsenabschnitt von $p_A$|
-|Umsatz im Marktgleichgewicht| $U_G$| Gesamtumsatz, wenn auf dem Markt die Gleichgewichtsmenge zum Gleichgewichtspreis gehandelt wird| Produkt aus $x_G$ und $p_G$|
+| Höchstpreis | $p_H$ | Zu diesem oder einem höheren Preis kauft niemand mehr. | $y$-Achsenabschnitt von $p_N$ |
+| Sättigungsmenge | $x_S$ | Mehr wird nicht nachgefragt, selbst wenn das Produkt verschenkt würde. | Nullstelle von $p_N$ |
+| Mindestangebotspreis | $p_M$ | Erst über diesem Preis bieten die Produzenten überhaupt an. | $y$-Achsenabschnitt von $p_A$ |
+| Gleichgewichtsmenge | $x_G$ | Menge, bei der angebotene und nachgefragte Menge übereinstimmen | $x$-Koordinate des Schnittpunkts von $p_N$ und $p_A$ |
+| Gleichgewichtspreis | $p_G$ | Preis, der sich im Marktgleichgewicht bildet | $y$-Koordinate des Schnittpunkts von $p_N$ und $p_A$ |
+| Umsatz im Marktgleichgewicht | $U_G$ | Betrag, den die Konsumenten im Gleichgewicht insgesamt bezahlen | Rechteck mit den Seiten $x_G$ und $p_G$ |
 
+Warum stellt sich gerade der Schnittpunkt ein? Liegt der Preis darüber, wollen die Produzenten mehr verkaufen, als gekauft wird. Sie bleiben auf Helmen sitzen und senken den Preis. Liegt er darunter, wollen mehr Konsumenten kaufen, als Helme da sind, und der Preis steigt. Nur im Schnittpunkt passen beide Seiten zusammen.
 
+Das Widget zeigt den Helmmarkt. Mit den Reglern verschiebst du die Kennzahlen, aus denen die beiden Geraden entstehen.
 
-## Graphische Darstellungen
+- Lies das Marktgleichgewicht ab. Wie viele Helme werden verkauft, und was kostet ein Helm?
+- Viele Menschen wollen plötzlich einen Helm, der Höchstpreis steigt. Wohin wandert das Marktgleichgewicht?
+- Die Herstellung wird teurer, der Mindestangebotspreis steigt. Was passiert jetzt mit Gleichgewichtsmenge und Gleichgewichtspreis?
+- Stelle einen Mindestangebotspreis ein, der über dem Höchstpreis liegt. Warum gibt es dann kein Marktgleichgewicht?
+
+{% include widgets/widget-marktgleichgewicht.html id="mg-graphisch" ph=360 xs=3000 pm=40 m=0.04 xmax=5000 ymax=500 einheit_x="Helme" einheit_p="€" einheit_u="€" xachse="Menge x in Helmen" yachse="Preis p in €" %}
+
+Im Ausgangszustand schneiden sich die Geraden bei $x_G=2000$ und $p_G=120$: Es werden 2 000 Helme zu je 120 € verkauft. Steigt der Höchstpreis, verschiebt sich die Nachfragegerade nach oben, und Gleichgewichtsmenge und Gleichgewichtspreis steigen beide. Steigt der Mindestangebotspreis, verschiebt sich die Angebotsgerade nach oben: Der Preis steigt, die Menge sinkt. Liegt der Mindestangebotspreis über dem Höchstpreis, verlangen die Produzenten mehr, als irgendein Konsument zahlen will, und es kommt kein Handel zustande.
+
+Der **Umsatz im Marktgleichgewicht** ist Menge mal Preis, $U_G=x_G\cdot p_G$. Im Graphen ist er die Fläche des Rechtecks zwischen den Achsen und dem Gleichgewichtspunkt. Beim Helmmarkt sind das $2000\cdot 120=240\,000$ €. Das ist zugleich der Erlös aller Produzenten zusammen.
+
+Typische Fehler beim Ablesen:
+
+- Beim Gleichgewichtspunkt die Koordinaten vertauschen: Die Menge steht auf der $x$-Achse, der Preis auf der $y$-Achse.
+- Höchstpreis und Mindestangebotspreis verwechseln: Der Höchstpreis gehört zur fallenden Nachfragegeraden, der Mindestangebotspreis zur steigenden Angebotsgeraden.
+- Die Sättigungsmenge als Schnittpunkt mit der Angebotsgeraden ablesen statt als Nullstelle von $p_N$.
 
 {% include check-anker.html nummer="1" %}
 
+### Kennzahlen berechnen
 
-## Berechnungen
+Aus dem Graphen lassen sich die Kennzahlen nur ungefähr ablesen. Mit den Funktionstermen werden sie genau berechnet. Jede Kennzahl gehört zu einem mathematischen Ansatz:
+
+| Kennzahl | Ansatz | beim Helmmarkt |
+|---|---|---|
+| Höchstpreis $p_H$ | $p_N(0)$ berechnen | $360$ € |
+| Sättigungsmenge $x_S$ | $p_N(x)=0$ nach $x$ lösen | $3000$ Helme |
+| Mindestangebotspreis $p_M$ | $p_A(0)$ berechnen | $40$ € |
+| Gleichgewichtsmenge $x_G$ | $p_N(x)=p_A(x)$ nach $x$ lösen | $2000$ Helme |
+| Gleichgewichtspreis $p_G$ | $x_G$ in $p_N$ oder $p_A$ einsetzen | $120$ € |
+| Umsatz $U_G$ | $x_G\cdot p_G$ berechnen | $240\,000$ € |
+
+Bei linearen Funktionen genügen dafür lineare Gleichungen. Beim Gleichgewicht werden die beiden Terme gleichgesetzt, weil im Schnittpunkt beide Funktionen denselben Preis liefern. Den Gleichgewichtspreis darf man in $p_N$ oder in $p_A$ berechnen, beide ergeben denselben Wert. Das ist zugleich eine Probe: Beim Helmmarkt gilt $p_N(2000)=p_A(2000)=120$.
+
+Ein Ergebnis wird immer mit Einheit und im Sachzusammenhang angegeben. „$x_S=3000$“ allein reicht nicht. Gemeint ist: Selbst wenn Helme verschenkt würden, würden höchstens 3 000 Helme nachgefragt.
+
+„Der Höchstpreis ist der höchste Preis, den die Produzenten verlangen.“ Stimmt das? Nein. Der Höchstpreis gehört zur Nachfrage: Es ist der Preis, ab dem kein Konsument mehr kauft. Die Produzenten würden zu diesem Preis gern verkaufen, finden aber keine Käufer.
+
+Typische Fehler beim Rechnen:
+
+- Bei der Sättigungsmenge $p_N(0)$ statt $p_N(x)=0$ berechnen.
+- Beim Gleichgewichtspreis die Gleichgewichtsmenge angeben, obwohl nach dem Preis gefragt ist.
+- Beim Umformen mit negativer Steigung das Vorzeichen verlieren.
 
 {% include check-anker.html nummer="2" %}
 
+## Staatlich festgelegter Preis
 
-## Marktsituationen
+Greift der Staat in den Markt ein und legt einen Preis fest, bildet sich kein Marktgleichgewicht mehr. Angebot und Nachfrage passen dann nicht zusammen.
 
-Liegt ein vollkommener Markt mit Polypol auf der Anbieter- und Nachfragerseite vor, so stellt sich ein Marktgleichgewicht ein. Externe Einflüsse können jedoch zu einem Marktungleichgewicht führen.
+### Nachfrage- und Angebotsüberschuss bestimmen
 
-### Marktgleichgewicht
+Angenommen, die Politik will Fahrradhelme für alle erschwinglich machen und legt für den Helmmarkt einen Preis von $P=90$ € pro Helm fest. Das liegt unter dem Gleichgewichtspreis von $120$ €. Was schätzt du: Werden zu diesem Preis mehr Helme gekauft oder verkauft?
 
-Der im vorherigen Abschnitt behandelte Fall: Im Marktgleichgewicht stimmen angebotene und nachgefragte Menge überein. Der Preis und die Menge werden durch das Zusammenspiel von Angebot und Nachfrage bestimmt.
+Zu einem festgelegten Preis $P$ gehören zwei verschiedene Mengen:
 
-### Marktungleichgewicht: Nachfrageüberschuss
+- Die **nachgefragte Menge** $x_N$ ist die Lösung von $p_N(x)=P$. So viel wollen die Konsumenten zu diesem Preis kaufen.
+- Die **angebotene Menge** $x_A$ ist die Lösung von $p_A(x)=P$. So viel wollen die Produzenten zu diesem Preis verkaufen.
 
-Ein äußerer Eingriff, hier die Festlegung eines **Höchstpreises**, kann ein Ungleichgewicht verursachen. Das folgende Diagramm zeigt die Situation bei einem Höchstpreis $p_H$ von 20 GE.
+Im Diagramm schneidet die waagerechte Gerade $p=P$ die beiden Graphen an verschiedenen Stellen. Beim Helmmarkt werden zum Preis von $90$ € $x_N=2250$ Helme nachgefragt, aber nur $x_A=1250$ Helme angeboten. Der günstige Preis lockt mehr Käufer an, aber weniger Hersteller lohnt sich die Produktion. Es entsteht ein **Nachfrageüberschuss** von $x_N-x_A=1000$ Helmen. Verkauft werden können nur die angebotenen 1 250 Helme, 1 000 Kaufwünsche bleiben offen.
 
-{% include graph.html
-   funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"-2*x+42", "beschreibung":"Nachfragefunktion"},
-    {"name":"p<sub>A</sub>(x)", "term":"1.5x+14", "beschreibung":"Angebotsfunktion"},
-    {"name":"p<sub>H</sub>", "term":"20", "beschreibung":"Höchstpreis"}
-   ]'
-    punkte='[
-     {"x":4,"y":20,"text":"Angebotene Menge bei Höchstpreis"},
-     {"x":11,"y":20,"text":"Nachgefragte Menge bei Höchstpreis"}
-   ]'
-   titel="Nachfrageüberhang"
-   xachse="Menge x in ME"
-   yachse="Betrag y in GE"
-   xmin=-0.2
-   xmax=22
-   ymin=-1
-   ymax=50
-%}
+Liegt der festgelegte Preis über dem Gleichgewichtspreis, ist es umgekehrt. Bei $P=180$ € würden $3500$ Helme angeboten, aber nur $1500$ nachgefragt: ein **Angebotsüberschuss** von $x_A-x_N=2000$ Helmen. Solche Mindestpreise kommen zum Beispiel bei Agrarprodukten vor.
 
-Am Diagramm können wir erkennen, dass bei einem Höchstpreis von 20 GE die angebotene Menge bei 4 ME liegt und die nachgefragte Menge bei 11 ME. Es entsteht somit ein Nachfrageüberschuss von $11 - 4 = 7$ ME.
+Probiere es im Widget aus. Der Regler $P$ stellt den festgelegten Preis ein, die orange Strecke auf der Preisgeraden ist der Überschuss.
 
-Dieser Überschuss ist leicht nachvollziehbar: Der künstlich gesenkte Preis führt dazu, dass weniger Produzenten bereit sind, das Produkt anzubieten, während mehr Konsumenten bereit sind, es zu kaufen.
+- Schiebe $P$ von unten nach oben über den Gleichgewichtspreis. Wann wechselt die Art des Überschusses?
+- Bei welchem Preis verschwindet der Überschuss?
+- Stelle $P$ über den Höchstpreis. Wie groß ist jetzt die nachgefragte Menge?
+- Das graue Rechteck ist der Umsatz, der beim Preis $P$ tatsächlich erzielt wird. Wie verändert er sich gegenüber dem blassen Rechteck des Gleichgewichtsumsatzes?
 
-Die entsprechende Rechnung sieht wie folgt aus. Im Diagramm abgebildet sind die Nachfragefunktion $p_N(x) = -2x + 42$ und die Angebotsfunktion $p_A(x) = 1{,}5x + 14$. Wir berechnen nun die nachgefragte Menge:
+{% include widgets/widget-marktgleichgewicht.html id="mg-preis" preis="true" start_p=90 ph=360 xs=3000 pm=40 m=0.04 xmax=5000 ymax=500 einheit_x="Helme" einheit_p="€" einheit_u="€" xachse="Menge x in Helmen" yachse="Preis p in €" %}
 
-$$
-\begin{align*}
--2x + 42 &= 20 \quad | -42\\
--2x &= -22 \quad | :(-2)\\
-x &= 11
-\end{align*}
-$$
+Der Überschuss verschwindet genau beim Gleichgewichtspreis, denn dort sind angebotene und nachgefragte Menge gleich. Daraus ergibt sich eine einfache Regel: Ein Preis unter $p_G$ führt zu einem Nachfrageüberschuss, ein Preis über $p_G$ zu einem Angebotsüberschuss. Liegt $P$ über dem Höchstpreis, kauft niemand, die nachgefragte Menge ist dann $0$.
 
-und die angebotene Menge:
+„Bei einem Nachfrageüberschuss wird mehr verkauft als im Gleichgewicht.“ Stimmt das? Nein. Verkauft wird höchstens, was angeboten wird. Beim Helmmarkt sind das bei $P=90$ nur 1 250 statt 2 000 Helme im Gleichgewicht.
 
-$$
-\begin{align*}
-1{,}5x + 14 &= 20 \quad | -14\\
-1{,}5x &= 6 \quad | :1{,}5\\
-x &= 4.
-\end{align*}
-$$
+Deshalb bestimmt immer die kleinere der beiden Mengen den **tatsächlichen Umsatz**: Gehandelt wird nur, was angeboten *und* nachgefragt wird. Bei $P=90$ sind das $1250\cdot 90=112\,500$ € statt $240\,000$ € im Gleichgewicht. Bei $P=180$ werden nur $1500$ Helme verkauft, der Umsatz beträgt $1500\cdot 180=270\,000$ €. Er ist hier sogar höher als im Gleichgewicht, aber 2 000 angebotene Helme bleiben liegen.
 
-Bei einem Preis von 20 GE werden also 11 ME nachgefragt und 4 ME angeboten. Es ergibt sich ein Nachfrageüberschuss von 7 ME.
+Typische Fehler:
 
-Da auf dem Markt zu einem Preis von 20 GE nur 4 ME angeboten werden, beträgt der realisierte Umsatz
-
-$$
-4 \cdot 20 = 80 \text{ GE}.
-$$
-
-### Marktungleichgewicht: Angebotsüberschuss
-
-Ein äußerer Eingriff, hier die Festlegung eines **Mindestpreises**, kann ein Ungleichgewicht verursachen. Das folgende Diagramm zeigt die Situation bei einem Mindestpreis $p_M$ von 35 GE.
-
-{% include graph.html
-   funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"-2*x+42", "beschreibung":"Nachfragefunktion"},
-    {"name":"p<sub>A</sub>(x)", "term":"1.5x+14", "beschreibung":"Angebotsfunktion"},
-    {"name":"p<sub>M</sub>", "term":"35", "beschreibung":"Mindestpreis"}
-   ]'
-    punkte='[
-     {"x":14,"y":35,"text":"Angebotene Menge bei Mindestpreis"},
-     {"x":3.5,"y":35,"text":"Nachgefragte Menge bei Mindestpreis"}
-   ]'
-   titel="Nachfrageüberhang"
-   xachse="Menge x in ME"
-   yachse="Betrag y in GE"
-   xmin=-0.2
-   xmax=22
-   ymin=-1
-   ymax=50
-%}
-
-Am Diagramm können wir erkennen, dass bei einem Mindestpreis von 35 GE die angebotene Menge bei 14 ME liegt und die nachgefragte Menge bei 3,5 ME. Es entsteht somit ein Angebotsüberschuss von $14 - 3{,}5 = 10{,}5$ ME.
-
-Dieser Überschuss ist leicht nachvollziehbar: Der künstlich erhöte Preis führt dazu, dass mehr Produzenten bereit sind, das Produkt anzubieten, während weniger Konsumenten bereit sind, es zu kaufen.
-
-Die entsprechende Rechnung sieht wie folgt aus. Im Diagramm abgebildet sind die Nachfragefunktion $p_N(x) = -2x + 42$ und die Angebotsfunktion $p_A(x) = 1{,}5x + 14$. Wir berechnen nun die nachgefragte Menge:
-
-$$
-\begin{align*}
--2x + 42 &= 35 \quad | -42\\
--2x &= -7 \quad | :(-2)\\
-x &= 3{,}5
-\end{align*}
-$$
-
-und die angebotene Menge:
-
-$$
-\begin{align*}
-1{,}5x + 14 &= 35 \quad | -14\\
-1{,}5x &= 21 \quad | :1{,}5\\
-x &= 14.
-\end{align*}
-$$
-
-Bei einem Preis von 35 GE werden also 3,5 ME nachgefragt und 14 ME angeboten. Es ergibt sich ein Angebotsüberschuss von 10,5 ME.
-
-Da auf dem Markt zu einem Preis von 35 GE nur 3,5 ME nachgefragt werden, beträgt der realisierte Umsatz
-
-$$
-3{,}5 \cdot 35 = 122{,}5 \text{ GE}.
-$$
+- Die beiden Mengen in der falschen Funktion bestimmen: Die nachgefragte Menge kommt aus $p_N$, die angebotene aus $p_A$.
+- Die Art des Überschusses vertauschen. Ein Nachfrageüberschuss heißt: Es wird mehr nachgefragt als angeboten.
+- Den Überschuss als Preisdifferenz angeben. Er ist eine Menge, hier eine Anzahl von Helmen.
 
 {% include check-anker.html nummer="3" %}
-
-

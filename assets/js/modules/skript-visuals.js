@@ -13,6 +13,7 @@ import { berechneTilgungsplan, buildTilgungsplanFigure } from "../visuals/tilgun
 import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinseszins-herleitung.js";
 import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261024-gesamtabsatz";
 import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261025-abschoepfung";
+import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261205-mg-einheiten";
 import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261127-venn";
 import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261128-oekonomie9";
 import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261201-hypothesentest";
@@ -1190,6 +1191,112 @@ function initAbschoepfungWidgets(root) {
     });
 }
 
+/* ---- Marktgleichgewicht mit linearen Funktionen ---- */
+function initMarktgleichgewichtWidgets(root) {
+    const zahl = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const f2 = (n) => zahl.format(n);
+    const steigung = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
+
+    root.querySelectorAll(".mg-widget").forEach((widget) => {
+        if (widget.dataset.bound === "true") return;
+        widget.dataset.bound = "true";
+
+        const ds = widget.dataset;
+        const q = (sel) => widget.querySelector(sel);
+        const regler = {
+            ph: q(".mg-ph"), xs: q(".mg-xs"), pm: q(".mg-pm"), m: q(".mg-m"), p: q(".mg-p"),
+        };
+        const werte = {
+            ph: q(".mg-phWert"), xs: q(".mg-xsWert"), pm: q(".mg-pmWert"), m: q(".mg-mWert"), p: q(".mg-pWert"),
+        };
+        const umsatzBox = q(".mg-umsatz");
+        const info = q(".mg-info");
+        const plotDiv = q(".mg-plot");
+        const mitPreis = ds.preis === "true";
+        const zeilePreis = q(".mg-zeilePreis");
+        if (!mitPreis && zeilePreis) zeilePreis.hidden = true;
+        if (umsatzBox) umsatzBox.checked = ds.umsatz !== "false";
+
+        const xMax = parseNum(ds.xmax) || 50;
+        const yMax = parseNum(ds.ymax) || 50;
+        const einheitX = ds.einheitX || "ME";
+        const einheitP = ds.einheitP || "GE/ME";
+        const einheitU = ds.einheitU || "GE";
+
+        // Reglerbereiche relativ zum Diagrammbereich (bei xmax = ymax = 50:
+        // Höchstpreis 20–48, Sättigungsmenge 15–48, Steigung 0,1–2 usw.)
+        const verhaeltnis = yMax / xMax;
+        const bereiche = {
+            ph: [0.4 * yMax, 0.96 * yMax, yMax / 50],
+            xs: [0.3 * xMax, 0.96 * xMax, xMax / 100],
+            pm: [0, 0.6 * yMax, yMax / 50],
+            m: [0.1 * verhaeltnis, 2 * verhaeltnis, 0.05 * verhaeltnis],
+            p: [0, 0.96 * yMax, yMax / 100],
+        };
+        Object.entries(bereiche).forEach(([k, [min, max, step]]) => {
+            if (!regler[k]) return;
+            regler[k].min = String(min);
+            regler[k].max = String(max);
+            regler[k].step = String(step);
+        });
+
+        const startwerte = { ph: ds.ph, xs: ds.xs, pm: ds.pm, m: ds.m, p: ds.startP };
+        Object.entries(startwerte).forEach(([k, v]) => {
+            const n = parseNum(v);
+            if (regler[k] && Number.isFinite(n)) regler[k].value = String(n);
+        });
+
+        function update() {
+            const pH = Number(regler.ph.value);
+            const xS = Number(regler.xs.value);
+            const pM = Number(regler.pm.value);
+            const m = Number(regler.m.value);
+            const P = mitPreis ? Number(regler.p.value) : null;
+
+            werte.ph.textContent = `${f2(pH)} ${einheitP}`;
+            werte.xs.textContent = `${f2(xS)} ${einheitX}`;
+            werte.pm.textContent = `${f2(pM)} ${einheitP}`;
+            werte.m.textContent = steigung.format(m);
+            if (werte.p) werte.p.textContent = mitPreis ? `${f2(P)} ${einheitP}` : "";
+
+            const fig = buildMarktgleichgewichtFigure({
+                pH, xS, pM, m, P,
+                zeigeUmsatz: !!umsatzBox?.checked,
+                xMax, yMax, einheitX, einheitP,
+                titel: ds.titel || "",
+                xAchse: ds.xachse || "",
+                yAchse: ds.yachse || "",
+            });
+            const { markt } = fig;
+
+            const zeilen = [];
+            if (markt.xG === null) {
+                zeilen.push("Kein Marktgleichgewicht: Der Mindestangebotspreis liegt nicht unter dem Höchstpreis.");
+            } else {
+                zeilen.push(
+                    `Marktgleichgewicht: x<sub>G</sub> = ${f2(markt.xG)} ${einheitX}, p<sub>G</sub> = ${f2(markt.pG)} ${einheitP}`,
+                    `Umsatz im Marktgleichgewicht: x<sub>G</sub> · p<sub>G</sub> = ${f2(markt.umsatz)} ${einheitU}`
+                );
+            }
+            if (markt.preis) {
+                const { xN, xA, art, menge } = markt.preis;
+                zeilen.push(`Beim Preis P: nachgefragt x<sub>N</sub> = ${f2(xN)} ${einheitX}, angeboten x<sub>A</sub> = ${f2(xA)} ${einheitX}`);
+                zeilen.push(art === "Gleichgewicht"
+                    ? "Kein Überschuss: P ist der Gleichgewichtspreis."
+                    : `${art}: ${f2(menge)} ${einheitX}`);
+                zeilen.push(`Umsatz beim Preis P: ${f2(markt.preis.xHandel)} · ${f2(markt.preis.P)} = ${f2(markt.preis.umsatz)} ${einheitU}`);
+            }
+            info.innerHTML = zeilen.map((z) => `<div>${z}</div>`).join("");
+
+            plotlyRender(plotDiv, fig.data, fig.layout);
+        }
+
+        Object.values(regler).forEach((r) => r?.addEventListener("input", update));
+        umsatzBox?.addEventListener("change", update);
+        update();
+    });
+}
+
 /* ---- Ökonomische Funktionen (Polypol/Monopol, Gewinn als Abstand E − K) ---- */
 function initOekonomischeFunktionenWidgets(root) {
     const zahl = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -1554,6 +1661,7 @@ export function initSkriptVisuals(root) {
     initRegressionMinimierungWidgets(root);
     initGesamtabsatzWidgets(root);
     initAbschoepfungWidgets(root);
+    initMarktgleichgewichtWidgets(root);
     initOekonomischeFunktionenWidgets(root);
     initVennWidgets(root);
     initHypothesentestWidgets(root);

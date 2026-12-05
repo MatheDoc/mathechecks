@@ -4,6 +4,8 @@
 
 Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang). Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Der umgesetzte Feed steht in `feed.md`, die Quoten in `quoten.md`.
 
+Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher: `check-lernen.md`). Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Stationen, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
+
 ## Ausgangslage
 
 - Die Inhalte sind reichhaltig und hochwertig: je Check Training (Aufgabensammlung), Test, Recall, Feynman, Beispiel und Tipps, oft auch Warm-Up und Video. Dazu kommt das Skript je Lernbereich.
@@ -53,6 +55,7 @@ Der Abschluss einer Einheit ist ein **Ereignis** („Check erarbeitet“), kein 
 - Eine Einheit lässt sich unterbrechen und fortsetzen. Aktivitäten können übersprungen, die Einheit abgebrochen werden; „übersprungen“ bleibt von „erledigt“ unterschieden.
 - Fehlt ein Inhalt (z. B. noch kein Video) oder eine Voraussetzung (z. B. kein Konto für Recall), überspringt der Player den Schritt oder nutzt den festgelegten Ersatz. Ein Format darf nie an einer leeren Stelle hängen bleiben. Der Ausbaustand je Check (vollständig / mit Ersatzweg / ungeeignet) wird aus den vorhandenen Daten abgeleitet, nicht gepflegt.
 - Verdeckte Wiederholung ist eine Funktion des Players: Einheiten können mit ein bis zwei kurzen Abruffragen zu früher erarbeiteten Checks beginnen.
+- **Abschlussbildschirm** für alle Formate gleich aufgebaut (umgesetzt 2026-12-05, `renderFinishScreen` in `lernen.js`): Kopf mit Format, Ereignis und Gegenstand; **Dein Durchlauf** (Ergebniszeilen mit Ton und Text); **Wie geht es weiter?** (hervorgehoben, eine Empfehlung, genau ein Hauptknopf, bei Formaten über mehrere Checks die Arbeitsliste); Fußzeile mit Nebenwegen. Das Format liefert nur die Inhalte. Kein hartes Tor: Der Abschluss ist immer erreichbar; das Ereignis benennt ehrlich, was passiert ist, und der Anschluss legt den fehlenden Schritt nahe.
 - **Übergänge** zwischen Aktivitäten sind im Player einheitlich und je Format fest (keine Nutzereinstellung). Navigation *innerhalb* einer Aktivität bleibt in deren Karte (z. B. Blättern im Warm-Up); der Übergang sitzt rechts in der Player-Zeile, ohne eigene Leiste unter der Aktivität. Vor dem Abschluss steht dort „Überspringen“, danach „Weiter zum …“, der sich füllt (Countdown) und sich mit ✕ oder jeder Interaktion anhalten lässt. Ausnahme: nach Training oder Test kein Countdown, weil Ergebnis und Lösung gelesen werden sollen. Eigene Abschlusslogiken der Module (Haken, Popup, Links am Ende) entfallen im Player.
 - **Seite:** eine einzige Player-Seite, Format und Stoffauswahl als Parameter (z. B. `/lernen.html?format=check-lernen&check=…`), weil Formate über mehrere Lernbereiche reichen. Kopfzeile nur Logo, Stufe und Menü. Darunter die **Player-Zeile**, gleich aufgebaut für alle Formate: links „Beenden“, in der Mitte der Fortschritt in der Darstellung des Formats (Neu lernen: Schritte mit Linien; Wo stehe ich?: „Frage 4 von 12“; Skript lernen: Abschnitte; Probeklausur: Aufgabennummern), rechts „Überspringen“ bzw. „Weiter“.
 - **Kartenmaß systemweit einheitlich** (Bibliothek und alle Formate): eine Kartenhöhe (Bühne unter der Leiste, Scrollen nur in der Karte) und eine Kartenbreite. Keine format- oder modulspezifischen Maße; Unterschiede im Inhalt (z. B. größere Schrift im Test, Video mittig) regelt das Modul innerhalb der Karte. Ausnahme: das Skript als Lesetext in natürlicher Länge.
@@ -129,21 +132,7 @@ Soziale Formate (z. B. ein Duell zu zweit) sind didaktisch wertvoll, aber nicht 
 
 ### Neu lernen (`check-lernen`, Priorität 1)
 
-Neuen Stoff eines Checks erarbeiten, durchgehend nach dem Prinzip des Fadings.
-
-| Angabe | Festlegung |
-|---|---|
-| Lernziel | Eine Standardaufgabe des Checks erstmals selbst lösen |
-| Auswahl | Genau ein Check |
-| Reihenfolge | Video (zuschauen) → Warm-Up (Idee, Zuschauen, Mitmachen) → Training (selbst rechnen) |
-| Ende | Nach der ersten vollständig bearbeiteten Trainingsaufgabe; eine zweite wird angeboten, nicht verlangt |
-| Abschluss | „Check erarbeitet“ mit Trainingsergebnis; Hinweis, dass der Kompetenznachweis (Test) später in Festigen kommt |
-| Anschluss | Nächster Check neu lernen oder (später) Festigen |
-
-- **Inhaltliche Voraussetzung:** Video und Warm-Up zusammen bereiten ausreichend auf eine typische Trainingsaufgabe vor (Regel in `docs/inhalte.md`). Spezialfälle einzelner Varianten müssen nicht abgedeckt sein.
-- **Ersatz bei fehlenden Inhalten:** ohne Video beginnt die Einheit mit dem Warm-Up; ohne Warm-Up übernehmen Beispiel und Tipps die Rolle von Idee und Zuschauen; ohne beides bleiben Beispiel, Tipps und Training.
-- **Kein Test direkt danach.** Unmittelbar nach dem Training misst er vor allem das Kurzzeitgedächtnis; er gehört ans Ende von Festigen.
-- Dauer je nach Check etwa 15–25 Minuten.
+Neuen Stoff eines Checks erarbeiten, durchgehend nach dem Prinzip des Fadings: Video (zuschauen) → Warm-Up (Idee, Zuschauen, Mitmachen) → Training (selbst rechnen). Ende nach der ersten vollständig bearbeiteten Trainingsaufgabe, Abschluss „Check erarbeitet“, kein Test direkt danach. Festlegungen, Ersatzwege, Zugänglichkeit, Umsetzung und offene Fragen: `lernformate/check-lernen.md`.
 
 ### Festigen (`check-festigen`, Priorität 1)
 
@@ -317,14 +306,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 
 ## Umsetzungsstand
 
-Prototyp des Players mit Neu lernen (noch nicht verlinkt):
-
-- Seite `/lernen.html?format=check-lernen&check_id=…` (`lernen.md`, `_includes/module/lernen-content.html`); ohne `check_id` Auswahl per `?lernbereich=…` bzw. der Lernbereiche.
-- Player und Format: `assets/js/modules/lernen.js`, Stil `assets/css/lernen.css`; Module liefern Einzelkarten über `renderVideoCardForCheck`, `renderWarmupForCheck`, `renderTrainingCardForCheck`.
-- Warm-Up-Daten je Lernbereich als JSON: `lernbereiche/<gebiet>/<lb>/warmup-data.json` (Stub, Layout `_layouts/warmup-data.html`, Quelle bleibt `_data/warmup/`). Neuer Lernbereich → Stub anlegen.
-- Übergang: rechts in der Player-Zeile „Überspringen“, nach dem Abschluss einer Aktivität „Weiter zum …“; `startCountdown` (sich füllender Weiter-Knopf, 8 s, mit ✕ anhaltbar, stoppt auch bei Interaktion, wartet bei Video-Vollbild) nach Videoende und fertigem Warm-Up. Training fertig, wenn jede Teilaufgabe gelöst oder aufgedeckt ist (ohne Haken). Ereignisse mit `context_key = check-lernen`; Fortschritt im `localStorage` (`mathechecks.lernen.v1`).
-- Freies Springen behält den Stand: Jede Aktivität bleibt nach dem ersten Aufruf ausgeblendet im Dokument (Warm-Up-Karte, Trainingseingaben, Videoposition); nach Neuladen beginnt der Schritt neu.
-- Schrittleiste als Ablauf (✓ nur für wirklich Bearbeitetes, Verbindungslinien); Abschluss mit „Dein Durchlauf“ (Video angesehen, Warm-Up-Schritte auf Anhieb, Training: Quote dieses Durchgangs und Check-Quote, „nicht gewertet“ bei eingeblendeten Lösungen) und einer Empfehlung daraus.
+Prototyp des Players mit Neu lernen (noch nicht verlinkt), Stand und Dateien in `lernformate/check-lernen.md`.
 
 Außerdem umgesetzt:
 

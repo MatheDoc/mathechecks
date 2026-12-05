@@ -16,7 +16,7 @@ import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261201-gauss-split";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261205-mg-einheiten";
 import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261201-tab-skip";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
@@ -1186,7 +1186,8 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     onTaskIndexChange = null,
     readPersistedState = true,
     onTaskCompleted = null,
-    // Player (lernen.js): onReady meldet „abschließbar“, onFreeComplete ersetzt das Abschluss-Popup.
+    // Player (lernen.js): onReady(rates, task) meldet „abschließbar“ mit Quoten (nur mit Konto) und
+    // Teilaufgaben-Ergebnis; onFreeComplete ersetzt das Abschluss-Popup.
     onReady = null,
     onFreeComplete = null,
     // Player: ohne Abschluss-Haken in der Karte; fertig ist die Aufgabe, wenn alles gelöst oder aufgedeckt ist.
@@ -1231,6 +1232,8 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
   let freeCompleteControl = null;
   let freeCompleteReady = false;
   let latestRates = null;
+  // Ergebnis der Aufgabe für den Player (auch ohne Konto): selbst gelöste und aufgedeckte Teilaufgaben.
+  let latestTask = null;
 
   const attachFreeCompleteControl = () => {
     if (!freeComplete) return;
@@ -1248,7 +1251,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
   const markFreeCompleteReady = () => {
     freeCompleteReady = true;
     if (freeCompleteControl) freeCompleteControl.setReady(true);
-    if (typeof onReady === "function") onReady(latestRates);
+    if (typeof onReady === "function") onReady(latestRates, latestTask);
   };
 
   const openFreeCompletionPopup = async () => {
@@ -1283,6 +1286,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     initialProgressSeen = false;
     xpTracker.reset();
     latestRates = null;
+    latestTask = null;
     freeCompleteReady = false;
     saveShuffleNonce(check.Lernbereich, checkId, shuffleNonce);
     if (typeof onTaskIndexChange === "function") {
@@ -1326,6 +1330,13 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
 
   viewportNode.addEventListener("task:question-checked", (event) => {
     const isComplete = Boolean(event.detail?.isComplete);
+    const progressDetail = event.detail || {};
+    latestTask = {
+      correctCount: Number(progressDetail.correctCount) || 0,
+      revealedCount: Number(progressDetail.revealedCount) || 0,
+      checkableCount: Number(progressDetail.checkableCount) || 0,
+      solutionsRevealedGlobally: Boolean(progressDetail.solutionsRevealedGlobally),
+    };
     xpTracker.handle(event.detail, { initial: !initialProgressSeen });
 
     if (!initialProgressSeen) {

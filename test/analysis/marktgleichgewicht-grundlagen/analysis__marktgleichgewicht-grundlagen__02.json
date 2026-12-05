@@ -7,7 +7,7 @@
         },
         {
             "frage": "Gegeben ist \\(p_N(x)=-2x+20\\). Wie groß ist der Höchstpreis?",
-            "antworten": ["\\(20\\) GE", "\\(10\\) GE", "\\(-2\\) GE", "\\(0\\) GE"],
+            "antworten": ["\\(20\\) GE/ME", "\\(10\\) GE/ME", "\\(-2\\) GE/ME", "\\(0\\) GE/ME"],
             "fehler": ["Sättigungsmenge statt Höchstpreis berechnet", "Steigung statt y-Achsenabschnitt verwendet", "Bei \\(x=0\\) fälschlich den gesamten Term zu null gesetzt"]
         },
         {
@@ -22,7 +22,7 @@
         },
         {
             "frage": "Gegeben ist \\(p_A(x)=2x+5\\). Wie groß ist der Mindestangebotspreis?",
-            "antworten": ["\\(5\\) GE", "\\(2\\) GE", "\\(7\\) GE", "\\(0\\) GE"],
+            "antworten": ["\\(5\\) GE/ME", "\\(2\\) GE/ME", "\\(7\\) GE/ME", "\\(0\\) GE/ME"],
             "fehler": ["Steigung statt y-Achsenabschnitt verwendet", "Ohne Anlass \\(x=1\\) eingesetzt", "y-Achsenabschnitt der Angebotsfunktion übergangen"]
         },
         {
@@ -37,12 +37,12 @@
         },
         {
             "frage": "Die Gleichgewichtsmenge ist \\(x_G=3\\) und \\(p_N(x)=-2x+14\\). Wie groß ist \\(p_G\\)?",
-            "antworten": ["\\(8\\) GE", "\\(11\\) GE", "\\(14\\) GE", "\\(20\\) GE"],
+            "antworten": ["\\(8\\) GE/ME", "\\(11\\) GE/ME", "\\(14\\) GE/ME", "\\(20\\) GE/ME"],
             "fehler": ["Nur \\(14-3\\) statt \\(14-2\\cdot3\\) gerechnet", "Höchstpreis statt Gleichgewichtspreis angegeben", "Vorzeichen des x-Terms vertauscht"]
         },
         {
             "frage": "Die Gleichgewichtsmenge ist \\(x_G=4\\) und \\(p_A(x)=2x+3\\). Wie groß ist \\(p_G\\)?",
-            "antworten": ["\\(11\\) GE", "\\(9\\) GE", "\\(8\\) GE", "\\(5\\) GE"],
+            "antworten": ["\\(11\\) GE/ME", "\\(9\\) GE/ME", "\\(8\\) GE/ME", "\\(5\\) GE/ME"],
             "fehler": ["Nur \\(2+4+3\\) gerechnet", "Konstanten Term beim Einsetzen weggelassen", "Produkt \\(2\\cdot4\\) als \\(2\\) gerechnet"]
         },
         {

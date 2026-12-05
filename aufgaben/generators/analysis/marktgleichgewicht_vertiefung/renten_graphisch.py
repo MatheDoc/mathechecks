@@ -11,6 +11,7 @@ import math
 import random
 from dataclasses import dataclass
 
+from aufgaben.generators.analysis.marktgleichgewicht_szenarien import szenario_folge
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.marktgleichgewicht_grundlagen.shared import _fmt_number
@@ -258,6 +259,7 @@ class MarketEquilibriumRentenGraphischGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = szenario_folge(seed, count)
         tasks: list[Task] = []
         used: set[tuple] = set()
         # ausgewogene Verteilung der zu deutenden Terme (Angebotsbereitschaft seltener)
@@ -328,6 +330,7 @@ class MarketEquilibriumRentenGraphischGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
+                        f"{szenarien[index].markt} "
                         "Das Diagramm zeigt die Graphen der Angebotsfunktion $ p_A $ und der "
                         "Nachfragefunktion $ p_N $ ($ x $ in ME, $ p $ in GE/ME). "
                         "Bestimmen Sie anhand des Graphen"

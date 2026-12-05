@@ -1,5 +1,6 @@
 import random
 
+from aufgaben.generators.analysis.marktgleichgewicht_szenarien import szenario_folge
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.marktgleichgewicht_grundlagen.shared import _fmt_number
@@ -22,10 +23,11 @@ class MarketEquilibriumRentenBestimmungPRKRGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = szenario_folge(seed, count)
         tasks: list[Task] = []
         used_params: set[tuple] = set()
 
-        for _ in range(count):
+        for index in range(count):
             while True:
                 (
                     supply_fn,
@@ -57,7 +59,8 @@ class MarketEquilibriumRentenBestimmungPRKRGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        "Gegeben sind die Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME):"
+                        f"{szenarien[index].markt} "
+                        "Angebot und Nachfrage werden durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):"
                         f"{_align_equations([supply_latex, demand_latex])}"
                         f"Die Gleichgewichtsmenge beträgt {_fmt_fixed4(eq_x)} ME "
                         f"und der Gleichgewichtspreis {_fmt_fixed4(eq_p)} GE/ME. Bestimmen Sie (auf 2 NKS gerundet)"

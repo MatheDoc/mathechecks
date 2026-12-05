@@ -15,17 +15,17 @@
             ]
         },
         {
-            "frage": "Gegeben ist \\(p_N(x)=25-x^2\\). Wie groß ist der Höchstpreis?",
+            "frage": "Es gilt 1 ME = 1000 Stück und 1 GE = 1000 €. Der Gleichgewichtspreis beträgt \\(107\\) GE/ME. Was kostet ein Stück?",
             "antworten": [
-                "\\(25\\) GE/ME",
-                "\\(5\\) GE/ME",
-                "\\(-25\\) GE/ME",
-                "\\(0\\) GE/ME"
+                "\\(107\\) €",
+                "\\(107\\,000\\) €",
+                "\\(0{,}107\\) €",
+                "\\(107\\,000\\,000\\) €"
             ],
             "fehler": [
-                "Positive Nullstelle statt Funktionswert bei \\(x=0\\) angegeben",
-                "Vorzeichen des konstanten Terms vertauscht",
-                "Bei \\(x=0\\) fälschlich den gesamten Term zu null gesetzt"
+                "nur die Geldeinheit umgerechnet, nicht die Mengeneinheit",
+                "nur die Mengeneinheit umgerechnet (durch 1000 geteilt)",
+                "beide Faktoren multipliziert statt gekürzt"
             ]
         },
         {

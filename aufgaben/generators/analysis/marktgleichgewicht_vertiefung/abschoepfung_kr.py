@@ -12,6 +12,7 @@ Kennzahlen (x_G, p_G, x_P, x_2, p_2) werden anschließend aus den GERUNDETEN
 import math
 import random
 
+from aufgaben.generators.analysis.marktgleichgewicht_szenarien import szenario_folge
 from aufgaben.core.models import Task
 from aufgaben.core.tolerances import nice_axis_max
 from aufgaben.generators.base import TaskGenerator
@@ -203,10 +204,11 @@ class MarketEquilibriumAbschoepfungKRGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = szenario_folge(seed, count)
         tasks: list[Task] = []
         used: set[tuple] = set()
 
-        for _ in range(count):
+        for index in range(count):
             s = self._sample(rng, used)
             price_text = str(int(round(s["price"])))  # _fmt_number(.., 0) würde 70 -> "7" kürzen
             max_x = nice_axis_max(s["eq_x"] * 1.25)
@@ -219,10 +221,12 @@ class MarketEquilibriumAbschoepfungKRGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        "Gegeben sind die Angebots- und Nachfragefunktion ($ x $ in ME, $ p $ in GE/ME):"
+                        f"{szenarien[index].markt} "
+                        "Angebot und Nachfrage werden durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):"
                         f"{_align_equations([s['supply_latex'], s['demand_latex']])}"
-                        "Durch einen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. "
-                        "Auf dem ersten Teilmarkt gilt der Gleichgewichtspreis $ p_G $. "
+                        f"{szenarien[index].teilmarkt} "
+                        "Durch diesen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. "
+                        "Auf dem übrigen Markt gilt weiterhin der Gleichgewichtspreis $ p_G $. "
                         "Bestimmen Sie (auf 2 NKS gerundet)"
                     ),
                     fragen=[

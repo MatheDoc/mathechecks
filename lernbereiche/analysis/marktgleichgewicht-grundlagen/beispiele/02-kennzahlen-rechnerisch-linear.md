@@ -2,88 +2,68 @@
 layout: null
 permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/beispiele/02-kennzahlen-rechnerisch-linear.html
 ---
-
-Berechnung der Kennzahlen zum Marktgleichgewicht. Den Beispielen liegen folgende Funktionen zugrunde:
+Gegeben sind die Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$ eines Marktes mit
 
 $$
 \begin{align*}
 p_N(x)&=-2x+42\\
-p_A(x)&=1{,}5x+14\\
+p_A(x)&=1{,}5x+14.
 \end{align*}
 $$
 
-- Höchstpreis 
+Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Berechnen Sie den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, die Gleichgewichtsmenge, den Gleichgewichtspreis und den Umsatz im Marktgleichgewicht.
 
-    Der y-Achsenabschnitt von $p_N(x) = -2x + 42$:
+**Höchstpreis und Mindestangebotspreis**
 
-    $$
-    p_N(0) = 42
-    $$
+Beide sind $y$-Achsenabschnitte, also Funktionswerte an der Stelle $0$:
 
-    Der Höchstpreis beträgt 42 GE.
+$$
+\begin{align*}
+p_N(0)&=42\\
+p_A(0)&=14
+\end{align*}
+$$
 
-- Sättigungsmenge
+Der Höchstpreis beträgt $42$ GE/ME, der Mindestangebotspreis $14$ GE/ME.
 
-    Nullstelle von $p_N(x)$:
+**Sättigungsmenge**
 
-    $$
-    \begin{align*}
-    -2x + 42 &= 0 \quad|-42\\
-    -2x  &= -42 \quad|:(-2)\\
-    x &= 21
-    \end{align*}
-    $$
+Die Sättigungsmenge ist die Nullstelle von $p_N$:
 
-    Die Sättigungsmenge beträgt 21 ME.
+$$
+\begin{align*}
+-2x+42&=0 \quad |-42\\
+-2x&=-42 \quad |:(-2)\\
+x&=21
+\end{align*}
+$$
 
-- Mindestangebotspreis
+Die Sättigungsmenge beträgt $21$ ME.
 
-    Der y-Achsenabschnitt von $p_A(x) = 1{,}5x + 14$:
+**Gleichgewichtsmenge und Gleichgewichtspreis**
 
-    $$
-    p_A(0) = 14
-    $$
+Im Marktgleichgewicht sind die Preise beider Funktionen gleich:
 
-    Der Mindestangebotspreis beträgt 14 GE.
+$$
+\begin{align*}
+-2x+42&=1{,}5x+14 \quad |+2x-14\\
+28&=3{,}5x \quad |:3{,}5\\
+x_G&=8
+\end{align*}
+$$
 
-- Gleichgewichtsmenge
+Den Gleichgewichtspreis liefert $p_N$ oder $p_A$ an der Stelle $x_G$:
 
-    Schnittstelle von $p_N$ und $p_A$:
+$$
+p_G=p_N(8)=-2\cdot 8+42=26
+$$
 
-    $$
-    \begin{align*}
-    -2x + 42 &= 1{,}5x+14 \quad|+2x-14\\
-    28  &= 3{,}5x \quad|:3{,}5\\
-    x &= 8
-    \end{align*}
-    $$
+Probe: $p_A(8)=1{,}5\cdot 8+14=26$. Die Gleichgewichtsmenge beträgt $8$ ME, der Gleichgewichtspreis $26$ GE/ME.
 
-    Die Gleichgewichtsmenge beträgt 8 ME.
+**Umsatz im Marktgleichgewicht**
 
-- Gleichgewichtspreis
+$$
+U_G=x_G\cdot p_G=8\cdot 26=208
+$$
 
-    y-Wert des Schnittpunkts von $p_N$ und $p_A$:
-
-    $$
-    p_N(8)=-2\cdot 8 +42=26
-    $$
-
-    Oder gleichwertig:
-
-    $$
-    p_A(8)=1{,}5\cdot 8 + 14=26
-    $$
-
-    
-
-    Der Gleichgewichtspreis beträgt 26 GE.
-
-- Umsatz im Marktgleichgewicht
-
-    Produkt der Gleichgewichtsmenge und des Gleichgewichtspreis:
-
-    $$
-    8\cdot 26 = 208
-    $$
-
-    Der Umsatz im Marktgleichgewicht beträgt 208 GE.
+Der Umsatz im Marktgleichgewicht beträgt $208$ GE.

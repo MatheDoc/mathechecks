@@ -73,7 +73,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(p_N(x)=25-x^2\). Wie groß ist der Höchstpreis?</p>]]></text>
+      <text><![CDATA[<p>Es gilt 1 ME = 1000 Stück und 1 GE = 1000 €. Der Gleichgewichtspreis beträgt \(107\) GE/ME. Was kostet ein Stück?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(25\) GE/ME</p>]]></text>
+      <text><![CDATA[<p>\(107\) €</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(5\) GE/ME</p>]]></text>
+      <text><![CDATA[<p>\(107\,000\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Nullstelle statt Funktionswert bei \(x=0\) angegeben</p>]]></text>
+        <text><![CDATA[<p>nur die Geldeinheit umgerechnet, nicht die Mengeneinheit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-25\) GE/ME</p>]]></text>
+      <text><![CDATA[<p>\(0{,}107\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des konstanten Terms vertauscht</p>]]></text>
+        <text><![CDATA[<p>nur die Mengeneinheit umgerechnet (durch 1000 geteilt)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\) GE/ME</p>]]></text>
+      <text><![CDATA[<p>\(107\,000\,000\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei \(x=0\) fälschlich den gesamten Term zu null gesetzt</p>]]></text>
+        <text><![CDATA[<p>beide Faktoren multipliziert statt gekürzt</p>]]></text>
       </feedback>
     </answer>
   </question>

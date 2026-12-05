@@ -272,22 +272,33 @@
     }
 }
 
-/* ─── Abschluss ──────────────────────────────────────────── */
+/* ─── Abschluss (gemeinsam für alle Formate) ───────────────
+   Zonen: Kopf (Format, Ereignis, Gegenstand) · Dein Durchlauf · Wie geht es weiter? · Fußzeile */
 
 .lernen-finish.check-card {
     flex: 1 1 auto;
     display: grid;
-    gap: 10px;
-    justify-items: start;
+    gap: 22px;
     align-content: start;
     padding: 28px;
 }
 
-.lernen-finish__kicker {
+.lernen-finish__head {
+    display: grid;
+    gap: 4px;
+}
+
+.lernen-finish__kicker,
+.lernen-finish__label {
+    margin: 0;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.lernen-finish__kicker {
     color: var(--lernen-accent, var(--accent));
 }
 
@@ -296,25 +307,36 @@
     font-size: 1.6rem;
 }
 
-.lernen-finish__check,
-.lernen-finish__result,
+.lernen-finish__title:focus {
+    outline: none;
+}
+
+.lernen-finish__subject,
 .lernen-finish__note {
     margin: 0;
 }
 
-.lernen-finish__note {
+.lernen-finish__subject {
     color: var(--text-dim);
-    max-width: 60ch;
 }
 
-/* „Dein Durchlauf“: Rückmeldung je Schritt */
-.lernen-summary__title {
-    margin: 8px 0 0;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-dim);
+.lernen-finish__result,
+.lernen-finish__next {
+    display: grid;
+    gap: 8px;
+    width: min(100%, 560px);
+}
+
+/* Anschluss hervorgehoben: der eine empfohlene nächste Schritt */
+.lernen-finish__next {
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--lernen-accent, var(--accent)) 35%, var(--border));
+    background: color-mix(in srgb, var(--lernen-accent, var(--accent)) 7%, var(--surface));
+}
+
+.lernen-finish__note {
+    max-width: 60ch;
 }
 
 .lernen-summary {
@@ -323,7 +345,6 @@
     padding: 0;
     display: grid;
     gap: 6px;
-    width: min(100%, 520px);
 }
 
 .lernen-summary__item {
@@ -350,11 +371,26 @@
     text-align: right;
 }
 
-.lernen-finish__actions {
+.lernen-finish__actions,
+.lernen-finish__more {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 8px;
+}
+
+.lernen-finish__actions {
+    margin-top: 4px;
+}
+
+.lernen-finish__more .lernen-btn {
+    padding: 6px 12px;
+    font-size: 0.88rem;
+    color: var(--text-dim);
+}
+
+/* Programmatischer Fokus beim Schrittwechsel ohne Rahmen um die ganze Aktivität */
+.lernen-activity:focus {
+    outline: none;
 }
 
 /* ─── Auswahl ohne check_id ──────────────────────────────── */
@@ -460,6 +496,15 @@
 
     .lernen-finish.check-card {
         padding: 20px;
+    }
+
+    .lernen-summary__item {
+        flex-wrap: wrap;
+        gap: 2px 16px;
+    }
+
+    .lernen-summary__value {
+        text-align: left;
     }
 
     .lernen-chooser__item {

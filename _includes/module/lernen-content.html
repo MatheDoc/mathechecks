@@ -1,5 +1,5 @@
 {% comment %}
-Player für Lernformate, Prototyp „Check lernen“ (Konzept: docs/plattform/lernformate.md).
+Player für Lernformate, Prototyp „Neu lernen“ (check-lernen) (Konzept: docs/plattform/lernformate.md).
 Eine Seite für alle Formate: /lernen.html?format=check-lernen&check_id=… (ohne check_id: Auswahl).
 Logik: assets/js/modules/lernen.js. Die Schrittleiste nutzt die Reiterzeile der Checks (Höhe und Vollbild
 wie in den Modulen). Warm-Up-Daten lädt der Player je Lernbereich aus warmup-data.json.
@@ -14,6 +14,7 @@ Player-Zeile, gleich für alle Formate: links Beenden, Mitte Fortschritt (vom Fo
         <button id="lernen-next" class="lernen-btn lernen-btn--ghost lernen-next__btn" type="button"></button>
     </div>
 </div>
+<p id="lernen-live" class="visually-hidden" aria-live="polite"></p>
 <div class="page-shell w-work">
     <section id="lernen-root" class="lernen-root" data-vorschau-base="{{ '/assets/img/videos/' | relative_url }}">
         <p class="module-status">Die Einheit wird geladen …</p>

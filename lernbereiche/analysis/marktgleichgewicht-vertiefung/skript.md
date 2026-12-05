@@ -14,12 +14,14 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-vertiefung/skript.html
 
 # Konsumentenrente und Produzentenrente am Marktgleichgewicht
 
-Ein neuer Fahrradhelm kostet im Laden etwa 125 €. Viele Kunden hätten für ihren Helm aber deutlich mehr bezahlt, andere hätten ihn nur zu einem geringeren Preis angeboten. Wer profitiert also davon, dass sich ein einheitlicher Marktpreis bildet, und um wie viel? Um Fragen dieser Art geht es in diesem Lernbereich. Zu Beginn wiederhohlen wir grundsätzliche Kennzahlen rund um Nachfragefunktion $p_N$ und die Angebotsfunktion $p_A$, beispielsweise
+## Einführung
+
+Ein neuer Fahrradhelm kostet im Laden etwa 125 €. Viele Kunden hätten für ihren Helm aber deutlich mehr bezahlt, und manche Hersteller hätten ihn auch zu einem geringeren Preis angeboten. Wer profitiert also davon, dass sich ein einheitlicher Marktpreis bildet, und um wie viel? Um Fragen dieser Art geht es in diesem Lernbereich. Grundlage ist ein Modell des Marktes für Fahrradhelme mit der Nachfragefunktion $p_N$ und der Angebotsfunktion $p_A$:
 
 $$
 \begin{align*}
-p_N(x)&=45{,}75e^{-0{,}044x}-6{,}75\\
-p_A(x)&=0{,}016x^2+0{,}022x+6.
+p_N(x)&=460e^{-0{,}0004x}-70\\
+p_A(x)&=0{,}03x+60.
 \end{align*}
 $$
 
@@ -27,37 +29,40 @@ Ihre Graphen sehen im Diagramm wie folgt aus:
 
 {% include graph.html
    funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"45.75*exp(-0.044*x)-6.75", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
-    {"name":"p<sub>A</sub>(x)", "term":"0.016*x^2+0.022*x+6", "beschreibung":"Angebotsfunktion", "color":"#d62728"}
+    {"name":"p<sub>N</sub>(x)", "term":"460*exp(-0.0004*x)-70", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
+    {"name":"p<sub>A</sub>(x)", "term":"0.03*x+60", "beschreibung":"Angebotsfunktion", "color":"#d62728"}
    ]'
    flaechen='[
-    {"term":"12.5715", "von":0, "bis":19.5903, "farbe":"rgba(120,120,120,0.25)", "name":"Umsatz im Marktgleichgewicht"}
+    {"term":"124.543", "von":0, "bis":2151.4332, "farbe":"rgba(120,120,120,0.25)", "name":"Umsatz im Marktgleichgewicht"}
    ]'
    punkte='[
-    {"x":0,"y":39,"text":"Höchstpreis"},
-    {"x":0,"y":6,"text":"Mindestangebotspreis"},
-    {"x":19.5903,"y":12.5715,"text":"Marktgleichgewicht"},
-    {"x":43.4920,"y":0,"text":"Sättigungsmenge"}
+    {"x":0,"y":390,"text":"Höchstpreis"},
+    {"x":0,"y":60,"text":"Mindestangebotspreis"},
+    {"x":2151.4332,"y":124.543,"text":"Marktgleichgewicht"},
+    {"x":4706.8281,"y":0,"text":"Sättigungsmenge"}
    ]'
    titel="Markt für Fahrradhelme"
-   xachse="Menge x in ME"
-   yachse="Preis p in GE/ME"
+   xachse="Menge x in Helmen"
+   yachse="Preis p in €"
    xmin=0
-   xmax=46
+   xmax=5000
    ymin=0
-   ymax=42
+   ymax=420
 %}
 
-Dabei ist $x$ die Menge in Mengeneinheiten (ME, 1 ME = 100 Helme) und $p_N(x)$ bzw. $p_A(x)$ der Preis in Geldeinheiten pro Mengeneinheit (GE/ME, 1 GE = 1000 €).
+Dabei ist $x$ die Anzahl der Helme und $p_N(x)$ bzw. $p_A(x)$ der Preis pro Helm in €. In allgemeiner Schreibweise ist hier also 1 ME = 1 Helm und 1 GE = 1 €.
 
-$p_N(x)$ ist der Preis, zu dem die Konsumenten insgesamt $x$ ME nachfragen. Je niedriger der Preis, desto mehr wird nachgefragt: $p_N$ ist monoton fallend. $p_A(x)$ ist der Preis, zu dem die Produzenten insgesamt $x$ ME anbieten. Je höher der Preis, desto mehr wird angeboten: $p_A$ ist monoton steigend. 
+$p_N(x)$ ist der Preis, zu dem die Konsumenten insgesamt $x$ Helme nachfragen. Je niedriger der Preis, desto mehr wird nachgefragt: $p_N$ ist monoton fallend. $p_A(x)$ ist der Preis, zu dem die Produzenten insgesamt $x$ Helme anbieten. Je höher der Preis, desto mehr wird angeboten: $p_A$ ist monoton steigend. Im Marktgleichgewicht werden etwa 2 150 Helme zu je rund 125 € verkauft.
 
+Warum beschreiben wir den Markt nicht einfach mit Geraden wie im Lernbereich [Marktgleichgewicht – Grundlagen](../marktgleichgewicht-grundlagen/skript.html)? Bei hohen Preisen kaufen nur wenige, die unbedingt einen Helm wollen; eine kleine Preissenkung gewinnt kaum neue Käufer. Bei niedrigen Preisen dagegen reicht schon eine kleine Preissenkung, damit viele zusätzliche Kunden zugreifen, die Menge wächst stark. Es wäre auch denkbar, dass keine Sättigungsmenge existiert, weil die Nachfrage nach Fahrradhelmen selbst bei sehr großen Mengen nie ganz auf null fällt. Eine lineare Nachfragefunktion kann solche Verhaltensweisen nicht abbilden. Deshalb kommen hier auch quadratische und exponentielle Funktionen vor.
 
 ## Marktgleichgewicht
 
+Die Kennzahlen aus den Grundlagen gelten für beliebige Angebots- und Nachfragefunktionen. Neu ist, dass die Graphen gekrümmt sein können und sich die Gleichungen oft nur mit dem CAS lösen lassen.
+
 ### Kennzahlen graphisch bestimmen
 
-Die Kennzahlen des Marktes sind besondere Punkte der beiden Graphen:
+Die Kennzahlen des Helmmarkts sind besondere Punkte der beiden Graphen im Diagramm der Einführung:
 
 - **Höchstpreis** ($y$-Achsenabschnitt von $p_N$): Zu diesem oder einem höheren Preis kauft niemand mehr einen Helm.
 - **Sättigungsmenge** (Nullstelle von $p_N$): Mehr Helme würden selbst dann nicht nachgefragt, wenn sie verschenkt würden.
@@ -65,7 +70,11 @@ Die Kennzahlen des Marktes sind besondere Punkte der beiden Graphen:
 - **Marktgleichgewicht** (Schnittpunkt der Graphen): Hier stimmen angebotene und nachgefragte Menge überein. Seine Koordinaten sind die **Gleichgewichtsmenge** $x_G$ und der **Gleichgewichtspreis** $p_G$.
 - **Umsatz im Marktgleichgewicht** $x_G\cdot p_G$: Das ist der Betrag, den die Konsumenten insgesamt bezahlen. Graphisch ist er die Fläche des grauen Rechtecks mit den Seitenlängen $x_G$ und $p_G$.
 
-Warum betrachten wir, hier anders als im Lernbereich [Marktgleichgewicht – Grundlagen](../marktgleichgewicht-grundlagen/skript.html), neben linearen Funktionen auch quadratische oder exponentielle? Bei hohen Preisen kaufen nur wenige, die unbedingt einen Helm wollen; eine kleine Preissenkung gewinnt kaum neue Käufer. Bei niedrigen Preisen dagegen reicht schon eine kleine Preissenkung, damit viele zusätzliche Kunden zugreifen, die Menge wächst stark. Es wäre auch denkbar, dass keine Sättigungsmenge existiert, weil die Nachfrage nach Fahrradhelmen selbst bei sehr grpßen Preisen nie ganz auf null fällt. Eine lineare Nachfragefunktion kann solche Verhaltensweisen nicht abbilden.
+Beim Helmmarkt liest man ab: Höchstpreis $390$ €, Mindestangebotspreis $60$ €, Sättigungsmenge etwa $4700$ Helme und das Marktgleichgewicht bei etwa $(2150\mid 125)$. Der Umsatz ist dann ungefähr $2150\cdot 125=268\,750$ €. Abgelesene Werte sind Näherungen; die genauen Werte liefert die Rechnung.
+
+**Diagramm vervollständigen.** Manchmal sind zwei Graphen ohne Beschriftung gegeben. Welcher gehört zu welcher Funktion? Das verrät die Monotonie: Der fallende Graph ist der von $p_N$, der steigende der von $p_A$. Die waagerechte Achse ist die Mengenachse, beschriftet mit „$x$ in ME“ (beim Helmmarkt: Helme), die senkrechte die Preisachse mit „$p$ in GE/ME“ (beim Helmmarkt: € pro Helm). Zur Skalierung trägt man an beiden Achsen gleichmäßige Schritte ein, die zu den Kennzahlen passen, etwa $0$ bis $420$ € in Schritten von $50$ € beim Helmmarkt. Das Marktgleichgewicht wird als Schnittpunkt markiert und mit seinen Koordinaten $(x_G\mid p_G)$ beschriftet.
+
+Typische Fehler: beim Schnittpunkt Menge und Preis vertauschen, die Sättigungsmenge am Graphen von $p_A$ suchen oder beim Umsatz nur einen der beiden Werte angeben.
 
 {% include check-anker.html nummer="1" %}
 
@@ -73,7 +82,7 @@ Warum betrachten wir, hier anders als im Lernbereich [Marktgleichgewicht – Gru
 
 Rechnerisch wird jeder markierte Punkt zu einem Funktionswert oder einer Gleichung: Achsenabschnitte sind Funktionswerte an der Stelle $0$, die Sättigungsmenge ist eine Nullstelle, das Marktgleichgewicht ein Schnittpunkt. Neu gegenüber linearen Funktionen ist zweierlei:
 
-- Gleichungen wie $45{,}75e^{-0{,}044x}-6{,}75=0{,}016x^2+0{,}022x+6$ lassen sich nicht von Hand nach $x$ auflösen. Wir lösen sie mit dem CAS.
+- Gleichungen wie $460e^{-0{,}0004x}-70=0{,}03x+60$ lassen sich nicht von Hand nach $x$ auflösen. Wir lösen sie mit dem CAS.
 - Das CAS liefert eventuell mehrere Lösungen. Ökonomisch sinnvoll sind nur Mengen $x\geq 0$, zu denen auch die Preise nicht negativ sind. Andere Lösungen werden mit dem Hinweis „nicht im ökonomischen Definitionsbereich“ verworfen.
 
 Mit Zwischenergebnissen wie $x_G$ und $p_G$ rechnen wir ungerundet weiter, sonst weicht zum Beispiel der Umsatz $x_G\cdot p_G$ merklich ab.
@@ -82,34 +91,38 @@ Mit Zwischenergebnissen wie $x_G$ und $p_G$ rechnen wir ungerundet weiter, sonst
 
 {% include graph.html
    funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"45.75*exp(-0.044*x)-6.75", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
-    {"name":"p<sub>A</sub>(x)", "term":"0.016*x^2+0.022*x+6", "beschreibung":"Angebotsfunktion", "color":"#d62728"},
-    {"name":"p = 10", "term":"10", "beschreibung":"festgelegter Preis", "color":"#6b7280", "dash":"dash"}
+    {"name":"p<sub>N</sub>(x)", "term":"460*exp(-0.0004*x)-70", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
+    {"name":"p<sub>A</sub>(x)", "term":"0.03*x+60", "beschreibung":"Angebotsfunktion", "color":"#d62728"},
+    {"name":"p = 100", "term":"100", "beschreibung":"festgelegter Preis", "color":"#6b7280", "dash":"dash"}
    ]'
    hilfslinien='[
-    {"x":15.1388,"y":10,"xLabel":"x<sub>A</sub>"},
-    {"x":22.8362,"y":10,"xLabel":"x<sub>N</sub>"}
+    {"x":1333.3333,"y":100,"xLabel":"x<sub>A</sub>"},
+    {"x":2488.5701,"y":100,"xLabel":"x<sub>N</sub>"}
    ]'
    titel="Festgelegter Preis unter dem Gleichgewichtspreis"
-   xachse="Menge x in ME"
-   yachse="Preis p in GE/ME"
+   xachse="Menge x in Helmen"
+   yachse="Preis p in €"
    xmin=0
-   xmax=46
+   xmax=5000
    ymin=0
-   ymax=42
+   ymax=420
 %}
 
-Im Leitbeispiel liegt der festgelegte Preis von $10$ GE/ME unter dem Gleichgewichtspreis. Zu diesem günstigen Preis wollen mehr Konsumenten kaufen, als Produzenten anbieten: $x_N>x_A$, es besteht ein **Nachfrageüberschuss** der Höhe $x_N-x_A$. Liegt der festgelegte Preis über $p_G$, ist es umgekehrt, es entsteht ein **Angebotsüberschuss** $x_A-x_N$.
+Beim Helmmarkt liegt der festgelegte Preis von $100$ € unter dem Gleichgewichtspreis. Zu diesem günstigen Preis wollen mehr Konsumenten kaufen, als Produzenten anbieten: $x_N>x_A$, es besteht ein **Nachfrageüberschuss** der Höhe $x_N-x_A$. Mit dem CAS erhält man $x_N\approx 2489$ und $x_A\approx 1333$ Helme, also einen Nachfrageüberschuss von rund $1155$ Helmen. Liegt der festgelegte Preis über $p_G$, ist es umgekehrt, es entsteht ein **Angebotsüberschuss** $x_A-x_N$.
 
 Typische Fehler: die beiden Mengen in der falschen Funktion bestimmen, die Art des Überschusses vertauschen oder bei $p_A(x)=P$ eine negative Lösung übernehmen.
 
 Aus dem Alltag kennt man beide Fälle: Ein staatlich gedeckelter Preis unter dem Gleichgewichtspreis (z. B. bei Mieten) führt zu Wartelisten, also einem Nachfrageüberschuss. Ein garantierter Mindestpreis über dem Gleichgewichtspreis (z. B. für Agrarprodukte) führt zu Überproduktion, also einem Angebotsüberschuss.
 
+**Andere Einheiten.** Beim Helmmarkt ist 1 ME = 1 Helm und 1 GE = 1 €, Ergebnisse lassen sich direkt ablesen. Oft sind die Einheiten größer, etwa 1 ME = 1000 Helme und 1 GE = 1000 €. Dann bedeutet $x_G\approx 2{,}15$ ME eine Menge von rund 2 150 Helmen. Ein Preis in GE/ME ist dann $1000$ € pro $1000$ Helme, also gerade $1$ € pro Helm: $p_G\approx 124{,}54$ GE/ME heißt $124{,}54$ € pro Helm. Ein Umsatz von $268$ GE sind dagegen $268\,000$ €. Mengen und Beträge werden also umgerechnet, bevor man sie mit Angaben in Stück oder € vergleicht; beim Preis kommt es auf das Verhältnis der beiden Einheiten an.
+
 {% include check-anker.html nummer="2" %}
 
 ## Konsumenten- und Produzentenrente
 
-### Idee an einem kleinen Markt
+Vom Marktgleichgewicht profitieren beide Seiten: Viele Konsumenten zahlen weniger, als sie zu zahlen bereit wären, viele Produzenten erhalten mehr, als sie mindestens verlangen würden. Diese Vorteile messen die Konsumenten- und die Produzentenrente.
+
+### Exkurs: Renten an einem kleinen Markt
 
 Bevor wir mit Funktionen rechnen, betrachten wir einen kleinen Markt mit vier Konsumenten und vier Produzenten. Jeder Konsument möchte einen Helm kaufen, jeder Produzent einen Helm verkaufen. Der Marktpreis beträgt $30$ €. Überlege kurz, bevor du weiterliest: Wer profitiert in den Tabellen am meisten von diesem Preis, und wer gar nicht?
 
@@ -145,9 +158,11 @@ Gleichwertig ist: Umsatz minus gesamte Angebotsbereitschaft der Verkäufer, also
 
 Bei diesem Preis werden drei Helme gekauft und drei verkauft: Der Markt ist im Gleichgewicht. Am meisten profitieren Anton und Alpha, deren Bereitschaft am weitesten vom Marktpreis entfernt ist. Daria und Delta gehen leer aus: Daria hätte durchaus etwas bezahlt, nur nicht $30$ €, und Delta hätte durchaus verkauft, nur nicht so billig.
 
-### Von der Summe zum Integral
+### Renten graphisch deuten und abschätzen
 
-Auf einem großen Markt gibt $p_N(x)$ an, welcher Preis für die „$x$-te“ Mengeneinheit gerade noch gezahlt würde. Summieren wir diese Zahlungsbereitschaften über alle Einheiten von $0$ bis $x_G$, erhalten wir ein Integral. Ebenso gibt $p_A(x)$ an, zu welchem Preis die $x$-te Einheit gerade noch angeboten würde.
+Die **Konsumentenrente** $KR$ ist der Betrag, den die Konsumenten insgesamt sparen: ihre gesamte Zahlungsbereitschaft minus das, was sie im Gleichgewicht tatsächlich bezahlen. Die **Produzentenrente** $PR$ ist der Betrag, den die Produzenten insgesamt zusätzlich einnehmen: der Umsatz minus ihre gesamte Angebotsbereitschaft.
+
+Auf einem großen Markt gibt $p_N(x)$ an, welcher Preis für den „$x$-ten“ Helm gerade noch gezahlt würde. Summieren wir diese Zahlungsbereitschaften über alle Helme von $0$ bis $x_G$, erhalten wir ein Integral. Ebenso gibt $p_A(x)$ an, zu welchem Preis der $x$-te Helm gerade noch angeboten würde.
 
 | Term | Bedeutung | Fläche im Diagramm |
 | ---- | --------- | ------------------ |
@@ -155,7 +170,7 @@ Auf einem großen Markt gibt $p_N(x)$ an, welcher Preis für die „$x$-te“ Me
 | $\int_0^{x_G}p_A(x)\,dx$ | Angebotsbereitschaft der Produzenten | unter dem Graphen von $p_A$ über $[0;x_G]$ |
 | $x_G\cdot p_G$ | Umsatz im Marktgleichgewicht | Rechteck mit den Seiten $x_G$ und $p_G$ |
 
-Damit übertragen wir die beiden Definitionen vom kleinen Markt:
+Damit werden die beiden Renten zu Integralen:
 
 $$
 \begin{align*}
@@ -168,38 +183,36 @@ Die rechte Form entsteht, weil $x_G\cdot p_G=\int_0^{x_G}p_G\,dx$ gilt.
 
 Ist ein Term mit konkreten Zahlen gegeben, lässt sich seine ökonomische Bedeutung mit der Tabelle erkennen: Ein Produkt aus Gleichgewichtsmenge und Gleichgewichtspreis ist der Umsatz, ein Integral über $p_N$ die Zahlungsbereitschaft, ein Integral über $p_A$ die Angebotsbereitschaft. Die Differenz entscheidet über Konsumenten- oder Produzentenrente.
 
-### Renten graphisch deuten und abschätzen
+Graphisch ist die Konsumentenrente die Fläche zwischen dem Graphen von $p_N$ und der waagerechten Geraden $p=p_G$ über $[0;x_G]$. Die Produzentenrente ist die Fläche zwischen der Geraden $p=p_G$ und dem Graphen von $p_A$ über $[0;x_G]$.
 
-Die Konsumentenrente ist die Fläche zwischen dem Graphen von $p_N$ und der waagerechten Geraden $p=p_G$ über $[0;x_G]$. Die Produzentenrente ist die Fläche zwischen der Geraden $p=p_G$ und dem Graphen von $p_A$ über $[0;x_G]$.
-
-Schätze zuerst nach Augenmaß: Ist die blaue Fläche mehr als doppelt so groß wie die rote? Sie ist es deutlich, die Konsumenten profitieren im Leitbeispiel also wesentlich stärker vom Marktgleichgewicht als die Produzenten.
+Schätze für den Helmmarkt zuerst nach Augenmaß: Ist die blaue Fläche mehr als doppelt so groß wie die rote? Sie ist es deutlich, die Helmkäufer profitieren also wesentlich stärker vom Marktgleichgewicht als die Hersteller.
 
 {% include graph.html
    funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"45.75*exp(-0.044*x)-6.75", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
-    {"name":"p<sub>A</sub>(x)", "term":"0.016*x^2+0.022*x+6", "beschreibung":"Angebotsfunktion", "color":"#d62728"}
+    {"name":"p<sub>N</sub>(x)", "term":"460*exp(-0.0004*x)-70", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
+    {"name":"p<sub>A</sub>(x)", "term":"0.03*x+60", "beschreibung":"Angebotsfunktion", "color":"#d62728"}
    ]'
    flaechen='[
-    {"term":"45.75*exp(-0.044*x)-6.75", "von":0, "bis":19.5903, "basis":12.5715, "farbe":"rgba(31,119,180,0.3)", "name":"Konsumentenrente (KR)"},
-    {"term":"0.016*x^2+0.022*x+6", "von":0, "bis":19.5903, "basis":12.5715, "farbe":"rgba(214,39,40,0.3)", "name":"Produzentenrente (PR)"}
+    {"term":"460*exp(-0.0004*x)-70", "von":0, "bis":2151.4332, "basis":124.543, "farbe":"rgba(31,119,180,0.3)", "name":"Konsumentenrente (KR)"},
+    {"term":"0.03*x+60", "von":0, "bis":2151.4332, "basis":124.543, "farbe":"rgba(214,39,40,0.3)", "name":"Produzentenrente (PR)"}
    ]'
    hilfslinien='[
-    {"x":19.5903,"y":12.5715}
+    {"x":2151.4332,"y":124.543}
    ]'
    titel="Konsumenten- und Produzentenrente"
-   xachse="Menge x in ME"
-   yachse="Preis p in GE/ME"
+   xachse="Menge x in Helmen"
+   yachse="Preis p in €"
    xmin=0
-   xmax=30
+   xmax=3000
    ymin=0
-   ymax=42
-   xdtick=2
-   ydtick=2
+   ymax=420
+   xdtick=500
+   ydtick=50
 %}
 
 **Abschätzen mit einfachen Figuren.** Ohne Funktionsterme lassen sich die Renten nur abschätzen. Dazu ersetzt man die Fläche durch Figuren, deren Inhalt man kennt.
 
-1. **Dreieck als Grundgerüst.** Ersetze den gekrümmten Rand durch eine Gerade. Die Konsumentenrente wird so zu einem Dreieck mit der Breite $x_G$ (in ME) und der Höhe Höchstpreis minus $p_G$ (in GE/ME), die Produzentenrente zu einem Dreieck mit der Breite $x_G$ und der Höhe $p_G$ minus Mindestangebotspreis. Die Einheiten passen zusammen: ME $\cdot$ GE/ME $=$ GE.
+1. **Dreieck als Grundgerüst.** Ersetze den gekrümmten Rand durch eine Gerade. Die Konsumentenrente wird so zu einem Dreieck mit der Breite $x_G$ (Anzahl Helme) und der Höhe Höchstpreis minus $p_G$ (in € pro Helm), die Produzentenrente zu einem Dreieck mit der Breite $x_G$ und der Höhe $p_G$ minus Mindestangebotspreis. Die Einheiten passen zusammen: Helme $\cdot$ € pro Helm $=$ €, allgemein ME $\cdot$ GE/ME $=$ GE.
 2. **Krümmung berücksichtigen.** Liegt der Graph über der schrägen Dreieckskante, ist die Rente größer als das Dreieck, liegt er darunter, kleiner. Ist der Graph eine Gerade, stimmt das Dreieck genau.
 3. **Genauer mit der Mitte.** Lies die Höhe $h_0$ der Fläche an der $p$-Achse und die Höhe $h_m$ in der Mitte bei $\frac{x_G}{2}$ ab. Da die Fläche bei $x_G$ auf null zuläuft, ergibt sich aus zwei Trapezen
 
@@ -207,13 +220,13 @@ Schätze zuerst nach Augenmaß: Ist die blaue Fläche mehr als doppelt so groß 
    \text{Rente}\approx\frac{x_G}{4}\left(h_0+2h_m\right).
    $$
 
-Im Leitbeispiel ist das Dreieck der Konsumentenrente $19{,}59$ ME breit und $39-12{,}57=26{,}43$ GE/ME hoch, also $\frac{1}{2}\cdot 19{,}59\cdot 26{,}43\approx 259$ GE groß. In der Mitte liegt der Graph von $p_N$ aber nur $10{,}4$ statt $13{,}2$ GE/ME über $p_G$, die Fläche ist also kleiner:
+Beim Helmmarkt ist das Dreieck der Konsumentenrente etwa $2151$ Helme breit und $390-124{,}54=265{,}46$ € hoch, also $\frac{1}{2}\cdot 2151\cdot 265{,}46\approx 285\,500$ € groß. In der Mitte liegt der Graph von $p_N$ aber nur etwa $105$ € statt $133$ € über $p_G$, die Fläche ist also kleiner:
 
 $$
-KR\approx\frac{19{,}59}{4}\left(26{,}43+2\cdot 10{,}4\right)\approx 231 \text{ GE}
+KR\approx\frac{2151}{4}\left(265{,}46+2\cdot 105\right)\approx 255\,700 \text{ €}
 $$
 
-Bei der Produzentenrente ist es umgekehrt: Das Dreieck ergibt $\frac{1}{2}\cdot 19{,}59\cdot 6{,}57\approx 64$ GE, in der Mitte liegt $p_A$ mit $4{,}8$ GE/ME aber weiter unter $p_G$ als die Dreieckskante mit $3{,}3$ GE/ME, und man erhält $PR\approx 79$ GE.
+Bei der Produzentenrente ist $p_A$ eine Gerade. Das Dreieck stimmt hier genau: $PR=\frac{1}{2}\cdot 2151{,}43\cdot(124{,}54-60)\approx 69\,430$ €.
 
 Typische Fehler:
 
@@ -225,69 +238,95 @@ Typische Fehler:
 
 ### Renten berechnen und deuten
 
-Sind die Funktionsterme bekannt, berechnen wir die Renten mit den Formeln aus dem Abschnitt „Von der Summe zum Integral“. Zuerst wird das Marktgleichgewicht bestimmt, danach werden die Integrale mit dem CAS ausgewertet, und zwar mit den ungerundeten Werten von $x_G$ und $p_G$. Im Leitbeispiel ergeben sich $KR\approx 222{,}13$ GE und $PR\approx 84{,}42$ GE. Die Schätzungen des vorigen Abschnitts mit rund $231$ GE und $79$ GE liegen also schon nahe an den exakten Werten.
+Sind die Funktionsterme bekannt, werden die Renten als Integrale berechnet:
+
+$$
+\begin{align*}
+KR&=\int_0^{x_G}p_N(x)\,dx-x_G\cdot p_G=\int_0^{x_G}\left(p_N(x)-p_G\right)dx\\
+PR&=x_G\cdot p_G-\int_0^{x_G}p_A(x)\,dx=\int_0^{x_G}\left(p_G-p_A(x)\right)dx
+\end{align*}
+$$
+
+Beide Formen liefern dasselbe, denn das Rechteck $x_G\cdot p_G$ ist das Integral der konstanten Funktion $p_G$ über $[0;x_G]$. Die linke Form trennt Zahlungsbereitschaft bzw. Angebotsbereitschaft und Umsatz, die rechte ist die Fläche zwischen Graph und der Geraden $p=p_G$ in einem einzigen Integral.
+
+Zuerst wird das Marktgleichgewicht bestimmt, danach werden die Integrale mit dem CAS ausgewertet, und zwar mit den ungerundeten Werten von $x_G$ und $p_G$. Beim Helmmarkt ergeben sich $KR\approx 245\,096$ € und $PR\approx 69\,430$ €. Die Schätzung der Konsumentenrente mit Dreieck und Mitte, rund $255\,700$ €, liegt also schon nahe am exakten Wert; das Dreieck allein hätte sie um gut $40\,000$ € überschätzt.
+
+**Ohne CAS.** Bei ganzrationalen Funktionen lässt sich das Integral auch von Hand berechnen: Stammfunktion bilden, Grenzen einsetzen, Umsatz abziehen. Für die Angebotsfunktion des Helmmarkts $p_A(x)=0{,}03x+60$ ist $P_A(x)=0{,}015x^2+60x$ eine Stammfunktion, also
+
+$$
+PR=x_G\cdot p_G-\left[0{,}015x^2+60x\right]_0^{x_G}.
+$$
+
+Aufgaben ohne Hilfsmittel sind so gestellt, dass $x_G$ und $p_G$ glatte Zahlen sind und sich die Rechnung im Kopf erledigen lässt.
+
+**Renten vergleichen.** Aussagen wie „Die Konsumentenrente ist mehr als dreimal so groß wie die Produzentenrente“ prüft man, indem man das Vielfache der einen Rente mit der anderen vergleicht. Beim Helmmarkt ist $3\cdot 69\,430=208\,290<245\,096$, aber $4\cdot 69\,430=277\,720>245\,096$: Die Konsumentenrente ist mehr als dreimal, aber weniger als viermal so groß, genauer etwa $3{,}5$-mal.
 
 **Deutung im Sachzusammenhang.** Ein Zahlenwert allein genügt nicht, gefragt ist meist auch seine Bedeutung:
 
-- Die Konsumentenrente ist der Betrag, den die Konsumenten insgesamt sparen, weil sie nur den Gleichgewichtspreis zahlen, obwohl manche von ihnen mehr zu zahlen bereit wären.
+- Die Konsumentenrente ist der Betrag, den die Konsumenten insgesamt sparen, weil sie nur den Gleichgewichtspreis zahlen, obwohl manche von ihnen mehr zu zahlen bereit wären. Beim Helmmarkt sind das rund 245 000 €.
 - Die Produzentenrente ist der Betrag, den die Produzenten insgesamt zusätzlich einnehmen, weil sie den Gleichgewichtspreis erhalten, obwohl manche von ihnen auch billiger angeboten hätten.
 
 „Die Konsumentenrente ist der Gewinn der Konsumenten.“ Stimmt das? Nur ungenau: Die Konsumenten nehmen kein Geld ein, sie geben weniger aus, als sie zu zahlen bereit wären. Ebenso ist die Produzentenrente nicht der Gewinn der Produzenten, denn Kosten wie Fixkosten werden nicht abgezogen.
 
-Typische Fehler: den Umsatz nicht abziehen, bis zur Sättigungsmenge integrieren oder mit stark gerundeten Gleichgewichtswerten rechnen.
+Typische Fehler: den Umsatz nicht abziehen, bis zur Sättigungsmenge integrieren, mit stark gerundeten Gleichgewichtswerten rechnen oder beim Vergleich die beiden Renten vertauschen.
 
 {% include check-anker.html nummer="4" %}
 
 ## Abschöpfung der Konsumentenrente
 
+Anbieter versuchen, sich einen Teil der Konsumentenrente zu sichern.
+
+### Konsumentenrente abschöpfen
+
 Die Konsumentenrente ist Geld, das die Konsumenten zu zahlen bereit wären, aber nicht zahlen müssen. Ein Anbieter kann versuchen, einen Teil davon zu erhalten. Er bildet dazu einen **Teilmarkt** mit höherem Preis. Man spricht von **Preisdifferenzierung**. Beispiele sind gebundene Bücher, die vor der günstigeren Taschenbuchausgabe erscheinen, oder neue Smartphones, die zum Start teurer sind als einige Monate später.
 
-Im Diagramm verlangt der Anbieter der Fahrradhelme auf dem Teilmarkt den Preis $p_2=20$ GE/ME. Dort kaufen alle, deren Zahlungsbereitschaft mindestens $p_2$ beträgt. Das sind so viele Mengeneinheiten, wie die Nachfragefunktion zum Preis $p_2$ angibt: Die Teilmarktmenge $x_2$ ist die Lösung von $p_N(x_2)=p_2$. Die übrigen Konsumenten bis zur Gleichgewichtsmenge kaufen danach zum Gleichgewichtspreis $p_G$.
+Ein Helmhersteller bringt seine neue Kollektion in den ersten Wochen zum Preis $p_2=200$ € pro Helm heraus. Dort kaufen alle, deren Zahlungsbereitschaft mindestens $p_2$ beträgt. Das sind so viele Helme, wie die Nachfragefunktion zum Preis $p_2$ angibt: Die Teilmarktmenge $x_2$ ist die Lösung von $p_N(x_2)=p_2$. Die übrigen Konsumenten bis zur Gleichgewichtsmenge kaufen danach zum Gleichgewichtspreis $p_G$.
 
-Die ersten $x_2$ ME werden also jeweils um $p_2-p_G$ teurer verkauft. Der **abgeschöpfte Betrag** ist das grau schraffierte Rechteck mit der Breite $x_2$ und der Höhe $p_2-p_G$:
+Die ersten $x_2$ Helme werden also jeweils um $p_2-p_G$ teurer verkauft. Der **abgeschöpfte Betrag** ist das grau schraffierte Rechteck mit der Breite $x_2$ und der Höhe $p_2-p_G$:
 
 $$
 \text{abgeschöpfter Betrag}=x_2\cdot(p_2-p_G).
 $$
 
-Dieser Betrag geht von den Konsumenten an die Produzenten. Den Konsumenten bleibt nur noch die Konsumentenrente $KR_1+KR_2$: das Flächenstück über dem Rechteck und das Flächenstück rechts davon.
+Beim Helmmarkt sind das $x_2\approx 1332$ Helme und ein abgeschöpfter Betrag von etwa $1332\cdot(200-124{,}54)\approx 100\,500$ €. Dieser Betrag geht von den Konsumenten an die Produzenten. Den Konsumenten bleibt nur noch die Konsumentenrente $KR_1+KR_2$: das Flächenstück über dem Rechteck und das Flächenstück rechts davon.
 
 {% include graph.html
    funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"45.75*exp(-0.044*x)-6.75", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
-    {"name":"p<sub>A</sub>(x)", "term":"0.016*x^2+0.022*x+6", "beschreibung":"Angebotsfunktion", "color":"#d62728"}
+    {"name":"p<sub>N</sub>(x)", "term":"460*exp(-0.0004*x)-70", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
+    {"name":"p<sub>A</sub>(x)", "term":"0.03*x+60", "beschreibung":"Angebotsfunktion", "color":"#d62728"}
    ]'
    flaechen='[
-    {"term":"45.75*exp(-0.044*x)-6.75", "von":0, "bis":12.1968, "basis":20, "farbe":"rgba(59,130,246,0.25)", "name":"KR<sub>2</sub>"},
-    {"term":"45.75*exp(-0.044*x)-6.75", "von":12.1968, "bis":19.5903, "basis":12.5715, "farbe":"rgba(16,185,129,0.25)", "name":"KR<sub>1</sub>"},
-    {"term":"20", "von":0, "bis":12.1968, "basis":12.5715, "farbe":"rgba(120,120,120,0.6)", "schraffur":true, "name":"abgeschöpfter Betrag"}
+    {"term":"460*exp(-0.0004*x)-70", "von":0, "bis":1332.0113, "basis":200, "farbe":"rgba(59,130,246,0.25)", "name":"KR<sub>2</sub>"},
+    {"term":"460*exp(-0.0004*x)-70", "von":1332.0113, "bis":2151.4332, "basis":124.543, "farbe":"rgba(16,185,129,0.25)", "name":"KR<sub>1</sub>"},
+    {"term":"200", "von":0, "bis":1332.0113, "basis":124.543, "farbe":"rgba(120,120,120,0.6)", "schraffur":true, "name":"abgeschöpfter Betrag"}
    ]'
    hilfslinien='[
-    {"x":12.1968,"y":20,"xLabel":"x<sub>2</sub>"},
-    {"x":19.5903,"y":12.5715,"xLabel":"x<sub>G</sub>","yLabel":"p<sub>G</sub>"}
+    {"x":1332.0113,"y":200,"xLabel":"x<sub>2</sub>"},
+    {"x":2151.4332,"y":124.543,"xLabel":"x<sub>G</sub>","yLabel":"p<sub>G</sub>"}
    ]'
    titel="Preisdifferenzierung: Abschöpfung der Konsumentenrente"
-   xachse="Menge x in ME"
-   yachse="Preis p in GE/ME"
+   xachse="Menge x in Helmen"
+   yachse="Preis p in €"
    xmin=0
-   xmax=30
+   xmax=3000
    ymin=0
-   ymax=42
+   ymax=420
 %}
 
-### Maximale Abschöpfung
-
-Bei welchem Teilmarktpreis wird möglichst viel abgeschöpft? Naheliegend wäre: beim höchsten Preis. Probiere es im Widget aus. Schiebe $x_2$ ganz nach links, dann ganz nach rechts, und beobachte das graue Rechteck und den Betrag $A$. An welcher Stelle ist $A$ am größten, und warum ist das Rechteck an beiden Rändern klein?
+**Maximale Abschöpfung.** Bei welchem Teilmarktpreis wird möglichst viel abgeschöpft? Naheliegend wäre: beim höchsten Preis. Probiere es im Widget aus. Schiebe $x_2$ ganz nach links, dann ganz nach rechts, und beobachte das graue Rechteck und den Betrag $A$. An welcher Stelle ist $A$ am größten, und warum ist das Rechteck an beiden Rändern klein?
 
 {% include widgets/widget-abschoepfung.html
    id="abschoepfung"
-   term_n="45.75*exp(-0.044*x)-6.75"
-   term_a="0.016*x^2+0.022*x+6"
-   xmax=40
-   ymax=42
-   start_x2=12.1968
-   xachse="Menge x in ME"
-   yachse="Preis p in GE/ME"
+   term_n="460*exp(-0.0004*x)-70"
+   term_a="0.03*x+60"
+   xmax=4000
+   ymax=420
+   start_x2=1332.0113
+   einheit_x="Helme"
+   einheit_p="€"
+   einheit_a="€"
+   xachse="Menge x in Helmen"
+   yachse="Preis p in €"
 %}
 
 Links ist der Teilmarktpreis zwar hoch, aber nur wenige zahlen ihn: Das Rechteck ist hoch und schmal. Rechts kaufen viele auf dem Teilmarkt, aber kaum teurer als zum Gleichgewichtspreis: Das Rechteck ist breit und flach. Das Maximum liegt dazwischen, also gerade nicht beim höchsten Preis.
@@ -298,7 +337,7 @@ $$
 A(x_2)=x_2\cdot\left(p_N(x_2)-p_G\right).
 $$
 
-$A(x_2)$ ist die Rechteckfläche: Breite $x_2$ mal Höhe $p_N(x_2)-p_G$. Für $x_2=0$ und für $x_2=x_G$ ist $A=0$, dazwischen liegt das Maximum. Gesucht ist also ein Hochpunkt von $A$, bestimmt mit notwendiger und hinreichender Bedingung, genau wie beim Maximieren einer Gewinnfunktion. Im Widget zeigt „Maximum zeigen“ den Hochpunkt für das Leitbeispiel.
+$A(x_2)$ ist die Rechteckfläche: Breite $x_2$ mal Höhe $p_N(x_2)-p_G$. Für $x_2=0$ und für $x_2=x_G$ ist $A=0$, dazwischen liegt das Maximum. Gesucht ist also ein Hochpunkt von $A$, bestimmt mit notwendiger und hinreichender Bedingung, genau wie beim Maximieren einer Gewinnfunktion. Im Widget zeigt „Maximum zeigen“ den Hochpunkt für den Helmmarkt: Am meisten, etwa $114\,000$ €, schöpft der Hersteller ab, wenn er rund $950$ Helme zu je etwa $244$ € auf dem Teilmarkt verkauft.
 
 **Deutung:** Die Maximalstelle $x_2$ gibt an, welche Menge auf dem Teilmarkt verkauft wird, $p_2=p_N(x_2)$ ist der zugehörige Teilmarktpreis und $A(x_2)$ der größtmögliche abgeschöpfte Betrag bei *einem* zusätzlichen Teilmarkt. Weitere Teilmärkte würden noch mehr abschöpfen. Graphisch ist $P(x_2\mid p_2)$ der Punkt auf dem Graphen von $p_N$, der die rechte obere Ecke des größtmöglichen Rechtecks bildet.
 
@@ -306,6 +345,59 @@ Typische Fehler: $p_A$ statt $p_N$ einsetzen, $p_G$ nicht abziehen, oder $x_2$ a
 
 {% include check-anker.html nummer="5" %}
 
-<!--## Rückblick
+## Marktgleichgewicht mit Parameter
 
-Alle Größen dieses Skripts sind Flächen im selben Diagramm: der Umsatz als Rechteck unter dem Gleichgewichtspunkt, die Zahlungs- und Angebotsbereitschaft als Flächen unter den Graphen, die beiden Renten als Flächen zwischen Graph und Gleichgewichtspreis und die Abschöpfung als Rechteck innerhalb der Konsumentenrente. Damit ist auch die Eingangsfrage beantwortet: Vom Marktgleichgewicht profitieren Konsumenten und Produzenten, und wie stark, zeigen die beiden Renten. Denkt man die Preisdifferenzierung weiter, mit immer mehr Teilmärkten, so wird schließlich fast die gesamte Konsumentenrente abgeschöpft.-->
+Nicht jede Größe eines Marktmodells ist fest. Steht in einer Angebots- oder Nachfragefunktion ein Buchstabe statt einer Zahl, hängen auch Marktgleichgewicht und Renten von ihm ab.
+
+### Parameter bestimmen und seinen Einfluss beurteilen
+
+Die Herstellungskosten von Fahrradhelmen hängen vom Preis für Kunststoff ab. Steigt er, verlangen die Hersteller für jede Menge einen höheren Preis. Im Modell des Helmmarkts wird deshalb der Mindestangebotspreis zum **Parameter** $w$:
+
+$$
+p_{A,w}(x)=0{,}03x+w \qquad \text{mit } w>0.
+$$
+
+Die Nachfragefunktion $p_N(x)=460e^{-0{,}0004x}-70$ bleibt gleich. Zu jedem Wert von $w$ gehört eine eigene Angebotsfunktion, beim heutigen Kunststoffpreis $w=60$. Mit $w$ wird gerechnet wie mit einer Zahl; die Variable bleibt die Menge $x$.
+
+**Einfluss des Parameters.** Was passiert mit dem Marktgleichgewicht, wenn Kunststoff teurer wird? Die Abbildung zeigt die Angebotsfunktion für vier Werte von $w$. Wie verändern sich Gleichgewichtsmenge und Gleichgewichtspreis, wenn $w$ größer wird?
+
+{% include graph.html
+   funktionen='[
+    {"name":"p<sub>N</sub>(x)", "term":"460*exp(-0.0004*x)-70", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
+    {"name":"p<sub>A,20</sub>(x)", "term":"0.03*x+20", "beschreibung":"w = 20"},
+    {"name":"p<sub>A,60</sub>(x)", "term":"0.03*x+60", "beschreibung":"w = 60"},
+    {"name":"p<sub>A,100</sub>(x)", "term":"0.03*x+100", "beschreibung":"w = 100"},
+    {"name":"p<sub>A,140</sub>(x)", "term":"0.03*x+140", "beschreibung":"w = 140"}
+   ]'
+   titel="Angebotsfunktionen für verschiedene Werte von w"
+   xachse="Menge x in Helmen"
+   yachse="Preis p in €"
+   xmin=0
+   xmax=5000
+   ymin=0
+   ymax=420
+%}
+
+Ein größeres $w$ verschiebt den Graphen von $p_{A,w}$ nach oben. Der Schnittpunkt mit dem fallenden Graphen von $p_N$ rückt dadurch nach links oben: Die Gleichgewichtsmenge sinkt, der Gleichgewichtspreis steigt. Steigt $w$ von $60$ auf $100$, sinkt $x_G$ von etwa $2151$ auf $1799$ Helme, und $p_G$ steigt von $124{,}54$ € auf $153{,}98$ €. Auch die Konsumentenrente wird kleiner, von etwa $245\,000$ € auf $187\,000$ €: Die Käufer zahlen mehr und kaufen weniger.
+
+Die Richtung lässt sich ohne Rechnung begründen. Hängt der Parameter mit der Angebotsfunktion zusammen, gilt: Liegt der Graph von $p_A$ höher, sinkt die Gleichgewichtsmenge. Liegt dagegen der Graph von $p_N$ höher, etwa weil mehr Menschen einen Helm wollen, steigt sie. Der Gleichgewichtspreis steigt in beiden Fällen. Steht der Parameter als Faktor vor der Funktion, wie bei $p_A(x)=w\cdot e^{0{,}1x}$, wird der Graph in $y$-Richtung gestreckt; für $w>0$ liegt er dann ebenfalls umso höher, je größer $w$ ist.
+
+**Parameter aus einer Bedingung bestimmen.** Oft ist eine Größe des Marktes vorgegeben und der passende Wert von $w$ gesucht. Die Bedingung wird wie gewohnt als Gleichung aufgeschrieben, nur ist jetzt $x$ bekannt und $w$ gesucht:
+
+| Vorgabe | Gleichung für $w$ |
+|---|---|
+| beim Preis $P$ wird die Menge $x_0$ angeboten | $p_{A,w}(x_0)=P$ |
+| das Marktgleichgewicht liegt bei der Menge $x_0$ | $p_N(x_0)=p_{A,w}(x_0)$ |
+| der Mindestangebotspreis beträgt $P$ | $p_{A,w}(0)=P$ |
+
+Bei welchem Kunststoffpreis liegt das Marktgleichgewicht bei 1 900 Helmen? Aus $p_N(1900)=p_{A,w}(1900)$ folgt $w\approx 88{,}13$. Weil die Menge kleiner ist als heute, muss $w$ größer sein als $60$, das passt zur Verschiebung nach oben.
+
+**Kennzahlen in Abhängigkeit vom Parameter.** Bei einfachen Funktionen lassen sich Gleichgewicht und Renten auch allgemein angeben. Für $p_N(x)=-ax+6a^2$ und $p_A(x)=x^2+ax+3a^2$ mit $a>0$ etwa liegt der Schnittpunkt bei $S(a\mid 5a^2)$. Dass er stimmt, prüft man durch Einsetzen: $p_N(a)=5a^2$ und $p_A(a)=5a^2$. Ist eine Stammfunktion vorgegeben, bestätigt man sie durch Ableiten: Ihre Ableitung muss wieder die Funktion ergeben. Die Konsumentenrente wird dann mit einer Stammfunktion berechnet, in der $a$ wie eine Zahl stehen bleibt: Grenzen $0$ und $x_G=a$ einsetzen und den Umsatz $x_G\cdot p_G=a\cdot 5a^2=5a^3$ abziehen. Das Ergebnis ist ein Term in $a$, hier $KR=\frac{1}{2}a^3$. Wird $a$ größer, wächst die Konsumentenrente also mit der dritten Potenz.
+
+Typische Fehler:
+
+- die vorgegebene Menge für $w$ statt für $x$ einsetzen,
+- „Der Graph wird nach oben verschoben, also steigt auch die Gleichgewichtsmenge.“ Das stimmt nur für die Nachfragefunktion. Liegt die Angebotsfunktion höher, sinkt die Gleichgewichtsmenge.
+- beim Ableiten oder Integrieren den Parameter wie die Variable behandeln.
+
+{% include check-anker.html nummer="6" %}

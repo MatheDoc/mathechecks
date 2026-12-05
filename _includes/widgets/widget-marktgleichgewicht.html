@@ -1,0 +1,53 @@
+{%- comment -%}
+Marktgleichgewicht mit linearen Funktionen (Marktgleichgewicht – Grundlagen).
+Parameter: id (Pflicht bei mehreren Widgets), ph, xs, pm, m (Startwerte),
+preis ("true": Regler für festgelegten Preis P), start_p, umsatz ("true"/"false"),
+xmax, ymax (Diagrammbereich; die Reglerbereiche werden daraus abgeleitet),
+einheit_x, einheit_p, einheit_u (Menge, Preis, Umsatz), xachse, yachse, titel.
+Logik: assets/js/modules/skript-visuals.js, Builder: assets/js/visuals/marktgleichgewicht.js
+{%- endcomment -%}
+{%- assign mg_id = include.id | default: 'mg' -%}
+<div class="skript-widget mg-widget" id="{{ mg_id | escape }}"
+    data-ph="{{ include.ph | default: 36 }}" data-xs="{{ include.xs | default: 30 }}"
+    data-pm="{{ include.pm | default: 4 }}" data-m="{{ include.m | default: 0.4 }}"
+    data-preis="{{ include.preis | default: 'false' }}"
+    data-start-p="{{ include.start_p | default: 10 }}"
+    data-umsatz="{{ include.umsatz | default: 'true' }}"
+    data-xmax="{{ include.xmax | default: 50 }}" data-ymax="{{ include.ymax | default: 50 }}"
+    data-einheit-x="{{ include.einheit_x | default: 'ME' | escape }}"
+    data-einheit-p="{{ include.einheit_p | default: 'GE/ME' | escape }}"
+    data-einheit-u="{{ include.einheit_u | default: 'GE' | escape }}"
+    data-xachse="{{ include.xachse | default: 'Menge x in ME' | escape }}"
+    data-yachse="{{ include.yachse | default: 'Preis p in GE/ME' | escape }}"
+    data-titel="{{ include.titel | default: '' | escape }}">
+    <div class="widget-controls">
+        <div class="widget-row">
+            <label>Höchstpreis = <span class="mg-phWert"></span></label>
+            <input type="range" class="mg-ph" aria-label="Höchstpreis">
+        </div>
+        <div class="widget-row">
+            <label>Sättigungsmenge = <span class="mg-xsWert"></span></label>
+            <input type="range" class="mg-xs" aria-label="Sättigungsmenge">
+        </div>
+        <div class="widget-row">
+            <label>Mindestangebotspreis = <span class="mg-pmWert"></span></label>
+            <input type="range" class="mg-pm" aria-label="Mindestangebotspreis">
+        </div>
+        <div class="widget-row">
+            <label>Steigung von $ p_A $ = <span class="mg-mWert"></span></label>
+            <input type="range" class="mg-m" aria-label="Steigung der Angebotsfunktion">
+        </div>
+        <div class="widget-row mg-zeilePreis">
+            <label>festgelegter Preis $ P $ = <span class="mg-pWert"></span></label>
+            <input type="range" class="mg-p" aria-label="festgelegter Preis">
+        </div>
+        <div class="widget-row mg-toggles">
+            <label><input type="checkbox" class="mg-umsatz"> Umsatz zeigen</label>
+        </div>
+        <div class="widget-info mg-info" aria-live="polite"></div>
+    </div>
+
+    <div class="widget-outputs">
+        <div class="mg-plot diagramm"></div>
+    </div>
+</div>

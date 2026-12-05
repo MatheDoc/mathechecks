@@ -1,4 +1,5 @@
-// Player für Lernformate (Konzept: docs/plattform/lernformate.md), Prototyp mit dem Format „Check lernen“.
+// Player für Lernformate (Konzept: docs/plattform/lernformate.md), Prototyp mit dem Format „Neu lernen“
+// (intern check-lernen, Format-Dokument: docs/plattform/lernformate/check-lernen.md).
 // Eine Seite für alle Formate und Lernbereiche: /lernen.html?format=check-lernen&check_id=…
 // Ohne check_id: Auswahl der Checks (?lernbereich=…) bzw. der Lernbereiche.
 //
@@ -13,8 +14,8 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { hasVideoForCheck, renderVideoCardForCheck } from "./video.js?v=20261130-leiste";
 import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261203-verflechtung";
-import { renderTrainingCardForCheck } from "./training.js?v=20261203-tabelle";
-import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261201-gauss-split";
+import { renderTrainingCardForCheck } from "./training.js?v=20261205-mg-einheiten";
+import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261205-mg-einheiten";
 
 const STORAGE_KEY = "mathechecks.lernen.v1";
 const COUNTDOWN_SECONDS = 8;
@@ -70,6 +71,7 @@ function loadProgress(key) {
     results: ok && entry.results ? entry.results : {},
     current: ok ? entry.current || "" : "",
     finishedAt: ok ? entry.finishedAt || "" : "",
+    erarbeitet: ok ? Boolean(entry.erarbeitet) : false,
   };
 }
 
@@ -94,7 +96,7 @@ function readLernbereiche() {
 
 /* ───────────────────────── Formate ───────────────────────── */
 
-// „Check lernen“: Video → Warm-Up → Training, nach Ausbaustand des Checks.
+// „Neu lernen“: Video → Warm-Up → Training, nach Ausbaustand des Checks.
 // Ersatz: ohne Video entfällt der Schritt; ohne Warm-Up übernehmen Beispiel und Tipps.
 function createCheckLernenFormat(check, { warmupData }) {
   const steps = [];
@@ -103,7 +105,7 @@ function createCheckLernenFormat(check, { warmupData }) {
   steps.push("training");
   return {
     key: "check-lernen",
-    title: "Check lernen",
+    title: "Neu lernen",
     steps,
     next(afterStep) {
       const index = afterStep ? steps.indexOf(afterStep) + 1 : 0;
@@ -209,7 +211,8 @@ function renderStepsNav(navNode, format, current, status, onSelect) {
     const done = status[step] === "done";
     if (done) tab.dataset.state = "done";
     const mark = done ? "✓" : String(index + 1);
-    tab.innerHTML = `<span class="lernen-step__mark" aria-hidden="true">${mark}</span>${STEP_LABELS[step] || step}`;
+    const doneText = done ? '<span class="visually-hidden">, erledigt</span>' : "";
+    tab.innerHTML = `<span class="lernen-step__mark" aria-hidden="true">${mark}</span>${STEP_LABELS[step] || step}${doneText}`;
     if (step === current) {
       tab.classList.add("active");
       tab.setAttribute("aria-current", "step");
@@ -227,16 +230,108 @@ function renderStepsNav(navNode, format, current, status, onSelect) {
   }
 }
 
-// Rückmeldung je Schritt: was in diesem Durchlauf passiert ist (Daten aus den Modulen).
+/* ───────────────────────── Abschluss (gemeinsam für alle Formate) ───────────────────────── */
+
+// Einheitlicher Abschlussbildschirm des Players. Das Format liefert nur das Modell:
+// { kicker, title, subject, rows: [{ label, text, tone }], next: { text, actions }, more: [actions] }
+// Aktion: { label, href } oder { label, onClick }, dazu kind: "primary" | "secondary" | "ghost".
+// Zonen: Ergebnis („Dein Durchlauf“), Anschluss („Wie geht es weiter?“, genau ein Hauptknopf), Fußzeile.
+function renderAction({ label, href, onClick, kind = "secondary" }) {
+  const cls = `lernen-btn${kind === "primary" ? " lernen-btn--primary" : kind === "ghost" ? " lernen-btn--ghost" : ""}`;
+  const node = href ? el("a", cls, label) : el("button", cls, label);
+  if (href) node.href = href;
+  else {
+    node.type = "button";
+    node.addEventListener("click", onClick);
+  }
+  return node;
+}
+
+function renderFinishScreen(host, model) {
+  const card = el("article", "check-card lernen-finish");
+  card.setAttribute("aria-labelledby", "lernen-finish-title");
+
+  const head = el("header", "lernen-finish__head");
+  head.appendChild(el("span", "lernen-finish__kicker", escapeHtml(model.kicker)));
+  const title = el("h2", "lernen-finish__title", escapeHtml(model.title));
+  title.id = "lernen-finish-title";
+  title.tabIndex = -1;
+  head.appendChild(title);
+  if (model.subject) head.appendChild(el("p", "lernen-finish__subject", escapeHtml(model.subject)));
+  card.appendChild(head);
+
+  if (model.rows?.length) {
+    const result = el("section", "lernen-finish__result");
+    result.setAttribute("aria-labelledby", "lernen-finish-result");
+    const heading = el("h3", "lernen-finish__label", "Dein Durchlauf");
+    heading.id = "lernen-finish-result";
+    result.appendChild(heading);
+    const list = el("ul", "lernen-summary");
+    model.rows.forEach(({ label, text, tone }) => {
+      const item = el("li", "lernen-summary__item");
+      item.dataset.tone = tone || "open";
+      item.innerHTML = `<span class="lernen-summary__label">${escapeHtml(label)}</span><span class="lernen-summary__value">${escapeHtml(text)}</span>`;
+      list.appendChild(item);
+    });
+    result.appendChild(list);
+    card.appendChild(result);
+  }
+
+  if (model.next) {
+    const next = el("section", "lernen-finish__next");
+    next.setAttribute("aria-labelledby", "lernen-finish-next");
+    const heading = el("h3", "lernen-finish__label", "Wie geht es weiter?");
+    heading.id = "lernen-finish-next";
+    next.appendChild(heading);
+    next.appendChild(el("p", "lernen-finish__note", escapeHtml(model.next.text)));
+    const actions = el("div", "lernen-finish__actions");
+    (model.next.actions || []).forEach((action) => actions.appendChild(renderAction(action)));
+    next.appendChild(actions);
+    card.appendChild(next);
+  }
+
+  if (model.more?.length) {
+    const more = el("footer", "lernen-finish__more");
+    model.more.forEach((action) => more.appendChild(renderAction({ kind: "ghost", ...action })));
+    card.appendChild(more);
+  }
+
+  host.replaceChildren(card);
+  return title;
+}
+
+/* ───────────────────────── Neu lernen: Rückmeldung und Anschluss ───────────────────────── */
+
+const RATE_TONE = (pct) => (pct >= 80 ? "ok" : pct >= 50 ? "mid" : "low");
+
+// Ergebnis der Trainingsaufgabe aus den Zählwerten des Moduls (ohne Konto) und der Quote (mit Konto).
+function trainingOutcome(results, status) {
+  const r = results.training || {};
+  const done = status.training === "done";
+  const checkable = Number(r.checkableCount) || 0;
+  const correct = Number(r.correctCount) || 0;
+  const revealed = Number(r.revealedCount) || 0;
+  const share = checkable ? Math.round((correct / checkable) * 100) : null;
+  const runRate = Number.isFinite(r.runRate) ? r.runRate : null;
+  const unrated = Boolean(r.unrated || r.solutionsRevealedGlobally);
+  // Erarbeitet: Training fertig und mindestens eine Teilaufgabe selbst gelöst (ohne eingeblendete Lösungen).
+  const selfSolved = checkable ? correct > 0 : runRate !== null;
+  const erarbeitet = done && !unrated && selfSolved;
+  const pct = runRate ?? share;
+  const strong = erarbeitet && revealed === 0 && pct !== null && pct >= 80;
+  return { done, checkable, correct, revealed, runRate, checkRate: r.checkRate, unrated, erarbeitet, strong, pct };
+}
+
 function describeStep(step, results, status) {
   const r = results[step] || {};
+  const skipped = status[step] === "skipped";
   if (step === "video") {
     if (r.ended) return { text: "ganz angesehen", tone: "ok" };
     if (r.played) return { text: "angefangen", tone: "mid" };
-    return { text: "nicht abgespielt", tone: "open" };
+    return { text: skipped ? "übersprungen" : "nicht abgespielt", tone: "open" };
   }
   if (step === "warmup") {
-    if (!Number.isFinite(r.gradedCount)) return { text: "nicht abgeschlossen", tone: "open" };
+    if (!Number.isFinite(r.gradedCount)) return { text: skipped ? "übersprungen" : "nicht abgeschlossen", tone: "open" };
     if (!r.gradedCount) return { text: "abgeschlossen", tone: "ok" };
     const revealed = r.revealedCount ? `, ${r.revealedCount} mit Lösung` : "";
     return {
@@ -245,84 +340,72 @@ function describeStep(step, results, status) {
     };
   }
   if (step === "beispiel") {
-    return status.beispiel === "done" ? { text: "gelesen", tone: "ok" } : { text: "nicht angesehen", tone: "open" };
+    return status.beispiel === "done" ? { text: "gelesen", tone: "ok" } : { text: "übersprungen", tone: "open" };
   }
   if (step === "training") {
-    // Quote dieses Durchgangs (wie im Popup: zweiter Versuch und aufgedeckte Lösungen zählen anteilig),
-    // dazu die Check-Quote insgesamt als Einordnung.
-    if (r.unrated) return { text: "Lösungen eingeblendet, nicht gewertet", tone: "low" };
-    if (status.training !== "done") return { text: "nicht bearbeitet", tone: "open" };
-    if (!Number.isFinite(r.runRate)) return { text: "bearbeitet (Quote nur mit Konto)", tone: "open" };
-    const overall = Number.isFinite(r.checkRate) ? ` · Check-Quote ${r.checkRate} %` : "";
-    return { text: `${r.runRate} % in diesem Durchgang${overall}`, tone: r.runRate >= 80 ? "ok" : r.runRate >= 50 ? "mid" : "low" };
+    const t = trainingOutcome(results, status);
+    if (!t.done) return { text: skipped ? "übersprungen" : "nicht bearbeitet", tone: "open" };
+    if (t.unrated) return { text: "Lösungen eingeblendet, nicht gewertet", tone: "low" };
+    const parts = [];
+    if (t.checkable) parts.push(`${t.correct} von ${t.checkable} Teilaufgaben selbst gelöst`);
+    if (t.revealed) parts.push(`${t.revealed} mit Lösung`);
+    if (t.runRate !== null) parts.push(`Quote ${t.runRate} %`);
+    return { text: parts.join(" · ") || "bearbeitet", tone: t.pct === null ? "open" : RATE_TONE(t.pct) };
   }
   return { text: "", tone: "open" };
 }
 
-function buildRecommendation(steps, results) {
-  const runRate = results.training?.runRate;
-  if (results.training?.unrated) {
-    return { weak: true, text: "Du hast dir die Lösungen angesehen. Rechne jetzt eine neue Aufgabe selbst, solange der Lösungsweg frisch ist." };
-  }
-  const preparationOpen = steps
-    .filter((step) => step !== "training")
-    .some((step) => describeStep(step, results, {}).tone === "open" && step !== "beispiel");
-  if (Number.isFinite(runRate) && runRate < 50) {
-    return {
-      weak: true,
-      text: preparationOpen
-        ? "Die Aufgabe war noch schwer. Schau dir zuerst Video und Warm-Up in Ruhe an, dann rechne eine zweite Aufgabe."
-        : "Die Aufgabe war noch schwer. Rechne am besten gleich eine zweite, solange alles frisch ist.",
+function buildCheckLernenFinish({ check, nextCheck, formatKey, format, results, status, actions }) {
+  const t = trainingOutcome(results, status);
+  const rows = format.steps.map((step) => ({ label: STEP_LABELS[step] || step, ...describeStep(step, results, status) }));
+  if (Number.isFinite(t.checkRate)) rows.push({ label: "Check-Quote", text: `${t.checkRate} % insgesamt`, tone: RATE_TONE(t.checkRate) });
+  const preparationSkipped = format.steps.some((step) => step !== "training" && status[step] === "skipped");
+
+  const nextCheckAction = (kind) => nextCheck
+    ? { label: `Nächster Check: ${nextCheck.Nummer}. ${nextCheck.Schlagwort || ""} →`, href: playerUrl({ format: formatKey, check_id: nextCheck.check_id }), kind }
+    : { label: "Zum Lernbereich", href: lernbereichStartUrl(check), kind };
+
+  let next;
+  if (!t.done) {
+    next = {
+      text: "Rechne jetzt eine Aufgabe selbst. Erst damit hast du den Check erarbeitet.",
+      actions: [{ label: "Zum Training", onClick: actions.showTraining, kind: "primary" }],
+    };
+  } else if (!t.erarbeitet) {
+    next = {
+      text: t.unrated
+        ? "Du hast dir die Lösungen angesehen. Rechne jetzt eine neue Aufgabe selbst, solange der Lösungsweg frisch ist."
+        : "Diesmal hat es noch nicht geklappt. Rechne eine neue Aufgabe, solange der Lösungsweg frisch ist.",
+      actions: [{ label: "Neue Aufgabe rechnen", onClick: actions.again, kind: "primary" }],
+    };
+  } else if (!t.strong) {
+    next = {
+      text: preparationSkipped
+        ? "Ein Teil war noch schwer. Hol nach, was du übersprungen hast, oder rechne gleich eine zweite Aufgabe."
+        : "Ein Teil war noch schwer. Eine zweite Aufgabe festigt den Lösungsweg, solange er frisch ist.",
+      actions: [{ label: "Noch eine Aufgabe", onClick: actions.again, kind: "primary" }, nextCheckAction("secondary")],
+    };
+  } else {
+    next = {
+      text: "Du hast den Check selbst durchgerechnet. Ob er sitzt, zeigt sich mit Abstand: Test und Recall kommen in ein paar Tagen beim Festigen.",
+      actions: [nextCheckAction("primary"), { label: "Noch eine Aufgabe", onClick: actions.again, kind: "secondary" }],
     };
   }
-  if (Number.isFinite(runRate) && runRate < 80) {
-    return { weak: false, text: "Solide. Eine zweite Aufgabe festigt das Verfahren; Test und Recall kommen mit etwas Abstand in einer späteren Einheit." };
-  }
-  return { weak: false, text: "Du hast den Check selbst durchgerechnet. Ob er sitzt, zeigt sich mit etwas Abstand: Test, Recall und weitere Aufgaben kommen in einer späteren Einheit." };
-}
 
-function renderFinish(host, { check, nextCheck, formatKey, steps, results, status, onAgain, onRestart }) {
-  const card = el("article", "check-card lernen-finish");
-  card.appendChild(el("span", "lernen-finish__kicker", "Check lernen"));
-  card.appendChild(el("h2", "lernen-finish__title", "Check erarbeitet"));
-  card.appendChild(el("p", "lernen-finish__check", `${escapeHtml(check.Nummer)}. ${escapeHtml(check.Schlagwort || "")}`));
+  const more = [{ label: "Von vorn beginnen", onClick: actions.restart }];
+  if (nextCheck) more.unshift({ label: "Zum Lernbereich", href: lernbereichStartUrl(check) });
 
-  const list = el("ul", "lernen-summary");
-  list.setAttribute("aria-label", "Dein Durchlauf");
-  steps.forEach((step) => {
-    const { text, tone } = describeStep(step, results, status);
-    const item = el("li", "lernen-summary__item");
-    item.dataset.tone = tone;
-    item.innerHTML = `<span class="lernen-summary__label">${STEP_LABELS[step] || step}</span><span class="lernen-summary__value">${escapeHtml(text)}</span>`;
-    list.appendChild(item);
-  });
-  card.appendChild(el("p", "lernen-summary__title", "Dein Durchlauf"));
-  card.appendChild(list);
-
-  // Abschluss = Ereignis, kein Kompetenznachweis (lernformate.md). Bei schwachem Ergebnis eher wiederholen.
-  const { weak, text } = buildRecommendation(steps, results);
-  card.appendChild(el("p", "lernen-finish__note", escapeHtml(text)));
-
-  const actions = el("div", "lernen-finish__actions");
-  const again = el("button", `lernen-btn${weak ? " lernen-btn--primary" : ""}`, "Noch eine Aufgabe");
-  again.type = "button";
-  again.addEventListener("click", onAgain);
-  if (weak) actions.appendChild(again);
-  if (nextCheck) {
-    const next = el("a", `lernen-btn${weak ? "" : " lernen-btn--primary"}`, `Nächster Check: ${escapeHtml(nextCheck.Nummer)}. ${escapeHtml(nextCheck.Schlagwort || "")} <span aria-hidden="true">→</span>`);
-    next.href = playerUrl({ format: formatKey, check_id: nextCheck.check_id });
-    actions.appendChild(next);
-  }
-  if (!weak) actions.appendChild(again);
-  const overview = el("a", "lernen-btn", "Zum Lernbereich");
-  overview.href = lernbereichStartUrl(check);
-  actions.appendChild(overview);
-  const restart = el("button", "lernen-btn lernen-btn--ghost", "Von vorn beginnen");
-  restart.type = "button";
-  restart.addEventListener("click", onRestart);
-  actions.appendChild(restart);
-  card.appendChild(actions);
-  host.replaceChildren(card);
+  return {
+    erarbeitet: t.erarbeitet,
+    model: {
+      kicker: format.title,
+      title: t.erarbeitet ? "Check erarbeitet" : "Einheit beendet",
+      subject: `Check ${check.Nummer} · ${check.Schlagwort || ""}`,
+      rows,
+      next,
+      more,
+    },
+  };
 }
 
 function renderChooser(root, { title, intro, items }) {
@@ -349,7 +432,7 @@ function renderChooser(root, { title, intro, items }) {
 
 function renderCheckChooser(root, formatKey, checks) {
   renderChooser(root, {
-    title: "Check lernen",
+    title: "Neu lernen",
     intro: "Wähle einen Check. Du arbeitest ihn Schritt für Schritt durch: erst zuschauen, dann mitmachen, dann selbst rechnen.",
     items: checks.map((check) => {
       const progress = loadProgress(`${formatKey}:${check.check_id}`);
@@ -358,7 +441,7 @@ function renderCheckChooser(root, formatKey, checks) {
         badge: check.Nummer,
         title: check.Schlagwort || "",
         text: check["Ich kann"] || "",
-        state: progress.finishedAt ? "erarbeitet" : progress.current ? "begonnen" : "",
+        state: progress.erarbeitet ? "erarbeitet" : progress.current || progress.finishedAt ? "begonnen" : "",
       };
     }),
   });
@@ -380,7 +463,7 @@ function renderLernbereichChooser(root, formatKey) {
     (gebietOrder.get(a.gebiet) || 0) - (gebietOrder.get(b.gebiet) || 0)
     || (Number(a.didactic_order) || 0) - (Number(b.didactic_order) || 0));
   renderChooser(root, {
-    title: "Check lernen",
+    title: "Neu lernen",
     intro: "Wähle einen Lernbereich.",
     items: lernbereiche.map((lb) => ({
       href: playerUrl({ format: formatKey, lernbereich: lb.slug }),
@@ -425,7 +508,7 @@ export async function initLernenModule({ root } = {}) {
 
   const nextCheck = lbChecks[lbChecks.indexOf(check) + 1] || null;
   if (exitLink) exitLink.href = lernbereichStartUrl(check);
-  document.title = `${check.Schlagwort} – Check lernen – MatheChecks`;
+  document.title = `${check.Schlagwort} – Neu lernen – MatheChecks`;
 
   const warmupData = await loadWarmupData(check.Gebiet, check.Lernbereich);
   const format = FORMATS[formatKey](check, { warmupData });
@@ -433,21 +516,31 @@ export async function initLernenModule({ root } = {}) {
   const progress = loadProgress(storageKey);
   let current = "";
   let cancelCountdown = () => {};
+  let initialShow = true;
+  const liveNode = document.getElementById("lernen-live");
+  const announce = (text) => {
+    if (!liveNode) return;
+    liveNode.textContent = "";
+    window.setTimeout(() => { liveNode.textContent = text; }, 60);
+  };
 
   const persist = () => saveProgress(storageKey, progress);
   const setResult = (step, values) => {
     progress.results[step] = { ...(progress.results[step] || {}), ...values };
     persist();
   };
-  const setTrainingRates = (rates) => {
-    // Werte wie im Abschluss-Popup, bereits in Prozent: Quote dieses Durchgangs und Check-Quote insgesamt.
-    // Ohne Konto kommen keine Werte; bei global eingeblendeten Lösungen ist der Durchgang ungewertet.
-    if (!rates) return;
+  const setTrainingResult = (rates, task) => {
+    // Teilaufgaben-Ergebnis der Aufgabe (immer) und Quoten wie im Abschluss-Popup in Prozent (nur mit Konto):
+    // Quote dieses Durchgangs und Check-Quote insgesamt. Eingeblendete Lösungen: Durchgang ungewertet.
     const pct = (value) => (value !== null && value !== undefined && Number.isFinite(Number(value)) ? Math.round(Number(value)) : null);
     setResult("training", {
-      runRate: pct(rates.runRate),
-      checkRate: pct(rates.newRate),
-      unrated: Boolean(rates.quoteUnchanged),
+      checkableCount: task?.checkableCount ?? null,
+      correctCount: task?.correctCount ?? null,
+      revealedCount: task?.revealedCount ?? null,
+      solutionsRevealedGlobally: Boolean(task?.solutionsRevealedGlobally),
+      runRate: pct(rates?.runRate),
+      checkRate: pct(rates?.newRate),
+      unrated: Boolean(rates?.quoteUnchanged) || Boolean(task?.solutionsRevealedGlobally),
     });
   };
   // Freie Wahl in der Schrittleiste, ohne Sperren.
@@ -481,6 +574,7 @@ export async function initLernenModule({ root } = {}) {
     if (!countdown || !nextButton) return;
     cancelCountdown();
     if (pauseButton) pauseButton.hidden = false;
+    announce(`Fertig. ${nextButton.getAttribute("aria-label")} in ${COUNTDOWN_SECONDS} Sekunden, jede Taste hält an.`);
     cancelCountdown = startCountdown(nextButton, () => advance(step, "done"), COUNTDOWN_SECONDS, () => {
       if (pauseButton) pauseButton.hidden = true;
     });
@@ -513,36 +607,49 @@ export async function initLernenModule({ root } = {}) {
     cancelCountdown();
     setToolModule("");
     progress.current = "";
-    progress.finishedAt = progress.finishedAt || new Date().toISOString();
-    persist();
     current = "";
     syncNav();
     root.dataset.step = "finish";
     hideAll();
     finishHost.hidden = false;
-    renderFinish(finishHost, {
+    // Kein hartes Tor: der Abschluss ist immer erreichbar; „erarbeitet“ (künftige Station „Gelernt“)
+    // nur mit selbst gelöster Trainingsaufgabe, sonst legt der Anschluss genau das nahe.
+    const { erarbeitet, model } = buildCheckLernenFinish({
       check,
       nextCheck,
       formatKey,
-      steps: format.steps,
+      format,
       results: progress.results,
       status: progress.status,
-      onAgain: () => {
-        dropHost("training");
-        show("training");
-      },
-      onRestart: () => {
-        progress.status = {};
-        progress.results = {};
-        progress.finishedAt = "";
-        [...hosts.keys()].forEach(dropHost);
-        show(format.steps[0]);
+      actions: {
+        showTraining: () => show("training"),
+        again: () => {
+          dropHost("training");
+          delete progress.results.training;
+          delete progress.status.training;
+          show("training");
+        },
+        restart: () => {
+          progress.status = {};
+          progress.results = {};
+          [...hosts.keys()].forEach(dropHost);
+          show(format.steps[0]);
+        },
       },
     });
+    progress.finishedAt = new Date().toISOString();
+    if (erarbeitet) progress.erarbeitet = true;
+    persist();
+    const title = renderFinishScreen(finishHost, model);
+    if (!initialShow) title.focus({ preventScroll: true });
+    announce(`${model.title}.`);
+    initialShow = false;
   }
 
   function advance(fromStep, state) {
+    // Überspringen bleibt von Erledigt unterschieden (Abschluss und Anschluss werten es aus).
     if (fromStep && state) progress.status[fromStep] = state;
+    else if (fromStep && progress.status[fromStep] !== "done") progress.status[fromStep] = "skipped";
     const next = format.next(fromStep);
     if (next) show(next);
     else finish();
@@ -567,13 +674,21 @@ export async function initLernenModule({ root } = {}) {
     // Ausnahme Training: Ergebnis und Lösung sollen gelesen werden, danach kommt nur noch der Abschluss.
     setNext(step === "beispiel" || progress.status[step] === "done");
 
-    const cached = hosts.get(step);
-    if (cached) {
-      cached.hidden = false;
-      return;
+    let host = hosts.get(step);
+    if (host) host.hidden = false;
+    else {
+      host = buildStep(step);
+      if (host) hosts.set(step, host);
     }
-    const host = buildStep(step);
-    if (host) hosts.set(step, host);
+    // Fokus an den Anfang der neuen Aktivität (Tastatur, Screenreader), nicht beim ersten Laden der Seite.
+    const position = format.steps.indexOf(step) + 1;
+    if (host) host.setAttribute("aria-label", `Schritt ${position} von ${format.steps.length}: ${STEP_LABELS[step] || step}`);
+    if (host && !initialShow) {
+      host.tabIndex = -1;
+      host.focus({ preventScroll: true });
+    }
+    if (!initialShow) announce(`Schritt ${position} von ${format.steps.length}: ${STEP_LABELS[step] || step}`);
+    initialShow = false;
   }
 
   // Baut eine Aktivität auf und hängt sie vor den Abschluss (vor dem Rendern im Dokument: Messungen, MathJax).
@@ -623,8 +738,8 @@ export async function initLernenModule({ root } = {}) {
       void renderTrainingCardForCheck(host, check, {
         contextKey: formatKey,
         freeComplete: false,
-        onReady: (rates) => {
-          setTrainingRates(rates);
+        onReady: (rates, task) => {
+          setTrainingResult(rates, task);
           complete("training", { countdown: false });
         },
       });

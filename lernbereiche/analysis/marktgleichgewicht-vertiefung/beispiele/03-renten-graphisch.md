@@ -61,7 +61,7 @@ $$
 KR\approx\frac{10}{4}\left(15+2\cdot 11{,}25\right)\approx 94 \text{ GE}.
 $$
 
-Die Konsumentenrente beträgt also etwa $95$ GE (exakt $100$ GE).
+Die Konsumentenrente beträgt also etwa $94$ GE (exakt $100$ GE).
 
 **4. Schätzwert für die Produzentenrente**
 
@@ -73,4 +73,4 @@ $$
 
 **5. Aussage prüfen**
 
-Das Doppelte der Produzentenrente ist $2\cdot 60=120$ GE. Wegen $95<120$ ist die Konsumentenrente nicht mehr als doppelt so groß. Die Aussage ist **falsch**.
+Das Doppelte der Produzentenrente ist $2\cdot 60=120$ GE. Wegen $94<120$ ist die Konsumentenrente nicht mehr als doppelt so groß. Die Aussage ist **falsch**.

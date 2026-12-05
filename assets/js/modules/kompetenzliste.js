@@ -109,12 +109,16 @@ function renderRow(check) {
     const testHref = buildTestHref(check);
     const skriptHref = buildSkriptHref(check);
 
+    // Vorübergehend zum Testen des Players (Neu lernen); entfällt mit der Lernbereichsseite (lernformate.md).
+    const lernenItem = check?.check_id
+        ? renderCardMenuLinkMarkup({ emoji: "🚀", label: "Neu lernen (Test)", href: `/lernen.html?format=check-lernen&check_id=${encodeURIComponent(check.check_id)}` })
+        : "";
     const trainingItem = trainingHref ? renderCardMenuLinkMarkup({ emoji: "🏋️", label: "Training", href: trainingHref, tone: "training" }) : "";
     const recallItem = recallHref ? renderCardMenuLinkMarkup({ emoji: "🧠", label: "Recall", href: recallHref, tone: "recall" }) : "";
     const feynmanItem = feynmanHref ? renderCardMenuLinkMarkup({ emoji: "🎓", label: "Feynman", href: feynmanHref, tone: "feynman" }) : "";
     const testItem = testHref ? renderCardMenuLinkMarkup({ emoji: "🎯", label: "Test", href: testHref, tone: "test" }) : "";
     const skriptItem = skriptHref ? renderCardMenuLinkMarkup({ emoji: "📖", label: "Skript", href: skriptHref, tone: "skript" }) : "";
-    const menuItems = trainingItem + testItem + recallItem + feynmanItem + skriptItem;
+    const menuItems = lernenItem + trainingItem + testItem + recallItem + feynmanItem + skriptItem;
     const actionsMenu = menuItems ? renderCardActionsMenuMarkup(menuItems) : "";
 
     return `

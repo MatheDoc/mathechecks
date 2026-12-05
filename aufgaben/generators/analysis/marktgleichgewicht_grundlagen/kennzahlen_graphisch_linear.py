@@ -1,5 +1,6 @@
 import random
 
+from aufgaben.generators.analysis.marktgleichgewicht_szenarien import szenario_folge
 from aufgaben.core.tolerances import graph_read_tolerance_from_span
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
@@ -15,10 +16,11 @@ class MarketEquilibriumKennzahlenGraphischLinearGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = szenario_folge(seed, count)
         tasks: list[Task] = []
         used_params: set[tuple[float, float, float, float]] = set()
 
-        for _ in range(count):
+        for index in range(count):
             while True:
                 (
                     supply_slope,
@@ -64,7 +66,9 @@ class MarketEquilibriumKennzahlenGraphischLinearGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        "Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion. "
+                        f"{szenarien[index].markt} "
+                        "Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion "
+                        "($ x $ in ME, $ p $ in GE/ME). "
                         "Bestimmen Sie"
                     ),
                     fragen=[question for question, _ in items],

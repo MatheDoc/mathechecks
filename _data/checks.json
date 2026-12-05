@@ -1628,7 +1628,7 @@
         "LernbereichAnzeigename": "Marktgleichgewicht - Grundlagen",
         "Nummer": 1,
         "check_id": "analysis__marktgleichgewicht-grundlagen__01",
-        "Ich kann": "Kennzahlen des Marktgleichgewichts mit lineareren Preis-Absatz- und Preis-Nachfrage-Funktionen graphisch bestimmen.",
+        "Ich kann": "die Kennzahlen des Marktgleichgewichts bei linearen Angebots- und Nachfragefunktionen graphisch bestimmen.",
         "Sammlung": "kennzahlen-graphisch-linear",
         "Schlagwort": "MGG graphisch (linear)",
         "Flashtyp": "einzeln",
@@ -1660,7 +1660,7 @@
         "LernbereichAnzeigename": "Marktgleichgewicht - Grundlagen",
         "Nummer": 2,
         "check_id": "analysis__marktgleichgewicht-grundlagen__02",
-        "Ich kann": "Kennzahlen des Marktgleichgewichts mit linearer Preis-Absatz- und Preis-Nachfrage-Funktionen berechnen.",
+        "Ich kann": "die Kennzahlen des Marktgleichgewichts bei linearen Angebots- und Nachfragefunktionen berechnen.",
         "Sammlung": "kennzahlen-rechnerisch-linear",
         "Schlagwort": "MGG berechnen (linear)",
         "Flashtyp": "einzeln",
@@ -1696,29 +1696,33 @@
         "LernbereichAnzeigename": "Marktgleichgewicht - Grundlagen",
         "Nummer": 3,
         "check_id": "analysis__marktgleichgewicht-grundlagen__03",
-        "Ich kann": "feststellen, ob ein Nachfrage- oder Angebotsüberschuss vorliegt und diesen Überschuss berechnen.",
+        "Ich kann": "bei einem festgelegten Preis feststellen, ob ein Nachfrage- oder Angebotsüberschuss vorliegt, und diesen Überschuss berechnen.",
         "Sammlung": "marktungleichgewicht-bestimmung",
         "Schlagwort": "Angebots- und Nachfrageübersch.",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-analysis-marktgleichgewicht-grundlagen-03",
         "questionOrder": "fixed",
-        "tippOrder": "fixed",
+        "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "nachgefragte Menge bestimmen",
-                "response": "Nachfragefunktion gleich dem gegebenem Preis setzen und nach $x$ auflösen"
+                "cue": "nachgefragte Menge $x_N$ beim Preis $P$",
+                "response": "$p_N(x)=P$ nach $x$ auflösen"
             },
             {
-                "cue": "angebotene Menge bestimmen",
-                "response": "Angebotsfunktion gleich dem gegebenem Preis setzen und nach $x$ auflösen"
+                "cue": "angebotene Menge $x_A$ beim Preis $P$",
+                "response": "$p_A(x)=P$ nach $x$ auflösen"
             },
             {
-                "cue": "Nachfrageüberschuss, falls",
-                "response": "Nachfrage > Angebot"
+                "cue": "Nachfrageüberschuss",
+                "response": "$x_N>x_A$, Höhe $x_N-x_A$ in ME"
             },
             {
-                "cue": "Angebotsüberschuss, falls",
-                "response": "Angebot > Nachfrage"
+                "cue": "Angebotsüberschuss",
+                "response": "$x_A>x_N$, Höhe $x_A-x_N$ in ME"
+            },
+            {
+                "cue": "Beachte",
+                "response": "Preis unter $p_G$: Nachfrageüberschuss, Preis über $p_G$: Angebotsüberschuss"
             }
         ]
     },
@@ -1795,6 +1799,10 @@
             {
                 "cue": "Beachte",
                 "response": "Preis unter $p_G$: Nachfrageüberschuss, Preis über $p_G$: Angebotsüberschuss"
+            },
+            {
+                "cue": "Einheiten 1 ME = 1000 Stück, 1 GE = 1000 €",
+                "response": "Mengen und Beträge mit 1000 umrechnen, Preis: 1 GE/ME = 1 € pro Stück"
             }
         ]
     },
@@ -1863,6 +1871,14 @@
             {
                 "cue": "Bedeutung der Produzentenrente",
                 "response": "Mehreinnahme der Produzenten, die auch unter $p_G$ anbieten würden"
+            },
+            {
+                "cue": "Integral ohne CAS",
+                "response": "Stammfunktion bilden, obere minus untere Grenze einsetzen"
+            },
+            {
+                "cue": "„$KR$ ist mehr als $k$-mal so groß wie $PR$“ prüfen",
+                "response": "$k\\cdot PR$ berechnen und mit $KR$ vergleichen"
             }
         ]
     },
@@ -1895,6 +1911,50 @@
             {
                 "cue": "4. Maximum und Teilmarktpreis",
                 "response": "$A'(x_2)=0$ und $A''(x_2)<0$, dann $p_2=p_N(x_2)$"
+            }
+        ]
+    },
+    {
+        "Gebiet": "analysis",
+        "Lernbereich": "marktgleichgewicht-vertiefung",
+        "LernbereichAnzeigename": "Marktgleichgewicht - Vertiefung",
+        "Nummer": 6,
+        "check_id": "analysis__marktgleichgewicht-vertiefung__06",
+        "Ich kann": "den Einfluss eines Parameters in der Angebots- oder Nachfragefunktion auf das Marktgleichgewicht beurteilen, den Parameter aus einer Bedingung bestimmen und Kennzahlen in Abhängigkeit vom Parameter berechnen.",
+        "Sammlung": "parameter",
+        "Schlagwort": "MGG mit Parameter",
+        "Flashtyp": "gruppiert",
+        "skript_anchor": "check-analysis-marktgleichgewicht-vertiefung-06",
+        "questionOrder": "fixed",
+        "tippOrder": "shuffle",
+        "Tipps": [
+            {
+                "cue": "Parameter in $p_A$, Graph liegt höher",
+                "response": "Gleichgewichtsmenge sinkt, Gleichgewichtspreis steigt"
+            },
+            {
+                "cue": "Parameter in $p_N$, Graph liegt höher",
+                "response": "Gleichgewichtsmenge und Gleichgewichtspreis steigen"
+            },
+            {
+                "cue": "Parameter, für den beim Preis $P$ die Menge $x_0$ angeboten wird",
+                "response": "$p_{A,w}(x_0)=P$ nach $w$ auflösen"
+            },
+            {
+                "cue": "Parameter, für den die Gleichgewichtsmenge $x_0$ beträgt",
+                "response": "$p_N(x_0)=p_A(x_0)$ nach $w$ auflösen"
+            },
+            {
+                "cue": "Beachte",
+                "response": "vorgegebene Menge für $x$ einsetzen, Parameter wie eine Zahl behandeln"
+            },
+            {
+                "cue": "Schnittpunkt $S(x_0\\mid y_0)$ mit Parameter bestätigen",
+                "response": "$p_N(x_0)=y_0$ und $p_A(x_0)=y_0$ nachrechnen"
+            },
+            {
+                "cue": "Konsumentenrente in Abhängigkeit vom Parameter",
+                "response": "$\\int_0^{x_G}p_N(x)\\,dx-x_G\\cdot p_G$ mit Stammfunktion, Parameter bleibt stehen, Ergebnis ist ein Term im Parameter"
             }
         ]
     },
