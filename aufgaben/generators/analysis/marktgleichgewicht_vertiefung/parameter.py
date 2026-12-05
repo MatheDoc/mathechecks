@@ -1,18 +1,26 @@
 """Marktgleichgewicht mit Parameter (Vertiefung, Check 6).
 
-Der Parameter steht entweder in der Angebotsfunktion (Mindestangebotspreis als
-Summand oder Faktor) oder in der Nachfragefunktion (Höchstpreis als Summand
-oder Faktor). Teilaufgaben wie im Abitur (CAS):
+Jede Aufgabe arbeitet nur mit ihren beiden gegebenen Funktionen. Damit sich
+Kennzahlen als Term im Parameter angeben lassen, gibt es drei Modellarten
+(etwa gleich oft):
 
-1. Einfluss steigender Parameterwerte auf die Gleichgewichtsmenge (MC)
-2. Parameter aus einem Punkt der Funktion bestimmen (Preis P bei Menge x0)
-3. Parameter bestimmen, für den die Gleichgewichtsmenge x0 beträgt
-4. Konsumentenrente für einen festen Parameterwert berechnen
-5. Konsumentenrente in Abhängigkeit vom Parameter (MC, hilfsmittelfreier Typ
-   wie Abitur 2023 1.2) an einem eigenen kleinen Modell
-   p_N(x) = -m·a·x + n·a²,  p_A(x) = x² + b·a·x + d·a²  mit Schnittpunkt S(a | k·a²)
+- ``poly``: Parameter in beiden Funktionen wie Abitur 2023 1.2,
+  p_N(x) = -m·a·x + n·a²,  p_A(x) = c·x² + b·a·x + d·a²,  Schnittpunkt S(a | k·a²)
+  mit k = c + b + d, n = k + m. Dann KR = (m/2)·a³, PR = (2c/3 + b/2)·a³.
+- ``lin``: zwei Geraden, Parameter als Mindestangebots- oder Höchstpreis.
+- ``exp``: zwei Exponentialfunktionen mit gleichem k wie Abitur 2025 2.2,
+  Parameter als Faktor; x_G = ln(A/w)/(2k), p_G = √(A·w).
 
-Alle Bedingungen sind linear im Parameter und werden exakt aufgelöst.
+Vier Teilaufgaben, je eine pro Fragetyp; welche Kennzahl bzw. Bedingung gefragt
+ist, wechselt ausgewogen:
+
+1. Einfluss des Parameters auf eine Kennzahl (MC). ``lin``/``exp``: steigt / sinkt /
+   bleibt gleich (Gleichgewichtsmenge, -preis, monotone Rente, Höchst- bzw.
+   Mindestangebotspreis der festen Funktion). ``poly``: Faktor bei Verdopplung von a.
+2. Kennzahl in Abhängigkeit vom Parameter (MC, Distraktoren aus typischen Fehlern).
+3. Parameter aus einer Bedingung (numerisch, CAS).
+4. ``lin``/``exp``: Grenze des Parameters für ein Marktgleichgewicht
+   (Höchstpreis = Mindestangebotspreis). ``poly``: KR und PR vergleichen (MC).
 """
 
 from __future__ import annotations
@@ -27,36 +35,14 @@ from aufgaben.core.models import Task
 from aufgaben.generators.analysis.marktgleichgewicht_grundlagen.shared import _fmt_number, _num_tol
 from aufgaben.generators.analysis.marktgleichgewicht_szenarien import szenario_folge
 from aufgaben.generators.analysis.marktgleichgewicht_vertiefung.shared import _align_equations
-from aufgaben.generators.analysis.shared_numbers import uniform_sig
 from aufgaben.generators.base import TaskGenerator
 
 Fn = Callable[[float], float]
 
 
-def _n(value: float) -> str:
-    return _fmt_number(value, max_decimals=5)
-
-
-@dataclass
-class _Teil:
-    """Funktion der Form  g(x) + w  (additiv) oder  w * g(x) + c  (Faktor)."""
-
-    art: str  # "add" | "mul"
-    g: Fn
-    c: float  # nur bei "mul"
-    latex_rest: str  # LaTeX ohne Parameter, siehe _latex
-
-    def wert(self, x: float, w: float) -> float:
-        if self.art == "add":
-            return self.g(x) + w
-        return w * self.g(x) + self.c
-
-    def param_fuer(self, x: float, preis: float) -> float:
-        """w mit wert(x, w) = preis."""
-        if self.art == "add":
-            return preis - self.g(x)
-        return (preis - self.c) / self.g(x)
-
+# ---------------------------------------------------------------------------
+# Hilfsfunktionen
+# ---------------------------------------------------------------------------
 
 def _bisektion(f: Fn, a: float, b: float) -> float | None:
     fa, fb = f(a), f(b)
@@ -82,255 +68,562 @@ def _simpson(f: Fn, a: float, b: float, n: int = 2000) -> float:
     return s * h / 3
 
 
-def _feste_nachfrage(rng: random.Random) -> tuple[Fn, str]:
-    kind = rng.choice(["linear", "quadratisch", "exp"])
-    if kind == "linear":
-        m = uniform_sig(rng, 0.4, 3.0)
-        h = float(rng.randint(30, 90))
-        return (lambda x: -m * x + h), f"-{_n(m)}x+{_n(h)}"
-    if kind == "quadratisch":
-        q = uniform_sig(rng, 0.01, 0.08)
-        r = uniform_sig(rng, 0.1, 1.0)
-        h = float(rng.randint(30, 90))
-        return (lambda x: -q * x * x - r * x + h), f"-{_n(q)}x^2-{_n(r)}x+{_n(h)}"
-    a = float(rng.randint(40, 100))
-    k = uniform_sig(rng, 0.03, 0.08)
-    d = float(rng.randint(2, 12))
-    return (lambda x: a * math.exp(-k * x) - d), f"{_n(a)}e^{{-{_n(k)}x}}-{_n(d)}"
+def _zahl(q: Fraction) -> str:
+    """Positive rationale Zahl als LaTeX: ganz, Dezimalzahl (≤ 3 NKS) oder Bruch."""
+    if q.denominator == 1:
+        return str(q.numerator)
+    for nks in (1, 2, 3):
+        if (q * 10**nks).denominator == 1:
+            return _fmt_number(float(q), max_decimals=nks).replace(",", "{,}")
+    return f"\\frac{{{q.numerator}}}{{{q.denominator}}}"
 
 
-def _festes_angebot(rng: random.Random) -> tuple[Fn, str]:
-    kind = rng.choice(["linear", "quadratisch"])
-    if kind == "linear":
-        m = uniform_sig(rng, 0.3, 2.0)
-        b = float(rng.randint(2, 15))
-        return (lambda x: m * x + b), f"{_n(m)}x+{_n(b)}"
-    a2 = uniform_sig(rng, 0.005, 0.05)
-    a1 = uniform_sig(rng, 0.1, 0.8)
-    b = float(rng.randint(2, 15))
-    return (lambda x: a2 * x * x + a1 * x + b), f"{_n(a2)}x^2+{_n(a1)}x+{_n(b)}"
-
-
-def _parameter_angebot(rng: random.Random) -> tuple[_Teil, float]:
-    kind = rng.choice(["add_quad", "add_lin", "mul_exp"])
-    if kind == "add_quad":
-        a2 = uniform_sig(rng, 0.005, 0.05)
-        a1 = uniform_sig(rng, 0.1, 0.8)
-        teil = _Teil("add", lambda x: a2 * x * x + a1 * x, 0.0, f"{_n(a2)}x^2+{_n(a1)}x+{{P}}")
-    elif kind == "add_lin":
-        m = uniform_sig(rng, 0.3, 2.0)
-        teil = _Teil("add", lambda x: m * x, 0.0, f"{_n(m)}x+{{P}}")
-    else:
-        k = uniform_sig(rng, 0.03, 0.09)
-        teil = _Teil("mul", lambda x: math.exp(k * x), 0.0, f"{{P}}\\cdot e^{{{_n(k)}x}}")
-    w0 = float(rng.randint(3, 15))
-    return teil, w0
-
-
-def _parameter_nachfrage(rng: random.Random) -> tuple[_Teil, float]:
-    kind = rng.choice(["add_quad", "add_lin", "mul_exp"])
-    if kind == "add_quad":
-        q = uniform_sig(rng, 0.01, 0.08)
-        r = uniform_sig(rng, 0.1, 1.0)
-        teil = _Teil("add", lambda x: -q * x * x - r * x, 0.0, f"-{_n(q)}x^2-{_n(r)}x+{{P}}")
-        w0 = float(rng.randint(30, 90))
-    elif kind == "add_lin":
-        m = uniform_sig(rng, 0.4, 3.0)
-        teil = _Teil("add", lambda x: -m * x, 0.0, f"-{_n(m)}x+{{P}}")
-        w0 = float(rng.randint(30, 90))
-    else:
-        k = uniform_sig(rng, 0.03, 0.08)
-        d = float(rng.randint(2, 12))
-        teil = _Teil("mul", lambda x: math.exp(-k * x), -d, f"{{P}}\\cdot e^{{-{_n(k)}x}}-{_n(d)}")
-        w0 = float(rng.randint(40, 100))
-    return teil, w0
-
-
-def _koeff(c: int, var: str) -> str:
-    """Ganzzahliger Koeffizient vor var, 1 weggelassen (ohne Vorzeichenbehandlung)."""
-    return var if c == 1 else f"{c}{var}"
-
-
-def _bruch_term(q: Fraction, var: str) -> str:
-    """q·var als LaTeX, Koeffizient 1 weggelassen, Brüche als \\frac."""
+def _koeff(q: Fraction, term: str) -> str:
+    """q·term mit Vorzeichen, Koeffizient 1 weggelassen."""
+    q = Fraction(q)
     vorz = "-" if q < 0 else ""
     q = abs(q)
-    if q == 1:
-        return f"{vorz}{var}"
-    if q.denominator == 1:
-        return f"{vorz}{q.numerator}{var}"
-    return f"{vorz}\\frac{{{q.numerator}}}{{{q.denominator}}}{var}"
+    return f"{vorz}{term}" if q == 1 else f"{vorz}{_zahl(q)}{term}"
 
 
-def _kr_term_aufgabe(rng: random.Random, p: str) -> tuple[str, str]:
-    """Teilfrage 5: Modell mit Schnittpunkt bei x = p, KR als Term in p (MC).
+def _mc(optionen: list[tuple[bool, str]], rng: random.Random) -> str:
+    """MC-Platzhalter mit LaTeX-Optionen in zufälliger Reihenfolge."""
+    gemischt = list(optionen)
+    rng.shuffle(gemischt)
+    return "{1:MC:" + "".join(("~=" if ok else "~") + f"${t}$" for ok, t in gemischt) + "}"
 
-    p_N(x) = -m p x + n p²,  p_A(x) = x² + b p x + d p²,  k = 1 + b + d,  n = k + m.
-    Zweite Schnittstelle (d - n)·p < 0, Sättigungsmenge n p / m > p.
-    KR = ∫_0^p p_N dx - p·k p² = (m/2) p³,  PR = (2/3 + b/2) p³.
+
+def _verschieden(optionen: list[tuple[bool, str]]) -> bool:
+    texte = [t for _, t in optionen]
+    return len(set(texte)) == len(texte)
+
+
+def _mc_text(optionen: list[str], richtig: str) -> str:
+    """MC-Platzhalter mit Textoptionen in fester Reihenfolge."""
+    return "{1:MC:" + "".join(("~=" if o == richtig else "~") + o for o in optionen) + "}"
+
+
+def _ausgewogen(rng: random.Random, varianten: list[str], count: int) -> list[str]:
+    folge: list[str] = []
+    while len(folge) < count:
+        runde = list(varianten)
+        rng.shuffle(runde)
+        folge.extend(runde)
+    return folge[:count]
+
+
+def _richtung(vorher: float, nachher: float) -> str:
+    if abs(nachher - vorher) < 1e-9 * max(1.0, abs(vorher)):
+        return "bleibt gleich"
+    return "steigt" if nachher > vorher else "sinkt"
+
+
+def _w_tol(value: float) -> float:
+    return max(0.01, round(0.005 * abs(value), 2))
+
+
+# ---------------------------------------------------------------------------
+# Modelle mit Parameter in einer Funktion (lin, exp)
+# ---------------------------------------------------------------------------
+
+@dataclass
+class _Teil:
+    """Parameterfunktion  g(x) + w  (additiv) oder  w·g(x)  (Faktor)."""
+
+    art: str  # "add" | "mul"
+    g: Fn
+
+    def wert(self, x: float, w: float) -> float:
+        return self.g(x) + w if self.art == "add" else w * self.g(x)
+
+    def param_fuer(self, x: float, preis: float) -> float:
+        return preis - self.g(x) if self.art == "add" else preis / self.g(x)
+
+
+STEIGUNGEN = [Fraction(1, 2), Fraction(1), Fraction(3, 2), Fraction(2), Fraction(5, 2), Fraction(3), Fraction(4)]
+EXP_K = [Fraction(1, 20), Fraction(1, 10), Fraction(1, 8), Fraction(1, 5), Fraction(1, 4)]
+
+
+def _modell_lin(rng: random.Random, seite: str, p: str) -> dict:
+    """p_N(x) = -m_n x + h, p_A(x) = m_a x + b; Parameter ersetzt b oder h.
+
+    x_G = D/s mit s = m_n + m_a und D = h - b,  p_G = (m_a h + m_n b)/s,
+    KR = m_n/(2 s²)·D²,  PR = m_a/(2 s²)·D².
     """
-    m = rng.randint(1, 4)
-    b = rng.randint(0, 3)
-    d = rng.randint(1, 4)
-    k = 1 + b + d
-    n = k + m
-    p3 = f"{p}^3"
-    kr = Fraction(m, 2)
-    optionen = [
-        (True, _bruch_term(kr, p3)),  # richtig
-        (False, _bruch_term(Fraction(n) - kr, p3)),  # Umsatz nicht abgezogen
-        (False, _bruch_term(Fraction(2, 3) + Fraction(b, 2), p3)),  # Produzentenrente
-        (False, _bruch_term(-kr, p3)),  # Umsatz minus Zahlungsbereitschaft
-    ]
-    p_n = f"-{_koeff(m, p)}x+{_koeff(n, p)}^2"
-    p_a = "x^2" + (f"+{_koeff(b, p)}x" if b else "") + f"+{_koeff(d, p)}^2"
-    frage = (
-        f"Auf einem anderen Markt gilt $ p_N(x)={p_n} $ und $ p_A(x)={p_a} $ mit $ {p}>0 $. "
-        f"Die Graphen schneiden sich in $ S({p}\\mid {_koeff(k, p)}^2) $. "
-        f"Geben Sie die Konsumentenrente in Abhängigkeit von $ {p} $ an."
-    )
-    mc = "{1:MC:" + "".join(("~=" if ok else "~") + f"${t}$" for ok, t in optionen) + "}"
-    return frage, mc
+    m_n, m_a = rng.choice(STEIGUNGEN), rng.choice(STEIGUNGEN)
+    while m_a == m_n:
+        m_a = rng.choice(STEIGUNGEN)
+    s = m_n + m_a
+    if seite == "angebot":
+        h = rng.randint(30, 90)
+        w0 = float(rng.randint(3, 15))
+        teil = _Teil("add", lambda x: float(m_a) * x)
+        fest = lambda x: -float(m_n) * x + h
+        latex_par = f"{_koeff(m_a, 'x')}+{p}"
+        latex_fest = f"-{_koeff(m_n, 'x')}+{h}"
+        d_t, d_falsch = f"({h}-{p})", f"({h}+{p})"
+        # p_G = m_a h/s + (m_n/s) p;  vertauscht: m_n h/s + (m_a/s) p
+        pg = (m_a * h / s, m_n / s)
+        pg_vert = (m_n * h / s, m_a / s)
+    else:
+        b = rng.randint(2, 15)
+        w0 = float(rng.randint(30, 90))
+        teil = _Teil("add", lambda x: -float(m_n) * x)
+        fest = lambda x: float(m_a) * x + b
+        latex_par = f"-{_koeff(m_n, 'x')}+{p}"
+        latex_fest = f"{_koeff(m_a, 'x')}+{b}"
+        d_t, d_falsch = f"({p}-{b})", f"({p}+{b})"
+        # p_G = m_n b/s + (m_a/s) p;  vertauscht: m_a b/s + (m_n/s) p
+        pg = (m_n * b / s, m_a / s)
+        pg_vert = (m_a * b / s, m_n / s)
+
+    c_kr, c_pr = m_n / (2 * s * s), m_a / (2 * s * s)
+    d2 = f"{d_t}^2"
+    lin = lambda konst, koef: f"{_zahl(konst)}+{_koeff(koef, p)}"
+    terme = {
+        "xg": [
+            (True, _koeff(1 / s, d_t)),
+            (False, _koeff(1 / m_n, d_t)),  # nur eine Steigung
+            (False, _koeff(s, d_t)),  # mit der Summe multipliziert statt geteilt
+            (False, _koeff(1 / s, d_falsch)),  # Vorzeichenfehler
+        ],
+        "pg": [
+            (True, lin(*pg)),
+            (False, lin(*pg_vert)),  # Steigungen vertauscht
+            (False, f"{_zahl(pg[0])}-{_koeff(pg[1], p)}"),  # Vorzeichenfehler
+            (False, _koeff(1 / s, d_t)),  # Gleichgewichtsmenge statt -preis
+        ],
+        "kr": [
+            (True, _koeff(c_kr, d2)),
+            (False, _koeff(c_pr, d2)),  # Produzentenrente
+            (False, _koeff(2 * c_kr, d2)),  # Faktor 1/2 vergessen
+            (False, _koeff(c_kr * s, d2)),  # durch s statt s² geteilt
+        ],
+        "pr": [
+            (True, _koeff(c_pr, d2)),
+            (False, _koeff(c_kr, d2)),  # Konsumentenrente
+            (False, _koeff(2 * c_pr, d2)),  # Faktor 1/2 vergessen
+            (False, _koeff(c_pr * s, d2)),  # durch s statt s² geteilt
+        ],
+    }
+    return {"teil": teil, "fest": fest, "w0": w0, "latex_par": latex_par, "latex_fest": latex_fest, "terme": terme}
+
+
+def _modell_exp(rng: random.Random, seite: str, p: str) -> dict:
+    """p_N(x) = A e^{-kx}, p_A(x) = B e^{kx}; Parameter ersetzt B oder A.
+
+    x_G = ln(A/B)/(2k),  p_G = √(A·B).
+    """
+    k = rng.choice(EXP_K)
+    kf = float(k)
+    faktor = 1 / (2 * k)
+    ek = f"{_zahl(k)}x"
+    ln = lambda arg: f"\\ln\\left({arg}\\right)"
+    if seite == "angebot":
+        a = rng.randint(20, 80)
+        w0 = float(rng.randint(1, 15))
+        teil = _Teil("mul", lambda x: math.exp(kf * x))
+        fest = lambda x: a * math.exp(-kf * x)
+        latex_par = f"{p}\\cdot e^{{{ek}}}"
+        latex_fest = f"{a}e^{{-{ek}}}"
+        bruch, kehr, diff = f"\\frac{{{a}}}{{{p}}}", f"\\frac{{{p}}}{{{a}}}", f"{a}-{p}"
+        konst = a
+    else:
+        b = rng.randint(2, 10)
+        w0 = float(rng.randint(20, 80))
+        teil = _Teil("mul", lambda x: math.exp(-kf * x))
+        fest = lambda x: b * math.exp(kf * x)
+        latex_par = f"{p}\\cdot e^{{-{ek}}}"
+        latex_fest = f"{b}e^{{{ek}}}"
+        bruch, kehr, diff = f"\\frac{{{p}}}{{{b}}}", f"\\frac{{{b}}}{{{p}}}", f"{p}-{b}"
+        konst = b
+    terme = {
+        "xg": [
+            (True, _koeff(faktor, ln(bruch))),
+            (False, _koeff(faktor, ln(kehr))),  # Bruch gestürzt
+            (False, _koeff(2 * faktor, ln(bruch))),  # nur ein k berücksichtigt
+            (False, _koeff(faktor, ln(diff))),  # Logarithmus einer Differenz
+        ],
+        "pg": [
+            (True, f"\\sqrt{{{konst}{p}}}"),
+            (False, f"\\sqrt{{{konst}+{p}}}"),
+            (False, f"\\frac{{{konst}+{p}}}{{2}}"),
+            (False, f"{konst}{p}"),
+        ],
+    }
+    return {"teil": teil, "fest": fest, "w0": w0, "latex_par": latex_par, "latex_fest": latex_fest, "terme": terme}
+
+
+# ---------------------------------------------------------------------------
+# Generator
+# ---------------------------------------------------------------------------
+
+ART = ["poly", "lin", "exp"]
+EINFLUSS = ["menge", "preis", "rente", "fest"]
+EINFLUSS_POLY = ["menge", "preis", "kr", "pr", "hoechst"]
+TERM_LIN = ["xg", "pg", "kr", "pr"]
+TERM_EXP = ["xg", "pg"]
+TERM_POLY = ["kr", "pr"]
+BEDINGUNG = ["punkt", "menge", "preis", "rente"]
+BEDINGUNG_POLY = ["kr", "pr", "preis", "hoechst"]
+
+TERM_FRAGE = {
+    "xg": "die Gleichgewichtsmenge",
+    "pg": "den Gleichgewichtspreis",
+    "kr": "die Konsumentenrente",
+    "pr": "die Produzentenrente",
+}
 
 
 class MarketEquilibriumParameterGenerator(TaskGenerator):
     generator_key = "analysis.marktgleichgewicht_vertiefung.parameter"
 
-    def _sample(self, rng: random.Random, used: set[tuple]) -> dict:
+    # ---- Parameter in einer Funktion -------------------------------------
+
+    def _einseitig(self, rng: random.Random, art: str, used: set, v_einfluss: str, v_term: str,
+                   v_bed: str, seite: str) -> dict:
         while True:
-            seite = rng.choice(["angebot", "nachfrage"])
             name = rng.choice(["a", "w"])
+            mod = (_modell_lin if art == "lin" else _modell_exp)(rng, seite, name)
+            if not _verschieden(mod["terme"][v_term]):
+                continue
+            teil: _Teil = mod["teil"]
+            fest: Fn = mod["fest"]
+            w0 = mod["w0"]
             if seite == "angebot":
-                teil, w0 = _parameter_angebot(rng)
-                p_n, latex_fest = _feste_nachfrage(rng)
-                p_a = lambda x, w, t=teil: t.wert(x, w)
-                n_fn = lambda x, w: p_n(x)
-                a_fn = p_a
+                n_fn = lambda x, w, f=fest: f(x)
+                a_fn = lambda x, w, t=teil: t.wert(x, w)
             else:
-                teil, w0 = _parameter_nachfrage(rng)
-                p_a_fest, latex_fest = _festes_angebot(rng)
                 n_fn = lambda x, w, t=teil: t.wert(x, w)
-                a_fn = lambda x, w: p_a_fest(x)
+                a_fn = lambda x, w, f=fest: f(x)
 
             def diff(x: float, w: float) -> float:
                 return n_fn(x, w) - a_fn(x, w)
 
-            # Gleichgewicht für w0: Nachfrage muss über dem Angebot starten
+            def renten(w: float) -> tuple[float, float, float, float] | None:
+                if diff(0.0, w) <= 0:
+                    return None
+                x = _bisektion(lambda t: diff(t, w), 0.0, 400.0)
+                if x is None:
+                    return None
+                pg = n_fn(x, w)
+                kr = _simpson(lambda t: n_fn(t, w) - pg, 0.0, x)
+                pr = _simpson(lambda t: pg - a_fn(t, w), 0.0, x)
+                return x, pg, kr, pr
+
             if diff(0.0, w0) <= 2:
                 continue
-            x_g = _bisektion(lambda x: diff(x, w0), 0.0, 200.0)
-            if x_g is None or not 6.0 <= x_g <= 90.0:
+            r0 = renten(w0)
+            if r0 is None:
                 continue
-            p_g = n_fn(x_g, w0)
-            if p_g < 2:
+            x_g, p_g, kr, pr = r0
+            if not 6.0 <= x_g <= 90.0 or p_g < 2 or kr <= 1 or pr <= 1:
                 continue
-            # Nachfrage monoton fallend und positiv auf [0; x_g]
             if any(n_fn(x_g * i / 20, w0) <= 0 for i in range(21)):
                 continue
 
-            kr = _simpson(lambda x: n_fn(x, w0) - p_g, 0.0, x_g)
-            if kr <= 1:
-                continue
-
-            # Teilaufgabe 2: Punkt auf der Parameterfunktion
-            x1 = float(max(2, round(x_g * uniform_sig(rng, 0.4, 1.3))))
-            w1 = w0 * uniform_sig(rng, 0.7, 1.4)
-            preis1 = float(round(teil.wert(x1, w1)))
-            if preis1 < 1:
-                continue
-            w_punkt = teil.param_fuer(x1, preis1)
-            if w_punkt <= 0 or abs(w_punkt - w0) < 0.3:
-                continue
-
-            # Teilaufgabe 3: Gleichgewichtsmenge vorgegeben
-            faktor = rng.choice([uniform_sig(rng, 0.7, 0.9), uniform_sig(rng, 1.1, 1.3)])
-            x2 = float(round(x_g * faktor))
-            if x2 < 2 or abs(x2 - x_g) < 1 or x2 == x1:
-                continue
             if seite == "angebot":
-                w_gg = teil.param_fuer(x2, n_fn(x2, w0))
+                w_grenze = teil.param_fuer(0.0, n_fn(0.0, w0))
+                im_bereich = lambda w, g=w_grenze: 0 < w < g
             else:
-                w_gg = teil.param_fuer(x2, a_fn(x2, w0))
-            if w_gg <= 0 or abs(w_gg - w0) < 0.3:
-                continue
-            p_gg = a_fn(x2, w_gg)
-            if p_gg <= 0.5:
+                w_grenze = teil.param_fuer(0.0, a_fn(0.0, w0))
+                im_bereich = lambda w, g=w_grenze: w > g
+            if w_grenze <= 0 or abs(w_grenze - w0) < 2:
                 continue
 
-            key = (seite, teil.latex_rest, latex_fest, w0, x1, preis1, x2)
+            # 1. Richtung numerisch bestätigen
+            w_plus = w0 * 1.02
+            r_plus = renten(w_plus)
+            if r_plus is None:
+                continue
+            rente_idx = 2 if seite == "angebot" else 3
+            if v_einfluss == "menge":
+                richtung = _richtung(x_g, r_plus[0])
+            elif v_einfluss == "preis":
+                richtung = _richtung(p_g, r_plus[1])
+            elif v_einfluss == "rente":
+                richtung = _richtung(r0[rente_idx], r_plus[rente_idx])
+            else:
+                f0 = n_fn if seite == "angebot" else a_fn
+                richtung = _richtung(f0(0.0, w0), f0(0.0, w_plus))
+            erwartet = {
+                ("angebot", "menge"): "sinkt", ("angebot", "preis"): "steigt",
+                ("angebot", "rente"): "sinkt", ("angebot", "fest"): "bleibt gleich",
+                ("nachfrage", "menge"): "steigt", ("nachfrage", "preis"): "steigt",
+                ("nachfrage", "rente"): "steigt", ("nachfrage", "fest"): "bleibt gleich",
+            }[(seite, v_einfluss)]
+            if richtung != erwartet:
+                continue
+
+            # 3. Parameter aus einer Bedingung
+            bed: dict = {}
+            if v_bed == "punkt":
+                x1 = float(max(2, round(x_g * rng.uniform(0.4, 1.3))))
+                preis1 = float(round(teil.wert(x1, w0 * rng.uniform(0.7, 1.4))))
+                if preis1 < 1:
+                    continue
+                w_bed = teil.param_fuer(x1, preis1)
+                bed = {"x": x1, "preis": preis1}
+            elif v_bed == "menge":
+                x2 = float(round(x_g * rng.choice([rng.uniform(0.7, 0.9), rng.uniform(1.1, 1.3)])))
+                if x2 < 2 or abs(x2 - x_g) < 1:
+                    continue
+                w_bed = teil.param_fuer(x2, fest(x2))
+                bed = {"x": x2}
+            elif v_bed == "preis":
+                preis3 = float(round(p_g * rng.choice([rng.uniform(0.75, 0.9), rng.uniform(1.1, 1.25)])))
+                if abs(preis3 - p_g) < 1:
+                    continue
+                x3 = _bisektion(lambda x: fest(x) - preis3, 0.0, 400.0)
+                if x3 is None or x3 < 2:
+                    continue
+                w_bed = teil.param_fuer(x3, preis3)
+                bed = {"preis": preis3}
+            else:
+                w3 = w0 * rng.choice([rng.uniform(0.75, 0.9), rng.uniform(1.1, 1.3)])
+                if not im_bereich(w3):
+                    continue
+                r3 = renten(w3)
+                if r3 is None or r3[rente_idx] < 20:
+                    continue
+                ziel = float(round(r3[rente_idx]))
+                lo, hi = min(w0, w3) * 0.8, max(w0, w3) * 1.2
+                if seite == "angebot":
+                    hi = min(hi, w_grenze - 1e-6)
+                else:
+                    lo = max(lo, w_grenze + 1e-6)
+
+                def abw(w: float) -> float:
+                    r = renten(w)
+                    return float("nan") if r is None else r[rente_idx] - ziel
+
+                if not abw(lo) * abw(hi) < 0:
+                    continue
+                w_bed = _bisektion(abw, lo, hi)
+                if w_bed is None:
+                    continue
+                bed = {"rente": ziel}
+            if w_bed <= 0 or abs(w_bed - w0) < 0.3 or not im_bereich(w_bed):
+                continue
+            r_bed = renten(w_bed)
+            if r_bed is None:
+                continue
+            if v_bed == "menge" and abs(r_bed[0] - bed["x"]) > 1e-6:
+                continue
+            if v_bed == "preis" and abs(r_bed[1] - bed["preis"]) > 1e-6:
+                continue
+            if v_bed == "rente" and abs(r_bed[rente_idx] - bed["rente"]) > 1e-3:
+                continue
+
+            key = (art, seite, mod["latex_par"], mod["latex_fest"])
             if key in used:
                 continue
             used.add(key)
+
+            angebot = seite == "angebot"
+            if angebot:
+                gleichungen = [f"p_{{A,{name}}}(x)={mod['latex_par']}", f"p_N(x)={mod['latex_fest']}"]
+            else:
+                gleichungen = [f"p_A(x)={mod['latex_fest']}", f"p_{{N,{name}}}(x)={mod['latex_par']}"]
+            rente_name = "Konsumentenrente" if angebot else "Produzentenrente"
+
+            groesse = {
+                "menge": "die Gleichgewichtsmenge",
+                "preis": "der Gleichgewichtspreis",
+                "rente": f"die {rente_name}",
+                "fest": "der Höchstpreis" if angebot else "der Mindestangebotspreis",
+            }[v_einfluss]
+            frage1 = f"Geben Sie an, wie sich {groesse} verändert, wenn $ {name} $ größer wird."
+            antwort1 = _mc_text(["steigt", "sinkt", "bleibt gleich"], richtung)
+
+            frage2 = f"Ermitteln Sie {TERM_FRAGE[v_term]} in Abhängigkeit von $ {name} $."
+            antwort2 = _mc(mod["terme"][v_term], rng)
+
+            if v_bed == "punkt":
+                vorgabe = (
+                    f"bei einem Preis von {_fmt_number(bed['preis'], 0)} GE/ME genau "
+                    f"{_fmt_number(bed['x'], 0)} ME {'angeboten' if angebot else 'nachgefragt'} werden"
+                )
+            elif v_bed == "menge":
+                vorgabe = f"die Gleichgewichtsmenge {_fmt_number(bed['x'], 0)} ME beträgt"
+            elif v_bed == "preis":
+                vorgabe = f"der Gleichgewichtspreis {_fmt_number(bed['preis'], 0)} GE/ME beträgt"
+            else:
+                vorgabe = f"die {rente_name} {_fmt_number(bed['rente'], 0)} GE beträgt"
+            frage3 = f"Bestimmen Sie den Wert von $ {name} $, für den {vorgabe}."
+
+            if angebot:
+                frage4 = f"Bestimmen Sie den Wert von $ {name} $, ab dem es kein Marktgleichgewicht mehr gibt."
+            else:
+                frage4 = f"Bestimmen Sie den Wert von $ {name} $, unterhalb dessen es kein Marktgleichgewicht gibt."
+
             return {
-                "seite": seite,
                 "name": name,
-                "teil": teil,
-                "latex_fest": latex_fest,
-                "w0": w0,
-                "x_g": x_g,
-                "p_g": p_g,
-                "kr": kr,
-                "x1": x1,
-                "preis1": preis1,
-                "w_punkt": w_punkt,
-                "x2": x2,
-                "w_gg": w_gg,
+                "gleichungen": gleichungen,
+                "zusatz": "",
+                "fragen": [frage1, frage2, frage3, frage4],
+                "antworten": [
+                    antwort1,
+                    antwort2,
+                    _num_tol(w_bed, tolerance=_w_tol(w_bed)),
+                    _num_tol(w_grenze, tolerance=0.01),
+                ],
             }
+
+    # ---- Parameter in beiden Funktionen (Abitur 2023 1.2) ----------------
+
+    def _poly(self, rng: random.Random, used: set, v_einfluss: str, v_term: str, v_bed: str,
+              kr_groesser: bool) -> dict:
+        while True:
+            name = rng.choice(["a", "t"])
+            m, c, b, d = rng.randint(1, 4), rng.randint(1, 2), rng.randint(0, 3), rng.randint(1, 4)
+            k = c + b + d
+            n = k + m
+            f_kr = Fraction(m, 2)
+            f_pr = Fraction(2 * c, 3) + Fraction(b, 2)
+            f_int_n = Fraction(n) - Fraction(m, 2)  # ∫_0^a p_N dx / a³
+            f_int_a = Fraction(c, 3) + Fraction(b, 2) + d  # ∫_0^a p_A dx / a³
+            if f_kr == f_pr or (f_kr > f_pr) != kr_groesser:
+                continue
+            key = ("poly", m, c, b, d)
+            if key in used:
+                continue
+
+            a3 = f"{name}^3"
+            terme = {
+                "kr": [
+                    (True, _koeff(f_kr, a3)),
+                    (False, _koeff(f_int_n, a3)),  # Umsatz nicht abgezogen
+                    (False, _koeff(f_pr, a3)),  # Produzentenrente
+                    (False, _koeff(-f_kr, a3)),  # Umsatz minus Zahlungsbereitschaft
+                ],
+                "pr": [
+                    (True, _koeff(f_pr, a3)),
+                    (False, _koeff(f_int_a, a3)),  # nur Integral, Umsatz vergessen
+                    (False, _koeff(f_kr, a3)),  # Konsumentenrente
+                    (False, _koeff(-f_pr, a3)),  # Integral minus Umsatz
+                ],
+            }
+            if not _verschieden(terme[v_term]):
+                continue
+
+            # 3. Bedingung: Kennzahl = Zielwert
+            a_wahl = rng.uniform(2.0, 6.0)
+            if v_bed == "kr":
+                ziel = round(float(f_kr) * a_wahl**3)
+                a_bed = (ziel / float(f_kr)) ** (1 / 3)
+                vorgabe = f"die Konsumentenrente {ziel} GE beträgt"
+            elif v_bed == "pr":
+                ziel = round(float(f_pr) * a_wahl**3)
+                a_bed = (ziel / float(f_pr)) ** (1 / 3)
+                vorgabe = f"die Produzentenrente {ziel} GE beträgt"
+            elif v_bed == "preis":
+                ziel = round(k * a_wahl**2)
+                a_bed = math.sqrt(ziel / k)
+                vorgabe = f"der Gleichgewichtspreis {ziel} GE/ME beträgt"
+            else:
+                ziel = round(n * a_wahl**2)
+                a_bed = math.sqrt(ziel / n)
+                vorgabe = f"der Höchstpreis {ziel} GE/ME beträgt"
+            if ziel < 5:
+                continue
+            used.add(key)
+
+            # Probe: Schnittpunkt, zweite Schnittstelle negativ, Renten
+            p_n = lambda x, a: -m * a * x + n * a * a
+            p_a = lambda x, a: c * x * x + b * a * x + d * a * a
+            for a_test in (1.0, a_bed):
+                assert abs(p_n(a_test, a_test) - p_a(a_test, a_test)) < 1e-9
+                assert abs(p_n(a_test, a_test) - k * a_test**2) < 1e-9
+                assert (d - n) * a_test / c < 0  # Produkt der Schnittstellen < 0
+                kr = _simpson(lambda x: p_n(x, a_test) - k * a_test**2, 0.0, a_test)
+                pr = _simpson(lambda x: k * a_test**2 - p_a(x, a_test), 0.0, a_test)
+                assert abs(kr - float(f_kr) * a_test**3) < 1e-6
+                assert abs(pr - float(f_pr) * a_test**3) < 1e-6
+
+            latex_n = f"-{_koeff(m, name)}x+{_koeff(n, name)}^2"
+            latex_a = ("" if c == 1 else str(c)) + "x^2"
+            latex_a += (f"+{_koeff(b, name)}x" if b else "") + f"+{_koeff(d, name)}^2"
+            gleichungen = [f"p_N(x)={latex_n}", f"p_A(x)={latex_a}"]
+            zusatz = f"Die Graphen schneiden sich im Punkt $ S({name}\\mid {_koeff(k, name)}^2) $. "
+
+            groesse, faktor = {
+                "menge": ("die Gleichgewichtsmenge", "verdoppelt sich"),
+                "preis": ("der Gleichgewichtspreis", "vervierfacht sich"),
+                "kr": ("die Konsumentenrente", "verachtfacht sich"),
+                "pr": ("die Produzentenrente", "verachtfacht sich"),
+                "hoechst": ("der Höchstpreis", "vervierfacht sich"),
+            }[v_einfluss]
+            frage1 = f"Geben Sie an, wie sich {groesse} verändert, wenn $ {name} $ verdoppelt wird."
+            antwort1 = _mc_text(["bleibt gleich", "verdoppelt sich", "vervierfacht sich", "verachtfacht sich"], faktor)
+
+            frage2 = f"Ermitteln Sie {TERM_FRAGE[v_term]} in Abhängigkeit von $ {name} $."
+            antwort2 = _mc(terme[v_term], rng)
+
+            frage3 = f"Bestimmen Sie den Wert von $ {name} $, für den {vorgabe}."
+
+            vergleich = [
+                "Die Konsumentenrente ist immer größer.",
+                "Die Produzentenrente ist immer größer.",
+                "Es hängt vom Wert des Parameters ab.",
+                "Beide sind immer gleich groß.",
+            ]
+            frage4 = f"Geben Sie an, welche Rente für $ {name}>0 $ größer ist."
+            antwort4 = _mc_text(vergleich, vergleich[0] if f_kr > f_pr else vergleich[1])
+
+            return {
+                "name": name,
+                "gleichungen": gleichungen,
+                "zusatz": zusatz,
+                "fragen": [frage1, frage2, frage3, frage4],
+                "antworten": [antwort1, antwort2, _num_tol(a_bed, tolerance=_w_tol(a_bed)), antwort4],
+            }
+
+    # ---- Sammlung --------------------------------------------------------
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         szenarien = szenario_folge(seed, count)
-        used: set[tuple] = set()
+        arten = _ausgewogen(rng, ART, count)
+        n_art = {a: arten.count(a) for a in ART}
+        varianten = {
+            "poly": (EINFLUSS_POLY, TERM_POLY, BEDINGUNG_POLY),
+            "lin": (EINFLUSS, TERM_LIN, BEDINGUNG),
+            "exp": (EINFLUSS, TERM_EXP, BEDINGUNG),
+        }
+        folgen = {a: [_ausgewogen(rng, v, n_art[a]) for v in varianten[a]] for a in ART}
+        kr_groesser = _ausgewogen(rng, ["ja", "nein"], n_art["poly"])
+        seiten = {a: _ausgewogen(rng, ["angebot", "nachfrage"], n_art[a]) for a in ("lin", "exp")}
+        zaehler = {a: 0 for a in ART}
+        used: set = set()
         tasks: list[Task] = []
 
-        for index in range(count):
-            s = self._sample(rng, used)
-            name = s["name"]
-            teil: _Teil = s["teil"]
-            param_latex = teil.latex_rest.replace("{P}", name)
-            if s["seite"] == "angebot":
-                gleichungen = [f"p_{{A,{name}}}(x)={param_latex}", f"p_N(x)={s['latex_fest']}"]
-                verb = "angeboten"
-                richtung = "sinkt"
+        for index, art in enumerate(arten):
+            i = zaehler[art]
+            zaehler[art] += 1
+            v_einfluss, v_term, v_bed = (folge[i] for folge in folgen[art])
+            if art == "poly":
+                s = self._poly(rng, used, v_einfluss, v_term, v_bed, kr_groesser[i] == "ja")
+                einleitung_param = (
+                    f"Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ {s['name']}>0 $ "
+                    "durch folgende Funktionen beschrieben"
+                )
             else:
-                gleichungen = [f"p_A(x)={s['latex_fest']}", f"p_{{N,{name}}}(x)={param_latex}"]
-                verb = "nachgefragt"
-                richtung = "steigt"
-
-            mc_optionen = ["steigt", "sinkt", "bleibt gleich"]
-            mc = "{1:MC:" + "".join(("~=" if o == richtung else "~") + o for o in mc_optionen) + "}"
-
-            def w_tol(value: float) -> float:
-                return max(0.01, round(0.005 * abs(value), 2))
-
-            kr_tol = math.ceil(max(0.1, 0.005 * (s["x_g"] + s["p_g"]) * 2) * 100 - 1e-9) / 100
-            frage_kr_term, mc_kr_term = _kr_term_aufgabe(rng, "a" if name == "w" else "t")
-
+                s = self._einseitig(rng, art, used, v_einfluss, v_term, v_bed, seiten[art][i])
+                einleitung_param = (
+                    "Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter "
+                    f"$ {s['name']}>0 $ beschrieben"
+                )
             tasks.append(
                 Task(
                     einleitung=(
-                        f"{szenarien[index].markt} "
-                        f"Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ {name}>0 $ "
-                        "beschrieben ($ x $ in ME, $ p $ in GE/ME):"
-                        f"{_align_equations(gleichungen)}"
+                        f"{szenarien[index].markt} {einleitung_param} ($ x $ in ME, $ p $ in GE/ME):"
+                        f"{_align_equations(s['gleichungen'])}"
+                        f"{s['zusatz']}"
                         "Runden Sie Ergebnisse auf 2 NKS."
                     ),
-                    fragen=[
-                        f"Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ {name} $ größer wird.",
-                        f"Bestimmen Sie den Wert von $ {name} $, für den bei einem Preis von "
-                        f"{_fmt_number(s['preis1'], 0)} GE/ME genau {_fmt_number(s['x1'], 0)} ME {verb} werden.",
-                        f"Bestimmen Sie den Wert von $ {name} $, für den die Gleichgewichtsmenge "
-                        f"{_fmt_number(s['x2'], 0)} ME beträgt.",
-                        f"Berechnen Sie für $ {name}={_fmt_number(s['w0'], 0)} $ die Konsumentenrente.",
-                        frage_kr_term,
-                    ],
-                    antworten=[
-                        mc,
-                        _num_tol(s["w_punkt"], tolerance=w_tol(s["w_punkt"])),
-                        _num_tol(s["w_gg"], tolerance=w_tol(s["w_gg"])),
-                        _num_tol(s["kr"], tolerance=kr_tol),
-                        mc_kr_term,
-                    ],
+                    fragen=s["fragen"],
+                    antworten=s["antworten"],
                 )
             )
         return tasks

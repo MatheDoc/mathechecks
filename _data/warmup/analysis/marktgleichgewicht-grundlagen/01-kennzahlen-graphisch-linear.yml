@@ -1,0 +1,153 @@
+# Warm-Up zu Check 01 „MGG graphisch (linear)“ (Marktgleichgewicht - Grundlagen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__marktgleichgewicht-grundlagen__01
+abschluss: '<p>Die Kennzahlen sind die Achsenabschnitte und der Schnittpunkt der beiden Geraden. Prüfe immer zuerst, zu welcher Geraden ein Punkt gehört: Höchstpreis und Sättigungsmenge zu $p_N$, Mindestangebotspreis zu $p_A$.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Zwei Geraden – ein Markt'
+    text: '<p>Auf einem Markt treffen viele Anbieter auf viele Käufer. Die <strong>Nachfragefunktion</strong> $p_N$ fällt: Je niedriger der Preis, desto mehr wird gekauft. Die <strong>Angebotsfunktion</strong> $p_A$ steigt: Je höher der Preis, desto mehr wird angeboten. Auf der $x$-Achse steht die Menge, auf der $y$-Achse der Preis.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-2x+42', name: 'p<sub>N</sub>', xmin: 0, xmax: 21 }
+        - { term: '1.5x+14', name: 'p<sub>A</sub>', xmin: 0, xmax: 22 }
+      xMin: -1
+      xMax: 24
+      yMin: -2
+      yMax: 48
+      xAchse: 'x in ME'
+      yAchse: 'p in GE/ME'
+      punkte:
+        - { id: hp, x: 0, y: 42, label: 'Höchstpreis', ax: 64, ay: -6 }
+        - { id: map, x: 0, y: 14, label: 'Mindestangebotspreis', ax: 84, ay: 18 }
+        - { id: sm, x: 21, y: 0, label: 'Sättigungsmenge', ax: -20, ay: -34 }
+        - { id: mg, x: 8, y: 26, label: 'Marktgleichgewicht', hilfslinie: true, ax: 60, ay: -34 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Wo treffen die Geraden die Achsen?'
+        text: '<ul><li><strong>Höchstpreis:</strong> $p_N$ trifft die $y$-Achse. Zu diesem Preis kauft niemand mehr.</li><li><strong>Sättigungsmenge:</strong> $p_N$ trifft die $x$-Achse. Mehr wird nicht nachgefragt, selbst wenn das Produkt nichts kostet.</li><li><strong>Mindestangebotspreis:</strong> $p_A$ trifft die $y$-Achse. Erst über diesem Preis bieten die Produzenten an.</li></ul>'
+        zeige: { punkte: [hp, sm, map] }
+      - typ: aufdecken
+        knopf: 'Und wo schneiden sie sich?'
+        text: '<p>Im Schnittpunkt wollen die Produzenten genau so viel verkaufen, wie die Konsumenten kaufen wollen: das <strong>Marktgleichgewicht</strong>. Liegt der Preis darüber, bleiben die Produzenten auf Ware sitzen und senken den Preis. Liegt er darunter, ist die Ware knapp und der Preis steigt.</p><p><strong>Merke:</strong> Die Kennzahlen sind die Achsenabschnitte und der Schnittpunkt der beiden Geraden. Im Schnittpunkt ist die $x$-Koordinate die <strong>Gleichgewichtsmenge</strong> $x_G$, die $y$-Koordinate der <strong>Gleichgewichtspreis</strong> $p_G$.</p>'
+        zeige: { punkte: [mg] }
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Alle Kennzahlen ablesen'
+    text: '<p>Lies die Kennzahlen aus dem Diagramm ab ($x$ in ME, $p$ in GE/ME).</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-2x+42', name: 'p<sub>N</sub>', xmin: 0, xmax: 21 }
+        - { term: '1.5x+14', name: 'p<sub>A</sub>', xmin: 0, xmax: 22 }
+      xMin: -1
+      xMax: 24
+      yMin: -2
+      yMax: 48
+      xSchritt: 2
+      ySchritt: 4
+      xAchse: 'x in ME'
+      yAchse: 'p in GE/ME'
+      punkte:
+        - { id: hp, x: 0, y: 42, label: 'Höchstpreis', ax: 64, ay: -6 }
+        - { id: map, x: 0, y: 14, label: 'Mindestangebotspreis', ax: 84, ay: 18 }
+        - { id: sm, x: 21, y: 0, label: 'Sättigungsmenge', ax: -20, ay: -34 }
+        - { id: mg, x: 8, y: 26, label: '(8 | 26)', hilfslinie: true, ax: 50, ay: -30 }
+      flaechen:
+        - { id: umsatz, term: '26', von: 0, bis: 8, farbe: 'rgba(120,120,120,0.25)', name: 'Umsatz' }
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Höchstpreis</strong> – wo trifft $p_N$ die $y$-Achse?'
+        knopf: 'Ablesen'
+        text: '<p>Bei $42$. Der Höchstpreis beträgt $42$ GE/ME.</p>'
+        zeige: { punkte: [hp] }
+      - typ: auswahl
+        frage: '<strong>Mindestangebotspreis</strong> – welcher Wert ist es?'
+        optionen:
+          - '$14$ GE/ME'
+          - '$42$ GE/ME'
+          - '$26$ GE/ME'
+        korrekt: 0
+        hinweis: 'Der Mindestangebotspreis gehört zur steigenden Angebotsgeraden $p_A$.'
+        danach: '<p>Richtig: $p_A$ trifft die $y$-Achse bei $14$. Die $42$ gehört zur Nachfrage, das ist der Höchstpreis.</p>'
+        zeige: { punkte: [map] }
+      - typ: auswahl
+        frage: '<strong>Sättigungsmenge</strong> – welcher Wert ist es?'
+        optionen:
+          - '$21$ ME'
+          - '$8$ ME'
+          - '$42$ ME'
+        korrekt: 0
+        hinweis: 'Gesucht ist die Menge, bei der der Preis auf $0$ gefallen ist: die Nullstelle von $p_N$.'
+        danach: '<p>Genau: $p_N$ trifft die $x$-Achse bei $21$. Die Sättigungsmenge beträgt $21$ ME.</p>'
+        zeige: { punkte: [sm] }
+      - typ: auswahl
+        frage: '<strong>Marktgleichgewicht</strong> – die Geraden schneiden sich im Punkt $(8\mid 26)$. Was gilt?'
+        optionen:
+          - '$x_G=8$ ME und $p_G=26$ GE/ME'
+          - '$x_G=26$ ME und $p_G=8$ GE/ME'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Die Menge steht auf der $x$-Achse, der Preis auf der $y$-Achse.'
+        danach: '<p>Im Gleichgewicht werden $8$ ME zu je $26$ GE/ME gehandelt.</p>'
+        zeige: { punkte: [mg] }
+      - typ: aufdecken
+        frage: '<strong>Umsatz im Marktgleichgewicht</strong> – Menge mal Preis.'
+        knopf: 'Rechteck zeigen'
+        text: '$$U_G=x_G\cdot p_G=8\cdot 26=208$$<p>Im Bild ist das die Fläche des Rechtecks unter dem Gleichgewichtspunkt. Der Umsatz beträgt $208$ GE.</p>'
+        zeige: { flaechen: [umsatz] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welcher Punkt gehört wozu?'
+    text: '<p>Fünf Kennzahlen, fünf Stellen im Diagramm.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Kennzahl'
+        titel_rechts: 'im Graphen'
+        paare:
+          - { links: 'Höchstpreis', rechts: '$y$-Achsenabschnitt von $p_N$' }
+          - { links: 'Mindestangebotspreis', rechts: '$y$-Achsenabschnitt von $p_A$' }
+          - { links: 'Sättigungsmenge', rechts: 'Nullstelle von $p_N$' }
+          - { links: 'Gleichgewichtsmenge', rechts: '$x$-Koordinate des Schnittpunkts' }
+          - { links: 'Gleichgewichtspreis', rechts: '$y$-Koordinate des Schnittpunkts' }
+
+  - phase: mitmachen
+    titel: 'Neuer Markt – du liest ab'
+    text: '<p>Ein anderer Markt ($x$ in ME, $p$ in GE/ME). Nicht jeder Punkt liegt genau auf einer Gitterlinie. Lies so genau ab, wie es geht.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-3x+70', name: 'p<sub>N</sub>', xmin: 0, xmax: 23.34 }
+        - { term: 'x+20', name: 'p<sub>A</sub>', xmin: 0, xmax: 26 }
+      xMin: -1
+      xMax: 27
+      yMin: -2
+      yMax: 76
+      xSchritt: 5
+      ySchritt: 10
+      xAchse: 'x in ME'
+      yAchse: 'p in GE/ME'
+      punkte:
+        - { id: sm, x: 23.33, y: 0, label: 'Sättigungsmenge', ax: -20, ay: -34 }
+        - { id: mg, x: 12.5, y: 32.5, label: 'Marktgleichgewicht', hilfslinie: true, ax: 60, ay: -34 }
+    schritte:
+      - typ: eingabe
+        frage: '<strong>Sättigungsmenge</strong> – lies die Nullstelle von $p_N$ ab.'
+        felder:
+          - { label: '$x_S\approx$', loesung: 23.33, toleranz: 1, einheit: 'ME', zeige: { punkte: [sm] } }
+        hinweis: 'Folge der fallenden Geraden bis zur $x$-Achse. Sie trifft sie etwas hinter $20$.'
+        danach: '<p>Genau sind es $23{,}33$ ME. Ein Wert um $23$ ist abgelesen völlig in Ordnung.</p>'
+      - typ: eingabe
+        frage: '<strong>Marktgleichgewicht</strong> – jetzt ohne Vorgabe.'
+        layout: zeile
+        felder:
+          - { label: '$x_G\approx$', loesung: 12.5, toleranz: 1, einheit: 'ME' }
+          - { label: '$p_G\approx$', loesung: 32.5, toleranz: 1, einheit: 'GE/ME', zeige: { punkte: [mg] } }
+        hinweis: 'Suche den Schnittpunkt. Die Menge liest du auf der $x$-Achse ab, den Preis auf der $y$-Achse.'
+        danach: '<p>Genau liegt der Schnittpunkt bei $(12{,}5\mid 32{,}5)$.</p>'

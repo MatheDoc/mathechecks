@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__marktgleichgewicht-vertiefung__03
-abschluss: '<p>Im Training schätzt du die Flächen selbst: Dreieck mit der Breite in ME und der Höhe in GE/ME, dann je nach Wölbung des Graphen etwas dazu oder weg. Ist der Graph eine Gerade, stimmt das Dreieck genau.</p>'
+abschluss: '<p>Beide Renten reichen bis $x_G$ und bis zur Geraden $p=p_G$. Schätzen mit dem Dreieck, genauer mit der Höhe in der Mitte; ist der Graph eine Gerade, stimmt das Dreieck genau.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -88,7 +88,7 @@ karten:
           - 'Sie beträgt genau $75$ GE.'
         korrekt: 0
         hinweis: 'Schau in die Mitte bei $x=5$: Liegt der Graph dort über oder unter der gestrichelten Linie?'
-        danach: '<p>Bei $x=5$ liegt der Graph bei $26{,}25$ statt bei $22{,}5$, also deutlich höher. Die Wölbung bringt hier etwa ein Viertel des Dreiecks dazu, also $18{,}75$ GE:</p>$$KR\approx 75+18{,}75\approx 94 \text{ GE}$$<p>Der exakte Wert ist $100$ GE – als Schätzung völlig in Ordnung.</p>'
+        danach: '<p>Genauer wird es mit der Höhe in der Mitte. An der $p$-Achse ist die Fläche $h_0=15$ hoch, bei $x=5$ liegt $p_N$ bei $26{,}25$, also $h_m=11{,}25$ über $p_G$:</p>$$\begin{align*}KR&\approx\frac{x_G}{4}\left(h_0+2h_m\right)\\ &=\frac{10}{4}\left(15+22{,}5\right)\\ &\approx 94\end{align*}$$<p>Die Konsumentenrente beträgt etwa $94$ GE (exakt $100$ GE).</p>'
       - typ: aufdecken
         frage: '<strong>Schritt 3:</strong> Produzentenrente'
         knopf: 'Dreieck berechnen'
@@ -148,11 +148,11 @@ karten:
           - { label: 'Dreieck $=$', loesung: 108, toleranz: 2, einheit: 'GE' }
         hinweis: 'Dreiecksfläche: $\frac{1}{2}\cdot$ Breite $\cdot$ Höhe.'
       - typ: eingabe
-        frage: 'Der Graph von $p_N$ liegt wieder über der Kante. Schätze damit die <strong>Konsumentenrente</strong>.'
+        frage: 'Der Graph von $p_N$ liegt über der Kante. Genauer mit der Mitte: Bei $x=6$ liegt $p_N$ bei $31{,}5$. Schätze damit die <strong>Konsumentenrente</strong>.'
         felder:
-          - { label: '$KR\approx$', loesung: 135, toleranz: 18, einheit: 'GE' }
-        hinweis: 'Rechne wie eben etwa ein Viertel des Dreiecks dazu.'
-        danach: '<p>Rund $135$ GE – der exakte Wert ist $144$ GE.</p>'
+          - { label: '$KR\approx$', loesung: 135, toleranz: 14, einheit: 'GE' }
+        hinweis: 'Es ist $h_0=18$ und $h_m=31{,}5-18=13{,}5$. Setze in $\frac{x_G}{4}\left(h_0+2h_m\right)$ ein.'
+        danach: '$$\frac{12}{4}\left(18+27\right)=135$$<p>Rund $135$ GE, der exakte Wert ist $144$ GE.</p>'
       - typ: eingabe
         frage: 'Jetzt ohne Vorgabe: Schätze die <strong>Produzentenrente</strong> ab.'
         felder:

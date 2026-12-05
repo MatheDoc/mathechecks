@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__marktgleichgewicht-vertiefung__04
-abschluss: '<p>Im Training sind $x_G$ und $p_G$ meist schon angegeben. Setze sie ungerundet in die Integrale ein und runde erst das Endergebnis auf zwei Nachkommastellen.</p>'
+abschluss: '<p>$KR$: Integral über $p_N$ von $0$ bis $x_G$ minus Umsatz. $PR$: Umsatz minus Integral über $p_A$. Das Integral mit dem CAS oder über eine Stammfunktion berechnen.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -83,16 +83,16 @@ karten:
     text: '<p>Jetzt gilt $p_N(x)=56-0{,}3x^2$ und $p_A(x)=1{,}6x+10$. Die Gleichgewichtsmenge beträgt $10$ ME, der Gleichgewichtspreis $26$ GE/ME.</p>'
     schritte:
       - typ: eingabe
-        frage: '<strong>Konsumentenrente</strong> – das CAS liefert $\int_0^{10}p_N(x)\,dx=460$. Es fehlen noch der Umsatz und die Differenz.'
+        frage: '<strong>Konsumentenrente</strong> ohne CAS – die Stammfunktion steht schon da: $$KR=\left[56x-0{,}1x^3\right]_0^{10}-10\cdot 26$$'
         felder:
-          - { label: 'Umsatz $=$', loesung: 260, einheit: 'GE' }
           - { label: '$KR=$', loesung: 200, einheit: 'GE' }
-        hinweis: 'Umsatz ist $x_G\cdot p_G$, danach $KR=460-x_G\cdot p_G$.'
+        hinweis: 'Obere Grenze einsetzen: $560-100=460$. Davon den Umsatz $260$ abziehen.'
       - typ: eingabe
-        frage: '<strong>Produzentenrente</strong> – jetzt ohne Vorgabe. Das CAS liefert $\int_0^{10}p_A(x)\,dx=180$.'
+        frage: '<strong>Produzentenrente</strong> – jetzt ohne Vorgabe.'
         felder:
           - { label: '$PR=$', loesung: 80, einheit: 'GE' }
-        hinweis: 'Beim Angebot wird das Integral vom Umsatz abgezogen.'
+        hinweis: 'Eine Stammfunktion von $p_A$ ist $0{,}8x^2+10x$. Das Integral von $0$ bis $10$ wird vom Umsatz abgezogen.'
+        danach: '$$PR=260-\left[0{,}8x^2+10x\right]_0^{10}=260-180=80$$'
       - typ: auswahl
         frage: 'Was bedeutet $PR=80$ GE hier?'
         optionen:

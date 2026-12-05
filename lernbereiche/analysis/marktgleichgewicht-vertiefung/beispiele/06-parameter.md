@@ -6,125 +6,86 @@ Auf einem Markt werden Angebot und Nachfrage durch die Funktionen
 
 $$
 \begin{align*}
-p_{A,w}(x)&=w\cdot e^{0{,}08x} \quad \text{mit } w>0\\
-p_N(x)&=-0{,}05x^2-x+60
+p_{A,w}(x)&=w\cdot e^{0{,}1x} \quad \text{mit } w>0\\
+p_N(x)&=40e^{-0{,}1x}
 \end{align*}
 $$
 
 beschrieben ($x$ in ME, $p$ in GE/ME).
 
 1. Beschreiben Sie den Einfluss steigender Werte von $w$ auf den Graphen von $p_{A,w}$ und auf die Gleichgewichtsmenge.
-2. Bestimmen Sie den Wert von $w$, für den bei einem Preis von $12$ GE/ME genau $10$ ME angeboten werden.
-3. Bestimmen Sie den Wert von $w$, für den die Gleichgewichtsmenge $15$ ME beträgt.
-4. Berechnen Sie für $w=5$ die Konsumentenrente.
+2. Ermitteln Sie die Gleichgewichtsmenge und den Gleichgewichtspreis in Abhängigkeit von $w$.
+3. Bestimmen Sie den Wert von $w$, für den der Gleichgewichtspreis $20$ GE/ME beträgt.
+4. Bestimmen Sie den Wert von $w$, ab dem es kein Marktgleichgewicht mehr gibt.
 
 {% include graph.html
    funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"-0.05*x^2-x+60", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
-    {"name":"p<sub>A,3</sub>(x)", "term":"3*exp(0.08*x)", "beschreibung":"w = 3"},
-    {"name":"p<sub>A,5</sub>(x)", "term":"5*exp(0.08*x)", "beschreibung":"w = 5"},
-    {"name":"p<sub>A,8</sub>(x)", "term":"8*exp(0.08*x)", "beschreibung":"w = 8"}
+    {"name":"p<sub>N</sub>(x)", "term":"40*exp(-0.1*x)", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
+    {"name":"p<sub>A,5</sub>(x)", "term":"5*exp(0.1*x)", "beschreibung":"w = 5"},
+    {"name":"p<sub>A,10</sub>(x)", "term":"10*exp(0.1*x)", "beschreibung":"w = 10"},
+    {"name":"p<sub>A,20</sub>(x)", "term":"20*exp(0.1*x)", "beschreibung":"w = 20"}
    ]'
    titel="Angebotsfunktionen für verschiedene Werte von w"
    xachse="Menge x in ME"
    yachse="Preis p in GE/ME"
    xmin=0
-   xmax=27
+   xmax=20
    ymin=0
-   ymax=65
+   ymax=45
 %}
 
 **1. Einfluss von $w$**
 
-$w$ ist ein Faktor vor $e^{0{,}08x}$. Ein größeres $w$ streckt den Graphen von $p_{A,w}$ in $y$-Richtung, er liegt also höher; $w$ ist zugleich der Mindestangebotspreis, denn $p_{A,w}(0)=w$. Der Graph der fallenden Nachfragefunktion bleibt unverändert, der Schnittpunkt rückt deshalb nach links. Die Gleichgewichtsmenge wird kleiner.
+$w$ ist ein Faktor vor $e^{0{,}1x}$. Ein größeres $w$ streckt den Graphen von $p_{A,w}$ in $y$-Richtung, er liegt also höher; $w$ ist zugleich der Mindestangebotspreis, denn $p_{A,w}(0)=w$. Der Graph der fallenden Nachfragefunktion bleibt unverändert, der Schnittpunkt rückt deshalb nach links. Die Gleichgewichtsmenge wird kleiner.
 
-**2. Angebotene Menge bei vorgegebenem Preis**
+**2. Gleichgewicht in Abhängigkeit von $w$**
 
-Die Menge $10$ ME wird für $x$ eingesetzt, gesucht ist $w$:
-
-$$
-\begin{align*}
-p_{A,w}(10)&=12\\
-w\cdot e^{0{,}8}&=12 \quad |:e^{0{,}8}\\
-w&\approx 5{,}39
-\end{align*}
-$$
-
-Für $w\approx 5{,}39$ werden bei einem Preis von $12$ GE/ME genau $10$ ME angeboten.
-
-**3. Vorgegebene Gleichgewichtsmenge**
-
-Im Marktgleichgewicht bei $x=15$ sind beide Preise gleich:
+Im Marktgleichgewicht sind beide Preise gleich. Gelöst wird nach $x$, $w$ bleibt wie eine Zahl stehen:
 
 $$
 \begin{align*}
-p_{A,w}(15)&=p_N(15)\\
-w\cdot e^{1{,}2}&=-0{,}05\cdot 15^2-15+60=33{,}75 \quad |:e^{1{,}2}\\
-w&\approx 10{,}17
+w\cdot e^{0{,}1x}&=40e^{-0{,}1x} \quad |\cdot e^{0{,}1x}\\
+w\cdot e^{0{,}2x}&=40 \quad |:w\\
+e^{0{,}2x}&=\frac{40}{w} \quad |\ln\\
+0{,}2x&=\ln\left(\frac{40}{w}\right) \quad |:0{,}2\\
+x_G&=5\ln\left(\frac{40}{w}\right)
 \end{align*}
 $$
 
-Für $w\approx 10{,}17$ beträgt die Gleichgewichtsmenge $15$ ME.
-
-**4. Konsumentenrente für $w=5$**
-
-Zuerst das Marktgleichgewicht:
+Den Gleichgewichtspreis liefert $x_G$ eingesetzt in $p_N$:
 
 $$
 \begin{align*}
-5e^{0{,}08x}&=-0{,}05x^2-x+60 \quad |\text{ CAS}\\
-x_G&\approx 19{,}02\\
-p_G&=p_N(19{,}02)\approx 22{,}90
+p_G&=40e^{-0{,}1\cdot 5\ln\left(\frac{40}{w}\right)}=40\cdot\left(\frac{40}{w}\right)^{-0{,}5}=40\cdot\sqrt{\frac{w}{40}}\\
+p_G&=\sqrt{40w}
 \end{align*}
 $$
 
-Dann die Konsumentenrente:
+Ein CAS liefert die Terme direkt. Zur Probe passt $w=5$ zur Abbildung: $x_G=5\ln(8)\approx 10{,}40$ ME und $p_G=\sqrt{200}\approx 14{,}14$ GE/ME. Auch der Einfluss aus Teil 1 ist ablesbar: Je größer $w$, desto kleiner $\frac{40}{w}$ und damit $x_G$.
+
+**3. Vorgegebener Gleichgewichtspreis**
+
+Mit dem Term aus Teil 2:
 
 $$
 \begin{align*}
-KR&=\int_0^{x_G}p_N(x)\,dx-x_G\cdot p_G\\
-  &\approx 845{,}61-435{,}44\\
-  &=410{,}17
+\sqrt{40w}&=20 \quad |\,(\ )^2\\
+40w&=400 \quad |:40\\
+w&=10
 \end{align*}
 $$
 
-Die Integrale und Produkte sind mit den ungerundeten Werten von $x_G$ und $p_G$ berechnet. Die Konsumentenrente beträgt für $w=5$ etwa $410{,}17$ GE.
+Für $w=10$ beträgt der Gleichgewichtspreis $20$ GE/ME.
 
----
+**4. Grenze für ein Marktgleichgewicht**
 
-Auf einem anderen Markt gilt in Abhängigkeit vom Parameter $a>0$ ($x$ in ME, $p$ in GE/ME):
+Die Graphen schneiden sich nur, solange der Höchstpreis über dem Mindestangebotspreis liegt. An der Grenze sind beide gleich:
 
 $$
 \begin{align*}
-p_N(x)&=-2ax+6a^2\\
-p_A(x)&=x^2+ax+2a^2
+p_{A,w}(0)&=p_N(0)\\
+w&=40
 \end{align*}
 $$
 
-5. Bestätigen Sie, dass $S(a\mid 4a^2)$ der Schnittpunkt der Graphen von $p_N$ und $p_A$ ist, und ermitteln Sie die Konsumentenrente in Abhängigkeit von $a$.
-
-**5. Konsumentenrente in Abhängigkeit von $a$**
-
-Schnittpunkt bestätigen, indem $x=a$ in beide Funktionen eingesetzt wird:
-
-$$
-\begin{align*}
-p_N(a)&=-2a\cdot a+6a^2=4a^2\\
-p_A(a)&=a^2+a\cdot a+2a^2=4a^2
-\end{align*}
-$$
-
-Beide Funktionen haben bei $x=a$ den Wert $4a^2$, also ist $S(a\mid 4a^2)$ der Schnittpunkt: $x_G=a$ und $p_G=4a^2$.
-
-Konsumentenrente mit der Stammfunktion $F(x)=-ax^2+6a^2x$ von $p_N$, in der $a$ wie eine Zahl behandelt wird:
-
-$$
-\begin{align*}
-KR&=\int_0^{a}p_N(x)\,dx-x_G\cdot p_G\\
-  &=\left[-ax^2+6a^2x\right]_0^{a}-a\cdot 4a^2\\
-  &=-a^3+6a^3-4a^3\\
-  &=a^3
-\end{align*}
-$$
-
-Die Konsumentenrente beträgt $a^3$ GE.
+Für $w\geq 40$ liegt der Graph von $p_{A,w}$ nirgends unter dem von $p_N$. Das passt zu Teil 2: $x_G=5\ln\left(\frac{40}{w}\right)$ ist nur für $w<40$ positiv. Ab $w=40$ gibt es kein Marktgleichgewicht mehr.

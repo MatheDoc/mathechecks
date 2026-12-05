@@ -1,342 +1,302 @@
 [
   {
-    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,w}(x)&=0{,}41x+w \\\\ p_N(x)&=-0{,}02x^2-0{,}35x+31 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,w}(x)&=w\\cdot e^{0{,}05x} \\\\ p_N(x)&=55e^{-0{,}05x} \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
       "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 16 GE/ME genau 11 ME angeboten werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 18 ME beträgt.",
-      "Berechnen Sie für $ w=15 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-ax+6a^2 $ und $ p_A(x)=x^2+3ax+a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 5a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
+      "Ermitteln Sie die Gleichgewichtsmenge in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den der Gleichgewichtspreis 32 GE/ME beträgt.",
+      "Bestimmen Sie den Wert von $ w $, ab dem es kein Marktgleichgewicht mehr gibt."
     ],
     "antworten": [
       "{1:MC:~steigt~=sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=11,49:0,06}",
-      "{1:NUMERICAL:=10,84:0,05}",
-      "{1:NUMERICAL:=85,4258:0,37}",
-      "{1:MC:~=$\\frac{1}{2}a^3$~$\\frac{11}{2}a^3$~$\\frac{13}{6}a^3$~$-\\frac{1}{2}a^3$}"
+      "{1:MC:~=$10\\ln\\left(\\frac{55}{w}\\right)$~$10\\ln\\left(\\frac{w}{55}\\right)$~$10\\ln\\left(55-w\\right)$~$20\\ln\\left(\\frac{55}{w}\\right)$}",
+      "{1:NUMERICAL:=18,6182:0,09}",
+      "{1:NUMERICAL:=55:0,01}"
     ]
   },
   {
-    "einleitung": "Auf dem Markt für Fruchtsaft konkurrieren viele Keltereien. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}015x^2+0{,}67x+7 \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}052x}-11 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Auf dem Markt für Fruchtsaft konkurrieren viele Keltereien. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=4x+15 \\\\ p_{N,w}(x)&=-1{,}5x+w \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
       "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 24 GE/ME genau 13 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 19 ME beträgt.",
-      "Berechnen Sie für $ w=74 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-3ax+10a^2 $ und $ p_A(x)=x^2+3ax+3a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 7a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
+      "Ermitteln Sie die Konsumentenrente in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den der Gleichgewichtspreis 37 GE/ME beträgt.",
+      "Bestimmen Sie den Wert von $ w $, unterhalb dessen es kein Marktgleichgewicht gibt."
     ],
     "antworten": [
       "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=68,8099:0,34}",
-      "{1:NUMERICAL:=97,0803:0,49}",
-      "{1:NUMERICAL:=285,1561:0,38}",
-      "{1:MC:~=$\\frac{3}{2}a^3$~$\\frac{17}{2}a^3$~$\\frac{13}{6}a^3$~$-\\frac{3}{2}a^3$}"
+      "{1:MC:~$\\frac{8}{121}(w-15)^2$~$\\frac{3}{22}(w-15)^2$~=$\\frac{3}{121}(w-15)^2$~$\\frac{6}{121}(w-15)^2$}",
+      "{1:NUMERICAL:=45,25:0,23}",
+      "{1:NUMERICAL:=15:0,01}"
     ]
   },
   {
-    "einleitung": "Auf dem Markt für Laufschuhe im mittleren Preissegment gibt es viele Anbieter und Nachfrager. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}007x^2+0{,}59x+14 \\\\ p_{N,a}(x)&=-0{,}92x+a \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Auf dem Markt für Laufschuhe im mittleren Preissegment gibt es viele Anbieter und Nachfrager. Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ a>0 $ durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_N(x)&=-3ax+7a^2 \\\\ p_A(x)&=2x^2+2a^2 \\end{align*} $$Die Graphen schneiden sich im Punkt $ S(a\\mid 4a^2) $. Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ größer wird.",
-      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 46 GE/ME genau 16 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 44 ME beträgt.",
-      "Berechnen Sie für $ a=85 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-2tx+5t^2 $ und $ p_A(x)=x^2+tx+t^2 $ mit $ t>0 $. Die Graphen schneiden sich in $ S(t\\mid 3t^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ t $ an."
+      "Geben Sie an, wie sich der Höchstpreis verändert, wenn $ a $ verdoppelt wird.",
+      "Ermitteln Sie die Konsumentenrente in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den die Konsumentenrente 271 GE beträgt.",
+      "Geben Sie an, welche Rente für $ a>0 $ größer ist."
+    ],
+    "antworten": [
+      "{1:MC:~bleibt gleich~verdoppelt sich~=vervierfacht sich~verachtfacht sich}",
+      "{1:MC:~$\\frac{4}{3}a^3$~=$1{,}5a^3$~$-1{,}5a^3$~$5{,}5a^3$}",
+      "{1:NUMERICAL:=5,6532:0,03}",
+      "{1:MC:~=Die Konsumentenrente ist immer größer.~Die Produzentenrente ist immer größer.~Es hängt vom Wert des Parameters ab.~Beide sind immer gleich groß.}"
+    ]
+  },
+  {
+    "einleitung": "Bluetooth-Lautsprecher werden von vielen Herstellern angeboten, die sich kaum voneinander unterscheiden. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=7e^{0{,}05x} \\\\ p_{N,a}(x)&=a\\cdot e^{-0{,}05x} \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich der Gleichgewichtspreis verändert, wenn $ a $ größer wird.",
+      "Ermitteln Sie den Gleichgewichtspreis in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 14 ME beträgt.",
+      "Bestimmen Sie den Wert von $ a $, unterhalb dessen es kein Marktgleichgewicht gibt."
     ],
     "antworten": [
       "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=60,72:0,3}",
-      "{1:NUMERICAL:=93,992:0,47}",
-      "{1:NUMERICAL:=725,3616:0,89}",
-      "{1:MC:~=$t^3$~$4t^3$~$\\frac{7}{6}t^3$~$-t^3$}"
+      "{1:MC:~$\\sqrt{7+a}$~$7a$~$\\frac{7+a}{2}$~=$\\sqrt{7a}$}",
+      "{1:NUMERICAL:=28,3864:0,14}",
+      "{1:NUMERICAL:=7:0,01}"
     ]
   },
   {
-    "einleitung": "Bluetooth-Lautsprecher werden von vielen Herstellern angeboten, die sich kaum voneinander unterscheiden. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}016x^2+0{,}24x+15 \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}075x}-4 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ a>0 $ durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_N(x)&=-3ax+10a^2 \\\\ p_A(x)&=2x^2+ax+4a^2 \\end{align*} $$Die Graphen schneiden sich im Punkt $ S(a\\mid 7a^2) $. Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 31 GE/ME genau 11 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 22 ME beträgt.",
-      "Berechnen Sie für $ w=100 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-2ax+6a^2 $ und $ p_A(x)=x^2+2ax+a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 4a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
+      "Geben Sie an, wie sich der Gleichgewichtspreis verändert, wenn $ a $ verdoppelt wird.",
+      "Ermitteln Sie die Produzentenrente in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den die Produzentenrente 69 GE beträgt.",
+      "Geben Sie an, welche Rente für $ a>0 $ größer ist."
     ],
     "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=79,8658:0,4}",
-      "{1:NUMERICAL:=166,7483:0,83}",
-      "{1:NUMERICAL:=488,6875:0,41}",
-      "{1:MC:~=$a^3$~$5a^3$~$\\frac{5}{3}a^3$~$-a^3$}"
+      "{1:MC:~bleibt gleich~verdoppelt sich~=vervierfacht sich~verachtfacht sich}",
+      "{1:MC:~=$\\frac{11}{6}a^3$~$\\frac{31}{6}a^3$~$-\\frac{11}{6}a^3$~$1{,}5a^3$}",
+      "{1:NUMERICAL:=3,3512:0,02}",
+      "{1:MC:~Die Konsumentenrente ist immer größer.~=Die Produzentenrente ist immer größer.~Es hängt vom Wert des Parameters ab.~Beide sind immer gleich groß.}"
     ]
   },
   {
-    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}72x+14 \\\\ p_{N,w}(x)&=-1{,}6x+w \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Auf dem Markt für Speisekartoffeln treffen viele landwirtschaftliche Betriebe auf viele Großhändler. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,w}(x)&=3x+w \\\\ p_N(x)&=-4x+54 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 20 GE/ME genau 19 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 30 ME beträgt.",
-      "Berechnen Sie für $ w=67 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-3ax+5a^2 $ und $ p_A(x)=x^2+a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 2a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=50,4:0,25}",
-      "{1:NUMERICAL:=83,6:0,42}",
-      "{1:NUMERICAL:=417,5089:0,54}",
-      "{1:MC:~=$\\frac{3}{2}a^3$~$\\frac{7}{2}a^3$~$\\frac{2}{3}a^3$~$-\\frac{3}{2}a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Auf dem Markt für Speisekartoffeln treffen viele landwirtschaftliche Betriebe auf viele Großhändler. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}38x+11 \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}08x}-2 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 18 GE/ME genau 15 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 20 ME beträgt.",
-      "Berechnen Sie für $ w=75 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-3ax+10a^2 $ und $ p_A(x)=x^2+2ax+4a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 7a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=66,4023:0,33}",
-      "{1:NUMERICAL:=102,0325:0,51}",
-      "{1:NUMERICAL:=366,7753:0,35}",
-      "{1:MC:~=$\\frac{3}{2}a^3$~$\\frac{17}{2}a^3$~$\\frac{5}{3}a^3$~$-\\frac{3}{2}a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Fahrradanhänger werden von vielen Herstellern angeboten und von vielen Familien gekauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}43x+11 \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}044x}-6 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 21 GE/ME genau 14 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 13 ME beträgt.",
-      "Berechnen Sie für $ w=54 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-2ax+7a^2 $ und $ p_A(x)=x^2+3ax+a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 5a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=49,9907:0,25}",
-      "{1:NUMERICAL:=40,0251:0,2}",
-      "{1:NUMERICAL:=227,5346:0,37}",
-      "{1:MC:~=$a^3$~$6a^3$~$\\frac{13}{6}a^3$~$-a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,a}(x)&=0{,}75x+a \\\\ p_N(x)&=86e^{-0{,}061x}-2 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ größer wird.",
-      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 18 GE/ME genau 8 ME angeboten werden.",
-      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 16 ME beträgt.",
-      "Berechnen Sie für $ a=11 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-3tx+9t^2 $ und $ p_A(x)=x^2+3tx+2t^2 $ mit $ t>0 $. Die Graphen schneiden sich in $ S(t\\mid 6t^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ t $ an."
+      "Geben Sie an, wie sich die Konsumentenrente verändert, wenn $ w $ größer wird.",
+      "Ermitteln Sie den Gleichgewichtspreis in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 35 GE/ME genau 9 ME angeboten werden.",
+      "Bestimmen Sie den Wert von $ w $, ab dem es kein Marktgleichgewicht mehr gibt."
     ],
     "antworten": [
       "{1:MC:~steigt~=sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=12:0,06}",
-      "{1:NUMERICAL:=18,4061:0,09}",
-      "{1:NUMERICAL:=451,2514:0,45}",
-      "{1:MC:~=$\\frac{3}{2}t^3$~$\\frac{15}{2}t^3$~$\\frac{13}{6}t^3$~$-\\frac{3}{2}t^3$}"
+      "{1:MC:~$\\frac{216}{7}+\\frac{3}{7}w$~$\\frac{162}{7}-\\frac{4}{7}w$~$\\frac{1}{7}(54-w)$~=$\\frac{162}{7}+\\frac{4}{7}w$}",
+      "{1:NUMERICAL:=8:0,04}",
+      "{1:NUMERICAL:=54:0,01}"
     ]
   },
   {
-    "einleitung": "Weizenmehl wird von vielen Mühlen hergestellt und von vielen Bäckereien gekauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}037x^2+0{,}59x+6 \\\\ p_{N,w}(x)&=-2{,}3x+w \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Fahrradanhänger werden von vielen Herstellern angeboten und von vielen Familien gekauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=10e^{0{,}1x} \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}1x} \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich die Produzentenrente verändert, wenn $ w $ größer wird.",
+      "Ermitteln Sie den Gleichgewichtspreis in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 22 GE/ME genau 9 ME nachgefragt werden.",
+      "Bestimmen Sie den Wert von $ w $, unterhalb dessen es kein Marktgleichgewicht gibt."
+    ],
+    "antworten": [
+      "{1:MC:~=steigt~sinkt~bleibt gleich}",
+      "{1:MC:~=$\\sqrt{10w}$~$\\sqrt{10+w}$~$\\frac{10+w}{2}$~$10w$}",
+      "{1:NUMERICAL:=54,1113:0,27}",
+      "{1:NUMERICAL:=10:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ a>0 $ durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_N(x)&=-3ax+8a^2 \\\\ p_A(x)&=x^2+2ax+2a^2 \\end{align*} $$Die Graphen schneiden sich im Punkt $ S(a\\mid 5a^2) $. Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich die Konsumentenrente verändert, wenn $ a $ verdoppelt wird.",
+      "Ermitteln Sie die Konsumentenrente in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den der Höchstpreis 108 GE/ME beträgt.",
+      "Geben Sie an, welche Rente für $ a>0 $ größer ist."
+    ],
+    "antworten": [
+      "{1:MC:~bleibt gleich~verdoppelt sich~vervierfacht sich~=verachtfacht sich}",
+      "{1:MC:~=$1{,}5a^3$~$\\frac{5}{3}a^3$~$-1{,}5a^3$~$6{,}5a^3$}",
+      "{1:NUMERICAL:=3,6742:0,02}",
+      "{1:MC:~Die Konsumentenrente ist immer größer.~=Die Produzentenrente ist immer größer.~Es hängt vom Wert des Parameters ab.~Beide sind immer gleich groß.}"
+    ]
+  },
+  {
+    "einleitung": "Weizenmehl wird von vielen Mühlen hergestellt und von vielen Bäckereien gekauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,w}(x)&=1{,}5x+w \\\\ p_N(x)&=-2{,}5x+40 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich der Gleichgewichtspreis verändert, wenn $ w $ größer wird.",
+      "Ermitteln Sie die Gleichgewichtsmenge in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den die Konsumentenrente 96 GE beträgt.",
+      "Bestimmen Sie den Wert von $ w $, ab dem es kein Marktgleichgewicht mehr gibt."
+    ],
+    "antworten": [
+      "{1:MC:~=steigt~sinkt~bleibt gleich}",
+      "{1:MC:~$0{,}4(40-w)$~=$0{,}25(40-w)$~$4(40-w)$~$0{,}25(40+w)$}",
+      "{1:NUMERICAL:=4,9458:0,02}",
+      "{1:NUMERICAL:=40:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}5x+14 \\\\ p_{N,w}(x)&=-4x+w \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich der Mindestangebotspreis verändert, wenn $ w $ größer wird.",
+      "Ermitteln Sie die Produzentenrente in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 15 ME beträgt.",
+      "Bestimmen Sie den Wert von $ w $, unterhalb dessen es kein Marktgleichgewicht gibt."
+    ],
+    "antworten": [
+      "{1:MC:~steigt~sinkt~=bleibt gleich}",
+      "{1:MC:~$\\frac{1}{18}(w-14)^2$~=$\\frac{1}{81}(w-14)^2$~$\\frac{8}{81}(w-14)^2$~$\\frac{2}{81}(w-14)^2$}",
+      "{1:NUMERICAL:=81,5:0,41}",
+      "{1:NUMERICAL:=14:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,a}(x)&=a\\cdot e^{0{,}1x} \\\\ p_N(x)&=60e^{-0{,}1x} \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich der Höchstpreis verändert, wenn $ a $ größer wird.",
+      "Ermitteln Sie die Gleichgewichtsmenge in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den die Konsumentenrente 70 GE beträgt.",
+      "Bestimmen Sie den Wert von $ a $, ab dem es kein Marktgleichgewicht mehr gibt."
+    ],
+    "antworten": [
+      "{1:MC:~steigt~sinkt~=bleibt gleich}",
+      "{1:MC:~=$5\\ln\\left(\\frac{60}{a}\\right)$~$5\\ln\\left(\\frac{a}{60}\\right)$~$5\\ln\\left(60-a\\right)$~$10\\ln\\left(\\frac{60}{a}\\right)$}",
+      "{1:NUMERICAL:=18,6587:0,09}",
+      "{1:NUMERICAL:=60:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Auf dem Markt für Espressobohnen konkurrieren viele Röstereien um zahlreiche Kundinnen und Kunden. Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ a>0 $ durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_N(x)&=-4ax+7a^2 \\\\ p_A(x)&=2x^2+a^2 \\end{align*} $$Die Graphen schneiden sich im Punkt $ S(a\\mid 3a^2) $. Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ verdoppelt wird.",
+      "Ermitteln Sie die Produzentenrente in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den der Gleichgewichtspreis 105 GE/ME beträgt.",
+      "Geben Sie an, welche Rente für $ a>0 $ größer ist."
+    ],
+    "antworten": [
+      "{1:MC:~bleibt gleich~=verdoppelt sich~vervierfacht sich~verachtfacht sich}",
+      "{1:MC:~$2a^3$~$-\\frac{4}{3}a^3$~$\\frac{5}{3}a^3$~=$\\frac{4}{3}a^3$}",
+      "{1:NUMERICAL:=5,9161:0,03}",
+      "{1:MC:~=Die Konsumentenrente ist immer größer.~Die Produzentenrente ist immer größer.~Es hängt vom Wert des Parameters ab.~Beide sind immer gleich groß.}"
+    ]
+  },
+  {
+    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=8e^{0{,}05x} \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}05x} \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
       "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 41 GE/ME genau 7 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 11 ME beträgt.",
-      "Berechnen Sie für $ w=52 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-ax+7a^2 $ und $ p_A(x)=x^2+ax+4a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 6a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
+      "Ermitteln Sie den Gleichgewichtspreis in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den die Produzentenrente 29 GE beträgt.",
+      "Bestimmen Sie den Wert von $ w $, unterhalb dessen es kein Marktgleichgewicht gibt."
     ],
     "antworten": [
       "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=57,1:0,29}",
-      "{1:NUMERICAL:=42,267:0,21}",
-      "{1:NUMERICAL:=211,5209:0,35}",
-      "{1:MC:~=$\\frac{1}{2}a^3$~$\\frac{13}{2}a^3$~$\\frac{7}{6}a^3$~$-\\frac{1}{2}a^3$}"
+      "{1:MC:~=$\\sqrt{8w}$~$8w$~$\\frac{8+w}{2}$~$\\sqrt{8+w}$}",
+      "{1:NUMERICAL:=22,0413:0,11}",
+      "{1:NUMERICAL:=8:0,01}"
     ]
   },
   {
-    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}044x^2+0{,}73x+12 \\\\ p_{N,w}(x)&=-0{,}56x+w \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ t>0 $ durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_N(x)&=-4tx+9t^2 \\\\ p_A(x)&=x^2+tx+3t^2 \\end{align*} $$Die Graphen schneiden sich im Punkt $ S(t\\mid 5t^2) $. Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 48 GE/ME genau 28 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 26 ME beträgt.",
-      "Berechnen Sie für $ w=66 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-2ax+7a^2 $ und $ p_A(x)=x^2+2ax+2a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 5a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
+      "Geben Sie an, wie sich die Produzentenrente verändert, wenn $ t $ verdoppelt wird.",
+      "Ermitteln Sie die Konsumentenrente in Abhängigkeit von $ t $.",
+      "Bestimmen Sie den Wert von $ t $, für den die Konsumentenrente 54 GE beträgt.",
+      "Geben Sie an, welche Rente für $ t>0 $ größer ist."
+    ],
+    "antworten": [
+      "{1:MC:~bleibt gleich~verdoppelt sich~vervierfacht sich~=verachtfacht sich}",
+      "{1:MC:~$-2t^3$~$\\frac{7}{6}t^3$~=$2t^3$~$7t^3$}",
+      "{1:NUMERICAL:=3:0,01}",
+      "{1:MC:~=Die Konsumentenrente ist immer größer.~Die Produzentenrente ist immer größer.~Es hängt vom Wert des Parameters ab.~Beide sind immer gleich groß.}"
+    ]
+  },
+  {
+    "einleitung": "Auf dem Markt für Fruchtsaft konkurrieren viele Keltereien. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,w}(x)&=3x+w \\\\ p_N(x)&=-2x+50 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich der Höchstpreis verändert, wenn $ w $ größer wird.",
+      "Ermitteln Sie die Konsumentenrente in Abhängigkeit von $ w $.",
+      "Bestimmen Sie den Wert von $ w $, für den die Konsumentenrente 41 GE beträgt.",
+      "Bestimmen Sie den Wert von $ w $, ab dem es kein Marktgleichgewicht mehr gibt."
+    ],
+    "antworten": [
+      "{1:MC:~steigt~sinkt~=bleibt gleich}",
+      "{1:MC:~$0{,}06(50-w)^2$~$0{,}08(50-w)^2$~=$0{,}04(50-w)^2$~$0{,}2(50-w)^2$}",
+      "{1:NUMERICAL:=17,9844:0,09}",
+      "{1:NUMERICAL:=50:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ t>0 $ durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_N(x)&=-2tx+7t^2 \\\\ p_A(x)&=x^2+3tx+t^2 \\end{align*} $$Die Graphen schneiden sich im Punkt $ S(t\\mid 5t^2) $. Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ t $ verdoppelt wird.",
+      "Ermitteln Sie die Produzentenrente in Abhängigkeit von $ t $.",
+      "Bestimmen Sie den Wert von $ t $, für den der Gleichgewichtspreis 110 GE/ME beträgt.",
+      "Geben Sie an, welche Rente für $ t>0 $ größer ist."
+    ],
+    "antworten": [
+      "{1:MC:~bleibt gleich~=verdoppelt sich~vervierfacht sich~verachtfacht sich}",
+      "{1:MC:~$-\\frac{13}{6}t^3$~$\\frac{17}{6}t^3$~=$\\frac{13}{6}t^3$~$t^3$}",
+      "{1:NUMERICAL:=4,6904:0,02}",
+      "{1:MC:~Die Konsumentenrente ist immer größer.~=Die Produzentenrente ist immer größer.~Es hängt vom Wert des Parameters ab.~Beide sind immer gleich groß.}"
+    ]
+  },
+  {
+    "einleitung": "Auf dem Markt für Espressobohnen konkurrieren viele Röstereien um zahlreiche Kundinnen und Kunden. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}5x+8 \\\\ p_{N,a}(x)&=-3x+a \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "fragen": [
+      "Geben Sie an, wie sich die Produzentenrente verändert, wenn $ a $ größer wird.",
+      "Ermitteln Sie den Gleichgewichtspreis in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 10 GE/ME genau 21 ME nachgefragt werden.",
+      "Bestimmen Sie den Wert von $ a $, unterhalb dessen es kein Marktgleichgewicht gibt."
     ],
     "antworten": [
       "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=63,68:0,32}",
-      "{1:NUMERICAL:=75,284:0,38}",
-      "{1:NUMERICAL:=152,2273:0,77}",
-      "{1:MC:~=$a^3$~$6a^3$~$\\frac{5}{3}a^3$~$-a^3$}"
+      "{1:MC:~$\\frac{8}{7}+\\frac{6}{7}a$~=$\\frac{48}{7}+\\frac{1}{7}a$~$\\frac{2}{7}(a-8)$~$\\frac{48}{7}-\\frac{1}{7}a$}",
+      "{1:NUMERICAL:=73:0,36}",
+      "{1:NUMERICAL:=8:0,01}"
     ]
   },
   {
-    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}007x^2+0{,}25x+5 \\\\ p_{N,a}(x)&=-0{,}89x+a \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,a}(x)&=a\\cdot e^{0{,}1x} \\\\ p_N(x)&=43e^{-0{,}1x} \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ größer wird.",
-      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 34 GE/ME genau 24 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 51 ME beträgt.",
-      "Berechnen Sie für $ a=60 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-tx+6t^2 $ und $ p_A(x)=x^2+3tx+t^2 $ mit $ t>0 $. Die Graphen schneiden sich in $ S(t\\mid 5t^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ t $ an."
+      "Geben Sie an, wie sich der Höchstpreis verändert, wenn $ a $ größer wird.",
+      "Ermitteln Sie die Gleichgewichtsmenge in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den der Gleichgewichtspreis 18 GE/ME beträgt.",
+      "Bestimmen Sie den Wert von $ a $, ab dem es kein Marktgleichgewicht mehr gibt."
     ],
     "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=55,36:0,28}",
-      "{1:NUMERICAL:=81,347:0,41}",
-      "{1:NUMERICAL:=674,6434:0,65}",
-      "{1:MC:~=$\\frac{1}{2}t^3$~$\\frac{11}{2}t^3$~$\\frac{13}{6}t^3$~$-\\frac{1}{2}t^3$}"
+      "{1:MC:~steigt~sinkt~=bleibt gleich}",
+      "{1:MC:~$10\\ln\\left(\\frac{43}{a}\\right)$~=$5\\ln\\left(\\frac{43}{a}\\right)$~$5\\ln\\left(43-a\\right)$~$5\\ln\\left(\\frac{a}{43}\\right)$}",
+      "{1:NUMERICAL:=7,5349:0,04}",
+      "{1:NUMERICAL:=43:0,01}"
     ]
   },
   {
-    "einleitung": "Auf dem Markt für Espressobohnen konkurrieren viele Röstereien um zahlreiche Kundinnen und Kunden. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}0066x^2+0{,}35x+5 \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}074x}-6 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,a}(x)&=a\\cdot e^{0{,}125x} \\\\ p_N(x)&=58e^{-0{,}125x} \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 4 GE/ME genau 27 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 23 ME beträgt.",
-      "Berechnen Sie für $ w=96 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-3ax+10a^2 $ und $ p_A(x)=x^2+3ax+3a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 7a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=73,7429:0,37}",
-      "{1:NUMERICAL:=123,6375:0,62}",
-      "{1:NUMERICAL:=582,6173:0,36}",
-      "{1:MC:~=$\\frac{3}{2}a^3$~$\\frac{17}{2}a^3$~$\\frac{13}{6}a^3$~$-\\frac{3}{2}a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Smartphone-Hüllen werden von sehr vielen Anbietern verkauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,a}(x)&=0{,}84x+a \\\\ p_N(x)&=-0{,}87x+90 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ größer wird.",
-      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 25 GE/ME genau 22 ME angeboten werden.",
-      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 38 ME beträgt.",
-      "Berechnen Sie für $ a=7 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-tx+5t^2 $ und $ p_A(x)=x^2+tx+2t^2 $ mit $ t>0 $. Die Graphen schneiden sich in $ S(t\\mid 4t^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ t $ an."
+      "Geben Sie an, wie sich die Konsumentenrente verändert, wenn $ a $ größer wird.",
+      "Ermitteln Sie den Gleichgewichtspreis in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 6 ME beträgt.",
+      "Bestimmen Sie den Wert von $ a $, ab dem es kein Marktgleichgewicht mehr gibt."
     ],
     "antworten": [
       "{1:MC:~steigt~=sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=6,52:0,03}",
-      "{1:NUMERICAL:=25,02:0,13}",
-      "{1:NUMERICAL:=1024,8333:0,97}",
-      "{1:MC:~=$\\frac{1}{2}t^3$~$\\frac{9}{2}t^3$~$\\frac{7}{6}t^3$~$-\\frac{1}{2}t^3$}"
+      "{1:MC:~$\\sqrt{58+a}$~$58a$~$\\frac{58+a}{2}$~=$\\sqrt{58a}$}",
+      "{1:NUMERICAL:=12,9415:0,06}",
+      "{1:NUMERICAL:=58:0,01}"
     ]
   },
   {
-    "einleitung": "Standard-Solarmodule werden von vielen Herstellern angeboten und von vielen Installationsbetrieben gekauft. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}32x+9 \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}071x}-9 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
+    "einleitung": "Bluetooth-Lautsprecher werden von vielen Herstellern angeboten, die sich kaum voneinander unterscheiden. Angebot und Nachfrage werden in Abhängigkeit vom Parameter $ a>0 $ durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_N(x)&=-3ax+9a^2 \\\\ p_A(x)&=2x^2+4a^2 \\end{align*} $$Die Graphen schneiden sich im Punkt $ S(a\\mid 6a^2) $. Runden Sie Ergebnisse auf 2 NKS.",
     "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 15 GE/ME genau 13 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 11 ME beträgt.",
-      "Berechnen Sie für $ w=56 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-ax+4a^2 $ und $ p_A(x)=x^2+ax+a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 3a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
+      "Geben Sie an, wie sich der Gleichgewichtspreis verändert, wenn $ a $ verdoppelt wird.",
+      "Ermitteln Sie die Konsumentenrente in Abhängigkeit von $ a $.",
+      "Bestimmen Sie den Wert von $ a $, für den die Produzentenrente 32 GE beträgt.",
+      "Geben Sie an, welche Rente für $ a>0 $ größer ist."
     ],
     "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=60,4039:0,3}",
-      "{1:NUMERICAL:=46,9923:0,23}",
-      "{1:NUMERICAL:=187,073:0,27}",
-      "{1:MC:~=$\\frac{1}{2}a^3$~$\\frac{7}{2}a^3$~$\\frac{7}{6}a^3$~$-\\frac{1}{2}a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Auf dem Markt für Fruchtsaft konkurrieren viele Keltereien. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}016x^2+0{,}53x+15 \\\\ p_{N,a}(x)&=-0{,}066x^2-0{,}93x+a \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ größer wird.",
-      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 65 GE/ME genau 9 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 23 ME beträgt.",
-      "Berechnen Sie für $ a=83 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-2tx+7t^2 $ und $ p_A(x)=x^2+tx+3t^2 $ mit $ t>0 $. Die Graphen schneiden sich in $ S(t\\mid 5t^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ t $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=78,716:0,39}",
-      "{1:NUMERICAL:=91,958:0,46}",
-      "{1:NUMERICAL:=631,3351:0,55}",
-      "{1:MC:~=$t^3$~$6t^3$~$\\frac{7}{6}t^3$~$-t^3$}"
-    ]
-  },
-  {
-    "einleitung": "Auf dem Markt für Baumwoll-T-Shirts gibt es viele Hersteller und sehr viele Käuferinnen und Käufer. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}62x+6 \\\\ p_{N,w}(x)&=w\\cdot e^{-0{,}04x}-4 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 41 GE/ME genau 13 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 24 ME beträgt.",
-      "Berechnen Sie für $ w=76 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-2ax+10a^2 $ und $ p_A(x)=x^2+3ax+4a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 8a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=75,6912:0,38}",
-      "{1:NUMERICAL:=64,979:0,32}",
-      "{1:NUMERICAL:=542,3157:0,49}",
-      "{1:MC:~=$a^3$~$9a^3$~$\\frac{13}{6}a^3$~$-a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Auf dem Markt für Espressobohnen konkurrieren viele Röstereien um zahlreiche Kundinnen und Kunden. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}35x+6 \\\\ p_{N,a}(x)&=-2{,}8x+a \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ größer wird.",
-      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 11 GE/ME genau 10 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 17 ME beträgt.",
-      "Berechnen Sie für $ a=54 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-2tx+6t^2 $ und $ p_A(x)=x^2+2tx+t^2 $ mit $ t>0 $. Die Graphen schneiden sich in $ S(t\\mid 4t^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ t $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=39:0,2}",
-      "{1:NUMERICAL:=59,55:0,3}",
-      "{1:NUMERICAL:=325,0794:0,27}",
-      "{1:MC:~=$t^3$~$5t^3$~$\\frac{5}{3}t^3$~$-t^3$}"
-    ]
-  },
-  {
-    "einleitung": "Auf dem Buchmarkt konkurrieren viele Verlage mit ihren Romanen um die Leserinnen und Leser. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,w}(x)&=w\\cdot e^{0{,}058x} \\\\ p_N(x)&=-0{,}079x^2-0{,}99x+41 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 15 GE/ME genau 6 ME angeboten werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 8 ME beträgt.",
-      "Berechnen Sie für $ w=13 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-3ax+9a^2 $ und $ p_A(x)=x^2+ax+4a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 6a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
-    ],
-    "antworten": [
-      "{1:MC:~steigt~=sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=10,5915:0,05}",
-      "{1:NUMERICAL:=17,6205:0,09}",
-      "{1:NUMERICAL:=102,0453:0,34}",
-      "{1:MC:~=$\\frac{3}{2}a^3$~$\\frac{15}{2}a^3$~$\\frac{7}{6}a^3$~$-\\frac{3}{2}a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Holzbausteine werden von vielen Spielwarenherstellern angeboten. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ w>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_A(x)&=0{,}83x+10 \\\\ p_{N,w}(x)&=-0{,}047x^2-0{,}68x+w \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ w $ größer wird.",
-      "Bestimmen Sie den Wert von $ w $, für den bei einem Preis von 36 GE/ME genau 23 ME nachgefragt werden.",
-      "Bestimmen Sie den Wert von $ w $, für den die Gleichgewichtsmenge 19 ME beträgt.",
-      "Berechnen Sie für $ w=86 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-ax+4a^2 $ und $ p_A(x)=x^2+2a^2 $ mit $ a>0 $. Die Graphen schneiden sich in $ S(a\\mid 3a^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ a $ an."
-    ],
-    "antworten": [
-      "{1:MC:~=steigt~sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=76,503:0,38}",
-      "{1:NUMERICAL:=55,657:0,28}",
-      "{1:NUMERICAL:=885,4561:0,6}",
-      "{1:MC:~=$\\frac{1}{2}a^3$~$\\frac{7}{2}a^3$~$\\frac{2}{3}a^3$~$-\\frac{1}{2}a^3$}"
-    ]
-  },
-  {
-    "einleitung": "Bluetooth-Lautsprecher werden von vielen Herstellern angeboten, die sich kaum voneinander unterscheiden. Angebot und Nachfrage werden durch folgende Funktionen mit dem Parameter $ a>0 $ beschrieben ($ x $ in ME, $ p $ in GE/ME):$$ \\begin{align*} p_{A,a}(x)&=0{,}9x+a \\\\ p_N(x)&=-0{,}05x^2-0{,}24x+70 \\end{align*} $$Runden Sie Ergebnisse auf 2 NKS.",
-    "fragen": [
-      "Geben Sie an, wie sich die Gleichgewichtsmenge verändert, wenn $ a $ größer wird.",
-      "Bestimmen Sie den Wert von $ a $, für den bei einem Preis von 18 GE/ME genau 12 ME angeboten werden.",
-      "Bestimmen Sie den Wert von $ a $, für den die Gleichgewichtsmenge 22 ME beträgt.",
-      "Berechnen Sie für $ a=10 $ die Konsumentenrente.",
-      "Auf einem anderen Markt gilt $ p_N(x)=-4tx+8t^2 $ und $ p_A(x)=x^2+tx+2t^2 $ mit $ t>0 $. Die Graphen schneiden sich in $ S(t\\mid 4t^2) $. Geben Sie die Konsumentenrente in Abhängigkeit von $ t $ an."
-    ],
-    "antworten": [
-      "{1:MC:~steigt~=sinkt~bleibt gleich}",
-      "{1:NUMERICAL:=7,2:0,04}",
-      "{1:NUMERICAL:=20,72:0,1}",
-      "{1:NUMERICAL:=600,5459:0,58}",
-      "{1:MC:~=$2t^3$~$6t^3$~$\\frac{7}{6}t^3$~$-2t^3$}"
+      "{1:MC:~bleibt gleich~verdoppelt sich~=vervierfacht sich~verachtfacht sich}",
+      "{1:MC:~$-1{,}5a^3$~$7{,}5a^3$~$\\frac{4}{3}a^3$~=$1{,}5a^3$}",
+      "{1:NUMERICAL:=2,8845:0,01}",
+      "{1:MC:~=Die Konsumentenrente ist immer größer.~Die Produzentenrente ist immer größer.~Es hängt vom Wert des Parameters ab.~Beide sind immer gleich groß.}"
     ]
   }
 ]

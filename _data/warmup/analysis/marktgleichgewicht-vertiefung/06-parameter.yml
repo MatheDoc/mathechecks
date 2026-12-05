@@ -1,0 +1,170 @@
+# Warm-Up zu Check 06 „MGG mit Parameter“ (Marktgleichgewicht - Vertiefung)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__marktgleichgewicht-vertiefung__06
+abschluss: '<p>Mit dem Parameter rechnen wie mit einer Zahl, die Variable bleibt $x$. Eine vorgegebene Größe als Gleichung aufschreiben und nach dem Parameter lösen. An der Grenze für ein Marktgleichgewicht gilt $p_N(0)=p_A(0)$.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Ein Buchstabe statt einer Zahl'
+    text: '<p>Steigen die Kosten der Produzenten, verlangen sie für jede Menge einen höheren Preis. Im Modell steht dann ein <strong>Parameter</strong> $w$ in der Angebotsfunktion:</p>$$\begin{align*}p_N(x)&=-2x+40\\ p_{A,w}(x)&=x+w\end{align*}$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-2x+40', name: 'p<sub>N</sub>(x)', xmin: 0, xmax: 20, color: '#1f77b4' }
+        - { term: 'x+4', name: 'p<sub>A,4</sub>(x)', xmin: 0, xmax: 20, color: '#f4a6a6' }
+        - { term: 'x+10', name: 'p<sub>A,10</sub>(x)', xmin: 0, xmax: 20, color: '#e06666' }
+        - { term: 'x+16', name: 'p<sub>A,16</sub>(x)', xmin: 0, xmax: 20, color: '#a61c1c' }
+      xMin: -1
+      xMax: 21
+      yMin: -2
+      yMax: 44
+      xSchritt: 2
+      ySchritt: 4
+      xAchse: 'x in ME'
+      yAchse: 'p in GE/ME'
+      punkte:
+        - { id: g4, x: 12, y: 16, label: '(12 | 16)', ax: 40, ay: 30 }
+        - { id: g10, x: 10, y: 20, label: '(10 | 20)', ax: -50, ay: 30 }
+        - { id: g16, x: 8, y: 24, label: '(8 | 24)', ax: 50, ay: -20 }
+        - { id: hp, x: 0, y: 40, label: 'Höchstpreis 40', ax: 70, ay: -6 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was bewirkt w?'
+        text: '<p>Zu jedem Wert von $w$ gehört eine eigene Angebotsfunktion. Wegen $p_{A,w}(0)=w$ ist $w$ hier der Mindestangebotspreis. Im Bild siehst du die Graphen für $w=4$, $w=10$ und $w=16$ mit ihren Marktgleichgewichten.</p><p>Gerechnet wird mit $w$ wie mit einer Zahl, die Variable bleibt die Menge $x$.</p>'
+        zeige: { punkte: [g4, g10, g16] }
+      - typ: auswahl
+        frage: 'Schau ins Bild. Was passiert mit der Gleichgewichtsmenge, wenn $w$ größer wird?'
+        optionen:
+          - 'Sie sinkt.'
+          - 'Sie steigt.'
+          - 'Sie bleibt gleich.'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Vergleiche die $x$-Koordinaten der drei Schnittpunkte.'
+        danach: '<p>Sie sinkt von $12$ über $10$ auf $8$ ME, der Gleichgewichtspreis steigt. Der Höchstpreis bleibt gleich.</p><p><strong>Merke:</strong> Liegt der Graph von $p_A$ höher, sinkt die Gleichgewichtsmenge. Liegt der Graph von $p_N$ höher, steigt sie. Der Gleichgewichtspreis steigt in beiden Fällen.</p>'
+      - typ: aufdecken
+        knopf: 'Und wenn w immer größer wird?'
+        text: '<p>Ab $w=40$ startet der Graph von $p_{A,w}$ schon auf der Höhe des Höchstpreises und liegt nirgends unter dem von $p_N$. Dann gibt es <strong>kein Marktgleichgewicht</strong> mehr. Die Grenze liefert die Gleichung</p>$$p_N(0)=p_{A,w}(0)$$<p><strong>Merke:</strong> Ist eine Größe vorgegeben, schreibt man die Bedingung als Gleichung auf und löst sie nach dem Parameter.</p>'
+        zeige: { punkte: [hp] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Gleichgewicht in Abhängigkeit von w'
+    text: '<p>Gegeben sind</p>$$\begin{align*}p_{A,w}(x)&=w\cdot e^{0{,}1x}\\ p_N(x)&=40e^{-0{,}1x}\end{align*}$$<p>mit $w>0$ ($x$ in ME, $p$ in GE/ME). Hier ist $w$ ein Faktor: Ein größeres $w$ streckt den Graphen von $p_{A,w}$ nach oben, die Gleichgewichtsmenge sinkt.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '40*exp(-0.1x)', name: 'p<sub>N</sub>(x)', xmin: 0, xmax: 20, color: '#1f77b4' }
+        - { term: '5*exp(0.1x)', name: 'p<sub>A,5</sub>(x)', xmin: 0, xmax: 20, color: '#f4a6a6' }
+        - { term: '10*exp(0.1x)', name: 'p<sub>A,10</sub>(x)', xmin: 0, xmax: 14, color: '#e06666' }
+        - { term: '20*exp(0.1x)', name: 'p<sub>A,20</sub>(x)', xmin: 0, xmax: 8, color: '#a61c1c' }
+      xMin: -0.5
+      xMax: 20
+      yMin: -1
+      yMax: 45
+      xSchritt: 2
+      ySchritt: 5
+      xAchse: 'x in ME'
+      yAchse: 'p in GE/ME'
+      punkte:
+        - { id: g10, x: 6.93, y: 20, label: 'p<sub>G</sub> = 20', hilfslinie: true, ax: 50, ay: 34 }
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Gleichgewichtsmenge</strong> – $p_{A,w}(x)=p_N(x)$ nach $x$ lösen, $w$ bleibt stehen.'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}w\cdot e^{0{,}1x}&=40e^{-0{,}1x} \quad|\cdot e^{0{,}1x}\\ w\cdot e^{0{,}2x}&=40 \quad|:w\\ e^{0{,}2x}&=\frac{40}{w} \quad|\ln\\ x_G&=5\ln\left(\frac{40}{w}\right)\end{align*}$$'
+      - typ: aufdecken
+        frage: '<strong>Gleichgewichtspreis</strong> – $x_G$ in $p_N$ einsetzen.'
+        knopf: 'Ergebnis zeigen'
+        text: '<p>Das CAS vereinfacht $p_N(x_G)$ zu</p>$$p_G=\sqrt{40w}$$<p>Probe mit $w=5$: $x_G=5\ln(8)\approx 10{,}40$ ME und $p_G=\sqrt{200}\approx 14{,}14$ GE/ME, das passt zum Bild.</p>'
+      - typ: auswahl
+        frage: 'Für welchen Wert von $w$ beträgt der Gleichgewichtspreis $20$ GE/ME? Welcher Ansatz passt?'
+        optionen:
+          - '$\sqrt{40w}=20$'
+          - '$w\cdot e^{0{,}1\cdot 20}=20$'
+          - '$5\ln\left(\frac{40}{w}\right)=20$'
+        korrekt: 0
+        hinweis: 'Vorgegeben ist der Preis, und für $p_G$ gibt es schon einen Term in $w$. Die $20$ ist keine Menge.'
+        danach: '$$\begin{align*}\sqrt{40w}&=20 \quad|\,(\ )^2\\ 40w&=400 \quad|:40\\ w&=10\end{align*}$$'
+        zeige: { punkte: [g10] }
+
+  - phase: vormachen
+    titel: 'Eine Rente als Term'
+    text: '<p>Steht der Parameter in beiden Funktionen, ergeben sich oft einfache Terme. Für $a>0$ seien</p>$$\begin{align*}p_N(x)&=-ax+6a^2\\ p_A(x)&=x^2+ax+3a^2\end{align*}$$<p>Die Graphen schneiden sich in $S(a\mid 5a^2)$, der Umsatz ist also $a\cdot 5a^2=5a^3$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Konsumentenrente</strong> – mit einer Stammfunktion, $a$ bleibt wie eine Zahl stehen.'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}KR&=\int_0^{a}\left(-ax+6a^2\right)dx-5a^3\\ &=\left[-\frac{a}{2}x^2+6a^2x\right]_0^{a}-5a^3\\ &=-\frac{1}{2}a^3+6a^3-5a^3\\ &=\frac{1}{2}a^3\end{align*}$$'
+      - typ: auswahl
+        frage: 'Wie verändert sich die Konsumentenrente, wenn $a$ verdoppelt wird?'
+        optionen:
+          - 'Sie verachtfacht sich.'
+          - 'Sie verdoppelt sich.'
+          - 'Sie vervierfacht sich.'
+        korrekt: 0
+        hinweis: 'Setze $2a$ für $a$ in $\frac{1}{2}a^3$ ein.'
+        danach: '$$\frac{1}{2}(2a)^3=8\cdot\frac{1}{2}a^3$$<p>Genauso ergibt sich $PR=\frac{7}{6}a^3$. Beide Renten sind Vielfache von $a^3$, deshalb ist die Produzentenrente für <strong>jedes</strong> $a>0$ größer.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Vorgabe → Gleichung'
+    text: '<p>Der Parameter $w$ steht in der Angebotsfunktion $p_{A,w}$. Ordne jeder Vorgabe die Gleichung für $w$ zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Vorgabe'
+        titel_rechts: 'Gleichung'
+        paare:
+          - { links: 'Beim Preis $P$ wird die Menge $x_0$ angeboten.', rechts: '$p_{A,w}(x_0)=P$' }
+          - { links: 'Die Gleichgewichtsmenge beträgt $x_0$.', rechts: '$p_N(x_0)=$<br>$p_{A,w}(x_0)$' }
+          - { links: 'Der Mindestangebotspreis beträgt $P$.', rechts: '$p_{A,w}(0)=P$' }
+          - { links: 'Grenze für ein Marktgleichgewicht', rechts: '$p_N(0)=$<br>$p_{A,w}(0)$' }
+
+  - phase: mitmachen
+    titel: 'Parameter in der Nachfrage'
+    text: '<p>Jetzt steht der Parameter in der Nachfragefunktion:</p>$$\begin{align*}p_A(x)&=2x+10\\ p_{N,w}(x)&=-3x+w\end{align*}$$<p>($x$ in ME, $p$ in GE/ME).</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Wie verändert sich die Gleichgewichtsmenge, wenn $w$ größer wird?'
+        optionen:
+          - 'steigt'
+          - 'sinkt'
+          - 'bleibt gleich'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Welcher Graph liegt höher, wenn $w$ wächst: der von $p_A$ oder der von $p_N$?'
+        danach: '<p>Der Graph von $p_{N,w}$ liegt höher, der Schnittpunkt rückt nach rechts oben. Gleichgewichtsmenge und Gleichgewichtspreis steigen.</p>'
+      - typ: eingabe
+        frage: 'Für welchen Wert von $w$ beträgt die Gleichgewichtsmenge $6$ ME? Der Ansatz steht schon da: $$p_{N,w}(6)=p_A(6)$$'
+        felder:
+          - { label: '$w=$', loesung: 40 }
+        hinweis: 'Für $x$ die $6$ einsetzen: $-18+w=22$.'
+      - typ: eingabe
+        frage: 'Jetzt ohne Vorgabe: Unterhalb welchen Wertes von $w$ gibt es kein Marktgleichgewicht?'
+        felder:
+          - { label: '$w=$', loesung: 10 }
+        hinweis: 'An der Grenze ist der Höchstpreis gleich dem Mindestangebotspreis: $p_{N,w}(0)=p_A(0)$.'
+        danach: '<p>Für $w&lt;10$ liegt der Höchstpreis unter dem Mindestangebotspreis $10$ GE/ME, die Graphen schneiden sich nicht.</p>'
+
+  - phase: mitmachen
+    titel: 'Rente als Term – du rechnest'
+    text: '<p>Für $a>0$ seien</p>$$\begin{align*}p_N(x)&=-2ax+9a^2\\ p_A(x)&=x^2+2ax+4a^2\end{align*}$$<p>Die Graphen schneiden sich in $S(a\mid 7a^2)$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: '<strong>Konsumentenrente</strong> – die Stammfunktion steht schon da: $$KR=\left[-ax^2+9a^2x\right]_0^{a}-7a^3$$'
+        layout: zeile
+        felder:
+          - { label: '$KR=$', loesung: 1, einheit: '$\cdot a^3$' }
+        hinweis: 'Obere Grenze einsetzen: $-a^3+9a^3=8a^3$. Davon den Umsatz $7a^3$ abziehen.'
+      - typ: auswahl
+        frage: 'Für die Produzentenrente ergibt sich $PR=\frac{5}{3}a^3$. Welche Rente ist größer?'
+        optionen:
+          - 'Die Produzentenrente ist immer größer.'
+          - 'Die Konsumentenrente ist immer größer.'
+          - 'Es hängt vom Wert von $a$ ab.'
+        korrekt: 0
+        hinweis: 'Beide Renten sind Vielfache von $a^3$. Vergleiche die Faktoren $1$ und $\frac{5}{3}$.'
+        danach: '<p>Wegen $\frac{5}{3}>1$ ist die Produzentenrente für jedes $a>0$ größer.</p>'

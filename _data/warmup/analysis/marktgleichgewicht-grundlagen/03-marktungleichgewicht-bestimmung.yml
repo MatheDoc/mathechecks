@@ -1,0 +1,129 @@
+# Warm-Up zu Check 03 „Angebots- und Nachfrageüberschuss“ (Marktgleichgewicht - Grundlagen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__marktgleichgewicht-grundlagen__03
+abschluss: '<p>Zum festgelegten Preis $P$ zwei Mengen bestimmen: $x_N$ aus $p_N(x)=P$, $x_A$ aus $p_A(x)=P$. Die größere Menge benennt den Überschuss, seine Höhe ist die Differenz in ME.</p>'
+karten:
+
+  # ── Phase A: Orientierung ──────────────────────────────────
+  - phase: orientierung
+    titel: 'Ein Preis – zwei Mengen'
+    text: '<p>Auf einem Markt stellt sich ohne Eingriff das Marktgleichgewicht ein. Hier liegt es bei $10$ ME und $20$ GE/ME. Nun legt der Staat einen Preis von $P=26$ GE/ME fest. Im Bild ist das die waagerechte Gerade.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-2x+40', name: 'p<sub>N</sub>', xmin: 0, xmax: 20 }
+        - { term: 'x+10', name: 'p<sub>A</sub>', xmin: 0, xmax: 22 }
+        - { term: '26', name: 'P = 26', xmin: 0, xmax: 22, color: '#7f7f7f' }
+      xMin: -1
+      xMax: 23
+      yMin: -2
+      yMax: 44
+      xSchritt: 2
+      ySchritt: 4
+      xAchse: 'x in ME'
+      yAchse: 'p in GE/ME'
+      punkte:
+        - { id: mg, x: 10, y: 20, label: 'Marktgleichgewicht', ax: 60, ay: 30, sichtbar: true }
+        - { id: xn, x: 7, y: 26, label: 'x<sub>N</sub> = 7', hilfslinie: true, ax: -40, ay: -30 }
+        - { id: xa, x: 16, y: 26, label: 'x<sub>A</sub> = 16', hilfslinie: true, ax: 30, ay: -30 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Wie viel wird zu diesem Preis gehandelt?'
+        text: '<p>Zum Preis $P$ gehören jetzt <strong>zwei verschiedene Mengen</strong>, dort wo die waagerechte Gerade die beiden Graphen schneidet:</p><ul><li>Die <strong>nachgefragte Menge</strong> $x_N$ liegt auf $p_N$. So viel wollen die Konsumenten kaufen.</li><li>Die <strong>angebotene Menge</strong> $x_A$ liegt auf $p_A$. So viel wollen die Produzenten verkaufen.</li></ul>'
+        zeige: { punkte: [xn, xa] }
+      - typ: auswahl
+        frage: 'Schau ins Bild. Was gilt beim Preis $P=26$?'
+        optionen:
+          - 'Es wird mehr angeboten als nachgefragt.'
+          - 'Es wird mehr nachgefragt als angeboten.'
+          - 'Angebot und Nachfrage sind gleich groß.'
+        korrekt: 0
+        hinweis: 'Vergleiche $x_N$ und $x_A$ auf der $x$-Achse.'
+        danach: '<p>Genau: ein <strong>Angebotsüberschuss</strong> von $16-7=9$ ME. Der Überschuss ist eine <strong>Menge</strong>, kein Preis.</p><p><strong>Merke:</strong> Liegt $P$ über dem Gleichgewichtspreis, entsteht ein Angebotsüberschuss. Liegt $P$ darunter, ein Nachfrageüberschuss.</p>'
+
+  # ── Phase B: Vormachen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Den Überschuss berechnen'
+    text: '<p>Gegeben sind</p>$$\begin{align*}p_N(x)&=-3x+22\\ p_A(x)&=0{,}5x+7\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Der Preis wird auf $10$ GE/ME festgelegt.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-3x+22', name: 'p<sub>N</sub>', xmin: 0, xmax: 7.34 }
+        - { term: '0.5x+7', name: 'p<sub>A</sub>', xmin: 0, xmax: 10 }
+        - { term: '10', name: 'P = 10', xmin: 0, xmax: 10, color: '#7f7f7f' }
+      xMin: -0.5
+      xMax: 10
+      yMin: -1
+      yMax: 24
+      xSchritt: 1
+      ySchritt: 2
+      xAchse: 'x in ME'
+      yAchse: 'p in GE/ME'
+      punkte:
+        - { id: xn, x: 4, y: 10, label: 'x<sub>N</sub>', hilfslinie: true, ax: -30, ay: -30 }
+        - { id: xa, x: 6, y: 10, label: 'x<sub>A</sub>', hilfslinie: true, ax: 30, ay: -30 }
+    schritte:
+      - typ: auswahl
+        frage: '<strong>Nachgefragte Menge</strong> – welcher Ansatz passt?'
+        optionen:
+          - '$p_N(x)=10$ lösen'
+          - '$p_A(x)=10$ lösen'
+          - '$p_N(10)$ berechnen'
+        korrekt: 0
+        hinweis: 'Die Nachfrage steckt in $p_N$. Gegeben ist der Preis, gesucht die Menge $x$.'
+        danach: '$$\begin{align*}-3x+22&=10 \quad|-22\\ -3x&=-12 \quad|:(-3)\\ x_N&=4\end{align*}$$'
+        zeige: { punkte: [xn] }
+      - typ: aufdecken
+        frage: '<strong>Angebotene Menge</strong> – gleiches Muster mit $p_A$.'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}0{,}5x+7&=10 \quad|-7\\ 0{,}5x&=3 \quad|:0{,}5\\ x_A&=6\end{align*}$$'
+        zeige: { punkte: [xa] }
+      - typ: auswahl
+        frage: 'Was liegt vor?'
+        optionen:
+          - 'Angebotsüberschuss von $2$ ME'
+          - 'Nachfrageüberschuss von $2$ ME'
+          - 'Angebotsüberschuss von $0{,}86$ GE/ME'
+        korrekt: 0
+        hinweis: 'Es werden $6$ ME angeboten, aber nur $4$ ME nachgefragt. Der Überschuss ist eine Menge.'
+        danach: '$$x_A-x_N=6-4=2$$<p>Der Angebotsüberschuss beträgt $2$ ME. Das passt: Der Preis von $10$ GE/ME liegt über dem Gleichgewichtspreis von etwa $9{,}14$ GE/ME.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Was gehört wozu?'
+    text: '<p>Ordne jeder Größe zu, wie du sie bestimmst oder woran du sie erkennst.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Größe'
+        titel_rechts: 'Ansatz / Merkmal'
+        paare:
+          - { links: 'nachgefragte Menge $x_N$', rechts: '$p_N(x)=P$ lösen' }
+          - { links: 'angebotene Menge $x_A$', rechts: '$p_A(x)=P$ lösen' }
+          - { links: 'Nachfrageüberschuss', rechts: '$x_N>x_A$' }
+          - { links: 'Angebotsüberschuss', rechts: '$x_A>x_N$' }
+
+  - phase: mitmachen
+    titel: 'Neue Zahlen – du rechnest'
+    text: '<p>Für einen anderen Markt gilt</p>$$\begin{align*}p_N(x)&=-0{,}5x+64\\ p_A(x)&=0{,}75x+12\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Der Preis wird auf $40$ GE/ME festgelegt.</p>'
+    schritte:
+      - typ: eingabe
+        frage: '<strong>Nachgefragte Menge</strong> – der Ansatz steht schon da: $$-0{,}5x+64=40$$'
+        felder:
+          - { label: '$x_N=$', loesung: 48, einheit: 'ME' }
+        hinweis: 'Erst $-64$, dann durch $-0{,}5$ teilen.'
+      - typ: eingabe
+        frage: '<strong>Angebotene Menge</strong> – jetzt ohne Vorgabe. Runde auf zwei Nachkommastellen.'
+        felder:
+          - { label: '$x_A\approx$', loesung: 37.33, toleranz: 0.01, einheit: 'ME' }
+        hinweis: 'Löse $p_A(x)=40$: erst $-12$, dann durch $0{,}75$ teilen.'
+      - typ: auswahl
+        frage: 'Welche Marktsituation liegt vor?'
+        optionen:
+          - 'Nachfrageüberschuss'
+          - 'Angebotsüberschuss'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Welche der beiden Mengen ist größer?'
+        danach: '$$x_N-x_A\approx 48-37{,}33=10{,}67$$<p>Der Nachfrageüberschuss beträgt etwa $10{,}67$ ME.</p>'

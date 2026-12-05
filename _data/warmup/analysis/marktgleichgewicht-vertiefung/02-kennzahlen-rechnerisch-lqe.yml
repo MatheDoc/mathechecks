@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__marktgleichgewicht-vertiefung__02
-abschluss: '<p>Im Training rechnest du alle Kennzahlen mit dem CAS, auf 2 Nachkommastellen. Rechne mit den ungerundeten Werten von $x_G$ und $p_G$ weiter und prüfe bei jeder Gleichung, welche Lösung ökonomisch sinnvoll ist.</p>'
+abschluss: '<p>Achsenabschnitte sind Funktionswerte an der Stelle $0$, Sättigungsmenge und Marktgleichgewicht Lösungen von Gleichungen. Vom CAS nur Lösungen mit $x\geq 0$ übernehmen und mit $x_G$ ungerundet weiterrechnen.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -31,48 +31,12 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Zeig mir die Ansätze'
-        text: '<ul><li><strong>Höchstpreis:</strong> $p_N(0)$</li><li><strong>Mindestangebotspreis:</strong> $p_A(0)$</li><li><strong>Sättigungsmenge:</strong> $p_N(x)=0$ lösen</li><li><strong>Marktgleichgewicht:</strong> $p_N(x)=p_A(x)$ nach $x_G$ lösen, dann $p_G=p_N(x_G)$</li><li><strong>Umsatz:</strong> $x_G\cdot p_G$</li></ul>'
+        text: '<ul><li><strong>Höchstpreis:</strong> $p_N(0)$</li><li><strong>Mindestangebotspreis:</strong> $p_A(0)$</li><li><strong>Sättigungsmenge:</strong> $p_N(x)=0$ lösen</li><li><strong>Marktgleichgewicht:</strong> $p_N(x)=p_A(x)$ nach $x_G$ lösen, dann $p_G=p_N(x_G)$</li><li><strong>Umsatz:</strong> $x_G\cdot p_G$</li><li><strong>Überschuss beim festgelegten Preis $P$:</strong> $p_N(x)=P$ und $p_A(x)=P$ lösen, Differenz der Mengen</li></ul>'
         zeige: { punkte: [hp, map, sm, mg] }
       - typ: aufdecken
         frage: 'Neu gegenüber Geraden'
         knopf: 'Was ändert sich?'
         text: '<p>Gleichungen wie $80e^{-0{,}04x}-10=0{,}02x^2+0{,}5x+5$ lassen sich nicht mehr von Hand auflösen. Wir lösen sie mit dem <strong>CAS</strong>.</p><p>Das CAS liefert dabei oft <strong>mehrere Lösungen</strong>. Sinnvoll sind nur Mengen $x\geq 0$ mit nicht negativen Preisen, alles andere liegt nicht im ökonomischen Definitionsbereich.</p>'
-
-  - phase: orientierung
-    titel: 'Wenn der Preis festgelegt wird'
-    text: '<p>Legt der Staat einen Preis $P$ fest, der nicht der Gleichgewichtspreis ist, passen Angebot und Nachfrage nicht mehr zusammen. Im Diagramm ist $P=40$ GE/ME eingezeichnet.</p>'
-    visual:
-      typ: graph
-      funktionen:
-        - { term: '80*exp(-0.04x)-10', name: 'p<sub>N</sub>(x)', xmin: 0, xmax: 52 }
-        - { term: '0.02x^2+0.5x+5', name: 'p<sub>A</sub>(x)', xmin: 0, xmax: 40, color: '#d62728' }
-        - { term: '40+0*x', name: 'p = 40', color: '#6b7280', dash: 'dash' }
-      xMin: -2
-      xMax: 58
-      yMin: -4
-      yMax: 75
-      xSchritt: 10
-      ySchritt: 10
-      xAchse: 'x in ME'
-      yAchse: 'p in GE/ME'
-      punkte:
-        - { id: mg, x: 21.08, y: 24.43, label: 'Marktgleichgewicht', sichtbar: true, ax: 76, ay: 26 }
-        - { id: xn, x: 11.75, y: 40, label: 'x<sub>N</sub>', ax: -16, ay: -34 }
-        - { id: xa, x: 31.16, y: 40, label: 'x<sub>A</sub>', ax: 20, ay: -34 }
-    schritte:
-      - typ: aufdecken
-        knopf: 'Die beiden Mengen zeigen'
-        text: '<p>Die waagerechte Gerade $p=40$ schneidet beide Graphen:</p><ul><li>$p_N(x)=40$ liefert die <strong>nachgefragte</strong> Menge $x_N$.</li><li>$p_A(x)=40$ liefert die <strong>angebotene</strong> Menge $x_A$.</li></ul>'
-        zeige: { punkte: [xn, xa] }
-      - typ: auswahl
-        frage: 'Schau dir die beiden Schnittstellen an. Welche Menge ist bei $P=40$ größer?'
-        optionen:
-          - 'die angebotene Menge $x_A$'
-          - 'die nachgefragte Menge $x_N$'
-          - 'beide sind gleich groß'
-        korrekt: 0
-        hinweis: 'Vergleiche, wie weit die beiden Schnittstellen auf der $x$-Achse rechts liegen.'
-        danach: '<p>Der festgelegte Preis liegt <strong>über</strong> $p_G$: Es wird mehr angeboten als nachgefragt, es entsteht ein <strong>Angebotsüberschuss</strong> der Höhe $x_A-x_N$.</p><p><strong>Merke:</strong> Preis über $p_G$ → Angebotsüberschuss, Preis unter $p_G$ → Nachfrageüberschuss. Die Höhe ist immer die Differenz der beiden Mengen.</p>'
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen

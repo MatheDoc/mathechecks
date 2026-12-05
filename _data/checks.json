@@ -1929,32 +1929,24 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Parameter in $p_A$, Graph liegt höher",
-                "response": "Gleichgewichtsmenge sinkt, Gleichgewichtspreis steigt"
+                "cue": "Einfluss des Parameters beurteilen",
+                "response": "Wirkung auf den Graphen bestimmen, dann ablesen, wohin der Schnittpunkt wandert"
             },
             {
-                "cue": "Parameter in $p_N$, Graph liegt höher",
-                "response": "Gleichgewichtsmenge und Gleichgewichtspreis steigen"
+                "cue": "Kennzahl in Abhängigkeit vom Parameter",
+                "response": "wie gewohnt berechnen, Parameter bleibt wie eine Zahl stehen"
             },
             {
-                "cue": "Parameter, für den beim Preis $P$ die Menge $x_0$ angeboten wird",
-                "response": "$p_{A,w}(x_0)=P$ nach $w$ auflösen"
+                "cue": "Parameter aus einer Vorgabe",
+                "response": "Vorgabe als Gleichung aufstellen, nach dem Parameter lösen"
             },
             {
-                "cue": "Parameter, für den die Gleichgewichtsmenge $x_0$ beträgt",
-                "response": "$p_N(x_0)=p_A(x_0)$ nach $w$ auflösen"
+                "cue": "Grenze für ein Marktgleichgewicht",
+                "response": "Höchstpreis = Mindestangebotspreis"
             },
             {
                 "cue": "Beachte",
-                "response": "vorgegebene Menge für $x$ einsetzen, Parameter wie eine Zahl behandeln"
-            },
-            {
-                "cue": "Schnittpunkt $S(x_0\\mid y_0)$ mit Parameter bestätigen",
-                "response": "$p_N(x_0)=y_0$ und $p_A(x_0)=y_0$ nachrechnen"
-            },
-            {
-                "cue": "Konsumentenrente in Abhängigkeit vom Parameter",
-                "response": "$\\int_0^{x_G}p_N(x)\\,dx-x_G\\cdot p_G$ mit Stammfunktion, Parameter bleibt stehen, Ergebnis ist ein Term im Parameter"
+                "response": "vorgegebene Menge für $x$ einsetzen, nicht für den Parameter"
             }
         ]
     },
