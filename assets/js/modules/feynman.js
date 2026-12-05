@@ -4,7 +4,7 @@ import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficienc
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261121-feed-simple";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { answerToSolution, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20260711-speech-textarea-fix";
-import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261203-tabelle";
+import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261205-title-wrap";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";

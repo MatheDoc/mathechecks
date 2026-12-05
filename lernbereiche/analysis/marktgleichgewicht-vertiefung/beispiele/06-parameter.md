@@ -34,17 +34,6 @@ beschrieben ($x$ in ME, $p$ in GE/ME).
    ymax=65
 %}
 
-Auf einem anderen Markt gilt in Abhängigkeit vom Parameter $a>0$ ($x$ in ME, $p$ in GE/ME):
-
-$$
-\begin{align*}
-p_N(x)&=-2ax+6a^2\\
-p_A(x)&=x^2+ax+2a^2
-\end{align*}
-$$
-
-5. Bestätigen Sie, dass $S(a\mid 4a^2)$ der Schnittpunkt der Graphen von $p_N$ und $p_A$ ist, und ermitteln Sie die Konsumentenrente in Abhängigkeit von $a$.
-
 **1. Einfluss von $w$**
 
 $w$ ist ein Faktor vor $e^{0{,}08x}$. Ein größeres $w$ streckt den Graphen von $p_{A,w}$ in $y$-Richtung, er liegt also höher; $w$ ist zugleich der Mindestangebotspreis, denn $p_{A,w}(0)=w$. Der Graph der fallenden Nachfragefunktion bleibt unverändert, der Schnittpunkt rückt deshalb nach links. Die Gleichgewichtsmenge wird kleiner.
@@ -100,6 +89,19 @@ KR&=\int_0^{x_G}p_N(x)\,dx-x_G\cdot p_G\\
 $$
 
 Die Integrale und Produkte sind mit den ungerundeten Werten von $x_G$ und $p_G$ berechnet. Die Konsumentenrente beträgt für $w=5$ etwa $410{,}17$ GE.
+
+---
+
+Auf einem anderen Markt gilt in Abhängigkeit vom Parameter $a>0$ ($x$ in ME, $p$ in GE/ME):
+
+$$
+\begin{align*}
+p_N(x)&=-2ax+6a^2\\
+p_A(x)&=x^2+ax+2a^2
+\end{align*}
+$$
+
+5. Bestätigen Sie, dass $S(a\mid 4a^2)$ der Schnittpunkt der Graphen von $p_N$ und $p_A$ ist, und ermitteln Sie die Konsumentenrente in Abhängigkeit von $a$.
 
 **5. Konsumentenrente in Abhängigkeit von $a$**
 

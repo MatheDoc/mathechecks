@@ -7,7 +7,7 @@
  *   "slots"   – circled digits for unknowns; givenSlots entries show values.
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261127-theme-live-switch";
+import { themeTextColor } from "./plotly-defaults.js?v=20261205-title-wrap";
 
 export function buildBaumdiagrammFigure(opts = {}) {
     const {

@@ -15,7 +15,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261127-theme-live-switch";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261205-title-wrap";
 
 // Einheitliche Farben im Lernbereich (wie die Trainingsdiagramme): E grün, K rot, G blau, p orange.
 // Grenzgrößen tragen die Farbe ihrer Ausgangsfunktion. Gewinn-Balken: blau = Gewinn, grau = Verlust.

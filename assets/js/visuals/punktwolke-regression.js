@@ -1,4 +1,4 @@
-import { themeTextColor } from "./plotly-defaults.js?v=20261127-theme-live-switch";
+import { themeTextColor } from "./plotly-defaults.js?v=20261205-title-wrap";
 
 const REGRESSION_TYPES = [
     {

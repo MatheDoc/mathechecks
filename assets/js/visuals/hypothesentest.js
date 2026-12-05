@@ -7,7 +7,7 @@
  * seite "rechts": Ablehnungsbereich {k, …, n}; seite "links": {0, …, k}.
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261127-theme-live-switch";
+import { themeTextColor } from "./plotly-defaults.js?v=20261205-title-wrap";
 
 const FARBE_NEUTRAL = "rgba(54, 162, 235, 0.35)";
 const FARBE_ALPHA = "rgba(214, 39, 40, 0.65)";

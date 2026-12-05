@@ -84,6 +84,74 @@ function enableTouchScroll(plotEl) {
     }, { capture: true, passive: true });
 }
 
+/* ── Diagrammtitel umbrechen ─────────────────────────────────────
+ * Plotly setzt den Titel einzeilig ins SVG; auf schmalen Bildschirmen
+ * wird er abgeschnitten. Wir brechen ihn an Wortgrenzen mit <br> um
+ * (geschätzte Zeichenbreite), vergrößern den oberen Rand je Zusatzzeile
+ * und brechen bei Größenänderung neu um. */
+
+const TITLE_CHAR_WIDTH = 0.55; // mittlere Zeichenbreite relativ zur Schriftgröße
+const TITLE_LINE_HEIGHT = 1.25;
+
+function wrapTitleText(text, width, fontSize) {
+    const maxChars = Math.max(10, Math.floor((width - 20) / (fontSize * TITLE_CHAR_WIDTH)));
+    const visibleLength = (s) => s.replace(/<[^>]*>/g, "").length;
+    const lines = [];
+    let line = "";
+    for (const word of text.split(/\s+/).filter(Boolean)) {
+        const candidate = line ? `${line} ${word}` : word;
+        if (line && visibleLength(candidate) > maxChars) {
+            lines.push(line);
+            line = word;
+        } else {
+            line = candidate;
+        }
+    }
+    if (line) lines.push(line);
+    return lines;
+}
+
+function wrappedTitleLayout(el, title, marginTop) {
+    const raw = typeof title === "string" ? title : title?.text;
+    if (!raw || raw.includes("<br")) return null;
+    const width = el?.clientWidth || 0;
+    if (!width) return null;
+    const fontSize = (typeof title === "object" && title.font?.size) || 17;
+    const lines = wrapTitleText(raw, width, fontSize);
+    const extra = Math.round((lines.length - 1) * fontSize * TITLE_LINE_HEIGHT);
+    return {
+        text: lines.join("<br>"),
+        marginTop: marginTop + extra,
+    };
+}
+
+function applyTitleWrap(el, layout) {
+    const title = layout.title;
+    if (!title) return;
+    const marginTop = layout.margin?.t ?? 100; // Plotly-Standard
+    el._mcTitle = { title, marginTop, text: null };
+    const wrapped = wrappedTitleLayout(el, title, marginTop);
+    if (!wrapped) return;
+    el._mcTitle.text = wrapped.text;
+    layout.title = typeof title === "string"
+        ? { text: wrapped.text }
+        : { ...title, text: wrapped.text };
+    layout.margin = { ...(layout.margin || {}), t: wrapped.marginTop };
+}
+
+function observeTitleWrap(plotEl) {
+    if (!plotEl?._mcTitle || plotEl._mcTitleObserver || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+        const state = plotEl._mcTitle;
+        const wrapped = wrappedTitleLayout(plotEl, state.title, state.marginTop);
+        if (!wrapped || wrapped.text === state.text) return;
+        state.text = wrapped.text;
+        window.Plotly.relayout(plotEl, { "title.text": wrapped.text, "margin.t": wrapped.marginTop });
+    });
+    observer.observe(plotEl);
+    plotEl._mcTitleObserver = observer;
+}
+
 export function plotlyRender(container, data, layout = {}, config = {}) {
     const textColor = themeTextColor();
     const surfaceColor = themeSurfaceColor();
@@ -154,9 +222,12 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
         ? document.getElementById(container)
         : container;
 
+    if (el) applyTitleWrap(el, mergedLayout);
+
     return window.Plotly.newPlot(el || container, data, mergedLayout, mergedConfig)
         .then((plotEl) => {
             enableTouchScroll(plotEl);
+            observeTitleWrap(plotEl);
             plotEl._mcThemePalette = themePalette();
             plotEl._mcConfig = mergedConfig;
             return plotEl;

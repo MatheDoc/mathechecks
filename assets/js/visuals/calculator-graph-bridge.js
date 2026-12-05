@@ -1,5 +1,5 @@
 import { buildGraphFigure } from "./graph.js";
-import { plotlyRender } from "./plotly-defaults.js?v=20261127-theme-live-switch";
+import { plotlyRender } from "./plotly-defaults.js?v=20261205-title-wrap";
 
 export function renderCalculatorGraph(container, funktionen, optionen = {}) {
     const figure = buildGraphFigure({
