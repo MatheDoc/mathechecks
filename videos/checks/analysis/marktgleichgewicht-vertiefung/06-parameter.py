@@ -15,6 +15,7 @@ from manim import (
     BOLD,
     DOWN,
     LEFT,
+    RIGHT,
     UL,
     UP,
     UR,
@@ -90,7 +91,7 @@ class Video(MCSzene):
         name_a = always_redraw(lambda: self.angebotsname(W_MAX * anteil.get_value()))
         punkt = always_redraw(lambda: self.gleichgewicht(W_MAX * anteil.get_value()))
         w_anzeige = always_redraw(lambda: formel(f"w={round(W_MAX * anteil.get_value())}", groesse=40, farbe=HERVOR)
-                                  .move_to(achsen.c2p(15.5, 42)))
+                                  .move_to(achsen.c2p(14, 3.5)))
 
         kopf = self.kopf(r"p_{A,w}(x)=w\cdot e^{0{,}1x},\quad p_N(x)=40e^{-0{,}1x}")
         self.einstieg(
@@ -101,7 +102,7 @@ class Video(MCSzene):
 
         # ---------- Einfluss ----------
         einfluss = self.tafel(
-            titel("Einfluss von w"),
+            reihe(titel("Einfluss von"), formel("w", groesse=54), abstand=0.2, grundlinie=True),
             reihe(formel("w", groesse=46, farbe=HERVOR), text("ist der Startwert von", groesse=34),
                   formel(r"p_{A,w}", groesse=46), abstand=0.2, grundlinie=True),
             reihe(formel("w", groesse=46, farbe=HERVOR), text("größer: Graph liegt höher", groesse=34), abstand=0.2,
@@ -215,10 +216,10 @@ class Video(MCSzene):
             return reihe(*mobs, abstand=0.15, grundlinie=True)
 
         punkte = aufzaehlung(
-            (stichwort("Einfluss"), inhalt("Graph verschieben, Schnittpunkt verfolgen")),
-            (stichwort("Term"), inhalt("gleichsetzen,", "w", "wie eine Zahl")),
+            (stichwort("Einfluss"), inhalt("Schnittpunkt verfolgen")),
+            (stichwort("Term"), inhalt("w", "wie eine Zahl")),
             (stichwort("Vorgabe"), inhalt("Gleichung in", "w")),
-            (stichwort("Grenze"), inhalt("Höchstpreis = Mindestangebotspreis")),
+            (stichwort("Grenze"), formel(r"p_{A,w}(0)=p_N(0)", groesse=42)),
             abstand=0.5,
         )
         self.tafel(punkte)
@@ -242,8 +243,9 @@ class Video(MCSzene):
 
     def angebotsname(self, w: float):
         ende = self._ende(w)
-        return formel(r"p_{A,w}", groesse=38, farbe=HERVOR).next_to(self.achsen_.c2p(ende, p_a(w, ende)), UL,
-                                                                        buff=0.05)
+        richtung = UL if ende > 5 else RIGHT
+        return formel(r"p_{A,w}", groesse=38, farbe=HERVOR).next_to(self.achsen_.c2p(ende, p_a(w, ende)), richtung,
+                                                                        buff=0.08)
 
     def gleichgewicht(self, w: float) -> VGroup:
         """Schnittpunkt mit gestricheltem Lot; ab w = 40 nur noch der gemeinsame Startpunkt."""
