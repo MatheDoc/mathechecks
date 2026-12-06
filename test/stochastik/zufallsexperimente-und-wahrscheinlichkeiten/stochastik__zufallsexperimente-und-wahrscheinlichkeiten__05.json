@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "In einem Venn-Diagramm ist die gesamte Kreisfläche von \\(B\\) markiert, einschließlich der Überlappung mit \\(A\\). Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(B)\\)", "\\(P(A\\cap B)\\)", "\\(P(\\overline{A}\\cap B)\\)", "\\(P(A\\cup B)\\)"],
-            "fehler": ["Nur die Überlappung betrachtet", "Nur den B-Teil außerhalb von A betrachtet", "Beide Kreisflächen statt nur B betrachtet"]
+            "frage": "Wie lautet der Satz von der Gegenwahrscheinlichkeit?",
+            "antworten": ["\\(P(\\overline{A})=1-P(A)\\)", "\\(P(\\overline{A})=1+P(A)\\)", "\\(P(\\overline{A})=P(A)\\)", "\\(P(\\overline{A})=-P(A)\\)"],
+            "fehler": ["Gegenwahrscheinlichkeit zu 1 addiert", "Ereignis und Gegenereignis gleichgesetzt", "Nur das Vorzeichen geändert"]
         },
         {
-            "frage": "In einem Venn-Diagramm ist nur die Überlappung der Kreise \\(A\\) und \\(B\\) markiert. Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(A\\cap B)\\)", "\\(P(A\\cup B)\\)", "\\(P(A)\\)", "\\(P(\\overline{A}\\cap B)\\)"],
-            "fehler": ["Schnittmenge mit Vereinigung verwechselt", "Gesamten Kreis A statt nur Überlappung gewählt", "B-Teil außerhalb von A gewählt"]
+            "frage": "Es gilt \\(P(A)=0{,}3\\). Wie groß ist \\(P(\\overline{A})\\)?",
+            "antworten": ["\\(0{,}7\\)", "\\(0{,}3\\)", "\\(1{,}3\\)", "\\(-0{,}3\\)"],
+            "fehler": ["Ereigniswahrscheinlichkeit unverändert übernommen", "Wahrscheinlichkeit zu 1 addiert", "Nur das Vorzeichen geändert"]
         },
         {
-            "frage": "In einem Venn-Diagramm ist nur der Teil von \\(B\\) außerhalb von \\(A\\) markiert. Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(\\overline{A}\\cap B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(B)\\)"],
-            "fehler": ["Überlappung statt B-only-Bereich gewählt", "A- und B-only-Bereich vertauscht", "Gesamten Kreis B einschließlich Überlappung gewählt"]
+            "frage": "Es gilt \\(P(\\overline{A})=0{,}15\\). Wie groß ist \\(P(A)\\)?",
+            "antworten": ["\\(0{,}85\\)", "\\(0{,}15\\)", "\\(1{,}15\\)", "\\(0{,}0225\\)"],
+            "fehler": ["Gegenwahrscheinlichkeit unverändert übernommen", "Gegenwahrscheinlichkeit zu 1 addiert", "Gegenwahrscheinlichkeit quadriert"]
         },
         {
-            "frage": "In einem Venn-Diagramm sind beide Kreisflächen \\(A\\) und \\(B\\) vollständig markiert. Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(A\\cup B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A)+P(B)\\)", "\\(P(\\overline{A}\\cap\\overline{B})\\)"],
-            "fehler": ["Nur Überlappung gewählt", "Überlappung durch bloße Addition doppelt gezählt", "Außenbereich statt Vereinigung gewählt"]
+            "frage": "Wie lautet der Satz von Sylvester?",
+            "antworten": ["\\(P(A\\cup B)=P(A)+P(B)-P(A\\cap B)\\)", "\\(P(A\\cup B)=P(A)+P(B)\\)", "\\(P(A\\cup B)=P(A)\\cdot P(B)\\)", "\\(P(A\\cup B)=P(A\\cap B)-P(A)-P(B)\\)"],
+            "fehler": ["Doppelt gezählte Schnittmenge nicht abgezogen", "Vereinigung durch ein Produkt berechnet", "Vorzeichen und Reihenfolge vollständig vertauscht"]
         },
         {
-            "frage": "In einem Venn-Diagramm sind die beiden Kreisbereiche außerhalb ihrer Überlappung markiert. Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(A\\cup B)-P(A\\cap B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cup B)\\)", "\\(P(\\overline{A}\\cap\\overline{B})\\)"],
-            "fehler": ["Nur Überlappung gewählt", "Überlappung nicht aus der Vereinigung entfernt", "Außenbereich beider Kreise gewählt"]
+            "frage": "Es gilt \\(P(A)=0{,}3\\), \\(P(B)=0{,}4\\) und \\(P(A\\cap B)=0{,}2\\). Wie groß ist \\(P(A\\cup B)\\)?",
+            "antworten": ["\\(0{,}5\\)", "\\(0{,}7\\)", "\\(0{,}9\\)", "\\(0{,}24\\)"],
+            "fehler": ["Schnittmenge nicht abgezogen", "Schnittmenge addiert statt abgezogen", "Alle drei Werte multipliziert"]
         },
         {
-            "frage": "In einem Venn-Diagramm ist nur die Fläche außerhalb beider Kreise markiert. Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(\\overline{A}\\cap\\overline{B})\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cup B)\\)", "\\(P(\\overline{A}\\cup\\overline{B})\\)"],
-            "fehler": ["Überlappung der Kreise statt Außenbereich gewählt", "Beide Kreisflächen statt Außenbereich gewählt", "Alle Flächen außer der Überlappung gewählt"]
+            "frage": "Es gilt \\(P(A)=0{,}3\\), \\(P(A\\cap B)=0{,}2\\) und \\(P(A\\cup B)=0{,}5\\). Wie groß ist \\(P(B)\\)?",
+            "antworten": ["\\(0{,}4\\)", "\\(0{,}6\\)", "\\(0{,}1\\)", "\\(1\\)"],
+            "fehler": ["P(A) beim Umstellen addiert statt subtrahiert", "Schnittmenge von P(A) abgezogen", "Alle gegebenen Werte addiert"]
         },
         {
-            "frage": "In einem Venn-Diagramm ist nur der Teil von \\(A\\) außerhalb von \\(B\\) markiert. Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(A\\cap\\overline{B})\\)", "\\(P(\\overline{A}\\cap B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A)\\)"],
-            "fehler": ["A- und B-only-Bereich vertauscht", "Überlappung statt A-only-Bereich gewählt", "Gesamten Kreis A einschließlich Überlappung gewählt"]
+            "frage": "Es gilt \\(P(A)=0{,}5\\), \\(P(B)=0{,}4\\) und \\(P(A\\cup B)=0{,}7\\). Wie groß ist \\(P(A\\cap B)\\)?",
+            "antworten": ["\\(0{,}2\\)", "\\(0{,}9\\)", "\\(0{,}3\\)", "\\(0{,}28\\)"],
+            "fehler": ["Einzelwahrscheinlichkeiten nur addiert", "Vereinigung von P(B) abgezogen", "P(B) und Vereinigung multipliziert"]
         },
         {
-            "frage": "In einem Venn-Diagramm ist die gesamte Kreisfläche von \\(A\\) markiert, einschließlich der Überlappung mit \\(B\\). Welche Wahrscheinlichkeit ist dargestellt?",
-            "antworten": ["\\(P(A)\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(A\\cup B)\\)"],
-            "fehler": ["Nur Überlappung betrachtet", "Nur den A-Teil außerhalb von B betrachtet", "Beide Kreisflächen statt nur A betrachtet"]
+            "frage": "Für disjunkte Ereignisse gilt \\(P(A\\cap B)=0\\). Wie vereinfacht sich der Satz von Sylvester?",
+            "antworten": ["\\(P(A\\cup B)=P(A)+P(B)\\)", "\\(P(A\\cup B)=P(A)\\cdot P(B)\\)", "\\(P(A\\cup B)=0\\)", "\\(P(A\\cup B)=P(A)-P(B)\\)"],
+            "fehler": ["Addition durch Multiplikation ersetzt", "Leere Schnittmenge fälschlich auf die Vereinigung übertragen", "Ohne Grundlage eine Differenz gebildet"]
         },
         {
-            "frage": "Was entspricht im Venn-Diagramm dem Flächeninhalt einer Ereignisfläche?",
-            "antworten": ["Der Wahrscheinlichkeit des Ereignisses", "Der Anzahl der Buchstaben im Ereignisnamen", "Der Anzahl aller gezeichneten Kreise", "Immer der Wahrscheinlichkeit \\(1\\)"],
-            "fehler": ["Beschriftung statt Flächeninhalt interpretiert", "Diagrammstruktur statt Wahrscheinlichkeit betrachtet", "Jede Teilfläche fälschlich als sicheres Ereignis gedeutet"]
+            "frage": "Warum wird im Satz von Sylvester \\(P(A\\cap B)\\) abgezogen?",
+            "antworten": ["Die Schnittmenge wurde in \\(P(A)+P(B)\\) doppelt gezählt", "Die Schnittmenge ist immer unmöglich", "Die Schnittmenge ist stets größer als die Vereinigung", "Damit das Ergebnis immer \\(0\\) wird"],
+            "fehler": ["Schnittmenge fälschlich immer als leer angesehen", "Größenbeziehung von Schnitt und Vereinigung vertauscht", "Zweck der Korrektur falsch gedeutet"]
         },
         {
-            "frage": "Welche Flächen bilden im Venn-Diagramm das Gegenereignis \\(\\overline{A}\\)?",
-            "antworten": ["Der B-only-Bereich und die Fläche außerhalb beider Kreise", "Der gesamte Kreis A", "Nur die Überlappung von A und B", "Der A-only-Bereich und die Überlappung"],
-            "fehler": ["Ereignis A statt seines Gegenereignisses gewählt", "Nur einen innerhalb A liegenden Bereich gewählt", "Die beiden Teilflächen von A zusammengestellt"]
+            "frage": "Welcher Ausdruck beschreibt die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
+            "antworten": ["\\(P(A\\cup B)-P(A\\cap B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A)+P(B)\\)", "\\(1-P(A\\cup B)\\)"],
+            "fehler": ["Nur gemeinsames Eintreten gewählt", "Schnittmenge doppelt mitgezählt", "Wahrscheinlichkeit für keines der Ereignisse gewählt"]
         }
     ]
 }
