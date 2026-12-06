@@ -791,9 +791,9 @@
         "LernbereichAnzeigename": "Zufallsexperimente und Wahrscheinlichkeiten",
         "Nummer": 1,
         "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01",
-        "Ich kann": "Mengen unter Berücksichtigung der Mengenoperationen symbolisch, textuell und in Mengenschreibweise beschreiben.",
+        "Ich kann": "Ereignisse textuell, symbolisch und in aufzählender Mengenschreibweise beschreiben und ineinander übersetzen.",
         "Sammlung": "mengenoperationen",
-        "Schlagwort": "Mengenoperationen",
+        "Schlagwort": "Ereignisse",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-zufallsexperimente-und-wahrscheinlichkeiten-01",
         "questionOrder": "shuffle",
@@ -855,7 +855,7 @@
         "LernbereichAnzeigename": "Zufallsexperimente und Wahrscheinlichkeiten",
         "Nummer": 3,
         "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03",
-        "Ich kann": "Wahrscheinlichkeiten mithilfe absoluter Häufigkeiten berechnen.",
+        "Ich kann": "Wahrscheinlichkeiten mithilfe absoluter und relativer Häufigkeiten berechnen.",
         "Sammlung": "absolute-haeufigkeiten",
         "Schlagwort": "Relative Häufigkeit",
         "Flashtyp": "einzeln",
@@ -879,11 +879,39 @@
         "LernbereichAnzeigename": "Zufallsexperimente und Wahrscheinlichkeiten",
         "Nummer": 4,
         "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04",
+        "Ich kann": "relative Häufigkeiten als Schätzwerte für Wahrscheinlichkeiten beurteilen (empirisches Gesetz der großen Zahlen).",
+        "Sammlung": "gesetz-der-grossen-zahlen",
+        "Schlagwort": "Gesetz der großen Zahlen",
+        "Flashtyp": "einzeln",
+        "skript_anchor": "check-stochastik-zufallsexperimente-und-wahrscheinlichkeiten-04",
+        "questionOrder": "shuffle",
+        "tippOrder": "shuffle",
+        "Tipps": [
+            {
+                "cue": "relative Häufigkeit bei wenigen Versuchen",
+                "response": "schwankt stark, unsicherer Schätzwert"
+            },
+            {
+                "cue": "relative Häufigkeit bei vielen Versuchen",
+                "response": "stabilisiert sich in der Nähe der Wahrscheinlichkeit"
+            },
+            {
+                "cue": "nach einer Serie von Misserfolgen",
+                "response": "Wahrscheinlichkeit beim nächsten Versuch unverändert"
+            }
+        ]
+    },
+    {
+        "Gebiet": "stochastik",
+        "Lernbereich": "zufallsexperimente-und-wahrscheinlichkeiten",
+        "LernbereichAnzeigename": "Zufallsexperimente und Wahrscheinlichkeiten",
+        "Nummer": 5,
+        "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05",
         "Ich kann": "den Satz von der Gegenwahrscheinlichkeit und von Sylvester anwenden.",
         "Sammlung": "sylvester",
         "Schlagwort": "Gegenwkt + Sylvester",
         "Flashtyp": "gruppiert",
-        "skript_anchor": "check-stochastik-zufallsexperimente-und-wahrscheinlichkeiten-04",
+        "skript_anchor": "check-stochastik-zufallsexperimente-und-wahrscheinlichkeiten-05",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
@@ -901,13 +929,13 @@
         "Gebiet": "stochastik",
         "Lernbereich": "zufallsexperimente-und-wahrscheinlichkeiten",
         "LernbereichAnzeigename": "Zufallsexperimente und Wahrscheinlichkeiten",
-        "Nummer": 5,
-        "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05",
+        "Nummer": 6,
+        "check_id": "stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06",
         "Ich kann": "Venn-Diagramme interpretieren (ohne bedingte Wahrscheinlichkeiten).",
         "Sammlung": "venn-ohne-bedingt",
         "Schlagwort": "Venn-Diagramm",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-stochastik-zufallsexperimente-und-wahrscheinlichkeiten-05",
+        "skript_anchor": "check-stochastik-zufallsexperimente-und-wahrscheinlichkeiten-06",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [

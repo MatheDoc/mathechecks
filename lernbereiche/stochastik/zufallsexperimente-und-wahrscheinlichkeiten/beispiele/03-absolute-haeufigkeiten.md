@@ -2,9 +2,44 @@
 layout: null
 permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/beispiele/03-absolute-haeufigkeiten.html
 ---
-In einer Urne befinden sich 1 rote, 2 blaue, 3 gelbe und 4 grüne Kugeln. Für die Grundgesamtheit gilt $1+2+3+4=10$. Dann ist die relative Häufigkeit für
 
-- rot: $\frac{1}{10}=0{,}1$
-- blau oder gelb: $\frac{2+3}{10}=0{,}5$
-- nicht grün: $\frac{1+2+3}{10}=0{,}6$
-- weder rot noch blau: $\frac{3+4}{10}=0{,}7$
+Ein Fitnessstudio hat $300$ Mitglieder. Jedes Mitglied hat einen Jahres- oder einen Monatsvertrag und nutzt Kurse oder nicht:
+
+| Gruppe | Anzahl |
+| --- | --- |
+| Jahresvertrag, nutzt Kurse | $84$ |
+| Jahresvertrag, nutzt keine Kurse | $126$ |
+| Monatsvertrag, nutzt Kurse | $57$ |
+| Monatsvertrag, nutzt keine Kurse | $33$ |
+
+Ein Mitglied wird zufällig ausgewählt. Jedes Mitglied hat dieselbe Chance, also ist jede Wahrscheinlichkeit die Anzahl der passenden Mitglieder geteilt durch $300$.
+
+**Einfach:** Das Mitglied hat einen Jahresvertrag. Dazu gehören die ersten beiden Gruppen:
+
+$$
+P=\frac{84+126}{300}=\frac{210}{300}=0{,}7
+$$
+
+**Und:** Das Mitglied hat einen Monatsvertrag und nutzt Kurse. Das ist genau eine Gruppe:
+
+$$
+P=\frac{57}{300}=0{,}19
+$$
+
+**Oder:** Das Mitglied hat einen Jahresvertrag oder nutzt Kurse. Dazu gehören alle Gruppen mit mindestens einer der Eigenschaften, also alle außer „Monatsvertrag, keine Kurse“:
+
+$$
+P=\frac{84+126+57}{300}=\frac{267}{300}=0{,}89
+$$
+
+**Entweder … oder:** Das Mitglied hat entweder einen Jahresvertrag oder nutzt Kurse. Genau eine Eigenschaft trifft zu, die Gruppe „Jahresvertrag, nutzt Kurse“ zählt also nicht:
+
+$$
+P=\frac{126+57}{300}=\frac{183}{300}=0{,}61
+$$
+
+**Weder … noch:** Das Mitglied hat weder einen Jahresvertrag noch nutzt es Kurse. Übrig bleibt nur die letzte Gruppe:
+
+$$
+P=\frac{33}{300}=0{,}11
+$$

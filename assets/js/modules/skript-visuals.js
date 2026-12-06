@@ -17,6 +17,7 @@ import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?
 import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261127-venn";
 import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261128-oekonomie9";
 import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261201-hypothesentest";
+import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261206-ggz";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261205-title-wrap";
 
 function parseNum(raw) {
@@ -412,6 +413,101 @@ function initRouletteWidgets(root) {
 
         updateProbability();
         reset();
+    });
+}
+
+function initGgzWidgets(root) {
+    const fmt = (z, stellen = 4) => z.toFixed(stellen).replace(".", ",");
+    // Verdeckte Wahrscheinlichkeit der Reißzwecke: je Seitenaufruf fest, zwischen 0,55 und 0,70.
+    const pReisszwecke = Math.round((0.55 + Math.random() * 0.15) * 100) / 100;
+
+    root.querySelectorAll(".ggz-widget").forEach((widget) => {
+        if (widget.dataset.bound === "true") return;
+        widget.dataset.bound = "true";
+
+        const select = widget.querySelector(".ggz-experiment");
+        const plusButtons = [...widget.querySelectorAll(".ggz-plus")];
+        const neuButton = widget.querySelector(".ggz-neu");
+        const resetButton = widget.querySelector(".ggz-reset");
+        const zeigeP = widget.querySelector(".ggz-zeigeP");
+        const info = widget.querySelector(".ggz-info");
+        const plot = widget.querySelector(".ggz-plot");
+        if (!select || !plot) return;
+
+        let reihen = [[]];
+
+        const experiment = () => GGZ_EXPERIMENTE[select.value] || GGZ_EXPERIMENTE.wuerfel;
+        const wahrscheinlichkeit = () => experiment().p ?? pReisszwecke;
+        const pText = () => experiment().pText ?? fmt(pReisszwecke, 2);
+
+        function render() {
+            const exp = experiment();
+            const p = wahrscheinlichkeit();
+            const aktiv = reihen[reihen.length - 1];
+            const n = aktiv.length;
+
+            if (info) {
+                if (n === 0) {
+                    info.innerHTML = `Reihe ${reihen.length}: noch keine Durchführung. Starte mit „+10“.`;
+                } else {
+                    const treffer = aktiv[n - 1];
+                    let text = `<strong>Reihe ${reihen.length}:</strong> n = ${n}, Treffer „${exp.treffer}“: ${treffer}, `
+                        + `relative Häufigkeit h<sub>n</sub> = ${fmt(treffer / n)}`;
+                    if (zeigeP.checked) {
+                        const erwartet = n * p;
+                        const abw = treffer - erwartet;
+                        text += `<br>Wahrscheinlichkeit p = ${pText()}`
+                            + `<br>erwartete Treffer n·p ≈ ${fmt(erwartet, 1)}, Abweichung der Trefferzahl: ${abw >= 0 ? "+" : "−"}${fmt(Math.abs(abw), 1)}`
+                            + `<br>Abweichung der relativen Häufigkeit: ${fmt(Math.abs(treffer / n - p))}`;
+                    } else if (exp.verdeckt) {
+                        text += "<br>Die Wahrscheinlichkeit ist verdeckt. Schätze sie und decke sie dann auf.";
+                    }
+                    if (n >= GGZ_MAX_N) text += `<br>Höchstens ${GGZ_MAX_N} Durchführungen je Reihe.`;
+                    info.innerHTML = text;
+                }
+            }
+
+            const fig = buildGgzFigure({ reihen, p: zeigeP.checked ? p : null, treffer: exp.treffer });
+            plotlyRender(plot, fig.data, fig.layout);
+        }
+
+        function durchfuehren(anzahl) {
+            const p = wahrscheinlichkeit();
+            const aktiv = reihen[reihen.length - 1];
+            let treffer = aktiv.length ? aktiv[aktiv.length - 1] : 0;
+            const ziel = Math.min(GGZ_MAX_N, aktiv.length + anzahl);
+            while (aktiv.length < ziel) {
+                if (Math.random() < p) treffer += 1;
+                aktiv.push(treffer);
+            }
+            render();
+        }
+
+        function neueReihe() {
+            if (reihen[reihen.length - 1].length === 0) return;
+            reihen.push([]);
+            if (reihen.length > GGZ_MAX_REIHEN) reihen = reihen.slice(-GGZ_MAX_REIHEN);
+            render();
+        }
+
+        function zuruecksetzen() {
+            reihen = [[]];
+            render();
+        }
+
+        plusButtons.forEach((button) => {
+            button.addEventListener("click", () => durchfuehren(parseInt(button.dataset.anzahl, 10) || 10));
+        });
+        neuButton?.addEventListener("click", neueReihe);
+        resetButton?.addEventListener("click", zuruecksetzen);
+        zeigeP?.addEventListener("change", render);
+        select.addEventListener("change", () => {
+            zeigeP.checked = !experiment().verdeckt;
+            zuruecksetzen();
+        });
+
+        zeigeP.checked = !experiment().verdeckt;
+        render();
     });
 }
 
@@ -1665,6 +1761,7 @@ export function initSkriptVisuals(root) {
     initOekonomischeFunktionenWidgets(root);
     initVennWidgets(root);
     initHypothesentestWidgets(root);
+    initGgzWidgets(root);
 
     /* ---- Venn-Diagramme (statisch) ---- */
     root.querySelectorAll(".venn-auto").forEach((div) => {

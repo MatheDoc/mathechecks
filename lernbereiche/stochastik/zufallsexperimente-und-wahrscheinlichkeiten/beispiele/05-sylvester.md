@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/beispiele/04-sylvester.html
+permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/beispiele/05-sylvester.html
 ---
 Gegeben seien $P(A)=0{,}3$, $P(A\cap B)=0{,}2$ und $P(A\cup B)=0{,}5$. Gesucht ist $P(B)$. Wir berechnen mit dem Satz von Sylvester
 

@@ -20,7 +20,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet der Satz von der Gegenwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Eine Reißzwecke landet bei 200 Würfen 124-mal mit der Spitze nach oben. Welcher Schätzwert ergibt sich für die Wahrscheinlichkeit von „Spitze oben“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=1-P(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}62\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=1+P(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(124\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit zu 1 addiert</p>]]></text>
+        <text><![CDATA[<p>Absolute statt relative Häufigkeit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=P(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}38\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereignis und Gegenereignis gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Relative Häufigkeit des Gegenereignisses</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=-P(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(1{,}24\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das Vorzeichen geändert</p>]]></text>
+        <text><![CDATA[<p>Durch 100 statt durch 200 geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}3\). Wie groß ist \(P(\overline{A})\)?</p>]]></text>
+      <text><![CDATA[<p>Was besagt das empirische Gesetz der großen Zahlen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>Bei vielen Versuchen stabilisiert sich die relative Häufigkeit.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>Bei vielen Versuchen gleichen sich Treffer und Nieten aus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ereigniswahrscheinlichkeit unverändert übernommen</p>]]></text>
+        <text><![CDATA[<p>Ausgleichsvorstellung statt Stabilisierung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}3\)</p>]]></text>
+      <text><![CDATA[<p>Nach vielen Versuchen gilt \(h_n = p\) exakt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit zu 1 addiert</p>]]></text>
+        <text><![CDATA[<p>Ungefähre Stabilisierung mit exakter Gleichheit verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>Die Trefferzahl weicht immer weniger von \(n\cdot p\) ab.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das Vorzeichen geändert</p>]]></text>
+        <text><![CDATA[<p>Absolute statt relative Abweichung</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,113 +126,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(\overline{A})=0{,}15\). Wie groß ist \(P(A)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}85\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit unverändert übernommen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}15\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit zu 1 addiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}0225\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit quadriert</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet der Satz von Sylvester?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=P(A)+P(B)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Doppelt gezählte Schnittmenge nicht abgezogen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=P(A)\cdot P(B)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vereinigung durch ein Produkt berechnet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=P(A\cap B)-P(A)-P(B)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen und Reihenfolge vollständig vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-05</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}3\), \(P(B)=0{,}4\) und \(P(A\cap B)=0{,}2\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Münze zeigt fünfmal hintereinander Zahl. Wie groß ist die Wahrscheinlichkeit für Kopf beim nächsten Wurf?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -262,21 +156,127 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>größer als \(0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge nicht abgezogen</p>]]></text>
+        <text><![CDATA[<p>Spielerfehlschluss: Ausgleich erwartet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
+      <text><![CDATA[<p>kleiner als \(0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge addiert statt abgezogen</p>]]></text>
+        <text><![CDATA[<p>Serie als Trend gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}24\)</p>]]></text>
+      <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle drei Werte multipliziert</p>]]></text>
+        <text><![CDATA[<p>Ausgleich als sicher angenommen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Zwei Versuchsreihen schätzen dieselbe Wahrscheinlichkeit: Reihe 1 mit 30, Reihe 2 mit 3000 Würfen. Welche ist verlässlicher?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Reihe 2</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Reihe 1</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kleine Stichprobe für genauer gehalten</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>beide gleich</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Versuchsanzahl nicht berücksichtigt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>keine von beiden</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Schätzen aus Daten grundsätzlich abgelehnt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-05</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Ein fairer Würfel wird 600-mal geworfen. Mit wie vielen Sechsen ist ungefähr zu rechnen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(100\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Augenzahl statt Anzahl</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(60\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Durch 10 statt durch 6 geteilt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(500\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Anzahl der Nicht-Sechsen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}3\), \(P(A\cap B)=0{,}2\) und \(P(A\cup B)=0{,}5\). Wie groß ist \(P(B)\)?</p>]]></text>
+      <text><![CDATA[<p>Ein fairer Würfel wird 600-mal geworfen. Welche Aussage über die Anzahl der Sechsen ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Sie liegt ungefähr bei 100, aber selten genau bei 100.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>Sie beträgt genau 100.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>P(A) beim Umstellen addiert statt subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Erwarteten Wert als sicher angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>Sie beträgt mindestens 100.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge von P(A) abgezogen</p>]]></text>
+        <text><![CDATA[<p>Erwarteten Wert als Untergrenze gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>Sie kann nicht vorhergesagt werden, auch nicht ungefähr.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle gegebenen Werte addiert</p>]]></text>
+        <text><![CDATA[<p>Gesetz der großen Zahlen ignoriert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A)=0{,}5\), \(P(B)=0{,}4\) und \(P(A\cup B)=0{,}7\). Wie groß ist \(P(A\cap B)\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Würfel zeigt bei 10 Würfen 4 Sechsen. Was folgt daraus?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>Nichts Sicheres, 10 Würfe sind zu wenige.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
+      <text><![CDATA[<p>Der Würfel ist sicher gezinkt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelwahrscheinlichkeiten nur addiert</p>]]></text>
+        <text><![CDATA[<p>Kurze Reihe überbewertet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\text{Sechs})=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vereinigung von P(B) abgezogen</p>]]></text>
+        <text><![CDATA[<p>Relative Häufigkeit einer kurzen Reihe als Wahrscheinlichkeit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}28\)</p>]]></text>
+      <text><![CDATA[<p>Jetzt kommen weniger Sechsen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>P(B) und Vereinigung multipliziert</p>]]></text>
+        <text><![CDATA[<p>Ausgleichsvorstellung</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für disjunkte Ereignisse gilt \(P(A\cap B)=0\). Wie vereinfacht sich der Satz von Sylvester?</p>]]></text>
+      <text><![CDATA[<p>Bei 1000 Würfen tritt ein Ereignis 350-mal ein. Mit wie vielen Treffern ist bei 200 weiteren Würfen etwa zu rechnen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=P(A)+P(B)\)</p>]]></text>
+      <text><![CDATA[<p>\(70\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=P(A)\cdot P(B)\)</p>]]></text>
+      <text><![CDATA[<p>\(35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addition durch Multiplikation ersetzt</p>]]></text>
+        <text><![CDATA[<p>Mit 100 statt 200 Würfen gerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(350\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leere Schnittmenge fälschlich auf die Vereinigung übertragen</p>]]></text>
+        <text><![CDATA[<p>Bisherige Trefferzahl übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)=P(A)-P(B)\)</p>]]></text>
+      <text><![CDATA[<p>\(130\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Grundlage eine Differenz gebildet</p>]]></text>
+        <text><![CDATA[<p>Mit der Gegenwahrscheinlichkeit gerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum wird im Satz von Sylvester \(P(A\cap B)\) abgezogen?</p>]]></text>
+      <text><![CDATA[<p>Mit wachsender Wurfanzahl \(n\): Was passiert typischerweise mit der Abweichung der Trefferzahl von \(n\cdot p\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Schnittmenge wurde in \(P(A)+P(B)\) doppelt gezählt</p>]]></text>
+      <text><![CDATA[<p>Sie wird absolut größer, relativ kleiner.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Schnittmenge ist immer unmöglich</p>]]></text>
+      <text><![CDATA[<p>Sie wird absolut kleiner.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge fälschlich immer als leer angesehen</p>]]></text>
+        <text><![CDATA[<p>Relative mit absoluter Abweichung verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Schnittmenge ist stets größer als die Vereinigung</p>]]></text>
+      <text><![CDATA[<p>Sie bleibt gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größenbeziehung von Schnitt und Vereinigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Wachstum der Versuchsanzahl ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Damit das Ergebnis immer \(0\) wird</p>]]></text>
+      <text><![CDATA[<p>Sie wird zu null.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zweck der Korrektur falsch gedeutet</p>]]></text>
+        <text><![CDATA[<p>Stabilisierung als exakte Übereinstimmung gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ausdruck beschreibt die Wahrscheinlichkeit, dass genau eines von \(A\) und \(B\) eintritt?</p>]]></text>
+      <text><![CDATA[<p>Was bezeichnet \(h_n\) bei \(n\) Durchführungen eines Zufallsexperiments?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)-P(A\cap B)\)</p>]]></text>
+      <text><![CDATA[<p>Anteil der Durchführungen mit Treffer</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
+      <text><![CDATA[<p>Anzahl der Treffer</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur gemeinsames Eintreten gewählt</p>]]></text>
+        <text><![CDATA[<p>Absolute statt relative Häufigkeit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)+P(B)\)</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für einen Treffer</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge doppelt mitgezählt</p>]]></text>
+        <text><![CDATA[<p>Beobachtung mit Modell verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1-P(A\cup B)\)</p>]]></text>
+      <text><![CDATA[<p>Anzahl der Durchführungen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit für keines der Ereignisse gewählt</p>]]></text>
+        <text><![CDATA[<p>Versuchsanzahl statt Häufigkeit</p>]]></text>
       </feedback>
     </answer>
   </question>

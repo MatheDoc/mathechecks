@@ -1,0 +1,33 @@
+{% comment %}
+Gesetz der großen Zahlen: Versuchsreihen simulieren, relative Häufigkeit über der Anzahl der Durchführungen.
+Parameter: id (Pflicht bei mehreren Widgets), experiment ("muenze", "wuerfel", "reisszwecke"; Standard "wuerfel").
+Logik: assets/js/modules/skript-visuals.js, Builder: assets/js/visuals/gesetz-grosse-zahlen.js
+{% endcomment %}
+{% assign ggz_exp = include.experiment | default: "wuerfel" %}
+<div class="skript-widget ggz-widget"{% if include.id %} id="{{ include.id | escape }}"{% endif %} data-experiment="{{ ggz_exp }}">
+    <div class="widget-controls">
+        <div class="widget-row">
+            <label>Experiment</label>
+            <select class="ggz-experiment">
+                <option value="muenze"{% if ggz_exp == "muenze" %} selected{% endif %}>Münze (Treffer: Kopf)</option>
+                <option value="wuerfel"{% if ggz_exp == "wuerfel" %} selected{% endif %}>Würfel (Treffer: Sechs)</option>
+                <option value="reisszwecke"{% if ggz_exp == "reisszwecke" %} selected{% endif %}>Reißzwecke (Treffer: Spitze oben)</option>
+            </select>
+        </div>
+        <div class="widget-actions">
+            <button type="button" class="widget-button ggz-plus" data-anzahl="10">+10</button>
+            <button type="button" class="widget-button ggz-plus" data-anzahl="100">+100</button>
+            <button type="button" class="widget-button ggz-plus" data-anzahl="1000">+1000</button>
+            <button type="button" class="widget-button ggz-neu">Neue Reihe</button>
+            <button type="button" class="widget-button ggz-reset">Zurücksetzen</button>
+        </div>
+        <div class="widget-row">
+            <label><input type="checkbox" class="ggz-zeigeP"> Wahrscheinlichkeit einblenden (rot gestrichelt)</label>
+        </div>
+        <div class="widget-info ggz-info" aria-live="polite"></div>
+    </div>
+
+    <div class="widget-outputs">
+        <div class="ggz-plot diagramm"></div>
+    </div>
+</div>

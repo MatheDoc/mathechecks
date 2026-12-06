@@ -19,6 +19,7 @@ _LATEX = {
     "pnb": r"P(\overline{B})",
     "pab": r"P(A\cap B)",
     "paub": r"P(A\cup B)",
+    "pnanb": r"P(\overline{A}\cap\overline{B})",
 }
 
 _ANCHOR3_OPTS = [
@@ -26,13 +27,6 @@ _ANCHOR3_OPTS = [
     ("pa", "pb", "paub"),
     ("pa", "pab", "paub"),
     ("pb", "pab", "paub"),
-]
-
-_QUESTION_PAIRS = [
-    ("pnb", "paub"),
-    ("pna", "pab"),
-    ("pnb", "pab"),
-    ("pna", "pb"),
 ]
 
 
@@ -43,19 +37,24 @@ def _latex_decimal(value: float) -> str:
 
 def _percent_text(value: float) -> str:
     text = f"{value * 100:.2f}".rstrip("0").rstrip(".")
-    return text.replace(".", ",") + "%"
+    return text.replace(".", ",") + " %"
 
 
 def _given_text(key: str, value: float, scenario, rng: random.Random) -> str:
     if rng.random() < 0.4:
-        return f"die Wahrscheinlichkeit, dass {scenario.prob_texts[key]}, {_percent_text(value)} betraegt"
-    return f"$ {_LATEX[key]} $$ = $$ {_latex_decimal(value)} $"
+        return f"die Wahrscheinlichkeit, dass {scenario.prob_texts[key]}, {_percent_text(value)} beträgt"
+    return f"$ {_LATEX[key]} = {_latex_decimal(value)} $"
 
 
 def _question_text(key: str, scenario, rng: random.Random) -> str:
     if rng.random() < 0.5:
         return f"die Wahrscheinlichkeit, dass {scenario.prob_texts[key]}."
     return f"$ {_LATEX[key]} $."
+
+
+# Gefragt wird immer die fehlende der vier Sylvester-Größen und eine Gegenwahrscheinlichkeit.
+_SYLVESTER_KEYS = ("pa", "pb", "pab", "paub")
+_GEGEN_KEYS = ("pna", "pnb", "pnanb")
 
 
 class SylvesterGenerator(TaskGenerator):
@@ -75,7 +74,8 @@ class SylvesterGenerator(TaskGenerator):
             g1 = _given_text(anchor_keys[1], probs[anchor_keys[1]], scenario, rng)
             g2 = _given_text(anchor_keys[2], probs[anchor_keys[2]], scenario, rng)
 
-            q1, q2 = rng.choice(_QUESTION_PAIRS)
+            q1 = next(k for k in _SYLVESTER_KEYS if k not in anchor_keys)
+            q2 = rng.choice(_GEGEN_KEYS)
 
             einleitung = (
                 ab_intro(scenario)

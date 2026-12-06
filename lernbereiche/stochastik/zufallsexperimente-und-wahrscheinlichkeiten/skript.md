@@ -1,7 +1,7 @@
-﻿---
+---
 layout: module
 title: "Zufallsexperimente und Wahrscheinlichkeiten erklärt – mit Beispielen"
-description: "Zufallsexperimente und Wahrscheinlichkeiten erklärt: Laplace-Experimente, relative Häufigkeiten, Axiome von Kolmogorov und Venn-Diagramme."
+description: "Zufallsexperimente und Wahrscheinlichkeiten erklärt: Ereignisse in Mengenschreibweise, Laplace-Regel, relative Häufigkeiten, Gesetz der großen Zahlen, Satz von Sylvester und Venn-Diagramme."
 page_context: Lernbereich
 nav: dashboard
 body_class: page-module
@@ -12,231 +12,215 @@ gebiet: stochastik
 permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/skript.html
 ---
 
-# Zufallsexperimente und Wahrscheinlichkeiten: von Laplace bis Kolmogorov
+# Zufallsexperimente und Wahrscheinlichkeiten: Ereignisse, Häufigkeiten, Rechenregeln
 
 ## Einführung
 
-In der Stochastik befassen wir uns mit der Berechnung von Wahrscheinlichkeiten. Um diese präzise und eindeutig zu beschreiben, bedienen wir uns der Sprache der Mengenlehre. Eine Menge ist eine Zusammenfassung einzelner Elemente.
+Bei einem Brettspiel fehlen dir noch fünf Felder bis zum Ziel. Du kommst also an, wenn du eine Zahl größer als $4$ würfelst. Wie sicher kannst du dir sein? Der Wurf ist ein **Zufallsexperiment**: ein Vorgang unter festgelegten Bedingungen, dessen Ausgang man nicht vorhersagen kann. Die möglichen Ausgänge heißen **Ergebnisse**, zusammen bilden sie die **Ergebnismenge**
 
-### Beispiele: Einfache Mengen
+$$
+\Omega=\lbrace 1,2,3,4,5,6\rbrace
+$$
 
-- Die Menge der besten Schulfächer: $ S=\\{\text{Mathe}, \text{Physik}\\} $
-- Die Menge der natürlichen Zahlen: $ N=\\{1, 2, 3, \ldots\\} $
-- Die Menge der beliebtesten Fußballmannschaften: $ F=\\{\text{FC Bayern München}\\} $
-- Die Menge der Würfelergebnisse: $ W=\\{1, 2, 3, 4, 5, 6\\} $
-- Die Menge der Ergebnisse eines Münzwurfs: $ M=\\{K, Z\\} $
+(lies: Omega). Von den sechs Ergebnissen bringen dich zwei ins Ziel, nämlich $5$ und $6$. Bei einem fairen Würfel ist jedes Ergebnis gleich wahrscheinlich, die Wahrscheinlichkeit beträgt also $\frac{2}{6}=\frac{1}{3}$.
 
-### Grundbegriffe
+Nicht jede Wahrscheinlichkeit lässt sich so abzählen. An einer Schule wurden alle $400$ Schülerinnen und Schüler befragt, ob sie mit dem Fahrrad zur Schule kommen und ob ihr Schulweg länger als $5\,\text{km}$ ist. Wie wahrscheinlich ist es, dass eine zufällig ausgewählte Person mit dem Fahrrad kommt? Hier stammt die Wahrscheinlichkeit aus beobachteten Häufigkeiten.
 
-- Die Elemente einer Menge werden häufig geeignet abgekürzt.
-- Die Elemente einer Menge werden immer in geschweiften Klammern $\\{…\\}$ angegeben.
-- Die leere Menge enthält keine Elemente und wird mit $\emptyset$ bezeichnet.
-- Liegen alle Elemente einer Menge $A$ auch in einer Menge $X$, so ist $A$ eine Teilmenge von $X$. Wir schreiben auch $A \subset X$.
-- Beispiel: Die Menge $X = \\{1, 3, 4, 6, 8\\}$ hat die Teilmenge $A = \\{3, 6\\}$.
-- Beispiel: Die Menge einer Spielgruppe von Kindern ist
+In beiden Situationen braucht man eine genaue Sprache: Welche Ergebnisse gehören zu einer Aussage, was bedeuten „und“, „oder“ und „nicht“, und wie rechnet man damit? Diese Sprache ist die Grundlage aller weiteren Themen der Stochastik.
 
-  $$
-  X = \{\text{Tobias},  \text{Jessica},  \text{Achmed},  \text{Lydia}\}.
-  $$
+## Ereignisse beschreiben
 
-  Dann ist die Teilmenge der Mädchen $A = \\{\text{Jessica},  \text{Lydia}\\}$.
+Aussagen über den Ausgang eines Zufallsexperiments werden als Mengen von Ergebnissen geschrieben. So lassen sie sich eindeutig vergleichen und verknüpfen.
 
-- Ist $A$ eine Teilmenge von $X$, so bilden alle Elemente von $X$, die nicht in $A$ liegen, das Komplement von $A$. Das Komplement von $A$ wird mit $\overline{A}$ bezeichnet.
-- Beispiel: Für $X = \\{1, 3, 4, 6, 8\\}$ und der Teilmenge $A = \\{3, 6\\}$ ist das Komplement $\overline{A} = \\{1, 4, 8\\}$.
-- Beispiel: Für
+### Ereignisse in Text, Symbol und Mengenschreibweise
 
-  $$
-  X = \{\text{Tobias},  \text{Jessica},  \text{Achmed},  \text{Lydia}\}
-  $$
+Beim Brettspiel interessiert nicht das einzelne Ergebnis, sondern eine Aussage wie „Die Augenzahl ist größer als $4$“. Eine solche Aussage heißt **Ereignis**. Mathematisch ist ein Ereignis eine Teilmenge der Ergebnismenge: Es besteht aus allen Ergebnissen, für die die Aussage zutrifft. Das Ereignis **tritt ein**, wenn das Experiment eines dieser Ergebnisse liefert.
 
-  und der Teilmenge der Mädchen $A = \\{\text{Jessica},  \text{Lydia}\\}$ ist das Komplement die Teilmenge der Jungen $\overline{A} = \\{\text{Tobias}, \text{Achmed}\\}$.
+Ein Ereignis lässt sich auf drei Arten angeben:
 
+- **textuell:** $A$: „Die Augenzahl ist größer als $4$.“
+- **symbolisch:** mit einem Buchstaben, hier $A$, und mit Verknüpfungen wie $\overline{A}$ oder $A\cap B$,
+- **in aufzählender Mengenschreibweise:** $A=\lbrace 5,6\rbrace$. Die Elemente stehen in geschweiften Klammern, jedes nur einmal, die Reihenfolge spielt keine Rolle.
 
+Ein Ereignis kann aus mehreren Ergebnissen bestehen, aus einem einzigen (dann heißt es **Elementarereignis**, z. B. $\lbrace 6\rbrace$) oder aus gar keinem. Die leere Menge $\emptyset$ ist das **unmögliche Ereignis**, etwa „Die Augenzahl ist $7$“. Die ganze Ergebnismenge $\Omega$ ist das **sichere Ereignis**, etwa „Die Augenzahl liegt zwischen $1$ und $6$“.
 
-### Mengenoperationen
+**Verknüpfungen:** Mit dem zweiten Ereignis $B$: „Die Augenzahl ist gerade“, also $B=\lbrace 2,4,6\rbrace$, entstehen neue Ereignisse:
 
-Sind $A$ und $B$ Teilmengen einer Menge $X$, so entstehen durch Vereinigungen, Durchschnitte und Komplemente neue Teilmengen. 
+| Text | Symbol | Name | Menge |
+| --- | --- | --- | --- |
+| Die Augenzahl ist nicht größer als $4$. | $\overline{A}$ | Gegenereignis von $A$ | $\lbrace 1,2,3,4\rbrace$ |
+| Die Augenzahl ist größer als $4$ **und** gerade. | $A\cap B$ | Schnitt von $A$ und $B$ | $\lbrace 6\rbrace$ |
+| Die Augenzahl ist größer als $4$ **oder** gerade. | $A\cup B$ | Vereinigung von $A$ und $B$ | $\lbrace 2,4,5,6\rbrace$ |
+| Die Augenzahl ist **weder** größer als $4$ **noch** gerade. | $\overline{A}\cap\overline{B}$ | | $\lbrace 1,3\rbrace$ |
+| Die Augenzahl ist **entweder** größer als $4$ **oder** gerade. | $(A\cap\overline{B})\cup(\overline{A}\cap B)$ | | $\lbrace 2,4,5\rbrace$ |
 
-Wir betrachten einen Würfelwurf und die Menge $X$ aller möglichen Ergebnisse: $X=\\{1, 2, 3, 4, 5, 6\\}$. Nun können wir verschiedene Mengen von Ergebnissen beschreiben, z.B.:
+Das Gegenereignis $\overline{A}$ enthält alle Ergebnisse aus $\Omega$, die nicht in $A$ liegen. Das „oder“ der Mathematik ist einschließend: $A\cup B$ tritt auch ein, wenn beide Aussagen zutreffen, die $6$ gehört also dazu. Soll genau eine der beiden Aussagen zutreffen, sagt man „entweder … oder“.
 
-| Textuelle Beschreibung                | Symbol         | Operation                    | Mengenschreibweise |
-| ------------------------------------- | -------------- | ---------------------------- | ------------------ |
-| Eine Zahl ist durch 2 teilbar.        | $A$            |                              | $\\{2, 4, 6\\}$    |
-| Eine Zahl ist durch 3 teilbar.        | $B$            |                              | $\\{3, 6\\}$       |
-| Eine Zahl ist durch 2 oder 3 teilbar. | $A \cup B$     | Vereinigung von $A$ und $B$  | $\\{2, 3, 4, 6\\}$ |
-| Eine Zahl ist durch 2 und 3 teilbar.  | $A \cap B$     | Durchschnitt von $A$ und $B$ | $\\{6\\}$          |
-| Eine Zahl ist nicht durch 2 teilbar.  | $\overline{A}$ | Komplement von $A$           | $\\{1, 3, 5\\}$    |
-| Eine Zahl ist nicht durch 3 teilbar.  | $\overline{B}$ | Komplement von $B$           | $\\{1, 2, 4, 5\\}$ |
+**Übersetzen in alle Richtungen:** Aus dem Text erhält man die Menge, indem man jedes Ergebnis einzeln prüft. Umgekehrt beschreibt man eine Menge in Worten, indem man nach der gemeinsamen Eigenschaft ihrer Elemente sucht: $\lbrace 1,3\rbrace$ enthält genau die ungeraden Zahlen, die nicht größer als $4$ sind. Für die symbolische Form zerlegt man den Text in Teilaussagen und übersetzt „nicht“ mit dem Querstrich, „und“ mit $\cap$ und „oder“ mit $\cup$.
 
-Elemente werden nicht doppelt aufgeführt. Für die Vereinigung von $A=\\{2, 4, 6\\}$ und $B=\\{3, 6\\}$ schreiben wir $\\{2, 3, 4, 6\\}$ und nicht $\\{2, 3, 4, 6, 6\\}$ (obwohl es formal nicht verkehrt wäre).
+**Verneinung von „und“ und „oder“:** „Die Augenzahl ist nicht größer als $4$ und gerade“ ist mehrdeutig. Gemeint sein kann $\overline{A}\cap B=\lbrace 2,4\rbrace$ oder $\overline{A\cap B}$, also „nicht beides zugleich“. Für die Verneinung einer Verknüpfung gelten die **Regeln von de Morgan**:
 
-Mit Hilfe dieser Operationen, lassen sich weitere Mengen beschreiben, z.B.:
+$$
+\overline{A\cap B}=\overline{A}\cup\overline{B}, \qquad \overline{A\cup B}=\overline{A}\cap\overline{B}.
+$$
 
-- Eine Zahl ist weder durch 2 noch durch 3 teilbar: $\overline{A}\cap{\overline{B}}=\\{1, 5\\}$
-- Eine Zahl ist entweder durch 2 oder durch 3 teilbar (aber eben nicht durch 2 und 3): $(A\cap\overline{B}) \cup (\overline{A}\cap B)=\\{2, 3, 4\\}$
+„Nicht beides“ heißt „mindestens eines nicht“, und „nicht eines von beiden“ heißt „weder … noch“. Im Beispiel ist $\overline{A\cup B}=\lbrace 1,3\rbrace$, dieselbe Menge wie in der Zeile „weder … noch“ der Tabelle.
 
+Typische Fehler:
+
+- „$\overline{A}$ ist das Gegenteil von $A$, also ‚Die Augenzahl ist kleiner als $4$‘.“ Stimmt das? Nein. Das Gegenereignis von „größer als $4$“ ist „nicht größer als $4$“, also „höchstens $4$“. Die $4$ gehört dazu.
+- „Bei $A\cup B$ steht die $6$ zweimal in der Menge.“ Stimmt das? Nein. Jedes Ergebnis wird nur einmal aufgeführt: $A\cup B=\lbrace 2,4,5,6\rbrace$.
 
 {% include check-anker.html nummer="1" %}
 
-### Weitere Rechenregeln
+## Wahrscheinlichkeiten
 
-Es seien $A$ und $B$ Teilmengen einer Menge $X$. Dann gelten die folgenden weiteren Rechenregeln:
+Eine Wahrscheinlichkeit misst, wie stark man mit dem Eintreten eines Ereignisses rechnen kann. Sie lässt sich aus gleich wahrscheinlichen Ergebnissen oder aus beobachteten Häufigkeiten gewinnen.
 
-| Aussage                                                | Bedeutung                                                                                      |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| $A \cap \overline{A} = \emptyset$                      | Es gibt kein Element, das in $A$ liegt und in $\overline{A}$.                                  |
-| $A \cup \overline{A} = X$                              | Jedes Element liegt in $A$ oder in $\overline{A}$.                                             |
-| $\overline{\overline{A}} = A$                          | Doppelte Verneinung.                                                                           |
-| $A = (A \cap B) \cup (A \cap \overline{B})$            | $A$ wird zerlegt in einen Teil, der in $B$ liegt, und einen Teil, der in $\overline{B}$ liegt. |
-| $\overline{A} \cup \overline{B} = \overline{A \cap B}$ | Gesetz von de Morgan                                                                           |
-| $\overline{A} \cap \overline{B} = \overline{A \cup B}$ | Gesetz von de Morgan                                                                           |
+### Wahrscheinlichkeiten in Symbolsprache
 
+Eine Wahrscheinlichkeitsverteilung $P$ ordnet jedem Ereignis eine Zahl zwischen $0$ und $1$ zu. $P(A)$ ist die Wahrscheinlichkeit des Ereignisses $A$. Je näher sie an $1$ liegt, desto eher rechnet man mit $A$. Das sichere Ereignis hat die Wahrscheinlichkeit $1$, das unmögliche die Wahrscheinlichkeit $0$.
 
+In Sachaufgaben sind die Ereignisse meist Aussagen über eine zufällig ausgewählte Person oder einen zufällig ausgewählten Fall. Bei der Schulbefragung aus der Einführung wird eine Person zufällig ausgewählt, und es sei
 
+- $A$: Die Person kommt mit dem Fahrrad zur Schule.
+- $B$: Der Schulweg der Person ist länger als $5\,\text{km}$.
 
-### Exkurs: Das Russellsche Paradoxon
+Die Symbole $A$, $\overline{A}$, $A\cap B$ und $A\cup B$ beschreiben Ereignisse, also Aussagen. Erst $P(\ldots)$ macht daraus eine Zahl. Beim Übersetzen in Worte bleibt die Struktur erhalten: Der Querstrich wird zu „nicht“, $\cap$ zu „und“, $\cup$ zu „oder“.
 
-Der Mengenbegriff erscheint zunächst klar und einfach: Eine Menge ist eine Zusammenfassung von verschiedenen Objekten. Doch wenn wir genauer hinschauen, können Widersprüche auftreten.
-Ein bekanntes Beispiel ist das Russellsche Paradoxon:
+| Symbol | Bedeutung im Sachzusammenhang: die Wahrscheinlichkeit, dass die Person … |
+| --- | --- |
+| $P(\overline{A})$ | nicht mit dem Fahrrad kommt |
+| $P(A\cap\overline{B})$ | mit dem Fahrrad kommt und einen Schulweg von höchstens $5\,\text{km}$ hat |
+| $P(A\cup B)$ | mit dem Fahrrad kommt oder einen Schulweg von mehr als $5\,\text{km}$ hat |
+| $P(\overline{A}\cap\overline{B})$ | weder mit dem Fahrrad kommt noch einen Schulweg von mehr als $5\,\text{km}$ hat |
+| $P(\overline{A}\cup\overline{B})$ | nicht mit dem Fahrrad kommt oder einen Schulweg von höchstens $5\,\text{km}$ hat |
+| $P(A\cap\overline{B})+P(\overline{A}\cap B)$ | entweder mit dem Fahrrad kommt oder einen Schulweg von mehr als $5\,\text{km}$ hat, aber nicht beides |
 
-Wir betrachten die Menge $M$, die alle Mengen enthält, die sich nicht selbst enthalten.
-Nun stellen wir die Frage: Enthält $M$ sich selbst?
+Die letzte Zeile zeigt, dass auch Summen von Wahrscheinlichkeiten eine Bedeutung haben: Die beiden Ereignisse schließen sich aus, ihre Wahrscheinlichkeiten werden addiert. Dieselbe Wahrscheinlichkeit lässt sich auch als $P(A\cup B)-P(A\cap B)$ schreiben: alle, auf die mindestens eine Aussage zutrifft, ohne die, auf die beide zutreffen.
 
-- Wenn ja, dann dürfte sie sich nicht enthalten (denn sie enthält ja nur Mengen, die sich nicht selbst enthalten).
-- Wenn nein, dann müsste sie sich enthalten (denn sie erfüllt ja die Bedingung, sich nicht selbst zu enthalten).
+**Sonderfall Gegenereignis:** Das Gegenteil von „Der Schulweg ist länger als $5\,\text{km}$“ ist „Der Schulweg ist höchstens $5\,\text{km}$ lang“, nicht „kürzer als $5\,\text{km}$“. Bei zwei Kategorien wie Fahrrad/kein Fahrrad darf man das Gegenteil direkt benennen, etwa „kommt ohne Fahrrad“.
 
-Beides führt zu einem Widerspruch.
-Dieses Paradoxon zeigt, dass der naive Mengenbegriff überarbeitet werden muss. Deshalb arbeiten Mathematiker heute mit exakteren, axiomatischen Grundlagen der Mengenlehre.
+Typische Fehler:
 
-## Zufallsexperimente
-
-In der Stochastik treffen wir Aussagen über (vermeintlich) zufällige Ausgänge von Vorgängen aus der alltäglichen Welt. Wir präzisieren:
-
-- Ein **Zufallsexperiment** ist ein Vorgang, der unter genau festgelegten Bedingungen durchgeführt wird und einen (vermeintlich) zufälligen Ausgang besitzt.
-- Die möglichen Ausgänge eines Zufallsexperiments werden **Ergebnisse** des Zufallsexperiments genannt.
-- Die einzelnen Ergebnisse werden zu der **Ergebnismenge** zusammengefasst. Die Ergebnismenge wird häufig mit $S$ oder $\Omega$ (lies: Omega) bezeichnet.
-- Ein **Ereignis** besteht aus mehreren Ergebnissen. Ereignisse sind also Teilmengen des Ergebnisraums. Ein Ereignis $A$ tritt ein, falls der Ausgang des Zufallsexperiments ein Ergebnis aus $A$ ist.
-- Ergebnisse werden auch **Elementarereignisse** genannt.
-- Das **Gegenereignis** eines Ereignisses $A$ wird mit $\overline{A}$ bezeichnet und enthält alle Ergebnisse, die nicht in $A$ liegen.
-- Das **sichere Ereignis** ist die gesamte Ergebnismenge, es tritt immer ein.
-- Das **unmögliche Ereignis** ist die leere Menge, es tritt nie ein.
-
-## Wahrscheinlichkeiten - Einführung
-
-Eine Wahrscheinlichkeitsverteilung $P$ ordnet jedem Ereignis eines Zufallsexperiments eine Zahl zwischen $0$ und $1$ zu. Diese Zahl heißt **Wahrscheinlichkeit**. Je näher die Wahrscheinlichkeit an $1$ liegt, desto eher erwarten wir das Ereignis; je näher sie an $0$ liegt, desto weniger erwarten wir es.
-
-Für ein endliches Zufallsexperiment gilt: Die Wahrscheinlichkeiten aller einzelnen Ergebnisse ergeben zusammen $1$. Die Wahrscheinlichkeit eines Ereignisses erhält man, indem man die Wahrscheinlichkeiten der Ergebnisse addiert, die zu diesem Ereignis gehören.
-
-### Wahrscheinlichkeiten sprachlich lesen
-
-Wahrscheinlichkeiten enthalten immer zwei Ebenen: den Sachzusammenhang und die Symbolsprache. Die Symbole $A$, $B$, $\overline{A}$, $A\cap B$ und $A\cup B$ beschreiben zuerst Ereignisse. Erst durch $P(\ldots)$ wird daraus eine Wahrscheinlichkeit.
-
-Bei einem Würfelwurf sei
-
-- $A$: Es wird eine Zahl größer als $4$ geworfen.
-- $B$: Es wird eine gerade Zahl geworfen.
-
-Dann bedeutet zum Beispiel:
-
-| Symbol | Bedeutung im Sachzusammenhang |
-|---|---|
-| $P(A)$ | Wahrscheinlichkeit, dass eine Zahl größer als $4$ geworfen wird |
-| $P(\overline{A})$ | Wahrscheinlichkeit, dass keine Zahl größer als $4$ geworfen wird |
-| $P(A\cap B)$ | Wahrscheinlichkeit, dass die geworfene Zahl größer als $4$ und gerade ist |
-| $P(A\cup B)$ | Wahrscheinlichkeit, dass die geworfene Zahl größer als $4$ oder gerade ist |
-| $P(A\cap\overline{B})+P(\overline{A}\cap B)$ | Wahrscheinlichkeit, dass genau eine der beiden Bedingungen erfüllt ist |
-
-Der nächste Check trainiert genau diese Übersetzung zwischen Text und Symbolsprache. Das zugehörige Beispiel nutzt denselben Aufgabentyp wie das Training: Zwei Ereignisse werden vorgegeben, und mehrere Wahrscheinlichkeitsausdrücke müssen im Sachzusammenhang gedeutet werden.
+- „$P(\overline{A}\cup\overline{B})$ ist die Wahrscheinlichkeit, dass die Person weder mit dem Fahrrad kommt noch einen langen Schulweg hat.“ Stimmt das? Nein. „Weder … noch“ ist $\overline{A}\cap\overline{B}$. $\overline{A}\cup\overline{B}$ bedeutet „nicht beides“: Es fehlt mindestens eine der beiden Eigenschaften.
+- „$P(A\cup B)$ ist die Wahrscheinlichkeit, dass genau eine der beiden Aussagen zutrifft.“ Stimmt das? Nein. Das mathematische „oder“ schließt den Fall ein, dass beide zutreffen.
 
 {% include check-anker.html nummer="2" %}
 
-### Beispiel: Buchstabenhäufigkeiten und Verschlüsselungen
+### Wahrscheinlichkeiten aus Häufigkeiten berechnen
 
-Relative Häufigkeiten können helfen, unbekannte Texte zu untersuchen. In deutschen Texten treten Buchstaben nicht gleich häufig auf: $E$ ist sehr häufig, $Q$, $X$ und $Y$ sind selten. Wenn ein Text mit einer **monoalphabetischen Substitution** verschlüsselt wurde, wird jeder Klartextbuchstabe immer durch denselben Geheimtextbuchstaben ersetzt. Die Häufigkeitsstruktur bleibt dadurch teilweise erhalten.
+Bei der Schulbefragung aus der Einführung ergaben sich folgende **absolute Häufigkeiten**:
 
-Eine Caesar-Verschlüsselung ist ein besonders einfacher Fall einer solchen Substitution: Alle Buchstaben werden um dieselbe Anzahl Stellen verschoben. Bei allgemeinen monoalphabetischen Substitutionen ist die Zuordnung beliebig, aber die Idee der Häufigkeitsanalyse bleibt ähnlich. Je länger der Geheimtext ist, desto eher lassen sich häufige Geheimtextbuchstaben mit typischen häufigen Buchstaben deutscher Texte vergleichen.
+| Gruppe | Anzahl |
+| --- | --- |
+| mit dem Fahrrad, Schulweg länger als $5\,\text{km}$ | $36$ |
+| mit dem Fahrrad, Schulweg höchstens $5\,\text{km}$ | $124$ |
+| ohne Fahrrad, Schulweg länger als $5\,\text{km}$ | $140$ |
+| ohne Fahrrad, Schulweg höchstens $5\,\text{km}$ | $100$ |
 
-{% include widgets/widget-monoalphabetische-substitution.html %}
-
-
-## Laplace-Experiment
-
-Ein Laplace-Experiment ist ein Zufallsexperiment, bei dem alle Ergebnisse gleich wahrscheinlich sind. Dann genügt es, passende Ergebnisse zu zählen:
-
-$$
-P(A) = \frac{\text{Anzahl der Ergebnisse in } A}{\text{Anzahl aller Ergebnisse}}
-$$
-
-Beim Würfelwurf ist das Ereignis $A$: „Es wird eine Primzahl geworfen.“ Dann gilt $A=\lbrace 2,3,5\rbrace$ und damit
+Die vier Gruppen überschneiden sich nicht und umfassen zusammen alle $400$ Befragten. Wird eine Person zufällig ausgewählt, so hat jede der $400$ Personen dieselbe Chance. Ein solches Zufallsexperiment mit gleich wahrscheinlichen Ergebnissen heißt **Laplace-Experiment**. Für jedes Ereignis $E$ gilt dann die **Laplace-Regel**:
 
 $$
-P(A)=\frac{3}{6}=\frac{1}{2}.
+P(E)=\frac{\text{Anzahl der Ergebnisse in } E}{\text{Anzahl aller Ergebnisse}}.
 $$
 
-Wichtig ist die Voraussetzung der Gleichwahrscheinlichkeit. Ein normaler Würfel wird als Laplace-Experiment modelliert; ein gezinkter Würfel nicht. Beim europäischen Roulette gibt es $37$ mögliche Felder, nämlich $0$ bis $36$. Wenn jedes Feld gleich wahrscheinlich ist, hat das Ereignis „Die Kugel landet auf einem roten Feld“ die Wahrscheinlichkeit $\frac{18}{37}$.
-
-{% include widgets/widget-roulette.html %}
-
-
-## Relative Häufigkeiten
-
-Wenn Wahrscheinlichkeiten nicht durch gleich wahrscheinliche Ergebnisse begründet werden können, werden sie oft aus Beobachtungsdaten geschätzt. Die **relative Häufigkeit** eines Ereignisses ist der Anteil der beobachteten Fälle, in denen das Ereignis eingetreten ist:
+Bei der Zufallsauswahl sind die Ergebnisse die Personen. Die Wahrscheinlichkeit ist deshalb genau die **relative Häufigkeit**, also der Anteil der Personen mit der gesuchten Eigenschaft:
 
 $$
-{} \text{relative Häufigkeit} = \frac{\text{absolute Häufigkeit des Ereignisses}}{\text{Gesamtanzahl der Beobachtungen}}
+\text{relative Häufigkeit}=\frac{\text{absolute Häufigkeit}}{\text{Gesamtanzahl}}.
 $$
 
-Beispiel: Wenn in einer Klasse $2$ von $20$ Schülerinnen und Schülern während einer Klausur unerlaubte Hilfsmittel verwenden, beträgt die relative Häufigkeit $\frac{2}{20}=0{,}1$, also $10\,\%$. Als Wahrscheinlichkeitsmodell gelesen bedeutet das: Für eine zufällig ausgewählte Person aus dieser Klasse wird das Ereignis mit Wahrscheinlichkeit $0{,}1$ erwartet.
+Das Vorgehen hat zwei Schritte: Zuerst bestimmt man, welche Gruppen zum Ereignis gehören, und addiert ihre Anzahlen. Dann teilt man durch die Gesamtanzahl. Für „kommt mit dem Fahrrad“ gehören die ersten beiden Gruppen dazu, es sind $160$ von $400$ Personen.
 
-In den Aufgaben zum nächsten Check sind absolute Häufigkeiten für mehrere Teilgruppen gegeben. Entscheidend ist dann, zuerst die passende absolute Häufigkeit des gesuchten Ereignisses zu bestimmen und sie anschließend durch die Gesamtanzahl zu teilen.
+**Signalwörter:** Bei „nicht“ zählen alle Gruppen, auf die die Eigenschaft nicht zutrifft. Bei „oder“ zählen alle Gruppen, auf die mindestens eine der Eigenschaften zutrifft, das sind hier drei der vier Gruppen. Bei „weder … noch“ bleibt nur die Gruppe übrig, auf die keine der beiden Eigenschaften zutrifft. Wer bei „oder“ die Personen mit Fahrrad ($160$) und die mit langem Schulweg ($176$) addiert, zählt die $36$ Personen, auf die beides zutrifft, doppelt.
+
+**Sonderfall Gesamtanzahl:** Ist die Gesamtanzahl nicht angegeben, ergibt sie sich als Summe der Anzahlen aller Gruppen. Das gelingt nur, wenn sich die Gruppen nicht überschneiden und niemand fehlt.
+
+**Gültigkeit:** Die Laplace-Regel setzt gleich wahrscheinliche Ergebnisse voraus. Bei einem fairen Würfel ist das sinnvoll, bei einem gezinkten nicht. Ebenso gilt die relative Häufigkeit aus der Befragung exakt nur für eine zufällige Auswahl aus genau diesen $400$ Personen. Für eine andere Schule ist sie nur ein Schätzwert.
+
+Typische Fehler:
+
+- „Gesucht ist die Wahrscheinlichkeit, dass eine Person mit dem Fahrrad kommt oder einen langen Schulweg hat. Dazu teilt man $36$ durch $400$.“ Stimmt das? Nein. $36$ Personen erfüllen beide Eigenschaften. Für „oder“ zählen alle drei Gruppen mit mindestens einer der Eigenschaften.
+- „Die Wahrscheinlichkeit ist $160$.“ Stimmt das? Nein. $160$ ist die absolute Häufigkeit. Eine Wahrscheinlichkeit liegt immer zwischen $0$ und $1$; hier ist sie $\frac{160}{400}=0{,}4$.
 
 {% include check-anker.html nummer="3" %}
 
-Das **Gesetz der großen Zahlen** erklärt, warum relative Häufigkeiten bei vielen Wiederholungen oft in die Nähe der zugrunde liegenden Wahrscheinlichkeit rücken. Es verbindet damit beobachtete Häufigkeiten mit Wahrscheinlichkeiten als Modell für zukünftige Zufallsexperimente.
+### Das Gesetz der großen Zahlen
 
-## Exkurs: Axiome von Kolmogorov
+Bei der Befragung stand die Gesamtheit fest. Oft lässt sich ein Zufallsexperiment aber beliebig oft wiederholen, ohne dass man die Wahrscheinlichkeit kennt. Wie wahrscheinlich landet eine Reißzwecke mit der Spitze nach oben? Abzählen hilft hier nicht, denn die beiden Lagen sind nicht gleich wahrscheinlich. Man wirft die Reißzwecke deshalb oft und bestimmt die relative Häufigkeit.
 
-Eine solide mathematische Fundierung der Stochastik wurde erst in den 1930er Jahren von Andrej Nikolajewitsch Kolmogorov (1903-1987) entwickelt. Kolmogorov formulierte die folgenden Grundsätze (Axiome), aus denen sich dann weitere Rechenregeln folgern lassen.
-Betrachtet wird ein Zufallsexperiment mit Ergebnismenge $S$ und Ereignissen $A$ und $B$. Eine Wahrscheinlichkeitsverteilung $P$ ordnet jeder Teilmenge von $S$, also jedem Ereignis, eine reelle Zahl zu, so dass gilt:
+Wird ein Experiment $n$-mal durchgeführt und tritt das Ereignis $E$ dabei $H_n$-mal ein, so ist $h_n=\frac{H_n}{n}$ die relative Häufigkeit von $E$ nach $n$ Durchführungen. Nach wenigen Würfen schwankt $h_n$ stark: Wer einen fairen Würfel $20$-mal wirft, erhält vielleicht $6$ Sechsen, also $h_{20}=0{,}3$, obwohl die Wahrscheinlichkeit nur $\frac{1}{6}\approx 0{,}167$ beträgt. Bei vielen Würfen pendelt sich $h_n$ in der Nähe der Wahrscheinlichkeit ein.
 
-- $P(A)\geq 0$
-- $P(S)=1$
-- $P(A\cup B)=P(A)+P(B)$, falls $A\cap B=\emptyset$,
+**Empirisches Gesetz der großen Zahlen:** Wird ein Zufallsexperiment sehr oft unter gleichen Bedingungen wiederholt, so stabilisiert sich die relative Häufigkeit eines Ereignisses in der Nähe seiner Wahrscheinlichkeit.
 
-für alle Teilmengen $A$ und $B$ von $S$.
+Das Widget simuliert solche Versuchsreihen und zeichnet die relative Häufigkeit nach jedem Wurf auf. Wähle den Würfel und erzeuge mit „+10“ eine kurze Reihe: Wie weit liegt die relative Häufigkeit von $\frac{1}{6}$ entfernt? Ergänze dann bis über $1000$ Würfe und starte mehrere neue Reihen. Wo liegen die Kurven am Anfang, wo am Ende? Wähle anschließend die Reißzwecke, deren Wahrscheinlichkeit verdeckt ist, schätze sie aus einer langen Reihe und decke sie dann auf.
 
-### Folgerungen
+{% include widgets/widget-gesetz-grosse-zahlen.html id="ggz-skript" experiment="wuerfel" %}
 
-1. $P(\emptyset)=0$
-2. Alle Wahrscheinlichkeiten liegen immer zwischen einschließlich 0 und einschließlich 1.
-3. **Satz von der Gegenwahrscheinlichkeit:** $P(\overline{A})=1-P(A)$.
-4. **Zerlegung von Ereignissen:** $P(B)=P(A\cap B)+P(\overline{A}\cap B)$
-5. **Satz von Sylvester:** $P(A\cup B)=P(A)+P(B)-P(A\cap B)$
+Am Anfang laufen die Kurven weit auseinander, mit wachsender Wurfanzahl rücken sie zusammen und liegen schließlich alle nahe bei der Wahrscheinlichkeit. Daraus folgen zwei Anwendungen:
 
-### Beweise
+- **Schätzen:** Ist die Wahrscheinlichkeit unbekannt, verwendet man die relative Häufigkeit einer langen Versuchsreihe als Schätzwert. Landet eine Reißzwecke bei $1000$ Würfen $618$-mal mit der Spitze nach oben, so schätzt man $P(\text{Spitze oben})\approx 0{,}618$. Eine Reihe mit $1000$ Würfen liefert einen verlässlicheren Schätzwert als eine mit $50$.
+- **Vorhersagen:** Bei $n$ Durchführungen erwartet man ungefähr $n\cdot P(E)$ Treffer. Bei $600$ Würfen mit einem fairen Würfel sind das etwa $600\cdot\frac{1}{6}=100$ Sechsen, nicht genau $100$.
 
-1. $P(\emptyset)=P(\emptyset\cup\emptyset)=P(\emptyset)+P(\emptyset)$. Es folgt $P(\emptyset)=0$.
-2. Aus $X=A\cup\overline{A}$ folgt $P(X)=P(A)+P(\overline{A})$ und so $1=P(A)+P(\overline{A})$. Da $P(\overline{A})\geq 0$ muss $P(A)\leq 1$ gelten.
-3. Aus $1=P(A)+P(\overline{A})$ folgt $P(\overline{A})=1-P(A)$.
-4. Wir zerlegen $B=(A\cap B)\cup (\overline{A}\cap B)$. Da $(A\cap B)\cap(\overline{A}\cap B)=\emptyset$ folgt $P(B)=P(A\cap B)+P(\overline{A}\cap B)$.
-5. Es gilt $A\cup B=(A\cap\overline{B}) \cup (A\cap B) \cup (\overline{A}\cap B)$. Damit folgt
+**Absolute und relative Abweichung:** Fallen bei $600$ Würfen $104$ Sechsen, liegt die Trefferzahl um $4$ über den erwarteten $100$. Bei $6000$ Würfen mit $1023$ Sechsen sind es schon $23$ über den erwarteten $1000$. Die absolute Abweichung ist größer geworden, die relative Häufigkeit liegt mit $0{,}1705$ aber näher an $\frac{1}{6}$ als $\frac{104}{600}\approx 0{,}1733$. Das Gesetz der großen Zahlen macht eine Aussage über die relative Häufigkeit, nicht über die Anzahl der Treffer.
 
-$$
-\begin{align*}
-P(A\cup B)&=P(A\cap\overline{B}) + P(A\cap B) + P(\overline{A}\cap B)\\
-&=P(A)-P(A\cap B) + P(A\cap B) + P(B)-P(A\cap B)\\
-&=P(A)+P(B)-P(A\cap B).
-\end{align*}
-$$
+Typische Fehler:
+
+- „Nach fünfmal Zahl beim Münzwurf ist Kopf jetzt wahrscheinlicher, damit es sich ausgleicht.“ Stimmt das? Nein. Die Münze hat kein Gedächtnis, die Wahrscheinlichkeit für Kopf bleibt bei jedem Wurf $0{,}5$. Die relative Häufigkeit nähert sich nicht durch Ausgleich, sondern weil die vielen weiteren Würfe die ersten fünf immer weniger ins Gewicht fallen lassen.
+- „Bei $600$ Würfen fallen genau $100$ Sechsen.“ Stimmt das? Nein. $100$ ist nur der zu erwartende Wert, die tatsächliche Anzahl schwankt um ihn.
+- „Nach $10$ Würfen mit $7$ Sechsen ist der Würfel gezinkt.“ Stimmt das? Nicht unbedingt. Bei so wenigen Würfen sind große Abweichungen auch bei einem fairen Würfel möglich. Erst eine lange Versuchsreihe erlaubt eine verlässliche Einschätzung.
 
 {% include check-anker.html nummer="4" %}
 
+### Exkurs: Buchstabenhäufigkeiten und Verschlüsselung
 
-## Venn-Diagramme
+Relative Häufigkeiten helfen, verschlüsselte Texte zu knacken. In deutschen Texten treten Buchstaben verschieden häufig auf: $E$ ist sehr häufig, $Q$, $X$ und $Y$ sind selten. Bei einer **monoalphabetischen Substitution** wird jeder Buchstabe immer durch denselben anderen Buchstaben ersetzt. Die Häufigkeiten bleiben dabei erhalten, sie wandern nur zu anderen Buchstaben. Der häufigste Buchstabe im Geheimtext steht deshalb vermutlich für $E$. Die Caesar-Verschlüsselung, bei der alle Buchstaben um dieselbe Anzahl Stellen verschoben werden, ist ein besonders einfacher Fall.
 
-Die Mengenoperationen und Axiome von Kolmogorov mit ihren Folgerungen lassen sich anschaulich anhand sogenannter Venn-Diagramme nachvollziehen: Ereignisse können als Teilflächen einer Fläche $X$ interpretiert werden. Die Wahrscheinlichkeiten der Ereignisse entsprechen dann den Inhalten dieser Teilflächen. Der Inhalt der Fläche $X$ ist nach Definition 1.
+Nach dem Gesetz der großen Zahlen funktioniert die Häufigkeitsanalyse umso besser, je länger der Geheimtext ist. Versuche, den Text im Widget zu entschlüsseln: Beginne mit den häufigsten Geheimtextbuchstaben und prüfe dann kurze Wörter.
 
-Zwei Ereignisse $A$ und $B$ zerlegen die Fläche $X$ in vier Teilflächen:
+{% include widgets/widget-monoalphabetische-substitution.html %}
+
+## Rechenregeln
+
+Aus bekannten Wahrscheinlichkeiten lassen sich weitere berechnen, ohne auf Anzahlen zurückzugreifen. Venn-Diagramme machen diese Regeln anschaulich.
+
+### Gegenwahrscheinlichkeit und Satz von Sylvester
+
+Bei der Schulbefragung aus der Einführung seien nur noch Wahrscheinlichkeiten bekannt: Für eine zufällig ausgewählte Person gilt $P(A)=0{,}4$ für $A$: „kommt mit dem Fahrrad“, $P(B)=0{,}44$ für $B$: „Schulweg länger als $5\,\text{km}$“ und $P(A\cup B)=0{,}75$.
+
+**Satz von der Gegenwahrscheinlichkeit:** Ein Ereignis und sein Gegenereignis schließen sich aus und ergeben zusammen die ganze Ergebnismenge. Ihre Wahrscheinlichkeiten addieren sich daher zu $1$:
+
+$$
+P(\overline{A})=1-P(A).
+$$
+
+Die Wahrscheinlichkeit, dass die Person nicht mit dem Fahrrad kommt, beträgt also $1-0{,}4=0{,}6$. Die Regel lohnt sich besonders, wenn das Gegenereignis einfacher zu beschreiben ist. Das Gegenereignis von $A\cup B$ ist nach de Morgan $\overline{A}\cap\overline{B}$, „weder … noch“. Mit $P(A\cup B)=0{,}75$ trifft auf ein Viertel der Personen keine der beiden Eigenschaften zu.
+
+**Satz von Sylvester (Additionssatz):** Für zwei beliebige Ereignisse gilt
+
+$$
+P(A\cup B)=P(A)+P(B)-P(A\cap B).
+$$
+
+$P(A)+P(B)$ erfasst die Überschneidung $A\cap B$ zweimal, einmal in $A$ und einmal in $B$. Deshalb wird sie einmal abgezogen. In der Befragung ist $P(A)+P(B)=0{,}84$, also mehr als $P(A\cup B)=0{,}75$. Die Differenz $0{,}09$ ist genau der Anteil der Personen, die mit dem Fahrrad kommen und einen langen Schulweg haben.
+
+Die Formel verbindet vier Wahrscheinlichkeiten. Sind drei davon bekannt, lässt sich die vierte berechnen: Man setzt ein und löst nach der gesuchten Wahrscheinlichkeit auf.
+
+**Sonderfall unvereinbare Ereignisse:** Können $A$ und $B$ nicht gleichzeitig eintreten, ist $A\cap B=\emptyset$ und $P(A\cap B)=0$. Dann gilt einfach $P(A\cup B)=P(A)+P(B)$. Beim Würfel sind „Augenzahl $1$“ und „Augenzahl größer als $4$“ unvereinbar.
+
+Typische Fehler:
+
+- „$P(A\cup B)=P(A)+P(B)$ gilt immer.“ Stimmt das? Nein, nur für unvereinbare Ereignisse. Sonst wird die Überschneidung doppelt gezählt. Ein Hinweis darauf ist ein Ergebnis über $1$.
+- „Die Gegenwahrscheinlichkeit von $P(A\cap B)$ ist $P(\overline{A}\cap\overline{B})$.“ Stimmt das? Nein. Das Gegenereignis von $A\cap B$ ist $\overline{A}\cup\overline{B}$, also $P(\overline{A}\cup\overline{B})=1-P(A\cap B)$.
+
+{% include check-anker.html nummer="5" %}
+
+### Venn-Diagramme
+
+Ein Venn-Diagramm stellt die Ergebnismenge $\Omega$ als Rechteck und die Ereignisse $A$ und $B$ als Kreise darin dar. Die Wahrscheinlichkeit eines Ereignisses entspricht dem Inhalt seiner Fläche, das ganze Rechteck hat den Inhalt $1$. Bei der Schulbefragung stünde der Kreis $A$ für alle, die mit dem Fahrrad kommen, der Kreis $B$ für alle mit einem Schulweg über $5\,\text{km}$.
+
+Zwei Ereignisse zerlegen das Rechteck in vier Teilflächen:
 
 - $A\cap\overline{B}$: in $A$, aber nicht in $B$,
 - $A\cap B$: die Überlappung der beiden Kreise,
@@ -256,5 +240,40 @@ Typische Fehler:
 - „Der Buchstabe $A$ steht für die Fläche links neben der Überlappung.“ Stimmt das? Nein. $A$ ist der ganze Kreis, einschließlich der Überlappung. Die Fläche links neben der Überlappung ist $A\cap\overline{B}$.
 - „Für die markierte Fläche $A\cup B$ gilt $P(A\cup B)=P(A)+P(B)$.“ Stimmt das? Nur, wenn sich die Kreise nicht überlappen. Sonst wird die Überlappung $A\cap B$ doppelt gezählt. Deshalb zieht der Satz von Sylvester sie einmal ab.
 
-{% include check-anker.html nummer="5" %}
+{% include check-anker.html nummer="6" %}
 
+### Exkurs: Axiome von Kolmogorow
+
+Eine mathematisch tragfähige Grundlage der Wahrscheinlichkeitsrechnung schuf Andrei Nikolajewitsch Kolmogorow (1903–1987) in den 1930er Jahren. Er forderte von einer Wahrscheinlichkeitsverteilung $P$ auf einer Ergebnismenge $\Omega$ nur drei Grundsätze (Axiome), für alle Ereignisse $A$ und $B$:
+
+1. $P(A)\geq 0$,
+2. $P(\Omega)=1$,
+3. $P(A\cup B)=P(A)+P(B)$, falls $A\cap B=\emptyset$.
+
+Alle Rechenregeln folgen daraus:
+
+- **Gegenwahrscheinlichkeit:** $A$ und $\overline{A}$ sind unvereinbar, und $A\cup\overline{A}=\Omega$. Nach dem 3. und 2. Axiom ist $P(A)+P(\overline{A})=1$, also $P(\overline{A})=1-P(A)$.
+- **Wahrscheinlichkeiten liegen zwischen $0$ und $1$:** Wegen $P(\overline{A})\geq 0$ folgt aus $P(A)+P(\overline{A})=1$, dass $P(A)\leq 1$. Insbesondere ist $P(\emptyset)=1-P(\Omega)=0$.
+- **Zerlegung:** $B=(A\cap B)\cup(\overline{A}\cap B)$ mit unvereinbaren Teilen, also $P(B)=P(A\cap B)+P(\overline{A}\cap B)$.
+- **Satz von Sylvester:** $A\cup B=(A\cap\overline{B})\cup(A\cap B)\cup(\overline{A}\cap B)$ mit unvereinbaren Teilen. Mit der Zerlegung für $A$ und für $B$ folgt
+
+$$
+\begin{align*}
+P(A\cup B)&=P(A\cap\overline{B})+P(A\cap B)+P(\overline{A}\cap B)\\
+&=\bigl(P(A)-P(A\cap B)\bigr)+P(A\cap B)+\bigl(P(B)-P(A\cap B)\bigr)\\
+&=P(A)+P(B)-P(A\cap B).
+\end{align*}
+$$
+
+## Grenzen des Mengenbegriffs
+
+Ereignisse wurden hier als Mengen beschrieben. Der Mengenbegriff selbst ist aber weniger harmlos, als er scheint.
+
+### Exkurs: Das Russellsche Paradoxon
+
+Eine Menge wurde als Zusammenfassung von Objekten beschrieben. Bertrand Russell zeigte 1901, dass diese naive Vorstellung zu Widersprüchen führt. Man betrachte die Menge $M$ aller Mengen, die sich nicht selbst als Element enthalten, und frage: Enthält $M$ sich selbst?
+
+- Wenn ja, dann erfüllt $M$ nicht die Bedingung und dürfte sich nicht enthalten.
+- Wenn nein, dann erfüllt $M$ die Bedingung und müsste sich enthalten.
+
+Beides führt zu einem Widerspruch. Deshalb baut die Mathematik die Mengenlehre heute auf Axiomen auf, die solche Konstruktionen ausschließen. Für die endlichen Ergebnismengen der Stochastik spielt das keine Rolle.

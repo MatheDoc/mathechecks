@@ -1128,6 +1128,17 @@
             ]
         },
         {
+            "generator": "stochastik.zufallsexperimente.ereignisse",
+            "seed": 30140,
+            "targets": [
+                {
+                    "gebiet": "stochastik",
+                    "lernbereich": "zufallsexperimente-und-wahrscheinlichkeiten",
+                    "sammlung": "mengenoperationen"
+                }
+            ]
+        },
+        {
             "generator": "stochastik.methoden.absolute_haeufigkeiten",
             "seed": 30141,
             "targets": [
@@ -1135,6 +1146,17 @@
                     "gebiet": "stochastik",
                     "lernbereich": "zufallsexperimente-und-wahrscheinlichkeiten",
                     "sammlung": "absolute-haeufigkeiten"
+                }
+            ]
+        },
+        {
+            "generator": "stochastik.zufallsexperimente.gesetz_grosse_zahlen",
+            "seed": 30144,
+            "targets": [
+                {
+                    "gebiet": "stochastik",
+                    "lernbereich": "zufallsexperimente-und-wahrscheinlichkeiten",
+                    "sammlung": "gesetz-der-grossen-zahlen"
                 }
             ]
         },
@@ -1493,11 +1515,6 @@
             "gebiet": "stochastik",
             "lernbereich": "binomialverteilung",
             "sammlung": "pruefung-binomial"
-        },
-        {
-            "gebiet": "stochastik",
-            "lernbereich": "zufallsexperimente-und-wahrscheinlichkeiten",
-            "sammlung": "mengenoperationen"
         },
         {
             "gebiet": "stochastik",

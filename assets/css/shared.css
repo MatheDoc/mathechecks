@@ -4640,19 +4640,29 @@ html.light .recall-list--user .recall-list__item {
   font-size: 0.92rem;
 }
 
-.roulette-widget__event {
-  width: min(100%, 220px);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--panel-solid);
+/* Dropdowns in allen Widgets: systemweite Feld-Tokens, Akzent nur beim Fokus */
+.skript-widget select {
+  width: min(100%, 260px);
+  min-height: 38px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background: var(--field-bg);
   color: var(--text);
   color-scheme: dark;
   font: inherit;
-  padding: 8px 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-html.light .roulette-widget__event {
+html.light .skript-widget select {
   color-scheme: light;
+}
+
+.skript-widget select:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--field-border));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .roulette-widget__wheel-wrap {

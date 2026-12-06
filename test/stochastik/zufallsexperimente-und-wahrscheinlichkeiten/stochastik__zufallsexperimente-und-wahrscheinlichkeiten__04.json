@@ -1,0 +1,54 @@
+{
+    "fragen": [
+        {
+            "frage": "Eine Reißzwecke landet bei 200 Würfen 124-mal mit der Spitze nach oben. Welcher Schätzwert ergibt sich für die Wahrscheinlichkeit von „Spitze oben“?",
+            "antworten": ["\\(0{,}62\\)", "\\(124\\)", "\\(0{,}38\\)", "\\(1{,}24\\)"],
+            "fehler": ["Absolute statt relative Häufigkeit", "Relative Häufigkeit des Gegenereignisses", "Durch 100 statt durch 200 geteilt"]
+        },
+        {
+            "frage": "Was besagt das empirische Gesetz der großen Zahlen?",
+            "antworten": ["Bei vielen Versuchen stabilisiert sich die relative Häufigkeit.", "Bei vielen Versuchen gleichen sich Treffer und Nieten aus.", "Nach vielen Versuchen gilt \\(h_n = p\\) exakt.", "Die Trefferzahl weicht immer weniger von \\(n\\cdot p\\) ab."],
+            "fehler": ["Ausgleichsvorstellung statt Stabilisierung", "Ungefähre Stabilisierung mit exakter Gleichheit verwechselt", "Absolute statt relative Abweichung"]
+        },
+        {
+            "frage": "Eine Münze zeigt fünfmal hintereinander Zahl. Wie groß ist die Wahrscheinlichkeit für Kopf beim nächsten Wurf?",
+            "antworten": ["\\(0{,}5\\)", "größer als \\(0{,}5\\)", "kleiner als \\(0{,}5\\)", "\\(1\\)"],
+            "fehler": ["Spielerfehlschluss: Ausgleich erwartet", "Serie als Trend gedeutet", "Ausgleich als sicher angenommen"]
+        },
+        {
+            "frage": "Zwei Versuchsreihen schätzen dieselbe Wahrscheinlichkeit: Reihe 1 mit 30, Reihe 2 mit 3000 Würfen. Welche ist verlässlicher?",
+            "antworten": ["Reihe 2", "Reihe 1", "beide gleich", "keine von beiden"],
+            "fehler": ["Kleine Stichprobe für genauer gehalten", "Versuchsanzahl nicht berücksichtigt", "Schätzen aus Daten grundsätzlich abgelehnt"]
+        },
+        {
+            "frage": "Ein fairer Würfel wird 600-mal geworfen. Mit wie vielen Sechsen ist ungefähr zu rechnen?",
+            "antworten": ["\\(100\\)", "\\(6\\)", "\\(60\\)", "\\(500\\)"],
+            "fehler": ["Augenzahl statt Anzahl", "Durch 10 statt durch 6 geteilt", "Anzahl der Nicht-Sechsen"]
+        },
+        {
+            "frage": "Ein fairer Würfel wird 600-mal geworfen. Welche Aussage über die Anzahl der Sechsen ist richtig?",
+            "antworten": ["Sie liegt ungefähr bei 100, aber selten genau bei 100.", "Sie beträgt genau 100.", "Sie beträgt mindestens 100.", "Sie kann nicht vorhergesagt werden, auch nicht ungefähr."],
+            "fehler": ["Erwarteten Wert als sicher angenommen", "Erwarteten Wert als Untergrenze gedeutet", "Gesetz der großen Zahlen ignoriert"]
+        },
+        {
+            "frage": "Ein Würfel zeigt bei 10 Würfen 4 Sechsen. Was folgt daraus?",
+            "antworten": ["Nichts Sicheres, 10 Würfe sind zu wenige.", "Der Würfel ist sicher gezinkt.", "\\(P(\\text{Sechs})=0{,}4\\)", "Jetzt kommen weniger Sechsen."],
+            "fehler": ["Kurze Reihe überbewertet", "Relative Häufigkeit einer kurzen Reihe als Wahrscheinlichkeit", "Ausgleichsvorstellung"]
+        },
+        {
+            "frage": "Bei 1000 Würfen tritt ein Ereignis 350-mal ein. Mit wie vielen Treffern ist bei 200 weiteren Würfen etwa zu rechnen?",
+            "antworten": ["\\(70\\)", "\\(35\\)", "\\(350\\)", "\\(130\\)"],
+            "fehler": ["Mit 100 statt 200 Würfen gerechnet", "Bisherige Trefferzahl übernommen", "Mit der Gegenwahrscheinlichkeit gerechnet"]
+        },
+        {
+            "frage": "Mit wachsender Wurfanzahl \\(n\\): Was passiert typischerweise mit der Abweichung der Trefferzahl von \\(n\\cdot p\\)?",
+            "antworten": ["Sie wird absolut größer, relativ kleiner.", "Sie wird absolut kleiner.", "Sie bleibt gleich.", "Sie wird zu null."],
+            "fehler": ["Relative mit absoluter Abweichung verwechselt", "Wachstum der Versuchsanzahl ignoriert", "Stabilisierung als exakte Übereinstimmung gedeutet"]
+        },
+        {
+            "frage": "Was bezeichnet \\(h_n\\) bei \\(n\\) Durchführungen eines Zufallsexperiments?",
+            "antworten": ["Anteil der Durchführungen mit Treffer", "Anzahl der Treffer", "Wahrscheinlichkeit für einen Treffer", "Anzahl der Durchführungen"],
+            "fehler": ["Absolute statt relative Häufigkeit", "Beobachtung mit Modell verwechselt", "Versuchsanzahl statt Häufigkeit"]
+        }
+    ]
+}

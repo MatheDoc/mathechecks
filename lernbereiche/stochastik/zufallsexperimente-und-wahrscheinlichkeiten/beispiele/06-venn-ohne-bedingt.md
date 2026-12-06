@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/beispiele/05-venn-ohne-bedingt.html
+permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/beispiele/06-venn-ohne-bedingt.html
 ---
 Geben Sie jeweils an, welche Wahrscheinlichkeit durch den Inhalt der markierten Fläche dargestellt wird.
 

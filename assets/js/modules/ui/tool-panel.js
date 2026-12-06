@@ -12,7 +12,7 @@
 // Öffnen/Andocken der Spalte: assets/js/calculator/dock.js (window.toggleCalculatorOverlay).
 
 import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
-import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261205-title-wrap";
+import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261206-ggz";
 import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261130-notizen";
 
 // Sperren je Modul mit Grund (Tooltip). Test, Recall und Flashcards: Abruf ohne Hilfen; der Rechner bleibt frei.
