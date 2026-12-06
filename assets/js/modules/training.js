@@ -17,7 +17,7 @@ import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261206-ggz";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261201-tab-skip";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
@@ -1239,8 +1239,6 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     if (!freeComplete) return;
     freeCompleteControl = attachFreeCompletionControl(viewportNode, {
       cardSelector: ".check-card--training",
-      stepLabel: "Training",
-      persistKey: () => `training:${check.Lernbereich || ""}:${checkId}:${taskIndex}:${shuffleNonce}`,
       onComplete: () => {
         void openFreeCompletionPopup();
       },

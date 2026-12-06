@@ -1,7 +1,7 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
@@ -534,7 +534,6 @@ function initInteractiveTestCards(root, lernbereich) {
       if (!freeCompletionControl) {
         freeCompletionControl = attachFreeCompletionControl(section, {
           cardSelector: "[data-test-card]",
-          stepLabel: "Test",
           onComplete: () => {
             void openFreeCompletionPopup();
           },

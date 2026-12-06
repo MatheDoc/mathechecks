@@ -101,8 +101,9 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 
 ### Abschluss-Controls
 
-- `warmup`, `training`, `test`, `recall` und `feynman` öffnen das Abschluss-Popup **von selbst**, sobald die Aktivität fertig ist (Warm-Up: letzte Karte; Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; Test: Durchgang beendet; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor), einmal je Durchgang. Ein beim Laden wiederhergestellter fertiger Stand öffnet kein Popup. Baustein: `attachFreeCompletionControl` (`ui/feed-card-controls.js`).
-- `start` und `flashcards` behalten das Haken-Icon im Karten-Header (Start hat kein anderes Abschlusssignal; Flashcards sollen als Format aus der Bibliothek fallen). `kompetenzliste` bekommt **kein** Abschluss-Control. Im Player (`lernformate.md`) gibt es weder Haken noch Popup.
+- Kartenköpfe haben **kein** Abschluss-Icon (Haken) mehr.
+- `warmup`, `training`, `test`, `recall`, `feynman` und `flashcards` öffnen das Abschluss-Popup **von selbst**, sobald die Aktivität fertig ist (Warm-Up: letzte Karte; Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; Test: Durchgang beendet; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor; Flashcards: letzte Karte der Runde bewertet), einmal je Durchgang. Ein beim Laden wiederhergestellter fertiger Stand öffnet kein Popup. Baustein: `attachFreeCompletionControl` (`ui/feed-card-controls.js`).
+- `start` gilt beim Öffnen der Seite als durchgemacht (still, ohne Popup). `kompetenzliste` hat kein Abschlusssignal. Im Player (`lernformate.md`) gibt es kein Popup.
 - Nur Retention-Flashcards nutzen noch den Feed-Entscheidungsdialog (eigene Serverrunden).
 
 ### Abschluss-Popup

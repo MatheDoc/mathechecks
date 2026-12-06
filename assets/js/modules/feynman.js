@@ -9,7 +9,7 @@ import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261201-tab-skip";
@@ -961,7 +961,6 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       if (!freeCompletionControl) {
         freeCompletionControl = attachFreeCompletionControl(section, {
           cardSelector: "[data-fy-card]",
-          stepLabel: "Feynman",
           onComplete: () => {
             void openFreeCompletionPopup();
           },

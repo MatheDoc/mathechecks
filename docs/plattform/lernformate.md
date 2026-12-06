@@ -312,7 +312,7 @@ Außerdem umgesetzt:
 
 - Bühne für alle Bibliotheksmodule mit Checks (Training, Test, Recall, Feynman, Video, Warm-Up; `ui/check-stage.js`, seit 2026-11-30): ein Check zur Zeit, Wechsel über die Reiter. Die Seite scrollt nicht; alle Karten sind gleich hoch und breit und beginnen an derselben Stelle; gescrollt wird in der Karte. Navigation innerhalb einer Aktivität ist Fußzeile der Karte; unter der Karte ist keine Aktionszeile reserviert (`--stage-actions-h: 0`). Das Video skaliert auf die Kartenhöhe. Maße als Tokens `--stage-gap`, `--stage-actions-h` in `shared.css`.
 - Werkzeugleiste überall gleich (`ui/tool-panel.js`): Tipps, Beispiel, KI-Hilfe, Notizen, Rechner, Vollbild, Stift; Sperren je Modul über `setToolModule`.
-- Abschluss-Popup automatisch, nur „OK“ (Haken nur noch bei Start und Flashcards); Bibliothekseinheiten ohne Querverweise.
+- Abschluss-Popup automatisch, nur „OK“; kein Haken-Icon mehr in Kartenköpfen (2026-12-06, Start zählt beim Öffnen); Bibliothekseinheiten ohne Querverweise.
 - Skript als Lesetext mit Beispielen, Check-Anker nur Beispiel (2026-11-30); Notizen je Check.
 
 ## Nächste Schritte
@@ -323,5 +323,5 @@ Außerdem umgesetzt:
 | B Skript | Zielstruktur festgelegt (`docs/inhalte.md`, „Gliederung nach Checks“: `##` Themenblock, `###` je Check mit Anker, `### Exkurs: …`; Prüfskript `lernbereiche/validate_skript.py`, 2026-12-01). Umgestellt: Produktlebenszyklus, Hypothesentests, Zinseszins-, Renten-, Tilgungsrechnung, Lineare Gleichungssysteme (Check 4×4 gestrichen, neuer Check „Parameterabhängige LGS“), Matrizenrechnung (Checks Inverse 4×4, Transponierte und Determinanten gestrichen, Determinante als Exkurs; Check „Matrizen beschreiben“ abgetrennt; 6 Checks). Offen: übrige Lernbereiche (Auswertung, dann Überarbeitung mit `/lernbereich-erstellen`) | Voraussetzung für Skript lernen und Arbeitsblatt |
 | C KI-Agent | KI-Hilfe in der Werkzeugleiste live (Edge Function wie Recall/Feynman), Limits, Kosten, Datenschutz bei Minderjährigen; später rollenspezifische Agenten je Modul | unabhängig |
 | D Design | einheitliches Farbschema statt vieler Modulfarben (Vorbild Video), Icons statt Emojis, motivierende Gestaltung der Einstiege, eigene Gestaltung der Karteikarten, Feinschliff | am Ende |
-| E Aufräumen | Feed, Session, Retention und Dashboard nach Meine Checks abbauen (Kartensteuerung, Haken bei Start und Flashcards), Ladezeit großer Lernbereiche | mit A |
+| E Aufräumen | Feed, Session, Retention und Dashboard nach Meine Checks abbauen (Kartensteuerung), Ladezeit großer Lernbereiche | mit A |
 | F Klausuraufgaben | Je Check eine Klausur-Teilaufgabe (Szenario je angewandtem Lernbereich, Kontrollergebnisse, Musterlösung mit Punkten), mit dem Klausur-Skill erzeugt, im öffentlichen Repo | Voraussetzung für Probeklausur |

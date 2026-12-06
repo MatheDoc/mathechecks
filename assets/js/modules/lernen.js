@@ -14,7 +14,7 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { hasVideoForCheck, renderVideoCardForCheck } from "./video.js?v=20261130-leiste";
 import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261203-verflechtung";
-import { renderTrainingCardForCheck } from "./training.js?v=20261206-ggz";
+import { renderTrainingCardForCheck } from "./training.js?v=20261206-kein-haken";
 import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261206-ggz";
 
 const STORAGE_KEY = "mathechecks.lernen.v1";

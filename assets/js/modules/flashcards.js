@@ -3,7 +3,7 @@ import { getAufgabenSammlung } from "../data/sammlungen-repo.js?v=20260614-expre
 import { getRetentionFlashcardsApi } from "../platform/feed-actions.js?v=20261121-feed-simple";
 import { recordUserActivity } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261205-title-wrap";
-import { attachFeedCardControls, attachFreeCompletionControl, leaveFeedContext } from "./ui/feed-card-controls.js?v=20261130-auto-popup";
+import { attachFeedCardControls, attachFreeCompletionControl, leaveFeedContext } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
 const FLASHCARDS_FEED_STEP_KEY = "flashcards";
@@ -411,8 +411,6 @@ function attachFlashcardsFreeCompletionControl() {
 
     state.free.completionControl = attachFreeCompletionControl(state.root, {
         cardSelector: "[data-flashcards-app]",
-        stepLabel: "Flashcards",
-        manual: true,
         onComplete: () => {
             openFreeFlashcardsCompletionPopup();
         },

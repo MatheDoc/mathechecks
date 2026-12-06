@@ -15,7 +15,7 @@ Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabas
 - Jede einmal durchgemachte Aktivität einer Session zählt für den Session-Fortschritt, egal ob sie aus dem Feed oder aus der freien Navigation gestartet wurde.
 - Der Session-Fortschritt ist rein quantitativ („Aktivität einmal durchgemacht“). Qualität zeigen die Quoten im Dashboard; gezielte Wiederholungen verbessern die Quote, nicht den Fortschritt.
 - Der Feed empfiehlt die didaktisch sinnvollste nächste offene Aktivität. Er sperrt nichts, hat keinen Cursor, keinen Sticky-Lock und keine gespeicherten Zeitfenster.
-- Check-Karten haben kein Feed-Icon und keinen Feed-Modus mehr. Alle Aktivitäten laufen gleich: Sobald eine Aktivität fertig ist, öffnet sich das Abschluss-Popup von selbst (Start und Flashcards: weiterhin über das Haken-Icon).
+- Check-Karten haben kein Feed-Icon und keinen Feed-Modus mehr. Alle Aktivitäten laufen gleich: Sobald eine Aktivität fertig ist, öffnet sich das Abschluss-Popup von selbst (Start: still beim Öffnen). Kartenköpfe haben kein Haken-Icon.
 
 ## Aktivitäten einer Session
 
@@ -39,7 +39,7 @@ Sobald das Modul die Aktivität als durchgemacht meldet (das Abschluss-Popup öf
 - `test`: Testdurchgang beendet.
 - `recall`, `feynman`: KI-Auswertung des Durchgangs liegt vor (Popup öffnet sich); das Ergebnis fließt nur in die Quote.
 - `flashcards`: Durchgang beendet (frei oder Retention).
-- `start`: Klick auf das Haken-Icon der Startseite.
+- `start`: Öffnen der Startseite des Lernbereichs.
 
 ## Datenmodell
 

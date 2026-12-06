@@ -8,12 +8,6 @@ const FEED_ICON_SVG = `
     <circle cx="19" cy="5" r="2" />
   </svg>
 `;
-const COMPLETE_ICON_SVG = `
-  <svg class="card-complete-menu__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="12" r="9" />
-    <path d="M8 12.3l2.7 2.7L16 9.5" />
-  </svg>
-`;
 const DIALOG_DRAG_BLOCK_SELECTOR = "button, a, input, textarea, select, summary, [data-dialog-drag-block]";
 const FEED_CONTENT_META_OPTIONS = {
   checksUrl: "/checks.json",
@@ -500,26 +494,21 @@ export function attachFeedCardControls(section, { cardSelector, stepLabel = "Fee
   return { card, menu, trigger, render, openDecisionDialog: openFeedDecisionDialog };
 }
 
-function readPulseDone(storageKey) {
-  if (!storageKey) return false;
-  try {
-    return window.localStorage.getItem(storageKey) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function writePulseDone(storageKey) {
-  if (!storageKey) return;
-  try {
-    window.localStorage.setItem(storageKey, "1");
-  } catch {
-    // Speicher nicht verfügbar: Pulsieren bleibt nur bis zum Reload aus.
-  }
-}
-
-function attachAutoCompletion(section, card, { onComplete } = {}) {
-  card.querySelector(".card-complete-menu")?.remove();
+/**
+ * Abschluss freier Modulaufrufe (Bibliothek), ohne Bedienelement im Kartenkopf.
+ * Sobald das Modul „abschließbar“ meldet (setReady(true) nach eigener Bearbeitung), ruft der Baustein
+ * onComplete einmal auf (Abschluss-Popup). Erneut erst nach setReady(false), z. B. bei einer neuen Aufgabe.
+ * Wird ein gespeicherter Stand beim Laden wiederhergestellt (noch keine Eingabe in der Karte), wird nur
+ * still „abschließbar“ gesetzt.
+ * @param {HTMLElement} section
+ * @param {object} options
+ * @param {string} options.cardSelector
+ * @param {function} [options.onComplete]
+ * @returns {{ setReady: (ready: boolean) => void } | null}
+ */
+export function attachFreeCompletionControl(section, { cardSelector, onComplete } = {}) {
+  const card = section?.querySelector?.(cardSelector || ".check-card");
+  if (!card) return null;
   // Eingaben in der Sektion (auch nach Neuaufbau der Karte) zählen als eigene Bearbeitung.
   if (section.dataset.autoCompleteBound !== "true") {
     section.dataset.autoCompleteBound = "true";
@@ -537,73 +526,3 @@ function attachAutoCompletion(section, card, { onComplete } = {}) {
   return { setReady };
 }
 
-/**
- * Abschluss freier Modulaufrufe (Bibliothek).
- * Standard (auto): kein Bedienelement. Sobald das Modul „abschließbar“ meldet (setReady(true) nach
- * eigener Bearbeitung), ruft der Baustein onComplete einmal auf (Abschluss-Popup). Erneut erst nach
- * setReady(false), z. B. bei einer neuen Aufgabe. Wird ein gespeicherter Stand beim Laden wiederhergestellt
- * (noch keine Eingabe in der Karte), wird nur still „abschließbar“ gesetzt.
- * manual: true (Start, Flashcards): Haken-Icon im Kartenkopf wie bisher, Klick ruft onComplete.
- * @param {HTMLElement} section
- * @param {object} options
- * @param {string} options.cardSelector
- * @param {string} [options.stepLabel]
- * @param {function} [options.onComplete]
- * @param {string|function(): string} [options.persistKey] Nur manual: merkt den Klick dauerhaft (localStorage), damit das Pulsieren auch nach Reload aus bleibt.
- * @param {boolean} [options.manual]
- * @returns {{ menu?: HTMLElement, trigger?: HTMLButtonElement, setReady: (ready: boolean) => void } | null}
- */
-export function attachFreeCompletionControl(section, { cardSelector, stepLabel = "Abschluss", onComplete, persistKey = "", manual = false } = {}) {
-  const card = section?.querySelector?.(cardSelector || ".check-card");
-  if (!card) return null;
-  if (!manual) return attachAutoCompletion(section, card, { onComplete });
-
-  const headerActions = ensureHeaderActions(card);
-  if (!headerActions) return null;
-
-  const existing = headerActions.querySelector(".card-complete-menu");
-  if (existing) existing.remove();
-
-  // persistKey darf eine Funktion sein, wenn sich die Aufgabeninstanz zur Laufzeit ändert.
-  const getStorageKey = () => {
-    const key = typeof persistKey === "function" ? persistKey() : persistKey;
-    return key ? `mc-complete-pulse-done:${key}` : "";
-  };
-
-  const menu = document.createElement("div");
-  menu.className = "check-card__actions-menu card-complete-menu";
-  menu.dataset.completeReady = "false";
-
-  const trigger = document.createElement("button");
-  trigger.type = "button";
-  trigger.className = "check-card__actions-trigger card-complete-menu__trigger";
-  trigger.disabled = true;
-  const idleLabel = `${stepLabel}: noch nicht abschließbar`;
-  trigger.setAttribute("aria-label", idleLabel);
-  trigger.title = idleLabel;
-  trigger.innerHTML = `<span class="card-complete-menu__icon">${COMPLETE_ICON_SVG}</span><span class="visually-hidden">${stepLabel} abschließen</span>`;
-
-  trigger.addEventListener("click", (event) => {
-    event.preventDefault();
-    if (trigger.disabled || typeof onComplete !== "function") return;
-    menu.dataset.pulseDone = "true";
-    writePulseDone(getStorageKey());
-    onComplete(event);
-  });
-
-  menu.appendChild(trigger);
-  headerActions.prepend(menu);
-
-  const setReady = (ready) => {
-    const isReady = Boolean(ready);
-    menu.dataset.completeReady = isReady ? "true" : "false";
-    if (!isReady) delete menu.dataset.pulseDone;
-    else if (readPulseDone(getStorageKey())) menu.dataset.pulseDone = "true";
-    trigger.disabled = !isReady;
-    const label = isReady ? `${stepLabel} abschließen` : idleLabel;
-    trigger.setAttribute("aria-label", label);
-    trigger.title = label;
-  };
-
-  return { menu, trigger, setReady };
-}
