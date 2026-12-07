@@ -43,12 +43,12 @@
             ]
         },
         {
-            "frage": "Die Konsumentenrente beträgt \\(50\\) GE. Was bedeutet das?",
+            "frage": "Die Konsumentenrente beträgt \\(50\\) GE. Was bedeutet das?",
             "antworten": [
-                "Käufer sparen insgesamt \\(50\\) GE.",
-                "Käufer geben insgesamt \\(50\\) GE aus.",
-                "Verkäufer nehmen \\(50\\) GE mehr ein.",
-                "Es werden \\(50\\) ME verkauft."
+                "Käufer sparen insgesamt \\(50\\) GE.",
+                "Käufer geben insgesamt \\(50\\) GE aus.",
+                "Verkäufer nehmen \\(50\\) GE mehr ein.",
+                "Es werden \\(50\\) ME verkauft."
             ],
             "fehler": [
                 "Rente mit dem Umsatz verwechselt",
@@ -57,12 +57,12 @@
             ]
         },
         {
-            "frage": "Die Produzentenrente beträgt \\(30\\) GE. Was bedeutet das?",
+            "frage": "Die Produzentenrente beträgt \\(30\\) GE. Was bedeutet das?",
             "antworten": [
-                "Verkäufer erhalten \\(30\\) GE mehr als ihr Mindestpreis.",
-                "Käufer sparen insgesamt \\(30\\) GE.",
-                "Der Umsatz beträgt \\(30\\) GE.",
-                "Die Produktionskosten betragen \\(30\\) GE."
+                "Verkäufer erhalten \\(30\\) GE mehr als ihr Mindestpreis.",
+                "Käufer sparen insgesamt \\(30\\) GE.",
+                "Der Umsatz beträgt \\(30\\) GE.",
+                "Die Produktionskosten betragen \\(30\\) GE."
             ],
             "fehler": [
                 "Produzenten- mit Konsumentenrente verwechselt",
@@ -73,10 +73,10 @@
         {
             "frage": "Es gilt \\(x_G=3\\), \\(p_G=4\\) und \\(\\int_0^{x_G}p_N(x)\\,dx=18\\). Wie groß ist \\(KR\\)?",
             "antworten": [
-                "\\(6\\) GE",
-                "\\(12\\) GE",
-                "\\(30\\) GE",
-                "\\(-6\\) GE"
+                "\\(6\\) GE",
+                "\\(12\\) GE",
+                "\\(30\\) GE",
+                "\\(-6\\) GE"
             ],
             "fehler": [
                 "Nur das Umsatzrechteck \\(3\\cdot4\\) berechnet",
@@ -87,10 +87,10 @@
         {
             "frage": "Es gilt \\(x_G=3\\), \\(p_G=4\\) und \\(\\int_0^{x_G}p_A(x)\\,dx=7\\). Wie groß ist \\(PR\\)?",
             "antworten": [
-                "\\(5\\) GE",
-                "\\(7\\) GE",
-                "\\(19\\) GE",
-                "\\(-5\\) GE"
+                "\\(5\\) GE",
+                "\\(7\\) GE",
+                "\\(19\\) GE",
+                "\\(-5\\) GE"
             ],
             "fehler": [
                 "Nur die gegebene Angebotsbereitschaft angegeben",
@@ -113,7 +113,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(KR=50\\) GE und \\(PR=12\\) GE. Ist die Konsumentenrente mehr als 4-mal so groß wie die Produzentenrente?",
+            "frage": "Es gilt \\(KR=50\\) GE und \\(PR=12\\) GE. Ist die Konsumentenrente mehr als 4-mal so groß wie die Produzentenrente?",
             "antworten": [
                 "Ja, denn \\(4\\cdot 12=48<50\\).",
                 "Nein, denn \\(50-12=38<48\\).",

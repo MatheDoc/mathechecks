@@ -14,11 +14,11 @@ karten:
       - typ: aufdecken
         frage: 'Was bedeutet der Parameter $t$?'
         knopf: 'Einsetzen'
-        text: '<p>Jeder Wert von $t$ liefert ein Produktionsprogramm. Für $t=10$ sind es $70$ ME E1, $50$ ME E2, $10$ ME E3 und $10$ ME E4.</p>'
+        text: '<p>Jeder Wert von $t$ liefert ein Produktionsprogramm. Für $t=10$ sind es $70$ ME E1, $50$ ME E2, $10$ ME E3 und $10$ ME E4.</p>'
       - typ: auswahl
         frage: 'Setze $t=20$ ein. Was fällt auf?'
         optionen:
-          - 'Von E3 müssten $-10$ ME hergestellt werden.'
+          - 'Von E3 müssten $-10$ ME hergestellt werden.'
           - 'Von jedem Endprodukt wird mehr hergestellt als bei $t=10$.'
           - 'Von E2 wird nichts mehr hergestellt.'
         korrekt: 0
@@ -57,8 +57,8 @@ karten:
       xAchse: 't'
       yAchse: 'GE'
       punkte:
-        - { id: links, x: 0, y: 2300, label: '2300 GE', ax: 46, ay: -18 }
-        - { id: rechts, x: 15, y: 1775, label: '1775 GE', hilfslinie: true, ax: -6, ay: -30 }
+        - { id: links, x: 0, y: 2300, label: '2300 GE', ax: 46, ay: -18 }
+        - { id: rechts, x: 15, y: 1775, label: '1775 GE', hilfslinie: true, ax: -6, ay: -30 }
     schritte:
       - typ: aufdecken
         frage: 'Kosten als Funktion von $t$'
@@ -72,13 +72,13 @@ karten:
           - '$t=15$'
         mischen: false
         korrekt: 2
-        hinweis: 'Der Vorfaktor von $t$ ist negativ: Mit jedem Schritt nach rechts sinken die Kosten um $35$ GE.'
-        danach: '<p>Am rechten Rand ist $K_v(15)=1775$ GE.</p><p><strong>Merke:</strong> Eine Kennzahl $a+bt$ hat ihr Optimum am Rand. Bei $b>0$ liegt das Maximum rechts und das Minimum links, bei $b&lt;0$ umgekehrt.</p>'
+        hinweis: 'Der Vorfaktor von $t$ ist negativ: Mit jedem Schritt nach rechts sinken die Kosten um $35$ GE.'
+        danach: '<p>Am rechten Rand ist $K_v(15)=1775$ GE.</p><p><strong>Merke:</strong> Eine Kennzahl $a+bt$ hat ihr Optimum am Rand. Bei $b>0$ liegt das Maximum rechts und das Minimum links, bei $b&lt;0$ umgekehrt.</p>'
         zeige: { punkte: [links, rechts] }
       - typ: aufdecken
         frage: 'Dasselbe gilt für einzelne Mengen'
         knopf: 'Zeigen'
-        text: '<p>Größte Menge von E1: $m_1=50+2t$ wächst mit $t$, also $t=15$ und $m_1=80$ ME. Kleinste Menge von E2: $m_2=80-3t$ fällt mit $t$, also ebenfalls $t=15$ und $m_2=35$ ME.</p>'
+        text: '<p>Größte Menge von E1: $m_1=50+2t$ wächst mit $t$, also $t=15$ und $m_1=80$ ME. Kleinste Menge von E2: $m_2=80-3t$ fällt mit $t$, also ebenfalls $t=15$ und $m_2=35$ ME.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -101,10 +101,10 @@ karten:
         mischen: false
         korrekt: 0
         hinweis: 'Der Vorfaktor von $t$ ist negativ: Der Erlös sinkt, wenn $t$ wächst.'
-        danach: '<p>Der maximale Erlös ist $E(0)=1120$ GE. Das Optimum liegt nicht immer am rechten Rand.</p>'
+        danach: '<p>Der maximale Erlös ist $E(0)=1120$ GE. Das Optimum liegt nicht immer am rechten Rand.</p>'
       - typ: eingabe
         frage: 'Bestimme die minimalen variablen Kosten.'
         felder:
           - { label: '$K_v=$', loesung: 360, einheit: 'GE' }
         hinweis: 'Stelle zuerst $K_v(t)$ auf: Rechne $5(40-2t)$, $4(10+3t)$, $6(36-3t)$ und $8t$ aus und addiere. Entscheide dann, an welchem Rand das Minimum liegt.'
-        danach: '<p>$K_v(t)=456-8t$ fällt mit $t$. Am rechten Rand ist $K_v(12)=360$ GE.</p>'
+        danach: '<p>$K_v(t)=456-8t$ fällt mit $t$. Am rechten Rand ist $K_v(12)=360$ GE.</p>'

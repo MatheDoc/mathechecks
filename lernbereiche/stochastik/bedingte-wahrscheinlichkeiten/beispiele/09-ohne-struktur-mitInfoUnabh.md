@@ -3,7 +3,7 @@ layout: null
 permalink: /lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/beispiele/09-ohne-struktur-mitInfoUnabh.html
 ---
 
-Gegeben seien zwei stochastisch unabhängige Ereignisse $A$ und $B$ mit $P(A) = 0{,}4$ und $P(A \cap B) = 0,28$. Wegen der Unabhängigkeit gilt z.B.
+Gegeben seien zwei stochastisch unabhängige Ereignisse $A$ und $B$ mit $P(A) = 0{,}4$ und $P(A \cap B) = 0,28$. Wegen der Unabhängigkeit gilt z. B.
 
 $$
 \begin{align*}

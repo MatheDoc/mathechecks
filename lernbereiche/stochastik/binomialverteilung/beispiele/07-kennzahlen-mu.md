@@ -23,7 +23,7 @@ p &= 0{,}125\\
 \end{align*}
 $$
 
-**$p$ und $\mu$ gegeben.** Auf einem Parkplatz parken erfahrungsgemäß 15 % der Autofahrer ohne gültigen Parkschein. Eine Mitarbeiterin des Ordnungsamts hat 12 Strafzettel dabei. Wie viele Fahrzeuge kann sie kontrollieren, bis im Mittel alle 12 Strafzettel verbraucht sind? Wie groß ist die Standardabweichung der Anzahl der Falschparker?
+**$p$ und $\mu$ gegeben.** Auf einem Parkplatz parken erfahrungsgemäß 15 % der Autofahrer ohne gültigen Parkschein. Eine Mitarbeiterin des Ordnungsamts hat 12 Strafzettel dabei. Wie viele Fahrzeuge kann sie kontrollieren, bis im Mittel alle 12 Strafzettel verbraucht sind? Wie groß ist die Standardabweichung der Anzahl der Falschparker?
 
 $$
 \begin{align*}

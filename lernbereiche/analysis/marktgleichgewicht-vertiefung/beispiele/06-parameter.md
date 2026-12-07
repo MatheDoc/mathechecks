@@ -15,7 +15,7 @@ beschrieben ($x$ in ME, $p$ in GE/ME).
 
 1. Beschreiben Sie den Einfluss steigender Werte von $w$ auf den Graphen von $p_{A,w}$ und auf die Gleichgewichtsmenge.
 2. Ermitteln Sie die Gleichgewichtsmenge und den Gleichgewichtspreis in Abhängigkeit von $w$.
-3. Bestimmen Sie den Wert von $w$, für den der Gleichgewichtspreis $20$ GE/ME beträgt.
+3. Bestimmen Sie den Wert von $w$, für den der Gleichgewichtspreis $20$ GE/ME beträgt.
 4. Bestimmen Sie den Wert von $w$, ab dem es kein Marktgleichgewicht mehr gibt.
 
 {% include graph.html
@@ -61,7 +61,7 @@ p_G&=\sqrt{40w}
 \end{align*}
 $$
 
-Ein CAS liefert die Terme direkt. Zur Probe passt $w=5$ zur Abbildung: $x_G=5\ln(8)\approx 10{,}40$ ME und $p_G=\sqrt{200}\approx 14{,}14$ GE/ME. Auch der Einfluss aus Teil 1 ist ablesbar: Je größer $w$, desto kleiner $\frac{40}{w}$ und damit $x_G$.
+Ein CAS liefert die Terme direkt. Zur Probe passt $w=5$ zur Abbildung: $x_G=5\ln(8)\approx 10{,}40$ ME und $p_G=\sqrt{200}\approx 14{,}14$ GE/ME. Auch der Einfluss aus Teil 1 ist ablesbar: Je größer $w$, desto kleiner $\frac{40}{w}$ und damit $x_G$.
 
 **3. Vorgegebener Gleichgewichtspreis**
 
@@ -75,7 +75,7 @@ w&=10
 \end{align*}
 $$
 
-Für $w=10$ beträgt der Gleichgewichtspreis $20$ GE/ME.
+Für $w=10$ beträgt der Gleichgewichtspreis $20$ GE/ME.
 
 **4. Grenze für ein Marktgleichgewicht**
 

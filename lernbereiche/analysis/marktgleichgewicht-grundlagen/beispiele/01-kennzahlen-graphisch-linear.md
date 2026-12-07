@@ -30,14 +30,14 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
    ymax=46
 %}
 
-- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $42$. Der Höchstpreis beträgt $42$ GE/ME.
-- **Sättigungsmenge:** Der Graph von $p_N$ schneidet die $x$-Achse bei $21$. Die Sättigungsmenge beträgt $21$ ME.
-- **Mindestangebotspreis:** Der Graph von $p_A$ schneidet die $y$-Achse bei $14$. Der Mindestangebotspreis beträgt $14$ GE/ME.
-- **Gleichgewichtsmenge und Gleichgewichtspreis:** Die Graphen schneiden sich im Punkt $(8\mid 26)$. Die $x$-Koordinate ist die Gleichgewichtsmenge, die $y$-Koordinate der Gleichgewichtspreis: $x_G=8$ ME und $p_G=26$ GE/ME.
+- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $42$. Der Höchstpreis beträgt $42$ GE/ME.
+- **Sättigungsmenge:** Der Graph von $p_N$ schneidet die $x$-Achse bei $21$. Die Sättigungsmenge beträgt $21$ ME.
+- **Mindestangebotspreis:** Der Graph von $p_A$ schneidet die $y$-Achse bei $14$. Der Mindestangebotspreis beträgt $14$ GE/ME.
+- **Gleichgewichtsmenge und Gleichgewichtspreis:** Die Graphen schneiden sich im Punkt $(8\mid 26)$. Die $x$-Koordinate ist die Gleichgewichtsmenge, die $y$-Koordinate der Gleichgewichtspreis: $x_G=8$ ME und $p_G=26$ GE/ME.
 - **Umsatz im Marktgleichgewicht:** Das ist die Fläche des grauen Rechtecks mit den Seitenlängen $x_G$ und $p_G$:
 
   $$
   U_G=x_G\cdot p_G=8\cdot 26=208
   $$
 
-  Der Umsatz im Marktgleichgewicht beträgt $208$ GE.
+  Der Umsatz im Marktgleichgewicht beträgt $208$ GE.

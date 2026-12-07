@@ -4,7 +4,7 @@
 
 Stand 2026-12-07. Format-Dokument zum Zielbild in `../lernformate.md` (Format-Art Dokument). Dort steht, was für alle Formate gilt; hier steht nur, was das Arbeitsblatt ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
 
-Prototyp für zwei Checks gebaut (Marktgleichgewicht – Grundlagen, Checks 1 und 3), nach dem Gerüst unten, zum Testen im ⋮-Menü der Kompetenzliste (siehe **Umsetzung**).
+Prototyp für sechs Checks gebaut, nach dem Gerüst unten, zum Testen im ⋮-Menü der Kompetenzliste (siehe **Umsetzung**): Marktgleichgewicht – Grundlagen (Checks 1 und 3), dann als Probelauf der Regeln an möglichst verschiedenen Checks LGS Check 2, Zinseszins Check 1, Hypothesentests Check 2, ganzrationale ökonomische Funktionen Check 4 (2026-12-08).
 
 ## Zweck
 
@@ -129,7 +129,7 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 | Rechnung | je Umformungsschritt eine Zeile, dazu eine für den Antwortsatz |
 | Fehler finden (erklären, korrigieren, prüfen) | Summe der Teilaufträge, meist 5–7 |
 
-- **Deterministische Bausteine** schätzen selbst: Trainingsaufgabe je Teilaufgabe 0 (Auswahl), 1 (Ablesen, erkennbar an der Toleranz ≥ 0,5) oder 4 (Rechnen); Fehler finden 6. Die Einheit kann das überschreiben, weil nur sie den Rechenweg kennt: `data-raum="0,6"` (je Teilaufgabe) bei der Trainingsaufgabe, `data-raum="7"` bei Fehler finden.
+- **Deterministische Bausteine** schätzen selbst: Trainingsaufgabe je Teilaufgabe 0 (Auswahl), 1 (Ablesen, erkennbar an Diagramm und Toleranz ≥ 0,5; eine große Toleranz allein kann relativ sein, z. B. bei Geldbeträgen) oder 4 (Rechnen); Fehler finden 6. Für lange Rechnungen (Gauß-Algorithmus, Hypothesentest) reicht die Schätzung nicht, dort überschreibt die Einheit (LGS 12, Hypothesentest 7). Die Einheit kann das überschreiben, weil nur sie den Rechenweg kennt: `data-raum="0,6"` (je Teilaufgabe) bei der Trainingsaufgabe, `data-raum="7"` bei Fehler finden.
 
 ### Lösungsblatt
 
@@ -150,7 +150,9 @@ Prototyp (2026-12-07):
 
 - Layout `_layouts/arbeitsblatt.html` (eigenes A4-Druckmedium ohne App-Stylesheets; Kopf, Lernziel, Selbsteinschätzung, Lösungsblatt), `assets/css/arbeitsblatt.css`, `assets/js/arbeitsblatt.js` (setzt die deterministischen Bausteine ein, sammelt die Lösungen, setzt MathJax und Plotly-Graphen; Diagramme von Trainingsaufgaben über `aufgaben/runtime/task-visuals.js`).
 - Platzhalter in der Einheit: `data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler` (optional `data-zusatz` als weiterer Auftrag), `data-ab-merkkasten` (optional `data-modus="uebersicht"`), `data-ab-test="auto"`; Lösungen der KI-Stellen als `.ab-loesung`.
-- Einheiten und Fehlerlösungen in `lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/` (`01-…`, `03-…`, gemeinsamer Szenariotext `00-szenario.md`) und `fehlerloesungen/` (`01-…`, `03-…`).
+- Einheiten und Fehlerlösungen in `lernbereiche/<gebiet>/<lb>/einheiten/` und `fehlerloesungen/`: Marktgleichgewicht – Grundlagen `01-…`, `03-…` (gemeinsamer Szenariotext `00-szenario.md`), LGS `02-…`, Zinseszins `01-…`, Hypothesentests `02-…`, ganzrationale ökonomische Funktionen `04-…`.
+- Lösung der Trainingsaufgabe: Zahlen mit so vielen Nachkommastellen wie die Toleranz braucht (mindestens 2, dann „≈“), Tausendertrennung ab fünf Stellen.
+- Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS.
 - Verlinkung zum Testen: `arbeitsblaetter.json` (check_id → URL) und Eintrag „Arbeitsblatt (Test)“ im ⋮-Menü der Kompetenzliste (`assets/js/modules/kompetenzliste.js`); entfällt mit dem Aufräumen der Kompetenzliste.
 
 Beobachtungen aus den Prototypen:
@@ -159,6 +161,15 @@ Beobachtungen aus den Prototypen:
 - **Merkkasten:** In Check 1 wiederholt er, was Aufgabe 2 schon abfragt (Stelle im Graphen je Kennzahl).
 - **Trainingsaufgabe mit Diagramm** (Check 1): Lösung bei Ableseaufgaben als „≈ Wert (Toleranz ±…)“.
 
+Beobachtungen aus dem Probelauf (2026-12-08), Lücken der Regeln:
+
+- **Auswahl der Trainingsaufgabe:** Die Regel misst die Ergebnisse, nicht den Rechenweg. Beim LGS sind alle Lösungen ganzzahlig, gewählt wird die erste Aufgabe, und deren Pivot $5$ erzwingt Brüche. Beim Zinseszins liefert der Export „5,00“; nachlaufende Nullen zählen deshalb nicht.
+- **Szenario bei Beispiel im Leitszenario:** Das Beispiel der ganzrationalen ökonomischen Funktionen rechnet die Velotec-Zahlen des Skripts vollständig durch. Ein Szenario hätte das Musterbeispiel vorweggenommen; es entfällt dort. Die Regel sollte das nennen.
+- **Ort der Widget-Druckvariante:** Laut Gerüst steht sie nach dem Musterbeispiel. Beim Zinseszins ist sie eine Herleitung (Zeitstrahl → $K_n=K_0\cdot q^n$) und gehörte didaktisch vor das Beispiel.
+- **Mehrere Widget-Instanzen** (LGS: Grundfall und Zeilentausch): Die erste wurde Druckvariante, die zweite Sternchenaufgabe. Die Regel sagt nicht, ob jede Instanz eine Druckvariante braucht.
+- **Langes Musterbeispiel:** Das Beispiel zu ganzrationalen Funktionen Check 4 (Polypol und Monopol) füllt gut zwei Seiten, das Blatt hat 7 Seiten plus 3 Seiten Lösungen.
+- **Infotext und Merkkasten:** Beim Zinseszins (Umstellen je gesuchter Größe) und bei Check 4 (Konzept → Ansatz) steht im Infotext, was der Merkkasten abfragt; wie in Marktgleichgewicht Check 1.
+
 ## Offene Fragen
 
 - **Merkkasten:** abfragen (Leerfelder, didaktisch wertvoller, aber nicht für jeden Tipp möglich und teils doppelt zu Aufgaben) oder Übersicht der Tipps (alle ausgefüllt, ohne Lernaufgabe). Beide Modi sind im Prototyp umgesetzt; ein Überarbeiten aller Tipps ist nicht vorgesehen.
@@ -166,4 +177,5 @@ Beobachtungen aus den Prototypen:
 - **QR-Code** zu Training oder Video im Fuß.
 - **Lösung der Trainingsaufgabe** ohne Einheit („95“ statt „95 ME“), weil der Aufgaben-Export keine Einheiten enthält.
 - **Skill** zum Erzeugen von Einheit und Fehlerlösung (eigener Skill oder Teil von `/lernbereich-erstellen`) und Prüfskript (alle Bausteine vorhanden, Pflicht-Druckvariante bei Widgets, Zahlen).
+- **Probelauf-Lücken** (siehe Beobachtungen): Auswahlregel der Trainingsaufgabe am Rechenweg statt am Ergebnis; Szenario entfällt, wenn das Beispiel das Leitszenario durchrechnet; Widget-Druckvariante vor dem Musterbeispiel zulassen; Druckvariante je Widget-Instanz oder je Widget; Teil eines langen Beispiels auswählen.
 - **Veralten des Infotexts**, wenn sich der Check-Abschnitt im Skript ändert (z. B. Hash des Abschnitts in der Einheit, Prüfskript meldet).

@@ -225,6 +225,6 @@ karten:
         frage: 'Taste dich heran. Welches $n$ ist die Antwort?'
         felder:
           - { label: '$n=$', loesung: 35, aria: 'gesuchtes n' }
-        hinweis: 'Erst in größeren Sprüngen (z. B. $n=30$), dann in Einerschritten. Gesucht ist das kleinste $n$ mit $P(X\leq 6)\leq 0{,}2$.'
+        hinweis: 'Erst in größeren Sprüngen (z. B. $n=30$), dann in Einerschritten. Gesucht ist das kleinste $n$ mit $P(X\leq 6)\leq 0{,}2$.'
         zeige: { eintraege: [n30, n34, n35] }
         danach: '<p>Bei $n=30$ ist $P\approx 0{,}3481$ und bei $n=34$ ist $P\approx 0{,}2180$, beides noch zu groß. Bei $n=35$ ist $P\approx 0{,}1920$. Es müssen mindestens $35$ Bestellungen betrachtet werden.</p>'

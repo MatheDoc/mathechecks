@@ -9,17 +9,17 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Zahlungen vergleichbar machen'
-    text: '<p>Ein Erbe kann zwischen drei Auszahlungsvarianten wählen (Zinssatz $2{,}5\,\%$):</p><ul><li>A: $5\,600$ € sofort</li><li>B: $2\,500$ € sofort und $3\,500$ € in drei Jahren</li><li>C: fünf Jahre lang jeweils am Jahresende $1\,200$ €</li></ul>'
+    text: '<p>Ein Erbe kann zwischen drei Auszahlungsvarianten wählen (Zinssatz $2{,}5\,\%$):</p><ul><li>A: $5\,600$ € sofort</li><li>B: $2\,500$ € sofort und $3\,500$ € in drei Jahren</li><li>C: fünf Jahre lang jeweils am Jahresende $1\,200$ €</li></ul>'
     visual:
       typ: liste
       titel: 'Barwerte (Wert heute)'
       eintraege:
-        - { id: a, text: 'A: sofort', gleichung: '$B_A=5\,600$ €' }
-        - { id: b, text: 'B: $3\,500$ € abzinsen', gleichung: '$B_B=2\,500+\dfrac{3\,500}{1{,}025^3}$<br>$\approx 5\,750{,}10$ €' }
-        - { id: c, text: 'C: Rentenbarwert $R_0$', gleichung: '$B_C=\dfrac{1\,200\cdot(1{,}025^5-1)}{1{,}025^5\cdot 0{,}025}$<br>$\approx 5\,574{,}99$ €' }
+        - { id: a, text: 'A: sofort', gleichung: '$B_A=5\,600$ €' }
+        - { id: b, text: 'B: $3\,500$ € abzinsen', gleichung: '$B_B=2\,500+\dfrac{3\,500}{1{,}025^3}$<br>$\approx 5\,750{,}10$ €' }
+        - { id: c, text: 'C: Rentenbarwert $R_0$', gleichung: '$B_C=\dfrac{1\,200\cdot(1{,}025^5-1)}{1{,}025^5\cdot 0{,}025}$<br>$\approx 5\,574{,}99$ €' }
     schritte:
       - typ: aufdecken
-        frage: 'C bringt insgesamt $6\,000$ €, also am meisten. Ist C deshalb am besten?'
+        frage: 'C bringt insgesamt $6\,000$ €, also am meisten. Ist C deshalb am besten?'
         knopf: 'Erklärung zeigen'
         text: '<p>Nicht unbedingt: Geld, das man früher bekommt, kann man länger verzinsen. Beträge zu verschiedenen Zeitpunkten darf man deshalb nicht einfach addieren. Man bezieht alle Zahlungen auf denselben Zeitpunkt, meist auf heute. Das ergibt den <strong>Barwert</strong> eines Angebots.</p>'
         zeige: { eintraege: [a] }
@@ -37,24 +37,24 @@ karten:
         korrekt: 1
         mischen: false
         hinweis: 'Vergleiche die Barwerte: Welches Angebot ist heute am meisten wert?'
-        danach: '<p>B ist heute am meisten wert, obwohl C die größte Summe verspricht.</p><p><strong>Merke:</strong></p><ul><li>Angebote vergleicht man über ihre Barwerte.</li><li>Wer Geld <strong>bekommt</strong> (z. B. beim Verkauf), wählt den höchsten Barwert. Wer <strong>zahlt</strong> (z. B. beim Kauf), wählt den niedrigsten.</li></ul>'
+        danach: '<p>B ist heute am meisten wert, obwohl C die größte Summe verspricht.</p><p><strong>Merke:</strong></p><ul><li>Angebote vergleicht man über ihre Barwerte.</li><li>Wer Geld <strong>bekommt</strong> (z. B. beim Verkauf), wählt den höchsten Barwert. Wer <strong>zahlt</strong> (z. B. beim Kauf), wählt den niedrigsten.</li></ul>'
 
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Drei Angebote vergleichen'
-    text: '<p>Eine Landwirtin <strong>verkauft</strong> eine Erntemaschine. Zinssatz $3\,\%$.</p><ul><li>A: $30\,000$ € sofort</li><li>B: $12\,000$ € sofort und $22\,000$ € in 5 Jahren</li><li>C: 8 Jahreszahlungen von je $4\,500$ €, die erste Zahlung in einem Jahr</li></ul>'
+    text: '<p>Eine Landwirtin <strong>verkauft</strong> eine Erntemaschine. Zinssatz $3\,\%$.</p><ul><li>A: $30\,000$ € sofort</li><li>B: $12\,000$ € sofort und $22\,000$ € in 5 Jahren</li><li>C: 8 Jahreszahlungen von je $4\,500$ €, die erste Zahlung in einem Jahr</li></ul>'
     visual:
       typ: liste
       titel: 'Barwerte (Wert heute)'
       eintraege:
-        - { id: a, text: 'A', gleichung: '$B_A=30\,000$ €' }
-        - { id: b, text: 'B', gleichung: '$B_B\approx 30\,977{,}39$ €' }
-        - { id: c, text: 'C', gleichung: '$B_C\approx 31\,588{,}61$ €' }
+        - { id: a, text: 'A', gleichung: '$B_A=30\,000$ €' }
+        - { id: b, text: 'B', gleichung: '$B_B\approx 30\,977{,}39$ €' }
+        - { id: c, text: 'C', gleichung: '$B_C\approx 31\,588{,}61$ €' }
     schritte:
       - typ: aufdecken
         frage: 'Barwert von B'
         knopf: 'Abzinsen'
-        text: '$$\begin{align*}B_B&=12\,000+\frac{22\,000}{1{,}03^5}\\ &\approx 12\,000+18\,977{,}39\\ &=30\,977{,}39\,\text{€}\end{align*}$$<p>Die $12\,000$ € sofort sind schon ein Wert von heute und bleiben, wie sie sind.</p>'
+        text: '$$\begin{align*}B_B&=12\,000+\frac{22\,000}{1{,}03^5}\\ &\approx 12\,000+18\,977{,}39\\ &=30\,977{,}39\,\text{€}\end{align*}$$<p>Die $12\,000$ € sofort sind schon ein Wert von heute und bleiben, wie sie sind.</p>'
         zeige: { eintraege: [a, b] }
       - typ: auswahl
         frage: 'Barwert von C: Die erste Zahlung kommt „in einem Jahr“. Welche Formel passt?'
@@ -79,14 +79,14 @@ karten:
 
   - phase: vormachen
     titel: 'Später beginnende Rente'
-    text: '<p>Ein vierter Interessent bietet D: 8 Jahreszahlungen von je $4\,500$ €, die erste Zahlung aber erst <strong>am Ende des 3. Jahres</strong>. Die Zahlungen kommen also am Ende der Jahre 3 bis 10.</p>'
+    text: '<p>Ein vierter Interessent bietet D: 8 Jahreszahlungen von je $4\,500$ €, die erste Zahlung aber erst <strong>am Ende des 3. Jahres</strong>. Die Zahlungen kommen also am Ende der Jahre 3 bis 10.</p>'
     visual:
       typ: liste
       titel: 'Barwert von D'
       eintraege:
-        - { id: r0, text: 'Rentenbarwert (wie bei C)', gleichung: '$R_0\approx 31\,588{,}61$ €' }
+        - { id: r0, text: 'Rentenbarwert (wie bei C)', gleichung: '$R_0\approx 31\,588{,}61$ €' }
         - { id: zp, text: 'gilt für den Zeitpunkt', gleichung: 'Ende von Jahr 2' }
-        - { id: ab, text: 'auf heute abzinsen', gleichung: '$B_D=\dfrac{31\,588{,}61}{1{,}03^2}$<br>$\approx 29\,775{,}30$ €' }
+        - { id: ab, text: 'auf heute abzinsen', gleichung: '$B_D=\dfrac{31\,588{,}61}{1{,}03^2}$<br>$\approx 29\,775{,}30$ €' }
     schritte:
       - typ: aufdecken
         frage: 'Was liefert die Barwertformel hier?'
@@ -114,7 +114,7 @@ karten:
         titel_links: 'Zahlung'
         titel_rechts: 'Barwert heute'
         paare:
-          - { links: '$10\,000$ € in 4 Jahren', rechts: '$\dfrac{10\,000}{q^4}$' }
+          - { links: '$10\,000$ € in 4 Jahren', rechts: '$\dfrac{10\,000}{q^4}$' }
           - { links: 'Rente, erste Zahlung sofort', rechts: '$\overline{R}_0$' }
           - { links: 'Rente, erste Zahlung in einem Jahr', rechts: '$R_0$' }
           - { links: 'Rente, erste Zahlung am Ende des 4. Jahres', rechts: '$\dfrac{R_0}{q^3}$' }
@@ -122,7 +122,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Neue Zahlen: später beginnende Rente'
-    text: '<p>7 Jahreszahlungen von je $5\,000$ €, die erste Zahlung am Ende des 4. Jahres. Zinssatz $4\,\%$. Beträge trägst du ohne Tausenderpunkt ein.</p>'
+    text: '<p>7 Jahreszahlungen von je $5\,000$ €, die erste Zahlung am Ende des 4. Jahres. Zinssatz $4\,\%$. Beträge trägst du ohne Tausenderpunkt ein.</p>'
     schritte:
       - typ: eingabe
         frage: 'Berechne zuerst den Rentenbarwert $R_0$. Er gilt für das Ende von Jahr 3: $$R_0=\frac{5\,000\cdot(1{,}04^7-1)}{1{,}04^7\cdot 0{,}04}$$'
@@ -138,7 +138,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Kaufen statt verkaufen'
-    text: '<p>Ein Café <strong>kauft</strong> eine Kaffeemaschine. Der Verkäufer bietet drei Zahlungsvarianten an (Zinssatz $4\,\%$):</p><ul><li>A: $20\,000$ € sofort</li><li>B: $8\,000$ € sofort und $13\,000$ € in 4 Jahren, Barwert $B_B\approx 19\,112{,}45$ €</li><li>C: 6 Jahreszahlungen von je $3\,800$ €, die erste Zahlung sofort</li></ul>'
+    text: '<p>Ein Café <strong>kauft</strong> eine Kaffeemaschine. Der Verkäufer bietet drei Zahlungsvarianten an (Zinssatz $4\,\%$):</p><ul><li>A: $20\,000$ € sofort</li><li>B: $8\,000$ € sofort und $13\,000$ € in 4 Jahren, Barwert $B_B\approx 19\,112{,}45$ €</li><li>C: 6 Jahreszahlungen von je $3\,800$ €, die erste Zahlung sofort</li></ul>'
     schritte:
       - typ: eingabe
         frage: 'Berechne den Barwert von C.'
@@ -154,4 +154,4 @@ karten:
         korrekt: 1
         mischen: false
         hinweis: 'Das Café zahlt. Es wählt die Variante, die heute am wenigsten wert ist.'
-        danach: '<p>Das Café zahlt und wählt deshalb den niedrigsten Barwert: Angebot B mit rund $19\,112{,}45$ €.</p>'
+        danach: '<p>Das Café zahlt und wählt deshalb den niedrigsten Barwert: Angebot B mit rund $19\,112{,}45$ €.</p>'

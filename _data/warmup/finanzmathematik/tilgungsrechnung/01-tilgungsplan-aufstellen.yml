@@ -9,26 +9,26 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Zinsen zuerst, der Rest tilgt'
-    text: '<p>Ben leiht sich $10\,000$ € zu $5\,\%$ Zinsen. Er zahlt jedes Jahr am Jahresende denselben Betrag zurück, die <strong>Annuität</strong>, hier $A=3\,000$ €.</p>'
+    text: '<p>Ben leiht sich $10\,000$ € zu $5\,\%$ Zinsen. Er zahlt jedes Jahr am Jahresende denselben Betrag zurück, die <strong>Annuität</strong>, hier $A=3\,000$ €.</p>'
     schritte:
       - typ: aufdecken
-        frage: 'Was steckt im 1. Jahr in den $3\,000$ €?'
+        frage: 'Was steckt im 1. Jahr in den $3\,000$ €?'
         knopf: 'Aufteilen'
         text: '<p>Zuerst werden die <strong>Zinsen</strong> bezahlt. Der Rest ist die <strong>Tilgung</strong>, um sie sinkt die Schuld:</p>$$\begin{align*}Z_1&=10\,000\cdot 0{,}05=500\\ T_1&=3\,000-500=2\,500\\ RK_1&=10\,000-2\,500=7\,500\end{align*}$$'
       - typ: auswahl
-        frage: 'Im 2. Jahr zahlt Ben wieder $3\,000$ €. Er schuldet aber nur noch $7\,500$ €. Was ändert sich?'
+        frage: 'Im 2. Jahr zahlt Ben wieder $3\,000$ €. Er schuldet aber nur noch $7\,500$ €. Was ändert sich?'
         optionen:
           - 'weniger Zinsen, mehr Tilgung'
           - 'gleiche Zinsen, gleiche Tilgung'
           - 'mehr Zinsen, weniger Tilgung'
         korrekt: 0
-        hinweis: 'Die Zinsen werden von der aktuellen Schuld berechnet, und $7\,500$ € sind weniger als $10\,000$ €.'
+        hinweis: 'Die Zinsen werden von der aktuellen Schuld berechnet, und $7\,500$ € sind weniger als $10\,000$ €.'
         danach: '$$\begin{align*}Z_2&=7\,500\cdot 0{,}05=375\\ T_2&=3\,000-375=2\,625\\ RK_2&=7\,500-2\,625=4\,875\end{align*}$$<p><strong>Merke:</strong> Ein <strong>Tilgungsplan</strong> rechnet Jahr für Jahr nach demselben Schema: Zinsen aus der Restschuld am Jahresanfang, Tilgung $=$ Annuität $-$ Zinsen, Restschuld minus Tilgung.</p>'
 
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Zeile für Zeile'
-    text: '<p>Ein Fotostudio nimmt ein Darlehen über $18\,000$ € zu $3{,}5\,\%$ auf. Es wird in $6$ Jahren mit der Annuität $A=3\,378{,}03$ € getilgt. Jede Zelle wird auf Cent gerundet, mit den gerundeten Werten wird weitergerechnet.</p>'
+    text: '<p>Ein Fotostudio nimmt ein Darlehen über $18\,000$ € zu $3{,}5\,\%$ auf. Es wird in $6$ Jahren mit der Annuität $A=3\,378{,}03$ € getilgt. Jede Zelle wird auf Cent gerundet, mit den gerundeten Werten wird weitergerechnet.</p>'
     visual:
       typ: liste
       titel: 'Pro Zeile'
@@ -65,7 +65,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Jetzt du: Zeile 1 und 2'
-    text: '<p>Ein Darlehen über $24\,000$ € zu $4\,\%$ wird in $5$ Jahren mit der Annuität $A=5\,391{,}05$ € getilgt. Runde jede Zelle auf Cent und trage Beträge ohne Tausenderpunkt ein.</p>'
+    text: '<p>Ein Darlehen über $24\,000$ € zu $4\,\%$ wird in $5$ Jahren mit der Annuität $A=5\,391{,}05$ € getilgt. Runde jede Zelle auf Cent und trage Beträge ohne Tausenderpunkt ein.</p>'
     schritte:
       - typ: eingabe
         frage: '<strong>Zeile 1</strong>'

@@ -32,4 +32,4 @@ $$B_C = R_0 = \frac{4\,500 \cdot (1{,}03^8 - 1)}{1{,}03^8 \cdot 0{,}03} \approx 
 
 Angebot C hat mit rund $31\,588{,}61$ € den höchsten Barwert. Die Landwirtin sollte Angebot C annehmen.
 
-Hinweis: Beginnt eine nachschüssige Rente erst später (z. B. erste Zahlung in 3 Jahren statt in einem Jahr), wird der Rentenbarwert zusätzlich mit $q^k$ abgezinst, wobei $k$ die Verschiebung in Jahren ist (hier $k = 2$). Bei sofort beginnenden Zahlungen ist der vorschüssige Rentenbarwert $\overline{R}_0$ zu verwenden.
+Hinweis: Beginnt eine nachschüssige Rente erst später (z. B. erste Zahlung in 3 Jahren statt in einem Jahr), wird der Rentenbarwert zusätzlich mit $q^k$ abgezinst, wobei $k$ die Verschiebung in Jahren ist (hier $k = 2$). Bei sofort beginnenden Zahlungen ist der vorschüssige Rentenbarwert $\overline{R}_0$ zu verwenden.

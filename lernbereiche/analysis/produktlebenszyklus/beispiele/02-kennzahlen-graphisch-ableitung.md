@@ -26,6 +26,6 @@ Aus dem Graphen von $a'$ lesen wir ab:
 
 - **Absatz nimmt zu bzw. ab:** Für $0<t<8$ liegt der Graph oberhalb der $t$-Achse, der Absatz steigt. Für $t>8$ liegt er unterhalb, der Absatz sinkt.
 - **Zeitpunkt des höchsten Absatzes:** Nullstelle von $a'$ mit Vorzeichenwechsel von $+$ nach $-$, hier nach $8$ Monaten. Die *Höhe* des Absatzes lässt sich aus dem Graphen von $a'$ nicht ablesen.
-- **Stärkster Anstieg:** Hochpunkt von $a'$, hier nach ca. $2{,}3$ Monaten. Der Absatz wächst dort um ca. $1{,}8$ ME/Monat pro Monat.
-- **Stärkster Rückgang:** Tiefpunkt von $a'$, hier nach ca. $13{,}7$ Monaten. Der Absatz sinkt dort um ca. $0{,}6$ ME/Monat pro Monat.
+- **Stärkster Anstieg:** Hochpunkt von $a'$, hier nach ca. $2{,}3$ Monaten. Der Absatz wächst dort um ca. $1{,}8$ ME/Monat pro Monat.
+- **Stärkster Rückgang:** Tiefpunkt von $a'$, hier nach ca. $13{,}7$ Monaten. Der Absatz sinkt dort um ca. $0{,}6$ ME/Monat pro Monat.
 - **Randstellen:** Ist der Graph von $a'$ bei $t=0$ am höchsten (bzw. tiefsten), liegt der stärkste Anstieg (bzw. Rückgang) bei der Markteinführung, auch ohne Hochpunkt (bzw. Tiefpunkt) von $a'$.

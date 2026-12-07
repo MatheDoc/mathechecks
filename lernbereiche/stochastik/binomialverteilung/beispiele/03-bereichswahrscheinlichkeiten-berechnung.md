@@ -84,7 +84,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     \end{align*}
     $$
 
-- in höchstens 13% der Würfe Treffer.
+- in höchstens 13 % der Würfe Treffer.
 
     Hier berechnen wir zunächst die Intervallgrenzen: $0,13\cdot 20=2,6$. Dann haben wir:
 

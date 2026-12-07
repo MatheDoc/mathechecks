@@ -21,7 +21,7 @@ Wir bestimmen zunächst:
     \end{align*}
     $$
 
-    Der Übergang vom degressiven zum progressiven Kostenwachstum findet bei 4 ME statt.
+    Der Übergang vom degressiven zum progressiven Kostenwachstum findet bei 4 ME statt.
 
 - Betriebsminimum: Extremstelle von $k_v(x)=0{,}5x^2 - 6x + 30$
 
@@ -34,7 +34,7 @@ Wir bestimmen zunächst:
     \end{align*}
     $$
 
-    Das Betriebsminimum beträgt 6 ME.
+    Das Betriebsminimum beträgt 6 ME.
 
 - Kurzfristige Preisuntergrenze: Minimum von $k_v(x)$.
 
@@ -44,7 +44,7 @@ Wir bestimmen zunächst:
     k_v(6) =  12
     $$
 
-    Die kurzfristige Preisuntergrenze beträgt 12 GE / ME.
+    Die kurzfristige Preisuntergrenze beträgt 12 GE / ME.
 
 - Betriebsoptimum: Extremstelle von $k(x)=0{,}5x^2 - 6x + 30 + \frac{48}{x}$
 
@@ -58,7 +58,7 @@ Wir bestimmen zunächst:
     \end{align*}
     $$
 
-    Das Betriebsoptimum beträgt 6,98 ME.
+    Das Betriebsoptimum beträgt 6,98 ME.
 
 - Langfristige Preisuntergrenze: Minimum von $k(x)$.
 
@@ -68,4 +68,4 @@ Wir bestimmen zunächst:
     k(6{,}98) =  19{,}36
     $$
 
-    Die langfristige Preisuntergrenze beträgt 19,36 GE / ME.
+    Die langfristige Preisuntergrenze beträgt 19,36 GE / ME.

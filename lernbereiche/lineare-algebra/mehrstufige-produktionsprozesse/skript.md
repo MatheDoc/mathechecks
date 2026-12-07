@@ -24,7 +24,7 @@ Solche Prozesse heißen **mehrstufige Produktionsprozesse**. Bei einem zweistufi
 - **Zwischenprodukte** Z1, Z2, Z3: hier Chip, Akku und Display, in der 1. Stufe aus Rohstoffen gefertigt,
 - **Endprodukte** E1, E2: hier Alpha und Beta, in der 2. Stufe aus Zwischenprodukten montiert.
 
-Mengen werden in Mengeneinheiten (ME) angegeben. Grundlage aller Rechnungen ist der Bedarf je **1 ME** eines Outputs: Wie viele ME eines Inputs braucht man für 1 ME des Outputs? Daraus ergibt sich der Bedarf für beliebige Mengen und über beide Stufen hinweg.
+Mengen werden in Mengeneinheiten (ME) angegeben. Grundlage aller Rechnungen ist der Bedarf je **1 ME** eines Outputs: Wie viele ME eines Inputs braucht man für 1 ME des Outputs? Daraus ergibt sich der Bedarf für beliebige Mengen und über beide Stufen hinweg.
 
 
 ## Darstellung mehrstufiger Produktionsprozesse
@@ -33,7 +33,7 @@ Bevor gerechnet wird, muss der Prozess übersichtlich festgehalten werden: als D
 
 ### Verflechtungsdiagramm und Produktionsmatrizen
 
-Im **Verflechtungsdiagramm** (auch Gozintograph, von engl. „the part that *goes into*“) ist jedes Gut ein Knoten. Ein Pfeil zeigt immer vom Input zum Output. Die Zahl am Pfeil gibt an, wie viele ME des Inputs für 1 ME des Outputs benötigt werden. Für den Smartphone-Hersteller sieht das so aus:
+Im **Verflechtungsdiagramm** (auch Gozintograph, von engl. „the part that *goes into*“) ist jedes Gut ein Knoten. Ein Pfeil zeigt immer vom Input zum Output. Die Zahl am Pfeil gibt an, wie viele ME des Inputs für 1 ME des Outputs benötigt werden. Für den Smartphone-Hersteller sieht das so aus:
 
 <div class="verflechtungsdiagramm-auto"
   data-rohstoffe='["R1","R2","R3"]'
@@ -43,7 +43,7 @@ Im **Verflechtungsdiagramm** (auch Gozintograph, von engl. „the part that *goe
   data-stufe2='[[0,0,"2"],[0,1,"3"],[1,0,"1"],[1,1,"2"],[2,0,"1"],[2,1,"2"]]'>
 </div>
 
-Der Pfeil von R2 (Lithium) nach Z2 (Akku) trägt die 4: Für einen Akku werden 4 ME Lithium benötigt.
+Der Pfeil von R2 (Lithium) nach Z2 (Akku) trägt die 4: Für einen Akku werden 4 ME Lithium benötigt.
 
 Dieselbe Information steht kompakter in den **Produktionsmatrizen**. Für jede Stufe gibt es eine Matrix, und es gilt immer: **Zeile = Input, Spalte = Output.**
 
@@ -58,12 +58,12 @@ Die **Rohstoff-Zwischenprodukt-Matrix** $RZ$ hat eine Zeile je Rohstoff und eine
 
 Was schätzt du: Wie viel Lithium braucht ein Chip? Im Diagramm führt kein Pfeil von R2 nach Z1. **Kein Pfeil bedeutet Eintrag 0**: Für einen Chip wird kein Lithium benötigt. Umgekehrt zeichnet man für einen Eintrag 0 keinen Pfeil.
 
-**Interpretieren:** Der Eintrag $a_{ij}$ einer Produktionsmatrix bedeutet: Für **1 ME** von Output $j$ werden $a_{ij}$ ME von Input $i$ benötigt. Ganze Zeilen und Spalten lassen sich ebenso lesen:
+**Interpretieren:** Der Eintrag $a_{ij}$ einer Produktionsmatrix bedeutet: Für **1 ME** von Output $j$ werden $a_{ij}$ ME von Input $i$ benötigt. Ganze Zeilen und Spalten lassen sich ebenso lesen:
 
 - Eine **Spalte** ist das „Rezept“ eines Outputs. Die 1. Spalte von $ZE$ sagt: Ein Alpha besteht aus 2 Chips, 1 Akku und 1 Display.
-- Eine **Zeile** zeigt, wofür ein Input gebraucht wird. Die 3. Zeile von $RZ$ sagt: Glas steckt in Chips (1 ME) und Displays (6 ME), nicht in Akkus.
+- Eine **Zeile** zeigt, wofür ein Input gebraucht wird. Die 3. Zeile von $RZ$ sagt: Glas steckt in Chips (1 ME) und Displays (6 ME), nicht in Akkus.
 
-„Der Eintrag 4 in Zeile 2, Spalte 2 von $RZ$ bedeutet: Aus 1 ME Lithium entstehen 4 Akkus.“ Stimmt das? Nein. Der Eintrag ist ein Bedarf je ME des Outputs: Für **einen** Akku braucht man **4 ME** Lithium. Wer die Richtung umdreht oder Zeile und Spalte vertauscht, liest einen falschen Wert ab.
+„Der Eintrag 4 in Zeile 2, Spalte 2 von $RZ$ bedeutet: Aus 1 ME Lithium entstehen 4 Akkus.“ Stimmt das? Nein. Der Eintrag ist ein Bedarf je ME des Outputs: Für **einen** Akku braucht man **4 ME** Lithium. Wer die Richtung umdreht oder Zeile und Spalte vertauscht, liest einen falschen Wert ab.
 
 Da die Einträge benötigte Mengen sind, sind sie nie negativ.
 
@@ -76,7 +76,7 @@ Die Stufenmatrizen $RZ$ und $ZE$ beschreiben jeweils nur eine Stufe. Für den Ei
 
 ### Die Bedarfsmatrix und die dritte Matrix
 
-Zurück zur Frage aus der Einführung: Wie viel Silizium steckt in einem Alpha? Ein Alpha braucht 2 Chips, 1 Akku und 1 Display (1. Spalte von $ZE$). Ein Chip braucht 5 ME Silizium, ein Akku 2 ME, ein Display 1 ME (1. Zeile von $RZ$). Zusammen sind das
+Zurück zur Frage aus der Einführung: Wie viel Silizium steckt in einem Alpha? Ein Alpha braucht 2 Chips, 1 Akku und 1 Display (1. Spalte von $ZE$). Ein Chip braucht 5 ME Silizium, ein Akku 2 ME, ein Display 1 ME (1. Zeile von $RZ$). Zusammen sind das
 
 $$
 5\cdot 2 + 2\cdot 1 + 1\cdot 1 = 13 \text{ ME Silizium}.
@@ -88,7 +88,7 @@ $$
 RE = RZ \cdot ZE
 $$
 
-Ein Eintrag von $RE$ gibt an, wie viele ME eines Rohstoffs insgesamt für 1 ME eines Endprodukts nötig sind, summiert über alle Zwischenprodukte. Im Verflechtungsdiagramm entspricht das allen Wegen von einem Rohstoff zu einem Endprodukt: Entlang eines Weges wird multipliziert, die Wege werden addiert.
+Ein Eintrag von $RE$ gibt an, wie viele ME eines Rohstoffs insgesamt für 1 ME eines Endprodukts nötig sind, summiert über alle Zwischenprodukte. Im Verflechtungsdiagramm entspricht das allen Wegen von einem Rohstoff zu einem Endprodukt: Entlang eines Weges wird multipliziert, die Wege werden addiert.
 
 **Reihenfolge:** „$RE = ZE \cdot RZ$ geht genauso.“ Stimmt das? Nein. Matrizenmultiplikation ist nicht vertauschbar. Die Formate helfen beim Merken: $RZ$ ($3\times 3$) mal $ZE$ ($3\times 2$) ergibt $RE$ ($3\times 2$). Die Buchstaben „schließen sich“ in der Mitte: R**Z**·**Z**E = RE.
 
@@ -124,7 +124,7 @@ Den Bedarf liefert die passende Produktionsmatrix, links vor dem Outputvektor:
 - Zwischenprodukte für Endprodukte: $\vec{z} = ZE \cdot \vec{m}$
 - Rohstoffe für Zwischenprodukte: $\vec{r} = RZ \cdot \vec{z}$
 
-Jede Zeile der Rechnung ist ein Rezept mal die Stückzahl. Beim Lithium etwa: 4 ME je Alpha und 8 ME je Beta.
+Jede Zeile der Rechnung ist ein Rezept mal die Stückzahl. Beim Lithium etwa: 4 ME je Alpha und 8 ME je Beta.
 
 **Vom Input zum Output:** Liegen Rohstoffe im Lager, die vollständig verbraucht werden sollen, ist der Input gegeben und der Output gesucht. Die Gleichung bleibt dieselbe, zum Beispiel $RZ \cdot \vec{z} = \vec{r}$. Jetzt muss sie nach dem Outputvektor aufgelöst werden. Ist die Matrix quadratisch und invertierbar, gilt $\vec{z} = RZ^{-1} \cdot \vec{r}$, ebenso $\vec{m} = ZE^{-1}\cdot\vec{z}$ oder $\vec{m} = RE^{-1}\cdot\vec{r}$.
 
@@ -158,7 +158,7 @@ Beim Smartphone-Hersteller fallen drei Arten variabler Kosten an:
 - **Fertigungskosten der 1. Stufe** je ME Zwischenprodukt im Vektor $\vec{k}_Z$, hier $\begin{pmatrix} 10 & 15 & 5 \end{pmatrix}$,
 - **Fertigungskosten der 2. Stufe** je ME Endprodukt im Vektor $\vec{k}_E$, hier $\begin{pmatrix} 20 & 25 \end{pmatrix}$.
 
-Die Rohstoffkosten betreffen Rohstoffe, verkauft werden aber Endprodukte. Deshalb rechnet man jede Kostenart auf 1 ME Endprodukt um: $\vec{k}_R \cdot RE$ sind die Rohstoffkosten je Endprodukt, $\vec{k}_Z \cdot ZE$ die Fertigungskosten der 1. Stufe je Endprodukt. Zusammen ergibt das den Vektor der **variablen Stückkosten**:
+Die Rohstoffkosten betreffen Rohstoffe, verkauft werden aber Endprodukte. Deshalb rechnet man jede Kostenart auf 1 ME Endprodukt um: $\vec{k}_R \cdot RE$ sind die Rohstoffkosten je Endprodukt, $\vec{k}_Z \cdot ZE$ die Fertigungskosten der 1. Stufe je Endprodukt. Zusammen ergibt das den Vektor der **variablen Stückkosten**:
 
 $$
 \vec{k}_v = \vec{k}_R \cdot RE + \vec{k}_Z \cdot ZE + \vec{k}_E
@@ -166,7 +166,7 @@ $$
 
 „Die variablen Stückkosten sind $\vec{k}_R + \vec{k}_Z + \vec{k}_E$.“ Stimmt das? Nein. Die drei Vektoren gehören zu verschiedenen Stufen und haben nicht einmal dieselbe Länge. Erst die Matrizen rechnen sie auf die Endprodukte um.
 
-Ein Alpha verursacht beim Hersteller variable Kosten von 142 GE und wird für 500 GE verkauft. Mit dem Produktionsvektor $\vec{m}$ und dem Preisvektor $\vec{p}$ ergeben sich die Kennzahlen:
+Ein Alpha verursacht beim Hersteller variable Kosten von 142 GE und wird für 500 GE verkauft. Mit dem Produktionsvektor $\vec{m}$ und dem Preisvektor $\vec{p}$ ergeben sich die Kennzahlen:
 
 | Kennzahl | Berechnung | Bedeutung |
 |---|---|---|
@@ -179,7 +179,7 @@ Ein Alpha verursacht beim Hersteller variable Kosten von 142 GE und wird für 50
 
 Wichtig ist die Unterscheidung zwischen Stück- und Gesamtgrößen: $\vec{k}_v$ und $\vec{db}$ gelten je ME und sind Vektoren. $K_v$, $DB$ und $G$ gelten für das ganze Produktionsprogramm und sind Zahlen. Die Fixkosten fallen unabhängig von der Menge an und gehören daher nicht in $\vec{k}_v$.
 
-**Rückwärts rechnen:** Manchmal ist eine Kennzahl vorgegeben und ein Preis oder Kostensatz gesucht, zum Beispiel: Welcher Preis für Alpha führt zu einem Gewinn von 150000 GE? Dann stellt man die Formel für die Kennzahl mit der Unbekannten auf und löst die Gleichung. Alle anderen Größen werden wie gewohnt berechnet. Ändert sich nur der Preis von Alpha, ändert sich der Gewinn um Preisänderung mal verkaufte Menge.
+**Rückwärts rechnen:** Manchmal ist eine Kennzahl vorgegeben und ein Preis oder Kostensatz gesucht, zum Beispiel: Welcher Preis für Alpha führt zu einem Gewinn von 150000 GE? Dann stellt man die Formel für die Kennzahl mit der Unbekannten auf und löst die Gleichung. Alle anderen Größen werden wie gewohnt berechnet. Ändert sich nur der Preis von Alpha, ändert sich der Gewinn um Preisänderung mal verkaufte Menge.
 
 {% include check-anker.html nummer="4" %}
 
@@ -216,7 +216,7 @@ Das gilt auch für einzelne Mengen: Die größte mögliche Menge von E1 ($50 + 2
 
 Statt ein Optimum zu suchen, kann das Unternehmen auch eine Vorgabe machen. Für den Produktionsvektor $\vec{m}(t)$ mit den Komponenten $50 + 2t$, $80 - 3t$, $30 - 2t$ und $t$ für E1 bis E4 und dem zulässigen Bereich $[0;\,15]$ führt jede Vorgabe auf eine Gleichung in $t$:
 
-- **Mengenvorgabe:** „Von E2 sollen genau 50 ME produziert werden.“ Die passende Komponente wird gleich dem Wert gesetzt: $m_2 = 50$.
+- **Mengenvorgabe:** „Von E2 sollen genau 50 ME produziert werden.“ Die passende Komponente wird gleich dem Wert gesetzt: $m_2 = 50$.
 - **Mengenverhältnis:** „Von E4 sollen doppelt so viele ME produziert werden wie von E3.“ Das Vielfache gehört zu der Menge, mit der verglichen wird: $m_4 = 2 \cdot m_3$.
 - **Gesamtmenge:** Die Summe aller Komponenten wird gleich dem vorgegebenen Wert gesetzt.
 - **Geldvorgabe:** Variable Kosten, Erlös oder Deckungsbeitrag sollen einen Wert annehmen. Man stellt die Kennzahl als $a + bt$ auf und setzt sie gleich dem Wert.

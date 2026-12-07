@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Es gilt \\(m_3=t\\). Welche Gleichung beschreibt die Bedingung „Von E3 werden 12 ME produziert“?",
+            "frage": "Es gilt \\(m_3=t\\). Welche Gleichung beschreibt die Bedingung „Von E3 werden 12 ME produziert“?",
             "antworten": ["\\(t=12\\)", "\\(3t=12\\)", "\\(t+3=12\\)", "\\(m_3=3\\)"],
             "fehler": ["Produktnummer als Faktor verwendet", "Produktnummer zum Parameter addiert", "Produktnummer als Mengenwert verwendet"]
         },
@@ -11,12 +11,12 @@
             "fehler": ["Doppelte Menge dem falschen Produkt zugeordnet", "Verhältnis als Differenz übersetzt", "Verhältnis umgekehrt"]
         },
         {
-            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}4+t\\\\7-2t\\\\t\\end{pmatrix}\\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?",
+            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}4+t\\\\7-2t\\\\t\\end{pmatrix}\\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?",
             "antworten": ["\\((4+t)+(7-2t)+t=15\\)", "\\((4+t)(7-2t)t=15\\)", "\\(4+t=15\\)", "\\(4+7=15\\)"],
             "fehler": ["Gesamtmenge als Produkt der Komponenten gebildet", "Nur erste Produktmenge berücksichtigt", "Parameteranteile vor dem Aufstellen weggelassen"]
         },
         {
-            "frage": "Es gilt \\(K_v(t)=50+4t\\). Für welchen Wert von \\(t\\) betragen die gesamten variablen Kosten 70 GE?",
+            "frage": "Es gilt \\(K_v(t)=50+4t\\). Für welchen Wert von \\(t\\) betragen die gesamten variablen Kosten 70 GE?",
             "antworten": ["\\(t=5\\)", "\\(t=20\\)", "\\(t=17{,}5\\)", "\\(t=4\\)"],
             "fehler": ["Zielwert und Konstantenanteil nur subtrahiert, aber nicht durch 4 geteilt", "Konstantenanteil vor dem Teilen nicht abgezogen", "Koeffizient direkt als Parameter übernommen"]
         },
@@ -36,12 +36,12 @@
             "fehler": ["Vorzeichen beim Zusammenfassen vertauscht", "Nur die Differenz der Konstanten verwendet", "Durch den falschen Koeffizienten geteilt"]
         },
         {
-            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}5+t\\\\9-2t\\\\t\\end{pmatrix}\\). Für welche zulässigen \\(t\\) beträgt die Gesamtmenge 14 ME?",
+            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}5+t\\\\9-2t\\\\t\\end{pmatrix}\\). Für welche zulässigen \\(t\\) beträgt die Gesamtmenge 14 ME?",
             "antworten": ["Für jedes zulässige \\(t\\)", "Nur für \\(t=0\\)", "Nur für \\(t=14\\)", "Für kein \\(t\\)"],
             "fehler": ["Identisch erfüllte Gleichung auf einen Randwert beschränkt", "Zielwert direkt als Parameter eingesetzt", "Konstante Gesamtmenge nicht erkannt"]
         },
         {
-            "frage": "Es gilt \\(E(t)=100+5t\\) und \\(0\\le t\\le8\\). Für welchen zulässigen Wert beträgt der Erlös 130 GE?",
+            "frage": "Es gilt \\(E(t)=100+5t\\) und \\(0\\le t\\le8\\). Für welchen zulässigen Wert beträgt der Erlös 130 GE?",
             "antworten": ["\\(t=6\\)", "\\(t=30\\)", "\\(t=26\\)", "\\(t=8\\)"],
             "fehler": ["Nach dem Subtrahieren nicht durch 5 geteilt", "Zielwert durch 5 geteilt, ohne 100 abzuziehen", "Obere Intervallgrenze statt Gleichungslösung gewählt"]
         },

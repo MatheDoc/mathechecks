@@ -28,17 +28,17 @@ Der monatliche Absatz eines Produkts wird durch $a(t)=t^2\cdot e^{-0{,}25t}+3$ b
 
     dem Gesamtabsatz (in ME) vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr.
 
-- **Fläche abschätzen:** Auf $[6;12]$ liegt der Graph zwischen ca. $10{,}2$ und $11{,}7$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:
+- **Fläche abschätzen:** Auf $[6;12]$ liegt der Graph zwischen ca. $10{,}2$ und $11{,}7$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:
 
     $$
     6\cdot 10{,}2 \approx 61 \text{ ME} \quad<\quad \int_6^{12} a(t)\,dt \quad<\quad 6\cdot 11{,}7\approx 70 \text{ ME}
     $$
 
-    Ein guter Schätzwert ist $6\cdot 11{,}2\approx 67$ ME. Der genaue Wert beträgt $\int_6^{12} a(t)\,dt\approx 67{,}36$ ME.
+    Ein guter Schätzwert ist $6\cdot 11{,}2\approx 67$ ME. Der genaue Wert beträgt $\int_6^{12} a(t)\,dt\approx 67{,}36$ ME.
 
-- **Durchschnitt deuten:** Ein Rechteck der Breite $6$ mit gleicher Fläche hat die Höhe $\frac{67{,}36}{6}\approx 11{,}23$. Im zweiten Halbjahr werden also durchschnittlich ca. $11{,}2$ ME pro Monat abgesetzt.
+- **Durchschnitt deuten:** Ein Rechteck der Breite $6$ mit gleicher Fläche hat die Höhe $\frac{67{,}36}{6}\approx 11{,}23$. Im zweiten Halbjahr werden also durchschnittlich ca. $11{,}2$ ME pro Monat abgesetzt.
 
-- **Aussage prüfen:** „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt.“
+- **Aussage prüfen:** „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt.“
 
     Auf $[0;6]$ steigt $a$. Jeder Monatsstreifen liegt deshalb unter dem Rechteck mit der Höhe am rechten Rand:
 

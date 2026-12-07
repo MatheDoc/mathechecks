@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/beispiele/08-ohne-struktur-ohneInfoUnabh.html
 ---
-Gegeben seien zwei Ereignisse $A$ und $B$ mit $P(A) = 0{,}5$, $P(B) = 0,2$ und $P(A \cap B) = 0,05$. Dann ist z.B.
+Gegeben seien zwei Ereignisse $A$ und $B$ mit $P(A) = 0{,}5$, $P(B) = 0,2$ und $P(A \cap B) = 0,05$. Dann ist z. B.
 
 $$
 \begin{align*}

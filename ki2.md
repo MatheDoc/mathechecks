@@ -16,7 +16,7 @@ permalink: /ki2.html
 ## Fehlvorstellungen
 - Unterschied zwischen "Steckbriefaufgaben" und Regression beachten:
     - Bei Steckbriefaufgaben liefert jeder Datenpunkt (durch Einsetzen) eine Gleichung im LGS; die Anzahl der Gleichungen entspricht also der Anzahl der Datenpunkte.
-    - Bei der Regression entspricht dagegen **nicht** ein Datenpunkt einer Gleichung im LGS. Stattdessen bestimmt die Anzahl der Funktionsparameter (z. B. bei linearer, quadratischer Regression) die Anzahl der Gleichungen im sogenannten *Normalgleichungssystem* $X^TXw=X^Ty$ (siehe unten), dies ist unabhängig von der Anzahl $n$ der Datenpunkte.
+    - Bei der Regression entspricht dagegen **nicht** ein Datenpunkt einer Gleichung im LGS. Stattdessen bestimmt die Anzahl der Funktionsparameter (z. B. bei linearer, quadratischer Regression) die Anzahl der Gleichungen im sogenannten *Normalgleichungssystem* $X^TXw=X^Ty$ (siehe unten), dies ist unabhängig von der Anzahl $n$ der Datenpunkte.
         - 1 Datenpunkt bei einer affin-linearen Regression $\mathbb{R}\to\mathbb{R}$ (2 Parameter $m,b$) führt zu 2 Gleichungen mit 2 Unbekannten, diese sind aber linear abhängig (durch einen Punkt gehen unendlich viele Geraden).
         - Ähnlich führen 2 Datenpunkte bei einer affin-linearen Regression $\mathbb{R}^2\to\mathbb{R}$ (3 Parameter $w_1,w_2,b$) zu 3 Gleichungen mit 3 Unbekannten, die wiederum linear abhängig sind (durch 2 Punkte gehen unendlich viele Ebenen).
         
@@ -32,9 +32,9 @@ permalink: /ki2.html
     X=\begin{pmatrix} x_{11} & x_{12} & 1 \\ x_{21} & x_{22} & 1 \\ x_{31} & x_{32} & 1 \\ x_{41} & x_{42} & 1 \end{pmatrix}, \qquad y=\begin{pmatrix} y_1\\y_2\\y_3\\y_4 \end{pmatrix}
     $$
 
-    - Allgemein gilt: $X^TX$ ist nur invertierbar, wenn $n$ mindestens so groß wie die Anzahl der Parameter ist und die Datenpunkte "in allgemeiner Lage" sind (d. h. $X$ hat vollen Spaltenrang).
+    - Allgemein gilt: $X^TX$ ist nur invertierbar, wenn $n$ mindestens so groß wie die Anzahl der Parameter ist und die Datenpunkte "in allgemeiner Lage" sind (d. h. $X$ hat vollen Spaltenrang).
 
-- Hinweis: Eine geschlossene Formel existiert nur, wenn die Regressionsfunktion linear in den Parametern ist (das schließt z. B. Polynomregression ein). Für Parameter innerhalb nichtlinearer Funktionen (z. B. Sigmoid) gibt es keine geschlossene Lösung, hier wären iterative Verfahren wie der Gradientenabstieg nötig.
+- Hinweis: Eine geschlossene Formel existiert nur, wenn die Regressionsfunktion linear in den Parametern ist (das schließt z. B. Polynomregression ein). Für Parameter innerhalb nichtlinearer Funktionen (z. B. Sigmoid) gibt es keine geschlossene Lösung, hier wären iterative Verfahren wie der Gradientenabstieg nötig.
 
 ### Spezialfall: n=2, m=1
 
@@ -97,14 +97,14 @@ Sie nutzen neuronale Netze mit höchstens einer verborgenen Schicht für Klassif
 ## Input-Output-Beziehung
 
 ### Allgemeines
-- Analogie zu mehrstufigen Produktionsprozessen (z. B. verborgene Schicht = Zwischenprodukte) betonen.
+- Analogie zu mehrstufigen Produktionsprozessen (z. B. verborgene Schicht = Zwischenprodukte) betonen.
 - Input und Output stets als Spaltenvektor notieren (anschlussfähig an bestehende Vektor-/Matrizenschreibweise aus der linearen Algebra).
-- Aktivierungsfunktion diskutieren: Sollte man überhaupt nichtlineare Aktivierungsfunktionen betrachten? Schüler kennen aktuell weder tanh noch Sigmoid o. Ä. aus dem Unterricht.
+- Aktivierungsfunktion diskutieren: Sollte man überhaupt nichtlineare Aktivierungsfunktionen betrachten? Schüler kennen aktuell weder tanh noch Sigmoid o. Ä. aus dem Unterricht.
 - Zentral ist jedoch: Ohne nichtlineare Aktivierung kollabiert jedes mehrschichtige Netz zu einer einzigen affinen Abbildung. 
 
 ### Mögliche Aufgabentypen
 - Output-Vektor aus gegebenem Input-Vektor, Gewichtsmatrix und Bias berechnen (ohne Aktivierungsfunktion).
-- Wert nach Anwendung der Aktivierungsfunktion berechnen und anwendungsbezogen interpretieren/klassifizieren (z. B. rot/blau/gelb je nach Schwellenwert).
+- Wert nach Anwendung der Aktivierungsfunktion berechnen und anwendungsbezogen interpretieren/klassifizieren (z. B. rot/blau/gelb je nach Schwellenwert).
 - Heaviside- und Sigmoid-Aktivierung am selben Beispiel vergleichen (harter Schwellenwert vs. weicher Übergang).
 - Aus einem Netzdiagramm die zugehörige Gewichtsmatrix aufstellen (und umgekehrt).
 - Umkehrproblem bei Identitätsaktivierung: Gegebener Output-Vektor und (quadratische, invertierbare) Gewichtsmatrix, gesuchten Input-Vektor durch Lösen des LGS bestimmen. Kontrastiert "Netz vorwärts anwenden" mit "Netz invertieren" (in der Praxis meist nicht möglich, da Gewichtsmatrizen i. Allg. nicht quadratisch/invertierbar sind).
@@ -116,7 +116,7 @@ Sie nutzen neuronale Netze mit höchstens einer verborgenen Schicht für Klassif
 ### Allgemeines
 - Allgemein gesucht ist eine hochgradig nichtlineare, multidimensionale Regressionsfunktion.
 - Aber bereits die lineare Regression skaliert schlecht wegen der Berechnung von $(X^TX)^{-1}$.
-- Training erfolgt in der Praxis über Gradient Descent u. Ä.
+- Training erfolgt in der Praxis über Gradient Descent u. Ä.
 - Wird kein eigenständiges, mehrdimensionales Training verlangt, sondern nur die Bewertung bereits vorgegebener Gewichtsmatrizen, entschärft dies die Schwierigkeit fehlender partieller Ableitungen.
 
 ### Mögliche Aufgabentypen
@@ -136,7 +136,7 @@ Sie nutzen neuronale Netze mit höchstens einer verborgenen Schicht für Klassif
 - verborgene Schicht: $h=\sigma(w_1x+b_1)$
 - Output: $\hat y=\sigma(w_2h+b_2)$
 
-mit Sigmoid-Aktivierung $\sigma(z)=\frac{1}{1+e^{-z}}$ in **beiden** Schichten (nötig, damit überhaupt abgeleitet werden kann, Heaviside scheidet hier z.B. aus). Vier Parameter: $w_1,b_1,w_2,b_2$. Fehlerfunktion für einen Datenpunkt $(x\mid y)$: $E=(y-\hat y)^2$.
+mit Sigmoid-Aktivierung $\sigma(z)=\frac{1}{1+e^{-z}}$ in **beiden** Schichten (nötig, damit überhaupt abgeleitet werden kann, Heaviside scheidet hier z. B. aus). Vier Parameter: $w_1,b_1,w_2,b_2$. Fehlerfunktion für einen Datenpunkt $(x\mid y)$: $E=(y-\hat y)^2$.
 
 **Koordinatenweises Vorgehen:** Statt gleichzeitig nach allen vier Parametern abzuleiten (Gradient/partielle Ableitungen), wird nacheinander jeweils *ein* Parameter als Variable betrachtet, alle anderen als aktuell feste Zahlen eingesetzt. Für jeden Parameter wird $E$ so zu einer gewöhnlichen reellen Funktion einer Variablen, auf die die gewöhnliche Kettenregel angewendet wird. Nach jedem Schritt wird der neue Wert übernommen, bevor der nächste Parameter behandelt wird.
 
@@ -213,9 +213,9 @@ Fazit: Tendenziell zu schwer.
 - Saubere Definition von "Neuronales Netz" finden/festlegen.
 - Will man den Bias im neuronalen Netz überhaupt gesondert behandeln, oder ihn nur als Teil der Gewichtsmatrix auffassen (erweiterter Input-Vektor mit zusätzlicher 1)?
 - Nötig/sinnvoll/hilfreich ist ein allgemeiner Funktionsbegriff $\mathbb{R}^n\to\mathbb{R}^m$ als Grundlage.
-- Beschränkt man sich auf Aufgaben, die die Schüler prinzipiell per Hand lösen könnten, oder akzeptiert man vermehrt Black-Boxen? (Wie z. B. schon aktuell bei der rechnerischen Bestimmung der Regressionsfunktion mit dem Taschenrechner.)
+- Beschränkt man sich auf Aufgaben, die die Schüler prinzipiell per Hand lösen könnten, oder akzeptiert man vermehrt Black-Boxen? (Wie z. B. schon aktuell bei der rechnerischen Bestimmung der Regressionsfunktion mit dem Taschenrechner.)
 - Vieles sind letztlich Skalierungsprobleme (kleine, von Hand rechenbare Beispielnetze vs. reale Netze mit Millionen von Parametern).
-- Diskutiert man Skalierungsfragen im Unterricht, und wenn ja, mit welchen Mitteln (Landau-Symbole o. Ä.)?
+- Diskutiert man Skalierungsfragen im Unterricht, und wenn ja, mit welchen Mitteln (Landau-Symbole o. Ä.)?
 - Bewusst sein: Der entscheidende theoretische Fortschritt der letzten Jahre (neben Skalierungsfragen, Rechnerleistung, Big Data) ist die Transformer-Architektur ("Attention Is All You Need", 2017). Diese Thematik lässt sich in der Schulmathematik wohl nicht darstellen.
 - Will man überhaupt mehrere Input-Vektoren zu einer Input-Matrix zusammenfassen (Batch-Verarbeitung), oder bleibt es bei einzelnen Input-Vektoren?
 - Allgemein: Um welches Verständnis geht es überhaupt? Die Schüler lernen die Grundidee eines neuronalen Netzes kennen, aber keine grundsätzlich neuen mathematischen Konzepte (höchstens neue, zunächst kontextlose Begriffe wie tanh, Sigmoid etc).
@@ -226,6 +226,6 @@ Fazit: Tendenziell zu schwer.
 - Lineare Algebra zur Funktionsbeschreibung trainierter neuronaler Netze verwenden, dabei die Analogie zu mehrstufigen Produktionsprozessen betonen. Aktivierungsfunktion und Fehlerfunktion anwenden, um den Output zu berechnen und die Güte des Netzes zu beurteilen.
 - In der Analysis nur die eindimensionale Regression $\mathbb{R}\to\mathbb{R}$ diskutieren, ggf. völlig unabhängig von neuronalen Netzen. 
     - Linear Regression exakt lösen, eventuell $m$ bzw. $b$ fixieren und nur nach $b$ bzw. $m$ ableiten.
-    - Nicht-lineare Regression, z. B. lineare Transformationen von $\sigma(x)=\frac{1}{1+e^{-x}}$ oder $\tanh(x)=1-\frac{2}{e^{2x}+1}$, mit Hilfe des Gradientenabstieg.
+    - Nicht-lineare Regression, z. B. lineare Transformationen von $\sigma(x)=\frac{1}{1+e^{-x}}$ oder $\tanh(x)=1-\frac{2}{e^{2x}+1}$, mit Hilfe des Gradientenabstieg.
     - Zuvor: Gradientenabstieg prinzipiell erläutern, und zwar für eine lineare Regression mit einem Ist-Soll-Wert-Paar $(x\mid y)$, einer gegebenen Startfunktion, fixiertem $m$ oder $b$ und Lernrate $\eta$.
     - Eigentlich: Gradientenabstieg unabhängig von Regression diskutieren.

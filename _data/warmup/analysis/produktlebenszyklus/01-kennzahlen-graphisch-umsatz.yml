@@ -29,7 +29,7 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Zeig mir Start und Spitze'
-        text: '<p>Der <strong>$y$-Achsenabschnitt</strong> ist der Absatz bei der Markteinführung: $a(0)=0$, am Anfang wird noch nichts verkauft.</p><p>Der <strong>Hochpunkt</strong> $(8\,|\,13{,}2)$ zeigt den höchsten Absatz: Nach $8$ Monaten werden ca. $13{,}2$ ME pro Monat verkauft.</p>'
+        text: '<p>Der <strong>$y$-Achsenabschnitt</strong> ist der Absatz bei der Markteinführung: $a(0)=0$, am Anfang wird noch nichts verkauft.</p><p>Der <strong>Hochpunkt</strong> $(8\,|\,13{,}2)$ zeigt den höchsten Absatz: Nach $8$ Monaten werden ca. $13{,}2$ ME pro Monat verkauft.</p>'
         zeige: { punkte: [start, hp] }
       - typ: auswahl
         frage: 'Schau dir den Graphen für große $t$ an. Was fällt dir auf?'
@@ -39,7 +39,7 @@ karten:
           - 'Er steigt wieder an.'
         korrekt: 0
         hinweis: 'Verfolge den Graphen ganz nach rechts und vergleiche mit der gestrichelten Linie.'
-        danach: '<p>Genau. Die waagrechte <strong>Asymptote</strong> $y=4$ gibt den <strong>langfristigen Absatz</strong> an: ca. $4$ ME pro Monat. Endet ein Graph dagegen bei einer positiven <strong>Nullstelle</strong>, wird das Produkt dort vom Markt genommen (<strong>Marktaustritt</strong>).</p>'
+        danach: '<p>Genau. Die waagrechte <strong>Asymptote</strong> $y=4$ gibt den <strong>langfristigen Absatz</strong> an: ca. $4$ ME pro Monat. Endet ein Graph dagegen bei einer positiven <strong>Nullstelle</strong>, wird das Produkt dort vom Markt genommen (<strong>Marktaustritt</strong>).</p>'
       - typ: aufdecken
         frage: 'Wann steigt bzw. fällt der Absatz am stärksten?'
         knopf: 'Wendepunkte zeigen'
@@ -66,7 +66,7 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Was ist hier anders?'
-        text: '<p>Der Absatz startet bei $a(0)=7$ ME/Monat. Einen Wendepunkt vor dem Hochpunkt gibt es nur, wenn der Graph am Anfang <strong>linksgekrümmt</strong> ist, also zuerst immer steiler wird.</p>'
+        text: '<p>Der Absatz startet bei $a(0)=7$ ME/Monat. Einen Wendepunkt vor dem Hochpunkt gibt es nur, wenn der Graph am Anfang <strong>linksgekrümmt</strong> ist, also zuerst immer steiler wird.</p>'
       - typ: auswahl
         frage: 'Schau dir den Anfang genau an. Wo steigt dieser Graph am steilsten?'
         optionen:
@@ -103,7 +103,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Start und höchster Absatz</strong>'
         knopf: 'Ablesen'
-        text: '<p>Bei der Markteinführung ist $a(0)=0$. Der Hochpunkt liegt bei ca. $(7{,}2\,|\,15{,}7)$: Nach ca. $7{,}2$ Monaten ist der Absatz mit ca. $15{,}7$ ME/Monat am höchsten.</p>'
+        text: '<p>Bei der Markteinführung ist $a(0)=0$. Der Hochpunkt liegt bei ca. $(7{,}2\,|\,15{,}7)$: Nach ca. $7{,}2$ Monaten ist der Absatz mit ca. $15{,}7$ ME/Monat am höchsten.</p>'
         zeige: { punkte: [hp] }
       - typ: auswahl
         frage: 'Wann wird das Produkt vom Markt genommen?'

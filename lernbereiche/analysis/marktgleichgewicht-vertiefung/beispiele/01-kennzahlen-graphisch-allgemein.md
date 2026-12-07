@@ -30,14 +30,14 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
    ymax=175
 %}
 
-- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $150$. Der Höchstpreis beträgt $150$ GE/ME.
-- **Sättigungsmenge:** Der Graph von $p_N$ schneidet die $x$-Achse bei etwa $185$. Die Sättigungsmenge beträgt etwa $185$ ME.
-- **Mindestangebotspreis:** Der Graph von $p_A$ schneidet die $y$-Achse bei etwa $4$. Der Mindestangebotspreis beträgt etwa $4$ GE/ME.
-- **Marktgleichgewicht:** Die Graphen schneiden sich etwa im Punkt $(40\mid 117)$. Die Gleichgewichtsmenge beträgt etwa $40$ ME, der Gleichgewichtspreis etwa $117$ GE/ME.
+- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $150$. Der Höchstpreis beträgt $150$ GE/ME.
+- **Sättigungsmenge:** Der Graph von $p_N$ schneidet die $x$-Achse bei etwa $185$. Die Sättigungsmenge beträgt etwa $185$ ME.
+- **Mindestangebotspreis:** Der Graph von $p_A$ schneidet die $y$-Achse bei etwa $4$. Der Mindestangebotspreis beträgt etwa $4$ GE/ME.
+- **Marktgleichgewicht:** Die Graphen schneiden sich etwa im Punkt $(40\mid 117)$. Die Gleichgewichtsmenge beträgt etwa $40$ ME, der Gleichgewichtspreis etwa $117$ GE/ME.
 - **Umsatz im Marktgleichgewicht:** Das ist die Fläche des grauen Rechtecks mit den Seitenlängen $x_G$ und $p_G$:
 
   $$
   x_G\cdot p_G\approx 40\cdot 117=4680
   $$
 
-  Der Umsatz im Marktgleichgewicht beträgt etwa $4680$ GE. Abgelesene Werte sind Näherungen; mit den exakten Werten ergibt sich $4742{,}13$ GE.
+  Der Umsatz im Marktgleichgewicht beträgt etwa $4680$ GE. Abgelesene Werte sind Näherungen; mit den exakten Werten ergibt sich $4742{,}13$ GE.

@@ -2,10 +2,10 @@
   {
     "einleitung": "Ein Fahrradhersteller fertigt in einem zweistufigen Produktionsprozess aus den Werkstoffen W1, W2, W3 und W4 zunächst die Baugruppen B1, B2, B3 und B4 und daraus die Fahrräder F1 und F2.</p> <p>Gegeben:</p> <p>\\( WB = \\left(\\begin{matrix}1&0&0&2\\\\3&3&6&2\\\\1&1&3&0\\\\1&1&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BF = \\left(\\begin{matrix}3&2\\\\4&2\\\\1&8\\\\9&7\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 1 ME B1, 6 ME B2, 1 ME B3 und 2 ME B4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Werkstoffe.",
-      "Im Lager befinden sich 24 ME W1, 61 ME W2, 16 ME W3 und 23 ME W4. Sie sollen vollständig zu Baugruppen verarbeitet werden. Bestimmen Sie die Mengen der Baugruppen, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 5 ME F1 und 10 ME F2. Im Lager befinden sich 45 ME B1, 20 ME B2, 55 ME B3 und 85 ME B4. Bestimmen Sie die Mengen der Baugruppen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 2515 ME W1, 5842 ME W2, 1772 ME W3 und 2476 ME W4. Die Fahrräder F1 und F2 sollen im Verhältnis 4:1 hergestellt werden. Bestimmen Sie die Mengen der Fahrräder, die damit höchstens hergestellt werden können."
+      "Es sollen 1 ME B1, 6 ME B2, 1 ME B3 und 2 ME B4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Werkstoffe.",
+      "Im Lager befinden sich 24 ME W1, 61 ME W2, 16 ME W3 und 23 ME W4. Sie sollen vollständig zu Baugruppen verarbeitet werden. Bestimmen Sie die Mengen der Baugruppen, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 5 ME F1 und 10 ME F2. Im Lager befinden sich 45 ME B1, 20 ME B2, 55 ME B3 und 85 ME B4. Bestimmen Sie die Mengen der Baugruppen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 2515 ME W1, 5842 ME W2, 1772 ME W3 und 2476 ME W4. Die Fahrräder F1 und F2 sollen im Verhältnis 4:1 hergestellt werden. Bestimmen Sie die Mengen der Fahrräder, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "W1: {1:NUMERICAL:=5:0} \\(\\quad\\) W2: {1:NUMERICAL:=31:0} \\(\\quad\\) W3: {1:NUMERICAL:=10:0} \\(\\quad\\) W4: {1:NUMERICAL:=11:0}",
@@ -17,10 +17,10 @@
   {
     "einleitung": "Ein Spielwarenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bausteinen B1, B2 und B3 zunächst die Module M1 und M2 und daraus die Sets S1 und S2.</p> <p>Gegeben:</p> <p>\\( MS = \\left(\\begin{matrix}1&0\\\\2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BS = \\left(\\begin{matrix}16&7\\\\15&7\\\\22&7\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 1 ME S1 und 5 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Module.",
-      "Im Lager befinden sich 8 ME M1 und 25 ME M2. Sie sollen vollständig zu Sets verarbeitet werden. Bestimmen Sie die Mengen der Sets, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 20 ME M1 und 30 ME M2. Im Lager befinden sich 240 ME B1, 180 ME B2 und 500 ME B3. Bestimmen Sie die Mengen der Bausteine, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von M1 sind noch 104 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Module werden passend beschafft. Die Sets S1 und S2 sollen im Verhältnis 4:3 hergestellt werden. Bestimmen Sie die Mengen der Sets, die dann hergestellt werden."
+      "Es sollen 1 ME S1 und 5 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Module.",
+      "Im Lager befinden sich 8 ME M1 und 25 ME M2. Sie sollen vollständig zu Sets verarbeitet werden. Bestimmen Sie die Mengen der Sets, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 20 ME M1 und 30 ME M2. Im Lager befinden sich 240 ME B1, 180 ME B2 und 500 ME B3. Bestimmen Sie die Mengen der Bausteine, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von M1 sind noch 104 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Module werden passend beschafft. Die Sets S1 und S2 sollen im Verhältnis 4:3 hergestellt werden. Bestimmen Sie die Mengen der Sets, die dann hergestellt werden."
     ],
     "antworten": [
       "M1: {1:NUMERICAL:=1:0} \\(\\quad\\) M2: {1:NUMERICAL:=7:0}",
@@ -32,10 +32,10 @@
   {
     "einleitung": "Ein Bootshersteller fertigt in einem zweistufigen Produktionsprozess aus den Kunststoffen K1, K2 und K3 zunächst die Luftkammern L1, L2 und L3 und daraus die Schlauchboote S1, S2 und S3.</p> <p>Gegeben:</p> <p>\\( KL = \\left(\\begin{matrix}1&1&0\\\\2&3&0\\\\1&1&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KS = \\left(\\begin{matrix}5&5&2\\\\14&15&6\\\\7&7&3\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 8 ME S1, 4 ME S2 und 6 ME S3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Luftkammern.",
-      "Im Lager befinden sich 2 ME L1, 62 ME L2 und 27 ME L3. Sie sollen vollständig zu Schlauchbooten verarbeitet werden. Bestimmen Sie die Mengen der Schlauchboote, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 15 ME S1, 5 ME S2 und 25 ME S3. Im Lager befinden sich 5 ME L1, 135 ME L2 und 75 ME L3. Bestimmen Sie die Mengen der Luftkammern, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von K1 sind noch 506 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Kunststoffe werden passend beschafft. Die Schlauchboote S1, S2 und S3 sollen im Verhältnis 2:2:1 hergestellt werden. Bestimmen Sie die Mengen der Schlauchboote, die dann hergestellt werden."
+      "Es sollen 8 ME S1, 4 ME S2 und 6 ME S3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Luftkammern.",
+      "Im Lager befinden sich 2 ME L1, 62 ME L2 und 27 ME L3. Sie sollen vollständig zu Schlauchbooten verarbeitet werden. Bestimmen Sie die Mengen der Schlauchboote, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 15 ME S1, 5 ME S2 und 25 ME S3. Im Lager befinden sich 5 ME L1, 135 ME L2 und 75 ME L3. Bestimmen Sie die Mengen der Luftkammern, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von K1 sind noch 506 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Kunststoffe werden passend beschafft. Die Schlauchboote S1, S2 und S3 sollen im Verhältnis 2:2:1 hergestellt werden. Bestimmen Sie die Mengen der Schlauchboote, die dann hergestellt werden."
     ],
     "antworten": [
       "L1: {1:NUMERICAL:=8:0} \\(\\quad\\) L2: {1:NUMERICAL:=64:0} \\(\\quad\\) L3: {1:NUMERICAL:=30:0}",
@@ -47,10 +47,10 @@
   {
     "einleitung": "Ein Sportartikelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Garnen G1 und G2 zunächst die Webstoffe W1 und W2 und daraus die Trikots T1, T2 und T3.</p> <p>Gegeben:</p> <p>\\( GW = \\left(\\begin{matrix}1&1\\\\5&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GT = \\left(\\begin{matrix}8&13&4\\\\44&70&23\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 3 ME T1, 2 ME T2 und 1 ME T3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Webstoffe.",
-      "Im Lager befinden sich 12 ME G1 und 66 ME G2. Sie sollen vollständig zu Webstoffen verarbeitet werden. Bestimmen Sie die Mengen der Webstoffe, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 25 ME T1, 10 ME T2 und 5 ME T3. Im Lager befinden sich 245 ME W1 und 135 ME W2. Bestimmen Sie die Mengen der Webstoffe, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von W1 sind noch 228 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Webstoffe werden passend beschafft. Die Trikots T1, T2 und T3 sollen im Verhältnis 3:3:2 hergestellt werden. Bestimmen Sie die Mengen der Trikots, die dann hergestellt werden."
+      "Es sollen 3 ME T1, 2 ME T2 und 1 ME T3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Webstoffe.",
+      "Im Lager befinden sich 12 ME G1 und 66 ME G2. Sie sollen vollständig zu Webstoffen verarbeitet werden. Bestimmen Sie die Mengen der Webstoffe, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 25 ME T1, 10 ME T2 und 5 ME T3. Im Lager befinden sich 245 ME W1 und 135 ME W2. Bestimmen Sie die Mengen der Webstoffe, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von W1 sind noch 228 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Webstoffe werden passend beschafft. Die Trikots T1, T2 und T3 sollen im Verhältnis 3:3:2 hergestellt werden. Bestimmen Sie die Mengen der Trikots, die dann hergestellt werden."
     ],
     "antworten": [
       "W1: {1:NUMERICAL:=29:0} \\(\\quad\\) W2: {1:NUMERICAL:=25:0}",
@@ -62,10 +62,10 @@
   {
     "einleitung": "Ein Pharmaunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Wirkstoffen W1, W2 und W3 zunächst die Granulate G1 und G2 und daraus die Tabletten T1 und T2.</p> <p>Gegeben:</p> <p>\\( GT = \\left(\\begin{matrix}1&0\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WT = \\left(\\begin{matrix}29&5\\\\11&1\\\\31&7\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 7 ME G1 und 9 ME G2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Wirkstoffe.",
-      "Im Lager befinden sich 6 ME G1 und 29 ME G2. Sie sollen vollständig zu Tabletten verarbeitet werden. Bestimmen Sie die Mengen der Tabletten, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 25 ME T1 und 10 ME T2. Im Lager befinden sich 15 ME G1 und 130 ME G2. Bestimmen Sie die Mengen der Granulate, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 3752 ME W1, 1403 ME W2 und 3930 ME W3. Die Tabletten T1 und T2 sollen im Verhältnis 4:1 hergestellt werden. Bestimmen Sie die Mengen der Tabletten, die damit höchstens hergestellt werden können."
+      "Es sollen 7 ME G1 und 9 ME G2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Wirkstoffe.",
+      "Im Lager befinden sich 6 ME G1 und 29 ME G2. Sie sollen vollständig zu Tabletten verarbeitet werden. Bestimmen Sie die Mengen der Tabletten, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 25 ME T1 und 10 ME T2. Im Lager befinden sich 15 ME G1 und 130 ME G2. Bestimmen Sie die Mengen der Granulate, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 3752 ME W1, 1403 ME W2 und 3930 ME W3. Die Tabletten T1 und T2 sollen im Verhältnis 4:1 hergestellt werden. Bestimmen Sie die Mengen der Tabletten, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "W1: {1:NUMERICAL:=108:0} \\(\\quad\\) W2: {1:NUMERICAL:=58:0} \\(\\quad\\) W3: {1:NUMERICAL:=84:0}",
@@ -77,10 +77,10 @@
   {
     "einleitung": "Ein Düngemittelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährsalzen N1 und N2 zunächst die Konzentrate K1 und K2 und daraus die Dünger D1 und D2.</p> <p>Gegeben:</p> <p>\\( KD = \\left(\\begin{matrix}1&2\\\\1&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ND = \\left(\\begin{matrix}2&5\\\\3&7\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 1 ME D1 und 5 ME D2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Konzentrate.",
-      "Im Lager befinden sich 7 ME N1 und 9 ME N2. Sie sollen vollständig zu Konzentraten verarbeitet werden. Bestimmen Sie die Mengen der Konzentrate, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 30 ME D1 und 5 ME D2. Im Lager befinden sich 30 ME K1 und 55 ME K2. Bestimmen Sie die Mengen der Konzentrate, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von K2 sind noch 150 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Konzentrate werden passend beschafft. Die Dünger D1 und D2 sollen im Verhältnis 3:4 hergestellt werden. Bestimmen Sie die Mengen der Dünger, die dann hergestellt werden."
+      "Es sollen 1 ME D1 und 5 ME D2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Konzentrate.",
+      "Im Lager befinden sich 7 ME N1 und 9 ME N2. Sie sollen vollständig zu Konzentraten verarbeitet werden. Bestimmen Sie die Mengen der Konzentrate, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 30 ME D1 und 5 ME D2. Im Lager befinden sich 30 ME K1 und 55 ME K2. Bestimmen Sie die Mengen der Konzentrate, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von K2 sind noch 150 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Konzentrate werden passend beschafft. Die Dünger D1 und D2 sollen im Verhältnis 3:4 hergestellt werden. Bestimmen Sie die Mengen der Dünger, die dann hergestellt werden."
     ],
     "antworten": [
       "K1: {1:NUMERICAL:=11:0} \\(\\quad\\) K2: {1:NUMERICAL:=16:0}",
@@ -92,10 +92,10 @@
   {
     "einleitung": "Eine Großbäckerei fertigt in einem zweistufigen Produktionsprozess aus den Mehlsorten M1 und M2 zunächst die Teige T1 und T2 und daraus die Brote B1, B2, B3 und B4.</p> <p>Gegeben:</p> <p>\\( MT = \\left(\\begin{matrix}1&1\\\\2&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MB = \\left(\\begin{matrix}9&15&10&2\\\\26&39&22&5\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 5 ME B1, 6 ME B2, 3 ME B3 und 2 ME B4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Teige.",
-      "Im Lager befinden sich 7 ME M1 und 16 ME M2. Sie sollen vollständig zu Teigen verarbeitet werden. Bestimmen Sie die Mengen der Teige, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 30 ME B1, 20 ME B2, 20 ME B3 und 5 ME B4. Im Lager befinden sich 165 ME T1 und 685 ME T2. Bestimmen Sie die Mengen der Teige, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 1526 ME M1 und 3696 ME M2. Die Brote B1, B2, B3 und B4 sollen im Verhältnis 3:1:2:3 hergestellt werden. Bestimmen Sie die Mengen der Brote, die damit höchstens hergestellt werden können."
+      "Es sollen 5 ME B1, 6 ME B2, 3 ME B3 und 2 ME B4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Teige.",
+      "Im Lager befinden sich 7 ME M1 und 16 ME M2. Sie sollen vollständig zu Teigen verarbeitet werden. Bestimmen Sie die Mengen der Teige, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 30 ME B1, 20 ME B2, 20 ME B3 und 5 ME B4. Im Lager befinden sich 165 ME T1 und 685 ME T2. Bestimmen Sie die Mengen der Teige, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 1526 ME M1 und 3696 ME M2. Die Brote B1, B2, B3 und B4 sollen im Verhältnis 3:1:2:3 hergestellt werden. Bestimmen Sie die Mengen der Brote, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "T1: {1:NUMERICAL:=67:0} \\(\\quad\\) T2: {1:NUMERICAL:=102:0}",
@@ -107,10 +107,10 @@
   {
     "einleitung": "Ein Getränkehersteller fertigt in einem zweistufigen Produktionsprozess aus den Aromen A1 und A2 zunächst die Sirupe S1 und S2 und daraus die Limonaden L1 und L2.</p> <p>Gegeben:</p> <p>\\( AS = \\left(\\begin{matrix}1&0\\\\3&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( SL = \\left(\\begin{matrix}1&5\\\\0&1\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 2 ME S1 und 4 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Aromen.",
-      "Im Lager befinden sich 18 ME A1 und 56 ME A2. Sie sollen vollständig zu Limonaden verarbeitet werden. Bestimmen Sie die Mengen der Limonaden, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 25 ME L1 und 30 ME L2. Im Lager befinden sich 115 ME A1 und 575 ME A2. Bestimmen Sie die Mengen der Aromen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 54 ME S1 und 15 ME S2. Die Limonaden L1 und L2 sollen im Verhältnis 4:1 hergestellt werden. Bestimmen Sie die Mengen der Limonaden, die damit höchstens hergestellt werden können."
+      "Es sollen 2 ME S1 und 4 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Aromen.",
+      "Im Lager befinden sich 18 ME A1 und 56 ME A2. Sie sollen vollständig zu Limonaden verarbeitet werden. Bestimmen Sie die Mengen der Limonaden, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 25 ME L1 und 30 ME L2. Im Lager befinden sich 115 ME A1 und 575 ME A2. Bestimmen Sie die Mengen der Aromen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 54 ME S1 und 15 ME S2. Die Limonaden L1 und L2 sollen im Verhältnis 4:1 hergestellt werden. Bestimmen Sie die Mengen der Limonaden, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "A1: {1:NUMERICAL:=2:0} \\(\\quad\\) A2: {1:NUMERICAL:=10:0}",
@@ -122,10 +122,10 @@
   {
     "einleitung": "Ein Kofferhersteller fertigt in einem zweistufigen Produktionsprozess aus den Granulaten G1 und G2 zunächst die Formteile F1 und F2 und daraus die Koffer K1 und K2.</p> <p>Gegeben:</p> <p>\\( GF = \\left(\\begin{matrix}1&2\\\\3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FK = \\left(\\begin{matrix}1&1\\\\4&5\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 4 ME K1 und 9 ME K2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Formteile.",
-      "Im Lager befinden sich 74 ME G1 und 255 ME G2. Sie sollen vollständig zu Koffern verarbeitet werden. Bestimmen Sie die Mengen der Koffer, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 5 ME K1 und 10 ME K2. Im Lager befinden sich 5 ME F1 und 80 ME F2. Bestimmen Sie die Mengen der Formteile, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 522 ME G1 und 2048 ME G2. Die Koffer K1 und K2 sollen im Verhältnis 2:1 hergestellt werden. Bestimmen Sie die Mengen der Koffer, die damit höchstens hergestellt werden können."
+      "Es sollen 4 ME K1 und 9 ME K2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Formteile.",
+      "Im Lager befinden sich 74 ME G1 und 255 ME G2. Sie sollen vollständig zu Koffern verarbeitet werden. Bestimmen Sie die Mengen der Koffer, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 5 ME K1 und 10 ME K2. Im Lager befinden sich 5 ME F1 und 80 ME F2. Bestimmen Sie die Mengen der Formteile, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 522 ME G1 und 2048 ME G2. Die Koffer K1 und K2 sollen im Verhältnis 2:1 hergestellt werden. Bestimmen Sie die Mengen der Koffer, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "F1: {1:NUMERICAL:=13:0} \\(\\quad\\) F2: {1:NUMERICAL:=61:0}",
@@ -137,10 +137,10 @@
   {
     "einleitung": "Ein Kosmetikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pflanzenextrakten P1, P2 und P3 zunächst die Grundmischungen G1 und G2 und daraus die Cremes C1 und C2.</p> <p>Gegeben:</p> <p>\\( PG = \\left(\\begin{matrix}2&7\\\\3&3\\\\1&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GC = \\left(\\begin{matrix}1&2\\\\2&5\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 8 ME G1 und 5 ME G2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Pflanzenextrakte.",
-      "Im Lager befinden sich 20 ME G1 und 47 ME G2. Sie sollen vollständig zu Cremes verarbeitet werden. Bestimmen Sie die Mengen der Cremes, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 30 ME C1 und 25 ME C2. Im Lager befinden sich 100 ME G1 und 105 ME G2. Bestimmen Sie die Mengen der Grundmischungen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 73 ME G1 und 117 ME G2. Die Cremes C1 und C2 sollen im Verhältnis 2:1 hergestellt werden. Bestimmen Sie die Mengen der Cremes, die damit höchstens hergestellt werden können."
+      "Es sollen 8 ME G1 und 5 ME G2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Pflanzenextrakte.",
+      "Im Lager befinden sich 20 ME G1 und 47 ME G2. Sie sollen vollständig zu Cremes verarbeitet werden. Bestimmen Sie die Mengen der Cremes, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 30 ME C1 und 25 ME C2. Im Lager befinden sich 100 ME G1 und 105 ME G2. Bestimmen Sie die Mengen der Grundmischungen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 73 ME G1 und 117 ME G2. Die Cremes C1 und C2 sollen im Verhältnis 2:1 hergestellt werden. Bestimmen Sie die Mengen der Cremes, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "P1: {1:NUMERICAL:=51:0} \\(\\quad\\) P2: {1:NUMERICAL:=39:0} \\(\\quad\\) P3: {1:NUMERICAL:=33:0}",
@@ -152,10 +152,10 @@
   {
     "einleitung": "Ein Farbenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pigmenten P1, P2, P3 und P4 zunächst die Basisfarben B1, B2 und B3 und daraus die Lacke L1, L2 und L3.</p> <p>Gegeben:</p> <p>\\( PB = \\left(\\begin{matrix}8&4&9\\\\4&6&6\\\\6&9&7\\\\7&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BL = \\left(\\begin{matrix}3&8&0\\\\1&3&0\\\\4&6&1\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 2 ME B1, 4 ME B2 und 1 ME B3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Pigmente.",
-      "Im Lager befinden sich 46 ME B1, 17 ME B2 und 47 ME B3. Sie sollen vollständig zu Lacken verarbeitet werden. Bestimmen Sie die Mengen der Lacke, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 20 ME B1, 20 ME B2 und 30 ME B3. Im Lager befinden sich 750 ME P1, 460 ME P2, 720 ME P3 und 120 ME P4. Bestimmen Sie die Mengen der Pigmente, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von P2 sind noch 2744 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Pigmente werden passend beschafft. Die Lacke L1, L2 und L3 sollen im Verhältnis 1:4:1 hergestellt werden. Bestimmen Sie die Mengen der Lacke, die dann hergestellt werden."
+      "Es sollen 2 ME B1, 4 ME B2 und 1 ME B3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Pigmente.",
+      "Im Lager befinden sich 46 ME B1, 17 ME B2 und 47 ME B3. Sie sollen vollständig zu Lacken verarbeitet werden. Bestimmen Sie die Mengen der Lacke, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 20 ME B1, 20 ME B2 und 30 ME B3. Im Lager befinden sich 750 ME P1, 460 ME P2, 720 ME P3 und 120 ME P4. Bestimmen Sie die Mengen der Pigmente, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von P2 sind noch 2744 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Pigmente werden passend beschafft. Die Lacke L1, L2 und L3 sollen im Verhältnis 1:4:1 hergestellt werden. Bestimmen Sie die Mengen der Lacke, die dann hergestellt werden."
     ],
     "antworten": [
       "P1: {1:NUMERICAL:=41:0} \\(\\quad\\) P2: {1:NUMERICAL:=38:0} \\(\\quad\\) P3: {1:NUMERICAL:=55:0} \\(\\quad\\) P4: {1:NUMERICAL:=23:0}",
@@ -167,10 +167,10 @@
   {
     "einleitung": "Ein Tierfutterhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährstoffen N1, N2 und N3 zunächst die Vormischungen V1 und V2 und daraus die Futtersorten F1 und F2.</p> <p>Gegeben:</p> <p>\\( NV = \\left(\\begin{matrix}2&5\\\\8&8\\\\7&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( VF = \\left(\\begin{matrix}0&1\\\\1&1\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 5 ME V1 und 4 ME V2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Nährstoffe.",
-      "Im Lager befinden sich 5 ME V1 und 6 ME V2. Sie sollen vollständig zu Futtersorten verarbeitet werden. Bestimmen Sie die Mengen der Futtersorten, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 20 ME F1 und 5 ME F2. Im Lager befinden sich 5 ME V1 und 15 ME V2. Bestimmen Sie die Mengen der Vormischungen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 68 ME V1 und 139 ME V2. Die Futtersorten F1 und F2 sollen im Verhältnis 3:4 hergestellt werden. Bestimmen Sie die Mengen der Futtersorten, die damit höchstens hergestellt werden können."
+      "Es sollen 5 ME V1 und 4 ME V2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Nährstoffe.",
+      "Im Lager befinden sich 5 ME V1 und 6 ME V2. Sie sollen vollständig zu Futtersorten verarbeitet werden. Bestimmen Sie die Mengen der Futtersorten, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 20 ME F1 und 5 ME F2. Im Lager befinden sich 5 ME V1 und 15 ME V2. Bestimmen Sie die Mengen der Vormischungen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 68 ME V1 und 139 ME V2. Die Futtersorten F1 und F2 sollen im Verhältnis 3:4 hergestellt werden. Bestimmen Sie die Mengen der Futtersorten, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "N1: {1:NUMERICAL:=30:0} \\(\\quad\\) N2: {1:NUMERICAL:=72:0} \\(\\quad\\) N3: {1:NUMERICAL:=43:0}",
@@ -182,10 +182,10 @@
   {
     "einleitung": "Ein Textilunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Fasern F1 und F2 zunächst die Garne G1 und G2 und daraus die Stoffe S1 und S2.</p> <p>Gegeben:</p> <p>\\( FG = \\left(\\begin{matrix}5&4\\\\1&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GS = \\left(\\begin{matrix}7&1\\\\1&2\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 8 ME S1 und 4 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Fasern.",
-      "Im Lager befinden sich 37 ME F1 und 9 ME F2. Sie sollen vollständig zu Garnen verarbeitet werden. Bestimmen Sie die Mengen der Garne, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 5 ME G1 und 30 ME G2. Im Lager befinden sich 125 ME F1 und 35 ME F2. Bestimmen Sie die Mengen der Fasern, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 150 ME G1 und 130 ME G2. Die Stoffe S1 und S2 sollen im Verhältnis 1:3 hergestellt werden. Bestimmen Sie die Mengen der Stoffe, die damit höchstens hergestellt werden können."
+      "Es sollen 8 ME S1 und 4 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Fasern.",
+      "Im Lager befinden sich 37 ME F1 und 9 ME F2. Sie sollen vollständig zu Garnen verarbeitet werden. Bestimmen Sie die Mengen der Garne, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 5 ME G1 und 30 ME G2. Im Lager befinden sich 125 ME F1 und 35 ME F2. Bestimmen Sie die Mengen der Fasern, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 150 ME G1 und 130 ME G2. Die Stoffe S1 und S2 sollen im Verhältnis 1:3 hergestellt werden. Bestimmen Sie die Mengen der Stoffe, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "F1: {1:NUMERICAL:=364:0} \\(\\quad\\) F2: {1:NUMERICAL:=76:0}",
@@ -197,10 +197,10 @@
   {
     "einleitung": "Ein Müslihersteller fertigt in einem zweistufigen Produktionsprozess aus den Getreidesorten G1, G2 und G3 zunächst die Flockenmischungen F1, F2 und F3 und daraus die Müslis M1, M2, M3 und M4.</p> <p>Gegeben:</p> <p>\\( GF = \\left(\\begin{matrix}1&3&0\\\\2&7&0\\\\2&7&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GM = \\left(\\begin{matrix}21&15&27&10\\\\48&34&61&23\\\\52&42&67&28\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 9 ME M1, 3 ME M2, 8 ME M3 und 6 ME M4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Flockenmischungen.",
-      "Im Lager befinden sich 13 ME G1, 28 ME G2 und 34 ME G3. Sie sollen vollständig zu Flockenmischungen verarbeitet werden. Bestimmen Sie die Mengen der Flockenmischungen, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 30 ME F1, 25 ME F2 und 5 ME F3. Im Lager befinden sich 75 ME G1, 275 ME G2 und 240 ME G3. Bestimmen Sie die Mengen der Getreidesorten, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 418 ME F1, 781 ME F2 und 738 ME F3. Die Müslis M1, M2, M3 und M4 sollen im Verhältnis 3:1:1:1 hergestellt werden. Bestimmen Sie die Mengen der Müslis, die damit höchstens hergestellt werden können."
+      "Es sollen 9 ME M1, 3 ME M2, 8 ME M3 und 6 ME M4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Flockenmischungen.",
+      "Im Lager befinden sich 13 ME G1, 28 ME G2 und 34 ME G3. Sie sollen vollständig zu Flockenmischungen verarbeitet werden. Bestimmen Sie die Mengen der Flockenmischungen, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 30 ME F1, 25 ME F2 und 5 ME F3. Im Lager befinden sich 75 ME G1, 275 ME G2 und 240 ME G3. Bestimmen Sie die Mengen der Getreidesorten, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 418 ME F1, 781 ME F2 und 738 ME F3. Die Müslis M1, M2, M3 und M4 sollen im Verhältnis 3:1:1:1 hergestellt werden. Bestimmen Sie die Mengen der Müslis, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "F1: {1:NUMERICAL:=90:0} \\(\\quad\\) F2: {1:NUMERICAL:=140:0} \\(\\quad\\) F3: {1:NUMERICAL:=138:0}",
@@ -212,10 +212,10 @@
   {
     "einleitung": "Ein Teehersteller fertigt in einem zweistufigen Produktionsprozess aus den Kräutern K1 und K2 zunächst die Mischungen M1 und M2 und daraus die Teesorten T1 und T2.</p> <p>Gegeben:</p> <p>\\( KM = \\left(\\begin{matrix}3&1\\\\1&0\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KT = \\left(\\begin{matrix}5&1\\\\1&0\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 6 ME T1 und 5 ME T2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Mischungen.",
-      "Im Lager befinden sich 3 ME M1 und 13 ME M2. Sie sollen vollständig zu Teesorten verarbeitet werden. Bestimmen Sie die Mengen der Teesorten, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 30 ME M1 und 20 ME M2. Im Lager befinden sich 70 ME K1 und 40 ME K2. Bestimmen Sie die Mengen der Kräuter, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 72 ME M1 und 223 ME M2. Die Teesorten T1 und T2 sollen im Verhältnis 3:2 hergestellt werden. Bestimmen Sie die Mengen der Teesorten, die damit höchstens hergestellt werden können."
+      "Es sollen 6 ME T1 und 5 ME T2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Mischungen.",
+      "Im Lager befinden sich 3 ME M1 und 13 ME M2. Sie sollen vollständig zu Teesorten verarbeitet werden. Bestimmen Sie die Mengen der Teesorten, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 30 ME M1 und 20 ME M2. Im Lager befinden sich 70 ME K1 und 40 ME K2. Bestimmen Sie die Mengen der Kräuter, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 72 ME M1 und 223 ME M2. Die Teesorten T1 und T2 sollen im Verhältnis 3:2 hergestellt werden. Bestimmen Sie die Mengen der Teesorten, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "M1: {1:NUMERICAL:=6:0} \\(\\quad\\) M2: {1:NUMERICAL:=17:0}",
@@ -227,10 +227,10 @@
   {
     "einleitung": "Eine Schokoladenfabrik fertigt in einem zweistufigen Produktionsprozess aus den Kakaosorten K1, K2 und K3 zunächst die Schokoladenmassen S1, S2 und S3 und daraus die Tafeln T1, T2 und T3.</p> <p>Gegeben:</p> <p>\\( KS = \\left(\\begin{matrix}3&2&1\\\\2&1&0\\\\4&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ST = \\left(\\begin{matrix}3&2&2\\\\1&1&0\\\\2&2&1\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 1 ME T1, 1 ME T2 und 2 ME T3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Schokoladenmassen.",
-      "Im Lager befinden sich 178 ME K1, 94 ME K2 und 218 ME K3. Sie sollen vollständig zu Tafeln verarbeitet werden. Bestimmen Sie die Mengen der Tafeln, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 30 ME T1, 20 ME T2 und 25 ME T3. Im Lager befinden sich 665 ME K1, 350 ME K2 und 1165 ME K3. Bestimmen Sie die Mengen der Kakaosorten, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von S2 sind noch 102 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Schokoladenmassen werden passend beschafft. Die Tafeln T1, T2 und T3 sollen im Verhältnis 2:1:4 hergestellt werden. Bestimmen Sie die Mengen der Tafeln, die dann hergestellt werden."
+      "Es sollen 1 ME T1, 1 ME T2 und 2 ME T3 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Schokoladenmassen.",
+      "Im Lager befinden sich 178 ME K1, 94 ME K2 und 218 ME K3. Sie sollen vollständig zu Tafeln verarbeitet werden. Bestimmen Sie die Mengen der Tafeln, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 30 ME T1, 20 ME T2 und 25 ME T3. Im Lager befinden sich 665 ME K1, 350 ME K2 und 1165 ME K3. Bestimmen Sie die Mengen der Kakaosorten, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von S2 sind noch 102 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Schokoladenmassen werden passend beschafft. Die Tafeln T1, T2 und T3 sollen im Verhältnis 2:1:4 hergestellt werden. Bestimmen Sie die Mengen der Tafeln, die dann hergestellt werden."
     ],
     "antworten": [
       "S1: {1:NUMERICAL:=9:0} \\(\\quad\\) S2: {1:NUMERICAL:=2:0} \\(\\quad\\) S3: {1:NUMERICAL:=6:0}",
@@ -242,10 +242,10 @@
   {
     "einleitung": "Ein Möbelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Hölzern H1, H2 und H3 zunächst die Platten P1, P2 und P3 und daraus die Schränke S1, S2, S3 und S4.</p> <p>Gegeben:</p> <p>\\( HP = \\left(\\begin{matrix}1&2&0\\\\2&5&0\\\\1&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PS = \\left(\\begin{matrix}6&5&7&3\\\\9&7&2&4\\\\6&2&6&6\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 8 ME S1, 3 ME S2, 5 ME S3 und 5 ME S4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Platten.",
-      "Im Lager befinden sich 10 ME H1, 24 ME H2 und 12 ME H3. Sie sollen vollständig zu Platten verarbeitet werden. Bestimmen Sie die Mengen der Platten, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 20 ME P1, 5 ME P2 und 25 ME P3. Im Lager befinden sich 20 ME H1, 85 ME H2 und 65 ME H3. Bestimmen Sie die Mengen der Hölzer, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von P1 sind noch 1431 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Platten werden passend beschafft. Die Schränke S1, S2, S3 und S4 sollen im Verhältnis 1:4:3:2 hergestellt werden. Bestimmen Sie die Mengen der Schränke, die dann hergestellt werden."
+      "Es sollen 8 ME S1, 3 ME S2, 5 ME S3 und 5 ME S4 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Platten.",
+      "Im Lager befinden sich 10 ME H1, 24 ME H2 und 12 ME H3. Sie sollen vollständig zu Platten verarbeitet werden. Bestimmen Sie die Mengen der Platten, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 20 ME P1, 5 ME P2 und 25 ME P3. Im Lager befinden sich 20 ME H1, 85 ME H2 und 65 ME H3. Bestimmen Sie die Mengen der Hölzer, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von P1 sind noch 1431 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Platten werden passend beschafft. Die Schränke S1, S2, S3 und S4 sollen im Verhältnis 1:4:3:2 hergestellt werden. Bestimmen Sie die Mengen der Schränke, die dann hergestellt werden."
     ],
     "antworten": [
       "P1: {1:NUMERICAL:=113:0} \\(\\quad\\) P2: {1:NUMERICAL:=123:0} \\(\\quad\\) P3: {1:NUMERICAL:=114:0}",
@@ -257,10 +257,10 @@
   {
     "einleitung": "Ein Elektronikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bauelementen B1 und B2 zunächst die Platinen P1 und P2 und daraus die Steuergeräte S1 und S2.</p> <p>Gegeben:</p> <p>\\( BP = \\left(\\begin{matrix}1&1\\\\1&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PS = \\left(\\begin{matrix}9&4\\\\2&1\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 5 ME S1 und 3 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Bauelemente.",
-      "Im Lager befinden sich 41 ME B1 und 49 ME B2. Sie sollen vollständig zu Steuergeräten verarbeitet werden. Bestimmen Sie die Mengen der Steuergeräte, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 20 ME P1 und 30 ME P2. Im Lager befinden sich 30 ME B1 und 120 ME B2. Bestimmen Sie die Mengen der Bauelemente, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 525 ME B1 und 667 ME B2. Die Steuergeräte S1 und S2 sollen im Verhältnis 1:2 hergestellt werden. Bestimmen Sie die Mengen der Steuergeräte, die damit höchstens hergestellt werden können."
+      "Es sollen 5 ME S1 und 3 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Bauelemente.",
+      "Im Lager befinden sich 41 ME B1 und 49 ME B2. Sie sollen vollständig zu Steuergeräten verarbeitet werden. Bestimmen Sie die Mengen der Steuergeräte, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 20 ME P1 und 30 ME P2. Im Lager befinden sich 30 ME B1 und 120 ME B2. Bestimmen Sie die Mengen der Bauelemente, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 525 ME B1 und 667 ME B2. Die Steuergeräte S1 und S2 sollen im Verhältnis 1:2 hergestellt werden. Bestimmen Sie die Mengen der Steuergeräte, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "B1: {1:NUMERICAL:=70:0} \\(\\quad\\) B2: {1:NUMERICAL:=83:0}",
@@ -272,10 +272,10 @@
   {
     "einleitung": "Ein Papierhersteller fertigt in einem zweistufigen Produktionsprozess aus den Faserstoffen F1 und F2 zunächst die Papiere P1 und P2 und daraus die Kartonagen K1 und K2.</p> <p>Gegeben:</p> <p>\\( FP = \\left(\\begin{matrix}5&7\\\\2&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FK = \\left(\\begin{matrix}19&7\\\\8&3\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 9 ME P1 und 4 ME P2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Faserstoffe.",
-      "Im Lager befinden sich 45 ME F1 und 19 ME F2. Sie sollen vollständig zu Kartonagen verarbeitet werden. Bestimmen Sie die Mengen der Kartonagen, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 25 ME P1 und 10 ME P2. Im Lager befinden sich 285 ME F1 und 50 ME F2. Bestimmen Sie die Mengen der Faserstoffe, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von P2 sind noch 253 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Papiere werden passend beschafft. Die Kartonagen K1 und K2 sollen im Verhältnis 4:3 hergestellt werden. Bestimmen Sie die Mengen der Kartonagen, die dann hergestellt werden."
+      "Es sollen 9 ME P1 und 4 ME P2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Faserstoffe.",
+      "Im Lager befinden sich 45 ME F1 und 19 ME F2. Sie sollen vollständig zu Kartonagen verarbeitet werden. Bestimmen Sie die Mengen der Kartonagen, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 25 ME P1 und 10 ME P2. Im Lager befinden sich 285 ME F1 und 50 ME F2. Bestimmen Sie die Mengen der Faserstoffe, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Von P2 sind noch 253 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Papiere werden passend beschafft. Die Kartonagen K1 und K2 sollen im Verhältnis 4:3 hergestellt werden. Bestimmen Sie die Mengen der Kartonagen, die dann hergestellt werden."
     ],
     "antworten": [
       "F1: {1:NUMERICAL:=73:0} \\(\\quad\\) F2: {1:NUMERICAL:=30:0}",
@@ -287,10 +287,10 @@
   {
     "einleitung": "Ein Safthersteller fertigt in einem zweistufigen Produktionsprozess aus den Früchten F1 und F2 zunächst die Direktsäfte D1 und D2 und daraus die Smoothies S1 und S2.</p> <p>Gegeben:</p> <p>\\( FD = \\left(\\begin{matrix}5&2\\\\2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FS = \\left(\\begin{matrix}5&7\\\\2&3\\end{matrix}\\right) \\)",
     "fragen": [
-      "Es sollen 1 ME S1 und 9 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Früchte.",
-      "Im Lager befinden sich 80 ME F1 und 33 ME F2. Sie sollen vollständig zu Smoothies verarbeitet werden. Bestimmen Sie die Mengen der Smoothies, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 20 ME S1 und 10 ME S2. Im Lager befinden sich 180 ME F1 und 50 ME F2. Bestimmen Sie die Mengen der Früchte, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 104 ME D1 und 89 ME D2. Die Smoothies S1 und S2 sollen im Verhältnis 1:3 hergestellt werden. Bestimmen Sie die Mengen der Smoothies, die damit höchstens hergestellt werden können."
+      "Es sollen 1 ME S1 und 9 ME S2 hergestellt werden. Bestimmen Sie die dafür benötigten Mengen der Früchte.",
+      "Im Lager befinden sich 80 ME F1 und 33 ME F2. Sie sollen vollständig zu Smoothies verarbeitet werden. Bestimmen Sie die Mengen der Smoothies, die damit hergestellt werden können.",
+      "Ein Auftrag umfasst 20 ME S1 und 10 ME S2. Im Lager befinden sich 180 ME F1 und 50 ME F2. Bestimmen Sie die Mengen der Früchte, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Im Lager befinden sich 104 ME D1 und 89 ME D2. Die Smoothies S1 und S2 sollen im Verhältnis 1:3 hergestellt werden. Bestimmen Sie die Mengen der Smoothies, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "F1: {1:NUMERICAL:=68:0} \\(\\quad\\) F2: {1:NUMERICAL:=29:0}",

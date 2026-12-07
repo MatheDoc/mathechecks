@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/beispiele/03-zinssatzwechsel.html
 ---
-Eine Tischlerei legt $20\,000$ € an. In den ersten 3 Jahren wird das Kapital mit $2\,\%$ verzinst, anschließend 5 Jahre lang mit einem anderen Zinssatz. Nach insgesamt 8 Jahren beträgt das Guthaben $25\,200$ €.
+Eine Tischlerei legt $20\,000$ € an. In den ersten 3 Jahren wird das Kapital mit $2\,\%$ verzinst, anschließend 5 Jahre lang mit einem anderen Zinssatz. Nach insgesamt 8 Jahren beträgt das Guthaben $25\,200$ €.
 
 a) Wie hoch ist das Guthaben am Ende der ersten Zinsphase?
 
@@ -13,8 +13,8 @@ b) Mit welchem Zinssatz wurde das Kapital in der zweiten Zinsphase verzinst?
 | | Phase 1 | Phase 2 |
 | Dauer | $n_1 = 3$ | $n_2 = 5$ |
 | Zinssatz | $p_1 = 2\,\%$ | $p_2$ gesucht |
-| Kapital am Anfang | $K_0 = 20\,000$ € | $K_3 = \,?$ |
-| Kapital am Ende | $K_3 = \,?$ | $K_8 = 25\,200$ € |
+| Kapital am Anfang | $K_0 = 20\,000$ € | $K_3 = \,?$ |
+| Kapital am Ende | $K_3 = \,?$ | $K_8 = 25\,200$ € |
 
 Der Zwischenwert $K_3$ verbindet beide Phasen. Die Unbekannte liegt in Phase 2, also wird $K_3$ vorwärts aus Phase 1 berechnet.
 
@@ -40,7 +40,7 @@ In der zweiten Phase wurde das Kapital mit etwa $3{,}49\,\%$ verzinst.
 
 **Variante: Unbekannte in Phase 1**
 
-Wäre stattdessen der Zinssatz der *ersten* Phase gesucht (bekannt: $p_2 = 3{,}5\,\%$, $K_8 = 25\,200$ €), müsste $K_3$ rückwärts aus dem Endkapital bestimmt werden:
+Wäre stattdessen der Zinssatz der *ersten* Phase gesucht (bekannt: $p_2 = 3{,}5\,\%$, $K_8 = 25\,200$ €), müsste $K_3$ rückwärts aus dem Endkapital bestimmt werden:
 
 $$
 K_3 = \frac{25\,200}{1{,}035^5} \approx 21\,217{,}72\,\text{€}, \qquad

@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/01-tilgungsplan-aufstellen.html
 ---
-Ein Fotostudio nimmt ein Darlehen über $18\,000$ € auf. Der Zinssatz beträgt $3{,}5\,\%$, die Rückzahlung erfolgt durch Annuitätentilgung in 6 Jahren mit einer Annuität von $3\,378{,}03$ €. Stellen Sie die ersten beiden Zeilen des Tilgungsplans auf.
+Ein Fotostudio nimmt ein Darlehen über $18\,000$ € auf. Der Zinssatz beträgt $3{,}5\,\%$, die Rückzahlung erfolgt durch Annuitätentilgung in 6 Jahren mit einer Annuität von $3\,378{,}03$ €. Stellen Sie die ersten beiden Zeilen des Tilgungsplans auf.
 
 **Vorüberlegung: Woher kommt die Annuität?**
 
@@ -41,7 +41,7 @@ RK_2 &= 15\,251{,}97 - 2\,844{,}21 = 12\,407{,}76
 **Tilgungsplan (Auszug, Beträge in €)**
 
 | Jahr | Restschuld Anfang | Zinsen | Tilgung | Annuität | Restschuld Ende |
-| 1 | 18 000,00 | 630,00 | 2 748,03 | 3 378,03 | 15 251,97 |
-| 2 | 15 251,97 | 533,82 | 2 844,21 | 3 378,03 | 12 407,76 |
+| 1 | 18 000,00 | 630,00 | 2 748,03 | 3 378,03 | 15 251,97 |
+| 2 | 15 251,97 | 533,82 | 2 844,21 | 3 378,03 | 12 407,76 |
 
 Die Zinsen sinken mit der Restschuld, bei gleicher Annuität steigt deshalb die Tilgung. Alle weiteren Zeilen folgen demselben Schema.

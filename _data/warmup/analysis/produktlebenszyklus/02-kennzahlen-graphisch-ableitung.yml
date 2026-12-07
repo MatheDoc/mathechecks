@@ -45,7 +45,7 @@ karten:
           - 'Eine Nullstelle.'
         korrekt: 0
         hinweis: 'Folge dem Graphen von $a$: Bis $t=8$ steigt er, danach fällt er.'
-        danach: '<p>Genau: Die Nullstelle von $a''$ mit Vorzeichenwechsel von $+$ nach $-$ ist der <strong>Zeitpunkt des höchsten Absatzes</strong>. Die Höhe ($13{,}2$ ME/Monat) siehst du aber nur an $a$, nicht an $a''$.</p>'
+        danach: '<p>Genau: Die Nullstelle von $a''$ mit Vorzeichenwechsel von $+$ nach $-$ ist der <strong>Zeitpunkt des höchsten Absatzes</strong>. Die Höhe ($13{,}2$ ME/Monat) siehst du aber nur an $a$, nicht an $a''$.</p>'
         zeige: { punkte: [n8, hp] }
       - typ: aufdecken
         frage: 'Und wann steigt bzw. fällt der Absatz am stärksten?'
@@ -94,7 +94,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Stärkster Anstieg und Rückgang</strong>'
         knopf: 'Ablesen'
-        text: '<p>Hochpunkt von $a''$ bei ca. $(2{,}3\,|\,1{,}8)$: Nach ca. $2{,}3$ Monaten steigt der Absatz am stärksten, um ca. $1{,}8$ ME/Monat pro Monat.</p><p>Tiefpunkt von $a''$ bei ca. $(13{,}7\,|\,-0{,}6)$: Nach ca. $13{,}7$ Monaten geht der Absatz am stärksten zurück.</p>'
+        text: '<p>Hochpunkt von $a''$ bei ca. $(2{,}3\,|\,1{,}8)$: Nach ca. $2{,}3$ Monaten steigt der Absatz am stärksten, um ca. $1{,}8$ ME/Monat pro Monat.</p><p>Tiefpunkt von $a''$ bei ca. $(13{,}7\,|\,-0{,}6)$: Nach ca. $13{,}7$ Monaten geht der Absatz am stärksten zurück.</p>'
         zeige: { punkte: [hpd, tpd] }
       - typ: eingabe
         frage: '<strong>Momentane Änderungsrate nach 4 Monaten:</strong> Das ist einfach der Funktionswert $a''(4)$. Lies ihn ab.'

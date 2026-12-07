@@ -6,7 +6,7 @@
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
       "die Höhe des höchsten monatlichen Absatzes.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
-      "den Zeitraum, in dem der monatliche Absatz über 12 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 12 ME/Monat liegt.",
       "den monatlichen Absatz bei der Markteinführung.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
       "den Zeitpunkt des stärksten Absatzanstiegs."
@@ -30,7 +30,7 @@
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "den monatlichen Absatz bei der Markteinführung.",
-      "den Zeitraum, in dem der monatliche Absatz über 3,5 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 3,5 ME/Monat liegt.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
       "die Höhe des höchsten monatlichen Absatzes."
     ],
@@ -51,7 +51,7 @@
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 10 Monaten.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
-      "den Zeitraum, in dem der monatliche Absatz über 10 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 10 ME/Monat liegt.",
       "den monatlichen Absatz bei der Markteinführung.",
       "die Höhe des höchsten monatlichen Absatzes.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
@@ -78,7 +78,7 @@
       "den jährlichen Umsatz bei der Markteinführung.",
       "die Höhe des höchsten jährlichen Umsatzes.",
       "den Zeitpunkt des stärksten Umsatzrückgangs.",
-      "den Zeitraum, in dem der jährliche Umsatz über 12 GE/Jahr liegt."
+      "den Zeitraum, in dem der jährliche Umsatz über 12 GE/Jahr liegt."
     ],
     "antworten": [
       "{1:NUMERICAL:=2,215:0,1}",
@@ -100,7 +100,7 @@
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "den monatlichen Absatz bei der Markteinführung.",
-      "den Zeitraum, in dem der monatliche Absatz über 5,5 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 5,5 ME/Monat liegt.",
       "den Zeitpunkt des höchsten monatlichen Absatzes."
     ],
     "antworten": [
@@ -119,7 +119,7 @@
     "fragen": [
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
-      "den Zeitraum, in dem der monatliche Absatz über 17 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 17 ME/Monat liegt.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 5,9 Monaten.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "die Höhe des höchsten monatlichen Absatzes.",
@@ -146,7 +146,7 @@
       "den monatlichen Absatz bei der Markteinführung.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
-      "den Zeitraum, in dem der monatliche Absatz über 1 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 1 ME/Monat liegt.",
       "den Zeitpunkt des stärksten Absatzrückgangs."
     ],
     "antworten": [
@@ -163,7 +163,7 @@
   {
     "einleitung": "Die Funktion $u$ beschreibt den jährlichen Umsatz eines Produkts in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}08t^3+0{,}8t^2)e^{-0{,}4t}+3{,}5 \\\\ u'(t)&=(-0{,}032t^3-0{,}08t^2+1{,}6t)e^{-0{,}4t} \\\\ u''(t)&=(0{,}0128t^3-0{,}064t^2-0{,}8t+1{,}6)e^{-0{,}4t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
-      "den Zeitraum, in dem der jährliche Umsatz über 5 GE/Jahr liegt.",
+      "den Zeitraum, in dem der jährliche Umsatz über 5 GE/Jahr liegt.",
       "ob das Produkt vom Markt genommen wird oder ob sich der jährliche Umsatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden jährlichen Umsatz an.",
       "den Zeitpunkt des höchsten jährlichen Umsatzes.",
       "die Höhe des höchsten jährlichen Umsatzes.",
@@ -193,7 +193,7 @@
       "die Höhe des höchsten monatlichen Absatzes.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 5,8 Monaten.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
-      "den Zeitraum, in dem der monatliche Absatz über 10 ME/Monat liegt."
+      "den Zeitraum, in dem der monatliche Absatz über 10 ME/Monat liegt."
     ],
     "antworten": [
       "{1:NUMERICAL:=15:0,1}",
@@ -214,7 +214,7 @@
       "den monatlichen Absatz bei der Markteinführung.",
       "die Höhe des höchsten monatlichen Absatzes.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
-      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "den Zeitpunkt des höchsten monatlichen Absatzes."
     ],
@@ -232,7 +232,7 @@
   {
     "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(t^2+3{,}5t)e^{-0{,}2t} \\\\ a'(t)&=(-0{,}2t^2+1{,}3t+3{,}5)e^{-0{,}2t} \\\\ a''(t)&=(0{,}04t^2-0{,}66t+0{,}6)e^{-0{,}2t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
-      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
@@ -258,7 +258,7 @@
       "den jährlichen Umsatz bei der Markteinführung.",
       "den Zeitpunkt des höchsten jährlichen Umsatzes.",
       "den Zeitpunkt des stärksten Umsatzrückgangs.",
-      "den Zeitraum, in dem der jährliche Umsatz über 8 GE/Jahr liegt.",
+      "den Zeitraum, in dem der jährliche Umsatz über 8 GE/Jahr liegt.",
       "den Zeitpunkt des stärksten Umsatzanstiegs.",
       "die Höhe des höchsten jährlichen Umsatzes.",
       "die momentane Änderungsrate des jährlichen Umsatzes nach 8,7 Jahren.",
@@ -285,7 +285,7 @@
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
-      "den Zeitraum, in dem der monatliche Absatz über 5,5 ME/Monat liegt."
+      "den Zeitraum, in dem der monatliche Absatz über 5,5 ME/Monat liegt."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0,1}",
@@ -305,7 +305,7 @@
       "die momentane Änderungsrate des monatlichen Absatzes nach 6,3 Monaten.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
-      "den Zeitraum, in dem der monatliche Absatz über 10 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 10 ME/Monat liegt.",
       "die Höhe des höchsten monatlichen Absatzes.",
       "den monatlichen Absatz bei der Markteinführung.",
       "den Zeitpunkt des höchsten monatlichen Absatzes."
@@ -326,7 +326,7 @@
     "fragen": [
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
-      "den Zeitraum, in dem der monatliche Absatz über 1 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 1 ME/Monat liegt.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 3,9 Monaten.",
@@ -347,7 +347,7 @@
   {
     "einleitung": "Die Funktion $u$ beschreibt den jährlichen Umsatz eines Produkts in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}16t^3+0{,}7t^2)e^{-0{,}3t}+3 \\\\ u'(t)&=(-0{,}048t^3+0{,}27t^2+1{,}4t)e^{-0{,}3t} \\\\ u''(t)&=(0{,}0144t^3-0{,}225t^2+0{,}12t+1{,}4)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
-      "den Zeitraum, in dem der jährliche Umsatz über 7 GE/Jahr liegt.",
+      "den Zeitraum, in dem der jährliche Umsatz über 7 GE/Jahr liegt.",
       "ob das Produkt vom Markt genommen wird oder ob sich der jährliche Umsatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden jährlichen Umsatz an.",
       "den Zeitpunkt des stärksten Umsatzanstiegs.",
       "die Höhe des höchsten jährlichen Umsatzes.",
@@ -373,7 +373,7 @@
       "den monatlichen Absatz bei der Markteinführung.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "die Höhe des höchsten monatlichen Absatzes.",
-      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 3,2 Monaten.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
@@ -393,7 +393,7 @@
   {
     "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}5t^2e^{-0{,}1t}+7 \\\\ a'(t)&=(-0{,}15t^2+3t)e^{-0{,}1t} \\\\ a''(t)&=(0{,}015t^2-0{,}6t+3)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
-      "den Zeitraum, in dem der monatliche Absatz über 44 ME/Monat liegt.",
+      "den Zeitraum, in dem der monatliche Absatz über 44 ME/Monat liegt.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
@@ -423,7 +423,7 @@
       "den monatlichen Absatz bei der Markteinführung.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
-      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt."
+      "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt."
     ],
     "antworten": [
       "{1:NUMERICAL:=3,4113:0,1}",
@@ -443,7 +443,7 @@
       "den Zeitpunkt des höchsten jährlichen Umsatzes.",
       "ob das Produkt vom Markt genommen wird oder ob sich der jährliche Umsatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden jährlichen Umsatz an.",
       "die Höhe des höchsten jährlichen Umsatzes.",
-      "den Zeitraum, in dem der jährliche Umsatz über 7 GE/Jahr liegt.",
+      "den Zeitraum, in dem der jährliche Umsatz über 7 GE/Jahr liegt.",
       "den Zeitpunkt des stärksten Umsatzrückgangs.",
       "die momentane Änderungsrate des jährlichen Umsatzes nach 2,3 Jahren.",
       "den jährlichen Umsatz bei der Markteinführung."

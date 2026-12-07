@@ -9,16 +9,16 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Viele Raten, ein Endwert'
-    text: '<p>Bei einer <strong>Rente</strong> wird mehrere Jahre lang jedes Jahr derselbe Betrag eingezahlt, die <strong>Rate</strong> $r$. Jede Rate wird mit Zinseszins verzinst, aber unterschiedlich lange.</p><p>Eine Sparerin zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € auf ein Konto mit $2{,}5\,\%$ Zinsen, also $q=1{,}025$.</p>'
+    text: '<p>Bei einer <strong>Rente</strong> wird mehrere Jahre lang jedes Jahr derselbe Betrag eingezahlt, die <strong>Rate</strong> $r$. Jede Rate wird mit Zinseszins verzinst, aber unterschiedlich lange.</p><p>Eine Sparerin zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € auf ein Konto mit $2{,}5\,\%$ Zinsen, also $q=1{,}025$.</p>'
     visual:
       typ: liste
       titel: 'Wert am Ende von Jahr 3'
       eintraege:
-        - { id: r1, text: '1. Rate (Ende Jahr 1)', gleichung: '$1\,200\cdot 1{,}025^2=1\,260{,}75$ €' }
-        - { id: r2, text: '2. Rate (Ende Jahr 2)', gleichung: '$1\,200\cdot 1{,}025=1\,230$ €' }
-        - { id: r3, text: '3. Rate (Ende Jahr 3)', gleichung: '$1\,200$ €' }
-        - { id: sum, text: 'Summe: Rentenendwert $R_3$', gleichung: '$3\,690{,}75$ €' }
-        - { id: vor, text: 'am Jahresanfang gezahlt: $\overline{R}_3$', gleichung: '$3\,690{,}75\cdot 1{,}025\approx 3\,783{,}02$ €' }
+        - { id: r1, text: '1. Rate (Ende Jahr 1)', gleichung: '$1\,200\cdot 1{,}025^2=1\,260{,}75$ €' }
+        - { id: r2, text: '2. Rate (Ende Jahr 2)', gleichung: '$1\,200\cdot 1{,}025=1\,230$ €' }
+        - { id: r3, text: '3. Rate (Ende Jahr 3)', gleichung: '$1\,200$ €' }
+        - { id: sum, text: 'Summe: Rentenendwert $R_3$', gleichung: '$3\,690{,}75$ €' }
+        - { id: vor, text: 'am Jahresanfang gezahlt: $\overline{R}_3$', gleichung: '$3\,690{,}75\cdot 1{,}025\approx 3\,783{,}02$ €' }
     schritte:
       - typ: aufdecken
         frage: 'Was ist jede Rate am Ende von Jahr 3 wert?'
@@ -28,9 +28,9 @@ karten:
       - typ: auswahl
         frage: 'Und die 3. Rate? Sie wird am Ende von Jahr 3 eingezahlt.'
         optionen:
-          - '$1\,200$ €'
-          - '$1\,200\cdot 1{,}025=1\,230$ €'
-          - '$1\,200\cdot 1{,}025^3\approx 1\,292{,}27$ €'
+          - '$1\,200$ €'
+          - '$1\,200\cdot 1{,}025=1\,230$ €'
+          - '$1\,200\cdot 1{,}025^3\approx 1\,292{,}27$ €'
         korrekt: 0
         hinweis: 'Wie viele Jahre liegt sie bis zum Ende von Jahr 3 noch auf dem Konto?'
         danach: '<p>Genau, sie liegt $0$ Jahre auf dem Konto und bringt keine Zinsen mehr.</p>'
@@ -59,12 +59,12 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'mit $(q-1)$ malnehmen, durch $r$ (bzw. $r\cdot q$) teilen, $+1$, Logarithmus' }
     schritte:
       - typ: aufdecken
-        frage: '<strong>a) Endwert gesucht:</strong> nachschüssige Rente mit $r=2\,000$ €, $p=3\,\%$, $n=8$. Gesucht: $R_n$.'
+        frage: '<strong>a) Endwert gesucht:</strong> nachschüssige Rente mit $r=2\,000$ €, $p=3\,\%$, $n=8$. Gesucht: $R_n$.'
         knopf: 'Einsetzen und ausrechnen'
         text: '<p>$R_8$ steht schon allein auf der linken Seite. Mit $q=1{,}03$ und $q-1=0{,}03$ wird direkt eingesetzt:</p>$$\begin{align*}R_8&=\frac{2\,000\cdot(1{,}03^8-1)}{0{,}03}\\ &\approx 17\,784{,}67\,\text{€}\end{align*}$$'
         zeige: { eintraege: [rn] }
       - typ: auswahl
-        frage: '<strong>b) Rate $r$ gesucht:</strong> vorschüssige Rente mit $\overline{R}_n=30\,000$ €, $p=2\,\%$, $n=10$. Eingesetzt (vorschüssig mit $q=1{,}02$ im Zähler): $$30\,000=\frac{r\cdot 1{,}02\cdot(1{,}02^{10}-1)}{0{,}02}$$ $r$ steht als Faktor im Zähler. Wie löst du am einfachsten nach $r$ auf?'
+        frage: '<strong>b) Rate $r$ gesucht:</strong> vorschüssige Rente mit $\overline{R}_n=30\,000$ €, $p=2\,\%$, $n=10$. Eingesetzt (vorschüssig mit $q=1{,}02$ im Zähler): $$30\,000=\frac{r\cdot 1{,}02\cdot(1{,}02^{10}-1)}{0{,}02}$$ $r$ steht als Faktor im Zähler. Wie löst du am einfachsten nach $r$ auf?'
         optionen:
           - 'Die 10. Wurzel ziehen'
           - 'Den Bruch ohne $r$ als Dezimalzahl ausrechnen und $30\,000$ durch diesen Faktor teilen'
@@ -76,7 +76,7 @@ karten:
 
   - phase: vormachen
     titel: 'Nach der Laufzeit n umformen'
-    text: '<p><strong>c) Laufzeit $n$ gesucht:</strong> nachschüssige Rente mit $r=1\,500$ €, $R_n=20\,000$ €, $p=4\,\%$.</p><p>Nach dem Einsetzen steckt $n$ im Exponenten von $1{,}04^n$:</p>$$20\,000=\frac{1\,500\cdot(1{,}04^n-1)}{0{,}04}$$<p>Ziel: die Potenz $1{,}04^n$ von außen nach innen freistellen, dann den Logarithmus anwenden.</p>'
+    text: '<p><strong>c) Laufzeit $n$ gesucht:</strong> nachschüssige Rente mit $r=1\,500$ €, $R_n=20\,000$ €, $p=4\,\%$.</p><p>Nach dem Einsetzen steckt $n$ im Exponenten von $1{,}04^n$:</p>$$20\,000=\frac{1\,500\cdot(1{,}04^n-1)}{0{,}04}$$<p>Ziel: die Potenz $1{,}04^n$ von außen nach innen freistellen, dann den Logarithmus anwenden.</p>'
     visual:
       typ: liste
       titel: 'Gesucht – so geht es'
@@ -97,7 +97,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Schritt 2:</strong> $n$ steht im Exponenten – der Logarithmus holt $n$ nach unten.'
         knopf: 'Mit Logarithmus auflösen'
-        text: '$$\begin{align*}1{,}04^n&\approx 1{,}5333\\ n&=\frac{\ln 1{,}5333}{\ln 1{,}04}\\ &\approx 10{,}90\end{align*}$$<p>Nach etwa $10{,}90$ Jahren ist der Endwert von $20\,000$ € erreicht.</p>'
+        text: '$$\begin{align*}1{,}04^n&\approx 1{,}5333\\ n&=\frac{\ln 1{,}5333}{\ln 1{,}04}\\ &\approx 10{,}90\end{align*}$$<p>Nach etwa $10{,}90$ Jahren ist der Endwert von $20\,000$ € erreicht.</p>'
         zeige: { eintraege: [n] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
@@ -127,19 +127,19 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'mit $(q-1)$ malnehmen, durch $r$ (bzw. $r\cdot q$) teilen, $+1$, Logarithmus', erledigt: true }
     schritte:
       - typ: eingabe
-        frage: '<strong>1.</strong> Vorschüssige Rente mit $r=1\,500$ €, $p=4\,\%$, $n=6$. Gesucht: $\overline{R}_n$. Der Ansatz steht da: $$\overline{R}_6=\frac{1\,500\cdot 1{,}04\cdot(1{,}04^6-1)}{0{,}04}$$ (Betrag ohne Tausenderpunkt eintragen)'
+        frage: '<strong>1.</strong> Vorschüssige Rente mit $r=1\,500$ €, $p=4\,\%$, $n=6$. Gesucht: $\overline{R}_n$. Der Ansatz steht da: $$\overline{R}_6=\frac{1\,500\cdot 1{,}04\cdot(1{,}04^6-1)}{0{,}04}$$ (Betrag ohne Tausenderpunkt eintragen)'
         felder:
           - { label: '$\overline{R}_6=$', loesung: 10347.44, toleranz: 1, einheit: '€' }
         hinweis: 'Rechne $1500\cdot 1{,}04\cdot(1{,}04^6-1):0{,}04$ und runde auf 2 Nachkommastellen.'
       - typ: eingabe
-        frage: '<strong>2.</strong> Nachschüssige Rente mit $R_n=15\,000$ €, $p=4\,\%$, $n=10$. Gesucht: $r$. Eingesetzt: $$15\,000=r\cdot\frac{1{,}04^{10}-1}{0{,}04}$$ Rechne den Bruch ohne $r$ aus und teile $15\,000$ durch diesen Faktor.'
+        frage: '<strong>2.</strong> Nachschüssige Rente mit $R_n=15\,000$ €, $p=4\,\%$, $n=10$. Gesucht: $r$. Eingesetzt: $$15\,000=r\cdot\frac{1{,}04^{10}-1}{0{,}04}$$ Rechne den Bruch ohne $r$ aus und teile $15\,000$ durch diesen Faktor.'
         felder:
           - { label: '$r=$', loesung: 1249.36, toleranz: 1, einheit: '€' }
         hinweis: 'Der Bruch ergibt $\frac{1{,}04^{10}-1}{0{,}04}\approx 12{,}0061$. Rechne $15\,000:12{,}0061$.'
 
   - phase: mitmachen
     titel: 'Neue Zahlen: nach n umformen (mit Hilfe)'
-    text: '<p>Nachschüssige Rente mit $r=2\,000$ €, $R_n=16\,000$ €, $p=5\,\%$. Gesucht: $n$.</p><p>Eingesetzt mit $q=1{,}05$ und $q-1=0{,}05$:</p>$$16\,000=\frac{2\,000\cdot(1{,}05^n-1)}{0{,}05}$$'
+    text: '<p>Nachschüssige Rente mit $r=2\,000$ €, $R_n=16\,000$ €, $p=5\,\%$. Gesucht: $n$.</p><p>Eingesetzt mit $q=1{,}05$ und $q-1=0{,}05$:</p>$$16\,000=\frac{2\,000\cdot(1{,}05^n-1)}{0{,}05}$$'
     visual:
       typ: liste
       titel: 'Gesucht – so geht es'
@@ -162,7 +162,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Noch einmal n – vorschüssig und mit weniger Hilfe'
-    text: '<p>Vorschüssige Rente mit $r=1\,000$ €, $\overline{R}_n=13\,000$ €, $p=4\,\%$. Gesucht: $n$. Diesmal ohne Übersicht.</p>$$13\,000=\frac{1\,000\cdot 1{,}04\cdot(1{,}04^n-1)}{0{,}04}$$'
+    text: '<p>Vorschüssige Rente mit $r=1\,000$ €, $\overline{R}_n=13\,000$ €, $p=4\,\%$. Gesucht: $n$. Diesmal ohne Übersicht.</p>$$13\,000=\frac{1\,000\cdot 1{,}04\cdot(1{,}04^n-1)}{0{,}04}$$'
     schritte:
       - typ: auswahl
         frage: 'Vor der Klammer im Zähler steht $1\,000\cdot 1{,}04=1\,040$. Wie stellst du $1{,}04^n$ frei?'

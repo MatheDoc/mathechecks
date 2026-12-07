@@ -165,7 +165,7 @@ function formatDecimalDe(value, digits = 1) {
 }
 
 function formatPercentDe(value, digits = 1) {
-    return `${formatDecimalDe(value, digits)} %`;
+    return `${formatDecimalDe(value, digits)}\u00a0%`;
 }
 
 function normalizeGermanAlphabetText(text) {

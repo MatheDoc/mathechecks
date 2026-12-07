@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 
 from aufgaben.core.models import Task
+from aufgaben.core.typografie import UNVERAENDERTE_SCHLUESSEL, schuetze_leerzeichen
 
 
 _CLOZE_PLACEHOLDER_PATTERN = re.compile(r"\{\d+:[^{}]*\}")
@@ -41,11 +42,14 @@ def _normalize_decimal_commas(text: str) -> str:
 
 def _normalize_export_payload(value: object) -> object:
     if isinstance(value, str):
-        return _normalize_decimal_commas(value)
+        return schuetze_leerzeichen(_normalize_decimal_commas(value))
     if isinstance(value, list):
         return [_normalize_export_payload(item) for item in value]
     if isinstance(value, dict):
-        return {key: _normalize_export_payload(item) for key, item in value.items()}
+        return {
+            key: item if key in UNVERAENDERTE_SCHLUESSEL else _normalize_export_payload(item)
+            for key, item in value.items()
+        }
     return value
 
 

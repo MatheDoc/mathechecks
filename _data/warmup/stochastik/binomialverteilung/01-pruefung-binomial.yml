@@ -6,7 +6,7 @@
 # Training (20 Situationen, je 4 Fragen richtig/falsch bzw. ja/nein): 8 binomialverteilt,
 # 6 mit sich änderndem p (ohne Zurücklegen, versteckt: Ermüdung, adaptiver Test, Warmlaufen),
 # 3 ohne feste Anzahl („bis zum …“), 3 mit Summe oder Ähnlichem. Falle: Würfel, aber nur die 6 zählt.
-# Zahlen Karte 2: 5 Lose, davon 2 Gewinne: 2/5 = 40 %, nach einem Gewinn 1/4 = 25 %.
+# Zahlen Karte 2: 5 Lose, davon 2 Gewinne: 2/5 = 40 %, nach einem Gewinn 1/4 = 25 %.
 
 check_id: stochastik__binomialverteilung__01
 abschluss: '<p>Im Training prüfst du bei jeder Situation die drei Bedingungen einzeln und entscheidest dann: binomialverteilt nur, wenn <strong>alle drei</strong> erfüllt sind. Achte auf versteckte Änderungen von $p$, etwa durch Ziehen ohne Zurücklegen oder Ermüdung, und auf „so lange, bis …“.</p>'

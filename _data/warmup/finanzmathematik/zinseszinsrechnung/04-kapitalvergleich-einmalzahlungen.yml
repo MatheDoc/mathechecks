@@ -12,13 +12,13 @@ karten:
     text: '<p>Bei einem Verkauf gibt es oft mehrere Angebote: Geld sofort, Geld später oder beides. Welches Angebot ist am meisten wert?</p>'
     schritte:
       - typ: aufdecken
-        frage: '$1\,000$ € heute oder $1\,000$ € in 5 Jahren: Ist das dasselbe?'
+        frage: '$1\,000$ € heute oder $1\,000$ € in 5 Jahren: Ist das dasselbe?'
         knopf: 'Antwort zeigen'
-        text: '<p>Nein. Geld von heute kann man anlegen. Bei $3\,\%$ werden aus $1\,000$ € in 5 Jahren</p>$$\begin{align*}&1\,000\cdot 1{,}03^5\\ \approx\;&1\,159{,}27\,\text{€}\end{align*}$$<p>Derselbe Betrag ist also mehr wert, je früher er gezahlt wird.</p>'
+        text: '<p>Nein. Geld von heute kann man anlegen. Bei $3\,\%$ werden aus $1\,000$ € in 5 Jahren</p>$$\begin{align*}&1\,000\cdot 1{,}03^5\\ \approx\;&1\,159{,}27\,\text{€}\end{align*}$$<p>Derselbe Betrag ist also mehr wert, je früher er gezahlt wird.</p>'
       - typ: aufdecken
         frage: 'Zahlungen zu verschiedenen Zeitpunkten kann man also nicht direkt vergleichen.'
         knopf: 'Barwert zeigen'
-        text: '<p>Deshalb rechnet man jede Zahlung auf <strong>heute</strong> zurück: Wie viel müsste man heute anlegen, um später den Betrag $K_n$ zu haben? Das ist der <strong>Barwert</strong>:</p>$$K_0=\frac{K_n}{q^n}$$<p>Beispiel: $3\,600$ € in 6 Jahren sind bei $3\,\%$ heute</p>$$\frac{3\,600}{1{,}03^6}\approx 3\,014{,}94\,\text{€}$$<p>wert, also etwas mehr als $3\,000$ € sofort. Besteht ein Angebot aus mehreren Zahlungen, addiert man deren Barwerte.</p>'
+        text: '<p>Deshalb rechnet man jede Zahlung auf <strong>heute</strong> zurück: Wie viel müsste man heute anlegen, um später den Betrag $K_n$ zu haben? Das ist der <strong>Barwert</strong>:</p>$$K_0=\frac{K_n}{q^n}$$<p>Beispiel: $3\,600$ € in 6 Jahren sind bei $3\,\%$ heute</p>$$\frac{3\,600}{1{,}03^6}\approx 3\,014{,}94\,\text{€}$$<p>wert, also etwas mehr als $3\,000$ € sofort. Besteht ein Angebot aus mehreren Zahlungen, addiert man deren Barwerte.</p>'
       - typ: auswahl
         frage: 'Du <strong>kaufst</strong> ein Auto und darfst zwischen drei Zahlungsvarianten wählen. Welche nimmst du?'
         optionen:
@@ -35,16 +35,16 @@ karten:
     text: '<p><em>Eine Fahrschule verkauft einen Kleinbus. Drei Interessenten machen Angebote. Für den Vergleich wird ein Zinssatz von $4\,\%$ zugrunde gelegt.</em></p>'
     visual:
       typ: liste
-      titel: 'Barwerte bei 4 %'
+      titel: 'Barwerte bei 4 %'
       eintraege:
-        - { id: a, text: 'A: $50\,000$ € sofort', gleichung: '$B_A=50\,000$ €' }
-        - { id: b, text: 'B: $20\,000$ € sofort und $35\,000$ € in 4 Jahren', gleichung: '$B_B\approx 49\,918{,}15$ €' }
-        - { id: c, text: 'C: $60\,000$ € in 3 Jahren', gleichung: '$B_C\approx 53\,339{,}78$ €' }
+        - { id: a, text: 'A: $50\,000$ € sofort', gleichung: '$B_A=50\,000$ €' }
+        - { id: b, text: 'B: $20\,000$ € sofort und $35\,000$ € in 4 Jahren', gleichung: '$B_B\approx 49\,918{,}15$ €' }
+        - { id: c, text: 'C: $60\,000$ € in 3 Jahren', gleichung: '$B_C\approx 53\,339{,}78$ €' }
     schritte:
       - typ: aufdecken
         frage: 'Angebot A wird sofort gezahlt.'
         knopf: 'Barwert A'
-        text: '<p>Eine Zahlung von heute muss nicht abgezinst werden: $B_A=50\,000$ €.</p>'
+        text: '<p>Eine Zahlung von heute muss nicht abgezinst werden: $B_A=50\,000$ €.</p>'
         zeige: { eintraege: [a] }
       - typ: auswahl
         frage: 'Wie berechnest du den Barwert von Angebot B?'
@@ -53,7 +53,7 @@ karten:
           - '$\frac{20\,000+35\,000}{1{,}04^4}$'
           - '$\frac{20\,000}{1{,}04^4}+35\,000$'
         korrekt: 0
-        hinweis: 'Die $20\,000$ € gibt es sofort, sie werden nicht abgezinst. Nur die Zahlung in 4 Jahren wird durch $1{,}04^4$ geteilt.'
+        hinweis: 'Die $20\,000$ € gibt es sofort, sie werden nicht abgezinst. Nur die Zahlung in 4 Jahren wird durch $1{,}04^4$ geteilt.'
         danach: '$$\begin{align*}B_B&=20\,000+\frac{35\,000}{1{,}04^4}\\ &\approx 49\,918{,}15\,\text{€}\end{align*}$$'
         zeige: { eintraege: [b] }
       - typ: aufdecken
@@ -69,7 +69,7 @@ karten:
           - 'Angebot B'
         korrekt: 0
         hinweis: 'Wer Geld bekommt, wählt den höchsten Barwert.'
-        danach: '<p>Angebot C hat den höchsten Barwert. Angebot B bringt zusammen $55\,000$ €, ist heute aber etwas weniger wert als A, weil der Großteil erst in 4 Jahren kommt.</p>'
+        danach: '<p>Angebot C hat den höchsten Barwert. Angebot B bringt zusammen $55\,000$ €, ist heute aber etwas weniger wert als A, weil der Großteil erst in 4 Jahren kommt.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -80,15 +80,15 @@ karten:
         titel_links: 'Angebot'
         titel_rechts: 'Barwert'
         paare:
-          - { links: '$8\,000$ € sofort', rechts: '$8\,000$' }
-          - { links: '$8\,000$ € in 2 Jahren', rechts: '$\frac{8\,000}{1{,}05^2}$' }
-          - { links: '$3\,000$ € sofort und $5\,000$ € in 2 Jahren', rechts: '$3\,000+\frac{5\,000}{1{,}05^2}$' }
-          - { links: '$3\,000$ € in 2 Jahren und $5\,000$ € in 4 Jahren', rechts: '$\frac{3\,000}{1{,}05^2}+\frac{5\,000}{1{,}05^4}$' }
+          - { links: '$8\,000$ € sofort', rechts: '$8\,000$' }
+          - { links: '$8\,000$ € in 2 Jahren', rechts: '$\frac{8\,000}{1{,}05^2}$' }
+          - { links: '$3\,000$ € sofort und $5\,000$ € in 2 Jahren', rechts: '$3\,000+\frac{5\,000}{1{,}05^2}$' }
+          - { links: '$3\,000$ € in 2 Jahren und $5\,000$ € in 4 Jahren', rechts: '$\frac{3\,000}{1{,}05^2}+\frac{5\,000}{1{,}05^4}$' }
         danach: '<p>Jede spätere Zahlung wird mit ihrer eigenen Laufzeit abgezinst. „In einem Jahr“ heißt $n=1$.</p>'
 
   - phase: mitmachen
     titel: 'Neue Zahlen: Wer zahlt?'
-    text: '<p><em>Herr Yilmaz kauft ein Motorrad. Der Händler bietet drei Zahlungsvarianten an. Für den Vergleich wird ein Zinssatz von $5\,\%$ zugrunde gelegt.</em></p><ul><li>A: $12\,000$ € sofort</li><li>B: $4\,000$ € sofort und $8\,800$ € in 2 Jahren</li><li>C: $6\,000$ € in einem Jahr und $7\,200$ € in 4 Jahren</li></ul><p>Der Barwert von B ist schon berechnet: $B_B\approx 11\,981{,}86$ €.</p>'
+    text: '<p><em>Herr Yilmaz kauft ein Motorrad. Der Händler bietet drei Zahlungsvarianten an. Für den Vergleich wird ein Zinssatz von $5\,\%$ zugrunde gelegt.</em></p><ul><li>A: $12\,000$ € sofort</li><li>B: $4\,000$ € sofort und $8\,800$ € in 2 Jahren</li><li>C: $6\,000$ € in einem Jahr und $7\,200$ € in 4 Jahren</li></ul><p>Der Barwert von B ist schon berechnet: $B_B\approx 11\,981{,}86$ €.</p>'
     schritte:
       - typ: eingabe
         frage: 'Berechne den Barwert von Angebot C (Betrag ohne Tausenderpunkt eintragen).'
@@ -104,4 +104,4 @@ karten:
           - 'Angebot B'
         korrekt: 0
         hinweis: 'Herr Yilmaz zahlt. Er wählt den niedrigsten Barwert, nicht die kleinste Summe.'
-        danach: '<p>Angebot C hat den niedrigsten Barwert, obwohl dort insgesamt am meisten gezahlt wird ($13\,200$ €). Die Zahlungen kommen spät, bis dahin kann das Geld noch Zinsen bringen.</p>'
+        danach: '<p>Angebot C hat den niedrigsten Barwert, obwohl dort insgesamt am meisten gezahlt wird ($13\,200$ €). Die Zahlungen kommen spät, bis dahin kann das Geld noch Zinsen bringen.</p>'

@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Ein Jahr Zinsen, eine Multiplikation'
-    text: '<p>Bei der <strong>Zinseszinsrechnung</strong> werden die Zinsen am Ende jedes Jahres zum Kapital addiert und im nächsten Jahr mitverzinst. Auch die Zinsen bringen also Zinsen.</p><p>Eine Anlegerin legt $3\,000$ € zu $3\,\%$ pro Jahr an. Nach einem Jahr kommen $90$ € Zinsen dazu, das Guthaben beträgt $3\,090$ €.</p>'
+    text: '<p>Bei der <strong>Zinseszinsrechnung</strong> werden die Zinsen am Ende jedes Jahres zum Kapital addiert und im nächsten Jahr mitverzinst. Auch die Zinsen bringen also Zinsen.</p><p>Eine Anlegerin legt $3\,000$ € zu $3\,\%$ pro Jahr an. Nach einem Jahr kommen $90$ € Zinsen dazu, das Guthaben beträgt $3\,090$ €.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Das geht auch in einem Schritt.'
@@ -47,12 +47,12 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'durch $K_0$ teilen, Logarithmus anwenden' }
     schritte:
       - typ: aufdecken
-        frage: '<strong>a)</strong> $K_0=8\,000$ €, $p=3\,\%$, $n=6$. Gesucht: $K_n$.'
+        frage: '<strong>a)</strong> $K_0=8\,000$ €, $p=3\,\%$, $n=6$. Gesucht: $K_n$.'
         knopf: 'Rechnung zeigen'
         text: '<p>$K_n$ steht in der Formel schon allein. Mit $q=1{,}03$ wird nur eingesetzt:</p>$$\begin{align*}K_6&=8\,000\cdot 1{,}03^6\\ &\approx 9\,552{,}42\,\text{€}\end{align*}$$'
         zeige: { eintraege: [kn] }
       - typ: auswahl
-        frage: '<strong>b)</strong> $K_n=12\,000$ €, $p=2{,}5\,\%$, $n=10$. Gesucht: $K_0$. Nach dem Einsetzen steht da $$12\,000=K_0\cdot 1{,}025^{10}$$ Wie bekommst du $K_0$ allein?'
+        frage: '<strong>b)</strong> $K_n=12\,000$ €, $p=2{,}5\,\%$, $n=10$. Gesucht: $K_0$. Nach dem Einsetzen steht da $$12\,000=K_0\cdot 1{,}025^{10}$$ Wie bekommst du $K_0$ allein?'
         optionen:
           - 'durch $1{,}025^{10}$ teilen'
           - '$1{,}025^{10}$ abziehen'
@@ -75,11 +75,11 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'durch $K_0$ teilen, Logarithmus anwenden' }
     schritte:
       - typ: aufdecken
-        frage: '<strong>c)</strong> $K_0=5\,000$ €, $K_n=6\,500$ €, $n=8$. Gesucht: $p$.'
+        frage: '<strong>c)</strong> $K_0=5\,000$ €, $K_n=6\,500$ €, $n=8$. Gesucht: $p$.'
         knopf: 'Einsetzen und teilen'
         text: '$$\begin{align*}6\,500&=5\,000\cdot q^8\quad|:5\,000\\ q^8&=1{,}3\end{align*}$$'
       - typ: eingabe
-        frage: '<strong>d)</strong> $K_0=10\,000$ €, $K_n=15\,000$ €, $p=4\,\%$. Gesucht: $n$. Nach dem Einsetzen steht da $$15\,000=10\,000\cdot 1{,}04^n$$ Teile ebenfalls durch $K_0$.'
+        frage: '<strong>d)</strong> $K_0=10\,000$ €, $K_n=15\,000$ €, $p=4\,\%$. Gesucht: $n$. Nach dem Einsetzen steht da $$15\,000=10\,000\cdot 1{,}04^n$$ Teile ebenfalls durch $K_0$.'
         felder:
           - { label: '$1{,}04^n=$', loesung: 1.5 }
         hinweis: 'Rechne $15\,000:10\,000$.'
@@ -95,7 +95,7 @@ karten:
       - typ: aufdecken
         frage: 'Beide zu Ende rechnen.'
         knopf: 'Rechnung zeigen'
-        text: '<p><strong>c)</strong> 8. Wurzel ziehen, dann $p$ aus $q$ bestimmen:</p>$$\begin{align*}q^8&=1{,}3\\ q&=\sqrt[8]{1{,}3}\approx 1{,}0333\\ p&=(q-1)\cdot 100\approx 3{,}33\end{align*}$$<p>Der Zinssatz beträgt etwa $3{,}33\,\%$.</p><p><strong>d)</strong> Auf beiden Seiten den Logarithmus bilden. Er holt den Exponenten als Faktor nach vorn: $\ln(1{,}04^n)=n\cdot\ln 1{,}04$. Dann durch $\ln 1{,}04$ teilen:</p>$$\begin{align*}1{,}04^n&=1{,}5\\ n\cdot\ln 1{,}04&=\ln 1{,}5\\ n&=\frac{\ln 1{,}5}{\ln 1{,}04}\\ &\approx 10{,}34\end{align*}$$<p>Nach etwa $10{,}34$ Jahren ist das Kapital auf $15\,000$ € angewachsen.</p>'
+        text: '<p><strong>c)</strong> 8. Wurzel ziehen, dann $p$ aus $q$ bestimmen:</p>$$\begin{align*}q^8&=1{,}3\\ q&=\sqrt[8]{1{,}3}\approx 1{,}0333\\ p&=(q-1)\cdot 100\approx 3{,}33\end{align*}$$<p>Der Zinssatz beträgt etwa $3{,}33\,\%$.</p><p><strong>d)</strong> Auf beiden Seiten den Logarithmus bilden. Er holt den Exponenten als Faktor nach vorn: $\ln(1{,}04^n)=n\cdot\ln 1{,}04$. Dann durch $\ln 1{,}04$ teilen:</p>$$\begin{align*}1{,}04^n&=1{,}5\\ n\cdot\ln 1{,}04&=\ln 1{,}5\\ n&=\frac{\ln 1{,}5}{\ln 1{,}04}\\ &\approx 10{,}34\end{align*}$$<p>Nach etwa $10{,}34$ Jahren ist das Kapital auf $15\,000$ € angewachsen.</p>'
         zeige: { eintraege: [p, n] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
@@ -126,12 +126,12 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'durch $K_0$ teilen, Logarithmus anwenden', erledigt: true }
     schritte:
       - typ: eingabe
-        frage: '$K_0=4\,000$ €, $p=3{,}5\,\%$, $n=5$. Gesucht: $K_n$ (Betrag ohne Tausenderpunkt eintragen).'
+        frage: '$K_0=4\,000$ €, $p=3{,}5\,\%$, $n=5$. Gesucht: $K_n$ (Betrag ohne Tausenderpunkt eintragen).'
         felder:
           - { label: '$K_5=$', loesung: 4750.75, toleranz: 1, einheit: '€' }
-        hinweis: 'Einsetzen und ausrechnen: $K_5=4000\cdot 1{,}035^5$. Ergebnis ohne Tausenderpunkt, z. B. 1234,56.'
+        hinweis: 'Einsetzen und ausrechnen: $K_5=4000\cdot 1{,}035^5$. Ergebnis ohne Tausenderpunkt, z. B. 1234,56.'
       - typ: auswahl
-        frage: '$K_n=6\,000$ €, $p=4\,\%$, $n=7$. Gesucht: $K_0$. Welcher Ansatz führt zum Ziel?'
+        frage: '$K_n=6\,000$ €, $p=4\,\%$, $n=7$. Gesucht: $K_0$. Welcher Ansatz führt zum Ziel?'
         optionen:
           - '$K_0=\frac{6\,000}{1{,}04^7}$'
           - '$K_0=6\,000\cdot 1{,}04^7$'
@@ -142,11 +142,11 @@ karten:
         frage: 'Jetzt ausrechnen.'
         felder:
           - { label: '$K_0=$', loesung: 4559.51, toleranz: 1, einheit: '€' }
-        hinweis: 'Rechne $6000:1{,}04^7$. Probe: Das Ergebnis muss kleiner als $6\,000$ € sein.'
+        hinweis: 'Rechne $6000:1{,}04^7$. Probe: Das Ergebnis muss kleiner als $6\,000$ € sein.'
 
   - phase: mitmachen
     titel: 'Neue Zahlen: Zinssatz'
-    text: '<p>$K_0=2\,000$ €, $K_n=2\,800$ €, $n=9$. Gesucht: $p$.</p>'
+    text: '<p>$K_0=2\,000$ €, $K_n=2\,800$ €, $n=9$. Gesucht: $p$.</p>'
     visual:
       typ: liste
       titel: 'Gesucht – so geht es'
@@ -173,7 +173,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Neue Zahlen: Laufzeit'
-    text: '<p>$K_0=5\,000$ €, $K_n=8\,000$ €, $p=6\,\%$. Gesucht: $n$. Diesmal ohne Übersicht.</p>'
+    text: '<p>$K_0=5\,000$ €, $K_n=8\,000$ €, $p=6\,\%$. Gesucht: $n$. Diesmal ohne Übersicht.</p>'
     schritte:
       - typ: auswahl
         frage: 'Was ist der erste Schritt?'
@@ -189,4 +189,4 @@ karten:
         felder:
           - { label: '$n\approx$', loesung: 8.07, toleranz: 0.05, einheit: 'Jahre' }
         hinweis: '$n$ steht im Exponenten, also Logarithmus: $n=\frac{\ln 1{,}6}{\ln 1{,}06}$.'
-        danach: '$$n=\frac{\ln 1{,}6}{\ln 1{,}06}\approx 8{,}07$$<p>Nach etwa $8{,}07$ Jahren ist das Kapital auf $8\,000$ € angewachsen.</p>'
+        danach: '$$n=\frac{\ln 1{,}6}{\ln 1{,}06}\approx 8{,}07$$<p>Nach etwa $8{,}07$ Jahren ist das Kapital auf $8\,000$ € angewachsen.</p>'

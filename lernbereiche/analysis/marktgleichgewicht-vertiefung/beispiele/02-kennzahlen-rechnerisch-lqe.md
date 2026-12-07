@@ -11,7 +11,7 @@ p_A(x)&=0{,}02x^2+0{,}5x+5.
 \end{align*}
 $$
 
-Berechnen Sie den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht. Bestimmen Sie außerdem Art und Höhe des Überschusses, wenn der Preis auf $40$ GE/ME festgelegt wird.
+Berechnen Sie den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht. Bestimmen Sie außerdem Art und Höhe des Überschusses, wenn der Preis auf $40$ GE/ME festgelegt wird.
 
 **Höchstpreis und Mindestangebotspreis**
 
@@ -22,7 +22,7 @@ p_A(0)&=5
 \end{align*}
 $$
 
-Der Höchstpreis beträgt $70$ GE/ME, der Mindestangebotspreis $5$ GE/ME.
+Der Höchstpreis beträgt $70$ GE/ME, der Mindestangebotspreis $5$ GE/ME.
 
 **Sättigungsmenge**
 
@@ -33,7 +33,7 @@ x&\approx 51{,}99
 \end{align*}
 $$
 
-Die Sättigungsmenge beträgt etwa $51{,}99$ ME.
+Die Sättigungsmenge beträgt etwa $51{,}99$ ME.
 
 **Marktgleichgewicht**
 
@@ -45,7 +45,7 @@ p_G&=p_N(21{,}08)\approx 24{,}43
 \end{align*}
 $$
 
-Die Gleichgewichtsmenge beträgt etwa $21{,}08$ ME, der Gleichgewichtspreis etwa $24{,}43$ GE/ME.
+Die Gleichgewichtsmenge beträgt etwa $21{,}08$ ME, der Gleichgewichtspreis etwa $24{,}43$ GE/ME.
 
 **Umsatz im Marktgleichgewicht**
 
@@ -53,9 +53,9 @@ $$
 x_G\cdot p_G\approx 21{,}0797\cdot 24{,}4269\approx 514{,}91
 $$
 
-Der Umsatz im Marktgleichgewicht beträgt etwa $514{,}91$ GE.
+Der Umsatz im Marktgleichgewicht beträgt etwa $514{,}91$ GE.
 
-**Überschuss bei festgelegtem Preis von 40 GE/ME**
+**Überschuss bei festgelegtem Preis von 40 GE/ME**
 
 $$
 \begin{align*}
@@ -64,4 +64,4 @@ p_A(x)=40 &\Rightarrow 0{,}02x^2+0{,}5x-35=0 \Rightarrow x_A\approx 31{,}16 \qua
 \end{align*}
 $$
 
-Da $40$ GE/ME über dem Gleichgewichtspreis liegt, wird mehr angeboten als nachgefragt. Es besteht ein Angebotsüberschuss von $31{,}16-11{,}75=19{,}41$ ME.
+Da $40$ GE/ME über dem Gleichgewichtspreis liegt, wird mehr angeboten als nachgefragt. Es besteht ein Angebotsüberschuss von $31{,}16-11{,}75=19{,}41$ ME.

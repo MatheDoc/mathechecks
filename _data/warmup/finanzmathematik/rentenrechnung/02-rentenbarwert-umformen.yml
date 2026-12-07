@@ -9,20 +9,20 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Vom Endwert zum Barwert'
-    text: '<p>Der <strong>Rentenbarwert</strong> ist der Wert aller Raten <strong>heute</strong>, zu Beginn der Laufzeit: der Betrag, den man heute einmal anlegen müsste, um am Ende dasselbe Guthaben zu haben.</p><p>Eine Sparerin zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € zu $2{,}5\,\%$ ein. Ihr Rentenendwert ist $R_3=3\,690{,}75$ €.</p>'
+    text: '<p>Der <strong>Rentenbarwert</strong> ist der Wert aller Raten <strong>heute</strong>, zu Beginn der Laufzeit: der Betrag, den man heute einmal anlegen müsste, um am Ende dasselbe Guthaben zu haben.</p><p>Eine Sparerin zahlt $3$ Jahre lang jeweils am Jahresende $1\,200$ € zu $2{,}5\,\%$ ein. Ihr Rentenendwert ist $R_3=3\,690{,}75$ €.</p>'
     visual:
       typ: liste
       titel: 'Vom Endwert zum Barwert'
       eintraege:
         - { id: ab, text: 'Endwert abzinsen', gleichung: '$R_0=\dfrac{R_n}{q^n}$' }
-        - { id: bsp, text: 'Sparerin', gleichung: '$R_0=\dfrac{3\,690{,}75}{1{,}025^3}\approx 3\,427{,}23$ €' }
+        - { id: bsp, text: 'Sparerin', gleichung: '$R_0=\dfrac{3\,690{,}75}{1{,}025^3}\approx 3\,427{,}23$ €' }
         - { id: fn, text: 'nachschüssig', gleichung: '$R_0=\dfrac{r\cdot(q^n-1)}{q^n\cdot(q-1)}$' }
         - { id: fv, text: 'vorschüssig', gleichung: '$\overline{R}_0=\dfrac{r\cdot q\cdot(q^n-1)}{q^n\cdot(q-1)}$' }
     schritte:
       - typ: aufdecken
         frage: 'Wie kommt man vom Endwert zum Barwert?'
         knopf: 'Abzinsen'
-        text: '<p>Wie bei einer Einmalzahlung in der Zinseszinsrechnung: Der Endwert wird durch $q^n$ geteilt, also $n$ Jahre <strong>abgezinst</strong>. Legt sie heute rund $3\,427{,}23$ € an, hat sie nach $3$ Jahren ebenfalls $3\,690{,}75$ €.</p>'
+        text: '<p>Wie bei einer Einmalzahlung in der Zinseszinsrechnung: Der Endwert wird durch $q^n$ geteilt, also $n$ Jahre <strong>abgezinst</strong>. Legt sie heute rund $3\,427{,}23$ € an, hat sie nach $3$ Jahren ebenfalls $3\,690{,}75$ €.</p>'
         zeige: { eintraege: [ab, bsp] }
       - typ: aufdecken
         frage: 'Jetzt die Endwertformel für $R_n$ einsetzen.'
@@ -52,24 +52,24 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'mit Nenner malnehmen, Klammer auflösen, $q^n$ zusammenfassen, Logarithmus' }
     schritte:
       - typ: auswahl
-        frage: '<strong>a) Barwert gesucht:</strong> nachschüssige Rente mit $r=6\,000$ €, $p=4\,\%$, $n=12$. Eingesetzt: $$R_0=\frac{6\,000\cdot(1{,}04^{12}-1)}{1{,}04^{12}\cdot 0{,}04}$$ Nach $6000\cdot$ folgt der Rest. Wie tippst du ihn in den Taschenrechner?'
+        frage: '<strong>a) Barwert gesucht:</strong> nachschüssige Rente mit $r=6\,000$ €, $p=4\,\%$, $n=12$. Eingesetzt: $$R_0=\frac{6\,000\cdot(1{,}04^{12}-1)}{1{,}04^{12}\cdot 0{,}04}$$ Nach $6000\cdot$ folgt der Rest. Wie tippst du ihn in den Taschenrechner?'
         optionen:
           - '$(1{,}04^{12}-1):(1{,}04^{12}\cdot 0{,}04)$'
           - '$(1{,}04^{12}-1):1{,}04^{12}\cdot 0{,}04$'
           - '$1{,}04^{12}-1:(1{,}04^{12}\cdot 0{,}04)$'
         korrekt: 0
-        hinweis: 'Zähler und Nenner brauchen beide Klammern. Ohne Klammer um den Nenner wird mit $0{,}04$ <em>multipliziert</em> statt geteilt, das ergäbe nur etwa $90$ €.'
+        hinweis: 'Zähler und Nenner brauchen beide Klammern. Ohne Klammer um den Nenner wird mit $0{,}04$ <em>multipliziert</em> statt geteilt, das ergäbe nur etwa $90$ €.'
         danach: '$$R_0\approx 56\,310{,}44\,\text{€}$$<p>Alternativ nutzt du die Bruchtaste und gibst Zähler und Nenner getrennt ein.</p>'
         zeige: { eintraege: [r0] }
       - typ: aufdecken
-        frage: '<strong>b) Rate $r$ gesucht:</strong> vorschüssige Rente mit $\overline{R}_0=50\,000$ €, $p=3\,\%$, $n=10$.'
+        frage: '<strong>b) Rate $r$ gesucht:</strong> vorschüssige Rente mit $\overline{R}_0=50\,000$ €, $p=3\,\%$, $n=10$.'
         knopf: 'Bruch ausrechnen und teilen'
         text: '<p>Den Bruch ohne $r$ als Faktor berechnen und dann durch diesen Faktor teilen:</p>$$\begin{align*}50\,000&=r\cdot\frac{1{,}03\cdot(1{,}03^{10}-1)}{1{,}03^{10}\cdot 0{,}03}\\ 50\,000&\approx r\cdot 8{,}7861\quad|:8{,}7861\\ r&\approx 5\,690{,}80\,\text{€}\end{align*}$$'
         zeige: { eintraege: [r] }
 
   - phase: vormachen
     titel: 'Nach n auflösen: beide Potenzen zusammenführen'
-    text: '<p><strong>c) Laufzeit $n$ gesucht:</strong> nachschüssige Rente mit $r=5\,000$ €, $R_0=40\,000$ €, $p=2{,}5\,\%$.</p><p>Mit $q=1{,}025$ und $q-1=0{,}025$ lautet die Gleichung:</p>$$40\,000=\frac{5\,000\cdot(1{,}025^n-1)}{1{,}025^n\cdot 0{,}025}$$'
+    text: '<p><strong>c) Laufzeit $n$ gesucht:</strong> nachschüssige Rente mit $r=5\,000$ €, $R_0=40\,000$ €, $p=2{,}5\,\%$.</p><p>Mit $q=1{,}025$ und $q-1=0{,}025$ lautet die Gleichung:</p>$$40\,000=\frac{5\,000\cdot(1{,}025^n-1)}{1{,}025^n\cdot 0{,}025}$$'
     visual:
       typ: liste
       titel: 'Gesucht – so geht es'
@@ -120,19 +120,19 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'mit Nenner malnehmen, Klammer auflösen, $q^n$ zusammenfassen, Logarithmus', erledigt: true }
     schritte:
       - typ: eingabe
-        frage: '<strong>1.</strong> Vorschüssige Rente mit $r=2\,000$ €, $p=5\,\%$, $n=8$. Gesucht: $\overline{R}_0$. Der Ansatz steht da: $$\overline{R}_0=\frac{2\,000\cdot 1{,}05\cdot(1{,}05^8-1)}{1{,}05^8\cdot 0{,}05}$$ (Betrag ohne Tausenderpunkt eintragen)'
+        frage: '<strong>1.</strong> Vorschüssige Rente mit $r=2\,000$ €, $p=5\,\%$, $n=8$. Gesucht: $\overline{R}_0$. Der Ansatz steht da: $$\overline{R}_0=\frac{2\,000\cdot 1{,}05\cdot(1{,}05^8-1)}{1{,}05^8\cdot 0{,}05}$$ (Betrag ohne Tausenderpunkt eintragen)'
         felder:
           - { label: '$\overline{R}_0=$', loesung: 13572.75, toleranz: 1, einheit: '€' }
         hinweis: 'Achte auf die Klammer um das Produkt $1{,}05^8\cdot 0{,}05$ im Nenner.'
       - typ: eingabe
-        frage: '<strong>2.</strong> Nachschüssige Rente mit $R_0=20\,000$ €, $p=3\,\%$, $n=10$. Gesucht: $r$. Eingesetzt: $$20\,000=r\cdot\frac{1{,}03^{10}-1}{1{,}03^{10}\cdot 0{,}03}$$ Rechne den Bruch ohne $r$ aus und teile $20\,000$ durch diesen Faktor.'
+        frage: '<strong>2.</strong> Nachschüssige Rente mit $R_0=20\,000$ €, $p=3\,\%$, $n=10$. Gesucht: $r$. Eingesetzt: $$20\,000=r\cdot\frac{1{,}03^{10}-1}{1{,}03^{10}\cdot 0{,}03}$$ Rechne den Bruch ohne $r$ aus und teile $20\,000$ durch diesen Faktor.'
         felder:
           - { label: '$r=$', loesung: 2344.61, toleranz: 1, einheit: '€' }
         hinweis: 'Der Bruch ergibt $\frac{1{,}03^{10}-1}{1{,}03^{10}\cdot 0{,}03}\approx 8{,}5302$ (Klammer um den Nenner!). Rechne $20\,000:8{,}5302$.'
 
   - phase: mitmachen
     titel: 'Neue Zahlen: nach n umformen (mit Hilfe)'
-    text: '<p>Nachschüssige Rente mit $r=3\,000$ €, $R_0=20\,000$ €, $p=5\,\%$. Gesucht: $n$.</p><p>Eingesetzt mit $q=1{,}05$ und $q-1=0{,}05$:</p>$$20\,000=\frac{3\,000\cdot(1{,}05^n-1)}{1{,}05^n\cdot 0{,}05}$$'
+    text: '<p>Nachschüssige Rente mit $r=3\,000$ €, $R_0=20\,000$ €, $p=5\,\%$. Gesucht: $n$.</p><p>Eingesetzt mit $q=1{,}05$ und $q-1=0{,}05$:</p>$$20\,000=\frac{3\,000\cdot(1{,}05^n-1)}{1{,}05^n\cdot 0{,}05}$$'
     visual:
       typ: liste
       titel: 'Gesucht – so geht es'
@@ -157,7 +157,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Noch einmal n – vorschüssig und mit weniger Hilfe'
-    text: '<p>Vorschüssige Rente mit $r=2\,500$ €, $\overline{R}_0=15\,000$ €, $p=4\,\%$. Gesucht: $n$. Diesmal ohne Übersicht.</p><p>Im Zähler gibt $r\cdot q=2\,500\cdot 1{,}04=2\,600$:</p>$$15\,000=\frac{2\,600\cdot(1{,}04^n-1)}{1{,}04^n\cdot 0{,}04}$$'
+    text: '<p>Vorschüssige Rente mit $r=2\,500$ €, $\overline{R}_0=15\,000$ €, $p=4\,\%$. Gesucht: $n$. Diesmal ohne Übersicht.</p><p>Im Zähler gibt $r\cdot q=2\,500\cdot 1{,}04=2\,600$:</p>$$15\,000=\frac{2\,600\cdot(1{,}04^n-1)}{1{,}04^n\cdot 0{,}04}$$'
     schritte:
       - typ: auswahl
         frage: 'Welche Gleichung entsteht, wenn du mit $0{,}04\cdot 1{,}04^n$ multiplizierst und rechts die Klammer auflöst?'

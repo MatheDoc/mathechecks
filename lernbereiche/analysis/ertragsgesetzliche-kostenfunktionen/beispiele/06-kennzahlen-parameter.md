@@ -41,7 +41,7 @@ Die Kosten eines Unternehmens werden durch die ertragsgesetzliche Kostenfunktion
 
 - Parameter bei vorgegebenem Betriebsminimum
 
-    Das Betriebsminimum soll bei 6 ME liegen:
+    Das Betriebsminimum soll bei 6 ME liegen:
 
     $$
     \begin{align*}
@@ -52,7 +52,7 @@ Die Kosten eines Unternehmens werden durch die ertragsgesetzliche Kostenfunktion
 
 - Parameterbereich: kurzfristige Preisuntergrenze unter einem Konkurrenzpreis
 
-    Ein Konkurrent bietet das Produkt für 50 GE/ME an. Gesucht sind die Werte von $a$, für die die kurzfristige Preisuntergrenze darunter liegt.
+    Ein Konkurrent bietet das Produkt für 50 GE/ME an. Gesucht sind die Werte von $a$, für die die kurzfristige Preisuntergrenze darunter liegt.
 
     $$
     \begin{align*}
@@ -66,7 +66,7 @@ Die Kosten eines Unternehmens werden durch die ertragsgesetzliche Kostenfunktion
 
 - Parameter bei vorgegebenem Betriebsoptimum
 
-    Das Betriebsoptimum soll bei 8 ME liegen. Die Menge wird für $x$ eingesetzt, gesucht ist $a$:
+    Das Betriebsoptimum soll bei 8 ME liegen. Die Menge wird für $x$ eingesetzt, gesucht ist $a$:
 
     $$
     \begin{align*}
@@ -77,4 +77,4 @@ Die Kosten eines Unternehmens werden durch die ertragsgesetzliche Kostenfunktion
     \end{align*}
     $$
 
-    Wegen $k_{14}^{\prime\prime}(8)=2+\frac{256}{8^3}=2{,}5>0$ liegt ein Minimum vor. Die langfristige Preisuntergrenze beträgt dann $k_{14}(8)=64-112+75+16=43$ GE/ME.
+    Wegen $k_{14}^{\prime\prime}(8)=2+\frac{256}{8^3}=2{,}5>0$ liegt ein Minimum vor. Die langfristige Preisuntergrenze beträgt dann $k_{14}(8)=64-112+75+16=43$ GE/ME.

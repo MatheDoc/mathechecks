@@ -30,4 +30,4 @@ $$B_C = \frac{60\,000}{1{,}04^3} \approx 53\,339{,}78\,\text{€}$$
 
 Angebot C hat mit rund $53\,339{,}78$ € den höchsten Barwert. Als Empfängerin der Zahlungen sollte sich die Fahrschule für Angebot C entscheiden. Angebot B ist trotz der höheren Summe ($55\,000$ €) sogar geringfügig schlechter als Angebot A, weil der Großteil erst in 4 Jahren gezahlt wird.
 
-Hinweis: Wäre die Fahrschule Zahlerin (z. B. beim Kauf), würde sie das Angebot mit dem niedrigsten Barwert wählen.
+Hinweis: Wäre die Fahrschule Zahlerin (z. B. beim Kauf), würde sie das Angebot mit dem niedrigsten Barwert wählen.

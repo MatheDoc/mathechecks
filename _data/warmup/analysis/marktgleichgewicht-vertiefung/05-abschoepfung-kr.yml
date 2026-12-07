@@ -34,17 +34,17 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Teilmarkt mit p₂ = 50 zeigen'
-        text: '<p>Auf dem Teilmarkt kaufen alle, die mindestens $p_2$ zu zahlen bereit sind. Die <strong>Teilmarktmenge</strong> $x_2$ ist die Lösung von $p_N(x_2)=p_2$, hier $x_2\approx 13{,}12$ ME.</p><p>Jede dieser Mengeneinheiten bringt $p_2-p_G$ mehr ein. Der <strong>abgeschöpfte Betrag</strong> ist das schraffierte Rechteck:</p>$$x_2\cdot(p_2-p_G)\approx 322$$'
+        text: '<p>Auf dem Teilmarkt kaufen alle, die mindestens $p_2$ zu zahlen bereit sind. Die <strong>Teilmarktmenge</strong> $x_2$ ist die Lösung von $p_N(x_2)=p_2$, hier $x_2\approx 13{,}12$ ME.</p><p>Jede dieser Mengeneinheiten bringt $p_2-p_G$ mehr ein. Der <strong>abgeschöpfte Betrag</strong> ist das schraffierte Rechteck:</p>$$x_2\cdot(p_2-p_G)\approx 322$$'
         zeige: { punkte: [t50], flaechen: [kr, r50] }
       - typ: auswahl
-        frage: 'Jetzt verlangt der Anbieter $p_2=58$ GE/ME. Schau ins Bild: Warum wird dabei weniger abgeschöpft?'
+        frage: 'Jetzt verlangt der Anbieter $p_2=58$ GE/ME. Schau ins Bild: Warum wird dabei weniger abgeschöpft?'
         optionen:
           - 'Kaum jemand zahlt so viel, das Rechteck ist sehr schmal.'
           - 'Der Aufschlag $p_2-p_G$ ist kleiner geworden.'
           - 'Der Gleichgewichtspreis $p_G$ steigt dadurch.'
         korrekt: 0
         hinweis: 'Vergleiche die Breite der beiden Rechtecke.'
-        danach: '<p>Genau: nur etwa $114$ GE. Ein niedriger Teilmarktpreis macht das Rechteck dagegen breit und flach. Das Maximum liegt <strong>dazwischen</strong>, nicht beim höchsten Preis.</p>'
+        danach: '<p>Genau: nur etwa $114$ GE. Ein niedriger Teilmarktpreis macht das Rechteck dagegen breit und flach. Das Maximum liegt <strong>dazwischen</strong>, nicht beim höchsten Preis.</p>'
         zeige: { punkte: [t58], flaechen: [kr, r58] }
       - typ: aufdecken
         knopf: 'Wie findet man das Maximum?'
@@ -53,25 +53,25 @@ karten:
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Abschöpfung bei vorgegebenem Preis'
-    text: '<p>Gegeben sind</p>$$\begin{align*}p_N(x)&=-0{,}02x^2-0{,}5x+60\\ p_A(x)&=0{,}5x+10\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Auf dem Teilmarkt werden $40$ GE/ME verlangt.</p>'
+    text: '<p>Gegeben sind</p>$$\begin{align*}p_N(x)&=-0{,}02x^2-0{,}5x+60\\ p_A(x)&=0{,}5x+10\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Auf dem Teilmarkt werden $40$ GE/ME verlangt.</p>'
     schritte:
       - typ: aufdecken
         frage: '<strong>Schritt 1:</strong> Marktgleichgewicht'
         knopf: 'Rechnung zeigen'
         text: '$$\begin{align*}-0{,}02x^2-0{,}5x+60&=0{,}5x+10\\ x_G&\approx 30{,}90\\ p_G&=p_A(30{,}90)\approx 25{,}45\end{align*}$$<p>Die Lösung $x\approx -80{,}90$ entfällt.</p>'
       - typ: auswahl
-        frage: '<strong>Schritt 2:</strong> Wie bestimmt man die Teilmarktmenge $x_2$ zum Preis $40$ GE/ME?'
+        frage: '<strong>Schritt 2:</strong> Wie bestimmt man die Teilmarktmenge $x_2$ zum Preis $40$ GE/ME?'
         optionen:
           - '$p_N(x)=40$ lösen'
           - '$p_A(x)=40$ lösen'
           - '$p_N(x)=p_A(x)$ lösen'
         korrekt: 0
-        hinweis: 'Auf dem Teilmarkt kaufen die Konsumenten, die mindestens $40$ GE/ME zu zahlen bereit sind.'
-        danach: '$$\begin{align*}-0{,}02x^2-0{,}5x+60&=40\\ x_2&\approx 21{,}50\end{align*}$$<p>Abgeschöpft wird das Rechteck:</p>$$21{,}5037\cdot(40-25{,}4508)\approx 312{,}86$$<p>Es werden etwa $312{,}86$ GE der Konsumentenrente abgeschöpft.</p>'
+        hinweis: 'Auf dem Teilmarkt kaufen die Konsumenten, die mindestens $40$ GE/ME zu zahlen bereit sind.'
+        danach: '$$\begin{align*}-0{,}02x^2-0{,}5x+60&=40\\ x_2&\approx 21{,}50\end{align*}$$<p>Abgeschöpft wird das Rechteck:</p>$$21{,}5037\cdot(40-25{,}4508)\approx 312{,}86$$<p>Es werden etwa $312{,}86$ GE der Konsumentenrente abgeschöpft.</p>'
 
   - phase: vormachen
     titel: 'Maximale Abschöpfung'
-    text: '<p>Gleicher Markt mit $p_G\approx 25{,}45$ GE/ME: Bei welchem Teilmarktpreis wird am meisten abgeschöpft?</p>'
+    text: '<p>Gleicher Markt mit $p_G\approx 25{,}45$ GE/ME: Bei welchem Teilmarktpreis wird am meisten abgeschöpft?</p>'
     schritte:
       - typ: aufdecken
         frage: '<strong>Schritt 1:</strong> Zielfunktion aufstellen und ableiten'
@@ -89,7 +89,7 @@ karten:
           - 'nichts, $x_2$ ist schon der Preis'
         korrekt: 0
         hinweis: 'Auf dem Teilmarkt richtet sich der Preis nach der Zahlungsbereitschaft der Konsumenten.'
-        danach: '$$p_2=p_N(17{,}07)\approx 45{,}64$$<p>Bei $x_2\approx 17{,}07$ ME und $p_2\approx 45{,}64$ GE/ME werden maximal etwa $344{,}58$ GE abgeschöpft.</p>'
+        danach: '$$p_2=p_N(17{,}07)\approx 45{,}64$$<p>Bei $x_2\approx 17{,}07$ ME und $p_2\approx 45{,}64$ GE/ME werden maximal etwa $344{,}58$ GE abgeschöpft.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen
@@ -108,10 +108,10 @@ karten:
 
   - phase: mitmachen
     titel: 'Neue Zahlen – du rechnest mit'
-    text: '<p>Jetzt gilt $p_N(x)=60-2x$ ($x$ in ME, $p$ in GE/ME). Das Marktgleichgewicht liegt bei $x_G=18$ ME und $p_G=24$ GE/ME.</p>'
+    text: '<p>Jetzt gilt $p_N(x)=60-2x$ ($x$ in ME, $p$ in GE/ME). Das Marktgleichgewicht liegt bei $x_G=18$ ME und $p_G=24$ GE/ME.</p>'
     schritte:
       - typ: eingabe
-        frage: 'Auf dem Teilmarkt werden $48$ GE/ME verlangt. Der Ansatz für $x_2$ steht schon da: $60-2x=48$. Bestimme $x_2$ und den abgeschöpften Betrag.'
+        frage: 'Auf dem Teilmarkt werden $48$ GE/ME verlangt. Der Ansatz für $x_2$ steht schon da: $60-2x=48$. Bestimme $x_2$ und den abgeschöpften Betrag.'
         felder:
           - { label: '$x_2=$', loesung: 6, einheit: 'ME' }
           - { label: 'Betrag $=$', loesung: 144, einheit: 'GE' }
@@ -132,4 +132,4 @@ karten:
           - { label: '$x_2=$', loesung: 9, einheit: 'ME' }
           - { label: '$p_2=$', loesung: 42, einheit: 'GE/ME' }
         hinweis: 'Löse $A''(x_2)=36-4x_2=0$, dann berechne $p_N(x_2)$.'
-        danach: '<p>Wegen $A^{\prime\prime}(x_2)=-4&lt;0$ liegt ein Maximum vor. Abgeschöpft werden $A(9)=162$ GE, mehr als die $144$ GE bei $48$ GE/ME.</p>'
+        danach: '<p>Wegen $A^{\prime\prime}(x_2)=-4&lt;0$ liegt ein Maximum vor. Abgeschöpft werden $A(9)=162$ GE, mehr als die $144$ GE bei $48$ GE/ME.</p>'

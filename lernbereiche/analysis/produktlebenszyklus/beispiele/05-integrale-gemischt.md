@@ -34,12 +34,12 @@ Wegen $-0{,}1t^3+2t^2=t^2(-0{,}1t+2)=0$ für $t=20$ wird das Produkt nach $20$ M
     \int_0^{20} a(t)\,dt \approx 168{,}50 \text{ ME}
     $$
 
-- **Zeitpunkt, zu dem der Gesamtabsatz seit Markteinführung 100 ME erreicht:** Gesucht ist die obere Grenze $z$ mit
+- **Zeitpunkt, zu dem der Gesamtabsatz seit Markteinführung 100 ME erreicht:** Gesucht ist die obere Grenze $z$ mit
 
     $$
     \int_0^{z} a(t)\,dt = 100 \quad\Rightarrow\quad z\approx 9{,}42
     $$
 
-    Nach ca. $9{,}42$ Monaten sind insgesamt $100$ ME abgesetzt.
+    Nach ca. $9{,}42$ Monaten sind insgesamt $100$ ME abgesetzt.
 
-- **Wird ein Gesamtabsatz von 200 ME erreicht?** Nein. Nach dem Marktaustritt kommt kein Absatz mehr hinzu, insgesamt werden nur ca. $168{,}50$ ME abgesetzt.
+- **Wird ein Gesamtabsatz von 200 ME erreicht?** Nein. Nach dem Marktaustritt kommt kein Absatz mehr hinzu, insgesamt werden nur ca. $168{,}50$ ME abgesetzt.

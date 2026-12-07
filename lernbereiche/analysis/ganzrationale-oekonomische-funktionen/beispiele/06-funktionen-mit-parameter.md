@@ -28,11 +28,11 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
     \end{align*}
     $$
 
-    Der Übergang liegt bei 4 ME. Die Gleichung enthält $a$ nicht, die Menge bleibt also gleich, wenn $a$ größer wird.
+    Der Übergang liegt bei 4 ME. Die Gleichung enthält $a$ nicht, die Menge bleibt also gleich, wenn $a$ größer wird.
 
 - Parameter bei vorgegebener gewinnmaximaler Menge
 
-    Die gewinnmaximale Menge soll 5 ME betragen. Die Menge wird für $x$ eingesetzt, gesucht ist $a$:
+    Die gewinnmaximale Menge soll 5 ME betragen. Die Menge wird für $x$ eingesetzt, gesucht ist $a$:
 
     $$
     \begin{align*}
@@ -43,11 +43,11 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
     \end{align*}
     $$
 
-    Wegen $G_a^{\prime\prime}(5)=-19<0$ liegt ein Maximum vor. Der maximale Gewinn beträgt für diesen Wert $G_{50{,}5}(5)=-0{,}5\cdot 5^3-2\cdot 5^2+57{,}5\cdot 5-48=127$ GE.
+    Wegen $G_a^{\prime\prime}(5)=-19<0$ liegt ein Maximum vor. Der maximale Gewinn beträgt für diesen Wert $G_{50{,}5}(5)=-0{,}5\cdot 5^3-2\cdot 5^2+57{,}5\cdot 5-48=127$ GE.
 
-- Parameterbereich für Gewinn bei 6 ME
+- Parameterbereich für Gewinn bei 6 ME
 
-    Zuerst der Wert von $a$, für den bei 6 ME weder Gewinn noch Verlust entsteht:
+    Zuerst der Wert von $a$, für den bei 6 ME weder Gewinn noch Verlust entsteht:
 
     $$
     \begin{align*}
@@ -58,7 +58,7 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
     \end{align*}
     $$
 
-    Der Term $420-6a$ ist positiv, solange $a$ kleiner als 70 ist. Bei 6 ME wird also nur für kleinere Werte von $a$ Gewinn erzielt.
+    Der Term $420-6a$ ist positiv, solange $a$ kleiner als 70 ist. Bei 6 ME wird also nur für kleinere Werte von $a$ Gewinn erzielt.
 
 - Einfluss des Parameters auf die gewinnmaximale Menge
 

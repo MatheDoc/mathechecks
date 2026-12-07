@@ -22,7 +22,7 @@ $$
 a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
 $$
 
-entwickelt. Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat), 1 ME entspricht 1000 Konsolen.
+entwickelt. Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat), 1 ME entspricht 1000 Konsolen.
 
 Wichtig ist die Einheit: $a(t)$ ist kein Bestand, sondern eine **Rate**. $a(4)\approx 9{,}89$ bedeutet: Vier Monate nach der Markteinführung werden ca. $9\,890$ Konsolen *pro Monat* verkauft. Wie viele Konsolen insgesamt verkauft wurden, klären wir erst im Abschnitt zum Gesamtabsatz.
 
@@ -90,7 +90,7 @@ Die Kennzahlen eines Produktlebenszyklus entsprechen typischen Merkmalen des Gra
 | Marktaustritt | positive Nullstelle |
 | langfristiger Absatz | waagrechte Asymptote |
 
-Bei der Spielkonsole liest man ab: Bei der Markteinführung wird noch nichts abgesetzt ($a(0)=0$), nach $8$ Monaten ist der Absatz mit ca. $13{,}2$ ME/Monat am höchsten, und langfristig pendelt er sich bei $4$ ME/Monat ein.
+Bei der Spielkonsole liest man ab: Bei der Markteinführung wird noch nichts abgesetzt ($a(0)=0$), nach $8$ Monaten ist der Absatz mit ca. $13{,}2$ ME/Monat am höchsten, und langfristig pendelt er sich bei $4$ ME/Monat ein.
 
 Achtung bei Randstellen: Ist ein Graph schon bei $t=0$ rechtsgekrümmt, steigt der Absatz von Anfang an degressiv. Dann gibt es keinen Wendepunkt mit stärkstem Anstieg, und der stärkste Anstieg liegt bei der Markteinführung. Ebenso beim höchsten Absatz: Fällt der Graph von Anfang an, gibt es keinen Hochpunkt, und der höchste Absatz ist $a(0)$.
 
@@ -126,11 +126,11 @@ $$
 
 Bei Gleichungen wie $a'(t)=0$ oder $a^{\prime\prime}(t)=0$ genügt es deshalb, den Klammerterm null zu setzen. Bei der Spielkonsole liefert $a'(t)=0$ die Kandidaten $t=-1$ und $t=8$, und $a^{\prime\prime}(t)=0$ liefert $t\approx 1{,}48$ und $t\approx 13{,}52$: genau die Phasengrenzen aus der Einführung.
 
-Ob tatsächlich ein Hochpunkt bzw. eine Wendestelle vorliegt, zeigt der **Vorzeichenwechsel** des Klammerterms: $-0{,}25t^2+1{,}75t+2$ wechselt bei $t=8$ von $+$ nach $-$, also liegt dort ein Maximum ($t=-1$ liegt außerhalb des Zeitraums). Alternativ prüft man $a^{\prime\prime}(8)<0$. Kandidaten außerhalb des betrachteten Zeitraums werden verworfen, und die Randstellen (z. B. $t=0$) werden immer mitgeprüft.
+Ob tatsächlich ein Hochpunkt bzw. eine Wendestelle vorliegt, zeigt der **Vorzeichenwechsel** des Klammerterms: $-0{,}25t^2+1{,}75t+2$ wechselt bei $t=8$ von $+$ nach $-$, also liegt dort ein Maximum ($t=-1$ liegt außerhalb des Zeitraums). Alternativ prüft man $a^{\prime\prime}(8)<0$. Kandidaten außerhalb des betrachteten Zeitraums werden verworfen, und die Randstellen (z. B. $t=0$) werden immer mitgeprüft.
 
 Den **langfristigen Absatz** erhält man über den Grenzwert $\lim\limits_{t\to\infty} a(t)$, den **Marktaustritt** über die positive Nullstelle von $p(t)$.
 
-Häufig wird auch nach einem Zeitraum gefragt, in dem der Absatz über einem Schwellenwert $c$ liegt, etwa weil ab $10$ ME/Monat zusätzliches Personal nötig ist. Dazu löst man $a(t)=c$ mit dem Rechner. Zwischen den beiden Lösungen liegt der Absatz über $c$, sofern das Maximum größer als $c$ ist. Bei der Spielkonsole ergibt $a(t)=10$ die Lösungen $t_1\approx 4{,}06$ und $t_2\approx 14{,}33$.
+Häufig wird auch nach einem Zeitraum gefragt, in dem der Absatz über einem Schwellenwert $c$ liegt, etwa weil ab $10$ ME/Monat zusätzliches Personal nötig ist. Dazu löst man $a(t)=c$ mit dem Rechner. Zwischen den beiden Lösungen liegt der Absatz über $c$, sofern das Maximum größer als $c$ ist. Bei der Spielkonsole ergibt $a(t)=10$ die Lösungen $t_1\approx 4{,}06$ und $t_2\approx 14{,}33$.
 
 {% include check-anker.html nummer="3" %}
 
@@ -142,7 +142,7 @@ Bisher ging es um den monatlichen Absatz $a(t)$, eine Rate in ME/Monat. Jetzt ge
 
 Wie viele Konsolen werden im ersten Halbjahr *insgesamt* verkauft? Die Funktionswerte $a(t)$ beantworten das nicht, denn sie geben nur an, wie viel *pro Monat* verkauft wird.
 
-Denken wir uns den Zeitraum in einzelne Monate zerlegt: Wird in einem Monat etwa $a(t)$ ME pro Monat abgesetzt, dann sind das in diesem Monat
+Denken wir uns den Zeitraum in einzelne Monate zerlegt: Wird in einem Monat etwa $a(t)$ ME pro Monat abgesetzt, dann sind das in diesem Monat
 
 $$
 \underbrace{a(t)}_{\text{Höhe in ME/Monat}}\cdot \underbrace{1}_{\text{Breite in Monaten}} \quad\text{ME}.
@@ -158,11 +158,11 @@ Im folgenden Widget kannst du den Zeitraum verändern und die Monatsbalken einbl
 
 {% include widgets/widget-gesamtabsatz.html term="(t^2+t-4)*exp(-0.25*t)+4" tmax=30 t1=0 t2=6 %}
 
-Für das erste Halbjahr ergibt sich $\int_0^6 a(t)\,dt\approx 43{,}11$ ME, also ca. $43\,110$ Konsolen.
+Für das erste Halbjahr ergibt sich $\int_0^6 a(t)\,dt\approx 43{,}11$ ME, also ca. $43\,110$ Konsolen.
 
-Ohne Rechner lässt sich die Fläche mit **Rechtecken abschätzen**. Ein Rechteck hat den Flächeninhalt Breite $\cdot$ Höhe, also Monate $\cdot$ ME/Monat $=$ ME. Liegt der Graph auf $[t_1;t_2]$ zwischen den Werten $m$ und $M$, dann liegt die Fläche zwischen $(t_2-t_1)\cdot m$ und $(t_2-t_1)\cdot M$. Damit lassen sich Aussagen wie „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt“ prüfen: Auf $[0;6]$ ist $a(t)\le a(6)\approx 12{,}48$, also ist der Gesamtabsatz kleiner als $6\cdot 12{,}48\approx 75$ ME. Diese grobe Grenze reicht hier noch nicht aus. Mit den Monatsbalken (rechte Ränder) ergibt sich die engere Grenze $a(1)+a(2)+\dots+a(6)\approx 49{,}2$ ME, die Aussage ist also falsch.
+Ohne Rechner lässt sich die Fläche mit **Rechtecken abschätzen**. Ein Rechteck hat den Flächeninhalt Breite $\cdot$ Höhe, also Monate $\cdot$ ME/Monat $=$ ME. Liegt der Graph auf $[t_1;t_2]$ zwischen den Werten $m$ und $M$, dann liegt die Fläche zwischen $(t_2-t_1)\cdot m$ und $(t_2-t_1)\cdot M$. Damit lassen sich Aussagen wie „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt“ prüfen: Auf $[0;6]$ ist $a(t)\le a(6)\approx 12{,}48$, also ist der Gesamtabsatz kleiner als $6\cdot 12{,}48\approx 75$ ME. Diese grobe Grenze reicht hier noch nicht aus. Mit den Monatsbalken (rechte Ränder) ergibt sich die engere Grenze $a(1)+a(2)+\dots+a(6)\approx 49{,}2$ ME, die Aussage ist also falsch.
 
-Der **durchschnittliche monatliche Absatz** ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat. Im ersten Halbjahr: $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat.
+Der **durchschnittliche monatliche Absatz** ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat. Im ersten Halbjahr: $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat.
 
 {% include check-anker.html nummer="4" %}
 
@@ -182,6 +182,6 @@ Dabei ist $T$ der Zeitpunkt des Marktaustritts oder das in der Aufgabe angegeben
 
 Bei der Spielkonsole gilt zum Beispiel $\int_0^{z} a(t)\,dt=100 \Rightarrow z\approx 10{,}39$: Nach knapp $10{,}4$ Monaten sind $100\,000$ Konsolen verkauft.
 
-Ob ein Gesamtabsatz überhaupt erreicht wird, hängt vom Ende des Zyklus ab: Mit Marktaustritt ist der Gesamtabsatz durch $\int_0^T a(t)\,dt$ begrenzt. Bei einem langfristigen Absatz $d>0$ kommen jeden Monat ca. $d$ ME hinzu, der Gesamtabsatz wächst unbegrenzt.
+Ob ein Gesamtabsatz überhaupt erreicht wird, hängt vom Ende des Zyklus ab: Mit Marktaustritt ist der Gesamtabsatz durch $\int_0^T a(t)\,dt$ begrenzt. Bei einem langfristigen Absatz $d>0$ kommen jeden Monat ca. $d$ ME hinzu, der Gesamtabsatz wächst unbegrenzt.
 
 {% include check-anker.html nummer="5" %}

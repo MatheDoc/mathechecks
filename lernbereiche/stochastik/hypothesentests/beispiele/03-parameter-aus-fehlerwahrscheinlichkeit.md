@@ -27,13 +27,13 @@ Bcd(0;22;80;0{,}39)&=0{,}0213<0{,}0324
 \end{align*}
 $$
 
-Damit gilt $p_0=0{,}38$: Bisher trugen 38 % der Kronkorken einen Gewinncode.
+Damit gilt $p_0=0{,}38$: Bisher trugen 38 % der Kronkorken einen Gewinncode.
 
 ---
 
 **Beispiel 2: Stichprobenumfang $n$ gesucht (Fehler 2. Art gegeben)**
 
-Bisher tragen 40 % der Kronkorken einen Gewinncode. Es wird vermutet, dass dieser Anteil gesunken ist. Werden in der Stichprobe höchstens 32 Kronkorken mit Gewinncode gefunden, wird $H_0$ verworfen. Tatsächlich beträgt der Anteil nur noch 28 %. Die Wahrscheinlichkeit für den Fehler 2. Art beträgt $0{,}1580$.
+Bisher tragen 40 % der Kronkorken einen Gewinncode. Es wird vermutet, dass dieser Anteil gesunken ist. Werden in der Stichprobe höchstens 32 Kronkorken mit Gewinncode gefunden, wird $H_0$ verworfen. Tatsächlich beträgt der Anteil nur noch 28 %. Die Wahrscheinlichkeit für den Fehler 2. Art beträgt $0{,}1580$.
 
 Gesucht: der Stichprobenumfang $n$
 

@@ -6,17 +6,17 @@
             "fehler": ["Endenden Pfad fortgesetzt", "Pfadenden wie bei einem vollständigen 3×2-Baum gezählt", "Nicht erfasste Stufe als Ast mit Wahrscheinlichkeit 0 gezeichnet"]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % von A haben das Merkmal X“?",
+            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % von A haben das Merkmal X“?",
             "antworten": ["am Ast von A nach X", "am Ende des Pfades A → X", "am Ast zu A", "an jedem Ast, der zu X führt"],
             "fehler": ["Anteil einer Gruppe als Anteil aller gedeutet", "Bezugsgruppe als Ast eingetragen", "Anteil von A auf alle Gruppen übertragen"]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % aller gehören zu A und haben das Merkmal X“?",
+            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Wo steht die Angabe „20 % aller gehören zu A und haben das Merkmal X“?",
             "antworten": ["am Ende des Pfades A → X", "am Ast von A nach X", "am Ast zu A", "an jedem Ast, der zu X führt"],
             "fehler": ["Anteil aller als Anteil der Gruppe A gedeutet", "Nur das erste Merkmal beachtet", "Gesamtanteil und Pfadende verwechselt"]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Was bedeutet „Insgesamt haben 30 % das Merkmal X“ im Baum?",
+            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Was bedeutet „Insgesamt haben 30 % das Merkmal X“ im Baum?",
             "antworten": ["Die Pfadenden von A → X und B → X ergeben 0,3.", "An jedem Ast nach X steht 0,3.", "Das Pfadende von A → X ist 0,3.", "Der Ast zu A hat die Wahrscheinlichkeit 0,3."],
             "fehler": ["Gesamtanteil an jeden Ast geschrieben", "Gesamtanteil einem einzelnen Pfad zugeordnet", "Merkmal der zweiten Stufe mit der ersten Stufe verwechselt"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Multipliziert statt dividiert", "Subtrahiert statt dividiert", "Division vertauscht"]
         },
         {
-            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Insgesamt haben 30 % das Merkmal X, das Pfadende von A → X ist 0,12. Wie groß ist das Pfadende von B → X?",
+            "frage": "Erste Stufe: A oder B, zweite Stufe: X oder Y. Insgesamt haben 30 % das Merkmal X, das Pfadende von A → X ist 0,12. Wie groß ist das Pfadende von B → X?",
             "antworten": ["\\(0{,}18\\)", "\\(0{,}42\\)", "\\(0{,}036\\)", "\\(0{,}7\\)"],
             "fehler": ["Addiert statt subtrahiert", "Multipliziert statt subtrahiert", "Gegenwahrscheinlichkeit des Gesamtanteils gebildet"]
         }

@@ -33,10 +33,10 @@ Aus den Graphen lesen wir ab:
 
 | Kennzahl | $a_1$ | $a_2$ |
 |---|---|---|
-| Absatz bei Markteinführung ($y$-Achsenabschnitt) | $0$ ME/Monat | $3$ ME/Monat |
-| höchster Absatz (Hochpunkt) | ca. $15{,}7$ ME/Monat nach ca. $7{,}2$ Monaten | ca. $11{,}7$ ME/Monat nach $8$ Monaten |
+| Absatz bei Markteinführung ($y$-Achsenabschnitt) | $0$ ME/Monat | $3$ ME/Monat |
+| höchster Absatz (Hochpunkt) | ca. $15{,}7$ ME/Monat nach ca. $7{,}2$ Monaten | ca. $11{,}7$ ME/Monat nach $8$ Monaten |
 | stärkster Anstieg (1. Wendepunkt) | nach ca. $2{,}3$ Monaten | nach ca. $2{,}3$ Monaten |
 | stärkster Rückgang (2. Wendepunkt) | nach ca. $12{,}6$ Monaten | nach ca. $13{,}7$ Monaten |
-| Ende des Zyklus | Marktaustritt nach $20$ Monaten (Nullstelle) | langfristig ca. $3$ ME/Monat (Asymptote $y=3$) |
+| Ende des Zyklus | Marktaustritt nach $20$ Monaten (Nullstelle) | langfristig ca. $3$ ME/Monat (Asymptote $y=3$) |
 
 Bis zum ersten Wendepunkt sind beide Graphen linksgekrümmt: Der Absatz steigt **progressiv**. Danach steigt er bis zum Hochpunkt nur noch **degressiv**. Der Graph von $a_2$ nähert sich für große $t$ der gestrichelten Geraden $y=3$ an, erreicht sie aber nie.

@@ -68,7 +68,7 @@ karten:
           - '$k_v''(x)=0$'
         korrekt: 1
         hinweis: 'Wendestellen sind Nullstellen der zweiten Ableitung.'
-        danach: '$$\begin{align*}K^{\prime\prime}(x)=3x-12&=0\;\Rightarrow\; x=4\\ K^{\prime\prime\prime}(4)&=3>0\end{align*}$$<p>Der Übergang vom degressiven zum progressiven Kostenwachstum liegt bei $4$ ME.</p>'
+        danach: '$$\begin{align*}K^{\prime\prime}(x)=3x-12&=0\;\Rightarrow\; x=4\\ K^{\prime\prime\prime}(4)&=3>0\end{align*}$$<p>Der Übergang vom degressiven zum progressiven Kostenwachstum liegt bei $4$ ME.</p>'
 
   - phase: vormachen
     titel: 'Betriebsminimum – zwei Wege'
@@ -94,7 +94,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Weg 2: Schnittstelle von $K''$ und $k_v$</strong> – gleichsetzen.'
         knopf: 'Rechnung zeigen'
-        text: '<p>$K''(x)=k_v(x)$ setzen:</p>$$\begin{align*}1{,}5x^2-12x+30&=0{,}5x^2-6x+30\\ x^2-6x&=0\\ x(x-6)&=0\end{align*}$$<p>Dafür auf beiden Seiten $0{,}5x^2$ abziehen, $6x$ addieren und $30$ abziehen. Also $x=0$ oder $x=6$. Die Lösung $x=0$ entfällt: Bei $0$ ME ist $k_v(x)=\frac{K_v(x)}{x}$ nicht definiert.</p><p>Beide Wege liefern $x_{BM}=6$ ME. Beim Schnittstellen-Weg brauchst du weder die Ableitung von $k_v$ noch die Prüfung mit der zweiten Ableitung.</p>'
+        text: '<p>$K''(x)=k_v(x)$ setzen:</p>$$\begin{align*}1{,}5x^2-12x+30&=0{,}5x^2-6x+30\\ x^2-6x&=0\\ x(x-6)&=0\end{align*}$$<p>Dafür auf beiden Seiten $0{,}5x^2$ abziehen, $6x$ addieren und $30$ abziehen. Also $x=0$ oder $x=6$. Die Lösung $x=0$ entfällt: Bei $0$ ME ist $k_v(x)=\frac{K_v(x)}{x}$ nicht definiert.</p><p>Beide Wege liefern $x_{BM}=6$ ME. Beim Schnittstellen-Weg brauchst du weder die Ableitung von $k_v$ noch die Prüfung mit der zweiten Ableitung.</p>'
         zeige: { punkte: [bm] }
       - typ: eingabe
         frage: '<strong>Kurzfristige Preisuntergrenze</strong> – der Wert von $k_v$ im Betriebsminimum: $$k_v(6)=0{,}5\cdot 36-6\cdot 6+30$$'
@@ -136,7 +136,7 @@ karten:
       - typ: aufdecken
         frage: 'Die Gleichung $x^3-6x^2-48=0$ löst du mit dem Taschenrechner.'
         knopf: 'Lösen'
-        text: '<p>$x_{BO}\approx 6{,}98$ ME. Beim Weg über die Extremstelle prüfst du noch $k^{\prime\prime}(6{,}98)\approx 1{,}28>0$ (Minimum).</p><p><strong>Langfristige Preisuntergrenze:</strong> $k(6{,}98)\approx 19{,}36$ GE/ME.</p>'
+        text: '<p>$x_{BO}\approx 6{,}98$ ME. Beim Weg über die Extremstelle prüfst du noch $k^{\prime\prime}(6{,}98)\approx 1{,}28>0$ (Minimum).</p><p><strong>Langfristige Preisuntergrenze:</strong> $k(6{,}98)\approx 19{,}36$ GE/ME.</p>'
         zeige: { punkte: [bo] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
@@ -157,12 +157,12 @@ karten:
       - typ: auswahl
         frage: 'Jetzt umgekehrt, wie im Abitur: Für die Kostenfunktion vom Anfang gilt $k_v''(6)=0$. Was bedeutet diese Gleichung?'
         optionen:
-          - 'Bei 6 ME sind die variablen Stückkosten minimal (Betriebsminimum).'
-          - 'Bei 6 ME betragen die variablen Stückkosten 0 GE/ME.'
-          - 'Bei 6 ME sind die Stückkosten minimal (Betriebsoptimum).'
+          - 'Bei 6 ME sind die variablen Stückkosten minimal (Betriebsminimum).'
+          - 'Bei 6 ME betragen die variablen Stückkosten 0 GE/ME.'
+          - 'Bei 6 ME sind die Stückkosten minimal (Betriebsoptimum).'
         korrekt: 0
         hinweis: 'Zwei Dinge beachten: Null ist die Ableitung, nicht $k_v$ selbst. Und es geht um $k_v$, nicht um $k$.'
-        danach: '<p>Genau: Die Stelle ist das Betriebsminimum. Der zugehörige Wert $k_v(6)=12$ GE/ME ist die kurzfristige Preisuntergrenze.</p>'
+        danach: '<p>Genau: Die Stelle ist das Betriebsminimum. Der zugehörige Wert $k_v(6)=12$ GE/ME ist die kurzfristige Preisuntergrenze.</p>'
 
   - phase: mitmachen
     titel: 'Neue Funktion – Betriebsminimum'

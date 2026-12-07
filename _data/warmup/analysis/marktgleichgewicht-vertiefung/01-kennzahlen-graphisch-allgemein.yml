@@ -33,7 +33,7 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Zeig mir die besonderen Punkte'
-        text: '<ul><li><strong>Höchstpreis:</strong> $y$-Achsenabschnitt von $p_N$, hier $36$ GE/ME.</li><li><strong>Sättigungsmenge:</strong> Nullstelle von $p_N$, hier $20$ ME.</li><li><strong>Mindestangebotspreis:</strong> $y$-Achsenabschnitt von $p_A$, hier $7$ GE/ME.</li><li><strong>Marktgleichgewicht:</strong> Schnittpunkt der Graphen, hier $(10\mid 27)$, also $x_G=10$ ME und $p_G=27$ GE/ME.</li></ul>'
+        text: '<ul><li><strong>Höchstpreis:</strong> $y$-Achsenabschnitt von $p_N$, hier $36$ GE/ME.</li><li><strong>Sättigungsmenge:</strong> Nullstelle von $p_N$, hier $20$ ME.</li><li><strong>Mindestangebotspreis:</strong> $y$-Achsenabschnitt von $p_A$, hier $7$ GE/ME.</li><li><strong>Marktgleichgewicht:</strong> Schnittpunkt der Graphen, hier $(10\mid 27)$, also $x_G=10$ ME und $p_G=27$ GE/ME.</li></ul>'
         zeige: { punkte: [hp, map, sm, mg] }
       - typ: auswahl
         frage: 'Der Umsatz im Marktgleichgewicht ist $x_G\cdot p_G$. Welche Fläche im Diagramm ist das?'
@@ -43,7 +43,7 @@ karten:
           - 'die Fläche zwischen beiden Graphen'
         korrekt: 0
         hinweis: 'Ein Produkt aus zwei Längen ist der Flächeninhalt eines Rechtecks.'
-        danach: '<p>Richtig: $x_G\cdot p_G=10\cdot 27=270$ GE.</p><p><strong>Merke:</strong> Höchstpreis und Mindestangebotspreis stehen an der $p$-Achse, die Sättigungsmenge an der $x$-Achse, das Marktgleichgewicht im Schnittpunkt, der Umsatz ist das Rechteck darunter.</p>'
+        danach: '<p>Richtig: $x_G\cdot p_G=10\cdot 27=270$ GE.</p><p><strong>Merke:</strong> Höchstpreis und Mindestangebotspreis stehen an der $p$-Achse, die Sättigungsmenge an der $x$-Achse, das Marktgleichgewicht im Schnittpunkt, der Umsatz ist das Rechteck darunter.</p>'
         zeige: { flaechen: [umsatz] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
@@ -74,7 +74,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>An der $p$-Achse:</strong> Höchstpreis und Mindestangebotspreis'
         knopf: 'Ablesen'
-        text: '<p>Der Graph von $p_N$ startet bei $150$, der Graph von $p_A$ knapp über $0$, bei etwa $4$.</p><p>Der Höchstpreis beträgt $150$ GE/ME, der Mindestangebotspreis etwa $4$ GE/ME.</p>'
+        text: '<p>Der Graph von $p_N$ startet bei $150$, der Graph von $p_A$ knapp über $0$, bei etwa $4$.</p><p>Der Höchstpreis beträgt $150$ GE/ME, der Mindestangebotspreis etwa $4$ GE/ME.</p>'
         zeige: { punkte: [hp, map] }
       - typ: auswahl
         frage: '<strong>Sättigungsmenge:</strong> Welchen Punkt liest du dafür ab?'
@@ -84,12 +84,12 @@ karten:
           - 'den Schnittpunkt der beiden Graphen'
         korrekt: 0
         hinweis: 'Gesucht ist die Menge, die selbst zum Preis $0$ gerade noch nachgefragt wird.'
-        danach: '<p>Der Graph von $p_N$ trifft die $x$-Achse bei etwa $185$. Die Sättigungsmenge beträgt etwa $185$ ME.</p>'
+        danach: '<p>Der Graph von $p_N$ trifft die $x$-Achse bei etwa $185$. Die Sättigungsmenge beträgt etwa $185$ ME.</p>'
         zeige: { punkte: [sm] }
       - typ: aufdecken
         frage: '<strong>Marktgleichgewicht und Umsatz</strong>'
         knopf: 'Ablesen und rechnen'
-        text: '<p>Die Graphen schneiden sich etwa bei $(40\mid 117)$: $x_G\approx 40$ ME und $p_G\approx 117$ GE/ME.</p>$$x_G\cdot p_G\approx 40\cdot 117=4680$$<p>Der Umsatz beträgt etwa $4680$ GE. Abgelesene Werte sind Näherungen, genau sind es $4742{,}13$ GE.</p>'
+        text: '<p>Die Graphen schneiden sich etwa bei $(40\mid 117)$: $x_G\approx 40$ ME und $p_G\approx 117$ GE/ME.</p>$$x_G\cdot p_G\approx 40\cdot 117=4680$$<p>Der Umsatz beträgt etwa $4680$ GE. Abgelesene Werte sind Näherungen, genau sind es $4742{,}13$ GE.</p>'
         zeige: { punkte: [mg], flaechen: [umsatz] }
 
   # ── Phase C: Mitmachen ────────────────────────────────────
@@ -147,4 +147,4 @@ karten:
         felder:
           - { label: 'Umsatz', loesung: 630, toleranz: 40, einheit: 'GE', zeige: { flaechen: [umsatz] } }
         hinweis: 'Multipliziere die beiden abgelesenen Werte $x_G$ und $p_G$.'
-        danach: '<p>Geschafft: $30\cdot 21=630$ GE.</p>'
+        danach: '<p>Geschafft: $30\cdot 21=630$ GE.</p>'

@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiele/02-kennzahlen-graphisch.html
 ---
-**Angebotspolypol** mit Kapazitätsgrenze bei 13 ME: Der Marktpreis ist die konstante Höhe von $p$, der maximale Erlös wird an der Kapazitätsgrenze erreicht.
+**Angebotspolypol** mit Kapazitätsgrenze bei 13 ME: Der Marktpreis ist die konstante Höhe von $p$, der maximale Erlös wird an der Kapazitätsgrenze erreicht.
 
 {% include graph.html
    funktionen='[

@@ -35,7 +35,7 @@ karten:
       - typ: aufdecken
         frage: 'Ein einzelner Monat: der 4. Monat, von $t=3$ bis $t=4$.'
         knopf: 'Balken zeigen'
-        text: '<p>Am Ende des 4. Monats werden $a(4)\approx 9{,}9$ ME <em>pro Monat</em> verkauft. Rechnen wir einen Monat lang mit diesem Wert, sind das $9{,}9\cdot 1=9{,}9$ ME.</p><p>Das ist die <strong>Fläche</strong> eines Rechtecks: Höhe in ME/Monat mal Breite in Monaten ergibt ME.</p>'
+        text: '<p>Am Ende des 4. Monats werden $a(4)\approx 9{,}9$ ME <em>pro Monat</em> verkauft. Rechnen wir einen Monat lang mit diesem Wert, sind das $9{,}9\cdot 1=9{,}9$ ME.</p><p>Das ist die <strong>Fläche</strong> eines Rechtecks: Höhe in ME/Monat mal Breite in Monaten ergibt ME.</p>'
         zeige: { flaechen: [b4] }
       - typ: aufdecken
         frage: 'Jetzt alle sechs Monate des ersten Halbjahres.'
@@ -50,12 +50,12 @@ karten:
           - 'Die Balken passen genau unter den Graphen.'
         korrekt: 0
         hinweis: 'Schau dir die rechte obere Ecke jedes Balkens an.'
-        danach: '<p>Genau: $49{,}2$ ME ist zu viel. Mit immer schmaleren Streifen erhält man genau die <strong>Fläche unter dem Graphen</strong>:</p>$$\int_0^6 a(t)\,dt\approx 43{,}11 \text{ ME}$$'
+        danach: '<p>Genau: $49{,}2$ ME ist zu viel. Mit immer schmaleren Streifen erhält man genau die <strong>Fläche unter dem Graphen</strong>:</p>$$\int_0^6 a(t)\,dt\approx 43{,}11 \text{ ME}$$'
         zeige: { flaechen: [f06] }
       - typ: aufdecken
         frage: 'Und der durchschnittliche monatliche Absatz?'
         knopf: 'Rechteck zeigen'
-        text: '<p>Das ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat: $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat.</p><p><strong>Merke:</strong></p><ul><li>Gesamtabsatz von $t_1$ bis $t_2$ = Fläche unter dem Graphen = $\int_{t_1}^{t_2} a(t)\,dt$ (in ME)</li><li>durchschnittlicher monatlicher Absatz = Fläche geteilt durch Breite (in ME/Monat)</li></ul>'
+        text: '<p>Das ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat: $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat.</p><p><strong>Merke:</strong></p><ul><li>Gesamtabsatz von $t_1$ bis $t_2$ = Fläche unter dem Graphen = $\int_{t_1}^{t_2} a(t)\,dt$ (in ME)</li><li>durchschnittlicher monatlicher Absatz = Fläche geteilt durch Breite (in ME/Monat)</li></ul>'
         zeige: { flaechen: [f06, avg] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
@@ -92,7 +92,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Fläche abschätzen</strong>'
         knopf: 'Schätzen'
-        text: '<p>Auf $[6;12]$ liegt der Graph zwischen ca. $10{,}2$ und $11{,}7$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:</p>$$6\cdot 10{,}2\approx 61 \quad&lt;\quad \int_6^{12} a(t)\,dt\quad&lt;\quad 6\cdot 11{,}7\approx 70$$<p>Ein guter Schätzwert ist $6\cdot 11{,}2\approx 67$ ME. Genau sind es ca. $67{,}36$ ME.</p>'
+        text: '<p>Auf $[6;12]$ liegt der Graph zwischen ca. $10{,}2$ und $11{,}7$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:</p>$$6\cdot 10{,}2\approx 61 \quad&lt;\quad \int_6^{12} a(t)\,dt\quad&lt;\quad 6\cdot 11{,}7\approx 70$$<p>Ein guter Schätzwert ist $6\cdot 11{,}2\approx 67$ ME. Genau sind es ca. $67{,}36$ ME.</p>'
       - typ: eingabe
         frage: '<strong>Durchschnittlicher monatlicher Absatz</strong> im zweiten Halbjahr: Fläche geteilt durch Breite, $\frac{67{,}36}{6}$.'
         felder:
@@ -103,7 +103,7 @@ karten:
 
   - phase: vormachen
     titel: 'Eine Aussage prüfen'
-    text: '<p>Gleicher Graph. Stimmt die Aussage „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt“?</p>'
+    text: '<p>Gleicher Graph. Stimmt die Aussage „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt“?</p>'
     visual:
       typ: graph
       funktionen:
@@ -129,14 +129,14 @@ karten:
         text: '<p>Auf $[0;6]$ steigt $a$. Balken mit der Höhe am <strong>rechten</strong> Rand ragen über den Graphen. Ihre Summe ist also größer als der Gesamtabsatz:</p>$$\int_0^6 a(t)\,dt&lt;3{,}8+5{,}4+7{,}3+8{,}9+10{,}2+11{,}0=46{,}6$$'
         zeige: { flaechen: [b1, b2, b3, b4, b5, b6] }
       - typ: auswahl
-        frage: 'Ist die Aussage „mindestens $60$ ME“ wahr oder falsch?'
+        frage: 'Ist die Aussage „mindestens $60$ ME“ wahr oder falsch?'
         optionen:
           - 'wahr'
           - 'falsch'
         korrekt: 1
         mischen: false
         hinweis: 'Schon die zu großen Balken ergeben weniger als $60$.'
-        danach: '<p>Der Gesamtabsatz ist kleiner als $46{,}6$ ME, also sicher kleiner als $60$ ME: Die Aussage ist <strong>falsch</strong>.</p>'
+        danach: '<p>Der Gesamtabsatz ist kleiner als $46{,}6$ ME, also sicher kleiner als $60$ ME: Die Aussage ist <strong>falsch</strong>.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen
@@ -180,14 +180,14 @@ karten:
         felder:
           - { label: 'ca.', loesung: 42.42, toleranz: 4.2, einheit: 'ME', zeige: { flaechen: [f48] } }
         hinweis: 'Die Breite ist $8-4=4$, eine mittlere Höhe ist etwa $10{,}5$.'
-        danach: '<p>Genau sind es $\int_4^8 a(t)\,dt\approx 42{,}42$ ME.</p>'
+        danach: '<p>Genau sind es $\int_4^8 a(t)\,dt\approx 42{,}42$ ME.</p>'
       - typ: auswahl
-        frage: 'Stimmt die Aussage „In den ersten 4 Monaten werden mindestens $15$ ME abgesetzt“?'
+        frage: 'Stimmt die Aussage „In den ersten 4 Monaten werden mindestens $15$ ME abgesetzt“?'
         optionen:
           - 'wahr'
           - 'falsch'
         korrekt: 0
         mischen: false
         hinweis: 'Auf $[0;4]$ steigt $a$. Balken mit der Höhe am <strong>linken</strong> Rand liegen unter dem Graphen: $a(0)+a(1)+a(2)+a(3)$.'
-        danach: '<p>Die Balken mit der Höhe am linken Rand liegen ganz unter dem Graphen:</p>$$\int_0^4 a(t)\,dt>2+3{,}1+5{,}3+7{,}5=17{,}9$$<p>Schon das sind mehr als $15$ ME: Die Aussage ist <strong>wahr</strong>.</p>'
+        danach: '<p>Die Balken mit der Höhe am linken Rand liegen ganz unter dem Graphen:</p>$$\int_0^4 a(t)\,dt>2+3{,}1+5{,}3+7{,}5=17{,}9$$<p>Schon das sind mehr als $15$ ME: Die Aussage ist <strong>wahr</strong>.</p>'
         zeige: { flaechen: [l1, l2, l3, l4] }

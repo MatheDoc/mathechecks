@@ -72,7 +72,7 @@ $$
 P_A(B)=\frac{P(A\cap B)}{P(A)}.
 $$
 
-Für $P_A(B)$ ist auch die Bezeichnung $P(B\|A)$ üblich. Wir nennen $P_A(B)$ die **Wahrscheinlichkeit von $B$ unter der Bedingung $A$**. Entsprechend gilt die Formel für andere Konstellationen, z.B. $P_B(A)=\frac{P(A\cap B)}{P(B)}$ oder $P_{\overline{A}}(B)=\frac{P(\overline{A}\cap B)}{P(\overline{A})}$.
+Für $P_A(B)$ ist auch die Bezeichnung $P(B\|A)$ üblich. Wir nennen $P_A(B)$ die **Wahrscheinlichkeit von $B$ unter der Bedingung $A$**. Entsprechend gilt die Formel für andere Konstellationen, z. B. $P_B(A)=\frac{P(A\cap B)}{P(B)}$ oder $P_{\overline{A}}(B)=\frac{P(\overline{A}\cap B)}{P(\overline{A})}$.
 
 Im Beispiel haben wir $P_A(B)=0{,}9$ und $P_{\overline{A}}(B)=0{,}2$. Die Wahrscheinlichkeit eine Prüfung zu bestehen ist also größer, wenn man gelernt hat.
 
@@ -86,12 +86,12 @@ $$
 
 Angenommen in unserem Beispiel haben 200 Schüler die Prüfung geschrieben. Dann haben
 
-- 126 Schüler $-$ oder $\frac{126}{200}=63\\%$ $-$ gelernt und die Prüfung bestanden,
-- 14 Schüler $-$ oder $\frac{14}{200}=7\\%$ $-$ gelernt und die nicht Prüfung bestanden,
-- 12 Schüler $-$ oder $\frac{12}{200}=6\\%$ $-$ nicht gelernt und die Prüfung bestanden,
-- 48 Schüler $-$ oder $\frac{48}{200}=24\\%$ $-$ nicht gelernt und die Prüfung nicht bestanden.
+- 126 Schüler $-$ oder $\frac{126}{200}=63\,\\%$ $-$ gelernt und die Prüfung bestanden,
+- 14 Schüler $-$ oder $\frac{14}{200}=7\,\\%$ $-$ gelernt und die nicht Prüfung bestanden,
+- 12 Schüler $-$ oder $\frac{12}{200}=6\,\\%$ $-$ nicht gelernt und die Prüfung bestanden,
+- 48 Schüler $-$ oder $\frac{48}{200}=24\,\\%$ $-$ nicht gelernt und die Prüfung nicht bestanden.
 
-Für $P_A(B)$ betrachten wir nur die Schüler, die gelernt haben, das sind $126+14=140.$ Davon haben nun $126$ die Prüfung bestanden. Wir erhalten $P_A(B)=\frac{126}{140}=90\\%$.
+Für $P_A(B)$ betrachten wir nur die Schüler, die gelernt haben, das sind $126+14=140.$ Davon haben nun $126$ die Prüfung bestanden. Wir erhalten $P_A(B)=\frac{126}{140}=90\,\\%$.
 
 Zusammengefasst:
 
@@ -126,7 +126,7 @@ Das inverse Baumdiagramm lautet schließlich
     label_bbar="A̅"
 %}
 
-Hier treten nun die Wahrscheinlichkeiten mit $B$- und $\overline{B}$-Bedingung auf. Wir können z.B. ablesen, dass $P_{\overline{B}}(A)=0{,}5625$ ist: die Wahrscheinlichkeit von $A$ unter der Bedingung $\overline{B}$ beträgt 56,25&nbsp;%.
+Hier treten nun die Wahrscheinlichkeiten mit $B$- und $\overline{B}$-Bedingung auf. Wir können z. B. ablesen, dass $P_{\overline{B}}(A)=0{,}5625$ ist: die Wahrscheinlichkeit von $A$ unter der Bedingung $\overline{B}$ beträgt 56,25&nbsp;%.
 
 ### Der Satz von Bayes
 
@@ -177,7 +177,7 @@ und dem Baumdiagramm
     titel="Stochastisch abhängig"
 %}
 
-Die Wahrscheinlichkeit von $B$ hängt hier davon ab, ob $A$ eingetreten ist. Wir sagen dazu auch, dass $A$ und $B$ **stochastisch abhängig** sind. Wäre dies nicht der Fall, hätte das Baumdiagramm also z.B. die Gestalt
+Die Wahrscheinlichkeit von $B$ hängt hier davon ab, ob $A$ eingetreten ist. Wir sagen dazu auch, dass $A$ und $B$ **stochastisch abhängig** sind. Wäre dies nicht der Fall, hätte das Baumdiagramm also z. B. die Gestalt
 
 {% include baumdiagramm.html
     pa="0.7"
@@ -258,7 +258,7 @@ Außerdem können hier beliebig $A$ durch $\overline{A}$ und $B$ durch $\overlin
 
 ### Prüfen auf stochastische Unabhängigkeit
 
-Um festzustellen, ob zwei Ereignisse $A$ und $B$ stochastisch abhängig oder unabhängig sind, müssen wir eine der obigen drei Formulierungen prüfen. Sind die bedingten Wahrscheinlichkeiten bekannt, weil z.B. das Baumdiagramm gegeben ist, können wir die stochastische Unabhängigkeit direkt mit der 1. Formulierung ("die Pfadwahrscheinlichkeiten der 2. Stufe sind gleich") feststellen (siehe Beispiele oben).
+Um festzustellen, ob zwei Ereignisse $A$ und $B$ stochastisch abhängig oder unabhängig sind, müssen wir eine der obigen drei Formulierungen prüfen. Sind die bedingten Wahrscheinlichkeiten bekannt, weil z. B. das Baumdiagramm gegeben ist, können wir die stochastische Unabhängigkeit direkt mit der 1. Formulierung ("die Pfadwahrscheinlichkeiten der 2. Stufe sind gleich") feststellen (siehe Beispiele oben).
 
 Sind keine bedingten Wahrscheinlichkeiten bekannt, verwenden wir häufig die 3. Formulierung.
 
@@ -269,7 +269,7 @@ Wir betrachten die Ereignisse
 - A: Eine Person konsumiert Cannabis.
 - B: Eine Person konsumiert Amphetamine.
 
-Aus Studien sei bekannt, dass $P(A)=3\\%$ und $P(B)=1\\%$. Außerdem gelte $P(A\cap B)=0{,}02\\%$.
+Aus Studien sei bekannt, dass $P(A)=3\,\\%$ und $P(B)=1\,\\%$. Außerdem gelte $P(A\cap B)=0{,}02\,\\%$.
 
 Sind $A$ und $B$ stochastisch unabhängig?
 
@@ -332,7 +332,7 @@ Wir hatten die Ereignisse
 - A: Eine Person konsumiert Cannabis.
 - B: Eine Person konsumiert Amphetamine.
 
-Bekannt war, dass $P(A)=3\\%$, $P(B)=1\\%$ und $P(A\cap B)=0{,}02\\%$. Damit ergibt sich
+Bekannt war, dass $P(A)=3\,\\%$, $P(B)=1\,\\%$ und $P(A\cap B)=0{,}02\,\\%$. Damit ergibt sich
 
 |                | $B$                      | $\overline{B}$                      | $\Sigma$          |
 | -------------- | ------------------------ | ----------------------------------- | ----------------- |
@@ -356,7 +356,7 @@ Damit lautet die vollständige Vier-Felder-Tafel
 | $\overline{A}$ | $0{,}0098$ | $0{,}9602$     | $0{,}97$ |
 | $\Sigma$       | $0{,}01$   | $0{,}99$       | $1$      |
 
-Hier können wir z.B. ablesen, dass eine Person mit einer Wahrscheinlichkeit von 96,02&nbsp;% weder Cannabis noch Amphetamine konsumiert.
+Hier können wir z. B. ablesen, dass eine Person mit einer Wahrscheinlichkeit von 96,02&nbsp;% weder Cannabis noch Amphetamine konsumiert.
 
 ### Beispiel: Romeo und Julia (2)
 
@@ -389,7 +389,7 @@ Damit lautet die vollständige Vier-Felder-Tafel
 | $\overline{A}$ | $0{,}3$  | $0{,}1$        | $0{,}4$  |
 | $\Sigma$       | $0{,}75$ | $0{,}25$       | $1$      |
 
-Hier können wir z.B. ablesen, dass Romeo mit einer Wahrscheinlichkeit von 60&nbsp;% anwesend ist.
+Hier können wir z. B. ablesen, dass Romeo mit einer Wahrscheinlichkeit von 60&nbsp;% anwesend ist.
 
 {% include check-anker.html nummer=4 %}
 

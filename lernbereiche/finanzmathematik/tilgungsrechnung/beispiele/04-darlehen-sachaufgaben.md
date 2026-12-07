@@ -15,7 +15,7 @@ c) Wie viel Zinsen zahlt der Betrieb für das Darlehen aus a) über die gesamte 
 | Teilaufgabe | $K_0$ | $p$ | $n$ | $A$ | Formel |
 | a) | $80\,000$ € | $4\,\%$ | $10$ | gesucht | Annuitätenformel |
 | b) | $120\,000$ € | $3\,\%$ | gesucht | $10\,000$ € | $A = T_1 \cdot q^n$ |
-| c) | $80\,000$ € | $4\,\%$ | $10$ | aus a) | $n \cdot A - K_0$ |
+| c) | $80\,000$ € | $4\,\%$ | $10$ | aus a) | $n \cdot A - K_0$ |
 
 „Gleich hohe Jahresraten“ ist das Signalwort für die Annuität; „nach wie vielen Jahren getilgt“ fragt nach der Laufzeit; „Zinsen über die gesamte Laufzeit“ fragt nach allen Annuitäten abzüglich der Darlehenssumme.
 

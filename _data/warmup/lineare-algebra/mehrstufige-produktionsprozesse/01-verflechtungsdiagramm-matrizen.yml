@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: lineare-algebra__mehrstufige-produktionsprozesse__01
-abschluss: '<p>Die Zahl am Pfeil von Input $i$ zu Output $j$ steht in Zeile $i$ und Spalte $j$ der Matrix: So viele ME des Inputs braucht 1 ME des Outputs. Fehlt ein Pfeil, steht dort eine $0$.</p>'
+abschluss: '<p>Die Zahl am Pfeil von Input $i$ zu Output $j$ steht in Zeile $i$ und Spalte $j$ der Matrix: So viele ME des Inputs braucht 1 ME des Outputs. Fehlt ein Pfeil, steht dort eine $0$.</p>'
 karten:
 
   # ── Phase A: Orientierung ──────────────────────────────────
@@ -24,7 +24,7 @@ karten:
         frage: 'Die $3$ am Pfeil von R1 nach Z2'
         vorher: { markiere: [[1, 0, 1]] }
         knopf: 'Erklären'
-        text: '<p>Ein Pfeil zeigt vom Input zum Output. Die Zahl daran ist der Bedarf: Für <strong>1 ME</strong> Z2 werden $3$ ME R1 benötigt.</p>'
+        text: '<p>Ein Pfeil zeigt vom Input zum Output. Die Zahl daran ist der Bedarf: Für <strong>1 ME</strong> Z2 werden $3$ ME R1 benötigt.</p>'
       - typ: aufdecken
         frage: 'Dieselbe Zahl in der Matrix'
         knopf: 'Matrizen zeigen'
@@ -38,7 +38,7 @@ karten:
           - '$1$'
           - 'nichts, das Feld bleibt leer'
         korrekt: 0
-        hinweis: 'Wie viele ME R2 braucht man für 1 ME Z1, wenn R2 gar nicht in Z1 eingeht?'
+        hinweis: 'Wie viele ME R2 braucht man für 1 ME Z1, wenn R2 gar nicht in Z1 eingeht?'
         danach: '<p><strong>Merke:</strong> Die Zahl am Pfeil von Input $i$ zu Output $j$ steht in Zeile $i$ und Spalte $j$ der Matrix. Kein Pfeil bedeutet Eintrag $0$.</p>'
         zeige: { loese: ['?'], markiere: [[1, 1, 0]] }
 
@@ -82,10 +82,10 @@ karten:
         danach: '<p>Dort steht $3$, also $c=3$.</p>'
         zeige: { markiere: [[2, 0, 1]], loese: [c] }
       - typ: aufdecken
-        frage: 'Wie viele ME R2 braucht man für 1 ME Z2, wie viele für 1 ME Z1?'
+        frage: 'Wie viele ME R2 braucht man für 1 ME Z2, wie viele für 1 ME Z1?'
         vorher: { markiere: [[1, 1, 1], [1, 1, 0]] }
         knopf: 'Ablesen'
-        text: '<p>Der Input R2 gehört zu Zeile 2 von $RZ$. In Spalte 2 (Z2) steht $4$: Für 1 ME Z2 werden $4$ ME R2 benötigt. In Spalte 1 (Z1) steht $0$, im Diagramm fehlt der Pfeil: Für Z1 wird kein R2 benötigt.</p>'
+        text: '<p>Der Input R2 gehört zu Zeile 2 von $RZ$. In Spalte 2 (Z2) steht $4$: Für 1 ME Z2 werden $4$ ME R2 benötigt. In Spalte 1 (Z1) steht $0$, im Diagramm fehlt der Pfeil: Für Z1 wird kein R2 benötigt.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -125,10 +125,10 @@ karten:
         hinweis: '$a$ steht in $KL$ in Zeile 1 und Spalte 2, gehört also zum Pfeil von K1 nach L2. $b$ steht am Pfeil von L2 nach S1, also in $LS$ in Zeile 2 und Spalte 1.'
         zeige: { loese: [a, b], markiere: [] }
       - typ: eingabe
-        frage: 'Wie viele ME von K2 werden für 1 ME von L1 benötigt, wie viele ME von L1 für 1 ME von S2?'
+        frage: 'Wie viele ME von K2 werden für 1 ME von L1 benötigt, wie viele ME von L1 für 1 ME von S2?'
         felder:
           - { label: 'K2 für L1:', loesung: 0, einheit: 'ME' }
           - { label: 'L1 für S2:', loesung: 1, einheit: 'ME' }
         hinweis: 'Der Input bestimmt die Zeile, der Output die Spalte. Führt kein Pfeil vom Input zum Output, ist der Bedarf $0$.'
-        danach: '<p>Von K2 führt kein Pfeil zu L1: $0$ ME. In $LS$ steht in Zeile 1 und Spalte 2 die $1$.</p>'
+        danach: '<p>Von K2 führt kein Pfeil zu L1: $0$ ME. In $LS$ steht in Zeile 1 und Spalte 2 die $1$.</p>'
         zeige: { markiere: [[1, 1, 0], [2, 0, 1]] }

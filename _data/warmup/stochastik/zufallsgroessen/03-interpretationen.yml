@@ -7,7 +7,7 @@
 # Alle Zahlen per Python-Skript nachgerechnet.
 
 check_id: stochastik__zufallsgroessen__03
-abschluss: '<p>Im Training vergleichst du zwei Situationen A und B mit gegebenen $E(X)$ und $\sigma(X)$. Es gibt vier Fragen.</p><ul><li><strong>Mittelwert:</strong> Wer hat im Mittel mehr bzw. weniger? Achte auf die Formulierung („schneller“ heißt kleinere Zeit). Sind die Erwartungswerte gleich, wähle „beide gleich“.</li><li><strong>Schwankung:</strong> Die kleinere Standardabweichung bedeutet die geringere Schwankung, also die „stabilere“ oder „gleichmäßigere“ Situation.</li><li><strong>Einordnen:</strong> Bilde den Abstand $|x-E(X)|$ und vergleiche ihn mit $\sigma$ und $2\sigma$. Verwende dazu immer $E(X)$ und $\sigma$ <strong>der genannten</strong> Situation.</li></ul><p>Die drei Stufen sind im Training unterschiedlich formuliert, z. B. „normaler Bereich“ oder „keine deutliche Abweichung“, „leicht erhöhte“ oder „moderate Abweichung“, „ungewöhnlicher Wert“ oder „starke Abweichung“. Entscheidend ist immer, wie viele Standardabweichungen der Wert entfernt liegt.</p>'
+abschluss: '<p>Im Training vergleichst du zwei Situationen A und B mit gegebenen $E(X)$ und $\sigma(X)$. Es gibt vier Fragen.</p><ul><li><strong>Mittelwert:</strong> Wer hat im Mittel mehr bzw. weniger? Achte auf die Formulierung („schneller“ heißt kleinere Zeit). Sind die Erwartungswerte gleich, wähle „beide gleich“.</li><li><strong>Schwankung:</strong> Die kleinere Standardabweichung bedeutet die geringere Schwankung, also die „stabilere“ oder „gleichmäßigere“ Situation.</li><li><strong>Einordnen:</strong> Bilde den Abstand $|x-E(X)|$ und vergleiche ihn mit $\sigma$ und $2\sigma$. Verwende dazu immer $E(X)$ und $\sigma$ <strong>der genannten</strong> Situation.</li></ul><p>Die drei Stufen sind im Training unterschiedlich formuliert, z. B. „normaler Bereich“ oder „keine deutliche Abweichung“, „leicht erhöhte“ oder „moderate Abweichung“, „ungewöhnlicher Wert“ oder „starke Abweichung“. Entscheidend ist immer, wie viele Standardabweichungen der Wert entfernt liegt.</p>'
 karten:
 
   # ── Phase A: Idee ──────────────────────────────────────────
@@ -39,9 +39,9 @@ karten:
       typ: liste
       titel: 'Lieferzeiten einordnen'
       eintraege:
-        - { id: g, text: 'höchstens $\sigma$ entfernt: gewöhnlich', gleichung: '$25$ bis $35$ min' }
-        - { id: e, text: 'zwischen $\sigma$ und $2\sigma$ entfernt: erhöhte, aber noch übliche Abweichung', gleichung: '$20$ bis $25$ min<br>oder $35$ bis $40$ min' }
-        - { id: u, text: 'mehr als $2\sigma$ entfernt: ungewöhnlich', gleichung: 'unter $20$ min<br>oder über $40$ min' }
+        - { id: g, text: 'höchstens $\sigma$ entfernt: gewöhnlich', gleichung: '$25$ bis $35$ min' }
+        - { id: e, text: 'zwischen $\sigma$ und $2\sigma$ entfernt: erhöhte, aber noch übliche Abweichung', gleichung: '$20$ bis $25$ min<br>oder $35$ bis $40$ min' }
+        - { id: u, text: 'mehr als $2\sigma$ entfernt: ungewöhnlich', gleichung: 'unter $20$ min<br>oder über $40$ min' }
     schritte:
       - typ: aufdecken
         frage: 'Die Faustregel hat drei Stufen.'
@@ -113,7 +113,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Neue Zahlen: Abstand in σ'
-    text: '<p>Zwei Maschinen füllen Flaschen ab. $X$ ist die Füllmenge in ml. Für Maschine A ist $E(X_A)=500$ und $\sigma(X_A)=4$, für Maschine B ist $E(X_B)=500$ und $\sigma(X_B)=10$. Eine Flasche von Maschine A enthält $505$ ml.</p>'
+    text: '<p>Zwei Maschinen füllen Flaschen ab. $X$ ist die Füllmenge in ml. Für Maschine A ist $E(X_A)=500$ und $\sigma(X_A)=4$, für Maschine B ist $E(X_B)=500$ und $\sigma(X_B)=10$. Eine Flasche von Maschine A enthält $505$ ml.</p>'
     schritte:
       - typ: auswahl
         frage: 'Welche Maschine füllt im Mittel mehr ab?'
@@ -132,7 +132,7 @@ karten:
           - { label: 'Das sind', einheit: '$\sigma$', loesung: 1.25, aria: 'Abstand in Standardabweichungen' }
         hinweis: 'Teile den Abstand durch $\sigma(X_A)=4$.'
       - typ: auswahl
-        frage: 'Wie ist die Füllmenge $505$ ml einzuordnen?'
+        frage: 'Wie ist die Füllmenge $505$ ml einzuordnen?'
         optionen:
           - 'Gewöhnlich: Der Abstand beträgt höchstens $\sigma$.'
           - 'Erhöhte, aber noch übliche Abweichung: Der Abstand liegt zwischen $\sigma$ und $2\sigma$.'
@@ -158,9 +158,9 @@ karten:
         titel_links: 'Laufzeit von B'
         titel_rechts: 'Einordnung'
         paare:
-          - { links: '$9$ h', rechts: 'gewöhnlich' }
-          - { links: '$11$ h', rechts: 'erhöht, aber noch üblich' }
-          - { links: '$13$ h', rechts: 'ungewöhnlich' }
+          - { links: '$9$ h', rechts: 'gewöhnlich' }
+          - { links: '$11$ h', rechts: 'erhöht, aber noch üblich' }
+          - { links: '$13$ h', rechts: 'ungewöhnlich' }
         hilfe: 'Für B ist $E=8$ und $\sigma=2$. Bestimme den Abstand zu $8$ und vergleiche ihn mit $2$ und $4$.'
       - typ: auswahl
         frage: 'Handy A hält bei einem Test $9{,}2$ Stunden durch. Wie ist das einzuordnen?'

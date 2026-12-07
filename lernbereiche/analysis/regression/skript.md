@@ -16,10 +16,10 @@ permalink: /lernbereiche/analysis/regression/skript.html
 
 ## Regression
 
-Wie hängen zwei Größen voneinander ab? Diese Frage stellt sich in nahezu sämtlichen Gebieten, z.B. in der Wirtschaft (Wie hängt der Gewinn von der Absatzmenge ab?), in der Politik (Wie hängt die Bevölkerungsanzahl von der Zeit ab?) oder in den Naturwissenschaften (Wie hängt die zurückgelegte Fallstrecke eines frei fallenden Körpers von seiner Fallzeit ab?). Eine Antwort auf diese Frage kann aus einer konkreten mathematischen Funktion bestehen, die die beiden Größen zueinander in Beziehung setzt. Um eine solche Funktion zu finden, werden zunächst durch Umfragen, Messungen u.Ä. Datenpunkte ermittelt (z.B. x-Wert Jahreszahl, y-Wert Bevölkerungszahl). Im Anschluss sucht man dann nach einer Funktion, die diese Datenpunkte möglichst gut approximiert (annähert). Dieses Vorgehen heißt Regression. Dabei treten zwei Fragen auf:
+Wie hängen zwei Größen voneinander ab? Diese Frage stellt sich in nahezu sämtlichen Gebieten, z. B. in der Wirtschaft (Wie hängt der Gewinn von der Absatzmenge ab?), in der Politik (Wie hängt die Bevölkerungsanzahl von der Zeit ab?) oder in den Naturwissenschaften (Wie hängt die zurückgelegte Fallstrecke eines frei fallenden Körpers von seiner Fallzeit ab?). Eine Antwort auf diese Frage kann aus einer konkreten mathematischen Funktion bestehen, die die beiden Größen zueinander in Beziehung setzt. Um eine solche Funktion zu finden, werden zunächst durch Umfragen, Messungen u. Ä. Datenpunkte ermittelt (z. B. x-Wert Jahreszahl, y-Wert Bevölkerungszahl). Im Anschluss sucht man dann nach einer Funktion, die diese Datenpunkte möglichst gut approximiert (annähert). Dieses Vorgehen heißt Regression. Dabei treten zwei Fragen auf:
 
 1. Welche Funktionsart (linear, quadratisch, kubisch, exponentiell etc.) ist am ehesten geeignet?
-2. Welchen Wert haben die Parameter der gewählten Funktionsart (bei linearen Funktionen müssen z.B. die Werte der Steigung und des y-Abschnitts bestimmt werden)?
+2. Welchen Wert haben die Parameter der gewählten Funktionsart (bei linearen Funktionen müssen z. B. die Werte der Steigung und des y-Abschnitts bestimmt werden)?
 
 {% include widgets/widget-punktwolke-regression.html %}
 
@@ -59,7 +59,7 @@ Ab drei Datenpunkten liegen die Punkte in der Regel nicht mehr exakt auf einer g
 
 ## Lineare Regression
 
-Die Abweichungssumme $S(m,b)$ hängt von den beiden Parametern $m$ und $b$ ab. Um ihr Minimum zu finden, verwenden wir die gewöhnlichen Methoden der Differentialrechnung. Da hier zwei Variablen $m$ und $b$ auftreten, betrachten wir einmal $S$ in Abhängigkeit von $b$ mit Parameter $m$, d.h. $S_m(b)$, und einmal $S$ in Abhängigkeit von $m$ mit Parameter $b$, d.h. $S_b(m)$. Die notwendige Bedingung für Extrema besagt, dass $S'_m(b)=0$ und $S'_b(m)=0$ sein muss. Diese beiden Gleichungen können nun nach den beiden Unbekannten $m$ und $b$ aufgelöst werden (auf die hinreichende Bedingung verzichten wir hier, man kann zeigen, dass die Lösungen der notwendigen Bedingung wirklich extremal sind).
+Die Abweichungssumme $S(m,b)$ hängt von den beiden Parametern $m$ und $b$ ab. Um ihr Minimum zu finden, verwenden wir die gewöhnlichen Methoden der Differentialrechnung. Da hier zwei Variablen $m$ und $b$ auftreten, betrachten wir einmal $S$ in Abhängigkeit von $b$ mit Parameter $m$, d. h. $S_m(b)$, und einmal $S$ in Abhängigkeit von $m$ mit Parameter $b$, d. h. $S_b(m)$. Die notwendige Bedingung für Extrema besagt, dass $S'_m(b)=0$ und $S'_b(m)=0$ sein muss. Diese beiden Gleichungen können nun nach den beiden Unbekannten $m$ und $b$ aufgelöst werden (auf die hinreichende Bedingung verzichten wir hier, man kann zeigen, dass die Lösungen der notwendigen Bedingung wirklich extremal sind).
 
 ### Beispiel
 
@@ -167,13 +167,13 @@ $$S'_{b,c}(a)=0 \qquad S'_{a,c}(b)=0 \qquad S'_{a,b}(c)=0$$
 
 Dies ist ein lineares 3×3-Gleichungssystem in den Unbekannten $a$, $b$ und $c$. Es kann mit dem GTR oder dem Gauß-Algorithmus gelöst werden. Analog der kubische Ansatz $f(x)=ax^3+bx^2+cx+d$: Hier entsteht ein 4×4-LGS mit den Unbekannten $a$, $b$, $c$ und $d$.
 
-Obwohl die Regressionsfunktionen z.B. quadratisch oder kubisch sind, entsteht **immer ein lineares Gleichungssystem**, weil die gesuchten Koeffizienten linear in den Ansatz eingehen (sie werden nur mit festen Zahlen wie $x_i^2$ oder $x_i^3$ multipliziert und aufaddiert). Ob der Graph gekrümmt ist, spielt für die Struktur der Gleichungen keine Rolle.
+Obwohl die Regressionsfunktionen z. B. quadratisch oder kubisch sind, entsteht **immer ein lineares Gleichungssystem**, weil die gesuchten Koeffizienten linear in den Ansatz eingehen (sie werden nur mit festen Zahlen wie $x_i^2$ oder $x_i^3$ multipliziert und aufaddiert). Ob der Graph gekrümmt ist, spielt für die Struktur der Gleichungen keine Rolle.
 
 {% include check-anker.html nummer="2" %}
 
 ## Regression im Sachzusammenhang
 
-In Anwendungsaufgaben wird typischweise eine Regressionsfunktion ermittelt, um im Anschluss Sachfragen beantworteten zu können. Möchte man beispielsweise wissen, wie hoch die Bevölkerung eines Landes in 20 Jahren ist oder wann sie um 10% zugenommen hat, so könnten wir zunächst aus den historischen Daten eine Regressionsfunktion bestimmen um dann diese Fragen zu beantworten. 
+In Anwendungsaufgaben wird typischweise eine Regressionsfunktion ermittelt, um im Anschluss Sachfragen beantworteten zu können. Möchte man beispielsweise wissen, wie hoch die Bevölkerung eines Landes in 20 Jahren ist oder wann sie um 10 % zugenommen hat, so könnten wir zunächst aus den historischen Daten eine Regressionsfunktion bestimmen um dann diese Fragen zu beantworten. 
 
 Hinweis: Eine Regressionsfunktion beschreibt die Daten in dem Bereich, in dem gemessen wurde. Je weiter eine Prognose diesen Datenbereich verlässt (sogenannte Extrapolation), desto unzuverlässiger wird sie. Ein Modell, das die ersten Monate gut beschreibt, weiß nichts über plötzliche Trendwechsel, Sättigungseffekte oder Ereignisse weit in der Zukunft. Es lohnt sich also immer zu fragen, ob ein prognostizierter Wert im Sachkontext überhaupt noch plausibel ist.
 
@@ -189,7 +189,7 @@ Zum Schluss stellt sich die Frage, wie gut die gefundene Funktion die Daten besc
 - $0{,}7< R^2<0{,}9$ akzeptabel,
 - $R^2< 0{,}7$ schwach.
 
-Im folgenden verwenden wir den [Casio fx-CG 20](https://www.casio-schulrechner.de/materialdatenbanken/data/Kurzanleitung_FX-CG20V2.pdf "Anleitung"). Andere Taschenrechner funktionieren ähnlich, z.B. der [Casio fx-CP400](https://www.casio-schulrechner.de/materialdatenbanken/data/Hilfekatalog%20Classpad%20400%20Sekundarstufe%20I.pdf "Anleitung").
+Im folgenden verwenden wir den [Casio fx-CG 20](https://www.casio-schulrechner.de/materialdatenbanken/data/Kurzanleitung_FX-CG20V2.pdf "Anleitung"). Andere Taschenrechner funktionieren ähnlich, z. B. der [Casio fx-CP400](https://www.casio-schulrechner.de/materialdatenbanken/data/Hilfekatalog%20Classpad%20400%20Sekundarstufe%20I.pdf "Anleitung").
 
 <!--### Beispiel: Lineare Regression
 

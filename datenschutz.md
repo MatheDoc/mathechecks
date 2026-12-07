@@ -47,7 +47,7 @@ Weitere Informationen zur Datenverarbeitung durch Google finden Sie unter:
 
 ### 5. Spracheingabe
 
-Für Antwortfelder und den Taschenrechner steht eine optionale Spracheingabe über das Mikrofon-Symbol zur Verfügung. Sie nutzt die Spracherkennung Ihres Browsers. Je nach Browser wird die Sprachaufnahme dabei an den Browser-Anbieter (z. B. Google bei Chrome, Microsoft bei Edge, Apple bei Safari) übermittelt und dort in Text umgewandelt. MatheChecks selbst speichert keine Sprachaufnahmen. Die Spracheingabe startet nur, wenn Sie das Mikrofon-Symbol antippen und der Mikrofonnutzung zustimmen.
+Für Antwortfelder und den Taschenrechner steht eine optionale Spracheingabe über das Mikrofon-Symbol zur Verfügung. Sie nutzt die Spracherkennung Ihres Browsers. Je nach Browser wird die Sprachaufnahme dabei an den Browser-Anbieter (z. B. Google bei Chrome, Microsoft bei Edge, Apple bei Safari) übermittelt und dort in Text umgewandelt. MatheChecks selbst speichert keine Sprachaufnahmen. Die Spracheingabe startet nur, wenn Sie das Mikrofon-Symbol antippen und der Mikrofonnutzung zustimmen.
 
 ### 6. YouTube-Videos
 {: #youtube}

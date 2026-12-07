@@ -64,14 +64,14 @@ karten:
       - typ: aufdecken
         frage: '<strong>Höchstpreis</strong> – wo trifft $p_N$ die $y$-Achse?'
         knopf: 'Ablesen'
-        text: '<p>Bei $42$. Der Höchstpreis beträgt $42$ GE/ME.</p>'
+        text: '<p>Bei $42$. Der Höchstpreis beträgt $42$ GE/ME.</p>'
         zeige: { punkte: [hp] }
       - typ: auswahl
         frage: '<strong>Mindestangebotspreis</strong> – welcher Wert ist es?'
         optionen:
-          - '$14$ GE/ME'
-          - '$42$ GE/ME'
-          - '$26$ GE/ME'
+          - '$14$ GE/ME'
+          - '$42$ GE/ME'
+          - '$26$ GE/ME'
         korrekt: 0
         hinweis: 'Der Mindestangebotspreis gehört zur steigenden Angebotsgeraden $p_A$.'
         danach: '<p>Richtig: $p_A$ trifft die $y$-Achse bei $14$. Die $42$ gehört zur Nachfrage, das ist der Höchstpreis.</p>'
@@ -79,27 +79,27 @@ karten:
       - typ: auswahl
         frage: '<strong>Sättigungsmenge</strong> – welcher Wert ist es?'
         optionen:
-          - '$21$ ME'
-          - '$8$ ME'
-          - '$42$ ME'
+          - '$21$ ME'
+          - '$8$ ME'
+          - '$42$ ME'
         korrekt: 0
         hinweis: 'Gesucht ist die Menge, bei der der Preis auf $0$ gefallen ist: die Nullstelle von $p_N$.'
-        danach: '<p>Genau: $p_N$ trifft die $x$-Achse bei $21$. Die Sättigungsmenge beträgt $21$ ME.</p>'
+        danach: '<p>Genau: $p_N$ trifft die $x$-Achse bei $21$. Die Sättigungsmenge beträgt $21$ ME.</p>'
         zeige: { punkte: [sm] }
       - typ: auswahl
         frage: '<strong>Marktgleichgewicht</strong> – die Geraden schneiden sich im Punkt $(8\mid 26)$. Was gilt?'
         optionen:
-          - '$x_G=8$ ME und $p_G=26$ GE/ME'
-          - '$x_G=26$ ME und $p_G=8$ GE/ME'
+          - '$x_G=8$ ME und $p_G=26$ GE/ME'
+          - '$x_G=26$ ME und $p_G=8$ GE/ME'
         korrekt: 0
         mischen: false
         hinweis: 'Die Menge steht auf der $x$-Achse, der Preis auf der $y$-Achse.'
-        danach: '<p>Im Gleichgewicht werden $8$ ME zu je $26$ GE/ME gehandelt.</p>'
+        danach: '<p>Im Gleichgewicht werden $8$ ME zu je $26$ GE/ME gehandelt.</p>'
         zeige: { punkte: [mg] }
       - typ: aufdecken
         frage: '<strong>Umsatz im Marktgleichgewicht</strong> – Menge mal Preis.'
         knopf: 'Rechteck zeigen'
-        text: '$$U_G=x_G\cdot p_G=8\cdot 26=208$$<p>Im Bild ist das die Fläche des Rechtecks unter dem Gleichgewichtspunkt. Der Umsatz beträgt $208$ GE.</p>'
+        text: '$$U_G=x_G\cdot p_G=8\cdot 26=208$$<p>Im Bild ist das die Fläche des Rechtecks unter dem Gleichgewichtspunkt. Der Umsatz beträgt $208$ GE.</p>'
         zeige: { flaechen: [umsatz] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
@@ -142,7 +142,7 @@ karten:
         felder:
           - { label: '$x_S\approx$', loesung: 23.33, toleranz: 1, einheit: 'ME', zeige: { punkte: [sm] } }
         hinweis: 'Folge der fallenden Geraden bis zur $x$-Achse. Sie trifft sie etwas hinter $20$.'
-        danach: '<p>Genau sind es $23{,}33$ ME. Ein Wert um $23$ ist abgelesen völlig in Ordnung.</p>'
+        danach: '<p>Genau sind es $23{,}33$ ME. Ein Wert um $23$ ist abgelesen völlig in Ordnung.</p>'
       - typ: eingabe
         frage: '<strong>Marktgleichgewicht</strong> – jetzt ohne Vorgabe.'
         layout: zeile

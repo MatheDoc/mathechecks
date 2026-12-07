@@ -43,7 +43,7 @@ karten:
         zeige: { punkte: [t6, t10, t14] }
       - typ: aufdecken
         knopf: 'Was wird gefragt?'
-        text: '<p>Es gibt zwei Richtungen:</p><ul><li>$a$ bleibt allgemein: Die Kennzahl ist ein Term mit $a$, z. B. das Betriebsminimum in Abhängigkeit von $a$.</li><li>Die Kennzahl ist vorgegeben: Dann ist $x$ bekannt, und $a$ ist gesucht.</li></ul><p>Der Ansatz ist in beiden Fällen derselbe wie ohne Parameter.</p>'
+        text: '<p>Es gibt zwei Richtungen:</p><ul><li>$a$ bleibt allgemein: Die Kennzahl ist ein Term mit $a$, z. B. das Betriebsminimum in Abhängigkeit von $a$.</li><li>Die Kennzahl ist vorgegeben: Dann ist $x$ bekannt, und $a$ ist gesucht.</li></ul><p>Der Ansatz ist in beiden Fällen derselbe wie ohne Parameter.</p>'
 
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
@@ -66,14 +66,14 @@ karten:
       - typ: aufdecken
         frage: '<strong>Kurzfristige Preisuntergrenze:</strong> $x_{BM}$ in $k_{v,a}$ einsetzen.'
         knopf: 'Einsetzen'
-        text: '$$\begin{align*}KPU&=k_{v,a}\left(\tfrac{a}{2}\right)\\ &=\tfrac{a^2}{4}-\tfrac{a^2}{2}+75\\ &=75-\tfrac{a^2}{4}\end{align*}$$<p>Für $a=10$: $x_{BM}=5$ ME und $KPU=50$ GE/ME, wie im Bild.</p>'
+        text: '$$\begin{align*}KPU&=k_{v,a}\left(\tfrac{a}{2}\right)\\ &=\tfrac{a^2}{4}-\tfrac{a^2}{2}+75\\ &=75-\tfrac{a^2}{4}\end{align*}$$<p>Für $a=10$: $x_{BM}=5$ ME und $KPU=50$ GE/ME, wie im Bild.</p>'
 
   - phase: vormachen
     titel: 'a aus einer Vorgabe bestimmen'
-    text: '<p>Jetzt ist eine Kennzahl vorgegeben und $a$ gesucht. Soll das Betriebsminimum bei $6$ ME liegen, folgt aus $\frac{a}{2}=6$ sofort $a=12$.</p>'
+    text: '<p>Jetzt ist eine Kennzahl vorgegeben und $a$ gesucht. Soll das Betriebsminimum bei $6$ ME liegen, folgt aus $\frac{a}{2}=6$ sofort $a=12$.</p>'
     schritte:
       - typ: auswahl
-        frage: 'Das <strong>Betriebsoptimum</strong> soll bei $8$ ME liegen. Welcher Ansatz passt?'
+        frage: 'Das <strong>Betriebsoptimum</strong> soll bei $8$ ME liegen. Welcher Ansatz passt?'
         optionen:
           - '$k_a''(8)=0$, nach $a$ auflösen'
           - '$k_a''(x)=0$ mit $a=8$'
@@ -82,7 +82,7 @@ karten:
         hinweis: 'Die $8$ ist eine Menge, also ein $x$-Wert. Und das Betriebsoptimum gehört zu $k$.'
         danach: '$$\begin{align*}k_a''(x)&=2x-a-\frac{128}{x^2}\\ k_a''(8)=16-a-2&=0\\ a&=14\end{align*}$$<p>Wegen $k_{14}^{\prime\prime}(8)=2{,}5>0$ liegt ein Minimum vor.</p>'
       - typ: aufdecken
-        frage: '<strong>Parameterbereich:</strong> Ein Konkurrent bietet für $50$ GE/ME an. Für welche $a$ liegt die kurzfristige Preisuntergrenze darunter?'
+        frage: '<strong>Parameterbereich:</strong> Ein Konkurrent bietet für $50$ GE/ME an. Für welche $a$ liegt die kurzfristige Preisuntergrenze darunter?'
         knopf: 'Lösung zeigen'
         text: '<p>Zuerst die Grenze:</p>$$\begin{align*}75-\tfrac{a^2}{4}&=50\\ a^2&=100\\ a&=10\end{align*}$$<p>Die negative Lösung entfällt wegen $a>0$. Dann die Richtung mit einem Testwert: Für $a=12$ ist $KPU=39&lt;50$. Also gilt es für $10&lt;a\leq 15$.</p>'
 
@@ -95,10 +95,10 @@ karten:
         titel_links: 'Vorgabe'
         titel_rechts: 'Gleichung für $a$'
         paare:
-          - { links: 'Betriebsminimum bei 4 ME', rechts: '$k_{v,a}''(4)=0$' }
-          - { links: 'Betriebsoptimum bei 4 ME', rechts: '$k_a''(4)=0$' }
-          - { links: 'kurzfristige Preisuntergrenze 20 GE/ME', rechts: '$k_{v,a}(x_{BM})=20$' }
-          - { links: 'Übergang degressiv → progressiv bei 4 ME', rechts: '$K_a^{\prime\prime}(4)=0$' }
+          - { links: 'Betriebsminimum bei 4 ME', rechts: '$k_{v,a}''(4)=0$' }
+          - { links: 'Betriebsoptimum bei 4 ME', rechts: '$k_a''(4)=0$' }
+          - { links: 'kurzfristige Preisuntergrenze 20 GE/ME', rechts: '$k_{v,a}(x_{BM})=20$' }
+          - { links: 'Übergang degressiv → progressiv bei 4 ME', rechts: '$K_a^{\prime\prime}(4)=0$' }
         danach: '<p>Die Bedingungen sind dieselben wie ohne Parameter. Nur ist jetzt $x$ bekannt und $a$ gesucht.</p>'
 
   - phase: mitmachen
@@ -106,18 +106,18 @@ karten:
     text: '<p>Gegeben ist</p>$$K_a(x)=0{,}5x^3-ax^2+50x+108$$<p>mit $0&lt;a\leq 8$. Das Betriebsminimum liegt bei $x_{BM}=a$, die kurzfristige Preisuntergrenze ist</p>$$KPU=50-\frac{a^2}{2}$$'
     schritte:
       - typ: eingabe
-        frage: 'Die kurzfristige Preisuntergrenze soll $32$ GE/ME betragen. Bestimme $a$.'
+        frage: 'Die kurzfristige Preisuntergrenze soll $32$ GE/ME betragen. Bestimme $a$.'
         felder:
           - { label: '$a=$', loesung: 6 }
         hinweis: 'Aus $50-\frac{a^2}{2}=32$ folgt $a^2=36$. Nur der positive Wert liegt im Bereich.'
       - typ: auswahl
-        frage: 'Ein Konkurrent bietet für $32$ GE/ME an. Für welche $a$ liegt die kurzfristige Preisuntergrenze darunter?'
+        frage: 'Ein Konkurrent bietet für $32$ GE/ME an. Für welche $a$ liegt die kurzfristige Preisuntergrenze darunter?'
         optionen:
           - '$6&lt;a\leq 8$'
           - '$0&lt;a&lt;6$'
           - '$0&lt;a\leq 6$'
         korrekt: 0
-        hinweis: 'Die Grenze kennst du schon: $a=6$. Teste einen Wert, z. B. $a=7$.'
+        hinweis: 'Die Grenze kennst du schon: $a=6$. Teste einen Wert, z. B. $a=7$.'
         danach: '<p>Testwert $a=7$:</p>$$\begin{align*}KPU&=50-24{,}5\\ &=25{,}5&lt;32\end{align*}$$'
 
   - phase: mitmachen
@@ -125,7 +125,7 @@ karten:
     text: '<p>Gleiche Schar, jetzt mit den Stückkosten:</p>$$k_a(x)=0{,}5x^2-ax+50+\frac{108}{x}$$'
     schritte:
       - typ: eingabe
-        frage: 'Das <strong>Betriebsoptimum</strong> soll bei $6$ ME liegen. Bestimme $a$ – jetzt ohne Vorgabe.'
+        frage: 'Das <strong>Betriebsoptimum</strong> soll bei $6$ ME liegen. Bestimme $a$ – jetzt ohne Vorgabe.'
         felder:
           - { label: '$a=$', loesung: 3 }
         hinweis: 'Es gilt $k_a''(x)=x-a-\frac{108}{x^2}$. Setze $x=6$ ein und löse $k_a''(6)=0$ nach $a$ auf.'
@@ -141,7 +141,7 @@ karten:
         hinweis: 'Bestimme die Wendestelle von $K_a$ mit $K_a^{\prime\prime}(x)=0$.'
         danach: '$$\begin{align*}K_a^{\prime\prime}(x)=3x-2a&=0\\ x_w&=\tfrac{2a}{3}\end{align*}$$<p>Die Wendestelle wächst mit $a$.</p>'
       - typ: auswahl
-        frage: 'Steht der Parameter nur in den Fixkosten, z. B. in $$K_t(x)=0{,}5x^3-6x^2+50x+t$$ Wie verändert sich das <strong>Betriebsminimum</strong>, wenn $t$ größer wird?'
+        frage: 'Steht der Parameter nur in den Fixkosten, z. B. in $$K_t(x)=0{,}5x^3-6x^2+50x+t$$ Wie verändert sich das <strong>Betriebsminimum</strong>, wenn $t$ größer wird?'
         optionen:
           - 'Zunahme'
           - 'Abnahme'

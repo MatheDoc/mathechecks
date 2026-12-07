@@ -94,7 +94,7 @@ karten:
         hinweis: 'Fehler 2. Art: Das Ergebnis liegt in $A=\{11,\ldots,n\}$, gerechnet wird mit dem tatsächlichen Anteil $p_1=0{,}15$.'
         danach: '<p>Richtig. Weil $A$ bis $n$ reicht, ändert sich beim Probieren die obere Grenze mit.</p>'
       - typ: aufdecken
-        frage: 'Probieren, z. B. ab $n=60$.'
+        frage: 'Probieren, z. B. ab $n=60$.'
         knopf: 'Rechnen'
         text: '<p>Mit größerem $n$ erwartet man mehr Fake-Accounts, $P(X\geq 11)$ wächst also. Bei $n=60$ ist der Wert noch zu klein, also aufwärts, bis $0{,}3828$ genau herauskommt.</p><p>Bei $n=65$ passt es: Es wurden $65$ Follower untersucht.</p>'
         zeige: { eintraege: [n60, n64, n65, n66] }
@@ -163,6 +163,6 @@ karten:
         frage: 'Taste dich heran. Welches $p_1$ ist gesucht?'
         felder:
           - { label: '$p_1=$', loesung: 0.45, aria: 'gesuchtes p1' }
-        hinweis: 'Starte z. B. bei $p=0{,}40$. Mit größerem $p$ wird $P(X\leq 21)$ kleiner.'
+        hinweis: 'Starte z. B. bei $p=0{,}40$. Mit größerem $p$ wird $P(X\leq 21)$ kleiner.'
         zeige: { eintraege: [p40, p44, p45, p46] }
         danach: '<p>Bei $p_1=0{,}45$ kommt genau $0{,}1896$ heraus: Tatsächlich bestellen jetzt $45\,\%$ Extra-Perlen.</p>'

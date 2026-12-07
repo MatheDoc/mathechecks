@@ -19,7 +19,7 @@ Gegeben ist der Graph einer quadratischen Funktion $f$. Bestimme die Gleichung i
 
 - Öffnungsfaktor $a$ bestimmen
 
-    Der Graph verläuft z. B. durch die Nullstelle $(3 \mid 0)$. Einsetzen:
+    Der Graph verläuft z. B. durch die Nullstelle $(3 \mid 0)$. Einsetzen:
 
     $$\begin{aligned}
     0 &= a(3 - 1)^2 + 4 \\

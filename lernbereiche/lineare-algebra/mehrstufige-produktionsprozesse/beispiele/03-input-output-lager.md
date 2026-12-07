@@ -12,7 +12,7 @@ $$
 
 In einem zweistufigen Produktionsprozess werden aus den Rohstoffen R1, R2 und R3 die Zwischenprodukte Z1, Z2 und Z3 und daraus die Endprodukte E1 und E2 hergestellt.
 
-**Frage:** Es sollen 100 ME E1 und 200 ME E2 produziert werden. Bestimmen Sie die benötigten Rohstoffe.
+**Frage:** Es sollen 100 ME E1 und 200 ME E2 produziert werden. Bestimmen Sie die benötigten Rohstoffe.
 
 **Lösung:** Vom Output zum Input wird multipliziert:
 
@@ -25,9 +25,9 @@ $$
 \end{align*}
 $$
 
-Es werden **5500 ME R1**, **2000 ME R2** und **3800 ME R3** benötigt.
+Es werden **5500 ME R1**, **2000 ME R2** und **3800 ME R3** benötigt.
 
-**Frage:** Im Lager liegen 2000 ME R1, 800 ME R2 und 900 ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimmen Sie die herstellbaren Zwischenprodukte.
+**Frage:** Im Lager liegen 2000 ME R1, 800 ME R2 und 900 ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimmen Sie die herstellbaren Zwischenprodukte.
 
 **Lösung:** Gesucht ist $\vec{z}$ mit $RZ \cdot \vec{z} = \vec{r}$. Da $RZ$ quadratisch und invertierbar ist:
 
@@ -39,9 +39,9 @@ $$
 \end{align*}
 $$
 
-Es können **300 ME Z1**, **200 ME Z2** und **100 ME Z3** hergestellt werden.
+Es können **300 ME Z1**, **200 ME Z2** und **100 ME Z3** hergestellt werden.
 
-**Frage:** Für den Auftrag über 100 ME E1 und 200 ME E2 liegen 6000 ME R1, 1800 ME R2 und 3800 ME R3 im Lager. Bestimmen Sie die Nachbestellmengen.
+**Frage:** Für den Auftrag über 100 ME E1 und 200 ME E2 liegen 6000 ME R1, 1800 ME R2 und 3800 ME R3 im Lager. Bestimmen Sie die Nachbestellmengen.
 
 **Lösung:** Lagerbestand minus Bedarf (Bedarf aus der ersten Frage):
 
@@ -49,7 +49,7 @@ $$
 \begin{pmatrix} 6000 \\ 1800 \\ 3800 \end{pmatrix} - \begin{pmatrix} 5500 \\ 2000 \\ 3800 \end{pmatrix} = \begin{pmatrix} 500 \\ -200 \\ 0 \end{pmatrix}
 $$
 
-Nur die negative Komponente fehlt: Es müssen **200 ME R2** nachbestellt werden; R1 und R3 reichen.
+Nur die negative Komponente fehlt: Es müssen **200 ME R2** nachbestellt werden; R1 und R3 reichen.
 
 **Frage:** Mit demselben Lagerbestand sollen E1 und E2 im Verhältnis $1:2$ hergestellt werden. Bestimmen Sie die höchstens herstellbaren Mengen.
 
@@ -71,9 +71,9 @@ $$
 55x \leq 6000 \;\Rightarrow\; x \leq 109{,}1, \qquad 20x \leq 1800 \;\Rightarrow\; x \leq 90, \qquad 38x \leq 3800 \;\Rightarrow\; x \leq 100
 $$
 
-Der Engpass ist R2, also $x = 90$. Es können höchstens **90 ME E1** und **180 ME E2** hergestellt werden.
+Der Engpass ist R2, also $x = 90$. Es können höchstens **90 ME E1** und **180 ME E2** hergestellt werden.
 
-**Frage:** Von Z1 sind noch 1600 ME vorrätig, die vollständig verbraucht werden sollen; Z2 und Z3 werden passend hergestellt. E1 und E2 sollen im Verhältnis $1:1$ produziert werden. Bestimmen Sie die Endproduktmengen.
+**Frage:** Von Z1 sind noch 1600 ME vorrätig, die vollständig verbraucht werden sollen; Z2 und Z3 werden passend hergestellt. E1 und E2 sollen im Verhältnis $1:1$ produziert werden. Bestimmen Sie die Endproduktmengen.
 
 **Lösung:** Ansatz
 
@@ -87,4 +87,4 @@ $$
 2x + 3x = 1600 \quad\Rightarrow\quad x = 320
 $$
 
-Es werden **320 ME E1** und **320 ME E2** produziert.
+Es werden **320 ME E1** und **320 ME E2** produziert.

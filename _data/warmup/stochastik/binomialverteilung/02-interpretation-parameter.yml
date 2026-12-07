@@ -5,7 +5,7 @@
 # 1−p Nieten-Wkt, n−k Nieten, Ergebnis = Wkt für genau k Treffer unter n.
 # Training: 20 Rechnungen, je 6 Fragen (n, k, p, 1−p, n−k, Ergebnis), Ausgänge sind Anzahlen bzw.
 # Wahrscheinlichkeiten im Sachzusammenhang. Falle: Der „Treffer“ ist oft die große Gruppe
-# (z. B. 45 negative von 52 Proben). Welche Gruppe gezählt wird, zeigt der Exponent k.
+# (z. B. 45 negative von 52 Proben). Welche Gruppe gezählt wird, zeigt der Exponent k.
 # Nachgerechnet: 4·0,7³·0,3 = 0,4116; 28·0,1²·0,9⁶ ≈ 0,1488; binom(30,27)·0,92²⁷·0,08³ ≈ 0,2188.
 
 check_id: stochastik__binomialverteilung__02
@@ -20,7 +20,7 @@ karten:
       typ: liste
       titel: 'Genau 3 Treffer bei 4 Würfen'
       eintraege:
-        - { id: pfad, text: 'ein Pfad, z. B. TTTN', gleichung: '$0{,}7^3\cdot 0{,}3^1$' }
+        - { id: pfad, text: 'ein Pfad, z. B. TTTN', gleichung: '$0{,}7^3\cdot 0{,}3^1$' }
         - { id: anzahl, text: 'Anzahl solcher Pfade', gleichung: '$\binom{4}{3}=4$' }
         - { id: ges, text: 'genau 3 Treffer', gleichung: '$\binom{4}{3}\cdot 0{,}7^3\cdot 0{,}3^1$<br>$=0{,}4116$' }
     schritte:

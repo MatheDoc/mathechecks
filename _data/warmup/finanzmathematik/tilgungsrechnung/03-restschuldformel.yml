@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Restschuld ohne Tilgungsplan'
-    text: '<p>Ben leiht sich $10\,000$ € zu $5\,\%$ und zahlt jedes Jahr am Jahresende die Annuität $2\,000$ €. Sein Tilgungsplan zeigt nach $2$ Jahren die Restschuld $RK_2=6\,925$ €.</p><p>Bei vielen Jahren ist der Tilgungsplan mühsam. Es geht auch ohne ihn.</p>'
+    text: '<p>Ben leiht sich $10\,000$ € zu $5\,\%$ und zahlt jedes Jahr am Jahresende die Annuität $2\,000$ €. Sein Tilgungsplan zeigt nach $2$ Jahren die Restschuld $RK_2=6\,925$ €.</p><p>Bei vielen Jahren ist der Tilgungsplan mühsam. Es geht auch ohne ihn.</p>'
     schritte:
       - typ: aufdecken
         frage: '<strong>1.</strong> Angenommen, Ben zahlt gar nichts. Wie hoch wäre seine Schuld nach $2$ Jahren?'
@@ -32,7 +32,7 @@ karten:
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Restschuld nach 10 Jahren'
-    text: '<p>Eine Kfz-Werkstatt nimmt ein Annuitätendarlehen über $200\,000$ € auf: $3{,}5\,\%$ Zinsen, Laufzeit $25$ Jahre, Annuität $12\,134{,}81$ €. Gesucht ist die Restschuld nach $10$ Jahren, also $k=10$ und $q=1{,}035$.</p>'
+    text: '<p>Eine Kfz-Werkstatt nimmt ein Annuitätendarlehen über $200\,000$ € auf: $3{,}5\,\%$ Zinsen, Laufzeit $25$ Jahre, Annuität $12\,134{,}81$ €. Gesucht ist die Restschuld nach $10$ Jahren, also $k=10$ und $q=1{,}035$.</p>'
     schritte:
       - typ: aufdecken
         frage: '<strong>1.</strong> Darlehenssumme $10$ Jahre aufzinsen.'
@@ -46,7 +46,7 @@ karten:
 
   - phase: vormachen
     titel: 'Zinsen und Tilgung im Jahr danach'
-    text: '<p>Die Werkstatt schuldet nach $10$ Jahren noch $RK_{10}\approx 139\,761{,}53$ €. Gesucht sind Zinsen und Tilgung im <strong>11.</strong> Jahr.</p>'
+    text: '<p>Die Werkstatt schuldet nach $10$ Jahren noch $RK_{10}\approx 139\,761{,}53$ €. Gesucht sind Zinsen und Tilgung im <strong>11.</strong> Jahr.</p>'
     schritte:
       - typ: auswahl
         frage: 'Aus welcher Restschuld werden die Zinsen des 11. Jahres berechnet?'
@@ -60,23 +60,23 @@ karten:
         danach: '<p><strong>Merke:</strong> $RK_{10}$ ist die Restschuld am Ende des 10. Jahres, also zu Beginn des 11. Jahres.</p>$$\begin{align*}Z_{11}&=139\,761{,}53\cdot 0{,}035\\ &\approx 4\,891{,}65\,\text{€}\\ T_{11}&=12\,134{,}81-4\,891{,}65\\ &=7\,243{,}16\,\text{€}\end{align*}$$'
   - phase: vormachen
     titel: 'Die letzte Annuität'
-    text: '<p>Im $25.$ Jahr tilgt die Werkstatt genau die Restschuld, die nach $24$ Jahren noch offen ist. Mit der Restschuldformel ist $RK_{24}\approx 11\,724{,}34$ €.</p>'
+    text: '<p>Im $25.$ Jahr tilgt die Werkstatt genau die Restschuld, die nach $24$ Jahren noch offen ist. Mit der Restschuldformel ist $RK_{24}\approx 11\,724{,}34$ €.</p>'
     schritte:
       - typ: auswahl
         frage: 'Wie hoch ist die letzte Annuität?'
         optionen:
           - '$RK_{24}\cdot 1{,}035$'
-          - '$12\,134{,}81$ €, wie in jedem Jahr'
+          - '$12\,134{,}81$ €, wie in jedem Jahr'
           - '$RK_{24}$'
         mischen: false
         korrekt: 0
         hinweis: 'Im letzten Jahr wird die Restschuld getilgt, und für sie fallen noch ein Jahr Zinsen an.'
-        danach: '$$\begin{align*}A_{25}&=RK_{24}\cdot 1{,}035\\ &\approx 12\,134{,}70\,\text{€}\end{align*}$$<p>Das sind $0{,}11$ € weniger als $A=12\,134{,}81$ €. Diese <strong>Rundungsdifferenz</strong> entsteht, weil $A$ auf Cent gerundet ist. Mit dem ungerundeten $RK_{24}$ weiterrechnen.</p>'
+        danach: '$$\begin{align*}A_{25}&=RK_{24}\cdot 1{,}035\\ &\approx 12\,134{,}70\,\text{€}\end{align*}$$<p>Das sind $0{,}11$ € weniger als $A=12\,134{,}81$ €. Diese <strong>Rundungsdifferenz</strong> entsteht, weil $A$ auf Cent gerundet ist. Mit dem ungerundeten $RK_{24}$ weiterrechnen.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Jetzt du: Restschuld'
-    text: '<p>Familie Haas nimmt ein Annuitätendarlehen über $50\,000$ € auf: $4\,\%$ Zinsen, Laufzeit $10$ Jahre, Annuität $6\,164{,}55$ €. Runde auf 2 Nachkommastellen und trage Beträge ohne Tausenderpunkt ein.</p>'
+    text: '<p>Familie Haas nimmt ein Annuitätendarlehen über $50\,000$ € auf: $4\,\%$ Zinsen, Laufzeit $10$ Jahre, Annuität $6\,164{,}55$ €. Runde auf 2 Nachkommastellen und trage Beträge ohne Tausenderpunkt ein.</p>'
     schritte:
       - typ: eingabe
         frage: 'Wie hoch ist die Restschuld nach $4$ Jahren?'
@@ -87,7 +87,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Jetzt du: Folgejahr und letztes Jahr'
-    text: '<p>Familie Haas schuldet nach $4$ Jahren noch $RK_4\approx 32\,315{,}39$ €. Zinssatz $4\,\%$, Laufzeit $10$ Jahre, Annuität $6\,164{,}55$ €.</p>'
+    text: '<p>Familie Haas schuldet nach $4$ Jahren noch $RK_4\approx 32\,315{,}39$ €. Zinssatz $4\,\%$, Laufzeit $10$ Jahre, Annuität $6\,164{,}55$ €.</p>'
     schritte:
       - typ: eingabe
         frage: 'Wie hoch sind Zinsen und Tilgung im $5.$ Jahr?'
@@ -100,5 +100,5 @@ karten:
         felder:
           - { label: 'letzte Annuität:', loesung: 6164.52, toleranz: 0.02, einheit: '€' }
           - { label: 'Rundungsdifferenz:', loesung: 0.03, toleranz: 0.02, einheit: '€' }
-        hinweis: 'Zuerst $RK_9$ mit der Restschuldformel ($k=9$), dann $RK_9\cdot 1{,}04$. Zum Schluss den Abstand zu $A=6\,164{,}55$ € bilden.'
-        danach: '$$\begin{align*}RK_9&\approx 5\,927{,}42\,\text{€}\\ RK_9\cdot 1{,}04&\approx 6\,164{,}52\,\text{€}\end{align*}$$<p>Die letzte Annuität liegt $0{,}03$ € unter $A$.</p>'
+        hinweis: 'Zuerst $RK_9$ mit der Restschuldformel ($k=9$), dann $RK_9\cdot 1{,}04$. Zum Schluss den Abstand zu $A=6\,164{,}55$ € bilden.'
+        danach: '$$\begin{align*}RK_9&\approx 5\,927{,}42\,\text{€}\\ RK_9\cdot 1{,}04&\approx 6\,164{,}52\,\text{€}\end{align*}$$<p>Die letzte Annuität liegt $0{,}03$ € unter $A$.</p>'

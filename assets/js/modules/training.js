@@ -1062,7 +1062,7 @@ function updateCheckRateBadge(badgeEl, rate) {
     badgeEl.textContent = "–";
     badgeEl.removeAttribute("data-has-rate");
   } else {
-    badgeEl.textContent = `${Math.round(rate)} %`;
+    badgeEl.textContent = `${Math.round(rate)}\u00a0%`;
     badgeEl.setAttribute("data-has-rate", "true");
   }
 }

@@ -15,6 +15,7 @@ aufgaben/
 │   ├── latex.py            # LaTeX-Formatierung von Funktionstermen
 │   ├── placeholders.py     # Platzhalter-Auflösung (Plotly etc.)
 │   ├── tolerances.py       # Rundungs- und Toleranzregeln
+│   ├── typografie.py       # Geschützte Leerzeichen (Zahl–Einheit, Tausender, z. B.), beim Export angewandt
 │   └── validation.py       # Batch-Plausibilitätsprüfung
 ├── generators/
 │   ├── base.py             # Abstrakte Basisklasse TaskGenerator

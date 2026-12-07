@@ -3,7 +3,7 @@ layout: null
 permalink: /lernbereiche/analysis/quadratische-funktionen/beispiele/12-optimierung-quad.html
 ---
 
-Ein Händler verkauft T-Shirts. Bei einem Preis von $x$ Euro pro Stück beträgt der Gewinn $G(x) = -2x^2 + 40x - 150$ (in Euro). Bei welchem Preis ist der Gewinn maximal und wie hoch ist er?
+Ein Händler verkauft T-Shirts. Bei einem Preis von $x$ Euro pro Stück beträgt der Gewinn $G(x) = -2x^2 + 40x - 150$ (in Euro). Bei welchem Preis ist der Gewinn maximal und wie hoch ist er?
 
 - Scheitel bestimmen
 
@@ -25,6 +25,6 @@ Ein Händler verkauft T-Shirts. Bei einem Preis von $x$ Euro pro Stück beträgt
 
 - Ergebnis
 
-    Der maximale Gewinn beträgt $50$ € bei einem Stückpreis von $10$ €.
+    Der maximale Gewinn beträgt $50$ € bei einem Stückpreis von $10$ €.
 
 

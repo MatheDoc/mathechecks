@@ -39,7 +39,7 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Was passiert bei größerem Parameter?'
-        text: '<p>Der Rohstoff wird teurer: Bei jeder Menge $x>0$ steigen die Kosten, der Gewinn sinkt. Der Graph liegt deshalb tiefer, und der Hochpunkt wandert nach links unten.</p><p>Von $a=30$ zu $a=68$ sinkt die gewinnmaximale Menge von $6$ auf $4$ ME und der maximale Gewinn von $240$ auf $48$ GE.</p>'
+        text: '<p>Der Rohstoff wird teurer: Bei jeder Menge $x>0$ steigen die Kosten, der Gewinn sinkt. Der Graph liegt deshalb tiefer, und der Hochpunkt wandert nach links unten.</p><p>Von $a=30$ zu $a=68$ sinkt die gewinnmaximale Menge von $6$ auf $4$ ME und der maximale Gewinn von $240$ auf $48$ GE.</p>'
         zeige: { punkte: [h30, h68] }
       - typ: auswahl
         frage: 'Schau dir die ersten Nullstellen an, die Gewinnschwellen. Was passiert mit der Gewinnschwelle, wenn $a$ größer wird?'
@@ -53,7 +53,7 @@ karten:
         danach: '<p>Die Gewinnschwelle rückt nach rechts, die Gewinngrenze nach links: Die Gewinnzone wird von beiden Seiten kleiner.</p>'
       - typ: aufdecken
         knopf: 'Und was bleibt gleich?'
-        text: '<p>Der Punkt auf der $y$-Achse: Bei $x=0$ spielt $a$ keine Rolle, die Fixkosten bleiben $48$ GE. Gleich bleibt auch jede Kennzahl, in deren Gleichung $a$ nicht vorkommt, etwa Höchstpreis und Sättigungsmenge.</p><p><strong>Merke:</strong> Überlege, ob der Graph bei größerem Parameter höher oder tiefer liegt. Daran siehst du, wohin Hochpunkt und Nullstellen wandern.</p>'
+        text: '<p>Der Punkt auf der $y$-Achse: Bei $x=0$ spielt $a$ keine Rolle, die Fixkosten bleiben $48$ GE. Gleich bleibt auch jede Kennzahl, in deren Gleichung $a$ nicht vorkommt, etwa Höchstpreis und Sättigungsmenge.</p><p><strong>Merke:</strong> Überlege, ob der Graph bei größerem Parameter höher oder tiefer liegt. Daran siehst du, wohin Hochpunkt und Nullstellen wandern.</p>'
         zeige: { punkte: [y0] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
@@ -77,7 +77,7 @@ karten:
 
   - phase: vormachen
     titel: 'Parameter aus einer Bedingung'
-    text: '<p>Die gewinnmaximale Menge soll $5$ ME betragen. Welcher Wert von $a$ gehört dazu?</p>$$G_a''(x)=-1{,}5x^2-4x+108-a$$'
+    text: '<p>Die gewinnmaximale Menge soll $5$ ME betragen. Welcher Wert von $a$ gehört dazu?</p>$$G_a''(x)=-1{,}5x^2-4x+108-a$$'
     schritte:
       - typ: auswahl
         frage: 'Welche Gleichung liefert $a$?'
@@ -97,7 +97,7 @@ karten:
       - typ: aufdecken
         frage: 'Andere Vorgaben, gleiche Idee'
         knopf: 'Ansätze zeigen'
-        text: '<ul><li><strong>bei $x_0$ weder Gewinn noch Verlust:</strong><br>$G_a(x_0)=0$</li><li><strong>Übergang degressiv → progressiv bei $x_0$:</strong><br>$K_a^{\prime\prime}(x_0)=0$</li><li><strong>bei $x_0$ Gewinn:</strong> erst die Grenze aus $G_a(x_0)=0$, dann die Richtung prüfen</li></ul><p>Beispiel: $G_a(6)=420-6a$ ist null für $a=70$ und positiv für $a&lt;70$. Bei $6$ ME gibt es also nur für $a&lt;70$ Gewinn.</p>'
+        text: '<ul><li><strong>bei $x_0$ weder Gewinn noch Verlust:</strong><br>$G_a(x_0)=0$</li><li><strong>Übergang degressiv → progressiv bei $x_0$:</strong><br>$K_a^{\prime\prime}(x_0)=0$</li><li><strong>bei $x_0$ Gewinn:</strong> erst die Grenze aus $G_a(x_0)=0$, dann die Richtung prüfen</li></ul><p>Beispiel: $G_a(6)=420-6a$ ist null für $a=70$ und positiv für $a&lt;70$. Bei $6$ ME gibt es also nur für $a&lt;70$ Gewinn.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen
@@ -108,8 +108,8 @@ karten:
         titel_links: 'Aufgabe'
         titel_rechts: 'Ansatz'
         paare:
-          - { links: 'gewinnmaximale Menge soll $6$ ME betragen', rechts: '$G_c''(6)=0$' }
-          - { links: 'bei $2$ ME weder Gewinn noch Verlust', rechts: '$G_c(2)=0$' }
+          - { links: 'gewinnmaximale Menge soll $6$ ME betragen', rechts: '$G_c''(6)=0$' }
+          - { links: 'bei $2$ ME weder Gewinn noch Verlust', rechts: '$G_c(2)=0$' }
           - { links: 'gewinnmaximale Menge für $c=50$', rechts: '$G_{50}''(x)=0$' }
           - { links: 'Sättigungsmenge in Abhängigkeit von $c$', rechts: '$p_c(x)=0$' }
 
@@ -118,19 +118,19 @@ karten:
     text: '<p>Für dieses Unternehmen gilt mit $40\le c\le 80$:</p>$$\begin{align*}p_c(x)&=-4x+c\\ G_c(x)&=-0{,}5x^3+2x^2+(c-30)x-40\end{align*}$$'
     schritte:
       - typ: eingabe
-        frage: '<strong>Gewinnmaximale Menge $6$ ME</strong> – der Ansatz steht da: $G_c''(6)=0$'
+        frage: '<strong>Gewinnmaximale Menge $6$ ME</strong> – der Ansatz steht da: $G_c''(6)=0$'
         felder:
           - { label: '$c=$', loesung: 60 }
         hinweis: 'Leite zuerst nach $x$ ab, aus $(c-30)x$ wird $c-30$. Setze dann $x=6$ ein.'
         danach: '<p>$-54+24+c-30=0$, also $c=60$. $G_c^{\prime\prime}(6)=-14&lt;0$ bestätigt das Maximum.</p>'
       - typ: eingabe
-        frage: '<strong>Weder Gewinn noch Verlust bei $2$ ME</strong> – jetzt ohne Vorgabe.'
+        frage: '<strong>Weder Gewinn noch Verlust bei $2$ ME</strong> – jetzt ohne Vorgabe.'
         felder:
           - { label: '$c=$', loesung: 48 }
         hinweis: 'Setze $x=2$ in $G_c$ ein und löse $G_c(2)=0$ nach $c$ auf.'
         danach: '<p>$G_c(2)=2c-96$, und das ist null für $c=48$.</p>'
       - typ: auswahl
-        frage: '<strong>Gewinn bei $2$ ME:</strong> Für welche Werte von $c$ wird er erzielt?'
+        frage: '<strong>Gewinn bei $2$ ME:</strong> Für welche Werte von $c$ wird er erzielt?'
         optionen:
           - 'für $c&lt;48$'
           - 'für $c>48$'
@@ -147,4 +147,4 @@ karten:
         mischen: false
         korrekt: 1
         hinweis: 'Bei größerem $c$ ist der Gewinn bei jeder Menge $x>0$ höher, der Graph von $G_c$ liegt also höher. Wohin rückt dann die erste Nullstelle?'
-        danach: '<p>Die Gewinnzone wird größer: Die Gewinnschwelle nimmt ab, Gewinngrenze und maximaler Gewinn nehmen zu. Die Fixkosten bleiben $40$ GE.</p>'
+        danach: '<p>Die Gewinnzone wird größer: Die Gewinnschwelle nimmt ab, Gewinngrenze und maximaler Gewinn nehmen zu. Die Fixkosten bleiben $40$ GE.</p>'

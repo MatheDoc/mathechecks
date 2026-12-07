@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/stochastik/hypothesentests/beispiele/02-ablehnungsbereich.html
 ---
-Ein Versandhändler weiß aus Erfahrung, dass 40 % aller Bestellungen mit Expressversand aufgegeben werden. Zur Überprüfung werden 200 Bestellungen zufällig ausgewählt. $X$ ist die Anzahl der Expressbestellungen in der Stichprobe. Das Signifikanzniveau soll $\alpha=5\\,\%$ betragen.
+Ein Versandhändler weiß aus Erfahrung, dass 40 % aller Bestellungen mit Expressversand aufgegeben werden. Zur Überprüfung werden 200 Bestellungen zufällig ausgewählt. $X$ ist die Anzahl der Expressbestellungen in der Stichprobe. Das Signifikanzniveau soll $\alpha=5\\,\%$ betragen.
 
 **Linksseitiger Test**
 

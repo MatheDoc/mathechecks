@@ -176,7 +176,7 @@ In beiden Fällen multipliziert man die Klammern aus und fasst zusammen. Das fü
 
 ### Normalform → Faktorisierte Form
 
-Man berechnet die Nullstellen (z. B. mit der $p$-$q$-Formel) und setzt sie in die faktorisierte Form ein:
+Man berechnet die Nullstellen (z. B. mit der $p$-$q$-Formel) und setzt sie in die faktorisierte Form ein:
 
 $$f(x) = a(x - x_1)(x - x_2)$$
 
@@ -218,7 +218,7 @@ Quadratische Funktionen tauchen in vielen Sachsituationen auf — manchmal, weil
 
 In der Geometrie und Physik beschreiben Parabeln die Form von Brückenbögen, Wurfbahnen, Parabolspiegeln oder Wasserstrahlkurven. Typische Aufgaben:
 
-- Koordinatensystem sinnvoll festlegen (z. B. Scheitel im Ursprung oder Nullstellen auf der $x$-Achse)
+- Koordinatensystem sinnvoll festlegen (z. B. Scheitel im Ursprung oder Nullstellen auf der $x$-Achse)
 - Aus dem Sachkontext Punkte oder Nullstellen ablesen
 - Funktionsgleichung aufstellen und Fragen beantworten (Höhe, Weite, Durchfahrtshöhe)
 
@@ -226,7 +226,7 @@ In der Geometrie und Physik beschreiben Parabeln die Form von Brückenbögen, Wu
 
 ### Optimierung
 
-Wenn eine Zielgröße durch eine quadratische Funktion beschrieben wird (z. B. Gewinn, Fläche, Höhe), liefert der **Scheitel** direkt das Maximum oder Minimum.
+Wenn eine Zielgröße durch eine quadratische Funktion beschrieben wird (z. B. Gewinn, Fläche, Höhe), liefert der **Scheitel** direkt das Maximum oder Minimum.
 
 Typisches Vorgehen:
 

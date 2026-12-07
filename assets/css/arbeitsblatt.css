@@ -142,7 +142,8 @@ body {
 
 .ab-info { margin: 0 0 3mm; }
 
-.ab-aufgabe { margin: 5mm 0 3mm; }
+/* Eine Aufgabe, die auf eine Seite passt, wird nicht geteilt; längere bricht der Browser trotzdem um. */
+.ab-aufgabe { margin: 5mm 0 3mm; break-inside: avoid; }
 
 /* Seitenumbrüche: Überschriften nicht vom Inhalt trennen, kleine Bausteine nicht teilen */
 .ab-inhalt h2, .ab-aufgabe > h3, .ab-merk > h3 { break-after: avoid; }
@@ -327,3 +328,11 @@ body {
 /* Schreibraum bleibt bei seinem Auftrag: kein Umbruch zwischen Auftrag und Karofläche */
 .ab-inhalt :has(+ .ab-raum) { break-after: avoid; break-inside: avoid; }
 .ab-teilaufgaben > li { break-inside: avoid; }
+
+/* Trainingsaufgabe: einzelne Teilaufgabe ohne Buchstaben, Antwortzeile mit Lücken */
+.ab-teilaufgaben--einzeln { list-style: none; padding-left: 0; }
+.ab-antwortzeile { margin-top: 1.5mm; }
+.ab-antwortzeile .ab-luecke { min-width: 18mm; margin: 0 2mm; }
+
+/* Werte in Lösungen von Lückenantworten („x_1 = 7“) etwas absetzen */
+.ab-wert { padding: 0 0.25em; }

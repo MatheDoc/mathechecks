@@ -39,7 +39,7 @@ karten:
           - 'Dort ist der Preis am höchsten.'
         korrekt: 0
         hinweis: 'Ein Schnittpunkt liegt auf beiden Geraden zugleich.'
-        danach: '<p>Genau. Dort liegt das <strong>Marktgleichgewicht</strong>, hier bei $8$ ME und $26$ GE.</p><p><strong>Merke:</strong></p><ul><li>An den Achsen: $x=0$ einsetzen (Höchst- und Mindestangebotspreis) oder $p_N(x)=0$ lösen (Sättigungsmenge).</li><li>Im Schnittpunkt: $p_N(x)=p_A(x)$ lösen (Marktgleichgewicht).</li></ul>'
+        danach: '<p>Genau. Dort liegt das <strong>Marktgleichgewicht</strong>, hier bei $8$ ME und $26$ GE.</p><p><strong>Merke:</strong></p><ul><li>An den Achsen: $x=0$ einsetzen (Höchst- und Mindestangebotspreis) oder $p_N(x)=0$ lösen (Sättigungsmenge).</li><li>Im Schnittpunkt: $p_N(x)=p_A(x)$ lösen (Marktgleichgewicht).</li></ul>'
 
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
@@ -64,7 +64,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Höchstpreis</strong> – dort trifft $p_N$ die $y$-Achse, also bei $x=0$.'
         knopf: 'Rechnung zeigen'
-        text: '$$p_N(0)=-2\cdot 0+42=42$$<p>Der Höchstpreis beträgt $42$ GE.</p>'
+        text: '$$p_N(0)=-2\cdot 0+42=42$$<p>Der Höchstpreis beträgt $42$ GE.</p>'
         zeige: { punkte: [hp] }
       - typ: auswahl
         frage: '<strong>Mindestangebotspreis</strong> – wie berechnet man ihn?'
@@ -74,12 +74,12 @@ karten:
           - '$p_A(x)=0$ lösen'
         korrekt: 1
         hinweis: 'Es geht um das Angebot – und um die $y$-Achse.'
-        danach: '$$p_A(0)=1{,}5\cdot 0+14=14$$<p>Der Mindestangebotspreis beträgt $14$ GE.</p>'
+        danach: '$$p_A(0)=1{,}5\cdot 0+14=14$$<p>Der Mindestangebotspreis beträgt $14$ GE.</p>'
         zeige: { punkte: [map] }
       - typ: aufdecken
         frage: '<strong>Sättigungsmenge</strong> – dort trifft $p_N$ die $x$-Achse, also $p_N(x)=0$.'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}-2x+42&=0 \quad|-42\\ -2x&=-42 \quad|:(-2)\\ x&=21\end{align*}$$<p>Die Sättigungsmenge beträgt $21$ ME.</p>'
+        text: '$$\begin{align*}-2x+42&=0 \quad|-42\\ -2x&=-42 \quad|:(-2)\\ x&=21\end{align*}$$<p>Die Sättigungsmenge beträgt $21$ ME.</p>'
         zeige: { punkte: [sm] }
 
   - phase: vormachen
@@ -107,11 +107,11 @@ karten:
           - '$p_A(0)$ berechnen'
         korrekt: 1
         hinweis: 'Gesucht ist der Schnittpunkt der beiden Geraden.'
-        danach: '$$\begin{align*}-2x+42&=1{,}5x+14 \quad|+2x-14\\ 28&=3{,}5x \quad|:3{,}5\\ x_G&=8\end{align*}$$<p>Die Gleichgewichtsmenge beträgt $8$ ME.</p>'
+        danach: '$$\begin{align*}-2x+42&=1{,}5x+14 \quad|+2x-14\\ 28&=3{,}5x \quad|:3{,}5\\ x_G&=8\end{align*}$$<p>Die Gleichgewichtsmenge beträgt $8$ ME.</p>'
       - typ: aufdecken
         frage: '<strong>Gleichgewichtspreis</strong> – $x_G=8$ in eine der beiden Funktionen einsetzen.'
         knopf: 'Einsetzen'
-        text: '$$p_N(8)=-2\cdot 8+42=26$$<p>Zur Kontrolle: $p_A(8)=1{,}5\cdot 8+14=26$ ✓. Der Gleichgewichtspreis beträgt $26$ GE.</p>'
+        text: '$$p_N(8)=-2\cdot 8+42=26$$<p>Zur Kontrolle: $p_A(8)=1{,}5\cdot 8+14=26$ ✓. Der Gleichgewichtspreis beträgt $26$ GE.</p>'
         zeige: { punkte: [mg] }
 
   # ── Phase C: Mitmachen (Fading nach Rechenmuster) ──────────

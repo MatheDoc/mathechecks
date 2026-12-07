@@ -22,10 +22,10 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
    ymax=60
 %}
 
-- **Marktpreis:** $E'$ ist konstant bei 32 GE/ME, also beträgt der Marktpreis 32 GE/ME.
-- **Übergang vom degressiven zum progressiven Kostenwachstum:** Tiefpunkt von $K'$ bei 4 ME. Die minimalen Grenzkosten betragen 6 GE/ME.
-- **Gewinnmaximale Menge:** $K'$ läuft bei etwa 8,16 ME von unten nach oben durch $E'$.
-- **Grenzgewinn bei 4 ME:** $E'(4)-K'(4)=32-6=26$ GE/ME. Der Gewinn steigt hier also.
+- **Marktpreis:** $E'$ ist konstant bei 32 GE/ME, also beträgt der Marktpreis 32 GE/ME.
+- **Übergang vom degressiven zum progressiven Kostenwachstum:** Tiefpunkt von $K'$ bei 4 ME. Die minimalen Grenzkosten betragen 6 GE/ME.
+- **Gewinnmaximale Menge:** $K'$ läuft bei etwa 8,16 ME von unten nach oben durch $E'$.
+- **Grenzgewinn bei 4 ME:** $E'(4)-K'(4)=32-6=26$ GE/ME. Der Gewinn steigt hier also.
 
 **Angebotsmonopol:** Das Diagramm zeigt die Grenzerlösfunktion $E'$ und die Grenzkostenfunktion $K'$.
 
@@ -48,10 +48,10 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
    ymax=120
 %}
 
-- **Übergang vom degressiven zum progressiven Kostenwachstum:** unverändert bei 4 ME, da $K'$ gleich bleibt.
-- **Gewinnmaximale Menge:** $E'$ und $K'$ schneiden sich bei 6 ME.
-- **Erlösmaximale Menge:** Nullstelle von $E'$ bei 6,75 ME.
-- **Grenzgewinn bei 9 ME:** $E'(9)-K'(9)=-36-43{,}5=-79{,}5$ GE/ME. $K'$ liegt über $E'$, der Gewinn fällt hier bereits.
+- **Übergang vom degressiven zum progressiven Kostenwachstum:** unverändert bei 4 ME, da $K'$ gleich bleibt.
+- **Gewinnmaximale Menge:** $E'$ und $K'$ schneiden sich bei 6 ME.
+- **Erlösmaximale Menge:** Nullstelle von $E'$ bei 6,75 ME.
+- **Grenzgewinn bei 9 ME:** $E'(9)-K'(9)=-36-43{,}5=-79{,}5$ GE/ME. $K'$ liegt über $E'$, der Gewinn fällt hier bereits.
 
 **Grenzgewinnfunktion:** Das Diagramm zeigt den Graphen der Grenzgewinnfunktion $G'$ im Angebotspolypol.
 
@@ -72,6 +72,6 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiel
    ymax=35
 %}
 
-- **Gewinnmaximale Menge:** $G'$ wechselt bei etwa 8,16 ME das Vorzeichen von $+$ nach $-$. Bis dahin steigt der Gewinn, danach fällt er.
-- **Stärkster Gewinnanstieg:** Hochpunkt von $G'$ bei 4 ME. Der maximale Grenzgewinn beträgt 26 GE/ME.
-- **Gewinnentwicklung bei 10 ME:** $G'(10)=-28<0$, der Gewinn fällt.
+- **Gewinnmaximale Menge:** $G'$ wechselt bei etwa 8,16 ME das Vorzeichen von $+$ nach $-$. Bis dahin steigt der Gewinn, danach fällt er.
+- **Stärkster Gewinnanstieg:** Hochpunkt von $G'$ bei 4 ME. Der maximale Grenzgewinn beträgt 26 GE/ME.
+- **Gewinnentwicklung bei 10 ME:** $G'(10)=-28<0$, der Gewinn fällt.

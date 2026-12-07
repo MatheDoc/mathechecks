@@ -69,7 +69,7 @@
     "fragen": [
       "Bestimmen Sie die lineare Regressionsfunktion.",
       "Prognostizieren Sie mit dem Modell die Höhe (in cm) in Woche 8.",
-      "In welcher Woche erreicht die Sonnenblume nach dem Modell erstmals eine Höhe von 155 cm?"
+      "In welcher Woche erreicht die Sonnenblume nach dem Modell erstmals eine Höhe von 155 cm?"
     ],
     "antworten": [
       "$ h(t) = ${1:NUMERICAL:=14,00:0,01}$ \\,t + ${1:NUMERICAL:=15,00:0,01}",
@@ -107,8 +107,8 @@
     "einleitung": "Bei Bremstests wird der Anhalteweg eines Pkw bei verschiedenen Geschwindigkeiten gemessen ($ v $: Geschwindigkeit in km/h, Anhalteweg in m):<table class=\"TabelleEinleitung\">\n    <tr><td>Tempo $ v $ (km/h)</td><td>$ 20 $</td><td>$ 40 $</td><td>$ 60 $</td><td>$ 80 $</td></tr>\n    <tr><td>Anhalteweg (m)</td><td>$ 7{,}5 $</td><td>$ 25{,}5 $</td><td>$ 46{,}5 $</td><td>$ 80{,}5 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ s(v) = a v^2 + b v + c $ modelliert werden.",
     "fragen": [
       "Bestimmen Sie die quadratische Regressionsfunktion.",
-      "Berechnen Sie mit dem Modell den Anhalteweg (in m) bei 120 km/h.",
-      "Bei welcher Geschwindigkeit (in km/h) beträgt der Anhalteweg nach dem Modell 63 m?"
+      "Berechnen Sie mit dem Modell den Anhalteweg (in m) bei 120 km/h.",
+      "Bei welcher Geschwindigkeit (in km/h) beträgt der Anhalteweg nach dem Modell 63 m?"
     ],
     "antworten": [
       "$ s(v) = ${1:NUMERICAL:=0,01:0,01}$ \\,v^2 + ${1:NUMERICAL:=0,20:0,01}$ \\,v + ${1:NUMERICAL:=0,00:0,01}",
@@ -134,7 +134,7 @@
     "fragen": [
       "Bestimmen Sie die quadratische Regressionsfunktion.",
       "Berechnen Sie mit dem Modell die Fallstrecke (in m) nach 3,5 Sekunden.",
-      "Nach welcher Zeit (in Sekunden) hat die Kugel nach dem Modell eine Strecke von 28,6 m zurückgelegt?"
+      "Nach welcher Zeit (in Sekunden) hat die Kugel nach dem Modell eine Strecke von 28,6 m zurückgelegt?"
     ],
     "antworten": [
       "$ s(t) = ${1:NUMERICAL:=5,00:0,01}$ \\,t^2 + ${1:NUMERICAL:=2,00:0,01}$ \\,t + ${1:NUMERICAL:=0,00:0,01}",
@@ -156,11 +156,11 @@
     ]
   },
   {
-    "einleitung": "Bei einer Datenleitung nimmt die Zahl der Übertragungsfehler mit der Kabellänge überproportional zu ($ x $: Länge in 100 m, Fehler pro Stunde):<table class=\"TabelleEinleitung\">\n    <tr><td>Länge $ x $ (100 m)</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td></tr>\n    <tr><td>Fehler/h</td><td>$ 3{,}5 $</td><td>$ 5 $</td><td>$ 7{,}5 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ F(x) = a x^2 + b x + c $ modelliert werden.",
+    "einleitung": "Bei einer Datenleitung nimmt die Zahl der Übertragungsfehler mit der Kabellänge überproportional zu ($ x $: Länge in 100 m, Fehler pro Stunde):<table class=\"TabelleEinleitung\">\n    <tr><td>Länge $ x $ (100 m)</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td></tr>\n    <tr><td>Fehler/h</td><td>$ 3{,}5 $</td><td>$ 5 $</td><td>$ 7{,}5 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ F(x) = a x^2 + b x + c $ modelliert werden.",
     "fragen": [
       "Bestimmen Sie die quadratische Regressionsfunktion.",
-      "Berechnen Sie mit dem Modell die erwartete Fehlerzahl pro Stunde bei einer Länge von 8 mal 100 m.",
-      "Bei welcher Länge (in 100 m) treten nach dem Modell 27,5 Fehler pro Stunde auf?"
+      "Berechnen Sie mit dem Modell die erwartete Fehlerzahl pro Stunde bei einer Länge von 8 mal 100 m.",
+      "Bei welcher Länge (in 100 m) treten nach dem Modell 27,5 Fehler pro Stunde auf?"
     ],
     "antworten": [
       "$ F(x) = ${1:NUMERICAL:=0,50:0,01}$ \\,x^2 + ${1:NUMERICAL:=0,00:0,01}$ \\,x + ${1:NUMERICAL:=3,00:0,01}",
@@ -172,8 +172,8 @@
     "einleitung": "Ein Hersteller kalkuliert die Kosten quadratischer Werbetafeln: Materialkosten wachsen mit der Fläche, Rahmenkosten mit dem Umfang ($ x $: Kantenlänge in m, Kosten in €):<table class=\"TabelleEinleitung\">\n    <tr><td>Kante $ x $ (m)</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td></tr>\n    <tr><td>Kosten (€)</td><td>$ 150 $</td><td>$ 365 $</td><td>$ 770 $</td><td>$ 1265 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ K(x) = a x^2 + b x + c $ modelliert werden.",
     "fragen": [
       "Bestimmen Sie die quadratische Regressionsfunktion.",
-      "Berechnen Sie mit dem Modell die Kosten (in €) einer Tafel mit Kantenlänge 7 m.",
-      "Welche Kantenlänge (in m) hat nach dem Modell eine Tafel, die 4730 € kostet?"
+      "Berechnen Sie mit dem Modell die Kosten (in €) einer Tafel mit Kantenlänge 7 m.",
+      "Welche Kantenlänge (in m) hat nach dem Modell eine Tafel, die 4730 € kostet?"
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=70,00:0,01}$ \\,x^2 + ${1:NUMERICAL:=25,00:0,01}$ \\,x + ${1:NUMERICAL:=50,00:0,01}",
@@ -198,8 +198,8 @@
     "einleitung": "Die abgegebene Leistung einer kleinen Windkraftanlage hängt stark von der Windgeschwindigkeit ab ($ v $: Windgeschwindigkeit in m/s, Leistung in kW):<table class=\"TabelleEinleitung\">\n    <tr><td>Wind $ v $ (m/s)</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td></tr>\n    <tr><td>Leistung (kW)</td><td>$ 14 $</td><td>$ 39 $</td><td>$ 84 $</td><td>$ 155 $</td></tr>\n</table>Die Daten sollen durch eine kubische Regressionsfunktion mit dem Ansatz $ P(v) = a v^3 + b v^2 + c v + d $ modelliert werden.",
     "fragen": [
       "Bestimmen Sie die kubische Regressionsfunktion.",
-      "Berechnen Sie mit dem Modell die Leistung (in kW) bei einer Windgeschwindigkeit von 8 m/s.",
-      "Berechnen Sie zum Vergleich die Leistung (in kW) bei 11 m/s."
+      "Berechnen Sie mit dem Modell die Leistung (in kW) bei einer Windgeschwindigkeit von 8 m/s.",
+      "Berechnen Sie zum Vergleich die Leistung (in kW) bei 11 m/s."
     ],
     "antworten": [
       "$ P(v) = ${1:NUMERICAL:=1,00:0,01}$ \\,v^3 + ${1:NUMERICAL:=1,00:0,01}$ \\,v^2 + ${1:NUMERICAL:=1,00:0,01}$ \\,v + ${1:NUMERICAL:=0,00:0,01}",
@@ -211,8 +211,8 @@
     "einleitung": "Für die Produktion eines Guts wird ein ertragsgesetzlicher Kostenverlauf vermutet ($ x $: Menge in ME, Kosten in GE):<table class=\"TabelleEinleitung\">\n    <tr><td>Menge $ x $ (ME)</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td></tr>\n    <tr><td>Kosten (GE)</td><td>$ 62 $</td><td>$ 82 $</td><td>$ 106 $</td><td>$ 140 $</td></tr>\n</table>Die Daten sollen durch eine kubische Regressionsfunktion mit dem Ansatz $ K(x) = a x^3 + b x^2 + c x + d $ modelliert werden.",
     "fragen": [
       "Bestimmen Sie die kubische Regressionsfunktion.",
-      "Berechnen Sie mit dem Modell die Kosten (in GE) bei einer Produktionsmenge von 8 ME.",
-      "Berechnen Sie zum Vergleich die Kosten (in GE) bei 10 ME."
+      "Berechnen Sie mit dem Modell die Kosten (in GE) bei einer Produktionsmenge von 8 ME.",
+      "Berechnen Sie zum Vergleich die Kosten (in GE) bei 10 ME."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=1,00:0,01}$ \\,x^3 + ${1:NUMERICAL:=-4,00:0,01}$ \\,x^2 + ${1:NUMERICAL:=25,00:0,01}$ \\,x + ${1:NUMERICAL:=40,00:0,01}",
@@ -224,8 +224,8 @@
     "einleitung": "Bei Karpfen wächst das Gewicht näherungsweise mit der dritten Potenz der Körperlänge ($ L $: Länge in dm, Gewicht in kg):<table class=\"TabelleEinleitung\">\n    <tr><td>Länge $ L $ (dm)</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td><td>$ 5 $</td></tr>\n    <tr><td>Gewicht (kg)</td><td>$ 0{,}16 $</td><td>$ 0{,}54 $</td><td>$ 1{,}28 $</td><td>$ 2{,}5 $</td></tr>\n</table>Die Daten sollen durch eine kubische Regressionsfunktion mit dem Ansatz $ G(L) = a L^3 + b L^2 + c L + d $ modelliert werden.",
     "fragen": [
       "Bestimmen Sie die kubische Regressionsfunktion.",
-      "Berechnen Sie mit dem Modell das Gewicht (in kg) eines Karpfens mit einer Länge von 8 dm.",
-      "Berechnen Sie zum Vergleich das Gewicht (in kg) bei einer Länge von 9 dm."
+      "Berechnen Sie mit dem Modell das Gewicht (in kg) eines Karpfens mit einer Länge von 8 dm.",
+      "Berechnen Sie zum Vergleich das Gewicht (in kg) bei einer Länge von 9 dm."
     ],
     "antworten": [
       "$ G(L) = ${1:NUMERICAL:=0,02:0,01}$ \\,L^3 + ${1:NUMERICAL:=0,00:0,01}$ \\,L^2 + ${1:NUMERICAL:=0,00:0,01}$ \\,L + ${1:NUMERICAL:=0,00:0,01}",

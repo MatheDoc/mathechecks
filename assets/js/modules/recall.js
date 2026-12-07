@@ -117,7 +117,7 @@ function updateRecallRateBadge(badgeEl, rate) {
     badgeEl.removeAttribute("data-has-rate");
     return;
   }
-  badgeEl.textContent = `${Math.round(rate)} %`;
+  badgeEl.textContent = `${Math.round(rate)}\u00a0%`;
   badgeEl.setAttribute("data-has-rate", "true");
 }
 

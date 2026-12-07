@@ -42,12 +42,12 @@ karten:
           - 'dort, wo der grüne Abstand am größten ist'
         korrekt: 0
         hinweis: 'Bis wohin steigt der Gewinn, ab wo fällt er?'
-        danach: '<p>Genau: Wo $K''$ von unten nach oben durch $E''$ läuft, hört der Gewinn auf zu steigen. Das ist die <strong>gewinnmaximale Menge</strong>, hier etwa $8{,}16$ ME.</p>'
+        danach: '<p>Genau: Wo $K''$ von unten nach oben durch $E''$ läuft, hört der Gewinn auf zu steigen. Das ist die <strong>gewinnmaximale Menge</strong>, hier etwa $8{,}16$ ME.</p>'
         zeige: { punkte: [s] }
       - typ: aufdecken
         frage: 'Und der Tiefpunkt von $K''$?'
         knopf: 'Zeigen'
-        text: '<p>Dort steigen die Kosten am langsamsten: Seine Stelle ist der <strong>Übergang vom degressiven zum progressiven Kostenwachstum</strong> ($x_w=4$ ME), sein $y$-Wert sind die <strong>minimalen Grenzkosten</strong> ($6$ GE/ME).</p><p><strong>Merke:</strong></p><ul><li>Grenzgewinn: Abstand $E''(x)-K''(x)$</li><li>gewinnmaximale Menge: Schnittstelle von $E''$ und $K''$</li><li>$x_w$: Tiefpunkt von $K''$</li></ul>'
+        text: '<p>Dort steigen die Kosten am langsamsten: Seine Stelle ist der <strong>Übergang vom degressiven zum progressiven Kostenwachstum</strong> ($x_w=4$ ME), sein $y$-Wert sind die <strong>minimalen Grenzkosten</strong> ($6$ GE/ME).</p><p><strong>Merke:</strong></p><ul><li>Grenzgewinn: Abstand $E''(x)-K''(x)$</li><li>gewinnmaximale Menge: Schnittstelle von $E''$ und $K''$</li><li>$x_w$: Tiefpunkt von $K''$</li></ul>'
         zeige: { flaechen: [], punkte: [s, tp] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
@@ -76,17 +76,17 @@ karten:
       - typ: aufdecken
         frage: '<strong>Gewinnmaximale und erlösmaximale Menge</strong>'
         knopf: 'Ablesen'
-        text: '<p>$E''$ und $K''$ schneiden sich bei $6$ ME: gewinnmaximale Menge.</p><p>$E''$ hat bei $6{,}75$ ME eine Nullstelle: Bis dort steigt der Erlös, danach fällt er. Das ist die <strong>erlösmaximale Menge</strong>.</p>'
+        text: '<p>$E''$ und $K''$ schneiden sich bei $6$ ME: gewinnmaximale Menge.</p><p>$E''$ hat bei $6{,}75$ ME eine Nullstelle: Bis dort steigt der Erlös, danach fällt er. Das ist die <strong>erlösmaximale Menge</strong>.</p>'
         zeige: { punkte: [s, n] }
       - typ: auswahl
-        frage: '<strong>Grenzgewinn bei 9 ME:</strong> $E''(9)=-36$ und $K''(9)=43{,}5$. Welcher Wert stimmt?'
+        frage: '<strong>Grenzgewinn bei 9 ME:</strong> $E''(9)=-36$ und $K''(9)=43{,}5$. Welcher Wert stimmt?'
         optionen:
-          - '$G''(9)=-79{,}5$ GE/ME'
-          - '$G''(9)=7{,}5$ GE/ME'
-          - '$G''(9)=79{,}5$ GE/ME'
+          - '$G''(9)=-79{,}5$ GE/ME'
+          - '$G''(9)=7{,}5$ GE/ME'
+          - '$G''(9)=79{,}5$ GE/ME'
         korrekt: 0
         hinweis: 'Rechne $E''(9)-K''(9)$ und achte auf das Minus von $E''(9)$.'
-        danach: '<p>$-36-43{,}5=-79{,}5$. Der Grenzgewinn ist negativ, der Gewinn fällt bei $9$ ME bereits.</p>'
+        danach: '<p>$-36-43{,}5=-79{,}5$. Der Grenzgewinn ist negativ, der Gewinn fällt bei $9$ ME bereits.</p>'
         zeige: { punkte: [e9, k9] }
 
   - phase: vormachen
@@ -111,7 +111,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Gewinnmaximum und stärkster Gewinnanstieg</strong>'
         knopf: 'Ablesen'
-        text: '<p>Bei $8{,}16$ ME wechselt $G''$ von $+$ nach $-$: Der Gewinn hört auf zu steigen, das ist die gewinnmaximale Menge.</p><p>Am Hochpunkt $(4\mid 26)$ steigt der Gewinn am stärksten, der maximale Grenzgewinn beträgt $26$ GE/ME.</p>'
+        text: '<p>Bei $8{,}16$ ME wechselt $G''$ von $+$ nach $-$: Der Gewinn hört auf zu steigen, das ist die gewinnmaximale Menge.</p><p>Am Hochpunkt $(4\mid 26)$ steigt der Gewinn am stärksten, der maximale Grenzgewinn beträgt $26$ GE/ME.</p>'
         zeige: { punkte: [n, hp] }
 
   # ── Phase C: Mitmachen ────────────────────────────────────
@@ -152,11 +152,11 @@ karten:
         - { id: s, x: 10, y: 16, label: 'Schnittpunkt', hilfslinie: true, ax: 50, ay: -30 }
     schritte:
       - typ: eingabe
-        frage: '<strong>Grenzgewinn bei 4 ME</strong> – der Ansatz steht da: $G''(4)=E''(4)-K''(4)$'
+        frage: '<strong>Grenzgewinn bei 4 ME</strong> – der Ansatz steht da: $G''(4)=E''(4)-K''(4)$'
         felder:
           - { label: '$G''(4)\approx$', loesung: 30, toleranz: 2, einheit: 'GE/ME', zeige: { punkte: [e4, k4] } }
         hinweis: 'Lies bei $x=4$ beide Werte ab: $E''(4)=40$ und $K''(4)=10$.'
-        danach: '<p>$40-10=30$: Der Gewinn steigt bei $4$ ME noch.</p>'
+        danach: '<p>$40-10=30$: Der Gewinn steigt bei $4$ ME noch.</p>'
       - typ: eingabe
         frage: '<strong>Gewinnmaximale Menge</strong> – jetzt ohne Vorgabe.'
         felder:

@@ -12,9 +12,9 @@ karten:
     text: '<p>Ein Unternehmen räumt sein Rohstofflager vollständig. Jedes $t$ aus dem Bereich $[0;\,15]$ liefert ein mögliches Produktionsprogramm für die Endprodukte E1 bis E4:</p>$$\vec{m}(t)=\begin{pmatrix}50+2t\\80-3t\\30-2t\\t\end{pmatrix}$$<p>Eine zusätzliche Vorgabe legt $t$ fest.</p>'
     schritte:
       - typ: aufdecken
-        frage: 'Von E2 sollen genau $50$ ME produziert werden.'
+        frage: 'Von E2 sollen genau $50$ ME produziert werden.'
         knopf: 'Gleichung aufstellen'
-        text: '<p>Die Menge von E2 ist die zweite Komponente:</p>$$\begin{align*}80-3t&=50\\ t&=10\end{align*}$$<p>$t=10$ liegt im Bereich $[0;\,15]$, die Vorgabe ist also erfüllbar. Einsetzen liefert das Programm: $70$, $50$, $10$ und $10$ ME.</p>'
+        text: '<p>Die Menge von E2 ist die zweite Komponente:</p>$$\begin{align*}80-3t&=50\\ t&=10\end{align*}$$<p>$t=10$ liegt im Bereich $[0;\,15]$, die Vorgabe ist also erfüllbar. Einsetzen liefert das Programm: $70$, $50$, $10$ und $10$ ME.</p>'
       - typ: auswahl
         frage: 'Von E4 sollen doppelt so viele ME produziert werden wie von E3. Von welchem Endprodukt wird dann mehr produziert?'
         optionen:
@@ -38,7 +38,7 @@ karten:
         hinweis: 'Klammer auflösen: $t=60-4t$, also $5t=60$.'
         danach: '<p>Probe: $m_3=30-2\cdot 12=6$ und $m_4=12$, also doppelt so viele. $t=12$ liegt im Bereich.</p>'
       - typ: aufdecken
-        frage: 'Die variablen Kosten sollen $2020$ GE betragen.'
+        frage: 'Die variablen Kosten sollen $2020$ GE betragen.'
         knopf: 'Rechnung zeigen'
         text: '<p>Mit $\vec{k}_v=\begin{pmatrix}10&15&20&30\end{pmatrix}$ zuerst die Kennzahl als Funktion von $t$ aufstellen, Stückkosten mal Menge für jedes Endprodukt:</p>$$\begin{align*}10\cdot(50+2t)&=500+20t\\15\cdot(80-3t)&=1200-45t\\20\cdot(30-2t)&=600-40t\\30\cdot t&=30t\end{align*}$$<p>Die Summe ist $K_v(t)=2300-35t$. Dann gleichsetzen:</p>$$\begin{align*}2300-35t&=2020\\35t&=280\\t&=8\end{align*}$$<p>Genauso geht es mit dem Erlös oder dem Deckungsbeitrag.</p>'
 
@@ -52,7 +52,7 @@ karten:
         titel_links: 'Vorgabe'
         titel_rechts: 'Gleichung'
         paare:
-          - { links: 'von E2 genau $30$ ME', rechts: '$48-3t=30$' }
+          - { links: 'von E2 genau $30$ ME', rechts: '$48-3t=30$' }
           - { links: 'von E3 dreimal so viele ME wie von E4', rechts: '$20-t=3t$' }
           - { links: 'von E4 dreimal so viele ME wie von E3', rechts: '$t=3(20-t)$' }
           - { links: 'von E1 doppelt so viele ME wie von E2', rechts: '$12+t=2(48-3t)$' }
@@ -64,7 +64,7 @@ karten:
         hinweis: 'Klammer auflösen: $12+t=96-6t$, also $7t=84$.'
         danach: '<p>Probe: $m_1=24$ und $m_2=12$. $t=12$ liegt im Bereich $[0;\,16]$.</p>'
       - typ: eingabe
-        frage: 'Der Erlös soll $1100$ GE betragen. Bestimme $t$.'
+        frage: 'Der Erlös soll $1100$ GE betragen. Bestimme $t$.'
         felder:
           - { label: '$t=$', loesung: 7 }
         hinweis: 'Stelle zuerst $E(t)$ auf: Rechne $10(12+t)$, $20(48-3t)$, $15(20-t)$ und $25t$ aus und addiere. Setze das Ergebnis gleich $1100$.'

@@ -70,7 +70,7 @@ karten:
           - 'Beide erreichen bei $t=12$ die Null.'
         korrekt: 0
         hinweis: 'Verfolge jeden Graphen bis zu seinem Ende und achte auf die gestrichelte Linie.'
-        danach: '<ul><li><strong>Langfristiger Absatz:</strong> Bei $a_1$ bleibt der Summand übrig: $\lim\limits_{t\to\infty} a_1(t)=0+2=2$ ME/Monat.</li><li><strong>Marktaustritt:</strong> $a_2$ hat keinen Summanden. Die Klammer $t\,(6-0{,}5t)$ wird bei $t=12$ null: Das Produkt wird nach $12$ Monaten vom Markt genommen.</li></ul>'
+        danach: '<ul><li><strong>Langfristiger Absatz:</strong> Bei $a_1$ bleibt der Summand übrig: $\lim\limits_{t\to\infty} a_1(t)=0+2=2$ ME/Monat.</li><li><strong>Marktaustritt:</strong> $a_2$ hat keinen Summanden. Die Klammer $t\,(6-0{,}5t)$ wird bei $t=12$ null: Das Produkt wird nach $12$ Monaten vom Markt genommen.</li></ul>'
         zeige: { punkte: [ende] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
@@ -131,9 +131,9 @@ karten:
         danach: '<p>$a''$ fällt von Anfang an. Der größte Wert ist $a''(0)=3{,}6$: Der stärkste Anstieg ist bei der Markteinführung, $t=0$.</p>'
         zeige: { punkte: [start] }
       - typ: aufdecken
-        frage: '<strong>Zeitraum mit mehr als $10$ ME/Monat:</strong> $a(t)=10$ mit dem Rechner lösen.'
+        frage: '<strong>Zeitraum mit mehr als $10$ ME/Monat:</strong> $a(t)=10$ mit dem Rechner lösen.'
         knopf: 'Lösen'
-        text: '$$a(t)=10\quad\Rightarrow\quad t_1\approx 2{,}24 \qquad t_2\approx 7{,}76$$<p>Das Maximum $11{,}13>10$ liegt dazwischen. Für $2{,}24&lt;t&lt;7{,}76$ liegt der Absatz über $10$ ME/Monat.</p>'
+        text: '$$a(t)=10\quad\Rightarrow\quad t_1\approx 2{,}24 \qquad t_2\approx 7{,}76$$<p>Das Maximum $11{,}13>10$ liegt dazwischen. Für $2{,}24&lt;t&lt;7{,}76$ liegt der Absatz über $10$ ME/Monat.</p>'
         zeige: { punkte: [s1, s2] }
 
   # ── Phase C: Mitmachen ────────────────────────────────────

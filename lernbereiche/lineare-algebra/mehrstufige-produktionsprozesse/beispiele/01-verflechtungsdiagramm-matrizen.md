@@ -29,10 +29,10 @@ $$
 
 **$c$:** Der Pfeil mit $c$ führt im Diagramm von Z1 nach E2. In $ZE$ steht der zugehörige Wert in der 1. Zeile und 2. Spalte. Dort liest man 3 ab. Also ist $c = 3$.
 
-**Frage:** Bestimmen Sie die Anzahl der ME von R2, die für die Herstellung von 1 ME Z2 benötigt werden.
+**Frage:** Bestimmen Sie die Anzahl der ME von R2, die für die Herstellung von 1 ME Z2 benötigt werden.
 
-**Lösung:** Zeile = Input R2, Spalte = Output Z2: Der Eintrag in der 2. Zeile und 2. Spalte von $RZ$ ist $4$. Für 1 ME Z2 werden **4 ME R2** benötigt.
+**Lösung:** Zeile = Input R2, Spalte = Output Z2: Der Eintrag in der 2. Zeile und 2. Spalte von $RZ$ ist $4$. Für 1 ME Z2 werden **4 ME R2** benötigt.
 
-**Frage:** Bestimmen Sie die Anzahl der ME von R2, die für die Herstellung von 1 ME Z1 benötigt werden.
+**Frage:** Bestimmen Sie die Anzahl der ME von R2, die für die Herstellung von 1 ME Z1 benötigt werden.
 
 **Lösung:** Der Eintrag in der 2. Zeile und 1. Spalte von $RZ$ ist $0$; im Diagramm führt kein Pfeil von R2 nach Z1. Für Z1 wird **kein R2** benötigt.

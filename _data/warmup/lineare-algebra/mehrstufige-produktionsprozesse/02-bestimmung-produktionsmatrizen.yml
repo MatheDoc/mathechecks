@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Zwei Stufen zusammenfassen'
-    text: '<p>$RZ$ gibt an, wie viele ME der Rohstoffe für 1 ME eines Zwischenprodukts nötig sind, $ZE$, wie viele ME der Zwischenprodukte für 1 ME eines Endprodukts. Gesucht ist der direkte Weg: Wie viele ME R1 stecken in 1 ME E1?</p>'
+    text: '<p>$RZ$ gibt an, wie viele ME der Rohstoffe für 1 ME eines Zwischenprodukts nötig sind, $ZE$, wie viele ME der Zwischenprodukte für 1 ME eines Endprodukts. Gesucht ist der direkte Weg: Wie viele ME R1 stecken in 1 ME E1?</p>'
     visual:
       typ: produkt
       a: [[5, 2, 1], [0, 4, 0], [1, 0, 6]]
@@ -17,10 +17,10 @@ karten:
       namen: ['$RZ$', '$ZE$', '$RE$']
     schritte:
       - typ: aufdecken
-        frage: 'R1 für 1 ME E1'
+        frage: 'R1 für 1 ME E1'
         vorher: { markiere: [0, 0], rechnung: true }
         knopf: 'Ausrechnen'
-        text: '<p>Spalte 1 von $ZE$: 1 ME E1 besteht aus $2$ ME Z1, $1$ ME Z2 und $1$ ME Z3. Zeile 1 von $RZ$: Diese brauchen je ME $5$, $2$ und $1$ ME R1. Zusammen sind das $5\cdot 2+2\cdot 1+1\cdot 1=13$ ME R1, also Zeile mal Spalte.</p>'
+        text: '<p>Spalte 1 von $ZE$: 1 ME E1 besteht aus $2$ ME Z1, $1$ ME Z2 und $1$ ME Z3. Zeile 1 von $RZ$: Diese brauchen je ME $5$, $2$ und $1$ ME R1. Zusammen sind das $5\cdot 2+2\cdot 1+1\cdot 1=13$ ME R1, also Zeile mal Spalte.</p>'
         zeige: { eintraege: [[0, 0]] }
       - typ: aufdecken
         frage: 'Alle Rohstoffe, beide Endprodukte'

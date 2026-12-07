@@ -10,7 +10,7 @@ Eine Vier-Felder-Tafel mit stochastisch unabhängigen Ereignissen $A$ und $B$ ha
 | $\overline{A}$ |         |                |          |
 | $\Sigma$       | $0{,}2$ |                | $1$      |
 
-Da $A$ und $B$ stochastisch unabhängig sind, ist die Vier-Felder-Tafel multiplikativ, und es gilt $P(A\cap B)=P(A)\cdot P(B)$. Die Wahrscheinlichkeit $x$ ist also $0{,}2\cdot 0{,}7=0{,}14$. Die übrigen Felder ergeben sich über die Zeilen- und Spaltensummen, z. B. $P(A\cap\overline{B})=0{,}7-0{,}14=0{,}56$ und $P(\overline{A})=1-0{,}7=0{,}3$:
+Da $A$ und $B$ stochastisch unabhängig sind, ist die Vier-Felder-Tafel multiplikativ, und es gilt $P(A\cap B)=P(A)\cdot P(B)$. Die Wahrscheinlichkeit $x$ ist also $0{,}2\cdot 0{,}7=0{,}14$. Die übrigen Felder ergeben sich über die Zeilen- und Spaltensummen, z. B. $P(A\cap\overline{B})=0{,}7-0{,}14=0{,}56$ und $P(\overline{A})=1-0{,}7=0{,}3$:
 
 |                | $B$      | $\overline{B}$ | $\Sigma$ |
 | -------------- | -------- | -------------- | -------- |

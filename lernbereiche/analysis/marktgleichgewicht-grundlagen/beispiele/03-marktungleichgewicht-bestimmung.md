@@ -11,7 +11,7 @@ p_A(x)&=0{,}5x+7.
 \end{align*}
 $$
 
-Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Auf dem Markt wird ein Preis von $10$ GE/ME festgelegt. Geben Sie an, ob ein Nachfrage- oder ein Angebotsüberschuss vorliegt, und bestimmen Sie die Höhe des Überschusses.
+Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Auf dem Markt wird ein Preis von $10$ GE/ME festgelegt. Geben Sie an, ob ein Nachfrage- oder ein Angebotsüberschuss vorliegt, und bestimmen Sie die Höhe des Überschusses.
 
 {% include graph.html
    funktionen='[
@@ -58,10 +58,10 @@ $$
 
 **Art und Höhe des Überschusses**
 
-Zum Preis von $10$ GE/ME werden $6$ ME angeboten, aber nur $4$ ME nachgefragt. Es wird mehr angeboten als nachgefragt, also liegt ein Angebotsüberschuss vor:
+Zum Preis von $10$ GE/ME werden $6$ ME angeboten, aber nur $4$ ME nachgefragt. Es wird mehr angeboten als nachgefragt, also liegt ein Angebotsüberschuss vor:
 
 $$
 x_A-x_N=6-4=2
 $$
 
-Der Angebotsüberschuss beträgt $2$ ME. Das passt dazu, dass der festgelegte Preis über dem Gleichgewichtspreis von etwa $9{,}14$ GE/ME liegt.
+Der Angebotsüberschuss beträgt $2$ ME. Das passt dazu, dass der festgelegte Preis über dem Gleichgewichtspreis von etwa $9{,}14$ GE/ME liegt.

@@ -17,7 +17,7 @@ x_{1,2}&=3\pm\sqrt{9-\frac{a}{3}}
 \end{align*}
 $$
 
-Die Funktion $K_a$ ist genau dann monoton wachsend, wenn der Leitkoeffizient positiv ist und keine Extremstellen existieren. Dies ist genau dann der Fall, falls der Term unter der Wurzel nicht positiv ist, d.h. falls
+Die Funktion $K_a$ ist genau dann monoton wachsend, wenn der Leitkoeffizient positiv ist und keine Extremstellen existieren. Dies ist genau dann der Fall, falls der Term unter der Wurzel nicht positiv ist, d. h. falls
 
 $$
 \begin{align*}

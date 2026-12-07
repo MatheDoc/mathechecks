@@ -23,7 +23,7 @@ p_G&=p_N(12{,}97)\approx 31{,}37
 \end{align*}
 $$
 
-Der Umsatz im Marktgleichgewicht beträgt $x_G\cdot p_G\approx 406{,}83$ GE.
+Der Umsatz im Marktgleichgewicht beträgt $x_G\cdot p_G\approx 406{,}83$ GE.
 
 **Konsumentenrente**
 
@@ -51,4 +51,4 @@ Die Integrale und Produkte sind mit den ungerundeten Werten von $x_G$ und $p_G$ 
 
 **Deutung**
 
-Die Konsumentenrente beträgt etwa $165{,}68$ GE. Um diesen Betrag sparen die Konsumenten, die bereit gewesen wären, mehr als den Gleichgewichtspreis von $31{,}37$ GE/ME zu zahlen. Die Produzentenrente beträgt etwa $156{,}75$ GE. Diesen Betrag nehmen die Produzenten zusätzlich ein, die auch zu einem niedrigeren Preis angeboten hätten. Die Konsumentenrente ist etwas größer als die Produzentenrente.
+Die Konsumentenrente beträgt etwa $165{,}68$ GE. Um diesen Betrag sparen die Konsumenten, die bereit gewesen wären, mehr als den Gleichgewichtspreis von $31{,}37$ GE/ME zu zahlen. Die Produzentenrente beträgt etwa $156{,}75$ GE. Diesen Betrag nehmen die Produzenten zusätzlich ein, die auch zu einem niedrigeren Preis angeboten hätten. Die Konsumentenrente ist etwas größer als die Produzentenrente.

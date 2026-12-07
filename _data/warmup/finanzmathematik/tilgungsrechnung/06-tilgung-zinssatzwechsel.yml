@@ -9,12 +9,12 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Ein neues Darlehen ab dem Wechsel'
-    text: '<p>Ein Kreditnehmer hat $60\,000$ € zu $5\,\%$ für $10$ Jahre aufgenommen und zahlt jährlich $A=7\,770{,}27$ €. Nach $5$ Jahren läuft die Zinsbindung aus, die Bank bietet für den Rest $4\,\%$ an. Die Gesamtlaufzeit von $10$ Jahren soll bleiben.</p>'
+    text: '<p>Ein Kreditnehmer hat $60\,000$ € zu $5\,\%$ für $10$ Jahre aufgenommen und zahlt jährlich $A=7\,770{,}27$ €. Nach $5$ Jahren läuft die Zinsbindung aus, die Bank bietet für den Rest $4\,\%$ an. Die Gesamtlaufzeit von $10$ Jahren soll bleiben.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Was passiert beim Wechsel?'
         knopf: 'Erklärung zeigen'
-        text: '<p>Nach $5$ Jahren schuldet er noch $RK_5\approx 33\,641{,}25$ € (Restschuldformel). Ab jetzt tut die Bank so, als würde er <strong>diesen Betrag neu leihen</strong>, zum neuen Zinssatz $4\,\%$.</p>'
+        text: '<p>Nach $5$ Jahren schuldet er noch $RK_5\approx 33\,641{,}25$ € (Restschuldformel). Ab jetzt tut die Bank so, als würde er <strong>diesen Betrag neu leihen</strong>, zum neuen Zinssatz $4\,\%$.</p>'
       - typ: auswahl
         frage: 'Welche Laufzeit hat dieses „neue Darlehen“?'
         optionen:
@@ -28,14 +28,14 @@ karten:
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Schritt für Schritt durch den Wechsel'
-    text: '<p>Ein Pflegedienst nimmt ein Annuitätendarlehen über $250\,000$ € für $20$ Jahre auf, zunächst zu $3\,\%$. Nach $5$ Jahren steigt der Zinssatz auf $4{,}5\,\%$, die Gesamtlaufzeit bleibt.</p>'
+    text: '<p>Ein Pflegedienst nimmt ein Annuitätendarlehen über $250\,000$ € für $20$ Jahre auf, zunächst zu $3\,\%$. Nach $5$ Jahren steigt der Zinssatz auf $4{,}5\,\%$, die Gesamtlaufzeit bleibt.</p>'
     visual:
       typ: liste
       titel: 'Ablauf'
       eintraege:
-        - { id: a1, text: '1. ursprüngliche Annuität', gleichung: '$A=16\,803{,}93$ €' }
-        - { id: rk, text: '2. Restschuld beim Wechsel', gleichung: '$RK_5=200\,604{,}17$ €' }
-        - { id: a2, text: '3. neue Annuität', gleichung: '$A_{\text{neu}}=18\,679{,}02$ €' }
+        - { id: a1, text: '1. ursprüngliche Annuität', gleichung: '$A=16\,803{,}93$ €' }
+        - { id: rk, text: '2. Restschuld beim Wechsel', gleichung: '$RK_5=200\,604{,}17$ €' }
+        - { id: a2, text: '3. neue Annuität', gleichung: '$A_{\text{neu}}=18\,679{,}02$ €' }
     schritte:
       - typ: aufdecken
         frage: '<strong>1.</strong> Ursprüngliche Annuität mit den Daten vom Anfang'
@@ -66,7 +66,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Jetzt du: bis zum Wechsel'
-    text: '<p>Ein Bäcker nimmt $100\,000$ € für $20$ Jahre zu $3\,\%$ auf. Nach $10$ Jahren steigt der Zinssatz auf $4\,\%$, die Gesamtlaufzeit bleibt.</p>'
+    text: '<p>Ein Bäcker nimmt $100\,000$ € für $20$ Jahre zu $3\,\%$ auf. Nach $10$ Jahren steigt der Zinssatz auf $4\,\%$, die Gesamtlaufzeit bleibt.</p>'
     schritte:
       - typ: eingabe
         frage: 'Wie hoch ist die ursprüngliche Annuität?'
@@ -81,7 +81,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Jetzt du: nach dem Wechsel'
-    text: '<p>Der Bäcker schuldet beim Wechsel noch $RK_{10}=57\,336{,}37$ €. Ab jetzt gelten $4\,\%$.</p>'
+    text: '<p>Der Bäcker schuldet beim Wechsel noch $RK_{10}=57\,336{,}37$ €. Ab jetzt gelten $4\,\%$.</p>'
     schritte:
       - typ: eingabe
         frage: 'Wie hoch ist die neue Annuität für die verbleibenden Jahre?'

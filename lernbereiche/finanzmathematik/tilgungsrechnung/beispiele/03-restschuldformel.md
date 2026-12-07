@@ -47,4 +47,4 @@ Die letzte Annuität ist Tilgung plus Zinsen, also die um ein Jahr aufgezinste R
 
 $$A_{25} = RK_{24} \cdot 1{,}035 \approx 12\,134{,}70\,\text{€}$$
 
-Sie liegt um $12\,134{,}81 - 12\,134{,}70 = 0{,}11$ € unter der vereinbarten Annuität. Diese **Rundungsdifferenz** entsteht, weil die Annuität auf Cent gerundet wurde. Rechnet man den Tilgungsplan Zeile für Zeile mit gerundeten Werten durch, kann das Ergebnis um ein bis zwei Cent abweichen.
+Sie liegt um $12\,134{,}81 - 12\,134{,}70 = 0{,}11$ € unter der vereinbarten Annuität. Diese **Rundungsdifferenz** entsteht, weil die Annuität auf Cent gerundet wurde. Rechnet man den Tilgungsplan Zeile für Zeile mit gerundeten Werten durch, kann das Ergebnis um ein bis zwei Cent abweichen.

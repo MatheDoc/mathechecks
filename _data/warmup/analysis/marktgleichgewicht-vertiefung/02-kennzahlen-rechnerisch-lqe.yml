@@ -46,11 +46,11 @@ karten:
       - typ: aufdecken
         frage: '<strong>Höchstpreis und Mindestangebotspreis</strong> – beides sind Funktionswerte an der Stelle $0$.'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}p_N(0)&=80-10=70\\ p_A(0)&=5\end{align*}$$<p>Der Höchstpreis beträgt $70$ GE/ME, der Mindestangebotspreis $5$ GE/ME.</p>'
+        text: '$$\begin{align*}p_N(0)&=80-10=70\\ p_A(0)&=5\end{align*}$$<p>Der Höchstpreis beträgt $70$ GE/ME, der Mindestangebotspreis $5$ GE/ME.</p>'
       - typ: aufdecken
         frage: '<strong>Sättigungsmenge</strong> – gesucht ist die Nullstelle von $p_N$.'
         knopf: 'Mit CAS lösen'
-        text: '$$\begin{align*}80e^{-0{,}04x}-10&=0 \quad|\text{ CAS}\\ x&\approx 51{,}99\end{align*}$$<p>Die Sättigungsmenge beträgt etwa $51{,}99$ ME.</p>'
+        text: '$$\begin{align*}80e^{-0{,}04x}-10&=0 \quad|\text{ CAS}\\ x&\approx 51{,}99\end{align*}$$<p>Die Sättigungsmenge beträgt etwa $51{,}99$ ME.</p>'
       - typ: auswahl
         frage: '<strong>Marktgleichgewicht</strong> – welcher Ansatz passt?'
         optionen:
@@ -59,15 +59,15 @@ karten:
           - '$p_N(0)=p_A(0)$ berechnen'
         korrekt: 0
         hinweis: 'Im Gleichgewicht stimmen angebotene und nachgefragte Menge zum selben Preis überein.'
-        danach: '$$\begin{align*}80e^{-0{,}04x}-10&=0{,}02x^2+0{,}5x+5 \quad|\text{ CAS}\\ x_G&\approx 21{,}08\\ p_G&=p_N(21{,}08)\approx 24{,}43\end{align*}$$<p>Die Gleichgewichtsmenge beträgt etwa $21{,}08$ ME, der Gleichgewichtspreis etwa $24{,}43$ GE/ME.</p>'
+        danach: '$$\begin{align*}80e^{-0{,}04x}-10&=0{,}02x^2+0{,}5x+5 \quad|\text{ CAS}\\ x_G&\approx 21{,}08\\ p_G&=p_N(21{,}08)\approx 24{,}43\end{align*}$$<p>Die Gleichgewichtsmenge beträgt etwa $21{,}08$ ME, der Gleichgewichtspreis etwa $24{,}43$ GE/ME.</p>'
       - typ: aufdecken
         frage: '<strong>Umsatz im Marktgleichgewicht</strong>'
         knopf: 'Rechnung zeigen'
-        text: '$$x_G\cdot p_G\approx 21{,}0797\cdot 24{,}4269\approx 514{,}91$$<p>Der Umsatz beträgt etwa $514{,}91$ GE. Mit den auf zwei Stellen gerundeten Werten käme $514{,}98$ GE heraus – deshalb immer ungerundet weiterrechnen.</p>'
+        text: '$$x_G\cdot p_G\approx 21{,}0797\cdot 24{,}4269\approx 514{,}91$$<p>Der Umsatz beträgt etwa $514{,}91$ GE. Mit den auf zwei Stellen gerundeten Werten käme $514{,}98$ GE heraus – deshalb immer ungerundet weiterrechnen.</p>'
 
   - phase: vormachen
     titel: 'Überschuss bei festgelegtem Preis'
-    text: '<p>Der Preis wird auf $40$ GE/ME festgelegt. Gesucht sind Art und Höhe des Überschusses.</p>'
+    text: '<p>Der Preis wird auf $40$ GE/ME festgelegt. Gesucht sind Art und Höhe des Überschusses.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Zuerst die beiden Mengen zum Preis $40$'
@@ -76,12 +76,12 @@ karten:
       - typ: auswahl
         frage: 'Art und Höhe des Überschusses?'
         optionen:
-          - 'Angebotsüberschuss von etwa $19{,}41$ ME'
-          - 'Nachfrageüberschuss von etwa $19{,}41$ ME'
-          - 'Angebotsüberschuss von etwa $42{,}91$ ME'
+          - 'Angebotsüberschuss von etwa $19{,}41$ ME'
+          - 'Nachfrageüberschuss von etwa $19{,}41$ ME'
+          - 'Angebotsüberschuss von etwa $42{,}91$ ME'
         korrekt: 0
-        hinweis: 'Vergleiche $40$ GE/ME mit $p_G\approx 24{,}43$ GE/ME und bilde dann die Differenz der Mengen.'
-        danach: '<p>$40$ GE/ME liegt über dem Gleichgewichtspreis, also wird mehr angeboten als nachgefragt:</p>$$x_A-x_N\approx 31{,}16-11{,}75=19{,}41$$'
+        hinweis: 'Vergleiche $40$ GE/ME mit $p_G\approx 24{,}43$ GE/ME und bilde dann die Differenz der Mengen.'
+        danach: '<p>$40$ GE/ME liegt über dem Gleichgewichtspreis, also wird mehr angeboten als nachgefragt:</p>$$x_A-x_N\approx 31{,}16-11{,}75=19{,}41$$'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen
@@ -107,8 +107,8 @@ karten:
       - typ: auswahl
         frage: 'Für $p_N(x)=p_A(x)$ liefert das CAS $x=20$ und $x=-80$. Was ist die Gleichgewichtsmenge?'
         optionen:
-          - '$x_G=20$ ME'
-          - '$x_G=-80$ ME'
+          - '$x_G=20$ ME'
+          - '$x_G=-80$ ME'
           - 'beide Werte zusammen'
         korrekt: 0
         hinweis: 'Eine Menge kann nicht negativ sein.'
@@ -120,7 +120,7 @@ karten:
           - { label: 'Umsatz $=$', loesung: 640, einheit: 'GE' }
         hinweis: 'Erst $36-0{,}01\cdot 20^2$ berechnen, dann $x_G\cdot p_G$.'
       - typ: eingabe
-        frage: 'Der Preis wird auf $35$ GE/ME festgelegt. Bestimme die beiden Mengen (die negative Lösung entfällt).'
+        frage: 'Der Preis wird auf $35$ GE/ME festgelegt. Bestimme die beiden Mengen (die negative Lösung entfällt).'
         felder:
           - { label: '$x_N=$', loesung: 10, einheit: 'ME' }
           - { label: '$x_A=$', loesung: 25, einheit: 'ME' }
@@ -128,9 +128,9 @@ karten:
       - typ: auswahl
         frage: 'Art und Höhe des Überschusses?'
         optionen:
-          - 'Angebotsüberschuss von $15$ ME'
-          - 'Nachfrageüberschuss von $15$ ME'
-          - 'Angebotsüberschuss von $35$ ME'
+          - 'Angebotsüberschuss von $15$ ME'
+          - 'Nachfrageüberschuss von $15$ ME'
+          - 'Angebotsüberschuss von $35$ ME'
         korrekt: 0
-        hinweis: 'Vergleiche $35$ GE/ME mit $p_G=32$ GE/ME.'
-        danach: '<p>Der festgelegte Preis liegt über $p_G$, also entsteht ein Angebotsüberschuss von $25-10=15$ ME.</p>'
+        hinweis: 'Vergleiche $35$ GE/ME mit $p_G=32$ GE/ME.'
+        danach: '<p>Der festgelegte Preis liegt über $p_G$, also entsteht ein Angebotsüberschuss von $25-10=15$ ME.</p>'

@@ -4,10 +4,10 @@ permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/beispiele/
 ---
 Gegeben: Für eine ertragsgesetzliche Kostenfunktion $K(x)$ sei bekannt:
 
-1. Die Kosten bei 2 ME betragen 88 GE.
-2. Das Betriebsminimum liegt bei 6 ME.
-3. Die Fixkosten betragen 48 GE.
-4. Die Grenzkosten bei 1 ME betragen 19,5 GE/ME.
+1. Die Kosten bei 2 ME betragen 88 GE.
+2. Das Betriebsminimum liegt bei 6 ME.
+3. Die Fixkosten betragen 48 GE.
+4. Die Grenzkosten bei 1 ME betragen 19,5 GE/ME.
 
 Gesucht: $K(x)=ax^3+bx^2+cx+d$.
 

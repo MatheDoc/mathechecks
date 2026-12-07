@@ -7,7 +7,7 @@ Wir betrachten die Ereignisse:
 - $A$: Eine Person putzt sich regelmäßig die Zähne.
 - $B$: Eine Person hat gesunde Zähne.
 
-Dann ist z.B.
+Dann ist z. B.
 
 - $P(A)$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt.
 - $P(\overline{A}\cap B)$ die Wahrscheinlichkeit, dass eine Person sich nicht regelmäßig die Zähne putzt **und** gesunde Zähne hat.

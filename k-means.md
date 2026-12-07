@@ -25,7 +25,7 @@ Zu klären: Was wird konkret in der Schule gemacht (vermutlich Klasse 11 bzw. Or
 ## Hinweise
 
 - Konvention bei gleichem Abstand: Der Wert wird dem Zentrum mit dem kleineren Index zugewiesen.
-- Zweidimensionaler Fall: keine unterschiedlichen Achsenskalierungen, nur gleichartige Größen (z. B. Längen).
+- Zweidimensionaler Fall: keine unterschiedlichen Achsenskalierungen, nur gleichartige Größen (z. B. Längen).
 - Zweidimensionaler Fall: nur graphisch, ansonsten zu klären: Abstandsdefinitiion nötig, Vektorbegriff einführen?, evtl adhoc Definition $d(X;P)=\sqrt{(p_1-x_1)^2 + (p_2-x_2)^2}$, Mittelwerte komponenetenweise berechnen
 - Diskussion der "Güte" (Standardabweichung) / Bezug zu Regression und neuronalen Netzen, bei k-Means: Summe der Abstandsquadrate aller Punkte zu ihren zugeordneten Clusterzentren.
 - beachte Startzentren-Abhängigkeit: Gleiche Daten, zwei verschiedene Startzentren, zwei verschiedene Endergebnisse.

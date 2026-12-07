@@ -54,7 +54,7 @@ karten:
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Flächen mit einfachen Figuren abschätzen'
-    text: '<p>Wie im Training sind nur die Graphen gegeben. Das Marktgleichgewicht liegt bei $(10\mid 15)$, also $x_G=10$ ME und $p_G=15$ GE/ME.</p>'
+    text: '<p>Wie im Training sind nur die Graphen gegeben. Das Marktgleichgewicht liegt bei $(10\mid 15)$, also $x_G=10$ ME und $p_G=15$ GE/ME.</p>'
     visual:
       typ: graph
       funktionen:
@@ -78,21 +78,21 @@ karten:
       - typ: aufdecken
         frage: '<strong>Schritt 1:</strong> Grundgerüst für die Konsumentenrente'
         knopf: 'Dreieck berechnen'
-        text: '<p>Die blaue Fläche ist fast ein Dreieck: Es reicht von der $p$-Achse bis $x_G$ und vom Höchstpreis bis $p_G$ (gestrichelte Kante).</p><ul><li>Breite: $x_G=10$ ME</li><li>Höhe: $30-15=15$ GE/ME</li></ul>$$\frac{1}{2}\cdot 10\cdot 15=75 \text{ GE}$$<p>Die Einheiten passen: ME $\cdot$ GE/ME $=$ GE.</p>'
+        text: '<p>Die blaue Fläche ist fast ein Dreieck: Es reicht von der $p$-Achse bis $x_G$ und vom Höchstpreis bis $p_G$ (gestrichelte Kante).</p><ul><li>Breite: $x_G=10$ ME</li><li>Höhe: $30-15=15$ GE/ME</li></ul>$$\frac{1}{2}\cdot 10\cdot 15=75 \text{ GE}$$<p>Die Einheiten passen: ME $\cdot$ GE/ME $=$ GE.</p>'
         zeige: { flaechen: [kr] }
       - typ: auswahl
         frage: '<strong>Schritt 2:</strong> Vergleiche den Graphen von $p_N$ mit der gestrichelten Kante. Was folgt für die Konsumentenrente?'
         optionen:
-          - 'Sie ist größer als $75$ GE, denn der Graph liegt über der Kante.'
-          - 'Sie ist kleiner als $75$ GE, denn der Graph liegt unter der Kante.'
-          - 'Sie beträgt genau $75$ GE.'
+          - 'Sie ist größer als $75$ GE, denn der Graph liegt über der Kante.'
+          - 'Sie ist kleiner als $75$ GE, denn der Graph liegt unter der Kante.'
+          - 'Sie beträgt genau $75$ GE.'
         korrekt: 0
         hinweis: 'Schau in die Mitte bei $x=5$: Liegt der Graph dort über oder unter der gestrichelten Linie?'
-        danach: '<p>Genauer wird es mit der Höhe in der Mitte. An der $p$-Achse ist die Fläche $h_0=15$ hoch, bei $x=5$ liegt $p_N$ bei $26{,}25$, also $h_m=11{,}25$ über $p_G$:</p>$$\begin{align*}KR&\approx\frac{x_G}{4}\left(h_0+2h_m\right)\\ &=\frac{10}{4}\left(15+22{,}5\right)\\ &\approx 94\end{align*}$$<p>Die Konsumentenrente beträgt etwa $94$ GE (exakt $100$ GE).</p>'
+        danach: '<p>Genauer wird es mit der Höhe in der Mitte. An der $p$-Achse ist die Fläche $h_0=15$ hoch, bei $x=5$ liegt $p_N$ bei $26{,}25$, also $h_m=11{,}25$ über $p_G$:</p>$$\begin{align*}KR&\approx\frac{x_G}{4}\left(h_0+2h_m\right)\\ &=\frac{10}{4}\left(15+22{,}5\right)\\ &\approx 94\end{align*}$$<p>Die Konsumentenrente beträgt etwa $94$ GE (exakt $100$ GE).</p>'
       - typ: aufdecken
         frage: '<strong>Schritt 3:</strong> Produzentenrente'
         knopf: 'Dreieck berechnen'
-        text: '<p>Hier ist $p_A$ eine Gerade, das Dreieck passt also genau: Breite $x_G=10$ ME, Höhe $15-3=12$ GE/ME.</p>$$PR=\frac{1}{2}\cdot 10\cdot 12=60 \text{ GE}$$'
+        text: '<p>Hier ist $p_A$ eine Gerade, das Dreieck passt also genau: Breite $x_G=10$ ME, Höhe $15-3=12$ GE/ME.</p>$$PR=\frac{1}{2}\cdot 10\cdot 12=60 \text{ GE}$$'
         zeige: { flaechen: [kr, pr] }
       - typ: auswahl
         frage: 'Ist die Aussage „Die Konsumentenrente ist mehr als doppelt so groß wie die Produzentenrente.“ wahr oder falsch?'
@@ -101,7 +101,7 @@ karten:
           - 'wahr'
         korrekt: 0
         hinweis: 'Rechne das Doppelte der Produzentenrente aus und vergleiche mit der Konsumentenrente.'
-        danach: '<p>Das Doppelte der Produzentenrente ist $2\cdot 60=120$ GE. Wegen $94&lt;120$ ist die Aussage <strong>falsch</strong>. Für solche Vergleiche genügt eine grobe Schätzung.</p>'
+        danach: '<p>Das Doppelte der Produzentenrente ist $2\cdot 60=120$ GE. Wegen $94&lt;120$ ist die Aussage <strong>falsch</strong>. Für solche Vergleiche genügt eine grobe Schätzung.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen
@@ -121,7 +121,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Jetzt schätzt du'
-    text: '<p>Ein neuer Markt mit dem Marktgleichgewicht $(12\mid 18)$ und dem Höchstpreis $36$ GE/ME.</p>'
+    text: '<p>Ein neuer Markt mit dem Marktgleichgewicht $(12\mid 18)$ und dem Höchstpreis $36$ GE/ME.</p>'
     visual:
       typ: graph
       funktionen:
@@ -143,7 +143,7 @@ karten:
         - { id: pr, term: 'x+6', von: 0, bis: 12, basis: 18, farbe: 'rgba(214,39,40,0.3)', name: 'Produzentenrente' }
     schritte:
       - typ: eingabe
-        frage: '<strong>Grundgerüst:</strong> Das Dreieck unter der gestrichelten Kante ist $12$ ME breit und $36-18=18$ GE/ME hoch.'
+        frage: '<strong>Grundgerüst:</strong> Das Dreieck unter der gestrichelten Kante ist $12$ ME breit und $36-18=18$ GE/ME hoch.'
         felder:
           - { label: 'Dreieck $=$', loesung: 108, toleranz: 2, einheit: 'GE' }
         hinweis: 'Dreiecksfläche: $\frac{1}{2}\cdot$ Breite $\cdot$ Höhe.'
@@ -152,10 +152,10 @@ karten:
         felder:
           - { label: '$KR\approx$', loesung: 135, toleranz: 14, einheit: 'GE' }
         hinweis: 'Es ist $h_0=18$ und $h_m=31{,}5-18=13{,}5$. Setze in $\frac{x_G}{4}\left(h_0+2h_m\right)$ ein.'
-        danach: '$$\frac{12}{4}\left(18+27\right)=135$$<p>Rund $135$ GE, der exakte Wert ist $144$ GE.</p>'
+        danach: '$$\frac{12}{4}\left(18+27\right)=135$$<p>Rund $135$ GE, der exakte Wert ist $144$ GE.</p>'
       - typ: eingabe
         frage: 'Jetzt ohne Vorgabe: Schätze die <strong>Produzentenrente</strong> ab.'
         felder:
           - { label: '$PR\approx$', loesung: 72, toleranz: 8, einheit: 'GE', zeige: { flaechen: [kr, pr] } }
-        hinweis: 'Hier ist $p_A$ eine Gerade: Dreieck mit der Breite $12$ ME und der Höhe $18-6=12$ GE/ME.'
-        danach: '<p>$PR=\frac{1}{2}\cdot 12\cdot 12=72$ GE, hier sogar exakt. Die Konsumentenrente ist also etwa doppelt so groß wie die Produzentenrente.</p>'
+        hinweis: 'Hier ist $p_A$ eine Gerade: Dreieck mit der Breite $12$ ME und der Höhe $18-6=12$ GE/ME.'
+        danach: '<p>$PR=\frac{1}{2}\cdot 12\cdot 12=72$ GE, hier sogar exakt. Die Konsumentenrente ist also etwa doppelt so groß wie die Produzentenrente.</p>'

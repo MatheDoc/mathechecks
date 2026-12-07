@@ -8,7 +8,7 @@
 # Nachgerechnet (exakte Bernoulli-Formel, 4 NKS):
 #   n=20, p=0,5: P(8≤X≤12) ≈ 0,7368; P(X≤7)+P(X≥13) ≈ 0,2632
 #   n=25, p=0,3 (Beispiel): 0,6171; 0,6637; σ ≈ 2,2913, 2σ ≈ 4,58 → P(3≤X≤12) ≈ 0,9736
-#   n=50, p=0,4: μ=20, σ ≈ 3,4641; 1,5σ ≈ 5,20 → P(15≤X≤25) ≈ 0,8887; 12 % → 2,4 → P(X≤17)+P(X≥23) ≈ 0,4709
+#   n=50, p=0,4: μ=20, σ ≈ 3,4641; 1,5σ ≈ 5,20 → P(15≤X≤25) ≈ 0,8887; 12 % → 2,4 → P(X≤17)+P(X≥23) ≈ 0,4709
 
 check_id: stochastik__binomialverteilung__09
 abschluss: '<p>Im Training kommen in jeder Aufgabe alle drei Abweichungen vor: ein fester Wert, ein Prozentsatz von $\mu$ und ein Vielfaches von $\sigma$. Rechne $\mu$ und $\sigma$ zuerst aus, bestimme dann die Grenzen und runde je nach „höchstens“ oder „mindestens“.</p>'

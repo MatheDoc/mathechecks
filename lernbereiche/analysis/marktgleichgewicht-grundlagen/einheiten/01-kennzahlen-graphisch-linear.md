@@ -20,16 +20,16 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/01-ken
 
 Für den Helmmarkt gilt $p_N(1000)=240$. Was bedeutet das? Kreuze an.
 
-<div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">1 000 Helme kosten zusammen 240 €.</span><span class="ab-kreuz">Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt.</span><span class="ab-kreuz">Kostet ein Helm 1 000 €, werden 240 Helme nachgefragt.</span><span class="ab-kreuz">Zum Preis von 240 € bieten die Hersteller 1 000 Helme an.</span></div>
+<div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">1 000 Helme kosten zusammen 240 €.</span><span class="ab-kreuz">Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt.</span><span class="ab-kreuz">Kostet ein Helm 1 000 €, werden 240 Helme nachgefragt.</span><span class="ab-kreuz">Zum Preis von 240 € bieten die Hersteller 1 000 Helme an.</span></div>
 
 Formuliere ebenso, was $p_A(1000)=80$ bedeutet.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Richtig ist: Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt.
+Richtig ist: Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt.
 
-$p_A(1000)=80$: Bei einem Preis von 80 € pro Helm bieten die Hersteller insgesamt 1 000 Helme an.
+$p_A(1000)=80$: Bei einem Preis von 80 € pro Helm bieten die Hersteller insgesamt 1 000 Helme an.
 </div>
 </section>
 
@@ -82,7 +82,7 @@ Das Diagramm zeigt den Helmmarkt.
 
 | Kennzahl | Stelle im Graphen | Wert |
 |---|---|---|
-| Höchstpreis $p_H$ | $y$-Achsenabschnitt von $p_N$ | $360$ € |
+| Höchstpreis $p_H$ | $y$-Achsenabschnitt von $p_N$ | $360$ € |
 | Sättigungsmenge $x_S$ | | |
 | Mindestangebotspreis $p_M$ | | |
 | Gleichgewichtsmenge $x_G$ | | |
@@ -96,10 +96,10 @@ Schraffiere im Diagramm die Fläche, die dem Umsatz im Marktgleichgewicht entspr
 | Kennzahl | Stelle im Graphen | Wert |
 |---|---|---|
 | Sättigungsmenge $x_S$ | Nullstelle von $p_N$ | $3000$ Helme |
-| Mindestangebotspreis $p_M$ | $y$-Achsenabschnitt von $p_A$ | $40$ € |
+| Mindestangebotspreis $p_M$ | $y$-Achsenabschnitt von $p_A$ | $40$ € |
 | Gleichgewichtsmenge $x_G$ | $x$-Koordinate des Schnittpunkts von $p_N$ und $p_A$ | $2000$ Helme |
-| Gleichgewichtspreis $p_G$ | $y$-Koordinate des Schnittpunkts von $p_N$ und $p_A$ | $120$ € |
-| Umsatz $U_G$ | Rechteck mit den Seiten $x_G$ und $p_G$ | $2000\cdot 120=240\,000$ € |
+| Gleichgewichtspreis $p_G$ | $y$-Koordinate des Schnittpunkts von $p_N$ und $p_A$ | $120$ € |
+| Umsatz $U_G$ | Rechteck mit den Seiten $x_G$ und $p_G$ | $2000\cdot 120=240\,000$ € |
 
 Schraffiert wird das Rechteck zwischen den Achsen und dem Gleichgewichtspunkt $(2000\mid 120)$.
 </div>
@@ -108,7 +108,7 @@ Schraffiert wird das Rechteck zwischen den Achsen und dem Gleichgewichtspunkt $(
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
-Die Herstellung von Helmen wird teurer. Der Mindestangebotspreis steigt von $40$ € auf $120$ €, die Angebotsgerade verschiebt sich parallel nach oben.
+Die Herstellung von Helmen wird teurer. Der Mindestangebotspreis steigt von $40$ € auf $120$ €, die Angebotsgerade verschiebt sich parallel nach oben.
 
 1. Zeichne die neue Angebotsgerade in das Diagramm von Aufgabe 2 ein. Sie verläuft durch die Punkte $(0\mid 120)$ und $(2000\mid 200)$.
 2. Lies das neue Marktgleichgewicht ab.
@@ -118,8 +118,8 @@ Die Herstellung von Helmen wird teurer. Der Mindestangebotspreis steigt von $40$
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
 1. Gerade durch $(0\mid 120)$ und $(2000\mid 200)$.
-2. Neues Marktgleichgewicht bei $(1500\mid 180)$: $x_G=1500$ Helme, $p_G=180$ €.
-3. Die Gleichgewichtsmenge sinkt von 2 000 auf 1 500 Helme, der Gleichgewichtspreis steigt von 120 € auf 180 €. Die Hersteller verlangen für jede Menge 80 € mehr. Zum alten Preis bieten sie weniger an, der Preis steigt, und zum höheren Preis kaufen weniger Konsumenten.
+2. Neues Marktgleichgewicht bei $(1500\mid 180)$: $x_G=1500$ Helme, $p_G=180$ €.
+3. Die Gleichgewichtsmenge sinkt von 2 000 auf 1 500 Helme, der Gleichgewichtspreis steigt von 120 € auf 180 €. Die Hersteller verlangen für jede Menge 80 € mehr. Zum alten Preis bieten sie weniger an, der Preis steigt, und zum höheren Preis kaufen weniger Konsumenten.
 </div>
 </section>
 
@@ -145,7 +145,7 @@ Ab welchem Mindestangebotspreis kommt auf dem Helmmarkt kein Handel mehr zustand
 <div class="ab-raum" style="--zeilen:4"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
-Ab einem Mindestangebotspreis von $360$ €, also dem Höchstpreis. Dann beginnt die Angebotsgerade auf oder über dem Punkt, an dem die Nachfragegerade die $y$-Achse schneidet, und die Geraden schneiden sich nicht mehr bei einer positiven Menge. Die Produzenten verlangen mindestens so viel, wie kein Konsument mehr zu zahlen bereit ist.
+Ab einem Mindestangebotspreis von $360$ €, also dem Höchstpreis. Dann beginnt die Angebotsgerade auf oder über dem Punkt, an dem die Nachfragegerade die $y$-Achse schneidet, und die Geraden schneiden sich nicht mehr bei einer positiven Menge. Die Produzenten verlangen mindestens so viel, wie kein Konsument mehr zu zahlen bereit ist.
 </div>
 </section>
 

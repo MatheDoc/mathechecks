@@ -449,8 +449,8 @@ function applyStreakBadge(context, date = new Date()) {
     countEl.textContent = streak > 0 ? String(streak) : "";
   }
   badgeEl.setAttribute("aria-label",
-    state === "done" ? `Streak: ${streak} Tage, heute aktiv` :
-    state === "pending" ? `Streak: ${streak} Tage, heute noch offen` :
+    state === "done" ? `Streak: ${streak}\u00a0Tage, heute aktiv` :
+    state === "pending" ? `Streak: ${streak}\u00a0Tage, heute noch offen` :
     "Kein aktiver Streak"
   );
 }
@@ -1151,7 +1151,7 @@ function formatActivityPercent(value) {
     minimumFractionDigits: numericValue > 0 && !Number.isInteger(numericValue) ? 1 : 0,
     maximumFractionDigits: 1,
   }).format(numericValue);
-  return `${formatted} %`;
+  return `${formatted}\u00a0%`;
 }
 
 function buildEmptyActivityOverviewDays() {
@@ -2894,7 +2894,7 @@ function updatePlanProgress(context) {
 
   container.hidden = false;
 
-  const percentLabel = `${progress.percent}%`;
+  const percentLabel = `${progress.percent}\u00a0%`;
   if (percentNode) {
     percentNode.textContent = percentLabel;
   }

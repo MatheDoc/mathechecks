@@ -30,10 +30,16 @@ function indexListe(raw) {
         .filter((n) => Number.isInteger(n) && n >= 0);
 }
 
+// „<“ und „>“ in Formeln der JSON-Daten (z. B. „p<p_0“) würde der Browser als Tag lesen.
+const FORMEL = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$]*\$/g;
+function formelnMaskieren(html) {
+    return String(html).replace(FORMEL, (m) => m.replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+}
+
 function el(tag, cls, html) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
+    if (html != null) e.innerHTML = formelnMaskieren(html);
     return e;
 }
 
@@ -51,7 +57,8 @@ async function ladeText(url) {
 }
 
 async function ladeJson(url) {
-    return JSON.parse(await ladeText(url));
+    // Manche Exporte beginnen mit einem BOM, das JSON.parse nicht akzeptiert.
+    return JSON.parse((await ladeText(url)).replace(/^﻿/, ""));
 }
 
 // Deterministische Reihenfolge der Antworten, damit Blatt und Lösungsblatt zusammenpassen.
@@ -72,10 +79,17 @@ async function beispiel(host) {
 }
 
 /* ---- Trainingsaufgabe ---- */
-function numerical(cloze) {
-    const m = String(cloze).match(/^\{\d+:NUMERICAL:=([^:]+):([^}]+)\}$/);
-    if (!m) return null;
-    return { wert: m[1], toleranz: parseFloat(m[2].replace(",", ".")) };
+// Lückenfelder im Moodle-Cloze-Format, auch mehrere in einer Antwort mit Text dazwischen
+// (z. B. „\( x_1=\){1:NUMERICAL:=7:0} \( x_2=\){1:NUMERICAL:=8:0}“).
+const CLOZE = /\{\d+:(MC|MULTICHOICE|NUMERICAL|SHORTANSWER):([^}]*)\}/g;
+
+function numerischeFelder(text) {
+    return [...String(text).matchAll(CLOZE)]
+        .filter((m) => m[1] === "NUMERICAL")
+        .map((m) => {
+            const [wert, tol = "0"] = m[2].replace(/^=/, "").split(":");
+            return { wert, toleranz: parseFloat(tol.replace(",", ".")) || 0 };
+        });
 }
 
 function nachkommastellen(wert) {
@@ -89,8 +103,7 @@ function glattesteAufgabe(daten) {
     let besteSumme = Infinity;
     daten.forEach((a, i) => {
         const summe = (a.antworten || [])
-            .map(numerical)
-            .filter(Boolean)
+            .flatMap(numerischeFelder)
             .reduce((s, n) => s + nachkommastellen(n.wert), 0);
         if (summe < besteSumme) {
             besteSumme = summe;
@@ -100,25 +113,66 @@ function glattesteAufgabe(daten) {
     return beste;
 }
 
-function clozeDruck(cloze) {
-    const mc = String(cloze).match(/^\{\d+:MC:(.*)\}$/);
-    if (mc) {
-        const optionen = mc[1].split("~").filter(Boolean);
-        const richtig = optionen.find((o) => o.startsWith("="))?.slice(1) ?? "";
-        const html = optionen.map((o) => `<span class="ab-kreuz">${o.replace(/^=/, "")}</span>`).join("");
-        return { html: `<span class="ab-optionen">${html}</span>`, loesung: richtig, raum: 0 }; // ankreuzen
+function zahlLoesung(wert, toleranz, ablesen) {
+    // Ableseaufgaben: gerundet mit „≈“ und Toleranz angeben.
+    if (ablesen) {
+        const gerundet = parseFloat(wert.replace(",", ".")).toFixed(1).replace(".", ",").replace(/,0$/, "");
+        return `≈ ${gerundet} (Toleranz ±${String(toleranz).replace(".", ",")})`;
     }
-    const num = numerical(cloze);
-    if (num) {
-        // Ableseaufgaben (große Toleranz): gerundet mit „≈“ und Toleranz angeben.
-        if (num.toleranz >= 0.5) {
-            const gerundet = parseFloat(num.wert.replace(",", ".")).toFixed(1).replace(".", ",").replace(/,0$/, "");
-            const tol = String(num.toleranz).replace(".", ",");
-            return { html: "", loesung: `≈ ${gerundet} (Toleranz ±${tol})`, raum: 1 }; // ablesen
+    // Rechenaufgaben: nur so viele Nachkommastellen wie die Toleranz braucht, plus eine
+    // (mindestens 2; Toleranz 0,0001 → 5), damit „48,3477“ als „≈ 48,35“ erscheint.
+    const zahl = parseFloat(String(wert).replace(",", "."));
+    if (!Number.isFinite(zahl)) return wert;
+    let stellen = (String(wert).split(",")[1] || "").length;
+    let prefix = "";
+    if (toleranz > 0) {
+        const noetig = Math.max(2, Math.ceil(-Math.log10(toleranz)) + 1);
+        if (stellen > noetig) {
+            stellen = noetig;
+            prefix = "≈ ";
         }
-        return { html: "", loesung: num.wert, raum: 4 }; // rechnen
     }
-    return { html: "", loesung: cloze, raum: 2 };
+    const [ganz, nach] = Math.abs(zahl).toFixed(stellen).split(".");
+    // Tausendertrennung mit schmalem Leerzeichen ab fünf Stellen (1 537 148,30)
+    const gruppiert = ganz.length > 4 ? ganz.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ganz;
+    return `${prefix}${zahl < 0 ? "−" : ""}${gruppiert}${nach ? "," + nach : ""}`;
+}
+
+// Liefert Druckfassung (html), Lösung (loesung) und geschätzten Schreibraum in Schreibzeilen (raum).
+// Ablesen = Aufgabe mit Diagramm und Toleranz ≥ 0,5 (eine große Toleranz allein heißt nicht Ablesen,
+// z. B. relative Toleranz bei Geldbeträgen).
+function clozeDruck(text, mitDiagramm = false) {
+    const roh = String(text);
+    const mitText = roh.replace(CLOZE, "").trim() !== "";
+    let auswahl = false;
+    let ablesen = false;
+    let rechnen = false;
+    const ersetze = (druck) =>
+        roh.replace(CLOZE, (m, typ, inhalt) => {
+            if (typ === "MC" || typ === "MULTICHOICE") {
+                auswahl = true;
+                const optionen = inhalt.split("~").filter(Boolean);
+                if (!druck) return optionen.find((o) => o.startsWith("="))?.slice(1) ?? "";
+                const kaesten = optionen.map((o) => `<span class="ab-kreuz">${o.replace(/^=/, "")}</span>`).join("");
+                return `<span class="ab-optionen">${kaesten}</span>`;
+            }
+            if (typ === "NUMERICAL") {
+                const [wert, tol = "0"] = inhalt.replace(/^=/, "").split(":");
+                const toleranz = parseFloat(tol.replace(",", ".")) || 0;
+                const liesAb = mitDiagramm && toleranz >= 0.5;
+                if (liesAb) ablesen = true;
+                else rechnen = true;
+                if (!druck) return `<span class="ab-wert">${zahlLoesung(wert, toleranz, liesAb)}</span>`;
+                return mitText ? '<span class="ab-luecke"></span>' : "";
+            }
+            rechnen = true;
+            if (!druck) return inhalt.replace(/^=/, "").split("~")[0];
+            return mitText ? '<span class="ab-luecke"></span>' : "";
+        });
+    const html = ersetze(true);
+    const loesung = ersetze(false);
+    const raum = rechnen ? 4 : ablesen ? 1 : auswahl ? 0 : 2;
+    return { html, loesung, raum };
 }
 
 async function training(host) {
@@ -137,11 +191,13 @@ async function training(host) {
             host.appendChild(box);
             renderVisual(a, vis);
         }
-        const ol = el("ol", "ab-teilaufgaben");
-        const lsg = el("ol", "ab-teilaufgaben");
+        // Eine einzige Teilaufgabe ohne Buchstaben.
+        const listenklasse = a.fragen.length > 1 ? "ab-teilaufgaben" : "ab-teilaufgaben ab-teilaufgaben--einzeln";
+        const ol = el("ol", listenklasse);
+        const lsg = el("ol", listenklasse);
         a.fragen.forEach((frage, k) => {
-            const d = clozeDruck(a.antworten[k] || "");
-            const li = el("li", null, `${frage} ${d.html}`);
+            const d = clozeDruck(a.antworten[k] || "", Boolean(a.visual));
+            const li = el("li", null, `${frage}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
             const raum = Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : d.raum;
             if (raum) li.appendChild(rechenraum(raum));
             ol.appendChild(li);

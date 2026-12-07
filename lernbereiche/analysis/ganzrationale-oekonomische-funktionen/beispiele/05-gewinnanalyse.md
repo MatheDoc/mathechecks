@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/beispiele/05-gewinnanalyse.html
 ---
-Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(x)=0{,}5x^3-6x^2+30x+48$. Der Höchstpreis beträgt 108 GE/ME, mit jeder zusätzlich abgesetzten ME sinkt der erzielbare Preis um 8 GE/ME.
+Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(x)=0{,}5x^3-6x^2+30x+48$. Der Höchstpreis beträgt 108 GE/ME, mit jeder zusätzlich abgesetzten ME sinkt der erzielbare Preis um 8 GE/ME.
 
 - Funktionen aufstellen
 
@@ -27,9 +27,9 @@ Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(
     \end{align*}
     $$
 
-    Der zugehörige Preis ist $p(6)=-8\cdot6+108=60$. Der Cournotsche Punkt ist $C(6\mid 60)$: Das Unternehmen verdient am meisten, wenn es 6 ME zu je 60 GE/ME anbietet. Der maximale Gewinn beträgt $G(6)=-0{,}5\cdot6^3-2\cdot6^2+78\cdot6-48=240$ GE.
+    Der zugehörige Preis ist $p(6)=-8\cdot6+108=60$. Der Cournotsche Punkt ist $C(6\mid 60)$: Das Unternehmen verdient am meisten, wenn es 6 ME zu je 60 GE/ME anbietet. Der maximale Gewinn beträgt $G(6)=-0{,}5\cdot6^3-2\cdot6^2+78\cdot6-48=240$ GE.
 
-- Mengenbereich mit einem Gewinn von mindestens 200 GE
+- Mengenbereich mit einem Gewinn von mindestens 200 GE
 
     $$
     \begin{align*}
@@ -39,11 +39,11 @@ Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(
     \end{align*}
     $$
 
-    $x_1$ liegt nicht im ökonomischen Definitionsbereich. Zwischen den beiden anderen Lösungen liegt der Hochpunkt von $G$, dort ist der Gewinn größer als 200 GE. Bei Absatzmengen zwischen 4 ME und 7,83 ME beträgt der Gewinn mindestens 200 GE.
+    $x_1$ liegt nicht im ökonomischen Definitionsbereich. Zwischen den beiden anderen Lösungen liegt der Hochpunkt von $G$, dort ist der Gewinn größer als 200 GE. Bei Absatzmengen zwischen 4 ME und 7,83 ME beträgt der Gewinn mindestens 200 GE.
 
 - Patent läuft aus
 
-    Nach Ablauf des Patents bieten weitere Unternehmen das Produkt an, der Marktpreis liegt dann bei 32 GE/ME. Es gilt nun $G_P(x)=32x-K(x)=-0{,}5x^3+6x^2+2x-48$ mit $G_P^{\prime}(x)=-1{,}5x^2+12x+2$ und $G_P^{\prime\prime}(x)=-3x+12$:
+    Nach Ablauf des Patents bieten weitere Unternehmen das Produkt an, der Marktpreis liegt dann bei 32 GE/ME. Es gilt nun $G_P(x)=32x-K(x)=-0{,}5x^3+6x^2+2x-48$ mit $G_P^{\prime}(x)=-1{,}5x^2+12x+2$ und $G_P^{\prime\prime}(x)=-3x+12$:
 
     $$
     \begin{align*}
@@ -53,4 +53,4 @@ Ein Unternehmen ist alleiniger Anbieter eines patentierten Produkts. Es gilt $K(
     \end{align*}
     $$
 
-    Die gewinnmaximale Menge steigt auf 8,16 ME, der maximale Gewinn sinkt um $240-96{,}16=143{,}84$ GE.
+    Die gewinnmaximale Menge steigt auf 8,16 ME, der maximale Gewinn sinkt um $240-96{,}16=143{,}84$ GE.

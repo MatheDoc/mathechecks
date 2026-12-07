@@ -37,7 +37,7 @@ $$
     a(4{,}5)=20\cdot e^{-0{,}9}+3\approx 11{,}13 \text{ ME/Monat}
     $$
 
-    Nach $4{,}5$ Monaten wird mit ca. $11{,}13$ ME/Monat der höchste Absatz erreicht.
+    Nach $4{,}5$ Monaten wird mit ca. $11{,}13$ ME/Monat der höchste Absatz erreicht.
 
 - **Stärkster Rückgang und stärkster Anstieg**
 
@@ -47,9 +47,9 @@ $$
     0{,}16t-1{,}52=0 \quad\Leftrightarrow\quad t=9{,}5
     $$
 
-    Der Klammerterm wechselt bei $t=9{,}5$ das Vorzeichen von $-$ nach $+$, also hat $a^{\prime}$ dort ein Minimum. Mit $a^{\prime}(9{,}5)=-4\cdot e^{-1{,}9}\approx-0{,}60<0$ geht der Absatz nach $9{,}5$ Monaten am stärksten zurück, um ca. $0{,}60$ ME/Monat pro Monat.
+    Der Klammerterm wechselt bei $t=9{,}5$ das Vorzeichen von $-$ nach $+$, also hat $a^{\prime}$ dort ein Minimum. Mit $a^{\prime}(9{,}5)=-4\cdot e^{-1{,}9}\approx-0{,}60<0$ geht der Absatz nach $9{,}5$ Monaten am stärksten zurück, um ca. $0{,}60$ ME/Monat pro Monat.
 
-    Einen weiteren Wendepunkt gibt es nicht. Für $0\le t<9{,}5$ ist $a^{\prime\prime}(t)<0$, d. h. $a^{\prime}$ fällt dort. Der stärkste Anstieg liegt deshalb am Rand, bei der Markteinführung: $a^{\prime}(0)=3{,}6$ ME/Monat pro Monat.
+    Einen weiteren Wendepunkt gibt es nicht. Für $0\le t<9{,}5$ ist $a^{\prime\prime}(t)<0$, d. h. $a^{\prime}$ fällt dort. Der stärkste Anstieg liegt deshalb am Rand, bei der Markteinführung: $a^{\prime}(0)=3{,}6$ ME/Monat pro Monat.
 
 - **Langfristiger Absatz**
 
@@ -59,12 +59,12 @@ $$
     \lim_{t\to\infty} a(t)=0+3=3 \text{ ME/Monat}
     $$
 
-    Das Produkt wird nicht vom Markt genommen, langfristig werden ca. $3$ ME pro Monat abgesetzt.
+    Das Produkt wird nicht vom Markt genommen, langfristig werden ca. $3$ ME pro Monat abgesetzt.
 
-- **Zeitraum mit einem Absatz von mehr als $10$ ME/Monat** (mit Rechner)
+- **Zeitraum mit einem Absatz von mehr als $10$ ME/Monat** (mit Rechner)
 
     $$
     a(t)=10 \quad\Rightarrow\quad t_1\approx 2{,}24 \qquad t_2\approx 7{,}76
     $$
 
-    Da das Maximum $a(4{,}5)\approx 11{,}13>10$ dazwischen liegt, beträgt der Absatz für $2{,}24<t<7{,}76$, also gut $5{,}5$ Monate lang, mehr als $10$ ME/Monat.
+    Da das Maximum $a(4{,}5)\approx 11{,}13>10$ dazwischen liegt, beträgt der Absatz für $2{,}24<t<7{,}76$, also gut $5{,}5$ Monate lang, mehr als $10$ ME/Monat.

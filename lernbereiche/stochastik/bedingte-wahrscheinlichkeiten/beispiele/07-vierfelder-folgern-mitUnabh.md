@@ -18,7 +18,7 @@ und die zugehörige Vier-Felder-Tafel
 
 Zusätzlich zu den früheren Interpretation gilt:
 
-- Bedingte Wahrscheinlichkeiten können nicht direkt aus der Vier-Felder-Tafel abgelesen werden. Stattdessen verwenden wir die Formel $P_A(B)=\frac{P(A\cap B)}{P(A)}$. Die Wahrscheinlichkeit, dass eine Person, die sich regelmäßig die Zähne putzt, gesunde Zähne hat (symbolisch: $P_A(B)$), beträgt z.B. also $\frac{0{,}08}{0{,}6}\approx 0{,}133$.
+- Bedingte Wahrscheinlichkeiten können nicht direkt aus der Vier-Felder-Tafel abgelesen werden. Stattdessen verwenden wir die Formel $P_A(B)=\frac{P(A\cap B)}{P(A)}$. Die Wahrscheinlichkeit, dass eine Person, die sich regelmäßig die Zähne putzt, gesunde Zähne hat (symbolisch: $P_A(B)$), beträgt z. B. also $\frac{0{,}08}{0{,}6}\approx 0{,}133$.
 
 Anhand einer vollständig ausgefüllten Vier-Felder-Tafel können wir ermitteln, ob die Ereignisse $A$ und $B$ stochastisch unabhängig sind oder nicht: Dazu prüfen wir die Bedingung $
 P(A)\cdot P(B)=P(A\cap B)$. In unserem Beispiel gilt

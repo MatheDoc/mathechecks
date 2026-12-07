@@ -5,8 +5,8 @@ permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/10-sachsituation-
 
 Für einen Streaming-Dienst stehen zwei Abomodelle zur Auswahl:
 
-- Abo Basis: monatliche Grundgebühr $5{,}00$ € und $0{,}30$ € pro heruntergeladenem Film.
-- Abo Premium: monatliche Grundgebühr $15{,}00$ € und $0{,}10$ € pro heruntergeladenem Film.
+- Abo Basis: monatliche Grundgebühr $5{,}00$ € und $0{,}30$ € pro heruntergeladenem Film.
+- Abo Premium: monatliche Grundgebühr $15{,}00$ € und $0{,}10$ € pro heruntergeladenem Film.
 
 **a) Modellierung**
 
@@ -29,7 +29,7 @@ Kosten:
 
 $$K_B(50) = 0{,}3 \cdot 50 + 5 = 20$$
 
-Bei $50$ Filmen kosten beide Abos $20{,}00$ € pro Monat.
+Bei $50$ Filmen kosten beide Abos $20{,}00$ € pro Monat.
 
 **c) Vergleich**
 

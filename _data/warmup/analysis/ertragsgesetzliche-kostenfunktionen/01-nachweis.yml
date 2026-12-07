@@ -26,7 +26,7 @@ karten:
     schritte:
       - typ: aufdecken
         knopf: 'Wo ist der Wechsel?'
-        text: '<p>Bis $4$ ME steigen die Kosten immer langsamer (<strong>degressiv</strong>), danach immer schneller (<strong>progressiv</strong>). Der Wechsel liegt an der Wendestelle $x_w=4$.</p>'
+        text: '<p>Bis $4$ ME steigen die Kosten immer langsamer (<strong>degressiv</strong>), danach immer schneller (<strong>progressiv</strong>). Der Wechsel liegt an der Wendestelle $x_w=4$.</p>'
         zeige: { punkte: [w] }
       - typ: aufdecken
         knopf: 'Kriterien zeigen'
@@ -148,4 +148,4 @@ karten:
           - 'Ja: Die Extremstellen sind positiv.'
         korrekt: 0
         hinweis: 'Der Term unter der Wurzel ist positiv. Was bedeutet das für die Nullstellen von $K''$?'
-        danach: '<p>$x_{1,2}=4\pm 1$: Zwischen dem Hochpunkt bei $3$ ME und dem Tiefpunkt bei $5$ ME fällt $K$ von $148$ GE auf $140$ GE.</p>'
+        danach: '<p>$x_{1,2}=4\pm 1$: Zwischen dem Hochpunkt bei $3$ ME und dem Tiefpunkt bei $5$ ME fällt $K$ von $148$ GE auf $140$ GE.</p>'

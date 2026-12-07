@@ -9,16 +9,16 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Ein Ereignis, dann neu starten'
-    text: '<p>Lisa zahlt ein Annuitätendarlehen über $10$ Jahre zu $5\,\%$ zurück. Nach $4$ Jahren beträgt ihre Restschuld $RK_4=20\,000$ €. Jetzt passiert etwas Außerplanmäßiges.</p>'
+    text: '<p>Lisa zahlt ein Annuitätendarlehen über $10$ Jahre zu $5\,\%$ zurück. Nach $4$ Jahren beträgt ihre Restschuld $RK_4=20\,000$ €. Jetzt passiert etwas Außerplanmäßiges.</p>'
     schritte:
       - typ: aufdecken
-        frage: '<strong>Sondertilgung:</strong> Zusammen mit der 4. Annuität zahlt Lisa zusätzlich $5\,000$ €.'
+        frage: '<strong>Sondertilgung:</strong> Zusammen mit der 4. Annuität zahlt Lisa zusätzlich $5\,000$ €.'
         knopf: 'Restschuld zeigen'
-        text: '<p>Der Sonderbetrag geht komplett in die Tilgung. Die Restschuld sinkt sofort auf $20\,000-5\,000=15\,000$ €.</p>'
+        text: '<p>Der Sonderbetrag geht komplett in die Tilgung. Die Restschuld sinkt sofort auf $20\,000-5\,000=15\,000$ €.</p>'
       - typ: aufdecken
         frage: '<strong>Tilgungspause:</strong> Stattdessen zahlt Lisa im 5. Jahr nur die Zinsen.'
         knopf: 'Restschuld zeigen'
-        text: '<p>Sie zahlt $Z_5=20\,000\cdot 0{,}05=1\,000$ €. Getilgt wird nichts, die Restschuld bleibt bei $20\,000$ €.</p>'
+        text: '<p>Sie zahlt $Z_5=20\,000\cdot 0{,}05=1\,000$ €. Getilgt wird nichts, die Restschuld bleibt bei $20\,000$ €.</p>'
       - typ: aufdecken
         frage: 'Und danach?'
         knopf: 'Zwei Möglichkeiten'
@@ -37,12 +37,12 @@ karten:
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Sondertilgung'
-    text: '<p><em>Ein Fahrradladen nimmt ein Annuitätendarlehen über $100\,000$ € zu $4\,\%$ mit einer Laufzeit von $15$ Jahren auf; die Annuität beträgt $8\,994{,}11$ €. Zusammen mit der 5. Annuität leistet er eine Sondertilgung von $20\,000$ €.</em></p>'
+    text: '<p><em>Ein Fahrradladen nimmt ein Annuitätendarlehen über $100\,000$ € zu $4\,\%$ mit einer Laufzeit von $15$ Jahren auf; die Annuität beträgt $8\,994{,}11$ €. Zusammen mit der 5. Annuität leistet er eine Sondertilgung von $20\,000$ €.</em></p>'
     schritte:
       - typ: aufdecken
         frage: 'Zuerst die Restschuld nach 5 Jahren, vor und nach der Sondertilgung.'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}RK_5&=100\,000\cdot 1{,}04^5\\&\quad-\frac{8\,994{,}11\cdot(1{,}04^5-1)}{0{,}04}\\&\approx 72\,950{,}29\,\text{€}\end{align*}$$<p>Nach der Sondertilgung: $72\,950{,}29-20\,000=52\,950{,}29$ €.</p>'
+        text: '$$\begin{align*}RK_5&=100\,000\cdot 1{,}04^5\\&\quad-\frac{8\,994{,}11\cdot(1{,}04^5-1)}{0{,}04}\\&\approx 72\,950{,}29\,\text{€}\end{align*}$$<p>Nach der Sondertilgung: $72\,950{,}29-20\,000=52\,950{,}29$ €.</p>'
       - typ: auswahl
         frage: 'Die Gesamtlaufzeit von 15 Jahren bleibt. Mit welchem $n$ berechnest du $A_{\text{neu}}$?'
         optionen:
@@ -66,7 +66,7 @@ karten:
 
   - phase: vormachen
     titel: 'Tilgungspause'
-    text: '<p><em>Derselbe Fahrradladen leistet keine Sondertilgung, sondern setzt im 6. Jahr die Tilgung aus und zahlt nur die Zinsen.</em> </p><p>Im 6. Jahr zahlt er nur die Zinsen auf $RK_5=72\,950{,}29$ €, also $Z_6=72\,950{,}29\cdot 0{,}04\approx 2\,918{,}01$ €. Die Restschuld bleibt bei $72\,950{,}29$ €.</p>'
+    text: '<p><em>Derselbe Fahrradladen leistet keine Sondertilgung, sondern setzt im 6. Jahr die Tilgung aus und zahlt nur die Zinsen.</em> </p><p>Im 6. Jahr zahlt er nur die Zinsen auf $RK_5=72\,950{,}29$ €, also $Z_6=72\,950{,}29\cdot 0{,}04\approx 2\,918{,}01$ €. Die Restschuld bleibt bei $72\,950{,}29$ €.</p>'
     schritte:
       - typ: auswahl
         frage: 'Die Gesamtlaufzeit von 15 Jahren bleibt. Mit welchem $n$ berechnest du $A_{\text{neu}}$?'
@@ -86,7 +86,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Jetzt du: Sondertilgung'
-    text: '<p><em>Eine Bäckerei nimmt ein Annuitätendarlehen über $80\,000$ € zu $5\,\%$ mit einer Laufzeit von $10$ Jahren auf; die Annuität beträgt $10\,360{,}37$ €. Zusammen mit der 4. Annuität leistet sie eine Sondertilgung von $10\,000$ €.</em></p>'
+    text: '<p><em>Eine Bäckerei nimmt ein Annuitätendarlehen über $80\,000$ € zu $5\,\%$ mit einer Laufzeit von $10$ Jahren auf; die Annuität beträgt $10\,360{,}37$ €. Zusammen mit der 4. Annuität leistet sie eine Sondertilgung von $10\,000$ €.</em></p>'
     schritte:
       - typ: eingabe
         frage: 'Berechne die Restschuld nach 4 Jahren vor und nach der Sondertilgung.'
@@ -108,7 +108,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Jetzt du: Tilgungspause'
-    text: '<p><em>Ein Handwerker nimmt ein Annuitätendarlehen über $50\,000$ € zu $5\,\%$ mit einer Laufzeit von $10$ Jahren auf; die Annuität beträgt $6\,475{,}23$ €. Im 4. Jahr setzt er die Tilgung aus und zahlt nur die Zinsen.</em> Die Restschuld nach 3 Jahren ist $RK_3=37\,468{,}09$ €.</p>'
+    text: '<p><em>Ein Handwerker nimmt ein Annuitätendarlehen über $50\,000$ € zu $5\,\%$ mit einer Laufzeit von $10$ Jahren auf; die Annuität beträgt $6\,475{,}23$ €. Im 4. Jahr setzt er die Tilgung aus und zahlt nur die Zinsen.</em> Die Restschuld nach 3 Jahren ist $RK_3=37\,468{,}09$ €.</p>'
     schritte:
       - typ: eingabe
         frage: 'Welche Zahlung ist im 4. Jahr zu leisten?'
@@ -119,7 +119,7 @@ karten:
         frage: 'Die Gesamtlaufzeit von 10 Jahren bleibt. Berechne die Annuität für die verbleibenden Jahre.'
         felder:
           - { label: '$A_{\text{neu}}=$', loesung: 7381.87, toleranz: 1, einheit: '€' }
-        hinweis: 'Die Restschuld bleibt $37\,468{,}09$ €. Getilgt wird nur noch in den Jahren 5 bis 10, also $n=6$.'
+        hinweis: 'Die Restschuld bleibt $37\,468{,}09$ €. Getilgt wird nur noch in den Jahren 5 bis 10, also $n=6$.'
       - typ: eingabe
         frage: 'Stattdessen bleibt die Annuität. Wie viele Jahre dauert die Rückzahlung nach dem 4. Jahr noch?'
         felder:

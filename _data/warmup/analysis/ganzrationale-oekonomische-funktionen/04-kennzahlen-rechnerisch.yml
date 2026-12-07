@@ -41,17 +41,17 @@ karten:
           - '$E''(x)=0$'
         korrekt: 0
         hinweis: 'Gesucht ist die Maximalstelle von $G$.'
-        danach: '<p>$G''(x)=0$:</p>$$\begin{align*}-1{,}5x^2-4x+78&=0\\ x_1\approx-8{,}67,\ x_2&=6\\ G^{\prime\prime}(6)&=-22&lt;0\end{align*}$$<p>$x_1\approx-8{,}67$ fällt weg. Gewinnmaximale Menge $6$ ME, maximaler Gewinn $G(6)=240$ GE.</p>'
+        danach: '<p>$G''(x)=0$:</p>$$\begin{align*}-1{,}5x^2-4x+78&=0\\ x_1\approx-8{,}67,\ x_2&=6\\ G^{\prime\prime}(6)&=-22&lt;0\end{align*}$$<p>$x_1\approx-8{,}67$ fällt weg. Gewinnmaximale Menge $6$ ME, maximaler Gewinn $G(6)=240$ GE.</p>'
       - typ: aufdecken
         frage: '<strong>Gewinnschwelle und Gewinngrenze:</strong> $G(x)=0$ mit dem Taschenrechner lösen.'
         knopf: 'Lösen'
-        text: '<p>$x_1\approx-14{,}90$, $x_2\approx 0{,}63$, $x_3\approx 10{,}27$</p><p>$x_1$ fällt weg. Die erste positive Lösung ist die Gewinnschwelle ($0{,}63$ ME), die zweite die Gewinngrenze ($10{,}27$ ME).</p>'
+        text: '<p>$x_1\approx-14{,}90$, $x_2\approx 0{,}63$, $x_3\approx 10{,}27$</p><p>$x_1$ fällt weg. Die erste positive Lösung ist die Gewinnschwelle ($0{,}63$ ME), die zweite die Gewinngrenze ($10{,}27$ ME).</p>'
       - typ: eingabe
         frage: '<strong>Sättigungsmenge:</strong> Nullstelle von $p$, also $-8x+108=0$.'
         felder:
           - { label: '$s_m=$', loesung: 13.5, einheit: 'ME' }
         hinweis: 'Löse $8x=108$.'
-        danach: '<p>Der Höchstpreis ist $p(0)=108$ GE/ME.</p>'
+        danach: '<p>Der Höchstpreis ist $p(0)=108$ GE/ME.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen
@@ -72,7 +72,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Neues Polypol – jetzt rechnest du'
-    text: '<p>Ein Unternehmen verkauft zum Marktpreis $40$ GE/ME, die Kapazitätsgrenze beträgt $15$ ME.</p>$$\begin{align*}E(x)&=40x\\ G(x)&=-0{,}25x^3+3{,}75x^2+18x-100\end{align*}$$'
+    text: '<p>Ein Unternehmen verkauft zum Marktpreis $40$ GE/ME, die Kapazitätsgrenze beträgt $15$ ME.</p>$$\begin{align*}E(x)&=40x\\ G(x)&=-0{,}25x^3+3{,}75x^2+18x-100\end{align*}$$'
     schritte:
       - typ: eingabe
         frage: '<strong>Gewinnmaximale Menge</strong> – der Ansatz steht da: $G''(x)=0$, also $$-0{,}75x^2+7{,}5x+18=0$$'
@@ -90,4 +90,4 @@ karten:
         felder:
           - { label: '$E_{max}=$', loesung: 600, einheit: 'GE' }
         hinweis: '$E''(x)=40$ wird nie null. Wo ist der Erlös im Polypol am größten?'
-        danach: '<p>$E(15)=40\cdot 15=600$ GE an der Kapazitätsgrenze.</p>'
+        danach: '<p>$E(15)=40\cdot 15=600$ GE an der Kapazitätsgrenze.</p>'

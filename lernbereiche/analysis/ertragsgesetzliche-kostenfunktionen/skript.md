@@ -16,7 +16,7 @@ permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/skript.htm
 
 ## Einführung
 
-Die Velotec GmbH stellt Fahrradanhänger her. Gerechnet wird in Mengeneinheiten (ME) und Geldeinheiten (GE), dabei ist 1 ME = 100 Anhänger und 1 GE = 1 000 €. Das Controlling beschreibt die Gesamtkosten durch
+Die Velotec GmbH stellt Fahrradanhänger her. Gerechnet wird in Mengeneinheiten (ME) und Geldeinheiten (GE), dabei ist 1 ME = 100 Anhänger und 1 GE = 1 000 €. Das Controlling beschreibt die Gesamtkosten durch
 
 $$
 K(x)=0{,}5x^3-6x^2+30x+48 \qquad (x \text{ in ME},\ K(x) \text{ in GE}).
@@ -28,9 +28,9 @@ Kann diese Funktion Velotecs Kosten überhaupt sinnvoll beschreiben? Ein Blick a
 |---|---|---|---|---|---|---|
 | Kosten $K(x)$ in GE | 48 | 88 | 104 | 120 | 160 | 248 |
 
-Ohne Produktion fallen 48 GE an: Miete, Maschinen und Gehälter sind die **Fixkosten**. Danach steigen die Kosten immer, aber unterschiedlich schnell. Von 0 auf 2 ME kommen 40 GE hinzu, von 2 auf 4 ME nur noch 16 GE. Die Kosten steigen also zunächst immer langsamer, weil sich die Maschinen besser auslasten lassen (**degressiver** Kostenanstieg). Ab 4 ME steigen sie immer schneller, von 8 auf 10 ME schon um 88 GE, etwa durch Überstunden und Verschleiß (**progressiver** Kostenanstieg).
+Ohne Produktion fallen 48 GE an: Miete, Maschinen und Gehälter sind die **Fixkosten**. Danach steigen die Kosten immer, aber unterschiedlich schnell. Von 0 auf 2 ME kommen 40 GE hinzu, von 2 auf 4 ME nur noch 16 GE. Die Kosten steigen also zunächst immer langsamer, weil sich die Maschinen besser auslasten lassen (**degressiver** Kostenanstieg). Ab 4 ME steigen sie immer schneller, von 8 auf 10 ME schon um 88 GE, etwa durch Überstunden und Verschleiß (**progressiver** Kostenanstieg).
 
-Diesen typischen Verlauf nennt man **ertragsgesetzlich**. Er lässt sich durch eine ganzrationale Funktion dritten Grades beschreiben, deren Graph s-förmig ansteigt. Der Übergang vom degressiven zum progressiven Kostenanstieg liegt an der Wendestelle von $K$, bei Velotec bei $x_w=4$ ME.
+Diesen typischen Verlauf nennt man **ertragsgesetzlich**. Er lässt sich durch eine ganzrationale Funktion dritten Grades beschreiben, deren Graph s-förmig ansteigt. Der Übergang vom degressiven zum progressiven Kostenanstieg liegt an der Wendestelle von $K$, bei Velotec bei $x_w=4$ ME.
 
 ## Ertragsgesetzlichkeit nachweisen
 
@@ -71,7 +71,7 @@ Die Grafik zeigt neben $K$ drei weitere Funktionen dritten Grades. Woran scheite
 Nur $K$ erfüllt alle Kriterien. Die anderen Funktionen scheitern jeweils an einem:
 
 - $f(x)=0{,}5x^3-6x^2+30x-50$ hat einen negativen $y$-Achsenabschnitt, also negative Fixkosten.
-- $g(x)=0{,}5x^3-6x^2+15x+48$ fällt zwischen etwa 1,6 ME und 6,4 ME. Mehr Anhänger würden dort weniger kosten.
+- $g(x)=0{,}5x^3-6x^2+15x+48$ fällt zwischen etwa 1,6 ME und 6,4 ME. Mehr Anhänger würden dort weniger kosten.
 - $h(x)=0{,}5x^3+1{,}5x^2+7{,}5x+110{,}5$ hat die Wendestelle $x_w=-1$. Für $x\geq 0$ steigen die Kosten nur progressiv.
 
 **Kriterien an der Ableitung.** Monotonie und Wendestelle lassen sich auch am Graphen der Grenzkostenfunktion $K'$ ablesen. $K$ wächst monoton, wenn der Graph von $K'$ nie unter der $x$-Achse liegt. Die Wendestelle von $K$ ist die Tiefpunktstelle von $K'$.
@@ -136,7 +136,7 @@ Zu jedem Wert von $a$ gehört eine eigene Kostenfunktion, zusammen bilden sie ei
    ymax=300
 %}
 
-$K_{40}$ und $K_{30}$ steigen überall. $K_{24}$ hat bei 4 ME eine waagerechte Tangente, steigt aber weiter. $K_{15}$ fällt in einem Bereich und ist nicht ertragsgesetzlich. Wo genau liegt die Grenze?
+$K_{40}$ und $K_{30}$ steigen überall. $K_{24}$ hat bei 4 ME eine waagerechte Tangente, steigt aber weiter. $K_{15}$ fällt in einem Bereich und ist nicht ertragsgesetzlich. Wo genau liegt die Grenze?
 
 **Grundidee.** Die Kriterien werden in Abhängigkeit von $a$ geprüft. Fixkosten und Wendestelle hängen hier nicht von $a$ ab: $K_a(0)=48>0$ und $K_a^{\prime\prime}(x)=3x-12$ liefert immer $x_w=4$. Es entscheidet die Monotonie. Die Nullstellen von $K_a'(x)=1{,}5x^2-12x+a$ ergeben sich nach Division durch $1{,}5$ mit der $pq$-Formel:
 
@@ -197,7 +197,7 @@ Mit diesen Funktionen werden die **Kostenkennzahlen** beschrieben:
 
 Mengen werden in ME angegeben, Preisuntergrenzen in GE/ME.
 
-**Bedeutung der Preisuntergrenzen.** Auf dem Markt sinkt der Preis für Fahrradanhänger auf 15 GE/ME. Soll Velotec weiter produzieren? Die Grafik zeigt die Stückkosten, die variablen Stückkosten und den Marktpreis.
+**Bedeutung der Preisuntergrenzen.** Auf dem Markt sinkt der Preis für Fahrradanhänger auf 15 GE/ME. Soll Velotec weiter produzieren? Die Grafik zeigt die Stückkosten, die variablen Stückkosten und den Marktpreis.
 
 {% include graph.html
    funktionen='[
@@ -216,13 +216,13 @@ Mengen werden in ME angegeben, Preisuntergrenzen in GE/ME.
    ydtick=5
 %}
 
-Der Tiefpunkt von $k_v$ liegt bei $(6\mid 12)$: Im Betriebsminimum von 6 ME kostet eine ME variabel 12 GE. Der Preis von 15 GE/ME liegt darüber, die variablen Kosten sind gedeckt und ein Teil der Fixkosten auch. Kurzfristig lohnt es sich also weiterzuproduzieren, denn die Fixkosten fallen ohnehin an. Der Tiefpunkt von $k$ liegt bei etwa $(7\mid 19{,}4)$. Der Preis liegt unter jedem Wert von $k$, die Gesamtkosten sind bei keiner Menge gedeckt. Langfristig macht Velotec bei diesem Preis Verlust. Daher die Namen: Unter der kurzfristigen Preisuntergrenze lohnt sich nicht einmal die laufende Produktion, unter der langfristigen lohnt sie sich auf Dauer nicht.
+Der Tiefpunkt von $k_v$ liegt bei $(6\mid 12)$: Im Betriebsminimum von 6 ME kostet eine ME variabel 12 GE. Der Preis von 15 GE/ME liegt darüber, die variablen Kosten sind gedeckt und ein Teil der Fixkosten auch. Kurzfristig lohnt es sich also weiterzuproduzieren, denn die Fixkosten fallen ohnehin an. Der Tiefpunkt von $k$ liegt bei etwa $(7\mid 19{,}4)$. Der Preis liegt unter jedem Wert von $k$, die Gesamtkosten sind bei keiner Menge gedeckt. Langfristig macht Velotec bei diesem Preis Verlust. Daher die Namen: Unter der kurzfristigen Preisuntergrenze lohnt sich nicht einmal die laufende Produktion, unter der langfristigen lohnt sie sich auf Dauer nicht.
 
 **Schnittpunkte mit den Grenzkosten.** Der Graph von $K'$ schneidet $k_v$ und $k$ jeweils in deren Tiefpunkt. Betriebsminimum und Betriebsoptimum lassen sich deshalb auch als Schnittstellen ablesen: $x_{BM}$ ist die Schnittstelle von $K'$ und $k_v$, $x_{BO}$ die Schnittstelle von $K'$ und $k$. Der Tiefpunkt von $K'$ selbst liegt bei $x_w=4$.
 
 Typische Fehler:
 
-- $x$- und $y$-Wert verwechseln: Das Betriebsminimum ist eine Menge (6 ME), die kurzfristige Preisuntergrenze ein Betrag (12 GE/ME).
+- $x$- und $y$-Wert verwechseln: Das Betriebsminimum ist eine Menge (6 ME), die kurzfristige Preisuntergrenze ein Betrag (12 GE/ME).
 - $k_v$ und $k$ verwechseln: Der Graph von $k$ liegt immer über dem von $k_v$, denn er enthält zusätzlich die Fixkosten pro ME. Für kleine $x$ steigt $k$ stark an.
 - „Das Betriebsoptimum ist der Tiefpunkt von $K$.“ Stimmt das? Nein. $K$ wächst monoton und hat keinen Tiefpunkt. Gesucht ist der Tiefpunkt der Stückkosten $k$.
 
@@ -244,9 +244,9 @@ Velotecs Kostenfunktion ist $K(x)=0{,}5x^3-6x^2+30x+48$, mit den Stückkosten $k
 
 Bei den Extremstellen zeigt die hinreichende Bedingung ($k_v^{\prime\prime}>0$ bzw. $k^{\prime\prime}>0$), dass ein Minimum vorliegt.
 
-**Ableiten der Stückkosten.** Der Summand $\frac{48}{x}=48x^{-1}$ wird mit der Potenzregel abgeleitet: $\left(\frac{48}{x}\right)'=-\frac{48}{x^2}$. Für das Betriebsoptimum führt $k'(x)=x-6-\frac{48}{x^2}=0$ nach Multiplikation mit $x^2$ auf die Gleichung dritten Grades $x^3-6x^2-48=0$. Sie wird mit dem Taschenrechner gelöst, bei Velotec ist $x_{BO}\approx 6{,}98$ ME.
+**Ableiten der Stückkosten.** Der Summand $\frac{48}{x}=48x^{-1}$ wird mit der Potenzregel abgeleitet: $\left(\frac{48}{x}\right)'=-\frac{48}{x^2}$. Für das Betriebsoptimum führt $k'(x)=x-6-\frac{48}{x^2}=0$ nach Multiplikation mit $x^2$ auf die Gleichung dritten Grades $x^3-6x^2-48=0$. Sie wird mit dem Taschenrechner gelöst, bei Velotec ist $x_{BO}\approx 6{,}98$ ME.
 
-**Ansatz deuten.** Oft ist der Ansatz gegeben und muss gedeutet werden. Die Gleichung $k_v'(6)=0$ heißt: Das Betriebsminimum liegt bei 6 ME. $k_v(6)=12$ heißt: Die kurzfristige Preisuntergrenze beträgt 12 GE/ME. Und $K^{\prime\prime}(4)=0$ heißt: Bei 4 ME geht der degressive in den progressiven Kostenanstieg über. Auch die Schnittpunkteigenschaft liefert einen Ansatz: $K'(x)=k(x)$ führt auf dieselbe Gleichung wie $k'(x)=0$.
+**Ansatz deuten.** Oft ist der Ansatz gegeben und muss gedeutet werden. Die Gleichung $k_v'(6)=0$ heißt: Das Betriebsminimum liegt bei 6 ME. $k_v(6)=12$ heißt: Die kurzfristige Preisuntergrenze beträgt 12 GE/ME. Und $K^{\prime\prime}(4)=0$ heißt: Bei 4 ME geht der degressive in den progressiven Kostenanstieg über. Auch die Schnittpunkteigenschaft liefert einen Ansatz: $K'(x)=k(x)$ führt auf dieselbe Gleichung wie $k'(x)=0$.
 
 „Die langfristige Preisuntergrenze ist $k(x_{BM})$.“ Stimmt das? Nein. Zu jeder Preisuntergrenze gehört ihre eigene Menge: $KPU=k_v(x_{BM})$, aber $LPU=k(x_{BO})$. Ein zweiter typischer Fehler: Die Preisuntergrenze wird in $K$ statt in $k_v$ oder $k$ eingesetzt. $K(6)=120$ sind Gesamtkosten in GE, kein Preis pro ME.
 
@@ -269,10 +269,10 @@ Oft ist die Kostenfunktion nicht bekannt, wohl aber einzelne Kosten und Kennzahl
 
 Velotec plant eine Produktionslinie für Lastenanhänger. Die Kostenfunktion ist noch unbekannt, aber das Controlling hat Informationen gesammelt:
 
-- Die Fixkosten betragen 60 GE.
-- Der Übergang vom degressiven zum progressiven Kostenanstieg liegt bei 5 ME.
-- Die Grenzkosten bei 2 ME betragen 21 GE/ME.
-- Die Kosten für 10 ME betragen 260 GE.
+- Die Fixkosten betragen 60 GE.
+- Der Übergang vom degressiven zum progressiven Kostenanstieg liegt bei 5 ME.
+- Die Grenzkosten bei 2 ME betragen 21 GE/ME.
+- Die Kosten für 10 ME betragen 260 GE.
 
 Gesucht ist eine ertragsgesetzliche Kostenfunktion $K(x)=ax^3+bx^2+cx+d$. Sie hat vier unbekannte Koeffizienten, gebraucht werden also vier Gleichungen.
 
@@ -288,19 +288,19 @@ $$
 | Information | Bedingung |
 |---|---|
 | Fixkosten $F$ | $K(0)=F$, also $d=F$ |
-| Kosten für $x_0$ ME | $K(x_0)=\ldots$ |
-| Grenzkosten bei $x_0$ ME | $K'(x_0)=\ldots$ |
+| Kosten für $x_0$ ME | $K(x_0)=\ldots$ |
+| Grenzkosten bei $x_0$ ME | $K'(x_0)=\ldots$ |
 | Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$ | $K^{\prime\prime}(x_0)=0$ |
 | Betriebsminimum bei $x_0$ | $k_v'(x_0)=0$ |
 | kurzfristige Preisuntergrenze $P$ im Betriebsminimum $x_0$ | $k_v(x_0)=P$ |
 | Betriebsoptimum bei $x_0$ | $k'(x_0)=0$ |
 | langfristige Preisuntergrenze $P$ im Betriebsoptimum $x_0$ | $k(x_0)=P$ |
 
-Die Information „Übergang bei 5 ME“ wird so zu $K^{\prime\prime}(5)=0$, also $30a+2b=0$. Für Velotec entstehen vier lineare Gleichungen in $a$, $b$, $c$ und $d$. Das Gleichungssystem wird mit dem Gauß-Algorithmus oder dem Taschenrechner gelöst. Es ergibt sich $K(x)=0{,}5x^3-7{,}5x^2+45x+60$. Zum Schluss lohnt sich eine Probe: Erfüllt die Funktion alle vier Informationen, und ist sie ertragsgesetzlich?
+Die Information „Übergang bei 5 ME“ wird so zu $K^{\prime\prime}(5)=0$, also $30a+2b=0$. Für Velotec entstehen vier lineare Gleichungen in $a$, $b$, $c$ und $d$. Das Gleichungssystem wird mit dem Gauß-Algorithmus oder dem Taschenrechner gelöst. Es ergibt sich $K(x)=0{,}5x^3-7{,}5x^2+45x+60$. Zum Schluss lohnt sich eine Probe: Erfüllt die Funktion alle vier Informationen, und ist sie ertragsgesetzlich?
 
-„Das Betriebsminimum liegt bei 6 ME, also $K'(6)=0$.“ Stimmt das? Nein. Das Betriebsminimum ist die Tiefpunktstelle der variablen Stückkosten, die Bedingung lautet $k_v'(6)=0$. $K'(6)=0$ hieße, dass die Gesamtkosten bei 6 ME eine waagerechte Tangente haben.
+„Das Betriebsminimum liegt bei 6 ME, also $K'(6)=0$.“ Stimmt das? Nein. Das Betriebsminimum ist die Tiefpunktstelle der variablen Stückkosten, die Bedingung lautet $k_v'(6)=0$. $K'(6)=0$ hieße, dass die Gesamtkosten bei 6 ME eine waagerechte Tangente haben.
 
-„Vier Informationen liefern immer genau eine Kostenfunktion.“ Stimmt das? Nicht immer. Wegen $x_w=-\frac{b}{3a}$ und $x_{BM}=-\frac{b}{2a}$ liegt das Betriebsminimum immer beim 1,5-Fachen der Wendestelle. „Übergang bei 5 ME“ und „Betriebsminimum bei 7,5 ME“ sagen dasselbe, die zweite Information liefert keine neue Gleichung.
+„Vier Informationen liefern immer genau eine Kostenfunktion.“ Stimmt das? Nicht immer. Wegen $x_w=-\frac{b}{3a}$ und $x_{BM}=-\frac{b}{2a}$ liegt das Betriebsminimum immer beim 1,5-Fachen der Wendestelle. „Übergang bei 5 ME“ und „Betriebsminimum bei 7,5 ME“ sagen dasselbe, die zweite Information liefert keine neue Gleichung.
 
 {% include check-anker.html nummer="5" %}
 
@@ -330,7 +330,7 @@ $$
 KPU=k_{v,a}(a)=0{,}5a^2-a^2+30=30-\frac{a^2}{2}.
 $$
 
-Für $a=6$ liefert das wieder $x_{BM}=6$ ME und $KPU=12$ GE/ME.
+Für $a=6$ liefert das wieder $x_{BM}=6$ ME und $KPU=12$ GE/ME.
 
 **Einfluss des Parameters.** Die Grafik zeigt die variablen Stückkosten für drei Werte von $a$. Wie bewegt sich der Tiefpunkt, wenn $a$ größer wird?
 
@@ -356,7 +356,7 @@ Für $a=6$ liefert das wieder $x_{BM}=6$ ME und $KPU=12$ GE/ME.
    ydtick=5
 %}
 
-Der Tiefpunkt wandert nach rechts unten: Mit größerem $a$ liegt das Betriebsminimum bei einer größeren Menge, und die kurzfristige Preisuntergrenze sinkt. Das zeigen auch die Terme $x_{BM}=a$ und $KPU=30-\frac{a^2}{2}$. Ebenso steigt das Betriebsoptimum (von etwa 5,6 ME bei $a=4$ auf etwa 7,0 ME bei $a=6$), und die langfristige Preisuntergrenze sinkt (von etwa 31,9 GE/ME auf etwa 19,4 GE/ME).
+Der Tiefpunkt wandert nach rechts unten: Mit größerem $a$ liegt das Betriebsminimum bei einer größeren Menge, und die kurzfristige Preisuntergrenze sinkt. Das zeigen auch die Terme $x_{BM}=a$ und $KPU=30-\frac{a^2}{2}$. Ebenso steigt das Betriebsoptimum (von etwa 5,6 ME bei $a=4$ auf etwa 7,0 ME bei $a=6$), und die langfristige Preisuntergrenze sinkt (von etwa 31,9 GE/ME auf etwa 19,4 GE/ME).
 
 Ob eine Kennzahl überhaupt vom Parameter abhängt, zeigt die Stelle, an der er steht. Steht er nur in den Fixkosten, etwa $K_a(x)=0{,}5x^3-6x^2+30x+a$, enthält $k_v$ ihn nicht: Betriebsminimum und kurzfristige Preisuntergrenze bleiben gleich, nur Betriebsoptimum und langfristige Preisuntergrenze ändern sich. Steht er vor $x$, ändert er $k_v'$ nicht: Das Betriebsminimum bleibt gleich, die Preisuntergrenzen ändern sich.
 
@@ -369,9 +369,9 @@ Ob eine Kennzahl überhaupt vom Parameter abhängt, zeigt die Stelle, an der er 
 | kurzfristige Preisuntergrenze $P$ | $KPU(a)=P$ |
 | Übergang vom degressiven zum progressiven Kostenanstieg bei $x_0$ | $K_a^{\prime\prime}(x_0)=0$ |
 
-Soll das Betriebsminimum zum Beispiel bei 5 ME liegen, folgt aus $x_{BM}=a$ sofort $a=5$.
+Soll das Betriebsminimum zum Beispiel bei 5 ME liegen, folgt aus $x_{BM}=a$ sofort $a=5$.
 
-**Parameterbereich.** Ein Konkurrent bietet Fahrradanhänger für 22 GE/ME an. Für welche Werte von $a$ liegt Velotecs kurzfristige Preisuntergrenze darunter? Zuerst wird die Grenze bestimmt: $30-\frac{a^2}{2}=22$ gilt für $a=4$. Dann wird die Richtung entschieden. Weil die kurzfristige Preisuntergrenze mit wachsendem $a$ sinkt, liegt sie für $a>4$ unter 22 GE/ME. Zusammen mit dem Definitionsbereich gilt das für $4 < a\leq\sqrt{45}$. Ein Testwert bestätigt die Richtung: Für $a=6$ ist $KPU=12<22$.
+**Parameterbereich.** Ein Konkurrent bietet Fahrradanhänger für 22 GE/ME an. Für welche Werte von $a$ liegt Velotecs kurzfristige Preisuntergrenze darunter? Zuerst wird die Grenze bestimmt: $30-\frac{a^2}{2}=22$ gilt für $a=4$. Dann wird die Richtung entschieden. Weil die kurzfristige Preisuntergrenze mit wachsendem $a$ sinkt, liegt sie für $a>4$ unter 22 GE/ME. Zusammen mit dem Definitionsbereich gilt das für $4 < a\leq\sqrt{45}$. Ein Testwert bestätigt die Richtung: Für $a=6$ ist $KPU=12<22$.
 
 Typische Fehler:
 

@@ -44,7 +44,7 @@ karten:
         korrekt: 0
         mischen: false
         hinweis: 'Vergleiche die $x$-Koordinaten der drei Schnittpunkte.'
-        danach: '<p>Sie sinkt von $12$ über $10$ auf $8$ ME, der Gleichgewichtspreis steigt. Der Höchstpreis bleibt gleich.</p><p><strong>Merke:</strong> Liegt der Graph von $p_A$ höher, sinkt die Gleichgewichtsmenge. Liegt der Graph von $p_N$ höher, steigt sie. Der Gleichgewichtspreis steigt in beiden Fällen.</p>'
+        danach: '<p>Sie sinkt von $12$ über $10$ auf $8$ ME, der Gleichgewichtspreis steigt. Der Höchstpreis bleibt gleich.</p><p><strong>Merke:</strong> Liegt der Graph von $p_A$ höher, sinkt die Gleichgewichtsmenge. Liegt der Graph von $p_N$ höher, steigt sie. Der Gleichgewichtspreis steigt in beiden Fällen.</p>'
       - typ: aufdecken
         knopf: 'Und wenn w immer größer wird?'
         text: '<p>Ab $w=40$ startet der Graph von $p_{A,w}$ schon auf der Höhe des Höchstpreises und liegt nirgends unter dem von $p_N$. Dann gibt es <strong>kein Marktgleichgewicht</strong> mehr. Die Grenze liefert die Gleichung</p>$$p_N(0)=p_{A,w}(0)$$<p><strong>Merke:</strong> Ist eine Größe vorgegeben, schreibt man die Bedingung als Gleichung auf und löst sie nach dem Parameter.</p>'
@@ -79,9 +79,9 @@ karten:
       - typ: aufdecken
         frage: '<strong>Gleichgewichtspreis</strong> – $x_G$ in $p_N$ einsetzen.'
         knopf: 'Ergebnis zeigen'
-        text: '<p>Das CAS vereinfacht $p_N(x_G)$ zu</p>$$p_G=\sqrt{40w}$$<p>Probe mit $w=5$: $x_G=5\ln(8)\approx 10{,}40$ ME und $p_G=\sqrt{200}\approx 14{,}14$ GE/ME, das passt zum Bild.</p>'
+        text: '<p>Das CAS vereinfacht $p_N(x_G)$ zu</p>$$p_G=\sqrt{40w}$$<p>Probe mit $w=5$: $x_G=5\ln(8)\approx 10{,}40$ ME und $p_G=\sqrt{200}\approx 14{,}14$ GE/ME, das passt zum Bild.</p>'
       - typ: auswahl
-        frage: 'Für welchen Wert von $w$ beträgt der Gleichgewichtspreis $20$ GE/ME? Welcher Ansatz passt?'
+        frage: 'Für welchen Wert von $w$ beträgt der Gleichgewichtspreis $20$ GE/ME? Welcher Ansatz passt?'
         optionen:
           - '$\sqrt{40w}=20$'
           - '$w\cdot e^{0{,}1\cdot 20}=20$'
@@ -138,7 +138,7 @@ karten:
         hinweis: 'Welcher Graph liegt höher, wenn $w$ wächst: der von $p_A$ oder der von $p_N$?'
         danach: '<p>Der Graph von $p_{N,w}$ liegt höher, der Schnittpunkt rückt nach rechts oben. Gleichgewichtsmenge und Gleichgewichtspreis steigen.</p>'
       - typ: eingabe
-        frage: 'Für welchen Wert von $w$ beträgt die Gleichgewichtsmenge $6$ ME? Der Ansatz steht schon da: $$p_{N,w}(6)=p_A(6)$$'
+        frage: 'Für welchen Wert von $w$ beträgt die Gleichgewichtsmenge $6$ ME? Der Ansatz steht schon da: $$p_{N,w}(6)=p_A(6)$$'
         felder:
           - { label: '$w=$', loesung: 40 }
         hinweis: 'Für $x$ die $6$ einsetzen: $-18+w=22$.'
@@ -147,7 +147,7 @@ karten:
         felder:
           - { label: '$w=$', loesung: 10 }
         hinweis: 'An der Grenze ist der Höchstpreis gleich dem Mindestangebotspreis: $p_{N,w}(0)=p_A(0)$.'
-        danach: '<p>Für $w&lt;10$ liegt der Höchstpreis unter dem Mindestangebotspreis $10$ GE/ME, die Graphen schneiden sich nicht.</p>'
+        danach: '<p>Für $w&lt;10$ liegt der Höchstpreis unter dem Mindestangebotspreis $10$ GE/ME, die Graphen schneiden sich nicht.</p>'
 
   - phase: mitmachen
     titel: 'Rente als Term – du rechnest'

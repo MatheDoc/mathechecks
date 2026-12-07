@@ -16,7 +16,7 @@ permalink: /lernbereiche/finanzmathematik/rentenrechnung/skript.html
 
 ## Einführung
 
-Jonas spart für sein erstes Auto: Fünf Jahre lang legt er jedes Jahr 1 200 € auf ein Konto, das mit 2,5 % verzinst wird. Anders als in der Zinseszinsrechnung gibt es hier nicht eine Einmalzahlung, sondern mehrere gleich hohe Zahlungen in gleichen Zeitabständen – in der Finanzmathematik heißt eine solche Zahlungsfolge **Rente**, die einzelne Zahlung **Rate** $r$. Hier wird ausschließlich mit jährlichen Zahlungen und jährlicher Verzinsung gerechnet.
+Jonas spart für sein erstes Auto: Fünf Jahre lang legt er jedes Jahr 1 200 € auf ein Konto, das mit 2,5 % verzinst wird. Anders als in der Zinseszinsrechnung gibt es hier nicht eine Einmalzahlung, sondern mehrere gleich hohe Zahlungen in gleichen Zeitabständen – in der Finanzmathematik heißt eine solche Zahlungsfolge **Rente**, die einzelne Zahlung **Rate** $r$. Hier wird ausschließlich mit jährlichen Zahlungen und jährlicher Verzinsung gerechnet.
 
 Zwei Dinge muss Jonas mit seiner Bank klären:
 
@@ -62,7 +62,7 @@ $$
 R_n = \frac{r \cdot (q^n - 1)}{q - 1}
 $$
 
-Für Jonas: $R_5 = \frac{1\,200 \cdot (1{,}025^5 - 1)}{0{,}025} \approx 6\,307{,}59$ € – dasselbe Ergebnis wie oben, aber in einem Schritt.
+Für Jonas: $R_5 = \frac{1\,200 \cdot (1{,}025^5 - 1)}{0{,}025} \approx 6\,307{,}59$ € – dasselbe Ergebnis wie oben, aber in einem Schritt.
 
 Zahlt Jonas **vorschüssig**, also jeweils am Jahresanfang, wird jede Rate genau ein Jahr länger verzinst als im nachschüssigen Fall. Der gesamte Endwert ist deshalb um den Faktor $q$ größer:
 
@@ -70,7 +70,7 @@ $$
 \overline{R}_n = \frac{r \cdot q \cdot (q^n - 1)}{q - 1}
 $$
 
-Für Jonas: $\overline{R}_5 = 6\,307{,}59 \cdot 1{,}025 \approx 6\,465{,}28$ €. Die frühere Zahlung bringt ihm also rund 158 € mehr.
+Für Jonas: $\overline{R}_5 = 6\,307{,}59 \cdot 1{,}025 \approx 6\,465{,}28$ €. Die frühere Zahlung bringt ihm also rund 158 € mehr.
 
 Beim Rechnen werden die bekannten Werte eingesetzt und anschließend nach der verbleibenden Größe aufgelöst – nach $r$ durch Division, nach $n$ über $q^n$ und den Logarithmus. Eine Umformung nach $q$ wird nicht behandelt.
 
@@ -78,13 +78,13 @@ Beim Rechnen werden die bekannten Werte eingesetzt und anschließend nach der ve
 
 ### Rentenbarwert
 
-Jonas' Tante macht ein Angebot: Statt dass er fünf Jahre lang spart, gibt sie ihm heute einmalig 5 600 €. Ist das mehr oder weniger wert als sein Sparplan? Um das zu vergleichen, wird gefragt, welcher Betrag heute angelegt werden müsste, damit daraus alle fünf Raten gezahlt werden könnten – das ist der **Rentenbarwert**. Dazu muss der Rentenendwert nur auf den Zeitpunkt $0$ abgezinst werden, genau wie eine Einmalzahlung mit der Zinseszinsformel:
+Jonas' Tante macht ein Angebot: Statt dass er fünf Jahre lang spart, gibt sie ihm heute einmalig 5 600 €. Ist das mehr oder weniger wert als sein Sparplan? Um das zu vergleichen, wird gefragt, welcher Betrag heute angelegt werden müsste, damit daraus alle fünf Raten gezahlt werden könnten – das ist der **Rentenbarwert**. Dazu muss der Rentenendwert nur auf den Zeitpunkt $0$ abgezinst werden, genau wie eine Einmalzahlung mit der Zinseszinsformel:
 
 $$
 R_0 = \frac{R_n}{q^n} = \frac{r \cdot (q^n - 1)}{q^n \cdot (q - 1)}
 $$
 
-Für Jonas' nachschüssigen Sparplan: $R_0 = \frac{6\,307{,}59}{1{,}025^5} \approx 5\,574{,}99$ €. Das Angebot der Tante (5 600 €) ist also geringfügig mehr wert.
+Für Jonas' nachschüssigen Sparplan: $R_0 = \frac{6\,307{,}59}{1{,}025^5} \approx 5\,574{,}99$ €. Das Angebot der Tante (5 600 €) ist also geringfügig mehr wert.
 
 Für die vorschüssige Rente wird entsprechend $\overline{R}_n$ abgezinst:
 
@@ -92,7 +92,7 @@ $$
 \overline{R}_0 = \frac{\overline{R}_n}{q^n} = \frac{r \cdot q \cdot (q^n - 1)}{q^n \cdot (q - 1)}
 $$
 
-Zahlt Jonas vorschüssig, ist sein Sparplan $\overline{R}_0 \approx 5\,714{,}37$ € wert – dann liegt er vor dem Angebot der Tante. Der Zahlungszeitpunkt entscheidet hier also über die Antwort.
+Zahlt Jonas vorschüssig, ist sein Sparplan $\overline{R}_0 \approx 5\,714{,}37$ € wert – dann liegt er vor dem Angebot der Tante. Der Zahlungszeitpunkt entscheidet hier also über die Antwort.
 
 Der Barwert unterscheidet sich vom Endwert nur durch den zusätzlichen Faktor $q^n$ im Nenner. Ist $n$ gesucht, wird die Gleichung zunächst mit $q^n$ multipliziert, damit $q^n$ nur noch an einer Stelle steht.
 
@@ -115,7 +115,7 @@ Drei Fragen sind zu klären:
 2. Zu welchem Zeitpunkt wird bewertet? Guthaben am Ende → Endwert, heute nötiger oder angelegter Betrag → Barwert.
 3. Welche Größe ist gesucht: der End- oder Barwert, die Rate $r$ oder die Laufzeit $n$?
 
-Bei Jonas könnte zum Beispiel gefragt sein, wie lange er 1 200 € nachschüssig einzahlen muss, bis 10 000 € zusammen sind: Aus $10\,000 = \frac{1\,200 \cdot (1{,}025^n - 1)}{0{,}025}$ folgt $1{,}025^n \approx 1{,}2083$ und $n \approx 7{,}66$ – also erst im achten Jahr.
+Bei Jonas könnte zum Beispiel gefragt sein, wie lange er 1 200 € nachschüssig einzahlen muss, bis 10 000 € zusammen sind: Aus $10\,000 = \frac{1\,200 \cdot (1{,}025^n - 1)}{0{,}025}$ folgt $1{,}025^n \approx 1{,}2083$ und $n \approx 7{,}66$ – also erst im achten Jahr.
 
 {% include check-anker.html nummer="3" %}
 
@@ -123,7 +123,7 @@ Bei Jonas könnte zum Beispiel gefragt sein, wie lange er 1 200 € nachschüssi
 
 ### Kapitalauf- und -abbau
 
-Jonas hat bereits 800 € auf dem Konto, bevor er mit den Einzahlungen beginnt. Dieses Startkapital wächst fünf Jahre lang mit Zinseszins, während gleichzeitig die Raten dazukommen. Beide Anteile werden getrennt bewertet und addiert – Zinseszins- und Rentenendwertformel werden kombiniert:
+Jonas hat bereits 800 € auf dem Konto, bevor er mit den Einzahlungen beginnt. Dieses Startkapital wächst fünf Jahre lang mit Zinseszins, während gleichzeitig die Raten dazukommen. Beide Anteile werden getrennt bewertet und addiert – Zinseszins- und Rentenendwertformel werden kombiniert:
 
 $$
 E_n = K_0 \cdot q^n \pm R_n
@@ -131,7 +131,7 @@ E_n = K_0 \cdot q^n \pm R_n
 \overline{E}_n = K_0 \cdot q^n \pm \overline{R}_n
 $$
 
-Für Jonas (nachschüssig): $E_5 = 800 \cdot 1{,}025^5 + 6\,307{,}59 \approx 905{,}13 + 6\,307{,}59 = 7\,212{,}72$ €.
+Für Jonas (nachschüssig): $E_5 = 800 \cdot 1{,}025^5 + 6\,307{,}59 \approx 905{,}13 + 6\,307{,}59 = 7\,212{,}72$ €.
 
 Einzahlungen erhöhen das Kapital ($+$, **Kapitalaufbau**), Entnahmen verringern es ($-$, **Kapitalabbau**) – etwa wenn Jonas später aus dem angesparten Betrag jährlich einen festen Betrag für Versicherung und Wartung entnimmt. Ist $n$ gesucht, wird $q^n$ ausgeklammert und anschließend logarithmiert.
 
@@ -141,7 +141,7 @@ Einzahlungen erhöhen das Kapital ($+$, **Kapitalaufbau**), Entnahmen verringern
 
 Typische Fragen sind „Wie hoch ist das Guthaben nach $n$ Jahren?“ oder „Wie lange reicht das Kapital bei jährlicher Entnahme?“ (Kapitalabbau mit $E_n = 0$). Entscheidend ist, die Kombination zu erkennen: ein Startkapital *und* regelmäßige Zahlungen.
 
-Angenommen, Jonas lässt seine 7 212,72 € nach den fünf Jahren auf dem Konto und entnimmt jeweils am Jahresende 1 000 € für Versicherung und Wartung seines Autos. Wie lange reicht das Geld? Gesucht ist $n$ mit $E_n = 0$:
+Angenommen, Jonas lässt seine 7 212,72 € nach den fünf Jahren auf dem Konto und entnimmt jeweils am Jahresende 1 000 € für Versicherung und Wartung seines Autos. Wie lange reicht das Geld? Gesucht ist $n$ mit $E_n = 0$:
 
 $$
 0 = 7\,212{,}72 \cdot 1{,}025^n - \frac{1\,000 \cdot (1{,}025^n - 1)}{0{,}025}
@@ -157,9 +157,9 @@ Ausklammern von $1{,}025^n$ liefert $1{,}025^n \approx 1{,}22$ und $n \approx 8{
 
 Die Tante überlegt es sich noch einmal und stellt Jonas drei Varianten zur Wahl:
 
-- A: 5 600 € sofort.
-- B: 2 500 € sofort und 3 500 € in drei Jahren.
-- C: Fünf Jahre lang jeweils am Jahresende 1 200 € (sie übernimmt also seinen Sparplan).
+- A: 5 600 € sofort.
+- B: 2 500 € sofort und 3 500 € in drei Jahren.
+- C: Fünf Jahre lang jeweils am Jahresende 1 200 € (sie übernimmt also seinen Sparplan).
 
 Angebote aus Einmalzahlungen und Renten werden verglichen, indem alle Zahlungen auf denselben Zeitpunkt bezogen werden – meist den Barwert. Einmalzahlungen werden mit $q^n$ abgezinst, Renten über den Rentenbarwert bewertet:
 
@@ -169,8 +169,8 @@ B_B = 2\,500 + \frac{3\,500}{1{,}025^3} \approx 5\,750{,}10\,\text{€}, \qquad
 B_C = R_0 \approx 5\,574{,}99\,\text{€}.
 $$
 
-Als Empfänger wählt Jonas das Angebot mit dem höchsten Barwert, also B – obwohl C mit insgesamt 6 000 € die größte Summe verspricht.
+Als Empfänger wählt Jonas das Angebot mit dem höchsten Barwert, also B – obwohl C mit insgesamt 6 000 € die größte Summe verspricht.
 
-Beginnt eine Rente erst später, wird ihr Rentenbarwert zunächst auf den Zeitpunkt vor der ersten Rate bezogen und anschließend zusätzlich abgezinst. Würde die Tante die fünf Raten erst ab dem Ende des dritten Jahres zahlen, läge der Rentenbarwert am Ende des zweiten Jahres; heute wäre Angebot C dann nur noch $\frac{5\,574{,}99}{1{,}025^2} \approx 5\,306{,}36$ € wert.
+Beginnt eine Rente erst später, wird ihr Rentenbarwert zunächst auf den Zeitpunkt vor der ersten Rate bezogen und anschließend zusätzlich abgezinst. Würde die Tante die fünf Raten erst ab dem Ende des dritten Jahres zahlen, läge der Rentenbarwert am Ende des zweiten Jahres; heute wäre Angebot C dann nur noch $\frac{5\,574{,}99}{1{,}025^2} \approx 5\,306{,}36$ € wert.
 
 {% include check-anker.html nummer="6" %}

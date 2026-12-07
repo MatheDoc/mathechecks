@@ -6,26 +6,26 @@
 # Alle Zahlen per Python-Skript nachgerechnet.
 
 check_id: stochastik__zufallsgroessen__02
-abschluss: '<p>Im Training bekommst du eine Verteilung mit fünf Werten und den Erwartungswert $E(X)$ (auf 4 Nachkommastellen angegeben). Gesucht ist $\sigma(X)$, auf <strong>4 Nachkommastellen</strong> gerundet.</p><p><strong>Drei Dinge für die Eingabe:</strong></p><ul><li>Bei negativem $E(X)$ wird aus $x_i-E(X)$ ein „Minus minus“, z. B. $-3-(-0{,}4)=-2{,}6$. Setze $E(X)$ in Klammern.</li><li>Tippe den ganzen Term mit Wurzel in einem Zug in den Taschenrechner und runde erst am Ende.</li><li>Vergiss weder das Quadrat noch die Wurzel.</li></ul>'
+abschluss: '<p>Im Training bekommst du eine Verteilung mit fünf Werten und den Erwartungswert $E(X)$ (auf 4 Nachkommastellen angegeben). Gesucht ist $\sigma(X)$, auf <strong>4 Nachkommastellen</strong> gerundet.</p><p><strong>Drei Dinge für die Eingabe:</strong></p><ul><li>Bei negativem $E(X)$ wird aus $x_i-E(X)$ ein „Minus minus“, z. B. $-3-(-0{,}4)=-2{,}6$. Setze $E(X)$ in Klammern.</li><li>Tippe den ganzen Term mit Wurzel in einem Zug in den Taschenrechner und runde erst am Ende.</li><li>Vergiss weder das Quadrat noch die Wurzel.</li></ul>'
 karten:
 
   # ── Phase A: Idee ──────────────────────────────────────────
   - phase: orientierung
     titel: 'Gleicher Erwartungswert, andere Streuung'
-    text: '<p>Zwei Münzspiele: Du wirfst eine Münze, bei Kopf gewinnst du, bei Zahl verlierst du. $X$ ist dein Gewinn in Euro.</p><ul><li>Spiel A: Gewinn $-1$ € oder $1$ €</li><li>Spiel B: Gewinn $-10$ € oder $10$ €</li></ul><p>Beide Ausgänge haben die Wahrscheinlichkeit $0{,}5$, und bei beiden Spielen ist $E(X)=0$. Im Mittel gewinnst du also bei keinem Spiel etwas. Trotzdem sind die Spiele sehr verschieden: Bei Spiel B geht es um viel mehr Geld.</p>'
+    text: '<p>Zwei Münzspiele: Du wirfst eine Münze, bei Kopf gewinnst du, bei Zahl verlierst du. $X$ ist dein Gewinn in Euro.</p><ul><li>Spiel A: Gewinn $-1$ € oder $1$ €</li><li>Spiel B: Gewinn $-10$ € oder $10$ €</li></ul><p>Beide Ausgänge haben die Wahrscheinlichkeit $0{,}5$, und bei beiden Spielen ist $E(X)=0$. Im Mittel gewinnst du also bei keinem Spiel etwas. Trotzdem sind die Spiele sehr verschieden: Bei Spiel B geht es um viel mehr Geld.</p>'
     visual:
       typ: liste
       titel: 'Spiel A und Spiel B'
       eintraege:
-        - { id: a, text: 'Spiel A: Gewinn $\pm 1$ €', gleichung: '$E(X)=0$', erledigt: true }
-        - { id: b, text: 'Spiel B: Gewinn $\pm 10$ €', gleichung: '$E(X)=0$', erledigt: true }
+        - { id: a, text: 'Spiel A: Gewinn $\pm 1$ €', gleichung: '$E(X)=0$', erledigt: true }
+        - { id: b, text: 'Spiel B: Gewinn $\pm 10$ €', gleichung: '$E(X)=0$', erledigt: true }
         - { id: sa, text: 'Streuung von A', gleichung: '$\sigma(X)=1$' }
         - { id: sb, text: 'Streuung von B', gleichung: '$\sigma(X)=10$' }
     schritte:
       - typ: aufdecken
         frage: 'Der Erwartungswert verrät nicht, wie stark die Werte schwanken. Dafür gibt es eine zweite Kennzahl.'
         knopf: 'Standardabweichung zeigen'
-        text: '<p>Bei Spiel A liegen die Gewinne $1$ € von $E(X)=0$ entfernt, bei Spiel B $10$ €. Diese Streuung misst die <strong>Standardabweichung</strong> $\sigma(X)$ (lies: Sigma von $X$): Sie gibt an, wie weit die Werte typischerweise vom Erwartungswert entfernt liegen.</p><p>Hier ist $\sigma(X)=1$ bei A und $\sigma(X)=10$ bei B. Je größer $\sigma$, desto stärker streuen die Werte.</p>'
+        text: '<p>Bei Spiel A liegen die Gewinne $1$ € von $E(X)=0$ entfernt, bei Spiel B $10$ €. Diese Streuung misst die <strong>Standardabweichung</strong> $\sigma(X)$ (lies: Sigma von $X$): Sie gibt an, wie weit die Werte typischerweise vom Erwartungswert entfernt liegen.</p><p>Hier ist $\sigma(X)=1$ bei A und $\sigma(X)=10$ bei B. Je größer $\sigma$, desto stärker streuen die Werte.</p>'
         zeige: { eintraege: [sa, sb] }
 
   - phase: orientierung

@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Idee ─────────────────────────────────────────
   - phase: orientierung
     titel: 'Gewinn ist der Abstand von Erlös und Kosten'
-    text: '<p>Ein Unternehmen verkauft sein Produkt zum Marktpreis. Das Diagramm zeigt Erlös $E$, Kosten $K$ und Gewinn $G=E-K$ bis zur Kapazitätsgrenze von $13$ ME.</p>'
+    text: '<p>Ein Unternehmen verkauft sein Produkt zum Marktpreis. Das Diagramm zeigt Erlös $E$, Kosten $K$ und Gewinn $G=E-K$ bis zur Kapazitätsgrenze von $13$ ME.</p>'
     visual:
       typ: graph
       funktionen:
@@ -73,21 +73,21 @@ karten:
       - typ: auswahl
         frage: 'Der Hochpunkt von $G$ liegt bei etwa $(8{,}16\mid 96{,}16)$. Wie hoch ist der <strong>maximale Gewinn</strong>?'
         optionen:
-          - '$96{,}16$ GE'
-          - '$8{,}16$ GE'
-          - '$8{,}16$ ME'
+          - '$96{,}16$ GE'
+          - '$8{,}16$ GE'
+          - '$8{,}16$ ME'
         korrekt: 0
         hinweis: 'Ein Gewinn ist ein Betrag in GE, also der $y$-Wert.'
-        danach: '<p>Die gewinnmaximale Menge ist der $x$-Wert: $8{,}16$ ME.</p>'
+        danach: '<p>Die gewinnmaximale Menge ist der $x$-Wert: $8{,}16$ ME.</p>'
       - typ: aufdecken
         frage: '<strong>Übergang vom degressiven zum progressiven Kostenwachstum</strong>'
         knopf: 'Ablesen'
-        text: '<p>Wendepunkt von $K$: Bis $4$ ME wird $K$ flacher, danach steiler. $x_w=4$ ME.</p>'
+        text: '<p>Wendepunkt von $K$: Bis $4$ ME wird $K$ flacher, danach steiler. $x_w=4$ ME.</p>'
         zeige: { punkte: [w] }
       - typ: aufdecken
         frage: '<strong>Marktpreis und maximaler Erlös</strong> – $p$ ist nicht eingezeichnet.'
         knopf: 'Ablesen'
-        text: '<p>Der Marktpreis ist die Steigung der Erlösgeraden: $E(1)=32$, also $p=32$ GE/ME.</p><p>$E$ steigt immer weiter, der größte Erlös liegt an der Kapazitätsgrenze: $E(13)=416$ GE.</p>'
+        text: '<p>Der Marktpreis ist die Steigung der Erlösgeraden: $E(1)=32$, also $p=32$ GE/ME.</p><p>$E$ steigt immer weiter, der größte Erlös liegt an der Kapazitätsgrenze: $E(13)=416$ GE.</p>'
         zeige: { punkte: [e1, emax] }
 
   - phase: vormachen
@@ -117,7 +117,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>An $p$:</strong> Höchstpreis und Sättigungsmenge'
         knopf: 'Ablesen'
-        text: '<p>$y$-Achsenabschnitt von $p$: Höchstpreis $108$ GE/ME. Nullstelle von $p$: Sättigungsmenge $13{,}5$ ME.</p>'
+        text: '<p>$y$-Achsenabschnitt von $p$: Höchstpreis $108$ GE/ME. Nullstelle von $p$: Sättigungsmenge $13{,}5$ ME.</p>'
         zeige: { punkte: [ph, sm] }
       - typ: auswahl
         frage: 'Im Monopol hat $E$ einen Hochpunkt. Schau ihn dir an: Liegt das Erlösmaximum bei derselben Menge wie das Gewinnmaximum?'
@@ -127,7 +127,7 @@ karten:
           - 'Nein, das Erlösmaximum liegt weiter links.'
         korrekt: 0
         hinweis: 'Vergleiche die $x$-Werte der Hochpunkte von $E$ und $G$.'
-        danach: '<p>Erlösmaximum bei $(6{,}75\mid 364{,}5)$, Gewinnmaximum bei $(6\mid 240)$. Nach $6$ ME steigen die Kosten stärker als der Erlös.</p>'
+        danach: '<p>Erlösmaximum bei $(6{,}75\mid 364{,}5)$, Gewinnmaximum bei $(6\mid 240)$. Nach $6$ ME steigen die Kosten stärker als der Erlös.</p>'
         zeige: { punkte: [emax, gmax] }
 
   # ── Phase C: Mitmachen ────────────────────────────────────
@@ -148,7 +148,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Neues Polypol – jetzt liest du ab'
-    text: '<p>Ein anderes Unternehmen im Polypol, Kapazitätsgrenze $12$ ME.</p>'
+    text: '<p>Ein anderes Unternehmen im Polypol, Kapazitätsgrenze $12$ ME.</p>'
     visual:
       typ: graph
       funktionen:
@@ -178,4 +178,4 @@ karten:
         felder:
           - { label: '$p\approx$', loesung: 40, toleranz: 2, einheit: 'GE/ME', zeige: { punkte: [e1] } }
         hinweis: 'Lies $E(10)$ ab und teile durch $10$, oder lies $E(1)$ ab.'
-        danach: '<p>$E(10)=400$, also $p=40$ GE/ME.</p>'
+        danach: '<p>$E(10)=400$, also $p=40$ GE/ME.</p>'

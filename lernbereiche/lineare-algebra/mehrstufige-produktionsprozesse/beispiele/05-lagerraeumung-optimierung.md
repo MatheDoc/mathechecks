@@ -33,7 +33,7 @@ $$
 m_1 = 50 + 2 \cdot 15 = 80
 $$
 
-Es können maximal **80 ME** von E1 produziert werden.
+Es können maximal **80 ME** von E1 produziert werden.
 
 **Frage:** Bestimmen Sie die minimalen variablen Kosten.
 
@@ -53,4 +53,4 @@ $$
 K_v = 2300 - 35 \cdot 15 = 1775
 $$
 
-Die minimalen variablen Kosten betragen **1775 GE**.
+Die minimalen variablen Kosten betragen **1775 GE**.

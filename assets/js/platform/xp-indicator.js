@@ -110,10 +110,10 @@ function renderPopover(root, data) {
   popover.innerHTML = `
     <div class="topbar-xp-popover__head">
       <strong>Stufe ${level}</strong>
-      <span>${formatInt(data.totalXp)} XP</span>
+      <span>${formatInt(data.totalXp)}\u00a0XP</span>
     </div>
     <div class="topbar-xp-popover__bar" aria-hidden="true"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
-    <p class="topbar-xp-popover__hint">Noch ${formatInt(remaining)} XP bis Stufe ${level + 1}</p>
+    <p class="topbar-xp-popover__hint">Noch ${formatInt(remaining)}\u00a0XP bis Stufe ${level + 1}</p>
     <p class="topbar-xp-popover__title">So gibt es XP <span>deine XP</span></p>
     <ul class="topbar-xp-popover__rules">${ruleItems}</ul>
     <p class="topbar-xp-popover__note">
@@ -135,7 +135,7 @@ function render(root, data) {
   if (levelNode) levelNode.textContent = String(level);
 
   const summaryNode = root.querySelector("summary");
-  const label = `Stufe ${level} · ${formatInt(total)} XP · noch ${formatInt(remaining)} XP bis Stufe ${level + 1}`;
+  const label = `Stufe ${level} · ${formatInt(total)}\u00a0XP · noch ${formatInt(remaining)}\u00a0XP bis Stufe ${level + 1}`;
   summaryNode?.setAttribute("aria-label", label);
   summaryNode?.setAttribute("title", label);
   renderPopover(root, data);

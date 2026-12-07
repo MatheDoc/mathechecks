@@ -2,9 +2,9 @@
   {
     "einleitung": "Ein Papierhersteller stellt die Kartonagen K1, K2, K3 und K4 her. Das Lager der Faserstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}28-2t\\\\50-2t\\\\78+5t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,14] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}10&6&6&13\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}28&13&30&34\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von K4 genau 9 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von K4 genau 9 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von K4 dreimal so viele ME produziert werden wie von K1.",
-      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1081 GE betragen."
+      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1081 GE betragen."
     ],
     "antworten": [
       "{1:NUMERICAL:=9:0}",
@@ -15,9 +15,9 @@
   {
     "einleitung": "Ein Bootshersteller stellt die Schlauchboote S1, S2, S3 und S4 her. Das Lager der Kunststoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}19-t\\\\23-t\\\\54+t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,19] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}7&10&13&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}15&34&20&20\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von S1 genau 12 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von S1 genau 12 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von S2 doppelt so viele ME produziert werden wie von S1.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 922 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 922 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=7:0}",
@@ -28,9 +28,9 @@
   {
     "einleitung": "Ein Textilunternehmen stellt die Stoffe S1, S2, S3 und S4 her. Das Lager der Fasern soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}90-3t\\\\106-4t\\\\44-2t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,22] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&7&14&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}35&14&28&27\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von S2 genau 58 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von S2 genau 58 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von S1 dreimal so viele ME produziert werden wie von S4.",
-      "Bestimmen Sie \\( t \\) so, dass der Erlös 3586 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Erlös 3586 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=12:0}",
@@ -41,9 +41,9 @@
   {
     "einleitung": "Ein Kosmetikhersteller stellt die Cremes C1, C2, C3 und C4 her. Das Lager der Pflanzenextrakte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}40+4t\\\\48-3t\\\\74-3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,16] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}13&7&6&11\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}35&27&17&29\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von C4 genau 5 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von C4 genau 5 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von C1 dreimal so viele ME produziert werden wie von C3.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2745 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2745 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0}",
@@ -54,9 +54,9 @@
   {
     "einleitung": "Eine Großbäckerei stellt die Brote B1, B2, B3 und B4 her. Das Lager der Mehlsorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}55+5t\\\\68-3t\\\\36-3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,12] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&15&9&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}16&28&32&43\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von B4 genau 8 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von B4 genau 8 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von B3 dreimal so viele ME produziert werden wie von B4.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2053 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2053 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=8:0}",
@@ -67,9 +67,9 @@
   {
     "einleitung": "Ein Sportartikelhersteller stellt die Trikots T1, T2, T3 und T4 her. Das Lager der Garne soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}84-4t\\\\58-2t\\\\23+3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,21] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}10&5&7&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}17&29&27&43\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von T1 genau 32 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von T1 genau 32 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von T1 doppelt so viele ME produziert werden wie von T4.",
-      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1231 GE betragen."
+      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1231 GE betragen."
     ],
     "antworten": [
       "{1:NUMERICAL:=13:0}",
@@ -80,9 +80,9 @@
   {
     "einleitung": "Ein Möbelhersteller stellt die Schränke S1, S2, S3 und S4 her. Das Lager der Hölzer soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}69-4t\\\\17-t\\\\53-t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,17] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&3&13&12\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}21&12&30&24\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von S3 genau 51 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von S3 genau 51 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von S3 dreimal so viele ME produziert werden wie von S1.",
-      "Bestimmen Sie \\( t \\) so, dass der Erlös 1917 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Erlös 1917 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=2:0}",
@@ -93,9 +93,9 @@
   {
     "einleitung": "Ein Teehersteller stellt die Teesorten T1, T2, T3 und T4 her. Das Lager der Kräuter soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}40-4t\\\\41-2t\\\\32-t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,10] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}3&10&13&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}11&15&33&40\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von T1 genau 32 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von T1 genau 32 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von T3 dreimal so viele ME produziert werden wie von T1.",
-      "Bestimmen Sie \\( t \\) so, dass der Erlös 2044 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Erlös 2044 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=2:0}",
@@ -106,9 +106,9 @@
   {
     "einleitung": "Ein Kofferhersteller stellt die Koffer K1, K2, K3 und K4 her. Das Lager der Granulate soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}52-4t\\\\52-t\\\\89-4t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,13] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}12&4&3&6\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}17&34&11&31\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von K2 genau 43 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von K2 genau 43 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von K4 dreimal so viele ME produziert werden wie von K1.",
-      "Bestimmen Sie \\( t \\) so, dass der Erlös 3516 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Erlös 3516 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=9:0}",
@@ -119,9 +119,9 @@
   {
     "einleitung": "Ein Spielwarenhersteller stellt die Sets S1, S2, S3 und S4 her. Das Lager der Bausteine soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}50-2t\\\\62-t\\\\18+4t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,25] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&10&14&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}30&27&22&19\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von S4 genau 22 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von S4 genau 22 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von S4 doppelt so viele ME produziert werden wie von S1.",
-      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1242 GE betragen."
+      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1242 GE betragen."
     ],
     "antworten": [
       "{1:NUMERICAL:=22:0}",
@@ -132,9 +132,9 @@
   {
     "einleitung": "Ein Pharmaunternehmen stellt die Tabletten T1, T2, T3 und T4 her. Das Lager der Wirkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}48-4t\\\\63+3t\\\\21+3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,12] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}14&15&14&2\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}27&24&34&14\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von T2 genau 69 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von T2 genau 69 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von T1 doppelt so viele ME produziert werden wie von T4.",
-      "Bestimmen Sie \\( t \\) so, dass der Erlös 4162 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Erlös 4162 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=2:0}",
@@ -145,9 +145,9 @@
   {
     "einleitung": "Ein Safthersteller stellt die Smoothies S1, S2, S3 und S4 her. Das Lager der Früchte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}79+2t\\\\56-4t\\\\59-3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,14] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}3&8&7&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}13&25&18&10\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von S4 genau 12 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von S4 genau 12 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von S2 dreimal so viele ME produziert werden wie von S4.",
-      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1012 GE betragen."
+      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 1012 GE betragen."
     ],
     "antworten": [
       "{1:NUMERICAL:=12:0}",
@@ -158,9 +158,9 @@
   {
     "einleitung": "Eine Schokoladenfabrik stellt die Tafeln T1, T2, T3 und T4 her. Das Lager der Kakaosorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}69-3t\\\\49-t\\\\75-2t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,23] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}3&15&8&6\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}14&27&31&16\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von T4 genau 7 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von T4 genau 7 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von T3 dreimal so viele ME produziert werden wie von T4.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2424 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2424 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=7:0}",
@@ -171,9 +171,9 @@
   {
     "einleitung": "Ein Müslihersteller stellt die Müslis M1, M2, M3 und M4 her. Das Lager der Getreidesorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}79-2t\\\\26-t\\\\42-2t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,21] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}8&13&2&11\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}33&19&30&38\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von M4 genau 14 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von M4 genau 14 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von M2 dreimal so viele ME produziert werden wie von M3.",
-      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 922 GE betragen."
+      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 922 GE betragen."
     ],
     "antworten": [
       "{1:NUMERICAL:=14:0}",
@@ -184,9 +184,9 @@
   {
     "einleitung": "Ein Farbenhersteller stellt die Lacke L1, L2, L3 und L4 her. Das Lager der Pigmente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}33-3t\\\\10-t\\\\45-3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,10] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}15&2&2&3\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}40&19&8&13\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von L2 genau 1 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von L2 genau 1 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von L3 doppelt so viele ME produziert werden wie von L1.",
-      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 505 GE betragen."
+      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 505 GE betragen."
     ],
     "antworten": [
       "{1:NUMERICAL:=9:0}",
@@ -197,9 +197,9 @@
   {
     "einleitung": "Ein Elektronikhersteller stellt die Steuergeräte S1, S2, S3 und S4 her. Das Lager der Bauelemente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}63+t\\\\76-4t\\\\62+t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,19] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}8&3&9&10\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}38&20&32&28\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von S3 genau 70 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von S3 genau 70 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von S3 doppelt so viele ME produziert werden wie von S2.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 4620 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 4620 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=8:0}",
@@ -210,9 +210,9 @@
   {
     "einleitung": "Ein Tierfutterhersteller stellt die Futtersorten F1, F2, F3 und F4 her. Das Lager der Nährstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}16-t\\\\53+4t\\\\38+t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,16] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}14&10&5&2\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}37&22&31&19\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von F2 genau 57 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von F2 genau 57 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von F4 dreimal so viele ME produziert werden wie von F1.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2672 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 2672 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=1:0}",
@@ -223,9 +223,9 @@
   {
     "einleitung": "Ein Düngemittelhersteller stellt die Dünger D1, D2, D3 und D4 her. Das Lager der Nährsalze soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}110-3t\\\\122-4t\\\\96-4t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,24] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}13&5&12&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}39&22&39&25\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von D4 genau 23 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von D4 genau 23 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von D1 doppelt so viele ME produziert werden wie von D4.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 6311 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 6311 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=23:0}",
@@ -236,9 +236,9 @@
   {
     "einleitung": "Ein Fahrradhersteller stellt die Fahrräder F1, F2, F3 und F4 her. Das Lager der Werkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}52-3t\\\\28-2t\\\\59-3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,14] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}11&12&4&9\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}27&20&13&39\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von F3 genau 41 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von F3 genau 41 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von F1 doppelt so viele ME produziert werden wie von F2.",
-      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 964 GE betragen."
+      "Bestimmen Sie \\( t \\) so, dass die variablen Kosten 964 GE betragen."
     ],
     "antworten": [
       "{1:NUMERICAL:=6:0}",
@@ -249,9 +249,9 @@
   {
     "einleitung": "Ein Getränkehersteller stellt die Limonaden L1, L2, L3 und L4 her. Das Lager der Aromen soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}16+5t\\\\44+3t\\\\72-3t\\\\t\\end{matrix}\\right) \\) mit \\( t \\in [0;\\,24] \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&7&6&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}23&20&18&16\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie \\( t \\) so, dass von L1 genau 36 ME produziert werden.",
+      "Bestimmen Sie \\( t \\) so, dass von L1 genau 36 ME produziert werden.",
       "Bestimmen Sie \\( t \\) so, dass von L3 dreimal so viele ME produziert werden wie von L4.",
-      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 1932 GE beträgt."
+      "Bestimmen Sie \\( t \\) so, dass der Deckungsbeitrag 1932 GE beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0}",

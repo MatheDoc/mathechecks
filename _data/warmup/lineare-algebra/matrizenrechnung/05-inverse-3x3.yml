@@ -119,7 +119,7 @@ karten:
           - { label: '$\mid$', loesung: -1, aria: 'rechts 1' }
           - { loesung: -1, aria: 'rechts 2' }
           - { loesung: 1, aria: 'rechts 3' }
-        hinweis: 'Im Bild: rechts in $III$ steht $(-2\;\;0\;\;1)$, rechts in $II$ $(-1\;\;1\;\;0)$. Spaltenweise abziehen, z. B. $-2-(-1)$.'
+        hinweis: 'Im Bild: rechts in $III$ steht $(-2\;\;0\;\;1)$, rechts in $II$ $(-1\;\;1\;\;0)$. Spaltenweise abziehen, z. B. $-2-(-1)$.'
         zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, -1, 1, 0], [0, 0, 1, -1, -1, 1]], ops: ['', '', '$III-II$'], zeilen: [2] }
       - typ: eingabe
         frage: 'Erzeuge jetzt die Nullen über der Diagonalen. Wie lautet die erste Zeile von $A^{-1}$?'

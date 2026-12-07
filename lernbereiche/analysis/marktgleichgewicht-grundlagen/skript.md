@@ -32,7 +32,7 @@ $$
 
 Je höher der Preis, desto mehr Helme lohnt es sich herzustellen: $p_A$ ist monoton steigend.
 
-Dabei ist $x$ die Anzahl der Helme und $p_N(x)$ bzw. $p_A(x)$ der Preis pro Helm in €. So bedeutet $p_N(1000)=240$: Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt. In Aufgaben werden Mengen oft allgemein in Mengeneinheiten (ME) und Beträge in Geldeinheiten (GE) angegeben, Preise dann in GE/ME. Hier ist einfach 1 ME = 1 Helm und 1 GE = 1 €. Mengen und Preise sind nie negativ. Die Funktionen werden deshalb nur für $x\geq 0$ und nur dort betrachtet, wo ihre Werte nicht negativ sind.
+Dabei ist $x$ die Anzahl der Helme und $p_N(x)$ bzw. $p_A(x)$ der Preis pro Helm in €. So bedeutet $p_N(1000)=240$: Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt. In Aufgaben werden Mengen oft allgemein in Mengeneinheiten (ME) und Beträge in Geldeinheiten (GE) angegeben, Preise dann in GE/ME. Hier ist einfach 1 ME = 1 Helm und 1 GE = 1 €. Mengen und Preise sind nie negativ. Die Funktionen werden deshalb nur für $x\geq 0$ und nur dort betrachtet, wo ihre Werte nicht negativ sind.
 
 ## Marktgleichgewicht
 
@@ -62,9 +62,9 @@ Das Widget zeigt den Helmmarkt. Mit den Reglern verschiebst du die Kennzahlen, a
 
 {% include widgets/widget-marktgleichgewicht.html id="mg-graphisch" ph=360 xs=3000 pm=40 m=0.04 xmax=5000 ymax=500 einheit_x="Helme" einheit_p="€" einheit_u="€" xachse="Menge x in Helmen" yachse="Preis p in €" %}
 
-Im Ausgangszustand schneiden sich die Geraden bei $x_G=2000$ und $p_G=120$: Es werden 2 000 Helme zu je 120 € verkauft. Steigt der Höchstpreis, verschiebt sich die Nachfragegerade nach oben, und Gleichgewichtsmenge und Gleichgewichtspreis steigen beide. Steigt der Mindestangebotspreis, verschiebt sich die Angebotsgerade nach oben: Der Preis steigt, die Menge sinkt. Liegt der Mindestangebotspreis über dem Höchstpreis, verlangen die Produzenten mehr, als irgendein Konsument zahlen will, und es kommt kein Handel zustande.
+Im Ausgangszustand schneiden sich die Geraden bei $x_G=2000$ und $p_G=120$: Es werden 2 000 Helme zu je 120 € verkauft. Steigt der Höchstpreis, verschiebt sich die Nachfragegerade nach oben, und Gleichgewichtsmenge und Gleichgewichtspreis steigen beide. Steigt der Mindestangebotspreis, verschiebt sich die Angebotsgerade nach oben: Der Preis steigt, die Menge sinkt. Liegt der Mindestangebotspreis über dem Höchstpreis, verlangen die Produzenten mehr, als irgendein Konsument zahlen will, und es kommt kein Handel zustande.
 
-Der **Umsatz im Marktgleichgewicht** ist Menge mal Preis, $U_G=x_G\cdot p_G$. Im Graphen ist er die Fläche des Rechtecks zwischen den Achsen und dem Gleichgewichtspunkt. Beim Helmmarkt sind das $2000\cdot 120=240\,000$ €. Das ist zugleich der Erlös aller Produzenten zusammen.
+Der **Umsatz im Marktgleichgewicht** ist Menge mal Preis, $U_G=x_G\cdot p_G$. Im Graphen ist er die Fläche des Rechtecks zwischen den Achsen und dem Gleichgewichtspunkt. Beim Helmmarkt sind das $2000\cdot 120=240\,000$ €. Das ist zugleich der Erlös aller Produzenten zusammen.
 
 Typische Fehler beim Ablesen:
 
@@ -80,16 +80,16 @@ Aus dem Graphen lassen sich die Kennzahlen nur ungefähr ablesen. Mit den Funkti
 
 | Kennzahl | Ansatz | beim Helmmarkt |
 |---|---|---|
-| Höchstpreis $p_H$ | $p_N(0)$ berechnen | $360$ € |
+| Höchstpreis $p_H$ | $p_N(0)$ berechnen | $360$ € |
 | Sättigungsmenge $x_S$ | $p_N(x)=0$ nach $x$ lösen | $3000$ Helme |
-| Mindestangebotspreis $p_M$ | $p_A(0)$ berechnen | $40$ € |
+| Mindestangebotspreis $p_M$ | $p_A(0)$ berechnen | $40$ € |
 | Gleichgewichtsmenge $x_G$ | $p_N(x)=p_A(x)$ nach $x$ lösen | $2000$ Helme |
-| Gleichgewichtspreis $p_G$ | $x_G$ in $p_N$ oder $p_A$ einsetzen | $120$ € |
-| Umsatz $U_G$ | $x_G\cdot p_G$ berechnen | $240\,000$ € |
+| Gleichgewichtspreis $p_G$ | $x_G$ in $p_N$ oder $p_A$ einsetzen | $120$ € |
+| Umsatz $U_G$ | $x_G\cdot p_G$ berechnen | $240\,000$ € |
 
 Bei linearen Funktionen genügen dafür lineare Gleichungen. Beim Gleichgewicht werden die beiden Terme gleichgesetzt, weil im Schnittpunkt beide Funktionen denselben Preis liefern. Den Gleichgewichtspreis darf man in $p_N$ oder in $p_A$ berechnen, beide ergeben denselben Wert. Das ist zugleich eine Probe: Beim Helmmarkt gilt $p_N(2000)=p_A(2000)=120$.
 
-Ein Ergebnis wird immer mit Einheit und im Sachzusammenhang angegeben. „$x_S=3000$“ allein reicht nicht. Gemeint ist: Selbst wenn Helme verschenkt würden, würden höchstens 3 000 Helme nachgefragt.
+Ein Ergebnis wird immer mit Einheit und im Sachzusammenhang angegeben. „$x_S=3000$“ allein reicht nicht. Gemeint ist: Selbst wenn Helme verschenkt würden, würden höchstens 3 000 Helme nachgefragt.
 
 „Der Höchstpreis ist der höchste Preis, den die Produzenten verlangen.“ Stimmt das? Nein. Der Höchstpreis gehört zur Nachfrage: Es ist der Preis, ab dem kein Konsument mehr kauft. Die Produzenten würden zu diesem Preis gern verkaufen, finden aber keine Käufer.
 
@@ -107,16 +107,16 @@ Greift der Staat in den Markt ein und legt einen Preis fest, bildet sich kein Ma
 
 ### Nachfrage- und Angebotsüberschuss bestimmen
 
-Angenommen, die Politik will Fahrradhelme für alle erschwinglich machen und legt für den Helmmarkt einen Preis von $P=90$ € pro Helm fest. Das liegt unter dem Gleichgewichtspreis von $120$ €. Was schätzt du: Werden zu diesem Preis mehr Helme gekauft oder verkauft?
+Angenommen, die Politik will Fahrradhelme für alle erschwinglich machen und legt für den Helmmarkt einen Preis von $P=90$ € pro Helm fest. Das liegt unter dem Gleichgewichtspreis von $120$ €. Was schätzt du: Werden zu diesem Preis mehr Helme gekauft oder verkauft?
 
 Zu einem festgelegten Preis $P$ gehören zwei verschiedene Mengen:
 
 - Die **nachgefragte Menge** $x_N$ ist die Lösung von $p_N(x)=P$. So viel wollen die Konsumenten zu diesem Preis kaufen.
 - Die **angebotene Menge** $x_A$ ist die Lösung von $p_A(x)=P$. So viel wollen die Produzenten zu diesem Preis verkaufen.
 
-Im Diagramm schneidet die waagerechte Gerade $p=P$ die beiden Graphen an verschiedenen Stellen. Beim Helmmarkt werden zum Preis von $90$ € $x_N=2250$ Helme nachgefragt, aber nur $x_A=1250$ Helme angeboten. Der günstige Preis lockt mehr Käufer an, aber weniger Hersteller lohnt sich die Produktion. Es entsteht ein **Nachfrageüberschuss** von $x_N-x_A=1000$ Helmen. Verkauft werden können nur die angebotenen 1 250 Helme, 1 000 Kaufwünsche bleiben offen.
+Im Diagramm schneidet die waagerechte Gerade $p=P$ die beiden Graphen an verschiedenen Stellen. Beim Helmmarkt werden zum Preis von $90$ € $x_N=2250$ Helme nachgefragt, aber nur $x_A=1250$ Helme angeboten. Der günstige Preis lockt mehr Käufer an, aber weniger Hersteller lohnt sich die Produktion. Es entsteht ein **Nachfrageüberschuss** von $x_N-x_A=1000$ Helmen. Verkauft werden können nur die angebotenen 1 250 Helme, 1 000 Kaufwünsche bleiben offen.
 
-Liegt der festgelegte Preis über dem Gleichgewichtspreis, ist es umgekehrt. Bei $P=180$ € würden $3500$ Helme angeboten, aber nur $1500$ nachgefragt: ein **Angebotsüberschuss** von $x_A-x_N=2000$ Helmen. Solche Mindestpreise kommen zum Beispiel bei Agrarprodukten vor.
+Liegt der festgelegte Preis über dem Gleichgewichtspreis, ist es umgekehrt. Bei $P=180$ € würden $3500$ Helme angeboten, aber nur $1500$ nachgefragt: ein **Angebotsüberschuss** von $x_A-x_N=2000$ Helmen. Solche Mindestpreise kommen zum Beispiel bei Agrarprodukten vor.
 
 Probiere es im Widget aus. Der Regler $P$ stellt den festgelegten Preis ein, die orange Strecke auf der Preisgeraden ist der Überschuss.
 
@@ -129,9 +129,9 @@ Probiere es im Widget aus. Der Regler $P$ stellt den festgelegten Preis ein, die
 
 Der Überschuss verschwindet genau beim Gleichgewichtspreis, denn dort sind angebotene und nachgefragte Menge gleich. Daraus ergibt sich eine einfache Regel: Ein Preis unter $p_G$ führt zu einem Nachfrageüberschuss, ein Preis über $p_G$ zu einem Angebotsüberschuss. Liegt $P$ über dem Höchstpreis, kauft niemand, die nachgefragte Menge ist dann $0$.
 
-„Bei einem Nachfrageüberschuss wird mehr verkauft als im Gleichgewicht.“ Stimmt das? Nein. Verkauft wird höchstens, was angeboten wird. Beim Helmmarkt sind das bei $P=90$ nur 1 250 statt 2 000 Helme im Gleichgewicht.
+„Bei einem Nachfrageüberschuss wird mehr verkauft als im Gleichgewicht.“ Stimmt das? Nein. Verkauft wird höchstens, was angeboten wird. Beim Helmmarkt sind das bei $P=90$ nur 1 250 statt 2 000 Helme im Gleichgewicht.
 
-Deshalb bestimmt immer die kleinere der beiden Mengen den **tatsächlichen Umsatz**: Gehandelt wird nur, was angeboten *und* nachgefragt wird. Bei $P=90$ sind das $1250\cdot 90=112\,500$ € statt $240\,000$ € im Gleichgewicht. Bei $P=180$ werden nur $1500$ Helme verkauft, der Umsatz beträgt $1500\cdot 180=270\,000$ €. Er ist hier sogar höher als im Gleichgewicht, aber 2 000 angebotene Helme bleiben liegen.
+Deshalb bestimmt immer die kleinere der beiden Mengen den **tatsächlichen Umsatz**: Gehandelt wird nur, was angeboten *und* nachgefragt wird. Bei $P=90$ sind das $1250\cdot 90=112\,500$ € statt $240\,000$ € im Gleichgewicht. Bei $P=180$ werden nur $1500$ Helme verkauft, der Umsatz beträgt $1500\cdot 180=270\,000$ €. Er ist hier sogar höher als im Gleichgewicht, aber 2 000 angebotene Helme bleiben liegen.
 
 Typische Fehler:
 

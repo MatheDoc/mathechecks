@@ -15,11 +15,11 @@ G(x)&=-0{,}5x^3+6x^2+2x-48
 \end{align*}
 $$
 
-mit einer Kapazitätsgrenze von 13 ME.
+mit einer Kapazitätsgrenze von 13 ME.
 
 - Marktpreis
 
-    Der Marktpreis ist der konstante Wert von $p$: Er beträgt 32 GE.
+    Der Marktpreis ist der konstante Wert von $p$: Er beträgt 32 GE.
 
 - Maximaler Erlös
 
@@ -29,7 +29,7 @@ mit einer Kapazitätsgrenze von 13 ME.
     E(13) = 32 \cdot 13 = 416
     $$
 
-    Der maximale Erlös beträgt 416 GE.
+    Der maximale Erlös beträgt 416 GE.
 
 - Übergang vom degressiven zum progressiven Kostenwachstum
 
@@ -42,7 +42,7 @@ mit einer Kapazitätsgrenze von 13 ME.
     \end{align*}
     $$
 
-    Der Übergang vom degressiven zum progressiven Kostenwachstum liegt bei 4 ME.
+    Der Übergang vom degressiven zum progressiven Kostenwachstum liegt bei 4 ME.
 
 - Gewinnschwelle und Gewinngrenze
 
@@ -55,7 +55,7 @@ mit einer Kapazitätsgrenze von 13 ME.
     \end{align*}
     $$
 
-    Die Gewinnschwelle liegt bei 3,06 ME, die Gewinngrenze bei 11,63 ME.
+    Die Gewinnschwelle liegt bei 3,06 ME, die Gewinngrenze bei 11,63 ME.
 
 - Gewinnmaximale Menge
 
@@ -69,7 +69,7 @@ mit einer Kapazitätsgrenze von 13 ME.
     \end{align*}
     $$
 
-    Die gewinnmaximale Menge beträgt 8,16 ME. Sie liegt unterhalb der Kapazitätsgrenze.
+    Die gewinnmaximale Menge beträgt 8,16 ME. Sie liegt unterhalb der Kapazitätsgrenze.
 
 - Maximaler Gewinn
 
@@ -77,7 +77,7 @@ mit einer Kapazitätsgrenze von 13 ME.
     G(8{,}16)\approx 96{,}16
     $$
 
-    Der maximale Gewinn beträgt 96,16 GE.
+    Der maximale Gewinn beträgt 96,16 GE.
 
 ## Angebotsmonopol
 
@@ -91,7 +91,7 @@ G(x)&=-0{,}5x^3-2x^2+78x-48
 \end{align*}
 $$
 
-Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert bei 4 ME, da $K$ gleich bleibt.
+Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert bei 4 ME, da $K$ gleich bleibt.
 
 - Höchstpreis
 
@@ -99,7 +99,7 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
     p(0) = 108
     $$
 
-    Der Höchstpreis beträgt 108 GE.
+    Der Höchstpreis beträgt 108 GE.
 
 - Sättigungsmenge
 
@@ -107,7 +107,7 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
     -8x+108=0 \Rightarrow x=13{,}5
     $$
 
-    Die Sättigungsmenge beträgt 13,5 ME.
+    Die Sättigungsmenge beträgt 13,5 ME.
 
 - Erlösmaximale Menge
 
@@ -120,7 +120,7 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
     \end{align*}
     $$
 
-    Die erlösmaximale Menge beträgt 6,75 ME.
+    Die erlösmaximale Menge beträgt 6,75 ME.
 
 - Maximaler Erlös
 
@@ -128,7 +128,7 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
     E(6{,}75)=-8\cdot6{,}75^2+108\cdot6{,}75=364{,}5
     $$
 
-    Der maximale Erlös beträgt 364,5 GE.
+    Der maximale Erlös beträgt 364,5 GE.
 
 - Gewinnschwelle, Gewinngrenze, gewinnmaximale Menge und maximaler Gewinn
 
@@ -143,4 +143,4 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
     \end{align*}
     $$
 
-    Die Gewinnschwelle liegt bei 0,63 ME, die Gewinngrenze bei 10,27 ME. Die gewinnmaximale Menge beträgt 6 ME, der maximale Gewinn 240 GE.
+    Die Gewinnschwelle liegt bei 0,63 ME, die Gewinngrenze bei 10,27 ME. Die gewinnmaximale Menge beträgt 6 ME, der maximale Gewinn 240 GE.

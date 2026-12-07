@@ -6,9 +6,9 @@
             "fehler": ["Die Darlehenssumme ist gegeben", "Die Laufzeit ist gegeben", "Es ist nicht nach einem Zeitpunkt gefragt"]
         },
         {
-            "frage": "„Welche Darlehenssumme ist bei einer jährlichen Belastung von 8 000 € möglich?“ Welche Größe ist gesucht?",
+            "frage": "„Welche Darlehenssumme ist bei einer jährlichen Belastung von 8 000 € möglich?“ Welche Größe ist gesucht?",
             "antworten": ["\\(K_0\\)", "\\(A\\)", "\\(n\\)", "\\(RK_k\\)"],
-            "fehler": ["8 000 € ist die gegebene Annuität", "Die Laufzeit steht im Text", "Es geht nicht um einen Zwischenstand"]
+            "fehler": ["8 000 € ist die gegebene Annuität", "Die Laufzeit steht im Text", "Es geht nicht um einen Zwischenstand"]
         },
         {
             "frage": "„Nach wie vielen Jahren ist das Darlehen getilgt?“ Welche Größe ist gesucht?",
@@ -31,9 +31,9 @@
             "fehler": ["Die Restschuldformel setzt k voraus", "Die Annuitätenformel ist nach n schwer aufzulösen", "Es geht um ein Darlehen"]
         },
         {
-            "frage": "Ein Darlehen von 50 000 € zu 4 % soll mit 2 000 € jährlich getilgt werden. Was ist das Problem?",
+            "frage": "Ein Darlehen von 50 000 € zu 4 % soll mit 2 000 € jährlich getilgt werden. Was ist das Problem?",
             "antworten": ["Die Annuität deckt genau die Zinsen, die Schuld sinkt nie", "Die Annuität ist zu hoch", "Es gibt kein Problem", "Der Zinssatz ist zu niedrig"],
-            "fehler": ["Die Annuität ist zu niedrig", "Die Zinsen im ersten Jahr betragen 2 000 €, es bleibt nichts zur Tilgung", "Der Zinssatz ist nicht das Problem"]
+            "fehler": ["Die Annuität ist zu niedrig", "Die Zinsen im ersten Jahr betragen 2 000 €, es bleibt nichts zur Tilgung", "Der Zinssatz ist nicht das Problem"]
         },
         {
             "frage": "Was ist ein Signalwort für die Annuität im Aufgabentext?",
@@ -46,8 +46,8 @@
             "fehler": ["Nach 15 Annuitäten bleibt eine kleine Restschuld", "Die 16. Zahlung ist nur eine Restzahlung", "Nicht-ganzzahlige Laufzeiten sind sinnvoll interpretierbar"]
         },
         {
-            "frage": "Ein Darlehen über 100 000 € wird mit 15 Annuitäten von je 9 000 € zurückgezahlt. Wie viel Zinsen werden insgesamt gezahlt?",
-            "antworten": ["\\(35\\,000\\) €", "\\(135\\,000\\) €", "\\(9\\,000\\) €", "\\(6\\,667\\) €"],
+            "frage": "Ein Darlehen über 100 000 € wird mit 15 Annuitäten von je 9 000 € zurückgezahlt. Wie viel Zinsen werden insgesamt gezahlt?",
+            "antworten": ["\\(35\\,000\\) €", "\\(135\\,000\\) €", "\\(9\\,000\\) €", "\\(6\\,667\\) €"],
             "fehler": ["Das ist die Gesamtzahlung, die Darlehenssumme muss abgezogen werden", "Das ist eine einzelne Annuität", "Darlehenssumme durch Laufzeit geteilt, das ist keine Zinsgröße"]
         }
     ]

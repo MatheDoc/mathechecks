@@ -11,12 +11,12 @@
             "fehler": ["Beide reellen Grenzen nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
         },
         {
-            "frage": "Es ist \\(\\mu=7{,}5\\). Wie groß ist der Radius einer relativen \\(10\\%\\)-Umgebung?",
+            "frage": "Es ist \\(\\mu=7{,}5\\). Wie groß ist der Radius einer relativen \\(10\\,\\%\\)-Umgebung?",
             "antworten": ["\\(0{,}75\\)","\\(0{,}10\\)","\\(7{,}5\\)","\\(75\\)"],
             "fehler": ["Prozentsatz ohne Multiplikation mit \\(\\mu\\) übernommen","Erwartungswert statt Anteil gewählt","Prozentangabe ohne Division durch 100 multipliziert"]
         },
         {
-            "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen bei \\(\\mu=7{,}5\\) und höchstens \\(10\\%\\) Abweichung?",
+            "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen bei \\(\\mu=7{,}5\\) und höchstens \\(10\\,\\%\\) Abweichung?",
             "antworten": ["\\(7\\leq X\\leq8\\)","\\(6\\leq X\\leq9\\)","\\(7\\leq X\\leq9\\)","\\(6\\leq X\\leq8\\)"],
             "fehler": ["Reelle Grenzen 6,75 und 8,25 nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
         },

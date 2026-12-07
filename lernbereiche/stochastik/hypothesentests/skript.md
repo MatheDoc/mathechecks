@@ -16,11 +16,11 @@ permalink: /lernbereiche/stochastik/hypothesentests/skript.html
 
 ## Einführung
 
-Laut langjähriger Erfahrung und nach Meinung der Schüler beträgt der Anteil der Schüler, die verspätet zum Unterricht erscheinen, 10 %. Eine Lehrerin vermutet nun, dass sich dieser Anteil erhöht hat.
+Laut langjähriger Erfahrung und nach Meinung der Schüler beträgt der Anteil der Schüler, die verspätet zum Unterricht erscheinen, 10 %. Eine Lehrerin vermutet nun, dass sich dieser Anteil erhöht hat.
 
-Sie beobachtet eine Stichprobe von 50 Schülern und stellt fest, dass 6 davon verspätet erscheinen. Das sind mehr als 10 %, was die Vermutung der Lehrerin zu bestätigen scheint. Allerdings könnte diese Abweichung auch rein zufällig sein: Beträgt der Anteil weiterhin 10 %, kommen unter 50 Schülern im Mittel $50\cdot 0{,}1=5$ zu spät, mal ein paar mehr, mal ein paar weniger.
+Sie beobachtet eine Stichprobe von 50 Schülern und stellt fest, dass 6 davon verspätet erscheinen. Das sind mehr als 10 %, was die Vermutung der Lehrerin zu bestätigen scheint. Allerdings könnte diese Abweichung auch rein zufällig sein: Beträgt der Anteil weiterhin 10 %, kommen unter 50 Schülern im Mittel $50\cdot 0{,}1=5$ zu spät, mal ein paar mehr, mal ein paar weniger.
 
-Was nun? Die Lehrerin könnte die Zahlen in ihrem Sinne interpretieren und behaupten, dass mehr als 10 % der Schüler zu spät kommen. Die Schüler wiederum könnten argumentieren, dass eine solche geringe Abweichung keine Beweiskraft habe.
+Was nun? Die Lehrerin könnte die Zahlen in ihrem Sinne interpretieren und behaupten, dass mehr als 10 % der Schüler zu spät kommen. Die Schüler wiederum könnten argumentieren, dass eine solche geringe Abweichung keine Beweiskraft habe.
 
 Vor solchen Fragen steht man häufig: Eine Vermutung (Hypothese) über eine Grundgesamtheit soll überprüft werden, etwa ob ein neues pädagogisches Konzept dazu führt, dass mehr Lernende das Klassenziel erreichen, oder ob ein neuer Algorithmus Hassrede zuverlässiger erkennt als das bisherige Verfahren. In der Praxis ist es häufig aus zeitlichen, organisatorischen oder finanziellen Gründen nicht möglich, alle Elemente einer Grundgesamtheit vollständig zu untersuchen (Vollerhebung). Stattdessen wird eine Stichprobe herangezogen, um auf die Grundgesamtheit zu schließen. Dieses Vorgehen bezeichnet man als **Hypothesentest**.
 
@@ -28,13 +28,13 @@ Damit die Ergebnisse eines Hypothesentests verlässlich und aussagekräftig sind
 
 - Die Stichprobe muss repräsentativ sein – also zufällig gezogen, unverzerrt und typisch für die Gesamtgruppe.
 - Der Stichprobenumfang muss groß genug sein, damit zufällige Schwankungen möglichst gering bleiben.
-- Die Fragestellung muss eindeutig entscheidbar sein, in der Regel im Sinne einer Ja/Nein-Aussage, z. B. „Stimmt die Behauptung?“ oder „Hat sich etwas verändert?“
+- Die Fragestellung muss eindeutig entscheidbar sein, in der Regel im Sinne einer Ja/Nein-Aussage, z. B. „Stimmt die Behauptung?“ oder „Hat sich etwas verändert?“
 
-Das grundlegende Ziel eines Hypothesentests besteht darin, zu prüfen, ob die beobachteten Daten mit einer vorher aufgestellten Behauptung über die Grundgesamtheit vereinbar sind. Im Beispiel ist die Testgröße die Anzahl $X$ der verspäteten Schüler unter $n=50$. Beträgt der Anteil 10 %, ist $X$ binomialverteilt mit $n=50$ und $p=0{,}1$.
+Das grundlegende Ziel eines Hypothesentests besteht darin, zu prüfen, ob die beobachteten Daten mit einer vorher aufgestellten Behauptung über die Grundgesamtheit vereinbar sind. Im Beispiel ist die Testgröße die Anzahl $X$ der verspäteten Schüler unter $n=50$. Beträgt der Anteil 10 %, ist $X$ binomialverteilt mit $n=50$ und $p=0{,}1$.
 
 **Erst das Verfahren, dann die Daten:** Ein Hypothesentest soll standardisiert, objektiv und reproduzierbar sein. Vor der Datenerhebung muss genau definiert werden, bei welchem Beobachtungsergebnis welche Entscheidung getroffen wird. Im Beispiel könnten sich Lehrerin und Schüler **vorab** auf folgende Regel einigen:
 
-„Wenn mehr als 7 von 50 Schülern zu spät kommen, wird angenommen, dass der Anteil verspäteter Schüler über 10 % liegt. Andernfalls wird weiterhin davon ausgegangen, dass der Anteil 10 % beträgt.“
+„Wenn mehr als 7 von 50 Schülern zu spät kommen, wird angenommen, dass der Anteil verspäteter Schüler über 10 % liegt. Andernfalls wird weiterhin davon ausgegangen, dass der Anteil 10 % beträgt.“
 
 Erst **nachdem** diese Regel festgelegt wurde, wird die Datenerhebung durchgeführt. Das Ergebnis wird anschließend nach der vorher definierten Regel interpretiert – unabhängig von persönlichen Meinungen oder Interessen.
 
@@ -58,7 +58,7 @@ Um auf Basis eines Stichprobenergebnisses eine Entscheidung zu treffen, wird ein
 
 In der Stichprobe kamen 6 Schüler verspätet. Da $6$ im Annahmebereich liegt, wird die Nullhypothese beibehalten. Bewiesen ist sie damit nicht: Das Ergebnis reicht nur nicht aus, um sie zu verwerfen.
 
-Liegt der Ablehnungsbereich wie hier am oberen Ende, sprechen wir von einem **rechtsseitigen** Test: Die Gegenhypothese vermutet einen größeren Anteil als die Nullhypothese (z. B. $H_1: p>0{,}1$). Liegt er am unteren Ende, handelt es sich um einen **linksseitigen** Test, die Gegenhypothese vermutet einen kleineren Anteil (z. B. $H_1: p<0{,}1$). Wird $H_0$ laut Entscheidungsregel bei „höchstens $k$ Treffern“ verworfen, ist der Test also linksseitig, bei „mindestens $k$ Treffern“ rechtsseitig.
+Liegt der Ablehnungsbereich wie hier am oberen Ende, sprechen wir von einem **rechtsseitigen** Test: Die Gegenhypothese vermutet einen größeren Anteil als die Nullhypothese (z. B. $H_1: p>0{,}1$). Liegt er am unteren Ende, handelt es sich um einen **linksseitigen** Test, die Gegenhypothese vermutet einen kleineren Anteil (z. B. $H_1: p<0{,}1$). Wird $H_0$ laut Entscheidungsregel bei „höchstens $k$ Treffern“ verworfen, ist der Test also linksseitig, bei „mindestens $k$ Treffern“ rechtsseitig.
 
 **Zwei Arten von Fehlern:** Je nachdem, welches Ergebnis die Stichprobe liefert, behalten wir $H_0$ bei oder verwerfen sie zugunsten von $H_1$. Dabei kann es zu zwei Arten von Fehlern kommen:
 
@@ -69,14 +69,14 @@ Liegt der Ablehnungsbereich wie hier am oberen Ende, sprechen wir von einem **re
 
 Im Sachzusammenhang:
 
-- Fehler 1. Art: Man entscheidet sich dafür, dass mehr als 10 % der Schüler zu spät kommen, obwohl der Anteil in Wirklichkeit nicht gestiegen ist.
-- Fehler 2. Art: Man bleibt dabei, dass 10 % der Schüler zu spät kommen, obwohl der Anteil in Wirklichkeit höher ist.
+- Fehler 1. Art: Man entscheidet sich dafür, dass mehr als 10 % der Schüler zu spät kommen, obwohl der Anteil in Wirklichkeit nicht gestiegen ist.
+- Fehler 2. Art: Man bleibt dabei, dass 10 % der Schüler zu spät kommen, obwohl der Anteil in Wirklichkeit höher ist.
 
-Oft werden die Fehler nicht beim Namen genannt, sondern beschrieben: „die Wahrscheinlichkeit, dass die Lehrerin von einem gestiegenen Anteil ausgeht, obwohl er unverändert 10 % beträgt“ meint den Fehler 1. Art.
+Oft werden die Fehler nicht beim Namen genannt, sondern beschrieben: „die Wahrscheinlichkeit, dass die Lehrerin von einem gestiegenen Anteil ausgeht, obwohl er unverändert 10 % beträgt“ meint den Fehler 1. Art.
 
-**Wahrscheinlichkeiten der Fehler:** Ein Fehler 1. Art tritt ein, wenn die Nullhypothese wahr ist, das Ergebnis aber im Ablehnungsbereich liegt. Seine Wahrscheinlichkeit wird deshalb mit $p_0=0{,}1$ berechnet: $P(X\geq 8)\approx 0{,}1221$. Für kleinere Anteile als 10 % wäre sie noch kleiner, mit $p_0$ erhält man also den ungünstigsten Fall.
+**Wahrscheinlichkeiten der Fehler:** Ein Fehler 1. Art tritt ein, wenn die Nullhypothese wahr ist, das Ergebnis aber im Ablehnungsbereich liegt. Seine Wahrscheinlichkeit wird deshalb mit $p_0=0{,}1$ berechnet: $P(X\geq 8)\approx 0{,}1221$. Für kleinere Anteile als 10 % wäre sie noch kleiner, mit $p_0$ erhält man also den ungünstigsten Fall.
 
-Ein Fehler 2. Art tritt ein, wenn die Gegenhypothese wahr ist, das Ergebnis aber im Annahmebereich liegt. Seine Wahrscheinlichkeit ist zu Beginn eines Hypothesentests typischerweise nicht bekannt, denn dazu müsste man wissen, welcher konkrete Wert des Parameters unter der Gegenhypothese tatsächlich vorliegt. Die Gegenhypothese legt meist nur eine Richtung fest (z. B. $p>0{,}1$), nicht einen bestimmten Wert. Ist dieser Wert jedoch aus anderen Gründen bekannt oder plausibel annehmbar, lässt sich der Fehler 2. Art berechnen. Angenommen, der tatsächliche Anteil verspäteter Schüler liegt bei $p_1=0{,}2$: Dann ist die Wahrscheinlichkeit, trotzdem im Annahmebereich zu landen, $P(X\leq 7)\approx 0{,}1904$, berechnet mit $p=0{,}2$.
+Ein Fehler 2. Art tritt ein, wenn die Gegenhypothese wahr ist, das Ergebnis aber im Annahmebereich liegt. Seine Wahrscheinlichkeit ist zu Beginn eines Hypothesentests typischerweise nicht bekannt, denn dazu müsste man wissen, welcher konkrete Wert des Parameters unter der Gegenhypothese tatsächlich vorliegt. Die Gegenhypothese legt meist nur eine Richtung fest (z. B. $p>0{,}1$), nicht einen bestimmten Wert. Ist dieser Wert jedoch aus anderen Gründen bekannt oder plausibel annehmbar, lässt sich der Fehler 2. Art berechnen. Angenommen, der tatsächliche Anteil verspäteter Schüler liegt bei $p_1=0{,}2$: Dann ist die Wahrscheinlichkeit, trotzdem im Annahmebereich zu landen, $P(X\leq 7)\approx 0{,}1904$, berechnet mit $p=0{,}2$.
 
 Kurz: Fehler 1. Art = Ablehnungsbereich, berechnet mit $p_0$. Fehler 2. Art = Annahmebereich, berechnet mit $p_1$.
 
@@ -109,7 +109,7 @@ Wo der Ablehnungsbereich liegt, hängt von der Testrichtung ab:
 
 Die Wahrscheinlichkeiten werden dabei jeweils mit dem Wert $p_0$ der Nullhypothese berechnet.
 
-Für die Lehrerin mit $n=50$, $p_0=0{,}1$ und $\alpha=5\,\%$ ergibt sich $\overline{A}=\\{10,11,\ldots,50\\}$ mit $P(X\geq 10)\approx 0{,}0245$, denn bei $k=9$ wäre $P(X\geq 9)\approx 0{,}0579$ schon zu groß. Die vereinbarte Regel „ab 8“ hält das Signifikanzniveau von 5 % also nicht ein: Ihr Fehler 1. Art hat die Wahrscheinlichkeit $0{,}1221$.
+Für die Lehrerin mit $n=50$, $p_0=0{,}1$ und $\alpha=5\,\%$ ergibt sich $\overline{A}=\\{10,11,\ldots,50\\}$ mit $P(X\geq 10)\approx 0{,}0245$, denn bei $k=9$ wäre $P(X\geq 9)\approx 0{,}0579$ schon zu groß. Die vereinbarte Regel „ab 8“ hält das Signifikanzniveau von 5 % also nicht ein: Ihr Fehler 1. Art hat die Wahrscheinlichkeit $0{,}1221$.
 
 Typische Fehler:
 
@@ -125,8 +125,8 @@ Bisher waren Stichprobenumfang, Wahrscheinlichkeit und Entscheidungsregel bekann
 
 **Ansatz:** Die Gleichung wird genauso aufgestellt wie beim Berechnen der Fehlerwahrscheinlichkeit, nur ist jetzt ein Parameter unbekannt:
 
-- Fehler 1. Art gegeben: Wahrscheinlichkeit des Ablehnungsbereichs mit $p_0$, z. B. rechtsseitig $P(X\geq k)=\alpha$.
-- Fehler 2. Art gegeben: Wahrscheinlichkeit des Annahmebereichs mit $p_1$, z. B. rechtsseitig $P(X\leq k-1)=\beta$.
+- Fehler 1. Art gegeben: Wahrscheinlichkeit des Ablehnungsbereichs mit $p_0$, z. B. rechtsseitig $P(X\geq k)=\alpha$.
+- Fehler 2. Art gegeben: Wahrscheinlichkeit des Annahmebereichs mit $p_1$, z. B. rechtsseitig $P(X\leq k-1)=\beta$.
 
 Unbekannt ist dann $p$ (also $p_0$ oder $p_1$) oder der Stichprobenumfang $n$. Nach diesen Parametern lässt sich die Gleichung nicht umformen. Wir bestimmen sie deshalb durch **Probieren** mit dem Rechner: $p$ in Schritten von $0{,}01$, $n$ in Einerschritten.
 
@@ -136,7 +136,7 @@ Unbekannt ist dann $p$ (also $p_0$ oder $p_1$) oder der Stichprobenumfang $n$. N
 |---|---|---|---|
 | $P(X\geq 8)$ | $0{,}0768$ | $0{,}1221$ | $0{,}1793$ |
 
-Ist die Wahrscheinlichkeit für den Fehler 1. Art mit $0{,}1221$ gegeben, gehört dazu also $p_0=0{,}1$. Ebenso lässt sich fragen, ab welchem tatsächlichen Anteil ein Anstieg mit hoher Wahrscheinlichkeit erkannt wird: Die Wahrscheinlichkeit für den Fehler 2. Art $P(X\leq 7)$ liegt erst ab $p_1=0{,}23$ unter 10 %. Entsprechend hängt die Wahrscheinlichkeit bei fester Grenze $k$ vom Stichprobenumfang ab: Mit mehr Schülern in der Stichprobe werden mindestens $k$ Verspätete wahrscheinlicher.
+Ist die Wahrscheinlichkeit für den Fehler 1. Art mit $0{,}1221$ gegeben, gehört dazu also $p_0=0{,}1$. Ebenso lässt sich fragen, ab welchem tatsächlichen Anteil ein Anstieg mit hoher Wahrscheinlichkeit erkannt wird: Die Wahrscheinlichkeit für den Fehler 2. Art $P(X\leq 7)$ liegt erst ab $p_1=0{,}23$ unter 10 %. Entsprechend hängt die Wahrscheinlichkeit bei fester Grenze $k$ vom Stichprobenumfang ab: Mit mehr Schülern in der Stichprobe werden mindestens $k$ Verspätete wahrscheinlicher.
 
 **Fehler 2. Art verringern:** Bei festem Stichprobenumfang lässt sich der Fehler 2. Art nur verkleinern, indem man ein größeres Signifikanzniveau zulässt, also den Ablehnungsbereich vergrößert. Wer beide Fehler klein halten will, braucht eine größere Stichprobe. Bei der Lehrerin mit $\alpha=5\,\%$ und einem tatsächlichen Anteil von $p_1=0{,}2$:
 
@@ -146,7 +146,7 @@ Ist die Wahrscheinlichkeit für den Fehler 1. Art mit $0{,}1221$ gegeben, gehör
 | $100$ | $\\{16,\ldots,100\\}$ | $0{,}0399$ | $0{,}1285$ |
 | $200$ | $\\{28,\ldots,200\\}$ | $0{,}0434$ | $0{,}0110$ |
 
-Stelle im Widget $n=200$ ein und suche das kleinste $k$, bei dem der Fehler 1. Art unter 5 % bleibt. Was ist mit dem Fehler 2. Art passiert?
+Stelle im Widget $n=200$ ein und suche das kleinste $k$, bei dem der Fehler 1. Art unter 5 % bleibt. Was ist mit dem Fehler 2. Art passiert?
 
 {% include widgets/widget-hypothesentest.html id="ht-stichprobe" n=100 p0=0.1 p1=0.2 k=16 seite="rechts" %}
 
@@ -164,7 +164,7 @@ Es gibt viele Möglichkeiten, Statistiken zu manipulieren: Die Stichprobe wird n
 
 Eine besonders tückische Methode ist das multiple Testen. Dabei werden mehrere Hypothesentests durchgeführt, ohne die Ergebnisse der einzelnen Tests in Beziehung zueinander zu setzen. Jeder einzelne Test kann dabei durchaus strikten Vorgaben genügen. Da der Fehler 1. Art jedoch prinzipiell nicht ausgeschlossen werden kann, steigt die Wahrscheinlichkeit, dass mindestens ein Test ein signifikantes Ergebnis liefert, mit der Anzahl der durchgeführten Tests.
 
-Angenommen, der Anteil verspäteter Schüler liegt an der ganzen Schule unverändert bei 10 %. Die Lehrerin aus der Einführung prüft ihre Vermutung nun in $n$ verschiedenen Klassen, jeweils mit einem eigenen Test, der die Nullhypothese mit einer Wahrscheinlichkeit von 5 % fälschlich verwirft. Da die Tests unabhängig voneinander sind und die Nullhypothese in jedem Test zutrifft, ist die Anzahl $Y$ der Tests, die fälschlich verwerfen, binomialverteilt mit $p=0{,}05$. Die Wahrscheinlichkeit, dass mindestens ein Test fälschlicherweise die Nullhypothese verwirft, beträgt:
+Angenommen, der Anteil verspäteter Schüler liegt an der ganzen Schule unverändert bei 10 %. Die Lehrerin aus der Einführung prüft ihre Vermutung nun in $n$ verschiedenen Klassen, jeweils mit einem eigenen Test, der die Nullhypothese mit einer Wahrscheinlichkeit von 5 % fälschlich verwirft. Da die Tests unabhängig voneinander sind und die Nullhypothese in jedem Test zutrifft, ist die Anzahl $Y$ der Tests, die fälschlich verwerfen, binomialverteilt mit $p=0{,}05$. Die Wahrscheinlichkeit, dass mindestens ein Test fälschlicherweise die Nullhypothese verwirft, beträgt:
 
 $$P(Y \geq 1) = 1-0{,}95^{n}$$
 
@@ -174,4 +174,4 @@ Die Tabelle zeigt diese Wahrscheinlichkeiten für verschiedene Werte von $n$:
 |---|---|---|---|---|---|---|
 | $P(Y \geq 1)$ | $0{,}05$ | $0{,}2262$ | $0{,}4013$ | $0{,}6415$ | $0{,}9231$ | $0{,}9941$ |
 
-Bereits nach 20 Tests liegt die Wahrscheinlichkeit, mindestens einmal fälschlicherweise die Nullhypothese zu verwerfen, bei über 64 %. Berichtet die Lehrerin nur über die Klasse mit dem auffälligen Ergebnis, scheint ihre Vermutung belegt, obwohl der Anteil unverändert bei 10 % liegt und kein echter Effekt nachgewiesen wurde.
+Bereits nach 20 Tests liegt die Wahrscheinlichkeit, mindestens einmal fälschlicherweise die Nullhypothese zu verwerfen, bei über 64 %. Berichtet die Lehrerin nur über die Klasse mit dem auffälligen Ergebnis, scheint ihre Vermutung belegt, obwohl der Anteil unverändert bei 10 % liegt und kein echter Effekt nachgewiesen wurde.

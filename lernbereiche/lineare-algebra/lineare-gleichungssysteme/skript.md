@@ -236,7 +236,7 @@ folgt mit $x_3 = t$: $x_1 + 2t = 8$ und $x_2 - t = 3$, also $x_1 = 8 - 2t$ und $
 
 Mit Hilfe des Rangkriteriums können wir systematisch angeben, wie viele Lösungen ein LGS besitzt. Zunächst benötigen wir die Definition des **Rangs** einer Matrix: Eine Matrix liege in Zeilenstufenform vor. Dann heißt die Anzahl der Zeilen, in denen nicht alle Elemente 0 sind, Rang der Matrix, in Kurzschreibweise $rg(A)$. Die **Zeilenstufenform** verallgemeinert die obere Dreiecksform: In jeder Zeile liegt das erste von null verschiedene Element weiter rechts als in der darüberliegenden Zeile, und unterhalb dieser führenden Elemente stehen nur Nullen.
 
-Diese Definition ist anwendbar auf gewöhnliche Koeffizientenmatrizen, z. B.
+Diese Definition ist anwendbar auf gewöhnliche Koeffizientenmatrizen, z. B.
 
 $$
 A=
@@ -247,7 +247,7 @@ A=
 \end{pmatrix}
 $$
 
-als auch auf erweiterte Koeffizientenmatrizen, z. B.
+als auch auf erweiterte Koeffizientenmatrizen, z. B.
 
 $$
 (A\mid y)=
@@ -260,7 +260,7 @@ $$
 
 In diesen Beispielen ist $rg(A)=2$, da die letzte Zeile von $A$ nur aus Nullen besteht, und $rg(A\mid y)=3$, da alle drei Zeilen von $(A\mid y)$ von 0 verschiedene Elemente haben.
 
-**Rangkriterium:** Wir betrachten das LGS $(A\mid y)$. Die Anzahl der Spalten von $A$, d. h. die Anzahl der Unbekannten, bezeichnen wir mit $n$. Dann gilt für die Anzahl der Lösungen:
+**Rangkriterium:** Wir betrachten das LGS $(A\mid y)$. Die Anzahl der Spalten von $A$, d. h. die Anzahl der Unbekannten, bezeichnen wir mit $n$. Dann gilt für die Anzahl der Lösungen:
 
 * $rg(A)=rg(A\mid y)=n$: eine eindeutige Lösung
 * $rg(A)=rg(A\mid y)<n$: unendlich viele Lösungen

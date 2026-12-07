@@ -24,7 +24,7 @@ p_A(0)&=14
 \end{align*}
 $$
 
-Der Höchstpreis beträgt $42$ GE/ME, der Mindestangebotspreis $14$ GE/ME.
+Der Höchstpreis beträgt $42$ GE/ME, der Mindestangebotspreis $14$ GE/ME.
 
 **Sättigungsmenge**
 
@@ -38,7 +38,7 @@ x&=21
 \end{align*}
 $$
 
-Die Sättigungsmenge beträgt $21$ ME.
+Die Sättigungsmenge beträgt $21$ ME.
 
 **Gleichgewichtsmenge und Gleichgewichtspreis**
 
@@ -58,7 +58,7 @@ $$
 p_G=p_N(8)=-2\cdot 8+42=26
 $$
 
-Probe: $p_A(8)=1{,}5\cdot 8+14=26$. Die Gleichgewichtsmenge beträgt $8$ ME, der Gleichgewichtspreis $26$ GE/ME.
+Probe: $p_A(8)=1{,}5\cdot 8+14=26$. Die Gleichgewichtsmenge beträgt $8$ ME, der Gleichgewichtspreis $26$ GE/ME.
 
 **Umsatz im Marktgleichgewicht**
 
@@ -66,4 +66,4 @@ $$
 U_G=x_G\cdot p_G=8\cdot 26=208
 $$
 
-Der Umsatz im Marktgleichgewicht beträgt $208$ GE.
+Der Umsatz im Marktgleichgewicht beträgt $208$ GE.

@@ -9,7 +9,7 @@ karten:
   # ── Phase A: Orientierung ──────────────────────────────────
   - phase: orientierung
     titel: 'Ein Preis – zwei Mengen'
-    text: '<p>Auf einem Markt stellt sich ohne Eingriff das Marktgleichgewicht ein. Hier liegt es bei $10$ ME und $20$ GE/ME. Nun legt der Staat einen Preis von $P=26$ GE/ME fest. Im Bild ist das die waagerechte Gerade.</p>'
+    text: '<p>Auf einem Markt stellt sich ohne Eingriff das Marktgleichgewicht ein. Hier liegt es bei $10$ ME und $20$ GE/ME. Nun legt der Staat einen Preis von $P=26$ GE/ME fest. Im Bild ist das die waagerechte Gerade.</p>'
     visual:
       typ: graph
       funktionen:
@@ -41,12 +41,12 @@ karten:
           - 'Angebot und Nachfrage sind gleich groß.'
         korrekt: 0
         hinweis: 'Vergleiche $x_N$ und $x_A$ auf der $x$-Achse.'
-        danach: '<p>Genau: ein <strong>Angebotsüberschuss</strong> von $16-7=9$ ME. Der Überschuss ist eine <strong>Menge</strong>, kein Preis.</p><p><strong>Merke:</strong> Liegt $P$ über dem Gleichgewichtspreis, entsteht ein Angebotsüberschuss. Liegt $P$ darunter, ein Nachfrageüberschuss.</p>'
+        danach: '<p>Genau: ein <strong>Angebotsüberschuss</strong> von $16-7=9$ ME. Der Überschuss ist eine <strong>Menge</strong>, kein Preis.</p><p><strong>Merke:</strong> Liegt $P$ über dem Gleichgewichtspreis, entsteht ein Angebotsüberschuss. Liegt $P$ darunter, ein Nachfrageüberschuss.</p>'
 
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Den Überschuss berechnen'
-    text: '<p>Gegeben sind</p>$$\begin{align*}p_N(x)&=-3x+22\\ p_A(x)&=0{,}5x+7\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Der Preis wird auf $10$ GE/ME festgelegt.</p>'
+    text: '<p>Gegeben sind</p>$$\begin{align*}p_N(x)&=-3x+22\\ p_A(x)&=0{,}5x+7\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Der Preis wird auf $10$ GE/ME festgelegt.</p>'
     visual:
       typ: graph
       funktionen:
@@ -83,12 +83,12 @@ karten:
       - typ: auswahl
         frage: 'Was liegt vor?'
         optionen:
-          - 'Angebotsüberschuss von $2$ ME'
-          - 'Nachfrageüberschuss von $2$ ME'
-          - 'Angebotsüberschuss von $0{,}86$ GE/ME'
+          - 'Angebotsüberschuss von $2$ ME'
+          - 'Nachfrageüberschuss von $2$ ME'
+          - 'Angebotsüberschuss von $0{,}86$ GE/ME'
         korrekt: 0
-        hinweis: 'Es werden $6$ ME angeboten, aber nur $4$ ME nachgefragt. Der Überschuss ist eine Menge.'
-        danach: '$$x_A-x_N=6-4=2$$<p>Der Angebotsüberschuss beträgt $2$ ME. Das passt: Der Preis von $10$ GE/ME liegt über dem Gleichgewichtspreis von etwa $9{,}14$ GE/ME.</p>'
+        hinweis: 'Es werden $6$ ME angeboten, aber nur $4$ ME nachgefragt. Der Überschuss ist eine Menge.'
+        danach: '$$x_A-x_N=6-4=2$$<p>Der Angebotsüberschuss beträgt $2$ ME. Das passt: Der Preis von $10$ GE/ME liegt über dem Gleichgewichtspreis von etwa $9{,}14$ GE/ME.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -106,7 +106,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Neue Zahlen – du rechnest'
-    text: '<p>Für einen anderen Markt gilt</p>$$\begin{align*}p_N(x)&=-0{,}5x+64\\ p_A(x)&=0{,}75x+12\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Der Preis wird auf $40$ GE/ME festgelegt.</p>'
+    text: '<p>Für einen anderen Markt gilt</p>$$\begin{align*}p_N(x)&=-0{,}5x+64\\ p_A(x)&=0{,}75x+12\end{align*}$$<p>($x$ in ME, $p$ in GE/ME). Der Preis wird auf $40$ GE/ME festgelegt.</p>'
     schritte:
       - typ: eingabe
         frage: '<strong>Nachgefragte Menge</strong> – der Ansatz steht schon da: $$-0{,}5x+64=40$$'
@@ -126,4 +126,4 @@ karten:
         korrekt: 0
         mischen: false
         hinweis: 'Welche der beiden Mengen ist größer?'
-        danach: '$$x_N-x_A\approx 48-37{,}33=10{,}67$$<p>Der Nachfrageüberschuss beträgt etwa $10{,}67$ ME.</p>'
+        danach: '$$x_N-x_A\approx 48-37{,}33=10{,}67$$<p>Der Nachfrageüberschuss beträgt etwa $10{,}67$ ME.</p>'

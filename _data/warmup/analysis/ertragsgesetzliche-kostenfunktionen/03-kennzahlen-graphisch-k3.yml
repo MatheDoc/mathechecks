@@ -71,7 +71,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Betriebsminimum</strong> und <strong>kurzfristige Preisuntergrenze</strong>'
         knopf: 'Ablesen'
-        text: '<p>Der Tiefpunkt von $k_v$ liegt bei $(6\mid 12)$. Das Betriebsminimum beträgt $6$ ME, die kurzfristige Preisuntergrenze $12$ GE/ME.</p>'
+        text: '<p>Der Tiefpunkt von $k_v$ liegt bei $(6\mid 12)$. Das Betriebsminimum beträgt $6$ ME, die kurzfristige Preisuntergrenze $12$ GE/ME.</p>'
         zeige: { punkte: [bm] }
       - typ: auswahl
         frage: 'Der Tiefpunkt von $k$ ist sehr flach. Wie liest du das <strong>Betriebsoptimum</strong> am genauesten ab?'
@@ -81,14 +81,14 @@ karten:
           - 'als Stelle des Tiefpunkts von $K''$'
         korrekt: 0
         hinweis: 'Welche Kurve geht durch den Tiefpunkt von $k$?'
-        danach: '<p>Der Schnittpunkt liegt bei etwa $(7\mid 19{,}4)$. Betriebsoptimum etwa $7$ ME, langfristige Preisuntergrenze etwa $19{,}4$ GE/ME.</p>'
+        danach: '<p>Der Schnittpunkt liegt bei etwa $(7\mid 19{,}4)$. Betriebsoptimum etwa $7$ ME, langfristige Preisuntergrenze etwa $19{,}4$ GE/ME.</p>'
         zeige: { punkte: [bo] }
       - typ: auswahl
         frage: 'Welcher Wert gibt die Menge beim <strong>Übergang vom degressiven zum progressiven Kostenwachstum</strong> an?'
         optionen:
-          - '$4$ ME: die Stelle des Tiefpunkts von $K''$'
+          - '$4$ ME: die Stelle des Tiefpunkts von $K''$'
           - '$6$: der $y$-Wert des Tiefpunkts von $K''$'
-          - '$6$ ME: das Betriebsminimum'
+          - '$6$ ME: das Betriebsminimum'
         korrekt: 0
         hinweis: 'Gesucht ist eine Menge, also ein $x$-Wert. Der Übergang ist die Wendestelle von $K$.'
         danach: '<p>$K$ selbst ist nicht abgebildet. Seine Wendestelle erkennst du am Tiefpunkt von $K''$: Dort steigen die Kosten am langsamsten.</p>'
@@ -140,7 +140,7 @@ karten:
           - 'Der Tiefpunkt von $K''$ wurde abgelesen.'
         korrekt: 0
         hinweis: 'Suche den Tiefpunkt von $k_v$. Welche seiner Koordinaten ist $12$?'
-        danach: '<p>Die kurzfristige Preisuntergrenze ist der $y$-Wert: $28$ GE/ME. Die $12$ ME sind das Betriebsminimum.</p>'
+        danach: '<p>Die kurzfristige Preisuntergrenze ist der $y$-Wert: $28$ GE/ME. Die $12$ ME sind das Betriebsminimum.</p>'
         zeige: { punkte: [bm] }
       - typ: eingabe
         frage: '<strong>Übergang degressiv → progressiv</strong> – lies die Stelle des Tiefpunkts von $K''$ ab.'

@@ -409,7 +409,7 @@ function describeStep(step, results, status) {
   if (step === "recall") {
     if (status.recall !== "done") return open;
     if (r.blocked || !Number.isFinite(r.rate)) return { text: "abgeschlossen (Quote nur mit Konto)", tone: "open" };
-    return { text: `${r.rate} %`, tone: RATE_TONE(r.rate) };
+    return { text: `${r.rate}\u00a0%`, tone: RATE_TONE(r.rate) };
   }
   if (step === "training") {
     const t = trainingOutcome(results, status);
@@ -421,7 +421,7 @@ function describeStep(step, results, status) {
   }
   if (step === "test") {
     if (status.test !== "done" || !Number.isFinite(r.rate)) return open;
-    return { text: `${r.rate} %`, tone: RATE_TONE(r.rate) };
+    return { text: `${r.rate}\u00a0%`, tone: RATE_TONE(r.rate) };
   }
   return { text: "", tone: "open" };
 }

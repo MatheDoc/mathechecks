@@ -42,7 +42,7 @@ Ein Ereignis lässt sich auf drei Arten angeben:
 - **symbolisch:** mit einem Buchstaben, hier $A$, und mit Verknüpfungen wie $\overline{A}$ oder $A\cap B$,
 - **in aufzählender Mengenschreibweise:** $A=\lbrace 5,6\rbrace$. Die Elemente stehen in geschweiften Klammern, jedes nur einmal, die Reihenfolge spielt keine Rolle.
 
-Ein Ereignis kann aus mehreren Ergebnissen bestehen, aus einem einzigen (dann heißt es **Elementarereignis**, z. B. $\lbrace 6\rbrace$) oder aus gar keinem. Die leere Menge $\emptyset$ ist das **unmögliche Ereignis**, etwa „Die Augenzahl ist $7$“. Die ganze Ergebnismenge $\Omega$ ist das **sichere Ereignis**, etwa „Die Augenzahl liegt zwischen $1$ und $6$“.
+Ein Ereignis kann aus mehreren Ergebnissen bestehen, aus einem einzigen (dann heißt es **Elementarereignis**, z. B. $\lbrace 6\rbrace$) oder aus gar keinem. Die leere Menge $\emptyset$ ist das **unmögliche Ereignis**, etwa „Die Augenzahl ist $7$“. Die ganze Ergebnismenge $\Omega$ ist das **sichere Ereignis**, etwa „Die Augenzahl liegt zwischen $1$ und $6$“.
 
 **Verknüpfungen:** Mit dem zweiten Ereignis $B$: „Die Augenzahl ist gerade“, also $B=\lbrace 2,4,6\rbrace$, entstehen neue Ereignisse:
 

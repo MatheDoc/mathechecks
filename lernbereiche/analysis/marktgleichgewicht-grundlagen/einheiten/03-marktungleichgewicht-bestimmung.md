@@ -14,13 +14,13 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/03-mar
 <div class="ab-szenario" markdown="1">
 {% include_relative 00-szenario.md %}
 
-**Zur Kontrolle:** Im Marktgleichgewicht werden $x_G=2000$ Helme zum Gleichgewichtspreis $p_G=120$ € verkauft.
+**Zur Kontrolle:** Im Marktgleichgewicht werden $x_G=2000$ Helme zum Gleichgewichtspreis $p_G=120$ € verkauft.
 </div>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
-Die Politik will Fahrradhelme für alle erschwinglich machen und legt einen Preis von $P=90$ € pro Helm fest. Das liegt unter dem Gleichgewichtspreis von $120$ €. Was vermutest du?
+Die Politik will Fahrradhelme für alle erschwinglich machen und legt einen Preis von $P=90$ € pro Helm fest. Das liegt unter dem Gleichgewichtspreis von $120$ €. Was vermutest du?
 
 <span class="ab-optionen"><span class="ab-kreuz">Es werden mehr Helme nachgefragt als angeboten.</span><span class="ab-kreuz">Es werden mehr Helme angeboten als nachgefragt.</span></span>
 
@@ -80,14 +80,14 @@ Erkläre zum Musterbeispiel: Warum wird die nachgefragte Menge mit $p_N$ berechn
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 Die Nachfragefunktion beschreibt die Konsumenten: Sie gibt an, zu welchem Preis welche Menge gekauft wird. Die nachgefragte Menge zum Preis $P$ ist deshalb die Stelle, an der $p_N$ den Wert $P$ annimmt. Die Angebotsfunktion beschreibt dagegen die Produzenten.
 
-Prüfung ohne Rechnung: Der festgelegte Preis $10$ GE/ME liegt über dem Gleichgewichtspreis von etwa $9{,}14$ GE/ME. Ein Preis über $p_G$ führt immer zu einem Angebotsüberschuss.
+Prüfung ohne Rechnung: Der festgelegte Preis $10$ GE/ME liegt über dem Gleichgewichtspreis von etwa $9{,}14$ GE/ME. Ein Preis über $p_G$ führt immer zu einem Angebotsüberschuss.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
-Zurück zum Helmmarkt mit dem festgelegten Preis $P=90$ €. Vervollständige die Rechnung.
+Zurück zum Helmmarkt mit dem festgelegten Preis $P=90$ €. Vervollständige die Rechnung.
 
 **Nachgefragte Menge**
 
@@ -122,7 +122,7 @@ Es liegt ein Nachfrageüberschuss von $x_N-x_A=2250-1250=1000$ Helmen vor.
 <h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
 <div class="ab-zeichnen" markdown="1">
-Jetzt wird ein Preis über dem Gleichgewichtspreis festgelegt, z. B. für Agrarprodukte typisch.
+Jetzt wird ein Preis über dem Gleichgewichtspreis festgelegt, z. B. für Agrarprodukte typisch.
 
 {% include graph.html
    funktionen='[
@@ -141,7 +141,7 @@ Jetzt wird ein Preis über dem Gleichgewichtspreis festgelegt, z. B. für Agrarp
 %}
 </div>
 
-1. Zeichne die Preisgerade für $P=180$ € in das Diagramm ein.
+1. Zeichne die Preisgerade für $P=180$ € in das Diagramm ein.
 2. Lies $x_N$ und $x_A$ ab. Gib Art und Höhe des Überschusses an.
 3. Bei welchem Preis gibt es keinen Überschuss? Begründe mit dem Diagramm.
 
@@ -150,7 +150,7 @@ Jetzt wird ein Preis über dem Gleichgewichtspreis festgelegt, z. B. für Agrarp
 <div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
 1. Waagerechte Gerade auf der Höhe $p=180$.
 2. $x_N=1500$, $x_A=3500$. Es liegt ein Angebotsüberschuss von $3500-1500=2000$ Helmen vor.
-3. Beim Gleichgewichtspreis $p_G=120$ €: Dort schneiden sich die beiden Geraden, angebotene und nachgefragte Menge sind gleich ($x_G=2000$).
+3. Beim Gleichgewichtspreis $p_G=120$ €: Dort schneiden sich die beiden Geraden, angebotene und nachgefragte Menge sind gleich ($x_G=2000$).
 </div>
 </section>
 
@@ -172,12 +172,12 @@ Löse die Aufgabe mit vollständigem Rechenweg.
 <section class="ab-aufgabe ab-zusatz" markdown="1">
 <h3>Aufgabe 7 <span class="ab-sozialform">Zusatz</span></h3>
 
-Für den Helmmarkt wird ein Preis von $P=400$ € festgelegt. Bestimme die nachgefragte und die angebotene Menge sowie Art und Höhe des Überschusses. Was fällt dir bei der nachgefragten Menge auf?
+Für den Helmmarkt wird ein Preis von $P=400$ € festgelegt. Bestimme die nachgefragte und die angebotene Menge sowie Art und Höhe des Überschusses. Was fällt dir bei der nachgefragten Menge auf?
 
 <div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-$-0{,}12x+360=400$ liefert $x\approx -333{,}33$. Eine negative Menge ist nicht sinnvoll: Der Preis liegt über dem Höchstpreis von $360$ €, niemand kauft, also $x_N=0$.
+$-0{,}12x+360=400$ liefert $x\approx -333{,}33$. Eine negative Menge ist nicht sinnvoll: Der Preis liegt über dem Höchstpreis von $360$ €, niemand kauft, also $x_N=0$.
 
 $0{,}04x+40=400$ liefert $x_A=9000$. Es liegt ein Angebotsüberschuss von $9000$ Helmen vor.
 </div>

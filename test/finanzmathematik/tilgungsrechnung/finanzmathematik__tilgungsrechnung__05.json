@@ -6,17 +6,17 @@
             "fehler": ["Zähler und Nenner vertauscht", "Der Zinssatz ist ein Verhältnis, keine Differenz", "Der Zinssatz ist ein Quotient"]
         },
         {
-            "frage": "Restschuld zu Jahresbeginn 20 000 €, Zinsen 900 €. Wie hoch ist der Zinssatz?",
+            "frage": "Restschuld zu Jahresbeginn 20 000 €, Zinsen 900 €. Wie hoch ist der Zinssatz?",
             "antworten": ["\\(4{,}5\\,\\%\\)", "\\(9\\,\\%\\)", "\\(0{,}45\\,\\%\\)", "\\(45\\,\\%\\)"],
-            "fehler": ["900 / 20 000 = 0,045", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
+            "fehler": ["900 / 20 000 = 0,045", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
         },
         {
-            "frage": "Zinsen 750 € und Tilgung 4 250 € einer Zeile sind bekannt. Wie hoch ist die Annuität?",
+            "frage": "Zinsen 750 € und Tilgung 4 250 € einer Zeile sind bekannt. Wie hoch ist die Annuität?",
             "antworten": ["\\(5\\,000\\) €", "\\(3\\,500\\) €", "\\(4\\,250\\) €", "\\(750\\) €"],
             "fehler": ["Zinsen und Tilgung werden addiert, nicht subtrahiert", "Das ist nur die Tilgung", "Das sind nur die Zinsen"]
         },
         {
-            "frage": "Restschuld am Jahresende 30 000 € und Tilgung 5 000 € sind bekannt. Wie hoch war die Restschuld zu Jahresbeginn?",
+            "frage": "Restschuld am Jahresende 30 000 € und Tilgung 5 000 € sind bekannt. Wie hoch war die Restschuld zu Jahresbeginn?",
             "antworten": ["\\(35\\,000\\) €", "\\(25\\,000\\) €", "\\(30\\,000\\) €", "\\(5\\,000\\) €"],
             "fehler": ["Rückwärts wird die Tilgung addiert", "Die Tilgung hat die Schuld bereits verringert", "Das ist die Tilgung"]
         },
@@ -41,9 +41,9 @@
             "fehler": ["Zinsen sind ein Anteil der Schuld, also wird geteilt", "Prozent und Betrag können nicht addiert werden", "Zähler und Nenner vertauscht"]
         },
         {
-            "frage": "Zinsen 600 €, Zinssatz 3 %. Wie hoch war die Restschuld zu Jahresbeginn?",
+            "frage": "Zinsen 600 €, Zinssatz 3 %. Wie hoch war die Restschuld zu Jahresbeginn?",
             "antworten": ["\\(20\\,000\\) €", "\\(18\\,000\\) €", "\\(2\\,000\\) €", "\\(200\\,000\\) €"],
-            "fehler": ["600 / 0,03 = 20 000", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
+            "fehler": ["600 / 0,03 = 20 000", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
         },
         {
             "frage": "Beim Rückwärtsrechnen weicht das Ergebnis um einen Cent vom Originalplan ab. Woran liegt das?",

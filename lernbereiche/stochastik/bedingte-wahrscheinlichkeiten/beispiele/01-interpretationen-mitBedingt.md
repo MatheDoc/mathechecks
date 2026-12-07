@@ -8,7 +8,7 @@ Wir betrachten die Ereignisse:
 - $A$: Eine Person putzt sich regelmäßig die Zähne.
 - $B$: Eine Person hat gesunde Zähne.
 
-Dann ist z.B.
+Dann ist z. B.
 
 - $P_{\overline{B}}(A)$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt, **unter der Bedingung**, dass sie keine gesunden Zähne hat.
 - $P_{\overline{A}}(B)$ die Wahrscheinlichkeit, dass eine Person gesunde Zähne hat, **unter der Bedingung**, dass sie sich nicht regelmäßig die Zähne putzt.

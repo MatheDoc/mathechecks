@@ -63,7 +63,7 @@ Welche Funktionen haben einen ertragsgesetzlichen Verlauf?
     \end{align*}
     $$
 
-    Da der Term unter der Wurzel negativ ist, existieren keine Extremstellen. Die Funktion $K_5(x)$ ist also monoton, und zwar monoton wachsend, weil z.B. der Leitkoeffizient $0{,}5>0$ ist. ✔️
+    Da der Term unter der Wurzel negativ ist, existieren keine Extremstellen. Die Funktion $K_5(x)$ ist also monoton, und zwar monoton wachsend, weil z. B. der Leitkoeffizient $0{,}5>0$ ist. ✔️
 
     - Wir berechnen die Wendestelle: Es ist $K_5^{\prime\prime}(x)=3x-12$. Die notwendige Bedingung lautet:
 
