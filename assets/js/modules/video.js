@@ -91,7 +91,7 @@ function buildPoster(entry, vorschauBase) {
   return poster;
 }
 
-function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onEnded = null }) {
+function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onEnded = null, onProgress = null }) {
   const section = el("section", "check-viewport-item check-viewport-item--scroll-card");
   section.id = `check-${entry.nummer}`;
   section.dataset.checkId = entry.check_id;
@@ -142,6 +142,19 @@ function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onE
     frame.classList.toggle("is-ended", visible);
   };
 
+  // Player: Abspielstand (0–1) für die Fortschrittsanzeige, nur während das Video läuft.
+  let progressTimer = 0;
+  function trackProgress(playing) {
+    window.clearInterval(progressTimer);
+    if (!playing || typeof onProgress !== "function") return;
+    const report = () => {
+      const duration = Number(player?.getDuration?.()) || 0;
+      if (duration > 0) onProgress(Math.min(1, (Number(player.getCurrentTime?.()) || 0) / duration));
+    };
+    report();
+    progressTimer = window.setInterval(report, 500);
+  }
+
   async function start() {
     if (player) {
       player.playVideo();
@@ -182,8 +195,10 @@ function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onE
         },
         onStateChange: (event) => {
           if (event.data === YT.PlayerState.PLAYING) pauseOthers(player);
+          trackProgress(event.data === YT.PlayerState.PLAYING);
           if (event.data === YT.PlayerState.ENDED) {
             showEnd(true);
+            if (typeof onProgress === "function") onProgress(1);
             if (typeof onEnded === "function") onEnded();
           }
           else if (event.data === YT.PlayerState.PLAYING && ended) showEnd(false);
@@ -264,7 +279,7 @@ export function hasVideoForCheck(check) {
   return YOUTUBE_ID.test(String(check?.video || "").trim());
 }
 
-export function renderVideoCardForCheck(check, { vorschauBase = "/assets/img/videos/", onPlay = null, onEnded = null } = {}) {
+export function renderVideoCardForCheck(check, { vorschauBase = "/assets/img/videos/", onPlay = null, onEnded = null, onProgress = null } = {}) {
   if (!hasVideoForCheck(check)) return null;
   const entry = {
     check_id: String(check.check_id || ""),
@@ -273,7 +288,7 @@ export function renderVideoCardForCheck(check, { vorschauBase = "/assets/img/vid
     titel: String(check.Schlagwort || "").trim(),
     kompetenz: String(check["Ich kann"] || "").trim(),
   };
-  const section = renderCard(entry, { vorschauBase, endOverlay: false, onPlay, onEnded });
+  const section = renderCard(entry, { vorschauBase, endOverlay: false, onPlay, onEnded, onProgress });
   window.MathJax?.typesetPromise?.([section]).catch(() => {});
   return section;
 }

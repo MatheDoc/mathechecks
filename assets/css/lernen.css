@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════
-   Lernformate – Player, Prototyp „Check lernen“ (Präfix lernen-)
+   Lernformate – Player (Präfix lernen-), Formate Neu lernen und Festigen
    Nur über page_css eingebunden: lernen.md
    (dazu warmup.css und video.css über page_css_extra).
    Logik: assets/js/modules/lernen.js, Konzept: docs/plattform/lernformate.md
@@ -33,17 +33,38 @@
     padding-bottom: 48px;
 }
 
-/* ─── Schrittleiste (in der Reiterzeile der Checks) ─────────── */
+/* ─── Player-Zeile ─────────────────────────────────────────
+   Während einer Einheit entfällt die Kopfzeile der Seite: Platz und Fokus für den Player.
+   Die Zeile: ✕ (Beenden) · ein Streifen je Schritt · „Weiter“ (erst nach dem Abschluss eines Schritts). */
 
-.lernen-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+body.page-lernen {
+    --lernen-bar-h: 58px;
 }
 
-.lernen-bar .check-jump-nav {
-    flex: 1 1 auto;
-    min-width: 0;
+body.page-lernen:has(.lernen-bar:not([hidden])) {
+    --module-top-row-h: 0px;
+    --module-check-nav-h: var(--lernen-bar-h);
+}
+
+body.page-lernen:has(.lernen-bar:not([hidden])) .topbar {
+    display: none;
+}
+
+/* ✕, Streifen und Weiter auf Höhe der Streifen (nicht der Beschriftung) */
+.lernen-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    height: var(--lernen-bar-h);
+    box-sizing: border-box;
+    padding: 12px 18px 0;
+    border-bottom: 0;
+}
+
+/* Scroll-Hinweise « » der Reiterzeile gibt es im Player nicht */
+.check-jump-nav-wrap.lernen-bar:not(:has(.check-jump-nav-scroll))::before,
+.check-jump-nav-wrap.lernen-bar:not(:has(.check-jump-nav-scroll))::after {
+    content: none;
 }
 
 .lernen-bar[hidden] {
@@ -52,63 +73,89 @@
 
 .lernen-exit {
     flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-top: -10px;
+    border-radius: 50%;
     color: var(--text-dim);
-    font-size: 0.88rem;
-    font-weight: 600;
+    font-size: 1.05rem;
     text-decoration: none;
 }
 
-.lernen-exit:hover {
+.lernen-exit:hover,
+.lernen-exit:focus-visible {
     background: var(--surface);
     color: var(--text);
 }
 
-.lernen-step {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+/* Streifen je Schritt: füllt sich mit dem Fortschritt im Modul (Breite aus lernen.js) */
+.lernen-segs {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: 6px;
 }
 
-.lernen-step__mark {
-    display: inline-grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    font-size: 0.78rem;
-    font-weight: 700;
-    line-height: 1;
+.lernen-seg {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--text-dim);
+    font: inherit;
+    cursor: pointer;
 }
 
-.lernen-step.active .lernen-step__mark {
-    border-color: transparent;
+.lernen-seg__bar {
+    position: relative;
+    display: block;
+    height: 7px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--text-dim) 22%, transparent);
+}
+
+.lernen-seg__bar i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: inherit;
     background: var(--lernen-accent, var(--accent));
-    color: #fff;
+    transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.lernen-step[data-state="done"] .lernen-step__mark {
-    border-color: transparent;
-    background: var(--green-soft);
-    color: var(--green);
+.lernen-seg__label {
+    overflow: hidden;
+    font-size: 0.76rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* Verbindungslinien zwischen den Schritten: Ablauf statt Reiter */
-.lernen-step-line {
-    flex: 0 0 32px;
-    align-self: center;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--border);
+.lernen-seg:hover .lernen-seg__label {
+    color: var(--text);
 }
 
-.lernen-step-line[data-done="true"] {
-    background: color-mix(in srgb, var(--green) 70%, var(--border));
+.lernen-seg.is-active .lernen-seg__label {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.lernen-seg:focus-visible {
+    outline: 2px solid var(--lernen-accent, var(--accent));
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lernen-seg__bar i {
+        transition: none;
+    }
 }
 
 /* ─── Aktivitäten ────────────────────────────────────────── */
@@ -172,6 +219,7 @@
 
 .lernen-next {
     flex: 0 0 auto;
+    margin-top: -9px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -185,11 +233,6 @@
 .lernen-next__btn.lernen-btn {
     padding: 7px 14px;
     font-size: 0.88rem;
-}
-
-.lernen-next__btn.lernen-btn--ghost {
-    border-color: transparent;
-    color: var(--text-dim);
 }
 
 .lernen-next__pause {
@@ -371,6 +414,32 @@
     text-align: right;
 }
 
+/* Entwicklung der Check-Quote durch diese Einheit (Zusatzzeile unter „Dein Durchlauf“) */
+.lernen-finish__trend {
+    margin: 2px 0 0;
+    padding-left: 17px;
+    color: var(--text-dim);
+}
+
+.lernen-finish__trend strong {
+    color: var(--text);
+}
+
+.lernen-finish__delta {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 8px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--surface);
+}
+
+.lernen-finish__trend[data-trend="up"] .lernen-finish__delta {
+    color: var(--green);
+    background: var(--green-soft);
+}
+
 .lernen-finish__actions,
 .lernen-finish__more {
     display: flex;
@@ -472,20 +541,16 @@
 }
 
 @media (max-width: 680px) {
-    /* Platz für die Schritte: Beenden und Überspringen nur als Symbol */
-    .lernen-exit__label {
-        display: none;
-    }
-
     .lernen-bar {
-        gap: 4px;
+        gap: 8px;
+        padding-inline: 8px;
     }
 
-    .lernen-step-line {
-        flex-basis: 14px;
+    .lernen-seg__label {
+        font-size: 0.7rem;
     }
 
-    /* „Weiter zum Warm-Up“ → „Weiter“, „Überspringen“ → Pfeil */
+    /* „Weiter zum Warm-Up“ → „Weiter“ */
     .lernen-next__target {
         display: none;
     }

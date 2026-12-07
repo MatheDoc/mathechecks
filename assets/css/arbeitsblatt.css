@@ -1,0 +1,329 @@
+/* Prototyp Lernformat Arbeitsblatt: eigenständiges Druckmedium (A4, schwarz-weiß-tauglich).
+   Bewusst ohne die App-Stylesheets: Das Blatt ist kein Bildschirmmodul, sondern eine Druckvorlage. */
+
+:root {
+    --ab-text: #1a1a2e;
+    --ab-gedaempft: color-mix(in srgb, var(--ab-text) 60%, white);
+    --ab-linie: color-mix(in srgb, var(--ab-text) 35%, white);
+    --ab-karo: color-mix(in srgb, var(--ab-text) 14%, white);
+    --ab-flaeche: color-mix(in srgb, var(--ab-text) 5%, white);
+    --ab-akzent: #2f6fdd;
+    --ab-akzent-flaeche: color-mix(in srgb, var(--ab-akzent) 8%, white);
+    --ab-karo-mass: 5mm;
+    /* Plotly-Graphen (plotly-defaults.js) lesen die Textfarbe aus --text */
+    --text: var(--ab-text);
+    --surface: #ffffff;
+}
+
+@page {
+    size: A4;
+    margin: 14mm 16mm 16mm;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #e9eaee;
+    color: var(--ab-text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+}
+
+/* ---- Bildschirm: Werkzeugleiste und Blatt als Papier ---- */
+
+.ab-werkzeug {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    background: #ffffff;
+    border-bottom: 1px solid var(--ab-linie);
+    font-size: 10pt;
+}
+
+.ab-werkzeug button {
+    font: inherit;
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--ab-akzent);
+    border-radius: 6px;
+    background: var(--ab-akzent);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.ab-blatt {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 1.5rem auto;
+    padding: 14mm 16mm 16mm;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+}
+
+.ab-ohne-loesungen .ab-loesungsblatt { display: none; }
+
+/* ---- Kopf ---- */
+
+.ab-kopf { margin-bottom: 5mm; }
+
+.ab-kopf__zeile {
+    display: flex;
+    gap: 6mm;
+    align-items: baseline;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid var(--ab-text);
+    font-size: 9pt;
+    color: var(--ab-gedaempft);
+}
+
+.ab-kopf__bereich { flex: 1; }
+
+.ab-schreiblinie {
+    display: inline-block;
+    width: 45mm;
+    border-bottom: 1px solid var(--ab-linie);
+}
+
+.ab-schreiblinie--kurz { width: 25mm; }
+
+.ab-kopf h1 {
+    margin: 4mm 0 2mm;
+    font-size: 17pt;
+    line-height: 1.2;
+}
+
+.ab-lernziel {
+    margin: 0;
+    padding: 2mm 3mm;
+    background: var(--ab-akzent-flaeche);
+    border-left: 3px solid var(--ab-akzent);
+}
+
+/* ---- Inhalt ---- */
+
+.ab-inhalt h2 {
+    margin: 6mm 0 2mm;
+    font-size: 12.5pt;
+}
+
+.ab-inhalt p { margin: 0 0 2.5mm; }
+
+.ab-inhalt ul, .ab-inhalt ol { margin: 0 0 2.5mm; padding-left: 6mm; }
+
+.ab-inhalt table {
+    border-collapse: collapse;
+    margin: 0 0 3mm;
+}
+
+.ab-inhalt th, .ab-inhalt td {
+    padding: 1mm 2.5mm;
+    border: 1px solid var(--ab-linie);
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Bausteine */
+
+.ab-szenario {
+    margin: 0 0 4mm;
+    padding: 2.5mm 3.5mm;
+    background: var(--ab-flaeche);
+    border: 1px solid var(--ab-linie);
+    border-radius: 2mm;
+}
+
+.ab-szenario > :last-child { margin-bottom: 0; }
+
+.ab-info { margin: 0 0 3mm; }
+
+.ab-aufgabe { margin: 5mm 0 3mm; }
+
+/* Seitenumbrüche: Überschriften nicht vom Inhalt trennen, kleine Bausteine nicht teilen */
+.ab-inhalt h2, .ab-aufgabe > h3, .ab-merk > h3 { break-after: avoid; }
+.ab-raum, .ab-fehler, .ab-szenario, .ab-inhalt table, .ab-training > p { break-inside: avoid; }
+
+.ab-aufgabe > h3, .ab-merk > h3 {
+    display: flex;
+    gap: 3mm;
+    align-items: baseline;
+    margin: 0 0 1.5mm;
+    font-size: 11pt;
+}
+
+.ab-sozialform {
+    font-size: 8.5pt;
+    font-weight: normal;
+    color: var(--ab-gedaempft);
+    border: 1px solid var(--ab-linie);
+    border-radius: 1.5mm;
+    padding: 0 1.5mm;
+}
+
+.ab-zusatz > h3::before { content: "★"; color: var(--ab-akzent); }
+
+.ab-beispiel {
+    margin: 4mm 0;
+    padding: 3mm 4mm;
+    border: 1px solid var(--ab-akzent);
+    border-radius: 2mm;
+}
+
+.ab-beispiel > h3 { margin: 0 0 2mm; font-size: 11pt; color: var(--ab-akzent); }
+
+.ab-fehler {
+    margin: 2mm 0 3mm;
+    padding: 3mm 4mm;
+    border: 1.5px dashed var(--ab-text);
+    border-radius: 2mm;
+}
+
+.ab-fehler::before {
+    content: "Diese Lösung enthält einen Fehler.";
+    display: block;
+    margin-bottom: 1.5mm;
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+.ab-merk {
+    margin: 5mm 0 3mm;
+    padding: 3mm 4mm;
+    border: 2px solid var(--ab-text);
+    border-radius: 2mm;
+    break-inside: avoid;
+}
+
+.ab-merk-tabelle { width: 100%; }
+
+.ab-merk-tabelle { border-collapse: collapse; }
+.ab-merk-tabelle th, .ab-merk-tabelle td {
+    padding: 1mm 2.5mm;
+    border: 1px solid var(--ab-linie);
+    text-align: left;
+    vertical-align: top;
+}
+.ab-merk-tabelle th { width: 42%; font-weight: normal; }
+
+.ab-merk-leer { height: 10mm; }
+
+/* Tipps, die keine Abrufhilfe sind (Beachte, Merkregel, reine Schrittnummer): ausgefüllt */
+.ab-merk-gegeben { font-style: italic; }
+
+/* Diagramm einer Trainingsaufgabe (aufgaben/runtime/task-visuals.js) */
+.ab-training-visual { margin: 2mm 0 3mm; break-inside: avoid; }
+.ab-training-visual .js-plotly-plot, .ab-training-visual > div { max-width: 100%; }
+
+.ab-luecke {
+    display: inline-block;
+    min-width: 22mm;
+    border-bottom: 1px solid var(--ab-text);
+}
+
+/* Schreibraum als Karofläche. --zeilen zählt Schreibzeilen: 1 Zeile = 2 Kästchen = 1 cm
+   (Schätzregeln in docs/plattform/lernformate/arbeitsblatt.md, „Schreibraum“). */
+.ab-raum {
+    height: calc(var(--zeilen, 2) * 2 * var(--ab-karo-mass));
+    margin: 1.5mm 0 3mm;
+    background-image:
+        linear-gradient(var(--ab-karo) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ab-karo) 1px, transparent 1px);
+    background-size: var(--ab-karo-mass) var(--ab-karo-mass);
+    border: 1px solid var(--ab-karo);
+}
+
+/* Ankreuzen */
+.ab-optionen { display: inline-flex; flex-wrap: wrap; gap: 2mm 7mm; margin-left: 2mm; }
+
+.ab-optionen--sc { display: grid; grid-template-columns: 1fr 1fr; margin: 1mm 0 0; }
+
+.ab-kreuz::before {
+    content: "";
+    display: inline-block;
+    width: 3.2mm;
+    height: 3.2mm;
+    margin-right: 1.5mm;
+    border: 1px solid var(--ab-text);
+    vertical-align: -0.4mm;
+}
+
+.ab-sc > li { margin-bottom: 3mm; break-inside: avoid; }
+.ab-sc p { margin: 0; }
+
+.ab-teilaufgaben { list-style: lower-alpha; }
+
+.ab-selbsteinschaetzung { display: flex; gap: 8mm; margin-top: 1.5mm; }
+
+/* Graphen */
+.ab-inhalt .graph-auto, .ab-inhalt .diagramm {
+    width: 100%;
+    height: 80mm;
+    margin: 2mm 0 3mm;
+    break-inside: avoid;
+}
+
+/* Diagramm zum Einzeichnen: größer, damit man darin arbeiten kann */
+.ab-inhalt .ab-zeichnen { break-inside: avoid; }
+.ab-inhalt .ab-zeichnen .graph-auto { height: 115mm; }
+
+/* Lösungsblatt */
+.ab-loesungsabschnitt { margin-bottom: 4mm; break-inside: avoid; }
+.ab-loesungsabschnitt h3 { margin: 0 0 1mm; font-size: 11pt; }
+.ab-loesungsabschnitt .ab-loesung { display: block; }
+
+.ab-fuss {
+    margin-top: 8mm;
+    padding-top: 1.5mm;
+    border-top: 1px solid var(--ab-linie);
+    font-size: 8.5pt;
+    color: var(--ab-gedaempft);
+}
+
+.ab-fehlerhinweis { color: #b00020; font-weight: bold; }
+
+/* ---- Druck ---- */
+
+@media print {
+    body { background: #ffffff; }
+    .ab-werkzeug { display: none; }
+    .ab-blatt {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+    .ab-loesungsblatt { break-before: page; }
+    .ab-lernziel, .ab-szenario, .ab-raum {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* Tabelle zum Ausfüllen (leere Zellen mit Schreibhöhe) */
+.ab-inhalt table.ab-ausfuelltabelle { width: 100%; }
+.ab-inhalt table.ab-ausfuelltabelle td { height: 9mm; }
+
+/* Ankreuzoptionen außerhalb einer Liste brauchen Abstand zum folgenden Text */
+.ab-inhalt > .ab-aufgabe .ab-optionen--sc { margin-bottom: 3mm; }
+
+/* Tabellen im Lösungsblatt wie im Blatt */
+.ab-loesungsblatt table { border-collapse: collapse; margin: 0 0 3mm; }
+.ab-loesungsblatt th, .ab-loesungsblatt td {
+    padding: 1mm 2.5mm;
+    border: 1px solid var(--ab-linie);
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Selbsteinschätzung nicht von ihrem Lernziel trennen */
+.ab-lernziel-check { break-inside: avoid; }
+
+/* Schreibraum bleibt bei seinem Auftrag: kein Umbruch zwischen Auftrag und Karofläche */
+.ab-inhalt :has(+ .ab-raum) { break-after: avoid; break-inside: avoid; }
+.ab-teilaufgaben > li { break-inside: avoid; }

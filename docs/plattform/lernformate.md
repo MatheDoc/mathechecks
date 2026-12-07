@@ -4,7 +4,7 @@
 
 Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang). Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Der umgesetzte Feed steht in `feed.md`, die Quoten in `quoten.md`.
 
-Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher: `check-lernen.md`). Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Stationen, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
+Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher: `check-lernen.md`, `check-festigen.md`, `arbeitsblatt.md`). Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Stationen, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
 
 ## Ausgangslage
 
@@ -55,9 +55,9 @@ Der Abschluss einer Einheit ist ein **Ereignis** („Check erarbeitet“), kein 
 - Eine Einheit lässt sich unterbrechen und fortsetzen. Aktivitäten können übersprungen, die Einheit abgebrochen werden; „übersprungen“ bleibt von „erledigt“ unterschieden.
 - Fehlt ein Inhalt (z. B. noch kein Video) oder eine Voraussetzung (z. B. kein Konto für Recall), überspringt der Player den Schritt oder nutzt den festgelegten Ersatz. Ein Format darf nie an einer leeren Stelle hängen bleiben. Der Ausbaustand je Check (vollständig / mit Ersatzweg / ungeeignet) wird aus den vorhandenen Daten abgeleitet, nicht gepflegt.
 - Verdeckte Wiederholung ist eine Funktion des Players: Einheiten können mit ein bis zwei kurzen Abruffragen zu früher erarbeiteten Checks beginnen.
-- **Abschlussbildschirm** für alle Formate gleich aufgebaut (umgesetzt 2026-12-05, `renderFinishScreen` in `lernen.js`): Kopf mit Format, Ereignis und Gegenstand; **Dein Durchlauf** (Ergebniszeilen mit Ton und Text); **Wie geht es weiter?** (hervorgehoben, eine Empfehlung, genau ein Hauptknopf, bei Formaten über mehrere Checks die Arbeitsliste); Fußzeile mit Nebenwegen. Das Format liefert nur die Inhalte. Kein hartes Tor: Der Abschluss ist immer erreichbar; das Ereignis benennt ehrlich, was passiert ist, und der Anschluss legt den fehlenden Schritt nahe.
-- **Übergänge** zwischen Aktivitäten sind im Player einheitlich und je Format fest (keine Nutzereinstellung). Navigation *innerhalb* einer Aktivität bleibt in deren Karte (z. B. Blättern im Warm-Up); der Übergang sitzt rechts in der Player-Zeile, ohne eigene Leiste unter der Aktivität. Vor dem Abschluss steht dort „Überspringen“, danach „Weiter zum …“, der sich füllt (Countdown) und sich mit ✕ oder jeder Interaktion anhalten lässt. Ausnahme: nach Training oder Test kein Countdown, weil Ergebnis und Lösung gelesen werden sollen. Eigene Abschlusslogiken der Module (Haken, Popup, Links am Ende) entfallen im Player.
-- **Seite:** eine einzige Player-Seite, Format und Stoffauswahl als Parameter (z. B. `/lernen.html?format=check-lernen&check=…`), weil Formate über mehrere Lernbereiche reichen. Kopfzeile nur Logo, Stufe und Menü. Darunter die **Player-Zeile**, gleich aufgebaut für alle Formate: links „Beenden“, in der Mitte der Fortschritt in der Darstellung des Formats (Neu lernen: Schritte mit Linien; Wo stehe ich?: „Frage 4 von 12“; Skript lernen: Abschnitte; Probeklausur: Aufgabennummern), rechts „Überspringen“ bzw. „Weiter“.
+- **Abschlussbildschirm** für alle Formate gleich aufgebaut (umgesetzt 2026-12-05, `renderFinishScreen` in `lernen.js`): Kopf mit Format, Ereignis und Gegenstand; **Dein Durchlauf** (genau eine Zeile je Schritt mit einem Wert: der **Quote dieser Einheit**, bei mehreren Durchgängen eines Moduls deren Mittel; Aktivitäten ohne Quote wie Video mit Zustand; keine Check-Quote-Zeile, denn sie mischt frühere Durchgänge hinein und gehört als Zustand zu Meine Checks; entschieden 2026-12-07). Darunter, nur mit Konto und wenn die Einheit trainiert hat, eine **Tendenzzeile** „Check-Quote 72 % → 85 % +13“: Stand vor der ersten bis nach der letzten Trainingsaufgabe der Einheit, als Motivation (ohne Vorwert „jetzt X %“, gleich „unverändert“; Rückgang neutral, Zuwachs grün; ergänzt 2026-12-07); **Wie geht es weiter?** (hervorgehoben, eine Empfehlung, genau ein Hauptknopf, bei Formaten über mehrere Checks die Arbeitsliste); Fußzeile mit Nebenwegen. Das Format liefert nur die Inhalte. Kein hartes Tor: Der Abschluss ist immer erreichbar; das Ereignis benennt ehrlich, was passiert ist, und der Anschluss legt den fehlenden Schritt nahe.
+- **Übergänge** zwischen Aktivitäten sind im Player einheitlich und je Format fest (keine Nutzereinstellung). Navigation *innerhalb* einer Aktivität bleibt in deren Karte (z. B. Blättern im Warm-Up); der Übergang sitzt rechts in der Player-Zeile, ohne eigene Leiste unter der Aktivität. „Weiter zum …“ erscheint erst, wenn die Aktivität fertig ist; nach passiven Schritten (Video, Warm-Up) füllt er sich (Countdown) und lässt sich mit ✕ oder jeder Interaktion anhalten. Nach Recall, Training und Test kein Countdown, weil Ergebnis und Lösung gelesen werden sollen. Einen Knopf „Überspringen“ gibt es nicht: Springen geht über die Streifen (entschieden 2026-12-07). Eigene Abschlusslogiken der Module (Haken, Popup, Links am Ende) entfallen im Player.
+- **Seite:** eine einzige Player-Seite, Format und Stoffauswahl als Parameter (z. B. `/lernen.html?format=check-lernen&check=…`), weil Formate über mehrere Lernbereiche reichen. Während einer Einheit **entfällt die Kopfzeile der Seite**, damit Platz und Fokus beim Player liegen (entschieden 2026-12-07). Oben steht nur die **Player-Zeile**, gleich aufgebaut für alle Formate: links ✕ (Beenden), in der Mitte der Fortschritt, rechts „Weiter“ (nur nach dem Abschluss eines Schritts). Fortschritt bei Einheiten mit Schritten (Neu lernen, Festigen): **ein schmaler Streifen je Schritt** mit Namen darunter, der sich mit dem Fortschritt im Modul füllt (Video: Abspielstand; Warm-Up: fertige Karten; Recall: Phasen und erkannte Tipps; Training: erledigte Teilaufgaben; Test: beantwortete Fragen); Antippen springt zum Schritt, nach vorn übergangene Schritte gelten als übersprungen. Andere Formate zeigen den Fortschritt in ihrer Darstellung (Wo stehe ich?: „Frage 4 von 12“; Skript lernen: Abschnitte; Probeklausur: Aufgabennummern).
 - **Kartenmaß systemweit einheitlich** (Bibliothek und alle Formate): eine Kartenhöhe (Bühne unter der Leiste, Scrollen nur in der Karte) und eine Kartenbreite. Keine format- oder modulspezifischen Maße; Unterschiede im Inhalt (z. B. größere Schrift im Test, Video mittig) regelt das Modul innerhalb der Karte. Ausnahme: das Skript als Lesetext in natürlicher Länge.
 - **Werkzeugleiste** rechts überall gleich; der Player meldet je Schritt das laufende Modul, dessen Sperren gelten (gesperrte Werkzeuge ausgegraut mit Grund).
 - Der Player trägt das Format als `context_key` in die Ereignisse ein (heute `free`). So lässt sich später zeigen, über welche Formate eine Quote entstanden ist.
@@ -136,19 +136,7 @@ Neuen Stoff eines Checks erarbeiten, durchgehend nach dem Prinzip des Fadings: V
 
 ### Festigen (`check-festigen`, Priorität 1)
 
-Einen bereits erarbeiteten Check stabilisieren und den Kompetenznachweis erbringen. Gleiche Architektur wie Neu lernen.
-
-| Angabe | Festlegung |
-|---|---|
-| Lernziel | Den Check mit Abstand sicher abrufen und anwenden; Kompetenznachweis |
-| Auswahl | Genau ein Check |
-| Reihenfolge | Recall (Vorgehen aus dem Gedächtnis) → Training (neue Variante) → Test |
-| Ende | Nach dem Test |
-| Abschluss | „Check gefestigt“ mit Testergebnis und Quotenentwicklung |
-| Anschluss | Bei gutem Test: Erklären; bei schwachem Test: Training oder erneut Festigen nach Abstand; sonst nächster fälliger Check |
-
-- Sinnvoll erst mit Abstand zu Neu lernen (wie heute `G` im Feed); Meine Checks zeigt, wann ein Check fällig ist.
-- **Recall ohne Konto:** läuft fast bis zum Ende durch (Cues, eigenes Erinnern); das Textfeld bleibt wie bisher gesperrt, und statt „Antworten auswerten“ steht „Recall abschließen“. Die KI-Auswertung und damit die Recall-Quote gibt es nur mit Konto.
+Einen bereits erarbeiteten Check mit Abstand stabilisieren und den Kompetenznachweis erbringen: Recall → Training → Test, Abschluss „Check gefestigt“, Anschluss nach dem Testergebnis (Erklären, Training oder Neu lernen). Recall ohne Konto mit „Recall abschließen“. Festlegungen, Umsetzung und offene Fragen: `lernformate/check-festigen.md`.
 
 ### Erklären (`check-erklaeren`)
 
@@ -219,9 +207,9 @@ Eine Klausur aus der Stoffauswahl, als PDF erzeugt, mit Musterlösung und Selbst
 - **Keine Doppelung zum Training:** Das Training prüft einzelne Ergebnisse. Die Probeklausur bewertet die vollständige schriftliche Lösung. Deshalb gibt es keine Eingabeprüfung, sondern eine **Selbstkorrektur an der Musterlösung** mit Punkten je Teilaufgabe.
 - Ablauf im Player: Dokument (Aufgabe, als PDF druckbar) → Bearbeitung auf Papier → Musterlösung und Selbstkorrektur je Teilaufgabe → Abschluss mit Anschluss je Check.
 
-### Arbeitsblatt (`arbeitsblatt`, später)
+### Arbeitsblatt (`arbeitsblatt`)
 
-Zusammenstellung für den analogen Unterricht, a priori druckfertig: Skriptabschnitt, Tipps selbst aufschreiben (die Vorgehensweisen, die im Skript zwischen den Zeilen stehen; z. B. als Lückentext zu Cue und Response), eine Trainingsaufgabe, Single-Choice-Fragen zum Ankreuzen, Lösungen getrennt. Braucht das nach Checks gegliederte Skript und den Regler „Aufgabe: fest“.
+Druckfertiges Blatt zu einem Check für den analogen Unterricht, von der Lehrkraft verteilt, Lösungsblatt getrennt und zuschaltbar. Festes Gerüst aus deterministischen Bausteinen (Kopf, Lernziel, Musterbeispiel, Trainingsaufgabe, Fehler finden, Merkkasten aus den Tipps, Selbstkontrolle aus dem Test, Selbsteinschätzung) und KI-Stellen, die je Check einmal nach festen Regeln erzeugt und durchgesehen werden (Szenario, Verständnisfrage, Infotext, hinführende Aufgaben, Sternchenaufgabe). Erstellen bei Bedarf; das Skript bleibt Quelle. Gerüst, Regeln, Prototyp und offene Fragen: `lernformate/arbeitsblatt.md`.
 
 ## Vorhaben: Meine Checks
 
@@ -306,7 +294,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 
 ## Umsetzungsstand
 
-Prototyp des Players mit Neu lernen (noch nicht verlinkt), Stand und Dateien in `lernformate/check-lernen.md`.
+Prototyp des Players mit Neu lernen und Festigen (noch nicht verlinkt; zum Testen im ⋮-Menü der Kompetenzliste), Stand und Dateien in `lernformate/check-lernen.md` und `lernformate/check-festigen.md`. Player-Zeile mit Streifen, ohne Kopfzeile der Seite (2026-12-07).
 
 Außerdem umgesetzt:
 
@@ -319,7 +307,7 @@ Außerdem umgesetzt:
 
 | Strang | Inhalt | Abhängigkeit |
 |---|---|---|
-| A Lernformate | Grundsatzgespräch geführt (2026-12-02). 1. Festigen und Erklären im Player (gleiche Architektur wie Neu lernen; Recall ohne Konto mit „Recall abschließen“). 2. Lernbereichsseite mit Neu lernen / Festigen / Erklären je Check und Startseite mit Suchfeld; damit Prototyp verlinkt, Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik (lösen Session und Dashboard ab). 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen, Arbeitsblatt | 3 vor Ablösung von Feed und Session; 6 braucht F; 7 braucht B |
+| A Lernformate | Grundsatzgespräch geführt (2026-12-02). Neu lernen und Festigen als Prototyp im Player (2026-12-07). 1. Erklären im Player (gleiche Architektur wie Neu lernen; Recall ohne Konto mit „Recall abschließen“). 2. Lernbereichsseite mit Neu lernen / Festigen / Erklären je Check und Startseite mit Suchfeld; damit Prototyp verlinkt, Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik (lösen Session und Dashboard ab). 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen, Arbeitsblatt. Später grundsätzlich und formatübergreifend: Abschluss und Anschluss nach Ergebnissen (Ereignis, Formulierung, Empfehlung aus allen Schritten), Zusammenhang der Formate (Abstand, Reihenfolge), einheitliches Layout des Abschlusses (bis dahin bleibt der jetzige Bildschirm) | 3 vor Ablösung von Feed und Session; 6 braucht F; 7 braucht B |
 | B Skript | Zielstruktur festgelegt (`docs/inhalte.md`, „Gliederung nach Checks“: `##` Themenblock, `###` je Check mit Anker, `### Exkurs: …`; Prüfskript `lernbereiche/validate_skript.py`, 2026-12-01). Umgestellt: Produktlebenszyklus, Hypothesentests, Zinseszins-, Renten-, Tilgungsrechnung, Lineare Gleichungssysteme (Check 4×4 gestrichen, neuer Check „Parameterabhängige LGS“), Matrizenrechnung (Checks Inverse 4×4, Transponierte und Determinanten gestrichen, Determinante als Exkurs; Check „Matrizen beschreiben“ abgetrennt; 6 Checks). Offen: übrige Lernbereiche (Auswertung, dann Überarbeitung mit `/lernbereich-erstellen`) | Voraussetzung für Skript lernen und Arbeitsblatt |
 | C KI-Agent | KI-Hilfe in der Werkzeugleiste live (Edge Function wie Recall/Feynman), Limits, Kosten, Datenschutz bei Minderjährigen; später rollenspezifische Agenten je Modul | unabhängig |
 | D Design | einheitliches Farbschema statt vieler Modulfarben (Vorbild Video), Icons statt Emojis, motivierende Gestaltung der Einstiege, eigene Gestaltung der Karteikarten, Feinschliff | am Ende |

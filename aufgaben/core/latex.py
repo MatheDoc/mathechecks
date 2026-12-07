@@ -43,6 +43,26 @@ def coeff_latex(val: float, var: str, *, leading: bool = False) -> str:
     return f"{sign}{num}{var}"
 
 
+def coeff_text(num_text: str, term: str) -> str:
+    """Bereits formatierten Koeffizienten vor *term* setzen, Betrag 1 weglassen.
+
+    Für Generatoren mit eigener Zahlenformatierung (Rundung, Dezimalstellen).
+    ``num_text`` darf ein Vorzeichen tragen: ``"1"``, ``"-1"``, ``"+2,5"`` …
+    Beginnt *term* mit ``\\cdot``, entfällt der Malpunkt zusammen mit der 1.
+
+    - ``("1", "x")``                → ``"x"``
+    - ``("-1", "x")``               → ``"-x"``
+    - ``("+1", "x^2")``             → ``"+x^2"``
+    - ``("1", "\\cdot e^{-2x}")``   → ``"e^{-2x}"``
+    - ``("-2,5", "x")``             → ``"-2,5x"``
+    """
+    sign = num_text[:1] if num_text[:1] in {"+", "-"} else ""
+    body = num_text[len(sign):]
+    if body == "1":
+        return sign + term.removeprefix("\\cdot").lstrip()
+    return f"{num_text}{term}"
+
+
 def const_latex(val: float) -> str:
     """Konstanter Term (``"+3"``, ``"-1"``, ``""`` bei 0)."""
     if val == 0:

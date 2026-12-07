@@ -1,5 +1,6 @@
 import random
 
+from aufgaben.core.latex import coeff_text
 from aufgaben.core.tolerances import nice_axis_max
 from aufgaben.generators.analysis.shared_numbers import uniform_sig
 
@@ -39,11 +40,13 @@ def _align_equations(expressions: list[str]) -> str:
 
 
 def _latex_supply(slope: float, intercept: float) -> str:
-    return f"p_A(x)={_fmt_number(slope, max_decimals=2)}x{_signed(intercept, max_decimals=1)}"
+    slope_x = coeff_text(_fmt_number(slope, max_decimals=2), "x")
+    return f"p_A(x)={slope_x}{_signed(intercept, max_decimals=1)}"
 
 
 def _latex_demand(slope_abs: float, intercept: float) -> str:
-    return f"p_N(x)=-{_fmt_number(slope_abs, max_decimals=2)}x{_signed(intercept, max_decimals=1)}"
+    slope_x = coeff_text("-" + _fmt_number(slope_abs, max_decimals=2), "x")
+    return f"p_N(x)={slope_x}{_signed(intercept, max_decimals=1)}"
 
 
 def _sample_linear_market_parameters(

@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Stand 2026-12-05. Format-Dokument zum Zielbild in `../lernformate.md` (Schichten, Player, Regler, Stationen). Dort steht, was für alle Formate gilt; hier steht nur, was Neu lernen ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
+Stand 2026-12-07. Format-Dokument zum Zielbild in `../lernformate.md` (Schichten, Player, Regler, Stationen). Dort steht, was für alle Formate gilt; hier steht nur, was Neu lernen ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
 
 Prototyp gebaut, noch nicht verlinkt (siehe **Umsetzung**). Oberfläche „Neu lernen“, intern `check-lernen`.
 
@@ -38,7 +38,7 @@ Dauer je nach Check etwa 15–25 Minuten.
 | Training | `training` | selbst rechnen | jede Teilaufgabe gelöst oder aufgedeckt | kein Countdown; „Weiter zum Abschluss“ |
 | Abschluss | – | Rückmeldung | – | Anschluss-Knöpfe |
 
-- Vor dem Fertig-Ereignis steht rechts in der Player-Zeile „Überspringen“, danach „Weiter zum …“. Die Schritte sind in der Schrittleiste frei wählbar, ohne Sperren.
+- Player-Zeile: ein Streifen je Schritt, der sich mit dem Fortschritt im Modul füllt (Video: Abspielstand; Warm-Up: fertige Karten, wie die Punkte im Kartenkopf; Training: erledigte Teilaufgaben). „Weiter zum …“ erscheint erst nach dem Fertig-Ereignis; einen Knopf „Überspringen“ gibt es nicht. Die Schritte sind über die Streifen frei wählbar, ohne Sperren; nach vorn übergangene gelten als übersprungen.
 - Regler: Werkzeugleiste je laufendem Modul; im Training Abschluss „meldet an das Format“ (`freeComplete: false`), im Warm-Up kein eigenes Popup. Alle Ereignisse tragen `context_key = check-lernen`.
 
 ## Ausbaustand und Ersatzwege
@@ -61,7 +61,7 @@ Vollständig ausgebaut sind Binomialverteilung, Hypothesentests, Lineare Gleichu
 Aufbau wie in allen Formaten (gemeinsamer Abschlussbildschirm des Players, siehe `../lernformate.md`, „Player“). Formatspezifisch sind nur die Inhalte:
 
 - **Ereignis:** „Check erarbeitet“, wenn das Training fertig ist und mindestens eine Teilaufgabe selbst gelöst wurde (ohne „Alle Lösungen zeigen“). Sonst „Einheit beendet“. Nur „erarbeitet“ wird gespeichert und trägt später die Station „Gelernt“.
-- **Dein Durchlauf** je Schritt: Video (ganz angesehen / angefangen / übersprungen), Warm-Up (Schritte auf Anhieb, mit Lösung), Training (selbst gelöste und aufgedeckte Teilaufgaben, auch ohne Konto; mit Konto Quote des Durchgangs), mit Konto zusätzlich die Check-Quote.
+- **Dein Durchlauf**, eine Zeile je Schritt mit einem Wert: Video (angesehen / angefangen / übersprungen), Warm-Up (Anteil der Schritte auf Anhieb), Training (Quote dieser Einheit). Die Trainingsquote ist der Taskscore je Aufgabe (`quoten.md`), bei mehreren Aufgaben in der Einheit deren Mittel; Aufgaben mit „Alle Lösungen zeigen“ zählen wie auf dem Server nicht. Mit Konto liefert der Server den Taskscore, ohne Konto rechnet der Player ihn nach derselben Formel aus den Feldversuchen (Versuchsabzug 0,5). Keine Check-Quote-Zeile, aber mit Konto die Tendenzzeile „Check-Quote vorher → nachher“ über alle Trainingsaufgaben der Einheit (siehe `../lernformate.md`).
 - **Wie geht es weiter?** Der Anschluss legt den kleinsten sinnvollen Schritt nahe, statt zu sperren:
 
 | Lage | Empfehlung | Hauptknopf | daneben |
@@ -97,11 +97,12 @@ Läuft vollständig ohne Konto. Ohne Konto gibt es keine Quoten im Abschluss (�
 Ziel ist eine professionelle, sofort verständliche Bedienung (Maßstab: Fremde überzeugen sich in der ersten Minute). Was für alle Formate gilt (Player-Zeile, Übergänge, Abschluss), steht in `../lernformate.md`.
 
 - **Einstieg:** Die Einheit beginnt direkt mit dem Video, ohne Vorschaltseite.
-- **Orientierung:** Schrittleiste mit Verbindungslinien, ✓ nur für wirklich Bearbeitetes; Fortsetzen am letzten Schritt.
+- **Fokus:** Während der Einheit keine Kopfzeile der Seite; oben nur ✕, Streifen und „Weiter“.
+- **Orientierung:** Streifen je Schritt, die sich mit dem Fortschritt füllen (Vorbild: `docs/prototypen/lernformate/`); Fortsetzen am letzten Schritt.
 - **Kein Hängenbleiben:** Jeder Schritt lässt sich überspringen, der Abschluss ist immer erreichbar; Übersprungenes wird im Abschluss benannt und der Anschluss empfiehlt den fehlenden Schritt.
 - **Ehrliche Rückmeldung:** Ereignis nach dem, was wirklich passiert ist („Einheit beendet“ statt „Check erarbeitet“, wenn nichts selbst gelöst wurde), ohne Tadel.
 - **Ein Hauptknopf** im Anschluss; alles andere sekundär.
-- **Barrierefreiheit (Grundlage):** Fokus springt beim Schrittwechsel auf die neue Aktivität und im Abschluss auf die Überschrift; Schrittwechsel, Countdown und Abschluss werden über eine Live-Region angesagt; „erledigt“ in der Schrittleiste auch für Screenreader; Ergebnis-Töne zusätzlich als Text; Countdown anhaltbar, ohne Animation bei `prefers-reduced-motion`.
+- **Barrierefreiheit (Grundlage):** Fokus springt beim Schrittwechsel auf die neue Aktivität und im Abschluss auf die Überschrift; Schrittwechsel, Countdown und Abschluss werden über eine Live-Region angesagt; Schritt, Position und „erledigt“/„übersprungen“ der Streifen auch für Screenreader; Ergebnis-Töne zusätzlich als Text; Countdown anhaltbar, ohne Animation bei `prefers-reduced-motion`.
 - **Offen für Strang D:** Abschluss auf breiten Bildschirmen (heute linksbündig mit viel Leerraum rechts), Gestaltung der Ergebniszeilen, motivierende Wirkung von „Check erarbeitet“.
 
 ## Umsetzung
@@ -117,6 +118,6 @@ Ziel ist eine professionelle, sofort verständliche Bedienung (Maßstab: Fremde 
 
 ## Offene Fragen
 
-1. **Gezielt Teilaufgaben wiederholen:** Kennung je Teilaufgabe im Aufgabenformat einführen, oder bei „Noch eine Aufgabe“ bleiben? (Befund oben.)
+1. **Gezielt Teilaufgaben wiederholen:** wünschenswert, aber nicht überall möglich: Teilaufgaben hängen teils voneinander ab, und eine neue Zufallsaufgabe kann andere Teilfragen bringen (mal passt die Variante genau, mal nicht). Je Aufgabensammlung prüfen, wo es geht (Befund oben); bis dahin „Noch eine Aufgabe“ (Stand 2026-12-07).
 2. **Verdeckte Wiederholung zum Einstieg:** ein bis zwei Abruffragen zum vorigen Check (Player-Funktion laut Konzept), sobald der Kurzfragen-Pool steht?
-3. **Schwellen im Anschluss:** 80 % bzw. „Lösung aufgedeckt“ als Grenze für „Noch eine Aufgabe“ zuerst; mit Lernenden prüfen.
+3. **Abschluss und Anschluss nach Ergebnissen:** Wie Ereignis und Empfehlung von den einzelnen Ergebnissen abhängen (heute 80 % bzw. „Lösung aufgedeckt“ als Grenze für „Noch eine Aufgabe“), wird formatübergreifend grundsätzlich diskutiert (`../lernformate.md`, Nächste Schritte, Strang A); bis dahin bleibt der jetzige Bildschirm.

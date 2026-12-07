@@ -98,6 +98,18 @@ function buildSkriptHref(check) {
     return "";
 }
 
+// Vorübergehend zum Testen des Prototyps Arbeitsblatt (lernformate.md); entfällt mit dem Aufräumen der Kompetenzliste.
+let arbeitsblaetter = {};
+
+async function loadArbeitsblaetter() {
+    try {
+        const res = await fetch("/arbeitsblaetter.json", { cache: "no-cache" });
+        arbeitsblaetter = res.ok ? await res.json() : {};
+    } catch {
+        arbeitsblaetter = {};
+    }
+}
+
 function renderRow(check) {
     const nummerRaw = Number(check?.Nummer);
     const nummer = Number.isFinite(nummerRaw) ? String(nummerRaw) : "-";
@@ -113,12 +125,19 @@ function renderRow(check) {
     const lernenItem = check?.check_id
         ? renderCardMenuLinkMarkup({ emoji: "🚀", label: "Neu lernen (Test)", href: `/lernen.html?format=check-lernen&check_id=${encodeURIComponent(check.check_id)}` })
         : "";
+    const festigenItem = check?.check_id
+        ? renderCardMenuLinkMarkup({ emoji: "🔁", label: "Festigen (Test)", href: `/lernen.html?format=check-festigen&check_id=${encodeURIComponent(check.check_id)}` })
+        : "";
+    const arbeitsblattHref = arbeitsblaetter[check?.check_id] || "";
+    const arbeitsblattItem = arbeitsblattHref
+        ? renderCardMenuLinkMarkup({ emoji: "📄", label: "Arbeitsblatt (Test)", href: arbeitsblattHref })
+        : "";
     const trainingItem = trainingHref ? renderCardMenuLinkMarkup({ emoji: "🏋️", label: "Training", href: trainingHref, tone: "training" }) : "";
     const recallItem = recallHref ? renderCardMenuLinkMarkup({ emoji: "🧠", label: "Recall", href: recallHref, tone: "recall" }) : "";
     const feynmanItem = feynmanHref ? renderCardMenuLinkMarkup({ emoji: "🎓", label: "Feynman", href: feynmanHref, tone: "feynman" }) : "";
     const testItem = testHref ? renderCardMenuLinkMarkup({ emoji: "🎯", label: "Test", href: testHref, tone: "test" }) : "";
     const skriptItem = skriptHref ? renderCardMenuLinkMarkup({ emoji: "📖", label: "Skript", href: skriptHref, tone: "skript" }) : "";
-    const menuItems = lernenItem + trainingItem + testItem + recallItem + feynmanItem + skriptItem;
+    const menuItems = lernenItem + festigenItem + arbeitsblattItem + trainingItem + testItem + recallItem + feynmanItem + skriptItem;
     const actionsMenu = menuItems ? renderCardActionsMenuMarkup(menuItems) : "";
 
     return `
@@ -163,7 +182,7 @@ export async function initKompetenzlisteModule({
         return;
     }
 
-    const checks = await getChecksByLernbereich(lernbereich);
+    const [checks] = await Promise.all([getChecksByLernbereich(lernbereich), loadArbeitsblaetter()]);
     root.innerHTML = renderList(checks);
     initCardMenuDismiss(root);
 

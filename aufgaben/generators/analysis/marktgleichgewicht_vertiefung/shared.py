@@ -2,6 +2,7 @@ import math
 import random
 from collections.abc import Callable
 
+from aufgaben.core.latex import coeff_text
 from aufgaben.core.tolerances import nice_axis_max
 from aufgaben.generators.analysis.marktgleichgewicht_grundlagen.shared import (
     _fmt_number,
@@ -27,47 +28,53 @@ def _align_equations(expressions: list[str]) -> str:
     return f"$$ \\begin{{align*}} {joined} \\end{{align*}} $$"
 
 
+def _n5(value: float) -> str:
+    return _fmt_number(value, max_decimals=5)
+
+
+def _exp_term(rate: float) -> str:
+    return f"\\cdot e^{{{coeff_text('-' + _n5(rate), 'x')}}}"
+
+
 def _latex_supply_linear(slope: float, intercept: float) -> str:
-    return f"p_A(x)={_fmt_number(slope, max_decimals=5)}x{_signed(intercept, max_decimals=5)}"
+    return f"p_A(x)={coeff_text(_n5(slope), 'x')}{_signed(intercept, max_decimals=5)}"
 
 
 def _latex_demand_quadratic(a2: float, a1: float, a0: float) -> str:
-    a2_text = _fmt_number(abs(a2), max_decimals=5)
-    a1_text = _fmt_number(abs(a1), max_decimals=5)
     return (
         "p_N(x)="
-        f"-{a2_text}x^2"
-        f"-{a1_text}x"
-        f"+{_fmt_number(a0, max_decimals=5)}"
+        f"{coeff_text('-' + _n5(abs(a2)), 'x^2')}"
+        f"{coeff_text('-' + _n5(abs(a1)), 'x')}"
+        f"+{_n5(a0)}"
     )
 
 
 def _latex_supply_quadratic(a2: float, a1: float, a0: float) -> str:
     return (
         "p_A(x)="
-        f"{_fmt_number(a2, max_decimals=5)}x^2"
-        f"+{_fmt_number(a1, max_decimals=5)}x"
-        f"+{_fmt_number(a0, max_decimals=5)}"
+        f"{coeff_text(_n5(a2), 'x^2')}"
+        f"{coeff_text('+' + _n5(a1), 'x')}"
+        f"+{_n5(a0)}"
     )
 
 
 def _latex_supply_exp(amplitude: float, rate: float, ceiling: float) -> str:
     return (
         "p_A(x)="
-        f"-{_fmt_number(amplitude, max_decimals=5)}\\cdot e^{{-{_fmt_number(rate, max_decimals=5)}x}}"
-        f"+{_fmt_number(ceiling, max_decimals=5)}"
+        f"{coeff_text('-' + _n5(amplitude), _exp_term(rate))}"
+        f"+{_n5(ceiling)}"
     )
 
 
 def _latex_demand_linear(slope_abs: float, intercept: float) -> str:
-    return f"p_N(x)=-{_fmt_number(slope_abs, max_decimals=5)}x+{_fmt_number(intercept, max_decimals=5)}"
+    return f"p_N(x)={coeff_text('-' + _n5(slope_abs), 'x')}+{_n5(intercept)}"
 
 
 def _latex_demand_exp(amplitude: float, rate: float, floor: float) -> str:
     floor_sign = _signed(floor, max_decimals=5)
     return (
         "p_N(x)="
-        f"{_fmt_number(amplitude, max_decimals=5)}\\cdot e^{{-{_fmt_number(rate, max_decimals=5)}x}}"
+        f"{coeff_text(_n5(amplitude), _exp_term(rate))}"
         f"{floor_sign}"
     )
 

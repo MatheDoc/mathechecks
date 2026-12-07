@@ -9,7 +9,7 @@ module_key: lernen
 hide_lb_switch: true
 published: true
 noindex: true
-page_css: /assets/css/lernen.css?v=20261205-abschluss
+page_css: /assets/css/lernen.css?v=20261207-trend
 page_css_extra:
   - /assets/css/warmup.css?v=20261203-verflechtung
   - /assets/css/video.css?v=20261130-buehne

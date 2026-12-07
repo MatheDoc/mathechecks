@@ -1,17 +1,17 @@
-import { initTrainingModule } from "./modules/training.js?v=20261206-kein-haken";
-import { initRecallModule } from "./modules/recall.js?v=20261206-kein-haken";
+import { initTrainingModule } from "./modules/training.js?v=20261207-quoten";
+import { initRecallModule } from "./modules/recall.js?v=20261207-player";
 import { initFeynmanModule } from "./modules/feynman.js?v=20261206-kein-haken";
-import { initTestModule } from "./modules/test.js?v=20261206-kein-haken";
+import { initTestModule } from "./modules/test.js?v=20261207-player";
 import { initFlashcardsModule } from "./modules/flashcards.js?v=20261206-kein-haken";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261206-ggz";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261206-ggz";
 import { initStartModule } from "./modules/start.js?v=20261206-kein-haken";
-import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261205-lernen-test";
-import { initWarmupModule } from "./modules/warmup.js?v=20261205-title-wrap";
-import { initVideoModule } from "./modules/video.js?v=20261130-leiste";
+import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261207-player";
+import { initWarmupModule } from "./modules/warmup.js?v=20261207-player";
+import { initVideoModule } from "./modules/video.js?v=20261207-player";
 import "./modules/ui/tool-panel.js?v=20261206-ggz"; // Werkzeugleiste aller Modulseiten
-import { initLernenModule } from "./modules/lernen.js?v=20261206-kein-haken";
+import { initLernenModule } from "./modules/lernen.js?v=20261207-trend";
 import { initFeedActivityGuard } from "./modules/ui/feed-activity-guard.js?v=20260516-feed-dialog-polish";
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20260925-session-scope";
 

@@ -276,7 +276,10 @@ function buildTestCompletionDetails(results, source = "complete") {
   };
 }
 
-function initInteractiveTestCards(root, lernbereich) {
+// Optionen für den Player (lernen.js): contextKey für die Ereignisse; onProgress(anteil 0–1) je
+// beantworteter Frage; onReady(rates, { correctCount, totalCount }) nach der Auswertung statt Haken und Popup.
+function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onProgress = null, onReady = null } = {}) {
+  const player = typeof onReady === "function";
   const cards = root.querySelectorAll("[data-test-card]");
 
   cards.forEach((card) => {
@@ -344,6 +347,7 @@ function initInteractiveTestCards(root, lernbereich) {
       if (!entry) return;
 
       if (progressEl) progressEl.textContent = `Frage ${runIndex + 1} von ${run.length}`;
+      if (typeof onProgress === "function") onProgress(runIndex / run.length);
       if (feedbackEl) {
         feedbackEl.hidden = true;
         feedbackEl.innerHTML = "";
@@ -504,7 +508,7 @@ function initInteractiveTestCards(root, lernbereich) {
           activityType: "test",
           lernbereichSlug: lernbereich,
           checkId,
-          contextKey: "free",
+          contextKey,
           details: buildTestCompletionDetails(results, "free_complete"),
         });
 
@@ -531,6 +535,7 @@ function initInteractiveTestCards(root, lernbereich) {
     }
 
     function ensureFreeCompletionControl(ready = false) {
+      if (player) return;
       if (!freeCompletionControl) {
         freeCompletionControl = attachFreeCompletionControl(section, {
           cardSelector: "[data-test-card]",
@@ -548,8 +553,12 @@ function initInteractiveTestCards(root, lernbereich) {
         detail: { results: results.slice() },
         bubbles: true,
       }));
-      void recordTestActivityOnce();
+      const recording = recordTestActivityOnce();
       ensureFreeCompletionControl(true);
+      if (player) {
+        const summary = { correctCount: results.filter((result) => result.correct).length, totalCount: results.length };
+        recording.then((rates) => onReady(rates, summary), () => onReady(null, summary));
+      }
     }
 
     function resetTestCard() {
@@ -610,6 +619,7 @@ function initInteractiveTestCards(root, lernbereich) {
       if (answersEl) delete answersEl.dataset.locked;
       runIndex += 1;
       if (runIndex >= run.length) {
+        if (typeof onProgress === "function") onProgress(1);
         finishRun();
         return;
       }
@@ -689,4 +699,19 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
   });
   bindCheckPositionPersistence(root, lernbereich, state);
   await renderMath(root);
+}
+
+// Eine Testkarte für einen einzelnen Check (Player, Format „Festigen“, lernen.js).
+export async function renderTestCardForCheck(host, check, { contextKey = "free", onProgress = null, onReady = null } = {}) {
+  if (!host || !check) return null;
+  host.innerHTML = renderCard(check);
+  const section = host.querySelector("[data-test-check-viewport]");
+  if (section) section.__testCheck = check;
+  initInteractiveTestCards(host, check.Lernbereich || "", { contextKey, onProgress, onReady });
+  getUserTestProficiency().then((proficiency) => {
+    if (!proficiency.ok) return;
+    updateTestRateBadge(host.querySelector(".check-card__rate-badge"), extractTestProficiencyRate(proficiency.data, getCheckId(check)));
+  });
+  await renderMath(host);
+  return section;
 }

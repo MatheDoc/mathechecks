@@ -1190,6 +1190,8 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     // Teilaufgaben-Ergebnis; onFreeComplete ersetzt das Abschluss-Popup.
     onReady = null,
     onFreeComplete = null,
+    // Player: Anteil gelöster oder aufgedeckter Teilaufgaben (0–1) für die Fortschrittsanzeige.
+    onProgress = null,
     // Player: ohne Abschluss-Haken in der Karte; fertig ist die Aufgabe, wenn alles gelöst oder aufgedeckt ist.
     freeComplete = true,
   } = options;
@@ -1334,7 +1336,13 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
       revealedCount: Number(progressDetail.revealedCount) || 0,
       checkableCount: Number(progressDetail.checkableCount) || 0,
       solutionsRevealedGlobally: Boolean(progressDetail.solutionsRevealedGlobally),
+      // je Teilfrage die Feldzustände { attempts, revealed, correct } (Taskscore ohne Konto, quoten.md)
+      questionFields: Array.isArray(progressDetail.questionFields) ? progressDetail.questionFields : [],
     };
+    if (typeof onProgress === "function") {
+      const total = Number(progressDetail.totalCount) || 0;
+      onProgress(total ? (Number(progressDetail.checkedCount) || 0) / total : (isComplete ? 1 : 0));
+    }
     xpTracker.handle(event.detail, { initial: !initialProgressSeen });
 
     if (!initialProgressSeen) {
@@ -1464,7 +1472,7 @@ async function recordCompletedTrainingTask(lernbereich, { checkId: completedChec
 
 // Eine Trainingskarte für einen einzelnen Check (Player, Format „Check lernen“, lernen.js).
 // Zufällige Aufgabe, kein gespeicherter Bearbeitungsstand; Wertung und Gutschrift wie im Modul.
-export async function renderTrainingCardForCheck(host, check, { onReady = null, onFreeComplete = null, contextKey = "free", freeComplete = true } = {}) {
+export async function renderTrainingCardForCheck(host, check, { onReady = null, onFreeComplete = null, onProgress = null, contextKey = "free", freeComplete = true } = {}) {
   if (!host || !check) return null;
   const sammlung = await getAufgabenSammlung(check.Sammlung, {
     gebiet: check.Gebiet,
@@ -1477,6 +1485,7 @@ export async function renderTrainingCardForCheck(host, check, { onReady = null, 
     onTaskCompleted: (payload) => recordCompletedTrainingTask(check.Lernbereich || "", payload, contextKey),
     onReady,
     onFreeComplete,
+    onProgress,
     freeComplete,
   });
   host.replaceChildren(node);

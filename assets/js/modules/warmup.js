@@ -1256,7 +1256,7 @@ function buildFinish(data) {
   return finish;
 }
 
-function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onResults = null, contextKey = "free", popup = true } = {}) {
+function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onResults = null, onProgress = null, contextKey = "free", popup = true } = {}) {
   root.innerHTML = "";
   root.classList.add("cw-player");
 
@@ -1355,6 +1355,10 @@ function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onRe
       onFinishReady();
     }
     renderPhaseBar(phases, pages, active);
+    // Player: Anteil fertiger Karten (wie die Punkte im Kartenkopf)
+    if (typeof onProgress === "function" && pages.length) {
+      onProgress(pages.filter((page) => page.isComplete()).length / pages.length);
+    }
   }
 
   function goTo(index) {
@@ -1424,15 +1428,15 @@ export function loadWarmupData(gebiet, lernbereich) {
 }
 
 // Warm-Up eines einzelnen Checks für den Player (Format „Check lernen“, lernen.js).
-// onFinishReady meldet die fertige letzte Karte, onResults die Auswertung.
+// onFinishReady meldet die fertige letzte Karte, onResults die Auswertung, onProgress den Anteil fertiger Karten.
 export function hasWarmupForCheck(check, warmupData) {
   return mergeWithChecks(warmupData, [check]).length > 0;
 }
 
-export function renderWarmupForCheck(root, check, { warmupData = null, lernbereich = "", onFinishReady = null, onResults = null, contextKey = "free" } = {}) {
+export function renderWarmupForCheck(root, check, { warmupData = null, lernbereich = "", onFinishReady = null, onResults = null, onProgress = null, contextKey = "free" } = {}) {
   const entry = mergeWithChecks(warmupData, [check])[0];
   if (!root || !entry) return false;
-  renderPlayer(root, entry, { lernbereich, onFinishReady, onResults, contextKey, popup: false });
+  renderPlayer(root, entry, { lernbereich, onFinishReady, onResults, onProgress, contextKey, popup: false });
   return true;
 }
 

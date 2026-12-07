@@ -292,7 +292,7 @@ const RECALL_MEMORIZE_DELAY_MS = 1000;
 const RECALL_TIPP_CUE_REVEAL_MS = 2000;
 const RECALL_TIPP_NEXT_REVEAL_MS = 4000;
 
-function renderCard(check, aiAccess = null) {
+function renderCard(check, aiAccess = null, { player = false } = {}) {
   const begriff = check?.recall?.begriff || check.Schlagwort || `Check ${check.Nummer}`;
   const ichKann = check?.["Ich kann"] || "";
   const checkId = getCheckId(check);
@@ -372,7 +372,9 @@ function renderCard(check, aiAccess = null) {
             ${cueItemsMarkup}
           </div>
           <div class="recall-action-row">
-            <button class="module-action-button${evaluationBlocked ? " module-action-button--locked" : ""}" type="button" data-recall-to-compare${evaluationBlocked ? " disabled" : ""}>Antworten auswerten</button>
+            ${evaluationBlocked && player
+    ? `<button class="module-action-button" type="button" data-recall-close>Recall abschließen</button>`
+    : `<button class="module-action-button${evaluationBlocked ? " module-action-button--locked" : ""}" type="button" data-recall-to-compare${evaluationBlocked ? " disabled" : ""}>Antworten auswerten</button>`}
           </div>
           <div data-recall-eval-status class="recall-eval-status"></div>
         </div>
@@ -543,7 +545,14 @@ function buildRecallCompletionDetails(evalState, source = "complete") {
   };
 }
 
-function initInteractiveRecallCards(root, lernbereich) {
+// Optionen für den Player (lernen.js): contextKey für die Ereignisse; onProgress(anteil 0–1) für die
+// Fortschrittsanzeige; onReady(rates, evalState) statt Abschluss-Haken und Popup, sobald alle Punkte
+// erkannt oder aufgedeckt sind (ohne Konto: nach „Recall abschließen“, rates = null, evalState.blocked).
+function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", onProgress = null, onReady = null } = {}) {
+  const player = typeof onReady === "function";
+  const reportProgress = (value) => {
+    if (typeof onProgress === "function") onProgress(Math.max(0, Math.min(1, value)));
+  };
   const cards = root.querySelectorAll("[data-recall-card]");
   const cardEvalState = new WeakMap();
 
@@ -567,6 +576,7 @@ function initInteractiveRecallCards(root, lernbereich) {
     const cueList = card.querySelector("[data-recall-cue-list]");
     const evalStatusEl = card.querySelector("[data-recall-eval-status]");
     const userNotesEl = card.querySelector("[data-recall-user-notes]");
+    const closeBtn = card.querySelector("[data-recall-close]");
 
     function setStage(name) {
       for (const [key, el] of Object.entries(stageEls)) {
@@ -639,6 +649,13 @@ function initInteractiveRecallCards(root, lernbereich) {
       }
       section?.dispatchEvent(new CustomEvent("recall:evaluation-ready", { detail: evalState, bubbles: true }));
       ensureFreeCompletionControl(evalState.ready);
+      if (player && evalState.checkableCount) {
+        const resolved = ensureItemStates().filter((state) => state?.revealed || Number(state?.rawScore) >= RECALL_SCORE_THRESHOLDS.correct).length;
+        reportProgress(0.6 + 0.4 * (resolved / evalState.checkableCount));
+        if (evalState.ready) {
+          void recordRecallActivityOnce().then((rates) => onReady(rates, evalState));
+        }
+      }
       return evalState;
     }
 
@@ -660,7 +677,7 @@ function initInteractiveRecallCards(root, lernbereich) {
           activityType: "recall",
           lernbereichSlug: lernbereich,
           checkId,
-          contextKey: "free",
+          contextKey,
           details,
         });
 
@@ -732,6 +749,7 @@ function initInteractiveRecallCards(root, lernbereich) {
     }
 
     function goToMemorizeStage() {
+      reportProgress(0.3);
       setStage("memorize");
       runMemorizeReveal();
       void renderMath(stageEls.memorize);
@@ -758,6 +776,7 @@ function initInteractiveRecallCards(root, lernbereich) {
     }
 
     function ensureFreeCompletionControl(ready = false) {
+      if (player) return;
       if (!freeCompletionControl) {
         freeCompletionControl = attachFreeCompletionControl(section, {
           cardSelector: "[data-recall-card]",
@@ -806,6 +825,7 @@ function initInteractiveRecallCards(root, lernbereich) {
       if (recallActive) recallActive.hidden = false;
       void renderMath(recallActive);
       startTimerBar("recall", RECALL_DELAY_MS, toMemorizeBtn);
+      reportProgress(0.12);
     });
 
     // Phase 1 → 2
@@ -830,6 +850,7 @@ function initInteractiveRecallCards(root, lernbereich) {
       xpRun.reset();
       section?.dispatchEvent(new CustomEvent("recall:evaluation-ready", { detail: { ready: false }, bubbles: true }));
       setStage("retrieve");
+      reportProgress(0.6);
       ensureItemStates();
       const first = cueList?.querySelector(".recall-input-slot");
       first?.focus();
@@ -974,6 +995,13 @@ function initInteractiveRecallCards(root, lernbereich) {
       });
     });
 
+    // Player ohne KI-Auswertung (kein Konto, Tageslimit): eigenes Erinnern genügt zum Abschluss.
+    closeBtn?.addEventListener("click", () => {
+      closeBtn.disabled = true;
+      reportProgress(1);
+      onReady?.(null, { blocked: true, ready: true, checkableCount: 0 });
+    });
+
     section?.addEventListener("recall:reset-request", resetRecallCard);
   });
 }
@@ -1046,4 +1074,24 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
   enhanceSpeechInputs(root, ".recall-input-slot");
   bindCheckPositionPersistence(root, lernbereich, state);
   await renderMath(root);
+}
+
+// Eine Recall-Karte für einen einzelnen Check (Player, Format „Festigen“, lernen.js).
+export function hasRecallForCheck(check) {
+  return getFixedTipps(check).length > 0;
+}
+
+export async function renderRecallCardForCheck(host, check, { contextKey = "free", onProgress = null, onReady = null } = {}) {
+  if (!host || !check) return null;
+  const aiAccess = await resolveAiEvaluationAccess("recall_evaluate");
+  host.innerHTML = renderCard(check, aiAccess, { player: true });
+  initInteractiveRecallCards(host, check.Lernbereich || "", { contextKey, onProgress, onReady });
+  getUserRecallProficiency().then((proficiency) => {
+    if (!proficiency.ok) return;
+    const rate = extractRecallProficiencyRate(proficiency.data, getCheckId(check));
+    updateRecallRateBadge(host.querySelector(".check-card__rate-badge"), rate);
+  });
+  enhanceSpeechInputs(host, ".recall-input-slot");
+  await renderMath(host);
+  return host.firstElementChild;
 }

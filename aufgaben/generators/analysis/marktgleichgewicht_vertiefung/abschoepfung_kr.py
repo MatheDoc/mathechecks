@@ -26,6 +26,7 @@ from aufgaben.generators.analysis.marktgleichgewicht_vertiefung.shared import (
     _sample_market_params,
 )
 from aufgaben.generators.analysis.shared_numbers import round_sig
+from aufgaben.core.latex import coeff_text
 
 
 def _fmt_sig(value: float) -> str:
@@ -35,6 +36,20 @@ def _fmt_sig(value: float) -> str:
 def _signed_sig(value: float) -> str:
     sign = "+" if value >= 0 else "-"
     return f"{sign}{_fmt_sig(abs(value))}"
+
+
+def _kx(value: float, term: str) -> str:
+    """Koeffizient (2 sig. Stellen) vor term, Betrag 1 weggelassen."""
+    return coeff_text(_fmt_sig(value), term)
+
+
+def _skx(value: float, term: str) -> str:
+    """Wie _kx, aber immer mit Vorzeichen."""
+    return coeff_text(_signed_sig(value), term)
+
+
+def _exp_term(rate: float) -> str:
+    return f"\\cdot e^{{{coeff_text('-' + _fmt_sig(rate), 'x')}}}"
 
 
 def _round_params_sig(params: dict) -> dict:
@@ -50,19 +65,19 @@ def _build_supply_from_params(params: dict):
     spec_type = params["type"]
     if spec_type == "linear":
         a, b = float(params["a"]), float(params["b"])
-        return lambda x: a * x + b, f"p_A(x)={_fmt_sig(a)}x{_signed_sig(b)}"
+        return lambda x: a * x + b, f"p_A(x)={_kx(a, 'x')}{_signed_sig(b)}"
 
     if spec_type == "quadratic":
         a, b, c = float(params["a"]), float(params["b"]), float(params["c"])
         return (
             lambda x: a * (x ** 2) + b * x + c,
-            f"p_A(x)={_fmt_sig(a)}x^2{_signed_sig(b)}x{_signed_sig(c)}",
+            f"p_A(x)={_kx(a, 'x^2')}{_skx(b, 'x')}{_signed_sig(c)}",
         )
 
     a, rate, c = float(params["A"]), float(params["rate"]), float(params["c"])
     return (
         lambda x: a * math.exp(-rate * x) + c,
-        f"p_A(x)={_fmt_sig(a)}\\cdot e^{{-{_fmt_sig(rate)}x}}{_signed_sig(c)}",
+        f"p_A(x)={_kx(a, _exp_term(rate))}{_signed_sig(c)}",
     )
 
 
@@ -75,7 +90,7 @@ def _build_demand_from_params(params: dict):
             lambda x: a * x + b,
             lambda _x: a,
             lambda _x: 0.0,
-            f"p_N(x)={_fmt_sig(a)}x{_signed_sig(b)}",
+            f"p_N(x)={_kx(a, 'x')}{_signed_sig(b)}",
             b,
         )
 
@@ -85,7 +100,7 @@ def _build_demand_from_params(params: dict):
             lambda x: a * (x ** 2) + b * x + c,
             lambda x: 2.0 * a * x + b,
             lambda _x: 2.0 * a,
-            f"p_N(x)={_fmt_sig(a)}x^2{_signed_sig(b)}x{_signed_sig(c)}",
+            f"p_N(x)={_kx(a, 'x^2')}{_skx(b, 'x')}{_signed_sig(c)}",
             c,
         )
 
@@ -94,7 +109,7 @@ def _build_demand_from_params(params: dict):
         lambda x: a * math.exp(-rate * x) + c,
         lambda x: -a * rate * math.exp(-rate * x),
         lambda x: a * rate * rate * math.exp(-rate * x),
-        f"p_N(x)={_fmt_sig(a)}\\cdot e^{{-{_fmt_sig(rate)}x}}{_signed_sig(c)}",
+        f"p_N(x)={_kx(a, _exp_term(rate))}{_signed_sig(c)}",
         a + c,
     )
 

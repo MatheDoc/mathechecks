@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+{% comment %}
+  Prototyp Lernformat Arbeitsblatt: rendert eine Check-Einheit (lernbereiche/<gebiet>/<lb>/einheiten/NN-<sammlung>.md)
+  als druckfertiges A4-Arbeitsblatt mit getrenntem Lösungsblatt.
+  Tipps kommen per Liquid aus _data/checks.json, Beispiel, Training und Test werden zur Laufzeit
+  aus ihren Quellen geladen (assets/js/arbeitsblatt.js).
+{% endcomment %}
+{% assign check = site.data.checks | where: "check_id", page.check_id | first %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Arbeitsblatt: {{ page.title }} – MatheChecks</title>
+    {% include mathjax.html %}
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261207-proto' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261207-proto' | relative_url }}"></script>
+</head>
+
+<body class="ab-ohne-loesungen"
+    data-gebiet="{{ check.Gebiet }}"
+    data-lernbereich="{{ check.Lernbereich }}"
+    data-check-id="{{ check.check_id }}"
+    data-sammlung="{{ check.Sammlung }}"
+    data-nummer="{{ check.Nummer }}">
+
+    <div class="ab-werkzeug">
+        <label><input type="checkbox" id="ab-loesungen-schalter"> Lösungsblatt anzeigen und mitdrucken</label>
+        <button type="button" onclick="window.print()">Drucken</button>
+    </div>
+
+    <article class="ab-blatt">
+        <header class="ab-kopf">
+            <div class="ab-kopf__zeile">
+                <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename }} · Check {{ check.Nummer }}</span>
+                <span class="ab-kopf__name">Name: <span class="ab-schreiblinie"></span></span>
+                <span class="ab-kopf__datum">Datum: <span class="ab-schreiblinie ab-schreiblinie--kurz"></span></span>
+            </div>
+            <h1>{{ page.title }}</h1>
+            <p class="ab-lernziel"><strong>Lernziel:</strong> Ich kann {{ check["Ich kann"] }}</p>
+        </header>
+
+        <div class="ab-inhalt">
+            {{ content }}
+
+            <section class="ab-aufgabe ab-lernziel-check">
+                <p><strong>Mein Lernziel:</strong> Ich kann {{ check["Ich kann"] }}</p>
+                <span class="ab-selbsteinschaetzung"><span class="ab-kreuz">sicher</span><span class="ab-kreuz">teilweise</span><span class="ab-kreuz">noch nicht</span></span>
+            </section>
+        </div>
+
+        <footer class="ab-fuss">
+            Online üben: mathechecks.de/lernbereiche/{{ check.Gebiet }}/{{ check.Lernbereich }}/training.html
+        </footer>
+    </article>
+
+    <article class="ab-blatt ab-loesungsblatt" id="ab-loesungsblatt">
+        <header class="ab-kopf">
+            <div class="ab-kopf__zeile">
+                <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename }} · Check {{ check.Nummer }}</span>
+            </div>
+            <h1>Lösungen: {{ page.title }}</h1>
+        </header>
+        <div id="ab-loesungen"></div>
+    </article>
+
+    {% comment %} Tipps des Checks für den Merkkasten (Cue sichtbar, Response im Lösungsblatt) {% endcomment %}
+    <script type="application/json" id="ab-tipps">{{ check.Tipps | jsonify }}</script>
+</body>
+
+</html>
