@@ -1040,46 +1040,24 @@
             ]
         },
         {
-            "generator": "stochastik.methoden.vierfelder_erstellen_ohne_unabh",
+            "generator": "stochastik.methoden.vierfelder_erstellen",
             "seed": 3007,
             "targets": [
                 {
                     "gebiet": "stochastik",
                     "lernbereich": "bedingte-wahrscheinlichkeiten",
-                    "sammlung": "vierfelder-erstellen-ohne-unabh"
+                    "sammlung": "vierfelder-erstellen"
                 }
             ]
         },
         {
-            "generator": "stochastik.methoden.vierfelder_erstellen_mit_unabh",
-            "seed": 3008,
-            "targets": [
-                {
-                    "gebiet": "stochastik",
-                    "lernbereich": "bedingte-wahrscheinlichkeiten",
-                    "sammlung": "vierfelder-erstellen-mit-unabh"
-                }
-            ]
-        },
-        {
-            "generator": "stochastik.methoden.vierfelder_folgern_ohne_unabh",
-            "seed": 3009,
-            "targets": [
-                {
-                    "gebiet": "stochastik",
-                    "lernbereich": "bedingte-wahrscheinlichkeiten",
-                    "sammlung": "vierfelder-folgern-ohne-unabh"
-                }
-            ]
-        },
-        {
-            "generator": "stochastik.methoden.vierfelder_folgern_mit_unabh",
+            "generator": "stochastik.methoden.vierfelder_folgern",
             "seed": 3010,
             "targets": [
                 {
                     "gebiet": "stochastik",
                     "lernbereich": "bedingte-wahrscheinlichkeiten",
-                    "sammlung": "vierfelder-folgern-mit-unabh"
+                    "sammlung": "vierfelder-folgern"
                 }
             ]
         },
@@ -1106,24 +1084,25 @@
             ]
         },
         {
-            "generator": "stochastik.methoden.ohneStruktur_ohne_info_unabh",
+            "generator": "stochastik.methoden.sachtext_zwei_merkmale",
             "seed": 3013,
             "targets": [
                 {
                     "gebiet": "stochastik",
                     "lernbereich": "bedingte-wahrscheinlichkeiten",
-                    "sammlung": "ohne-struktur-ohne-info-unabh"
+                    "sammlung": "sachtext-zwei-merkmale"
                 }
             ]
         },
         {
-            "generator": "stochastik.methoden.ohneStruktur_mit_info_unabh",
+            "generator": "stochastik.methoden.komplexe_sachverhalte",
             "seed": 3014,
+            "count": 30,
             "targets": [
                 {
                     "gebiet": "stochastik",
                     "lernbereich": "bedingte-wahrscheinlichkeiten",
-                    "sammlung": "ohne-struktur-mit-info-unabh"
+                    "sammlung": "komplexe-sachverhalte"
                 }
             ]
         },

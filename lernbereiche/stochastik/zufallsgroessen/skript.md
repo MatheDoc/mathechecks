@@ -119,17 +119,17 @@ $$
 \begin{align*}
 \sigma^2(X_A) &= (0 - 1{,}72)^2 \cdot 0{,}03 + (1 - 1{,}72)^2 \cdot 0{,}33 + (2 - 1{,}72)^2 \cdot 0{,}57 + (3 - 1{,}72)^2 \cdot 0{,}03 + (4 - 1{,}72)^2 \cdot 0{,}04 + (5 - 1{,}72)^2 \cdot 0 \\
 &= (2{,}9584) \cdot 0{,}03 + (0{,}5184) \cdot 0{,}33 + (0{,}0784) \cdot 0{,}57 + (1{,}6384) \cdot 0{,}03 + (5{,}1984) \cdot 0{,}04 + (10{,}7584) \cdot 0 \\
-&= 0{,}0888 + 0{,}1700 + 0{,}0447 + 0{,}0492 + 0{,}2079 + 0 \\
-&= 0{,}5606
+&= 0{,}088752 + 0{,}171072 + 0{,}044688 + 0{,}049152 + 0{,}207936 + 0 \\
+&= 0{,}5616
 \end{align*}
 $$
 
-Die Varianz beträgt also $0{,}5606$.
+Die Varianz beträgt also $0{,}5616$.
 
 Nun ziehen wir die Wurzel, um die Standardabweichung zu erhalten:
 
 $$
-\sigma(X_A) = \sqrt{0{,}5606} \approx 0{,}75
+\sigma(X_A) = \sqrt{0{,}5616} \approx 0{,}75
 $$
 
 Die Standardabweichung von Biathlet A beträgt also ungefähr $0{,}75$.
@@ -142,18 +142,18 @@ $$
 \begin{align*}
 \sigma^2(X_B) &= (0 - 1{,}72)^2 \cdot 0{,}37 + (1 - 1{,}72)^2 \cdot 0{,}16 + (2 - 1{,}72)^2 \cdot 0{,}18  + (3 - 1{,}72)^2 \cdot 0{,}08 + (4 - 1{,}72)^2 \cdot 0{,}09 + (5 - 1{,}72)^2 \cdot 0{,}12 \\
 &= 2{,}9584 \cdot 0{,}37 + 0{,}5184 \cdot 0{,}16 + 0{,}0784 \cdot 0{,}18 + 1{,}6384 \cdot 0{,}08 + 5{,}1984 \cdot 0{,}09 + 10{,}7584 \cdot 0{,}12 \\
-&= 1{,}0956 + 0{,}0829 + 0{,}0141 + 0{,}1311 + 0{,}4679 + 1{,}2909 \\
-&= 3{,}0825
+&= 1{,}094608 + 0{,}082944 + 0{,}014112 + 0{,}131072 + 0{,}467856 + 1{,}291008 \\
+&= 3{,}0816
 \end{align*}
 $$
 
 Nun ziehen wir die Wurzel, um die Standardabweichung zu berechnen:
 
 $$
-\sigma(X_B) = \sqrt{3{,}0825} \approx 1{,}75
+\sigma(X_B) = \sqrt{3{,}0816} \approx 1{,}76
 $$
 
-Die Standardabweichung von Biathlet B beträgt also ungefähr $1{,}75$. Die Anzahl der Fehlschüsse schwankt hier also stärker um den Erwartungswert als bei Biathlet A.
+Die Standardabweichung von Biathlet B beträgt also ungefähr $1{,}76$. Die Anzahl der Fehlschüsse schwankt hier also stärker um den Erwartungswert als bei Biathlet A.
 
 {% include check-anker.html nummer="2" %}
 
@@ -164,7 +164,7 @@ Die Standardabweichung von Biathlet B beträgt also ungefähr $1{,}75$. Die Anza
 
 Die Erwartungswerte der beiden Biathleten sind gleich: $E(X_A)=1,72$ und $E(X_B)=1,72$. Das bedeutet, dass sie im Mittel die gleiche Anzahl an Fehlschüssen haben.
 
-Die Standardabweichungen entscheiden sich allerdings deutlich: $\sigma(X_A) \approx 0{,}75$ und $\sigma(X_B) \approx 1{,}75$. Eine präzise Interpretation der Standardabweichungen ist an dieser Stelle nicht unmittelbar möglich. Vereinfacht gesagt, liegt ein Großteil der Werte in einem Intervall von etwa einer Standardabweichung um den Erwartungswert. Dieses Intervall umfasst also die „häufigen“ Werte der Zufallsgröße.
+Die Standardabweichungen entscheiden sich allerdings deutlich: $\sigma(X_A) \approx 0{,}75$ und $\sigma(X_B) \approx 1{,}76$. Eine präzise Interpretation der Standardabweichungen ist an dieser Stelle nicht unmittelbar möglich. Vereinfacht gesagt, liegt ein Großteil der Werte in einem Intervall von etwa einer Standardabweichung um den Erwartungswert. Dieses Intervall umfasst also die „häufigen“ Werte der Zufallsgröße.
 
 Für Biathlet A gilt:
 
@@ -181,8 +181,8 @@ Für Biathlet B gilt:
 
 $$
 \begin{align*}
-E(X_B) - \sigma(X_B) &\approx 1{,}72 - 1{,}75 = -0{,}03 \\
-E(X_B) + \sigma(X_B) &\approx 1{,}72 + 1{,}75 = 3{,}47
+E(X_B) - \sigma(X_B) &\approx 1{,}72 - 1{,}76 = -0{,}04 \\
+E(X_B) + \sigma(X_B) &\approx 1{,}72 + 1{,}76 = 3{,}48
 \end{align*}
 $$
 

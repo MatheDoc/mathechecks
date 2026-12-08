@@ -1,54 +1,144 @@
 {
     "fragen": [
         {
-            "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap B)=0{,}12\\) und den A-Randwert \\(P(A)=0{,}4\\). Wie groß ist \\(P_A(B)\\)?",
-            "antworten": ["\\(0{,}3\\)", "\\(0{,}048\\)", "\\(0{,}52\\)", "\\(0{,}12\\)"],
-            "fehler": ["Schnitt- und Randwahrscheinlichkeit multipliziert", "Schnitt- und Randwahrscheinlichkeit addiert", "Inneres Feld direkt als bedingte Wahrscheinlichkeit abgelesen"]
+            "frage": "Teile stammen zu 50 %, 30 % und 20 % von den Lieferanten A, B und C. Die Fehlerquoten sind 2 %, 4 % und 5 %. Wie groß ist der Anteil fehlerhafter Teile insgesamt?",
+            "antworten": [
+                "\\(0{,}032\\)",
+                "\\(0{,}11\\)",
+                "\\(0{,}0367\\)",
+                "\\(0{,}01\\)"
+            ],
+            "fehler": [
+                "Fehlerquoten addiert",
+                "Fehlerquoten gemittelt",
+                "nur Lieferant A"
+            ]
         },
         {
-            "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap B)=0{,}15\\) und den B-Randwert \\(P(B)=0{,}3\\). Wie groß ist \\(P_B(A)\\)?",
-            "antworten": ["\\(0{,}5\\)", "\\(0{,}045\\)", "\\(0{,}45\\)", "\\(0{,}15\\)"],
-            "fehler": ["Schnitt- und Randwahrscheinlichkeit multipliziert", "Schnitt- und Randwahrscheinlichkeit addiert", "Inneres Feld ohne Division übernommen"]
+            "frage": "Insgesamt sind 3,2 % der Teile fehlerhaft, 1 % aller Teile stammen von Lieferant A und sind fehlerhaft. Welcher Ansatz liefert den Anteil von A unter den fehlerhaften Teilen?",
+            "antworten": [
+                "\\(\\frac{0{,}01}{0{,}032}\\)",
+                "\\(\\frac{0{,}032}{0{,}01}\\)",
+                "\\(0{,}01\\cdot 0{,}032\\)",
+                "\\(0{,}032-0{,}01\\)"
+            ],
+            "fehler": [
+                "Bruch umgedreht",
+                "multipliziert statt dividiert",
+                "subtrahiert statt dividiert"
+            ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}6\\), \\(P(B)=0{,}2\\) und \\(P(A\\cap B)=0{,}12\\). Was folgt?",
-            "antworten": ["\\(A\\) und \\(B\\) sind unabhängig.", "\\(A\\) und \\(B\\) sind nicht unabhängig.", "\\(A\\) und \\(B\\) schließen sich aus.", "\\(A\\) und \\(B\\) sind Gegenereignisse."],
-            "fehler": ["Übereinstimmung von Produkt und Schnittwahrscheinlichkeit übersehen", "Positive Schnittwahrscheinlichkeit als gegenseitigen Ausschluss gedeutet", "Unabhängigkeit mit Gegenereignissen verwechselt"]
+            "frage": "Ein Anteil \\(x\\) der Reisenden ist unter 50. Von ihnen treten 6 % die Reise nicht an, von den übrigen 2 %. Insgesamt treten 5 % nicht an. Welche Gleichung gilt?",
+            "antworten": [
+                "\\(0{,}06x+0{,}02(1-x)=0{,}05\\)",
+                "\\(0{,}06x+0{,}02x=0{,}05\\)",
+                "\\(0{,}06+0{,}02(1-x)=0{,}05\\)",
+                "\\(0{,}06x\\cdot 0{,}02(1-x)=0{,}05\\)"
+            ],
+            "fehler": [
+                "Gegenwahrscheinlichkeit \\(1-x\\) vergessen",
+                "erste Stufe beim ersten Pfad vergessen",
+                "Pfade multipliziert statt addiert"
+            ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}6\\), \\(P(B)=0{,}2\\) und \\(P(A\\cap B)=0{,}08\\). Was folgt?",
-            "antworten": ["\\(A\\) und \\(B\\) sind nicht unabhängig.", "\\(A\\) und \\(B\\) sind unabhängig.", "\\(A\\) und \\(B\\) schließen sich aus.", "\\(P(A\\cap B)=P(A)+P(B)\\) gilt."],
-            "fehler": ["Ungleichheit von Produkt und Schnittwahrscheinlichkeit übersehen", "Nichtunabhängigkeit mit gegenseitigem Ausschluss verwechselt", "Schnitt- und Randwahrscheinlichkeiten fälschlich addiert"]
+            "frage": "Welche Lösung hat die Gleichung \\(0{,}06x+0{,}02(1-x)=0{,}05\\)?",
+            "antworten": [
+                "\\(x=0{,}75\\)",
+                "\\(x=0{,}25\\)",
+                "\\(x=0{,}6\\)",
+                "\\(x=0{,}05\\)"
+            ],
+            "fehler": [
+                "Gegenwert \\(1-x\\) angegeben",
+                "\\(0{,}03:0{,}05\\) gerechnet",
+                "Gesamtanteil übernommen"
+            ]
         },
         {
-            "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap\\overline{B})=0{,}3\\) und \\(P(A)=0{,}5\\). Welche bedingte Wahrscheinlichkeit folgt?",
-            "antworten": ["\\(P_A(\\overline{B})=0{,}6\\)", "\\(P_A(\\overline{B})=0{,}15\\)", "\\(P_A(\\overline{B})=0{,}8\\)", "\\(P_A(\\overline{B})=0{,}3\\)"],
-            "fehler": ["Inneres Feld und A-Randwert multipliziert", "Inneres Feld und A-Randwert addiert", "Inneres Feld direkt als bedingte Wahrscheinlichkeit übernommen"]
+            "frage": "Zwei Fehler treten unabhängig auf: Verpackung beschädigt mit 3 %, Etikett fehlerhaft mit Wahrscheinlichkeit \\(p\\). 96 % sollen einwandfrei sein. Welche Gleichung gilt?",
+            "antworten": [
+                "\\(0{,}97\\cdot(1-p)=0{,}96\\)",
+                "\\(0{,}97-p=0{,}96\\)",
+                "\\(0{,}97\\cdot p=0{,}96\\)",
+                "\\(0{,}03\\cdot p=0{,}04\\)"
+            ],
+            "fehler": [
+                "Wahrscheinlichkeiten subtrahiert statt multipliziert",
+                "Etikettfehler statt einwandfrei",
+                "Fehler statt einwandfrei multipliziert"
+            ]
         },
         {
-            "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap B)=0{,}2\\) und \\(P(A)=0{,}5\\). Welcher Quotient liefert \\(P_A(B)\\)?",
-            "antworten": ["\\(\\frac{0{,}2}{0{,}5}\\)", "\\(\\frac{0{,}2}{0{,}4}\\)", "\\(\\frac{0{,}5}{0{,}2}\\)", "\\(\\frac{0{,}2}{0{,}7}\\)"],
-            "fehler": ["Durch die Gegenwahrscheinlichkeit von A geteilt", "Teil und bedingendes Ganzes vertauscht", "Durch die Vereinigungswahrscheinlichkeit geteilt"]
+            "frage": "Ein defektes Teil wird zweimal unabhängig geprüft. Jede Prüfung erkennt den Defekt mit 90 %. Wie wahrscheinlich wird es beide Male erkannt?",
+            "antworten": [
+                "\\(0{,}81\\)",
+                "\\(0{,}9\\)",
+                "\\(1{,}8\\)",
+                "\\(0{,}99\\)"
+            ],
+            "fehler": [
+                "zweite Prüfung ignoriert",
+                "addiert statt multipliziert",
+                "mindestens einmal statt beide Male"
+            ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}4\\), \\(P(B)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\). Wie groß ist \\(P_A(B)\\)?",
-            "antworten": ["\\(0{,}5\\)", "\\(0{,}08\\)", "\\(0{,}6\\)", "\\(0{,}2\\)"],
-            "fehler": ["Schnittwahrscheinlichkeit mit dem A-Randwert multipliziert", "Schnittwahrscheinlichkeit zum A-Randwert addiert", "Inneres Feld direkt als bedingte Wahrscheinlichkeit übernommen"]
+            "frage": "Eine Prüfung darf bis zu dreimal versucht werden. Was gilt im Baumdiagramm nach dem Ast „bestanden“?",
+            "antworten": [
+                "Der Pfad endet dort.",
+                "Es folgen wieder „bestanden“ und „nicht bestanden“.",
+                "Es folgt nur noch „bestanden“.",
+                "Der Ast erhält die Wahrscheinlichkeit 1."
+            ],
+            "fehler": [
+                "Baum schematisch fortgesetzt",
+                "Stufe ohne Sachbezug ergänzt",
+                "Pfadende mit Astwahrscheinlichkeit verwechselt"
+            ]
         },
         {
-            "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}4\\), \\(P(B)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\). Welche Beobachtung bestätigt die Unabhängigkeit?",
-            "antworten": ["\\(P_A(B)=P(B)=0{,}5\\)", "\\(P_A(B)=P(A)=0{,}4\\)", "\\(P_A(B)=P(A\\cap B)=0{,}2\\)", "\\(P(A)+P(B)=1\\)"],
-            "fehler": ["Bedingte Wahrscheinlichkeit mit der Wahrscheinlichkeit der Bedingung gleichgesetzt", "Bedingte Wahrscheinlichkeit mit dem Schnittfeld gleichgesetzt", "Eine irrelevante Summenbeziehung als Unabhängigkeitskriterium verwendet"]
+            "frage": "10 % aller Reisen sind verspätete Flugreisen, 30 % aller Reisen sind verspätete Bahnreisen. Welcher Anteil der verspäteten Reisen sind Bahnreisen?",
+            "antworten": [
+                "\\(0{,}75\\)",
+                "\\(0{,}3\\)",
+                "\\(0{,}4\\)",
+                "\\(0{,}25\\)"
+            ],
+            "fehler": [
+                "Pfadende statt Anteil am Ereignis",
+                "Wahrscheinlichkeit des Ereignisses",
+                "Anteil der Flugreisen"
+            ]
         },
         {
-            "frage": "Die Tafelwerte liefern \\(P_A(B)=0{,}25\\) und \\(P_{\\overline{A}}(B)=0{,}25\\). Welche Aussage ist richtig?",
-            "antworten": ["Die Werte sprechen für Unabhängigkeit von \\(A\\) und \\(B\\).", "Die Werte beweisen, dass \\(A\\) und \\(B\\) disjunkt sind.", "Die Werte zeigen, dass \\(A=B\\) gilt.", "Die Werte zeigen, dass \\(P(B)=0{,}5\\) gilt."],
-            "fehler": ["Gleiche bedingte Wahrscheinlichkeiten als Disjunktheit gedeutet", "Unabhängigkeit mit Gleichheit der Ereignisse verwechselt", "Die beiden gleichen bedingten Wahrscheinlichkeiten addiert"]
+            "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=0{,}4\\) und \\(P(\\overline{A}\\cap\\overline{B})=0{,}3\\). Wie groß ist \\(P(B)\\)?",
+            "antworten": [
+                "\\(0{,}5\\)",
+                "\\(0{,}7\\)",
+                "\\(0{,}75\\)",
+                "\\(0{,}3\\)"
+            ],
+            "fehler": [
+                "\\(1-0{,}3\\) gerechnet",
+                "durch \\(P(A)\\) statt \\(P(\\overline{A})\\) geteilt",
+                "\\(P(\\overline{B})\\) angegeben"
+            ]
         },
         {
-            "frage": "Eine Vier-Felder-Tafel enthält \\(P(\\overline{A}\\cap B)=0{,}18\\) und \\(P(\\overline{A})=0{,}6\\). Wie groß ist \\(P_{\\overline{A}}(B)\\)?",
-            "antworten": ["\\(0{,}3\\)", "\\(0{,}108\\)", "\\(0{,}78\\)", "\\(0{,}18\\)"],
-            "fehler": ["Inneres Feld und Randwert multipliziert", "Inneres Feld und Randwert addiert", "Inneres Feld ohne Division übernommen"]
+            "frage": "Flugreisen sind zu 70 % pünktlich, zu 25 % verspätet oder fallen aus. Welcher Anteil der Flugreisen fällt aus?",
+            "antworten": [
+                "\\(0{,}05\\)",
+                "\\(0{,}3\\)",
+                "\\(0{,}25\\)",
+                "\\(0{,}75\\)"
+            ],
+            "fehler": [
+                "nur ein Ast abgezogen",
+                "verspätete Flüge angegeben",
+                "Ausfall mit pünktlich verwechselt"
+            ]
         }
     ]
 }

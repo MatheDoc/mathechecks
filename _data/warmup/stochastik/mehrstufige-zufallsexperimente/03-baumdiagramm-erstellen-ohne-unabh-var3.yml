@@ -1,0 +1,128 @@
+# Warm-Up zu Check 03 „Pfadadditionsregel“ (Mehrstufige Zufallsexperimente)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Die Pfadenden unter einem Ast der ersten Stufe ergeben zusammen diesen Ast; alle
+# Pfadenden ergeben 1. Addiert werden Pfadenden, nie Äste der zweiten Stufe. Keine bedingte Notation.
+# Training: meist zwei bis drei Pfadenden gegeben (z. B. ⑤⑦⑧, ⑧⑨⑩, ④⑨⑩), 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Supermarkt pa=0,6 pba=0,7 pbna=0,4:  Enden 0,42/0,18/0,16/0,24; ⑨+⑩=0,4
+#   Beispiel   pa=0,4 pba=0,8 pbna=0,3:  ⑨+⑩=0,6, ⑤=0,18/0,6=0,3, ⑦=0,32, ⑧=0,08
+#   Mitmachen1 pa=0,35 pba=0,4 pbna=0,6: ⑦=0,14, ⑧=0,21 → ①=0,35, ③=0,14/0,35=0,4
+#   Mitmachen2 pa=0,5 pba=0,3 pbna=0,45: ⑧=0,35, ⑨=0,225, ⑩=0,275 → ⑦=0,15, ①=0,5, ③=0,3, ⑤=0,45
+
+check_id: stochastik__mehrstufige-zufallsexperimente__03
+abschluss: '<p>Im Training sind meist Pfadenden gegeben. Addiere die Pfadenden unter einem Ast der ersten Stufe, dann geht es mit Summe $1$ und Pfadmultiplikation weiter, auch rückwärts.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Pfade addieren'
+    text: '<p>In einem Supermarkt betrachten wir die Ereignisse</p><ul><li>$A$: Ein Kunde zahlt mit Karte.</li><li>$B$: Ein Kunde hat eine Kundenkarte.</li></ul>'
+    visual:
+      typ: baum
+      modus: numeric
+      pa: 0.6
+      pba: 0.7
+      pbna: 0.4
+      dezimal: 2
+    schritte:
+      - typ: text
+        text: '<p><strong>Pfadadditionsregel:</strong> Tritt ein Ereignis auf mehreren Pfaden ein, addieren wir deren Pfadendwahrscheinlichkeiten. Zum Beispiel tritt $A$ auf den beiden oberen Pfaden ein:</p>$$P(A)=0{,}42+0{,}18=0{,}6$$<p>Die Pfadenden unter dem Ast zu $A$ ergeben zusammen genau diesen Ast.</p>'
+      - typ: auswahl
+        frage: 'Addiere die beiden Pfadenden unter $\overline{A}$. Was fällt dir auf?'
+        optionen:
+          - 'Die Summe ist der Wert am Ast zu $\overline{A}$.'
+          - 'Die Summe ist $1$.'
+          - 'Die Summe ist der Wert am Ast von $\overline{A}$ nach $B$.'
+        korrekt: 0
+        hinweis: 'Rechne $0{,}16+0{,}24$ und suche das Ergebnis im Baum.'
+        danach: '<p>$0{,}16+0{,}24=0{,}4=P(\overline{A})$. Ebenso ist $P(B)=0{,}42+0{,}16=0{,}58$.</p><p><strong>Merke:</strong></p><ul><li>Die Pfadenden unter einem Ast der ersten Stufe ergeben zusammen diesen Ast.</li><li>Alle Pfadenden ergeben zusammen $1$.</li><li>Addiert werden Pfadenden, nie die Äste der zweiten Stufe.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vervollständigen – Schritt für Schritt'
+    text: '<p>Gegeben sind ③, ⑨ und ⑩. Gesucht sind alle übrigen Werte.</p>'
+    visual:
+      typ: baum
+      pa: 0.4
+      pba: 0.8
+      pbna: 0.3
+      gegeben: [3, 9, 10]
+      dezimal: 2
+    schritte:
+      - typ: auswahl
+        frage: 'Womit fängst du an?'
+        optionen:
+          - '$②=0{,}18+0{,}42$'
+          - '$②=0{,}18\cdot 0{,}42$'
+          - '$②=1-0{,}8$'
+        korrekt: 0
+        hinweis: '⑨ und ⑩ sind die beiden Pfadenden unter dem Ast ②.'
+        danach: '<p>$②=0{,}18+0{,}42=0{,}6$</p>'
+        zeige: { slots: [2] }
+      - typ: aufdecken
+        frage: 'Jetzt die Summe $1$ an den Knoten.'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}①&=1-0{,}6=0{,}4\\ ④&=1-0{,}8=0{,}2\end{align*}$$'
+        zeige: { slots: [1, 4] }
+      - typ: aufdecken
+        frage: 'Der Rest: ⑤ rückwärts, dann wie gewohnt.'
+        knopf: 'Rest zeigen'
+        text: '$$\begin{align*}⑤&=\frac{0{,}18}{0{,}6}=0{,}3\\ ⑥&=1-0{,}3=0{,}7\\ ⑦&=0{,}4\cdot 0{,}8=0{,}32\\ ⑧&=0{,}4\cdot 0{,}2=0{,}08\end{align*}$$'
+        zeige: { slots: [5, 6, 7, 8] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Vom Pfadende zum Ast'
+    text: '<p>In einer Schule betrachten wir die Ereignisse</p><ul><li>$A$: Eine Person fährt mit dem Rad zur Schule.</li><li>$B$: Eine Person frühstückt zu Hause.</li></ul><p>Gegeben sind ⑤, ⑦ und ⑧.</p>'
+    visual:
+      typ: baum
+      pa: 0.35
+      pba: 0.4
+      pbna: 0.6
+      gegeben: [5, 7, 8]
+      dezimal: 2
+    schritte:
+      - typ: eingabe
+        frage: 'Erst die erste Stufe. Der erste Ansatz steht da.'
+        felder:
+          - { label: '$①=0{,}14+0{,}21=$', loesung: 0.35, zeige: { slots: [1] } }
+          - { label: '$②=$', loesung: 0.65, zeige: { slots: [2] } }
+        hinweis: '⑦ und ⑧ liegen unter dem Ast ①. ① und ② ergeben zusammen $1$.'
+      - typ: eingabe
+        frage: 'Jetzt ③ ohne Vorgabe.'
+        felder:
+          - { label: '$③=$', loesung: 0.4, zeige: { slots: [3] } }
+        hinweis: 'Pfadmultiplikation rückwärts: $①\cdot ③=⑦$, also $0{,}14$ geteilt durch $0{,}35$.'
+        danach: '<p>$③=\frac{0{,}14}{0{,}35}=0{,}4$. Der Rest geht wie gewohnt.</p>'
+        zeige: { slots: [4, 6, 9, 10] }
+
+  - phase: mitmachen
+    titel: 'Drei Pfadenden gegeben'
+    text: '<p>In einem Hotel betrachten wir die Ereignisse</p><ul><li>$A$: Ein Gast reist geschäftlich.</li><li>$B$: Ein Gast bucht Frühstück.</li></ul><p>Gegeben sind ⑧, ⑨ und ⑩.</p>'
+    visual:
+      typ: baum
+      pa: 0.5
+      pba: 0.3
+      pbna: 0.45
+      gegeben: [8, 9, 10]
+      dezimal: 2
+      dezimal_blatt: 3
+    schritte:
+      - typ: auswahl
+        frage: 'Wie kommst du an das fehlende Pfadende ⑦?'
+        optionen:
+          - '$⑦=1-0{,}35-0{,}225-0{,}275$'
+          - '$⑦=1-0{,}35$'
+          - '$⑦=0{,}225+0{,}275$'
+        korrekt: 0
+        hinweis: 'Alle vier Pfadenden ergeben zusammen $1$.'
+        danach: '<p>$⑦=0{,}15$. Auch möglich: erst $②=0{,}225+0{,}275=0{,}5$, dann $①=0{,}5$ und $⑦=①-⑧$.</p>'
+        zeige: { slots: [7] }
+      - typ: eingabe
+        frage: 'Bestimme ①, ③ und ⑤.'
+        felder:
+          - { label: '$①=$', loesung: 0.5, zeige: { slots: [1, 2] } }
+          - { label: '$③=$', loesung: 0.3, zeige: { slots: [3, 4] } }
+          - { label: '$⑤=$', loesung: 0.45, zeige: { slots: [5, 6] } }
+        hinweis: '① ist die Summe der Pfadenden ⑦ und ⑧. Für ③ und ⑤ teilst du ein Pfadende durch den ersten Ast.'

@@ -1,54 +1,144 @@
 {
     "fragen": [
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \\(P(A)=0{,}7\\) und \\(P(B)=0{,}2\\). Welcher Wert gehört in das Feld \\(A\\cap B\\)?",
-            "antworten": ["\\(0{,}14\\)", "\\(0{,}9\\)", "\\(0{,}5\\)", "\\(0{,}2\\)"],
-            "fehler": ["Randwahrscheinlichkeiten addiert", "Randwahrscheinlichkeiten subtrahiert", "Nur den kleineren Randwert übernommen"]
+            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „Von den Großkunden bestellen 30 % Premium-Qualität.“ Welche Angabe ist das?",
+            "antworten": [
+                "\\(P_A(B)=0{,}3\\)",
+                "\\(P_B(A)=0{,}3\\)",
+                "\\(P(A\\cap B)=0{,}3\\)",
+                "\\(P(B)=0{,}3\\)"
+            ],
+            "fehler": [
+                "Bedingung vertauscht",
+                "Anteil einer Gruppe als Anteil aller gelesen",
+                "Bedingung übersehen"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=0{,}6\\) und \\(P(B)=0{,}5\\). Welcher Wert ergänzt das Feld \\(A\\cap B\\)?",
-            "antworten": ["\\(0{,}3\\)", "\\(1{,}1\\)", "\\(0{,}1\\)", "\\(0{,}5\\)"],
-            "fehler": ["Randwahrscheinlichkeiten addiert", "Randwahrscheinlichkeiten subtrahiert", "Nur den B-Randwert übernommen"]
+            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „12 % aller Kunden sind Großkunden, die Premium-Qualität bestellen.“ Welche Angabe ist das?",
+            "antworten": [
+                "\\(P(A\\cap B)=0{,}12\\)",
+                "\\(P_A(B)=0{,}12\\)",
+                "\\(P_B(A)=0{,}12\\)",
+                "\\(P(A)=0{,}12\\)"
+            ],
+            "fehler": [
+                "Anteil aller als Anteil einer Gruppe gelesen",
+                "Anteil aller als Anteil einer Gruppe gelesen, Bedingung vertauscht",
+                "zweites Merkmal übersehen"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Es gilt \\(P(A)=0{,}4\\) und \\(P(\\overline{B})=0{,}3\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
-            "antworten": ["\\(0{,}12\\)", "\\(0{,}7\\)", "\\(0{,}1\\)", "\\(0{,}3\\)"],
-            "fehler": ["Randwahrscheinlichkeiten addiert", "Randwahrscheinlichkeiten subtrahiert", "Nur die Wahrscheinlichkeit von Nicht-B übernommen"]
+            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „Von den Premium-Bestellungen stammen 40 % von Großkunden.“ Welche Angabe ist das?",
+            "antworten": [
+                "\\(P_B(A)=0{,}4\\)",
+                "\\(P_A(B)=0{,}4\\)",
+                "\\(P(A\\cap B)=0{,}4\\)",
+                "\\(P(A)=0{,}4\\)"
+            ],
+            "fehler": [
+                "Bedingung in Baumrichtung gelesen",
+                "Anteil einer Gruppe als Anteil aller gelesen",
+                "Bedingung übersehen"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. Es gilt \\(P(\\overline{A})=0{,}8\\) und \\(P(B)=0{,}25\\). Welcher Wert gehört in \\(\\overline{A}\\cap B\\)?",
-            "antworten": ["\\(0{,}2\\)", "\\(1{,}05\\)", "\\(0{,}55\\)", "\\(0{,}25\\)"],
-            "fehler": ["Randwahrscheinlichkeiten addiert", "Randwahrscheinlichkeiten subtrahiert", "Nur den B-Randwert übernommen"]
+            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „Insgesamt bestellen 25 % aller Kunden Premium-Qualität.“ Welche Angabe ist das?",
+            "antworten": [
+                "\\(P(B)=0{,}25\\)",
+                "\\(P(A\\cap B)=0{,}25\\)",
+                "\\(P_A(B)=0{,}25\\)",
+                "\\(P(A)=0{,}25\\)"
+            ],
+            "fehler": [
+                "„insgesamt“ als Pfadende gelesen",
+                "„insgesamt“ als Anteil einer Gruppe gelesen",
+                "Ereignisse verwechselt"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. In der Tafel gilt \\(P(A)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\). Welcher B-Randwert fehlt?",
-            "antworten": ["\\(P(B)=0{,}4\\)", "\\(P(B)=0{,}1\\)", "\\(P(B)=0{,}7\\)", "\\(P(B)=0{,}2\\)"],
-            "fehler": ["Randwert und Schnittwahrscheinlichkeit multipliziert", "Randwert und Schnittwahrscheinlichkeit addiert", "Schnittwahrscheinlichkeit unverändert als Randwert übernommen"]
+            "frage": "Gegeben sind \\(P(B)\\) und \\(P_B(A)\\). Welche Darstellung passt am besten?",
+            "antworten": [
+                "Baumdiagramm mit \\(B\\) auf der ersten Stufe",
+                "Baumdiagramm mit \\(A\\) auf der ersten Stufe",
+                "Baumdiagramm mit \\(A\\) und \\(B\\) auf derselben Stufe",
+                "Keine, die Angaben reichen nie aus"
+            ],
+            "fehler": [
+                "Bedingung gegen die Baumrichtung eingetragen",
+                "keine Stufen unterschieden",
+                "Darstellung nicht an die Bedingung angepasst"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig. In der Tafel gilt \\(P(B)=0{,}6\\) und \\(P(A\\cap B)=0{,}18\\). Welcher A-Randwert fehlt?",
-            "antworten": ["\\(P(A)=0{,}3\\)", "\\(P(A)=0{,}108\\)", "\\(P(A)=0{,}78\\)", "\\(P(A)=0{,}18\\)"],
-            "fehler": ["Randwert und Schnittwahrscheinlichkeit multipliziert", "Randwert und Schnittwahrscheinlichkeit addiert", "Schnittwahrscheinlichkeit unverändert als Randwert übernommen"]
+            "frage": "10 % der Personen sind infiziert (\\(I\\)). Ein Test ist bei 90 % der Infizierten positiv (\\(T\\)). Wie groß ist \\(P(I\\cap T)\\)?",
+            "antworten": [
+                "\\(0{,}09\\)",
+                "\\(0{,}9\\)",
+                "\\(0{,}1\\)",
+                "\\(0{,}01\\)"
+            ],
+            "fehler": [
+                "bedingte Wahrscheinlichkeit statt Pfadende",
+                "nur erste Stufe",
+                "mit Gegenwahrscheinlichkeit 0,1 multipliziert"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=0{,}3\\) und \\(P(B)=0{,}4\\). Nach dem Feld \\(A\\cap B=0{,}12\\) soll die A-Zeile ergänzt werden. Welcher Wert gehört in \\(A\\cap\\overline{B}\\)?",
-            "antworten": ["\\(0{,}18\\)", "\\(0{,}28\\)", "\\(0{,}036\\)", "\\(0{,}7\\)"],
-            "fehler": ["Schnittfeld von der B- statt der A-Randwahrscheinlichkeit abgezogen", "Schnittfeld mit dem A-Randwert multipliziert", "Gegenwahrscheinlichkeit von A als inneres Feld eingesetzt"]
+            "frage": "Für einen Test gilt \\(P(T)=0{,}2\\) und \\(P(I\\cap T)=0{,}09\\). Wie groß ist \\(P_T(I)\\)?",
+            "antworten": [
+                "\\(0{,}45\\)",
+                "\\(0{,}09\\)",
+                "\\(0{,}11\\)",
+                "\\(0{,}018\\)"
+            ],
+            "fehler": [
+                "Schnitt statt bedingte Wahrscheinlichkeit",
+                "subtrahiert statt dividiert",
+                "multipliziert statt dividiert"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=0{,}3\\) und \\(P(B)=0{,}4\\). Welcher Wert gehört in \\(\\overline{A}\\cap B\\)?",
-            "antworten": ["\\(0{,}28\\)", "\\(0{,}12\\)", "\\(0{,}1\\)", "\\(0{,}7\\)"],
-            "fehler": ["Das Feld A und B statt Nicht-A und B berechnet", "\\(P(B)-P(A)\\) gebildet", "Nur den Randwert von Nicht-A übernommen"]
+            "frage": "Ein Test ist bei 90 % der Infizierten positiv. Jemand folgert: „90 % der positiv Getesteten sind infiziert.“ Welche Aussage ist richtig?",
+            "antworten": [
+                "Falsch, Bedingung und Teil sind vertauscht.",
+                "Richtig, beides ist derselbe Anteil.",
+                "Richtig, wenn die Ereignisse abhängig sind.",
+                "Falsch, es sind dann genau 10 %."
+            ],
+            "fehler": [
+                "\\(P_I(T)\\) und \\(P_T(I)\\) gleichgesetzt",
+                "Abhängigkeit als Grund für Gleichheit",
+                "Gegenwahrscheinlichkeit gebildet"
+            ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=0{,}3\\) und \\(P(B)=0{,}4\\). Welcher Wert vervollständigt \\(\\overline{A}\\cap\\overline{B}\\)?",
-            "antworten": ["\\(0{,}42\\)", "\\(0{,}12\\)", "\\(0{,}3\\)", "\\(0{,}7\\)"],
-            "fehler": ["Die ursprünglichen Randwahrscheinlichkeiten multipliziert", "\\(P(\\overline{A})-P(B)\\) gebildet", "Nur die Gegenwahrscheinlichkeit von A übernommen"]
+            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. Von den Großkunden bestellen 40 % Premium-Qualität, insgesamt bestellen 40 % aller Kunden Premium-Qualität. Was folgt?",
+            "antworten": [
+                "\\(A\\) und \\(B\\) sind stochastisch unabhängig.",
+                "\\(A\\) und \\(B\\) sind stochastisch abhängig.",
+                "\\(P(A\\cap B)=0{,}4\\)",
+                "\\(P(A)=0{,}4\\)"
+            ],
+            "fehler": [
+                "\\(P_A(B)=P(B)\\) nicht als Unabhängigkeit erkannt",
+                "Anteil einer Gruppe als Pfadende gelesen",
+                "Anteil auf das falsche Ereignis bezogen"
+            ]
         },
         {
-            "frage": "Welche Gleichung liefert bei unabhängigen Ereignissen direkt das erste innere Feld einer Vier-Felder-Tafel?",
-            "antworten": ["\\(P(A\\cap B)=P(A)\\cdot P(B)\\)", "\\(P(A\\cap B)=P(A)+P(B)\\)", "\\(P(A\\cap B)=P(A)-P(B)\\)", "\\(P(A\\cap B)=1-P(A)\\)"],
-            "fehler": ["Produktregel durch Addition ersetzt", "Produktregel durch Subtraktion ersetzt", "Schnittwahrscheinlichkeit mit Gegenwahrscheinlichkeit verwechselt"]
+            "frage": "„3 % aller Teile sind fehlerhaft (\\(F\\)) und werden aussortiert (\\(S\\)).“ Wo steht der Wert im Baumdiagramm mit \\(F\\) auf der ersten Stufe?",
+            "antworten": [
+                "am Ende des Pfades \\(F\\to S\\)",
+                "am Ast von \\(F\\) nach \\(S\\)",
+                "am Ast zu \\(F\\)",
+                "am Ast von \\(\\overline{F}\\) nach \\(S\\)"
+            ],
+            "fehler": [
+                "Anteil aller als Anteil einer Gruppe gelesen",
+                "nur erstes Merkmal beachtet",
+                "falsche Gruppe"
+            ]
         }
     ]
 }

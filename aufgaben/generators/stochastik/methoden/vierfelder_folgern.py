@@ -92,8 +92,8 @@ def _frage_text(key: str, scenario, rng: random.Random) -> str:
     return f"${_LATEX[key]}$."
 
 
-class MethodenVierfelderFolgernMitBedingtGenerator(TaskGenerator):
-    generator_key = "stochastik.methoden.vierfelder_folgern_mit_unabh"
+class MethodenVierfelderFolgernGenerator(TaskGenerator):
+    generator_key = "stochastik.methoden.vierfelder_folgern"
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)

@@ -6,12 +6,6 @@ const LEGACY_BEISPIEL_SAMMLUNGEN = new Map([
   ["interpretationen-mit-bedingt", "interpretationen-mitBedingt"],
   ["baumdiagramm-erstellen-mit-unabh", "baumdiagramm-erstellen-mitUnabh"],
   ["baumdiagramm-folgern-mit-unabh", "baumdiagramm-folgern-mitUnabh"],
-  ["vierfelder-erstellen-ohne-unabh", "vierfelder-erstellen-ohneUnabh"],
-  ["vierfelder-folgern-ohne-unabh", "vierfelder-folgern-ohneUnabh"],
-  ["vierfelder-erstellen-mit-unabh", "vierfelder-erstellen-mitUnabh"],
-  ["vierfelder-folgern-mit-unabh", "vierfelder-folgern-mitUnabh"],
-  ["ohne-struktur-ohne-info-unabh", "ohne-struktur-ohneInfoUnabh"],
-  ["ohne-struktur-mit-info-unabh", "ohne-struktur-mitInfoUnabh"],
 ]);
 
 function getBeispielContext(check) {

@@ -25,7 +25,7 @@ Mit Hilfe der Pfadmultiplikationsregel erhalten wir außerdem
 - $⑩=0{,}6\cdot 0{,}8=0{,}48$
 
 
-Die fehlenden Wahrscheinlichkeit ③ der zweiten Stufe können wir berechnen, indem wir die Pfadmultiplikationsregel umstellen:
+Die fehlende Wahrscheinlichkeit ③ der zweiten Stufe können wir berechnen, indem wir die Pfadmultiplikationsregel umstellen:
 
 $$
 0{,}4\cdot ③=0{,}36 \Rightarrow ③=\frac{0{,}36}{0{,}4}=0{,}9 

@@ -583,9 +583,9 @@
         "LernbereichAnzeigename": "Bedingte Wahrscheinlichkeiten",
         "Nummer": 4,
         "check_id": "stochastik__bedingte-wahrscheinlichkeiten__04",
-        "Ich kann": "Vier-Felder-Tafeln vervollständigen.",
-        "Sammlung": "vierfelder-erstellen-ohne-unabh",
-        "Schlagwort": "4VT ergänzen ohne st Unbh",
+        "Ich kann": "Vier-Felder-Tafeln vervollständigen, auch unter Verwendung stochastischer Unabhängigkeit.",
+        "Sammlung": "vierfelder-erstellen",
+        "Schlagwort": "Vier-Felder-Tafel vervollständigen",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-04",
         "questionOrder": "fixed",
@@ -598,6 +598,14 @@
             {
                 "cue": "innere Wahrscheinlichkeiten",
                 "response": "Differenz aus entsprechender äußerer und innerer Wahrscheinlichkeit"
+            },
+            {
+                "cue": "Gesamtsumme",
+                "response": "\\(P(A)+P(\\overline{A})=P(B)+P(\\overline{B})=1\\)"
+            },
+            {
+                "cue": "Unabhängigkeit",
+                "response": "Vier-Felder-Tafel ist multiplikativ, d. h. \\(P(A\\cap B)=P(A)\\cdot P(B)\\)"
             }
         ]
     },
@@ -607,79 +615,11 @@
         "LernbereichAnzeigename": "Bedingte Wahrscheinlichkeiten",
         "Nummer": 5,
         "check_id": "stochastik__bedingte-wahrscheinlichkeiten__05",
-        "Ich kann": "Vier-Felder-Tafeln interpretieren.",
-        "Sammlung": "vierfelder-folgern-ohne-unabh",
-        "Schlagwort": "4VT interpretieren ohne bed Wkt",
+        "Ich kann": "Vier-Felder-Tafeln interpretieren (mit bedingten Wahrscheinlichkeiten und Prüfung auf stochastische Unabhängigkeit).",
+        "Sammlung": "vierfelder-folgern",
+        "Schlagwort": "Vier-Felder-Tafel interpretieren",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-05",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "\\(P(A)\\) und \\(P(B)\\)",
-                "response": "letzte Zeile/Spalte"
-            },
-            {
-                "cue": "\\(P(A\\cap B)\\)",
-                "response": "entsprechende innere Wahrscheinlichkeit"
-            },
-            {
-                "cue": "\\(P(A\\cup B)\\)",
-                "response": "entsprechende Summe dreier innerer Wahrscheinlichkeiten"
-            },
-            {
-                "cue": "\\(P(A\\cup B) - P(A\\cap B)\\) bzw. \\(P(A\\cap\\overline{B}) + P(\\overline{A}\\cap B)\\)",
-                "response": "Summe zweier innerer Wahrscheinlichkeiten"
-            },
-            {
-                "cue": "\\(P(A\\cup\\overline{A})\\)",
-                "response": "Ereignis tritt immer ein"
-            },
-            {
-                "cue": "\\(P(A\\cap\\overline{A})\\)",
-                "response": "Ereignis tritt nie ein"
-            }
-        ]
-    },
-    {
-        "Gebiet": "stochastik",
-        "Lernbereich": "bedingte-wahrscheinlichkeiten",
-        "LernbereichAnzeigename": "Bedingte Wahrscheinlichkeiten",
-        "Nummer": 6,
-        "check_id": "stochastik__bedingte-wahrscheinlichkeiten__06",
-        "Ich kann": "Vier-Felder-Tafeln unter Verwendung  stochastischer Unabhängigkeit vervollständigen.",
-        "Sammlung": "vierfelder-erstellen-mit-unabh",
-        "Schlagwort": "4VT ergänzen mit st Unbh",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-06",
-        "questionOrder": "fixed",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "äußere Wahrscheinlichkeiten",
-                "response": "Summe der entsprechenden inneren Wahrscheinlichkeiten"
-            },
-            {
-                "cue": "innere Wahrscheinlichkeiten",
-                "response": "Differenz aus entsprechender äußerer und innerer Wahrscheinlichkeit"
-            },
-            {
-                "cue": "Unabhängigkeit",
-                "response": "Vier-Felder-Tafel ist multiplikativ, d. h. \\(P(A) \\cdot P(B) = P(A\\cap B)\\)"
-            }
-        ]
-    },
-    {
-        "Gebiet": "stochastik",
-        "Lernbereich": "bedingte-wahrscheinlichkeiten",
-        "LernbereichAnzeigename": "Bedingte Wahrscheinlichkeiten",
-        "Nummer": 7,
-        "check_id": "stochastik__bedingte-wahrscheinlichkeiten__07",
-        "Ich kann": "Vier-Felder-Tafeln interpretieren (mit bedingten Wahrscheinlichkeiten und Prüfung auf stochastische Unabhängigkeit).",
-        "Sammlung": "vierfelder-folgern-mit-unabh",
-        "Schlagwort": "4VT interpretieren mit bed Wkt",
-        "Flashtyp": "einzeln",
-        "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-07",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
@@ -714,6 +654,10 @@
             {
                 "cue": "\\(P_B(A) \\)",
                 "response": "\\(\\frac{P(A\\cap B)}{P(B)}\\)"
+            },
+            {
+                "cue": "Unabhängigkeit prüfen",
+                "response": "\\(P(A)\\cdot P(B)=P(A\\cap B)\\)?"
             }
         ]
     },
@@ -721,67 +665,75 @@
         "Gebiet": "stochastik",
         "Lernbereich": "bedingte-wahrscheinlichkeiten",
         "LernbereichAnzeigename": "Bedingte Wahrscheinlichkeiten",
-        "Nummer": 8,
-        "check_id": "stochastik__bedingte-wahrscheinlichkeiten__08",
-        "Ich kann": "Wahrscheinlichkeiten ohne Baumdiagramm und Vier-Felder-Tafel berechnen (ohne Verwendung stochastischer Unabhängigkeit).",
-        "Sammlung": "ohne-struktur-ohne-info-unabh",
-        "Schlagwort": "Wkt ohne Hilfsmittel",
+        "Nummer": 6,
+        "check_id": "stochastik__bedingte-wahrscheinlichkeiten__06",
+        "Ich kann": "zu einem Sachtext mit zwei Merkmalen ein Baumdiagramm oder eine Vier-Felder-Tafel aufstellen und Fragen zu bedingten Wahrscheinlichkeiten und Unabhängigkeit beantworten.",
+        "Sammlung": "sachtext-zwei-merkmale",
+        "Schlagwort": "Bedingte Wkt aus Sachtext",
         "Flashtyp": "gruppiert",
-        "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-08",
-        "questionOrder": "shuffle",
+        "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-06",
+        "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Satz von der Gegenwahrscheinlichkeit",
-                "response": "\\(P(A) = 1 - P(\\overline{A})\\)"
+                "cue": "„Von den A haben … B“",
+                "response": "\\(P_A(B)\\): Anteil innerhalb der Gruppe \\(A\\)"
             },
             {
-                "cue": "Satz von der totalen Wahrscheinlichkeit",
-                "response": "\\(P(B) = P(A\\cap B) + P(\\overline{A}\\cap B)\\)"
+                "cue": "„… aller haben A und B“",
+                "response": "\\(P(A\\cap B)\\): Anteil an allen"
             },
             {
-                "cue": "Satz von Sylvester",
-                "response": "\\(P(A\\cup B) = P(A) + P(B) - P(A\\cap B)\\)"
+                "cue": "„Insgesamt haben … B“",
+                "response": "\\(P(B)\\): Summe zweier Pfadendwahrscheinlichkeiten"
             },
             {
-                "cue": "Satz von der bedingten Wahrscheinlichkeit",
-                "response": "\\(P_A(B) = \\frac{P(A\\cap B)}{P(A)}\\)"
-            }
-        ]
-    },
-    {
-        "Gebiet": "stochastik",
-        "Lernbereich": "bedingte-wahrscheinlichkeiten",
-        "LernbereichAnzeigename": "Bedingte Wahrscheinlichkeiten",
-        "Nummer": 9,
-        "check_id": "stochastik__bedingte-wahrscheinlichkeiten__09",
-        "Ich kann": "Wahrscheinlichkeiten ohne Baumdiagramm und Vier-Felder-Tafel berechnen (unter Verwendung stochastischer Unabhängigkeit).",
-        "Sammlung": "ohne-struktur-mit-info-unabh",
-        "Schlagwort": "Wkt ohne Hilfsmittel bei geg Unabhängigkeit",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-09",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Satz von der Gegenwahrscheinlichkeit",
-                "response": "\\(P(A) = 1 - P(\\overline{A})\\)"
+                "cue": "Bedingung gegen die Baumrichtung gegeben",
+                "response": "Vier-Felder-Tafel oder inverses Baumdiagramm"
             },
             {
-                "cue": "Satz von der totalen Wahrscheinlichkeit",
-                "response": "\\(P(B) = P(A\\cap B) + P(\\overline{A}\\cap B)\\)"
-            },
-            {
-                "cue": "Satz von Sylvester",
-                "response": "\\(P(A\\cup B) = P(A) + P(B) - P(A\\cap B)\\)"
-            },
-            {
-                "cue": "Satz von der bedingten Wahrscheinlichkeit",
-                "response": "\\(P_A(B) = \\frac{P(A\\cap B)}{P(A)}\\)"
+                "cue": "\\(P_B(A)\\)",
+                "response": "\\(\\frac{P(A\\cap B)}{P(B)}\\)"
             },
             {
                 "cue": "Unabhängigkeit",
-                "response": "\\(P_A(B) = P_{\\overline{A}}(B)\\) bzw. \\(P(A) \\cdot P(B) = P(A\\cap B)\\)"
+                "response": "\\(P_A(B)=P_{\\overline{A}}(B)\\) bzw. \\(P(A\\cap B)=P(A)\\cdot P(B)\\)"
+            }
+        ]
+    },
+    {
+        "Gebiet": "stochastik",
+        "Lernbereich": "bedingte-wahrscheinlichkeiten",
+        "LernbereichAnzeigename": "Bedingte Wahrscheinlichkeiten",
+        "Nummer": 7,
+        "check_id": "stochastik__bedingte-wahrscheinlichkeiten__07",
+        "Ich kann": "bedingte Wahrscheinlichkeiten in komplexen Sachverhalten bestimmen.",
+        "Sammlung": "komplexe-sachverhalte",
+        "Schlagwort": "Komplexe Sachverhalte",
+        "Flashtyp": "gruppiert",
+        "skript_anchor": "check-stochastik-bedingte-wahrscheinlichkeiten-07",
+        "questionOrder": "fixed",
+        "tippOrder": "shuffle",
+        "Tipps": [
+            {
+                "cue": "Anteil innerhalb eines Ereignisses",
+                "response": "passende Pfadendwahrscheinlichkeiten geteilt durch die Wahrscheinlichkeit des Ereignisses"
+            },
+            {
+                "cue": "mehr als zwei Ausgänge",
+                "response": "Äste am Knoten summieren sich zu 1, Ereignis als Summe aller passenden Pfade"
+            },
+            {
+                "cue": "wiederholte Prüfung",
+                "response": "weitere Stufe nur an den Pfaden, die geprüft werden"
+            },
+            {
+                "cue": "unbekannte Wahrscheinlichkeit",
+                "response": "Variable eintragen, Gleichung über eine bekannte Gesamtwahrscheinlichkeit aufstellen"
+            },
+            {
+                "cue": "Unabhängigkeit als Modellannahme",
+                "response": "\\(P(A\\cap B)=P(A)\\cdot P(B)\\) als Gleichung nutzen"
             }
         ]
     },

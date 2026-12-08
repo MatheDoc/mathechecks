@@ -1,0 +1,121 @@
+# Warm-Up zu Check 02 „Pfadmultiplikation indirekt“ (Mehrstufige Zufallsexperimente)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Von erstem Ast, zweitem Ast und Pfadende legen zwei den dritten fest; fehlt ein Ast,
+# Pfadende durch den bekannten Ast teilen. Falle: noch einmal multiplizieren. Plausibilität:
+# Pfadende nie größer als ein Ast. Keine bedingte Notation.
+# Training: gemischte Vorgaben (häufig ①, ⑦, ⑩), mal fehlt der zweite Ast, mal der erste
+# (z. B. ④, ⑧, ⑨), 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Kino      pa=0,8 pba=0,6 pbna=0,3:   ⑦=0,48, ③=0,48/0,8=0,6
+#   Beispiel  pa=0,4 pba=0,9 pbna=0,2:   ⑦=0,36, ③=0,9, ⑧=0,04, ⑨=0,12, ⑩=0,48
+#   Mitmachen pa=0,45 pba=0,8 pbna=0,3:  ④=0,2, ⑧=0,09 → ①=0,45; ⑨=0,165 → ⑤=0,165/0,55=0,3;
+#             ⑦=0,36, ⑩=0,385
+
+check_id: stochastik__mehrstufige-zufallsexperimente__02
+abschluss: '<p>Im Training fehlt mal der zweite, mal der erste Ast eines Pfades. Teile das Pfadende durch den bekannten Ast, der Rest geht mit Summe $1$ und Pfadmultiplikation.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Die Pfadmultiplikation rückwärts'
+    text: '<p>In einem Kino kaufen $80\,\%$ der Besucher ihr Ticket online ($A$). $48\,\%$ <strong>aller</strong> Besucher kaufen online und kaufen Popcorn ($B$). Wie viele der Online-Käufer kaufen Popcorn?</p>'
+    visual:
+      typ: baum
+      pa: 0.8
+      pba: 0.6
+      pbna: 0.3
+      gegeben: [1, 7]
+      dezimal: 2
+    schritte:
+      - typ: text
+        text: '<p>Die $0{,}8$ steht am Ast zu $A$. Die $0{,}48$ bezieht sich auf alle Besucher und auf zwei Merkmale zugleich: Sie ist das Pfadende ⑦. Gesucht ist der Ast ③ dazwischen.</p>'
+      - typ: aufdecken
+        frage: 'Wie kommst du an ③?'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Die Pfadmultiplikationsregel gilt weiter, nur ist jetzt ein Faktor unbekannt:</p>$$\begin{align*}0{,}8\cdot ③&=0{,}48\\ ③&=\frac{0{,}48}{0{,}8}=0{,}6\end{align*}$$'
+        zeige: { slots: [3] }
+      - typ: auswahl
+        frage: 'Vergleiche das Pfadende $0{,}48$ mit den beiden Ästen $0{,}8$ und $0{,}6$. Was fällt dir auf?'
+        optionen:
+          - 'Das Pfadende ist kleiner als jeder der beiden Äste.'
+          - 'Das Pfadende ist die Summe der beiden Äste.'
+          - 'Das Pfadende ist größer als der zweite Ast.'
+        korrekt: 0
+        hinweis: 'Vergleiche $0{,}48$ einzeln mit $0{,}8$ und mit $0{,}6$.'
+        danach: '<p>Ein Anteil vom Anteil ist nie größer als einer der beiden Anteile. Ergibt deine Division einen Wert über $1$, hast du durch den falschen Wert geteilt.</p><p><strong>Merke:</strong></p><ul><li>Von erstem Ast, zweitem Ast und Pfadende legen zwei den dritten fest.</li><li>Fehlt ein Ast: Pfadende geteilt durch den bekannten Ast.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vervollständigen – Schritt für Schritt'
+    text: '<p>Gegeben sind ①, ⑤ und ⑦. Gesucht sind alle übrigen Werte.</p>'
+    visual:
+      typ: baum
+      pa: 0.4
+      pba: 0.9
+      pbna: 0.2
+      gegeben: [1, 5, 7]
+      dezimal: 2
+    schritte:
+      - typ: aufdecken
+        frage: 'Zuerst alles, was wie gewohnt geht: Summe $1$ und Pfadmultiplikation.'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}②&=1-0{,}4=0{,}6\\ ⑥&=1-0{,}2=0{,}8\\ ⑨&=0{,}6\cdot 0{,}2=0{,}12\\ ⑩&=0{,}6\cdot 0{,}8=0{,}48\end{align*}$$'
+        zeige: { slots: [2, 6, 9, 10] }
+      - typ: auswahl
+        frage: '③ fehlt. Bekannt sind $①=0{,}4$ und $⑦=0{,}36$. Welcher Ansatz stimmt?'
+        optionen:
+          - '$③=\dfrac{0{,}36}{0{,}4}$'
+          - '$③=0{,}4\cdot 0{,}36$'
+          - '$③=0{,}4-0{,}36$'
+        korrekt: 0
+        hinweis: 'Aus $0{,}4\cdot ③=0{,}36$ folgt ③ durch Teilen.'
+        danach: '<p>$③=\frac{0{,}36}{0{,}4}=0{,}9$. Probe: $0{,}4\cdot 0{,}9=0{,}36$ ✓</p>'
+        zeige: { slots: [3] }
+      - typ: aufdecken
+        frage: 'Der Rest geht wie gewohnt.'
+        knopf: 'Rest zeigen'
+        text: '$$\begin{align*}④&=1-0{,}9=0{,}1\\ ⑧&=0{,}4\cdot 0{,}1=0{,}04\end{align*}$$<p>Kontrolle: Alle Pfadenden ergeben zusammen $1$.</p>'
+        zeige: { slots: [4, 8] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welcher Ansatz passt?'
+    text: '<p>Je zwei Werte eines Pfades sind bekannt. Wie bestimmst du den dritten?</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jedem gesuchten Wert den passenden Ansatz zu.'
+        titel_links: 'Gesucht (bekannt)'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: '③ (① und ⑦ bekannt)', rechts: '$\dfrac{⑦}{①}$' }
+          - { links: '① (③ und ⑦ bekannt)', rechts: '$\dfrac{⑦}{③}$' }
+          - { links: '⑦ (① und ③ bekannt)', rechts: '$①\cdot ③$' }
+          - { links: '⑥ (② und ⑩ bekannt)', rechts: '$\dfrac{⑩}{②}$' }
+        hinweis: 'Fehlt das Pfadende, wird multipliziert. Fehlt ein Ast, wird das Pfadende durch den anderen Ast geteilt.'
+
+  - phase: mitmachen
+    titel: 'Wenn der erste Ast fehlt'
+    text: '<p>In einem Elektronikmarkt betrachten wir die Ereignisse</p><ul><li>$A$: Ein Kunde kauft ein Smartphone.</li><li>$B$: Ein Kunde schließt eine Versicherung ab.</li></ul><p>Gegeben sind ④, ⑧ und ⑨.</p>'
+    visual:
+      typ: baum
+      pa: 0.45
+      pba: 0.8
+      pbna: 0.3
+      gegeben: [4, 8, 9]
+      dezimal: 2
+      dezimal_blatt: 3
+    schritte:
+      - typ: eingabe
+        frage: 'Auf dem Pfad zu ⑧ fehlt der erste Ast. Der Ansatz steht da.'
+        felder:
+          - { label: '$①=\dfrac{0{,}09}{0{,}2}=$', loesung: 0.45, zeige: { slots: [1] } }
+        hinweis: 'Teile das Pfadende $0{,}09$ durch den bekannten Ast $0{,}2$.'
+      - typ: eingabe
+        frage: 'Jetzt ohne Vorgabe: erst ②, dann ⑤ auf dem Pfad zu ⑨.'
+        felder:
+          - { label: '$②=$', loesung: 0.55, zeige: { slots: [2] } }
+          - { label: '$⑤=$', loesung: 0.3, zeige: { slots: [5] } }
+        hinweis: '② und ① ergeben zusammen $1$. Für ⑤ gilt $②\cdot ⑤=⑨$, also $0{,}165$ geteilt durch ②.'
+        danach: '<p>$⑤=\frac{0{,}165}{0{,}55}=0{,}3$. Der Rest geht wie gewohnt: $③=0{,}8$, $⑥=0{,}7$, $⑦=0{,}36$, $⑩=0{,}385$.</p>'
+        zeige: { slots: [3, 6, 7, 10] }

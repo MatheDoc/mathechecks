@@ -8,6 +8,7 @@
 
 import { buildGraphFigure } from "../visuals/graph.js";
 import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js";
+import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261205-title-wrap";
@@ -173,6 +174,31 @@ function createTreeVisual(spec) {
     render,
     apply(zeige) {
       (zeige?.slots || []).forEach((slot) => given.add(Number(slot)));
+      render();
+    },
+  };
+}
+
+// Allgemeiner Baum (beliebige Verzweigung, endende Pfade) in Kurzschreibweise wie im Include
+// baumdiagramm-allgemein.html, z. B. "B[0,4](R V[0,2|0,08]) Z[0,25|0,25]".
+// zeige.baum ersetzt den ganzen Baum (neue Werte, Platzhalter wie ① durch Zahlen ersetzen).
+function createGeneralTreeVisual(spec) {
+  const node = el("div", "cw-plot cw-plot--tree");
+  let kurzform = String(spec.baum || "");
+
+  function render() {
+    if (!node.isConnected || !window.Plotly) return;
+    const figure = buildAllgemeinerBaumFigure(parseBaumKurzform(kurzform), {
+      breite: node.clientWidth || 360,
+    });
+    plotlyRender(node, figure.data, figure.layout);
+  }
+
+  return {
+    node,
+    render,
+    apply(zeige) {
+      if (typeof zeige?.baum === "string") kurzform = zeige.baum;
       render();
     },
   };
@@ -754,6 +780,7 @@ function createVisual(spec) {
   if (!spec) return null;
   if (spec.typ === "graph") return createGraphVisual(spec);
   if (spec.typ === "baum") return createTreeVisual(spec);
+  if (spec.typ === "baum_allgemein") return createGeneralTreeVisual(spec);
   if (spec.typ === "histogramm") return createHistogramVisual(spec);
   if (spec.typ === "zahlenstrahl") return createNumberLineVisual(spec);
   if (spec.typ === "matrix") return createMatrixVisual(spec);

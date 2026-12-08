@@ -1,0 +1,2971 @@
+[
+  {
+    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 800 Reisen. 30 % der Reisen sind Bahnreisen. 392 der Reisen sind pünktliche Flugreisen. Ein Viertel der Flugreisen ist verspätet. 108 der Reisen sind verspätete Bahnreisen. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Bahnreisen, die pünktlich sind.",
+      "Bestimme, welcher Anteil der Reisen, die nicht pünktlich sind, Bahnreisen sind.",
+      "Bestimme, welcher Anteil der Reisen, die pünktlich sind, Flugreisen sind."
+    ],
+    "antworten": [
+      "{1:MC:~=A~B~C~D}",
+      "{1:NUMERICAL:=0,5500:0,0001}",
+      "{1:NUMERICAL:=0,3913:0,0001}",
+      "{1:NUMERICAL:=0,7481:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 2.000 Fahrschüler. 55 % der Fahrschüler bestehen im ersten Versuch. Zwei Fünftel der im ersten Versuch durchgefallenen Fahrschüler fallen auch im zweiten Versuch durch. 108 der Fahrschüler fallen dreimal durch. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der auch im zweiten Versuch durchgefallenen Fahrschüler, die im dritten Versuch bestehen.",
+      "Bestimme, welcher Anteil der Fahrschüler, die die Prüfung bestehen, im ersten Versuch durchfallen.",
+      "Bestimme, welcher Anteil der Fahrschüler, die spätestens im zweiten Versuch bestehen, im ersten Versuch bestehen."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,7000:0,0001}",
+      "{1:NUMERICAL:=0,4186:0,0001}",
+      "{1:NUMERICAL:=0,6707:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B"
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B"
+              },
+              {
+                "label": "N"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B"
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Bei der praktischen Führerscheinprüfung wird untersucht, ob der Gemütszustand des Prüfers das Ergebnis beeinflusst. Wir betrachten die Ereignisse:<ul><li>$A$: Der Prüfling besteht.</li><li>$B$: Der Prüfer ist ausgeschlafen.</li></ul>Die Wahrscheinlichkeit, dass ein Prüfer ausgeschlafen ist, wenn ein Prüfling besteht, beträgt 15 %. Die Wahrscheinlichkeit, dass ein Prüfer ausgeschlafen ist, wenn ein Prüfling durchfällt, beträgt 80 %. Insgesamt beträgt die Wahrscheinlichkeit, dass ein Prüfer ausgeschlafen ist, 44,25 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass ein Prüfling besteht.",
+      "Bestimme die Wahrscheinlichkeit, dass bei einem ausgeschlafenen Prüfer ein Prüfling besteht."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,5500:0,0001}",
+      "{1:NUMERICAL:=0,1864:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 8.000 Pakete. Ein Fünftel der Pakete geht ins Ausland. 10 % der Inlandspakete können nicht zugestellt werden. Drei Fünftel der Auslandspakete werden beim ersten Versuch zugestellt. 448 der Pakete sind in einer Filiale abgeholte Inlandspakete. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der nicht zugestellten Inlandspakete, die in einer Filiale abgeholt werden.",
+      "Bestimme, welcher Anteil der Pakete, die ihren Empfänger erreichen, ins Ausland gehen.",
+      "Bestimme, welcher Anteil der Pakete, die nicht beim ersten Versuch zugestellt werden, in Deutschland bleiben."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,7000:0,0001}",
+      "{1:NUMERICAL:=0,1339:0,0001}",
+      "{1:NUMERICAL:=0,5000:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "D"
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "Z",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 5.000 Bauteile. Ein Zehntel der Bauteile ist bei der ersten Prüfung mangelhaft. 70 % der bei der ersten Prüfung mangelhaften Teile sind nach der ersten Nachbesserung fehlerfrei. 45 der Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der auch nach der ersten Nachbesserung mangelhaften Teile, die nach der zweiten Nachbesserung fehlerfrei sind.",
+      "Bestimme, welcher Anteil der Bauteile, die ausgeliefert werden, bei der ersten Prüfung mangelhaft sind.",
+      "Bestimme, welcher Anteil der Bauteile, die höchstens einmal nachgebessert und dann ausgeliefert werden, bei der ersten Prüfung mangelhaft sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,3000:0,0001}",
+      "{1:NUMERICAL:=0,0807:0,0001}",
+      "{1:NUMERICAL:=0,0722:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "F"
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "M"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F"
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "M",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "M"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F"
+              },
+              {
+                "label": "M"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "M",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "M"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "M",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "M"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Lebensmittelkonzern verschafft sich einen Überblick darüber, welche seiner Produkte biologisch und regional sind. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Produkt ist biologisch.</li><li>$B$: Ein Produkt ist regional.</li></ul>Gehe davon aus, dass $A$ und $B$ stochastisch unabhängig sind. Die Wahrscheinlichkeit, dass ein Produkt biologisch ist, beträgt 70 %. Die Wahrscheinlichkeit, dass ein Produkt weder biologisch noch regional ist, beträgt 10,5 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass ein Produkt regional ist.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Produkt biologisch und regional ist."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,6500:0,0001}",
+      "{1:NUMERICAL:=0,4550:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 400 Schülerinnen und Schüler. 165 der Befragten nutzen die kostenlose Version vor allem zur Unterhaltung. Ein Viertel der Nutzer der kostenlosen Version nutzt sie vor allem zur Prüfungsvorbereitung. 90 % der Nutzer der Bezahlversion nutzen sie vor allem zur Prüfungsvorbereitung. Insgesamt 181 der Befragten nutzen eine Lern-App vor allem zur Prüfungsvorbereitung. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Nutzer der Bezahlversion, die sie vor allem zur Unterhaltung nutzen.",
+      "Bestimme, welcher Anteil der Befragten, die eine Lern-App vor allem zur Prüfungsvorbereitung nutzen, die kostenlose Version nutzen.",
+      "Bestimme, welcher Anteil der Befragten, die eine Lern-App vor allem zur Unterhaltung nutzen, die Bezahlversion nutzen."
+    ],
+    "antworten": [
+      "{1:MC:~A~B~=C~D}",
+      "{1:NUMERICAL:=0,1000:0,0001}",
+      "{1:NUMERICAL:=0,3039:0,0001}",
+      "{1:NUMERICAL:=0,0782:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "G",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B"
+              },
+              {
+                "label": "K"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "G",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "G",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "K"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "K"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 400 Mitglieder. Jeder Fünfte der Mitglieder ist jugendlich. 80 % der Kinder nehmen an Wettkämpfen teil. 28 der Mitglieder sind Jugendliche und trainieren nur in der Freizeit. 42,5 % aller Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil. Insgesamt 148 der Mitglieder sind minderjährig und nehmen an Wettkämpfen teil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Jugendlichen, die an Wettkämpfen teilnehmen.",
+      "Bestimme, welcher Anteil der Mitglieder, die an Wettkämpfen teilnehmen, Kinder sind.",
+      "Bestimme, welcher Anteil der Mitglieder, die minderjährig sind und an Wettkämpfen teilnehmen, Kinder sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~B~C~=D}",
+      "{1:NUMERICAL:=0,6500:0,0001}",
+      "{1:NUMERICAL:=0,3019:0,0001}",
+      "{1:NUMERICAL:=0,6486:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "J",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "K"
+              },
+              {
+                "label": "J",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "J",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Eisstand bietet Getränke an: Schokolade und Kaffee, jeweils entweder heiß oder kalt zubereitet. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde bestellt eine Schokolade.</li><li>$B$: Ein Kunde bestellt ein heißes Getränk.</li></ul>Die Wahrscheinlichkeit, dass eine bestellte Schokolade heiß erwünscht ist, beträgt 60 %. Die Wahrscheinlichkeit, dass ein bestellter Kaffee heiß erwünscht ist, beträgt 80 %. Insgesamt beträgt die Wahrscheinlichkeit, dass ein Kunde ein heißes Getränk bestellt, 64 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass ein Kunde eine Schokolade bestellt.",
+      "Bestimme die Wahrscheinlichkeit, dass ein bestelltes heißes Getränk eine Schokolade ist."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,8000:0,0001}",
+      "{1:NUMERICAL:=0,7500:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 4.000 Buchungen. 840 der Buchungen sind Einzelzimmer mit Frühstück. Zwei Fünftel der Einzelzimmerbuchungen sind ohne Verpflegung gebucht. 55,25 % aller Buchungen sind Doppelzimmer mit Frühstück. Insgesamt 3.310 der Buchungen sind mit Verpflegung gebucht. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Doppelzimmerbuchungen, die mit Frühstück gebucht sind.",
+      "Bestimme, welcher Anteil der Buchungen, die ohne Verpflegung gebucht sind, Einzelzimmerbuchungen sind.",
+      "Bestimme, welcher Anteil der Buchungen, die mit Verpflegung gebucht sind, Einzelzimmerbuchungen sind."
+    ],
+    "antworten": [
+      "{1:MC:~=A~B~C~D}",
+      "{1:NUMERICAL:=0,8500:0,0001}",
+      "{1:NUMERICAL:=0,8116:0,0001}",
+      "{1:NUMERICAL:=0,2538:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 400 Besuche. Die Hälfte der Besuche ist eine Buchausleihe. 15 % der Besuche sind Besuche ohne Ausleihe. 70 der Besuche sind verspätet zurückgegebene Buchausleihen. Insgesamt 221 der Besuche sind rechtzeitig zurückgegebene Ausleihen. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Buchausleihen, die rechtzeitig zurückgegeben werden.",
+      "Bestimme, welcher Anteil der Besuche, die rechtzeitig zurückgegebene Ausleihen sind, Ausleihen anderer Medien sind.",
+      "Bestimme, welcher Anteil der Besuche, die verspätet zurückgegebene Ausleihen sind, Buchausleihen sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,6500:0,0001}",
+      "{1:NUMERICAL:=0,4118:0,0001}",
+      "{1:NUMERICAL:=0,5882:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "N"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "M"
+              },
+              {
+                "label": "N"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Großkunde bestellt Halbleiter.</li><li>$B$: Halbleiter werden in Premium-Qualität bestellt.</li></ul>Gehe davon aus, dass $A$ und $B$ stochastisch unabhängig sind. Die Wahrscheinlichkeit, dass ein Großkunde Halbleiter bestellt, beträgt 25 %. Die Wahrscheinlichkeit, dass eine Bestellung weder von einem Großkunden stammt noch Premium-Qualität erfordert, beträgt 30 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass Halbleiter in Premium-Qualität bestellt werden.",
+      "Bestimme die Wahrscheinlichkeit, dass eine Bestellung von einem Großkunden stammt und Premium-Qualität erfordert."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,6000:0,0001}",
+      "{1:NUMERICAL:=0,1500:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 5.000 Aufträge. 30 % der Aufträge sind Wartungen. 27 % aller Aufträge sind sofort erledigte Wartungen. Drei Fünftel der Reparaturen mit Ersatzteil müssen auf ein bestelltes Teil warten. Insgesamt 2.750 der Aufträge sind sofort erledigt. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Reparaturen, die sofort erledigt sind.",
+      "Bestimme, welcher Anteil der Aufträge, die ohne Warten auf ein bestelltes Teil erledigt sind, Wartungen sind.",
+      "Bestimme, welcher Anteil der Aufträge, die sofort erledigt sind, Reparaturen sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,4000:0,0001}",
+      "{1:NUMERICAL:=0,4011:0,0001}",
+      "{1:NUMERICAL:=0,5091:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "W",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              },
+              {
+                "label": "R"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "W",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              },
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T",
+                    "children": [
+                      {
+                        "label": "V"
+                      },
+                      {
+                        "label": "B"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "W",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              },
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "W",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              },
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "S",
+                    "children": [
+                      {
+                        "label": "V"
+                      },
+                      {
+                        "label": "B"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "T",
+                    "children": [
+                      {
+                        "label": "V"
+                      },
+                      {
+                        "label": "B"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 800 Bestellungen. Ein Zehntel der Bestellungen wird per Kreditkarte bezahlt. 10 % der Bestellungen auf Rechnung werden zurückgeschickt. 612 der Bestellungen werden per Rechnung bezahlt und behalten. 12 der Bestellungen werden per Kreditkarte bezahlt und zurückgeschickt. 4 % aller Bestellungen werden per Sofortüberweisung bezahlt und behalten. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Bestellungen mit Sofortüberweisung, die zurückgeschickt werden.",
+      "Bestimme, welcher Anteil der Bestellungen, die behalten werden, per Sofortüberweisung bezahlt werden.",
+      "Bestimme, welcher Anteil der Bestellungen, die zurückgeschickt werden, per Rechnung bezahlt werden."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,2000:0,0001}",
+      "{1:NUMERICAL:=0,0449:0,0001}",
+      "{1:NUMERICAL:=0,7727:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "S"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "S",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "K"
+              },
+              {
+                "label": "S",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "S",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Influencerin stellt ihren Followern zwei neue Lippenstifte vor: Ambition und Bonny. Sie möchte wissen, wie die beiden Lippenstifte ankommen. Wir betrachten die Ereignisse:<ul><li>$A$: Einem Follower gefällt Ambition.</li><li>$B$: Einem Follower gefällt Bonny.</li></ul>Die Wahrscheinlichkeit, dass einem Follower, dem Ambition gefällt, auch Bonny gefällt, beträgt 65 %. Die Wahrscheinlichkeit, dass einem Follower, dem Ambition nicht gefällt, Bonny gefällt, beträgt 30 %. Insgesamt beträgt die Wahrscheinlichkeit, dass einem Follower Bonny gefällt, 54,5 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass einem Follower Ambition gefällt.",
+      "Bestimme die Wahrscheinlichkeit, dass einem Follower, dem Bonny gefällt, auch Ambition gefällt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,7000:0,0001}",
+      "{1:NUMERICAL:=0,8349:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 1.000 Reisen. Drei Fünftel der Flugreisen sind pünktlich. 15 % der Flugreisen fallen aus. 240 der Reisen sind verspätete Bahnreisen. Insgesamt 340 der Reisen sind verspätet. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Bahnreisen, die pünktlich sind.",
+      "Bestimme, welcher Anteil der Reisen, die verspätet sind, Bahnreisen sind.",
+      "Bestimme, welcher Anteil der Reisen, die pünktlich sind, Flugreisen sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~B~C~=D}",
+      "{1:NUMERICAL:=0,6000:0,0001}",
+      "{1:NUMERICAL:=0,7059:0,0001}",
+      "{1:NUMERICAL:=0,4000:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  },
+                  {
+                    "label": "A"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 4.000 Fahrschüler. 16 % aller Fahrschüler bestehen erst im zweiten Versuch. Zwei Fünftel der auch im zweiten Versuch durchgefallenen Fahrschüler fallen auch im dritten Versuch durch. Insgesamt 3.840 der Fahrschüler bestehen spätestens im zweiten Versuch. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der im ersten Versuch durchgefallenen Fahrschüler, die im zweiten Versuch bestehen.",
+      "Bestimme, welcher Anteil der Fahrschüler, die die Prüfung bestehen, im ersten Versuch bestehen.",
+      "Bestimme, welcher Anteil der Fahrschüler, die spätestens im zweiten Versuch bestehen, im ersten Versuch durchfallen."
+    ],
+    "antworten": [
+      "{1:MC:~=A~B~C~D}",
+      "{1:NUMERICAL:=0,8000:0,0001}",
+      "{1:NUMERICAL:=0,8130:0,0001}",
+      "{1:NUMERICAL:=0,1667:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "B"
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B"
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "B"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B"
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "B",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "B"
+                      },
+                      {
+                        "label": "N"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Zugbegleiterin kontrolliert die Fahrscheine und das Einhalten der Maskenpflicht in einem ICE von Hamburg nach München. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Passagier hat einen gültigen Fahrschein.</li><li>$B$: Ein Passagier trägt eine Maske.</li></ul>Gehe davon aus, dass $A$ und $B$ stochastisch unabhängig sind. Die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat, beträgt 30 %. Die Wahrscheinlichkeit, dass ein Passagier weder einen gültigen Fahrschein hat noch eine Maske trägt, beträgt 10,5 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier eine Maske trägt.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Passagier einen gültigen Fahrschein hat und eine Maske trägt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,8500:0,0001}",
+      "{1:NUMERICAL:=0,2550:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 1.000 Pakete. Vier Fünftel der Pakete bleiben in Deutschland. 14 % aller Pakete sind beim ersten Versuch zugestellte Auslandspakete. 2,4 % aller Pakete sind zurückgeschickte Inlandspakete. Insgesamt 860 der Pakete werden beim ersten Versuch zugestellt. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Inlandspakete, die beim ersten Versuch zugestellt werden.",
+      "Bestimme, welcher Anteil der Pakete, die nicht beim ersten Versuch zugestellt werden, ins Ausland gehen.",
+      "Bestimme, welcher Anteil der Pakete, die beim ersten Versuch zugestellt werden, ins Ausland gehen."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,9000:0,0001}",
+      "{1:NUMERICAL:=0,4286:0,0001}",
+      "{1:NUMERICAL:=0,1628:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "Z",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "N",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "R"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "D"
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 2.000 Bauteile. 80 % der Bauteile sind bei der ersten Prüfung fehlerfrei. Vier Fünftel der auch nach der ersten Nachbesserung mangelhaften Teile sind nach der zweiten Nachbesserung fehlerfrei. Insgesamt 1.960 der Bauteile werden höchstens einmal nachgebessert und dann ausgeliefert. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der bei der ersten Prüfung mangelhaften Teile, die nach der ersten Nachbesserung fehlerfrei sind.",
+      "Bestimme, welcher Anteil der Bauteile, die ausgeliefert werden, bei der ersten Prüfung fehlerfrei sind.",
+      "Bestimme, welcher Anteil der Bauteile, die höchstens einmal nachgebessert und dann ausgeliefert werden, bei der ersten Prüfung fehlerfrei sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~B~C~=D}",
+      "{1:NUMERICAL:=0,9000:0,0001}",
+      "{1:NUMERICAL:=0,8032:0,0001}",
+      "{1:NUMERICAL:=0,8163:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "F"
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "M"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F"
+              },
+              {
+                "label": "M"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F"
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "F",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "M"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "M",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "M"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "F"
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "M",
+                    "children": [
+                      {
+                        "label": "F"
+                      },
+                      {
+                        "label": "M"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Unternehmen stellt fest, ob seine Mitarbeiter im Home-Office oder in Präsenz arbeiten. Es gibt Voll- und Teilzeitkräfte. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Mitarbeiter arbeitet im Home-Office.</li><li>$B$: Ein Mitarbeiter arbeitet in Vollzeit.</li></ul>Die Wahrscheinlichkeit, dass ein Mitarbeiter im Home-Office in Vollzeit arbeitet, beträgt 40 %. Die Wahrscheinlichkeit, dass ein Mitarbeiter in Präsenz in Vollzeit arbeitet, beträgt 70 %. Insgesamt beträgt die Wahrscheinlichkeit, dass ein Mitarbeiter in Vollzeit arbeitet, 52 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass ein Mitarbeiter im Home-Office arbeitet.",
+      "Bestimme die Wahrscheinlichkeit, dass eine Vollzeitkraft im Home-Office arbeitet."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,6000:0,0001}",
+      "{1:NUMERICAL:=0,4615:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 1.000 Schülerinnen und Schüler. 55 % der Befragten nutzen die kostenlose Version. Ein Fünftel der Nutzer der kostenlosen Version nutzt sie vor allem zur Unterhaltung. 19,5 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung. 105 der Befragten nutzen die Bezahlversion vor allem zur Prüfungsvorbereitung. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Nutzer der Bezahlversion, die sie vor allem zur Unterhaltung nutzen.",
+      "Bestimme, welcher Anteil der Befragten, die eine Lern-App vor allem zur Unterhaltung nutzen, die kostenlose Version nutzen.",
+      "Bestimme, welcher Anteil der Befragten, die eine Lern-App vor allem zur Prüfungsvorbereitung nutzen, die kostenlose Version nutzen."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,6500:0,0001}",
+      "{1:NUMERICAL:=0,3607:0,0001}",
+      "{1:NUMERICAL:=0,8073:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "G",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "G",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "K"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "G"
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "K"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "G",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "U"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 2.000 Mitglieder. Ein Fünftel der Kinder nimmt an Wettkämpfen teil. 9 % aller Mitglieder sind Jugendliche und nehmen an Wettkämpfen teil. 55 % der Jugendlichen trainieren nur in der Freizeit. 15,75 % aller Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil. Insgesamt 360 der Mitglieder sind minderjährig und nehmen an Wettkämpfen teil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Erwachsenen, die an Wettkämpfen teilnehmen.",
+      "Bestimme, welcher Anteil der Mitglieder, die an Wettkämpfen teilnehmen, Erwachsene sind.",
+      "Bestimme, welcher Anteil der Mitglieder, die minderjährig sind und an Wettkämpfen teilnehmen, Kinder sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~=B~C~D}",
+      "{1:NUMERICAL:=0,4500:0,0001}",
+      "{1:NUMERICAL:=0,4667:0,0001}",
+      "{1:NUMERICAL:=0,5000:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "K"
+              },
+              {
+                "label": "J",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "J",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "J",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              },
+              {
+                "label": "J"
+              },
+              {
+                "label": "A",
+                "children": [
+                  {
+                    "label": "W"
+                  },
+                  {
+                    "label": "F"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Der Besitzer einer Imbissbude interessiert sich dafür, in welchen Größen Pommes bestellt werden und ob Ketchup oder Mayonnaise gewünscht wird. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine große Pommes bestellt.</li><li>$B$: Es wird eine Pommes mit Ketchup bestellt.</li></ul>Gehe davon aus, dass $A$ und $B$ stochastisch unabhängig sind. Die Wahrscheinlichkeit, dass eine große Pommes bestellt wird, beträgt 20 %. Die Wahrscheinlichkeit, dass weder eine große Pommes noch eine Pommes mit Ketchup bestellt wird, beträgt 36 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass eine Pommes mit Ketchup bestellt wird.",
+      "Bestimme die Wahrscheinlichkeit, dass eine große Pommes mit Ketchup bestellt wird."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,5500:0,0001}",
+      "{1:NUMERICAL:=0,1100:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 400 Buchungen. 35 % der Buchungen sind Einzelzimmerbuchungen. 119 der Buchungen sind Einzelzimmer ohne Verpflegung. Ein Viertel der Doppelzimmerbuchungen ist mit Halbpension gebucht. 19,5 % aller Buchungen sind Doppelzimmer ohne Verpflegung. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Einzelzimmerbuchungen, die mit Frühstück gebucht sind.",
+      "Bestimme, welcher Anteil der Buchungen, die mit Frühstück gebucht sind, Doppelzimmerbuchungen sind.",
+      "Bestimme, welcher Anteil der Buchungen, die mit Verpflegung gebucht sind, Doppelzimmerbuchungen sind."
+    ],
+    "antworten": [
+      "{1:MC:~A~B~=C~D}",
+      "{1:NUMERICAL:=0,1500:0,0001}",
+      "{1:NUMERICAL:=0,8478:0,0001}",
+      "{1:NUMERICAL:=0,8966:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "Z",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "N"
+                  }
+                ]
+              },
+              {
+                "label": "D",
+                "children": [
+                  {
+                    "label": "F"
+                  },
+                  {
+                    "label": "H"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 800 Besuche. 80 der Besuche sind Besuche ohne Ausleihe. Ein Viertel der Buchausleihen wird verspätet zurückgegeben. 6 % aller Besuche sind verspätet zurückgegebene Ausleihen anderer Medien. Insgesamt 148 der Besuche sind verspätet zurückgegebene Ausleihen. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Ausleihen anderer Medien, die rechtzeitig zurückgegeben werden.",
+      "Bestimme, welcher Anteil der Besuche, die rechtzeitig zurückgegebene Ausleihen sind, Ausleihen anderer Medien sind.",
+      "Bestimme, welcher Anteil der Besuche, die verspätet zurückgegebene Ausleihen sind, Buchausleihen sind."
+    ],
+    "antworten": [
+      "{1:MC:~=A~B~C~D}",
+      "{1:NUMERICAL:=0,8500:0,0001}",
+      "{1:NUMERICAL:=0,4755:0,0001}",
+      "{1:NUMERICAL:=0,6757:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "N"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "M",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "N",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "N"
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "B",
+                "children": [
+                  {
+                    "label": "R"
+                  },
+                  {
+                    "label": "V"
+                  }
+                ]
+              },
+              {
+                "label": "M"
+              },
+              {
+                "label": "N"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "In einem Gartencenter wird konventionelle und nachhaltige Holzkohle angeboten. Beide Kohlearten sind als teure Originalprodukte oder günstige Nachahmerprodukte erhältlich. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft nachhaltige Holzkohle.</li><li>$B$: Ein Kunde kauft ein Originalprodukt.</li></ul>Die Wahrscheinlichkeit, dass gekaufte nachhaltige Holzkohle ein Originalprodukt ist, beträgt 25 %. Die Wahrscheinlichkeit, dass gekaufte konventionelle Holzkohle ein Originalprodukt ist, beträgt 90 %. Insgesamt beträgt die Wahrscheinlichkeit, dass ein Kunde ein Originalprodukt kauft, 57,5 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass ein Kunde nachhaltige Holzkohle kauft.",
+      "Bestimme die Wahrscheinlichkeit, dass ein gekauftes Originalprodukt nachhaltig ist."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,5000:0,0001}",
+      "{1:NUMERICAL:=0,2174:0,0001}"
+    ]
+  },
+  {
+    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 2.000 Aufträge. 600 der Aufträge sind Reparaturen. 30 % der Wartungen brauchen ein Ersatzteil. Zwei Fünftel der Reparaturen sind sofort erledigt. 16,2 % aller Aufträge sind Reparaturen mit bestelltem Ersatzteil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Reparaturen mit Ersatzteil, die ein vorrätiges Teil haben.",
+      "Bestimme, welcher Anteil der Aufträge, die sofort erledigt sind, Wartungen sind.",
+      "Bestimme, welcher Anteil der Aufträge, die ein Ersatzteil brauchen, Wartungen sind."
+    ],
+    "antworten": [
+      "{1:MC:~=A~B~C~D}",
+      "{1:NUMERICAL:=0,1000:0,0001}",
+      "{1:NUMERICAL:=0,8033:0,0001}",
+      "{1:NUMERICAL:=0,5385:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "W",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              },
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T",
+                    "children": [
+                      {
+                        "label": "V"
+                      },
+                      {
+                        "label": "B"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "W",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              },
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "W"
+              },
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T",
+                    "children": [
+                      {
+                        "label": "V"
+                      },
+                      {
+                        "label": "B"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "W",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T",
+                    "children": [
+                      {
+                        "label": "V"
+                      },
+                      {
+                        "label": "B"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "S"
+                  },
+                  {
+                    "label": "T",
+                    "children": [
+                      {
+                        "label": "V"
+                      },
+                      {
+                        "label": "B"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 2.000 Bestellungen. Ein Zehntel der Bestellungen wird per Kreditkarte bezahlt. 20 % der Bestellungen auf Rechnung werden zurückgeschickt. 480 der Bestellungen werden per Rechnung bezahlt und behalten. 25 % der Bestellungen mit Kreditkarte werden zurückgeschickt. 20 % der Bestellungen mit Sofortüberweisung werden zurückgeschickt. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl auf 4 NKS gerundet an.",
+    "fragen": [
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Bestimme den Anteil der Bestellungen mit Sofortüberweisung, die behalten werden.",
+      "Bestimme, welcher Anteil der Bestellungen, die behalten werden, per Rechnung bezahlt werden.",
+      "Bestimme, welcher Anteil der Bestellungen, die zurückgeschickt werden, per Sofortüberweisung bezahlt werden."
+    ],
+    "antworten": [
+      "{1:MC:~=A~B~C~D}",
+      "{1:NUMERICAL:=0,8000:0,0001}",
+      "{1:NUMERICAL:=0,3019:0,0001}",
+      "{1:NUMERICAL:=0,5854:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tree-choice",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          {
+            "children": [
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "S",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "R",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "K"
+              },
+              {
+                "label": "S",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "S",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "children": [
+              {
+                "label": "R"
+              },
+              {
+                "label": "K",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              },
+              {
+                "label": "S",
+                "children": [
+                  {
+                    "label": "Z"
+                  },
+                  {
+                    "label": "B"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. Wir betrachten die Ereignisse:<ul><li>$A$: Sie gewinnt ein Spiel.</li><li>$B$: Sie dopt in einem Spiel.</li></ul>Gehe davon aus, dass $A$ und $B$ stochastisch unabhängig sind. Die Wahrscheinlichkeit, dass sie ein Spiel gewinnt, beträgt 25 %. Die Wahrscheinlichkeit, dass sie ein Spiel weder gewinnt noch in dem Spiel dopt, beträgt 63,75 %. Runde Ergebnisse auf 4 NKS.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeit, dass sie in einem Spiel dopt.",
+      "Bestimme die Wahrscheinlichkeit, dass sie ein Spiel gewinnt und dopt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,1500:0,0001}",
+      "{1:NUMERICAL:=0,0375:0,0001}"
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+# Warm-Up zu Check 01 „Pfadmultiplikation direkt“ (Mehrstufige Zufallsexperimente)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: An jedem Knoten ergeben die Äste zusammen 1; am Pfadende steht das Produkt entlang des
+# Pfades (Anteil vom Anteil). Keine bedingte Notation (.claude/rules/mehrstufige-zufallsexperimente.md).
+# Training: je ein Ast pro Knoten gegeben (häufig ① oder ②, ③/④, ⑤/⑥), 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Bäckerei pa=0,7 pba=0,6 pbna=0,2:   Enden 0,42/0,28/0,06/0,24
+#   Beispiel pa=0,3 pba=0,5 pbna=0,8:   Enden 0,15/0,15/0,56/0,14
+#   Mitmachen pa=0,35 pba=0,6 pbna=0,25: Enden 0,21/0,14/0,1625/0,4875 (Summe 1)
+
+check_id: stochastik__mehrstufige-zufallsexperimente__01
+abschluss: '<p>Im Training ist an jedem Knoten ein Ast gegeben. Ergänze zuerst die Gegenäste (Summe $1$), dann multiplizierst du entlang jedes Pfades.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Ein Baum in zwei Stufen'
+    text: '<p>In einer Bäckerei kommen $70\,\%$ der Kunden morgens. Von den Morgenkunden kaufen $60\,\%$ Brötchen, von den übrigen Kunden nur $20\,\%$.</p><ul><li>$A$: Ein Kunde kommt morgens.</li><li>$B$: Ein Kunde kauft Brötchen.</li></ul>'
+    visual:
+      typ: baum
+      pa: 0.7
+      pba: 0.6
+      pbna: 0.2
+      gegeben: [1, 3, 5]
+      dezimal: 2
+    schritte:
+      - typ: text
+        text: '<p>Die erste Stufe teilt die Kunden in $A$ und $\overline{A}$. Auf der zweiten Stufe steht, welcher Anteil <strong>dieser Gruppe</strong> Brötchen kauft: $0{,}6$ nach $A$, $0{,}2$ nach $\overline{A}$.</p>'
+      - typ: aufdecken
+        frage: 'Was steht an den leeren Ästen ②, ④ und ⑥?'
+        knopf: 'Erklärung zeigen'
+        text: '<p>Jeder Kunde geht an einem Knoten genau einen Ast weiter. Deshalb ergeben die Äste an jedem Knoten zusammen $1$:</p>$$\begin{align*}②&=1-0{,}7=0{,}3\\ ④&=1-0{,}6=0{,}4\\ ⑥&=1-0{,}2=0{,}8\end{align*}$$'
+        zeige: { slots: [2, 4, 6] }
+      - typ: aufdecken
+        frage: 'Was steht am Ende eines Pfades?'
+        knopf: 'Erklärung zeigen'
+        text: '<p>Stell dir $1000$ Kunden vor: $700$ kommen morgens, und $60\,\%$ davon, also $420$, kaufen Brötchen. Das sind $420$ von $1000$:</p>$$⑦=0{,}7\cdot 0{,}6=0{,}42$$<p>Am Pfadende steht ein Anteil vom Anteil. Er bezieht sich auf <strong>alle</strong> Kunden.</p>'
+        zeige: { slots: [7] }
+        danach: '<p><strong>Merke:</strong></p><ul><li>An jedem Knoten ergeben die Äste zusammen $1$.</li><li>Pfadmultiplikationsregel: Die Pfadendwahrscheinlichkeit ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vervollständigen – Schritt für Schritt'
+    text: '<p>Gegeben sind ①, ③ und ⑥. Gesucht sind alle übrigen Werte.</p>'
+    visual:
+      typ: baum
+      pa: 0.3
+      pba: 0.5
+      pbna: 0.8
+      gegeben: [1, 3, 6]
+      dezimal: 2
+    schritte:
+      - typ: aufdecken
+        frage: 'Zuerst die Gegenäste: Summe $1$ an jedem Knoten.'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}②&=1-0{,}3=0{,}7\\ ④&=1-0{,}5=0{,}5\\ ⑤&=1-0{,}2=0{,}8\end{align*}$$'
+        zeige: { slots: [2, 4, 5] }
+      - typ: auswahl
+        frage: 'Wie erhältst du ⑦?'
+        optionen:
+          - '$⑦=0{,}3\cdot 0{,}5$'
+          - '$⑦=0{,}3+0{,}5$'
+          - '$⑦=0{,}5$'
+        korrekt: 0
+        hinweis: 'Ein Anteil vom Anteil: Entlang des Pfades wird multipliziert, nicht addiert.'
+        danach: '<p>$⑦=0{,}3\cdot 0{,}5=0{,}15$. Addieren ergäbe $0{,}8$: Das ist mehr als $0{,}3$, obwohl nur ein Teil der Gruppe $A$ gemeint ist.</p>'
+        zeige: { slots: [7] }
+      - typ: aufdecken
+        frage: 'Die übrigen Pfade genauso.'
+        knopf: 'Rest zeigen'
+        text: '$$\begin{align*}⑧&=0{,}3\cdot 0{,}5=0{,}15\\ ⑨&=0{,}7\cdot 0{,}8=0{,}56\\ ⑩&=0{,}7\cdot 0{,}2=0{,}14\end{align*}$$<p>Kontrolle: Alle Pfadenden ergeben zusammen $1$.</p>'
+        zeige: { slots: [8, 9, 10] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Du füllst den Baum'
+    text: '<p>In einem Fitnessstudio betrachten wir die Ereignisse</p><ul><li>$A$: Ein Mitglied hat einen Jahresvertrag.</li><li>$B$: Ein Mitglied besucht einen Kurs.</li></ul><p>Gegeben sind ②, ④ und ⑤.</p>'
+    visual:
+      typ: baum
+      pa: 0.35
+      pba: 0.6
+      pbna: 0.25
+      gegeben: [2, 4, 5]
+      dezimal: 2
+      dezimal_blatt: 4
+    schritte:
+      - typ: eingabe
+        frage: 'Ergänze die Gegenäste.'
+        felder:
+          - { label: '$①=1-0{,}65=$', loesung: 0.35, zeige: { slots: [1] } }
+          - { label: '$③=1-0{,}4=$', loesung: 0.6, zeige: { slots: [3] } }
+          - { label: '$⑥=$', loesung: 0.75, zeige: { slots: [6] } }
+        hinweis: 'Rechne $1$ minus den gegebenen Ast am selben Knoten.'
+      - typ: auswahl
+        frage: 'Welcher Ansatz gehört zu ⑨?'
+        optionen:
+          - '$⑨=0{,}65\cdot 0{,}25$'
+          - '$⑨=0{,}35\cdot 0{,}25$'
+          - '$⑨=0{,}65+0{,}25$'
+        korrekt: 0
+        hinweis: 'Folge dem Pfad von vorn: Er beginnt mit dem Ast zu $\overline{A}$.'
+        danach: '<p>$⑨=0{,}65\cdot 0{,}25=0{,}1625$</p>'
+        zeige: { slots: [9] }
+      - typ: eingabe
+        frage: 'Jetzt die übrigen Pfadenden.'
+        felder:
+          - { label: '$⑦=$', loesung: 0.21, zeige: { slots: [7] } }
+          - { label: '$⑧=$', loesung: 0.14, zeige: { slots: [8] } }
+          - { label: '$⑩=$', loesung: 0.4875, zeige: { slots: [10] } }
+        hinweis: 'Multipliziere entlang des Pfades: erster Ast mal zweiter Ast.'
+        danach: '<p>Kontrolle: Alle Pfadenden ergeben zusammen $1$.</p>$$0{,}21+0{,}14+0{,}1625+0{,}4875=1$$'

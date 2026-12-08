@@ -42,7 +42,7 @@ STEP_TYPES = {"text", "aufdecken", "auswahl", "eingabe", "zuordnen", "markieren"
 QUESTION_TYPES = {"auswahl", "eingabe", "zuordnen", "markieren"}
 MAX_IDEE_QUESTIONS = 2
 MAX_STEPS = 15
-VISUAL_TYPES = {"graph", "baum", "matrix", "produkt", "verflechtung", "liste", "histogramm", "zahlenstrahl"}
+VISUAL_TYPES = {"graph", "baum", "baum_allgemein", "matrix", "produkt", "verflechtung", "liste", "histogramm", "zahlenstrahl"}
 MATRIX_AREAS = {"A", "Ay"}
 FLOW_PLACES = {"diagramm", "matrix"}
 TREE_SLOTS = range(1, 11)
@@ -212,6 +212,9 @@ class Visual:
             for slot in spec.get("gegeben") or []:
                 if slot not in TREE_SLOTS:
                     problems.append(f"{where}: baum.gegeben enthält {slot!r} (erlaubt 1–10)")
+        elif self.typ == "baum_allgemein":
+            if not isinstance(spec.get("baum"), str) or not spec["baum"].strip():
+                problems.append(f"{where}: baum_allgemein.baum fehlt (Kurzschreibweise als Text)")
         elif self.typ in ("histogramm", "zahlenstrahl"):
             n = spec.get("n")
             p = spec.get("p")
@@ -289,6 +292,7 @@ class Visual:
             "produkt": {"markiere", "eintraege", "alle", "rechnung"},
             "verflechtung": {"markiere", "nur", "loese", "matrizen"},
             "baum": {"slots"},
+            "baum_allgemein": {"baum"},
             "histogramm": {"bereiche", "gegen", "werte", "p"},
             "zahlenstrahl": {"bereiche", "marke", "p"},
         }.get(self.typ, set())
@@ -348,6 +352,9 @@ class Visual:
                     problems.append(f"{where}: zeige.loese verweist auf unbekannte Lücke {ref!r}")
             if "matrizen" in zeige and not (isinstance(zeige["matrizen"], bool) and self.has_matrices):
                 problems.append(f"{where}: zeige.matrizen muss true oder false sein und braucht verflechtung.matrizen")
+        elif self.typ == "baum_allgemein":
+            if not isinstance(zeige.get("baum"), str):
+                problems.append(f"{where}: zeige.baum muss die Kurzschreibweise als Text sein")
         elif self.typ == "baum":
             for ref in zeige.get("slots") or []:
                 if ref not in TREE_SLOTS:

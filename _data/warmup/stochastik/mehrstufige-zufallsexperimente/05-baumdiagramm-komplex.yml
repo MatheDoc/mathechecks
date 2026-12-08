@@ -1,0 +1,144 @@
+# Warm-Up zu Check 05 „Komplexes Baumdiagramm“ (Mehrstufige Zufallsexperimente)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Struktur aus dem Text (Ausgänge je Stufe, endende Pfade); Angaben einordnen:
+# Anteil einer Gruppe → Ast, Anteil aller mit zwei Merkmalen → Pfadende, Gesamtanteil →
+# Summe von Pfadenden, absolute Zahl → durch Gesamtzahl teilen. Dann vervollständigen,
+# fast immer auch rückwärts. Bild: baum_allgemein (Kurzschreibweise). Keine bedingte Notation.
+# Training: je Aufgabe Baumwahl (A–D), Ort einer Angabe (Ast/Pfadende/Summe), dann Ast,
+# Pfadende und Summe von Pfadenden als Zahl, 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Schulweg (Beispiel 05): Z=200/800=0,25; B·0,2=0,08 → B=0,4; F=0,35; B→R-Ende 0,32;
+#             F→V-Ende 0,115−0,08=0,035; F→V=0,035/0,35=0,1; F→R=0,9, Ende 0,315; Summe 1
+#   Kino:     G=100/500=0,2; K→S-Ende 0,38−0,2=0,18; K=0,18/0,6=0,3; A=1−0,3−0,2=0,5;
+#             A→S=0,2/0,5=0,4; A→N-Ende 0,3, K→N-Ende 0,12; Summe 1; 150/500=0,3
+
+check_id: stochastik__mehrstufige-zufallsexperimente__05
+abschluss: '<p>Im Training wählst du zuerst den passenden Baum und ordnest eine Angabe ein. Dann bestimmst du einen Ast, ein Pfadende und eine Summe von Pfadenden. Frag dich bei jeder Angabe: Anteil einer Gruppe, Anteil aller oder Summe?</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Den Baum selbst aufstellen'
+    text: '<p>Ein Kino befragt seine Besucher. Sie haben ihr Ticket in der App gekauft (A), an der Kasse gekauft (K) oder haben eine Freikarte (G). Wer ein Ticket gekauft hat, wurde zusätzlich gefragt, ob er Snacks kauft (S) oder nicht (N).</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'A(S N) K(S N) G'
+    schritte:
+      - typ: text
+        text: '<p>Zuerst klären wir, wonach unterschieden wird. Die erste Stufe hat drei Ausgänge: A, K und G. Die zweite Stufe mit S und N folgt nur nach A und K.</p>'
+      - typ: auswahl
+        frage: 'Warum endet der Pfad G schon nach der ersten Stufe?'
+        optionen:
+          - 'Besucher mit Freikarte wurden nicht nach Snacks gefragt.'
+          - 'Besucher mit Freikarte sind am seltensten.'
+          - 'Nach G gibt es nur den Ausgang S.'
+        korrekt: 0
+        hinweis: 'Lies im Text nach, wer zusätzlich gefragt wurde.'
+        danach: '<p><strong>Merke:</strong> Der Baum bildet nur ab, was tatsächlich passiert oder erfasst wird. Ein Pfad kann früher enden, und nach verschiedenen Ästen kann es mit verschiedenen Ausgängen weitergehen.</p>'
+
+  - phase: orientierung
+    titel: 'Wo steht eine Angabe?'
+    text: '<p>Entscheidend ist, worauf sich ein Anteil bezieht.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'A(S N) K(S N) G'
+    schritte:
+      - typ: aufdecken
+        frage: 'Drei Arten von Angaben'
+        knopf: 'Erklärung zeigen'
+        text: '<ul><li><strong>Anteil einer Gruppe</strong> („60 % der Kassenkäufer …“): am Ast, der aus dieser Gruppe herausführt.</li><li><strong>Anteil aller mit zwei Merkmalen</strong> („20 % aller Besucher kaufen in der App und Snacks“): am Pfadende.</li><li><strong>Gesamtanteil</strong> („insgesamt 38 % kaufen Snacks“): an keiner einzelnen Stelle, sondern Summe von Pfadenden.</li></ul><p>Absolute Zahlen teilst du durch die Gesamtzahl.</p>'
+        zeige: { baum: 'A(S[|0,2] N) K(S[0,6] N) G' }
+        danach: '<p><strong>Merke:</strong> Gruppe → Ast, alle mit zwei Merkmalen → Pfadende, insgesamt → Summe von Pfadenden.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Angaben eintragen'
+    text: '<p>800 Schülerinnen und Schüler wurden befragt. Sie kommen mit dem Bus (B), mit dem Fahrrad (F) oder zu Fuß (Z). Wer mit Bus oder Fahrrad kommt, wurde zusätzlich gefragt, ob er in der letzten Woche immer rechtzeitig (R) oder mindestens einmal verspätet (V) angekommen ist.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'B(R V) F(R V) Z'
+    schritte:
+      - typ: auswahl
+        frage: '„Jeder Fünfte der Busfahrer ist verspätet angekommen.“ Wo steht $0{,}2$?'
+        optionen:
+          - 'am Ast von B nach V'
+          - 'am Ende des Pfades B → V'
+          - 'am Ast zu B'
+        korrekt: 0
+        hinweis: 'Der Anteil bezieht sich nur auf die Busfahrer.'
+        zeige: { baum: 'B(R V[0,2]) F(R V) Z' }
+      - typ: auswahl
+        frage: '„8 % aller Befragten fahren mit dem Bus und sind verspätet angekommen.“ Wo steht $0{,}08$?'
+        optionen:
+          - 'am Ende des Pfades B → V'
+          - 'am Ast von B nach V'
+          - 'an jedem Ast, der zu V führt'
+        korrekt: 0
+        hinweis: 'Der Anteil bezieht sich auf alle Befragten und auf zwei Merkmale zugleich.'
+        zeige: { baum: 'B(R V[0,2|0,08]) F(R V) Z' }
+      - typ: aufdecken
+        frage: '„200 der Befragten kommen zu Fuß.“ und „Insgesamt sind 11,5 % aller Befragten verspätet angekommen.“'
+        knopf: 'Erklärung zeigen'
+        text: '<p>$\frac{200}{800}=0{,}25$ steht am Ast zu Z und ist zugleich das Pfadende, weil der Pfad dort endet. Die $0{,}115$ steht an keiner einzelnen Stelle: Sie ist die Summe der Pfadenden B → V und F → V.</p>'
+        zeige: { baum: 'B(R V[0,2|0,08]) F(R V) Z[0,25|0,25]' }
+
+  - phase: vormachen
+    titel: 'Vervollständigen'
+    text: '<p>Jetzt rechnen wir mit den bekannten Regeln weiter, auch rückwärts.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'B(R V[0,2|0,08]) F(R V) Z[0,25|0,25]'
+    schritte:
+      - typ: aufdecken
+        frage: 'Der Bus-Zweig'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Pfad B → V rückwärts, dann Summe $1$ an den Knoten:</p>$$\begin{align*}B&=\frac{0{,}08}{0{,}2}=0{,}4\\ F&=1-0{,}4-0{,}25=0{,}35\\ R&=1-0{,}2=0{,}8\end{align*}$$<p>Pfadende B → R: $0{,}4\cdot 0{,}8=0{,}32$.</p>'
+        zeige: { baum: 'B[0,4](R[0,8|0,32] V[0,2|0,08]) F[0,35](R V) Z[0,25|0,25]' }
+      - typ: aufdecken
+        frage: 'Der Fahrrad-Zweig'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Aus der Summe $0{,}115$ folgt das Pfadende F → V, dann der Ast rückwärts:</p>$$\begin{align*}0{,}115-0{,}08&=0{,}035\\ \frac{0{,}035}{0{,}35}&=0{,}1\end{align*}$$<p>Also F → R: $0{,}9$, Pfadende $0{,}35\cdot 0{,}9=0{,}315$. Kontrolle: Alle Pfadenden ergeben $1$.</p>'
+        zeige: { baum: 'B[0,4](R[0,8|0,32] V[0,2|0,08]) F[0,35](R[0,9|0,315] V[0,1|0,035]) Z[0,25|0,25]' }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Angaben einordnen'
+    text: '<p>Im Kino wurden 500 Besucher befragt: Ticket in der App (A), an der Kasse (K) oder Freikarte (G); wer ein Ticket gekauft hat, kauft Snacks (S) oder nicht (N).</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Wo steht welche Angabe?'
+        titel_links: 'Angabe'
+        titel_rechts: 'Stelle im Baum'
+        paare:
+          - { links: '100 der Befragten haben eine Freikarte.', rechts: 'am Ast zu G und am Pfadende von G' }
+          - { links: '60 % der Kassenkäufer kaufen Snacks.', rechts: 'am Ast von K nach S' }
+          - { links: '20 % aller Befragten kaufen in der App und Snacks.', rechts: 'am Ende des Pfades A → S' }
+          - { links: 'Insgesamt 38 % aller Befragten kaufen Snacks.', rechts: 'Summe der Pfadenden A → S und K → S' }
+        hinweis: 'Frag dich: Anteil einer Gruppe, Anteil aller mit zwei Merkmalen oder Gesamtanteil?'
+
+  - phase: mitmachen
+    titel: 'Du vervollständigst den Baum'
+    text: '<p>Die Angaben aus der Zuordnung sind eingetragen. Die $0{,}38$ ist die Summe der Pfadenden A → S und K → S.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'A(S[|0,2] N) K(S[0,6] N) G[0,2|0,2]'
+    schritte:
+      - typ: eingabe
+        frage: 'Das Pfadende K → S. Der Ansatz steht da.'
+        felder:
+          - { label: '$0{,}38-0{,}2=$', loesung: 0.18, zeige: { baum: 'A(S[|0,2] N) K(S[0,6|0,18] N) G[0,2|0,2]' } }
+        hinweis: 'Ziehe das bekannte Pfadende A → S von der Summe ab.'
+      - typ: eingabe
+        frage: 'Jetzt die erste Stufe ohne Vorgabe.'
+        felder:
+          - { label: 'Ast zu K:', loesung: 0.3, zeige: { baum: 'A(S[|0,2] N) K[0,3](S[0,6|0,18] N) G[0,2|0,2]' } }
+          - { label: 'Ast zu A:', loesung: 0.5, zeige: { baum: 'A[0,5](S[|0,2] N) K[0,3](S[0,6|0,18] N) G[0,2|0,2]' } }
+        hinweis: 'Pfad K → S rückwärts: $0{,}18$ geteilt durch $0{,}6$. An der Wurzel ergeben A, K und G zusammen $1$.'
+      - typ: eingabe
+        frage: 'Welcher Anteil der App-Käufer kauft Snacks?'
+        felder:
+          - { label: 'Ast von A nach S:', loesung: 0.4 }
+        hinweis: 'Ein Anteil innerhalb der Gruppe A steht am Ast. Pfad A → S rückwärts: $0{,}2$ geteilt durch $0{,}5$.'
+        danach: '<p>$\frac{0{,}2}{0{,}5}=0{,}4$. Damit ist der Baum vollständig.</p>'
+        zeige: { baum: 'A[0,5](S[0,4|0,2] N[0,6|0,3]) K[0,3](S[0,6|0,18] N[0,4|0,12]) G[0,2|0,2]' }

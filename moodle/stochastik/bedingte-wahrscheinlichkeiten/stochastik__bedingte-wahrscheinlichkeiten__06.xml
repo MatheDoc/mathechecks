@@ -20,7 +20,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \(P(A)=0{,}7\) und \(P(B)=0{,}2\). Welcher Wert gehört in das Feld \(A\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Von den Großkunden bestellen 30 % Premium-Qualität.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}14\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
+      <text><![CDATA[<p>\(P_B(A)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
+        <text><![CDATA[<p>Bedingung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Anteil einer Gruppe als Anteil aller gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(B)=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den kleineren Randwert übernommen</p>]]></text>
+        <text><![CDATA[<p>Bedingung übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig mit \(P(A)=0{,}6\) und \(P(B)=0{,}5\). Welcher Wert ergänzt das Feld \(A\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „12 % aller Kunden sind Großkunden, die Premium-Qualität bestellen.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}12\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
+        <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(P_B(A)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen, Bedingung vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den B-Randwert übernommen</p>]]></text>
+        <text><![CDATA[<p>zweites Merkmal übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Es gilt \(P(A)=0{,}4\) und \(P(\overline{B})=0{,}3\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Von den Premium-Bestellungen stammen 40 % von Großkunden.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}12\)</p>]]></text>
+      <text><![CDATA[<p>\(P_B(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
+        <text><![CDATA[<p>Bedingung in Baumrichtung gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Anteil einer Gruppe als Anteil aller gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Wahrscheinlichkeit von Nicht-B übernommen</p>]]></text>
+        <text><![CDATA[<p>Bedingung übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Es gilt \(P(\overline{A})=0{,}8\) und \(P(B)=0{,}25\). Welcher Wert gehört in \(\overline{A}\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Insgesamt bestellen 25 % aller Kunden Premium-Qualität.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(P(B)=0{,}25\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}05\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
+        <text><![CDATA[<p>„insgesamt“ als Pfadende gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}55\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text><![CDATA[<p>„insgesamt“ als Anteil einer Gruppe gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den B-Randwert übernommen</p>]]></text>
+        <text><![CDATA[<p>Ereignisse verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. In der Tafel gilt \(P(A)=0{,}5\) und \(P(A\cap B)=0{,}2\). Welcher B-Randwert fehlt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(P(B)\) und \(P_B(A)\). Welche Darstellung passt am besten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>Baumdiagramm mit \(B\) auf der ersten Stufe</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>Baumdiagramm mit \(A\) auf der ersten Stufe</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert und Schnittwahrscheinlichkeit multipliziert</p>]]></text>
+        <text><![CDATA[<p>Bedingung gegen die Baumrichtung eingetragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>Baumdiagramm mit \(A\) und \(B\) auf derselben Stufe</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert und Schnittwahrscheinlichkeit addiert</p>]]></text>
+        <text><![CDATA[<p>keine Stufen unterschieden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>Keine, die Angaben reichen nie aus</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittwahrscheinlichkeit unverändert als Randwert übernommen</p>]]></text>
+        <text><![CDATA[<p>Darstellung nicht an die Bedingung angepasst</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. In der Tafel gilt \(P(B)=0{,}6\) und \(P(A\cap B)=0{,}18\). Welcher A-Randwert fehlt?</p>]]></text>
+      <text><![CDATA[<p>10 % der Personen sind infiziert (\(I\)). Ein Test ist bei 90 % der Infizierten positiv (\(T\)). Wie groß ist \(P(I\cap T)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}09\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}108\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert und Schnittwahrscheinlichkeit multipliziert</p>]]></text>
+        <text><![CDATA[<p>bedingte Wahrscheinlichkeit statt Pfadende</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}78\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Randwert und Schnittwahrscheinlichkeit addiert</p>]]></text>
+        <text><![CDATA[<p>nur erste Stufe</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}18\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}01\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittwahrscheinlichkeit unverändert als Randwert übernommen</p>]]></text>
+        <text><![CDATA[<p>mit Gegenwahrscheinlichkeit 0,1 multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig mit \(P(A)=0{,}3\) und \(P(B)=0{,}4\). Nach dem Feld \(A\cap B=0{,}12\) soll die A-Zeile ergänzt werden. Welcher Wert gehört in \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Für einen Test gilt \(P(T)=0{,}2\) und \(P(I\cap T)=0{,}09\). Wie groß ist \(P_T(I)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}18\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}45\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}28\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}09\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittfeld von der B- statt der A-Randwahrscheinlichkeit abgezogen</p>]]></text>
+        <text><![CDATA[<p>Schnitt statt bedingte Wahrscheinlichkeit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}036\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}11\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittfeld mit dem A-Randwert multipliziert</p>]]></text>
+        <text><![CDATA[<p>subtrahiert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}018\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit von A als inneres Feld eingesetzt</p>]]></text>
+        <text><![CDATA[<p>multipliziert statt dividiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig mit \(P(A)=0{,}3\) und \(P(B)=0{,}4\). Welcher Wert gehört in \(\overline{A}\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Test ist bei 90 % der Infizierten positiv. Jemand folgert: „90 % der positiv Getesteten sind infiziert.“ Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}28\)</p>]]></text>
+      <text><![CDATA[<p>Falsch, Bedingung und Teil sind vertauscht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}12\)</p>]]></text>
+      <text><![CDATA[<p>Richtig, beides ist derselbe Anteil.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Feld A und B statt Nicht-A und B berechnet</p>]]></text>
+        <text><![CDATA[<p>\(P_I(T)\) und \(P_T(I)\) gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>Richtig, wenn die Ereignisse abhängig sind.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P(B)-P(A)\) gebildet</p>]]></text>
+        <text><![CDATA[<p>Abhängigkeit als Grund für Gleichheit</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>Falsch, es sind dann genau 10 %.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Randwert von Nicht-A übernommen</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeit gebildet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig mit \(P(A)=0{,}3\) und \(P(B)=0{,}4\). Welcher Wert vervollständigt \(\overline{A}\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. Von den Großkunden bestellen 40 % Premium-Qualität, insgesamt bestellen 40 % aller Kunden Premium-Qualität. Was folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}42\)</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch unabhängig.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}12\)</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch abhängig.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die ursprünglichen Randwahrscheinlichkeiten multipliziert</p>]]></text>
+        <text><![CDATA[<p>\(P_A(B)=P(B)\) nicht als Unabhängigkeit erkannt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P(\overline{A})-P(B)\) gebildet</p>]]></text>
+        <text><![CDATA[<p>Anteil einer Gruppe als Pfadende gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Gegenwahrscheinlichkeit von A übernommen</p>]]></text>
+        <text><![CDATA[<p>Anteil auf das falsche Ereignis bezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung liefert bei unabhängigen Ereignissen direkt das erste innere Feld einer Vier-Felder-Tafel?</p>]]></text>
+      <text><![CDATA[<p>„3 % aller Teile sind fehlerhaft (\(F\)) und werden aussortiert (\(S\)).“ Wo steht der Wert im Baumdiagramm mit \(F\) auf der ersten Stufe?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=P(A)\cdot P(B)\)</p>]]></text>
+      <text><![CDATA[<p>am Ende des Pfades \(F\to S\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=P(A)+P(B)\)</p>]]></text>
+      <text><![CDATA[<p>am Ast von \(F\) nach \(S\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produktregel durch Addition ersetzt</p>]]></text>
+        <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=P(A)-P(B)\)</p>]]></text>
+      <text><![CDATA[<p>am Ast zu \(F\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produktregel durch Subtraktion ersetzt</p>]]></text>
+        <text><![CDATA[<p>nur erstes Merkmal beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=1-P(A)\)</p>]]></text>
+      <text><![CDATA[<p>am Ast von \(\overline{F}\) nach \(S\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittwahrscheinlichkeit mit Gegenwahrscheinlichkeit verwechselt</p>]]></text>
+        <text><![CDATA[<p>falsche Gruppe</p>]]></text>
       </feedback>
     </answer>
   </question>

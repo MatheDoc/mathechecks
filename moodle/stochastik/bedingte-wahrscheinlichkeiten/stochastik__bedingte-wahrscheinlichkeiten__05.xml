@@ -126,59 +126,6 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am Rand der B-Spalte steht \(0{,}2\). Welche Wahrscheinlichkeit ist das?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(B)=0{,}2\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{B})=0{,}2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>B-Spaltensumme dem Gegenereignis zugeordnet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=0{,}2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Randwert als inneres Schnittfeld gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>B-Spaltensumme der A-Zeile zugeordnet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__bedingte-wahrscheinlichkeiten__05-04</text>
-    </name>
-    <questiontext format="html">
       <text><![CDATA[<p>Die inneren Felder für \(A\cap B\), \(A\cap\overline{B}\) und \(\overline{A}\cap B\) enthalten \(0{,}08\), \(0{,}52\) und \(0{,}12\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
@@ -229,7 +176,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__bedingte-wahrscheinlichkeiten__05-05</text>
+      <text>stochastik__bedingte-wahrscheinlichkeiten__05-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Die Felder \(A\cap\overline{B}\) und \(\overline{A}\cap B\) enthalten \(0{,}3\) und \(0{,}2\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \(A\) und \(B\) eintritt?</p>]]></text>
@@ -282,10 +229,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__bedingte-wahrscheinlichkeiten__05-06</text>
+      <text>stochastik__bedingte-wahrscheinlichkeiten__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das innere Feld \(\overline{A}\cap\overline{B}\) enthält \(0{,}25\). Was beschreibt der Wert?</p>]]></text>
+      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}12\) und den A-Randwert \(P(A)=0{,}4\). Wie groß ist \(P_A(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +256,80 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Weder \(A\) noch \(B\) tritt mit Wahrscheinlichkeit \(0{,}25\) ein.</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Mindestens eines von \(A\) und \(B\) tritt mit Wahrscheinlichkeit \(0{,}25\) ein.</p>]]></text>
+      <text><![CDATA[<p>\(0{,}048\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Feld außerhalb beider Ereignisse als Vereinigung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Ereignisse treten mit Wahrscheinlichkeit \(0{,}25\) ein.</p>]]></text>
+      <text><![CDATA[<p>\(0{,}52\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Gegenereignisse durch beide Ereignisse ersetzt</p>]]></text>
+        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau eines der Ereignisse tritt mit Wahrscheinlichkeit \(0{,}25\) ein.</p>]]></text>
+      <text><![CDATA[<p>\(0{,}12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Feld außerhalb beider Ereignisse als exklusives Oder gedeutet</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld direkt als bedingte Wahrscheinlichkeit abgelesen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__bedingte-wahrscheinlichkeiten__05-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}15\) und den B-Randwert \(P(B)=0{,}3\). Wie groß ist \(P_B(A)\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}045\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit multipliziert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}45\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit addiert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Inneres Feld ohne Division übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Wahrscheinlichkeit beschreibt die Summe der Felder \(A\cap B\) und \(A\cap\overline{B}\) in einer Vier-Felder-Tafel?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}6\), \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}08\). Was folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind nicht unabhängig.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(B)\)</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die A-Zeile mit der B-Spalte verwechselt</p>]]></text>
+        <text><![CDATA[<p>Ungleichheit von Produkt und Schnittwahrscheinlichkeit übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)\)</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) schließen sich aus.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur eines der beiden Felder betrachtet</p>]]></text>
+        <text><![CDATA[<p>Nichtunabhängigkeit mit gegenseitigem Ausschluss verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cup B)\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=P(A)+P(B)\) gilt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die gesamte Vereinigung statt der A-Zeile betrachtet</p>]]></text>
+        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeiten fälschlich addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die vier inneren Felder sind \(0{,}1\), \(0{,}3\), \(0{,}2\) und \(0{,}4\), wobei \(0{,}4\) zu \(\overline{A}\cap\overline{B}\) gehört. Wie groß ist \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap\overline{B})=0{,}3\) und \(P(A)=0{,}5\). Welche bedingte Wahrscheinlichkeit folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das Feld außerhalb der Vereinigung gewählt</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld und A-Randwert multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle vier Felder addiert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld und A-Randwert addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Schnittmenge von A und B gewählt</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld direkt als bedingte Wahrscheinlichkeit übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Bereich einer Vier-Felder-Tafel gehört zu \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel gilt \(P(A)=0{,}4\), \(P(B)=0{,}5\) und \(P(A\cap B)=0{,}2\). Welche Beobachtung bestätigt die Unabhängigkeit?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Das innere Feld in der A-Zeile und der \(\overline{B}\)-Spalte</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=P(B)=0{,}5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die gesamte A-Zeile einschließlich Rand</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=P(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittfeld mit der gesamten A-Zeile verwechselt</p>]]></text>
+        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit der Wahrscheinlichkeit der Bedingung gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das innere Feld in der \(\overline{A}\)-Zeile und der B-Spalte</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=P(A\cap B)=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Ereignisse komplementiert bzw. vertauscht</p>]]></text>
+        <text><![CDATA[<p>Bedingte Wahrscheinlichkeit mit dem Schnittfeld gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die gesamte \(\overline{B}\)-Spalte einschließlich Rand</p>]]></text>
+      <text><![CDATA[<p>\(P(A)+P(B)=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittfeld mit der gesamten Gegenereignis-Spalte verwechselt</p>]]></text>
+        <text><![CDATA[<p>Eine irrelevante Summenbeziehung als Unabhängigkeitskriterium verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht im Feld \(A\cap B\) der Wert \(0{,}2\), in \(A\cap\overline{B}\) der Wert \(0{,}3\) und in \(\overline{A}\cap B\) der Wert \(0{,}1\). Wie groß ist die Wahrscheinlichkeit für genau eines der Ereignisse?</p>]]></text>
+      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(\overline{A}\cap B)=0{,}18\) und \(P(\overline{A})=0{,}6\). Wie groß ist \(P_{\overline{A}}(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}108\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittmenge zusätzlich zum exklusiven Oder addiert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld und Randwert multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}78\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Schnittmenge berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld und Randwert addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}18\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur das Feld A ohne B berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld ohne Division übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>

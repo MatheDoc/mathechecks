@@ -1,0 +1,113 @@
+# Warm-Up zu Check 04 „Baumdiagramm interpretieren (ohne bed Wkt)“ (Mehrstufige Zufallsexperimente)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Ein Ereignis ist eine Menge von Pfaden, seine Wahrscheinlichkeit die Summe der
+# Pfadenden. ∩ = ein Pfad, ∪ = drei Pfade (oder 1 minus der fehlende), P(A) = erster Ast,
+# P(B) = zwei Pfadenden (Falle: Ast der zweiten Stufe). Keine bedingte Notation.
+# Training: vier Fragen je Baum, symbolisch (P(B), P(A∩Ā), P(A∪Ā), Summen, P(A∪B)−P(A∩B) …)
+# und als Text („… und …“, „… oder …“, Verneinungen), 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Bäckerei  pa=0,7 pba=0,6 pbna=0,2:   Enden 0,42/0,28/0,06/0,24; P(B)=0,48; P(A∪B)=0,76
+#   Beispiel  pa=0,5 pba=0,4 pbna=0,1:   Enden 0,2/0,3/0,05/0,45; P(B)=0,25; P(Ā∪B)=0,7
+#   Mitmachen pa=0,3 pba=0,8 pbna=0,35:  Enden 0,24/0,06/0,245/0,455; P(B)=0,485;
+#             P(A∪B̄)=1−0,245=0,755; P(A∪B)−P(A∩B)=0,06+0,245=0,305
+
+check_id: stochastik__mehrstufige-zufallsexperimente__04
+abschluss: '<p>Im Training bestimmst du vier Wahrscheinlichkeiten aus einem fertigen Baum. Übersetze jede Frage in Pfade und addiere deren Pfadenden; nur $P(A)$ und $P(\overline{A})$ liest du direkt auf der ersten Stufe ab.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Ereignisse sind Pfade'
+    text: '<p>In einer Bäckerei betrachten wir die Ereignisse</p><ul><li>$A$: Ein Kunde kommt morgens.</li><li>$B$: Ein Kunde kauft Brötchen.</li></ul>'
+    visual:
+      typ: baum
+      modus: numeric
+      pa: 0.7
+      pba: 0.6
+      pbna: 0.2
+      dezimal: 2
+    schritte:
+      - typ: text
+        text: '<p>Jeder Pfad ist ein Ergebnis: $AB$, $A\overline{B}$, $\overline{A}B$, $\overline{A}\,\overline{B}$. Ein Ereignis besteht aus einigen dieser Pfade. Seine Wahrscheinlichkeit ist die Summe ihrer Pfadenden.</p>'
+      - typ: aufdecken
+        frage: 'Wie groß ist $P(B)$?'
+        knopf: 'Rechnung zeigen'
+        text: '<p>$B$ tritt auf den Pfaden $AB$ und $\overline{A}B$ ein:</p>$$P(B)=0{,}42+0{,}06=0{,}48$$<p>Die $0{,}6$ am Ast zu $B$ gilt nur für die Morgenkunden und ist deshalb <strong>nicht</strong> $P(B)$.</p>'
+      - typ: aufdecken
+        frage: 'Und „und“ bzw. „oder“?'
+        knopf: 'Erklärung zeigen'
+        text: '<p>Zu $A\cap B$ („$A$ und $B$“) gehört genau ein Pfad: $P(A\cap B)=0{,}42$. Zu $A\cup B$ („$A$ oder $B$“, auch beides) gehören drei Pfade, alle außer $\overline{A}\,\overline{B}$:</p>$$P(A\cup B)=1-0{,}24=0{,}76$$'
+        danach: '<p><strong>Merke:</strong></p><ul><li>Ereignis → Pfade suchen → Pfadenden addieren.</li><li>„und“ ($\cap$): ein Pfad. „oder“ ($\cup$): drei Pfade, also $1$ minus den fehlenden.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Fragen in Pfade übersetzen'
+    text: '<p>Wir betrachten die Ereignisse</p><ul><li>$A$: Eine Person putzt sich regelmäßig die Zähne.</li><li>$B$: Eine Person hat gesunde Zähne.</li></ul>'
+    visual:
+      typ: baum
+      modus: numeric
+      pa: 0.5
+      pba: 0.4
+      pbna: 0.1
+      dezimal: 2
+    schritte:
+      - typ: aufdecken
+        frage: '$P(A)$ und $P(B)$'
+        knopf: 'Werte zeigen'
+        text: '<p>$P(A)=0{,}5$ steht am ersten Ast. $B$ gehört zu zwei Pfaden:</p>$$P(B)=0{,}2+0{,}05=0{,}25$$'
+      - typ: auswahl
+        frage: 'Welche Pfade gehören zu $\overline{A}\cup B$?'
+        optionen:
+          - '$AB$, $\overline{A}B$, $\overline{A}\,\overline{B}$'
+          - '$\overline{A}B$'
+          - '$AB$, $\overline{A}B$'
+        korrekt: 0
+        hinweis: '„oder“: Alle Pfade, auf denen $\overline{A}$ eintritt oder $B$ eintritt oder beides.'
+        danach: '<p>Nur der Pfad $A\overline{B}$ fehlt:</p>$$P(\overline{A}\cup B)=1-0{,}3=0{,}7$$'
+      - typ: aufdecken
+        frage: 'Im Text: die Wahrscheinlichkeit, dass sich eine Person regelmäßig die Zähne putzt und gesunde Zähne hat.'
+        knopf: 'Lösung zeigen'
+        text: '<p>„und“ mit $A$ und $B$: Das ist $A\cap B$, der Pfad $AB$. Also $0{,}2$.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Pfade gehören dazu?'
+    text: '<p>Ordne jedem Ereignis seine Pfade zu.</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne zu.'
+        titel_links: 'Gesucht'
+        titel_rechts: 'Pfade'
+        paare:
+          - { links: '$P(A\cap\overline{B})$', rechts: '$A\overline{B}$' }
+          - { links: '$P(A\cup B)$', rechts: '$AB$, $A\overline{B}$, $\overline{A}B$' }
+          - { links: '$P(A\cap\overline{B})+P(\overline{A}\cap B)$', rechts: '$A\overline{B}$, $\overline{A}B$' }
+          - { links: '$P(A\cup\overline{A})$', rechts: 'alle vier Pfade' }
+          - { links: '$P(A\cap\overline{A})$', rechts: 'kein Pfad' }
+        hinweis: '$\cap$: beides zugleich, $\cup$: mindestens eins. $A$ und $\overline{A}$ zugleich geht nie, eins von beiden immer.'
+
+  - phase: mitmachen
+    titel: 'Jetzt rechnest du'
+    text: '<p>In einem Onlineshop betrachten wir die Ereignisse</p><ul><li>$A$: Ein Kunde bestellt über die App.</li><li>$B$: Ein Kunde zahlt auf Rechnung.</li></ul>'
+    visual:
+      typ: baum
+      modus: numeric
+      pa: 0.3
+      pba: 0.8
+      pbna: 0.35
+      dezimal: 2
+      dezimal_blatt: 3
+    schritte:
+      - typ: eingabe
+        frage: 'Der Ansatz für $P(B)$ steht da.'
+        felder:
+          - { label: '$P(B)=0{,}24+0{,}245=$', loesung: 0.485 }
+        hinweis: 'Addiere die beiden Pfadenden mit $B$.'
+      - typ: eingabe
+        frage: 'Jetzt ohne Vorgabe.'
+        felder:
+          - { label: 'Ein Kunde bestellt über die App oder zahlt nicht auf Rechnung:', loesung: 0.755 }
+          - { label: '$P(A\cup B)-P(A\cap B)=$', loesung: 0.305 }
+        hinweis: 'Erst die Pfade suchen. „oder“: drei Pfade, hier fehlt nur $\overline{A}B$. Die Differenz lässt genau die Pfade $A\overline{B}$ und $\overline{A}B$ übrig.'
+        danach: '$$\begin{align*}P(A\cup\overline{B})&=1-0{,}245=0{,}755\\ P(A\cup B)-P(A\cap B)&=0{,}06+0{,}245=0{,}305\end{align*}$$'

@@ -18,7 +18,7 @@ Die Summe aller Wahrscheinlichkeiten aller Pfade, die von einem Knoten starten, 
 
 - $②=1-0{,}3=0{,}7$
 - $④=1-0{,}5=0{,}5$
-- $⑤=1-0{,}8=0{,}2$
+- $⑤=1-0{,}2=0{,}8$
 
 Die fehlenden Pfadendwahrscheinlichkeiten können wir nun mithilfe der Pfadmultiplikationsregel berechnen:
 
