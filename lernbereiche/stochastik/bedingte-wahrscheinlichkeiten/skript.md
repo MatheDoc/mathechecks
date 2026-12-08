@@ -152,7 +152,7 @@ Im obigen Baumdiagramm gilt beispielsweise
 $$
 \begin{align*}
 P_B(A)&=\frac{P(A)\cdot P_A(B)}{P(B)}\\
-&=\frac{0{,}05\cdot 0{,}01}{0{,}2}\\
+&=\frac{0{,}5\cdot 0{,}1}{0{,}2}\\
 &=0{,}25.
 \end{align*}
 $$

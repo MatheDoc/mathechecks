@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Stand 2026-12-07. Format-Dokument zum Zielbild in `../lernformate.md` (Format-Art Dokument). Dort steht, was für alle Formate gilt; hier steht nur, was das Arbeitsblatt ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
+Stand 2026-12-08. Format-Dokument zum Zielbild in `../lernformate.md` (Format-Art Dokument). Dort steht, was für alle Formate gilt; hier steht nur, was das Arbeitsblatt ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
 
 Prototyp für sechs Checks gebaut, nach dem Gerüst unten, zum Testen im ⋮-Menü der Kompetenzliste (siehe **Umsetzung**): Marktgleichgewicht – Grundlagen (Checks 1 und 3), dann als Probelauf der Regeln an möglichst verschiedenen Checks LGS Check 2, Zinseszins Check 1, Hypothesentests Check 2, ganzrationale ökonomische Funktionen Check 4 (2026-12-08).
 
@@ -150,13 +150,16 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 
 - Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Selbstkontrolle (Buchstaben).
 - Lösungen der KI-Stellen stehen in der Einheit direkt bei der Aufgabe (`<div class="ab-loesung" data-titel="…">`) und werden beim Aufbau ins Lösungsblatt verschoben.
+- Rechnungen zeigen gerundete Zwischenergebnisse, damit Lernende einzelne Schritte nachvollziehen können; jede Zeile muss mit den angegebenen Zahlen nachrechenbar sein (Regel in `docs/inhalte.md`, entschieden 2026-12-08).
 
 ## Ablage und Erstellung
 
 - **Einheit:** `lernbereiche/<gebiet>/<lb>/einheiten/<NN>-<sammlung>.md` (Dateiname wie bei den Beispielen), `layout: arbeitsblatt`, Front Matter mit `title` und `check_id`. Enthält nur die KI-Stellen (4, 5, 6, 6a, 8, 11) und Platzhalter für die deterministischen Bausteine.
 - **Fehlerlösung:** `lernbereiche/<gebiet>/<lb>/fehlerloesungen/<NN>-<sammlung>.md` (siehe 10).
 - **Skript bleibt Quelle.** Die Einheit ist ein abgeleitetes Produkt mit eigener Didaktik, kein umsortiertes Skript. Ein Umbau des Skripts in Einheiten je Check wurde diskutiert und vorerst verworfen (2026-12-07).
-- **Erstellen bei Bedarf**, nicht auf Vorrat: Einheit und Fehlerlösung eines Checks entstehen, wenn ein Arbeitsblatt gebraucht wird (später per Skill), werden durchgesehen und bleiben im Repo.
+- **Erstellen bei Bedarf**, nicht auf Vorrat: Einheit und Fehlerlösung eines Checks entstehen, wenn ein Arbeitsblatt gebraucht wird, werden durchgesehen und bleiben im Repo.
+- **Skill** `/arbeitsblatt-erstellen` (`.claude/skills/arbeitsblatt-erstellen/`): Ablauf für neue Blätter und gezielte Änderungen, Render-Skript `scripts/render.py` (PDF, Übersichtsbild, Material für die Prüfung) und die Aufträge der unabhängigen Prüfung (`pruefauftrag-fachlich.md`, `pruefauftrag-satz.md`).
+- **Unabhängige Prüfung:** Eine frische Instanz ohne Erstellungskontext prüft Seitenbilder und Text samt Lösungsblatt und berichtet nur. Erprobt an den sechs Prototypen (2026-12-08): Die erste Runde fand Fehler, die beim Erstellen übersehen wurden, darunter Rundungen, zu schmale Lücken, Auftrag ohne Vorbereitung und Umbrüche. Offene Befunde je Blatt stehen in `arbeitsblatt-pruefberichte/`.
 - Alle Zahlen in Einheit und Fehlerlösung per Python nachrechnen.
 
 ## Umsetzung
@@ -187,7 +190,6 @@ Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag 
 - **Satz:** Druck-CSS aus dem Browser (heute) oder später LaTeX bzw. Paged.js für einen saubereren Satz (Seitenumbrüche, Lücken in Formeln).
 - **QR-Code** zu Training oder Video im Fuß.
 - **Lösung der Trainingsaufgabe** ohne Einheit („95“ statt „95 ME“), weil der Aufgaben-Export keine Einheiten enthält.
-- **Skill** zum Erzeugen von Einheit und Fehlerlösung (eigener Skill oder Teil von `/lernbereich-erstellen`) und Prüfskript (alle Bausteine vorhanden, Pflicht-Druckvariante bei Widgets, Zahlen).
+- **Prüfskript** (alle Bausteine vorhanden, Pflicht-Druckvariante bei Widgets) zusätzlich zur Prüfung durch eine zweite Instanz.
 - **Langes Musterbeispiel:** alle Teilaufgaben durchgerechnet zeigen (heute) oder einen Teil auswählen.
-- **Unabhängige Prüfung** nach dem Erstellen: eine Instanz ohne Erstellungskontext prüft das gerenderte PDF (Seitenbilder) samt Lösungsblatt auf Fachlichkeit, Didaktik und Satz, nur berichtend (Vorschlag 2026-12-08).
 - **Veralten des Infotexts**, wenn sich der Check-Abschnitt im Skript ändert (z. B. Hash des Abschnitts in der Einheit, Prüfskript meldet).

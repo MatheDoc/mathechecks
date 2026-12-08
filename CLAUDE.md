@@ -53,6 +53,7 @@ Skills liegen in `.claude/skills/<name>/SKILL.md`. Claude zieht sie selbst heran
 
 - `/lernbereich-erstellen`: Lernbereich anlegen, überarbeiten oder gezielt ändern, mit Abgleich gegen die Musterprüfungen
 - `/video-erstellen`: Erklärvideo für einen Check
+- `/arbeitsblatt-erstellen`: druckfertiges Arbeitsblatt zu einem Check (Einheit, Fehlerlösung, Rendern, unabhängige Prüfung)
 - `/prompt-klausur-erstellen`: Klausur aus `klausuren/<slug>/config.yml` (Regeln: `systemprompt-klausur`)
 - `/pruefung-pdf-zu-md-konvertieren`: Abitur-Musterprüfung (PDF) nach Markdown
 

@@ -19,18 +19,18 @@ und das zugehörige Baumdiagramm
 
 Dann gilt:
 
-- Die Ergebnismenge ist $S=\\{AB, A\overline{B}, \overline{A}B, \overline{A}\overline{B}\\}$.
-- Es gilt $A=\\{AB, A\overline{B}\\}$ und $B=\\{AB, \overline{A}B\\}$.
+- Die Ergebnismenge ist $\Omega=\lbrace AB, A\overline{B}, \overline{A}B, \overline{A}\,\overline{B}\rbrace$.
+- Es gilt $A=\lbrace AB, A\overline{B}\rbrace$ und $B=\lbrace AB, \overline{A}B\rbrace$.
 - Auf der ersten Stufe stehen die Wahrscheinlichkeiten von $A$ und $\overline{A}$: $P(A)=0{,}5$ und $P(\overline{A})=0{,}5$.
 - Auf der zweiten Stufe stehen die Wahrscheinlichkeiten von $B$ und $\overline{B}$ **in Abhängigkeit** davon, ob $A$ eingetreten ist oder nicht (diese Wahrscheinlichkeiten sind im Allgemeinen nicht $P(B)$ und $P(\overline{B})$).
-- Da $B=\\{AB, \overline{A}B\\}$ haben wir $P(B)=0{,}2+0{,}05=0{,}25$. Die Wahrscheinlichkeit, dass eine Person z. B. gesunde Zähne hat, beträgt also 25&nbsp;%.
-- "$\cap$-Ereignisse": Wegen $A\cap B=\\{AB\\}$ etc. entspricht jeder Pfad genau dem entsprechenden "$\cap$-Ereignis". Dann folgt $P(A\cap B)=0{,}2$. Die Wahrscheinlichkeit, dass eine Person sich z. B. regelmäßig die Zähne putzt und gesunde Zähne hat, beträgt also 20&nbsp;%.
-- "$\cup$-Ereignisse": Wegen $\overline{A}\cup B=\\{AB, \overline{A}B, \overline{A}\overline{B}\\}$ etc. gehören zu jedem "$\cup$-Ereignis" immer genau drei Pfade. Dann folgt
+- Da $B=\lbrace AB, \overline{A}B\rbrace$ haben wir $P(B)=0{,}2+0{,}05=0{,}25$. Die Wahrscheinlichkeit, dass eine Person z. B. gesunde Zähne hat, beträgt also 25&nbsp;%.
+- "$\cap$-Ereignisse": Wegen $A\cap B=\lbrace AB\rbrace$ etc. entspricht jeder Pfad genau dem entsprechenden "$\cap$-Ereignis". Dann folgt $P(A\cap B)=0{,}2$. Die Wahrscheinlichkeit, dass eine Person sich z. B. regelmäßig die Zähne putzt und gesunde Zähne hat, beträgt also 20&nbsp;%.
+- "$\cup$-Ereignisse": Wegen $\overline{A}\cup B=\lbrace AB, \overline{A}B, \overline{A}\,\overline{B}\rbrace$ etc. gehören zu jedem "$\cup$-Ereignis" immer genau drei Pfade. Dann folgt
 
 $$
 \begin{align*}
 P(\overline{A}\cup B)&=P(\{AB\}) + P(\{\overline{A}B\}) + P(\{\overline{A}\overline{B}\})\\
-&=0{,}2+0,05+0{,}45\\
+&=0{,}2+0{,}05+0{,}45\\
 &=0{,}7.
 \end{align*}
 $$

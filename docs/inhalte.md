@@ -80,6 +80,7 @@ Ein Check ist systemweit eine didaktische Einheit; im Skript entspricht ihm gena
 - Eigenständig und unabhängig vom Skript-Szenario (siehe „Training, Test, Warm-Up, Erklärvideo“). Ein Beispiel darf einen eigenen konkreten Kontext haben (Unternehmen, Produkt), führt ihn aber selbst ein.
 - Nur Methoden verwenden, die im Skript bis zu diesem Check eingeführt sind.
 - Alle Zahlen per Skript nachrechnen.
+- Zwischenergebnisse gerundet angeben, aber so, dass jede Zeile mit den angegebenen Zahlen nachrechenbar ist. Ein Faktor, der mit einem großen Betrag multipliziert wird, bekommt dafür genug Stellen (z. B. $8\,000\cdot 1{,}194052\approx 9\,552{,}42$, nicht $1{,}1941$, das ergäbe $9\,552{,}80$).
 
 
 ## Tipps (`Tipps` in `_data/checks.json`)

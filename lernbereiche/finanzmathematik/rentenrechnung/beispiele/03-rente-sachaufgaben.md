@@ -24,9 +24,8 @@ Am Ende des 15. Jahres stehen rund $34\,482{,}39$ € zur Verfügung.
 
 $$\begin{aligned}
 40\,000 &= \frac{r \cdot (1{,}025^{10} - 1)}{1{,}025^{10} \cdot 0{,}025} \\
-40\,000 &= r \cdot \frac{0{,}2801}{1{,}2801 \cdot 0{,}025} \\
-40\,000 &= r \cdot 8{,}7521 \\
-r &= \frac{40\,000}{8{,}7521} \approx 4\,570{,}35\,\text{€}
+40\,000 &= r \cdot 8{,}752064 \\
+r &= \frac{40\,000}{8{,}752064} \approx 4\,570{,}35\,\text{€}
 \end{aligned}$$
 
 Die Praxis kann 10 Jahre lang jeweils rund $4\,570{,}35$ € entnehmen.

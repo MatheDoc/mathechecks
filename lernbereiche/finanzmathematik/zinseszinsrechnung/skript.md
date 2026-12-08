@@ -45,7 +45,7 @@ Das folgende Widget zeigt die Herleitung dieser Formel am Zeitstrahl (voreingest
 Mit der Zinseszinsformel können wir beispielsweise berechnen, wie viel Lenas Geld in sechs Jahren wert sein wird:
 
 $$
-K_6 = 3\,000 \cdot 1{,}03^6 \approx 3\,000 \cdot 1{,}1941 \approx 3\,582{,}16\,\text{€}
+K_6 = 3\,000 \cdot 1{,}03^6 \approx 3\,000 \cdot 1{,}194052 \approx 3\,582{,}16\,\text{€}
 $$
 
 Ist nicht $K_n$, sondern eine andere Größe gesucht, wird die Formel nach ihr umgestellt:
