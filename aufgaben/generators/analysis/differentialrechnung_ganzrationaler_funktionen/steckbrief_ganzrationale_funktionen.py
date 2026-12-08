@@ -147,7 +147,7 @@ def _build_task(case: CubicSteckbriefCase) -> Task:
     )
     return Task(
         einleitung=intro,
-        fragen=["Bestimmen Sie die Koeffizienten $a$, $b$, $c$ und $d$ der Funktion."],
+        fragen=["Bestimme die Koeffizienten $a$, $b$, $c$ und $d$ der Funktion."],
         antworten=[coefficient_answer(["a", "b", "c", "d"], list(case.function_case.coeffs))],
     )
 

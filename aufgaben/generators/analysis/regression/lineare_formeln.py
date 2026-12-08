@@ -88,10 +88,10 @@ class RegressionLineareFormelnGenerator(TaskGenerator):
                 Task(
                     einleitung=einleitung,
                     fragen=[
-                        "Berechnen Sie den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
-                        "Berechnen Sie den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
-                        "Berechnen Sie die Steigung $ m $ der Regressionsgeraden.",
-                        "Berechnen Sie den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden.",
+                        "Berechne den Mittelwert $ \\bar{x} $ der $ x $-Werte.",
+                        "Berechne den Mittelwert $ \\bar{y} $ der $ y $-Werte.",
+                        "Berechne die Steigung $ m $ der Regressionsgeraden.",
+                        "Berechne den $ y $-Achsenabschnitt $ b $ der Regressionsgeraden.",
                     ],
                     antworten=[
                         f"$ \\bar{{x}} = ${numerical_analysis_calc(x_mean)}",

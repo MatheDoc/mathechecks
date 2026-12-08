@@ -61,7 +61,7 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
                 intro = (
                     f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen zurück. "
                     f"Vom Tilgungsplan ist nur der folgende Auszug bekannt (Beträge in €, auf Cent gerundet). "
-                    f"Vervollständigen Sie die fehlenden Werte." + tabelle
+                    f"Vervollständige die fehlenden Werte." + tabelle
                 )
                 fragen = [
                     "Mit welchem Zinssatz wird das Darlehen verzinst?",
@@ -84,7 +84,7 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
                 intro = (
                     f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen mit einem Zinssatz von {prozent(p)} zurück. "
                     f"Vom Tilgungsplan ist nur der folgende Auszug bekannt (Beträge in €, auf Cent gerundet). "
-                    f"Vervollständigen Sie die fehlenden Werte – auch rückwärts." + tabelle
+                    f"Vervollständige die fehlenden Werte – auch rückwärts." + tabelle
                 )
                 fragen = [
                     f"Wie hoch ist die Restschuld zu Beginn des {k}. Jahres?",

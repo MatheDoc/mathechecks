@@ -35,7 +35,7 @@ class Inverse3x3Generator(TaskGenerator):
                 )
 
                 fragen = [
-                    "Bestimmen Sie die inverse Matrix "
+                    "Bestimme die inverse Matrix "
                     f"$ A^{{-1}} = {_var_matrix_latex(3)} $."
                 ]
                 _, antworten = entry_questions(A_inv)

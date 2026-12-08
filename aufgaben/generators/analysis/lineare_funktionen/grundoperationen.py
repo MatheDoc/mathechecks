@@ -61,7 +61,7 @@ class PunktprobeGenerator(TaskGenerator):
             tasks.append(Task(
                 einleitung=(
                     f"Gegeben:{display_eq(eq)}"
-                    f"Untersuchen Sie die Lage des Punktes $ P({px}|{py}) $ "
+                    f"Untersuche die Lage des Punktes $ P({px}|{py}) $ "
                     "bezüglich des Graphen von $ f $."
                 ),
                 fragen=[
@@ -117,8 +117,8 @@ class FunktionswerteUmkehrwerteGenerator(TaskGenerator):
             tasks.append(Task(
                 einleitung=f"Gegeben:{display_eq(eq)}",
                 fragen=[
-                    f"Berechnen Sie $ f({x0}) $.",
-                    f"Berechnen Sie $ x $ mit $ f(x) = {y0_display} $.",
+                    f"Berechne $ f({x0}) $.",
+                    f"Berechne $ x $ mit $ f(x) = {y0_display} $.",
                 ],
                 antworten=[
                     f"$ f({x0}) = ${numerical_analysis_calc(y0_fw)}",

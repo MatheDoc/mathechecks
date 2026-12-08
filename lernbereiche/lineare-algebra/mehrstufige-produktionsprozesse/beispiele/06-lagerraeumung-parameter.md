@@ -10,7 +10,7 @@ $$
 
 sowie $\vec{k}_v = \begin{pmatrix} 10 & 15 & 20 & 30 \end{pmatrix}$.
 
-**Frage:** Bestimmen Sie $t$ so, dass von E2 genau 50 ME produziert werden.
+**Frage:** Bestimme $t$ so, dass von E2 genau 50 ME produziert werden.
 
 **Lösung:** Es gilt $m_2 = 80 - 3t$, also:
 
@@ -20,7 +20,7 @@ $$
 
 Probe: $t = 10 \in [0;\,15]$ ✓
 
-**Frage:** Bestimmen Sie $t$ so, dass von E4 doppelt so viele ME wie von E3 hergestellt werden.
+**Frage:** Bestimme $t$ so, dass von E4 doppelt so viele ME wie von E3 hergestellt werden.
 
 **Lösung:** Bedingung: $m_4 = 2 \cdot m_3$, also:
 
@@ -30,7 +30,7 @@ $$
 
 Probe: $t = 12 \in [0;\,15]$ ✓, dann ist $m_3 = 6$ und $m_4 = 12$.
 
-**Frage:** Bestimmen Sie $t$ so, dass die variablen Kosten 2020 GE betragen.
+**Frage:** Bestimme $t$ so, dass die variablen Kosten 2020 GE betragen.
 
 **Lösung:** Zuerst die variablen Kosten in Abhängigkeit von $t$:
 

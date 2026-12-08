@@ -64,8 +64,8 @@ class FunktionswerteUmkehrwerteQuadGenerator(TaskGenerator):
             tasks.append(Task(
                 einleitung=f"Gegeben:{display_eq(eq)}",
                 fragen=[
-                    f"Berechnen Sie $ f({fmt(x0)}) $.",
-                    f"Berechnen Sie alle $ x $ mit $ f(x) = {fmt(y0_inv)} $.",
+                    f"Berechne $ f({fmt(x0)}) $.",
+                    f"Berechne alle $ x $ mit $ f(x) = {fmt(y0_inv)} $.",
                 ],
                 antworten=[
                     f"$ f({fmt(x0)}) = ${numerical_analysis_calc(y0_fw)}",

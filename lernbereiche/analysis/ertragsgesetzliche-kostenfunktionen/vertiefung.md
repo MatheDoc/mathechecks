@@ -20,14 +20,14 @@ Hier können später komplexere ökonomische Situationen stehen, in denen Kosten
 
 ### Ökonomische Entscheidungen begründen
 
-- Ein Betrieb produziert bereits im Bereich steigender Grenzkosten. Begründen Sie, warum eine weitere Ausweitung der Produktion trotzdem kurzfristig sinnvoll oder unsinnig sein kann.
-- Vergleichen Sie zwei Kostenfunktionen unterschiedlicher Betriebe. Entscheiden Sie, welcher Betrieb bei kleiner und welcher bei großer Ausbringungsmenge günstiger produziert.
+- Ein Betrieb produziert bereits im Bereich steigender Grenzkosten. Begründe, warum eine weitere Ausweitung der Produktion trotzdem kurzfristig sinnvoll oder unsinnig sein kann.
+- Vergleiche zwei Kostenfunktionen unterschiedlicher Betriebe. Entscheide, welcher Betrieb bei kleiner und welcher bei großer Ausbringungsmenge günstiger produziert.
 
 ### Kennzahlen verknüpfen
 
-- Untersuchen Sie, wie Betriebsminimum, Betriebsoptimum und Grenzkosten zusammenhängen, und erklären Sie, warum diese Punkte ökonomisch unterschiedlich zu deuten sind.
-- Eine Kostenfunktion liefert für sehr kleine oder sehr große Mengen fragwürdige Werte. Begründen Sie, wie man einen ökonomisch sinnvollen Bereich festlegt.
+- Untersuche, wie Betriebsminimum, Betriebsoptimum und Grenzkosten zusammenhängen, und erkläre, warum diese Punkte ökonomisch unterschiedlich zu deuten sind.
+- Eine Kostenfunktion liefert für sehr kleine oder sehr große Mengen fragwürdige Werte. Begründe, wie man einen ökonomisch sinnvollen Bereich festlegt.
 
 ### Modellgrenzen reflektieren
 
-- Diskutieren Sie, welche realen Einflüsse in einem ertragsgesetzlichen Kostenmodell typischerweise fehlen und wie sich das auf Entscheidungen auswirken kann.
+- Diskutiere, welche realen Einflüsse in einem ertragsgesetzlichen Kostenmodell typischerweise fehlen und wie sich das auf Entscheidungen auswirken kann.

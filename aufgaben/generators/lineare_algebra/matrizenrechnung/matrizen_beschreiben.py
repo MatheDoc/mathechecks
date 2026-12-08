@@ -47,7 +47,7 @@ def _bildungsvorschrift_task(rng: random.Random, seen: set) -> Task | None:
     )
     fragen, antworten = entry_questions(
         A,
-        question_template="Bestimmen Sie die Matrix $ A = {matrix} $.",
+        question_template="Bestimme die Matrix $ A = {matrix} $.",
     )
     return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
 
@@ -69,8 +69,8 @@ def _lesen_task(rng: random.Random, seen: set) -> Task | None:
 
     einleitung = f"Gegeben ist die Matrix $$ A = {matrix_to_latex(A)}. $$"
     fragen = [
-        r"$ A $ ist eine $ m \times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-        f"Geben Sie die Einträge $ a_{{{i + 1}{j + 1}}} $ und $ a_{{{j + 1}{i + 1}}} $ an.",
+        r"$ A $ ist eine $ m \times n $-Matrix. Gib $ m $ und $ n $ an.",
+        f"Gib die Einträge $ a_{{{i + 1}{j + 1}}} $ und $ a_{{{j + 1}{i + 1}}} $ an.",
     ]
     antworten = [
         f"\\( m= \\){numerical_int(rows)}\\( n= \\){numerical_int(cols)}",

@@ -60,7 +60,7 @@ class GraphZuGleichungGenerator(TaskGenerator):
 
             tasks.append(Task(
                 einleitung=(
-                    "Bestimmen Sie die Gleichung der linearen Funktion $ f $."
+                    "Bestimme die Gleichung der linearen Funktion $ f $."
                 ),
                 fragen=[
                     "Gleichung",
@@ -136,7 +136,7 @@ class GleichungZuTabelleGenerator(TaskGenerator):
             tasks.append(Task(
                 einleitung=(
                     f"Gegeben:{display_eq(eq)}"
-                    f"Vervollständigen Sie die Wertetabelle.\n\n{table_html}"
+                    f"Vervollständige die Wertetabelle.\n\n{table_html}"
                 ),
                 fragen=fragen,
                 antworten=antworten,
@@ -234,7 +234,7 @@ class ZuordnungGraphenGenerator(TaskGenerator):
                 antworten.append(mc(options, qi))
 
             tasks.append(Task(
-                einleitung="Ordnen Sie die Gleichungen den Graphen zu.",
+                einleitung="Ordne die Gleichungen den Graphen zu.",
                 fragen=fragen,
                 antworten=antworten,
                 visual=visual,
@@ -288,7 +288,7 @@ class GleichungAusPunktenGenerator(TaskGenerator):
                 einleitung=(
                     f"Die Punkte $ P_1({x1}|{y1}) $ und $ P_2({x2}|{y2}) $ "
                     "liegen auf dem Graphen einer linearen Funktion $ f $.\n\n"
-                    "Bestimmen Sie die Gleichung."
+                    "Bestimme die Gleichung."
                 ),
                 fragen=[
                     "Gleichung",

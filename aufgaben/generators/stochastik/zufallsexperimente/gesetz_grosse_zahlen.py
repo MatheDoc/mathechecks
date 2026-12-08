@@ -103,12 +103,12 @@ class GesetzGrosseZahlenGenerator(TaskGenerator):
             )
 
             fragen = [
-                f"Berechnen Sie die relative Häufigkeit von „{k.treffer}“ in Reihe 1.",
-                f"Berechnen Sie die relative Häufigkeit von „{k.treffer}“ in Reihe 2.",
-                "Geben Sie an, welche Reihe den verlässlicheren Schätzwert für die Wahrscheinlichkeit liefert.",
-                f"Bestimmen Sie mithilfe des verlässlicheren Schätzwerts, wie oft bei {m} weiteren {k.versuchen} "
+                f"Berechne die relative Häufigkeit von „{k.treffer}“ in Reihe 1.",
+                f"Berechne die relative Häufigkeit von „{k.treffer}“ in Reihe 2.",
+                "Gib an, welche Reihe den verlässlicheren Schätzwert für die Wahrscheinlichkeit liefert.",
+                f"Bestimme mithilfe des verlässlicheren Schätzwerts, wie oft bei {m} weiteren {k.versuchen} "
                 f"ungefähr mit „{k.treffer}“ zu rechnen ist.",
-                "Wählen Sie die zutreffende Aussage aus.",
+                "Wähle die zutreffende Aussage aus.",
             ]
 
             rel = {name: h / n for name, n, h in reihen}

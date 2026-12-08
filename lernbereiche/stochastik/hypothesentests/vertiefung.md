@@ -20,14 +20,14 @@ Hier können später umfangreichere Entscheidungsprobleme stehen, in denen Teste
 
 ### Testentscheidungen begründen
 
-- Eine Firma behauptet, ihr Produkt sei verbessert worden. Formulieren Sie eine sinnvolle Nullhypothese und begründen Sie, ob ein einseitiger oder zweiseitiger Test angemessen ist.
-- Zwei Tests führen mit denselben Daten zu unterschiedlichen Entscheidungen, weil das Signifikanzniveau unterschiedlich gewählt wurde. Erklären Sie, warum das kein Rechenfehler ist.
+- Eine Firma behauptet, ihr Produkt sei verbessert worden. Formuliere eine sinnvolle Nullhypothese und begründe, ob ein einseitiger oder zweiseitiger Test angemessen ist.
+- Zwei Tests führen mit denselben Daten zu unterschiedlichen Entscheidungen, weil das Signifikanzniveau unterschiedlich gewählt wurde. Erkläre, warum das kein Rechenfehler ist.
 
 ### Fehlerarten deuten
 
-- Beschreiben Sie Fehler 1. und 2. Art in einem realen Kontext und diskutieren Sie, welcher Fehler schwerer wiegt.
-- Erklären Sie, warum statistische Signifikanz nicht automatisch praktische Relevanz bedeutet.
+- Beschreibe Fehler 1. und 2. Art in einem realen Kontext und diskutiere, welcher Fehler schwerer wiegt.
+- Erkläre, warum statistische Signifikanz nicht automatisch praktische Relevanz bedeutet.
 
 ### Entscheidungen reflektieren
 
-- Bewerten Sie eine Testentscheidung nicht nur mathematisch, sondern auch aus Sicht der Anwendung: Welche Folgen hat eine falsche Entscheidung im konkreten Kontext?
+- Bewerte eine Testentscheidung nicht nur mathematisch, sondern auch aus Sicht der Anwendung: Welche Folgen hat eine falsche Entscheidung im konkreten Kontext?

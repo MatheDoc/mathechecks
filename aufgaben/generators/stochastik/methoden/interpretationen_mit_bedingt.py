@@ -130,7 +130,7 @@ class MethodenInterpretationenMitBedingtGenerator(TaskGenerator):
 
             einleitung = (
                 ab_intro(scenario)
-                + "Interpretieren Sie die folgenden Wahrscheinlichkeiten im Sachzusammenhang."
+                + "Interpretiere die folgenden Wahrscheinlichkeiten im Sachzusammenhang."
             )
 
             fragen   = [_frage(k, rng) for k in chosen_keys]

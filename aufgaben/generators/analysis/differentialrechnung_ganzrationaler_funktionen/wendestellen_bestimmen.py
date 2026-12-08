@@ -45,10 +45,10 @@ def _balanced_degrees(count: int) -> list[int]:
 
 def _build_task(case: SimpleInflectionCurvatureCase) -> Task:
     return Task(
-        einleitung=build_inflection_function_intro(case) + " Bestimmen Sie",
+        einleitung=build_inflection_function_intro(case) + " Bestimme",
         fragen=[
             "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Wendestellen erfüllen.",
-            "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgern Sie jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
+            "die Werte $f'''(x_1)$ und $f'''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort eine maximale oder minimale Steigung vorliegt.",
             "den Wendepunkt mit maximaler Steigung.",
             "den Wendepunkt mit minimaler Steigung.",
         ],

@@ -72,13 +72,13 @@ class LagerraeumungOptimierungGenerator(TaskGenerator):
                 max_db = optimum_linear(c0_db, c1_db, sz.t_min, sz.t_max, maximize=True)
 
                 fragen = [
-                    "Bestimmen Sie den ökonomisch sinnvollen Bereich "
+                    "Bestimme den ökonomisch sinnvollen Bereich "
                     "\\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-                    f"Bestimmen Sie die maximale Menge, die von {gut.name(idx_max)} produziert werden könnte.",
-                    f"Bestimmen Sie die minimale Menge, die von {gut.name(idx_min)} produziert werden müsste.",
-                    "Bestimmen Sie die minimalen variablen Kosten.",
-                    "Bestimmen Sie den maximalen Erlös.",
-                    "Bestimmen Sie den maximalen Deckungsbeitrag.",
+                    f"Bestimme die maximale Menge, die von {gut.name(idx_max)} produziert werden könnte.",
+                    f"Bestimme die minimale Menge, die von {gut.name(idx_min)} produziert werden müsste.",
+                    "Bestimme die minimalen variablen Kosten.",
+                    "Bestimme den maximalen Erlös.",
+                    "Bestimme den maximalen Deckungsbeitrag.",
                 ]
 
                 antworten = [

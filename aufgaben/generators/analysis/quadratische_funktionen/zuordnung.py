@@ -146,7 +146,7 @@ class ZuordnungGraphenQuadGenerator(TaskGenerator):
                 antworten.append(mc(options, correct))
 
             tasks.append(Task(
-                einleitung="Ordnen Sie jedem Graphen die passende Gleichung zu.",
+                einleitung="Ordne jedem Graphen die passende Gleichung zu.",
                 fragen=fragen,
                 antworten=antworten,
                 visual=visual,

@@ -64,7 +64,7 @@ mit einer Kapazitätsgrenze von 13 ME.
     $$
     \begin{align*}
     \text{Notwendige Bedingung: }& -1{,}5x^2+12x+2=0 \Rightarrow x_1\approx-0{,}16,\ x_2\approx8{,}16\\
-    \text{Hinreichende Bedingung: }& G^{\prime\prime}(8{,}16)=-3\cdot8{,}16+12\approx-12{,}49<0 \text{ (Maximum)}\\
+    \text{Hinreichende Bedingung: }& G^{\prime\prime}(8{,}16)=-3\cdot8{,}16+12=-12{,}48<0 \text{ (Maximum)}\\
     &(x_1 \text{ liegt nicht im ökonomischen Definitionsbereich})
     \end{align*}
     $$

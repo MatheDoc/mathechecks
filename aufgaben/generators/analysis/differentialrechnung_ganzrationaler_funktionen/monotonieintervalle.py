@@ -49,7 +49,7 @@ def _balanced_degrees(count: int) -> list[int]:
 
 def _build_task(case: SimpleExtremMonotonicityCase) -> Task:
     return Task(
-        einleitung=build_simple_function_intro(case) + " " + build_interval_input_note() + " Bestimmen Sie",
+        einleitung=build_simple_function_intro(case) + " " + build_interval_input_note() + " Bestimme",
         fragen=[
             "die Intervalle, in denen $f$ streng monoton fallend ist.",
             "die Intervalle, in denen $f$ streng monoton wachsend ist.",

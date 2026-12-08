@@ -114,10 +114,10 @@ function glattesteAufgabe(daten) {
 }
 
 function zahlLoesung(wert, toleranz, ablesen) {
-    // Ableseaufgaben: gerundet mit „≈“ und Toleranz angeben.
+    // Ableseaufgaben: gerundet mit „≈“, ohne Toleranz (die gehört zur Online-Prüfung, nicht aufs Blatt).
     if (ablesen) {
         const gerundet = parseFloat(wert.replace(",", ".")).toFixed(1).replace(".", ",").replace(/,0$/, "");
-        return `≈ ${gerundet} (Toleranz ±${String(toleranz).replace(".", ",")})`;
+        return `≈ ${gerundet}`;
     }
     // Rechenaufgaben: nur so viele Nachkommastellen wie die Toleranz braucht, plus eine
     // (mindestens 2; Toleranz 0,0001 → 5), damit „48,3477“ als „≈ 48,35“ erscheint.
@@ -338,7 +338,77 @@ async function aufbauen() {
         await window.MathJax.startup.promise;
         await window.MathJax.typesetPromise([document.body]);
     }
+    mitFolgendemZusammenhalten(blatt);
     body.classList.add("ab-bereit");
+}
+
+// Seitenumbruch: Überleitungen (Überschrift, fette Zwischenzeile, Satz mit „:“) nicht allein am Seitenende
+// lassen. Chromium beachtet break-after: avoid hier nicht zuverlässig. Deshalb reserviert jede Überleitung
+// unsichtbar die Höhe ihres Folgeblocks (höchstens 60 mm, siehe CSS .ab-ueberleitung); passt das nicht mehr
+// auf die Seite, wandert sie mit auf die nächste. Erst nach dem Formelsatz messen.
+const MM = 96 / 25.4;
+const UEBERSCHRIFT = /^H[2-5]$/;
+
+function istUeberleitung(e) {
+    if (!e.nextElementSibling) return false;
+    if (UEBERSCHRIFT.test(e.tagName)) return true;
+    // Trainingsaufgabe: Einleitung und Diagramm gehören zu den Teilaufgaben darunter
+    if (e.parentElement?.matches(".ab-training") && e.parentElement.querySelector(":scope > ol") && !e.matches("ol, ol ~ *")) return true;
+    if (e.tagName !== "P") return false;
+    const t = e.textContent.trim();
+    if (t.endsWith(":")) return true;
+    const kind = e.firstElementChild;
+    if (e.children.length === 1 && kind.tagName === "STRONG" && kind.textContent.trim() === t) return true;
+    // kurzer Auftrag direkt unter einer Überschrift; Stichpunkt-Kopf eines Listeneintrags
+    const vor = e.previousElementSibling;
+    if (vor && UEBERSCHRIFT.test(vor.tagName) && t.length < 200) return true;
+    return e.parentElement?.tagName === "LI" && !vor;
+}
+
+function mitFolgendemZusammenhalten(wurzel) {
+    // Ketten wie Überschrift → Auftrag → Einleitung → Inhalt: Jede Überleitung reserviert ihren
+    // Folgeblock samt dessen Reserve. Der eigentliche Inhalt zählt höchstens 60 mm.
+    const reserve = new Map();
+    // Höhe eines Blocks mit allem, was herausragt (z. B. Diagrammlegende), gemessen ab der Oberkante von „von“.
+    // Plotly setzt Diagramme für den Druck neu, meist etwas höher als am Bildschirm: Zuschlag.
+    const unterkante = (e) =>
+        Math.max(e.getBoundingClientRect().bottom, e.getBoundingClientRect().top + e.scrollHeight) +
+        (e.querySelector(".js-plotly-plot") ? 15 * MM : 0);
+    const SICHERHEIT = 3 * MM;
+    // Platz, den der Folgeblock mindestens braucht: bei einer Liste die ganze (kurze) Liste oder ihr erster Eintrag; bei einem Kasten,
+    // dessen Anfang selbst zusammengehalten wird (Trainingsaufgabe), dieser Anfang samt Reserve.
+    const bedarf = (folge) => {
+        const oben = folge.getBoundingClientRect().top;
+        if (reserve.has(folge)) return unterkante(folge) - oben + reserve.get(folge);
+        if (folge.matches("ol, ul") && folge.firstElementChild) {
+            const ganz = unterkante(folge) - oben;
+            return (ganz < 60 * MM ? ganz : unterkante(folge.firstElementChild) - oben) + SICHERHEIT;
+        }
+        let k = folge.firstElementChild;
+        while (k && !reserve.has(k)) k = k.firstElementChild;
+        if (k) return unterkante(k) - oben + reserve.get(k);
+        return Math.min(unterkante(folge) - oben, 60 * MM) + SICHERHEIT;
+    };
+    // Rückwärts in Dokumentreihenfolge: Innere und spätere Blöcke sind schon bemessen.
+    [...wurzel.querySelectorAll("h2, h3, h4, h5, p, .ab-training > *")].reverse().forEach((e) => {
+        if (reserve.has(e) || !istUeberleitung(e)) return;
+        const folge = e.nextElementSibling;
+        if (folge.offsetHeight === 0) return;
+        reserve.set(e, Math.min(bedarf(folge), 200 * MM));
+    });
+    // Trainingsaufgabe und Selbstkontrolle dürfen umbrechen (CSS), aber nur, wenn sie nicht auf eine Seite passen.
+    wurzel.querySelectorAll(".ab-aufgabe:has([data-ab-training]), .ab-aufgabe:has([data-ab-test])").forEach((s) => {
+        if (s.offsetHeight < 240 * MM) s.classList.add("ab-ungeteilt");
+    });
+    // Die Selbsteinschätzung bleibt bei der letzten Frage der Selbstkontrolle.
+    const check = wurzel.querySelector(".ab-lernziel-check");
+    const letzte = [...wurzel.querySelectorAll(".ab-sc > li")].pop();
+    if (check && letzte) reserve.set(letzte, check.offsetHeight + 4 * MM);
+
+    reserve.forEach((r, e) => {
+        e.classList.add("ab-ueberleitung");
+        e.style.setProperty("--ab-folge", `${Math.round(r)}px`);
+    });
 }
 
 const schalter = document.getElementById("ab-loesungen-schalter");

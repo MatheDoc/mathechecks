@@ -70,11 +70,11 @@ def _build_quadratic_task(rng: random.Random) -> tuple[Task, tuple[str, tuple[fl
         einleitung=(
             "Gegeben ist die Funktion $ f $ mit\n\n"
             f"{align_equations([polynomial_latex(case), derivative_latex])}\n\n"
-            "Berechnen Sie"
+            "Berechne"
         ),
         fragen=[
             f"den Funktionswert von $ f $ an der Stelle $ x={fmt(x_fun)} $.",
-            f"alle Stellen $ x $, an denen $ f $ den Wert $ y={fmt(y_pair)} $ hat. Geben Sie die Lösungen in aufsteigender Reihenfolge an.",
+            f"alle Stellen $ x $, an denen $ f $ den Wert $ y={fmt(y_pair)} $ hat. Gib die Lösungen in aufsteigender Reihenfolge an.",
             f"die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x={fmt(x_tangent)} $.",
             f"die Stelle $ x $, an der $ f'(x)={fmt(derivative.evaluate(x_slope))} $ gilt.",
             f"den Wert der Ableitung an der Stelle $ x={fmt(x_eval)} $.",
@@ -119,21 +119,21 @@ def _build_cubic_task(
     y_question = (
         f"alle Stellen $ x $, an denen $ f $ den Wert $ y={fmt(y_target)} $ hat."
         if len(y_solution_xs) == 1
-        else f"alle Stellen $ x $, an denen $ f $ den Wert $ y={fmt(y_target)} $ hat. Geben Sie die Lösungen in aufsteigender Reihenfolge an."
+        else f"alle Stellen $ x $, an denen $ f $ den Wert $ y={fmt(y_target)} $ hat. Gib die Lösungen in aufsteigender Reihenfolge an."
     )
     task = Task(
         einleitung=(
             "Gegeben ist die Funktion $ f $ mit\n\n"
             f"{align_equations([polynomial_latex(case), derivative_latex])}\n\n"
-            "Berechnen Sie"
+            "Berechne"
         ),
         fragen=[
             f"den Funktionswert von $ f $ an der Stelle $ x={fmt(x_fun)} $.",
             y_question,
             f"die Steigung der Tangente an den Graphen von $ f $ an der Stelle $ x={fmt(x_tangent)} $.",
-            f"alle Stellen $ x $, an denen $ f'(x)={fmt(q4_target)} $ gilt. Geben Sie die Lösungen in aufsteigender Reihenfolge an.",
+            f"alle Stellen $ x $, an denen $ f'(x)={fmt(q4_target)} $ gilt. Gib die Lösungen in aufsteigender Reihenfolge an.",
             f"den Wert der Ableitung an der Stelle $ x={fmt(x_eval)} $.",
-            f"die Punkte des Graphen von $ f $, in denen die Tangente die Steigung $ m={fmt(q6_target)} $ hat. Geben Sie die Punkte in aufsteigender Reihenfolge der $x$-Werte an.",
+            f"die Punkte des Graphen von $ f $, in denen die Tangente die Steigung $ m={fmt(q6_target)} $ hat. Gib die Punkte in aufsteigender Reihenfolge der $x$-Werte an.",
         ],
         antworten=[
             f"$ f({fmt(x_fun)}) = ${numerical_analysis_calc(case.evaluate(x_fun))}",

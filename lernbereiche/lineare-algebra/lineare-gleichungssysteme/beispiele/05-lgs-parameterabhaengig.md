@@ -12,7 +12,7 @@ x_1 + 3x_2 + r\,x_3 &= 6
 \end{align*}
 $$
 
-Untersuchen Sie, für welche Werte von $r$ das LGS keine, genau eine oder unendlich viele Lösungen besitzt.
+Untersuche, für welche Werte von $r$ das LGS keine, genau eine oder unendlich viele Lösungen besitzt.
 
 **Lösung:**
 

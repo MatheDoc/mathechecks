@@ -57,7 +57,7 @@ class DarstellungsformenUmwandelnGenerator(TaskGenerator):
         a2, d, e = nf_to_spf(a, b, c)
         return Task(
             einleitung=(
-                f"Wandeln Sie in die Scheitelpunktform $ f(x) = a(x-d)^2+e $ um:"
+                f"Wandle in die Scheitelpunktform $ f(x) = a(x-d)^2+e $ um:"
                 f"{display_eq(eq)}"
             ),
             fragen=["Scheitelpunktform"],
@@ -75,7 +75,7 @@ class DarstellungsformenUmwandelnGenerator(TaskGenerator):
         eq = nf_latex(a, b, c)
         return Task(
             einleitung=(
-                f"Wandeln Sie in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:"
+                f"Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:"
                 f"{display_eq(eq)}"
             ),
             fragen=["Faktorisierte Form"],
@@ -96,7 +96,7 @@ class DarstellungsformenUmwandelnGenerator(TaskGenerator):
         a2, b, c = spf_to_nf(float(a), float(d), float(e))
         return Task(
             einleitung=(
-                f"Wandeln Sie in die Normalform $ f(x) = ax^2+bx+c $ um:"
+                f"Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:"
                 f"{display_eq(eq)}"
             ),
             fragen=["Normalform"],
@@ -115,7 +115,7 @@ class DarstellungsformenUmwandelnGenerator(TaskGenerator):
         a2, b, c = ff_to_nf(float(a), float(x1), float(x2))
         return Task(
             einleitung=(
-                f"Wandeln Sie in die Normalform $ f(x) = ax^2+bx+c $ um:"
+                f"Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:"
                 f"{display_eq(eq)}"
             ),
             fragen=["Normalform"],

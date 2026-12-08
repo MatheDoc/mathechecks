@@ -9,9 +9,9 @@ Nach der Einnahme eines Medikaments wird die Wirkstoffkonzentration im Blut geme
 
 Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $K(t)=at^2+bt+c$ modelliert werden.
 
-a) Bestimmen Sie die quadratische Regressionsfunktion.
+a) Bestimme die quadratische Regressionsfunktion.
 
-b) Prognostizieren Sie mit dem Modell die Konzentration 7 Stunden nach der Einnahme.
+b) Prognostiziere mit dem Modell die Konzentration 7 Stunden nach der Einnahme.
 
 c) Die Wirkung lässt spürbar nach, sobald die Konzentration unter 25 mg/l fällt. Ab welchem Zeitpunkt ist das nach dem Modell der Fall?
 

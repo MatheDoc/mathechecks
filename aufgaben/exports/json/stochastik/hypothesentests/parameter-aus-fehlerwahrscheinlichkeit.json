@@ -2,7 +2,7 @@
   {
     "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Es wird ein rechtsseitiger Hypothesentest durchgeführt. 62 Krüge werden zufällig ausgewählt und untersucht. Werden dabei mindestens $13$ Krüge mit Kratzer festgestellt, wird $H_0$ abgelehnt. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1833$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,16:0,00}"
@@ -11,7 +11,7 @@
   {
     "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 0,39 einen gefälschten Turnschuh antrifft. Man vermutet, dass die aktuelle Rate darüber liegt. Werden dabei mindestens $58$ gefälschte Turnschuhe festgestellt, wird $H_0$ abgelehnt. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0400$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=123:0}"
@@ -20,7 +20,7 @@
   {
     "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Es wird ein linksseitiger Hypothesentest durchgeführt. 94 Turnschuhe werden zufällig ausgewählt und untersucht. Die Entscheidungsregel lautet $\\overline{A}=\\{0, 1, \\ldots, 21\\}$. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1331$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,28:0,00}"
@@ -29,7 +29,7 @@
   {
     "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Der bisherige Erfahrungswert für einen gefälschten Turnschuh liegt bei 0,19. Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte. Treten höchstens $15$ gefälschte Turnschuhe auf, wird $H_0$ verworfen. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0304$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=123:0}"
@@ -38,7 +38,7 @@
   {
     "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Bisher nahm man an, dass die Wahrscheinlichkeit, eine Bestellung mit Streuseln anzutreffen, 0,18 beträgt. Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat. Treten mindestens $13$ Bestellungen mit Streuseln auf, wird $H_0$ verworfen. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1156$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=51:0}"
@@ -47,7 +47,7 @@
   {
     "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Der bisherige Erfahrungswert für einen defekten Halbleiter liegt bei 0,15. Man vermutet, dass die aktuelle Rate darunter liegt. Es stellt sich heraus, dass der wahre Anteil bei 7 % liegt. Werden dabei höchstens $9$ defekte Halbleiter festgestellt, wird $H_0$ abgelehnt. Es gilt $\\beta = 0{,}2079$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=106:0}"
@@ -56,7 +56,7 @@
   {
     "einleitung": "Ein Versandhändler legt stichprobenartig Gutscheine in Pakete. Es wird ein rechtsseitiger Hypothesentest durchgeführt. Dazu werden 188 Pakete untersucht. Treten mindestens $131$ Pakete mit Gutschein auf, wird $H_0$ verworfen. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0329$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,63:0,00}"
@@ -65,7 +65,7 @@
   {
     "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. Der bisherige Erfahrungswert für einen erfolgreichen Bewerber liegt bei 33 %. Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat. Treten mindestens $64$ erfolgreiche Bewerber auf, wird $H_0$ verworfen. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1634$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=174:0}"
@@ -74,7 +74,7 @@
   {
     "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 31 % einen Computer ohne ausreichenden Virenschutz antrifft. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Werden dabei höchstens $43$ Computer ohne ausreichenden Virenschutz festgestellt, wird $H_0$ abgelehnt. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0459$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=173:0}"
@@ -83,7 +83,7 @@
   {
     "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 52 % einen gefälschten Turnschuh antrifft. Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat. Dazu werden 137 Turnschuhe untersucht. Werden dabei mindestens $82$ gefälschte Turnschuhe festgestellt, wird $H_0$ abgelehnt. Es gilt $\\beta = 0{,}0892$.",
     "fragen": [
-      "Bestimmen Sie die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
+      "Bestimme die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,65:0,00}"
@@ -92,7 +92,7 @@
   {
     "einleitung": "Ein Versandhändler legt stichprobenartig Gutscheine in Pakete. Bisher nahm man an, dass die Wahrscheinlichkeit, ein Paket mit Gutschein anzutreffen, 0,46 beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte. 94 Pakete werden zufällig ausgewählt und untersucht. Treten höchstens $38$ Pakete mit Gutschein auf, wird $H_0$ verworfen. Es gilt $\\beta = 0{,}5008$.",
     "fragen": [
-      "Bestimmen Sie die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
+      "Bestimme die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,41:0,00}"
@@ -101,7 +101,7 @@
   {
     "einleitung": "Ein Labor testet Wasserproben auf einen Grenzwert. Es wird ein linksseitiger Hypothesentest durchgeführt. 142 Wasserproben werden zufällig ausgewählt und untersucht. Treten höchstens $39$ auffällige Wasserproben auf, wird $H_0$ verworfen. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1422$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,32:0,00}"
@@ -110,7 +110,7 @@
   {
     "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. Es wird ein linksseitiger Hypothesentest durchgeführt. Es werden 198 Prüfungen betrachtet. Die Entscheidungsregel lautet $\\overline{A}=\\{0, 1, \\ldots, 66\\}$. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0581$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,39:0,00}"
@@ -119,7 +119,7 @@
   {
     "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. Es wird ein linksseitiger Hypothesentest durchgeführt. Dazu werden 104 Bewerber untersucht. Werden dabei höchstens $30$ erfolgreiche Bewerber festgestellt, wird $H_0$ abgelehnt. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1571$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,34:0,00}"
@@ -128,7 +128,7 @@
   {
     "einleitung": "Eine Schule dokumentiert Anwesenheiten im Mathekurs. Es wird ein linksseitiger Hypothesentest durchgeführt. Dazu werden 86 Teilnahmen untersucht. Werden dabei höchstens $51$ Anwesenheiten festgestellt, wird $H_0$ abgelehnt. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1599$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,65:0,00}"
@@ -137,7 +137,7 @@
   {
     "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Es wird ein rechtsseitiger Hypothesentest durchgeführt. Es werden 104 gedruckte Seiten betrachtet. Werden dabei mindestens $57$ Seiten mit Rechtschreibfehler festgestellt, wird $H_0$ abgelehnt. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1386$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,49:0,00}"
@@ -146,7 +146,7 @@
   {
     "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Bisher nahm man an, dass die Wahrscheinlichkeit, eine im Erstkontakt gelöste Anfrage anzutreffen, 0,16 beträgt. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Werden dabei höchstens $20$ im Erstkontakt gelöste Anfragen festgestellt, wird $H_0$ abgelehnt. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0639$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=173:0}"
@@ -155,7 +155,7 @@
   {
     "einleitung": "Ein Labor testet Wasserproben auf einen Grenzwert. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 0,27 eine auffällige Wasserprobe antrifft. Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte. Die Entscheidungsregel lautet $\\overline{A}=\\{0, 1, \\ldots, 23\\}$. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}0982$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=109:0}"
@@ -164,7 +164,7 @@
   {
     "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. Bisher nahm man an, dass die Wahrscheinlichkeit, eine nicht bestandene Prüfung anzutreffen, 0,54 beträgt. Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat. Es ist nun bekannt, dass die Wahrscheinlichkeit, eine nicht bestandene Prüfung anzutreffen, tatsächlich 0,62 beträgt. Werden dabei mindestens $55$ nicht bestandene Prüfungen festgestellt, wird $H_0$ abgelehnt. Es gilt $\\beta = 0{,}4376$.",
     "fragen": [
-      "Bestimmen Sie den Stichprobenumfang $n$."
+      "Bestimme den Stichprobenumfang $n$."
     ],
     "antworten": [
       "{1:NUMERICAL:=89:0}"
@@ -173,7 +173,7 @@
   {
     "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. Es wird ein linksseitiger Hypothesentest durchgeführt. 65 Bewerber werden zufällig ausgewählt und untersucht. Die Entscheidungsregel lautet $\\overline{A}=\\{0, 1, \\ldots, 21\\}$. Die Wahrscheinlichkeit für den Fehler 1. Art beträgt $0{,}1266$.",
     "fragen": [
-      "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+      "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,40:0,00}"

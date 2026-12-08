@@ -217,7 +217,7 @@ def polypol_graph_task(rng: random.Random, used_params: set, satz: str, variante
     intro = (
         f"{satz} Das Diagramm zeigt die Erlös-, Kosten- und Gewinnfunktion. "
         f"Die Kapazitätsgrenze beträgt {capacity} Mengeneinheiten. "
-        "Lesen Sie die Werte so genau wie möglich ab."
+        "Lies die Werte so genau wie möglich ab."
     )
 
     visual = {

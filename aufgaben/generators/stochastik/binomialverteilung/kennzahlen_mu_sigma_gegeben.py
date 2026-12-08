@@ -51,11 +51,11 @@ class BinomialKennzahlenMuSigmaGegebenGenerator(TaskGenerator):
                     einleitung=rng.choice(intro_variants),
                     fragen=[
                         (
-                            f"Bestimmen Sie, wie viele {scenario.sample_object_plural} insgesamt betrachtet "
+                            f"Bestimme, wie viele {scenario.sample_object_plural} insgesamt betrachtet "
                             "werden (als ganze Zahl)."
                         ),
                         (
-                            f"Bestimmen Sie die Wahrscheinlichkeit, {scenario.success_event_accusative} "
+                            f"Bestimme die Wahrscheinlichkeit, {scenario.success_event_accusative} "
                             "anzutreffen (in\u00a0% auf eine ganze Zahl gerundet)."
                         ),
                     ],

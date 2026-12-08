@@ -20,14 +20,14 @@ Hier können später größere Transferfragen stehen, in denen verschiedene Funk
 
 ### Passendes Modell begründen
 
-- Ein Datensatz zeigt zunächst schnelles Wachstum, dann eine Sättigung und später einen Rückgang. Teilen Sie den Verlauf in sinnvolle Abschnitte ein und begründen Sie, welcher Funktionstyp jeweils passt.
-- Zwei Modelle beschreiben dieselben Daten im betrachteten Bereich ähnlich gut. Begründen Sie, welches Modell fachlich sinnvoller ist und welche Informationen dafür entscheidend sind.
+- Ein Datensatz zeigt zunächst schnelles Wachstum, dann eine Sättigung und später einen Rückgang. Teile den Verlauf in sinnvolle Abschnitte ein und begründe, welcher Funktionstyp jeweils passt.
+- Zwei Modelle beschreiben dieselben Daten im betrachteten Bereich ähnlich gut. Begründe, welches Modell fachlich sinnvoller ist und welche Informationen dafür entscheidend sind.
 
 ### Grenzen von Modellen diskutieren
 
-- Eine Funktion passt in einem kleinen Zeitfenster gut, liefert aber außerhalb dieses Bereichs unrealistische Werte. Erklären Sie, warum das kein Widerspruch sein muss.
-- Formulieren Sie zu einem alltagsnahen Verlauf eine sinnvolle Definitionsmenge und begründen Sie, warum der mathematische Term nicht für alle reellen Zahlen verwendet werden sollte.
+- Eine Funktion passt in einem kleinen Zeitfenster gut, liefert aber außerhalb dieses Bereichs unrealistische Werte. Erkläre, warum das kein Widerspruch sein muss.
+- Formuliere zu einem alltagsnahen Verlauf eine sinnvolle Definitionsmenge und begründe, warum der mathematische Term nicht für alle reellen Zahlen verwendet werden sollte.
 
 ### Verknüpfen und vergleichen
 
-- Vergleichen Sie zwei reale Situationen, die beide Wachstum zeigen, aber unterschiedliche langfristige Entwicklungen haben. Erklären Sie, woran man mathematisch den Unterschied erkennt.
+- Vergleiche zwei reale Situationen, die beide Wachstum zeigen, aber unterschiedliche langfristige Entwicklungen haben. Erkläre, woran man mathematisch den Unterschied erkennt.

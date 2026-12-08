@@ -179,11 +179,11 @@ class OhneStrukturOhneInfoUnabhGenerator(TaskGenerator):
             einleitung = (
                 ab_intro(scenario)
                 + f"Es ist bekannt, dass {given_text}. "
-                "Berechnen Sie (auf 4 NKS gerundet)"
+                "Berechne (auf 4 NKS gerundet)"
             )
 
             fragen = [_frage_text(k, scenario, rng) for k in chosen_keys]
-            fragen.append(f"Überprüfen Sie die folgende Behauptung: {claim_text}")
+            fragen.append(f"Überprüfe die folgende Behauptung: {claim_text}")
 
             antworten = [
                 numerical_stochastik_calc(probs[k])

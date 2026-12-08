@@ -146,9 +146,9 @@ class LgsParameterabhaengigGenerator(TaskGenerator):
                 + frage_lgs
             ),
             fragen=[
-                "Bestimmen Sie den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
-                "Geben Sie an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
-                f"Geben Sie an, wie viele Lösungen das LGS für $r={r1}$ besitzt.",
+                "Bestimme den Wert von $r$, für den das LGS nicht eindeutig lösbar ist.",
+                "Gib an, wie viele Lösungen das LGS für diesen Wert von $r$ besitzt.",
+                f"Gib an, wie viele Lösungen das LGS für $r={r1}$ besitzt.",
             ],
             antworten=[
                 _numerical_int(r0),

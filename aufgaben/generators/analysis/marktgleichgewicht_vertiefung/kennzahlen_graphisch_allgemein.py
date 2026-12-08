@@ -67,7 +67,7 @@ class MarketEquilibriumKennzahlenGraphischAllgemeinGenerator(TaskGenerator):
                     einleitung=(
                         f"{szenarien[index].markt} "
                         "Das Diagramm zeigt die Graphen der Angebots- und Nachfragefunktion "
-                        "($ x $ in ME, $ p $ in GE/ME). Bestimmen Sie"
+                        "($ x $ in ME, $ p $ in GE/ME). Bestimme"
                     ),
                     fragen=[question for question, _ in items],
                     antworten=[answer for _, answer in items],

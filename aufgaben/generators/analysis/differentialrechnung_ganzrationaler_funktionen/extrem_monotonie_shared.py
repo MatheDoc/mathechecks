@@ -153,23 +153,23 @@ def interval_delimiters(left: float | None, right: float | None) -> tuple[str, s
 
 def build_interval_input_note() -> str:
     return (
-        "Für unbeschränkte Intervallgrenzen tragen Sie $-\\infty$ bzw. $+\\infty$ ein, zum Beispiel als '-inf' bzw. '+inf'."
+        "Für unbeschränkte Intervallgrenzen trägst du $-\\infty$ bzw. $+\\infty$ ein, zum Beispiel als '-inf' bzw. '+inf'."
     )
 
 
 def build_simple_function_intro(case: SimpleExtremMonotonicityCase) -> str:
     return (
         f"Gegeben ist die Funktion $$ {case.polynomial_text(name='f')}. $$ "
-        "Mehrere Antworten geben Sie in aufsteigender bzw. von links nach rechts an. "
-        "Nicht benötigte Felder setzen Sie auf 'keine Lösung'."
+        "Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. "
+        "Nicht benötigte Felder setzt du auf 'keine Lösung'."
     )
 
 
 def build_inflection_function_intro(case: SimpleInflectionCurvatureCase) -> str:
     return (
         f"Gegeben ist die Funktion $$ {case.polynomial_text(name='f')}. $$ "
-        "Mehrere Antworten geben Sie in aufsteigender bzw. von links nach rechts an. "
-        "Nicht benötigte Felder setzen Sie auf 'keine Lösung'."
+        "Mehrere Antworten gibst du in aufsteigender bzw. von links nach rechts an. "
+        "Nicht benötigte Felder setzt du auf 'keine Lösung'."
     )
 
 

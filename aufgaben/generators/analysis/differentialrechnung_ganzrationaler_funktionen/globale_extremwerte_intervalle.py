@@ -369,9 +369,9 @@ def _build_task(case: GlobalExtremaIntervalCase) -> Task:
         f"Gegeben ist die Funktion $$ {polynomial_latex(case.function_case, name='f')} $$ "
         f"mit Definitionsbereich $D={case.domain.latex()}$. "
         "Falls der Definitionsbereich endliche Randpunkte hat, sind diese enthalten und werden daher mit eckigen Klammern notiert. "
-        "Für unbeschränkte Stellen oder Werte tragen Sie $-\\infty$ bzw. $+\\infty$ ein, "
+        "Für unbeschränkte Stellen oder Werte trägst du $-\\infty$ bzw. $+\\infty$ ein, "
         "zum Beispiel als '-inf' bzw. '+inf'. "
-        "Bestimmen Sie"
+        "Bestimme"
     )
     return Task(
         einleitung=intro,

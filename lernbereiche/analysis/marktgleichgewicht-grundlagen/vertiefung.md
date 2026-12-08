@@ -20,14 +20,14 @@ Hier können später größere Transferaufgaben stehen, in denen Marktveränderu
 
 ### Marktveränderungen deuten
 
-- Die Nachfrage steigt stark, das Angebot bleibt zunächst unverändert. Beschreiben und begründen Sie, wie sich Gleichgewichtspreis und Gleichgewichtsmenge verändern.
-- Das Angebot reagiert deutlich träger als die Nachfrage. Erklären Sie, warum derselbe Nachfrageschock in zwei Märkten sehr unterschiedliche Preisänderungen auslösen kann.
+- Die Nachfrage steigt stark, das Angebot bleibt zunächst unverändert. Beschreiben und begründe, wie sich Gleichgewichtspreis und Gleichgewichtsmenge verändern.
+- Das Angebot reagiert deutlich träger als die Nachfrage. Erkläre, warum derselbe Nachfrageschock in zwei Märkten sehr unterschiedliche Preisänderungen auslösen kann.
 
 ### Eingriffe bewerten
 
-- Ein Höchstpreis liegt unter dem Gleichgewichtspreis. Begründen Sie mit dem Modell, warum dadurch ein Nachfrageüberschuss entsteht.
-- Diskutieren Sie, welche Grenzen das lineare Angebots-Nachfrage-Modell bei sehr kleinen oder sehr großen Mengen hat.
+- Ein Höchstpreis liegt unter dem Gleichgewichtspreis. Begründe mit dem Modell, warum dadurch ein Nachfrageüberschuss entsteht.
+- Diskutiere, welche Grenzen das lineare Angebots-Nachfrage-Modell bei sehr kleinen oder sehr großen Mengen hat.
 
 ### Mathematisches und ökonomisches Argumentieren verbinden
 
-- Vergleichen Sie zwei Märkte mit unterschiedlichen Steigungen von Angebot und Nachfrage. Entscheiden Sie, in welchem Markt Preisänderungen stärker ausfallen, und begründen Sie Ihre Aussage.
+- Vergleiche zwei Märkte mit unterschiedlichen Steigungen von Angebot und Nachfrage. Entscheide, in welchem Markt Preisänderungen stärker ausfallen, und begründe deine Aussage.

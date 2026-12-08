@@ -20,14 +20,14 @@ Hier können später größere Transferaufgaben stehen, in denen Parabeln modell
 
 ### Parabeln in Kontexten modellieren
 
-- Ein Brückenbogen, ein Scheinwerfer und eine Wurfparabel lassen sich jeweils quadratisch modellieren. Vergleichen Sie, welche Informationen in den drei Situationen direkt gegeben sind und welche Darstellungsform deshalb jeweils besonders günstig ist.
-- Entwerfen Sie zu einem realen Kontext eine quadratische Funktion, die bestimmte Bedingungen erfüllen muss, und begründen Sie Ihr Vorgehen.
+- Ein Brückenbogen, ein Scheinwerfer und eine Wurfparabel lassen sich jeweils quadratisch modellieren. Vergleiche, welche Informationen in den drei Situationen direkt gegeben sind und welche Darstellungsform deshalb jeweils besonders günstig ist.
+- Entwirf zu einem realen Kontext eine quadratische Funktion, die bestimmte Bedingungen erfüllen muss, und begründe dein Vorgehen.
 
 ### Ergebnisse deuten und prüfen
 
-- Zwei Parabeln haben dieselben Nullstellen, aber unterschiedliche Scheitelpunkte. Erklären Sie, was das über den Öffnungsfaktor und den Verlauf aussagt.
-- Eine quadratische Funktion liefert für große $x$-Werte negative Höhen. Begründen Sie, warum das mathematisch möglich, im Sachkontext aber unsinnig sein kann.
+- Zwei Parabeln haben dieselben Nullstellen, aber unterschiedliche Scheitelpunkte. Erkläre, was das über den Öffnungsfaktor und den Verlauf aussagt.
+- Eine quadratische Funktion liefert für große $x$-Werte negative Höhen. Begründe, warum das mathematisch möglich, im Sachkontext aber unsinnig sein kann.
 
 ### Verschiedene Zugänge verknüpfen
 
-- Beschreiben Sie, wie man dieselbe quadratische Situation aus Graph, Funktionsgleichung und sprachlicher Beschreibung erschließen kann, und welche Informationen in welcher Darstellung am leichtesten zugänglich sind.
+- Beschreibe, wie man dieselbe quadratische Situation aus Graph, Funktionsgleichung und sprachlicher Beschreibung erschließen kann, und welche Informationen in welcher Darstellung am leichtesten zugänglich sind.

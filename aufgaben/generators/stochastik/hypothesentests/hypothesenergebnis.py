@@ -90,7 +90,7 @@ class HypothesenergebnisGenerator(TaskGenerator):
             intro = f"{sc.intro_prefix} {hist} {vermutung} {stichprobe} {entscheidung}"
 
             questions = [
-                "Berechnen Sie die Wahrscheinlichkeit für den Fehler 1. Art.",
+                "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
                 (
                     f"In der Stichprobe werden ${case.observed_x}$ {sc.success_plural} festgestellt. "
                     "Ist von der Null- oder der Gegenhypothese auszugehen?"
@@ -100,7 +100,7 @@ class HypothesenergebnisGenerator(TaskGenerator):
                         success_event_acc=sc.success_event_accusative,
                         p1=_p_fmt(case.p1, rng),
                     )
-                    + " Berechnen Sie die Wahrscheinlichkeit für den Fehler 2. Art."
+                    + " Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
                 ),
             ]
 

@@ -283,14 +283,14 @@ Der `sammlung`-Name bestimmt direkt den Dateinamen der JSON-Ausgabe (z. B. `kenn
 
 ### Arbeitsaufträge statt technischer Labels
 
-Teilfragen im Training sind **vollständige Arbeitsaufträge** mit Operator („Bestimmen Sie …“, „Berechnen Sie …“, „Geben Sie an …“), keine Fragesätze. Keine formalen Variablen vor dem Eingabefeld. Im Test (`test/`) sind dagegen Fragesätze üblich und erwünscht.
+Teilfragen im Training sind **vollständige Arbeitsaufträge** mit Operator („Bestimme …“, „Berechne …“, „Gib … an“), keine Fragesätze. Keine formalen Variablen vor dem Eingabefeld. Im Test (`test/`) sind dagegen Fragesätze üblich und erwünscht.
 
-**Richtig**: `"Bestimmen Sie die maximale Höhe, die der Speer erreicht."`  
+**Richtig**: `"Bestimme die maximale Höhe, die der Speer erreicht."`  
 **Falsch**: `"Welche maximale Höhe erreicht der Speer?"`  
 **Falsch**: `"Maximale Höhe (Scheitelpunkt): $ h(x_S) = $"`
 
-**Richtig**: `"Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt."`  
-**Falsch**: `"Bestimmen Sie den Preis, bei dem der Gewinn maximal wird. $ p = $"`
+**Richtig**: `"Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt."`  
+**Falsch**: `"Bestimme den Preis, bei dem der Gewinn maximal wird. $ p = $"`
 
 ## Formulierungen
 
@@ -300,7 +300,7 @@ Wenn die Antwort eine Sortierung oder Fallunterscheidung erfordert, den Hinweis 
 
 ```python
 _FRAGE = (
-    "Geben Sie die $ x $-Werte in aufsteigender Reihenfolge an. "
+    "Gib die $ x $-Werte in aufsteigender Reihenfolge an. "
     "Bei nur einer Lösung: beide Felder füllen."
 )
 ```

@@ -13,7 +13,7 @@ $$
 \end{pmatrix}
 $$
 
-Bestimmen Sie $rg(A)$, $rg(A\mid y)$ und $n$ und geben Sie mit Hilfe des Rangkriteriums an, wie viele Lösungen das LGS besitzt.
+Bestimme $rg(A)$, $rg(A\mid y)$ und $n$ und gib mit Hilfe des Rangkriteriums an, wie viele Lösungen das LGS besitzt.
 
 **Lösung:**
 

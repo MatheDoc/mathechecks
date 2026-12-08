@@ -78,10 +78,10 @@ class SchnittpunkteQuadGenerator(TaskGenerator):
 
             return Task(
                 einleitung=(
-                    f"Bestimmen Sie die Schnittpunkte von $ f $ und $ g $."
+                    f"Bestimme die Schnittpunkte von $ f $ und $ g $."
                     f"{display_eq(eq_f)}"
                     f"{display_eq(eq_g)}"
-                    f"Geben Sie die Schnittpunkte nach aufsteigender "
+                    f"Gib die Schnittpunkte nach aufsteigender "
                     f"$ x $-Koordinate geordnet an."
                 ),
                 fragen=[
@@ -134,10 +134,10 @@ class SchnittpunkteQuadGenerator(TaskGenerator):
 
             return Task(
                 einleitung=(
-                    f"Bestimmen Sie die Schnittpunkte von $ f $ und $ g $."
+                    f"Bestimme die Schnittpunkte von $ f $ und $ g $."
                     f"{display_eq(eq_f)}"
                     f"{display_eq(eq_g)}"
-                    f"Geben Sie die Schnittpunkte nach aufsteigender "
+                    f"Gib die Schnittpunkte nach aufsteigender "
                     f"$ x $-Koordinate geordnet an."
                 ),
                 fragen=[

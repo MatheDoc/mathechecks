@@ -49,12 +49,12 @@ class BinomialKennzahlenPMuGegebenGenerator(TaskGenerator):
                     einleitung=rng.choice(intro_variants),
                     fragen=[
                         (
-                            f"Bestimmen Sie, wie viele {scenario.sample_object_plural} insgesamt betrachtet "
+                            f"Bestimme, wie viele {scenario.sample_object_plural} insgesamt betrachtet "
                             "werden (als ganze Zahl)."
                         ),
                         rng.choice([
-                            "Bestimmen Sie die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet).",
-                            "Berechnen Sie $\\sigma$ (auf 2 NKS gerundet).",
+                            "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet).",
+                            "Berechne $\\sigma$ (auf 2 NKS gerundet).",
                         ]),
                     ],
                     antworten=[

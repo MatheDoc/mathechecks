@@ -70,7 +70,7 @@ Diese drei Darstellungsformen lassen sich ineinander überführen:
 | Wertetabelle → Gleichung | $m$ aus gleichmäßiger Differenz berechnen, $b$ bestimmen |
 | Zwei Punkte → Gleichung | $m=\frac{y_2-y_1}{x_2-x_1}$, dann $b=y_1-m\cdot x_1$ |
 
-Im interaktiven Diagramm können Sie beobachten, wie Änderungen an $m$ und $b$ gleichzeitig die Gleichung, den Graphen und die Wertetabelle verändern.
+Im interaktiven Diagramm kannst du beobachten, wie Änderungen an $m$ und $b$ gleichzeitig die Gleichung, den Graphen und die Wertetabelle verändern.
 
 {% include widgets/widget-lineare-funktionen.html %}
 

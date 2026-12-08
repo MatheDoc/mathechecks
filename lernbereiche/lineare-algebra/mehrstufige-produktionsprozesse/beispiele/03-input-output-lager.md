@@ -12,7 +12,7 @@ $$
 
 In einem zweistufigen Produktionsprozess werden aus den Rohstoffen R1, R2 und R3 die Zwischenprodukte Z1, Z2 und Z3 und daraus die Endprodukte E1 und E2 hergestellt.
 
-**Frage:** Es sollen 100 ME E1 und 200 ME E2 produziert werden. Bestimmen Sie die benötigten Rohstoffe.
+**Frage:** Es sollen 100 ME E1 und 200 ME E2 produziert werden. Bestimme die benötigten Rohstoffe.
 
 **Lösung:** Vom Output zum Input wird multipliziert:
 
@@ -27,7 +27,7 @@ $$
 
 Es werden **5500 ME R1**, **2000 ME R2** und **3800 ME R3** benötigt.
 
-**Frage:** Im Lager liegen 2000 ME R1, 800 ME R2 und 900 ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimmen Sie die herstellbaren Zwischenprodukte.
+**Frage:** Im Lager liegen 2000 ME R1, 800 ME R2 und 900 ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimme die herstellbaren Zwischenprodukte.
 
 **Lösung:** Gesucht ist $\vec{z}$ mit $RZ \cdot \vec{z} = \vec{r}$. Da $RZ$ quadratisch und invertierbar ist:
 
@@ -41,7 +41,7 @@ $$
 
 Es können **300 ME Z1**, **200 ME Z2** und **100 ME Z3** hergestellt werden.
 
-**Frage:** Für den Auftrag über 100 ME E1 und 200 ME E2 liegen 6000 ME R1, 1800 ME R2 und 3800 ME R3 im Lager. Bestimmen Sie die Nachbestellmengen.
+**Frage:** Für den Auftrag über 100 ME E1 und 200 ME E2 liegen 6000 ME R1, 1800 ME R2 und 3800 ME R3 im Lager. Bestimme die Nachbestellmengen.
 
 **Lösung:** Lagerbestand minus Bedarf (Bedarf aus der ersten Frage):
 
@@ -51,7 +51,7 @@ $$
 
 Nur die negative Komponente fehlt: Es müssen **200 ME R2** nachbestellt werden; R1 und R3 reichen.
 
-**Frage:** Mit demselben Lagerbestand sollen E1 und E2 im Verhältnis $1:2$ hergestellt werden. Bestimmen Sie die höchstens herstellbaren Mengen.
+**Frage:** Mit demselben Lagerbestand sollen E1 und E2 im Verhältnis $1:2$ hergestellt werden. Bestimme die höchstens herstellbaren Mengen.
 
 **Lösung:** Ansatz
 
@@ -73,7 +73,7 @@ $$
 
 Der Engpass ist R2, also $x = 90$. Es können höchstens **90 ME E1** und **180 ME E2** hergestellt werden.
 
-**Frage:** Von Z1 sind noch 1600 ME vorrätig, die vollständig verbraucht werden sollen; Z2 und Z3 werden passend hergestellt. E1 und E2 sollen im Verhältnis $1:1$ produziert werden. Bestimmen Sie die Endproduktmengen.
+**Frage:** Von Z1 sind noch 1600 ME vorrätig, die vollständig verbraucht werden sollen; Z2 und Z3 werden passend hergestellt. E1 und E2 sollen im Verhältnis $1:1$ produziert werden. Bestimme die Endproduktmengen.
 
 **Lösung:** Ansatz
 

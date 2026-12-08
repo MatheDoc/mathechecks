@@ -42,10 +42,10 @@ VARIANTEN: tuple[tuple[str, str], ...] = (
 )
 
 FRAGE_TEXT = {
-    "p": "Bestimmen Sie die Preis-Absatz-Funktion.",
-    "E": "Bestimmen Sie die Erlösfunktion.",
-    "K": "Bestimmen Sie die Kostenfunktion.",
-    "G": "Bestimmen Sie die Gewinnfunktion.",
+    "p": "Bestimme die Preis-Absatz-Funktion.",
+    "E": "Bestimme die Erlösfunktion.",
+    "K": "Bestimme die Kostenfunktion.",
+    "G": "Bestimme die Gewinnfunktion.",
 }
 REIHENFOLGE = ("p", "E", "K", "G")
 

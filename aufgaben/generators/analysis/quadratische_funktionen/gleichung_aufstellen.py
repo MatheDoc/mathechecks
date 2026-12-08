@@ -59,7 +59,7 @@ class GleichungAufstellenQuadGenerator(TaskGenerator):
             einleitung=(
                 f"Die Parabel $ f $ hat den Scheitel $ S({fmt(d)} \\mid {fmt(e)}) $ "
                 f"und geht durch den Punkt $ P({fmt(px)} \\mid {fmt(py)}) $.\n\n"
-                f"Bestimmen Sie die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
+                f"Bestimme die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
             ),
             fragen=["Normalform"],
             antworten=[
@@ -97,7 +97,7 @@ class GleichungAufstellenQuadGenerator(TaskGenerator):
                 f"Die Parabel $ f $ hat die Nullstellen "
                 f"$ x_1 = {fmt(x_lo)} $ und $ x_2 = {fmt(x_hi)} $ "
                 f"und geht durch den Punkt $ P({fmt(px)} \\mid {fmt(py)}) $.\n\n"
-                f"Bestimmen Sie die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
+                f"Bestimme die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
             ),
             fragen=["Normalform"],
             antworten=[
@@ -128,7 +128,7 @@ class GleichungAufstellenQuadGenerator(TaskGenerator):
                 f"$ A({fmt(p1[0])} \\mid {fmt(p1[1])}) $, "
                 f"$ B({fmt(p2[0])} \\mid {fmt(p2[1])}) $ und "
                 f"$ C({fmt(p3[0])} \\mid {fmt(p3[1])}) $.\n\n"
-                f"Bestimmen Sie die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
+                f"Bestimme die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
             ),
             fragen=["Normalform"],
             antworten=[

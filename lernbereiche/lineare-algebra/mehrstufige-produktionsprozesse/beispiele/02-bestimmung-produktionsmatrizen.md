@@ -9,7 +9,7 @@ RZ = \begin{pmatrix} 5 & 2 & 1 \\ 0 & 4 & 0 \\ 1 & 0 & 6 \end{pmatrix}, \quad
 RE = \begin{pmatrix} 13 & 21 \\ 4 & 8 \\ 8 & 15 \end{pmatrix}
 $$
 
-**Frage:** Berechnen Sie die Zwischenprodukt-Endprodukt-Matrix $ZE$.
+**Frage:** Berechne die Zwischenprodukt-Endprodukt-Matrix $ZE$.
 
 **Lösung:** Es gilt $RE = RZ \cdot ZE$, also
 

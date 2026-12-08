@@ -101,7 +101,7 @@
         html: '<p>Papier und Stift bereitlegen. Es gibt keinen Tipp und keine Rückmeldung zwischendurch – genau wie in der Prüfung.</p><p>Danach korrigierst du dich selbst am Erwartungshorizont.</p>',
         regie: 'Der Bruch mit allen anderen Formaten ist Absicht: keine Hilfen, keine Sofort-Rückmeldung, kein Spiel. Die Bühne wird ruhig.' },
       { phase: 'b', typ: 'klausur', be: 6, zeit: 480,
-        aufgabe: R`<p>Der Gewinn eines Unternehmens wird beschrieben durch $G(x)=-x^3+6x^2+15x-20$ mit $x\geq 0$ ($x$ in Mengeneinheiten, $G$ in Geldeinheiten).</p><p><b>Bestimmen Sie</b> die gewinnmaximale Ausbringungsmenge und den maximalen Gewinn.</p>`,
+        aufgabe: R`<p>Der Gewinn eines Unternehmens wird beschrieben durch $G(x)=-x^3+6x^2+15x-20$ mit $x\geq 0$ ($x$ in Mengeneinheiten, $G$ in Geldeinheiten).</p><p><b>Bestimme</b> die gewinnmaximale Ausbringungsmenge und den maximalen Gewinn.</p>`,
         horizont: [
           { be: 1, html: R`Ableitung: $G'(x)=-3x^2+12x+15$` },
           { be: 2, html: R`$G'(x)=0$ gelöst: $x^2-4x-5=0$, also $x=5$ ($x=-1$ entfällt)` },

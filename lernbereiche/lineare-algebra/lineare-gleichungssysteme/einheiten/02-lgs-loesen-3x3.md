@@ -11,10 +11,24 @@ noindex: true
 permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/einheiten/02-lgs-loesen-3x3.html
 ---
 
+<div class="ab-szenario" markdown="1">
+Ein **lineares Gleichungssystem** (kurz LGS) besteht aus mehreren linearen Gleichungen, die alle zugleich erfüllt sein sollen. Die Gleichungen werden mit römischen Ziffern I, II, III … bezeichnet. Ein LGS mit zwei Gleichungen und zwei Unbekannten kannst du schon lösen, zum Beispiel mit dem Additionsverfahren: Du addierst die Gleichungen so, dass eine Unbekannte wegfällt.
+
+$$
+\begin{align*}
+\text{I:}\quad 2x + y &= 13 \\
+\text{II:}\quad 3x - y &= 7
+\end{align*}
+\qquad\xrightarrow{\ \text{I}+\text{II}\ }\qquad 5x = 20
+$$
+
+Also ist $x=4$, und aus Gleichung I folgt $y=5$. Auf diesem Blatt lernst du, LGS mit drei Gleichungen und drei Unbekannten zu lösen. Dafür wird das Additionsverfahren zu einem festen Schema erweitert, dem Gauß-Algorithmus.
+</div>
+
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
-Welche Umformungen darf man auf ein LGS anwenden, ohne dass sich seine Lösung ändert? Kreuze alle passenden an.
+Beim Additionsverfahren formst du die Gleichungen um. Welche Umformungen darfst du auf ein LGS anwenden, ohne dass sich seine Lösung ändert? Kreuze alle passenden an.
 
 <div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">Zwei Gleichungen vertauschen.</span><span class="ab-kreuz">Eine Gleichung mit $3$ multiplizieren.</span><span class="ab-kreuz">Eine Gleichung mit $0$ multiplizieren.</span><span class="ab-kreuz">Zu Gleichung II das $(-2)$-Fache von Gleichung I addieren.</span><span class="ab-kreuz">Gleichung II durch das Produkt aus Gleichung I und Gleichung II ersetzen.</span></div>
 
@@ -32,7 +46,7 @@ Nicht erlaubt: Multiplizieren mit $0$ macht aus der Gleichung $0=0$. Die Informa
 ## Der Gauß-Algorithmus
 
 <div class="ab-info" markdown="1">
-Der Gauß-Algorithmus ist eine systematische Erweiterung des Additionsverfahrens und funktioniert für beliebig viele Gleichungen und Unbekannte. Man lässt die Unbekannten und Rechenzeichen weg und schreibt die Koeffizienten konsequent untereinander, die rechten Seiten hinter einen Strich. So entsteht die **erweiterte Koeffizientenmatrix**:
+Der Gauß-Algorithmus funktioniert für beliebig viele Gleichungen und Unbekannte. Man lässt die Unbekannten und Rechenzeichen weg und schreibt die Koeffizienten konsequent untereinander, die rechten Seiten hinter einen Strich. So entsteht die **erweiterte Koeffizientenmatrix**:
 
 $$
 \begin{align*}
@@ -97,7 +111,7 @@ $$
 \begin{pmatrix}
 1 & 2 & 3 & | & 6\\
 0 & -1 & -5 & | & -6\\
-0 & \luecke[12mm] & \luecke[12mm] & | & \luecke[12mm]
+0 & \luecke[15mm] & \luecke[15mm] & | & \luecke[15mm]
 \end{pmatrix}
 \quad
 \begin{matrix}
@@ -111,7 +125,7 @@ $$
 \begin{pmatrix}
 1 & 2 & 3 & | & 6\\
 0 & -1 & -5 & | & -6\\
-0 & 0 & \luecke[12mm] & | & \luecke[12mm]
+0 & 0 & \luecke[15mm] & | & \luecke[15mm]
 \end{pmatrix}
 $$
 
@@ -157,7 +171,7 @@ Löse die Aufgabe mit dem Gauß-Algorithmus und vollständigem Rechenweg.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6 <span class="ab-sozialform">Partnerarbeit</span></h3>
 
-<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Nachrechnen der Umformungen erkennen können, dass die Lösung falsch ist?"></div>
+<div data-ab-fehler data-raum="10" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Nachrechnen der Umformungen erkennen können, dass die Lösung falsch ist?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
@@ -175,7 +189,7 @@ $$
 
 Warum lässt sich die erste Spalte hier nicht wie gewohnt räumen? Welche Umformung hilft? Löse das LGS.
 
-<div class="ab-raum" style="--zeilen:8"></div>
+<div class="ab-raum" style="--zeilen:12"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
 Links oben steht eine $0$. Mit keinem Vielfachen der ersten Zeile lassen sich die Einträge darunter zu null machen. Abhilfe: Zeilen I und II vertauschen.

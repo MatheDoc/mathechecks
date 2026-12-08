@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/02-annuitaetenformeln-umformen.html
 ---
-Bestimmen Sie jeweils die gesuchte Größe.
+Bestimme jeweils die gesuchte Größe.
 
 a) $K_0 = 150\,000$ €, $p = 4\,\%$, $n = 20$. Gesucht: $A$.
 

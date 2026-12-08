@@ -11,7 +11,7 @@ p_A(x)&=1{,}5x+14.
 \end{align*}
 $$
 
-Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Berechnen Sie den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, die Gleichgewichtsmenge, den Gleichgewichtspreis und den Umsatz im Marktgleichgewicht.
+Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Berechne den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, die Gleichgewichtsmenge, den Gleichgewichtspreis und den Umsatz im Marktgleichgewicht.
 
 **Höchstpreis und Mindestangebotspreis**
 

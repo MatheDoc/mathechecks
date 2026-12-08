@@ -100,12 +100,12 @@ def _polypol_task(rng: random.Random, used: set, satz: str) -> Task:
     x0 = _grenzgewinn_stelle(rng, x_gmax, x_ende)
 
     items = [
-        ("Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+        ("Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
          _num_tol(x_w, 2 * x_tol)),
-        ("Bestimmen Sie die minimalen Grenzkosten.", _num_tol(ks(x_w), y_tol)),
-        ("Bestimmen Sie die gewinnmaximale Menge.", _num_tol(x_gmax, x_tol)),
-        ("Bestimmen Sie den Marktpreis.", _num_tol(price, y_tol)),
-        (f"Bestimmen Sie den Grenzgewinn bei einer Absatzmenge von {_format_number(x0)} ME.",
+        ("Bestimme die minimalen Grenzkosten.", _num_tol(ks(x_w), y_tol)),
+        ("Bestimme die gewinnmaximale Menge.", _num_tol(x_gmax, x_tol)),
+        ("Bestimme den Marktpreis.", _num_tol(price, y_tol)),
+        (f"Bestimme den Grenzgewinn bei einer Absatzmenge von {_format_number(x0)} ME.",
          _num_tol(price - ks(x0), 2 * y_tol)),
     ]
     curves = [
@@ -114,7 +114,7 @@ def _polypol_task(rng: random.Random, used: set, satz: str) -> Task:
     ]
     einleitung = (
         f"{satz} Das Diagramm zeigt die Graphen der Grenzerlösfunktion $E'$ und der "
-        "Grenzkostenfunktion $K'$. Lesen Sie die Werte so genau wie möglich ab."
+        "Grenzkostenfunktion $K'$. Lies die Werte so genau wie möglich ab."
     )
     return _task(einleitung, items, curves, x_ende, 0.0, y_max)
 
@@ -146,12 +146,12 @@ def _monopol_task(rng: random.Random, used: set, satz: str) -> Task:
     x0 = _grenzgewinn_stelle(rng, x_gmax, x_ende)
 
     items = [
-        ("Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+        ("Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
          _num_tol(x_w, 2 * x_tol)),
-        ("Bestimmen Sie die minimalen Grenzkosten.", _num_tol(ks(x_w), y_tol)),
-        ("Bestimmen Sie die gewinnmaximale Menge.", _num_tol(x_gmax, x_tol)),
-        ("Bestimmen Sie die erlösmaximale Menge.", _num_tol(x_emax, x_tol)),
-        (f"Bestimmen Sie den Grenzgewinn bei einer Absatzmenge von {_format_number(x0)} ME.",
+        ("Bestimme die minimalen Grenzkosten.", _num_tol(ks(x_w), y_tol)),
+        ("Bestimme die gewinnmaximale Menge.", _num_tol(x_gmax, x_tol)),
+        ("Bestimme die erlösmaximale Menge.", _num_tol(x_emax, x_tol)),
+        (f"Bestimme den Grenzgewinn bei einer Absatzmenge von {_format_number(x0)} ME.",
          _num_tol(es(x0) - ks(x0), 2 * y_tol)),
     ]
     curves = [
@@ -160,7 +160,7 @@ def _monopol_task(rng: random.Random, used: set, satz: str) -> Task:
     ]
     einleitung = (
         f"{satz} Das Diagramm zeigt die Graphen der Grenzerlösfunktion $E'$ und der "
-        "Grenzkostenfunktion $K'$. Lesen Sie die Werte so genau wie möglich ab."
+        "Grenzkostenfunktion $K'$. Lies die Werte so genau wie möglich ab."
     )
     return _task(einleitung, items, curves, x_ende, y_min, y_max)
 
@@ -216,12 +216,12 @@ def _grenzgewinn_task(rng: random.Random, used: set, szenario, marktform: str) -
     steigt = gs(x1) > 0
 
     items = [
-        ("Bestimmen Sie die gewinnmaximale Menge.", _num_tol(x_gmax, x_tol)),
-        ("Bestimmen Sie die Menge, bei der der Gewinn am stärksten steigt.", _num_tol(x_h, 2 * x_tol)),
-        ("Bestimmen Sie den maximalen Grenzgewinn.", _num_tol(gs_max, y_tol)),
-        (f"Bestimmen Sie den Grenzgewinn bei einer Absatzmenge von {_format_number(x0)} ME.",
+        ("Bestimme die gewinnmaximale Menge.", _num_tol(x_gmax, x_tol)),
+        ("Bestimme die Menge, bei der der Gewinn am stärksten steigt.", _num_tol(x_h, 2 * x_tol)),
+        ("Bestimme den maximalen Grenzgewinn.", _num_tol(gs_max, y_tol)),
+        (f"Bestimme den Grenzgewinn bei einer Absatzmenge von {_format_number(x0)} ME.",
          _num_tol(gs(x0), y_tol)),
-        (f"Geben Sie an, wie sich der Gewinn bei einer Absatzmenge von {_format_number(x1)} ME verändert.",
+        (f"Gib an, wie sich der Gewinn bei einer Absatzmenge von {_format_number(x1)} ME verändert.",
          _mc(rng, "Der Gewinn steigt." if steigt else "Der Gewinn fällt.", [
              "Der Gewinn fällt." if steigt else "Der Gewinn steigt.",
              "Der Gewinn ist dort maximal.",
@@ -231,7 +231,7 @@ def _grenzgewinn_task(rng: random.Random, used: set, szenario, marktform: str) -
     curves = [_kurve(term, "G'(x)", "Grenzgewinnfunktion", FARBE_G)]
     einleitung = (
         f"{szenario.satz(marktform)} Das Diagramm zeigt den Graphen der Grenzgewinnfunktion $G'$. "
-        "Lesen Sie die Werte so genau wie möglich ab."
+        "Lies die Werte so genau wie möglich ab."
     )
     return _task(einleitung, items, curves, x_ende, y_min, y_max, titel="Grenzgewinn")
 

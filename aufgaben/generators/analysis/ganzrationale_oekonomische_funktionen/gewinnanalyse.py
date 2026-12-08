@@ -101,9 +101,9 @@ def _b_mindestgewinn(m: _Modell, rng):
     x_links = _bisection_root(h, m.x_gs, m.x_gmax)
     x_rechts = _bisection_root(h, m.x_gmax, m.x_gg)
     return [
-        (f"Bestimmen Sie die kleinste Absatzmenge, ab der der Gewinn mindestens {_fmt(c)} GE beträgt.",
+        (f"Bestimme die kleinste Absatzmenge, ab der der Gewinn mindestens {_fmt(c)} GE beträgt.",
          _num_tol(x_links, X_TOL)),
-        (f"Bestimmen Sie die größte Absatzmenge, bis zu der der Gewinn mindestens {_fmt(c)} GE beträgt.",
+        (f"Bestimme die größte Absatzmenge, bis zu der der Gewinn mindestens {_fmt(c)} GE beträgt.",
          _num_tol(x_rechts, X_TOL)),
     ]
 
@@ -114,9 +114,9 @@ def _b_fixkosten_steigen(m: _Modell, rng):
         return None
     x_gs_neu = _bisection_root(lambda x: m.G(x) - delta, m.x_gs, m.x_gmax)
     return [
-        (f"Die Fixkosten steigen um {_fmt(delta)} GE. Bestimmen Sie die neue Gewinnschwelle.",
+        (f"Die Fixkosten steigen um {_fmt(delta)} GE. Bestimme die neue Gewinnschwelle.",
          _num_tol(x_gs_neu, X_TOL)),
-        ("Geben Sie an, wie sich der Cournotsche Punkt durch die Fixkostenerhöhung verändert.",
+        ("Gib an, wie sich der Cournotsche Punkt durch die Fixkostenerhöhung verändert.",
          _mc(rng, "Er bleibt unverändert.", [
              "Die Menge sinkt, der Preis steigt.",
              "Die Menge steigt, der Preis sinkt.",
@@ -131,10 +131,10 @@ def _b_tragbare_fixkosten(m: _Modell, rng):
         return None
     k_f_max = m.k0 + m.g_max
     return [
-        ("Bestimmen Sie, wie hoch die Fixkosten höchstens sein dürfen, damit das Unternehmen "
+        ("Bestimme, wie hoch die Fixkosten höchstens sein dürfen, damit das Unternehmen "
          "noch Gewinn erzielen kann.",
          _num_tol(k_f_max, _y_tol(k_f_max))),
-        (f"Bestimmen Sie den maximalen Gewinn, wenn die Fixkosten um {_fmt(delta)} GE steigen.",
+        (f"Bestimme den maximalen Gewinn, wenn die Fixkosten um {_fmt(delta)} GE steigen.",
          _num_tol(m.g_max - delta, _y_tol(m.g_max - delta))),
     ]
 
@@ -155,9 +155,9 @@ def _b_werbekampagne(m: _Modell, rng):
     nein = "Nein, der Gewinnzuwachs ist kleiner als die Kosten der Kampagne."
     return [
         (f"Durch eine Werbekampagne soll der Absatz von {_fmt(x1)} ME auf {_fmt(x2)} ME steigen. "
-         "Bestimmen Sie den Gewinnzuwachs.",
+         "Bestimme den Gewinnzuwachs.",
          _num_tol(zuwachs, _y_tol(zuwachs))),
-        (f"Die Kampagne kostet {_fmt(kosten)} GE. Geben Sie an, ob sie sich lohnt.",
+        (f"Die Kampagne kostet {_fmt(kosten)} GE. Gib an, ob sie sich lohnt.",
          _mc(rng, ja if lohnt else nein, [
              nein if lohnt else ja,
              "Ja, weil der Erlös durch die Kampagne steigt.",
@@ -189,9 +189,9 @@ def _b_lage(m: _Modell, rng):
         return None
     grenzgewinn = m.Gs(x0)
     return [
-        (f"Bestimmen Sie den Grenzgewinn bei einer Absatzmenge von {_fmt(x0)} ME.",
+        (f"Bestimme den Grenzgewinn bei einer Absatzmenge von {_fmt(x0)} ME.",
          _num_tol(grenzgewinn, _y_tol(grenzgewinn))),
-        (f"Geben Sie an, wie die Absatzmenge von {_fmt(x0)} ME einzuordnen ist.",
+        (f"Gib an, wie die Absatzmenge von {_fmt(x0)} ME einzuordnen ist.",
          _mc(rng, _LAGEN[zone], [v for k, v in _LAGEN.items() if k != zone])),
     ]
 
@@ -209,10 +209,10 @@ def _b_fixkosten_bedingung(m: _Modell, rng):
     k_f_neu = m.k0 + m.G(x0)
     richtig = "Gewinnschwelle, weil der Gewinn dort steigt." if links else "Gewinngrenze, weil der Gewinn dort fällt."
     return [
-        (f"Bestimmen Sie, wie hoch die Fixkosten sein müssten, damit bei {_fmt(x0)} ME "
+        (f"Bestimme, wie hoch die Fixkosten sein müssten, damit bei {_fmt(x0)} ME "
          "weder Gewinn noch Verlust entsteht.",
          _num_tol(k_f_neu, _y_tol(k_f_neu))),
-        (f"Geben Sie an, ob {_fmt(x0)} ME bei diesen Fixkosten die Gewinnschwelle oder die Gewinngrenze ist.",
+        (f"Gib an, ob {_fmt(x0)} ME bei diesen Fixkosten die Gewinnschwelle oder die Gewinngrenze ist.",
          _mc(rng, richtig, [
              "Gewinngrenze, weil der Gewinn dort fällt." if links else "Gewinnschwelle, weil der Gewinn dort steigt.",
              "Gewinnschwelle, weil der Gewinn dort fällt.",
@@ -237,9 +237,9 @@ def _b_patent(m: _Modell, rng):
     verlust = m.g_max - g_p
     return [
         (f"Nach Ablauf des Patents bieten weitere Unternehmen das Produkt an. Der Marktpreis liegt dann "
-         f"bei {_fmt(p_markt)} GE/ME, die Kosten bleiben gleich. Bestimmen Sie die neue gewinnmaximale Menge.",
+         f"bei {_fmt(p_markt)} GE/ME, die Kosten bleiben gleich. Bestimme die neue gewinnmaximale Menge.",
          _num_tol(x_p, X_TOL)),
-        ("Bestimmen Sie, um wie viel GE der maximale Gewinn gegenüber dem Monopol sinkt.",
+        ("Bestimme, um wie viel GE der maximale Gewinn gegenüber dem Monopol sinkt.",
          _num_tol(verlust, _y_tol(verlust))),
     ]
 
@@ -254,10 +254,10 @@ def _b_preisgestaltung(m: _Modell, rng):
         return None
     return [
         ("Durch eine Imagekampagne verschiebt sich die Preis-Absatz-Funktion parallel nach oben, ihre Steigung "
-         f"bleibt gleich. Bestimmen Sie den neuen Höchstpreis, bei dem die gewinnmaximale Menge "
+         f"bleibt gleich. Bestimme den neuen Höchstpreis, bei dem die gewinnmaximale Menge "
          f"{_fmt(x_ziel)} ME beträgt.",
          _num_tol(a1_neu, _y_tol(a1_neu))),
-        ("Bestimmen Sie den zugehörigen gewinnmaximalen Preis.",
+        ("Bestimme den zugehörigen gewinnmaximalen Preis.",
          _num_tol(p_neu, _y_tol(p_neu))),
     ]
 
@@ -352,10 +352,10 @@ class EconomicPolynomialGewinnanalyseGenerator(TaskGenerator):
                 f"{szenarien[index].monopol} Für die Herstellung gilt die Kostenfunktion "
                 f"${_poly3_latex('K', m.k3, m.k2, m.k1, m.k0)}$. {preis_info} "
                 "Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. "
-                "Runden Sie auf zwei Nachkommastellen."
+                "Runde auf zwei Nachkommastellen."
             )
             cournot = (
-                "Bestimmen Sie den Cournotschen Punkt.",
+                "Bestimme den Cournotschen Punkt.",
                 "$ C( $" + _num_tol(m.x_gmax, X_TOL) + "$ \\mid $" + _num_tol(m.p_max, _y_tol(m.p_max)) + "$ ) $",
             )
             fragen = [cournot] + teile

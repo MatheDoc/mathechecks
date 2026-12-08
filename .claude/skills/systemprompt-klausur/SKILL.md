@@ -34,6 +34,7 @@ Fehlt `muster-pruefungen/` lokal (gitignored), entfallen Punkt 2 und Abschnitt 2
 - **Einleitungstext:** Daten, Funktionsterme, Tabellen, Grafiken in der Aufgabeneinleitung vorgeben; weitere Informationen dürfen im Verlauf hinzukommen („Im Folgenden gilt …“).
 - **Aufgaben ≠ Themen/Checks:** Eine Aufgabe darf mehrere Themen mischen, ein Thema sich über mehrere Aufgaben verteilen; Teilaufgaben dürfen inhaltlich aufeinander aufbauen.
 - **Teilaufgaben unabhängig lösbar (verbindlich):** Keine Teilaufgabe darf das Ergebnis einer früheren voraussetzen (kein Folgefehler). Benötigte Größen in der Teilaufgabe oder per „Im Folgenden gilt …“ nennen (z. B. „Auftrag aus c) (15 ME …)“ statt „Auftrag aus c)“), ohne die Lösung der Quellteilaufgabe wesentlich vorwegzunehmen. Nicht „mithilfe Ihrer Ergebnisse aus …“ verlangen. Weicht der unabhängige Weg ab, ihn in der Lösung kurz erwähnen.
+- **Anrede „Sie“:** Klausuren siezen („Berechnen Sie …“), wie im Abitur. Das ist die einzige Ausnahme vom systemweiten „du“ (`CLAUDE.md`); Aufgabentexte aus Pools oder Beispielen beim Übernehmen ins Sie umstellen.
 - **Prosa in Teilaufgaben:** an die Situation anknüpfen (wer will was wissen und warum) statt nur „Berechnen Sie …“. Je Anwendungsaufgabe mindestens eine Deutung/Beurteilung im Sachkontext.
 - **Keine Doppelabfrage** derselben Größe im selben Sachkontext (in anderem Kontext, z. B. Polypol vs. Monopol, erlaubt).
 - **Zahlen** neu und so gewählt, dass Ergebnisse handhabbar sind.

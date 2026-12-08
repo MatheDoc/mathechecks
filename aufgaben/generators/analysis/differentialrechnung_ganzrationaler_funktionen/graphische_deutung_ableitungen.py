@@ -397,7 +397,7 @@ def _build_task(
             "sowie einen weiteren Graphen "
             "in unbekannter Reihenfolge. "
             f"Zusätzlich gilt ${anchor_name}({_latex_number(anchor_x)})={_latex_number(anchor_value)}$. "
-            "Bestimmen Sie"
+            "Bestimme"
         ),
         fragen=questions,
         antworten=answers,

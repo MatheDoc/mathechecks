@@ -433,10 +433,10 @@ class MarketEquilibriumParameterGenerator(TaskGenerator):
                 "rente": f"die {rente_name}",
                 "fest": "der Höchstpreis" if angebot else "der Mindestangebotspreis",
             }[v_einfluss]
-            frage1 = f"Geben Sie an, wie sich {groesse} verändert, wenn $ {name} $ größer wird."
+            frage1 = f"Gib an, wie sich {groesse} verändert, wenn $ {name} $ größer wird."
             antwort1 = _mc_text(["steigt", "sinkt", "bleibt gleich"], richtung)
 
-            frage2 = f"Ermitteln Sie {TERM_FRAGE[v_term]} in Abhängigkeit von $ {name} $."
+            frage2 = f"Ermittle {TERM_FRAGE[v_term]} in Abhängigkeit von $ {name} $."
             antwort2 = _mc(mod["terme"][v_term], rng)
 
             if v_bed == "punkt":
@@ -450,12 +450,12 @@ class MarketEquilibriumParameterGenerator(TaskGenerator):
                 vorgabe = f"der Gleichgewichtspreis {_fmt_number(bed['preis'], 0)} GE/ME beträgt"
             else:
                 vorgabe = f"die {rente_name} {_fmt_number(bed['rente'], 0)} GE beträgt"
-            frage3 = f"Bestimmen Sie den Wert von $ {name} $, für den {vorgabe}."
+            frage3 = f"Bestimme den Wert von $ {name} $, für den {vorgabe}."
 
             if angebot:
-                frage4 = f"Bestimmen Sie den Wert von $ {name} $, ab dem es kein Marktgleichgewicht mehr gibt."
+                frage4 = f"Bestimme den Wert von $ {name} $, ab dem es kein Marktgleichgewicht mehr gibt."
             else:
-                frage4 = f"Bestimmen Sie den Wert von $ {name} $, unterhalb dessen es kein Marktgleichgewicht gibt."
+                frage4 = f"Bestimme den Wert von $ {name} $, unterhalb dessen es kein Marktgleichgewicht gibt."
 
             return {
                 "name": name,
@@ -554,13 +554,13 @@ class MarketEquilibriumParameterGenerator(TaskGenerator):
                 "pr": ("die Produzentenrente", "verachtfacht sich"),
                 "hoechst": ("der Höchstpreis", "vervierfacht sich"),
             }[v_einfluss]
-            frage1 = f"Geben Sie an, wie sich {groesse} verändert, wenn $ {name} $ verdoppelt wird."
+            frage1 = f"Gib an, wie sich {groesse} verändert, wenn $ {name} $ verdoppelt wird."
             antwort1 = _mc_text(["bleibt gleich", "verdoppelt sich", "vervierfacht sich", "verachtfacht sich"], faktor)
 
-            frage2 = f"Ermitteln Sie {TERM_FRAGE[v_term]} in Abhängigkeit von $ {name} $."
+            frage2 = f"Ermittle {TERM_FRAGE[v_term]} in Abhängigkeit von $ {name} $."
             antwort2 = _mc(terme[v_term], rng)
 
-            frage3 = f"Bestimmen Sie den Wert von $ {name} $, für den {vorgabe}."
+            frage3 = f"Bestimme den Wert von $ {name} $, für den {vorgabe}."
 
             vergleich = [
                 "Die Konsumentenrente ist immer größer.",
@@ -568,7 +568,7 @@ class MarketEquilibriumParameterGenerator(TaskGenerator):
                 "Es hängt vom Wert des Parameters ab.",
                 "Beide sind immer gleich groß.",
             ]
-            frage4 = f"Geben Sie an, welche Rente für $ {name}>0 $ größer ist."
+            frage4 = f"Gib an, welche Rente für $ {name}>0 $ größer ist."
             antwort4 = _mc_text(vergleich, vergleich[0] if f_kr > f_pr else vergleich[1])
 
             return {
@@ -620,7 +620,7 @@ class MarketEquilibriumParameterGenerator(TaskGenerator):
                         f"{szenarien[index].markt} {einleitung_param} ($ x $ in ME, $ p $ in GE/ME):"
                         f"{_align_equations(s['gleichungen'])}"
                         f"{s['zusatz']}"
-                        "Runden Sie Ergebnisse auf 2 NKS."
+                        "Runde Ergebnisse auf 2 NKS."
                     ),
                     fragen=s["fragen"],
                     antworten=s["antworten"],

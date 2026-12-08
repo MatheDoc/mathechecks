@@ -98,10 +98,10 @@ class LagerraeumungParameterGenerator(TaskGenerator):
 
                 seen.add(sig)
                 fragen = [
-                    f"Bestimmen Sie \\( t \\) so, dass von {gut.name(idx1)} genau {wert1} ME produziert werden.",
-                    f"Bestimmen Sie \\( t \\) so, dass von {gut.name(i2)} {_VIELFACHES[k2]} ME "
+                    f"Bestimme \\( t \\) so, dass von {gut.name(idx1)} genau {wert1} ME produziert werden.",
+                    f"Bestimme \\( t \\) so, dass von {gut.name(i2)} {_VIELFACHES[k2]} ME "
                     f"produziert werden wie von {gut.name(j2)}.",
-                    f"Bestimmen Sie \\( t \\) so, dass {groesse} {wert3} GE {verb}.",
+                    f"Bestimme \\( t \\) so, dass {groesse} {wert3} GE {verb}.",
                 ]
                 antworten = [numerical_int(t1), numerical_int(t2), numerical_int(t3)]
 

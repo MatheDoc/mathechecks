@@ -71,11 +71,11 @@ def _build_question(
 
     variants = [
         (
-            f"Bestimmen Sie, wie viele {sample_object_plural} {quantity_text}, damit die Wahrscheinlichkeit, "
+            f"Bestimme, wie viele {sample_object_plural} {quantity_text}, damit die Wahrscheinlichkeit, "
             f"{event_phrase}, {comp_text} beträgt."
         ),
         (
-            f"Bestimmen Sie, wie viele {sample_object_plural} {quantity_text}, sodass die Wahrscheinlichkeit, "
+            f"Bestimme, wie viele {sample_object_plural} {quantity_text}, sodass die Wahrscheinlichkeit, "
             f"{event_phrase}, {comp_text} beträgt."
         ),
     ]

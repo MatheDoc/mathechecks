@@ -1,12 +1,12 @@
 [
   {
-    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 1.000 Bauteile. 85 % der Bauteile sind bei der ersten Prüfung fehlerfrei. Zwei Fünftel der bei der ersten Prüfung mangelhaften Teile sind auch nach der ersten Nachbesserung mangelhaft. 36 der Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 1.000 Bauteile. 85 % der Bauteile sind bei der ersten Prüfung fehlerfrei. Zwei Fünftel der bei der ersten Prüfung mangelhaften Teile sind auch nach der ersten Nachbesserung mangelhaft. 36 der Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „36 der Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der auch nach der ersten Nachbesserung mangelhaften Teile, die nach der zweiten Nachbesserung fehlerfrei sind.",
-      "Bestimmen Sie den Anteil aller Bauteile, die erst nach der ersten Nachbesserung fehlerfrei sind.",
-      "Bestimmen Sie den Anteil aller Bauteile, die ausgeliefert werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „36 der Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der auch nach der ersten Nachbesserung mangelhaften Teile, die nach der zweiten Nachbesserung fehlerfrei sind.",
+      "Bestimme den Anteil aller Bauteile, die erst nach der ersten Nachbesserung fehlerfrei sind.",
+      "Bestimme den Anteil aller Bauteile, die ausgeliefert werden."
     ],
     "antworten": [
       "{1:MC:~A~B~C~=D}",
@@ -151,13 +151,13 @@
     }
   },
   {
-    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 5.000 Bestellungen. Ein Viertel der Bestellungen wird per Kreditkarte bezahlt. 800 der Bestellungen werden per Rechnung bezahlt und behalten. 375 der Bestellungen werden per Kreditkarte bezahlt und zurückgeschickt. 5,5 % aller Bestellungen werden per Sofortüberweisung bezahlt und zurückgeschickt. Insgesamt 17 % aller Bestellungen werden zurückgeschickt. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 5.000 Bestellungen. Ein Viertel der Bestellungen wird per Kreditkarte bezahlt. 800 der Bestellungen werden per Rechnung bezahlt und behalten. 375 der Bestellungen werden per Kreditkarte bezahlt und zurückgeschickt. 5,5 % aller Bestellungen werden per Sofortüberweisung bezahlt und zurückgeschickt. Insgesamt 17 % aller Bestellungen werden zurückgeschickt. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „375 der Bestellungen werden per Kreditkarte bezahlt und zurückgeschickt.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Bestellungen mit Kreditkarte, die zurückgeschickt werden.",
-      "Bestimmen Sie den Anteil aller Bestellungen, die per Kreditkarte bezahlt und behalten werden.",
-      "Bestimmen Sie den Anteil aller Bestellungen, die nicht per Rechnung bezahlt und zurückgeschickt werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „375 der Bestellungen werden per Kreditkarte bezahlt und zurückgeschickt.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Bestellungen mit Kreditkarte, die zurückgeschickt werden.",
+      "Bestimme den Anteil aller Bestellungen, die per Kreditkarte bezahlt und behalten werden.",
+      "Bestimme den Anteil aller Bestellungen, die nicht per Rechnung bezahlt und zurückgeschickt werden."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -303,13 +303,13 @@
     }
   },
   {
-    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 400 Mitglieder. Jeder Zweite der Mitglieder ist ein Kind. 120 der Mitglieder sind Jugendliche. 17,5 % aller Mitglieder sind Kinder und trainieren nur in der Freizeit. 66 der Mitglieder sind Jugendliche und trainieren nur in der Freizeit. 14 % aller Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 400 Mitglieder. Jeder Zweite der Mitglieder ist ein Kind. 120 der Mitglieder sind Jugendliche. 17,5 % aller Mitglieder sind Kinder und trainieren nur in der Freizeit. 66 der Mitglieder sind Jugendliche und trainieren nur in der Freizeit. 14 % aller Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „66 der Mitglieder sind Jugendliche und trainieren nur in der Freizeit.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Jugendlichen, die an Wettkämpfen teilnehmen.",
-      "Bestimmen Sie den Anteil aller Mitglieder, die Erwachsene sind und nur in der Freizeit trainieren.",
-      "Bestimmen Sie den Anteil aller Mitglieder, die nur in der Freizeit trainieren."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „66 der Mitglieder sind Jugendliche und trainieren nur in der Freizeit.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Jugendlichen, die an Wettkämpfen teilnehmen.",
+      "Bestimme den Anteil aller Mitglieder, die Erwachsene sind und nur in der Freizeit trainieren.",
+      "Bestimme den Anteil aller Mitglieder, die nur in der Freizeit trainieren."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -452,13 +452,13 @@
     }
   },
   {
-    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 1.000 Pakete. 52 % aller Pakete sind beim ersten Versuch zugestellte Inlandspakete. Ein Fünftel der Inlandspakete kann nicht zugestellt werden. 40 % der Auslandspakete können nicht zugestellt werden. 39 der Pakete sind zurückgeschickte Inlandspakete. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 1.000 Pakete. 52 % aller Pakete sind beim ersten Versuch zugestellte Inlandspakete. Ein Fünftel der Inlandspakete kann nicht zugestellt werden. 40 % der Auslandspakete können nicht zugestellt werden. 39 der Pakete sind zurückgeschickte Inlandspakete. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „39 der Pakete sind zurückgeschickte Inlandspakete.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der nicht zugestellten Inlandspakete, die in einer Filiale abgeholt werden.",
-      "Bestimmen Sie den Anteil aller Pakete, die beim ersten Versuch zugestellte Auslandspakete sind.",
-      "Bestimmen Sie den Anteil aller Pakete, die nicht beim ersten Versuch zugestellt werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „39 der Pakete sind zurückgeschickte Inlandspakete.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der nicht zugestellten Inlandspakete, die in einer Filiale abgeholt werden.",
+      "Bestimme den Anteil aller Pakete, die beim ersten Versuch zugestellte Auslandspakete sind.",
+      "Bestimme den Anteil aller Pakete, die nicht beim ersten Versuch zugestellt werden."
     ],
     "antworten": [
       "{1:MC:~A~B~C~=D}",
@@ -603,13 +603,13 @@
     }
   },
   {
-    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 400 Besuche. Die Hälfte der Besuche ist eine Buchausleihe. 60 der Besuche sind Ausleihen anderer Medien. 7,5 % aller Besuche sind verspätet zurückgegebene Buchausleihen. 13,5 % aller Besuche sind rechtzeitig zurückgegebene Ausleihen anderer Medien. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 400 Besuche. Die Hälfte der Besuche ist eine Buchausleihe. 60 der Besuche sind Ausleihen anderer Medien. 7,5 % aller Besuche sind verspätet zurückgegebene Buchausleihen. 13,5 % aller Besuche sind rechtzeitig zurückgegebene Ausleihen anderer Medien. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „13,5 % aller Besuche sind rechtzeitig zurückgegebene Ausleihen anderer Medien.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Buchausleihen, die rechtzeitig zurückgegeben werden.",
-      "Bestimmen Sie den Anteil aller Besuche, die verspätet zurückgegebene Ausleihen anderer Medien sind.",
-      "Bestimmen Sie den Anteil aller Besuche, die rechtzeitig zurückgegebene Ausleihen sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „13,5 % aller Besuche sind rechtzeitig zurückgegebene Ausleihen anderer Medien.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Buchausleihen, die rechtzeitig zurückgegeben werden.",
+      "Bestimme den Anteil aller Besuche, die verspätet zurückgegebene Ausleihen anderer Medien sind.",
+      "Bestimme den Anteil aller Besuche, die rechtzeitig zurückgegebene Ausleihen sind."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -739,13 +739,13 @@
     }
   },
   {
-    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 500 Reisen. 15 der Reisen sind verspätete Flugreisen. 4,5 % aller Reisen sind ausgefallene Flugreisen. Drei Fünftel der Bahnreisen sind verspätet. Insgesamt 225 der Reisen sind verspätet. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 500 Reisen. 15 der Reisen sind verspätete Flugreisen. 4,5 % aller Reisen sind ausgefallene Flugreisen. Drei Fünftel der Bahnreisen sind verspätet. Insgesamt 225 der Reisen sind verspätet. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „4,5 % aller Reisen sind ausgefallene Flugreisen.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Flugreisen, die pünktlich sind.",
-      "Bestimmen Sie den Anteil aller Reisen, die verspätete Bahnreisen sind.",
-      "Bestimmen Sie den Anteil aller Reisen, die pünktlich sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „4,5 % aller Reisen sind ausgefallene Flugreisen.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Flugreisen, die pünktlich sind.",
+      "Bestimme den Anteil aller Reisen, die verspätete Bahnreisen sind.",
+      "Bestimme den Anteil aller Reisen, die pünktlich sind."
     ],
     "antworten": [
       "{1:MC:~A~B~C~=D}",
@@ -886,13 +886,13 @@
     }
   },
   {
-    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 1.200 Schülerinnen und Schüler. Jeder Zweite der Befragten nutzt die kostenlose Version. 30 % der Befragten nutzen die Bezahlversion. 390 der Befragten nutzen die kostenlose Version vor allem zur Unterhaltung. 30 % der Nutzer der Bezahlversion nutzen sie vor allem zur Prüfungsvorbereitung. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 1.200 Schülerinnen und Schüler. Jeder Zweite der Befragten nutzt die kostenlose Version. 30 % der Befragten nutzen die Bezahlversion. 390 der Befragten nutzen die kostenlose Version vor allem zur Unterhaltung. 30 % der Nutzer der Bezahlversion nutzen sie vor allem zur Prüfungsvorbereitung. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „390 der Befragten nutzen die kostenlose Version vor allem zur Unterhaltung.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Nutzer der kostenlosen Version, die sie vor allem zur Unterhaltung nutzen.",
-      "Bestimmen Sie den Anteil aller Befragten, die die Bezahlversion vor allem zur Prüfungsvorbereitung nutzen.",
-      "Bestimmen Sie den Anteil aller Befragten, die eine Lern-App vor allem zur Unterhaltung nutzen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „390 der Befragten nutzen die kostenlose Version vor allem zur Unterhaltung.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Nutzer der kostenlosen Version, die sie vor allem zur Unterhaltung nutzen.",
+      "Bestimme den Anteil aller Befragten, die die Bezahlversion vor allem zur Prüfungsvorbereitung nutzen.",
+      "Bestimme den Anteil aller Befragten, die eine Lern-App vor allem zur Unterhaltung nutzen."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -1022,13 +1022,13 @@
     }
   },
   {
-    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 8.000 Fahrschüler. 2.520 der Fahrschüler bestehen erst im zweiten Versuch. 5,4 % aller Fahrschüler bestehen erst im dritten Versuch. Drei Fünftel der auch im zweiten Versuch durchgefallenen Fahrschüler fallen auch im dritten Versuch durch. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 8.000 Fahrschüler. 2.520 der Fahrschüler bestehen erst im zweiten Versuch. 5,4 % aller Fahrschüler bestehen erst im dritten Versuch. Drei Fünftel der auch im zweiten Versuch durchgefallenen Fahrschüler fallen auch im dritten Versuch durch. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „5,4 % aller Fahrschüler bestehen erst im dritten Versuch.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der im ersten Versuch durchgefallenen Fahrschüler, die im zweiten Versuch bestehen.",
-      "Bestimmen Sie den Anteil aller Fahrschüler, die dreimal durchfallen.",
-      "Bestimmen Sie den Anteil aller Fahrschüler, die die Prüfung bestehen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „5,4 % aller Fahrschüler bestehen erst im dritten Versuch.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der im ersten Versuch durchgefallenen Fahrschüler, die im zweiten Versuch bestehen.",
+      "Bestimme den Anteil aller Fahrschüler, die dreimal durchfallen.",
+      "Bestimme den Anteil aller Fahrschüler, die die Prüfung bestehen."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -1141,13 +1141,13 @@
     }
   },
   {
-    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 1.000 Buchungen. Ein Fünftel der Buchungen ist eine Einzelzimmerbuchung. 80 der Buchungen sind Doppelzimmer mit Frühstück. 65 % der Doppelzimmerbuchungen sind ohne Verpflegung gebucht. Insgesamt 39 % aller Buchungen sind mit Verpflegung gebucht. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 1.000 Buchungen. Ein Fünftel der Buchungen ist eine Einzelzimmerbuchung. 80 der Buchungen sind Doppelzimmer mit Frühstück. 65 % der Doppelzimmerbuchungen sind ohne Verpflegung gebucht. Insgesamt 39 % aller Buchungen sind mit Verpflegung gebucht. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „80 der Buchungen sind Doppelzimmer mit Frühstück.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Einzelzimmerbuchungen, die mit Frühstück gebucht sind.",
-      "Bestimmen Sie den Anteil aller Buchungen, die Doppelzimmer mit Halbpension sind.",
-      "Bestimmen Sie den Anteil aller Buchungen, die mit Frühstück gebucht sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „80 der Buchungen sind Doppelzimmer mit Frühstück.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Einzelzimmerbuchungen, die mit Frühstück gebucht sind.",
+      "Bestimme den Anteil aller Buchungen, die Doppelzimmer mit Halbpension sind.",
+      "Bestimme den Anteil aller Buchungen, die mit Frühstück gebucht sind."
     ],
     "antworten": [
       "{1:MC:~A~=B~C~D}",
@@ -1288,13 +1288,13 @@
     }
   },
   {
-    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 1.000 Aufträge. 350 der Aufträge sind Reparaturen. 90 % der Wartungen sind sofort erledigt. Drei Fünftel der Reparaturen brauchen ein Ersatzteil. 168 der Aufträge sind Reparaturen mit bestelltem Ersatzteil. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 1.000 Aufträge. 350 der Aufträge sind Reparaturen. 90 % der Wartungen sind sofort erledigt. Drei Fünftel der Reparaturen brauchen ein Ersatzteil. 168 der Aufträge sind Reparaturen mit bestelltem Ersatzteil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „168 der Aufträge sind Reparaturen mit bestelltem Ersatzteil.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Reparaturen mit Ersatzteil, die ein vorrätiges Teil haben.",
-      "Bestimmen Sie den Anteil aller Aufträge, die sofort erledigte Wartungen sind.",
-      "Bestimmen Sie den Anteil aller Aufträge, die sofort erledigt sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „168 der Aufträge sind Reparaturen mit bestelltem Ersatzteil.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Reparaturen mit Ersatzteil, die ein vorrätiges Teil haben.",
+      "Bestimme den Anteil aller Aufträge, die sofort erledigte Wartungen sind.",
+      "Bestimme den Anteil aller Aufträge, die sofort erledigt sind."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -1447,13 +1447,13 @@
     }
   },
   {
-    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 2.000 Besuche. Drei Fünftel der Buchausleihen werden rechtzeitig zurückgegeben. 400 der Besuche sind verspätet zurückgegebene Buchausleihen. 60 % der Ausleihen anderer Medien werden rechtzeitig zurückgegeben. 16 % aller Besuche sind verspätet zurückgegebene Ausleihen anderer Medien. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 2.000 Besuche. Drei Fünftel der Buchausleihen werden rechtzeitig zurückgegeben. 400 der Besuche sind verspätet zurückgegebene Buchausleihen. 60 % der Ausleihen anderer Medien werden rechtzeitig zurückgegeben. 16 % aller Besuche sind verspätet zurückgegebene Ausleihen anderer Medien. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „16 % aller Besuche sind verspätet zurückgegebene Ausleihen anderer Medien.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Ausleihen anderer Medien, die verspätet zurückgegeben werden.",
-      "Bestimmen Sie den Anteil aller Besuche, die rechtzeitig zurückgegebene Buchausleihen sind.",
-      "Bestimmen Sie den Anteil aller Besuche, die rechtzeitig zurückgegebene Ausleihen sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „16 % aller Besuche sind verspätet zurückgegebene Ausleihen anderer Medien.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Ausleihen anderer Medien, die verspätet zurückgegeben werden.",
+      "Bestimme den Anteil aller Besuche, die rechtzeitig zurückgegebene Buchausleihen sind.",
+      "Bestimme den Anteil aller Besuche, die rechtzeitig zurückgegebene Ausleihen sind."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -1591,13 +1591,13 @@
     }
   },
   {
-    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 4.000 Buchungen. 1.400 der Buchungen sind Einzelzimmerbuchungen. Ein Fünftel der Einzelzimmerbuchungen ist mit Frühstück gebucht. 10 % der Doppelzimmerbuchungen sind mit Halbpension gebucht. Insgesamt 1.900 der Buchungen sind ohne Verpflegung gebucht. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 4.000 Buchungen. 1.400 der Buchungen sind Einzelzimmerbuchungen. Ein Fünftel der Einzelzimmerbuchungen ist mit Frühstück gebucht. 10 % der Doppelzimmerbuchungen sind mit Halbpension gebucht. Insgesamt 1.900 der Buchungen sind ohne Verpflegung gebucht. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „Insgesamt 1.900 der Buchungen sind ohne Verpflegung gebucht.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Doppelzimmerbuchungen, die mit Frühstück gebucht sind.",
-      "Bestimmen Sie den Anteil aller Buchungen, die Einzelzimmer mit Frühstück sind.",
-      "Bestimmen Sie den Anteil aller Buchungen, die mit Verpflegung gebucht sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „Insgesamt 1.900 der Buchungen sind ohne Verpflegung gebucht.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Doppelzimmerbuchungen, die mit Frühstück gebucht sind.",
+      "Bestimme den Anteil aller Buchungen, die Einzelzimmer mit Frühstück sind.",
+      "Bestimme den Anteil aller Buchungen, die mit Verpflegung gebucht sind."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -1738,13 +1738,13 @@
     }
   },
   {
-    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 5.000 Aufträge. Zwei Fünftel der Aufträge sind Reparaturen. 6 % aller Aufträge sind Wartungen mit Ersatzteil. 800 der Aufträge sind sofort erledigte Reparaturen. 360 der Aufträge sind Reparaturen mit vorrätigem Ersatzteil. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 5.000 Aufträge. Zwei Fünftel der Aufträge sind Reparaturen. 6 % aller Aufträge sind Wartungen mit Ersatzteil. 800 der Aufträge sind sofort erledigte Reparaturen. 360 der Aufträge sind Reparaturen mit vorrätigem Ersatzteil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „800 der Aufträge sind sofort erledigte Reparaturen.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Reparaturen, die sofort erledigt sind.",
-      "Bestimmen Sie den Anteil aller Aufträge, die Reparaturen mit bestelltem Ersatzteil sind.",
-      "Bestimmen Sie den Anteil aller Aufträge, die sofort erledigt sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „800 der Aufträge sind sofort erledigte Reparaturen.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Reparaturen, die sofort erledigt sind.",
+      "Bestimme den Anteil aller Aufträge, die Reparaturen mit bestelltem Ersatzteil sind.",
+      "Bestimme den Anteil aller Aufträge, die sofort erledigt sind."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -1889,13 +1889,13 @@
     }
   },
   {
-    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 2.000 Fahrschüler. 400 der Fahrschüler fallen im ersten Versuch durch. Drei Fünftel der im ersten Versuch durchgefallenen Fahrschüler bestehen im zweiten Versuch. 4,8 % aller Fahrschüler fallen dreimal durch. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 2.000 Fahrschüler. 400 der Fahrschüler fallen im ersten Versuch durch. Drei Fünftel der im ersten Versuch durchgefallenen Fahrschüler bestehen im zweiten Versuch. 4,8 % aller Fahrschüler fallen dreimal durch. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „4,8 % aller Fahrschüler fallen dreimal durch.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der auch im zweiten Versuch durchgefallenen Fahrschüler, die im dritten Versuch bestehen.",
-      "Bestimmen Sie den Anteil aller Fahrschüler, die erst im zweiten Versuch bestehen.",
-      "Bestimmen Sie den Anteil aller Fahrschüler, die die Prüfung bestehen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „4,8 % aller Fahrschüler fallen dreimal durch.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der auch im zweiten Versuch durchgefallenen Fahrschüler, die im dritten Versuch bestehen.",
+      "Bestimme den Anteil aller Fahrschüler, die erst im zweiten Versuch bestehen.",
+      "Bestimme den Anteil aller Fahrschüler, die die Prüfung bestehen."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -2016,13 +2016,13 @@
     }
   },
   {
-    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 8.000 Bauteile. Ein Viertel der Bauteile ist bei der ersten Prüfung mangelhaft. 2 % aller Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei. 40 der Bauteile werden aussortiert. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 8.000 Bauteile. Ein Viertel der Bauteile ist bei der ersten Prüfung mangelhaft. 2 % aller Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei. 40 der Bauteile werden aussortiert. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „2 % aller Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der auch nach der ersten Nachbesserung mangelhaften Teile, die nach der zweiten Nachbesserung fehlerfrei sind.",
-      "Bestimmen Sie den Anteil aller Bauteile, die erst nach der ersten Nachbesserung fehlerfrei sind.",
-      "Bestimmen Sie den Anteil aller Bauteile, die ausgeliefert werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „2 % aller Bauteile sind erst nach der zweiten Nachbesserung fehlerfrei.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der auch nach der ersten Nachbesserung mangelhaften Teile, die nach der zweiten Nachbesserung fehlerfrei sind.",
+      "Bestimme den Anteil aller Bauteile, die erst nach der ersten Nachbesserung fehlerfrei sind.",
+      "Bestimme den Anteil aller Bauteile, die ausgeliefert werden."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -2135,13 +2135,13 @@
     }
   },
   {
-    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 1.200 Schülerinnen und Schüler. Drei Fünftel der Befragten nutzen die kostenlose Version. 33 % aller Befragten nutzen die kostenlose Version vor allem zur Unterhaltung. 162 der Befragten nutzen die Bezahlversion vor allem zur Unterhaltung. 198 der Befragten nutzen die Bezahlversion vor allem zur Prüfungsvorbereitung. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 1.200 Schülerinnen und Schüler. Drei Fünftel der Befragten nutzen die kostenlose Version. 33 % aller Befragten nutzen die kostenlose Version vor allem zur Unterhaltung. 162 der Befragten nutzen die Bezahlversion vor allem zur Unterhaltung. 198 der Befragten nutzen die Bezahlversion vor allem zur Prüfungsvorbereitung. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „33 % aller Befragten nutzen die kostenlose Version vor allem zur Unterhaltung.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Nutzer der kostenlosen Version, die sie vor allem zur Unterhaltung nutzen.",
-      "Bestimmen Sie den Anteil aller Befragten, die die kostenlose Version vor allem zur Prüfungsvorbereitung nutzen.",
-      "Bestimmen Sie den Anteil aller Befragten, die eine Lern-App vor allem zur Prüfungsvorbereitung nutzen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „33 % aller Befragten nutzen die kostenlose Version vor allem zur Unterhaltung.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Nutzer der kostenlosen Version, die sie vor allem zur Unterhaltung nutzen.",
+      "Bestimme den Anteil aller Befragten, die die kostenlose Version vor allem zur Prüfungsvorbereitung nutzen.",
+      "Bestimme den Anteil aller Befragten, die eine Lern-App vor allem zur Prüfungsvorbereitung nutzen."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -2271,13 +2271,13 @@
     }
   },
   {
-    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 8.000 Pakete. 800 der Pakete gehen ins Ausland. 3 % aller Pakete sind nicht zugestellte Auslandspakete. 24,3 % aller Pakete sind in einer Filiale abgeholte Inlandspakete. Ein Zehntel der nicht zugestellten Inlandspakete wird zurückgeschickt. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 8.000 Pakete. 800 der Pakete gehen ins Ausland. 3 % aller Pakete sind nicht zugestellte Auslandspakete. 24,3 % aller Pakete sind in einer Filiale abgeholte Inlandspakete. Ein Zehntel der nicht zugestellten Inlandspakete wird zurückgeschickt. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „3 % aller Pakete sind nicht zugestellte Auslandspakete.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Inlandspakete, die beim ersten Versuch zugestellt werden.",
-      "Bestimmen Sie den Anteil aller Pakete, die zurückgeschickte Inlandspakete sind.",
-      "Bestimmen Sie den Anteil aller Pakete, die beim ersten Versuch zugestellt werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „3 % aller Pakete sind nicht zugestellte Auslandspakete.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Inlandspakete, die beim ersten Versuch zugestellt werden.",
+      "Bestimme den Anteil aller Pakete, die zurückgeschickte Inlandspakete sind.",
+      "Bestimme den Anteil aller Pakete, die beim ersten Versuch zugestellt werden."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -2446,13 +2446,13 @@
     }
   },
   {
-    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 400 Bestellungen. Die Hälfte der Bestellungen wird per Sofortüberweisung bezahlt. 64 der Bestellungen werden per Rechnung bezahlt und zurückgeschickt. 12 der Bestellungen werden per Kreditkarte bezahlt und zurückgeschickt. 7 % aller Bestellungen werden per Kreditkarte bezahlt und behalten. Insgesamt 36,5 % aller Bestellungen werden zurückgeschickt. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 400 Bestellungen. Die Hälfte der Bestellungen wird per Sofortüberweisung bezahlt. 64 der Bestellungen werden per Rechnung bezahlt und zurückgeschickt. 12 der Bestellungen werden per Kreditkarte bezahlt und zurückgeschickt. 7 % aller Bestellungen werden per Kreditkarte bezahlt und behalten. Insgesamt 36,5 % aller Bestellungen werden zurückgeschickt. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „7 % aller Bestellungen werden per Kreditkarte bezahlt und behalten.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Bestellungen auf Rechnung, die zurückgeschickt werden.",
-      "Bestimmen Sie den Anteil aller Bestellungen, die per Rechnung bezahlt und behalten werden.",
-      "Bestimmen Sie den Anteil aller Bestellungen, die nicht per Rechnung bezahlt und zurückgeschickt werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „7 % aller Bestellungen werden per Kreditkarte bezahlt und behalten.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Bestellungen auf Rechnung, die zurückgeschickt werden.",
+      "Bestimme den Anteil aller Bestellungen, die per Rechnung bezahlt und behalten werden.",
+      "Bestimme den Anteil aller Bestellungen, die nicht per Rechnung bezahlt und zurückgeschickt werden."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -2595,13 +2595,13 @@
     }
   },
   {
-    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 4.000 Reisen. Drei Fünftel der Reisen sind Bahnreisen. 26 % aller Reisen sind pünktliche Flugreisen. 80 der Reisen sind ausgefallene Flugreisen. Insgesamt 27 % aller Reisen sind verspätet. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 4.000 Reisen. Drei Fünftel der Reisen sind Bahnreisen. 26 % aller Reisen sind pünktliche Flugreisen. 80 der Reisen sind ausgefallene Flugreisen. Insgesamt 27 % aller Reisen sind verspätet. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „Insgesamt 27 % aller Reisen sind verspätet.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Flugreisen, die verspätet sind.",
-      "Bestimmen Sie den Anteil aller Reisen, die pünktliche Bahnreisen sind.",
-      "Bestimmen Sie den Anteil aller Reisen, die pünktlich sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „Insgesamt 27 % aller Reisen sind verspätet.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Flugreisen, die verspätet sind.",
+      "Bestimme den Anteil aller Reisen, die pünktliche Bahnreisen sind.",
+      "Bestimme den Anteil aller Reisen, die pünktlich sind."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -2742,13 +2742,13 @@
     }
   },
   {
-    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 800 Mitglieder. 40 % der Mitglieder sind Jugendliche. 208 der Mitglieder sind Jugendliche und nehmen an Wettkämpfen teil. 40 der Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil. Vier Fünftel der Erwachsenen trainieren nur in der Freizeit. Insgesamt 31,25 % aller Mitglieder sind minderjährig und nehmen an Wettkämpfen teil. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 800 Mitglieder. 40 % der Mitglieder sind Jugendliche. 208 der Mitglieder sind Jugendliche und nehmen an Wettkämpfen teil. 40 der Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil. Vier Fünftel der Erwachsenen trainieren nur in der Freizeit. Insgesamt 31,25 % aller Mitglieder sind minderjährig und nehmen an Wettkämpfen teil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „40 der Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Jugendlichen, die an Wettkämpfen teilnehmen.",
-      "Bestimmen Sie den Anteil aller Mitglieder, die Erwachsene sind und nur in der Freizeit trainieren.",
-      "Bestimmen Sie den Anteil aller Mitglieder, die an Wettkämpfen teilnehmen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „40 der Mitglieder sind Erwachsene und nehmen an Wettkämpfen teil.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Jugendlichen, die an Wettkämpfen teilnehmen.",
+      "Bestimme den Anteil aller Mitglieder, die Erwachsene sind und nur in der Freizeit trainieren.",
+      "Bestimme den Anteil aller Mitglieder, die an Wettkämpfen teilnehmen."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -2894,13 +2894,13 @@
     }
   },
   {
-    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 2.000 Bestellungen. 40 % der Bestellungen werden per Rechnung bezahlt. Ein Viertel der Bestellungen wird per Sofortüberweisung bezahlt. 32 % aller Bestellungen werden per Rechnung bezahlt und behalten. 420 der Bestellungen werden per Kreditkarte bezahlt und behalten. 16,25 % aller Bestellungen werden per Sofortüberweisung bezahlt und behalten. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), per Kreditkarte (K) oder per Sofortüberweisung (S). Außerdem wurde erfasst, ob die Ware zurückgeschickt (Z) oder behalten (B) wurde. Ausgewertet wurden 2.000 Bestellungen. 40 % der Bestellungen werden per Rechnung bezahlt. Ein Viertel der Bestellungen wird per Sofortüberweisung bezahlt. 32 % aller Bestellungen werden per Rechnung bezahlt und behalten. 420 der Bestellungen werden per Kreditkarte bezahlt und behalten. 16,25 % aller Bestellungen werden per Sofortüberweisung bezahlt und behalten. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „16,25 % aller Bestellungen werden per Sofortüberweisung bezahlt und behalten.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Bestellungen auf Rechnung, die zurückgeschickt werden.",
-      "Bestimmen Sie den Anteil aller Bestellungen, die per Kreditkarte bezahlt und zurückgeschickt werden.",
-      "Bestimmen Sie den Anteil aller Bestellungen, die zurückgeschickt werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „16,25 % aller Bestellungen werden per Sofortüberweisung bezahlt und behalten.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Bestellungen auf Rechnung, die zurückgeschickt werden.",
+      "Bestimme den Anteil aller Bestellungen, die per Kreditkarte bezahlt und zurückgeschickt werden.",
+      "Bestimme den Anteil aller Bestellungen, die zurückgeschickt werden."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -3043,13 +3043,13 @@
     }
   },
   {
-    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 500 Reisen. 45 % der Reisen sind Flugreisen. 24,75 % aller Reisen sind pünktliche Flugreisen. Zwei Fünftel der Flugreisen sind verspätet. Insgesamt 275 der Reisen sind pünktlich. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem Flugzeug (F) oder mit der Bahn (B). Bei Bahnreisen wurde erfasst, ob die Fahrt pünktlich (R) oder verspätet (V) war. Bei Flugreisen war der Flug pünktlich (R), verspätet (V) oder er ist ausgefallen (A). Ausgewertet wurden 500 Reisen. 45 % der Reisen sind Flugreisen. 24,75 % aller Reisen sind pünktliche Flugreisen. Zwei Fünftel der Flugreisen sind verspätet. Insgesamt 275 der Reisen sind pünktlich. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „Insgesamt 275 der Reisen sind pünktlich.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Bahnreisen, die pünktlich sind.",
-      "Bestimmen Sie den Anteil aller Reisen, die ausgefallene Flugreisen sind.",
-      "Bestimmen Sie den Anteil aller Reisen, die verspätet sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „Insgesamt 275 der Reisen sind pünktlich.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Bahnreisen, die pünktlich sind.",
+      "Bestimme den Anteil aller Reisen, die ausgefallene Flugreisen sind.",
+      "Bestimme den Anteil aller Reisen, die verspätet sind."
     ],
     "antworten": [
       "{1:MC:~A~=B~C~D}",
@@ -3190,13 +3190,13 @@
     }
   },
   {
-    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 800 Besuche. Ein Viertel der Besuche ist ein Besuch ohne Ausleihe. 384 der Besuche sind rechtzeitig zurückgegebene Buchausleihen. 20 % der Buchausleihen werden verspätet zurückgegeben. 24 der Besuche sind verspätet zurückgegebene Ausleihen anderer Medien. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) oder andere Medien wie Filme und Spiele (M) ausgeliehen, oder es wird nichts (N) ausgeliehen. Wer etwas ausleiht, gibt es rechtzeitig (R) oder verspätet (V) zurück. Ausgewertet wurden 800 Besuche. Ein Viertel der Besuche ist ein Besuch ohne Ausleihe. 384 der Besuche sind rechtzeitig zurückgegebene Buchausleihen. 20 % der Buchausleihen werden verspätet zurückgegeben. 24 der Besuche sind verspätet zurückgegebene Ausleihen anderer Medien. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „24 der Besuche sind verspätet zurückgegebene Ausleihen anderer Medien.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Ausleihen anderer Medien, die rechtzeitig zurückgegeben werden.",
-      "Bestimmen Sie den Anteil aller Besuche, die verspätet zurückgegebene Buchausleihen sind.",
-      "Bestimmen Sie den Anteil aller Besuche, die rechtzeitig zurückgegebene Ausleihen sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „24 der Besuche sind verspätet zurückgegebene Ausleihen anderer Medien.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Ausleihen anderer Medien, die rechtzeitig zurückgegeben werden.",
+      "Bestimme den Anteil aller Besuche, die verspätet zurückgegebene Buchausleihen sind.",
+      "Bestimme den Anteil aller Besuche, die rechtzeitig zurückgegebene Ausleihen sind."
     ],
     "antworten": [
       "{1:MC:~A~B~C~=D}",
@@ -3326,13 +3326,13 @@
     }
   },
   {
-    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 8.000 Bauteile. Zwei Fünftel der Bauteile sind bei der ersten Prüfung mangelhaft. 36 % aller Bauteile sind erst nach der ersten Nachbesserung fehlerfrei. 192 der Bauteile werden aussortiert. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). Ein fehlerfreies Teil wird ausgeliefert. Ein mangelhaftes Teil wird nachgebessert und erneut geprüft. Ein Teil wird höchstens zweimal nachgebessert, danach wird es aussortiert. Ausgewertet wurden 8.000 Bauteile. Zwei Fünftel der Bauteile sind bei der ersten Prüfung mangelhaft. 36 % aller Bauteile sind erst nach der ersten Nachbesserung fehlerfrei. 192 der Bauteile werden aussortiert. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „36 % aller Bauteile sind erst nach der ersten Nachbesserung fehlerfrei.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der bei der ersten Prüfung mangelhaften Teile, die nach der ersten Nachbesserung fehlerfrei sind.",
-      "Bestimmen Sie den Anteil aller Bauteile, die erst nach der zweiten Nachbesserung fehlerfrei sind.",
-      "Bestimmen Sie den Anteil aller Bauteile, die nachgebessert werden müssen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „36 % aller Bauteile sind erst nach der ersten Nachbesserung fehlerfrei.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der bei der ersten Prüfung mangelhaften Teile, die nach der ersten Nachbesserung fehlerfrei sind.",
+      "Bestimme den Anteil aller Bauteile, die erst nach der zweiten Nachbesserung fehlerfrei sind.",
+      "Bestimme den Anteil aller Bauteile, die nachgebessert werden müssen."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -3445,13 +3445,13 @@
     }
   },
   {
-    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 10.000 Aufträge. 38,5 % aller Aufträge sind sofort erledigte Wartungen. 30 % der Wartungen brauchen ein Ersatzteil. 630 der Aufträge sind Reparaturen mit vorrätigem Ersatzteil. Vier Fünftel der Reparaturen mit Ersatzteil müssen auf ein bestelltes Teil warten. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) oder zur Reparatur (R). Der Auftrag ist sofort erledigt (S), oder es wird ein Ersatzteil gebraucht (T). Bei Reparaturen mit Ersatzteil wurde außerdem erfasst, ob das Teil vorrätig (V) war oder bestellt (B) werden musste. Ausgewertet wurden 10.000 Aufträge. 38,5 % aller Aufträge sind sofort erledigte Wartungen. 30 % der Wartungen brauchen ein Ersatzteil. 630 der Aufträge sind Reparaturen mit vorrätigem Ersatzteil. Vier Fünftel der Reparaturen mit Ersatzteil müssen auf ein bestelltes Teil warten. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „38,5 % aller Aufträge sind sofort erledigte Wartungen.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Reparaturen, die sofort erledigt sind.",
-      "Bestimmen Sie den Anteil aller Aufträge, die Reparaturen mit bestelltem Ersatzteil sind.",
-      "Bestimmen Sie den Anteil aller Aufträge, die sofort erledigt sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „38,5 % aller Aufträge sind sofort erledigte Wartungen.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Reparaturen, die sofort erledigt sind.",
+      "Bestimme den Anteil aller Aufträge, die Reparaturen mit bestelltem Ersatzteil sind.",
+      "Bestimme den Anteil aller Aufträge, die sofort erledigt sind."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -3620,13 +3620,13 @@
     }
   },
   {
-    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 10.000 Pakete. 800 der Pakete sind beim ersten Versuch zugestellte Auslandspakete. 2 % aller Pakete sind nicht zugestellte Auslandspakete. 2.430 der Pakete sind in einer Filiale abgeholte Inlandspakete. Ein Zehntel der nicht zugestellten Inlandspakete wird zurückgeschickt. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht ins Ausland (A). Es wird beim ersten Versuch zugestellt (Z) oder der Empfänger wird nicht angetroffen (N). Ein Inlandspaket, das nicht zugestellt werden konnte, wird in einer Filiale abgeholt (F) oder an den Absender zurückgeschickt (R). Ausgewertet wurden 10.000 Pakete. 800 der Pakete sind beim ersten Versuch zugestellte Auslandspakete. 2 % aller Pakete sind nicht zugestellte Auslandspakete. 2.430 der Pakete sind in einer Filiale abgeholte Inlandspakete. Ein Zehntel der nicht zugestellten Inlandspakete wird zurückgeschickt. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „800 der Pakete sind beim ersten Versuch zugestellte Auslandspakete.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Inlandspakete, die beim ersten Versuch zugestellt werden.",
-      "Bestimmen Sie den Anteil aller Pakete, die zurückgeschickte Inlandspakete sind.",
-      "Bestimmen Sie den Anteil aller Pakete, die beim ersten Versuch zugestellt werden."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „800 der Pakete sind beim ersten Versuch zugestellte Auslandspakete.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Inlandspakete, die beim ersten Versuch zugestellt werden.",
+      "Bestimme den Anteil aller Pakete, die zurückgeschickte Inlandspakete sind.",
+      "Bestimme den Anteil aller Pakete, die beim ersten Versuch zugestellt werden."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -3779,13 +3779,13 @@
     }
   },
   {
-    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 2.000 Schülerinnen und Schüler. 1.000 der Befragten nutzen die kostenlose Version. Ein Fünftel der Befragten nutzt die Bezahlversion. 180 der Befragten nutzen die Bezahlversion vor allem zur Unterhaltung. Insgesamt 41 % aller Befragten nutzen eine Lern-App vor allem zur Prüfungsvorbereitung. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Befragt wurden 2.000 Schülerinnen und Schüler. 1.000 der Befragten nutzen die kostenlose Version. Ein Fünftel der Befragten nutzt die Bezahlversion. 180 der Befragten nutzen die Bezahlversion vor allem zur Unterhaltung. Insgesamt 41 % aller Befragten nutzen eine Lern-App vor allem zur Prüfungsvorbereitung. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „Insgesamt 41 % aller Befragten nutzen eine Lern-App vor allem zur Prüfungsvorbereitung.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Nutzer der Bezahlversion, die sie vor allem zur Unterhaltung nutzen.",
-      "Bestimmen Sie den Anteil aller Befragten, die die kostenlose Version vor allem zur Unterhaltung nutzen.",
-      "Bestimmen Sie den Anteil aller Befragten, die eine Lern-App vor allem zur Unterhaltung nutzen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „Insgesamt 41 % aller Befragten nutzen eine Lern-App vor allem zur Prüfungsvorbereitung.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Nutzer der Bezahlversion, die sie vor allem zur Unterhaltung nutzen.",
+      "Bestimme den Anteil aller Befragten, die die kostenlose Version vor allem zur Unterhaltung nutzen.",
+      "Bestimme den Anteil aller Befragten, die eine Lern-App vor allem zur Unterhaltung nutzen."
     ],
     "antworten": [
       "{1:MC:~=A~B~C~D}",
@@ -3923,13 +3923,13 @@
     }
   },
   {
-    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 2.000 Buchungen. Ein Viertel der Buchungen ist eine Einzelzimmerbuchung. 16,25 % aller Buchungen sind Einzelzimmer ohne Verpflegung. 65 % der Doppelzimmerbuchungen sind mit Frühstück gebucht. 225 der Buchungen sind Doppelzimmer ohne Verpflegung. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein Doppelzimmer (D). Einzelzimmer gibt es mit Frühstück (F) oder ohne Verpflegung (N). Doppelzimmer gibt es mit Frühstück (F), mit Halbpension (H) oder ohne Verpflegung (N). Ausgewertet wurden 2.000 Buchungen. Ein Viertel der Buchungen ist eine Einzelzimmerbuchung. 16,25 % aller Buchungen sind Einzelzimmer ohne Verpflegung. 65 % der Doppelzimmerbuchungen sind mit Frühstück gebucht. 225 der Buchungen sind Doppelzimmer ohne Verpflegung. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „225 der Buchungen sind Doppelzimmer ohne Verpflegung.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Doppelzimmerbuchungen, die mit Halbpension gebucht sind.",
-      "Bestimmen Sie den Anteil aller Buchungen, die Einzelzimmer mit Frühstück sind.",
-      "Bestimmen Sie den Anteil aller Buchungen, die ohne Verpflegung gebucht sind."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „225 der Buchungen sind Doppelzimmer ohne Verpflegung.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Doppelzimmerbuchungen, die mit Halbpension gebucht sind.",
+      "Bestimme den Anteil aller Buchungen, die Einzelzimmer mit Frühstück sind.",
+      "Bestimme den Anteil aller Buchungen, die ohne Verpflegung gebucht sind."
     ],
     "antworten": [
       "{1:MC:~A~B~=C~D}",
@@ -4064,13 +4064,13 @@
     }
   },
   {
-    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 1.000 Fahrschüler. Vier Fünftel der im ersten Versuch durchgefallenen Fahrschüler bestehen im zweiten Versuch. 63 der Fahrschüler bestehen erst im dritten Versuch. 2,7 % aller Fahrschüler fallen dreimal durch. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder Fahrschüler hat höchstens drei Versuche. Eine Prüfung wird bestanden (B) oder nicht bestanden (N). Wer bestanden hat, tritt nicht mehr an. Ausgewertet wurden 1.000 Fahrschüler. Vier Fünftel der im ersten Versuch durchgefallenen Fahrschüler bestehen im zweiten Versuch. 63 der Fahrschüler bestehen erst im dritten Versuch. 2,7 % aller Fahrschüler fallen dreimal durch. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „2,7 % aller Fahrschüler fallen dreimal durch.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der auch im zweiten Versuch durchgefallenen Fahrschüler, die im dritten Versuch bestehen.",
-      "Bestimmen Sie den Anteil aller Fahrschüler, die erst im zweiten Versuch bestehen.",
-      "Bestimmen Sie den Anteil aller Fahrschüler, die mindestens einmal durchfallen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „2,7 % aller Fahrschüler fallen dreimal durch.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der auch im zweiten Versuch durchgefallenen Fahrschüler, die im dritten Versuch bestehen.",
+      "Bestimme den Anteil aller Fahrschüler, die erst im zweiten Versuch bestehen.",
+      "Bestimme den Anteil aller Fahrschüler, die mindestens einmal durchfallen."
     ],
     "antworten": [
       "{1:MC:~A~B~C~=D}",
@@ -4207,13 +4207,13 @@
     }
   },
   {
-    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 400 Mitglieder. 120 der Mitglieder sind Jugendliche. 7 % aller Mitglieder sind Kinder und trainieren nur in der Freizeit. 45 % der Jugendlichen trainieren nur in der Freizeit. Drei Viertel der Erwachsenen nehmen an Wettkämpfen teil. Insgesamt 29,5 % aller Mitglieder sind minderjährig und nehmen an Wettkämpfen teil. Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. Geben Sie Anteile als Dezimalzahl an.",
+    "einleitung": "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), Jugendliche (J) oder Erwachsene (A). Außerdem wurde erfasst, ob ein Mitglied an Wettkämpfen teilnimmt (W) oder nur in der Freizeit trainiert (F). Der Verein hat 400 Mitglieder. 120 der Mitglieder sind Jugendliche. 7 % aller Mitglieder sind Kinder und trainieren nur in der Freizeit. 45 % der Jugendlichen trainieren nur in der Freizeit. Drei Viertel der Erwachsenen nehmen an Wettkämpfen teil. Insgesamt 29,5 % aller Mitglieder sind minderjährig und nehmen an Wettkämpfen teil. Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. Gib Anteile als Dezimalzahl an.",
     "fragen": [
-      "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-      "Geben Sie an, wo der Anteil aus der Angabe „7 % aller Mitglieder sind Kinder und trainieren nur in der Freizeit.“ im Baumdiagramm steht.",
-      "Bestimmen Sie den Anteil der Kinder, die an Wettkämpfen teilnehmen.",
-      "Bestimmen Sie den Anteil aller Mitglieder, die Jugendliche sind und nur in der Freizeit trainieren.",
-      "Bestimmen Sie den Anteil aller Mitglieder, die an Wettkämpfen teilnehmen."
+      "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+      "Gib an, wo der Anteil aus der Angabe „7 % aller Mitglieder sind Kinder und trainieren nur in der Freizeit.“ im Baumdiagramm steht.",
+      "Bestimme den Anteil der Kinder, die an Wettkämpfen teilnehmen.",
+      "Bestimme den Anteil aller Mitglieder, die Jugendliche sind und nur in der Freizeit trainieren.",
+      "Bestimme den Anteil aller Mitglieder, die an Wettkämpfen teilnehmen."
     ],
     "antworten": [
       "{1:MC:~A~B~C~=D}",

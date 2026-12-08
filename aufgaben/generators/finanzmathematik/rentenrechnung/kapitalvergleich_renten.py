@@ -107,8 +107,8 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
         return Task(
             einleitung=intro,
             fragen=[
-                "Bestimmen Sie den Barwert von Angebot B.",
-                "Bestimmen Sie den Barwert von Angebot C.",
+                "Bestimme den Barwert von Angebot B.",
+                "Bestimme den Barwert von Angebot C.",
                 entscheidung,
             ],
             antworten=[

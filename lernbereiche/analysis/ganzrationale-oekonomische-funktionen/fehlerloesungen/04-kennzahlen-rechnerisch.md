@@ -14,7 +14,7 @@ G(x)&=-x^3+12x^2-98
 \end{align*}
 $$
 
-Die Kapazitätsgrenze beträgt 12 ME. Bestimmen Sie die gewinnmaximale Menge und den maximalen Gewinn.
+Die Kapazitätsgrenze beträgt 12 ME. Bestimme die gewinnmaximale Menge und den maximalen Gewinn.
 
 ## Fehlerhafte Lösung
 

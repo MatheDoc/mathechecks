@@ -163,7 +163,7 @@ def _create_task(rng, kontext: Kontext, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
         f"{kontext.prozess_text(nR, nZ, nE)}\n\n"
         f"Das Verflechtungsdiagramm und die Produktionsmatrizen ${name_rz}$ und "
         f"${name_ze}$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. "
-        f"Bestimmen Sie die fehlenden Werte.\n\n"
+        f"Bestimme die fehlenden Werte.\n\n"
         f"$$\n"
         f"{name_rz} = \\begin{{pmatrix}} {rz_tex} \\end{{pmatrix}}, \\quad "
         f"{name_ze} = \\begin{{pmatrix}} {ze_tex} \\end{{pmatrix}}\n"
@@ -184,7 +184,7 @@ def _create_task(rng, kontext: Kontext, nR, nZ, nE, rz, ze, nz_rz, nz_ze):
         # Ein fehlender Pfeil (Eintrag 0) ist eine typische Stolperstelle
         i, j = rng.choice(nullen) if nullen and rng.random() < 0.35 else rng.choice(frei)
         fragen.append(
-            f"Bestimmen Sie, wie viele ME von {inp.name(i)} für die Herstellung "
+            f"Bestimme, wie viele ME von {inp.name(i)} für die Herstellung "
             f"von 1 ME von {out.name(j)} benötigt werden."
         )
         antworten.append(f"{{1:NUMERICAL:={mat[i][j]}:0}}")

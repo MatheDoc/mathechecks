@@ -145,22 +145,22 @@ class EreignisseBeschreibenGenerator(TaskGenerator):
             antworten: list[str] = []
             for richtung, key in zip(_RICHTUNGEN, rng.sample(_GEFRAGT, len(_RICHTUNGEN))):
                 if richtung == "text_menge":
-                    fragen.append(f"Geben Sie das Ereignis „{text(key)[:-1]}“ in aufzählender Mengenschreibweise an.")
+                    fragen.append(f"Gib das Ereignis „{text(key)[:-1]}“ in aufzählender Mengenschreibweise an.")
                     antworten.append(optionen(key, lambda k: f"${menge(k)}$"))
                 elif richtung == "text_symbol":
-                    fragen.append(f"Geben Sie das Ereignis „{text(key)[:-1]}“ in symbolischer Schreibweise an.")
+                    fragen.append(f"Gib das Ereignis „{text(key)[:-1]}“ in symbolischer Schreibweise an.")
                     antworten.append(optionen(key, lambda k: f"${symbol(k)}$"))
                 elif richtung == "symbol_menge":
-                    fragen.append(f"Geben Sie das Ereignis ${symbol(key, True)}$ in aufzählender Mengenschreibweise an.")
+                    fragen.append(f"Gib das Ereignis ${symbol(key, True)}$ in aufzählender Mengenschreibweise an.")
                     antworten.append(optionen(key, lambda k: f"${menge(k)}$"))
                 elif richtung == "symbol_text":
-                    fragen.append(f"Beschreiben Sie das Ereignis ${symbol(key, True)}$ textuell.")
+                    fragen.append(f"Beschreibe das Ereignis ${symbol(key, True)}$ textuell.")
                     antworten.append(optionen(key, text))
                 elif richtung == "menge_symbol":
-                    fragen.append(f"Geben Sie das Ereignis ${menge(key)}$ in symbolischer Schreibweise an.")
+                    fragen.append(f"Gib das Ereignis ${menge(key)}$ in symbolischer Schreibweise an.")
                     antworten.append(optionen(key, lambda k: f"${symbol(k)}$"))
                 else:
-                    fragen.append(f"Beschreiben Sie das Ereignis ${menge(key)}$ textuell.")
+                    fragen.append(f"Beschreibe das Ereignis ${menge(key)}$ textuell.")
                     antworten.append(optionen(key, text))
 
             einleitung = (

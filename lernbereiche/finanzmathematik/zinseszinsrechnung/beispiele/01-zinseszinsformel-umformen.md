@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/beispiele/01-zinseszinsformel-umformen.html
 ---
-Ein Kapital wird jährlich mit Zinseszins verzinst. Bestimmen Sie jeweils die gesuchte Größe.
+Ein Kapital wird jährlich mit Zinseszins verzinst. Bestimme jeweils die gesuchte Größe.
 
 a) $K_0 = 8\,000$ €, $p = 3\,\%$, $n = 6$. Gesucht: $K_n$.
 
@@ -18,7 +18,7 @@ Aus dem Zinssatz wird der Zinsfaktor gebildet: $q = 1 + \frac{p}{100}$. Für $p 
 
 **Lösung zu a): Endkapital**
 
-$$K_6 = 8\,000 \cdot 1{,}03^6 = 8\,000 \cdot 1{,}1941 \approx 9\,552{,}42\,\text{€}$$
+$$K_6 = 8\,000 \cdot 1{,}03^6 = 8\,000 \cdot 1{,}194052 \approx 9\,552{,}42\,\text{€}$$
 
 **Lösung zu b): Anfangskapital**
 
@@ -26,8 +26,8 @@ Alle bekannten Werte werden eingesetzt, dann wird nach $K_0$ aufgelöst:
 
 $$\begin{aligned}
 12\,000 &= K_0 \cdot 1{,}025^{10} \\
-12\,000 &= K_0 \cdot 1{,}2801 \\
-K_0 &= \frac{12\,000}{1{,}2801} \approx 9\,374{,}38\,\text{€}
+12\,000 &= K_0 \cdot 1{,}280085 \\
+K_0 &= \frac{12\,000}{1{,}280085} \approx 9\,374{,}38\,\text{€}
 \end{aligned}$$
 
 **Lösung zu c): Zinssatz**

@@ -77,7 +77,7 @@ def _build_intro(given_expressions: list[str], satz: str = "") -> str:
     return (
         prefix
         + f"{equations}"
-        + "Geben Sie die Koeffizienten der gesuchten Funktionen an."
+        + "Gib die Koeffizienten der gesuchten Funktionen an."
     )
 
 
@@ -340,17 +340,17 @@ def _kennzahlen_items(
     e_max = price * capacity
 
     items = {
-        "preis": ("Bestimmen Sie den Marktpreis.", _num_tol(price, tolerance=0.2*y_tol/x_tol)),
-        "x_gs": ("Bestimmen Sie die Gewinnschwelle.", _num_tol(x_break_even_low, tolerance=x_tol)),
-        "k_f": ("Bestimmen Sie die Fixkosten.", _num_tol(k0, tolerance=y_tol)),
-        "g_max": ("Bestimmen Sie den maximalen Gewinn.", _num_tol(g_max, tolerance=y_tol)),
-        "x_gg": ("Bestimmen Sie die Gewinngrenze.", _num_tol(x_break_even_high, tolerance=x_tol)),
+        "preis": ("Bestimme den Marktpreis.", _num_tol(price, tolerance=0.2*y_tol/x_tol)),
+        "x_gs": ("Bestimme die Gewinnschwelle.", _num_tol(x_break_even_low, tolerance=x_tol)),
+        "k_f": ("Bestimme die Fixkosten.", _num_tol(k0, tolerance=y_tol)),
+        "g_max": ("Bestimme den maximalen Gewinn.", _num_tol(g_max, tolerance=y_tol)),
+        "x_gg": ("Bestimme die Gewinngrenze.", _num_tol(x_break_even_high, tolerance=x_tol)),
         "x_w": (
-            "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+            "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
             _num_tol(x_wende, tolerance=2*x_tol),
         ),
-        "e_max": ("Bestimmen Sie den maximalen Erlös.", _num_tol(e_max, tolerance=y_tol)),
-        "x_gmax": ("Bestimmen Sie die gewinnmaximale Menge.", _num_tol(x_gain_max, tolerance=x_tol)),
+        "e_max": ("Bestimme den maximalen Erlös.", _num_tol(e_max, tolerance=y_tol)),
+        "x_gmax": ("Bestimme die gewinnmaximale Menge.", _num_tol(x_gain_max, tolerance=x_tol)),
     }
     return items
 
@@ -394,20 +394,20 @@ def _e2k3_kennzahlen_items(
     p_höchst = a1
 
     items = {
-        "g_max": ("Bestimmen Sie den maximalen Gewinn.", _num_tol(g_max, tolerance=y_tol)),
-        "x_gs": ("Bestimmen Sie die Gewinnschwelle.", _num_tol(x_break_even_low, tolerance=x_tol)),
-        "x_emax": ("Bestimmen Sie die erlösmaximale Menge.", _num_tol(x_erlös_max, tolerance=x_tol)),
-        "s_m": ("Bestimmen Sie die Sättigungsmenge.", _num_tol(x_sättigung, tolerance=x_tol)),
-        "e_max": ("Bestimmen Sie den maximalen Erlös.", _num_tol(e_max, tolerance=y_tol)),
-        "p_gmax": ("Bestimmen Sie den gewinnmaximalen Verkaufspreis.", _num_tol(p_gain_max, tolerance=y_tol)),
-        "x_gg": ("Bestimmen Sie die Gewinngrenze.", _num_tol(x_break_even_high, tolerance=x_tol)),
+        "g_max": ("Bestimme den maximalen Gewinn.", _num_tol(g_max, tolerance=y_tol)),
+        "x_gs": ("Bestimme die Gewinnschwelle.", _num_tol(x_break_even_low, tolerance=x_tol)),
+        "x_emax": ("Bestimme die erlösmaximale Menge.", _num_tol(x_erlös_max, tolerance=x_tol)),
+        "s_m": ("Bestimme die Sättigungsmenge.", _num_tol(x_sättigung, tolerance=x_tol)),
+        "e_max": ("Bestimme den maximalen Erlös.", _num_tol(e_max, tolerance=y_tol)),
+        "p_gmax": ("Bestimme den gewinnmaximalen Verkaufspreis.", _num_tol(p_gain_max, tolerance=y_tol)),
+        "x_gg": ("Bestimme die Gewinngrenze.", _num_tol(x_break_even_high, tolerance=x_tol)),
         "x_w": (
-            "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+            "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
             _num_tol(x_wende, tolerance=x_tol),
         ),
-        "x_gmax": ("Bestimmen Sie die gewinnmaximale Menge.", _num_tol(x_gain_max, tolerance=x_tol)),
-        "p_h": ("Bestimmen Sie den Höchstpreis.", _num_tol(p_höchst, tolerance=y_tol)),
-        "k_f": ("Bestimmen Sie die Fixkosten.", _num_tol(k0, tolerance=y_tol)),
+        "x_gmax": ("Bestimme die gewinnmaximale Menge.", _num_tol(x_gain_max, tolerance=x_tol)),
+        "p_h": ("Bestimme den Höchstpreis.", _num_tol(p_höchst, tolerance=y_tol)),
+        "k_f": ("Bestimme die Fixkosten.", _num_tol(k0, tolerance=y_tol)),
     }
     return items
 

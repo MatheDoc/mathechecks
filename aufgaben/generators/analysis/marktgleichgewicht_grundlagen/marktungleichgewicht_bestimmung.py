@@ -80,8 +80,8 @@ class MarketEquilibriumUngleichgewichtBestimmungGenerator(TaskGenerator):
                         f"{szenarien[index].preis_festgelegt(_fmt_number(market_price, max_decimals=0))}"
                     ),
                     fragen=[
-                        "Geben Sie die Marktsituation an.",
-                        "Bestimmen Sie (auf 2 NKS gerundet) den Nachfrage- oder Angebotsüberschuss.",
+                        "Gib die Marktsituation an.",
+                        "Bestimme (auf 2 NKS gerundet) den Nachfrage- oder Angebotsüberschuss.",
                     ],
                     antworten=[
                         mc_answer,

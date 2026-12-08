@@ -20,14 +20,14 @@ Hier können später längere Aufgaben stehen, in denen Ableitungen nicht nur be
 
 ### Bewegungen deuten
 
-- Eine Wegfunktion beschreibt eine Fahrt. Erklären Sie, warum die Stelle mit der größten Steigung im Weg-Zeit-Diagramm nicht einfach durch Ablesen des höchsten Wegwertes bestimmt werden kann.
-- Vergleichen Sie zwei Fahrten mit unterschiedlichen Wegfunktionen. Entscheiden Sie, bei welcher Fahrt die stärkste Beschleunigung auftritt, und begründen Sie Ihre Entscheidung mit der zweiten Ableitung.
+- Eine Wegfunktion beschreibt eine Fahrt. Erkläre, warum die Stelle mit der größten Steigung im Weg-Zeit-Diagramm nicht einfach durch Ablesen des höchsten Wegwertes bestimmt werden kann.
+- Vergleiche zwei Fahrten mit unterschiedlichen Wegfunktionen. Entscheide, bei welcher Fahrt die stärkste Beschleunigung auftritt, und begründe deine Entscheidung mit der zweiten Ableitung.
 
 ### Eigenschaften begründen
 
-- Eine Funktion hat an einer Stelle die Ableitung $0$. Untersuchen Sie, welche weiteren Informationen nötig sind, um zwischen Hochpunkt, Tiefpunkt und Sattelpunkt zu unterscheiden.
-- Begründen Sie an einem Beispiel, warum dieselben Nullstellen der ersten Ableitung noch nicht denselben Funktionsverlauf bedeuten.
+- Eine Funktion hat an einer Stelle die Ableitung $0$. Untersuche, welche weiteren Informationen nötig sind, um zwischen Hochpunkt, Tiefpunkt und Sattelpunkt zu unterscheiden.
+- Begründe an einem Beispiel, warum dieselben Nullstellen der ersten Ableitung noch nicht denselben Funktionsverlauf bedeuten.
 
 ### Modellkritik
 
-- Eine ganzrationale Funktion beschreibt eine reale Situation nur auf einem begrenzten Intervall sinnvoll. Diskutieren Sie, welche Aussagen innerhalb des Modells sinnvoll sind und welche nicht.
+- Eine ganzrationale Funktion beschreibt eine reale Situation nur auf einem begrenzten Intervall sinnvoll. Diskutiere, welche Aussagen innerhalb des Modells sinnvoll sind und welche nicht.

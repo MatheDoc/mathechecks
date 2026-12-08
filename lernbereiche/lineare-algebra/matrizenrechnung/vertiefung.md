@@ -20,14 +20,14 @@ Hier können später längere Aufgaben stehen, in denen Rechenoperationen mit Ma
 
 ### Rechenregeln verstehen
 
-- Erklären Sie an einem Anwendungsbeispiel, warum bei Matrizen im Allgemeinen $A \cdot B \neq B \cdot A$ gilt.
-- Zwei Matrizen können multipliziert werden, zwei andere nicht. Begründen Sie jeweils mit den Dimensionen, warum das so ist.
+- Erkläre an einem Anwendungsbeispiel, warum bei Matrizen im Allgemeinen $A \cdot B \neq B \cdot A$ gilt.
+- Zwei Matrizen können multipliziert werden, zwei andere nicht. Begründe jeweils mit den Dimensionen, warum das so ist.
 
 ### Anwendungen deuten
 
-- Eine Matrix beschreibt einen Bildfilter oder einen Produktionsschritt. Erläutern Sie, was die einzelnen Einträge in diesem Kontext bedeuten.
-- Vergleichen Sie die Wirkung einer Addition und einer Multiplikation von Matrizen in einer konkreten Anwendung.
+- Eine Matrix beschreibt einen Bildfilter oder einen Produktionsschritt. Erläutere, was die einzelnen Einträge in diesem Kontext bedeuten.
+- Vergleiche die Wirkung einer Addition und einer Multiplikation von Matrizen in einer konkreten Anwendung.
 
 ### Mehrschrittige Prozesse modellieren
 
-- Beschreiben Sie, wie mehrere hintereinandergeschaltete Operationen mit Matrizen zusammengefasst werden können, und interpretieren Sie das Ergebnis inhaltlich.
+- Beschreibe, wie mehrere hintereinandergeschaltete Operationen mit Matrizen zusammengefasst werden können, und interpretiere das Ergebnis inhaltlich.

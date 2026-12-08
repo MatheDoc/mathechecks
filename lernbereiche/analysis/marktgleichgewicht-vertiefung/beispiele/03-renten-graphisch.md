@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/marktgleichgewicht-vertiefung/beispiele/03-renten-graphisch.html
 ---
-Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunktion $p_A$ eines Marktes ($x$ in ME, $p$ in GE/ME). Bestimmen Sie anhand des Diagramms
+Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunktion $p_A$ eines Marktes ($x$ in ME, $p$ in GE/ME). Bestimme anhand des Diagramms
 
 1. den Ausdruck, der die Konsumentenrente angibt,
 2. die ökonomische Bedeutung von $10\cdot 15-\int_0^{10}p_A(x)\,dx$,

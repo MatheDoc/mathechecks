@@ -2,12 +2,12 @@
   {
     "einleitung": "Ein Würfel wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Augenzahl ist eine Primzahl.</li><li>$B$: Die Augenzahl ist größer als 2.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Augenzahl ist eine Primzahl oder größer als 2“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Augenzahl ist keine Primzahl oder höchstens 2“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $A\\cap\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 2, 3, 5 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 3, 4, 5, 6 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Augenzahl ist eine Primzahl oder größer als 2“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Augenzahl ist keine Primzahl oder höchstens 2“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $A\\cap\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 2, 3, 5 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 3, 4, 5, 6 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~=$\\lbrace 2, 3, 4, 5, 6 \\rbrace$~$\\lbrace 2 \\rbrace$~$\\lbrace 1, 2 \\rbrace$~$\\lbrace 1, 2, 4, 6 \\rbrace$}",
@@ -21,12 +21,12 @@
   {
     "einleitung": "Ein Oktaeder mit den Zahlen 1 bis 8 wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die geworfene Zahl ist durch 3 teilbar.</li><li>$B$: Die geworfene Zahl ist gerade.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die geworfene Zahl ist durch 3 teilbar und ungerade“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die geworfene Zahl ist nicht durch 3 teilbar und gerade“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cap B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $A\\cup\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 2, 4, 5, 6, 7, 8 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 2, 3, 4, 6, 8 \\rbrace$ textuell."
+      "Gib das Ereignis „Die geworfene Zahl ist durch 3 teilbar und ungerade“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die geworfene Zahl ist nicht durch 3 teilbar und gerade“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cap B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $A\\cup\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 2, 4, 5, 6, 7, 8 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 2, 3, 4, 6, 8 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~=$\\lbrace 3 \\rbrace$~$\\lbrace 1, 3, 5, 6, 7 \\rbrace$~$\\lbrace 1, 2, 4, 5, 7, 8 \\rbrace$~$\\lbrace 1, 2, 3, 4, 5, 7, 8 \\rbrace$}",
@@ -40,12 +40,12 @@
   {
     "einleitung": "Ein Glücksrad mit zehn gleich großen Feldern, nummeriert von 1 bis 10, wird einmal gedreht. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die angezeigte Zahl ist eine Quadratzahl.</li><li>$B$: Die angezeigte Zahl ist gerade.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist entweder eine Quadratzahl oder gerade, aber nicht beides“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist eine Quadratzahl oder gerade“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A}\\cup B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A}\\cap B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 2, 3, 5, 6, 7, 8, 9, 10 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 3, 5, 7 \\rbrace$ textuell."
+      "Gib das Ereignis „Die angezeigte Zahl ist entweder eine Quadratzahl oder gerade, aber nicht beides“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die angezeigte Zahl ist eine Quadratzahl oder gerade“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A}\\cup B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A}\\cap B$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 2, 3, 5, 6, 7, 8, 9, 10 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 3, 5, 7 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 3, 5, 7 \\rbrace$~$\\lbrace 1, 9 \\rbrace$~=$\\lbrace 1, 2, 6, 8, 9, 10 \\rbrace$~$\\lbrace 1, 3, 4, 5, 7, 9 \\rbrace$}",
@@ -59,12 +59,12 @@
   {
     "einleitung": "Aus einer Lostrommel mit zwölf Losen, nummeriert von 1 bis 12, wird ein Los gezogen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Losnummer ist gerade.</li><li>$B$: Die Losnummer ist durch 3 teilbar.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Losnummer ist weder gerade noch durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Losnummer ist ungerade“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cup B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A}\\cup B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 6, 12 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 3, 9 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Losnummer ist weder gerade noch durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Losnummer ist ungerade“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cup B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A}\\cup B$ textuell.",
+      "Gib das Ereignis $\\lbrace 6, 12 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 3, 9 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 \\rbrace$~$\\lbrace 3, 9 \\rbrace$~$\\lbrace 1, 3, 5, 6, 7, 9, 11, 12 \\rbrace$~=$\\lbrace 1, 5, 7, 11 \\rbrace$}",
@@ -78,12 +78,12 @@
   {
     "einleitung": "Aus neun Karten mit den Zahlen 1 bis 9 wird zufällig eine Karte gezogen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Zahl auf der Karte ist eine Quadratzahl.</li><li>$B$: Die Zahl auf der Karte ist durch 3 teilbar.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Zahl auf der Karte ist nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Zahl auf der Karte ist keine Quadratzahl oder durch 3 teilbar“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $(A\\cap\\overline{B})\\cup(\\overline{A}\\cap B)$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A\\cap B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 2, 4, 5, 7, 8, 9 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 9 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Zahl auf der Karte ist nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Zahl auf der Karte ist keine Quadratzahl oder durch 3 teilbar“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $(A\\cap\\overline{B})\\cup(\\overline{A}\\cap B)$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A\\cap B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 2, 4, 5, 7, 8, 9 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 9 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 2, 5, 7, 8 \\rbrace$~$\\lbrace 2, 3, 5, 6, 7, 8 \\rbrace$~$\\lbrace 9 \\rbrace$~=$\\lbrace 1, 2, 4, 5, 7, 8 \\rbrace$}",
@@ -97,12 +97,12 @@
   {
     "einleitung": "Ein Dodekaeder mit den Zahlen 1 bis 12 wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die geworfene Zahl ist kleiner als 5.</li><li>$B$: Die geworfene Zahl ist durch 3 teilbar.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die geworfene Zahl ist mindestens 5 oder nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die geworfene Zahl ist entweder kleiner als 5 oder durch 3 teilbar, aber nicht beides“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A}\\cap B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2, 3, 4, 6, 9, 12 \\rbrace$ textuell."
+      "Gib das Ereignis „Die geworfene Zahl ist mindestens 5 oder nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die geworfene Zahl ist entweder kleiner als 5 oder durch 3 teilbar, aber nicht beides“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A}\\cap B$ textuell.",
+      "Gib das Ereignis $\\lbrace 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2, 3, 4, 6, 9, 12 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~=$\\lbrace 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$~$\\lbrace 3, 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$~$\\lbrace 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$~$\\lbrace 1, 2, 3, 4, 5, 7, 8, 10, 11 \\rbrace$}",
@@ -116,12 +116,12 @@
   {
     "einleitung": "Ein Glücksrad mit sieben gleich großen Feldern, nummeriert von 1 bis 7, wird einmal gedreht. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die angezeigte Zahl ist kleiner als 4.</li><li>$B$: Die angezeigte Zahl ist durch 3 teilbar.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist kleiner als 4 und nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist mindestens 4 und durch 3 teilbar“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A}\\cap\\overline{B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 4, 5, 6, 7 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2, 3, 4, 5, 7 \\rbrace$ textuell."
+      "Gib das Ereignis „Die angezeigte Zahl ist kleiner als 4 und nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die angezeigte Zahl ist mindestens 4 und durch 3 teilbar“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A}\\cap\\overline{B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 4, 5, 6, 7 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2, 3, 4, 5, 7 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 3, 4, 5, 6, 7 \\rbrace$~=$\\lbrace 1, 2 \\rbrace$~$\\lbrace 1, 2, 4, 5, 6, 7 \\rbrace$~$\\lbrace 4, 5, 6, 7 \\rbrace$}",
@@ -135,12 +135,12 @@
   {
     "einleitung": "Ein Würfel wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Augenzahl ist durch 3 teilbar.</li><li>$B$: Die Augenzahl ist eine Primzahl.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Augenzahl ist nicht durch 3 teilbar oder keine Primzahl“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Augenzahl ist entweder durch 3 teilbar oder eine Primzahl, aber nicht beides“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A}\\cap B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $A\\cap\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 2, 4, 5 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2, 3, 4, 5 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Augenzahl ist nicht durch 3 teilbar oder keine Primzahl“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Augenzahl ist entweder durch 3 teilbar oder eine Primzahl, aber nicht beides“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A}\\cap B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $A\\cap\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 2, 4, 5 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2, 3, 4, 5 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 6 \\rbrace$~$\\lbrace 1, 2, 4, 5 \\rbrace$~=$\\lbrace 1, 2, 4, 5, 6 \\rbrace$~$\\lbrace 2, 5 \\rbrace$}",
@@ -154,12 +154,12 @@
   {
     "einleitung": "Aus einer Urne mit elf Kugeln, nummeriert von 1 bis 11, wird eine Kugel gezogen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Nummer der Kugel ist kleiner als 6.</li><li>$B$: Die Nummer der Kugel ist eine Quadratzahl.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Nummer der Kugel ist keine Quadratzahl“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Nummer der Kugel ist entweder kleiner als 6 oder eine Quadratzahl, aber nicht beides“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $A\\cup B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 2, 3, 5 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 6, 7, 8, 10, 11 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Nummer der Kugel ist keine Quadratzahl“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Nummer der Kugel ist entweder kleiner als 6 oder eine Quadratzahl, aber nicht beides“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $A\\cup B$ textuell.",
+      "Gib das Ereignis $\\lbrace 2, 3, 5 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 6, 7, 8, 10, 11 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 2, 3, 5, 6, 7, 8, 9, 10, 11 \\rbrace$~=$\\lbrace 2, 3, 5, 6, 7, 8, 10, 11 \\rbrace$~$\\lbrace 1, 2, 3, 4, 5, 9 \\rbrace$~$\\lbrace 1, 4, 6, 7, 8, 9, 10, 11 \\rbrace$}",
@@ -173,12 +173,12 @@
   {
     "einleitung": "Ein Oktaeder mit den Zahlen 1 bis 8 wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die geworfene Zahl ist eine Primzahl.</li><li>$B$: Die geworfene Zahl ist gerade.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die geworfene Zahl ist ungerade“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die geworfene Zahl ist eine Primzahl und ungerade“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $A\\cap B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 3, 4, 5, 6, 7, 8 \\rbrace$ textuell."
+      "Gib das Ereignis „Die geworfene Zahl ist ungerade“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die geworfene Zahl ist eine Primzahl und ungerade“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $A\\cap B$ textuell.",
+      "Gib das Ereignis $\\lbrace 1 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 3, 4, 5, 6, 7, 8 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 3, 4, 5, 6, 7, 8 \\rbrace$~$\\lbrace 4, 6, 8 \\rbrace$~$\\lbrace 3, 5, 7 \\rbrace$~=$\\lbrace 1, 3, 5, 7 \\rbrace$}",
@@ -192,12 +192,12 @@
   {
     "einleitung": "Ein Würfel wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Augenzahl ist größer als 2.</li><li>$B$: Die Augenzahl ist gerade.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Augenzahl ist größer als 2 und gerade“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Augenzahl ist größer als 2 oder gerade“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A}\\cap B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A}\\cap\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 3, 4, 5, 6 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 3, 5 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Augenzahl ist größer als 2 und gerade“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Augenzahl ist größer als 2 oder gerade“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A}\\cap B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A}\\cap\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 3, 4, 5, 6 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 3, 5 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 2, 3, 5 \\rbrace$~$\\lbrace 1 \\rbrace$~=$\\lbrace 4, 6 \\rbrace$~$\\lbrace 2, 3, 4, 5, 6 \\rbrace$}",
@@ -211,12 +211,12 @@
   {
     "einleitung": "Ein Oktaeder mit den Zahlen 1 bis 8 wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die geworfene Zahl ist eine Primzahl.</li><li>$B$: Die geworfene Zahl ist kleiner als 5.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die geworfene Zahl ist keine Primzahl oder kleiner als 5“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die geworfene Zahl ist keine Primzahl oder mindestens 5“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cap B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 5, 7 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2, 3, 4, 5, 7 \\rbrace$ textuell."
+      "Gib das Ereignis „Die geworfene Zahl ist keine Primzahl oder kleiner als 5“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die geworfene Zahl ist keine Primzahl oder mindestens 5“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cap B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 5, 7 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2, 3, 4, 5, 7 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~=$\\lbrace 1, 2, 3, 4, 6, 8 \\rbrace$~$\\lbrace 1, 4 \\rbrace$~$\\lbrace 1, 4, 6, 8 \\rbrace$~$\\lbrace 1, 4, 5, 7 \\rbrace$}",
@@ -230,12 +230,12 @@
   {
     "einleitung": "Ein Glücksrad mit zehn gleich großen Feldern, nummeriert von 1 bis 10, wird einmal gedreht. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die angezeigte Zahl ist kleiner als 4.</li><li>$B$: Die angezeigte Zahl ist eine Primzahl.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist mindestens 4 und eine Primzahl“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist keine Primzahl“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A\\cup B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A}\\cup B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 4, 5, 6, 7, 8, 9, 10 \\rbrace$ textuell."
+      "Gib das Ereignis „Die angezeigte Zahl ist mindestens 4 und eine Primzahl“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die angezeigte Zahl ist keine Primzahl“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A\\cup B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A}\\cup B$ textuell.",
+      "Gib das Ereignis $\\lbrace 1 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 4, 5, 6, 7, 8, 9, 10 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 2, 3 \\rbrace$~=$\\lbrace 5, 7 \\rbrace$~$\\lbrace 1, 4, 5, 6, 7, 8, 9, 10 \\rbrace$~$\\lbrace 1, 2, 3, 4, 6, 8, 9, 10 \\rbrace$}",
@@ -249,12 +249,12 @@
   {
     "einleitung": "Aus einer Lostrommel mit zwölf Losen, nummeriert von 1 bis 12, wird ein Los gezogen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Losnummer ist gerade.</li><li>$B$: Die Losnummer ist durch 3 teilbar.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Losnummer ist ungerade oder nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Losnummer ist ungerade oder durch 3 teilbar“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cup B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2, 4, 5, 7, 8, 10, 11 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Losnummer ist ungerade oder nicht durch 3 teilbar“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Losnummer ist ungerade oder durch 3 teilbar“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cup B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2, 4, 5, 7, 8, 10, 11 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~=$\\lbrace 1, 2, 3, 4, 5, 7, 8, 9, 10, 11 \\rbrace$~$\\lbrace 1, 2, 4, 5, 7, 8, 10, 11 \\rbrace$~$\\lbrace 2, 4, 8, 10 \\rbrace$~$\\lbrace 1, 2, 4, 5, 6, 7, 8, 10, 11, 12 \\rbrace$}",
@@ -268,12 +268,12 @@
   {
     "einleitung": "Aus neun Karten mit den Zahlen 1 bis 9 wird zufällig eine Karte gezogen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Zahl auf der Karte ist eine Quadratzahl.</li><li>$B$: Die Zahl auf der Karte ist kleiner als 6.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Zahl auf der Karte ist keine Quadratzahl oder mindestens 6“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Zahl auf der Karte ist mindestens 6“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A\\cup B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $A\\cap B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 9 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 2, 3, 5, 6, 7, 8 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Zahl auf der Karte ist keine Quadratzahl oder mindestens 6“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Zahl auf der Karte ist mindestens 6“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A\\cup B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $A\\cap B$ textuell.",
+      "Gib das Ereignis $\\lbrace 9 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 2, 3, 5, 6, 7, 8 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 4, 6, 7, 8, 9 \\rbrace$~$\\lbrace 9 \\rbrace$~$\\lbrace 6, 7, 8, 9 \\rbrace$~=$\\lbrace 2, 3, 5, 6, 7, 8, 9 \\rbrace$}",
@@ -287,12 +287,12 @@
   {
     "einleitung": "Ein Dodekaeder mit den Zahlen 1 bis 12 wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die geworfene Zahl ist eine Primzahl.</li><li>$B$: Die geworfene Zahl ist größer als 6.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die geworfene Zahl ist eine Primzahl und höchstens 6“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die geworfene Zahl ist weder eine Primzahl noch größer als 6“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cup B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A\\cap B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 7, 11 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2, 3, 4, 5, 6 \\rbrace$ textuell."
+      "Gib das Ereignis „Die geworfene Zahl ist eine Primzahl und höchstens 6“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die geworfene Zahl ist weder eine Primzahl noch größer als 6“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cup B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A\\cap B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 7, 11 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2, 3, 4, 5, 6 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 2, 3, 4, 5, 6, 7, 11 \\rbrace$~$\\lbrace 1, 2, 3, 4, 5, 6, 8, 9, 10, 12 \\rbrace$~$\\lbrace 1, 2, 3, 4, 5, 6 \\rbrace$~=$\\lbrace 2, 3, 5 \\rbrace$}",
@@ -306,12 +306,12 @@
   {
     "einleitung": "Ein Glücksrad mit sieben gleich großen Feldern, nummeriert von 1 bis 7, wird einmal gedreht. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die angezeigte Zahl ist durch 3 teilbar.</li><li>$B$: Die angezeigte Zahl ist kleiner als 4.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist entweder durch 3 teilbar oder kleiner als 4, aber nicht beides“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die angezeigte Zahl ist nicht durch 3 teilbar oder mindestens 4“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $A\\cup B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 3 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2 \\rbrace$ textuell."
+      "Gib das Ereignis „Die angezeigte Zahl ist entweder durch 3 teilbar oder kleiner als 4, aber nicht beides“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die angezeigte Zahl ist nicht durch 3 teilbar oder mindestens 4“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $A\\cup B$ textuell.",
+      "Gib das Ereignis $\\lbrace 3 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 2 \\rbrace$~$\\lbrace 1, 2, 3, 6 \\rbrace$~$\\lbrace 4, 5, 6, 7 \\rbrace$~=$\\lbrace 1, 2, 6 \\rbrace$}",
@@ -325,12 +325,12 @@
   {
     "einleitung": "Ein Würfel wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Augenzahl ist eine Primzahl.</li><li>$B$: Die Augenzahl ist kleiner als 4.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Augenzahl ist keine Primzahl und kleiner als 4“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Augenzahl ist eine Primzahl oder kleiner als 4“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 4, 6 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 4, 6 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Augenzahl ist keine Primzahl und kleiner als 4“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Augenzahl ist eine Primzahl oder kleiner als 4“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $A\\cup\\overline{B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 4, 6 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 4, 6 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 2, 3, 4, 6 \\rbrace$~$\\lbrace 5 \\rbrace$~=$\\lbrace 1 \\rbrace$~$\\lbrace 2, 3 \\rbrace$}",
@@ -344,12 +344,12 @@
   {
     "einleitung": "Aus einer Urne mit elf Kugeln, nummeriert von 1 bis 11, wird eine Kugel gezogen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die Nummer der Kugel ist eine Quadratzahl.</li><li>$B$: Die Nummer der Kugel ist kleiner als 4.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die Nummer der Kugel ist eine Quadratzahl oder kleiner als 4“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die Nummer der Kugel ist keine Quadratzahl und kleiner als 4“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A\\cup B}$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{A}\\cup B$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 4, 5, 6, 7, 8, 9, 10, 11 \\rbrace$ textuell."
+      "Gib das Ereignis „Die Nummer der Kugel ist eine Quadratzahl oder kleiner als 4“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die Nummer der Kugel ist keine Quadratzahl und kleiner als 4“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A\\cup B}$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{A}\\cup B$ textuell.",
+      "Gib das Ereignis $\\lbrace 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 4, 5, 6, 7, 8, 9, 10, 11 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 2, 3, 4, 9 \\rbrace$~$\\lbrace 2, 3 \\rbrace$~$\\lbrace 2, 3, 5, 6, 7, 8, 10, 11 \\rbrace$~=$\\lbrace 1, 2, 3, 4, 9 \\rbrace$}",
@@ -363,12 +363,12 @@
   {
     "einleitung": "Ein Oktaeder mit den Zahlen 1 bis 8 wird einmal geworfen. Die Ergebnismenge lautet $\\Omega=\\lbrace 1, 2, 3, 4, 5, 6, 7, 8 \\rbrace$. Wir betrachten die Ereignisse:<ul><li>$A$: Die geworfene Zahl ist durch 3 teilbar.</li><li>$B$: Die geworfene Zahl ist größer als 4.</li></ul>",
     "fragen": [
-      "Geben Sie das Ereignis „Die geworfene Zahl ist durch 3 teilbar und größer als 4“ in aufzählender Mengenschreibweise an.",
-      "Geben Sie das Ereignis „Die geworfene Zahl ist durch 3 teilbar oder größer als 4“ in symbolischer Schreibweise an.",
-      "Geben Sie das Ereignis $\\overline{A}\\cap B$ in aufzählender Mengenschreibweise an.",
-      "Beschreiben Sie das Ereignis $\\overline{B}$ textuell.",
-      "Geben Sie das Ereignis $\\lbrace 1, 2, 4 \\rbrace$ in symbolischer Schreibweise an.",
-      "Beschreiben Sie das Ereignis $\\lbrace 1, 2, 3, 4, 5, 7, 8 \\rbrace$ textuell."
+      "Gib das Ereignis „Die geworfene Zahl ist durch 3 teilbar und größer als 4“ in aufzählender Mengenschreibweise an.",
+      "Gib das Ereignis „Die geworfene Zahl ist durch 3 teilbar oder größer als 4“ in symbolischer Schreibweise an.",
+      "Gib das Ereignis $\\overline{A}\\cap B$ in aufzählender Mengenschreibweise an.",
+      "Beschreibe das Ereignis $\\overline{B}$ textuell.",
+      "Gib das Ereignis $\\lbrace 1, 2, 4 \\rbrace$ in symbolischer Schreibweise an.",
+      "Beschreibe das Ereignis $\\lbrace 1, 2, 3, 4, 5, 7, 8 \\rbrace$ textuell."
     ],
     "antworten": [
       "{1:MC:~$\\lbrace 1, 2, 3, 4, 6 \\rbrace$~$\\lbrace 3, 5, 7, 8 \\rbrace$~$\\lbrace 3 \\rbrace$~=$\\lbrace 6 \\rbrace$}",

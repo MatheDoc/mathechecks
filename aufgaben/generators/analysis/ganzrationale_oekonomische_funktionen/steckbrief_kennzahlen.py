@@ -39,7 +39,7 @@ class EconomicPolynomialSteckbriefKennzahlenGenerator(TaskGenerator):
                 if request_type == "K_POINTS":
                     a3, a2, a1, a0 = _sample_steckbrief_k_coefficients(rng)
                     label = "K"
-                    question = "Bestimmen Sie die kubische Kostenfunktion."
+                    question = "Bestimme die kubische Kostenfunktion."
 
                     x_values = sorted(rng.sample(range(1, 13), 4))
                     values = [round(_poly3_value(a3, a2, a1, a0, float(x)), 2) for x in x_values]
@@ -52,7 +52,7 @@ class EconomicPolynomialSteckbriefKennzahlenGenerator(TaskGenerator):
                 else:
                     a3, a2, a1, a0, r1, r2, x_info = _sample_steckbrief_g_coefficients(rng)
                     label = "G"
-                    question = "Bestimmen Sie die kubische Gewinnfunktion."
+                    question = "Bestimme die kubische Gewinnfunktion."
 
                     if request_type == "G_POINTS":
                         points = _sample_points_for_poly(rng, a3, a2, a1, a0)

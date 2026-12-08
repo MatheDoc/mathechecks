@@ -66,7 +66,7 @@ Wie bei linearen Funktionen kann man auch hier Wertetabellen erstellen: $x$-Wert
 | NF → SPF | Quadratische Ergänzung (→ Check 8) |
 | NF → FF | Nullstellen berechnen (→ Checks 4–6) |
 
-Im interaktiven Diagramm können Sie beobachten, wie Änderungen an $a$, $b$ und $c$ gleichzeitig die Gleichung, den Graphen und die Wertetabelle verändern.
+Im interaktiven Diagramm kannst du beobachten, wie Änderungen an $a$, $b$ und $c$ gleichzeitig die Gleichung, den Graphen und die Wertetabelle verändern.
 
 {% include widgets/widget-quadratische-funktionen.html %}
 

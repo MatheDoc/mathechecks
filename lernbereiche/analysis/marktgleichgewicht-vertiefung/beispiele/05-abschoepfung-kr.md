@@ -13,8 +13,8 @@ $$
 
 Durch einen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. Auf dem ersten Teilmarkt gilt der Gleichgewichtspreis $p_G$.
 
-1. Bestimmen Sie den abgeschöpften Teil der Konsumentenrente, wenn auf dem Teilmarkt ein Preis von $40$ GE/ME verlangt wird.
-2. Bestimmen Sie die Teilmarktmenge $x_2$ und den Teilmarktpreis $p_2$, bei denen die Konsumentenrente maximal abgeschöpft wird.
+1. Bestimme den abgeschöpften Teil der Konsumentenrente, wenn auf dem Teilmarkt ein Preis von $40$ GE/ME verlangt wird.
+2. Bestimme die Teilmarktmenge $x_2$ und den Teilmarktpreis $p_2$, bei denen die Konsumentenrente maximal abgeschöpft wird.
 
 {% include graph.html
    funktionen='[

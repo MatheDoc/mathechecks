@@ -20,14 +20,14 @@ Hier können später größere Denkaufgaben stehen, in denen Informationen umged
 
 ### Fehlintuitionen aufdecken
 
-- Ein Test ist sehr genau, aber die Krankheit selten. Erklären Sie, warum ein positives Ergebnis trotzdem keine hohe Erkrankungswahrscheinlichkeit garantieren muss.
-- Vergleichen Sie zwei Tests mit unterschiedlicher Trefferquote und unterschiedlicher Grundhäufigkeit der Krankheit. Begründen Sie, welcher Test im Alltag aussagekräftiger ist.
+- Ein Test ist sehr genau, aber die Krankheit selten. Erkläre, warum ein positives Ergebnis trotzdem keine hohe Erkrankungswahrscheinlichkeit garantieren muss.
+- Vergleiche zwei Tests mit unterschiedlicher Trefferquote und unterschiedlicher Grundhäufigkeit der Krankheit. Begründe, welcher Test im Alltag aussagekräftiger ist.
 
 ### Darstellungen vergleichen
 
-- Lösen Sie dieselbe Situation einmal mit einem Baumdiagramm und einmal mit einer Vierfeldertafel. Vergleichen Sie, welche Darstellung welche Einsicht erleichtert.
-- Beschreiben Sie, wie sich $P(A \mid B)$ sprachlich von $P(B \mid A)$ unterscheidet und warum diese Verwechslung so häufig ist.
+- Löse dieselbe Situation einmal mit einem Baumdiagramm und einmal mit einer Vierfeldertafel. Vergleiche, welche Darstellung welche Einsicht erleichtert.
+- Beschreibe, wie sich $P(A \mid B)$ sprachlich von $P(B \mid A)$ unterscheidet und warum diese Verwechslung so häufig ist.
 
 ### Parameter verändern
 
-- Untersuchen Sie, wie sich die Aussagekraft eines positiven Testergebnisses verändert, wenn die Grundwahrscheinlichkeit der Krankheit steigt oder sinkt.
+- Untersuche, wie sich die Aussagekraft eines positiven Testergebnisses verändert, wenn die Grundwahrscheinlichkeit der Krankheit steigt oder sinkt.

@@ -857,8 +857,8 @@ class BaumdiagrammKomplexGenerator(TaskGenerator):
         einleitung = " ".join(
             [sz.intro, sz.gesamt.format(N=_ganz(n))]
             + saetze
-            + ["Zeichnen Sie zuerst das Baumdiagramm und tragen Sie die gegebenen Werte ein. "
-               "Geben Sie Anteile als Dezimalzahl an."]
+            + ["Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. "
+               "Gib Anteile als Dezimalzahl an."]
         )
 
         # Frage 1: Baumwahl
@@ -879,11 +879,11 @@ class BaumdiagrammKomplexGenerator(TaskGenerator):
         z_satz = h.satz(f2, n, bruch_texte)
 
         fragen_text = [
-            "Geben Sie an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
-            f"Geben Sie an, wo der Anteil aus der Angabe „{z_satz}“ im Baumdiagramm steht.",
-            f"Bestimmen Sie den Anteil {h.gruppe(f3[:-1])}, die {_nebensatz(sz.pl['/'.join(f3)])}.",
-            f"Bestimmen Sie den Anteil {sz.alle_gen}, die {_nebensatz(h.pfad_pl(f4))}.",
-            f"Bestimmen Sie den Anteil {sz.alle_gen}, die {_nebensatz(e5.pl)}.",
+            "Gib an, welches Baumdiagramm (A, B, C oder D) zum Sachverhalt passt.",
+            f"Gib an, wo der Anteil aus der Angabe „{z_satz}“ im Baumdiagramm steht.",
+            f"Bestimme den Anteil {h.gruppe(f3[:-1])}, die {_nebensatz(sz.pl['/'.join(f3)])}.",
+            f"Bestimme den Anteil {sz.alle_gen}, die {_nebensatz(h.pfad_pl(f4))}.",
+            f"Bestimme den Anteil {sz.alle_gen}, die {_nebensatz(e5.pl)}.",
         ]
         antworten = [
             mc(buchstaben, richtig_idx),

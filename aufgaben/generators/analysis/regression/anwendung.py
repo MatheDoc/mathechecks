@@ -57,7 +57,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [1.0, 2.0],
         "prognose_x": [8, 9, 10, 12],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die Nutzerzahl (in Tausend) im Monat {x}."
+            "Prognostiziere mit dem Modell die Nutzerzahl (in Tausend) im Monat {x}."
         ),
         "umkehr_x": [9, 10, 12, 14],
         "umkehr_frage": (
@@ -79,7 +79,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [5.0, 10.0],
         "prognose_x": [6, 7, 8],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die Verkaufszahl im Jahr $ t = {x} $."
+            "Prognostiziere mit dem Modell die Verkaufszahl im Jahr $ t = {x} $."
         ),
         "umkehr_x": [6, 7, 8, 9],
         "umkehr_frage": (
@@ -101,7 +101,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [2.0, 4.0],
         "prognose_x": [8, 9, 10],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die Mitgliederzahl im Monat {x}."
+            "Prognostiziere mit dem Modell die Mitgliederzahl im Monat {x}."
         ),
         "umkehr_x": [8, 10, 12],
         "umkehr_frage": (
@@ -123,7 +123,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.5, 1.0],
         "prognose_x": [8, 10],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell den Verbrauch (in Tausend Kubikmetern) "
+            "Prognostiziere mit dem Modell den Verbrauch (in Tausend Kubikmetern) "
             "im Jahr $ t = {x} $."
         ),
         "umkehr_x": [8, 10, 12],
@@ -148,7 +148,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [1.0, 2.0],
         "prognose_x": [8, 10],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell den erwarteten Verbrauch (in MWh) "
+            "Berechne mit dem Modell den erwarteten Verbrauch (in MWh) "
             "bei {x} Serverschränken."
         ),
         "umkehr_x": [7, 9, 11],
@@ -171,7 +171,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [1.0, 2.0],
         "prognose_x": [8, 9],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die Höhe (in cm) in Woche {x}."
+            "Prognostiziere mit dem Modell die Höhe (in cm) in Woche {x}."
         ),
         "umkehr_x": [8, 9, 10],
         "umkehr_frage": (
@@ -194,7 +194,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.5, 1.0],
         "prognose_x": [8, 10],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die Abonnentenzahl (in Hundert) "
+            "Prognostiziere mit dem Modell die Abonnentenzahl (in Hundert) "
             "im Monat {x}."
         ),
         "umkehr_x": [7, 9, 11],
@@ -219,7 +219,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [2.0, 3.0],
         "prognose_x": [7, 8],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell die jährliche Einsparung (in Tonnen) "
+            "Berechne mit dem Modell die jährliche Einsparung (in Tonnen) "
             "bei {x} Hundert Anlagen."
         ),
         "umkehr_x": [6, 8, 10],
@@ -247,7 +247,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.5],
         "prognose_x": [110, 120],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell den Anhalteweg (in m) bei {x} km/h."
+            "Berechne mit dem Modell den Anhalteweg (in m) bei {x} km/h."
         ),
         "umkehr_x": [50, 70, 90, 110],
         "umkehr_frage": (
@@ -270,7 +270,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.5, 1.0],
         "prognose_x": [7, 8],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die Downloadzahl (in Tausend) "
+            "Prognostiziere mit dem Modell die Downloadzahl (in Tausend) "
             "im Monat {x}."
         ),
         "umkehr_x": [7, 8, 9],
@@ -294,7 +294,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.25, 0.5],
         "prognose_x": [3, 3.5],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell die Fallstrecke (in m) nach {x} Sekunden."
+            "Berechne mit dem Modell die Fallstrecke (in m) nach {x} Sekunden."
         ),
         "umkehr_x": [1.8, 2.2, 2.8],
         "umkehr_frage": (
@@ -318,7 +318,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.25, 0.5],
         "prognose_x": [7, 8],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die installierte Leistung "
+            "Prognostiziere mit dem Modell die installierte Leistung "
             "(in MW) im Jahr $ t = {x} $."
         ),
         "umkehr_x": [7, 8, 9],
@@ -343,7 +343,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.5],
         "prognose_x": [7, 8],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell die erwartete Fehlerzahl pro Stunde "
+            "Berechne mit dem Modell die erwartete Fehlerzahl pro Stunde "
             "bei einer Länge von {x} mal 100 m."
         ),
         "umkehr_x": [6, 7, 8],
@@ -368,7 +368,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [5.0, 10.0],
         "prognose_x": [6, 7],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell die Kosten (in €) einer Tafel mit "
+            "Berechne mit dem Modell die Kosten (in €) einer Tafel mit "
             "Kantenlänge {x} m."
         ),
         "umkehr_x": [6, 7, 8],
@@ -392,7 +392,7 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.5, 1.0],
         "prognose_x": [8, 10],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell die Einwohnerzahl (in Hundert) "
+            "Prognostiziere mit dem Modell die Einwohnerzahl (in Hundert) "
             "im Jahr $ t = {x} $."
         ),
         "umkehr_x": [8, 9, 10],
@@ -420,12 +420,12 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.25, 0.5],
         "prognose_x": [8, 9],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell die Leistung (in kW) bei einer "
+            "Berechne mit dem Modell die Leistung (in kW) bei einer "
             "Windgeschwindigkeit von {x} m/s."
         ),
         "prognose2_x": [10, 11],
         "prognose2_frage": (
-            "Berechnen Sie zum Vergleich die Leistung (in kW) bei {x} m/s."
+            "Berechne zum Vergleich die Leistung (in kW) bei {x} m/s."
         ),
     },
     {
@@ -444,12 +444,12 @@ _SZENARIEN: list[dict] = [
         "monoton": True,
         "prognose_x": [8],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell die Kosten (in GE) bei einer "
+            "Berechne mit dem Modell die Kosten (in GE) bei einer "
             "Produktionsmenge von {x} ME."
         ),
         "prognose2_x": [10],
         "prognose2_frage": (
-            "Berechnen Sie zum Vergleich die Kosten (in GE) bei {x} ME."
+            "Berechne zum Vergleich die Kosten (in GE) bei {x} ME."
         ),
     },
     {
@@ -467,12 +467,12 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.05],
         "prognose_x": [8],
         "prognose_frage": (
-            "Berechnen Sie mit dem Modell das Gewicht (in kg) eines Karpfens "
+            "Berechne mit dem Modell das Gewicht (in kg) eines Karpfens "
             "mit einer Länge von {x} dm."
         ),
         "prognose2_x": [9, 10],
         "prognose2_frage": (
-            "Berechnen Sie zum Vergleich das Gewicht (in kg) bei einer "
+            "Berechne zum Vergleich das Gewicht (in kg) bei einer "
             "Länge von {x} dm."
         ),
     },
@@ -492,12 +492,12 @@ _SZENARIEN: list[dict] = [
         "dev_scales": [0.5, 1.0],
         "prognose_x": [4],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell den Absatz (in Hundert Stück) "
+            "Prognostiziere mit dem Modell den Absatz (in Hundert Stück) "
             "im Quartal $ t = {x} $."
         ),
         "prognose2_x": [5],
         "prognose2_frage": (
-            "Prognostizieren Sie zum Vergleich den Absatz (in Hundert Stück) "
+            "Prognostiziere zum Vergleich den Absatz (in Hundert Stück) "
             "im Quartal $ t = {x} $."
         ),
     },
@@ -517,12 +517,12 @@ _SZENARIEN: list[dict] = [
         "monoton": True,
         "prognose_x": [6, 7],
         "prognose_frage": (
-            "Prognostizieren Sie mit dem Modell den Umsatz (in 100 Tsd. €) "
+            "Prognostiziere mit dem Modell den Umsatz (in 100 Tsd. €) "
             "im Jahr $ t = {x} $."
         ),
         "prognose2_x": [8],
         "prognose2_frage": (
-            "Prognostizieren Sie zum Vergleich den Umsatz (in 100 Tsd. €) "
+            "Prognostiziere zum Vergleich den Umsatz (in 100 Tsd. €) "
             "im Jahr $ t = {x} $."
         ),
     },
@@ -617,7 +617,7 @@ class RegressionAnwendungGenerator(TaskGenerator):
         )
 
         fragen = [
-            f"Bestimmen Sie die {sz['modell']}e Regressionsfunktion.",
+            f"Bestimme die {sz['modell']}e Regressionsfunktion.",
             sz["prognose_frage"].format(x=fmt_number(prognose_x)),
         ]
         antworten = [

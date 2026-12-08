@@ -20,14 +20,14 @@ Hier können später Aufgaben stehen, in denen Bernoulli-Modelle geprüft, Wahrs
 
 ### Modellvoraussetzungen prüfen
 
-- Eine Situation wirkt auf den ersten Blick binomialverteilt. Untersuchen Sie, welche Voraussetzungen erfüllt sein müssen und welche im konkreten Fall fraglich sind.
-- Vergleichen Sie zwei Situationen mit gleichem Erwartungswert, aber unterschiedlichem $n$ und $p$. Erklären Sie, warum die Verteilungen trotzdem sehr unterschiedlich aussehen können.
+- Eine Situation wirkt auf den ersten Blick binomialverteilt. Untersuche, welche Voraussetzungen erfüllt sein müssen und welche im konkreten Fall fraglich sind.
+- Vergleiche zwei Situationen mit gleichem Erwartungswert, aber unterschiedlichem $n$ und $p$. Erkläre, warum die Verteilungen trotzdem sehr unterschiedlich aussehen können.
 
 ### Ergebnisse deuten
 
-- Eine Wahrscheinlichkeit ist rechnerisch klein, das beobachtete Ereignis tritt aber ein. Begründen Sie, warum das das Modell nicht automatisch widerlegt.
-- Beschreiben Sie, wie sich Erwartungswert und Streuung verändern, wenn die Zahl der Versuche steigt, die Erfolgswahrscheinlichkeit aber gleich bleibt.
+- Eine Wahrscheinlichkeit ist rechnerisch klein, das beobachtete Ereignis tritt aber ein. Begründe, warum das das Modell nicht automatisch widerlegt.
+- Beschreibe, wie sich Erwartungswert und Streuung verändern, wenn die Zahl der Versuche steigt, die Erfolgswahrscheinlichkeit aber gleich bleibt.
 
 ### Kontextbezug herstellen
 
-- Entwickeln Sie zu einer Alltagssituation selbst ein binomialgeeignetes Modell und benennen Sie bewusst auch die Grenzen dieses Modells.
+- Entwickle zu einer Alltagssituation selbst ein binomialgeeignetes Modell und benenne bewusst auch die Grenzen dieses Modells.

@@ -222,13 +222,13 @@ SCENARIOS: list[VarScenario] = [
             "Linie A fertigte an einem Tag {x} Stück."
             " Ist das eine deutliche Abweichung vom Erwartungswert?",
             "An einem Arbeitstag produzierte Linie A {x} Stück."
-            " Wie würden Sie diesen Wert einordnen?",
+            " Wie würdest du diesen Wert einordnen?",
         ),
         q4_templates=(
             "Linie B fertigte an einem Tag {x} Stück."
             " Ist das eine deutliche Abweichung vom Erwartungswert?",
             "An einem Arbeitstag produzierte Linie B {x} Stück."
-            " Wie würden Sie diesen Wert einordnen?",
+            " Wie würdest du diesen Wert einordnen?",
         ),
     ),
 

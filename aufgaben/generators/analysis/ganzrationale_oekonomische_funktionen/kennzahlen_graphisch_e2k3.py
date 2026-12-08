@@ -216,7 +216,7 @@ def monopol_graph_task(rng: random.Random, used_params: set, satz: str, variante
 
     intro = (
         f"{satz} Das Diagramm zeigt die Preis-Absatz-, Erlös-, Kosten- und Gewinnfunktion. "
-        "Lesen Sie die Werte so genau wie möglich ab."
+        "Lies die Werte so genau wie möglich ab."
     )
 
     visual = {

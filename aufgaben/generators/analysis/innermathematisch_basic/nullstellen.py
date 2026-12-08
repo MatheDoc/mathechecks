@@ -63,7 +63,7 @@ class QuadraticNullstelleGenerator(TaskGenerator):
                         f"{_display_equation(_quadratic_function_latex(a, b, c))}"
                     ),
                     fragen=[
-                        "Bestimmen Sie die Nullstellen der Funktion $ f $ und geben Sie sie in aufsteigender Reihenfolge an."
+                        "Bestimme die Nullstellen der Funktion $ f $ und gib sie in aufsteigender Reihenfolge an."
                     ],
                     antworten=[
                         "$x_1=$"

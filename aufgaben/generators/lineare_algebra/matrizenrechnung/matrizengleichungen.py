@@ -269,11 +269,11 @@ class MatrizengleichungenGenerator(TaskGenerator):
                 # Frage 2: Matrix entries
                 entry_fragen, entry_antworten = entry_questions(
                     X,
-                    question_template="Bestimmen Sie $ X = {matrix} $.",
+                    question_template="Bestimme $ X = {matrix} $.",
                 )
 
                 fragen = [
-                    "Lösen Sie die Gleichung nach $ X $ auf.",
+                    "Löse die Gleichung nach $ X $ auf.",
                     entry_fragen[0],
                 ]
                 antworten = [

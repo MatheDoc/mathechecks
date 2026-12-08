@@ -5,7 +5,7 @@ fehlvorstellung: "Nachgefragte und angebotene Menge werden mit der jeweils ander
 ---
 ## Aufgabe
 
-Auf einem Markt gilt $p_N(x)=-2x+40$ und $p_A(x)=x+4$ ($x$ in ME, $p$ in GE/ME). Der Gleichgewichtspreis beträgt $16$ GE/ME. Es wird ein Preis von $20$ GE/ME festgelegt. Bestimmen Sie Art und Höhe des Überschusses.
+Auf einem Markt gilt $p_N(x)=-2x+40$ und $p_A(x)=x+4$ ($x$ in ME, $p$ in GE/ME). Der Gleichgewichtspreis beträgt $16$ GE/ME. Es wird ein Preis von $20$ GE/ME festgelegt. Bestimme Art und Höhe des Überschusses.
 
 ## Fehlerhafte Lösung
 

@@ -20,14 +20,14 @@ Hier können später größere Aufgaben stehen, in denen Erwartungswert, Risiko 
 
 ### Erwartungswert und Risiko vergleichen
 
-- Zwei Spiele haben denselben Erwartungswert, aber sehr unterschiedliche Auszahlungsverteilungen. Vergleichen Sie, welches Spiel riskanter ist, und begründen Sie Ihre Entscheidung.
-- Ein Spiel ist im Mittel fair, fühlt sich für viele Spieler aber trotzdem unfair an. Erklären Sie, wie das mit der Verteilung der möglichen Ergebnisse zusammenhängt.
+- Zwei Spiele haben denselben Erwartungswert, aber sehr unterschiedliche Auszahlungsverteilungen. Vergleiche, welches Spiel riskanter ist, und begründe deine Entscheidung.
+- Ein Spiel ist im Mittel fair, fühlt sich für viele Spieler aber trotzdem unfair an. Erkläre, wie das mit der Verteilung der möglichen Ergebnisse zusammenhängt.
 
 ### Modelle gestalten
 
-- Verändern Sie Auszahlungen oder Wahrscheinlichkeiten so, dass aus einem unfairen Spiel ein faires Spiel wird, und begründen Sie Ihre Wahl.
-- Diskutieren Sie, ob ein positives Erwartungswertkriterium allein genügt, um ein Spiel als attraktiv zu bewerten.
+- Verändere Auszahlungen oder Wahrscheinlichkeiten so, dass aus einem unfairen Spiel ein faires Spiel wird, und begründe deine Wahl.
+- Diskutiere, ob ein positives Erwartungswertkriterium allein genügt, um ein Spiel als attraktiv zu bewerten.
 
 ### Kennzahlen reflektieren
 
-- Beschreiben Sie, welche zusätzliche Information neben dem Erwartungswert nötig ist, um Zufallsgrößen sinnvoll zu vergleichen.
+- Beschreibe, welche zusätzliche Information neben dem Erwartungswert nötig ist, um Zufallsgrößen sinnvoll zu vergleichen.

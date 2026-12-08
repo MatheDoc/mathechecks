@@ -104,11 +104,11 @@ _FEHLER2_GEGEBEN = [
     "Es gilt $\\beta = {ep}$.",
 ]
 
-_FRAGE_P0 = "Bestimmen Sie die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+_FRAGE_P0 = "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
 
-_FRAGE_P1 = "Bestimmen Sie die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
+_FRAGE_P1 = "Bestimme die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
 
-_FRAGE_N = "Bestimmen Sie den Stichprobenumfang $n$."
+_FRAGE_N = "Bestimme den Stichprobenumfang $n$."
 
 
 class ParameterAusFehlerwahrscheinlichkeitGenerator(TaskGenerator):

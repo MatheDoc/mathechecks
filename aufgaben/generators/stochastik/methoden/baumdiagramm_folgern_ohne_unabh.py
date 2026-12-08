@@ -155,7 +155,7 @@ class MethodenBaumdiagrammFolgernOhneUnabhGenerator(TaskGenerator):
 
             intro = (
                 ab_intro(scenario)
-                + "Bestimmen Sie anhand des Baumdiagramms "
+                + "Bestimme anhand des Baumdiagramms "
                 "auf 4 NKS gerundet"
             )
 

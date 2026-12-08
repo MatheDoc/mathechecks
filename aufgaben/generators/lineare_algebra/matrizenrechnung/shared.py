@@ -190,7 +190,7 @@ def entry_questions(
     latex_rows = [" & ".join(v for v in row) for row in var_names]
     var_matrix_latex = r"\begin{pmatrix} " + r" \\ ".join(latex_rows) + r" \end{pmatrix}"
     if question_template is None:
-        frage = f"Bestimmen Sie die Ergebnismatrix $ {var_matrix_latex} $."
+        frage = f"Bestimme die Ergebnismatrix $ {var_matrix_latex} $."
     else:
         frage = question_template.format(matrix=var_matrix_latex)
 

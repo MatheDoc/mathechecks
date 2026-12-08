@@ -80,7 +80,7 @@ class MarketEquilibriumKennzahlenRechnerischLQEGenerator(TaskGenerator):
                         f"{szenarien[index].markt} "
                         "Angebot und Nachfrage werden durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):"
                         f"{_align_equations([supply_latex, demand_latex])}"
-                        "Bestimmen Sie (auf 2 NKS gerundet)"
+                        "Bestimme (auf 2 NKS gerundet)"
                     ),
                     fragen=[question for question, _ in items],
                     antworten=[answer for _, answer in items],

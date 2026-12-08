@@ -2,12 +2,12 @@
   {
     "einleitung": "Ein Spielwarenhersteller stellt die Sets S1, S2, S3 und S4 her. Das Lager der Bausteine soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}79-2t\\\\50-2t\\\\87-3t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}12&2&6&11\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}39&27&30&23\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von S4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von S1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von S4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von S1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=25:0}",
@@ -21,12 +21,12 @@
   {
     "einleitung": "Ein Möbelhersteller stellt die Schränke S1, S2, S3 und S4 her. Das Lager der Hölzer soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}75-4t\\\\40-4t\\\\16-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}7&15&4&8\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}37&21&28&27\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von S4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von S1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von S4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von S1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=10:0}",
@@ -40,12 +40,12 @@
   {
     "einleitung": "Ein Getränkehersteller stellt die Limonaden L1, L2, L3 und L4 her. Das Lager der Aromen soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}55+5t\\\\40-4t\\\\11+t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}2&11&7&12\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}13&25&28&18\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von L3 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von L2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von L3 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von L2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=10:0}",
@@ -59,12 +59,12 @@
   {
     "einleitung": "Ein Textilunternehmen stellt die Stoffe S1, S2, S3 und S4 her. Das Lager der Fasern soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}50-2t\\\\72+2t\\\\78-3t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}3&2&9&10\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}17&9&20&21\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von S4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von S3 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von S4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von S3 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=25:0}",
@@ -78,12 +78,12 @@
   {
     "einleitung": "Ein Safthersteller stellt die Smoothies S1, S2, S3 und S4 her. Das Lager der Früchte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}57-3t\\\\46-t\\\\50-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}2&15&6&3\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}30&43&19&14\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von S4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von S2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von S4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von S2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=19:0}",
@@ -97,12 +97,12 @@
   {
     "einleitung": "Ein Papierhersteller stellt die Kartonagen K1, K2, K3 und K4 her. Das Lager der Faserstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}11+5t\\\\45-2t\\\\76-4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}13&14&9&3\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}30&41&29&25\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von K1 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von K2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von K1 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von K2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=19:0}",
@@ -116,12 +116,12 @@
   {
     "einleitung": "Ein Farbenhersteller stellt die Lacke L1, L2, L3 und L4 her. Das Lager der Pigmente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}21-t\\\\44-t\\\\84-3t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}11&10&5&7\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}39&36&35&27\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von L4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von L2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von L4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von L2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=21:0}",
@@ -135,12 +135,12 @@
   {
     "einleitung": "Eine Großbäckerei stellt die Brote B1, B2, B3 und B4 her. Das Lager der Mehlsorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}76-2t\\\\106-4t\\\\25-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&7&5&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}21&31&13&25\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von B4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von B1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von B4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von B1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=25:0}",
@@ -154,12 +154,12 @@
   {
     "einleitung": "Ein Elektronikhersteller stellt die Steuergeräte S1, S2, S3 und S4 her. Das Lager der Bauelemente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}36-2t\\\\21+5t\\\\35+t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}14&5&5&12\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}40&25&11&34\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von S3 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von S1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von S3 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von S1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=18:0}",
@@ -173,12 +173,12 @@
   {
     "einleitung": "Ein Bootshersteller stellt die Schlauchboote S1, S2, S3 und S4 her. Das Lager der Kunststoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}33-3t\\\\10+5t\\\\32+4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&12&10&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}32&21&40&10\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von S3 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von S1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von S3 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von S1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=11:0}",
@@ -192,12 +192,12 @@
   {
     "einleitung": "Ein Tierfutterhersteller stellt die Futtersorten F1, F2, F3 und F4 her. Das Lager der Nährstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}24+2t\\\\12-t\\\\49+2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&3&9&13\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}14&24&25&21\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von F1 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von F2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von F1 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von F2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=12:0}",
@@ -211,12 +211,12 @@
   {
     "einleitung": "Ein Kosmetikhersteller stellt die Cremes C1, C2, C3 und C4 her. Das Lager der Pflanzenextrakte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}62-4t\\\\80+2t\\\\60-4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&13&12&12\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}18&27&35&32\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von C4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von C1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von C4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von C1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=15:0}",
@@ -230,12 +230,12 @@
   {
     "einleitung": "Ein Düngemittelhersteller stellt die Dünger D1, D2, D3 und D4 her. Das Lager der Nährsalze soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}47-2t\\\\60-3t\\\\112-4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}8&15&5&13\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}28&38&21&38\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von D4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von D1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von D4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von D1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=20:0}",
@@ -249,12 +249,12 @@
   {
     "einleitung": "Ein Müslihersteller stellt die Müslis M1, M2, M3 und M4 her. Das Lager der Getreidesorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}29-t\\\\20-t\\\\30-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}13&10&2&2\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}41&40&25&12\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von M4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von M3 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von M4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von M3 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=20:0}",
@@ -268,12 +268,12 @@
   {
     "einleitung": "Eine Schokoladenfabrik stellt die Tafeln T1, T2, T3 und T4 her. Das Lager der Kakaosorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}78+t\\\\64-2t\\\\17-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}15&15&12&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}28&43&20&31\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von T4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von T2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von T4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von T2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=17:0}",
@@ -287,12 +287,12 @@
   {
     "einleitung": "Ein Sportartikelhersteller stellt die Trikots T1, T2, T3 und T4 her. Das Lager der Garne soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}22-2t\\\\48-2t\\\\52-3t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}3&11&6&11\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}27&37&16&31\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von T4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von T2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von T4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von T2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=11:0}",
@@ -306,12 +306,12 @@
   {
     "einleitung": "Ein Teehersteller stellt die Teesorten T1, T2, T3 und T4 her. Das Lager der Kräuter soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}73+t\\\\36-2t\\\\13-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}12&6&15&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}27&28&27&27\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von T1 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von T2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von T1 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von T2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=13:0}",
@@ -325,12 +325,12 @@
   {
     "einleitung": "Ein Pharmaunternehmen stellt die Tabletten T1, T2, T3 und T4 her. Das Lager der Wirkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}68-4t\\\\86-4t\\\\12+5t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}15&4&6&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}25&25&20&28\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von T3 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von T2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von T3 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von T2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=17:0}",
@@ -344,12 +344,12 @@
   {
     "einleitung": "Ein Fahrradhersteller stellt die Fahrräder F1, F2, F3 und F4 her. Das Lager der Werkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}24-2t\\\\43+3t\\\\39+5t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&11&7&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}13&28&19&25\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von F2 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von F1 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von F2 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von F1 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=12:0}",
@@ -363,12 +363,12 @@
   {
     "einleitung": "Ein Kofferhersteller stellt die Koffer K1, K2, K3 und K4 her. Das Lager der Granulate soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}50-2t\\\\89-3t\\\\60+t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&11&15&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}14&31&24&42\\end{matrix}\\right) \\).",
     "fragen": [
-      "Bestimmen Sie den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
-      "Bestimmen Sie die maximale Menge, die von K4 produziert werden könnte.",
-      "Bestimmen Sie die minimale Menge, die von K2 produziert werden müsste.",
-      "Bestimmen Sie die minimalen variablen Kosten.",
-      "Bestimmen Sie den maximalen Erlös.",
-      "Bestimmen Sie den maximalen Deckungsbeitrag."
+      "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
+      "Bestimme die maximale Menge, die von K4 produziert werden könnte.",
+      "Bestimme die minimale Menge, die von K2 produziert werden müsste.",
+      "Bestimme die minimalen variablen Kosten.",
+      "Bestimme den maximalen Erlös.",
+      "Bestimme den maximalen Deckungsbeitrag."
     ],
     "antworten": [
       "\\( t_{min}= \\){1:NUMERICAL:=0:0} \\( t_{max}= \\){1:NUMERICAL:=25:0}",

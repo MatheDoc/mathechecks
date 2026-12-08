@@ -12,7 +12,7 @@ x_1 + x_2 + 2x_3 &= 5 \\
 \end{align}
 $$
 
-Das LGS hat unendlich viele Lösungen. Setzen Sie $x_3 = t$ mit $t \in \mathbb{R}$ und bestimmen Sie $x_1$ und $x_2$ in Abhängigkeit von $t$.
+Das LGS hat unendlich viele Lösungen. Setze $x_3 = t$ mit $t \in \mathbb{R}$ und bestimme $x_1$ und $x_2$ in Abhängigkeit von $t$.
 
 **Lösung:**
 

@@ -5,7 +5,7 @@ fehlvorstellung: "Die Zeilenumformungen werden nur auf die Koeffizienten links v
 ---
 ## Aufgabe
 
-Lösen Sie das lineare Gleichungssystem.
+Löse das lineare Gleichungssystem.
 
 $$
 \begin{align*}

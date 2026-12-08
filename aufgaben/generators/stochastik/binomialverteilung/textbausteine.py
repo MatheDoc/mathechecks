@@ -54,7 +54,7 @@ def environment_probability_question(
 ) -> str:
     success_genitive_plural = scenario.success_genitive_plural or scenario.success_plural
     return (
-        f"Bestimmen Sie die Wahrscheinlichkeit, dass die Zahl der {success_genitive_plural} "
+        f"Bestimme die Wahrscheinlichkeit, dass die Zahl der {success_genitive_plural} "
         f"unter den {scenario.group_dative_plural} {deviation_phrase} (auf 4 NKS gerundet)."
     )
 

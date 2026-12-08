@@ -1,12 +1,12 @@
 [
   {
-    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+8{,}1x+80$ und $1{,}4\\le a\\le 2$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 27 GE/ME, die Kapazitätsgrenze 16 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+8{,}1x+80$ und $1{,}4\\le a\\le 2$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 27 GE/ME, die Kapazitätsgrenze 16 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $a$.",
-      "Die gewinnmaximale Menge soll 9 ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Bestimmen Sie den Wert von $a$, für den bei 12,5 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 10 ME in Abhängigkeit von $a$.",
-      "Geben Sie an, wie sich die gewinnmaximale Menge verändert, wenn $a$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $a$.",
+      "Die gewinnmaximale Menge soll 9 ME betragen. Bestimme den zugehörigen Wert von $a$.",
+      "Bestimme den Wert von $a$, für den bei 12,5 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 10 ME in Abhängigkeit von $a$.",
+      "Gib an, wie sich die gewinnmaximale Menge verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:MC:~=\\( x_w=\\frac{5}{3}a \\)~\\( x_w=\\frac{3}{5}a \\)~\\( x_w=\\frac{10}{3}a \\)~\\( x_w=\\frac{5}{6}a \\)}",
@@ -17,13 +17,13 @@
     ]
   },
   {
-    "einleitung": "Die Solaris GmbH ist mit ihrem patentierten, biegsamen Solarmodul alleinige Anbieterin. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}25x^3-7{,}5x^2+ax+100$ und $84\\le a\\le 220$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-6x+270$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Solaris GmbH ist mit ihrem patentierten, biegsamen Solarmodul alleinige Anbieterin. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}25x^3-7{,}5x^2+ax+100$ und $84\\le a\\le 220$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-6x+270$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Die gewinnmaximale Menge soll 15 ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Bestimmen Sie den Wert von $a$, für den bei 1 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 10 ME in Abhängigkeit von $a$.",
-      "Geben Sie an, wie sich der maximale Erlös verändert, wenn $a$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Die gewinnmaximale Menge soll 15 ME betragen. Bestimme den zugehörigen Wert von $a$.",
+      "Bestimme den Wert von $a$, für den bei 1 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 10 ME in Abhängigkeit von $a$.",
+      "Gib an, wie sich der maximale Erlös verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=10:0,1}",
@@ -34,13 +34,13 @@
     ]
   },
   {
-    "einleitung": "Die Spielwaren GmbH Holzwurm bietet als einziges Unternehmen magnetische Holzbausteine mit patentiertem Stecksystem an. Die Preis-Absatz-Funktion $p_c$ mit $p_c(x)=-2{,}5x+c$ und $89\\le c\\le 170$ hängt über den Parameter $c$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}25x^3-6x^2+71x+71$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Spielwaren GmbH Holzwurm bietet als einziges Unternehmen magnetische Holzbausteine mit patentiertem Stecksystem an. Die Preis-Absatz-Funktion $p_c$ mit $p_c(x)=-2{,}5x+c$ und $89\\le c\\le 170$ hängt über den Parameter $c$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}25x^3-6x^2+71x+71$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Sättigungsmenge in Abhängigkeit von $c$.",
-      "Die gewinnmaximale Menge soll 13 ME betragen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Bestimmen Sie den Wert von $c$, für den bei 1 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 2 ME in Abhängigkeit von $c$.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $c$ größer wird."
+      "Bestimme die Sättigungsmenge in Abhängigkeit von $c$.",
+      "Die gewinnmaximale Menge soll 13 ME betragen. Bestimme den zugehörigen Wert von $c$.",
+      "Bestimme den Wert von $c$, für den bei 1 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 2 ME in Abhängigkeit von $c$.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:MC:~=\\( s_m=\\frac{2}{5}c \\)~\\( s_m=\\frac{c}{5} \\)~\\( s_m=\\frac{5}{2}c \\)~\\( s_m=\\frac{4}{5}c \\)}",
@@ -51,13 +51,13 @@
     ]
   },
   {
-    "einleitung": "Die Frischwerk GmbH ist mit einem Saft, der nach einem patentierten Kaltverfahren haltbar gemacht wird, alleinige Anbieterin. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}25x^3-tx^2+77x+60$ und $4{,}3\\le t\\le 6{,}7$ beschrieben. Der Wert des Parameters $t$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-8x+210$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Frischwerk GmbH ist mit einem Saft, der nach einem patentierten Kaltverfahren haltbar gemacht wird, alleinige Anbieterin. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}25x^3-tx^2+77x+60$ und $4{,}3\\le t\\le 6{,}7$ beschrieben. Der Wert des Parameters $t$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-8x+210$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie den Wert von $t$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 6 ME liegt.",
-      "Die gewinnmaximale Menge soll 10 ME betragen. Bestimmen Sie den zugehörigen Wert von $t$.",
-      "Bestimmen Sie die Werte von $t$, für die bei 20 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich die Fixkosten verändern, wenn $t$ größer wird.",
-      "Geben Sie an, wie sich die gewinnmaximale Menge verändert, wenn $t$ größer wird."
+      "Bestimme den Wert von $t$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 6 ME liegt.",
+      "Die gewinnmaximale Menge soll 10 ME betragen. Bestimme den zugehörigen Wert von $t$.",
+      "Bestimme die Werte von $t$, für die bei 20 ME Gewinn erzielt wird.",
+      "Gib an, wie sich die Fixkosten verändern, wenn $t$ größer wird.",
+      "Gib an, wie sich die gewinnmaximale Menge verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,5:0,013}",
@@ -68,13 +68,13 @@
     ]
   },
   {
-    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}1x^3-1{,}5x^2+ax+100$ und $8\\le a\\le 15$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 30 GE/ME, die Kapazitätsgrenze 24 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Velotec GmbH ist einer von vielen Herstellern von Fahrradanhängern. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}1x^3-1{,}5x^2+ax+100$ und $8\\le a\\le 15$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 30 GE/ME, die Kapazitätsgrenze 24 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Die gewinnmaximale Menge soll 14 ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Bestimmen Sie die Werte von $a$, für die bei 4 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich die gewinnmaximale Menge verändert, wenn $a$ größer wird.",
-      "Geben Sie an, wie sich der maximale Erlös verändert, wenn $a$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Die gewinnmaximale Menge soll 14 ME betragen. Bestimme den zugehörigen Wert von $a$.",
+      "Bestimme die Werte von $a$, für die bei 4 ME Gewinn erzielt wird.",
+      "Gib an, wie sich die gewinnmaximale Menge verändert, wenn $a$ größer wird.",
+      "Gib an, wie sich der maximale Erlös verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0,1}",
@@ -85,13 +85,13 @@
     ]
   },
   {
-    "einleitung": "Die Klangwerk AG stellt Bluetooth-Lautsprecher her, die sich kaum von denen anderer Anbieter unterscheiden. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+19x+240$ und $1{,}2\\le a\\le 2{,}9$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 71 GE/ME, die Kapazitätsgrenze 25 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Klangwerk AG stellt Bluetooth-Lautsprecher her, die sich kaum von denen anderer Anbieter unterscheiden. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+19x+240$ und $1{,}2\\le a\\le 2{,}9$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 71 GE/ME, die Kapazitätsgrenze 25 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $a$.",
-      "Bestimmen Sie den maximalen Gewinn für $a=2{,}8$.",
-      "Bestimmen Sie die Werte von $a$, für die bei 20 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich der maximale Gewinn verändert, wenn $a$ größer wird.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $a$.",
+      "Bestimme den maximalen Gewinn für $a=2{,}8$.",
+      "Bestimme die Werte von $a$, für die bei 20 ME Gewinn erzielt wird.",
+      "Gib an, wie sich der maximale Gewinn verändert, wenn $a$ größer wird.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:MC:~\\( x_w=\\frac{10}{3}a \\)~\\( x_w=\\frac{3}{5}a \\)~=\\( x_w=\\frac{5}{3}a \\)~\\( x_w=\\frac{5}{6}a \\)}",
@@ -102,13 +102,13 @@
     ]
   },
   {
-    "einleitung": "Die Möbelmanufaktur Lindner ist mit ihrem patentierten, stufenlos ausziehbaren Esstisch alleinige Anbieterin. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=0{,}2x^3-3{,}6x^2+cx+99$ und $32\\le c\\le 56$ beschrieben. Der Wert des Parameters $c$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-3x+97$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Möbelmanufaktur Lindner ist mit ihrem patentierten, stufenlos ausziehbaren Esstisch alleinige Anbieterin. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=0{,}2x^3-3{,}6x^2+cx+99$ und $32\\le c\\le 56$ beschrieben. Der Wert des Parameters $c$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-3x+97$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Bestimmen Sie den maximalen Gewinn für $c=43$.",
-      "Bestimmen Sie die Werte von $c$, für die bei 2 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich der Höchstpreis verändert, wenn $c$ größer wird.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $c$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Bestimme den maximalen Gewinn für $c=43$.",
+      "Bestimme die Werte von $c$, für die bei 2 ME Gewinn erzielt wird.",
+      "Gib an, wie sich der Höchstpreis verändert, wenn $c$ größer wird.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=6:0,1}",
@@ -119,13 +119,13 @@
     ]
   },
   {
-    "einleitung": "Die Rösterei Bohnenwerk ist alleinige Anbieterin kompostierbarer Kaffeekapseln, für die sie ein Patent hält. Die Preis-Absatz-Funktion $p_t$ mit $p_t(x)=-6x+t$ und $180\\le t\\le 300$ hängt über den Parameter $t$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}2x^3-4{,}8x^2+50x+34$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Rösterei Bohnenwerk ist alleinige Anbieterin kompostierbarer Kaffeekapseln, für die sie ein Patent hält. Die Preis-Absatz-Funktion $p_t$ mit $p_t(x)=-6x+t$ und $180\\le t\\le 300$ hängt über den Parameter $t$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}2x^3-4{,}8x^2+50x+34$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie den Wert von $t$, für den der maximale Erlös 3037,5 GE beträgt.",
-      "Die gewinnmaximale Menge soll 13,5 ME betragen. Bestimmen Sie den zugehörigen Wert von $t$.",
-      "Bestimmen Sie die Werte von $t$, für die bei 25 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $t$ größer wird.",
-      "Geben Sie an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
+      "Bestimme den Wert von $t$, für den der maximale Erlös 3037,5 GE beträgt.",
+      "Die gewinnmaximale Menge soll 13,5 ME betragen. Bestimme den zugehörigen Wert von $t$.",
+      "Bestimme die Werte von $t$, für die bei 25 ME Gewinn erzielt wird.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $t$ größer wird.",
+      "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=270:0,81}",
@@ -136,13 +136,13 @@
     ]
   },
   {
-    "einleitung": "Die Mühle Kornblume ist alleinige Anbieterin eines Mehls aus einer geschützten Urgetreidesorte. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}5x^3-ax^2+45x+49$ und $5{,}2\\le a\\le 8{,}1$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-3x+58$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Mühle Kornblume ist alleinige Anbieterin eines Mehls aus einer geschützten Urgetreidesorte. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}5x^3-ax^2+45x+49$ und $5{,}2\\le a\\le 8{,}1$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-3x+58$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie den Wert von $a$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 4,5 ME liegt.",
-      "Bestimmen Sie die gewinnmaximale Menge für $a=7$.",
-      "Bestimmen Sie den Wert von $a$, für den bei 10 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 8 ME in Abhängigkeit von $a$.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
+      "Bestimme den Wert von $a$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 4,5 ME liegt.",
+      "Bestimme die gewinnmaximale Menge für $a=7$.",
+      "Bestimme den Wert von $a$, für den bei 10 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 8 ME in Abhängigkeit von $a$.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=6,75:0,02}",
@@ -153,13 +153,13 @@
     ]
   },
   {
-    "einleitung": "Die Brauerei Hopfenhof verkauft ihr Pils auf einem Markt mit zahlreichen Konkurrenten. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-2{,}4x^2+ax+340$ und $12\\le a\\le 26$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 83 GE/ME, die Kapazitätsgrenze 26 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Brauerei Hopfenhof verkauft ihr Pils auf einem Markt mit zahlreichen Konkurrenten. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-2{,}4x^2+ax+340$ und $12\\le a\\le 26$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 83 GE/ME, die Kapazitätsgrenze 26 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Bestimmen Sie die gewinnmaximale Menge für $a=13$.",
-      "Bestimmen Sie den Wert von $a$, für den bei 5 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 10 ME in Abhängigkeit von $a$.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Bestimme die gewinnmaximale Menge für $a=13$.",
+      "Bestimme den Wert von $a$, für den bei 5 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 10 ME in Abhängigkeit von $a$.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0,1}",
@@ -170,13 +170,13 @@
     ]
   },
   {
-    "einleitung": "Die Agrargenossenschaft Elbtal verkauft Speisekartoffeln an den Großhandel, der Preis ergibt sich am Markt. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=x^3-cx^2+480x+44$ und $21\\le c\\le 34$ beschrieben. Der Wert des Parameters $c$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 400 GE/ME, die Kapazitätsgrenze 33 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Agrargenossenschaft Elbtal verkauft Speisekartoffeln an den Großhandel, der Preis ergibt sich am Markt. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=x^3-cx^2+480x+44$ und $21\\le c\\le 34$ beschrieben. Der Wert des Parameters $c$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 400 GE/ME, die Kapazitätsgrenze 33 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $c$.",
-      "Die gewinnmaximale Menge soll 12,5 ME betragen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Bestimmen Sie den Wert von $c$, für den bei 4 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 5 ME in Abhängigkeit von $c$.",
-      "Geben Sie an, wie sich die Fixkosten verändern, wenn $c$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $c$.",
+      "Die gewinnmaximale Menge soll 12,5 ME betragen. Bestimme den zugehörigen Wert von $c$.",
+      "Bestimme den Wert von $c$, für den bei 4 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 5 ME in Abhängigkeit von $c$.",
+      "Gib an, wie sich die Fixkosten verändern, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:MC:~\\( x_w=\\frac{c}{6} \\)~\\( x_w=\\frac{2}{3}c \\)~\\( x_w=3c \\)~=\\( x_w=\\frac{c}{3} \\)}",
@@ -187,13 +187,13 @@
     ]
   },
   {
-    "einleitung": "Die Textilfirma Nordfaden ist alleinige Anbieterin von T-Shirts aus einer selbst entwickelten Algenfaser. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}1x^3-2{,}4x^2+tx+62$ und $30\\le t\\le 55$ beschrieben. Der Wert des Parameters $t$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-5x+100$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Textilfirma Nordfaden ist alleinige Anbieterin von T-Shirts aus einer selbst entwickelten Algenfaser. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}1x^3-2{,}4x^2+tx+62$ und $30\\le t\\le 55$ beschrieben. Der Wert des Parameters $t$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-5x+100$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Die gewinnmaximale Menge soll 7 ME betragen. Bestimmen Sie den zugehörigen Wert von $t$.",
-      "Bestimmen Sie den Wert von $t$, für den bei 1 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 10 ME in Abhängigkeit von $t$.",
-      "Geben Sie an, wie sich die gewinnmaximale Menge verändert, wenn $t$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Die gewinnmaximale Menge soll 7 ME betragen. Bestimme den zugehörigen Wert von $t$.",
+      "Bestimme den Wert von $t$, für den bei 1 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 10 ME in Abhängigkeit von $t$.",
+      "Gib an, wie sich die gewinnmaximale Menge verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=8:0,1}",
@@ -204,13 +204,13 @@
     ]
   },
   {
-    "einleitung": "Die Mühle Kornblume ist alleinige Anbieterin eines Mehls aus einer geschützten Urgetreidesorte. Die Preis-Absatz-Funktion $p_a$ mit $p_a(x)=-5x+a$ und $130\\le a\\le 220$ hängt über den Parameter $a$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}2x^3-4{,}8x^2+50x+59$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Mühle Kornblume ist alleinige Anbieterin eines Mehls aus einer geschützten Urgetreidesorte. Die Preis-Absatz-Funktion $p_a$ mit $p_a(x)=-5x+a$ und $130\\le a\\le 220$ hängt über den Parameter $a$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}2x^3-4{,}8x^2+50x+59$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die erlösmaximale Menge in Abhängigkeit von $a$.",
-      "Bestimmen Sie den maximalen Gewinn für $a=210$.",
-      "Bestimmen Sie die Werte von $a$, für die bei 20 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich die Fixkosten verändern, wenn $a$ größer wird.",
-      "Geben Sie an, wie sich die Gewinngrenze verändert, wenn $a$ größer wird."
+      "Bestimme die erlösmaximale Menge in Abhängigkeit von $a$.",
+      "Bestimme den maximalen Gewinn für $a=210$.",
+      "Bestimme die Werte von $a$, für die bei 20 ME Gewinn erzielt wird.",
+      "Gib an, wie sich die Fixkosten verändern, wenn $a$ größer wird.",
+      "Gib an, wie sich die Gewinngrenze verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:MC:~=\\( x_{Emax}=\\frac{a}{10} \\)~\\( x_{Emax}=\\frac{a}{20} \\)~\\( x_{Emax}=10a \\)~\\( x_{Emax}=\\frac{a}{5} \\)}",
@@ -221,13 +221,13 @@
     ]
   },
   {
-    "einleitung": "Die Textilfirma Nordfaden ist alleinige Anbieterin von T-Shirts aus einer selbst entwickelten Algenfaser. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+33x+28$ und $2{,}1\\le a\\le 4{,}1$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-8x+200$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Textilfirma Nordfaden ist alleinige Anbieterin von T-Shirts aus einer selbst entwickelten Algenfaser. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}2x^3-ax^2+33x+28$ und $2{,}1\\le a\\le 4{,}1$ beschrieben. Der Wert des Parameters $a$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-8x+200$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie den Wert von $a$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 6 ME liegt.",
-      "Die gewinnmaximale Menge soll 10 ME betragen. Bestimmen Sie den zugehörigen Wert von $a$.",
-      "Bestimmen Sie die Werte von $a$, für die bei 20 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird.",
-      "Geben Sie an, wie sich die Fixkosten verändern, wenn $a$ größer wird."
+      "Bestimme den Wert von $a$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 6 ME liegt.",
+      "Die gewinnmaximale Menge soll 10 ME betragen. Bestimme den zugehörigen Wert von $a$.",
+      "Bestimme die Werte von $a$, für die bei 20 ME Gewinn erzielt wird.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird.",
+      "Gib an, wie sich die Fixkosten verändern, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=3,6:0,011}",
@@ -238,13 +238,13 @@
     ]
   },
   {
-    "einleitung": "Die Solaris GmbH verkauft Standard-Solarmodule auf einem stark umkämpften Markt. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=0{,}25x^3-7{,}5x^2+cx+59$ und $78\\le c\\le 120$ beschrieben. Der Wert des Parameters $c$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 73 GE/ME, die Kapazitätsgrenze 31 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Solaris GmbH verkauft Standard-Solarmodule auf einem stark umkämpften Markt. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=0{,}25x^3-7{,}5x^2+cx+59$ und $78\\le c\\le 120$ beschrieben. Der Wert des Parameters $c$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 73 GE/ME, die Kapazitätsgrenze 31 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Die gewinnmaximale Menge soll 18 ME betragen. Bestimmen Sie den zugehörigen Wert von $c$.",
-      "Bestimmen Sie die Werte von $c$, für die bei 5 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $c$ größer wird.",
-      "Geben Sie an, wie sich die Gewinngrenze verändert, wenn $c$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Die gewinnmaximale Menge soll 18 ME betragen. Bestimme den zugehörigen Wert von $c$.",
+      "Bestimme die Werte von $c$, für die bei 5 ME Gewinn erzielt wird.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $c$ größer wird.",
+      "Gib an, wie sich die Gewinngrenze verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=10:0,1}",
@@ -255,13 +255,13 @@
     ]
   },
   {
-    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}25x^3-tx^2+4{,}8x+52$ und $0{,}76\\le t\\le 1{,}7$ beschrieben. Der Wert des Parameters $t$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 25 GE/ME, die Kapazitätsgrenze 13 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Druckerei Papyrus fertigt Visitenkarten und steht dabei im Wettbewerb mit vielen Online-Druckereien. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}25x^3-tx^2+4{,}8x+52$ und $0{,}76\\le t\\le 1{,}7$ beschrieben. Der Wert des Parameters $t$ hängt vom eingesetzten Fertigungsverfahren ab. Der Marktpreis beträgt 25 GE/ME, die Kapazitätsgrenze 13 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $t$.",
-      "Bestimmen Sie den maximalen Gewinn für $t=0{,}88$.",
-      "Bestimmen Sie die Werte von $t$, für die bei 10 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich der maximale Erlös verändert, wenn $t$ größer wird.",
-      "Geben Sie an, wie sich die gewinnmaximale Menge verändert, wenn $t$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum in Abhängigkeit von $t$.",
+      "Bestimme den maximalen Gewinn für $t=0{,}88$.",
+      "Bestimme die Werte von $t$, für die bei 10 ME Gewinn erzielt wird.",
+      "Gib an, wie sich der maximale Erlös verändert, wenn $t$ größer wird.",
+      "Gib an, wie sich die gewinnmaximale Menge verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:MC:~\\( x_w=\\frac{3}{4}t \\)~\\( x_w=\\frac{8}{3}t \\)~\\( x_w=\\frac{2}{3}t \\)~=\\( x_w=\\frac{4}{3}t \\)}",
@@ -272,13 +272,13 @@
     ]
   },
   {
-    "einleitung": "Die Möbelmanufaktur Lindner ist mit ihrem patentierten, stufenlos ausziehbaren Esstisch alleinige Anbieterin. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}5x^3-4{,}5x^2+ax+40$ und $18\\le a\\le 36$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-5x+57$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Möbelmanufaktur Lindner ist mit ihrem patentierten, stufenlos ausziehbaren Esstisch alleinige Anbieterin. Die Kosten werden durch die Funktion $K_a$ mit $K_a(x)=0{,}5x^3-4{,}5x^2+ax+40$ und $18\\le a\\le 36$ beschrieben. Der Wert des Parameters $a$ hängt von den Rohstoffpreisen ab. Die Preis-Absatz-Funktion lautet $p(x)=-5x+57$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Bestimmen Sie den maximalen Gewinn für $a=27$.",
-      "Bestimmen Sie die Werte von $a$, für die bei 2 ME Gewinn erzielt wird.",
-      "Geben Sie an, wie sich die Gewinngrenze verändert, wenn $a$ größer wird.",
-      "Geben Sie an, wie sich die Fixkosten verändern, wenn $a$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Bestimme den maximalen Gewinn für $a=27$.",
+      "Bestimme die Werte von $a$, für die bei 2 ME Gewinn erzielt wird.",
+      "Gib an, wie sich die Gewinngrenze verändert, wenn $a$ größer wird.",
+      "Gib an, wie sich die Fixkosten verändern, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=3:0,1}",
@@ -289,13 +289,13 @@
     ]
   },
   {
-    "einleitung": "Die Rösterei Bohnenwerk ist alleinige Anbieterin kompostierbarer Kaffeekapseln, für die sie ein Patent hält. Die Preis-Absatz-Funktion $p_a$ mit $p_a(x)=-3x+a$ und $59\\le a\\le 81$ hängt über den Parameter $a$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}2x^3-2{,}4x^2+15x+60$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Rösterei Bohnenwerk ist alleinige Anbieterin kompostierbarer Kaffeekapseln, für die sie ein Patent hält. Die Preis-Absatz-Funktion $p_a$ mit $p_a(x)=-3x+a$ und $59\\le a\\le 81$ hängt über den Parameter $a$ von der Konjunktur ab. Für die Herstellung gilt die Kostenfunktion $K(x)=0{,}2x^3-2{,}4x^2+15x+60$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie den Wert von $a$, für den der maximale Erlös 330,75 GE beträgt.",
-      "Bestimmen Sie die gewinnmaximale Menge für $a=69$.",
-      "Bestimmen Sie den Wert von $a$, für den bei 16 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 7 ME in Abhängigkeit von $a$.",
-      "Geben Sie an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
+      "Bestimme den Wert von $a$, für den der maximale Erlös 330,75 GE beträgt.",
+      "Bestimme die gewinnmaximale Menge für $a=69$.",
+      "Bestimme den Wert von $a$, für den bei 16 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 7 ME in Abhängigkeit von $a$.",
+      "Gib an, wie sich die Gewinnschwelle verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=63:0,189}",
@@ -306,13 +306,13 @@
     ]
   },
   {
-    "einleitung": "Die Agrargenossenschaft Elbtal hat eine eigene Kartoffelsorte gezüchtet und ist durch den Sortenschutz alleinige Anbieterin. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=0{,}25x^3-cx^2+42x+92$ und $3{,}4\\le c\\le 5$ beschrieben. Der Wert des Parameters $c$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-2x+60$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Agrargenossenschaft Elbtal hat eine eigene Kartoffelsorte gezüchtet und ist durch den Sortenschutz alleinige Anbieterin. Die Kosten werden durch die Funktion $K_c$ mit $K_c(x)=0{,}25x^3-cx^2+42x+92$ und $3{,}4\\le c\\le 5$ beschrieben. Der Wert des Parameters $c$ hängt vom eingesetzten Fertigungsverfahren ab. Die Preis-Absatz-Funktion lautet $p(x)=-2x+60$. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie den Wert von $c$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 5 ME liegt.",
-      "Bestimmen Sie den maximalen Gewinn für $c=4{,}6$.",
-      "Bestimmen Sie den Wert von $c$, für den bei 4 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 12 ME in Abhängigkeit von $c$.",
-      "Geben Sie an, wie sich die gewinnmaximale Menge verändert, wenn $c$ größer wird."
+      "Bestimme den Wert von $c$, für den der Übergang vom degressiven zum progressiven Kostenwachstum bei 5 ME liegt.",
+      "Bestimme den maximalen Gewinn für $c=4{,}6$.",
+      "Bestimme den Wert von $c$, für den bei 4 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 12 ME in Abhängigkeit von $c$.",
+      "Gib an, wie sich die gewinnmaximale Menge verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=3,75:0,011}",
@@ -323,13 +323,13 @@
     ]
   },
   {
-    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}2x^3-4{,}8x^2+tx+200$ und $48\\le t\\le 86$ beschrieben. Der Wert des Parameters $t$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 81 GE/ME, die Kapazitätsgrenze 30 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runden Sie auf zwei Nachkommastellen.",
+    "einleitung": "Die Frischwerk GmbH ist einer von vielen Herstellern von Fruchtsäften. Die Kosten werden durch die Funktion $K_t$ mit $K_t(x)=0{,}2x^3-4{,}8x^2+tx+200$ und $48\\le t\\le 86$ beschrieben. Der Wert des Parameters $t$ hängt von den Rohstoffpreisen ab. Der Marktpreis beträgt 81 GE/ME, die Kapazitätsgrenze 30 ME. Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. Runde auf zwei Nachkommastellen.",
     "fragen": [
-      "Bestimmen Sie die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
-      "Bestimmen Sie die gewinnmaximale Menge für $t=53$.",
-      "Bestimmen Sie den Wert von $t$, für den bei 5 ME weder Gewinn noch Verlust entsteht.",
-      "Bestimmen Sie den Gewinn bei 9 ME in Abhängigkeit von $t$.",
-      "Geben Sie an, wie sich die Fixkosten verändern, wenn $t$ größer wird."
+      "Bestimme die Menge beim Übergang vom degressiven zum progressiven Kostenwachstum.",
+      "Bestimme die gewinnmaximale Menge für $t=53$.",
+      "Bestimme den Wert von $t$, für den bei 5 ME weder Gewinn noch Verlust entsteht.",
+      "Bestimme den Gewinn bei 9 ME in Abhängigkeit von $t$.",
+      "Gib an, wie sich die Fixkosten verändern, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=8:0,1}",

@@ -42,7 +42,7 @@ class MittlereAenderungsrateGenerator(TaskGenerator):
                 Task(
                     einleitung=(
                         f"Gegeben:\n\n{display_eq(polynomial_latex(case))}\n\n"
-                        f"Berechnen Sie die mittlere Änderungsrate von $ f $ "
+                        f"Berechne die mittlere Änderungsrate von $ f $ "
                         f"im Intervall $ [{fmt(left)};{fmt(right)}] $."
                     ),
                     fragen=[

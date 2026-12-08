@@ -2,8 +2,8 @@
   {
     "einleitung": "Gegeben ist die Matrix $$ A = \\begin{pmatrix} -1 & 7 & -5 & 8 \\\\ 0 & -1 & -4 & 8 \\end{pmatrix}. $$",
     "fragen": [
-      "$ A $ ist eine $ m \\times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-      "Geben Sie die Einträge $ a_{21} $ und $ a_{12} $ an."
+      "$ A $ ist eine $ m \\times n $-Matrix. Gib $ m $ und $ n $ an.",
+      "Gib die Einträge $ a_{21} $ und $ a_{12} $ an."
     ],
     "antworten": [
       "\\( m= \\){1:NUMERICAL:=2:0}\\( n= \\){1:NUMERICAL:=4:0}",
@@ -13,7 +13,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 2 $-Matrix mit $$ a_{ij} = i^2 - j $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=-1:0}<br>\\( c= \\){1:NUMERICAL:=3:0}\\( d= \\){1:NUMERICAL:=2:0}<br>"
@@ -22,7 +22,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 2 $-Matrix mit $$ a_{ij} = i - j $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=-1:0}<br>\\( c= \\){1:NUMERICAL:=1:0}\\( d= \\){1:NUMERICAL:=0:0}<br>\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=1:0}<br>"
@@ -31,8 +31,8 @@
   {
     "einleitung": "Gegeben ist die Matrix $$ A = \\begin{pmatrix} 3 & -1 & 1 & -7 \\\\ 3 & -9 & 9 & -5 \\end{pmatrix}. $$",
     "fragen": [
-      "$ A $ ist eine $ m \\times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-      "Geben Sie die Einträge $ a_{12} $ und $ a_{21} $ an."
+      "$ A $ ist eine $ m \\times n $-Matrix. Gib $ m $ und $ n $ an.",
+      "Gib die Einträge $ a_{12} $ und $ a_{21} $ an."
     ],
     "antworten": [
       "\\( m= \\){1:NUMERICAL:=2:0}\\( n= \\){1:NUMERICAL:=4:0}",
@@ -42,7 +42,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 2 $-Matrix mit $$ a_{ij} = \\begin{cases} 0 & \\text{für } i = j \\\\ i - j & \\text{für } i > j \\\\ i + j & \\text{für } i < j \\end{cases} $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=3:0}<br>\\( c= \\){1:NUMERICAL:=1:0}\\( d= \\){1:NUMERICAL:=0:0}<br>\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=1:0}<br>"
@@ -51,7 +51,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 2 $-Matrix mit $$ a_{ij} = \\begin{cases} i & \\text{für } i \\leq j \\\\ -j & \\text{für } i > j \\end{cases} $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=1:0}<br>\\( c= \\){1:NUMERICAL:=-1:0}\\( d= \\){1:NUMERICAL:=2:0}<br>\\( e= \\){1:NUMERICAL:=-1:0}\\( f= \\){1:NUMERICAL:=-2:0}<br>"
@@ -60,8 +60,8 @@
   {
     "einleitung": "Gegeben ist die Matrix $$ A = \\begin{pmatrix} -6 & 9 & -2 & 4 \\\\ -8 & -2 & 6 & -8 \\end{pmatrix}. $$",
     "fragen": [
-      "$ A $ ist eine $ m \\times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-      "Geben Sie die Einträge $ a_{12} $ und $ a_{21} $ an."
+      "$ A $ ist eine $ m \\times n $-Matrix. Gib $ m $ und $ n $ an.",
+      "Gib die Einträge $ a_{12} $ und $ a_{21} $ an."
     ],
     "antworten": [
       "\\( m= \\){1:NUMERICAL:=2:0}\\( n= \\){1:NUMERICAL:=4:0}",
@@ -71,7 +71,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} 1 & \\text{für } i = j \\\\ i \\cdot j & \\text{für } i \\neq j \\end{cases} $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=2:0}\\( c= \\){1:NUMERICAL:=3:0}<br>\\( d= \\){1:NUMERICAL:=2:0}\\( e= \\){1:NUMERICAL:=1:0}\\( f= \\){1:NUMERICAL:=6:0}<br>\\( g= \\){1:NUMERICAL:=3:0}\\( h= \\){1:NUMERICAL:=6:0}\\( i= \\){1:NUMERICAL:=1:0}<br>"
@@ -80,7 +80,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 2 $-Matrix mit $$ a_{ij} = i + j $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=2:0}\\( b= \\){1:NUMERICAL:=3:0}<br>\\( c= \\){1:NUMERICAL:=3:0}\\( d= \\){1:NUMERICAL:=4:0}<br>"
@@ -89,8 +89,8 @@
   {
     "einleitung": "Gegeben ist die Matrix $$ A = \\begin{pmatrix} -6 & -1 \\\\ 1 & -9 \\\\ 4 & -2 \\end{pmatrix}. $$",
     "fragen": [
-      "$ A $ ist eine $ m \\times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-      "Geben Sie die Einträge $ a_{21} $ und $ a_{12} $ an."
+      "$ A $ ist eine $ m \\times n $-Matrix. Gib $ m $ und $ n $ an.",
+      "Gib die Einträge $ a_{21} $ und $ a_{12} $ an."
     ],
     "antworten": [
       "\\( m= \\){1:NUMERICAL:=3:0}\\( n= \\){1:NUMERICAL:=2:0}",
@@ -100,7 +100,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = i \\cdot j $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=2:0}\\( c= \\){1:NUMERICAL:=3:0}<br>\\( d= \\){1:NUMERICAL:=2:0}\\( e= \\){1:NUMERICAL:=4:0}\\( f= \\){1:NUMERICAL:=6:0}<br>"
@@ -109,7 +109,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} i & \\text{für } i \\leq j \\\\ -j & \\text{für } i > j \\end{cases} $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=1:0}\\( c= \\){1:NUMERICAL:=1:0}<br>\\( d= \\){1:NUMERICAL:=-1:0}\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=2:0}<br>"
@@ -118,8 +118,8 @@
   {
     "einleitung": "Gegeben ist die Matrix $$ A = \\begin{pmatrix} -9 & 4 \\\\ -4 & 8 \\\\ -2 & -1 \\\\ -6 & -4 \\end{pmatrix}. $$",
     "fragen": [
-      "$ A $ ist eine $ m \\times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-      "Geben Sie die Einträge $ a_{21} $ und $ a_{12} $ an."
+      "$ A $ ist eine $ m \\times n $-Matrix. Gib $ m $ und $ n $ an.",
+      "Gib die Einträge $ a_{21} $ und $ a_{12} $ an."
     ],
     "antworten": [
       "\\( m= \\){1:NUMERICAL:=4:0}\\( n= \\){1:NUMERICAL:=2:0}",
@@ -129,7 +129,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = j - 2i $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=-1:0}\\( b= \\){1:NUMERICAL:=0:0}\\( c= \\){1:NUMERICAL:=1:0}<br>\\( d= \\){1:NUMERICAL:=-3:0}\\( e= \\){1:NUMERICAL:=-2:0}\\( f= \\){1:NUMERICAL:=-1:0}<br>"
@@ -138,7 +138,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} i & \\text{für } i \\leq j \\\\ -j & \\text{für } i > j \\end{cases} $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=1:0}\\( c= \\){1:NUMERICAL:=1:0}<br>\\( d= \\){1:NUMERICAL:=-1:0}\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=2:0}<br>\\( g= \\){1:NUMERICAL:=-1:0}\\( h= \\){1:NUMERICAL:=-2:0}\\( i= \\){1:NUMERICAL:=3:0}<br>"
@@ -147,8 +147,8 @@
   {
     "einleitung": "Gegeben ist die Matrix $$ A = \\begin{pmatrix} -4 & -8 \\\\ 5 & -8 \\\\ -3 & 5 \\\\ -8 & -3 \\end{pmatrix}. $$",
     "fragen": [
-      "$ A $ ist eine $ m \\times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-      "Geben Sie die Einträge $ a_{12} $ und $ a_{21} $ an."
+      "$ A $ ist eine $ m \\times n $-Matrix. Gib $ m $ und $ n $ an.",
+      "Gib die Einträge $ a_{12} $ und $ a_{21} $ an."
     ],
     "antworten": [
       "\\( m= \\){1:NUMERICAL:=4:0}\\( n= \\){1:NUMERICAL:=2:0}",
@@ -158,7 +158,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = 2i - j $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=0:0}\\( c= \\){1:NUMERICAL:=-1:0}<br>\\( d= \\){1:NUMERICAL:=3:0}\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=1:0}<br>\\( g= \\){1:NUMERICAL:=5:0}\\( h= \\){1:NUMERICAL:=4:0}\\( i= \\){1:NUMERICAL:=3:0}<br>"
@@ -167,7 +167,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} 1 & \\text{für } i = j \\\\ i \\cdot j & \\text{für } i \\neq j \\end{cases} $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=2:0}\\( c= \\){1:NUMERICAL:=3:0}<br>\\( d= \\){1:NUMERICAL:=2:0}\\( e= \\){1:NUMERICAL:=1:0}\\( f= \\){1:NUMERICAL:=6:0}<br>"
@@ -176,8 +176,8 @@
   {
     "einleitung": "Gegeben ist die Matrix $$ A = \\begin{pmatrix} -6 & 0 & -2 & 6 \\\\ -9 & -9 & -3 & 3 \\\\ 0 & -5 & 3 & 0 \\end{pmatrix}. $$",
     "fragen": [
-      "$ A $ ist eine $ m \\times n $-Matrix. Geben Sie $ m $ und $ n $ an.",
-      "Geben Sie die Einträge $ a_{31} $ und $ a_{13} $ an."
+      "$ A $ ist eine $ m \\times n $-Matrix. Gib $ m $ und $ n $ an.",
+      "Gib die Einträge $ a_{31} $ und $ a_{13} $ an."
     ],
     "antworten": [
       "\\( m= \\){1:NUMERICAL:=3:0}\\( n= \\){1:NUMERICAL:=4:0}",
@@ -187,7 +187,7 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = i - j $$",
     "fragen": [
-      "Bestimmen Sie die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
     ],
     "antworten": [
       "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=-1:0}\\( c= \\){1:NUMERICAL:=-2:0}<br>\\( d= \\){1:NUMERICAL:=1:0}\\( e= \\){1:NUMERICAL:=0:0}\\( f= \\){1:NUMERICAL:=-1:0}<br>\\( g= \\){1:NUMERICAL:=2:0}\\( h= \\){1:NUMERICAL:=1:0}\\( i= \\){1:NUMERICAL:=0:0}<br>"

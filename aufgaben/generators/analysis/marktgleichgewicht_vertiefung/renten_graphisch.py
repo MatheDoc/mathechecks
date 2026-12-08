@@ -333,7 +333,7 @@ class MarketEquilibriumRentenGraphischGenerator(TaskGenerator):
                         f"{szenarien[index].markt} "
                         "Das Diagramm zeigt die Graphen der Angebotsfunktion $ p_A $ und der "
                         "Nachfragefunktion $ p_N $ ($ x $ in ME, $ p $ in GE/ME). "
-                        "Bestimmen Sie anhand des Graphen"
+                        "Bestimme anhand des Graphen"
                     ),
                     fragen=[q for q, _ in items],
                     antworten=[a for _, a in items],

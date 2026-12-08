@@ -63,7 +63,7 @@ class MarketEquilibriumRentenBestimmungPRKRGenerator(TaskGenerator):
                         "Angebot und Nachfrage werden durch folgende Funktionen beschrieben ($ x $ in ME, $ p $ in GE/ME):"
                         f"{_align_equations([supply_latex, demand_latex])}"
                         f"Die Gleichgewichtsmenge beträgt {_fmt_fixed4(eq_x)} ME "
-                        f"und der Gleichgewichtspreis {_fmt_fixed4(eq_p)} GE/ME. Bestimmen Sie (auf 2 NKS gerundet)"
+                        f"und der Gleichgewichtspreis {_fmt_fixed4(eq_p)} GE/ME. Bestimme (auf 2 NKS gerundet)"
                     ),
                     fragen=[
                         "die Konsumentenrente.",

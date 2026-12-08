@@ -13,10 +13,10 @@ $$
 
 beschrieben ($x$ in ME, $p$ in GE/ME).
 
-1. Beschreiben Sie den Einfluss steigender Werte von $w$ auf den Graphen von $p_{A,w}$ und auf die Gleichgewichtsmenge.
-2. Ermitteln Sie die Gleichgewichtsmenge und den Gleichgewichtspreis in Abhängigkeit von $w$.
-3. Bestimmen Sie den Wert von $w$, für den der Gleichgewichtspreis $20$ GE/ME beträgt.
-4. Bestimmen Sie den Wert von $w$, ab dem es kein Marktgleichgewicht mehr gibt.
+1. Beschreibe den Einfluss steigender Werte von $w$ auf den Graphen von $p_{A,w}$ und auf die Gleichgewichtsmenge.
+2. Ermittle die Gleichgewichtsmenge und den Gleichgewichtspreis in Abhängigkeit von $w$.
+3. Bestimme den Wert von $w$, für den der Gleichgewichtspreis $20$ GE/ME beträgt.
+4. Bestimme den Wert von $w$, ab dem es kein Marktgleichgewicht mehr gibt.
 
 {% include graph.html
    funktionen='[

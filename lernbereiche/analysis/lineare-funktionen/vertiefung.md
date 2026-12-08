@@ -20,14 +20,14 @@ Hier können später Transferaufgaben stehen, in denen lineare Modelle vergliche
 
 ### Tarife und Entscheidungen vergleichen
 
-- Drei Tarife unterscheiden sich in Grundgebühr und Preis pro Einheit. Entwickeln Sie eine Entscheidungshilfe dafür, welcher Tarif für welche Nutzung sinnvoll ist.
-- Ein Tarif ist in jedem Fall teurer als ein anderer, obwohl die Grundgebühr kleiner ist. Erklären Sie, wie das möglich ist.
+- Drei Tarife unterscheiden sich in Grundgebühr und Preis pro Einheit. Entwickle eine Entscheidungshilfe dafür, welcher Tarif für welche Nutzung sinnvoll ist.
+- Ein Tarif ist in jedem Fall teurer als ein anderer, obwohl die Grundgebühr kleiner ist. Erkläre, wie das möglich ist.
 
 ### Modelle überprüfen
 
-- Eine Situation wird mit einer linearen Funktion modelliert. Begründen Sie, welche Beobachtungen dafür sprechen und welche dagegen.
-- Diskutieren Sie, warum eine lineare Fortsetzung über einen sehr großen Bereich oft problematisch ist, obwohl das Modell lokal gut passt.
+- Eine Situation wird mit einer linearen Funktion modelliert. Begründe, welche Beobachtungen dafür sprechen und welche dagegen.
+- Diskutiere, warum eine lineare Fortsetzung über einen sehr großen Bereich oft problematisch ist, obwohl das Modell lokal gut passt.
 
 ### Darstellungen verknüpfen
 
-- Beschreiben Sie, wie sich eine Veränderung der Steigung oder des Achsenabschnitts in Term, Tabelle und Graph gleichzeitig zeigt.
+- Beschreibe, wie sich eine Veränderung der Steigung oder des Achsenabschnitts in Term, Tabelle und Graph gleichzeitig zeigt.

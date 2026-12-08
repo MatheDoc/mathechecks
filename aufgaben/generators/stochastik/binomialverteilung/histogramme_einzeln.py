@@ -98,7 +98,7 @@ class BinomialHistogrammeEinzelnGenerator(TaskGenerator):
                 rng.choice(intro_base_variants),
                 "Das Histogramm zeigt die Verteilung der Zufallsgröße $X$.",
                 f"Dabei gibt $X$ an, wie viele {scenario.success_plural} beobachtet werden.",
-                "Bestimmen Sie die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
             )
 
             questions = [

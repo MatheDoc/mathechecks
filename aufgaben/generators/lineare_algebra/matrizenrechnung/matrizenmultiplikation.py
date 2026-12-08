@@ -51,10 +51,10 @@ _KINDS = ["mat-mat", "mat-vec", "row-mat", "row-col", "square"]
 
 def _product_question(label: str, product: list[list[int]]) -> tuple[str, str]:
     if len(product) == 1 and len(product[0]) == 1:
-        return f"Berechnen Sie $ {label} $.", numerical_int(product[0][0])
+        return f"Berechne $ {label} $.", numerical_int(product[0][0])
     fragen, antworten = entry_questions(
         product,
-        question_template=f"Berechnen Sie $ {label} = {{matrix}} $.",
+        question_template=f"Berechne $ {label} = {{matrix}} $.",
     )
     return fragen[0], antworten[0]
 
@@ -97,7 +97,7 @@ def _task(kind: str, rng: random.Random, seen: set, potenz: bool = False, tausch
     )
     frage2, antwort2 = _product_question(label, product)
     fragen = [
-        r"Geben Sie an, welche der Produkte $ A \cdot B $ und $ B \cdot A $ definiert sind.",
+        r"Gib an, welche der Produkte $ A \cdot B $ und $ B \cdot A $ definiert sind.",
         frage2,
     ]
     antworten = [mc(_DEF_OPTIONS, korrekt), antwort2]

@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/finanzmathematik/rentenrechnung/beispiele/01-rentenendwert-umformen.html
 ---
-Bestimmen Sie jeweils die gesuchte Größe.
+Bestimme jeweils die gesuchte Größe.
 
 a) Nachschüssige Rente mit $r = 2\,000$ €, $p = 3\,\%$, $n = 8$. Gesucht: $R_n$.
 

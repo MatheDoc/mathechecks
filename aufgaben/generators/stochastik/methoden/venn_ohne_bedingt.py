@@ -52,7 +52,7 @@ _EINLEITUNG = (
     "in der Ergebnismenge $X$."
 )
 _FRAGE = (
-    "Geben Sie an, welche Wahrscheinlichkeit durch den Inhalt "
+    "Gib an, welche Wahrscheinlichkeit durch den Inhalt "
     "der markierten Fläche dargestellt wird."
 )
 

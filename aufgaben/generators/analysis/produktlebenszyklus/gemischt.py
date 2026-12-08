@@ -873,7 +873,7 @@ class ProduktlebenszyklusKennzahlenGraphischUmsatzGenerator(TaskGenerator):
                     einleitung=(
                         f"{sz.satz} Das Diagramm zeigt den Graphen der Funktion ${k.fname}$, die den {k.adj}en "
                         f"{k.groesse} {sz.produkt_gen} in {k.rate} beschreibt ($t$ in {k.zeit_pl} seit der "
-                        "Markteinführung). Bestimmen Sie anhand des Graphen"
+                        "Markteinführung). Bestimme anhand des Graphen"
                     ),
                     fragen=[q for q, _ in questions],
                     antworten=[a_ for _, a_ in questions],
@@ -957,7 +957,7 @@ class ProduktlebenszyklusKennzahlenGraphischAbleitungGenerator(TaskGenerator):
                     einleitung=(
                         f"{sz.satz} Die Funktion ${k.fname}$ beschreibt den {k.adj}en {k.groesse} "
                         f"{sz.produkt_gen} in {k.rate} ($t$ in {k.zeit_pl} seit der Markteinführung). Das Diagramm zeigt den "
-                        f"Graphen der Ableitungsfunktion ${fprime}$. Bestimmen Sie anhand des Graphen"
+                        f"Graphen der Ableitungsfunktion ${fprime}$. Bestimme anhand des Graphen"
                     ),
                     fragen=[q for q, _ in questions],
                     antworten=[a_ for _, a_ in questions],
@@ -1020,7 +1020,7 @@ class ProduktlebenszyklusKennzahlenRechnerischGesamtGenerator(TaskGenerator):
                 (f"den {k.adj}en {k.groesse} bei der Markteinführung.", _num_tol(case.u(0.0), tolerance=0.1)),
                 (
                     f"ob das Produkt vom Markt genommen wird oder ob sich der {k.adj}e {k.groesse} langfristig "
-                    f"einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts "
+                    f"einem festen Wert annähert, und gib entsprechend den Zeitpunkt des Marktaustritts "
                     f"bzw. den langfristig zu erwartenden {k.adj}en {k.groesse} an.",
                     end_answer,
                 ),
@@ -1036,7 +1036,7 @@ class ProduktlebenszyklusKennzahlenRechnerischGesamtGenerator(TaskGenerator):
                         f"{sz.produkt_gen} in {k.rate} "
                         f"($t$ in {k.zeit_pl} seit der Markteinführung). Gegeben sind:"
                         f"{_align_equations([_u_latex(case, f), _du_latex(case, 1, f), _du_latex(case, 2, f)])}"
-                        "Bestimmen Sie (auf 2 NKS gerundet)"
+                        "Bestimme (auf 2 NKS gerundet)"
                     ),
                     fragen=[q for q, _ in items],
                     antworten=[a_ for _, a_ in items],
@@ -1203,7 +1203,7 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
                     einleitung=(
                         f"{sz.satz} Das Diagramm zeigt den Graphen der Funktion ${f}$, die den {k.adj}en "
                         f"{k.groesse} {sz.produkt_gen} in {k.rate} beschreibt ($t$ in {k.zeit_pl} seit der "
-                        "Markteinführung). Bestimmen Sie anhand des Graphen"
+                        "Markteinführung). Bestimme anhand des Graphen"
                     ),
                     fragen=[q_ for q_, _ in questions],
                     antworten=[a_ for _, a_ in questions],
@@ -1290,7 +1290,7 @@ class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
                         f"{sz.satz} Die Funktion"
                         f"{_display_equation(_u_latex(case, f))}"
                         f"beschreibt den {k.adj}en {k.groesse} {sz.produkt_gen} in {k.rate} ($t$ in {k.zeit_pl} "
-                        f"seit der Markteinführung).{lifecycle_text} Bestimmen Sie (auf 2 NKS gerundet)"
+                        f"seit der Markteinführung).{lifecycle_text} Bestimme (auf 2 NKS gerundet)"
                     ),
                     fragen=[q for q, _ in items],
                     antworten=[a_ for _, a_ in items],

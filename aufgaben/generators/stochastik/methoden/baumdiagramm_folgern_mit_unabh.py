@@ -203,13 +203,13 @@ class MethodenBaumdiagrammFolgernMitUnabhGenerator(TaskGenerator):
 
             intro = (
                 ab_intro(scenario)
-                + "Bestimmen Sie anhand des Baumdiagramms "
+                + "Bestimme anhand des Baumdiagramms "
                 "auf 4 NKS gerundet"
             )
 
             fragen: list[str] = [_frage_text(k, scenario, rng) for k in chosen_keys]
             fragen.append(
-                f"Überprüfen Sie die folgende Behauptung: {claim_text}"
+                f"Überprüfe die folgende Behauptung: {claim_text}"
             )
 
             antworten: list[str] = [

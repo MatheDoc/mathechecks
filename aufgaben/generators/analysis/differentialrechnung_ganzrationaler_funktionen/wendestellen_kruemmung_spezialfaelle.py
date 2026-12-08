@@ -54,7 +54,7 @@ def _balanced_families(count: int) -> list[str]:
 
 def _build_task(case: SimpleInflectionCurvatureCase) -> Task:
     return Task(
-        einleitung=build_inflection_function_intro(case) + " " + build_interval_input_note() + " Bestimmen Sie",
+        einleitung=build_inflection_function_intro(case) + " " + build_interval_input_note() + " Bestimme",
         fragen=[
             "die x-Werte aller Wendestellen.",
             "das Intervall, in dem $f$ linksgekrümmt bzw. konvex ist.",

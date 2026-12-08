@@ -52,7 +52,7 @@ class MethodenVierfelderErstellenInfoUnabhGenerator(TaskGenerator):
             intro = (
                 ab_intro(scenario)
                 + "Die Ereignisse $A$ und $B$ sind stochastisch unabhängig. "
-                "Vervollständigen Sie (auf 4 NKS gerundet) die Vier-Felder-Tafel."
+                "Vervollständige (auf 4 NKS gerundet) die Vier-Felder-Tafel."
             )
 
             fragen = ["" for _ in range(8)]

@@ -48,11 +48,11 @@ def _build_question(
     threshold_text = "kleinsten" if objective == "min" else "größten"
     variants = [
         (
-            f"Bestimmen Sie den {threshold_text} Wert von k, für den die Wahrscheinlichkeit, {event_phrase}, "
+            f"Bestimme den {threshold_text} Wert von k, für den die Wahrscheinlichkeit, {event_phrase}, "
             f"{comp_text} {alpha_percent}% beträgt."
         ),
         (
-            f"Bestimmen Sie den {threshold_text} Schwellenwert k, sodass die Wahrscheinlichkeit, {event_phrase}, "
+            f"Bestimme den {threshold_text} Schwellenwert k, sodass die Wahrscheinlichkeit, {event_phrase}, "
             f"{comp_text} {alpha_percent}% beträgt."
         ),
     ]

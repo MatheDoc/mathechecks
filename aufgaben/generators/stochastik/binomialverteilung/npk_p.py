@@ -31,11 +31,11 @@ def _build_question(
     threshold_text = "kleinsten" if objective == "min" else "größten"
     variants = [
         (
-            f"Bestimmen Sie den {threshold_text} Wert von p für {success_event_accusative}, für den die "
+            f"Bestimme den {threshold_text} Wert von p für {success_event_accusative}, für den die "
             f"Wahrscheinlichkeit, {event_phrase}, {comp_text} {alpha_percent}% beträgt (auf 2 NKS gerundet)."
         ),
         (
-            f"Bestimmen Sie den {threshold_text} Wert von p für {success_event_accusative} so, dass die "
+            f"Bestimme den {threshold_text} Wert von p für {success_event_accusative} so, dass die "
             f"Wahrscheinlichkeit, {event_phrase}, {comp_text} {alpha_percent}% beträgt (auf 2 NKS gerundet)."
         ),
     ]

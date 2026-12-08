@@ -28,7 +28,7 @@ _INTRO = (
     "Ein Startkapital $K_0$ wird $n$ Jahre lang mit dem Zinssatz $p$ verzinst. Zusätzlich werden jährlich "
     "gleich hohe Beträge $r$ eingezahlt (Kapitalaufbau) oder entnommen (Kapitalabbau). Das Endkapital ist "
     "$E_n = K_0 \\cdot q^n \\pm R_n$ bzw. $\\overline{E}_n = K_0 \\cdot q^n \\pm \\overline{R}_n$. "
-    "Bestimmen Sie jeweils die gesuchte Größe."
+    "Bestimme jeweils die gesuchte Größe."
 )
 
 

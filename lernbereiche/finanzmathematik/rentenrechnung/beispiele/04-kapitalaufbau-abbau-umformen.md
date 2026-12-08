@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/finanzmathematik/rentenrechnung/beispiele/04-kapitalaufbau-abbau-umformen.html
 ---
-Bestimmen Sie jeweils die gesuchte Größe.
+Bestimme jeweils die gesuchte Größe.
 
 a) Kapitalaufbau mit nachschüssigen Zahlungen: $K_0 = 10\,000$ €, $r = 1\,200$ €, $p = 3\,\%$, $n = 8$. Gesucht: $E_n$.
 

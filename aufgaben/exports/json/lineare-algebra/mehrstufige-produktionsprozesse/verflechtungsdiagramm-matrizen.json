@@ -1,14 +1,14 @@
 [
   {
-    "einleitung": "Ein Elektronikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bauelementen B1 und B2 zunächst die Platinen P1, P2 und P3 und daraus die Steuergeräte S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $BP$ und $PS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nBP = \\begin{pmatrix} 4 & 8 & b \\\\ 5 & 2 & 0 \\end{pmatrix}, \\quad PS = \\begin{pmatrix} 4 & 2 \\\\ a & c \\\\ 3 & 0 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Elektronikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bauelementen B1 und B2 zunächst die Platinen P1, P2 und P3 und daraus die Steuergeräte S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $BP$ und $PS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nBP = \\begin{pmatrix} 4 & 8 & b \\\\ 5 & 2 & 0 \\end{pmatrix}, \\quad PS = \\begin{pmatrix} 4 & 2 \\\\ a & c \\\\ 3 & 0 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von B2 für die Herstellung von 1 ME von P3 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von P3 für die Herstellung von 1 ME von S2 benötigt werden."
+      "Bestimme, wie viele ME von B2 für die Herstellung von 1 ME von P3 benötigt werden.",
+      "Bestimme, wie viele ME von P3 für die Herstellung von 1 ME von S2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0}",
@@ -94,15 +94,15 @@
     }
   },
   {
-    "einleitung": "Ein Spielwarenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bausteinen B1, B2 und B3 zunächst die Module M1, M2 und M3 und daraus die Sets S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $BM$ und $MS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nBM = \\begin{pmatrix} 3 & 3 & 0 \\\\ 5 & 8 & 3 \\\\ 8 & d & 8 \\end{pmatrix}, \\quad MS = \\begin{pmatrix} a & 0 \\\\ 3 & 5 \\\\ 6 & 0 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Spielwarenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bausteinen B1, B2 und B3 zunächst die Module M1, M2 und M3 und daraus die Sets S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $BM$ und $MS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nBM = \\begin{pmatrix} 3 & 3 & 0 \\\\ 5 & 8 & 3 \\\\ 8 & d & 8 \\end{pmatrix}, \\quad MS = \\begin{pmatrix} a & 0 \\\\ 3 & 5 \\\\ 6 & 0 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von B1 für die Herstellung von 1 ME von M3 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von M3 für die Herstellung von 1 ME von S2 benötigt werden."
+      "Bestimme, wie viele ME von B1 für die Herstellung von 1 ME von M3 benötigt werden.",
+      "Bestimme, wie viele ME von M3 für die Herstellung von 1 ME von S2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=2:0}",
@@ -199,15 +199,15 @@
     }
   },
   {
-    "einleitung": "Ein Bootshersteller fertigt in einem zweistufigen Produktionsprozess aus den Kunststoffen K1 und K2 zunächst die Luftkammern L1, L2 und L3 und daraus die Schlauchboote S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $KL$ und $LS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nKL = \\begin{pmatrix} 0 & 4 & d \\\\ 4 & 0 & 4 \\end{pmatrix}, \\quad LS = \\begin{pmatrix} 5 & 4 \\\\ b & 0 \\\\ 6 & 4 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Bootshersteller fertigt in einem zweistufigen Produktionsprozess aus den Kunststoffen K1 und K2 zunächst die Luftkammern L1, L2 und L3 und daraus die Schlauchboote S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $KL$ und $LS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nKL = \\begin{pmatrix} 0 & 4 & d \\\\ 4 & 0 & 4 \\end{pmatrix}, \\quad LS = \\begin{pmatrix} 5 & 4 \\\\ b & 0 \\\\ 6 & 4 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von K2 für die Herstellung von 1 ME von L2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von L2 für die Herstellung von 1 ME von S2 benötigt werden."
+      "Bestimme, wie viele ME von K2 für die Herstellung von 1 ME von L2 benötigt werden.",
+      "Bestimme, wie viele ME von L2 für die Herstellung von 1 ME von S2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0}",
@@ -288,15 +288,15 @@
     }
   },
   {
-    "einleitung": "Ein Farbenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pigmenten P1, P2 und P3 zunächst die Basisfarben B1 und B2 und daraus die Lacke L1, L2 und L3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $PB$ und $BL$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nPB = \\begin{pmatrix} a & e \\\\ d & 5 \\\\ 6 & 8 \\end{pmatrix}, \\quad BL = \\begin{pmatrix} c & 4 & 3 \\\\ 0 & 3 & 5 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Farbenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pigmenten P1, P2 und P3 zunächst die Basisfarben B1 und B2 und daraus die Lacke L1, L2 und L3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $PB$ und $BL$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nPB = \\begin{pmatrix} a & e \\\\ d & 5 \\\\ 6 & 8 \\end{pmatrix}, \\quad BL = \\begin{pmatrix} c & 4 & 3 \\\\ 0 & 3 & 5 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von P2 für die Herstellung von 1 ME von B2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von B2 für die Herstellung von 1 ME von L1 benötigt werden."
+      "Bestimme, wie viele ME von P2 für die Herstellung von 1 ME von B2 benötigt werden.",
+      "Bestimme, wie viele ME von B2 für die Herstellung von 1 ME von L1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=3:0}",
@@ -388,15 +388,15 @@
     }
   },
   {
-    "einleitung": "Eine Schokoladenfabrik fertigt in einem zweistufigen Produktionsprozess aus den Kakaosorten K1 und K2 zunächst die Schokoladenmassen S1, S2 und S3 und daraus die Tafeln T1, T2 und T3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $KS$ und $ST$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nKS = \\begin{pmatrix} 7 & 8 & 1 \\\\ 1 & 1 & 7 \\end{pmatrix}, \\quad ST = \\begin{pmatrix} 5 & 4 & 6 \\\\ 0 & 6 & 1 \\\\ 0 & e & 6 \\end{pmatrix}\n$$",
+    "einleitung": "Eine Schokoladenfabrik fertigt in einem zweistufigen Produktionsprozess aus den Kakaosorten K1 und K2 zunächst die Schokoladenmassen S1, S2 und S3 und daraus die Tafeln T1, T2 und T3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $KS$ und $ST$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nKS = \\begin{pmatrix} 7 & 8 & 1 \\\\ 1 & 1 & 7 \\end{pmatrix}, \\quad ST = \\begin{pmatrix} 5 & 4 & 6 \\\\ 0 & 6 & 1 \\\\ 0 & e & 6 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von K1 für die Herstellung von 1 ME von S3 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von S3 für die Herstellung von 1 ME von T1 benötigt werden."
+      "Bestimme, wie viele ME von K1 für die Herstellung von 1 ME von S3 benötigt werden.",
+      "Bestimme, wie viele ME von S3 für die Herstellung von 1 ME von T1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0}",
@@ -498,15 +498,15 @@
     }
   },
   {
-    "einleitung": "Ein Getränkehersteller fertigt in einem zweistufigen Produktionsprozess aus den Aromen A1, A2 und A3 zunächst die Sirupe S1 und S2 und daraus die Limonaden L1 und L2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $AS$ und $SL$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nAS = \\begin{pmatrix} e & 8 \\\\ a & 5 \\\\ 3 & 0 \\end{pmatrix}, \\quad SL = \\begin{pmatrix} 1 & 1 \\\\ 0 & 4 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Getränkehersteller fertigt in einem zweistufigen Produktionsprozess aus den Aromen A1, A2 und A3 zunächst die Sirupe S1 und S2 und daraus die Limonaden L1 und L2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $AS$ und $SL$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nAS = \\begin{pmatrix} e & 8 \\\\ a & 5 \\\\ 3 & 0 \\end{pmatrix}, \\quad SL = \\begin{pmatrix} 1 & 1 \\\\ 0 & 4 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von A2 für die Herstellung von 1 ME von S2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von S2 für die Herstellung von 1 ME von L1 benötigt werden."
+      "Bestimme, wie viele ME von A2 für die Herstellung von 1 ME von S2 benötigt werden.",
+      "Bestimme, wie viele ME von S2 für die Herstellung von 1 ME von L1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0}",
@@ -582,15 +582,15 @@
     }
   },
   {
-    "einleitung": "Ein Möbelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Hölzern H1, H2 und H3 zunächst die Platten P1 und P2 und daraus die Schränke S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $HP$ und $PS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nHP = \\begin{pmatrix} 1 & c \\\\ 0 & 6 \\\\ 6 & 0 \\end{pmatrix}, \\quad PS = \\begin{pmatrix} e & a \\\\ 1 & 6 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Möbelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Hölzern H1, H2 und H3 zunächst die Platten P1 und P2 und daraus die Schränke S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $HP$ und $PS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nHP = \\begin{pmatrix} 1 & c \\\\ 0 & 6 \\\\ 6 & 0 \\end{pmatrix}, \\quad PS = \\begin{pmatrix} e & a \\\\ 1 & 6 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von H2 für die Herstellung von 1 ME von P1 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von P2 für die Herstellung von 1 ME von S2 benötigt werden."
+      "Bestimme, wie viele ME von H2 für die Herstellung von 1 ME von P1 benötigt werden.",
+      "Bestimme, wie viele ME von P2 für die Herstellung von 1 ME von S2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=1:0}",
@@ -666,15 +666,15 @@
     }
   },
   {
-    "einleitung": "Ein Teehersteller fertigt in einem zweistufigen Produktionsprozess aus den Kräutern K1 und K2 zunächst die Mischungen M1, M2 und M3 und daraus die Teesorten T1 und T2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $KM$ und $MT$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nKM = \\begin{pmatrix} 8 & 8 & 0 \\\\ d & 4 & 4 \\end{pmatrix}, \\quad MT = \\begin{pmatrix} 6 & 0 \\\\ e & 4 \\\\ 6 & a \\end{pmatrix}\n$$",
+    "einleitung": "Ein Teehersteller fertigt in einem zweistufigen Produktionsprozess aus den Kräutern K1 und K2 zunächst die Mischungen M1, M2 und M3 und daraus die Teesorten T1 und T2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $KM$ und $MT$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nKM = \\begin{pmatrix} 8 & 8 & 0 \\\\ d & 4 & 4 \\end{pmatrix}, \\quad MT = \\begin{pmatrix} 6 & 0 \\\\ e & 4 \\\\ 6 & a \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von K1 für die Herstellung von 1 ME von M1 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von M3 für die Herstellung von 1 ME von T1 benötigt werden."
+      "Bestimme, wie viele ME von K1 für die Herstellung von 1 ME von M1 benötigt werden.",
+      "Bestimme, wie viele ME von M3 für die Herstellung von 1 ME von T1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0}",
@@ -760,15 +760,15 @@
     }
   },
   {
-    "einleitung": "Ein Fahrradhersteller fertigt in einem zweistufigen Produktionsprozess aus den Werkstoffen W1 und W2 zunächst die Baugruppen B1 und B2 und daraus die Fahrräder F1, F2 und F3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $WB$ und $BF$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nWB = \\begin{pmatrix} 3 & b \\\\ 4 & 0 \\end{pmatrix}, \\quad BF = \\begin{pmatrix} 5 & 6 & 0 \\\\ 1 & c & e \\end{pmatrix}\n$$",
+    "einleitung": "Ein Fahrradhersteller fertigt in einem zweistufigen Produktionsprozess aus den Werkstoffen W1 und W2 zunächst die Baugruppen B1 und B2 und daraus die Fahrräder F1, F2 und F3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $WB$ und $BF$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nWB = \\begin{pmatrix} 3 & b \\\\ 4 & 0 \\end{pmatrix}, \\quad BF = \\begin{pmatrix} 5 & 6 & 0 \\\\ 1 & c & e \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von W2 für die Herstellung von 1 ME von B2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von B2 für die Herstellung von 1 ME von F1 benötigt werden."
+      "Bestimme, wie viele ME von W2 für die Herstellung von 1 ME von B2 benötigt werden.",
+      "Bestimme, wie viele ME von B2 für die Herstellung von 1 ME von F1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=6:0}",
@@ -844,15 +844,15 @@
     }
   },
   {
-    "einleitung": "Ein Tierfutterhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährstoffen N1 und N2 zunächst die Vormischungen V1 und V2 und daraus die Futtersorten F1 und F2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $NV$ und $VF$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nNV = \\begin{pmatrix} 0 & 7 \\\\ d & 0 \\end{pmatrix}, \\quad VF = \\begin{pmatrix} a & c \\\\ 2 & 2 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Tierfutterhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährstoffen N1 und N2 zunächst die Vormischungen V1 und V2 und daraus die Futtersorten F1 und F2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $NV$ und $VF$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nNV = \\begin{pmatrix} 0 & 7 \\\\ d & 0 \\end{pmatrix}, \\quad VF = \\begin{pmatrix} a & c \\\\ 2 & 2 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von N1 für die Herstellung von 1 ME von V1 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von V2 für die Herstellung von 1 ME von F1 benötigt werden."
+      "Bestimme, wie viele ME von N1 für die Herstellung von 1 ME von V1 benötigt werden.",
+      "Bestimme, wie viele ME von V2 für die Herstellung von 1 ME von F1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=1:0}",
@@ -917,15 +917,15 @@
     }
   },
   {
-    "einleitung": "Ein Düngemittelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährsalzen N1, N2 und N3 zunächst die Konzentrate K1, K2 und K3 und daraus die Dünger D1 und D2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $NK$ und $KD$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nNK = \\begin{pmatrix} 6 & 2 & 7 \\\\ 6 & 0 & 4 \\\\ 6 & 4 & 6 \\end{pmatrix}, \\quad KD = \\begin{pmatrix} e & 2 \\\\ 1 & 3 \\\\ 1 & 4 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Düngemittelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährsalzen N1, N2 und N3 zunächst die Konzentrate K1, K2 und K3 und daraus die Dünger D1 und D2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $NK$ und $KD$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nNK = \\begin{pmatrix} 6 & 2 & 7 \\\\ 6 & 0 & 4 \\\\ 6 & 4 & 6 \\end{pmatrix}, \\quad KD = \\begin{pmatrix} e & 2 \\\\ 1 & 3 \\\\ 1 & 4 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von N2 für die Herstellung von 1 ME von K2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von K2 für die Herstellung von 1 ME von D2 benötigt werden."
+      "Bestimme, wie viele ME von N2 für die Herstellung von 1 ME von K2 benötigt werden.",
+      "Bestimme, wie viele ME von K2 für die Herstellung von 1 ME von D2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=6:0}",
@@ -1032,15 +1032,15 @@
     }
   },
   {
-    "einleitung": "Ein Kofferhersteller fertigt in einem zweistufigen Produktionsprozess aus den Granulaten G1 und G2 zunächst die Formteile F1, F2 und F3 und daraus die Koffer K1, K2 und K3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $GF$ und $FK$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nGF = \\begin{pmatrix} 6 & a & 6 \\\\ e & 6 & 0 \\end{pmatrix}, \\quad FK = \\begin{pmatrix} 3 & 4 & 3 \\\\ 3 & 6 & 1 \\\\ 0 & 3 & 1 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Kofferhersteller fertigt in einem zweistufigen Produktionsprozess aus den Granulaten G1 und G2 zunächst die Formteile F1, F2 und F3 und daraus die Koffer K1, K2 und K3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $GF$ und $FK$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nGF = \\begin{pmatrix} 6 & a & 6 \\\\ e & 6 & 0 \\end{pmatrix}, \\quad FK = \\begin{pmatrix} 3 & 4 & 3 \\\\ 3 & 6 & 1 \\\\ 0 & 3 & 1 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von G2 für die Herstellung von 1 ME von F2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von F3 für die Herstellung von 1 ME von K1 benötigt werden."
+      "Bestimme, wie viele ME von G2 für die Herstellung von 1 ME von F2 benötigt werden.",
+      "Bestimme, wie viele ME von F3 für die Herstellung von 1 ME von K1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0}",
@@ -1142,15 +1142,15 @@
     }
   },
   {
-    "einleitung": "Eine Großbäckerei fertigt in einem zweistufigen Produktionsprozess aus den Mehlsorten M1 und M2 zunächst die Teige T1, T2 und T3 und daraus die Brote B1 und B2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $MT$ und $TB$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nMT = \\begin{pmatrix} 1 & 1 & e \\\\ a & 0 & d \\end{pmatrix}, \\quad TB = \\begin{pmatrix} 1 & 4 \\\\ 1 & 1 \\\\ c & 6 \\end{pmatrix}\n$$",
+    "einleitung": "Eine Großbäckerei fertigt in einem zweistufigen Produktionsprozess aus den Mehlsorten M1 und M2 zunächst die Teige T1, T2 und T3 und daraus die Brote B1 und B2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $MT$ und $TB$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nMT = \\begin{pmatrix} 1 & 1 & e \\\\ a & 0 & d \\end{pmatrix}, \\quad TB = \\begin{pmatrix} 1 & 4 \\\\ 1 & 1 \\\\ c & 6 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von M1 für die Herstellung von 1 ME von T1 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von T1 für die Herstellung von 1 ME von B1 benötigt werden."
+      "Bestimme, wie viele ME von M1 für die Herstellung von 1 ME von T1 benötigt werden.",
+      "Bestimme, wie viele ME von T1 für die Herstellung von 1 ME von B1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0}",
@@ -1241,15 +1241,15 @@
     }
   },
   {
-    "einleitung": "Ein Sportartikelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Garnen G1 und G2 zunächst die Webstoffe W1 und W2 und daraus die Trikots T1 und T2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $GW$ und $WT$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nGW = \\begin{pmatrix} 4 & e \\\\ 0 & 3 \\end{pmatrix}, \\quad WT = \\begin{pmatrix} 2 & 4 \\\\ 3 & 2 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Sportartikelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Garnen G1 und G2 zunächst die Webstoffe W1 und W2 und daraus die Trikots T1 und T2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $GW$ und $WT$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nGW = \\begin{pmatrix} 4 & e \\\\ 0 & 3 \\end{pmatrix}, \\quad WT = \\begin{pmatrix} 2 & 4 \\\\ 3 & 2 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von G2 für die Herstellung von 1 ME von W1 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von W1 für die Herstellung von 1 ME von T2 benötigt werden."
+      "Bestimme, wie viele ME von G2 für die Herstellung von 1 ME von W1 benötigt werden.",
+      "Bestimme, wie viele ME von W1 für die Herstellung von 1 ME von T2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=3:0}",
@@ -1319,15 +1319,15 @@
     }
   },
   {
-    "einleitung": "Ein Pharmaunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Wirkstoffen W1 und W2 zunächst die Granulate G1 und G2 und daraus die Tabletten T1 und T2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $WG$ und $GT$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nWG = \\begin{pmatrix} 0 & c \\\\ 7 & 0 \\end{pmatrix}, \\quad GT = \\begin{pmatrix} 4 & 6 \\\\ 3 & 4 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Pharmaunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Wirkstoffen W1 und W2 zunächst die Granulate G1 und G2 und daraus die Tabletten T1 und T2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $WG$ und $GT$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nWG = \\begin{pmatrix} 0 & c \\\\ 7 & 0 \\end{pmatrix}, \\quad GT = \\begin{pmatrix} 4 & 6 \\\\ 3 & 4 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von W1 für die Herstellung von 1 ME von G1 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von G2 für die Herstellung von 1 ME von T1 benötigt werden."
+      "Bestimme, wie viele ME von W1 für die Herstellung von 1 ME von G1 benötigt werden.",
+      "Bestimme, wie viele ME von G2 für die Herstellung von 1 ME von T1 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0}",
@@ -1392,15 +1392,15 @@
     }
   },
   {
-    "einleitung": "Ein Müslihersteller fertigt in einem zweistufigen Produktionsprozess aus den Getreidesorten G1, G2 und G3 zunächst die Flockenmischungen F1, F2 und F3 und daraus die Müslis M1, M2 und M3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $GF$ und $FM$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nGF = \\begin{pmatrix} 0 & 5 & d \\\\ 7 & 0 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}, \\quad FM = \\begin{pmatrix} a & 3 & 4 \\\\ 4 & 2 & 0 \\\\ b & 5 & 6 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Müslihersteller fertigt in einem zweistufigen Produktionsprozess aus den Getreidesorten G1, G2 und G3 zunächst die Flockenmischungen F1, F2 und F3 und daraus die Müslis M1, M2 und M3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $GF$ und $FM$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nGF = \\begin{pmatrix} 0 & 5 & d \\\\ 7 & 0 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}, \\quad FM = \\begin{pmatrix} a & 3 & 4 \\\\ 4 & 2 & 0 \\\\ b & 5 & 6 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von G2 für die Herstellung von 1 ME von F2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von F2 für die Herstellung von 1 ME von M3 benötigt werden."
+      "Bestimme, wie viele ME von G2 für die Herstellung von 1 ME von F2 benötigt werden.",
+      "Bestimme, wie viele ME von F2 für die Herstellung von 1 ME von M3 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=5:0}",
@@ -1498,15 +1498,15 @@
     }
   },
   {
-    "einleitung": "Ein Papierhersteller fertigt in einem zweistufigen Produktionsprozess aus den Faserstoffen F1 und F2 zunächst die Papiere P1, P2 und P3 und daraus die Kartonagen K1 und K2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $FP$ und $PK$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nFP = \\begin{pmatrix} 7 & a & e \\\\ 7 & 1 & 5 \\end{pmatrix}, \\quad PK = \\begin{pmatrix} 3 & b \\\\ 4 & 4 \\\\ c & 6 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Papierhersteller fertigt in einem zweistufigen Produktionsprozess aus den Faserstoffen F1 und F2 zunächst die Papiere P1, P2 und P3 und daraus die Kartonagen K1 und K2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $FP$ und $PK$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nFP = \\begin{pmatrix} 7 & a & e \\\\ 7 & 1 & 5 \\end{pmatrix}, \\quad PK = \\begin{pmatrix} 3 & b \\\\ 4 & 4 \\\\ c & 6 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von F2 für die Herstellung von 1 ME von P1 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von P3 für die Herstellung von 1 ME von K2 benötigt werden."
+      "Bestimme, wie viele ME von F2 für die Herstellung von 1 ME von P1 benötigt werden.",
+      "Bestimme, wie viele ME von P3 für die Herstellung von 1 ME von K2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=4:0}",
@@ -1602,15 +1602,15 @@
     }
   },
   {
-    "einleitung": "Ein Kosmetikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pflanzenextrakten P1, P2 und P3 zunächst die Grundmischungen G1, G2 und G3 und daraus die Cremes C1 und C2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $PG$ und $GC$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nPG = \\begin{pmatrix} 1 & 3 & 4 \\\\ 1 & 0 & b \\\\ 5 & 3 & 3 \\end{pmatrix}, \\quad GC = \\begin{pmatrix} 5 & 0 \\\\ 3 & a \\\\ 3 & 1 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Kosmetikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pflanzenextrakten P1, P2 und P3 zunächst die Grundmischungen G1, G2 und G3 und daraus die Cremes C1 und C2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $PG$ und $GC$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nPG = \\begin{pmatrix} 1 & 3 & 4 \\\\ 1 & 0 & b \\\\ 5 & 3 & 3 \\end{pmatrix}, \\quad GC = \\begin{pmatrix} 5 & 0 \\\\ 3 & a \\\\ 3 & 1 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von P2 für die Herstellung von 1 ME von G2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von G3 für die Herstellung von 1 ME von C2 benötigt werden."
+      "Bestimme, wie viele ME von P2 für die Herstellung von 1 ME von G2 benötigt werden.",
+      "Bestimme, wie viele ME von G3 für die Herstellung von 1 ME von C2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=1:0}",
@@ -1712,15 +1712,15 @@
     }
   },
   {
-    "einleitung": "Ein Textilunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Fasern F1 und F2 zunächst die Garne G1, G2 und G3 und daraus die Stoffe S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $FG$ und $GS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nFG = \\begin{pmatrix} 2 & 0 & 6 \\\\ 5 & 6 & e \\end{pmatrix}, \\quad GS = \\begin{pmatrix} 6 & 2 \\\\ b & 6 \\\\ d & c \\end{pmatrix}\n$$",
+    "einleitung": "Ein Textilunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Fasern F1 und F2 zunächst die Garne G1, G2 und G3 und daraus die Stoffe S1 und S2.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $FG$ und $GS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nFG = \\begin{pmatrix} 2 & 0 & 6 \\\\ 5 & 6 & e \\end{pmatrix}, \\quad GS = \\begin{pmatrix} 6 & 2 \\\\ b & 6 \\\\ d & c \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von F1 für die Herstellung von 1 ME von G2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von G2 für die Herstellung von 1 ME von S2 benötigt werden."
+      "Bestimme, wie viele ME von F1 für die Herstellung von 1 ME von G2 benötigt werden.",
+      "Bestimme, wie viele ME von G2 für die Herstellung von 1 ME von S2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=6:0}",
@@ -1811,15 +1811,15 @@
     }
   },
   {
-    "einleitung": "Ein Safthersteller fertigt in einem zweistufigen Produktionsprozess aus den Früchten F1 und F2 zunächst die Direktsäfte D1 und D2 und daraus die Smoothies S1, S2 und S3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $FD$ und $DS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimmen Sie die fehlenden Werte.\n\n$$\nFD = \\begin{pmatrix} 3 & 6 \\\\ 0 & e \\end{pmatrix}, \\quad DS = \\begin{pmatrix} 1 & c & a \\\\ 6 & 5 & 2 \\end{pmatrix}\n$$",
+    "einleitung": "Ein Safthersteller fertigt in einem zweistufigen Produktionsprozess aus den Früchten F1 und F2 zunächst die Direktsäfte D1 und D2 und daraus die Smoothies S1, S2 und S3.\n\nDas Verflechtungsdiagramm und die Produktionsmatrizen $FD$ und $DS$ enthalten die Unbekannten $a$, $b$, $c$, $d$ und $e$. Bestimme die fehlenden Werte.\n\n$$\nFD = \\begin{pmatrix} 3 & 6 \\\\ 0 & e \\end{pmatrix}, \\quad DS = \\begin{pmatrix} 1 & c & a \\\\ 6 & 5 & 2 \\end{pmatrix}\n$$",
     "fragen": [
       "a",
       "b",
       "c",
       "d",
       "e",
-      "Bestimmen Sie, wie viele ME von F1 für die Herstellung von 1 ME von D2 benötigt werden.",
-      "Bestimmen Sie, wie viele ME von D2 für die Herstellung von 1 ME von S2 benötigt werden."
+      "Bestimme, wie viele ME von F1 für die Herstellung von 1 ME von D2 benötigt werden.",
+      "Bestimme, wie viele ME von D2 für die Herstellung von 1 ME von S2 benötigt werden."
     ],
     "antworten": [
       "{1:NUMERICAL:=3:0}",

@@ -18,7 +18,7 @@ $$
 K_f = 10000
 $$
 
-**Frage:** Berechnen Sie die variablen Stückkosten, die variablen Kosten, die Erlöse, den Deckungsbeitrag und den Gewinn.
+**Frage:** Berechne die variablen Stückkosten, die variablen Kosten, die Erlöse, den Deckungsbeitrag und den Gewinn.
 
 **Lösung:**
 
@@ -62,7 +62,7 @@ $$
 G = DB - K_f = 146600 - 10000 = 136600
 $$
 
-**Frage:** Bei unverändertem Preis von E2 soll der Gewinn 150000 GE betragen. Bestimmen Sie den dafür nötigen Preis von E1.
+**Frage:** Bei unverändertem Preis von E2 soll der Gewinn 150000 GE betragen. Bestimme den dafür nötigen Preis von E1.
 
 **Lösung:** Mit dem gesuchten Preis $p_1$ für E1 gilt
 

@@ -163,9 +163,9 @@ class LgsRangkriteriumGenerator(TaskGenerator):
                             + _matrix_latex(matrix=matrix, cols=cols)
                         ),
                         fragen=[
-                            "Bestimmen Sie den Rang von $A$.",
-                            "Bestimmen Sie den Rang von $(A|y)$.",
-                            "Bestimmen Sie $n$ (Anzahl der Unbekannten).",
+                            "Bestimme den Rang von $A$.",
+                            "Bestimme den Rang von $(A|y)$.",
+                            "Bestimme $n$ (Anzahl der Unbekannten).",
                             "Folgerung zur Lösungsmenge:",
                         ],
                         antworten=[

@@ -11,7 +11,7 @@ p_A(x)&=0{,}02x^2+0{,}5x+5.
 \end{align*}
 $$
 
-Berechnen Sie den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht. Bestimmen Sie außerdem Art und Höhe des Überschusses, wenn der Preis auf $40$ GE/ME festgelegt wird.
+Berechne den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht. Bestimme außerdem Art und Höhe des Überschusses, wenn der Preis auf $40$ GE/ME festgelegt wird.
 
 **Höchstpreis und Mindestangebotspreis**
 

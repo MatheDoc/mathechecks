@@ -215,7 +215,7 @@ class ErtragsgesetzlicheKostenNachweisParameterGenerator(TaskGenerator):
                     f"Dabei ist $ {s}\\in\\mathbb{{R}} $ und $ x\\geq 0 $."
                 ),
                 fragen=[
-                    f"Bestimmen Sie die Werte von $ {s} $, für die $ K_{s} $ eine "
+                    f"Bestimme die Werte von $ {s} $, für die $ K_{s} $ eine "
                     f"ertragsgesetzliche Kostenfunktion ist."
                 ],
                 antworten=[_mc(rng, richtig, falsch)],

@@ -141,11 +141,11 @@ class MethodenVierfelderFolgernMitBedingtGenerator(TaskGenerator):
             slots = vft_slots(case)
             intro = (
                 ab_intro(scenario)
-                + "Bestimmen Sie anhand der Vier-Felder-Tafel auf 4 NKS gerundet"
+                + "Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet"
             )
 
             fragen = [_frage_text(k, scenario, rng) for k in chosen_keys]
-            fragen.append(f"Überprüfen Sie die folgende Behauptung: {claim_text}")
+            fragen.append(f"Überprüfe die folgende Behauptung: {claim_text}")
 
             antworten = [
                 numerical_stochastik_calc(probs[k])

@@ -52,7 +52,7 @@ karten:
         - { id: sigma, text: 'Standardabweichung σ', gleichung: '$\sigma=\sqrt{120\cdot 0{,}36\cdot 0{,}64}$<br>$\sigma\approx 5{,}26$' }
     schritte:
       - typ: auswahl
-        frage: '<em>„Bestimmen Sie, wie viele zu trockene Pflanzen <strong>im Durchschnitt</strong> zu erwarten sind.“</em> Was ist gesucht, und welches $p$ setzt du ein?'
+        frage: '<em>„Bestimme, wie viele zu trockene Pflanzen <strong>im Durchschnitt</strong> zu erwarten sind.“</em> Was ist gesucht, und welches $p$ setzt du ein?'
         optionen:
           - 'der Erwartungswert $\mu$, mit $p=0{,}36$'
           - 'der Erwartungswert $\mu$, mit $p=36$'

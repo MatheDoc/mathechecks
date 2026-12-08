@@ -5,7 +5,7 @@
 06  SPF f(x)=a(x-d)²+e – NS über Umstellung
 
 Einheitliches Format:
-- Aufgabentext: "Bestimmen Sie die Nullstellen der Funktion $ f(x) = ... $"
+- Aufgabentext: "Bestimme die Nullstellen der Funktion $ f(x) = ... $"
 - Immer 2 Antwortfelder (x₁ und x₂)
 - Hinweise je nach Fallanzahl
 """
@@ -34,7 +34,7 @@ from aufgaben.generators.analysis.quadratische_funktionen.shared import (
 # ---------------------------------------------------------------------------
 
 _FRAGE = (
-    "Geben Sie die $ x $-Werte in aufsteigender Reihenfolge an. "
+    "Gib die $ x $-Werte in aufsteigender Reihenfolge an. "
     "Bei nur einer Lösung: beide Felder füllen."
 )
 
@@ -43,7 +43,7 @@ def _build_task(eq_latex: str, case: str,
                 x_lo: float | None, x_hi: float | None) -> Task:
     """Erzeugt eine einheitliche Nullstellen-Aufgabe."""
     einleitung = (
-        f"Bestimmen Sie die Nullstellen der Funktion"
+        f"Bestimme die Nullstellen der Funktion"
         f"{display_eq(eq_latex)}"
     )
 

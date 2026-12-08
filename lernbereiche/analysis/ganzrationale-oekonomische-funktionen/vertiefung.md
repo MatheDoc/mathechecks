@@ -20,14 +20,14 @@ Hier können später umfangreichere Aufgaben stehen, in denen Kosten-, Erlös- u
 
 ### Gewinnsituationen analysieren
 
-- Ein Unternehmen verändert gleichzeitig den Preis und die Fixkosten. Untersuchen Sie, wie sich Break-even-Punkte und Gewinnmaximum dadurch verändern.
-- Zwei Produkte haben unterschiedliche Gewinnfunktionen. Entscheiden Sie, welches Produkt bei begrenzter Produktionskapazität priorisiert werden sollte, und begründen Sie Ihre Entscheidung.
+- Ein Unternehmen verändert gleichzeitig den Preis und die Fixkosten. Untersuche, wie sich Break-even-Punkte und Gewinnmaximum dadurch verändern.
+- Zwei Produkte haben unterschiedliche Gewinnfunktionen. Entscheide, welches Produkt bei begrenzter Produktionskapazität priorisiert werden sollte, und begründe deine Entscheidung.
 
 ### Ergebnisse deuten
 
-- Eine Gewinnfunktion hat zwar rechnerisch ein Maximum, dieses liegt aber außerhalb des sinnvollen Produktionsbereichs. Erklären Sie, wie damit fachlich korrekt umzugehen ist.
-- Begründen Sie, warum ein positives Gewinnmaximum allein noch keine gute unternehmerische Entscheidung garantiert.
+- Eine Gewinnfunktion hat zwar rechnerisch ein Maximum, dieses liegt aber außerhalb des sinnvollen Produktionsbereichs. Erkläre, wie damit fachlich korrekt umzugehen ist.
+- Begründe, warum ein positives Gewinnmaximum allein noch keine gute unternehmerische Entscheidung garantiert.
 
 ### Modellkritik
 
-- Diskutieren Sie, an welcher Stelle ein ganzrationales Modell für Erlös oder Gewinn realitätsfern wird und welche Folgen das für Prognosen hat.
+- Diskutiere, an welcher Stelle ein ganzrationales Modell für Erlös oder Gewinn realitätsfern wird und welche Folgen das für Prognosen hat.

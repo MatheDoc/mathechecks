@@ -51,12 +51,12 @@ class BinomialKennzahlenNMuGegebenGenerator(TaskGenerator):
                     einleitung=rng.choice(intro_variants),
                     fragen=[
                         (
-                            f"Bestimmen Sie die Wahrscheinlichkeit, {scenario.success_event_accusative} "
+                            f"Bestimme die Wahrscheinlichkeit, {scenario.success_event_accusative} "
                             "anzutreffen (in\u00a0% auf eine ganze Zahl gerundet)."
                         ),
                         rng.choice([
-                            "Bestimmen Sie die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet).",
-                            "Berechnen Sie $\\sigma$ (auf 2 NKS gerundet).",
+                            "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet).",
+                            "Berechne $\\sigma$ (auf 2 NKS gerundet).",
                         ]),
                     ],
                     antworten=[

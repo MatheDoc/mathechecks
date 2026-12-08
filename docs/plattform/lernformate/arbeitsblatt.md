@@ -41,7 +41,7 @@ Jedes Arbeitsblatt hat denselben Aufbau. Bausteine sind entweder **deterministis
 | 1 | Kopf: Lernbereich, Check-Nummer, Name, Datum | deterministisch | `checks.json` |
 | 2 | Titel des Checks | deterministisch | Front Matter der Einheit (`title`) |
 | 3 | Lernziel („Ich kann …“) | deterministisch | `checks.json` |
-| 4 | Szenario (optional) | KI-Stelle | Skript-Einführung, Einheit |
+| 4 | Szenario oder Einstieg | KI-Stelle | Skript-Einführung, Einheit |
 | 5 | Verständnisfrage | KI-Stelle | Einheit |
 | 6 | Infotext, ggf. mit Graph | KI-Stelle | verdichtet aus dem Check-Abschnitt des Skripts |
 | 6a | Erarbeitungsaufgabe (optional, z. B. Druckvariante eines Widgets) | KI-Stelle | Einheit |
@@ -61,9 +61,11 @@ Der Titel steht in der Einheit, weil `Schlagwort` für Dateinamen und Videotitel
 
 ## Regeln je Baustein
 
-### Szenario (4)
+### Szenario oder Einstieg (4)
 
-- Optional. Innermathematische Checks (z. B. Zinseszinsformel umstellen) beginnen ohne Szenario direkt mit Verständnisfrage oder Infotext, auch wenn der Lernbereich sonst ein Leitszenario hat.
+- Das Blatt ist ein für sich verständliches Material und beginnt nie unvermittelt mit einer Aufgabe. Baustein 4 holt den Lernenden ab: ein Szenario oder, bei innermathematischen Checks (z. B. Gauß-Algorithmus, Zinseszinsformel umstellen), ein **Einstieg** im selben Kasten.
+- Einstieg: 3–5 Sätze. Worum geht es, woran knüpft das Blatt an (Begriff und Verfahren aus früheren Checks, gern an einem kleinen Beispiel aus dem Skript), was lernt man auf dem Blatt. Kein Stoff des Checks selbst.
+- Abkürzungen und Symbole werden bei der ersten Verwendung auf dem Blatt eingeführt („lineares Gleichungssystem (kurz LGS)“), auch wenn das Skript sie früher einführt.
 - Mit Szenario: Kontext, Funktionen bzw. Größen und deren Bedeutung, knapp (Kasten, höchstens eine kleine Tabelle). Grundlage ist das Leitszenario der Skript-Einführung.
 - Zweck: den Lernenden abholen, damit klar ist, worum es geht (Kontext, Größen). Das gilt auch, wenn das Musterbeispiel mit den Zahlen des Leitszenarios rechnet. Keine Leitfrage am Ende, die das Blatt nicht gleich danach beantwortet; eine Frage gehört in die Verständnisfrage (5).
 - **Keine Ergebnisse, die der Check oder sein Musterbeispiel erst berechnet.** Was ein Check aus früheren Checks voraussetzt, nennt das Szenario des Checks als Kontrollwert („Zur Kontrolle: Im Marktgleichgewicht werden 2 000 Helme zu je 120 € verkauft.“), wie im Abitur. Deshalb steht das Szenario je Check in der Einheit; ein gemeinsamer Text je Lernbereich darf eingebunden und ergänzt werden.
@@ -137,7 +139,10 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 | Rechnung | je Umformungsschritt eine Zeile, dazu eine für den Antwortsatz |
 | Fehler finden (erklären, korrigieren, prüfen) | Summe der Teilaufträge, meist 5–7 |
 
-- **Lücken zum Ausfüllen** müssen Handschrift fassen, die größer ist als Druckschrift. In Formeln immer `\luecke[Breite]` (MathJax-Makro im Layout, Standard 4 cm), nie `\underline{\hspace{…}}`: Eine unsichtbare Stütze gibt der Lücke Schreibhöhe und lässt Wurzeln, Klammern und Zeilenabstand mitwachsen. Breite etwa 5 mm je erwartetem Zeichen, mindestens 12 mm (Matrixeintrag), Term mit mehreren Gliedern 5 cm. Im Text `<span class="ab-luecke"></span>` (7 mm hoch, mindestens 30 mm breit).
+- **Lücken zum Ausfüllen** müssen Handschrift fassen, die größer ist als Druckschrift. In Formeln immer `\luecke[Breite]` (MathJax-Makro im Layout, Standard 4 cm), nie `\underline{\hspace{…}}`: Eine unsichtbare Stütze gibt der Lücke Schreibhöhe und lässt Wurzeln, Klammern und Zeilenabstand mitwachsen. Breite etwa 5 mm je erwartetem Zeichen, mindestens 15 mm (Matrixeintrag wie „−12“), Term mit mehreren Gliedern 5 cm. Im Text `<span class="ab-luecke"></span>` (7 mm hoch, mindestens 30 mm breit).
+
+- **Tabellen zum Ausfüllen** (`{: .ab-ausfuelltabelle}`): erste Spalte vorgegeben, die übrigen zum Eintragen; die Spalten haben feste, gleiche Breiten. Einträge so planen, dass sie handschriftlich in eine Spalte passen.
+- **Rechnungen mit mehreren Matrizen oder Schritten** (Gauß-Algorithmus, Fehler finden mit Korrektur): je Matrix etwa zwei Zeilen zusätzlich; eine Zusatzaufgabe desselben Rechentyps bekommt so viel Raum wie die Trainingsaufgabe.
 
 - **Deterministische Bausteine** schätzen selbst: Trainingsaufgabe je Teilaufgabe 0 (Auswahl), 1 (Ablesen, erkennbar an Diagramm und Toleranz ≥ 0,5; eine große Toleranz allein kann relativ sein, z. B. bei Geldbeträgen) oder 4 (Rechnen); Fehler finden 6. Für lange Rechnungen (Gauß-Algorithmus, Hypothesentest) reicht die Schätzung nicht, dort überschreibt die Einheit (LGS 12, Hypothesentest 7). Die Einheit kann das überschreiben, weil nur sie den Rechenweg kennt: `data-raum="0,6"` (je Teilaufgabe) bei der Trainingsaufgabe, `data-raum="7"` bei Fehler finden.
 
@@ -161,6 +166,8 @@ Prototyp (2026-12-07):
 - Layout `_layouts/arbeitsblatt.html` (eigenes A4-Druckmedium ohne App-Stylesheets; Kopf, Lernziel, Selbsteinschätzung, Lösungsblatt), `assets/css/arbeitsblatt.css`, `assets/js/arbeitsblatt.js` (setzt die deterministischen Bausteine ein, sammelt die Lösungen, setzt MathJax und Plotly-Graphen; Diagramme von Trainingsaufgaben über `aufgaben/runtime/task-visuals.js`).
 - Platzhalter in der Einheit: `data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler` (optional `data-zusatz` als weiterer Auftrag), `data-ab-merkkasten`, `data-ab-test="auto"`; Lösungen der KI-Stellen als `.ab-loesung`.
 - Einheiten und Fehlerlösungen in `lernbereiche/<gebiet>/<lb>/einheiten/` und `fehlerloesungen/`: Marktgleichgewicht – Grundlagen `01-…`, `03-…` (gemeinsamer Szenariotext `00-szenario.md`), LGS `02-…`, Zinseszins `01-…`, Hypothesentests `02-…`, ganzrationale ökonomische Funktionen `04-…`.
+- **Seitenumbrüche** (`mitFolgendemZusammenhalten` in `arbeitsblatt.js`): Chromium beachtet `break-after: avoid` nicht zuverlässig. Überleitungen (Überschriften, fette Zwischenzeilen, Sätze mit „:“, kurzer Auftrag unter einer Überschrift, Stichpunkt-Kopf, alles vor den Teilaufgaben einer Trainingsaufgabe) reservieren deshalb unsichtbar die Höhe ihres Folgeblocks (`.ab-ueberleitung::after` mit negativem Rand), in Ketten samt dessen Reserve; Inhalt höchstens 60 mm, kurze Listen ganz, lange bis zum ersten Eintrag, Diagramme mit Zuschlag. Trainingsaufgabe und Selbstkontrolle bleiben ungeteilt, wenn sie auf eine Seite passen, sonst brechen sie zwischen Teilaufgaben um. Die Selbsteinschätzung hängt an der letzten Testfrage.
+- **Lösungen beim Austeilen:** Das Lösungsblatt beginnt auf einer neuen Seite, aber nicht sicher auf einer Vorderseite (`break-before: right` beachtet Chromium nicht). Zum Austeilen Blatt ohne Lösungen drucken (Schalter „Lösungen“) und die Lösungen getrennt.
 - Lösung der Trainingsaufgabe: Zahlen mit so vielen Nachkommastellen wie die Toleranz braucht (mindestens 2, dann „≈“), Tausendertrennung ab fünf Stellen.
 - Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS.
 - Verlinkung zum Testen: `arbeitsblaetter.json` (check_id → URL) und Eintrag „Arbeitsblatt (Test)“ im ⋮-Menü der Kompetenzliste (`assets/js/modules/kompetenzliste.js`); entfällt mit dem Aufräumen der Kompetenzliste.
@@ -168,7 +175,7 @@ Prototyp (2026-12-07):
 Beobachtungen aus den Prototypen:
 
 - **Selbstkontrolle:** Die Regel „Fragen 1, 3, 5, 7, 9“ trifft in Check 1 vier gleichartige Fragen („Welche Stelle des Graphen …?“), weil der Test dort paarweise aufgebaut ist (Stelle, dann Zahlenwert). Bessere Regel offen, z. B. nach verschiedenen Fehlvorstellungen in `fehler`.
-- **Trainingsaufgabe mit Diagramm** (Check 1): Lösung bei Ableseaufgaben als „≈ Wert (Toleranz ±…)“.
+- **Trainingsaufgabe mit Diagramm** (Check 1): Lösung bei Ableseaufgaben als „≈ Wert“, ohne Toleranzangabe (entschieden 2026-12-08).
 
 Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag eingearbeitet (Szenario, Erarbeitungsaufgabe 6a, Widgets, Auswahl der Trainingsaufgabe, Merkkasten):
 

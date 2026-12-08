@@ -20,14 +20,14 @@ Hier können später Aufgaben stehen, in denen Baumdiagramme nicht nur abgearbei
 
 ### Strukturen vergleichen
 
-- Zwei Zufallsexperimente führen auf dieselbe Endwahrscheinlichkeit, haben aber unterschiedliche Baumstrukturen. Vergleichen Sie die Wege zum Ergebnis.
-- Erklären Sie, wie sich ein Experiment mit Zurücklegen von einem ohne Zurücklegen im Baumdiagramm bemerkbar macht.
+- Zwei Zufallsexperimente führen auf dieselbe Endwahrscheinlichkeit, haben aber unterschiedliche Baumstrukturen. Vergleiche die Wege zum Ergebnis.
+- Erkläre, wie sich ein Experiment mit Zurücklegen von einem ohne Zurücklegen im Baumdiagramm bemerkbar macht.
 
 ### Rückwärts denken
 
-- Für eine gewünschte Zielwahrscheinlichkeit soll ein mehrstufiges Experiment geplant werden. Beschreiben Sie, wie man von der Zielbedingung aus rückwärts denken kann.
-- Eine gegebene Darstellung ist unübersichtlich. Überarbeiten Sie das Baumdiagramm so, dass die Struktur der Situation klarer sichtbar wird.
+- Für eine gewünschte Zielwahrscheinlichkeit soll ein mehrstufiges Experiment geplant werden. Beschreibe, wie man von der Zielbedingung aus rückwärts denken kann.
+- Eine gegebene Darstellung ist unübersichtlich. Überarbeite das Baumdiagramm so, dass die Struktur der Situation klarer sichtbar wird.
 
 ### Modelle prüfen
 
-- Diskutieren Sie, welche Annahmen im Baumdiagramm übersehen werden können und wie sich das auf die berechneten Wahrscheinlichkeiten auswirkt.
+- Diskutiere, welche Annahmen im Baumdiagramm übersehen werden können und wie sich das auf die berechneten Wahrscheinlichkeiten auswirkt.

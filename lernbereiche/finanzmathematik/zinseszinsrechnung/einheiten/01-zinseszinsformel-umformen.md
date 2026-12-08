@@ -11,6 +11,10 @@ noindex: true
 permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/einheiten/01-zinseszinsformel-umformen.html
 ---
 
+<div class="ab-szenario" markdown="1">
+Wer Geld auf einem Konto anlegt, bekommt dafür Zinsen. Der **Zinssatz** $p$ gibt an, wie viel Prozent des Kapitals es pro Jahr an Zinsen gibt: Bei 3 % sind das für 1 000 € im ersten Jahr 30 €. Bleiben die Zinsen auf dem Konto, wächst das Kapital von Jahr zu Jahr. Auf diesem Blatt lernst du, wie viel nach mehreren Jahren auf dem Konto ist und wie man umgekehrt aus dem Endbetrag den Zinssatz, die Laufzeit oder den Anfangsbetrag bestimmt.
+</div>
+
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
 

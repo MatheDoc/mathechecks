@@ -29,13 +29,13 @@ _INTRO_END = (
     "Eine Rente besteht aus $n$ gleich hohen jährlichen Zahlungen $r$, die mit dem Zinssatz $p$ verzinst werden. "
     "Der Rentenendwert ist nachschüssig $R_n = \\frac{r \\cdot (q^n - 1)}{q - 1}$ und vorschüssig "
     "$\\overline{R}_n = \\frac{r \\cdot q \\cdot (q^n - 1)}{q - 1}$. "
-    "Bestimmen Sie jeweils die gesuchte Größe."
+    "Bestimme jeweils die gesuchte Größe."
 )
 _INTRO_BAR = (
     "Eine Rente besteht aus $n$ gleich hohen jährlichen Zahlungen $r$, die mit dem Zinssatz $p$ verzinst werden. "
     "Der Rentenbarwert ist nachschüssig $R_0 = \\frac{r \\cdot (q^n - 1)}{q^n \\cdot (q - 1)}$ und vorschüssig "
     "$\\overline{R}_0 = \\frac{r \\cdot q \\cdot (q^n - 1)}{q^n \\cdot (q - 1)}$. "
-    "Bestimmen Sie jeweils die gesuchte Größe."
+    "Bestimme jeweils die gesuchte Größe."
 )
 
 

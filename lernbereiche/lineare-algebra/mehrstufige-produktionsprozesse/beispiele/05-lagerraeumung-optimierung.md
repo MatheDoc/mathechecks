@@ -10,7 +10,7 @@ $$
 
 sowie $\vec{k}_v = \begin{pmatrix} 10 & 15 & 20 & 30 \end{pmatrix}$ und $\vec{p} = \begin{pmatrix} 25 & 20 & 35 & 45 \end{pmatrix}$.
 
-**Frage:** Bestimmen Sie den ökonomisch sinnvollen Bereich für $t$.
+**Frage:** Bestimme den ökonomisch sinnvollen Bereich für $t$.
 
 **Lösung:** Alle Komponenten von $\vec{m}$ müssen größer oder gleich null sein:
 
@@ -25,7 +25,7 @@ $$
 
 Alle vier Bedingungen sind gleichzeitig erfüllt für $0 \leq t \leq 15$. Der ökonomisch sinnvolle Bereich ist also $t \in [0;\,15]$.
 
-**Frage:** Bestimmen Sie die maximale Menge, die von E1 produziert werden könnte.
+**Frage:** Bestimme die maximale Menge, die von E1 produziert werden könnte.
 
 **Lösung:** $m_1 = 50 + 2t$ wächst mit $t$, wird also maximal für den größten zulässigen Wert $t = 15$:
 
@@ -35,7 +35,7 @@ $$
 
 Es können maximal **80 ME** von E1 produziert werden.
 
-**Frage:** Bestimmen Sie die minimalen variablen Kosten.
+**Frage:** Bestimme die minimalen variablen Kosten.
 
 **Lösung:**
 

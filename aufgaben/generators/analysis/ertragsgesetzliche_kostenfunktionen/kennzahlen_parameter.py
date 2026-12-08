@@ -248,7 +248,7 @@ def _f_bm_term(s: _Schar, rng, belegt):
     zeile = lambda f: f"\\( x_{{BM}}={_vielfaches(f, s.sym)} \\)"
     belegt["thema"].add(BM)
     return (
-        f"Bestimmen Sie das Betriebsminimum in Abhängigkeit von ${s.sym}$.",
+        f"Bestimme das Betriebsminimum in Abhängigkeit von ${s.sym}$.",
         _mc(rng, zeile(r), [zeile(f) for f in falsch]),
     )
 
@@ -278,7 +278,7 @@ def _f_kpu_term(s: _Schar, rng, belegt):
             zeile(f"{_fmt(c)}-{s.sym}"),
         ]
     return (
-        f"Bestimmen Sie die kurzfristige Preisuntergrenze in Abhängigkeit von ${s.sym}$.",
+        f"Bestimme die kurzfristige Preisuntergrenze in Abhängigkeit von ${s.sym}$.",
         _mc(rng, richtig, falsch),
     )
 
@@ -295,7 +295,7 @@ def _f_param_bm(s: _Schar, rng, belegt):
         belegt["x"].add(x0)
         belegt["thema"].add(BM)
         return (
-            f"Das Betriebsminimum soll bei {_fmt(x0)} ME liegen. Bestimmen Sie den zugehörigen Wert von ${s.sym}$.",
+            f"Das Betriebsminimum soll bei {_fmt(x0)} ME liegen. Bestimme den zugehörigen Wert von ${s.sym}$.",
             _num_tol(float(a), _p_tol(float(a))),
         )
     return None
@@ -343,7 +343,7 @@ def _f_param_kpu(s: _Schar, rng, belegt):
         belegt["thema"].add(KPU)
         return (
             f"Die kurzfristige Preisuntergrenze soll {_fmt(p)} GE/ME betragen. "
-            f"Bestimmen Sie den zugehörigen Wert von ${s.sym}$.",
+            f"Bestimme den zugehörigen Wert von ${s.sym}$.",
             _num_tol(float(a), _p_tol(float(a))),
         )
     return None
@@ -364,7 +364,7 @@ def _f_bereich_kpu(s: _Schar, rng, belegt):
         # KPU fällt (Q) bzw. steigt (L) mit dem Parameter
         richtig = "größer als" if EINFLUSS[s.art][KPU] == ABNAHME else "kleiner als"
         return (
-            f"Ein Konkurrent bietet das Produkt für {_fmt(p)} GE/ME an. Bestimmen Sie die Werte von "
+            f"Ein Konkurrent bietet das Produkt für {_fmt(p)} GE/ME an. Bestimme die Werte von "
             f"${s.sym}$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
             _bereich_antwort(s, richtig, a),
         )
@@ -394,7 +394,7 @@ def _f_param_bo(s: _Schar, rng, belegt):
         belegt["x"].add(x0)
         belegt["thema"].add(BO)
         return (
-            f"Das Betriebsoptimum soll bei {_fmt(x0)} ME liegen. Bestimmen Sie den zugehörigen Wert von ${s.sym}$.",
+            f"Das Betriebsoptimum soll bei {_fmt(x0)} ME liegen. Bestimme den zugehörigen Wert von ${s.sym}$.",
             _num_tol(float(a), _p_tol(float(a))),
         )
     return None
@@ -415,7 +415,7 @@ def _f_bereich_lpu(s: _Schar, rng, belegt):
         belegt["x"].add(x1)
         belegt["thema"].add(LPU)
         return (
-            f"Der Marktpreis beträgt {_fmt(p)} GE/ME. Bestimmen Sie die Werte von ${s.sym}$, für die "
+            f"Der Marktpreis beträgt {_fmt(p)} GE/ME. Bestimme die Werte von ${s.sym}$, für die "
             f"die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
             _bereich_antwort(s, "kleiner als", a),
         )
@@ -425,14 +425,14 @@ def _f_bereich_lpu(s: _Schar, rng, belegt):
 def _f_bm_wert(s: _Schar, rng, belegt):
     """L, F: Das Betriebsminimum hängt nicht vom Parameter ab."""
     belegt["thema"].add(BM)
-    return ("Bestimmen Sie das Betriebsminimum.", _num_tol(float(s.bm(s.lo)), X_TOL))
+    return ("Bestimme das Betriebsminimum.", _num_tol(float(s.bm(s.lo)), X_TOL))
 
 
 def _f_kpu_wert(s: _Schar, rng, belegt):
     """F: Die kurzfristige Preisuntergrenze hängt nicht von den Fixkosten ab."""
     belegt["thema"].add(KPU)
     kpu = float(s.kpu(s.lo))
-    return ("Bestimmen Sie die kurzfristige Preisuntergrenze.", _num_tol(kpu, _y_tol(kpu)))
+    return ("Bestimme die kurzfristige Preisuntergrenze.", _num_tol(kpu, _y_tol(kpu)))
 
 
 def _f_lpu_fest(s: _Schar, rng, belegt):
@@ -447,7 +447,7 @@ def _f_lpu_fest(s: _Schar, rng, belegt):
         belegt["thema"].add(LPU)
         lpu = s.lpu(a)
         return (
-            f"Bestimmen Sie die langfristige Preisuntergrenze für ${s.sym}={_fmt(a)}$.",
+            f"Bestimme die langfristige Preisuntergrenze für ${s.sym}={_fmt(a)}$.",
             _num_tol(lpu, _y_tol(lpu)),
         )
     return None
@@ -468,7 +468,7 @@ def _einfluss_frage(nummer: int):
                 kennzahl = rng.choice(passend)
                 belegt["thema"].add(kennzahl)
                 return (
-                    f"Geben Sie an, wie sich {NAMEN[kennzahl]} verändert, wenn ${s.sym}$ größer wird.",
+                    f"Gib an, wie sich {NAMEN[kennzahl]} verändert, wenn ${s.sym}$ größer wird.",
                     _mc_einfluss(richtig),
                 )
         return None
@@ -507,7 +507,7 @@ def _einleitung(s: _Schar, szenario) -> str:
         f"$K_{sym}$ mit $K_{sym}(x)={term}$ und ${bereich}$ beschrieben. "
         f"{BEDEUTUNG[s.art].replace('{sym}', sym)} "
         "Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. "
-        "Runden Sie auf zwei Nachkommastellen."
+        "Runde auf zwei Nachkommastellen."
     )
 
 

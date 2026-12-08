@@ -149,7 +149,7 @@ class LinearRegressionGenerator(TaskGenerator):
                     coeffs = list(_polyfit(x_values, y_values, degree=1))
                     y_pred = _predict_poly(coeffs, x_values)
                     r2 = _r2(y_values, y_pred)
-                    frage_funktion = "Bestimmen Sie die lineare Regressionsfunktion."
+                    frage_funktion = "Bestimme die lineare Regressionsfunktion."
 
                 elif art == "quadratisch":
                     y_values = [
@@ -159,7 +159,7 @@ class LinearRegressionGenerator(TaskGenerator):
                     coeffs = list(_polyfit(x_values, y_values, degree=2))
                     y_pred = _predict_poly(coeffs, x_values)
                     r2 = _r2(y_values, y_pred)
-                    frage_funktion = "Bestimmen Sie die quadratische Regressionsfunktion."
+                    frage_funktion = "Bestimme die quadratische Regressionsfunktion."
 
                 elif art == "kubisch":
                     y_values = [
@@ -169,7 +169,7 @@ class LinearRegressionGenerator(TaskGenerator):
                     coeffs = list(_polyfit(x_values, y_values, degree=3))
                     y_pred = _predict_poly(coeffs, x_values)
                     r2 = _r2(y_values, y_pred)
-                    frage_funktion = "Bestimmen Sie die kubische Regressionsfunktion."
+                    frage_funktion = "Bestimme die kubische Regressionsfunktion."
 
                 else:
                     b_true = uniform_sig(rng, 0.08, 0.35)
@@ -183,7 +183,7 @@ class LinearRegressionGenerator(TaskGenerator):
                     coeffs = [a_fit, b_fit]
                     log_y_pred = [math.log(a_fit) + b_fit * x for x in x_values]
                     r2 = _r2(log_y, log_y_pred)
-                    frage_funktion = "Bestimmen Sie die exponentielle Regressionsfunktion."
+                    frage_funktion = "Bestimme die exponentielle Regressionsfunktion."
 
                 table = _make_table(x_values, y_values)
                 antwort_funktion = _antwort_regression(coeffs, art=art)
@@ -193,7 +193,7 @@ class LinearRegressionGenerator(TaskGenerator):
                         einleitung=f"Gegeben sind die folgenden Wertepaare:{table}",
                         fragen=[
                             frage_funktion,
-                            "Bestimmen Sie das Bestimmtheitsmaß $ R^2 $.",
+                            "Bestimme das Bestimmtheitsmaß $ R^2 $.",
                         ],
                         antworten=[
                             antwort_funktion,

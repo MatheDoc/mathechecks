@@ -66,7 +66,7 @@ class GraphZuGleichungQuadGenerator(TaskGenerator):
             # SPF und FF als je eine Gleichung abfragen
             tasks.append(Task(
                 einleitung=(
-                    "Bestimmen Sie die Gleichung der quadratischen Funktion "
+                    "Bestimme die Gleichung der quadratischen Funktion "
                     "$ f $ in der angegebenen Form."
                 ),
                 fragen=[

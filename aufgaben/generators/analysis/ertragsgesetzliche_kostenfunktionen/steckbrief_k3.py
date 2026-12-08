@@ -234,7 +234,7 @@ class ErtragsgesetzlicheKostenSteckbriefK3Generator(TaskGenerator):
                 tasks.append(
                     Task(
                         einleitung=intro,
-                        fragen=["Bestimmen Sie die kubische Kostenfunktion."],
+                        fragen=["Bestimme die kubische Kostenfunktion."],
                         antworten=[answer],
                     )
                 )

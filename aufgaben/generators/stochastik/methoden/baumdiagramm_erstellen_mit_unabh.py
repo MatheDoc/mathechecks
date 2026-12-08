@@ -113,7 +113,7 @@ class MethodenBaumdiagrammErstellenMitUnabhGenerator(TaskGenerator):
             intro = (
                 ab_intro(scenario)
                 + independence_clause
-                + "Vervollständigen Sie das Baumdiagramm (auf 4 NKS gerundet)."
+                + "Vervollständige das Baumdiagramm (auf 4 NKS gerundet)."
             )
 
             fragen = ["" for _ in range(10)]

@@ -11,7 +11,7 @@ p_A(x)&=0{,}05x^2+x+10.
 \end{align*}
 $$
 
-Berechnen Sie die Konsumenten- und die Produzentenrente und deuten Sie die Ergebnisse im Sachzusammenhang.
+Berechne die Konsumenten- und die Produzentenrente und deute die Ergebnisse im Sachzusammenhang.
 
 **Marktgleichgewicht**
 

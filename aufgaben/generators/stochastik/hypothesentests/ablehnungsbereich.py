@@ -89,7 +89,7 @@ class AblehnungsbereichGenerator(TaskGenerator):
 
             tasks.append(Task(
                 einleitung=intro,
-                fragen=["Bestimmen Sie den Ablehnungsbereich der Nullhypothese."],
+                fragen=["Bestimme den Ablehnungsbereich der Nullhypothese."],
                 antworten=[answer],
             ))
 

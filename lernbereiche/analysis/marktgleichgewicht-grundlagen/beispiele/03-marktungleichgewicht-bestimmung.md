@@ -11,7 +11,7 @@ p_A(x)&=0{,}5x+7.
 \end{align*}
 $$
 
-Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Auf dem Markt wird ein Preis von $10$ GE/ME festgelegt. Geben Sie an, ob ein Nachfrage- oder ein Angebotsüberschuss vorliegt, und bestimmen Sie die Höhe des Überschusses.
+Dabei ist $x$ die Menge in ME und $p$ der Preis in GE/ME. Auf dem Markt wird ein Preis von $10$ GE/ME festgelegt. Gib an, ob ein Nachfrage- oder ein Angebotsüberschuss vorliegt, und bestimme die Höhe des Überschusses.
 
 {% include graph.html
    funktionen='[

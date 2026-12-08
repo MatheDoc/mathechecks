@@ -308,7 +308,7 @@ def _f_parameter_gewinnmaximum(s: _Schar, rng, belegt):
         belegt["a"].add(a)
         return (
             f"Die gewinnmaximale Menge soll {_fmt(x0)} ME betragen. "
-            f"Bestimmen Sie den zugehörigen Wert von ${s.sym}$.",
+            f"Bestimme den zugehörigen Wert von ${s.sym}$.",
             _num_tol(float(a), _p_tol(float(a))),
         )
     return None
@@ -326,12 +326,12 @@ def _f_kennzahl_fester_parameter(s: _Schar, rng, belegt):
         belegt["a"].add(a)
         if rng.random() < 0.5:
             return (
-                f"Bestimmen Sie die gewinnmaximale Menge für ${s.sym}={_fmt(a)}$.",
+                f"Bestimme die gewinnmaximale Menge für ${s.sym}={_fmt(a)}$.",
                 _num_tol(x, X_TOL),
             )
         g_max = float(s.G(x, float(a)))
         return (
-            f"Bestimmen Sie den maximalen Gewinn für ${s.sym}={_fmt(a)}$.",
+            f"Bestimme den maximalen Gewinn für ${s.sym}={_fmt(a)}$.",
             _num_tol(g_max, _y_tol(g_max)),
         )
     return None
@@ -360,7 +360,7 @@ def _f_parameter_gewinn_null(s: _Schar, rng, belegt):
         return None
     x0, a = treffer
     return (
-        f"Bestimmen Sie den Wert von ${s.sym}$, für den bei {_fmt(x0)} ME weder Gewinn noch Verlust entsteht.",
+        f"Bestimme den Wert von ${s.sym}$, für den bei {_fmt(x0)} ME weder Gewinn noch Verlust entsteht.",
         _num_tol(float(a), _p_tol(float(a))),
     )
 
@@ -374,7 +374,7 @@ def _f_parameterbereich(s: _Schar, rng, belegt):
     richtig = "größer als" if s.richtung_gewinn() == ZUNAHME else "kleiner als"
     optionen = "~".join(f"={o}" if o == richtig else o for o in ("kleiner als", "größer als"))
     return (
-        f"Bestimmen Sie die Werte von ${s.sym}$, für die bei {_fmt(x0)} ME Gewinn erzielt wird.",
+        f"Bestimme die Werte von ${s.sym}$, für die bei {_fmt(x0)} ME Gewinn erzielt wird.",
         f"$ {s.sym} $ {{1:MC:~{optionen}}} " + _num_tol(float(a), _p_tol(float(a))),
     )
 
@@ -407,7 +407,7 @@ def _f_gewinn_term(s: _Schar, rng, belegt):
         zeile = lambda c, m: f"\\( G_{s.sym}({x0})={_linear(c, m, s.sym)} \\)"
         belegt["x"].add(x0)
         return (
-            f"Bestimmen Sie den Gewinn bei {_fmt(x0)} ME in Abhängigkeit von ${s.sym}$.",
+            f"Bestimme den Gewinn bei {_fmt(x0)} ME in Abhängigkeit von ${s.sym}$.",
             _mc(rng, zeile(c0, c1), [zeile(c0, -c1), zeile(c0, falsche_potenz), zeile(c0 + 2 * s.k0, c1)]),
         )
     return None
@@ -431,7 +431,7 @@ def _f_uebergang_term(s: _Schar, rng, belegt):
     if optionen is None:
         return None
     belegt["thema"].add("uebergang")
-    return (f"Bestimmen Sie {_UEBERGANG} in Abhängigkeit von ${s.sym}$.", optionen)
+    return (f"Bestimme {_UEBERGANG} in Abhängigkeit von ${s.sym}$.", optionen)
 
 
 def _f_uebergang_parameter(s: _Schar, rng, belegt):
@@ -447,7 +447,7 @@ def _f_uebergang_parameter(s: _Schar, rng, belegt):
         belegt["a"].add(a)
         belegt["thema"].add("uebergang")
         return (
-            f"Bestimmen Sie den Wert von ${s.sym}$, für den der Übergang vom degressiven zum "
+            f"Bestimme den Wert von ${s.sym}$, für den der Übergang vom degressiven zum "
             f"progressiven Kostenwachstum bei {_fmt(x0)} ME liegt.",
             _num_tol(float(a), _p_tol(float(a))),
         )
@@ -458,7 +458,7 @@ def _f_uebergang_wert(s: _Schar, rng, belegt):
     """Schar L: Die Wendestelle hängt nicht vom Parameter ab."""
     x_w = -s.k2 / (3 * s.k3)
     belegt["thema"].add("uebergang")
-    return (f"Bestimmen Sie {_UEBERGANG}.", _num_tol(float(x_w), X_TOL))
+    return (f"Bestimme {_UEBERGANG}.", _num_tol(float(x_w), X_TOL))
 
 
 def _f_preis_term(s: _Schar, rng, belegt):
@@ -475,7 +475,7 @@ def _f_preis_term(s: _Schar, rng, belegt):
     if optionen is None:
         return None
     belegt["thema"].add(thema)
-    return (f"Bestimmen Sie {auftrag} in Abhängigkeit von ${s.sym}$.", optionen)
+    return (f"Bestimme {auftrag} in Abhängigkeit von ${s.sym}$.", optionen)
 
 
 def _f_erloes_parameter(s: _Schar, rng, belegt):
@@ -490,7 +490,7 @@ def _f_erloes_parameter(s: _Schar, rng, belegt):
         belegt["a"].add(a)
         belegt["thema"].add("erloes")
         return (
-            f"Bestimmen Sie den Wert von ${s.sym}$, für den der maximale Erlös {_fmt(e_max)} GE beträgt.",
+            f"Bestimme den Wert von ${s.sym}$, für den der maximale Erlös {_fmt(e_max)} GE beträgt.",
             _num_tol(float(a), _p_tol(float(a))),
         )
     return None
@@ -570,7 +570,7 @@ def _einfluss_frage(nummer: int):
                 kennzahl, verb = rng.choice(pool[richtig])
                 belegt["einfluss"].add(kennzahl)
                 return (
-                    f"Geben Sie an, wie sich {kennzahl} {verb}, wenn ${s.sym}$ größer wird.",
+                    f"Gib an, wie sich {kennzahl} {verb}, wenn ${s.sym}$ größer wird.",
                     _mc_einfluss(richtig),
                 )
         return None
@@ -619,7 +619,7 @@ def _einleitung(s: _Schar, szenario) -> str:
     return (
         f"{szenario.satz(s.markt)} {mitte} "
         "Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Kosten in GE angegeben. "
-        "Runden Sie auf zwei Nachkommastellen."
+        "Runde auf zwei Nachkommastellen."
     )
 
 

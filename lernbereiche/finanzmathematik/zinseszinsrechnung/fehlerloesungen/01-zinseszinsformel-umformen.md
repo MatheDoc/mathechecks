@@ -5,7 +5,7 @@ fehlvorstellung: "Der Gesamtzuwachs wird gleichmäßig auf die Jahre verteilt, a
 ---
 ## Aufgabe
 
-Ein Sparer legt $4\,000$ € an. Die Zinsen bleiben auf dem Konto. Nach 8 Jahren beträgt das Guthaben $5\,000$ €. Bestimmen Sie den Zinssatz.
+Ein Sparer legt $4\,000$ € an. Die Zinsen bleiben auf dem Konto. Nach 8 Jahren beträgt das Guthaben $5\,000$ €. Bestimme den Zinssatz.
 
 ## Fehlerhafte Lösung
 

@@ -5,7 +5,7 @@ fehlvorstellung: "Gewählt wird das k, bei dem die Wahrscheinlichkeit möglichst
 ---
 ## Aufgabe
 
-Bei einem Paketdienst wurden bisher 10 % der Pakete verspätet zugestellt. Nach einer Umstellung der Touren vermutet die Leitung, dass der Anteil gesunken ist. Dazu werden 250 Pakete zufällig ausgewählt. Bestimmen Sie die Entscheidungsregel zum Signifikanzniveau $\alpha=5\,\%$.
+Bei einem Paketdienst wurden bisher 10 % der Pakete verspätet zugestellt. Nach einer Umstellung der Touren vermutet die Leitung, dass der Anteil gesunken ist. Dazu werden 250 Pakete zufällig ausgewählt. Bestimme die Entscheidungsregel zum Signifikanzniveau $\alpha=5\,\%$.
 
 ## Fehlerhafte Lösung
 

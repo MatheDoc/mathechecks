@@ -94,7 +94,7 @@ class AbsoluteHaeufigkeitenGenerator(TaskGenerator):
                 f"{counts['anb']} Fälle, in denen {texte['panb']}; "
                 f"{counts['nab']} Fälle, in denen {texte['pnab']}; "
                 f"{counts['nanb']} Fälle, in denen {texte['pnanb']}. "
-                "Ein Fall wird zufällig ausgewählt. Berechnen Sie die Wahrscheinlichkeit, dass"
+                "Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass"
             )
 
             tasks.append(Task(einleitung=einleitung, fragen=fragen, antworten=antworten))

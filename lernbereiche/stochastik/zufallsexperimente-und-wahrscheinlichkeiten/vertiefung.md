@@ -20,14 +20,14 @@ Hier können später Transferaufgaben stehen, in denen Ergebnisräume bewusst ge
 
 ### Ergebnisräume sinnvoll wählen
 
-- Beschreiben Sie für dieselbe Situation zwei mögliche Ergebnisräume und vergleichen Sie, welcher für die Fragestellung geeigneter ist.
-- Eine Rechnung wird unnötig kompliziert, weil ein unpassender Ergebnisraum gewählt wurde. Erklären Sie, wie man das erkennt und verbessert.
+- Beschreibe für dieselbe Situation zwei mögliche Ergebnisräume und vergleiche, welcher für die Fragestellung geeigneter ist.
+- Eine Rechnung wird unnötig kompliziert, weil ein unpassender Ergebnisraum gewählt wurde. Erkläre, wie man das erkennt und verbessert.
 
 ### Strategien vergleichen
 
-- Berechnen Sie eine Wahrscheinlichkeit direkt und über das Gegenereignis und begründen Sie, welcher Weg hier übersichtlicher ist.
-- Untersuchen Sie, wann die Laplace-Annahme gerechtfertigt ist und wann sie zu falschen Schlüssen führt.
+- Berechne eine Wahrscheinlichkeit direkt und über das Gegenereignis und begründe, welcher Weg hier übersichtlicher ist.
+- Untersuche, wann die Laplace-Annahme gerechtfertigt ist und wann sie zu falschen Schlüssen führt.
 
 ### Sprache und Wahrscheinlichkeit verbinden
 
-- Formulieren Sie eine sprachlich unklare Wahrscheinlichkeitsaussage mathematisch präzise und erklären Sie, warum diese Präzision wichtig ist.
+- Formuliere eine sprachlich unklare Wahrscheinlichkeitsaussage mathematisch präzise und erkläre, warum diese Präzision wichtig ist.

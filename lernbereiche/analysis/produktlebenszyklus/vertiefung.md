@@ -20,14 +20,14 @@ Hier können später längere Analyseaufgaben stehen, in denen Absatzverläufe b
 
 ### Phasen eines Produkts begründen
 
-- Erklären Sie, warum der Wendepunkt der Absatzfunktion nicht mit dem Absatzmaximum zusammenfällt, aber trotzdem für unternehmerische Entscheidungen wichtig ist.
-- Zwei Produkte haben denselben maximalen Absatz, aber unterschiedlich schnelle Einführungs- und Rückgangsphasen. Vergleichen Sie die Verläufe und deuten Sie die Unterschiede.
+- Erkläre, warum der Wendepunkt der Absatzfunktion nicht mit dem Absatzmaximum zusammenfällt, aber trotzdem für unternehmerische Entscheidungen wichtig ist.
+- Zwei Produkte haben denselben maximalen Absatz, aber unterschiedlich schnelle Einführungs- und Rückgangsphasen. Vergleiche die Verläufe und deute die Unterschiede.
 
 ### Entscheidungen aus Funktionen ableiten
 
-- Entwickeln Sie Kriterien dafür, wann ein Nachfolgeprodukt eingeführt werden sollte, und stützen Sie Ihre Begründung auf den Verlauf von Absatz und Änderungsrate.
-- Diskutieren Sie, warum ein mathematisch gut passendes Modell den tatsächlichen Markterfolg eines Produkts nur begrenzt vorhersagen kann.
+- Entwickle Kriterien dafür, wann ein Nachfolgeprodukt eingeführt werden sollte, und stütze deine Begründung auf den Verlauf von Absatz und Änderungsrate.
+- Diskutiere, warum ein mathematisch gut passendes Modell den tatsächlichen Markterfolg eines Produkts nur begrenzt vorhersagen kann.
 
 ### Modellkritik
 
-- Beschreiben Sie Einflüsse wie Konkurrenz, Trends oder Marketing, die im Modell nicht direkt sichtbar sind, aber den Produktlebenszyklus stark verändern können.
+- Beschreibe Einflüsse wie Konkurrenz, Trends oder Marketing, die im Modell nicht direkt sichtbar sind, aber den Produktlebenszyklus stark verändern können.

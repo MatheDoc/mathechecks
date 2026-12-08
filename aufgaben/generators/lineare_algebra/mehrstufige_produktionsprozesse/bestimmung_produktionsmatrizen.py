@@ -79,7 +79,7 @@ class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
                     )
 
             tasks.append(Task(
-                einleitung="Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+                einleitung="Berechne jeweils die fehlende Produktionsmatrix.",
                 fragen=fragen,
                 antworten=antworten,
             ))

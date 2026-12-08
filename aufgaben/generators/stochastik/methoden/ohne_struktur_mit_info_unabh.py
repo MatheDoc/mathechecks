@@ -158,7 +158,7 @@ class OhneStrukturMitInfoUnabhGenerator(TaskGenerator):
                 ab_intro(scenario)
                 + f"Es ist bekannt, dass {given_text}. "
                 "Außerdem sind $A$ und $B$ stochastisch unabhängig. "
-                "Berechnen Sie (auf 4 NKS gerundet)"
+                "Berechne (auf 4 NKS gerundet)"
             )
 
             fragen = [_frage_text(k, scenario, rng) for k in chosen_keys]

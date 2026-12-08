@@ -145,6 +145,25 @@ body {
 /* Eine Aufgabe, die auf eine Seite passt, wird nicht geteilt; längere bricht der Browser trotzdem um. */
 .ab-aufgabe { margin: 5mm 0 3mm; break-inside: avoid; }
 
+/* Lange Aufgaben (Trainingsaufgabe, Selbstkontrolle) dürfen zwischen Teilaufgaben umbrechen,
+   statt geschlossen auf die nächste Seite zu springen und eine halbleere Seite zu hinterlassen. */
+.ab-aufgabe:has([data-ab-training]), .ab-aufgabe:has([data-ab-test]) { break-inside: auto; }
+.ab-aufgabe.ab-ungeteilt { break-inside: avoid; } /* passt auf eine Seite (gesetzt in arbeitsblatt.js) */
+
+/* Überleitung mit Folgeblock zusammenhalten (gesetzt in arbeitsblatt.js): unsichtbarer Platzhalter in der
+   Höhe des Folgeblocks (Obergrenze setzt arbeitsblatt.js), mit negativem Rand, also ohne Einfluss auf das Layout. */
+.ab-ueberleitung { break-inside: avoid; }
+.ab-ueberleitung::after {
+    content: "";
+    display: block;
+    height: var(--ab-folge, 0px);
+    margin-bottom: calc(-1 * var(--ab-folge, 0px));
+    /* in Flex-Überschriften (Aufgabe, Merkkasten) eigene Zeile, sonst schiebt die Grundlinie den Text nach unten */
+    flex-basis: 100%;
+    align-self: flex-start;
+}
+.ab-aufgabe > h3.ab-ueberleitung, .ab-merk > h3.ab-ueberleitung { flex-wrap: wrap; }
+
 /* Seitenumbrüche: Überschriften nicht vom Inhalt trennen, kleine Bausteine nicht teilen */
 .ab-inhalt h2, .ab-aufgabe > h3, .ab-merk > h3, .ab-beispiel > h3 { break-after: avoid; }
 .ab-raum, .ab-fehler, .ab-szenario, .ab-inhalt table, .ab-training > p { break-inside: avoid; }
@@ -297,6 +316,8 @@ body {
         padding: 0;
         box-shadow: none;
     }
+    /* Neue Seite. Eine neue Vorderseite im Duplexdruck (break-before: right) beachtet Chromium nicht;
+       zum Austeilen Blatt und Lösungen getrennt drucken (Schalter „Lösungen“). */
     .ab-loesungsblatt { break-before: page; }
     .ab-lernziel, .ab-szenario, .ab-raum {
         print-color-adjust: exact;
@@ -305,7 +326,10 @@ body {
 }
 
 /* Tabelle zum Ausfüllen (leere Zellen mit Schreibhöhe) */
-.ab-inhalt table.ab-ausfuelltabelle { width: 100%; }
+/* Feste Spaltenbreiten: Die erste Spalte ist vorgegeben (25 %), die übrigen teilen sich den Rest gleich.
+   Sonst richten sich die Breiten nach dem Gedruckten, und leere Spalten zum Ausfüllen werden zu schmal. */
+.ab-inhalt table.ab-ausfuelltabelle { width: 100%; table-layout: fixed; }
+.ab-inhalt table.ab-ausfuelltabelle tr > :first-child { width: 25%; }
 .ab-inhalt table.ab-ausfuelltabelle td { height: 9mm; }
 
 /* Ankreuzoptionen außerhalb einer Liste brauchen Abstand zum folgenden Text */

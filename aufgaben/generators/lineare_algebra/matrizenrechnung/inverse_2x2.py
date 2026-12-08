@@ -35,7 +35,7 @@ def _var_matrix_latex(n: int) -> str:
 
 def _inverse_task(A, inv) -> Task:
     fragen = [
-        "Bestimmen Sie die inverse Matrix "
+        "Bestimme die inverse Matrix "
         f"$ A^{{-1}} = {_var_matrix_latex(2)} $."
     ]
     _, antworten = entry_questions(inv)
@@ -109,7 +109,7 @@ def _parameter(rng: random.Random, seen: set) -> Task | None:
         f"Gegeben sind die Matrizen "
         f"$$ A = {matrix_to_latex(A)}, \\quad B = {B_latex}. $$"
     )
-    fragen = [r"Bestimmen Sie $ t $ so, dass $ B $ die Inverse von $ A $ ist."]
+    fragen = [r"Bestimme $ t $ so, dass $ B $ die Inverse von $ A $ ist."]
     antworten = [numerical_exact(t)]
     return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
 

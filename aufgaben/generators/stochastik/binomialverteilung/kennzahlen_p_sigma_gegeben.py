@@ -46,11 +46,11 @@ class BinomialKennzahlenPSigmaGegebenGenerator(TaskGenerator):
                     einleitung=rng.choice(intro_variants),
                     fragen=[
                         rng.choice([
-                            f"Bestimmen Sie, wie viele {scenario.success_plural} im Durchschnitt zu erwarten sind.",
-                            "Bestimmen Sie den Erwartungswert $\\mu$ der Zufallsgröße.",
+                            f"Bestimme, wie viele {scenario.success_plural} im Durchschnitt zu erwarten sind.",
+                            "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
                         ]),
                         (
-                            f"Bestimmen Sie, wie viele {scenario.sample_object_plural} insgesamt betrachtet "
+                            f"Bestimme, wie viele {scenario.sample_object_plural} insgesamt betrachtet "
                             "werden (als ganze Zahl)."
                         ),
                     ],

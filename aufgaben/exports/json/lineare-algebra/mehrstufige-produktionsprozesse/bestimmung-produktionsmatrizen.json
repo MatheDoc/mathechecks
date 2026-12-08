@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Eine Großbäckerei fertigt in einem zweistufigen Produktionsprozess aus den Mehlsorten M1, M2, M3 und M4 zunächst die Teige T1, T2 und T3 und daraus die Brote B1 und B2.\nGegeben: \\( MT = \\left(\\begin{matrix}2&6&8\\\\7&3&4\\\\3&8&5\\\\4&3&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( TB = \\left(\\begin{matrix}8&1\\\\9&9\\\\1&1\\end{matrix}\\right) \\).\nGesucht: \\( MB = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
       "Ein Tierfutterhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährstoffen N1, N2 und N3 zunächst die Vormischungen V1 und V2 und daraus die Futtersorten F1 und F2.\nGegeben: \\( VF = \\left(\\begin{matrix}2&1\\\\5&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( NF = \\left(\\begin{matrix}49&29\\\\41&23\\\\56&32\\end{matrix}\\right) \\).\nGesucht: \\( NV = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\end{matrix}\\right) \\).",
@@ -13,7 +13,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Sportartikelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Garnen G1, G2 und G3 zunächst die Webstoffe W1, W2 und W3 und daraus die Trikots T1 und T2.\nGegeben: \\( GW = \\left(\\begin{matrix}5&6&3\\\\4&8&9\\\\4&2&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WT = \\left(\\begin{matrix}3&4\\\\7&7\\\\4&2\\end{matrix}\\right) \\).\nGesucht: \\( GT = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\end{matrix}\\right) \\).",
       "Eine Schokoladenfabrik fertigt in einem zweistufigen Produktionsprozess aus den Kakaosorten K1 und K2 zunächst die Schokoladenmassen S1, S2, S3 und S4 und daraus die Tafeln T1, T2, T3 und T4.\nGegeben: \\( ST = \\left(\\begin{matrix}1&2&4&2\\\\0&2&1&1\\\\0&1&1&1\\\\0&1&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KT = \\left(\\begin{matrix}7&42&54&33\\\\7&25&39&22\\end{matrix}\\right) \\).\nGesucht: \\( KS = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\end{matrix}\\right) \\).",
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Möbelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Hölzern H1, H2, H3 und H4 zunächst die Platten P1 und P2 und daraus die Schränke S1 und S2.\nGegeben: \\( HP = \\left(\\begin{matrix}7&3\\\\2&3\\\\7&6\\\\9&6\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PS = \\left(\\begin{matrix}9&9\\\\1&9\\end{matrix}\\right) \\).\nGesucht: \\( HS = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
       "Ein Getränkehersteller fertigt in einem zweistufigen Produktionsprozess aus den Aromen A1, A2 und A3 zunächst die Sirupe S1, S2, S3 und S4 und daraus die Limonaden L1, L2, L3 und L4.\nGegeben: \\( SL = \\left(\\begin{matrix}3&4&8&2\\\\0&1&2&0\\\\1&2&5&0\\\\1&1&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( AL = \\left(\\begin{matrix}27&41&83&18\\\\9&18&38&6\\\\19&34&73&11\\end{matrix}\\right) \\).\nGesucht: \\( AS = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\\\i&j&k&l\\end{matrix}\\right) \\).",
@@ -39,7 +39,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Safthersteller fertigt in einem zweistufigen Produktionsprozess aus den Früchten F1 und F2 zunächst die Direktsäfte D1 und D2 und daraus die Smoothies S1, S2, S3 und S4.\nGegeben: \\( FD = \\left(\\begin{matrix}2&9\\\\8&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( DS = \\left(\\begin{matrix}5&4&1&5\\\\1&4&7&8\\end{matrix}\\right) \\).\nGesucht: \\( FS = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\end{matrix}\\right) \\).",
       "Ein Müslihersteller fertigt in einem zweistufigen Produktionsprozess aus den Getreidesorten G1, G2, G3 und G4 zunächst die Flockenmischungen F1 und F2 und daraus die Müslis M1 und M2.\nGegeben: \\( FM = \\left(\\begin{matrix}0&1\\\\1&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GM = \\left(\\begin{matrix}7&11\\\\4&8\\\\2&7\\\\8&9\\end{matrix}\\right) \\).\nGesucht: \\( GF = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Fahrradhersteller fertigt in einem zweistufigen Produktionsprozess aus den Werkstoffen W1, W2, W3 und W4 zunächst die Baugruppen B1 und B2 und daraus die Fahrräder F1, F2 und F3.\nGegeben: \\( WB = \\left(\\begin{matrix}2&2\\\\2&4\\\\1&4\\\\4&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BF = \\left(\\begin{matrix}3&8&9\\\\3&4&8\\end{matrix}\\right) \\).\nGesucht: \\( WF = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\\\j&k&l\\end{matrix}\\right) \\).",
       "Ein Spielwarenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bausteinen B1, B2 und B3 zunächst die Module M1, M2 und M3 und daraus die Sets S1, S2 und S3.\nGegeben: \\( MS = \\left(\\begin{matrix}1&0&4\\\\2&1&8\\\\2&1&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BS = \\left(\\begin{matrix}34&13&130\\\\26&9&100\\\\27&10&100\\end{matrix}\\right) \\).\nGesucht: \\( BM = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{matrix}\\right) \\).",
@@ -65,7 +65,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Elektronikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bauelementen B1, B2, B3 und B4 zunächst die Platinen P1 und P2 und daraus die Steuergeräte S1 und S2.\nGegeben: \\( BP = \\left(\\begin{matrix}1&6\\\\4&3\\\\7&9\\\\6&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PS = \\left(\\begin{matrix}7&1\\\\6&1\\end{matrix}\\right) \\).\nGesucht: \\( BS = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
       "Ein Kofferhersteller fertigt in einem zweistufigen Produktionsprozess aus den Granulaten G1, G2, G3 und G4 zunächst die Formteile F1 und F2 und daraus die Koffer K1 und K2.\nGegeben: \\( FK = \\left(\\begin{matrix}3&1\\\\1&0\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GK = \\left(\\begin{matrix}26&8\\\\28&8\\\\19&4\\\\34&9\\end{matrix}\\right) \\).\nGesucht: \\( GF = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Pharmaunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Wirkstoffen W1 und W2 zunächst die Granulate G1, G2 und G3 und daraus die Tabletten T1, T2, T3 und T4.\nGegeben: \\( WG = \\left(\\begin{matrix}2&6&9\\\\3&6&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GT = \\left(\\begin{matrix}2&7&6&4\\\\9&7&4&3\\\\2&5&3&2\\end{matrix}\\right) \\).\nGesucht: \\( WT = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\end{matrix}\\right) \\).",
       "Ein Textilunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Fasern F1, F2 und F3 zunächst die Garne G1, G2 und G3 und daraus die Stoffe S1, S2 und S3.\nGegeben: \\( GS = \\left(\\begin{matrix}3&0&2\\\\2&1&1\\\\2&0&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FS = \\left(\\begin{matrix}39&3&23\\\\35&6&20\\\\38&5&21\\end{matrix}\\right) \\).\nGesucht: \\( FG = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{matrix}\\right) \\).",
@@ -91,7 +91,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Eine Schokoladenfabrik fertigt in einem zweistufigen Produktionsprozess aus den Kakaosorten K1 und K2 zunächst die Schokoladenmassen S1, S2 und S3 und daraus die Tafeln T1, T2 und T3.\nGegeben: \\( KS = \\left(\\begin{matrix}8&4&4\\\\9&7&4\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ST = \\left(\\begin{matrix}9&7&8\\\\1&8&8\\\\3&7&2\\end{matrix}\\right) \\).\nGesucht: \\( KT = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\end{matrix}\\right) \\).",
       "Ein Möbelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Hölzern H1, H2 und H3 zunächst die Platten P1, P2 und P3 und daraus die Schränke S1, S2 und S3.\nGegeben: \\( PS = \\left(\\begin{matrix}3&1&0\\\\2&1&0\\\\2&1&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( HS = \\left(\\begin{matrix}37&17&9\\\\33&16&6\\\\45&18&7\\end{matrix}\\right) \\).\nGesucht: \\( HP = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{matrix}\\right) \\).",
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Sportartikelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Garnen G1 und G2 zunächst die Webstoffe W1 und W2 und daraus die Trikots T1 und T2.\nGegeben: \\( GW = \\left(\\begin{matrix}9&2\\\\7&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WT = \\left(\\begin{matrix}9&7\\\\3&7\\end{matrix}\\right) \\).\nGesucht: \\( GT = \\left(\\begin{matrix}a&b\\\\c&d\\end{matrix}\\right) \\).",
       "Ein Getränkehersteller fertigt in einem zweistufigen Produktionsprozess aus den Aromen A1, A2, A3 und A4 zunächst die Sirupe S1, S2 und S3 und daraus die Limonaden L1, L2 und L3.\nGegeben: \\( SL = \\left(\\begin{matrix}5&0&2\\\\2&1&2\\\\2&0&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( AL = \\left(\\begin{matrix}39&4&22\\\\31&2&16\\\\73&9&41\\\\39&5&23\\end{matrix}\\right) \\).\nGesucht: \\( AS = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\\\j&k&l\\end{matrix}\\right) \\).",
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Eine Großbäckerei fertigt in einem zweistufigen Produktionsprozess aus den Mehlsorten M1, M2 und M3 zunächst die Teige T1 und T2 und daraus die Brote B1, B2, B3 und B4.\nGegeben: \\( MT = \\left(\\begin{matrix}5&8\\\\5&6\\\\1&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( TB = \\left(\\begin{matrix}6&6&7&1\\\\9&6&4&1\\end{matrix}\\right) \\).\nGesucht: \\( MB = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\\\i&j&k&l\\end{matrix}\\right) \\).",
       "Ein Müslihersteller fertigt in einem zweistufigen Produktionsprozess aus den Getreidesorten G1, G2 und G3 zunächst die Flockenmischungen F1 und F2 und daraus die Müslis M1 und M2.\nGegeben: \\( FM = \\left(\\begin{matrix}1&1\\\\1&2\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GM = \\left(\\begin{matrix}15&24\\\\9&14\\\\12&18\\end{matrix}\\right) \\).\nGesucht: \\( GF = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\end{matrix}\\right) \\).",
@@ -130,7 +130,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Teehersteller fertigt in einem zweistufigen Produktionsprozess aus den Kräutern K1 und K2 zunächst die Mischungen M1, M2, M3 und M4 und daraus die Teesorten T1, T2, T3 und T4.\nGegeben: \\( KM = \\left(\\begin{matrix}1&1&1&3\\\\1&4&7&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MT = \\left(\\begin{matrix}7&2&5&5\\\\6&5&7&7\\\\7&3&4&6\\\\2&3&4&6\\end{matrix}\\right) \\).\nGesucht: \\( KT = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\end{matrix}\\right) \\).",
       "Ein Farbenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pigmenten P1, P2, P3 und P4 zunächst die Basisfarben B1, B2 und B3 und daraus die Lacke L1, L2 und L3.\nGegeben: \\( BL = \\left(\\begin{matrix}2&1&6\\\\1&1&4\\\\0&0&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PL = \\left(\\begin{matrix}20&14&71\\\\8&7&35\\\\11&8&44\\\\26&17&89\\end{matrix}\\right) \\).\nGesucht: \\( PB = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\\\j&k&l\\end{matrix}\\right) \\).",
@@ -143,7 +143,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Spielwarenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bausteinen B1, B2 und B3 zunächst die Module M1 und M2 und daraus die Sets S1, S2, S3 und S4.\nGegeben: \\( BM = \\left(\\begin{matrix}1&2\\\\3&9\\\\5&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MS = \\left(\\begin{matrix}1&5&1&1\\\\1&6&9&7\\end{matrix}\\right) \\).\nGesucht: \\( BS = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\\\i&j&k&l\\end{matrix}\\right) \\).",
       "Ein Elektronikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bauelementen B1, B2 und B3 zunächst die Platinen P1 und P2 und daraus die Steuergeräte S1 und S2.\nGegeben: \\( PS = \\left(\\begin{matrix}1&2\\\\1&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BS = \\left(\\begin{matrix}6&10\\\\10&19\\\\8&9\\end{matrix}\\right) \\).\nGesucht: \\( BP = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\end{matrix}\\right) \\).",
@@ -156,7 +156,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Safthersteller fertigt in einem zweistufigen Produktionsprozess aus den Früchten F1, F2 und F3 zunächst die Direktsäfte D1, D2 und D3 und daraus die Smoothies S1, S2, S3 und S4.\nGegeben: \\( FD = \\left(\\begin{matrix}4&9&1\\\\9&2&2\\\\8&2&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( DS = \\left(\\begin{matrix}6&2&8&6\\\\2&6&9&3\\\\9&9&6&5\\end{matrix}\\right) \\).\nGesucht: \\( FS = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\\\i&j&k&l\\end{matrix}\\right) \\).",
       "Ein Pharmaunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Wirkstoffen W1, W2, W3 und W4 zunächst die Granulate G1 und G2 und daraus die Tabletten T1 und T2.\nGegeben: \\( GT = \\left(\\begin{matrix}3&2\\\\2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WT = \\left(\\begin{matrix}38&23\\\\11&7\\\\15&8\\\\32&20\\end{matrix}\\right) \\).\nGesucht: \\( WG = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
@@ -169,7 +169,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Textilunternehmen fertigt in einem zweistufigen Produktionsprozess aus den Fasern F1 und F2 zunächst die Garne G1, G2, G3 und G4 und daraus die Stoffe S1, S2 und S3.\nGegeben: \\( FG = \\left(\\begin{matrix}3&2&3&1\\\\4&2&8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GS = \\left(\\begin{matrix}1&5&1\\\\4&6&6\\\\6&5&7\\\\3&2&3\\end{matrix}\\right) \\).\nGesucht: \\( FS = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\end{matrix}\\right) \\).",
       "Ein Papierhersteller fertigt in einem zweistufigen Produktionsprozess aus den Faserstoffen F1 und F2 zunächst die Papiere P1, P2 und P3 und daraus die Kartonagen K1, K2 und K3.\nGegeben: \\( PK = \\left(\\begin{matrix}1&2&2\\\\1&3&2\\\\0&1&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FK = \\left(\\begin{matrix}15&41&35\\\\16&46&38\\end{matrix}\\right) \\).\nGesucht: \\( FP = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\end{matrix}\\right) \\).",
@@ -182,7 +182,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Spielwarenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Bausteinen B1 und B2 zunächst die Module M1, M2, M3 und M4 und daraus die Sets S1 und S2.\nGegeben: \\( BM = \\left(\\begin{matrix}5&3&8&5\\\\4&9&8&5\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MS = \\left(\\begin{matrix}5&1\\\\5&4\\\\8&8\\\\5&8\\end{matrix}\\right) \\).\nGesucht: \\( BS = \\left(\\begin{matrix}a&b\\\\c&d\\end{matrix}\\right) \\).",
       "Ein Bootshersteller fertigt in einem zweistufigen Produktionsprozess aus den Kunststoffen K1, K2, K3 und K4 zunächst die Luftkammern L1 und L2 und daraus die Schlauchboote S1 und S2.\nGegeben: \\( LS = \\left(\\begin{matrix}1&2\\\\1&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KS = \\left(\\begin{matrix}9&21\\\\3&8\\\\10&29\\\\9&24\\end{matrix}\\right) \\).\nGesucht: \\( KL = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
@@ -195,7 +195,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Eine Schokoladenfabrik fertigt in einem zweistufigen Produktionsprozess aus den Kakaosorten K1 und K2 zunächst die Schokoladenmassen S1, S2 und S3 und daraus die Tafeln T1, T2, T3 und T4.\nGegeben: \\( KS = \\left(\\begin{matrix}8&7&6\\\\7&9&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( ST = \\left(\\begin{matrix}6&5&6&5\\\\2&1&5&8\\\\6&1&4&5\\end{matrix}\\right) \\).\nGesucht: \\( KT = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\end{matrix}\\right) \\).",
       "Ein Fahrradhersteller fertigt in einem zweistufigen Produktionsprozess aus den Werkstoffen W1 und W2 zunächst die Baugruppen B1 und B2 und daraus die Fahrräder F1 und F2.\nGegeben: \\( BF = \\left(\\begin{matrix}1&2\\\\2&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( WF = \\left(\\begin{matrix}16&26\\\\11&19\\end{matrix}\\right) \\).\nGesucht: \\( WB = \\left(\\begin{matrix}a&b\\\\c&d\\end{matrix}\\right) \\).",
@@ -208,7 +208,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Möbelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Hölzern H1, H2, H3 und H4 zunächst die Platten P1, P2 und P3 und daraus die Schränke S1, S2 und S3.\nGegeben: \\( HP = \\left(\\begin{matrix}3&9&6\\\\3&7&3\\\\5&4&8\\\\8&1&9\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PS = \\left(\\begin{matrix}1&8&9\\\\7&4&9\\\\2&8&6\\end{matrix}\\right) \\).\nGesucht: \\( HS = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\\\j&k&l\\end{matrix}\\right) \\).",
       "Eine Großbäckerei fertigt in einem zweistufigen Produktionsprozess aus den Mehlsorten M1, M2, M3 und M4 zunächst die Teige T1 und T2 und daraus die Brote B1 und B2.\nGegeben: \\( TB = \\left(\\begin{matrix}5&2\\\\2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( MB = \\left(\\begin{matrix}55&23\\\\9&4\\\\18&8\\\\35&15\\end{matrix}\\right) \\).\nGesucht: \\( MT = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
@@ -221,7 +221,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Düngemittelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Nährsalzen N1, N2, N3 und N4 zunächst die Konzentrate K1, K2 und K3 und daraus die Dünger D1, D2 und D3.\nGegeben: \\( NK = \\left(\\begin{matrix}1&5&1\\\\5&3&2\\\\6&3&2\\\\8&9&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KD = \\left(\\begin{matrix}7&3&3\\\\8&8&5\\\\1&4&7\\end{matrix}\\right) \\).\nGesucht: \\( ND = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\\\g&h&i\\\\j&k&l\\end{matrix}\\right) \\).",
       "Ein Sportartikelhersteller fertigt in einem zweistufigen Produktionsprozess aus den Garnen G1 und G2 zunächst die Webstoffe W1, W2, W3 und W4 und daraus die Trikots T1, T2, T3 und T4.\nGegeben: \\( WT = \\left(\\begin{matrix}1&2&4&2\\\\0&1&3&0\\\\1&2&5&2\\\\0&1&2&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( GT = \\left(\\begin{matrix}16&42&97&36\\\\7&19&43&15\\end{matrix}\\right) \\).\nGesucht: \\( GW = \\left(\\begin{matrix}a&b&c&d\\\\e&f&g&h\\end{matrix}\\right) \\).",
@@ -234,7 +234,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Kofferhersteller fertigt in einem zweistufigen Produktionsprozess aus den Granulaten G1 und G2 zunächst die Formteile F1, F2, F3 und F4 und daraus die Koffer K1, K2 und K3.\nGegeben: \\( GF = \\left(\\begin{matrix}1&8&9&4\\\\5&3&5&8\\end{matrix}\\right) \\)\\(;\\quad\\)\\( FK = \\left(\\begin{matrix}9&7&7\\\\2&7&7\\\\6&6&3\\\\1&4&4\\end{matrix}\\right) \\).\nGesucht: \\( GK = \\left(\\begin{matrix}a&b&c\\\\d&e&f\\end{matrix}\\right) \\).",
       "Ein Kosmetikhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pflanzenextrakten P1, P2 und P3 zunächst die Grundmischungen G1 und G2 und daraus die Cremes C1 und C2.\nGegeben: \\( GC = \\left(\\begin{matrix}1&2\\\\2&3\\end{matrix}\\right) \\)\\(;\\quad\\)\\( PC = \\left(\\begin{matrix}17&30\\\\18&29\\\\18&29\\end{matrix}\\right) \\).\nGesucht: \\( PG = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\end{matrix}\\right) \\).",
@@ -247,7 +247,7 @@
     ]
   },
   {
-    "einleitung": "Berechnen Sie jeweils die fehlende Produktionsmatrix.",
+    "einleitung": "Berechne jeweils die fehlende Produktionsmatrix.",
     "fragen": [
       "Ein Farbenhersteller fertigt in einem zweistufigen Produktionsprozess aus den Pigmenten P1, P2, P3 und P4 zunächst die Basisfarben B1, B2 und B3 und daraus die Lacke L1 und L2.\nGegeben: \\( PB = \\left(\\begin{matrix}9&9&1\\\\3&8&7\\\\1&9&6\\\\7&7&7\\end{matrix}\\right) \\)\\(;\\quad\\)\\( BL = \\left(\\begin{matrix}4&3\\\\4&8\\\\6&9\\end{matrix}\\right) \\).\nGesucht: \\( PL = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",
       "Ein Teehersteller fertigt in einem zweistufigen Produktionsprozess aus den Kräutern K1, K2, K3 und K4 zunächst die Mischungen M1 und M2 und daraus die Teesorten T1 und T2.\nGegeben: \\( MT = \\left(\\begin{matrix}3&1\\\\4&1\\end{matrix}\\right) \\)\\(;\\quad\\)\\( KT = \\left(\\begin{matrix}25&7\\\\37&10\\\\37&10\\\\34&10\\end{matrix}\\right) \\).\nGesucht: \\( KM = \\left(\\begin{matrix}a&b\\\\c&d\\\\e&f\\\\g&h\\end{matrix}\\right) \\).",

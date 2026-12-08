@@ -20,14 +20,14 @@ Hier können später komplexere Aufgaben stehen, in denen mehrstufige Bedarfe in
 
 ### Produktionsketten verstehen
 
-- Erklären Sie, was ein einzelner Eintrag in einer Gesamtbedarfsmatrix inhaltlich bedeutet.
-- Vergleichen Sie zwei Produktionspläne mit unterschiedlichen Vorstufen und entscheiden Sie, welcher Plan weniger Ressourcen verbraucht.
+- Erkläre, was ein einzelner Eintrag in einer Gesamtbedarfsmatrix inhaltlich bedeutet.
+- Vergleiche zwei Produktionspläne mit unterschiedlichen Vorstufen und entscheide, welcher Plan weniger Ressourcen verbraucht.
 
 ### Änderungen im Prozess untersuchen
 
-- In einer Vorstufe fällt ein bestimmter Anteil als Ausschuss an. Beschreiben Sie, wie sich diese Information auf das Modell auswirkt.
-- Eine zusätzliche Produktionsstufe wird eingeführt. Erklären Sie, wie sich dadurch die Rechnung und die Interpretation der Matrizen verändern.
+- In einer Vorstufe fällt ein bestimmter Anteil als Ausschuss an. Beschreibe, wie sich diese Information auf das Modell auswirkt.
+- Eine zusätzliche Produktionsstufe wird eingeführt. Erkläre, wie sich dadurch die Rechnung und die Interpretation der Matrizen verändern.
 
 ### Ergebnisse bewerten
 
-- Diskutieren Sie, welche realen Einflüsse ein reines Matrixmodell nicht abbildet, obwohl sie für Produktionsentscheidungen wichtig sind.
+- Diskutiere, welche realen Einflüsse ein reines Matrixmodell nicht abbildet, obwohl sie für Produktionsentscheidungen wichtig sind.

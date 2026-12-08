@@ -136,8 +136,8 @@ class LgsParameterGenerator(TaskGenerator):
 
         einleitung = (
             "Das folgende LGS hat unendlich viele Lösungen. "
-            "Setzen Sie $x_3 = t$ mit $t \\in \\mathbb{R}$ und "
-            "bestimmen Sie die Lösung in der Form "
+            "Setze $x_3 = t$ mit $t \\in \\mathbb{R}$ und "
+            "bestimme die Lösung in der Form "
             "$x_1 = a_1 + b_1 \\cdot t$ und "
             "$x_2 = a_2 + b_2 \\cdot t$."
         )

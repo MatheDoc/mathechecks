@@ -61,7 +61,7 @@ def _rechen_task(rng: random.Random, seen: set, operations) -> Task | None:
     )
     fragen, antworten = entry_questions(
         result,
-        question_template=f"Berechnen Sie $ {op_label} = {{matrix}} $.",
+        question_template=f"Berechne $ {op_label} = {{matrix}} $.",
     )
     return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
 

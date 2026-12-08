@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/01-tilgungsplan-aufstellen.html
 ---
-Ein Fotostudio nimmt ein Darlehen über $18\,000$ € auf. Der Zinssatz beträgt $3{,}5\,\%$, die Rückzahlung erfolgt durch Annuitätentilgung in 6 Jahren mit einer Annuität von $3\,378{,}03$ €. Stellen Sie die ersten beiden Zeilen des Tilgungsplans auf.
+Ein Fotostudio nimmt ein Darlehen über $18\,000$ € auf. Der Zinssatz beträgt $3{,}5\,\%$, die Rückzahlung erfolgt durch Annuitätentilgung in 6 Jahren mit einer Annuität von $3\,378{,}03$ €. Stelle die ersten beiden Zeilen des Tilgungsplans auf.
 
 **Vorüberlegung: Woher kommt die Annuität?**
 

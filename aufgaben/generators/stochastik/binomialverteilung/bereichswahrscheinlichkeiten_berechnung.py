@@ -139,7 +139,7 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
                         p_text=f"{p_pct}%",
                     )
                 ),
-                "Bestimmen Sie die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
+                "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 4 NKS gerundet).",
             )
 
             questions = [

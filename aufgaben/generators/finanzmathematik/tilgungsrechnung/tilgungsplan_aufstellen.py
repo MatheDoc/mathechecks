@@ -46,7 +46,7 @@ class TilgungsplanAufstellenGenerator(TaskGenerator):
             intro = (
                 f"{sz.subjekt} nimmt {sz.zweck_darlehen} ein Darlehen über {geld(k0)} auf. "
                 f"Der Zinssatz beträgt {prozent(p)}, die Rückzahlung erfolgt durch Annuitätentilgung in {n} Jahren "
-                f"mit einer Annuität von {geld(a, cents=True)}. Stellen Sie die ersten beiden Zeilen des Tilgungsplans auf "
+                f"mit einer Annuität von {geld(a, cents=True)}. Stelle die ersten beiden Zeilen des Tilgungsplans auf "
                 f"(Rundung auf Cent, gerundete Werte weiterverwenden)."
                 + tabelle_html(TABELLEN_KOPF_TILGUNGSPLAN, zeilen)
             )

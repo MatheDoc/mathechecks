@@ -5,9 +5,9 @@ permalink: /lernbereiche/analysis/quadratische-funktionen/beispiele/07-funktions
 
 Gegeben ist die Funktion $f$ mit $f(x) = x^2 - 2x - 3$.
 
-**a)** Berechnen Sie $f(4)$.
+**a)** Berechne $f(4)$.
 
-**b)** Bestimmen Sie alle $x$ mit $f(x) = 5$.
+**b)** Bestimme alle $x$ mit $f(x) = 5$.
 
 ---
 

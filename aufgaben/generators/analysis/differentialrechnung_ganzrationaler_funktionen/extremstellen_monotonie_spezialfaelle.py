@@ -54,7 +54,7 @@ def _balanced_families(count: int) -> list[str]:
 
 def _build_task(case: SimpleExtremMonotonicityCase) -> Task:
     return Task(
-        einleitung=build_simple_function_intro(case) + " " + build_interval_input_note() + " Bestimmen Sie",
+        einleitung=build_simple_function_intro(case) + " " + build_interval_input_note() + " Bestimme",
         fragen=[
             "die x-Werte aller Hochpunkte.",
             "die x-Werte aller Tiefpunkte.",

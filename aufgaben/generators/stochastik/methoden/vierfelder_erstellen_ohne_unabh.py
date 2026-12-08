@@ -65,7 +65,7 @@ class MethodenVierfelderErstellenOhneUnabhGenerator(TaskGenerator):
 
             intro = (
                 ab_intro(scenario)
-                + "Vervollständigen Sie (auf 4 NKS gerundet) die Vier-Felder-Tafel."
+                + "Vervollständige (auf 4 NKS gerundet) die Vier-Felder-Tafel."
             )
 
             fragen = ["" for _ in range(8)]

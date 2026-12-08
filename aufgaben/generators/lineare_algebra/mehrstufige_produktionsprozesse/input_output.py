@@ -62,7 +62,7 @@ def _frage_input(rng, alle, dims, k: Kontext):
         return None
     text = (
         f"Es sollen {mengen_text(s_out.namen(dims[out]), x)} hergestellt werden. "
-        f"Bestimmen Sie die dafür benötigten Mengen der {s_inp.plural}."
+        f"Bestimme die dafür benötigten Mengen der {s_inp.plural}."
     )
     return text, antwort_gueter(s_inp.namen(dims[inp]), y)
 
@@ -77,7 +77,7 @@ def _frage_output(stufe, rng, alle, dims, k: Kontext):
     text = (
         f"Im Lager befinden sich {mengen_text(s_inp.namen(dims[inp]), y)}. "
         f"Sie sollen vollständig zu {s_out.dativ} verarbeitet werden. "
-        f"Bestimmen Sie die Mengen der {s_out.plural}, die damit hergestellt "
+        f"Bestimme die Mengen der {s_out.plural}, die damit hergestellt "
         f"werden können."
     )
     return text, antwort_gueter(s_out.namen(dims[out]), x)
@@ -112,7 +112,7 @@ def _frage_lager(rng, alle, dims, k: Kontext):
     text = (
         f"Ein Auftrag umfasst {mengen_text(s_out.namen(dims[out]), x)}. "
         f"Im Lager befinden sich {mengen_text(s_inp.namen(n_inp), lager)}. "
-        f"Bestimmen Sie die Mengen der {s_inp.plural}, die für den Auftrag "
+        f"Bestimme die Mengen der {s_inp.plural}, die für den Auftrag "
         f"nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht)."
     )
     return text, antwort_gueter(s_inp.namen(n_inp), nachbestellen)
@@ -150,7 +150,7 @@ def _frage_verhaeltnis(rng, alle, dims, k: Kontext):
             return None
         text = (
             f"Im Lager befinden sich {mengen_text(s_inp.namen(n_inp), lager)}. "
-            f"{verhaeltnis} Bestimmen Sie die Mengen der {s_out.plural}, die "
+            f"{verhaeltnis} Bestimme die Mengen der {s_out.plural}, die "
             f"damit höchstens hergestellt werden können."
         )
     else:
@@ -165,7 +165,7 @@ def _frage_verhaeltnis(rng, alle, dims, k: Kontext):
         text = (
             f"Von {s_inp.name(i)} sind noch {bestand} ME vorrätig, die vollständig "
             f"verbraucht werden sollen; alle übrigen {s_inp.plural} werden passend "
-            f"beschafft. {verhaeltnis} Bestimmen Sie die Mengen der "
+            f"beschafft. {verhaeltnis} Bestimme die Mengen der "
             f"{s_out.plural}, die dann hergestellt werden."
         )
     return text, antwort_gueter(namen_out, [x_max * vj for vj in v])

@@ -86,7 +86,7 @@ class ErtragsgesetzlicheKostenKennzahlenGraphischK3Generator(TaskGenerator):
 
             intro = (
                 "Das Diagramm zeigt die Grenzkosten-, Stückkosten- und variable "
-                "Stückkostenfunktion eines Unternehmens. Bestimmen Sie"
+                "Stückkostenfunktion eines Unternehmens. Bestimme"
             )
 
             visual = {

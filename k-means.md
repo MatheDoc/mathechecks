@@ -84,7 +84,7 @@ Gegeben sind die Werte
 
 und die Startzentren $z_A = 4$ und $z_B = 10$.
 
-Führen Sie das K-Means-Verfahren bis zur Konvergenz durch.
+Führe das K-Means-Verfahren bis zur Konvergenz durch.
 
 
 ### Lösung

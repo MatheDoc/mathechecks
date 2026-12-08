@@ -158,19 +158,19 @@ class EkgKennzahlenGenerator(TaskGenerator):
 
                 # Fragen & Antworten
                 fragen = [
-                    f"Berechnen Sie die variablen Stückkosten der {s3.plural}.",
-                    f"Berechnen Sie die Stückdeckungsbeiträge der {s3.plural}.",
-                    f"Berechnen Sie die Kosten, die für die {s1.plural} insgesamt anfallen.",
-                    f"Berechnen Sie die Fertigungskosten, die für die {s2.plural} "
+                    f"Berechne die variablen Stückkosten der {s3.plural}.",
+                    f"Berechne die Stückdeckungsbeiträge der {s3.plural}.",
+                    f"Berechne die Kosten, die für die {s1.plural} insgesamt anfallen.",
+                    f"Berechne die Fertigungskosten, die für die {s2.plural} "
                     f"insgesamt anfallen.",
-                    f"Berechnen Sie die Fertigungskosten, die für die {s3.plural} "
+                    f"Berechne die Fertigungskosten, die für die {s3.plural} "
                     f"insgesamt anfallen.",
-                    "Berechnen Sie die Gesamtkosten.",
-                    "Berechnen Sie den Erlös.",
-                    "Berechnen Sie den Deckungsbeitrag.",
-                    "Berechnen Sie den Gewinn.",
+                    "Berechne die Gesamtkosten.",
+                    "Berechne den Erlös.",
+                    "Berechne den Deckungsbeitrag.",
+                    "Berechne den Gewinn.",
                     f"Bei sonst unveränderten Preisen soll {groesse} {ziel} GE "
-                    f"betragen. Bestimmen Sie den dafür nötigen Preis von {namen3[j_rw]}.",
+                    f"betragen. Bestimme den dafür nötigen Preis von {namen3[j_rw]}.",
                 ]
                 antworten = [
                     antwort_gueter(namen3, k_v),

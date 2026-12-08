@@ -5,6 +5,8 @@ Gebiete: Analysis, Lineare Algebra, Stochastik, Finanzmathematik.
 
 Sprache: Deutsch. Priorität: fachliche Korrektheit, dann didaktische Wirksamkeit.
 
+Anrede: systemweit „du“ (Aufgabentexte, Beispiele, Tests, Warm-Ups, Videos, Oberfläche). Einzige Ausnahme: Klausuren siezen (Skill `systemprompt-klausur`).
+
 ## Arbeitsweise
 
 - Kleine, gezielte Änderungen. Bestehende Struktur respektieren, keine großen Umbauten ohne Rückfrage.

@@ -86,7 +86,7 @@ class KennzahlenTabelleFehlWskGenerator(TaskGenerator):
             x_disp: list[int | None] = [xi if i != idx_x else None for i, xi in enumerate(x)]
             p_disp: list[float | None] = [round(pi, 2) if i != idx_p else None for i, pi in enumerate(p)]
             frage = (
-                "Bestimmen Sie den fehlenden Wert der Zufallsgröße und die fehlende Wahrscheinlichkeit."
+                "Bestimme den fehlenden Wert der Zufallsgröße und die fehlende Wahrscheinlichkeit."
                 f" Es ist bekannt, dass $ E(X) = {_fmt(ex, 4)} $."
             )
             antwort = (
@@ -115,7 +115,7 @@ class KennzahlenTabelleEWGenerator(TaskGenerator):
         for _ in range(count):
             x, p, ex, _sx = _gen_data(rng)
             p_disp: list[float | None] = [round(pi, 2) for pi in p]
-            frage = "Bestimmen Sie den Erwartungswert."
+            frage = "Bestimme den Erwartungswert."
             antwort = "$ E(X)= $ " + numerical_stochastik_calc(ex)
             tasks.append(Task(
                 einleitung=_EINLEITUNG,
@@ -140,7 +140,7 @@ class KennzahlenTabelleSigmaGenerator(TaskGenerator):
             x, p, ex, sx = _gen_data(rng)
             p_disp: list[float | None] = [round(pi, 2) for pi in p]
             frage = (
-                "Bestimmen Sie die Standardabweichung (auf 4 Dezimalstellen gerundet)."
+                "Bestimme die Standardabweichung (auf 4 Dezimalstellen gerundet)."
                 f" Es ist bekannt, dass $ E(X) = {_fmt(ex, 4)} $."
             )
             antwort = "$ \\sigma(X)= $ " + numerical_stochastik_calc(sx)
@@ -170,7 +170,7 @@ class KennzahlenTabelleFehlWsk2Generator(TaskGenerator):
             hidden = {idx1, idx2}
             p_disp: list[float | None] = [round(pi, 2) if i not in hidden else None for i, pi in enumerate(p)]
             frage = (
-                "Bestimmen Sie die fehlenden Wahrscheinlichkeiten."
+                "Bestimme die fehlenden Wahrscheinlichkeiten."
                 f" Es ist bekannt, dass $ E(X) = {_fmt(ex, 4)} $."
             )
             num1 = numerical_stochastik_calc(p[idx1])

@@ -73,7 +73,7 @@ class GleichungZuTabelleQuadGenerator(TaskGenerator):
             tasks.append(Task(
                 einleitung=(
                     f"Gegeben:{display_eq(eq)}"
-                    f"Vervollständigen Sie die Wertetabelle.\n\n{table}"
+                    f"Vervollständige die Wertetabelle.\n\n{table}"
                 ),
                 fragen=fragen,
                 antworten=antworten,
