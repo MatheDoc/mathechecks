@@ -87,7 +87,7 @@ $$
 Angenommen in unserem Beispiel haben 200 Schüler die Prüfung geschrieben. Dann haben
 
 - 126 Schüler $-$ oder $\frac{126}{200}=63\,\\%$ $-$ gelernt und die Prüfung bestanden,
-- 14 Schüler $-$ oder $\frac{14}{200}=7\,\\%$ $-$ gelernt und die nicht Prüfung bestanden,
+- 14 Schüler $-$ oder $\frac{14}{200}=7\,\\%$ $-$ gelernt und die Prüfung nicht bestanden,
 - 12 Schüler $-$ oder $\frac{12}{200}=6\,\\%$ $-$ nicht gelernt und die Prüfung bestanden,
 - 48 Schüler $-$ oder $\frac{48}{200}=24\,\\%$ $-$ nicht gelernt und die Prüfung nicht bestanden.
 

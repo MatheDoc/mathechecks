@@ -50,6 +50,7 @@ Fehlt `muster-pruefungen/` lokal (gitignored), entfallen Punkt 2 und Abschnitt 2
 - Frontmatter wie `templates/template.md` (`fach`, `klasse`, `datum`, `thema`, `bearbeitungszeit`, optional `logo`), Werte aus `config.yml`; `bearbeitungszeit: 135` → `135 Minuten`.
 - `# Aufgaben` → je `## Aufgabe N` Einleitungstext, dann `a)`, `b)`, …; `\newpage` zwischen Aufgaben → `# Lösungen` mit identischer Gliederung, je Teilaufgabe Ergebnis + sehr kurzer Lösungsweg.
 - Dezimalkomma: Fließtext `0,2`, LaTeX `$0{,}2$` (siehe `docs/glossary.md`).
+- Geschützte Leerzeichen (U+00A0) im Fließtext zwischen Zahl bzw. Formel und Einheit (`5 %`, `$p = 3$ %`, `120 €`, `4 ME`, `2 h`), in Tausendergruppen (`10 000 €`) und in Abkürzungen (`z. B.`, `d. h.`); in Formeln `\,` (`$63\,\%$`). Prüfen bzw. nachziehen mit `schuetze_leerzeichen` aus `aufgaben/core/typografie.py`.
 - Bilder: `![Beschreibung der Abbildung](datei.png){width=NN%}`. Diagramme statisch mit dem Paket `klausuren/diagramme` erzeugen (`klausuren/README.md` → „Diagramme“: schwarz-weiß, Graphen direkt beschriftet, keine Lösungspunkte), kein `{% include %}` und kein eigener matplotlib-Code.
 - Tabellen ohne verbundene Zellen.
 - Ausgabe ist nur die Markdown-Datei, kein Meta-Kommentar darin.

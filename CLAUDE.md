@@ -42,7 +42,7 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 - In JSON-Strings Backslashes escapen: `"$ p=\\frac{k}{n} $"`.
 - Replacement-Strings ohne `$` und ohne `{,}`: `"{1:NUMERICAL:=0,1461:0,0001}"`.
 - Höhere Ableitungen in Markdown-LaTeX nicht mit `''`/`'''` schreiben (wird falsch gerendert), sondern `f^{\prime\prime}(x)`, `f^{\prime\prime\prime}(x)`; einfacher Strich `f'(x)` ist unproblematisch.
-- Geschützte Leerzeichen (U+00A0, in Python/JS ` `) im Fließtext zwischen Zahl bzw. Formel und Einheit (`5 %`, `$p = 3$ %`, `120 €`, `4 ME`, `2 h`), in Tausendergruppen (`10 000`) und in Abkürzungen (`z. B.`, `d. h.`). In Formeln stattdessen `\,`: `$63\,\%$`. Aufgaben-Exporte setzt `aufgaben/core/typografie.py` automatisch; dieselbe Funktion `schuetze_leerzeichen` taugt zum Nachziehen anderer Inhalte.
+- Geschützte Leerzeichen (U+00A0, in Python/JS `\u00a0`) im Fließtext zwischen Zahl bzw. Formel und Einheit (`5 %`, `$p = 3$ %`, `120 €`, `4 ME`, `2 h`), in Tausendergruppen (`10 000`) und in Abkürzungen (`z. B.`, `d. h.`). In Formeln stattdessen `\,`: `$63\,\%$`. Aufgaben-Exporte setzt `aufgaben/core/typografie.py` automatisch; dieselbe Funktion `schuetze_leerzeichen` taugt zum Nachziehen anderer Inhalte.
 - Terme: Koeffizient 1 weglassen (`t` statt `1t`), Klammern nur um mehrgliedrige Faktoren (`1{,}5te^{-0{,}1t}`, aber `(t+2)e^{-t}`).
 
 ## Skills
