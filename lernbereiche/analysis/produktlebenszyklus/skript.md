@@ -148,11 +148,13 @@ $$
 \underbrace{a(t)}_{\text{Höhe in ME/Monat}}\cdot \underbrace{1}_{\text{Breite in Monaten}} \quad\text{ME}.
 $$
 
-Jeder Monatsabsatz ist also die Fläche eines schmalen Rechtecks unter dem Graphen. Addiert man die Rechtecke, erhält man den Gesamtabsatz, und mit immer schmaleren Streifen genau die **Fläche unter dem Graphen**:
+Jeder Monatsabsatz ist also näherungsweise die Fläche eines schmalen Rechtecks. Näherungsweise, weil sich $a(t)$ auch innerhalb eines Monats ständig ändert: Ein Teil jedes Rechtecks ragt über den Graphen hinaus oder es fehlt ein Stück. Mit immer schmaleren Streifen verschwinden diese Fehler, und übrig bleibt genau die **Fläche zwischen dem Graphen und der $t$-Achse**:
 
 $$
 \text{Gesamtabsatz von } t_1 \text{ bis } t_2 = \int_{t_1}^{t_2} a(t)\,dt \quad\text{(in ME)}
 $$
+
+Der Gesamtabsatz *ist* also diese Fläche, die Rechtecke dienen nur zum Abschätzen.
 
 Im folgenden Widget kannst du den Zeitraum verändern und die Monatsbalken einblenden. Der rechte Graph zeigt den **kumulierten Absatz** $A(t)=\int_0^t a(s)\,ds$, also die bis zum Zeitpunkt $t$ insgesamt verkauften ME. Die Differenz $A(t_2)-A(t_1)$ ist genau die markierte Fläche.
 
@@ -160,7 +162,15 @@ Im folgenden Widget kannst du den Zeitraum verändern und die Monatsbalken einbl
 
 Für das erste Halbjahr ergibt sich $\int_0^6 a(t)\,dt\approx 43{,}11$ ME, also ca. $43\,110$ Konsolen.
 
-Ohne Rechner lässt sich die Fläche mit **Rechtecken abschätzen**. Ein Rechteck hat den Flächeninhalt Breite $\cdot$ Höhe, also Monate $\cdot$ ME/Monat $=$ ME. Liegt der Graph auf $[t_1;t_2]$ zwischen den Werten $m$ und $M$, dann liegt die Fläche zwischen $(t_2-t_1)\cdot m$ und $(t_2-t_1)\cdot M$. Damit lassen sich Aussagen wie „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt“ prüfen: Auf $[0;6]$ ist $a(t)\le a(6)\approx 12{,}48$, also ist der Gesamtabsatz kleiner als $6\cdot 12{,}48\approx 75$ ME. Diese grobe Grenze reicht hier noch nicht aus. Mit den Monatsbalken (rechte Ränder) ergibt sich die engere Grenze $a(1)+a(2)+\dots+a(6)\approx 49{,}2$ ME, die Aussage ist also falsch.
+Ohne Rechner lässt sich die Fläche mit **Rechtecken abschätzen**. Ein Rechteck hat den Flächeninhalt Breite $\cdot$ Höhe, also Monate $\cdot$ ME/Monat $=$ ME. Liegt der Graph auf $[t_1;t_2]$ zwischen den Werten $m$ und $M$, dann liegt die Fläche zwischen $(t_2-t_1)\cdot m$ und $(t_2-t_1)\cdot M$. Damit lassen sich Aussagen wie „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt“ prüfen: Auf $[0;6]$ ist $a(t)\le a(6)\approx 12{,}48$, also ist der Gesamtabsatz kleiner als $6\cdot 12{,}48\approx 75$ ME. Diese grobe Grenze reicht hier noch nicht aus. Schmalere Rechtecke der Breite $2$ mit der Höhe am rechten Rand liegen ebenfalls über dem Graphen, weil $a$ auf $[0;6]$ steigt:
+
+$$
+\int_0^6 a(t)\,dt < 2\cdot a(2)+2\cdot a(4)+2\cdot a(6)\approx 2\cdot 5{,}21+2\cdot 9{,}89+2\cdot 12{,}48\approx 55{,}2 \text{ ME}
+$$
+
+Die Aussage ist also falsch.
+
+**Breite mal Höhe, nicht Summe der Funktionswerte.** Die Funktionswerte einfach zu addieren, etwa $a(2)+a(4)+a(6)$, ergibt nur dann eine Näherung für den Gesamtabsatz, wenn jedes Rechteck genau eine Zeiteinheit breit ist. Ist die $t$-Achse in Schritten von $2$ Monaten, $5$ Wochen oder einem halben Jahr eingeteilt, muss jede Höhe mit der Breite multipliziert werden. Dabei hilft der Wert eines Kästchens im Koordinatensystem: Ein Kästchen, das $5$ Wochen breit und $2$ ME/Woche hoch ist, steht für $5\cdot 2=10$ ME.
 
 Der **durchschnittliche monatliche Absatz** ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat. Im ersten Halbjahr: $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat.
 

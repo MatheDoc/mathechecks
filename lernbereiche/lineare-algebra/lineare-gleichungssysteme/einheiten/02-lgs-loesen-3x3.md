@@ -97,7 +97,7 @@ $$
 \begin{pmatrix}
 1 & 2 & 3 & | & 6\\
 0 & -1 & -5 & | & -6\\
-0 & \underline{\hspace{8mm}} & \underline{\hspace{8mm}} & | & \underline{\hspace{8mm}}
+0 & \luecke[12mm] & \luecke[12mm] & | & \luecke[12mm]
 \end{pmatrix}
 \quad
 \begin{matrix}
@@ -111,7 +111,7 @@ $$
 \begin{pmatrix}
 1 & 2 & 3 & | & 6\\
 0 & -1 & -5 & | & -6\\
-0 & 0 & \underline{\hspace{8mm}} & | & \underline{\hspace{8mm}}
+0 & 0 & \luecke[12mm] & | & \luecke[12mm]
 \end{pmatrix}
 $$
 
@@ -207,9 +207,7 @@ $x_3=4$, $x_2=7-2\cdot 4=-1$, $x_1=8-2\cdot(-1)-4=6$.
 <section class="ab-merk" markdown="1">
 <h3>Merkkasten</h3>
 
-Halte fest, wie du vorgehst.
-
-<div data-ab-merkkasten data-titel="Merkkasten"></div>
+<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

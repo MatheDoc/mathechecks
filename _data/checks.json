@@ -3242,11 +3242,15 @@
         "Tipps": [
             {
                 "cue": "Gesamtabsatz von $t_1$ bis $t_2$",
-                "response": "Fläche unter dem Graphen von $a$ über $[t_1;t_2]$"
+                "response": "Fläche zwischen dem Graphen von $a$ und der $t$-Achse über $[t_1;t_2]$"
             },
             {
                 "cue": "Fläche abschätzen",
                 "response": "Rechtecke darunter und darüber, Rechteck $=$ Breite $\\cdot$ Höhe in ME"
+            },
+            {
+                "cue": "Wert eines Kästchens",
+                "response": "Kästchenbreite in Zeiteinheiten $\\cdot$ Kästchenhöhe in ME pro Zeiteinheit"
             },
             {
                 "cue": "Schreibweise",

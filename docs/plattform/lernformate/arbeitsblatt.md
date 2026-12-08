@@ -44,6 +44,7 @@ Jedes Arbeitsblatt hat denselben Aufbau. Bausteine sind entweder **deterministis
 | 4 | Szenario (optional) | KI-Stelle | Skript-Einführung, Einheit |
 | 5 | Verständnisfrage | KI-Stelle | Einheit |
 | 6 | Infotext, ggf. mit Graph | KI-Stelle | verdichtet aus dem Check-Abschnitt des Skripts |
+| 6a | Erarbeitungsaufgabe (optional, z. B. Druckvariante eines Widgets) | KI-Stelle | Einheit |
 | 7 | Musterbeispiel | deterministisch | `beispiele/<NN>-<sammlung>.md` |
 | 8 | Hinführende Aufgaben (1–3) | KI-Stelle | Einheit |
 | 9 | Trainingsaufgabe | deterministisch | Aufgaben-Export |
@@ -54,6 +55,8 @@ Jedes Arbeitsblatt hat denselben Aufbau. Bausteine sind entweder **deterministis
 | 14 | Selbsteinschätzung zum Lernziel | deterministisch | – |
 | – | Lösungsblatt | deterministisch | gesammelt aus allen Bausteinen |
 
+Grundsatz der Reihenfolge: Input (Infotext, Erarbeitung) steht vor dem Musterbeispiel. Nach dem Musterbeispiel folgt kein größerer Input mehr, nur Üben, Anwenden und Sichern.
+
 Der Titel steht in der Einheit, weil `Schlagwort` für Dateinamen und Videotitel gekürzt sein darf (z. B. „Angebots- und Nachfrageübersch.“).
 
 ## Regeln je Baustein
@@ -62,18 +65,25 @@ Der Titel steht in der Einheit, weil `Schlagwort` für Dateinamen und Videotitel
 
 - Optional. Innermathematische Checks (z. B. Zinseszinsformel umstellen) beginnen ohne Szenario direkt mit Verständnisfrage oder Infotext, auch wenn der Lernbereich sonst ein Leitszenario hat.
 - Mit Szenario: Kontext, Funktionen bzw. Größen und deren Bedeutung, knapp (Kasten, höchstens eine kleine Tabelle). Grundlage ist das Leitszenario der Skript-Einführung.
-- **Keine Ergebnisse, die ein Check erst berechnet.** Was ein Check aus früheren Checks voraussetzt, nennt das Szenario des Checks als Kontrollwert („Zur Kontrolle: Im Marktgleichgewicht werden 2 000 Helme zu je 120 € verkauft.“), wie im Abitur. Deshalb steht das Szenario je Check in der Einheit; ein gemeinsamer Text je Lernbereich darf eingebunden und ergänzt werden.
+- Zweck: den Lernenden abholen, damit klar ist, worum es geht (Kontext, Größen). Das gilt auch, wenn das Musterbeispiel mit den Zahlen des Leitszenarios rechnet. Keine Leitfrage am Ende, die das Blatt nicht gleich danach beantwortet; eine Frage gehört in die Verständnisfrage (5).
+- **Keine Ergebnisse, die der Check oder sein Musterbeispiel erst berechnet.** Was ein Check aus früheren Checks voraussetzt, nennt das Szenario des Checks als Kontrollwert („Zur Kontrolle: Im Marktgleichgewicht werden 2 000 Helme zu je 120 € verkauft.“), wie im Abitur. Deshalb steht das Szenario je Check in der Einheit; ein gemeinsamer Text je Lernbereich darf eingebunden und ergänzt werden.
 
 ### Verständnisfrage (5)
 
 - Eine kurze Frage zum Szenario oder zum Thema, die vor dem Infotext zum Nachdenken bringt: Vermutung („Was vermutest du …?“), Einschätzung oder Prüfaussage („Stimmt das?“), gern zum Ankreuzen mit kurzer Begründung.
 - Wird im Infotext oder im Musterbeispiel aufgelöst. Quelle sind oft die Denkanstöße und Prüfaussagen des Skripts.
+- Leicht und ohne Stoff des Checks beantwortbar: mit Alltagswissen, dem Szenario oder Inhalten früherer Checks. Sie setzt keine Begriffe voraus, die erst der Infotext einführt (Gegenbeispiel: „Wo liegt die Gewinnschwelle?“ vor der Vorstellung der Kennzahlen).
 
 ### Infotext (6)
 
 - 3–6 Sätze, verdichtet aus dem Check-Abschnitt des Skripts, möglichst mit dessen Formulierungen, Begriffen und Bezeichnungen. Kein neuer Stoff.
 - Darf eine Liste oder kleine Tabelle und einen Graphen (`graph.html`) enthalten. Kein Rechenweg (der steht im Musterbeispiel).
-- Ein Widget des Abschnitts erscheint hier höchstens als Graph seiner Starteinstellung; der Arbeitsauftrag dazu wird eine hinführende Aufgabe (siehe 8).
+- Begriffe und Symbole, die der Check-Abschnitt aus der Skript-Einführung oder einem früheren Themenblock übernimmt, ohne sie zu erklären, stellt der Infotext kurz vor (z. B. die ökonomischen Kennzahlen mit Symbol und Bedeutung, bevor sie mathematischen Konzepten zugeordnet werden). Das Blatt steht für sich, die Einführung des Skripts liegt nicht vor.
+- Ein Widget des Abschnitts erscheint hier höchstens als Graph seiner Starteinstellung; der Arbeitsauftrag dazu wird eine Druckvariante (siehe 6a und 8).
+
+### Erarbeitungsaufgabe (6a)
+
+- Optional, direkt nach dem Infotext und vor dem Musterbeispiel: eine Aufgabe, mit der ein Zusammenhang erarbeitet wird (Herleitung, Muster entdecken), z. B. die Druckvariante eines Widgets, dessen Arbeitsauftrag eine Herleitung ist (Zinseszins: Kapital Jahr für Jahr → $K_n=K_0\cdot q^n$).
 
 ### Hinführende Aufgaben (8)
 
@@ -81,7 +91,7 @@ Der Titel steht in der Einheit, weil `Schlagwort` für Dateinamen und Videotitel
 
 - **Teilweise gelöst:** Variante des Musterbeispiels oder Aufgabe zum Szenario mit Lücken im Lösungsweg.
 - **Selbsterklärung:** Frage zum Musterbeispiel („Warum wird hier …?“).
-- **Druckvariante eines Widgets (Pflicht, wenn der Check-Abschnitt ein Widget hat):** Aus dem Arbeitsauftrag („Schiebe …, wann …?“) wird eine Aufgabe auf Papier: einzeichnen, ablesen, begründen. Diagramm zum Einzeichnen groß und mit Gitter.
+- **Druckvariante eines Widgets (Pflicht, wenn der Check-Abschnitt ein Widget hat):** Aus dem Arbeitsauftrag („Schiebe …, wann …?“) wird eine Aufgabe auf Papier: einzeichnen, ablesen, begründen. Diagramm zum Einzeichnen groß und mit Gitter. Erarbeitet sie einen Zusammenhang, steht sie als 6a vor dem Musterbeispiel, sonst hier. Pflicht ist eine Druckvariante je Widget, nicht je Instanz. Mehrere verschiedene Widgets sind erlaubt, wenn sie Verschiedenes zeigen; eine weitere Instanz desselben Widgets mit anderer Voreinstellung braucht keine eigene Druckvariante (darf aber z. B. die Sternchenaufgabe liefern).
 - **Darstellungswechsel:** z. B. Ergebnis im Graphen zeigen, Rechnung in Worten deuten.
 
 Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkrete Zahlen.
@@ -89,7 +99,7 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 ### Trainingsaufgabe (9)
 
 - Eine Aufgabe aus dem Pool des Checks, ohne Anpassung. Lückentext-Felder werden Antwortkästchen (Auswahl) oder Karofläche (Zahl); Hinweis „mit vollständigem Rechenweg“.
-- Auswahl per Regel, damit sie bei neu erzeugtem Pool stabil bleibt: die Aufgabe mit den glattesten Ergebnissen (wenigste Nachkommastellen), bei Gleichstand die erste.
+- Auswahl per Regel, damit sie bei neu erzeugtem Pool stabil bleibt: die Aufgabe mit den glattesten Ergebnissen (wenigste Nachkommastellen), bei Gleichstand die erste. Die Aufgaben eines Pools gelten als gleichwertig; unrunde Zwischenrechnungen sind hinzunehmen (entschieden 2026-12-08).
 
 ### Fehler finden (10)
 
@@ -106,10 +116,8 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 
 ### Merkkasten (12)
 
-- Steht nach dem Üben („Halte fest, wie du vorgehst.“), damit er nicht zur Abschreibübung wird.
-- Aus den Tipps: Cue sichtbar, Response als Leerfeld, Response im Lösungsblatt. Prozess-Tipps (`1.`, `2.` …) als Schrittfolge mit Leerfeldern.
-- Tipps, deren Cue nicht sagt, was zu schreiben ist, erscheinen ausgefüllt: Cue `Beachte` oder `Merkregel` (10 von 557 Tipps, Stand 2026-12-07) und Prozess-Tipps mit reiner Schrittnummer als Cue (`1.`, `2.` …, z. B. Binomialverteilung Check 9).
-- **Noch nicht entschieden** (siehe Offene Fragen): ob der Merkkasten abfragt (Leerfelder) oder nur die Tipps als Übersicht zeigt (alle ausgefüllt, Modus `uebersicht`).
+- Übersicht der Tipps des Checks (Cue | Response), keine Aufgabe und nichts im Lösungsblatt (entschieden 2026-12-08). Steht nach dem Üben und sichert die Kernpunkte stichpunktartig.
+- Überschneidungen mit dem Infotext sind gewollt: Der Merkkasten fasst zusammen, was der Infotext erklärt.
 
 ### Selbstkontrolle (13) und Selbsteinschätzung (14)
 
@@ -129,16 +137,18 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 | Rechnung | je Umformungsschritt eine Zeile, dazu eine für den Antwortsatz |
 | Fehler finden (erklären, korrigieren, prüfen) | Summe der Teilaufträge, meist 5–7 |
 
+- **Lücken zum Ausfüllen** müssen Handschrift fassen, die größer ist als Druckschrift. In Formeln immer `\luecke[Breite]` (MathJax-Makro im Layout, Standard 4 cm), nie `\underline{\hspace{…}}`: Eine unsichtbare Stütze gibt der Lücke Schreibhöhe und lässt Wurzeln, Klammern und Zeilenabstand mitwachsen. Breite etwa 5 mm je erwartetem Zeichen, mindestens 12 mm (Matrixeintrag), Term mit mehreren Gliedern 5 cm. Im Text `<span class="ab-luecke"></span>` (7 mm hoch, mindestens 30 mm breit).
+
 - **Deterministische Bausteine** schätzen selbst: Trainingsaufgabe je Teilaufgabe 0 (Auswahl), 1 (Ablesen, erkennbar an Diagramm und Toleranz ≥ 0,5; eine große Toleranz allein kann relativ sein, z. B. bei Geldbeträgen) oder 4 (Rechnen); Fehler finden 6. Für lange Rechnungen (Gauß-Algorithmus, Hypothesentest) reicht die Schätzung nicht, dort überschreibt die Einheit (LGS 12, Hypothesentest 7). Die Einheit kann das überschreiben, weil nur sie den Rechenweg kennt: `data-raum="0,6"` (je Teilaufgabe) bei der Trainingsaufgabe, `data-raum="7"` bei Fehler finden.
 
 ### Lösungsblatt
 
-- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Merkkasten (Responses), Selbstkontrolle (Buchstaben).
+- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Selbstkontrolle (Buchstaben).
 - Lösungen der KI-Stellen stehen in der Einheit direkt bei der Aufgabe (`<div class="ab-loesung" data-titel="…">`) und werden beim Aufbau ins Lösungsblatt verschoben.
 
 ## Ablage und Erstellung
 
-- **Einheit:** `lernbereiche/<gebiet>/<lb>/einheiten/<NN>-<sammlung>.md` (Dateiname wie bei den Beispielen), `layout: arbeitsblatt`, Front Matter mit `title` und `check_id`. Enthält nur die KI-Stellen (4, 5, 6, 8, 11) und Platzhalter für die deterministischen Bausteine.
+- **Einheit:** `lernbereiche/<gebiet>/<lb>/einheiten/<NN>-<sammlung>.md` (Dateiname wie bei den Beispielen), `layout: arbeitsblatt`, Front Matter mit `title` und `check_id`. Enthält nur die KI-Stellen (4, 5, 6, 6a, 8, 11) und Platzhalter für die deterministischen Bausteine.
 - **Fehlerlösung:** `lernbereiche/<gebiet>/<lb>/fehlerloesungen/<NN>-<sammlung>.md` (siehe 10).
 - **Skript bleibt Quelle.** Die Einheit ist ein abgeleitetes Produkt mit eigener Didaktik, kein umsortiertes Skript. Ein Umbau des Skripts in Einheiten je Check wurde diskutiert und vorerst verworfen (2026-12-07).
 - **Erstellen bei Bedarf**, nicht auf Vorrat: Einheit und Fehlerlösung eines Checks entstehen, wenn ein Arbeitsblatt gebraucht wird (später per Skill), werden durchgesehen und bleiben im Repo.
@@ -149,7 +159,7 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 Prototyp (2026-12-07):
 
 - Layout `_layouts/arbeitsblatt.html` (eigenes A4-Druckmedium ohne App-Stylesheets; Kopf, Lernziel, Selbsteinschätzung, Lösungsblatt), `assets/css/arbeitsblatt.css`, `assets/js/arbeitsblatt.js` (setzt die deterministischen Bausteine ein, sammelt die Lösungen, setzt MathJax und Plotly-Graphen; Diagramme von Trainingsaufgaben über `aufgaben/runtime/task-visuals.js`).
-- Platzhalter in der Einheit: `data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler` (optional `data-zusatz` als weiterer Auftrag), `data-ab-merkkasten` (optional `data-modus="uebersicht"`), `data-ab-test="auto"`; Lösungen der KI-Stellen als `.ab-loesung`.
+- Platzhalter in der Einheit: `data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler` (optional `data-zusatz` als weiterer Auftrag), `data-ab-merkkasten`, `data-ab-test="auto"`; Lösungen der KI-Stellen als `.ab-loesung`.
 - Einheiten und Fehlerlösungen in `lernbereiche/<gebiet>/<lb>/einheiten/` und `fehlerloesungen/`: Marktgleichgewicht – Grundlagen `01-…`, `03-…` (gemeinsamer Szenariotext `00-szenario.md`), LGS `02-…`, Zinseszins `01-…`, Hypothesentests `02-…`, ganzrationale ökonomische Funktionen `04-…`.
 - Lösung der Trainingsaufgabe: Zahlen mit so vielen Nachkommastellen wie die Toleranz braucht (mindestens 2, dann „≈“), Tausendertrennung ab fünf Stellen.
 - Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS.
@@ -158,24 +168,19 @@ Prototyp (2026-12-07):
 Beobachtungen aus den Prototypen:
 
 - **Selbstkontrolle:** Die Regel „Fragen 1, 3, 5, 7, 9“ trifft in Check 1 vier gleichartige Fragen („Welche Stelle des Graphen …?“), weil der Test dort paarweise aufgebaut ist (Stelle, dann Zahlenwert). Bessere Regel offen, z. B. nach verschiedenen Fehlvorstellungen in `fehler`.
-- **Merkkasten:** In Check 1 wiederholt er, was Aufgabe 2 schon abfragt (Stelle im Graphen je Kennzahl).
 - **Trainingsaufgabe mit Diagramm** (Check 1): Lösung bei Ableseaufgaben als „≈ Wert (Toleranz ±…)“.
 
-Beobachtungen aus dem Probelauf (2026-12-08), Lücken der Regeln:
+Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag eingearbeitet (Szenario, Erarbeitungsaufgabe 6a, Widgets, Auswahl der Trainingsaufgabe, Merkkasten):
 
-- **Auswahl der Trainingsaufgabe:** Die Regel misst die Ergebnisse, nicht den Rechenweg. Beim LGS sind alle Lösungen ganzzahlig, gewählt wird die erste Aufgabe, und deren Pivot $5$ erzwingt Brüche. Beim Zinseszins liefert der Export „5,00“; nachlaufende Nullen zählen deshalb nicht.
-- **Szenario bei Beispiel im Leitszenario:** Das Beispiel der ganzrationalen ökonomischen Funktionen rechnet die Velotec-Zahlen des Skripts vollständig durch. Ein Szenario hätte das Musterbeispiel vorweggenommen; es entfällt dort. Die Regel sollte das nennen.
-- **Ort der Widget-Druckvariante:** Laut Gerüst steht sie nach dem Musterbeispiel. Beim Zinseszins ist sie eine Herleitung (Zeitstrahl → $K_n=K_0\cdot q^n$) und gehörte didaktisch vor das Beispiel.
-- **Mehrere Widget-Instanzen** (LGS: Grundfall und Zeilentausch): Die erste wurde Druckvariante, die zweite Sternchenaufgabe. Die Regel sagt nicht, ob jede Instanz eine Druckvariante braucht.
-- **Langes Musterbeispiel:** Das Beispiel zu ganzrationalen Funktionen Check 4 (Polypol und Monopol) füllt gut zwei Seiten, das Blatt hat 7 Seiten plus 3 Seiten Lösungen.
-- **Infotext und Merkkasten:** Beim Zinseszins (Umstellen je gesuchter Größe) und bei Check 4 (Konzept → Ansatz) steht im Infotext, was der Merkkasten abfragt; wie in Marktgleichgewicht Check 1.
+- **Langes Musterbeispiel:** Das Beispiel zu ganzrationalen Funktionen Check 4 (Polypol und Monopol) füllt gut zwei Seiten, das Blatt hat 7 Seiten plus 3 Seiten Lösungen. Noch offen.
+- **Auftrag passt nicht zum Material:** Im Entwurf zum Zinseszins hieß es „Ergänze den Zeitstrahl“, gedruckt war eine Tabelle. Solche Fehler fallen beim Schreiben nicht auf, siehe Prüfung in den offenen Fragen.
 
 ## Offene Fragen
 
-- **Merkkasten:** abfragen (Leerfelder, didaktisch wertvoller, aber nicht für jeden Tipp möglich und teils doppelt zu Aufgaben) oder Übersicht der Tipps (alle ausgefüllt, ohne Lernaufgabe). Beide Modi sind im Prototyp umgesetzt; ein Überarbeiten aller Tipps ist nicht vorgesehen.
 - **Satz:** Druck-CSS aus dem Browser (heute) oder später LaTeX bzw. Paged.js für einen saubereren Satz (Seitenumbrüche, Lücken in Formeln).
 - **QR-Code** zu Training oder Video im Fuß.
 - **Lösung der Trainingsaufgabe** ohne Einheit („95“ statt „95 ME“), weil der Aufgaben-Export keine Einheiten enthält.
 - **Skill** zum Erzeugen von Einheit und Fehlerlösung (eigener Skill oder Teil von `/lernbereich-erstellen`) und Prüfskript (alle Bausteine vorhanden, Pflicht-Druckvariante bei Widgets, Zahlen).
-- **Probelauf-Lücken** (siehe Beobachtungen): Auswahlregel der Trainingsaufgabe am Rechenweg statt am Ergebnis; Szenario entfällt, wenn das Beispiel das Leitszenario durchrechnet; Widget-Druckvariante vor dem Musterbeispiel zulassen; Druckvariante je Widget-Instanz oder je Widget; Teil eines langen Beispiels auswählen.
+- **Langes Musterbeispiel:** alle Teilaufgaben durchgerechnet zeigen (heute) oder einen Teil auswählen.
+- **Unabhängige Prüfung** nach dem Erstellen: eine Instanz ohne Erstellungskontext prüft das gerenderte PDF (Seitenbilder) samt Lösungsblatt auf Fachlichkeit, Didaktik und Satz, nur berichtend (Vorschlag 2026-12-08).
 - **Veralten des Infotexts**, wenn sich der Check-Abschnitt im Skript ändert (z. B. Hash des Abschnitts in der Einheit, Prüfskript meldet).

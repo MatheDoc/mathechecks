@@ -5,7 +5,7 @@
 //                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe
 //   [data-ab-fehler]                   Fehler finden (fehlerloesungen/NN-<sammlung>.html);
 //                                      optional data-zusatz="…" als weiterer Auftrag, data-raum="n" Schreibzeilen
-//   [data-ab-merkkasten]               Merkkasten aus den Tipps; data-modus="uebersicht" zeigt alle ausgefüllt
+//   [data-ab-merkkasten]               Merkkasten: Übersicht der Tipps
 //   [data-ab-test="auto"|"i,j"]        Selbstkontrolle; auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Einheit, wandert ins Lösungsblatt
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261206-ggz";
@@ -249,35 +249,17 @@ async function fehlerFinden(host) {
 /* ---- Merkkasten aus den Tipps ---- */
 // Abrufbar ist ein Tipp, dessen Cue sagt, was zu schreiben ist. „Beachte“, „Merkregel“ und reine
 // Schrittnummern („1.“) sind es nicht: Sie erscheinen ausgefüllt.
-function abrufbar(cue) {
-    const c = String(cue).trim();
-    return !/^(Beachte|Merkregel)$/i.test(c) && !/^\d+\.?$/.test(c);
-}
-
+// Merkkasten: die Tipps des Checks als Übersicht (Cue | Response), keine Abfrage.
 function merkkasten(host) {
     const tipps = JSON.parse(document.getElementById("ab-tipps")?.textContent || "[]");
-    const titel = host.dataset.titel || "Merkkasten";
-    const uebersicht = host.dataset.modus === "uebersicht";
     const tab = el("table", "ab-merk-tabelle");
-    const lsg = el("table", "ab-merk-tabelle");
-    let abfragen = 0;
     tipps.forEach((t) => {
         const tr = el("tr");
         tr.appendChild(el("th", null, t.cue));
-        if (!uebersicht && abrufbar(t.cue)) {
-            tr.appendChild(el("td", "ab-merk-leer", ""));
-            const tr2 = el("tr");
-            tr2.appendChild(el("th", null, t.cue));
-            tr2.appendChild(el("td", null, t.response));
-            lsg.appendChild(tr2);
-            abfragen += 1;
-        } else {
-            tr.appendChild(el("td", "ab-merk-gegeben", t.response));
-        }
+        tr.appendChild(el("td", null, t.response));
         tab.appendChild(tr);
     });
     host.appendChild(tab);
-    if (abfragen) loesungen.push({ titel, el: lsg });
 }
 
 /* ---- Selbstkontrolle ---- */

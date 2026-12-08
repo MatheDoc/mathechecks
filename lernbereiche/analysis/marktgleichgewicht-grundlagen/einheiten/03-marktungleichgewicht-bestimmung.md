@@ -94,8 +94,8 @@ Zurück zum Helmmarkt mit dem festgelegten Preis $P=90$ €. Vervollständige d
 $$
 \begin{align*}
 -0{,}12x+360&=90 \quad |-360\\
--0{,}12x&=\underline{\hspace{2cm}} \quad |:(-0{,}12)\\
-x_N&=\underline{\hspace{2cm}}
+-0{,}12x&=\luecke[3cm] \quad |:(-0{,}12)\\
+x_N&=\luecke[3cm]
 \end{align*}
 $$
 
@@ -104,8 +104,8 @@ $$
 $$
 \begin{align*}
 0{,}04x+40&=90 \quad |-40\\
-0{,}04x&=\underline{\hspace{2cm}} \quad |:0{,}04\\
-x_A&=\underline{\hspace{2cm}}
+0{,}04x&=\luecke[3cm] \quad |:0{,}04\\
+x_A&=\luecke[3cm]
 \end{align*}
 $$
 
@@ -186,9 +186,7 @@ $0{,}04x+40=400$ liefert $x_A=9000$. Es liegt ein Angebotsüberschuss von $9000$
 <section class="ab-merk" markdown="1">
 <h3>Merkkasten</h3>
 
-Halte fest, wie du vorgehst.
-
-<div data-ab-merkkasten data-titel="Merkkasten"></div>
+<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

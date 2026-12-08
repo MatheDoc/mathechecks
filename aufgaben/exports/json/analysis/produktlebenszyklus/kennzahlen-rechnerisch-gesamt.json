@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}8t+6)e^{-0{,}1t}+4 \\\\ a'(t)&=(-0{,}18t+1{,}2)e^{-0{,}1t} \\\\ a''(t)&=(0{,}018t-0{,}3)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Der Spieleverlag Würfelglück veröffentlicht ein neues Brettspiel. Die Funktion $a$ beschreibt den monatlichen Absatz des Brettspiels in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}8t+6)e^{-0{,}1t}+4 \\\\ a'(t)&=(-0{,}18t+1{,}2)e^{-0{,}1t} \\\\ a''(t)&=(0{,}018t-0{,}3)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "die momentane Änderungsrate des monatlichen Absatzes nach 3,2 Monaten.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}6t^2e^{-0{,}6t}+2{,}5 \\\\ a'(t)&=(-0{,}96t^2+3{,}2t)e^{-0{,}6t} \\\\ a''(t)&=(0{,}576t^2-3{,}84t+3{,}2)e^{-0{,}6t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die FitTrack GmbH führt ein neues Fitnessarmband ein. Die Funktion $a$ beschreibt den monatlichen Absatz des Fitnessarmbands in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}6t^2e^{-0{,}6t}+2{,}5 \\\\ a'(t)&=(-0{,}96t^2+3{,}2t)e^{-0{,}6t} \\\\ a''(t)&=(0{,}576t^2-3{,}84t+3{,}2)e^{-0{,}6t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "die momentane Änderungsrate des monatlichen Absatzes nach 5 Monaten.",
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
@@ -46,7 +46,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(-2{,}1t^2+37{,}8t)e^{-0{,}5t} \\\\ a'(t)&=(1{,}05t^2-23{,}1t+37{,}8)e^{-0{,}5t} \\\\ a''(t)&=(-0{,}525t^2+13{,}65t-42)e^{-0{,}5t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Frischwerk GmbH bringt einen Energydrink mit Mate-Geschmack auf den Markt. Die Funktion $a$ beschreibt den monatlichen Absatz des Energydrinks in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(-2{,}1t^2+37{,}8t)e^{-0{,}5t} \\\\ a'(t)&=(1{,}05t^2-23{,}1t+37{,}8)e^{-0{,}5t} \\\\ a''(t)&=(-0{,}525t^2+13{,}65t-42)e^{-0{,}5t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 10 Monaten.",
@@ -69,7 +69,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $u$ beschreibt den jährlichen Umsatz eines Produkts in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}17t^3+1{,}9t^2)e^{-0{,}3t}+4{,}5 \\\\ u'(t)&=(-0{,}051t^3-0{,}06t^2+3{,}8t)e^{-0{,}3t} \\\\ u''(t)&=(0{,}0153t^3-0{,}135t^2-1{,}26t+3{,}8)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Velotec GmbH führt ein neues E-Bike-Modell ein. Die Funktion $u$ beschreibt den jährlichen Umsatz des E-Bikes in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}17t^3+1{,}9t^2)e^{-0{,}3t}+4{,}5 \\\\ u'(t)&=(-0{,}051t^3-0{,}06t^2+3{,}8t)e^{-0{,}3t} \\\\ u''(t)&=(0{,}0153t^3-0{,}135t^2-1{,}26t+3{,}8)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "die momentane Änderungsrate des jährlichen Umsatzes nach 5,3 Jahren.",
       "den Zeitpunkt des höchsten jährlichen Umsatzes.",
@@ -92,7 +92,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}1t+3)e^{-0{,}1t}+1{,}5 \\\\ a'(t)&=(-0{,}11t+0{,}8)e^{-0{,}1t} \\\\ a''(t)&=(0{,}011t-0{,}19)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Solaris GmbH bietet erstmals einen faltbaren Solarlader an. Die Funktion $a$ beschreibt den monatlichen Absatz des Solarladers in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}1t+3)e^{-0{,}1t}+1{,}5 \\\\ a'(t)&=(-0{,}11t+0{,}8)e^{-0{,}1t} \\\\ a''(t)&=(0{,}011t-0{,}19)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "die momentane Änderungsrate des monatlichen Absatzes nach 5,7 Monaten.",
       "die Höhe des höchsten monatlichen Absatzes.",
@@ -115,7 +115,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(0{,}9t^2+12)e^{-0{,}2t}+3{,}5 \\\\ a'(t)&=(-0{,}18t^2+1{,}8t-2{,}4)e^{-0{,}2t} \\\\ a''(t)&=(0{,}036t^2-0{,}72t+2{,}28)e^{-0{,}2t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Laufwerk AG bringt eine Sneaker-Edition aus recyceltem Material heraus. Die Funktion $a$ beschreibt den monatlichen Absatz der Sneaker-Edition in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(0{,}9t^2+12)e^{-0{,}2t}+3{,}5 \\\\ a'(t)&=(-0{,}18t^2+1{,}8t-2{,}4)e^{-0{,}2t} \\\\ a''(t)&=(0{,}036t^2-0{,}72t+2{,}28)e^{-0{,}2t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
@@ -138,7 +138,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(0{,}1t^2+4{,}5t)e^{-0{,}5t} \\\\ a'(t)&=(-0{,}05t^2-2{,}05t+4{,}5)e^{-0{,}5t} \\\\ a''(t)&=(0{,}025t^2+0{,}925t-4{,}3)e^{-0{,}5t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die CleanBot AG stellt einen neuen Saugroboter vor. Die Funktion $a$ beschreibt den monatlichen Absatz des Saugroboters in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(0{,}1t^2+4{,}5t)e^{-0{,}5t} \\\\ a'(t)&=(-0{,}05t^2-2{,}05t+4{,}5)e^{-0{,}5t} \\\\ a''(t)&=(0{,}025t^2+0{,}925t-4{,}3)e^{-0{,}5t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "die Höhe des höchsten monatlichen Absatzes.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
@@ -161,7 +161,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $u$ beschreibt den jährlichen Umsatz eines Produkts in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}08t^3+0{,}8t^2)e^{-0{,}4t}+3{,}5 \\\\ u'(t)&=(-0{,}032t^3-0{,}08t^2+1{,}6t)e^{-0{,}4t} \\\\ u''(t)&=(0{,}0128t^3-0{,}064t^2-0{,}8t+1{,}6)e^{-0{,}4t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Klangwerk AG bringt einen kabellosen Kopfhörer mit Geräuschunterdrückung auf den Markt. Die Funktion $u$ beschreibt den jährlichen Umsatz des Kopfhörers in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}08t^3+0{,}8t^2)e^{-0{,}4t}+3{,}5 \\\\ u'(t)&=(-0{,}032t^3-0{,}08t^2+1{,}6t)e^{-0{,}4t} \\\\ u''(t)&=(0{,}0128t^3-0{,}064t^2-0{,}8t+1{,}6)e^{-0{,}4t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitraum, in dem der jährliche Umsatz über 5 GE/Jahr liegt.",
       "ob das Produkt vom Markt genommen wird oder ob sich der jährliche Umsatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden jährlichen Umsatz an.",
@@ -184,7 +184,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}7t+7)e^{-0{,}1t}+2 \\\\ a'(t)&=(-0{,}17t+1)e^{-0{,}1t} \\\\ a''(t)&=(0{,}017t-0{,}27)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die SmartHome AG führt ein per App steuerbares Türschloss ein. Die Funktion $a$ beschreibt den monatlichen Absatz des Türschlosses in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}7t+7)e^{-0{,}1t}+2 \\\\ a'(t)&=(-0{,}17t+1)e^{-0{,}1t} \\\\ a''(t)&=(0{,}017t-0{,}27)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
@@ -207,7 +207,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}2t^2e^{-0{,}3t}+2{,}5 \\\\ a'(t)&=(-0{,}36t^2+2{,}4t)e^{-0{,}3t} \\\\ a''(t)&=(0{,}108t^2-1{,}44t+2{,}4)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Pixelforge GmbH veröffentlicht eine Spielkonsole im Taschenformat. Die Funktion $a$ beschreibt den monatlichen Absatz der Spielkonsole in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}2t^2e^{-0{,}3t}+2{,}5 \\\\ a'(t)&=(-0{,}36t^2+2{,}4t)e^{-0{,}3t} \\\\ a''(t)&=(0{,}108t^2-1{,}44t+2{,}4)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "die momentane Änderungsrate des monatlichen Absatzes nach 7 Monaten.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
@@ -230,7 +230,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(t^2+3{,}5t)e^{-0{,}2t} \\\\ a'(t)&=(-0{,}2t^2+1{,}3t+3{,}5)e^{-0{,}2t} \\\\ a''(t)&=(0{,}04t^2-0{,}66t+0{,}6)e^{-0{,}2t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Mühle Kornblume bringt einen Proteinriegel auf den Markt. Die Funktion $a$ beschreibt den monatlichen Absatz des Proteinriegels in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(t^2+3{,}5t)e^{-0{,}2t} \\\\ a'(t)&=(-0{,}2t^2+1{,}3t+3{,}5)e^{-0{,}2t} \\\\ a''(t)&=(0{,}04t^2-0{,}66t+0{,}6)e^{-0{,}2t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitraum, in dem der monatliche Absatz über 6 ME/Monat liegt.",
       "den Zeitpunkt des höchsten monatlichen Absatzes.",
@@ -253,7 +253,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $u$ beschreibt den jährlichen Umsatz eines Produkts in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}07t^3+2{,}3t^2)e^{-0{,}3t}+2 \\\\ u'(t)&=(-0{,}021t^3-0{,}48t^2+4{,}6t)e^{-0{,}3t} \\\\ u''(t)&=(0{,}0063t^3+0{,}081t^2-2{,}34t+4{,}6)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Spielwaren GmbH Holzwurm bringt eine neue Sammelfigurenreihe heraus. Die Funktion $u$ beschreibt den jährlichen Umsatz der Sammelfiguren in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}07t^3+2{,}3t^2)e^{-0{,}3t}+2 \\\\ u'(t)&=(-0{,}021t^3-0{,}48t^2+4{,}6t)e^{-0{,}3t} \\\\ u''(t)&=(0{,}0063t^3+0{,}081t^2-2{,}34t+4{,}6)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den jährlichen Umsatz bei der Markteinführung.",
       "den Zeitpunkt des höchsten jährlichen Umsatzes.",
@@ -276,7 +276,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}8te^{-0{,}2t}+4 \\\\ a'(t)&=(-0{,}36t+1{,}8)e^{-0{,}2t} \\\\ a''(t)&=(0{,}072t-0{,}72)e^{-0{,}2t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die CleanBot AG stellt einen neuen Saugroboter vor. Die Funktion $a$ beschreibt den monatlichen Absatz des Saugroboters in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}8te^{-0{,}2t}+4 \\\\ a'(t)&=(-0{,}36t+1{,}8)e^{-0{,}2t} \\\\ a''(t)&=(0{,}072t-0{,}72)e^{-0{,}2t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den monatlichen Absatz bei der Markteinführung.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 3,4 Monaten.",
@@ -299,7 +299,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}6t^2e^{-0{,}3t}+6{,}5 \\\\ a'(t)&=(-0{,}48t^2+3{,}2t)e^{-0{,}3t} \\\\ a''(t)&=(0{,}144t^2-1{,}92t+3{,}2)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Klangwerk AG bringt einen kabellosen Kopfhörer mit Geräuschunterdrückung auf den Markt. Die Funktion $a$ beschreibt den monatlichen Absatz des Kopfhörers in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}6t^2e^{-0{,}3t}+6{,}5 \\\\ a'(t)&=(-0{,}48t^2+3{,}2t)e^{-0{,}3t} \\\\ a''(t)&=(0{,}144t^2-1{,}92t+3{,}2)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitpunkt des stärksten Absatzanstiegs.",
       "die momentane Änderungsrate des monatlichen Absatzes nach 6,3 Monaten.",
@@ -322,7 +322,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(0{,}4t^2+4{,}5t)e^{-0{,}9t} \\\\ a'(t)&=(-0{,}36t^2-3{,}25t+4{,}5)e^{-0{,}9t} \\\\ a''(t)&=(0{,}324t^2+2{,}205t-7{,}3)e^{-0{,}9t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Pixelforge GmbH veröffentlicht eine Spielkonsole im Taschenformat. Die Funktion $a$ beschreibt den monatlichen Absatz der Spielkonsole in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(0{,}4t^2+4{,}5t)e^{-0{,}9t} \\\\ a'(t)&=(-0{,}36t^2-3{,}25t+4{,}5)e^{-0{,}9t} \\\\ a''(t)&=(0{,}324t^2+2{,}205t-7{,}3)e^{-0{,}9t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "ob das Produkt vom Markt genommen wird oder ob sich der monatliche Absatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden monatlichen Absatz an.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
@@ -345,7 +345,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $u$ beschreibt den jährlichen Umsatz eines Produkts in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}16t^3+0{,}7t^2)e^{-0{,}3t}+3 \\\\ u'(t)&=(-0{,}048t^3+0{,}27t^2+1{,}4t)e^{-0{,}3t} \\\\ u''(t)&=(0{,}0144t^3-0{,}225t^2+0{,}12t+1{,}4)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Spielwaren GmbH Holzwurm bringt eine neue Sammelfigurenreihe heraus. Die Funktion $u$ beschreibt den jährlichen Umsatz der Sammelfiguren in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}16t^3+0{,}7t^2)e^{-0{,}3t}+3 \\\\ u'(t)&=(-0{,}048t^3+0{,}27t^2+1{,}4t)e^{-0{,}3t} \\\\ u''(t)&=(0{,}0144t^3-0{,}225t^2+0{,}12t+1{,}4)e^{-0{,}3t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitraum, in dem der jährliche Umsatz über 7 GE/Jahr liegt.",
       "ob das Produkt vom Markt genommen wird oder ob sich der jährliche Umsatz langfristig einem festen Wert annähert, und geben Sie entsprechend den Zeitpunkt des Marktaustritts bzw. den langfristig zu erwartenden jährlichen Umsatz an.",
@@ -368,7 +368,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}2t+3)e^{-0{,}1t}+2 \\\\ a'(t)&=(-0{,}12t+0{,}9)e^{-0{,}1t} \\\\ a''(t)&=(0{,}012t-0{,}21)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Solaris GmbH bietet erstmals einen faltbaren Solarlader an. Die Funktion $a$ beschreibt den monatlichen Absatz des Solarladers in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(1{,}2t+3)e^{-0{,}1t}+2 \\\\ a'(t)&=(-0{,}12t+0{,}9)e^{-0{,}1t} \\\\ a''(t)&=(0{,}012t-0{,}21)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den monatlichen Absatz bei der Markteinführung.",
       "den Zeitpunkt des stärksten Absatzrückgangs.",
@@ -391,7 +391,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}5t^2e^{-0{,}1t}+7 \\\\ a'(t)&=(-0{,}15t^2+3t)e^{-0{,}1t} \\\\ a''(t)&=(0{,}015t^2-0{,}6t+3)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die Laufwerk AG bringt eine Sneaker-Edition aus recyceltem Material heraus. Die Funktion $a$ beschreibt den monatlichen Absatz der Sneaker-Edition in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=1{,}5t^2e^{-0{,}1t}+7 \\\\ a'(t)&=(-0{,}15t^2+3t)e^{-0{,}1t} \\\\ a''(t)&=(0{,}015t^2-0{,}6t+3)e^{-0{,}1t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitraum, in dem der monatliche Absatz über 44 ME/Monat liegt.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
@@ -414,7 +414,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $a$ beschreibt den monatlichen Absatz eines Produkts in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(-1{,}9t^2+24{,}7t)e^{-0{,}5t} \\\\ a'(t)&=(0{,}95t^2-16{,}15t+24{,}7)e^{-0{,}5t} \\\\ a''(t)&=(-0{,}475t^2+9{,}975t-28{,}5)e^{-0{,}5t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Die FitTrack GmbH führt ein neues Fitnessarmband ein. Die Funktion $a$ beschreibt den monatlichen Absatz des Fitnessarmbands in ME/Monat ($t$ in Monaten seit der Markteinführung). Gegeben sind:$$ \\begin{align*} a(t)&=(-1{,}9t^2+24{,}7t)e^{-0{,}5t} \\\\ a'(t)&=(0{,}95t^2-16{,}15t+24{,}7)e^{-0{,}5t} \\\\ a''(t)&=(-0{,}475t^2+9{,}975t-28{,}5)e^{-0{,}5t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitpunkt des stärksten Absatzrückgangs.",
       "den Zeitpunkt des stärksten Absatzanstiegs.",
@@ -437,7 +437,7 @@
     ]
   },
   {
-    "einleitung": "Die Funktion $u$ beschreibt den jährlichen Umsatz eines Produkts in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}14t^3+1{,}6t^2)e^{-0{,}4t}+3 \\\\ u'(t)&=(-0{,}056t^3-0{,}22t^2+3{,}2t)e^{-0{,}4t} \\\\ u''(t)&=(0{,}0224t^3-0{,}08t^2-1{,}72t+3{,}2)e^{-0{,}4t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
+    "einleitung": "Der Spieleverlag Würfelglück veröffentlicht ein neues Brettspiel. Die Funktion $u$ beschreibt den jährlichen Umsatz des Brettspiels in GE/Jahr ($t$ in Jahren seit der Markteinführung). Gegeben sind:$$ \\begin{align*} u(t)&=(0{,}14t^3+1{,}6t^2)e^{-0{,}4t}+3 \\\\ u'(t)&=(-0{,}056t^3-0{,}22t^2+3{,}2t)e^{-0{,}4t} \\\\ u''(t)&=(0{,}0224t^3-0{,}08t^2-1{,}72t+3{,}2)e^{-0{,}4t} \\end{align*} $$Bestimmen Sie (auf 2 NKS gerundet)",
     "fragen": [
       "den Zeitpunkt des stärksten Umsatzanstiegs.",
       "den Zeitpunkt des höchsten jährlichen Umsatzes.",

@@ -2,7 +2,7 @@
 layout: null
 permalink: /lernbereiche/analysis/produktlebenszyklus/beispiele/04-gesamtabsatz-graphisch.html
 ---
-Der monatliche Absatz eines Produkts wird durch $a(t)=t^2\cdot e^{-0{,}25t}+3$ beschrieben ($t$ in Monaten, $a(t)$ in ME/Monat).
+Ein Unternehmen hat ein neues Fitnessarmband auf den Markt gebracht. Der monatliche Absatz des Armbands wird durch $a(t)=t^2\cdot e^{-0{,}25t}+3$ beschrieben ($t$ in Monaten, $a(t)$ in ME/Monat).
 
 {% include graph.html
    funktionen='[
@@ -26,7 +26,7 @@ Der monatliche Absatz eines Produkts wird durch $a(t)=t^2\cdot e^{-0{,}25t}+3$ b
     \int_6^{12} a(t)\,dt,
     $$
 
-    dem Gesamtabsatz (in ME) vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr.
+    dem Gesamtabsatz (in ME) vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr. Gemeint ist die Fläche zwischen dem Graphen und der $t$-Achse; Rechtecke liefern dafür nur Näherungswerte.
 
 - **Fläche abschätzen:** Auf $[6;12]$ liegt der Graph zwischen ca. $10{,}2$ und $11{,}7$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:
 
@@ -40,10 +40,10 @@ Der monatliche Absatz eines Produkts wird durch $a(t)=t^2\cdot e^{-0{,}25t}+3$ b
 
 - **Aussage prüfen:** „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt.“
 
-    Auf $[0;6]$ steigt $a$. Jeder Monatsstreifen liegt deshalb unter dem Rechteck mit der Höhe am rechten Rand:
+    Auf $[0;6]$ steigt $a$. Zwei Rechtecke der Breite $3$ mit der Höhe am rechten Rand ragen deshalb über den Graphen hinaus, ihre Fläche ist größer als der Gesamtabsatz. Jede Höhe wird mit der Breite $3$ multipliziert:
 
     $$
-    \int_0^6 a(t)\,dt < a(1)+a(2)+\dots+a(6)\approx 3{,}8+5{,}4+7{,}3+8{,}9+10{,}2+11{,}0 = 46{,}6 \text{ ME}
+    \int_0^6 a(t)\,dt < 3\cdot a(3)+3\cdot a(6)\approx 3\cdot 7{,}3+3\cdot 11{,}0 = 54{,}9 \text{ ME}
     $$
 
     Die Aussage ist falsch.

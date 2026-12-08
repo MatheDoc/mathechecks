@@ -11,25 +11,44 @@ noindex: true
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/einheiten/04-kennzahlen-rechnerisch.html
 ---
 
+<div class="ab-szenario" markdown="1">
+Die Velotec GmbH stellt Fahrradanhänger her (1 ME = 100 Anhänger, 1 GE = 1 000 €). Auf dem Markt mit vielen Anbietern gilt der Marktpreis $p(x)=32$, die Kapazitätsgrenze liegt bei 13 ME. Für einen patentierten Lastenanhänger ist Velotec dagegen alleinige Anbieterin mit der Preis-Absatz-Funktion $p(x)=-8x+108$. In beiden Fällen gilt die Kostenfunktion
+
+$$
+K(x)=0{,}5x^3-6x^2+30x+48.
+$$
+</div>
+
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
-Für die Gewinnfunktion eines Unternehmens hat die Gleichung $G(x)=0$ die Lösungen $x_1\approx -2{,}70$, $x_2\approx 3{,}06$ und $x_3\approx 11{,}63$. Wo liegt die Gewinnschwelle? Kreuze an.
+Velotec verkauft die Fahrradanhänger im Polypol zum festen Marktpreis und kann höchstens 13 ME herstellen. Bei welcher Menge ist der Erlös am größten? Kreuze an.
 
-<span class="ab-optionen"><span class="ab-kreuz">bei $-2{,}70$ ME</span><span class="ab-kreuz">bei $3{,}06$ ME</span><span class="ab-kreuz">bei $11{,}63$ ME</span></span>
+<span class="ab-optionen"><span class="ab-kreuz">bei einer kleinen Menge</span><span class="ab-kreuz">bei einer mittleren Menge</span><span class="ab-kreuz">bei 13 ME</span></span>
 
 Begründe deine Wahl in einem Satz.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Bei $3{,}06$ ME. Die Gewinnschwelle ist die erste positive Nullstelle von $G$; eine negative Menge liegt nicht im ökonomischen Definitionsbereich. $11{,}63$ ME ist die Gewinngrenze.
+Bei 13 ME. Der Preis bleibt gleich, egal wie viel Velotec verkauft. Jeder weitere Anhänger bringt also zusätzlichen Erlös, deshalb ist der Erlös bei der größten herstellbaren Menge am größten.
 </div>
 </section>
 
 ## Kennzahlen berechnen
 
 <div class="ab-info" markdown="1">
+Ökonomische Kennzahlen sind besondere Stellen oder Werte der Preis-Absatz-, Erlös-, Kosten- und Gewinnfunktion:
+
+| Symbol | Kennzahl | Symbol | Kennzahl |
+|---|---|---|---|
+| $p_H$ | Höchstpreis (Monopol): Preis, ab dem niemand mehr kauft | $x_{GS}$ | Gewinnschwelle: Menge, ab der Gewinn erzielt wird |
+| $s_m$ | Sättigungsmenge (Monopol): Menge, die beim Preis null abgesetzt wird | $x_{GG}$ | Gewinngrenze: Menge, bis zu der Gewinn erzielt wird |
+| $x_{Emax}$ | erlösmaximale Menge | $x_{Gmax}$ | gewinnmaximale Menge |
+| $E_{max}$ | maximaler Erlös | $G_{max}$ | maximaler Gewinn |
+| $K_f$ | Fixkosten: mengenunabhängige Kosten | $p_{max}$ | gewinnmaximaler Preis (Monopol): Preis, zu dem $x_{Gmax}$ abgesetzt wird |
+| $x_w$ | Übergang vom degressiven zum progressiven Kostenwachstum: Menge, ab der die Kosten immer schneller steigen | | |
+
 Aus dem Graphen lassen sich die Kennzahlen nur ungefähr ablesen, genau werden sie mit der Differentialrechnung bestimmt. Der erste Schritt ist immer, die gesuchte Kennzahl einem mathematischen Konzept zuzuordnen:
 
 | mathematisches Konzept | Ansatz | Kennzahlen |
@@ -57,7 +76,7 @@ Ein Unternehmen stellt Fragen zu seinen Zahlen. Ordne jeder Frage die Kennzahl u
 |---|---|---|
 | Ab welcher Menge machen wir Gewinn? | $x_{GS}$ | $G(x)=0$ lösen, erste positive Lösung |
 | Welchen Preis können wir als Monopolist höchstens verlangen? | | |
-| Ab welcher Menge steigen die Kosten immer schneller? | | |
+| Ab welcher Menge kostet jedes weitere Stück mehr als das vorherige? | | |
 | Wie viel Gewinn ist höchstens möglich? | | |
 | Bei welcher Menge ist unser Erlös im Monopol am größten? | | |
 {: .ab-ausfuelltabelle}
@@ -80,11 +99,11 @@ Ein Monopolist hat die Gewinnfunktion $G(x)=-x^3+6x^2+15x-40$. Vervollständige 
 
 $$
 \begin{align*}
-G'(x)&=\underline{\hspace{3cm}}\\
-G^{\prime\prime}(x)&=\underline{\hspace{3cm}}\\[4pt]
-\text{Notwendige Bedingung: }& G'(x)=0 \Rightarrow x_1=-1,\ x_2=\underline{\hspace{1.5cm}}\\
-\text{Hinreichende Bedingung: }& G^{\prime\prime}(\underline{\hspace{1cm}})=\underline{\hspace{1.5cm}}<0 \text{ (Maximum)}\\[4pt]
-G_{max}&=G(\underline{\hspace{1cm}})=\underline{\hspace{1.5cm}}
+G'(x)&=\luecke[5cm]\\
+G^{\prime\prime}(x)&=\luecke[5cm]\\[4pt]
+\text{Notwendige Bedingung: }& G'(x)=0 \Rightarrow x_1=-1,\ x_2=\luecke[2.5cm]\\
+\text{Hinreichende Bedingung: }& G^{\prime\prime}(\luecke[2cm])=\luecke[2.5cm]<0 \text{ (Maximum)}\\[4pt]
+G_{max}&=G(\luecke[2cm])=\luecke[2.5cm]
 \end{align*}
 $$
 
@@ -102,12 +121,12 @@ $x_1=-1$ liegt nicht im ökonomischen Definitionsbereich (negative Menge). Die g
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
-Im Musterbeispiel wird der maximale Erlös im Polypol ohne Ableitung bestimmt, im Monopol mit $E'(x)=0$. Begründe den Unterschied.
+Im Polypol ist der Erlös an der Kapazitätsgrenze am größten (Aufgabe 1). Im Monopol bestimmt das Musterbeispiel die erlösmaximale Menge dagegen mit $E'(x)=0$. Erkläre, warum der Erlös dort nicht bis zur Sättigungsmenge immer weiter steigt.
 
 <div class="ab-raum" style="--zeilen:3"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
-Im Polypol ist $E$ eine steigende Gerade, $E'(x)=32$ ist nie null. Der Erlös wächst bis zur größten herstellbaren Menge, der Kapazitätsgrenze. Im Monopol ist $E$ eine nach unten geöffnete Parabel mit echtem Hochpunkt, den $E'(x)=0$ liefert.
+Im Monopol sinkt der Preis, wenn mehr abgesetzt wird. Bei kleinen Mengen überwiegt die größere Menge, der Erlös steigt; bei großen Mengen überwiegt der sinkende Preis, der Erlös fällt, an der Sättigungsmenge ist er null. $E$ ist eine nach unten geöffnete Parabel mit Hochpunkt, den $E'(x)=0$ liefert. Im Polypol ist $E$ eine steigende Gerade, $E'(x)=32$ ist nie null.
 </div>
 </section>
 
@@ -140,9 +159,7 @@ Die Hochstelle von $G$ liegt bei $8{,}16$ ME, also hinter der Kapazitätsgrenze
 <section class="ab-merk" markdown="1">
 <h3>Merkkasten</h3>
 
-Halte fest, wie du vorgehst.
-
-<div data-ab-merkkasten data-titel="Merkkasten"></div>
+<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

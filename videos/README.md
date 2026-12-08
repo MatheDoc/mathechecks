@@ -33,7 +33,7 @@ Neue Szenen entstehen aus der Vorlage, die dem Check am nächsten kommt (alle un
 | Tabelle Zeile für Zeile füllen, Werte wandern aus der Rechnung in die Zellen (`Tilgungsplan`) | `finanzmathematik/tilgungsrechnung/01-tilgungsplan-aufstellen.py` |
 | Lückenhafte Tabelle vorwärts und rückwärts vervollständigen, je Bild höchstens drei Zeilen | `finanzmathematik/tilgungsrechnung/05-tilgungsplan-vervollstaendigen.py` |
 | Sachaufgabe mit regelmäßigen Zahlungen: Zahlungsweise, Bewertungszeitpunkt und gesuchte Größe am Strahl (`Rentenstrahl`) | `finanzmathematik/rentenrechnung/03-rente-sachaufgaben.py` |
-| Fläche unter dem Graphen deuten und mit Rechtecken abschätzen (Monatsbalken werden zur Fläche, Rechteck gleicher Fläche) | `analysis/produktlebenszyklus/04-gesamtabsatz-graphisch.py` |
+| Fläche unter dem Graphen deuten und mit Rechtecken abschätzen (Monatsbalken werden zur Fläche, Rechteck gleicher Fläche, Kästchenwert bei anderer Einteilung der Zeitachse) | `analysis/produktlebenszyklus/04-gesamtabsatz-graphisch.py` |
 
 ## Aufbau
 

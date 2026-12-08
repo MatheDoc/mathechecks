@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.shared_numbers import uniform_sig
+from aufgaben.generators.analysis.produktlebenszyklus.szenarien import Szenario, szenario_folge
 
 
 def _fmt(value: float, decimals: int = 4) -> str:
@@ -514,6 +515,7 @@ class _Kontext:
     zeit_pl: str
     zeit_gen: str
     adj: str
+    artikel_gen: str = "des"
 
     @property
     def rate(self) -> str:
@@ -526,6 +528,12 @@ class _Kontext:
 
 _ABSATZ = _Kontext("Absatz", "a", "ME", "Monat", "Monaten", "Monats", "monatlich")
 _UMSATZ = _Kontext("Umsatz", "u", "GE", "Jahr", "Jahren", "Jahres", "jährlich")
+_ABSATZ_WOCHE = _Kontext("Absatz", "a", "ME", "Woche", "Wochen", "Woche", "wöchentlich", artikel_gen="der")
+
+
+def _szenarien(seed: int | None, count: int) -> list[Szenario]:
+    """Eigener Zufallsstrom, damit die Szenarien die Aufgabenparameter nicht verschieben."""
+    return szenario_folge(random.Random(f"plc-szenario-{seed}"), count)
 
 
 def _kontext_for(task_index: int) -> _Kontext:
@@ -551,7 +559,7 @@ def _mc(options: list[str], correct: str) -> str:
 def _zeitraum_text(k: _Kontext, p: int, q: int) -> str:
     if p == 0:
         return f"in den ersten {q} {k.zeit_pl}"
-    return f"vom Ende des {p}. bis zum Ende des {q}. {k.zeit_gen}"
+    return f"vom Ende {k.artikel_gen} {p}. bis zum Ende {k.artikel_gen} {q}. {k.zeit_gen}"
 
 
 def _effective_u_plot_limit(case: _PLCCase, t_peak: float, y_peak: float) -> float:
@@ -808,10 +816,12 @@ class ProduktlebenszyklusKennzahlenGraphischUmsatzGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = _szenarien(seed, count)
         tasks: list[Task] = []
 
         while len(tasks) < count:
             k = _kontext_for(len(tasks))
+            sz = szenarien[len(tasks)]
             case = _plc_case_for_task(rng, len(tasks), "graph_u")
             t_peak, y_peak = _max_of_u(case)
             t_inc, t_dec = _max_min_of_du(case)
@@ -861,8 +871,8 @@ class ProduktlebenszyklusKennzahlenGraphischUmsatzGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        f"Das Diagramm zeigt den Graphen der Funktion ${k.fname}$, die den {k.adj}en "
-                        f"{k.groesse} eines Produkts in {k.rate} beschreibt ($t$ in {k.zeit_pl} seit der "
+                        f"{sz.satz} Das Diagramm zeigt den Graphen der Funktion ${k.fname}$, die den {k.adj}en "
+                        f"{k.groesse} {sz.produkt_gen} in {k.rate} beschreibt ($t$ in {k.zeit_pl} seit der "
                         "Markteinführung). Bestimmen Sie anhand des Graphen"
                     ),
                     fragen=[q for q, _ in questions],
@@ -890,10 +900,12 @@ class ProduktlebenszyklusKennzahlenGraphischAbleitungGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = _szenarien(seed, count)
         tasks: list[Task] = []
 
         while len(tasks) < count:
             k = _kontext_for(len(tasks))
+            sz = szenarien[len(tasks)]
             case = _plc_case_for_task(rng, len(tasks), "graph_du")
             t_peak = _max_u_time_by_sign_change(case)
             if t_peak is None:
@@ -943,8 +955,8 @@ class ProduktlebenszyklusKennzahlenGraphischAbleitungGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        f"Die Funktion ${k.fname}$ beschreibt den {k.adj}en {k.groesse} eines Produkts in "
-                        f"{k.rate} ($t$ in {k.zeit_pl} seit der Markteinführung). Das Diagramm zeigt den "
+                        f"{sz.satz} Die Funktion ${k.fname}$ beschreibt den {k.adj}en {k.groesse} "
+                        f"{sz.produkt_gen} in {k.rate} ($t$ in {k.zeit_pl} seit der Markteinführung). Das Diagramm zeigt den "
                         f"Graphen der Ableitungsfunktion ${fprime}$. Bestimmen Sie anhand des Graphen"
                     ),
                     fragen=[q for q, _ in questions],
@@ -972,10 +984,12 @@ class ProduktlebenszyklusKennzahlenRechnerischGesamtGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = _szenarien(seed, count)
         tasks: list[Task] = []
 
         while len(tasks) < count:
             k = _kontext_for(len(tasks))
+            sz = szenarien[len(tasks)]
             case = _plc_case_for_task(rng, len(tasks), "calc")
             t_peak = _max_u_time_by_sign_change(case)
             if t_peak is None:
@@ -1018,7 +1032,8 @@ class ProduktlebenszyklusKennzahlenRechnerischGesamtGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        f"Die Funktion ${f}$ beschreibt den {k.adj}en {k.groesse} eines Produkts in {k.rate} "
+                        f"{sz.satz} Die Funktion ${f}$ beschreibt den {k.adj}en {k.groesse} "
+                        f"{sz.produkt_gen} in {k.rate} "
                         f"($t$ in {k.zeit_pl} seit der Markteinführung). Gegeben sind:"
                         f"{_align_equations([_u_latex(case, f), _du_latex(case, 1, f), _du_latex(case, 2, f)])}"
                         "Bestimmen Sie (auf 2 NKS gerundet)"
@@ -1031,20 +1046,57 @@ class ProduktlebenszyklusKennzahlenRechnerischGesamtGenerator(TaskGenerator):
         return tasks
 
 
+@dataclass(frozen=True)
+class _Zeitachse:
+    """Zeitachse für die Flächenschätzung.
+
+    ``skala`` streckt die Zeit: Die Aufgabe nutzt ``u(t/skala)``, ein Gitterkästchen ist
+    ``skala`` Zeiteinheiten breit. ``grenzschritt`` (in Kästchen) hält Zeitraumgrenzen
+    ganzzahlig, z. B. bei halben Jahren.
+    """
+
+    kontext: _Kontext
+    skala: float
+    grenzschritt: int = 1
+
+
+# Nur ein Viertel der Aufgaben mit Kästchenbreite 1: Der Gesamtabsatz soll als Fläche
+# (Breite mal Höhe) geschätzt werden, nicht als Summe von Funktionswerten.
+_ZEITACHSEN = (
+    _Zeitachse(_ABSATZ, 1.0),
+    _Zeitachse(_ABSATZ_WOCHE, 5.0),
+    _Zeitachse(_ABSATZ, 2.0),
+    _Zeitachse(_UMSATZ, 0.5, grenzschritt=2),
+)
+
+
+def _u_term_plain_scaled(case: _PLCCase, skala: float) -> str:
+    """Term von u(t/skala) für das Diagramm (der Term enthält außer der Variablen kein 't')."""
+    term = _u_term_plain(case)
+    if abs(skala - 1.0) < 1e-12:
+        return term
+    return term.replace("t", f"({_fmt_dot(1.0 / skala)}*t)")
+
+
 class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
     generator_key = "analysis.produktlebenszyklus.gesamtabsatz_graphisch"
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = _szenarien(seed, count)
         tasks: list[Task] = []
 
         while len(tasks) < count:
-            k = _kontext_for(len(tasks))
+            achse = _ZEITACHSEN[len(tasks) % len(_ZEITACHSEN)]
+            k = achse.kontext
+            sk = achse.skala
+            sz = szenarien[len(tasks)]
             case = _plc_case_for_task(rng, len(tasks), "graph_u")
             t_peak, y_peak = _max_of_u(case)
+            # Rechnung in Kästchen (Zeit der Grundfunktion), Anzeige in Zeiteinheiten (mal sk).
             t_limit = _effective_u_plot_limit(case, t_peak, y_peak)
             if not case.has_market_exit:
-                t_limit = min(t_limit, 30.0)
+                t_limit = min(t_limit, 26.0)
             if case.has_market_exit:
                 y_values = _sample_curve_values(t_limit, lambda t: max(0.0, case.u(t)))
                 t_domain = case.t_end
@@ -1053,14 +1105,20 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
                 t_domain = t_limit * 0.9
 
             y_min, y_max = _positive_y_axis_range(y_values, pad_ratio=0.04)
-            # Feines Raster, damit sich Rechteckhöhen für die Flächenschätzung gut ablesen lassen.
-            x_tick = next(step for step in (1.0, 2.0, 5.0) if t_limit / step <= 26)
             y_tick = _nice_step(max(0.6, y_max - y_min))
+            x_tick = sk
             cell = x_tick * y_tick
 
-            q_max = int(math.floor(t_domain))
+            gs = achse.grenzschritt
+            q_max = int(math.floor(t_domain / gs))
             if q_max < 4:
                 continue
+
+            def anzeige(i: int) -> str:
+                return _fmt(i * gs * sk, 2)
+
+            def gesamt(i: int, j: int) -> float:
+                return sk * _integrate_case_u_exact(case, float(i * gs), float(j * gs))
 
             def estimate_tol(value: float) -> float:
                 return round(max(0.1 * value, 0.5 * cell), 2)
@@ -1070,17 +1128,17 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
             q = rng.randint(min(q_max, p + 2), min(q_max, p + max(3, q_max // 2)))
             if q - p < 2:
                 continue
-            total_pq = _integrate_case_u_exact(case, float(p), float(q))
+            total_pq = gesamt(p, q)
             if total_pq < 2.0 * cell:
                 continue
 
             # Schätzung Durchschnitt
-            n = rng.randint(2, max(2, min(q_max, int(t_peak * 1.5) + 1)))
-            avg_n = _integrate_case_u_exact(case, 0.0, float(n)) / n
+            n = rng.randint(2, max(2, min(q_max, int(t_peak * 1.5 / gs) + 1)))
+            avg_n = gesamt(0, n) / (n * gs * sk)
 
             # Aussage beurteilen
             m = rng.randint(2, q_max)
-            true_m = _integrate_case_u_exact(case, 0.0, float(m))
+            true_m = gesamt(0, m)
             factor = rng.choice([0.7, 0.75, 1.3, 1.35])
             claim = round(true_m * factor) if true_m * factor >= 10 else round(true_m * factor, 1)
             if claim <= 0:
@@ -1091,35 +1149,41 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
             r = rng.randint(0, max(0, q_max - 3))
             s = rng.randint(r + 2, q_max)
             f = k.fname
-            integral_rs = f"$\\int_{{{r}}}^{{{s}}} {f}(t)\\,dt$"
+            integral_rs = f"$\\int_{{{anzeige(r)}}}^{{{anzeige(s)}}} {f}(t)\\,dt$"
             meaning_options = [
-                f"{k.gesamt} {_zeitraum_text(k, r, s)}",
-                f"{k.adj}er {k.groesse} nach {s} {k.zeit_pl}",
-                f"Zunahme des {k.adj}en {k.groesse}es von $t={r}$ bis $t={s}$",
-                f"durchschnittlicher {k.adj}er {k.groesse} von $t={r}$ bis $t={s}$",
+                f"{k.gesamt} {_zeitraum_text(k, anzeige(r) if r else 0, anzeige(s))}",
+                f"{k.adj}er {k.groesse} nach {anzeige(s)} {k.zeit_pl}",
+                f"Zunahme des {k.adj}en {k.groesse}es von $t={anzeige(r)}$ bis $t={anzeige(s)}$",
+                f"durchschnittlicher {k.adj}er {k.groesse} von $t={anzeige(r)}$ bis $t={anzeige(s)}$",
             ]
 
             # Passenden Ausdruck wählen
             v = rng.randint(1, max(1, q_max - 2))
             w = rng.randint(v + 1, q_max)
             expr_options = [
-                f"$\\int_{{{v}}}^{{{w}}} {f}(t)\\,dt$",
-                f"${f}({w})-{f}({v})$",
-                f"$\\int_{{0}}^{{{w}}} {f}(t)\\,dt$",
-                f"${f}({w})$",
+                f"$\\int_{{{anzeige(v)}}}^{{{anzeige(w)}}} {f}(t)\\,dt$",
+                f"${f}({anzeige(w)})-{f}({anzeige(v)})$",
+                f"$\\int_{{0}}^{{{anzeige(w)}}} {f}(t)\\,dt$",
+                f"${f}({anzeige(w)})$",
             ]
 
             questions = [
                 (
-                    f"einen Schätzwert für den {k.gesamt} {_zeitraum_text(k, p, q)}.",
+                    f"den {k.groesse} in {k.einheit}, für den ein Kästchen des Gitters steht.",
+                    _num_tol(cell, tolerance=0.01),
+                ),
+                (
+                    f"einen Schätzwert für den {k.gesamt} "
+                    f"{_zeitraum_text(k, anzeige(p) if p else 0, anzeige(q))}.",
                     _num_tol(total_pq, tolerance=estimate_tol(total_pq)),
                 ),
                 (
-                    f"einen Schätzwert für den durchschnittlichen {k.adj}en {k.groesse} in den ersten {n} {k.zeit_pl}.",
+                    f"einen Schätzwert für den durchschnittlichen {k.adj}en {k.groesse} in den ersten "
+                    f"{anzeige(n)} {k.zeit_pl}.",
                     _num_tol(avg_n, tolerance=round(max(0.1 * avg_n, 0.5 * y_tick), 2)),
                 ),
                 (
-                    f"ob die Aussage „Der {k.gesamt} in den ersten {m} {k.zeit_pl} beträgt mindestens "
+                    f"ob die Aussage „Der {k.gesamt} in den ersten {anzeige(m)} {k.zeit_pl} beträgt mindestens "
                     f"{_fmt(claim, 1)} {k.einheit}.“ wahr oder falsch ist.",
                     _mc(["wahr", "falsch"], "wahr" if claim_true else "falsch"),
                 ),
@@ -1128,7 +1192,7 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
                     _mc(meaning_options, meaning_options[0]),
                 ),
                 (
-                    f"den Ausdruck, der den {k.gesamt} vom Ende des {v}. bis zum Ende des {w}. {k.zeit_gen} angibt.",
+                    f"den Ausdruck, der den {k.gesamt} {_zeitraum_text(k, anzeige(v), anzeige(w))} angibt.",
                     _mc(expr_options, expr_options[0]),
                 ),
             ]
@@ -1137,9 +1201,9 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        f"Das Diagramm zeigt den Graphen der Funktion ${f}$, die den {k.adj}en {k.groesse} "
-                        f"eines Produkts in {k.rate} beschreibt ($t$ in {k.zeit_pl} seit der Markteinführung). "
-                        "Bestimmen Sie anhand des Graphen"
+                        f"{sz.satz} Das Diagramm zeigt den Graphen der Funktion ${f}$, die den {k.adj}en "
+                        f"{k.groesse} {sz.produkt_gen} in {k.rate} beschreibt ($t$ in {k.zeit_pl} seit der "
+                        "Markteinführung). Bestimmen Sie anhand des Graphen"
                     ),
                     fragen=[q_ for q_, _ in questions],
                     antworten=[a_ for _, a_ in questions],
@@ -1148,11 +1212,11 @@ class ProduktlebenszyklusGesamtabsatzGraphischGenerator(TaskGenerator):
                         x_axis=f"Zeit t in {k.zeit_pl}",
                         y_axis=f"{f}(t) in {k.rate}",
                         trace_name=f"{f}(t)",
-                        term=_u_term_plain(case),
+                        term=_u_term_plain_scaled(case, sk),
                         beschreibung=f"{k.adj}er {k.groesse}",
                         x_tick=x_tick,
                         y_tick=y_tick,
-                        x_range=(0.0, t_limit),
+                        x_range=(0.0, t_limit * sk),
                         y_range=(y_min, y_max),
                     ),
                 )
@@ -1166,10 +1230,12 @@ class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
+        szenarien = _szenarien(seed, count)
         tasks: list[Task] = []
 
         while len(tasks) < count:
             k = _kontext_for(len(tasks))
+            sz = szenarien[len(tasks)]
             case = _plc_case_for_task(rng, len(tasks), "integrals")
             t_lifecycle = case.t_end
             if case.has_market_exit:
@@ -1221,9 +1287,9 @@ class ProduktlebenszyklusIntegraleGemischtGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=(
-                        "Die Funktion"
+                        f"{sz.satz} Die Funktion"
                         f"{_display_equation(_u_latex(case, f))}"
-                        f"beschreibt den {k.adj}en {k.groesse} eines Produkts in {k.rate} ($t$ in {k.zeit_pl} "
+                        f"beschreibt den {k.adj}en {k.groesse} {sz.produkt_gen} in {k.rate} ($t$ in {k.zeit_pl} "
                         f"seit der Markteinführung).{lifecycle_text} Bestimmen Sie (auf 2 NKS gerundet)"
                     ),
                     fragen=[q for q, _ in items],

@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 
 check_id: analysis__produktlebenszyklus__04
-abschluss: '<p>Im Training schätzt du Flächen ab (etwa $10\,\%$ Abweichung ist erlaubt) und deutest Integrale. Achtung: $a(t_2)-a(t_1)$ ist kein Gesamtabsatz.</p>'
+abschluss: '<p>Im Training schätzt du Flächen mit Rechtecken ab, auch bei Zeitachsen in Schritten von $2$, $5$ oder $0{,}5$ (etwa $10\,\%$ Abweichung ist erlaubt) und deutest Integrale. Achtung: $a(t_2)-a(t_1)$ ist kein Gesamtabsatz.</p>'
 karten:
 
   # ── Phase A: Idee ─────────────────────────────────────────
@@ -40,7 +40,7 @@ karten:
       - typ: aufdecken
         frage: 'Jetzt alle sechs Monate des ersten Halbjahres.'
         knopf: 'Alle Balken zeigen'
-        text: '$$a(1)+a(2)+\dots+a(6)\approx 49{,}2 \text{ ME}$$<p>Die Summe der Balkenflächen ist ein erster Schätzwert für den Gesamtabsatz.</p>'
+        text: '$$1\cdot a(1)+1\cdot a(2)+\dots+1\cdot a(6)\approx 49{,}2 \text{ ME}$$<p>Die Summe der Balkenflächen ist ein erster Schätzwert für den Gesamtabsatz. Aber nur ein Schätzwert: Innerhalb eines Monats ändert sich $a(t)$ ständig, ein Balken mit fester Höhe passt nie genau.</p>'
         zeige: { flaechen: [b1, b2, b3, b4, b5, b6] }
       - typ: auswahl
         frage: 'Vergleiche die Balken mit dem Graphen. Was fällt dir auf?'
@@ -50,12 +50,12 @@ karten:
           - 'Die Balken passen genau unter den Graphen.'
         korrekt: 0
         hinweis: 'Schau dir die rechte obere Ecke jedes Balkens an.'
-        danach: '<p>Genau: $49{,}2$ ME ist zu viel. Mit immer schmaleren Streifen erhält man genau die <strong>Fläche unter dem Graphen</strong>:</p>$$\int_0^6 a(t)\,dt\approx 43{,}11 \text{ ME}$$'
+        danach: '<p>Genau: $49{,}2$ ME ist zu viel. Mit immer schmaleren Streifen verschwinden die Überstände, übrig bleibt genau die <strong>Fläche zwischen dem Graphen und der $t$-Achse</strong>. Sie <em>ist</em> der Gesamtabsatz:</p>$$\int_0^6 a(t)\,dt\approx 43{,}11 \text{ ME}$$'
         zeige: { flaechen: [f06] }
       - typ: aufdecken
         frage: 'Und der durchschnittliche monatliche Absatz?'
         knopf: 'Rechteck zeigen'
-        text: '<p>Das ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat: $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat.</p><p><strong>Merke:</strong></p><ul><li>Gesamtabsatz von $t_1$ bis $t_2$ = Fläche unter dem Graphen = $\int_{t_1}^{t_2} a(t)\,dt$ (in ME)</li><li>durchschnittlicher monatlicher Absatz = Fläche geteilt durch Breite (in ME/Monat)</li></ul>'
+        text: '<p>Das ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat: $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat.</p><p><strong>Merke:</strong></p><ul><li>Gesamtabsatz von $t_1$ bis $t_2$ = Fläche zwischen Graph und $t$-Achse = $\int_{t_1}^{t_2} a(t)\,dt$ (in ME)</li><li>Rechtecke (Breite mal Höhe) liefern Schätzwerte für diese Fläche</li><li>durchschnittlicher monatlicher Absatz = Fläche geteilt durch Breite (in ME/Monat)</li></ul>'
         zeige: { flaechen: [f06, avg] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
@@ -117,17 +117,14 @@ karten:
       xAchse: 't in Monaten'
       yAchse: 'ME/Monat'
       flaechen:
-        - { id: b1, term: '3.779', von: 0, bis: 1, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: b2, term: '5.426', von: 1, bis: 2, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: b3, term: '7.251', von: 2, bis: 3, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: b4, term: '8.886', von: 3, bis: 4, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: b5, term: '10.163', von: 4, bis: 5, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: b6, term: '11.033', von: 5, bis: 6, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: r1, term: '7.251', von: 0, bis: 3, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: r2, term: '11.033', von: 3, bis: 6, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: f06, term: 'x^2*exp(-0.25*x)+3', von: 0, bis: 6, farbe: 'rgba(31,119,180,0.35)' }
     schritte:
       - typ: aufdecken
-        knopf: 'Balken zeigen'
-        text: '<p>Auf $[0;6]$ steigt $a$. Balken mit der Höhe am <strong>rechten</strong> Rand ragen über den Graphen. Ihre Summe ist also größer als der Gesamtabsatz:</p>$$\int_0^6 a(t)\,dt&lt;3{,}8+5{,}4+7{,}3+8{,}9+10{,}2+11{,}0=46{,}6$$'
-        zeige: { flaechen: [b1, b2, b3, b4, b5, b6] }
+        knopf: 'Rechtecke zeigen'
+        text: '<p>Auf $[0;6]$ steigt $a$. Zwei Rechtecke der Breite $3$ mit der Höhe am <strong>rechten</strong> Rand ragen über den Graphen. Ihre Fläche ist also größer als der Gesamtabsatz. Jede Höhe mal Breite $3$:</p>$$\int_0^6 a(t)\,dt&lt;3\cdot 7{,}3+3\cdot 11{,}0=54{,}9$$'
+        zeige: { flaechen: [f06, r1, r2] }
       - typ: auswahl
         frage: 'Ist die Aussage „mindestens $60$ ME“ wahr oder falsch?'
         optionen:
@@ -135,8 +132,8 @@ karten:
           - 'falsch'
         korrekt: 1
         mischen: false
-        hinweis: 'Schon die zu großen Balken ergeben weniger als $60$.'
-        danach: '<p>Der Gesamtabsatz ist kleiner als $46{,}6$ ME, also sicher kleiner als $60$ ME: Die Aussage ist <strong>falsch</strong>.</p>'
+        hinweis: 'Schon die zu großen Rechtecke ergeben weniger als $60$.'
+        danach: '<p>Der Gesamtabsatz ist kleiner als $54{,}9$ ME, also sicher kleiner als $60$ ME: Die Aussage ist <strong>falsch</strong>.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen
@@ -154,40 +151,50 @@ karten:
           - { links: '$\frac{1}{3}\int_2^5 a(t)\,dt$', rechts: 'durchschnittlicher monatlicher Absatz von $t=2$ bis $t=5$' }
 
   - phase: mitmachen
-    titel: 'Neuer Graph – schätzen und prüfen'
-    text: '<p>Ein anderes Produkt. Schätze die Flächen mit Rechtecken ab: Breite in Monaten mal Höhe in ME/Monat.</p>'
+    titel: 'Andere Einteilung der Zeitachse'
+    text: '<p>Ein anderes neues Produkt. Der Graph zeigt den wöchentlichen Absatz $a(t)$ in ME/Woche, $t$ in Wochen seit der Markteinführung. Die $t$-Achse ist in Schritten von $5$ Wochen eingeteilt.</p>'
     visual:
       typ: graph
       funktionen:
-        - { term: '1.5x^2*exp(-0.3*x)+2', name: 'a(t)', xmin: 0 }
-      xMin: -0.3
-      xMax: 16
+        - { term: '0.1x^2*exp(-0.1*x)+3', name: 'a(t)', xmin: 0 }
+      xMin: -1
+      xMax: 60
       yMin: 0
-      yMax: 12
-      xSchritt: 1
-      ySchritt: 1
-      xAchse: 't in Monaten'
-      yAchse: 'ME/Monat'
+      yMax: 10
+      xSchritt: 5
+      ySchritt: 2
+      xAchse: 't in Wochen'
+      yAchse: 'ME/Woche'
       flaechen:
-        - { id: f48, term: '1.5x^2*exp(-0.3*x)+2', von: 4, bis: 8, farbe: 'rgba(31,119,180,0.35)' }
-        - { id: l1, term: '2', von: 0, bis: 1, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: l2, term: '3.111', von: 1, bis: 2, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: l3, term: '5.293', von: 2, bis: 3, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: l4, term: '7.489', von: 3, bis: 4, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: f020, term: '0.1x^2*exp(-0.1*x)+3', von: 0, bis: 20, farbe: 'rgba(31,119,180,0.35)' }
+        - { id: l1, term: '3', von: 0, bis: 5, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: l2, term: '4.516', von: 5, bis: 10, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: l3, term: '6.679', von: 10, bis: 15, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: l4, term: '8.02', von: 15, bis: 20, farbe: 'rgba(255,127,14,0.35)' }
     schritte:
       - typ: eingabe
-        frage: '<strong>Schätzwert für den Gesamtabsatz vom Ende des 4. bis zum Ende des 8. Monats.</strong> Auf $[4;8]$ liegt der Graph etwa zwischen $9{,}2$ und $11$. Rechne Breite mal mittlere Höhe.'
+        frage: '<strong>Wert eines Kästchens:</strong> Ein Kästchen ist $5$ Wochen breit und $2$ ME/Woche hoch. Für wie viele ME steht es?'
         felder:
-          - { label: 'ca.', loesung: 42.42, toleranz: 4.2, einheit: 'ME', zeige: { flaechen: [f48] } }
-        hinweis: 'Die Breite ist $8-4=4$, eine mittlere Höhe ist etwa $10{,}5$.'
-        danach: '<p>Genau sind es $\int_4^8 a(t)\,dt\approx 42{,}42$ ME.</p>'
+          - { label: 'ein Kästchen:', loesung: 10, toleranz: 0.01, einheit: 'ME' }
+        hinweis: 'Breite mal Höhe: Wochen mal ME/Woche ergibt ME.'
+        danach: '<p>$5\cdot 2=10$ ME. Jedes Kästchen unter dem Graphen steht also für $10$ ME, nicht für $2$.</p>'
       - typ: auswahl
-        frage: 'Stimmt die Aussage „In den ersten 4 Monaten werden mindestens $15$ ME abgesetzt“?'
+        frage: 'Jemand schätzt den Gesamtabsatz in den ersten $20$ Wochen so: $a(5)+a(10)+a(15)+a(20)\approx 27{,}6$ ME. Was ist falsch?'
+        optionen:
+          - 'Jeder Streifen ist $5$ Wochen breit, jede Höhe muss mit $5$ multipliziert werden.'
+          - 'Es fehlt der Wert $a(0)$.'
+          - 'Funktionswerte darf man zum Schätzen nie verwenden.'
+        korrekt: 0
+        hinweis: 'Gesamtabsatz ist eine Fläche: Breite mal Höhe. Wie breit ist ein Streifen?'
+        danach: '<p>Die markierte Fläche ist etwa $125$ ME groß, also rund fünfmal so viel. Die Summe der Funktionswerte passt nur, wenn jeder Streifen genau eine Zeiteinheit breit ist.</p>'
+        zeige: { flaechen: [f020] }
+      - typ: auswahl
+        frage: 'Stimmt die Aussage „In den ersten $20$ Wochen werden mindestens $100$ ME abgesetzt“?'
         optionen:
           - 'wahr'
           - 'falsch'
         korrekt: 0
         mischen: false
-        hinweis: 'Auf $[0;4]$ steigt $a$. Balken mit der Höhe am <strong>linken</strong> Rand liegen unter dem Graphen: $a(0)+a(1)+a(2)+a(3)$.'
-        danach: '<p>Die Balken mit der Höhe am linken Rand liegen ganz unter dem Graphen:</p>$$\int_0^4 a(t)\,dt>2+3{,}1+5{,}3+7{,}5=17{,}9$$<p>Schon das sind mehr als $15$ ME: Die Aussage ist <strong>wahr</strong>.</p>'
+        hinweis: 'Auf $[0;20]$ steigt $a$. Rechtecke der Breite $5$ mit der Höhe am <strong>linken</strong> Rand liegen unter dem Graphen.'
+        danach: '<p>Die Rechtecke mit der Höhe am linken Rand liegen ganz unter dem Graphen:</p>$$\int_0^{20} a(t)\,dt>5\cdot(3+4{,}5+6{,}7+8{,}0)=111$$<p>Schon das sind mehr als $100$ ME: Die Aussage ist <strong>wahr</strong>.</p>'
         zeige: { flaechen: [l1, l2, l3, l4] }

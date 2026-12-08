@@ -13,10 +13,17 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Arbeitsblatt: {{ page.title }} – MatheChecks</title>
     {% include mathjax.html %}
+    <script>
+      // Schreiblücke in Formeln: \luecke (4 cm) oder \luecke[Breite]. Die unsichtbare Stütze
+      // (\rule mit Breite 0) gibt Platz für Handschrift und vergrößert Wurzeln, Klammern und Zeilenabstand mit.
+      window.MathJax.tex.macros = {
+        luecke: ["\\underline{\\rule[-0.3em]{0pt}{2em}\\hspace{#1}}", 1, "4cm"],
+      };
+    </script>
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
-    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261208-proto' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261208-proto' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261208d-proto' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261208d-proto' | relative_url }}"></script>
 </head>
 
 <body class="ab-ohne-loesungen"

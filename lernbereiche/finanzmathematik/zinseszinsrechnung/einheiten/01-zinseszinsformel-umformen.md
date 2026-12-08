@@ -39,15 +39,10 @@ $$
 mit dem Anfangskapital $K_0$, dem Kapital $K_n$ nach $n$ Jahren, dem Zinssatz $p$ in Prozent pro Jahr und der Laufzeit $n$ in Jahren. Ist nicht $K_n$ gesucht, wird die Formel nach der gesuchten Größe umgestellt: Für $K_0$ wird durch $q^n$ geteilt, für $p$ durch $K_0$ geteilt und die $n$-te Wurzel gezogen (das liefert $q$ und damit $p$), für $n$ durch $K_0$ geteilt und logarithmiert.
 </div>
 
-<div class="ab-beispiel" markdown="1">
-<h3>Musterbeispiel</h3>
-<div data-ab-beispiel></div>
-</div>
-
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
-Lena legt $3\,000$ € zu 3 % pro Jahr an, die Zinsen bleiben auf dem Konto. Ergänze den Zeitstrahl (Beträge auf Cent gerundet).
+Lena legt $3\,000$ € zu 3 % pro Jahr an, die Zinsen bleiben auf dem Konto. Ergänze die Tabelle Jahr für Jahr (Beträge auf Cent gerundet).
 
 | Jahr | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -73,6 +68,12 @@ Lena legt $3\,000$ € zu 3 % pro Jahr an, die Zinsen bleiben auf dem Konto. E
 </div>
 </section>
 
+<div class="ab-beispiel" markdown="1">
+<h3>Musterbeispiel</h3>
+<div data-ab-beispiel></div>
+</div>
+
+
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
 
@@ -83,9 +84,9 @@ Vervollständige die Rechnungen.
 $$
 \begin{align*}
 2\,000\cdot q^5&=2\,500 \quad |:2\,000\\
-q^5&=\underline{\hspace{2cm}}\\
-q&=\sqrt[5]{\underline{\hspace{2cm}}}\approx\underline{\hspace{2cm}}\\
-p&\approx\underline{\hspace{2cm}}\,\%
+q^5&=\luecke[3cm]\\
+q&=\sqrt[5]{\luecke[3cm]}\approx\luecke[3cm]\\
+p&\approx\luecke[3cm]\,\%
 \end{align*}
 $$
 
@@ -94,8 +95,8 @@ $$
 $$
 \begin{align*}
 3\,000\cdot 1{,}03^n&=4\,000 \quad |:3\,000\\
-1{,}03^n&=\underline{\hspace{2cm}}\\
-n&=\frac{\ln\left(\underline{\hspace{1.5cm}}\right)}{\ln\left(\underline{\hspace{1.5cm}}\right)}\approx\underline{\hspace{2cm}}
+1{,}03^n&=\luecke[3cm]\\
+n&=\frac{\ln\left(\luecke[2.5cm]\right)}{\ln\left(\luecke[2.5cm]\right)}\approx\luecke[3cm]
 \end{align*}
 $$
 
@@ -141,9 +142,7 @@ Bei 3 %: $n=\frac{\ln 2}{\ln 1{,}03}\approx 23{,}45$. Nach 24 vollen Jahren hat
 <section class="ab-merk" markdown="1">
 <h3>Merkkasten</h3>
 
-Halte fest, wie du vorgehst.
-
-<div data-ab-merkkasten data-titel="Merkkasten"></div>
+<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

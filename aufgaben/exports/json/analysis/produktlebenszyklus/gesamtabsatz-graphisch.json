@@ -1,19 +1,21 @@
 [
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die FitTrack GmbH führt ein neues Fitnessarmband ein. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Fitnessarmbands in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 13. bis zum Ende des 16. Monats angibt.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 13 Monaten.",
+      "einen Schätzwert für den Gesamtabsatz vom Ende des 2. bis zum Ende des 5. Monats.",
       "ob die Aussage „Der Gesamtabsatz in den ersten 20 Monaten beträgt mindestens 165 ME.“ wahr oder falsch ist.",
-      "die Bedeutung von $\\int_{23}^{25} a(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 4. bis zum Ende des 7. Monats.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 13 Monaten."
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 5. bis zum Ende des 13. Monats angibt.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "die Bedeutung von $\\int_{0}^{14} a(t)\\,dt$ im Sachzusammenhang."
     ],
     "antworten": [
-      "{1:MC:~=$\\int_{13}^{16} a(t)\\,dt$~$a(16)-a(13)$~$\\int_{0}^{16} a(t)\\,dt$~$a(16)$}",
+      "{1:NUMERICAL:=11,5929:1,16}",
+      "{1:NUMERICAL:=32,6289:3,26}",
       "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 23. bis zum Ende des 25. Monats~monatlicher Absatz nach 25 Monaten~Zunahme des monatlichen Absatzes von $t=23$ bis $t=25$~durchschnittlicher monatlicher Absatz von $t=23$ bis $t=25$}",
-      "{1:NUMERICAL:=36,0805:3,61}",
-      "{1:NUMERICAL:=11,5929:1,16}"
+      "{1:MC:~=$\\int_{5}^{13} a(t)\\,dt$~$a(13)-a(5)$~$\\int_{0}^{13} a(t)\\,dt$~$a(13)$}",
+      "{1:NUMERICAL:=2:0,01}",
+      "{1:MC:~=Gesamtabsatz in den ersten 14 Monaten~monatlicher Absatz nach 14 Monaten~Zunahme des monatlichen Absatzes von $t=0$ bis $t=14$~durchschnittlicher monatlicher Absatz von $t=0$ bis $t=14$}"
     ],
     "visual": {
       "type": "plot",
@@ -40,9 +42,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              30.0
+              26.0
             ],
-            "dtick": 2.0,
+            "dtick": 1.0,
             "zeroline": true,
             "showline": true
           },
@@ -68,20 +70,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Frischwerk GmbH bringt einen Energydrink mit Mate-Geschmack auf den Markt. Das Diagramm zeigt den Graphen der Funktion $a$, die den wöchentlichen Absatz des Energydrinks in ME/Woche beschreibt ($t$ in Wochen seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "ob die Aussage „Der Gesamtabsatz in den ersten 3 Monaten beträgt mindestens 28 ME.“ wahr oder falsch ist.",
-      "die Bedeutung von $\\int_{13}^{16} a(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 4. bis zum Ende des 12. Monats.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 3. bis zum Ende des 8. Monats angibt.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 7 Monaten."
+      "einen Schätzwert für den durchschnittlichen wöchentlichen Absatz in den ersten 35 Wochen.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 15 Wochen beträgt mindestens 142 ME.“ wahr oder falsch ist.",
+      "die Bedeutung von $\\int_{65}^{80} a(t)\\,dt$ im Sachzusammenhang.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende der 15. bis zum Ende der 40. Woche angibt.",
+      "einen Schätzwert für den Gesamtabsatz vom Ende der 20. bis zum Ende der 60. Woche."
     ],
     "antworten": [
+      "{1:NUMERICAL:=8,3422:1}",
+      "{1:NUMERICAL:=10:0,01}",
       "{1:MC:~wahr~=falsch}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 13. bis zum Ende des 16. Monats~monatlicher Absatz nach 16 Monaten~Zunahme des monatlichen Absatzes von $t=13$ bis $t=16$~durchschnittlicher monatlicher Absatz von $t=13$ bis $t=16$}",
-      "{1:NUMERICAL:=68,0307:6,8}",
-      "{1:MC:~=$\\int_{3}^{8} a(t)\\,dt$~$a(8)-a(3)$~$\\int_{0}^{8} a(t)\\,dt$~$a(8)$}",
-      "{1:NUMERICAL:=8,3422:1}"
+      "{1:MC:~=Gesamtabsatz vom Ende der 65. bis zum Ende der 80. Woche~wöchentlicher Absatz nach 80 Wochen~Zunahme des wöchentlichen Absatzes von $t=65$ bis $t=80$~durchschnittlicher wöchentlicher Absatz von $t=65$ bis $t=80$}",
+      "{1:MC:~=$\\int_{15}^{40} a(t)\\,dt$~$a(40)-a(15)$~$\\int_{0}^{40} a(t)\\,dt$~$a(40)$}",
+      "{1:NUMERICAL:=340,1536:34,02}"
     ],
     "visual": {
       "type": "plot",
@@ -90,11 +94,11 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(1.2*t^2)*exp(-0.4*t)+5.5",
+            "term": "(1.2*(0.2*t)^2)*exp(-0.4*(0.2*t))+5.5",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
-            "description": "monatlicher Absatz",
+            "description": "wöchentlicher Absatz",
             "line": {
               "color": "#1f77b4",
               "width": 2
@@ -105,17 +109,17 @@
         "layout": {
           "title": "Absatzfunktion a(t)",
           "xaxis": {
-            "title": "Zeit t in Monaten",
+            "title": "Zeit t in Wochen",
             "range": [
               0.0,
-              21.0
+              105.0
             ],
-            "dtick": 1.0,
+            "dtick": 5.0,
             "zeroline": true,
             "showline": true
           },
           "yaxis": {
-            "title": "a(t) in ME/Monat",
+            "title": "a(t) in ME/Woche",
             "range": [
               0.0,
               9.9425
@@ -128,28 +132,30 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(1.2*t^2)*exp(-0.4*t)+5.5",
-            "beschreibung": "monatlicher Absatz"
+            "term": "(1.2*(0.2*t)^2)*exp(-0.4*(0.2*t))+5.5",
+            "beschreibung": "wöchentlicher Absatz"
           }
         ]
       }
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Mühle Kornblume bringt einen Proteinriegel auf den Markt. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Proteinriegels in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 2 Monaten.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 10. bis zum Ende des 11. Monats angibt.",
-      "einen Schätzwert für den Gesamtabsatz in den ersten 6 Monaten.",
-      "die Bedeutung von $\\int_{0}^{11} a(t)\\,dt$ im Sachzusammenhang.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 5 Monaten beträgt mindestens 39 ME.“ wahr oder falsch ist."
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 8 Monaten.",
+      "die Bedeutung von $\\int_{40}^{46} a(t)\\,dt$ im Sachzusammenhang.",
+      "einen Schätzwert für den Gesamtabsatz vom Ende des 10. bis zum Ende des 28. Monats.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 30 Monaten beträgt mindestens 857 ME.“ wahr oder falsch ist.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 20. bis zum Ende des 26. Monats angibt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=4,7687:1}",
-      "{1:MC:~=$\\int_{10}^{11} a(t)\\,dt$~$a(11)-a(10)$~$\\int_{0}^{11} a(t)\\,dt$~$a(11)$}",
-      "{1:NUMERICAL:=34,5817:3,46}",
-      "{1:MC:~=Gesamtabsatz in den ersten 11 Monaten~monatlicher Absatz nach 11 Monaten~Zunahme des monatlichen Absatzes von $t=0$ bis $t=11$~durchschnittlicher monatlicher Absatz von $t=0$ bis $t=11$}",
-      "{1:MC:~wahr~=falsch}"
+      "{1:NUMERICAL:=15,7146:2,5}",
+      "{1:MC:~=Gesamtabsatz vom Ende des 40. bis zum Ende des 46. Monats~monatlicher Absatz nach 46 Monaten~Zunahme des monatlichen Absatzes von $t=40$ bis $t=46$~durchschnittlicher monatlicher Absatz von $t=40$ bis $t=46$}",
+      "{1:NUMERICAL:=427,0864:42,71}",
+      "{1:NUMERICAL:=10:0,01}",
+      "{1:MC:~wahr~=falsch}",
+      "{1:MC:~=$\\int_{20}^{26} a(t)\\,dt$~$a(26)-a(20)$~$\\int_{0}^{26} a(t)\\,dt$~$a(26)$}"
     ],
     "visual": {
       "type": "plot",
@@ -158,7 +164,7 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(-0.6*t^2+7.8*t)*exp(-0.3*t)",
+            "term": "(-0.5*(0.5*t)^2+11.5*(0.5*t))*exp(-0.1*(0.5*t))",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
@@ -176,9 +182,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              13.65
+              48.3
             ],
-            "dtick": 1.0,
+            "dtick": 2.0,
             "zeroline": true,
             "showline": true
           },
@@ -186,9 +192,9 @@
             "title": "a(t) in ME/Monat",
             "range": [
               0.0,
-              7.7378
+              29.1378
             ],
-            "dtick": 2.0,
+            "dtick": 5.0,
             "zeroline": true,
             "showline": true
           }
@@ -196,7 +202,7 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(-0.6*t^2+7.8*t)*exp(-0.3*t)",
+            "term": "(-0.5*(0.5*t)^2+11.5*(0.5*t))*exp(-0.1*(0.5*t))",
             "beschreibung": "monatlicher Absatz"
           }
         ]
@@ -204,20 +210,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz eines Produkts in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Spielwaren GmbH Holzwurm bringt eine neue Sammelfigurenreihe heraus. Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz der Sammelfiguren in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den Gesamtumsatz in den ersten 6 Jahren.",
-      "die Bedeutung von $\\int_{0}^{6} u(t)\\,dt$ im Sachzusammenhang.",
-      "ob die Aussage „Der Gesamtumsatz in den ersten 12 Jahren beträgt mindestens 146 GE.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtumsatz vom Ende des 13. bis zum Ende des 17. Jahres angibt.",
-      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 4 Jahren."
+      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 3 Jahren.",
+      "die Bedeutung von $\\int_{5}^{7} u(t)\\,dt$ im Sachzusammenhang.",
+      "den Umsatz in GE, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den Gesamtumsatz in den ersten 3 Jahren.",
+      "den Ausdruck, der den Gesamtumsatz vom Ende des 7. bis zum Ende des 8. Jahres angibt.",
+      "ob die Aussage „Der Gesamtumsatz in den ersten 7 Jahren beträgt mindestens 81 GE.“ wahr oder falsch ist."
     ],
     "antworten": [
-      "{1:NUMERICAL:=55,551:5,56}",
-      "{1:MC:~=Gesamtumsatz in den ersten 6 Jahren~jährlicher Umsatz nach 6 Jahren~Zunahme des jährlichen Umsatzes von $t=0$ bis $t=6$~durchschnittlicher jährlicher Umsatz von $t=0$ bis $t=6$}",
-      "{1:MC:~wahr~=falsch}",
-      "{1:MC:~=$\\int_{13}^{17} u(t)\\,dt$~$u(17)-u(13)$~$\\int_{0}^{17} u(t)\\,dt$~$u(17)$}",
-      "{1:NUMERICAL:=7,5468:1}"
+      "{1:NUMERICAL:=9,2585:1}",
+      "{1:MC:~=Gesamtumsatz vom Ende des 5. bis zum Ende des 7. Jahres~jährlicher Umsatz nach 7 Jahren~Zunahme des jährlichen Umsatzes von $t=5$ bis $t=7$~durchschnittlicher jährlicher Umsatz von $t=5$ bis $t=7$}",
+      "{1:NUMERICAL:=1:0,01}",
+      "{1:NUMERICAL:=27,7755:2,78}",
+      "{1:MC:~=$\\int_{7}^{8} u(t)\\,dt$~$u(8)-u(7)$~$\\int_{0}^{8} u(t)\\,dt$~$u(8)$}",
+      "{1:MC:~wahr~=falsch}"
     ],
     "visual": {
       "type": "plot",
@@ -226,7 +234,7 @@
         "title": "Umsatzfunktion u(t)",
         "curves": [
           {
-            "term": "(0.03*t^3+2.9*t^2)*exp(-0.4*t)+2.5",
+            "term": "(0.03*(2*t)^3+2.9*(2*t)^2)*exp(-0.4*(2*t))+2.5",
             "variable": "t",
             "mode": "lines",
             "name": "u(t)",
@@ -244,9 +252,9 @@
             "title": "Zeit t in Jahren",
             "range": [
               0.0,
-              21.6259
+              10.8129
             ],
-            "dtick": 1.0,
+            "dtick": 0.5,
             "zeroline": true,
             "showline": true
           },
@@ -264,7 +272,7 @@
         "funktionen": [
           {
             "name": "u(t)",
-            "term": "(0.03*t^3+2.9*t^2)*exp(-0.4*t)+2.5",
+            "term": "(0.03*(2*t)^3+2.9*(2*t)^2)*exp(-0.4*(2*t))+2.5",
             "beschreibung": "jährlicher Umsatz"
           }
         ]
@@ -272,20 +280,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Pixelforge GmbH veröffentlicht eine Spielkonsole im Taschenformat. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz der Spielkonsole in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
       "die Bedeutung von $\\int_{6}^{22} a(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 3 Monaten.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 20. bis zum Ende des 26. Monats angibt.",
       "ob die Aussage „Der Gesamtabsatz in den ersten 11 Monaten beträgt mindestens 144 ME.“ wahr oder falsch ist.",
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 9. bis zum Ende des 13. Monats."
+      "einen Schätzwert für den Gesamtabsatz vom Ende des 5. bis zum Ende des 9. Monats.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 20. bis zum Ende des 23. Monats angibt.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 3 Monaten.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht."
     ],
     "antworten": [
       "{1:MC:~=Gesamtabsatz vom Ende des 6. bis zum Ende des 22. Monats~monatlicher Absatz nach 22 Monaten~Zunahme des monatlichen Absatzes von $t=6$ bis $t=22$~durchschnittlicher monatlicher Absatz von $t=6$ bis $t=22$}",
-      "{1:NUMERICAL:=7,9645:1}",
-      "{1:MC:~=$\\int_{20}^{26} a(t)\\,dt$~$a(26)-a(20)$~$\\int_{0}^{26} a(t)\\,dt$~$a(26)$}",
       "{1:MC:~wahr~=falsch}",
-      "{1:NUMERICAL:=42,2761:4,23}"
+      "{1:NUMERICAL:=41,8504:4,19}",
+      "{1:MC:~=$\\int_{20}^{23} a(t)\\,dt$~$a(23)-a(20)$~$\\int_{0}^{23} a(t)\\,dt$~$a(23)$}",
+      "{1:NUMERICAL:=7,9645:1}",
+      "{1:NUMERICAL:=2:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -312,9 +322,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              30.0
+              26.0
             ],
-            "dtick": 2.0,
+            "dtick": 1.0,
             "zeroline": true,
             "showline": true
           },
@@ -340,20 +350,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die CleanBot AG stellt einen neuen Saugroboter vor. Das Diagramm zeigt den Graphen der Funktion $a$, die den wöchentlichen Absatz des Saugroboters in ME/Woche beschreibt ($t$ in Wochen seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 2 Monaten.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 4 Monaten beträgt mindestens 23 ME.“ wahr oder falsch ist.",
-      "die Bedeutung von $\\int_{16}^{19} a(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den Gesamtabsatz in den ersten 6 Monaten.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 23. bis zum Ende des 26. Monats angibt."
+      "einen Schätzwert für den Gesamtabsatz in den ersten 30 Wochen.",
+      "einen Schätzwert für den durchschnittlichen wöchentlichen Absatz in den ersten 10 Wochen.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 20 Wochen beträgt mindestens 113 ME.“ wahr oder falsch ist.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende der 55. bis zum Ende der 100. Woche angibt.",
+      "die Bedeutung von $\\int_{80}^{90} a(t)\\,dt$ im Sachzusammenhang."
     ],
     "antworten": [
+      "{1:NUMERICAL:=300,7694:30,08}",
       "{1:NUMERICAL:=5,1889:2,5}",
       "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 16. bis zum Ende des 19. Monats~monatlicher Absatz nach 19 Monaten~Zunahme des monatlichen Absatzes von $t=16$ bis $t=19$~durchschnittlicher monatlicher Absatz von $t=16$ bis $t=19$}",
-      "{1:NUMERICAL:=60,1539:6,02}",
-      "{1:MC:~=$\\int_{23}^{26} a(t)\\,dt$~$a(26)-a(23)$~$\\int_{0}^{26} a(t)\\,dt$~$a(26)$}"
+      "{1:NUMERICAL:=25:0,01}",
+      "{1:MC:~=$\\int_{55}^{100} a(t)\\,dt$~$a(100)-a(55)$~$\\int_{0}^{100} a(t)\\,dt$~$a(100)$}",
+      "{1:MC:~=Gesamtabsatz vom Ende der 80. bis zum Ende der 90. Woche~wöchentlicher Absatz nach 90 Wochen~Zunahme des wöchentlichen Absatzes von $t=80$ bis $t=90$~durchschnittlicher wöchentlicher Absatz von $t=80$ bis $t=90$}"
     ],
     "visual": {
       "type": "plot",
@@ -362,11 +374,11 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(1.2*t^2)*exp(-0.2*t)+4",
+            "term": "(1.2*(0.2*t)^2)*exp(-0.2*(0.2*t))+4",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
-            "description": "monatlicher Absatz",
+            "description": "wöchentlicher Absatz",
             "line": {
               "color": "#1f77b4",
               "width": 2
@@ -377,20 +389,20 @@
         "layout": {
           "title": "Absatzfunktion a(t)",
           "xaxis": {
-            "title": "Zeit t in Monaten",
+            "title": "Zeit t in Wochen",
             "range": [
               0.0,
-              30.0
+              130.0
             ],
-            "dtick": 2.0,
+            "dtick": 5.0,
             "zeroline": true,
             "showline": true
           },
           "yaxis": {
-            "title": "a(t) in ME/Monat",
+            "title": "a(t) in ME/Woche",
             "range": [
               0.0,
-              21.0496
+              21.0498
             ],
             "dtick": 5.0,
             "zeroline": true,
@@ -400,28 +412,30 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(1.2*t^2)*exp(-0.2*t)+4",
-            "beschreibung": "monatlicher Absatz"
+            "term": "(1.2*(0.2*t)^2)*exp(-0.2*(0.2*t))+4",
+            "beschreibung": "wöchentlicher Absatz"
           }
         ]
       }
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Der Spieleverlag Würfelglück veröffentlicht ein neues Brettspiel. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Brettspiels in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 1. bis zum Ende des 4. Monats.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 9. bis zum Ende des 11. Monats angibt.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 4 Monaten.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 2 Monaten beträgt mindestens 9,2 ME.“ wahr oder falsch ist.",
-      "die Bedeutung von $\\int_{1}^{6} a(t)\\,dt$ im Sachzusammenhang."
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 18. bis zum Ende des 22. Monats angibt.",
+      "einen Schätzwert für den Gesamtabsatz vom Ende des 2. bis zum Ende des 8. Monats.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 8 Monaten.",
+      "die Bedeutung von $\\int_{2}^{12} a(t)\\,dt$ im Sachzusammenhang.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 4 Monaten beträgt mindestens 18 ME.“ wahr oder falsch ist."
     ],
     "antworten": [
-      "{1:NUMERICAL:=28,0598:2,81}",
-      "{1:MC:~=$\\int_{9}^{11} a(t)\\,dt$~$a(11)-a(9)$~$\\int_{0}^{11} a(t)\\,dt$~$a(11)$}",
+      "{1:NUMERICAL:=4:0,01}",
+      "{1:MC:~=$\\int_{18}^{22} a(t)\\,dt$~$a(22)-a(18)$~$\\int_{0}^{22} a(t)\\,dt$~$a(22)$}",
+      "{1:NUMERICAL:=56,1195:5,61}",
       "{1:NUMERICAL:=8,0769:1}",
-      "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 1. bis zum Ende des 6. Monats~monatlicher Absatz nach 6 Monaten~Zunahme des monatlichen Absatzes von $t=1$ bis $t=6$~durchschnittlicher monatlicher Absatz von $t=1$ bis $t=6$}"
+      "{1:MC:~=Gesamtabsatz vom Ende des 2. bis zum Ende des 12. Monats~monatlicher Absatz nach 12 Monaten~Zunahme des monatlichen Absatzes von $t=2$ bis $t=12$~durchschnittlicher monatlicher Absatz von $t=2$ bis $t=12$}",
+      "{1:MC:~=wahr~falsch}"
     ],
     "visual": {
       "type": "plot",
@@ -430,7 +444,7 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(-t^2+11*t)*exp(-0.3*t)",
+            "term": "(-(0.5*t)^2+11*(0.5*t))*exp(-0.3*(0.5*t))",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
@@ -448,9 +462,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              11.6
+              23.2
             ],
-            "dtick": 1.0,
+            "dtick": 2.0,
             "zeroline": true,
             "showline": true
           },
@@ -468,7 +482,7 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(-t^2+11*t)*exp(-0.3*t)",
+            "term": "(-(0.5*t)^2+11*(0.5*t))*exp(-0.3*(0.5*t))",
             "beschreibung": "monatlicher Absatz"
           }
         ]
@@ -476,20 +490,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz eines Produkts in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Solaris GmbH bietet erstmals einen faltbaren Solarlader an. Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz des Solarladers in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 7 Jahren.",
-      "einen Schätzwert für den Gesamtumsatz in den ersten 3 Jahren.",
-      "ob die Aussage „Der Gesamtumsatz in den ersten 12 Jahren beträgt mindestens 84 GE.“ wahr oder falsch ist.",
-      "die Bedeutung von $\\int_{1}^{6} u(t)\\,dt$ im Sachzusammenhang.",
-      "den Ausdruck, der den Gesamtumsatz vom Ende des 6. bis zum Ende des 12. Jahres angibt."
+      "einen Schätzwert für den Gesamtumsatz in den ersten 2 Jahren.",
+      "den Umsatz in GE, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 4 Jahren.",
+      "ob die Aussage „Der Gesamtumsatz in den ersten 7 Jahren beträgt mindestens 47 GE.“ wahr oder falsch ist.",
+      "den Ausdruck, der den Gesamtumsatz vom Ende des 3. bis zum Ende des 6. Jahres angibt.",
+      "die Bedeutung von $\\int_{0}^{3} u(t)\\,dt$ im Sachzusammenhang."
     ],
     "antworten": [
-      "{1:NUMERICAL:=9,6199:1}",
-      "{1:NUMERICAL:=18,7035:1,87}",
+      "{1:NUMERICAL:=14,7555:1,48}",
+      "{1:NUMERICAL:=1:0,01}",
+      "{1:NUMERICAL:=9,9561:1}",
       "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=Gesamtumsatz vom Ende des 1. bis zum Ende des 6. Jahres~jährlicher Umsatz nach 6 Jahren~Zunahme des jährlichen Umsatzes von $t=1$ bis $t=6$~durchschnittlicher jährlicher Umsatz von $t=1$ bis $t=6$}",
-      "{1:MC:~=$\\int_{6}^{12} u(t)\\,dt$~$u(12)-u(6)$~$\\int_{0}^{12} u(t)\\,dt$~$u(12)$}"
+      "{1:MC:~=$\\int_{3}^{6} u(t)\\,dt$~$u(6)-u(3)$~$\\int_{0}^{6} u(t)\\,dt$~$u(6)$}",
+      "{1:MC:~=Gesamtumsatz in den ersten 3 Jahren~jährlicher Umsatz nach 3 Jahren~Zunahme des jährlichen Umsatzes von $t=0$ bis $t=3$~durchschnittlicher jährlicher Umsatz von $t=0$ bis $t=3$}"
     ],
     "visual": {
       "type": "plot",
@@ -498,7 +514,7 @@
         "title": "Umsatzfunktion u(t)",
         "curves": [
           {
-            "term": "(0.18*t^3+1.8*t^2)*exp(-0.4*t)+3.5",
+            "term": "(0.18*(2*t)^3+1.8*(2*t)^2)*exp(-0.4*(2*t))+3.5",
             "variable": "t",
             "mode": "lines",
             "name": "u(t)",
@@ -516,9 +532,9 @@
             "title": "Zeit t in Jahren",
             "range": [
               0.0,
-              23.4307
+              11.7154
             ],
-            "dtick": 1.0,
+            "dtick": 0.5,
             "zeroline": true,
             "showline": true
           },
@@ -536,7 +552,7 @@
         "funktionen": [
           {
             "name": "u(t)",
-            "term": "(0.18*t^3+1.8*t^2)*exp(-0.4*t)+3.5",
+            "term": "(0.18*(2*t)^3+1.8*(2*t)^2)*exp(-0.4*(2*t))+3.5",
             "beschreibung": "jährlicher Umsatz"
           }
         ]
@@ -544,20 +560,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Velotec GmbH führt ein neues E-Bike-Modell ein. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des E-Bikes in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 3. bis zum Ende des 15. Monats.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 15 Monaten beträgt mindestens 90 ME.“ wahr oder falsch ist.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 6 Monaten.",
-      "die Bedeutung von $\\int_{21}^{25} a(t)\\,dt$ im Sachzusammenhang.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 13. bis zum Ende des 21. Monats angibt."
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den Gesamtabsatz vom Ende des 7. bis zum Ende des 11. Monats.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 13. bis zum Ende des 21. Monats angibt.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 8 Monaten.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 23 Monaten beträgt mindestens 237 ME.“ wahr oder falsch ist.",
+      "die Bedeutung von $\\int_{5}^{18} a(t)\\,dt$ im Sachzusammenhang."
     ],
     "antworten": [
-      "{1:NUMERICAL:=96,6711:9,67}",
-      "{1:MC:~=wahr~falsch}",
-      "{1:NUMERICAL:=8,0463:1}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 21. bis zum Ende des 25. Monats~monatlicher Absatz nach 25 Monaten~Zunahme des monatlichen Absatzes von $t=21$ bis $t=25$~durchschnittlicher monatlicher Absatz von $t=21$ bis $t=25$}",
-      "{1:MC:~=$\\int_{13}^{21} a(t)\\,dt$~$a(21)-a(13)$~$\\int_{0}^{21} a(t)\\,dt$~$a(21)$}"
+      "{1:NUMERICAL:=2:0,01}",
+      "{1:NUMERICAL:=32,5247:3,25}",
+      "{1:MC:~=$\\int_{13}^{21} a(t)\\,dt$~$a(21)-a(13)$~$\\int_{0}^{21} a(t)\\,dt$~$a(21)$}",
+      "{1:NUMERICAL:=8,133:1}",
+      "{1:MC:~wahr~=falsch}",
+      "{1:MC:~=Gesamtabsatz vom Ende des 5. bis zum Ende des 18. Monats~monatlicher Absatz nach 18 Monaten~Zunahme des monatlichen Absatzes von $t=5$ bis $t=18$~durchschnittlicher monatlicher Absatz von $t=5$ bis $t=18$}"
     ],
     "visual": {
       "type": "plot",
@@ -584,9 +602,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              30.0
+              26.0
             ],
-            "dtick": 2.0,
+            "dtick": 1.0,
             "zeroline": true,
             "showline": true
           },
@@ -594,7 +612,7 @@
             "title": "a(t) in ME/Monat",
             "range": [
               0.0,
-              8.8642
+              8.8643
             ],
             "dtick": 2.0,
             "zeroline": true,
@@ -612,20 +630,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Laufwerk AG bringt eine Sneaker-Edition aus recyceltem Material heraus. Das Diagramm zeigt den Graphen der Funktion $a$, die den wöchentlichen Absatz der Sneaker-Edition in ME/Woche beschreibt ($t$ in Wochen seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "die Bedeutung von $\\int_{19}^{26} a(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 5. bis zum Ende des 8. Monats.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 14 Monaten beträgt mindestens 222 ME.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 7. bis zum Ende des 16. Monats angibt.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 6 Monaten."
+      "ob die Aussage „Der Gesamtabsatz in den ersten 50 Wochen beträgt mindestens 745 ME.“ wahr oder falsch ist.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den durchschnittlichen wöchentlichen Absatz in den ersten 15 Wochen.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende der 35. bis zum Ende der 80. Woche angibt.",
+      "die Bedeutung von $\\int_{75}^{105} a(t)\\,dt$ im Sachzusammenhang.",
+      "einen Schätzwert für den Gesamtabsatz vom Ende der 25. bis zum Ende der 55. Woche."
     ],
     "antworten": [
-      "{1:MC:~=Gesamtabsatz vom Ende des 19. bis zum Ende des 26. Monats~monatlicher Absatz nach 26 Monaten~Zunahme des monatlichen Absatzes von $t=19$ bis $t=26$~durchschnittlicher monatlicher Absatz von $t=19$ bis $t=26$}",
-      "{1:NUMERICAL:=38,0425:3,8}",
       "{1:MC:~wahr~=falsch}",
-      "{1:MC:~=$\\int_{7}^{16} a(t)\\,dt$~$a(16)-a(7)$~$\\int_{0}^{16} a(t)\\,dt$~$a(16)$}",
-      "{1:NUMERICAL:=9,5107:1,25}"
+      "{1:NUMERICAL:=12,5:0,01}",
+      "{1:NUMERICAL:=7,9631:1,25}",
+      "{1:MC:~=$\\int_{35}^{80} a(t)\\,dt$~$a(80)-a(35)$~$\\int_{0}^{80} a(t)\\,dt$~$a(80)$}",
+      "{1:MC:~=Gesamtabsatz vom Ende der 75. bis zum Ende der 105. Woche~wöchentlicher Absatz nach 105 Wochen~Zunahme des wöchentlichen Absatzes von $t=75$ bis $t=105$~durchschnittlicher wöchentlicher Absatz von $t=75$ bis $t=105$}",
+      "{1:NUMERICAL:=395,6155:39,56}"
     ],
     "visual": {
       "type": "plot",
@@ -634,11 +654,11 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(0.5*t^2)*exp(-0.2*t)+7",
+            "term": "(0.5*(0.2*t)^2)*exp(-0.2*(0.2*t))+7",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
-            "description": "monatlicher Absatz",
+            "description": "wöchentlicher Absatz",
             "line": {
               "color": "#1f77b4",
               "width": 2
@@ -649,20 +669,20 @@
         "layout": {
           "title": "Absatzfunktion a(t)",
           "xaxis": {
-            "title": "Zeit t in Monaten",
+            "title": "Zeit t in Wochen",
             "range": [
               0.0,
-              30.0
+              130.0
             ],
-            "dtick": 2.0,
+            "dtick": 5.0,
             "zeroline": true,
             "showline": true
           },
           "yaxis": {
-            "title": "a(t) in ME/Monat",
+            "title": "a(t) in ME/Woche",
             "range": [
               0.0,
-              14.3173
+              14.3174
             ],
             "dtick": 2.5,
             "zeroline": true,
@@ -672,28 +692,30 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(0.5*t^2)*exp(-0.2*t)+7",
-            "beschreibung": "monatlicher Absatz"
+            "term": "(0.5*(0.2*t)^2)*exp(-0.2*(0.2*t))+7",
+            "beschreibung": "wöchentlicher Absatz"
           }
         ]
       }
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Klangwerk AG bringt einen kabellosen Kopfhörer mit Geräuschunterdrückung auf den Markt. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Kopfhörers in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 5 Monaten.",
-      "die Bedeutung von $\\int_{14}^{19} a(t)\\,dt$ im Sachzusammenhang.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 14 Monaten beträgt mindestens 303 ME.“ wahr oder falsch ist.",
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 4. bis zum Ende des 12. Monats.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 21. bis zum Ende des 23. Monats angibt."
+      "einen Schätzwert für den Gesamtabsatz vom Ende des 8. bis zum Ende des 24. Monats.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 10 Monaten.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 28 Monaten beträgt mindestens 607 ME.“ wahr oder falsch ist.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 42. bis zum Ende des 46. Monats angibt.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "die Bedeutung von $\\int_{28}^{38} a(t)\\,dt$ im Sachzusammenhang."
     ],
     "antworten": [
+      "{1:NUMERICAL:=537,5572:53,76}",
       "{1:NUMERICAL:=36,9217:5}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 14. bis zum Ende des 19. Monats~monatlicher Absatz nach 19 Monaten~Zunahme des monatlichen Absatzes von $t=14$ bis $t=19$~durchschnittlicher monatlicher Absatz von $t=14$ bis $t=19$}",
       "{1:MC:~=wahr~falsch}",
-      "{1:NUMERICAL:=268,7786:26,88}",
-      "{1:MC:~=$\\int_{21}^{23} a(t)\\,dt$~$a(23)-a(21)$~$\\int_{0}^{23} a(t)\\,dt$~$a(23)$}"
+      "{1:MC:~=$\\int_{42}^{46} a(t)\\,dt$~$a(46)-a(42)$~$\\int_{0}^{46} a(t)\\,dt$~$a(46)$}",
+      "{1:NUMERICAL:=20:0,01}",
+      "{1:MC:~=Gesamtabsatz vom Ende des 28. bis zum Ende des 38. Monats~monatlicher Absatz nach 38 Monaten~Zunahme des monatlichen Absatzes von $t=28$ bis $t=38$~durchschnittlicher monatlicher Absatz von $t=28$ bis $t=38$}"
     ],
     "visual": {
       "type": "plot",
@@ -702,7 +724,7 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(-1.4*t^2+32.2*t)*exp(-0.2*t)",
+            "term": "(-1.4*(0.5*t)^2+32.2*(0.5*t))*exp(-0.2*(0.5*t))",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
@@ -720,9 +742,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              24.15
+              48.3
             ],
-            "dtick": 1.0,
+            "dtick": 2.0,
             "zeroline": true,
             "showline": true
           },
@@ -740,7 +762,7 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(-1.4*t^2+32.2*t)*exp(-0.2*t)",
+            "term": "(-1.4*(0.5*t)^2+32.2*(0.5*t))*exp(-0.2*(0.5*t))",
             "beschreibung": "monatlicher Absatz"
           }
         ]
@@ -748,360 +770,372 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz eines Produkts in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die SmartHome AG führt ein per App steuerbares Türschloss ein. Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz des Türschlosses in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "ob die Aussage „Der Gesamtumsatz in den ersten 13 Jahren beträgt mindestens 132 GE.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtumsatz vom Ende des 17. bis zum Ende des 19. Jahres angibt.",
-      "die Bedeutung von $\\int_{2}^{10} u(t)\\,dt$ im Sachzusammenhang.",
+      "den Umsatz in GE, für den ein Kästchen des Gitters steht.",
+      "den Ausdruck, der den Gesamtumsatz vom Ende des 8. bis zum Ende des 11. Jahres angibt.",
+      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 4 Jahren.",
       "einen Schätzwert für den Gesamtumsatz in den ersten 2 Jahren.",
-      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 7 Jahren."
+      "ob die Aussage „Der Gesamtumsatz in den ersten 9 Jahren beträgt mindestens 388 GE.“ wahr oder falsch ist.",
+      "die Bedeutung von $\\int_{2}^{4} u(t)\\,dt$ im Sachzusammenhang."
     ],
     "antworten": [
-      "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=$\\int_{17}^{19} u(t)\\,dt$~$u(19)-u(17)$~$\\int_{0}^{19} u(t)\\,dt$~$u(19)$}",
-      "{1:MC:~=Gesamtumsatz vom Ende des 2. bis zum Ende des 10. Jahres~jährlicher Umsatz nach 10 Jahren~Zunahme des jährlichen Umsatzes von $t=2$ bis $t=10$~durchschnittlicher jährlicher Umsatz von $t=2$ bis $t=10$}",
-      "{1:NUMERICAL:=18,0021:2,5}",
-      "{1:NUMERICAL:=13,8801:2,5}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "expression-curves",
-        "title": "Umsatzfunktion u(t)",
-        "curves": [
-          {
-            "term": "(0.07*t^3+2.6*t^2)*exp(-0.4*t)+7",
-            "variable": "t",
-            "mode": "lines",
-            "name": "u(t)",
-            "description": "jährlicher Umsatz",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2
-            }
-          }
-        ],
-        "points": 261,
-        "layout": {
-          "title": "Umsatzfunktion u(t)",
-          "xaxis": {
-            "title": "Zeit t in Jahren",
-            "range": [
-              0.0,
-              22.0628
-            ],
-            "dtick": 1.0,
-            "zeroline": true,
-            "showline": true
-          },
-          "yaxis": {
-            "title": "u(t) in GE/Jahr",
-            "range": [
-              0.0,
-              17.6976
-            ],
-            "dtick": 5.0,
-            "zeroline": true,
-            "showline": true
-          }
-        },
-        "funktionen": [
-          {
-            "name": "u(t)",
-            "term": "(0.07*t^3+2.6*t^2)*exp(-0.4*t)+7",
-            "beschreibung": "jährlicher Umsatz"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
-    "fragen": [
-      "ob die Aussage „Der Gesamtabsatz in den ersten 20 Monaten beträgt mindestens 89 ME.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 2. bis zum Ende des 21. Monats angibt.",
-      "die Bedeutung von $\\int_{10}^{20} a(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 1. bis zum Ende des 6. Monats.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 4 Monaten."
-    ],
-    "antworten": [
-      "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=$\\int_{2}^{21} a(t)\\,dt$~$a(21)-a(2)$~$\\int_{0}^{21} a(t)\\,dt$~$a(21)$}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 10. bis zum Ende des 20. Monats~monatlicher Absatz nach 20 Monaten~Zunahme des monatlichen Absatzes von $t=10$ bis $t=20$~durchschnittlicher monatlicher Absatz von $t=10$ bis $t=20$}",
-      "{1:NUMERICAL:=34,5955:3,46}",
-      "{1:NUMERICAL:=6,4341:1}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "expression-curves",
-        "title": "Absatzfunktion a(t)",
-        "curves": [
-          {
-            "term": "(1.2*t)*exp(-0.2*t)+5",
-            "variable": "t",
-            "mode": "lines",
-            "name": "a(t)",
-            "description": "monatlicher Absatz",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2
-            }
-          }
-        ],
-        "points": 261,
-        "layout": {
-          "title": "Absatzfunktion a(t)",
-          "xaxis": {
-            "title": "Zeit t in Monaten",
-            "range": [
-              0.0,
-              30.0
-            ],
-            "dtick": 2.0,
-            "zeroline": true,
-            "showline": true
-          },
-          "yaxis": {
-            "title": "a(t) in ME/Monat",
-            "range": [
-              0.0,
-              7.4955
-            ],
-            "dtick": 2.0,
-            "zeroline": true,
-            "showline": true
-          }
-        },
-        "funktionen": [
-          {
-            "name": "a(t)",
-            "term": "(1.2*t)*exp(-0.2*t)+5",
-            "beschreibung": "monatlicher Absatz"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
-    "fragen": [
-      "die Bedeutung von $\\int_{2}^{12} a(t)\\,dt$ im Sachzusammenhang.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 11 Monaten beträgt mindestens 55 ME.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 5. bis zum Ende des 12. Monats angibt.",
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 3. bis zum Ende des 6. Monats.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 3 Monaten."
-    ],
-    "antworten": [
-      "{1:MC:~=Gesamtabsatz vom Ende des 2. bis zum Ende des 12. Monats~monatlicher Absatz nach 12 Monaten~Zunahme des monatlichen Absatzes von $t=2$ bis $t=12$~durchschnittlicher monatlicher Absatz von $t=2$ bis $t=12$}",
-      "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=$\\int_{5}^{12} a(t)\\,dt$~$a(12)-a(5)$~$\\int_{0}^{12} a(t)\\,dt$~$a(12)$}",
-      "{1:NUMERICAL:=22,0465:2,2}",
-      "{1:NUMERICAL:=6,664:1}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "expression-curves",
-        "title": "Absatzfunktion a(t)",
-        "curves": [
-          {
-            "term": "(1.4*t^2)*exp(-0.6*t)+5.5",
-            "variable": "t",
-            "mode": "lines",
-            "name": "a(t)",
-            "description": "monatlicher Absatz",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2
-            }
-          }
-        ],
-        "points": 261,
-        "layout": {
-          "title": "Absatzfunktion a(t)",
-          "xaxis": {
-            "title": "Zeit t in Monaten",
-            "range": [
-              0.0,
-              14.3333
-            ],
-            "dtick": 1.0,
-            "zeroline": true,
-            "showline": true
-          },
-          "yaxis": {
-            "title": "a(t) in ME/Monat",
-            "range": [
-              0.0,
-              7.9093
-            ],
-            "dtick": 2.0,
-            "zeroline": true,
-            "showline": true
-          }
-        },
-        "funktionen": [
-          {
-            "name": "a(t)",
-            "term": "(1.4*t^2)*exp(-0.6*t)+5.5",
-            "beschreibung": "monatlicher Absatz"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
-    "fragen": [
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 4 Monaten.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 12 Monaten beträgt mindestens 158 ME.“ wahr oder falsch ist.",
-      "einen Schätzwert für den Gesamtabsatz in den ersten 3 Monaten.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 3. bis zum Ende des 13. Monats angibt.",
-      "die Bedeutung von $\\int_{9}^{13} a(t)\\,dt$ im Sachzusammenhang."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=22,6291:2,5}",
-      "{1:MC:~=wahr~falsch}",
-      "{1:NUMERICAL:=60,9104:6,09}",
-      "{1:MC:~=$\\int_{3}^{13} a(t)\\,dt$~$a(13)-a(3)$~$\\int_{0}^{13} a(t)\\,dt$~$a(13)$}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 9. bis zum Ende des 13. Monats~monatlicher Absatz nach 13 Monaten~Zunahme des monatlichen Absatzes von $t=9$ bis $t=13$~durchschnittlicher monatlicher Absatz von $t=9$ bis $t=13$}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "expression-curves",
-        "title": "Absatzfunktion a(t)",
-        "curves": [
-          {
-            "term": "(-1.8*t^2+23.4*t)*exp(-0.2*t)",
-            "variable": "t",
-            "mode": "lines",
-            "name": "a(t)",
-            "description": "monatlicher Absatz",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2
-            }
-          }
-        ],
-        "points": 261,
-        "layout": {
-          "title": "Absatzfunktion a(t)",
-          "xaxis": {
-            "title": "Zeit t in Monaten",
-            "range": [
-              0.0,
-              13.65
-            ],
-            "dtick": 1.0,
-            "zeroline": true,
-            "showline": true
-          },
-          "yaxis": {
-            "title": "a(t) in ME/Monat",
-            "range": [
-              0.0,
-              30.971
-            ],
-            "dtick": 5.0,
-            "zeroline": true,
-            "showline": true
-          }
-        },
-        "funktionen": [
-          {
-            "name": "a(t)",
-            "term": "(-1.8*t^2+23.4*t)*exp(-0.2*t)",
-            "beschreibung": "monatlicher Absatz"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz eines Produkts in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
-    "fragen": [
-      "die Bedeutung von $\\int_{6}^{11} u(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den Gesamtumsatz in den ersten 3 Jahren.",
-      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 5 Jahren.",
-      "den Ausdruck, der den Gesamtumsatz vom Ende des 9. bis zum Ende des 10. Jahres angibt.",
-      "ob die Aussage „Der Gesamtumsatz in den ersten 6 Jahren beträgt mindestens 17 GE.“ wahr oder falsch ist."
-    ],
-    "antworten": [
-      "{1:MC:~=Gesamtumsatz vom Ende des 6. bis zum Ende des 11. Jahres~jährlicher Umsatz nach 11 Jahren~Zunahme des jährlichen Umsatzes von $t=6$ bis $t=11$~durchschnittlicher jährlicher Umsatz von $t=6$ bis $t=11$}",
-      "{1:NUMERICAL:=10,6155:1,06}",
-      "{1:NUMERICAL:=3,8119:0,5}",
-      "{1:MC:~=$\\int_{9}^{10} u(t)\\,dt$~$u(10)-u(9)$~$\\int_{0}^{10} u(t)\\,dt$~$u(10)$}",
-      "{1:MC:~=wahr~falsch}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "expression-curves",
-        "title": "Umsatzfunktion u(t)",
-        "curves": [
-          {
-            "term": "(0.03*t^3+2.2*t^2)*exp(-0.7*t)+2",
-            "variable": "t",
-            "mode": "lines",
-            "name": "u(t)",
-            "description": "jährlicher Umsatz",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2
-            }
-          }
-        ],
-        "points": 261,
-        "layout": {
-          "title": "Umsatzfunktion u(t)",
-          "xaxis": {
-            "title": "Zeit t in Jahren",
-            "range": [
-              0.0,
-              12.9117
-            ],
-            "dtick": 1.0,
-            "zeroline": true,
-            "showline": true
-          },
-          "yaxis": {
-            "title": "u(t) in GE/Jahr",
-            "range": [
-              0.0,
-              4.707
-            ],
-            "dtick": 1.0,
-            "zeroline": true,
-            "showline": true
-          }
-        },
-        "funktionen": [
-          {
-            "name": "u(t)",
-            "term": "(0.03*t^3+2.2*t^2)*exp(-0.7*t)+2",
-            "beschreibung": "jährlicher Umsatz"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
-    "fragen": [
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 14 Monaten.",
-      "die Bedeutung von $\\int_{20}^{23} a(t)\\,dt$ im Sachzusammenhang.",
-      "einen Schätzwert für den Gesamtabsatz in den ersten 13 Monaten.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 3 Monaten beträgt mindestens 14 ME.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 11. bis zum Ende des 23. Monats angibt."
-    ],
-    "antworten": [
-      "{1:NUMERICAL:=4,6621:0,5}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 20. bis zum Ende des 23. Monats~monatlicher Absatz nach 23 Monaten~Zunahme des monatlichen Absatzes von $t=20$ bis $t=23$~durchschnittlicher monatlicher Absatz von $t=20$ bis $t=23$}",
-      "{1:NUMERICAL:=60,3606:6,04}",
+      "{1:NUMERICAL:=5:0,01}",
+      "{1:MC:~=$\\int_{8}^{11} u(t)\\,dt$~$u(11)-u(8)$~$\\int_{0}^{11} u(t)\\,dt$~$u(11)$}",
+      "{1:NUMERICAL:=20,9956:5}",
+      "{1:NUMERICAL:=22,2176:2,5}",
       "{1:MC:~wahr~=falsch}",
-      "{1:MC:~=$\\int_{11}^{23} a(t)\\,dt$~$a(23)-a(11)$~$\\int_{0}^{23} a(t)\\,dt$~$a(23)$}"
+      "{1:MC:~=Gesamtumsatz vom Ende des 2. bis zum Ende des 4. Jahres~jährlicher Umsatz nach 4 Jahren~Zunahme des jährlichen Umsatzes von $t=2$ bis $t=4$~durchschnittlicher jährlicher Umsatz von $t=2$ bis $t=4$}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "expression-curves",
+        "title": "Umsatzfunktion u(t)",
+        "curves": [
+          {
+            "term": "(0.08*(2*t)^3+2*(2*t)^2)*exp(-0.2*(2*t))+4.5",
+            "variable": "t",
+            "mode": "lines",
+            "name": "u(t)",
+            "description": "jährlicher Umsatz",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2
+            }
+          }
+        ],
+        "points": 261,
+        "layout": {
+          "title": "Umsatzfunktion u(t)",
+          "xaxis": {
+            "title": "Zeit t in Jahren",
+            "range": [
+              0.0,
+              13.0
+            ],
+            "dtick": 0.5,
+            "zeroline": true,
+            "showline": true
+          },
+          "yaxis": {
+            "title": "u(t) in GE/Jahr",
+            "range": [
+              0.0,
+              44.9477
+            ],
+            "dtick": 10.0,
+            "zeroline": true,
+            "showline": true
+          }
+        },
+        "funktionen": [
+          {
+            "name": "u(t)",
+            "term": "(0.08*(2*t)^3+2*(2*t)^2)*exp(-0.2*(2*t))+4.5",
+            "beschreibung": "jährlicher Umsatz"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Die FitTrack GmbH führt ein neues Fitnessarmband ein. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Fitnessarmbands in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "fragen": [
+      "ob die Aussage „Der Gesamtabsatz in den ersten 3 Monaten beträgt mindestens 40 ME.“ wahr oder falsch ist.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 2 Monaten.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 13. bis zum Ende des 16. Monats angibt.",
+      "die Bedeutung von $\\int_{19}^{21} a(t)\\,dt$ im Sachzusammenhang.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den Gesamtabsatz in den ersten 2 Monaten."
+    ],
+    "antworten": [
+      "{1:MC:~wahr~=falsch}",
+      "{1:NUMERICAL:=9,6707:1}",
+      "{1:MC:~=$\\int_{13}^{16} a(t)\\,dt$~$a(16)-a(13)$~$\\int_{0}^{16} a(t)\\,dt$~$a(16)$}",
+      "{1:MC:~=Gesamtabsatz vom Ende des 19. bis zum Ende des 21. Monats~monatlicher Absatz nach 21 Monaten~Zunahme des monatlichen Absatzes von $t=19$ bis $t=21$~durchschnittlicher monatlicher Absatz von $t=19$ bis $t=21$}",
+      "{1:NUMERICAL:=2:0,01}",
+      "{1:NUMERICAL:=19,3415:1,93}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "expression-curves",
+        "title": "Absatzfunktion a(t)",
+        "curves": [
+          {
+            "term": "(1.3*t+5)*exp(-0.1*t)+4",
+            "variable": "t",
+            "mode": "lines",
+            "name": "a(t)",
+            "description": "monatlicher Absatz",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2
+            }
+          }
+        ],
+        "points": 261,
+        "layout": {
+          "title": "Absatzfunktion a(t)",
+          "xaxis": {
+            "title": "Zeit t in Monaten",
+            "range": [
+              0.0,
+              26.0
+            ],
+            "dtick": 1.0,
+            "zeroline": true,
+            "showline": true
+          },
+          "yaxis": {
+            "title": "a(t) in ME/Monat",
+            "range": [
+              0.0,
+              11.4666
+            ],
+            "dtick": 2.0,
+            "zeroline": true,
+            "showline": true
+          }
+        },
+        "funktionen": [
+          {
+            "name": "a(t)",
+            "term": "(1.3*t+5)*exp(-0.1*t)+4",
+            "beschreibung": "monatlicher Absatz"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Die Mühle Kornblume bringt einen Proteinriegel auf den Markt. Das Diagramm zeigt den Graphen der Funktion $a$, die den wöchentlichen Absatz des Proteinriegels in ME/Woche beschreibt ($t$ in Wochen seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "fragen": [
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 10 Wochen beträgt mindestens 37 ME.“ wahr oder falsch ist.",
+      "die Bedeutung von $\\int_{35}^{65} a(t)\\,dt$ im Sachzusammenhang.",
+      "einen Schätzwert für den Gesamtabsatz in den ersten 30 Wochen.",
+      "einen Schätzwert für den durchschnittlichen wöchentlichen Absatz in den ersten 15 Wochen.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende der 10. bis zum Ende der 30. Woche angibt."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=10:0,01}",
+      "{1:MC:~=wahr~falsch}",
+      "{1:MC:~=Gesamtabsatz vom Ende der 35. bis zum Ende der 65. Woche~wöchentlicher Absatz nach 65 Wochen~Zunahme des wöchentlichen Absatzes von $t=35$ bis $t=65$~durchschnittlicher wöchentlicher Absatz von $t=35$ bis $t=65$}",
+      "{1:NUMERICAL:=184,6027:18,46}",
+      "{1:NUMERICAL:=5,4273:1}",
+      "{1:MC:~=$\\int_{10}^{30} a(t)\\,dt$~$a(30)-a(10)$~$\\int_{0}^{30} a(t)\\,dt$~$a(30)$}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "expression-curves",
+        "title": "Absatzfunktion a(t)",
+        "curves": [
+          {
+            "term": "(1.4*(0.2*t)^2)*exp(-0.5*(0.2*t))+4",
+            "variable": "t",
+            "mode": "lines",
+            "name": "a(t)",
+            "description": "wöchentlicher Absatz",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2
+            }
+          }
+        ],
+        "points": 261,
+        "layout": {
+          "title": "Absatzfunktion a(t)",
+          "xaxis": {
+            "title": "Zeit t in Wochen",
+            "range": [
+              0.0,
+              85.0
+            ],
+            "dtick": 5.0,
+            "zeroline": true,
+            "showline": true
+          },
+          "yaxis": {
+            "title": "a(t) in ME/Woche",
+            "range": [
+              0.0,
+              7.3127
+            ],
+            "dtick": 2.0,
+            "zeroline": true,
+            "showline": true
+          }
+        },
+        "funktionen": [
+          {
+            "name": "a(t)",
+            "term": "(1.4*(0.2*t)^2)*exp(-0.5*(0.2*t))+4",
+            "beschreibung": "wöchentlicher Absatz"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Die CleanBot AG stellt einen neuen Saugroboter vor. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Saugroboters in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "fragen": [
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 16. bis zum Ende des 36. Monats angibt.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 4 Monaten.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "die Bedeutung von $\\int_{12}^{24} a(t)\\,dt$ im Sachzusammenhang.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 22 Monaten beträgt mindestens 35 ME.“ wahr oder falsch ist.",
+      "einen Schätzwert für den Gesamtabsatz in den ersten 16 Monaten."
+    ],
+    "antworten": [
+      "{1:MC:~=$\\int_{16}^{36} a(t)\\,dt$~$a(36)-a(16)$~$\\int_{0}^{36} a(t)\\,dt$~$a(36)$}",
+      "{1:NUMERICAL:=3,9193:0,5}",
+      "{1:NUMERICAL:=2:0,01}",
+      "{1:MC:~=Gesamtabsatz vom Ende des 12. bis zum Ende des 24. Monats~monatlicher Absatz nach 24 Monaten~Zunahme des monatlichen Absatzes von $t=12$ bis $t=24$~durchschnittlicher monatlicher Absatz von $t=12$ bis $t=24$}",
+      "{1:MC:~wahr~=falsch}",
+      "{1:NUMERICAL:=27,1776:2,72}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "expression-curves",
+        "title": "Absatzfunktion a(t)",
+        "curves": [
+          {
+            "term": "(-0.7*(0.5*t)^2+12.6*(0.5*t))*exp(-0.9*(0.5*t))",
+            "variable": "t",
+            "mode": "lines",
+            "name": "a(t)",
+            "description": "monatlicher Absatz",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2
+            }
+          }
+        ],
+        "points": 261,
+        "layout": {
+          "title": "Absatzfunktion a(t)",
+          "xaxis": {
+            "title": "Zeit t in Monaten",
+            "range": [
+              0.0,
+              37.8
+            ],
+            "dtick": 2.0,
+            "zeroline": true,
+            "showline": true
+          },
+          "yaxis": {
+            "title": "a(t) in ME/Monat",
+            "range": [
+              0.0,
+              5.0346
+            ],
+            "dtick": 1.0,
+            "zeroline": true,
+            "showline": true
+          }
+        },
+        "funktionen": [
+          {
+            "name": "a(t)",
+            "term": "(-0.7*(0.5*t)^2+12.6*(0.5*t))*exp(-0.9*(0.5*t))",
+            "beschreibung": "monatlicher Absatz"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Die Frischwerk GmbH bringt einen Energydrink mit Mate-Geschmack auf den Markt. Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz des Energydrinks in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "fragen": [
+      "ob die Aussage „Der Gesamtumsatz in den ersten 6 Jahren beträgt mindestens 45 GE.“ wahr oder falsch ist.",
+      "einen Schätzwert für den Gesamtumsatz vom Ende des 2. bis zum Ende des 6. Jahres.",
+      "die Bedeutung von $\\int_{2}^{7} u(t)\\,dt$ im Sachzusammenhang.",
+      "den Ausdruck, der den Gesamtumsatz vom Ende des 6. bis zum Ende des 8. Jahres angibt.",
+      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 3 Jahren.",
+      "den Umsatz in GE, für den ein Kästchen des Gitters steht."
+    ],
+    "antworten": [
+      "{1:MC:~wahr~=falsch}",
+      "{1:NUMERICAL:=23,2895:2,33}",
+      "{1:MC:~=Gesamtumsatz vom Ende des 2. bis zum Ende des 7. Jahres~jährlicher Umsatz nach 7 Jahren~Zunahme des jährlichen Umsatzes von $t=2$ bis $t=7$~durchschnittlicher jährlicher Umsatz von $t=2$ bis $t=7$}",
+      "{1:MC:~=$\\int_{6}^{8} u(t)\\,dt$~$u(8)-u(6)$~$\\int_{0}^{8} u(t)\\,dt$~$u(8)$}",
+      "{1:NUMERICAL:=5,9563:0,6}",
+      "{1:NUMERICAL:=0,5:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "expression-curves",
+        "title": "Umsatzfunktion u(t)",
+        "curves": [
+          {
+            "term": "(0.04*(2*t)^3+0.8*(2*t)^2)*exp(-0.5*(2*t))+4.5",
+            "variable": "t",
+            "mode": "lines",
+            "name": "u(t)",
+            "description": "jährlicher Umsatz",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2
+            }
+          }
+        ],
+        "points": 261,
+        "layout": {
+          "title": "Umsatzfunktion u(t)",
+          "xaxis": {
+            "title": "Zeit t in Jahren",
+            "range": [
+              0.0,
+              9.0539
+            ],
+            "dtick": 0.5,
+            "zeroline": true,
+            "showline": true
+          },
+          "yaxis": {
+            "title": "u(t) in GE/Jahr",
+            "range": [
+              0.0,
+              6.8575
+            ],
+            "dtick": 1.0,
+            "zeroline": true,
+            "showline": true
+          }
+        },
+        "funktionen": [
+          {
+            "name": "u(t)",
+            "term": "(0.04*(2*t)^3+0.8*(2*t)^2)*exp(-0.5*(2*t))+4.5",
+            "beschreibung": "jährlicher Umsatz"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Die Solaris GmbH bietet erstmals einen faltbaren Solarlader an. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Solarladers in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "fragen": [
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 12. bis zum Ende des 21. Monats angibt.",
+      "einen Schätzwert für den Gesamtabsatz in den ersten 2 Monaten.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 22 Monaten beträgt mindestens 75 ME.“ wahr oder falsch ist.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 6 Monaten.",
+      "die Bedeutung von $\\int_{10}^{21} a(t)\\,dt$ im Sachzusammenhang."
+    ],
+    "antworten": [
+      "{1:MC:~=$\\int_{12}^{21} a(t)\\,dt$~$a(21)-a(12)$~$\\int_{0}^{21} a(t)\\,dt$~$a(21)$}",
+      "{1:NUMERICAL:=6,3898:0,64}",
+      "{1:MC:~=wahr~falsch}",
+      "{1:NUMERICAL:=1:0,01}",
+      "{1:NUMERICAL:=4,0805:0,5}",
+      "{1:MC:~=Gesamtabsatz vom Ende des 10. bis zum Ende des 21. Monats~monatlicher Absatz nach 21 Monaten~Zunahme des monatlichen Absatzes von $t=10$ bis $t=21$~durchschnittlicher monatlicher Absatz von $t=10$ bis $t=21$}"
     ],
     "visual": {
       "type": "plot",
@@ -1128,9 +1162,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              30.0
+              26.0
             ],
-            "dtick": 2.0,
+            "dtick": 1.0,
             "zeroline": true,
             "showline": true
           },
@@ -1156,20 +1190,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die Klangwerk AG bringt einen kabellosen Kopfhörer mit Geräuschunterdrückung auf den Markt. Das Diagramm zeigt den Graphen der Funktion $a$, die den wöchentlichen Absatz des Kopfhörers in ME/Woche beschreibt ($t$ in Wochen seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 8 Monaten.",
-      "einen Schätzwert für den Gesamtabsatz in den ersten 7 Monaten.",
-      "die Bedeutung von $\\int_{5}^{10} a(t)\\,dt$ im Sachzusammenhang.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 10 Monaten beträgt mindestens 48 ME.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 2. bis zum Ende des 5. Monats angibt."
+      "den Ausdruck, der den Gesamtabsatz vom Ende der 10. bis zum Ende der 25. Woche angibt.",
+      "einen Schätzwert für den Gesamtabsatz in den ersten 35 Wochen.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 50 Wochen beträgt mindestens 238 ME.“ wahr oder falsch ist.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den durchschnittlichen wöchentlichen Absatz in den ersten 40 Wochen.",
+      "die Bedeutung von $\\int_{25}^{50} a(t)\\,dt$ im Sachzusammenhang."
     ],
     "antworten": [
-      "{1:NUMERICAL:=3,6956:0,5}",
-      "{1:NUMERICAL:=25,6057:2,56}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 5. bis zum Ende des 10. Monats~monatlicher Absatz nach 10 Monaten~Zunahme des monatlichen Absatzes von $t=5$ bis $t=10$~durchschnittlicher monatlicher Absatz von $t=5$ bis $t=10$}",
+      "{1:MC:~=$\\int_{10}^{25} a(t)\\,dt$~$a(25)-a(10)$~$\\int_{0}^{25} a(t)\\,dt$~$a(25)$}",
+      "{1:NUMERICAL:=128,0285:12,8}",
       "{1:MC:~wahr~=falsch}",
-      "{1:MC:~=$\\int_{2}^{5} a(t)\\,dt$~$a(5)-a(2)$~$\\int_{0}^{5} a(t)\\,dt$~$a(5)$}"
+      "{1:NUMERICAL:=5:0,01}",
+      "{1:NUMERICAL:=3,6956:0,5}",
+      "{1:MC:~=Gesamtabsatz vom Ende der 25. bis zum Ende der 50. Woche~wöchentlicher Absatz nach 50 Wochen~Zunahme des wöchentlichen Absatzes von $t=25$ bis $t=50$~durchschnittlicher wöchentlicher Absatz von $t=25$ bis $t=50$}"
     ],
     "visual": {
       "type": "plot",
@@ -1178,11 +1214,11 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(0.7*t^2)*exp(-0.4*t)+2",
+            "term": "(0.7*(0.2*t)^2)*exp(-0.4*(0.2*t))+2",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
-            "description": "monatlicher Absatz",
+            "description": "wöchentlicher Absatz",
             "line": {
               "color": "#1f77b4",
               "width": 2
@@ -1193,17 +1229,17 @@
         "layout": {
           "title": "Absatzfunktion a(t)",
           "xaxis": {
-            "title": "Zeit t in Monaten",
+            "title": "Zeit t in Wochen",
             "range": [
               0.0,
-              21.0
+              105.0
             ],
-            "dtick": 1.0,
+            "dtick": 5.0,
             "zeroline": true,
             "showline": true
           },
           "yaxis": {
-            "title": "a(t) in ME/Monat",
+            "title": "a(t) in ME/Woche",
             "range": [
               0.0,
               4.5431
@@ -1216,28 +1252,30 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(0.7*t^2)*exp(-0.4*t)+2",
-            "beschreibung": "monatlicher Absatz"
+            "term": "(0.7*(0.2*t)^2)*exp(-0.4*(0.2*t))+2",
+            "beschreibung": "wöchentlicher Absatz"
           }
         ]
       }
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz eines Produkts in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Die SmartHome AG führt ein per App steuerbares Türschloss ein. Das Diagramm zeigt den Graphen der Funktion $a$, die den monatlichen Absatz des Türschlosses in ME/Monat beschreibt ($t$ in Monaten seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "einen Schätzwert für den Gesamtabsatz vom Ende des 5. bis zum Ende des 9. Monats.",
-      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 2 Monaten.",
-      "ob die Aussage „Der Gesamtabsatz in den ersten 13 Monaten beträgt mindestens 33 ME.“ wahr oder falsch ist.",
-      "den Ausdruck, der den Gesamtabsatz vom Ende des 9. bis zum Ende des 15. Monats angibt.",
-      "die Bedeutung von $\\int_{16}^{18} a(t)\\,dt$ im Sachzusammenhang."
+      "die Bedeutung von $\\int_{28}^{38} a(t)\\,dt$ im Sachzusammenhang.",
+      "den Absatz in ME, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den Gesamtabsatz vom Ende des 10. bis zum Ende des 28. Monats.",
+      "ob die Aussage „Der Gesamtabsatz in den ersten 8 Monaten beträgt mindestens 139 ME.“ wahr oder falsch ist.",
+      "einen Schätzwert für den durchschnittlichen monatlichen Absatz in den ersten 6 Monaten.",
+      "den Ausdruck, der den Gesamtabsatz vom Ende des 20. bis zum Ende des 42. Monats angibt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=5,944:1}",
-      "{1:NUMERICAL:=8,345:1}",
+      "{1:MC:~=Gesamtabsatz vom Ende des 28. bis zum Ende des 38. Monats~monatlicher Absatz nach 38 Monaten~Zunahme des monatlichen Absatzes von $t=28$ bis $t=38$~durchschnittlicher monatlicher Absatz von $t=28$ bis $t=38$}",
+      "{1:NUMERICAL:=10:0,01}",
+      "{1:NUMERICAL:=40,3094:5}",
       "{1:MC:~=wahr~falsch}",
-      "{1:MC:~=$\\int_{9}^{15} a(t)\\,dt$~$a(15)-a(9)$~$\\int_{0}^{15} a(t)\\,dt$~$a(15)$}",
-      "{1:MC:~=Gesamtabsatz vom Ende des 16. bis zum Ende des 18. Monats~monatlicher Absatz nach 18 Monaten~Zunahme des monatlichen Absatzes von $t=16$ bis $t=18$~durchschnittlicher monatlicher Absatz von $t=16$ bis $t=18$}"
+      "{1:NUMERICAL:=24,3988:2,5}",
+      "{1:MC:~=$\\int_{20}^{42} a(t)\\,dt$~$a(42)-a(20)$~$\\int_{0}^{42} a(t)\\,dt$~$a(42)$}"
     ],
     "visual": {
       "type": "plot",
@@ -1246,7 +1284,7 @@
         "title": "Absatzfunktion a(t)",
         "curves": [
           {
-            "term": "(-t^2+19*t)*exp(-0.6*t)",
+            "term": "(-2.3*(0.5*t)^2+52.9*(0.5*t))*exp(-0.6*(0.5*t))",
             "variable": "t",
             "mode": "lines",
             "name": "a(t)",
@@ -1264,9 +1302,9 @@
             "title": "Zeit t in Monaten",
             "range": [
               0.0,
-              19.95
+              48.3
             ],
-            "dtick": 1.0,
+            "dtick": 2.0,
             "zeroline": true,
             "showline": true
           },
@@ -1274,9 +1312,9 @@
             "title": "a(t) in ME/Monat",
             "range": [
               0.0,
-              11.1001
+              31.3713
             ],
-            "dtick": 2.0,
+            "dtick": 5.0,
             "zeroline": true,
             "showline": true
           }
@@ -1284,7 +1322,7 @@
         "funktionen": [
           {
             "name": "a(t)",
-            "term": "(-t^2+19*t)*exp(-0.6*t)",
+            "term": "(-2.3*(0.5*t)^2+52.9*(0.5*t))*exp(-0.6*(0.5*t))",
             "beschreibung": "monatlicher Absatz"
           }
         ]
@@ -1292,20 +1330,22 @@
     }
   },
   {
-    "einleitung": "Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz eines Produkts in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
+    "einleitung": "Der Spieleverlag Würfelglück veröffentlicht ein neues Brettspiel. Das Diagramm zeigt den Graphen der Funktion $u$, die den jährlichen Umsatz des Brettspiels in GE/Jahr beschreibt ($t$ in Jahren seit der Markteinführung). Bestimmen Sie anhand des Graphen",
     "fragen": [
-      "die Bedeutung von $\\int_{5}^{11} u(t)\\,dt$ im Sachzusammenhang.",
-      "ob die Aussage „Der Gesamtumsatz in den ersten 4 Jahren beträgt mindestens 17 GE.“ wahr oder falsch ist.",
-      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 5 Jahren.",
-      "den Ausdruck, der den Gesamtumsatz vom Ende des 7. bis zum Ende des 9. Jahres angibt.",
-      "einen Schätzwert für den Gesamtumsatz vom Ende des 1. bis zum Ende des 5. Jahres."
+      "die Bedeutung von $\\int_{3}^{5} u(t)\\,dt$ im Sachzusammenhang.",
+      "ob die Aussage „Der Gesamtumsatz in den ersten 4 Jahren beträgt mindestens 21 GE.“ wahr oder falsch ist.",
+      "den Umsatz in GE, für den ein Kästchen des Gitters steht.",
+      "einen Schätzwert für den durchschnittlichen jährlichen Umsatz in den ersten 3 Jahren.",
+      "den Ausdruck, der den Gesamtumsatz vom Ende des 2. bis zum Ende des 4. Jahres angibt.",
+      "einen Schätzwert für den Gesamtumsatz vom Ende des 1. bis zum Ende des 4. Jahres."
     ],
     "antworten": [
-      "{1:MC:~=Gesamtumsatz vom Ende des 5. bis zum Ende des 11. Jahres~jährlicher Umsatz nach 11 Jahren~Zunahme des jährlichen Umsatzes von $t=5$ bis $t=11$~durchschnittlicher jährlicher Umsatz von $t=5$ bis $t=11$}",
+      "{1:MC:~=Gesamtumsatz vom Ende des 3. bis zum Ende des 5. Jahres~jährlicher Umsatz nach 5 Jahren~Zunahme des jährlichen Umsatzes von $t=3$ bis $t=5$~durchschnittlicher jährlicher Umsatz von $t=3$ bis $t=5$}",
       "{1:MC:~wahr~=falsch}",
-      "{1:NUMERICAL:=3,5585:0,5}",
-      "{1:MC:~=$\\int_{7}^{9} u(t)\\,dt$~$u(9)-u(7)$~$\\int_{0}^{9} u(t)\\,dt$~$u(9)$}",
-      "{1:NUMERICAL:=16,0586:1,61}"
+      "{1:NUMERICAL:=0,5:0,01}",
+      "{1:NUMERICAL:=4,0957:0,5}",
+      "{1:MC:~=$\\int_{2}^{4} u(t)\\,dt$~$u(4)-u(2)$~$\\int_{0}^{4} u(t)\\,dt$~$u(4)$}",
+      "{1:NUMERICAL:=13,0144:1,3}"
     ],
     "visual": {
       "type": "plot",
@@ -1314,7 +1354,7 @@
         "title": "Umsatzfunktion u(t)",
         "curves": [
           {
-            "term": "(0.16*t^3+0.9*t^2)*exp(-0.5*t)+1.5",
+            "term": "(0.1*(2*t)^3+1.6*(2*t)^2)*exp(-0.6*(2*t))+2",
             "variable": "t",
             "mode": "lines",
             "name": "u(t)",
@@ -1332,9 +1372,9 @@
             "title": "Zeit t in Jahren",
             "range": [
               0.0,
-              19.1846
+              7.6962
             ],
-            "dtick": 1.0,
+            "dtick": 0.5,
             "zeroline": true,
             "showline": true
           },
@@ -1342,7 +1382,7 @@
             "title": "u(t) in GE/Jahr",
             "range": [
               0.0,
-              5.1888
+              5.1269
             ],
             "dtick": 1.0,
             "zeroline": true,
@@ -1352,7 +1392,7 @@
         "funktionen": [
           {
             "name": "u(t)",
-            "term": "(0.16*t^3+0.9*t^2)*exp(-0.5*t)+1.5",
+            "term": "(0.1*(2*t)^3+1.6*(2*t)^2)*exp(-0.6*(2*t))+2",
             "beschreibung": "jährlicher Umsatz"
           }
         ]

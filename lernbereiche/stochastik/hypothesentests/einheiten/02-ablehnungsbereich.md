@@ -121,9 +121,7 @@ Die Schulleitung verlegt den Unterrichtsbeginn und will nachweisen, dass der Ant
 <section class="ab-merk" markdown="1">
 <h3>Merkkasten</h3>
 
-Halte fest, wie du vorgehst.
-
-<div data-ab-merkkasten data-titel="Merkkasten"></div>
+<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

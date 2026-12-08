@@ -146,7 +146,7 @@ body {
 .ab-aufgabe { margin: 5mm 0 3mm; break-inside: avoid; }
 
 /* Seitenumbrüche: Überschriften nicht vom Inhalt trennen, kleine Bausteine nicht teilen */
-.ab-inhalt h2, .ab-aufgabe > h3, .ab-merk > h3 { break-after: avoid; }
+.ab-inhalt h2, .ab-aufgabe > h3, .ab-merk > h3, .ab-beispiel > h3 { break-after: avoid; }
 .ab-raum, .ab-fehler, .ab-szenario, .ab-inhalt table, .ab-training > p { break-inside: avoid; }
 
 .ab-aufgabe > h3, .ab-merk > h3 {
@@ -211,18 +211,16 @@ body {
 }
 .ab-merk-tabelle th { width: 42%; font-weight: normal; }
 
-.ab-merk-leer { height: 10mm; }
-
-/* Tipps, die keine Abrufhilfe sind (Beachte, Merkregel, reine Schrittnummer): ausgefüllt */
-.ab-merk-gegeben { font-style: italic; }
-
 /* Diagramm einer Trainingsaufgabe (aufgaben/runtime/task-visuals.js) */
 .ab-training-visual { margin: 2mm 0 3mm; break-inside: avoid; }
 .ab-training-visual .js-plotly-plot, .ab-training-visual > div { max-width: 100%; }
 
+/* Schreiblücke im Text: Höhe für Handschrift (Leerblock sitzt auf der Grundlinie und hebt die Zeile an).
+   Gegenstück in Formeln: MathJax-Makro \luecke im Layout. */
 .ab-luecke {
     display: inline-block;
-    min-width: 22mm;
+    min-width: 30mm;
+    height: 7mm;
     border-bottom: 1px solid var(--ab-text);
 }
 
@@ -332,7 +330,7 @@ body {
 /* Trainingsaufgabe: einzelne Teilaufgabe ohne Buchstaben, Antwortzeile mit Lücken */
 .ab-teilaufgaben--einzeln { list-style: none; padding-left: 0; }
 .ab-antwortzeile { margin-top: 1.5mm; }
-.ab-antwortzeile .ab-luecke { min-width: 18mm; margin: 0 2mm; }
+.ab-antwortzeile .ab-luecke { min-width: 25mm; margin: 0 2mm; }
 
 /* Werte in Lösungen von Lückenantworten („x_1 = 7“) etwas absetzen */
 .ab-wert { padding: 0 0.25em; }

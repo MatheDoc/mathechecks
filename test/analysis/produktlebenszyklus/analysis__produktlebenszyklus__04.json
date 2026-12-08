@@ -99,17 +99,17 @@
             ]
         },
         {
-            "frage": "Auf \\([0;6]\\) gilt \\(a(t)\\le 7\\) ME/Monat. Was gilt sicher für den Gesamtabsatz im ersten Halbjahr?",
+            "frage": "\\(a(t)\\) ist der wöchentliche Absatz in ME/Woche, \\(t\\) in Wochen. Drei Streifen der Breite 5 Wochen haben die Höhen 4, 6 und 8 ME/Woche. Welchen Schätzwert für den Gesamtabsatz liefern sie?",
             "antworten": [
-                "höchstens 42 ME",
-                "mindestens 42 ME",
-                "genau 7 ME",
-                "höchstens 7 ME"
+                "90 ME",
+                "18 ME",
+                "40 ME",
+                "23 ME"
             ],
             "fehler": [
-                "Ungleichung umgedreht",
-                "Höchstwert als Gesamtabsatz angegeben",
-                "Breite des Zeitraums vergessen"
+                "nur die Höhen addiert, Breite vergessen",
+                "nur den höchsten Streifen gerechnet",
+                "Breite addiert statt mit jeder Höhe multipliziert"
             ]
         },
         {
