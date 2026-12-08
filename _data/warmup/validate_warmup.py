@@ -9,7 +9,7 @@ Geprüft wird u. a.:
 - eingabe: jedes Feld hat eine numerische loesung
 - zuordnen/markieren: Pflichtfelder vorhanden, markieren nur mit Matrix-Bild und gültigen Zeilen
 - zeige: verweist nur auf vorhandene Punkt-/Eintrags-ids, Matrixzeilen/-spalten, Baumfelder 1–10,
-  Pfeile und Lücken eines Verflechtungsdiagramms
+  Felder 1–8 einer Vier-Felder-Tafel, Pfeile und Lücken eines Verflechtungsdiagramms
   bzw. Bereiche [a, b] und Werte mit 0 ≤ a ≤ b ≤ n (Histogramm, Zahlenstrahl)
 - Modulseite lernbereiche/<gebiet>/<lernbereich>/warmup.md existiert
 - kein "</script" in Texten (die Daten werden in <script type="application/json"> eingebettet)
@@ -42,10 +42,11 @@ STEP_TYPES = {"text", "aufdecken", "auswahl", "eingabe", "zuordnen", "markieren"
 QUESTION_TYPES = {"auswahl", "eingabe", "zuordnen", "markieren"}
 MAX_IDEE_QUESTIONS = 2
 MAX_STEPS = 15
-VISUAL_TYPES = {"graph", "baum", "baum_allgemein", "matrix", "produkt", "verflechtung", "liste", "histogramm", "zahlenstrahl"}
+VISUAL_TYPES = {"graph", "baum", "baum_allgemein", "matrix", "produkt", "verflechtung", "liste", "histogramm", "zahlenstrahl", "vierfelder"}
 MATRIX_AREAS = {"A", "Ay"}
 FLOW_PLACES = {"diagramm", "matrix"}
 TREE_SLOTS = range(1, 11)
+VFT_SLOTS = range(1, 9)
 
 
 def is_number(value) -> bool:
@@ -212,6 +213,19 @@ class Visual:
             for slot in spec.get("gegeben") or []:
                 if slot not in TREE_SLOTS:
                     problems.append(f"{where}: baum.gegeben enthält {slot!r} (erlaubt 1–10)")
+        elif self.typ == "vierfelder":
+            innen = spec.get("innen")
+            if not (isinstance(innen, list) and len(innen) == 4 and all(is_number(v) and 0 <= v <= 1 for v in innen)):
+                problems.append(f"{where}: vierfelder.innen braucht vier Wahrscheinlichkeiten (Felder ①–④)")
+            elif abs(sum(innen) - 1) > 1e-9:
+                problems.append(f"{where}: vierfelder.innen ergeben zusammen {sum(innen)!r} statt 1")
+            for slot in spec.get("gegeben") or []:
+                if slot not in VFT_SLOTS:
+                    problems.append(f"{where}: vierfelder.gegeben enthält {slot!r} (erlaubt 1–8)")
+            for key in ("spalten", "zeilen"):
+                if key in spec and not (isinstance(spec[key], list) and len(spec[key]) == 2
+                                        and all(isinstance(x, str) for x in spec[key])):
+                    problems.append(f"{where}: vierfelder.{key} braucht zwei Beschriftungen")
         elif self.typ == "baum_allgemein":
             if not isinstance(spec.get("baum"), str) or not spec["baum"].strip():
                 problems.append(f"{where}: baum_allgemein.baum fehlt (Kurzschreibweise als Text)")
@@ -293,6 +307,7 @@ class Visual:
             "verflechtung": {"markiere", "nur", "loese", "matrizen"},
             "baum": {"slots"},
             "baum_allgemein": {"baum"},
+            "vierfelder": {"slots", "markiere", "bezug"},
             "histogramm": {"bereiche", "gegen", "werte", "p"},
             "zahlenstrahl": {"bereiche", "marke", "p"},
         }.get(self.typ, set())
@@ -355,6 +370,14 @@ class Visual:
         elif self.typ == "baum_allgemein":
             if not isinstance(zeige.get("baum"), str):
                 problems.append(f"{where}: zeige.baum muss die Kurzschreibweise als Text sein")
+        elif self.typ == "vierfelder":
+            for key in ("slots", "markiere", "bezug"):
+                if key in zeige and not isinstance(zeige[key], list):
+                    problems.append(f"{where}: zeige.{key} muss eine Liste sein, für „keine Markierung“ [] schreiben")
+                    continue
+                for ref in zeige.get(key) or []:
+                    if ref not in VFT_SLOTS:
+                        problems.append(f"{where}: zeige.{key} enthält {ref!r} (erlaubt 1–8)")
         elif self.typ == "baum":
             for ref in zeige.get("slots") or []:
                 if ref not in TREE_SLOTS:

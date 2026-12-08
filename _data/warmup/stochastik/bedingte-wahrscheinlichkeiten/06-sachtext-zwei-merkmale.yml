@@ -1,0 +1,127 @@
+# Warm-Up zu Check 06 „Bedingte Wkt aus Sachtext“ (Bedingte Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Bei jeder Angabe fragen, worauf sich der Anteil bezieht. Anteil aller mit einem Merkmal →
+# Rand, Anteil aller mit zwei Merkmalen → inneres Feld, Anteil innerhalb einer Gruppe → bedingte
+# Wkt., in die Tafel über Rand · bedingte Wkt. Danach wie in einer fertigen Tafel rechnen.
+# Bild vierfelder wie im Training (Spalten A/Ā, Zeilen B/B̄); im Beispiel I/Ī und T/T̄.
+# Training: drei Angaben im Stil „Die Wahrscheinlichkeit, dass …“, dann: welche Wkt. beschreibt eine
+# Angabe (MC aus P_Ā(B), P_B(Ā), P(Ā∩B), P(B)), drei Wahrscheinlichkeiten (bedingt in beide
+# Richtungen, Rand, Schnitt), Behauptung zur Unabhängigkeit, Behauptung zu einem Wert (R/F). 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Schnelltest (Beispiel 06): P(I)=0,2, P_I(T)=0,9 → ①0,18; P(Ī∩T)=48/500=0,096;
+#     ②0,02 ④0,704 ⑥0,8 ⑦0,276 ⑧0,724; P_T(I)=0,18/0,276≈0,6522
+#   Fitnessstudio: P(A)=0,4, P_A(B)=0,25 → ①0,1; P(Ā∩B)=0,18; ②0,3 ④0,42 ⑥0,6 ⑦0,28 ⑧0,72;
+#     P_B(A)=0,1/0,28≈0,3571; P_B̄(A)=0,3/0,72≈0,4167 (nicht 30 %); P_Ā(B)=0,3≠0,25;
+#     0,4·0,28=0,112≠0,1 → abhängig
+
+check_id: stochastik__bedingte-wahrscheinlichkeiten__06
+abschluss: '<p>Im Training ordnest du zuerst jede Angabe ein: Anteil aller oder Anteil einer Gruppe? Eine bedingte Angabe rechnest du mit Rand $\cdot$ bedingte Wahrscheinlichkeit in ein inneres Feld um. Ein Baumdiagramm führt ebenso zum Ziel.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Worauf bezieht sich der Anteil?'
+    text: '<p>An einer Schule betrachten wir die Ereignisse</p><ul><li>$A$: Eine Person fährt mit dem Rad zur Schule.</li><li>$B$: Eine Person kommt pünktlich.</li></ul>'
+    schritte:
+      - typ: text
+        text: '<p>Ein Sachtext nennt Anteile. Bevor du sie in eine Tafel oder einen Baum einträgst, musst du wissen, welche Wahrscheinlichkeit gemeint ist.</p>'
+      - typ: auswahl
+        frage: 'Vergleiche die beiden Sätze: (1) „27 % aller Personen fahren mit dem Rad und kommen pünktlich.“ (2) „Von den Radfahrern kommen 90 % pünktlich.“ Worin unterscheiden sie sich?'
+        optionen:
+          - 'In (1) sind es 27 % von allen Personen, in (2) 90 % nur von den Radfahrern.'
+          - 'In (1) geht es um ein Merkmal, in (2) um zwei.'
+          - 'Beide beschreiben dieselbe Wahrscheinlichkeit.'
+        korrekt: 0
+        hinweis: 'Achte darauf, von welcher Gruppe der Anteil genommen wird: „aller Personen“ oder „von den Radfahrern“.'
+        danach: '<p>Genau. Satz (1) ist $P(A\cap B)=0{,}27$, Satz (2) die bedingte Wahrscheinlichkeit $P_A(B)=0{,}9$.</p><p><strong>Merke:</strong></p><ul><li>Anteil aller mit einem Merkmal: Rand, z. B. $P(A)$.</li><li>Anteil aller mit zwei Merkmalen: inneres Feld, z. B. $P(A\cap B)$.</li><li>Anteil innerhalb einer Gruppe („von den …“, „bei …“, „eine Person, die …“): bedingt, z. B. $P_A(B)$. Sie steht nicht in der Tafel, sondern wird mit $P(A\cap B)=P(A)\cdot P_A(B)$ umgerechnet.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vom Text zur Tafel'
+    text: '<p>Ein Schnelltest wird an 500 Personen erprobt. $I$: Eine Person ist infiziert. $T$: Der Test ist positiv.</p><p>20 % der Personen sind infiziert. Von den Infizierten erhalten 90 % ein positives Ergebnis. 48 der 500 Personen sind nicht infiziert, werden aber positiv getestet.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.18, 0.02, 0.096, 0.704]
+      gegeben: []
+      spalten: ['$I$', '$\overline{I}$']
+      zeilen: ['$T$', '$\overline{T}$']
+    schritte:
+      - typ: aufdecken
+        frage: 'Angaben einordnen'
+        knopf: 'Zuordnung zeigen'
+        text: '<ul><li>„20 % der Personen“: Anteil aller, $P(I)=0{,}2$ (Rand).</li><li>„Von den Infizierten …“: Anteil einer Gruppe, $P_I(T)=0{,}9$ (nicht in der Tafel).</li><li>„48 der 500 Personen“: Anteil aller mit zwei Merkmalen, $P(\overline{I}\cap T)=0{,}096$ (innen).</li></ul>'
+        zeige: { slots: [5, 3] }
+      - typ: auswahl
+        frage: 'Wie kommt $P_I(T)=0{,}9$ in die Tafel?'
+        optionen:
+          - '$P(I\cap T)=0{,}2\cdot 0{,}9=0{,}18$'
+          - '$P(I\cap T)=0{,}9$'
+          - '$P(T)=0{,}9$'
+        korrekt: 0
+        hinweis: 'Die 90 % beziehen sich nur auf die Infizierten, also auf $20\,\%$ aller Personen.'
+        danach: '<p>Pfadmultiplikationsregel: $P(I\cap T)=P(I)\cdot P_I(T)$. Die übrigen Felder folgen über Summen und Differenzen, z. B. $P(T)=0{,}18+0{,}096=0{,}276$.</p>'
+        zeige: { slots: [1, 2, 4, 6, 7, 8] }
+      - typ: aufdecken
+        frage: 'Eine Person wird positiv getestet. Mit welcher Wahrscheinlichkeit ist sie infiziert?'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Gesucht ist $P_T(I)$, die Bedingung ist $T$:</p>$$\begin{align*}P_T(I)&=\frac{0{,}18}{0{,}276}\\&\approx 0{,}6522\end{align*}$$<p>Nur etwa 65 % der positiv Getesteten sind infiziert, obwohl der Test 90 % der Infizierten erkennt: $P_T(I)\neq P_I(T)$.</p>'
+        vorher: { markiere: [1], bezug: [7] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Wahrscheinlichkeit ist gemeint?'
+    text: '<p>In einem Fitnessstudio betrachten wir die Ereignisse</p><ul><li>$A$: Ein Mitglied trainiert morgens.</li><li>$B$: Ein Mitglied bucht einen Kurs.</li></ul>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jeder Angabe „Die Wahrscheinlichkeit, dass …“ ihr Symbol zu.'
+        titel_links: 'Die Wahrscheinlichkeit, dass …'
+        titel_rechts: 'Symbol'
+        paare:
+          - { links: '… ein Mitglied nicht morgens trainiert und einen Kurs bucht', rechts: '$P(\overline{A}\cap B)$' }
+          - { links: '… ein Mitglied, das nicht morgens trainiert, einen Kurs bucht', rechts: '$P_{\overline{A}}(B)$' }
+          - { links: '… ein Kursteilnehmer nicht morgens trainiert', rechts: '$P_B(\overline{A})$' }
+          - { links: '… ein Mitglied einen Kurs bucht', rechts: '$P(B)$' }
+        hinweis: 'Wird die Gruppe vorab eingeschränkt („ein Mitglied, das …“, „ein Kursteilnehmer“), ist es bedingt. Die Bedingung ist die Gruppe, die zuerst genannt wird.'
+
+  - phase: mitmachen
+    titel: 'Vom Text zur Antwort'
+    text: '<p>Gleiches Fitnessstudio. 40 % der Mitglieder trainieren morgens. Die Wahrscheinlichkeit, dass ein Mitglied, das morgens trainiert, einen Kurs bucht, beträgt 25 %. 18 % aller Mitglieder trainieren nicht morgens und buchen einen Kurs. Runde auf vier Nachkommastellen.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.1, 0.3, 0.18, 0.42]
+      gegeben: [5, 3]
+    schritte:
+      - typ: eingabe
+        frage: 'Die beiden Anteile aller stehen schon in der Tafel. Rechne die bedingte Angabe um. Der Ansatz steht da.'
+        felder:
+          - { label: '$P(A\cap B)=0{,}4\cdot 0{,}25=$', loesung: 0.1, zeige: { slots: [1] } }
+        hinweis: 'Rand mal bedingte Wahrscheinlichkeit.'
+      - typ: eingabe
+        frage: 'Jetzt ohne Vorgabe: Wahrscheinlichkeit, dass ein Kursteilnehmer morgens trainiert.'
+        felder:
+          - { label: '$P(B)=$', loesung: 0.28, zeige: { slots: [7] } }
+          - { label: '$P_B(A)=$', loesung: 0.3571 }
+        hinweis: 'Zuerst $P(B)$ als Summe der Zeile $B$. Dann ist $B$ die Bedingung: $P(A\cap B)$ durch $P(B)$.'
+        danach: '<p>$P_B(A)=\frac{0{,}1}{0{,}28}\approx 0{,}3571$. Die übrigen Felder stehen jetzt auch in der Tafel.</p>'
+        zeige: { slots: [2, 4, 6, 8], markiere: [1], bezug: [7] }
+      - typ: auswahl
+        frage: 'Behauptung: „Die Wahrscheinlichkeit, dass ein Mitglied, das keinen Kurs bucht, morgens trainiert, beträgt 30 %.“'
+        optionen:
+          - 'Richtig'
+          - 'Falsch'
+        korrekt: 1
+        mischen: false
+        hinweis: 'Übersetze zuerst: „ein Mitglied, das keinen Kurs bucht“ ist die Bedingung $\overline{B}$.'
+        danach: '<p>Gemeint ist $P_{\overline{B}}(A)=\frac{0{,}3}{0{,}72}\approx 0{,}4167$. Die 30 % sind $P(A\cap\overline{B})$, ein Anteil aller. Die Behauptung ist falsch.</p>'
+        zeige: { markiere: [2], bezug: [8] }
+      - typ: auswahl
+        frage: 'Behauptung: „Ob ein Mitglied morgens trainiert, hat keinen Einfluss darauf, ob es einen Kurs bucht.“'
+        optionen:
+          - 'Richtig'
+          - 'Falsch'
+        korrekt: 1
+        mischen: false
+        hinweis: 'Vergleiche $P(A\cap B)$ mit $P(A)\cdot P(B)$.'
+        danach: '<p>$0{,}4\cdot 0{,}28=0{,}112\neq 0{,}1$: abhängig. Morgens buchen 25 % einen Kurs, sonst 30 %. Die Behauptung ist falsch.</p>'
+        zeige: { markiere: [1], bezug: [5, 7] }

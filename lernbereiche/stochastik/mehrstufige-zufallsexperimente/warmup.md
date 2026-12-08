@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: mehrstufige-zufallsexperimente
 gebiet: stochastik
-page_css: /assets/css/warmup.css?v=20261203-verflechtung
+page_css: /assets/css/warmup.css?v=20261208-vierfelder2
 permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/warmup.html
 ---
 

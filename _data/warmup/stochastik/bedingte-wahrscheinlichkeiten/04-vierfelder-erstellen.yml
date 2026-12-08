@@ -1,0 +1,177 @@
+# Warm-Up zu Check 04 „Vier-Felder-Tafel vervollständigen“ (Bedingte Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Innen stehen die „und“-Wahrscheinlichkeiten, am Rand ihre Summen, die Ränder ergänzen sich
+# zu 1. Bei Unabhängigkeit ist die Tafel multiplikativ: innen = Rand · Rand, rückwärts
+# Rand = innen : anderer Rand (die wichtigste Falle im Training).
+# Felder wie im Training (Bild vierfelder): Spalten A/Ā, Zeilen B/B̄;
+#   ① A∩B, ② A∩B̄, ③ Ā∩B, ④ Ā∩B̄, ⑤ P(A), ⑥ P(Ā), ⑦ P(B), ⑧ P(B̄).
+# Training: 20 Aufgaben, 10× ohne Unabhängigkeit (drei Werte gegeben), 10× mit (zwei Werte, z. B.
+# ⑥+⑧, ④+⑥, ④+⑤, ③+④, ③+⑦), Eingabe auf 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Beispiel a: ①0,08 ②0,52 ③0,12 ④0,28 ⑤0,6 ⑥0,4 ⑦0,2 ⑧0,8
+#   Idee unabh.: P(A)=0,4, P(B)=0,3: ①0,12 ②0,28 ③0,18 ④0,42 ⑥0,6 ⑧0,7
+#   Beispiel b: P(A)=0,7, P(B)=0,2: ①0,14 ②0,56 ③0,06 ④0,24 ⑥0,3 ⑧0,8
+#   Mitmachen 1 (abh.): gegeben ③0,2 ⑥0,45 ⑦0,35 → ①0,15 ④0,25 ⑤0,55 ⑧0,65 ②0,4; 0,55·0,35=0,1925≠0,15
+#   Mitmachen 2 (unabh.): gegeben ④0,28 ⑥0,4 → ⑧=0,28:0,4=0,7, ⑤0,6 ⑦0,3 ①0,18 ②0,42 ③0,12
+
+check_id: stochastik__bedingte-wahrscheinlichkeiten__04
+abschluss: '<p>Im Training füllst du die Felder ① bis ⑧ auf 4 Nachkommastellen. Ohne Unabhängigkeit kommst du mit Summen und Differenzen aus. Steht im Text, dass $A$ und $B$ unabhängig sind, nutzt du innen $=$ Rand $\cdot$ Rand, auch rückwärts als Division.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Innen und am Rand'
+    text: '<p>Eine Vier-Felder-Tafel ordnet alle Fälle nach zwei Merkmalen: in den Spalten $A$ oder $\overline{A}$, in den Zeilen $B$ oder $\overline{B}$.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.08, 0.52, 0.12, 0.28]
+    schritte:
+      - typ: text
+        text: '<p><strong>Innen</strong> stehen die „und“-Wahrscheinlichkeiten, z. B. oben links $P(A\cap B)=0{,}08$. <strong>Am Rand</strong> stehen die einzelnen Ereignisse, z. B. unten $P(A)=0{,}6$. Rechts unten steht $1$: alle Fälle zusammen.</p>'
+      - typ: auswahl
+        frage: 'Addiere die beiden inneren Werte der Spalte $A$. Was fällt dir auf?'
+        optionen:
+          - 'Die Summe steht unten am Rand der Spalte.'
+          - 'Die Summe ist $1$.'
+          - 'Die Summe steht rechts am Rand der ersten Zeile.'
+        korrekt: 0
+        hinweis: 'Rechne $0{,}08+0{,}52$ und suche das Ergebnis in der Tafel.'
+        danach: '<p>Genau: $0{,}08+0{,}52=0{,}6=P(A)$. Das gilt für jede Zeile und jede Spalte.</p><p><strong>Merke:</strong></p><ul><li>Rand $=$ Summe der beiden inneren Felder davor.</li><li>Die Ränder ergänzen sich zu $1$: $P(A)+P(\overline{A})=1$ und $P(B)+P(\overline{B})=1$.</li></ul>'
+
+  - phase: orientierung
+    titel: 'Wenn $A$ und $B$ unabhängig sind'
+    text: '<p>In einer zweiten Tafel sind $A$ und $B$ <strong>stochastisch unabhängig</strong>.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.12, 0.28, 0.18, 0.42]
+    schritte:
+      - typ: text
+        text: '<p>Unabhängig heißt: $P(A\cap B)=P(A)\cdot P(B)$. In der Tafel ist das Feld oben links also das Produkt der Ränder seiner Spalte und seiner Zeile: $0{,}4\cdot 0{,}3=0{,}12$.</p>'
+      - typ: auswahl
+        frage: 'Multipliziere den Rand der Spalte $\overline{A}$ mit dem Rand der Zeile $\overline{B}$. Was fällt dir auf?'
+        optionen:
+          - 'Das Produkt steht im inneren Feld, wo sich Spalte und Zeile kreuzen.'
+          - 'Das Produkt steht nirgends in der Tafel.'
+          - 'Das Produkt ist $P(\overline{A})+P(\overline{B})$.'
+        korrekt: 0
+        hinweis: 'Rechne $0{,}6\cdot 0{,}7$ und suche das Ergebnis in der Tafel.'
+        danach: '<p>Genau: $0{,}6\cdot 0{,}7=0{,}42=P(\overline{A}\cap\overline{B})$. Bei Unabhängigkeit ist jedes innere Feld das Produkt seiner beiden Ränder. Die Tafel heißt dann <strong>multiplikativ</strong>.</p><p><strong>Merke:</strong></p><ul><li>Nur bei Unabhängigkeit: innen $=$ Rand $\cdot$ Rand.</li><li>Rückwärts: Rand $=$ innen $:$ anderer Rand.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Ohne Unabhängigkeit'
+    text: '<p>Gegeben sind $①=0{,}08$, $②=0{,}52$ und $⑦=0{,}2$. Gesucht sind die übrigen Felder.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.08, 0.52, 0.12, 0.28]
+      gegeben: [1, 2, 7]
+    schritte:
+      - typ: aufdecken
+        frage: 'Zuerst die Spalte $A$, dann ihr Gegenstück.'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}⑤&=0{,}08+0{,}52=0{,}6\\ ⑥&=1-0{,}6=0{,}4\end{align*}$$'
+        zeige: { slots: [5, 6] }
+      - typ: auswahl
+        frage: 'Wie kommst du an ③?'
+        optionen:
+          - '$③=⑦-①$'
+          - '$③=⑥-①$'
+          - '$③=⑤\cdot ⑦$'
+        korrekt: 0
+        hinweis: '③ liegt in der Zeile $B$. Welcher Rand gehört zu dieser Zeile?'
+        danach: '<p>$③=0{,}2-0{,}08=0{,}12$. Das Produkt $⑤\cdot ⑦$ darfst du nur bei Unabhängigkeit nehmen.</p>'
+        zeige: { slots: [3] }
+      - typ: aufdecken
+        frage: 'Der Rest geht genauso.'
+        knopf: 'Rest zeigen'
+        text: '$$\begin{align*}⑧&=1-0{,}2=0{,}8\\ ④&=0{,}8-0{,}52=0{,}28\end{align*}$$<p>Zur Kontrolle: $0{,}12+0{,}28=0{,}4=⑥$ ✓</p>'
+        zeige: { slots: [4, 8] }
+
+  - phase: vormachen
+    titel: 'Mit Unabhängigkeit'
+    text: '<p>$A$ und $B$ sind unabhängig. Gegeben sind nur $⑤=P(A)=0{,}7$ und $⑦=P(B)=0{,}2$.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.14, 0.56, 0.06, 0.24]
+      gegeben: [5, 7]
+    schritte:
+      - typ: aufdecken
+        frage: 'Mit Summen allein kommst du nicht weiter. Hier hilft die Unabhängigkeit.'
+        knopf: 'Rechnung zeigen'
+        text: '$$①=⑤\cdot ⑦=0{,}7\cdot 0{,}2=0{,}14$$'
+        zeige: { slots: [1] }
+      - typ: aufdecken
+        frage: 'Jetzt reichen Summen und Differenzen.'
+        knopf: 'Rest zeigen'
+        text: '$$\begin{align*}⑥&=1-0{,}7=0{,}3\\ ⑧&=1-0{,}2=0{,}8\\ ②&=0{,}7-0{,}14=0{,}56\\ ③&=0{,}2-0{,}14=0{,}06\\ ④&=0{,}3-0{,}06=0{,}24\end{align*}$$<p>Zur Kontrolle: $④=0{,}3\cdot 0{,}8=0{,}24$ ✓</p>'
+        zeige: { slots: [2, 3, 4, 6, 8] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welcher Schritt passt?'
+    text: '<p>Bevor du rechnest, wählst du den passenden Ansatz.</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jeder Situation den ersten Rechenschritt zu.'
+        titel_links: 'Gegeben'
+        titel_rechts: 'Erster Schritt'
+        paare:
+          - { links: '① und ②', rechts: '$⑤=①+②$' }
+          - { links: '③ und ⑦', rechts: '$①=⑦-③$' }
+          - { links: '⑤', rechts: '$⑥=1-⑤$' }
+          - { links: 'unabhängig, ⑤ und ⑦', rechts: '$①=⑤\cdot ⑦$' }
+          - { links: 'unabhängig, ① und ⑤', rechts: '$⑦=①:⑤$' }
+        hinweis: 'Ohne Unabhängigkeit nur Summen und Differenzen. Mit Unabhängigkeit: innen $=$ Rand $\cdot$ Rand, rückwärts geteilt.'
+
+  - phase: mitmachen
+    titel: 'Du füllst die Tafel'
+    text: '<p>Keine Unabhängigkeit. Gegeben sind $③=0{,}2$, $⑥=0{,}45$ und $⑦=0{,}35$.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.15, 0.40, 0.20, 0.25]
+      gegeben: [3, 6, 7]
+    schritte:
+      - typ: eingabe
+        frage: 'Die Ansätze stehen da.'
+        felder:
+          - { label: '$①=0{,}35-0{,}2=$', loesung: 0.15, zeige: { slots: [1] } }
+          - { label: '$④=0{,}45-0{,}2=$', loesung: 0.25, zeige: { slots: [4] } }
+        hinweis: 'Rand minus das bekannte innere Feld derselben Zeile bzw. Spalte.'
+      - typ: eingabe
+        frage: 'Jetzt ohne Vorgabe.'
+        felder:
+          - { label: '$⑤=$', loesung: 0.55, zeige: { slots: [5] } }
+          - { label: '$⑧=$', loesung: 0.65, zeige: { slots: [8] } }
+          - { label: '$②=$', loesung: 0.4, zeige: { slots: [2] } }
+        hinweis: '⑤ und ⑥ ergänzen sich zu $1$, ebenso ⑦ und ⑧. Dann $②=⑤-①$.'
+        danach: '<p>Zur Kontrolle: $②+④=0{,}4+0{,}25=0{,}65=⑧$ ✓</p>'
+
+  - phase: mitmachen
+    titel: 'Der knifflige Fall'
+    text: '<p>$A$ und $B$ sind unabhängig. Gegeben sind nur ein inneres Feld und ein Rand: $④=0{,}28$ und $⑥=0{,}4$.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.18, 0.42, 0.12, 0.28]
+      gegeben: [4, 6]
+    schritte:
+      - typ: auswahl
+        frage: 'Wie kommst du an ⑧?'
+        optionen:
+          - '$⑧=④:⑥$'
+          - '$⑧=⑥-④$'
+          - '$⑧=④\cdot ⑥$'
+        korrekt: 0
+        hinweis: 'Unabhängig heißt $④=⑥\cdot ⑧$. Löse nach ⑧ auf.'
+        danach: '<p>$⑧=0{,}28:0{,}4=0{,}7$</p>'
+        zeige: { slots: [8] }
+      - typ: eingabe
+        frage: 'Den Rest schaffst du allein.'
+        felder:
+          - { label: '$⑤=$', loesung: 0.6, zeige: { slots: [5] } }
+          - { label: '$⑦=$', loesung: 0.3, zeige: { slots: [7] } }
+          - { label: '$①=$', loesung: 0.18, zeige: { slots: [1] } }
+          - { label: '$②=$', loesung: 0.42, zeige: { slots: [2] } }
+          - { label: '$③=$', loesung: 0.12, zeige: { slots: [3] } }
+        hinweis: 'Erst die Ränder über „ergänzt sich zu 1“, dann $①=⑤\cdot ⑦$, der Rest über Differenzen.'
+        danach: '<p>Zur Kontrolle: $③+④=0{,}12+0{,}28=0{,}4=⑥$ ✓</p>'

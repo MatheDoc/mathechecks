@@ -19,21 +19,21 @@ karten:
   # ── Phase A: Idee ──────────────────────────────────────────
   - phase: orientierung
     titel: 'Die Bedingung wird zur Gleichung'
-    text: '<p>Bei einem Glücksspiel beträgt der Einsatz 1 €. Ausgezahlt werden nichts, 2 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn in € (Auszahlung minus Einsatz):</p>$$\begin{array}{c|ccc}x_i&-1&1&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}05\end{array}$$<p>Wie groß muss der Hauptgewinn sein, damit das Spiel fair ist?</p>'
+    text: '<p>Bei einem Glücksspiel beträgt der Einsatz 1 €. Ausgezahlt werden nichts, 2 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn in € (Auszahlung minus Einsatz):</p>$$\begin{array}{c|ccc}x_i&-1&1&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}05\end{array}$$<p>In der Verteilung stehen zwei Unbekannte: die Wahrscheinlichkeit $y$ für eine Niete und der Hauptgewinn $a$. Beide wollen wir bestimmen, und zwar so, dass das Spiel fair ist.</p>'
     schritte:
       - typ: aufdecken
-        frage: 'Zuerst die fehlende Wahrscheinlichkeit.'
+        frage: 'Zuerst die fehlende Wahrscheinlichkeit $y$.'
         knopf: 'Zeigen'
         text: '<p>Alle Wahrscheinlichkeiten ergeben zusammen $1$:</p>$$y=1-0{,}2-0{,}05=0{,}75$$'
       - typ: aufdecken
-        frage: 'Fair heißt: Auf lange Sicht gewinnt niemand etwas.'
+        frage: 'Dann der Hauptgewinn $a$. Fair heißt: Auf lange Sicht gewinnt niemand etwas.'
         knopf: 'Gleichung zeigen'
         text: '<p>Der Erwartungswert des Gewinns ist also $0$. Damit wird die Bedingung zu einer Gleichung mit der Unbekannten $a$:</p>$$\begin{align*}(-1)\cdot 0{,}75+1\cdot 0{,}2+(a-1)\cdot 0{,}05&=0\\0{,}05a-0{,}6&=0\quad|+0{,}6\\0{,}05a&=0{,}6\quad|:0{,}05\\a&=12\end{align*}$$<p>Bei einem Hauptgewinn von 12 € ist das Spiel fair.</p><p><strong>Merke:</strong></p><ul><li>Fehlende Wahrscheinlichkeit: $1$ minus die Summe der übrigen.</li><li>Die Bedingung wird zur Gleichung $E(X)=\ldots$, z. B. $E(X)=0$ bei einem fairen Spiel.</li><li>Die Gleichung ist linear und lässt sich nach der Unbekannten auflösen.</li></ul>'
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Der Betreiber will etwas einnehmen'
-    text: '<p>Bei einer Losbude kostet ein Los 1 €. Ausgezahlt werden nichts, 2 €, 5 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|cccc}x_i&-1&1&4&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}04&0{,}01\end{array}$$<p>Der Betreiber möchte pro Los im Mittel 0,25 € einnehmen.</p>'
+    text: '<p>Bei einer Losbude kostet ein Los 1 €. Ausgezahlt werden nichts, 2 €, 5 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|cccc}x_i&-1&1&4&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}04&0{,}01\end{array}$$<p>Unbekannt sind die Wahrscheinlichkeit $y$ und der Hauptgewinn $a$. Der Betreiber möchte pro Los im Mittel 0,25 € einnehmen. Wie müssen $y$ und $a$ dann lauten?</p>'
     schritte:
       - typ: aufdecken
         frage: 'Die fehlende Wahrscheinlichkeit'
@@ -70,7 +70,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Der Einsatz ist gesucht'
-    text: '<p>Bei einem Glücksrad werden nichts, 2 € oder 10 € ausgezahlt. Der Einsatz $e$ (in €) soll noch festgelegt werden. $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|ccc}x_i&-e&2-e&10-e\\\hline P(X=x_i)&y&0{,}3&0{,}1\end{array}$$<p>Der Betreiber möchte pro Spiel im Mittel 0,40 € einnehmen.</p>'
+    text: '<p>Bei einem Glücksrad werden nichts, 2 € oder 10 € ausgezahlt. Der Einsatz $e$ (in €) soll noch festgelegt werden. $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|ccc}x_i&-e&2-e&10-e\\\hline P(X=x_i)&y&0{,}3&0{,}1\end{array}$$<p>Unbekannt sind die Wahrscheinlichkeit $y$ und der Einsatz $e$, der hier in allen Werten steckt. Der Betreiber möchte pro Spiel im Mittel 0,40 € einnehmen. Bestimme $y$ und $e$.</p>'
     schritte:
       - typ: eingabe
         frage: 'Bestimme die fehlende Wahrscheinlichkeit.'
@@ -94,7 +94,7 @@ karten:
 
   - phase: mitmachen
     titel: 'Der Preis ist gesucht'
-    text: '<p>Ein Betrieb verkauft einwandfreie Ware zum Preis $p$ (in €), B-Ware mit $50\,\%$ Rabatt. Ausschuss ist unverkäuflich und kostet 2 € Entsorgung. Die variablen Stückkosten betragen 3,30 €. $X$ ist der Deckungsbeitrag pro Stück in €.</p><ul><li>einwandfrei: $0{,}85$</li><li>B-Ware: $0{,}1$</li><li>Ausschuss: $0{,}05$</li></ul>'
+    text: '<p>Ein Betrieb verkauft einwandfreie Ware zum Preis $p$ (in €), B-Ware mit $50\,\%$ Rabatt. Ausschuss ist unverkäuflich und kostet 2 € Entsorgung. Die variablen Stückkosten betragen 3,30 €. $X$ ist der Deckungsbeitrag pro Stück in €.</p><ul><li>einwandfrei: $0{,}85$</li><li>B-Ware: $0{,}1$</li><li>Ausschuss: $0{,}05$</li></ul><p>Die Wahrscheinlichkeiten sind vollständig. Die Unbekannte steckt diesmal in den Werten von $X$: Gesucht ist der Preis $p$.</p>'
     schritte:
       - typ: zuordnen
         frage: 'Welcher Deckungsbeitrag gehört zu welcher Qualität?'

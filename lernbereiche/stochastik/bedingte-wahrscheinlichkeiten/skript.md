@@ -237,11 +237,11 @@ Neben Baumdiagrammen können Zufallsexperimente mit zwei Ereignissen auch durch 
 
 Die allgemeine Form einer Vier-Felder-Tafel lautet
 
-|                | $B$                      | $\overline{B}$                      | $\Sigma$          |
+|                | $A$                      | $\overline{A}$                      | $\Sigma$          |
 | -------------- | ------------------------ | ----------------------------------- | ----------------- |
-| $A$            | $P(A \cap B)$            | $P(A \cap \overline{B})$            | $P(A)$            |
-| $\overline{A}$ | $P(\overline{A} \cap B)$ | $P(\overline{A} \cap \overline{B})$ | $P(\overline{A})$ |
-| $\Sigma$       | $P(B)$                   | $P(\overline{B})$                   | $1$               |
+| $B$            | $P(A \cap B)$            | $P(\overline{A} \cap B)$            | $P(B)$            |
+| $\overline{B}$ | $P(A \cap \overline{B})$ | $P(\overline{A} \cap \overline{B})$ | $P(\overline{B})$ |
+| $\Sigma$       | $P(A)$                   | $P(\overline{A})$                   | $1$               |
 
 Das Summenzeichen $\Sigma$ beschreibt, dass die äußeren Wahrscheinlichkeiten gleich der Summe der zugehörigen inneren Wahrscheinlichkeiten sind:
 
@@ -254,11 +254,11 @@ Außerdem ergänzen sich $P(A)$ und $P(\overline{A})$ sowie $P(B)$ und $P(\overl
 
 Für die Prüfung der Rahmen ($D$: Haarriss, $A$: Alarm) übernehmen wir die Pfadenden des Baumdiagramms ins Innere der Tafel:
 
-|                | $A$       | $\overline{A}$ | $\Sigma$ |
-| -------------- | --------- | -------------- | -------- |
-| $D$            | $0{,}038$ | $0{,}002$      | $0{,}04$ |
-| $\overline{D}$ | $0{,}048$ | $0{,}912$      | $0{,}96$ |
-| $\Sigma$       | $0{,}086$ | $0{,}914$      | $1$      |
+|                | $D$       | $\overline{D}$ | $\Sigma$  |
+| -------------- | --------- | -------------- | --------- |
+| $A$            | $0{,}038$ | $0{,}048$      | $0{,}086$ |
+| $\overline{A}$ | $0{,}002$ | $0{,}912$      | $0{,}914$ |
+| $\Sigma$       | $0{,}04$  | $0{,}96$       | $1$       |
 
 Baumdiagramme und Vier-Felder-Tafeln stellen also dieselben Wahrscheinlichkeiten auf unterschiedliche Weise dar. In Baumdiagrammen lassen sich die einzelnen Stufen eines Zufallsexperiments gut nachvollziehen, und die bedingten Wahrscheinlichkeiten der zweiten Stufe können direkt abgelesen werden. Vier-Felder-Tafeln behandeln die Ereignisse symmetrisch: Sowohl $P(D)$ als auch $P(A)$ stehen direkt am Rand, bedingte Wahrscheinlichkeiten dagegen gar nicht.
 
@@ -270,11 +270,11 @@ Die Pfadenden des Baumdiagramms sind genau die inneren Felder der Tafel. Bei gle
 
 **Unabhängigkeit nutzen.** Eine Formulierung der stochastischen Unabhängigkeit ist $P(A\cap B)=P(A)\cdot P(B)$. Diese Bedingung kann leicht anhand einer Vier-Felder-Tafel geprüft werden: Der innere Wert $P(A\cap B)$ ist das Produkt der entsprechenden äußeren Wahrscheinlichkeiten $P(A)$ und $P(B)$. Ist dies der Fall, so sagen wir, dass die Vier-Felder-Tafel **multiplikativ** ist. Sind zwei Ereignisse stochastisch unabhängig, so können wir diese Information beim Erstellen von Vier-Felder-Tafeln gezielt nutzen: Wir können „von außen nach innen multiplizieren“. Für die unabhängigen Fehler $S$ und $L$ genügen deshalb die beiden Randwerte $P(S)=0{,}05$ und $P(L)=0{,}08$:
 
-|                | $L$       | $\overline{L}$ | $\Sigma$ |
+|                | $S$       | $\overline{S}$ | $\Sigma$ |
 | -------------- | --------- | -------------- | -------- |
-| $S$            | $0{,}004$ | $0{,}046$      | $0{,}05$ |
-| $\overline{S}$ | $0{,}076$ | $0{,}874$      | $0{,}95$ |
-| $\Sigma$       | $0{,}08$  | $0{,}92$       | $1$      |
+| $L$            | $0{,}004$ | $0{,}076$      | $0{,}08$ |
+| $\overline{L}$ | $0{,}046$ | $0{,}874$      | $0{,}92$ |
+| $\Sigma$       | $0{,}05$  | $0{,}95$       | $1$      |
 
 „Man kann die inneren Felder immer aus den Rändern multiplizieren.“ Stimmt das? Nein, nur bei stochastisch unabhängigen Ereignissen. In der Tafel der Prüfung ist $P(D)\cdot P(A)=0{,}04\cdot 0{,}086=0{,}00344$, das innere Feld $P(D\cap A)$ ist aber $0{,}038$.
 
@@ -284,18 +284,18 @@ Die Pfadenden des Baumdiagramms sind genau die inneren Felder der Tafel. Bei gle
 
 Haben wir eine vollständig ausgefüllte Vier-Felder-Tafel vorliegen, so können wir wie gewohnt verschiedene Wahrscheinlichkeiten bestimmen. Wir nutzen die Tafel der Prüfung der Rahmen ($D$: Haarriss, $A$: Alarm):
 
-|                | $A$       | $\overline{A}$ | $\Sigma$ |
-| -------------- | --------- | -------------- | -------- |
-| $D$            | $0{,}038$ | $0{,}002$      | $0{,}04$ |
-| $\overline{D}$ | $0{,}048$ | $0{,}912$      | $0{,}96$ |
-| $\Sigma$       | $0{,}086$ | $0{,}914$      | $1$      |
+|                | $D$       | $\overline{D}$ | $\Sigma$  |
+| -------------- | --------- | -------------- | --------- |
+| $A$            | $0{,}038$ | $0{,}048$      | $0{,}086$ |
+| $\overline{A}$ | $0{,}002$ | $0{,}912$      | $0{,}914$ |
+| $\Sigma$       | $0{,}04$  | $0{,}96$       | $1$       |
 
 - **Einzelne Ereignisse** stehen am Rand: Das Gerät schlägt bei $P(A)=8{,}6\,\%$ der Rahmen Alarm.
 - **„und“-Ereignisse** stehen innen: Ein Rahmen ist mit $P(\overline{D}\cap A)=4{,}8\,\%$ intakt und löst trotzdem Alarm aus.
 - **„oder“-Ereignisse** umfassen drei innere Felder: $P(D\cup A)=0{,}038+0{,}002+0{,}048=0{,}088$.
 - **Ereignisse aus zwei inneren Feldern**: Das Gerät irrt sich, wenn ein defekter Rahmen keinen Alarm auslöst oder ein intakter Rahmen Alarm auslöst. Das sind die Felder $D\cap\overline{A}$ und $\overline{D}\cap A$ mit zusammen $0{,}05$.
 
-**Bedingte Wahrscheinlichkeiten** stehen nicht in der Tafel. Wir bestimmen sie mit der Formel $P_A(D)=\frac{P(D\cap A)}{P(A)}$: Der Teil steht innen, das Ganze am Rand der Bedingung. Für $P_A(D)$ teilen wir also ein inneres Feld durch den Rand seiner Spalte $A$, für $P_D(A)$ durch den Rand seiner Zeile $D$. Die Tafel zeigt damit direkt, warum $P_D(A)=\frac{0{,}038}{0{,}04}=0{,}95$ und $P_A(D)=\frac{0{,}038}{0{,}086}\approx 0{,}4419$ so verschieden sind: Der Teil ist derselbe, das Ganze nicht.
+**Bedingte Wahrscheinlichkeiten** stehen nicht in der Tafel. Wir bestimmen sie mit der Formel $P_A(D)=\frac{P(D\cap A)}{P(A)}$: Der Teil steht innen, das Ganze am Rand der Bedingung. Für $P_A(D)$ teilen wir also ein inneres Feld durch den Rand seiner Zeile $A$, für $P_D(A)$ durch den Rand seiner Spalte $D$. Die Tafel zeigt damit direkt, warum $P_D(A)=\frac{0{,}038}{0{,}04}=0{,}95$ und $P_A(D)=\frac{0{,}038}{0{,}086}\approx 0{,}4419$ so verschieden sind: Der Teil ist derselbe, das Ganze nicht.
 
 **Unabhängigkeit prüfen.** Um festzustellen, ob $A$ und $B$ stochastisch unabhängig sind, prüfen wir, ob die Vier-Felder-Tafel multiplikativ ist. Es genügt, ein inneres Feld mit dem Produkt seiner Randwerte zu vergleichen, denn mit einem Feld sind auch die anderen multiplikativ. In der Tafel der Prüfung ist $0{,}04\cdot 0{,}086\neq 0{,}038$, also sind $D$ und $A$ abhängig.
 

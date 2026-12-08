@@ -1,0 +1,141 @@
+# Warm-Up zu Check 05 „Vier-Felder-Tafel interpretieren“ (Bedingte Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Rand = einzelnes Ereignis, innen = „und“, „oder“ = drei innere Felder. Bedingte
+# Wahrscheinlichkeit = inneres Feld : Rand der Bedingung (Spalte bei A/Ā, Zeile bei B/B̄).
+# Unabhängigkeit: inneres Feld mit dem Produkt seiner Ränder vergleichen.
+# Bild vierfelder wie im Training (Spalten A/Ā, Zeilen B/B̄); markiere = Teil, bezug = Ganzes.
+# Training: 7 Teilfragen je Tafel, verbal oder symbolisch: Rand, Schnitt, Vereinigung,
+# Summe zweier Felder bzw. P(A∪Ā)=1, zwei bedingte Wkt., Behauptung „(kein) Einfluss“ R/F. 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Zähne (Beispiel 05): ①0,08 ②0,52 ③0,12 ④0,28 ⑤0,6 ⑥0,4 ⑦0,2 ⑧0,8; P(A∪B)=0,72;
+#     P_A(B)=0,08/0,6≈0,1333; P_B(A)=0,08/0,2=0,4; 0,6·0,2=0,12≠0,08
+#   Rad/pünktlich: ①0,27 ②0,03 ③0,56 ④0,14 ⑤0,3 ⑥0,7 ⑦0,83 ⑧0,17; P_B(A)=0,27/0,83≈0,3253;
+#     P_Ā(B̄)=0,14/0,7=0,2; 0,3·0,83=0,249≠0,27 → abhängig
+#   Popcorn/3D: ①0,1 ②0,3 ③0,15 ④0,45 ⑤0,4 ⑥0,6 ⑦0,25 ⑧0,75; 0,4·0,25=0,1 → unabhängig
+
+check_id: stochastik__bedingte-wahrscheinlichkeiten__05
+abschluss: '<p>Im Training bestimmst du sieben Werte aus einer fertigen Tafel. Einzelne Ereignisse und „und“ liest du ab, „oder“ ist eine Summe innerer Felder. Bedingt: inneres Feld durch den Rand der Bedingung. Bei der Behauptung vergleichst du ein inneres Feld mit dem Produkt seiner Ränder.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Teil durch Ganzes'
+    text: '<p>Wir betrachten die Ereignisse</p><ul><li>$A$: Eine Person putzt sich regelmäßig die Zähne.</li><li>$B$: Eine Person hat gesunde Zähne.</li></ul>'
+    visual:
+      typ: vierfelder
+      innen: [0.08, 0.52, 0.12, 0.28]
+    schritte:
+      - typ: text
+        text: '<p>Am Rand stehen einzelne Ereignisse wie $P(A)=0{,}6$, innen die „und“-Wahrscheinlichkeiten wie $P(A\cap B)=0{,}08$. Bedingte Wahrscheinlichkeiten stehen nirgends in der Tafel.</p>'
+      - typ: aufdecken
+        frage: '$P_A(B)$: Welcher Anteil der Personen mit $A$ hat gesunde Zähne?'
+        knopf: 'Erklärung zeigen'
+        text: '<p>Das Ganze sind nur die Personen mit $A$, also der Rand der Spalte $A$. Der Teil davon mit $B$ ist das innere Feld $A\cap B$:</p>$$P_A(B)=\frac{P(A\cap B)}{P(A)}=\frac{0{,}08}{0{,}6}\approx 0{,}1333$$'
+        vorher: { markiere: [1], bezug: [5] }
+      - typ: auswahl
+        frage: 'Jetzt $P_B(A)$: Bedingung $B$. Welches Feld ist jetzt das Ganze?'
+        optionen:
+          - 'der Rand der Zeile $B$: $0{,}2$'
+          - 'der Rand der Spalte $A$: $0{,}6$'
+          - 'die $1$ unten im Eck'
+        korrekt: 0
+        hinweis: 'Das Ganze gehört immer zur Bedingung, also zu $B$.'
+        danach: '<p>$P_B(A)=\frac{0{,}08}{0{,}2}=0{,}4$. Derselbe Teil, aber ein anderes Ganzes, deshalb ist $P_B(A)\neq P_A(B)$.</p><p><strong>Merke:</strong> Bedingte Wahrscheinlichkeit $=$ inneres Feld $:$ Rand der Bedingung. Bedingung $A$ oder $\overline{A}$: Spalte. Bedingung $B$ oder $\overline{B}$: Zeile.</p>'
+        zeige: { markiere: [1], bezug: [7] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: '„Oder“ und Unabhängigkeit'
+    text: '<p>Gleiche Tafel: $A$: Eine Person putzt sich regelmäßig die Zähne. $B$: Eine Person hat gesunde Zähne.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.08, 0.52, 0.12, 0.28]
+    schritte:
+      - typ: aufdecken
+        frage: 'Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt <strong>oder</strong> gesunde Zähne hat'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Zu $A\cup B$ gehören alle inneren Felder außer $\overline{A}\cap\overline{B}$:</p>$$\begin{align*}P(A\cup B)&=0{,}08+0{,}52+0{,}12\\&=0{,}72\end{align*}$$'
+        vorher: { markiere: [1, 2, 3], bezug: [] }
+      - typ: aufdecken
+        frage: 'Unabhängigkeit prüfen: Ist die Tafel multiplikativ?'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Ein inneres Feld mit dem Produkt seiner Ränder vergleichen genügt:</p>$$\begin{align*}P(A)\cdot P(B)&=0{,}6\cdot 0{,}2\\&=0{,}12\\&\neq 0{,}08\end{align*}$$<p>$A$ und $B$ sind <strong>abhängig</strong>.</p>'
+        vorher: { markiere: [1], bezug: [5, 7] }
+      - typ: auswahl
+        frage: 'Behauptung: „Ob sich eine Person regelmäßig die Zähne putzt, hat <strong>keinen</strong> Einfluss darauf, ob sie gesunde Zähne hat.“'
+        optionen:
+          - 'Richtig'
+          - 'Falsch'
+        korrekt: 1
+        mischen: false
+        hinweis: 'Abhängig heißt: Es gibt einen Einfluss.'
+        danach: '<p>Die Ereignisse sind abhängig, also gibt es einen Einfluss. Die Behauptung sagt „keinen Einfluss“ und ist falsch.</p>'
+        zeige: { markiere: [], bezug: [] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Wo steht was?'
+    text: '<p>Bevor du rechnest, entscheidest du: ablesen, addieren oder teilen?</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jeder Wahrscheinlichkeit zu, wie du sie aus der Tafel bestimmst.'
+        titel_links: 'Gesucht'
+        titel_rechts: 'So geht es'
+        paare:
+          - { links: '$P(\overline{A})$', rechts: '⑥ ablesen' }
+          - { links: '$P(A\cap\overline{B})$', rechts: '② ablesen' }
+          - { links: '$P(A\cup\overline{B})$', rechts: '$①+②+④$' }
+          - { links: '$P_{\overline{A}}(B)$', rechts: '$③:⑥$' }
+          - { links: '$P_B(\overline{A})$', rechts: '$③:⑦$' }
+        hinweis: 'Bei bedingten Wahrscheinlichkeiten teilst du durch den Rand der Bedingung: Spalte bei $\overline{A}$, Zeile bei $B$.'
+
+  - phase: mitmachen
+    titel: 'Rechnen und prüfen'
+    text: '<p>An einer Schule betrachten wir die Ereignisse</p><ul><li>$A$: Eine Person fährt mit dem Rad zur Schule.</li><li>$B$: Eine Person kommt pünktlich.</li></ul><p>Runde auf vier Nachkommastellen.</p>'
+    visual:
+      typ: vierfelder
+      innen: [0.27, 0.03, 0.56, 0.14]
+    schritte:
+      - typ: eingabe
+        frage: 'Wahrscheinlichkeit, dass eine pünktliche Person mit dem Rad fährt. Der Ansatz steht da.'
+        felder:
+          - { label: '$P_B(A)=\dfrac{0{,}27}{0{,}83}=$', loesung: 0.3253 }
+        hinweis: 'Teile $0{,}27$ durch $0{,}83$.'
+        vorher: { markiere: [1], bezug: [7] }
+      - typ: eingabe
+        frage: 'Jetzt ohne Vorgabe: Wahrscheinlichkeit, dass eine Person, die <strong>nicht</strong> mit dem Rad fährt, <strong>unpünktlich</strong> ist.'
+        felder:
+          - { label: '$P_{\overline{A}}(\overline{B})=$', loesung: 0.2 }
+        hinweis: 'Bedingung $\overline{A}$, also durch den Rand der Spalte $\overline{A}$ teilen. Der Teil ist das Feld $\overline{A}\cap\overline{B}$.'
+        danach: '<p>$P_{\overline{A}}(\overline{B})=\frac{0{,}14}{0{,}7}=0{,}2$</p>'
+        vorher: { markiere: [], bezug: [] }
+        zeige: { markiere: [4], bezug: [6] }
+      - typ: auswahl
+        frage: 'Behauptung: „Ob eine Person mit dem Rad fährt, hat einen Einfluss darauf, ob sie pünktlich kommt.“'
+        optionen:
+          - 'Richtig'
+          - 'Falsch'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Vergleiche $P(A\cap B)$ mit $P(A)\cdot P(B)$.'
+        danach: '<p>$0{,}3\cdot 0{,}83=0{,}249\neq 0{,}27$: abhängig, es gibt einen Einfluss. Die Behauptung ist richtig.</p>'
+        vorher: { markiere: [1], bezug: [5, 7] }
+
+  - phase: mitmachen
+    titel: 'Der unabhängige Fall'
+    text: '<p>In einem Kino betrachten wir die Ereignisse</p><ul><li>$A$: Ein Besucher kauft Popcorn.</li><li>$B$: Ein Besucher sieht einen Film in 3D.</li></ul>'
+    visual:
+      typ: vierfelder
+      innen: [0.1, 0.3, 0.15, 0.45]
+    schritte:
+      - typ: auswahl
+        frage: 'Behauptung: „Ob ein Besucher Popcorn kauft, hat keinen Einfluss darauf, ob er einen Film in 3D sieht.“'
+        optionen:
+          - 'Richtig'
+          - 'Falsch'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Rechne $P(A)\cdot P(B)$ und vergleiche mit dem Feld $A\cap B$.'
+        danach: '<p>$0{,}4\cdot 0{,}25=0{,}1=P(A\cap B)$: Die Tafel ist multiplikativ, $A$ und $B$ sind unabhängig. Die Behauptung ist richtig.</p>'
+        zeige: { markiere: [1], bezug: [5, 7] }

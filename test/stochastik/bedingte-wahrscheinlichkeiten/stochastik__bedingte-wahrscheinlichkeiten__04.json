@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "In einer Vier-Felder-Tafel stehen in der A-Zeile innen \\(0{,}08\\) und \\(0{,}52\\). Welche Zeilensumme fehlt?",
+            "frage": "In einer Vier-Felder-Tafel stehen in der A-Spalte innen \\(0{,}08\\) und \\(0{,}52\\). Welche Spaltensumme fehlt?",
             "antworten": [
                 "\\(0{,}6\\)",
                 "\\(0{,}44\\)",
@@ -11,11 +11,11 @@
             "fehler": [
                 "Innere Felder subtrahiert",
                 "Innere Felder multipliziert",
-                "Zeilensumme stets mit 1 gleichgesetzt"
+                "Spaltensumme stets mit 1 gleichgesetzt"
             ]
         },
         {
-            "frage": "In der B-Spalte beträgt die Spaltensumme \\(0{,}2\\), das innere Feld \\(A\\cap B\\) ist \\(0{,}08\\). Welcher Wert fehlt darunter?",
+            "frage": "In der B-Zeile beträgt die Zeilensumme \\(0{,}2\\), das innere Feld \\(A\\cap B\\) ist \\(0{,}08\\). Welcher Wert fehlt daneben?",
             "antworten": [
                 "\\(P(\\overline{A}\\cap B)=0{,}12\\)",
                 "\\(P(\\overline{A}\\cap B)=0{,}28\\)",
@@ -23,13 +23,13 @@
                 "\\(P(\\overline{A}\\cap B)=0{,}08\\)"
             ],
             "fehler": [
-                "Inneres Feld zur Spaltensumme addiert",
-                "Inneres Feld mit Spaltensumme multipliziert",
+                "Inneres Feld zur Zeilensumme addiert",
+                "Inneres Feld mit Zeilensumme multipliziert",
                 "Bekanntes inneres Feld übernommen"
             ]
         },
         {
-            "frage": "In der A-Zeile ist die Summe \\(0{,}7\\), und \\(P(A\\cap B)=0{,}3\\). Welches zweite innere Feld fehlt?",
+            "frage": "In der A-Spalte ist die Summe \\(0{,}7\\), und \\(P(A\\cap B)=0{,}3\\). Welches zweite innere Feld fehlt?",
             "antworten": [
                 "\\(P(A\\cap\\overline{B})=0{,}4\\)",
                 "\\(P(A\\cap\\overline{B})=1\\)",
@@ -37,13 +37,13 @@
                 "\\(P(A\\cap\\overline{B})=0{,}3\\)"
             ],
             "fehler": [
-                "Inneres Feld zur Zeilensumme addiert",
-                "Inneres Feld mit Zeilensumme multipliziert",
+                "Inneres Feld zur Spaltensumme addiert",
+                "Inneres Feld mit Spaltensumme multipliziert",
                 "Bekanntes Feld unverändert übernommen"
             ]
         },
         {
-            "frage": "In der \\(\\overline{A}\\)-Zeile stehen innen \\(0{,}15\\) und \\(0{,}25\\). Welche Zeilensumme fehlt?",
+            "frage": "In der \\(\\overline{A}\\)-Spalte stehen innen \\(0{,}15\\) und \\(0{,}25\\). Welche Spaltensumme fehlt?",
             "antworten": [
                 "\\(0{,}4\\)",
                 "\\(0{,}1\\)",
@@ -53,11 +53,11 @@
             "fehler": [
                 "Innere Felder subtrahiert",
                 "Innere Felder multipliziert",
-                "Gegenwahrscheinlichkeit der korrekten Zeilensumme angegeben"
+                "Gegenwahrscheinlichkeit der korrekten Spaltensumme angegeben"
             ]
         },
         {
-            "frage": "Die A-Zeilensumme ist \\(0{,}45\\), die B-Spaltensumme \\(0{,}35\\) und das Feld \\(A\\cap B\\) ist \\(0{,}2\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+            "frage": "Die A-Spaltensumme ist \\(0{,}45\\), die B-Zeilensumme \\(0{,}35\\) und das Feld \\(A\\cap B\\) ist \\(0{,}2\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
             "antworten": [
                 "\\(0{,}25\\)",
                 "\\(0{,}15\\)",
@@ -67,11 +67,11 @@
             "fehler": [
                 "Schnittfeld von der falschen Randwahrscheinlichkeit abgezogen",
                 "Randwahrscheinlichkeiten addiert und Schnittfeld ebenfalls addiert",
-                "Schnittfeld mit A-Zeilensumme multipliziert"
+                "Schnittfeld mit A-Spaltensumme multipliziert"
             ]
         },
         {
-            "frage": "Die \\(\\overline{A}\\)-Zeilensumme ist \\(0{,}55\\), und das Feld \\(\\overline{A}\\cap B\\) enthält \\(0{,}15\\). Welcher Wert ergänzt die Zeile?",
+            "frage": "Die \\(\\overline{A}\\)-Spaltensumme ist \\(0{,}55\\), und das Feld \\(\\overline{A}\\cap B\\) enthält \\(0{,}15\\). Welcher Wert ergänzt die Spalte?",
             "antworten": [
                 "\\(P(\\overline{A}\\cap\\overline{B})=0{,}4\\)",
                 "\\(P(\\overline{A}\\cap\\overline{B})=0{,}7\\)",
@@ -79,8 +79,8 @@
                 "\\(P(\\overline{A}\\cap\\overline{B})=0{,}15\\)"
             ],
             "fehler": [
-                "Inneres Feld zur Zeilensumme addiert",
-                "Inneres Feld mit Zeilensumme multipliziert",
+                "Inneres Feld zur Spaltensumme addiert",
+                "Inneres Feld mit Spaltensumme multipliziert",
                 "Bekanntes inneres Feld übernommen"
             ]
         },

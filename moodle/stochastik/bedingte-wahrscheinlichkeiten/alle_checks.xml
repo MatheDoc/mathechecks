@@ -1625,7 +1625,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel stehen in der A-Zeile innen \(0{,}08\) und \(0{,}52\). Welche Zeilensumme fehlt?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel stehen in der A-Spalte innen \(0{,}08\) und \(0{,}52\). Welche Spaltensumme fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1669,7 +1669,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilensumme stets mit 1 gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Spaltensumme stets mit 1 gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1678,7 +1678,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der B-Spalte beträgt die Spaltensumme \(0{,}2\), das innere Feld \(A\cap B\) ist \(0{,}08\). Welcher Wert fehlt darunter?</p>]]></text>
+      <text><![CDATA[<p>In der B-Zeile beträgt die Zeilensumme \(0{,}2\), das innere Feld \(A\cap B\) ist \(0{,}08\). Welcher Wert fehlt daneben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1710,13 +1710,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}28\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld zur Spaltensumme addiert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld zur Zeilensumme addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}016\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld mit Spaltensumme multipliziert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld mit Zeilensumme multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1731,7 +1731,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der A-Zeile ist die Summe \(0{,}7\), und \(P(A\cap B)=0{,}3\). Welches zweite innere Feld fehlt?</p>]]></text>
+      <text><![CDATA[<p>In der A-Spalte ist die Summe \(0{,}7\), und \(P(A\cap B)=0{,}3\). Welches zweite innere Feld fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1763,13 +1763,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld zur Zeilensumme addiert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld zur Spaltensumme addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A\cap\overline{B})=0{,}21\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld mit Zeilensumme multipliziert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld mit Spaltensumme multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1784,7 +1784,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der \(\overline{A}\)-Zeile stehen innen \(0{,}15\) und \(0{,}25\). Welche Zeilensumme fehlt?</p>]]></text>
+      <text><![CDATA[<p>In der \(\overline{A}\)-Spalte stehen innen \(0{,}15\) und \(0{,}25\). Welche Spaltensumme fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1828,7 +1828,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit der korrekten Zeilensumme angegeben</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeit der korrekten Spaltensumme angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1837,7 +1837,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die A-Zeilensumme ist \(0{,}45\), die B-Spaltensumme \(0{,}35\) und das Feld \(A\cap B\) ist \(0{,}2\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Die A-Spaltensumme ist \(0{,}45\), die B-Zeilensumme \(0{,}35\) und das Feld \(A\cap B\) ist \(0{,}2\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1881,7 +1881,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}09\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittfeld mit A-Zeilensumme multipliziert</p>]]></text>
+        <text><![CDATA[<p>Schnittfeld mit A-Spaltensumme multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1890,7 +1890,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die \(\overline{A}\)-Zeilensumme ist \(0{,}55\), und das Feld \(\overline{A}\cap B\) enthält \(0{,}15\). Welcher Wert ergänzt die Zeile?</p>]]></text>
+      <text><![CDATA[<p>Die \(\overline{A}\)-Spaltensumme ist \(0{,}55\), und das Feld \(\overline{A}\cap B\) enthält \(0{,}15\). Welcher Wert ergänzt die Spalte?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1922,13 +1922,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld zur Zeilensumme addiert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld zur Spaltensumme addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A}\cap\overline{B})=0{,}0825\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld mit Zeilensumme multipliziert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld mit Spaltensumme multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2160,7 +2160,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht im inneren Feld der A-Zeile und B-Spalte der Wert \(0{,}08\). Welche Wahrscheinlichkeit beschreibt er?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht im inneren Feld der A-Spalte und B-Zeile der Wert \(0{,}08\). Welche Wahrscheinlichkeit beschreibt er?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2198,13 +2198,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld als A-Zeilensumme gedeutet</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld als A-Spaltensumme gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld als B-Spaltensumme gedeutet</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld als B-Zeilensumme gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2213,7 +2213,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am Rand der A-Zeile steht \(0{,}6\). Was bedeutet dieser Wert?</p>]]></text>
+      <text><![CDATA[<p>Am Rand der A-Spalte steht \(0{,}6\). Was bedeutet dieser Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2245,7 +2245,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A})=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A-Zeilensumme dem Gegenereignis zugeordnet</p>]]></text>
+        <text><![CDATA[<p>A-Spaltensumme dem Gegenereignis zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2257,7 +2257,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A-Zeilensumme der B-Spalte zugeordnet</p>]]></text>
+        <text><![CDATA[<p>A-Spaltensumme der B-Zeile zugeordnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3389,7 +3389,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung hat die Gleichung \(0{,}06x+0{,}02(1-x)=0{,}05\)?</p>]]></text>
+      <text><![CDATA[<p>40 % aller Reisen sind Bahnreisen, der Rest Flugreisen. Von den Bahnreisen sind 20 % verspätet, von den Flugreisen ebenfalls 20 %, außerdem fallen 5 % der Flugreisen aus. Welche Aussage zur stochastischen Unabhängigkeit stimmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3413,27 +3413,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>Ob eine Reise verspätet ist, ist unabhängig davon, ob sie eine Bahnreise ist.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>Ob eine Reise pünktlich ist, ist unabhängig davon, ob sie eine Bahnreise ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwert \(1-x\) angegeben</p>]]></text>
+        <text><![CDATA[<p>„pünktlich“ ist bei Flugreisen nicht das Gegenteil von „verspätet“ (80 % gegenüber 77 %)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>„verspätet“ hängt von „Bahnreise“ ab, denn 40 % sind nicht 20 %.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(0{,}03:0{,}05\) gerechnet</p>]]></text>
+        <text><![CDATA[<p>Anteil der Gruppe mit dem Anteil des Ereignisses verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0{,}05\)</p>]]></text>
+      <text><![CDATA[<p>„verspätet“ hängt von „Bahnreise“ ab, denn nur Flugreisen können ausfallen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesamtanteil übernommen</p>]]></text>
+        <text><![CDATA[<p>dritten Ausgang mit Abhängigkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

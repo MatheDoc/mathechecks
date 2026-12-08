@@ -179,7 +179,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung hat die Gleichung \(0{,}06x+0{,}02(1-x)=0{,}05\)?</p>]]></text>
+      <text><![CDATA[<p>40 % aller Reisen sind Bahnreisen, der Rest Flugreisen. Von den Bahnreisen sind 20 % verspätet, von den Flugreisen ebenfalls 20 %, außerdem fallen 5 % der Flugreisen aus. Welche Aussage zur stochastischen Unabhängigkeit stimmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>Ob eine Reise verspätet ist, ist unabhängig davon, ob sie eine Bahnreise ist.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>Ob eine Reise pünktlich ist, ist unabhängig davon, ob sie eine Bahnreise ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwert \(1-x\) angegeben</p>]]></text>
+        <text><![CDATA[<p>„pünktlich“ ist bei Flugreisen nicht das Gegenteil von „verspätet“ (80 % gegenüber 77 %)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>„verspätet“ hängt von „Bahnreise“ ab, denn 40 % sind nicht 20 %.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(0{,}03:0{,}05\) gerechnet</p>]]></text>
+        <text><![CDATA[<p>Anteil der Gruppe mit dem Anteil des Ereignisses verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0{,}05\)</p>]]></text>
+      <text><![CDATA[<p>„verspätet“ hängt von „Bahnreise“ ab, denn nur Flugreisen können ausfallen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesamtanteil übernommen</p>]]></text>
+        <text><![CDATA[<p>dritten Ausgang mit Abhängigkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

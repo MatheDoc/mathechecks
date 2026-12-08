@@ -45,8 +45,7 @@ Obwohl $N$ nur 20&nbsp;% der Bauteile liefert, stammen 31,25&nbsp;% der fehlerha
 **3. Unabhängigkeit prüfen.** Wir vergleichen den Anteil fehlerhafter Bauteile bei $N$ mit dem Anteil fehlerhafter Bauteile insgesamt:
 
 $$
-P_N(F)=0{,}05
-eq 0{,}032=P(F).
+P_N(F)=0{,}05\neq 0{,}032=P(F).
 $$
 
 Bei $N$ sind fehlerhafte Bauteile häufiger als insgesamt. Die Behauptung ist falsch: Ob ein Bauteil fehlerhaft ist, hängt stochastisch davon ab, ob es von $N$ stammt.

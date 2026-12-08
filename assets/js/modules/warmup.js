@@ -776,8 +776,79 @@ function createListVisual(spec) {
   };
 }
 
+// Vier-Felder-Tafel wie im Training (Spalten A/Ā, Zeilen B/B̄, Felder ①–⑧):
+// ① A∩B, ② A∩B̄, ③ Ā∩B, ④ Ā∩B̄, ⑤ P(A), ⑥ P(Ā), ⑦ P(B), ⑧ P(B̄); die Ränder rechnet der Abspieler.
+// zeige.slots trägt Felder ein (bleiben), zeige.markiere (Teil) und zeige.bezug (Ganzes) heben Felder
+// hervor und gelten, bis ein späteres zeige sie ersetzt ([] hebt auf).
+const VFT_CIRCLED = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
+
+function formatVftValue(value, digits) {
+  return String(Number(Number(value).toFixed(digits))).replace(".", ",");
+}
+
+function createFourFieldVisual(spec) {
+  const node = el("div", "cw-vft");
+  const [p1, p2, p3, p4] = (spec.innen || [0, 0, 0, 0]).map(Number);
+  const values = [null, p1, p2, p3, p4, p1 + p2, p3 + p4, p1 + p3, p2 + p4];
+  const digits = spec.dezimal ?? 4;
+  const given = new Set(Array.isArray(spec.gegeben) ? spec.gegeben.map(Number) : [1, 2, 3, 4, 5, 6, 7, 8]);
+  const marked = { markiere: new Set(), bezug: new Set() };
+  const [colA, colNA] = spec.spalten || ["$A$", "$\\overline{A}$"];
+  const [rowB, rowNB] = spec.zeilen || ["$B$", "$\\overline{B}$"];
+
+  const table = el("table", "vft-table cw-vft__table");
+  const cells = {};
+  const cell = (slot) => {
+    const td = el("td", "cw-vft__cell");
+    cells[slot] = td;
+    return td;
+  };
+  const head = el("thead");
+  const headRow = el("tr");
+  [["", ""], [colA, ""], [colNA, ""], ["$\\Sigma$", ""]].forEach(([label]) => headRow.appendChild(el("th", "", label)));
+  head.appendChild(headRow);
+  const body = el("tbody");
+  [[rowB, 1, 3, 7], [rowNB, 2, 4, 8], ["$\\Sigma$", 5, 6, null]].forEach(([label, a, b, sum]) => {
+    const tr = el("tr");
+    tr.appendChild(el("td", "", label));
+    tr.appendChild(cell(a));
+    tr.appendChild(cell(b));
+    if (sum) tr.appendChild(cell(sum));
+    else tr.appendChild(el("td", "cw-vft__cell", "1"));
+    body.appendChild(tr);
+  });
+  table.append(head, body);
+  node.appendChild(table);
+
+  function sync() {
+    for (let slot = 1; slot <= 8; slot += 1) {
+      const td = cells[slot];
+      const shown = given.has(slot);
+      td.textContent = shown ? formatVftValue(values[slot], digits) : VFT_CIRCLED[slot];
+      td.classList.toggle("is-slot", !shown);
+      td.classList.toggle("is-teil", marked.markiere.has(slot));
+      td.classList.toggle("is-ganzes", marked.bezug.has(slot));
+    }
+  }
+  sync();
+
+  return {
+    node,
+    render: sync,
+    apply(zeige) {
+      if (!zeige) return;
+      (zeige.slots || []).forEach((slot) => given.add(Number(slot)));
+      ["markiere", "bezug"].forEach((key) => {
+        if (Array.isArray(zeige[key])) marked[key] = new Set(zeige[key].map(Number));
+      });
+      sync();
+    },
+  };
+}
+
 function createVisual(spec) {
   if (!spec) return null;
+  if (spec.typ === "vierfelder") return createFourFieldVisual(spec);
   if (spec.typ === "graph") return createGraphVisual(spec);
   if (spec.typ === "baum") return createTreeVisual(spec);
   if (spec.typ === "baum_allgemein") return createGeneralTreeVisual(spec);

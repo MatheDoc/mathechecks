@@ -100,12 +100,12 @@ function isVierfeldertafel(table) {
     const flatText = values.flat().join("|");
     const hasSigma = (text) => text.includes("Σ") || text.includes("SIGMA");
 
+    // Aufbau wie im Training: erstes Ereignis in den Spalten, zweites in den Zeilen,
+    // Summen in letzter Spalte und letzter Zeile (Ereignisnamen beliebig, z. B. D/A).
     return Boolean(
-        header[1]?.includes("B")
-        && header[2]?.includes("B")
+        header[1] && header[2]
         && hasSigma(header[3] ?? "")
-        && firstCol[0]?.includes("A")
-        && firstCol[1]?.includes("A")
+        && firstCol[0] && firstCol[1]
         && hasSigma(firstCol[2] ?? "")
         && (flatText.includes("P(") || flatText.includes("0,") || flatText.includes("0.") || flatText.includes("|1|"))
     );

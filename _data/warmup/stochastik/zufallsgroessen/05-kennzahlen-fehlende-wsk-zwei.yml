@@ -20,7 +20,7 @@ karten:
   # ── Phase A: Idee ──────────────────────────────────────────
   - phase: orientierung
     titel: 'Zwei Unbekannte, zwei Gleichungen'
-    text: '<p>Eine Eisdiele verkauft Becher mit 1, 2 oder 3 Kugeln. $X$ ist die Anzahl der Kugeln pro Becher. Im Mittel enthält ein Becher $2{,}1$ Kugeln.</p>$$\begin{array}{c|ccc}x_i&1&2&3\\\hline P(X=x_i)&a&b&0{,}2\end{array}$$'
+    text: '<p>Eine Eisdiele verkauft Becher mit 1, 2 oder 3 Kugeln. $X$ ist die Anzahl der Kugeln pro Becher. Im Mittel enthält ein Becher $2{,}1$ Kugeln.</p>$$\begin{array}{c|ccc}x_i&1&2&3\\\hline P(X=x_i)&a&b&0{,}2\end{array}$$<p>In der Verteilung fehlen zwei Wahrscheinlichkeiten: $a$ für eine Kugel und $b$ für zwei Kugeln. Diese beiden Unbekannten wollen wir bestimmen.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Der Erwartungswert liefert eine Gleichung.'
@@ -39,7 +39,7 @@ karten:
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Das Gleichungssystem lösen'
-    text: '<p>Ein Hotel wird mit 1 bis 5 Sternen bewertet. $X$ ist die Anzahl der Sterne einer Bewertung. Im Mittel erhält das Hotel $3{,}9$ Sterne.</p>$$\begin{array}{c|ccccc}x_i&1&2&3&4&5\\\hline P(X=x_i)&0{,}05&x&0{,}15&y&0{,}4\end{array}$$'
+    text: '<p>Ein Hotel wird mit 1 bis 5 Sternen bewertet. $X$ ist die Anzahl der Sterne einer Bewertung. Im Mittel erhält das Hotel $3{,}9$ Sterne.</p>$$\begin{array}{c|ccccc}x_i&1&2&3&4&5\\\hline P(X=x_i)&0{,}05&x&0{,}15&y&0{,}4\end{array}$$<p>Gesucht sind die beiden fehlenden Wahrscheinlichkeiten $x$ und $y$.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Die beiden Gleichungen'
@@ -61,7 +61,7 @@ karten:
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
     titel: 'Glücksrad: erst die mittlere Auszahlung'
-    text: '<p>Bei einem Glücksrad beträgt der Einsatz 2 €. $X$ ist die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,25 € ein.</p>$$\begin{array}{c|cccc}x_i&0&1&5&10\\\hline P(X=x_i)&0{,}5&x&z&0{,}05\end{array}$$'
+    text: '<p>Bei einem Glücksrad beträgt der Einsatz 2 €. $X$ ist die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,25 € ein.</p>$$\begin{array}{c|cccc}x_i&0&1&5&10\\\hline P(X=x_i)&0{,}5&x&z&0{,}05\end{array}$$<p>Gesucht sind die beiden fehlenden Wahrscheinlichkeiten $x$ und $z$.</p>'
     schritte:
       - typ: auswahl
         frage: 'Welchen Wert hat $E(X)$?'

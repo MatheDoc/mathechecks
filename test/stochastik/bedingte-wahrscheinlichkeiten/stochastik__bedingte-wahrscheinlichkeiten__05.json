@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "In einer Vier-Felder-Tafel steht im inneren Feld der A-Zeile und B-Spalte der Wert \\(0{,}08\\). Welche Wahrscheinlichkeit beschreibt er?",
+            "frage": "In einer Vier-Felder-Tafel steht im inneren Feld der A-Spalte und B-Zeile der Wert \\(0{,}08\\). Welche Wahrscheinlichkeit beschreibt er?",
             "antworten": [
                 "\\(P(A\\cap B)=0{,}08\\)",
                 "\\(P(A\\cup B)=0{,}08\\)",
@@ -10,12 +10,12 @@
             ],
             "fehler": [
                 "Inneres Feld als Vereinigungswahrscheinlichkeit gedeutet",
-                "Inneres Feld als A-Zeilensumme gedeutet",
-                "Inneres Feld als B-Spaltensumme gedeutet"
+                "Inneres Feld als A-Spaltensumme gedeutet",
+                "Inneres Feld als B-Zeilensumme gedeutet"
             ]
         },
         {
-            "frage": "Am Rand der A-Zeile steht \\(0{,}6\\). Was bedeutet dieser Wert?",
+            "frage": "Am Rand der A-Spalte steht \\(0{,}6\\). Was bedeutet dieser Wert?",
             "antworten": [
                 "\\(P(A)=0{,}6\\)",
                 "\\(P(\\overline{A})=0{,}6\\)",
@@ -23,9 +23,9 @@
                 "\\(P(B)=0{,}6\\)"
             ],
             "fehler": [
-                "A-Zeilensumme dem Gegenereignis zugeordnet",
+                "A-Spaltensumme dem Gegenereignis zugeordnet",
                 "Randwert als inneres Schnittfeld gedeutet",
-                "A-Zeilensumme der B-Spalte zugeordnet"
+                "A-Spaltensumme der B-Zeile zugeordnet"
             ]
         },
         {

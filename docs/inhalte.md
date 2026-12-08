@@ -113,6 +113,19 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
 - **Vorbereitung aufs Training:** Video und Warm-Up eines Checks zusammen reichen als Vorbereitung auf eine typische Trainingsaufgabe. Wer beide durchgemacht hat, soll die Standardaufgabe des Checks selbst lösen können; Spezialfälle, die nur einzelne Varianten betreffen, müssen nicht abgedeckt sein. Video, Warm-Up (Phase Zuschauen) und Beispiel orientieren sich standardmäßig am selben Musterbeispiel; Variation bringen Mitmachen und Training. Hintergrund: Format „Neu lernen“ in `docs/plattform/lernformate/check-lernen.md`.
 
 
+## Einheitliche Darstellungen
+
+Gilt in allen Modulen (Skript, Beispiele, Widgets, Training, Test, Warm-Up, Video, Arbeitsblatt):
+
+- **Vier-Felder-Tafel:** erstes Ereignis ($A$, im Baum die erste Stufe) in den Spalten, zweites ($B$) in den Zeilen, Summen in letzter Spalte und letzter Zeile. Felder wie im Training nummeriert: ① $A\cap B$, ② $A\cap\overline{B}$, ③ $\overline{A}\cap B$, ④ $\overline{A}\cap\overline{B}$, ⑤ $P(A)$, ⑥ $P(\overline{A})$, ⑦ $P(B)$, ⑧ $P(\overline{B})$.
+
+  |                | $A$ | $\overline{A}$ | $\Sigma$ |
+  | -------------- | --- | -------------- | -------- |
+  | $B$            | ①   | ③              | ⑦        |
+  | $\overline{B}$ | ②   | ④              | ⑧        |
+  | $\Sigma$       | ⑤   | ⑥              | $1$      |
+
+
 ## Fertig, wenn
 
 - alle Zahlen in Skript, Beispielen und Tests nachgerechnet sind,

@@ -29,11 +29,11 @@ $$
 
 Die übrigen Felder ergeben sich über die Zeilen- und Spaltensummen, z. B. $P(I\cap\overline{T})=0{,}2-0{,}18=0{,}02$ und $P(T)=0{,}18+0{,}096=0{,}276$:
 
-|                | $T$       | $\overline{T}$ | $\Sigma$ |
-| -------------- | --------- | -------------- | -------- |
-| $I$            | $0{,}18$  | $0{,}02$       | $0{,}2$  |
-| $\overline{I}$ | $0{,}096$ | $0{,}704$      | $0{,}8$  |
-| $\Sigma$       | $0{,}276$ | $0{,}724$      | $1$      |
+|                | $I$      | $\overline{I}$ | $\Sigma$  |
+| -------------- | -------- | -------------- | --------- |
+| $T$            | $0{,}18$ | $0{,}096$      | $0{,}276$ |
+| $\overline{T}$ | $0{,}02$ | $0{,}704$      | $0{,}724$ |
+| $\Sigma$       | $0{,}2$  | $0{,}8$        | $1$       |
 
 **2. Infiziert bei positivem Test.** Gesucht ist $P_T(I)$, die Bedingung ist $T$:
 

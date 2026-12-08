@@ -1,17 +1,17 @@
-import { initTrainingModule } from "./modules/training.js?v=20261208-vft-komma";
+import { initTrainingModule } from "./modules/training.js?v=20261209-vft";
 import { initRecallModule } from "./modules/recall.js?v=20261207-player";
 import { initFeynmanModule } from "./modules/feynman.js?v=20261208-vft-komma";
 import { initTestModule } from "./modules/test.js?v=20261207-player";
 import { initFlashcardsModule } from "./modules/flashcards.js?v=20261208-vft-komma";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261208-baum";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261209-vft";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
-import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261208-baum";
+import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261209-vft";
 import { initStartModule } from "./modules/start.js?v=20261206-kein-haken";
 import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261207-player";
-import { initWarmupModule } from "./modules/warmup.js?v=20261208-baum";
+import { initWarmupModule } from "./modules/warmup.js?v=20261208-vierfelder";
 import { initVideoModule } from "./modules/video.js?v=20261207-player";
-import "./modules/ui/tool-panel.js?v=20261208-baum"; // Werkzeugleiste aller Modulseiten
-import { initLernenModule } from "./modules/lernen.js?v=20261208-vft-komma";
+import "./modules/ui/tool-panel.js?v=20261209-vft"; // Werkzeugleiste aller Modulseiten
+import { initLernenModule } from "./modules/lernen.js?v=20261209-vft";
 import { initFeedActivityGuard } from "./modules/ui/feed-activity-guard.js?v=20260516-feed-dialog-polish";
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20260925-session-scope";
 

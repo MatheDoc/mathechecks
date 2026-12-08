@@ -2,7 +2,15 @@
 
 ## Idee
 
-Der k-Means Algorithmus gruppiert Datenpunkte zu Clustern.
+Der k-Means Algorithmus gruppiert Datenpunkte zu Clustern. Im Wesentlichne ist das Vorgehen:
+
+Zu Beginn: Startzentren wählen.
+
+1. Abstände zu den Clusterzentren berechnen.
+2. Jeden Wert dem nächstgelegenen Zentrum zuordnen.
+3. Neue Zentren als Mittelwerte der Cluster berechnen.
+
+Wiederholen bis stationärer Zustand erreicht: Die Zuordnung ändert sich nicht mehr (und damit bleiben auch die Zentren gleich).
 
 ## Bildungsplan (Zitat)
 
@@ -10,27 +18,18 @@ Der k-Means Algorithmus gruppiert Datenpunkte zu Clustern.
 
 ## Einordnung
 
-Der k-Means Algorithmus schließt sich natürlich an die Idee des arithmetischen Mittels an. Möglich sind Bezüge zur Standardabweichung. Er bereitet auf iterative Optimierungsverfahren wie das Gradientenverfahren für neuronale Netze und den Simplex-Algorithmus vor.
-
-## Unterrichtsgang (Kontext KI)
-
-Zu klären: Was wird konkret in der Schule gemacht (vermutlich Klasse 11 bzw. Orientierungsaufgaben)?
-
-1. **Vorlauf Statistik:** arithmetisches Mittel, Standardabweichung.
-2. **k-Means einführen:** dreistufige Iteration (Abstände → Zuordnung → neue Mittelwerte) rechnerisch an eindimensionalen Daten.
-3. **Graphische Erweiterung:** Cluster in Streudiagrammen, Zuordnung über Mittelsenkrechten.
-4. **Bedeutung im Kontext KI:** Clustering in privaten und beruflichen Kontexten (Z 7), Güte als zu minimierende Größe als Ausblick auf Optimierungsverfahren.
-5. **Klausur:** siehe Aufgabentypen, abgestuft nach Schwierigkeit.
+Der k-Means Algorithmus schließt sich in der 11. Jahrgangsstufe natürlich an die Idee des arithmetischen Mittels an. Möglich sind Bezüge zur Standardabweichung. Er bereitet methodisch auf iterative Optimierungsverfahren wie das Gradientenverfahren für neuronale Netze und den Simplex-Algorithmus vor.
 
 ## Hinweise
 
+- Diskussion der "Güte" (Standardabweichung) / Bezug zu Regression und neuronalen Netzen, bei k-Means: Summe der Abstandsquadrate aller Punkte zu ihren zugeordneten Clusterzentren.
+- auch mittlere Abweichung betrachten?
+- beachte Startzentren-Abhängigkeit: Gleiche Daten, zwei verschiedene Startzentren, zwei verschiedene Endergebnisse.
 - Konvention bei gleichem Abstand: Der Wert wird dem Zentrum mit dem kleineren Index zugewiesen.
+- Ellenbogen-Methode unpassend (reine Heuristik, theoretisch nicht fundiert).
+- Beachte im graphischen Fall: evtl. keine Farbkopien, stattdessen evtl. Symbole: Kreis, Kreuz, Raute, Quadrat etc., Alternative: Clustergrenzen einzeichnen
 - Zweidimensionaler Fall: keine unterschiedlichen Achsenskalierungen, nur gleichartige Größen (z. B. Längen).
 - Zweidimensionaler Fall: nur graphisch, ansonsten zu klären: Abstandsdefinitiion nötig, Vektorbegriff einführen?, evtl adhoc Definition $d(X;P)=\sqrt{(p_1-x_1)^2 + (p_2-x_2)^2}$, Mittelwerte komponenetenweise berechnen
-- Diskussion der "Güte" (Standardabweichung) / Bezug zu Regression und neuronalen Netzen, bei k-Means: Summe der Abstandsquadrate aller Punkte zu ihren zugeordneten Clusterzentren.
-- beachte Startzentren-Abhängigkeit: Gleiche Daten, zwei verschiedene Startzentren, zwei verschiedene Endergebnisse.
-- Ellenbogen-Methode unpassend (reine Heuristik, theoretisch nicht fundiert).
-- Beaachte im graphischen Fall: keine Farbkopien, mögliche Symbole: Kreis, Kreuz, Raute, Quadrat etc., Alternative: Clustergrenzen einzeichnen
 - Wording
     - Cluster: gruppierte Menge von Datenpunkten
     - (Cluster-)Zentrum: Mittelwerte der Punkte im Cluster (unsauber)
@@ -39,40 +38,19 @@ Zu klären: Was wird konkret in der Schule gemacht (vermutlich Klasse 11 bzw. Or
 
 ## Aufgabentypen
 
-- Eindimensional, rechnerisch
+- Eindimensional und zweidimensionl, rechnerisch
     - vollständige Durchführung bis zum stationären Zustand
-    - teiweise Durchführung
-    - prüfen, ob stationärer Zustand erreicht
+        - teiweise Durchführung, z.B. nur eine Iteration
+        - prüfen, ob stationärer Zustand erreicht
     - Abhängigkeit von den Startzentren untersuchen
     - Güte (Summe der Abstandsquadrate aller Punkte zu ihren zugeordneten Clusterzentren) berechnen
-    - Güte zweier stationärer Zustände vergleichen, Abhängigkeit von den Startzentren
-- Eindimensional, (zweidimensional) graphisch
-    - eigentlich keine skalierung nötig
-    - Punkte und Clusterzentren einzeichnen lassen? 
-    - Punkte den Clustern zuordnen
-        - eindimensional: Abtände messen und vergleichen
-        - zweidimensional: Mittelsekrechten zwischen Clusterzentren einzeichnen und Punkte entsprechend zuordnen, geht gut bei 2, aber auch 3 Zentren
-    - keine Bestimmung der neuen Clusterzentren möglich (Zentren werden je Schritt vorgegeben)
-    - mehrere Schritte zeichnerisch ausführen lassen: pro Schritt gegebene Zentren, Einteilung per Mittelsenkrechten
-    - bei 3 Zentren schneiden sich die drei Mittelsenkrechten in einem Punkt (Umkreismittelpunkt); relevant sind nur die drei Halbgeraden ab diesem Punkt
-- Interpretation gegebener k-Means-Bilder (anspruchsvoller)
-    - Ergebnisbild beurteilen: Ist der Zustand stationär? Passt die Zuordnung zu den Zentren?
-    - zwei Ergebnisse (verschiedene Startzentren) vergleichen
-    - Cluster im Sachkontext deuten
+    - Güte zweier stationärer Zustände vergleichen, Bezug zur Abhängigkeit von den Startzentren
+- Eindimensional und zweidimensional, graphisch
+    - vom eigentlich k-means Algirithmus lässt sich nur der Zuordnungsschritt ausschließlich graphisch durchführen: 
+        - eindimensional: Mittelpunkte bestimmen und Punkte zuordnen
+        - zweidimensional: Mittelsenkrechten zwischen Clusterzentren einzeichnen und Punkte entsprechend zuordnen, geht gut bei 2, aber auch 3 Zentren
+- Interpretation gegebener k-Means-Bilder
 
-## Schwierigkeitsstufen für Klausuraufgaben
-
-1. Rechnerisch, eindimensional: Iteration nach Schema ausführen (Grundniveau).
-2. Zeichnerisch: Zuordnung über Abstände bzw. Mittelsenkrechten bei gegebenen Zentren (2 oder 3 Zentren).
-3. Interpretation: gegebene k-Means-Bilder/Ergebnisse beurteilen und im Kontext deuten.
-
-## Ablauf einer Iteration
-
-1. Abstände zu den Clusterzentren berechnen.
-2. Jeden Wert dem nächstgelegenen Zentrum zuordnen.
-3. Neue Zentren als Mittelwerte der Cluster berechnen.
-
-Stationärer Zustand: Die Zuordnung ändert sich nicht mehr (und damit bleiben auch die Zentren gleich).
 
 ## Eindimensional, 10 Werte, 2 Zentren
 

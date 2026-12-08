@@ -10,11 +10,11 @@ Wir betrachten die Ereignisse
 
 und die zugehörige Vier-Felder-Tafel
 
-|                | $B$      | $\overline{B}$ | $\Sigma$ |
+|                | $A$      | $\overline{A}$ | $\Sigma$ |
 | -------------- | -------- | -------------- | -------- |
-| $A$            | $0{,}08$ | $0{,}52$       | $0{,}6$  |
-| $\overline{A}$ | $0{,}12$ | $0{,}28$       | $0{,}4$  |
-| $\Sigma$       | $0{,}2$  | $0{,}8$        | $1$      |
+| $B$            | $0{,}08$ | $0{,}12$       | $0{,}2$  |
+| $\overline{B}$ | $0{,}52$ | $0{,}28$       | $0{,}8$  |
+| $\Sigma$       | $0{,}6$  | $0{,}4$        | $1$      |
 
 **Direkt ablesen.**
 

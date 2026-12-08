@@ -1,0 +1,163 @@
+# Warm-Up zu Check 07 „Komplexe Sachverhalte“ (Bedingte Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Teil durch Ganzes gilt auch in komplexen Bäumen (mehr als zwei Äste, endende Pfade).
+# Das Ganze ist die Summe aller Pfade, die zur Bedingung passen. Unabhängigkeitsbehauptung:
+# Anteil in der Gruppe mit dem Gesamtanteil vergleichen. Fehlt ein Anteil der ersten Stufe:
+# Variable eintragen, Gleichung über eine bekannte Gesamtwahrscheinlichkeit.
+# Bild: baum_allgemein (Kurzschreibweise).
+# Training: Baumwahl A–D, ein Ast (oft rückwärts; in Bäumen mit zwei Gruppen jede zweite Aufgabe
+# als Gleichung für den Anteil der ersten Stufe), zwei Anteile gegen die Baumrichtung,
+# Behauptung „Ob …, ist (un)abhängig davon, ob …“ (R/F), 4 NKS.
+# Zahlen (per Python nachgerechnet):
+#   Fahrprüfung: B 0,7; N 0,3 → B 0,6 / N 0,4; N→B-Ende 0,18; P(bestanden)=0,88; 0,7/0,88≈0,7955
+#   Lieferanten (Beispiel 07): L 0,5 M 0,3 N 0,2; Enden L→F 0,01, M→F 0,012, P(F)=0,032;
+#     ①=0,02 ②=0,04 ④=0,01 ③=0,05; P_F(N)=0,01/0,032=0,3125; P_N(F)=0,05≠0,032
+#     Gleichung: 0,5·0,02+x·0,04+(0,5−x)·0,05=0,033 → x=0,2
+#   Onlineshop: R 0,4 K 0,25 S 0,35; P_R(Z)=0,2 → Ende 0,08; S→Z-Ende 70/4000=0,0175 → P_S(Z)=0,05;
+#     P(Z)=0,13 → K→Z-Ende 0,0325 → P_K(Z)=0,13=P(Z) (unabhängig); P_Z(R)=0,08/0,13≈0,6154
+#   Bibliothek: 0,3x+0,5(1−x)=0,36 → x=0,7; B→V-Ende 0,21; P_V(B)=0,21/0,36≈0,5833
+
+check_id: stochastik__bedingte-wahrscheinlichkeiten__07
+abschluss: '<p>Im Training stellst du zuerst den Baum auf. Für einen Anteil innerhalb eines Ereignisses teilst du die passenden Pfade durch alle Pfade dieses Ereignisses. Für eine Unabhängigkeitsbehauptung vergleichst du den Anteil in der Gruppe mit dem Gesamtanteil, und ein fehlender Anteil der ersten Stufe führt auf eine Gleichung.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Das Ganze ist die Summe passender Pfade'
+    text: '<p>Bei einer Fahrprüfung bestehen 70 % im ersten Versuch (B). Wer durchfällt (N), darf einmal wiederholen. Von den Wiederholern bestehen 60 %.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'B[0,7|0,7] N[0,3](B[0,6|0,18] N[0,4|0,12])'
+    schritte:
+      - typ: text
+        text: '<p>Wer im ersten Versuch besteht, tritt nicht mehr an: Dieser Pfad endet nach der ersten Stufe. Nur nach N geht der Baum weiter.</p>'
+      - typ: auswahl
+        frage: 'Welche Pfade gehören zu „besteht die Prüfung“?'
+        optionen:
+          - 'B und N → B'
+          - 'nur B'
+          - 'nur N → B'
+        korrekt: 0
+        hinweis: 'Bestehen kann man im ersten oder im zweiten Versuch.'
+        danach: '<p>Genau: $0{,}7+0{,}18=0{,}88$ bestehen insgesamt.</p>'
+      - typ: aufdecken
+        frage: 'Welcher Anteil der Personen, die bestehen, besteht im ersten Versuch?'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Das Ganze sind alle, die bestehen, also beide Pfade. Der Teil ist der Pfad B:</p>$$\frac{0{,}7}{0{,}7+0{,}18}\approx 0{,}7955$$<p><strong>Merke:</strong> Teil durch Ganzes. Das Ganze ist die Summe <strong>aller</strong> Pfade, die zur Bedingung passen, der Teil die davon gesuchten Pfade.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Drei Lieferanten'
+    text: '<p>Ein Unternehmen bezieht ein Bauteil von drei Lieferanten: 50 % von $L$, 30 % von $M$, der Rest von $N$. Insgesamt sind 3,2 % aller Bauteile fehlerhaft ($F$). 1 % aller Bauteile stammen von $L$ und sind fehlerhaft, 1,2 % aller Bauteile stammen von $M$ und sind fehlerhaft.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'L[0,5](F[①|0,01] F̅) M[0,3](F[②|0,012] F̅) N[0,2](F[③|④] F̅)'
+    schritte:
+      - typ: aufdecken
+        frage: 'Fehlerquoten der Lieferanten'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Die Angaben „… aller Bauteile“ stehen an Pfadenden. Rückwärts mit der Pfadmultiplikationsregel, und ④ ist der Rest der 3,2 %:</p>$$\begin{align*}①&=0{,}01:0{,}5=0{,}02\\ ②&=0{,}012:0{,}3=0{,}04\\ ④&=0{,}032-0{,}01-0{,}012=0{,}01\\ ③&=0{,}01:0{,}2=0{,}05\end{align*}$$'
+        zeige: { baum: 'L[0,5](F[0,02|0,01] F̅) M[0,3](F[0,04|0,012] F̅) N[0,2](F[0,05|0,01] F̅)' }
+      - typ: auswahl
+        frage: 'Ein Bauteil ist fehlerhaft. Mit welcher Wahrscheinlichkeit stammt es von $N$? Was ist das Ganze?'
+        optionen:
+          - 'die Summe aller drei $F$-Pfade: $0{,}032$'
+          - 'der Anteil von $N$: $0{,}2$'
+          - 'die Fehlerquote von $N$: $0{,}05$'
+        korrekt: 0
+        hinweis: 'Die Bedingung ist „fehlerhaft“. Wie viele Pfade führen zu $F$?'
+        danach: '$$P_F(N)=\frac{0{,}01}{0{,}032}=0{,}3125$$<p>$N$ liefert nur 20 %, aber 31,25 % der fehlerhaften Teile.</p>'
+      - typ: auswahl
+        frage: 'Behauptung: „Ob ein Bauteil fehlerhaft ist, ist stochastisch unabhängig davon, ob es von $N$ stammt.“'
+        optionen:
+          - 'Richtig'
+          - 'Falsch'
+        korrekt: 1
+        mischen: false
+        hinweis: 'Vergleiche den Anteil fehlerhafter Teile bei $N$ mit dem Anteil fehlerhafter Teile insgesamt.'
+        danach: '<p>$P_N(F)=0{,}05\neq 0{,}032=P(F)$. Bei $N$ sind Fehler häufiger als insgesamt, also abhängig. Die Behauptung ist falsch.</p>'
+
+  - phase: vormachen
+    titel: 'Ein Anteil fehlt'
+    text: '<p>Durch einen Engpass ändern sich die Anteile von $M$ und $N$, $L$ liefert weiter 50 %. Die Fehlerquoten bleiben gleich. Insgesamt sind nun 3,3 % der Bauteile fehlerhaft. Gesucht ist der neue Anteil von $M$.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'L[0,5](F[0,02] F̅) M[x](F[0,04] F̅) N[0,5−x](F[0,05] F̅)'
+    schritte:
+      - typ: aufdecken
+        frage: 'Unbekannten Anteil als Variable eintragen, Gleichung über die bekannte Summe'
+        knopf: 'Rechnung zeigen'
+        text: '<p>$M$ liefert $x$, dann liefert $N$ den Rest $0{,}5-x$. Die drei $F$-Pfade ergeben zusammen $0{,}033$:</p>$$\begin{align*}0{,}5\cdot 0{,}02+0{,}04x+0{,}05(0{,}5-x)&=0{,}033\\ 0{,}035-0{,}01x&=0{,}033\\ x&=0{,}2\end{align*}$$<p>$M$ liefert jetzt 20 %, $N$ 30 %.</p>'
+        zeige: { baum: 'L[0,5](F[0,02] F̅) M[0,2](F[0,04] F̅) N[0,3](F[0,05] F̅)' }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Ablesen oder Teil durch Ganzes?'
+    text: '<p>Ein Onlineshop: Bezahlt wird per Rechnung ($R$), Kreditkarte ($K$) oder Sofortüberweisung ($S$). Eine Bestellung wird zurückgeschickt ($Z$) oder behalten ($B$).</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jeder Frage den passenden Ansatz zu.'
+        titel_links: 'Gesucht'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: 'Anteil der Rechnungsbestellungen, die zurückgeschickt werden', rechts: 'Ast von $R$ nach $Z$' }
+          - { links: 'Anteil der zurückgeschickten Bestellungen, die per Rechnung bezahlt wurden', rechts: 'Pfad $R\to Z$ durch Summe aller $Z$-Pfade' }
+          - { links: 'Anteil der behaltenen Bestellungen, die per Rechnung bezahlt wurden', rechts: 'Pfad $R\to B$ durch Summe aller $B$-Pfade' }
+          - { links: '„Ob eine Bestellung zurückgeschickt wird, ist unabhängig davon, ob sie per Kreditkarte bezahlt wird.“', rechts: 'Ast von $K$ nach $Z$ mit $P(Z)$ vergleichen' }
+        hinweis: 'Ein Anteil innerhalb der Gruppe der ersten Stufe steht am Ast. Ist die Bedingung ein Ereignis der zweiten Stufe, brauchst du Teil durch Ganzes.'
+
+  - phase: mitmachen
+    titel: 'Den Baum vervollständigen und auswerten'
+    text: '<p>Ausgewertet wurden 4 000 Bestellungen. 40 % werden per Rechnung bezahlt, 25 % per Kreditkarte, der Rest per Sofortüberweisung. 20 % der Rechnungsbestellungen werden zurückgeschickt. 70 der 4 000 Bestellungen werden per Sofortüberweisung bezahlt und zurückgeschickt. Insgesamt werden 13 % aller Bestellungen zurückgeschickt. Runde auf vier Nachkommastellen.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'R[0,4](Z[0,2|①] B) K[0,25](Z[②|③] B) S[0,35](Z[④|0,0175] B)'
+    schritte:
+      - typ: eingabe
+        frage: 'Fehlende Werte der $Z$-Pfade. Die ersten beiden Ansätze stehen da.'
+        felder:
+          - { label: '$①=0{,}4\cdot 0{,}2=$', loesung: 0.08 }
+          - { label: '$④=0{,}0175:0{,}35=$', loesung: 0.05 }
+          - { label: '$③=$', loesung: 0.0325 }
+          - { label: '$②=$', loesung: 0.13 }
+        hinweis: '③ ist der Rest der 13 %: $0{,}13-0{,}08-0{,}0175$. Dann rückwärts $②=③:0{,}25$.'
+        zeige: { baum: 'R[0,4](Z[0,2|0,08] B) K[0,25](Z[0,13|0,0325] B) S[0,35](Z[0,05|0,0175] B)' }
+      - typ: eingabe
+        frage: 'Welcher Anteil der zurückgeschickten Bestellungen wurde per Rechnung bezahlt?'
+        felder:
+          - { label: 'Anteil $=$', loesung: 0.6154 }
+        hinweis: 'Teil: Pfad $R\to Z$. Ganzes: alle zurückgeschickten Bestellungen, $P(Z)=0{,}13$.'
+        danach: '<p>$\frac{0{,}08}{0{,}13}\approx 0{,}6154$</p>'
+      - typ: auswahl
+        frage: 'Behauptung: „Ob eine Bestellung zurückgeschickt wird, ist stochastisch unabhängig davon, ob sie per Kreditkarte bezahlt wird.“'
+        optionen:
+          - 'Richtig'
+          - 'Falsch'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Vergleiche den Ast von $K$ nach $Z$ mit dem Gesamtanteil $P(Z)$.'
+        danach: '<p>$P_K(Z)=0{,}13=P(Z)$: Bei Kreditkarte wird genauso oft zurückgeschickt wie insgesamt. Die Behauptung ist richtig.</p>'
+
+  - phase: mitmachen
+    titel: 'Gleichung für den fehlenden Anteil'
+    text: '<p>Eine Bibliothek verleiht Bücher ($B$) und andere Medien ($M$). 30 % der Buchausleihen werden verspätet zurückgegeben ($V$), bei anderen Medien 50 %. Insgesamt werden 36 % aller Ausleihen verspätet zurückgegeben. Gesucht ist der Anteil $x$ der Buchausleihen.</p>'
+    visual:
+      typ: baum_allgemein
+      baum: 'B[x](V[0,3] R) M[1−x](V[0,5] R)'
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Gleichung passt?'
+        optionen:
+          - '$0{,}3x+0{,}5(1-x)=0{,}36$'
+          - '$0{,}3x+0{,}5x=0{,}36$'
+          - '$0{,}3x=0{,}36$'
+        korrekt: 0
+        hinweis: 'Zu $V$ führen zwei Pfade. Der Anteil der anderen Medien ist $1-x$.'
+      - typ: eingabe
+        frage: 'Löse die Gleichung und bestimme dann ohne Vorgabe den Anteil der Bücher an den verspäteten Ausleihen.'
+        felder:
+          - { label: '$x=$', loesung: 0.7, zeige: { baum: 'B[0,7](V[0,3|0,21] R) M[0,3](V[0,5|0,15] R)' } }
+          - { label: '$P_V(B)=$', loesung: 0.5833 }
+        hinweis: '$0{,}5-0{,}2x=0{,}36$ ergibt $x$. Dann Pfad $B\to V$ durch $P(V)=0{,}36$.'
+        danach: '<p>$x=0{,}7$ und $P_V(B)=\frac{0{,}21}{0{,}36}\approx 0{,}5833$</p>'
