@@ -1,54 +1,144 @@
 {
     "fragen": [
         {
-            "frage": "Welche Formel berechnet die Standardabweichung einer diskreten Zufallsgröße?",
-            "antworten": ["\\(\\sigma(X)=\\sqrt{\\sum (x_i-E(X))^2\\cdot P(X=x_i)}\\)", "\\(\\sigma(X)=\\sum x_i\\cdot P(X=x_i)\\)", "\\(\\sigma(X)=\\sum (x_i-E(X))\\)", "\\(\\sigma(X)=\\sqrt{\\sum P(X=x_i)}\\)"],
-            "fehler": ["Formel des Erwartungswerts gewählt", "Abweichungen weder quadriert noch gewichtet", "Nur die Wahrscheinlichkeitssumme unter die Wurzel gesetzt"]
+            "frage": "Welche Formel berechnet den Erwartungswert einer diskreten Zufallsgröße?",
+            "antworten": [
+                "\\(E(X)=\\sum x_i\\cdot P(X=x_i)\\)",
+                "\\(E(X)=\\sum x_i+P(X=x_i)\\)",
+                "\\(E(X)=\\sum P(X=x_i)\\)",
+                "\\(E(X)=\\sqrt{\\sum x_i^2}\\)"
+            ],
+            "fehler": [
+                "Werte und Wahrscheinlichkeiten addiert statt multipliziert",
+                "Nur die stets 1 ergebende Wahrscheinlichkeitssumme gebildet",
+                "Ungewichtete Quadratsumme verwendet"
+            ]
         },
         {
-            "frage": "Welche Kennzahl wird vor der Standardabweichung benötigt?",
-            "antworten": ["Der Erwartungswert", "Der größte mögliche Wert", "Die Anzahl der Werte ohne ihre Wahrscheinlichkeiten", "Nur die kleinste Wahrscheinlichkeit"],
-            "fehler": ["Maximum statt Bezugspunkt der Abweichungen gewählt", "Wahrscheinlichkeitsverteilung ignoriert", "Einzelne Wahrscheinlichkeit statt Erwartungswert gewählt"]
+            "frage": "Es gilt \\(P(X=-1)=0{,}25\\) und \\(P(X=1)=0{,}75\\). Wie groß ist \\(E(X)\\)?",
+            "antworten": [
+                "\\(0{,}5\\)",
+                "\\(1\\)",
+                "\\(-0{,}5\\)",
+                "\\(0\\)"
+            ],
+            "fehler": [
+                "Nur den wahrscheinlicheren Wert übernommen",
+                "Vorzeichen der negativen Ausprägung vertauscht",
+                "Werte ungewichtet gemittelt"
+            ]
+        },
+        {
+            "frage": "Wie wird der Erwartungswert anschaulich beschrieben?",
+            "antworten": [
+                "Als gewichteter Mittelwert der möglichen Werte",
+                "Als größter möglicher Wert",
+                "Als wahrscheinlichster Wert",
+                "Als Summe aller möglichen Werte"
+            ],
+            "fehler": [
+                "Erwartungswert mit Maximum verwechselt",
+                "Erwartungswert mit Modalwert verwechselt",
+                "Wahrscheinlichkeitsgewichtung ausgelassen"
+            ]
+        },
+        {
+            "frage": "Kann der Erwartungswert negativ sein?",
+            "antworten": [
+                "Ja, wenn negative Werte ausreichend stark gewichtet sind",
+                "Nein, Wahrscheinlichkeiten sind nicht negativ",
+                "Nur wenn eine Wahrscheinlichkeit negativ ist",
+                "Nur wenn alle Werte positiv sind"
+            ],
+            "fehler": [
+                "Vorzeichen der Werte mit dem der Wahrscheinlichkeiten verwechselt",
+                "Unzulässige negative Wahrscheinlichkeit vorausgesetzt",
+                "Bedingung für einen negativen Erwartungswert umgekehrt"
+            ]
+        },
+        {
+            "frage": "Die Zufallsgröße \\(X\\) misst einen Gewinn in Euro. Welche Einheit hat \\(E(X)\\)?",
+            "antworten": [
+                "Euro",
+                "Prozent",
+                "Keine Einheit",
+                "Euro zum Quadrat"
+            ],
+            "fehler": [
+                "Wahrscheinlichkeitsangabe mit der Einheit des Werts verwechselt",
+                "Einheit der Zufallsgröße ignoriert",
+                "Einheit der Varianz statt des Erwartungswerts gewählt"
+            ]
+        },
+        {
+            "frage": "Welche Formel berechnet die Standardabweichung einer diskreten Zufallsgröße?",
+            "antworten": [
+                "\\(\\sigma(X)=\\sqrt{\\sum (x_i-E(X))^2\\cdot P(X=x_i)}\\)",
+                "\\(\\sigma(X)=\\sum x_i\\cdot P(X=x_i)\\)",
+                "\\(\\sigma(X)=\\sum (x_i-E(X))\\)",
+                "\\(\\sigma(X)=\\sqrt{\\sum P(X=x_i)}\\)"
+            ],
+            "fehler": [
+                "Formel des Erwartungswerts gewählt",
+                "Abweichungen weder quadriert noch gewichtet",
+                "Nur die Wahrscheinlichkeitssumme unter die Wurzel gesetzt"
+            ]
         },
         {
             "frage": "Es gilt \\(E(X)=2\\) und \\(x_i=3\\). Wie groß ist die Abweichung \\(x_i-E(X)\\)?",
-            "antworten": ["\\(1\\)", "\\(5\\)", "\\(-1\\)", "\\(6\\)"],
-            "fehler": ["Wert und Erwartungswert addiert", "Subtraktionsrichtung vertauscht", "Wert und Erwartungswert multipliziert"]
-        },
-        {
-            "frage": "Es gilt \\(x_i-E(X)=-2\\). Wie groß ist die quadrierte Abweichung?",
-            "antworten": ["\\(4\\)", "\\(-4\\)", "\\(-2\\)", "\\(2\\)"],
-            "fehler": ["Vorzeichen beim Quadrieren beibehalten", "Abweichung nicht quadriert", "Nur das Vorzeichen entfernt"]
+            "antworten": [
+                "\\(1\\)",
+                "\\(5\\)",
+                "\\(-1\\)",
+                "\\(6\\)"
+            ],
+            "fehler": [
+                "Wert und Erwartungswert addiert",
+                "Subtraktionsrichtung vertauscht",
+                "Wert und Erwartungswert multipliziert"
+            ]
         },
         {
             "frage": "Die quadrierte Abweichung ist \\(4\\), die zugehörige Wahrscheinlichkeit \\(0{,}2\\). Welchen Beitrag liefert dieser Wert zur Varianz?",
-            "antworten": ["\\(0{,}8\\)", "\\(4{,}2\\)", "\\(20\\)", "\\(3{,}8\\)"],
-            "fehler": ["Quadrierte Abweichung und Wahrscheinlichkeit addiert", "Durch die Wahrscheinlichkeit geteilt", "Wahrscheinlichkeit subtrahiert"]
-        },
-        {
-            "frage": "Was ergibt die Summe \\(\\sum (x_i-E(X))^2P(X=x_i)\\)?",
-            "antworten": ["Die Varianz \\(\\sigma^2(X)\\)", "Den Erwartungswert \\(E(X)\\)", "Die Standardabweichung \\(\\sigma(X)\\)", "Die Wahrscheinlichkeit \\(1\\)"],
-            "fehler": ["Quadratische Abweichungssumme mit Erwartungswert verwechselt", "Erforderliches Wurzelziehen für die Standardabweichung ausgelassen", "Gewichtete Abweichungssumme mit Wahrscheinlichkeitssumme verwechselt"]
+            "antworten": [
+                "\\(0{,}8\\)",
+                "\\(4{,}2\\)",
+                "\\(20\\)",
+                "\\(3{,}8\\)"
+            ],
+            "fehler": [
+                "Quadrierte Abweichung und Wahrscheinlichkeit addiert",
+                "Durch die Wahrscheinlichkeit geteilt",
+                "Wahrscheinlichkeit subtrahiert"
+            ]
         },
         {
             "frage": "Wie erhält man aus der Varianz die Standardabweichung?",
-            "antworten": ["Durch Wurzelziehen", "Durch Quadrieren", "Durch Verdoppeln", "Durch Subtraktion vom Erwartungswert"],
-            "fehler": ["Umkehrung von Varianz und Standardabweichung vertauscht", "Unbegründeten Faktor verwendet", "Varianz fälschlich mit Erwartungswert verrechnet"]
-        },
-        {
-            "frage": "Die Varianz beträgt \\(0{,}49\\). Wie groß ist die Standardabweichung?",
-            "antworten": ["\\(0{,}7\\)", "\\(0{,}2401\\)", "\\(0{,}49\\)", "\\(1{,}49\\)"],
-            "fehler": ["Varianz quadriert", "Varianz unverändert als Standardabweichung übernommen", "Varianz zu 1 addiert"]
+            "antworten": [
+                "Durch Wurzelziehen",
+                "Durch Quadrieren",
+                "Durch Verdoppeln",
+                "Durch Subtraktion vom Erwartungswert"
+            ],
+            "fehler": [
+                "Umkehrung von Varianz und Standardabweichung vertauscht",
+                "Unbegründeten Faktor verwendet",
+                "Varianz fälschlich mit Erwartungswert verrechnet"
+            ]
         },
         {
             "frage": "Eine Zufallsgröße nimmt sicher den Wert \\(5\\) an. Wie groß ist ihre Standardabweichung?",
-            "antworten": ["\\(0\\)", "\\(5\\)", "\\(25\\)", "\\(1\\)"],
-            "fehler": ["Sicheren Wert mit Streuung verwechselt", "Wert quadriert", "Sichere Wahrscheinlichkeit als Standardabweichung übernommen"]
-        },
-        {
-            "frage": "Welche Aussage ist bei gleichem Erwartungswert richtig?",
-            "antworten": ["Eine größere Standardabweichung bedeutet stärkere Streuung", "Eine größere Standardabweichung bedeutet einen größeren Erwartungswert", "Eine größere Standardabweichung bedeutet gleiche Werte in jedem Versuch", "Die Standardabweichung kann negativ sein"],
-            "fehler": ["Streuung mit Lage verwechselt", "Große Streuung als Konstanz gedeutet", "Nichtnegativität der Standardabweichung verletzt"]
+            "antworten": [
+                "\\(0\\)",
+                "\\(5\\)",
+                "\\(25\\)",
+                "\\(1\\)"
+            ],
+            "fehler": [
+                "Sicheren Wert mit Streuung verwechselt",
+                "Wert quadriert",
+                "Sichere Wahrscheinlichkeit als Standardabweichung übernommen"
+            ]
         }
     ]
 }

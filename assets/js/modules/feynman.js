@@ -4,7 +4,7 @@ import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficienc
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261121-feed-simple";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { answerToSolution, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20260711-speech-textarea-fix";
-import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261205-title-wrap";
+import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261208-vft-komma";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
@@ -15,7 +15,7 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261201-tab-skip";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
-import { treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
+import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
 
 const FY_BEISPIEL_CACHE = new Map();
 const FY_STATE_PREFIX = "feynman-state-v1";
@@ -447,7 +447,9 @@ function buildTaskVisualContext(task) {
       ? buildAbTreeVisualContext(spec)
       : spec.type === "tree-choice"
         ? treeChoiceKontext(spec)
-        : "";
+        : spec.type === "baum"
+          ? baumKontext(spec)
+          : "";
     const rawContext = truncateText(JSON.stringify(spec), 6000);
     return [readableContext, rawContext ? `Rohdaten: ${rawContext}` : ""].filter(Boolean).join("\n\n");
   } catch {

@@ -16,11 +16,11 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { hasVideoForCheck, renderVideoCardForCheck } from "./video.js?v=20261207-player";
-import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261208-baum-allgemein";
-import { renderTrainingCardForCheck } from "./training.js?v=20261207-quoten";
+import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261208-baum";
+import { renderTrainingCardForCheck } from "./training.js?v=20261208-vft-komma";
 import { hasRecallForCheck, renderRecallCardForCheck } from "./recall.js?v=20261207-player";
 import { renderTestCardForCheck } from "./test.js?v=20261207-player";
-import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261206-ggz";
+import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261208-baum";
 
 const STORAGE_KEY = "mathechecks.lernen.v1";
 const COUNTDOWN_SECONDS = 8;

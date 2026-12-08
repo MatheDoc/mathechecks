@@ -16,45 +16,88 @@ permalink: /lernbereiche/stochastik/zufallsgroessen/skript.html
 
 ## Einführung
 
-Ergebnisse von Zufallsexperimenten sind im Allgemeinen keine Zahlen, sondern beliebige Elemente (beim Münzwurfe sind die Ergebnisse z. B. "Kopf" und "Zahl"). Von solchen Ergebnissen können Wahrscheinlichkeiten bestimmt werden, aber keine Kennzahlen wie einen Mittelwert (beim Münzwurf ist die Frage "Welches Ergebnis werfe ich im Durchschnitt?" sinnlos). Dazu ist es nötig, dass wir Ergebnissen Zahlen zuordnen.
+Die Abiturstufe plant für das Schulfest ein Glücksrad. Ein Spiel kostet 2&nbsp;€ Einsatz. Mit der Wahrscheinlichkeit $0{,}5$ landet der Zeiger auf einer Niete, mit $0{,}3$ auf einem Feld, das 2&nbsp;€ auszahlt, und mit $0{,}2$ auf einem Feld, das 5&nbsp;€ auszahlt. Wie viel gewinnt oder verliert man bei einem Spiel?
 
-Eine **Zufallsgröße** $X$ ordnet jedem Ergebnis eines Zufallsexperiment eine reelle Zahl zu. Wir sprechen in der Regel direkt von Werten einer Zufallsgröße $x_1, x_2, \ldots $ und ihren Wahrscheinlichkeiten $P(X=x_1)$, $P(X=x_2)$, $\ldots$. Die Wahrscheinlichkeitsverteilung einer Zufallsgröße stellen wir häufig tabellarisch oder mit Histogrammen dar.
+Die Ergebnisse von Zufallsexperimenten sind im Allgemeinen keine Zahlen, sondern beliebige Elemente (beim Glücksrad z. B. „Niete“ oder „5-€-Feld“, beim Münzwurf „Kopf“ und „Zahl“). Von solchen Ergebnissen können Wahrscheinlichkeiten bestimmt werden, aber keine Kennzahlen wie ein Mittelwert (beim Münzwurf ist die Frage „Welches Ergebnis werfe ich im Durchschnitt?“ sinnlos). Dazu ist es nötig, dass wir den Ergebnissen Zahlen zuordnen.
 
-### Biathlet A
+Eine **Zufallsgröße** $X$ ordnet jedem Ergebnis eines Zufallsexperiments eine reelle Zahl zu. Beim Glücksrad interessiert die Spielenden ihr **Gewinn**, also Auszahlung minus Einsatz: Bei einer Niete ist der Gewinn $0 - 2 = -2$&nbsp;€, beim 2-€-Feld $2 - 2 = 0$&nbsp;€ und beim 5-€-Feld $5 - 2 = 3$&nbsp;€. Wir sprechen in der Regel direkt von den Werten einer Zufallsgröße $x_1, x_2, \ldots$ und ihren Wahrscheinlichkeiten $P(X=x_1)$, $P(X=x_2)$, $\ldots$. Diese **Wahrscheinlichkeitsverteilung** stellen wir häufig als Tabelle oder als Histogramm dar. Für den Gewinn $X_A$ bei diesem Rad (Variante A) gilt:
 
-Ein Biathlet A absolviert eine Schießeinheit mit fünf Schüssen auf Zielscheiben. Die Zufallsgröße $X$ beschreibt die Anzahl der Fehlschüsse. Aus langfristigen Beobachtungen ergeben sich die folgenden Wahrscheinlichkeiten für die möglichen Werte von $X_A$:
+| $x_i$          | $-2$     | $0$      | $3$      |
+| -------------- | -------- | -------- | -------- |
+| $P(X_A = x_i)$ | $0{,}5$  | $0{,}3$  | $0{,}2$  |
 
-|  $x_i$ | $0$      | $1$      | $2$      | $3$      | $4$      | $5$ |
-| ----------------- | -------- | -------- | -------- | -------- | -------- | --- |
-| $P(X_A = x_i)$      | $0{,}03$ | $0{,}33$ | $0{,}57$ | $0{,}03$ | $0{,}04$ | $0$ |
-
-Beispielsweise bedeutet $P(X_A=2)=0{,}57$, dass die Wahrscheinlichkeit, mit der Biathlet A genau zweimal das Ziel verfehlt, 57&nbsp;% beträgt. Das zugehörige Histogramm hat folgende Darstellung:
+Beispielsweise bedeutet $P(X_A=3)=0{,}2$, dass man mit einer Wahrscheinlichkeit von 20&nbsp;% einen Gewinn von 3&nbsp;€ macht. Die Werte einer Zufallsgröße können also negativ sein, und sie müssen nicht in gleichen Abständen liegen. Das zugehörige Histogramm hat folgende Darstellung:
 
 {% include histogramm-allgemein.html
-    x="[0, 1, 2, 3, 4, 5]"
-    y="[0.03, 0.33, 0.57, 0.03, 0.04, 0]"
-    titel="Biathlet A"
+    x="[-2, 0, 3]"
+    y="[0.5, 0.3, 0.2]"
+    titel="Variante A: Gewinn in €"
+    balkenbreite="1"
 %}
 
-### Biathlet B
+## Wahrscheinlichkeitsverteilungen
 
-Die Wahrscheinlichkeitsverteilung sowie das Histogramm eines weiteren Biathleten B könnten wie folgt aussehen:
+Oft ist die Verteilung nicht direkt gegeben, sondern muss aus einem mehrstufigen Zufallsexperiment gewonnen werden.
 
-|  $x_i$ | $0$      | $1$      | $2$      | $3$      | $4$      | $5$      |
-| ----------------- | -------- | -------- | -------- | -------- | -------- | -------- |
-| $P(X_B = x_i)$      | $0{,}37$ | $0{,}16$ | $0{,}18$ | $0{,}08$ | $0{,}09$ | $0{,}12$ |
+### Verteilung aus einem Baumdiagramm aufstellen
+
+Die Abiturstufe überlegt sich für das Glücksrad eine zweite Variante B mit einem Jackpot. Ein Rad mit einem Sternfeld wird zweimal gedreht, bei jeder Drehung landet der Zeiger mit der Wahrscheinlichkeit $0{,}2$ auf dem Stern ($S$). Bei zwei Sternen werden 20&nbsp;€ ausgezahlt, bei genau einem Stern 2,50&nbsp;€, sonst nichts. Der Einsatz beträgt wieder 2&nbsp;€. Gesucht ist die Verteilung des Gewinns $X_B$.
+
+Soll die Wahrscheinlichkeitsverteilung einer Zufallsgröße aufgestellt werden, so benötigen wir
+
+1. die Wahrscheinlichkeiten des zugrunde liegenden Zufallsexperiments (z. B. in Form eines Baumdiagramms) und
+2. eine weitere Information, die jedem Ergebnis eine reelle Zahl zuordnet.
+
+Im Baumdiagramm stehen am Ende jedes Pfades seine Wahrscheinlichkeit und der zugehörige Gewinn:
+
+{% include baumdiagramm-allgemein.html baum="S[0,2](S[0,2|0,04 · 18 €] S̅[0,8|0,16 · 0,50 €]) S̅[0,8](S[0,2|0,16 · 0,50 €] S̅[0,8|0,64 · −2 €])" %}
+
+Beim Aufstellen der Tabelle gehen wir in drei Schritten vor:
+
+- **Werte zuordnen:** Jeder Pfad bekommt den Wert der Zufallsgröße. Hier ist das der Gewinn, also Auszahlung minus Einsatz: $20 - 2 = 18$, $2{,}50 - 2 = 0{,}50$ und $0 - 2 = -2$.
+- **Pfadwahrscheinlichkeiten:** Die Wahrscheinlichkeiten entlang eines Pfades werden multipliziert (Pfadmultiplikationsregel), z. B. $0{,}2 \cdot 0{,}8 = 0{,}16$.
+- **Gleiche Werte zusammenfassen:** „Genau ein Stern“ tritt auf zwei Pfaden auf ($S\overline{S}$ und $\overline{S}S$). In der Tabelle steht jeder Wert nur einmal, die Wahrscheinlichkeiten dieser Pfade werden addiert (Pfadadditionsregel): $0{,}16 + 0{,}16 = 0{,}32$.
+
+| $x_i$          | $-2$      | $0{,}5$   | $18$      |
+| -------------- | --------- | --------- | --------- |
+| $P(X_B = x_i)$ | $0{,}64$  | $0{,}32$  | $0{,}04$  |
+
+Zur Kontrolle muss die Summe aller Wahrscheinlichkeiten $1$ ergeben: $0{,}64 + 0{,}32 + 0{,}04 = 1$. Das Histogramm zeigt, wie anders Variante B aufgebaut ist: Meist verliert man den Einsatz, selten gibt es einen großen Gewinn.
 
 {% include histogramm-allgemein.html
-    x="[0, 1, 2, 3, 4, 5]"
-    y="[0.37, 0.16, 0.18, 0.08, 0.09, 0.12]"
-    titel="Biathlet B"
+    x="[-2, 0.5, 18]"
+    y="[0.64, 0.32, 0.04]"
+    titel="Variante B: Gewinn in €"
+    balkenbreite="1"
 %}
 
-## Kenzahlen
+Typische Fehler:
 
-### Der Erwartungswert
+- „In die Tabelle gehört die Auszahlung.“ Stimmt das? Nein, wenn nach dem Gewinn gefragt ist. Dann muss der Einsatz abgezogen werden. Bei wirtschaftlichen Aufgaben gilt dasselbe: Der Deckungsbeitrag ist Erlös minus variable Kosten, Ausschuss hat daher einen negativen Deckungsbeitrag.
+- Derselbe Wert steht zweimal in der Tabelle. Pfade mit gleichem Wert werden zu einer Spalte zusammengefasst.
+- Die Summe der Wahrscheinlichkeiten ist nicht $1$. Dann fehlt ein Pfad oder es wurde falsch multipliziert.
 
-Wie lässt sich nun feststellen, welcher Biathlet der treffsicherere ist? Um dies zu entscheiden, können wir die Werte der Zufallsgröße unter Berücksichtigung ihrer Wahrscheinlichkeiten zusammenfassen. Dazu verwenden wir den **Erwartungswert**. Er gibt uns den Wert, den wir im Mittel erwarten können, wenn ein Zufallsexperiment sehr oft wiederholt wird.
+{% include check-anker.html nummer="1" %}
+
+## Kennzahlen
+
+Welche Variante des Glücksrads ist für die Spielenden günstiger, welche für die Stufe? Um das zu beurteilen, fassen wir eine Verteilung in Kennzahlen zusammen.
+
+### Erwartungswert und Standardabweichung berechnen
+
+Für den Gewinn (in €) beim Glücksrad der Abiturstufe gilt bei Variante A (einmal drehen)
+
+| $x_i$          | $-2$     | $0$      | $3$      |
+| -------------- | -------- | -------- | -------- |
+| $P(X_A = x_i)$ | $0{,}5$  | $0{,}3$  | $0{,}2$  |
+
+und bei Variante B (zweimal drehen, Jackpot):
+
+| $x_i$          | $-2$      | $0{,}5$   | $18$      |
+| -------------- | --------- | --------- | --------- |
+| $P(X_B = x_i)$ | $0{,}64$  | $0{,}32$  | $0{,}04$  |
+
+Wie lässt sich nun feststellen, welche Variante günstiger ist? Um dies zu entscheiden, können wir die Werte der Zufallsgröße unter Berücksichtigung ihrer Wahrscheinlichkeiten zusammenfassen. Dazu verwenden wir den **Erwartungswert**. Er gibt uns den Wert, den wir im Mittel erwarten können, wenn ein Zufallsexperiment sehr oft wiederholt wird.
 
 Der Erwartungswert einer (diskreten) Zufallsgröße $X$ ergibt sich aus der Summe der Produkte der einzelnen Werte $x_i$ mit ihren jeweiligen Wahrscheinlichkeiten $P(X = x_i)$:
 
@@ -67,40 +110,20 @@ $$
 
 In der Statistik, in der Wahrscheinlichkeiten häufig als relative Häufigkeiten interpretiert werden, entspricht der Erwartungswert dem **gewichteten arithmetischen Mittel**. Das bedeutet: Häufigere (wahrscheinlichere) Werte fließen stärker in den Mittelwert ein als seltenere.
 
-### Der Erwartungswert von Biathlet A
+Für das Glücksrad ergibt sich:
 
 $$
 \begin{align*}
-E(X_A) &= 0 \cdot 0{,}03 + 1 \cdot 0{,}33 + 2 \cdot 0{,}57 + 3 \cdot 0{,}03 + 4 \cdot 0{,}04 + 5 \cdot 0 \\
-&= 0 + 0{,}33 + 1{,}14 + 0{,}09 + 0{,}16 + 0 \\
-&= 1{,}72
+E(X_A) &= (-2) \cdot 0{,}5 + 0 \cdot 0{,}3 + 3 \cdot 0{,}2 = -0{,}4 \\
+E(X_B) &= (-2) \cdot 0{,}64 + 0{,}5 \cdot 0{,}32 + 18 \cdot 0{,}04 = -0{,}4
 \end{align*}
 $$
 
-Der Erwartungswert beträgt also $1{,}72$. Das bedeutet: Biathlet A verfehlt im Mittel etwa $1{,}72$-mal das Ziel.
+Die Stufe hat beide Varianten so geplant, dass die Erwartungswerte gleich sind. Wären sie unterschiedlich, hätten wir bereits eine Entscheidungsgrundlage. So aber brauchen wir eine weitere Kennzahl.
 
-### Der Erwartungswert von Biathlet B
+Wie lassen sich die Varianten noch unterscheiden? Im Mittel erwarten wir denselben Gewinn. Hilfreich könnte es jedoch sein, festzustellen, wie stark die Werte schwanken. Anhand der Histogramme erkennen wir, dass bei Variante B die Werte deutlich stärker schwanken: Bei A liegen alle Gewinne zwischen $-2$&nbsp;€ und $3$&nbsp;€, bei B liegt der Jackpot mit $18$&nbsp;€ weit vom Erwartungswert entfernt.
 
-$$
-\begin{align*}
-E(X_B) &= 0 \cdot 0{,}37 + 1 \cdot 0{,}16 + 2 \cdot 0{,}18 + 3 \cdot 0{,}08 + 4 \cdot 0{,}09 + 5 \cdot 0{,}12 \\
-&= 0 + 0{,}16 + 0{,}36 + 0{,}24 + 0{,}36 + 0{,}60 \\
-&= 1{,}72
-\end{align*}
-$$
-
-Der Erwartungswert für Biathlet B beträgt also $1{,}72$. Auch Biathlet B verfehlt im Mittel etwa $1{,}72$-mal das Ziel .
-
-Wären die Erwartungswerte der beiden Biathleten unterschiedlich gewesen, hätten wir eine fundierte Entscheidungsgrundlage gehabt, um zu entscheiden, welcher der treffsicherere Biathlet ist.
-
-{% include check-anker.html nummer="1" %}
-
-
-## Die Standardabweichung
-
-Wie lassen sich die Werte der Biathleten noch unterscheiden? Im Mittel erwarten wir die gleiche Anzahl an Fehlschüssen. Hilfreich könnte es jedoch sein, festzustellen, wie stark die Werte schwanken. Anhand der Histogramme erkennen wir, dass bei Biathlet B die Werte deutlich stärker schwanken: Biathlet A hat fast immer nur 1 oder 2 Fehlschüsse, während Biathlet B eine größere Bandbreite an möglichen Fehlschüssen aufweist.
-
-Wir suchen nun eine Kennzahl, mit der wir genau messen können, wie stark eine Zufallsgröße von ihrem Erwartungswert abweicht. Die grundlegende Idee ist es, die Summe der quadrierten, mit den Wahrscheinlichkeiten gewichteten Abweichungen vom Erwartungswert zu betrachten und anschließend die Wurzel zu ziehen. Diese Kennzahl nennen wir **Standardabweichung** $\sigma(X)$ (lies: Sigma von X):
+Wir suchen nun eine Kennzahl, mit der wir messen können, wie stark eine Zufallsgröße von ihrem Erwartungswert abweicht. Die grundlegende Idee ist es, die Summe der quadrierten, mit den Wahrscheinlichkeiten gewichteten Abweichungen vom Erwartungswert zu betrachten und anschließend die Wurzel zu ziehen. Diese Kennzahl nennen wir **Standardabweichung** $\sigma(X)$ (lies: Sigma von X):
 
 $$
 \begin{align*}
@@ -109,210 +132,118 @@ $$
 \end{align*}
 $$
 
-Auch der Ausdruck unter der Wurzel eignet sich, die Schwankungen zu messen. Er wird **Varianz** genannt und mit $\sigma^2$ bezeichnet.
+Auch der Ausdruck unter der Wurzel eignet sich, die Schwankungen zu messen. Er wird **Varianz** genannt und mit $\sigma^2$ bezeichnet. Weil quadriert wird, hat die Varianz die Einheit €²; erst die Wurzel liefert wieder eine Größe in €.
 
-### Die Standardabweichung von Biathlet A
-
-Der Erwartungswert ist bekanntlich $E(X_A) = 1{,}72$. Wir berechnen zunächst die Varianz:
+Für das Glücksrad erhalten wir:
 
 $$
 \begin{align*}
-\sigma^2(X_A) &= (0 - 1{,}72)^2 \cdot 0{,}03 + (1 - 1{,}72)^2 \cdot 0{,}33 + (2 - 1{,}72)^2 \cdot 0{,}57 + (3 - 1{,}72)^2 \cdot 0{,}03 + (4 - 1{,}72)^2 \cdot 0{,}04 + (5 - 1{,}72)^2 \cdot 0 \\
-&= (2{,}9584) \cdot 0{,}03 + (0{,}5184) \cdot 0{,}33 + (0{,}0784) \cdot 0{,}57 + (1{,}6384) \cdot 0{,}03 + (5{,}1984) \cdot 0{,}04 + (10{,}7584) \cdot 0 \\
-&= 0{,}088752 + 0{,}171072 + 0{,}044688 + 0{,}049152 + 0{,}207936 + 0 \\
-&= 0{,}5616
+\sigma(X_A) &= \sqrt{(-2+0{,}4)^2 \cdot 0{,}5 + (0+0{,}4)^2 \cdot 0{,}3 + (3+0{,}4)^2 \cdot 0{,}2} = \sqrt{3{,}64} \approx 1{,}91 \\
+\sigma(X_B) &= \sqrt{(-2+0{,}4)^2 \cdot 0{,}64 + (0{,}5+0{,}4)^2 \cdot 0{,}32 + (18+0{,}4)^2 \cdot 0{,}04} = \sqrt{15{,}44} \approx 3{,}93
 \end{align*}
 $$
 
-Die Varianz beträgt also $0{,}5616$.
+Die Gewinne schwanken bei Variante B also etwa doppelt so stark um den Erwartungswert wie bei Variante A.
 
-Nun ziehen wir die Wurzel, um die Standardabweichung zu erhalten:
+Typische Fehler:
 
-$$
-\sigma(X_A) = \sqrt{0{,}5616} \approx 0{,}75
-$$
-
-Die Standardabweichung von Biathlet A beträgt also ungefähr $0{,}75$.
-
-### Die Standardabweichung von Biathlet B
-
-Auch hier beträgt der Erwartungswert $E(X_B) = 1{,}72$. Wir berechnen zunächst die Varianz:
-
-$$
-\begin{align*}
-\sigma^2(X_B) &= (0 - 1{,}72)^2 \cdot 0{,}37 + (1 - 1{,}72)^2 \cdot 0{,}16 + (2 - 1{,}72)^2 \cdot 0{,}18  + (3 - 1{,}72)^2 \cdot 0{,}08 + (4 - 1{,}72)^2 \cdot 0{,}09 + (5 - 1{,}72)^2 \cdot 0{,}12 \\
-&= 2{,}9584 \cdot 0{,}37 + 0{,}5184 \cdot 0{,}16 + 0{,}0784 \cdot 0{,}18 + 1{,}6384 \cdot 0{,}08 + 5{,}1984 \cdot 0{,}09 + 10{,}7584 \cdot 0{,}12 \\
-&= 1{,}094608 + 0{,}082944 + 0{,}014112 + 0{,}131072 + 0{,}467856 + 1{,}291008 \\
-&= 3{,}0816
-\end{align*}
-$$
-
-Nun ziehen wir die Wurzel, um die Standardabweichung zu berechnen:
-
-$$
-\sigma(X_B) = \sqrt{3{,}0816} \approx 1{,}76
-$$
-
-Die Standardabweichung von Biathlet B beträgt also ungefähr $1{,}76$. Die Anzahl der Fehlschüsse schwankt hier also stärker um den Erwartungswert als bei Biathlet A.
+- Bei negativem Erwartungswert wird aus $x_i - E(X)$ ein „Minus minus“: $-2 - (-0{,}4) = -1{,}6$.
+- Ohne Quadrat heben sich positive und negative Abweichungen auf, die Summe ist immer $0$.
+- Ohne Wurzel erhält man nur die Varianz.
 
 {% include check-anker.html nummer="2" %}
 
+### Kennzahlen im Sachzusammenhang deuten
 
-## Interpretationen
+Für den Gewinn beim Glücksrad der Abiturstufe gilt $E(X_A) = E(X_B) = -0{,}4$ sowie $\sigma(X_A) \approx 1{,}91$ und $\sigma(X_B) \approx 3{,}93$, jeweils in €. Variante B ist die Variante mit dem seltenen Jackpot.
 
-### Vergleich der Biathleten A und B
+**Erwartungswert:** Der Erwartungswert ist ein Durchschnitt auf lange Sicht. Bei beiden Varianten verliert man im Mittel $0{,}40$&nbsp;€ pro Spiel. „Bei jedem Spiel verliert man $0{,}40$&nbsp;€.“ Stimmt das? Nein, dieser Betrag kommt in keinem einzelnen Spiel vor; der Erwartungswert muss kein möglicher Wert der Zufallsgröße sein.
 
-Die Erwartungswerte der beiden Biathleten sind gleich: $E(X_A)=1,72$ und $E(X_B)=1,72$. Das bedeutet, dass sie im Mittel die gleiche Anzahl an Fehlschüssen haben.
+Was die Spielenden im Mittel verlieren, nimmt die Stufe im Mittel ein: $0{,}40$&nbsp;€ pro Spiel. Bei $500$ Spielen erwartet die Stufe also etwa $500 \cdot 0{,}40 = 200$&nbsp;€ Einnahmen. Ein Spiel heißt **fair**, wenn der Erwartungswert des Gewinns $0$ ist, die Auszahlung also im Mittel genau dem Einsatz entspricht. Das Glücksrad ist nicht fair, es begünstigt die Stufe. Ebenso beurteilt man wirtschaftliche Entscheidungen: Eine Maßnahme lohnt sich im Mittel, wenn der Erwartungswert des Gewinns (bzw. des Deckungsbeitrags) positiv ist.
 
-Die Standardabweichungen entscheiden sich allerdings deutlich: $\sigma(X_A) \approx 0{,}75$ und $\sigma(X_B) \approx 1{,}76$. Eine präzise Interpretation der Standardabweichungen ist an dieser Stelle nicht unmittelbar möglich. Vereinfacht gesagt, liegt ein Großteil der Werte in einem Intervall von etwa einer Standardabweichung um den Erwartungswert. Dieses Intervall umfasst also die „häufigen“ Werte der Zufallsgröße.
+**Standardabweichung:** Eine präzise Interpretation der Standardabweichung ist an dieser Stelle nicht unmittelbar möglich. Vereinfacht gesagt, liegt ein Großteil der Werte in einem Intervall von etwa einer Standardabweichung um den Erwartungswert. Dieses Intervall umfasst also die „gewöhnlichen“ Werte der Zufallsgröße.
 
-Für Biathlet A gilt:
-
-$$
-\begin{align*}
-E(X_A) - \sigma(X_A) &\approx 1{,}72 - 0{,}75 = 0{,}97 \\
-E(X_A) + \sigma(X_A) &\approx 1{,}72 + 0{,}75 = 2{,}47
-\end{align*}
-$$
-
-Das bedeutet, dass die Anzahl der Fehlschüsse bei A meistens zwischen 1 und 2 liegt.
-
-Für Biathlet B gilt:
+Für Variante A gilt:
 
 $$
 \begin{align*}
-E(X_B) - \sigma(X_B) &\approx 1{,}72 - 1{,}76 = -0{,}04 \\
-E(X_B) + \sigma(X_B) &\approx 1{,}72 + 1{,}76 = 3{,}48
+E(X_A) - \sigma(X_A) &\approx -0{,}4 - 1{,}91 = -2{,}31 \\
+E(X_A) + \sigma(X_A) &\approx -0{,}4 + 1{,}91 = 1{,}51
 \end{align*}
 $$
 
-Biathlet B hat also häufig 0 bis 3 Fehlschüsse.
+Für Variante B gilt:
 
-Welcher Biathlet ist nun der "Bessere"? Diese Frage lässt sich nicht pauschal beantworten. Zunächst haben wir festgestellt, dass die Erwartungswerte der beiden Biathleten gleich sind, was bedeutet, dass sie im Mittel gleich viele Fehlschüsse erzielen. Allerdings zeigt die Standardabweichung, dass die Fehlschüsse bei Biathlet B stärker schwanken als bei Biathlet A.
+$$
+\begin{align*}
+E(X_B) - \sigma(X_B) &\approx -0{,}4 - 3{,}93 = -4{,}33 \\
+E(X_B) + \sigma(X_B) &\approx -0{,}4 + 3{,}93 = 3{,}53
+\end{align*}
+$$
 
-Die Entscheidung, welcher Biathlet der "Bessere" ist, hängt letztlich von der Präferenz des Entscheiders ab. Biathlet A ist konstanter, während Biathlet B mehr Schwankungen aufweist. Dies könnte in verschiedenen Kontexten unterschiedliche Bedeutung haben:
+Bei A liegen die Gewinne $-2$&nbsp;€ und $0$&nbsp;€ im Intervall, der Gewinn von $3$&nbsp;€ liegt außerhalb. Bei B liegt der Jackpot mit $18$&nbsp;€ sehr weit außerhalb des Intervalls, er ist ein ausgesprochen ungewöhnlicher Wert.
 
-- In einem Qualifikationslauf, bei dem es vor allem darauf ankommt, eine bestimmte Zeit zu erreichen oder eine konstante Leistung zu zeigen, könnte Biathlet A bevorzugt werden, da er weniger Risiken eingeht und seine Fehlschüsse stabiler sind.
-- In einem Finalrennen, bei dem der erste Platz das Ziel ist und möglicherweise ein höheres Risiko erforderlich ist, könnte Biathlet B die bessere Wahl sein. Wenn die Schwankungen in die richtige Richtung ausschlagen, ist der erste Platz wahrscheinlicher.
+Welche Variante ist nun die „bessere“? Diese Frage lässt sich nicht pauschal beantworten. Die Erwartungswerte sind gleich, die Spielenden verlieren also im Mittel gleich viel. Die Standardabweichung zeigt aber, dass die Gewinne bei Variante B stärker schwanken als bei Variante A. Das kann je nach Blickwinkel unterschiedliche Bedeutung haben:
 
-Letztlich hängt die Entscheidung davon ab, ob der Fokus auf Konstanz oder auf der Fähigkeit liegt, auch in schwierigen Situationen hohe Leistungen zu bringen.
+- Wer vorsichtig spielt, wählt eher A: Man bekommt öfter etwas zurück und weiß ungefähr, worauf man sich einlässt.
+- Wer auf einen großen Gewinn hofft, wählt eher B: Der Jackpot ist zwar selten, aber er macht das Spiel spannend.
+- Für die Stufe ist A planbarer. B lockt vielleicht mehr Menschen an, birgt aber ein Risiko: Gibt es an einem Nachmittag zufällig mehrere Jackpots, schrumpfen die Einnahmen stark.
 
-### Allgemeine Situationen
+Letztlich hängt die Entscheidung davon ab, ob der Fokus auf Planbarkeit oder auf der Chance auf einen hohen Gewinn liegt.
 
 In vielen Anwendungssituationen ist eine kleine Standardabweichung vorteilhaft, weil sie weniger Unsicherheit bedeutet. So ist es für die meisten Menschen vorteilhaft, monatlich in etwa die gleichen Einnahmen und Ausgaben zu haben, da sie dadurch mehr Planungssicherheit gewinnen. Das Gleiche gilt für Unternehmen oder Regierungen, die ebenfalls von stabilen Einnahmen und Ausgaben profitieren, um langfristig erfolgreich agieren zu können.
 
 {% include check-anker.html nummer="3" %}
 
+## Verteilungen vervollständigen
 
+Häufig stehen wir vor der Aufgabe, eine teilweise gegebene Verteilung so zu vervollständigen, dass der Erwartungswert einen gewünschten Wert annimmt.
 
+### Einen fehlenden Wert bestimmen
 
-<!--
-#### Exkurs: Die Bedeutung der Standardabweichung
+Beim Glücksrad der Abiturstufe wird bei Variante B ein Rad mit Sternfeld zweimal gedreht; der Einsatz beträgt 2&nbsp;€, bei genau einem Stern werden 2,50&nbsp;€ ausgezahlt. Die Stufe möchte die Auszahlung $a$ für zwei Sterne neu festlegen: Pro Spiel will sie im Mittel $0{,}60$&nbsp;€ einnehmen. Für den Gewinn $X$ der Spielenden gilt dann:
 
-Dazu wechseln wir einmal die Perspektive: Statistik und ohne Gewichtung mit Wahrscheinlichkeiten. Dann haben wir folgendes Setting:
-Beobachtungswerte $x_1, x_2, \ldots x_n$: Dem Erwartungswert entpsriht hier das airthnetische Mittel. (An dieser Stelle könnte man im übrigen grundsätzlich fragen, ob das arithmetische Mittel ok ist)
-Frage: Wie messen wir die Abweichung vom airthmwtschen Mittel. Wir betrachten folgende 3 Möglchkeiten
+| $x_i$        | $-2$     | $0{,}5$   | $a-2$     |
+| ------------ | -------- | --------- | --------- |
+| $P(X = x_i)$ | $y$      | $0{,}32$  | $0{,}04$  |
 
-1. absolute Abweichung
-2. quadraitsche Abweichung
-3. Abweochugnen höheren ORdnung
+Fehlt eine Wahrscheinlichkeit wie hier $y$ für „kein Stern“, folgt sie aus der Bedingung, dass die Summe aller Wahrscheinlichkeiten $1$ ist: $y = 1 - 0{,}32 - 0{,}04 = 0{,}64$.
 
-1. wird durch den MEdian minimeirt
-2. Nur die quarstische Abweichung wurd durch das arithmwitsche Mittel minimiert.
-3. andere KEnnahlen
-
-WEnn wir also wollen, das unser abweichungsmaß beim arithmetischen mittel den kleinsten wert annimmt, so landen wir bei der standaabweichung. Historisch gibt es einen spektakulären Efolgt: Gauss hat mit Hilfe der quadratischen Abweichugnen einen Planten entdeckt.
-
-Absolute Abweichung
-Wir betrachten die Standardabweichng zunächst ohne den Erwartungswert als eine Funktion in Abhängigkeit von $x$
-$$
-f(x)=\sqrt{\frac{1}{n} \sum_{i=1}^{n} (x_i - x)^2}
-$$
-Durch eine REchnung lässt sich zeigen, dass $f$ für
--->
-
-## Aufstellen von Verteilungen
-
-Soll die Wahrscheinlichkeitsverteilungen einer Zufallsgröße aufgestellt werden, so benötigen wir
-
-1. die Wahrscheinlichkeiten des zugrunde liegenden Zufallsexperiments (z. B. in Form eines Baumdiagramms) und
-2. eine weitere Information, die jedem Ergebnis eine reelle Zahl zuordnet.
-
-Zur übersichtlichen Darstellung kann im Anschluss das Histogramm einer Zufallsgröße erstellt werden.
-
-### Beispiel: Elektronikfachmarkt
-
-Für eine statistische Untersuchung in einem großen Elektronikfachmarkt wurden Aufzeichnungen über die Verkäufe von Laptops mit Windows- bzw. macOS-Betriebssystem geführt. Zusätzlich wurden drei Gerätekategorien erfasst: Einsteigergeräte (E), Mittelklassegeräte (M) und Premiumgeräte (P). Der Sachverhalt ist in folgendem Baumdiagramm dargestellt:
-
-<img src="Elektronikfachmarkt-baumdiagramm.png" alt="Baumdiagramm Elektronikfachmarkt" class="diagramm">
-
-Der Gewinn bei Windows-Geräten beträgt unabhängig von der Gerätekategorie 180&nbsp;€ pro Stück. Bei macOS-Geräten beläuft sich der Gewinn auf 130&nbsp;€ für Einsteigergeräte, 210&nbsp;€ für Mittelklassegeräte und 290 € für Premiumgeräte.
-
-Wie lautet die Wahrscheinlichkeitsverteilung der Zufallsgröße, die den Gewinn pro Laptop angibt?
-
-Zunächst berechnen wir $P(\\{W\\})=0{,}04+0{,}35+0{,}06=0{,}45$. Wir erhalten:
-
-|$x_i$|$180$|$130$|$210$|$290$|
-|-----|-----|-----|-----|-----|
-|$P(X = x_i)$|$0{,}45 $|$0{,}16$|$0{,}35$|$0{,}04$|
-
-Wie sieht das Histogramm der Zufallsgröße aus?
-
-<img src="Elektronikfachmarkt-histogramm.png" alt="Histogramm Elektronikfachmarkt" class="diagramm">
-
-Wie hoch ist der erwartete Gewinn pro Laptop? Und wie hoch ist der Gesamtgewinn bei 80.000 verkauften Laptops?
-
-Wir berechnen den Erwartungswert:
+Die Bedingung an den Erwartungswert wird zu einer Gleichung. Was die Stufe einnimmt, verlieren die Spielenden, also muss $E(X) = -0{,}6$ gelten:
 
 $$
-\begin{align*}
-E(X) &= 180 \cdot 0{,}45 + 130 \cdot 0{,}16 + 210 \cdot 0{,}35 + 290 \cdot 0{,}04 \\ &= 81 + 20{,}8 + 73{,}5 + 11{,}6 \\ &= 186{,}9.
-\end{align*}
+(-2) \cdot 0{,}64 + 0{,}5 \cdot 0{,}32 + (a-2) \cdot 0{,}04 = -0{,}6
 $$
 
-Der Gesamtgewinn beträgt dann $186{,}9 \\cdot 80.000 = 14.952.000$ €.
+Die Gleichung ist linear in $a$ und liefert $a = 15$. Bei zwei Sternen dürfen also nur noch 15&nbsp;€ ausgezahlt werden. Soll das Spiel dagegen fair sein, ist $E(X) = 0$ zu setzen; das ergibt $a = 30$.
 
+Typische Fehler:
 
-### Beispiel: Lern-Apps
-
-Es wurden 2.000 Schülerinnen und Schülern befragt, welche Versionen von Lern-Apps sie nutzen: Starter-Versionen (S), Pro-Versionen (P) oder keine Lern-Apps (k). Außerdem wurde untersucht, ob sie die Apps zur Unterhaltung (U) oder zur Vorbereitung auf Prüfungen (V) verwenden. Der Sachverhalt ist in folgendem Baumdiagramm dargestellt:
-
-<img src="Lernapp-baumdiagramm.png" alt="Baumdiagramm Lernapp" class="diagramm">
-
-Jugendliche, die mit Pro-Versionen von Lern-Apps gezielt für Prüfungen gelernt haben, erreichen in der Abiturprüfung im Durchschnitt 11,3 Punkte. Diejenigen, die mit Starter-Versionen gezielt gelernt haben, erzielen im Mittel 10,4 Punkte, jene, die Lern-Apps zur Unterhaltung nutzen, 9,1 Punkte. Jugendliche ohne Nutzung von Lern-Apps erreichen durchschnittlich 7,3 Punkte.
-
-Wie lautet die Wahrscheinlichkeitsverteilung der Zufallsgröße, die die Punkte in der Abiturprüfung angibt?
-
-Die Wahrscheinlichkeit, dass ein Jugendlicher Lern-Apps nur zur Unterhaltung nutzt beträgt $0{,}357+0{,}048=0{,}405.$ Wir erhalten:
-
-| $x_i$ | $11{,}3$ | $10{,}4$ | $9{,}1$ | $ 7{,}3 $ |
-| ----- | -------- | -------- | ------- | --------- |
-|$ P(X = x_i) $|$ 0{,}112 $|$ 0{,}243 $|$ 0{,}405 $|$ 0{,}24 $|
-
-Wie sieht das Histogramm der Zufallsgröße aus?
-
-<img src="Lernapp-histogramm.png" alt="Histogramm Lernapp" class="diagramm">
-
-Wie viele Punkte erreichen Jugendliche in der Abiturprüfung im langfristigen Mittel?
-
-Wir berechnen den Erwartungswert:
-$$
-\begin{align*}
-E(X) &= 11{,}3 \cdot 0{,}112 + 10{,}4 \cdot 0{,}243 + 9{,}1 \cdot 0{,}405 + 7{,}3 \cdot 0{,}24 \\
-&= 1{,}2656 + 2{,}5272 + 3{,}6855 + 1{,}752 \\
-&= 9{,}2303
-\end{align*}
- $$
-
-## Vervollständigen von Verteilungen
-
-Häufig stehen wir vor der Aufgabe, eine teilweise gegebene Verteilung zu vervollständigen.
+- Das Vorzeichen der Bedingung: Nimmt die Stufe $0{,}60$&nbsp;€ ein, ist der Erwartungswert des Gewinns der Spielenden $-0{,}6$, nicht $+0{,}6$.
+- Die Unbekannte steckt oft in mehreren Werten. Ist z. B. der Einsatz $e$ gesucht, lauten die Gewinne $-e$, $2{,}5-e$ und $20-e$. Die Erwartungswertgleichung bleibt trotzdem eine lineare Gleichung mit einer Unbekannten. Ebenso bei einem Verkaufspreis $p$, wenn B-Ware für $0{,}7p$ verkauft wird.
 
 {% include check-anker.html nummer="4" %}
 
+### Zwei fehlende Wahrscheinlichkeiten bestimmen
+
+Für das Glücksrad der Abiturstufe (Einsatz 2&nbsp;€) wird ein neues Rad geplant. Es soll Auszahlungen $Y$ von 0&nbsp;€, 2&nbsp;€, 5&nbsp;€ und 10&nbsp;€ geben. Die Nieten sollen $55$&nbsp;% des Rades ausmachen, das 10-€-Feld $5$&nbsp;%. Wie groß müssen die Felder für 2&nbsp;€ und 5&nbsp;€ sein, damit die Stufe weiterhin im Mittel $0{,}40$&nbsp;€ pro Spiel einnimmt?
+
+Hier ist es bequemer, mit der Auszahlung $Y$ statt mit dem Gewinn zu rechnen. Nimmt die Stufe im Mittel $0{,}40$&nbsp;€ ein, beträgt die mittlere Auszahlung $E(Y) = 2 - 0{,}4 = 1{,}6$.
+
+| $y_i$        | $0$       | $2$  | $5$  | $10$      |
+| ------------ | --------- | ---- | ---- | --------- |
+| $P(Y = y_i)$ | $0{,}55$  | $x$  | $z$  | $0{,}05$  |
+
+Mit zwei Unbekannten brauchen wir zwei Gleichungen:
+
+1. Die Summe der Wahrscheinlichkeiten ist $1$: $\quad 0{,}55 + x + z + 0{,}05 = 1$
+2. Der Erwartungswert ist vorgegeben: $\quad 0 \cdot 0{,}55 + 2x + 5z + 10 \cdot 0{,}05 = 1{,}6$
+
+Vereinfacht ergibt sich das lineare Gleichungssystem $x + z = 0{,}4$ und $2x + 5z = 1{,}1$ mit der Lösung $x = 0{,}3$ und $z = 0{,}1$. Das 2-€-Feld muss also $30$&nbsp;% und das 5-€-Feld $10$&nbsp;% des Rades ausmachen.
+
+Typische Fehler:
+
+- Nur die Erwartungswertgleichung aufstellen: Eine Gleichung reicht für zwei Unbekannte nicht.
+- Eine Unbekannte beim Wert $0$: Der Summand $0 \cdot P(Y=0)$ fällt im Erwartungswert weg. Fehlt diese Wahrscheinlichkeit, liefert die Erwartungswertgleichung die andere Unbekannte direkt.
+
 {% include check-anker.html nummer="5" %}
-
-
-
-
-

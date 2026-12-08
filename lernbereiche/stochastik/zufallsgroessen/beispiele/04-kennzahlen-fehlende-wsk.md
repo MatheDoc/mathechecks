@@ -2,33 +2,36 @@
 layout: null
 permalink: /lernbereiche/stochastik/zufallsgroessen/beispiele/04-kennzahlen-fehlende-wsk.html
 ---
-Die Wahrscheinlichkeitsverteilung laute
 
-| $x_i$        | $-5$     | $x$      | $0$      | $1$      | $4$     |
-| ------------ | -------- | -------- | -------- | -------- | ------- |
-| $P(X = x_i)$ | $0{,}05$ | $0{,}39$ | $0{,}37$ | $y$ | $0{,}1$ |
+Bei einer Losbude kostet ein Los 1&nbsp;€. Ausgezahlt werden nichts (Niete), 2&nbsp;€, 5&nbsp;€ oder ein Hauptgewinn $a$ (in €). Die Zufallsgröße $X$ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €:
 
-Außerdem ist bekannt, dass $E(X)=-0{,}93$.
+| $x_i$        | $-1$ | $1$     | $4$      | $a-1$    |
+| ------------ | ---- | ------- | -------- | -------- |
+| $P(X = x_i)$ | $y$  | $0{,}2$ | $0{,}04$ | $0{,}01$ |
 
-Um $y$ zu berechnen, verwenden wir die Tatsache, dass die Summe der Wahrscheinlichkeiten 1 ergeben muss. Daher ist
+Bestimme die Wahrscheinlichkeit $y$ für eine Niete und den Hauptgewinn $a$ so, dass der Betreiber pro Los im Mittel 0,25&nbsp;€ einnimmt.
 
-$$
-y=1 - (0{,}05 + 0{,}39 + 0{,}37 + 0{,}1) = 0{,}09.
-$$
-
-Um $x$ zu berechnen, verwenden wir die Definition des Erwartungswerts:
+**Fehlende Wahrscheinlichkeit:** Die Summe aller Wahrscheinlichkeiten ist $1$:
 
 $$
--0{,}93 = (-5 \cdot 0{,}05) + (x \cdot 0{,}39) + (0\cdot 0{,}37)  + (1 \cdot 0{,}09) + (4 \cdot 0{,}10)
+y = 1 - (0{,}2 + 0{,}04 + 0{,}01) = 0{,}75
 $$
 
-Diese Gleichung können wir nach $x$ auflösen
+**Bedingung als Gleichung:** Was der Betreiber einnimmt, verlieren die Spielenden. Also muss $E(X) = -0{,}25$ gelten:
+
+$$
+(-1) \cdot 0{,}75 + 1 \cdot 0{,}2 + 4 \cdot 0{,}04 + (a-1) \cdot 0{,}01 = -0{,}25
+$$
+
+**Nach $a$ auflösen:**
 
 $$
 \begin{align*}
--0{,}93 & = -0{,}25 + 0{,}39x + 0{,}09 + 0{,}40\\
--0{,}93 & = 0{,}39x + 0{,}24 \quad |-0{,}24\\
--1{,}17 & =0{,}39x \quad |:0{,}39\\
-x&=-3
+-0{,}75 + 0{,}2 + 0{,}16 + 0{,}01a - 0{,}01 &= -0{,}25 \\
+0{,}01a - 0{,}4 &= -0{,}25 \quad |+0{,}4 \\
+0{,}01a &= 0{,}15 \quad |:0{,}01 \\
+a &= 15
 \end{align*}
 $$
+
+Der Hauptgewinn beträgt also 15&nbsp;€.

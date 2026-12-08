@@ -8,8 +8,8 @@
 //   [data-ab-merkkasten]               Merkkasten: Übersicht der Tipps
 //   [data-ab-test="auto"|"i,j"]        Selbstkontrolle; auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Einheit, wandert ins Lösungsblatt
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261206-ggz";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261205-title-wrap";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261208-baum";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261208-vft-komma";
 
 const body = document.body;
 const ctx = {

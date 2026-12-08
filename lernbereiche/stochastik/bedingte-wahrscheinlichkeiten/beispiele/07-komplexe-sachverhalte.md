@@ -7,7 +7,8 @@ Ein Unternehmen bezieht ein Bauteil von drei Lieferanten $L$, $M$ und $N$. 50&nb
 
 1. Bestimme für jeden Lieferanten den Anteil fehlerhafter Bauteile.
 2. Ein Bauteil ist fehlerhaft. Bestimme die Wahrscheinlichkeit, dass es von $N$ stammt.
-3. Durch einen Lieferengpass ändern sich die Anteile von $M$ und $N$, $L$ liefert weiterhin 50&nbsp;%. Die Fehlerquoten der Lieferanten bleiben gleich. Insgesamt sind nun 3,3&nbsp;% der Bauteile fehlerhaft. Bestimme den neuen Anteil von $M$.
+3. Überprüfe die Behauptung: Ob ein Bauteil fehlerhaft ist, ist stochastisch unabhängig davon, ob es von $N$ stammt.
+4. Durch einen Lieferengpass ändern sich die Anteile von $M$ und $N$, $L$ liefert weiterhin 50&nbsp;%. Die Fehlerquoten der Lieferanten bleiben gleich. Insgesamt sind nun 3,3&nbsp;% der Bauteile fehlerhaft. Bestimme den neuen Anteil von $M$.
 
 **Baumdiagramm aufstellen.** Auf der ersten Stufe steht der Lieferant mit drei Ästen, auf der zweiten Stufe „fehlerhaft“ oder „fehlerfrei“. Der Anteil von $N$ ist $1-0{,}5-0{,}3=0{,}2$. Die Angaben „1&nbsp;% aller Bauteile …“ und „1,2&nbsp;% aller Bauteile …“ beziehen sich auf alle Bauteile, sie stehen also an Pfadenden. Die 3,2&nbsp;% sind die Summe der drei Pfade, die zu $F$ führen.
 
@@ -41,7 +42,16 @@ $$
 
 Obwohl $N$ nur 20&nbsp;% der Bauteile liefert, stammen 31,25&nbsp;% der fehlerhaften Bauteile von $N$.
 
-**3. Unbekannter Anteil.** Wir bezeichnen den neuen Anteil von $M$ mit $x$, dann liefert $N$ den Anteil $0{,}5-x$. Die Fehlerquoten bleiben an den Ästen der zweiten Stufe stehen. Die Summe der $F$-Pfade ergibt die Gleichung
+**3. Unabhängigkeit prüfen.** Wir vergleichen den Anteil fehlerhafter Bauteile bei $N$ mit dem Anteil fehlerhafter Bauteile insgesamt:
+
+$$
+P_N(F)=0{,}05
+eq 0{,}032=P(F).
+$$
+
+Bei $N$ sind fehlerhafte Bauteile häufiger als insgesamt. Die Behauptung ist falsch: Ob ein Bauteil fehlerhaft ist, hängt stochastisch davon ab, ob es von $N$ stammt.
+
+**4. Unbekannter Anteil.** Wir bezeichnen den neuen Anteil von $M$ mit $x$, dann liefert $N$ den Anteil $0{,}5-x$. Die Fehlerquoten bleiben an den Ästen der zweiten Stufe stehen. Die Summe der $F$-Pfade ergibt die Gleichung
 
 $$
 \begin{align*}

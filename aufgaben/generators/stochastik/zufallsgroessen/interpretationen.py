@@ -1,12 +1,16 @@
-"""Kennzahlen zweier Zufallsgrößen vergleichen – Erwartungswert und Standardabweichung.
+"""Erwartungswert und Standardabweichung im Sachzusammenhang interpretieren.
 
-Pro Aufgabe:
+Zwei Aufgabentypen im Wechsel:
+
+A) Vergleich zweier Zufallsgrößen (vier MC-Fragen):
   1. Welche der beiden Zufallsgrößen hat den höheren (oder niedrigeren) Erwartungswert?
   2. Welche Zufallsgröße ist konstanter (kleinere Standardabweichung)?
-  3. Ist ein gegebener Messwert für Größe A eine ungewöhnliche Abweichung?
-  4. Ist ein gegebener Messwert für Größe B eine ungewöhnliche Abweichung?
+  3./4. Ist ein gegebener Messwert für A bzw. B eine ungewöhnliche Abweichung?
 
-Alle Fragen sind Multiple-Choice (3 Optionen).
+B) Fair oder lohnend? (Spiel, Versicherung, Garantie, Überbuchung):
+  1. Deutung des Erwartungswerts (MC)
+  2. Fair bzw. lohnt sich im Mittel? (MC)
+  3. Erwarteter Gesamtgewinn des Anbieters bei n Durchführungen (Zahl)
 """
 
 from __future__ import annotations
@@ -15,7 +19,9 @@ import random
 from dataclasses import dataclass
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import mc
+from fractions import Fraction
+
+from aufgaben.core.placeholders import mc, numerical
 from aufgaben.generators.base import TaskGenerator
 
 
@@ -797,99 +803,204 @@ SCENARIOS: list[VarScenario] = [
 
 # ── Generator ─────────────────────────────────────────────────────────────
 
-class KennzahlenVergleichGenerator(TaskGenerator):
-    generator_key = "stochastik.zufallsgroessen.kennzahlen_vergleich"
+def _vergleich(rng: random.Random, sc: VarScenario) -> Task:
+    dec = sc.decimals
+
+    # ── Erwartungswerte ────────────────────────────────────────
+    mu_a = sc.mu_center + rng.randint(-3, 3) * sc.mu_step
+    mu_a = max(mu_a, sc.mu_step)
+
+    # ew_rel: 0=A>B, 1=A<B, 2=A==B
+    ew_rel = rng.choices([0, 1, 2], weights=[4, 4, 2])[0]
+    diff = rng.randint(1, 4) * sc.mu_step
+    if ew_rel == 0:
+        mu_b = max(mu_a - diff, sc.mu_step)
+    elif ew_rel == 1:
+        mu_b = mu_a + diff
+    else:
+        mu_b = mu_a
+
+    mu_a = round(mu_a, dec)
+    mu_b = round(mu_b, dec)
+
+    # ── Standardabweichungen ───────────────────────────────────
+    sigma_a = round(
+        sc.sigma_base * rng.choice([0.5, 0.75, 1.0, 1.25, 1.5]), dec
+    )
+    min_sigma = 1 if dec == 0 else round(10 ** (-dec), dec)
+    sigma_a = max(sigma_a, min_sigma)
+
+    # sig_rel: 0=σ_A<σ_B (A konstanter), 1=σ_A>σ_B (B konstanter), 2=gleich
+    sig_rel = rng.choices([0, 1, 2], weights=[4, 4, 2])[0]
+    if sig_rel == 0:
+        sigma_b = round(sigma_a * rng.choice([1.5, 2.0, 2.5, 3.0]), dec)
+    elif sig_rel == 1:
+        sigma_b = max(
+            round(sigma_a * rng.choice([0.33, 0.5, 0.67]), dec), min_sigma
+        )
+    else:
+        sigma_b = sigma_a
+
+    # ── Einleitung ─────────────────────────────────────────────
+    intro_tpl = rng.choice(_INTRO_TPLS)
+    einleitung_raw = intro_tpl.format(
+        sym=sc.var_symbol,
+        var_name=sc.var_name,
+        unit=sc.unit,
+        ea=sc.entity_a,
+        eb=sc.entity_b,
+        ma=_fmt(mu_a, dec),
+        sa=_fmt(sigma_a, dec),
+        mb=_fmt(mu_b, dec),
+        sb=_fmt(sigma_b, dec),
+    )
+    einleitung = einleitung_raw[0].upper() + einleitung_raw[1:]
+
+    # ── Q1: Erwartungswert ─────────────────────────────────────
+    q1_text = rng.choice(sc.q1_variants)
+    q1_opts = [f"{sc.entity_a}.", f"{sc.entity_b}.", sc.q1_equal_text]
+    # Bei seeks_lower: A>B → B ist kürzer → korrekt=1; A<B → A kürzer → korrekt=0
+    q1_correct = [1, 0, 2][ew_rel] if sc.q1_seeks_lower else ew_rel
+
+    # ── Q2: Standardabweichung ─────────────────────────────────
+    q2_text = rng.choice(sc.q2_variants)
+    q2_opts = [f"{sc.entity_a}.", f"{sc.entity_b}.", sc.q2_equal_text]
+    q2_correct = sig_rel  # 0=A konstanter, 1=B konstanter, 2=gleich
+
+    # ── Q3: Messwert für A einordnen ───────────────────────────
+    cat_a = rng.choices([0, 1, 2], weights=[5, 4, 3])[0]
+    x_a = _gen_cat_value(mu_a, sigma_a, cat_a, rng, dec)
+    q3_text = rng.choice(sc.q3_templates).format(x=_fmt_plain(x_a, dec))
+    opt_set_3 = rng.choice(_Q34_OPTION_SETS)
+
+    # ── Q4: Messwert für B einordnen ───────────────────────────
+    cat_b = rng.choices([0, 1, 2], weights=[5, 4, 3])[0]
+    x_b = _gen_cat_value(mu_b, sigma_b, cat_b, rng, dec)
+    q4_text = rng.choice(sc.q4_templates).format(x=_fmt_plain(x_b, dec))
+    opt_set_4 = rng.choice(_Q34_OPTION_SETS)
+
+    return Task(
+        einleitung=einleitung,
+        fragen=[q1_text, q2_text, q3_text, q4_text],
+        antworten=[
+            mc(q1_opts, correct_index=q1_correct),
+            mc(q2_opts, correct_index=q2_correct),
+            mc(list(opt_set_3), correct_index=cat_a),
+            mc(list(opt_set_4), correct_index=cat_b),
+        ],
+    )
+
+
+# ── Typ B: fair oder lohnend? ─────────────────────────────────────────────
+
+def _euro(x: Fraction | float) -> str:
+    return str(int(x)) if float(x) == int(x) else f"{float(x):.2f}".replace(".", ",")
+
+
+@dataclass(frozen=True)
+class FairScenario:
+    einleitung: str        # Platzhalter: {preis}, {ew}
+    zahl_name: str         # „die Auszahlung“, „die Reparaturkosten“ … (mit Artikel)
+    zahl_verb: str         # „beträgt“ / „betragen“
+    pro: str               # „pro Spiel“ …
+    anbieter: str          # „der Betreiber“, „die Versicherung“ …
+    anbieter_akk: str      # „den Betreiber“, „die Versicherung“ …
+    einheit_n: str         # „Spielen“, „Verträgen“ …
+    spiel: bool            # True: Optionen „fair / zugunsten …“
+    preise: tuple          # mögliche Preise (Cent)
+    n_werte: tuple
+
+
+_FAIR_SZENARIEN = [
+    FairScenario(
+        einleitung=("Bei einer Würfelbude beträgt der Einsatz {preis} €. Die Zufallsgröße $ A $ beschreibt die "
+                    "Auszahlung pro Spiel in €. Es gilt $ E(A) = {ew} $."),
+        zahl_name="die Auszahlung", zahl_verb="beträgt", pro="pro Spiel", anbieter="der Betreiber", anbieter_akk="den Betreiber",
+        einheit_n="Spielen", spiel=True, preise=(50, 100, 150, 200), n_werte=(200, 300, 500),
+    ),
+    FairScenario(
+        einleitung=("Ein Glücksrad auf einem Schulfest kostet {preis} € pro Drehung. Die Zufallsgröße $ A $ beschreibt "
+                    "die Auszahlung pro Drehung in €. Es gilt $ E(A) = {ew} $."),
+        zahl_name="die Auszahlung", zahl_verb="beträgt", pro="pro Drehung", anbieter="die Stufe als Betreiber", anbieter_akk="die Stufe",
+        einheit_n="Drehungen", spiel=True, preise=(100, 150, 200, 300), n_werte=(150, 250, 400),
+    ),
+    FairScenario(
+        einleitung=("Eine Handyversicherung kostet {preis} € pro Jahr. Die Zufallsgröße $ S $ beschreibt die "
+                    "Schadenzahlung der Versicherung für einen Vertrag in einem Jahr in €. Es gilt $ E(S) = {ew} $."),
+        zahl_name="die Schadenzahlung", zahl_verb="beträgt", pro="pro Vertrag", anbieter="die Versicherung", anbieter_akk="die Versicherung",
+        einheit_n="Verträgen", spiel=False, preise=(6000, 7500, 9000, 12000), n_werte=(1000, 2000, 5000),
+    ),
+    FairScenario(
+        einleitung=("Ein Elektronikhändler verkauft zu Waschmaschinen eine Garantieverlängerung für {preis} €. "
+                    "Die Zufallsgröße $ R $ beschreibt die Reparaturkosten, die der Händler pro Garantie in der "
+                    "verlängerten Zeit übernimmt, in €. Es gilt $ E(R) = {ew} $."),
+        zahl_name="die Reparaturkosten", zahl_verb="betragen", pro="pro Garantie", anbieter="der Händler", anbieter_akk="den Händler",
+        einheit_n="verkauften Garantien", spiel=False, preise=(4900, 6900, 7900, 9900), n_werte=(200, 500, 800),
+    ),
+]
+
+
+def _fair(rng: random.Random, sc: FairScenario) -> Task:
+    preis = Fraction(rng.choice(sc.preise), 100)
+    # Beziehung: 0 = Anbieter gewinnt im Mittel, 1 = Anbieter verliert, 2 = ausgeglichen
+    rel = rng.choices([0, 1, 2], weights=[5, 3, 2])[0]
+    faktor = max(1, int(preis) // 10)
+    schritte = [Fraction(c, 100) * faktor for c in (5, 10, 20, 25, 30, 50)]
+    schritt = rng.choice([d for d in schritte if d < preis / 2])
+    ew = preis - schritt if rel == 0 else preis + schritt if rel == 1 else preis
+    sym = sc.einleitung.split("Zufallsgröße $ ")[1][0]
+    einleitung = sc.einleitung.format(preis=_euro(preis), ew=_euro(ew).replace(",", "{,}"))
+
+    # Q1: Deutung des Erwartungswerts
+    q1 = f"Gib an, welche Aussage den Erwartungswert $ E({sym}) $ richtig deutet."
+    z, v = sc.zahl_name, sc.zahl_verb
+    q1_opts = [
+        f"Auf lange Sicht {v} {z} im Mittel {_euro(ew)} € {sc.pro}.",
+        f"In jedem einzelnen Fall {v} {z} genau {_euro(ew)} €.",
+        f"{z[0].upper() + z[1:]} {v} höchstens {_euro(ew)} €.",
+    ]
+
+    # Q2: fair bzw. lohnend
+    if sc.spiel:
+        q2 = "Beurteile, ob das Spiel fair ist."
+        q2_opts = [
+            "Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.",
+            "Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.",
+            "Das Spiel ist fair.",
+        ]
+    else:
+        q2 = f"Beurteile, ob sich das Angebot für {sc.anbieter_akk} im Mittel lohnt."
+        q2_opts = [
+            "Ja, im Mittel ist der Preis höher als die Zahlungen.",
+            "Nein, im Mittel sind die Zahlungen höher als der Preis.",
+            "Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.",
+        ]
+
+    # Q3: Hochrechnung aus Sicht des Anbieters
+    n = rng.choice(sc.n_werte)
+    gewinn = n * (preis - ew)
+    q3 = (f"Bestimme den Gewinn, den {sc.anbieter} bei {n} {sc.einheit_n} im Mittel erzielt "
+          "(ein Verlust ist negativ einzugeben).")
+    return Task(
+        einleitung=einleitung,
+        fragen=[q1, q2, q3],
+        antworten=[
+            mc(q1_opts, correct_index=0),
+            mc(q2_opts, correct_index=rel),
+            numerical(float(gewinn), tolerance=0.01, decimals=2) + " €",
+        ],
+    )
+
+
+class InterpretationenGenerator(TaskGenerator):
+    generator_key = "stochastik.zufallsgroessen.interpretationen"
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-
         for i in range(count):
-            sc = SCENARIOS[i % len(SCENARIOS)]
-            dec = sc.decimals
-
-            # ── Erwartungswerte ────────────────────────────────────────
-            mu_a = sc.mu_center + rng.randint(-3, 3) * sc.mu_step
-            mu_a = max(mu_a, sc.mu_step)
-
-            # ew_rel: 0=A>B, 1=A<B, 2=A==B
-            ew_rel = rng.choices([0, 1, 2], weights=[4, 4, 2])[0]
-            diff = rng.randint(1, 4) * sc.mu_step
-            if ew_rel == 0:
-                mu_b = max(mu_a - diff, sc.mu_step)
-            elif ew_rel == 1:
-                mu_b = mu_a + diff
+            if i % 2 == 0:
+                tasks.append(_vergleich(rng, SCENARIOS[(i // 2) % len(SCENARIOS)]))
             else:
-                mu_b = mu_a
-
-            mu_a = round(mu_a, dec)
-            mu_b = round(mu_b, dec)
-
-            # ── Standardabweichungen ───────────────────────────────────
-            sigma_a = round(
-                sc.sigma_base * rng.choice([0.5, 0.75, 1.0, 1.25, 1.5]), dec
-            )
-            min_sigma = 1 if dec == 0 else round(10 ** (-dec), dec)
-            sigma_a = max(sigma_a, min_sigma)
-
-            # sig_rel: 0=σ_A<σ_B (A konstanter), 1=σ_A>σ_B (B konstanter), 2=gleich
-            sig_rel = rng.choices([0, 1, 2], weights=[4, 4, 2])[0]
-            if sig_rel == 0:
-                sigma_b = round(sigma_a * rng.choice([1.5, 2.0, 2.5, 3.0]), dec)
-            elif sig_rel == 1:
-                sigma_b = max(
-                    round(sigma_a * rng.choice([0.33, 0.5, 0.67]), dec), min_sigma
-                )
-            else:
-                sigma_b = sigma_a
-
-            # ── Einleitung ─────────────────────────────────────────────
-            intro_tpl = rng.choice(_INTRO_TPLS)
-            einleitung_raw = intro_tpl.format(
-                sym=sc.var_symbol,
-                var_name=sc.var_name,
-                unit=sc.unit,
-                ea=sc.entity_a,
-                eb=sc.entity_b,
-                ma=_fmt(mu_a, dec),
-                sa=_fmt(sigma_a, dec),
-                mb=_fmt(mu_b, dec),
-                sb=_fmt(sigma_b, dec),
-            )
-            einleitung = einleitung_raw[0].upper() + einleitung_raw[1:]
-
-            # ── Q1: Erwartungswert ─────────────────────────────────────
-            q1_text = rng.choice(sc.q1_variants)
-            q1_opts = [f"{sc.entity_a}.", f"{sc.entity_b}.", sc.q1_equal_text]
-            # Bei seeks_lower: A>B → B ist kürzer → korrekt=1; A<B → A kürzer → korrekt=0
-            q1_correct = [1, 0, 2][ew_rel] if sc.q1_seeks_lower else ew_rel
-
-            # ── Q2: Standardabweichung ─────────────────────────────────
-            q2_text = rng.choice(sc.q2_variants)
-            q2_opts = [f"{sc.entity_a}.", f"{sc.entity_b}.", sc.q2_equal_text]
-            q2_correct = sig_rel  # 0=A konstanter, 1=B konstanter, 2=gleich
-
-            # ── Q3: Messwert für A einordnen ───────────────────────────
-            cat_a = rng.choices([0, 1, 2], weights=[5, 4, 3])[0]
-            x_a = _gen_cat_value(mu_a, sigma_a, cat_a, rng, dec)
-            q3_text = rng.choice(sc.q3_templates).format(x=_fmt_plain(x_a, dec))
-            opt_set_3 = rng.choice(_Q34_OPTION_SETS)
-
-            # ── Q4: Messwert für B einordnen ───────────────────────────
-            cat_b = rng.choices([0, 1, 2], weights=[5, 4, 3])[0]
-            x_b = _gen_cat_value(mu_b, sigma_b, cat_b, rng, dec)
-            q4_text = rng.choice(sc.q4_templates).format(x=_fmt_plain(x_b, dec))
-            opt_set_4 = rng.choice(_Q34_OPTION_SETS)
-
-            tasks.append(Task(
-                einleitung=einleitung,
-                fragen=[q1_text, q2_text, q3_text, q4_text],
-                antworten=[
-                    mc(q1_opts, correct_index=q1_correct),
-                    mc(q2_opts, correct_index=q2_correct),
-                    mc(list(opt_set_3), correct_index=cat_a),
-                    mc(list(opt_set_4), correct_index=cat_b),
-                ],
-            ))
-
+                tasks.append(_fair(rng, _FAIR_SZENARIEN[(i // 2) % len(_FAIR_SZENARIEN)]))
         return tasks

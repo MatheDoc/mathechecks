@@ -1,27 +1,54 @@
 [
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,68 Sterne.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 0{,}9200 $."
+      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 2 Sternen und für eine Bewertung mit 4 Sternen."
     ],
     "antworten": [
-      "$ P(X=-2)= $ {1:NUMERICAL:=0,3100:0,0001} und $ P(X=3)= $ {1:NUMERICAL:=0,2300:0,0001}"
+      "2 Sterne: {1:NUMERICAL:=0,1100:0,0001}, 4 Sterne: {1:NUMERICAL:=0,3100:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -2,
-          0,
-          2,
-          3,
-          5
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
         ],
         "p": [
+          0.08,
           null,
-          0.11,
-          0.3,
+          0.18,
+          null,
+          0.32
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,26 € ein.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 5 €."
+    ],
+    "antworten": [
+      "1 €: {1:NUMERICAL:=0,2900:0,0001}, 5 €: {1:NUMERICAL:=0,0900:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "0",
+          "1",
+          "5",
+          "10"
+        ],
+        "p": [
+          0.57,
+          null,
           null,
           0.05
         ]
@@ -29,318 +56,107 @@
     }
   },
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,58 Einsätze pro Tag.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 1{,}2100 $."
+      "Bestimme die Wahrscheinlichkeiten für genau 3 Einsätze und für genau 4 Einsätze."
     ],
     "antworten": [
-      "$ P(X=5)= $ {1:NUMERICAL:=0,1200:0,0001} und $ P(X=1)= $ {1:NUMERICAL:=0,1700:0,0001}"
+      "3 Einsätze: {1:NUMERICAL:=0,1500:0,0001}, 4 Einsätze: {1:NUMERICAL:=0,0800:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -4,
-          -1,
-          1,
-          4,
-          5
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
         ],
         "p": [
-          0.15,
-          0.24,
-          null,
-          0.32,
-          null
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 3{,}9100 $."
-    ],
-    "antworten": [
-      "$ P(X=6)= $ {1:NUMERICAL:=0,3300:0,0001} und $ P(X=7)= $ {1:NUMERICAL:=0,3500:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -2,
-          0,
-          3,
-          6,
-          7
-        ],
-        "p": [
-          0.29,
-          0.01,
-          0.02,
-          null,
-          null
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = -0{,}0500 $."
-    ],
-    "antworten": [
-      "$ P(X=0)= $ {1:NUMERICAL:=0,1500:0,0001} und $ P(X=6)= $ {1:NUMERICAL:=0,0200:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -2,
-          -1,
-          0,
-          3,
-          6
-        ],
-        "p": [
-          0.34,
-          0.24,
-          null,
+          0.21,
+          0.31,
           0.25,
+          null,
           null
         ]
       }
     }
   },
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 45 Tage genutzt, ein privater E-Scooter 300 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 152,1 Tage.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 4{,}3500 $."
+      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
     ],
     "antworten": [
-      "$ P(X=4)= $ {1:NUMERICAL:=0,2200:0,0001} und $ P(X=-2)= $ {1:NUMERICAL:=0,0000:0,0001}"
+      "Verleihfahrzeug: {1:NUMERICAL:=0,5800:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,4200:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -2,
-          1,
-          2,
-          4,
-          7
+          "45",
+          "300"
         ],
         "p": [
           null,
-          0.09,
-          0.29,
-          null,
-          0.4
+          null
         ]
       }
     }
   },
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,92 Sterne.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = -1{,}2200 $."
+      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 2 Sternen und für eine Bewertung mit 5 Sternen."
     ],
     "antworten": [
-      "$ P(X=2)= $ {1:NUMERICAL:=0,0800:0,0001} und $ P(X=-5)= $ {1:NUMERICAL:=0,0300:0,0001}"
+      "2 Sterne: {1:NUMERICAL:=0,1200:0,0001}, 5 Sterne: {1:NUMERICAL:=0,3800:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -5,
-          -4,
-          -3,
-          0,
-          2
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
         ],
         "p": [
+          0.04,
           null,
-          0.18,
-          0.17,
+          0.1,
+          0.36,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 2,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,68 € ein.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 5 € und für eine Auszahlung von 10 €."
+    ],
+    "antworten": [
+      "5 €: {1:NUMERICAL:=0,1400:0,0001}, 10 €: {1:NUMERICAL:=0,0600:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "0",
+          "2",
+          "5",
+          "10"
+        ],
+        "p": [
           0.54,
-          null
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = -2{,}5500 $."
-    ],
-    "antworten": [
-      "$ P(X=-2)= $ {1:NUMERICAL:=0,2500:0,0001} und $ P(X=-1)= $ {1:NUMERICAL:=0,1300:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -5,
-          -4,
-          -2,
-          -1,
-          0
-        ],
-        "p": [
-          0.28,
-          0.13,
-          null,
-          null,
-          0.21
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = -1{,}8200 $."
-    ],
-    "antworten": [
-      "$ P(X=-4)= $ {1:NUMERICAL:=0,1800:0,0001} und $ P(X=-1)= $ {1:NUMERICAL:=0,0400:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -5,
-          -4,
-          -1,
-          0,
-          2
-        ],
-        "p": [
-          0.36,
-          null,
-          null,
-          0.05,
-          0.37
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = -0{,}9600 $."
-    ],
-    "antworten": [
-      "$ P(X=-3)= $ {1:NUMERICAL:=0,1100:0,0001} und $ P(X=1)= $ {1:NUMERICAL:=0,0600:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -5,
-          -3,
-          -1,
-          1,
-          2
-        ],
-        "p": [
-          0.22,
-          null,
-          0.27,
-          null,
-          0.34
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 0{,}4200 $."
-    ],
-    "antworten": [
-      "$ P(X=2)= $ {1:NUMERICAL:=0,0200:0,0001} und $ P(X=7)= $ {1:NUMERICAL:=0,1000:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -2,
-          1,
-          2,
-          4,
-          7
-        ],
-        "p": [
-          0.48,
-          0.32,
-          null,
-          0.08,
-          null
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 0{,}9900 $."
-    ],
-    "antworten": [
-      "$ P(X=-3)= $ {1:NUMERICAL:=0,0700:0,0001} und $ P(X=-1)= $ {1:NUMERICAL:=0,0800:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -3,
-          -1,
-          0,
-          1,
-          4
-        ],
-        "p": [
-          null,
-          null,
           0.26,
-          0.36,
-          0.23
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 1{,}6600 $."
-    ],
-    "antworten": [
-      "$ P(X=4)= $ {1:NUMERICAL:=0,0100:0,0001} und $ P(X=6)= $ {1:NUMERICAL:=0,2800:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -2,
-          -1,
-          2,
-          4,
-          6
-        ],
-        "p": [
-          0.16,
-          0.28,
-          0.27,
           null,
           null
         ]
@@ -348,28 +164,28 @@
     }
   },
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,29 Einsätze pro Tag.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 0{,}1800 $."
+      "Bestimme die Wahrscheinlichkeiten für genau 2 Einsätze und für genau 3 Einsätze."
     ],
     "antworten": [
-      "$ P(X=-3)= $ {1:NUMERICAL:=0,2200:0,0001} und $ P(X=3)= $ {1:NUMERICAL:=0,0500:0,0001}"
+      "2 Einsätze: {1:NUMERICAL:=0,2100:0,0001}, 3 Einsätze: {1:NUMERICAL:=0,1100:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -3,
-          0,
-          1,
-          3,
-          5
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
         ],
         "p": [
+          0.35,
+          0.26,
           null,
-          0.32,
-          0.34,
           null,
           0.07
         ]
@@ -377,203 +193,347 @@
     }
   },
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 45 Tage genutzt, ein privater E-Scooter 300 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 159,75 Tage.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 2{,}2300 $."
+      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
     ],
     "antworten": [
-      "$ P(X=-2)= $ {1:NUMERICAL:=0,0300:0,0001} und $ P(X=3)= $ {1:NUMERICAL:=0,3300:0,0001}"
+      "Verleihfahrzeug: {1:NUMERICAL:=0,5500:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,4500:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -2,
-          -1,
-          2,
-          3,
-          6
+          "45",
+          "300"
         ],
         "p": [
           null,
-          0.26,
-          0.18,
-          null,
-          0.2
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 0{,}2500 $."
-    ],
-    "antworten": [
-      "$ P(X=5)= $ {1:NUMERICAL:=0,0700:0,0001} und $ P(X=-1)= $ {1:NUMERICAL:=0,4000:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -2,
-          -1,
-          2,
-          5,
-          6
-        ],
-        "p": [
-          0.28,
-          null,
-          0.16,
-          null,
-          0.09
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 3{,}4600 $."
-    ],
-    "antworten": [
-      "$ P(X=-2)= $ {1:NUMERICAL:=0,1200:0,0001} und $ P(X=3)= $ {1:NUMERICAL:=0,2400:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -2,
-          1,
-          3,
-          5,
-          7
-        ],
-        "p": [
-          null,
-          0.19,
-          null,
-          0.18,
-          0.27
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 1{,}4200 $."
-    ],
-    "antworten": [
-      "$ P(X=-4)= $ {1:NUMERICAL:=0,0700:0,0001} und $ P(X=4)= $ {1:NUMERICAL:=0,3200:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -4,
-          -2,
-          1,
-          2,
-          4
-        ],
-        "p": [
-          null,
-          0.18,
-          0.08,
-          0.35,
           null
         ]
       }
     }
   },
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,78 Sterne.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 0{,}9500 $."
+      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 2 Sternen und für eine Bewertung mit 5 Sternen."
     ],
     "antworten": [
-      "$ P(X=0)= $ {1:NUMERICAL:=0,1700:0,0001} und $ P(X=-1)= $ {1:NUMERICAL:=0,0800:0,0001}"
+      "2 Sterne: {1:NUMERICAL:=0,0900:0,0001}, 5 Sterne: {1:NUMERICAL:=0,2800:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -3,
-          -1,
-          0,
-          3,
-          4
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
         ],
         "p": [
-          0.24,
-          null,
-          null,
-          0.29,
-          0.22
-        ]
-      }
-    }
-  },
-  {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
-    "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 0{,}6300 $."
-    ],
-    "antworten": [
-      "$ P(X=-3)= $ {1:NUMERICAL:=0,2900:0,0001} und $ P(X=4)= $ {1:NUMERICAL:=0,1100:0,0001}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "wkt-tabelle",
-        "x": [
-          -3,
-          0,
-          1,
-          4,
-          7
-        ],
-        "p": [
+          0.04,
           null,
           0.2,
-          0.29,
-          null,
-          0.11
+          0.39,
+          null
         ]
       }
     }
   },
   {
-    "einleitung": "Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsgröße $ X $.",
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 2,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,75 € ein.",
     "fragen": [
-      "Bestimme die fehlenden Wahrscheinlichkeiten. Es ist bekannt, dass $ E(X) = 2{,}4900 $."
+      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 10 €."
     ],
     "antworten": [
-      "$ P(X=-3)= $ {1:NUMERICAL:=0,0500:0,0001} und $ P(X=6)= $ {1:NUMERICAL:=0,2400:0,0001}"
+      "1 €: {1:NUMERICAL:=0,3500:0,0001}, 10 €: {1:NUMERICAL:=0,1000:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "wkt-tabelle",
         "x": [
-          -3,
-          -1,
-          1,
-          4,
-          6
+          "0",
+          "1",
+          "5",
+          "10"
+        ],
+        "p": [
+          0.47,
+          null,
+          0.08,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,19 Einsätze pro Tag.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für genau 2 Einsätze und für genau 3 Einsätze."
+    ],
+    "antworten": [
+      "2 Einsätze: {1:NUMERICAL:=0,2500:0,0001}, 3 Einsätze: {1:NUMERICAL:=0,0700:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "p": [
+          0.35,
+          0.28,
+          null,
+          null,
+          0.05
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 40 Tage genutzt, ein privater E-Scooter 365 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 137,5 Tage.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+    ],
+    "antworten": [
+      "Verleihfahrzeug: {1:NUMERICAL:=0,7000:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,3000:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "40",
+          "365"
         ],
         "p": [
           null,
-          0.16,
-          0.28,
-          0.27,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,81 Sterne.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 1 Stern und für eine Bewertung mit 5 Sternen."
+    ],
+    "antworten": [
+      "1 Stern: {1:NUMERICAL:=0,0200:0,0001}, 5 Sterne: {1:NUMERICAL:=0,3200:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "p": [
+          null,
+          0.11,
+          0.23,
+          0.32,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,23 € ein.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 5 €."
+    ],
+    "antworten": [
+      "1 €: {1:NUMERICAL:=0,3300:0,0001}, 5 €: {1:NUMERICAL:=0,0400:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "0",
+          "1",
+          "2",
+          "5"
+        ],
+        "p": [
+          0.51,
+          null,
+          0.12,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,27 Einsätze pro Tag.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für genau einen Einsatz und für genau 4 Einsätze."
+    ],
+    "antworten": [
+      "1 Einsatz: {1:NUMERICAL:=0,3800:0,0001}, 4 Einsätze: {1:NUMERICAL:=0,0700:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "p": [
+          0.29,
+          null,
+          0.17,
+          0.09,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 40 Tage genutzt, ein privater E-Scooter 450 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 122 Tage.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+    ],
+    "antworten": [
+      "Verleihfahrzeug: {1:NUMERICAL:=0,8000:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,2000:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "40",
+          "450"
+        ],
+        "p": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,88 Sterne.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 4 Sternen und für eine Bewertung mit 5 Sternen."
+    ],
+    "antworten": [
+      "4 Sterne: {1:NUMERICAL:=0,3000:0,0001}, 5 Sterne: {1:NUMERICAL:=0,3700:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "p": [
+          0.05,
+          0.06,
+          0.22,
+          null,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,06 € ein.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 5 €."
+    ],
+    "antworten": [
+      "1 €: {1:NUMERICAL:=0,1600:0,0001}, 5 €: {1:NUMERICAL:=0,0900:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "0",
+          "1",
+          "3",
+          "5"
+        ],
+        "p": [
+          0.64,
+          null,
+          0.11,
+          null
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,28 Einsätze pro Tag.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für genau einen Einsatz und für genau 2 Einsätze."
+    ],
+    "antworten": [
+      "1 Einsatz: {1:NUMERICAL:=0,3800:0,0001}, 2 Einsätze: {1:NUMERICAL:=0,2100:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "p": [
+          0.26,
+          null,
+          null,
+          0.12,
+          0.03
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 30 Tage genutzt, ein privater E-Scooter 365 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 86,95 Tage.",
+    "fragen": [
+      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+    ],
+    "antworten": [
+      "Verleihfahrzeug: {1:NUMERICAL:=0,8300:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,1700:0,0001}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "wkt-tabelle",
+        "x": [
+          "30",
+          "365"
+        ],
+        "p": [
+          null,
           null
         ]
       }

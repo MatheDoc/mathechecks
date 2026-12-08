@@ -56,7 +56,7 @@ export function buildHistogrammAllgemeinFigure({
             title: "x",
             tickmode: "array",
             tickvals: numericX.map((value) => value + barWidth / 2),
-            ticktext: x.map(String),
+            ticktext: x.map((value) => String(value).replace(".", ",")),
             type: "linear",
             range: [Math.min(...numericX), Math.max(...numericX) + barWidth],
             showgrid: false,

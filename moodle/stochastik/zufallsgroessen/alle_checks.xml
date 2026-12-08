@@ -20,6 +20,541 @@
       <text>stochastik__zufallsgroessen__01-01</text>
     </name>
     <questiontext format="html">
+      <text><![CDATA[<p>Ein Pfad im Baumdiagramm hat die Äste \(0{,}5\) und \(0{,}4\). Wie groß ist seine Wahrscheinlichkeit?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wahrscheinlichkeiten addiert statt multipliziert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Differenz gebildet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}45\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Mittelwert gebildet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Zwei Pfade führen zum selben Wert von \(X\), ihre Wahrscheinlichkeiten sind \(0{,}12\) und \(0{,}28\). Wie groß ist \(P(X=x_i)\) für diesen Wert?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}0336\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Pfadwahrscheinlichkeiten multipliziert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}28\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nur einen Pfad berücksichtigt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}16\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Differenz gebildet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-03</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Was ist bei Pfaden zu tun, die zum selben Wert der Zufallsgröße führen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Ihre Wahrscheinlichkeiten addieren</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Ihre Wahrscheinlichkeiten multiplizieren</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Pfadmultiplikations- statt Pfadadditionsregel</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Den Wert doppelt in die Tabelle schreiben</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Gleiche Werte nicht zusammengefasst</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Nur den wahrscheinlicheren Pfad nehmen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Einen Pfad weggelassen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Ein Spiel kostet 2 € Einsatz, bei einem Treffer werden 5 € ausgezahlt. \(X\) ist der Gewinn. Welchen Wert hat \(X\) bei einem Treffer?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(5\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Auszahlung statt Gewinn</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(7\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Einsatz addiert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wert bei Niete</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-05</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Ein Spiel kostet 2 € Einsatz. \(X\) ist der Gewinn. Welchen Wert hat \(X\) bei einer Niete?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Einsatz nicht abgezogen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(-4\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Einsatz doppelt abgezogen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Ein Stück wird für 30 € verkauft, die variablen Stückkosten betragen 12 €. Wie groß ist der Deckungsbeitrag pro Stück?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(18\) €</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(30\) €</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Erlös statt Deckungsbeitrag</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(42\) €</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kosten addiert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(-12\) €</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wert bei Ausschuss</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-07</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Ein unverkäufliches Stück verursacht variable Kosten von 12 €. Welchen Deckungsbeitrag hat es?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(-12\) €</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0\) €</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kosten nicht berücksichtigt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(12\) €</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(-24\) €</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kosten doppelt abgezogen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In einer Verteilungstabelle stehen die Wahrscheinlichkeiten \(0{,}5\), \(0{,}3\) und \(0{,}1\). Was folgt?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Es fehlt eine Wahrscheinlichkeit von \(0{,}1\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Tabelle ist vollständig</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Summenbedingung nicht geprüft</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Es fehlt eine Wahrscheinlichkeit von \(0{,}9\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Summe statt Ergänzung zu 1</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Die Werte müssen addiert \(0\) ergeben</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wahrscheinlichkeiten mit Werten verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Zwei unabhängige Fehler treten mit \(0{,}1\) und \(0{,}2\) auf. Wie groß ist die Wahrscheinlichkeit für beide Fehler?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(0{,}02\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Addiert statt multipliziert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}72\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wahrscheinlichkeit für keinen Fehler</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nur den größeren Fehler genommen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__01-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Zwei unabhängige Fehler treten mit \(0{,}1\) und \(0{,}2\) auf. Welcher Term liefert die Wahrscheinlichkeit für genau einen Fehler?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(0{,}1\cdot0{,}8+0{,}9\cdot0{,}2\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}1+0{,}2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Gegenwahrscheinlichkeiten vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}1\cdot0{,}2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wahrscheinlichkeit für beide Fehler</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}9\cdot0{,}8\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Wahrscheinlichkeit für keinen Fehler</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/stochastik/zufallsgroessen/stochastik__zufallsgroessen__02</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>stochastik__zufallsgroessen__02-01</text>
+    </name>
+    <questiontext format="html">
       <text><![CDATA[<p>Welche Formel berechnet den Erwartungswert einer diskreten Zufallsgröße?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
@@ -70,60 +605,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__01-02</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(X=0)=0{,}5\) und \(P(X=2)=0{,}5\). Wie groß ist \(E(X)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur den größeren Wert berücksichtigt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur eine Wahrscheinlichkeit übernommen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Werte und Wahrscheinlichkeiten ohne Gewichtung addiert</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__01-03</text>
+      <text>stochastik__zufallsgroessen__02-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(P(X=-1)=0{,}25\) und \(P(X=1)=0{,}75\). Wie groß ist \(E(X)\)?</p>]]></text>
@@ -176,166 +658,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__01-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welchen Beitrag liefert \(x_i=3\) mit \(P(X=3)=0{,}2\) zum Erwartungswert?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3{,}2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Wert und Wahrscheinlichkeit addiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}0667\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit durch den Wert geteilt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2{,}8\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit vom Wert abgezogen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__01-05</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(X=1)=0{,}4\) und \(P(X=2)=0{,}6\). Wie groß ist \(E(X)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(1{,}6\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Mögliche Werte ungewichtet addiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur Wahrscheinlichkeiten addiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Mögliche Werte ungewichtet gemittelt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__01-06</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage über die Wahrscheinlichkeiten einer vollständigen Verteilung ist richtig?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ihre Summe ist \(1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ihr Produkt ist \(1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Summenbedingung als Produktbedingung formuliert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Jede Wahrscheinlichkeit ist gleich groß</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gleichverteilung ohne Grundlage angenommen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ihre Summe ist der Erwartungswert</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeitssumme mit Erwartungswert verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__01-07</text>
+      <text>stochastik__zufallsgroessen__02-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wie wird der Erwartungswert anschaulich beschrieben?</p>]]></text>
@@ -388,60 +711,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__01-08</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Wie groß ist der Erwartungswert eines fairen sechsseitigen Würfels?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3{,}5\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Mittleren unteren Würfelwert gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Größten möglichen Wert gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(21\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Würfelwerte addiert, aber nicht durch 6 gewichtet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__01-09</text>
+      <text>stochastik__zufallsgroessen__02-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Kann der Erwartungswert negativ sein?</p>]]></text>
@@ -494,7 +764,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__01-10</text>
+      <text>stochastik__zufallsgroessen__02-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Die Zufallsgröße \(X\) misst einen Gewinn in Euro. Welche Einheit hat \(E(X)\)?</p>]]></text>
@@ -545,14 +815,9 @@
       </feedback>
     </answer>
   </question>
-  <question type="category">
-    <category>
-      <text>$course$/stochastik/zufallsgroessen/stochastik__zufallsgroessen__02</text>
-    </category>
-  </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__02-01</text>
+      <text>stochastik__zufallsgroessen__02-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Formel berechnet die Standardabweichung einer diskreten Zufallsgröße?</p>]]></text>
@@ -605,60 +870,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__02-02</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Kennzahl wird vor der Standardabweichung benötigt?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Erwartungswert</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der größte mögliche Wert</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Maximum statt Bezugspunkt der Abweichungen gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Anzahl der Werte ohne ihre Wahrscheinlichkeiten</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeitsverteilung ignoriert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur die kleinste Wahrscheinlichkeit</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Einzelne Wahrscheinlichkeit statt Erwartungswert gewählt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__02-03</text>
+      <text>stochastik__zufallsgroessen__02-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(E(X)=2\) und \(x_i=3\). Wie groß ist die Abweichung \(x_i-E(X)\)?</p>]]></text>
@@ -711,60 +923,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__02-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_i-E(X)=-2\). Wie groß ist die quadrierte Abweichung?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Quadrieren beibehalten</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Abweichung nicht quadriert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur das Vorzeichen entfernt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__02-05</text>
+      <text>stochastik__zufallsgroessen__02-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Die quadrierte Abweichung ist \(4\), die zugehörige Wahrscheinlichkeit \(0{,}2\). Welchen Beitrag liefert dieser Wert zur Varianz?</p>]]></text>
@@ -817,60 +976,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__02-06</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Was ergibt die Summe \(\sum (x_i-E(X))^2P(X=x_i)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Varianz \(\sigma^2(X)\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Den Erwartungswert \(E(X)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Quadratische Abweichungssumme mit Erwartungswert verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Standardabweichung \(\sigma(X)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Erforderliches Wurzelziehen für die Standardabweichung ausgelassen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Wahrscheinlichkeit \(1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gewichtete Abweichungssumme mit Wahrscheinlichkeitssumme verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__02-07</text>
+      <text>stochastik__zufallsgroessen__02-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wie erhält man aus der Varianz die Standardabweichung?</p>]]></text>
@@ -923,60 +1029,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>stochastik__zufallsgroessen__02-08</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Die Varianz beträgt \(0{,}49\). Wie groß ist die Standardabweichung?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}2401\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Varianz quadriert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}49\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Varianz unverändert als Standardabweichung übernommen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}49\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Varianz zu 1 addiert</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__02-09</text>
+      <text>stochastik__zufallsgroessen__02-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Zufallsgröße nimmt sicher den Wert \(5\) an. Wie groß ist ihre Standardabweichung?</p>]]></text>
@@ -1024,59 +1077,6 @@
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Sichere Wahrscheinlichkeit als Standardabweichung übernommen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>stochastik__zufallsgroessen__02-10</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage ist bei gleichem Erwartungswert richtig?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Eine größere Standardabweichung bedeutet stärkere Streuung</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine größere Standardabweichung bedeutet einen größeren Erwartungswert</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Streuung mit Lage verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine größere Standardabweichung bedeutet gleiche Werte in jedem Versuch</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Große Streuung als Konstanz gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Standardabweichung kann negativ sein</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nichtnegativität der Standardabweichung verletzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1302,7 +1302,7 @@
       <text>stochastik__zufallsgroessen__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>X zählt Fehlschüsse. Für A gilt \(E(X_A)=1{,}5\), für B \(E(X_B)=2{,}5\). Wer hat langfristig weniger Fehlschüsse?</p>]]></text>
+      <text><![CDATA[<p>Der Gewinn \(X\) der Spielenden hat \(E(X)=-0{,}2\) (in €). Was nimmt der Betreiber bei 100 Spielen im Mittel ein?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1326,27 +1326,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>A</p>]]></text>
+      <text><![CDATA[<p>\(20\) €</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>B</p>]]></text>
+      <text><![CDATA[<p>\(-20\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größeren Erwartungswert als weniger Fehlschüsse gedeutet</p>]]></text>
+        <text><![CDATA[<p>Perspektive nicht gewechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide gleich viele</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unterschiedliche Erwartungswerte ignoriert</p>]]></text>
+        <text><![CDATA[<p>Nicht hochgerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ohne Standardabweichung nicht entscheidbar</p>]]></text>
+      <text><![CDATA[<p>\(2\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Standardabweichung unnötig für den Mittelwertvergleich verlangt</p>]]></text>
+        <text><![CDATA[<p>Falsch hochgerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1408,7 +1408,7 @@
       <text>stochastik__zufallsgroessen__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für B gilt \(E(X_B)=2{,}5\) und \(\sigma(X_B)=2\). Welches Intervall ergibt \(E(X)\pm\sigma(X)\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Spiel kostet 1 € Einsatz, die Auszahlung \(A\) hat \(E(A)=1\). Was gilt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1432,27 +1432,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\([0{,}5;4{,}5]\)</p>]]></text>
+      <text><![CDATA[<p>Das Spiel ist fair</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([2;3]\)</p>]]></text>
+      <text><![CDATA[<p>Das Spiel begünstigt den Betreiber</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Halbe statt ganze Standardabweichung verwendet</p>]]></text>
+        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([0{,}5;2{,}5]\)</p>]]></text>
+      <text><![CDATA[<p>Das Spiel begünstigt die Spielenden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur untere Intervallhälfte angegeben</p>]]></text>
+        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([2{,}5;4{,}5]\)</p>]]></text>
+      <text><![CDATA[<p>Bei jedem Spiel wird 1 € ausgezahlt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur obere Intervallhälfte angegeben</p>]]></text>
+        <text><![CDATA[<p>Erwartungswert als sicherer Wert gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

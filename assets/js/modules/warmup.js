@@ -7,8 +7,8 @@
 // Format und Leitlinien: _data/warmup/README.md
 
 import { buildGraphFigure } from "../visuals/graph.js";
-import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js";
-import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
+import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261208-baum";
+import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261205-title-wrap";

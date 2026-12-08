@@ -10,17 +10,17 @@ import {
 } from "../state/check-state-store.js?v=20261121-feed-simple";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261121-feed-simple";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261203-tabelle";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261208-vft-komma";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261206-ggz";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261208-baum";
 import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261201-tab-skip";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
-import { treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
+import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261121-feed-simple";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
@@ -919,6 +919,11 @@ function buildVisualContext(task, runtimeTaskNode = null) {
     lines.push(treeChoiceKontext(spec));
   }
 
+  // ── baum (einzelnes Baumdiagramm mit Werten) ──
+  if (specType === "baum") {
+    lines.push(baumKontext(spec));
+  }
+
   // ── binomial-histogramm ──
   if (specType === "binomial-histogramm-einzeln" || specType === "binomial-histogramm-kumuliert") {
     const n = spec.n;
@@ -929,7 +934,7 @@ function buildVisualContext(task, runtimeTaskNode = null) {
 
   // Fallback: raw params if no function lines and no specific handler matched
   const params = spec.params && typeof spec.params === "object" ? spec.params : null;
-  if (params && functionLines.length === 0 && !["ab-tree", "tree-choice", "vft", "wkt-tabelle", "verflechtungsdiagramm", "venn", "binomial-histogramm-einzeln", "binomial-histogramm-kumuliert"].includes(specType)) {
+  if (params && functionLines.length === 0 && !["ab-tree", "tree-choice", "baum", "vft", "wkt-tabelle", "verflechtungsdiagramm", "venn", "binomial-histogramm-einzeln", "binomial-histogramm-kumuliert"].includes(specType)) {
     lines.push("Parameter:");
     Object.entries(params).forEach(([key, value]) => {
       lines.push(`- ${key}: ${value}`);

@@ -87,11 +87,15 @@ class Szenario:
     bereiche: dict[str, tuple[float, float]] = field(default_factory=dict)
     mutationen: tuple[str, ...] = ("fortsetzen", "kappen", "angleichen", "tauschen", "weglassen")
     personen: bool = False  # erlaubt „Jeder Fünfte …“
+    # Einzelnes Element mit Pronomen, z. B. („eine Reise“, „sie“); genutzt in
+    # bedingte-wahrscheinlichkeiten für Behauptungen zur Unabhängigkeit
+    subjekt: tuple[str, str] = ("", "")
 
 
 SZENARIEN: list[Szenario] = [
     # ---- T2: 3 x 2 --------------------------------------------------------
     Szenario(
+        subjekt=("ein Mitglied", "es"),
         key="sportverein", personen=True, form="T2", baum="K(W F) J(W F) A(W F)",
         intro=(
             "Ein Sportverein hat seine Mitglieder ausgewertet. Sie sind Kinder (K), "
@@ -131,6 +135,7 @@ SZENARIEN: list[Szenario] = [
         bereiche={"K": (0.2, 0.5), "J": (0.15, 0.4), "A": (0.2, 0.5)},
     ),
     Szenario(
+        subjekt=("eine Bestellung", "sie"),
         key="onlineshop", form="T2", baum="R(Z B) K(Z B) S(Z B)",
         intro=(
             "Ein Onlineshop hat seine Bestellungen ausgewertet. Bezahlt wurde per Rechnung (R), "
@@ -166,14 +171,15 @@ SZENARIEN: list[Szenario] = [
         ereignisse=[
             Ereignis("werden zurückgeschickt", "wird zurückgeschickt", ("R/Z", "K/Z", "S/Z")),
             Ereignis("werden behalten", "wird behalten", ("R/B", "K/B", "S/B")),
-            Ereignis("werden nicht per Rechnung bezahlt und zurückgeschickt",
-                     "wird nicht per Rechnung bezahlt und zurückgeschickt", ("K/Z", "S/Z")),
+            Ereignis("werden per Kreditkarte oder Sofortüberweisung bezahlt und zurückgeschickt",
+                     "wird per Kreditkarte oder Sofortüberweisung bezahlt und zurückgeschickt", ("K/Z", "S/Z")),
         ],
         n_werte=[400, 500, 800, 1000, 2000, 4000, 5000],
         bereiche={"R/Z": (0.1, 0.5), "K/Z": (0.1, 0.4), "S/Z": (0.1, 0.4)},
     ),
     # ---- T4: ein Ast endet sofort ------------------------------------------
     Szenario(
+        subjekt=("eine befragte Person", "sie"),
         key="lernapp", personen=True, form="T4", baum="G(U V) B(U V) K",
         intro=(
             "An einer Schule wurde gefragt, wie Lern-Apps genutzt werden. Die Befragten nutzen "
@@ -211,6 +217,7 @@ SZENARIEN: list[Szenario] = [
         bereiche={"G": (0.3, 0.6), "B": (0.15, 0.35), "K": (0.1, 0.35)},
     ),
     Szenario(
+        subjekt=("ein Besuch", "er"),
         key="bibliothek", form="T4", baum="B(R V) M(R V) N",
         intro=(
             "Eine Stadtbibliothek hat ihre Besuche ausgewertet. Bei einem Besuch werden Bücher (B) "
@@ -247,6 +254,7 @@ SZENARIEN: list[Szenario] = [
     ),
     # ---- T6: unterschiedliche zweite Stufe ----------------------------------
     Szenario(
+        subjekt=("eine Reise", "sie"),
         key="reise", form="T6", baum="F(R V A) B(R V)",
         intro=(
             "Ein Reisebüro hat die Rückmeldungen seiner Kunden ausgewertet. Gereist wurde mit dem "
@@ -279,6 +287,7 @@ SZENARIEN: list[Szenario] = [
         mutationen=("angleichen", "tauschen", "weglassen", "kappen"),
     ),
     Szenario(
+        subjekt=("eine Buchung", "sie"),
         key="hotel", form="T6", baum="Z(F N) D(F H N)",
         intro=(
             "Ein Hotel hat seine Buchungen ausgewertet. Gebucht wurde ein Einzelzimmer (Z) oder ein "
@@ -311,6 +320,7 @@ SZENARIEN: list[Szenario] = [
     ),
     # ---- T7: Prozess mit Abbruch beim ersten Erfolg ------------------------
     Szenario(
+        subjekt=("ein Fahrschüler", "er"),
         key="fahrpruefung", personen=True, form="T7", baum="B N(B N(B N))",
         intro=(
             "Eine Fahrschule hat die praktischen Prüfungen ihrer Fahrschüler ausgewertet. Jeder "
@@ -344,6 +354,7 @@ SZENARIEN: list[Szenario] = [
         mutationen=("fortsetzen", "kappen"),
     ),
     Szenario(
+        subjekt=("ein Bauteil", "es"),
         key="qualitaet", form="T7", baum="F M(F M(F M))",
         intro=(
             "In einer Fabrik wird jedes Bauteil geprüft. Es ist fehlerfrei (F) oder mangelhaft (M). "
@@ -385,6 +396,7 @@ SZENARIEN: list[Szenario] = [
     ),
     # ---- T10: nur ein Ast geht in eine dritte Stufe -------------------------
     Szenario(
+        subjekt=("ein Auftrag", "er"),
         key="werkstatt", form="T10", baum="W(S T) R(S T(V B))",
         intro=(
             "Eine Fahrradwerkstatt hat ihre Aufträge ausgewertet. Ein Fahrrad kommt zur Wartung (W) "
@@ -423,6 +435,7 @@ SZENARIEN: list[Szenario] = [
         mutationen=("fortsetzen", "angleichen", "kappen"),
     ),
     Szenario(
+        subjekt=("ein Paket", "es"),
         key="pakete", form="T10", baum="D(Z N(F R)) A(Z N)",
         intro=(
             "Ein Paketdienst hat seine Zustellungen ausgewertet. Ein Paket bleibt in Deutschland (D) oder geht "

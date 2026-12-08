@@ -86,7 +86,7 @@ export function buildBaumdiagrammFigure(opts = {}) {
             return circledDigits[idx] ?? String(idx);
         }
         const decimals = idx <= 6 ? edgeDecimals : leafDecimals;
-        return slotValues[idx].toFixed(decimals);
+        return slotValues[idx].toFixed(decimals).replace(".", ",");
     }
 
     // --- nodes ---

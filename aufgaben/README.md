@@ -232,6 +232,7 @@ Eigene kompakte Spec-Typen sind gegenüber rohen `"plotly"`-Trace-Arrays bevorzu
 | `linear-function`, `quadratic-function` | wie `polynomial-curves`, aber festes Koordinatensystem $[-8;8]^2$ mit Gitter 1 |
 | `ab-tree` | Baumdiagramm mit zwei Ereignissen: `pa`, `pba`, `pbna`, `givenSlots` (sichtbare Felder) |
 | `tree-choice` | Auswahl zwischen mehreren Baumdiagrammen: `options[]`, `labels[]` |
+| `baum` | Einzelnes allgemeines Baumdiagramm: `baum` (verschachtelt wie `Baum.to_spec()`, je Knoten `label`, optional `kante` und `ende` als Text) |
 | `binomial-histogramm-einzeln`, `binomial-histogramm-kumuliert` | Histogramm der Binomialverteilung: `n`, `p` |
 | `verflechtungsdiagramm` | Verflechtungsdiagramm mehrstufiger Produktionsprozesse |
 | `plotly` | Fallback: explizite Trace-Arrays mit x/y-Werten |

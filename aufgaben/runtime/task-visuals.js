@@ -1,5 +1,5 @@
-import { buildBaumdiagrammFigure } from "../../assets/js/visuals/baumdiagramm.js";
-import { baumBlaetter, baumTiefe, buildAllgemeinerBaumFigure } from "../../assets/js/visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
+import { buildBaumdiagrammFigure } from "../../assets/js/visuals/baumdiagramm.js?v=20261208-baum";
+import { baumBlaetter, baumTiefe, buildAllgemeinerBaumFigure } from "../../assets/js/visuals/baumdiagramm-allgemein.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js";
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261205-title-wrap";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
@@ -705,7 +705,7 @@ function buildVftTable(spec) {
 
     function cell(idx) {
         if (givenSlots.has(idx)) {
-            return Number(slots[String(idx)]).toFixed(4);
+            return Number(slots[String(idx)]).toFixed(4).replace(".", ",");
         }
         return circled[idx] ?? String(idx);
     }
@@ -779,6 +779,20 @@ function renderTreeChoice(spec, wrapper) {
     });
 }
 
+/** Einzelnes Baumdiagramm mit Werten an Ästen und ggf. Pfadenden. */
+function renderBaum(spec, wrapper) {
+    if (!spec?.baum) return;
+    const container = document.createElement("div");
+    container.className = "intro";
+    const plot = document.createElement("div");
+    plot.className = "diagramm";
+    plot.style.maxWidth = "560px";
+    container.appendChild(plot);
+    wrapper.appendChild(container);
+    const fig = buildAllgemeinerBaumFigure(spec.baum, { breite: plot.clientWidth });
+    plotlyRender(plot, fig.data, fig.layout);
+}
+
 export function renderVisual(task, wrapper) {
     const visual = task?.visual;
     const spec = visual?.spec;
@@ -809,6 +823,11 @@ export function renderVisual(task, wrapper) {
 
     if (specType === "tree-choice") {
         renderTreeChoice(spec, wrapper);
+        return;
+    }
+
+    if (specType === "baum") {
+        renderBaum(spec, wrapper);
         return;
     }
 

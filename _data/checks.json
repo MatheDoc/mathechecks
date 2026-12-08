@@ -907,21 +907,29 @@
         "LernbereichAnzeigename": "Zufallsgrößen",
         "Nummer": 1,
         "check_id": "stochastik__zufallsgroessen__01",
-        "Ich kann": "den Erwartungswert einer allgemeinen Zufallsgröße berechnen.",
-        "Sammlung": "kennzahlen-erwartungswert",
-        "Schlagwort": "Erwartungswert",
+        "Ich kann": "die Wahrscheinlichkeitsverteilung einer Zufallsgröße aus einem Baumdiagramm aufstellen.",
+        "Sammlung": "verteilung-aufstellen",
+        "Schlagwort": "Verteilung aufstellen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-zufallsgroessen-01",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "allgemeine Formel",
-                "response": "\\(E(X) = \\sum x_i \\cdot P(X=x_i)\\)"
+                "cue": "1. Werte",
+                "response": "jedem Pfad den Wert der Zufallsgröße zuordnen, z. B. Erlös minus Kosten"
             },
             {
-                "cue": "Faustregel",
-                "response": "Wert und Wahrscheinlichkeit multiplizieren, dann alles addieren"
+                "cue": "2. Pfadwahrscheinlichkeiten",
+                "response": "Wahrscheinlichkeiten entlang des Pfades multiplizieren"
+            },
+            {
+                "cue": "3. Gleiche Werte",
+                "response": "Wahrscheinlichkeiten der Pfade addieren"
+            },
+            {
+                "cue": "4. Kontrolle",
+                "response": "Summe aller Wahrscheinlichkeiten ist \\(1\\)"
             }
         ]
     },
@@ -931,21 +939,29 @@
         "LernbereichAnzeigename": "Zufallsgrößen",
         "Nummer": 2,
         "check_id": "stochastik__zufallsgroessen__02",
-        "Ich kann": "die Standardabweichung einer allgemeinen Zufallsgröße berechnen.",
-        "Sammlung": "kennzahlen-standardabweichung",
-        "Schlagwort": "Standardabweichung",
+        "Ich kann": "den Erwartungswert und die Standardabweichung einer Zufallsgröße berechnen.",
+        "Sammlung": "kennzahlen-ew-sigma",
+        "Schlagwort": "Erwartungswert und Standardabweichung",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-zufallsgroessen-02",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "allgemeine Formel",
+                "cue": "Erwartungswert",
+                "response": "\\(E(X) = \\sum x_i \\cdot P(X=x_i)\\)"
+            },
+            {
+                "cue": "Standardabweichung",
                 "response": "\\( \\sigma(X) = \\sqrt{\\sum (x_i - E(X))^2 \\cdot P(X=x_i)} \\)"
             },
             {
-                "cue": "Erklärung der Formel",
-                "response": "Abweichung vom Erwartungswert quadrieren, mit Wahrscheinlichkeit multiplizieren, alles addieren und dann Wurzel ziehen"
+                "cue": "Varianz",
+                "response": "Ausdruck unter der Wurzel, \\(\\sigma^2(X)\\)"
+            },
+            {
+                "cue": "Erwartung bei \\(n\\) Durchführungen",
+                "response": "\\(n \\cdot E(X)\\)"
             }
         ]
     },
@@ -974,6 +990,14 @@
             {
                 "cue": "Faustregel für gewöhnliche Werte",
                 "response": "zwischen \\(E(X) - \\sigma(X)\\) und \\(E(X) + \\sigma(X)\\)"
+            },
+            {
+                "cue": "faires Spiel",
+                "response": "Erwartungswert des Gewinns ist \\(0\\)"
+            },
+            {
+                "cue": "Gewinn des Anbieters",
+                "response": "Gewinn der Spielenden mit umgekehrtem Vorzeichen"
             }
         ]
     },
@@ -983,21 +1007,25 @@
         "LernbereichAnzeigename": "Zufallsgrößen",
         "Nummer": 4,
         "check_id": "stochastik__zufallsgroessen__04",
-        "Ich kann": "bei gegebenen Erwartungswert eine fehlende Wahrscheinlichkeit und einen fehlenden Wert der Wahrscheinlichkeitsverteilung berechnen.",
+        "Ich kann": "bei gegebenem Erwartungswert einen fehlenden Wert und eine fehlende Wahrscheinlichkeit einer Wahrscheinlichkeitsverteilung bestimmen.",
         "Sammlung": "kennzahlen-fehlende-wsk",
-        "Schlagwort": "Wkt und Wert bestimmen",
+        "Schlagwort": "Wert und Wkt bestimmen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-zufallsgroessen-04",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. Fehlende Wahrscheinlichkeit berechnen",
-                "response": "1 - Summe aller gegebenen Wahrscheinlichkeiten"
+                "cue": "1. Fehlende Wahrscheinlichkeit",
+                "response": "\\(1\\) minus Summe aller gegebenen Wahrscheinlichkeiten"
             },
             {
-                "cue": "2. Fehlenden Wert berechnen",
-                "response": "Erwartungswert-Formel nach fehlendem Wert umstellen"
+                "cue": "2. Bedingung als Gleichung",
+                "response": "\\(E(X)\\) gleich dem vorgegebenen Wert, z. B. \\(0\\) bei einem fairen Spiel"
+            },
+            {
+                "cue": "3. Fehlenden Wert berechnen",
+                "response": "Erwartungswert-Gleichung nach dem Unbekannten umstellen"
             }
         ]
     },
@@ -1007,9 +1035,9 @@
         "LernbereichAnzeigename": "Zufallsgrößen",
         "Nummer": 5,
         "check_id": "stochastik__zufallsgroessen__05",
-        "Ich kann": "bei gegebenem Erwartungswert zwei fehlende Wahrscheinlichkeiten einer Wahrscheinlichkeitsverteilung berechnen.",
+        "Ich kann": "bei gegebenem Erwartungswert zwei fehlende Wahrscheinlichkeiten einer Wahrscheinlichkeitsverteilung bestimmen.",
         "Sammlung": "kennzahlen-fehlende-wsk-zwei",
-        "Schlagwort": "Zwei Wkt bstimmen",
+        "Schlagwort": "Zwei Wkt bestimmen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-stochastik-zufallsgroessen-05",
         "questionOrder": "fixed",
@@ -1025,7 +1053,7 @@
             },
             {
                 "cue": "3. Gleichungssystem lösen",
-                "response": "fehlende Werte mit Gleichsetzung- oder Einsetzungsverfahren berechnen"
+                "response": "fehlende Werte mit Gleichsetzungs- oder Einsetzungsverfahren berechnen"
             }
         ]
     },

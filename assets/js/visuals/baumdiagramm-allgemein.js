@@ -203,6 +203,26 @@ export function baumKurzform(knoten) {
         .join(" ");
 }
 
+/** Kurzform mit Werten, z. B. "B[0,4](R[0,8] V[0,2]) Z[0,6]" (Ast-Werte in eckigen Klammern). */
+export function baumKurzformMitWerten(knoten) {
+    const kinder = Array.isArray(knoten?.children) ? knoten.children : [];
+    return kinder
+        .map((k) => {
+            const wert = k.kante || k.ende ? `[${k.kante ?? ""}${k.ende ? `|${k.ende}` : ""}]` : "";
+            const unter = baumKurzformMitWerten(k);
+            return `${k.label ?? ""}${wert}${unter ? `(${unter})` : ""}`;
+        })
+        .join(" ");
+}
+
+/** KI-Kontext für ein einzelnes Baumdiagramm mit Werten (`baum`). */
+export function baumKontext(spec) {
+    return [
+        "Baumdiagramm (Kurzform: Label[Wahrscheinlichkeit am Ast], in Klammern die Verzweigung danach):",
+        `  ${baumKurzformMitWerten(spec?.baum)}`,
+    ].join("\n");
+}
+
 /** KI-Kontext für die Baumwahl: jeder Baum in Kurzform, z. B. "Baum A: B(R V) F(H K) Z". */
 export function treeChoiceKontext(spec) {
     const optionen = Array.isArray(spec?.options) ? spec.options : [];

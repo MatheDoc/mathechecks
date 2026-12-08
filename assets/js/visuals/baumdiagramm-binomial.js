@@ -109,7 +109,7 @@ export function buildBaumdiagrammBinomialFigure({ n = 3, p = 0.5, k = null }) {
             y: [(y0 + y1) / 2],
             mode: "text",
             type: "scatter",
-            text: [edge.prob.toFixed(2)],
+            text: [edge.prob.toFixed(2).replace(".", ",")],
             textposition: "middle center",
             hoverinfo: "none",
             showlegend: false,

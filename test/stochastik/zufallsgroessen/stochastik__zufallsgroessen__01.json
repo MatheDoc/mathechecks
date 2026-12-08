@@ -1,54 +1,144 @@
 {
     "fragen": [
         {
-            "frage": "Welche Formel berechnet den Erwartungswert einer diskreten Zufallsgröße?",
-            "antworten": ["\\(E(X)=\\sum x_i\\cdot P(X=x_i)\\)", "\\(E(X)=\\sum x_i+P(X=x_i)\\)", "\\(E(X)=\\sum P(X=x_i)\\)", "\\(E(X)=\\sqrt{\\sum x_i^2}\\)"],
-            "fehler": ["Werte und Wahrscheinlichkeiten addiert statt multipliziert", "Nur die stets 1 ergebende Wahrscheinlichkeitssumme gebildet", "Ungewichtete Quadratsumme verwendet"]
+            "frage": "Ein Pfad im Baumdiagramm hat die Äste \\(0{,}5\\) und \\(0{,}4\\). Wie groß ist seine Wahrscheinlichkeit?",
+            "antworten": [
+                "\\(0{,}2\\)",
+                "\\(0{,}9\\)",
+                "\\(0{,}1\\)",
+                "\\(0{,}45\\)"
+            ],
+            "fehler": [
+                "Wahrscheinlichkeiten addiert statt multipliziert",
+                "Differenz gebildet",
+                "Mittelwert gebildet"
+            ]
         },
         {
-            "frage": "Es gilt \\(P(X=0)=0{,}5\\) und \\(P(X=2)=0{,}5\\). Wie groß ist \\(E(X)\\)?",
-            "antworten": ["\\(1\\)", "\\(2\\)", "\\(0{,}5\\)", "\\(1{,}5\\)"],
-            "fehler": ["Nur den größeren Wert berücksichtigt", "Nur eine Wahrscheinlichkeit übernommen", "Werte und Wahrscheinlichkeiten ohne Gewichtung addiert"]
+            "frage": "Zwei Pfade führen zum selben Wert von \\(X\\), ihre Wahrscheinlichkeiten sind \\(0{,}12\\) und \\(0{,}28\\). Wie groß ist \\(P(X=x_i)\\) für diesen Wert?",
+            "antworten": [
+                "\\(0{,}4\\)",
+                "\\(0{,}0336\\)",
+                "\\(0{,}28\\)",
+                "\\(0{,}16\\)"
+            ],
+            "fehler": [
+                "Pfadwahrscheinlichkeiten multipliziert",
+                "Nur einen Pfad berücksichtigt",
+                "Differenz gebildet"
+            ]
         },
         {
-            "frage": "Es gilt \\(P(X=-1)=0{,}25\\) und \\(P(X=1)=0{,}75\\). Wie groß ist \\(E(X)\\)?",
-            "antworten": ["\\(0{,}5\\)", "\\(1\\)", "\\(-0{,}5\\)", "\\(0\\)"],
-            "fehler": ["Nur den wahrscheinlicheren Wert übernommen", "Vorzeichen der negativen Ausprägung vertauscht", "Werte ungewichtet gemittelt"]
+            "frage": "Was ist bei Pfaden zu tun, die zum selben Wert der Zufallsgröße führen?",
+            "antworten": [
+                "Ihre Wahrscheinlichkeiten addieren",
+                "Ihre Wahrscheinlichkeiten multiplizieren",
+                "Den Wert doppelt in die Tabelle schreiben",
+                "Nur den wahrscheinlicheren Pfad nehmen"
+            ],
+            "fehler": [
+                "Pfadmultiplikations- statt Pfadadditionsregel",
+                "Gleiche Werte nicht zusammengefasst",
+                "Einen Pfad weggelassen"
+            ]
         },
         {
-            "frage": "Welchen Beitrag liefert \\(x_i=3\\) mit \\(P(X=3)=0{,}2\\) zum Erwartungswert?",
-            "antworten": ["\\(0{,}6\\)", "\\(3{,}2\\)", "\\(0{,}0667\\)", "\\(2{,}8\\)"],
-            "fehler": ["Wert und Wahrscheinlichkeit addiert", "Wahrscheinlichkeit durch den Wert geteilt", "Wahrscheinlichkeit vom Wert abgezogen"]
+            "frage": "Ein Spiel kostet 2 € Einsatz, bei einem Treffer werden 5 € ausgezahlt. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einem Treffer?",
+            "antworten": [
+                "\\(3\\)",
+                "\\(5\\)",
+                "\\(7\\)",
+                "\\(-2\\)"
+            ],
+            "fehler": [
+                "Auszahlung statt Gewinn",
+                "Einsatz addiert",
+                "Wert bei Niete"
+            ]
         },
         {
-            "frage": "Es gilt \\(P(X=1)=0{,}4\\) und \\(P(X=2)=0{,}6\\). Wie groß ist \\(E(X)\\)?",
-            "antworten": ["\\(1{,}6\\)", "\\(3\\)", "\\(1\\)", "\\(1{,}5\\)"],
-            "fehler": ["Mögliche Werte ungewichtet addiert", "Nur Wahrscheinlichkeiten addiert", "Mögliche Werte ungewichtet gemittelt"]
+            "frage": "Ein Spiel kostet 2 € Einsatz. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einer Niete?",
+            "antworten": [
+                "\\(-2\\)",
+                "\\(0\\)",
+                "\\(2\\)",
+                "\\(-4\\)"
+            ],
+            "fehler": [
+                "Einsatz nicht abgezogen",
+                "Vorzeichen vergessen",
+                "Einsatz doppelt abgezogen"
+            ]
         },
         {
-            "frage": "Welche Aussage über die Wahrscheinlichkeiten einer vollständigen Verteilung ist richtig?",
-            "antworten": ["Ihre Summe ist \\(1\\)", "Ihr Produkt ist \\(1\\)", "Jede Wahrscheinlichkeit ist gleich groß", "Ihre Summe ist der Erwartungswert"],
-            "fehler": ["Summenbedingung als Produktbedingung formuliert", "Gleichverteilung ohne Grundlage angenommen", "Wahrscheinlichkeitssumme mit Erwartungswert verwechselt"]
+            "frage": "Ein Stück wird für 30 € verkauft, die variablen Stückkosten betragen 12 €. Wie groß ist der Deckungsbeitrag pro Stück?",
+            "antworten": [
+                "\\(18\\) €",
+                "\\(30\\) €",
+                "\\(42\\) €",
+                "\\(-12\\) €"
+            ],
+            "fehler": [
+                "Erlös statt Deckungsbeitrag",
+                "Kosten addiert",
+                "Wert bei Ausschuss"
+            ]
         },
         {
-            "frage": "Wie wird der Erwartungswert anschaulich beschrieben?",
-            "antworten": ["Als gewichteter Mittelwert der möglichen Werte", "Als größter möglicher Wert", "Als wahrscheinlichster Wert", "Als Summe aller möglichen Werte"],
-            "fehler": ["Erwartungswert mit Maximum verwechselt", "Erwartungswert mit Modalwert verwechselt", "Wahrscheinlichkeitsgewichtung ausgelassen"]
+            "frage": "Ein unverkäufliches Stück verursacht variable Kosten von 12 €. Welchen Deckungsbeitrag hat es?",
+            "antworten": [
+                "\\(-12\\) €",
+                "\\(0\\) €",
+                "\\(12\\) €",
+                "\\(-24\\) €"
+            ],
+            "fehler": [
+                "Kosten nicht berücksichtigt",
+                "Vorzeichen vergessen",
+                "Kosten doppelt abgezogen"
+            ]
         },
         {
-            "frage": "Wie groß ist der Erwartungswert eines fairen sechsseitigen Würfels?",
-            "antworten": ["\\(3{,}5\\)", "\\(3\\)", "\\(6\\)", "\\(21\\)"],
-            "fehler": ["Mittleren unteren Würfelwert gewählt", "Größten möglichen Wert gewählt", "Würfelwerte addiert, aber nicht durch 6 gewichtet"]
+            "frage": "In einer Verteilungstabelle stehen die Wahrscheinlichkeiten \\(0{,}5\\), \\(0{,}3\\) und \\(0{,}1\\). Was folgt?",
+            "antworten": [
+                "Es fehlt eine Wahrscheinlichkeit von \\(0{,}1\\)",
+                "Die Tabelle ist vollständig",
+                "Es fehlt eine Wahrscheinlichkeit von \\(0{,}9\\)",
+                "Die Werte müssen addiert \\(0\\) ergeben"
+            ],
+            "fehler": [
+                "Summenbedingung nicht geprüft",
+                "Summe statt Ergänzung zu 1",
+                "Wahrscheinlichkeiten mit Werten verwechselt"
+            ]
         },
         {
-            "frage": "Kann der Erwartungswert negativ sein?",
-            "antworten": ["Ja, wenn negative Werte ausreichend stark gewichtet sind", "Nein, Wahrscheinlichkeiten sind nicht negativ", "Nur wenn eine Wahrscheinlichkeit negativ ist", "Nur wenn alle Werte positiv sind"],
-            "fehler": ["Vorzeichen der Werte mit dem der Wahrscheinlichkeiten verwechselt", "Unzulässige negative Wahrscheinlichkeit vorausgesetzt", "Bedingung für einen negativen Erwartungswert umgekehrt"]
+            "frage": "Zwei unabhängige Fehler treten mit \\(0{,}1\\) und \\(0{,}2\\) auf. Wie groß ist die Wahrscheinlichkeit für beide Fehler?",
+            "antworten": [
+                "\\(0{,}02\\)",
+                "\\(0{,}3\\)",
+                "\\(0{,}72\\)",
+                "\\(0{,}2\\)"
+            ],
+            "fehler": [
+                "Addiert statt multipliziert",
+                "Wahrscheinlichkeit für keinen Fehler",
+                "Nur den größeren Fehler genommen"
+            ]
         },
         {
-            "frage": "Die Zufallsgröße \\(X\\) misst einen Gewinn in Euro. Welche Einheit hat \\(E(X)\\)?",
-            "antworten": ["Euro", "Prozent", "Keine Einheit", "Euro zum Quadrat"],
-            "fehler": ["Wahrscheinlichkeitsangabe mit der Einheit des Werts verwechselt", "Einheit der Zufallsgröße ignoriert", "Einheit der Varianz statt des Erwartungswerts gewählt"]
+            "frage": "Zwei unabhängige Fehler treten mit \\(0{,}1\\) und \\(0{,}2\\) auf. Welcher Term liefert die Wahrscheinlichkeit für genau einen Fehler?",
+            "antworten": [
+                "\\(0{,}1\\cdot0{,}8+0{,}9\\cdot0{,}2\\)",
+                "\\(0{,}1+0{,}2\\)",
+                "\\(0{,}1\\cdot0{,}2\\)",
+                "\\(0{,}9\\cdot0{,}8\\)"
+            ],
+            "fehler": [
+                "Gegenwahrscheinlichkeiten vergessen",
+                "Wahrscheinlichkeit für beide Fehler",
+                "Wahrscheinlichkeit für keinen Fehler"
+            ]
         }
     ]
 }

@@ -2,36 +2,44 @@
 layout: null
 permalink: /lernbereiche/stochastik/zufallsgroessen/beispiele/05-kennzahlen-fehlende-wsk-zwei.html
 ---
-Die Wahrscheinlichkeitsverteilung laute
 
-| $x_i$        | $-4$     | $-2$     | $-1$ | $1$      | $4$ |
-| ------------ | -------- | -------- | ---- | -------- | --- |
-| $P(X = x_i)$ | $0{,}15$ | $0{,}27$ | $x$  | $0{,}08$ | $y$ |
+Ein Hotel wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $X$ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Hotel 3,9 Sterne.
 
-Außerdem ist bekannt, dass $E(X)=0{,}29$
+| $x_i$        | $1$      | $2$ | $3$      | $4$ | $5$     |
+| ------------ | -------- | --- | -------- | --- | ------- |
+| $P(X = x_i)$ | $0{,}05$ | $x$ | $0{,}15$ | $y$ | $0{,}4$ |
 
-Da wir zwei Unbekannte haben, sind auch zwei Gleichungen nötig, um sie zu bestimmen:
+Bestimme die fehlenden Wahrscheinlichkeiten $x$ und $y$.
+
+Da wir zwei Unbekannte haben, sind auch zwei Gleichungen nötig:
 
 1. Die Summe der Wahrscheinlichkeiten muss 1 ergeben:
 
    $$
-   0{,}15 + 0{,}27 + x + 0{,}08 +y = 1
+   0{,}05 + x + 0{,}15 + y + 0{,}4 = 1
    $$
 
 2. Der gegebene Erwartungswert:
 
    $$
-   0{,}29 = (-4 \cdot 0{,}15) + (-2 \cdot 0{,}27) + (-1 \cdot x) + (1 \cdot 0{,}08) + (4 \cdot y)
+   1 \cdot 0{,}05 + 2x + 3 \cdot 0{,}15 + 4y + 5 \cdot 0{,}4 = 3{,}9
    $$
 
 Die Gleichungen lassen sich vereinfachen:
 
-1. $x + y = 0{,}5$
-2. $- x + 4y = 1{,}35$
+1. $x + y = 0{,}4$
+2. $2x + 4y = 1{,}4$
 
-Nun gibt es verschiedene Techniken, dieses Gleichungssystem zu lösen. Wir lösen zunächst nach $x$ auf:
+Wir lösen die erste Gleichung nach $x$ auf und setzen in die zweite ein:
 
-1. $x = 0{,}5 - y $
-2. $x = 4y - 1{,}35 $
+$$
+\begin{align*}
+x &= 0{,}4 - y \\
+2(0{,}4 - y) + 4y &= 1{,}4 \\
+0{,}8 + 2y &= 1{,}4 \quad |-0{,}8 \\
+2y &= 0{,}6 \quad |:2 \\
+y &= 0{,}3
+\end{align*}
+$$
 
-und setzen gleich: $0{,}5 -y = 4y - 1{,}35$. Es folgt $1{,}85 = 5y$ und so $y=0{,}37$. Nun folgt $x=0{,}5 - 0{,}37 = 0{,}13$.
+Damit ist $x = 0{,}4 - 0{,}3 = 0{,}1$. Eine Bewertung mit 2 Sternen hat also die Wahrscheinlichkeit $0{,}1$, eine mit 4 Sternen $0{,}3$.

@@ -1162,18 +1162,18 @@
             ]
         },
         {
-            "generator": "stochastik.zufallsgroessen.kennzahlen_vergleich",
+            "generator": "stochastik.zufallsgroessen.interpretationen",
             "seed": 3015,
             "targets": [
                 {
                     "gebiet": "stochastik",
                     "lernbereich": "zufallsgroessen",
-                    "sammlung": "kennzahlen-vergleich"
+                    "sammlung": "interpretationen"
                 }
             ]
         },
         {
-            "generator": "stochastik.zufallsgroessen.kennzahlen_tabelle_fehlende_wsk",
+            "generator": "stochastik.zufallsgroessen.kennzahlen_fehlende_wsk",
             "seed": 3016,
             "targets": [
                 {
@@ -1184,29 +1184,29 @@
             ]
         },
         {
-            "generator": "stochastik.zufallsgroessen.kennzahlen_tabelle_ew",
+            "generator": "stochastik.zufallsgroessen.kennzahlen_ew_sigma",
             "seed": 3017,
             "targets": [
                 {
                     "gebiet": "stochastik",
                     "lernbereich": "zufallsgroessen",
-                    "sammlung": "kennzahlen-erwartungswert"
+                    "sammlung": "kennzahlen-ew-sigma"
                 }
             ]
         },
         {
-            "generator": "stochastik.zufallsgroessen.kennzahlen_tabelle_sigma",
+            "generator": "stochastik.zufallsgroessen.verteilung_aufstellen",
             "seed": 3018,
             "targets": [
                 {
                     "gebiet": "stochastik",
                     "lernbereich": "zufallsgroessen",
-                    "sammlung": "kennzahlen-standardabweichung"
+                    "sammlung": "verteilung-aufstellen"
                 }
             ]
         },
         {
-            "generator": "stochastik.zufallsgroessen.kennzahlen_tabelle_fehlende_wsk_zwei",
+            "generator": "stochastik.zufallsgroessen.kennzahlen_fehlende_wsk_zwei",
             "seed": 3020,
             "targets": [
                 {
@@ -1494,16 +1494,6 @@
             "gebiet": "stochastik",
             "lernbereich": "binomialverteilung",
             "sammlung": "pruefung-binomial"
-        },
-        {
-            "gebiet": "stochastik",
-            "lernbereich": "zufallsgroessen",
-            "sammlung": "interpretationen"
-        },
-        {
-            "gebiet": "stochastik",
-            "lernbereich": "zufallsgroessen",
-            "sammlung": "aufstellen-wkt-verteilung"
         }
     ]
 }

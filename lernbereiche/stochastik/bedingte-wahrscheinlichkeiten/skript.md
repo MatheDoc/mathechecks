@@ -337,6 +337,8 @@ Wir bleiben bei der Prüfung der Rahmen ($D$: Haarriss, $A$: Alarm, $P(D)=0{,}04
 
 **Mehr als zwei Gruppen.** Bezieht der Hersteller seine Rahmen aus drei Werken, hat das Baumdiagramm auf der ersten Stufe drei Äste, und $P(D)$ ist die Summe von drei Pfadenden. Die Wahrscheinlichkeit, dass ein defekter Rahmen aus einem bestimmten Werk stammt, ist dann das Pfadende dieses Werks geteilt durch die Summe aller Pfadenden mit Haarriss. Der Teil ist ein Pfad, das Ganze die Summe aller Pfade, die zur Bedingung passen.
 
+**Unabhängigkeit im Sachkontext.** Eine Aussage wie „Ob ein Rahmen einen Haarriss hat, ist stochastisch unabhängig davon, ob er aus Werk 1 stammt“ prüfst du wie bei zwei Ereignissen: Du vergleichst den Anteil der Rahmen mit Haarriss in Werk 1, also $P_{W_1}(D)$, mit dem Gesamtanteil $P(D)=0{,}04$. Sind beide gleich, stimmt die Aussage. Liegt die Quote in Werk 1 dagegen bei 6&nbsp;%, hängt ein Haarriss vom Werk ab. Vorsicht bei mehr als zwei Ausgängen: Kann ein Flug pünktlich, verspätet oder ausgefallen sein, ist „nicht pünktlich“ nicht dasselbe wie „verspätet“. Das Ereignis setzt sich dann aus mehreren Pfaden zusammen, und aus der Unabhängigkeit des einen folgt nichts über das andere.
+
 **Wiederholte Prüfung.** Nur 44&nbsp;% der Alarme sind berechtigt. Der Hersteller prüft deshalb jeden Rahmen mit Alarm ein zweites Mal, und zwar unabhängig von der ersten Prüfung mit denselben Wahrscheinlichkeiten. Das Baumdiagramm erhält eine dritte Stufe, aber nur auf den Pfaden mit erstem Alarm. Die Pfade ohne ersten Alarm enden nach der zweiten Stufe, denn dort wird nicht weiter geprüft.
 
 Gesucht ist die Wahrscheinlichkeit, dass ein Rahmen mit zwei Alarmen einen Haarriss hat. Das Ganze sind die beiden Pfade mit zwei Alarmen:

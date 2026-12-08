@@ -1,8 +1,8 @@
-import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js";
-import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261127-tree-choice3";
-import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js";
+import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261208-baum";
+import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
+import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure, binomialIntervalProbability } from "../visuals/histogramm.js";
-import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js";
+import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261208-baum";
 import { buildGraphFigure } from "../visuals/graph.js?v=20261025-graph-dtick";
 import { buildHMethodeAbleitungFigure } from "../visuals/h-methode-ableitung.js";
 import { buildPunktwolkeRegressionFigure, createPunktwolkeRegressionScenario } from "../visuals/punktwolke-regression.js";

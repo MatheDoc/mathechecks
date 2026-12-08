@@ -232,7 +232,7 @@
       <text>stochastik__zufallsgroessen__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>X zählt Fehlschüsse. Für A gilt \(E(X_A)=1{,}5\), für B \(E(X_B)=2{,}5\). Wer hat langfristig weniger Fehlschüsse?</p>]]></text>
+      <text><![CDATA[<p>Der Gewinn \(X\) der Spielenden hat \(E(X)=-0{,}2\) (in €). Was nimmt der Betreiber bei 100 Spielen im Mittel ein?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>A</p>]]></text>
+      <text><![CDATA[<p>\(20\) €</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>B</p>]]></text>
+      <text><![CDATA[<p>\(-20\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größeren Erwartungswert als weniger Fehlschüsse gedeutet</p>]]></text>
+        <text><![CDATA[<p>Perspektive nicht gewechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide gleich viele</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unterschiedliche Erwartungswerte ignoriert</p>]]></text>
+        <text><![CDATA[<p>Nicht hochgerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ohne Standardabweichung nicht entscheidbar</p>]]></text>
+      <text><![CDATA[<p>\(2\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Standardabweichung unnötig für den Mittelwertvergleich verlangt</p>]]></text>
+        <text><![CDATA[<p>Falsch hochgerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>stochastik__zufallsgroessen__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für B gilt \(E(X_B)=2{,}5\) und \(\sigma(X_B)=2\). Welches Intervall ergibt \(E(X)\pm\sigma(X)\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Spiel kostet 1 € Einsatz, die Auszahlung \(A\) hat \(E(A)=1\). Was gilt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\([0{,}5;4{,}5]\)</p>]]></text>
+      <text><![CDATA[<p>Das Spiel ist fair</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([2;3]\)</p>]]></text>
+      <text><![CDATA[<p>Das Spiel begünstigt den Betreiber</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Halbe statt ganze Standardabweichung verwendet</p>]]></text>
+        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([0{,}5;2{,}5]\)</p>]]></text>
+      <text><![CDATA[<p>Das Spiel begünstigt die Spielenden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur untere Intervallhälfte angegeben</p>]]></text>
+        <text><![CDATA[<p>Fairness falsch eingeschätzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([2{,}5;4{,}5]\)</p>]]></text>
+      <text><![CDATA[<p>Bei jedem Spiel wird 1 € ausgezahlt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur obere Intervallhälfte angegeben</p>]]></text>
+        <text><![CDATA[<p>Erwartungswert als sicherer Wert gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

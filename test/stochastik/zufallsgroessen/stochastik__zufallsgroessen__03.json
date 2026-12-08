@@ -2,53 +2,143 @@
     "fragen": [
         {
             "frage": "Was beschreibt der Erwartungswert \\(E(X)\\) im Sachzusammenhang?",
-            "antworten": ["Den langfristig erwarteten Durchschnittswert", "Den größten möglichen Wert", "Den Wert jedes einzelnen Versuchs", "Die Streuung der Werte"],
-            "fehler": ["Erwartungswert mit Maximum verwechselt", "Langfristigen Mittelwert als sicheres Einzelergebnis gedeutet", "Erwartungswert mit Standardabweichung verwechselt"]
+            "antworten": [
+                "Den langfristig erwarteten Durchschnittswert",
+                "Den größten möglichen Wert",
+                "Den Wert jedes einzelnen Versuchs",
+                "Die Streuung der Werte"
+            ],
+            "fehler": [
+                "Erwartungswert mit Maximum verwechselt",
+                "Langfristigen Mittelwert als sicheres Einzelergebnis gedeutet",
+                "Erwartungswert mit Standardabweichung verwechselt"
+            ]
         },
         {
             "frage": "Muss der Erwartungswert selbst ein möglicher Wert der Zufallsgröße sein?",
-            "antworten": ["Nein", "Ja, immer", "Nur bei negativen Werten", "Nur wenn die Standardabweichung größer als 1 ist"],
-            "fehler": ["Gewichteten Mittelwert fälschlich als möglichen Einzelwert vorausgesetzt", "Möglichkeit ohne Grundlage vom Vorzeichen abhängig gemacht", "Möglichkeit ohne Grundlage von der Standardabweichung abhängig gemacht"]
+            "antworten": [
+                "Nein",
+                "Ja, immer",
+                "Nur bei negativen Werten",
+                "Nur wenn die Standardabweichung größer als 1 ist"
+            ],
+            "fehler": [
+                "Gewichteten Mittelwert fälschlich als möglichen Einzelwert vorausgesetzt",
+                "Möglichkeit ohne Grundlage vom Vorzeichen abhängig gemacht",
+                "Möglichkeit ohne Grundlage von der Standardabweichung abhängig gemacht"
+            ]
         },
         {
             "frage": "Was beschreibt die Standardabweichung \\(\\sigma(X)\\)?",
-            "antworten": ["Wie stark die Werte um den Erwartungswert streuen", "Welcher Wert am häufigsten auftritt", "Wie groß die Summe der Wahrscheinlichkeiten ist", "Welchen Maximalwert X annimmt"],
-            "fehler": ["Standardabweichung mit Modalwert verwechselt", "Standardabweichung mit Wahrscheinlichkeitssumme verwechselt", "Streuung mit Maximum verwechselt"]
+            "antworten": [
+                "Wie stark die Werte um den Erwartungswert streuen",
+                "Welcher Wert am häufigsten auftritt",
+                "Wie groß die Summe der Wahrscheinlichkeiten ist",
+                "Welchen Maximalwert X annimmt"
+            ],
+            "fehler": [
+                "Standardabweichung mit Modalwert verwechselt",
+                "Standardabweichung mit Wahrscheinlichkeitssumme verwechselt",
+                "Streuung mit Maximum verwechselt"
+            ]
         },
         {
             "frage": "Zwei Zufallsgrößen haben denselben Erwartungswert. Welche ist konstanter?",
-            "antworten": ["Die mit der kleineren Standardabweichung", "Die mit der größeren Standardabweichung", "Immer die mit dem größeren Maximalwert", "Beide müssen gleich konstant sein"],
-            "fehler": ["Größere Streuung als höhere Konstanz gedeutet", "Konstanz nur vom Maximum abhängig gemacht", "Gleiche Lage mit gleicher Streuung verwechselt"]
+            "antworten": [
+                "Die mit der kleineren Standardabweichung",
+                "Die mit der größeren Standardabweichung",
+                "Immer die mit dem größeren Maximalwert",
+                "Beide müssen gleich konstant sein"
+            ],
+            "fehler": [
+                "Größere Streuung als höhere Konstanz gedeutet",
+                "Konstanz nur vom Maximum abhängig gemacht",
+                "Gleiche Lage mit gleicher Streuung verwechselt"
+            ]
         },
         {
-            "frage": "X zählt Fehlschüsse. Für A gilt \\(E(X_A)=1{,}5\\), für B \\(E(X_B)=2{,}5\\). Wer hat langfristig weniger Fehlschüsse?",
-            "antworten": ["A", "B", "Beide gleich viele", "Ohne Standardabweichung nicht entscheidbar"],
-            "fehler": ["Größeren Erwartungswert als weniger Fehlschüsse gedeutet", "Unterschiedliche Erwartungswerte ignoriert", "Standardabweichung unnötig für den Mittelwertvergleich verlangt"]
+            "frage": "Der Gewinn \\(X\\) der Spielenden hat \\(E(X)=-0{,}2\\) (in €). Was nimmt der Betreiber bei 100 Spielen im Mittel ein?",
+            "antworten": [
+                "\\(20\\) €",
+                "\\(-20\\) €",
+                "\\(0{,}2\\) €",
+                "\\(2\\) €"
+            ],
+            "fehler": [
+                "Perspektive nicht gewechselt",
+                "Nicht hochgerechnet",
+                "Falsch hochgerechnet"
+            ]
         },
         {
             "frage": "Für A gilt \\(E(X_A)=1{,}5\\) und \\(\\sigma(X_A)=0{,}5\\). Welches Intervall ergibt die Faustregel \\(E(X)\\pm\\sigma(X)\\)?",
-            "antworten": ["\\([1;2]\\)", "\\([1;1{,}5]\\)", "\\([1{,}5;2]\\)", "\\([-1;2]\\)"],
-            "fehler": ["Nur untere Intervallhälfte angegeben", "Nur obere Intervallhälfte angegeben", "Erwartungswert und Standardabweichung vertauscht"]
+            "antworten": [
+                "\\([1;2]\\)",
+                "\\([1;1{,}5]\\)",
+                "\\([1{,}5;2]\\)",
+                "\\([-1;2]\\)"
+            ],
+            "fehler": [
+                "Nur untere Intervallhälfte angegeben",
+                "Nur obere Intervallhälfte angegeben",
+                "Erwartungswert und Standardabweichung vertauscht"
+            ]
         },
         {
-            "frage": "Für B gilt \\(E(X_B)=2{,}5\\) und \\(\\sigma(X_B)=2\\). Welches Intervall ergibt \\(E(X)\\pm\\sigma(X)\\)?",
-            "antworten": ["\\([0{,}5;4{,}5]\\)", "\\([2;3]\\)", "\\([0{,}5;2{,}5]\\)", "\\([2{,}5;4{,}5]\\)"],
-            "fehler": ["Halbe statt ganze Standardabweichung verwendet", "Nur untere Intervallhälfte angegeben", "Nur obere Intervallhälfte angegeben"]
+            "frage": "Ein Spiel kostet 1 € Einsatz, die Auszahlung \\(A\\) hat \\(E(A)=1\\). Was gilt?",
+            "antworten": [
+                "Das Spiel ist fair",
+                "Das Spiel begünstigt den Betreiber",
+                "Das Spiel begünstigt die Spielenden",
+                "Bei jedem Spiel wird 1 € ausgezahlt"
+            ],
+            "fehler": [
+                "Fairness falsch eingeschätzt",
+                "Fairness falsch eingeschätzt",
+                "Erwartungswert als sicherer Wert gedeutet"
+            ]
         },
         {
             "frage": "Es gilt \\(E(X)=1{,}5\\), \\(\\sigma(X)=0{,}5\\). Wo liegt der Wert 3 relativ zur Ein-Sigma-Umgebung?",
-            "antworten": ["Oberhalb der Umgebung", "Innerhalb der Umgebung", "Genau auf der oberen Grenze", "Unterhalb der Umgebung"],
-            "fehler": ["Abstand zum Erwartungswert unterschätzt", "Obere Grenze falsch berechnet", "Richtung der Abweichung verwechselt"]
+            "antworten": [
+                "Oberhalb der Umgebung",
+                "Innerhalb der Umgebung",
+                "Genau auf der oberen Grenze",
+                "Unterhalb der Umgebung"
+            ],
+            "fehler": [
+                "Abstand zum Erwartungswert unterschätzt",
+                "Obere Grenze falsch berechnet",
+                "Richtung der Abweichung verwechselt"
+            ]
         },
         {
             "frage": "Es gilt \\(E(X)=2{,}5\\), \\(\\sigma(X)=2\\). Wo liegt der Wert 2 relativ zur Ein-Sigma-Umgebung?",
-            "antworten": ["Innerhalb der Umgebung", "Unterhalb der Umgebung", "Genau auf der unteren Grenze", "Oberhalb der Umgebung"],
-            "fehler": ["Jeden Wert unter dem Erwartungswert als außerhalb gedeutet", "Standardabweichung mit der unteren Grenze verwechselt", "Richtung der Abweichung verwechselt"]
+            "antworten": [
+                "Innerhalb der Umgebung",
+                "Unterhalb der Umgebung",
+                "Genau auf der unteren Grenze",
+                "Oberhalb der Umgebung"
+            ],
+            "fehler": [
+                "Jeden Wert unter dem Erwartungswert als außerhalb gedeutet",
+                "Standardabweichung mit der unteren Grenze verwechselt",
+                "Richtung der Abweichung verwechselt"
+            ]
         },
         {
             "frage": "Zwei Zufallsgrößen haben denselben Erwartungswert, aber unterschiedliche Standardabweichungen. Was folgt?",
-            "antworten": ["Sie haben denselben langfristigen Mittelwert, aber unterschiedlich starke Schwankungen", "Sie haben unterschiedliche Mittelwerte", "Sie besitzen dieselbe Verteilung", "Die mit größerer Standardabweichung hat sicher größere Einzelwerte"],
-            "fehler": ["Gleiche Erwartungswerte ignoriert", "Gleiche Lage und gleiche Verteilung verwechselt", "Stärkere Streuung als sichere Größenordnung jedes Einzelwerts gedeutet"]
+            "antworten": [
+                "Sie haben denselben langfristigen Mittelwert, aber unterschiedlich starke Schwankungen",
+                "Sie haben unterschiedliche Mittelwerte",
+                "Sie besitzen dieselbe Verteilung",
+                "Die mit größerer Standardabweichung hat sicher größere Einzelwerte"
+            ],
+            "fehler": [
+                "Gleiche Erwartungswerte ignoriert",
+                "Gleiche Lage und gleiche Verteilung verwechselt",
+                "Stärkere Streuung als sichere Größenordnung jedes Einzelwerts gedeutet"
+            ]
         }
     ]
 }
