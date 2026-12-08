@@ -1,0 +1,113 @@
+# Warm-Up zu Check 4 „Einen fehlenden Wert und eine fehlende Wahrscheinlichkeit bestimmen“ (Zufallsgrößen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: fehlende Wahrscheinlichkeit = 1 − Summe der übrigen; Bedingung → Gleichung für E(X)
+# (fair: 0, Betreiber nimmt c ein: −c, Deckungsbeitrag c: c); lineare Gleichung lösen.
+# Falle: Vorzeichen der Bedingung; Unbekannte in mehreren Werten (Einsatz e, Preis p, 0,5p).
+# Musterbeispiel: beispiele/04-kennzahlen-fehlende-wsk.md (Losbude).
+# Training: Hauptgewinn (7), Einsatz e (7), Preis p (6); je Aufgabe Wahrscheinlichkeit und Wert.
+# Zahlen (per Python/sympy nachgerechnet):
+#   Idee:   y = 1 − 0,2 − 0,05 = 0,75; fair: 0,05a − 0,6 = 0 → a = 12
+#   Losbude: y = 0,75; 0,01a − 0,4 = −0,25 → a = 15
+#   Einsatz: y = 0,6; E(X) = 1,6 − e = −0,4 → e = 2
+#   Preis:  0,85 / 0,1 / 0,05; Werte p − 3,3 / 0,5p − 3,3 / −5,3; E = 0,9p − 3,4 = 2 → p = 6
+
+check_id: stochastik__zufallsgroessen__04
+abschluss: '<p>Im Training bestimmst du zuerst die fehlende Wahrscheinlichkeit, dann den fehlenden Wert: Hauptgewinn, Einsatz $e$ oder Preis $p$. Übersetze die Bedingung in $E(X)=\ldots$ und achte auf das Vorzeichen.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Die Bedingung wird zur Gleichung'
+    text: '<p>Bei einem Glücksspiel beträgt der Einsatz 1 €. Ausgezahlt werden nichts, 2 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn in € (Auszahlung minus Einsatz):</p>$$\begin{array}{c|ccc}x_i&-1&1&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}05\end{array}$$<p>Wie groß muss der Hauptgewinn sein, damit das Spiel fair ist?</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Zuerst die fehlende Wahrscheinlichkeit.'
+        knopf: 'Zeigen'
+        text: '<p>Alle Wahrscheinlichkeiten ergeben zusammen $1$:</p>$$y=1-0{,}2-0{,}05=0{,}75$$'
+      - typ: aufdecken
+        frage: 'Fair heißt: Auf lange Sicht gewinnt niemand etwas.'
+        knopf: 'Gleichung zeigen'
+        text: '<p>Der Erwartungswert des Gewinns ist also $0$. Damit wird die Bedingung zu einer Gleichung mit der Unbekannten $a$:</p>$$\begin{align*}(-1)\cdot 0{,}75+1\cdot 0{,}2+(a-1)\cdot 0{,}05&=0\\0{,}05a-0{,}6&=0\quad|+0{,}6\\0{,}05a&=0{,}6\quad|:0{,}05\\a&=12\end{align*}$$<p>Bei einem Hauptgewinn von 12 € ist das Spiel fair.</p><p><strong>Merke:</strong></p><ul><li>Fehlende Wahrscheinlichkeit: $1$ minus die Summe der übrigen.</li><li>Die Bedingung wird zur Gleichung $E(X)=\ldots$, z. B. $E(X)=0$ bei einem fairen Spiel.</li><li>Die Gleichung ist linear und lässt sich nach der Unbekannten auflösen.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Der Betreiber will etwas einnehmen'
+    text: '<p>Bei einer Losbude kostet ein Los 1 €. Ausgezahlt werden nichts, 2 €, 5 € oder ein Hauptgewinn $a$ (in €). $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|cccc}x_i&-1&1&4&a-1\\\hline P(X=x_i)&y&0{,}2&0{,}04&0{,}01\end{array}$$<p>Der Betreiber möchte pro Los im Mittel 0,25 € einnehmen.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Die fehlende Wahrscheinlichkeit'
+        knopf: 'Zeigen'
+        text: '$$y=1-(0{,}2+0{,}04+0{,}01)=0{,}75$$'
+      - typ: auswahl
+        frage: 'Welche Bedingung gilt für den Gewinn $X$ der Spielenden?'
+        optionen:
+          - '$E(X)=-0{,}25$'
+          - '$E(X)=0{,}25$'
+          - '$E(X)=0$'
+        korrekt: 0
+        hinweis: 'Was der Betreiber einnimmt, verlieren die Spielenden.'
+        danach: '<p>Die Spielenden verlieren im Mittel 0,25 € pro Los, also ist ihr erwarteter Gewinn negativ.</p>'
+      - typ: aufdecken
+        frage: 'Gleichung aufstellen und nach $a$ auflösen'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}-0{,}75+0{,}2+0{,}16+(a-1)\cdot 0{,}01&=-0{,}25\\0{,}01a-0{,}4&=-0{,}25\quad|+0{,}4\\0{,}01a&=0{,}15\quad|:0{,}01\\a&=15\end{align*}$$<p>Der Hauptgewinn beträgt 15 €.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Bedingung?'
+    text: '<p>Übersetze jede Angabe in eine Gleichung für den Erwartungswert. Bei den Spielen ist $X$ der Gewinn der Spielenden, bei der Produktion der Deckungsbeitrag pro Stück.</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jeder Angabe ihre Bedingung zu.'
+        titel_links: 'Angabe'
+        titel_rechts: 'Bedingung'
+        paare:
+          - { links: 'Das Spiel ist fair.', rechts: '$E(X)=0$' }
+          - { links: 'Der Betreiber nimmt pro Spiel im Mittel 0,30 € ein.', rechts: '$E(X)=-0{,}3$' }
+          - { links: 'Der Deckungsbeitrag beträgt im Mittel 2 € pro Stück.', rechts: '$E(X)=2$' }
+        hinweis: 'Gewinnt der Betreiber, verlieren die Spielenden. Der Deckungsbeitrag ist schon die gesuchte Größe.'
+
+  - phase: mitmachen
+    titel: 'Der Einsatz ist gesucht'
+    text: '<p>Bei einem Glücksrad werden nichts, 2 € oder 10 € ausgezahlt. Der Einsatz $e$ (in €) soll noch festgelegt werden. $X$ ist der Gewinn einer spielenden Person in €:</p>$$\begin{array}{c|ccc}x_i&-e&2-e&10-e\\\hline P(X=x_i)&y&0{,}3&0{,}1\end{array}$$<p>Der Betreiber möchte pro Spiel im Mittel 0,40 € einnehmen.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme die fehlende Wahrscheinlichkeit.'
+        felder:
+          - { label: '$y=$', loesung: 0.6, aria: 'fehlende Wahrscheinlichkeit' }
+        hinweis: 'Ziehe die gegebenen Wahrscheinlichkeiten von $1$ ab.'
+      - typ: auswahl
+        frage: 'Welche Gleichung beschreibt die Bedingung?'
+        optionen:
+          - '$-e\cdot 0{,}6+(2-e)\cdot 0{,}3$<br>$+(10-e)\cdot 0{,}1=-0{,}4$'
+          - '$-e\cdot 0{,}6+2\cdot 0{,}3$<br>$+10\cdot 0{,}1=-0{,}4$'
+          - '$-e\cdot 0{,}6+(2-e)\cdot 0{,}3$<br>$+(10-e)\cdot 0{,}1=0{,}4$'
+        korrekt: 0
+        hinweis: 'Der Einsatz wird bei jedem Ergebnis abgezogen. Und was der Betreiber einnimmt, verlieren die Spielenden.'
+      - typ: eingabe
+        frage: 'Löse die Gleichung nach $e$ auf.'
+        felder:
+          - { label: '$e=$', einheit: '€', loesung: 2, aria: 'Einsatz' }
+        hinweis: 'Ausmultiplizieren: Die Summanden mit $e$ ergeben zusammen $-e$, die übrigen $1{,}6$.'
+        danach: '$$\begin{align*}1{,}6-e&=-0{,}4\quad|-1{,}6\\-e&=-2\\e&=2\end{align*}$$<p>Der Einsatz muss 2 € betragen.</p>'
+
+  - phase: mitmachen
+    titel: 'Der Preis ist gesucht'
+    text: '<p>Ein Betrieb verkauft einwandfreie Ware zum Preis $p$ (in €), B-Ware mit $50\,\%$ Rabatt. Ausschuss ist unverkäuflich und kostet 2 € Entsorgung. Die variablen Stückkosten betragen 3,30 €. $X$ ist der Deckungsbeitrag pro Stück in €.</p><ul><li>einwandfrei: $0{,}85$</li><li>B-Ware: $0{,}1$</li><li>Ausschuss: $0{,}05$</li></ul>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Welcher Deckungsbeitrag gehört zu welcher Qualität?'
+        titel_links: 'Qualität'
+        titel_rechts: 'Deckungsbeitrag'
+        paare:
+          - { links: 'einwandfrei', rechts: '$p-3{,}3$' }
+          - { links: 'B-Ware', rechts: '$0{,}5p-3{,}3$' }
+          - { links: 'Ausschuss', rechts: '$-5{,}3$' }
+        hinweis: 'Der Rabatt betrifft nur den Preis, die Stückkosten fallen voll an. Ausschuss bringt keinen Erlös, kostet aber Stückkosten und Entsorgung.'
+      - typ: eingabe
+        frage: 'Bestimme $p$ so, dass der Deckungsbeitrag pro Stück im Mittel 2 € beträgt.'
+        felder:
+          - { label: '$p=$', einheit: '€', loesung: 6, toleranz: 0.01, aria: 'Preis' }
+        hinweis: '<p>Setze $E(X)=2$:</p>$$(p-3{,}3)\cdot 0{,}85+(0{,}5p-3{,}3)\cdot 0{,}1+(-5{,}3)\cdot 0{,}05=2$$'
+        danach: '$$\begin{align*}0{,}9p-3{,}4&=2\quad|+3{,}4\\0{,}9p&=5{,}4\quad|:0{,}9\\p&=6\end{align*}$$'

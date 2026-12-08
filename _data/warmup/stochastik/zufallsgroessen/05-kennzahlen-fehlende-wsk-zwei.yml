@@ -1,0 +1,89 @@
+# Warm-Up zu Check 5 „Zwei fehlende Wahrscheinlichkeiten bestimmen“ (Zufallsgrößen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: zwei Unbekannte → zwei Gleichungen (Summe = 1, Erwartungswert); vereinfachen, mit
+# dem Einsetzungsverfahren lösen. Fallen: nur die E-Gleichung; Einnahme des Betreibers statt
+# mittlerer Auszahlung einsetzen.
+# Musterbeispiel: beispiele/05-kennzahlen-fehlende-wsk-zwei.md (Hotelbewertung).
+# Training: Sterne (5), Glücksrad mit Auszahlung und Einnahme (5), Notdienst (5),
+# Nutzungsdauer mit zwei Werten (5); Eingabe beider Wahrscheinlichkeiten.
+# Zahlen (per Python/sympy nachgerechnet):
+#   Idee:   Kugeln 1/2/3, P(3) = 0,2, E = 2,1 → a + b = 0,8, a + 2b = 1,5 → a = 0,1, b = 0,7;
+#           Gegenbeispiel a = b = 0,5 erfüllt E = 2,1, aber Summe 1,2
+#   Hotel:  x + y = 0,4; bekannte Summanden 2,5 → 2x + 4y = 1,4 → y = 0,3, x = 0,1
+#   Rad:    Einsatz 2, Einnahme 0,25 → E = 1,75; x + z = 0,45, x + 5z = 1,25 → z = 0,2, x = 0,25
+
+check_id: stochastik__zufallsgroessen__05
+abschluss: '<p>Im Training bestimmst du zwei fehlende Wahrscheinlichkeiten: Summe $1$ und Erwartungswert ergeben zwei Gleichungen, die du mit dem Einsetzungsverfahren löst. Gibt es nur zwei Werte, sind beide Wahrscheinlichkeiten unbekannt, der Weg bleibt derselbe.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Zwei Unbekannte, zwei Gleichungen'
+    text: '<p>Eine Eisdiele verkauft Becher mit 1, 2 oder 3 Kugeln. $X$ ist die Anzahl der Kugeln pro Becher. Im Mittel enthält ein Becher $2{,}1$ Kugeln.</p>$$\begin{array}{c|ccc}x_i&1&2&3\\\hline P(X=x_i)&a&b&0{,}2\end{array}$$'
+    schritte:
+      - typ: aufdecken
+        frage: 'Der Erwartungswert liefert eine Gleichung.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}1\cdot a+2\cdot b+3\cdot 0{,}2&=2{,}1\\a+2b&=1{,}5\end{align*}$$<p>Diese Gleichung erfüllen viele Paare, z. B. $a=0{,}1$, $b=0{,}7$ oder $a=0{,}5$, $b=0{,}5$.</p>'
+      - typ: auswahl
+        frage: 'Schau in die Tabelle: Welches der beiden Paare ist eine mögliche Verteilung?'
+        optionen:
+          - '$a=0{,}1$, $b=0{,}7$'
+          - '$a=0{,}5$, $b=0{,}5$'
+          - 'beide'
+        korrekt: 0
+        hinweis: 'Addiere jeweils alle drei Wahrscheinlichkeiten der Tabelle.'
+        danach: '<p>Bei $a=b=0{,}5$ ergibt die Summe $0{,}5+0{,}5+0{,}2=1{,}2$. Erst die zweite Gleichung $a+b+0{,}2=1$ legt die Lösung eindeutig fest.</p><p><strong>Merke:</strong></p><ul><li>Für zwei Unbekannte brauchst du zwei Gleichungen: Summe der Wahrscheinlichkeiten $=1$ und die Erwartungswertgleichung.</li><li>Beide vereinfachen, dann das Gleichungssystem lösen.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Das Gleichungssystem lösen'
+    text: '<p>Ein Hotel wird mit 1 bis 5 Sternen bewertet. $X$ ist die Anzahl der Sterne einer Bewertung. Im Mittel erhält das Hotel $3{,}9$ Sterne.</p>$$\begin{array}{c|ccccc}x_i&1&2&3&4&5\\\hline P(X=x_i)&0{,}05&x&0{,}15&y&0{,}4\end{array}$$'
+    schritte:
+      - typ: aufdecken
+        frage: 'Die beiden Gleichungen'
+        knopf: 'Zeigen'
+        text: '$$0{,}05+x+0{,}15+y+0{,}4=1$$$$0{,}05+2x+0{,}45+4y+2=3{,}9$$<p>Die erste vereinfacht sich zu $x+y=0{,}4$.</p>'
+      - typ: auswahl
+        frage: 'Wie lautet die zweite Gleichung vereinfacht?'
+        optionen:
+          - '$2x+4y=1{,}4$'
+          - '$2x+4y=3{,}9$'
+          - '$2x+4y=2{,}5$'
+        korrekt: 0
+        hinweis: 'Die bekannten Summanden $0{,}05+0{,}45+2=2{,}5$ kommen auf die rechte Seite.'
+      - typ: aufdecken
+        frage: 'Einsetzungsverfahren'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Die erste Gleichung nach $x$ auflösen und in die zweite einsetzen:</p>$$\begin{align*}x&=0{,}4-y\\2(0{,}4-y)+4y&=1{,}4\\0{,}8+2y&=1{,}4\quad|-0{,}8\\2y&=0{,}6\quad|:2\\y&=0{,}3\end{align*}$$<p>Damit ist $x=0{,}4-0{,}3=0{,}1$.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Glücksrad: erst die mittlere Auszahlung'
+    text: '<p>Bei einem Glücksrad beträgt der Einsatz 2 €. $X$ ist die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,25 € ein.</p>$$\begin{array}{c|cccc}x_i&0&1&5&10\\\hline P(X=x_i)&0{,}5&x&z&0{,}05\end{array}$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Welchen Wert hat $E(X)$?'
+        optionen:
+          - '$1{,}75$'
+          - '$0{,}25$'
+          - '$2{,}25$'
+        korrekt: 0
+        hinweis: '$X$ ist die Auszahlung, nicht der Gewinn. Der Betreiber behält im Mittel 0,25 € vom Einsatz.'
+        danach: '$$E(X)=2-0{,}25=1{,}75$$'
+      - typ: eingabe
+        frage: 'Vereinfache die beiden Gleichungen. Ergänze die rechten Seiten.'
+        layout: zeile
+        felder:
+          - { label: '$x+z=$', loesung: 0.45, aria: 'rechte Seite der Summengleichung' }
+          - { label: '$x+5z=$', loesung: 1.25, aria: 'rechte Seite der Erwartungswertgleichung' }
+        hinweis: 'Summe: $1-0{,}5-0{,}05$. Erwartungswert: Von $1{,}75$ den bekannten Summanden $10\cdot 0{,}05$ abziehen.'
+      - typ: eingabe
+        frage: 'Löse das Gleichungssystem.'
+        layout: zeile
+        felder:
+          - { label: '$x=$', loesung: 0.25, aria: 'Wahrscheinlichkeit für 1 Euro' }
+          - { label: '$z=$', loesung: 0.2, aria: 'Wahrscheinlichkeit für 5 Euro' }
+        hinweis: 'Setze $x=0{,}45-z$ in die zweite Gleichung ein: $0{,}45+4z=1{,}25$.'
+
