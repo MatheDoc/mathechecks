@@ -982,7 +982,7 @@ Musteraufgabe: ein Durchgang rechnerisch, ein Durchgang mit graphischer Zuordnun
 
 ### Aufgabe
 
-In einer Schreinerei fallen beim Zuschnitt rechteckige Restholzplatten an. Eine Kamera an der Zuschnittanlage misst Länge und Breite jeder Platte. Die Platten sollen auf drei Lagerfächer verteilt werden, sodass in jedem Fach möglichst ähnlich große Platten liegen. Neun Platten wurden bisher gemessen (Länge $\mid$ Breite, in dm):
+In einer Schreinerei fallen beim Zuschnitt rechteckige Restholzplatten an. Eine Kamera an der Zuschnittanlage misst Länge und Breite jeder Platte; als Länge wird jeweils die längere Seite gemessen. Die Platten sollen auf drei Lagerfächer verteilt werden, sodass in jedem Fach möglichst ähnlich große Platten liegen. Neun Platten wurden bisher gemessen (Länge $\mid$ Breite, in dm):
 
 $P_1(3\mid 1)$, $P_2(4\mid 3)$, $P_3(6\mid 4)$, $P_4(8\mid 2)$, $P_5(9\mid 1)$, $P_6(10\mid 6)$, $P_7(11\mid 5)$, $P_8(12\mid 2)$, $P_9(12\mid 6)$
 
@@ -992,7 +992,7 @@ Runde berechnete Zentren und Abstandsquadrate auf zwei Nachkommastellen.
 
 a) Führe den k-Means-Algorithmus mit den Startzentren $z_A = (8\mid 4)$, $z_B = (9\mid 2)$ und $z_C = (12\mid 3)$ rechnerisch bis zum stationären Zustand durch.
 
-b) Führe den k-Means-Algorithmus mit den Startzentren $z_A = (6\mid 5)$, $z_B = (11\mid 0)$ und $z_C = (8\mid 5)$ bis zum stationären Zustand durch. Ordne die Punkte dabei graphisch zu: Zeichne in jeder Iteration die Zentren und die Clustergrenzen ein.
+b) Führe den k-Means-Algorithmus mit den Startzentren $z_A = (2\mid 5)$, $z_B = (13\mid 4)$ und $z_C = (11\mid 6)$ bis zum stationären Zustand durch. Ordne die Punkte dabei graphisch zu: Zeichne in jeder Iteration die Zentren und die Clustergrenzen ein.
 
 ![Restholzplatten mit den Startzentren aus b)](k-means-bilder/holz-start.svg)
 
@@ -1004,6 +1004,7 @@ d) Interpretiere die bessere Einteilung.
 2. Eine neue Platte ist 8 dm lang und 4 dm breit. In welches Fach kommt sie? Beurteile die Zuordnung.
 3. Erkläre am Beispiel der Platte $P_8$, wie sich die beiden Einteilungen unterscheiden.
 4. Die Schreinerei möchte die Fächer passend zu den Clusterzentren bauen, z. B. Fach C mit $11\,\text{dm} \times 5{,}67\,\text{dm}$. Beurteile diesen Vorschlag.
+5. Begründe, warum festgelegt werden muss, welche Seite einer Platte als Länge gilt.
 
 ### Musterlösung
 
@@ -1087,7 +1088,7 @@ Bei drei Zentren: Mittelsenkrechten der drei Verbindungsstrecken einzeichnen. Si
 
 **1. Iteration**
 
-Alte Zentren: $z_A = (6\mid 5)$, $z_B = (11\mid 0)$ und $z_C = (8\mid 5)$; die Mittelsenkrechten schneiden sich in $(7\mid 1)$.
+Alte Zentren: $z_A = (2\mid 5)$, $z_B = (13\mid 4)$ und $z_C = (11\mid 6)$; die Mittelsenkrechten schneiden sich in $(7{,}1\mid 0{,}1)$.
 
 ![1. Iteration](k-means-bilder/holz-s2-iteration1.svg)
 
@@ -1159,3 +1160,192 @@ Die Einteilung aus b) hat die kleinere Güte ($21{,}35 < 23{,}86$) und ist damit
 2. Der Punkt $(8\mid 4)$ liegt in der Abbildung der 3. Iteration im Bereich von $z_B$, nahe an der Grenze zu $z_C$. Rechnerisch: $d^2$ zu $z_A$, $z_B$, $z_C$: $15{,}24$; $8{,}22$; $11{,}79$. Die Platte kommt in Fach B. Die Zuordnung ist nicht eindeutig sinnvoll: Mit 4 dm ist die Platte deutlich breiter als die Platten in Fach B (1 dm bis 2 dm), aber kleiner als die in Fach C. Sie liegt zwischen den Clustern.
 3. In der Einteilung aus a) liegt die lange, schmale Platte $P_8(12\mid 2)$ bei den großen Platten in Fach C, und Fach B enthält nur $P_4$ und $P_5$. In der Einteilung aus b) liegt $P_8$ bei den anderen langen, schmalen Platten in Fach B, und Fach C enthält nur die großen Platten.
 4. Das Zentrum beschreibt eine durchschnittliche Platte des Clusters, nicht die größte. $P_9$ ist mit $12\,\text{dm} \times 6\,\text{dm}$ länger und breiter als das Zentrum von Fach C und würde nicht hineinpassen. Die Fachgröße muss sich nach der größten Platte richten (bei Fach C: $12\,\text{dm} \times 6\,\text{dm}$), zuzüglich Spielraum.
+5. Ohne Festlegung könnte dieselbe Platte als $(12\mid 2)$ oder als $(2\mid 12)$ erfasst werden. Die beiden Punkte liegen weit auseinander ($d^2 = 10^2 + 10^2 = 200$) und würden verschiedenen Clustern zugeordnet, obwohl es sich um gleich große Platten handelt. Erst durch die Festlegung „Länge = längere Seite“ gehört zu jeder Plattengröße genau ein Punkt; alle Punkte liegen dann auf oder unterhalb der Geraden $y = x$.
+
+
+## Anwendung (zweidimensional, Wirtschaft): Einkaufsverhalten online und in der Filiale
+
+Musteraufgabe: ein Durchgang rechnerisch, ein Durchgang mit graphischer Zuordnung und anderen Startzentren, Vergleich der Güte, Interpretation. Die beiden Achsen sind verschiedene Größen derselben Einheit; anders als im eindimensionalen Fall liegen die Cluster nicht auf einer Skala „wenig – mittel – viel“, sondern in verschiedenen Bereichen der Ebene. Kürzungsoption (z. B. für eine Klausur): in a) und b) jeweils nur eine Iteration durchführen.
+
+### Aufgabe
+
+Ein Modehändler verkauft in seinen Filialen und in einem Onlineshop. Für zehn Kunden mit Kundenkarte ist bekannt, wie viel sie im vergangenen Jahr online ($x$) und in den Filialen ($y$) ausgegeben haben (in 100 €):
+
+$P_1(2\mid 10)$, $P_2(2\mid 11)$, $P_3(4\mid 7)$, $P_4(6\mid 3)$, $P_5(7\mid 1)$, $P_6(9\mid 3)$, $P_7(9\mid 8)$, $P_8(10\mid 0)$, $P_9(10\mid 9)$, $P_{10}(11\mid 7)$
+
+Der Händler möchte die Kunden in drei Gruppen einteilen, um sie gezielt anzusprechen. Es ist $d^2(P,z) = (x_P-x_z)^2 + (y_P-y_z)^2$.
+
+Runde berechnete Zentren und Abstandsquadrate auf zwei Nachkommastellen.
+
+a) Führe den k-Means-Algorithmus mit den Startzentren $z_A = (6\mid 4)$, $z_B = (8\mid 1)$ und $z_C = (9\mid 0)$ rechnerisch bis zum stationären Zustand durch.
+
+b) Führe den k-Means-Algorithmus mit den Startzentren $z_A = (2\mid 3)$, $z_B = (2\mid 6)$ und $z_C = (4\mid 11)$ bis zum stationären Zustand durch. Ordne die Punkte dabei graphisch zu: Zeichne in jeder Iteration die Zentren und die Clustergrenzen ein.
+
+![Kunden mit den Startzentren aus b)](k-means-bilder/kunden-start.svg)
+
+c) Berechne die Güte beider stationärer Zustände. Welche Einteilung ist besser?
+
+d) Interpretiere die bessere Einteilung.
+
+1. Beschreibe die drei Kundengruppen und schlage für jede Gruppe eine passende Werbemaßnahme vor.
+2. Bei zwei Merkmalen gibt es vier Kombinationen von „viel“ und „wenig“. Welche Kombination bildet keine eigene Gruppe? Ordne einen Kunden mit $Q(1\mid 1)$ zu und beurteile das Ergebnis.
+3. In der Einteilung aus a) hat ein Cluster das Zentrum $(6{,}33\mid 8{,}67)$. Erkläre, warum dieses Zentrum keinen typischen Kunden der Gruppe beschreibt.
+4. In der Einteilung aus a) besteht Cluster C nur aus $P_8$. Beurteile, ob eine solche Gruppe für die Kundenansprache sinnvoll ist.
+
+### Musterlösung
+
+Legende zu den Abbildungen: Kreis = Cluster A, Kreuz = Cluster B, Quadrat = Cluster C, Dreieck = Clusterzentrum, gestrichelt = Clustergrenze.
+
+#### a) Rechnerische Durchführung
+
+**1. Iteration**
+
+Alte Zentren: $z_A = (6\mid 4)$, $z_B = (8\mid 1)$ und $z_C = (9\mid 0)$
+
+| Punkt | $d^2(P,z_A)$ | $d^2(P,z_B)$ | $d^2(P,z_C)$ | Cluster |
+|:---:|:---:|:---:|:---:|:---:|
+| $P_{1}(2\mid 10)$ | 52 | 117 | 149 | A |
+| $P_{2}(2\mid 11)$ | 65 | 136 | 170 | A |
+| $P_{3}(4\mid 7)$ | 13 | 52 | 74 | A |
+| $P_{4}(6\mid 3)$ | 1 | 8 | 18 | A |
+| $P_{5}(7\mid 1)$ | 10 | 1 | 5 | B |
+| $P_{6}(9\mid 3)$ | 10 | 5 | 9 | B |
+| $P_{7}(9\mid 8)$ | 25 | 50 | 64 | A |
+| $P_{8}(10\mid 0)$ | 32 | 5 | 1 | C |
+| $P_{9}(10\mid 9)$ | 41 | 68 | 82 | A |
+| $P_{10}(11\mid 7)$ | 34 | 45 | 53 | A |
+
+Neue Zentren:
+
+$z_A = \left(\frac{2+2+4+6+9+10+11}{7} \,\Big|\, \frac{10+11+7+3+8+9+7}{7}\right) = \left(\frac{44}{7} \,\Big|\, \frac{55}{7}\right) \approx (6{,}29\mid 7{,}86)$
+
+$z_B = \left(\frac{7+9}{2} \,\Big|\, \frac{1+3}{2}\right) = \left(\frac{16}{2} \,\Big|\, \frac{4}{2}\right) = (8\mid 2)$
+
+$z_C = (10\mid 0)$ (Cluster C enthält nur $P_{8}$)
+
+**2. Iteration**
+
+Alte Zentren: $z_A = (6{,}29\mid 7{,}86)$, $z_B = (8\mid 2)$ und $z_C = (10\mid 0)$
+
+| Punkt | $d^2(P,z_A)$ | $d^2(P,z_B)$ | $d^2(P,z_C)$ | Cluster |
+|:---:|:---:|:---:|:---:|:---:|
+| $P_{1}(2\mid 10)$ | 22,98 | 100 | 164 | A |
+| $P_{2}(2\mid 11)$ | 28,26 | 117 | 185 | A |
+| $P_{3}(4\mid 7)$ | 5,98 | 41 | 85 | A |
+| $P_{4}(6\mid 3)$ | 23,7 | 5 | 25 | B |
+| $P_{5}(7\mid 1)$ | 47,56 | 2 | 10 | B |
+| $P_{6}(9\mid 3)$ | 30,96 | 2 | 10 | B |
+| $P_{7}(9\mid 8)$ | 7,36 | 37 | 65 | A |
+| $P_{8}(10\mid 0)$ | 75,54 | 8 | 0 | C |
+| $P_{9}(10\mid 9)$ | 15,06 | 53 | 81 | A |
+| $P_{10}(11\mid 7)$ | 22,92 | 34 | 50 | A |
+
+Neue Zentren:
+
+$z_A = \left(\frac{2+2+4+9+10+11}{6} \,\Big|\, \frac{10+11+7+8+9+7}{6}\right) = \left(\frac{38}{6} \,\Big|\, \frac{52}{6}\right) \approx (6{,}33\mid 8{,}67)$
+
+$z_B = \left(\frac{6+7+9}{3} \,\Big|\, \frac{3+1+3}{3}\right) = \left(\frac{22}{3} \,\Big|\, \frac{7}{3}\right) \approx (7{,}33\mid 2{,}33)$
+
+$z_C = (10\mid 0)$ (Cluster C enthält nur $P_{8}$)
+
+**3. Iteration**
+
+Alte Zentren: $z_A = (6{,}33\mid 8{,}67)$, $z_B = (7{,}33\mid 2{,}33)$ und $z_C = (10\mid 0)$
+
+| Punkt | $d^2(P,z_A)$ | $d^2(P,z_B)$ | $d^2(P,z_C)$ | Cluster |
+|:---:|:---:|:---:|:---:|:---:|
+| $P_{1}(2\mid 10)$ | 20,52 | 87,24 | 164 | A |
+| $P_{2}(2\mid 11)$ | 24,18 | 103,58 | 185 | A |
+| $P_{3}(4\mid 7)$ | 8,22 | 32,9 | 85 | A |
+| $P_{4}(6\mid 3)$ | 32,26 | 2,22 | 25 | B |
+| $P_{5}(7\mid 1)$ | 59,28 | 1,88 | 10 | B |
+| $P_{6}(9\mid 3)$ | 39,28 | 3,24 | 10 | B |
+| $P_{7}(9\mid 8)$ | 7,58 | 34,94 | 65 | A |
+| $P_{8}(10\mid 0)$ | 88,64 | 12,56 | 0 | C |
+| $P_{9}(10\mid 9)$ | 13,58 | 51,62 | 81 | A |
+| $P_{10}(11\mid 7)$ | 24,6 | 35,28 | 50 | A |
+
+Die Zuordnung der Punkte zu den Clustern hat sich gegenüber der vorherigen Iteration nicht verändert. Damit bleiben auch die Clusterzentren unverändert: Der stationäre Zustand ist erreicht.
+
+$\boxed{z_A = (6{,}33\mid 8{,}67) \qquad z_B = (7{,}33\mid 2{,}33) \qquad z_C = (10\mid 0)}$
+
+![Stationärer Zustand bei den Startzentren aus a)](k-means-bilder/kunden-s1-stationaer.svg)
+
+#### b) Durchführung mit graphischer Zuordnung
+
+Mittelsenkrechten der Verbindungsstrecken einzeichnen; Grenzen sind die Halbgeraden ab ihrem gemeinsamen Schnittpunkt. In der 1. Iteration liegt dieser Schnittpunkt außerhalb des Zeichenbereichs, sichtbar sind dann nur zwei Grenzen.
+
+**1. Iteration**
+
+Alte Zentren: $z_A = (2\mid 3)$, $z_B = (2\mid 6)$ und $z_C = (4\mid 11)$
+
+![1. Iteration](k-means-bilder/kunden-s2-iteration1.svg)
+
+Zuordnung: A: $P_4$, $P_5$, $P_6$, $P_8$; B: $P_3$; C: $P_1$, $P_2$, $P_7$, $P_9$, $P_{10}$
+
+Neue Zentren:
+
+$z_A = \left(\frac{6+7+9+10}{4} \,\Big|\, \frac{3+1+3+0}{4}\right) = \left(\frac{32}{4} \,\Big|\, \frac{7}{4}\right) = (8\mid 1{,}75)$
+
+$z_B = (4\mid 7)$ (Cluster B enthält nur $P_{3}$)
+
+$z_C = \left(\frac{2+2+9+10+11}{5} \,\Big|\, \frac{10+11+8+9+7}{5}\right) = \left(\frac{34}{5} \,\Big|\, \frac{45}{5}\right) = (6{,}8\mid 9)$
+
+**2. Iteration**
+
+Alte Zentren: $z_A = (8\mid 1{,}75)$, $z_B = (4\mid 7)$ und $z_C = (6{,}8\mid 9)$
+
+![2. Iteration](k-means-bilder/kunden-s2-iteration2.svg)
+
+Zuordnung: A: $P_4$, $P_5$, $P_6$, $P_8$; B: $P_1$, $P_2$, $P_3$; C: $P_7$, $P_9$, $P_{10}$
+
+Neue Zentren:
+
+$z_A = \left(\frac{6+7+9+10}{4} \,\Big|\, \frac{3+1+3+0}{4}\right) = \left(\frac{32}{4} \,\Big|\, \frac{7}{4}\right) = (8\mid 1{,}75)$
+
+$z_B = \left(\frac{2+2+4}{3} \,\Big|\, \frac{10+11+7}{3}\right) = \left(\frac{8}{3} \,\Big|\, \frac{28}{3}\right) \approx (2{,}67\mid 9{,}33)$
+
+$z_C = \left(\frac{9+10+11}{3} \,\Big|\, \frac{8+9+7}{3}\right) = \left(\frac{30}{3} \,\Big|\, \frac{24}{3}\right) = (10\mid 8)$
+
+**3. Iteration**
+
+Alte Zentren: $z_A = (8\mid 1{,}75)$, $z_B = (2{,}67\mid 9{,}33)$ und $z_C = (10\mid 8)$
+
+![3. Iteration](k-means-bilder/kunden-s2-iteration3.svg)
+
+Zuordnung: A: $P_4$, $P_5$, $P_6$, $P_8$; B: $P_1$, $P_2$, $P_3$; C: $P_7$, $P_9$, $P_{10}$
+
+Die Zuordnung hat sich gegenüber der vorherigen Iteration nicht verändert: Der stationäre Zustand ist erreicht.
+
+$\boxed{z_A = (8\mid 1{,}75) \qquad z_B = (2{,}67\mid 9{,}33) \qquad z_C = (10\mid 8)}$
+
+#### c) Güte
+
+Startzentren aus a) (Abstandsquadrate aus der Tabelle der 3. Iteration):
+
+Cluster A: $20{,}52 + 24{,}18 + 8{,}22 + 7{,}58 + 13{,}58 + 24{,}6 = 98{,}68$
+
+Cluster B: $2{,}22 + 1{,}88 + 3{,}24 = 7{,}34$
+
+Cluster C: $0$ ($P_8$ liegt genau im Zentrum)
+
+Güte: $98{,}68 + 7{,}34 + 0 = 106{,}02$
+
+Startzentren aus b) (Abstandsquadrate zu den Zentren $(8\mid 1{,}75)$, $(2{,}67\mid 9{,}33)$ und $(10\mid 8)$):
+
+Cluster A: $5{,}56 + 1{,}56 + 2{,}56 + 7{,}06 = 16{,}74$
+
+Cluster B: $0{,}9 + 3{,}24 + 7{,}2 = 11{,}34$
+
+Cluster C: $1 + 1 + 2 = 4$
+
+Güte: $16{,}74 + 11{,}34 + 4 = 32{,}08$
+
+Die Einteilung aus b) hat eine deutlich kleinere Güte ($32{,}08 < 106{,}02$) und ist damit besser. Beide Einteilungen sind stationäre Zustände: Welcher erreicht wird, hängt von den Startzentren ab. (Mit ungerundeten Werten: $32{,}08$ bzw. $106$.)
+
+#### d) Interpretation
+
+1. Gruppe A ($P_4$, $P_5$, $P_6$, $P_8$, Zentrum $(8\mid 1{,}75)$): kaufen viel online, wenig in der Filiale; Maßnahme z. B. Gutschein für einen Filialbesuch. Gruppe B ($P_1$ bis $P_3$, Zentrum $(2{,}67\mid 9{,}33)$): kaufen viel in der Filiale, wenig online; Maßnahme z. B. Rabattcode für den Onlineshop. Gruppe C ($P_7$, $P_9$, $P_{10}$, Zentrum $(10\mid 8)$): kaufen auf beiden Wegen viel; Maßnahme z. B. Treueprogramm, das beide Wege verbindet.
+2. Keine Gruppe bilden Kunden, die auf beiden Wegen wenig kaufen. $Q(1\mid 1)$: $d^2$ zu $z_A$, $z_B$, $z_C$: $49{,}56$; $72{,}18$; $130$. $Q$ wird Gruppe A (viel online) zugeordnet, obwohl er online nur 100 € ausgibt. Der Algorithmus ordnet jeden Kunden dem nächstgelegenen Zentrum zu, auch wenn er zu keiner Gruppe passt. Gibt es viele solche Kunden, sollte man mit vier Clustern arbeiten.
+3. Das Cluster fasst die Filialkunden $P_1$ bis $P_3$ (wenig online) und die Kunden $P_7$, $P_9$, $P_{10}$ (viel online) zusammen. Das Zentrum liegt mit 633 € online und 867 € in der Filiale dazwischen, in einem Bereich, in dem kein Kunde liegt. Eine Werbemaßnahme für diesen „Durchschnittskunden“ würde keinen der sechs Kunden gut treffen.
+4. Eine Gruppe mit einem einzigen Kunden ist für gezielte Werbung kaum sinnvoll. $P_8$ kauft wie die anderen Onlinekunden viel online und wenig in der Filiale und gehört inhaltlich zu ihnen; die Einteilung aus b) ordnet ihn auch so zu.
