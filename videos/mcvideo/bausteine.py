@@ -1993,6 +1993,174 @@ class Baumdiagramm(VGroup):
         ])
 
 
+class BaumAllgemein(VGroup):
+    """Baumdiagramm beliebiger Form wie baumdiagramm-allgemein.html auf der Website: von links nach rechts,
+    benannte Ausgänge, beliebig viele Äste je Knoten, Pfade dürfen früher enden.
+
+    baum: verschachtelte Liste von (Name, Kinder), etwa [("B", [("R", []), ("V", [])]), ("Z", [])].
+    Ein Pfad heißt nach seinen Ausgängen ("B", "BV", "Z"); Ast und Pfadende tragen diesen Namen.
+    werte: Pfad → (Astwert, Pfadendwert) als TeX, None für unbekannt. Pfadendwerte stehen nur an Blättern.
+    felder: Feldnummer → ("ast" | "ende", Pfad) für offene Felder; dort steht die Nummer, bis fuelle() den Wert
+    einsetzt. Alle Werte sind zu Beginn unsichtbar: zeige() trägt Gegebenes ein, nummern() blendet die Felder ein.
+    """
+
+    def __init__(
+        self,
+        baum: list,
+        werte: Mapping[str, tuple[str | None, str | None]],
+        felder: Mapping[int, tuple[str, str]] | None = None,
+        breite: float = t.BUEHNE_BREITE,
+        hoehe: float = 4.3,
+    ) -> None:
+        super().__init__()
+        self.felder = dict(felder or {})
+        tiefe = self._tiefe(baum)
+        blaetter: list[str] = []
+        self.kinder: dict[str, list[str]] = {"": []}
+        self._sammle(baum, "", blaetter)
+        dx = 0.72 * breite / tiefe
+        orte: dict[str, np.ndarray] = {}
+        for i, blatt in enumerate(blaetter):
+            y = hoehe * (1 - i / max(len(blaetter) - 1, 1))
+            orte[blatt] = np.array([len(blatt) * dx, y, 0])
+
+        def ort(pfad: str) -> np.ndarray:
+            if pfad not in orte:
+                kinder = [ort(k) for k in self.kinder[pfad]]
+                orte[pfad] = np.array([len(pfad) * dx, np.mean([k[1] for k in kinder]), 0])
+            return orte[pfad]
+
+        ort("")
+        self.wurzel = Dot(orte[""], radius=0.07, color=t.ACHSE)
+        self.kanten, self.kreise, self.namen, self.werte, self.enden = {}, {}, {}, {}, {}
+        for pfad in [p for p in orte if p]:
+            start, ziel = orte[pfad[:-1]], orte[pfad]
+            richtung = (ziel - start) / np.linalg.norm(ziel - start)
+            # Werte über dem Ast, nur beim untersten Ast eines Knotens darunter
+            unterster = self.kinder[pfad[:-1]][-1] == pfad
+            aussen = np.array([-richtung[1], richtung[0], 0]) * (-1 if unterster else 1)
+            self.kanten[pfad] = Line(start, ziel, color=t.ACHSE, stroke_width=3)
+            self.kreise[pfad] = Circle(
+                radius=0.34, stroke_color=t.ACHSE, stroke_width=3, fill_color=t.FELD, fill_opacity=1,
+            ).move_to(ziel).set_z_index(1)
+            self.namen[pfad] = formel(pfad[-1], groesse=34).move_to(ziel).set_z_index(2)
+            ast, ende = werte.get(pfad, (None, None))
+            self.werte[pfad] = formel(ast or "0", groesse=34).move_to((start + ziel) / 2 + 0.34 * aussen)
+            if not self.kinder.get(pfad):
+                self.enden[pfad] = formel(ende or "0", groesse=38).next_to(self.kreise[pfad], RIGHT, buff=0.25)
+        for wert in (*self.werte.values(), *self.enden.values()):
+            wert.set_opacity(0)
+        self.nummern_: dict[int, VGroup] = {}
+        for nr, (art, pfad) in self.felder.items():
+            marke = feldnummer(nr, groesse=26)
+            if art == "ast":
+                marke.move_to(self.werte[pfad])
+            else:
+                marke.next_to(self.kreise[pfad], RIGHT, buff=0.25)
+            self.nummern_[nr] = marke.set_opacity(0)
+        self._nummern_sichtbar = False
+        # Die Nummern gehören unsichtbar zum Baum, damit sie beim Einpassen mitwandern.
+        self.add(
+            *self.kanten.values(), self.wurzel, *self.kreise.values(), *self.namen.values(),
+            *self.werte.values(), *self.enden.values(), *self.nummern_.values(),
+        )
+
+    @classmethod
+    def _tiefe(cls, baum: list) -> int:
+        return 1 + max((cls._tiefe(kinder) for _, kinder in baum if kinder), default=0)
+
+    def _sammle(self, baum: list, vor: str, blaetter: list[str]) -> None:
+        for name, kinder in baum:
+            pfad = vor + name
+            self.kinder.setdefault(vor, []).append(pfad)
+            self.kinder[pfad] = []
+            if kinder:
+                self._sammle(kinder, pfad, blaetter)
+            else:
+                blaetter.append(pfad)
+
+    def wert(self, art: str, pfad: str) -> MathTex:
+        """Der Wert eines Astes oder Pfadendes, auch wenn er noch unsichtbar ist."""
+        return self.werte[pfad] if art == "ast" else self.enden[pfad]
+
+    def aufbau(self) -> list[Animation]:
+        """Der Baum wächst Stufe für Stufe von links nach rechts, ohne Werte."""
+        stufen = sorted({len(p) for p in self.kanten})
+        return [
+            FadeIn(self.wurzel),
+            LaggedStart(*[
+                AnimationGroup(*[
+                    AnimationGroup(Create(self.kanten[p]), FadeIn(VGroup(self.kreise[p], self.namen[p]), scale=0.6))
+                    for p in self.kanten if len(p) == stufe
+                ])
+                for stufe in stufen
+            ], lag_ratio=0.7),
+        ]
+
+    def zeige(self, art: str, pfad: str, quelle: Mobject | None = None, farbe: str = t.HERVOR) -> Animation:
+        """Trägt einen gegebenen Wert ein; mit quelle wandert er sichtbar dorthin (etwa aus dem Wortlaut)."""
+        wert = self.wert(art, pfad)
+        wert.set_opacity(1).set_color(farbe)
+        return TransformFromCopy(quelle, wert) if quelle is not None else FadeIn(wert, scale=1.4)
+
+    def nummern(self) -> Animation:
+        """Blendet die Nummern der offenen Felder ein."""
+        self._nummern_sichtbar = True
+        schritte = []
+        for marke in self.nummern_.values():
+            ziel = marke.copy()
+            ziel[0].set_stroke(opacity=1)
+            ziel[1].set_fill(opacity=1)
+            schritte.append(Transform(marke, ziel))
+        return LaggedStart(*schritte, lag_ratio=0.1)
+
+    def fuelle(self, nr: int, quelle: Mobject | None = None, farbe: str = t.HERVOR) -> Animation:
+        """Setzt den Wert in ein offenes Feld ein; mit quelle wandert er aus der Rechnung dorthin."""
+        marke = self.nummern_.pop(nr)
+        self.remove(marke)
+        wert = self.wert(*self.felder[nr])
+        wert.set_opacity(1).set_color(farbe)
+        ankunft = TransformFromCopy(quelle, wert) if quelle is not None else FadeIn(wert, scale=1.4)
+        return AnimationGroup(FadeOut(marke, scale=0.6), ankunft)
+
+    def _sichtbar(self, wert: Mobject) -> bool:
+        return wert.get_fill_opacity() > 0
+
+    def markiere(
+        self, aeste: Mapping[str, str] | None = None, enden: Mapping[str, str] | None = None,
+    ) -> Animation:
+        """Färbt Äste (mit Knoten und Wert) und Pfadenden, jeweils Pfad → Farbe; alles Übrige tritt zurück.
+
+        Ohne Angaben kehrt der Baum in den Grundzustand zurück. Offene Felder nehmen die Farbe ihres Astes an.
+        """
+        aeste, enden = aeste or {}, enden or {}
+        ruhig = t.TEXT_LEISE if aeste or enden else t.TEXT
+        schritte = []
+        for pfad in self.kanten:
+            farbe = aeste.get(pfad)
+            schritte += [
+                self.kanten[pfad].animate.set_stroke(farbe or t.ACHSE, width=5 if farbe else 3),
+                self.kreise[pfad].animate.set_stroke(farbe or enden.get(pfad) or t.ACHSE),
+            ]
+            if self._sichtbar(self.werte[pfad]):
+                schritte.append(self.werte[pfad].animate.set_color(farbe or ruhig))
+        for pfad, wert in self.enden.items():
+            if self._sichtbar(wert):
+                schritte.append(wert.animate.set_color(enden.get(pfad) or ruhig))
+        for nr, marke in self.nummern_.items() if self._nummern_sichtbar else ():
+            art, pfad = self.felder[nr]
+            farbe = (aeste if art == "ast" else enden).get(pfad)
+            schritte.append(marke.animate.set_color(farbe or t.TEXT_LEISE))
+        return AnimationGroup(*schritte)
+
+    def betone(self, *pfade: str) -> Animation:
+        """Die Knoten am Ende der genannten Äste pulsieren kurz."""
+        return AnimationGroup(*[
+            teil.animate(rate_func=rate_functions.there_and_back).scale(1.35)
+            for pfad in pfade for teil in (self.kreise[pfad], self.namen[pfad])
+        ])
+
+
 class Dezimalzahl(DecimalNumber):
     """Veränderliche Zahl mit Dezimalkomma."""
 

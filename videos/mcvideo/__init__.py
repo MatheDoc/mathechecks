@@ -1,6 +1,7 @@
 """Gemeinsame Bibliothek der MatheChecks-Videos."""
 from . import theme
 from .bausteine import (
+    BaumAllgemein,
     Baumdiagramm,
     Dezimalzahl,
     ErweiterteMatrix,
@@ -44,6 +45,7 @@ from .bausteine import (
 from .szene import MCSzene
 
 __all__ = [
+    "BaumAllgemein",
     "Baumdiagramm",
     "Dezimalzahl",
     "ErweiterteMatrix",
