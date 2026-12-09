@@ -2,7 +2,7 @@
 
 Kernidee: Bis x_G gibt es drei Flächen: Zahlungsbereitschaft (unter p_N), Umsatz (Rechteck x_G · p_G) und
 Angebotsbereitschaft (unter p_A). Die Renten sind Differenzen davon: KR zwischen p_N und p = p_G, PR zwischen p = p_G
-und p_A. Geschätzt wird mit einem Dreieck, bei gekrümmtem Rand genauer mit der Höhe in der Mitte.
+und p_A. Geschätzt wird mit einem Dreieck, bei gekrümmtem Rand je nach Krümmung etwas mehr oder weniger.
 Beispiel: Musterbeispiel des Checks (p_N(x) = 30 - 0,15x^2, p_A(x) = 3 + 1,2x, Gleichgewicht (10 | 15)). Ausdruck und
 Bedeutung eines Terms (Teile 1 und 2) stehen gemeinsam im Abschnitt zu den Flächen; die Prüfung der Aussage (Teil 5)
 fehlt auf Wunsch des Nutzers.
@@ -12,8 +12,6 @@ from fractions import Fraction
 
 from manim import (
     BOLD,
-    LEFT,
-    RIGHT,
     UP,
     UR,
     Create,
@@ -22,7 +20,6 @@ from manim import (
     FadeIn,
     FadeOut,
     GrowFromCenter,
-    Line,
     Polygon,
     Rectangle,
     Write,
@@ -54,11 +51,9 @@ def integral_a(b):
 assert p_n(X_G) == p_a(X_G) == P_G
 KR, PR = integral_n(X_G) - X_G * P_G, X_G * P_G - integral_a(X_G)
 assert KR == 100 and PR == 60
-H_0, H_M = p_n(0) - P_G, p_n(5) - P_G
-assert H_0 == 15 and H_M == Fraction(45, 4)
-assert Fraction(1, 2) * X_G * H_0 == 75
-SCHAETZUNG = Fraction(X_G, 4) * (H_0 + 2 * H_M)
-assert SCHAETZUNG == Fraction(375, 4) and round(SCHAETZUNG) == 94
+H_0 = p_n(0) - P_G
+assert H_0 == 15 and Fraction(1, 2) * X_G * H_0 == 75
+assert p_n(5) > (p_n(0) + P_G) / 2  # Graph liegt über der Dreieckskante: Schätzung etwas größer
 assert Fraction(1, 2) * X_G * (P_G - 3) == PR
 N_ENDE = (Fraction(30) / Fraction(15, 100)) ** 0.5
 A_ENDE = 14.5
@@ -181,35 +176,30 @@ class Video(MCSzene):
 
         # ---------- KR schätzen ----------
         dreieck = Polygon(achsen.c2p(0, 30), achsen.c2p(0, P_G), ort_g, color=HERVOR, stroke_width=4).set_z_index(3)
-        mitte = Line(achsen.c2p(5, P_G), achsen.c2p(5, float(p_n(5))), color=HERVOR, stroke_width=5).set_z_index(3)
-        h_m = formel("h_m", groesse=40, farbe=HERVOR).next_to(mitte, LEFT, buff=0.1).shift(0.25 * UP)
-        h_0 = formel("h_0", groesse=40, farbe=HERVOR).next_to(achsen.c2p(0, 22.5), RIGHT, buff=0.2)
         schaetzen = self.tafel(
             titel("Konsumentenrente schätzen"),
             reihe(text("Dreieck:", groesse=34), ergebnis(r"\tfrac{1}{2}\cdot 10\cdot 15=", "75", HERVOR), abstand=0.25,
                   grundlinie=True),
             leise("Graph liegt über der Kante: mehr"),
-            ergebnis(r"\tfrac{10}{4}\cdot(15+2\cdot 11{,}25)\approx", "94", BLAU),
+            reihe(text("eher", groesse=34, farbe=TEXT_LEISE), formel("80", groesse=50, farbe=BLAU),
+                  text("oder", groesse=34, farbe=TEXT_LEISE), formel("90", groesse=50, farbe=BLAU),
+                  text("GE", groesse=32, farbe=TEXT_LEISE), abstand=0.18, grundlinie=True),
             abstand=0.45,
         )
         with self.sprich(
             "Zum Schätzen nehmen wir ein Dreieck: 10 breit, 30 minus 15, also 15 hoch. Das sind 75 GE. "
-            "Der Graph liegt aber über der schrägen Kante, die Rente ist also größer. "
-            "Genauer geht es mit der Höhe in der Mitte, hier 11,25: x G Viertel mal h null plus 2 h m "
-            "ergibt etwa 94 GE."
+            "Der Graph liegt aber über der schrägen Kante, die Rente ist also etwas größer, "
+            "eher 80 oder 90 GE."
         ):
             self.play(auftritt(schaetzen[0]), Create(dreieck), run_time=0.9)
             self.warte_bis(0.2)
             self.play(Write(schaetzen[1]), run_time=0.9)
-            self.warte_bis(0.38)
+            self.warte_bis(0.55)
             self.play(welle(achsen.c2p(5, float(p_n(5))), HERVOR), auftritt(schaetzen[2]), run_time=0.7)
-            self.warte_bis(0.6)
-            self.play(Create(mitte), FadeIn(h_m), FadeIn(h_0), run_time=0.8)
-            self.warte_bis(0.8)
-            self.play(Write(schaetzen[3]), run_time=0.9)
+            self.warte_bis(0.85)
+            self.play(auftritt(schaetzen[3]), run_time=0.7)
         self.wait(0.3)
-        self.play(FadeOut(schaetzen, shift=0.25 * UP), FadeOut(dreieck), FadeOut(mitte), FadeOut(h_m), FadeOut(h_0),
-                  run_time=0.4)
+        self.play(FadeOut(schaetzen, shift=0.25 * UP), FadeOut(dreieck), run_time=0.4)
 
         # ---------- PR schätzen ----------
         dreieck_pr = Polygon(achsen.c2p(0, P_G), achsen.c2p(0, 3), ort_g, color=HERVOR, stroke_width=4).set_z_index(3)
@@ -244,13 +234,13 @@ class Video(MCSzene):
             (stichwort("PR", ROSE), satz("zwischen", "$p_G$", "und", "$p_A$", farbe=GRAPH)),
             (stichwort(r"\int_0^{x_G}p_N\,dx", BLAU), inhalt("Zahlungsbereitschaft")),
             (stichwort(r"x_G\cdot p_G", TEXT_LEISE), inhalt("Umsatz")),
-            (text("schätzen", groesse=32), inhalt("Dreieck, dann Mitte")),
+            (text("schätzen", groesse=32), inhalt("Dreieck, dann mehr oder weniger")),
             abstand=0.42,
         )
         self.tafel(punkte)
         with self.sprich(
             "Kurz gesagt: Die Renten sind die Flächen zwischen den Graphen und dem Gleichgewichtspreis. "
-            "Geschätzt wird mit einem Dreieck und bei gekrümmtem Graphen mit der Höhe in der Mitte."
+            "Geschätzt wird mit einem Dreieck und je nach Krümmung etwas mehr oder weniger."
         ):
             for z, beginn in zip(punkte, (0.1, 0.25, 0.4, 0.5, 0.65)):
                 self.warte_bis(beginn)
