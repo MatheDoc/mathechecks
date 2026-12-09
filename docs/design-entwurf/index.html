@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf – Designgrundlagen</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="design.css">
+<style>
+  .page { max-width: 920px; }
+  section { margin-top: var(--s-8); }
+  section > h2 { margin-bottom: var(--s-2); }
+  section > .muted { margin-bottom: var(--s-5); max-width: 640px; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-6); }
+
+  .pages { list-style: none; padding: 0; margin: 0; }
+  .pages a { display: flex; align-items: baseline; gap: var(--s-4); padding: var(--s-3) var(--s-2); border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+  .pages li:first-child a { border-top: 1px solid var(--line); }
+  .pages a:hover { background: var(--bg-2); }
+  .pages a span { color: var(--text-2); font-size: 14px; }
+  .pages a svg { margin-left: auto; width: 16px; height: 16px; color: var(--text-3); align-self: center; }
+
+  .principles { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-2); }
+
+  .scale { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: var(--radius); overflow: hidden; }
+  .scale div { height: 56px; display: flex; align-items: flex-end; padding: 6px; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .uses { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-1) var(--s-4); margin-top: var(--s-4); font-size: 14px; }
+  .uses dt { color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .uses dd { margin: 0; color: var(--text-2); }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid var(--line); }
+
+  .type-sample > * + * { margin-top: var(--s-3); }
+
+  .menu-demo { position: relative; height: 330px; }
+  .menu-demo .menu { top: 44px; left: 0; }
+
+  .dont { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .dont li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); }
+  .dont svg { width: 18px; height: 18px; margin-top: 3px; color: var(--text-3); }
+  .dont.do svg { color: var(--v-500); }
+</style>
+</head>
+<body data-crumbs="Designentwurf">
+
+<main>
+  <div class="page">
+    <div class="page-head">
+      <span class="overline">Entwurf, isoliert</span>
+      <h1>Flach und ruhig: Designgrundlagen für MatheChecks</h1>
+      <p class="muted">Eine Akzentfarbe in Stufen, keine Karten, keine Tiefe. Hell/Dunkel oben rechts umschalten.</p>
+    </div>
+
+    <ul class="pages">
+      <li><a href="training.html">Training <span>eine Aufgabe, Zustände offen, richtig, falsch</span><i data-icon="pfeil"></i></a></li>
+      <li><a href="skript.html">Skript <span>Leselayout mit Inhalt, Merke, Beispiel, Check-Anker</span><i data-icon="pfeil"></i></a></li>
+      <li><a href="lernbereich.html">Lernbereich <span>Start und Kompetenzliste als Liste</span><i data-icon="pfeil"></i></a></li>
+    </ul>
+
+    <section>
+      <h2>Grundsätze</h2>
+      <ol class="principles">
+        <li><strong>Eine Farbe.</strong> Lila in Stufen, sonst Grau. Grün und Rot nur für richtig und falsch, immer mit Symbol und Text.</li>
+        <li><strong>Seite statt Karte.</strong> Die Aufgabe steht direkt auf der Seite. Gliederung über Abstand und Haarlinien.</li>
+        <li><strong>Flach.</strong> Keine Schatten, Verläufe, Glas-Effekte oder Leuchten. Schatten nur bei Ebenen, die über dem Inhalt schweben (Menüs).</li>
+        <li><strong>Keine betonten Kanten.</strong> Aktiv heißt: Fläche getönt, Schrift kräftiger. Kein Balken links, keine Farbkante oben.</li>
+        <li><strong>Eine Hauptaktion.</strong> Pro Bildschirm genau ein gefüllter Button, immer unten rechts an derselben Stelle.</li>
+        <li><strong>Feste Plätze.</strong> Oben: wo bin ich. Rechts: Werkzeuge. Unten: was als Nächstes.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Farbe</h2>
+      <p class="muted">Die Skala geht vom Video-Lila 500 aus. Buttons nutzen 600, weil Weiß auf 500 nur 3,9 : 1 erreicht, auf 600 dagegen 5,0 : 1.</p>
+      <div class="scale" id="scale"></div>
+      <dl class="uses">
+        <dt>500</dt><dd>Marke, Fortschritt erledigt, Fokusring, Status „bestanden“</dd>
+        <dt>600</dt><dd>Hauptbutton (beide Modi)</dd>
+        <dt>50 / 100</dt><dd>Hell: aktive Fläche, Merke-Kasten</dd>
+        <dt>300 / 700</dt><dd>Linktext und aktive Beschriftung (dunkel / hell)</dd>
+        <dt>Grau</dt><dd>Text in drei Stufen, Linien in zwei, Flächen in drei</dd>
+      </dl>
+      <p class="small muted" style="margin-top:var(--s-4)">
+        <span class="swatch" style="background:var(--ok)"></span>richtig
+        <span class="swatch" style="background:var(--bad);margin-left:var(--s-4)"></span>falsch
+        <span style="margin-left:var(--s-4)">Sonst keine weiteren Farben: Modul- und Gebietsfarben entfallen.</span>
+      </p>
+    </section>
+
+    <section>
+      <h2>Schrift</h2>
+      <p class="muted">Inter wie in den Videos. Wenige Größen, Gewichte 400, 500, 600.</p>
+      <div class="type-sample">
+        <h1>Seitentitel 26 / 600</h1>
+        <h2>Abschnitt 20 / 600</h2>
+        <h3>Unterabschnitt 16 / 600</h3>
+        <p style="font-size:17px">Aufgaben- und Skripttext 17 / 400: Bestimme die Extrempunkte von $f(x) = x^3 - 6x^2 + 9x + 1$.</p>
+        <p>Oberfläche 16 / 400 · <span class="muted">Nebeninfo 14</span> · <span class="overline">Überzeile 13 / 500</span></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Buttons</h2>
+      <p class="muted">Drei Stufen. Gefüllt nur für die eine Hauptaktion.</p>
+      <div class="row">
+        <button class="btn btn-primary">Prüfen</button>
+        <button class="btn btn-secondary">Lösung zeigen</button>
+        <button class="btn btn-ghost">Überspringen</button>
+        <button class="btn btn-primary" disabled>Gesperrt</button>
+        <button class="btn btn-secondary btn-sm">Klein</button>
+      </div>
+      <div class="row" style="margin-top:var(--s-4)">
+        <span class="small muted">Werkzeuge (grau, aktiv getönt):</span>
+        <button class="icon-btn" aria-label="Tipps"><i data-icon="tipps"></i></button>
+        <button class="icon-btn" aria-pressed="true" aria-label="Rechner"><i data-icon="rechner"></i></button>
+        <button class="icon-btn" aria-label="Stift"><i data-icon="stift"></i></button>
+        <button class="icon-btn" aria-disabled="true" aria-label="KI"><i data-icon="ki"></i></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Eingaben und Rückmeldung</h2>
+      <div class="grid-2">
+        <div class="stack">
+          <div class="field"><label for="e1">Nullstelle</label><input id="e1" class="input" placeholder="z. B. 2,5"></div>
+          <div class="row">
+            <input class="input is-ok" value="5" aria-label="richtig" style="width:96px">
+            <input class="input is-bad" value="3" aria-label="falsch" style="width:96px">
+          </div>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="mc" checked> Hochpunkt</label>
+            <label class="choice"><input type="radio" name="mc"> Tiefpunkt</label>
+            <label class="choice"><input type="radio" name="mc"> Sattelpunkt</label>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="feedback ok"><i data-icon="haken"></i><div><strong>Richtig.</strong> Kurze Begründung in einem Satz.</div></div>
+          <div class="feedback bad"><i data-icon="kreuz"></i><div><strong>Noch nicht.</strong> Ein konkreter Hinweis, was zu prüfen ist.</div></div>
+          <div class="feedback info"><i data-icon="info"></i><div>Neutraler Hinweis, z. B. Rundung auf zwei Nachkommastellen.</div></div>
+          <div><p class="small muted" style="margin-bottom:6px">Fortschritt</p><div class="progress"><span class="done"></span><span class="done"></span><span class="current"></span><span></span><span></span><span></span></div></div>
+          <div class="row"><span class="tag accent">Check 6</span><span class="tag">Check 7</span><span class="tag accent"><i data-icon="haken"></i> bestanden</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Menüs</h2>
+      <p class="muted">Aktiver Eintrag: getönte Fläche und Haken. Graue Linien-Icons statt Emojis. Einziger Ort mit Schatten.</p>
+      <div class="menu-demo">
+        <button class="crumb" aria-current="page" style="border:1px solid var(--line-strong)">Training <i data-icon="chevron"></i></button>
+        <div class="menu" role="menu">
+          <p class="menu-group">Einstieg</p>
+          <button class="menu-item"><i data-icon="info"></i>Übersicht</button>
+          <p class="menu-group">Je Check</p>
+          <button class="menu-item"><i data-icon="play"></i>Video</button>
+          <button class="menu-item" aria-current="true"><i data-icon="stift"></i>Training<i data-icon="haken"></i></button>
+          <button class="menu-item"><i data-icon="haken"></i>Test</button>
+          <p class="menu-group">Nachschlagen</p>
+          <button class="menu-item"><i data-icon="beispiel"></i>Skript</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Was wegfällt</h2>
+      <div class="grid-2">
+        <ul class="dont">
+          <li><i data-icon="kreuz"></i>Karten mit Rahmen um jede Aufgabe</li>
+          <li><i data-icon="kreuz"></i>Farbige Kante oben an Karten, Balken links an aktiven Einträgen</li>
+          <li><i data-icon="kreuz"></i>Radiale Verläufe, Blur, Glow beim Hover</li>
+          <li><i data-icon="kreuz"></i>Eigene Farbe je Modul und Gebiet, farbige Emojis</li>
+          <li><i data-icon="kreuz"></i>Große Radien (24 px)</li>
+        </ul>
+        <ul class="dont do">
+          <li><i data-icon="haken"></i>Seite als Bühne, Haarlinien zur Gliederung</li>
+          <li><i data-icon="haken"></i>Zustand über Fläche und Schriftgewicht</li>
+          <li><i data-icon="haken"></i>Einfarbige Flächen in drei Grautönen</li>
+          <li><i data-icon="haken"></i>Ein Lila in Stufen, graue Linien-Icons</li>
+          <li><i data-icon="haken"></i>Radius 8 px überall</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const v = ['50','100','200','300','400','500','600','700','800','900','950'];
+  document.getElementById('scale').innerHTML = v.map((k, i) =>
+    `<div style="background:var(--v-${k});color:${i < 5 ? '#1d1748' : '#fff'}">${k}</div>`).join('');
+</script>
+<script src="design.js"></script>
+</body>
+</html>

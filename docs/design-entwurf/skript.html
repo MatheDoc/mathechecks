@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf – Skript</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="design.css">
+<style>
+  .doc { display: grid; grid-template-columns: 240px minmax(0, var(--w-read)); gap: var(--s-7); justify-content: center; padding: var(--s-6) var(--s-5) 120px; }
+  .toc { position: sticky; top: calc(var(--topbar-h) + var(--s-6)); align-self: start; font-size: 14px; }
+  .toc p { margin-bottom: var(--s-2); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .toc a { display: flex; gap: var(--s-2); padding: 6px var(--s-2); border-radius: var(--radius-sm); color: var(--text-2); text-decoration: none; }
+  .toc a:hover { background: var(--bg-3); color: var(--text); }
+  .toc a[aria-current] { background: var(--accent-soft); color: var(--accent-text); font-weight: 500; }
+  .toc .num { width: 18px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .toc a[aria-current] .num { color: inherit; }
+
+  article { font-size: 17px; line-height: 1.7; }
+  article > * + * { margin-top: var(--s-4); }
+  article h2 { margin-top: var(--s-8); font-size: 22px; }
+  article h3 { margin-top: var(--s-6); }
+  article ul { padding-left: 1.2em; }
+  article li + li { margin-top: var(--s-1); }
+
+  .check-anchor { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-8); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+  .check-anchor h2 { margin: 0; }
+  .check-anchor .spacer { flex: 1; }
+  .check-kann { color: var(--text-2); font-size: 16px; }
+
+  /* Merke / Beispiel: Fläche + kleine Überschrift, kein Randbalken */
+  .box { padding: var(--s-4) var(--s-5); border-radius: var(--radius); background: var(--bg-2); }
+  .box > * + * { margin-top: var(--s-2); }
+  .box-label { font-size: 13px; font-weight: 600; color: var(--text-3); }
+  .box.merke { background: var(--accent-soft); }
+  .box.merke .box-label { color: var(--accent-text); }
+  .box.beispiel { background: transparent; border: 1px solid var(--line); }
+
+  .after-check { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-5); }
+
+  @media (max-width: 980px) { .doc { grid-template-columns: minmax(0, var(--w-read)); } .toc { display: none; } }
+</style>
+</head>
+<body data-crumbs="Analysis|Differentialrechnung|Skript" data-rail>
+
+<main class="with-rail">
+  <div class="doc">
+    <nav class="toc" aria-label="Inhalt">
+      <p class="overline">Inhalt</p>
+      <ol>
+        <li><a href="#"><span class="num">4</span>Graphen deuten</a></li>
+        <li><a href="#"><span class="num">5</span>Aus f′ folgern</a></li>
+        <li><a href="#c6" aria-current="true"><span class="num">6</span>Einfache Extrempunkte</a></li>
+        <li><a href="#"><span class="num">7</span>Einfache Monotonie</a></li>
+        <li><a href="#"><span class="num">8</span>Komplizierte Extremfälle</a></li>
+        <li><a href="#"><span class="num">9</span>Einfache Wendestellen</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <div class="page-head" style="margin-bottom:0">
+        <span class="overline">Skript · Differentialrechnung ganzrationaler Funktionen</span>
+        <h1>Extrempunkte bestimmen</h1>
+      </div>
+
+      <p>An einem Hoch- oder Tiefpunkt hat der Graph eine waagerechte Tangente. Die Steigung ist dort null. Daraus ergibt sich ein Weg in zwei Schritten: Kandidaten suchen, dann prüfen.</p>
+
+      <div class="check-anchor" id="c6">
+        <h2>Einfache Extrempunkte</h2>
+        <span class="spacer"></span>
+        <span class="tag accent">Check 6</span>
+      </div>
+      <p class="check-kann">Ich kann einfache Extrempunkte ganzrationaler Funktionen 2. und 3. Grades über notwendige und hinreichende Bedingung bestimmen.</p>
+
+      <div class="box merke">
+        <p class="box-label">Merke</p>
+        <p><strong>Notwendige Bedingung:</strong> $f'(x_0) = 0$</p>
+        <p><strong>Hinreichende Bedingung:</strong> $f'(x_0) = 0$ und $f^{\prime\prime}(x_0) \neq 0$</p>
+        <ul>
+          <li>$f^{\prime\prime}(x_0) &lt; 0$: Hochpunkt</li>
+          <li>$f^{\prime\prime}(x_0) &gt; 0$: Tiefpunkt</li>
+        </ul>
+      </div>
+
+      <h3>Vorgehen</h3>
+      <ol>
+        <li>$f'(x)$ und $f^{\prime\prime}(x)$ bilden.</li>
+        <li>$f'(x) = 0$ lösen: Das sind die Kandidaten.</li>
+        <li>Jeden Kandidaten in $f^{\prime\prime}$ einsetzen und das Vorzeichen ablesen.</li>
+        <li>Den $y$-Wert mit $f$ berechnen, nicht mit $f'$.</li>
+      </ol>
+
+      <div class="box beispiel">
+        <p class="box-label">Beispiel</p>
+        <p>$f(x) = x^3 - 6x^2 + 9x + 1$</p>
+        <p>$f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3)$, also $x_1 = 1$, $x_2 = 3$.</p>
+        <p>$f^{\prime\prime}(x) = 6x - 12$: $f^{\prime\prime}(1) = -6 &lt; 0$, $f^{\prime\prime}(3) = 6 &gt; 0$.</p>
+        <p>$f(1) = 5$, $f(3) = 1$. Ergebnis: $H(1\,|\,5)$, $T(3\,|\,1)$.</p>
+      </div>
+
+      <div class="after-check">
+        <a class="btn btn-secondary btn-sm" href="training.html">Training zu Check 6</a>
+        <button class="btn btn-ghost btn-sm"><i data-icon="play"></i> Video</button>
+      </div>
+
+      <div class="check-anchor">
+        <h2>Einfache Monotonie</h2>
+        <span class="spacer"></span>
+        <span class="tag">Check 7</span>
+      </div>
+      <p class="check-kann">Ich kann Monotonieintervalle einfacher ganzrationaler Funktionen 2. und 3. Grades mithilfe der ersten Ableitung bestimmen.</p>
+      <p>Wo $f'(x) &gt; 0$ ist, steigt der Graph; wo $f'(x) &lt; 0$ ist, fällt er. Die Grenzen der Intervalle sind die Nullstellen von $f'$.</p>
+    </article>
+  </div>
+</main>
+
+<script src="design.js"></script>
+</body>
+</html>

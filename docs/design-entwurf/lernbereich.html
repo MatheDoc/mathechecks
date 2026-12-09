@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf – Lernbereich</title>
+<link rel="stylesheet" href="design.css">
+<style>
+  .resume { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+  .resume .spacer { flex: 1; }
+  .stat { display: flex; gap: var(--s-6); margin-top: var(--s-2); font-size: 14px; color: var(--text-2); }
+  .stat b { display: block; font-size: 20px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  .checks { list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+  .check-row {
+    display: grid; grid-template-columns: 24px 28px minmax(0, 1fr) auto; gap: var(--s-3); align-items: start;
+    padding: var(--s-4) var(--s-2); border-bottom: 1px solid var(--line); border-radius: 0;
+  }
+  .check-row:first-child { border-top: 1px solid var(--line); }
+  .check-row:hover { background: var(--bg-2); }
+  .check-row .st { width: 20px; height: 20px; margin-top: 2px; color: var(--text-3); }
+  .check-row .st svg { display: block; width: 20px; height: 20px; }
+  .check-row .st.done { color: var(--v-500); }
+  .check-row .st.part { color: var(--v-400); }
+  .check-row .nr { color: var(--text-3); font-size: 14px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .check-row .title { font-weight: 500; }
+  .check-row .kann { color: var(--text-2); font-size: 14px; margin-top: 2px; }
+  .check-row .mods { display: flex; gap: 2px; opacity: .0; transition: opacity .12s; }
+  .check-row:hover .mods, .check-row:focus-within .mods, .check-row.is-next .mods { opacity: 1; }
+  .check-row.is-next { background: var(--accent-soft); }
+  .check-row.is-next:hover { background: var(--accent-soft-2); }
+  .mods a { font-size: 13px; color: var(--text-2); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-sm); }
+  .mods a:hover { background: var(--bg-3); color: var(--text); }
+  @media (max-width: 680px) { .check-row { grid-template-columns: 24px minmax(0,1fr); } .check-row .nr, .check-row .mods { display: none; } }
+</style>
+</head>
+<body data-crumbs="Analysis|Differentialrechnung|Übersicht" data-rail>
+
+<main class="with-rail">
+  <div class="page" style="max-width:820px">
+    <div class="page-head">
+      <span class="overline">Analysis</span>
+      <h1>Differentialrechnung ganzrationaler Funktionen</h1>
+      <p class="muted">Von der Änderungsrate bis zu Steckbriefaufgaben. Vorbereitung auf die Analysis-Aufgaben im Abitur.</p>
+      <div class="stat">
+        <div><b>5 / 14</b>Checks bestanden</div>
+        <div><b>2</b>angefangen</div>
+      </div>
+    </div>
+
+    <div class="resume">
+      <div>
+        <p class="overline">Als Nächstes</p>
+        <p style="font-weight:500">Check 6 · Einfache Extrempunkte</p>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn btn-secondary" href="skript.html">Im Skript lesen</a>
+      <a class="btn btn-primary" href="training.html">Training fortsetzen</a>
+    </div>
+
+    <ol class="checks">
+      <li class="check-row"><span class="st done" data-st="voll"></span><span class="nr">1</span><div><p class="title">Mittlere Änderungsrate</p><p class="kann">die mittlere Änderungsrate ganzrationaler Funktionen auf einem Intervall berechnen</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row"><span class="st done" data-st="voll"></span><span class="nr">2</span><div><p class="title">Polynome ableiten</p><p class="kann">erste Ableitungen ganzrationaler Funktionen bestimmen</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row"><span class="st done" data-st="voll"></span><span class="nr">3</span><div><p class="title">f und f′ auswerten</p><p class="kann">Funktionswerte, Stellen und Tangentensteigungen berechnen</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row"><span class="st done" data-st="voll"></span><span class="nr">4</span><div><p class="title">Graphen deuten</p><p class="kann">Zusammenhänge zwischen f und f′ graphisch deuten</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row"><span class="st done" data-st="voll"></span><span class="nr">5</span><div><p class="title">Aus f′ folgern</p><p class="kann">aus dem Graphen von f′ Extrem- und Wendestellen bestimmen</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row is-next"><span class="st part" data-st="halb"></span><span class="nr">6</span><div><p class="title">Einfache Extrempunkte</p><p class="kann">einfache Extrempunkte über notwendige und hinreichende Bedingung bestimmen</p></div><nav class="mods"><a href="#">Video</a><a href="training.html">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row"><span class="st part" data-st="halb"></span><span class="nr">7</span><div><p class="title">Einfache Monotonie</p><p class="kann">Monotonieintervalle mithilfe der ersten Ableitung bestimmen</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row"><span class="st" data-st="kreis"></span><span class="nr">8</span><div><p class="title">Komplizierte Extremfälle</p><p class="kann">schwierige Fälle bei Extremstellen, Sattelstellen und Monotonie entscheiden</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      <li class="check-row"><span class="st" data-st="kreis"></span><span class="nr">9</span><div><p class="title">Einfache Wendestellen</p><p class="kann">Wendestellen über notwendige und hinreichende Bedingung bestimmen</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+    </ol>
+  </div>
+</main>
+
+<script>
+  // Statussymbole vor design.js als Platzhalter setzen
+  document.querySelectorAll('[data-st]').forEach(el => { el.innerHTML = `<i data-icon="${el.dataset.st}"></i>`; });
+</script>
+<script src="design.js"></script>
+</body>
+</html>
