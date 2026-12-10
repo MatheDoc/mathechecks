@@ -6,7 +6,7 @@
 //   [data-ab-fehler]                   Fehler finden (fehlerloesungen/NN-<sammlung>.html);
 //                                      optional data-zusatz="…" als weiterer Auftrag, data-raum="n" Schreibzeilen
 //   [data-ab-merkkasten]               Merkkasten: Übersicht der Tipps
-//   [data-ab-test="auto"|"i,j"]        Selbstkontrolle; auto = Fragen 1, 3, 5, 7, 9
+//   [data-ab-test="auto"|"i,j"]        Abschlusscheck; auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Einheit, wandert ins Lösungsblatt
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261209-vft";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261208-vft-komma";
@@ -262,10 +262,10 @@ function merkkasten(host) {
     host.appendChild(tab);
 }
 
-/* ---- Selbstkontrolle ---- */
+/* ---- Abschlusscheck ---- */
 async function test(host) {
     const daten = await ladeJson(`/test/${ctx.gebiet}/${ctx.lernbereich}/${ctx.checkId}.json`);
-    const titel = host.dataset.titel || "Selbstkontrolle";
+    const titel = host.dataset.titel || "Abschlusscheck";
     const wahl = host.dataset.abTest === "auto" ? [0, 2, 4, 6, 8] : indexListe(host.dataset.abTest);
     const ol = el("ol", "ab-sc");
     const lsg = el("ol", "ab-sc-loesung");
@@ -396,14 +396,10 @@ function mitFolgendemZusammenhalten(wurzel) {
         if (folge.offsetHeight === 0) return;
         reserve.set(e, Math.min(bedarf(folge), 200 * MM));
     });
-    // Trainingsaufgabe und Selbstkontrolle dürfen umbrechen (CSS), aber nur, wenn sie nicht auf eine Seite passen.
+    // Trainingsaufgabe und Abschlusscheck dürfen umbrechen (CSS), aber nur, wenn sie nicht auf eine Seite passen.
     wurzel.querySelectorAll(".ab-aufgabe:has([data-ab-training]), .ab-aufgabe:has([data-ab-test])").forEach((s) => {
         if (s.offsetHeight < 240 * MM) s.classList.add("ab-ungeteilt");
     });
-    // Die Selbsteinschätzung bleibt bei der letzten Frage der Selbstkontrolle.
-    const check = wurzel.querySelector(".ab-lernziel-check");
-    const letzte = [...wurzel.querySelectorAll(".ab-sc > li")].pop();
-    if (check && letzte) reserve.set(letzte, check.offsetHeight + 4 * MM);
 
     reserve.forEach((r, e) => {
         e.classList.add("ab-ueberleitung");

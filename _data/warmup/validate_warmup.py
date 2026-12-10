@@ -42,11 +42,12 @@ STEP_TYPES = {"text", "aufdecken", "auswahl", "eingabe", "zuordnen", "markieren"
 QUESTION_TYPES = {"auswahl", "eingabe", "zuordnen", "markieren"}
 MAX_IDEE_QUESTIONS = 2
 MAX_STEPS = 15
-VISUAL_TYPES = {"graph", "baum", "baum_allgemein", "matrix", "produkt", "verflechtung", "liste", "histogramm", "zahlenstrahl", "vierfelder"}
+VISUAL_TYPES = {"graph", "baum", "baum_allgemein", "matrix", "produkt", "verflechtung", "liste", "histogramm", "zahlenstrahl", "vierfelder", "venn"}
 MATRIX_AREAS = {"A", "Ay"}
 FLOW_PLACES = {"diagramm", "matrix"}
 TREE_SLOTS = range(1, 11)
 VFT_SLOTS = range(1, 9)
+VENN_AREAS = {"a", "ab", "b", "n"}
 
 
 def is_number(value) -> bool:
@@ -226,6 +227,8 @@ class Visual:
                 if key in spec and not (isinstance(spec[key], list) and len(spec[key]) == 2
                                         and all(isinstance(x, str) for x in spec[key])):
                     problems.append(f"{where}: vierfelder.{key} braucht zwei Beschriftungen")
+        elif self.typ == "venn":
+            self.check_venn(spec.get("markiert", []), f"{where}: venn.markiert", problems)
         elif self.typ == "baum_allgemein":
             if not isinstance(spec.get("baum"), str) or not spec["baum"].strip():
                 problems.append(f"{where}: baum_allgemein.baum fehlt (Kurzschreibweise als Text)")
@@ -279,6 +282,10 @@ class Visual:
                     and rng[0] <= rng[1]):
                 problems.append(f"{where} enthält {rng!r} (erwartet [a, b] mit 0 ≤ a ≤ b ≤ {self.n})")
 
+    def check_venn(self, markiert, where: str, problems: list[str]) -> None:
+        if not isinstance(markiert, list) or not all(r in VENN_AREAS for r in markiert):
+            problems.append(f"{where}: Liste aus a, ab, b, n erwartet ([] = keine Fläche)")
+
     def check_pos(self, pos, where: str, problems: list[str]) -> None:
         if not (isinstance(pos, list) and len(pos) == 2 and is_index(pos[0], self.rows) and is_index(pos[1], self.cols)):
             problems.append(f"{where}: {pos!r} ist kein Eintrag [i, j] des Ergebnisses ({self.rows}×{self.cols}, ab 0)")
@@ -308,6 +315,7 @@ class Visual:
             "baum": {"slots"},
             "baum_allgemein": {"baum"},
             "vierfelder": {"slots", "markiere", "bezug"},
+            "venn": {"markiert"},
             "histogramm": {"bereiche", "gegen", "werte", "p"},
             "zahlenstrahl": {"bereiche", "marke", "p"},
         }.get(self.typ, set())
@@ -367,6 +375,8 @@ class Visual:
                     problems.append(f"{where}: zeige.loese verweist auf unbekannte Lücke {ref!r}")
             if "matrizen" in zeige and not (isinstance(zeige["matrizen"], bool) and self.has_matrices):
                 problems.append(f"{where}: zeige.matrizen muss true oder false sein und braucht verflechtung.matrizen")
+        elif self.typ == "venn":
+            self.check_venn(zeige.get("markiert"), f"{where}: zeige.markiert", problems)
         elif self.typ == "baum_allgemein":
             if not isinstance(zeige.get("baum"), str):
                 problems.append(f"{where}: zeige.baum muss die Kurzschreibweise als Text sein")

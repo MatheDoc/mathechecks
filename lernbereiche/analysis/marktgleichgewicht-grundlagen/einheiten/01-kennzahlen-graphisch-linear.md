@@ -16,7 +16,7 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/01-ken
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 1</h3>
 
 Für den Helmmarkt gilt $p_N(1000)=240$. Was bedeutet das? Kreuze an.
 
@@ -56,7 +56,7 @@ Warum stellt sich gerade das Marktgleichgewicht ein? Liegt der Preis darüber, w
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 2 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 2</h3>
 
 <div class="ab-zeichnen" markdown="1">
 Das Diagramm zeigt den Helmmarkt.
@@ -106,7 +106,7 @@ Schraffiert wird das Rechteck zwischen den Achsen und dem Gleichgewichtspunkt $(
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 3</h3>
 
 Die Herstellung von Helmen wird teurer. Der Mindestangebotspreis steigt von $40$ € auf $120$ €, die Angebotsgerade verschiebt sich parallel nach oben.
 
@@ -124,7 +124,7 @@ Die Herstellung von Helmen wird teurer. Der Mindestangebotspreis steigt von $40$
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 4</h3>
 
 Löse die Aufgabe. Notiere zu jedem Wert, an welcher Stelle des Graphen du ihn abgelesen hast.
 
@@ -132,13 +132,13 @@ Löse die Aufgabe. Notiere zu jedem Wert, an welcher Stelle des Graphen du ihn a
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5 <span class="ab-sozialform">Partnerarbeit</span></h3>
+<h3>Aufgabe 5</h3>
 
 <div data-ab-fehler data-raum="5" data-titel="Aufgabe 5" data-zusatz="Woran erkennt man am Graphen von $p_N$, dass 8 ME nicht die Sättigungsmenge sein können?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 6 <span class="ab-sozialform">Zusatz</span></h3>
+<h3>Aufgabe 6</h3>
 
 Ab welchem Mindestangebotspreis kommt auf dem Helmmarkt kein Handel mehr zustande, wenn die Angebotsgerade wie in Aufgabe 3 nur parallel verschoben wird? Begründe am Diagramm und im Sachzusammenhang.
 
@@ -156,9 +156,9 @@ Ab einem Mindestangebotspreis von $360$ €, also dem Höchstpreis. Dann beginn
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Selbstkontrolle</h3>
+<h3>Abschlusscheck</h3>
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Selbstkontrolle"></div>
+<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
 </section>

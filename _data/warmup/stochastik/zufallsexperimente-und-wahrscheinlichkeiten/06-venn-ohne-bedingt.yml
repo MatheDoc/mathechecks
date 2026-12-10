@@ -1,0 +1,110 @@
+# Warm-Up zu Check 06 „Venn-Diagramm“ (Zufallsexperimente und Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Zwei Kreise zerlegen das Rechteck in vier Bausteine (A∩B̄, A∩B, Ā∩B, Ā∩B̄). Jede markierte Fläche
+# ist eine Summe von Bausteinen; viele Flächen haben mehrere Schreibweisen (de Morgan, Gegenwahrscheinlichkeit).
+# Falle: A ist der ganze Kreis, nicht nur die Fläche neben der Überlappung.
+# Training: 1 Auswahlfrage je Aufgabe, ein Venn-Diagramm mit markierten Teilflächen, vier Wahrscheinlichkeiten.
+# Teilflächen-Schlüssel wie im Training: a = A∩B̄, ab = A∩B, b = Ā∩B, n = Ā∩B̄.
+
+check_id: stochastik__zufallsexperimente-und-wahrscheinlichkeiten__06
+abschluss: '<p>Im Training wählst du zu einer markierten Fläche die passende Wahrscheinlichkeit. Zerlege die Fläche in Bausteine und prüfe, ob es eine kürzere Schreibweise gibt, etwa als Gegenereignis.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Vier Bausteine'
+    text: '<p>Ein <strong>Venn-Diagramm</strong> zeigt die Ergebnismenge $X$ als Rechteck, die Ereignisse $A$ und $B$ als Kreise darin. Der Inhalt einer Fläche steht für ihre Wahrscheinlichkeit, das ganze Rechteck hat den Inhalt $1$.</p>'
+    visual:
+      typ: venn
+      markiert: [a, ab]
+    schritte:
+      - typ: aufdecken
+        frage: 'Markiert ist $A$.'
+        knopf: 'Erklärung zeigen'
+        text: '<p>$A$ ist der <strong>ganze</strong> Kreis, einschließlich der Überlappung mit $B$.</p>'
+      - typ: aufdecken
+        frage: 'Wie viele Teilflächen gibt es?'
+        knopf: 'Bausteine zeigen'
+        text: '<p>Die beiden Kreise zerlegen das Rechteck in vier Bausteine:</p><ul><li>$A\cap B$: die Überlappung</li><li>$A\cap\overline{B}$: in $A$, aber nicht in $B$</li><li>$\overline{A}\cap B$: in $B$, aber nicht in $A$</li><li>$\overline{A}\cap\overline{B}$: außerhalb beider Kreise</li></ul>'
+        zeige: { markiert: [ab] }
+      - typ: auswahl
+        frage: 'Welcher Baustein ist jetzt markiert?'
+        optionen:
+          - '$\overline{A}\cap B$'
+          - '$B$'
+          - '$A\cap\overline{B}$'
+          - '$\overline{A}\cap\overline{B}$'
+        korrekt: 0
+        hinweis: 'Liegt die Fläche in $A$, in $B$ oder in beiden?'
+        vorher: { markiert: [b] }
+        danach: '<p><strong>Merke:</strong> Jede markierte Fläche besteht aus Bausteinen. Ihre Wahrscheinlichkeit ist die Summe der Wahrscheinlichkeiten der Bausteine.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Markierte Flächen benennen'
+    text: '<p>Welche Wahrscheinlichkeit wird durch den Inhalt der markierten Fläche dargestellt?</p>'
+    visual:
+      typ: venn
+      markiert: [a, b, n]
+    schritte:
+      - typ: auswahl
+        frage: '<strong>a)</strong> Welcher Baustein ist <strong>nicht</strong> markiert?'
+        optionen:
+          - '$A\cap B$'
+          - '$\overline{A}\cap\overline{B}$'
+          - '$A\cap\overline{B}$'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Schau auf die Überlappung der Kreise.'
+      - typ: aufdecken
+        frage: 'Was folgt daraus?'
+        knopf: 'Lösung zeigen'
+        text: '<p>Markiert ist alles außer $A\cap B$, also das Gegenereignis $\overline{A\cap B}$. Nach de Morgan ist das $\overline{A}\cup\overline{B}$:</p>$$P(\overline{A}\cup\overline{B})=1-P(A\cap B)$$'
+      - typ: aufdecken
+        frage: '<strong>b)</strong> Markiert sind nur noch $A\cap\overline{B}$ und $\overline{A}\cap B$.'
+        knopf: 'Lösung zeigen'
+        text: '<p>Genau eines der beiden Ereignisse tritt ein:</p>$$P(A\cap\overline{B})+P(\overline{A}\cap B)$$<p>Gleichwertig: von der Vereinigung die Überlappung abziehen, $P(A\cup B)-P(A\cap B)$.</p>'
+        vorher: { markiert: [a, b] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Bausteine zusammensetzen'
+    text: '<p>Ordne jeder Fläche die Wahrscheinlichkeit zu, die sie darstellt.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Markiert'
+        titel_rechts: 'Wahrscheinlichkeit'
+        paare:
+          - { links: 'nur die Überlappung', rechts: '$P(A\cap B)$' }
+          - { links: '$A\cap\overline{B}$ und $\overline{A}\cap\overline{B}$', rechts: '$P(\overline{B})$' }
+          - { links: 'alles außer $\overline{A}\cap\overline{B}$', rechts: '$P(A\cup B)$' }
+          - { links: 'die Überlappung und die Fläche außerhalb beider Kreise', rechts: '$P(A\cap B)\;+$<br>$P(\overline{A}\cap\overline{B})$' }
+        hilfe: '$A\cap\overline{B}$ und $\overline{A}\cap\overline{B}$ liegen beide außerhalb von $B$.'
+
+  - phase: mitmachen
+    titel: 'Am Diagramm ablesen'
+    text: '<p>Welche Wahrscheinlichkeit wird durch den Inhalt der markierten Fläche dargestellt?</p>'
+    visual:
+      typ: venn
+      markiert: [ab, b, n]
+    schritte:
+      - typ: auswahl
+        frage: 'Markiert sind drei Bausteine.'
+        optionen:
+          - '$P(\overline{A}\cup B)$'
+          - '$P(\overline{A}\cap B)$'
+          - '$P(B)$'
+          - '$P(A\cup\overline{B})$'
+        korrekt: 0
+        hinweis: 'Nicht markiert ist nur $A\cap\overline{B}$. Markiert ist also alles, was nicht in $A$ <em>oder</em> in $B$ liegt.'
+      - typ: auswahl
+        frage: 'Und jetzt?'
+        optionen:
+          - '$P(\overline{A})$'
+          - '$P(\overline{A}\cap\overline{B})$'
+          - '$P(B)$'
+          - '$P(\overline{A}\cup\overline{B})$'
+        korrekt: 0
+        hinweis: 'Markiert ist alles außerhalb des Kreises $A$.'
+        vorher: { markiert: [b, n] }

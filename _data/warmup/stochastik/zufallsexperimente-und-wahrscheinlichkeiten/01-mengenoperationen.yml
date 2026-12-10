@@ -1,0 +1,139 @@
+# Warm-Up zu Check 01 „Ereignisse“ (Zufallsexperimente und Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Ein Ereignis ist die Menge der Ergebnisse, für die die Aussage zutrifft. „nicht“ → Querstrich,
+# „und“ → ∩, „oder“ → ∪ (schließt „beides“ ein). Fallen: Gegenereignis von „größer als 4“ ist „höchstens 4“;
+# „oder“ ist nicht „entweder … oder“.
+# Training: 6 Auswahlfragen, je eine Richtung: Text→Menge, Text→Symbol, Symbol→Menge, Symbol→Text,
+# Menge→Symbol, Menge→Text.
+# Zahlen Mitmachen: Ω = {1,…,8}, A = {6,7,8} (größer als 5), B = {2,4,6,8} (gerade);
+# Ā∪B = {1,2,3,4,5,6,8}, Ā∩B = {2,4}, A∪B = {2,4,6,7,8}, Ā∩B̄ = {1,3,5}, A∩B = {6,8}, A△B = {2,4,7}.
+
+check_id: stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01
+abschluss: '<p>Im Training übersetzt du in alle sechs Richtungen zwischen Text, Symbol und Menge. Prüfe bei einer Menge jedes Ergebnis einzeln und achte beim Gegenereignis auf die Grenze: Das Gegenteil von „größer als“ ist „höchstens“.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Ein Ereignis ist eine Menge'
+    text: '<p>Ein Würfel wird einmal geworfen. Die möglichen <strong>Ergebnisse</strong> bilden die Ergebnismenge $\Omega=\lbrace 1,2,3,4,5,6\rbrace$.</p><p>Eine Aussage über den Wurf wie $A$: „Die Augenzahl ist größer als $4$“ heißt <strong>Ereignis</strong>.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Wie schreibt man $A$ als Menge?'
+        knopf: 'Menge zeigen'
+        text: '<p>Man sammelt alle Ergebnisse, für die die Aussage zutrifft:</p>$$A=\lbrace 5,6\rbrace$$<p>Jedes Element steht nur einmal in der Klammer, die Reihenfolge spielt keine Rolle. $A$ <strong>tritt ein</strong>, wenn eine $5$ oder eine $6$ fällt.</p><p>Das <strong>Gegenereignis</strong> $\overline{A}$ („nicht $A$“) enthält alle Ergebnisse aus $\Omega$, die <strong>nicht</strong> in $A$ liegen.</p>'
+      - typ: auswahl
+        frage: 'Welche Menge ist $\overline{A}$?'
+        optionen:
+          - '$\lbrace 1,2,3,4\rbrace$'
+          - '$\lbrace 1,2,3\rbrace$'
+          - '$\lbrace 5,6\rbrace$'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Streiche aus $\lbrace 1,2,3,4,5,6\rbrace$ die Elemente von $A$. Was bleibt?'
+        danach: '<p>Genau. $\overline{A}$ heißt „Die Augenzahl ist <strong>höchstens</strong> $4$“, nicht „kleiner als $4$“: Die $4$ gehört dazu.</p>'
+
+  - phase: orientierung
+    titel: 'Und, oder, nicht'
+    text: '<p>Dazu kommt $B$: „Die Augenzahl ist gerade“, also $B=\lbrace 2,4,6\rbrace$. Zur Erinnerung: $A=\lbrace 5,6\rbrace$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '„größer als $4$ <strong>und</strong> gerade“'
+        knopf: 'Symbol und Menge zeigen'
+        text: '<p>„Und“ heißt: Beide Aussagen treffen zu. Das ist der <strong>Schnitt</strong>:</p>$$A\cap B=\lbrace 6\rbrace$$'
+      - typ: aufdecken
+        frage: '„größer als $4$ <strong>oder</strong> gerade“'
+        knopf: 'Symbol und Menge zeigen'
+        text: '<p>„Oder“ heißt: Mindestens eine Aussage trifft zu, auch beide. Das ist die <strong>Vereinigung</strong>:</p>$$A\cup B=\lbrace 2,4,5,6\rbrace$$<p>Die $6$ gehört dazu, sie steht aber nur einmal da.</p>'
+      - typ: aufdecken
+        frage: 'Und wenn genau eine Aussage zutreffen soll oder keine?'
+        knopf: 'Übersicht zeigen'
+        text: '<p>„<strong>entweder</strong> größer als $4$ <strong>oder</strong> gerade“, also genau eine Aussage trifft zu:</p>$$(A\cap\overline{B})\cup(\overline{A}\cap B)=\lbrace 2,4,5\rbrace$$<p>„<strong>weder</strong> größer als $4$ <strong>noch</strong> gerade“, also keine Aussage trifft zu:</p>$$\overline{A}\cap\overline{B}=\lbrace 1,3\rbrace$$<p><strong>Merke:</strong></p><ul><li>Ein Ereignis ist die Menge aller Ergebnisse, für die die Aussage zutrifft.</li><li>„nicht“ → Querstrich, „und“ → $\cap$, „oder“ → $\cup$. Das „oder“ schließt „beides“ ein.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vom Text und vom Symbol aus'
+    text: '<p>Ein Glücksrad mit den Zahlen $1$ bis $10$ wird einmal gedreht. Wir betrachten die Ereignisse</p><ul><li>$A$: Die Zahl ist gerade, $A=\lbrace 2,4,6,8,10\rbrace$.</li><li>$B$: Die Zahl ist größer als $6$, $B=\lbrace 7,8,9,10\rbrace$.</li></ul>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Text → Menge:</strong> „Die Zahl ist weder gerade noch größer als $6$.“'
+        knopf: 'Lösung zeigen'
+        text: '<p>Prüfe jede Zahl: Gesucht sind die ungeraden Zahlen bis $6$.</p>$$\lbrace 1,3,5\rbrace$$'
+      - typ: auswahl
+        frage: '<strong>Text → Symbol:</strong> „Die Zahl ist ungerade oder größer als $6$.“'
+        optionen:
+          - '$\overline{A}\cup B$'
+          - '$\overline{A}\cap B$'
+          - '$\overline{A\cup B}$'
+          - '$A\cup B$'
+        korrekt: 0
+        hinweis: 'Zerlege den Satz: „ungerade“ ist „nicht $A$“, dann kommt „oder“, dann „größer als $6$“.'
+      - typ: auswahl
+        frage: '<strong>Symbol → Menge:</strong> Welche Menge ist $A\cap\overline{B}$?'
+        optionen:
+          - '$\lbrace 2,4,6\rbrace$'
+          - '$\lbrace 8,10\rbrace$'
+          - '$\lbrace 1,2,3,4,5,6\rbrace$'
+        korrekt: 0
+        hinweis: 'Gesucht sind gerade Zahlen, die <em>nicht</em> größer als $6$ sind.'
+      - typ: aufdecken
+        frage: '<strong>Symbol → Text:</strong> $\overline{A\cap B}$, der Querstrich steht über dem ganzen Schnitt.'
+        knopf: 'Lösung zeigen'
+        text: '<p>„Nicht beides“ heißt: Mindestens eine Aussage trifft nicht zu (Regel von de Morgan):</p>$$\overline{A\cap B}=\overline{A}\cup\overline{B}$$<p>Also: „Die Zahl ist ungerade oder höchstens $6$.“</p>'
+
+  - phase: vormachen
+    titel: 'Von der Menge aus'
+    text: '<p>Gleiches Glücksrad: $A$: gerade, $B$: größer als $6$. Bei einer Menge prüfst du für jedes Element, welche Aussagen zutreffen.</p>'
+    schritte:
+      - typ: auswahl
+        frage: '<strong>Menge → Symbol:</strong> $\lbrace 7,9\rbrace$'
+        optionen:
+          - '$\overline{A}\cap B$'
+          - '$A\cap B$'
+          - '$\overline{A}\cup B$'
+          - '$B$'
+        korrekt: 0
+        hinweis: '$7$ und $9$ sind größer als $6$, aber nicht gerade.'
+      - typ: aufdecken
+        frage: '<strong>Menge → Text:</strong> $\lbrace 2,4,6,7,9\rbrace$'
+        knopf: 'Lösung zeigen'
+        text: '<p>$2,4,6$ sind gerade und nicht größer als $6$. $7,9$ sind größer als $6$ und nicht gerade. Es fehlen $8$ und $10$, die <strong>beides</strong> erfüllen.</p><p>„Die Zahl ist <strong>entweder</strong> gerade <strong>oder</strong> größer als $6$, aber nicht beides.“</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Text und Symbol zuordnen'
+    text: '<p>Ein Glücksrad mit den Zahlen $1$ bis $8$ wird gedreht. Wir betrachten die Ereignisse</p><ul><li>$A$: Die Zahl ist größer als $5$.</li><li>$B$: Die Zahl ist gerade.</li></ul>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Text'
+        titel_rechts: 'Symbol'
+        paare:
+          - { links: 'Die Zahl ist höchstens $5$ und gerade.', rechts: '$\overline{A}\cap B$' }
+          - { links: 'Die Zahl ist größer als $5$ oder ungerade.', rechts: '$A\cup\overline{B}$' }
+          - { links: 'Die Zahl ist weder größer als $5$ noch gerade.', rechts: '$\overline{A}\cap\overline{B}$' }
+          - { links: 'Die Zahl ist größer als $5$ und ungerade.', rechts: '$A\cap\overline{B}$' }
+        hilfe: '„höchstens $5$“ ist $\overline{A}$, „ungerade“ ist $\overline{B}$.'
+
+  - phase: mitmachen
+    titel: 'Mengen bestimmen und beschreiben'
+    text: '<p>Gleiches Glücksrad mit $\Omega=\lbrace 1,2,\ldots,8\rbrace$, $A$: größer als $5$, $B$: gerade.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Menge ist $\overline{A}\cup B$?'
+        optionen:
+          - '$\lbrace 1,2,3,4,5,6,8\rbrace$'
+          - '$\lbrace 2,4\rbrace$'
+          - '$\lbrace 2,4,6,7,8\rbrace$'
+          - '$\lbrace 1,3,5\rbrace$'
+        korrekt: 0
+        hinweis: '$\overline{A}=\lbrace 1,2,3,4,5\rbrace$. Dazu kommen alle geraden Zahlen, jede nur einmal.'
+      - typ: auswahl
+        frage: 'Beschreibe $\lbrace 2,4,6,7,8\rbrace$ in Worten.'
+        optionen:
+          - 'Die Zahl ist größer als $5$ oder gerade.'
+          - 'Die Zahl ist größer als $5$ und gerade.'
+          - 'Die Zahl ist entweder größer als $5$ oder gerade, aber nicht beides.'
+          - 'Die Zahl ist höchstens $5$ oder gerade.'
+        korrekt: 0
+        hinweis: 'Prüfe jedes Element: $6$ und $8$ erfüllen beide Aussagen und sind trotzdem dabei.'
+        danach: '<p>Genau: $2,4$ (nur gerade), $7$ (nur größer als $5$), $6,8$ (beides). Das ist $A\cup B$.</p>'

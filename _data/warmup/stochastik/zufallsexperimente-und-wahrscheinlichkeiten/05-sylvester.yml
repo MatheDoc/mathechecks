@@ -1,0 +1,95 @@
+# Warm-Up zu Check 05 „Gegenwkt + Sylvester“ (Zufallsexperimente und Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: P(A) + P(B) zählt die Überschneidung doppelt, deshalb P(A∪B) = P(A) + P(B) − P(A∩B);
+# drei bekannt → vierte berechnen. Gegenwahrscheinlichkeit P(Ā) = 1 − P(A); „weder … noch“ = 1 − P(A∪B).
+# Falle: Gegenereignis von A∩B ist nicht Ā∩B̄.
+# Training: 2 Eingaben; gegeben drei der vier Größen (teils als Satz mit Prozent), gesucht die vierte,
+# dann eine Gegenwahrscheinlichkeit (P(B̄) oder P(Ā∩B̄)).
+# Zahlen Idee: 0,4 + 0,3 − 0,1 = 0,6; 1 − 0,6 = 0,4.
+# Zuschauen (Beispiel): 0,5 = 0,3 + P(B) − 0,2 → P(B) = 0,4; P(Ā∩B̄) = 1 − 0,5 = 0,5 (Falle 1 − 0,2 = 0,8).
+# Mitmachen: P(A) = 0,45, P(B) = 0,6, P(A∪B) = 0,8 → P(A∩B) = 0,25; P(Ā∩B̄) = 0,2 (Falle 0,75).
+
+check_id: stochastik__zufallsexperimente-und-wahrscheinlichkeiten__05
+abschluss: '<p>Im Training sind drei der vier Größen im Satz von Sylvester gegeben, teils als Satz mit Prozentangabe. Übersetze sie zuerst in Symbole, setze ein und löse nach der gesuchten Wahrscheinlichkeit auf. Für „nicht“ und „weder … noch“ hilft die Gegenwahrscheinlichkeit.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Die Überschneidung zählt doppelt'
+    text: '<p>In einem Verein spielen $40\,\%$ der Mitglieder Fußball ($A$) und $30\,\%$ Tennis ($B$). $10\,\%$ spielen beides.</p><p>Im Bild ist das Rechteck die Menge aller Mitglieder, der Inhalt einer Fläche steht für ihre Wahrscheinlichkeit.</p>'
+    visual:
+      typ: venn
+      markiert: [a, ab]
+    schritte:
+      - typ: aufdecken
+        frage: 'Wie groß ist $P(A\cup B)$, der Anteil, der Fußball oder Tennis spielt?'
+        knopf: 'Idee zeigen'
+        text: '<p>$P(A)+P(B)=0{,}7$ ist zu viel: Die Überlappung $A\cap B$ steckt in $A$ und in $B$, sie wird doppelt gezählt. Also zieht man sie einmal ab:</p>$$\begin{align*}P(A\cup B)&=P(A)+P(B)-P(A\cap B)\\ &=0{,}4+0{,}3-0{,}1\\ &=0{,}6\end{align*}$$<p>Das ist der <strong>Satz von Sylvester</strong>.</p>'
+        vorher: { markiert: [ab] }
+        zeige: { markiert: [a, ab, b] }
+      - typ: aufdecken
+        frage: 'Und wie viele spielen weder Fußball noch Tennis?'
+        knopf: 'Idee zeigen'
+        text: '<p>Das ist alles außerhalb beider Kreise, das Gegenereignis von $A\cup B$. Ein Ereignis und sein Gegenereignis ergeben zusammen $1$ (<strong>Gegenwahrscheinlichkeit</strong>):</p>$$\begin{align*}P(\overline{A}\cap\overline{B})&=1-P(A\cup B)\\ &=1-0{,}6\\ &=0{,}4\end{align*}$$<p><strong>Merke:</strong></p>$$P(A\cup B)=P(A)+P(B)-P(A\cap B)$$<p>Sind drei der vier Größen bekannt, berechnet man die vierte.</p>$$P(\overline{A})=1-P(A)$$'
+        zeige: { markiert: [n] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Nach der Unbekannten auflösen'
+    text: '<p>Gegeben sind $P(A)=0{,}3$, $P(A\cap B)=0{,}2$ und $P(A\cup B)=0{,}5$. Gesucht ist $P(B)$.</p>'
+    visual:
+      typ: venn
+      markiert: [ab, b]
+    schritte:
+      - typ: aufdecken
+        frage: 'In den Satz von Sylvester einsetzen'
+        knopf: 'Einsetzen'
+        text: '$$\begin{align*}P(A\cup B)&=P(A)+P(B)-P(A\cap B)\\ 0{,}5&=0{,}3+P(B)-0{,}2\\ 0{,}5&=0{,}1+P(B)\end{align*}$$'
+      - typ: eingabe
+        frage: 'Löse nach $P(B)$ auf.'
+        felder:
+          - { label: '$P(B)=$', loesung: 0.4 }
+        hinweis: 'Rechne auf beiden Seiten $-0{,}1$.'
+      - typ: auswahl
+        frage: 'Wie groß ist $P(\overline{A}\cap\overline{B})$?'
+        optionen:
+          - '$1-P(A\cup B)=0{,}5$'
+          - '$1-P(A\cap B)=0{,}8$'
+          - '$1-P(B)=0{,}6$'
+        korrekt: 0
+        hinweis: '„Weder $A$ noch $B$“ liegt außerhalb beider Kreise. Welches Ereignis ist das Gegenstück dazu?'
+        danach: '<p>$1-P(A\cap B)$ ist dagegen $P(\overline{A}\cup\overline{B})$: alles außer der Überlappung.</p>'
+        vorher: { markiert: [n] }
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Formel passt?'
+    text: '<p>Ordne jeder gesuchten Wahrscheinlichkeit den passenden Ansatz zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Gesucht'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: '$P(A\cup B)$', rechts: '$P(A)+P(B)-P(A\cap B)$' }
+          - { links: '$P(A\cap B)$', rechts: '$P(A)+P(B)-P(A\cup B)$' }
+          - { links: '$P(\overline{B})$', rechts: '$1-P(B)$' }
+          - { links: '$P(\overline{A}\cap\overline{B})$', rechts: '$1-P(A\cup B)$' }
+        hilfe: 'Die zweite Zeile ist der Satz von Sylvester, nach $P(A\cap B)$ umgestellt.'
+
+  - phase: mitmachen
+    titel: 'Neue Zahlen: Freibad'
+    text: '<p>In einem Freibad wird ein Besucher zufällig ausgewählt. Wir betrachten die Ereignisse</p><ul><li>$A$: Der Besucher nutzt die Rutsche.</li><li>$B$: Der Besucher kauft ein Eis.</li></ul><p>Es ist $P(A)=0{,}45$. $60\,\%$ der Besucher kaufen ein Eis, und $80\,\%$ nutzen die Rutsche oder kaufen ein Eis.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Berechne die Wahrscheinlichkeit, dass ein Besucher die Rutsche nutzt und ein Eis kauft.'
+        felder:
+          - { label: '$P(A\cap B)=$', loesung: 0.25 }
+        hinweis: 'Gegeben sind $P(B)=0{,}6$ und $P(A\cup B)=0{,}8$. Setze in den Satz von Sylvester ein und löse nach $P(A\cap B)$ auf.'
+        danach: '$$\begin{align*}0{,}8&=0{,}45+0{,}6-P(A\cap B)\\ P(A\cap B)&=0{,}25\end{align*}$$'
+      - typ: eingabe
+        frage: 'Berechne die Wahrscheinlichkeit, dass ein Besucher weder die Rutsche nutzt noch ein Eis kauft.'
+        felder:
+          - { label: '$P(\overline{A}\cap\overline{B})=$', loesung: 0.2 }
+        hinweis: '„Weder … noch“ ist das Gegenereignis von „Rutsche oder Eis“.'
+        danach: '$$P(\overline{A}\cap\overline{B})=1-0{,}8=0{,}2$$'

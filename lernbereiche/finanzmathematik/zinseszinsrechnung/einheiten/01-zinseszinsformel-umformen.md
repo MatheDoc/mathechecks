@@ -16,7 +16,7 @@ Wer Geld auf einem Konto anlegt, bekommt dafür Zinsen. Der **Zinssatz** $p$ gib
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 1</h3>
 
 Ein Kapital wird 10 Jahre lang mit 3 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Um wie viel Prozent ist es danach gewachsen? Kreuze an.
 
@@ -44,7 +44,7 @@ mit dem Anfangskapital $K_0$, dem Kapital $K_n$ nach $n$ Jahren, dem Zinssatz $p
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 2 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 2</h3>
 
 Lena legt $3\,000$ € zu 3 % pro Jahr an, die Zinsen bleiben auf dem Konto. Ergänze die Tabelle Jahr für Jahr (Beträge auf Cent gerundet).
 
@@ -79,7 +79,7 @@ Lena legt $3\,000$ € zu 3 % pro Jahr an, die Zinsen bleiben auf dem Konto. E
 
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 3</h3>
 
 Vervollständige die Rechnungen.
 
@@ -116,7 +116,7 @@ b) $1{,}03^n=\frac{4}{3}\approx 1{,}3333$, $n=\frac{\ln(4/3)}{\ln(1{,}03)}\appro
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 4</h3>
 
 Löse die Aufgaben mit vollständigem Rechenweg.
 
@@ -124,13 +124,13 @@ Löse die Aufgaben mit vollständigem Rechenweg.
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5 <span class="ab-sozialform">Partnerarbeit</span></h3>
+<h3>Aufgabe 5</h3>
 
 <div data-ab-fehler data-raum="6" data-titel="Aufgabe 5" data-zusatz="Woran hätte man ohne neue Rechnung erkennen können, dass der Zinssatz zu groß ist? Mache die Probe."></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 6 <span class="ab-sozialform">Zusatz</span></h3>
+<h3>Aufgabe 6</h3>
 
 Zeige allgemein, dass die Zeit, in der sich ein Kapital verdoppelt, nicht vom Anfangskapital abhängt. Nach wie vielen vollen Jahren hat sich ein Kapital bei 3 % verdoppelt?
 
@@ -150,9 +150,9 @@ Bei 3 %: $n=\frac{\ln 2}{\ln 1{,}03}\approx 23{,}45$. Nach 24 vollen Jahren hat
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Selbstkontrolle</h3>
+<h3>Abschlusscheck</h3>
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Selbstkontrolle"></div>
+<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
 </section>

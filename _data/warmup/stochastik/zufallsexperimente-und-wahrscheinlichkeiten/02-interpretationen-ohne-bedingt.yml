@@ -1,0 +1,91 @@
+# Warm-Up zu Check 02 „Wkt-Notation“ (Zufallsexperimente und Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: P(…) macht aus einem Ereignis eine Zahl; beim Übersetzen bleibt die Struktur erhalten
+# (Querstrich → nicht, ∩ → und, ∪ → oder). Gegenereignisse haben im Sachzusammenhang oft eigene Namen.
+# Summen sich ausschließender Ereignisse lassen sich deuten (entweder … oder; beides oder keines).
+# Fallen: P(Ā∪B̄) ist nicht „weder … noch“; „oder“ schließt „beides“ ein.
+# Training: 4 Auswahlfragen mit langen Optionslisten: einfach, Schnitt, Vereinigung, Summe/Sonderfall.
+
+check_id: stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02
+abschluss: '<p>Im Training wählst du zu vier Wahrscheinlichkeiten den passenden Satz aus einer langen Liste. Übersetze Zeichen für Zeichen und achte darauf, ob „und“ oder „oder“ verlangt ist und welche Aussage verneint ist.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Vom Ereignis zur Wahrscheinlichkeit'
+    text: '<p>In einer Bäckerei wird ein Kunde zufällig ausgewählt. Wir betrachten die Ereignisse</p><ul><li>$A$: Der Kunde kauft Brot.</li><li>$B$: Der Kunde zahlt mit Karte.</li></ul>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Was bedeutet $P(A\cap B)$?'
+        knopf: 'Deutung zeigen'
+        text: '<p>$A\cap B$ ist ein Ereignis, also eine Aussage: „Der Kunde kauft Brot und zahlt mit Karte.“ Erst $P(\ldots)$ macht daraus eine Zahl:</p><p>$P(A\cap B)$ ist die Wahrscheinlichkeit, dass ein Kunde Brot kauft <strong>und</strong> mit Karte zahlt.</p><p>Beim Übersetzen bleibt die Struktur erhalten: Querstrich → „nicht“, $\cap$ → „und“, $\cup$ → „oder“.</p>'
+      - typ: aufdecken
+        frage: 'Was bedeutet $P(\overline{B})$?'
+        knopf: 'Deutung zeigen'
+        text: '<p>Wörtlich: die Wahrscheinlichkeit, dass ein Kunde <strong>nicht</strong> mit Karte zahlt. Gibt es nur zwei Möglichkeiten, hat das Gegenereignis oft einen eigenen Namen:</p><p>$P(\overline{B})$ ist die Wahrscheinlichkeit, dass ein Kunde <strong>bar</strong> zahlt.</p>'
+      - typ: aufdecken
+        frage: 'Auch Summen haben eine Bedeutung: $P(A\cap\overline{B})+P(\overline{A}\cap B)$'
+        knopf: 'Deutung zeigen'
+        text: '<p>Die beiden Ereignisse schließen sich aus: Brot und bar oder kein Brot und Karte. Zusammen heißt das: Genau <strong>eine</strong> der beiden Aussagen trifft zu.</p><p>Es ist die Wahrscheinlichkeit, dass ein Kunde <strong>entweder</strong> Brot kauft <strong>oder</strong> mit Karte zahlt, aber nicht beides.</p><p><strong>Merke:</strong></p><ul><li>Übersetze Zeichen für Zeichen: Querstrich → „nicht“, $\cap$ → „und“, $\cup$ → „oder“ (auch beides).</li><li>Eine Summe von Wahrscheinlichkeiten, die sich ausschließen, steht für „das eine oder das andere“.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vom Symbol zum Satz'
+    text: '<p>Wir betrachten die Ereignisse</p><ul><li>$A$: Eine Person putzt sich regelmäßig die Zähne.</li><li>$B$: Eine Person hat gesunde Zähne.</li></ul>'
+    schritte:
+      - typ: aufdecken
+        frage: '$P(\overline{A}\cap B)$'
+        knopf: 'Deutung zeigen'
+        text: '<p>$\overline{A}$: putzt sich nicht regelmäßig die Zähne, $\cap$: und, $B$: hat gesunde Zähne.</p><p>Die Wahrscheinlichkeit, dass eine Person sich nicht regelmäßig die Zähne putzt <strong>und</strong> gesunde Zähne hat.</p>'
+      - typ: auswahl
+        frage: '$P(\overline{A}\cup\overline{B})$ ist die Wahrscheinlichkeit, dass eine Person …'
+        optionen:
+          - 'sich nicht regelmäßig die Zähne putzt oder keine gesunden Zähne hat.'
+          - 'sich weder regelmäßig die Zähne putzt noch gesunde Zähne hat.'
+          - 'sich nicht regelmäßig die Zähne putzt und keine gesunden Zähne hat.'
+          - 'sich regelmäßig die Zähne putzt oder gesunde Zähne hat.'
+        korrekt: 0
+        hinweis: 'Zwischen $\overline{A}$ und $\overline{B}$ steht $\cup$, also „oder“.'
+        danach: '<p>„Weder … noch“ wäre $\overline{A}\cap\overline{B}$. $\overline{A}\cup\overline{B}$ heißt: Mindestens eine der beiden Eigenschaften fehlt.</p>'
+      - typ: auswahl
+        frage: '$P(A\cup B)-P(A\cap B)$ ist die Wahrscheinlichkeit, dass eine Person …'
+        optionen:
+          - 'sich entweder regelmäßig die Zähne putzt oder gesunde Zähne hat, aber nicht beides.'
+          - 'sich regelmäßig die Zähne putzt oder gesunde Zähne hat.'
+          - 'sich regelmäßig die Zähne putzt und gesunde Zähne hat.'
+          - 'sich weder regelmäßig die Zähne putzt noch gesunde Zähne hat.'
+        korrekt: 0
+        hinweis: 'Von allen, auf die mindestens eine Aussage zutrifft, werden die abgezogen, auf die beide zutreffen.'
+        danach: '<p>Das ist dieselbe Wahrscheinlichkeit wie $P(A\cap\overline{B})+P(\overline{A}\cap B)$.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Symbol und Satz zuordnen'
+    text: '<p>Bei einem Festival wird ein Besucher zufällig ausgewählt. Wir betrachten die Ereignisse</p><ul><li>$A$: Der Besucher hat sein Ticket online gekauft.</li><li>$B$: Der Besucher reist mit der Bahn an.</li></ul><p>Wer sein Ticket nicht online kauft, kauft es an der Abendkasse.</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne zu. Es ist die Wahrscheinlichkeit, dass ein Besucher …'
+        titel_links: 'Symbol'
+        titel_rechts: 'Satz'
+        paare:
+          - { links: '$P(\overline{A})$', rechts: 'sein Ticket an der Abendkasse gekauft hat.' }
+          - { links: '$P(A\cap\overline{B})$', rechts: 'sein Ticket online gekauft hat und nicht mit der Bahn anreist.' }
+          - { links: '$P(\overline{A}\cup B)$', rechts: 'sein Ticket an der Abendkasse gekauft hat oder mit der Bahn anreist.' }
+          - { links: '$P(\overline{A}\cap\overline{B})$', rechts: 'sein Ticket weder online gekauft hat noch mit der Bahn anreist.' }
+        hilfe: '$\overline{A}$ heißt hier „an der Abendkasse“. Achte auf $\cap$ (und) und $\cup$ (oder).'
+
+  - phase: mitmachen
+    titel: 'Eine Summe deuten'
+    text: '<p>Festival wie eben: $A$: Ticket online gekauft, $B$: reist mit der Bahn an.</p>'
+    schritte:
+      - typ: auswahl
+        frage: '$P(A\cap B)+P(\overline{A}\cap\overline{B})$ ist die Wahrscheinlichkeit, dass ein Besucher …'
+        optionen:
+          - 'sein Ticket online gekauft hat und mit der Bahn anreist oder sein Ticket an der Abendkasse gekauft hat und nicht mit der Bahn anreist.'
+          - 'entweder sein Ticket online gekauft hat oder mit der Bahn anreist.'
+          - 'sein Ticket online gekauft hat und mit der Bahn anreist.'
+          - 'sein Ticket weder online gekauft hat noch mit der Bahn anreist.'
+        korrekt: 0
+        hinweis: 'Übersetze beide Summanden einzeln. Die Summe heißt dann: das eine oder das andere.'
+        danach: '<p>Kurz: Beide Aussagen treffen zu oder keine von beiden.</p>'

@@ -15,9 +15,18 @@
     --surface: #ffffff;
 }
 
+/* Seitenzahl als Randfeld. Die Kopfzeile des Browsers (Datum, Titel) erscheint nur, wo oben Platz
+   für sie ist: Chrome prüft die erste Seite, Edge jede Seite. Deshalb hat keine Seite oben einen Rand;
+   den Abstand gibt der Innenabstand des Blatts, der sich auf jeder Seite wiederholt (siehe @media print). */
 @page {
     size: A4;
-    margin: 14mm 16mm 16mm;
+    margin: 0 16mm 16mm;
+    @bottom-center {
+        content: counter(page) " / " counter(pages);
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #777;
+    }
 }
 
 * { box-sizing: border-box; }
@@ -84,6 +93,16 @@ body {
 
 .ab-kopf__bereich { flex: 1; }
 
+/* Marke: klein in der Kopfzeile, braucht keine eigene Zeile */
+.ab-kopf__marke {
+    display: inline-flex;
+    gap: 1.2mm;
+    align-items: center;
+    align-self: center;
+    font-weight: 600;
+}
+.ab-kopf__marke img { height: 4.5mm; width: auto; }
+
 .ab-schreiblinie {
     display: inline-block;
     width: 45mm;
@@ -145,7 +164,7 @@ body {
 /* Eine Aufgabe, die auf eine Seite passt, wird nicht geteilt; längere bricht der Browser trotzdem um. */
 .ab-aufgabe { margin: 5mm 0 3mm; break-inside: avoid; }
 
-/* Lange Aufgaben (Trainingsaufgabe, Selbstkontrolle) dürfen zwischen Teilaufgaben umbrechen,
+/* Lange Aufgaben (Trainingsaufgabe, Abschlusscheck) dürfen zwischen Teilaufgaben umbrechen,
    statt geschlossen auf die nächste Seite zu springen und eine halbleere Seite zu hinterlassen. */
 .ab-aufgabe:has([data-ab-training]), .ab-aufgabe:has([data-ab-test]) { break-inside: auto; }
 .ab-aufgabe.ab-ungeteilt { break-inside: avoid; } /* passt auf eine Seite (gesetzt in arbeitsblatt.js) */
@@ -176,14 +195,6 @@ body {
     font-size: 11pt;
 }
 
-.ab-sozialform {
-    font-size: 8.5pt;
-    font-weight: normal;
-    color: var(--ab-gedaempft);
-    border: 1px solid var(--ab-linie);
-    border-radius: 1.5mm;
-    padding: 0 1.5mm;
-}
 
 .ab-zusatz > h3::before { content: "★"; color: var(--ab-akzent); }
 
@@ -275,8 +286,6 @@ body {
 
 .ab-teilaufgaben { list-style: lower-alpha; }
 
-.ab-selbsteinschaetzung { display: flex; gap: 8mm; margin-top: 1.5mm; }
-
 /* Graphen */
 .ab-inhalt .graph-auto, .ab-inhalt .diagramm {
     width: 100%;
@@ -294,13 +303,6 @@ body {
 .ab-loesungsabschnitt h3 { margin: 0 0 1mm; font-size: 11pt; }
 .ab-loesungsabschnitt .ab-loesung { display: block; }
 
-.ab-fuss {
-    margin-top: 8mm;
-    padding-top: 1.5mm;
-    border-top: 1px solid var(--ab-linie);
-    font-size: 8.5pt;
-    color: var(--ab-gedaempft);
-}
 
 .ab-fehlerhinweis { color: #b00020; font-weight: bold; }
 
@@ -316,6 +318,8 @@ body {
         padding: 0;
         box-shadow: none;
     }
+    /* Ersatz für den oberen Seitenrand (@page margin-top: 0), auf jeder Seite wiederholt */
+    .ab-blatt { padding-top: 14mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     /* Neue Seite. Eine neue Vorderseite im Duplexdruck (break-before: right) beachtet Chromium nicht;
        zum Austeilen Blatt und Lösungen getrennt drucken (Schalter „Lösungen“). */
     .ab-loesungsblatt { break-before: page; }
@@ -343,9 +347,6 @@ body {
     text-align: left;
     vertical-align: top;
 }
-
-/* Selbsteinschätzung nicht von ihrem Lernziel trennen */
-.ab-lernziel-check { break-inside: avoid; }
 
 /* Schreibraum bleibt bei seinem Auftrag: kein Umbruch zwischen Auftrag und Karofläche */
 .ab-inhalt :has(+ .ab-raum) { break-after: avoid; break-inside: avoid; }

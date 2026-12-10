@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variante C – Bisher, reduziert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   Variante C „Bisher, reduziert“
+   Idee: Das aktuelle MatheChecks-Design bleibt erkennbar (dunkel, Lila,
+   Modulfarben, Kopfzeile mit zwei Auswahlpillen, Check-Reiter, Werkzeug-
+   leiste rechts, Training zweispaltig, farbige Überzeile „AUFGABE 01 | …“).
+   Weggenommen wird, was Lärm macht:
+   – keine Glas-/Blur-Flächen, keine radialen Leuchtflecken, keine Verläufe
+   – Emojis in der Kopfzeile → kleiner Farbpunkt des Moduls
+   – Modulfarbe nur noch an drei Stellen: Oberkante (2 px), Überzeile, Fokus
+   – ein Kartenrahmen pro Bildschirm statt Karte in Karte
+   – Radius 14 statt 16/24, ein Flächenton statt vier
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #0f0f14;
+  --flaeche: #16161e;          /* Karte, einziger Flächenton */
+  --flaeche-2: #1c1c26;        /* Eingabe, Hover */
+  --linie: rgba(255, 255, 255, .07);
+  --linie-2: rgba(255, 255, 255, .13);
+  --text: #e4e4ea;
+  --text-2: #a3a3b4;
+  --text-3: #6e6e82;
+  --accent: #7c6aff;
+  --accent-btn: #6a55f0;
+  --accent-soft: rgba(124, 106, 255, .14);
+  /* Modulfarben wie bisher */
+  --m-start: #4ade80;
+  --m-kompetenz: #3dd6c8;
+  --m-training: #4c9aff;
+  --m-skript: #a78bfa;
+  --ok: #4ade80;  --ok-soft: rgba(74, 222, 128, .10);
+  --bad: #f76c6c; --bad-soft: rgba(247, 108, 108, .10);
+  --r: 14px;
+  --font: "Inter", system-ui, sans-serif;
+}
+html.alt {
+  --bg: #f4f4f8; --flaeche: #ffffff; --flaeche-2: #f4f4f8;
+  --linie: rgba(0, 0, 0, .08); --linie-2: rgba(0, 0, 0, .15);
+  --text: #1d1d26; --text-2: #55556a; --text-3: #8a8a9e;
+  --accent: #6c5ce7; --accent-btn: #6c5ce7; --accent-soft: rgba(108, 92, 231, .10);
+  --m-start: #27ae60; --m-kompetenz: #00a389; --m-training: #3a7bd5; --m-skript: #8b6fde;
+  --ok: #27ae60; --ok-soft: #eef9f2; --bad: #e04040; --bad-soft: #fdf0f0;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.6 var(--font); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: 16px; font-weight: 600; }
+a { color: var(--accent); }
+.leise { color: var(--text-2); }
+
+/* ─── Kopfzeile wie bisher, ohne Emojis ─── */
+.kopf { position: sticky; top: 0; z-index: 20; height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--bg); border-bottom: 1px solid var(--linie); }
+.marke { display: flex; align-items: center; gap: 10px; margin-right: 6px; }
+.marke-icon { width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--text); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.marke b { display: block; font-size: 16px; line-height: 1.1; }
+.marke small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .08em; color: var(--text-3); }
+.pille { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid var(--linie-2); border-radius: 10px; background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; max-width: 320px; }
+.pille span.t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pille:hover { background: var(--flaeche-2); }
+.pille .punkt { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--m); }
+.pille .pfeil { color: var(--text-3); font-size: 11px; }
+.platz { flex: 1; }
+.kopf .knopf { width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--text-2); font-size: 16px; cursor: pointer; }
+.kopf .knopf:hover { background: var(--flaeche-2); }
+
+/* Check-Reiter wie bisher, ruhiger */
+.reiter { position: sticky; top: 64px; z-index: 19; display: flex; gap: 2px; padding: 8px 16px; overflow-x: auto; background: var(--bg); border-bottom: 1px solid var(--linie); scrollbar-width: none; margin-right: 56px; }
+.reiter a { flex: none; padding: 6px 10px; border-radius: 8px; color: var(--text-2); text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.reiter a:hover { background: var(--flaeche-2); color: var(--text); }
+.reiter a[aria-current] { background: var(--flaeche-2); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--linie-2); }
+.reiter a .ok { color: var(--ok); margin-right: 4px; }
+
+/* Werkzeugleiste rechts wie bisher */
+.rail { position: fixed; top: 64px; right: 0; bottom: 0; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 14px; border-left: 1px solid var(--linie); background: var(--bg); z-index: 18; }
+.rail button { width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--text-3); font-size: 15px; cursor: pointer; }
+.rail button:hover { background: var(--flaeche-2); color: var(--text); }
+.rail hr { width: 24px; border: 0; border-top: 1px solid var(--linie); margin: 6px 0; }
+
+.inhalt { margin-right: 56px; padding: 20px clamp(16px, 2.2vw, 28px) 120px; }
+.lese { max-width: 760px; margin: 0 auto; }
+.arbeit { max-width: 1160px; margin: 0 auto; }
+
+/* ─── Karte: eine Fläche, 2 px Modulfarbe oben ─── */
+.karte { position: relative; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 22px 24px; }
+.karte::before { content: ""; position: absolute; top: -1px; left: 16px; right: 16px; height: 2px; border-radius: 0 0 2px 2px; background: var(--m); }
+.ueber { display: flex; align-items: baseline; gap: 12px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--linie); }
+.ueber .kind { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--m); }
+.ueber .titel { font-size: 15px; font-weight: 600; color: var(--text); }
+.ueber .rechts { margin-left: auto; font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid var(--linie-2); border-radius: 10px; background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--flaeche-2); }
+.btn.haupt { background: var(--accent-btn); border-color: transparent; color: #fff; }
+.btn.haupt:hover { filter: brightness(1.1); }
+.btn.still { border-color: transparent; color: var(--text-2); }
+
+/* ─── Lernbereich (Start + Kompetenzliste zusammen) ─── */
+.start-kopf { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; }
+.start-kopf svg { width: 120px; height: 80px; }
+.tag { display: inline-block; margin-top: 10px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--linie-2); font-size: 12px; font-weight: 600; color: var(--text-2); }
+.stand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--linie); }
+.stand .balken { flex: 1; min-width: 160px; height: 6px; border-radius: 99px; background: var(--flaeche-2); overflow: hidden; }
+.stand .balken i { display: block; height: 100%; width: 35.7%; background: var(--accent); border-radius: 99px; }
+.stand b { font-variant-numeric: tabular-nums; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li { display: grid; grid-template-columns: 22px 1fr auto; gap: 14px; align-items: start; padding: 12px 8px; border-radius: 10px; }
+.liste li + li { border-top: 1px solid var(--linie); }
+.liste li:hover { background: var(--flaeche-2); }
+.liste .st { width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--text-3); }
+.liste .st.ok { background: var(--ok); border-color: var(--ok); position: relative; }
+.liste .st.ok::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--bg); }
+.liste .st.halb { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.liste .t { font-weight: 600; }
+.liste .t small { color: var(--text-3); font-weight: 500; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.liste .k { color: var(--text-2); font-size: 14px; }
+.liste .mods { display: flex; gap: 2px; opacity: 0; }
+.liste li:hover .mods, .liste li.jetzt .mods { opacity: 1; }
+.liste .mods a { font-size: 13px; color: var(--text-2); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+.liste .mods a:hover { color: var(--text); background: var(--flaeche); }
+.liste li.jetzt { background: var(--accent-soft); }
+
+/* ─── Training: zweispaltig wie bisher ─── */
+.zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.aufgabe { font-size: 16px; }
+.aufgabe > * + * { margin-top: 12px; }
+.teil { border: 1px solid var(--linie); border-radius: 12px; padding: 14px 16px; }
+.teil + .teil { margin-top: 10px; }
+.teil .frage { display: flex; gap: 10px; align-items: baseline; }
+.teil .nr { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--linie-2); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--text-2); flex: none; }
+.teil .zeile { display: flex; align-items: center; gap: 6px; margin: 12px 0 0 32px; font-size: 17px; flex-wrap: wrap; }
+.teil input { width: 64px; height: 38px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--flaeche-2); color: var(--text); font: 500 15px var(--font); text-align: center; }
+.teil input:focus { outline: none; border-color: var(--m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 20%, transparent); }
+.teil input.ist-richtig { border-color: var(--ok); background: var(--ok-soft); }
+.teil input.ist-falsch { border-color: var(--bad); background: var(--bad-soft); }
+.rm { display: flex; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+.rm.ok { background: var(--ok-soft); } .rm.ok b { color: var(--ok); }
+.rm.bad { background: var(--bad-soft); } .rm.bad b { color: var(--bad); }
+.aktionen { display: flex; align-items: center; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--linie); }
+.aktionen .platz { flex: 1; }
+.loesungen { font-size: 13px; color: var(--text-3); white-space: nowrap; }
+.ueber .kind, .ueber .rechts { white-space: nowrap; }
+
+/* ─── Skript ─── */
+.skript h1 { margin-bottom: 14px; }
+.skript p, .skript ol { font-size: 16px; line-height: 1.75; color: var(--text); }
+.skript > * + * { margin-top: 14px; }
+.skript h2 { margin-top: 36px; }
+.anker { display: flex; align-items: baseline; gap: 12px; margin-top: 36px; padding-bottom: 10px; border-bottom: 1px solid var(--linie); }
+.anker .kind { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--m-skript); }
+.kann { color: var(--text-2); font-style: italic; }
+.merke { padding: 16px 20px; border-radius: 12px; background: var(--accent-soft); }
+.merke .kind, .bsp .kind { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.merke p + p { margin-top: 4px; }
+.merke ul { margin: 6px 0 0; padding-left: 1.2em; }
+.bsp { padding: 16px 20px; border-radius: 12px; border: 1px solid var(--linie); }
+.bsp .kind { color: var(--text-3); }
+.bsp p + p { margin-top: 4px; }
+.skript ol { padding-left: 1.3em; }
+
+@media (max-width: 860px) {
+  .zwei { grid-template-columns: 1fr; }
+  .rail { display: none; } .inhalt, .reiter { margin-right: 0; }
+  .pille.lb .t { max-width: 120px; }
+  .marke div { display: none; }
+  .start-kopf { grid-template-columns: 1fr; } .start-kopf svg { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="marke"><span class="marke-icon">M</span><div><b>MatheChecks</b><small>LERNBEREICH</small></div></div>
+  <button class="pille lb" style="--m:var(--accent)"><span class="punkt"></span><span class="t">Differentialrechnung ganzrationaler Funktionen</span><span class="pfeil">▾</span></button>
+  <button class="pille" data-screen="lernbereich" style="--m:var(--m-start)"><span class="punkt"></span><span class="t">Übersicht</span><span class="pfeil">▾</span></button>
+  <button class="pille" data-screen="training" hidden style="--m:var(--m-training)"><span class="punkt"></span><span class="t">Training</span><span class="pfeil">▾</span></button>
+  <button class="pille" data-screen="skript" hidden style="--m:var(--m-skript)"><span class="punkt"></span><span class="t">Skript</span><span class="pfeil">▾</span></button>
+  <span class="platz"></span>
+  <button class="knopf" data-alt title="Hell / Dunkel">◐</button>
+  <button class="knopf" title="Menü">⋮</button>
+</header>
+
+<nav class="reiter" data-screen="training" hidden aria-label="Checks">
+  <a href="#"><span class="ok">✓</span>1. Mittlere Änderungsrate</a><a href="#"><span class="ok">✓</span>2. Polynome ableiten</a><a href="#"><span class="ok">✓</span>3. f und f′ auswerten</a><a href="#"><span class="ok">✓</span>4. Graphen deuten</a><a href="#"><span class="ok">✓</span>5. Aus f′ folgern</a><a href="#" aria-current="true">6. Einfache Extrempunkte</a><a href="#">7. Einfache Monotonie</a><a href="#">8. Komplizierte Extremfälle</a><a href="#">9. Einfache Wendestellen</a>
+</nav>
+<nav class="reiter" data-screen="skript" hidden aria-label="Checks">
+  <a href="#">4. Graphen deuten</a><a href="#">5. Aus f′ folgern</a><a href="#" aria-current="true">6. Einfache Extrempunkte</a><a href="#">7. Einfache Monotonie</a><a href="#">8. Komplizierte Extremfälle</a><a href="#">9. Einfache Wendestellen</a>
+</nav>
+
+<aside class="rail" aria-label="Werkzeuge">
+  <button title="Tipps">💡︎</button><button title="Beispiel">❐</button><button title="KI-Hilfe">✦</button><button title="Notizen">✎</button>
+  <hr><button title="Taschenrechner">⌗</button><button title="Vollbild">⛶</button><button title="Stift">✐</button>
+</aside>
+
+<!-- ═══ Lernbereich ═══ -->
+<main class="inhalt" data-screen="lernbereich">
+  <div class="lese" style="display:grid;gap:16px">
+    <section class="karte" style="--m:var(--m-start)">
+      <div class="ueber"><span class="kind">Start</span><span class="titel">Analysis</span></div>
+      <div class="start-kopf">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M6 74 H114 M10 78 V4" stroke="currentColor" stroke-opacity=".25" fill="none"/><path d="M12 66 C 34 66, 40 22, 62 30 S 92 58, 112 12" stroke="#7c6aff" stroke-width="2.5" fill="none"/><path d="M30 60 L 96 18" stroke="#3dd6c8" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="62" cy="30" r="3.5" fill="#3dd6c8"/></svg>
+        <div>
+          <h1>Differentialrechnung ganzrationaler Funktionen</h1>
+          <p class="leise" style="margin-top:6px">Von der Änderungsrate bis zu Steckbriefaufgaben. Vorbereitung auf die Analysis-Aufgaben im Abitur.</p>
+        </div>
+      </div>
+      <div class="stand">
+        <span><b>5 / 14</b> <span class="leise">Checks bestanden</span></span>
+        <div class="balken"><i></i></div>
+        <a class="btn" href="#" data-show="skript">Skript</a>
+        <a class="btn haupt" href="#" data-show="training">Weiter mit Check 6</a>
+      </div>
+    </section>
+
+    <section class="karte" style="--m:var(--m-kompetenz)">
+      <div class="ueber"><span class="kind">Kompetenzen</span><span class="titel">Das lernst du hier</span><span class="rechts">14 Checks</span></div>
+      <ol class="liste">
+        <li><span class="st ok"></span><div><p class="t"><small>1</small>Mittlere Änderungsrate</p><p class="k">Ich kann die mittlere Änderungsrate auf einem Intervall berechnen.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+        <li><span class="st ok"></span><div><p class="t"><small>2</small>Polynome ableiten</p><p class="k">Ich kann erste Ableitungen ganzrationaler Funktionen bestimmen.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+        <li><span class="st ok"></span><div><p class="t"><small>3</small>f und f′ auswerten</p><p class="k">Ich kann Funktionswerte, Stellen und Tangentensteigungen berechnen.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+        <li><span class="st ok"></span><div><p class="t"><small>4</small>Graphen deuten</p><p class="k">Ich kann Zusammenhänge zwischen f und f′ graphisch deuten.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+        <li><span class="st ok"></span><div><p class="t"><small>5</small>Aus f′ folgern</p><p class="k">Ich kann aus dem Graphen von f′ Extrem- und Wendestellen bestimmen.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+        <li class="jetzt"><span class="st halb"></span><div><p class="t"><small>6</small>Einfache Extrempunkte</p><p class="k">Ich kann einfache Extrempunkte über notwendige und hinreichende Bedingung bestimmen.</p></div><nav class="mods"><a href="#">Video</a><a href="#" data-show="training">Training</a><a href="#">Test</a></nav></li>
+        <li><span class="st halb"></span><div><p class="t"><small>7</small>Einfache Monotonie</p><p class="k">Ich kann Monotonieintervalle mithilfe der ersten Ableitung bestimmen.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+        <li><span class="st"></span><div><p class="t"><small>8</small>Komplizierte Extremfälle</p><p class="k">Ich kann schwierige Fälle bei Extremstellen, Sattelstellen und Monotonie entscheiden.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+        <li><span class="st"></span><div><p class="t"><small>9</small>Einfache Wendestellen</p><p class="k">Ich kann Wendestellen über notwendige und hinreichende Bedingung bestimmen.</p></div><nav class="mods"><a href="#">Video</a><a href="#">Training</a><a href="#">Test</a></nav></li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<!-- ═══ Training ═══ -->
+<main class="inhalt" data-screen="training" hidden>
+  <div class="arbeit">
+    <section class="karte" id="task" data-state="offen" style="--m:var(--m-training)">
+      <div class="ueber"><span class="kind">Aufgabe 03</span><span class="titel">Einfache Extrempunkte</span><span class="rechts">3 / 8</span></div>
+      <div class="zwei">
+        <div class="aufgabe">
+          <p>Gegeben ist die Funktion $f$ mit</p>
+          <p>$$f(x) = x^3 - 6x^2 + 9x + 1.$$</p>
+          <p>Bestimme den Hochpunkt und den Tiefpunkt des Graphen von $f$.</p>
+        </div>
+        <div>
+          <div class="teil">
+            <p class="frage"><span class="nr">1</span>der Hochpunkt</p>
+            <p class="zeile">$H\,($<input aria-label="x Hochpunkt" data-v-richtig="1" data-v-falsch="3">$\,|\,$<input aria-label="y Hochpunkt" data-v-richtig="5" data-v-falsch="1">$)$</p>
+          </div>
+          <div class="teil">
+            <p class="frage"><span class="nr">2</span>der Tiefpunkt</p>
+            <p class="zeile">$T\,($<input aria-label="x Tiefpunkt" data-v-richtig="3" data-v-falsch="1">$\,|\,$<input aria-label="y Tiefpunkt" data-v-richtig="1" data-v-falsch="5">$)$</p>
+          </div>
+          <div class="rm ok nur-richtig" role="status"><b>✓</b><div><b>Richtig.</b> $f'(x)=3(x-1)(x-3)$ hat die Nullstellen $1$ und $3$; wegen $f^{\prime\prime}(1)=-6&lt;0$ liegt bei $x=1$ der Hochpunkt.</div></div>
+          <div class="rm bad nur-falsch" role="status"><b>✕</b><div><b>Hoch- und Tiefpunkt vertauscht.</b> Die Stellen $1$ und $3$ stimmen. Prüf mit $f^{\prime\prime}$, an welcher Stelle der Graph rechtsgekrümmt ist.</div></div>
+        </div>
+      </div>
+      <div class="aktionen">
+        <a class="loesungen" href="#">Lösung zeigen</a>
+        <span class="platz"></span>
+        <button class="btn still">Überspringen</button>
+        <span class="nur-offen"><button class="btn haupt" data-zustand="richtig">Prüfen</button></span>
+        <span class="nur-falsch"><button class="btn haupt">Nochmal prüfen</button></span>
+        <span class="nur-richtig"><button class="btn haupt">Nächste Aufgabe</button></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ═══ Skript ═══ -->
+<main class="inhalt" data-screen="skript" hidden>
+  <article class="lese skript">
+    <h1>Extrempunkte bestimmen</h1>
+    <p>An einem Hoch- oder Tiefpunkt hat der Graph eine waagerechte Tangente. Die Steigung ist dort null. Daraus ergibt sich ein Weg in zwei Schritten: Kandidaten suchen, dann prüfen.</p>
+
+    <div class="anker"><span class="kind">Check 6</span><h2 style="margin:0">Einfache Extrempunkte</h2></div>
+    <p class="kann">Ich kann einfache Extrempunkte ganzrationaler Funktionen 2. und 3. Grades über notwendige und hinreichende Bedingung bestimmen.</p>
+
+    <div class="merke">
+      <p class="kind">Merke</p>
+      <p><strong>Notwendige Bedingung:</strong> $f'(x_0) = 0$</p>
+      <p><strong>Hinreichende Bedingung:</strong> $f'(x_0) = 0$ und $f^{\prime\prime}(x_0) \neq 0$</p>
+      <ul><li>$f^{\prime\prime}(x_0) &lt; 0$: Hochpunkt</li><li>$f^{\prime\prime}(x_0) &gt; 0$: Tiefpunkt</li></ul>
+    </div>
+
+    <h3>Vorgehen</h3>
+    <ol>
+      <li>$f'(x)$ und $f^{\prime\prime}(x)$ bilden.</li>
+      <li>$f'(x) = 0$ lösen: Das sind die Kandidaten.</li>
+      <li>Jeden Kandidaten in $f^{\prime\prime}$ einsetzen und das Vorzeichen ablesen.</li>
+      <li>Den $y$-Wert mit $f$ berechnen, nicht mit $f'$.</li>
+    </ol>
+
+    <div class="bsp">
+      <p class="kind">Beispiel</p>
+      <p>$f(x) = x^3 - 6x^2 + 9x + 1$</p>
+      <p>$f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3)$, also $x_1 = 1$, $x_2 = 3$.</p>
+      <p>$f^{\prime\prime}(x) = 6x - 12$: $f^{\prime\prime}(1) = -6 &lt; 0$, $f^{\prime\prime}(3) = 6 &gt; 0$.</p>
+      <p>$f(1) = 5$, $f(3) = 1$. Ergebnis: $H(1\,|\,5)$, $T(3\,|\,1)$.</p>
+    </div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#" data-show="training">Training zu Check 6</a><a class="btn still" href="#">▶ Video</a></p>
+  </article>
+</main>
+
+<div class="vorschau">
+  <b>Variante C</b>
+  <span class="grp"><button data-show="lernbereich">Lernbereich</button><button data-show="training">Training</button><button data-show="skript">Skript</button></span>
+  <span class="grp"><button data-zustand="offen">Offen</button><button data-zustand="richtig">Richtig</button><button data-zustand="falsch">Falsch</button></span>
+  <span class="grp"><button data-alt>Hell</button></span>
+  <a href="../vergleich.html">Vergleich</a>
+</div>
+
+<script src="vorschau.js"></script>
+</body>
+</html>

@@ -22,7 +22,7 @@ Lies keine anderen Dateien im Repository (keine Quelltexte der Einheit, kein Skr
    - Fachsprache, Notation, Einheiten, Antwortsätze konsistent?
    - Gerundete Zwischenergebnisse: Lässt sich jede Zeile mit den dort angegebenen Zahlen nachrechnen (ein Faktor vor einem großen Betrag braucht genug Stellen)?
    - Anrede durchgehend „du“?
-3. **Gegen die Regeln:** Lies erst jetzt `C:/dev/mathechecks/docs/plattform/lernformate/arbeitsblatt.md`, Abschnitte „Gerüst“ und „Regeln je Baustein“. Melde Verstöße, die dir in Schritt 1 und 2 nicht schon aufgefallen sind. Die Bausteine Musterbeispiel, Trainingsaufgabe, Fehler finden, Merkkasten und Selbstkontrolle kommen aus vorhandenen Daten; Mängel dort trotzdem melden, aber als „Quelle“ kennzeichnen.
+3. **Gegen die Regeln:** Lies erst jetzt `C:/dev/mathechecks/docs/plattform/lernformate/arbeitsblatt.md`, Abschnitte „Gerüst“ und „Regeln je Baustein“. Melde Verstöße, die dir in Schritt 1 und 2 nicht schon aufgefallen sind. Die Bausteine Musterbeispiel, Trainingsaufgabe, Fehler finden, Merkkasten und Abschlusscheck kommen aus vorhandenen Daten; Mängel dort trotzdem melden, aber als „Quelle“ kennzeichnen.
 4. **Satz:** Seitenumbrüche (Überschrift oder Einleitungssatz am Seitenende getrennt vom Inhalt, Aufgabe zerrissen), Abstände, abgeschnittene oder überlappende Elemente, Formeln, die falsch oder gar nicht gesetzt sind.
 
 ## Ausgabe

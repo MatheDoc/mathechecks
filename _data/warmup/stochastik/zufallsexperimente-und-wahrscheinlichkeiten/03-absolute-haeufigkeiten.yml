@@ -1,0 +1,81 @@
+# Warm-Up zu Check 03 „Relative Häufigkeit“ (Zufallsexperimente und Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Bei zufälliger Auswahl ist die Wahrscheinlichkeit der Anteil: passende Gruppen addieren,
+# durch die Gesamtanzahl teilen. Falle bei „oder“: Gruppen nicht doppelt zählen.
+# Training: 5 Eingaben (auf 4 NKS): einfach, und, oder, entweder … oder, weder … noch.
+# Zahlen Idee: 18 + 30 + 12 + 20 = 80; 18/80 = 0,225; (18+30)/80 = 0,6.
+# Zuschauen (Beispiel): 84, 126, 57, 33 (300): oder 267/300 = 0,89; entweder 183/300 = 0,61; weder 33/300 = 0,11.
+# Mitmachen: Erw./Buch 70, Erw./E-Book 55, Kind/Buch 95, Kind/E-Book 30 (250):
+# Kind 125/250 = 0,5; Erw. und E-Book 55/250 = 0,22; Erw. oder E-Book 155/250 = 0,62;
+# entweder 100/250 = 0,4; Buch oder Kind (70+95+30)/250 = 0,78 (Falle: 165 + 125 = 290).
+
+check_id: stochastik__zufallsexperimente-und-wahrscheinlichkeiten__03
+abschluss: '<p>Im Training berechnest du fünf Wahrscheinlichkeiten aus vier Gruppen. Entscheide bei jeder Frage zuerst, welche Gruppen dazugehören, und teile erst dann durch die Gesamtanzahl.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Wahrscheinlichkeit als Anteil'
+    text: '<p>Ein Café zählt an einem Nachmittag $80$ Gäste:</p><ul><li>Kaffee und Kuchen: $18$</li><li>Kaffee, kein Kuchen: $30$</li><li>kein Kaffee, Kuchen: $12$</li><li>weder Kaffee noch Kuchen: $20$</li></ul>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Ein Gast wird zufällig ausgewählt. Wie wahrscheinlich hat er Kaffee und Kuchen bestellt?'
+        knopf: 'Idee zeigen'
+        text: '<p>Jeder der $80$ Gäste hat dieselbe Chance. Die Wahrscheinlichkeit ist deshalb der <strong>Anteil</strong> der passenden Gäste, die <strong>relative Häufigkeit</strong>:</p>$$P=\frac{18}{80}=0{,}225$$<p>Die $18$ ist die absolute Häufigkeit, die Wahrscheinlichkeit liegt immer zwischen $0$ und $1$.</p>'
+      - typ: auswahl
+        frage: 'Welche Gruppen gehören zu „Der Gast trinkt Kaffee“?'
+        optionen:
+          - 'Kaffee und Kuchen sowie Kaffee, kein Kuchen'
+          - 'nur Kaffee, kein Kuchen'
+          - 'alle Gruppen außer „weder Kaffee noch Kuchen“'
+        korrekt: 0
+        hinweis: 'Suche alle Gruppen, in denen Kaffee vorkommt, egal ob mit oder ohne Kuchen.'
+        danach: '$$P=\frac{18+30}{80}=0{,}6$$<p><strong>Merke:</strong> Zuerst die passenden Gruppen addieren, dann durch die Gesamtanzahl teilen.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Oder, entweder … oder, weder … noch'
+    text: '<p>Ein Fitnessstudio hat $300$ Mitglieder. Ein Mitglied wird zufällig ausgewählt.</p><ul><li>Jahresvertrag, nutzt Kurse: $84$</li><li>Jahresvertrag, keine Kurse: $126$</li><li>Monatsvertrag, nutzt Kurse: $57$</li><li>Monatsvertrag, keine Kurse: $33$</li></ul>'
+    schritte:
+      - typ: aufdecken
+        frage: '„Das Mitglied hat einen Jahresvertrag <strong>oder</strong> nutzt Kurse.“'
+        knopf: 'Rechnung zeigen'
+        text: '<p>Dazu gehören alle Gruppen mit mindestens einer der Eigenschaften, also alle außer „Monatsvertrag, keine Kurse“:</p>$$P=\frac{84+126+57}{300}=0{,}89$$<p>Vorsicht: Wer „Jahresvertrag“ ($210$) und „Kurse“ ($141$) addiert, zählt die $84$ doppelt und kommt auf $351$, mehr als alle Mitglieder.</p>'
+      - typ: auswahl
+        frage: '„Das Mitglied hat <strong>entweder</strong> einen Jahresvertrag <strong>oder</strong> nutzt Kurse.“ Welche Gruppen zählen?'
+        optionen:
+          - 'Jahresvertrag, keine Kurse und Monatsvertrag, nutzt Kurse'
+          - 'alle außer Monatsvertrag, keine Kurse'
+          - 'nur Jahresvertrag, nutzt Kurse'
+        korrekt: 0
+        hinweis: 'Genau eine der beiden Eigenschaften soll zutreffen, nicht beide.'
+        danach: '$$P=\frac{126+57}{300}=0{,}61$$'
+      - typ: eingabe
+        frage: '„Das Mitglied hat <strong>weder</strong> einen Jahresvertrag <strong>noch</strong> nutzt es Kurse.“'
+        felder:
+          - { label: '$P=$', loesung: 0.11, toleranz: 0.001 }
+        hinweis: 'Übrig bleibt nur eine Gruppe: Monatsvertrag, keine Kurse. Teile durch $300$.'
+        danach: '$$P=\frac{33}{300}=0{,}11$$'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Gruppen gehören dazu?'
+    text: '<p>Eine Bibliothek wertet $250$ Ausleihen aus. Eine Ausleihe wird zufällig ausgewählt.</p><ul><li>Erwachsener, Buch: $70$</li><li>Erwachsener, E-Book: $55$</li><li>Kind, Buch: $95$</li><li>Kind, E-Book: $30$</li></ul>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jedem Ereignis den passenden Ansatz zu.'
+        titel_links: 'Die Ausleihe …'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: 'stammt von einem Kind.', rechts: '$\frac{95+30}{250}$' }
+          - { links: 'stammt von einem Erwachsenen und ist ein E-Book.', rechts: '$\frac{55}{250}$' }
+          - { links: 'stammt von einem Erwachsenen oder ist ein E-Book.', rechts: '$\frac{70+55+30}{250}$' }
+          - { links: 'stammt entweder von einem Erwachsenen oder ist ein E-Book.', rechts: '$\frac{70+30}{250}$' }
+        hilfe: 'Bei „oder“ zählen alle Gruppen mit mindestens einer Eigenschaft, bei „entweder … oder“ nur die mit genau einer.'
+      - typ: eingabe
+        frage: 'Berechne die Wahrscheinlichkeit, dass die Ausleihe ein Buch ist <strong>oder</strong> von einem Kind stammt.'
+        felder:
+          - { label: '$P=$', loesung: 0.78, toleranz: 0.001 }
+        hinweis: 'Nur „Erwachsener, E-Book“ gehört nicht dazu. Zähle „Kind, Buch“ nur einmal.'
+        danach: '$$P=\frac{70+95+30}{250}=0{,}78$$<p>Wer Buch ($165$) und Kind ($125$) addiert, kommt auf $290$, mehr als alle Ausleihen.</p>'

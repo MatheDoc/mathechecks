@@ -26,7 +26,7 @@ Also ist $x=4$, und aus Gleichung I folgt $y=5$. Auf diesem Blatt lernst du, LGS
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 1</h3>
 
 Beim Additionsverfahren formst du die Gleichungen um. Welche Umformungen darfst du auf ein LGS anwenden, ohne dass sich seine Lösung ändert? Kreuze alle passenden an.
 
@@ -77,7 +77,7 @@ Sie ändern die Lösungsmenge nicht, denn jede lässt sich durch eine entspreche
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 2 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 2</h3>
 
 Im Musterbeispiel wird im zweiten Schritt $III-10\cdot II$ gerechnet. Erkläre, wie man auf den Faktor $10$ kommt und was mit diesem Schritt erreicht wird.
 
@@ -89,7 +89,7 @@ In Zeile III steht in der zweiten Spalte $-20$, in Zeile II $-2$. Wegen $-20-10\
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 3</h3>
 
 Löse das LGS aus dem Infotext. Führe die rechts notierten Zeilenumformungen aus und ergänze die fehlenden Einträge.
 
@@ -141,41 +141,29 @@ $18x_3=18$, also $x_3=1$. Aus $-x_2-5\cdot 1=-6$ folgt $x_2=1$, aus $x_1+2\cdot 
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 4</h3>
 
-Ein Taschenrechner gibt zum LGS des Musterbeispiels die folgende Matrix in Diagonalform aus. Gib die Lösung an und mache die Probe mit der dritten Gleichung des Musterbeispiels.
+Verwende den Gauß-Algorithmus und schreibe den vollständigen Rechenweg auf.
 
-$$
-\begin{pmatrix}
-1 & 0 & 0 & | & 2\\
-0 & 1 & 0 & | & 5\\
-0 & 0 & 1 & | & -4
-\end{pmatrix}
-$$
-
-<div class="ab-raum" style="--zeilen:2"></div>
-
-<div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
-$x_1=2$, $x_2=5$, $x_3=-4$. Probe: $16\cdot 2-4\cdot 5+(-4)=32-20-4=8$ ✓
-</div>
+<div data-ab-training="6" data-raum="12" data-titel="Aufgabe 4"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 5</h3>
 
-Löse die Aufgabe mit dem Gauß-Algorithmus und vollständigem Rechenweg.
+Hier hat keine Gleichung den Koeffizienten $1$ vor $x_1$. Damit keine Brüche entstehen, ziehst du Vielfache beider Zeilen voneinander ab, z. B. $5\cdot II-2\cdot I$.
 
-<div data-ab-training="auto" data-raum="12" data-titel="Aufgabe 5"></div>
+<div data-ab-training="0" data-raum="12" data-titel="Aufgabe 5"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6 <span class="ab-sozialform">Partnerarbeit</span></h3>
+<h3>Aufgabe 6</h3>
 
 <div data-ab-fehler data-raum="10" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Nachrechnen der Umformungen erkennen können, dass die Lösung falsch ist?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 7 <span class="ab-sozialform">Zusatz</span></h3>
+<h3>Aufgabe 7</h3>
 
 Gegeben ist das LGS
 
@@ -225,9 +213,9 @@ $x_3=4$, $x_2=7-2\cdot 4=-1$, $x_1=8-2\cdot(-1)-4=6$.
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Selbstkontrolle</h3>
+<h3>Abschlusscheck</h3>
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Selbstkontrolle"></div>
+<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
 </section>

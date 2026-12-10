@@ -20,7 +20,7 @@ $$
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 1</h3>
 
 Velotec verkauft die Fahrradanhänger im Polypol zum festen Marktpreis und kann höchstens 13 ME herstellen. Bei welcher Menge ist der Erlös am größten? Kreuze an.
 
@@ -68,7 +68,7 @@ Dabei zählt nur der **ökonomische Definitionsbereich**: Mengen sind nicht nega
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 2 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 2</h3>
 
 Ein Unternehmen stellt Fragen zu seinen Zahlen. Ordne jeder Frage die Kennzahl und den Ansatz zu. Die erste Zeile ist vorgegeben.
 
@@ -93,7 +93,7 @@ Ein Unternehmen stellt Fragen zu seinen Zahlen. Ordne jeder Frage die Kennzahl u
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 3</h3>
 
 Ein Monopolist hat die Gewinnfunktion $G(x)=-x^3+6x^2+15x-40$. Vervollständige die Rechnung.
 
@@ -119,7 +119,7 @@ $x_1=-1$ liegt nicht im ökonomischen Definitionsbereich (negative Menge). Die g
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 4</h3>
 
 Im Polypol ist der Erlös an der Kapazitätsgrenze am größten (Aufgabe 1). Im Monopol bestimmt das Musterbeispiel die erlösmaximale Menge dagegen mit $E'(x)=0$. Erkläre, warum der Erlös dort nicht bis zur Sättigungsmenge immer weiter steigt.
 
@@ -131,7 +131,7 @@ Im Monopol sinkt der Preis, wenn mehr abgesetzt wird. Bei kleinen Mengen überwi
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 5</h3>
 
 Löse die Aufgaben mit vollständigem Rechenweg.
 
@@ -139,13 +139,13 @@ Löse die Aufgaben mit vollständigem Rechenweg.
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6 <span class="ab-sozialform">Partnerarbeit</span></h3>
+<h3>Aufgabe 6</h3>
 
 <div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass das Ergebnis nicht stimmen kann?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 7 <span class="ab-sozialform">Zusatz</span></h3>
+<h3>Aufgabe 7</h3>
 
 Im Polypol des Musterbeispiels sinkt die Kapazitätsgrenze wegen eines Lieferengpasses auf 7 ME. Bestimme die gewinnmaximale Menge und den maximalen Gewinn. Begründe, warum $G'(x)=0$ hier nicht ausreicht.
 
@@ -163,9 +163,9 @@ Die Hochstelle von $G$ liegt bei $8{,}16$ ME, also hinter der Kapazitätsgrenze
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Selbstkontrolle</h3>
+<h3>Abschlusscheck</h3>
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Selbstkontrolle"></div>
+<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
 </section>

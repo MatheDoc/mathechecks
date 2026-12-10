@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Stand 2026-12-08. Format-Dokument zum Zielbild in `../lernformate.md` (Format-Art Dokument). Dort steht, was für alle Formate gilt; hier steht nur, was das Arbeitsblatt ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
+Stand 2026-12-10. Format-Dokument zum Zielbild in `../lernformate.md` (Format-Art Dokument). Dort steht, was für alle Formate gilt; hier steht nur, was das Arbeitsblatt ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
 
 Prototyp für sechs Checks gebaut, nach dem Gerüst unten, zum Testen im ⋮-Menü der Kompetenzliste (siehe **Umsetzung**): Marktgleichgewicht – Grundlagen (Checks 1 und 3), dann als Probelauf der Regeln an möglichst verschiedenen Checks LGS Check 2, Zinseszins Check 1, Hypothesentests Check 2, ganzrationale ökonomische Funktionen Check 4 (2026-12-08).
 
@@ -25,11 +25,12 @@ Was ein gutes Arbeitsblatt ausmacht (Diskussion 2026-12-07), als Maßstab für a
 
 - **Ein Ziel:** Alles dient der Kompetenz des Checks; das Lernziel steht oben und wird am Ende selbst eingeschätzt.
 - **Erkennbarer Ablauf:** anknüpfen → erarbeiten → üben → sichern → kontrollieren.
+- **Steigende Schwierigkeit** (bestätigt nach der Erprobung, 2026-12-10): leichte Verständnis- bzw. Orientierungsfrage zu Beginn (ähnlich der Idee im Warm-Up), dann das Musterbeispiel, dann Aufgaben mit Hilfen (ähnlich dem Mitmachen im Warm-Up), dann eine klassische Aufgabe ohne Hilfe, zum Abschluss Fehler finden und Sternchenaufgabe.
 - **Kognitive Aktivierung statt Beschäftigung:** begründen, Fehler finden, Darstellungen wechseln (Graph ↔ Rechnung ↔ Sprache), Vermutungen prüfen. Keine Lückentexte, die man durch Abschreiben aus dem Text darüber füllt.
 - **Lösungsbeispiel mit Fading:** vollständig gelöst (Musterbeispiel) → teilweise gelöst → selbst gelöst (Trainingsaufgabe).
 - **Abwechslungsreiche Aufgaben**, keine Reihen gleicher Aufgaben; Operatoren wie im Abitur.
 - **Differenzierung:** Grundanforderung für alle, Sternchenaufgabe für Schnelle.
-- **Selbstkontrolle:** Lösungsblatt, Ankreuzfragen, Selbsteinschätzung.
+- **Selbstkontrolle:** Lösungsblatt und Ankreuzfragen (Abschlusscheck).
 - **Gestaltung:** wenig Text, klare Aufträge, Schreibraum (Karo) dort, wo gerechnet wird, wiederkehrende Elemente sehen immer gleich aus.
 
 ## Gerüst
@@ -51,8 +52,7 @@ Jedes Arbeitsblatt hat denselben Aufbau. Bausteine sind entweder **deterministis
 | 10 | Fehler finden | deterministisch (Inhalt einmal KI-erstellt) | `fehlerloesungen/<NN>-<sammlung>.md` |
 | 11 | Sternchenaufgabe | KI-Stelle | Einheit |
 | 12 | Merkkasten | deterministisch | Tipps in `checks.json` |
-| 13 | Selbstkontrolle (5 Fragen) | deterministisch | Test |
-| 14 | Selbsteinschätzung zum Lernziel | deterministisch | – |
+| 13 | Abschlusscheck (5 Fragen) | deterministisch | Test |
 | – | Lösungsblatt | deterministisch | gesammelt aus allen Bausteinen |
 
 Grundsatz der Reihenfolge: Input (Infotext, Erarbeitung) steht vor dem Musterbeispiel. Nach dem Musterbeispiel folgt kein größerer Input mehr, nur Üben, Anwenden und Sichern.
@@ -100,8 +100,9 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 
 ### Trainingsaufgabe (9)
 
-- Eine Aufgabe aus dem Pool des Checks, ohne Anpassung. Lückentext-Felder werden Antwortkästchen (Auswahl) oder Karofläche (Zahl); Hinweis „mit vollständigem Rechenweg“.
-- Auswahl per Regel, damit sie bei neu erzeugtem Pool stabil bleibt: die Aufgabe mit den glattesten Ergebnissen (wenigste Nachkommastellen), bei Gleichstand die erste. Die Aufgaben eines Pools gelten als gleichwertig; unrunde Zwischenrechnungen sind hinzunehmen (entschieden 2026-12-08).
+- In der Regel **zwei Aufgaben** aus dem Pool des Checks, ohne Anpassung, jede als eigene nummerierte Aufgabe; bei sehr langen Aufgaben eine, bei sehr kurzen bis zu drei. Die Aufgaben steigen in der Schwierigkeit, wie die Aufgabenblöcke des Integral-Blatts (siehe **Erprobung**): erst eine mit handlichen Zahlen (z. B. LGS mit Koeffizient 1 vor $x_1$), dann eine schwierigere (entschieden 2026-12-10).
+- Lückentext-Felder werden Antwortkästchen (Auswahl) oder Karofläche (Zahl); Hinweis „mit vollständigem Rechenweg“. Verlangt die schwierigere Aufgabe einen Schritt, den das Blatt noch nicht gezeigt hat, steht ein kurzer Hinweis davor (z. B. Vielfache beider Zeilen abziehen).
+- Auswahl: Die Einheit nennt die Aufgaben mit ihrem Index im Pool (`data-ab-training="6"`), weil nur sie die Schwierigkeit einschätzt. `auto` (glatteste Ergebnisse, bei Gleichstand die erste) bleibt für eine einzelne Aufgabe ohne Stufung. Unrunde Zwischenrechnungen sind hinzunehmen (2026-12-08). Wird der Pool neu erzeugt, die Auswahl prüfen.
 
 ### Fehler finden (10)
 
@@ -121,10 +122,10 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 - Übersicht der Tipps des Checks (Cue | Response), keine Aufgabe und nichts im Lösungsblatt (entschieden 2026-12-08). Steht nach dem Üben und sichert die Kernpunkte stichpunktartig.
 - Überschneidungen mit dem Infotext sind gewollt: Der Merkkasten fasst zusammen, was der Infotext erklärt.
 
-### Selbstkontrolle (13) und Selbsteinschätzung (14)
+### Abschlusscheck (13)
 
 - 5 der 10 Test-Fragen zum Ankreuzen, Auswahl per Regel: Fragen 1, 3, 5, 7, 9 (über die Progression verteilt). Antwortreihenfolge fest gemischt, damit Blatt und Lösungsblatt zusammenpassen.
-- Danach das Lernziel mit „sicher / teilweise / noch nicht“ zum Ankreuzen.
+- Keine Selbsteinschätzung auf dem Blatt (entschieden 2026-12-10): Am Ende eines Arbeitsblatts wirkt sie verloren. Ihr Platz ist später „Meine Checks“, wenn Dashboard und Kompetenzliste umgestellt sind. Das Lernziel oben bleibt.
 
 ### Schreibraum
 
@@ -148,7 +149,7 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 
 ### Lösungsblatt
 
-- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Selbstkontrolle (Buchstaben).
+- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Abschlusscheck (Buchstaben).
 - Lösungen der KI-Stellen stehen in der Einheit direkt bei der Aufgabe (`<div class="ab-loesung" data-titel="…">`) und werden beim Aufbau ins Lösungsblatt verschoben.
 - Rechnungen zeigen gerundete Zwischenergebnisse, damit Lernende einzelne Schritte nachvollziehen können; jede Zeile muss mit den angegebenen Zahlen nachrechenbar sein (Regel in `docs/inhalte.md`, entschieden 2026-12-08).
 
@@ -166,10 +167,11 @@ Mindestens eine Aufgabe verlangt eine Begründung. Die Aufgaben führen auf den 
 
 Prototyp (2026-12-07):
 
-- Layout `_layouts/arbeitsblatt.html` (eigenes A4-Druckmedium ohne App-Stylesheets; Kopf, Lernziel, Selbsteinschätzung, Lösungsblatt), `assets/css/arbeitsblatt.css`, `assets/js/arbeitsblatt.js` (setzt die deterministischen Bausteine ein, sammelt die Lösungen, setzt MathJax und Plotly-Graphen; Diagramme von Trainingsaufgaben über `aufgaben/runtime/task-visuals.js`).
+- Layout `_layouts/arbeitsblatt.html` (eigenes A4-Druckmedium ohne App-Stylesheets; Kopf mit kleinem Logo in der Kopfzeile, Lernziel, Lösungsblatt; keine Fußzeile und keine Sozialform-Angaben, entschieden 2026-12-10), `assets/css/arbeitsblatt.css`, `assets/js/arbeitsblatt.js` (setzt die deterministischen Bausteine ein, sammelt die Lösungen, setzt MathJax und Plotly-Graphen; Diagramme von Trainingsaufgaben über `aufgaben/runtime/task-visuals.js`).
 - Platzhalter in der Einheit: `data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler` (optional `data-zusatz` als weiterer Auftrag), `data-ab-merkkasten`, `data-ab-test="auto"`; Lösungen der KI-Stellen als `.ab-loesung`.
 - Einheiten und Fehlerlösungen in `lernbereiche/<gebiet>/<lb>/einheiten/` und `fehlerloesungen/`: Marktgleichgewicht – Grundlagen `01-…`, `03-…` (gemeinsamer Szenariotext `00-szenario.md`), LGS `02-…`, Zinseszins `01-…`, Hypothesentests `02-…`, ganzrationale ökonomische Funktionen `04-…`.
-- **Seitenumbrüche** (`mitFolgendemZusammenhalten` in `arbeitsblatt.js`): Chromium beachtet `break-after: avoid` nicht zuverlässig. Überleitungen (Überschriften, fette Zwischenzeilen, Sätze mit „:“, kurzer Auftrag unter einer Überschrift, Stichpunkt-Kopf, alles vor den Teilaufgaben einer Trainingsaufgabe) reservieren deshalb unsichtbar die Höhe ihres Folgeblocks (`.ab-ueberleitung::after` mit negativem Rand), in Ketten samt dessen Reserve; Inhalt höchstens 60 mm, kurze Listen ganz, lange bis zum ersten Eintrag, Diagramme mit Zuschlag. Trainingsaufgabe und Selbstkontrolle bleiben ungeteilt, wenn sie auf eine Seite passen, sonst brechen sie zwischen Teilaufgaben um. Die Selbsteinschätzung hängt an der letzten Testfrage.
+- **Seitenumbrüche** (`mitFolgendemZusammenhalten` in `arbeitsblatt.js`): Chromium beachtet `break-after: avoid` nicht zuverlässig. Überleitungen (Überschriften, fette Zwischenzeilen, Sätze mit „:“, kurzer Auftrag unter einer Überschrift, Stichpunkt-Kopf, alles vor den Teilaufgaben einer Trainingsaufgabe) reservieren deshalb unsichtbar die Höhe ihres Folgeblocks (`.ab-ueberleitung::after` mit negativem Rand), in Ketten samt dessen Reserve; Inhalt höchstens 60 mm, kurze Listen ganz, lange bis zum ersten Eintrag, Diagramme mit Zuschlag. Trainingsaufgabe und Abschlusscheck bleiben ungeteilt, wenn sie auf eine Seite passen, sonst brechen sie zwischen Teilaufgaben um.
+- **Seitenzahlen** über ein Randfeld in `@page` (`@bottom-center`, „1 / 8“). Die Kopfzeile des Browsers (Datum, Titel) erscheint nur, wo oben Platz für sie ist: Chrome prüft die erste Seite, Edge jede Seite. Deshalb haben alle Seiten oben keinen Rand (`@page`, `margin-top: 0`); den Abstand gibt der Innenabstand von `.ab-blatt`, der sich mit `box-decoration-break: clone` auf jeder Seite wiederholt. Optimiert wird nur für den Druck aus Chromium (Chrome, Edge); die Lehrkraft erzeugt das PDF im Browser, andere Browser werden nicht eigens gepflegt (2026-12-10).
 - **Lösungen beim Austeilen:** Das Lösungsblatt beginnt auf einer neuen Seite, aber nicht sicher auf einer Vorderseite (`break-before: right` beachtet Chromium nicht). Zum Austeilen Blatt ohne Lösungen drucken (Schalter „Lösungen“) und die Lösungen getrennt.
 - Lösung der Trainingsaufgabe: Zahlen mit so vielen Nachkommastellen wie die Toleranz braucht (mindestens 2, dann „≈“), Tausendertrennung ab fünf Stellen.
 - Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS.
@@ -177,7 +179,7 @@ Prototyp (2026-12-07):
 
 Beobachtungen aus den Prototypen:
 
-- **Selbstkontrolle:** Die Regel „Fragen 1, 3, 5, 7, 9“ trifft in Check 1 vier gleichartige Fragen („Welche Stelle des Graphen …?“), weil der Test dort paarweise aufgebaut ist (Stelle, dann Zahlenwert). Bessere Regel offen, z. B. nach verschiedenen Fehlvorstellungen in `fehler`.
+- **Abschlusscheck:** Die Regel „Fragen 1, 3, 5, 7, 9“ trifft in Check 1 vier gleichartige Fragen („Welche Stelle des Graphen …?“), weil der Test dort paarweise aufgebaut ist (Stelle, dann Zahlenwert). Bessere Regel offen, z. B. nach verschiedenen Fehlvorstellungen in `fehler`.
 - **Trainingsaufgabe mit Diagramm** (Check 1): Lösung bei Ableseaufgaben als „≈ Wert“, ohne Toleranzangabe (entschieden 2026-12-08).
 
 Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag eingearbeitet (Szenario, Erarbeitungsaufgabe 6a, Widgets, Auswahl der Trainingsaufgabe, Merkkasten):
@@ -185,7 +187,13 @@ Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag 
 - **Langes Musterbeispiel:** Das Beispiel zu ganzrationalen Funktionen Check 4 (Polypol und Monopol) füllt gut zwei Seiten, das Blatt hat 7 Seiten plus 3 Seiten Lösungen. Noch offen.
 - **Auftrag passt nicht zum Material:** Im Entwurf zum Zinseszins hieß es „Ergänze den Zeitstrahl“, gedruckt war eine Tabelle. Solche Fehler fallen beim Schreiben nicht auf, siehe Prüfung in den offenen Fragen.
 
+## Erprobung im Unterricht
+
+- **Integralrechnung, Flächeninhalte (2026-12-10):** Arbeitsblatt `docs/integral/flaecheninhalte.md`, außerhalb von MatheChecks und nicht nach dem Gerüst oben erstellt. Stunde klassisch: Input durch die Lehrkraft, danach Bearbeitung des Blatts. Rückmeldung der Klasse: „sehr, sehr gute Stunde“ und „sehr gutes Arbeitsmaterial“. Aufbau des Blatts: Satz mit Skizze, Vier-Schritte-Schema, Hinweis zur Klammer um $F(a)$; vier Musterbeispiele mit Graph, die je einen Fall zeigen (oberhalb, unterhalb, Aufhebung durch Symmetrie, gemischt); fünf Aufgabenblöcke mit wechselnden Anforderungen (rechnen, Vorzeichen deuten, ohne Rechnung begründen, Fehler finden, Grenze bzw. Parameter bestimmen); Lösungen am Ende. Lernziel, Abschlusscheck, Selbsteinschätzung, hinführende Aufgaben und Sternchenaufgabe hat es nicht. Die Rückmeldung bezieht sich auf Stunde und Blatt zusammen, deshalb lässt sie sich nicht allein dem Blatt zuschreiben.
+
 ## Offene Fragen
+
+- **Einsatz nach Lehrerinput:** Das Gerüst ist auf ein Blatt angelegt, das den Input selbst liefert (Infotext, Erarbeitung). Das gut bewertete Integral-Blatt (siehe **Erprobung**) setzt den Input voraus, zeigt mehrere Musterbeispiele, die nach Fällen gestuft sind, und hat mehr Übungsraum. Offen: Variante für den Einsatz nach Lehrerinput, oder das Gerüst um mehrere gestufte Musterbeispiele erweitern.
 
 - **Satz:** Druck-CSS aus dem Browser (heute) oder später LaTeX bzw. Paged.js für einen saubereren Satz (Seitenumbrüche, Lücken in Formeln).
 - **QR-Code** zu Training oder Video im Fuß.

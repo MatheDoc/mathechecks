@@ -22,8 +22,8 @@
     </script>
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
-    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261208k-proto' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261209-vft' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261210c' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261210a' | relative_url }}"></script>
 </head>
 
 <body class="ab-ohne-loesungen"
@@ -41,6 +41,7 @@
     <article class="ab-blatt">
         <header class="ab-kopf">
             <div class="ab-kopf__zeile">
+                <span class="ab-kopf__marke"><img src="{{ '/assets/img/logo-dark-mode.svg' | relative_url }}" alt="MatheChecks"></span>
                 <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename }} · Check {{ check.Nummer }}</span>
                 <span class="ab-kopf__name">Name: <span class="ab-schreiblinie"></span></span>
                 <span class="ab-kopf__datum">Datum: <span class="ab-schreiblinie ab-schreiblinie--kurz"></span></span>
@@ -51,21 +52,13 @@
 
         <div class="ab-inhalt">
             {{ content }}
-
-            <section class="ab-aufgabe ab-lernziel-check">
-                <p><strong>Mein Lernziel:</strong> Ich kann {{ check["Ich kann"] }}</p>
-                <span class="ab-selbsteinschaetzung"><span class="ab-kreuz">sicher</span><span class="ab-kreuz">teilweise</span><span class="ab-kreuz">noch nicht</span></span>
-            </section>
         </div>
-
-        <footer class="ab-fuss">
-            Online üben: mathechecks.de/lernbereiche/{{ check.Gebiet }}/{{ check.Lernbereich }}/training.html
-        </footer>
     </article>
 
     <article class="ab-blatt ab-loesungsblatt" id="ab-loesungsblatt">
         <header class="ab-kopf">
             <div class="ab-kopf__zeile">
+                <span class="ab-kopf__marke"><img src="{{ '/assets/img/logo-dark-mode.svg' | relative_url }}" alt="MatheChecks"></span>
                 <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename }} · Check {{ check.Nummer }}</span>
             </div>
             <h1>Lösungen: {{ page.title }}</h1>

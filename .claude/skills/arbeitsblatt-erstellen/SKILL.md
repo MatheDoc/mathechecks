@@ -19,7 +19,7 @@ Vorbilder: die sechs Prototypen in `lernbereiche/*/*/einheiten/` mit ihren `fehl
 - Skript: Einführung (Leitszenario, Begriffe), Check-Abschnitt (Formulierungen, Denkanstöße, Prüfaussagen, Widgets).
 - Musterbeispiel `beispiele/<NN>-<sammlung>.md` (wird eingebunden; Zahlen nachrechnen, Rundung nach `docs/inhalte.md`).
 - Aufgaben-Export `aufgaben/exports/json/<gebiet>/<lb>/<sammlung>.json`: welche Aufgabe die Auswahlregel trifft (glatteste Ergebnisse, sonst die erste), ihre Teilaufgaben und ob ein Diagramm dabei ist.
-- Test `test/<gebiet>/<lb>/<check_id>.json`: Fragen 1, 3, 5, 7, 9 (Selbstkontrolle), Feld `fehler` (Fehlvorstellungen für „Fehler finden“).
+- Test `test/<gebiet>/<lb>/<check_id>.json`: Fragen 1, 3, 5, 7, 9 (Abschlusscheck), Feld `fehler` (Fehlvorstellungen für „Fehler finden“).
 - Was der Check aus früheren Checks voraussetzt (Kontrollwerte für das Szenario, Anknüpfung für den Einstieg).
 
 ## 2. Plan im Chat vorstellen (nur bei neuen Blättern)
@@ -55,7 +55,6 @@ python .claude/skills/arbeitsblatt-erstellen/scripts/render.py <filter> --out <s
   - Steht eine Überschrift oder ein Einleitungssatz allein am Seitenende?
   - Ist eine Aufgabe von ihrem Material getrennt?
   - Gibt es Leerraum über etwa ein Drittel einer Seite ohne Grund (eine Aufgabe, die geschlossen auf die nächste Seite rückt, ist ein Grund)?
-  - Ist die Selbsteinschätzung bei der Selbstkontrolle?
 - Bei Auffälligkeiten einzelne Seiten aus dem PDF in höherer Auflösung ansehen (oder `--pruefung` für `seite-NN.png`).
 - Nach Änderungen an `arbeitsblatt.js` oder `arbeitsblatt.css` die Asset-Version (`?v=…`) in `_layouts/arbeitsblatt.html` hochzählen. Dann alle Blätter rendern, weil sich die Umbrüche überall verschieben können.
 - Umbrüche werden in `mitFolgendemZusammenhalten` (`assets/js/arbeitsblatt.js`) gesteuert, nicht mit `break-after` (das beachtet Chromium nicht). Mechanismus und Grenzen stehen im Format-Dokument unter „Umsetzung“.

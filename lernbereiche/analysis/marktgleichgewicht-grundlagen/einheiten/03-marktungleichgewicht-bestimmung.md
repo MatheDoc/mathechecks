@@ -18,7 +18,7 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/03-mar
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 1</h3>
 
 Die Politik will Fahrradhelme für alle erschwinglich machen und legt einen Preis von $P=90$ € pro Helm fest. Das liegt unter dem Gleichgewichtspreis von $120$ €. Was vermutest du?
 
@@ -71,7 +71,7 @@ Im Diagramm schneidet die waagerechte Gerade $p=P$ die beiden Graphen an verschi
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 2 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 2</h3>
 
 Erkläre zum Musterbeispiel: Warum wird die nachgefragte Menge mit $p_N$ berechnet und nicht mit $p_A$? Und warum kann man am Ende ohne Rechnung prüfen, ob die Art des Überschusses stimmt?
 
@@ -85,7 +85,7 @@ Prüfung ohne Rechnung: Der festgelegte Preis $10$ GE/ME liegt über dem Gleich
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 3</h3>
 
 Zurück zum Helmmarkt mit dem festgelegten Preis $P=90$ €. Vervollständige die Rechnung.
 
@@ -119,7 +119,7 @@ Es liegt ein Nachfrageüberschuss von $x_N-x_A=2250-1250=1000$ Helmen vor.
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 4</h3>
 
 <div class="ab-zeichnen" markdown="1">
 Jetzt wird ein Preis über dem Gleichgewichtspreis festgelegt, z. B. für Agrarprodukte typisch.
@@ -156,7 +156,7 @@ Jetzt wird ein Preis über dem Gleichgewichtspreis festgelegt, z. B. für Agrar
 
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 5</h3>
 
 Löse die Aufgabe mit vollständigem Rechenweg.
 
@@ -164,13 +164,13 @@ Löse die Aufgabe mit vollständigem Rechenweg.
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6 <span class="ab-sozialform">Partnerarbeit</span></h3>
+<h3>Aufgabe 6</h3>
 
 <div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass das Ergebnis nicht stimmen kann?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 7 <span class="ab-sozialform">Zusatz</span></h3>
+<h3>Aufgabe 7</h3>
 
 Für den Helmmarkt wird ein Preis von $P=400$ € festgelegt. Bestimme die nachgefragte und die angebotene Menge sowie Art und Höhe des Überschusses. Was fällt dir bei der nachgefragten Menge auf?
 
@@ -190,9 +190,9 @@ $0{,}04x+40=400$ liefert $x_A=9000$. Es liegt ein Angebotsüberschuss von $9000$
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Selbstkontrolle</h3>
+<h3>Abschlusscheck</h3>
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Selbstkontrolle"></div>
+<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
 </section>

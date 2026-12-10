@@ -18,7 +18,7 @@ Lehrerin und Schüler haben vorab vereinbart: Kommen mindestens 8 von 50 zu spä
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 1 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 1</h3>
 
 Die Lehrerin will den Anstieg nachweisen. Welche Gegenhypothese $H_1$ stellt sie auf? Kreuze an.
 
@@ -53,7 +53,7 @@ Das **Signifikanzniveau** $\alpha$ (häufig $5\,\%$) ist die Schranke für die W
 </div>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 2 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 2</h3>
 
 Im linksseitigen Test des Musterbeispiels gilt auch $P(X\leq 67)\approx 0{,}0346\leq 0{,}05$. Warum wird trotzdem $k=68$ gewählt? Und warum wird mit $p=0{,}4$ gerechnet, obwohl vermutet wird, dass der Anteil gesunken ist?
 
@@ -67,7 +67,7 @@ Der Fehler 1. Art bedeutet, $H_0$ zu verwerfen, obwohl $H_0$ gilt. Seine Wahrsch
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 3 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 3</h3>
 
 Für die Lehrerin ($n=50$, $p_0=0{,}1$) gelten folgende Wahrscheinlichkeiten:
 
@@ -89,7 +89,7 @@ Für die Lehrerin ($n=50$, $p_0=0{,}1$) gelten folgende Wahrscheinlichkeiten:
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 4 <span class="ab-sozialform">Einzelarbeit</span></h3>
+<h3>Aufgabe 4</h3>
 
 Löse die Aufgabe mit vollständigem Rechenweg: Hypothesen, Ansatz, Wahrscheinlichkeiten, Ergebnis.
 
@@ -97,13 +97,13 @@ Löse die Aufgabe mit vollständigem Rechenweg: Hypothesen, Ansatz, Wahrscheinli
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5 <span class="ab-sozialform">Partnerarbeit</span></h3>
+<h3>Aufgabe 5</h3>
 
 <div data-ab-fehler data-raum="6" data-titel="Aufgabe 5" data-zusatz="Woran hätte man ohne neue Rechnung erkennen können, dass die Wahl $k=17$ nicht zulässig ist?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 6 <span class="ab-sozialform">Zusatz</span></h3>
+<h3>Aufgabe 6</h3>
 
 Die Schulleitung verlegt den Unterrichtsbeginn und will nachweisen, dass der Anteil verspäteter Schüler unter 10 % gesunken ist. Sie beobachtet dafür nur 20 Schüler.
 
@@ -125,9 +125,9 @@ Die Schulleitung verlegt den Unterrichtsbeginn und will nachweisen, dass der Ant
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Selbstkontrolle</h3>
+<h3>Abschlusscheck</h3>
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Selbstkontrolle"></div>
+<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
 </section>

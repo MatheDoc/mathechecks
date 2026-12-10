@@ -6,7 +6,8 @@
       "Bash(python moodle/test_to_moodle.py*)",
       "Bash(python aufgaben/run.py*)",
       "Bash(python -m aufgaben.cli *)",
-      "Bash(bundle exec jekyll build*)"
+      "Bash(bundle exec jekyll build*)",
+      "Bash(python -m http.server 4123 --bind 127.0.0.1 --directory _site)"
     ]
   },
   "hooks": {

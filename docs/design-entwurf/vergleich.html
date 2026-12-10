@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf – Varianten im Vergleich</title>
+<link rel="stylesheet" href="design.css">
+<style>
+  .page { max-width: 1240px; }
+  section { margin-top: var(--s-8); }
+  section > h2 { margin-bottom: var(--s-2); }
+  section > .muted { margin-bottom: var(--s-5); max-width: 720px; }
+
+  .schalter { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; margin-bottom: var(--s-4); }
+  .vorschauen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); }
+  .vs { display: grid; gap: var(--s-2); }
+  .vs-kopf { display: flex; align-items: baseline; gap: var(--s-3); }
+  .vs-kopf b { font-size: 18px; }
+  .vs-kopf a { margin-left: auto; font-size: 14px; }
+  .rahmen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-2); }
+  .rahmen iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .vs p.small { color: var(--text-2); }
+
+  table.mx { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .mx th, .mx td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .mx thead th { font-weight: 600; color: var(--text); border-bottom: 1px solid var(--line-strong); }
+  .mx tbody th { font-weight: 500; color: var(--text-2); width: 18%; }
+  .mx .p { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dots { letter-spacing: 2px; color: var(--v-500); }
+  .dots s { text-decoration: none; color: var(--line-strong); }
+
+  .prinzipien { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s-4) var(--s-6); }
+  .prinzipien div { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  .prinzipien b { display: block; margin-bottom: 2px; }
+  .prinzipien p { color: var(--text-2); font-size: 15px; }
+  .prinzipien em { font-style: normal; color: var(--accent-text); font-size: 13px; }
+
+  .fragen { counter-reset: f; display: grid; gap: var(--s-5); padding: 0; list-style: none; }
+  .fragen > li { counter-increment: f; display: grid; grid-template-columns: 36px 1fr; gap: var(--s-3); }
+  .fragen > li::before { content: counter(f); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; font-size: 14px; }
+  .fragen h3 { margin-bottom: 4px; }
+  .fragen ul { margin: var(--s-2) 0 0; padding-left: 1.1em; color: var(--text-2); font-size: 15px; display: grid; gap: 2px; }
+  .empf { margin-top: var(--s-2); font-size: 15px; }
+  .empf b { color: var(--accent-text); font-weight: 600; }
+
+  .hybrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-4); }
+  .hybrid div { padding: var(--s-4); border-radius: var(--radius); background: var(--bg-2); }
+  .hybrid b { display: block; margin-bottom: 4px; }
+  .hybrid p { font-size: 15px; color: var(--text-2); }
+
+  @media (max-width: 860px) { .vorschauen { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-crumbs="Designentwurf|Varianten">
+
+<main>
+  <div class="page">
+    <div class="page-head">
+      <span class="overline">Entwurf, isoliert · Stand 10.12.2026</span>
+      <h1>Vier Richtungen im Vergleich</h1>
+      <p class="muted" style="max-width:720px">Gleiche Inhalte, vier Haltungen. A ist der bestehende Entwurf „Flach und ruhig“. C bleibt nah am heutigen Live-Design und nimmt nur Lärm heraus. B und D gehen bewusst weiter weg, damit die Grundsatzfrage sichtbar wird: Soll MatheChecks wie ein Werkzeug, wie ein Heft oder wie eine Zeitschrift wirken? (Die frühere Variante „Lernpfad, taktil“ ist verworfen.)</p>
+    </div>
+
+    <section style="margin-top:var(--s-6)">
+      <div class="schalter">
+        <span class="small muted">Bildschirm:</span>
+        <div class="segmented" id="screenSwitch">
+          <button data-s="lernbereich" aria-pressed="true">Lernbereich</button>
+          <button data-s="training" aria-pressed="false">Training</button>
+          <button data-s="skript" aria-pressed="false">Skript</button>
+        </div>
+        <span class="small muted">Vorschau verkleinert und ohne Klicks; zum Ausprobieren die Variante öffnen.</span>
+      </div>
+      <div class="vorschauen">
+        <div class="vs">
+          <div class="vs-kopf"><b>A · Flach und ruhig</b><span class="muted small">Werkzeug</span><a href="index.html">Öffnen</a></div>
+          <div class="rahmen"><iframe data-a title="Variante A"></iframe></div>
+          <p class="small">Eine Farbe, keine Karten, Haarlinien, eine Hauptaktion. Ruhig, seriös, austauschbar.</p>
+        </div>
+        <div class="vs">
+          <div class="vs-kopf"><b>B · Heft und Tafel</b><span class="muted small">Vertrautheit</span><a href="varianten/heft.html">Öffnen</a></div>
+          <div class="rahmen"><iframe data-v="varianten/heft.html" title="Variante B"></iframe></div>
+          <p class="small">Kästchenpapier, Heftrand, Textmarker, Randnotizen, Karteikarte. Dunkelmodus als grüne Tafel.</p>
+        </div>
+        <div class="vs">
+          <div class="vs-kopf"><b>C · Bisher, reduziert</b><span class="muted small">Kontinuität</span><a href="varianten/bisher.html">Öffnen</a></div>
+          <div class="rahmen"><iframe data-v="varianten/bisher.html" title="Variante C"></iframe></div>
+          <p class="small">Heutiges Design ohne Glas, Leuchtflecken und Emojis: Modulfarbe nur als dünne Oberkante, Überzeile und Fokus; eine Karte pro Bildschirm; Start und Kompetenzliste zusammengelegt.</p>
+        </div>
+        <div class="vs">
+          <div class="vs-kopf"><b>D · Editorial, kräftig</b><span class="muted small">Haltung</span><a href="varianten/editorial.html">Öffnen</a></div>
+          <div class="rahmen"><iframe data-v="varianten/editorial.html" title="Variante D"></iframe></div>
+          <p class="small">Schweizer Raster, große Ziffern, dicke Linien, Farbe in ganzen Flächen. Beispiel als Tabelle „Rechnung | Warum“.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Einordnung</h2>
+      <p class="muted">Grobe Einschätzung, keine Messung. Drei Punkte = stark ausgeprägt.</p>
+      <div style="overflow-x:auto">
+      <table class="mx">
+        <thead><tr><th></th><th>A · Flach</th><th>B · Heft</th><th>C · Bisher, reduziert</th><th>D · Editorial</th></tr></thead>
+        <tbody>
+          <tr><th>Wirkung</th><td>sachlich, wie ein Profi-Tool</td><td>vertraut, warm, schulnah</td><td>vertraut für bisherige Nutzer, aufgeräumt</td><td>selbstbewusst, erwachsen</td></tr>
+          <tr><th>Wiedererkennung</th><td class="dots">●<s>●●</s></td><td class="dots">●●●</td><td class="dots">●●<s>●</s></td><td class="dots">●●●</td></tr>
+          <tr><th>Lesbarkeit langer Mathetexte</th><td class="dots">●●●</td><td class="dots">●●<s>●</s></td><td class="dots">●●●</td><td class="dots">●●●</td></tr>
+          <tr><th>Motivation, „will weitermachen“</th><td class="dots">●<s>●●</s></td><td class="dots">●●<s>●</s></td><td class="dots">●<s>●●</s></td><td class="dots">●●<s>●</s></td></tr>
+          <tr><th>Passt zur Oberstufe (16–19)</th><td class="dots">●●●</td><td class="dots">●●<s>●</s></td><td class="dots">●●●</td><td class="dots">●●●</td></tr>
+          <tr><th>Mobil</th><td class="dots">●●●</td><td class="dots">●●<s>●</s></td><td class="dots">●●●</td><td class="dots">●●<s>●</s></td></tr>
+          <tr><th>Dunkelmodus natürlich</th><td>ja, Grau</td><td>ja, als Tafel (stark)</td><td>ja, wie bisher (Standard)</td><td>ja, invertiert</td></tr>
+          <tr><th>Umbauaufwand</th><td>mittel</td><td>mittel, Schriften + Hintergründe</td><td>niedrig, schrittweise im Bestand</td><td>mittel bis hoch, Raster</td></tr>
+          <tr><th>Risiko</th><td>beliebig, „noch ein Tool“</td><td>Kitsch, wenn Handschrift überall</td><td>zu wenig Veränderung, bleibt „noch ein Tool“</td><td>kühl, Kanten wirken hart</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Prinzipien, an denen sich die Varianten messen lassen</h2>
+      <p class="muted">Allgemein anerkannte Gestaltungs- und Wahrnehmungsregeln (u. a. Figma-Ressourcen zu UI-Prinzipien, Gestaltgesetze, „Laws of UX“). Daneben, welche Variante sie am deutlichsten nutzt.</p>
+      <div class="prinzipien">
+        <div><b>Visuelle Hierarchie</b><p>Größe, Gewicht und Kontrast zeigen, was zuerst gelesen wird. A tut das leise, D sehr laut (Ziffern, Titel).</p><em>stark in D</em></div>
+        <div><b>Nähe und gemeinsame Region (Gestalt)</b><p>Was zusammengehört, steht zusammen oder auf einer Fläche. A nutzt nur Abstand, C eine Karte pro Bildschirm, B die Heftspalte.</p><em>stark in B, C</em></div>
+        <div><b>Von-Restorff-Effekt</b><p>Das eine Abweichende wird erinnert. Merke als Karteikarte (B) oder gelbe Fläche (D) sticht heraus; in A ist es nur leicht getönt.</p><em>stark in B, D</em></div>
+        <div><b>Zielgradient</b><p>Je sichtbarer das Ziel, desto mehr Einsatz kurz davor. Fortschrittsband in D, Balken und „Weiter mit Check 6“ in C.</p><em>stark in D</em></div>
+        <div><b>Peak-End-Regel</b><p>Erinnert wird der Höhepunkt und das Ende. Rot-grüne Korrektur am Rand (B) oder der Symbolblock (D) machen „richtig“ spürbar, A und C bleiben dezent.</p><em>stark in B, D</em></div>
+        <div><b>Ästhetik-Usability-Effekt</b><p>Was gefällt, wird als leichter bedienbar erlebt und Fehlern gegenüber nachsichtiger behandelt. Spricht gegen „zu clean“, wenn es beliebig wirkt.</p><em>alle, je nach Geschmack</em></div>
+        <div><b>Progressive Disclosure</b><p>Erst das Nötige, Details auf Wunsch. Modulsprünge erst beim Überfahren einer Checkzeile (A, C), Randnotizen statt Fließtext-Einschüben (B).</p><em>stark in A, B, C</em></div>
+        <div><b>Fitts-Gesetz, feste Plätze</b><p>Große Ziele an gleicher Stelle sind schnell getroffen. Alle Varianten behalten die Hauptaktion an fester Stelle unten rechts.</p><em>alle</em></div>
+        <div><b>Jakobs Gesetz, Vertrautheit</b><p>Menschen erwarten, dass Neues funktioniert wie Bekanntes. B übernimmt die Formensprache des Unterrichts, C die der heutigen Plattform: bisherige Nutzer finden alles am gewohnten Platz.</p><em>stark in B, C</em></div>
+        <div><b>Kontrast und Barrierefreiheit</b><p>Text mindestens 4,5 : 1, Zustände nie nur über Farbe. B muss bei Handschrift, C bei hellen Modulfarben (Türkis, Grün) als Textfarbe besonders geprüft werden.</p><em>Pflicht für alle</em></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Entscheidungen zum Diskutieren</h2>
+      <p class="muted">Die Varianten sind Extreme. Entschieden werden muss eher entlang einzelner Achsen; zu jeder Frage ein Vorschlag.</p>
+      <ol class="fragen">
+        <li><div><h3>Grundton: Weiterentwickeln, Werkzeug, Heft oder Zeitschrift?</h3>
+          <ul><li>Bestimmt Schrift, Hintergrund und Tonfall der Oberfläche.</li><li>Oberstufe will ernst genommen werden, braucht aber trotzdem einen Grund zum Weitermachen.</li></ul>
+          <p class="empf"><b>Vorschlag:</b> C als Ausgangspunkt, weil es ohne Bruch umsetzbar ist; dazu Charakter aus B für Inhalte (Skript, Merke, Rückmeldung) und einzelne starke Elemente aus D (Nummern, Fortschrittsband).</p></div></li>
+        <li><div><h3>Eine Farbe oder Modul- bzw. Gebietsfarben?</h3>
+          <ul><li>A: nur Lila. C: Modulfarben wie bisher, aber nur als 2-px-Oberkante, Überzeile, Punkt in der Kopfzeile und Fokusring.</li><li>Modulfarben helfen bei der Orientierung (wo bin ich: Training, Test, Skript?), werden aber schnell bunt.</li></ul>
+          <p class="empf"><b>Vorschlag:</b> Lila bleibt Marke und Hauptaktion; Modulfarben bleiben, aber nur in den sparsamen Rollen aus C, nie für Buttons oder Flächen.</p></div></li>
+        <li><div><h3>Karten oder Seite?</h3>
+          <ul><li>A: keine Karten. C: genau eine Karte pro Bildschirm (heute oft Karte in Karte). B: einzelne „Gegenstände“ auf Papier (Karteikarte, Zettel).</li></ul>
+          <p class="empf"><b>Vorschlag:</b> Höchstens eine Karte als Rahmen der Arbeitsfläche (C); im Skript keine Karten, nur Merke und Beispiel heben sich ab. So bleibt der Von-Restorff-Effekt erhalten.</p></div></li>
+        <li><div><h3>Start und Kompetenzliste getrennt oder zusammen?</h3>
+          <ul><li>Heute zwei Module: Start (Text und Aufzählung) und Kompetenzliste (je Kompetenz eine Karte).</li><li>Alle Varianten legen beides zu einer Seite mit Stand, „Als Nächstes“ und kompakter Checkliste zusammen.</li></ul>
+          <p class="empf"><b>Vorschlag:</b> Zusammenlegen; eine Zeile je Check mit Status, „Ich kann …“ und Sprüngen zu Video, Training, Test. Betrifft die Modulreihenfolge, also eigene Entscheidung vor dem Umbau.</p></div></li>
+        <li><div><h3>Wie laut ist Rückmeldung?</h3>
+          <ul><li>A und C: getönter Kasten. B: Korrektur am Rand in Handschrift. D: Block mit Symbolfeld.</li></ul>
+          <p class="empf"><b>Vorschlag:</b> Getönter Kasten direkt unter den Eingaben (C), Text sachlich. Handschrift-Korrektur (B) als Akzent testen.</p></div></li>
+        <li><div><h3>Eigene Schrift für Überschriften?</h3>
+          <ul><li>A: nur Inter. B: Fraunces (Serife) + Caveat (Hand). C: nur Inter wie heute. D: Space Grotesk + Mono.</li><li>Eine zweite Schrift ist der billigste Weg zu Charakter, kostet aber Ladezeit.</li></ul>
+          <p class="empf"><b>Vorschlag:</b> Inter für alles Bediente, eine Display-Schrift nur für Titel und Ziffern. Handschrift sparsam (Randnotiz, Korrektur), nie für Mathe.</p></div></li>
+        <li><div><h3>Hell oder Dunkel als Standard?</h3>
+          <ul><li>Bisher Dunkel. B zeigt, dass Hell mit Papier-Anmutung nicht kahl wirken muss und Dunkel als Tafel eigenen Charakter bekommt.</li></ul>
+          <p class="empf"><b>Vorschlag:</b> Systemeinstellung folgen; Dunkelmodus nicht nur Grau, sondern mit eigener Farbe (Tafelgrün oder tiefes Lila) gestalten.</p></div></li>
+        <li><div><h3>Wie viel Spielmechanik?</h3>
+          <ul><li>XP, Serie, Ringe wirken kurzfristig, können aber vom Inhalt ablenken (deshalb ist die Pfad-Variante verworfen). Der Lernformate-Prototyp setzt auf „Kompetenz vor Punkten“.</li></ul>
+          <p class="empf"><b>Vorschlag:</b> Stufen des Checks sichtbar machen; XP und Serie höchstens klein im Kopf, kein Konfetti im Training.</p></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Möglicher Mittelweg</h2>
+      <p class="muted">Kein fünfter Entwurf, sondern was aus jeder Variante übernommen werden könnte.</p>
+      <div class="hybrid">
+        <div><b>Aus A</b><p>Feste Plätze, eine Hauptaktion unten rechts, Werkzeugleiste rechts, Haarlinien, Kontrastwerte.</p></div>
+        <div><b>Aus B</b><p>Merke als Karteikarte, Randnotizen im Skript, Textmarker für Schlüsselbegriffe, Tafel als Dunkelmodus, Papierton statt Reinweiß.</p></div>
+        <div><b>Aus C</b><p>Kopfzeile mit Auswahlpillen und Check-Reitern wie bisher, Modulfarbe nur als Akzent, eine Karte pro Bildschirm, Training zweispaltig, Start und Kompetenzliste in einer Seite.</p></div>
+        <div><b>Aus D</b><p>Große Checknummern, Fortschrittsband im Lernbereich, Beispiel als Tabelle „Rechnung | Warum“.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="design.js"></script>
+<script>
+  // Vorschauen: Bildschirm umschalten und Rahmen skalieren
+  const A = { lernbereich: 'lernbereich.html', training: 'training.html', skript: 'skript.html' };
+  function setze(s) {
+    document.querySelectorAll('iframe[data-a]').forEach(f => { f.src = A[s]; });
+    document.querySelectorAll('iframe[data-v]').forEach(f => { f.src = `${f.dataset.v}?s=${s}`; });
+    document.querySelectorAll('#screenSwitch [data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s));
+  }
+  function skaliere() {
+    document.querySelectorAll('.rahmen').forEach(r => { r.querySelector('iframe').style.transform = `scale(${r.clientWidth / 1280})`; });
+  }
+  document.getElementById('screenSwitch').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setze(b.dataset.s); });
+  window.addEventListener('resize', skaliere);
+  setze('lernbereich'); skaliere();
+</script>
+</body>
+</html>

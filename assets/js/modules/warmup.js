@@ -10,6 +10,7 @@ import { buildGraphFigure } from "../visuals/graph.js";
 import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261208-baum";
 import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
+import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261127-venn";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261205-title-wrap";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
@@ -846,8 +847,37 @@ function createFourFieldVisual(spec) {
   };
 }
 
+// Venn-Diagramm wie im Training (Teilflächen a = A∩B̄, ab = A∩B, b = Ā∩B, n = Ā∩B̄).
+// zeige.markiert ersetzt die markierten Teilflächen ([] = keine).
+function createVennVisual(spec) {
+  const node = el("div", "cw-plot cw-plot--venn");
+  let markiert = parseVennRegionen(spec.markiert || []);
+
+  function render() {
+    if (!node.isConnected || !window.Plotly) return;
+    const figure = buildVennFigure({
+      markiert,
+      labelA: spec.label_a || "A",
+      labelB: spec.label_b || "B",
+      labelX: spec.label_x || "X",
+      hoehe: 240,
+    });
+    plotlyRender(node, figure.data, figure.layout);
+  }
+
+  return {
+    node,
+    render,
+    apply(zeige) {
+      if (Array.isArray(zeige?.markiert)) markiert = parseVennRegionen(zeige.markiert);
+      render();
+    },
+  };
+}
+
 function createVisual(spec) {
   if (!spec) return null;
+  if (spec.typ === "venn") return createVennVisual(spec);
   if (spec.typ === "vierfelder") return createFourFieldVisual(spec);
   if (spec.typ === "graph") return createGraphVisual(spec);
   if (spec.typ === "baum") return createTreeVisual(spec);

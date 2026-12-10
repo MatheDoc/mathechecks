@@ -1,0 +1,93 @@
+# Warm-Up zu Check 04 „Gesetz der großen Zahlen“ (Zufallsexperimente und Wahrscheinlichkeiten)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+# Kern: Die relative Häufigkeit schwankt bei wenigen Durchführungen stark und stabilisiert sich bei vielen
+# in der Nähe der Wahrscheinlichkeit. Schätzen mit der langen Reihe, Vorhersage n·P „ungefähr“.
+# Fallen: kein Gedächtnis (kein Ausgleich), „genau“ statt „ungefähr“, absolute Abweichung kann wachsen.
+# Training: 2 Eingaben (relative Häufigkeiten), Auswahl (verlässlichere Reihe), Eingabe (Vorhersage),
+# Auswahl (zutreffende Aussage).
+# Zahlen Idee (Würfel, Sechsen): 3/10 = 0,3; 21/100 = 0,21; 172/1000 = 0,172; 1663/10000 = 0,1663;
+# erwartet 1,67 bzw. 1666,67 → Abweichung 1,33 bzw. 3,67.
+# Zuschauen (Beispiel): 13/40 = 0,325; 594/1500 = 0,396; 500·0,396 = 198.
+# Mitmachen (Pappbecher, „Seite“): 21/30 = 0,7; 762/1200 = 0,635; 400·0,635 = 254.
+
+check_id: stochastik__zufallsexperimente-und-wahrscheinlichkeiten__04
+abschluss: '<p>Im Training berechnest du zwei relative Häufigkeiten, wählst die längere Reihe als Schätzwert und sagst damit eine ungefähre Trefferzahl voraus. Denk daran: Der Zufall hat kein Gedächtnis, und eine Vorhersage ist nie „genau“.</p>'
+karten:
+
+  # ── Phase A: Idee ──────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Viele Würfe, stabile Anteile'
+    text: '<p>Ein fairer Würfel wird immer wieder geworfen, die Wahrscheinlichkeit für eine Sechs ist $\frac{1}{6}\approx 0{,}167$. Gezählt werden die Sechsen:</p><ul><li>nach $10$ Würfen: $3$ Sechsen</li><li>nach $100$ Würfen: $21$ Sechsen</li><li>nach $1\,000$ Würfen: $172$ Sechsen</li><li>nach $10\,000$ Würfen: $1\,663$ Sechsen</li></ul>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Wie groß ist der Anteil der Sechsen?'
+        knopf: 'Relative Häufigkeiten zeigen'
+        text: '<p>Die <strong>relative Häufigkeit</strong> nach $n$ Würfen ist $h_n=\frac{H_n}{n}$ mit der Anzahl $H_n$ der Sechsen:</p>$$\begin{align*}h_{10}&=0{,}3\\ h_{100}&=0{,}21\\ h_{1000}&=0{,}172\\ h_{10000}&=0{,}1663\end{align*}$$'
+      - typ: auswahl
+        frage: 'Was fällt dir an den relativen Häufigkeiten auf?'
+        optionen:
+          - 'Sie kommen $\frac{1}{6}\approx 0{,}167$ immer näher.'
+          - 'Sie werden immer kleiner, bis $0$.'
+          - 'Sie bleiben ungefähr gleich.'
+        korrekt: 0
+        hinweis: 'Vergleiche jeden Wert mit $0{,}167$.'
+        danach: '<p><strong>Empirisches Gesetz der großen Zahlen:</strong> Wird ein Zufallsexperiment sehr oft wiederholt, stabilisiert sich die relative Häufigkeit in der Nähe der Wahrscheinlichkeit. Bei wenigen Würfen schwankt sie stark.</p><p>Die Anzahl der Sechsen weicht dabei durchaus weiter ab: Nach $10$ Würfen liegt sie um $1{,}33$ über den erwarteten $1{,}67$, nach $10\,000$ Würfen um $3{,}67$ unter den erwarteten $1\,666{,}67$. Das Gesetz spricht über den Anteil, nicht über die Anzahl.</p>'
+
+  - phase: orientierung
+    titel: 'Schätzen und vorhersagen'
+    text: '<p>Bei vielen Zufallsexperimenten kennt man die Wahrscheinlichkeit nicht, etwa bei einer Reißzwecke, die mit der Spitze nach oben oder auf den Kopf fällt.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Was folgt aus dem Gesetz der großen Zahlen?'
+        knopf: 'Zeigen'
+        text: '<ul><li><strong>Schätzen:</strong> Die relative Häufigkeit einer <strong>langen</strong> Versuchsreihe ist ein guter Schätzwert für die unbekannte Wahrscheinlichkeit.</li><li><strong>Vorhersagen:</strong> Bei $n$ weiteren Durchführungen rechnet man mit <strong>ungefähr</strong> $n\cdot P$ Treffern, nicht genau so vielen.</li><li><strong>Kein Gedächtnis:</strong> Nach fünfmal „Kopf“ ist „Spitze oben“ nicht wahrscheinlicher. Die Wahrscheinlichkeit ist bei jedem Wurf dieselbe, es gleicht sich nichts aus.</li></ul>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Zwei Versuchsreihen'
+    text: '<p>Ein Legostein wird immer wieder geworfen. Gesucht ist die Wahrscheinlichkeit für „Noppen oben“.</p><ul><li>Reihe 1: $40$ Würfe, $13$-mal Noppen oben</li><li>Reihe 2: $1\,500$ Würfe, $594$-mal Noppen oben</li></ul>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Relative Häufigkeiten beider Reihen'
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}h_{40}&=\frac{13}{40}=0{,}325\\ h_{1500}&=\frac{594}{1500}=0{,}396\end{align*}$$'
+      - typ: auswahl
+        frage: 'Welche Reihe liefert den verlässlicheren Schätzwert?'
+        optionen:
+          - 'Reihe 2, weil sie deutlich mehr Würfe umfasst.'
+          - 'Reihe 1, weil weniger Würfe weniger Fehler enthalten.'
+          - 'Beide gleich, weil es dasselbe Experiment ist.'
+        korrekt: 0
+        hinweis: 'Bei wenigen Würfen schwankt die relative Häufigkeit stark.'
+        danach: '<p>Man schätzt $P(\text{Noppen oben})\approx 0{,}396$.</p>'
+      - typ: aufdecken
+        frage: 'Wie oft landet der Stein bei $500$ weiteren Würfen mit den Noppen oben?'
+        knopf: 'Rechnung zeigen'
+        text: '$$500\cdot 0{,}396=198$$<p>Man rechnet mit <strong>ungefähr</strong> $198$ Würfen mit Noppen oben. Die tatsächliche Anzahl wird etwas davon abweichen.</p>'
+
+  # ── Phase C: Mitmachen ─────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Ein Pappbecher'
+    text: '<p>Ein Pappbecher wird immer wieder geworfen. Er landet auf dem Boden, auf der Öffnung oder auf der Seite. Gesucht ist die Wahrscheinlichkeit für „Seite“.</p><ul><li>Reihe 1: $30$ Würfe, $21$-mal Seite</li><li>Reihe 2: $1\,200$ Würfe, $762$-mal Seite</li></ul>'
+    schritte:
+      - typ: eingabe
+        frage: 'Berechne die relative Häufigkeit in Reihe 2: $h_{1200}=\frac{762}{1200}$.'
+        felder:
+          - { label: '$h_{1200}=$', loesung: 0.635, toleranz: 0.001 }
+        hinweis: 'Teile die Anzahl der Treffer durch die Anzahl der Würfe.'
+      - typ: eingabe
+        frage: 'Mit wie vielen Würfen auf die Seite ist bei $400$ weiteren Würfen ungefähr zu rechnen? Nimm den verlässlicheren Schätzwert.'
+        felder:
+          - { label: 'ungefähr', loesung: 254, toleranz: 1, einheit: 'Würfe' }
+        hinweis: 'Der verlässlichere Schätzwert stammt aus Reihe 2. Rechne $400\cdot 0{,}635$.'
+        danach: '$$400\cdot 0{,}635=254$$<p>Mit $h_{30}=0{,}7$ aus der kurzen Reihe kämen $280$ heraus, ein unsicherer Wert.</p>'
+      - typ: auswahl
+        frage: 'Welche Aussage trifft zu?'
+        optionen:
+          - 'Die relative Häufigkeit nach $1\,200$ Würfen liegt mit großer Wahrscheinlichkeit näher an der Wahrscheinlichkeit als die nach $30$ Würfen.'
+          - 'Bei $400$ weiteren Würfen landet der Becher genau $254$-mal auf der Seite.'
+          - 'Nach fünfmal „nicht Seite“ ist „Seite“ beim nächsten Wurf wahrscheinlicher.'
+          - 'Je mehr Würfe, desto kleiner wird die Abweichung der Trefferzahl vom erwarteten Wert.'
+        korrekt: 0
+        hinweis: 'Das Gesetz der großen Zahlen macht eine Aussage über die relative Häufigkeit, nicht über die Anzahl. Und der Becher hat kein Gedächtnis.'
