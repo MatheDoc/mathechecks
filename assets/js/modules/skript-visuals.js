@@ -10,7 +10,7 @@ import { buildRegressionMinimierungFigure, leastSquaresFit, sumSquaredErrors, RE
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js";
 import { berechneTilgungsplan, buildTilgungsplanFigure } from "../visuals/tilgungsplan.js";
-import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinseszins-herleitung.js";
+import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinseszins-herleitung.js?v=20261211-zzh2";
 import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261024-gesamtabsatz";
 import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261025-abschoepfung";
 import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261205-mg-einheiten";

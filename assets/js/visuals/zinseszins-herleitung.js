@@ -1,12 +1,14 @@
 /**
  * Zeitstrahl zur Herleitung der Zinseszinsformel K_n = K_0 · q^n:
- * Kapitalstände je Jahr, Zinsen mit Rechenweg, Zinsfaktor-Bögen je Jahr
+ * Kapitalstände je Jahr, Zinsen mit Rechenweg (Kapital · p/100 als Dezimalzahl), Zinsfaktor-Bögen je Jahr
  * und ein zusammenfassender Bogen über alle n Jahre. Liefert einen SVG-String.
  */
 
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
-const euro = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const euroFormat = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Tausendergruppen mit geschütztem Leerzeichen statt Punkt (Typografie-Konvention der Plattform)
+const euro = { format: (v) => euroFormat.format(v).replace(/\./g, "\u00a0") };
 
 export function formatQ(p) {
     const q = 1 + p / 100;
@@ -27,17 +29,15 @@ function arcDown(x1, x2, y, lift) {
     return `M ${x1} ${y} Q ${m} ${y + lift} ${x2 - 6} ${y}`;
 }
 
-function kapitalTerm(qs, i) {
-    if (i === 0) return `K<tspan dy="3" font-size="7">0</tspan>`;
-    let s = `K<tspan dy="3" font-size="7">0</tspan><tspan dy="-3"> · ${qs}</tspan>`;
-    if (i > 1) s += `<tspan dy="-4" font-size="7">${i}</tspan>`;
-    return s;
+// Zinssatz als Dezimalzahl für den Rechenweg der Zinsen (3 % → 0,03; 2,5 % → 0,025)
+function formatDezimal(p) {
+    return String(Number((p / 100).toFixed(6))).replace(".", ",");
 }
 
 export function buildZinseszinsZeitstrahlSvg({ k0, p, n, zeigeZinsen = true, idPrefix = "zzh" }) {
     const q = 1 + p / 100;
     const qs = formatQ(p);
-    const ps = formatP(p);
+    const pd = formatDezimal(p);
 
     const x0 = 100;
     const xn = 720;
@@ -45,13 +45,12 @@ export function buildZinseszinsZeitstrahlSvg({ k0, p, n, zeigeZinsen = true, idP
 
     const yAxis = 36;
     const yKapital = 84;
-    const yKapTerm = 100;
-    const yZinsArc = 128;
-    const yZinsBetrag = 160;
-    const yZinsRechnung = 175;
-    const yFacArc = zeigeZinsen ? 204 : 128;
+    const yZinsArc = 96;
+    const yZinsBetrag = 128;
+    const yZinsRechnung = 143;
+    const yFacArc = zeigeZinsen ? 172 : 96;
     const yFacLabel = yFacArc + 36;
-    const yBigArc = zeigeZinsen ? 266 : 190;
+    const yBigArc = zeigeZinsen ? 234 : 158;
     const bigLift = 70;
     const height = yBigArc + bigLift + 12;
 
@@ -75,7 +74,6 @@ export function buildZinseszinsZeitstrahlSvg({ k0, p, n, zeigeZinsen = true, idP
         s += `<line x1="${x}" y1="${yAxis - 7}" x2="${x}" y2="${yAxis + 7}" stroke="var(--text)" stroke-width="1.2" opacity=".6"/>`;
         s += `<text x="${x}" y="${yAxis - 13}" font-size="12" text-anchor="middle" fill="var(--text-dim)">${i}</text>`;
         s += `<text x="${x}" y="${yKapital}" font-size="11.5" text-anchor="middle" fill="var(--text)" font-weight="600">${esc(euro.format(ki))} €</text>`;
-        s += `<text x="${x}" y="${yKapTerm}" font-size="10" text-anchor="middle" fill="var(--text-muted)" font-family="${MONO}">${kapitalTerm(qs, i)}</text>`;
     }
 
     // Zinsen-Zeile: Bogen je Jahr, Betrag und Rechenweg
@@ -89,7 +87,7 @@ export function buildZinseszinsZeitstrahlSvg({ k0, p, n, zeigeZinsen = true, idP
             const zi = ki * p / 100;
             s += `<path d="${arcDown(a, b, yZinsArc, 26)}" fill="none" stroke="var(--text-dim)" stroke-width="1.1" marker-end="url(#${ah})"/>`;
             s += `<text x="${m}" y="${yZinsBetrag}" font-size="11.5" text-anchor="middle" fill="var(--text)" font-weight="600">+ ${esc(euro.format(zi))} €</text>`;
-            s += `<text x="${m}" y="${yZinsRechnung}" font-size="9.5" text-anchor="middle" fill="var(--text-muted)" font-family="${MONO}">${esc(euro.format(ki))} · ${ps}/100</text>`;
+            s += `<text x="${m}" y="${yZinsRechnung}" font-size="9.5" text-anchor="middle" fill="var(--text-muted)" font-family="${MONO}">${esc(euro.format(ki))} · ${pd}</text>`;
         }
     }
 

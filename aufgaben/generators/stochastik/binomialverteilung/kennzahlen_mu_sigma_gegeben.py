@@ -55,8 +55,8 @@ class BinomialKennzahlenMuSigmaGegebenGenerator(TaskGenerator):
                             "werden (als ganze Zahl)."
                         ),
                         (
-                            f"Bestimme die Wahrscheinlichkeit, {scenario.success_event_accusative} "
-                            "anzutreffen (in\u00a0% auf eine ganze Zahl gerundet)."
+                            f"Bestimme die Wahrscheinlichkeit für {scenario.success_event_accusative} "
+                            "(in\u00a0% auf eine ganze Zahl gerundet)."
                         ),
                     ],
                     antworten=[

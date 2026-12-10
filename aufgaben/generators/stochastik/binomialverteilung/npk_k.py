@@ -28,11 +28,11 @@ def _build_intro(
         ),
         (
             f"{intro_prefix} Die Stichprobe umfasst {n} {sample_object_plural}. "
-            f"Dabei liegt die Wahrscheinlichkeit, {success_event_accusative} anzutreffen, bei {p_percent}%."
+            f"Dabei liegt die Wahrscheinlichkeit für {success_event_accusative} bei {p_percent}%."
         ),
         (
             f"{intro_prefix} {n} {sample_object_plural} werden zufällig ausgewählt. "
-            f"Für jedes einzelne Element der Stichprobe beträgt die Wahrscheinlichkeit für {success_event_accusative} {p_percent}%."
+            f"Die Wahrscheinlichkeit für {success_event_accusative} beträgt jeweils {p_percent}%."
         ),
     ]
     return rng.choice(variants)

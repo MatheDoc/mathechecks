@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Die Stichprobe umfasst 112 Halbleiter. Dabei liegt die Wahrscheinlichkeit, einen defekten Halbleiter anzutreffen, bei 43 %.",
+    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Die Stichprobe umfasst 112 Halbleiter. Dabei liegt die Wahrscheinlichkeit für einen defekten Halbleiter bei 43 %.",
     "fragen": [
       "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
@@ -13,7 +13,7 @@
   {
     "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. 190 Passagiere werden zufällig ausgewählt. Der Erwartungswert liegt bei $\\mu = 68{,}40$.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, einen Passagier ohne gültigen Fahrschein anzutreffen (in % auf eine ganze Zahl gerundet).",
+      "Bestimme die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein (in % auf eine ganze Zahl gerundet).",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
     ],
     "antworten": [
@@ -46,7 +46,7 @@
   {
     "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. Es werden insgesamt 179 Bewerber betrachtet. Im Durchschnitt sind 44,75 erfolgreiche Bewerber zu erwarten.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, einen erfolgreichen Bewerber anzutreffen (in % auf eine ganze Zahl gerundet).",
+      "Bestimme die Wahrscheinlichkeit für einen erfolgreichen Bewerber (in % auf eine ganze Zahl gerundet).",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
     ],
     "antworten": [
@@ -79,7 +79,7 @@
   {
     "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Für 284 Torschüsse wird im Mittel mit 195,96 Fehlschüsse gerechnet.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, einen Fehlschuss anzutreffen (in % auf eine ganze Zahl gerundet).",
+      "Bestimme die Wahrscheinlichkeit für einen Fehlschuss (in % auf eine ganze Zahl gerundet).",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
     ],
     "antworten": [
@@ -99,9 +99,9 @@
     ]
   },
   {
-    "einleitung": "Ein Restaurant betrachtet Bestellungen vegetarischer Gerichte. Die Stichprobe umfasst 173 Bestellungen. Dabei liegt die Wahrscheinlichkeit, ein vegetarisches Gericht anzutreffen, bei 78 %.",
+    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Die Stichprobe umfasst 173 Bestellungen. Dabei liegt die Wahrscheinlichkeit für eine vegetarische Bestellung bei 78 %.",
     "fragen": [
-      "Bestimme, wie viele vegetarische Gerichte im Durchschnitt zu erwarten sind.",
+      "Bestimme, wie viele vegetarische Bestellungen im Durchschnitt zu erwarten sind.",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
     ],
     "antworten": [
@@ -112,7 +112,7 @@
   {
     "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. Für 196 Pflanzen wird im Mittel mit 54,88 zu trockene Pflanzen gerechnet.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, eine zu trockene Pflanze anzutreffen (in % auf eine ganze Zahl gerundet).",
+      "Bestimme die Wahrscheinlichkeit für eine zu trockene Pflanze (in % auf eine ganze Zahl gerundet).",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
     ],
     "antworten": [
@@ -121,7 +121,7 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. Im betrachteten Modell beträgt die Wahrscheinlichkeit für ein Werkzeug mit Akku 48 %. Der Erwartungswert beträgt $\\mu = 113{,}76$.",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. Im betrachteten Modell beträgt die Wahrscheinlichkeit für ein Werkzeug mit Akku 48 %. Der Erwartungswert beträgt $\\mu = 113{,}76$.",
     "fragen": [
       "Bestimme, wie viele Werkzeuge insgesamt betrachtet werden (als ganze Zahl).",
       "Berechne $\\sigma$ (auf 2 NKS gerundet)."
@@ -132,7 +132,7 @@
     ]
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Die Stichprobe umfasst 163 Computer. Dabei liegt die Wahrscheinlichkeit, einen Computer ohne ausreichenden Virenschutz anzutreffen, bei 59 %.",
+    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Die Stichprobe umfasst 163 Computer. Dabei liegt die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz bei 59 %.",
     "fragen": [
       "Bestimme, wie viele Computer ohne ausreichenden Virenschutz im Durchschnitt zu erwarten sind.",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
@@ -145,7 +145,7 @@
   {
     "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Für 170 Krüge wird im Mittel mit 62,90 Krüge mit Kratzer gerechnet.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, einen Krug mit Kratzer anzutreffen (in % auf eine ganze Zahl gerundet).",
+      "Bestimme die Wahrscheinlichkeit für einen Krug mit Kratzer (in % auf eine ganze Zahl gerundet).",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
     ],
     "antworten": [
@@ -165,7 +165,7 @@
     ]
   },
   {
-    "einleitung": "Ein Versandhändler legt stichprobenartig Gutscheine in Pakete. Es werden 255 Pakete betrachtet. Die Wahrscheinlichkeit für ein Paket mit Gutschein beträgt 45 %.",
+    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Es werden 255 Pakete betrachtet. Die Wahrscheinlichkeit für ein Paket mit Gutschein beträgt 45 %.",
     "fragen": [
       "Bestimme, wie viele Pakete mit Gutschein im Mittel zu erwarten sind.",
       "Berechne $\\sigma$ (auf 2 NKS gerundet)."
@@ -178,7 +178,7 @@
   {
     "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. 185 gedruckte Seiten werden zufällig ausgewählt. Der Erwartungswert liegt bei $\\mu = 94{,}35$.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, eine Seite mit Rechtschreibfehler anzutreffen (in % auf eine ganze Zahl gerundet).",
+      "Bestimme die Wahrscheinlichkeit für eine Seite mit Rechtschreibfehler (in % auf eine ganze Zahl gerundet).",
       "Berechne $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
@@ -187,7 +187,7 @@
     ]
   },
   {
-    "einleitung": "Ein Labor testet Wasserproben auf einen Grenzwert. Im betrachteten Modell beträgt die Wahrscheinlichkeit für eine auffällige Wasserprobe 75 %. Der Erwartungswert beträgt $\\mu = 153{,}00$.",
+    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Im betrachteten Modell beträgt die Wahrscheinlichkeit für eine auffällige Wasserprobe 75 %. Der Erwartungswert beträgt $\\mu = 153{,}00$.",
     "fragen": [
       "Bestimme, wie viele Wasserproben insgesamt betrachtet werden (als ganze Zahl).",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
@@ -198,7 +198,7 @@
     ]
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Die Stichprobe umfasst 199 Serviceanfragen. Dabei liegt die Wahrscheinlichkeit, eine im Erstkontakt gelöste Anfrage anzutreffen, bei 38 %.",
+    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Die Stichprobe umfasst 199 Serviceanfragen. Dabei liegt die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage bei 38 %.",
     "fragen": [
       "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
       "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
@@ -209,9 +209,9 @@
     ]
   },
   {
-    "einleitung": "Eine Schule dokumentiert Anwesenheiten im Mathekurs. 210 Teilnahmen werden zufällig ausgewählt. Der Erwartungswert liegt bei $\\mu = 73{,}50$.",
+    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. 210 Hausaufgaben werden zufällig ausgewählt. Der Erwartungswert liegt bei $\\mu = 73{,}50$.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, eine Anwesenheit anzutreffen (in % auf eine ganze Zahl gerundet).",
+      "Bestimme die Wahrscheinlichkeit für eine unvollständige Hausaufgabe (in % auf eine ganze Zahl gerundet).",
       "Berechne $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [

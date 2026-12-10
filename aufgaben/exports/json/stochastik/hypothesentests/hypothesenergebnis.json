@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 22 % ein Werkzeug mit Akku antrifft. Es wird angenommen, dass der wahre Anteil heute kleiner ist. 121 Werkzeuge werden dafür zufällig ausgewählt und überprüft. Treten höchstens 18 Werkzeuge mit Akku auf, geht man von der neuen Annahme aus - ansonsten bleibt man beim bisherigen Wert.",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für ein Werkzeug mit Akku bei 22 % liegt. Es wird angenommen, dass der wahre Anteil heute kleiner ist. 121 Werkzeuge werden dafür zufällig ausgewählt und überprüft. Werden höchstens 18 Werkzeuge mit Akku festgestellt, geht man von der neuen Annahme aus, ansonsten bleibt man beim bisherigen Wert.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $54$ Werkzeuge mit Akku festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -13,11 +13,11 @@
     ]
   },
   {
-    "einleitung": "Ein Restaurant betrachtet Bestellungen vegetarischer Gerichte. Der bisherige Erfahrungswert sagt: Mit einer Wahrscheinlichkeit von 0,42 tritt ein vegetarisches Gericht auf. Inzwischen wird vermutet, dass dieser Wert gesunken ist. 48 Bestellungen werden dafür zufällig ausgewählt und überprüft. Treten höchstens 16 vegetarische Gerichte auf, geht man von der neuen Annahme aus - ansonsten bleibt man beim bisherigen Wert.",
+    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für eine vegetarische Bestellung 0,42. Inzwischen wird vermutet, dass dieser Wert gesunken ist. 48 Bestellungen werden dafür zufällig ausgewählt und überprüft. Werden höchstens 16 vegetarische Bestellungen festgestellt, geht man von der neuen Annahme aus, ansonsten bleibt man beim bisherigen Wert.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
-      "In der Stichprobe werden $41$ vegetarische Gerichte festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
-      "Es stellt sich heraus, dass die wahre Wahrscheinlichkeit für ein vegetarisches Gericht gleich 0,35 ist. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
+      "In der Stichprobe werden $41$ vegetarische Bestellungen festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
+      "Es stellt sich heraus, dass die wahre Wahrscheinlichkeit für eine vegetarische Bestellung gleich 0,35 ist. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,1419:0,0001}",
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 47 % eine Seite mit Rechtschreibfehler antrifft. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Zur Überprüfung werden 59 gedruckte Seiten stichprobenartig betrachtet. Treten höchstens 23 Seiten mit Rechtschreibfehler auf, geht man von der neuen Annahme aus - ansonsten bleibt man beim bisherigen Wert.",
+    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für eine Seite mit Rechtschreibfehler bei 47 % liegt. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Zur Überprüfung werden 59 gedruckte Seiten stichprobenartig betrachtet. Werden höchstens 23 Seiten mit Rechtschreibfehler festgestellt, geht man von der neuen Annahme aus, ansonsten bleibt man beim bisherigen Wert.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $54$ Seiten mit Rechtschreibfehler festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -39,11 +39,11 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Bisherige Daten belegen eine Wahrscheinlichkeit von 35 % dafür, eine zufriedene Person zu beobachten. Man vermutet, dass die aktuelle Rate darunter liegt. 76 befragte Mitarbeitende werden dafür zufällig ausgewählt und überprüft. Falls höchstens 19 zufriedene Mitarbeitende auftreten, sieht man die Vermutung als bestätigt an.",
+    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Bisherige Daten belegen eine Wahrscheinlichkeit von 35 % für eine zufriedene Person. Man vermutet, dass die aktuelle Rate darunter liegt. 76 befragte Mitarbeitende werden dafür zufällig ausgewählt und überprüft. Falls höchstens 19 zufriedene Mitarbeitende auftreten, sieht man die Vermutung als bestätigt an.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $5$ zufriedene Mitarbeitende festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
-      "Es ist nun bekannt, dass die Wahrscheinlichkeit, eine zufriedene Person anzutreffen, tatsächlich 23 % beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
+      "Es ist nun bekannt, dass die Wahrscheinlichkeit für eine zufriedene Person tatsächlich 23 % beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0412:0,0001}",
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Bisher nahm man an, dass die Wahrscheinlichkeit, einen Passagier ohne gültigen Fahrschein anzutreffen, 53 % beträgt. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Um dies zu prüfen, werden 106 Passagiere zufällig ausgewählt. Werden dabei höchstens 50 Passagiere ohne gültigen Fahrschein festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Bisher nahm man an, dass die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein 53 % beträgt. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Um dies zu prüfen, werden 106 Passagiere zufällig ausgewählt. Werden dabei höchstens 50 Passagiere ohne gültigen Fahrschein festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $36$ Passagiere ohne gültigen Fahrschein festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -65,7 +65,7 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 0,24 ein Werkzeug mit Akku antrifft. Inzwischen wird vermutet, dass dieser Wert gestiegen ist. Zur Überprüfung werden 95 Werkzeuge stichprobenartig betrachtet. Werden dabei mindestens 29 Werkzeuge mit Akku festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für ein Werkzeug mit Akku bei 0,24 liegt. Inzwischen wird vermutet, dass dieser Wert gestiegen ist. Zur Überprüfung werden 95 Werkzeuge stichprobenartig betrachtet. Werden dabei mindestens 29 Werkzeuge mit Akku festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $23$ Werkzeuge mit Akku festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Bisher nahm man an, dass die Wahrscheinlichkeit, eine zufriedene Person anzutreffen, 0,65 beträgt. Inzwischen wird vermutet, dass dieser Wert gestiegen ist. 126 befragte Mitarbeitende werden dafür zufällig ausgewählt und überprüft. Treten in der Stichprobe mindestens 90 zufriedene Mitarbeitende auf, wird die Vermutung als richtig angesehen.",
+    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Bisher nahm man an, dass die Wahrscheinlichkeit für eine zufriedene Person 0,65 beträgt. Inzwischen wird vermutet, dass dieser Wert gestiegen ist. 126 befragte Mitarbeitende werden dafür zufällig ausgewählt und überprüft. Finden sich in der Stichprobe mindestens 90 zufriedene Mitarbeitende, wird die Vermutung als richtig angesehen.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $96$ zufriedene Mitarbeitende festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -91,7 +91,7 @@
     ]
   },
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Der bisherige Erfahrungswert sagt: Mit einer Wahrscheinlichkeit von 49 % tritt einen defekten Halbleiter auf. Man vermutet, dass die aktuelle Rate darüber liegt. Um dies zu prüfen, werden 78 Halbleiter zufällig ausgewählt. Falls mindestens 43 defekte Halbleiter auftreten, sieht man die Vermutung als bestätigt an.",
+    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für einen defekten Halbleiter 49 %. Man vermutet, dass die aktuelle Rate darüber liegt. Um dies zu prüfen, werden 78 Halbleiter zufällig ausgewählt. Falls mindestens 43 defekte Halbleiter auftreten, sieht man die Vermutung als bestätigt an.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $15$ defekte Halbleiter festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. Bisher nahm man an, dass die Wahrscheinlichkeit, eine zu trockene Pflanze anzutreffen, 52 % beträgt. Man vermutet, dass die aktuelle Rate darüber liegt. Um dies zu prüfen, werden 118 Pflanzen zufällig ausgewählt. Werden dabei mindestens 67 zu trockene Pflanzen festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. Bisher nahm man an, dass die Wahrscheinlichkeit für eine zu trockene Pflanze 52 % beträgt. Man vermutet, dass die aktuelle Rate darüber liegt. Um dies zu prüfen, werden 118 Pflanzen zufällig ausgewählt. Werden dabei mindestens 67 zu trockene Pflanzen festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $80$ zu trockene Pflanzen festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 37 % einen defekten Halbleiter antrifft. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Zur Überprüfung werden 114 Halbleiter stichprobenartig betrachtet. Werden dabei höchstens 32 defekte Halbleiter festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für einen defekten Halbleiter bei 37 % liegt. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Zur Überprüfung werden 114 Halbleiter stichprobenartig betrachtet. Werden dabei höchstens 32 defekte Halbleiter festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $21$ defekte Halbleiter festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -130,7 +130,7 @@
     ]
   },
   {
-    "einleitung": "Ein Labor testet Wasserproben auf einen Grenzwert. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 0,24 eine auffällige Wasserprobe antrifft. Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat. Um dies zu prüfen, werden 112 Wasserproben zufällig ausgewählt. Falls mindestens 32 auffällige Wasserproben auftreten, sieht man die Vermutung als bestätigt an.",
+    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für eine auffällige Wasserprobe bei 0,24 liegt. Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat. Um dies zu prüfen, werden 112 Wasserproben zufällig ausgewählt. Falls mindestens 32 auffällige Wasserproben auftreten, sieht man die Vermutung als bestätigt an.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $85$ auffällige Wasserproben festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -143,11 +143,11 @@
     ]
   },
   {
-    "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Erfahrungsgemäß liegt die Wahrscheinlichkeit, einen Krug mit Kratzer zu beobachten, bei 0,17. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. Zur Überprüfung werden 102 Krüge stichprobenartig betrachtet. Treten in der Stichprobe mindestens 24 Krüge mit Kratzer auf, wird die Vermutung als richtig angesehen.",
+    "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Erfahrungsgemäß liegt die Wahrscheinlichkeit für einen Krug mit Kratzer bei 0,17. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. Zur Überprüfung werden 102 Krüge stichprobenartig betrachtet. Finden sich in der Stichprobe mindestens 24 Krüge mit Kratzer, wird die Vermutung als richtig angesehen.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $10$ Krüge mit Kratzer festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
-      "Es ist nun bekannt, dass die Wahrscheinlichkeit, einen Krug mit Kratzer anzutreffen, tatsächlich 0,24 beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
+      "Es ist nun bekannt, dass die Wahrscheinlichkeit für einen Krug mit Kratzer tatsächlich 0,24 beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0565:0,0001}",
@@ -156,7 +156,7 @@
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Der bisherige Erfahrungswert sagt: Mit einer Wahrscheinlichkeit von 0,19 tritt einen gefälschten Turnschuh auf. Es wird angenommen, dass der wahre Anteil heute kleiner ist. Daher werden 85 Turnschuhe zufällig untersucht. Treten in der Stichprobe höchstens 10 gefälschte Turnschuhe auf, wird die Vermutung als richtig angesehen.",
+    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für einen gefälschten Turnschuh 0,19. Es wird angenommen, dass der wahre Anteil heute kleiner ist. Daher werden 85 Turnschuhe zufällig untersucht. Finden sich in der Stichprobe höchstens 10 gefälschte Turnschuhe, wird die Vermutung als richtig angesehen.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $8$ gefälschte Turnschuhe festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -169,11 +169,11 @@
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Bisher nahm man an, dass die Wahrscheinlichkeit, einen gefälschten Turnschuh anzutreffen, 0,17 beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. Um dies zu prüfen, werden 54 Turnschuhe zufällig ausgewählt. Werden dabei mindestens 13 gefälschte Turnschuhe festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Bisher nahm man an, dass die Wahrscheinlichkeit für einen gefälschten Turnschuh 0,17 beträgt. Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte. Um dies zu prüfen, werden 54 Turnschuhe zufällig ausgewählt. Werden dabei mindestens 13 gefälschte Turnschuhe festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $1$ gefälschte Turnschuhe festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
-      "Es ist nun bekannt, dass die Wahrscheinlichkeit, einen gefälschten Turnschuh anzutreffen, tatsächlich 0,29 beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
+      "Es ist nun bekannt, dass die Wahrscheinlichkeit für einen gefälschten Turnschuh tatsächlich 0,29 beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,1170:0,0001}",
@@ -182,11 +182,11 @@
     ]
   },
   {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. Erfahrungsgemäß liegt die Wahrscheinlichkeit, eine angeklickte Empfehlung zu beobachten, bei 25 %. Es wird angenommen, dass der wahre Anteil heute kleiner ist. Um dies zu prüfen, werden 123 angezeigte Empfehlungen zufällig ausgewählt. Werden dabei höchstens 23 angeklickte Empfehlungen festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. Erfahrungsgemäß liegt die Wahrscheinlichkeit für eine angeklickte Empfehlung bei 25 %. Es wird angenommen, dass der wahre Anteil heute kleiner ist. Um dies zu prüfen, werden 123 angezeigte Empfehlungen zufällig ausgewählt. Werden dabei höchstens 23 angeklickte Empfehlungen festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $75$ angeklickte Empfehlungen festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
-      "Es ist nun bekannt, dass die Wahrscheinlichkeit, eine angeklickte Empfehlung anzutreffen, tatsächlich 15 % beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
+      "Es ist nun bekannt, dass die Wahrscheinlichkeit für eine angeklickte Empfehlung tatsächlich 15 % beträgt. Berechne die Wahrscheinlichkeit für den Fehler 2. Art."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0623:0,0001}",
@@ -195,7 +195,7 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,66 dafür, eine zufriedene Person zu beobachten. Es wird angenommen, dass der wahre Anteil heute kleiner ist. Daher werden 45 befragte Mitarbeitende zufällig untersucht. Treten in der Stichprobe höchstens 23 zufriedene Mitarbeitende auf, wird die Vermutung als richtig angesehen.",
+    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,66 für eine zufriedene Person. Es wird angenommen, dass der wahre Anteil heute kleiner ist. Daher werden 45 befragte Mitarbeitende zufällig untersucht. Finden sich in der Stichprobe höchstens 23 zufriedene Mitarbeitende, wird die Vermutung als richtig angesehen.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $29$ zufriedene Mitarbeitende festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -208,7 +208,7 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von 46 % ein Werkzeug mit Akku antrifft. Es wird angenommen, dass der wahre Anteil heute größer ist. Zur Überprüfung werden 124 Werkzeuge stichprobenartig betrachtet. Treten in der Stichprobe mindestens 64 Werkzeuge mit Akku auf, wird die Vermutung als richtig angesehen.",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für ein Werkzeug mit Akku bei 46 % liegt. Es wird angenommen, dass der wahre Anteil heute größer ist. Zur Überprüfung werden 124 Werkzeuge stichprobenartig betrachtet. Finden sich in der Stichprobe mindestens 64 Werkzeuge mit Akku, wird die Vermutung als richtig angesehen.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $37$ Werkzeuge mit Akku festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -221,7 +221,7 @@
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,40 dafür, einen gefälschten Turnschuh zu beobachten. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Um dies zu prüfen, werden 127 Turnschuhe zufällig ausgewählt. Falls höchstens 42 gefälschte Turnschuhe auftreten, sieht man die Vermutung als bestätigt an.",
+    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Bisherige Daten belegen eine Wahrscheinlichkeit von 0,40 für einen gefälschten Turnschuh. Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat. Um dies zu prüfen, werden 127 Turnschuhe zufällig ausgewählt. Falls höchstens 42 gefälschte Turnschuhe auftreten, sieht man die Vermutung als bestätigt an.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $127$ gefälschte Turnschuhe festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -234,7 +234,7 @@
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Bisher nahm man an, dass die Wahrscheinlichkeit, eine Bestellung mit Streuseln anzutreffen, 14 % beträgt. Es wird angenommen, dass der wahre Anteil heute größer ist. 80 Bestellungen werden dafür zufällig ausgewählt und überprüft. Werden dabei mindestens 16 Bestellungen mit Streuseln festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Bisher nahm man an, dass die Wahrscheinlichkeit für eine Bestellung mit Streuseln 14 % beträgt. Es wird angenommen, dass der wahre Anteil heute größer ist. 80 Bestellungen werden dafür zufällig ausgewählt und überprüft. Werden dabei mindestens 16 Bestellungen mit Streuseln festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $5$ Bestellungen mit Streuseln festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",
@@ -247,7 +247,7 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. Erfahrungsgemäß liegt die Wahrscheinlichkeit, ein Werkzeug mit Akku zu beobachten, bei 0,51. Inzwischen wird vermutet, dass dieser Wert gestiegen ist. Daher werden 66 Werkzeuge zufällig untersucht. Falls mindestens 40 Werkzeuge mit Akku auftreten, sieht man die Vermutung als bestätigt an.",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. Erfahrungsgemäß liegt die Wahrscheinlichkeit für ein Werkzeug mit Akku bei 0,51. Inzwischen wird vermutet, dass dieser Wert gestiegen ist. Daher werden 66 Werkzeuge zufällig untersucht. Falls mindestens 40 Werkzeuge mit Akku auftreten, sieht man die Vermutung als bestätigt an.",
     "fragen": [
       "Berechne die Wahrscheinlichkeit für den Fehler 1. Art.",
       "In der Stichprobe werden $49$ Werkzeuge mit Akku festgestellt. Ist von der Null- oder der Gegenhypothese auszugehen?",

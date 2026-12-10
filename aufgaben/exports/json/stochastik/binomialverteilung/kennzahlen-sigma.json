@@ -14,7 +14,7 @@
     "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Im Durchschnitt sind 95,46 Passagiere ohne gültigen Fahrschein zu erwarten. Die Standardabweichung beträgt $\\sigma = 7{,}3765$.",
     "fragen": [
       "Bestimme, wie viele Passagiere insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, einen Passagier ohne gültigen Fahrschein anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=222:0}",
@@ -36,7 +36,7 @@
     "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Im Durchschnitt sind 89,70 Treffer zu erwarten. Die Standardabweichung beträgt $\\sigma = 5{,}6031$.",
     "fragen": [
       "Bestimme, wie viele Freiwürfe insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, einen Treffer anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für einen Treffer (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=138:0}",
@@ -58,7 +58,7 @@
     "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. Für die betrachtete Binomialverteilung gelten $\\mu = 105{,}75$ und $\\sigma = 7{,}4865$.",
     "fragen": [
       "Bestimme, wie viele Prüfungen insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, eine nicht bestandene Prüfung anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für eine nicht bestandene Prüfung (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=225:0}",
@@ -80,7 +80,7 @@
     "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Im Durchschnitt sind 56,00 Fehlschüsse zu erwarten. Die Standardabweichung beträgt $\\sigma = 6{,}6933$.",
     "fragen": [
       "Bestimme, wie viele Torschüsse insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, einen Fehlschuss anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für einen Fehlschuss (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=280:0}",
@@ -99,10 +99,10 @@
     ]
   },
   {
-    "einleitung": "Ein Restaurant betrachtet Bestellungen vegetarischer Gerichte. Der Erwartungswert liegt bei $\\mu = 34{,}73$, die Standardabweichung bei $\\sigma = 5{,}1713$.",
+    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Der Erwartungswert liegt bei $\\mu = 34{,}73$, die Standardabweichung bei $\\sigma = 5{,}1713$.",
     "fragen": [
       "Bestimme, wie viele Bestellungen insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, ein vegetarisches Gericht anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für eine vegetarische Bestellung (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=151:0}",
@@ -121,10 +121,10 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. Der Erwartungswert liegt bei $\\mu = 123{,}95$, die Standardabweichung bei $\\sigma = 6{,}3956$.",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. Der Erwartungswert liegt bei $\\mu = 123{,}95$, die Standardabweichung bei $\\sigma = 6{,}3956$.",
     "fragen": [
       "Bestimme, wie viele Werkzeuge insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, ein Werkzeug mit Akku anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für ein Werkzeug mit Akku (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=185:0}",
@@ -146,7 +146,7 @@
     "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Für die betrachtete Binomialverteilung gelten $\\mu = 70{,}50$ und $\\sigma = 7{,}0250$.",
     "fragen": [
       "Bestimme, wie viele Krüge insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, einen Krug mit Kratzer anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für einen Krug mit Kratzer (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=235:0}",
@@ -165,10 +165,10 @@
     ]
   },
   {
-    "einleitung": "Ein Versandhändler legt stichprobenartig Gutscheine in Pakete. Für die betrachtete Binomialverteilung gelten $\\mu = 150{,}28$ und $\\sigma = 8{,}4932$.",
+    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Für die betrachtete Binomialverteilung gelten $\\mu = 150{,}28$ und $\\sigma = 8{,}4932$.",
     "fragen": [
       "Bestimme, wie viele Pakete insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, ein Paket mit Gutschein anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für ein Paket mit Gutschein (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=289:0}",
@@ -187,10 +187,10 @@
     ]
   },
   {
-    "einleitung": "Ein Labor testet Wasserproben auf einen Grenzwert. Der Erwartungswert liegt bei $\\mu = 109{,}35$, die Standardabweichung bei $\\sigma = 7{,}7552$.",
+    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Der Erwartungswert liegt bei $\\mu = 109{,}35$, die Standardabweichung bei $\\sigma = 7{,}7552$.",
     "fragen": [
       "Bestimme, wie viele Wasserproben insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, eine auffällige Wasserprobe anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme die Wahrscheinlichkeit für eine auffällige Wasserprobe (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=243:0}",
@@ -209,10 +209,10 @@
     ]
   },
   {
-    "einleitung": "Eine Schule dokumentiert Anwesenheiten im Mathekurs. Im Durchschnitt sind 161,33 Anwesenheiten zu erwarten. Die Standardabweichung beträgt $\\sigma = 6{,}5999$.",
+    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. Im Durchschnitt sind 161,33 unvollständige Hausaufgaben zu erwarten. Die Standardabweichung beträgt $\\sigma = 6{,}5999$.",
     "fragen": [
-      "Bestimme, wie viele Teilnahmen insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Wahrscheinlichkeit, eine Anwesenheit anzutreffen (in % auf eine ganze Zahl gerundet)."
+      "Bestimme, wie viele Hausaufgaben insgesamt betrachtet werden (als ganze Zahl).",
+      "Bestimme die Wahrscheinlichkeit für eine unvollständige Hausaufgabe (in % auf eine ganze Zahl gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=221:0}",

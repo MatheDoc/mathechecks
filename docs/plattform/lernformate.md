@@ -209,7 +209,7 @@ Eine Klausur aus der Stoffauswahl, als PDF erzeugt, mit Musterlösung und Selbst
 
 ### Arbeitsblatt (`arbeitsblatt`)
 
-Druckfertiges Blatt zu einem Check für den analogen Unterricht, von der Lehrkraft verteilt, Lösungsblatt getrennt und zuschaltbar. Festes Gerüst aus deterministischen Bausteinen (Kopf, Lernziel, Musterbeispiel, Trainingsaufgabe, Fehler finden, Merkkasten aus den Tipps, Abschlusscheck aus dem Test) und KI-Stellen, die je Check einmal nach festen Regeln erzeugt und durchgesehen werden (Szenario, Verständnisfrage, Infotext, hinführende Aufgaben, Sternchenaufgabe). Erstellen bei Bedarf; das Skript bleibt Quelle. Gerüst, Regeln, Prototyp und offene Fragen: `lernformate/arbeitsblatt.md`.
+Druckfertiges Blatt zu einem Check für den analogen Unterricht, von der Lehrkraft verteilt, Lösungsblatt getrennt und zuschaltbar. Festes Gerüst aus deterministischen Bausteinen (Kopf, Lernziel, Musterbeispiel, Trainingsaufgabe, Fehler finden, Abschlusscheck aus dem Test) und KI-Stellen, die je Check einmal nach festen Regeln erzeugt und durchgesehen werden (Szenario, Verständnisfrage, Infotext, Überblick aus den Tipps, hinführende Aufgaben, Sternchenaufgabe). Erstellen bei Bedarf; das Skript bleibt Quelle. Gerüst, Regeln, Prototyp und offene Fragen: `lernformate/arbeitsblatt.md`.
 
 ## Vorhaben: Meine Checks
 

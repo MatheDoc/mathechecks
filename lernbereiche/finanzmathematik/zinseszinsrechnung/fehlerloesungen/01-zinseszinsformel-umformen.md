@@ -33,4 +33,4 @@ $$
 
 Der Zinssatz beträgt etwa $2{,}83\,\%$.
 
-**Ohne neue Rechnung erkennbar:** Weil beim Zinseszins auch die Zinsen Zinsen bringen, reicht für 25 % in 8 Jahren ein kleinerer Zinssatz als $25\,\%:8$. Die Probe bestätigt das: $4\,000\cdot 1{,}03125^8\approx 5\,116{,}48$ € statt $5\,000$ €.
+**Probe:** Mit dem Zinssatz der fehlerhaften Lösung wächst das Guthaben in 8 Jahren auf $4\,000\cdot 1{,}03125^8\approx 5\,116{,}48$ € statt auf $5\,000$ €. Der Zinssatz ist also zu hoch. Das liegt am Zinseszins: Weil auch die Zinsen Zinsen bringen, reicht für 25 % Zuwachs in 8 Jahren ein kleinerer Zinssatz als $25\,\%:8$.

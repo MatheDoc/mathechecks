@@ -5,10 +5,9 @@
 //                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe
 //   [data-ab-fehler]                   Fehler finden (fehlerloesungen/NN-<sammlung>.html);
 //                                      optional data-zusatz="…" als weiterer Auftrag, data-raum="n" Schreibzeilen
-//   [data-ab-merkkasten]               Merkkasten: Übersicht der Tipps
 //   [data-ab-test="auto"|"i,j"]        Abschlusscheck; auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Einheit, wandert ins Lösungsblatt
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261209-vft";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261211-zzh2";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261208-vft-komma";
 
 const body = document.body;
@@ -246,22 +245,6 @@ async function fehlerFinden(host) {
     loesungen.push({ titel, el: aufloesung });
 }
 
-/* ---- Merkkasten aus den Tipps ---- */
-// Abrufbar ist ein Tipp, dessen Cue sagt, was zu schreiben ist. „Beachte“, „Merkregel“ und reine
-// Schrittnummern („1.“) sind es nicht: Sie erscheinen ausgefüllt.
-// Merkkasten: die Tipps des Checks als Übersicht (Cue | Response), keine Abfrage.
-function merkkasten(host) {
-    const tipps = JSON.parse(document.getElementById("ab-tipps")?.textContent || "[]");
-    const tab = el("table", "ab-merk-tabelle");
-    tipps.forEach((t) => {
-        const tr = el("tr");
-        tr.appendChild(el("th", null, t.cue));
-        tr.appendChild(el("td", null, t.response));
-        tab.appendChild(tr);
-    });
-    host.appendChild(tab);
-}
-
 /* ---- Abschlusscheck ---- */
 async function test(host) {
     const daten = await ladeJson(`/test/${ctx.gebiet}/${ctx.lernbereich}/${ctx.checkId}.json`);
@@ -292,12 +275,88 @@ function textLoesung(block) {
     loesungen.push({ titel: block.dataset.titel || "", el: block });
 }
 
+/* ---- Graphen beschriften ---- */
+// Auf Papier, oft schwarz-weiß gedruckt, sind Linien nur über Farbe nicht zu unterscheiden. Jede benannte
+// Funktionslinie bekommt ihren Namen direkt am Graphen; die Legende entfällt. Standardposition: letzter
+// sichtbarer Punkt der Linie (steigend links darüber, fallend rechts darüber). Abweichend in graph.html je Funktion
+// "beschriftung_x" (x-Stelle) und optional "beschriftung_seite" ("links" | "rechts" | "oben" | "unten" |
+// "rechts_unten" | "links_unten").
+// Punkte in graph.html mit "label" bekommen eine sichtbare Beschriftung (am Bildschirm nur beim Überfahren);
+// Lage über "label_seite" (Standard "rechts") oder abgesetzt mit Pfeil über "ax"/"ay" (Pixel);
+// "ohne_punkt": true zeigt nur die Beschriftung.
+function graphenBeschriften(wurzel) {
+    if (!window.Plotly) return;
+    wurzel.querySelectorAll(".js-plotly-plot").forEach((div) => {
+        if (!div._fullLayout || !Array.isArray(div.data)) return;
+        let vorgaben = [];
+        try { vorgaben = JSON.parse(div.dataset.funktionen || "[]"); } catch { vorgaben = []; }
+        const xr = div._fullLayout.xaxis.range;
+        const yr = div._fullLayout.yaxis.range;
+        const innen = (x, y) => x != null && y != null && x >= xr[0] && x <= xr[1] && y >= yr[0] && y <= yr[1];
+        const anmerkungen = [...(div.layout.annotations || [])];
+        const ausblenden = [];
+        const lagen = {
+            links: { xanchor: "right", yanchor: "bottom", xshift: -2, yshift: 2 },
+            rechts: { xanchor: "left", yanchor: "bottom", xshift: 4, yshift: 2 },
+            oben: { xanchor: "center", yanchor: "bottom", yshift: 6 },
+            unten: { xanchor: "center", yanchor: "top", yshift: -6 },
+            rechts_unten: { xanchor: "left", yanchor: "top", xshift: 4, yshift: -2 },
+            links_unten: { xanchor: "right", yanchor: "top", xshift: -2, yshift: -2 },
+        };
+        let punkte = [];
+        try { punkte = JSON.parse(div.dataset.punkte || "[]"); } catch { punkte = []; }
+        (Array.isArray(punkte) ? punkte : []).filter((pt) => pt.label).forEach((pt) => {
+            const basis = { x: pt.x, y: pt.y, xref: "x", yref: "y", text: pt.label, font: { size: 12, color: "#1a1a2e" } };
+            // Mit "ax"/"ay" (Pixelversatz wie im Warm-Up) steht die Beschriftung abgesetzt, mit Hinweispfeil.
+            anmerkungen.push(pt.ax !== undefined || pt.ay !== undefined
+                ? { ...basis, showarrow: true, arrowhead: 0, arrowwidth: 1, arrowcolor: "#1a1a2e", standoff: 4,
+                    ax: Number(pt.ax || 0), ay: Number(pt.ay || 0) }
+                : { ...basis, showarrow: false, ...(lagen[pt.label_seite || "rechts"] || lagen.rechts) });
+        });
+        div.data.forEach((tr, i) => {
+            if (!tr.name || !String(tr.mode || "").includes("lines") || tr.fill) return;
+            if (tr.showlegend === false) return;
+            const vorgabe = vorgaben.find((f) => f.name === tr.name) || {};
+            let idx = -1;
+            if (vorgabe.beschriftung_x !== undefined) {
+                let best = Infinity;
+                tr.x.forEach((x, k) => {
+                    const d = Math.abs(x - Number(vorgabe.beschriftung_x));
+                    if (d < best && innen(x, tr.y[k])) { best = d; idx = k; }
+                });
+            } else {
+                for (let k = tr.x.length - 1; k >= 0; k--) if (innen(tr.x[k], tr.y[k])) { idx = k; break; }
+            }
+            if (idx < 0) return;
+            // Standard: auf die Seite, von der die Linie nicht kommt (steigend links darüber, fallend rechts darüber)
+            let k0 = idx - 1;
+            while (k0 >= 0 && tr.y[k0] == null) k0--;
+            const faellt = k0 >= 0 && tr.y[idx] < tr.y[k0];
+            const seite = vorgabe.beschriftung_seite || (faellt ? "rechts" : "links");
+            const lage = lagen[seite] || {};
+            anmerkungen.push({
+                x: tr.x[idx], y: tr.y[idx], xref: "x", yref: "y", text: tr.name, showarrow: false,
+                font: { size: 13, color: "#1a1a2e" }, ...lage,
+            });
+            ausblenden.push(i);
+        });
+        // Punkte mit "ohne_punkt": nur Beschriftung (z. B. in einer Fläche), Markierung unsichtbar
+        const pIdx = div.data.findIndex((tr) => tr.name === "Punkte");
+        if (pIdx >= 0 && Array.isArray(punkte) && punkte.some((pt) => pt.ohne_punkt)) {
+            window.Plotly.restyle(div, { "marker.opacity": [punkte.map((pt) => (pt.ohne_punkt ? 0 : 1))] }, [pIdx]);
+        }
+        if (!ausblenden.length && anmerkungen.length === (div.layout.annotations || []).length) return;
+        if (ausblenden.length) window.Plotly.restyle(div, { showlegend: false }, ausblenden);
+        window.Plotly.relayout(div, { annotations: anmerkungen, showlegend: false });
+    });
+}
+
 async function aufbauen() {
     const blatt = document.querySelector(".ab-blatt");
 
     // In Dokumentreihenfolge abarbeiten, damit das Lösungsblatt der Reihenfolge des Blatts folgt.
     const knoten = blatt.querySelectorAll(
-        "[data-ab-beispiel], [data-ab-training], [data-ab-fehler], [data-ab-test], [data-ab-merkkasten], .ab-loesung"
+        "[data-ab-beispiel], [data-ab-training], [data-ab-fehler], [data-ab-test], .ab-loesung"
     );
     for (const k of knoten) {
         try {
@@ -305,7 +364,6 @@ async function aufbauen() {
             else if (k.matches("[data-ab-training]")) await training(k);
             else if (k.matches("[data-ab-fehler]")) await fehlerFinden(k);
             else if (k.matches("[data-ab-test]")) await test(k);
-            else if (k.matches("[data-ab-merkkasten]")) merkkasten(k);
             else textLoesung(k);
         } catch (e) {
             k.appendChild(el("p", "ab-fehlerhinweis", `Konnte nicht geladen werden: ${e.message}`));
@@ -322,17 +380,8 @@ async function aufbauen() {
 
     initSkriptVisuals(document.body);
 
-    // Druck: Legende über das Diagramm, sonst überdeckt sie bei geringer Höhe die x-Achsenbeschriftung.
-    document.querySelectorAll(".graph-auto").forEach((div) => {
-        if (!window.Plotly || !div._fullLayout) return;
-        window.Plotly.relayout(div, {
-            "legend.y": 1,
-            "legend.yanchor": "bottom",
-            "legend.x": 0,
-            "legend.xanchor": "left",
-            "margin.t": (div._fullLayout.margin?.t || 40) + 30,
-        });
-    });
+    // Druck (auch schwarz-weiß): Funktionsnamen direkt an die Graphen statt in eine Legende.
+    graphenBeschriften(document.body); // Blatt und Lösungsblatt
 
     if (window.MathJax?.startup?.promise) {
         await window.MathJax.startup.promise;

@@ -77,4 +77,4 @@ $$
 
 $x_3=3$, $x_2=-1+3=2$, $x_1=6-2-3=1$.
 
-**Ohne Nachrechnen erkennbar:** Die Probe zeigt den Fehler. Setzt man $x_1=-15$, $x_2=16$, $x_3=5$ in die zweite Gleichung ein, ergibt sich $2\cdot(-15)+3\cdot 16+5=23\neq 11$. Die erste Gleichung allein ist erfüllt ($-15+16+5=6$), weil sie unverändert blieb; die Probe muss deshalb mit allen Gleichungen gemacht werden.
+**Probe:** Sie zeigt den Fehler. Mit $x_1=-15$, $x_2=16$, $x_3=5$ ergibt die zweite Gleichung $2\cdot(-15)+3\cdot 16+5=23\neq 11$, die dritte $-15+3\cdot 16+5=38\neq 10$. Nur die erste Gleichung ist erfüllt, $-15+16+5=6$, weil sie unverändert blieb. Deshalb gehört die Probe in alle Gleichungen.

@@ -1,7 +1,6 @@
 ---
 layout: arbeitsblatt
-title: "Kennzahlen kubischer ökonomischer Funktionen berechnen"
-description: "Prototyp Lernformat Arbeitsblatt: Check-Einheit Kennzahlen berechnen."
+title: "Kennzahlen kubischer Funktionen berechnen"
 check_id: analysis__ganzrationale-oekonomische-funktionen__04
 gebiet: analysis
 lernbereich: ganzrationale-oekonomische-funktionen
@@ -12,55 +11,139 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/einheite
 ---
 
 <div class="ab-szenario" markdown="1">
-Die Velotec GmbH stellt Fahrradanhänger her (1 ME = 100 Anhänger, 1 GE = 1 000 €). Auf dem Markt mit vielen Anbietern gilt der Marktpreis $p(x)=32$, die Kapazitätsgrenze liegt bei 13 ME. Für einen patentierten Lastenanhänger ist Velotec dagegen alleinige Anbieterin mit der Preis-Absatz-Funktion $p(x)=-8x+108$. In beiden Fällen gilt die Kostenfunktion
+**Szenario: Velotec.** Die Velotec GmbH stellt Fahrradanhänger her (Menge $x$ in Mengeneinheiten ME, Beträge in Geldeinheiten GE, Preise in GE/ME). Ihre Kosten beschreibt $K(x)=0{,}5x^3-6x^2+30x+48$. Erlös und Gewinn ergeben sich aus der Preis-Absatz-Funktion $p$: $E(x)=p(x)\cdot x$ und $G(x)=E(x)-K(x)$.
+
+<div style="display:flex; gap:6mm; align-items:flex-start">
+<div style="flex:1; min-width:0" markdown="1">
+**Angebotspolypol:** Es gibt viele Anbieter, der Markt gibt den Preis von 32 GE/ME vor. Velotec kann höchstens 13 ME herstellen (**Kapazitätsgrenze**).
 
 $$
-K(x)=0{,}5x^3-6x^2+30x+48.
+\begin{align*}
+E(x)&=32x\\
+G(x)&=-0{,}5x^3+6x^2+2x-48
+\end{align*}
 $$
+
+</div>
+<div style="flex:1; min-width:0" markdown="1">
+**Angebotsmonopol:** Einen patentierten Lastenanhänger bietet nur Velotec an und legt den Preis selbst fest. Je höher der Preis, desto weniger wird gekauft.
+
+$$
+\begin{align*}
+p(x)&=-8x+108\\
+E(x)&=-8x^2+108x\\
+G(x)&=-0{,}5x^3-2x^2+78x-48
+\end{align*}
+$$
+
+</div>
+</div>
+
+<div style="display:flex; gap:6mm; margin-top:-9mm">
+<div style="flex:1; min-width:0">
+{% include graph.html
+   funktionen='[
+    {"name":"E(x)", "term":"32*x", "beschreibung":"Erlösfunktion", "color":"#2ca02c", "beschriftung_x":8, "beschriftung_seite":"links"},
+    {"name":"K(x)", "term":"0.5*x^3-6*x^2+30*x+48", "beschreibung":"Kostenfunktion", "color":"#d62728"},
+    {"name":"G(x)", "term":"-0.5*x^3+6*x^2+2*x-48", "beschreibung":"Gewinnfunktion", "color":"#1f77b4"}
+   ]'
+   punkte='[
+     {"x":3.06,"y":0,"text":"Gewinnschwelle"},
+     {"x":11.63,"y":0,"text":"Gewinngrenze"},
+     {"x":8.16,"y":96.16,"text":"Hochpunkt von G"},
+     {"x":13,"y":416,"text":"maximaler Erlös"}
+   ]'
+   hilfslinien='[
+    {"x":3.06,"y":0,"xLabel":"x<sub>GS</sub>"},
+    {"x":11.63,"y":0,"xLabel":"x<sub>GG</sub>"},
+    {"x":8.16,"y":96.16,"xLabel":"x<sub>Gmax</sub>","yLabel":"G<sub>max</sub>"},
+    {"x":13,"y":416,"yLabel":"E<sub>max</sub>"}
+   ]'
+   xachse="Menge x in ME"
+   yachse="Betrag in GE"
+   xmin=0
+   xmax=14
+   ymin=-100
+   ymax=440
+   xdtick=5
+   ydtick=150
+%}
+</div>
+<div style="flex:1; min-width:0">
+{% include graph.html
+   funktionen='[
+    {"name":"p(x)", "term":"-8*x+108", "beschreibung":"Preis-Absatz-Funktion", "color":"#9467bd", "beschriftung_x":12, "beschriftung_seite":"oben"},
+    {"name":"E(x)", "term":"-8*x^2+108*x", "beschreibung":"Erlösfunktion", "color":"#2ca02c"},
+    {"name":"K(x)", "term":"0.5*x^3-6*x^2+30*x+48", "beschreibung":"Kostenfunktion", "color":"#d62728"},
+    {"name":"G(x)", "term":"-0.5*x^3-2*x^2+78*x-48", "beschreibung":"Gewinnfunktion", "color":"#1f77b4"}
+   ]'
+   punkte='[
+     {"x":0,"y":108,"text":"Höchstpreis"},
+     {"x":13.5,"y":0,"text":"Sättigungsmenge"},
+     {"x":4,"y":104,"text":"Wendepunkt von K"},
+     {"x":6.75,"y":364.5,"text":"Hochpunkt von E"}
+   ]'
+   hilfslinien='[
+    {"x":0,"y":108,"yLabel":"p<sub>H</sub>"},
+    {"x":13.5,"y":0,"xLabel":"s<sub>m</sub>"},
+    {"x":4,"y":104,"xLabel":"x<sub>w</sub>"},
+    {"x":6.75,"y":364.5,"xLabel":"x<sub>Emax</sub>","yLabel":"E<sub>max</sub>"}
+   ]'
+   xachse="Menge x in ME"
+   yachse="Betrag in GE"
+   xmin=0
+   xmax=14
+   ymin=-100
+   ymax=440
+   xdtick=5
+   ydtick=150
+%}
+</div>
+</div>
+
+- $x_{GS}$, $x_{GG}$: **Gewinnschwelle** und **Gewinngrenze**; dazwischen macht Velotec Gewinn.
+- $x_{Gmax}$, $G_{max}$: **gewinnmaximale Menge** und **maximaler Gewinn**; $x_{Emax}$, $E_{max}$: **erlösmaximale Menge** und **maximaler Erlös**.
+- $x_w$: **Übergang vom degressiven zum progressiven Kostenwachstum**; ab hier steigen die Kosten immer schneller.
+- $p_H$: **Höchstpreis**, ab dem niemand mehr kauft; $s_m$: **Sättigungsmenge**, die beim Preis null abgesetzt wird.
 </div>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-Velotec verkauft die Fahrradanhänger im Polypol zum festen Marktpreis und kann höchstens 13 ME herstellen. Bei welcher Menge ist der Erlös am größten? Kreuze an.
+Aus der Kurvendiskussion kennst du besondere Stellen einer Funktion $f$. Verbinde jede mit ihrem Ansatz.
 
-<span class="ab-optionen"><span class="ab-kreuz">bei einer kleinen Menge</span><span class="ab-kreuz">bei einer mittleren Menge</span><span class="ab-kreuz">bei 13 ME</span></span>
-
-Begründe deine Wahl in einem Satz.
-
-<div class="ab-raum" style="--zeilen:2"></div>
+<table class="ab-zuordnung">
+<tr><td>Nullstelle&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;$f'(x)=0$ und $f^{\prime\prime}(x)&gt;0$</td></tr>
+<tr><td>Maximalstelle&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;$x_0$ in $f(x)$ einsetzen</td></tr>
+<tr><td>Minimalstelle&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;$f(x)=0$</td></tr>
+<tr><td>Wendestelle&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;$f'(x)=0$ und $f^{\prime\prime}(x)&lt;0$</td></tr>
+<tr><td>Funktionswert an der Stelle $x_0$&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;$f^{\prime\prime}(x)=0$ und $f^{\prime\prime\prime}(x)\neq 0$</td></tr>
+</table>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Bei 13 ME. Der Preis bleibt gleich, egal wie viel Velotec verkauft. Jeder weitere Anhänger bringt also zusätzlichen Erlös, deshalb ist der Erlös bei der größten herstellbaren Menge am größten.
+| Stelle | Ansatz |
+|---|---|
+| Nullstelle | $f(x)=0$ |
+| Maximalstelle | $f'(x)=0$ und $f^{\prime\prime}(x)<0$ |
+| Minimalstelle | $f'(x)=0$ und $f^{\prime\prime}(x)>0$ |
+| Wendestelle | $f^{\prime\prime}(x)=0$ und $f^{\prime\prime\prime}(x)\neq 0$ |
+| Funktionswert an der Stelle $x_0$ | $x_0$ in $f(x)$ einsetzen |
+
 </div>
 </section>
 
-## Kennzahlen berechnen
-
 <div class="ab-info" markdown="1">
-Ökonomische Kennzahlen sind besondere Stellen oder Werte der Preis-Absatz-, Erlös-, Kosten- und Gewinnfunktion:
-
-| Symbol | Kennzahl | Symbol | Kennzahl |
-|---|---|---|---|
-| $p_H$ | Höchstpreis (Monopol): Preis, ab dem niemand mehr kauft | $x_{GS}$ | Gewinnschwelle: Menge, ab der Gewinn erzielt wird |
-| $s_m$ | Sättigungsmenge (Monopol): Menge, die beim Preis null abgesetzt wird | $x_{GG}$ | Gewinngrenze: Menge, bis zu der Gewinn erzielt wird |
-| $x_{Emax}$ | erlösmaximale Menge | $x_{Gmax}$ | gewinnmaximale Menge |
-| $E_{max}$ | maximaler Erlös | $G_{max}$ | maximaler Gewinn |
-| $K_f$ | Fixkosten: mengenunabhängige Kosten | $p_{max}$ | gewinnmaximaler Preis (Monopol): Preis, zu dem $x_{Gmax}$ abgesetzt wird |
-| $x_w$ | Übergang vom degressiven zum progressiven Kostenwachstum: Menge, ab der die Kosten immer schneller steigen | | |
-
-Aus dem Graphen lassen sich die Kennzahlen nur ungefähr ablesen, genau werden sie mit der Differentialrechnung bestimmt. Der erste Schritt ist immer, die gesuchte Kennzahl einem mathematischen Konzept zuzuordnen:
-
-| mathematisches Konzept | Ansatz | Kennzahlen |
-|---|---|---|
-| $y$-Achsenabschnitt | $f(0)$ berechnen | $p_H$, $K_f$ |
-| Nullstelle | $f(x)=0$ lösen | $s_m$, $x_{GS}$, $x_{GG}$ |
-| Maximalstelle | $f'(x)=0$ lösen, $f^{\prime\prime}(x)<0$ prüfen | $x_{Emax}$ (Monopol), $x_{Gmax}$ |
-| Wendestelle | $f^{\prime\prime}(x)=0$ lösen, $f^{\prime\prime\prime}(x)\neq 0$ prüfen | $x_w$ |
-| Funktionswert | Stelle einsetzen | $E_{max}$, $G_{max}$, $p_{max}$ |
-
-Dabei zählt nur der **ökonomische Definitionsbereich**: Mengen sind nicht negativ, im Polypol höchstens so groß wie die Kapazitätsgrenze, im Monopol höchstens so groß wie die Sättigungsmenge. Im Polypol ist $E'(x)=p$ konstant und nie null; der Erlös ist deshalb an der Kapazitätsgrenze am größten. Jede Antwort gehört mit Einheit in einen Antwortsatz.
+Am Graphen lassen sich die Kennzahlen nur ungefähr ablesen. Genau berechnet man sie mit diesen Ansätzen, denn jede Kennzahl ist eine besondere Stelle oder ein Funktionswert einer der Funktionen $p$, $E$, $K$ oder $G$. So ist die Gewinnschwelle eine Nullstelle von $G$ und der maximale Gewinn der Funktionswert von $G$ an der gewinnmaximalen Menge. Eine Ausnahme ist der Erlös im Polypol: $E'(x)$ ist dort der Marktpreis und nie null. Die Erlösgerade steigt immer, der Erlös ist deshalb an der Kapazitätsgrenze am größten.
 </div>
+
+<section class="ab-ueberblick" markdown="1">
+<h3>Überblick</h3>
+
+1. **Kennzahl zuordnen:** Worum geht es? Zu welcher Funktion gehört die Kennzahl, und ist sie eine Nullstelle, eine Maximalstelle, eine Wendestelle oder ein Funktionswert?
+2. **Ansatz formulieren:** die passende Bedingung aufschreiben und die nötigen Ableitungen bilden.
+3. **Lösen:** Gleichungen dritten Grades wie $G(x)=0$ mit dem Taschenrechner. Es zählen nur Lösungen im **ökonomischen Definitionsbereich**, also Mengen von 0 bis zur Kapazitätsgrenze (Polypol) bzw. bis zur Sättigungsmenge (Monopol).
+4. **Antworten** im Sachzusammenhang, mit Einheit: Mengen in ME, Preise in GE/ME, Erlöse, Kosten und Gewinne in GE.
+</section>
 
 <div class="ab-beispiel" markdown="1">
 <h3>Musterbeispiel</h3>
@@ -70,96 +153,140 @@ Dabei zählt nur der **ökonomische Definitionsbereich**: Mengen sind nicht nega
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Ein Unternehmen stellt Fragen zu seinen Zahlen. Ordne jeder Frage die Kennzahl und den Ansatz zu. Die erste Zeile ist vorgegeben.
+Ein Fahrradhersteller stellt sich die folgenden Fragen. Gib jeweils an, welche Kennzahl gesucht ist und mit welchem Ansatz man sie berechnet. Rechnen musst du nicht.
 
 | Frage | Kennzahl | Ansatz |
 |---|---|---|
-| Ab welcher Menge machen wir Gewinn? | $x_{GS}$ | $G(x)=0$ lösen, erste positive Lösung |
-| Welchen Preis können wir als Monopolist höchstens verlangen? | | |
-| Ab welcher Menge kostet jedes weitere Stück mehr als das vorherige? | | |
+| Ab welcher Menge machen wir Gewinn? | | |
+| Ab welcher Menge steigen die Kosten immer schneller? | | |
 | Wie viel Gewinn ist höchstens möglich? | | |
-| Bei welcher Menge ist unser Erlös im Monopol am größten? | | |
+| Monopol: Ab welchem Preis kauft niemand mehr? | | |
+| Monopol: Wie viel lässt sich höchstens absetzen? | | |
 {: .ab-ausfuelltabelle}
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 | Frage | Kennzahl | Ansatz |
 |---|---|---|
-| Höchster Preis im Monopol | $p_H$ | $p(0)$ berechnen |
-| Kosten steigen immer schneller | $x_w$ | $K^{\prime\prime}(x)=0$ lösen, $K^{\prime\prime\prime}(x)\neq 0$ prüfen |
-| Höchstmöglicher Gewinn | $G_{max}$ | $G'(x)=0$ lösen, $G^{\prime\prime}(x)<0$ prüfen, dann $G(x_{Gmax})$ berechnen |
-| Größter Erlös im Monopol | $x_{Emax}$ | $E'(x)=0$ lösen, $E^{\prime\prime}(x)<0$ prüfen |
+| Ab welcher Menge machen wir Gewinn? | Gewinnschwelle $x_{GS}$ | $G(x)=0$, erste positive Lösung |
+| Ab welcher Menge steigen die Kosten immer schneller? | Übergang degressiv → progressiv $x_w$ | $K^{\prime\prime}(x)=0$ und $K^{\prime\prime\prime}(x)\neq 0$ |
+| Wie viel Gewinn ist höchstens möglich? | maximaler Gewinn $G_{max}$ | $G'(x)=0$ und $G^{\prime\prime}(x)<0$ liefert $x_{Gmax}$, dann $G(x_{Gmax})$ |
+| Monopol: Ab welchem Preis kauft niemand mehr? | Höchstpreis $p_H$ | $p(0)$ |
+| Monopol: Wie viel lässt sich höchstens absetzen? | Sättigungsmenge $s_m$ | $p(x)=0$ |
 
+Beim maximalen Gewinn ist ein Betrag gesucht: Erst wird die Stelle bestimmt, dann der Funktionswert.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Ein Monopolist hat die Gewinnfunktion $G(x)=-x^3+6x^2+15x-40$. Vervollständige die Rechnung.
+Der Marktpreis für Fahrradanhänger sinkt auf 30 GE/ME. Kosten und Kapazitätsgrenze von Velotec bleiben gleich. Damit gilt
+
+$$
+G(x)=-0{,}5x^3+6x^2-48
+$$
+
+Vervollständige die Rechnung. Runde auf zwei Nachkommastellen.
+
+**Gewinnschwelle und Gewinngrenze:**
+
+$$
+-0{,}5x^3+6x^2-48=0 \Rightarrow x_1\approx-2{,}57,\ x_2\approx\luecke[20mm],\ x_3\approx\luecke[20mm]
+$$
+
+**Gewinnmaximale Menge** mit $G'(x)=\luecke[30mm]$ und $G^{\prime\prime}(x)=\luecke[25mm]$:
 
 $$
 \begin{align*}
-G'(x)&=\luecke[5cm]\\
-G^{\prime\prime}(x)&=\luecke[5cm]\\[4pt]
-\text{Notwendige Bedingung: }& G'(x)=0 \Rightarrow x_1=-1,\ x_2=\luecke[2.5cm]\\
-\text{Hinreichende Bedingung: }& G^{\prime\prime}(\luecke[2cm])=\luecke[2.5cm]<0 \text{ (Maximum)}\\[4pt]
-G_{max}&=G(\luecke[2cm])=\luecke[2.5cm]
+\text{Notwendige Bedingung: }& \luecke[30mm]=0 \Rightarrow x_1=\luecke[15mm],\ x_2=\luecke[15mm]\\
+\text{Hinreichende Bedingung: }& G^{\prime\prime}(0)=12>0 \text{ (Minimum)}\\
+& G^{\prime\prime}(\luecke[15mm])=\luecke[15mm]<0 \text{ (Maximum)}
 \end{align*}
 $$
 
-Warum wird $x_1=-1$ nicht weiter untersucht? Formuliere einen Antwortsatz.
+**Maximaler Gewinn:**
 
-<div class="ab-raum" style="--zeilen:2"></div>
+$$
+G(\luecke[15mm])=\luecke[20mm]
+$$
+
+Die Gewinnschwelle liegt bei <span class="ab-luecke"></span> ME, die Gewinngrenze bei <span class="ab-luecke"></span> ME. Die gewinnmaximale Menge beträgt <span class="ab-luecke"></span> ME, der maximale Gewinn <span class="ab-luecke"></span> GE.
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-$G'(x)=-3x^2+12x+15$, $G^{\prime\prime}(x)=-6x+12$, $x_2=5$, $G^{\prime\prime}(5)=-18<0$, $G(5)=-125+150+75-40=60$.
+$G(x)=0$: $x_1\approx-2{,}57$ (fällt weg), $x_2\approx 3{,}33$, $x_3\approx 11{,}24$.
 
-$x_1=-1$ liegt nicht im ökonomischen Definitionsbereich (negative Menge). Die gewinnmaximale Menge beträgt 5 ME, der maximale Gewinn 60 GE.
+$G'(x)=-1{,}5x^2+12x$, $G^{\prime\prime}(x)=-3x+12$. Aus $-1{,}5x^2+12x=0$ folgt $x_1=0$, $x_2=8$; $G^{\prime\prime}(8)=-12<0$ (Maximum).
+
+$G(8)=-0{,}5\cdot 512+6\cdot 64-48=80$.
+
+Die Gewinnschwelle liegt bei 3,33 ME, die Gewinngrenze bei 11,24 ME. Die gewinnmaximale Menge beträgt 8 ME, der maximale Gewinn 80 GE.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Im Polypol ist der Erlös an der Kapazitätsgrenze am größten (Aufgabe 1). Im Monopol bestimmt das Musterbeispiel die erlösmaximale Menge dagegen mit $E'(x)=0$. Erkläre, warum der Erlös dort nicht bis zur Sättigungsmenge immer weiter steigt.
+Bestimme jeweils die erlösmaximale Menge und den maximalen Erlös. Kreuze zuerst an, wie du vorgehst.
 
-<div class="ab-raum" style="--zeilen:3"></div>
+**a)** Ein Unternehmen verkauft auf einem Markt mit vielen Anbietern zum Marktpreis von 45 GE/ME. Seine Kapazitätsgrenze beträgt 20 ME. <span class="ab-optionen"><span class="ab-kreuz">$E'(x)=0$ lösen</span><span class="ab-kreuz">Kapazitätsgrenze</span></span>
+
+<div class="ab-raum" style="--zeilen:2"></div>
+
+**b)** Ein Unternehmen ist alleiniger Anbieter. Es gilt $p(x)=-5x+90$. <span class="ab-optionen"><span class="ab-kreuz">$E'(x)=0$ lösen</span><span class="ab-kreuz">Kapazitätsgrenze</span></span>
+
+<div class="ab-raum" style="--zeilen:4"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
-Im Monopol sinkt der Preis, wenn mehr abgesetzt wird. Bei kleinen Mengen überwiegt die größere Menge, der Erlös steigt; bei großen Mengen überwiegt der sinkende Preis, der Erlös fällt, an der Sättigungsmenge ist er null. $E$ ist eine nach unten geöffnete Parabel mit Hochpunkt, den $E'(x)=0$ liefert. Im Polypol ist $E$ eine steigende Gerade, $E'(x)=32$ ist nie null.
+**a)** Kapazitätsgrenze: $E(x)=45x$ und $E'(x)=45$ wird nie null, die Erlösgerade steigt immer. Erlösmaximale Menge 20 ME, maximaler Erlös $E(20)=45\cdot 20=900$ GE.
+
+**b)** $E'(x)=0$ lösen: $E(x)=(-5x+90)\cdot x=-5x^2+90x$, $E'(x)=-10x+90=0 \Rightarrow x=9$, $E^{\prime\prime}(9)=-10<0$ (Maximum). 9 ME liegt unter der Sättigungsmenge von 18 ME. Erlösmaximale Menge 9 ME, maximaler Erlös $E(9)=-405+810=405$ GE.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-Löse die Aufgaben mit vollständigem Rechenweg.
+Löse die Aufgabe mit vollständigem Rechenweg.
 
-<div data-ab-training="auto" data-raum="3,3,5,2,1,2" data-titel="Aufgabe 5"></div>
+<div data-ab-training="4" data-raum="3,3,4,2,1,2" data-titel="Aufgabe 5"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass das Ergebnis nicht stimmen kann?"></div>
+Löse die Aufgabe mit vollständigem Rechenweg.
+
+<div data-ab-training="13" data-raum="3,3,4,2,3,2" data-titel="Aufgabe 6"></div>
+</section>
+
+<section class="ab-aufgabe" markdown="1">
+<h3>Aufgabe 7</h3>
+
+<div data-ab-fehler data-raum="7" data-titel="Aufgabe 7" data-zusatz="Woran hätte man ohne neue Rechnung erkennen können, dass das Ergebnis nicht stimmen kann?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 7</h3>
+<h3>Aufgabe 8</h3>
 
-Im Polypol des Musterbeispiels sinkt die Kapazitätsgrenze wegen eines Lieferengpasses auf 7 ME. Bestimme die gewinnmaximale Menge und den maximalen Gewinn. Begründe, warum $G'(x)=0$ hier nicht ausreicht.
+Die Druckerei Lettra verkauft Flyer auf einem Markt mit vielen Anbietern zum Marktpreis von 40 GE/ME. Ihre Kapazitätsgrenze beträgt 12 ME. Für die Kosten gilt
 
-<div class="ab-raum" style="--zeilen:5"></div>
+$$
+K(x)=0{,}1x^3-1{,}5x^2+17{,}5x+100
+$$
 
-<div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-Die Hochstelle von $G$ liegt bei $8{,}16$ ME, also hinter der Kapazitätsgrenze, und kann nicht produziert werden. Zwischen $0$ und $8{,}16$ ist $G'(x)>0$, der Gewinn steigt dort. Er ist deshalb an der Kapazitätsgrenze am größten: $x_{Gmax}=7$ ME und $G(7)=-0{,}5\cdot 7^3+6\cdot 7^2+2\cdot 7-48=88{,}5$ GE.
+Bestimme die gewinnmaximale Menge und den maximalen Gewinn. Bis zu welcher Kapazitätsgrenze würde eine Erweiterung der Produktion den maximalen Gewinn noch steigern?
+
+<div class="ab-raum" style="--zeilen:8"></div>
+
+<div class="ab-loesung" data-titel="Aufgabe 8" markdown="1">
+$G(x)=40x-K(x)=-0{,}1x^3+1{,}5x^2+22{,}5x-100$, $G'(x)=-0{,}3x^2+3x+22{,}5$.
+
+$G'(x)=0 \Rightarrow x_1=-5,\ x_2=15$. Beide liegen außerhalb des ökonomischen Definitionsbereichs von 0 bis 12 ME: $-5$ ist negativ, 15 ME kann Lettra nicht herstellen.
+
+Zwischen $-5$ und $15$ ist $G'(x)>0$ (nach unten geöffnete Parabel), z. B. $G'(12)=15{,}3$. Der Gewinn steigt also bis zur Kapazitätsgrenze: Die gewinnmaximale Menge beträgt 12 ME, der maximale Gewinn $G(12)=-172{,}8+216+270-100=213{,}2$ GE.
+
+Erst bei 15 ME hört der Gewinn auf zu steigen ($G^{\prime\prime}(15)=-6<0$, Maximum). Eine Erweiterung lohnt sich bis zu einer Kapazitätsgrenze von 15 ME; darüber steigt der maximale Gewinn nicht mehr.
 </div>
-</section>
-
-<section class="ab-merk" markdown="1">
-<h3>Merkkasten</h3>
-
-<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

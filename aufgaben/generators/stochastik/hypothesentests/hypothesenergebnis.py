@@ -18,11 +18,11 @@ def _p_fmt(p: float, rng: random.Random) -> str:
 
 
 _HISTORISCH = [
-    "Bisher nahm man an, dass die Wahrscheinlichkeit, {success_event_acc} anzutreffen, {p0} beträgt.",
-    "Erfahrungsgemäß liegt die Wahrscheinlichkeit, {success_event_acc} zu beobachten, bei {p0}.",
-    "Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von {p0} {success_event_acc} antrifft.",
-    "Bisherige Daten belegen eine Wahrscheinlichkeit von {p0} dafür, {success_event_acc} zu beobachten.",
-    "Der bisherige Erfahrungswert sagt: Mit einer Wahrscheinlichkeit von {p0} tritt {success_event_acc} auf.",
+    "Bisher nahm man an, dass die Wahrscheinlichkeit für {success_event_acc} {p0} beträgt.",
+    "Erfahrungsgemäß liegt die Wahrscheinlichkeit für {success_event_acc} bei {p0}.",
+    "Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für {success_event_acc} bei {p0} liegt.",
+    "Bisherige Daten belegen eine Wahrscheinlichkeit von {p0} für {success_event_acc}.",
+    "Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für {success_event_acc} {p0}.",
 ]
 
 _VERMUTUNG = {
@@ -52,14 +52,14 @@ _STICHPROBE = [
 _ENTSCHEIDUNG = [
     "Werden dabei {grenze} {k} {success_plural} festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
     "Falls {grenze} {k} {success_plural} auftreten, sieht man die Vermutung als bestätigt an.",
-    "Treten {grenze} {k} {success_plural} auf, geht man von der neuen Annahme aus - ansonsten bleibt man beim bisherigen Wert.",
-    "Treten in der Stichprobe {grenze} {k} {success_plural} auf, wird die Vermutung als richtig angesehen.",
+    "Werden {grenze} {k} {success_plural} festgestellt, geht man von der neuen Annahme aus, ansonsten bleibt man beim bisherigen Wert.",
+    "Finden sich in der Stichprobe {grenze} {k} {success_plural}, wird die Vermutung als richtig angesehen.",
 ]
 
 _GRENZE = {"links": "höchstens", "rechts": "mindestens"}
 
 _ES_IST_BEKANNT = [
-    "Es ist nun bekannt, dass die Wahrscheinlichkeit, {success_event_acc} anzutreffen, tatsächlich {p1} beträgt.",
+    "Es ist nun bekannt, dass die Wahrscheinlichkeit für {success_event_acc} tatsächlich {p1} beträgt.",
     "Es stellt sich heraus, dass die wahre Wahrscheinlichkeit für {success_event_acc} gleich {p1} ist.",
     "Aktuelle Daten zeigen: Die tatsächliche Wahrscheinlichkeit für {success_event_acc} beträgt {p1}.",
     "Inzwischen ist bekannt, dass der wahre Wert der Wahrscheinlichkeit für {success_event_acc} bei {p1} liegt.",

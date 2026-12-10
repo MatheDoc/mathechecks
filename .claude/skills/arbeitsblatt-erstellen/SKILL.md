@@ -11,11 +11,11 @@ Eingabe: Check (Lernbereich und Nummer) und Auftrag.
 
 Verbindlich: `docs/plattform/lernformate/arbeitsblatt.md` (Gerüst, Regeln je Baustein, Schreibraum, Lücken, Lösungsblatt, Umsetzung), `docs/inhalte.md` (u. a. Rundung von Zwischenergebnissen), LaTeX- und Typografie-Konventionen aus `CLAUDE.md`. Anrede „du“.
 
-Vorbilder: die sechs Prototypen in `lernbereiche/*/*/einheiten/` mit ihren `fehlerloesungen/` (mit Szenario: Marktgleichgewicht 01/03, ganzrationale ökonomische Funktionen 04; mit Einstieg: LGS 02, Zinseszins 01; Hypothesentests 02).
+Vorbilder: die sechs Prototypen in `lernbereiche/*/*/einheiten/` mit ihren `fehlerloesungen/` (mit Szenario: Marktgleichgewicht 01/03, ganzrationale ökonomische Funktionen 04; mit Einstieg: LGS 02, Zinseszins 01; Hypothesentests 02). Sie entstanden vor der Rückmeldung vom 2026-12-10 (`docs/plattform/lernformate/arbeitsblatt-feedback.md`); wo sie vom Format-Dokument abweichen, gilt das Format-Dokument.
 
 ## 1. Quellen lesen
 
-- `_data/checks.json`: `Ich kann`, `Tipps` (Merkkasten), `Sammlung`.
+- `_data/checks.json`: `Ich kann`, `Tipps` (Grundlage des Überblicks), `Sammlung`.
 - Skript: Einführung (Leitszenario, Begriffe), Check-Abschnitt (Formulierungen, Denkanstöße, Prüfaussagen, Widgets).
 - Musterbeispiel `beispiele/<NN>-<sammlung>.md` (wird eingebunden; Zahlen nachrechnen, Rundung nach `docs/inhalte.md`).
 - Aufgaben-Export `aufgaben/exports/json/<gebiet>/<lb>/<sammlung>.json`: welche Aufgabe die Auswahlregel trifft (glatteste Ergebnisse, sonst die erste), ihre Teilaufgaben und ob ein Diagramm dabei ist.
@@ -28,15 +28,16 @@ Knapp, inhaltlich, ohne Satz:
 
 - Szenario oder Einstieg (welcher, warum), Verständnisfrage mit Lösung
 - Infotext: Kernpunkte, eingeführte Begriffe und Symbole, ggf. Graph
+- Überblick: die Stichpunkte (allgemeingültig, nichts doppelt zum Infotext)
 - Erarbeitungsaufgabe bzw. Druckvariante eines Widgets (Pflicht, wenn der Check-Abschnitt ein Widget hat)
-- hinführende Aufgaben mit Typ (teilweise gelöst, Selbsterklärung, Darstellungswechsel)
-- gewählte Trainingsaufgabe, Fehlvorstellung für „Fehler finden“, Sternchenaufgabe
+- hinführende Aufgaben mit Typ (teilweise gelöst im Schema des Musterbeispiels, Zuordnung, Darstellungswechsel, ggf. Selbstzeichnen)
+- gewählte Trainingsaufgaben (Index, Progression, bei zwei Varianten je eine), Fehlvorstellung für „Fehler finden“, Sternchenaufgabe
 
 Erst nach Zustimmung weiter.
 
 ## 3. Schreiben
 
-- **Einheit** `lernbereiche/<gebiet>/<lb>/einheiten/<NN>-<sammlung>.md` (Front Matter wie die Vorbilder: `layout: arbeitsblatt`, `title`, `check_id`, `gebiet`, `lernbereich`, `permalink`, `sitemap: false`, `noindex: true`). Nur die KI-Stellen und die Platzhalter (`data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler`, `data-ab-merkkasten`, `data-ab-test="auto"`); Lösungen als `<div class="ab-loesung" data-titel="…">` direkt bei der Aufgabe. Verlinkung entsteht automatisch über `arbeitsblaetter.json`.
+- **Einheit** `lernbereiche/<gebiet>/<lb>/einheiten/<NN>-<sammlung>.md` (Front Matter wie die Vorbilder: `layout: arbeitsblatt`, `title`, `check_id`, `gebiet`, `lernbereich`, `permalink`, `sitemap: false`, `noindex: true`). Nur die KI-Stellen und die Platzhalter (`data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler`, `data-ab-test="auto"`); Überblick als `<section class="ab-ueberblick" markdown="1">` mit `<h3>Überblick</h3>` direkt vor dem Musterbeispiel; Lösungen als `<div class="ab-loesung" data-titel="…">` direkt bei der Aufgabe. Keine Überschrift über Infotext oder Erarbeitung, keine Emojis aus dem Skript. Verlinkung entsteht automatisch über `arbeitsblaetter.json`.
 - **Fehlerlösung** `lernbereiche/<gebiet>/<lb>/fehlerloesungen/<NN>-<sammlung>.md` mit `## Aufgabe`, `## Fehlerhafte Lösung`, `## Auflösung` und `fehlvorstellung:` im Front Matter.
 - **Alle Zahlen per Python**, auch die der Lösungen. Zwischenergebnisse gerundet, aber jede Zeile mit den angegebenen Zahlen nachrechenbar.
 - **Schreibraum** nach der Tabelle im Format-Dokument; Lücken mit `\luecke[Breite]` (5 mm je Zeichen, mindestens 15 mm); Ausfülltabellen mit `{: .ab-ausfuelltabelle}`; `data-raum` für lange Rechnungen.

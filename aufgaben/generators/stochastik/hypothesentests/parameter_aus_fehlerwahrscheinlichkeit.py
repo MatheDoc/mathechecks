@@ -55,20 +55,20 @@ def _entsch(rng: random.Random, side: str, k: int, success_plural: str) -> str:
         return rng.choice([
             f"Werden dabei höchstens ${k}$ {success_plural} festgestellt, wird $H_0$ abgelehnt.",
             f"Die Entscheidungsregel lautet $\\overline{{A}}=\\{{0, 1, \\ldots, {k}\\}}$.",
-            f"Treten höchstens ${k}$ {success_plural} auf, wird $H_0$ verworfen.",
+            f"Finden sich höchstens ${k}$ {success_plural}, wird $H_0$ verworfen.",
         ])
     else:
         return rng.choice([
             f"Werden dabei mindestens ${k}$ {success_plural} festgestellt, wird $H_0$ abgelehnt.",
-            f"Treten mindestens ${k}$ {success_plural} auf, wird $H_0$ verworfen.",
+            f"Finden sich mindestens ${k}$ {success_plural}, wird $H_0$ verworfen.",
         ])
 
 
 _HISTORISCH = [
-    "Bisher nahm man an, dass die Wahrscheinlichkeit, {event_acc} anzutreffen, {p0} beträgt.",
-    "Erfahrungsgemäß liegt die Wahrscheinlichkeit, {event_acc} zu beobachten, bei {p0}.",
-    "Aus früheren Erhebungen ist bekannt, dass man mit einer Wahrscheinlichkeit von {p0} {event_acc} antrifft.",
-    "Der bisherige Erfahrungswert für {event_acc} liegt bei {p0}.",
+    "Bisher nahm man an, dass die Wahrscheinlichkeit für {event_acc} {p0} beträgt.",
+    "Erfahrungsgemäß liegt die Wahrscheinlichkeit für {event_acc} bei {p0}.",
+    "Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für {event_acc} bei {p0} liegt.",
+    "Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für {event_acc} {p0}.",
 ]
 
 _VERMUTUNG_LINKS = [
@@ -90,7 +90,7 @@ _STICHPROBE_N = [
 ]
 
 _P1_BEKANNT = [
-    "Es ist nun bekannt, dass die Wahrscheinlichkeit, {event_acc} anzutreffen, tatsächlich {p1} beträgt.",
+    "Es ist nun bekannt, dass die Wahrscheinlichkeit für {event_acc} tatsächlich {p1} beträgt.",
     "Es stellt sich heraus, dass der wahre Anteil bei {p1} liegt.",
     "Inzwischen ist bekannt, dass die tatsächliche Wahrscheinlichkeit für {event_acc} gleich {p1} ist.",
 ]

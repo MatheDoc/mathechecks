@@ -135,9 +135,10 @@ body {
 
 .ab-inhalt ul, .ab-inhalt ol { margin: 0 0 2.5mm; padding-left: 6mm; }
 
+/* Tabellen immer zentriert (Aufgaben, Musterbeispiel, Fehler finden, Lösungsblatt) */
 .ab-inhalt table {
     border-collapse: collapse;
-    margin: 0 0 3mm;
+    margin: 0 auto 3mm;
 }
 
 .ab-inhalt th, .ab-inhalt td {
@@ -161,6 +162,12 @@ body {
 
 .ab-info { margin: 0 0 3mm; }
 
+/* Infotext nach der Verständnisfrage absetzen: dieselbe dünne Linie wie über den Aufgaben */
+.ab-aufgabe + .ab-info {
+    padding-top: 2.5mm;
+    border-top: 1px solid var(--ab-linie);
+}
+
 /* Eine Aufgabe, die auf eine Seite passt, wird nicht geteilt; längere bricht der Browser trotzdem um. */
 .ab-aufgabe { margin: 5mm 0 3mm; break-inside: avoid; }
 
@@ -177,22 +184,28 @@ body {
     display: block;
     height: var(--ab-folge, 0px);
     margin-bottom: calc(-1 * var(--ab-folge, 0px));
-    /* in Flex-Überschriften (Aufgabe, Merkkasten) eigene Zeile, sonst schiebt die Grundlinie den Text nach unten */
+    /* in Flex-Überschriften (Aufgabe, Überblick) eigene Zeile, sonst schiebt die Grundlinie den Text nach unten */
     flex-basis: 100%;
     align-self: flex-start;
 }
-.ab-aufgabe > h3.ab-ueberleitung, .ab-merk > h3.ab-ueberleitung { flex-wrap: wrap; }
+.ab-aufgabe > h3.ab-ueberleitung, .ab-ueberblick > h3.ab-ueberleitung { flex-wrap: wrap; }
 
 /* Seitenumbrüche: Überschriften nicht vom Inhalt trennen, kleine Bausteine nicht teilen */
-.ab-inhalt h2, .ab-aufgabe > h3, .ab-merk > h3, .ab-beispiel > h3 { break-after: avoid; }
+.ab-inhalt h2, .ab-aufgabe > h3, .ab-ueberblick > h3, .ab-beispiel > h3 { break-after: avoid; }
 .ab-raum, .ab-fehler, .ab-szenario, .ab-inhalt table, .ab-training > p { break-inside: avoid; }
 
-.ab-aufgabe > h3, .ab-merk > h3 {
+.ab-aufgabe > h3, .ab-ueberblick > h3 {
     display: flex;
     gap: 3mm;
     align-items: baseline;
     margin: 0 0 1.5mm;
     font-size: 11pt;
+}
+
+/* Aufgaben vom übrigen Inhalt absetzen: dünne Linie über dem Aufgabenkopf, sonst keine Markierung */
+.ab-aufgabe > h3 {
+    padding-top: 1.5mm;
+    border-top: 1px solid var(--ab-linie);
 }
 
 
@@ -206,6 +219,7 @@ body {
 }
 
 .ab-beispiel > h3 { margin: 0 0 2mm; font-size: 11pt; color: var(--ab-akzent); }
+
 
 .ab-fehler {
     margin: 2mm 0 3mm;
@@ -222,24 +236,15 @@ body {
     font-weight: bold;
 }
 
-.ab-merk {
-    margin: 5mm 0 3mm;
+/* Überblick (Baustein 6b) vor dem Musterbeispiel */
+.ab-ueberblick {
+    margin: 4mm 0;
     padding: 3mm 4mm;
     border: 2px solid var(--ab-text);
     border-radius: 2mm;
     break-inside: avoid;
 }
-
-.ab-merk-tabelle { width: 100%; }
-
-.ab-merk-tabelle { border-collapse: collapse; }
-.ab-merk-tabelle th, .ab-merk-tabelle td {
-    padding: 1mm 2.5mm;
-    border: 1px solid var(--ab-linie);
-    text-align: left;
-    vertical-align: top;
-}
-.ab-merk-tabelle th { width: 42%; font-weight: normal; }
+.ab-ueberblick > :last-child { margin-bottom: 0; }
 
 /* Diagramm einer Trainingsaufgabe (aufgaben/runtime/task-visuals.js) */
 .ab-training-visual { margin: 2mm 0 3mm; break-inside: avoid; }
@@ -265,6 +270,12 @@ body {
     background-size: var(--ab-karo-mass) var(--ab-karo-mass);
     border: 1px solid var(--ab-karo);
 }
+
+/* Zuordnung (Linien ziehen): links rechtsbündig, Mitte frei zum Verbinden, rechts linksbündig */
+.ab-inhalt table.ab-zuordnung { border-collapse: separate; border-spacing: 0 2.5mm; margin: 2mm auto 3mm; }
+.ab-inhalt table.ab-zuordnung td { border: none; padding: 0; }
+.ab-inhalt table.ab-zuordnung td:first-child { text-align: right; }
+.ab-inhalt table.ab-zuordnung td:nth-child(2) { width: 35mm; }
 
 /* Ankreuzen */
 .ab-optionen { display: inline-flex; flex-wrap: wrap; gap: 2mm 7mm; margin-left: 2mm; }
@@ -340,7 +351,7 @@ body {
 .ab-inhalt > .ab-aufgabe .ab-optionen--sc { margin-bottom: 3mm; }
 
 /* Tabellen im Lösungsblatt wie im Blatt */
-.ab-loesungsblatt table { border-collapse: collapse; margin: 0 0 3mm; }
+.ab-loesungsblatt table { border-collapse: collapse; margin: 0 auto 3mm; }
 .ab-loesungsblatt th, .ab-loesungsblatt td {
     padding: 1mm 2.5mm;
     border: 1px solid var(--ab-linie);

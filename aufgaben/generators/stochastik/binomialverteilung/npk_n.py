@@ -51,8 +51,8 @@ def _build_intro(
     p_text = _random_percent_phrase(p)
     variants = [
         f"{intro_prefix} Die Wahrscheinlichkeit für {success_event_accusative} beträgt {p_text}.",
-        f"{intro_prefix} Die Wahrscheinlichkeit, {success_event_accusative} anzutreffen, liegt bei {p_text}.",
-        f"{intro_prefix} Unter den {group_dative_plural} liegt die Wahrscheinlichkeit, {success_event_accusative} anzutreffen, bei {p_text}.",
+        f"{intro_prefix} Die Wahrscheinlichkeit für {success_event_accusative} liegt bei {p_text}.",
+        f"{intro_prefix} Unter den {group_dative_plural} liegt die Wahrscheinlichkeit für {success_event_accusative} bei {p_text}.",
     ]
     return rng.choice(variants)
 

@@ -183,12 +183,6 @@ $0{,}04x+40=400$ liefert $x_A=9000$. Es liegt ein Angebotsüberschuss von $9000$
 </div>
 </section>
 
-<section class="ab-merk" markdown="1">
-<h3>Merkkasten</h3>
-
-<div data-ab-merkkasten></div>
-</section>
-
 <section class="ab-aufgabe" markdown="1">
 <h3>Abschlusscheck</h3>
 

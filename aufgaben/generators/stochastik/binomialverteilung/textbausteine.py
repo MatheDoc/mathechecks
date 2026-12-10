@@ -24,11 +24,11 @@ def sample_probability_intro_variants(
         ),
         (
             f"{scenario.intro_prefix} Die Stichprobe umfasst {n} {scenario.sample_object_plural}. "
-            f"Dabei liegt die Wahrscheinlichkeit, {scenario.success_event_accusative} anzutreffen, bei {p_text}."
+            f"Dabei liegt die Wahrscheinlichkeit für {scenario.success_event_accusative} bei {p_text}."
         ),
         (
             f"{scenario.intro_prefix} {n} {scenario.sample_object_plural} werden zufällig ausgewählt. "
-            f"Für jedes Element der Stichprobe beträgt die Wahrscheinlichkeit für {scenario.success_event_accusative} {p_text}."
+            f"Die Wahrscheinlichkeit für {scenario.success_event_accusative} beträgt jeweils {p_text}."
         ),
     ]
 
@@ -39,7 +39,7 @@ def probability_intro_variants(
 ) -> list[str]:
     return [
         f"{scenario.intro_prefix} Die Wahrscheinlichkeit für {scenario.success_event_accusative} beträgt {p_text}.",
-        f"{scenario.intro_prefix} Die Wahrscheinlichkeit, {scenario.success_event_accusative} anzutreffen, liegt bei {p_text}.",
+        f"{scenario.intro_prefix} Die Wahrscheinlichkeit für {scenario.success_event_accusative} liegt bei {p_text}.",
         f"{scenario.intro_prefix} Im betrachteten Modell beträgt die Wahrscheinlichkeit für {scenario.success_event_accusative} {p_text}.",
     ]
 
@@ -65,7 +65,7 @@ SCENARIOS: list[ScenarioTemplate] = [
         sample_object_plural="Halbleiter",
         group_dative_plural="kontrollierten Halbleitern",
         success_plural="defekte Halbleiter",
-        failure_plural="heile Halbleiter",
+        failure_plural="funktionsfähige Halbleiter",
         success_event_accusative="einen defekten Halbleiter",
         success_genitive_plural="defekten Halbleiter",
     ),
@@ -82,7 +82,7 @@ SCENARIOS: list[ScenarioTemplate] = [
         sample_object_plural="Bestellungen",
         group_dative_plural="betrachteten Bestellungen",
         success_plural="Bestellungen mit Streuseln",
-        failure_plural="Bestellungen ohne Streuseln",
+        failure_plural="Bestellungen ohne Streusel",
         success_event_accusative="eine Bestellung mit Streuseln",
     ),
     ScenarioTemplate(
@@ -138,13 +138,13 @@ SCENARIOS: list[ScenarioTemplate] = [
         success_genitive_plural="zufriedenen Mitarbeitenden",
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Restaurant betrachtet Bestellungen vegetarischer Gerichte.",
+        intro_prefix="Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden.",
         sample_object_plural="Bestellungen",
-        group_dative_plural="kontrollierten Bestellungen",
-        success_plural="vegetarische Gerichte",
-        failure_plural="Gerichte mit Fleisch",
-        success_event_accusative="ein vegetarisches Gericht",
-        success_genitive_plural="vegetarischen Gerichte",
+        group_dative_plural="ausgewerteten Bestellungen",
+        success_plural="vegetarische Bestellungen",
+        failure_plural="Bestellungen mit Fleisch",
+        success_event_accusative="eine vegetarische Bestellung",
+        success_genitive_plural="vegetarischen Bestellungen",
     ),
     ScenarioTemplate(
         intro_prefix="Eine Gärtnerei überprüft Pflanzen auf Trockenstress.",
@@ -156,9 +156,9 @@ SCENARIOS: list[ScenarioTemplate] = [
         success_genitive_plural="zu trockenen Pflanzen",
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden.",
+        intro_prefix="Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden.",
         sample_object_plural="Werkzeuge",
-        group_dative_plural="registrierten Werkzeugen",
+        group_dative_plural="verkauften Werkzeugen",
         success_plural="Werkzeuge mit Akku",
         failure_plural="Werkzeuge mit Kabel",
         success_event_accusative="ein Werkzeug mit Akku",
@@ -189,9 +189,9 @@ SCENARIOS: list[ScenarioTemplate] = [
         success_genitive_plural="angeklickten Empfehlungen",
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Versandhändler legt stichprobenartig Gutscheine in Pakete.",
+        intro_prefix="Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei.",
         sample_object_plural="Pakete",
-        group_dative_plural="kontrollierten Paketen",
+        group_dative_plural="geprüften Paketen",
         success_plural="Pakete mit Gutschein",
         failure_plural="Pakete ohne Gutschein",
         success_event_accusative="ein Paket mit Gutschein",
@@ -205,7 +205,7 @@ SCENARIOS: list[ScenarioTemplate] = [
         success_event_accusative="eine Seite mit Rechtschreibfehler",
     ),
     ScenarioTemplate(
-        intro_prefix="Ein Labor testet Wasserproben auf einen Grenzwert.",
+        intro_prefix="Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten.",
         sample_object_plural="Wasserproben",
         group_dative_plural="analysierten Wasserproben",
         success_plural="auffällige Wasserproben",
@@ -223,11 +223,12 @@ SCENARIOS: list[ScenarioTemplate] = [
         success_genitive_plural="im Erstkontakt gelösten Anfragen",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Schule dokumentiert Anwesenheiten im Mathekurs.",
-        sample_object_plural="Teilnahmen",
-        group_dative_plural="dokumentierten Teilnahmen",
-        success_plural="Anwesenheiten",
-        failure_plural="Fehlzeiten",
-        success_event_accusative="eine Anwesenheit",
+        intro_prefix="Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind.",
+        sample_object_plural="Hausaufgaben",
+        group_dative_plural="kontrollierten Hausaufgaben",
+        success_plural="unvollständige Hausaufgaben",
+        failure_plural="vollständige Hausaufgaben",
+        success_event_accusative="eine unvollständige Hausaufgabe",
+        success_genitive_plural="unvollständigen Hausaufgaben",
     ),
 ]

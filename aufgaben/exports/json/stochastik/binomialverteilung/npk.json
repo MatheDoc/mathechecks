@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Unter den kontrollierten Halbleitern liegt die Wahrscheinlichkeit, einen defekten Halbleiter anzutreffen, bei 44 %.",
+    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Unter den kontrollierten Halbleitern liegt die Wahrscheinlichkeit für einen defekten Halbleiter bei 44 %.",
     "fragen": [
       "Bestimme, wie viele Halbleiter höchstens untersucht werden dürfen, damit die Wahrscheinlichkeit, in der Stichprobe höchstens 71 defekte Halbleiter zu beobachten, mindestens 26 % beträgt."
     ],
@@ -18,7 +18,7 @@
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. 221 Bestellungen werden zufällig ausgewählt. Für jedes einzelne Element der Stichprobe beträgt die Wahrscheinlichkeit für eine Bestellung mit Streuseln 69 %.",
+    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. 221 Bestellungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine Bestellung mit Streuseln beträgt jeweils 69 %.",
     "fragen": [
       "Bestimme den kleinsten Schwellenwert k, sodass die Wahrscheinlichkeit, in der Stichprobe mindestens k Bestellungen mit Streuseln zu beobachten, höchstens 45 % beträgt."
     ],
@@ -45,7 +45,7 @@
     ]
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. 171 Prüfungen werden zufällig ausgewählt. Für jedes einzelne Element der Stichprobe beträgt die Wahrscheinlichkeit für eine nicht bestandene Prüfung 27 %.",
+    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. 171 Prüfungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine nicht bestandene Prüfung beträgt jeweils 27 %.",
     "fragen": [
       "Bestimme den kleinsten Schwellenwert k, sodass die Wahrscheinlichkeit, in der Stichprobe höchstens k nicht bestandene Prüfungen zu beobachten, mindestens 12 % beträgt."
     ],
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Unter den untersuchten Turnschuhen liegt die Wahrscheinlichkeit, einen gefälschten Turnschuh anzutreffen, bei 47 %.",
+    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Unter den untersuchten Turnschuhen liegt die Wahrscheinlichkeit für einen gefälschten Turnschuh bei 47 %.",
     "fragen": [
       "Bestimme, wie viele Turnschuhe höchstens untersucht werden dürfen, sodass die Wahrscheinlichkeit, in der Stichprobe höchstens 131 gefälschte Turnschuhe zu beobachten, mindestens 71 % beträgt."
     ],
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Die Stichprobe umfasst 196 befragte Mitarbeitende. Dabei liegt die Wahrscheinlichkeit, eine zufriedene Person anzutreffen, bei 31 %.",
+    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Die Stichprobe umfasst 196 befragte Mitarbeitende. Dabei liegt die Wahrscheinlichkeit für eine zufriedene Person bei 31 %.",
     "fragen": [
       "Bestimme den kleinsten Wert von k, für den die Wahrscheinlichkeit, in der Stichprobe mindestens k zufriedene Mitarbeitende zu beobachten, höchstens 15 % beträgt."
     ],
@@ -81,9 +81,9 @@
     ]
   },
   {
-    "einleitung": "Ein Restaurant betrachtet Bestellungen vegetarischer Gerichte. Die Wahrscheinlichkeit, ein vegetarisches Gericht anzutreffen, liegt bei 55 %.",
+    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Die Wahrscheinlichkeit für eine vegetarische Bestellung liegt bei 55 %.",
     "fragen": [
-      "Bestimme, wie viele Bestellungen höchstens untersucht werden dürfen, sodass die Wahrscheinlichkeit, in der Stichprobe höchstens 130 vegetarische Gerichte zu beobachten, mindestens 77 % beträgt."
+      "Bestimme, wie viele Bestellungen höchstens untersucht werden dürfen, sodass die Wahrscheinlichkeit, in der Stichprobe höchstens 130 vegetarische Bestellungen zu beobachten, mindestens 77 % beträgt."
     ],
     "antworten": [
       "{1:NUMERICAL:=227:0}"
@@ -99,7 +99,7 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. 283 Werkzeuge werden zufällig ausgewählt. Für jedes einzelne Element der Stichprobe beträgt die Wahrscheinlichkeit für ein Werkzeug mit Akku 29 %.",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. 283 Werkzeuge werden zufällig ausgewählt. Die Wahrscheinlichkeit für ein Werkzeug mit Akku beträgt jeweils 29 %.",
     "fragen": [
       "Bestimme den größten Schwellenwert k, sodass die Wahrscheinlichkeit, in der Stichprobe mindestens k Werkzeuge mit Akku zu beobachten, mindestens 80 % beträgt."
     ],
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Die Wahrscheinlichkeit, einen Computer ohne ausreichenden Virenschutz anzutreffen, liegt bei 45 %.",
+    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz liegt bei 45 %.",
     "fragen": [
       "Bestimme, wie viele Computer höchstens untersucht werden dürfen, sodass die Wahrscheinlichkeit, in der Stichprobe mindestens 95 Computer ohne ausreichenden Virenschutz zu beobachten, höchstens 40 % beträgt."
     ],
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "einleitung": "Ein Versandhändler legt stichprobenartig Gutscheine in Pakete. Die Wahrscheinlichkeit für ein Paket mit Gutschein beträgt 38 %.",
+    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Die Wahrscheinlichkeit für ein Paket mit Gutschein beträgt 38 %.",
     "fragen": [
       "Bestimme, wie viele Pakete höchstens untersucht werden dürfen, damit die Wahrscheinlichkeit, in der Stichprobe höchstens 76 Pakete mit Gutschein zu beobachten, mindestens 16 % beträgt."
     ],
@@ -153,7 +153,7 @@
     ]
   },
   {
-    "einleitung": "Ein Labor testet Wasserproben auf einen Grenzwert. Es werden 166 Wasserproben betrachtet. Die Wahrscheinlichkeit für eine auffällige Wasserprobe beträgt 61 %.",
+    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Es werden 166 Wasserproben betrachtet. Die Wahrscheinlichkeit für eine auffällige Wasserprobe beträgt 61 %.",
     "fragen": [
       "Bestimme den größten Wert von k, für den die Wahrscheinlichkeit, in der Stichprobe mindestens k auffällige Wasserproben zu beobachten, mindestens 82 % beträgt."
     ],
@@ -171,9 +171,9 @@
     ]
   },
   {
-    "einleitung": "Eine Schule dokumentiert Anwesenheiten im Mathekurs. Es werden insgesamt 209 Teilnahmen betrachtet.",
+    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. Es werden insgesamt 209 Hausaufgaben betrachtet.",
     "fragen": [
-      "Bestimme den kleinsten Wert von p für eine Anwesenheit so, dass die Wahrscheinlichkeit, in der Stichprobe mindestens 167 Anwesenheiten zu beobachten, mindestens 69 % beträgt (auf 2 NKS gerundet)."
+      "Bestimme den kleinsten Wert von p für eine unvollständige Hausaufgabe so, dass die Wahrscheinlichkeit, in der Stichprobe mindestens 167 unvollständige Hausaufgaben zu beobachten, mindestens 69 % beträgt (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,81:0}"

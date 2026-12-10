@@ -207,12 +207,12 @@
     }
   },
   {
-    "einleitung": "Ein Restaurant betrachtet Bestellungen vegetarischer Gerichte. 17 Bestellungen werden zufällig ausgewählt. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele vegetarische Gerichte beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. 17 Bestellungen werden zufällig ausgewählt. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele vegetarische Bestellungen beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den kontrollierten Bestellungen sind genau 6 vegetarische Gerichte.",
-      "Von den kontrollierten Bestellungen sind mindestens 8 vegetarische Gerichte.",
-      "Von den kontrollierten Bestellungen sind weniger als 6 vegetarische Gerichte.",
-      "Von den kontrollierten Bestellungen sind mehr als 3 und höchstens 7 vegetarische Gerichte."
+      "Von den ausgewerteten Bestellungen sind genau 6 vegetarische Bestellungen.",
+      "Von den ausgewerteten Bestellungen sind mindestens 8 vegetarische Bestellungen.",
+      "Von den ausgewerteten Bestellungen sind weniger als 6 vegetarische Bestellungen.",
+      "Von den ausgewerteten Bestellungen sind mehr als 3 und höchstens 7 vegetarische Bestellungen."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,19:0,02}",
@@ -253,12 +253,12 @@
     }
   },
   {
-    "einleitung": "Ein Onlineshop prüft, ob Werkzeuge mit Akku ausgeliefert werden. In einer Stichprobe befinden sich 12 Werkzeuge. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Werkzeuge mit Akku beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. In einer Stichprobe befinden sich 12 Werkzeuge. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Werkzeuge mit Akku beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den registrierten Werkzeugen sind genau 4 Werkzeuge mit Akku.",
-      "Von den registrierten Werkzeugen sind mindestens 7 Werkzeuge mit Akku.",
-      "Von den registrierten Werkzeugen sind weniger als 7 Werkzeuge mit Akku.",
-      "Von den registrierten Werkzeugen sind mehr als 4 und höchstens 7 Werkzeuge mit Akku."
+      "Von den verkauften Werkzeugen sind genau 4 Werkzeuge mit Akku.",
+      "Von den verkauften Werkzeugen sind mindestens 7 Werkzeuge mit Akku.",
+      "Von den verkauften Werkzeugen sind weniger als 7 Werkzeuge mit Akku.",
+      "Von den verkauften Werkzeugen sind mehr als 4 und höchstens 7 Werkzeuge mit Akku."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,24:0,02}",
@@ -345,12 +345,12 @@
     }
   },
   {
-    "einleitung": "Ein Versandhändler legt stichprobenartig Gutscheine in Pakete. In einer Stichprobe befinden sich 15 Pakete. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Pakete mit Gutschein beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. In einer Stichprobe befinden sich 15 Pakete. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Pakete mit Gutschein beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den kontrollierten Paketen sind genau 2 Pakete mit Gutschein.",
-      "Von den kontrollierten Paketen sind mindestens 3 Pakete mit Gutschein.",
-      "Von den kontrollierten Paketen sind weniger als 5 Pakete mit Gutschein.",
-      "Von den kontrollierten Paketen sind mehr als 2 und höchstens 4 Pakete mit Gutschein."
+      "Von den geprüften Paketen sind genau 2 Pakete mit Gutschein.",
+      "Von den geprüften Paketen sind mindestens 3 Pakete mit Gutschein.",
+      "Von den geprüften Paketen sind weniger als 5 Pakete mit Gutschein.",
+      "Von den geprüften Paketen sind mehr als 2 und höchstens 4 Pakete mit Gutschein."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,16:0,02}",
@@ -391,7 +391,7 @@
     }
   },
   {
-    "einleitung": "Ein Labor testet Wasserproben auf einen Grenzwert. Es werden 17 Wasserproben betrachtet. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele auffällige Wasserproben beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Es werden 17 Wasserproben betrachtet. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele auffällige Wasserproben beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
       "Von den analysierten Wasserproben sind genau 4 auffällige Wasserproben.",
       "Von den analysierten Wasserproben sind mindestens 4 auffällige Wasserproben.",
@@ -437,12 +437,12 @@
     }
   },
   {
-    "einleitung": "Eine Schule dokumentiert Anwesenheiten im Mathekurs. Es werden 15 Teilnahmen betrachtet. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Anwesenheiten beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. Es werden 15 Hausaufgaben betrachtet. Das Histogramm zeigt die kumulierte Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele unvollständige Hausaufgaben beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den dokumentierten Teilnahmen sind genau 3 Anwesenheiten.",
-      "Von den dokumentierten Teilnahmen sind mindestens 2 Anwesenheiten.",
-      "Von den dokumentierten Teilnahmen sind weniger als 4 Anwesenheiten.",
-      "Von den dokumentierten Teilnahmen sind mehr als 3 und höchstens 6 Anwesenheiten."
+      "Von den kontrollierten Hausaufgaben sind genau 3 unvollständige Hausaufgaben.",
+      "Von den kontrollierten Hausaufgaben sind mindestens 2 unvollständige Hausaufgaben.",
+      "Von den kontrollierten Hausaufgaben sind weniger als 4 unvollständige Hausaufgaben.",
+      "Von den kontrollierten Hausaufgaben sind mehr als 3 und höchstens 6 unvollständige Hausaufgaben."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,25:0,02}",

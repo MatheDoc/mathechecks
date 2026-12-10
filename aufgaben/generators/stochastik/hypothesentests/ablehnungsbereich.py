@@ -21,11 +21,11 @@ def _alpha_pct(alpha_req: float) -> str:
 
 
 _HISTORISCH = [
-    "Bisher nahm man an, dass die Wahrscheinlichkeit, {acc} anzutreffen, {p0} beträgt.",
-    "Erfahrungsgemäß liegt die Wahrscheinlichkeit, {acc} zu beobachten, bei {p0}.",
-    "Aus früheren Erhebungen ist bekannt, dass mit einer Wahrscheinlichkeit von {p0} {acc} auftritt.",
-    "Bisherige Daten belegen eine Wahrscheinlichkeit von {p0} dafür, {acc} zu beobachten.",
-    "Der bisherige Erfahrungswert sagt: Mit einer Wahrscheinlichkeit von {p0} tritt {acc} auf.",
+    "Bisher nahm man an, dass die Wahrscheinlichkeit für {acc} {p0} beträgt.",
+    "Erfahrungsgemäß liegt die Wahrscheinlichkeit für {acc} bei {p0}.",
+    "Aus früheren Erhebungen ist bekannt, dass die Wahrscheinlichkeit für {acc} {p0} beträgt.",
+    "Bisherige Daten belegen eine Wahrscheinlichkeit von {p0} für {acc}.",
+    "Nach bisheriger Erfahrung beträgt die Wahrscheinlichkeit für {acc} {p0}.",
 ]
 
 _VERMUTUNG = {
@@ -83,8 +83,8 @@ class AblehnungsbereichGenerator(TaskGenerator):
 
             lower, upper = (0, k) if side == "links" else (k, case.n)
             answer = (
-                f"Der Ablehnungsbereich lautet: "
-                f"[ {numerical(lower, tolerance=0, decimals=0)}, \u2026 , {numerical(upper, tolerance=0, decimals=0)} ]."
+                f"Der Ablehnungsbereich lautet: $ \\overline{{A}}=\\lbrace $ "
+                f"{numerical(lower, tolerance=0, decimals=0)}$ ,\\ldots, $ {numerical(upper, tolerance=0, decimals=0)}$ \\rbrace $."
             )
 
             tasks.append(Task(

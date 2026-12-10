@@ -1,7 +1,6 @@
 ---
 layout: arbeitsblatt
-title: "Gauß-Algorithmus: LGS mit drei Unbekannten lösen"
-description: "Prototyp Lernformat Arbeitsblatt: Check-Einheit Gauß-Algorithmus."
+title: "Ein LGS mit drei Unbekannten lösen"
 check_id: lineare-algebra__lineare-gleichungssysteme__02
 gebiet: lineare-algebra
 lernbereich: lineare-gleichungssysteme
@@ -12,64 +11,63 @@ permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/einheiten/02-
 ---
 
 <div class="ab-szenario" markdown="1">
-Ein **lineares Gleichungssystem** (kurz LGS) besteht aus mehreren linearen Gleichungen, die alle zugleich erfüllt sein sollen. Die Gleichungen werden mit römischen Ziffern I, II, III … bezeichnet. Ein LGS mit zwei Gleichungen und zwei Unbekannten kannst du schon lösen, zum Beispiel mit dem Additionsverfahren: Du addierst die Gleichungen so, dass eine Unbekannte wegfällt.
+Ein lineares Gleichungssystem (kurz LGS) mit zwei Unbekannten löst du zum Beispiel mit dem Additionsverfahren:
 
 $$
 \begin{align*}
-\text{I:}\quad 2x + y &= 13 \\
-\text{II:}\quad 3x - y &= 7
+I:\quad 2x + y &= 13 \\
+II:\quad 3x - y &= 7
 \end{align*}
-\qquad\xrightarrow{\ \text{I}+\text{II}\ }\qquad 5x = 20
+\qquad\xrightarrow{\ I+II\ }\qquad 5x = 20
 $$
 
-Also ist $x=4$, und aus Gleichung I folgt $y=5$. Auf diesem Blatt lernst du, LGS mit drei Gleichungen und drei Unbekannten zu lösen. Dafür wird das Additionsverfahren zu einem festen Schema erweitert, dem Gauß-Algorithmus.
+Beim Addieren fällt $y$ heraus. Aus $5x=20$ folgt $x=4$, Einsetzen in $I$ liefert $y=5$. Ein LGS mit drei Unbekannten $x_1$, $x_2$, $x_3$ hat drei Gleichungen $I$, $II$, $III$. Hier entfernt ein Additionsschritt eine Unbekannte nur aus einer Gleichung; erst mehrere Schritte nacheinander führen auf eine Gleichung mit nur einer Unbekannten.
 </div>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-Beim Additionsverfahren formst du die Gleichungen um. Welche Umformungen darfst du auf ein LGS anwenden, ohne dass sich seine Lösung ändert? Kreuze alle passenden an.
+Welche Umformungen verändern die Lösungsmenge eines LGS nicht? Kreuze alle passenden an.
 
-<div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">Zwei Gleichungen vertauschen.</span><span class="ab-kreuz">Eine Gleichung mit $3$ multiplizieren.</span><span class="ab-kreuz">Eine Gleichung mit $0$ multiplizieren.</span><span class="ab-kreuz">Zu Gleichung II das $(-2)$-Fache von Gleichung I addieren.</span><span class="ab-kreuz">Gleichung II durch das Produkt aus Gleichung I und Gleichung II ersetzen.</span></div>
-
-Begründe bei einer Umformung, die du nicht angekreuzt hast, warum sie nicht erlaubt ist.
-
-<div class="ab-raum" style="--zeilen:2"></div>
+<div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">zwei Gleichungen vertauschen</span><span class="ab-kreuz">eine Gleichung mit $3$ multiplizieren</span><span class="ab-kreuz">eine Gleichung mit $0$ multiplizieren</span><span class="ab-kreuz">das Doppelte einer Gleichung von einer anderen subtrahieren</span><span class="ab-kreuz">auf der linken Seite einer Gleichung $2$ addieren</span><span class="ab-kreuz">eine Gleichung streichen</span></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Erlaubt sind: Vertauschen, Multiplizieren mit $3$, Addieren des $(-2)$-Fachen von Gleichung I.
+Die Lösungsmenge bleibt gleich beim Vertauschen zweier Gleichungen, beim Multiplizieren einer Gleichung mit $3$ und beim Subtrahieren des Doppelten einer Gleichung von einer anderen. Diese Umformungen lassen sich rückgängig machen.
 
-Nicht erlaubt: Multiplizieren mit $0$ macht aus der Gleichung $0=0$. Die Information geht verloren und lässt sich nicht zurückgewinnen, das LGS hat dann mehr Lösungen. Das Produkt zweier Gleichungen ist keine lineare Gleichung mehr (es entstehen Produkte von Unbekannten).
+Nicht erlaubt: Mit $0$ multipliziert wird aus der Gleichung $0=0$, ihre Information geht verloren. Wer nur auf einer Seite $2$ addiert, erhält eine andere Gleichung. Wer eine Gleichung streicht, verliert eine Bedingung; die Lösungsmenge kann größer werden.
 </div>
 </section>
 
-## Der Gauß-Algorithmus
-
 <div class="ab-info" markdown="1">
-Der Gauß-Algorithmus funktioniert für beliebig viele Gleichungen und Unbekannte. Man lässt die Unbekannten und Rechenzeichen weg und schreibt die Koeffizienten konsequent untereinander, die rechten Seiten hinter einen Strich. So entsteht die **erweiterte Koeffizientenmatrix**:
+Der **Gauß-Algorithmus** setzt das Additionsverfahren systematisch fort. Man notiert nur die Koeffizienten, sauber untereinander, und rechts vom Strich die rechten Seiten. Fehlt eine Unbekannte, steht an ihrer Stelle eine $0$. So entsteht die **erweiterte Koeffizientenmatrix**, jede ihrer Zeilen steht für eine Gleichung:
 
 $$
-\begin{align*}
-x_1 + 2x_2 + 3x_3 &= 6 \\
-2x_1 + 3x_2 + x_3 &= 6 \\
-3x_1 + x_2 + 2x_3 &= 6
-\end{align*}
+\begin{alignat*}{4}
+x_1 &{}-{}& 2x_2 &{}+{}& x_3 &{}={}& 4 \\
+3x_1 &{}+{}& x_2 & & &{}={}& 7 \\
+2x_1 & & &{}+{}& 5x_3 &{}={}& 1
+\end{alignat*}
 \qquad\longrightarrow\qquad
 \begin{pmatrix}
-1 & 2 & 3 & | & 6\\
-2 & 3 & 1 & | & 6\\
-3 & 1 & 2 & | & 6
+1 & -2 & 1 & | & 4\\
+3 & 1 & 0 & | & 7\\
+2 & 0 & 5 & | & 1
 \end{pmatrix}
 $$
 
-Diese Matrix wird mit **elementaren Zeilenumformungen** in die **obere Dreiecksform** gebracht, in der alle Elemente unterhalb der Diagonalen null sind:
-
-- Vertauschen zweier Zeilen
-- Multiplizieren einer Zeile mit einem von null verschiedenen Faktor
-- Addieren oder Subtrahieren eines Vielfachen einer Zeile zu einer anderen Zeile
-
-Sie ändern die Lösungsmenge nicht, denn jede lässt sich durch eine entsprechende Umformung rückgängig machen. In der Dreiecksform enthält die letzte Zeile nur noch eine Unbekannte. Beim **Rückwärtseinsetzen** werden die Zeilen von unten nach oben gelöst. Setzt man die Umformungen nach oben fort, bis auf der Diagonalen Einsen und sonst nur Nullen stehen (**Diagonalform**), steht die Lösung direkt rechts vom Strich.
+Die erlaubten Umformungen aus Aufgabe 1 heißen **elementare Zeilenumformungen**: zwei Zeilen vertauschen, eine Zeile mit einer Zahl ungleich $0$ multiplizieren, ein Vielfaches einer Zeile zu einer anderen addieren. Mit ihnen bringt man die Matrix in **obere Dreiecksform**: Unterhalb der Diagonalen stehen nur Nullen. Dann enthält die letzte Zeile nur noch $x_3$, und die Zeilen lassen sich von unten nach oben lösen (**Rückwärtseinsetzen**).
 </div>
+
+<section class="ab-ueberblick" markdown="1">
+<h3>Überblick</h3>
+
+1. Das LGS als erweiterte Koeffizientenmatrix schreiben.
+2. Erste Spalte: unter Zeile $I$ Nullen erzeugen, mit Vielfachen von Zeile $I$.
+3. Zweite Spalte: unter Zeile $II$ eine Null erzeugen, mit einem Vielfachen von Zeile $II$.
+4. Jede Umformung notieren, z. B. $II-4\cdot I$; sie wirkt auf die ganze Zeile, auch rechts vom Strich.
+5. Rückwärtseinsetzen: $x_3$ aus Zeile $III$, dann $x_2$ aus Zeile $II$, dann $x_1$ aus Zeile $I$.
+6. Probe in allen drei Ausgangsgleichungen.
+</section>
 
 <div class="ab-beispiel" markdown="1">
 <h3>Musterbeispiel</h3>
@@ -79,25 +77,21 @@ Sie ändern die Lösungsmenge nicht, denn jede lässt sich durch eine entspreche
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Im Musterbeispiel wird im zweiten Schritt $III-10\cdot II$ gerechnet. Erkläre, wie man auf den Faktor $10$ kommt und was mit diesem Schritt erreicht wird.
+Löse das LGS mit dem Gauß-Algorithmus. Ergänze dazu die fehlenden Einträge und Umformungen.
 
-<div class="ab-raum" style="--zeilen:3"></div>
-
-<div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-In Zeile III steht in der zweiten Spalte $-20$, in Zeile II $-2$. Wegen $-20-10\cdot(-2)=0$ wird der Eintrag mit dem Faktor $10$ zu null. Damit ist die obere Dreiecksform erreicht: Die letzte Zeile enthält nur noch $x_3$.
-</div>
-</section>
-
-<section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 3</h3>
-
-Löse das LGS aus dem Infotext. Führe die rechts notierten Zeilenumformungen aus und ergänze die fehlenden Einträge.
+$$
+\begin{align*}
+x_1 + x_2 + 2x_3 &= 7 \\
+2x_1 + 3x_2 + x_3 &= 4 \\
+3x_1 + x_2 + 4x_3 &= 17
+\end{align*}
+$$
 
 $$
 \begin{pmatrix}
-1 & 2 & 3 & | & 6\\
-2 & 3 & 1 & | & 6\\
-3 & 1 & 2 & | & 6
+1 & 1 & 2 & | & 7\\
+2 & 3 & 1 & | & 4\\
+3 & 1 & 4 & | & 17
 \end{pmatrix}
 \quad
 \begin{matrix}
@@ -109,107 +103,131 @@ $$
 
 $$
 \begin{pmatrix}
-1 & 2 & 3 & | & 6\\
-0 & -1 & -5 & | & -6\\
+1 & 1 & 2 & | & 7\\
+0 & 1 & \luecke[15mm] & | & \luecke[15mm]\\
 0 & \luecke[15mm] & \luecke[15mm] & | & \luecke[15mm]
 \end{pmatrix}
 \quad
 \begin{matrix}
 \\
 \\
-III-5\cdot II
+III+\luecke[15mm]\cdot II
 \end{matrix}
 $$
 
 $$
 \begin{pmatrix}
-1 & 2 & 3 & | & 6\\
-0 & -1 & -5 & | & -6\\
+1 & 1 & 2 & | & 7\\
+0 & 1 & -3 & | & -10\\
 0 & 0 & \luecke[15mm] & | & \luecke[15mm]
+\end{pmatrix}
+\quad
+\begin{matrix}
+\\
+\\
+\phantom{III+2\cdot II}
+\end{matrix}
+$$
+
+Rückwärtseinsetzen:
+
+$$
+\begin{alignat*}{2}
+III:\quad & -8x_3=\luecke[15mm] &&\Rightarrow\ x_3=\luecke[15mm]\\[1mm]
+II:\quad  & x_2-3\cdot\luecke[15mm]=-10 &&\Rightarrow\ x_2=\luecke[15mm]\\[1mm]
+I:\quad   & x_1+(\luecke[15mm])+2\cdot\luecke[15mm]=7 &&\Rightarrow\ x_1=\luecke[15mm]
+\end{alignat*}
+$$
+
+Mache die Probe in allen drei Ausgangsgleichungen.
+
+<div class="ab-raum" style="--zeilen:2"></div>
+
+<div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
+$$
+\begin{pmatrix}
+1 & 1 & 2 & | & 7\\
+0 & 1 & -3 & | & -10\\
+0 & -2 & -2 & | & -4
+\end{pmatrix}
+\xrightarrow{III+2\cdot II}
+\begin{pmatrix}
+1 & 1 & 2 & | & 7\\
+0 & 1 & -3 & | & -10\\
+0 & 0 & -8 & | & -24
 \end{pmatrix}
 $$
 
-Bestimme die Lösung durch Rückwärtseinsetzen.
+$-8x_3=-24$, also $x_3=3$. Aus $x_2-3\cdot 3=-10$ folgt $x_2=-1$, aus $x_1+(-1)+2\cdot 3=7$ folgt $x_1=2$.
 
-<div class="ab-raum" style="--zeilen:3"></div>
-
-<div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-Zweite Matrix, Zeile III: $(0\;\; -5\;\; -7\mid -12)$. Dritte Matrix, Zeile III: $(0\;\; 0\;\; 18\mid 18)$.
-
-$18x_3=18$, also $x_3=1$. Aus $-x_2-5\cdot 1=-6$ folgt $x_2=1$, aus $x_1+2\cdot 1+3\cdot 1=6$ folgt $x_1=1$.
+Probe: $2-1+6=7$, $\ 4-3+3=4$, $\ 6-1+12=17$.
 </div>
+</section>
+
+<section class="ab-aufgabe" markdown="1">
+<h3>Aufgabe 3</h3>
+
+Schreibe den vollständigen Rechenweg auf.
+
+<div data-ab-training="6" data-raum="12" data-titel="Aufgabe 3"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Verwende den Gauß-Algorithmus und schreibe den vollständigen Rechenweg auf.
+Schreibe den vollständigen Rechenweg auf. Hier steht vor $x_1$ in der ersten Gleichung keine $1$. Damit keine Brüche entstehen, darfst du auch die Zeile, die du umformst, mit einer Zahl multiplizieren, z. B. $2\cdot II-3\cdot I$.
 
-<div data-ab-training="6" data-raum="12" data-titel="Aufgabe 4"></div>
+<div data-ab-training="5" data-raum="12" data-titel="Aufgabe 4"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-Hier hat keine Gleichung den Koeffizienten $1$ vor $x_1$. Damit keine Brüche entstehen, ziehst du Vielfache beider Zeilen voneinander ab, z. B. $5\cdot II-2\cdot I$.
-
-<div data-ab-training="0" data-raum="12" data-titel="Aufgabe 5"></div>
-</section>
-
-<section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6</h3>
-
-<div data-ab-fehler data-raum="10" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Nachrechnen der Umformungen erkennen können, dass die Lösung falsch ist?"></div>
+<div data-ab-fehler data-raum="10" data-titel="Aufgabe 5" data-zusatz="Mache mit der fehlerhaften Lösung die Probe in allen drei Gleichungen. Was zeigt sie?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 7</h3>
+<h3>Aufgabe 6</h3>
 
-Gegeben ist das LGS
+In der ersten Gleichung des folgenden LGS fehlt die Unbekannte $x_1$.
 
 $$
 \begin{align*}
-x_2 + 2x_3 &= 7 \\
-x_1 + 2x_2 + x_3 &= 8 \\
-2x_1 + 3x_2 + x_3 &= 13
+x_2 + 4x_3 &= 2 \\
+x_1 + x_2 + 2x_3 &= 3 \\
+2x_1 + 3x_2 + x_3 &= 1
 \end{align*}
 $$
 
-Warum lässt sich die erste Spalte hier nicht wie gewohnt räumen? Welche Umformung hilft? Löse das LGS.
+Beschreibe, wie du den Gauß-Algorithmus hier beginnst, und löse das LGS.
 
 <div class="ab-raum" style="--zeilen:12"></div>
 
-<div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-Links oben steht eine $0$. Mit keinem Vielfachen der ersten Zeile lassen sich die Einträge darunter zu null machen. Abhilfe: Zeilen I und II vertauschen.
+<div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
+In der Matrix steht links oben eine $0$. Mit Vielfachen dieser Zeile lassen sich die Einträge darunter nicht zu null machen. Deshalb zuerst zwei Zeilen vertauschen, sodass oben eine Gleichung mit $x_1$ steht, hier $I\leftrightarrow II$. Danach ist die erste Spalte in Zeile $II$ schon null, nur Zeile $III$ muss noch umgeformt werden.
 
 $$
 \begin{pmatrix}
-1 & 2 & 1 & | & 8\\
-0 & 1 & 2 & | & 7\\
-2 & 3 & 1 & | & 13
+1 & 1 & 2 & | & 3\\
+0 & 1 & 4 & | & 2\\
+2 & 3 & 1 & | & 1
 \end{pmatrix}
 \xrightarrow{III-2\cdot I}
 \begin{pmatrix}
-1 & 2 & 1 & | & 8\\
-0 & 1 & 2 & | & 7\\
-0 & -1 & -1 & | & -3
+1 & 1 & 2 & | & 3\\
+0 & 1 & 4 & | & 2\\
+0 & 1 & -3 & | & -5
 \end{pmatrix}
-\xrightarrow{III+II}
+\xrightarrow{III-II}
 \begin{pmatrix}
-1 & 2 & 1 & | & 8\\
-0 & 1 & 2 & | & 7\\
-0 & 0 & 1 & | & 4
+1 & 1 & 2 & | & 3\\
+0 & 1 & 4 & | & 2\\
+0 & 0 & -7 & | & -7
 \end{pmatrix}
 $$
 
-$x_3=4$, $x_2=7-2\cdot 4=-1$, $x_1=8-2\cdot(-1)-4=6$.
+$-7x_3=-7$, also $x_3=1$. Aus $x_2+4\cdot 1=2$ folgt $x_2=-2$, aus $x_1+(-2)+2\cdot 1=3$ folgt $x_1=3$.
 </div>
-</section>
-
-<section class="ab-merk" markdown="1">
-<h3>Merkkasten</h3>
-
-<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

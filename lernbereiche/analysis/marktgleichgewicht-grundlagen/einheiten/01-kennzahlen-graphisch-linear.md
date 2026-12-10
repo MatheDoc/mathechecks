@@ -1,7 +1,6 @@
 ---
 layout: arbeitsblatt
-title: "Kennzahlen des Marktgleichgewichts graphisch bestimmen"
-description: "Prototyp Lernformat Arbeitsblatt: Check-Einheit Kennzahlen des Marktgleichgewichts graphisch bestimmen."
+title: "Kennzahlen graphisch bestimmen"
 check_id: analysis__marktgleichgewicht-grundlagen__01
 gebiet: analysis
 lernbereich: marktgleichgewicht-grundlagen
@@ -18,37 +17,60 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/01-ken
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-Für den Helmmarkt gilt $p_N(1000)=240$. Was bedeutet das? Kreuze an.
+Was bedeutet $p_N(1\,000)=240$? Kreuze an.
 
-<div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">1 000 Helme kosten zusammen 240 €.</span><span class="ab-kreuz">Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt.</span><span class="ab-kreuz">Kostet ein Helm 1 000 €, werden 240 Helme nachgefragt.</span><span class="ab-kreuz">Zum Preis von 240 € bieten die Hersteller 1 000 Helme an.</span></div>
-
-Formuliere ebenso, was $p_A(1000)=80$ bedeutet.
-
-<div class="ab-raum" style="--zeilen:2"></div>
+<div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">Zu je 1 000 € werden 240 Helme gekauft.</span><span class="ab-kreuz">Zu je 240 € werden 1 000 Helme gekauft.</span><span class="ab-kreuz">Zu je 240 € werden 1 000 Helme angeboten.</span><span class="ab-kreuz">1 000 Helme kosten zusammen 240 €.</span></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Richtig ist: Kostet ein Helm 240 €, werden insgesamt 1 000 Helme nachgefragt.
-
-$p_A(1000)=80$: Bei einem Preis von 80 € pro Helm bieten die Hersteller insgesamt 1 000 Helme an.
+Zu je 240 € werden 1 000 Helme gekauft. In der Klammer steht die Menge $x$, der Funktionswert ist der Preis pro Helm. Weil es um $p_N$ geht, beschreibt die Gleichung die Käuferinnen und Käufer, nicht die Hersteller.
 </div>
 </section>
 
-## Kennzahlen eines Marktes
-
 <div class="ab-info" markdown="1">
-Aus den Graphen von $p_N$ und $p_A$ lassen sich Kennzahlen ablesen, die den Markt beschreiben:
+Die Kennzahlen des Marktes sind besondere Punkte der beiden Geraden. Zum **Höchstpreis** $p_H$ oder darüber kauft niemand mehr; mehr als die **Sättigungsmenge** $x_S$ wird nicht nachgefragt, selbst wenn das Produkt verschenkt würde. Erst über dem **Mindestangebotspreis** $p_M$ bieten die Hersteller überhaupt an. Im Schnittpunkt der Geraden stimmen angebotene und nachgefragte Menge überein: Das ist das **Marktgleichgewicht** mit der **Gleichgewichtsmenge** $x_G$ und dem **Gleichgewichtspreis** $p_G$. Liegt der Preis darüber, bleiben die Hersteller auf Helmen sitzen und senken ihn; liegt er darunter, sind Helme knapp, und er steigt. Was die Käuferinnen und Käufer im Marktgleichgewicht insgesamt bezahlen, ist der **Umsatz im Marktgleichgewicht** $U_G$.
 
-| Kennzahl | Symbol | Bedeutung |
-|---|---|---|
-| Höchstpreis | $p_H$ | Zu diesem oder einem höheren Preis kauft niemand mehr. |
-| Sättigungsmenge | $x_S$ | Mehr wird nicht nachgefragt, selbst wenn das Produkt verschenkt würde. |
-| Mindestangebotspreis | $p_M$ | Erst über diesem Preis bieten die Produzenten überhaupt an. |
-| Gleichgewichtsmenge | $x_G$ | Menge, bei der angebotene und nachgefragte Menge übereinstimmen |
-| Gleichgewichtspreis | $p_G$ | Preis, der sich im Marktgleichgewicht bildet |
-| Umsatz im Marktgleichgewicht | $U_G$ | Betrag, den die Konsumenten im Gleichgewicht insgesamt bezahlen: $U_G=x_G\cdot p_G$ |
-
-Warum stellt sich gerade das Marktgleichgewicht ein? Liegt der Preis darüber, wollen die Produzenten mehr verkaufen, als gekauft wird. Sie bleiben auf ihrer Ware sitzen und senken den Preis. Liegt er darunter, wollen mehr Konsumenten kaufen, als Ware da ist, und der Preis steigt.
+{% include graph.html
+   funktionen='[
+    {"name":"p<sub>N</sub>(x)", "term":"-2*x+40", "xmin":0, "xmax":20, "beschreibung":"Nachfragefunktion", "color":"#1f77b4", "beschriftung_x":3, "beschriftung_seite":"rechts"},
+    {"name":"p<sub>A</sub>(x)", "term":"1.2*x+8", "xmin":0, "xmax":26, "beschreibung":"Angebotsfunktion", "color":"#d62728"}
+   ]'
+   flaechen='[
+    {"term":"20", "von":0, "bis":10, "farbe":"rgba(120,120,120,0.25)"}
+   ]'
+   punkte='[
+    {"x":0,"y":40,"text":"Höchstpreis","label":"Höchstpreis"},
+    {"x":0,"y":8,"text":"Mindestangebotspreis","label":"Mindestangebotspreis","ax":120,"ay":24},
+    {"x":20,"y":0,"text":"Sättigungsmenge","label":"Sättigungsmenge"},
+    {"x":10,"y":20,"text":"Marktgleichgewicht","label":"Marktgleichgewicht","ax":60,"ay":-45},
+    {"x":3.5,"y":19.5,"text":"Umsatz","label":"Umsatz U<sub>G</sub>","label_seite":"unten","ohne_punkt":true}
+   ]'
+   hilfslinien='[
+    {"x":0,"y":40,"yLabel":"p<sub>H</sub>"},
+    {"x":0,"y":8,"yLabel":"p<sub>M</sub>"},
+    {"x":20,"y":0,"xLabel":"x<sub>S</sub>"},
+    {"x":10,"y":20,"xLabel":"x<sub>G</sub>","yLabel":"p<sub>G</sub>"}
+   ]'
+   titel="Kennzahlen eines Marktes"
+   xachse="Menge x"
+   yachse="Preis p"
+   xmin=0
+   xmax=28
+   ymin=0
+   ymax=44
+   xdtick=1000
+   ydtick=1000
+%}
 </div>
+
+<section class="ab-ueberblick" markdown="1">
+<h3>Überblick</h3>
+
+- **Gerade zuordnen:** Prüfe zuerst, zu welcher Geraden ein Punkt gehört. Die fallende ist die Nachfragegerade $p_N$, die steigende die Angebotsgerade $p_A$.
+- **Einteilung prüfen:** Bestimme vor dem Ablesen, welchen Abstand zwei Gitterlinien auf jeder Achse haben. Die beiden Achsen sind meist verschieden eingeteilt.
+- **Koordinaten nicht vertauschen:** Auf der $x$-Achse steht die Menge, auf der $y$-Achse der Preis. Den Schnittpunkt schreibt man $(x_G\mid p_G)$, erst die Menge, dann der Preis.
+- **Umsatz berechnen:** $U_G=x_G\cdot p_G$ mit den abgelesenen Werten.
+- **Einheiten angeben:** Mengen in Mengeneinheiten (ME), Preise in Geldeinheiten pro Mengeneinheit (GE/ME), den Umsatz in GE. Beim Helmmarkt sind das Helme, € pro Helm und €.
+</section>
 
 <div class="ab-beispiel" markdown="1">
 <h3>Musterbeispiel</h3>
@@ -58,9 +80,9 @@ Warum stellt sich gerade das Marktgleichgewicht ein? Liegt der Preis darüber, w
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-<div class="ab-zeichnen" markdown="1">
-Das Diagramm zeigt den Helmmarkt.
+Das Diagramm zeigt die Graphen von $p_N$ und $p_A$ für den Helmmarkt. Vervollständige die Lösung.
 
+<div class="ab-zeichnen" markdown="1">
 {% include graph.html
    funktionen='[
     {"name":"p<sub>N</sub>(x)", "term":"-0.12*x+360", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
@@ -73,86 +95,109 @@ Das Diagramm zeigt den Helmmarkt.
    xmax=3500
    ymin=0
    ymax=400
-   xdtick=250
-   ydtick=20
+   xdtick=500
+   ydtick=40
 %}
 </div>
 
-Überlege an der Bedeutung der Kennzahl, wo sie im Graphen liegt, und lies ihren Wert ab. Die erste Zeile ist vorgegeben.
-
-| Kennzahl | Stelle im Graphen | Wert |
-|---|---|---|
-| Höchstpreis $p_H$ | $y$-Achsenabschnitt von $p_N$ | $360$ € |
-| Sättigungsmenge $x_S$ | | |
-| Mindestangebotspreis $p_M$ | | |
-| Gleichgewichtsmenge $x_G$ | | |
-| Gleichgewichtspreis $p_G$ | | |
-| Umsatz $U_G$ | | |
-{: .ab-ausfuelltabelle}
-
-Schraffiere im Diagramm die Fläche, die dem Umsatz im Marktgleichgewicht entspricht.
+- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $360$. Der Höchstpreis beträgt $360$ €.
+- **Sättigungsmenge:** Der Graph von $p_N$ schneidet die $x$-Achse bei $\luecke[25mm]$. Die Sättigungsmenge beträgt $\luecke[25mm]\text{ Helme}$.
+- **Mindestangebotspreis:** Der Graph von $\luecke[15mm]$ schneidet die $y$-Achse bei $\luecke[20mm]$. Der Mindestangebotspreis beträgt $\luecke[20mm]\text{ €}$.
+- **Gleichgewichtsmenge und Gleichgewichtspreis:** Die Graphen schneiden sich im Punkt $(\luecke[25mm]\mid\luecke[20mm])$, also $x_G=\luecke[25mm]\text{ Helme}$ und $p_G=\luecke[20mm]\text{ €}$.
+- **Umsatz im Marktgleichgewicht:** Schraffiere das zugehörige Rechteck im Diagramm und bestimme den Umsatz: $U_G=\luecke[50mm]$
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-| Kennzahl | Stelle im Graphen | Wert |
-|---|---|---|
-| Sättigungsmenge $x_S$ | Nullstelle von $p_N$ | $3000$ Helme |
-| Mindestangebotspreis $p_M$ | $y$-Achsenabschnitt von $p_A$ | $40$ € |
-| Gleichgewichtsmenge $x_G$ | $x$-Koordinate des Schnittpunkts von $p_N$ und $p_A$ | $2000$ Helme |
-| Gleichgewichtspreis $p_G$ | $y$-Koordinate des Schnittpunkts von $p_N$ und $p_A$ | $120$ € |
-| Umsatz $U_G$ | Rechteck mit den Seiten $x_G$ und $p_G$ | $2000\cdot 120=240\,000$ € |
-
-Schraffiert wird das Rechteck zwischen den Achsen und dem Gleichgewichtspunkt $(2000\mid 120)$.
+- Sättigungsmenge: $p_N$ schneidet die $x$-Achse bei 3 000, die Sättigungsmenge beträgt 3 000 Helme.
+- Mindestangebotspreis: $p_A$ schneidet die $y$-Achse bei 40, der Mindestangebotspreis beträgt 40 €.
+- Gleichgewichtspunkt $(2000\mid 120)$: $x_G=2000$ Helme, $p_G=120$ €.
+- Umsatz: Rechteck mit den Ecken $(0\mid 0)$ und $(2000\mid 120)$; $U_G=2000\cdot 120=240\,000$ €.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Die Herstellung von Helmen wird teurer. Der Mindestangebotspreis steigt von $40$ € auf $120$ €, die Angebotsgerade verschiebt sich parallel nach oben.
+Lies die Werte im Diagramm ab und gib sie mit Einheit an.
 
-1. Zeichne die neue Angebotsgerade in das Diagramm von Aufgabe 2 ein. Sie verläuft durch die Punkte $(0\mid 120)$ und $(2000\mid 200)$.
-2. Lies das neue Marktgleichgewicht ab.
-3. Beschreibe, wie sich Gleichgewichtsmenge und Gleichgewichtspreis verändern, und begründe das im Sachzusammenhang.
-
-<div class="ab-raum" style="--zeilen:4"></div>
-
-<div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-1. Gerade durch $(0\mid 120)$ und $(2000\mid 200)$.
-2. Neues Marktgleichgewicht bei $(1500\mid 180)$: $x_G=1500$ Helme, $p_G=180$ €.
-3. Die Gleichgewichtsmenge sinkt von 2 000 auf 1 500 Helme, der Gleichgewichtspreis steigt von 120 € auf 180 €. Die Hersteller verlangen für jede Menge 80 € mehr. Zum alten Preis bieten sie weniger an, der Preis steigt, und zum höheren Preis kaufen weniger Konsumenten.
-</div>
+<div data-ab-training="auto" data-titel="Aufgabe 3"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Löse die Aufgabe. Notiere zu jedem Wert, an welcher Stelle des Graphen du ihn abgelesen hast.
+Auf dem Markt für Trinkflaschen ($x$ in ME, $p$ in GE/ME) sind Angebots- und Nachfragefunktion linear. Der Höchstpreis beträgt 60 GE/ME, die Sättigungsmenge 30 ME. Der Mindestangebotspreis beträgt 15 GE/ME; zu einem Preis von 35 GE/ME bieten die Hersteller 20 ME an.
 
-<div data-ab-training="auto" data-titel="Aufgabe 4"></div>
+<div class="ab-zeichnen" markdown="1">
+{% include graph.html
+   funktionen='[]'
+   titel="Markt für Trinkflaschen"
+   xachse="Menge x in ME"
+   yachse="Preis p in GE/ME"
+   xmin=0
+   xmax=35
+   ymin=0
+   ymax=65
+   xdtick=5
+   ydtick=5
+%}
+</div>
+
+1. Zeichne die Graphen von $p_N$ und $p_A$ in das Diagramm.
+2. Lies Gleichgewichtsmenge und Gleichgewichtspreis ab und bestimme den Umsatz im Marktgleichgewicht.
+3. Die Herstellung wird teurer: Der Mindestangebotspreis steigt auf 30 GE/ME, die Angebotsgerade verschiebt sich parallel nach oben. Zeichne die neue Angebotsgerade ein. Wie ändern sich Gleichgewichtsmenge und Gleichgewichtspreis?
+
+<div class="ab-raum" style="--zeilen:4"></div>
+
+<div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
+1. Nachfragegerade durch $(0\mid 60)$ und $(30\mid 0)$, Angebotsgerade durch $(0\mid 15)$ und $(20\mid 35)$.
+2. Schnittpunkt $(15\mid 30)$: $x_G=15$ ME, $p_G=30$ GE/ME, $U_G=15\cdot 30=450$ GE.
+3. Neue Angebotsgerade durch $(0\mid 30)$, parallel zur alten. Neuer Schnittpunkt $(10\mid 40)$: Die Gleichgewichtsmenge sinkt von 15 ME auf 10 ME, der Gleichgewichtspreis steigt von 30 GE/ME auf 40 GE/ME.
+
+{% include graph.html
+   funktionen='[
+    {"name":"p<sub>N</sub>(x)", "term":"-2*x+60", "beschreibung":"Nachfragefunktion", "color":"#1f77b4"},
+    {"name":"p<sub>A</sub>(x)", "term":"x+15", "beschreibung":"Angebotsfunktion", "color":"#d62728"},
+    {"name":"neue Angebotsfunktion", "term":"x+30", "beschreibung":"Angebotsfunktion nach der Verteuerung", "color":"#d62728", "dash":"dash"}
+   ]'
+   hilfslinien='[
+    {"x":15,"y":30},
+    {"x":10,"y":40}
+   ]'
+   titel="Markt für Trinkflaschen"
+   xachse="Menge x in ME"
+   yachse="Preis p in GE/ME"
+   xmin=0
+   xmax=35
+   ymin=0
+   ymax=65
+   xdtick=5
+   ydtick=5
+%}
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-fehler data-raum="5" data-titel="Aufgabe 5" data-zusatz="Woran erkennt man am Graphen von $p_N$, dass 8 ME nicht die Sättigungsmenge sein können?"></div>
+<div data-ab-fehler data-titel="Aufgabe 5" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass die angegebene Sättigungsmenge nicht stimmen kann?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
 <h3>Aufgabe 6</h3>
 
-Ab welchem Mindestangebotspreis kommt auf dem Helmmarkt kein Handel mehr zustande, wenn die Angebotsgerade wie in Aufgabe 3 nur parallel verschoben wird? Begründe am Diagramm und im Sachzusammenhang.
+Auf einem Markt mit linearer Angebots- und Nachfragefunktion beträgt der Höchstpreis 40 GE/ME, die Sättigungsmenge 20 ME und der Mindestangebotspreis 45 GE/ME.
 
-<div class="ab-raum" style="--zeilen:4"></div>
+Skizziere die Situation. Begründe, dass sich kein Marktgleichgewicht bildet, und deute das im Sachzusammenhang. Gib allgemein an, welche Bedingung Höchstpreis und Mindestangebotspreis erfüllen müssen, damit es ein Marktgleichgewicht gibt.
+
+<div class="ab-raum" style="--zeilen:8"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
-Ab einem Mindestangebotspreis von $360$ €, also dem Höchstpreis. Dann beginnt die Angebotsgerade auf oder über dem Punkt, an dem die Nachfragegerade die $y$-Achse schneidet, und die Geraden schneiden sich nicht mehr bei einer positiven Menge. Die Produzenten verlangen mindestens so viel, wie kein Konsument mehr zu zahlen bereit ist.
+Skizze: Die Nachfragegerade fällt von $(0\mid 40)$ bis $(20\mid 0)$. Die Angebotsgerade beginnt bei $(0\mid 45)$ und steigt.
+
+Für $x\geq 0$ gilt $p_A(x)\geq 45>40\geq p_N(x)$: Die Angebotsgerade verläuft überall oberhalb der Nachfragegeraden, die Graphen schneiden sich nicht. Die Hersteller verlangen mindestens 45 GE/ME, aber niemand ist bereit, 40 GE/ME oder mehr zu zahlen. Es kommt kein Handel zustande.
+
+Ein Marktgleichgewicht gibt es nur, wenn der Mindestangebotspreis unter dem Höchstpreis liegt: $p_M<p_H$.
 </div>
-</section>
-
-<section class="ab-merk" markdown="1">
-<h3>Merkkasten</h3>
-
-<div data-ab-merkkasten></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

@@ -82,9 +82,9 @@ Auflösen nach den Unbekannten:
 
 $$
 \begin{alignat*}{2}
-III:\quad & 15x_3=-60 \Rightarrow x_3=-4\quad ✅\\
-II:\quad  & -2x_2-3\cdot (-4)=2 \Rightarrow -2x_2=-10 \Rightarrow x_2=5\quad ✅\\
-I:\quad   & x_1+5-4=3 \Rightarrow x_1=2\quad ✅\\
+III:\quad & 15x_3=-60 \Rightarrow x_3=-4\\
+II:\quad  & -2x_2-3\cdot (-4)=2 \Rightarrow -2x_2=-10 \Rightarrow x_2=5\\
+I:\quad   & x_1+5-4=3 \Rightarrow x_1=2\\
 \end{alignat*}
 $$
 
