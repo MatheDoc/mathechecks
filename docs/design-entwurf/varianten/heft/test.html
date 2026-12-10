@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heft – Test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="heft.css">
+<style>
+  .strichliste { font: 700 26px/1 var(--hand); letter-spacing: 2px; }
+  .strichliste .r { color: var(--gruen); } .strichliste .f { color: var(--rot); } .strichliste .o { color: var(--tinte-3); opacity: .5; }
+  .frage-text { font-size: 19px; font-weight: 500; margin-bottom: 18px; }
+  .ergebnis { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; }
+  .note { width: 150px; height: 150px; border-radius: 50%; border: 3px double var(--marke); color: var(--marke); display: grid; place-items: center; text-align: center; transform: rotate(-7deg); font-family: var(--hand); line-height: 1; }
+  .note b { display: block; font-size: 56px; }
+  .note small { font-size: 22px; }
+  .rueckblick { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .rueckblick li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; }
+  .rueckblick .m { font: 700 24px/1 var(--hand); }
+  .rueckblick .r { color: var(--gruen); } .rueckblick .f { color: var(--rot); }
+</style>
+</head>
+<body data-modul="test" data-register data-check="6" data-vorschau='<button data-sprung="ende">Demo: Ergebnis</button>'>
+
+<main class="seite">
+  <div class="arbeitsflaeche">
+    <div class="blatt schmal">
+      <div class="aufgabe-kopf">
+        <span class="aufg-nr">T</span>
+        <div><p class="mini">Test · Check 6 · Einfache Extrempunkte</p><p class="leise" style="font-size:14px" id="zaehler">Frage 1 von 4</p></div>
+        <span class="platz"></span>
+        <span class="strichliste" id="striche" aria-label="Ergebnis bisher"></span>
+      </div>
+      <p class="kann" style="margin-bottom:26px">Ich kann einfache Extrempunkte ganzrationaler Funktionen 2. und 3. Grades über notwendige und hinreichende Bedingung bestimmen.</p>
+
+      <div id="frage"></div>
+
+      <div id="ende" hidden>
+        <div class="ergebnis">
+          <div class="note"><div><b id="punkte">3/4</b><small>richtig</small></div></div>
+          <div class="stack">
+            <h2>Test geschafft</h2>
+            <p class="randnotiz" style="font-size:24px" id="urteil">Gut! Nur die Sache mit der notwendigen Bedingung sitzt noch nicht ganz.</p>
+            <ul class="rueckblick" id="rueckblick"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="aktionen">
+    <span class="leiste-status" id="status"></span>
+    <span class="platz"></span>
+    <button class="btn still nur-bibliothek" id="skip">Überspringen</button>
+    <button class="btn haupt" id="weiter" disabled>Weiter →</button>
+    <a class="btn haupt nur-bibliothek" href="recall.html" id="zumRecall" hidden>Weiter zum Recall →</a>
+  
+      </div>
+    </div>
+    <aside class="beiblatt" id="beiblatt" hidden aria-label="Werkzeug"></aside>
+  </div>
+</main>
+
+
+<script src="heft.js"></script>
+<script>
+  const FRAGEN = [
+    { f: 'Es gilt $f\'(2) = 0$ und $f^{\\prime\\prime}(2) = 4$. Was liegt bei $x = 2$?', o: ['ein Hochpunkt', 'ein Tiefpunkt', 'ein Wendepunkt', 'eine Nullstelle'], r: 1, kurz: 'Vorzeichen von f″' },
+    { f: 'Es gilt $f\'(x_0) = 0$. Was folgt daraus <em>sicher</em>?', o: ['Bei $x_0$ liegt ein Extrempunkt.', 'Der Graph hat bei $x_0$ eine waagerechte Tangente.', 'Bei $x_0$ liegt ein Hochpunkt.', 'Der Graph schneidet bei $x_0$ die $x$-Achse.'], r: 1, kurz: 'notwendige Bedingung' },
+    { f: 'Wo liegt der Tiefpunkt von $f(x) = x^2 - 4x + 7$?', o: ['$T(2\\,|\\,3)$', '$T(2\\,|\\,0)$', '$T(-2\\,|\\,19)$', '$T(3\\,|\\,4)$'], r: 0, kurz: 'Tiefpunkt berechnen' },
+    { f: 'Bei $x_0 = 1$ gilt $f\'(1) = 0$ und $f^{\\prime\\prime}(1) = -6$, außerdem $f(1) = 5$. Was ist richtig?', o: ['$H(1\\,|\\,-6)$', '$T(1\\,|\\,5)$', '$H(1\\,|\\,5)$', '$H(5\\,|\\,1)$'], r: 2, kurz: 'Punkt angeben' },
+  ];
+  let i = 0; const antw = [];
+  const $ = (id) => document.getElementById(id);
+  function striche() {
+    $('striche').innerHTML = FRAGEN.map((_, k) => k < antw.length ? (antw[k] ? '<span class="r">✓</span>' : '<span class="f">✗</span>') : '<span class="o">○</span>').join(' ');
+  }
+  function zeigeFrage() {
+    const F = FRAGEN[i];
+    $('zaehler').textContent = `Frage ${i + 1} von ${FRAGEN.length}`;
+    $('frage').innerHTML = `<p class="frage-text">${F.f}</p><div class="kreuzchen zwei">${F.o.map((o, k) => `<button class="kreuz" data-k="${k}"><span class="box"></span><span>${o}</span></button>`).join('')}</div>`;
+    $('weiter').disabled = true; $('status').textContent = ''; $('status').className = 'leiste-status';
+    striche(); MC.formeln($('frage'));
+  }
+  $('frage').addEventListener('click', (e) => {
+    const b = e.target.closest('.kreuz'); if (!b || b.disabled) return;
+    const F = FRAGEN[i]; const ok = Number(b.dataset.k) === F.r; antw.push(ok);
+    $('frage').querySelectorAll('.kreuz').forEach((x) => { x.disabled = true; if (Number(x.dataset.k) === F.r && x !== b) x.classList.add('verpasst'); });
+    b.classList.add('gewaehlt', ok ? 'richtig' : 'falsch');
+    $('status').className = 'leiste-status ' + (ok ? 'r' : 'f');
+    $('status').textContent = ok ? 'richtig, +5 XP' : 'leider nicht, richtig ist grün umkringelt';
+    $('weiter').disabled = false; striche(); MC.fortschritt(antw.length / FRAGEN.length);
+  });
+  function ende() {
+    MC.fertig(antw.filter(Boolean).length / FRAGEN.length);
+    $('frage').hidden = true; $('ende').hidden = false; $('zaehler').textContent = 'fertig'; $('weiter').hidden = true; $('skip').hidden = true; $('zumRecall').hidden = false;
+    const r = antw.filter(Boolean).length;
+    $('punkte').textContent = `${r}/${FRAGEN.length}`;
+    $('status').className = 'leiste-status'; $('status').textContent = '';
+    $('rueckblick').innerHTML = FRAGEN.map((F, k) => `<li><span class="m ${antw[k] ? 'r' : 'f'}">${antw[k] ? '✓' : '✗'}</span><span>${F.kurz}</span></li>`).join('');
+    $('urteil').textContent = r === FRAGEN.length ? 'Alles richtig! Der Check sitzt.' : r >= FRAGEN.length - 1 ? 'Gut! Eine Sache schauen wir uns im Recall nochmal an.' : 'Das braucht noch Übung. Zurück ins Training?';
+  }
+  $('weiter').onclick = () => { i++; if (i < FRAGEN.length) zeigeFrage(); else ende(); };
+  $('skip').onclick = () => { antw.push(false); i++; if (i < FRAGEN.length) zeigeFrage(); else ende(); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-sprung="ende"]')) { antw.length = 0; antw.push(true, false, true, true); i = FRAGEN.length; striche(); ende(); } });
+  window.addEventListener('load', () => { zeigeFrage(); if (new URLSearchParams(location.search).has('ende')) document.querySelector('[data-sprung]').click(); });
+</script>
+</body>
+</html>

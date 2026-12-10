@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akzent – Feynman</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="akzent.css">
+<style>
+  .fey { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .rolle { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+  .rolle .gesicht { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--papier-2); display: grid; place-items: center; font-weight: 700; color: var(--tinte-2); }
+  .sprechblase { position: relative; padding: 10px 14px; border-radius: 12px 12px 12px 4px; background: var(--papier-2); font-size: 15px; }
+  .schreibblatt .text p { margin: 0; }
+  @media (max-width: 900px) { .fey { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-modul="feynman" data-register data-check="6"
+      data-vorschau='<button data-z="schreiben">Schreiben</button><button data-z="ausgewertet">Ausgewertet</button>'>
+
+<main class="seite">
+  <div class="arbeitsflaeche">
+    <div>
+      <div class="aufgabe-kopf">
+        <span class="aufg-nr">F</span>
+        <div><p class="mini">Feynman · Check 6 · Einfache Extrempunkte</p><p class="leise" style="font-size:14px">Erklären heißt verstanden haben</p></div>
+      </div>
+
+      <div class="fey">
+        <div class="stack">
+          <p class="aufgabe" style="font-size:17px">Gegeben ist $f(x) = -x^3 + 3x^2 + 1$. Der Graph hat bei $x = 2$ einen Hochpunkt.</p>
+          <div class="karteikarte" style="margin-top:14px"><span class="label">Auftrag</span>
+            <p>Erkläre, wie man diesen Hochpunkt findet und <strong>warum</strong> es ein Hochpunkt ist. Gib auch den Punkt an.</p></div>
+          <div class="rolle"><span class="gesicht">J</span><span class="sprechblase">„Ich war krank. Kannst du mir das so erklären, dass ich es verstehe?“</span></div>
+        </div>
+
+        <div>
+          <div id="schreiben" class="stack">
+            <div class="schreibblatt"><textarea id="erkl" placeholder="Also, zuerst …"></textarea></div>
+            <p class="leise" style="font-size:14px">Schreib in ganzen Sätzen. Rechnungen darfst du einbauen.</p>
+          </div>
+
+          <div id="ausgewertet" hidden>
+            <div class="schreibblatt">
+              <span class="randmarke r" style="top:10px">✓</span>
+              <span class="randmarke f" style="top:74px">?</span>
+              <span class="randmarke r" style="top:106px">✓</span>
+              <div class="text">
+                <p>Zuerst leitet man ab: f′(x) = −3x² + 6x. <span class="gut">Dann setzt man f′(x) = 0, weil oben die Tangente waagerecht ist.</span> Das gibt x = 0 und x = 2.</p>
+                <p><span class="ungenau">Bei x = 2 ist es ein Hochpunkt, weil der Graph dort am höchsten ist.</span></p>
+                <p><span class="gut">f(2) = −8 + 12 + 1 = 5, also H(2|5).</span></p>
+              </div>
+            </div>
+            <div class="kommentar">
+              <p>Gut erklärt, warum man $f'(x) = 0$ setzt, und der Punkt stimmt.</p>
+              <p>Aber „am höchsten“ ist keine Begründung. Womit prüfst du das? Tipp: $f^{\prime\prime}(2) = -6$.</p>
+              <span class="unterschrift">KI · 2 von 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="aktionen">
+    <button class="link">Lieber mit einer KI deiner Wahl? Auftrag kopieren</button>
+    <span class="platz"></span>
+    <span class="leiste-status" id="status"></span>
+    <button class="btn haupt" id="auswerten">Erklärung auswerten</button>
+    <button class="btn" id="nochmal" hidden>Überarbeiten</button>
+    <a class="btn haupt nur-bibliothek" id="fertig" href="index.html" hidden>Zur Übersicht →</a>
+  
+      </div>
+    </div>
+    <aside class="beiblatt" id="beiblatt" hidden aria-label="Werkzeug"></aside>
+  </div>
+</main>
+
+
+<script src="akzent.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  function zustand(z) {
+    const aus = z === 'ausgewertet';
+    $('schreiben').hidden = aus; $('ausgewertet').hidden = !aus;
+    $('auswerten').hidden = aus; $('nochmal').hidden = !aus; $('fertig').hidden = !aus;
+    $('status').className = 'leiste-status ' + (aus ? 'r' : ''); $('status').textContent = aus ? '+15 XP' : '';
+    document.querySelectorAll('[data-z]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.z === z));
+    if (aus) MC.fertig();
+  }
+  $('auswerten').onclick = () => {
+    $('auswerten').disabled = true; $('auswerten').textContent = 'KI liest …';
+    setTimeout(() => { $('auswerten').disabled = false; $('auswerten').textContent = 'Erklärung auswerten'; zustand('ausgewertet'); }, 900);
+  };
+  $('nochmal').onclick = () => zustand('schreiben');
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (b) zustand(b.dataset.z); });
+  zustand(new URLSearchParams(location.search).get('z') || 'schreiben');
+</script>
+</body>
+</html>

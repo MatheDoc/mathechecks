@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akzent – Training</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="akzent.css">
+</head>
+<body data-modul="training" data-register data-check="6" data-beiblatt="rechner"
+      data-vorschau='<button data-demo="falsch">Demo: vertauscht eingeben</button><button data-demo="halb">Demo: y falsch</button><button data-demo="richtig">Demo: richtig</button>'>
+
+<main class="seite">
+  <div class="arbeitsflaeche">
+    <div id="aufgabe">
+      <div class="aufgabe-kopf">
+        <span class="aufg-nr">3</span>
+        <div><p class="mini">Training · Check 6 · Einfache Extrempunkte</p><p class="leise" style="font-size:14px">Aufgabe 3 von 8</p></div>
+        <div class="fortschritt" aria-label="Aufgabe 3 von 8"><i class="ok"></i><i class="ok"></i><i class="jetzt"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="aufgabe">
+        <p>Gegeben ist die Funktion $f$ mit</p>
+        <div class="formel">$$f(x) = x^3 - 6x^2 + 9x + 1.$$</div>
+        <p>Bestimme den Hochpunkt und den Tiefpunkt des Graphen von $f$.</p>
+      </div>
+
+      <div class="antworten">
+        <div class="zeile">
+          <span class="lbl">a) Hochpunkt</span>
+          $H\,($<span class="feld"><input aria-label="x Hochpunkt" data-loesung="1" placeholder="x"></span>$\,|\,$<span class="feld"><input aria-label="y Hochpunkt" data-loesung="5" placeholder="y"></span>$)$
+          <p class="hinweis" hidden>Prüf mit $f^{\prime\prime}$: Ist der Graph hier rechtsgekrümmt? Und den $y$-Wert mit $f$ berechnen.</p>
+        </div>
+        <div class="zeile">
+          <span class="lbl">b) Tiefpunkt</span>
+          $T\,($<span class="feld"><input aria-label="x Tiefpunkt" data-loesung="3" placeholder="x"></span>$\,|\,$<span class="feld"><input aria-label="y Tiefpunkt" data-loesung="1" placeholder="y"></span>$)$
+          <p class="hinweis" hidden>Welches Vorzeichen hat $f^{\prime\prime}$ an dieser Stelle?</p>
+        </div>
+      </div>
+
+      <div class="rueck f" id="rueckF" hidden role="status"><b>Noch nicht.</b><span id="rueckText"></span></div>
+      <div class="rueck r" id="rueckR" hidden role="status"><b>Richtig!</b>$f'(x)=3(x-1)(x-3)$ hat die Nullstellen $1$ und $3$; wegen $f^{\prime\prime}(1)=-6&lt;0$ liegt bei $x=1$ der Hochpunkt. <span class="hand" style="color:var(--marke)">+10 XP</span></div>
+      <div class="aktionen">
+    <button class="link" id="btnLoesung">Lösung zeigen</button>
+    <span class="platz"></span>
+    <span class="leiste-status" id="status"></span>
+    <button class="btn still nur-bibliothek" id="btnSkip">Überspringen</button>
+    <button class="btn haupt" id="btnPruefen">Prüfen</button>
+    <button class="btn haupt nur-bibliothek" id="btnWeiter" hidden>Nächste Aufgabe →</button>
+  
+      </div>
+    </div>
+
+    <aside class="beiblatt" id="beiblatt" hidden aria-label="Werkzeug"></aside>
+  </div>
+</main>
+
+
+<script src="akzent.js"></script>
+<script>
+  const A = document.getElementById('aufgabe');
+  const inputs = [...A.querySelectorAll('input')];
+  const $ = (id) => document.getElementById(id);
+  function ergebnis(ok) {
+    $('rueckR').hidden = !ok; $('rueckF').hidden = ok;
+    $('btnPruefen').hidden = ok; $('btnWeiter').hidden = !ok; $('btnSkip').hidden = ok;
+    $('btnPruefen').textContent = ok ? 'Prüfen' : 'Nochmal prüfen';
+    const falsch = A.querySelectorAll('.feld.falsch').length;
+    $('status').className = 'leiste-status ' + (ok ? 'r' : 'f');
+    $('status').textContent = ok ? '✓ alles richtig' : `${falsch} von 4 noch falsch`;
+    if (!ok) {
+      const h = inputs.map((i) => i.value.trim());
+      $('rueckText').textContent = (h[0] === '3' && h[2] === '1')
+        ? ' Hoch- und Tiefpunkt vertauscht. Die Stellen 1 und 3 stimmen.'
+        : ' Die rot markierten Werte stimmen noch nicht. Die Hinweise stehen direkt darunter.';
+    }
+    if (ok) inputs.forEach((i) => { i.disabled = true; });
+    MC.fortschritt(A.querySelectorAll('.feld.richtig').length / inputs.length);
+    if (ok) MC.fertig(1);
+    MC.formeln(A);
+  }
+  $('btnPruefen').addEventListener('click', () => ergebnis(MC.pruefe(A)));
+  $('btnLoesung').addEventListener('click', () => {
+    MC.loesung(A); $('rueckF').hidden = true; $('rueckR').hidden = true;
+    $('status').className = 'leiste-status'; $('status').textContent = 'Lösung eingeblendet, zählt nicht';
+    $('btnPruefen').hidden = true; $('btnWeiter').hidden = false; $('btnSkip').hidden = true;
+    MC.fortschritt(1); MC.fertig(0);
+  });
+  // Eintippen nach Fehler: Markierung an diesem Feld entfernen
+  inputs.forEach((i) => i.addEventListener('input', () => i.closest('.feld').classList.remove('falsch', 'richtig')));
+  // Vorschau-Demos
+  const DEMO = { falsch: ['3', '1', '1', '5'], halb: ['1', '0', '3', '1'], richtig: ['1', '5', '3', '1'] };
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-demo]'); if (!d) return;
+    MC.zuruecksetzen(A);
+    inputs.forEach((i, k) => { i.value = DEMO[d.dataset.demo][k]; });
+    ergebnis(MC.pruefe(A));
+  });
+  const p = new URLSearchParams(location.search).get('demo');
+  if (p) window.addEventListener('load', () => document.querySelector(`[data-demo="${p}"]`)?.click());
+</script>
+</body>
+</html>

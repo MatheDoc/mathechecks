@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heft – Skript</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="heft.css">
+</head>
+<body data-modul="skript" data-register data-check="6">
+
+<main class="seite">
+  <div class="heftseite">
+    <div class="rand"></div>
+    <div class="text">
+      <p class="mini">Skript · Differentialrechnung ganzrationaler Funktionen</p>
+      <h1>Extrempunkte bestimmen</h1>
+    </div>
+
+    <div class="rand"></div>
+    <div class="text">
+      <p>An einem Hoch- oder Tiefpunkt hat der Graph eine waagerechte Tangente. Die Steigung ist dort null. Daraus ergibt sich ein Weg in zwei Schritten: Kandidaten suchen, dann prüfen.</p>
+    </div>
+
+    <div class="rand"><span class="check-marke">Check 6</span></div>
+    <div class="text">
+      <h2>Einfache Extrempunkte<span class="unter"></span></h2>
+      <p class="kann">Ich kann einfache Extrempunkte ganzrationaler Funktionen 2. und 3. Grades über notwendige und hinreichende Bedingung bestimmen.</p>
+    </div>
+
+    <div class="rand"><p class="randnotiz lila" style="margin-top:40px">Das hier auswendig!</p></div>
+    <div class="text">
+      <div class="karteikarte">
+        <span class="label">Merke</span>
+        <p><strong>Notwendige Bedingung:</strong> $f'(x_0) = 0$</p>
+        <p><strong>Hinreichende Bedingung:</strong> $f'(x_0) = 0$ und $f^{\prime\prime}(x_0) \neq 0$</p>
+        <ul><li>$f^{\prime\prime}(x_0) &lt; 0$: Hochpunkt</li><li>$f^{\prime\prime}(x_0) &gt; 0$: Tiefpunkt</li></ul>
+      </div>
+    </div>
+
+    <div class="rand"><p class="randnotiz" style="margin-top:128px">Achtung! Typischer Fehler.</p></div>
+    <div class="text">
+      <h3>Vorgehen</h3>
+      <ol class="vorgehen">
+        <li>$f'(x)$ und $f^{\prime\prime}(x)$ bilden.</li>
+        <li>$f'(x) = 0$ lösen: Das sind die Kandidaten.</li>
+        <li>Jeden Kandidaten in $f^{\prime\prime}$ einsetzen und das Vorzeichen ablesen.</li>
+        <li>Den $y$-Wert mit $f$ berechnen, nicht mit $f'$.</li>
+      </ol>
+    </div>
+
+    <div class="rand"></div>
+    <div class="text">
+      <div class="beispiel">
+        <p class="label">Beispiel</p>
+        <p>$f(x) = x^3 - 6x^2 + 9x + 1$</p>
+        <p>$f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3)$, also $x_1 = 1$, $x_2 = 3$.</p>
+        <p>$f^{\prime\prime}(x) = 6x - 12$: $f^{\prime\prime}(1) = -6 &lt; 0$, $f^{\prime\prime}(3) = 6 &gt; 0$.</p>
+        <p>$f(1) = 5$, $f(3) = 1$. Ergebnis: <span class="unterstrichen">$H(1\,|\,5)$, $T(3\,|\,1)$</span>.</p>
+      </div>
+    </div>
+
+    <div class="rand"><p class="randnotiz lila" style="margin-top:6px">Selbst testen</p></div>
+    <div class="text">
+      <div class="aufdecken"><span class="frage">Es gilt $f'(2) = 0$ und $f^{\prime\prime}(2) = 4$. Was liegt bei $x = 2$?</span><span class="verdeckt" tabindex="0">ein Tiefpunkt, weil $f^{\prime\prime}(2) &gt; 0$</span></div>
+      <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="btn" href="warmup.html">Warm-up zu Check 6</a>
+        <a class="btn haupt" href="training.html">Training zu Check 6 →</a>
+        <a class="btn still" href="#">▶ Video</a>
+      </p>
+    </div>
+
+    <div class="rand"><span class="check-marke" style="opacity:.6">Check 7</span></div>
+    <div class="text">
+      <h2>Einfache Monotonie<span class="unter"></span></h2>
+      <p class="kann">Ich kann Monotonieintervalle einfacher ganzrationaler Funktionen 2. und 3. Grades mithilfe der ersten Ableitung bestimmen.</p>
+      <p>Wo $f'(x) &gt; 0$ ist, steigt der Graph; wo $f'(x) &lt; 0$ ist, fällt er. Die Grenzen der Intervalle sind die Nullstellen von $f'$.</p>
+    </div>
+  </div>
+</main>
+
+<script src="heft.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akzent – Recall</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="akzent.css">
+</head>
+<body data-modul="recall" data-register data-check="6"
+      data-vorschau='<button data-phase="0">Denken</button><button data-phase="1">Schreiben</button><button data-phase="2">Auswertung</button>'>
+
+<main class="seite">
+  <div class="arbeitsflaeche">
+    <div class="blatt schmal">
+      <div class="aufgabe-kopf">
+        <span class="aufg-nr">R</span>
+        <div><p class="mini">Recall · Check 6 · Einfache Extrempunkte</p><p class="leise" style="font-size:14px">Aus dem Kopf, ohne nachzuschauen</p></div>
+      </div>
+      <nav class="phasen" aria-label="Phasen"><span data-p="0">1 Erinnern</span><span data-p="1">2 Aufschreiben</span><span data-p="2">3 Auswertung</span></nav>
+
+      <p class="kann">Ich kann einfache Extrempunkte ganzrationaler Funktionen 2. und 3. Grades über notwendige und hinreichende Bedingung bestimmen.</p>
+
+      <!-- Phase 1 -->
+      <section data-phase-inhalt="0" class="stack" style="margin-top:26px">
+        <h2>Welche Tipps fallen dir dazu ein?</h2>
+        <p class="leise">Stell dir vor, jemand fragt dich, worauf man achten muss. Nimm dir einen Moment Zeit, bevor du schreibst.</p>
+        <div class="denkzeit"><span class="hand" style="font-size:24px">⧗</span><div class="spur"><i id="spur"></i></div><span class="hand" id="sek" style="font-size:22px">20 s</span></div>
+      </section>
+
+      <!-- Phase 2 -->
+      <section data-phase-inhalt="1" class="stack" style="margin-top:26px" hidden>
+        <h2>Schreib deine Tipps auf</h2>
+        <p class="leise">Stichworte reichen. Formeln darfst du so schreiben, wie du sie sprichst: „f Strich von x gleich null“.</p>
+        <div class="schreibblatt"><textarea id="tipps" placeholder="1. …"></textarea></div>
+      </section>
+
+      <!-- Phase 3 -->
+      <section data-phase-inhalt="2" style="margin-top:26px" hidden>
+        <div class="schreibblatt" style="margin-bottom:26px"><div class="text" id="echo" style="white-space:pre-wrap"></div></div>
+        <h2 style="margin-bottom:14px">Abgleich mit den Tipps zum Check</h2>
+        <ol class="tippliste">
+          <li class="da"><span class="m">✓</span><span class="t">Kandidaten über $f'(x) = 0$ suchen (notwendige Bedingung).<small>hast du: „f′ gleich null setzen“</small></span></li>
+          <li class="da"><span class="m">✓</span><span class="t">Kandidaten in $f^{\prime\prime}$ einsetzen; $f^{\prime\prime} &lt; 0$ Hochpunkt, $f^{\prime\prime} &gt; 0$ Tiefpunkt.<small>hast du: „Minus = Hochpunkt“</small></span></li>
+          <li class="fehlt"><span class="m">○</span><span class="t">Den $y$-Wert mit $f$ berechnen, nicht mit $f'$ oder $f^{\prime\prime}$.<small>fehlt, ist ein typischer Fehler</small></span></li>
+          <li class="fehlt"><span class="m">○</span><span class="t">Ist $f^{\prime\prime}(x_0) = 0$, entscheidet dieses Kriterium nicht.<small>fehlt</small></span></li>
+        </ol>
+        <div class="kommentar"><p>2 von 4 Tipps erinnert. Den $y$-Wert schau dir nochmal an!</p><span class="unterschrift">KI ✓</span></div>
+      </section>
+      <div class="aktionen">
+    <span class="leiste-status" id="status"></span>
+    <span class="platz"></span>
+    <button class="btn haupt" id="weiter" disabled>Zu den Tipps →</button>
+  
+      </div>
+    </div>
+    <aside class="beiblatt" id="beiblatt" hidden aria-label="Werkzeug"></aside>
+  </div>
+</main>
+
+
+<script src="akzent.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let phase = 0, timer = null;
+  const BEISPIEL = '1. f′(x) = 0 setzen, das gibt die Stellen\n2. in f″ einsetzen: Minus = Hochpunkt, Plus = Tiefpunkt\n3. Punkt angeben';
+  function setze(p) {
+    phase = p; clearInterval(timer);
+    document.querySelectorAll('[data-phase-inhalt]').forEach((s) => { s.hidden = Number(s.dataset.phaseInhalt) !== p; });
+    document.querySelectorAll('.phasen span').forEach((s) => {
+      const n = Number(s.dataset.p); s.className = n === p ? 'an' : n < p ? 'fertig' : '';
+    });
+    document.querySelectorAll('[data-phase]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.phase) === p));
+    const w = $('weiter');
+    if (p === 0) {
+      w.textContent = 'Zu den Tipps →'; w.disabled = true; let t = 20; $('sek').textContent = t + ' s'; $('spur').style.width = '0';
+      timer = setInterval(() => { t--; $('sek').textContent = t + ' s'; $('spur').style.width = (100 - t * 5) + '%'; if (t <= 14) w.disabled = false; if (t <= 0) clearInterval(timer); }, 1000);
+      $('status').textContent = '';
+    }
+    if (p === 1) { w.textContent = 'Auswerten lassen'; w.disabled = false; $('status').textContent = ''; setTimeout(() => $('tipps').focus(), 50); }
+    MC.fortschritt(p / 2);
+    if (p === 2) {
+      MC.fertig();
+      if (document.body.classList.contains('im-player')) w.hidden = true;
+      $('echo').textContent = ($('tipps').value.trim() || BEISPIEL);
+      w.textContent = 'Weiter zu Feynman →'; w.disabled = false;
+      $('status').className = 'leiste-status r'; $('status').textContent = '+12 XP';
+    }
+  }
+  $('weiter').onclick = () => { if (phase < 2) setze(phase + 1); else location.href = 'feynman.html'; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-phase]'); if (b) setze(Number(b.dataset.phase)); });
+  setze(Number(new URLSearchParams(location.search).get('phase') || 0));
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+/* ═══════════════════════════════════════════════════════════════
+   Variante „C mit Akzenten“
+   Grundgerüst wie C (bisheriges Design, reduziert), dazu wenige Akzente:
+   – Eingaben der Lernenden in Tinte (Handschrift, Füllerblau)
+   – Korrektur direkt am Feld: grüner oder roter Kasten
+   – Aufdecken an Ort und Stelle (Warm-up, Skript)
+   – Abschluss mit handschriftlicher Tendenz
+   – Dunkelmodus wahlweise neutral oder Tafelgrün
+   Verzichtet auf: farbige Ober-/Seitenkanten, Verläufe, Leuchten,
+   Schatten-Stapel, schräge Stempel, Emojis.
+   Zum Vergleich umschaltbar: Hintergrund (grau, warm, lila) und Karten (mit, ohne).
+   Variablennamen wie in der Heft-Variante, damit dieselben Seiten laufen.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Hell, Hintergrund grau (wie bisher) */
+  --papier: #f4f4f7;          /* Seitenhintergrund */
+  --karte: #ffffff;           /* Fläche */
+  --papier-2: #eeeef3;        /* Eingabe, Hover */
+  --papier-3: #e4e4eb;
+  --linie: rgba(20, 20, 40, .09);
+  --linie-2: rgba(20, 20, 40, .16);
+  --tinte: #1d1d26;           /* Text */
+  --tinte-2: #55556a;
+  --tinte-3: #8a8a9e;
+  --marke: #6c5ce7;
+  --marke-soft: rgba(108, 92, 231, .09);
+  --fueller: #2f43c9;         /* Tinte der Lernenden */
+  --rot: #d93a3a;  --rot-soft: #fdf0f0;
+  --gruen: #1f9152; --gruen-soft: #edf8f1;
+  --schatten: none;
+  --ink: "Caveat", "Segoe Print", cursive;
+  --sans: "Inter", system-ui, sans-serif;
+  --notiz: var(--sans);       /* frühere Handschrift-Stellen: hier normale Schrift */
+  --serif: var(--sans);
+  --hand: var(--ink);
+  --kopf-h: 60px;
+  --rail-w: 56px;
+  --r: 12px;
+  /* Modulfarben (an die Plattform angelehnt) */
+  --m-start: #27ae60; --m-skript: #8b6fde; --m-video: #e0533d; --m-warmup: #e08a1e;
+  --m-training: #3a7bd5; --m-test: #c9407a; --m-recall: #12968a; --m-feynman: #b25bd6;
+  --m: var(--marke);
+  color-scheme: light;
+}
+html.hg-warm  { --papier: #f6f4ef; --papier-2: #efece4; --papier-3: #e6e2d8; --karte: #fffefb; }
+html.hg-lila  { --papier: #f4f3f9; --papier-2: #edebf5; --papier-3: #e3e0ef; }
+
+/* Dunkel, neutral wie die Plattform */
+html.dunkel {
+  --papier: #0f0f14; --karte: #16161e; --papier-2: #1c1c26; --papier-3: #242430;
+  --linie: rgba(255, 255, 255, .07); --linie-2: rgba(255, 255, 255, .14);
+  --tinte: #e4e4ea; --tinte-2: #a3a3b4; --tinte-3: #6e6e82;
+  --marke: #8b7bff; --marke-soft: rgba(124, 106, 255, .14);
+  --fueller: #a9b6ff;
+  --rot: #f47878; --rot-soft: rgba(247, 108, 108, .10);
+  --gruen: #4ade80; --gruen-soft: rgba(74, 222, 128, .09);
+  --m-start: #4ade80; --m-skript: #a78bfa; --m-video: #ff7a66; --m-warmup: #ffb44d;
+  --m-training: #4c9aff; --m-test: #ff6fa8; --m-recall: #3dd6c8; --m-feynman: #d98cf5;
+  color-scheme: dark;
+}
+html.dunkel.hg-warm { --papier: #12110e; --karte: #1a1915; --papier-2: #22201b; }
+html.dunkel.hg-lila { --papier: #100f17; --karte: #17161f; --papier-2: #1e1c29; }
+
+/* Dunkel als Tafel */
+html.tafel {
+  --papier: #1e3832; --karte: #234039; --papier-2: #2a4a42; --papier-3: #31534a;
+  --linie: rgba(255, 255, 255, .09); --linie-2: rgba(255, 255, 255, .17);
+  --tinte: #eef2ea; --tinte-2: #c3cec6; --tinte-3: #93a39a;
+  --marke: #c9bfff; --marke-soft: rgba(201, 191, 255, .12);
+  --fueller: #c3ccff;
+  --rot: #ff9a9a; --rot-soft: rgba(255, 154, 154, .10);
+  --gruen: #9ff0b6; --gruen-soft: rgba(159, 240, 182, .09);
+  --m-start: #9ff0b6; --m-skript: #d4c6ff; --m-video: #ffb1a3; --m-warmup: #ffd08a;
+  --m-training: #a9cdff; --m-test: #ffb3d1; --m-recall: #8fe8df; --m-feynman: #ebb9ff;
+  color-scheme: dark;
+}
+
+body[data-modul="index"], body[data-modul="bibliothek"] { --m: var(--m-start); }
+body[data-modul="skript"] { --m: var(--m-skript); }
+body[data-modul="video"] { --m: var(--m-video); }
+body[data-modul="warmup"] { --m: var(--m-warmup); }
+body[data-modul="training"] { --m: var(--m-training); }
+body[data-modul="test"] { --m: var(--m-test); }
+body[data-modul="recall"] { --m: var(--m-recall); }
+body[data-modul="feynman"] { --m: var(--m-feynman); }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 400 15px/1.6 var(--sans); min-height: 100vh; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -.015em; }
+h1 { font-size: 30px; line-height: 1.2; }
+h2 { font-size: 21px; line-height: 1.3; }
+h3 { font-size: 16px; line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--marke); }
+button { font: inherit; color: inherit; }
+.hand { font-family: var(--notiz); font-size: 15px; }
+.leise { color: var(--tinte-2); }
+.mini { font-size: 13px; font-weight: 600; color: var(--m); }
+.platz { flex: 1; }
+.stack > * + * { margin-top: 14px; }
+.katex { font-size: 1.08em; }
+
+/* ─── Kopfzeile wie bisher ─── */
+.kopf { position: sticky; top: 0; z-index: 30; height: var(--kopf-h); display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--papier); border-bottom: 1px solid var(--linie); }
+.marke-k { display: flex; align-items: center; gap: 10px; margin-right: 6px; color: var(--tinte); text-decoration: none; }
+.marke-icon { width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--tinte); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.marke-k b { display: block; font-size: 16px; line-height: 1.1; }
+.marke-k small { display: block; font-size: 11px; font-weight: 500; color: var(--tinte-3); }
+.wahl { position: relative; }
+.wahl > button { display: inline-flex; align-items: center; gap: 8px; height: 38px; max-width: 340px; padding: 0 12px; border: 1px solid var(--linie-2); border-radius: 10px; background: transparent; cursor: pointer; font-weight: 600; font-size: 14px; }
+.wahl > button:hover { background: var(--papier-2); }
+.wahl > button .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.punkt { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--m); }
+.wahl > button .pf { color: var(--tinte-3); font-size: 11px; }
+.wahl-menue { position: absolute; top: 44px; left: 0; min-width: 230px; padding: 6px; background: var(--karte); border: 1px solid var(--linie-2); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); z-index: 40; }
+.wahl-menue p { padding: 8px 10px 2px; font-size: 12px; color: var(--tinte-3); }
+.wahl-menue a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; color: var(--tinte); text-decoration: none; font-size: 14px; }
+.wahl-menue a:hover { background: var(--papier-2); }
+.wahl-menue a[aria-current] { background: var(--papier-2); font-weight: 600; }
+.kopf .rund { width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent; color: var(--tinte-2); display: grid; place-items: center; cursor: pointer; font-size: 16px; }
+.kopf .rund:hover { background: var(--papier-2); }
+.xp { font-size: 13px; font-weight: 600; color: var(--tinte-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Check-Reiter wie bisher, ruhiger */
+.register { position: sticky; top: var(--kopf-h); z-index: 25; display: flex; gap: 2px; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; background: var(--papier); border-bottom: 1px solid var(--linie); margin-right: var(--rail-w); }
+.register a { flex: none; padding: 6px 10px; border-radius: 8px; color: var(--tinte-2); text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.register a:hover { background: var(--papier-2); color: var(--tinte); }
+.register a[aria-current] { background: var(--karte); color: var(--tinte); font-weight: 600; box-shadow: inset 0 0 0 1px var(--linie-2); }
+.register a .ok { color: var(--gruen); margin-right: 4px; }
+
+/* Werkzeugleiste rechts wie bisher */
+.rail { position: fixed; top: var(--kopf-h); right: 0; bottom: 0; width: var(--rail-w); z-index: 24; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 14px; border-left: 1px solid var(--linie); background: var(--papier); }
+.rail button { width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--tinte-3); cursor: pointer; display: grid; place-items: center; }
+.rail button svg { width: 20px; height: 20px; }
+.rail button:hover { background: var(--papier-2); color: var(--tinte); }
+.rail button[aria-pressed="true"] { background: var(--marke-soft); color: var(--marke); }
+.rail hr { width: 24px; border: 0; border-top: 1px solid var(--linie); margin: 6px 0; }
+
+.seite { margin-right: var(--rail-w); padding: 28px clamp(16px, 3vw, 40px) 90px; }
+.blatt { max-width: 1000px; margin: 0 auto; }
+.blatt.schmal { max-width: 820px; }
+
+/* ─── Arbeitsfläche + Beiblatt (Breite ziehbar) ─── */
+.arbeitsflaeche { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 1180px; margin: 0 auto; align-items: start; }
+body.mit-beiblatt .arbeitsflaeche { grid-template-columns: minmax(0, 1fr) var(--beiblatt-w, 320px); }
+
+/* Karten: eine Fläche je Bildschirm (umschaltbar) */
+.arbeitsflaeche > div:first-child, .heftseite, body[data-modul="index"] .blatt, body[data-modul="bibliothek"] .blatt { background: var(--karte); border: 1px solid var(--linie); border-radius: var(--r); padding: 26px 30px 24px; }
+html.ohne-karten .arbeitsflaeche > div:first-child, html.ohne-karten .heftseite, html.ohne-karten body[data-modul="index"] .blatt, html.ohne-karten body[data-modul="bibliothek"] .blatt { background: transparent; border-color: transparent; padding: 6px 0 0; }
+
+.beiblatt { position: sticky; top: calc(var(--kopf-h) + 64px); padding: 16px 18px 18px 20px; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--r); }
+html.ohne-karten .beiblatt { border-color: transparent; border-left-color: var(--linie-2); border-radius: 0; background: transparent; }
+.beiblatt-griff { position: absolute; top: 0; bottom: 0; left: -9px; width: 16px; cursor: col-resize; display: grid; place-items: center; touch-action: none; }
+.beiblatt-griff::before { content: ""; width: 4px; height: 40px; border-radius: 2px; background: var(--tinte-3); opacity: .4; }
+.beiblatt-griff:hover::before, body.zieht .beiblatt-griff::before { opacity: 1; background: var(--marke); }
+body.zieht { cursor: col-resize; user-select: none; }
+.beiblatt-kopf { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--linie); }
+.beiblatt-kopf h3 { font-size: 15px; }
+.beiblatt-kopf button { margin-left: auto; border: 0; background: transparent; color: var(--tinte-3); font-size: 16px; cursor: pointer; }
+.beiblatt .tipp { font-size: 14px; padding: 8px 0; }
+.beiblatt .tipp + .tipp { border-top: 1px solid var(--linie); }
+.beiblatt .tipp b { color: var(--marke); }
+.rechner-display { padding: 10px 12px; border: 1px solid var(--linie-2); border-radius: 8px; background: var(--papier-2); text-align: right; min-height: 62px; }
+.rechner-display small { display: block; color: var(--tinte-3); font-size: 13px; }
+.rechner-display b { font-size: 22px; font-weight: 600; }
+.rechner-tasten { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px; }
+.rechner-tasten button { height: 36px; border: 1px solid var(--linie-2); border-radius: 8px; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; }
+.rechner-tasten button:hover { background: var(--papier-2); }
+.rechner-tasten button.op { background: var(--papier-2); }
+.rechner-tasten button.gl { background: var(--marke); border-color: var(--marke); color: #fff; }
+html.dunkel .rechner-tasten button.gl, html.tafel .rechner-tasten button.gl { color: #15131f; }
+.notiz-feld { width: 100%; min-height: 220px; border: 0; resize: vertical; padding: 4px 2px; background: transparent; color: var(--fueller); font: 600 22px/30px var(--ink); }
+.notiz-feld:focus { outline: none; }
+
+/* ─── Knöpfe wie bisher ─── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid var(--linie-2); border-radius: 10px; background: transparent; color: var(--tinte); font: 600 14px var(--sans); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--papier-2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.haupt { background: var(--marke); border-color: transparent; color: #fff; }
+.btn.haupt:hover { filter: brightness(1.08); }
+html.dunkel .btn.haupt { background: #6a55f0; }
+html.tafel .btn.haupt { color: #1e3832; }
+.btn.still { border-color: transparent; color: var(--tinte-2); }
+.btn.klein { height: 34px; padding: 0 12px; font-size: 13px; }
+.link { border: 0; background: none; padding: 0; color: var(--tinte-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; }
+
+.aktionen { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--linie); }
+.leiste-status { font-size: 14px; font-weight: 600; }
+.leiste-status.r { color: var(--gruen); }
+.leiste-status.f { color: var(--rot); }
+
+/* ─── Aufgabe ─── Modul erkennbar an Nummernfeld und Überzeile, nicht an einer Kante */
+.aufgabe-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--linie); }
+.aufg-nr { display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 8px; border-radius: 10px; background: color-mix(in srgb, var(--m) 13%, transparent); color: var(--m); font: 700 17px var(--sans); }
+.aufgabe-kopf .leise { font-size: 13px !important; }
+.fortschritt { display: flex; gap: 4px; margin-left: auto; }
+.fortschritt i { width: 18px; height: 4px; border-radius: 2px; background: var(--papier-3); }
+.fortschritt i.ok { background: var(--gruen); }
+.fortschritt i.jetzt { background: var(--m); }
+.aufgabe { font-size: 16px; line-height: 1.7; }
+.aufgabe > * + * { margin-top: 10px; }
+.formel { padding: 4px 0; font-size: 18px; }
+
+/* ─── Eingaben: Kasten, Inhalt in Tinte; geprüft grün oder rot ─── */
+.antworten { margin-top: 24px; display: grid; gap: 18px; }
+.zeile { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 18px; }
+.zeile > .lbl { width: 104px; font-size: 14px; color: var(--tinte-2); }
+.feld { position: relative; display: inline-block; }
+.feld input { width: 66px; height: 42px; border: 1.5px solid var(--linie-2); border-radius: 8px; background: var(--papier-2); color: var(--fueller); font: 700 27px/1 var(--ink); text-align: center; padding: 0 0 2px; }
+html.ohne-karten .feld input { background: var(--karte); }
+.feld input:focus { outline: none; border-color: var(--marke); box-shadow: 0 0 0 3px var(--marke-soft); }
+.feld input::placeholder { color: var(--tinte-3); opacity: .55; font: 500 14px var(--sans); }
+.feld input:disabled { -webkit-text-fill-color: var(--fueller); opacity: 1; }
+.feld.richtig input { border-color: var(--gruen); background: var(--gruen-soft); }
+.feld.falsch input { border-color: var(--rot); background: var(--rot-soft); }
+.feld.loesung input { border-style: dashed; border-color: var(--gruen); -webkit-text-fill-color: var(--gruen); }
+.feld.richtig input, .feld.falsch input { animation: kasten .25s ease-out; }
+@keyframes kasten { from { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent); transform: scale(1.06); } }
+.hinweis { flex-basis: 100%; margin: 2px 0 0 112px; font-size: 14px; color: var(--rot); }
+.hinweis.r { color: var(--gruen); }
+.rueck { margin-top: 22px; padding: 12px 14px; border-radius: 10px; background: var(--rot-soft); font-size: 14px; }
+.rueck.r { background: var(--gruen-soft); }
+.rueck b { margin-right: 6px; }
+.rueck.f b { color: var(--rot); } .rueck.r b { color: var(--gruen); }
+.rueck .hand { color: var(--marke); font-weight: 600; font-size: 14px; }
+
+/* ─── Merke, Beispiel, Notizzettel ─── */
+.karteikarte { margin: 18px 0; padding: 14px 18px; border-radius: 10px; background: var(--marke-soft); }
+.karteikarte .label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--marke); }
+.karteikarte > p + p, .karteikarte ul { margin-top: 4px; }
+.karteikarte ul { padding-left: 1.2em; margin-bottom: 0; }
+.zettel { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--linie); background: var(--papier-2); font-size: 15px; }
+.beispiel { padding: 14px 18px; border-radius: 10px; border: 1px solid var(--linie); }
+.beispiel .label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-3); margin-bottom: 4px; }
+.beispiel p + p { margin-top: 4px; }
+.unterstrichen { font-weight: 600; }
+.randnotiz { display: none; }
+
+/* ─── Aufdecken an Ort und Stelle ─── */
+.aufdecken { display: flex; gap: 10px 12px; align-items: baseline; flex-wrap: wrap; }
+.aufdecken .frage { font-weight: 600; }
+.verdeckt { position: relative; display: inline-block; min-width: 190px; min-height: 30px; padding: 2px 10px; border: 1px dashed var(--linie-2); border-radius: 8px; color: transparent; cursor: pointer; background: var(--papier-2); }
+.verdeckt::after { content: "antippen zum Aufdecken"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--tinte-3); }
+.verdeckt:hover { border-color: var(--marke); }
+.verdeckt.auf { color: inherit; cursor: default; border-style: solid; border-color: transparent; background: var(--marke-soft); animation: auf .25s ease-out; }
+.verdeckt.auf::after { display: none; }
+@keyframes auf { from { opacity: .3; } }
+
+/* ─── Ankreuzen (Test, Warm-up): Kreuz in Tinte ─── */
+.kreuzchen { display: grid; gap: 8px; }
+.kreuzchen.zwei { grid-template-columns: 1fr 1fr; }
+.kreuz { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid var(--linie-2); border-radius: 10px; background: transparent; cursor: pointer; text-align: left; font-size: 15px; }
+.kreuz:hover:not(:disabled) { background: var(--papier-2); }
+.kreuz:disabled { cursor: default; }
+.kreuz .box { position: relative; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--tinte-3); border-radius: 5px; }
+.kreuz.gewaehlt .box::after { content: "✗"; position: absolute; inset: -9px 0 0 1px; font: 700 27px/1 var(--ink); color: var(--fueller); }
+.kreuz.richtig { border-color: var(--gruen); background: var(--gruen-soft); }
+.kreuz.falsch { border-color: var(--rot); background: var(--rot-soft); }
+.kreuz.verpasst { border-color: var(--gruen); border-style: dashed; }
+
+/* ─── Schreiben (Recall, Feynman): Tinte ─── */
+.schreibblatt { position: relative; padding: 10px 16px; border: 1px solid var(--linie-2); border-radius: 10px; background: var(--karte); }
+.schreibblatt textarea { display: block; width: 100%; min-height: 220px; border: 0; resize: vertical; padding: 0; background: transparent; color: var(--fueller); font: 600 23px/31px var(--ink); }
+.schreibblatt textarea:focus { outline: none; }
+.schreibblatt:focus-within { border-color: var(--marke); box-shadow: 0 0 0 3px var(--marke-soft); }
+.schreibblatt textarea::placeholder { color: var(--tinte-3); opacity: .6; }
+.schreibblatt .text { color: var(--fueller); font: 600 23px/31px var(--ink); min-height: 120px; }
+.gut { background: var(--gruen-soft); box-shadow: inset 0 -2px 0 var(--gruen); }
+.ungenau { text-decoration: underline wavy var(--rot); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.randmarke { display: none; }
+
+.kommentar { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: var(--papier-2); font-size: 14px; }
+.kommentar p + p { margin-top: 6px; }
+.kommentar .unterschrift { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--tinte-3); }
+
+.tippliste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tippliste li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: baseline; }
+.tippliste .m { font-weight: 700; text-align: center; }
+.tippliste li.da .m { color: var(--gruen); }
+.tippliste li.fehlt .m { color: var(--tinte-3); }
+.tippliste li.fehlt .t { color: var(--tinte-2); }
+.tippliste small { display: block; font-size: 13px; color: var(--tinte-3); }
+
+.denkzeit { display: flex; align-items: center; gap: 14px; }
+.denkzeit .spur { flex: 1; height: 6px; border-radius: 3px; background: var(--papier-3); overflow: hidden; }
+.denkzeit .spur i { display: block; height: 100%; width: 0; background: var(--m); transition: width .25s linear; }
+.denkzeit .hand { font-size: 14px !important; color: var(--tinte-2); font-variant-numeric: tabular-nums; }
+
+/* ─── Warm-up ─── */
+.phasen { display: flex; gap: 18px; border-bottom: 1px solid var(--linie); margin-bottom: 24px; }
+.phasen span { padding: 0 0 8px; color: var(--tinte-3); font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.phasen span.an { color: var(--tinte); border-color: var(--m); }
+.phasen span.fertig { color: var(--gruen); }
+.wu-karte { min-height: 360px; }
+.wu-karte > * + * { margin-top: 16px; }
+.wu-zweispaltig { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+.graph { border: 1px solid var(--linie); border-radius: 10px; padding: 10px; }
+.graph svg { display: block; width: 100%; height: auto; }
+.graph .achse { stroke: var(--tinte-3); stroke-width: 1.2; }
+.graph .kurve { stroke: var(--marke); stroke-width: 2.5; fill: none; }
+.graph .tangente { stroke: var(--rot); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.graph text { fill: var(--tinte-2); font: 500 13px var(--sans); }
+.graph figcaption { font-size: 14px !important; }
+.schritte-vor { counter-reset: s; display: grid; gap: 10px; }
+.schritte-vor > div { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: baseline; }
+.schritte-vor > div::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--papier-2); font: 700 13px var(--sans); color: var(--tinte-2); }
+.zuordnung { display: grid; gap: 10px; }
+.zuordnung .paar { display: grid; grid-template-columns: minmax(0, 1fr) 24px 230px; gap: 10px; align-items: center; }
+.zuordnung .pf { color: var(--tinte-3); text-align: center; }
+.zuordnung select { width: 100%; height: 40px; padding: 0 10px; border: 1.5px solid var(--linie-2); border-radius: 8px; background: var(--papier-2); color: var(--fueller); font: 700 21px var(--ink); cursor: pointer; }
+.zuordnung .feld { display: block; }
+.zuordnung .feld.richtig select { border-color: var(--gruen); background: var(--gruen-soft); }
+.zuordnung .feld.falsch select { border-color: var(--rot); background: var(--rot-soft); }
+#zuordInfo, #rechenInfo { font-size: 14px !important; font-weight: 600; }
+
+/* ─── Übersichten ─── */
+.deckblatt { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--linie); }
+.deckblatt p.leise { margin-top: 8px; max-width: 60ch; font-size: 16px; }
+.stempel { text-align: right; line-height: 1.1; }
+.stempel b { display: block; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stempel small { font-size: 13px; color: var(--tinte-3); }
+.weiter { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 24px 0 8px; padding: 16px 18px; border-radius: 10px; background: var(--papier-2); }
+.weiter .hand { font-size: 14px !important; }
+.toc { width: 100%; margin-top: 26px; border-collapse: collapse; }
+.toc th { padding: 0 6px 8px; font-size: 12px; font-weight: 600; color: var(--tinte-3); text-align: center; border-bottom: 1px solid var(--linie-2); }
+.toc th:nth-child(2) { text-align: left; }
+.toc td { padding: 11px 6px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.toc td.nr { width: 36px; font-weight: 700; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
+.toc .t { font-weight: 600; }
+.toc .t a { color: inherit; text-decoration: none; }
+.toc .k { color: var(--tinte-2); font-size: 13px; }
+.toc td.m { width: 64px; text-align: center; }
+.toc td.m a { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--linie-2); border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 700; }
+.toc td.m a.ok { background: var(--gruen); border-color: var(--gruen); }
+.toc td.m a.ok::after { content: "✓"; color: var(--karte); }
+.toc td.m a.halb { border-color: var(--marke); background: linear-gradient(90deg, var(--marke) 50%, transparent 50%); }
+.toc td.m span.leer { color: var(--tinte-3); font-size: 13px; }
+.toc tr.jetzt td { background: var(--marke-soft); }
+.toc tr.jetzt .notiz { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--marke); }
+.legende { margin-top: 14px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--tinte-3); }
+.legende .hand { font-size: 14px !important; }
+
+/* ─── Skript ─── ruhige Lesespalte, Check-Marke als Überzeile */
+.heftseite { max-width: 780px; margin: 0 auto; }
+.heftseite > .rand { display: contents; }
+.heftseite > .rand:empty, .heftseite > .rand > .randnotiz { display: none; }
+.text { font-size: 16px; line-height: 1.75; }
+.text > * + * { margin-top: 14px; }
+.check-marke { display: block; margin-top: 34px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--m-skript); }
+.check-marke + * { margin-top: 0; }
+.text h2 { margin-top: 34px; }
+.heftseite > .rand:has(.check-marke) + .text h2 { margin-top: 4px; }
+.text h2 .unter { display: none; }
+.kann { font-style: italic; color: var(--tinte-2); }
+.vorgehen { counter-reset: s; list-style: none; padding: 0; }
+.vorgehen li { counter-increment: s; position: relative; padding-left: 36px; margin-top: 8px; }
+.vorgehen li::before { content: counter(s); position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--papier-2); font: 700 13px var(--sans); color: var(--tinte-2); }
+
+/* ─── Im Player ─── */
+body.im-player .seite { margin-right: 0; padding-top: 22px; padding-bottom: 40px; }
+body.im-player .nur-bibliothek { display: none !important; }
+body.im-player .beiblatt { top: 16px; }
+
+/* ─── Vorschauleiste (nicht Teil des Designs) ─── */
+.vorschau { position: fixed; left: 12px; bottom: 12px; z-index: 99; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: calc(100vw - 90px); padding: 6px 8px; border-radius: 8px; border: 1px dashed #8886; background: #fffffff2; color: #555; font: 500 12px/1 system-ui, sans-serif; box-shadow: 0 4px 16px #0002; }
+.vorschau b { color: #222; font-weight: 600; cursor: pointer; }
+.vorschau a, .vorschau button { border: 0; background: transparent; padding: 5px 7px; border-radius: 4px; font: inherit; color: #555; cursor: pointer; text-decoration: none; }
+.vorschau a[aria-current], .vorschau button[aria-pressed="true"] { background: #fff; color: #111; box-shadow: 0 0 0 1px #ccc; }
+.vorschau .grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 2px; border-radius: 6px; background: #eee; }
+.vorschau .grp i { font-style: normal; color: #888; padding: 0 4px 0 6px; }
+.vorschau.zu .grp, .vorschau.zu > a { display: none; }
+
+@media (max-width: 900px) {
+  body.mit-beiblatt .arbeitsflaeche { grid-template-columns: 1fr; }
+  .beiblatt { position: static; }
+  .wu-zweispaltig, .deckblatt, .kreuzchen.zwei { grid-template-columns: 1fr; }
+  .toc td.m, .toc th.m { display: none; }
+  .hinweis { margin-left: 0; }
+  .zeile > .lbl { width: 100%; }
+}
+@media (max-width: 680px) {
+  .rail { display: none; }
+  .seite, .register { margin-right: 0; }
+  .marke-k div, .xp { display: none; }
+  .wahl > button { max-width: 130px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.heftseite h1 { margin-bottom: 12px; }

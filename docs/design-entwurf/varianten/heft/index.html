@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heft – Lernbereich</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="heft.css">
+<style>
+  /* Lernbereichsseite: Was möchtest du tun? – Formate oben, Checks darunter */
+  .jetzt-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; margin: 28px 0 0; padding: 20px 24px; background: var(--karte); box-shadow: var(--schatten); border-left: 4px solid var(--marke); }
+  .jetzt-box h2 { font-size: 22px; margin-top: 4px; }
+  .kette { display: flex; align-items: center; gap: 6px; margin-top: 8px; font: 600 21px var(--hand); color: var(--tinte-2); flex-wrap: wrap; }
+  .kette i { font-style: normal; color: var(--tinte-3); }
+  .kette .ok { color: var(--gruen); }
+
+  .formate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .format { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 14px; background: var(--karte); border: 1.5px solid var(--tinte-3); border-radius: 4px; color: var(--tinte); text-decoration: none; position: relative; }
+  .format:hover { border-color: var(--tinte); box-shadow: 3px 3px 0 var(--tinte); transform: translate(-1px, -1px); }
+  .format b { font-family: var(--serif); font-size: 17px; }
+  .format span { font-size: 14px; color: var(--tinte-2); }
+  .format small { margin-top: auto; padding-top: 6px; font: 600 18px var(--hand); color: var(--marke); }
+
+  h2.abschnitt { margin-top: 44px; font-size: 22px; display: flex; align-items: baseline; gap: 14px; }
+  h2.abschnitt .mini { font-family: var(--sans); }
+
+  .checks { margin-top: 12px; border-top: 2px solid var(--tinte); }
+  .check { display: grid; grid-template-columns: 40px minmax(0, 1fr) 150px auto; gap: 18px; align-items: center; padding: 14px 4px; border-bottom: 1px dashed var(--tinte-3); }
+  .check .nr { font: 650 22px/1.2 var(--serif); color: var(--tinte-3); }
+  .check .t { font-weight: 600; font-size: 17px; }
+  .check .k { color: var(--tinte-2); font-size: 14px; }
+  .check .wege { display: flex; gap: 8px; }
+  .check.jetzt { background: linear-gradient(90deg, var(--papier-2), transparent 70%); }
+  .check.jetzt .nr { color: var(--marke); }
+
+  /* Stand: Pegel aus 10 Kästchen, schraffiert gefüllt, Quote handschriftlich */
+  .stand { display: grid; gap: 3px; }
+  .pegel { display: flex; gap: 2px; }
+  .pegel i { width: 11px; height: 11px; border: 1.5px solid var(--tinte-3); }
+  .pegel i.v { border-color: var(--gruen); background: repeating-linear-gradient(-45deg, var(--gruen) 0 2px, transparent 2px 4px); }
+  .stand small { font: 600 18px/1 var(--hand); color: var(--tinte-2); }
+  .stand small.neu { color: var(--tinte-3); }
+
+  @media (max-width: 900px) {
+    .formate { grid-template-columns: 1fr 1fr; }
+    .check { grid-template-columns: 34px minmax(0, 1fr); }
+    .check .stand, .check .wege { grid-column: 2; }
+    .jetzt-box { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-modul="index">
+
+<main class="seite">
+  <div class="blatt">
+    <div class="deckblatt">
+      <div>
+        <p class="mini">Analysis · Lernbereich</p>
+        <h1 style="margin-top:6px">Differentialrechnung ganzrationaler Funktionen</h1>
+        <p class="leise">Von der Änderungsrate bis zu Steckbriefaufgaben. Vorbereitung auf die Analysis-Aufgaben im Abitur.</p>
+      </div>
+      <div class="stempel"><div><b>5/14</b><small>bestanden</small></div></div>
+    </div>
+
+    <!-- Ein Vorschlag, ein Hauptknopf -->
+    <div class="jetzt-box">
+      <div>
+        <p class="mini">Als Nächstes · Check 6</p>
+        <h2>Einfache Extrempunkte neu lernen</h2>
+        <p class="kette"><span>Video</span><i>→</i><span>Warm-up</span><i>→</i><span>Training</span></p>
+      </div>
+      <a class="btn haupt" href="lernen.html?format=check-lernen">Los geht’s →</a>
+    </div>
+
+    <h2 class="abschnitt">Über den ganzen Lernbereich</h2>
+    <div class="formate">
+      <a class="format" href="#"><b>Wo stehe ich?</b><span>Kurzer Test über alle Checks. Danach weißt du, wo du anfängst.</span><small>Test</small></a>
+      <a class="format" href="#"><b>Karteikarten</b><span>Begriffe und Verfahren wiederholen, die fällig sind.</span><small>Karteikarten</small></a>
+      <a class="format" href="#"><b>Probeklausur</b><span>Gemischte Aufgaben wie in der Klausur, mit Auswertung je Check.</span><small>Aufgaben → Auswertung</small></a>
+      <a class="format" href="#"><b>Arbeitsblatt</b><span>Zum Ausdrucken, mit Lösungsblatt.</span><small>PDF</small></a>
+    </div>
+
+    <h2 class="abschnitt">Checks <span class="mini">Stand · Neu lernen · Festigen</span></h2>
+    <div class="checks">
+      <div class="check"><span class="nr">1</span><div><p class="t">Mittlere Änderungsrate</p><p class="k">die mittlere Änderungsrate auf einem Intervall berechnen</p></div>
+        <div class="stand"><span class="pegel"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i></span><small>gefestigt</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check"><span class="nr">2</span><div><p class="t">Polynome ableiten</p><p class="k">erste Ableitungen ganzrationaler Funktionen bestimmen</p></div>
+        <div class="stand"><span class="pegel"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i></i></span><small>gefestigt</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check"><span class="nr">3</span><div><p class="t">f und f′ auswerten</p><p class="k">Funktionswerte, Stellen und Tangentensteigungen berechnen</p></div>
+        <div class="stand"><span class="pegel"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i></i><i></i></span><small>sitzt meistens</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check"><span class="nr">4</span><div><p class="t">Graphen deuten</p><p class="k">Zusammenhänge zwischen f und f′ graphisch deuten</p></div>
+        <div class="stand"><span class="pegel"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i></i><i></i><i></i></span><small>sitzt meistens</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check"><span class="nr">5</span><div><p class="t">Aus f′ folgern</p><p class="k">aus dem Graphen von f′ Extrem- und Wendestellen bestimmen</p></div>
+        <div class="stand"><span class="pegel"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i></span><small>wackelt noch</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check jetzt"><span class="nr">6</span><div><p class="t">Einfache Extrempunkte</p><p class="k">Extrempunkte über notwendige und hinreichende Bedingung bestimmen</p></div>
+        <div class="stand"><span class="pegel"><i class="v"></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small>angefangen</small></div>
+        <div class="wege"><a class="btn klein haupt" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check"><span class="nr">7</span><div><p class="t">Einfache Monotonie</p><p class="k">Monotonieintervalle mithilfe der ersten Ableitung bestimmen</p></div>
+        <div class="stand"><span class="pegel"><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small>angefangen</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check"><span class="nr">8</span><div><p class="t">Komplizierte Extremfälle</p><p class="k">schwierige Fälle bei Extremstellen, Sattelstellen und Monotonie</p></div>
+        <div class="stand"><span class="pegel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small class="neu">neu</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+      <div class="check"><span class="nr">9</span><div><p class="t">Einfache Wendestellen</p><p class="k">Wendestellen über notwendige und hinreichende Bedingung bestimmen</p></div>
+        <div class="stand"><span class="pegel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small class="neu">neu</small></div>
+        <div class="wege"><a class="btn klein still" href="lernen.html?format=check-lernen">Neu lernen</a><a class="btn klein" href="lernen.html?format=check-festigen">Festigen</a></div></div>
+    </div>
+    <p class="legende"><span>Einzelne Module (Skript, Training, Test …) findest du unter <a href="bibliothek.html">Alle Module</a>.</span></p>
+  </div>
+</main>
+
+<script src="heft.js"></script>
+</body>
+</html>

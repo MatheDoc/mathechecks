@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akzent – Lernformat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="akzent.css">
+<style>
+  /* Player: keine Kopfzeile, nur die Player-Zeile. Module laufen im iframe (?im-player). */
+  :root { --pz-h: 64px; }
+  body { overflow: hidden; }
+  .pzeile { position: fixed; top: 0; left: 0; right: 0; height: var(--pz-h); z-index: 30; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: var(--papier); border-bottom: 1px solid var(--linie); }
+  .pzeile .zu { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; color: var(--tinte-2); text-decoration: none; font-size: 16px; }
+  .pzeile .zu:hover { background: var(--papier-2); color: var(--tinte); }
+  .was { flex: none; line-height: 1.25; }
+  .was b { display: block; font-size: 15px; }
+  .was span { font-size: 13px; color: var(--tinte-2); }
+
+  /* Ein Streifen je Schritt, füllt sich mit dem Modulfortschritt */
+  .schritte { flex: 1; display: flex; gap: 8px; min-width: 0; }
+  .schritt { flex: 1; min-width: 0; display: grid; gap: 6px; }
+  .schritt .spur { height: 5px; border-radius: 3px; background: var(--papier-3); overflow: hidden; }
+  .schritt .spur i { display: block; height: 100%; width: 0; background: var(--marke); transition: width .25s linear; }
+  .schritt .n { font-size: 12px; font-weight: 600; color: var(--tinte-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .schritt.an .n { color: var(--tinte); }
+  .schritt.fertig .spur i { width: 100% !important; background: var(--gruen); }
+  .schritt.fertig .n { color: var(--gruen); }
+  .schritt.fertig .n::before { content: "✓ "; }
+
+  .pweiter { flex: none; min-width: 210px; display: flex; justify-content: flex-end; align-items: center; }
+  .countdown { font-size: 13px; color: var(--tinte-2); margin-right: 12px; font-variant-numeric: tabular-nums; }
+  .countdown button { border: 0; background: none; color: var(--tinte-3); text-decoration: underline; cursor: pointer; font: inherit; }
+
+  .buehne { position: fixed; top: var(--pz-h); left: 0; right: var(--rail-w); bottom: 0; }
+  .buehne iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+  .rail { top: var(--pz-h); }
+  .rail .unten { margin-top: auto; margin-bottom: 14px; font-size: 16px; }
+  .rail button:disabled { opacity: .3; cursor: not-allowed; background: transparent; }
+  body.am-ende .rail [data-werkzeug], body.am-ende .rail hr { visibility: hidden; }
+
+  /* Abschluss: einzige Stelle mit „Lehrer-Handschrift“ (Tendenz) */
+  .abschluss { position: fixed; top: var(--pz-h); left: 0; right: var(--rail-w); bottom: 0; overflow: auto; padding: 40px 24px 80px; }
+  .abschluss .blatt { max-width: 640px; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--r); padding: 28px 32px; }
+  html.ohne-karten .abschluss .blatt { background: transparent; border-color: transparent; padding: 0; }
+  .abschluss .mini { color: var(--tinte-3); }
+  .abschluss h1 { margin-top: 4px; font-size: 26px; }
+  .durchlauf { margin-top: 22px; border-top: 1px solid var(--linie); }
+  .durchlauf div { display: grid; grid-template-columns: 28px 110px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+  .durchlauf .m { font-weight: 700; color: var(--gruen); text-align: center; }
+  .durchlauf .m.halb { color: var(--tinte-3); }
+  .durchlauf b { font-weight: 600; }
+  .durchlauf span:last-child { color: var(--tinte-2); font-size: 14px; }
+  .tendenz { margin-top: 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .tendenz small { font-size: 13px; font-weight: 600; color: var(--tinte-3); }
+  .tendenz .von { font: 600 26px var(--ink); color: var(--tinte-3); }
+  .tendenz .pf { color: var(--tinte-3); }
+  .tendenz .nach { font: 700 32px var(--ink); color: var(--tinte); }
+  .tendenz .plus { font: 700 26px var(--ink); color: var(--gruen); padding: 0 10px; border: 2px solid var(--gruen); border-radius: 50%; transform: rotate(-4deg); }
+  .wie-weiter { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--linie); }
+  .wie-weiter p.leise { margin-top: 6px; }
+  .wie-weiter .aktionen { border-top: 0; margin-top: 16px; padding-top: 0; }
+</style>
+</head>
+<body data-rahmen="player" data-vorschau='<a href="?format=check-lernen" data-f="check-lernen">Neu lernen</a><a href="?format=check-festigen" data-f="check-festigen">Festigen</a><a href="?format=erklaeren" data-f="erklaeren">Erklären</a><button id="demo-fertig">Demo: Schritt fertig</button><button id="demo-ende">Demo: Abschluss</button><a href="index.html">Lernbereich</a>'>
+
+<header class="pzeile">
+  <a class="zu" href="index.html" title="Beenden" aria-label="Beenden">✕</a>
+  <div class="was"><b id="fname"></b><span id="fcheck">Check 6 · Einfache Extrempunkte</span></div>
+  <div class="schritte" id="schritte"></div>
+  <div class="pweiter"><span class="countdown" id="countdown" hidden></span><button class="btn haupt" id="weiter" hidden></button></div>
+</header>
+
+<div class="buehne" id="buehne"><iframe id="modul" title="Modul"></iframe></div>
+
+<section class="abschluss" id="abschluss" hidden>
+  <div class="blatt">
+    <p class="mini" id="a-kopf"></p>
+    <h1 id="a-titel"></h1>
+    <div class="durchlauf" id="a-durchlauf"></div>
+    <div class="tendenz"><small>Check-Quote</small><span class="von">72&nbsp;%</span><span class="pf">→</span><span class="nach">85&nbsp;%</span><span class="plus">+13</span></div>
+    <div class="wie-weiter">
+      <h2>Wie geht es weiter?</h2>
+      <p class="leise" id="a-rat"></p>
+      <div class="aktionen"><a class="btn haupt" id="a-haupt"></a><a class="link" href="index.html">Zurück zum Lernbereich</a></div>
+    </div>
+  </div>
+</section>
+
+<aside class="rail" aria-label="Werkzeuge" id="rail"></aside>
+
+<script src="akzent.js"></script>
+
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  const root = document.documentElement;
+
+  // Formate wie in docs/plattform/lernformate.md; passiv = Countdown vor „Weiter“
+  const NAMEN = { video: 'Video', warmup: 'Warm-up', training: 'Training', recall: 'Recall', test: 'Test', feynman: 'Feynman' };
+  const PASSIV = ['video', 'warmup'];
+  // Aus dem Kopf: Recall, Test und Feynman ohne Tipps, Beispiel und KI
+  const GESPERRT = { recall: ['tipps', 'beispiel', 'ki'], test: ['tipps', 'beispiel', 'ki'], feynman: ['tipps', 'beispiel', 'ki'] };
+  const FORMATE = {
+    'check-lernen':   { name: 'Neu lernen', ereignis: 'Check erarbeitet', schritte: ['video', 'warmup', 'training'],
+      rat: 'Morgen oder übermorgen festigen: Dann merkst du, was wirklich hängen geblieben ist.',
+      haupt: ['Festigen →', '?format=check-festigen'] },
+    'check-festigen': { name: 'Festigen', ereignis: 'Check gefestigt', schritte: ['recall', 'training', 'test'],
+      rat: 'Check 6 sitzt. Weiter mit dem nächsten Check.',
+      haupt: ['Check 7 neu lernen →', '?format=check-lernen'] },
+    'erklaeren':      { name: 'Erklären', ereignis: 'Check erklärt', schritte: ['feynman'],
+      rat: 'Was du erklären kannst, hast du verstanden. Zum Absichern noch einmal festigen.',
+      haupt: ['Festigen →', '?format=check-festigen'] },
+  };
+  const fKey = FORMATE[q.get('format')] ? q.get('format') : 'check-lernen';
+  const F = FORMATE[fKey];
+  document.querySelector(`.vorschau [data-f="${fKey}"]`).setAttribute('aria-current', 'page');
+  document.getElementById('fname').textContent = F.name;
+  document.title = 'Akzent – ' + F.name;
+
+  const $ = (id) => document.getElementById(id);
+  $('schritte').innerHTML = F.schritte.map((s, i) => `<div class="schritt" data-i="${i}"><div class="spur"><i></i></div><span class="n">${i + 1} · ${NAMEN[s]}</span></div>`).join('');
+  const stand = F.schritte.map(() => ({ anteil: 0, fertig: false, wert: null }));
+  let akt = 0, uhr = null;
+
+  // ─── Werkzeugleiste: dieselbe wie in den Modulen, steuert das Beiblatt im iframe ───
+  const ICON = {
+    tipps: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    beispiel: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    ki: '<path d="m14 4 1.5 3.5L19 9l-3.5 1.5L14 14l-1.5-3.5L9 9l3.5-1.5Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M9.94 14.06 4 20"/>',
+    notizen: '<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>',
+    rechner: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+  };
+  const knopf = (k, t) => `<button data-werkzeug="${k}" title="${t}" aria-label="${t}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg></button>`;
+  $('rail').innerHTML = knopf('tipps', 'Tipps') + knopf('beispiel', 'Beispiel') + knopf('ki', 'KI-Hilfe') + knopf('notizen', 'Notizen') + '<hr>' + knopf('rechner', 'Taschenrechner')
+    + '<button class="unten" data-modus title="Hell / Dunkel / Tafel" aria-label="Hell / Dunkel / Tafel">◐</button>';
+  const markiere = (k) => document.querySelectorAll('[data-werkzeug]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.werkzeug === k));
+
+  // ─── Schritt laden ───
+  function lade(i) {
+    akt = i; stoppeUhr();
+    $('weiter').hidden = true; $('countdown').hidden = true;
+    document.querySelectorAll('.schritt').forEach((s, j) => s.classList.toggle('an', j === i));
+    markiere(null);
+    const zu = GESPERRT[F.schritte[i]] || [];
+    document.querySelectorAll('[data-werkzeug]').forEach((b) => { b.disabled = zu.includes(b.dataset.werkzeug); b.title = b.disabled ? 'Hier aus dem Kopf' : b.getAttribute('aria-label'); });
+    $('modul').src = `${F.schritte[i]}.html?im-player`;
+    zeichne();
+  }
+  function zeichne() {
+    document.querySelectorAll('.schritt').forEach((s, j) => {
+      s.classList.toggle('fertig', stand[j].fertig);
+      s.querySelector('i').style.width = (stand[j].anteil * 100) + '%';
+    });
+  }
+
+  // ─── „Weiter“ erst nach Abschluss des Schritts; nach passiven Schritten mit Countdown ───
+  function fertig(i, wert) {
+    if (stand[i].fertig) return;
+    stand[i].fertig = true; stand[i].anteil = 1; stand[i].wert = wert; zeichne();
+    const letzter = i === F.schritte.length - 1;
+    const b = $('weiter');
+    b.textContent = letzter ? 'Abschließen →' : `Weiter zum ${NAMEN[F.schritte[i + 1]]} →`;
+    b.hidden = false;
+    if (PASSIV.includes(F.schritte[i]) && !letzter) starteUhr(5);
+  }
+  function starteUhr(s) {
+    const c = $('countdown');
+    const zeige = () => { c.innerHTML = `geht weiter in ${s} … <button id="halt">halt</button>`; };
+    zeige(); c.hidden = false;
+    uhr = setInterval(() => { s -= 1; if (s <= 0) { weiter(); } else zeige(); }, 1000);
+  }
+  function stoppeUhr() { clearInterval(uhr); uhr = null; $('countdown').hidden = true; }
+  function weiter() {
+    stoppeUhr();
+    if (akt < F.schritte.length - 1) lade(akt + 1); else abschluss();
+  }
+
+  // ─── Abschluss ───
+  function zeile(s, st) {
+    const t = {
+      video: 'angesehen',
+      warmup: 'alle Karten durchgearbeitet',
+      training: st.wert === 1 ? 'Aufgabe richtig gelöst' : st.wert === 0 ? 'Lösung angesehen' : 'bearbeitet',
+      recall: '2 von 4 Tipps erinnert',
+      test: st.wert != null ? `${Math.round(st.wert * 100)}\u00a0% richtig` : 'bearbeitet',
+      feynman: '2 von 3 Punkten gut erklärt',
+    }[s];
+    const voll = st.fertig && !(s === 'training' && st.wert === 0);
+    return `<div><span class="m${voll ? '' : ' halb'}">${voll ? '✓' : '/'}</span><b>${NAMEN[s]}</b><span>${st.fertig ? t : 'übersprungen'}</span></div>`;
+  }
+  function abschluss() {
+    stoppeUhr();
+    $('buehne').hidden = true; $('abschluss').hidden = false; document.body.classList.add('am-ende');
+    $('weiter').hidden = true; markiere(null);
+    document.querySelectorAll('.schritt').forEach((s) => s.classList.remove('an'));
+    $('a-kopf').textContent = `${F.name} · ${F.ereignis}`;
+    $('a-titel').textContent = 'Check 6 · Einfache Extrempunkte';
+    $('a-durchlauf').innerHTML = F.schritte.map((s, i) => zeile(s, stand[i])).join('');
+    $('a-rat').textContent = F.rat;
+    $('a-haupt').textContent = F.haupt[0]; $('a-haupt').href = F.haupt[1];
+  }
+
+  // ─── Nachrichten der Module ───
+  addEventListener('message', (e) => {
+    const d = e.data || {};
+    if (d.fortschritt && d.fortschritt === F.schritte[akt]) { stand[akt].anteil = Math.max(stand[akt].anteil, d.anteil || 0); zeichne(); }
+    if (d.fertig && d.fertig === F.schritte[akt]) fertig(akt, d.wert);
+    if ('werkzeugOffen' in d) markiere(d.werkzeugOffen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#weiter')) weiter();
+    if (e.target.closest('#halt')) stoppeUhr();
+    const w = e.target.closest('[data-werkzeug]');
+    if (w) {
+      const an = w.getAttribute('aria-pressed') === 'true';
+      $('modul').contentWindow.postMessage({ werkzeug: an ? null : w.dataset.werkzeug }, '*');
+    }
+    // Modus/Hintergrund/Karten schaltet akzent.js; das Modul im iframe zieht nach
+    if (e.target.closest('[data-modus], [data-ein]')) setTimeout(() => $('modul').contentWindow.postMessage({ einstellungen: true }, '*'), 0);
+    if (e.target.closest('#demo-fertig')) { if (!$('buehne').hidden) fertig(akt, F.schritte[akt] === 'test' ? 0.8 : 1); }
+    if (e.target.closest('#demo-ende')) { stand.forEach((s, i) => { s.fertig = true; s.anteil = 1; s.wert = F.schritte[i] === 'test' ? 0.8 : 1; }); zeichne(); abschluss(); }
+  });
+
+  if (q.has('ende')) { stand.forEach((s, i) => { s.fertig = true; s.anteil = 1; s.wert = F.schritte[i] === 'test' ? 0.8 : 1; }); zeichne(); abschluss(); }
+  else lade(Number(q.get('schritt')) || 0);
+})();
+</script>
+</body>
+</html>
