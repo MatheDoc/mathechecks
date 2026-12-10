@@ -32,7 +32,7 @@ $$\begin{aligned}
 T_1' &= 8\,994{,}11 - 52\,950{,}29 \cdot 0{,}04 \approx 6\,876{,}10\,\text{€} \\
 8\,994{,}11 &= 6\,876{,}10 \cdot 1{,}04^n \\
 1{,}04^n &\approx 1{,}3080 \\
-n &= \frac{\ln 1{,}3080}{\ln 1{,}04} \approx 6{,}85
+n &= \log_{1{,}04}(1{,}3080) \approx 6{,}85
 \end{aligned}$$
 
 Statt 10 Jahren dauert die Rückzahlung nur noch etwa $6{,}85$ Jahre – die Laufzeit verkürzt sich um gut 3 Jahre.
@@ -42,6 +42,6 @@ Statt 10 Jahren dauert die Rückzahlung nur noch etwa $6{,}85$ Jahre – die Lau
 Angenommen, der Fahrradladen leistet keine Sondertilgung, sondern setzt im 6. Jahr die Tilgung aus und zahlt nur die Zinsen: $Z_6 = 72\,950{,}29 \cdot 0{,}04 \approx 2\,918{,}01$ €. Die Restschuld bleibt bei $72\,950{,}29$ €.
 
 - *Laufzeit fest:* Für die verbleibenden 9 Jahre gilt $A' = \frac{72\,950{,}29 \cdot 1{,}04^9 \cdot 0{,}04}{1{,}04^9 - 1} \approx 9\,811{,}30$ € – höher als zuvor, weil ein Tilgungsjahr fehlt.
-- *Annuität fest:* $T_1' = 8\,994{,}11 - 2\,918{,}01 = 6\,076{,}10$ €, also $1{,}04^n = \frac{8\,994{,}11}{6\,076{,}10} \approx 1{,}4802$ und $n = \frac{\ln 1{,}4802}{\ln 1{,}04} \approx 10$. Nach der Pause dauert es genau die ursprünglich noch ausstehenden 10 Jahre – die Gesamtlaufzeit verlängert sich um das Pausenjahr auf 16 Jahre.
+- *Annuität fest:* $T_1' = 8\,994{,}11 - 2\,918{,}01 = 6\,076{,}10$ €, also $1{,}04^n = \frac{8\,994{,}11}{6\,076{,}10} \approx 1{,}4802$ und $n = \log_{1{,}04}(1{,}4802) \approx 10$. Nach der Pause dauert es genau die ursprünglich noch ausstehenden 10 Jahre – die Gesamtlaufzeit verlängert sich um das Pausenjahr auf 16 Jahre.
 
 In beiden Situationen ist das Vorgehen gleich: aktuelle Restschuld als neues $K_0$ nehmen, dann entweder mit fester Restlaufzeit die Annuität oder mit fester Annuität die Laufzeit neu bestimmen.

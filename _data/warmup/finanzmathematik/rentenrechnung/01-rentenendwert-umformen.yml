@@ -97,7 +97,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Schritt 2:</strong> $n$ steht im Exponenten – der Logarithmus holt $n$ nach unten.'
         knopf: 'Mit Logarithmus auflösen'
-        text: '$$\begin{align*}1{,}04^n&\approx 1{,}5333\\ n&=\frac{\ln 1{,}5333}{\ln 1{,}04}\\ &\approx 10{,}90\end{align*}$$<p>Nach etwa $10{,}90$ Jahren ist der Endwert von $20\,000$ € erreicht.</p>'
+        text: '$$\begin{align*}1{,}04^n&\approx 1{,}5333\\ n&=\log_{1{,}04}(1{,}5333)\\ &\approx 10{,}90\end{align*}$$<p>Nach etwa $10{,}90$ Jahren ist der Endwert von $20\,000$ € erreicht.</p>'
         zeige: { eintraege: [n] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
@@ -112,7 +112,7 @@ karten:
           - { links: '$25\,000=r\cdot 12{,}5779$', rechts: 'durch $12{,}5779$ teilen' }
           - { links: '$15\,000=\dfrac{1\,200\cdot(1{,}03^n-1)}{0{,}03}$', rechts: 'mit $0{,}03$ multiplizieren' }
           - { links: '$450=1\,200\cdot(1{,}03^n-1)$', rechts: 'durch $1\,200$ teilen, dann $+1$' }
-          - { links: '$1{,}03^n=1{,}375$', rechts: 'Logarithmus: $n=\dfrac{\ln 1{,}375}{\ln 1{,}03}$' }
+          - { links: '$1{,}03^n=1{,}375$', rechts: 'Logarithmus: $n=\log_{1{,}03}(1{,}375)$' }
         danach: '<p>Merke dir für $n$ die feste Reihenfolge von außen nach innen: <strong>mal $(q-1)$ → geteilt durch $r$ (bzw. $r\cdot q$) → $+1$ → Logarithmus</strong>.</p>'
 
   - phase: mitmachen
@@ -158,7 +158,7 @@ karten:
         frage: '<strong>Schritt 2:</strong> Wende den Logarithmus an und runde auf 2 Nachkommastellen.'
         felder:
           - { label: '$n\approx$', loesung: 6.90, toleranz: 0.05, einheit: 'Jahre' }
-        hinweis: '$n=\frac{\ln 1{,}4}{\ln 1{,}05}$.'
+        hinweis: '$n=\log_{1{,}05}(1{,}4)$.'
 
   - phase: mitmachen
     titel: 'Noch einmal n – vorschüssig und mit weniger Hilfe'
@@ -177,5 +177,5 @@ karten:
         felder:
           - { label: '$1{,}04^n=$', loesung: 1.5 }
           - { label: '$n\approx$', loesung: 10.34, toleranz: 0.05, einheit: 'Jahre' }
-        hinweis: '$13\,000\cdot 0{,}04=520$, dann $520:1\,040=0{,}5$, also $1{,}04^n=1{,}5$ und $n=\frac{\ln 1{,}5}{\ln 1{,}04}$.'
-        danach: '$$\begin{align*}13\,000\cdot 0{,}04&=1\,040\cdot(1{,}04^n-1)\\ 520&=1\,040\cdot(1{,}04^n-1)\quad|:1\,040\\ 0{,}5&=1{,}04^n-1\quad|+1\\ 1{,}04^n&=1{,}5\\ n&=\frac{\ln 1{,}5}{\ln 1{,}04}\approx 10{,}34\end{align*}$$'
+        hinweis: '$13\,000\cdot 0{,}04=520$, dann $520:1\,040=0{,}5$, also $1{,}04^n=1{,}5$ und $n=\log_{1{,}04}(1{,}5)$.'
+        danach: '$$\begin{align*}13\,000\cdot 0{,}04&=1\,040\cdot(1{,}04^n-1)\\ 520&=1\,040\cdot(1{,}04^n-1)\quad|:1\,040\\ 0{,}5&=1{,}04^n-1\quad|+1\\ 1{,}04^n&=1{,}5\\ n&=\log_{1{,}04}(1{,}5)\approx 10{,}34\end{align*}$$'

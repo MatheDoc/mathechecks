@@ -27,7 +27,7 @@ Nach 7 Jahren kann der Verein über rund $14\,264{,}23$ € verfügen.
 $$\begin{aligned}
 4\,000 &= 3\,000 \cdot 1{,}03^n \\
 1{,}03^n &= \frac{4\,000}{3\,000} \approx 1{,}3333 \\
-n &= \frac{\ln 1{,}3333}{\ln 1{,}03} \approx 9{,}73
+n &= \log_{1{,}03}(1{,}3333) \approx 9{,}73
 \end{aligned}$$
 
 Das Guthaben erreicht nach etwa $9{,}73$ Jahren die Marke von $4\,000$ €.

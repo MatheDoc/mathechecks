@@ -124,7 +124,7 @@ karten:
         felder:
           - { label: '$n_2\approx$', loesung: 5.01, toleranz: 0.05, einheit: 'Jahre' }
         hinweis: 'Durch $K_4$ teilen: $1{,}05^{n_2}\approx 1{,}2772$. $n_2$ steht im Exponenten, also Logarithmus.'
-        danach: '$$\begin{align*}1{,}05^{n_2}&\approx 1{,}2772\\ n_2&=\frac{\ln 1{,}2772}{\ln 1{,}05}\approx 5{,}01\end{align*}$$<p>Die zweite Phase dauert etwa 5 Jahre. Dass nicht genau $5$ herauskommt, liegt am gerundeten Endbetrag.</p>'
+        danach: '$$\begin{align*}1{,}05^{n_2}&\approx 1{,}2772\\ n_2&=\log_{1{,}05}(1{,}2772)\approx 5{,}01\end{align*}$$<p>Die zweite Phase dauert etwa 5 Jahre. Dass nicht genau $5$ herauskommt, liegt am gerundeten Endbetrag.</p>'
 
   - phase: mitmachen
     titel: 'Neue Zahlen: rückwärts'

@@ -34,7 +34,7 @@ $$\begin{aligned}
 20\,000 \cdot 0{,}04 &= 1\,500 \cdot (1{,}04^n - 1) \\
 \frac{800}{1\,500} + 1 &= 1{,}04^n \\
 1{,}04^n &= 1{,}5333 \\
-n &= \frac{\ln 1{,}5333}{\ln 1{,}04} \approx 10{,}90
+n &= \log_{1{,}04}(1{,}5333) \approx 10{,}90
 \end{aligned}$$
 
 Nach etwa $10{,}9$ Jahren – also im Laufe des 11. Jahres – ist der Endwert von $20\,000$ € erreicht.

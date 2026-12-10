@@ -120,7 +120,7 @@ Der Zinsfaktor ist in jedem Jahr $1{,}03$; der große Bogen steht für $\cdot\,1
    - $K_n$: ausrechnen.
    - $K_0$: durch $q^n$ teilen.
    - $p$: durch $K_0$ teilen und die $n$-te Wurzel ziehen, das liefert $q$; dann $p=(q-1)\cdot 100$.
-   - $n$: durch $K_0$ teilen und logarithmieren: $n=\frac{\ln(K_n/K_0)}{\ln q}$.
+   - $n$: durch $K_0$ teilen und logarithmieren: $n=\log_q(K_n/K_0)$.
 4. **Ergebnis** mit Einheit angeben (€, %, Jahre). Zwischenwerte wie $q^n$ nicht runden.
 </section>
 
@@ -152,7 +152,7 @@ $$
 \begin{align*}
 4\,200&=3\,000\cdot 1{,}025^n\\
 1{,}025^n&=\luecke[20mm]\\
-n&=\frac{\ln\luecke[20mm]}{\ln\luecke[20mm]}\approx\luecke[25mm]
+n&=\log_{\luecke[15mm]}(\luecke[20mm])\approx\luecke[25mm]
 \end{align*}
 $$
 
@@ -161,7 +161,7 @@ Die Zinsen werden am Jahresende gutgeschrieben. Lena hat also nach <span class="
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
 **a)** $q^7=\frac{3\,600}{3\,000}=1{,}2$, $q=\sqrt[7]{1{,}2}\approx 1{,}0264$, $p=(1{,}0264-1)\cdot 100\approx 2{,}64\,\%$.
 
-**b)** $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\frac{\ln 1{,}4}{\ln 1{,}025}\approx 13{,}63$. Nach 13 Jahren hat Lena erst $3\,000\cdot 1{,}025^{13}\approx 4\,135{,}53$ €, nach 14 Jahren $3\,000\cdot 1{,}025^{14}\approx 4\,238{,}92$ €. Also nach 14 vollen Jahren.
+**b)** $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\log_{1{,}025}(1{,}4)\approx 13{,}63$. Nach 13 Jahren hat Lena erst $3\,000\cdot 1{,}025^{13}\approx 4\,135{,}53$ €, nach 14 Jahren $3\,000\cdot 1{,}025^{14}\approx 4\,238{,}92$ €. Also nach 14 vollen Jahren.
 </div>
 </section>
 
@@ -199,7 +199,7 @@ Ein Kapital wird mit 3 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto.
 <div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-**a)** Verdoppelt heißt $K_n=2\cdot K_0$. Teilt man $K_0\cdot 1{,}03^n=2\cdot K_0$ durch $K_0$, bleibt die Gleichung $1{,}03^n=2$ übrig, in der $K_0$ nicht mehr vorkommt. Also $n=\frac{\ln 2}{\ln 1{,}03}\approx 23{,}45$. Wegen $1{,}03^{23}\approx 1{,}9736<2$ und $1{,}03^{24}\approx 2{,}0328>2$ hat sich das Kapital nach 24 vollen Jahren zum ersten Mal verdoppelt.
+**a)** Verdoppelt heißt $K_n=2\cdot K_0$. Teilt man $K_0\cdot 1{,}03^n=2\cdot K_0$ durch $K_0$, bleibt die Gleichung $1{,}03^n=2$ übrig, in der $K_0$ nicht mehr vorkommt. Also $n=\log_{1{,}03}(2)\approx 23{,}45$. Wegen $1{,}03^{23}\approx 1{,}9736<2$ und $1{,}03^{24}\approx 2{,}0328>2$ hat sich das Kapital nach 24 vollen Jahren zum ersten Mal verdoppelt.
 
 **b)** $q^{12}=2$, also $q=\sqrt[12]{2}\approx 1{,}0595$ und $p\approx 5{,}95\,\%$. Für die halbe Verdopplungszeit braucht man also knapp den doppelten Zinssatz.
 </div>

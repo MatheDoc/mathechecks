@@ -31,7 +31,7 @@ $$\begin{aligned}
 0 &= 1{,}02^n \cdot (80\,000 - 357\,000) + 357\,000 \\
 277\,000 \cdot 1{,}02^n &= 357\,000 \\
 1{,}02^n &= \frac{357\,000}{277\,000} \approx 1{,}2888 \\
-n &= \frac{\ln 1{,}2888}{\ln 1{,}02} \approx 12{,}81
+n &= \log_{1{,}02}(1{,}2888) \approx 12{,}81
 \end{aligned}$$
 
 Das Kapital reicht für etwa $12{,}8$ Jahre, also für 12 volle Entnahmen von $7\,000$ € und eine kleinere Restentnahme im 13. Jahr.

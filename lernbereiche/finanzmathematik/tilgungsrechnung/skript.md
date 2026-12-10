@@ -80,7 +80,7 @@ $$
 
 Er ergibt sich aus der Beobachtung, dass die Tilgung von Jahr zu Jahr um den Faktor $q$ wächst ($T_{k+1} = T_k \cdot q$, weil die eingesparten Zinsen der Tilgung zugutekommen). Im letzten Jahr ist $T_n = T_1 \cdot q^{n-1}$; diese Restschuld wird samt Zinsen durch die letzte Annuität abgelöst: $A = T_n \cdot q = T_1 \cdot q^n$. Aufgelöst nach $q^n = \frac{A}{T_1}$ liefert der Logarithmus die Laufzeit.
 
-Könnte Mara jährlich 9 000 € aufbringen, wäre $T_1 = 9\,000 - 3\,000 = 6\,000$ € und $n = \frac{\ln(9\,000 / 6\,000)}{\ln 1{,}05} \approx 8{,}31$ – das Darlehen wäre schon im neunten Jahr getilgt.
+Könnte Mara jährlich 9 000 € aufbringen, wäre $T_1 = 9\,000 - 3\,000 = 6\,000$ € und $n = \log_{1{,}05}(9\,000 / 6\,000) \approx 8{,}31$ – das Darlehen wäre schon im neunten Jahr getilgt.
 
 {% include check-anker.html nummer="2" %}
 
@@ -135,7 +135,7 @@ $$
 Das Café läuft gut: Zusammen mit der fünften Annuität leistet Mara eine **Sondertilgung** von 10 000 €. Die Restschuld nach fünf Jahren sinkt damit von $RK_5 \approx 33\,641{,}25$ € auf $33\,641{,}25 - 10\,000 = 23\,641{,}25$ €. Anschließend gibt es zwei Möglichkeiten:
 
 - Die Laufzeit bleibt bei zehn Jahren, die Annuität wird neu berechnet: $A_{\text{neu}} = \frac{23\,641{,}25 \cdot 1{,}05^5 \cdot 0{,}05}{1{,}05^5 - 1} \approx 5\,460{,}53$ €.
-- Die Annuität bleibt bei 7 770,27 €, die Laufzeit verkürzt sich: $T_1' = 7\,770{,}27 - 23\,641{,}25 \cdot 0{,}05 \approx 6\,588{,}21$ € und $n = \frac{\ln(7\,770{,}27 / 6\,588{,}21)}{\ln 1{,}05} \approx 3{,}38$ – statt fünf nur noch gut drei Jahre.
+- Die Annuität bleibt bei 7 770,27 €, die Laufzeit verkürzt sich: $T_1' = 7\,770{,}27 - 23\,641{,}25 \cdot 0{,}05 \approx 6\,588{,}21$ € und $n = \log_{1{,}05}(7\,770{,}27 / 6\,588{,}21) \approx 3{,}38$ – statt fünf nur noch gut drei Jahre.
 
 Wäre das Jahr dagegen schlecht gelaufen, könnte Mara eine **Tilgungspause** vereinbaren: Im sechsten Jahr zahlt sie nur die Zinsen ($33\,641{,}25 \cdot 0{,}05 \approx 1\,682{,}06$ €), die Restschuld bleibt unverändert. Auch hier gibt es dieselben zwei Möglichkeiten:
 

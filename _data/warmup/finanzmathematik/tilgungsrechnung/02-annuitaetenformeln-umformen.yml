@@ -32,7 +32,7 @@ karten:
           - '$9\,000$ €'
         korrekt: 0
         hinweis: 'Im ersten Jahr fallen $5\,\%$ von $60\,000$ €, also $3\,000$ € Zinsen an. Nur der Rest tilgt die Schuld.'
-        danach: '<p>Damit ist $n$ wie bei der Zinseszinsformel bestimmbar:</p>$$\begin{align*}9\,000&=6\,000\cdot 1{,}05^n\\ 1{,}05^n&=1{,}5\\ n&=\frac{\ln 1{,}5}{\ln 1{,}05}\approx 8{,}31\end{align*}$$<p><strong>Merke:</strong></p><ul><li>$A$ oder $K_0$ gesucht → Annuitätenformel.</li><li>$n$ gesucht → erst $T_1=A-Z_1$, dann $A=T_1\cdot q^n$ mit dem Logarithmus lösen.</li></ul>'
+        danach: '<p>Damit ist $n$ wie bei der Zinseszinsformel bestimmbar:</p>$$\begin{align*}9\,000&=6\,000\cdot 1{,}05^n\\ 1{,}05^n&=1{,}5\\ n&=\log_{1{,}05}(1{,}5)\approx 8{,}31\end{align*}$$<p><strong>Merke:</strong></p><ul><li>$A$ oder $K_0$ gesucht → Annuitätenformel.</li><li>$n$ gesucht → erst $T_1=A-Z_1$, dann $A=T_1\cdot q^n$ mit dem Logarithmus lösen.</li></ul>'
 
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
@@ -68,7 +68,7 @@ karten:
           - '$5\,000=4\,000\cdot 1{,}04^n$'
         korrekt: 0
         hinweis: 'In $A=T_1\cdot q^n$ steht die Tilgung $T_1$, nicht die Darlehenssumme $K_0$.'
-        danach: '$$\begin{align*}1{,}04^n&=1{,}8\\ n&=\frac{\ln 1{,}8}{\ln 1{,}04}\approx 14{,}99\end{align*}$$<p>Das Darlehen ist nach etwa $15$ Jahren getilgt.</p>'
+        danach: '$$\begin{align*}1{,}04^n&=1{,}8\\ n&=\log_{1{,}04}(1{,}8)\approx 14{,}99\end{align*}$$<p>Das Darlehen ist nach etwa $15$ Jahren getilgt.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -86,4 +86,4 @@ karten:
           - { label: '$T_1=$', loesung: 2000, einheit: '€' }
           - { label: '$n\approx$', loesung: 14.21, toleranz: 0.05, einheit: 'Jahre' }
         hinweis: '$T_1=4\,000-40\,000\cdot 0{,}05$. Dann $4\,000=T_1\cdot 1{,}05^n$ nach $1{,}05^n$ auflösen und logarithmieren.'
-        danach: '$$\begin{align*}T_1&=4\,000-2\,000=2\,000\\ 4\,000&=2\,000\cdot 1{,}05^n\\ 1{,}05^n&=2\\ n&=\frac{\ln 2}{\ln 1{,}05}\approx 14{,}21\end{align*}$$'
+        danach: '$$\begin{align*}T_1&=4\,000-2\,000=2\,000\\ 4\,000&=2\,000\cdot 1{,}05^n\\ 1{,}05^n&=2\\ n&=\log_{1{,}05}(2)\approx 14{,}21\end{align*}$$'

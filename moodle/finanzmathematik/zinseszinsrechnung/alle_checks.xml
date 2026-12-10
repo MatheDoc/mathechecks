@@ -268,7 +268,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(q = \dfrac{\ln(K_n / K_0)}{\ln n}\)</p>]]></text>
+      <text><![CDATA[<p>\(q = \log_n(K_n / K_0)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Der Logarithmus wird gebraucht, wenn n gesucht ist</p>]]></text>
       </feedback>
@@ -309,21 +309,21 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(n = \dfrac{\ln 2}{\ln q}\)</p>]]></text>
+      <text><![CDATA[<p>\(n = \log_q(2)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n = \dfrac{\ln q}{\ln 2}\)</p>]]></text>
+      <text><![CDATA[<p>\(n = \log_2(q)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zähler und Nenner vertauscht</p>]]></text>
+        <text><![CDATA[<p>Basis und Argument des Logarithmus vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n = \ln 2 - \ln q\)</p>]]></text>
+      <text><![CDATA[<p>\(n = \dfrac{2}{q}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Logarithmen werden dividiert, nicht subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Division löst keine Potenz auf</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

@@ -27,7 +27,7 @@
         },
         {
             "frage": "Wie wird die neue Restlaufzeit nach einer Sondertilgung bei fester Annuität berechnet?",
-            "antworten": ["\\(T_1' = A - RK' \\cdot \\frac{p}{100}\\), dann \\(n = \\frac{\\ln(A / T_1')}{\\ln q}\\)", "Alte Laufzeit minus Sondertilgung geteilt durch Annuität", "Restschuld geteilt durch Annuität", "Die Laufzeit ändert sich nicht"],
+            "antworten": ["\\(T_1' = A - RK' \\cdot \\frac{p}{100}\\), dann \\(n = \\log_q(A / T_1')\\)", "Alte Laufzeit minus Sondertilgung geteilt durch Annuität", "Restschuld geteilt durch Annuität", "Die Laufzeit ändert sich nicht"],
             "fehler": ["Das ist keine korrekte Formel", "Das ignoriert die Zinsen", "Bei fester Annuität verkürzt sich die Laufzeit"]
         },
         {

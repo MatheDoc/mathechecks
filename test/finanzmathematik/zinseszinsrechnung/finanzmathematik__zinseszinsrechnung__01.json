@@ -22,13 +22,13 @@
         },
         {
             "frage": "Aus \\(K_0 \\cdot q^n = K_n\\) soll der Zinsfaktor \\(q\\) bestimmt werden. Welcher Rechenschritt führt zum Ziel?",
-            "antworten": ["\\(q = \\sqrt[n]{\\dfrac{K_n}{K_0}}\\)", "\\(q = \\dfrac{K_n}{K_0 \\cdot n}\\)", "\\(q = \\dfrac{\\ln(K_n / K_0)}{\\ln n}\\)", "\\(q = \\left(\\dfrac{K_n}{K_0}\\right)^n\\)"],
+            "antworten": ["\\(q = \\sqrt[n]{\\dfrac{K_n}{K_0}}\\)", "\\(q = \\dfrac{K_n}{K_0 \\cdot n}\\)", "\\(q = \\log_n(K_n / K_0)\\)", "\\(q = \\left(\\dfrac{K_n}{K_0}\\right)^n\\)"],
             "fehler": ["Division durch n löst keine Potenz auf", "Der Logarithmus wird gebraucht, wenn n gesucht ist", "Potenzieren statt Wurzelziehen"]
         },
         {
             "frage": "Aus \\(q^n = 2\\) soll \\(n\\) bestimmt werden. Welcher Ausdruck ist richtig?",
-            "antworten": ["\\(n = \\dfrac{\\ln 2}{\\ln q}\\)", "\\(n = \\dfrac{\\ln q}{\\ln 2}\\)", "\\(n = \\ln 2 - \\ln q\\)", "\\(n = \\sqrt[q]{2}\\)"],
-            "fehler": ["Zähler und Nenner vertauscht", "Logarithmen werden dividiert, nicht subtrahiert", "Wurzelziehen löst nach der Basis auf, nicht nach dem Exponenten"]
+            "antworten": ["\\(n = \\log_q(2)\\)", "\\(n = \\log_2(q)\\)", "\\(n = \\dfrac{2}{q}\\)", "\\(n = \\sqrt[q]{2}\\)"],
+            "fehler": ["Basis und Argument des Logarithmus vertauscht", "Division löst keine Potenz auf", "Wurzelziehen löst nach der Basis auf, nicht nach dem Exponenten"]
         },
         {
             "frage": "Ein Kapital verdoppelt sich in 10 Jahren. Was gilt für den Zinsfaktor \\(q\\)?",

@@ -95,7 +95,7 @@ karten:
       - typ: aufdecken
         frage: 'Beide zu Ende rechnen.'
         knopf: 'Rechnung zeigen'
-        text: '<p><strong>c)</strong> 8. Wurzel ziehen, dann $p$ aus $q$ bestimmen:</p>$$\begin{align*}q^8&=1{,}3\\ q&=\sqrt[8]{1{,}3}\approx 1{,}0333\\ p&=(q-1)\cdot 100\approx 3{,}33\end{align*}$$<p>Der Zinssatz beträgt etwa $3{,}33\,\%$.</p><p><strong>d)</strong> Auf beiden Seiten den Logarithmus bilden. Er holt den Exponenten als Faktor nach vorn: $\ln(1{,}04^n)=n\cdot\ln 1{,}04$. Dann durch $\ln 1{,}04$ teilen:</p>$$\begin{align*}1{,}04^n&=1{,}5\\ n\cdot\ln 1{,}04&=\ln 1{,}5\\ n&=\frac{\ln 1{,}5}{\ln 1{,}04}\\ &\approx 10{,}34\end{align*}$$<p>Nach etwa $10{,}34$ Jahren ist das Kapital auf $15\,000$ € angewachsen.</p>'
+        text: '<p><strong>c)</strong> 8. Wurzel ziehen, dann $p$ aus $q$ bestimmen:</p>$$\begin{align*}q^8&=1{,}3\\ q&=\sqrt[8]{1{,}3}\approx 1{,}0333\\ p&=(q-1)\cdot 100\approx 3{,}33\end{align*}$$<p>Der Zinssatz beträgt etwa $3{,}33\,\%$.</p><p><strong>d)</strong> $n$ steht im Exponenten. Der Logarithmus zur Basis $1{,}04$ beantwortet genau die Frage: Mit welchem Exponenten wird $1{,}04$ zu $1{,}5$?</p>$$\begin{align*}1{,}04^n&=1{,}5\\ n&=\log_{1{,}04}(1{,}5)\\ &\approx 10{,}34\end{align*}$$<p>Nach etwa $10{,}34$ Jahren ist das Kapital auf $15\,000$ € angewachsen.</p>'
         zeige: { eintraege: [p, n] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
@@ -188,5 +188,5 @@ karten:
         frage: 'Rechne $n$ aus, auf 2 Nachkommastellen.'
         felder:
           - { label: '$n\approx$', loesung: 8.07, toleranz: 0.05, einheit: 'Jahre' }
-        hinweis: '$n$ steht im Exponenten, also Logarithmus: $n=\frac{\ln 1{,}6}{\ln 1{,}06}$.'
-        danach: '$$n=\frac{\ln 1{,}6}{\ln 1{,}06}\approx 8{,}07$$<p>Nach etwa $8{,}07$ Jahren ist das Kapital auf $8\,000$ € angewachsen.</p>'
+        hinweis: '$n$ steht im Exponenten, also Logarithmus: $n=\log_{1{,}06}(1{,}6)$.'
+        danach: '$$n=\log_{1{,}06}(1{,}6)\approx 8{,}07$$<p>Nach etwa $8{,}07$ Jahren ist das Kapital auf $8\,000$ € angewachsen.</p>'

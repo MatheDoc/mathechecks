@@ -31,7 +31,7 @@ $$\begin{aligned}
 T_1 &= 10\,000 - 120\,000 \cdot 0{,}03 = 10\,000 - 3\,600 = 6\,400\,\text{€} \\
 10\,000 &= 6\,400 \cdot 1{,}03^n \\
 1{,}03^n &= 1{,}5625 \\
-n &= \frac{\ln 1{,}5625}{\ln 1{,}03} \approx 15{,}10
+n &= \log_{1{,}03}(1{,}5625) \approx 15{,}10
 \end{aligned}$$
 
 Das Darlehen ist nach etwa $15{,}1$ Jahren getilgt: 15 volle Annuitäten und eine kleine Restzahlung im 16. Jahr.

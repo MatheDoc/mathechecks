@@ -22,7 +22,7 @@
         },
         {
             "frage": "Die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?",
-            "antworten": ["\\(T_1\\) berechnen, dann \\(q^n = \\frac{A}{T_1}\\) und \\(n = \\frac{\\ln(A/T_1)}{\\ln q}\\)", "\\(n = \\frac{K_0}{A}\\)", "\\(n = \\frac{A}{K_0}\\)", "Die \\(n\\)-te Wurzel ziehen"],
+            "antworten": ["\\(T_1\\) berechnen, dann \\(q^n = \\frac{A}{T_1}\\) und \\(n = \\log_q(A/T_1)\\)", "\\(n = \\frac{K_0}{A}\\)", "\\(n = \\frac{A}{K_0}\\)", "Die \\(n\\)-te Wurzel ziehen"],
             "fehler": ["Das ignoriert die Zinsen", "Das ergibt keine sinnvolle Zahl", "Wurzel löst nach der Basis auf"]
         },
         {

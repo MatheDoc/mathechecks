@@ -38,7 +38,7 @@ Dann wird die Formel nach $q^n$ aufgelöst und logarithmiert:
 $$\begin{aligned}
 9\,000 &= 5\,000 \cdot 1{,}04^n \\
 1{,}04^n &= 1{,}8 \\
-n &= \frac{\ln 1{,}8}{\ln 1{,}04} \approx 14{,}99
+n &= \log_{1{,}04}(1{,}8) \approx 14{,}99
 \end{aligned}$$
 
 Das Darlehen ist nach etwa 15 Jahren getilgt.

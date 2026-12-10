@@ -88,7 +88,7 @@ karten:
       - typ: aufdecken
         frage: 'Gleichung aufstellen und nach $n$ auflösen'
         knopf: 'Rechnung zeigen'
-        text: '<p>Wie in Check 4: Vorfaktor ausrechnen ($\frac{5\,000\cdot 1{,}02}{0{,}02}=255\,000$), $1{,}02^n$-Terme zusammenfassen, Logarithmus.</p>$$\begin{align*}0&=60\,000\cdot 1{,}02^n\\ &\quad-255\,000\cdot(1{,}02^n-1)\\ 0&=-195\,000\cdot 1{,}02^n+255\,000\\ 1{,}02^n&=\frac{255\,000}{195\,000}\\ &\approx 1{,}3077\\ n&=\frac{\ln 1{,}3077}{\ln 1{,}02}\\ &\approx 13{,}55\end{align*}$$<p>Das Kapital reicht für 13 volle Entnahmen, die 14. ist nur noch teilweise möglich.</p>'
+        text: '<p>Wie in Check 4: Vorfaktor ausrechnen ($\frac{5\,000\cdot 1{,}02}{0{,}02}=255\,000$), $1{,}02^n$-Terme zusammenfassen, Logarithmus.</p>$$\begin{align*}0&=60\,000\cdot 1{,}02^n\\ &\quad-255\,000\cdot(1{,}02^n-1)\\ 0&=-195\,000\cdot 1{,}02^n+255\,000\\ 1{,}02^n&=\frac{255\,000}{195\,000}\\ &\approx 1{,}3077\\ n&=\log_{1{,}02}(1{,}3077)\\ &\approx 13{,}55\end{align*}$$<p>Das Kapital reicht für 13 volle Entnahmen, die 14. ist nur noch teilweise möglich.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -140,4 +140,4 @@ karten:
           - { label: '$1{,}04^n=$', loesung: 1.5 }
           - { label: '$n\approx$', loesung: 10.34, toleranz: 0.05, einheit: 'Jahre' }
         hinweis: 'Nachschüssiger Abbau mit $E_n=11\,250$ und $\frac{1\,500}{0{,}04}=37\,500$: $11\,250=20\,000\cdot 1{,}04^n-37\,500\cdot(1{,}04^n-1)$, zusammengefasst $11\,250=-17\,500\cdot 1{,}04^n+37\,500$.'
-        danach: '<p>Zusammengefasst und umgestellt:</p>$$\begin{align*}17\,500\cdot 1{,}04^n&=26\,250\\ 1{,}04^n&=1{,}5\\ n&=\frac{\ln 1{,}5}{\ln 1{,}04}\\ &\approx 10{,}34\end{align*}$$'
+        danach: '<p>Zusammengefasst und umgestellt:</p>$$\begin{align*}17\,500\cdot 1{,}04^n&=26\,250\\ 1{,}04^n&=1{,}5\\ n&=\log_{1{,}04}(1{,}5)\\ &\approx 10{,}34\end{align*}$$'

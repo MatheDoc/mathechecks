@@ -37,8 +37,8 @@
         },
         {
             "frage": "Aus \\(q^n = 1{,}5\\) folgt für \\(n\\):",
-            "antworten": ["\\(n = \\dfrac{\\ln 1{,}5}{\\ln q}\\)", "\\(n = \\dfrac{1{,}5}{q}\\)", "\\(n = \\ln(1{,}5 \\cdot q)\\)", "\\(n = 1{,}5^q\\)"],
-            "fehler": ["Division löst keine Potenz auf", "Logarithmengesetze falsch angewendet", "Basis und Exponent vertauscht"]
+            "antworten": ["\\(n = \\log_q(1{,}5)\\)", "\\(n = \\dfrac{1{,}5}{q}\\)", "\\(n = \\log_{1{,}5}(q)\\)", "\\(n = 1{,}5^q\\)"],
+            "fehler": ["Division löst keine Potenz auf", "Basis und Argument des Logarithmus vertauscht", "Basis und Exponent vertauscht"]
         },
         {
             "frage": "Welche Größe wird in der Rentenrechnung nicht durch Umformen bestimmt?",

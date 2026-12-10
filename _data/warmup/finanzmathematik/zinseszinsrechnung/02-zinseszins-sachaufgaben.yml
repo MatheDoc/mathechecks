@@ -88,7 +88,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Schritt 2:</strong> „Nach wie vielen Jahren …?“ → $n$ gesucht. <strong>Schritt 3:</strong> einsetzen und nach $n$ auflösen.'
         knopf: 'Rechnung zeigen'
-        text: '<p>Durch $3\,000$ teilen, dann den Logarithmus anwenden:</p>$$\begin{align*}4\,000&=3\,000\cdot 1{,}03^n\\ 1{,}03^n&\approx 1{,}3333\\ n&=\frac{\ln 1{,}3333}{\ln 1{,}03}\\ &\approx 9{,}73\end{align*}$$<p>Das Guthaben erreicht nach etwa $9{,}73$ Jahren die Marke von $4\,000$ €.</p>'
+        text: '<p>Durch $3\,000$ teilen, dann den Logarithmus anwenden:</p>$$\begin{align*}4\,000&=3\,000\cdot 1{,}03^n\\ 1{,}03^n&\approx 1{,}3333\\ n&=\log_{1{,}03}(1{,}3333)\\ &\approx 9{,}73\end{align*}$$<p>Das Guthaben erreicht nach etwa $9{,}73$ Jahren die Marke von $4\,000$ €.</p>'
         zeige: { eintraege: [n] }
 
   - phase: vormachen
@@ -214,4 +214,4 @@ karten:
         felder:
           - { label: '$n\approx$', loesung: 6.69, toleranz: 0.05, einheit: 'Jahre' }
         hinweis: '$26\,000=20\,000\cdot 1{,}04^n$. Durch $20\,000$ teilen, dann Logarithmus.'
-        danach: '<p>Durch $20\,000$ teilen, dann den Logarithmus anwenden:</p>$$\begin{align*}26\,000&=20\,000\cdot 1{,}04^n\\ 1{,}04^n&=1{,}3\\ n&=\frac{\ln 1{,}3}{\ln 1{,}04}\approx 6{,}69\end{align*}$$<p>Nach etwa $6{,}69$ Jahren ist der benötigte Betrag erreicht.</p>'
+        danach: '<p>Durch $20\,000$ teilen, dann den Logarithmus anwenden:</p>$$\begin{align*}26\,000&=20\,000\cdot 1{,}04^n\\ 1{,}04^n&=1{,}3\\ n&=\log_{1{,}04}(1{,}3)\approx 6{,}69\end{align*}$$<p>Nach etwa $6{,}69$ Jahren ist der benötigte Betrag erreicht.</p>'

@@ -415,7 +415,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(n = \dfrac{\ln 1{,}5}{\ln q}\)</p>]]></text>
+      <text><![CDATA[<p>\(n = \log_q(1{,}5)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -427,9 +427,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n = \ln(1{,}5 \cdot q)\)</p>]]></text>
+      <text><![CDATA[<p>\(n = \log_{1{,}5}(q)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Logarithmengesetze falsch angewendet</p>]]></text>
+        <text><![CDATA[<p>Basis und Argument des Logarithmus vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

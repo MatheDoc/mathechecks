@@ -33,7 +33,7 @@ $$\begin{aligned}
 1\,000 \cdot 1{,}025^n - 5\,000 \cdot 1{,}025^n &= -5\,000 \\
 -4\,000 \cdot 1{,}025^n &= -5\,000 \\
 1{,}025^n &= 1{,}25 \\
-n &= \frac{\ln 1{,}25}{\ln 1{,}025} \approx 9{,}04
+n &= \log_{1{,}025}(1{,}25) \approx 9{,}04
 \end{aligned}$$
 
 Aus $40\,000$ € können etwa 9 Jahre lang $5\,000$ € nachschüssig entnommen werden.

@@ -93,7 +93,7 @@ karten:
           - '$0=-277\,000\cdot 1{,}02^n-357\,000$'
         korrekt: 0
         hinweis: 'Denk dir $1{,}02^n$ wie ein $x$: $80\,000x-357\,000x=-277\,000x$. Das $+357\,000$ bleibt stehen.'
-        danach: '$$\begin{align*}277\,000\cdot 1{,}02^n&=357\,000\\ 1{,}02^n&=\frac{357\,000}{277\,000}\\ &\approx 1{,}2888\\ n&=\frac{\ln 1{,}2888}{\ln 1{,}02}\\ &\approx 12{,}81\end{align*}$$<p>Das Kapital reicht für 12 volle Entnahmen, die 13. ist nur noch teilweise möglich.</p><p>Beim Kapital<strong>aufbau</strong> steht $+$ vor dem Rentenanteil. Dann wird aus $+357\,000$ ein $-357\,000$: Achte genau auf die Vorzeichen.</p>'
+        danach: '$$\begin{align*}277\,000\cdot 1{,}02^n&=357\,000\\ 1{,}02^n&=\frac{357\,000}{277\,000}\\ &\approx 1{,}2888\\ n&=\log_{1{,}02}(1{,}2888)\\ &\approx 12{,}81\end{align*}$$<p>Das Kapital reicht für 12 volle Entnahmen, die 13. ist nur noch teilweise möglich.</p><p>Beim Kapital<strong>aufbau</strong> steht $+$ vor dem Rentenanteil. Dann wird aus $+357\,000$ ein $-357\,000$: Achte genau auf die Vorzeichen.</p>'
         zeige: { eintraege: [n] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
@@ -146,5 +146,5 @@ karten:
         felder:
           - { label: '$1{,}05^n=$', loesung: 1.5 }
           - { label: '$n\approx$', loesung: 8.31, toleranz: 0.05, einheit: 'Jahre' }
-        hinweis: 'Auf beiden Seiten $+40\,000$: $75\,000=50\,000\cdot 1{,}05^n$, also $1{,}05^n=1{,}5$ und $n=\frac{\ln 1{,}5}{\ln 1{,}05}$.'
-        danach: '$$\begin{align*}75\,000&=50\,000\cdot 1{,}05^n\\ 1{,}05^n&=1{,}5\\ n&=\frac{\ln 1{,}5}{\ln 1{,}05}\\ &\approx 8{,}31\end{align*}$$'
+        hinweis: 'Auf beiden Seiten $+40\,000$: $75\,000=50\,000\cdot 1{,}05^n$, also $1{,}05^n=1{,}5$ und $n=\log_{1{,}05}(1{,}5)$.'
+        danach: '$$\begin{align*}75\,000&=50\,000\cdot 1{,}05^n\\ 1{,}05^n&=1{,}5\\ n&=\log_{1{,}05}(1{,}5)\\ &\approx 8{,}31\end{align*}$$'

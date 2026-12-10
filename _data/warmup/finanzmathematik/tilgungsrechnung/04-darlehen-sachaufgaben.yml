@@ -60,7 +60,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>2. In $A=T_1\cdot q^n$ einsetzen und nach $n$ auflösen:</strong>'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}10\,000&=6\,400\cdot 1{,}03^n\quad|:6\,400\\ 1{,}03^n&=1{,}5625\\ n&=\frac{\ln 1{,}5625}{\ln 1{,}03}\approx 15{,}10\end{align*}$$<p>Das Darlehen ist nach etwa $15{,}10$ Jahren getilgt.</p>'
+        text: '$$\begin{align*}10\,000&=6\,400\cdot 1{,}03^n\quad|:6\,400\\ 1{,}03^n&=1{,}5625\\ n&=\log_{1{,}03}(1{,}5625)\approx 15{,}10\end{align*}$$<p>Das Darlehen ist nach etwa $15{,}10$ Jahren getilgt.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen

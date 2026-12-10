@@ -180,5 +180,5 @@ karten:
         felder:
           - { label: '$1{,}04^n=$', loesung: 1.4 }
           - { label: '$n\approx$', loesung: 8.58, toleranz: 0.05, einheit: 'Jahre' }
-        hinweis: '„zum Jahresende“ → nachschüssig, „Guthaben erreicht“ → Endwert: $25\,000=\frac{2\,500\cdot(1{,}04^n-1)}{0{,}04}$. Dann $25\,000\cdot 0{,}04=1\,000$, $1\,000:2\,500=0{,}4$, also $1{,}04^n=1{,}4$ und $n=\frac{\ln 1{,}4}{\ln 1{,}04}$.'
-        danach: '$$\begin{align*}25\,000\cdot 0{,}04&=2\,500\cdot(1{,}04^n-1)\\ 1\,000&=2\,500\cdot(1{,}04^n-1)\quad|:2\,500\\ 0{,}4&=1{,}04^n-1\quad|+1\\ 1{,}04^n&=1{,}4\\ n&=\frac{\ln 1{,}4}{\ln 1{,}04}\approx 8{,}58\end{align*}$$<p>Nach etwa $8{,}58$ Jahren (also im 9. Jahr) ist das Zielguthaben erreicht.</p>'
+        hinweis: '„zum Jahresende“ → nachschüssig, „Guthaben erreicht“ → Endwert: $25\,000=\frac{2\,500\cdot(1{,}04^n-1)}{0{,}04}$. Dann $25\,000\cdot 0{,}04=1\,000$, $1\,000:2\,500=0{,}4$, also $1{,}04^n=1{,}4$ und $n=\log_{1{,}04}(1{,}4)$.'
+        danach: '$$\begin{align*}25\,000\cdot 0{,}04&=2\,500\cdot(1{,}04^n-1)\\ 1\,000&=2\,500\cdot(1{,}04^n-1)\quad|:2\,500\\ 0{,}4&=1{,}04^n-1\quad|+1\\ 1{,}04^n&=1{,}4\\ n&=\log_{1{,}04}(1{,}4)\approx 8{,}58\end{align*}$$<p>Nach etwa $8{,}58$ Jahren (also im 9. Jahr) ist das Zielguthaben erreicht.</p>'

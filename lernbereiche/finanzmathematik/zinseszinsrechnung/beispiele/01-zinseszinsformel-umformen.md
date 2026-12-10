@@ -45,7 +45,7 @@ Der Zinssatz beträgt $p = (q - 1) \cdot 100 \approx 3{,}33\,\%$.
 $$\begin{aligned}
 15\,000 &= 10\,000 \cdot 1{,}04^n \\
 1{,}04^n &= 1{,}5 \\
-n &= \frac{\ln 1{,}5}{\ln 1{,}04} \approx 10{,}34
+n &= \log_{1{,}04}(1{,}5) \approx 10{,}34
 \end{aligned}$$
 
 Das Kapital ist nach etwa $10{,}34$ Jahren auf $15\,000$ € angewachsen.
