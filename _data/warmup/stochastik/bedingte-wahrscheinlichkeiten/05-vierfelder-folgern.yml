@@ -8,8 +8,8 @@
 # Training: 7 Teilfragen je Tafel, verbal oder symbolisch: Rand, Schnitt, Vereinigung,
 # Summe zweier Felder bzw. P(A∪Ā)=1, zwei bedingte Wkt., Behauptung „(kein) Einfluss“ R/F. 4 NKS.
 # Zahlen (per Python nachgerechnet):
-#   Zähne (Beispiel 05): ①0,08 ②0,52 ③0,12 ④0,28 ⑤0,6 ⑥0,4 ⑦0,2 ⑧0,8; P(A∪B)=0,72;
-#     P_A(B)=0,08/0,6≈0,1333; P_B(A)=0,08/0,2=0,4; 0,6·0,2=0,12≠0,08
+#   Zähne (Beispiel 05): ①0,36 ②0,44 ③0,04 ④0,16 ⑤0,8 ⑥0,2 ⑦0,4 ⑧0,6; P(A∪B)=0,84;
+#     P_A(B)=0,36/0,8=0,45; P_Ā(B)=0,2; P_B(A)=0,36/0,4=0,9; 0,8·0,4=0,32≠0,36
 #   Rad/pünktlich: ①0,27 ②0,03 ③0,56 ④0,14 ⑤0,3 ⑥0,7 ⑦0,83 ⑧0,17; P_B(A)=0,27/0,83≈0,3253;
 #     P_Ā(B̄)=0,14/0,7=0,2; 0,3·0,83=0,249≠0,27 → abhängig
 #   Popcorn/3D: ①0,1 ②0,3 ③0,15 ④0,45 ⑤0,4 ⑥0,6 ⑦0,25 ⑧0,75; 0,4·0,25=0,1 → unabhängig
@@ -24,24 +24,24 @@ karten:
     text: '<p>Wir betrachten die Ereignisse</p><ul><li>$A$: Eine Person putzt sich regelmäßig die Zähne.</li><li>$B$: Eine Person hat gesunde Zähne.</li></ul>'
     visual:
       typ: vierfelder
-      innen: [0.08, 0.52, 0.12, 0.28]
+      innen: [0.36, 0.44, 0.04, 0.16]
     schritte:
       - typ: text
-        text: '<p>Am Rand stehen einzelne Ereignisse wie $P(A)=0{,}6$, innen die „und“-Wahrscheinlichkeiten wie $P(A\cap B)=0{,}08$. Bedingte Wahrscheinlichkeiten stehen nirgends in der Tafel.</p>'
+        text: '<p>Am Rand stehen einzelne Ereignisse wie $P(A)=0{,}8$, innen die „und“-Wahrscheinlichkeiten wie $P(A\cap B)=0{,}36$. Bedingte Wahrscheinlichkeiten stehen nirgends in der Tafel.</p>'
       - typ: aufdecken
         frage: '$P_A(B)$: Welcher Anteil der Personen mit $A$ hat gesunde Zähne?'
         knopf: 'Erklärung zeigen'
-        text: '<p>Das Ganze sind nur die Personen mit $A$, also der Rand der Spalte $A$. Der Teil davon mit $B$ ist das innere Feld $A\cap B$:</p>$$P_A(B)=\frac{P(A\cap B)}{P(A)}=\frac{0{,}08}{0{,}6}\approx 0{,}1333$$'
+        text: '<p>Das Ganze sind nur die Personen mit $A$, also der Rand der Spalte $A$. Der Teil davon mit $B$ ist das innere Feld $A\cap B$:</p>$$P_A(B)=\frac{P(A\cap B)}{P(A)}=\frac{0{,}36}{0{,}8}=0{,}45$$'
         vorher: { markiere: [1], bezug: [5] }
       - typ: auswahl
         frage: 'Jetzt $P_B(A)$: Bedingung $B$. Welches Feld ist jetzt das Ganze?'
         optionen:
-          - 'der Rand der Zeile $B$: $0{,}2$'
-          - 'der Rand der Spalte $A$: $0{,}6$'
+          - 'der Rand der Zeile $B$: $0{,}4$'
+          - 'der Rand der Spalte $A$: $0{,}8$'
           - 'die $1$ unten im Eck'
         korrekt: 0
         hinweis: 'Das Ganze gehört immer zur Bedingung, also zu $B$.'
-        danach: '<p>$P_B(A)=\frac{0{,}08}{0{,}2}=0{,}4$. Derselbe Teil, aber ein anderes Ganzes, deshalb ist $P_B(A)\neq P_A(B)$.</p><p><strong>Merke:</strong> Bedingte Wahrscheinlichkeit $=$ inneres Feld $:$ Rand der Bedingung. Bedingung $A$ oder $\overline{A}$: Spalte. Bedingung $B$ oder $\overline{B}$: Zeile.</p>'
+        danach: '<p>$P_B(A)=\frac{0{,}36}{0{,}4}=0{,}9$. Derselbe Teil, aber ein anderes Ganzes, deshalb ist $P_B(A)\neq P_A(B)$.</p><p><strong>Merke:</strong> Bedingte Wahrscheinlichkeit $=$ inneres Feld $:$ Rand der Bedingung. Bedingung $A$ oder $\overline{A}$: Spalte. Bedingung $B$ oder $\overline{B}$: Zeile.</p>'
         zeige: { markiere: [1], bezug: [7] }
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
@@ -50,17 +50,17 @@ karten:
     text: '<p>Gleiche Tafel: $A$: Eine Person putzt sich regelmäßig die Zähne. $B$: Eine Person hat gesunde Zähne.</p>'
     visual:
       typ: vierfelder
-      innen: [0.08, 0.52, 0.12, 0.28]
+      innen: [0.36, 0.44, 0.04, 0.16]
     schritte:
       - typ: aufdecken
         frage: 'Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt <strong>oder</strong> gesunde Zähne hat'
         knopf: 'Rechnung zeigen'
-        text: '<p>Zu $A\cup B$ gehören alle inneren Felder außer $\overline{A}\cap\overline{B}$:</p>$$\begin{align*}P(A\cup B)&=0{,}08+0{,}52+0{,}12\\&=0{,}72\end{align*}$$'
+        text: '<p>Zu $A\cup B$ gehören alle inneren Felder außer $\overline{A}\cap\overline{B}$:</p>$$\begin{align*}P(A\cup B)&=0{,}36+0{,}44+0{,}04\\&=0{,}84\end{align*}$$'
         vorher: { markiere: [1, 2, 3], bezug: [] }
       - typ: aufdecken
         frage: 'Unabhängigkeit prüfen: Ist die Tafel multiplikativ?'
         knopf: 'Rechnung zeigen'
-        text: '<p>Ein inneres Feld mit dem Produkt seiner Ränder vergleichen genügt:</p>$$\begin{align*}P(A)\cdot P(B)&=0{,}6\cdot 0{,}2\\&=0{,}12\\&\neq 0{,}08\end{align*}$$<p>$A$ und $B$ sind <strong>abhängig</strong>.</p>'
+        text: '<p>Ein inneres Feld mit dem Produkt seiner Ränder vergleichen genügt:</p>$$\begin{align*}P(A)\cdot P(B)&=0{,}8\cdot 0{,}4\\&=0{,}32\\&\neq 0{,}36\end{align*}$$<p>$A$ und $B$ sind <strong>abhängig</strong>.</p>'
         vorher: { markiere: [1], bezug: [5, 7] }
       - typ: auswahl
         frage: 'Behauptung: „Ob sich eine Person regelmäßig die Zähne putzt, hat <strong>keinen</strong> Einfluss darauf, ob sie gesunde Zähne hat.“'

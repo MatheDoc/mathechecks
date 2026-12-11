@@ -2270,6 +2270,124 @@ class BaumAllgemein(VGroup):
         ])
 
 
+class VierFelderTafel(VGroup):
+    """Vier-Felder-Tafel wie im Training: erstes Ereignis (A) in den Spalten, zweites (B) in den Zeilen,
+    Summen in der letzten Spalte und Zeile.
+
+    innen: die vier inneren Wahrscheinlichkeiten in der Reihenfolge der Feldnummern
+    ① A∩B, ② A∩B̄, ③ Ā∩B, ④ Ā∩B̄; die Ränder ⑤ P(A), ⑥ P(Ā), ⑦ P(B), ⑧ P(B̄) ergeben sich daraus.
+    namen: Aufschriften der beiden Ereignisse, etwa ("I", "T").
+    luecken: Felder, deren Wert noch fehlt; dort steht die Feldnummer, bis fuelle() den Wert einsetzt.
+    """
+
+    # Feldnummer → (Zeile, Spalte) im Inneren der Tafel ohne Kopf; Zeile 2 und Spalte 2 sind die Summen.
+    FELDER = {1: (0, 0), 2: (1, 0), 3: (0, 1), 4: (1, 1), 5: (2, 0), 6: (2, 1), 7: (0, 2), 8: (1, 2)}
+
+    def __init__(
+        self,
+        innen: tuple[float, float, float, float],
+        namen: tuple[str, str] = ("A", "B"),
+        luecken: tuple[int, ...] = (),
+        groesse: float = 44,
+        breite: float = 1.9,
+        hoehe: float = 1.0,
+    ) -> None:
+        super().__init__()
+        i1, i2, i3, i4 = innen
+        werte = {1: i1, 2: i2, 3: i3, 4: i4, 5: i1 + i2, 6: i3 + i4, 7: i1 + i3, 8: i2 + i4}
+        kopfbreite = 1.1 * groesse / 42
+        a, b = namen
+        # Mitte einer Zelle; Zeile/Spalte -1 ist der Kopf.
+        def ort(z: int, s: int) -> np.ndarray:
+            x = kopfbreite / 2 if s < 0 else kopfbreite + (s + 0.5) * breite
+            return np.array([x, -(z + 1) * hoehe, 0])
+
+        self.koepfe = {
+            "A": formel(a, groesse=groesse).move_to(ort(-1, 0)),
+            "nA": formel(rf"\overline{{{a}}}", groesse=groesse).move_to(ort(-1, 1)),
+            "B": formel(b, groesse=groesse).move_to(ort(0, -1)),
+            "nB": formel(rf"\overline{{{b}}}", groesse=groesse).move_to(ort(1, -1)),
+        }
+        self.summen = VGroup(
+            formel(r"\Sigma", groesse=groesse, farbe=t.TEXT_LEISE).move_to(ort(-1, 2)),
+            formel(r"\Sigma", groesse=groesse, farbe=t.TEXT_LEISE).move_to(ort(2, -1)),
+        )
+        self.eins = formel("1", groesse=groesse).move_to(ort(2, 2))
+        self.werte = {nr: formel(_zahl(round(w, 6)), groesse=groesse).move_to(ort(*self.FELDER[nr]))
+                      for nr, w in werte.items()}
+        gesamt_x, gesamt_y = kopfbreite + 3 * breite, 4 * hoehe
+        oben, links = hoehe / 2, 0  # Oberkante der Kopfzeile
+        self.linien = VGroup(
+            Line([links, oben - hoehe, 0], [gesamt_x, oben - hoehe, 0]),
+            Line([kopfbreite, oben, 0], [kopfbreite, oben - gesamt_y, 0]),
+        ).set_stroke(t.ACHSE, width=2.5)
+        # leisere Linien vor den Summen
+        self.summenlinien = VGroup(
+            Line([links, oben - 3 * hoehe, 0], [gesamt_x, oben - 3 * hoehe, 0]),
+            Line([kopfbreite + 2 * breite, oben, 0], [kopfbreite + 2 * breite, oben - 4 * hoehe, 0]),
+        ).set_stroke(t.ACHSE, width=2, opacity=0.5)
+        self.nummern: dict[int, VGroup] = {}
+        for nr in luecken:
+            self.nummern[nr] = feldnummer(nr, groesse=groesse * 0.75).move_to(self.werte[nr])
+            # Der Wert gehört unsichtbar zur Tafel, damit er beim Einpassen mitwandert.
+            self.werte[nr].set_opacity(0)
+        self.add(
+            self.linien, self.summenlinien, *self.koepfe.values(), self.summen, self.eins,
+            *self.werte.values(), *self.nummern.values(),
+        )
+
+    def wert(self, nr: int) -> MathTex:
+        """Der Wert eines Feldes, auch wenn er noch nicht eingesetzt ist."""
+        return self.werte[nr]
+
+    def feld(self, nr: int) -> Mobject:
+        """Was im Feld gerade zu sehen ist: die Nummer, solange es offen ist, sonst der Wert."""
+        return self.nummern.get(nr) or self.werte[nr]
+
+    def aufbau(self) -> list[Animation]:
+        """Linien und Köpfe entstehen, dann die Felder Spalte für Spalte."""
+        spalten = [(1, 2, 5), (3, 4, 6), (7, 8)]
+        return [
+            AnimationGroup(Create(self.linien), Create(self.summenlinien)),
+            FadeIn(VGroup(*self.koepfe.values(), self.summen)),
+            LaggedStart(
+                *[FadeIn(VGroup(*[self.feld(nr) for nr in spalte]), shift=0.15 * DOWN) for spalte in spalten],
+                FadeIn(self.eins, shift=0.15 * DOWN),
+                lag_ratio=0.3,
+            ),
+        ]
+
+    def fuelle(self, nr: int, quelle: Mobject | None = None, farbe: str = t.HERVOR) -> Animation:
+        """Setzt den Wert in ein offenes Feld ein; mit quelle wandert er sichtbar aus der Rechnung dorthin."""
+        marke, wert = self.nummern.pop(nr), self.werte[nr]
+        self.remove(marke)
+        wert.set_opacity(1).set_color(farbe)
+        ankunft = TransformFromCopy(quelle, wert) if quelle is not None else FadeIn(wert, scale=1.4)
+        return AnimationGroup(FadeOut(marke, scale=0.6), ankunft)
+
+    def markiere(self, felder: Mapping[int, str] | None = None, koepfe: Mapping[str, str] | None = None) -> Animation:
+        """Färbt Felder (Nummer → Farbe) und Köpfe ("A", "nA", "B", "nB" → Farbe); alle übrigen Werte treten zurück.
+
+        Ohne Angaben kehrt die Tafel in den Grundzustand zurück. Offene Felder behalten ihre Nummer;
+        ist das Feld markiert, nimmt die Nummer die Farbe an.
+        """
+        felder, koepfe = felder or {}, koepfe or {}
+        ruhig = t.TEXT_LEISE if felder else t.TEXT
+        schritte = [self.eins.animate.set_color(ruhig)]
+        for nr in self.FELDER:
+            offen = nr in self.nummern
+            schritte.append(self.feld(nr).animate.set_color(felder.get(nr) or (t.TEXT_LEISE if offen else ruhig)))
+        for name, kopf in self.koepfe.items():
+            schritte.append(kopf.animate.set_color(koepfe.get(name, t.TEXT)))
+        return AnimationGroup(*schritte)
+
+    def betone(self, *felder: int) -> Animation:
+        """Die genannten Felder pulsieren kurz."""
+        return AnimationGroup(*[
+            self.feld(nr).animate(rate_func=rate_functions.there_and_back).scale(1.3) for nr in felder
+        ])
+
+
 class Verteilungstabelle(VGroup):
     """Wahrscheinlichkeitsverteilung einer Zufallsgröße als Tabelle wie auf der Website: links die Kopfspalte,
     oben die Werte x_i, darunter P(X = x_i), getrennt durch Linien.

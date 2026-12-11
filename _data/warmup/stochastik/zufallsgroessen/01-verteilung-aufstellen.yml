@@ -2,17 +2,18 @@
 # titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
 # Format und Leitlinien: _data/warmup/README.md
 # Kern: Jedem Pfad den Wert der Zufallsgröße zuordnen, Pfadwahrscheinlichkeiten multiplizieren,
-# Pfade mit gleichem Wert addieren, Summe 1 prüfen. Falle: Auszahlung statt Gewinn,
-# Ausschuss ohne negativen Deckungsbeitrag.
-# Musterbeispiel: beispiele/01-verteilung-aufstellen.md (Holzspielzeug).
+# Pfade mit gleichem Wert addieren, Summe 1 prüfen. Falle: Auszahlung statt Gewinn.
+# Durchgängig Glücksräder (Wunsch des Nutzers, 2026-12-11).
+# Musterbeispiel: beispiele/01-verteilung-aufstellen.md (zwei Glücksräder 0,3 und 0,4).
 # Training: Produktion (zwei unabhängige Fehler), Gewinnspiel (zwei Räder), Fachhandel
 # (ein Typ mit festem Wert), Lern-App/Fitness (ungleich lange Pfade, gleiche Werte auf
 # verschiedenen Ästen); je Frage Wert und Wahrscheinlichkeit.
 # Zahlen (per Python nachgerechnet):
-#   Idee:   G 0,3; Gewinne 4/0/−1; 0,09 / 0,21+0,21=0,42 / 0,49; Summe 1
-#   Holz:   25/10/−17; 0,855 / 0,045+0,095=0,14 / 0,005; Summe 1
-#   Räder:  0,4 und 0,3; Gewinne 8/0/−2; 0,12 / 0,28+0,18=0,46 / 0,42; Summe 1
-#   Verleih: EV 0,3, EV̅ 0,2, NV 0,06, NV̅ 0,24, L 0,2; 35 € 0,5 / 25 € 0,26 / 15 € 0,24; Summe 1
+#   Idee:    G 0,3 zweimal; Einsatz 1, Auszahlung 5/1/0; Gewinne 4/0/−1; 0,09 / 0,21+0,21=0,42 / 0,49; Summe 1
+#   Muster:  0,3 und 0,4; Einsatz 2, Auszahlung 10/3/0; Gewinne 8/1/−2; 0,12 / 0,18+0,28=0,46 / 0,42; Summe 1
+#   Räder:   0,2 und 0,4; Einsatz 3, Auszahlung 15/3/0; Gewinne 12/0/−3; 0,08 / 0,12+0,32=0,44 / 0,48; Summe 1
+#   Joker:   N 0,5, S 0,3 (G 0,4, G̅ 0,6), J 0,2; Einsatz 2, Auszahlung N 0, SG 5, SG̅ 2, J 5;
+#            Gewinne 3 (SG, J) / 0 (SG̅) / −2 (N); 0,12+0,2=0,32 / 0,18 / 0,5; Summe 1
 
 check_id: stochastik__zufallsgroessen__01
 abschluss: '<p>Im Training gibst du zu jedem Ergebnis den Wert der Zufallsgröße und seine Wahrscheinlichkeit an. Immer gleich: Werte an die Pfade, entlang des Pfades multiplizieren, Pfade mit gleichem Wert addieren, Summe $1$ prüfen.</p>'
@@ -48,91 +49,90 @@ karten:
 
   # ── Phase B: Zuschauen ─────────────────────────────────────
   - phase: vormachen
-    titel: 'Deckungsbeitrag pro Stück'
-    text: '<p>Ein Spielzeug aus einer Manufaktur hat mit der Wahrscheinlichkeit $0{,}05$ einen Lackfehler ($L$), unabhängig davon mit $0{,}1$ einen Montagefehler ($M$). Einwandfreie Stücke kosten 40 €, Stücke mit genau einem Fehler 25 €. Stücke mit beiden Fehlern sind unverkäuflich und verursachen 2 € Entsorgungskosten. Die variablen Stückkosten betragen 15 €. $X$ ist der Deckungsbeitrag pro Stück in €.</p>'
+    titel: 'Zwei Glücksräder'
+    text: '<p>Bei einem Spiel werden nacheinander zwei Glücksräder gedreht. Beim ersten landet der Zeiger mit der Wahrscheinlichkeit $0{,}3$ auf einem Gewinnfeld $G$, beim zweiten mit $0{,}4$. Der Einsatz beträgt 2 €. Bei zweimal $G$ werden 10 € ausgezahlt, bei genau einmal $G$ 3 €, sonst nichts. $X$ ist der Gewinn in €.</p>'
     visual:
       typ: baum_allgemein
-      baum: 'L[0,05](M[0,1] M̅[0,9]) L̅[0,95](M[0,1] M̅[0,9])'
+      baum: 'G[0,3](G[0,4] G̅[0,6]) G̅[0,7](G[0,4] G̅[0,6])'
     schritte:
       - typ: aufdecken
-        frage: 'Deckungsbeitrag = Erlös minus variable Kosten'
+        frage: 'Gewinn = Auszahlung minus Einsatz'
         knopf: 'Werte zeigen'
-        text: '<ul><li>einwandfrei: $40-15=25$</li><li>genau ein Fehler (zwei Pfade): $25-15=10$</li></ul>'
-        zeige: { baum: 'L[0,05](M[0,1] M̅[0,9|10 €]) L̅[0,95](M[0,1|10 €] M̅[0,9|25 €])' }
+        text: '<ul><li>zweimal $G$: $10-2=8$</li><li>genau einmal $G$ (zwei Pfade): $3-2=1$</li></ul>'
+        zeige: { baum: 'G[0,3](G[0,4|8 €] G̅[0,6|1 €]) G̅[0,7](G[0,4|1 €] G̅[0,6])' }
       - typ: auswahl
-        frage: 'Welchen Deckungsbeitrag hat ein Stück mit beiden Fehlern?'
+        frage: 'Welchen Gewinn hat der Pfad ohne Gewinnfeld?'
         optionen:
-          - '$-17$ €'
           - '$-2$ €'
           - '$0$ €'
-          - '$-15$ €'
+          - '$2$ €'
         korrekt: 0
-        hinweis: 'Es gibt keinen Erlös, aber die variablen Kosten sind schon angefallen. Dazu kommt die Entsorgung.'
-        zeige: { baum: 'L[0,05](M[0,1|−17 €] M̅[0,9|10 €]) L̅[0,95](M[0,1|10 €] M̅[0,9|25 €])' }
-        danach: '$$0-15-2=-17$$<p>Ausschuss hat einen negativen Deckungsbeitrag.</p>'
+        hinweis: 'Ausgezahlt wird nichts, der Einsatz ist aber weg.'
+        zeige: { baum: 'G[0,3](G[0,4|8 €] G̅[0,6|1 €]) G̅[0,7](G[0,4|1 €] G̅[0,6|−2 €])' }
+        danach: '$$0-2=-2$$<p>Der Gewinn kann negativ sein.</p>'
       - typ: aufdecken
         frage: 'Multiplizieren, gleiche Werte addieren'
         knopf: 'Rechnung zeigen'
-        text: '$$\begin{align*}P(X=25)&=0{,}95\cdot 0{,}9=0{,}855\\P(X=10)&=0{,}045+0{,}095=0{,}14\\P(X=-17)&=0{,}05\cdot 0{,}1=0{,}005\end{align*}$$$$\begin{array}{c|ccc}x_i&-17&10&25\\\hline P(X=x_i)&0{,}005&0{,}14&0{,}855\end{array}$$<p>Kontrolle: $0{,}005+0{,}14+0{,}855=1$.</p>'
-        zeige: { baum: 'L[0,05](M[0,1|0,005 · −17 €] M̅[0,9|0,045 · 10 €]) L̅[0,95](M[0,1|0,095 · 10 €] M̅[0,9|0,855 · 25 €])' }
+        text: '$$\begin{align*}P(X=8)&=0{,}3\cdot 0{,}4=0{,}12\\P(X=1)&=0{,}18+0{,}28=0{,}46\\P(X=-2)&=0{,}7\cdot 0{,}6=0{,}42\end{align*}$$$$\begin{array}{c|ccc}x_i&-2&1&8\\\hline P(X=x_i)&0{,}42&0{,}46&0{,}12\end{array}$$<p>Kontrolle: $0{,}42+0{,}46+0{,}12=1$.</p>'
+        zeige: { baum: 'G[0,3](G[0,4|0,12 · 8 €] G̅[0,6|0,18 · 1 €]) G̅[0,7](G[0,4|0,28 · 1 €] G̅[0,6|0,42 · −2 €])' }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
-    titel: 'Zwei verschiedene Räder'
-    text: '<p>Bei einem Spiel werden zwei Glücksräder gedreht. Beim ersten landet der Zeiger mit der Wahrscheinlichkeit $0{,}4$ auf dem Gewinnfeld $G$, beim zweiten mit $0{,}3$. Der Einsatz beträgt 2 €. Bei zweimal $G$ werden 10 € ausgezahlt, bei genau einmal $G$ 2 €, sonst nichts. $X$ ist der Gewinn in €.</p>'
+    titel: 'Andere Räder, anderer Einsatz'
+    text: '<p>Bei einem Spiel werden zwei Glücksräder gedreht. Beim ersten landet der Zeiger mit der Wahrscheinlichkeit $0{,}2$ auf dem Gewinnfeld $G$, beim zweiten mit $0{,}4$. Der Einsatz beträgt 3 €. Bei zweimal $G$ werden 15 € ausgezahlt, bei genau einmal $G$ 3 €, sonst nichts. $X$ ist der Gewinn in €.</p>'
     visual:
       typ: baum_allgemein
-      baum: 'G[0,4](G[0,3] G̅[0,7]) G̅[0,6](G[0,3] G̅[0,7])'
+      baum: 'G[0,2](G[0,4] G̅[0,6]) G̅[0,8](G[0,4] G̅[0,6])'
     schritte:
       - typ: eingabe
         frage: 'Gib die Gewinne an.'
         layout: zeile
         felder:
-          - { label: 'zweimal $G$:', einheit: '€', loesung: 8, aria: 'Gewinn bei zweimal G' }
+          - { label: 'zweimal $G$:', einheit: '€', loesung: 12, aria: 'Gewinn bei zweimal G' }
           - { label: 'genau einmal $G$:', einheit: '€', loesung: 0, aria: 'Gewinn bei genau einmal G' }
-          - { label: 'kein $G$:', einheit: '€', loesung: -2, aria: 'Gewinn bei keinem G' }
-        hinweis: 'Gewinn ist Auszahlung minus Einsatz, z. B. $10-2$.'
-        zeige: { baum: 'G[0,4](G[0,3|8 €] G̅[0,7|0 €]) G̅[0,6](G[0,3|0 €] G̅[0,7|−2 €])' }
+          - { label: 'kein $G$:', einheit: '€', loesung: -3, aria: 'Gewinn bei keinem G' }
+        hinweis: 'Gewinn ist Auszahlung minus Einsatz, z. B. $15-3$.'
+        zeige: { baum: 'G[0,2](G[0,4|12 €] G̅[0,6|0 €]) G̅[0,8](G[0,4|0 €] G̅[0,6|−3 €])' }
       - typ: eingabe
-        frage: 'Genau einmal $G$ tritt auf zwei Pfaden auf. Der Ansatz steht da:$$P(X=0)=0{,}4\cdot 0{,}7+0{,}6\cdot 0{,}3$$'
+        frage: 'Genau einmal $G$ tritt auf zwei Pfaden auf. Der Ansatz steht da:$$P(X=0)=0{,}2\cdot 0{,}6+0{,}8\cdot 0{,}4$$'
         felder:
-          - { label: '$P(X=0)=$', loesung: 0.46, aria: 'Wahrscheinlichkeit für Gewinn 0' }
-        hinweis: '$0{,}28+0{,}18$'
+          - { label: '$P(X=0)=$', loesung: 0.44, aria: 'Wahrscheinlichkeit für Gewinn 0' }
+        hinweis: '$0{,}12+0{,}32$'
       - typ: eingabe
         frage: 'Jetzt die beiden anderen Wahrscheinlichkeiten ohne Vorgabe.'
         layout: zeile
         felder:
-          - { label: '$P(X=8)=$', loesung: 0.12, aria: 'Wahrscheinlichkeit für Gewinn 8' }
-          - { label: '$P(X=-2)=$', loesung: 0.42, aria: 'Wahrscheinlichkeit für Gewinn minus 2' }
+          - { label: '$P(X=12)=$', loesung: 0.08, aria: 'Wahrscheinlichkeit für Gewinn 12' }
+          - { label: '$P(X=-3)=$', loesung: 0.48, aria: 'Wahrscheinlichkeit für Gewinn minus 3' }
         hinweis: 'Jeweils ein Pfad: Multipliziere die Wahrscheinlichkeiten an seinen Ästen.'
-        zeige: { baum: 'G[0,4](G[0,3|0,12 · 8 €] G̅[0,7|0,28 · 0 €]) G̅[0,6](G[0,3|0,18 · 0 €] G̅[0,7|0,42 · −2 €])' }
-        danach: '<p>Kontrolle: $0{,}12+0{,}46+0{,}42=1$.</p>'
+        zeige: { baum: 'G[0,2](G[0,4|0,08 · 12 €] G̅[0,6|0,12 · 0 €]) G̅[0,8](G[0,4|0,32 · 0 €] G̅[0,6|0,48 · −3 €])' }
+        danach: '<p>Kontrolle: $0{,}08+0{,}44+0{,}48=1$.</p>'
 
   - phase: mitmachen
-    titel: 'Gleiche Werte auf verschiedenen Ästen'
-    text: '<p>Ein Fahrradverleih vermietet E-Bikes ($E$) für 25 €, normale Räder ($N$) für 15 € und Lastenräder ($L$) für 35 €. Bei E-Bikes und normalen Rädern kann eine Versicherung ($V$) für zusätzlich 10 € gebucht werden, beim Lastenrad ist sie schon enthalten. $X$ ist die Einnahme pro Ausleihe in €.</p>'
+    titel: 'Glücksrad mit Joker'
+    text: '<p>Bei einem Spiel kostet eine Runde 2 €. Ein Glücksrad zeigt Niete ($N$), Stern ($S$) oder Joker ($J$). Bei einer Niete wird nichts ausgezahlt, beim Joker sofort 5 €. Beim Stern wird ein zweites Rad gedreht: Bei einem Gewinnfeld ($G$) gibt es 5 €, sonst 2 €. $X$ ist der Gewinn in €.</p>'
     visual:
       typ: baum_allgemein
-      baum: 'E[0,5](V[0,6] V̅[0,4]) N[0,3](V[0,2] V̅[0,8]) L[0,2]'
+      baum: 'N[0,5] S[0,3](G[0,4] G̅[0,6]) J[0,2]'
     schritte:
       - typ: zuordnen
-        frage: 'Welche Pfade gehören zu welchem Wert?'
-        titel_links: 'Einnahme'
+        frage: 'Welche Pfade gehören zu welchem Gewinn?'
+        titel_links: 'Gewinn'
         titel_rechts: 'Pfade'
         paare:
-          - { links: '35 €', rechts: '$EV$ und $L$' }
-          - { links: '25 €', rechts: '$E\overline{V}$ und $NV$' }
-          - { links: '15 €', rechts: '$N\overline{V}$' }
-        hinweis: 'Rechne für jeden Pfad den Mietpreis aus, mit oder ohne die 10 € für die Versicherung.'
-        zeige: { baum: 'E[0,5](V[0,6|35 €] V̅[0,4|25 €]) N[0,3](V[0,2|25 €] V̅[0,8|15 €]) L[0,2|35 €]' }
-        danach: '<p>Der Pfad $L$ endet schon nach der ersten Stufe. Seine Wahrscheinlichkeit ist der Ast $0{,}2$.</p>'
+          - { links: '3 €', rechts: '$SG$ und $J$' }
+          - { links: '0 €', rechts: '$S\overline{G}$' }
+          - { links: '−2 €', rechts: '$N$' }
+        hinweis: 'Rechne für jeden Pfad Auszahlung minus Einsatz.'
+        zeige: { baum: 'N[0,5|−2 €] S[0,3](G[0,4|3 €] G̅[0,6|0 €]) J[0,2|3 €]' }
+        danach: '<p>Die Pfade $N$ und $J$ enden schon nach dem ersten Rad. Ihre Wahrscheinlichkeit ist der Ast selbst.</p>'
       - typ: eingabe
         frage: 'Bestimme die Wahrscheinlichkeiten.'
         layout: zeile
         felder:
-          - { label: '$P(X=35)=$', loesung: 0.5, aria: 'Wahrscheinlichkeit für 35 Euro' }
-          - { label: '$P(X=25)=$', loesung: 0.26, aria: 'Wahrscheinlichkeit für 25 Euro' }
-          - { label: '$P(X=15)=$', loesung: 0.24, aria: 'Wahrscheinlichkeit für 15 Euro' }
-        hinweis: '<p>Je Pfad multiplizieren, dann die Pfade eines Werts addieren, z. B.:</p>$$P(X=35)=0{,}5\cdot 0{,}6+0{,}2$$'
-        zeige: { baum: 'E[0,5](V[0,6|0,3 · 35 €] V̅[0,4|0,2 · 25 €]) N[0,3](V[0,2|0,06 · 25 €] V̅[0,8|0,24 · 15 €]) L[0,2|0,2 · 35 €]' }
-        danach: '$$\begin{array}{c|ccc}x_i&15&25&35\\\hline P(X=x_i)&0{,}24&0{,}26&0{,}5\end{array}$$<p>Kontrolle: $0{,}24+0{,}26+0{,}5=1$.</p>'
+          - { label: '$P(X=3)=$', loesung: 0.32, aria: 'Wahrscheinlichkeit für Gewinn 3' }
+          - { label: '$P(X=0)=$', loesung: 0.18, aria: 'Wahrscheinlichkeit für Gewinn 0' }
+          - { label: '$P(X=-2)=$', loesung: 0.5, aria: 'Wahrscheinlichkeit für Gewinn minus 2' }
+        hinweis: '<p>Je Pfad multiplizieren, dann die Pfade eines Werts addieren, z. B.:</p>$$P(X=3)=0{,}3\cdot 0{,}4+0{,}2$$'
+        zeige: { baum: 'N[0,5|0,5 · −2 €] S[0,3](G[0,4|0,12 · 3 €] G̅[0,6|0,18 · 0 €]) J[0,2|0,2 · 3 €]' }
+        danach: '$$\begin{array}{c|ccc}x_i&-2&0&3\\\hline P(X=x_i)&0{,}5&0{,}18&0{,}32\end{array}$$<p>Kontrolle: $0{,}5+0{,}18+0{,}32=1$.</p>'

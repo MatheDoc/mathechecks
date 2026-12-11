@@ -12,31 +12,31 @@ und die zugehörige Vier-Felder-Tafel
 
 |                | $A$      | $\overline{A}$ | $\Sigma$ |
 | -------------- | -------- | -------------- | -------- |
-| $B$            | $0{,}08$ | $0{,}12$       | $0{,}2$  |
-| $\overline{B}$ | $0{,}52$ | $0{,}28$       | $0{,}8$  |
-| $\Sigma$       | $0{,}6$  | $0{,}4$        | $1$      |
+| $B$            | $0{,}36$ | $0{,}04$       | $0{,}4$  |
+| $\overline{B}$ | $0{,}44$ | $0{,}16$       | $0{,}6$  |
+| $\Sigma$       | $0{,}8$  | $0{,}2$        | $1$      |
 
 **Direkt ablesen.**
 
-- Am Rand stehen die Wahrscheinlichkeiten der einzelnen Ereignisse. So ist $P(A)=0{,}6$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt.
-- Innen stehen die Schnittwahrscheinlichkeiten. So ist $P(A\cap B)=0{,}08$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt und gesunde Zähne hat.
-- Zu einem „oder“-Ereignis gehören drei innere Felder. So ist $P(A\cup B)=0{,}08+0{,}52+0{,}12=0{,}72$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt oder gesunde Zähne hat (oder beides).
+- Am Rand stehen die Wahrscheinlichkeiten der einzelnen Ereignisse. So ist $P(A)=0{,}8$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt.
+- Innen stehen die Schnittwahrscheinlichkeiten. So ist $P(A\cap B)=0{,}36$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt und gesunde Zähne hat.
+- Zu einem „oder“-Ereignis gehören drei innere Felder. So ist $P(A\cup B)=0{,}36+0{,}44+0{,}04=0{,}84$ die Wahrscheinlichkeit, dass eine Person sich regelmäßig die Zähne putzt oder gesunde Zähne hat (oder beides).
 
 **Bedingte Wahrscheinlichkeiten** stehen nicht in der Tafel. Wir teilen das innere Feld durch den Rand der Bedingung:
 
 $$
 \begin{align*}
-P_A(B) &= \frac{P(A\cap B)}{P(A)} = \frac{0{,}08}{0{,}6} \approx 0{,}1333\\
-P_B(A) &= \frac{P(A\cap B)}{P(B)} = \frac{0{,}08}{0{,}2} = 0{,}4
+P_A(B) &= \frac{P(A\cap B)}{P(A)} = \frac{0{,}36}{0{,}8} = 0{,}45\\
+P_B(A) &= \frac{P(A\cap B)}{P(B)} = \frac{0{,}36}{0{,}4} = 0{,}9
 \end{align*}
 $$
 
-Die Wahrscheinlichkeit, dass eine Person, die sich regelmäßig die Zähne putzt, gesunde Zähne hat, beträgt also etwa 13,33&nbsp;%. Von den Personen mit gesunden Zähnen putzen sich 40&nbsp;% regelmäßig die Zähne.
+Die Wahrscheinlichkeit, dass eine Person, die sich regelmäßig die Zähne putzt, gesunde Zähne hat, beträgt also 45&nbsp;%. Von den Personen mit gesunden Zähnen putzen sich dagegen 90&nbsp;% regelmäßig die Zähne.
 
 **Unabhängigkeit prüfen.** Wir vergleichen ein inneres Feld mit dem Produkt seiner Randwahrscheinlichkeiten:
 
 $$
-P(A)\cdot P(B)=0{,}6\cdot 0{,}2=0{,}12\neq 0{,}08=P(A\cap B).
+P(A)\cdot P(B)=0{,}8\cdot 0{,}4=0{,}32\neq 0{,}36=P(A\cap B).
 $$
 
 Die Tafel ist nicht multiplikativ, die Ereignisse $A$ und $B$ sind also stochastisch abhängig.
