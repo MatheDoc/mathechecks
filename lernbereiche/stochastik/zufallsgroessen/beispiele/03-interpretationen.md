@@ -12,7 +12,7 @@ Aus diesen Angaben können wir folgende Schlussfolgerungen ziehen:
 - A hat im langfristigen Mittel 1,5 Fehlschüsse, B 2,5 Fehlschüsse. A verfehlt also im Durchschnitt seltener als B.
 - A hat eine kleinere Standardabweichung als B. Die Anzahl der Fehlschüsse von A schwankt weniger stark als die von B: A ist konstanter, bei B ist das Ergebnis eines Durchgangs unsicherer.
 - Hätte A in einem Durchgang 3 Fehlschüsse, wäre das ein ungewöhnlicher Wert, denn der Abstand zum Erwartungswert beträgt $3-1{,}5=1{,}5$ und ist größer als $\sigma(X_A)=0{,}5$.
-- Hätte B in einem Durchgang 2 Fehlschüsse, wäre das ein gewöhnlicher Wert, denn der Abstand $|2-2{,}5|=0{,}5$ ist kleiner als $\sigma(X_B)=2$.
+- Hätte B in einem Durchgang 2 Fehlschüsse, wäre das ein gewöhnlicher Wert, denn der Abstand $\lvert 2-2{,}5\rvert=0{,}5$ ist kleiner als $\sigma(X_B)=2$.
 
 **b) Fair oder nicht?**
 

@@ -3,38 +3,38 @@ layout: null
 permalink: /lernbereiche/stochastik/zufallsgroessen/beispiele/01-verteilung-aufstellen.html
 ---
 
-Eine Manufaktur stellt Holzspielzeug her. Mit der Wahrscheinlichkeit $0{,}05$ hat ein Spielzeug einen Lackfehler ($L$), unabhängig davon mit der Wahrscheinlichkeit $0{,}1$ einen Montagefehler ($M$).
+Bei einem Spiel werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit $0{,}3$ auf einem Gewinnfeld ($G$), beim zweiten mit der Wahrscheinlichkeit $0{,}4$.
 
-Einwandfreie Spielzeuge werden für 40&nbsp;€ verkauft, Spielzeuge mit genau einem Fehler als B-Ware für 25&nbsp;€. Spielzeuge mit beiden Fehlern sind unverkäuflich und verursachen Entsorgungskosten von 2&nbsp;€. Die variablen Stückkosten betragen 15&nbsp;€.
+Der Einsatz beträgt 2&nbsp;€. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 10&nbsp;€ ausgezahlt, bei genau einem Gewinnfeld 3&nbsp;€, sonst nichts.
 
-Die Zufallsgröße $X$ beschreibt den Deckungsbeitrag pro Spielzeug. Gesucht ist die Wahrscheinlichkeitsverteilung von $X$.
+Die Zufallsgröße $X$ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Gesucht ist die Wahrscheinlichkeitsverteilung von $X$.
 
-{% include baumdiagramm-allgemein.html baum="L[0,05](M[0,1] M̅[0,9]) L̅[0,95](M[0,1] M̅[0,9])" %}
+{% include baumdiagramm-allgemein.html baum="G[0,3](G[0,4] G̅[0,6]) G̅[0,7](G[0,4] G̅[0,6])" %}
 
-**Werte zuordnen:** Der Deckungsbeitrag ist Erlös minus variable Kosten (und gegebenenfalls Entsorgungskosten):
+**Werte zuordnen:** Der Gewinn ist Auszahlung minus Einsatz:
 
 $$
 \begin{align*}
-\text{einwandfrei:} &\quad 40 - 15 = 25 \\
-\text{genau ein Fehler:} &\quad 25 - 15 = 10 \\
-\text{beide Fehler:} &\quad 0 - 15 - 2 = -17
+\text{zwei Gewinnfelder:} &\quad 10 - 2 = 8 \\
+\text{genau ein Gewinnfeld:} &\quad 3 - 2 = 1 \\
+\text{kein Gewinnfeld:} &\quad 0 - 2 = -2
 \end{align*}
 $$
 
-**Wahrscheinlichkeiten:** Entlang der Pfade multiplizieren, Pfade mit gleichem Wert addieren. Genau ein Fehler tritt auf den Pfaden $L\overline{M}$ und $\overline{L}M$ auf.
+**Wahrscheinlichkeiten:** Entlang der Pfade multiplizieren, Pfade mit gleichem Wert addieren. Genau ein Gewinnfeld tritt auf den Pfaden $G\overline{G}$ und $\overline{G}G$ auf.
 
 $$
 \begin{align*}
-P(X = 25) &= 0{,}95 \cdot 0{,}9 = 0{,}855 \\
-P(X = 10) &= 0{,}05 \cdot 0{,}9 + 0{,}95 \cdot 0{,}1 = 0{,}045 + 0{,}095 = 0{,}14 \\
-P(X = -17) &= 0{,}05 \cdot 0{,}1 = 0{,}005
+P(X = 8) &= 0{,}3 \cdot 0{,}4 = 0{,}12 \\
+P(X = 1) &= 0{,}3 \cdot 0{,}6 + 0{,}7 \cdot 0{,}4 = 0{,}18 + 0{,}28 = 0{,}46 \\
+P(X = -2) &= 0{,}7 \cdot 0{,}6 = 0{,}42
 \end{align*}
 $$
 
 Damit lautet die Verteilung:
 
-| $x_i$        | $-17$     | $10$     | $25$      |
-| ------------ | --------- | -------- | --------- |
-| $P(X = x_i)$ | $0{,}005$ | $0{,}14$ | $0{,}855$ |
+| $x_i$        | $-2$     | $1$      | $8$      |
+| ------------ | -------- | -------- | -------- |
+| $P(X = x_i)$ | $0{,}42$ | $0{,}46$ | $0{,}12$ |
 
-Kontrolle: $0{,}005 + 0{,}14 + 0{,}855 = 1$.
+Kontrolle: $0{,}42 + 0{,}46 + 0{,}12 = 1$.

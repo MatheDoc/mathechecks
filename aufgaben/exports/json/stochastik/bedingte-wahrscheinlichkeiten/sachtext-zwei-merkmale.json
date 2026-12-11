@@ -228,14 +228,14 @@
     ]
   },
   {
-    "einleitung": "Personen werden damit erpresst, dass Hacker angeblich Mitschnitte einer Webcam besitzen, die die Person beim Pornokonsum zeigt. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Opfer ist minderjährig.</li><li>$B$: Ein Opfer alarmiert die Polizei.</li></ul>Die Wahrscheinlichkeit, dass ein Opfer minderjährig ist und nicht die Polizei alarmiert, beträgt 41,25 %. Die Wahrscheinlichkeit, dass ein Opfer erwachsen ist und die Polizei alarmiert, beträgt 3,75 %. Die Wahrscheinlichkeit, dass ein Opfer, das die Polizei nicht alarmiert, erwachsen ist, beträgt 34 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
+    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Empfänger ist älter als 60 Jahre.</li><li>$B$: Ein Empfänger klickt auf den Link in der Mail.</li></ul>Die Wahrscheinlichkeit, dass ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt, beträgt 41,25 %. Die Wahrscheinlichkeit, dass ein Empfänger höchstens 60 Jahre alt ist und auf den Link klickt, beträgt 3,75 %. Die Wahrscheinlichkeit, dass ein Empfänger, der nicht auf den Link klickt, höchstens 60 Jahre alt ist, beträgt 34 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Opfer, das die Polizei nicht alarmiert, erwachsen ist, beträgt 34 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass ein minderjähriges Opfer die Polizei alarmiert.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Opfer, das die Polizei nicht alarmiert, minderjährig ist.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Opfer die Polizei alarmiert.",
-      "Überprüfe die folgende Behauptung: Das Alter des Opfers hat eine Auswirkung darauf, ob die Polizei alarmiert wird.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Opfer, das die Polizei alarmiert, minderjährig ist, beträgt 90,0 %."
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Empfänger, der nicht auf den Link klickt, höchstens 60 Jahre alt ist, beträgt 34 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Empfänger, der älter als 60 Jahre ist, auf den Link klickt.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Empfänger, der nicht auf den Link klickt, älter als 60 Jahre ist.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Empfänger auf den Link klickt.",
+      "Überprüfe die folgende Behauptung: Das Alter eines Empfängers hat eine Auswirkung darauf, ob er auf den Link klickt.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Empfänger, der auf den Link klickt, älter als 60 Jahre ist, beträgt 90,0 %."
     ],
     "antworten": [
       "{1:MC:~$P(\\overline{A})$~$P_{\\overline{A}}(\\overline{B})$~=$P_{\\overline{B}}(\\overline{A})$~$P(\\overline{A}\\cap \\overline{B})$}",

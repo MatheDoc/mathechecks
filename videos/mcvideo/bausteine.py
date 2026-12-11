@@ -1843,6 +1843,112 @@ class Punktefeld(VGroup):
         return AnimationGroup(*schritte)
 
 
+class Venn(VGroup):
+    """Venn-Diagramm mit zwei Ereignissen A und B in der Ergebnismenge (Rechteck) wie visuals/venn.js.
+
+    Die vier Teilflächen heißen wie dort: "a" = A ∩ B̄ (nur A), "ab" = A ∩ B, "b" = Ā ∩ B (nur B),
+    "n" = Ā ∩ B̄ (außerhalb beider Kreise). markiere() füllt Teilflächen, schicht() legt eine durchsichtige
+    Farbschicht über Teilflächen (zwei Schichten übereinander zeigen, was doppelt gezählt wird).
+    elemente: Teilfläche → Ergebnisse (TeX), die in der Fläche stehen (etwa die Zahlen eines Glücksrads).
+    """
+
+    BREITE, HOEHE, RADIUS, ABSTAND = 10.0, 6.0, 2.2, 1.1
+    _ORTE = {
+        "a": [(-2.3, 0.8), (-2.3, 0.0), (-2.3, -0.8)],
+        "ab": [(0, 0.45), (0, -0.45)],
+        "b": [(2.3, 0.8), (2.3, 0.0), (2.3, -0.8)],
+        "n": [(-4.25, -2.35), (0, -2.6), (4.25, -2.35), (4.25, 2.35)],
+    }
+
+    def __init__(
+        self,
+        namen: tuple[str, str] = ("A", "B"),
+        omega: str = r"\Omega",
+        elemente: Mapping[str, Iterable[str]] | None = None,
+    ) -> None:
+        super().__init__()
+        r, d = self.RADIUS, self.ABSTAND
+        mitte_a, mitte_b = np.array([-d, 0, 0]), np.array([d, 0, 0])
+        w = math.atan2(math.sqrt(r * r - d * d), d)  # Winkel der Schnittpunkte bezüglich A
+
+        def bogen(mitte: np.ndarray, von: float, bis: float, schritte: int = 48) -> list[np.ndarray]:
+            return [mitte + r * np.array([math.cos(x), math.sin(x), 0])
+                    for x in np.linspace(von, bis, schritte + 1)]
+
+        b2, h2 = self.BREITE / 2, self.HOEHE / 2
+        umriss = {
+            "ab": bogen(mitte_a, -w, w) + bogen(mitte_b, PI - w, PI + w),
+            "a": bogen(mitte_a, w, 2 * PI - w, 72) + bogen(mitte_b, PI + w, PI - w),
+            "b": bogen(mitte_b, -(PI - w), PI - w, 72) + bogen(mitte_a, w, -w),
+            "n": [np.array(p) for p in ((-b2, 0, 0), (-b2, -h2, 0), (b2, -h2, 0), (b2, h2, 0), (-b2, h2, 0),
+                                        (-b2, 0, 0), (-d - r, 0, 0))]
+            + bogen(mitte_a, PI, w, 40) + bogen(mitte_b, PI - w, -(PI - w), 72) + bogen(mitte_a, -w, -PI, 40)
+            + [np.array((-b2, 0, 0))],
+        }
+        self.flaechen = {
+            key: VMobject(stroke_width=0, fill_color=t.HERVOR, fill_opacity=0).set_points_as_corners(punkte)
+            for key, punkte in umriss.items()
+        }
+        linie = {"color": t.TEXT, "stroke_width": 3}
+        self.rahmen = Rectangle(width=self.BREITE, height=self.HOEHE, **linie)
+        self.kreise = {
+            namen[0]: Circle(radius=r, **linie).move_to(mitte_a),
+            namen[1]: Circle(radius=r, **linie).move_to(mitte_b),
+        }
+        self.namen = {
+            namen[0]: formel(namen[0], groesse=68).move_to([-d - 2.0, 1.9, 0]),
+            namen[1]: formel(namen[1], groesse=68).move_to([d + 2.0, 1.9, 0]),
+            "omega": formel(omega, groesse=56).move_to([-b2 + 0.5, h2 - 0.5, 0]),
+        }
+        self.elemente: dict[str, VGroup] = {}
+        for key, liste in (elemente or {}).items():
+            self.elemente[key] = VGroup(*[
+                formel(e, groesse=68).move_to([x, y, 0]) for e, (x, y) in zip(liste, self._ORTE[key])
+            ])
+        self.add(*self.flaechen.values(), self.rahmen, *self.kreise.values(), *self.namen.values(),
+                 *self.elemente.values())
+
+    def aufbau(self, mit_elementen: bool = False) -> list[Animation]:
+        """Rechteck und Kreise werden gezeichnet, die Namen erscheinen; die Elemente nur auf Wunsch."""
+        schritte = [Create(self.rahmen), *[Create(k) for k in self.kreise.values()],
+                    *[FadeIn(n, scale=0.6) for n in self.namen.values()]]
+        if not mit_elementen:
+            for gruppe in self.elemente.values():
+                gruppe.set_opacity(0)
+        else:
+            schritte += [FadeIn(g) for g in self.elemente.values()]
+        return schritte
+
+    def zeige_elemente(self, *flaechen: str) -> Animation:
+        """Die Elemente der genannten Teilflächen (ohne Angabe: aller) erscheinen."""
+        flaechen = flaechen or tuple(self.elemente)
+        return LaggedStart(*[
+            e.animate.set_opacity(1) for key in flaechen for e in self.elemente.get(key, [])
+        ], lag_ratio=0.12)
+
+    def markiere(self, *flaechen: str, farbe: str = t.HERVOR, deckkraft: float = 0.5) -> Animation:
+        """Füllt die genannten Teilflächen; Elemente außerhalb treten zurück. Ohne Angabe: Grundzustand."""
+        schritte = []
+        for key, flaeche in self.flaechen.items():
+            an = key in flaechen
+            schritte.append(flaeche.animate.set_fill(farbe, opacity=deckkraft if an else 0))
+            for e in self.elemente.get(key, []):
+                if e.get_fill_opacity() > 0:
+                    schritte.append(e.animate.set_color(t.TEXT if an or not flaechen else t.TEXT_SCHWACH))
+        return AnimationGroup(*schritte)
+
+    def schicht(self, *flaechen: str, farbe: str, deckkraft: float = 0.35) -> VGroup:
+        """Durchsichtige Farbschicht über den Teilflächen (zum Einblenden); Schichten addieren sich sichtbar."""
+        return VGroup(*[
+            self.flaechen[key].copy().set_fill(farbe, opacity=deckkraft) for key in flaechen
+        ])
+
+    def ort(self, flaeche: str) -> np.ndarray:
+        """Mitte einer Teilfläche (für welle und Pfeile)."""
+        x, y = {"a": (-2.3, 0), "ab": (0, 0), "b": (2.3, 0), "n": (-4.0, -2.3)}[flaeche]
+        return self.rahmen.get_center() + self.rahmen.width / self.BREITE * np.array([x, y, 0])
+
+
 def feldnummer(nr: int, groesse: float = 30, farbe: str = t.TEXT_LEISE) -> VGroup:
     """Nummer eines Feldes im Baumdiagramm wie ① auf der Website: Ziffer im Kreis."""
     ziffer = text(str(nr), groesse=groesse, farbe=farbe, gewicht=SEMIBOLD)
@@ -2011,9 +2117,12 @@ class BaumAllgemein(VGroup):
         felder: Mapping[int, tuple[str, str]] | None = None,
         breite: float = t.BUEHNE_BREITE,
         hoehe: float = 4.3,
+        namen: Mapping[str, str] | None = None,
     ) -> None:
         super().__init__()
         self.felder = dict(felder or {})
+        # Ausgänge heißen im Pfad mit einem Zeichen; namen gibt ihnen eine andere Aufschrift, etwa {"g": r"\overline{G}"}.
+        aufschrift = dict(namen or {})
         tiefe = self._tiefe(baum)
         blaetter: list[str] = []
         self.kinder: dict[str, list[str]] = {"": []}
@@ -2043,7 +2152,7 @@ class BaumAllgemein(VGroup):
             self.kreise[pfad] = Circle(
                 radius=0.34, stroke_color=t.ACHSE, stroke_width=3, fill_color=t.FELD, fill_opacity=1,
             ).move_to(ziel).set_z_index(1)
-            self.namen[pfad] = formel(pfad[-1], groesse=34).move_to(ziel).set_z_index(2)
+            self.namen[pfad] = formel(aufschrift.get(pfad[-1], pfad[-1]), groesse=34).move_to(ziel).set_z_index(2)
             ast, ende = werte.get(pfad, (None, None))
             self.werte[pfad] = formel(ast or "0", groesse=34).move_to((start + ziel) / 2 + 0.34 * aussen)
             if not self.kinder.get(pfad):
@@ -2158,6 +2267,103 @@ class BaumAllgemein(VGroup):
         return AnimationGroup(*[
             teil.animate(rate_func=rate_functions.there_and_back).scale(1.35)
             for pfad in pfade for teil in (self.kreise[pfad], self.namen[pfad])
+        ])
+
+
+class Verteilungstabelle(VGroup):
+    """Wahrscheinlichkeitsverteilung einer Zufallsgröße als Tabelle wie auf der Website: links die Kopfspalte,
+    oben die Werte x_i, darunter P(X = x_i), getrennt durch Linien.
+
+    werte, wkt: TeX je Spalte; None lässt die Zelle leer (etwa, bis setze() den Wert aus der Rechnung bringt).
+    Eine Unbekannte steht als Buchstabe in der Zelle ("y", "a-1") und lässt sich mit farben einfärben.
+    spaltenbreite: Mindestbreite einer Spalte, etwa wenn unter den Spalten Beschriftungen stehen.
+    """
+
+    def __init__(
+        self,
+        werte: Iterable[str | None],
+        wkt: Iterable[str | None],
+        name: str = "X",
+        groesse: float = 42,
+        farben: Mapping[tuple[int, int], str] | None = None,
+        spaltenbreite: float = 0,
+    ) -> None:
+        super().__init__()
+        werte, wkt = list(werte), list(wkt)
+        self._groesse = groesse
+        zeilen = (werte, wkt)
+        kopf = (formel("x_i", groesse=groesse), formel(f"P({name}=x_i)", groesse=groesse))
+        proben = [formel(tex, groesse=groesse) for zeile in zeilen for tex in zeile if tex is not None]
+        breite = max([p.width for p in proben] + [formel("0{,}00", groesse=groesse).width]) + 0.55
+        breite = max(breite, spaltenbreite)
+        hoehe = 0.95 * groesse / 42
+        kopfbreite = max(k.width for k in kopf) + 0.5
+        n = len(werte)
+        self._orte = [[np.array([kopfbreite + (j + 0.5) * breite, -z * hoehe, 0]) for j in range(n)] for z in range(2)]
+        for z, k in enumerate(kopf):
+            k.move_to([kopfbreite / 2, -z * hoehe, 0])
+        gesamt = kopfbreite + n * breite
+        self.linien = VGroup(
+            Line([0, -hoehe / 2, 0], [gesamt, -hoehe / 2, 0]),
+            Line([kopfbreite, hoehe / 2, 0], [kopfbreite, -1.5 * hoehe, 0]),
+            *[Line([kopfbreite + j * breite, hoehe / 2, 0], [kopfbreite + j * breite, -1.5 * hoehe, 0])
+              for j in range(1, n)],
+        ).set_stroke(t.ACHSE, width=2)
+        for linie in self.linien[2:]:
+            linie.set_stroke(opacity=0.45)
+        self.kopf = VGroup(*kopf)
+        # Unsichtbare Marken der Zellmitten: Sie wandern beim Einpassen mit, setze() legt neue Werte dorthin.
+        self._marken = [[Dot(ort, radius=0.001).set_opacity(0) for ort in zeile] for zeile in self._orte]
+        self.zellen: dict[tuple[int, int], Mobject] = {}
+        farben = dict(farben or {})
+        for z, zeile in enumerate(zeilen):
+            for j, tex in enumerate(zeile):
+                if tex is None:
+                    zelle = Dot(radius=0.001).set_opacity(0)
+                else:
+                    zelle = formel(tex, groesse=groesse, farbe=farben.get((z, j), t.TEXT))
+                self.zellen[(z, j)] = zelle.move_to(self._orte[z][j])
+        self._linie_breite = self.linien[0].width
+        self.add(self.linien, self.kopf, *[m for zeile in self._marken for m in zeile], *self.zellen.values())
+
+    def _massstab(self) -> float:
+        return self.linien[0].width / self._linie_breite
+
+    def zelle(self, z: int, j: int) -> Mobject:
+        """Zelle in Zeile z (0: Werte, 1: Wahrscheinlichkeiten) und Spalte j (ab 0)."""
+        return self.zellen[(z, j)]
+
+    def spalte(self, j: int) -> VGroup:
+        return VGroup(self.zelle(0, j), self.zelle(1, j))
+
+    def aufbau(self) -> list[Animation]:
+        """Linien und Kopf entstehen, dann die Spalten von links nach rechts."""
+        n = len(self._orte[0])
+        return [
+            Create(self.linien),
+            FadeIn(self.kopf),
+            LaggedStart(*[FadeIn(self.spalte(j), shift=0.15 * DOWN) for j in range(n)], lag_ratio=0.25),
+        ]
+
+    def setze(self, z: int, j: int, tex: str, farbe: str = t.TEXT, quelle: Mobject | None = None) -> Animation:
+        """Ersetzt eine Zelle; mit quelle wandert der Wert sichtbar aus der Rechnung dorthin."""
+        alt = self.zellen[(z, j)]
+        neu = formel(tex, groesse=self._groesse, farbe=farbe).scale(self._massstab())
+        neu.move_to(self._marken[z][j])
+        self.remove(alt)
+        self.zellen[(z, j)] = neu
+        self.add(neu)
+        ankunft = TransformFromCopy(quelle, neu) if quelle is not None else FadeIn(neu, scale=1.3)
+        return AnimationGroup(FadeOut(alt, scale=0.6), ankunft)
+
+    def faerbe(self, zellen: Mapping[tuple[int, int], str]) -> Animation:
+        """Färbt Zellen, (Zeile, Spalte) → Farbe."""
+        return AnimationGroup(*[self.zelle(z, j).animate.set_color(farbe) for (z, j), farbe in zellen.items()])
+
+    def betone(self, *spalten: int) -> Animation:
+        """Die genannten Spalten pulsieren kurz."""
+        return AnimationGroup(*[
+            self.spalte(j).animate(rate_func=rate_functions.there_and_back).scale(1.2) for j in spalten
         ])
 
 

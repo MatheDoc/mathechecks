@@ -564,15 +564,15 @@
     }
   },
   {
-    "einleitung": "Personen werden damit erpresst, dass Hacker angeblich Mitschnitte einer Webcam besitzen, die die Person beim Pornokonsum zeigt. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Opfer ist minderjährig.</li><li>$B$: Ein Opfer alarmiert die Polizei.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
+    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Empfänger ist älter als 60 Jahre.</li><li>$B$: Ein Empfänger klickt auf den Link in der Mail.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Opfer nicht die Polizei alarmiert",
-      "die Wahrscheinlichkeit, dass ein Opfer erwachsen ist und nicht die Polizei alarmiert",
+      "die Wahrscheinlichkeit, dass ein Empfänger nicht auf den Link klickt",
+      "die Wahrscheinlichkeit, dass ein Empfänger höchstens 60 Jahre alt ist und nicht auf den Link klickt",
       "$P(A \\cup B)$.",
       "$P(A \\cap \\overline{A})$.",
-      "die Wahrscheinlichkeit, dass ein erwachsenes Opfer die Polizei alarmiert",
-      "die Wahrscheinlichkeit, dass ein Opfer, das die Polizei nicht alarmiert, minderjährig ist",
-      "Überprüfe die folgende Behauptung: Das Alter des Opfers hat keine Auswirkung darauf, ob die Polizei alarmiert wird."
+      "die Wahrscheinlichkeit, dass ein Empfänger, der höchstens 60 Jahre alt ist, auf den Link klickt",
+      "die Wahrscheinlichkeit, dass ein Empfänger, der nicht auf den Link klickt, älter als 60 Jahre ist",
+      "Überprüfe die folgende Behauptung: Das Alter eines Empfängers hat keine Auswirkung darauf, ob er auf den Link klickt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4555:0,0001}",

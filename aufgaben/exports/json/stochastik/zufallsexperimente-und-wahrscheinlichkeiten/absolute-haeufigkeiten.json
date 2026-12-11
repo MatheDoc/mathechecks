@@ -204,13 +204,13 @@
     ]
   },
   {
-    "einleitung": "Personen werden damit erpresst, dass Hacker angeblich Mitschnitte einer Webcam besitzen, die die Person beim Pornokonsum zeigt. In einer Erhebung wurden insgesamt 144 Fälle beobachtet: 53 Fälle, in denen ein Opfer minderjährig ist und die Polizei alarmiert; 31 Fälle, in denen ein Opfer minderjährig ist und nicht die Polizei alarmiert; 40 Fälle, in denen ein Opfer erwachsen ist und die Polizei alarmiert; 20 Fälle, in denen ein Opfer erwachsen ist und nicht die Polizei alarmiert. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Verbraucherzentrale untersucht, wie Empfänger auf eine Phishing-Mail reagieren, die zur Eingabe von Bankdaten auffordert. In einer Erhebung wurden insgesamt 144 Fälle beobachtet: 53 Fälle, in denen ein Empfänger älter als 60 Jahre ist und auf den Link klickt; 31 Fälle, in denen ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt; 40 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und auf den Link klickt; 20 Fälle, in denen ein Empfänger höchstens 60 Jahre alt ist und nicht auf den Link klickt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Opfer die Polizei alarmiert.",
-      "ein Opfer minderjährig ist und nicht die Polizei alarmiert.",
-      "ein Opfer minderjährig ist oder nicht die Polizei alarmiert.",
-      "entweder ein Opfer minderjährig ist oder ein Opfer nicht die Polizei alarmiert.",
-      "ein Opfer weder minderjährig ist noch die Polizei alarmiert."
+      "ein Empfänger auf den Link klickt.",
+      "ein Empfänger älter als 60 Jahre ist und nicht auf den Link klickt.",
+      "ein Empfänger älter als 60 Jahre ist oder nicht auf den Link klickt.",
+      "entweder ein Empfänger älter als 60 Jahre ist oder ein Empfänger nicht auf den Link klickt.",
+      "ein Empfänger weder älter als 60 Jahre ist noch auf den Link klickt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6458:0,0010}",
