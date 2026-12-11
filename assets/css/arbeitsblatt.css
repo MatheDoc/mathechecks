@@ -296,6 +296,8 @@ body {
 .ab-sc p { margin: 0; }
 
 .ab-teilaufgaben { list-style: lower-alpha; }
+/* Teilaufgaben wie in den eigenen Aufgaben der Einheit: fettes „a)“ */
+.ab-teilaufgaben > li::marker { content: counter(list-item, lower-alpha) ") "; font-weight: 700; }
 
 /* Graphen */
 .ab-inhalt .graph-auto, .ab-inhalt .diagramm {
