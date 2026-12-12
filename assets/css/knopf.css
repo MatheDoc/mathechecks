@@ -1,0 +1,101 @@
+/* ═══ Knopf: ein Baustein für alle Module (Design-Umbau Schritt 2, entscheidungen.md) ═══
+   .knopf          normal (Nebenaktion mit Rahmen, z. B. „Zurück“)
+   .knopf--haupt   Hauptknopf (Prüfen, Weiter, Antworten …), eine Farbe für alle Module
+   .knopf--still   Textknopf ohne Fläche (z. B. „Alle Lösungen zeigen“)
+   Eingebunden über shared.css und die Aufgaben-Vorschau (aufgaben/preview/styles.css). */
+
+.knopf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--border, rgba(0, 0, 0, .12));
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text, #1f2330);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.knopf:hover:not(:disabled) {
+    background: var(--surface-hi, rgba(0, 0, 0, .04));
+}
+
+.knopf:focus-visible {
+    outline: 2px solid var(--accent, #3a7bd5);
+    outline-offset: 2px;
+}
+
+.knopf:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.knopf[hidden] {
+    display: none;
+}
+
+.knopf--haupt {
+    border-color: transparent;
+    background: var(--accent, #3a7bd5);
+    color: #fff;
+}
+
+.knopf--haupt:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent, #3a7bd5) 88%, black);
+}
+
+.knopf--still {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-dim, #5c6677);
+    font-size: .85rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.knopf--still:hover:not(:disabled) {
+    background: none;
+    color: var(--text, #1f2330);
+}
+
+/* Hauptknopf mit Wartezeit (Recall): gesperrt, füllt sich in --wartezeit von links, dann frei.
+   Die Zeit gehört zum Knopf, nicht zu einer Fortschrittsleiste. */
+.knopf--wartet {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.knopf--haupt.knopf--wartet,
+.knopf--haupt.knopf--wartet:disabled {
+    opacity: 1;
+    background: color-mix(in srgb, var(--accent, #3a7bd5) 38%, transparent);
+}
+
+.knopf--wartet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent, #3a7bd5);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: knopf-warten var(--wartezeit, 5s) linear forwards;
+}
+
+@keyframes knopf-warten {
+    to {
+        transform: scaleX(1);
+    }
+}

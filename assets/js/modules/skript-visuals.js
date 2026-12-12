@@ -1,5 +1,5 @@
-import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261208-baum";
-import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
+import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261212-fuss4";
+import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
 import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure, binomialIntervalProbability } from "../visuals/histogramm.js";
 import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261208-baum";

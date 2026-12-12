@@ -83,7 +83,6 @@ class MethodenBaumdiagrammErstellenMitUnabhGenerator(TaskGenerator):
             intro = (
                 ab_intro(scenario)
                 + independence_clause
-                + " Vervollständige das Baumdiagramm (auf 4 NKS gerundet)."
             )
 
             fragen, antworten, visual = baum_vervollstaendigen(case, given_slots)
@@ -94,6 +93,7 @@ class MethodenBaumdiagrammErstellenMitUnabhGenerator(TaskGenerator):
                     fragen=fragen,
                     antworten=antworten,
                     visual=visual,
+                    auftrag="Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
                 )
             )
 

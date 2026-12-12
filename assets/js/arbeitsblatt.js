@@ -7,8 +7,8 @@
 //                                      optional data-zusatz="…" als weiterer Auftrag, data-raum="n" Schreibzeilen
 //   [data-ab-test="auto"|"i,j"]        Abschlusscheck; auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Einheit, wandert ins Lösungsblatt
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261211-zzh2";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261212-baum4";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261212-fuss4";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261212-fuss4";
 
 const body = document.body;
 const ctx = {
@@ -199,7 +199,8 @@ async function training(host) {
         const a = daten[i];
         if (!a) return;
         const box = el("div", "ab-training");
-        box.appendChild(el("p", null, a.einleitung));
+        // Arbeitsauftrag für die Eingaben in der Darstellung (a.auftrag) steht im Druck hinter der Einleitung.
+        box.appendChild(el("p", null, a.auftrag ? `${a.einleitung} ${a.auftrag}` : a.einleitung));
         if (a.visual) {
             const vis = el("div", "ab-training-visual");
             box.appendChild(vis);
@@ -207,7 +208,7 @@ async function training(host) {
             renderVisual(a, vis);
         }
         // Eingaben in der Darstellung (visual.spec.felder): Zellen bleiben zum Ausfüllen leer, der Auftrag
-        // steht in der Einleitung. Teilaufgaben nur für Antworten ohne Feld.
+        // steht hinter der Einleitung (s. o.). Teilaufgaben nur für Antworten ohne Feld.
         const felder = Object.entries(a.visual?.spec?.felder || {});
         const inDarstellung = new Set(felder.map(([, k]) => k));
         const teile = a.fragen.map((frage, k) => ({ frage, k })).filter(({ k }) => !inDarstellung.has(k));

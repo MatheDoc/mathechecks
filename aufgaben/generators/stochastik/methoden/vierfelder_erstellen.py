@@ -80,7 +80,6 @@ class MethodenVierfelderErstellenGenerator(TaskGenerator):
             intro = (
                 ab_intro(scenario)
                 + hinweis
-                + "Vervollständige (auf 4 NKS gerundet) die Vier-Felder-Tafel."
             )
             offen = [idx for idx in range(1, 9) if idx not in given_set]
             antworten = [numerical_stochastik_calc(slots[idx]) for idx in offen]
@@ -88,6 +87,7 @@ class MethodenVierfelderErstellenGenerator(TaskGenerator):
             tasks.append(
                 Task(
                     einleitung=intro,
+                    auftrag="Vervollständige die Vier-Felder-Tafel (auf 4 NKS gerundet).",
                     fragen=["" for _ in offen],
                     antworten=antworten,
                     visual={

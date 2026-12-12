@@ -7,7 +7,7 @@ nav: dashboard
 body_class: page-module
 noindex: true
 published: true
-page_css: /assets/css/warmup.css?v=20261203-verflechtung
+page_css: /assets/css/warmup.css?v=20261212-fuss6
 permalink: /warmup.html
 ---
 {% comment %}

@@ -53,7 +53,7 @@ def _kante(label: str, p: Fraction, kinder: list[dict] | None = None) -> dict:
     return knoten
 
 
-_AUFTRAG = "<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $."
+_AUFTRAG = "Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $."
 
 
 def _task(einleitung: str, kinder: list[dict], gruppen: list[tuple[str, Fraction, Fraction]]) -> Task:
@@ -72,8 +72,8 @@ def _task(einleitung: str, kinder: list[dict], gruppen: list[tuple[str, Fraction
         "verteilung": {"ergebnisse": [g for g, _, _ in gruppen], "x": [None] * n, "p": [None] * n},
         "felder": felder,
     }
-    return Task(einleitung=einleitung + _AUFTRAG, fragen=[""] * len(antworten), antworten=antworten,
-                visual={"type": "plot", "spec": spec})
+    return Task(einleitung=einleitung, fragen=[""] * len(antworten), antworten=antworten,
+                visual={"type": "plot", "spec": spec}, auftrag=_AUFTRAG)
 
 
 # -- 1. Produktion mit zwei unabhängigen Fehlern ------------------------------------------

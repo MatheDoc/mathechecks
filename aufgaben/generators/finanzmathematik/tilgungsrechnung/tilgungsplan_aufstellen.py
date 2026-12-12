@@ -48,9 +48,11 @@ class TilgungsplanAufstellenGenerator(TaskGenerator):
             intro = (
                 f"{sz.subjekt} nimmt {sz.zweck_darlehen} ein Darlehen über {geld(k0)} auf. "
                 f"Der Zinssatz beträgt {prozent(p)}, die Rückzahlung erfolgt durch Annuitätentilgung in {n} Jahren "
-                f"mit einer Annuität von {geld(a, cents=True)}. Stelle die ersten beiden Zeilen des Tilgungsplans auf "
-                f"(Rundung auf Cent, gerundete Werte weiterverwenden)."
+                f"mit einer Annuität von {geld(a, cents=True)}."
             )
-            tasks.append(Task(einleitung=intro, fragen=[""] * len(antworten), antworten=antworten, visual=visual))
+            tasks.append(Task(
+                einleitung=intro, fragen=[""] * len(antworten), antworten=antworten, visual=visual,
+                auftrag="Stelle die ersten beiden Zeilen des Tilgungsplans auf (Rundung auf Cent, gerundete Werte weiterverwenden).",
+            ))
 
         return tasks

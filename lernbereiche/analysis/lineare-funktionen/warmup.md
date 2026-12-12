@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: lineare-funktionen
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261212-fuss
+page_css: /assets/css/warmup.css?v=20261212-fuss6
 permalink: /lernbereiche/analysis/lineare-funktionen/warmup.html
 ---
 

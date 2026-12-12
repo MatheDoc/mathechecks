@@ -258,7 +258,7 @@ Eingabefelder können statt unter einer Teilaufgabe direkt in der Darstellung st
 - Tabellen in Aufgaben haben gleich breite Spalten (mit Eingaben so breit wie ein Feld; `breit`: erste Spalte schmal) und sind nur so breit wie ihre Spalten.
 - Eine Aufgabe mit Eingaben in der Darstellung wird einspaltig angezeigt; verbleibende Teilaufgaben stehen unter der Darstellung (die Darstellung braucht die Breite).
 - Steht eine Größe nicht als Zelle in der Darstellung (z. B. gefragt ist die Auszahlung, die Tabelle zeigt den Gewinn `20-e`), bleibt sie Teilaufgabe.
-- Den Arbeitsauftrag für die Felder trägt die Einleitung (z. B. „Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.“), `fragen[i]` bleibt für diese Antworten leer.
+- Den Arbeitsauftrag für die Felder trägt das Feld `auftrag` (z. B. „Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.“), nicht die Einleitung; `fragen[i]` bleibt für diese Antworten leer. Training und Feynman zeigen `auftrag` als erste Teilaufgabe (im Training ohne eigene Eingabe, im Feynman als eine Erklärfrage für alle Felder), das Arbeitsblatt hängt ihn an die Einleitung. `auftrag` ist nur zusammen mit `visual.spec.felder` erlaubt (`core/validation.py`).
 
 Jede Eingabe zählt in der Quote gleich viel, egal wo sie steht (`docs/plattform/quoten.md`).
 

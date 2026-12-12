@@ -7,18 +7,20 @@
 // Format und Leitlinien: _data/warmup/README.md
 
 import { buildGraphFigure } from "../visuals/graph.js";
-import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261208-baum";
-import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
+import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261212-fuss4";
+import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
 import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261127-venn";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261205-title-wrap";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
+import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { awardXp, recordUserActivity } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
+import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 
 const JUMP_NAV_ID = "warmup-jump-nav";
 
@@ -895,7 +897,6 @@ function createVisual(spec) {
 
 function stepShell(step) {
   const node = el("li", `cw-step cw-step--${step.typ}`);
-  node.appendChild(el("span", "cw-step__marker"));
   const body = el("div", "cw-step__body");
   node.appendChild(body);
   if (step.frage) body.appendChild(el("div", "cw-step__lead", step.frage));
@@ -923,19 +924,37 @@ function buildTextStep(step, ctx) {
   return node;
 }
 
+// Aufdecken an Ort und Stelle: Der Inhalt steht von Anfang an im Fluss, verdeckt von einem gestrichelten
+// Platzhalter in seiner Größe. Antippen füllt genau diese Stelle, nichts verschiebt sich.
 function buildRevealStep(step, ctx) {
   const { node, body } = stepShell(step);
-  const button = el("button", "cw-btn cw-btn--reveal", step.knopf || "Zeig mir den nächsten Schritt");
-  button.type = "button";
+  const box = el("div", "cw-verdeckt");
+  box.tabIndex = 0;
+  box.setAttribute("role", "button");
+  const hinweis = step.knopf || "antippen zum Aufdecken";
+  box.setAttribute("aria-label", hinweis);
   const content = el("div", "cw-step__text cw-step__reveal", step.text || "");
-  content.hidden = true;
-  button.addEventListener("click", async () => {
-    button.remove();
-    content.hidden = false;
-    await typeset(content);
+  content.setAttribute("aria-hidden", "true");
+  box.append(content, el("span", "cw-verdeckt__hinweis", hinweis));
+  let open = false;
+  const reveal = () => {
+    if (open) return;
+    open = true;
+    box.classList.add("is-offen");
+    box.removeAttribute("role");
+    box.removeAttribute("aria-label");
+    box.tabIndex = -1;
+    content.removeAttribute("aria-hidden");
     ctx.complete();
+  };
+  box.addEventListener("click", reveal);
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      reveal();
+    }
   });
-  body.append(button, content);
+  body.append(box);
   return node;
 }
 
@@ -972,104 +991,129 @@ function buildChoiceStep(step, ctx) {
   return node;
 }
 
+// Eingaben wie im Training (Feldbaustein .answer-field-group in task-render.css, Bereich .feld-bereich):
+// Tinte, Kasten grün/rot, Symbol im Feld je Zustand (offen = Mikrofon, falsch = Auge, fertig = nichts),
+// Lösung als Schild am Feld, die eigene Eingabe bleibt stehen. „Prüfen“ (und Enter) prüft alle
+// ausgefüllten offenen Felder; ein Versuch zählt nur bei neuem Wert.
+const AUGE_SVG = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2"/></svg>';
+
 function buildInputStep(step, ctx) {
   const { node, body } = stepShell(step);
-  const fieldsWrap = el("div", step.layout === "zeile" ? "cw-fields cw-fields--zeile" : "cw-fields");
+  const fieldsWrap = el("div", step.layout === "zeile" ? "cw-fields cw-fields--zeile feld-bereich" : "cw-fields feld-bereich");
   const feedback = feedbackNode();
   const actions = el("div", "cw-step__actions");
-  const checkButton = el("button", "cw-btn cw-btn--check", "Prüfen");
+  const checkButton = el("button", "knopf", "Prüfen");
   checkButton.type = "button";
-  const revealButton = el("button", "cw-btn cw-btn--ghost", "Lösung zeigen");
-  revealButton.type = "button";
-  revealButton.hidden = true;
-  actions.append(checkButton, revealButton);
+  actions.append(checkButton);
 
   let attempts = 0;
+  let revealedAny = false;
   let finished = false;
   const hasNegative = (step.felder || []).some((field) => Number(field.loesung) < 0);
 
   const fields = (step.felder || []).map((field) => {
     const label = el("label", "cw-field");
-    label.appendChild(el("span", "cw-field__label", field.label || ""));
-    const input = el("input", "cw-input");
+    if (field.label) label.appendChild(el("span", "cw-field__label", field.label));
+    const group = el("span", "answer-field-group answer-field-group--input");
+    group.dataset.feldZustand = "offen";
+    const input = el("input", "answer-input");
     input.type = "text";
+    input.dataset.answerPart = "";
     // iOS-Ziffernblöcke haben kein Minuszeichen.
     input.inputMode = hasNegative ? "text" : "decimal";
     input.autocomplete = "off";
     input.spellcheck = false;
-    input.setAttribute("aria-label", field.aria || "Antwort");
-    label.appendChild(input);
+    input.setAttribute("aria-label", field.aria || field.label || "Antwort");
+    const eye = el("button", "feld-auge", AUGE_SVG);
+    eye.type = "button";
+    eye.title = "Lösung zu diesem Feld zeigen";
+    eye.setAttribute("aria-label", "Lösung zu diesem Feld zeigen");
+    group.append(input, eye);
+    attachSpeechInput(input);
+    label.appendChild(group);
     if (field.einheit) label.appendChild(el("span", "cw-field__unit", field.einheit));
-    label.appendChild(el("span", "cw-field__mark", ""));
     fieldsWrap.appendChild(label);
+
+    const entry = { spec: field, group, input, done: false, lastChecked: "" };
     input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         event.preventDefault();
         check();
       }
     });
-    input.addEventListener("input", () => label.classList.remove("is-wrong"));
-    return { spec: field, label, input, done: false };
+    input.addEventListener("input", () => {
+      if (entry.done) return;
+      input.classList.remove("is-incorrect");
+      group.dataset.feldZustand = "offen";
+    });
+    eye.addEventListener("click", (event) => {
+      event.preventDefault();
+      revealField(entry);
+      finishIfDone();
+    });
+    return entry;
   });
 
-  function resolveField(field, mode) {
+  function lock(field) {
     field.done = true;
     field.input.readOnly = true;
-    field.label.classList.remove("is-wrong");
-    field.label.classList.add(mode === "revealed" ? "is-revealed" : "is-correct");
-    if (mode === "revealed") field.input.value = formatNumber(field.spec.loesung);
+    field.group.dataset.feldZustand = "fertig";
     if (field.spec.zeige) ctx.applyVisual(field.spec.zeige);
   }
 
-  function finish(revealed = false) {
-    if (finished) return;
+  function revealField(field) {
+    if (field.done) return;
+    revealedAny = true;
+    const badge = el("span", "feld-loesung", formatNumber(field.spec.loesung));
+    badge.setAttribute("aria-label", `Lösung: ${formatNumber(field.spec.loesung)}`);
+    field.group.appendChild(badge);
+    lock(field);
+  }
+
+  function finishIfDone() {
+    if (finished || !fields.every((field) => field.done)) return;
     finished = true;
-    actions.remove();
-    ctx.complete({ attempts: revealed ? attempts : attempts + 1, revealed });
+    feedback.hidden = true;
+    checkButton.disabled = true;
+    ctx.complete({ attempts: Math.max(attempts, 1), revealed: revealedAny });
   }
 
   function check() {
     if (finished) return;
-    let allCorrect = true;
-    let anyEmpty = false;
+    let anyNew = false;
+    let anyWrong = false;
     fields.forEach((field) => {
       if (field.done) return;
-      const value = parseNumber(field.input.value);
-      if (value === null) {
-        anyEmpty = true;
-        allCorrect = false;
-        return;
-      }
+      const raw = field.input.value.trim();
+      const value = parseNumber(raw);
+      if (value === null) return;
+      if (raw !== field.lastChecked) anyNew = true;
+      field.lastChecked = raw;
       const tolerance = Number(field.spec.toleranz ?? 0.0001);
       if (Math.abs(value - Number(field.spec.loesung)) <= tolerance) {
-        resolveField(field, "correct");
+        field.input.classList.add("is-correct");
+        lock(field);
       } else {
-        allCorrect = false;
-        field.label.classList.add("is-wrong");
+        anyWrong = true;
+        field.input.classList.add("is-incorrect");
+        field.group.dataset.feldZustand = "falsch";
       }
     });
-
-    if (allCorrect) {
-      feedback.hidden = true;
-      finish();
+    if (anyNew) attempts += 1;
+    if (fields.every((field) => field.done)) {
+      finishIfDone();
       return;
     }
-    if (anyEmpty && fields.every((f) => f.done || parseNumber(f.input.value) === null)) {
+    if (anyWrong) {
+      showFeedback(feedback, step.hinweis || "Noch nicht ganz – schau dir den Ansatz noch einmal an.", "wrong");
+    } else if (!anyNew) {
       showFeedback(feedback, "Trag zuerst eine Zahl ein.", "neutral");
-      return;
+    } else {
+      feedback.hidden = true;
     }
-    attempts += 1;
-    showFeedback(feedback, step.hinweis || "Noch nicht ganz – schau dir den Ansatz noch einmal an.", "wrong");
-    if (attempts >= 2) revealButton.hidden = false;
   }
 
   checkButton.addEventListener("click", check);
-  revealButton.addEventListener("click", () => {
-    fields.forEach((field) => { if (!field.done) resolveField(field, "revealed"); });
-    feedback.hidden = true;
-    finish(true);
-  });
-
   body.append(fieldsWrap, actions, feedback);
   if (window.matchMedia?.("(pointer: fine)").matches) {
     queueMicrotask(() => fields[0]?.input.focus({ preventScroll: true }));
@@ -1155,7 +1199,7 @@ function buildMarkStep(step, ctx) {
   const visual = ctx.visual;
   const feedback = feedbackNode();
   const actions = el("div", "cw-step__actions");
-  const checkButton = el("button", "cw-btn cw-btn--check", "Prüfen");
+  const checkButton = el("button", "knopf", "Prüfen");
   checkButton.type = "button";
   const counter = el("span", "cw-step__counter", "0 Zeilen markiert");
   actions.append(checkButton, counter);
@@ -1351,30 +1395,18 @@ function buildCardHeader(data) {
   return header;
 }
 
-function renderPhaseBar(phasesNode, pages, activeIndex) {
-  phasesNode.innerHTML = "";
-  const activePhase = pages[activeIndex]?.phase;
-  const activePhaseIndex = PHASES.findIndex((p) => p.key === activePhase);
+// Phasen im Kartenkopf: erledigt, aktiv, offen; die Unterstreichung der aktiven Phase zeigt den Anteil ihrer Karten.
+function renderPhaseBar(verlaufNode, pages, activeIndex) {
+  const activePhaseIndex = PHASES.findIndex((p) => p.key === pages[activeIndex]?.phase);
+  const phasen = [];
   PHASES.forEach((phase, phaseIndex) => {
     const pageIndexes = pages.map((page, index) => (page.phase === phase.key ? index : -1)).filter((i) => i >= 0);
     if (!pageIndexes.length) return;
-    const item = el("li", "cw-phase");
-    if (phaseIndex < activePhaseIndex) item.classList.add("is-done");
-    if (phaseIndex === activePhaseIndex) {
-      item.classList.add("is-active");
-      item.setAttribute("aria-current", "step");
-    }
-    item.appendChild(el("span", "cw-phase__label", phase.label));
-    const dots = el("span", "cw-phase__dots");
-    pageIndexes.forEach((index) => {
-      const dot = el("span", "cw-phase__dot");
-      if (index < activeIndex) dot.classList.add("is-done");
-      if (index === activeIndex) dot.classList.add("is-active");
-      dots.appendChild(dot);
-    });
-    item.appendChild(dots);
-    phasesNode.appendChild(item);
+    const status = phaseIndex < activePhaseIndex ? "erledigt" : phaseIndex === activePhaseIndex ? "aktiv" : "offen";
+    const anteil = status === "aktiv" ? (pageIndexes.indexOf(activeIndex) + 1) / pageIndexes.length : 1;
+    phasen.push({ label: phase.label, status, anteil });
   });
+  renderKopfPhasen(verlaufNode, phasen);
 }
 
 function buildFinish(data) {
@@ -1389,8 +1421,7 @@ function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onRe
   root.classList.add("cw-player");
 
   const card = el("article", "check-card check-card--warmup cw-card");
-  const phases = el("ol", "cw-phases");
-  phases.setAttribute("aria-label", "Ablauf");
+  const phases = createKopfVerlauf("Ablauf");
   const body = el("div", "check-card__body cw-body");
   const stage = el("div", "cw-stage");
   stage.appendChild(card);
@@ -1398,14 +1429,16 @@ function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onRe
   // Navigation als Fußzeile der Karte (nicht darunter): mehr Höhe, gleiches Kartenmaß wie die anderen Module
   const nav = el("nav", "check-card__fuss");
   nav.setAttribute("aria-label", "Warm-Up-Navigation");
-  const backButton = el("button", "cw-btn cw-btn--ghost", "<span aria-hidden=\"true\">←</span> Zurück");
+  const backButton = el("button", "knopf knopf--still", "<span aria-hidden=\"true\">←</span> Zurück");
   backButton.type = "button";
-  const nextButton = el("button", "cw-btn cw-btn--primary", "Weiter <span aria-hidden=\"true\">→</span>");
+  const nextButton = el("button", "knopf knopf--haupt", "Weiter <span aria-hidden=\"true\">→</span>");
   nextButton.type = "button";
   // Kein Knopf „Weiter zum Training“: In der Bibliothek steht das Warm-Up für sich,
   // Übergänge regeln die Lernformate (Player, lernen.js).
   nav.append(backButton, el("span", "cw-nav__spacer"), nextButton);
-  card.append(buildCardHeader(data), phases, body, nav);
+  const header = buildCardHeader(data);
+  header.appendChild(phases);
+  card.append(header, body, nav);
   root.append(stage);
 
   let active = 0;

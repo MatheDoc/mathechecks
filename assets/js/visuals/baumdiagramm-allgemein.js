@@ -1,3 +1,4 @@
+import { themeBaumLinienFarbe, themeCardSurfaceColor, themeTextColor as baumTextFarbe } from "./baum-stil.js?v=20261212-fuss4";
 /**
  * Allgemeiner Baumdiagramm-Builder für Plotly.
  *
@@ -120,7 +121,7 @@ export function buildAllgemeinerBaumFigure(baum, opts = {}) {
         y0: y(knoten[von]),
         x1: x(knoten[nach]),
         y1: y(knoten[nach]),
-        line: { width: 2, color: "gray" },
+        line: { width: 1.5, color: themeBaumLinienFarbe() },
         layer: "below",
     }));
 
@@ -166,12 +167,12 @@ export function buildAllgemeinerBaumFigure(baum, opts = {}) {
         mode: "markers+text",
         type: "scatter",
         textposition: "middle center",
-        textfont: { size: schrift, color: "#1a1a2e" },
+        textfont: { size: schrift, color: baumTextFarbe() },
         marker: {
             size: knotenGroesse,
-            color: "#b3e0ff",
+            color: themeCardSurfaceColor(),
             opacity: 1,
-            line: { width: 2, color: "gray" },
+            line: { width: 1.5, color: themeBaumLinienFarbe() },
             symbol: "circle",
         },
         hoverinfo: "none",

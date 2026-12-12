@@ -1,4 +1,4 @@
-import { baumBlaetter, baumTiefe, buildAllgemeinerBaumFigure } from "../../assets/js/visuals/baumdiagramm-allgemein.js?v=20261208-baum";
+import { baumBlaetter, baumTiefe, buildAllgemeinerBaumFigure } from "../../assets/js/visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js";
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261205-title-wrap";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";

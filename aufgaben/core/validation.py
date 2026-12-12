@@ -9,7 +9,7 @@ PLACEHOLDER_PATTERN = re.compile(r"\{\d+:(ANALYSIS_BOUND|INTERVAL_BOUND|NUMERICA
 
 def validate_task(task: Task) -> None:
     payload = task.to_dict()
-    allowed_keys = REQUIRED_KEYS | {"visual"}
+    allowed_keys = REQUIRED_KEYS | {"visual", "auftrag"}
     if not REQUIRED_KEYS.issubset(payload.keys()) or not set(payload.keys()).issubset(allowed_keys):
         raise ValueError("Ungültige Felder im Aufgabenobjekt.")
     if not isinstance(task.einleitung, str):
@@ -20,6 +20,10 @@ def validate_task(task: Task) -> None:
         raise ValueError("'antworten' muss ein String-Array sein.")
     if len(task.fragen) != len(task.antworten):
         raise ValueError("'fragen' und 'antworten' müssen gleich lang sein.")
+    if task.auftrag is not None and (not isinstance(task.auftrag, str) or not task.auftrag.strip()):
+        raise ValueError("'auftrag' muss ein nicht leerer String sein.")
+    if task.auftrag and not ((task.visual or {}).get("spec") or {}).get("felder"):
+        raise ValueError("'auftrag' gibt es nur für Eingaben in der Darstellung (visual.spec.felder).")
     if not task.fragen:
         raise ValueError("Eine Aufgabe muss mindestens eine Frage enthalten.")
     if task.visual is not None:

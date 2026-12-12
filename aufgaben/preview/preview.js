@@ -1,4 +1,4 @@
-import { renderTask } from "../runtime/task-render.js?v=20261212-baum4";
+import { renderTask } from "../runtime/task-render.js?v=20261212-auftrag";
 
 const gebietSelect = document.getElementById('gebietSelect');
 const lernbereichSelect = document.getElementById('lernbereichSelect');

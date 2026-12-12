@@ -1,5 +1,5 @@
 import { answerPartSolutions, answerToPreview, evaluateAnswerFields } from "./answers.js?v=20261212-matrix";
-import { renderVisual } from "./task-visuals.js?v=20261212-baum4";
+import { renderVisual } from "./task-visuals.js?v=20261212-fuss4";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
 
 const TASK_UI_STATE_PREFIX = "task-ui-state-v1::";
@@ -724,6 +724,17 @@ export function renderTask(task, options = {}) {
         });
     };
 
+    // Arbeitsauftrag für die Eingaben in der Darstellung (task.auftrag): erste Teilaufgabe, ohne eigene Eingabe.
+    if (task?.auftrag && feldHosts.size > 0) {
+        const item = document.createElement("li");
+        item.className = "qa-item qa-item--auftrag";
+        const frage = document.createElement("div");
+        frage.className = "frage";
+        frage.textContent = task.auftrag;
+        item.appendChild(frage);
+        qaList.appendChild(item);
+    }
+
     for (let i = 0; i < itemCount; i += 1) {
         const host = feldHosts.get(i) || null;
         const answerPreview = document.createElement(host ? "span" : "div");
@@ -845,7 +856,7 @@ export function renderTask(task, options = {}) {
         if (interactionConfig.enableSolutionToggle) {
             solutionButton = document.createElement("button");
             solutionButton.type = "button";
-            solutionButton.className = "task-actions__solution";
+            solutionButton.className = "task-actions__solution knopf knopf--still";
             solutionButton.textContent = "Alle Lösungen zeigen";
             solutionButton.title = "Blendet die Lösungen aller offenen Felder ein. Vor dem ersten Prüfen wird die Aufgabe nicht gewertet.";
             solutionButton.addEventListener("click", revealAllFields);
@@ -860,7 +871,7 @@ export function renderTask(task, options = {}) {
 
         checkButton = document.createElement("button");
         checkButton.type = "button";
-        checkButton.className = "task-actions__check";
+        checkButton.className = "task-actions__check knopf knopf--haupt";
         checkButton.textContent = "Prüfen";
         checkButton.addEventListener("click", runTaskCheck);
         actionRow.appendChild(checkButton);

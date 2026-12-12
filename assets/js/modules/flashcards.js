@@ -2,7 +2,7 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks
 import { getAufgabenSammlung } from "../data/sammlungen-repo.js?v=20260614-expression-curves-b";
 import { getRetentionFlashcardsApi } from "../platform/feed-actions.js?v=20261121-feed-simple";
 import { recordUserActivity } from "../platform/progress-client.js?v=20261121-feed-simple";
-import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261212-baum4";
+import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261212-fuss4";
 import { attachFeedCardControls, attachFreeCompletionControl, leaveFeedContext } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
@@ -178,7 +178,7 @@ function getTaskForCard(card, taskIndex = null) {
 function buildDisplayCard(card, task) {
     const fragen = Array.isArray(task?.fragen) ? task.fragen : [];
     const antworten = Array.isArray(task?.antworten) ? task.antworten : [];
-    const einleitung = task?.einleitung || "";
+    const einleitung = task?.auftrag ? `${task.einleitung || ""} ${task.auftrag}` : (task?.einleitung || "");
 
     if (card.mode === "single-index") {
         const cardIndex = card.index;

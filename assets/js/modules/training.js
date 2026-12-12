@@ -10,18 +10,18 @@ import {
 } from "../state/check-state-store.js?v=20261121-feed-simple";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261121-feed-simple";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261212-baum4";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261212-auftrag";
 import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261212-matrix";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261211-zzh2";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261212-fuss4";
 import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
-import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
+import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261121-feed-simple";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
@@ -951,7 +951,9 @@ function buildTrainingKiAgentPrompt({ check, task, taskIndex, totalTasks, runtim
   const schlagwort = check?.Schlagwort || check?.["Ich kann"] || `Check ${check?.Nummer ?? ""}`;
   const lernbereich = check?.LernbereichAnzeigename || check?.Lernbereich || "";
   const kompetenz = check?.["Ich kann"] || "";
-  const einleitung = convertJsonLatexToMarkdown(htmlToPlainText(task?.einleitung || ""));
+  const einleitung = convertJsonLatexToMarkdown(htmlToPlainText(
+    task?.auftrag ? `${task.einleitung || ""} ${task.auftrag}` : (task?.einleitung || ""),
+  ));
   const fragen = Array.isArray(task?.fragen) ? task.fragen : [];
   const antworten = Array.isArray(task?.antworten) ? task.antworten : [];
   const visualContext = buildVisualContext(task, runtimeTaskNode);

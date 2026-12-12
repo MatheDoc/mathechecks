@@ -29,7 +29,9 @@
 .task .speech-input-wrap>input,
 .task .speech-input-wrap>textarea,
 .check-card__runtime-task .speech-input-wrap>input,
-.check-card__runtime-task .speech-input-wrap>textarea {
+.check-card__runtime-task .speech-input-wrap>textarea,
+.feld-bereich .speech-input-wrap>input,
+.feld-bereich .speech-input-wrap>textarea {
     padding-right: var(--speech-mic-space);
 }
 

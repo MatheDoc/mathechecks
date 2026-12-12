@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 3 €. Ausgezahlt werden nichts, 1 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 3 €. Ausgezahlt werden nichts, 1 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen.",
     "fragen": [
       "",
       "Bestimme die Auszahlung beim Hauptgewinn so, dass das Spiel fair ist."
@@ -9,6 +9,7 @@
       "{1:NUMERICAL:=0,5300:0,0001}",
       "{1:NUMERICAL:=62,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -32,7 +33,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 5 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 5 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "",
       "Bestimme den Einsatz $ e $ so, dass der Betreiber pro Spiel im Mittel 0,25 € einnimmt."
@@ -41,6 +42,7 @@
       "{1:NUMERICAL:=0,4500:0,0001}",
       "{1:NUMERICAL:=2,58:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -64,7 +66,7 @@
     }
   },
   {
-    "einleitung": "Ein Betrieb stellt Lampen her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 50 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 2,80 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss). Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Ein Betrieb stellt Lampen her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 50 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 2,80 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss).",
     "fragen": [
       "",
       "Bestimme den Preis $ p $, bei dem der Deckungsbeitrag pro Stück im Mittel 1 € beträgt (auf Cent gerundet)."
@@ -73,6 +75,7 @@
       "{1:NUMERICAL:=0,8800:0,0001}",
       "{1:NUMERICAL:=4,15:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -94,7 +97,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 2 €. Ausgezahlt werden nichts, 3 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 2 €. Ausgezahlt werden nichts, 3 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen.",
     "fragen": [
       "",
       "Bestimme die Auszahlung beim Hauptgewinn so, dass der Betreiber pro Spiel im Mittel 0,20 € einnimmt."
@@ -103,6 +106,7 @@
       "{1:NUMERICAL:=0,6400:0,0001}",
       "{1:NUMERICAL:=19,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -126,7 +130,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 3 €, 10 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 3 €, 10 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "",
       "Bestimme den Einsatz $ e $ so, dass das Spiel fair ist."
@@ -135,6 +139,7 @@
       "{1:NUMERICAL:=0,6500:0,0001}",
       "{1:NUMERICAL:=0,65:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -158,7 +163,7 @@
     }
   },
   {
-    "einleitung": "Ein Betrieb stellt Lampen her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 40 % Rabatt. Ausschuss ist unverkäuflich. Die variablen Stückkosten betragen 2,90 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss). Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Ein Betrieb stellt Lampen her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 40 % Rabatt. Ausschuss ist unverkäuflich. Die variablen Stückkosten betragen 2,90 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss).",
     "fragen": [
       "",
       "Bestimme den Preis $ p $, bei dem der Deckungsbeitrag pro Stück im Mittel 0,80 € beträgt (auf Cent gerundet)."
@@ -167,6 +172,7 @@
       "{1:NUMERICAL:=0,9100:0,0001}",
       "{1:NUMERICAL:=3,89:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -188,7 +194,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 3 €. Ausgezahlt werden nichts, 4 €, 5 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 3 €. Ausgezahlt werden nichts, 4 €, 5 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen.",
     "fragen": [
       "",
       "Bestimme die Auszahlung beim Hauptgewinn so, dass der Betreiber pro Spiel im Mittel 0,90 € einnimmt."
@@ -197,6 +203,7 @@
       "{1:NUMERICAL:=0,6400:0,0001}",
       "{1:NUMERICAL:=63,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -220,7 +227,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad werden nichts oder 2 €, 8 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksrad werden nichts oder 2 €, 8 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "",
       "Bestimme den Einsatz $ e $ so, dass der Betreiber pro Spiel im Mittel 0,30 € einnimmt."
@@ -229,6 +236,7 @@
       "{1:NUMERICAL:=0,5500:0,0001}",
       "{1:NUMERICAL:=2,76:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -252,7 +260,7 @@
     }
   },
   {
-    "einleitung": "Ein Betrieb stellt Notizbücher her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 30 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,20 €. Die variablen Stückkosten betragen 3,60 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss). Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Ein Betrieb stellt Notizbücher her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 30 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,20 €. Die variablen Stückkosten betragen 3,60 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss).",
     "fragen": [
       "",
       "Bestimme den Preis $ p $, bei dem der Deckungsbeitrag pro Stück im Mittel 3,80 € beträgt (auf Cent gerundet)."
@@ -261,6 +269,7 @@
       "{1:NUMERICAL:=0,8700:0,0001}",
       "{1:NUMERICAL:=8,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -282,7 +291,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 3 €. Ausgezahlt werden nichts, 5 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 3 €. Ausgezahlt werden nichts, 5 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen.",
     "fragen": [
       "",
       "Bestimme die Auszahlung beim Hauptgewinn so, dass der Betreiber pro Spiel im Mittel 0,75 € einnimmt."
@@ -291,6 +300,7 @@
       "{1:NUMERICAL:=0,7100:0,0001}",
       "{1:NUMERICAL:=75,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -314,7 +324,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 8 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 8 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "",
       "Bestimme den Einsatz $ e $ so, dass der Betreiber pro Spiel im Mittel 0,25 € einnimmt."
@@ -323,6 +333,7 @@
       "{1:NUMERICAL:=0,6500:0,0001}",
       "{1:NUMERICAL:=1,90:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -346,7 +357,7 @@
     }
   },
   {
-    "einleitung": "Ein Betrieb stellt Smoothies her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 50 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 14 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss). Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Ein Betrieb stellt Smoothies her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 50 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 14 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss).",
     "fragen": [
       "",
       "Bestimme den Preis $ p $, bei dem der Deckungsbeitrag pro Stück im Mittel 15 € beträgt (auf Cent gerundet)."
@@ -355,6 +366,7 @@
       "{1:NUMERICAL:=0,8700:0,0001}",
       "{1:NUMERICAL:=31,72:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -376,7 +388,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 2 €. Ausgezahlt werden nichts, 2 €, 4 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 2 €. Ausgezahlt werden nichts, 2 €, 4 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen.",
     "fragen": [
       "",
       "Bestimme die Auszahlung beim Hauptgewinn so, dass der Betreiber pro Spiel im Mittel 0,20 € einnimmt."
@@ -385,6 +397,7 @@
       "{1:NUMERICAL:=0,6400:0,0001}",
       "{1:NUMERICAL:=46,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -408,7 +421,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 2 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 2 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "",
       "Bestimme den Einsatz $ e $ so, dass der Betreiber pro Spiel im Mittel 0,25 € einnimmt."
@@ -417,6 +430,7 @@
       "{1:NUMERICAL:=0,6100:0,0001}",
       "{1:NUMERICAL:=1,48:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -440,7 +454,7 @@
     }
   },
   {
-    "einleitung": "Ein Betrieb stellt Notizbücher her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 30 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 13,50 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss). Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Ein Betrieb stellt Notizbücher her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 30 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 13,50 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss).",
     "fragen": [
       "",
       "Bestimme den Preis $ p $, bei dem der Deckungsbeitrag pro Stück im Mittel 6 € beträgt (auf Cent gerundet)."
@@ -449,6 +463,7 @@
       "{1:NUMERICAL:=0,8900:0,0001}",
       "{1:NUMERICAL:=20,32:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -470,7 +485,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 1 €. Ausgezahlt werden nichts, 1 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 1 €. Ausgezahlt werden nichts, 1 €, 6 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen.",
     "fragen": [
       "",
       "Bestimme die Auszahlung beim Hauptgewinn so, dass der Betreiber pro Spiel im Mittel 0,10 € einnimmt."
@@ -479,6 +494,7 @@
       "{1:NUMERICAL:=0,7300:0,0001}",
       "{1:NUMERICAL:=29,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -502,7 +518,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad werden nichts oder 2 €, 5 €, 10 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksrad werden nichts oder 2 €, 5 €, 10 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "",
       "Bestimme den Einsatz $ e $ so, dass der Betreiber pro Spiel im Mittel 0,30 € einnimmt."
@@ -511,6 +527,7 @@
       "{1:NUMERICAL:=0,6100:0,0001}",
       "{1:NUMERICAL:=1,92:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -534,7 +551,7 @@
     }
   },
   {
-    "einleitung": "Ein Betrieb stellt Smoothies her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 40 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,20 €. Die variablen Stückkosten betragen 7,40 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss). Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Ein Betrieb stellt Smoothies her. Einwandfreie Ware wird zum Preis $ p $ (in €) verkauft, B-Ware mit 40 % Rabatt. Ausschuss ist unverkäuflich und verursacht Entsorgungskosten von 0,20 €. Die variablen Stückkosten betragen 7,40 €. Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (der Reihe nach: einwandfrei, B-Ware, Ausschuss).",
     "fragen": [
       "",
       "Bestimme den Preis $ p $, bei dem der Deckungsbeitrag pro Stück im Mittel 7,90 € beträgt (auf Cent gerundet)."
@@ -543,6 +560,7 @@
       "{1:NUMERICAL:=0,9100:0,0001}",
       "{1:NUMERICAL:=16,39:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -564,7 +582,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 1 €. Ausgezahlt werden nichts, 1 €, 2 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksspiel beträgt der Einsatz 1 €. Ausgezahlt werden nichts, 1 €, 2 € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen.",
     "fragen": [
       "",
       "Bestimme die Auszahlung beim Hauptgewinn so, dass der Betreiber pro Spiel im Mittel 0,20 € einnimmt."
@@ -573,6 +591,7 @@
       "{1:NUMERICAL:=0,6400:0,0001}",
       "{1:NUMERICAL:=33,00:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {
@@ -596,7 +615,7 @@
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 5 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €. Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
+    "einleitung": "Bei einem Glücksrad werden nichts oder 1 €, 5 €, 20 € ausgezahlt. Der Einsatz $ e $ (in €) soll noch festgelegt werden. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz) in €.",
     "fragen": [
       "",
       "Bestimme den Einsatz $ e $ so, dass das Spiel fair ist."
@@ -605,6 +624,7 @@
       "{1:NUMERICAL:=0,4200:0,0001}",
       "{1:NUMERICAL:=2,86:0,01} €"
     ],
+    "auftrag": "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.",
     "visual": {
       "type": "plot",
       "spec": {

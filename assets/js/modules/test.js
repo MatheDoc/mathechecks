@@ -1,6 +1,7 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
+import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
@@ -205,37 +206,32 @@ function renderCard(check) {
     titleTag: "span",
   })}
           <div class="check-card__header-actions">
+            <ol class="check-card__verlauf" data-test-verlauf aria-label="Fragen"></ol>
             <span class="check-card__rate-badge" aria-label="Test-Quote">–</span>
           </div>
         </div>
         <div class="check-card__body">
-          <div class="module-flow-focus">
-            <p class="module-flow-competence">${escapeHtml(ichKann.replace(/\.$/, ""))}</p>
-          </div>
-          <div data-test-stage="idle">
-            <p class="test-intro">10 Fragen · eine richtige Antwort je Frage</p>
-            <div class="module-flow-action-row">
-              <button class="module-action-button" type="button" data-test-start>Start</button>
+          <div class="lern-spalte">
+            <div data-test-stage="idle">
+              <p class="lern-kompetenz">${escapeHtml(ichKann.replace(/\.$/, ""))}</p>
+              <p class="lern-hinweis">Wähle je Frage eine Antwort und bestätige mit „Antworten“. Der Ring oben zeigt, wie viel Zeit für die Frage gedacht ist.</p>
+              <p class="test-load-error" data-test-load-error role="status"></p>
             </div>
-            <div class="test-load-error" data-test-load-error hidden></div>
-          </div>
-          <div data-test-stage="run" hidden>
-            <p class="test-progress" data-test-progress></p>
-            <div class="module-flow-timer-bar" data-test-timer-bar>
-              <div class="module-flow-timer-bar__fill" data-test-timer-fill></div>
+            <div data-test-stage="run" hidden>
+              <p class="test-question" data-test-question></p>
+              <div class="test-answer-grid" data-test-answers role="radiogroup" aria-label="Antworten"></div>
+              <p class="test-feedback" data-test-feedback aria-live="polite"></p>
             </div>
-            <p class="test-question" data-test-question></p>
-            <div class="test-answer-grid" data-test-answers></div>
-            <div class="test-feedback" data-test-feedback hidden></div>
-            <div class="module-flow-action-row">
-              <button class="module-action-button" type="button" data-test-next hidden>Weiter</button>
+            <div data-test-stage="summary" hidden>
+              <p class="test-summary-headline" data-test-summary-headline></p>
+              <div class="test-summary-list" data-test-summary-list></div>
             </div>
           </div>
-          <div data-test-stage="summary" hidden>
-            <p class="test-summary-headline" data-test-summary-headline></p>
-            <div class="test-summary-chips" data-test-summary-chips></div>
-            <div class="test-summary-list" data-test-summary-list></div>
-          </div>
+        </div>
+        <div class="check-card__fuss">
+          <button class="knopf knopf--still" type="button" data-test-skip>Überspringen</button>
+          <span class="check-card__fuss-status" data-test-status role="status"></span>
+          <button class="knopf knopf--haupt" type="button" data-test-main>Start</button>
         </div>
       </article>
     </section>
@@ -292,17 +288,15 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       run: card.querySelector('[data-test-stage="run"]'),
       summary: card.querySelector('[data-test-stage="summary"]'),
     };
-    const startBtn = card.querySelector("[data-test-start]");
+    const mainBtn = card.querySelector("[data-test-main]");
+    const skipBtn = card.querySelector("[data-test-skip]");
+    const statusEl = card.querySelector("[data-test-status]");
+    const verlaufEl = card.querySelector("[data-test-verlauf]");
     const loadErrorEl = card.querySelector("[data-test-load-error]");
-    const progressEl = card.querySelector("[data-test-progress]");
-    const timerBar = card.querySelector("[data-test-timer-bar]");
-    const timerFill = card.querySelector("[data-test-timer-fill]");
     const questionEl = card.querySelector("[data-test-question]");
     const answersEl = card.querySelector("[data-test-answers]");
     const feedbackEl = card.querySelector("[data-test-feedback]");
-    const nextBtn = card.querySelector("[data-test-next]");
     const summaryHeadlineEl = card.querySelector("[data-test-summary-headline]");
-    const summaryChipsEl = card.querySelector("[data-test-summary-chips]");
     const summaryListEl = card.querySelector("[data-test-summary-list]");
 
     let freeCompletionControl = null;
@@ -314,6 +308,8 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
     let runIndex = 0;
     let results = [];
     let questionShownAt = 0;
+    // Zustand des Kartenfußes: idle → frage → ausgewertet → … → summary (ein Hauptknopf am selben Platz)
+    let mode = "idle";
 
     function setStage(name) {
       for (const [key, el] of Object.entries(stageEls)) {
@@ -326,6 +322,35 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       }
     }
 
+    // Fuß: Überspringen nur bei offener Frage (sonst unsichtbar, Platz bleibt), Hauptknopf je Zustand
+    function syncFuss() {
+      if (skipBtn) skipBtn.style.visibility = mode === "frage" ? "visible" : "hidden";
+      if (!mainBtn) return;
+      const last = runIndex + 1 >= run.length;
+      const labels = {
+        idle: "Start",
+        frage: "Antworten",
+        ausgewertet: last ? "Zur Auswertung" : "Nächste Frage",
+        summary: "Neuer Durchlauf",
+      };
+      mainBtn.textContent = labels[mode] || "Start";
+      mainBtn.disabled = mode === "frage" && !answersEl?.querySelector(".test-answer.is-gewaehlt");
+    }
+
+    function renderVerlauf() {
+      if (!verlaufEl) return;
+      if (!run.length) {
+        verlaufEl.replaceChildren();
+        return;
+      }
+      const zustaende = run.map((_, index) => {
+        const result = results[index];
+        if (result) return result.correct ? "richtig" : "falsch";
+        return index === runIndex && mode === "frage" ? "aktiv" : "offen";
+      });
+      renderKopfKreise(verlaufEl, zustaende, { sekunden: mode === "frage" ? TEST_QUESTION_SECONDS : 0 });
+    }
+
     function ensureQuestions() {
       if (!questionsPromise && check) {
         questionsPromise = loadTestQuestions(check);
@@ -333,39 +358,26 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       return questionsPromise;
     }
 
-    function startQuestionTimer() {
-      if (!timerFill) return;
-      timerFill.style.transition = "none";
-      timerFill.style.width = "100%";
-      void timerFill.offsetWidth;
-      timerFill.style.transition = `width ${TEST_QUESTION_SECONDS * 1000}ms linear`;
-      timerFill.style.width = "0%";
-    }
-
     function renderQuestion() {
       const entry = run[runIndex];
       if (!entry) return;
 
-      if (progressEl) progressEl.textContent = `Frage ${runIndex + 1} von ${run.length}`;
+      mode = "frage";
       if (typeof onProgress === "function") onProgress(runIndex / run.length);
       if (feedbackEl) {
-        feedbackEl.hidden = true;
         feedbackEl.innerHTML = "";
         feedbackEl.classList.remove("is-correct", "is-incorrect");
-      }
-      if (nextBtn) {
-        nextBtn.textContent = "Überspringen";
-        nextBtn.hidden = false;
       }
       if (questionEl) questionEl.innerHTML = escapeHtml(entry.question.frage);
 
       if (answersEl) {
+        delete answersEl.dataset.locked;
         answersEl.innerHTML = entry.answerOrder
           .map((originalIndex) => {
             const answerText = entry.question.antworten[originalIndex];
             const longClass = estimateVisibleLength(answerText) > ANSWER_LONG_TEXT_THRESHOLD ? " test-answer--long" : "";
             return `
-            <button class="test-answer${longClass}" type="button" data-test-answer data-original-index="${originalIndex}">
+            <button class="test-answer${longClass}" type="button" role="radio" aria-checked="false" data-test-answer data-original-index="${originalIndex}">
               <span class="test-answer__scroll"><span class="test-answer__text">${escapeHtml(answerText)}</span></span>
             </button>
           `;
@@ -374,14 +386,27 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       }
 
       questionShownAt = performance.now();
-      startQuestionTimer();
+      renderVerlauf();
+      syncFuss();
+      card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
       void renderMath(stageEls.run);
     }
 
-    function handleAnswerClick(button) {
+    // Antippen wählt nur aus (Fläche in der Systemfarbe); gewertet wird mit „Antworten“.
+    function selectAnswer(button) {
+      if (mode !== "frage" || !answersEl) return;
+      answersEl.querySelectorAll("[data-test-answer]").forEach((answerBtn) => {
+        const chosen = answerBtn === button;
+        answerBtn.classList.toggle("is-gewaehlt", chosen);
+        answerBtn.setAttribute("aria-checked", chosen ? "true" : "false");
+      });
+      syncFuss();
+    }
+
+    function evaluateAnswer() {
       const entry = run[runIndex];
-      if (!entry || !answersEl) return;
-      if (answersEl.dataset.locked === "1") return;
+      const button = answersEl?.querySelector(".test-answer.is-gewaehlt");
+      if (!entry || !button || mode !== "frage") return;
       answersEl.dataset.locked = "1";
 
       const chosenOriginalIndex = Number(button.dataset.originalIndex);
@@ -405,12 +430,6 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
         });
       }
 
-      if (timerFill) {
-        const width = window.getComputedStyle(timerFill).width;
-        timerFill.style.transition = "none";
-        timerFill.style.width = width;
-      }
-
       answersEl.querySelectorAll("[data-test-answer]").forEach((answerBtn) => {
         answerBtn.disabled = true;
         const originalIndex = Number(answerBtn.dataset.originalIndex);
@@ -425,7 +444,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
 
       if (feedbackEl) {
         if (correct) {
-          feedbackEl.innerHTML = `<strong>Richtig!</strong>`;
+          feedbackEl.innerHTML = `<strong>Richtig.</strong>`;
           feedbackEl.classList.add("is-correct");
         } else {
           const fehlerText = entry.question.fehler?.[chosenOriginalIndex - 1] || "";
@@ -434,18 +453,16 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
             : `<strong>Leider falsch.</strong>`;
           feedbackEl.classList.add("is-incorrect");
         }
-        feedbackEl.hidden = false;
         void renderMath(feedbackEl);
       }
 
-      if (nextBtn) {
-        nextBtn.textContent = runIndex + 1 >= run.length ? "Zur Auswertung" : "Weiter";
-        nextBtn.hidden = false;
-        nextBtn.focus({ preventScroll: true });
-      }
+      mode = "ausgewertet";
+      renderVerlauf();
+      syncFuss();
+      mainBtn?.focus({ preventScroll: true });
     }
 
-    // Weiter ohne Antwort = Frage gilt als falsch beantwortet.
+    // Überspringen = Frage gilt als falsch beantwortet.
     function recordSkippedQuestion() {
       const entry = run[runIndex];
       if (!entry) return;
@@ -458,15 +475,20 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       });
     }
 
+    function nextQuestion() {
+      runIndex += 1;
+      if (runIndex >= run.length) {
+        if (typeof onProgress === "function") onProgress(1);
+        finishRun();
+        return;
+      }
+      renderQuestion();
+    }
+
     function renderSummary() {
       const correctCount = results.filter((result) => result.correct).length;
       if (summaryHeadlineEl) {
         summaryHeadlineEl.textContent = `${correctCount} von ${results.length} Fragen richtig`;
-      }
-      if (summaryChipsEl) {
-        summaryChipsEl.innerHTML = results
-          .map((result, index) => `<span class="test-summary-chip ${result.correct ? "test-summary-chip--correct" : "test-summary-chip--wrong"}" aria-label="Frage ${index + 1} ${result.correct ? "richtig" : "falsch"}">${result.correct ? "✓" : "✗"}</span>`)
-          .join("");
       }
       if (summaryListEl) {
         summaryListEl.innerHTML = run
@@ -493,7 +515,11 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
           })
           .join("");
       }
+      mode = "summary";
       setStage("summary");
+      renderVerlauf();
+      syncFuss();
+      card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
       void renderMath(stageEls.summary);
     }
 
@@ -565,16 +591,19 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       results = [];
       runIndex = 0;
       run = [];
+      mode = "idle";
       completionRecordPromise = null;
       latestRates = null;
       if (freeCompletionControl) freeCompletionControl.setReady(false);
       if (answersEl) delete answersEl.dataset.locked;
       setStage("idle");
+      renderVerlauf();
+      syncFuss();
     }
 
     async function startRun() {
-      if (startBtn) startBtn.disabled = true;
-      if (loadErrorEl) loadErrorEl.hidden = true;
+      if (mainBtn) mainBtn.disabled = true;
+      if (loadErrorEl) loadErrorEl.textContent = "";
 
       let questions;
       try {
@@ -582,48 +611,62 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       } catch (error) {
         console.error("Test-Fragen konnten nicht geladen werden:", error);
         questionsPromise = null;
-        if (startBtn) startBtn.disabled = false;
-        if (loadErrorEl) {
-          loadErrorEl.textContent = "Die Testfragen konnten gerade nicht geladen werden. Bitte versuche es erneut.";
-          loadErrorEl.hidden = false;
-        }
+        if (mainBtn) mainBtn.disabled = false;
+        if (loadErrorEl) loadErrorEl.textContent = "Die Testfragen konnten gerade nicht geladen werden. Bitte versuche es erneut.";
         return;
       }
 
-      if (startBtn) startBtn.disabled = false;
+      completionRecordPromise = null;
+      latestRates = null;
+      if (freeCompletionControl) freeCompletionControl.setReady(false);
       run = buildRun(questions);
       runIndex = 0;
       results = [];
-      if (answersEl) delete answersEl.dataset.locked;
       setStage("run");
       renderQuestion();
     }
 
     ensureFreeCompletionControl(false);
+    syncFuss();
 
-    startBtn?.addEventListener("click", () => {
-      void startRun();
+    // Ein Hauptknopf am selben Platz: Start → Antworten → Nächste Frage → … → Zur Auswertung → Neuer Durchlauf
+    mainBtn?.addEventListener("click", () => {
+      if (mode === "idle" || mode === "summary") {
+        void startRun();
+      } else if (mode === "frage") {
+        evaluateAnswer();
+      } else if (mode === "ausgewertet") {
+        nextQuestion();
+      }
+    });
+
+    skipBtn?.addEventListener("click", () => {
+      if (mode !== "frage") return;
+      recordSkippedQuestion();
+      nextQuestion();
     });
 
     answersEl?.addEventListener("click", (event) => {
       const button = event.target.closest("[data-test-answer]");
       if (!button || button.disabled) return;
-      handleAnswerClick(button);
+      selectAnswer(button);
     });
 
-    nextBtn?.addEventListener("click", () => {
-      const answered = answersEl?.dataset.locked === "1";
-      if (!answered) {
-        recordSkippedQuestion();
-      }
-      if (answersEl) delete answersEl.dataset.locked;
-      runIndex += 1;
-      if (runIndex >= run.length) {
-        if (typeof onProgress === "function") onProgress(1);
-        finishRun();
+    // Enter bestätigt (wie „Prüfen“ im Training); auf einer Antwort erst auswählen, dann bestätigen.
+    card.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.defaultPrevented || mode === "idle" || mode === "summary") return;
+      if (event.target.closest?.("[data-test-main], [data-test-skip]")) return;
+      const answer = event.target.closest?.("[data-test-answer]");
+      if (answer && mode === "frage") {
+        event.preventDefault();
+        selectAnswer(answer);
+        evaluateAnswer();
         return;
       }
-      renderQuestion();
+      if (mainBtn && !mainBtn.disabled) {
+        event.preventDefault();
+        mainBtn.click();
+      }
     });
 
     section?.addEventListener("test:reset-request", resetTestCard);

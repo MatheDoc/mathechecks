@@ -27,23 +27,13 @@
     --dcc-shell-pad-x: 18px;
     --dcc-shell-pad-top: 18px;
     --dcc-shell-pad-bottom: 18px;
-    --dcc-inner-border: color-mix(in srgb, var(--dcc-accent) 24%, var(--border));
-    --dcc-inner-surface:
-        radial-gradient(ellipse 120% 78% at 14% 22%, color-mix(in srgb, var(--dcc-accent) 10%, transparent), transparent 56%),
-        radial-gradient(ellipse 92% 56% at 86% 80%, color-mix(in srgb, var(--dcc-accent) 8%, transparent), transparent 50%),
-        linear-gradient(160deg,
-            color-mix(in srgb, var(--card-surface-1) 90%, var(--dcc-surface-tint)),
-            color-mix(in srgb, var(--card-surface-2) 95%, var(--dcc-surface-shell)));
-    --dcc-inner-surface-strong:
-        radial-gradient(ellipse 120% 78% at 14% 22%, color-mix(in srgb, var(--dcc-accent) 14%, transparent), transparent 56%),
-        radial-gradient(ellipse 92% 56% at 86% 80%, color-mix(in srgb, var(--dcc-accent) 11%, transparent), transparent 50%),
-        linear-gradient(160deg,
-            color-mix(in srgb, var(--card-surface-1) 86%, var(--dcc-surface-tint-strong)),
-            color-mix(in srgb, var(--card-surface-2) 93%, var(--dcc-surface-shell)));
-    --dcc-inner-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 8px 20px rgba(0, 0, 0, .08);
+    --dcc-inner-border: var(--border);
+    --dcc-inner-surface: var(--card-surface-1);
+    --dcc-inner-surface-strong: var(--card-surface-1);
+    --dcc-inner-shadow: none;
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid color-mix(in srgb, var(--dcc-border) 78%, var(--glass-line, var(--border)));
+    border: 1px solid var(--dcc-border);
     border-radius: 24px;
     padding: 12px;
     display: flex;
@@ -52,56 +42,10 @@
     position: relative;
     isolation: isolate;
     overflow: visible;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    background:
-        linear-gradient(135deg,
-            color-mix(in srgb, var(--dcc-accent) 82%, white),
-            color-mix(in srgb, var(--dcc-accent) 92%, var(--dcc-surface-tint))) top / 100% 3px no-repeat,
-        radial-gradient(ellipse 110% 70% at 15% 25%, color-mix(in srgb, var(--dcc-accent) 14%, transparent), transparent 55%),
-        radial-gradient(ellipse 90% 50% at 85% 75%, color-mix(in srgb, var(--dcc-accent) 10%, transparent), transparent 50%),
-        linear-gradient(160deg,
-            color-mix(in srgb, var(--card-surface-1) 92%, var(--dcc-surface-tint)),
-            color-mix(in srgb, var(--card-surface-2) 96%, var(--dcc-surface-shell)));
+    /* Flache Fläche: keine Modulfarbe, kein Verlauf, kein Glas, keine Oberkante (entscheidungen.md) */
+    background: var(--card-surface-1);
     box-shadow: var(--shadow-card, none);
     transition: border-color 220ms, box-shadow 220ms, transform 220ms;
-}
-
-.check-card:hover {
-    border-color: color-mix(in srgb, var(--dcc-accent) 22%, var(--dcc-border));
-    box-shadow: var(--shadow-card, none), 0 0 34px color-mix(in srgb, var(--dcc-accent) 12%, transparent);
-}
-
-html.light .check-card {
-    --dcc-surface-tint: color-mix(in srgb, var(--dcc-accent) 12%, white);
-    --dcc-surface-tint-strong: color-mix(in srgb, var(--dcc-accent) 18%, white);
-    --dcc-surface-shell: color-mix(in srgb, var(--dcc-accent) 8%, white);
-    --dcc-inner-border: color-mix(in srgb, var(--dcc-accent) 18%, rgba(0, 0, 0, .08));
-    --dcc-inner-surface:
-        radial-gradient(ellipse 120% 78% at 14% 22%, color-mix(in srgb, var(--dcc-accent) 16%, transparent), transparent 56%),
-        radial-gradient(ellipse 92% 56% at 86% 80%, color-mix(in srgb, var(--dcc-accent) 11%, transparent), transparent 50%),
-        radial-gradient(ellipse 138% 96% at 8% 100%, color-mix(in srgb, var(--dcc-surface-tint-strong) 100%, transparent), transparent 68%),
-        linear-gradient(160deg,
-            color-mix(in srgb, var(--card-surface-1) 82%, var(--dcc-surface-tint)),
-            color-mix(in srgb, var(--card-surface-2) 85%, var(--dcc-surface-shell)));
-    --dcc-inner-surface-strong:
-        radial-gradient(ellipse 120% 78% at 14% 22%, color-mix(in srgb, var(--dcc-accent) 20%, transparent), transparent 56%),
-        radial-gradient(ellipse 92% 56% at 86% 80%, color-mix(in srgb, var(--dcc-accent) 14%, transparent), transparent 50%),
-        radial-gradient(ellipse 138% 96% at 8% 100%, color-mix(in srgb, var(--dcc-surface-tint-strong) 100%, transparent), transparent 68%),
-        linear-gradient(160deg,
-            color-mix(in srgb, var(--card-surface-1) 78%, var(--dcc-surface-tint-strong)),
-            color-mix(in srgb, var(--card-surface-2) 82%, var(--dcc-surface-tint)));
-    border-color: color-mix(in srgb, var(--dcc-accent) 20%, var(--border));
-    background:
-        linear-gradient(135deg,
-            color-mix(in srgb, var(--dcc-accent) 80%, white),
-            color-mix(in srgb, var(--dcc-accent) 74%, var(--dcc-surface-tint-strong))) top / 100% 3px no-repeat,
-        radial-gradient(ellipse 110% 70% at 15% 25%, color-mix(in srgb, var(--dcc-accent) 20%, transparent), transparent 55%),
-        radial-gradient(ellipse 90% 50% at 85% 75%, color-mix(in srgb, var(--dcc-accent) 14%, transparent), transparent 50%),
-        radial-gradient(ellipse 138% 96% at 8% 100%, color-mix(in srgb, var(--dcc-surface-tint-strong) 100%, transparent), transparent 68%),
-        linear-gradient(160deg,
-            color-mix(in srgb, var(--card-surface-1) 80%, var(--dcc-surface-tint-strong)),
-            color-mix(in srgb, var(--card-surface-2) 84%, var(--dcc-surface-tint)));
 }
 
 .check-card:has(.check-card__actions-menu[open]) {
@@ -164,6 +108,12 @@ html.light .check-card {
     font-variant-numeric: tabular-nums;
 }
 
+/* Modulart und Nummer (Recall 01, Test 02 …) in der Systemfarbe */
+.check-card__badge-prefix,
+.check-card__badge-number {
+    color: var(--accent);
+}
+
 .check-card__badge::after {
     content: "";
     display: inline-block;
@@ -171,22 +121,6 @@ html.light .check-card {
     height: 11px;
     margin: 0 10px;
     background: color-mix(in srgb, var(--dcc-accent) 28%, transparent);
-}
-
-.check-card__badge--training {
-    color: var(--mt-training, var(--accent));
-}
-
-.check-card__badge--recall {
-    color: var(--mt-recall, var(--amber));
-}
-
-.check-card__badge--feynman {
-    color: var(--mt-feynman, var(--teal));
-}
-
-.check-card__badge--test {
-    color: var(--mt-test, var(--accent));
 }
 
 .check-card__badge--kompetenzliste {
@@ -208,6 +142,124 @@ html.light .check-card {
     flex-shrink: 0;
     justify-self: end;
 
+}
+
+/* Fortschritt im Kartenkopf (ui/kopf-verlauf.js): rechts im Kopf statt eigener Zeile.
+   Benannte Phasen (Warm-Up, Recall); auf schmalen Karten nur die aktive. */
+.check-card__verlauf {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-self: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-muted, var(--text-dim));
+}
+
+.check-card__phase {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 4px 0;
+}
+
+.check-card__phase.is-erledigt {
+    color: var(--text-dim);
+}
+
+.check-card__phase.is-erledigt::before {
+    content: "✓";
+    color: var(--green);
+}
+
+/* Aktive Phase: Unterstreichung anteilig gefüllt (--anteil aus kopf-verlauf.js), Rest als feine Spur */
+.check-card__phase.is-aktiv {
+    color: var(--text);
+    background:
+        linear-gradient(var(--accent), var(--accent)) left bottom / calc(var(--anteil, 1) * 100%) 2px no-repeat,
+        linear-gradient(var(--border), var(--border)) left bottom / 100% 2px no-repeat;
+}
+
+@media (max-width: 600px) {
+    .check-card__phase:not(.is-aktiv) {
+        display: none;
+    }
+}
+
+/* Gezählte Einheiten (Test): ein Kreis je Frage; der aktive trägt die Zeit als Ring, der sich leert */
+.check-card__verlauf--kreise {
+    gap: 6px;
+}
+
+.check-card__kreis {
+    position: relative;
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid color-mix(in srgb, var(--text-dim) 45%, transparent);
+    border-radius: 50%;
+}
+
+.check-card__kreis.is-aktiv {
+    width: 16px;
+    height: 16px;
+    border: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.check-card__kreis.is-aktiv:not(:has(svg)) {
+    border-color: var(--accent);
+}
+
+.check-card__kreis svg {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    transform: rotate(-90deg);
+}
+
+.check-card__kreis-ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.6;
+    stroke-dashoffset: 0;
+    animation: kreis-zeit linear forwards;
+}
+
+@keyframes kreis-zeit {
+    to {
+        stroke-dashoffset: var(--ring-umfang);
+    }
+}
+
+.check-card__kreis.is-richtig {
+    border-color: var(--green);
+    background: var(--green);
+}
+
+.check-card__kreis.is-falsch {
+    border-color: var(--rose);
+    background: var(--rose);
+}
+
+@media (max-width: 600px) {
+    .check-card__verlauf--kreise {
+        gap: 4px;
+    }
+
+    .check-card__kreis {
+        width: 10px;
+        height: 10px;
+    }
+
+    .check-card__kreis.is-aktiv {
+        width: 14px;
+        height: 14px;
+    }
 }
 
 /* Trainingsquote-Badge im Karten-Header */
@@ -349,28 +401,6 @@ html.light .check-card {
 }
 
 /* Feynman: Ersatzweg „Auftrag für eigene KI kopieren“, bewusst unauffällig */
-.fy-ki-copy {
-    margin: 10px 0 0;
-    text-align: center;
-    font-size: 0.84rem;
-    color: var(--text-dim);
-}
-
-.fy-ki-copy__btn {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--text-dim) 45%, transparent);
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
-
-.fy-ki-copy__btn:hover {
-    color: var(--text);
-}
 
 /* Aufgabenwahl im Kartenkopf (createCardTaskChooser): Abzeichen als <summary> */
 .check-card__task-chooser .check-card__task-chip {
@@ -725,9 +755,7 @@ html.light .check-card {
     box-shadow: var(--shadow-card, none), 0 0 0 2px color-mix(in srgb, var(--dcc-accent) 30%, transparent), 0 0 34px color-mix(in srgb, var(--dcc-accent) 18%, transparent);
 }
 
-.check-card--feed-active .self-check-actions,
-.check-card--feed-active .recall-prompt--self-check,
-.check-card--feed-active .module-flow-prompt--self-check {
+.check-card--feed-active .self-check-actions {
     display: none;
 }
 
@@ -836,7 +864,7 @@ html.light .check-card {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: var(--dcc-accent);
+    color: var(--accent);
 }
 
 @media (max-width: 600px) {
@@ -869,28 +897,15 @@ html.light .check-card {
     }
 }
 
-.check-card--training {
-    --dcc-accent: var(--mt-training, var(--accent));
-    --dcc-accent-soft: var(--mt-training-soft, var(--accent-soft));
-    --dcc-border: var(--mt-training-border, rgba(124, 106, 255, .3));
-}
-
-.check-card--recall {
-    --dcc-accent: var(--mt-recall, var(--amber));
-    --dcc-accent-soft: var(--mt-recall-soft, var(--amber-soft));
-    --dcc-border: var(--mt-recall-border, rgba(245, 166, 35, .3));
-}
-
+/* Lernmodule ohne Modulfarbe (2026-12-12): neutraler Akzent, Hauptknöpfe in --accent (knopf.css) */
+.check-card--training,
+.check-card--warmup,
+.check-card--test,
+.check-card--recall,
 .check-card--feynman {
-    --dcc-accent: var(--mt-feynman, var(--teal));
-    --dcc-accent-soft: var(--mt-feynman-soft, var(--teal-soft));
-    --dcc-border: var(--mt-feynman-border, rgba(61, 214, 200, .3));
-}
-
-.check-card--test {
-    --dcc-accent: var(--mt-test, var(--accent));
-    --dcc-accent-soft: var(--mt-test-soft, var(--accent-soft));
-    --dcc-border: var(--mt-test-border, rgba(56, 189, 248, .3));
+    --dcc-accent: var(--text-dim);
+    --dcc-accent-soft: var(--surface-hi);
+    --dcc-border: var(--border);
 }
 
 .check-card--kompetenzliste {
@@ -909,12 +924,6 @@ html.light .check-card {
     --dcc-accent: var(--mt-skript, var(--green));
     --dcc-accent-soft: var(--mt-skript-soft, var(--green-soft));
     --dcc-border: color-mix(in srgb, var(--mt-skript, var(--green)) 36%, var(--border));
-}
-
-.check-card--warmup {
-    --dcc-accent: var(--mt-warmup);
-    --dcc-accent-soft: var(--mt-warmup-soft);
-    --dcc-border: color-mix(in srgb, var(--mt-warmup) 18%, var(--border));
 }
 
 .check-card--video {
@@ -998,22 +1007,6 @@ html.light .check-card[data-session-scope="outside"] {
     --dcc-neutral-border: rgba(107, 107, 123, 0.28);
 }
 
-.check-card__title--training {
-    color: var(--mt-training, var(--accent));
-}
-
-.check-card__title--recall {
-    color: var(--mt-recall, var(--amber));
-}
-
-.check-card__title--feynman {
-    color: var(--mt-feynman, var(--teal));
-}
-
-.check-card__title--test {
-    color: var(--mt-test, var(--accent));
-}
-
 .check-card__title--kompetenzliste {
     color: var(--mt-kompetenzliste, var(--lavender));
 }
@@ -1026,8 +1019,7 @@ html.light .check-card[data-session-scope="outside"] {
     color: var(--mt-skript, var(--green));
 }
 
-.check-card .bl-prompt,
-.check-card .fy-prompt-text {
+.check-card .bl-prompt {
     font-size: .92rem;
     color: var(--text-body);
     line-height: 1.55;
@@ -1035,8 +1027,6 @@ html.light .check-card[data-session-scope="outside"] {
     font-weight: 500;
     letter-spacing: 0;
 }
-
-
 
 .check-card__body {
     color: var(--text-body);
@@ -1121,6 +1111,87 @@ html.light .check-card[data-session-scope="outside"] {
     margin: 0 var(--dcc-header-body-pad-x);
     padding-top: 12px;
     border-top: 1px solid var(--border);
+}
+
+.check-card__fuss > .knopf {
+    flex-shrink: 0;
+}
+
+.nur-schmal {
+    display: none;
+}
+
+/* Schmale Karten: Statuszeile über den Knöpfen statt dazwischen; Feynman ohne Kreise im Kopf
+   (der Titel hat Vorrang, die Farben stehen an den Feldern) */
+@media (max-width: 600px) {
+    .check-card__fuss {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .check-card__fuss-status:not(:empty) {
+        order: -1;
+        flex-basis: 100%;
+        text-align: left;
+    }
+
+    .check-card__fuss > .knopf--haupt {
+        margin-left: auto;
+    }
+
+    .nur-breit {
+        display: none;
+    }
+
+    .nur-schmal {
+        display: inline;
+    }
+}
+
+
+/* Status in der Mitte des Fußes (Test, Recall …): füllt den Platz zwischen Neben- und Hauptknopf */
+.check-card__fuss-status {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: right;
+    font-size: .85rem;
+    color: var(--text-dim);
+}
+
+/* Lernmodule mit einer Spalte (Test, Recall): Inhalt zentriert und schmaler als die Karte */
+.lern-spalte {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 8px 0 4px;
+}
+
+.lern-kompetenz {
+    margin: 24px 0 0;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.lern-hinweis {
+    margin: 14px 0 0;
+    font-size: .9rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+}
+
+/* Auftrag einer Phase (Recall): ruhige Überschrift statt Etikett */
+.lern-auftrag {
+    margin: 22px 0 12px;
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.45;
+    color: var(--text);
 }
 
 /* Kartenkörper als Container: Aufgaben-Layout (task-render.css) richtet sich nach seiner Breite */

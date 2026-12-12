@@ -1,3 +1,4 @@
+import { themeBaumLinienFarbe, themeCardSurfaceColor } from "./baum-stil.js?v=20261212-fuss4";
 /**
  * Shared Baumdiagramm (tree diagram) builder for Plotly.
  *
@@ -118,7 +119,7 @@ export function buildBaumdiagrammFigure(opts = {}) {
         y0: nodes[fi].y,
         x1: nodes[ti].x,
         y1: nodes[ti].y,
-        line: { width: 2, color: "gray" },
+        line: { width: 1.5, color: themeBaumLinienFarbe() },
         layer: "below",
     }));
 
@@ -162,12 +163,12 @@ export function buildBaumdiagrammFigure(opts = {}) {
         mode: "markers+text",
         type: "scatter",
         textposition: "middle center",
-        textfont: { size: 20, color: "#1a1a2e" },
+        textfont: { size: 20, color: themeTextColor() },
         marker: {
             size: nodes.map((_, i) => (i === 0 ? 0 : 40)),
-            color: "#b3e0ff",
+            color: themeCardSurfaceColor(),
             opacity: 1,
-            line: { width: 2, color: "gray" },
+            line: { width: 1.5, color: themeBaumLinienFarbe() },
             symbol: "circle",
         },
         hoverinfo: "none",

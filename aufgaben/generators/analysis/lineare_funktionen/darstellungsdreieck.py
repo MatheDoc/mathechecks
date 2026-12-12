@@ -120,7 +120,8 @@ class GleichungZuTabelleGenerator(TaskGenerator):
             antworten = [numerical_analysis_calc(y_vals[idx]) for idx in hidden_indices]
 
             tasks.append(Task(
-                einleitung=f"Gegeben:{display_eq(eq)}Vervollständige die Wertetabelle.",
+                einleitung=f"Gegeben:{display_eq(eq)}",
+                auftrag="Vervollständige die Wertetabelle.",
                 fragen=[""] * len(antworten),
                 antworten=antworten,
                 visual=_wertetabelle(x_vals, y_vals, hidden_indices),

@@ -2,12 +2,13 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/task-render.css?v=20261212-matrix";
+@import "../../../aufgaben/runtime/task-render.css?v=20261212-fokus";
 @import "../../../aufgaben/runtime/baum.css?v=20261212-baum4";
 @import "./task-completion.css?v=20261130-auto-popup";
-@import "./cards.css?v=20261212-breit";
+@import "./knopf.css?v=20261212-fuss10";
+@import "./cards.css?v=20261212-fokus";
 @import "./dashboard.css?v=20261121-feed-button";
-@import "./speech-input.css?v=20261108-fields";
+@import "./speech-input.css?v=20261212-fuss3";
 
 
 /* ─────────────────────── Global scrollbar ──────────────────── */
@@ -54,7 +55,7 @@
   --panel-solid: #1a1a24;
   --card-surface-1: rgba(30, 30, 43, 0.92);
   --card-surface-2: rgba(24, 24, 36, 0.92);
-  /* Eingabefelder systemweit: neutral; Modulfarbe nur beim Fokus (--field-accent je Kontext) */
+  /* Eingabefelder systemweit: neutral; Systemfarbe (--accent) nur beim Fokus */
   --field-bg: var(--card-surface-2);
   --field-border: rgba(255, 255, 255, 0.12);
   --field-radius: 10px;
@@ -450,7 +451,6 @@ body.page-shell .shell {
   height: 100dvh;
   overflow: hidden;
 }
-
 
 .brand {
   display: flex;
@@ -1069,8 +1069,6 @@ body.module-fullscreen .topbar {
   transform: translateY(-1px);
 }
 
-
-
 /* ─────────────────────── Greeting ─────────────────────── */
 .greeting {
   margin-bottom: 18px;
@@ -1184,8 +1182,6 @@ body.module-fullscreen .topbar {
   transition: border-color 220ms, box-shadow 220ms;
 }
 
-
-
 .card-header {
   display: flex;
   justify-content: space-between;
@@ -1242,7 +1238,6 @@ body.module-fullscreen .topbar {
 .preview-surface--sidebar::before {
   font-size: clamp(1.8rem, 2.9vw, 3.2rem);
 }
-
 
 .card-title {
   font-size: 0.82rem;
@@ -1654,8 +1649,6 @@ body.module-fullscreen .topbar {
   font-style: italic;
 }
 
-
-
 .card,
 .check-card {
   animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1949,8 +1942,6 @@ body.module-fullscreen .topbar {
   }
 }
 
-
-
 /* ═══════════════ Material Context Styles ═══════════════ */
 /* Material-spezifische Ergaenzungen */
 
@@ -2052,8 +2043,6 @@ body.module-fullscreen .topbar {
   }
 }
 
-
-
 /* ═══════════════ Module Designs Styles ═══════════════ */
 /* Module Designs prototype context */
 
@@ -2109,8 +2098,6 @@ body.page-module .shell {
   min-height: 0;
   overflow: hidden;
 }
-
-
 
 .sidebar-body {
   height: auto;
@@ -2611,11 +2598,6 @@ html.light .mod-start-content {
   font-size: .86rem;
 }
 
-
-
-
-
-
 /* Vorkenntnisse links */
 .s-vorkenntnisse {
   display: flex;
@@ -2684,45 +2666,6 @@ html.light .mod-start-content {
   gap: 6px;
 }
 
-.recall-prompt,
-.module-flow-prompt {
-  --module-prompt-accent: var(--dcc-accent, var(--mt-recall, var(--amber)));
-  position: relative;
-  display: grid;
-  gap: 8px;
-  padding: 2px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: .96rem;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -.01em;
-  line-height: 1.45;
-  margin-bottom: 18px;
-  text-wrap: pretty;
-  animation: fadeSlideIn 260ms ease both;
-}
-
-.recall-prompt::before,
-.module-flow-prompt::before {
-  content: "Dein Auftrag";
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--module-prompt-accent) 16%, transparent);
-  color: var(--module-prompt-accent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--module-prompt-accent) 18%, transparent);
-  font-size: .68rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 .module-action-button {
   --module-action-accent: var(--mt-recall, var(--amber));
   --module-action-accent-rgb: var(--mt-recall-rgb, 245, 166, 35);
@@ -2787,154 +2730,28 @@ html.light .mod-start-content {
   box-shadow: 0 0 0 3px rgba(var(--module-action-accent-rgb), .22), 0 12px 28px rgba(var(--module-action-accent-rgb), .22), inset 0 1px 0 rgba(255, 255, 255, .16);
 }
 
-.recall-action-row,
-.module-flow-action-row {
-  display: flex;
-  justify-content: center;
-  margin-top: 24px;
-  margin-bottom: 0px;
-}
-
-.recall-action-row .module-action-button,
-.module-flow-action-row .module-action-button {
-  border-color: color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 32%, var(--border));
-  background: color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 14%, transparent);
-  color: var(--dcc-accent, var(--mt-recall, var(--amber)));
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 8%, transparent), inset 0 1px 0 rgba(255, 255, 255, .04);
-}
-
-.recall-action-row .module-action-button:hover,
-.module-flow-action-row .module-action-button:hover {
-  background: color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 22%, transparent);
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, .05);
-}
-
-.recall-action-row .module-action-button:focus-visible,
-.module-flow-action-row .module-action-button:focus-visible {
-  outline: none;
-  border-color: color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 42%, var(--border));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 14%, transparent), 0 10px 24px color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 8%, transparent), inset 0 1px 0 rgba(255, 255, 255, .04);
-}
-
-.recall-focus,
-.module-flow-focus {
-  margin-top: 18px;
-  margin-bottom: 18px;
-  padding: 16px 16px;
-  border: 1px solid var(--dcc-inner-border, rgba(var(--mt-recall-rgb, 245, 166, 35), .18));
-  border-radius: 16px;
-  background: var(--dcc-inner-surface,
-      linear-gradient(180deg, rgba(var(--mt-recall-rgb, 245, 166, 35), .09), rgba(255, 255, 255, .02)));
-  box-shadow: var(--dcc-inner-shadow, inset 0 1px 0 rgba(255, 255, 255, .04));
-}
-
-.recall-competence,
-.module-flow-competence {
-  font-size: .95rem;
-  font-style: italic;
-  font-weight: 500;
-  color: var(--text);
-  line-height: 1.6;
-  margin-bottom: 0;
-  padding: 0;
-}
-
-.recall-timer-bar,
-.module-flow-timer-bar {
-  position: relative;
-  width: 100%;
-  height: 8px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 8%, transparent), rgba(255, 255, 255, .04));
-  border: 1px solid color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 16%, var(--border));
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 18px;
-  margin-bottom: 18px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18);
-}
-
-.recall-timer-bar::after,
-.module-flow-timer-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0));
-  pointer-events: none;
-}
-
-.recall-timer-bar__fill,
-.module-flow-timer-bar__fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--dcc-accent, var(--mt-recall, var(--amber))), color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 58%, white));
-  border-radius: 999px;
-  box-shadow: 0 0 14px color-mix(in srgb, var(--dcc-accent, var(--mt-recall, var(--amber))) 20%, transparent);
-}
-
-/* Segment-Marker pro Tipp im Memorize-Timer */
-.recall-timer-bar--segmented::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: repeating-linear-gradient(90deg,
-      transparent 0,
-      transparent calc(100% / var(--recall-segments, 1) - 2px),
-      color-mix(in srgb, var(--bg) 88%, transparent) calc(100% / var(--recall-segments, 1) - 2px),
-      color-mix(in srgb, var(--bg) 88%, transparent) calc(100% / var(--recall-segments, 1)));
-}
-
 .recall-no-refs {
   font-size: .82rem;
   color: var(--text-muted);
   margin-bottom: 18px;
 }
 
-/* ── Test-Modul ──────────────────────────────────────────── */
+/* ── Test-Modul (test.js): zentrierte Spalte, Auswahl als Fläche, Aktionen im Kartenfuß ── */
 
-.test-intro {
-  font-size: .88rem;
-  color: var(--text-dim);
-  line-height: 1.6;
-  margin: 14px 0 0;
-  text-align: center;
-  display: none;
-}
-
+/* Platz reserviert: eine Fehlermeldung schiebt nichts */
 .test-load-error {
-  margin-top: 12px;
-  font-size: .82rem;
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-size: .85rem;
   color: var(--rose);
-  text-align: center;
-}
-
-/* Waehrend des Fragendurchlaufs verschwindet das Kompetenz-Panel,
-   damit Frage + 4 Antworten ohne Scrollen in den Viewport passen. */
-.check-card--test[data-test-run-active] .module-flow-focus {
-  display: none;
-}
-
-.test-progress {
-  font-size: .74rem;
-  font-weight: 600;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  margin: 6px 0 0;
-}
-
-.check-card--test .module-flow-timer-bar {
-  margin-top: 10px;
-  margin-bottom: 12px;
 }
 
 .test-question {
-  font-size: .95rem;
+  margin: 8px 0 18px;
+  font-size: 1.1rem;
   font-weight: 500;
-  color: var(--text);
   line-height: 1.6;
-  margin: 0 0 14px;
+  color: var(--text);
 }
 
 .test-answer-grid {
@@ -2948,122 +2765,89 @@ html.light .mod-start-content {
   display: flex;
   align-items: center;
   width: 100%;
-  height: 96px;
-  padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, var(--dcc-accent, var(--mt-test, var(--accent))) 24%, var(--border));
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .03);
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
   color: var(--text);
-  font-family: inherit;
-  font-size: .88rem;
+  font: inherit;
+  font-size: 1rem;
   line-height: 1.4;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  transition: border-color 150ms ease, background-color 150ms ease, opacity 150ms ease;
 }
 
 .test-answer--long {
-  font-size: .76rem;
-  line-height: 1.35;
+  font-size: .9rem;
 }
 
 .test-answer:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--dcc-accent, var(--mt-test, var(--accent))) 12%, transparent);
-  border-color: color-mix(in srgb, var(--dcc-accent, var(--mt-test, var(--accent))) 42%, var(--border));
-  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
 .test-answer:focus-visible {
-  outline: none;
-  border-color: color-mix(in srgb, var(--dcc-accent, var(--mt-test, var(--accent))) 52%, var(--border));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dcc-accent, var(--mt-test, var(--accent))) 16%, transparent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .test-answer:disabled {
   cursor: default;
 }
 
-/* Innerer Scroll-Container: nicht umbrechbare Inhalte (Formeln, lange
-   Einzelwoerter) bleiben per horizontalem Scroll vollstaendig erreichbar. */
+/* Gewählt: Fläche in der Systemfarbe; gewertet wird erst mit „Antworten“ */
+.test-answer.is-gewaehlt:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Innerer Scroll-Container: nicht umbrechbare Inhalte (Formeln, lange Wörter) bleiben erreichbar */
 .test-answer__scroll {
-  display: flex;
-  align-items: center;
-  justify-content: safe center;
-  width: 100%;
-  height: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
 }
 
-.test-answer__text {
-  min-width: 0;
-  text-align: center;
-  padding-inline: 2px;
-}
-
 .test-answer--correct {
-  border-color: color-mix(in srgb, var(--green) 55%, var(--border));
-  background: color-mix(in srgb, var(--green) 13%, transparent);
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, transparent);
 }
 
 .test-answer--wrong {
-  border-color: color-mix(in srgb, var(--rose) 55%, var(--border));
-  background: color-mix(in srgb, var(--rose) 12%, transparent);
+  border-color: var(--rose);
+  background: color-mix(in srgb, var(--rose) 10%, transparent);
 }
 
 .test-answer--muted {
-  opacity: .45;
+  opacity: .5;
 }
 
+/* Rückmeldung: Platz für zwei Zeilen reserviert, Auswerten verschiebt nichts */
 .test-feedback {
-  margin-top: 12px;
-  font-size: .82rem;
+  min-height: 3em;
+  margin: 14px 0 0;
+  font-size: .95rem;
   line-height: 1.5;
+  color: var(--text-body, var(--text));
 }
 
-.test-feedback.is-correct {
+.test-feedback.is-correct strong {
   color: var(--green);
 }
 
-.test-feedback.is-incorrect {
+.test-feedback.is-incorrect strong {
   color: var(--rose);
 }
 
 .test-summary-headline {
-  font-size: 1rem;
+  margin: 16px 0 14px;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text);
-  margin: 10px 0 8px;
-}
-
-.test-summary-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.test-summary-chip {
-  width: 24px;
-  height: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  font-size: .74rem;
-  font-weight: 700;
-}
-
-.test-summary-chip--correct {
-  background: color-mix(in srgb, var(--green) 16%, transparent);
-  color: var(--green);
-}
-
-.test-summary-chip--wrong {
-  background: color-mix(in srgb, var(--rose) 16%, transparent);
-  color: var(--rose);
 }
 
 .test-summary-list {
@@ -3075,15 +2859,14 @@ html.light .mod-start-content {
   display: flex;
   gap: 10px;
   align-items: flex-start;
+  padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, .03);
 }
 
 .test-summary-item__icon {
   flex: 0 0 auto;
-  font-size: .82rem;
+  font-size: .85rem;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -3102,17 +2885,17 @@ html.light .mod-start-content {
 }
 
 .test-summary-item__question {
-  font-size: .85rem;
-  color: var(--text);
-  line-height: 1.5;
   margin: 0;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--text);
 }
 
 .test-summary-item__detail {
-  font-size: .78rem;
-  color: var(--text-dim);
-  line-height: 1.55;
   margin: 6px 0 0;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--text-dim);
 }
 
 .test-summary-item__label {
@@ -3120,42 +2903,22 @@ html.light .mod-start-content {
 }
 
 @media (max-width: 560px) {
-  .test-answer {
-    
-    font-size: .84rem;
-    padding: 6px 8px;
-  }
-
-  .test-answer--long {
-    font-size: .72rem;
+  .test-answer-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .test-question {
-    font-size: .9rem;
+    font-size: 1rem;
+  }
+
+  .test-answer {
+    min-height: 48px;
+    font-size: .95rem;
   }
 }
 
 /* Breite Karte (einheitliches Kartenmaß, docs/plattform/lernformate.md): Test und Recall nutzen
    die Fläche mit etwas größerer Schrift statt schmaler Spalte. */
-@media (min-width: 900px) {
-  .test-question {
-    font-size: 1.1rem;
-  }
-
-  .test-answer {
-    height: 108px;
-    padding: 10px 16px;
-    font-size: 1rem;
-  }
-
-  .test-answer--long {
-    font-size: .86rem;
-  }
-
-  .recall-prompt {
-    font-size: 1.08rem;
-  }
-}
 
 .recall-list {
   display: grid;
@@ -3172,8 +2935,8 @@ html.light .mod-start-content {
   background: rgba(255, 255, 255, .03);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 10px 14px 10px 28px;
-  font-size: .88rem;
+  padding: 10px 14px;
+  font-size: .92rem;
   color: var(--text);
   line-height: 1.45;
   list-style: none;
@@ -3184,32 +2947,10 @@ html.light .mod-start-content {
   content: "";
 }
 
-.recall-list__item::before {
-  content: "";
-  position: absolute;
-  top: calc(10px + .72em);
-  left: 14px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mt-recall, var(--amber));
-  transform: translateY(-50%);
-}
-
+/* Tipps zum Einprägen: Fläche in der Systemfarbe wie eine gewählte Testantwort */
 .recall-list--tips .recall-list__item {
-  border-color: var(--dcc-inner-border, color-mix(in srgb, var(--mt-recall, var(--amber)) 22%, var(--border)));
-  background: var(--dcc-inner-surface, color-mix(in srgb, var(--surface-hi) 86%, var(--mt-recall, var(--amber)) 14%));
-  box-shadow: var(--dcc-inner-shadow, inset 0 1px 0 rgba(255, 255, 255, .04));
-}
-
-.recall-list--user .recall-list__item {
-  border-color: color-mix(in srgb, var(--mt-recall, var(--amber)) 24%, var(--border));
-  background: color-mix(in srgb, var(--surface-hi) 78%, var(--mt-recall, var(--amber)) 22%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
-}
-
-html.light .recall-list--user .recall-list__item {
-  background: color-mix(in srgb, white 88%, var(--mt-recall, var(--amber)) 12%);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 /* ── Tipp-Item: Cue und Response als getrennte Zeilen ── */
@@ -3217,14 +2958,13 @@ html.light .recall-list--user .recall-list__item {
 .recall-tipp__cue {
   display: block;
   font-weight: 700;
-  color: var(--dcc-accent, var(--mt-recall, var(--amber)));
+  color: var(--accent);
   margin-bottom: 2px;
 }
 
 .recall-tipp__response {
   display: block;
 }
-
 
 /* Schrittweises Einblenden der Tipps im Memorize-Schritt */
 .recall-list--stepped .recall-tipp {
@@ -3253,102 +2993,6 @@ html.light .recall-list--user .recall-list__item {
   .recall-list--stepped .recall-tipp,
   .recall-list--stepped .recall-tipp .recall-tipp__response {
     transition: none;
-  }
-}
-
-.recall-input-slots {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.recall-input-slot {
-  width: 100%;
-  background: var(--field-bg);
-  border: 1px solid var(--field-border);
-  border-radius: var(--field-radius);
-  padding: 10px 14px;
-  font-family: "Inter", sans-serif;
-  font-size: .88rem;
-  line-height: 1.35;
-  min-height: 42px;
-  color: var(--text);
-  outline: none;
-  transition: border-color 200ms, box-shadow 200ms;
-  resize: none;
-  overflow: hidden;
-}
-
-.recall-input-slot:focus {
-  border-color: rgba(var(--mt-recall-rgb, 245, 166, 35), .6);
-  box-shadow: 0 0 0 2px rgba(var(--mt-recall-rgb, 245, 166, 35), .12);
-}
-
-.recall-input-slot::placeholder {
-  color: var(--field-placeholder);
-  font-weight: 400;
-  opacity: .78;
-}
-
-.fy-reveal-btn {
-  border-color: rgba(var(--mt-feynman-rgb, 61, 214, 200), .32);
-  background: rgba(var(--mt-feynman-rgb, 61, 214, 200), .14);
-  color: var(--mt-feynman, var(--teal));
-}
-
-.fy-reveal-btn:hover {
-  background: rgba(var(--mt-feynman-rgb, 61, 214, 200), .22);
-}
-
-.fy-ki-btn {
-  border-color: rgba(245, 166, 35, .35);
-  background: rgba(245, 166, 35, .12);
-  color: #f5a623;
-}
-
-.fy-ki-btn:hover {
-  background: rgba(245, 166, 35, .22);
-}
-
-.fy-ki-btn:disabled {
-  opacity: .55;
-  cursor: wait;
-}
-
-.recall-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 22px 0;
-}
-
-.recall-divider hr {
-  flex: 1;
-  border: none;
-  border-top: 1px solid var(--border);
-}
-
-.recall-divider span {
-  font-size: .72rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.module-flow-prompt--self-check {
-  margin-bottom: 14px;
-}
-
-.module-flow-prompt--self-check::before {
-  content: "Selbstcheck";
-}
-
-@media (max-width: 600px) {
-
-  .recall-prompt,
-  .module-flow-prompt {
-    padding: 2px 0;
-    font-size: .92rem;
   }
 }
 
@@ -3432,8 +3076,22 @@ html.light .recall-list--user .recall-list__item {
 
 .recall-cue-list {
   display: grid;
-  gap: 10px;
+  gap: 16px;
   margin-bottom: 8px;
+}
+
+/* Recall-Punkt: Stichwort, Tintenfeld mit Auge, Rückmeldungszeile mit reserviertem Platz */
+.recall-punkt {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.recall-punkt__cue {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.45;
 }
 
 /* .check-card__runtime-task wird nur wegen gemeinsamer Card-Variablen
@@ -3442,79 +3100,6 @@ html.light .recall-list--user .recall-list__item {
    Kernpunkte aber immer einspaltig untereinander stehen. */
 .recall-cue-list.check-card__runtime-task {
   grid-template-columns: minmax(0, 1fr);
-}
-
-.recall-cue-item {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 6px;
-  border: 1px solid var(--dcc-inner-border, color-mix(in srgb, var(--mt-recall, var(--amber)) 22%, var(--border)));
-  border-radius: 12px;
-  background: var(--dcc-inner-surface, color-mix(in srgb, var(--surface-hi) 86%, var(--mt-recall, var(--amber)) 14%));
-  box-shadow: var(--dcc-inner-shadow, inset 0 1px 0 rgba(255, 255, 255, .04));
-  padding: 10px 14px 12px 28px;
-}
-
-.recall-cue-item::before {
-  content: "";
-  position: absolute;
-  top: calc(10px + .72em);
-  left: 14px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mt-recall, var(--amber));
-  transform: translateY(-50%);
-}
-
-.recall-cue-item__label {
-  font-size: .88rem;
-  font-weight: 700;
-  color: var(--dcc-accent, var(--mt-recall, var(--amber)));
-  line-height: 1.45;
-}
-
-.recall-response-cell {
-  min-width: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.check-card--recall .answer-input.is-partial,
-.check-card--recall .answer-select.is-partial,
-.recall-input-slot.is-partial {
-  border-color: var(--amber) !important;
-  background: color-mix(in srgb, var(--amber-soft) 78%, transparent) !important;
-}
-
-.recall-input-slot.recall-input-slot--unchecked {
-  border-color: rgba(148, 163, 184, .42) !important;
-  background: rgba(148, 163, 184, .08) !important;
-}
-
-.check-card--recall .task-feedback.is-partial,
-.recall-inline-feedback.is-partial {
-  color: var(--amber);
-}
-
-.recall-inline-feedback {
-  line-height: 1.35;
-}
-
-.recall-inline-solution {
-  margin-top: 0;
-}
-
-.recall-eval-status {
-  margin-bottom: 8px;
-}
-
-.recall-eval-note {
-  font-size: .82rem;
-  color: var(--text-muted);
-  margin: 0 0 10px;
 }
 
 /* ── KI-Auswertung: kompakter Inline-Hinweis anstelle des Antwortfelds ── */
@@ -3529,6 +3114,32 @@ html.light .recall-list--user .recall-list__item {
   border: 1px dashed color-mix(in srgb, var(--dcc-accent, var(--amber)) 38%, var(--border));
   border-radius: 10px;
   background: color-mix(in srgb, var(--surface-hi) 90%, var(--dcc-accent, var(--amber)) 10%);
+}
+
+/* Im Kartenfuß: schlichter Hinweis ohne Rahmen, rechtsbündig neben dem Hauptknopf */
+.check-card__fuss-status .ai-eval-gate-inline {
+  display: inline-flex;
+  justify-content: flex-end;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+@media (max-width: 600px) {
+  .check-card__fuss-status .ai-eval-gate-inline {
+    justify-content: flex-start;
+  }
+
+  .check-card__fuss-status .ai-eval-gate-inline__icon {
+    display: none;
+  }
+
+  .check-card__fuss-status .ai-eval-gate-inline__text {
+    font-size: .8rem;
+    line-height: 1.3;
+  }
 }
 
 .ai-eval-gate-inline__icon {
@@ -3556,11 +3167,6 @@ html.light .recall-list--user .recall-list__item {
 }
 
 /* ── KI arbeitet: rotierender Licht-Rand um die Karte + Button-Shimmer ── */
-@property --ai-busy-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
 
 .check-card--ai-busy {
   box-shadow: var(--shadow-card, none), 0 0 42px color-mix(in srgb, var(--dcc-accent, var(--amber)) 24%, transparent);
@@ -3593,23 +3199,6 @@ html.light .recall-list--user .recall-list__item {
   }
 }
 
-.module-action-button--ai-busy {
-  position: relative;
-  overflow: hidden;
-  cursor: progress;
-  border-color: rgba(var(--module-action-accent-rgb), .55);
-}
-
-.module-action-button--ai-busy::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .3) 50%, transparent 75%);
-  transform: translateX(-100%);
-  animation: ai-busy-sweep 1.1s ease-in-out infinite;
-  pointer-events: none;
-}
-
 @keyframes ai-busy-sweep {
   to {
     transform: translateX(100%);
@@ -3618,99 +3207,12 @@ html.light .recall-list--user .recall-list__item {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .check-card--ai-busy::after,
-  .module-action-button--ai-busy::after {
+  .check-card--ai-busy::after {
     animation: none;
   }
 }
 
-.check-card--feynman .fy-response-cell {
-  min-width: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.check-card--feynman .fy-explain-input.answer-input {
-  width: 100%;
-}
-
-.check-card--feynman .fy-explain-input.is-partial,
-.check-card--feynman .fy-explain-input--partial {
-  border-color: var(--amber) !important;
-  background: color-mix(in srgb, var(--amber-soft) 78%, transparent) !important;
-}
-
-.check-card--feynman .fy-explain-input--unchecked {
-  border-color: rgba(148, 163, 184, .42) !important;
-  background: rgba(148, 163, 184, .08) !important;
-}
-
-.check-card--feynman .task-feedback.is-partial,
-.check-card--feynman .fy-inline-feedback.is-partial {
-  color: var(--amber);
-}
-
 /* success / cooldown (shared by recall + feynman) */
-.outcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 12px 0;
-}
-
-.oc-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 1.8rem;
-  margin-bottom: 16px;
-  animation: popIn 350ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.oc-icon.green {
-  background: var(--green-soft);
-  border: 2px solid rgba(74, 222, 128, .3);
-}
-
-.oc-icon.amber {
-  background: var(--amber-soft);
-  border: 2px solid rgba(245, 166, 35, .3);
-}
-
-.oc-icon.violet {
-  background: var(--lavender-soft);
-  border: 2px solid rgba(167, 139, 250, .3);
-}
-
-.oc-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -.02em;
-  margin-bottom: 8px;
-}
-
-.oc-title.green {
-  color: var(--green);
-}
-
-.oc-title.amber {
-  color: var(--amber);
-}
-
-.oc-title.violet {
-  color: var(--lavender);
-}
-
-.oc-sub {
-  font-size: .87rem;
-  color: var(--text-dim);
-  line-height: 1.5;
-  max-width: 380px;
-  margin-bottom: 28px;
-}
 
 .skript-link {
   display: inline-flex;
@@ -4116,45 +3618,6 @@ html.light .recall-list--user .recall-list__item {
 
 /* MODULE: FEYNMAN */
 
-.fy-prompt-text {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: -.02em;
-  color: var(--text);
-  margin: 0 0 6px;
-}
-
-.fy-prompt-list {
-  margin: 0 auto 18px;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  justify-items: start;
-  width: fit-content;
-  max-width: 100%;
-  line-height: 1.5;
-  color: var(--text-body);
-  font-size: .92rem;
-}
-
-.fy-prompt-list-item {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.fy-prompt-list-icon {
-  flex-shrink: 0;
-  color: var(--text-dim);
-  font-size: 1.08em;
-  line-height: 1.2;
-}
-
-
-
-
-
 .fy-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -4244,7 +3707,6 @@ html.light .recall-list--user .recall-list__item {
   fill: var(--text) !important;
 }
 
-
 /* MODULE: SKRIPT */
 .sk-layout {
   display: block;
@@ -4266,8 +3728,6 @@ html.light .recall-list--user .recall-list__item {
   padding-bottom: 0;
   border-bottom: 0;
 }
-
-
 
 .page-skript-md .mod-content h2[id] {
   scroll-margin-top: calc(var(--module-sticky-top) + 72px);
@@ -5347,8 +4807,6 @@ html.light .skript-widget select {
   overflow-y: hidden;
 }
 
-
-
 body.page-legal .shell-main mjx-container[display="true"] {
   color: var(--text-body);
   display: block;
@@ -6068,8 +5526,6 @@ body.page-legal .shell-main mjx-container[display="true"] {
   }
 }
 
-
-
 /* Sidebar-Layout */
 .mod-sb-head {
   display: flex;
@@ -6106,7 +5562,6 @@ body.page-legal .shell-main mjx-container[display="true"] {
   background: var(--surface-hi);
 }
 
-
 .mod-main {
   flex: 1;
   min-width: 0;
@@ -6123,8 +5578,6 @@ body.page-legal .shell-main mjx-container[display="true"] {
   margin: 0 auto;
   padding: 14px 14px 72px;
 }
-
-
 
 }
 
@@ -6332,7 +5785,6 @@ body.page-legal .shell-main a:hover {
 
 @media (max-width: 680px) {
 
-
   
   .topbar {
     flex-direction: row;
@@ -6352,7 +5804,6 @@ body.page-legal .shell-main a:hover {
   .bento {
     gap: 12px;
   }
-
 
 }
 

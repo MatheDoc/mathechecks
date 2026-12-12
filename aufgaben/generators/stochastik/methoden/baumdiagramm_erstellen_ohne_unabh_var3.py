@@ -44,10 +44,7 @@ class MethodenBaumdiagrammErstellenOhneUnabhVar3Generator(TaskGenerator):
 
             given_slots = rng.choice(_PATTERNS)
 
-            intro = (
-                ab_intro(scenario)
-                + "Vervollständige das Baumdiagramm (auf 4 NKS gerundet)."
-            )
+            intro = ab_intro(scenario)
 
             fragen, antworten, visual = baum_vervollstaendigen(case, given_slots)
 
@@ -57,6 +54,7 @@ class MethodenBaumdiagrammErstellenOhneUnabhVar3Generator(TaskGenerator):
                     fragen=fragen,
                     antworten=antworten,
                     visual=visual,
+                    auftrag="Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
                 )
             )
 

@@ -77,7 +77,7 @@ def _tabelle(x: list, p: list, felder: dict[str, int] | None = None) -> dict:
     return {"type": "plot", "spec": spec}
 
 
-_EINE_WSK = " Ergänze die fehlende Wahrscheinlichkeit in der Tabelle."
+_EINE_WSK = "Ergänze die fehlende Wahrscheinlichkeit in der Tabelle."
 
 
 def _p_zelle(p: Fraction | None) -> float | None:
@@ -263,7 +263,7 @@ def _fehl_hauptgewinn(rng: random.Random) -> Task:
         f"Bestimme die Auszahlung beim Hauptgewinn so, dass {_bedingung_betreiber(b)}.",
     ]
     antworten = [numerical_stochastik_calc(float(p[0])), _num(haupt) + " €"]
-    return Task(einleitung=einleitung + _EINE_WSK, fragen=fragen, antworten=antworten,
+    return Task(einleitung=einleitung, auftrag=_EINE_WSK, fragen=fragen, antworten=antworten,
                 visual=_tabelle(x_zelle, p_zelle, {"p0": 0}))
 
 
@@ -296,7 +296,7 @@ def _fehl_preis(rng: random.Random) -> Task:
         "(auf Cent gerundet).",
     ]
     antworten = [numerical_stochastik_calc(float(p[0])), _num(round(float(preis), 2)) + " €"]
-    return Task(einleitung=einleitung + _EINE_WSK, fragen=fragen, antworten=antworten,
+    return Task(einleitung=einleitung, auftrag=_EINE_WSK, fragen=fragen, antworten=antworten,
                 visual=_tabelle(x_zelle, p_zelle, {"p0": 0}))
 
 
@@ -319,7 +319,7 @@ def _fehl_einsatz(rng: random.Random) -> Task:
         f"Bestimme den Einsatz $ e $ so, dass {_bedingung_betreiber(b)}.",
     ]
     antworten = [numerical_stochastik_calc(float(p[0])), _num(einsatz) + " €"]
-    return Task(einleitung=einleitung + _EINE_WSK, fragen=fragen, antworten=antworten,
+    return Task(einleitung=einleitung, auftrag=_EINE_WSK, fragen=fragen, antworten=antworten,
                 visual=_tabelle(x_zelle, p_zelle, {"p0": 0}))
 
 
@@ -409,7 +409,8 @@ class KennzahlenFehlWsk2Generator(TaskGenerator):
             einleitung, x, p, i, j = bauer[n % len(bauer)](rng)
             p_zelle = [None if k in (i, j) else _p_zelle(v) for k, v in enumerate(p)]
             tasks.append(Task(
-                einleitung=einleitung + " Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
+                einleitung=einleitung,
+                auftrag="Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
                 fragen=["", ""],
                 antworten=[numerical_stochastik_calc(float(p[i])), numerical_stochastik_calc(float(p[j]))],
                 visual=_tabelle([_tex(v) for v in x], p_zelle, {f"p{i}": 0, f"p{j}": 1}),
