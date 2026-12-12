@@ -8,7 +8,7 @@
 //   [data-ab-test="auto"|"i,j"]        Abschlusscheck; auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Einheit, wandert ins Lösungsblatt
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261211-zzh2";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261208-vft-komma";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261212-baum4";
 
 const body = document.body;
 const ctx = {
@@ -174,6 +174,22 @@ function clozeDruck(text, mitDiagramm = false) {
     return { html, loesung, raum };
 }
 
+// Lösungsblatt: die Darstellung mit eingetragenen Lösungen (beim Baum nur die Verteilungstabelle).
+function darstellungMitLoesungen(aufgabe, felder) {
+    const spec = aufgabe.visual.spec;
+    const nurTabelle = spec.type === "baum" && spec.verteilung;
+    const quelle = nurTabelle
+        ? { visual: { spec: { type: "wkt-tabelle", ...spec.verteilung, felder: spec.felder } } }
+        : aufgabe;
+    const vis = el("div", "ab-training-visual");
+    renderVisual(quelle, vis);
+    felder.forEach(([feld, k]) => {
+        const zelle = vis.querySelector(`[data-feld="${feld}"]`);
+        if (zelle) zelle.innerHTML = clozeDruck(aufgabe.antworten[k] || "").loesung;
+    });
+    return vis;
+}
+
 async function training(host) {
     const daten = await ladeJson(`/aufgaben/exports/json/${ctx.gebiet}/${ctx.lernbereich}/${ctx.sammlung}.json`);
     const titel = host.dataset.titel || "Trainingsaufgabe";
@@ -190,11 +206,21 @@ async function training(host) {
             host.appendChild(box);
             renderVisual(a, vis);
         }
+        // Eingaben in der Darstellung (visual.spec.felder): Zellen bleiben zum Ausfüllen leer, der Auftrag
+        // steht in der Einleitung. Teilaufgaben nur für Antworten ohne Feld.
+        const felder = Object.entries(a.visual?.spec?.felder || {});
+        const inDarstellung = new Set(felder.map(([, k]) => k));
+        const teile = a.fragen.map((frage, k) => ({ frage, k })).filter(({ k }) => !inDarstellung.has(k));
+        const lsgInhalt = el("div");
+        if (felder.length) {
+            box.appendChild(rechenraum(Number.isInteger(raumVorgabe[0]) && !teile.length ? raumVorgabe[0] : 4));
+            lsgInhalt.appendChild(darstellungMitLoesungen(a, felder));
+        }
         // Eine einzige Teilaufgabe ohne Buchstaben.
-        const listenklasse = a.fragen.length > 1 ? "ab-teilaufgaben" : "ab-teilaufgaben ab-teilaufgaben--einzeln";
+        const listenklasse = teile.length > 1 ? "ab-teilaufgaben" : "ab-teilaufgaben ab-teilaufgaben--einzeln";
         const ol = el("ol", listenklasse);
         const lsg = el("ol", listenklasse);
-        a.fragen.forEach((frage, k) => {
+        teile.forEach(({ frage, k }) => {
             const d = clozeDruck(a.antworten[k] || "", Boolean(a.visual));
             const li = el("li", null, `${frage}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
             const raum = Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : d.raum;
@@ -202,9 +228,12 @@ async function training(host) {
             ol.appendChild(li);
             lsg.appendChild(el("li", null, d.loesung));
         });
-        box.appendChild(ol);
+        if (teile.length) {
+            box.appendChild(ol);
+            lsgInhalt.appendChild(lsg);
+        }
         host.appendChild(box);
-        loesungen.push({ titel, el: lsg });
+        loesungen.push({ titel, el: lsgInhalt });
     });
 }
 

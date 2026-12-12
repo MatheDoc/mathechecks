@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf – Tabellen im Vergleich</title>
+<!-- Echte Stile der Plattform: „Heute“ zeigt den aktuellen Stand, die Varianten überschreiben nur Tabellen-Tokens und -Linien. -->
+<link rel="stylesheet" href="../../assets/css/shared.css">
+<link rel="stylesheet" href="../../aufgaben/runtime/task-render.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  body { padding: 24px; font-family: Inter, system-ui, sans-serif; }
+  html.light body { background: #f4f5f9; }
+  .seite { max-width: 1180px; margin: 0 auto; }
+  .seite > h1 { font-size: 1.5rem; margin: 0 0 6px; color: var(--text); }
+  .seite > p { max-width: 760px; color: var(--text-dim); margin: 0 0 14px; font-size: .92rem; }
+  .schalter { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 0 0 22px; font-size: .9rem; color: var(--text); }
+  .schalter label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .variante { background: var(--card-surface-1); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px 8px; margin-bottom: 22px; }
+  .variante > h2 { font-size: 1.1rem; margin: 0 0 2px; color: var(--text); }
+  .variante > h2 small { font-weight: 500; color: var(--text-dim); font-size: .85rem; margin-left: 8px; }
+  .variante .reihe { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; }
+  .variante .label { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); margin: 12px 0 -6px; }
+  .skript-demo { max-width: 560px; }
+
+  /* ── Vorschlag Lösungszeile: unter jedem Aufgabenfeld von Anfang an freigehalten ── */
+  .feld-zelle { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; vertical-align: middle; }
+  .feld-zeile { height: 18px; line-height: 18px; font-size: .74rem; color: var(--text-dim); white-space: nowrap; }
+  .feld-zeile button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .feld-zeile.ist-loesung { color: var(--green); font-family: var(--font-ink, "Caveat", cursive); font-size: 1.15rem; font-weight: 600; }
+  .ohne-zeile .feld-zeile { display: none; }
+
+  /* ════ Variante A „Linien“: keine Grauflächen, feine Linien, Kopf nur über Schrift, kräftige Summenlinie ════ */
+  .v-a table {
+    --task-table-bg: transparent; --table-bg: transparent;
+    --task-table-bg-muted: transparent; --task-table-vft-bg-muted: transparent;
+    --table-bg-strong: transparent; --table-vft-bg-strong: transparent;
+    --task-table-border-strong: color-mix(in srgb, var(--text, #1a1a2e) 55%, transparent);
+    --table-border-strong: color-mix(in srgb, var(--text, #1a1a2e) 55%, transparent);
+    border-radius: 10px;
+  }
+  .v-a table thead th { border-bottom: 1.5px solid color-mix(in srgb, var(--text, #1a1a2e) 30%, transparent); }
+  .v-a table.vft-table thead th { border-bottom-width: 1px; border-bottom-color: var(--border); }
+  .v-a.check-card__runtime-task .vft-table tbody > tr:last-child > *,
+  .v-a .vft-table tbody > tr:last-child > * { border-top-width: 2px; }
+  .v-a.check-card__runtime-task .vft-table tr > :last-child,
+  .v-a .vft-table tr > :last-child { border-left-width: 2px; }
+
+  /* ════ Variante B „Kopf getönt“: Kopfzeile und Kopfspalte mit einem Hauch Akzentfarbe statt Grau ════ */
+  .v-b table {
+    --task-table-bg: transparent; --table-bg: transparent;
+    --task-table-bg-muted: color-mix(in srgb, var(--accent) 7%, transparent);
+    --task-table-vft-bg-muted: color-mix(in srgb, var(--accent) 7%, transparent);
+    --table-bg-strong: color-mix(in srgb, var(--accent) 7%, transparent);
+    --table-vft-bg-strong: color-mix(in srgb, var(--accent) 7%, transparent);
+    --task-table-border: color-mix(in srgb, var(--accent) 14%, var(--border));
+    --table-border-color: color-mix(in srgb, var(--accent) 14%, var(--border));
+    --task-table-border-strong: color-mix(in srgb, var(--accent) 55%, var(--border));
+    --table-border-strong: color-mix(in srgb, var(--accent) 55%, var(--border));
+    border-radius: 10px;
+  }
+  .v-b.check-card__runtime-task .vft-table tbody > tr:last-child > *,
+  .v-b .vft-table tbody > tr:last-child > * { border-top-width: 2px; }
+  .v-b.check-card__runtime-task .vft-table tr > :last-child,
+  .v-b .vft-table tr > :last-child { border-left-width: 2px; }
+
+  /* ════ Variante C „Offen“: kein Rahmen, keine senkrechten Linien (außer Summenspalte), Kopf unterstrichen ════ */
+  .v-c table {
+    --task-table-bg-muted: transparent; --task-table-vft-bg-muted: transparent; --task-table-bg: transparent;
+    --table-bg-strong: transparent; --table-vft-bg-strong: transparent; --table-bg: transparent;
+    --task-table-border-strong: color-mix(in srgb, var(--text, #1a1a2e) 55%, transparent);
+    --table-border-strong: color-mix(in srgb, var(--text, #1a1a2e) 55%, transparent);
+    border: 0; border-radius: 0;
+  }
+  .v-c.check-card__runtime-task th, .v-c.check-card__runtime-task td,
+  .v-c th, .v-c td { border-right: 0; }
+  .v-c table thead th { border-bottom: 1.5px solid color-mix(in srgb, var(--text, #1a1a2e) 45%, transparent); }
+  .v-c table.vft-table tbody > tr > :first-child { border-right: 1px solid var(--border); }
+  .v-c.check-card__runtime-task .vft-table tbody > tr:last-child > *,
+  .v-c .vft-table tbody > tr:last-child > * { border-top-width: 2px; }
+  .v-c.check-card__runtime-task .vft-table tr > :last-child,
+  .v-c .vft-table tr > :last-child { border-left-width: 2px; }
+
+  /* ═══════════ Teil 2: Prüfen und Lösung ohne freigehaltene Zeile ═══════════ */
+  .teil2 { margin-top: 40px; }
+  .raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+  .raster .variante { margin-bottom: 22px; }
+  .variante p.erkl { margin: 4px 0 0; font-size: .86rem; color: var(--text-dim); max-width: 520px; }
+  .fb { position: relative; display: inline-flex; vertical-align: middle; }
+  .fb .ist-fokus { border-color: color-mix(in srgb, var(--accent) 60%, var(--feld-rand)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+
+  /* Knopf im Feld (rechts innen): Lösung nach Fehlversuch bzw. Prüfen eines neu eingetragenen Felds */
+  .fb.mit-icon .answer-input { padding-right: 26px; width: calc(var(--feld-zeichen, 6) * .5em + 1.4em + 16px); }
+  .feld-icon { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; display: grid; place-items: center;
+    padding: 0; border: 1px solid color-mix(in srgb, var(--text-dim) 45%, transparent); border-radius: 50%; background: var(--card-surface-1); color: var(--text-dim); cursor: pointer; }
+  .feld-icon svg { width: 11px; height: 11px; }
+  .feld-icon.pruefen { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
+
+  /* L1 Korrektur im Feld: eigene Eingabe klein durchgestrichen, Lösung in Grün darunter – im selben Kasten */
+  .korr-feld { box-sizing: border-box; width: calc(var(--feld-zeichen, 6) * .5em + 1.4em); height: 42px; padding: 2px 10px 0; font-size: 1.5rem;
+    border: 1.5px dashed var(--feld-richtig); border-radius: 8px; background: var(--feld-flaeche); display: flex; flex-direction: column; justify-content: center; line-height: 1; }
+  .korr-alt { font: 500 .72rem/1.1 system-ui, sans-serif; color: var(--feld-falsch); text-decoration: line-through; }
+  .korr-neu { font-family: var(--font-ink, "Caveat", cursive); font-weight: 600; font-size: 1.25rem; color: var(--feld-richtig); line-height: 1.05; }
+
+  /* L2 Lösungsschild: hängt über dem unteren Rand des Felds, ragt nur in den Zellrand */
+  .schild { position: absolute; right: -6px; bottom: -11px; padding: 0 6px; border: 1px solid var(--feld-richtig); border-radius: 6px;
+    background: color-mix(in srgb, var(--feld-richtig) 12%, var(--card-surface-1)); color: var(--feld-richtig);
+    font: 600 1rem/1.25 var(--font-ink, "Caveat", cursive); white-space: nowrap; pointer-events: none; }
+  html.light .schild { background: color-mix(in srgb, var(--feld-richtig) 10%, #fff); }
+
+  /* L3 Sprechblase über dem Feld: verdeckt die Zelle darüber */
+  .blase { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 3px 9px; border: 1px solid var(--feld-richtig); border-radius: 8px;
+    background: var(--card-surface-1); color: var(--feld-richtig); font: 600 1.1rem/1.2 var(--font-ink, "Caveat", cursive); white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .12); z-index: 2; }
+  html.light .blase { background: #fff; }
+  .blase::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--feld-richtig); }
+  .blase small { font: 500 .7rem system-ui, sans-serif; color: var(--text-dim); margin-right: 4px; }
+
+  /* P3 Haken neben jedem Feld (heutiges Muster) */
+  .haken { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 4px; border: 1px solid var(--border); border-radius: 50%; color: var(--text-dim); vertical-align: middle; }
+  .haken svg { width: 11px; height: 11px; }
+  .v-a.check-card__runtime-task .vft-table td { overflow: visible; }
+  .v-a.check-card__runtime-task table.vft-table { overflow: visible; }
+</style>
+</head>
+<body>
+<div class="seite">
+  <h1>Tabellen im Vergleich</h1>
+  <p><b>Entschieden am 2026-12-12:</b> Tabellen A, Lösung L2, Prüfen P1, dazu Mikrofon und Auge je nach Feldzustand (umgesetzt, siehe <code>entscheidungen.md</code>).</p>
+  <p>Gleiche Inhalte in vier Gestaltungen: Vier-Felder-Tafel mit Eingaben, Verteilungstabelle mit einer Eingabe und eine Skript-Tabelle. Die gewählte Variante gilt danach systemweit (Training, Skript, Warm-up …). In der Tafel sind die Feldzustände zu sehen: richtig, falsch (noch offen) und falsch mit eingeblendeter Lösung. Die eigene Eingabe bleibt dabei stehen.</p>
+  <div class="schalter">
+    <label><input type="checkbox" id="dunkel"> Dunkelmodus</label>
+    <label><input type="checkbox" id="zeile" checked> Lösungszeile unter den Feldern (Vorschlag, kostet Höhe)</label>
+  </div>
+  <div id="varianten"></div>
+
+  <div class="teil2">
+    <h1>Prüfen und Lösung in der Tafel</h1>
+    <p>Alle Beispiele in Tabellenstil A. Gleiche Feldzustände überall: <b>0,3658</b> richtig · <b>0,3</b> falsch geprüft (Lösung abrufbar) · <b>0,62</b> falsch, Lösung abgerufen · <b>0,39</b> neu eingetragen, noch nicht geprüft (Cursor im Feld) · unten links leer. Der Knopf im roten Feld (Auge) ruft die Lösung ab; er liegt im Feld und braucht keinen Platz daneben.</p>
+    <h2 style="margin:18px 0 10px;color:var(--text)">Lösung anzeigen</h2>
+    <div class="raster" id="loesungen"></div>
+    <h2 style="margin:18px 0 10px;color:var(--text)">Einzelne Felder prüfen</h2>
+    <div class="raster" id="pruefen"></div>
+  </div>
+</div>
+
+<template id="inhalt">
+  <div class="reihe">
+    <div>
+      <p class="label">Vier-Felder-Tafel (Training)</p>
+      <div class="table-scroll">
+        <table class="vft-table">
+          <colgroup><col><col><col><col></colgroup>
+          <thead><tr><th></th><th>$P(A)$</th><th>$P(\overline{A})$</th><th class="vft-sum"></th></tr></thead>
+          <tbody>
+            <tr><td>$P(B)$</td>
+              <td><span class="feld-zelle"><textarea class="answer-input is-correct" data-answer-part="0" rows="1" style="--feld-zeichen:6" readonly>0,3658</textarea><span class="feld-zeile"></span></span></td>
+              <td><span class="feld-zelle"><textarea class="answer-input is-incorrect" data-answer-part="0" rows="1" style="--feld-zeichen:6">0,3</textarea><span class="feld-zeile"><button type="button">Lösung</button></span></span></td>
+              <td class="vft-sum"><span class="feld-zelle"><textarea class="answer-input is-incorrect" data-answer-part="0" rows="1" style="--feld-zeichen:6" readonly>0,62</textarea><span class="feld-zeile ist-loesung">0,6052</span></span></td></tr>
+            <tr><td>$P(\overline{B})$</td><td>0,2542</td><td>0,1406</td>
+              <td class="vft-sum"><span class="feld-zelle"><textarea class="answer-input" data-answer-part="0" rows="1" style="--feld-zeichen:6" placeholder="Antwort"></textarea><span class="feld-zeile"></span></span></td></tr>
+            <tr class="vft-sum-row"><td></td>
+              <td><span class="feld-zelle"><textarea class="answer-input" data-answer-part="0" rows="1" style="--feld-zeichen:6" placeholder="Antwort"></textarea><span class="feld-zeile"></span></span></td>
+              <td>0,3800</td><td class="vft-sum">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <p class="label">Verteilungstabelle (Training)</p>
+      <div class="table-scroll">
+        <table class="wkt-tabelle">
+          <colgroup><col><col><col><col><col></colgroup>
+          <tbody>
+            <tr><th>$x_i$</th><td>$-2$</td><td>$1$</td><td>$3$</td><td>$10$</td></tr>
+            <tr><th>$P(X=x_i)$</th><td>$0{,}61$</td><td>$0{,}26$</td><td>$0{,}10$</td>
+              <td><span class="feld-zelle"><textarea class="answer-input" data-answer-part="0" rows="1" style="--feld-zeichen:6" placeholder="Antwort"></textarea><span class="feld-zeile"></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p class="label">Tabelle im Skript</p>
+  <div class="skript-demo">
+    <table>
+      <thead><tr><th>Menge $x$ in ME</th><th>Gesamtkosten $K(x)$ in €</th><th>Stückkosten $k(x)$ in €/ME</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>1 250</td><td>125</td></tr>
+        <tr><td>20</td><td>1 800</td><td>90</td></tr>
+        <tr><td>40</td><td>2 600</td><td>65</td></tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
+<script>
+  const VARIANTEN = [
+    ["", "Heute", "aktueller Stand: alle Zellen leicht grau, Kopfflächen dunkler grau, dickere graue Summenlinien"],
+    ["v-a", "A · Linien", "keine Grauflächen, Kopf nur über Schrift, kräftige Summenlinie"],
+    ["v-b", "B · Kopf getönt", "Kopfzeile und -spalte mit einem Hauch Akzentfarbe statt Grau"],
+    ["v-c", "C · Offen", "ohne Rahmen und senkrechte Linien, Kopf unterstrichen, Summen abgesetzt"],
+  ];
+  const host = document.getElementById("varianten");
+  const tpl = document.getElementById("inhalt");
+  for (const [cls, name, info] of VARIANTEN) {
+    const sec = document.createElement("section");
+    sec.className = `variante check-card__runtime-task ${cls}`.trim();
+    sec.innerHTML = `<h2>${name}<small>${info}</small></h2>`;
+    sec.appendChild(tpl.content.cloneNode(true));
+    host.appendChild(sec);
+  }
+
+  // ── Teil 2 ──
+  const AUGE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2"/></svg>';
+  const HAKEN = '<svg viewBox="0 0 11 11" fill="none"><polyline points="1,5.5 4,8.5 10,2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ta = (cls, wert, extra = "") => `<textarea class="answer-input ${cls}" data-answer-part="0" rows="1" style="--feld-zeichen:6" ${extra}>${wert}</textarea>`;
+  const ZUSTAND = { 1: "richtig", 3: "falsch", 7: "aufgedeckt", 8: "neu", 5: "leer" };
+  const WERTE = { richtig: "0,3658", falsch: "0,3", aufgedeckt: "0,62", neu: "0,39", leer: "" };
+  const LOESUNG = { 7: "0,6052", 3: "0,2394" };
+  function feld(zustand, slot, sv, pv) {
+    const w = WERTE[zustand];
+    const cls = { richtig: "is-correct", falsch: "is-incorrect", aufgedeckt: "is-incorrect", neu: "ist-fokus", leer: "" }[zustand];
+    const ph = zustand === "leer" ? 'placeholder="Antwort"' : "";
+    const ro = zustand === "richtig" || zustand === "aufgedeckt" ? "readonly" : "";
+    let html = "", icon = false;
+    if (sv === "L0") {
+      const zeile = zustand === "falsch" ? '<span class="feld-zeile"><button type="button">Lösung</button></span>'
+        : zustand === "aufgedeckt" ? `<span class="feld-zeile ist-loesung">${LOESUNG[slot]}</span>` : '<span class="feld-zeile"></span>';
+      html = `<span class="feld-zelle">${ta(cls, w, ph + " " + ro)}${zeile}</span>`;
+    } else if (zustand === "aufgedeckt" && sv === "L1") {
+      html = `<span class="fb"><span class="korr-feld"><span class="korr-alt">${w}</span><span class="korr-neu">${LOESUNG[slot]}</span></span></span>`;
+    } else {
+      let extra = "";
+      if (zustand === "falsch") { icon = true; extra = `<button class="feld-icon" type="button" title="Lösung zeigen">${AUGE}</button>`; }
+      if (zustand === "neu" && pv === "P2") { icon = true; extra = `<button class="feld-icon pruefen" type="button" title="Dieses Feld prüfen">${HAKEN}</button>`; }
+      if (zustand === "aufgedeckt") extra = sv === "L2" ? `<span class="schild">${LOESUNG[slot]}</span>` : `<span class="blase"><small>Lösung</small>${LOESUNG[slot]}</span>`;
+      html = `<span class="fb${icon ? " mit-icon" : ""}">${ta(cls, w, ph + " " + ro)}${extra}</span>`;
+    }
+    if (pv === "P3" && zustand !== "richtig" && zustand !== "aufgedeckt") html += `<span class="haken">${HAKEN}</span>`;
+    return html;
+  }
+  function tafel(sv, pv = "P1") {
+    const g = { 2: "0,2542", 4: "0,1406", 6: "0,3800" };
+    const c = (k) => g[k] ?? feld(ZUSTAND[k], k, sv, pv);
+    return `<div class="table-scroll"><table class="vft-table"><colgroup><col><col><col><col></colgroup>
+      <thead><tr><th></th><th>$P(A)$</th><th>$P(\\overline{A})$</th><th class="vft-sum"></th></tr></thead>
+      <tbody><tr><td>$P(B)$</td><td>${c(1)}</td><td>${c(3)}</td><td class="vft-sum">${c(7)}</td></tr>
+      <tr><td>$P(\\overline{B})$</td><td>${c(2)}</td><td>${c(4)}</td><td class="vft-sum">${c(8)}</td></tr>
+      <tr class="vft-sum-row"><td></td><td>${c(5)}</td><td>${c(6)}</td><td class="vft-sum">1</td></tr></tbody></table></div>`;
+  }
+  const karte = (ziel, titel, erkl, inhalt) => {
+    const sec = document.createElement("section");
+    sec.className = "variante check-card__runtime-task v-a";
+    sec.innerHTML = `<h2>${titel}</h2><p class="erkl">${erkl}</p>${inhalt}`;
+    document.getElementById(ziel).appendChild(sec);
+  };
+  karte("loesungen", "L0 · Zeile darunter (Referenz)", "Platz unter jedem Feld von Anfang an frei. Ruhig und eindeutig, kostet aber in jeder Zeile Höhe.", tafel("L0"));
+  karte("loesungen", "L1 · Korrektur im Feld", "Das Feld wird zum Korrekturkasten: eigene Eingabe klein und durchgestrichen, Lösung grün darunter. Keine Höhe, nichts verdeckt; die Lösung ist etwas kleiner.", tafel("L1"));
+  karte("loesungen", "L2 · Lösungsschild", "Eigene Eingabe bleibt groß und rot, ein kleines grünes Schild hängt über dem unteren Feldrand. Ragt nur in den Zellrand, verdeckt fast nichts.", tafel("L2"));
+  karte("loesungen", "L3 · Sprechblase", "Lösung in einer Blase über dem Feld. Sehr deutlich, verdeckt aber die Zelle darüber; dauerhaft stehen lassen geht kaum, eher nur beim Antippen.", tafel("L3"));
+  karte("pruefen", "P1 · Nur „Prüfen“ (und Enter)", "Ein Knopf prüft alle neu eingetragenen Felder, leere bleiben neutral. Keine Symbole in der Tafel. Wer schrittweise vorgehen will, trägt eins ein und prüft.", tafel("L2", "P1") + '<div class="task-actions"><button class="task-actions__solution" type="button">Alle Lösungen zeigen</button><span class="task-actions__status is-incorrect">2 von 5 noch nicht richtig</span><button class="task-actions__check" type="button">Prüfen</button></div>');
+  karte("pruefen", "P2 · Haken im aktiven Feld", "Wie P1, zusätzlich erscheint im Feld mit dem Cursor ein kleiner Haken, solange dort ein neuer Wert steht. Prüft nur dieses Feld. Nie mehr als ein Haken sichtbar.", tafel("L2", "P2") + '<div class="task-actions"><button class="task-actions__solution" type="button">Alle Lösungen zeigen</button><span class="task-actions__status"></span><button class="task-actions__check" type="button">Prüfen</button></div>');
+  karte("pruefen", "P3 · Haken an jedem Feld (heutiges Muster)", "Zum Vergleich: jedes offene Feld hat seinen Haken daneben. In der Tafel wird es eng und unruhig.", tafel("L2", "P3"));
+  document.getElementById("dunkel").addEventListener("change", (e) => document.documentElement.classList.toggle("light", !e.target.checked));
+  document.getElementById("zeile").addEventListener("change", (e) => document.body.classList.toggle("ohne-zeile", !e.target.checked));
+  window.addEventListener("load", () => renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }] }));
+</script>
+</body>
+</html>

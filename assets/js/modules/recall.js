@@ -7,7 +7,7 @@ import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluatio
 import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261201-tab-skip";
+import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";

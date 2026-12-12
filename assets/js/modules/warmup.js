@@ -1396,7 +1396,7 @@ function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onRe
   stage.appendChild(card);
 
   // Navigation als Fußzeile der Karte (nicht darunter): mehr Höhe, gleiches Kartenmaß wie die anderen Module
-  const nav = el("nav", "cw-nav");
+  const nav = el("nav", "check-card__fuss");
   nav.setAttribute("aria-label", "Warm-Up-Navigation");
   const backButton = el("button", "cw-btn cw-btn--ghost", "<span aria-hidden=\"true\">←</span> Zurück");
   backButton.type = "button";

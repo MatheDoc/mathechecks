@@ -399,6 +399,23 @@ export function answerToSolution(answerText) {
             return '<span class="solution-badge">MC</span>';
         }
         return `<span class="solution-badge">${escapeHtml(unescapeMoodleText(correct.label))}</span>`;
+    }).replaceAll('</span><span class="solution-badge">', '</span>, <span class="solution-badge">')
+        .replaceAll('</span></span><span class="matrix-zeile">', '</span></span>; <span class="matrix-zeile">');
+}
+
+// Richtiger Wert je Eingabe, zum Eintragen an Ort und Stelle („Lösung zeigen“).
+// text: Wert wie im Feld einzutragen; none: „existiert nicht“ ankreuzen.
+export function answerPartSolutions(answerText) {
+    return getPlaceholderSpecs(answerText).map(({ kind, raw }) => {
+        if (kind === "MC") {
+            const correct = parseMcOptions(raw).find((option) => option.correct);
+            return { kind, text: correct ? unescapeMoodleText(correct.label) : "", none: false };
+        }
+        const spec = parseIntervalBoundRaw(raw);
+        if (spec.expectedNone) return { kind, text: "", none: true };
+        if (spec.expectedInfinity === "NEG_INF") return { kind, text: "-∞", none: false };
+        if (spec.expectedInfinity === "POS_INF") return { kind, text: "∞", none: false };
+        return { kind, text: spec.value ?? "", none: false };
     });
 }
 
@@ -482,4 +499,15 @@ export function evaluateAnswerFields(answerText, answerPreviewNode) {
         answeredCount,
         parts,
     };
+}
+
+// Antwort als Matrix (matrix_eingabe im Generator): Beschreibung für Texte ohne Darstellung (KI-Hilfe),
+// z. B. „Matrix A \cdot B (3×2), Einträge zeilenweise“; sonst "".
+export function matrixHinweis(answerText) {
+    const source = String(answerText ?? "");
+    if (!source.includes('class="matrix-eingabe"')) return "";
+    const zeilen = source.split('class="matrix-zeile"').slice(1);
+    const spalten = (zeilen[0]?.match(/\{\d+:[A-Z_]+:/g) || []).length;
+    const name = source.match(/\\\(\s*([\s\S]*?)\s*=\s*\\\)\s*<span class="matrix-eingabe">/)?.[1] || "";
+    return `Matrix ${name} (${zeilen.length}×${spalten}), Einträge zeilenweise`.replace("  ", " ");
 }

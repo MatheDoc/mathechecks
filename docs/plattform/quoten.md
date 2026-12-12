@@ -21,12 +21,12 @@ Die Quote ist ein didaktisches Instrument für Kompetenzerleben, keine Zeugnisno
 
 ## Score-Modell
 
-### Feldscore und Fragescore
+### Feldscore
 
-Jedes logische Antwortfeld einer Trainingsaufgabe endet in genau einem von zwei Zuständen. Zusammengesetzte Controls wie Zahl plus „existiert nicht“ (`NUMERICAL_OPT`) zählen als ein Feld:
+Jedes logische Antwortfeld einer Trainingsaufgabe endet in genau einem von zwei Zuständen. Zusammengesetzte Controls wie Zahl plus „existiert nicht“ (`NUMERICAL_OPT`) zählen als ein Feld. Es ist gleich, ob das Feld unter einer Teilaufgabe oder in einer Darstellung (Vier-Felder-Tafel, Tabelle …) steht:
 
-- **beantwortet:** Der Nutzer hat das Feld über `n >= 1` Versuche schließlich korrekt gelöst (alle Versuche vor dem letzten waren falsch).
-- **aufgelöst:** Der Nutzer hat die Lösung der Teilfrage angefordert, bevor dieses Feld korrekt geprüft war.
+- **beantwortet:** Der Nutzer hat das Feld über `n >= 1` Versuche schließlich korrekt gelöst. „Prüfen“ prüft alle ausgefüllten, noch offenen Felder; ein Versuch zählt nur, wenn der Wert des Felds seit der letzten Prüfung **neu** ist. Ein stehengelassener falscher Wert kostet also beim Prüfen anderer Felder nichts zusätzlich.
+- **aufgelöst:** Der Nutzer hat die Lösung dieses Felds abgerufen (Auge im rot markierten Feld) oder „Alle Lösungen zeigen“ gewählt, bevor das Feld korrekt geprüft war. Die Lösung erscheint als Schild am Feldrand, die eigene Eingabe bleibt stehen.
 
 Der Feldscore ist:
 
@@ -37,24 +37,23 @@ Der Feldscore ist:
 
 `p = 0.5` ergibt: 1. Versuch `1.0`, 2. Versuch `0.5`, 3. Versuch `0.0`. Kleinere `p` machen das Weiterprobieren milder.
 
-Der Fragescore ist das Mittel der Feldscores dieser Teilfrage. Bereits korrekt geprüfte Felder behalten ihren erzielten Score, auch wenn anschließend die Einzellösung angezeigt wird; nur noch offene Felder werden aufgelöst. Bloß eingetragene, ungeprüfte Werte zählen nicht als korrekt beantwortet.
-
-Bei zwei Feldern ergibt „eines sofort richtig, eines aufgelöst“ den Fragescore `0.5`; „eines sofort richtig, eines im zweiten Versuch richtig“ ergibt `0.75`.
+Bereits korrekt geprüfte Felder behalten ihren Score (und sind gesperrt), auch wenn anschließend „Alle Lösungen zeigen“ gewählt wird; nur noch offene Felder werden aufgelöst. Bloß eingetragene, ungeprüfte Werte zählen nicht als korrekt beantwortet.
 
 ### Taskscore
 
-Der Taskscore ist das Mittel der Fragescores über alle prüfbaren Fragen der Aufgabe:
+Der Taskscore ist das Mittel der Feldscores über **alle** Eingaben der Aufgabe:
 
-`task_score = (Σ s_Frage) / checkable_count`
+`task_score = (Σ s_Feld) / Anzahl Felder`
 
-Aufgelöste Felder zählen mit `0` in ihr Fragenmittel (sie fallen **nicht** heraus). Alle prüfbaren Teilfragen haben im Taskscore dasselbe Gewicht, unabhängig von ihrer Feldanzahl. Eine Frage mit neun Matrixelementen wiegt somit nicht mehr als eine Frage mit einem Feld.
+Bei fünf Eingaben zählt also jede mit 1/5, unabhängig davon, wie sie sich auf Teilaufgaben und Darstellungen verteilen. Aufgelöste Felder zählen mit `0` (sie fallen **nicht** heraus). Beispiel: eines sofort richtig, eines im zweiten Versuch richtig, drei aufgelöst ergibt `(1 + 0.5 + 0 + 0 + 0) / 5 = 0.3`.
+
+Technisch meldet `task-render.js` alle Felder als **eine** Gruppe in `question_fields` (`[[Feld, Feld, …]]`); die Serverfunktion `_compute_training_task_score` mittelt innerhalb einer Gruppe und braucht dafür keine Änderung. Ältere Events mit mehreren Gruppen (je Teilfrage) bleiben gültig und werden wie damals gemittelt (erst je Teilfrage, dann über die Teilfragen).
 
 ### Gate-Regeln
 
-- Das automatische Einblenden der Einzellösung **nach** korrekter Beantwortung beeinflusst die Wertung nicht; die Frage ist bereits gewertet.
 - Das Falsch-/Richtig-Styling nach dem Prüfen beeinflusst die Wertung nicht.
-- Das aktive Anfordern der Einzellösung setzt nur die **noch nicht korrekt geprüften Felder** dieser Teilfrage auf `0`; bereits erzielte Feldscores bleiben erhalten.
-- Das frühere globale `solutionsShown`-Gate (irgendeine sichtbare Lösung ⇒ ganze Aufgabe ungewertet) entfällt zugunsten dieser Feldzustände. Die explizite globale Aktion „alle Lösungen einblenden“ bleibt dagegen ungewertet (siehe Abschluss-Popup).
+- Die Lösung eines Felds (Auge) setzt nur dieses Feld auf `0`. „Alle Lösungen zeigen“ setzt alle **noch nicht korrekt geprüften Felder** auf `0`; bereits erzielte Feldscores bleiben erhalten.
+- „Alle Lösungen zeigen“ **vor dem ersten Prüfen** macht den Durchgang ungewertet (`solutionsRevealedGlobally`, Quote bleibt unverändert, siehe Abschluss-Popup).
 
 ### Wertungszeitpunkt
 
@@ -90,8 +89,8 @@ Da nur `check_id` zählt, hebt **jedes** Training eines Checks die Quote — fre
 
 `record_user_activity('training', ...)` schreibt pro abgeschlossener Task-Instanz ein Event mit user-scoped `check_id` und `lernbereich_slug`. Die Rohdaten für den serverseitigen Score liegen in `details`:
 
-- `checkable_count`: Anzahl prüfbarer Fragen
-- `question_fields`: Array je prüfbarer Teilfrage mit einem Array ihrer logischen Antwortfelder, jeweils `{attempts, correct, revealed}`. Dies ist die maßgebliche Scorequelle für neue Events.
+- `checkable_count`: `1` (die Aufgabe ist eine prüfbare Einheit); bei Alt-Events Anzahl prüfbarer Teilfragen
+- `question_fields`: maßgebliche Scorequelle. Neue Events: eine Gruppe mit allen logischen Antwortfeldern der Aufgabe, jeweils `{attempts, correct, revealed}`; Alt-Events: eine Gruppe je Teilfrage.
 - `question_attempts`: kompatibles Altschema mit Versuchszahlen je vollständig korrekt beantworteter Frage
 - `revealed_count`: Anzahl per Einzellösung abgeschlossener, nicht vollständig korrekt beantworteter Fragen; kein pauschaler Nullscore für diese Fragen im neuen Schema
 
@@ -114,20 +113,20 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 - Abwärts-Delta wird sachlich und ohne Demotivation dargestellt.
 - Keine Folge-Optionen: Übergänge zwischen Aktivitäten regeln die Lernformate. Eine neue Aufgabe wählt man am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer). Die Session-Gutschrift ist beim Öffnen des Popups bereits gespeichert.
 - `recall` und `feynman` zeigen ihr eigenes Quotendelta, aber verändern die Trainingsquote nicht.
-- **Ungewerteter Durchgang:** Wurde die globale Aktion „Alle Lösungen zeigen“ (Textknopf am Ende der Trainingsaufgabe) genutzt, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und statt des Quotendeltas erscheint ein kurzer Hinweis im Popup. Ein solcher Durchgang zählt auch nicht für den Session-Fortschritt.
+- **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und statt des Quotendeltas erscheint ein kurzer Hinweis im Popup. Ein solcher Durchgang zählt auch nicht für den Session-Fortschritt.
 
-### Per-Frage-Fluss im Training
+### Ablauf im Training
 
-Eine **prüfbare Frage** ist eine Teilfrage mit mindestens einem Eingabefeld (`NUMERICAL`, `NUMERICAL_OPT`, `INTERVAL_BOUND`, `ANALYSIS_BOUND`, `MC`). Teilfragen ohne Eingabefeld (z. B. gegebene Werte) zählen nicht in `checkable_count`.
+Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scrollenden Kartenkörper, wie die Navigation im Warm-Up): „Alle Lösungen zeigen“, ein Hinweisplatz (nur „Lösungen eingeblendet, nicht gewertet“; richtig und falsch zeigen die Felder selbst) und „Prüfen“. Eingabefelder stehen unter den Teilaufgaben oder direkt in einer Darstellung (z. B. Zellen der Vier-Felder-Tafel, `visual.spec.felder`). Enter in einem Feld prüft ebenfalls. Nichts verschiebt sich dabei (feste Feldbreiten, Lösungsschild über dem Feldrand, fester Platz für den Hinweis).
 
-Bedienung und Wertung sind getrennt: Pro Teilfrage gibt es weiterhin genau **einen** Prüf-Button (am letzten Eingabefeld); Enter in einem beliebigen Feld prüft ebenfalls die ganze Teilfrage. Eine Prüfung markiert alle ausgefüllten Felder als richtig/falsch, leere Felder bleiben neutral. Versuche und Scores werden jedoch **pro logischem Antwortfeld** erfasst und anschließend zum Fragescore gemittelt.
+1. Eintragen, so viel man will, und prüfen. Leere Felder bleiben neutral; so lassen sich Zwischenergebnisse einzeln prüfen (Folgefehler vermeiden), ohne Haken an jedem Feld.
+2. Richtig: grün und gesperrt. Falsch: rot; im Feld erscheint statt des Mikrofons ein Auge.
+3. Neue Eingabe im roten Feld: Markierung weg, Mikrofon wieder da; erneutes Prüfen zählt einen Versuch.
+4. Auge: Lösung dieses Felds als grünes Schild am Feldrand, die eigene Eingabe bleibt rot stehen; Feld gesperrt, Score `0`.
+5. „Alle Lösungen zeigen“: Schilder an allen offenen Feldern; vor dem ersten Prüfen ungewertet.
+6. Fertig ist die Aufgabe, wenn jedes Feld richtig oder aufgelöst ist.
 
-1. Frage ungeprüft.
-2. Geprüft und korrekt: Einzellösung wird automatisch eingeblendet (exakter Wert, vermeidet Folgefehler), Frage ist gewertet.
-3. Geprüft und teilweise/falsch: Bereits korrekt geprüfte Felder behalten ihren Score. Der Nutzer kann offene Felder weiterprobieren oder die Einzellösung anzeigen (nur offene Felder erhalten Score `0`).
-4. Globale Aktion „alle Lösungen einblenden": macht den gesamten Durchgang ungewertet (siehe Abschluss-Popup). Einzellösungen aus Schritt 3 lösen dieses globale Gate nicht aus.
-
-**Versuchszählung bei mehreren Feldern:** Jede Prüfung erhöht `n` für jedes ausgefüllte, noch offene Feld. Leere, bereits korrekt beantwortete oder aufgelöste Felder erhalten keinen weiteren Versuch. Schrittweises Ausfüllen bleibt möglich; Fehlversuche eines Felds zählen dabei auch dann, wenn andere Felder noch leer sind. Nach korrekter Prüfung oder Auflösung ist dessen Score für diesen Durchgang festgeschrieben.
+**Versuchszählung bei mehreren Feldern:** Jede Prüfung erhöht `n` für jedes ausgefüllte, noch offene Feld, dessen Wert seit der letzten Prüfung neu ist. Leere, unveränderte, bereits korrekt beantwortete oder aufgelöste Felder erhalten keinen weiteren Versuch. Schrittweises Ausfüllen bleibt möglich; Fehlversuche eines Felds zählen dabei auch dann, wenn andere Felder noch leer sind. Nach korrekter Prüfung oder Auflösung ist dessen Score für diesen Durchgang festgeschrieben.
 
 **Numerische Eingaben:** Ein nicht-numerischer Anhang ohne weitere Ziffern oder Rechenzeichen (Einheiten wie `5 ME`, `12 %`, Sprach-Rauschen) wird toleriert, die Zahl davor gewertet. Folgen nach der Zahl weitere Ziffern oder Rechenzeichen (`2/3`, `3-4`, `5.3.2`), gilt die Eingabe als nicht interpretierbar und wird als falsch gewertet (zählt als Versuch).
 
@@ -159,17 +158,17 @@ Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (
 
 1. Erste korrekte Beantwortung aller Fragen einer Aufgabe ergibt Taskscore `1.0`.
 2. Ein im zweiten Versuch gelöstes Feld trägt bei `p = 0.5` den Feldscore `0.5`.
-3. „Lösung anzeigen" für eine Frage setzt nur deren noch offene Felder auf `0`; bereits korrekt geprüfte Felder und übrige Fragen behalten ihre Scores.
+3. Die Lösung eines Felds setzt nur dieses Feld auf `0`; „Alle Lösungen zeigen“ nur die noch offenen. Bereits korrekt geprüfte Felder behalten ihre Scores.
 4. Drei aufeinanderfolgende perfekte Varianten heben die Check-Quote auf `100 %`, auch nach schwachem Start.
 5. Ein alter schwacher Taskscore verliert mit jeder neuen Variante an Gewicht und fällt nach `N` Varianten aus dem Fenster.
 6. Freies Training eines Session-Checks hebt die Session-Quote und zählt als Session-Aktivität.
 7. Die Lernbereichs-Quote berücksichtigt nur trainierte Checks.
 8. Das Abschluss-Popup zeigt nach jedem Training ein Quotendelta; aufwärts motivierend, abwärts sachlich.
 9. `recall`/`feynman` erzeugen keine Quote und kein Delta **in diesem Training-Quote-Modell**. Beide haben eigene, separate Read-Models und ändern nichts am Training-Quote-Verhalten.
-10. Das automatische Einblenden der Einzellösung nach korrekter Antwort verändert die Wertung nicht.
-11. Eine Frage mit zwei Feldern, eines sofort richtig und eines aufgelöst, ergibt Fragescore `0.5`.
-12. Eine Frage mit zwei Feldern, eines sofort richtig und eines im zweiten Versuch richtig, ergibt Fragescore `0.75`.
-13. Teilfragen bleiben im Taskscore gleich gewichtet, unabhängig von ihrer Feldanzahl.
+10. „Alle Lösungen zeigen“ vor dem ersten Prüfen macht den Durchgang ungewertet; danach wird gewertet.
+11. Zwei Felder, eines sofort richtig und eines aufgelöst, ergeben Taskscore `0.5`.
+12. Zwei Felder, eines sofort richtig und eines im zweiten Versuch richtig, ergeben Taskscore `0.75`.
+13. Jede Eingabe zählt gleich viel, egal ob sie unter einer Teilaufgabe oder in einer Darstellung steht.
 
 ## Recall-Quote (separates, paralleles Read-Model)
 

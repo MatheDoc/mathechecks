@@ -10,7 +10,7 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.matrizenrechnung.shared import (
-    entry_questions, matrix_to_latex, numerical_int, random_matrix,
+    matrix_antwort, matrix_to_latex, numerical_int, random_matrix,
 )
 
 _DIMENSIONEN_BV = [(2, 2), (2, 3), (3, 2), (3, 3)]
@@ -45,10 +45,8 @@ def _bildungsvorschrift_task(rng: random.Random, seen: set) -> Task | None:
         f"Die Matrix $ A = (a_{{ij}}) $ ist eine $ {rows} \\times {cols} $-Matrix mit "
         f"$$ {vorschrift_latex} $$"
     )
-    fragen, antworten = entry_questions(
-        A,
-        question_template="Bestimme die Matrix $ A = {matrix} $.",
-    )
+    fragen = ["Bestimme die Matrix $ A $."]
+    antworten = [matrix_antwort("A", A)]
     return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
 
 

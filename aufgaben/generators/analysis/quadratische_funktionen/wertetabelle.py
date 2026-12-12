@@ -17,27 +17,23 @@ from aufgaben.generators.analysis.quadratische_funktionen.shared import (
     sample_nf_nice,
 )
 
-_CIRCLED = ["①", "②", "③", "④", "⑤"]
 
 
-def _make_wertetabelle_html(
-    x_vals: list[int],
-    y_vals: list[float],
-    hidden_indices: list[int],
-) -> str:
-    header_cells = "".join(f"<td>$ {x} $</td>" for x in x_vals)
-    header = f"<tr><td>$ x $</td>{header_cells}</tr>"
+def _zahl(value: float) -> str:
+    """Zahl als Text für die Tabellenzelle (Dezimalkomma, Minuszeichen U+2212)."""
+    return fmt(value).replace("{,}", ",").replace("-", "\u2212")
 
-    body_cells = []
-    ci = 0
-    for i, y in enumerate(y_vals):
-        if i in hidden_indices:
-            body_cells.append(f"<td>{_CIRCLED[ci]}</td>")
-            ci += 1
-        else:
-            body_cells.append(f"<td>$ {fmt(y)} $</td>")
-    body = f'<tr><td>$ f(x) $</td>{"".join(body_cells)}</tr>'
-    return f'<table class="wertetabelle">\n{header}\n{body}\n</table>'
+
+def _wertetabelle(x_vals: list[int], y_vals: list[float], hidden_indices: list[int]) -> dict:
+    """Wertetabelle als ``visual`` (``tabelle``); die gesuchten f(x) sind Eingaben in der Zelle."""
+    zeile: list = ["$ f(x) $"] + [None if i in hidden_indices else _zahl(y) for i, y in enumerate(y_vals)]
+    spec = {
+        "type": "tabelle",
+        "kopf": ["$ x $"] + [_zahl(x) for x in x_vals],
+        "zeilen": [zeile],
+        "felder": {f"z0s{i + 1}": k for k, i in enumerate(hidden_indices)},
+    }
+    return {"type": "plot", "spec": spec}
 
 
 class GleichungZuTabelleQuadGenerator(TaskGenerator):
@@ -60,23 +56,13 @@ class GleichungZuTabelleQuadGenerator(TaskGenerator):
 
             hidden = sorted(rng.sample(range(5), 3))
             eq = nf_latex(a, b, c)
-            table = _make_wertetabelle_html(x_vals, y_vals, hidden)
-
-            fragen = []
-            antworten = []
-            for ci, idx in enumerate(hidden):
-                fragen.append(f"Wert {_CIRCLED[ci]}")
-                antworten.append(
-                    f"$ f({x_vals[idx]}) = ${numerical_analysis_calc(y_vals[idx])}"
-                )
+            antworten = [numerical_analysis_calc(y_vals[idx]) for idx in hidden]
 
             tasks.append(Task(
-                einleitung=(
-                    f"Gegeben:{display_eq(eq)}"
-                    f"Vervollständige die Wertetabelle.\n\n{table}"
-                ),
-                fragen=fragen,
+                einleitung=f"Gegeben:{display_eq(eq)}Vervollständige die Wertetabelle.",
+                fragen=[""] * len(antworten),
                 antworten=antworten,
+                visual=_wertetabelle(x_vals, y_vals, hidden),
             ))
 
         return tasks

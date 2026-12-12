@@ -1249,17 +1249,7 @@
     color: var(--text-dim);
 }
 
-/* ─── Navigation (Fußzeile der Karte) ─────────────────────── */
-
-.cw-nav {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 var(--dcc-header-body-pad-x);
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-}
+/* ─── Navigation (Fußzeile der Karte, Baustein .check-card__fuss in cards.css) ─── */
 
 .cw-nav__spacer {
     flex: 1 1 auto;

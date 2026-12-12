@@ -82,15 +82,13 @@ class MethodenVierfelderErstellenGenerator(TaskGenerator):
                 + hinweis
                 + "Vervollständige (auf 4 NKS gerundet) die Vier-Felder-Tafel."
             )
-            antworten = [
-                "---" if idx in given_set else numerical_stochastik_calc(slots[idx])
-                for idx in range(1, 9)
-            ]
+            offen = [idx for idx in range(1, 9) if idx not in given_set]
+            antworten = [numerical_stochastik_calc(slots[idx]) for idx in offen]
 
             tasks.append(
                 Task(
                     einleitung=intro,
-                    fragen=["" for _ in range(8)],
+                    fragen=["" for _ in offen],
                     antworten=antworten,
                     visual={
                         "type": "plot",
@@ -98,6 +96,8 @@ class MethodenVierfelderErstellenGenerator(TaskGenerator):
                             "type": "vft",
                             "slots": {str(k): v for k, v in slots.items()},
                             "givenSlots": sorted(given),
+                            # Eingaben direkt in den Zellen: Feld → Index in antworten
+                            "felder": {str(idx): pos for pos, idx in enumerate(offen)},
                         },
                     },
                 )

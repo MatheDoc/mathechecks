@@ -26,6 +26,7 @@ Was ein gutes Arbeitsblatt ausmacht (Diskussion 2026-12-07), als Maßstab für a
 - **Ein Ziel:** Alles dient der Kompetenz des Checks; das Lernziel steht oben.
 - **Erkennbarer Ablauf:** anknüpfen → erarbeiten → üben → kontrollieren.
 - **Ein rundes Gesamtkunstwerk** (oberstes Ziel, 2026-12-10): Jeder Inhalt steht einmal an der Stelle, an der er wirkt. Nichts erscheint zweimal fast gleich nacheinander (Infotext und Überblick, zwei hinführende Aufgaben mit derselben Frage, Szenario und Infotext).
+- **Jede Aufgabe für sich lösbar** (Rückmeldung 2026-12-12): Wer nur die Aufgabe liest, kann sie bearbeiten. Sie nennt selbst, womit sie arbeitet: Funktion mit Term, Bedeutung der Variablen und Einheiten, nötige Umrechnungen (z. B. 1 ME = 1 000 Stück), auch wenn das alles schon im Szenario steht; ein Kurzverweis wie „zur Spielkonsole“ oder „aus dem Szenario“ genügt nicht. Kein Bezug auf frühere Aufgaben des Blatts („wie in Aufgabe 3“). Teilaufgaben derselben Aufgabe dürfen aufeinander aufbauen. Ausnahme: Die Verständnisfrage (5) steht direkt unter dem Szenario und darf sich auf dessen Graphen beziehen.
 - **Schnell ins Arbeiten** (Rückmeldung 2026-12-10): Vor dem Musterbeispiel nur, was zum Verstehen nötig ist; keine Begründungsaufträge, an denen sich die Stunde aufhält. Die Zeit gehört dem selbstständigen Üben.
 - **Steigende Schwierigkeit** (bestätigt nach der Erprobung, 2026-12-10): leichte Verständnis- bzw. Orientierungsfrage zu Beginn (ähnlich der Idee im Warm-Up), dann das Musterbeispiel, dann Aufgaben mit Hilfen (ähnlich dem Mitmachen im Warm-Up), dann eine klassische Aufgabe ohne Hilfe, zum Abschluss Fehler finden und Sternchenaufgabe.
 - **Kognitive Aktivierung statt Beschäftigung:** begründen, Fehler finden, Darstellungen wechseln (Graph ↔ Rechnung ↔ Sprache), Vermutungen prüfen. Keine Lückentexte, die man durch Abschreiben aus dem Text darüber füllt.
@@ -33,7 +34,7 @@ Was ein gutes Arbeitsblatt ausmacht (Diskussion 2026-12-07), als Maßstab für a
 - **Abwechslungsreiche Aufgaben**, keine Reihen gleicher Aufgaben; Operatoren wie im Abitur.
 - **Differenzierung:** Grundanforderung für alle, Sternchenaufgabe für Schnelle.
 - **Selbstkontrolle:** Lösungsblatt und Ankreuzfragen (Abschlusscheck).
-- **Gestaltung:** wenig Text, klare Aufträge, Schreibraum (Karo) dort, wo gerechnet wird, wiederkehrende Elemente sehen auf allen Blättern gleich aus (Szenario grau hinterlegt, Überblick mit Rahmen, Musterbeispiel blau gerahmt, Fehler finden gestrichelt gerahmt, Aufgaben mit dünner Linie über dem Aufgabenkopf, dieselbe Linie zwischen Verständnisfrage und Infotext). Musterbeispiel und Fehler finden sehen bewusst verschieden aus, damit sofort erkennbar ist, was richtig und was fehlerhaft ist. Keine Emojis oder Häkchen, auch wenn das Skript sie verwendet. Tabellen sind überall zentriert (Aufgaben, Musterbeispiel, Fehler finden, Lösungsblatt).
+- **Gestaltung:** wenig Text, klare Aufträge, Schreibraum (Karo) dort, wo gerechnet wird, wiederkehrende Elemente sehen auf allen Blättern gleich aus (Szenario grau hinterlegt, Überblick mit Rahmen, Musterbeispiel blau gerahmt, Fehler finden gestrichelt gerahmt, Aufgaben mit dünner Linie über dem Aufgabenkopf, dieselbe Linie zwischen Verständnisfrage und Infotext; keine Linie zwischen grauem Kasten und Verständnisfrage, weil beide zusammengehören). Musterbeispiel und Fehler finden sehen bewusst verschieden aus, damit sofort erkennbar ist, was richtig und was fehlerhaft ist. Keine Emojis oder Häkchen, auch wenn das Skript sie verwendet. Tabellen sind überall zentriert (Aufgaben, Musterbeispiel, Fehler finden, Lösungsblatt).
 
 ## Gerüst
 
@@ -78,9 +79,12 @@ Der Titel steht in der Einheit, weil `Schlagwort` für Dateinamen und Videotitel
 
 ### Verständnisfrage (5)
 
-- Eine kurze Frage zum Szenario oder zum Thema, die vor dem Infotext zum Nachdenken bringt: Vermutung („Was vermutest du …?“), Einschätzung oder Prüfaussage („Stimmt das?“), am besten zum Ankreuzen. Sehr knapp und schnell lesbar, sie wird oft mündlich im Unterricht besprochen.
-- **Keine Begründungsaufgabe** dazu (Rückmeldung 2026-12-10): Sie hält auf, und die Begründung ist oft schwerer als die Frage. Die Auflösung steht im Lösungsblatt.
-- **Ohne Rechnung und ohne Bild beantwortbar**, das auf dem Blatt noch nicht steht (Gegenbeispiel: „Ein Helm kostet 300 €. Was vermutest du?“ vor jedem Graphen). Gut sind Fragen zum Verlauf oder zur Bedeutung der gegebenen Funktionen („Was bedeutet $p_N(1\,000)=240$?“); den Verlauf darf dann die Frage statt des Szenarios behandeln.
+- **Gehört zum Szenario bzw. Einstieg** (Rückmeldung 2026-12-12): Sie steht direkt unter dem grauen Kasten, ohne Trennlinie, und darf sich auf dessen Graphen und Funktionen beziehen. Zweck: das Szenario verstehen (Bedeutung der Größen, Verlauf, Einheiten) und/oder benötigtes Vorwissen reaktivieren, bevor der Infotext kommt.
+- **Schnell und zügig lösbar**, im Format frei: Ankreuzen, Zuordnen, Ablesen, eine Mini-Rechnung (z. B. einen Funktionswert berechnen und deuten), Vermutung („Was vermutest du …?“), Einschätzung oder Prüfaussage („Stimmt das?“). Sie wird oft mündlich im Unterricht besprochen.
+- **Darf mehr als ein Kreuz sein** (Rückmeldung 2026-12-12): gern mehrere kurze Teile oder Aussagen (z. B. drei bis fünf Prüfaussagen oder eine kleine Zuordnung), solange jeder Teil schnell geht. Die bisherigen Blätter mit nur einer Ankreuzfrage sind eher zu knapp.
+- **Faustregel Umfang** (Rückmeldung 2026-12-12): Grauer Kasten und Verständnisfrage füllen zusammen etwa die erste Seite (Vorbild Produktlebenszyklus 05). Das ist eine Orientierung, keine Pflicht: Bei einem kurzen Szenario oder Einstieg darf auch die Verständnisfrage kurz bleiben und der Infotext noch auf Seite 1 beginnen.
+- **Keine Begründungsaufgabe** dazu (Rückmeldung 2026-12-10): Längere Begründungen oder Texte halten auf, und die Begründung ist oft schwerer als die Frage. Die Auflösung steht im Lösungsblatt.
+- **Ohne Bild beantwortbar**, das auf dem Blatt noch nicht steht (Gegenbeispiel: „Ein Helm kostet 300 €. Was vermutest du?“ vor jedem Graphen). Gut sind Fragen zum Verlauf oder zur Bedeutung der gegebenen Funktionen („Was bedeutet $p_N(1\,000)=240$?“); den Verlauf darf dann die Frage statt des Szenarios behandeln.
 - **Darf wiederholen:** Braucht der Check Vorkenntnisse, reaktiviert die Frage sie niedrigschwellig, gern als Zuordnung (Nullstelle ↔ $f(x)=0$, Maximalstelle ↔ $f'(x)=0$ und $f^{\prime\prime}(x)<0$, Wendestelle ↔ …).
 - Eher allgemein zum Kern des Checks als ein Spezialfall (Beispiel Kennzahlen berechnen: am Bild der Gewinnfunktion, wann $G(x)=0$ und wann $G'(x)=0$ gesucht ist, statt einer Einzelfrage zum Erlös).
 - Wird im Infotext oder im Musterbeispiel aufgelöst. Quelle sind oft die Denkanstöße und Prüfaussagen des Skripts.
@@ -140,7 +144,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 ### Sternchenaufgabe (11)
 
 - Immer eine, deutlich als Zusatz markiert (★). Zusätzliche Schwierigkeit innerhalb des Checks: Sonderfall, Umkehraufgabe, Grenzfall des Modells, Begründung allgemein statt am Zahlenbeispiel. Kein Stoff späterer Checks.
-- Steht für sich: kein Bezug auf frühere Aufgaben des Blatts („wie in Aufgabe 3“); was sie braucht, nennt sie selbst.
+- Steht für sich wie jede Aufgabe (siehe „Didaktische Grundlage“): kein Bezug auf frühere Aufgaben des Blatts; was sie braucht, nennt sie selbst.
 
 ### Abschlusscheck (12)
 

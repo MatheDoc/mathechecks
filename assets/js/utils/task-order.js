@@ -19,6 +19,8 @@ export function shuffleQuestionsInTask(task, seed = "") {
     const antworten = Array.isArray(task?.antworten) ? task.antworten : [];
     const count = Math.min(fragen.length, antworten.length);
     if (count <= 1) return task;
+    // Eingaben in einer Darstellung (visual.spec.felder) verweisen per Index auf antworten.
+    if (task?.visual?.spec?.felder) return task;
 
     const rng = createSeededRng(seed);
     const indices = Array.from({ length: count }, (_, i) => i);

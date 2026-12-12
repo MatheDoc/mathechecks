@@ -1,0 +1,117 @@
+/* ═══ Baumdiagramm mit A und B (task-visuals.js, buildAbBaum) ═══
+   Geladen von shared.css (Website) und _layouts/arbeitsblatt.html (Druck, dort Maße in mm überschrieben).
+   Äste laufen von Knoten zu Knoten; Feld oder Wert steht neben dem Ast (aufsteigend darüber, absteigend
+   darunter). Die Geometrie hängt nur an den Variablen unten; die Steigungen --c1/--c2 sind so gewählt,
+   dass sich Felder, Knoten und Lösungsschilder nicht überdecken:
+     2·dy1 − dy2 ≥ 2·h + 2·g + c2·f + Schildhöhe   (Felder der Äste A→B̄ und Ā→B)
+     2·dy2 ≥ h + Schildhöhe                         (Pfadenden untereinander)
+   Bei geänderten Maßen nachrechnen. */
+
+.ab-baum-rahmen {
+    overflow-x: auto;
+}
+
+.ab-baum {
+    /* Maße: Feldbreite und -höhe, Knotendurchmesser, Luft zwischen Feld und Ast bzw. Knoten */
+    --f: var(--feld-breite, 106px);
+    --h: 42px;
+    --k: 32px;
+    --g: 4px;
+    --luft: 12px;
+    --abstand: 12px;
+    --unten: 14px;
+    /* Steigungen der Äste (dy/dx) der 1. und 2. Stufe */
+    --c1: 0.56;
+    --c2: 0.22;
+    --baum-linie: color-mix(in srgb, currentColor 70%, transparent);
+
+    --dx: calc(var(--f) + var(--k) + var(--luft));
+    --dy1: calc(var(--dx) * var(--c1));
+    --dy2: calc(var(--dx) * var(--c2));
+    /* Abstand Astmitte → Feldkante: halbe Feldbreite mal Steigung plus Luft */
+    --o1: calc(var(--f) * var(--c1) / 2 + var(--g));
+    --o2: calc(var(--f) * var(--c2) / 2 + var(--g));
+    /* Gegebene Werte ohne Rahmen: Abstand nach ungefährer Textbreite (--wb, „0,1234“), daher näher am Ast */
+    --wb: 3.4em;
+    --w1: calc(var(--wb) * var(--c1) / 2 + 2px);
+    --w2: calc(var(--wb) * var(--c2) / 2 + 2px);
+    --x0: 2px;
+    --xA: calc(var(--x0) + var(--dx));
+    --xB: calc(var(--xA) + var(--dx));
+    --xL: calc(var(--xB) + var(--k) / 2 + var(--abstand));
+    --yA: calc(var(--dy2) / 2 + var(--h) + var(--o2));
+    --yR: calc(var(--yA) + var(--dy1));
+    --yN: calc(var(--yA) + 2 * var(--dy1));
+
+    position: relative;
+    width: calc(var(--xL) + var(--f) + 6px);
+    height: calc(var(--yN) + var(--dy2) / 2 + var(--h) + var(--o2) + var(--unten));
+    margin: 0 auto;
+}
+
+.ab-baum > * {
+    position: absolute;
+}
+
+.ab-baum__ast {
+    height: 0;
+    margin-top: -1px;
+    border-top: 2px solid var(--baum-linie);
+    transform-origin: 0 0;
+}
+
+.ab-baum__knoten {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--k);
+    height: var(--k);
+    margin: calc(var(--k) / -2) 0 0 calc(var(--k) / -2);
+    border: 1.5px solid var(--baum-linie);
+    border-radius: 50%;
+    background: var(--card-surface-1, #fff);
+}
+
+.ab-baum__platz {
+    z-index: 2;
+}
+
+/* Gegebener Wert: ohne Rahmen, wie handschriftlich an den Ast geschrieben */
+.ab-baum__wert {
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Pfadende: Text auf Höhe des Feldtexts (Feldinnenabstand) */
+.ab-baum__wert.ab-baum__ende {
+    padding-left: 10px;
+}
+
+/* Leere Kästchen am Ast erklären sich selbst; „Antwort“ in jedem Feld wäre Rauschen */
+.ab-baum .answer-input::placeholder {
+    color: transparent;
+}
+
+/* Schmale Karte: schmalere Felder, kleinere Tinte (senkrecht mittig), steilere Äste, damit die Pfadenden trotz
+   kürzerer Äste genug Abstand haben. Das Mikrofon bleibt, verschwindet aber, sobald im Feld etwas steht
+   (sonst läge es über den Ziffern). */
+@container card-body (max-width: 480px) {
+    .check-card__runtime-task .ab-baum {
+        --feld-breite: 72px;
+        --k: 30px;
+        --luft: 8px;
+        --abstand: 6px;
+        --c1: 0.75;
+        --c2: 0.3;
+    }
+
+    .check-card__runtime-task .ab-baum .answer-input[data-answer-part] {
+        padding: 7px 8px 0;
+        font-size: 1.2rem;
+    }
+
+    .check-card__runtime-task .ab-baum .answer-input:not(:placeholder-shown) + .speech-mic {
+        visibility: hidden;
+    }
+}

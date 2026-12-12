@@ -5,7 +5,7 @@ from aufgaben.core.models import Task
 from aufgaben.core.placeholders import mc
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.matrizenrechnung.shared import (
-    entry_questions, mat_add, mat_sub, mat_mul, matrix_to_latex, random_matrix,
+    matrix_antwort, mat_add, mat_sub, mat_mul, matrix_to_latex, random_matrix,
 )
 
 
@@ -267,18 +267,14 @@ class MatrizengleichungenGenerator(TaskGenerator):
                 mc_answer = mc(mc_options_formatted, correct_idx)
 
                 # Frage 2: Matrix entries
-                entry_fragen, entry_antworten = entry_questions(
-                    X,
-                    question_template="Bestimme $ X = {matrix} $.",
-                )
 
                 fragen = [
                     "Löse die Gleichung nach $ X $ auf.",
-                    entry_fragen[0],
+                    "Bestimme $ X $.",
                 ]
                 antworten = [
                     mc_answer,
-                    entry_antworten[0],
+                    matrix_antwort("X", X),
                 ]
 
                 tasks.append(Task(

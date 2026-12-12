@@ -208,6 +208,10 @@ body {
     border-top: 1px solid var(--ab-linie);
 }
 
+/* Die Verständnisfrage gehört zum Szenario bzw. Einstieg: keine Linie zwischen grauem Kasten und Aufgabe 1 */
+.ab-szenario + .ab-aufgabe { margin-top: 0; }
+.ab-szenario + .ab-aufgabe > h3 { padding-top: 0; border-top: none; }
+
 
 .ab-zusatz > h3::before { content: "★"; color: var(--ab-akzent); }
 
@@ -249,6 +253,8 @@ body {
 /* Diagramm einer Trainingsaufgabe (aufgaben/runtime/task-visuals.js) */
 .ab-training-visual { margin: 2mm 0 3mm; break-inside: avoid; }
 .ab-training-visual .js-plotly-plot, .ab-training-visual > div { max-width: 100%; }
+/* Eingabe in der Darstellung (visual.spec.felder): leere Zelle mit Platz für Handschrift */
+.ab-training-visual .feld-host { display: inline-block; min-width: 20mm; min-height: 7mm; vertical-align: middle; }
 
 /* Schreiblücke im Text: Höhe für Handschrift (Leerblock sitzt auf der Grundlinie und hebt die Zeile an).
    Gegenstück in Formeln: MathJax-Makro \luecke im Layout. */
@@ -367,8 +373,62 @@ body {
 
 /* Trainingsaufgabe: einzelne Teilaufgabe ohne Buchstaben, Antwortzeile mit Lücken */
 .ab-teilaufgaben--einzeln { list-style: none; padding-left: 0; }
+.ab-teilaufgaben--einzeln > li::marker { content: none; }
 .ab-antwortzeile { margin-top: 1.5mm; }
 .ab-antwortzeile .ab-luecke { min-width: 25mm; margin: 0 2mm; }
+
+/* Baumdiagramm mit A und B (aufgaben/runtime/baum.css): Maße für den Druck (ohne Lösungsschilder),
+   leere Felder als Kästchen in Feldgröße */
+.ab-baum {
+    --f: 22mm;
+    --h: 7mm;
+    --k: 8mm;
+    --g: 1mm;
+    --luft: 3mm;
+    --abstand: 3mm;
+    --unten: 0mm;
+    --c1: 0.5;
+    --c2: 0.22;
+    --baum-linie: var(--ab-text);
+    --card-surface-1: #fff;
+}
+.ab-training-visual .ab-baum .feld-host {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: var(--f);
+    min-width: 0;
+    height: var(--h);
+    min-height: 0;
+    padding: 0 2mm;
+    border: 0.3mm solid var(--ab-text);
+    border-radius: 1mm;
+}
+.ab-baum__wert.ab-baum__ende { padding-left: 2mm; }
+
+/* Antwort als Matrix (matrix_eingabe): Lücken bzw. Werte zeilenweise in runden Klammern */
+.matrix-eingabe {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 1mm;
+    padding: 1mm 3mm;
+    vertical-align: middle;
+}
+.matrix-zeile { display: flex; gap: 2mm; }
+.matrix-zeile > * { min-width: 12mm; text-align: center; }
+.ab-antwortzeile .matrix-zeile .ab-luecke { min-width: 14mm; margin: 0; }
+.matrix-eingabe::before,
+.matrix-eingabe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2mm;
+    border: 0.3mm solid var(--ab-text);
+}
+.matrix-eingabe::before { left: 0; border-right: 0; border-radius: 2.5mm 0 0 2.5mm / 50% 0 0 50%; }
+.matrix-eingabe::after { right: 0; border-left: 0; border-radius: 0 2.5mm 2.5mm 0 / 0 50% 50% 0; }
 
 /* Werte in Lösungen von Lückenantworten („x_1 = 7“) etwas absetzen */
 .ab-wert { padding: 0 0.25em; }

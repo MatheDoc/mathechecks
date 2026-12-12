@@ -2,6 +2,7 @@ import random
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
 
+from aufgaben.core.placeholders import numerical_stochastik_calc
 from aufgaben.generators.stochastik.methoden.textbausteine import ABScenarioTemplate
 
 
@@ -159,3 +160,47 @@ def ab_intro(scenario: ABScenarioTemplate) -> str:
         f"<ul><li>$A$: {scenario.event_a}</li>"
         f"<li>$B$: {scenario.event_b}</li></ul>"
     )
+
+
+def baum_slots(case: ABCase) -> dict[int, float]:
+    """Die 10 Werte des Baumdiagramms mit A und B als {Slot-Nr: Wert}.
+
+    1 = P(A), 2 = P(Ā); 3 = P_A(B), 4 = P_A(B̄); 5 = P_Ā(B), 6 = P_Ā(B̄);
+    7 = P(A∩B), 8 = P(A∩B̄), 9 = P(Ā∩B), 10 = P(Ā∩B̄).
+    """
+    return {
+        1: case.p_a,
+        2: case.p_not_a,
+        3: case.p_b_given_a,
+        4: case.p_not_b_given_a,
+        5: case.p_b_given_not_a,
+        6: case.p_not_b_given_not_a,
+        7: case.p_a_and_b,
+        8: case.p_a_and_not_b,
+        9: case.p_not_a_and_b,
+        10: case.p_not_a_and_not_b,
+    }
+
+
+def baum_vervollstaendigen(case: ABCase, given_slots) -> tuple[list[str], list[str], dict]:
+    """Baumdiagramm vervollständigen: Eingaben direkt im Baum (visual.spec.felder).
+
+    Liefert (fragen, antworten, visual); antworten enthält nur die gesuchten Slots,
+    der Arbeitsauftrag steht in der Einleitung.
+    """
+    werte = baum_slots(case)
+    gegeben = sorted(given_slots)
+    offen = [idx for idx in range(1, 11) if idx not in gegeben]
+    antworten = [numerical_stochastik_calc(werte[idx]) for idx in offen]
+    visual = {
+        "type": "plot",
+        "spec": {
+            "type": "ab-tree",
+            "pa": case.p_a,
+            "pba": case.p_b_given_a,
+            "pbna": case.p_b_given_not_a,
+            "givenSlots": gegeben,
+            "felder": {str(idx): pos for pos, idx in enumerate(offen)},
+        },
+    }
+    return [""] * len(offen), antworten, visual

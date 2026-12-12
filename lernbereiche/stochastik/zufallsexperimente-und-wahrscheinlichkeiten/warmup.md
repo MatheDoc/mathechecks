@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: zufallsexperimente-und-wahrscheinlichkeiten
 gebiet: stochastik
-page_css: /assets/css/warmup.css?v=20261210-venn
+page_css: /assets/css/warmup.css?v=20261212-fuss
 permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/warmup.html
 ---
 

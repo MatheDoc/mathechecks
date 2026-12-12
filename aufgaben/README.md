@@ -84,11 +84,11 @@ Sammlungen, die nicht durch einen Generator erzeugt werden, sondern manuell erst
 ```
 
 Static-Einträge liegen als JSON-Dateien im gleichen Verzeichnisschema.  
-Sie werden beim Cleanup **nicht gelöscht**, solange sie in `project_config.json` registriert sind.
+Solange sie in `project_config.json` registriert sind, gelten sie beim Abgleich nicht als verwaist.
 
-### Cleanup-Regel
+### Verwaiste Dateien
 
-Nach einem vollständigen Batch-Lauf (ohne `--filter`) werden alle JSON-Dateien in `exports/json/` gelöscht, die **weder** einem Job-Target **noch** einem Static-Eintrag entsprechen. Das stellt sicher, dass verwaiste Dateien automatisch entfernt werden.
+Nach einem vollständigen Batch-Lauf (ohne `--filter`) meldet die CLI alle JSON-Dateien in `exports/json/`, die **weder** einem Job-Target **noch** einem Static-Eintrag entsprechen (`HINWEIS: … nicht in project_config.json gelistet`). Gelöscht wird nichts automatisch: Gemeldete Dateien von Hand prüfen und entfernen oder als Static-Eintrag registrieren.
 
 ## Bezug zu `checks.json`
 
@@ -130,7 +130,7 @@ python aufgaben/run.py binomial
 python -m aufgaben.cli batch --config aufgaben/project_config.json --filter e2k3
 ```
 
-Bei Verwendung von `--filter` wird kein Cleanup durchgeführt.
+Bei Verwendung von `--filter` entfällt dieser Abgleich.
 
 ### Einzelgenerator
 
@@ -230,16 +230,41 @@ Eigene kompakte Spec-Typen sind gegenüber rohen `"plotly"`-Trace-Arrays bevorzu
 | `economic-curves` | Erlös-, Kosten-, Gewinnfunktion |
 | `polynomial-curves` | Kurven aus `curves[]` mit eigenem `layout` |
 | `linear-function`, `quadratic-function` | wie `polynomial-curves`, aber festes Koordinatensystem $[-8;8]^2$ mit Gitter 1 |
-| `ab-tree` | Baumdiagramm mit zwei Ereignissen: `pa`, `pba`, `pbna`, `givenSlots` (sichtbare Felder) |
+| `ab-tree` | Baumdiagramm mit zwei Ereignissen (vier Pfade) als HTML (`runtime/baum.css`, kein Plotly; Äste von Knoten zu Knoten, Feld bzw. gegebener Wert neben dem Ast): `pa`, `pba`, `pbna`, `givenSlots` (gegebene Werte), `felder` mit Schlüsseln `"1"`–`"10"` (1 $P(A)$, 2 $P(\overline{A})$, 3–6 zweite Stufe von oben, 7–10 Pfadenden von oben); Generator-Helfer `baum_vervollstaendigen` in `stochastik/methoden/shared.py` |
 | `tree-choice` | Auswahl zwischen mehreren Baumdiagrammen: `options[]`, `labels[]` |
-| `baum` | Einzelnes allgemeines Baumdiagramm: `baum` (verschachtelt wie `Baum.to_spec()`, je Knoten `label`, optional `kante` und `ende` als Text) |
+| `baum` | Einzelnes allgemeines Baumdiagramm: `baum` (verschachtelt wie `Baum.to_spec()`, je Knoten `label`, optional `kante` und `ende` als Text); optional `verteilung` (wie `wkt-tabelle`: `ergebnisse`, `x`, `p`) als Verteilungstabelle unter dem Baum, Eingaben über `felder` |
 | `binomial-histogramm-einzeln`, `binomial-histogramm-kumuliert` | Histogramm der Binomialverteilung: `n`, `p` |
 | `verflechtungsdiagramm` | Verflechtungsdiagramm mehrstufiger Produktionsprozesse |
 | `plotly` | Fallback: explizite Trace-Arrays mit x/y-Werten |
-| `vft` | Vier-Felder-Tafel als DOM-Tabelle (kein Plotly) |
+| `vft` | Vier-Felder-Tafel als DOM-Tabelle (kein Plotly): `slots` (Werte, Slot 1–8 wie im Generator-Docstring), `givenSlots` (gegeben), `felder` (Eingabe in der Zelle, siehe unten) |
 | `venn` | Venn-Diagramm mit Ereignissen $A$, $B$ in $X$; `markiert` = Liste der markierten Teilflächen `a` ($A\cap\overline{B}$), `ab` ($A\cap B$), `b` ($\overline{A}\cap B$), `n` ($\overline{A}\cap\overline{B}$); Builder `assets/js/visuals/venn.js` (ohne Hover, verrät keine Lösung) |
-| `wkt-tabelle` | Diskrete Wahrscheinlichkeitsverteilung (x-Zeile + P-Zeile, `null` = leere Zelle) |
-| `tabelle` | Allgemeine Datentabelle: `kopf` (Kopfzeile) und `zeilen` (Liste von Zeilen); mehrere Blöcke untereinander über `bloecke: [{kopf, zeilen}, …]` (z. B. Kosten je ME, ein Block je Produktionsstufe). Schmale Spalten, daher nur für kurze Werte |
+| `wkt-tabelle` | Diskrete Wahrscheinlichkeitsverteilung (x-Zeile + P-Zeile, `null` = leere Zelle); optional `ergebnisse` (Kopfzeile „Ergebnis“ in Worten) und `felder` mit Schlüsseln `x<Spalte>`/`p<Spalte>` (ab 0) |
+| `tabelle` | Allgemeine Datentabelle: `kopf` (Kopfzeile) und `zeilen` (Liste von Zeilen); mehrere Blöcke untereinander über `bloecke: [{kopf, zeilen}, …]` (z. B. Kosten je ME, ein Block je Produktionsstufe). Texte dürfen LaTeX in `$…$` enthalten, Zahlen als Zahl oder Text. Schmale Spalten, daher nur für kurze Werte; `breit: true` für lange Werte wie Geldbeträge (Spalten nach Inhalt, breitere Eingabefelder, z. B. Tilgungsplan). `felder` mit Schlüsseln `z<Zeile>s<Spalte>` (Datenzeilen über alle Blöcke ab 0 gezählt, Spalte ab 0), Zelle `null` |
+
+### Eingaben in der Darstellung (`visual.spec.felder`)
+
+Eingabefelder können statt unter einer Teilaufgabe direkt in der Darstellung stehen, etwa in den Zellen einer Vier-Felder-Tafel. `felder` ordnet einem Feld der Darstellung den Index einer Antwort in `antworten` zu:
+
+```json
+"fragen": ["", "", ""],
+"antworten": ["{1:NUMERICAL:=0,3658:0,0001}", "{1:NUMERICAL:=0,2394:0,0001}", "{1:NUMERICAL:=0,6200:0,0001}"],
+"visual": {"type": "plot", "spec": {"type": "vft", "slots": {…}, "givenSlots": [2, 4, 6], "felder": {"1": 0, "3": 1, "5": 2}}}
+```
+
+- Die Darstellung setzt an jedes zugeordnete Feld einen Platz `<span class="feld-host" data-feld="…">`; `runtime/task-render.js` hängt dort die Eingabe ein. Antworten ohne Zuordnung erscheinen wie bisher als Teilaufgabe mit `fragen[i]`; Teilaufgaben und Darstellungsfelder lassen sich mischen.
+- Keine Platzhalter (`---`) für gegebene Werte: `antworten` enthält nur die gesuchten Werte.
+- Aufgaben mit `felder` werden nie gemischt (`questionOrder: shuffle` greift nicht), weil `felder` per Index verweist.
+- Bisher unterstützt: `vft` (Felder 1–8), `ab-tree` (Felder 1–10), `wkt-tabelle` und `baum` mit `verteilung` (Felder `x0`, `p0`, `x1` …), `tabelle` (Felder `z0s1` …; Wertetabellen, Tilgungsplan). Weitere Darstellungen bekommen ihre Plätze nach demselben Muster.
+- Tabellen in Aufgaben haben gleich breite Spalten (mit Eingaben so breit wie ein Feld; `breit`: erste Spalte schmal) und sind nur so breit wie ihre Spalten.
+- Eine Aufgabe mit Eingaben in der Darstellung wird einspaltig angezeigt; verbleibende Teilaufgaben stehen unter der Darstellung (die Darstellung braucht die Breite).
+- Steht eine Größe nicht als Zelle in der Darstellung (z. B. gefragt ist die Auszahlung, die Tabelle zeigt den Gewinn `20-e`), bleibt sie Teilaufgabe.
+- Den Arbeitsauftrag für die Felder trägt die Einleitung (z. B. „Ergänze die fehlende Wahrscheinlichkeit in der Tabelle.“), `fragen[i]` bleibt für diese Antworten leer.
+
+Jede Eingabe zählt in der Quote gleich viel, egal wo sie steht (`docs/plattform/quoten.md`).
+
+### Matrizen als Antwort (`matrix_eingabe`)
+
+Ist eine Matrix oder ein Vektor gesucht, stehen die Felder als Matrix in Klammern in der Teilaufgabe, nicht als Buchstabenliste `a=`, `b=` …: `matrix_eingabe(name, zellen)` aus `core/placeholders.py` (in der Linearen Algebra über `matrix_antwort` bzw. `antwort_matrix`). Die Teilaufgabe nennt nur die Matrix („Berechne $ A \cdot B $.“), die Antwort zeigt `name =` und die Felder zeilenweise. So bleiben Teilaufgaben-Reihenfolge und mehrere Matrizen je Aufgabe erhalten. Auf schmalen Karten werden Matrizen ab drei Spalten mit schmaleren Feldern gezeigt; Einträge dort höchstens dreistellig halten.
 
 Neue Diagrammtypen erhalten einen eigenen Branch in `runtime/task-visuals.js` (`renderVisual` bzw. `buildPlotlyFigure` → `else if (specType === '...')`). Tabellendaten nie als HTML in `einleitung` hartcodieren, sondern als `visual` mit passendem `spec.type` übergeben.
 

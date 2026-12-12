@@ -10,8 +10,11 @@ Umbau schrittweise im bestehenden System, kein Neubau (Reihenfolge siehe unten).
 
 - **Eingaben sitzen dort, wo der Wert hingehört,** nicht pauschal als Antwortzeile unter der Frage. Also im Punkt $H(\_\,|\,\_)$, an den Ästen eines Baumdiagramms, in den Feldern einer Vier-Felder-Tafel, in einer Wertetabelle.
 - **Schülereingaben in Tinte:** Handschrift (Caveat), Füllerblau. Das gilt auch für Kreuze bei Multiple Choice und für frei geschriebenen Text (Recall, Feynman, Notizen).
-- **Korrektur am Feld:** Das Eingabefeld ist ein klassischer Kasten. Nach dem Prüfen wird er grün (richtig) oder rot (falsch), ein Lösungsfeld bekommt einen grün gestrichelten Rand. Kein Kringel, kein separates Korrekturfeld.
-- **Aufdecken an Ort und Stelle:** Antippen füllt genau die Stelle, die vorher als Platzhalter da war. Keine zusätzliche Zeile, kein Einblenden an anderer Stelle.
+- **Korrektur am Feld:** Das Eingabefeld ist ein klassischer Kasten. Nach dem Prüfen wird er grün (richtig) oder rot (falsch). Kein Kringel, kein separates Korrekturfeld.
+- **Lösung als Schild am Feld (2026-12-12, Variante L2 in `tabellen.html`):** Die eigene, auch falsche Eingabe wird nie überschrieben. Die Lösung hängt als kleines grünes Schild über dem unteren Feldrand, ohne freigehaltene Zeile und ohne Nachbarn zu verdecken. Das Schild ist höchstens so breit wie das Feld und bricht sonst um. Bei Auswahlfeldern (lange Texte) steht es unter dem Feld im Fluss, damit es keine nächste Teilaufgabe überdeckt. Die Prüfzeile zeigt keine Zählung („2 von 5 richtig“), das sieht man an den Feldern; sie nennt nur, wenn Lösungen eingeblendet und nicht gewertet sind.
+- **Prüfen (2026-12-12, Variante P1):** ein Knopf „Prüfen“ (und Enter) prüft alle ausgefüllten, offenen Felder; leere bleiben neutral. So lassen sich Zwischenergebnisse einzeln prüfen, ohne Haken an jedem Feld. Ein Versuch zählt nur bei neuem Wert.
+- **Ein Symbol im Feld je nach Zustand (2026-12-12, M1):** offen = Mikrofon, falsch geprüft = Auge (Lösung dieses Felds), fertig = nichts. Mikrofon und Auge brauchen so denselben Platz.
+- **Aufdecken an Ort und Stelle (Warm-up, Skript):** Antippen füllt genau die Stelle, die vorher als Platzhalter da war. Keine zusätzliche Zeile, kein Einblenden an anderer Stelle.
 
 ### Ruhe beim Klicken
 
@@ -25,7 +28,8 @@ Umbau schrittweise im bestehenden System, kein Neubau (Reihenfolge siehe unten).
 - Allgemein weg damit: Verläufe, Leuchtflecken, Glas-/Blur-Flächen, Schattenstapel, schräge Stempel, Emojis als Symbole.
 - **Keine gelben Textmarkierungen** im Skript. Keine Klebestreifen oder andere Heft-Dekoration.
 - **Werkzeugleiste rechts wie bisher.** Die Werkzeuge (Rechner, Notizen, Tipps, Beispiel, KI) öffnen ein Beiblatt, dessen Breite man ziehen kann.
-- **Prüfen und „Lösung zeigen“ stehen in einer Aktionszeile direkt unter der Aufgabe,** nicht in einer festen Fußleiste.
+- **Kartenfuß für die Aktionen (2026-12-12):** ein Baustein `.check-card__fuss` (links Nebenaktion, Mitte Status, rechts Hauptknopf), fest unter dem scrollenden Kartenkörper. Training: „Alle Lösungen zeigen · Status · Prüfen“; Warm-Up: „Zurück · Weiter“; Test, Recall, Feynman folgen. Nicht gemeint ist eine Leiste am Bildschirmrand (siehe Verworfen).
+- **Tabellen „Linien“ (2026-12-12, Variante A in `tabellen.html`), systemweit:** keine Grauflächen (auch nicht in den Zellen), feine Linien, Kopf nur über Schrift und eine kräftigere Linie, Summenzeile und -spalte der Vier-Felder-Tafel mit 2 px abgesetzt. Tabellen in Aufgaben (Vier-Felder-Tafel, Verteilung, Wertetabelle, Tilgungsplan u. a.) haben gleich breite Spalten und sind nur so breit wie ihre Spalten, mittig statt auf volle Breite gestreckt; Kopfzellen brechen um (entschieden 2026-12-12). Skript-Tabellen bleiben variabel.
 - **Test zentriert** (eine Spalte).
 - **Alles Wiederkehrende ist zentral definiert und überall gleich:** Knöpfe (Haupt, normal, still, klein), Abstände, Radien, Hover, Fokus, Übergänge, Schriftgrößen. Keine modulspezifischen Varianten derselben Sache.
 
@@ -47,7 +51,8 @@ Umbau schrittweise im bestehenden System, kein Neubau (Reihenfolge siehe unten).
 - Variante C „Lernpfad, taktil“ (zu viel).
 - Das volle Heft-Design mit Kästchenpapier, Registerreitern, Stempeln, Karteikarten-Optik und Handschrift für Hinweise. Es wirkt auf Dauer kulissenhaft, kann bei Oberstufenschülern schulbuchhaft wirken, und jedes Widget müsste das Heft-Bild mittragen.
 - Rote Kringel als Korrekturzeichen. Stattdessen der Kasten.
-- Feste Fußleiste für Prüfen und Weiter.
+- Feste Fußleiste am Bildschirmrand für Prüfen und Weiter (der Kartenfuß ist etwas anderes, siehe oben).
+- Lösung im Feld statt der eigenen Eingabe (überschreibt die falsche Eingabe), Lösungszeile unter jedem Feld (kostet Höhe), Haken an jedem Feld (zu voll in Tabellen).
 
 ## Bestandsaufnahme Live-CSS (2026-12-10)
 
@@ -73,7 +78,7 @@ Fazit: Die Token-Basis trägt einen schrittweisen Umbau. Aufwändig sind die vie
 
 1. **Tokens ergänzen:** Skalen für Radius, Abstand, Schrift, Schatten und Übergang; Tokens für Tinte, Richtig und Falsch. Feste Farbwerte auf Tokens umstellen und die `html.light .xyz`-Regeln in Tokens überführen. Danach ist ein dritter Modus (Tafel) nur noch ein weiterer Token-Satz.
 2. **Grundbausteine:** eine Knopf-Komponente mit den Varianten Haupt, normal, still und klein, statt 43 Klassen. Dazu Karte ohne Akzentkante, Kopfzeile, Überzeile mit Nummernfeld, Aktionszeile.
-3. **Eingabefeld mit Korrektur:** eine Komponente für Tinte und Kasten (neutral, richtig, falsch, Lösung), einsetzbar überall in der Aufgabe, auch in SVG-Grafiken (Baumdiagramm) und Tabellen (Vier-Felder-Tafel).
+3. **Eingabefeld mit Korrektur** (im Training vorgezogen und umgesetzt am 2026-12-12: Tinte, Kasten grün/rot, Lösungsschild, Auge/Mikrofon je Zustand, feste Breite, Prüfzeile als Kartenfuß, Eingaben in der Vier-Felder-Tafel, Tabellen „Linien“; Feldbaustein in `aufgaben/runtime/task-render.css`, Kartenfuß in `cards.css`, Tokens `--ink`/`--font-ink` in `shared.css`. Seitdem auch Verteilungstabelle, Wertetabellen, Tilgungsplan, Matrizen (Felder in Klammern statt a=, b=), Standardbaum mit A und B (HTML, durchgehende Äste, Feld neben dem Ast: aufsteigend darüber, absteigend darunter; gegebene Werte ohne Rahmen nah am Ast, Pfadenden rechts neben dem Knoten; komplexe Bäume bleiben ohne Felder). Offen: Recall/Feynman in Tinte, Test und Recall/Feynman auf den Kartenfuß): eine Komponente für Tinte und Kasten (neutral, richtig, falsch, Lösung), einsetzbar überall in der Aufgabe, auch in SVG-Grafiken (Baumdiagramm) und Tabellen (Vier-Felder-Tafel).
 4. **Ruhe beim Klicken:** reservierte Slots für Rückmeldung und Hinweise, und Aufdecken als Baustein mit Platzhalter. Die `hidden`-Stellen in Recall, Warm-up, Test und `task-render.js` umstellen.
 5. **Fortschritt im Modul** vereinheitlichen, sobald entschieden.
 6. **Bildschirme:** Abschluss im Player, Lernbereichsseite, Rest.

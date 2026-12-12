@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: tilgungsrechnung
 gebiet: finanzmathematik
-page_css: /assets/css/warmup.css?v=20261210-venn
+page_css: /assets/css/warmup.css?v=20261212-fuss
 permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/warmup.html
 ---
 

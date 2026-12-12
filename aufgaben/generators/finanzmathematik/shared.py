@@ -108,12 +108,6 @@ def g_n(value: int, symbol: str = "n") -> str:
     return f"${symbol} = {value}$"
 
 
-def tabelle_html(kopf: tuple[str, ...] | list[str], zeilen: list[list[str]]) -> str:
-    header = "    <tr>" + "".join(f"<th>{cell}</th>" for cell in kopf) + "</tr>"
-    rows = "\n".join("    <tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in zeilen)
-    return f"<table class=\"TabelleEinleitung\">\n{header}\n{rows}\n</table>"
-
-
 def zeitpunkt_phrase(rng: random.Random, vorschuessig: bool) -> str:
     if vorschuessig:
         return rng.choice(("jeweils zu Beginn eines Jahres", "jeweils am Jahresanfang", "vorschüssig"))
@@ -249,20 +243,37 @@ def tilgungsplan(k0: float, p: float, a: float, n: int) -> list[PlanZeile]:
     return zeilen
 
 
-def plan_zeile_html(zeile: PlanZeile, verborgen: set[str] | None = None) -> list[str]:
-    verborgen = verborgen or set()
+PLAN_SPALTEN = ("rk_anfang", "zinsen", "tilgung", "annuitaet", "rk_ende")  # Spalten 1–5 (0 = Jahr)
 
-    def cell(name: str, value: float) -> str:
-        return "?" if name in verborgen else geld(value, cents=True)
 
-    return [
-        str(zeile.jahr),
-        cell("rk_anfang", zeile.rk_anfang),
-        cell("zinsen", zeile.zinsen),
-        cell("tilgung", zeile.tilgung),
-        cell("annuitaet", zeile.annuitaet),
-        cell("rk_ende", zeile.rk_ende),
-    ]
+def tilgungsplan_visual(
+    zeilen: list[tuple[PlanZeile, set[str]]],
+    antwort,
+    auslassung: bool = False,
+) -> tuple[dict, list[str]]:
+    """Tilgungsplan als ``visual`` (``tabelle``, breit) mit Eingaben in den offenen Zellen.
+
+    ``zeilen``: (Planzeile, offene Spalten aus ``PLAN_SPALTEN``). ``antwort(zeile, spalte)`` liefert den
+    Cloze-Text einer offenen Zelle. Gibt das Visual und die Antworten (zeilenweise, links nach rechts) zurück.
+    ``auslassung`` hängt eine Zeile „…“ an (der Plan geht weiter).
+    """
+    werte: list[list] = []
+    felder: dict[str, int] = {}
+    antworten: list[str] = []
+    for z, (zeile, offen) in enumerate(zeilen):
+        reihe: list = [str(zeile.jahr)]
+        for s, name in enumerate(PLAN_SPALTEN, start=1):
+            if name in offen:
+                felder[f"z{z}s{s}"] = len(antworten)
+                antworten.append(antwort(zeile, name))
+                reihe.append(None)
+            else:
+                reihe.append(geld(getattr(zeile, name), cents=True))
+        werte.append(reihe)
+    if auslassung:
+        werte.append(["…"] * 6)
+    spec = {"type": "tabelle", "breit": True, "kopf": list(TABELLEN_KOPF_TILGUNGSPLAN), "zeilen": werte, "felder": felder}
+    return {"type": "plot", "spec": spec}, antworten
 
 
 # ---------------------------------------------------------------------------

@@ -17,38 +17,9 @@ Insgesamt 36 eindeutige Kombinationen (ungeordnete Paare).
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical_stochastik_calc
 from aufgaben.generators.base import TaskGenerator
-from aufgaben.generators.stochastik.methoden.shared import ABCase, ab_intro, sample_ab_case_independent
+from aufgaben.generators.stochastik.methoden.shared import ab_intro, baum_vervollstaendigen, sample_ab_case_independent
 from aufgaben.generators.stochastik.methoden.textbausteine import SCENARIOS
-
-
-def _slot_probabilities(case: ABCase) -> dict[int, float]:
-    return {
-        1: case.p_a,
-        2: case.p_not_a,
-        3: case.p_b_given_a,
-        4: case.p_not_b_given_a,
-        5: case.p_b_given_not_a,
-        6: case.p_not_b_given_not_a,
-        7: case.p_a_and_b,
-        8: case.p_a_and_not_b,
-        9: case.p_not_a_and_b,
-        10: case.p_not_a_and_not_b,
-    }
-
-
-def _build_tree_visual(case: ABCase, given_slots: list[int]) -> dict:
-    return {
-        "type": "plot",
-        "spec": {
-            "type": "ab-tree",
-            "pa": case.p_a,
-            "pba": case.p_b_given_a,
-            "pbna": case.p_b_given_not_a,
-            "givenSlots": sorted(given_slots),
-        },
-    }
 
 
 # ---------------------------------------------------------------------------
@@ -100,7 +71,6 @@ class MethodenBaumdiagrammErstellenMitUnabhGenerator(TaskGenerator):
         for index in range(count):
             scenario = SCENARIOS[index % len(SCENARIOS)]
             case = sample_ab_case_independent(rng=rng, scenario=scenario)
-            slot_probs = _slot_probabilities(case)
 
             given_slots = rng.choice(_PATTERNS)
 
@@ -113,23 +83,17 @@ class MethodenBaumdiagrammErstellenMitUnabhGenerator(TaskGenerator):
             intro = (
                 ab_intro(scenario)
                 + independence_clause
-                + "Vervollständige das Baumdiagramm (auf 4 NKS gerundet)."
+                + " Vervollständige das Baumdiagramm (auf 4 NKS gerundet)."
             )
 
-            fragen = ["" for _ in range(10)]
-            antworten = [
-                "---"
-                if idx in given_slots
-                else numerical_stochastik_calc(slot_probs[idx])
-                for idx in range(1, 11)
-            ]
+            fragen, antworten, visual = baum_vervollstaendigen(case, given_slots)
 
             tasks.append(
                 Task(
                     einleitung=intro,
                     fragen=fragen,
                     antworten=antworten,
-                    visual=_build_tree_visual(case, list(given_slots)),
+                    visual=visual,
                 )
             )
 

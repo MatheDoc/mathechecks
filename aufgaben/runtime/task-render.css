@@ -55,6 +55,12 @@
     max-width: 100% !important;
 }
 
+/* Einzelnes Baumdiagramm (visual baum): begrenzte Breite, mittig */
+:is(.task, .check-card__runtime-task) .baum-einzeln {
+    max-width: 560px;
+    margin-inline: auto;
+}
+
 /* Baumwahl (visual tree-choice): vier kleine Bäume A–D im 2×2-Raster */
 .tree-choice {
     display: grid;
@@ -96,13 +102,13 @@
     touch-action: pan-y !important;
 }
 
+/* Tabellenstil „Linien“ wie global (shared.css); hier zusätzlich für die Vorschau ohne shared.css */
 .task table,
 .check-card__runtime-task table {
-    --task-table-bg: #fff;
-    --task-table-bg-muted: rgba(55, 68, 82, 0.08);
-    --task-table-vft-bg-muted: rgba(55, 68, 82, 0.12);
+    --task-table-bg: transparent;
     --task-table-border: #dfe5f1;
-    --task-table-border-strong: #1f2430;
+    --task-table-head-line: rgba(31, 36, 48, 0.3);
+    --task-table-border-strong: rgba(31, 36, 48, 0.55);
     --task-table-text: #3d4452;
     --task-table-heading: #1f2430;
     --task-table-cell-padding: 10px 12px;
@@ -112,19 +118,17 @@
     border-spacing: 0;
     background: var(--task-table-bg);
     border: 1px solid var(--task-table-border);
-    border-radius: 14px;
+    border-radius: 10px;
     color: var(--task-table-text);
     margin: 16px 0 20px;
     overflow: hidden;
 }
 
-/* Auf der Plattform: gleiche Surface-Tokens wie Markdown-Tabellen (shared.css). */
+/* Auf der Plattform: Tokens wie die globalen Tabellen (shared.css). */
 .check-card__runtime-task table {
-    --task-table-bg: var(--surface, rgba(255, 255, 255, 0.04));
-    --task-table-bg-muted: color-mix(in srgb, var(--surface-hi, rgba(0, 0, 0, 0.06)) 42%, var(--surface, rgba(255, 255, 255, 0.04)));
-    --task-table-vft-bg-muted: color-mix(in srgb, var(--surface-hi, rgba(0, 0, 0, 0.06)) 54%, var(--surface, rgba(255, 255, 255, 0.04)));
     --task-table-border: var(--border, #dfe5f1);
-    --task-table-border-strong: color-mix(in srgb, var(--task-table-heading) 36%, var(--task-table-border));
+    --task-table-head-line: color-mix(in srgb, var(--text, #1a1a2e) 30%, transparent);
+    --task-table-border-strong: color-mix(in srgb, var(--text, #1a1a2e) 55%, transparent);
     --task-table-text: var(--text-body, #3d4452);
     --task-table-heading: var(--text, #1a1a2e);
 }
@@ -132,8 +136,6 @@
 .task .table-scroll>table.vft-table,
 .check-card__runtime-task .table-scroll>table.vft-table {
     --task-table-col-width: 6.5rem;
-    width: max-content;
-    min-width: 0;
 }
 
 .task .table-scroll>table.vft-table>colgroup>col,
@@ -147,6 +149,34 @@
     --task-table-col-width: 4rem;
 }
 
+/* Tabelle mit Eingaben (visual.spec.felder): unten Platz, damit der Scrollbereich die Lösungsschilder
+   der letzten Zeile nicht abschneidet; Spalten so breit wie ein Feld samt Zellrand */
+.task .table-scroll:has(.feld-host),
+.check-card__runtime-task .table-scroll:has(.feld-host) {
+    padding-bottom: 12px;
+}
+
+/* Spaltenbreite bei Eingaben; Schilder dürfen über den Tabellenrand ragen (Zellen sind transparent) */
+.task .table-scroll>table:has(.feld-host),
+.check-card__runtime-task .table-scroll>table:has(.feld-host) {
+    --task-table-col-width: calc(var(--feld-breite, 106px) + 26px);
+    overflow: visible;
+}
+
+/* Breite Tabelle (spec.breit, z. B. Tilgungsplan): breitere Felder für Geldbeträge, gleich breite Spalten,
+   nur die erste (z. B. Jahr) schmal */
+.task .table-scroll>table.daten-tabelle--breit,
+.check-card__runtime-task .table-scroll>table.daten-tabelle--breit {
+    --feld-breite: 148px;
+    --task-table-cell-padding: 8px;
+    --task-table-col-width: calc(var(--feld-breite) + 18px);
+}
+
+.task .table-scroll>table.daten-tabelle--breit>colgroup>col:first-child,
+.check-card__runtime-task .table-scroll>table.daten-tabelle--breit>colgroup>col:first-child {
+    width: 4rem;
+}
+
 .task .table-scroll,
 .check-card__runtime-task .table-scroll {
     display: block;
@@ -158,11 +188,13 @@
     overscroll-behavior-x: contain;
 }
 
+/* Tabellen der Aufgaben: feste, gleiche Spaltenbreite (colgroup aus ensureEqualColumns), Tabelle so breit
+   wie ihre Spalten und mittig, nicht auf die volle Breite gestreckt */
 .task .table-scroll>table,
 .check-card__runtime-task .table-scroll>table {
     --task-table-col-width: 7rem;
     width: max-content;
-    min-width: 100%;
+    min-width: 0;
     table-layout: fixed;
     margin: 0 auto;
 }
@@ -172,11 +204,19 @@
     width: var(--task-table-col-width, 7rem);
 }
 
-.task .table-scroll th,
+/* Werte brechen nicht um; Kopfzellen schon (z. B. lange Ergebnisnamen bei fester Spaltenbreite),
+   gegen die globale Regel .table-scroll th (shared.css) */
 .task .table-scroll td,
-.check-card__runtime-task .table-scroll th,
 .check-card__runtime-task .table-scroll td {
     white-space: nowrap;
+}
+
+.task .table-scroll th,
+.check-card__runtime-task .table-scroll th,
+.page-skript-md .mod-content .check-card__runtime-task .table-scroll th {
+    white-space: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 .task th,
@@ -212,7 +252,11 @@
 .check-card__runtime-task tbody th {
     font-weight: 700;
     color: var(--task-table-heading);
-    background: var(--task-table-bg-muted);
+}
+
+.task thead th,
+.check-card__runtime-task thead th {
+    border-bottom: 1.5px solid var(--task-table-head-line);
 }
 
 .task tbody tr:last-child>*,
@@ -220,23 +264,25 @@
     border-bottom: 0;
 }
 
-.task .vft-table thead th,
 .task .vft-table tbody>tr> :first-child,
-.check-card__runtime-task .vft-table thead th,
 .check-card__runtime-task .vft-table tbody>tr> :first-child {
-    background: var(--task-table-vft-bg-muted);
     color: var(--task-table-heading);
     font-weight: 700;
 }
 
+.task .vft-table thead th,
+.check-card__runtime-task .vft-table thead th {
+    border-bottom: 1px solid var(--task-table-border);
+}
+
 .task .vft-table tbody>tr:last-child>*,
 .check-card__runtime-task .vft-table tbody>tr:last-child>* {
-    border-top: 1.5px solid var(--task-table-border-strong);
+    border-top: 2px solid var(--task-table-border-strong);
 }
 
 .task .vft-table tr> :last-child,
 .check-card__runtime-task .vft-table tr> :last-child {
-    border-left: 1.5px solid var(--task-table-border-strong);
+    border-left: 2px solid var(--task-table-border-strong);
 }
 
 .task .intro ul,
@@ -334,10 +380,6 @@
     line-height: 1.55;
 }
 
-.task .solution-line {
-    display: block;
-}
-
 .task .answer-preview,
 .check-card__runtime-task .answer-preview,
 .task .answer-preview-line,
@@ -353,258 +395,60 @@
     display: block;
 }
 
-.task .answer-preview-line + .answer-preview-line,
-.task .solution-line + .solution-line {
+.task .answer-preview-line + .answer-preview-line {
     margin-top: 4px;
 }
 
-.task .answer-preview-line.answer-preview-line--spaced,
-.task .solution-line.solution-line--spaced {
+.task .answer-preview-line.answer-preview-line--spaced {
     margin-top: 10px;
 }
 
-.task,
-.check-card__runtime-task {
-    --mc-answer-field-width: 104px;
-    --mc-answer-field-radius: 10px;
-    --mc-answer-placeholder-color: var(--field-placeholder, color-mix(in srgb, var(--text-muted, #6b7280) 78%, var(--text, #253043) 22%));
-    --mc-answer-placeholder-opacity: .78;
-}
-
-.task {
-    --mc-answer-field-padding: 6px 8px;
-    --mc-answer-field-font-size: 0.95em;
-    --mc-answer-field-line-height: 1.3;
-    --mc-answer-field-min-height: 32px;
-}
-
-.check-card__runtime-task {
-    --mc-answer-field-padding: 10px 14px;
-    --mc-answer-field-font-size: .88rem;
-    --mc-answer-field-line-height: 1.35;
-    --mc-answer-field-min-height: 42px;
-}
-
-.task .answer-input,
-.task .answer-select {
-    min-width: 0;
-    width: min(var(--mc-answer-field-width), 100%);
-    max-width: 100%;
-    padding: var(--mc-answer-field-padding);
-    font-family: inherit;
-    font-size: var(--mc-answer-field-font-size);
-    line-height: var(--mc-answer-field-line-height);
-    min-height: var(--mc-answer-field-min-height);
-    border: 1px solid #cfd6e4;
-    border-radius: var(--mc-answer-field-radius);
-    background: #fff;
-    box-sizing: border-box;
-}
-
-.task .answer-input::placeholder {
-    color: var(--mc-answer-placeholder-color);
-    font-weight: 400;
-    opacity: var(--mc-answer-placeholder-opacity);
-}
-
-.task .answer-select {
-    cursor: pointer;
-}
-
-.task textarea.answer-input,
-.task textarea.answer-numopt-input,
-.check-card__runtime-task textarea.answer-input,
-.check-card__runtime-task textarea.answer-numopt-input {
-    resize: none;
-}
-
-.task .answer-input.is-correct,
-.task .answer-select.is-correct {
-    border-color: #4eaf68;
-    background: #f1fbf3;
-}
-
-.task .select2-container .select2-selection.is-correct {
-    border-color: #4eaf68;
-    background: #f1fbf3;
-}
-
-.task .answer-input.is-incorrect,
-.task .answer-select.is-incorrect {
-    border-color: #d65c5c;
-    background: #fff4f4;
-}
-
-.task .select2-container .select2-selection.is-incorrect {
-    border-color: #d65c5c;
-    background: #fff4f4;
-}
-
-.task .answer-field-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    width: fit-content;
-    vertical-align: middle;
-    white-space: nowrap;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.task .answer-field-group.answer-field-group--input,
-.check-card__runtime-task .answer-field-group.answer-field-group--input {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    width: fit-content;
-    max-width: fit-content;
-}
-
-.task .answer-field-group.answer-field-group--input .answer-input,
-.check-card__runtime-task .answer-field-group.answer-field-group--input .answer-input {
-    width: var(--mc-answer-field-width);
-    flex: 0 0 auto;
-}
-
-.task .answer-preview .answer-field-group.answer-field-group--select2,
-.check-card__runtime-task .answer-preview .answer-field-group.answer-field-group--select2 {
+/* Auswahlfeld (Select2): Maße und Rand wie die Textfelder */
+:is(.task, .check-card__runtime-task) .answer-preview .answer-field-group--select2 {
     width: auto;
     max-width: 100%;
     min-width: 0;
 }
 
-.task .answer-field-group .answer-input,
-.task .answer-field-group .answer-select {
-    vertical-align: middle;
-}
-
-/* NUMERICAL_OPT: input + "existiert nicht" checkbox */
-.task .answer-numopt-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    vertical-align: middle;
-}
-
-.task .answer-numopt-input {
-    min-width: 0;
-    width: var(--mc-answer-field-width);
-    max-width: 100%;
-    padding: var(--mc-answer-field-padding);
-    font-family: inherit;
-    font-size: var(--mc-answer-field-font-size);
-    line-height: var(--mc-answer-field-line-height);
-    min-height: var(--mc-answer-field-min-height);
-    border: 1px solid #cfd6e4;
-    border-radius: var(--mc-answer-field-radius);
-    background: #fff;
-    box-sizing: border-box;
-}
-
-.task .answer-numopt-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 0.85em;
-    color: #666;
-    cursor: pointer;
-    user-select: none;
-    white-space: nowrap;
-}
-
-.task .answer-numopt-none {
-    cursor: pointer;
-}
-
-.task .answer-numopt-input:disabled {
-    opacity: 0.45;
-    background: #f3f3f3;
-}
-
-.task .answer-numopt-group.is-correct .answer-numopt-input,
-.task .answer-numopt-group.is-correct .answer-numopt-input:disabled {
-    border-color: #4eaf68;
-    background: #f1fbf3;
-    opacity: 1;
-}
-
-.task .answer-numopt-group.is-correct .answer-numopt-label {
-    color: #4eaf68;
-}
-
-.task .answer-numopt-group.is-incorrect .answer-numopt-input,
-.task .answer-numopt-group.is-incorrect .answer-numopt-input:disabled {
-    border-color: #d65c5c;
-    background: #fff4f4;
-    opacity: 1;
-}
-
-.task .answer-numopt-group.is-incorrect .answer-numopt-label {
-    color: #d65c5c;
-}
-
-.task .answer-field-group .select2-container,
-.check-card__runtime-task .answer-field-group .select2-container {
-    width: auto !important;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.task .answer-field-group.answer-field-group--select2 .select2-container,
-.check-card__runtime-task .answer-field-group.answer-field-group--select2 .select2-container {
+:is(.task, .check-card__runtime-task) .answer-field-group--select2 .select2-container {
     width: var(--mc-select-width, var(--mc-answer-field-width)) !important;
     max-width: 100%;
     min-width: var(--mc-answer-field-width);
     flex: 0 1 auto;
 }
 
-.task .answer-field-group .select2-container .select2-selection,
-.check-card__runtime-task .answer-field-group .select2-container .select2-selection {
-    min-height: var(--mc-answer-field-min-height);
-    height: auto;
-    box-sizing: border-box;
-    border-radius: var(--mc-answer-field-radius);
-}
-
-.task .answer-field-group .select2-container .select2-selection--single,
-.check-card__runtime-task .answer-field-group .select2-container .select2-selection--single {
+:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection {
     display: flex;
     align-items: center;
+    box-sizing: border-box;
+    min-height: 42px;
+    height: auto;
+    border: 1.5px solid var(--feld-rand);
+    border-radius: var(--mc-answer-field-radius);
+    background: var(--feld-flaeche);
 }
 
-.check-card__runtime-task .answer-field-group .select2-container .select2-selection {
-    border: 1px solid var(--field-border, var(--border));
-    background: var(--field-bg, var(--card-surface-2, #181824));
-    color: var(--text);
-}
-
-.task .answer-field-group .select2-container .select2-selection__rendered,
-.check-card__runtime-task .answer-field-group .select2-container .select2-selection__rendered {
+:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection__rendered {
     flex: 1 1 auto;
     min-width: 0;
+    padding: 6px 28px 6px 10px;
+    color: var(--text);
+    font-size: .88rem;
+    line-height: 1.35;
     white-space: normal;
     overflow-wrap: anywhere;
-    word-break: break-word;
-    line-height: var(--mc-answer-field-line-height);
-    padding-top: 0;
-    padding-bottom: 0;
 }
 
-.task .answer-field-group .select2-container .select2-selection--single .select2-selection__arrow,
-.check-card__runtime-task .answer-field-group .select2-container .select2-selection--single .select2-selection__arrow {
-    height: 100%;
+:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection__arrow {
     top: 0;
+    height: 100%;
 }
 
-.task .answer-field-group .select2-container .select2-selection__placeholder,
-.check-card__runtime-task .answer-field-group .select2-container .select2-selection__placeholder {
-    color: var(--mc-answer-placeholder-color);
+:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection__placeholder {
+    color: var(--feld-platzhalter);
+    font-size: .78rem;
     font-weight: 400;
-    opacity: var(--mc-answer-placeholder-opacity);
-}
-
-.check-card__runtime-task .answer-field-group .select2-container .select2-selection__rendered {
-    color: var(--text);
+    opacity: .78;
 }
 
 .select2-dropdown.mc-select2-dropdown {
@@ -630,30 +474,6 @@
 .select2-dropdown.mc-select2-dropdown .select2-results__option--highlighted {
     background: color-mix(in srgb, var(--mt-training-soft, var(--accent-soft, #eef2f8)) 60%, transparent);
     color: var(--text, #253043);
-}
-
-.task .answer-check-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1px solid #cfd6e4;
-    background: #f8f9fc;
-    color: #7a8498;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-    line-height: 1;
-    margin-left: 0;
-    transition: background 0.12s, border-color 0.12s;
-}
-
-.task .answer-check-btn:hover {
-    background: #eef2f8;
-    border-color: #a0acbe;
-    color: #253043;
 }
 
 .task .task-toolbar {
@@ -726,39 +546,6 @@
 
 .task .task-feedback.is-neutral {
     color: #5c6677;
-}
-
-.task .solution {
-    font-size: 12.5px;
-}
-
-.task .answer-reveal-request {
-    margin-top: 6px;
-    padding: 3px 10px;
-    font-size: 12px;
-    border-radius: 999px;
-    border: 1px solid #d3ddea;
-    background: #f6f9fd;
-    color: #5a6678;
-    cursor: pointer;
-}
-
-.task .answer-reveal-request:hover {
-    border-color: #a5b8d6;
-    color: #3d4452;
-}
-
-.task .answer-reveal-request[hidden] {
-    display: none;
-}
-
-.task .solution-badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #edf6ed;
-    color: #1f6d2d;
-    border: 1px solid #bfe3c5;
 }
 
 /* Training runtime scope */
@@ -900,168 +687,6 @@ html.light .check-card__runtime-task {
     --field-accent: var(--dcc-accent, var(--mt-training, var(--accent)));
 }
 
-.check-card__runtime-task .answer-input,
-.check-card__runtime-task .answer-select {
-    min-width: 0;
-    width: min(var(--mc-answer-field-width), 100%);
-    max-width: 100%;
-    padding: var(--mc-answer-field-padding);
-    font-family: inherit;
-    font-size: var(--mc-answer-field-font-size);
-    line-height: var(--mc-answer-field-line-height);
-    min-height: var(--mc-answer-field-min-height);
-    border-radius: var(--mc-answer-field-radius);
-    border: 1px solid var(--field-border, var(--border));
-    background: var(--field-bg, var(--card-surface-2, #181824));
-    color: var(--text);
-    box-sizing: border-box;
-    outline: none;
-    transition: border-color 200ms, box-shadow 200ms;
-}
-
-.check-card__runtime-task .answer-input:focus,
-.check-card__runtime-task .answer-numopt-input:focus {
-    border-color: color-mix(in srgb, var(--field-accent) 60%, var(--field-border, var(--border)));
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--field-accent) 14%, transparent);
-}
-
-.check-card__runtime-task .answer-input::placeholder,
-.check-card__runtime-task .answer-numopt-input::placeholder {
-    color: var(--mc-answer-placeholder-color);
-    font-weight: 400;
-    opacity: var(--mc-answer-placeholder-opacity);
-}
-
-.check-card__runtime-task .answer-select {
-    cursor: pointer;
-}
-
-.check-card__runtime-task .answer-input.is-correct,
-.check-card__runtime-task .answer-select.is-correct {
-    border-color: var(--green);
-    background: color-mix(in srgb, var(--green-soft) 78%, transparent);
-}
-
-.check-card__runtime-task .select2-container .select2-selection.is-correct {
-    border-color: var(--green);
-    background: color-mix(in srgb, var(--green-soft) 78%, transparent);
-}
-
-.check-card__runtime-task .answer-input.is-incorrect,
-.check-card__runtime-task .answer-select.is-incorrect {
-    border-color: var(--rose);
-    background: color-mix(in srgb, var(--rose-soft) 78%, transparent);
-}
-
-.check-card__runtime-task .select2-container .select2-selection.is-incorrect {
-    border-color: var(--rose);
-    background: color-mix(in srgb, var(--rose-soft) 78%, transparent);
-}
-
-.check-card__runtime-task .answer-field-group {
-    display: inline-block;
-    vertical-align: middle;
-    white-space: nowrap;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.check-card__runtime-task .answer-field-group .answer-input,
-.check-card__runtime-task .answer-field-group .answer-select {
-    vertical-align: middle;
-}
-
-/* NUMERICAL_OPT: input + "existiert nicht" checkbox */
-.check-card__runtime-task .answer-numopt-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    vertical-align: middle;
-}
-
-.check-card__runtime-task .answer-numopt-input {
-    min-width: 0;
-    width: var(--mc-answer-field-width);
-    max-width: 100%;
-    padding: var(--mc-answer-field-padding);
-    font-family: inherit;
-    font-size: var(--mc-answer-field-font-size);
-    line-height: var(--mc-answer-field-line-height);
-    min-height: var(--mc-answer-field-min-height);
-    border-radius: var(--mc-answer-field-radius);
-    border: 1px solid var(--field-border, var(--border));
-    background: var(--field-bg, var(--card-surface-2, #181824));
-    color: var(--text);
-    box-sizing: border-box;
-    outline: none;
-    transition: border-color 200ms, box-shadow 200ms;
-}
-
-.check-card__runtime-task .answer-numopt-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 0.85em;
-    color: var(--text-dim);
-    cursor: pointer;
-    user-select: none;
-    white-space: nowrap;
-}
-
-.check-card__runtime-task .answer-numopt-none {
-    cursor: pointer;
-}
-
-.check-card__runtime-task .answer-numopt-input:disabled {
-    opacity: 0.4;
-}
-
-.check-card__runtime-task .answer-numopt-group.is-correct .answer-numopt-input,
-.check-card__runtime-task .answer-numopt-group.is-correct .answer-numopt-input:disabled {
-    border-color: var(--green);
-    background: color-mix(in srgb, var(--green-soft) 78%, transparent);
-    opacity: 1;
-}
-
-.check-card__runtime-task .answer-numopt-group.is-correct .answer-numopt-label {
-    color: var(--green);
-}
-
-.check-card__runtime-task .answer-numopt-group.is-incorrect .answer-numopt-input,
-.check-card__runtime-task .answer-numopt-group.is-incorrect .answer-numopt-input:disabled {
-    border-color: var(--rose);
-    background: color-mix(in srgb, var(--rose-soft) 78%, transparent);
-    opacity: 1;
-}
-
-.check-card__runtime-task .answer-numopt-group.is-incorrect .answer-numopt-label {
-    color: var(--rose);
-}
-
-.check-card__runtime-task .answer-check-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text-dim);
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-    line-height: 1;
-    margin-left: 4px;
-    transition: background 0.12s, border-color 0.12s;
-}
-
-.check-card__runtime-task .answer-check-btn:hover {
-    border-color: color-mix(in srgb, var(--mt-training, var(--accent)) 55%, var(--border));
-    background: color-mix(in srgb, var(--mt-training-soft, var(--accent-soft)) 60%, transparent);
-    color: var(--text);
-}
-
 .check-card__runtime-task .task-toolbar {
     display: flex;
     align-items: center;
@@ -1138,26 +763,6 @@ html.light .check-card__runtime-task {
     font-size: 0.78rem;
 }
 
-.check-card__runtime-task .answer-reveal-request {
-    margin-top: 6px;
-    padding: 3px 10px;
-    font-size: 0.74rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--mt-training, #4c9aff) 22%, var(--border));
-    background: color-mix(in srgb, var(--card-surface-2, #181824) 88%, transparent);
-    color: var(--text-dim);
-    cursor: pointer;
-}
-
-.check-card__runtime-task .answer-reveal-request:hover {
-    border-color: color-mix(in srgb, var(--mt-training, #4c9aff) 40%, var(--border));
-    color: var(--text-body);
-}
-
-.check-card__runtime-task .answer-reveal-request[hidden] {
-    display: none;
-}
-
 .check-card__runtime-task .solution-badge {
     display: inline-block;
     padding: 2px 8px;
@@ -1165,6 +770,346 @@ html.light .check-card__runtime-task {
     background: var(--green-soft);
     color: var(--green);
     border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+}
+
+/* ═══ Eingabefeld ══════════════════════════════════════════════
+   Ein Baustein für Teilaufgaben und Darstellungen (Vier-Felder-Tafel …), Grundform auch für
+   Recall und Feynman. Kasten, Inhalt der Aufgabenfelder in Tinte; nach dem Prüfen grün oder rot,
+   Lösung als Schild am Feldrand (eigene Eingabe bleibt). Breite fest (Länge der Lösung),
+   damit Prüfen und Lösungen nichts verschieben (docs/design-entwurf/entscheidungen.md). */
+
+@font-face {
+    font-family: "Caveat";
+    src: url("../../assets/fonts/caveat/caveat-latin-wght.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:is(.task, .check-card__runtime-task) {
+    --mc-answer-field-width: 104px;
+    --mc-answer-field-radius: 8px;
+    --feld-rand: var(--field-border, #cfd6e4);
+    --feld-flaeche: var(--field-bg, #fff);
+    --feld-platzhalter: var(--field-placeholder, #8a8f9c);
+    --feld-richtig: var(--green, #2e9d55);
+    --feld-falsch: var(--rose, #d65c5c);
+    --feld-tinte: var(--ink, #2f43c9);
+}
+
+:is(.task, .check-card__runtime-task) :is(.answer-input, .answer-select, .answer-numopt-input) {
+    box-sizing: border-box;
+    min-width: 0;
+    width: min(var(--mc-answer-field-width), 100%);
+    max-width: 100%;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--feld-rand);
+    border-radius: var(--mc-answer-field-radius);
+    background: var(--feld-flaeche);
+    color: var(--text, #1f2430);
+    font: inherit;
+    font-size: .88rem;
+    line-height: 1.35;
+    vertical-align: middle;
+    outline: none;
+    transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+
+:is(.task, .check-card__runtime-task) :is(textarea.answer-input, .answer-numopt-input) {
+    resize: none;
+}
+
+:is(.task, .check-card__runtime-task) .answer-select {
+    cursor: pointer;
+}
+
+:is(.task, .check-card__runtime-task) :is(.answer-input, .answer-numopt-input):focus {
+    border-color: color-mix(in srgb, var(--field-accent, #3a7bd5) 60%, var(--feld-rand));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-accent, #3a7bd5) 14%, transparent);
+}
+
+:is(.task, .check-card__runtime-task) :is(.answer-input, .answer-numopt-input)::placeholder {
+    color: var(--feld-platzhalter);
+    opacity: .78;
+}
+
+/* Aufgabenfelder (data-answer-part): Tinte, eine feste Breite (5 Ziffern mit Komma; breite Tabellen setzen --feld-breite für Geldbeträge), Längeres läuft seitlich weiter */
+:is(.task, .check-card__runtime-task) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input) {
+    /* rechts Platz für das Symbol im Feld (Mikrofon oder Auge) */
+    width: var(--feld-breite, 106px);
+    height: 42px;
+    padding: 4px 30px 0 10px;
+    overflow: hidden;
+    /* einzeilig: kein Umbruch, lange Eingaben laufen seitlich weiter */
+    white-space: pre;
+    color: var(--feld-tinte);
+    font-family: var(--font-ink, "Caveat", "Segoe Print", cursive);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+:is(.task, .check-card__runtime-task) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input)::placeholder {
+    font: 400 .78rem/2.5 system-ui, sans-serif;
+}
+
+:is(.task, .check-card__runtime-task) :is(.answer-input, .answer-select).is-correct,
+:is(.task, .check-card__runtime-task) .answer-numopt-group.is-correct .answer-numopt-input,
+:is(.task, .check-card__runtime-task) .select2-container .select2-selection.is-correct {
+    border-color: var(--feld-richtig);
+    background: color-mix(in srgb, var(--feld-richtig) 10%, var(--feld-flaeche));
+}
+
+:is(.task, .check-card__runtime-task) :is(.answer-input, .answer-select).is-incorrect,
+:is(.task, .check-card__runtime-task) .answer-numopt-group.is-incorrect .answer-numopt-input,
+:is(.task, .check-card__runtime-task) .select2-container .select2-selection.is-incorrect {
+    border-color: var(--feld-falsch);
+    background: color-mix(in srgb, var(--feld-falsch) 10%, var(--feld-flaeche));
+}
+
+:is(.task, .check-card__runtime-task) :is(.answer-input, .answer-numopt-input):read-only:focus {
+    box-shadow: none;
+}
+
+:is(.task, .check-card__runtime-task) .answer-field-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Symbol im Feld je nach Zustand (data-feld-zustand): offen = Mikrofon, falsch = Auge, fertig = nichts */
+:is(.task, .check-card__runtime-task) .answer-field-group:not([data-feld-zustand="offen"]) .speech-mic {
+    visibility: hidden;
+}
+
+:is(.task, .check-card__runtime-task) .feld-auge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--feld-falsch);
+    cursor: pointer;
+}
+
+:is(.task, .check-card__runtime-task) .feld-auge:hover {
+    background: color-mix(in srgb, var(--feld-falsch) 12%, transparent);
+}
+
+:is(.task, .check-card__runtime-task) .answer-field-group[data-feld-zustand="falsch"] > .feld-auge {
+    display: inline-flex;
+}
+
+/* Bei Textfeldern liegt das Auge im Feld, an der Stelle des Mikrofons */
+:is(.task, .check-card__runtime-task) .answer-field-group--input > .feld-auge {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+:is(.task, .check-card__runtime-task) .answer-field-group[data-feld-zustand="fertig"] :is(.answer-input, .answer-numopt-input)::placeholder {
+    color: transparent;
+}
+
+/* Lösungsschild: hängt über dem unteren Feldrand, die eigene Eingabe bleibt stehen */
+:is(.task, .check-card__runtime-task) .feld-loesung {
+    position: absolute;
+    /* höchstens so breit wie das Feld; Längeres bricht um und wächst nach unten */
+    top: calc(100% - 9px);
+    right: -6px;
+    z-index: 1;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% + 12px);
+    padding: 0 6px;
+    border: 1px solid var(--feld-richtig);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--feld-richtig) 12%, var(--card-surface-1, #fff));
+    color: var(--feld-richtig);
+    font: 600 1rem/1.25 var(--font-ink, "Caveat", "Segoe Print", cursive);
+    text-align: left;
+    white-space: normal;
+    pointer-events: none;
+}
+
+/* Auswahlfelder: lange Texte, Schild daher unter dem Feld im Fluss statt darüber */
+:is(.task, .check-card__runtime-task) .answer-field-group--select2:has(> .feld-loesung) {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+:is(.task, .check-card__runtime-task) .answer-field-group--select2 > .feld-loesung {
+    position: static;
+    max-width: calc(var(--mc-select-width, var(--mc-answer-field-width)) + 12px);
+    margin: -9px -6px 0;
+}
+
+/* Zahl oder „existiert nicht“ (NUMERICAL_OPT, INTERVAL_BOUND) */
+:is(.task, .check-card__runtime-task) .answer-numopt-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: middle;
+}
+
+:is(.task, .check-card__runtime-task) .answer-numopt-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: .85em;
+    color: var(--text-dim, #5c6677);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+:is(.task, .check-card__runtime-task) .answer-numopt-none {
+    cursor: pointer;
+}
+
+:is(.task, .check-card__runtime-task) .answer-numopt-input:disabled {
+    opacity: .45;
+}
+
+:is(.task, .check-card__runtime-task) .answer-numopt-group:is(.is-correct, .is-incorrect) .answer-numopt-input:disabled {
+    opacity: 1;
+}
+
+:is(.task, .check-card__runtime-task) .answer-numopt-group.is-correct .answer-numopt-label {
+    color: var(--feld-richtig);
+}
+
+:is(.task, .check-card__runtime-task) .answer-numopt-group.is-incorrect .answer-numopt-label {
+    color: var(--feld-falsch);
+}
+
+/* Eingabe in einer Darstellung (visual.spec.felder) */
+:is(.task, .check-card__runtime-task) .feld-host,
+:is(.task, .check-card__runtime-task) .answer-preview.answer-preview--feld {
+    display: inline-flex;
+    margin: 0;
+    vertical-align: middle;
+}
+
+/* Antwort als Matrix (matrix_eingabe im Generator): Felder zeilenweise in runden Klammern.
+   Alle Felder gleich breit, daher stehen die Spalten ohne Raster untereinander. Der Zeilenabstand
+   lässt Platz für das Lösungsschild unter einem Feld. */
+:is(.task, .check-card__runtime-task) .matrix-eingabe {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 6px;
+    padding: 6px 14px;
+    vertical-align: middle;
+}
+
+:is(.task, .check-card__runtime-task) .matrix-zeile {
+    display: flex;
+    gap: 8px;
+}
+
+/* Leere Kästchen in Klammern erklären sich selbst; „Antwort“ in jeder Zelle wäre Rauschen */
+:is(.task, .check-card__runtime-task) .matrix-eingabe .answer-input::placeholder {
+    color: transparent;
+}
+
+:is(.task, .check-card__runtime-task) .matrix-eingabe::before,
+:is(.task, .check-card__runtime-task) .matrix-eingabe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    border: 1.5px solid currentColor;
+}
+
+:is(.task, .check-card__runtime-task) .matrix-eingabe::before {
+    left: 0;
+    border-right: 0;
+    border-radius: 10px 0 0 10px / 50% 0 0 50%;
+}
+
+:is(.task, .check-card__runtime-task) .matrix-eingabe::after {
+    right: 0;
+    border-left: 0;
+    border-radius: 0 10px 10px 0 / 0 50% 50% 0;
+}
+
+/* Schmale Karte: Matrizen ab drei Spalten mit schmaleren Feldern (Einträge dort höchstens dreistellig) */
+@container card-body (max-width: 480px) {
+    .check-card__runtime-task .matrix-eingabe:has(> .matrix-zeile > :nth-child(3)) {
+        --feld-breite: 70px;
+        padding-inline: 10px;
+    }
+
+    .check-card__runtime-task .matrix-eingabe:has(> .matrix-zeile > :nth-child(3)) > .matrix-zeile {
+        gap: 4px;
+    }
+}
+
+/* ═══ Prüfzeile: Inhalt des Kartenfußes (.check-card__fuss, cards.css); in der Vorschau unter der Aufgabe.
+   Fester Platz, nur Inhalt und Zustand wechseln. ═══ */
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+}
+
+.task > .task-actions {
+    margin-top: 12px;
+}
+
+.task-actions__solution {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-dim, #5c6677);
+    font: inherit;
+    font-size: .85rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.task-actions__status {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    font-size: .85rem;
+    color: var(--text-dim, #5c6677);
+}
+
+/* Bis zum zentralen Knopf-Baustein (Design-Umbau Schritt 2) eigener Hauptknopf */
+.task-actions__check {
+    height: 38px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--accent, #3a7bd5);
+    color: #fff;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.task-actions__check:disabled {
+    opacity: .45;
+    cursor: default;
 }
 
 /* Vorschau (aufgaben/preview): Fensterbreite */
@@ -1178,7 +1123,12 @@ html.light .check-card__runtime-task {
     }
 
     .task .task-toolbar,
-    .task h2 {
+    .task h2,
+    .task .task-actions {
+        grid-column: 1 / -1;
+    }
+
+    .task:not(:has(> .qa-list)) .task-intro-column {
         grid-column: 1 / -1;
     }
 
@@ -1194,6 +1144,12 @@ html.light .check-card__runtime-task {
         grid-row: 2;
         min-width: 0;
         align-self: start;
+    }
+
+    /* Eingaben in der Darstellung (task-render.js): einspaltig, Teilaufgaben unter der Darstellung */
+    .task.task--felder > :is(.task-intro-column, .qa-list) {
+        grid-column: 1 / -1;
+        grid-row: auto;
     }
 }
 
@@ -1213,6 +1169,10 @@ html.light .check-card__runtime-task {
         grid-column: 1 / -1;
     }
 
+    .check-card__runtime-task:not(:has(> .qa-list)) .task-intro-column {
+        grid-column: 1 / -1;
+    }
+
     .check-card__runtime-task .task-intro-column {
         grid-column: 1;
         grid-row: 2;
@@ -1225,5 +1185,10 @@ html.light .check-card__runtime-task {
         grid-row: 2;
         min-width: 0;
         align-self: start;
+    }
+
+    .check-card__runtime-task.task--felder > :is(.task-intro-column, .qa-list) {
+        grid-column: 1 / -1;
+        grid-row: auto;
     }
 }

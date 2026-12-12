@@ -8,20 +8,17 @@ from aufgaben.core.models import Task
 from aufgaben.core.placeholders import (
     numerical,
     numerical_finanz_tilgungsplan,
-    numerical_finanz_zinssatz,
 )
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.finanzmathematik.shared import (
-    TABELLEN_KOPF_TILGUNGSPLAN,
     annuitaet,
-    plan_zeile_html,
     prozent,
     q_of,
     rund2,
     sample_darlehen,
     sample_zinssatz,
-    tabelle_html,
     tilgungsplan,
+    tilgungsplan_visual,
 )
 from aufgaben.generators.finanzmathematik.szenarien import szenario_folge
 
@@ -51,52 +48,33 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
             vorwaerts = index % 2 == 0
 
             if vorwaerts:
-                tabelle = tabelle_html(
-                    TABELLEN_KOPF_TILGUNGSPLAN,
-                    [
-                        plan_zeile_html(z1, _ALLE - {"rk_anfang", "zinsen", "annuitaet"}),
-                        plan_zeile_html(z2, _ALLE),
-                    ],
+                # Gegeben: Restschuld, Zinsen und Annuität im Jahr k; der Zinssatz ergibt sich beim Ausfüllen.
+                visual, antworten = tilgungsplan_visual(
+                    [(z1, _ALLE - {"rk_anfang", "zinsen", "annuitaet"}), (z2, _ALLE)],
+                    lambda zeile, spalte: numerical_finanz_tilgungsplan(getattr(zeile, spalte)),
                 )
                 intro = (
                     f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen zurück. "
                     f"Vom Tilgungsplan ist nur der folgende Auszug bekannt (Beträge in €, auf Cent gerundet). "
-                    f"Vervollständige die fehlenden Werte." + tabelle
+                    f"Vervollständige die fehlenden Werte."
                 )
-                fragen = [
-                    "Mit welchem Zinssatz wird das Darlehen verzinst?",
-                    f"Wie hoch ist die Restschuld am Ende des {k}. Jahres?",
-                    f"Wie hoch ist die Restschuld am Ende des {k + 1}. Jahres?",
-                ]
-                antworten = [
-                    numerical_finanz_zinssatz(p),
-                    numerical_finanz_tilgungsplan(z1.rk_ende),
-                    numerical_finanz_tilgungsplan(z2.rk_ende),
-                ]
             else:
-                tabelle = tabelle_html(
-                    TABELLEN_KOPF_TILGUNGSPLAN,
-                    [
-                        plan_zeile_html(z1, _ALLE),
-                        plan_zeile_html(z2, _ALLE - {"zinsen", "tilgung", "rk_ende"}),
-                    ],
+                # Gegeben: Restschuld zu Beginn und Annuität im Jahr k+1; Jahr k rückwärts, Jahr k+1 vorwärts.
+                def antwort(zeile, spalte):
+                    if zeile is z1 and spalte in {"rk_anfang", "zinsen", "tilgung"}:
+                        return _rueckwaerts(getattr(zeile, spalte))
+                    return numerical_finanz_tilgungsplan(getattr(zeile, spalte))
+
+                visual, antworten = tilgungsplan_visual(
+                    [(z1, _ALLE), (z2, _ALLE - {"rk_anfang", "annuitaet"})],
+                    antwort,
                 )
                 intro = (
                     f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen mit einem Zinssatz von {prozent(p)} zurück. "
                     f"Vom Tilgungsplan ist nur der folgende Auszug bekannt (Beträge in €, auf Cent gerundet). "
-                    f"Vervollständige die fehlenden Werte – auch rückwärts." + tabelle
+                    f"Vervollständige die fehlenden Werte – auch rückwärts."
                 )
-                fragen = [
-                    f"Wie hoch ist die Restschuld zu Beginn des {k}. Jahres?",
-                    f"Wie hoch sind die Zinsen im {k}. Jahr?",
-                    f"Wie hoch ist die Tilgung im {k}. Jahr?",
-                ]
-                antworten = [
-                    _rueckwaerts(z1.rk_anfang),
-                    _rueckwaerts(z1.zinsen),
-                    _rueckwaerts(z1.tilgung),
-                ]
 
-            tasks.append(Task(einleitung=intro, fragen=fragen, antworten=antworten))
+            tasks.append(Task(einleitung=intro, fragen=[""] * len(antworten), antworten=antworten, visual=visual))
 
         return tasks

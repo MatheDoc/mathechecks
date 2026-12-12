@@ -113,11 +113,22 @@ Abrufhilfen für Recall (Antworten werden verdeckt abgefragt), die Trainingskart
 - **Vorbereitung aufs Training:** Video und Warm-Up eines Checks zusammen reichen als Vorbereitung auf eine typische Trainingsaufgabe. Wer beide durchgemacht hat, soll die Standardaufgabe des Checks selbst lösen können; Spezialfälle, die nur einzelne Varianten betreffen, müssen nicht abgedeckt sein. Video, Warm-Up (Phase Zuschauen) und Beispiel orientieren sich standardmäßig am selben Musterbeispiel; Variation bringen Mitmachen und Training. Hintergrund: Format „Neu lernen“ in `docs/plattform/lernformate/check-lernen.md`.
 
 
+## Zahlenwahl
+
+Gilt in allen Modulen (Skript, Beispiele, Training, Test, Warm-Up, Video, Arbeitsblatt):
+
+- **Einfache Zahlen, wo das Thema es zulässt:** Rechnungen sollen sich halbwegs vernünftig im Kopf erledigen lassen, z. B. Zahlen bis etwa 100, ein bis zwei Nachkommastellen, einstellig mal zweistellig oder $40\cdot 50$. Das entlastet beim Lernen, lässt den Lösungsweg erkennbar bleiben und wiederholt nebenbei Grundrechenfertigkeiten. Das ist eine Richtschnur, kein hartes Kriterium; sie gilt auch für Zwischenergebnisse.
+- **Realistische Werte, wo es fachlich nicht anders geht:** etwa Finanzmathematik, Intervallwahrscheinlichkeiten der Binomialverteilung, Werte der e-Funktion. Dann mit dem Rechner und mit sinnvoller Rundung; die gegebenen Parameter bleiben trotzdem übersichtlich (z. B. $p=0{,}2$, $n=20$, 4 %).
+- **Pro Aufgabe entscheiden, nicht pro Lernbereich:** Auch in rechnerlastigen Themen lassen sich Ansatz oder Deutung oft mit einfachen Zahlen üben.
+- **Eine Zahlenart pro Aufgabe:** keine wählbaren Schwierigkeitsstufen für Zahlen. Abiturnahe, krumme Zahlen kommen über rechnerpflichtige Themen, Klausuren (dort gezielt festlegen) und die Abituraufgaben selbst.
+- Bei Interpretations-, Ablese- und Begründungsaufgaben spielt die Zahlenwahl kaum eine Rolle; dort dürfen die Werte realistisch sein.
+
+
 ## Einheitliche Darstellungen
 
 Gilt in allen Modulen (Skript, Beispiele, Widgets, Training, Test, Warm-Up, Video, Arbeitsblatt):
 
-- **Vier-Felder-Tafel:** erstes Ereignis ($A$, im Baum die erste Stufe) in den Spalten, zweites ($B$) in den Zeilen, Summen in letzter Spalte und letzter Zeile. Felder wie im Training nummeriert: ① $A\cap B$, ② $A\cap\overline{B}$, ③ $\overline{A}\cap B$, ④ $\overline{A}\cap\overline{B}$, ⑤ $P(A)$, ⑥ $P(\overline{A})$, ⑦ $P(B)$, ⑧ $P(\overline{B})$.
+- **Vier-Felder-Tafel:** erstes Ereignis ($A$, im Baum die erste Stufe) in den Spalten, zweites ($B$) in den Zeilen, Summen in letzter Spalte und letzter Zeile. Felder einheitlich nummeriert (Slots der Aufgabengeneratoren, Warm-Up, Video; im Training stehen die Eingaben direkt in den Zellen): ① $A\cap B$, ② $A\cap\overline{B}$, ③ $\overline{A}\cap B$, ④ $\overline{A}\cap\overline{B}$, ⑤ $P(A)$, ⑥ $P(\overline{A})$, ⑦ $P(B)$, ⑧ $P(\overline{B})$.
 
   |                | $A$ | $\overline{A}$ | $\Sigma$ |
   | -------------- | --- | -------------- | -------- |

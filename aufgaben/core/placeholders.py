@@ -220,3 +220,17 @@ def analysis_bound_analysis(
         decimals=ANALYSIS_CALC_DECIMALS,
         decimal_comma=decimal_comma,
     )
+
+
+# ---------------------------------------------------------------------------
+# Matrix aus Eingabefeldern
+# ---------------------------------------------------------------------------
+
+def matrix_eingabe(name: str, zellen: list[list[str]]) -> str:
+    r"""Antwort als Matrix: ``\( name = \)`` und die Felder zeilenweise in Klammern.
+
+    ``zellen`` enthält je Zeile die Platzhalter (z. B. ``numerical(...)``); ein Spaltenvektor
+    hat je Zeile ein Feld. Gestaltet über ``.matrix-eingabe`` (task-render.css, arbeitsblatt.css).
+    """
+    zeilen = "".join(f'<span class="matrix-zeile">{"".join(zeile)}</span>' for zeile in zellen)
+    return f'\\( {name} = \\)<span class="matrix-eingabe">{zeilen}</span>'

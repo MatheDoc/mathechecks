@@ -16,9 +16,9 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { hasVideoForCheck, renderVideoCardForCheck } from "./video.js?v=20261207-player";
-import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261210-venn";
-import { renderTrainingCardForCheck } from "./training.js?v=20261211-zzh2";
-import { hasRecallForCheck, renderRecallCardForCheck } from "./recall.js?v=20261207-player";
+import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261212-spalten";
+import { renderTrainingCardForCheck } from "./training.js?v=20261212-baum4";
+import { hasRecallForCheck, renderRecallCardForCheck } from "./recall.js?v=20261212-spalten";
 import { renderTestCardForCheck } from "./test.js?v=20261207-player";
 import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261211-zzh2";
 
@@ -359,7 +359,7 @@ const RATE_TONE = (pct) => (pct >= 80 ? "ok" : pct >= 50 ? "mid" : "low");
 const pctOf = (value) => (value !== null && value !== undefined && Number.isFinite(Number(value)) ? Math.round(Number(value)) : null);
 
 // Taskscore einer Trainingsaufgabe wie auf dem Server (docs/plattform/quoten.md): Feldscore
-// 1 − (n − 1) · p (aufgelöst 0), Mittel je Teilfrage, Mittel über alle prüfbaren Teilfragen.
+// 1 − (n − 1) · p (aufgelöst 0), gemittelt über alle Eingaben (task-render.js meldet eine Gruppe).
 // Für Lernende ohne Konto; mit Konto gilt der Wert des Servers.
 const RETRY_PENALTY = 0.5;
 function localTaskScore(questionFields) {

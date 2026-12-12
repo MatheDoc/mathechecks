@@ -44,12 +44,25 @@ Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absat
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-Wofür steht die markierte Fläche zwischen dem Graphen und der $t$-Achse? Kreuze an.
+Richtig oder falsch? Kreuze an.
 
-<div class="ab-optionen ab-optionen--sc" markdown="0" style="grid-template-columns: 1fr;"><span class="ab-kreuz">für den monatlichen Absatz 6 Monate nach der Markteinführung</span><span class="ab-kreuz">für die Anzahl der Konsolen, die im ersten Halbjahr insgesamt verkauft werden</span><span class="ab-kreuz">für die Zunahme des monatlichen Absatzes im ersten Halbjahr</span></div>
+<table>
+<thead><tr><th>Aussage</th><th style="width:16mm; text-align:center">richtig</th><th style="width:16mm; text-align:center">falsch</th></tr></thead>
+<tbody>
+<tr><td>Bei der Markteinführung werden noch keine Konsolen verkauft. (Berechne dazu $a(0)$.)</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Etwa 8 Monate nach der Markteinführung werden pro Monat die meisten Konsolen verkauft.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Nach dem 8. Monat nimmt die Anzahl der insgesamt verkauften Konsolen ab.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>$a(6)\approx 12{,}48$ bedeutet: Im ersten Halbjahr werden insgesamt ca. 12 480 Konsolen verkauft.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Die markierte Fläche steht für die Anzahl der Konsolen, die im ersten Halbjahr insgesamt verkauft werden.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+</tbody>
+</table>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Für die Anzahl der Konsolen, die im ersten Halbjahr insgesamt verkauft werden (Gesamtabsatz von $t=0$ bis $t=6$). Der monatliche Absatz nach 6 Monaten ist der Funktionswert $a(6)$, die Zunahme des monatlichen Absatzes die Differenz $a(6)-a(0)$; beides ist keine Fläche.
+1. Richtig: $a(0)=(0-4)\cdot e^0+4=0$.
+2. Richtig: Der Graph hat bei $t=8$ seinen Hochpunkt; dort ist der monatliche Absatz am größten.
+3. Falsch: Der monatliche Absatz sinkt, bleibt aber positiv (immer über 4 ME/Monat). Es kommen also weiter Konsolen hinzu, nur langsamer.
+4. Falsch: $a(6)$ ist der Absatz *pro Monat* nach 6 Monaten: Zu diesem Zeitpunkt werden ca. 12 480 Konsolen pro Monat verkauft.
+5. Richtig: Die Fläche unter dem Graphen von $t=0$ bis $t=6$ ist der Gesamtabsatz im ersten Halbjahr.
 </div>
 </section>
 
@@ -77,7 +90,13 @@ Verteilt man den Gesamtabsatz gleichmäßig auf die 6 Monate, erhält man den **
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Der Hersteller der Spielkonsole stellt sich die folgenden Fragen. Gib jeweils den Ansatz und die Einheit des Ergebnisses an. Rechnen musst du nicht.
+Der monatliche Absatz einer Spielkonsole wird beschrieben durch
+
+$$
+a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
+$$
+
+($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Der Hersteller stellt sich die folgenden Fragen. Gib jeweils den Ansatz und die Einheit des Ergebnisses an. Rechnen musst du nicht.
 
 <table class="ab-ausfuelltabelle">
 <thead><tr><th style="width:60%">Frage</th><th>Ansatz und Einheit</th></tr></thead>
@@ -105,7 +124,15 @@ Der Hersteller der Spielkonsole stellt sich die folgenden Fragen. Gib jeweils de
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Vervollständige die Rechnungen zur Spielkonsole. Integrale und Gleichungen löst du mit dem Rechner. Runde auf zwei Nachkommastellen.
+Der monatliche Absatz einer Spielkonsole wird beschrieben durch
+
+$$
+a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
+$$
+
+($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen).
+
+Vervollständige die Rechnungen. Integrale und Gleichungen löst du mit dem Rechner. Runde auf zwei Nachkommastellen.
 
 **a)** Gesamtabsatz im ersten Jahr:
 

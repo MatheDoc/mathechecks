@@ -17,7 +17,7 @@ from aufgaben.core.models import Task
 from aufgaben.core.placeholders import mc
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.matrizenrechnung.shared import (
-    entry_questions, mat_mul, matrix_to_latex, numerical_int, random_matrix,
+    matrix_antwort, mat_mul, matrix_to_latex, numerical_int, random_matrix,
 )
 
 _DEF_OPTIONS = [
@@ -52,11 +52,7 @@ _KINDS = ["mat-mat", "mat-vec", "row-mat", "row-col", "square"]
 def _product_question(label: str, product: list[list[int]]) -> tuple[str, str]:
     if len(product) == 1 and len(product[0]) == 1:
         return f"Berechne $ {label} $.", numerical_int(product[0][0])
-    fragen, antworten = entry_questions(
-        product,
-        question_template=f"Berechne $ {label} = {{matrix}} $.",
-    )
-    return fragen[0], antworten[0]
+    return f"Berechne $ {label} $.", matrix_antwort(label, product)
 
 
 def _task(kind: str, rng: random.Random, seen: set, potenz: bool = False, tauschen: bool = False) -> Task | None:

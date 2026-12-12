@@ -1,6 +1,8 @@
 import random
 from fractions import Fraction
 
+from aufgaben.core.placeholders import matrix_eingabe
+
 
 def numerical_int(value: int) -> str:
     return f"{{1:NUMERICAL:={value}:0}}"
@@ -162,47 +164,6 @@ def inverse_nxn(a: list[list[int]]) -> list[list[int]]:
     return inv
 
 
-def entry_questions(
-    matrix: list[list[int]],
-    question_template: str | None = None,
-) -> tuple[list[str], list[str]]:
-    """Return (fragen, antworten) in compact matrix format.
-
-    fragen:  single item – shows the result matrix with named variables
-    antworten: single item – variable assignments grouped by rows with <br>
-
-    question_template may contain the placeholder {matrix}.
-    """
-    rows = len(matrix)
-    cols = len(matrix[0])
-
-    # Build variable names: a, b, c, ... (max 26 for up to ~5×5)
-    var_names: list[list[str]] = []
-    idx = 0
-    for i in range(rows):
-        row_vars: list[str] = []
-        for j in range(cols):
-            row_vars.append(chr(ord("a") + idx))
-            idx += 1
-        var_names.append(row_vars)
-
-    # Build the question: matrix with variable names
-    latex_rows = [" & ".join(v for v in row) for row in var_names]
-    var_matrix_latex = r"\begin{pmatrix} " + r" \\ ".join(latex_rows) + r" \end{pmatrix}"
-    if question_template is None:
-        frage = f"Bestimme die Ergebnismatrix $ {var_matrix_latex} $."
-    else:
-        frage = question_template.format(matrix=var_matrix_latex)
-
-    # Build the answer: variables with values, grouped by rows via <br>
-    answer_parts: list[str] = []
-    for i in range(rows):
-        row_parts: list[str] = []
-        for j in range(cols):
-            var = var_names[i][j]
-            val = matrix[i][j]
-            row_parts.append(f"\\( {var}= \\){numerical_exact(val)}")
-        answer_parts.append("".join(row_parts))
-    antwort = "<br>".join(answer_parts) + "<br>"
-
-    return [frage], [antwort]
+def matrix_antwort(name: str, matrix: list[list]) -> str:
+    """Antwort als Matrix aus Eingabefeldern (ganze oder abbrechende Dezimalwerte, Toleranz 0)."""
+    return matrix_eingabe(name, [[numerical_exact(v) for v in zeile] for zeile in matrix])

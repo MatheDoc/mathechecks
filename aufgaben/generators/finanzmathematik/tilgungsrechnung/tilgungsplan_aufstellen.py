@@ -8,17 +8,15 @@ from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical_finanz_tilgungsplan
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.finanzmathematik.shared import (
-    TABELLEN_KOPF_TILGUNGSPLAN,
     annuitaet,
     geld,
-    plan_zeile_html,
     prozent,
     q_of,
     rund2,
     sample_darlehen,
     sample_zinssatz,
-    tabelle_html,
     tilgungsplan,
+    tilgungsplan_visual,
 )
 from aufgaben.generators.finanzmathematik.szenarien import szenario_folge
 
@@ -36,37 +34,23 @@ class TilgungsplanAufstellenGenerator(TaskGenerator):
             n = rng.randint(5, 10)
             a = rund2(annuitaet(k0, q_of(p), n))
             plan = tilgungsplan(k0, p, a, n)
-            # Gegeben sind Darlehenssumme (Restschuld zu Beginn von Jahr 1) und Annuität; alles andere ist gesucht.
-            zeilen = [
-                plan_zeile_html(plan[0], {"zinsen", "tilgung", "rk_ende"}),
-                plan_zeile_html(plan[1], {"rk_anfang", "zinsen", "tilgung", "rk_ende"}),
-                ["…"] * 6,
-            ]
+            # Gegeben sind Darlehenssumme (Restschuld zu Beginn von Jahr 1) und Annuität; alles andere wird
+            # direkt in den Plan eingetragen.
+            visual, antworten = tilgungsplan_visual(
+                [
+                    (plan[0], {"zinsen", "tilgung", "rk_ende"}),
+                    (plan[1], {"rk_anfang", "zinsen", "tilgung", "rk_ende"}),
+                ],
+                lambda zeile, spalte: numerical_finanz_tilgungsplan(getattr(zeile, spalte)),
+                auslassung=True,
+            )
 
             intro = (
                 f"{sz.subjekt} nimmt {sz.zweck_darlehen} ein Darlehen über {geld(k0)} auf. "
                 f"Der Zinssatz beträgt {prozent(p)}, die Rückzahlung erfolgt durch Annuitätentilgung in {n} Jahren "
                 f"mit einer Annuität von {geld(a, cents=True)}. Stelle die ersten beiden Zeilen des Tilgungsplans auf "
                 f"(Rundung auf Cent, gerundete Werte weiterverwenden)."
-                + tabelle_html(TABELLEN_KOPF_TILGUNGSPLAN, zeilen)
             )
-
-            fragen = [
-                "Wie hoch sind die Zinsen im 1. Jahr?",
-                "Wie hoch ist die Tilgung im 1. Jahr?",
-                "Wie hoch ist die Restschuld am Ende des 1. Jahres?",
-                "Wie hoch sind die Zinsen im 2. Jahr?",
-                "Wie hoch ist die Tilgung im 2. Jahr?",
-                "Wie hoch ist die Restschuld am Ende des 2. Jahres?",
-            ]
-            antworten = [
-                numerical_finanz_tilgungsplan(plan[0].zinsen),
-                numerical_finanz_tilgungsplan(plan[0].tilgung),
-                numerical_finanz_tilgungsplan(plan[0].rk_ende),
-                numerical_finanz_tilgungsplan(plan[1].zinsen),
-                numerical_finanz_tilgungsplan(plan[1].tilgung),
-                numerical_finanz_tilgungsplan(plan[1].rk_ende),
-            ]
-            tasks.append(Task(einleitung=intro, fragen=fragen, antworten=antworten))
+            tasks.append(Task(einleitung=intro, fragen=[""] * len(antworten), antworten=antworten, visual=visual))
 
         return tasks

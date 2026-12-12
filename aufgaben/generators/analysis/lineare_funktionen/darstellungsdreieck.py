@@ -29,7 +29,6 @@ from aufgaben.generators.analysis.lineare_funktionen.shared import (
 
 
 # Eingekreiste Zahlen (Unicode)
-_CIRCLED = ["①", "②", "③", "④", "⑤"]
 
 # Graph-Label-Farben
 _GRAPH_COLORS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"]
@@ -78,30 +77,25 @@ class GraphZuGleichungGenerator(TaskGenerator):
 # Check 02 – Gleichung → Wertetabelle
 # ===================================================================
 
-def _make_wertetabelle_html(
-    x_vals: list[int],
-    y_vals: list[float],
-    hidden_indices: list[int],
-) -> str:
-    """HTML-Wertetabelle mit eingekreisten Zahlen für fehlende Werte."""
-    header_cells = "".join(f"<td>$ {x} $</td>" for x in x_vals)
-    header = f"<tr><td>$ x $</td>{header_cells}</tr>"
+def _zahl(value: float) -> str:
+    """Zahl als Text für die Tabellenzelle (Dezimalkomma, Minuszeichen U+2212)."""
+    return fmt_number(value).replace("{,}", ",").replace("-", "\u2212")
 
-    body_cells = []
-    circle_counter = 0
-    for i, y in enumerate(y_vals):
-        if i in hidden_indices:
-            body_cells.append(f"<td>{_CIRCLED[circle_counter]}</td>")
-            circle_counter += 1
-        else:
-            body_cells.append(f"<td>$ {fmt_number(y)} $</td>")
-    body = f'<tr><td>$ f(x) $</td>{"".join(body_cells)}</tr>'
 
-    return f'<table class="wertetabelle">\n{header}\n{body}\n</table>'
+def _wertetabelle(x_vals: list[int], y_vals: list[float], hidden_indices: list[int]) -> dict:
+    """Wertetabelle als ``visual`` (``tabelle``); die gesuchten f(x) sind Eingaben in der Zelle."""
+    zeile: list = ["$ f(x) $"] + [None if i in hidden_indices else _zahl(y) for i, y in enumerate(y_vals)]
+    spec = {
+        "type": "tabelle",
+        "kopf": ["$ x $"] + [_zahl(x) for x in x_vals],
+        "zeilen": [zeile],
+        "felder": {f"z0s{i + 1}": k for k, i in enumerate(hidden_indices)},
+    }
+    return {"type": "plot", "spec": spec}
 
 
 class GleichungZuTabelleGenerator(TaskGenerator):
-    """Wertetabelle vervollständigen (eingekreiste Zahlen)."""
+    """Wertetabelle vervollständigen (Eingaben in den Zellen)."""
 
     generator_key = "analysis.lineare_funktionen.gleichung_zu_tabelle"
 
@@ -123,23 +117,13 @@ class GleichungZuTabelleGenerator(TaskGenerator):
             hidden_indices = sorted(rng.sample(range(len(x_vals)), 3))
 
             eq = linear_latex(m, b)
-            table_html = _make_wertetabelle_html(x_vals, y_vals, hidden_indices)
-
-            fragen = []
-            antworten = []
-            for ci, idx in enumerate(hidden_indices):
-                fragen.append(f"Wert {_CIRCLED[ci]}")
-                antworten.append(
-                    f"$ f({x_vals[idx]}) = ${numerical_analysis_calc(y_vals[idx])}"
-                )
+            antworten = [numerical_analysis_calc(y_vals[idx]) for idx in hidden_indices]
 
             tasks.append(Task(
-                einleitung=(
-                    f"Gegeben:{display_eq(eq)}"
-                    f"Vervollständige die Wertetabelle.\n\n{table_html}"
-                ),
-                fragen=fragen,
+                einleitung=f"Gegeben:{display_eq(eq)}Vervollständige die Wertetabelle.",
+                fragen=[""] * len(antworten),
                 antworten=antworten,
+                visual=_wertetabelle(x_vals, y_vals, hidden_indices),
             ))
 
         return tasks

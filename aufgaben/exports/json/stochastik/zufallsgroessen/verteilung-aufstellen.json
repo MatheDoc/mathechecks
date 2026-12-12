@@ -1,15 +1,21 @@
 [
   {
-    "einleitung": "Eine Manufaktur stellt Keramiktassen her. In der Produktion hat eine Tasse mit der Wahrscheinlichkeit 0,05 einen Glasurfehler (G) und unabhängig davon mit der Wahrscheinlichkeit 0,04 einen Formfehler (F).<br>Einwandfreie Stücke werden für 16 € verkauft, Stücke mit genau einem Fehler als B-Ware für 11 €. Stücke mit beiden Fehlern sind unverkäuflich. Die variablen Stückkosten betragen 4 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
+    "einleitung": "Eine Manufaktur stellt Keramiktassen her. In der Produktion hat eine Tasse mit der Wahrscheinlichkeit 0,05 einen Glasurfehler (G) und unabhängig davon mit der Wahrscheinlichkeit 0,04 einen Formfehler (F).<br>Einwandfreie Stücke werden für 16 € verkauft, Stücke mit genau einem Fehler als B-Ware für 11 €. Stücke mit beiden Fehlern sind unverkäuflich. Die variablen Stückkosten betragen 4 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Deckungsbeitrag für ein einwandfreies Stück und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit genau einem Fehler und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit beiden Fehlern und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=12,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,9120:0,0001}",
-      "Wert: {1:NUMERICAL:=7,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0860:0,0001}",
-      "Wert: {1:NUMERICAL:=-4,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0020:0,0001}"
+      "{1:NUMERICAL:=12,00:0,01}",
+      "{1:NUMERICAL:=0,9120:0,0001}",
+      "{1:NUMERICAL:=7,00:0,01}",
+      "{1:NUMERICAL:=0,0860:0,0001}",
+      "{1:NUMERICAL:=-4,00:0,01}",
+      "{1:NUMERICAL:=0,0020:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -46,21 +52,52 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "einwandfrei",
+            "genau ein Fehler",
+            "beide Fehler"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einem Schulfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,2 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,1.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 5 € ausgezahlt, bei genau einem Gewinnfeld 0,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einem Schulfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,2 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,1.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 5 € ausgezahlt, bei genau einem Gewinnfeld 0,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn bei zwei Gewinnfeldern und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei genau einem Gewinnfeld und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei keinem Gewinnfeld und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=4,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0200:0,0001}",
-      "Wert: {1:NUMERICAL:=-0,50:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,2600:0,0001}",
-      "Wert: {1:NUMERICAL:=-1,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,7200:0,0001}"
+      "{1:NUMERICAL:=4,00:0,01}",
+      "{1:NUMERICAL:=0,0200:0,0001}",
+      "{1:NUMERICAL:=-0,50:0,01}",
+      "{1:NUMERICAL:=0,2600:0,0001}",
+      "{1:NUMERICAL:=-1,00:0,01}",
+      "{1:NUMERICAL:=0,7200:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -97,23 +134,56 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "zwei Gewinnfelder",
+            "genau ein Gewinnfeld",
+            "kein Gewinnfeld"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows (W) oder macOS (M). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 195 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 310 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.",
+    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows (W) oder macOS (M). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 195 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 310 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn für ein Windows-Laptop und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Einsteiger und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Mittelklasse und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Premium und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=195,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,4600:0,0001}",
-      "Wert: {1:NUMERICAL:=110,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1026:0,0001}",
-      "Wert: {1:NUMERICAL:=200,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,3078:0,0001}",
-      "Wert: {1:NUMERICAL:=310,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1296:0,0001}"
+      "{1:NUMERICAL:=195,00:0,01}",
+      "{1:NUMERICAL:=0,4600:0,0001}",
+      "{1:NUMERICAL:=110,00:0,01}",
+      "{1:NUMERICAL:=0,1026:0,0001}",
+      "{1:NUMERICAL:=200,00:0,01}",
+      "{1:NUMERICAL:=0,3078:0,0001}",
+      "{1:NUMERICAL:=310,00:0,01}",
+      "{1:NUMERICAL:=0,1296:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -158,23 +228,61 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Windows-Laptop",
+            "macOS-Laptop, Einsteiger",
+            "macOS-Laptop, Mittelklasse",
+            "macOS-Laptop, Premium"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version (P) oder die Starter-Version (S) einer Lern-App nutzen oder keine Lern-App (k). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen (V) oder zur Unterhaltung (U) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 12,2 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 8,8 Punkte, wer keine App nutzt, 7,3 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
+    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version (P) oder die Starter-Version (S) einer Lern-App nutzen oder keine Lern-App (k). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen (V) oder zur Unterhaltung (U) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 12,2 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 8,8 Punkte, wer keine App nutzt, 7,3 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Wert von $ X $ für die Gruppe „gezieltes Lernen mit der Pro-Version“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „gezieltes Lernen mit der Starter-Version“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „Nutzung zur Unterhaltung“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „keine Lern-App“ und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=12,20:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,1242:0,0001}",
-      "Wert: {1:NUMERICAL:=10,40:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,1271:0,0001}",
-      "Wert: {1:NUMERICAL:=8,80:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,3387:0,0001}",
-      "Wert: {1:NUMERICAL:=7,30:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,4100:0,0001}"
+      "{1:NUMERICAL:=12,20:0,01}",
+      "{1:NUMERICAL:=0,1242:0,0001}",
+      "{1:NUMERICAL:=10,40:0,01}",
+      "{1:NUMERICAL:=0,1271:0,0001}",
+      "{1:NUMERICAL:=8,80:0,01}",
+      "{1:NUMERICAL:=0,3387:0,0001}",
+      "{1:NUMERICAL:=7,30:0,01}",
+      "{1:NUMERICAL:=0,4100:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -215,21 +323,57 @@
               "kante": "0,41"
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Pro-Version zur Vorbereitung",
+            "Starter-Version zur Vorbereitung",
+            "zur Unterhaltung",
+            "keine Lern-App"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "Eine Manufaktur stellt Rucksäcke her. In der Produktion hat ein Rucksack mit der Wahrscheinlichkeit 0,03 einen Nahtfehler (N) und unabhängig davon mit der Wahrscheinlichkeit 0,06 einen Druckfehler (D).<br>Einwandfreie Stücke werden für 48 € verkauft, Stücke mit genau einem Fehler als B-Ware für 34 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 1,50 €. Die variablen Stückkosten betragen 15,80 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
+    "einleitung": "Eine Manufaktur stellt Rucksäcke her. In der Produktion hat ein Rucksack mit der Wahrscheinlichkeit 0,03 einen Nahtfehler (N) und unabhängig davon mit der Wahrscheinlichkeit 0,06 einen Druckfehler (D).<br>Einwandfreie Stücke werden für 48 € verkauft, Stücke mit genau einem Fehler als B-Ware für 34 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 1,50 €. Die variablen Stückkosten betragen 15,80 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Deckungsbeitrag für ein einwandfreies Stück und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit genau einem Fehler und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit beiden Fehlern und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=32,20:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,9118:0,0001}",
-      "Wert: {1:NUMERICAL:=18,20:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0864:0,0001}",
-      "Wert: {1:NUMERICAL:=-17,30:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0018:0,0001}"
+      "{1:NUMERICAL:=32,20:0,01}",
+      "{1:NUMERICAL:=0,9118:0,0001}",
+      "{1:NUMERICAL:=18,20:0,01}",
+      "{1:NUMERICAL:=0,0864:0,0001}",
+      "{1:NUMERICAL:=-17,30:0,01}",
+      "{1:NUMERICAL:=0,0018:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -266,21 +410,52 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "einwandfrei",
+            "genau ein Fehler",
+            "beide Fehler"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einem Stadtfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,4 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,4.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 6 € ausgezahlt, bei genau einem Gewinnfeld 1,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einem Stadtfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,4 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,4.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 6 € ausgezahlt, bei genau einem Gewinnfeld 1,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn bei zwei Gewinnfeldern und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei genau einem Gewinnfeld und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei keinem Gewinnfeld und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=5,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1600:0,0001}",
-      "Wert: {1:NUMERICAL:=0,50:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,4800:0,0001}",
-      "Wert: {1:NUMERICAL:=-1,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,3600:0,0001}"
+      "{1:NUMERICAL:=5,00:0,01}",
+      "{1:NUMERICAL:=0,1600:0,0001}",
+      "{1:NUMERICAL:=0,50:0,01}",
+      "{1:NUMERICAL:=0,4800:0,0001}",
+      "{1:NUMERICAL:=-1,00:0,01}",
+      "{1:NUMERICAL:=0,3600:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -317,23 +492,56 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "zwei Gewinnfelder",
+            "genau ein Gewinnfeld",
+            "kein Gewinnfeld"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Ein Fahrradladen verkauft Cityräder (C) und E-Bikes (B). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Kategorie 100 €. Für ein E-Bike beträgt er 195 € (Einsteiger), 260 € (Mittelklasse) und 430 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.",
+    "einleitung": "Ein Fahrradladen verkauft Cityräder (C) und E-Bikes (B). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Kategorie 100 €. Für ein E-Bike beträgt er 195 € (Einsteiger), 260 € (Mittelklasse) und 430 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn für ein Cityrad und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein E-Bike der Kategorie Einsteiger und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein E-Bike der Kategorie Mittelklasse und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein E-Bike der Kategorie Premium und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=100,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,4100:0,0001}",
-      "Wert: {1:NUMERICAL:=195,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,3422:0,0001}",
-      "Wert: {1:NUMERICAL:=260,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0885:0,0001}",
-      "Wert: {1:NUMERICAL:=430,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1593:0,0001}"
+      "{1:NUMERICAL:=100,00:0,01}",
+      "{1:NUMERICAL:=0,4100:0,0001}",
+      "{1:NUMERICAL:=195,00:0,01}",
+      "{1:NUMERICAL:=0,3422:0,0001}",
+      "{1:NUMERICAL:=260,00:0,01}",
+      "{1:NUMERICAL:=0,0885:0,0001}",
+      "{1:NUMERICAL:=430,00:0,01}",
+      "{1:NUMERICAL:=0,1593:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -378,23 +586,61 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Cityrad",
+            "E-Bike, Einsteiger",
+            "E-Bike, Mittelklasse",
+            "E-Bike, Premium"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "Ein Fitnessstudio wertet die Verträge seiner Mitglieder aus: Komfort-Tarif (K), Basis-Tarif (B) oder Probemonat (T). Mitglieder mit Komfort- oder Basis-Tarif können ein Kurspaket (Z) dazubuchen.<br>Der Komfort-Tarif kostet 50 € im Monat, der Basis-Tarif 38 €. Das Kurspaket kostet bei beiden Tarifen zusätzlich 12 €. Mitglieder im Probemonat zahlen nichts.<br>Die Zufallsgröße $ X $ beschreibt die monatliche Zahlung eines zufällig ausgewählten Mitglieds.",
+    "einleitung": "Ein Fitnessstudio wertet die Verträge seiner Mitglieder aus: Komfort-Tarif (K), Basis-Tarif (B) oder Probemonat (T). Mitglieder mit Komfort- oder Basis-Tarif können ein Kurspaket (Z) dazubuchen.<br>Der Komfort-Tarif kostet 50 € im Monat, der Basis-Tarif 38 €. Das Kurspaket kostet bei beiden Tarifen zusätzlich 12 €. Mitglieder im Probemonat zahlen nichts.<br>Die Zufallsgröße $ X $ beschreibt die monatliche Zahlung eines zufällig ausgewählten Mitglieds.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib die monatliche Zahlung für „Komfort-Tarif mit Kurspaket“ und deren Wahrscheinlichkeit an.",
-      "Gib die monatliche Zahlung für „Komfort-Tarif ohne Kurspaket oder Basis-Tarif mit Kurspaket“ und deren Wahrscheinlichkeit an.",
-      "Gib die monatliche Zahlung für „Basis-Tarif ohne Kurspaket“ und deren Wahrscheinlichkeit an.",
-      "Gib die monatliche Zahlung für „Probemonat“ und deren Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=62,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1702:0,0001}",
-      "Wert: {1:NUMERICAL:=50,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,2470:0,0001}",
-      "Wert: {1:NUMERICAL:=38,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,2928:0,0001}",
-      "Wert: {1:NUMERICAL:=0,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,2900:0,0001}"
+      "{1:NUMERICAL:=62,00:0,01}",
+      "{1:NUMERICAL:=0,1702:0,0001}",
+      "{1:NUMERICAL:=50,00:0,01}",
+      "{1:NUMERICAL:=0,2470:0,0001}",
+      "{1:NUMERICAL:=38,00:0,01}",
+      "{1:NUMERICAL:=0,2928:0,0001}",
+      "{1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=0,2900:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -435,21 +681,57 @@
               "kante": "0,29"
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Komfort mit Kurspaket",
+            "Komfort ohne Kurspaket oder Basis mit Kurspaket",
+            "Basis ohne Kurspaket",
+            "Probemonat"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "Eine Manufaktur stellt Fahrradhelme her. In der Produktion hat ein Helm mit der Wahrscheinlichkeit 0,08 einen Lackfehler (L) und unabhängig davon mit der Wahrscheinlichkeit 0,08 einen Fehler am Verschluss (V).<br>Einwandfreie Stücke werden für 65 € verkauft, Stücke mit genau einem Fehler als B-Ware für 32 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 16,90 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
+    "einleitung": "Eine Manufaktur stellt Fahrradhelme her. In der Produktion hat ein Helm mit der Wahrscheinlichkeit 0,08 einen Lackfehler (L) und unabhängig davon mit der Wahrscheinlichkeit 0,08 einen Fehler am Verschluss (V).<br>Einwandfreie Stücke werden für 65 € verkauft, Stücke mit genau einem Fehler als B-Ware für 32 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 0,50 €. Die variablen Stückkosten betragen 16,90 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Deckungsbeitrag für ein einwandfreies Stück und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit genau einem Fehler und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit beiden Fehlern und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=48,10:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,8464:0,0001}",
-      "Wert: {1:NUMERICAL:=15,10:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1472:0,0001}",
-      "Wert: {1:NUMERICAL:=-17,40:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0064:0,0001}"
+      "{1:NUMERICAL:=48,10:0,01}",
+      "{1:NUMERICAL:=0,8464:0,0001}",
+      "{1:NUMERICAL:=15,10:0,01}",
+      "{1:NUMERICAL:=0,1472:0,0001}",
+      "{1:NUMERICAL:=-17,40:0,01}",
+      "{1:NUMERICAL:=0,0064:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -486,21 +768,52 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "einwandfrei",
+            "genau ein Fehler",
+            "beide Fehler"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einem Weihnachtsmarkt werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,2 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,2.<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 10 € ausgezahlt, bei genau einem Gewinnfeld 4 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einem Weihnachtsmarkt werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,2 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,2.<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 10 € ausgezahlt, bei genau einem Gewinnfeld 4 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn bei zwei Gewinnfeldern und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei genau einem Gewinnfeld und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei keinem Gewinnfeld und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=8,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0400:0,0001}",
-      "Wert: {1:NUMERICAL:=2,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,3200:0,0001}",
-      "Wert: {1:NUMERICAL:=-2,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,6400:0,0001}"
+      "{1:NUMERICAL:=8,00:0,01}",
+      "{1:NUMERICAL:=0,0400:0,0001}",
+      "{1:NUMERICAL:=2,00:0,01}",
+      "{1:NUMERICAL:=0,3200:0,0001}",
+      "{1:NUMERICAL:=-2,00:0,01}",
+      "{1:NUMERICAL:=0,6400:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -537,23 +850,56 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "zwei Gewinnfelder",
+            "genau ein Gewinnfeld",
+            "kein Gewinnfeld"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows (W) oder macOS (M). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 175 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 270 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.",
+    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows (W) oder macOS (M). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 175 €. Für ein macOS-Laptop beträgt er 110 € (Einsteiger), 200 € (Mittelklasse) und 270 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn für ein Windows-Laptop und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Einsteiger und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Mittelklasse und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Premium und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=175,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,5700:0,0001}",
-      "Wert: {1:NUMERICAL:=110,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1720:0,0001}",
-      "Wert: {1:NUMERICAL:=200,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0903:0,0001}",
-      "Wert: {1:NUMERICAL:=270,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1677:0,0001}"
+      "{1:NUMERICAL:=175,00:0,01}",
+      "{1:NUMERICAL:=0,5700:0,0001}",
+      "{1:NUMERICAL:=110,00:0,01}",
+      "{1:NUMERICAL:=0,1720:0,0001}",
+      "{1:NUMERICAL:=200,00:0,01}",
+      "{1:NUMERICAL:=0,0903:0,0001}",
+      "{1:NUMERICAL:=270,00:0,01}",
+      "{1:NUMERICAL:=0,1677:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -598,23 +944,61 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Windows-Laptop",
+            "macOS-Laptop, Einsteiger",
+            "macOS-Laptop, Mittelklasse",
+            "macOS-Laptop, Premium"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version (P) oder die Starter-Version (S) einer Lern-App nutzen oder keine Lern-App (k). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen (V) oder zur Unterhaltung (U) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,6 Punkte, mit der Starter-Version 10,3 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 8,7 Punkte, wer keine App nutzt, 8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
+    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version (P) oder die Starter-Version (S) einer Lern-App nutzen oder keine Lern-App (k). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen (V) oder zur Unterhaltung (U) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,6 Punkte, mit der Starter-Version 10,3 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 8,7 Punkte, wer keine App nutzt, 8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Wert von $ X $ für die Gruppe „gezieltes Lernen mit der Pro-Version“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „gezieltes Lernen mit der Starter-Version“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „Nutzung zur Unterhaltung“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „keine Lern-App“ und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=11,60:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,1980:0,0001}",
-      "Wert: {1:NUMERICAL:=10,30:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,2788:0,0001}",
-      "Wert: {1:NUMERICAL:=8,70:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,2332:0,0001}",
-      "Wert: {1:NUMERICAL:=8,00:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,2900:0,0001}"
+      "{1:NUMERICAL:=11,60:0,01}",
+      "{1:NUMERICAL:=0,1980:0,0001}",
+      "{1:NUMERICAL:=10,30:0,01}",
+      "{1:NUMERICAL:=0,2788:0,0001}",
+      "{1:NUMERICAL:=8,70:0,01}",
+      "{1:NUMERICAL:=0,2332:0,0001}",
+      "{1:NUMERICAL:=8,00:0,01}",
+      "{1:NUMERICAL:=0,2900:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -655,21 +1039,57 @@
               "kante": "0,29"
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Pro-Version zur Vorbereitung",
+            "Starter-Version zur Vorbereitung",
+            "zur Unterhaltung",
+            "keine Lern-App"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "Eine Manufaktur stellt Holzspielzeuge her. In der Produktion hat ein Spielzeug mit der Wahrscheinlichkeit 0,02 einen Farbfehler (F) und unabhängig davon mit der Wahrscheinlichkeit 0,12 einen Montagefehler (M).<br>Einwandfreie Stücke werden für 25 € verkauft, Stücke mit genau einem Fehler als B-Ware für 15 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 1,50 €. Die variablen Stückkosten betragen 6,30 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
+    "einleitung": "Eine Manufaktur stellt Holzspielzeuge her. In der Produktion hat ein Spielzeug mit der Wahrscheinlichkeit 0,02 einen Farbfehler (F) und unabhängig davon mit der Wahrscheinlichkeit 0,12 einen Montagefehler (M).<br>Einwandfreie Stücke werden für 25 € verkauft, Stücke mit genau einem Fehler als B-Ware für 15 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 1,50 €. Die variablen Stückkosten betragen 6,30 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Deckungsbeitrag für ein einwandfreies Stück und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit genau einem Fehler und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit beiden Fehlern und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=18,70:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,8624:0,0001}",
-      "Wert: {1:NUMERICAL:=8,70:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1352:0,0001}",
-      "Wert: {1:NUMERICAL:=-7,80:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0024:0,0001}"
+      "{1:NUMERICAL:=18,70:0,01}",
+      "{1:NUMERICAL:=0,8624:0,0001}",
+      "{1:NUMERICAL:=8,70:0,01}",
+      "{1:NUMERICAL:=0,1352:0,0001}",
+      "{1:NUMERICAL:=-7,80:0,01}",
+      "{1:NUMERICAL:=0,0024:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -706,21 +1126,52 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "einwandfrei",
+            "genau ein Fehler",
+            "beide Fehler"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einer Kirmes werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,3 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,4.<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 8 € ausgezahlt, bei genau einem Gewinnfeld 2 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einer Kirmes werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,3 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,4.<br>Der Einsatz beträgt 2 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 8 € ausgezahlt, bei genau einem Gewinnfeld 2 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn bei zwei Gewinnfeldern und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei genau einem Gewinnfeld und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei keinem Gewinnfeld und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=6,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1200:0,0001}",
-      "Wert: {1:NUMERICAL:=0,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,4600:0,0001}",
-      "Wert: {1:NUMERICAL:=-2,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,4200:0,0001}"
+      "{1:NUMERICAL:=6,00:0,01}",
+      "{1:NUMERICAL:=0,1200:0,0001}",
+      "{1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=0,4600:0,0001}",
+      "{1:NUMERICAL:=-2,00:0,01}",
+      "{1:NUMERICAL:=0,4200:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -757,23 +1208,56 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "zwei Gewinnfelder",
+            "genau ein Gewinnfeld",
+            "kein Gewinnfeld"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Ein Fahrradladen verkauft Cityräder (C) und E-Bikes (B). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Kategorie 90 €. Für ein E-Bike beträgt er 160 € (Einsteiger), 250 € (Mittelklasse) und 405 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.",
+    "einleitung": "Ein Fahrradladen verkauft Cityräder (C) und E-Bikes (B). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Cityrad unabhängig von der Kategorie 90 €. Für ein E-Bike beträgt er 160 € (Einsteiger), 250 € (Mittelklasse) und 405 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn für ein Cityrad und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein E-Bike der Kategorie Einsteiger und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein E-Bike der Kategorie Mittelklasse und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein E-Bike der Kategorie Premium und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=90,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,5900:0,0001}",
-      "Wert: {1:NUMERICAL:=160,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0902:0,0001}",
-      "Wert: {1:NUMERICAL:=250,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0738:0,0001}",
-      "Wert: {1:NUMERICAL:=405,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,2460:0,0001}"
+      "{1:NUMERICAL:=90,00:0,01}",
+      "{1:NUMERICAL:=0,5900:0,0001}",
+      "{1:NUMERICAL:=160,00:0,01}",
+      "{1:NUMERICAL:=0,0902:0,0001}",
+      "{1:NUMERICAL:=250,00:0,01}",
+      "{1:NUMERICAL:=0,0738:0,0001}",
+      "{1:NUMERICAL:=405,00:0,01}",
+      "{1:NUMERICAL:=0,2460:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -818,23 +1302,61 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Cityrad",
+            "E-Bike, Einsteiger",
+            "E-Bike, Mittelklasse",
+            "E-Bike, Premium"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "Ein Fitnessstudio wertet die Verträge seiner Mitglieder aus: Komfort-Tarif (K), Basis-Tarif (B) oder Probemonat (T). Mitglieder mit Komfort- oder Basis-Tarif können ein Kurspaket (Z) dazubuchen.<br>Der Komfort-Tarif kostet 43 € im Monat, der Basis-Tarif 35 €. Das Kurspaket kostet bei beiden Tarifen zusätzlich 8 €. Mitglieder im Probemonat zahlen 10 €.<br>Die Zufallsgröße $ X $ beschreibt die monatliche Zahlung eines zufällig ausgewählten Mitglieds.",
+    "einleitung": "Ein Fitnessstudio wertet die Verträge seiner Mitglieder aus: Komfort-Tarif (K), Basis-Tarif (B) oder Probemonat (T). Mitglieder mit Komfort- oder Basis-Tarif können ein Kurspaket (Z) dazubuchen.<br>Der Komfort-Tarif kostet 43 € im Monat, der Basis-Tarif 35 €. Das Kurspaket kostet bei beiden Tarifen zusätzlich 8 €. Mitglieder im Probemonat zahlen 10 €.<br>Die Zufallsgröße $ X $ beschreibt die monatliche Zahlung eines zufällig ausgewählten Mitglieds.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib die monatliche Zahlung für „Komfort-Tarif mit Kurspaket“ und deren Wahrscheinlichkeit an.",
-      "Gib die monatliche Zahlung für „Komfort-Tarif ohne Kurspaket oder Basis-Tarif mit Kurspaket“ und deren Wahrscheinlichkeit an.",
-      "Gib die monatliche Zahlung für „Basis-Tarif ohne Kurspaket“ und deren Wahrscheinlichkeit an.",
-      "Gib die monatliche Zahlung für „Probemonat“ und deren Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=51,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1800:0,0001}",
-      "Wert: {1:NUMERICAL:=43,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1365:0,0001}",
-      "Wert: {1:NUMERICAL:=35,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,4335:0,0001}",
-      "Wert: {1:NUMERICAL:=10,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,2500:0,0001}"
+      "{1:NUMERICAL:=51,00:0,01}",
+      "{1:NUMERICAL:=0,1800:0,0001}",
+      "{1:NUMERICAL:=43,00:0,01}",
+      "{1:NUMERICAL:=0,1365:0,0001}",
+      "{1:NUMERICAL:=35,00:0,01}",
+      "{1:NUMERICAL:=0,4335:0,0001}",
+      "{1:NUMERICAL:=10,00:0,01}",
+      "{1:NUMERICAL:=0,2500:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -875,21 +1397,57 @@
               "kante": "0,25"
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Komfort mit Kurspaket",
+            "Komfort ohne Kurspaket oder Basis mit Kurspaket",
+            "Basis ohne Kurspaket",
+            "Probemonat"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "Eine Manufaktur stellt Keramiktassen her. In der Produktion hat eine Tasse mit der Wahrscheinlichkeit 0,06 einen Glasurfehler (G) und unabhängig davon mit der Wahrscheinlichkeit 0,1 einen Formfehler (F).<br>Einwandfreie Stücke werden für 15 € verkauft, Stücke mit genau einem Fehler als B-Ware für 10 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 1,50 €. Die variablen Stückkosten betragen 3,90 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).",
+    "einleitung": "Eine Manufaktur stellt Keramiktassen her. In der Produktion hat eine Tasse mit der Wahrscheinlichkeit 0,06 einen Glasurfehler (G) und unabhängig davon mit der Wahrscheinlichkeit 0,1 einen Formfehler (F).<br>Einwandfreie Stücke werden für 15 € verkauft, Stücke mit genau einem Fehler als B-Ware für 10 €. Stücke mit beiden Fehlern sind unverkäuflich. Für jedes Stück mit beiden Fehlern entstehen zusätzlich Entsorgungskosten von 1,50 €. Die variablen Stückkosten betragen 3,90 €.<br>Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten und gegebenenfalls Entsorgungskosten).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Deckungsbeitrag für ein einwandfreies Stück und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit genau einem Fehler und dessen Wahrscheinlichkeit an.",
-      "Gib den Deckungsbeitrag für ein Stück mit beiden Fehlern und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=11,10:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,8460:0,0001}",
-      "Wert: {1:NUMERICAL:=6,10:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1480:0,0001}",
-      "Wert: {1:NUMERICAL:=-5,40:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0060:0,0001}"
+      "{1:NUMERICAL:=11,10:0,01}",
+      "{1:NUMERICAL:=0,8460:0,0001}",
+      "{1:NUMERICAL:=6,10:0,01}",
+      "{1:NUMERICAL:=0,1480:0,0001}",
+      "{1:NUMERICAL:=-5,40:0,01}",
+      "{1:NUMERICAL:=0,0060:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -926,21 +1484,52 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "einwandfrei",
+            "genau ein Fehler",
+            "beide Fehler"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Bei einem Spiel auf einem Schulfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,5 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,3.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 4 € ausgezahlt, bei genau einem Gewinnfeld 0,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).",
+    "einleitung": "Bei einem Spiel auf einem Schulfest werden nacheinander zwei Glücksräder gedreht. Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit 0,5 auf einem Gewinnfeld (G), beim zweiten mit der Wahrscheinlichkeit 0,3.<br>Der Einsatz beträgt 1 €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden 4 € ausgezahlt, bei genau einem Gewinnfeld 0,50 €, sonst nichts.<br>Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz).<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn bei zwei Gewinnfeldern und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei genau einem Gewinnfeld und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn bei keinem Gewinnfeld und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=3,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1500:0,0001}",
-      "Wert: {1:NUMERICAL:=-0,50:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,5000:0,0001}",
-      "Wert: {1:NUMERICAL:=-1,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,3500:0,0001}"
+      "{1:NUMERICAL:=3,00:0,01}",
+      "{1:NUMERICAL:=0,1500:0,0001}",
+      "{1:NUMERICAL:=-0,50:0,01}",
+      "{1:NUMERICAL:=0,5000:0,0001}",
+      "{1:NUMERICAL:=-1,00:0,01}",
+      "{1:NUMERICAL:=0,3500:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -977,23 +1566,56 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "zwei Gewinnfelder",
+            "genau ein Gewinnfeld",
+            "kein Gewinnfeld"
+          ],
+          "x": [
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5
         }
       }
     }
   },
   {
-    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows (W) oder macOS (M). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 155 €. Für ein macOS-Laptop beträgt er 130 € (Einsteiger), 215 € (Mittelklasse) und 315 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.",
+    "einleitung": "Ein Elektronikfachmarkt verkauft Laptops mit Windows (W) oder macOS (M). Außerdem wird die Gerätekategorie erfasst: Einsteiger (E), Mittelklasse (K), Premium (P). Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>Der Gewinn beträgt für ein Windows-Laptop unabhängig von der Kategorie 155 €. Für ein macOS-Laptop beträgt er 130 € (Einsteiger), 215 € (Mittelklasse) und 315 € (Premium).<br>Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Gewinn für ein Windows-Laptop und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Einsteiger und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Mittelklasse und dessen Wahrscheinlichkeit an.",
-      "Gib den Gewinn für ein macOS-Laptop der Kategorie Premium und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=155,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,5500:0,0001}",
-      "Wert: {1:NUMERICAL:=130,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,0855:0,0001}",
-      "Wert: {1:NUMERICAL:=215,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,1350:0,0001}",
-      "Wert: {1:NUMERICAL:=315,00:0,01} €, Wahrscheinlichkeit: {1:NUMERICAL:=0,2295:0,0001}"
+      "{1:NUMERICAL:=155,00:0,01}",
+      "{1:NUMERICAL:=0,5500:0,0001}",
+      "{1:NUMERICAL:=130,00:0,01}",
+      "{1:NUMERICAL:=0,0855:0,0001}",
+      "{1:NUMERICAL:=215,00:0,01}",
+      "{1:NUMERICAL:=0,1350:0,0001}",
+      "{1:NUMERICAL:=315,00:0,01}",
+      "{1:NUMERICAL:=0,2295:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -1038,23 +1660,61 @@
               ]
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Windows-Laptop",
+            "macOS-Laptop, Einsteiger",
+            "macOS-Laptop, Mittelklasse",
+            "macOS-Laptop, Premium"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }
   },
   {
-    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version (P) oder die Starter-Version (S) einer Lern-App nutzen oder keine Lern-App (k). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen (V) oder zur Unterhaltung (U) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,9 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 9,1 Punkte, wer keine App nutzt, 6,8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.",
+    "einleitung": "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version (P) oder die Starter-Version (S) einer Lern-App nutzen oder keine Lern-App (k). Wer eine App nutzt, wurde gefragt, ob er sie vor allem zur Vorbereitung auf Prüfungen (V) oder zur Unterhaltung (U) verwendet.<br>In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel 11,9 Punkte, mit der Starter-Version 10,4 Punkte. Wer die App (egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel 9,1 Punkte, wer keine App nutzt, 6,8 Punkte.<br>Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu.<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $.",
     "fragen": [
-      "Gib den Wert von $ X $ für die Gruppe „gezieltes Lernen mit der Pro-Version“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „gezieltes Lernen mit der Starter-Version“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „Nutzung zur Unterhaltung“ und dessen Wahrscheinlichkeit an.",
-      "Gib den Wert von $ X $ für die Gruppe „keine Lern-App“ und dessen Wahrscheinlichkeit an."
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     "antworten": [
-      "Wert: {1:NUMERICAL:=11,90:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,0810:0,0001}",
-      "Wert: {1:NUMERICAL:=10,40:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,1365:0,0001}",
-      "Wert: {1:NUMERICAL:=9,10:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,3225:0,0001}",
-      "Wert: {1:NUMERICAL:=6,80:0,01}, Wahrscheinlichkeit: {1:NUMERICAL:=0,4600:0,0001}"
+      "{1:NUMERICAL:=11,90:0,01}",
+      "{1:NUMERICAL:=0,0810:0,0001}",
+      "{1:NUMERICAL:=10,40:0,01}",
+      "{1:NUMERICAL:=0,1365:0,0001}",
+      "{1:NUMERICAL:=9,10:0,01}",
+      "{1:NUMERICAL:=0,3225:0,0001}",
+      "{1:NUMERICAL:=6,80:0,01}",
+      "{1:NUMERICAL:=0,4600:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -1095,6 +1755,36 @@
               "kante": "0,46"
             }
           ]
+        },
+        "verteilung": {
+          "ergebnisse": [
+            "Pro-Version zur Vorbereitung",
+            "Starter-Version zur Vorbereitung",
+            "zur Unterhaltung",
+            "keine Lern-App"
+          ],
+          "x": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "p": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "felder": {
+          "x0": 0,
+          "p0": 1,
+          "x1": 2,
+          "p1": 3,
+          "x2": 4,
+          "p2": 5,
+          "x3": 6,
+          "p3": 7
         }
       }
     }

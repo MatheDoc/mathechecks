@@ -69,8 +69,15 @@ def _sigma(x: list[Fraction], p: list[Fraction]) -> float:
     return sqrt(float(sum(((a - e) ** 2 * b for a, b in zip(x, p)), Fraction(0))))
 
 
-def _tabelle(x: list, p: list) -> dict:
-    return {"type": "plot", "spec": {"type": "wkt-tabelle", "x": x, "p": p}}
+def _tabelle(x: list, p: list, felder: dict[str, int] | None = None) -> dict:
+    """``felder``: leere Zelle (``x<i>``/``p<i>``) → Index in ``antworten``; dort steht die Eingabe."""
+    spec: dict = {"type": "wkt-tabelle", "x": x, "p": p}
+    if felder:
+        spec["felder"] = felder
+    return {"type": "plot", "spec": spec}
+
+
+_EINE_WSK = " Ergänze die fehlende Wahrscheinlichkeit in der Tabelle."
 
 
 def _p_zelle(p: Fraction | None) -> float | None:
@@ -249,15 +256,15 @@ def _fehl_hauptgewinn(rng: random.Random) -> Task:
     einleitung = (
         f"Bei einem Glücksspiel beträgt der Einsatz {_euro(einsatz)} €. Ausgezahlt werden nichts, {preise[0]} €, "
         f"{preise[1]} € oder ein Hauptgewinn. Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden "
-        "Person (Auszahlung minus Einsatz) in €. In der Tabelle fehlen die Wahrscheinlichkeit für eine Niete "
-        "und der Gewinn beim Hauptgewinn."
+        "Person (Auszahlung minus Einsatz) in €. Der Gewinn beim Hauptgewinn ist in der Tabelle noch offen."
     )
     fragen = [
-        "Bestimme die Wahrscheinlichkeit für eine Niete.",
+        "",
         f"Bestimme die Auszahlung beim Hauptgewinn so, dass {_bedingung_betreiber(b)}.",
     ]
     antworten = [numerical_stochastik_calc(float(p[0])), _num(haupt) + " €"]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_tabelle(x_zelle, p_zelle))
+    return Task(einleitung=einleitung + _EINE_WSK, fragen=fragen, antworten=antworten,
+                visual=_tabelle(x_zelle, p_zelle, {"p0": 0}))
 
 
 def _fehl_preis(rng: random.Random) -> Task:
@@ -284,12 +291,13 @@ def _fehl_preis(rng: random.Random) -> Task:
         "(der Reihe nach: einwandfrei, B-Ware, Ausschuss)."
     )
     fragen = [
-        "Bestimme die Wahrscheinlichkeit für einwandfreie Ware.",
+        "",
         f"Bestimme den Preis $ p $, bei dem der Deckungsbeitrag pro Stück im Mittel {_euro(ziel)} € beträgt "
         "(auf Cent gerundet).",
     ]
     antworten = [numerical_stochastik_calc(float(p[0])), _num(round(float(preis), 2)) + " €"]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_tabelle(x_zelle, p_zelle))
+    return Task(einleitung=einleitung + _EINE_WSK, fragen=fragen, antworten=antworten,
+                visual=_tabelle(x_zelle, p_zelle, {"p0": 0}))
 
 
 def _fehl_einsatz(rng: random.Random) -> Task:
@@ -307,11 +315,12 @@ def _fehl_einsatz(rng: random.Random) -> Task:
         "(Auszahlung minus Einsatz) in €."
     )
     fragen = [
-        "Bestimme die Wahrscheinlichkeit, dass nichts ausgezahlt wird.",
+        "",
         f"Bestimme den Einsatz $ e $ so, dass {_bedingung_betreiber(b)}.",
     ]
     antworten = [numerical_stochastik_calc(float(p[0])), _num(einsatz) + " €"]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_tabelle(x_zelle, p_zelle))
+    return Task(einleitung=einleitung + _EINE_WSK, fragen=fragen, antworten=antworten,
+                visual=_tabelle(x_zelle, p_zelle, {"p0": 0}))
 
 
 class KennzahlenFehlWskGenerator(TaskGenerator):
@@ -343,9 +352,7 @@ def _zwei_bewertung(rng: random.Random):
         f"beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das "
         f"Restaurant {_txt(_ew(x, p))} Sterne."
     )
-    namen = [(f"eine Bewertung mit {int(x[k])} Stern{'en' if x[k] != 1 else ''}",
-              f"{int(x[k])} Stern{'e' if x[k] != 1 else ''}") for k in (i, j)]
-    return einleitung, x, p, i, j, namen
+    return einleitung, x, p, i, j
 
 
 def _zwei_gluecksrad(rng: random.Random):
@@ -361,8 +368,7 @@ def _zwei_gluecksrad(rng: random.Random):
         f"Bei einem Glücksrad beträgt der Einsatz {_euro(einsatz)} €. Die Zufallsgröße $ X $ beschreibt die "
         f"Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel {_euro(b)} € ein."
     )
-    namen = [(f"eine Auszahlung von {_euro(x[k])} €", f"{_euro(x[k])} €") for k in (i, j)]
-    return einleitung, x, p, i, j, namen
+    return einleitung, x, p, i, j
 
 
 def _zwei_notdienst(rng: random.Random):
@@ -373,9 +379,7 @@ def _zwei_notdienst(rng: random.Random):
         "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der "
         f"Notfalleinsätze an einem Tag. Im Mittel sind es {_txt(_ew(x, p))} Einsätze pro Tag."
     )
-    namen = [("genau einen Einsatz", "1 Einsatz") if x[k] == 1 else (f"genau {int(x[k])} Einsätze", f"{int(x[k])} Einsätze")
-             for k in (i, j)]
-    return einleitung, x, p, i, j, namen
+    return einleitung, x, p, i, j
 
 
 def _zwei_nutzung(rng: random.Random):
@@ -389,8 +393,7 @@ def _zwei_nutzung(rng: random.Random):
         "$ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. "
         f"Die mittlere Nutzungsdauer beträgt {_txt(_ew(x, p))} Tage."
     )
-    namen = [("ein Verleihfahrzeug", "Verleihfahrzeug"), ("einen privaten E-Scooter", "privater E-Scooter")]
-    return einleitung, x, p, 0, 1, namen
+    return einleitung, x, p, 0, 1
 
 
 class KennzahlenFehlWsk2Generator(TaskGenerator):
@@ -403,18 +406,12 @@ class KennzahlenFehlWsk2Generator(TaskGenerator):
         bauer = [_zwei_bewertung, _zwei_gluecksrad, _zwei_notdienst, _zwei_nutzung]
         tasks: list[Task] = []
         for n in range(count):
-            einleitung, x, p, i, j, namen = bauer[n % len(bauer)](rng)
+            einleitung, x, p, i, j = bauer[n % len(bauer)](rng)
             p_zelle = [None if k in (i, j) else _p_zelle(v) for k, v in enumerate(p)]
-            (frage1, label1), (frage2, label2) = namen
-            fragen = [f"Bestimme die Wahrscheinlichkeiten für {frage1} und für {frage2}."]
-            antworten = [
-                f"{label1}: {numerical_stochastik_calc(float(p[i]))}, "
-                f"{label2}: {numerical_stochastik_calc(float(p[j]))}"
-            ]
             tasks.append(Task(
-                einleitung=einleitung,
-                fragen=fragen,
-                antworten=antworten,
-                visual=_tabelle([_tex(v) for v in x], p_zelle),
+                einleitung=einleitung + " Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
+                fragen=["", ""],
+                antworten=[numerical_stochastik_calc(float(p[i])), numerical_stochastik_calc(float(p[j]))],
+                visual=_tabelle([_tex(v) for v in x], p_zelle, {f"p{i}": 0, f"p{j}": 1}),
             ))
         return tasks

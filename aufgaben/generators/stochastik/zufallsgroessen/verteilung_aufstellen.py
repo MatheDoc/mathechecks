@@ -1,8 +1,10 @@
 """Wahrscheinlichkeitsverteilung einer Zufallsgröße aus einem Baumdiagramm aufstellen.
 
 Jede Aufgabe zeigt ein vollständiges Baumdiagramm (Visual ``baum``, Werte an den Ästen)
-und beschreibt, welcher Wert der Zufallsgröße zu welchem Ergebnis gehört. Gefragt ist
-für jede Ergebnisgruppe der Wert von X und seine Wahrscheinlichkeit. Mindestens eine
+und beschreibt, welcher Wert der Zufallsgröße zu welchem Ergebnis gehört. Darunter steht
+die leere Verteilungstabelle (``spec.verteilung``, Kopfzeile mit den Ergebnisgruppen in
+Worten, nicht als Pfade: das Zuordnen der Pfade ist Teil der Aufgabe); Wert von X und
+Wahrscheinlichkeit werden je Gruppe direkt in die Tabelle eingetragen. Mindestens eine
 Gruppe fasst mehrere Pfade zusammen (Pfadadditionsregel), Werte sind oft negativ oder
 nicht ganzzahlig.
 
@@ -51,14 +53,27 @@ def _kante(label: str, p: Fraction, kinder: list[dict] | None = None) -> dict:
     return knoten
 
 
-def _baum_visual(kinder: list[dict]) -> dict:
-    return {"type": "plot", "spec": {"type": "baum", "baum": {"children": kinder}}}
+_AUFTRAG = "<br>Vervollständige die Tabelle zur Wahrscheinlichkeitsverteilung von $ X $."
 
 
-def _antwort(wert: Fraction, p: Fraction, einheit: str) -> str:
-    feld_wert = numerical(float(wert), tolerance=0.01, decimals=2)
-    einheit_txt = f" {einheit}" if einheit else ""
-    return f"Wert: {feld_wert}{einheit_txt}, Wahrscheinlichkeit: {numerical_stochastik_calc(float(p))}"
+def _task(einleitung: str, kinder: list[dict], gruppen: list[tuple[str, Fraction, Fraction]]) -> Task:
+    """Baum mit leerer Verteilungstabelle; ``gruppen``: (Ergebnis in Worten, Wert von X, Wahrscheinlichkeit)."""
+    antworten: list[str] = []
+    felder: dict[str, int] = {}
+    for k, (_, wert, p) in enumerate(gruppen):
+        felder[f"x{k}"] = len(antworten)
+        antworten.append(numerical(float(wert), tolerance=0.01, decimals=2))
+        felder[f"p{k}"] = len(antworten)
+        antworten.append(numerical_stochastik_calc(float(p)))
+    n = len(gruppen)
+    spec = {
+        "type": "baum",
+        "baum": {"children": kinder},
+        "verteilung": {"ergebnisse": [g for g, _, _ in gruppen], "x": [None] * n, "p": [None] * n},
+        "felder": felder,
+    }
+    return Task(einleitung=einleitung + _AUFTRAG, fragen=[""] * len(antworten), antworten=antworten,
+                visual={"type": "plot", "spec": spec})
 
 
 # -- 1. Produktion mit zwei unabhängigen Fehlern ------------------------------------------
@@ -105,13 +120,11 @@ def _produktion(rng: random.Random, idx: int) -> Task:
         "und gegebenenfalls Entsorgungskosten)."
     )
     gruppen = [
-        ("ein einwandfreies Stück", preis_a - kosten, w_a),
-        ("ein Stück mit genau einem Fehler", preis_b - kosten, w_b),
-        ("ein Stück mit beiden Fehlern", -kosten - entsorgung, w_x),
+        ("einwandfrei", preis_a - kosten, w_a),
+        ("genau ein Fehler", preis_b - kosten, w_b),
+        ("beide Fehler", -kosten - entsorgung, w_x),
     ]
-    fragen = [f"Gib den Deckungsbeitrag für {g} und dessen Wahrscheinlichkeit an." for g, _, _ in gruppen]
-    antworten = [_antwort(w, p, "€") for _, w, p in gruppen]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_baum_visual(baum))
+    return _task(einleitung, baum, gruppen)
 
 
 # -- 2. Gewinnspiel mit zwei Glücksrädern -------------------------------------------------
@@ -139,13 +152,11 @@ def _gewinnspiel(rng: random.Random, idx: int) -> Task:
         "Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz)."
     )
     gruppen = [
-        ("zwei Gewinnfeldern", zwei - einsatz, q1 * q2),
-        ("genau einem Gewinnfeld", eins - einsatz, q1 * (1 - q2) + (1 - q1) * q2),
-        ("keinem Gewinnfeld", -einsatz, (1 - q1) * (1 - q2)),
+        ("zwei Gewinnfelder", zwei - einsatz, q1 * q2),
+        ("genau ein Gewinnfeld", eins - einsatz, q1 * (1 - q2) + (1 - q1) * q2),
+        ("kein Gewinnfeld", -einsatz, (1 - q1) * (1 - q2)),
     ]
-    fragen = [f"Gib den Gewinn bei {g} und dessen Wahrscheinlichkeit an." for g, _, _ in gruppen]
-    antworten = [_antwort(w, p, "€") for _, w, p in gruppen]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_baum_visual(baum))
+    return _task(einleitung, baum, gruppen)
 
 
 # -- 3. Fachhandel: Gewinn bei einer Produktart unabhängig von der Kategorie --------------
@@ -195,13 +206,12 @@ def _fachhandel(rng: random.Random, idx: int) -> Task:
         f"und {_euro(g_art2[2])} € (Premium).<br>"
         "Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät."
     )
-    gruppen = [(t1, g_art1, p_art1)] + [
-        (f"{t2} der Kategorie {name}", g, (1 - p_art1) * a)
+    art1, art2 = t1.removeprefix("ein "), t2.removeprefix("ein ")
+    gruppen = [(art1, g_art1, p_art1)] + [
+        (f"{art2}, {name}", g, (1 - p_art1) * a)
         for (name, _), g, a in zip(_KATEGORIEN, g_art2, anteile2)
     ]
-    fragen = [f"Gib den Gewinn für {g} und dessen Wahrscheinlichkeit an." for g, _, _ in gruppen]
-    antworten = [_antwort(w, p, "€") for _, w, p in gruppen]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_baum_visual(baum))
+    return _task(einleitung, baum, gruppen)
 
 
 # -- 4. Ungleich lange Pfade ---------------------------------------------------------------
@@ -230,14 +240,12 @@ def _lernapp(rng: random.Random) -> Task:
         "Die Zufallsgröße $ X $ ordnet jeder befragten Person die mittlere Punktzahl ihrer Gruppe zu."
     )
     gruppen = [
-        ("gezieltes Lernen mit der Pro-Version", pkt_pro, pro * v_pro),
-        ("gezieltes Lernen mit der Starter-Version", pkt_starter, starter * v_starter),
-        ("Nutzung zur Unterhaltung", pkt_unterhaltung, pro * (1 - v_pro) + starter * (1 - v_starter)),
+        ("Pro-Version zur Vorbereitung", pkt_pro, pro * v_pro),
+        ("Starter-Version zur Vorbereitung", pkt_starter, starter * v_starter),
+        ("zur Unterhaltung", pkt_unterhaltung, pro * (1 - v_pro) + starter * (1 - v_starter)),
         ("keine Lern-App", pkt_keine, keine),
     ]
-    fragen = [f"Gib den Wert von $ X $ für die Gruppe „{g}“ und dessen Wahrscheinlichkeit an." for g, _, _ in gruppen]
-    antworten = [_antwort(w, p, "") for _, w, p in gruppen]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_baum_visual(baum))
+    return _task(einleitung, baum, gruppen)
 
 
 def _fitness(rng: random.Random) -> Task:
@@ -263,10 +271,10 @@ def _fitness(rng: random.Random) -> Task:
         "Die Zufallsgröße $ X $ beschreibt die monatliche Zahlung eines zufällig ausgewählten Mitglieds."
     )
     gruppen = [
-        ("Komfort-Tarif mit Kurspaket", beitrag_k + kurs, komfort * kurs_k),
-        ("Komfort-Tarif ohne Kurspaket", beitrag_k, komfort * (1 - kurs_k)),
-        ("Basis-Tarif mit Kurspaket", beitrag_b + kurs, basis * kurs_b),
-        ("Basis-Tarif ohne Kurspaket", beitrag_b, basis * (1 - kurs_b)),
+        ("Komfort mit Kurspaket", beitrag_k + kurs, komfort * kurs_k),
+        ("Komfort ohne Kurspaket", beitrag_k, komfort * (1 - kurs_k)),
+        ("Basis mit Kurspaket", beitrag_b + kurs, basis * kurs_b),
+        ("Basis ohne Kurspaket", beitrag_b, basis * (1 - kurs_b)),
         ("Probemonat", probe_wert, probe),
     ]
     # Gleiche Zahlungen zusammenfassen: Basis mit Kurspaket = Komfort ohne Kurspaket
@@ -277,9 +285,7 @@ def _fitness(rng: random.Random) -> Task:
             zusammen[wert][1] += p
         else:
             zusammen[wert] = [name, p]
-    fragen = [f"Gib die monatliche Zahlung für „{n}“ und deren Wahrscheinlichkeit an." for n, _ in zusammen.values()]
-    antworten = [_antwort(w, p, "€") for w, (_, p) in zusammen.items()]
-    return Task(einleitung=einleitung, fragen=fragen, antworten=antworten, visual=_baum_visual(baum))
+    return _task(einleitung, baum, [(n, w, p) for w, (n, p) in zusammen.items()])
 
 
 # -- Generator -----------------------------------------------------------------------------

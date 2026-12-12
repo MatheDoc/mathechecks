@@ -10,7 +10,8 @@ import {
 } from "../state/check-state-store.js?v=20261121-feed-simple";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261121-feed-simple";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261208-vft-komma";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261212-baum4";
+import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261212-matrix";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
@@ -18,7 +19,7 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { registerKiPrompt } from "./ui/tool-panel.js?v=20261211-zzh2";
 import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
-import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261201-tab-skip";
+import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261208-baum";
 import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
@@ -384,7 +385,8 @@ function buildAnswerTargetText(answerRaw) {
     return String(answerRaw || "").trim() || "(kein Antwortschluessel gefunden)";
   }
 
-  return targets
+  const hinweis = matrixHinweis(answerRaw);
+  const zeilen = targets
     .map((target, index) => {
       const part = `Teil ${index + 1}`;
       if (target.kind === "ANALYSIS_BOUND") {
@@ -433,6 +435,7 @@ function buildAnswerTargetText(answerRaw) {
       return `${part}: MC-Antwort (${target.raw || "unbekannt"})`;
     })
     .join("\n");
+  return hinweis ? `${hinweis}:\n${zeilen}` : zeilen;
 }
 
 function toFiniteNumber(value, fallback = 0) {
@@ -1125,7 +1128,6 @@ function createTaskCardNode(
     showTaskHeading: false,
     containerClass: "check-card__runtime-task",
     interaction: {
-      enablePerQuestionCheck: true,
       enableReload: true,
       enableSolutionToggle: true,
       enableScriptInfoLink: false,
@@ -1138,10 +1140,6 @@ function createTaskCardNode(
 
   const runtimeToolbar = runtimeTaskNode.querySelector(".task-toolbar");
   const runtimeActionButtons = runtimeTaskNode.querySelectorAll(".task-toolbar__actions .task-toolbar-btn");
-  const runtimeSolutionBtn = Array.from(runtimeActionButtons).find((button) => {
-    const label = `${button.getAttribute("aria-label") || ""} ${button.title || ""}`.toLowerCase();
-    return label.includes("loesung") || label.includes("lösung");
-  });
   const runtimeReloadBtn = Array.from(runtimeActionButtons).find((button) => {
     const label = `${button.getAttribute("aria-label") || ""} ${button.title || ""}`.toLowerCase();
     return label.includes("neue aufgabe");
@@ -1158,28 +1156,15 @@ function createTaskCardNode(
     rateBadge.before(chooser.element);
   }
 
-  // Alle Lösungen auf einmal: selten gebraucht, macht den Durchgang ungewertet; daher als Textknopf am Ende
-  if (runtimeSolutionBtn) {
-    const isShown = () => {
-      const label = (runtimeSolutionBtn.getAttribute("aria-label") || runtimeSolutionBtn.title || "").toLowerCase();
-      return label.includes("ausblenden");
-    };
-    const solutionsToggle = document.createElement("button");
-    solutionsToggle.type = "button";
-    solutionsToggle.className = "check-card__solutions-toggle";
-    const syncLabel = () => {
-      solutionsToggle.textContent = isShown() ? "Lösungen ausblenden" : "Alle Lösungen zeigen (Durchgang wird nicht gewertet)";
-    };
-    syncLabel();
-    solutionsToggle.addEventListener("click", () => {
-      runtimeSolutionBtn.click();
-      syncLabel();
-    });
-    body.appendChild(solutionsToggle);
-  }
-
   if (runtimeToolbar) {
     runtimeToolbar.remove();
+  }
+
+  // Prüfzeile als Kartenfuß: bleibt fest stehen, während der Kartenkörper scrollt (wie im Warm-Up)
+  const runtimeActions = runtimeTaskNode.querySelector(".task-actions");
+  if (runtimeActions) {
+    runtimeActions.classList.add("check-card__fuss");
+    card.appendChild(runtimeActions);
   }
 
   return card;

@@ -477,8 +477,10 @@ function createMicButton() {
     return btn;
 }
 
+// Aufgabenfelder (data-answer-part) sind einzeilig mit fester Höhe (task-render.css) und wachsen nicht mit.
 function resizeSpeechTextarea(field) {
     if (!(field instanceof HTMLTextAreaElement)) return;
+    if (field.closest("[data-answer-part]")) return;
     const styles = window.getComputedStyle(field);
     const borderHeight = (parseFloat(styles.borderTopWidth) || 0) + (parseFloat(styles.borderBottomWidth) || 0);
     field.style.height = "auto";

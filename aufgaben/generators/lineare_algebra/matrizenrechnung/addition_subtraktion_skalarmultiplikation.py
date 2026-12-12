@@ -3,7 +3,7 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.matrizenrechnung.shared import (
-    entry_questions, mat_add, mat_sub, matrix_to_latex, random_matrix,
+    matrix_antwort, mat_add, mat_sub, matrix_to_latex, random_matrix,
     scalar_mul,
 )
 
@@ -59,10 +59,8 @@ def _rechen_task(rng: random.Random, seen: set, operations) -> Task | None:
         f"$$ A = {matrix_to_latex(A)}, \\quad B = {matrix_to_latex(B)} $$ "
         f"und die Zahl $ \\lambda = {lam} $."
     )
-    fragen, antworten = entry_questions(
-        result,
-        question_template=f"Berechne $ {op_label} = {{matrix}} $.",
-    )
+    fragen = [f"Berechne $ {op_label} $."]
+    antworten = [matrix_antwort(op_label, result)]
     return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
 
 

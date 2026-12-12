@@ -13,19 +13,19 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 2 $-Matrix mit $$ a_{ij} = i^2 - j $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=-1:0}<br>\\( c= \\){1:NUMERICAL:=3:0}\\( d= \\){1:NUMERICAL:=2:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=0:0}{1:NUMERICAL:=-1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=3:0}{1:NUMERICAL:=2:0}</span></span>"
     ]
   },
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 2 $-Matrix mit $$ a_{ij} = i - j $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=-1:0}<br>\\( c= \\){1:NUMERICAL:=1:0}\\( d= \\){1:NUMERICAL:=0:0}<br>\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=1:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=0:0}{1:NUMERICAL:=-1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=0:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}{1:NUMERICAL:=1:0}</span></span>"
     ]
   },
   {
@@ -42,19 +42,19 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 2 $-Matrix mit $$ a_{ij} = \\begin{cases} 0 & \\text{für } i = j \\\\ i - j & \\text{für } i > j \\\\ i + j & \\text{für } i < j \\end{cases} $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=3:0}<br>\\( c= \\){1:NUMERICAL:=1:0}\\( d= \\){1:NUMERICAL:=0:0}<br>\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=1:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=0:0}{1:NUMERICAL:=3:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=0:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}{1:NUMERICAL:=1:0}</span></span>"
     ]
   },
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 2 $-Matrix mit $$ a_{ij} = \\begin{cases} i & \\text{für } i \\leq j \\\\ -j & \\text{für } i > j \\end{cases} $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\\\ e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=1:0}<br>\\( c= \\){1:NUMERICAL:=-1:0}\\( d= \\){1:NUMERICAL:=2:0}<br>\\( e= \\){1:NUMERICAL:=-1:0}\\( f= \\){1:NUMERICAL:=-2:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=-1:0}{1:NUMERICAL:=2:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=-1:0}{1:NUMERICAL:=-2:0}</span></span>"
     ]
   },
   {
@@ -71,19 +71,19 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} 1 & \\text{für } i = j \\\\ i \\cdot j & \\text{für } i \\neq j \\end{cases} $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=2:0}\\( c= \\){1:NUMERICAL:=3:0}<br>\\( d= \\){1:NUMERICAL:=2:0}\\( e= \\){1:NUMERICAL:=1:0}\\( f= \\){1:NUMERICAL:=6:0}<br>\\( g= \\){1:NUMERICAL:=3:0}\\( h= \\){1:NUMERICAL:=6:0}\\( i= \\){1:NUMERICAL:=1:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=2:0}{1:NUMERICAL:=3:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}{1:NUMERICAL:=1:0}{1:NUMERICAL:=6:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=3:0}{1:NUMERICAL:=6:0}{1:NUMERICAL:=1:0}</span></span>"
     ]
   },
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 2 $-Matrix mit $$ a_{ij} = i + j $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=2:0}\\( b= \\){1:NUMERICAL:=3:0}<br>\\( c= \\){1:NUMERICAL:=3:0}\\( d= \\){1:NUMERICAL:=4:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}{1:NUMERICAL:=3:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=3:0}{1:NUMERICAL:=4:0}</span></span>"
     ]
   },
   {
@@ -100,19 +100,19 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = i \\cdot j $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=2:0}\\( c= \\){1:NUMERICAL:=3:0}<br>\\( d= \\){1:NUMERICAL:=2:0}\\( e= \\){1:NUMERICAL:=4:0}\\( f= \\){1:NUMERICAL:=6:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=2:0}{1:NUMERICAL:=3:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}{1:NUMERICAL:=4:0}{1:NUMERICAL:=6:0}</span></span>"
     ]
   },
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} i & \\text{für } i \\leq j \\\\ -j & \\text{für } i > j \\end{cases} $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=1:0}\\( c= \\){1:NUMERICAL:=1:0}<br>\\( d= \\){1:NUMERICAL:=-1:0}\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=2:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=1:0}{1:NUMERICAL:=1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=-1:0}{1:NUMERICAL:=2:0}{1:NUMERICAL:=2:0}</span></span>"
     ]
   },
   {
@@ -129,19 +129,19 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = j - 2i $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=-1:0}\\( b= \\){1:NUMERICAL:=0:0}\\( c= \\){1:NUMERICAL:=1:0}<br>\\( d= \\){1:NUMERICAL:=-3:0}\\( e= \\){1:NUMERICAL:=-2:0}\\( f= \\){1:NUMERICAL:=-1:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=-1:0}{1:NUMERICAL:=0:0}{1:NUMERICAL:=1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=-3:0}{1:NUMERICAL:=-2:0}{1:NUMERICAL:=-1:0}</span></span>"
     ]
   },
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} i & \\text{für } i \\leq j \\\\ -j & \\text{für } i > j \\end{cases} $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=1:0}\\( c= \\){1:NUMERICAL:=1:0}<br>\\( d= \\){1:NUMERICAL:=-1:0}\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=2:0}<br>\\( g= \\){1:NUMERICAL:=-1:0}\\( h= \\){1:NUMERICAL:=-2:0}\\( i= \\){1:NUMERICAL:=3:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=1:0}{1:NUMERICAL:=1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=-1:0}{1:NUMERICAL:=2:0}{1:NUMERICAL:=2:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=-1:0}{1:NUMERICAL:=-2:0}{1:NUMERICAL:=3:0}</span></span>"
     ]
   },
   {
@@ -158,19 +158,19 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = 2i - j $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=0:0}\\( c= \\){1:NUMERICAL:=-1:0}<br>\\( d= \\){1:NUMERICAL:=3:0}\\( e= \\){1:NUMERICAL:=2:0}\\( f= \\){1:NUMERICAL:=1:0}<br>\\( g= \\){1:NUMERICAL:=5:0}\\( h= \\){1:NUMERICAL:=4:0}\\( i= \\){1:NUMERICAL:=3:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=0:0}{1:NUMERICAL:=-1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=3:0}{1:NUMERICAL:=2:0}{1:NUMERICAL:=1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=5:0}{1:NUMERICAL:=4:0}{1:NUMERICAL:=3:0}</span></span>"
     ]
   },
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 2 \\times 3 $-Matrix mit $$ a_{ij} = \\begin{cases} 1 & \\text{für } i = j \\\\ i \\cdot j & \\text{für } i \\neq j \\end{cases} $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=1:0}\\( b= \\){1:NUMERICAL:=2:0}\\( c= \\){1:NUMERICAL:=3:0}<br>\\( d= \\){1:NUMERICAL:=2:0}\\( e= \\){1:NUMERICAL:=1:0}\\( f= \\){1:NUMERICAL:=6:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=2:0}{1:NUMERICAL:=3:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}{1:NUMERICAL:=1:0}{1:NUMERICAL:=6:0}</span></span>"
     ]
   },
   {
@@ -187,10 +187,10 @@
   {
     "einleitung": "Die Matrix $ A = (a_{ij}) $ ist eine $ 3 \\times 3 $-Matrix mit $$ a_{ij} = i - j $$",
     "fragen": [
-      "Bestimme die Matrix $ A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} $."
+      "Bestimme die Matrix $ A $."
     ],
     "antworten": [
-      "\\( a= \\){1:NUMERICAL:=0:0}\\( b= \\){1:NUMERICAL:=-1:0}\\( c= \\){1:NUMERICAL:=-2:0}<br>\\( d= \\){1:NUMERICAL:=1:0}\\( e= \\){1:NUMERICAL:=0:0}\\( f= \\){1:NUMERICAL:=-1:0}<br>\\( g= \\){1:NUMERICAL:=2:0}\\( h= \\){1:NUMERICAL:=1:0}\\( i= \\){1:NUMERICAL:=0:0}<br>"
+      "\\( A = \\)<span class=\"matrix-eingabe\"><span class=\"matrix-zeile\">{1:NUMERICAL:=0:0}{1:NUMERICAL:=-1:0}{1:NUMERICAL:=-2:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=1:0}{1:NUMERICAL:=0:0}{1:NUMERICAL:=-1:0}</span><span class=\"matrix-zeile\">{1:NUMERICAL:=2:0}{1:NUMERICAL:=1:0}{1:NUMERICAL:=0:0}</span></span>"
     ]
   }
 ]

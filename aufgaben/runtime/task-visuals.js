@@ -1,4 +1,3 @@
-import { buildBaumdiagrammFigure } from "../../assets/js/visuals/baumdiagramm.js?v=20261208-baum";
 import { baumBlaetter, baumTiefe, buildAllgemeinerBaumFigure } from "../../assets/js/visuals/baumdiagramm-allgemein.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js";
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261205-title-wrap";
@@ -541,18 +540,6 @@ function buildPlotlyFigure(spec) {
                 yaxis: { title: yTitle, range: [0, maxY] },
             };
         }
-    } else if (specType === "ab-tree") {
-        const treeFigure = buildBaumdiagrammFigure({
-            pa: toNumber(spec?.pa, 0.5),
-            pba: toNumber(spec?.pba, 0.5),
-            pbna: toNumber(spec?.pbna, 0.5),
-            mode: "slots",
-            givenSlots: Array.isArray(spec?.givenSlots) ? spec.givenSlots : [],
-            edgeDecimals: 2,
-            leafDecimals: 4,
-        });
-        figure.data = treeFigure.data;
-        figure.layout = treeFigure.layout;
     } else if (specType === "binomial-histogramm-einzeln") {
         const hFig = buildHistogrammEinzelnFigure({
             n: toNumber(spec?.n, 10),
@@ -614,36 +601,55 @@ function ensureEqualColumns(table) {
     table.insertBefore(cg, table.firstChild);
 }
 
+function escapeHtml(text) {
+    return String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+
+/**
+ * Verteilungstabelle: Zeile x_i und Zeile P(X=x_i), optional darüber eine Zeile
+ * `ergebnisse` (Text, z. B. „einwandfrei“). `null` = leere Zelle; steht die Zelle in
+ * `felder` (Schlüssel `x<Spalte>` bzw. `p<Spalte>`), setzt task-render.js dort die Eingabe ein.
+ */
 function buildWktTable(spec) {
     const xVals = Array.isArray(spec?.x) ? spec.x : [];
     const pVals = Array.isArray(spec?.p) ? spec.p : [];
+    const ergebnisse = Array.isArray(spec?.ergebnisse) ? spec.ergebnisse : null;
+    const felder = typeof spec?.felder === "object" && spec.felder ? spec.felder : {};
+
+    const zelle = (tag, inhalt) => {
+        const node = document.createElement(tag);
+        node.innerHTML = inhalt;
+        return node;
+    };
+    const wert = (v, key, latex) => {
+        if (v != null) return latex(v);
+        return key in felder ? `<span class="feld-host" data-feld="${key}"></span>` : "";
+    };
+    const zeile = (tag, kopf, werte) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(zelle(tag === "th" ? "th" : "td", kopf));
+        werte.forEach((inhalt) => tr.appendChild(zelle(tag, inhalt)));
+        return tr;
+    };
+
+    // Reine Zahlen als Text wie in der Vier-Felder-Tafel (Minuszeichen U+2212), Terme wie p-2{,}8 als LaTeX
+    const zahlOderTerm = (v) => {
+        const text = String(v).replace("{,}", ",").replace(".", ",");
+        return /^-?\d+(,\d+)?$/.test(text) ? text.replace("-", "\u2212") : `\\( ${String(v).replace(".", "{,}")} \\)`;
+    };
+    const xZellen = xVals.map((v, i) => wert(v, `x${i}`, zahlOderTerm));
+    const pZellen = pVals.map((v, i) => wert(v, `p${i}`, zahlOderTerm));
 
     const table = document.createElement("table");
-
     const thead = document.createElement("thead");
-    const rowX = document.createElement("tr");
-    const thX = document.createElement("th");
-    thX.innerHTML = "\\( x_i \\)";
-    rowX.appendChild(thX);
-    xVals.forEach((v) => {
-        const th = document.createElement("th");
-        th.innerHTML = v == null ? "" : `\\( ${v} \\)`;
-        rowX.appendChild(th);
-    });
-    thead.appendChild(rowX);
-
     const tbody = document.createElement("tbody");
-    const rowP = document.createElement("tr");
-    const tdP = document.createElement("td");
-    tdP.innerHTML = "\\( P(X=x_i) \\)";
-    rowP.appendChild(tdP);
-    pVals.forEach((v) => {
-        const td = document.createElement("td");
-        td.innerHTML = v == null ? "" : `\\( ${String(v).replace(".", "{,}")} \\)`;
-        rowP.appendChild(td);
-    });
-    tbody.appendChild(rowP);
-
+    if (ergebnisse) {
+        thead.appendChild(zeile("th", "Ergebnis", ergebnisse.map((text) => escapeHtml(text))));
+        tbody.appendChild(zeile("td", "\\( x_i \\)", xZellen));
+    } else {
+        thead.appendChild(zeile("th", "\\( x_i \\)", xZellen));
+    }
+    tbody.appendChild(zeile("td", "\\( P(X=x_i) \\)", pZellen));
     table.appendChild(thead);
     table.appendChild(tbody);
     return table;
@@ -660,17 +666,26 @@ function buildDatenTabelle(spec) {
         kopf: Array.isArray(block?.kopf) ? block.kopf : [],
         zeilen: Array.isArray(block?.zeilen) ? block.zeilen.filter(Array.isArray) : [],
     }));
+    // felder: leere Zelle z<Zeile>s<Spalte> (Datenzeilen über alle Blöcke gezählt, ab 0) → Antwort
+    const felder = typeof spec?.felder === "object" && spec.felder ? spec.felder : {};
     const spalten = Math.max(
         0,
         ...bloecke.flatMap((block) => [block.kopf.length, ...block.zeilen.map((z) => z.length)])
     );
-    const zeile = (tag, werte) => {
+    const zeile = (tag, werte, zeilenIndex = null) => {
         const tr = document.createElement("tr");
         for (let i = 0; i < spalten; i += 1) {
             const wert = werte[i];
             const el = document.createElement(tag);
-            el.textContent =
-                typeof wert === "number" ? String(wert).replace(".", ",") : String(wert ?? "");
+            const key = `z${zeilenIndex}s${i}`;
+            if (wert == null && zeilenIndex !== null && key in felder) {
+                el.innerHTML = `<span class="feld-host" data-feld="${key}"></span>`;
+            } else if (typeof wert === "number") {
+                el.textContent = String(wert).replace(".", ",");
+            } else {
+                // Texte aus dem Generator, LaTeX in $…$ erlaubt (MathJax setzt es mit der Einleitung)
+                el.innerHTML = String(wert ?? "");
+            }
             tr.appendChild(el);
         }
         return tr;
@@ -678,10 +693,15 @@ function buildDatenTabelle(spec) {
 
     const table = document.createElement("table");
     table.classList.add("daten-tabelle");
+    if (spec?.breit) table.classList.add("daten-tabelle--breit");
     const tbody = document.createElement("tbody");
+    let datenzeile = 0;
     bloecke.forEach((block) => {
         if (block.kopf.length) tbody.appendChild(zeile("th", block.kopf));
-        block.zeilen.forEach((werte) => tbody.appendChild(zeile("td", werte)));
+        block.zeilen.forEach((werte) => {
+            tbody.appendChild(zeile("td", werte, datenzeile));
+            datenzeile += 1;
+        });
     });
     table.appendChild(tbody);
     return table;
@@ -701,13 +721,17 @@ function appendScrollTable(wrapper, tbl) {
 function buildVftTable(spec) {
     const slots = typeof spec?.slots === "object" && spec.slots ? spec.slots : {};
     const givenSlots = new Set(Array.isArray(spec?.givenSlots) ? spec.givenSlots.map(Number) : []);
-    const circled = { 1: "①", 2: "②", 3: "③", 4: "④", 5: "⑤", 6: "⑥", 7: "⑦", 8: "⑧" };
+    // felder: Feld → Antwort; dort setzt task-render.js die Eingabe direkt in die Zelle.
+    const felder = typeof spec?.felder === "object" && spec.felder ? spec.felder : {};
 
     function cell(idx) {
         if (givenSlots.has(idx)) {
             return Number(slots[String(idx)]).toFixed(4).replace(".", ",");
         }
-        return circled[idx] ?? String(idx);
+        if (String(idx) in felder) {
+            return `<span class="feld-host" data-feld="${idx}"></span>`;
+        }
+        return "";
     }
 
     const table = document.createElement("table");
@@ -744,6 +768,102 @@ function buildVftTable(spec) {
         </tbody>`;
 
     return table;
+}
+
+/**
+ * Baumdiagramm mit A und B (vier Pfade) als HTML, Eingaben direkt am Ast (spec.felder).
+ * Äste sind durchgehende Linien von Knoten zu Knoten; Feld oder gegebener Wert (ohne Rahmen) steht neben dem Ast:
+ * bei aufsteigendem Ast darüber, bei absteigendem darunter. Alle Koordinaten sind CSS-Ausdrücke über die
+ * Variablen in aufgaben/runtime/baum.css (Website, Handy, Druck), daher hier nur Formeln, keine Messung.
+ * Slots: 1 P(A), 2 P(Ā), 3 P_A(B), 4 P_A(B̄), 5 P_Ā(B), 6 P_Ā(B̄), 7–10 Pfadenden von oben nach unten.
+ */
+function buildAbBaum(spec) {
+    const pa = toNumber(spec?.pa, 0.5);
+    const pba = toNumber(spec?.pba, 0.5);
+    const pbna = toNumber(spec?.pbna, 0.5);
+    const werte = {
+        1: pa, 2: 1 - pa, 3: pba, 4: 1 - pba, 5: pbna, 6: 1 - pbna,
+        7: pa * pba, 8: pa * (1 - pba), 9: (1 - pa) * pbna, 10: (1 - pa) * (1 - pbna),
+    };
+    const gegeben = new Set(Array.isArray(spec?.givenSlots) ? spec.givenSlots.map(Number) : []);
+    const felder = typeof spec?.felder === "object" && spec.felder ? spec.felder : {};
+    const KREISZIFFERN = "①②③④⑤⑥⑦⑧⑨⑩";
+
+    const baum = document.createElement("div");
+    baum.className = "ab-baum";
+    const neu = (klasse, stil) => {
+        const el = document.createElement("span");
+        el.className = klasse;
+        Object.assign(el.style, stil);
+        baum.appendChild(el);
+        return el;
+    };
+    const inhalt = (slot, stil) => {
+        if (String(slot) in felder) {
+            const el = neu("feld-host ab-baum__platz", stil);
+            el.dataset.feld = String(slot);
+            return el;
+        }
+        const el = neu("ab-baum__wert ab-baum__platz", stil);
+        el.textContent = gegeben.has(slot)
+            ? werte[slot].toFixed(slot <= 6 ? 2 : 4).replace(".", ",")
+            : KREISZIFFERN[slot - 1];
+        return el;
+    };
+
+    // Punkte als CSS-Ausdrücke: x, y der Knotenmitten
+    const P = {
+        R: ["var(--x0)", "var(--yR)"],
+        A: ["var(--xA)", "var(--yA)"],
+        N: ["var(--xA)", "var(--yN)"],
+        B1: ["var(--xB)", "calc(var(--yA) - var(--dy2))"],
+        B2: ["var(--xB)", "calc(var(--yA) + var(--dy2))"],
+        B3: ["var(--xB)", "calc(var(--yN) - var(--dy2))"],
+        B4: ["var(--xB)", "calc(var(--yN) + var(--dy2))"],
+    };
+    // Ast von → nach mit Slot; Stufe bestimmt Steigung (Versatz --o1/--o2), oben = Feld über dem Ast
+    const aeste = [
+        ["R", "A", 1, 1, true], ["R", "N", 2, 1, false],
+        ["A", "B1", 3, 2, true], ["A", "B2", 4, 2, false],
+        ["N", "B3", 5, 2, true], ["N", "B4", 6, 2, false],
+    ];
+    aeste.forEach(([von, nach, slot, stufe, oben]) => {
+        const [x1, y1] = P[von];
+        const [x2, y2] = P[nach];
+        const dx = `calc(${x2} - ${x1})`;
+        const dy = `calc(${y2} - ${y1})`;
+        neu("ab-baum__ast", {
+            left: x1,
+            top: y1,
+            width: `hypot(${dx}, ${dy})`,
+            transform: `rotate(atan2(${dy}, ${dx}))`,
+        });
+        // Mitte des Asts; Abstand so, dass die zugewandte Ecke des Felds den Ast nicht schneidet
+        const mx = `calc((${x1} + ${x2}) / 2)`;
+        const my = `calc((${y1} + ${y2}) / 2)`;
+        // Feld: Abstand nach Feldbreite (--o), gegebener Wert ohne Kasten: nach Textbreite (--w), also näher am Ast
+        const abstand = String(slot) in felder ? `--o${stufe}` : `--w${stufe}`;
+        inhalt(slot, {
+            left: mx,
+            top: `calc(${my} ${oben ? "-" : "+"} var(${abstand}))`,
+            transform: oben ? "translate(-50%, -100%)" : "translate(-50%, 0)",
+        });
+    });
+
+    const knoten = (punkt, tex) => {
+        const [x, y] = P[punkt];
+        const el = neu("ab-baum__knoten", { left: x, top: y });
+        el.textContent = `\\(${tex}\\)`;
+    };
+    knoten("A", "A");
+    knoten("N", "\\overline{A}");
+    ["B1", "B2", "B3", "B4"].forEach((punkt, i) => {
+        knoten(punkt, i % 2 ? "\\overline{B}" : "B");
+        // Pfadende rechts neben dem Knoten
+        inhalt(7 + i, { left: "var(--xL)", top: P[punkt][1], transform: "translate(0, -50%)" })
+            .classList.add("ab-baum__ende");
+    });
+    return baum;
 }
 
 /**
@@ -784,10 +904,13 @@ function renderBaum(spec, wrapper) {
     if (!spec?.baum) return;
     const container = document.createElement("div");
     container.className = "intro";
+    // Maximalbreite am Rahmen: das Plot-Element selbst bekommt von Plotly die Klasse js-plotly-plot (volle Breite)
+    const rahmen = document.createElement("div");
+    rahmen.className = "baum-einzeln";
     const plot = document.createElement("div");
     plot.className = "diagramm";
-    plot.style.maxWidth = "560px";
-    container.appendChild(plot);
+    rahmen.appendChild(plot);
+    container.appendChild(rahmen);
     wrapper.appendChild(container);
     const fig = buildAllgemeinerBaumFigure(spec.baum, { breite: plot.clientWidth });
     plotlyRender(plot, fig.data, fig.layout);
@@ -817,6 +940,14 @@ export function renderVisual(task, wrapper) {
         return;
     }
 
+    if (specType === "ab-tree") {
+        const container = document.createElement("div");
+        container.className = "intro ab-baum-rahmen";
+        container.appendChild(buildAbBaum(spec));
+        wrapper.appendChild(container);
+        return;
+    }
+
     if (!window.Plotly) {
         return;
     }
@@ -828,6 +959,8 @@ export function renderVisual(task, wrapper) {
 
     if (specType === "baum") {
         renderBaum(spec, wrapper);
+        // Optional darunter die (leere) Verteilungstabelle zum Ausfüllen, Felder aus spec.felder
+        if (spec.verteilung) appendScrollTable(wrapper, buildWktTable({ ...spec.verteilung, felder: spec.felder }));
         return;
     }
 
@@ -862,7 +995,7 @@ export function renderVisual(task, wrapper) {
     }
 
     // Types without multi-trace legends use the builder's own layout as-is.
-    const noLegendTypes = ["ab-tree", "binomial-histogramm-einzeln", "binomial-histogramm-kumuliert"];
+    const noLegendTypes = ["binomial-histogramm-einzeln", "binomial-histogramm-kumuliert"];
     if (noLegendTypes.includes(specType)) {
         plotlyRender(plotContainer, figure.data, figure.layout);
         return;

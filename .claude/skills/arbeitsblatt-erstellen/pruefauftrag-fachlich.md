@@ -17,7 +17,7 @@ Lies keine anderen Dateien im Repository (keine Quelltexte der Einheit, kein Skr
    - Reicht der Platz für Handschrift (Karofläche, Lücken, Tabellenzellen)?
    - Wirkt etwas verloren (Frage, die nie beantwortet wird; Text ohne Funktion)?
    - Verstehst du nach dem ersten Kasten (Szenario oder Einstieg), worum es geht? Verrät er schon ein Ergebnis oder eine Regel, die das Blatt erst herleiten soll?
-   - Steht die Sternchenaufgabe für sich, oder braucht sie eine frühere Aufgabe des Blatts?
+   - Ist jede Aufgabe für sich lösbar, wenn man nur sie liest? Nennt sie die Funktion (Term, Bedeutung der Variablen, Einheiten) bzw. die Größen, mit denen sie arbeitet, oder muss man dafür zum Szenario oder zu einer früheren Aufgabe zurückblättern? (Ausnahme: Die Verständnisfrage direkt unter dem Szenario darf sich auf dessen Graphen beziehen.)
    - Arbeiten die Aufgaben nach dem Musterbeispiel mit dessen Vorgehen und Darstellung, oder führt eine davon eine neue Darstellung ein?
 2. **Als Fachlehrkraft:** Prüfe fachliche Korrektheit und Lösungsblatt.
    - Rechne **jede Zahl** im Lösungsblatt und in den Aufgaben mit Python nach (Rundung beachten). Nicht im Kopf.

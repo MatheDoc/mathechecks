@@ -18,7 +18,6 @@ from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.mpp_sha
     antwort_matrix,
     erzeuge_mpp_triple,
     matrix_latex,
-    var_matrix_latex,
 )
 from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
     kontext_folge,
@@ -69,9 +68,9 @@ class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
                     fragen.append(
                         f"{kontext.prozess_text(nR, nZ, nE)}\n"
                         f"Gegeben: {gegeben}.\n"
-                        f"Gesucht: {var_matrix_latex(kontext.matrix(gesucht), len(gesuchte_matrix), len(gesuchte_matrix[0]))}."
+                        rf"Gesucht: \( {kontext.matrix(gesucht)} \)."
                     )
-                    antworten.append(antwort_matrix(gesuchte_matrix))
+                    antworten.append(antwort_matrix(kontext.matrix(gesucht), gesuchte_matrix))
                     break
                 else:
                     raise ValueError(

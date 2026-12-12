@@ -3,7 +3,7 @@ import random
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.matrizenrechnung.shared import (
-    entry_questions, inverse_nxn, matrix_to_latex, random_invertible,
+    matrix_antwort, inverse_nxn, matrix_to_latex, random_invertible,
 )
 
 
@@ -35,10 +35,9 @@ class Inverse3x3Generator(TaskGenerator):
                 )
 
                 fragen = [
-                    "Bestimme die inverse Matrix "
-                    f"$ A^{{-1}} = {_var_matrix_latex(3)} $."
+                    "Bestimme die inverse Matrix $ A^{-1} $."
                 ]
-                _, antworten = entry_questions(A_inv)
+                antworten = [matrix_antwort("A^{-1}", A_inv)]
 
                 tasks.append(Task(
                     einleitung=einleitung,
@@ -51,10 +50,3 @@ class Inverse3x3Generator(TaskGenerator):
 
         return tasks
 
-
-def _var_matrix_latex(n: int) -> str:
-    names = [chr(ord("a") + i) for i in range(n * n)]
-    rows = []
-    for i in range(n):
-        rows.append(" & ".join(names[i * n:(i + 1) * n]))
-    return r"\begin{pmatrix} " + r" \\ ".join(rows) + r" \end{pmatrix}"

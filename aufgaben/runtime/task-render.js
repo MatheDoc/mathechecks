@@ -1,6 +1,6 @@
-import { answerToPreview, answerToSolution, evaluateAnswerFields } from "./answers.js?v=20260908-strict-user-number";
-import { renderVisual } from "./task-visuals.js?v=20261208-vft-komma";
-import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261201-tab-skip";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields } from "./answers.js?v=20261212-matrix";
+import { renderVisual } from "./task-visuals.js?v=20261212-baum4";
+import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
 
 const TASK_UI_STATE_PREFIX = "task-ui-state-v1::";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -46,26 +46,15 @@ function saveTaskUiState(stateKey, state) {
     }
 }
 
-function createQuestionCheckButton(onCheck) {
-    const checkBtn = document.createElement("button");
-    checkBtn.type = "button";
-    checkBtn.className = "answer-check-btn";
-    checkBtn.setAttribute("aria-label", "Teilfrage prüfen");
-    checkBtn.title = "Teilfrage prüfen";
-    checkBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polyline points="1,5.5 4,8.5 10,2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    checkBtn.addEventListener("click", onCheck);
-    return checkBtn;
-}
+function attachTaskCheckShortcuts(root, onCheck) {
+    if (!root || typeof onCheck !== "function") return;
 
-function attachQuestionCheckShortcuts(answerPreview, onCheck) {
-    if (!answerPreview || typeof onCheck !== "function") return;
-
-    answerPreview.addEventListener(TASK_CHECK_REQUEST_EVENT, (event) => {
+    root.addEventListener(TASK_CHECK_REQUEST_EVENT, (event) => {
         event.stopPropagation();
         onCheck();
     });
 
-    answerPreview.addEventListener("keydown", (event) => {
+    root.addEventListener("keydown", (event) => {
         if (event.defaultPrevented) return;
         if (event.key !== "Enter" || event.isComposing) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -157,37 +146,106 @@ function applyFieldUiState(field, state) {
     }
 }
 
-function setFeedback(node, message, variant = "neutral") {
-    if (!node) return;
-    node.textContent = message;
-    node.classList.remove("is-correct", "is-incorrect", "is-neutral");
-    if (variant === "correct") node.classList.add("is-correct");
-    else if (variant === "incorrect") node.classList.add("is-incorrect");
-    else node.classList.add("is-neutral");
+// ── Eingabefeld: Zustand, Markierung, Lösungsschild ─────────────────────────
+// Jedes Feld steht in einer .answer-field-group. data-feld-zustand steuert das Symbol im Feld:
+// "offen" = Mikrofon, "falsch" = Auge (Lösung abrufen), "fertig" = nichts.
+
+const AUGE_SVG = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2"/></svg>';
+
+function getSelect2Selection(control) {
+    return control?.matches?.("select")
+        ? control.closest(".answer-field-group")?.querySelector(".select2-container .select2-selection")
+        : null;
 }
 
-function markPartStates(parts) {
-    parts.forEach((part) => {
-        if (!part.control) return;
-
-        const select2Selection = part.control.matches?.("select")
-            ? part.control
-                .closest(".answer-field-group")
-                ?.querySelector(".select2-container .select2-selection")
-            : null;
-
-        part.control.classList.remove("is-correct", "is-incorrect");
-        select2Selection?.classList.remove("is-correct", "is-incorrect");
-        if (!part.isComplete) return;
-
-        const stateClass = part.isCorrect ? "is-correct" : "is-incorrect";
-        part.control.classList.add(stateClass);
-        select2Selection?.classList.add(stateClass);
+function setControlMark(control, mark) {
+    if (!control) return;
+    const targets = [control, getSelect2Selection(control)].filter(Boolean);
+    targets.forEach((node) => {
+        node.classList.remove("is-correct", "is-incorrect");
+        if (mark === "correct") node.classList.add("is-correct");
+        if (mark === "incorrect") node.classList.add("is-incorrect");
     });
 }
 
-function isQuestionResultComplete(result) {
-    return Boolean(result?.isComplete);
+// Vergleichswert eines Felds: Ein Feld zählt beim Prüfen nur dann einen Versuch, wenn er neu ist.
+function readPartValue(control) {
+    if (!control) return "";
+    if (control.classList.contains("answer-numopt-group")) {
+        const input = control.querySelector(".answer-numopt-input");
+        const none = control.querySelector(".answer-numopt-none");
+        return none?.checked ? "#none" : String(input?.value ?? "").trim();
+    }
+    return String(control.value ?? "").trim();
+}
+
+function hasOwnValue(control) {
+    const value = readPartValue(control);
+    return value !== "";
+}
+
+function lockControl(control) {
+    if (!control) return;
+    if (control.classList.contains("answer-numopt-group")) {
+        const input = control.querySelector(".answer-numopt-input");
+        const none = control.querySelector(".answer-numopt-none");
+        if (input) input.readOnly = true;
+        if (none) none.disabled = true;
+        return;
+    }
+    if (control instanceof HTMLSelectElement) {
+        control.disabled = true;
+        return;
+    }
+    control.readOnly = true;
+}
+
+function setFieldState(control, state) {
+    const group = control?.closest(".answer-field-group");
+    if (group) group.dataset.feldZustand = state;
+}
+
+function solutionLabel(solution) {
+    if (!solution) return "";
+    if (solution.none) return "existiert nicht";
+    return solution.text;
+}
+
+// Lösungsschild am unteren Feldrand: die eigene Eingabe bleibt stehen.
+function showSolutionBadge(control, solution) {
+    const group = control?.closest(".answer-field-group");
+    if (!group || group.querySelector(":scope > .feld-loesung")) return;
+    const badge = document.createElement("span");
+    badge.className = "feld-loesung";
+    const label = solutionLabel(solution);
+    if (/[\\$]/.test(label)) {
+        badge.textContent = `\\(${label.replace(/^\$+|\$+$/g, "")}\\)`;
+        window.MathJax?.typesetPromise?.([badge]);
+    } else {
+        badge.textContent = label;
+    }
+    badge.setAttribute("aria-label", `Lösung: ${label}`);
+    group.appendChild(badge);
+}
+
+function wrapFieldControl(field, { interactive }) {
+    const group = document.createElement("span");
+    group.className = "answer-field-group";
+    if (field.classList.contains("answer-numopt-group")) group.classList.add("answer-field-group--numopt");
+    else if (field.classList.contains("answer-input")) group.classList.add("answer-field-group--input");
+    group.dataset.feldZustand = "offen";
+    field.replaceWith(group);
+    group.appendChild(field);
+    if (interactive) {
+        const eye = document.createElement("button");
+        eye.type = "button";
+        eye.className = "feld-auge";
+        eye.title = "Lösung zu diesem Feld zeigen";
+        eye.setAttribute("aria-label", "Lösung zu diesem Feld zeigen");
+        eye.innerHTML = AUGE_SVG;
+        group.appendChild(eye);
+    }
+    return group;
 }
 
 function renderSelect2OptionWithMath(data) {
@@ -469,15 +527,12 @@ export function renderTask(task, options = {}) {
     } = options;
 
     const interactionConfig = {
-        enablePerQuestionCheck: true,
         enableReload: false,
         enableSolutionToggle: true,
         enableScriptInfoLink: false,
         scriptInfoHref: "",
         scriptInfoLabel: "Zur passenden Skript-Info",
         reloadLabel: "Neue Aufgabe",
-        solutionToggleLabelShow: "Loesungen anzeigen",
-        solutionToggleLabelHide: "Loesungen ausblenden",
         statePersistenceKey: "",
         readPersistedState: true,
         onReload: null,
@@ -516,7 +571,20 @@ export function renderTask(task, options = {}) {
 
     const fragen = Array.isArray(task?.fragen) ? task.fragen : [];
     const antworten = Array.isArray(task?.antworten) ? task.antworten : [];
-    const itemCount = Math.min(fragen.length, antworten.length);
+    const itemCount = antworten.length;
+
+    // Eingaben in der Darstellung: visual.spec.felder ordnet Feldern der Darstellung
+    // (Element mit data-feld="<Feld>") eine Antwort (Index in antworten) zu.
+    const feldHosts = new Map();
+    const felder = task?.visual?.spec?.felder;
+    if (felder && typeof felder === "object") {
+        Object.entries(felder).forEach(([feld, answerIndex]) => {
+            const host = introColumn.querySelector(`[data-feld="${String(feld).replace(/"/g, "")}"]`);
+            if (host && Number.isInteger(answerIndex)) feldHosts.set(answerIndex, host);
+        });
+    }
+    // Darstellung mit Eingaben braucht die volle Breite: einspaltig, Teilaufgaben darunter.
+    wrapper.classList.toggle("task--felder", feldHosts.size > 0);
 
     const qaList = document.createElement("ol");
     qaList.className = "qa-list";
@@ -525,79 +593,113 @@ export function renderTask(task, options = {}) {
     qaList.style.paddingInline = "0";
     qaList.style.paddingBlock = "0";
 
-    const solutionNodes = [];
-    const questionSolutionNodes = [];
-    const questionRevealControls = [];
     const answerFields = [];
-    const answerFieldQuestionIndexes = [];
-    const questionEvaluators = [];
-    const questionResults = [];
+    const questionPreviews = [];
     const checkableQuestionIndexes = new Set();
-    const checkedQuestionIndexes = new Set(
-        Array.isArray(persistedState?.checkedQuestionIndexes)
-            ? persistedState.checkedQuestionIndexes.filter((index) => Number.isInteger(index) && index >= 0)
-            : []
-    );
     const persistedQuestionStates =
         persistedState && typeof persistedState.questionStates === "object" && persistedState.questionStates
             ? persistedState.questionStates
             : {};
+
+    // Zustand je Feld: attempts (Prüfungen mit neuem Wert), correct, revealed, lastValue (zuletzt geprüfter Wert).
     const questionStates = new Map();
     const getQuestionState = (index) => {
         let state = questionStates.get(index);
         if (!state) {
             const restored = persistedQuestionStates[index];
             state = {
-                attempts: Number.isInteger(restored?.attempts) && restored.attempts >= 0 ? restored.attempts : 0,
-                revealed: Boolean(restored?.revealed),
-                correct: Boolean(restored?.correct),
                 fields: Array.isArray(restored?.fields) ? restored.fields.map((field) => ({
                     attempts: Number.isInteger(field?.attempts) && field.attempts >= 0 ? field.attempts : 0,
                     revealed: Boolean(field?.revealed),
                     correct: Boolean(field?.correct),
+                    lastValue: typeof field?.lastValue === "string" ? field.lastValue : null,
                 })) : null,
             };
             questionStates.set(index, state);
         }
         return state;
     };
-    const isQuestionResolved = (index) => {
-        const state = getQuestionState(index);
-        return state.correct || state.revealed;
-    };
-    let showSolutionsNow =
-        typeof persistedState?.showSolutions === "boolean" ? persistedState.showSolutions : showSolution;
-    // Wurde die globale "alle Lösungen einblenden"-Aktion genutzt, gilt der ganze
-    // Versuch als ungewertet (Quote bleibt unverändert).
+    // „Alle Lösungen zeigen“ vor jedem Prüfen: Durchgang ungewertet (Quote bleibt unverändert).
     let globalSolutionsRevealed = Boolean(persistedState?.globalSolutionsRevealed);
 
+    // Alle Eingaben der Aufgabe in Reihenfolge, gleich gewichtet (docs/plattform/quoten.md).
+    const collectFieldStates = () => Array.from(checkableQuestionIndexes)
+        .sort((a, b) => a - b)
+        .flatMap((questionIndex) => (getQuestionState(questionIndex).fields || [])
+            .map(({ attempts, correct, revealed }) => ({ attempts, correct, revealed })));
+
+    const getPartControls = (questionIndex) =>
+        Array.from(questionPreviews[questionIndex]?.querySelectorAll("[data-answer-part]") || []);
+
+    // Darstellung eines Felds aus seinem Zustand: Markierung, Sperre, Lösungsschild, Symbol im Feld.
+    const syncField = (questionIndex, partIndex) => {
+        const field = getQuestionState(questionIndex).fields?.[partIndex];
+        const control = getPartControls(questionIndex)[partIndex];
+        if (!field || !control) return;
+        if (field.correct) {
+            setControlMark(control, "correct");
+            lockControl(control);
+            setFieldState(control, "fertig");
+            return;
+        }
+        if (field.revealed) {
+            setControlMark(control, hasOwnValue(control) ? "incorrect" : null);
+            lockControl(control);
+            showSolutionBadge(control, answerPartSolutions(antworten[questionIndex])[partIndex]);
+            setFieldState(control, "fertig");
+            return;
+        }
+        // Falsch geprüft und seitdem unverändert: rot, Lösung abrufbar.
+        const stillWrong = field.attempts > 0 && field.lastValue !== null && field.lastValue === readPartValue(control);
+        setControlMark(control, stillWrong ? "incorrect" : null);
+        setFieldState(control, stillWrong ? "falsch" : "offen");
+    };
+    const syncAllFields = () => {
+        checkableQuestionIndexes.forEach((questionIndex) => {
+            (getQuestionState(questionIndex).fields || []).forEach((_, partIndex) => syncField(questionIndex, partIndex));
+        });
+    };
+
+    let actionRow = null;
+    let statusNode = null;
+    let checkButton = null;
+    let solutionButton = null;
+
+    const updateActionRow = () => {
+        if (!actionRow) return;
+        const fields = collectFieldStates();
+        const total = fields.length;
+        const correct = fields.filter((field) => field.correct).length;
+        const revealed = fields.filter((field) => field.revealed && !field.correct).length;
+        const done = total === 0 || correct + revealed >= total;
+
+        checkButton.disabled = done;
+        if (solutionButton) solutionButton.style.visibility = done ? "hidden" : "visible";
+
+        // Richtig und falsch zeigen die Felder selbst; der Status nennt nur, was man dort nicht sieht.
+        statusNode.textContent = total > 0 && done && globalSolutionsRevealed ? "Lösungen eingeblendet, nicht gewertet" : "";
+    };
+
     const dispatchTaskProgress = () => {
-        const checkableList = Array.from(checkableQuestionIndexes);
-        const checkableQuestionCount = checkableList.length;
-        const resolvedCount = checkableList.filter((questionIndex) => isQuestionResolved(questionIndex)).length;
-        const correctCount = checkableList.filter((questionIndex) => getQuestionState(questionIndex).correct).length;
-        const revealedCount = checkableList.filter((questionIndex) => {
-            const state = getQuestionState(questionIndex);
-            return state.revealed && !state.correct;
-        }).length;
-        const questionAttempts = checkableList
-            .filter((questionIndex) => getQuestionState(questionIndex).correct)
-            .map((questionIndex) => Math.max(getQuestionState(questionIndex).attempts, 1));
+        const fields = collectFieldStates();
+        const total = fields.length;
+        const correct = fields.filter((field) => field.correct).length;
+        const revealed = fields.filter((field) => field.revealed && !field.correct).length;
+        updateActionRow();
 
         wrapper.dispatchEvent(new CustomEvent("task:question-checked", {
             bubbles: true,
             detail: {
-                checkedCount: resolvedCount,
-                totalCount: checkableQuestionCount,
-                correctCount,
-                revealedCount,
-                checkableCount: checkableQuestionCount,
-                questionAttempts,
-                questionFields: checkableList.map((questionIndex) =>
-                    getQuestionState(questionIndex).fields.map((field) => ({ ...field }))
-                ),
+                checkedCount: correct + revealed,
+                totalCount: total,
+                correctCount: correct,
+                revealedCount: revealed,
+                checkableCount: total > 0 ? 1 : 0,
+                questionAttempts: [],
+                // Eine Gruppe mit allen Eingaben: jede Eingabe zählt 1/n.
+                questionFields: total > 0 ? [fields] : [],
                 solutionsRevealedGlobally: globalSolutionsRevealed,
-                isComplete: checkableQuestionCount === 0 || resolvedCount >= checkableQuestionCount,
+                isComplete: total === 0 || correct + revealed >= total,
             },
         }));
     };
@@ -611,217 +713,177 @@ export function renderTask(task, options = {}) {
 
     const persistCurrentUiState = () => {
         if (!persistenceKey) return;
-        const normalizedChecked = Array.from(checkedQuestionIndexes).sort((a, b) => a - b);
         const serializedQuestionStates = {};
         questionStates.forEach((state, index) => {
-            serializedQuestionStates[index] = {
-                attempts: state.attempts,
-                revealed: state.revealed,
-                correct: state.correct,
-                fields: state.fields,
-            };
+            serializedQuestionStates[index] = { fields: state.fields };
         });
         saveTaskUiState(persistenceKey, {
-            showSolutions: showSolutionsNow,
             globalSolutionsRevealed,
-            checkedQuestionIndexes: normalizedChecked,
             questionStates: serializedQuestionStates,
             inputs: answerFields.map((field) => readFieldUiState(field)),
         });
     };
 
-    const restoreCheckedQuestionStates = () => {
-        Array.from(checkedQuestionIndexes).forEach((questionIndex) => {
-            const evaluate = questionEvaluators[questionIndex];
-            if (typeof evaluate === "function") {
-                const result = evaluate();
-                if (!isQuestionResultComplete(result)) checkedQuestionIndexes.delete(questionIndex);
-                return;
-            }
-            checkedQuestionIndexes.delete(questionIndex);
-        });
-    };
-
     for (let i = 0; i < itemCount; i += 1) {
-        const item = document.createElement("li");
-        item.className = "qa-item";
-
-        const frage = document.createElement("div");
-        frage.className = "frage";
-        frage.textContent = fragen[i];
-        item.appendChild(frage);
-
-        const answerPreview = document.createElement("div");
-        answerPreview.className = "answer-preview";
+        const host = feldHosts.get(i) || null;
+        const answerPreview = document.createElement(host ? "span" : "div");
+        answerPreview.className = host ? "answer-preview answer-preview--feld" : "answer-preview";
         answerPreview.innerHTML = answerToPreview(antworten[i]);
-        wrapInlineBreaksAsLines(answerPreview, "answer-preview-line");
-        item.appendChild(answerPreview);
 
-        const buildQuestionEvaluation = () => {
-            const result = evaluateAnswerFields(antworten[i], answerPreview);
-            questionResults[i] = result;
-            markPartStates(result.parts);
-            return result;
-        };
-        questionEvaluators[i] = buildQuestionEvaluation;
-
-        const showQuestionSolution = () => {
-            const solutionNode = questionSolutionNodes[i];
-            if (solutionNode) solutionNode.hidden = false;
-            const revealControl = questionRevealControls[i];
-            if (revealControl) revealControl.hidden = true;
-        };
-
-        const syncQuestionCheckState = (result) => {
-            if (isQuestionResultComplete(result)) {
-                checkedQuestionIndexes.add(i);
-                return;
-            }
-            checkedQuestionIndexes.delete(i);
-        };
-
-        const runQuestionCheck = () => {
-            stopActiveSpeechInput();
-            const result = buildQuestionEvaluation();
-            syncQuestionCheckState(result);
-
-            const state = getQuestionState(i);
-            if (!state.correct && !state.revealed) {
-                if (isQuestionResultComplete(result)) state.attempts += 1;
-                result.parts.forEach((part, partIndex) => {
-                    const field = state.fields[partIndex];
-                    if (field.correct || field.revealed || !part.isComplete) return;
-                    field.attempts += 1;
-                    field.correct = part.isCorrect;
-                });
-                state.correct = state.fields.length > 0 && state.fields.every((field) => field.correct);
-                if (state.correct) {
-                    showQuestionSolution();
-                } else if (result.parts.some((part) => part.isComplete)) {
-                    const revealControl = questionRevealControls[i];
-                    if (revealControl) revealControl.hidden = false;
-                }
-            }
-
-            if (persistenceKey) {
-                persistCurrentUiState();
-            }
-            dispatchTaskProgress();
-        };
-
-        const requestQuestionSolution = () => {
-            const state = getQuestionState(i);
-            if (!state.correct && !state.revealed) {
-                state.revealed = true;
-                state.fields.forEach((field) => {
-                    if (!field.correct) field.revealed = true;
-                });
-            }
-            showQuestionSolution();
-            if (persistenceKey) {
-                persistCurrentUiState();
-            }
-            dispatchTaskProgress();
-        };
-
-        attachQuestionCheckShortcuts(answerPreview, runQuestionCheck);
+        if (host) {
+            host.replaceChildren(answerPreview);
+        } else {
+            const item = document.createElement("li");
+            item.className = "qa-item";
+            const frage = document.createElement("div");
+            frage.className = "frage";
+            frage.textContent = fragen[i] ?? "";
+            item.appendChild(frage);
+            wrapInlineBreaksAsLines(answerPreview, "answer-preview-line");
+            item.appendChild(answerPreview);
+            qaList.appendChild(item);
+        }
+        questionPreviews[i] = answerPreview;
 
         const fields = Array.from(answerPreview.querySelectorAll(".answer-input, .answer-select, .answer-numopt-group"));
         if (fields.length > 0) {
             checkableQuestionIndexes.add(i);
             const state = getQuestionState(i);
-            const parts = evaluateAnswerFields(antworten[i], answerPreview).parts;
-            if (!state.fields || state.fields.length !== parts.length) {
-                state.fields = parts.map(() => ({
-                    attempts: state.attempts,
-                    correct: state.correct,
-                    revealed: state.revealed && !state.correct,
+            const partCount = getPartControls(i).length;
+            if (!state.fields || state.fields.length !== partCount) {
+                state.fields = Array.from({ length: partCount }, () => ({
+                    attempts: 0, correct: false, revealed: false, lastValue: null,
                 }));
             }
         }
 
-        if (interactiveMode && interactionConfig.enablePerQuestionCheck) {
-            fields.forEach((field) => {
-                answerFields.push(field);
-                answerFieldQuestionIndexes.push(i);
-            });
-
-            const lastField = fields[fields.length - 1];
-            fields.forEach((field) => {
-                const isLastField = field === lastField;
-
-                // NUMERICAL_OPT groups are already wrapped; wire up checkbox toggle
-                if (field.classList.contains("answer-numopt-group")) {
-                    const numoptInput = field.querySelector(".answer-numopt-input");
-                    const numoptNone = field.querySelector(".answer-numopt-none");
-                    if (numoptNone && numoptInput) {
-                        numoptNone.addEventListener("change", () => {
-                            numoptInput.disabled = numoptNone.checked;
-                            if (numoptNone.checked) {
-                                numoptInput.value = "";
-                                numoptInput.dispatchEvent(new Event("input", { bubbles: true }));
-                            }
-                        });
-                    }
-
-                    const outerGroup = document.createElement("span");
-                    outerGroup.className = "answer-field-group answer-field-group--numopt";
-                    field.replaceWith(outerGroup);
-                    outerGroup.appendChild(field);
-
-                    if (isLastField) {
-                        outerGroup.appendChild(createQuestionCheckButton(runQuestionCheck));
-                    }
-                    return;
+        fields.forEach((field) => {
+            const group = wrapFieldControl(field, { interactive: interactiveMode });
+            if (!interactiveMode) return;
+            answerFields.push(field);
+            if (field.classList.contains("answer-numopt-group")) {
+                const numoptInput = field.querySelector(".answer-numopt-input");
+                const numoptNone = field.querySelector(".answer-numopt-none");
+                if (numoptNone && numoptInput) {
+                    numoptNone.addEventListener("change", () => {
+                        numoptInput.disabled = numoptNone.checked;
+                        if (numoptNone.checked) {
+                            numoptInput.value = "";
+                            numoptInput.dispatchEvent(new Event("input", { bubbles: true }));
+                        }
+                    });
                 }
-
-                const group = document.createElement("span");
-                group.className = "answer-field-group";
-                if (field.classList.contains("answer-input")) {
-                    group.classList.add("answer-field-group--input");
-                }
-                field.replaceWith(group);
-                group.appendChild(field);
-
-                if (isLastField) {
-                    group.appendChild(createQuestionCheckButton(runQuestionCheck));
-                }
-            });
-        }
-
-        if (showSolution || (interactiveMode && interactionConfig.enableSolutionToggle)) {
-            const solution = document.createElement("div");
-            solution.className = "solution";
-            solution.innerHTML = answerToSolution(antworten[i]);
-            wrapInlineBreaksAsLines(solution, "solution-line");
-            const questionResolvedOnRender = checkableQuestionIndexes.has(i) && isQuestionResolved(i);
-            if (!showSolutionsNow && !questionResolvedOnRender) {
-                solution.hidden = true;
             }
-            solutionNodes.push(solution);
-            questionSolutionNodes[i] = solution;
-            item.appendChild(solution);
-
-            if (interactiveMode && interactionConfig.enablePerQuestionCheck && checkableQuestionIndexes.has(i)) {
-                const revealControl = document.createElement("button");
-                revealControl.type = "button";
-                revealControl.className = "answer-reveal-request";
-                revealControl.textContent = "Lösung anzeigen";
-                const stateOnRender = getQuestionState(i);
-                revealControl.hidden = !(stateOnRender.fields.some((field) => field.attempts > 0)
-                    && !stateOnRender.correct && !stateOnRender.revealed);
-                revealControl.addEventListener("click", requestQuestionSolution);
-                questionRevealControls[i] = revealControl;
-                item.appendChild(revealControl);
-            }
-        }
-
-        qaList.appendChild(item);
+            const partIndex = getPartControls(i).indexOf(field);
+            group.querySelector(".feld-auge")?.addEventListener("click", () => revealField(i, partIndex));
+        });
     }
 
-    wrapper.appendChild(qaList);
+    if (qaList.children.length > 0) {
+        wrapper.appendChild(qaList);
+    }
+
+    if (!interactiveMode && showSolution) {
+        for (let i = 0; i < itemCount; i += 1) {
+            const solutions = answerPartSolutions(antworten[i]);
+            getPartControls(i).forEach((control, partIndex) => showSolutionBadge(control, solutions[partIndex]));
+        }
+    }
+
+    // Prüfen: alle ausgefüllten, noch offenen Felder. Ein Versuch zählt nur bei neuem Wert,
+    // ein stehengelassener falscher Wert kostet also nichts zusätzlich.
+    function runTaskCheck() {
+        stopActiveSpeechInput();
+        checkableQuestionIndexes.forEach((questionIndex) => {
+            const state = getQuestionState(questionIndex);
+            const result = evaluateAnswerFields(antworten[questionIndex], questionPreviews[questionIndex]);
+            result.parts.forEach((part, partIndex) => {
+                const field = state.fields[partIndex];
+                if (!field || field.correct || field.revealed || !part.isComplete) return;
+                const value = readPartValue(part.control);
+                if (field.attempts === 0 || field.lastValue !== value) {
+                    field.attempts += 1;
+                    field.lastValue = value;
+                    field.correct = part.isCorrect;
+                }
+                syncField(questionIndex, partIndex);
+            });
+        });
+        persistCurrentUiState();
+        dispatchTaskProgress();
+    }
+
+    function revealField(questionIndex, partIndex) {
+        const field = getQuestionState(questionIndex).fields?.[partIndex];
+        if (!field || field.correct || field.revealed) return;
+        stopActiveSpeechInput();
+        field.revealed = true;
+        syncField(questionIndex, partIndex);
+        persistCurrentUiState();
+        dispatchTaskProgress();
+    }
+
+    function revealAllFields() {
+        stopActiveSpeechInput();
+        const anyChecked = collectFieldStates().some((field) => field.correct || field.attempts > 0);
+        if (!anyChecked) globalSolutionsRevealed = true;
+        checkableQuestionIndexes.forEach((questionIndex) => {
+            (getQuestionState(questionIndex).fields || []).forEach((field) => {
+                if (!field.correct) field.revealed = true;
+            });
+        });
+        syncAllFields();
+        persistCurrentUiState();
+        dispatchTaskProgress();
+    }
 
     if (interactiveMode) {
+        // Prüfzeile: training.js setzt sie als Kartenfuß fest unter den scrollenden Kartenkörper.
+        actionRow = document.createElement("div");
+        actionRow.className = "task-actions";
+
+        if (interactionConfig.enableSolutionToggle) {
+            solutionButton = document.createElement("button");
+            solutionButton.type = "button";
+            solutionButton.className = "task-actions__solution";
+            solutionButton.textContent = "Alle Lösungen zeigen";
+            solutionButton.title = "Blendet die Lösungen aller offenen Felder ein. Vor dem ersten Prüfen wird die Aufgabe nicht gewertet.";
+            solutionButton.addEventListener("click", revealAllFields);
+            actionRow.appendChild(solutionButton);
+        }
+
+        statusNode = document.createElement("span");
+        statusNode.className = "task-actions__status";
+        statusNode.setAttribute("role", "status");
+        statusNode.setAttribute("aria-live", "polite");
+        actionRow.appendChild(statusNode);
+
+        checkButton = document.createElement("button");
+        checkButton.type = "button";
+        checkButton.className = "task-actions__check";
+        checkButton.textContent = "Prüfen";
+        checkButton.addEventListener("click", runTaskCheck);
+        actionRow.appendChild(checkButton);
+
+        wrapper.appendChild(actionRow);
+
+        attachTaskCheckShortcuts(wrapper, runTaskCheck);
+
+        // Neue Eingabe: rote Markierung weg, Symbol im Feld wieder Mikrofon.
+        // Bei Textfeldern zählt nur das Tippen (input). Ihr change-Ereignis feuert erst beim Verlassen des
+        // Felds, etwa beim Klick aufs Auge nach Prüfen per Enter, und würde das Feld sonst zurücksetzen.
+        const onEdit = (event) => {
+            if (event.type === "change" && event.target?.matches?.("textarea, input:not([type=checkbox])")) return;
+            const control = event.target?.closest?.("[data-answer-part]");
+            if (!control || control.closest(".answer-field-group")?.dataset.feldZustand === "fertig") return;
+            setControlMark(control, null);
+            setFieldState(control, "offen");
+            updateActionRow();
+            persistCurrentUiState();
+        };
+        wrapper.addEventListener("input", onEdit);
+        wrapper.addEventListener("change", onEdit);
+
         const toolbar = document.createElement("header");
         toolbar.className = "task-toolbar";
 
@@ -833,48 +895,6 @@ export function renderTask(task, options = {}) {
         // Right side: action icon buttons
         const actions = document.createElement("div");
         actions.className = "task-toolbar__actions";
-
-        if (interactionConfig.enableSolutionToggle && solutionNodes.length > 0) {
-            const solutionBtn = document.createElement("button");
-            solutionBtn.type = "button";
-            solutionBtn.className = "task-toolbar-btn";
-
-            const updateSolutionBtn = (visible) => {
-                solutionBtn.innerHTML = visible
-                    ? '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>'
-                    : '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
-                solutionBtn.title = visible
-                    ? interactionConfig.solutionToggleLabelHide
-                    : interactionConfig.solutionToggleLabelShow;
-                solutionBtn.setAttribute("aria-label", solutionBtn.title);
-            };
-            updateSolutionBtn(showSolutionsNow);
-
-            solutionBtn.addEventListener("click", () => {
-                showSolutionsNow = !showSolutionsNow;
-                solutionNodes.forEach((node) => {
-                    node.hidden = !showSolutionsNow;
-                });
-                if (showSolutionsNow) {
-                    globalSolutionsRevealed = true;
-                    checkableQuestionIndexes.forEach((questionIndex) => {
-                        const state = getQuestionState(questionIndex);
-                        if (!state.correct && !state.revealed) {
-                            state.revealed = true;
-                            state.fields.forEach((field) => {
-                                if (!field.correct) field.revealed = true;
-                            });
-                        }
-                        const revealControl = questionRevealControls[questionIndex];
-                        if (revealControl) revealControl.hidden = true;
-                    });
-                }
-                updateSolutionBtn(showSolutionsNow);
-                persistCurrentUiState();
-                dispatchTaskProgress();
-            });
-            actions.appendChild(solutionBtn);
-        }
 
         if (interactionConfig.enableReload) {
             const reloadBtn = document.createElement("button");
@@ -906,38 +926,21 @@ export function renderTask(task, options = {}) {
 
         toolbar.appendChild(actions);
         wrapper.insertBefore(toolbar, wrapper.firstChild);
-    }
 
-    if (persistenceKey) {
-        const persistedInputs = Array.isArray(persistedState?.inputs) ? persistedState.inputs : [];
-        answerFields.forEach((field, fieldIndex) => {
-            applyFieldUiState(field, persistedInputs[fieldIndex]);
-
-            const onFieldChange = () => {
-                const questionIndex = answerFieldQuestionIndexes[fieldIndex];
-                if (Number.isInteger(questionIndex)) {
-                    checkedQuestionIndexes.delete(questionIndex);
-                    questionResults[questionIndex] = null;
-                    dispatchTaskProgress();
-                }
-                persistCurrentUiState();
-            };
-
-            field.addEventListener("input", onFieldChange);
-            field.addEventListener("change", onFieldChange);
-        });
-
-        restoreCheckedQuestionStates();
-
-        persistCurrentUiState();
-        scheduleTaskProgress();
+        if (persistenceKey) {
+            const persistedInputs = Array.isArray(persistedState?.inputs) ? persistedState.inputs : [];
+            answerFields.forEach((field, fieldIndex) => applyFieldUiState(field, persistedInputs[fieldIndex]));
+        }
     }
 
     wrapTablesForHorizontalScroll(wrapper);
     initializeSelect2ForDropdowns(wrapper);
 
-    if (persistenceKey && checkedQuestionIndexes.size > 0) {
-        restoreCheckedQuestionStates();
+    if (interactiveMode) {
+        // Nach Select2: Markierungen erreichen auch dessen Auswahlfeld.
+        syncAllFields();
+        persistCurrentUiState();
+        scheduleTaskProgress();
     }
 
     return wrapper;

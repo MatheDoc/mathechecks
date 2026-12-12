@@ -12,7 +12,7 @@ from fractions import Fraction
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.lineare_algebra.matrizenrechnung.shared import (
-    entry_questions, inverse_nxn, mat_mul, matrix_to_latex, numerical_exact,
+    matrix_antwort, inverse_nxn, mat_mul, matrix_to_latex, numerical_exact,
     random_invertible,
 )
 
@@ -25,20 +25,12 @@ def _inverse_fraction_2x2(a: list[list[int]]) -> list[list[Fraction]]:
             [Fraction(-a[1][0], det), Fraction(a[0][0], det)]]
 
 
-def _var_matrix_latex(n: int) -> str:
-    names = [chr(ord("a") + i) for i in range(n * n)]
-    rows = []
-    for i in range(n):
-        rows.append(" & ".join(names[i * n:(i + 1) * n]))
-    return r"\begin{pmatrix} " + r" \\ ".join(rows) + r" \end{pmatrix}"
-
 
 def _inverse_task(A, inv) -> Task:
     fragen = [
-        "Bestimme die inverse Matrix "
-        f"$ A^{{-1}} = {_var_matrix_latex(2)} $."
+        "Bestimme die inverse Matrix $ A^{-1} $."
     ]
-    _, antworten = entry_questions(inv)
+    antworten = [matrix_antwort("A^{-1}", inv)]
     return Task(
         einleitung=f"Gegeben ist die Matrix $$ A = {matrix_to_latex(A)}. $$",
         fragen=fragen,

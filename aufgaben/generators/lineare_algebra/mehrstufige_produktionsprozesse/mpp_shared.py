@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import random
 
+from aufgaben.core.placeholders import matrix_eingabe
+
 # ---------------------------------------------------------------------------
 # Re-Exporte aus matrizenrechnung.shared
 # ---------------------------------------------------------------------------
@@ -57,34 +59,9 @@ def matrix_latex(name: str, mat: list[list[int]]) -> str:
     return rf"\( {name} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
 
 
-def var_matrix_latex(name: str, rows: int, cols: int) -> str:
-    r"""Matrix mit Variablennamen a, b, c, …."""
-    idx = 0
-    row_strs = []
-    for i in range(rows):
-        cells = []
-        for j in range(cols):
-            cells.append(chr(ord("a") + idx))
-            idx += 1
-        row_strs.append("&".join(cells))
-    inner = "\\\\".join(row_strs)
-    return rf"\( {name} = \left(\begin{{matrix}}{inner}\end{{matrix}}\right) \)"
-
-
-def antwort_matrix(mat: list[list[int]]) -> str:
-    """Erzeuge kompakte Moodle-Antwort: ``\\( a= \\){…}\\( b= \\){…}<br>…``."""
-    rows = len(mat)
-    cols = len(mat[0])
-    idx = 0
-    row_parts = []
-    for i in range(rows):
-        cells = []
-        for j in range(cols):
-            var = chr(ord("a") + idx)
-            cells.append(f"\\( {var}= \\){numerical_int(mat[i][j])}")
-            idx += 1
-        row_parts.append("".join(cells))
-    return "<br>".join(row_parts) + "<br>"
+def antwort_matrix(name: str, mat: list[list[int]]) -> str:
+    """Antwort als Matrix aus Eingabefeldern (ganzzahlig, Toleranz 0)."""
+    return matrix_eingabe(name, [[numerical_int(v) for v in zeile] for zeile in mat])
 
 
 def antwort_gueter(namen: list[str], werte: list[int]) -> str:

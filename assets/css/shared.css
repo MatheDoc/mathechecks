@@ -2,11 +2,13 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/task-render.css?v=20261203-tabelle";
+@import "../../../aufgaben/runtime/task-render.css?v=20261212-matrix";
+@import "../../../aufgaben/runtime/baum.css?v=20261212-baum4";
 @import "./task-completion.css?v=20261130-auto-popup";
-@import "./cards.css?v=20261206-kein-haken";
+@import "./cards.css?v=20261212-breit";
 @import "./dashboard.css?v=20261121-feed-button";
 @import "./speech-input.css?v=20261108-fields";
+
 
 /* ─────────────────────── Global scrollbar ──────────────────── */
 *,
@@ -57,6 +59,9 @@
   --field-border: rgba(255, 255, 255, 0.12);
   --field-radius: 10px;
   --field-placeholder: color-mix(in srgb, var(--text-muted) 78%, var(--text) 22%);
+  /* Tinte: Eingaben der Lernenden in Handschrift und Füllerblau (docs/design-entwurf/entscheidungen.md) */
+  --font-ink: "Caveat", "Segoe Print", cursive;
+  --ink: #9db0ff;
   --nav-rail-bg: #151522;
   --nav-tab-bg: rgba(255, 255, 255, 0.06);
   --nav-tab-bg-active: rgba(255, 255, 255, 0.12);
@@ -112,6 +117,7 @@ html.light {
   --field-bg: var(--card-surface-2);
   --field-border: rgba(0, 0, 0, 0.14);
   --field-placeholder: color-mix(in srgb, var(--text-muted) 78%, var(--text) 22%);
+  --ink: #2f43c9;
   --nav-rail-bg: #f1f2f8;
   --nav-tab-bg: rgba(0, 0, 0, 0.06);
   --nav-tab-bg-active: #ffffff;
@@ -234,12 +240,13 @@ body {
 }
 
 /* ─────────────────────────────── Tables (Global) ─────────────────────────────── */
+/* Stil „Linien“ (docs/design-entwurf/tabellen.html, Variante A): keine Grauflächen, feine Linien,
+   Kopf nur über Schrift und eine kräftigere Linie, Summenzeile/-spalte deutlich abgesetzt. */
 table {
-  --table-bg: var(--surface, #fff);
-  --table-bg-strong: color-mix(in srgb, var(--surface-hi, rgba(0, 0, 0, 0.06)) 42%, var(--surface, #fff));
-  --table-vft-bg-strong: color-mix(in srgb, var(--surface-hi, rgba(0, 0, 0, 0.06)) 54%, var(--surface, #fff));
+  --table-bg: transparent;
   --table-border-color: var(--border, #dfe5f1);
-  --table-border-strong: color-mix(in srgb, var(--table-heading-color) 36%, var(--table-border-color));
+  --table-head-line: color-mix(in srgb, var(--text, #1a1a2e) 30%, transparent);
+  --table-border-strong: color-mix(in srgb, var(--text, #1a1a2e) 55%, transparent);
   --table-text-color: var(--text-body, #3d4452);
   --table-heading-color: var(--text, #1a1a2e);
   --table-cell-padding: 10px 12px;
@@ -250,7 +257,7 @@ table {
   border-spacing: 0;
   background: var(--table-bg);
   border: 1px solid var(--table-border-color);
-  border-radius: 14px;
+  border-radius: 10px;
   margin: var(--table-margin);
   color: var(--table-text-color);
 }
@@ -314,27 +321,32 @@ thead th,
 tbody th {
   font-weight: 700;
   color: var(--table-heading-color);
-  background: var(--table-bg-strong);
+}
+
+thead th {
+  border-bottom: 1.5px solid var(--table-head-line);
 }
 
 tbody tr:last-child>* {
   border-bottom: 0;
 }
 
-/* Vierfeldertafeln: Kopfzeile + erste Spalte dunkler, Summenabtrennung staerker */
-.vft-table thead th,
+/* Vierfeldertafeln: Kopfspalte fett, Kopfzeile ohne Extralinie, Summenzeile und -spalte kräftig abgesetzt */
 .vft-table tbody>tr> :first-child {
-  background: var(--table-vft-bg-strong);
   color: var(--table-heading-color);
   font-weight: 700;
 }
 
+.vft-table thead th {
+  border-bottom: 1px solid var(--table-border-color);
+}
+
 .vft-table tbody>tr:last-child>* {
-  border-top: 1.5px solid var(--table-border-strong);
+  border-top: 2px solid var(--table-border-strong);
 }
 
 .vft-table tr> :last-child {
-  border-left: 1.5px solid var(--table-border-strong);
+  border-left: 2px solid var(--table-border-strong);
 }
 
 /* Ambient background blobs */

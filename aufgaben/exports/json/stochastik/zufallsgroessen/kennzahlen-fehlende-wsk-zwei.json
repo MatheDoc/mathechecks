@@ -1,11 +1,13 @@
 [
   {
-    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,68 Sterne.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,68 Sterne. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 2 Sternen und für eine Bewertung mit 4 Sternen."
+      "",
+      ""
     ],
     "antworten": [
-      "2 Sterne: {1:NUMERICAL:=0,1100:0,0001}, 4 Sterne: {1:NUMERICAL:=0,3100:0,0001}"
+      "{1:NUMERICAL:=0,1100:0,0001}",
+      "{1:NUMERICAL:=0,3100:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -24,17 +26,23 @@
           0.18,
           null,
           0.32
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p3": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,26 € ein.",
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,26 € ein. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 5 €."
+      "",
+      ""
     ],
     "antworten": [
-      "1 €: {1:NUMERICAL:=0,2900:0,0001}, 5 €: {1:NUMERICAL:=0,0900:0,0001}"
+      "{1:NUMERICAL:=0,2900:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -51,17 +59,23 @@
           null,
           null,
           0.05
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p2": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,58 Einsätze pro Tag.",
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,58 Einsätze pro Tag. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für genau 3 Einsätze und für genau 4 Einsätze."
+      "",
+      ""
     ],
     "antworten": [
-      "3 Einsätze: {1:NUMERICAL:=0,1500:0,0001}, 4 Einsätze: {1:NUMERICAL:=0,0800:0,0001}"
+      "{1:NUMERICAL:=0,1500:0,0001}",
+      "{1:NUMERICAL:=0,0800:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -80,17 +94,23 @@
           0.25,
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p3": 0,
+          "p4": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 45 Tage genutzt, ein privater E-Scooter 300 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 152,1 Tage.",
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 45 Tage genutzt, ein privater E-Scooter 300 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 152,1 Tage. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+      "",
+      ""
     ],
     "antworten": [
-      "Verleihfahrzeug: {1:NUMERICAL:=0,5800:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,4200:0,0001}"
+      "{1:NUMERICAL:=0,5800:0,0001}",
+      "{1:NUMERICAL:=0,4200:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -103,17 +123,23 @@
         "p": [
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p0": 0,
+          "p1": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,92 Sterne.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,92 Sterne. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 2 Sternen und für eine Bewertung mit 5 Sternen."
+      "",
+      ""
     ],
     "antworten": [
-      "2 Sterne: {1:NUMERICAL:=0,1200:0,0001}, 5 Sterne: {1:NUMERICAL:=0,3800:0,0001}"
+      "{1:NUMERICAL:=0,1200:0,0001}",
+      "{1:NUMERICAL:=0,3800:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -132,17 +158,23 @@
           0.1,
           0.36,
           null
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p4": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 2,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,68 € ein.",
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 2,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,68 € ein. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 5 € und für eine Auszahlung von 10 €."
+      "",
+      ""
     ],
     "antworten": [
-      "5 €: {1:NUMERICAL:=0,1400:0,0001}, 10 €: {1:NUMERICAL:=0,0600:0,0001}"
+      "{1:NUMERICAL:=0,1400:0,0001}",
+      "{1:NUMERICAL:=0,0600:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -159,17 +191,23 @@
           0.26,
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p2": 0,
+          "p3": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,29 Einsätze pro Tag.",
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,29 Einsätze pro Tag. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für genau 2 Einsätze und für genau 3 Einsätze."
+      "",
+      ""
     ],
     "antworten": [
-      "2 Einsätze: {1:NUMERICAL:=0,2100:0,0001}, 3 Einsätze: {1:NUMERICAL:=0,1100:0,0001}"
+      "{1:NUMERICAL:=0,2100:0,0001}",
+      "{1:NUMERICAL:=0,1100:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -188,17 +226,23 @@
           null,
           null,
           0.07
-        ]
+        ],
+        "felder": {
+          "p2": 0,
+          "p3": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 45 Tage genutzt, ein privater E-Scooter 300 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 159,75 Tage.",
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 45 Tage genutzt, ein privater E-Scooter 300 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 159,75 Tage. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+      "",
+      ""
     ],
     "antworten": [
-      "Verleihfahrzeug: {1:NUMERICAL:=0,5500:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,4500:0,0001}"
+      "{1:NUMERICAL:=0,5500:0,0001}",
+      "{1:NUMERICAL:=0,4500:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -211,17 +255,23 @@
         "p": [
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p0": 0,
+          "p1": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,78 Sterne.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,78 Sterne. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 2 Sternen und für eine Bewertung mit 5 Sternen."
+      "",
+      ""
     ],
     "antworten": [
-      "2 Sterne: {1:NUMERICAL:=0,0900:0,0001}, 5 Sterne: {1:NUMERICAL:=0,2800:0,0001}"
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,2800:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -240,17 +290,23 @@
           0.2,
           0.39,
           null
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p4": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 2,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,75 € ein.",
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 2,50 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,75 € ein. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 10 €."
+      "",
+      ""
     ],
     "antworten": [
-      "1 €: {1:NUMERICAL:=0,3500:0,0001}, 10 €: {1:NUMERICAL:=0,1000:0,0001}"
+      "{1:NUMERICAL:=0,3500:0,0001}",
+      "{1:NUMERICAL:=0,1000:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -267,17 +323,23 @@
           null,
           0.08,
           null
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p3": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,19 Einsätze pro Tag.",
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,19 Einsätze pro Tag. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für genau 2 Einsätze und für genau 3 Einsätze."
+      "",
+      ""
     ],
     "antworten": [
-      "2 Einsätze: {1:NUMERICAL:=0,2500:0,0001}, 3 Einsätze: {1:NUMERICAL:=0,0700:0,0001}"
+      "{1:NUMERICAL:=0,2500:0,0001}",
+      "{1:NUMERICAL:=0,0700:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -296,17 +358,23 @@
           null,
           null,
           0.05
-        ]
+        ],
+        "felder": {
+          "p2": 0,
+          "p3": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 40 Tage genutzt, ein privater E-Scooter 365 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 137,5 Tage.",
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 40 Tage genutzt, ein privater E-Scooter 365 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 137,5 Tage. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+      "",
+      ""
     ],
     "antworten": [
-      "Verleihfahrzeug: {1:NUMERICAL:=0,7000:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,3000:0,0001}"
+      "{1:NUMERICAL:=0,7000:0,0001}",
+      "{1:NUMERICAL:=0,3000:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -319,17 +387,23 @@
         "p": [
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p0": 0,
+          "p1": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,81 Sterne.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,81 Sterne. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 1 Stern und für eine Bewertung mit 5 Sternen."
+      "",
+      ""
     ],
     "antworten": [
-      "1 Stern: {1:NUMERICAL:=0,0200:0,0001}, 5 Sterne: {1:NUMERICAL:=0,3200:0,0001}"
+      "{1:NUMERICAL:=0,0200:0,0001}",
+      "{1:NUMERICAL:=0,3200:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -348,17 +422,23 @@
           0.23,
           0.32,
           null
-        ]
+        ],
+        "felder": {
+          "p0": 0,
+          "p4": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,23 € ein.",
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,23 € ein. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 5 €."
+      "",
+      ""
     ],
     "antworten": [
-      "1 €: {1:NUMERICAL:=0,3300:0,0001}, 5 €: {1:NUMERICAL:=0,0400:0,0001}"
+      "{1:NUMERICAL:=0,3300:0,0001}",
+      "{1:NUMERICAL:=0,0400:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -375,17 +455,23 @@
           null,
           0.12,
           null
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p3": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,27 Einsätze pro Tag.",
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,27 Einsätze pro Tag. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für genau einen Einsatz und für genau 4 Einsätze."
+      "",
+      ""
     ],
     "antworten": [
-      "1 Einsatz: {1:NUMERICAL:=0,3800:0,0001}, 4 Einsätze: {1:NUMERICAL:=0,0700:0,0001}"
+      "{1:NUMERICAL:=0,3800:0,0001}",
+      "{1:NUMERICAL:=0,0700:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -404,17 +490,23 @@
           0.17,
           0.09,
           null
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p4": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 40 Tage genutzt, ein privater E-Scooter 450 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 122 Tage.",
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 40 Tage genutzt, ein privater E-Scooter 450 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 122 Tage. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+      "",
+      ""
     ],
     "antworten": [
-      "Verleihfahrzeug: {1:NUMERICAL:=0,8000:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,2000:0,0001}"
+      "{1:NUMERICAL:=0,8000:0,0001}",
+      "{1:NUMERICAL:=0,2000:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -427,17 +519,23 @@
         "p": [
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p0": 0,
+          "p1": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,88 Sterne.",
+    "einleitung": "Ein Restaurant wird in einem Bewertungsportal mit 1 bis 5 Sternen bewertet. Die Zufallsgröße $ X $ beschreibt die Anzahl der Sterne einer zufällig ausgewählten Bewertung. Im Mittel erhält das Restaurant 3,88 Sterne. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Bewertung mit 4 Sternen und für eine Bewertung mit 5 Sternen."
+      "",
+      ""
     ],
     "antworten": [
-      "4 Sterne: {1:NUMERICAL:=0,3000:0,0001}, 5 Sterne: {1:NUMERICAL:=0,3700:0,0001}"
+      "{1:NUMERICAL:=0,3000:0,0001}",
+      "{1:NUMERICAL:=0,3700:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -456,17 +554,23 @@
           0.22,
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p3": 0,
+          "p4": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,06 € ein.",
+    "einleitung": "Bei einem Glücksrad beträgt der Einsatz 1 €. Die Zufallsgröße $ X $ beschreibt die Auszahlung in €. Der Betreiber nimmt pro Spiel im Mittel 0,06 € ein. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für eine Auszahlung von 1 € und für eine Auszahlung von 5 €."
+      "",
+      ""
     ],
     "antworten": [
-      "1 €: {1:NUMERICAL:=0,1600:0,0001}, 5 €: {1:NUMERICAL:=0,0900:0,0001}"
+      "{1:NUMERICAL:=0,1600:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -483,17 +587,23 @@
           null,
           0.11,
           null
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p3": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,28 Einsätze pro Tag.",
+    "einleitung": "Ein Elektrobetrieb bietet einen Notdienst an. Die Zufallsgröße $ X $ beschreibt die Anzahl der Notfalleinsätze an einem Tag. Im Mittel sind es 1,28 Einsätze pro Tag. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für genau einen Einsatz und für genau 2 Einsätze."
+      "",
+      ""
     ],
     "antworten": [
-      "1 Einsatz: {1:NUMERICAL:=0,3800:0,0001}, 2 Einsätze: {1:NUMERICAL:=0,2100:0,0001}"
+      "{1:NUMERICAL:=0,3800:0,0001}",
+      "{1:NUMERICAL:=0,2100:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -512,17 +622,23 @@
           null,
           0.12,
           0.03
-        ]
+        ],
+        "felder": {
+          "p1": 0,
+          "p2": 1
+        }
       }
     }
   },
   {
-    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 30 Tage genutzt, ein privater E-Scooter 365 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 86,95 Tage.",
+    "einleitung": "Ein Hersteller verkauft E-Scooter an Verleihfirmen und an Privatleute. Ein Verleihfahrzeug wird im Durchschnitt 30 Tage genutzt, ein privater E-Scooter 365 Tage. Die Zufallsgröße $ X $ beschreibt die Nutzungsdauer eines zufällig ausgewählten E-Scooters dieses Herstellers in Tagen. Die mittlere Nutzungsdauer beträgt 86,95 Tage. Ergänze die fehlenden Wahrscheinlichkeiten in der Tabelle.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeiten für ein Verleihfahrzeug und für einen privaten E-Scooter."
+      "",
+      ""
     ],
     "antworten": [
-      "Verleihfahrzeug: {1:NUMERICAL:=0,8300:0,0001}, privater E-Scooter: {1:NUMERICAL:=0,1700:0,0001}"
+      "{1:NUMERICAL:=0,8300:0,0001}",
+      "{1:NUMERICAL:=0,1700:0,0001}"
     ],
     "visual": {
       "type": "plot",
@@ -535,7 +651,11 @@
         "p": [
           null,
           null
-        ]
+        ],
+        "felder": {
+          "p0": 0,
+          "p1": 1
+        }
       }
     }
   }
