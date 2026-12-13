@@ -2,7 +2,9 @@
 
 Jeder Lernbereich besteht aus einem definierten Set an Seiten.
 
-Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `start`, `kompetenzliste`, `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`.
+Einstieg ist die **Übersicht** (`index.md`, erreichbar unter der Ordner-URL `/lernbereiche/<gebiet>/<lernbereich>/`, `module_key: uebersicht`, Inhalt `_includes/module/uebersicht-content.html`). Sie ist kein Modul, sondern die Navigationsseite des Lernbereichs: Kopf mit „Worum geht es?“ und Vorkenntnissen (`_data/start/<lernbereich>.yml`), die Checks als Zeilen mit „Neu lernen“ und „Festigen“, die Module in festen Spalten (eine Spalte erscheint, wenn mindestens ein Check das Modul hat), für Angemeldete dezent die Quoten je Modul, am Ende der Podcast. Für alle gleich, ohne Stand je Check (der gehört zu Meine Checks).
+
+Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`.
 
 Die sechs Module von `video` bis `feynman` gibt es pro Check, in dieser didaktischen Reihenfolge. Training, Test, Recall und Feynman bilden zugleich die Kette, nach der der Feed empfiehlt (`docs/plattform/feed.md`); Video und Warm-Up sind optionale Einstiege ohne Feed.
 
@@ -17,21 +19,19 @@ Zusätzlich, nicht verlinkt:
 
 | Modul | Zweck | Didaktischer Kern | Zusammenhang mit anderen Modulen |
 |---|---|---|---|
-| **Start** | Überblick, Vorwissen, optionaler Audio-Überblick | Orientierung, Motivation | Natürlicher Feed-Einstieg pro Lernbereich vor den ersten checkbezogenen Aktivitäten |
-| **Kompetenzliste** | Übersicht aller Kompetenzen des Lernbereichs | Lernziel-Orientierung | Jede Kompetenz ist mit Training und Skript verknüpft |
 | **Video** | Kurzes Erklärvideo pro Check (Hochformat) | Kernidee zeigen, auf das Training vorbereiten | Pro Check vor dem Warm-Up; noch nicht für alle Checks vorhanden, nicht im Feed |
 | **Warm-Up** | Geführter Einstieg in einen Check | Lernen am vorgerechneten Beispiel, Fading | Pro Check nach dem Video, vor dem Training; noch nicht für alle Checks vorhanden, nicht im Feed |
-| **Training** | Interaktive Aufgaben | Üben mit formativem Feedback | Zu jeder Kompetenz in der Kompetenzliste gibt es genau eine Aufgabensammlung im Training |
+| **Training** | Interaktive Aufgaben | Üben mit formativem Feedback | Zu jedem Check gibt es genau eine Aufgabensammlung im Training |
 | **Test** | 10 Single-Choice-Fragen pro Check, ohne Hilfsmittel | Schneller Kompetenz-Abruf mit Erfolgsquote | Pro Check nach dem Training |
 | **Recall** | Geführter Abruf der Kernideen eines Checks | Active Recall mit Selbstüberprüfung | Pro Check nach dem Test |
 | **Feynman** | Erklären einer Technik/eines Sachverhalts | Elaboration und tieferes Verständnis | Pro Check nach dem Recall |
 | **Skript** | Mathematische Inhalte | Einführen, Verstehen, Nachschlagen, Beispiele mit Fading | Zu jedem Check gibt es einen Check-Anker |
 
-`_data/checks.json` enthält die verbindliche Zuordnung der Checks zu Kompetenzliste, Video, Warm-Up, Training, Recall, Feynman, Test und Skript.
+`_data/checks.json` enthält die verbindliche Zuordnung der Checks zu Übersicht, Video, Warm-Up, Training, Recall, Feynman, Test und Skript.
 
-Konvention für Start-Podcasts:
+Konvention für Podcasts (am Ende der Übersicht):
 
 - Ein Podcast zum Lernbereich liegt standardmäßig unter `lernbereiche/<gebiet>/<lernbereich>/medien/podcast.mp3`.
-- Die Startseite nutzt diesen Pfad automatisch, auch ohne zusätzlichen YAML-Eintrag.
+- Die Übersicht nutzt diesen Pfad automatisch, auch ohne zusätzlichen YAML-Eintrag.
 - Falls nötig, kann der Standardpfad im Start-Datensatz weiterhin über `podcast.audio_url` überschrieben werden.
 - Ein `podcast`-Block in `_data/start/<lernbereich>.yml` ist nur noch optional für `title`, `description`, `transcript_url` oder `credit`.

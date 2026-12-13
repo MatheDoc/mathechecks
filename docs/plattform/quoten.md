@@ -102,7 +102,7 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 
 - Kartenköpfe haben **kein** Abschluss-Icon (Haken) mehr.
 - `warmup`, `training`, `test`, `recall` und `feynman` öffnen das Abschluss-Popup **von selbst**, sobald die Aktivität fertig ist (Warm-Up: letzte Karte; Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; Test: Durchgang beendet; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor), einmal je Durchgang. Ein beim Laden wiederhergestellter fertiger Stand öffnet kein Popup. Baustein: `attachFreeCompletionControl` (`ui/feed-card-controls.js`).
-- `start` gilt beim Öffnen der Seite als durchgemacht (still, ohne Popup). `kompetenzliste` hat kein Abschlusssignal. Im Player (`lernformate.md`) gibt es kein Popup.
+- Der Feed-Schritt `start` gilt beim Öffnen der Übersicht als durchgemacht (still, ohne Popup). Im Player (`lernformate.md`) gibt es kein Popup.
 
 ### Abschluss-Popup
 

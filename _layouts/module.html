@@ -28,7 +28,7 @@
 </head>
 
 <body
-    class="{{ page.body_class | default: 'page-module' }}{% if page.module_key == 'skript' or page.module_key == 'start' %} page-skript-md{% endif %}"
+    class="{{ page.body_class | default: 'page-module' }}{% if page.module_key == 'skript' %} page-skript-md{% endif %}"
     data-lernbereich="{{ page.lernbereich | default: '' | escape }}"
     data-module-key="{{ page.module_key | default: '' | escape }}"
     data-checks-url="{{ '/checks.json' | relative_url }}">
@@ -37,11 +37,7 @@
         <div class="designs-body">
             <div class="mod-main mod-main-shell">
                 <main class="mod-content mod-content-stage">
-                    {% if page.module_key == 'start' %}
-                    {% include module/start-content.html %}
-                    {% else %}
                     {{ content }}
-                    {% endif %}
                 </main>
             </div>
         </div>
@@ -61,9 +57,9 @@
     <script src="{{ '/assets/js/calculator/history.js?v=20261109-calculator-ux5' | relative_url }}"></script>
     <script src="{{ '/assets/js/calculator/answer-transfer.js?v=20261109-calculator-ux5' | relative_url }}"></script>
     <script type="module" src="{{ '/assets/js/calculator/speech.js?v=20261201-tab-skip' | relative_url }}"></script>
-    <script type="module" src="{{ '/assets/js/app.js?v=20261213-ohne-flashcards' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/app.js?v=20261213-uebersicht' | relative_url }}"></script>
     {% include theme-script.html %}
-    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261213-ohne-flashcards' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261213-uebersicht' | relative_url }}"></script>
     {{ page.after_scripts }}
 </body>
 

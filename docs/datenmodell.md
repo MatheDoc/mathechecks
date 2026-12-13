@@ -22,7 +22,7 @@ Persistente Plattformdaten sind davon getrennt: Lern-Sessions, Check-Pipeline un
 | **Beispiele** | `lernbereiche/<gebiet>/<lb>/beispiele/<NN>-<sammlung>.md` | pro Check | Standardbeispiel: Aufgabe + Lösungsweg (Markdown mit LaTeX) |
 | **Warm-Up** | `_data/warmup/<gebiet>/<lernbereich>/<NN>-<sammlung>.yml` | pro Check | Geführter Einstieg: Karten mit Schritten (Vormachen, Fading); Titel, Kompetenz, Nummer aus `checks.json`; Format → `_data/warmup/README.md`. Ausgeliefert je Lernbereich als JSON (`lernbereiche/<gebiet>/<lb>/warmup-data.json`, Stub ohne eigene Daten), einziger Ladeweg für Bibliothek und Player |
 | **Erklärvideos** | `videos/checks/<gebiet>/<lernbereich>/<NN>-<sammlung>.py`, `videos/aufnahmen/<gebiet>/<lernbereich>/<NN>-<sammlung>/*.mp3`; YouTube-ID im Feld `video` in `checks.json`; Vorschaubild `assets/img/videos/<check_id>.webp` | pro Check | Manim-Szene eines Kurzvideos im Hochformat und eigene Sprachaufnahmen je Sprechabschnitt (zusammen die Quelle des Videos); gerenderte Videos sind gitignored und liegen auf YouTube; Ablauf → `videos/README.md` |
-| **Startseiten-Texte** | `_data/start/<lernbereich>.yml` | pro Lernbereich | „Worum geht es“, Vorkenntnisse, optional Podcast-Metadaten |
+| **Texte der Übersicht** | `_data/start/<lernbereich>.yml` | pro Lernbereich | „Worum geht es“, Vorkenntnisse, optional Podcast-Metadaten |
 | **Modultypen** | `_data/moduletypen.yml` | pro Modultyp | Farben, Icons, Beschreibungen |
 | **Gebiete** | `_data/gebiete.yml` | pro Gebiet | Analysis, Lineare Algebra, Stochastik, Finanzmathematik |
 
@@ -46,9 +46,8 @@ Das Bild für die Materialkarte eines Lernbereichs steht im Feld `bild` in `_dat
 
 | Modul | MD-Datei | Primäre Inhaltsquelle | Anmerkung |
 |---|---|---|---|
-| Start | `start.md` | `_data/start/<lernbereich>.yml`, `checks.json`, `medien/podcast.mp3` | Überblick, Vorkenntnisse, Lernpfad, optional Podcast |
-| Kompetenzliste | `kompetenzliste.md` | `checks.json` | Kompetenztexte, via JS |
-| Video | `video.md` | `checks.json` (`video`) + `assets/img/videos/<check_id>.webp` | in jedem Lernbereich (Reiter zwischen Kompetenzliste und Warm-Up); zeigt nur Checks mit Video; YouTube-Player wird erst beim Klick geladen; kein Feed, kein Fortschritt; Auswahl per `#check-<Nummer>`, via JS |
+| Übersicht | `index.md` (Ordner-URL) | `_data/start/<lernbereich>.yml`, `checks.json`, Warm-Up-Daten, Test- und Aufgabendateien, Arbeitsblätter, `medien/podcast.mp3` | Navigationsseite: Checks als Zeilen, Module in festen Spalten, statisch per Liquid; Quoten für Angemeldete per JS |
+| Video | `video.md` | `checks.json` (`video`) + `assets/img/videos/<check_id>.webp` | in jedem Lernbereich (Reiter vor Warm-Up); zeigt nur Checks mit Video; YouTube-Player wird erst beim Klick geladen; kein Feed, kein Fortschritt; Auswahl per `#check-<Nummer>`, via JS |
 | Warm-Up | `warmup.md` | `_data/warmup/<gebiet>/<lernbereich>/*.yml` + `checks.json` | in jedem Lernbereich (Reiter zwischen Video und Training); zeigt nur Checks mit Warm-Up-Daten; Auswahl per `#check-<Nummer>`, via JS |
 | Training | `training.md` | `aufgaben/exports/json/` | Randomisierte Aufgaben, via JS |
 | Test | `test.md` | `test/<gebiet>/<lernbereich>/<check_id>.json` | 10 Single-Choice-Fragen pro Check, via JS |

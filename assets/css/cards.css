@@ -120,10 +120,6 @@
     background: color-mix(in srgb, var(--dcc-accent) 28%, transparent);
 }
 
-.check-card__badge--kompetenzliste {
-    color: var(--mt-kompetenzliste, var(--lavender));
-}
-
 .check-card__badge--skript {
     color: var(--mt-skript, var(--green));
 }
@@ -589,12 +585,6 @@
     --dcc-border: var(--border);
 }
 
-.check-card--kompetenzliste {
-    --dcc-accent: var(--mt-kompetenzliste, var(--lavender));
-    --dcc-accent-soft: var(--mt-kompetenzliste-soft, var(--lavender-soft));
-    --dcc-border: var(--mt-kompetenzliste-border, rgba(167, 139, 250, .3));
-}
-
 .check-card--skript {
     --dcc-accent: var(--mt-skript, var(--green));
     --dcc-accent-soft: var(--mt-skript-soft, var(--green-soft));
@@ -605,12 +595,6 @@
     --dcc-accent: var(--mt-video, var(--accent));
     --dcc-accent-soft: var(--mt-video-soft, var(--accent-soft));
     --dcc-border: color-mix(in srgb, var(--mt-video, var(--accent)) 18%, var(--border));
-}
-
-.check-card--start {
-    --dcc-accent: var(--mt-start, var(--accent));
-    --dcc-accent-soft: var(--mt-start-soft, var(--accent-soft));
-    --dcc-border: var(--mt-start-border, color-mix(in srgb, var(--mt-start, var(--accent)) 24%, var(--border)));
 }
 
 /* Check außerhalb der aktiven Session: komplette Karte im neutralen Grau-Schema.
@@ -633,16 +617,9 @@
     --blue: var(--dcc-neutral);
     --blue-soft: var(--dcc-neutral-soft);
 
-    --mt-start: var(--dcc-neutral);
-    --mt-start-rgb: var(--dcc-neutral-rgb);
-    --mt-start-soft: var(--dcc-neutral-soft);
-    --mt-start-border: var(--dcc-neutral-border);
     --mt-video: var(--dcc-neutral);
     --mt-video-rgb: var(--dcc-neutral-rgb);
     --mt-video-soft: var(--dcc-neutral-soft);
-    --mt-kompetenzliste: var(--dcc-neutral);
-    --mt-kompetenzliste-soft: var(--dcc-neutral-soft);
-    --mt-kompetenzliste-border: var(--dcc-neutral-border);
     --mt-training: var(--dcc-neutral);
     --mt-training-soft: var(--dcc-neutral-soft);
     --mt-recall: var(--dcc-neutral);
@@ -662,10 +639,6 @@ html.light .check-card[data-session-scope="outside"] {
     --dcc-neutral-rgb: 107, 107, 123;
     --dcc-neutral-soft: rgba(107, 107, 123, 0.10);
     --dcc-neutral-border: rgba(107, 107, 123, 0.28);
-}
-
-.check-card__title--kompetenzliste {
-    color: var(--mt-kompetenzliste, var(--lavender));
 }
 
 .check-card__title--skript {

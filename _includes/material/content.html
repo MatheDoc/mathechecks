@@ -3,7 +3,7 @@
 
 <div class="material-grid material-grid--compact">
     {% for lb in site.data.lernbereiche %}
-    {% assign start_url = '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/start.html'
+    {% assign start_url = '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/'
     %}
     {% assign start_key = '|' | append: start_url | append: '|' %}
     {% if page_urls_index contains start_key %}

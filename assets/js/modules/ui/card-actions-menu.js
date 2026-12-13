@@ -10,7 +10,6 @@ function escapeAttr(value) {
         .replaceAll('"', "&quot;");
 }
 
-const DOTS_HTML = `<span class="check-card__actions-dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>`;
 const ACTION_FEEDBACK_TONE_CLASSES = [
     "check-card__actions-item--pending",
     "check-card__actions-item--success",
@@ -199,19 +198,6 @@ export async function runCardMenuItemFeedbackAction(
 
     menuItemFeedbackResetTimers.set(item, resetId);
     return wasSuccessful;
-}
-
-/* ── Markup (template-literal) API ────────────────────── */
-
-export function renderCardActionsMenuMarkup(itemsHtml) {
-    return `<details class="check-card__actions-menu"><summary class="check-card__actions-trigger" aria-label="Aktionen">${DOTS_HTML}</summary><div class="check-card__actions-popover" role="menu">${itemsHtml}</div></details>`;
-}
-
-export function renderCardMenuLinkMarkup({ emoji, label, href, tone = "" }) {
-    const cls = tone
-        ? `check-card__actions-item check-card__actions-item--${tone}`
-        : "check-card__actions-item";
-    return `<a class="${cls}" role="menuitem" href="${escapeAttr(href)}"><span class="check-card__actions-icon" aria-hidden="true">${emoji}</span><span>${escapeAttr(label)}</span></a>`;
 }
 
 /* ── Light-dismiss for template-rendered menus ────────── */

@@ -28,7 +28,7 @@ Leitfrage: **Was lernt man in einer Einheit, und woran merkt man, dass sie gesch
 - Es gibt keine harten Sperren. Anders als bei Plattformen, die ihren Lehrplan selbst bestimmen, legt bei MatheChecks die Schule die Reihenfolge fest. Führung geschieht sanft: „empfohlen als Nächstes“, „setzt Check 2 voraus“. Dabei sind inhaltlich notwendige Voraussetzung, empfohlene Reihenfolge und freie Auswahl zu unterscheiden; hinterlegt ist bisher nur die Reihenfolge (Check-Nummer).
 - Je Check enthält die Bibliothek Video, Warm-Up, Training, Test, Recall, Feynman und Beispiel.
 - Jede Einheit steht in der Bibliothek für sich: keine Links oder Knöpfe zu anderen Aktivitäten (Video-Ende, Warm-Up-Ende). Verbindungen zwischen Aktivitäten regeln ausschließlich die Formate.
-- **Lernbereichsseite** (heute Start und Kompetenzliste): die Checks des Lernbereichs mit Stand, je Check „Neu lernen“ und „Festigen“, darüber die Formate über den ganzen Lernbereich (Wo stehe ich?, Karteikarten, Probeklausur) und „zu Meine Checks hinzufügen“. Die Bibliotheksmodule je Check sind von hier erreichbar, aber nicht das Erste.
+- **Übersicht** (Lernbereichsseite, umgesetzt 2026-12-13, ersetzt Start und Kompetenzliste): Navigationsseite, nicht mit Meine Checks zu verwechseln. Für Gäste und Angemeldete gleich, ohne Stand je Check; Angemeldete sehen dezent die Quote je Modul. Je Check „Neu lernen“ und „Festigen“ sowie alle Module in festen Spalten (Arbeitsblatt, wo vorhanden). Später möglich: Formate über den ganzen Lernbereich (Wo stehe ich?, Karteikarten, Probeklausur) und „zu Meine Checks hinzufügen“. Offen: ob Neu lernen und Festigen hier bleiben oder zu Meine Checks wandern; wo Formate über mehrere Lernbereiche starten.
 - **Skript:** Lese- und Nachschlagetext des Lernbereichs mit Theorie und Beispielen. Der Check-Anker zeigt nur das Beispiel und ist Sprungziel der Check-Reiter. Tipps und Beispiel stehen in der Werkzeugleiste rechts, ohne die Seite zu verlassen; das gilt in Bibliothek und Player gleich.
 
 ### Formate
@@ -247,8 +247,8 @@ Eigene Seite mit kontoweiten Daten: Durchschnittsquoten, XP, Stufe, Aktivität �
   - **Meine Checks** (heute Dashboard): die eigene aktuelle Situation, mit „Weiterlernen“.
   - **Lernbereiche**: Stöbern in der Bibliothek, gezielt anwählen.
   - **Suchfeld** „Was willst du lernen?“: Die Eingabe wird klug verarbeitet und trifft Checks (über die Kompetenztexte) und Lernbereiche. Ein Check-Treffer startet **Neu lernen**; das muss vor dem Klick erkennbar sein. Neben dem Feld Knöpfe für die Formate, „Neu lernen“ vorgewählt (z. B. auch Festigen, Wo stehe ich?). Die Treffer sind Inhalte, nicht Kombinationen aus Inhalt und Format: keine lange Liste aller Formate, in denen „Baumdiagramm“ vorkommt.
-- **Lernbereichsseite:** Checks mit „Neu lernen“ / „Festigen“, Formate über den Lernbereich, „zu Meine Checks hinzufügen“ (siehe Bibliothek).
-- **Einzelne Einheiten sind immer direkt aufrufbar**, ohne Konto und ohne Meine Checks: aus der Suche, der Lernbereichsseite, Links von Lehrkräften.
+- **Übersicht:** Checks mit „Neu lernen“ / „Festigen“ und allen Modulen, später Formate über den Lernbereich und „zu Meine Checks hinzufügen“ (siehe Bibliothek).
+- **Einzelne Einheiten sind immer direkt aufrufbar**, ohne Konto und ohne Meine Checks: aus der Suche, der Übersicht, Links von Lehrkräften.
 - Gestaltung und Namen sollen Fremde auf Anhieb überzeugen: motivierend, nicht kindisch oder oberflächlich (Strang D).
 - Feed und Session verschwinden aus der Navigation, sobald Meine Checks steht.
 
@@ -275,7 +275,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 | Session | geht in Meine Checks auf (`session_check_state` ist schon heute reine Mitgliedschaft); der Zähler „einmal durchgemacht“ (`session_activity_completions`) entfällt, Fortschritt wird aus Quoten und Format-Ereignissen abgeleitet. Datenmodell erst nach eigener Entscheidung anfassen |
 | Dashboard | Meine Checks (auswahlbezogen) und Statistik (kontoweit) |
 | Retention-Flashcards, Auffrischen | entfallen zugunsten von „fällig“ in Meine Checks und Karteikarten |
-| Kompetenzliste, Start | Lernbereichsseite |
+| Kompetenzliste, Start | Übersicht (umgesetzt 2026-12-13) |
 | Flashcards-Modul | Format Karteikarten |
 | Abschluss-Popup | bleibt für freie Aktivitäten, öffnet sich von selbst und hat nur „OK“; im Player übernehmen Übergang und Abschlussbildschirm |
 | Gutschriften, Quoten, XP | bleiben unverändert: was bearbeitet wurde (Gutschrift), wie gut ein Check sitzt (Quoten je Aktivitätstyp), wie viel gelernt wurde (XP). Jede im Player erledigte Aktivität zählt voll wie heute (entschieden 2026-11-29) |
@@ -294,7 +294,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 
 ## Umsetzungsstand
 
-Prototyp des Players mit Neu lernen und Festigen (noch nicht verlinkt; zum Testen im ⋮-Menü der Kompetenzliste), Stand und Dateien in `lernformate/check-lernen.md` und `lernformate/check-festigen.md`. Player-Zeile mit Streifen, ohne Kopfzeile der Seite (2026-12-07).
+Prototyp des Players mit Neu lernen und Festigen (verlinkt je Check auf der Übersicht), Stand und Dateien in `lernformate/check-lernen.md` und `lernformate/check-festigen.md`. Player-Zeile mit Streifen, ohne Kopfzeile der Seite (2026-12-07).
 
 Außerdem umgesetzt:
 
@@ -307,7 +307,7 @@ Außerdem umgesetzt:
 
 | Strang | Inhalt | Abhängigkeit |
 |---|---|---|
-| A Lernformate | Grundsatzgespräch geführt (2026-12-02). Neu lernen und Festigen als Prototyp im Player (2026-12-07). 1. Erklären im Player (gleiche Architektur wie Neu lernen; Recall ohne Konto mit „Recall abschließen“). 2. Lernbereichsseite mit Neu lernen / Festigen / Erklären je Check und Startseite mit Suchfeld; damit Prototyp verlinkt, Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik (lösen Session und Dashboard ab). 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen, Arbeitsblatt. Später grundsätzlich und formatübergreifend: Abschluss und Anschluss nach Ergebnissen (Ereignis, Formulierung, Empfehlung aus allen Schritten), Zusammenhang der Formate (Abstand, Reihenfolge), einheitliches Layout des Abschlusses (bis dahin bleibt der jetzige Bildschirm) | 3 vor Ablösung von Feed und Session; 6 braucht F; 7 braucht B |
+| A Lernformate | Grundsatzgespräch geführt (2026-12-02). Neu lernen und Festigen als Prototyp im Player (2026-12-07). 1. Erklären im Player (gleiche Architektur wie Neu lernen; Recall ohne Konto mit „Recall abschließen“). 2. Übersicht je Lernbereich (umgesetzt 2026-12-13, Neu lernen / Festigen verlinkt; Erklären folgt) und Startseite mit Suchfeld; Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik (lösen Session und Dashboard ab). 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen, Arbeitsblatt. Später grundsätzlich und formatübergreifend: Abschluss und Anschluss nach Ergebnissen (Ereignis, Formulierung, Empfehlung aus allen Schritten), Zusammenhang der Formate (Abstand, Reihenfolge), einheitliches Layout des Abschlusses (bis dahin bleibt der jetzige Bildschirm) | 3 vor Ablösung von Feed und Session; 6 braucht F; 7 braucht B |
 | B Skript | Zielstruktur festgelegt (`docs/inhalte.md`, „Gliederung nach Checks“: `##` Themenblock, `###` je Check mit Anker, `### Exkurs: …`; Prüfskript `lernbereiche/validate_skript.py`, 2026-12-01). Umgestellt: Produktlebenszyklus, Hypothesentests, Zinseszins-, Renten-, Tilgungsrechnung, Lineare Gleichungssysteme (Check 4×4 gestrichen, neuer Check „Parameterabhängige LGS“), Matrizenrechnung (Checks Inverse 4×4, Transponierte und Determinanten gestrichen, Determinante als Exkurs; Check „Matrizen beschreiben“ abgetrennt; 6 Checks). Offen: übrige Lernbereiche (Auswertung, dann Überarbeitung mit `/lernbereich-erstellen`) | Voraussetzung für Skript lernen und Arbeitsblatt |
 | C KI-Agent | KI-Hilfe in der Werkzeugleiste live (Edge Function wie Recall/Feynman), Limits, Kosten, Datenschutz bei Minderjährigen; später rollenspezifische Agenten je Modul | unabhängig |
 | D Design | einheitliches Farbschema statt vieler Modulfarben (Vorbild Video), Icons statt Emojis, motivierende Gestaltung der Einstiege, eigene Gestaltung der Karteikarten, Feinschliff | am Ende |

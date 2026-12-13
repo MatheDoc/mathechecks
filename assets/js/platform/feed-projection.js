@@ -56,9 +56,9 @@ const START_FEED_META = {
   moduleKey: "start",
   type: "start",
   icon: "🏠",
-  iconStyle: "background:var(--mt-start-soft, var(--accent-soft));color:var(--mt-start, var(--accent));",
+  iconStyle: "background:var(--accent-soft);color:var(--accent);",
   badgeType: "start",
-  badgeLabel: "Start",
+  badgeLabel: "Übersicht",
   description: "",
 };
 
@@ -290,7 +290,10 @@ function formatCompactCheckTitle(checkMeta) {
 
 function buildModuleHref(gebietKey, lernbereichId, moduleKey, params = null) {
   const query = params ? `?${params.toString()}` : "";
-  return `/lernbereiche/${encodeURIComponent(gebietKey)}/${encodeURIComponent(lernbereichId)}/${moduleKey}.html${query}`;
+  const base = `/lernbereiche/${encodeURIComponent(gebietKey)}/${encodeURIComponent(lernbereichId)}/`;
+  // Feed-Schritt „start“ führt auf die Übersicht des Lernbereichs (Ordner-URL).
+  if (moduleKey === "start") return `${base}${query}`;
+  return `${base}${moduleKey}.html${query}`;
 }
 
 function buildCheckActionHref(checkMeta, stepKey) {

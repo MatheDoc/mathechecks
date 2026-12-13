@@ -1,0 +1,147 @@
+{% comment %}
+Übersicht eines Lernbereichs (ersetzt Start und Kompetenzliste).
+Statisch aus checks.json gerendert: Checks als Zeilen, Module in festen Spalten.
+Quoten trägt assets/js/modules/uebersicht.js für Angemeldete nach (Platz ist reserviert).
+Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul hat.
+{% endcomment %}
+{% assign sd = site.data.start[page.lernbereich] %}
+{% assign lb_info = site.data.lernbereiche | where: "slug", page.lernbereich | first %}
+{% assign gebiet_info = site.data.gebiete | where: "key", page.gebiet | first %}
+{% assign lb_base = '/lernbereiche/' | append: page.gebiet | append: '/' | append: page.lernbereich | append: '/' %}
+{% assign checks = site.data.checks | where: "Lernbereich", page.lernbereich | sort: "Nummer" %}
+{% assign warmups = site.data.warmup[page.gebiet][page.lernbereich] %}
+{% assign arbeitsblaetter = site.pages | where: "layout", "arbeitsblatt" %}
+
+{% comment %} Podcast {% endcomment %}
+{% assign podcast_path = lb_base | append: 'medien/podcast.mp3' %}
+{% assign podcast_file = site.static_files | where: 'path', podcast_path | first %}
+{% assign podcast_url = '' %}
+{% if sd.podcast and sd.podcast.audio_url and sd.podcast.audio_url != '' %}
+{% assign podcast_url = sd.podcast.audio_url %}
+{% elsif podcast_file %}
+{% assign podcast_url = podcast_path | relative_url %}
+{% endif %}
+
+{% comment %} Verfügbarkeit je Check und Modul: Liste "Nummer:modul" {% endcomment %}
+{% assign avail = "" %}
+{% for c in checks %}
+{% assign nn = c.Nummer | prepend: '00' | slice: -2, 2 %}
+{% if c.video and c.video != '' %}{% assign avail = avail | append: '|' | append: c.Nummer | append: ':video' %}{% endif %}
+{% for w in warmups %}{% assign wkey = w[0] | slice: 0, 3 %}{% assign wwant = nn | append: '-' %}{% if wkey == wwant %}{% assign avail = avail | append: '|' | append: c.Nummer | append: ':warmup' %}{% endif %}{% endfor %}
+{% assign t_path = '/aufgaben/exports/json/' | append: c.Gebiet | append: '/' | append: c.Lernbereich | append: '/' | append: c.Sammlung | append: '.json' %}
+{% assign t_file = site.static_files | where: 'path', t_path | first %}
+{% if t_file %}{% assign avail = avail | append: '|' | append: c.Nummer | append: ':training' %}{% endif %}
+{% assign q_path = '/test/' | append: c.Gebiet | append: '/' | append: c.Lernbereich | append: '/' | append: c.check_id | append: '.json' %}
+{% assign q_file = site.static_files | where: 'path', q_path | first %}
+{% if q_file %}{% assign avail = avail | append: '|' | append: c.Nummer | append: ':test' %}{% endif %}
+{% if c.Tipps and c.Tipps.size > 0 %}{% assign avail = avail | append: '|' | append: c.Nummer | append: ':recall|' | append: c.Nummer | append: ':feynman' %}{% endif %}
+{% assign avail = avail | append: '|' | append: c.Nummer | append: ':skript' %}
+{% assign ab = arbeitsblaetter | where: "check_id", c.check_id | first %}
+{% if ab %}{% assign avail = avail | append: '|' | append: c.Nummer | append: ':arbeitsblatt' %}{% endif %}
+{% endfor %}
+{% assign avail = avail | append: '|' %}
+
+{% comment %} Spalten: key, Name, Icon (Font Awesome), Quote ja/nein {% endcomment %}
+{% assign col_defs = "video;Video;fa-circle-play;0,warmup;Warm-Up;fa-fire;0,training;Training;fa-dumbbell;1,test;Test;fa-bullseye;1,recall;Recall;fa-brain;1,feynman;Feynman;fa-chalkboard-user;1,skript;Skript;fa-book-open;0,arbeitsblatt;Arbeitsblatt;fa-file-lines;0" | split: "," %}
+{% assign cols = "" %}
+{% for def in col_defs %}
+{% assign key = def | split: ";" | first %}
+{% assign needle = ':' | append: key | append: '|' %}
+{% if avail contains needle %}{% assign cols = cols | append: def | append: ',' %}{% endif %}
+{% endfor %}
+{% assign cols = cols | split: "," %}
+
+<div class="ub{% if cols.size > 7 %} ub--viele-module{% endif %}" style="--ub-cols: {{ cols.size }};">
+    <header class="ub-kopf">
+        <div class="ub-kopf__text">
+            <p class="ub-kopf__gebiet">{{ gebiet_info.name | default: page.gebiet }}</p>
+            <h1 class="ub-kopf__titel">{{ lb_info.name | default: page.title }}</h1>
+            {% if sd.worum_geht_es and sd.worum_geht_es != "" %}
+            <div class="ub-kopf__intro">{{ sd.worum_geht_es | markdownify }}</div>
+            {% endif %}
+            {% if sd.vorkenntnisse or sd.vorkenntnisse_extern %}
+            <p class="ub-kopf__vk"><span>Vorkenntnisse:</span>
+                {% for vk in sd.vorkenntnisse %}{% assign vk_lb = site.data.lernbereiche | where: "slug", vk.slug | first %}{% if vk_lb %}<a href="{{ '/lernbereiche/' | append: vk_lb.gebiet | append: '/' | append: vk.slug | append: '/' | relative_url }}">{{ vk.name }}</a>{% else %}{{ vk.name }}{% endif %}{% unless forloop.last and sd.vorkenntnisse_extern == nil %} · {% endunless %}{% endfor %}
+                {% for vke in sd.vorkenntnisse_extern %}{{ vke }}{% unless forloop.last %} · {% endunless %}{% endfor %}
+            </p>
+            {% endif %}
+            <div class="ub-kopf__aktionen">
+                <a class="knopf" href="{{ lb_base | append: 'skript.html' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Skript lesen</a>
+                {% if podcast_url != '' %}
+                <a class="knopf" href="#podcast"><i class="fa-solid fa-headphones" aria-hidden="true"></i> Podcast hören</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <section class="ub-checks" aria-labelledby="ub-checks-titel">
+        <div class="ub-checks__kopf">
+            <h2 id="ub-checks-titel" class="ub-checks__titel">{{ checks.size }} Checks</h2>
+            <div class="ub-raster ub-raster--kopf" aria-hidden="true">
+                {% for def in cols %}{% assign p = def | split: ";" %}
+                <span class="ub-spalte">{{ p[1] }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <ol class="ub-liste">
+            {% for c in checks %}
+            {% assign nn = c.Nummer | prepend: '00' | slice: -2, 2 %}
+            <li class="ub-check" id="check-{{ c.Nummer }}" data-check-id="{{ c.check_id }}">
+                <div class="ub-check__info">
+                    <span class="ub-check__nr" aria-hidden="true">{{ c.Nummer }}</span>
+                    <div class="ub-check__text">
+                        <h3 class="ub-check__titel"><span class="visually-hidden">Check {{ c.Nummer }}: </span>{{ c.Schlagwort }}</h3>
+                        <p class="ub-check__kompetenz">Ich kann {{ c["Ich kann"] }}</p>
+                        <div class="ub-check__formate">
+                            <a class="knopf" href="{{ '/lernen.html?format=check-lernen&check_id=' | append: c.check_id | relative_url }}">Neu lernen</a>
+                            <a class="knopf" href="{{ '/lernen.html?format=check-festigen&check_id=' | append: c.check_id | relative_url }}">Festigen</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="ub-raster">
+                    {% for def in cols %}
+                    {% assign p = def | split: ";" %}
+                    {% assign key = p[0] %}
+                    {% assign needle = '|' | append: c.Nummer | append: ':' | append: key | append: '|' %}
+                    {% if avail contains needle %}
+                    {% case key %}
+                    {% when 'test' %}{% assign href = lb_base | append: 'test.html#test-check-' | append: c.check_id | relative_url %}
+                    {% when 'recall' %}{% assign href = lb_base | append: 'recall.html#recall-check-' | append: c.check_id | relative_url %}
+                    {% when 'feynman' %}{% assign href = lb_base | append: 'feynman.html#fy-check-' | append: c.check_id | relative_url %}
+                    {% when 'arbeitsblatt' %}{% assign ab = arbeitsblaetter | where: "check_id", c.check_id | first %}{% assign href = ab.url | relative_url %}
+                    {% else %}{% assign href = lb_base | append: key | append: '.html#check-' | append: c.Nummer | relative_url %}
+                    {% endcase %}
+                    <a class="ub-modul" href="{{ href }}" data-modul="{{ key }}"
+                        aria-label="{{ p[1] }} zu Check {{ c.Nummer }}: {{ c.Schlagwort | escape }}">
+                        <i class="fa-solid {{ p[2] }}" aria-hidden="true"></i>
+                        <span class="ub-modul__name" aria-hidden="true">{{ p[1] }}</span>
+                        <span class="ub-modul__quote"{% if p[3] == '1' %} data-quote="{{ key }}"{% endif %}></span>
+                    </a>
+                    {% else %}
+                    <span class="ub-modul ub-modul--leer" aria-hidden="true"></span>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    {% if podcast_url != '' %}
+    <section class="ub-podcast" id="podcast" aria-labelledby="ub-podcast-titel">
+        <h2 id="ub-podcast-titel">Podcast</h2>
+        {% if sd.podcast.description and sd.podcast.description != "" %}
+        {{ sd.podcast.description | markdownify }}
+        {% else %}
+        <p>Ein gesprochener Überblick über den ganzen Lernbereich, zum Einstieg oder zum Wiederholen unterwegs.</p>
+        {% endif %}
+        <audio class="ub-podcast__player" controls preload="none">
+            <source src="{{ podcast_url }}" type="audio/mp3">
+        </audio>
+        {% if sd.podcast.transcript_url and sd.podcast.transcript_url != "" %}
+        <p><a href="{{ sd.podcast.transcript_url }}">Transkript öffnen</a></p>
+        {% endif %}
+    </section>
+    {% endif %}
+</div>

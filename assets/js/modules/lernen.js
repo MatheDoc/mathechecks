@@ -58,7 +58,7 @@ function playerUrl(params) {
 }
 
 function lernbereichStartUrl(check) {
-  return `/lernbereiche/${check.Gebiet}/${check.Lernbereich}/start.html`;
+  return `/lernbereiche/${check.Gebiet}/${check.Lernbereich}/`;
 }
 
 /* ───────────────────────── Fortschritt im Browser ───────────────────────── */

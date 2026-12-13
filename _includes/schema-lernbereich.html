@@ -1,16 +1,16 @@
 {% comment %}
-Schema für Lernbereich-Landingpages (nur module_key start + skript).
-Course-Entity ist auf start.html#course verankert und wird von beiden Seiten
+Schema für Lernbereich-Landingpages (nur module_key uebersicht + skript).
+Course-Entity ist auf der Übersicht (Ordner-URL)#course verankert und wird von beiden Seiten
 referenziert. Kompetenzen (teaches) kommen als DefinedTerm aus _data/checks.json
-und sind deckungsgleich mit dem sichtbaren "Das lernst du hier"-Block.
+und sind deckungsgleich mit der Check-Liste der Übersicht.
 {% endcomment %}
 {% assign lb_info = site.data.lernbereiche | where: "slug", page.lernbereich | first %}
 {% assign gebiet_info = site.data.gebiete | where: "key", page.gebiet | first %}
 {% assign sd = site.data.start[page.lernbereich] %}
 {% assign lb_checks = site.data.checks | where: "Lernbereich", page.lernbereich | sort: "Nummer" %}
 {% assign base_url = site.url | append: "/lernbereiche/" | append: page.gebiet | append: "/" | append: page.lernbereich | append: "/" %}
-{% assign course_id = base_url | append: "start.html#course" %}
-{% assign page_url = base_url | append: page.module_key | append: ".html" %}
+{% assign course_id = base_url | append: "#course" %}
+{% if page.module_key == "uebersicht" %}{% assign page_url = base_url %}{% else %}{% assign page_url = base_url | append: page.module_key | append: ".html" %}{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,7 +27,7 @@ und sind deckungsgleich mit dem sichtbaren "Das lernst du hier"-Block.
       "provider": { "@id": "{{ site.url }}/#organization" },
       "author": { "@id": "{{ site.url }}/#person" },
       "hasPart": [
-        { "@id": "{{ base_url }}start.html#webpage" },
+        { "@id": "{{ base_url }}#webpage" },
         { "@id": "{{ base_url }}skript.html#webpage" }
       ]{% if lb_checks.size > 0 %},
       "teaches": [
@@ -93,7 +93,7 @@ und sind deckungsgleich mit dem sichtbaren "Das lernst du hier"-Block.
           "@type": "ListItem",
           "position": 3,
           "name": {{ lb_info.name | jsonify }},
-          "item": "{{ base_url }}start.html"
+          "item": "{{ base_url }}"
         }{% if page.module_key == "skript" %},
         {
           "@type": "ListItem",

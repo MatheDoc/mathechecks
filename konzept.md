@@ -49,16 +49,12 @@ Die Inhalte gliedern sich in [Lernbereiche]({{ '/material.html' | relative_url }
 
 Im Training und Test werden die Eingaben mit hinterlegten Lösungen verglichen. Bei Recall und Feynman bewertet eine KI die Antworten. Die Bewertung stützt sich dabei nicht auf allgemeines Modellwissen. Stattdessen erhält die KI zu jedem Check ein gezielt vorbereitetes Kontextpaket aus der Kompetenz, den zentralen Kernpunkten, einem durchgerechneten Beispiel und der konkreten Aufgabe samt Lösungen. So sind die Rückmeldungen fachlich und pädagogisch fundiert.
 
-Vier weitere Aktivitäten ergänzen die Checks in jedem Lernbereich:
+Zwei weitere Seiten ergänzen die Checks in jedem Lernbereich:
 
 <div class="konzept-cards">
-    <article class="konzept-card" style="--kc-color: var(--mt-start, #245f43)">
-        <h3>Start</h3>
-        <p>Ziele, Voraussetzungen und ein Podcast geben Orientierung für den Einstieg in den Lernbereich.</p>
-    </article>
-    <article class="konzept-card" style="--kc-color: var(--mt-kompetenzliste, #378ea3)">
-        <h3>Kompetenzliste</h3>
-        <p>Alle Kompetenzen des Lernbereichs im Überblick, mit direkten Absprüngen zu den passenden Aktivitäten.</p>
+    <article class="konzept-card" style="--kc-color: var(--accent)">
+        <h3>Übersicht</h3>
+        <p>Alle Checks des Lernbereichs auf einen Blick, mit direktem Sprung zu jeder Aktivität, dazu Vorkenntnisse und ein Podcast zum Einstieg.</p>
     </article>
     <article class="konzept-card" style="--kc-color: var(--mt-skript, #4ade80)">
         <h3>Skript</h3>

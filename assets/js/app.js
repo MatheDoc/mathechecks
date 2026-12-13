@@ -5,12 +5,11 @@ import { initTestModule } from "./modules/test.js?v=20261213-ohne-flashcards";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261212-fuss4";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261212-fuss4";
-import { initStartModule } from "./modules/start.js?v=20261213-ohne-flashcards";
-import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261207-player";
+import { initUebersichtModule } from "./modules/uebersicht.js?v=20261213-uebersicht2";
 import { initWarmupModule } from "./modules/warmup.js?v=20261213-ohne-flashcards";
 import { initVideoModule } from "./modules/video.js?v=20261207-player";
 import "./modules/ui/tool-panel.js?v=20261213-ohne-flashcards"; // Werkzeugleiste aller Modulseiten
-import { initLernenModule } from "./modules/lernen.js?v=20261213-ohne-flashcards";
+import { initLernenModule } from "./modules/lernen.js?v=20261213-uebersicht";
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261213-ohne-flashcards";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
@@ -397,10 +396,8 @@ async function bootstrap() {
     return;
   }
 
-  if (context.moduleKey === "start") {
-    await initStartModule({
-      lernbereich: context.lernbereich,
-    });
+  if (context.moduleKey === "uebersicht") {
+    await initUebersichtModule({ lernbereich: context.lernbereich });
     return;
   }
 
@@ -438,17 +435,6 @@ async function bootstrap() {
     // Player für Lernformate (Format „Check lernen“); Check per ?check_id=, ohne: Auswahl.
     // Format, Check und Lernbereich liest der Player selbst aus der URL.
     await initLernenModule({ root });
-    return;
-  }
-
-  if (context.moduleKey === "kompetenzliste") {
-    const root = document.getElementById("kompetenzliste-root");
-    await initKompetenzlisteModule({
-      root,
-      lernbereich: context.lernbereich,
-      preferredCheckId: context.checkId,
-    });
-    if (root) await typesetMath(root);
     return;
   }
 

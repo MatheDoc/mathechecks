@@ -4,7 +4,7 @@
 
 Stand 2026-12-07. Format-Dokument zum Zielbild in `../lernformate.md` (Schichten, Player, Regler, Stationen). Dort steht, was für alle Formate gilt; hier steht nur, was Festigen ausmacht. **Offene Fragen** sind Diskussionsgrundlage, nicht entschieden.
 
-Prototyp gebaut, noch nicht verlinkt (zum Testen im ⋮-Menü der Kompetenzliste: „Festigen (Test)“).
+Prototyp gebaut, verlinkt je Check auf der Übersicht des Lernbereichs („Festigen“).
 
 ## Zweck
 

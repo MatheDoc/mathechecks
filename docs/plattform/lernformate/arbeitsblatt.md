@@ -4,7 +4,7 @@
 
 Stand 2026-12-10 (Rückmeldung zu den Prototypen eingearbeitet, siehe `arbeitsblatt-feedback.md`). Format-Dokument zum Zielbild in `../lernformate.md` (Format-Art Dokument). Dort steht, was für alle Formate gilt; hier steht nur, was das Arbeitsblatt ausmacht. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
 
-Prototyp für sechs Checks gebaut, nach dem Gerüst unten, zum Testen im ⋮-Menü der Kompetenzliste (siehe **Umsetzung**): Marktgleichgewicht – Grundlagen (Checks 1 und 3), dann als Probelauf der Regeln an möglichst verschiedenen Checks LGS Check 2, Zinseszins Check 1, Hypothesentests Check 2, ganzrationale ökonomische Funktionen Check 4 (2026-12-08).
+Prototyp für sechs Checks gebaut, nach dem Gerüst unten, verlinkt in der Spalte „Arbeitsblatt“ der Übersicht (siehe **Umsetzung**): Marktgleichgewicht – Grundlagen (Checks 1 und 3), dann als Probelauf der Regeln an möglichst verschiedenen Checks LGS Check 2, Zinseszins Check 1, Hypothesentests Check 2, ganzrationale ökonomische Funktionen Check 4 (2026-12-08).
 
 ## Zweck
 
@@ -206,7 +206,7 @@ Prototyp (2026-12-07):
 - Teilaufgaben werden überall mit fettem „a)“, „b)“ gezählt, auch die der Trainingsaufgaben und ihre Lösungen (`::marker` in `arbeitsblatt.css`, entschieden 2026-12-11).
 - Lösung der Trainingsaufgabe: Zahlen mit so vielen Nachkommastellen wie die Toleranz braucht (mindestens 2, dann „≈“), Tausendertrennung ab fünf Stellen.
 - Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS.
-- Verlinkung zum Testen: `arbeitsblaetter.json` (check_id → URL) und Eintrag „Arbeitsblatt (Test)“ im ⋮-Menü der Kompetenzliste (`assets/js/modules/kompetenzliste.js`); entfällt mit dem Aufräumen der Kompetenzliste.
+- Verlinkung: Spalte „Arbeitsblatt“ der Übersicht, nur bei Checks mit Blatt (per Liquid über `site.pages` mit `layout: arbeitsblatt`). `arbeitsblaetter.json` (check_id → URL) bleibt für `scripts/render.py` des Skills.
 
 Beobachtungen aus den Prototypen:
 

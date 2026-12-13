@@ -1,9 +1,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{% comment %} SEO: Canonical der App-Module zeigt auf die Lernbereich-Startseite (Landingpages: start + skript) {% endcomment %}
-{% assign app_modules = "warmup,kompetenzliste,training,recall,feynman" | split: "," %}
+{% comment %} SEO: Canonical der App-Module zeigt auf die Übersicht des Lernbereichs (Landingpages: uebersicht + skript) {% endcomment %}
+{% assign app_modules = "warmup,training,recall,feynman" | split: "," %}
 {% if page.module_key and app_modules contains page.module_key %}
-{% assign canonical_url = site.url | append: "/lernbereiche/" | append: page.gebiet | append: "/" | append: page.lernbereich | append: "/start.html" %}
+{% assign canonical_url = site.url | append: "/lernbereiche/" | append: page.gebiet | append: "/" | append: page.lernbereich | append: "/" %}
 {% else %}
 {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
 {% endif %}
@@ -27,7 +27,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
 {% include schema-site.html %}
-{% if page.module_key == "start" or page.module_key == "skript" %}
+{% if page.module_key == "uebersicht" or page.module_key == "skript" %}
 {% include schema-lernbereich.html %}
 {% endif %}
 <link rel="icon" href="{{ '/assets/img/icon-source.svg?v=20260518-dark-favicon' | relative_url }}" type="image/svg+xml" sizes="any" />
@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261213-ohne-flashcards' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261213-uebersicht' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/calculator.css?v=20261130-leiste' | relative_url }}">
 <script>
 	// Rechner-Dock vor dem ersten Rendern reservieren, damit der Inhalt nicht springt.

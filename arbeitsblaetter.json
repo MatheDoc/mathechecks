@@ -3,8 +3,8 @@ layout: null
 permalink: /arbeitsblaetter.json
 ---
 {%- comment -%}
-  Vorübergehend (Prototyp Lernformat Arbeitsblatt): Zuordnung check_id → URL aller Check-Einheiten,
-  damit die Kompetenzliste sie im Kartenmenü verlinken kann. Entfällt mit dem Aufräumen der Kompetenzliste.
+  Zuordnung check_id → URL aller Arbeitsblätter (Einheiten). Liest das Render-Skript des Skills
+  arbeitsblatt-erstellen (scripts/render.py); die Übersicht findet die Blätter selbst per Liquid.
 {%- endcomment -%}
 {%- assign einheiten = site.pages | where: "layout", "arbeitsblatt" -%}
 {

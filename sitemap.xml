@@ -6,9 +6,9 @@ permalink: /sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- comment -%}
 Bewusst kuratierte Sitemap (statt jekyll-sitemap):
-nur Landingpages (start + skript je Lernbereich) und zentrale Seiten.
-App-Module (training, recall, feynman, kompetenzliste, warmup, video)
-haben Canonical auf start und gehören nicht hierher.
+nur Landingpages (Übersicht + Skript je Lernbereich) und zentrale Seiten.
+App-Module (training, recall, feynman, warmup, video)
+haben Canonical auf die Übersicht und gehören nicht hierher.
 {%- endcomment -%}
 {%- assign root_pages = "/,/index.html,/material.html,/konzept.html,/ueber-mich.html,/impressum.html,/datenschutz.html" | split: "," -%}
 {%- for p in site.pages -%}
@@ -16,7 +16,7 @@ haben Canonical auf start und gehören nicht hierher.
 {%- assign include_page = false -%}
 {%- if root_pages contains p.url -%}
 {%- assign include_page = true -%}
-{%- elsif p.module_key == "start" or p.module_key == "skript" -%}
+{%- elsif p.module_key == "uebersicht" or p.module_key == "skript" -%}
 {%- assign include_page = true -%}
 {%- endif -%}
 {%- if include_page %}

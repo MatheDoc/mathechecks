@@ -4,7 +4,7 @@ import {
   FEED_STEP_ORDER,
   buildFeedContentMetaFromLernbereiche as buildSharedFeedContentMeta,
   loadFeedProjection,
-} from "../platform/feed-projection.js?v=20261213-ohne-flashcards";
+} from "../platform/feed-projection.js?v=20261213-uebersicht";
 import { getDefaultSystemSettings, loadSystemSettings } from "../platform/system-settings.js?v=20261121-feed-simple";
 import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { loadDashboardWorklistFilter, saveDashboardWorklistFilter } from "../state/task-ui-state.js?v=20261213-ohne-flashcards";
@@ -2102,7 +2102,7 @@ function applyPrimaryFeedErrorState(context) {
 
 function buildLernbereichStartHref(lernbereichMeta) {
   if (!lernbereichMeta?.gebietKey || !lernbereichMeta?.lernbereichId) return "";
-  return `/lernbereiche/${encodeURIComponent(lernbereichMeta.gebietKey)}/${encodeURIComponent(lernbereichMeta.lernbereichId)}/start.html`;
+  return `/lernbereiche/${encodeURIComponent(lernbereichMeta.gebietKey)}/${encodeURIComponent(lernbereichMeta.lernbereichId)}/`;
 }
 
 function buildProjectionTitleMarkup(item) {

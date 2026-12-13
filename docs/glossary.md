@@ -30,8 +30,9 @@
 - **Thema:** Plattformunabhängige fachliche Einheit aus `_data/themen.yml` (etwa in Lernbereichsgröße), v. a. zur Verschlagwortung von Musterprüfungen und zur Klausursteuerung.
 - **Lernbereich:** Auf MatheChecks umgesetztes Thema (gleicher Slug in `_data/lernbereiche.yml`) mit Checks, Skript und Modulen.
 - **Check:** Didaktische Einheit im Lernbereich; Primärbezug in Feed/State.
-- **Modultyp:** `start`, `kompetenzliste`, `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`.
-- **Kompetenz:** Textuelle Lernziel-Formulierung eines Checks in der Kompetenzliste.
+- **Übersicht:** Einstiegsseite eines Lernbereichs (Ordner-URL): Checks mit allen Modulen, Navigationscharakter, ohne Stand je Check.
+- **Modultyp:** `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`.
+- **Kompetenz:** Textuelle Lernziel-Formulierung eines Checks („Ich kann …“), auf der Übersicht unter dem Schlagwort.
 - **Aufgabensammlung:** Pool von Trainingsaufgaben zu einem Check (z. B. 20 Varianten).
 - **Aufgabe:** Eine konkrete Aufgabe aus der Aufgabensammlung.
 - **Frage:** Kleinste bewertete Einheit innerhalb einer Aufgabe.

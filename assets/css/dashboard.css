@@ -284,7 +284,6 @@ body.page-dashboard .dashboard-worklist__button {
 }
 
 body.page-dashboard .dashboard-module-badge--start,
-body.page-dashboard .dashboard-module-badge--kompetenzliste,
 body.page-dashboard .dashboard-module-badge--training,
 body.page-dashboard .dashboard-module-badge--recall,
 body.page-dashboard .dashboard-module-badge--feynman,
@@ -294,16 +293,6 @@ body.page-dashboard .dashboard-module-badge--test {
   border-color: var(--dashboard-module-border);
   background: color-mix(in srgb, var(--dashboard-module-color) 12%, transparent);
   color: var(--dashboard-module-color);
-}
-
-body.page-dashboard .dashboard-module-badge--start {
-  --dashboard-module-color: var(--mt-start, #245f43);
-  --dashboard-module-border: color-mix(in srgb, var(--mt-start, #245f43) 32%, var(--border));
-}
-
-body.page-dashboard .dashboard-module-badge--kompetenzliste {
-  --dashboard-module-color: var(--mt-kompetenzliste, #a78bfa);
-  --dashboard-module-border: color-mix(in srgb, var(--mt-kompetenzliste, #a78bfa) 32%, var(--border));
 }
 
 body.page-dashboard .dashboard-module-badge--training {
