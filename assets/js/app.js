@@ -1,14 +1,14 @@
-import { initTrainingModule } from "./modules/training.js?v=20261214-abschluss";
-import { initRecallModule } from "./modules/recall.js?v=20261214-abschluss";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261214-abschluss";
-import { initTestModule } from "./modules/test.js?v=20261214-abschluss";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261212-fuss4";
+import { initTrainingModule } from "./modules/training.js?v=20261213-spalte";
+import { initRecallModule } from "./modules/recall.js?v=20261213-spalte";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261213-spalte";
+import { initTestModule } from "./modules/test.js?v=20261213-spalte";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261213-spalte";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261212-fuss4";
 import { initUebersichtModule } from "./modules/uebersicht.js?v=20261214-abschluss";
-import { initWarmupModule } from "./modules/warmup.js?v=20261214-abschluss2";
-import { initVideoModule } from "./modules/video.js?v=20261214-abschluss";
-import "./modules/ui/tool-panel.js?v=20261213-ohne-formate"; // Werkzeugleiste aller Modulseiten
+import { initWarmupModule } from "./modules/warmup.js?v=20261213-spalte";
+import { initVideoModule } from "./modules/video.js?v=20261213-spalte";
+import "./modules/ui/tool-panel.js?v=20261213-spalte"; // Werkzeugleiste aller Modulseiten
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261213-ohne-flashcards";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";

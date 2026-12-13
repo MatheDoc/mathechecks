@@ -73,3 +73,29 @@ export function createCheckMetaRowNode(options) {
   wrapper.innerHTML = renderCheckMetaRowMarkup(options);
   return wrapper.firstElementChild;
 }
+
+/* ─── Quote-Abzeichen im Kartenkopf (Training, Test, Recall, Feynman) ─── */
+
+// Kurzer Tooltip: was die Zahl ist bzw. warum noch „–“ dasteht (Quote nur mit Konto, docs/glossary.md).
+function rateBadgeLabel(name, rate) {
+  return rate === null || !Number.isFinite(rate)
+    ? `${name}: noch keine (mit Konto, nach dem ersten Versuch)`
+    : `${name}: ${Math.round(rate)}\u00a0% (jüngste Versuche zählen stärker)`;
+}
+
+export function renderRateBadgeMarkup(name) {
+  const label = escapeHtml(rateBadgeLabel(name, null));
+  return `<span class="check-card__rate-badge" data-rate-name="${escapeHtml(name)}" title="${label}" aria-label="${label}">–</span>`;
+}
+
+/** Setzt die Quote im Abzeichen. rate = Zahl (0–100) oder null. */
+export function updateRateBadge(badgeEl, rate) {
+  if (!badgeEl) return;
+  const hasRate = rate !== null && Number.isFinite(rate);
+  badgeEl.textContent = hasRate ? `${Math.round(rate)}\u00a0%` : "–";
+  if (hasRate) badgeEl.setAttribute("data-has-rate", "true");
+  else badgeEl.removeAttribute("data-has-rate");
+  const label = rateBadgeLabel(badgeEl.dataset.rateName || "Quote", hasRate ? rate : null);
+  badgeEl.title = label;
+  badgeEl.setAttribute("aria-label", label);
+}

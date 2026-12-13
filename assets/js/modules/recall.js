@@ -2,7 +2,7 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks
 import { recordUserActivity, getUserRecallProficiency, extractRecallProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261214-abschluss";
 import { createRunXpTracker } from "../platform/xp-awards.js?v=20261214-abschluss";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
-import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
+import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
@@ -109,17 +109,6 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-}
-
-function updateRecallRateBadge(badgeEl, rate) {
-  if (!badgeEl) return;
-  if (rate === null || !Number.isFinite(rate)) {
-    badgeEl.textContent = "–";
-    badgeEl.removeAttribute("data-has-rate");
-    return;
-  }
-  badgeEl.textContent = `${Math.round(rate)}\u00a0%`;
-  badgeEl.setAttribute("data-has-rate", "true");
 }
 
 function renderRecallListMarkup(items, { user = false } = {}) {
@@ -309,7 +298,7 @@ function renderCard(check, aiAccess = null) {
   })}
           <div class="check-card__header-actions">
             <ol class="check-card__verlauf" data-recall-verlauf aria-label="Ablauf"></ol>
-            <span class="check-card__rate-badge" aria-label="Recall-Quote">–</span>
+            ${renderRateBadgeMarkup("Recall-Quote")}
           </div>
         </div>
         <div class="check-card__body">
@@ -610,7 +599,7 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
         const after = await getUserRecallProficiency();
         const newRate = after.ok ? extractRecallProficiencyRate(after.data, checkId) : null;
         const runRate = after.ok ? extractCheckLastTaskScore(after.data, checkId) : null;
-        updateRecallRateBadge(section?.querySelector(".check-card__rate-badge"), newRate);
+        updateRateBadge(section?.querySelector(".check-card__rate-badge"), newRate);
         latestRates = { previousRate, newRate, runRate };
         return latestRates;
       })();
@@ -931,7 +920,7 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
     if (!proficiency.ok) return;
     root.querySelectorAll("[data-recall-check-viewport][data-check-id]").forEach((section) => {
       const rate = extractRecallProficiencyRate(proficiency.data, section.dataset.checkId);
-      updateRecallRateBadge(section.querySelector(".check-card__rate-badge"), rate);
+      updateRateBadge(section.querySelector(".check-card__rate-badge"), rate);
     });
   });
   enhanceSpeechInputs(root, ".recall-input-slot");

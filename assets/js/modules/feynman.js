@@ -6,7 +6,7 @@ import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabas
 import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261212-matrix";
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261212-fuss4";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
+import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
@@ -14,7 +14,7 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-ohne-formate";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-spalte";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
 
@@ -137,17 +137,6 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-}
-
-function updateFeynmanRateBadge(badgeEl, rate) {
-  if (!badgeEl) return;
-  if (rate === null || !Number.isFinite(rate)) {
-    badgeEl.textContent = "–";
-    badgeEl.removeAttribute("data-has-rate");
-    return;
-  }
-  badgeEl.textContent = `${Math.round(rate)}\u00a0%`;
-  badgeEl.setAttribute("data-has-rate", "true");
 }
 
 function pickRandomTaskIndex(totalCount) {
@@ -788,7 +777,7 @@ function renderCard(entry, aiAccess = null) {
     titleTag: "span",
   })}
           <div class="check-card__header-actions">
-            <span class="check-card__rate-badge" aria-label="Feynman-Quote">–</span>
+            ${renderRateBadgeMarkup("Feynman-Quote")}
           </div>
         </div>
         <div class="check-card__body">
@@ -998,7 +987,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
         const after = await getUserFeynmanProficiency();
         const newRate = after.ok ? extractFeynmanProficiencyRate(after.data, checkId) : null;
         const runRate = after.ok ? extractCheckLastTaskScore(after.data, checkId) : null;
-        updateFeynmanRateBadge(section?.querySelector(".check-card__rate-badge"), newRate);
+        updateRateBadge(section?.querySelector(".check-card__rate-badge"), newRate);
         latestRates = { previousRate, newRate, runRate };
         return latestRates;
       })();
@@ -1250,7 +1239,7 @@ export async function initFeynmanModule({ root, lernbereich, preferredCheckId = 
     if (!proficiency.ok) return;
     root.querySelectorAll("[data-fy-check-viewport][data-check-id]").forEach((section) => {
       const rate = extractFeynmanProficiencyRate(proficiency.data, section.dataset.checkId);
-      updateFeynmanRateBadge(section.querySelector(".check-card__rate-badge"), rate);
+      updateRateBadge(section.querySelector(".check-card__rate-badge"), rate);
     });
   });
   enhanceSpeechInputs(root, ".fy-explain-input");

@@ -13,11 +13,11 @@ import { shuffleQuestionsInTask } from "../utils/task-order.js";
 import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261213-spalten";
 import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261212-matrix";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
+import { createCheckMetaRowNode, formatCheckNumber, updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-ohne-formate";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-spalte";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
@@ -1054,9 +1054,9 @@ function createTrainingCardHeader(check, titleText = check.Schlagwort || check["
   // Trainingsquote-Badge (wird asynchron befüllt)
   const rateBadge = document.createElement("span");
   rateBadge.className = "check-card__rate-badge";
-  rateBadge.textContent = "–";
-  rateBadge.setAttribute("aria-label", "Trainingsquote");
+  rateBadge.dataset.rateName = "Trainingsquote";
   headerRight.appendChild(rateBadge);
+  updateRateBadge(rateBadge, null);
 
   // Tipps, Beispiel und KI stehen in der Werkzeugleiste (ui/tool-panel.js), die Aufgabenwahl am Abzeichen „#n“.
   header.appendChild(headerLeft);
@@ -1064,17 +1064,6 @@ function createTrainingCardHeader(check, titleText = check.Schlagwort || check["
   return { header, rateBadge };
 }
 
-/** Setzt die Trainingsquote im Header-Badge. rate = number (0–100) oder null. */
-function updateCheckRateBadge(badgeEl, rate) {
-  if (!badgeEl) return;
-  if (rate === null || !Number.isFinite(rate)) {
-    badgeEl.textContent = "–";
-    badgeEl.removeAttribute("data-has-rate");
-  } else {
-    badgeEl.textContent = `${Math.round(rate)}\u00a0%`;
-    badgeEl.setAttribute("data-has-rate", "true");
-  }
-}
 
 
 function createTaskCardNode(
@@ -1271,7 +1260,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     cardNode.replaceWith(nextCard);
     cardNode = nextCard;
     syncAbschlussKnopf();
-    updateCheckRateBadge(cardNode.querySelector(".check-card__rate-badge"), displayedRate);
+    updateRateBadge(cardNode.querySelector(".check-card__rate-badge"), displayedRate);
     finalizeTaskRender(viewportNode);
     viewportNode.dispatchEvent(new CustomEvent("training:task-reloaded", { bubbles: true }));
   };
@@ -1354,7 +1343,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
             };
             // Badge der eigenen Karte sofort aktualisieren
             const badge = viewportNode.querySelector(".check-card__rate-badge");
-            updateCheckRateBadge(badge, latestRates.newRate);
+            updateRateBadge(badge, latestRates.newRate);
           }
           markFreeCompleteReady();
         })
@@ -1537,7 +1526,7 @@ export async function initTrainingModule({
         const cId = item.dataset.checkId;
         const rate = extractCheckProficiencyRate(proficiency.data, cId);
         const badge = item.querySelector(".check-card__rate-badge");
-        updateCheckRateBadge(badge, rate);
+        updateRateBadge(badge, rate);
       });
     });
 

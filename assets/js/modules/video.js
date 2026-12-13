@@ -3,7 +3,7 @@
 // Zunächst nur das eigene Vorschaubild; erst der Klick lädt den YouTube-Player (youtube-nocookie) und startet ihn.
 // Es läuft höchstens ein Video: Startet ein anderes oder scrollt es aus dem Bild, pausiert es.
 // Kein Fortschritt, kein Feed, keine XP. Einbindung und Datenschutz: videos/README.md
-import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
+import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";

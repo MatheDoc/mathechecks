@@ -1,6 +1,6 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261214-abschluss";
-import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
+import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
@@ -102,17 +102,6 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function updateTestRateBadge(badgeEl, rate) {
-  if (!badgeEl) return;
-  if (rate === null || !Number.isFinite(rate)) {
-    badgeEl.textContent = "–";
-    badgeEl.removeAttribute("data-has-rate");
-    return;
-  }
-  badgeEl.textContent = `${Math.round(rate)}\u00a0%`;
-  badgeEl.setAttribute("data-has-rate", "true");
-}
-
 function shuffleArray(items) {
   const arr = items.slice();
   for (let i = arr.length - 1; i > 0; i--) {
@@ -206,7 +195,7 @@ function renderCard(check) {
   })}
           <div class="check-card__header-actions">
             <ol class="check-card__verlauf" data-test-verlauf aria-label="Fragen"></ol>
-            <span class="check-card__rate-badge" aria-label="Test-Quote">–</span>
+            ${renderRateBadgeMarkup("Testquote")}
           </div>
         </div>
         <div class="check-card__body">
@@ -535,7 +524,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
         const after = await getUserTestProficiency();
         const newRate = after.ok ? extractTestProficiencyRate(after.data, checkId) : null;
         const runRate = after.ok ? extractCheckLastTaskScore(after.data, checkId) : null;
-        updateTestRateBadge(section?.querySelector(".check-card__rate-badge"), newRate);
+        updateRateBadge(section?.querySelector(".check-card__rate-badge"), newRate);
         latestRates = { previousRate, newRate, runRate };
         return latestRates;
       })();
@@ -723,7 +712,7 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
     if (!proficiency.ok) return;
     root.querySelectorAll("[data-test-check-viewport][data-check-id]").forEach((section) => {
       const rate = extractTestProficiencyRate(proficiency.data, section.dataset.checkId);
-      updateTestRateBadge(section.querySelector(".check-card__rate-badge"), rate);
+      updateRateBadge(section.querySelector(".check-card__rate-badge"), rate);
     });
   });
   bindCheckPositionPersistence(root, lernbereich, state);

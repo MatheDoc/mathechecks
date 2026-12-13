@@ -130,15 +130,10 @@ async function typeset(node) {
   }
 }
 
+// Nur das Werkzeug: der Check steht schon in Reiterleiste und Kartenkopf.
 function setTitle(tool) {
   const title = $("toolRefTitle");
-  if (!title) return;
-  const nummer = Number(currentCheck?.Nummer);
-  const name = String(currentCheck?.Schlagwort || "").trim();
-  title.replaceChildren();
-  const small = document.createElement("small");
-  small.textContent = Number.isFinite(nummer) && nummer > 0 ? `Check ${nummer}${name ? `: ${name}` : ""}` : name;
-  title.append(small, document.createTextNode(TOOL_LABELS[tool] || ""));
+  if (title) title.textContent = TOOL_LABELS[tool] || "";
 }
 
 function renderKi(body, token) {

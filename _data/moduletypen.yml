@@ -16,6 +16,7 @@
 - key: video
   name: Video
   icon: "🎬"
+  fa_icon: "fa-circle-play"
   color_name: "Violett"
   system_color: "#7c6aff"
   system_rgb: "124, 106, 255"
@@ -26,6 +27,7 @@
 - key: warmup
   name: Warm-Up
   icon: "🔥"
+  fa_icon: "fa-fire"
   color_name: "Terrakotta"
   system_color: "#e76f51"
   system_rgb: "231, 111, 81"
@@ -36,6 +38,7 @@
 - key: training
   name: Training
   icon: "🏋️"
+  fa_icon: "fa-dumbbell"
   color_name: "Tiefblau"
   system_color: "#2f7fe6"
   system_rgb: "47, 127, 230"
@@ -46,6 +49,7 @@
 - key: test
   name: Test
   icon: "🎯"
+  fa_icon: "fa-bullseye"
   color_name: "Himmelblau"
   system_color: "#38bdf8"
   system_rgb: "56, 189, 248"
@@ -56,6 +60,7 @@
 - key: recall
   name: Recall
   icon: "🧠"
+  fa_icon: "fa-brain"
   color_name: "Lavendel"
   system_color: "#a78bfa"
   system_rgb: "167, 139, 250"
@@ -66,6 +71,7 @@
 - key: feynman
   name: Feynman
   icon: "🎓"
+  fa_icon: "fa-chalkboard-user"
   color_name: "Minttuerkis"
   system_color: "#31cda8"
   system_rgb: "49, 205, 168"
@@ -76,6 +82,7 @@
 - key: skript
   name: Skript
   icon: "📖"
+  fa_icon: "fa-book-open"
   color_name: "Gruen"
   system_color: "#4ade80"
   system_rgb: "74, 222, 128"
