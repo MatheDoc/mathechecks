@@ -2,7 +2,7 @@
 
 Jeder Lernbereich besteht aus einem definierten Set an Seiten.
 
-Einstieg ist die **Übersicht** (`index.md`, erreichbar unter der Ordner-URL `/lernbereiche/<gebiet>/<lernbereich>/`, `module_key: uebersicht`, Inhalt `_includes/module/uebersicht-content.html`). Sie ist kein Modul, sondern die Navigationsseite des Lernbereichs: Kopf mit „Worum geht es?“ und Vorkenntnissen (`_data/start/<lernbereich>.yml`), die Checks als Zeilen mit „Neu lernen“ und „Festigen“, die Module in festen Spalten (eine Spalte erscheint, wenn mindestens ein Check das Modul hat), für Angemeldete dezent die Quoten je Modul, am Ende der Podcast. Für alle gleich, ohne Stand je Check (der gehört zu Meine Checks).
+Einstieg ist die **Übersicht** (`index.md`, erreichbar unter der Ordner-URL `/lernbereiche/<gebiet>/<lernbereich>/`, `module_key: uebersicht`, Inhalt `_includes/module/uebersicht-content.html`). Sie ist kein Modul, sondern die Navigationsseite des Lernbereichs: Kopf mit „Worum geht es?“ und Vorkenntnissen (`_data/start/<lernbereich>.yml`), die Checks als Zeilen, die Module in festen Spalten (Reihenfolge = empfohlene Reihenfolge, zuletzt Skript und Arbeitsblatt) (eine Spalte erscheint, wenn mindestens ein Check das Modul hat), für Angemeldete dezent die Quoten je Modul, am Ende der Podcast. Für alle gleich, ohne Stand je Check (der gehört zu Meine Checks).
 
 Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`.
 

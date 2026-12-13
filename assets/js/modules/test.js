@@ -1,11 +1,10 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
+import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261214-abschluss";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261213-ohne-flashcards";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
 
 const TEST_STATE_PREFIX = "test-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -272,10 +271,8 @@ function buildTestCompletionDetails(results, source = "complete") {
   };
 }
 
-// Optionen für den Player (lernen.js): contextKey für die Ereignisse; onProgress(anteil 0–1) je
-// beantworteter Frage; onReady(rates, { correctCount, totalCount }) nach der Auswertung statt Haken und Popup.
-function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onProgress = null, onReady = null } = {}) {
-  const player = typeof onReady === "function";
+// Abschluss (ui/modul-abschluss.js): Auf der Auswertungsseite wird der Hauptknopf zu „Zum Abschluss“.
+function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {}) {
   const cards = root.querySelectorAll("[data-test-card]");
 
   cards.forEach((card) => {
@@ -299,7 +296,6 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
     const summaryHeadlineEl = card.querySelector("[data-test-summary-headline]");
     const summaryListEl = card.querySelector("[data-test-summary-list]");
 
-    let freeCompletionControl = null;
     let completionRecordPromise = null;
     let latestRates = null;
 
@@ -363,7 +359,6 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       if (!entry) return;
 
       mode = "frage";
-      if (typeof onProgress === "function") onProgress(runIndex / run.length);
       if (feedbackEl) {
         feedbackEl.innerHTML = "";
         feedbackEl.classList.remove("is-correct", "is-incorrect");
@@ -478,7 +473,6 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
     function nextQuestion() {
       runIndex += 1;
       if (runIndex >= run.length) {
-        if (typeof onProgress === "function") onProgress(1);
         finishRun();
         return;
       }
@@ -549,28 +543,25 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       return completionRecordPromise;
     }
 
-    async function openFreeCompletionPopup() {
+    async function zeigeAbschluss() {
       const rates = latestRates || await recordTestActivityOnce();
-      showTaskCompletionPopup({
-        mode: "test",
-        showQuote: true,
-        previousRate: rates.previousRate,
-        newRate: rates.newRate,
-        runRate: rates.runRate ?? null,
+      const correctCount = results.filter((result) => result.correct).length;
+      const totalCount = results.length;
+      const lokal = totalCount ? Math.round((correctCount / totalCount) * 100) : null;
+      zeigeModulAbschluss(card, {
+        modul: "test",
+        check,
+        ergebnis: {
+          lauf: rates?.runRate ?? lokal,
+          text: `${correctCount} von ${totalCount} Fragen richtig.`,
+          vorher: rates?.previousRate ?? null,
+          nachher: rates?.newRate ?? null,
+        },
+        onWiederholen: () => {
+          abschlussKnopf(card, { bereit: false });
+          void startRun();
+        },
       });
-    }
-
-    function ensureFreeCompletionControl(ready = false) {
-      if (player) return;
-      if (!freeCompletionControl) {
-        freeCompletionControl = attachFreeCompletionControl(section, {
-          cardSelector: "[data-test-card]",
-          onComplete: () => {
-            void openFreeCompletionPopup();
-          },
-        });
-      }
-      if (freeCompletionControl) freeCompletionControl.setReady(Boolean(ready));
     }
 
     function finishRun() {
@@ -579,12 +570,8 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
         detail: { results: results.slice() },
         bubbles: true,
       }));
-      const recording = recordTestActivityOnce();
-      ensureFreeCompletionControl(true);
-      if (player) {
-        const summary = { correctCount: results.filter((result) => result.correct).length, totalCount: results.length };
-        recording.then((rates) => onReady(rates, summary), () => onReady(null, summary));
-      }
+      void recordTestActivityOnce();
+      abschlussKnopf(card, { bereit: true, haupt: mainBtn, onClick: () => void zeigeAbschluss() });
     }
 
     function resetTestCard() {
@@ -594,7 +581,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       mode = "idle";
       completionRecordPromise = null;
       latestRates = null;
-      if (freeCompletionControl) freeCompletionControl.setReady(false);
+      abschlussKnopf(card, { bereit: false });
       if (answersEl) delete answersEl.dataset.locked;
       setStage("idle");
       renderVerlauf();
@@ -618,7 +605,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
 
       completionRecordPromise = null;
       latestRates = null;
-      if (freeCompletionControl) freeCompletionControl.setReady(false);
+      abschlussKnopf(card, { bereit: false });
       run = buildRun(questions);
       runIndex = 0;
       results = [];
@@ -626,7 +613,6 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free", onPr
       renderQuestion();
     }
 
-    ensureFreeCompletionControl(false);
     syncFuss();
 
     // Ein Hauptknopf am selben Platz: Start → Antworten → Nächste Frage → … → Zur Auswertung → Neuer Durchlauf
@@ -742,19 +728,4 @@ export async function initTestModule({ root, lernbereich, preferredCheckId = "" 
   });
   bindCheckPositionPersistence(root, lernbereich, state);
   await renderMath(root);
-}
-
-// Eine Testkarte für einen einzelnen Check (Player, Format „Festigen“, lernen.js).
-export async function renderTestCardForCheck(host, check, { contextKey = "free", onProgress = null, onReady = null } = {}) {
-  if (!host || !check) return null;
-  host.innerHTML = renderCard(check);
-  const section = host.querySelector("[data-test-check-viewport]");
-  if (section) section.__testCheck = check;
-  initInteractiveTestCards(host, check.Lernbereich || "", { contextKey, onProgress, onReady });
-  getUserTestProficiency().then((proficiency) => {
-    if (!proficiency.ok) return;
-    updateTestRateBadge(host.querySelector(".check-card__rate-badge"), extractTestProficiencyRate(proficiency.data, getCheckId(check)));
-  });
-  await renderMath(host);
-  return section;
 }

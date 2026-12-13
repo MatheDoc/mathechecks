@@ -1,4 +1,4 @@
-/* Prototyp Lernformat Arbeitsblatt: eigenständiges Druckmedium (A4, schwarz-weiß-tauglich).
+/* Modul Arbeitsblatt: eigenständiges Druckmedium (A4, schwarz-weiß-tauglich).
    Bewusst ohne die App-Stylesheets: Das Blatt ist kein Bildschirmmodul, sondern eine Druckvorlage. */
 
 :root {
@@ -266,7 +266,7 @@ body {
 }
 
 /* Schreibraum als Karofläche. --zeilen zählt Schreibzeilen: 1 Zeile = 2 Kästchen = 1 cm
-   (Schätzregeln in docs/plattform/lernformate/arbeitsblatt.md, „Schreibraum“). */
+   (Schätzregeln in docs/arbeitsblatt.md, „Schreibraum“). */
 .ab-raum {
     height: calc(var(--zeilen, 2) * 2 * var(--ab-karo-mass));
     margin: 1.5mm 0 3mm;
@@ -302,7 +302,7 @@ body {
 .ab-sc p { margin: 0; }
 
 .ab-teilaufgaben { list-style: lower-alpha; }
-/* Teilaufgaben wie in den eigenen Aufgaben der Einheit: fettes „a)“ */
+/* Teilaufgaben wie in den eigenen Aufgaben des Blatts: fettes „a)“ */
 .ab-teilaufgaben > li::marker { content: counter(list-item, lower-alpha) ") "; font-weight: 700; }
 
 /* Graphen */

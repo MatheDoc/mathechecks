@@ -42,7 +42,7 @@ Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul 
 {% assign avail = avail | append: '|' %}
 
 {% comment %} Spalten: key, Name, Icon (Font Awesome), Quote ja/nein {% endcomment %}
-{% assign col_defs = "video;Video;fa-circle-play;0,warmup;Warm-Up;fa-fire;0,training;Training;fa-dumbbell;1,test;Test;fa-bullseye;1,recall;Recall;fa-brain;1,feynman;Feynman;fa-chalkboard-user;1,skript;Skript;fa-book-open;0,arbeitsblatt;Arbeitsblatt;fa-file-lines;0" | split: "," %}
+{% assign col_defs = "video;Video;fa-circle-play;0,warmup;Warm-Up;fa-fire;1,training;Training;fa-dumbbell;1,test;Test;fa-bullseye;1,recall;Recall;fa-brain;1,feynman;Feynman;fa-chalkboard-user;1,skript;Skript;fa-book-open;0,arbeitsblatt;Arbeitsblatt;fa-file-lines;0" | split: "," %}
 {% assign cols = "" %}
 {% for def in col_defs %}
 {% assign key = def | split: ";" | first %}
@@ -93,10 +93,6 @@ Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul 
                     <div class="ub-check__text">
                         <h3 class="ub-check__titel"><span class="visually-hidden">Check {{ c.Nummer }}: </span>{{ c.Schlagwort }}</h3>
                         <p class="ub-check__kompetenz">Ich kann {{ c["Ich kann"] }}</p>
-                        <div class="ub-check__formate">
-                            <a class="knopf" href="{{ '/lernen.html?format=check-lernen&check_id=' | append: c.check_id | relative_url }}">Neu lernen</a>
-                            <a class="knopf" href="{{ '/lernen.html?format=check-festigen&check_id=' | append: c.check_id | relative_url }}">Festigen</a>
-                        </div>
                     </div>
                 </div>
                 <div class="ub-raster">

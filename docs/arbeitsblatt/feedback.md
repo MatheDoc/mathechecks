@@ -1,6 +1,6 @@
 # Arbeitsblatt: Rückmeldung zu den Prototypen
 
-Rückmeldung des Fachautors vom 2026-12-10 zu fünf Prototypen. Sie dient dazu, Skill und Format-Dokument zu verbessern. Hier steht sie nah am Wortlaut und nach Blättern geordnet. Die daraus abgeleiteten Regeln stehen in `arbeitsblatt.md`.
+Rückmeldung des Fachautors vom 2026-12-10 zu fünf Prototypen. Sie dient dazu, Skill und Regeldokument zu verbessern. Hier steht sie nah am Wortlaut und nach Blättern geordnet. Die daraus abgeleiteten Regeln stehen in `docs/arbeitsblatt.md`.
 
 ## Allgemein
 

@@ -7,7 +7,7 @@ lernbereich: lineare-gleichungssysteme
 published: true
 sitemap: false
 noindex: true
-permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/einheiten/02-lgs-loesen-3x3.html
+permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/arbeitsblatt/02-lgs-loesen-3x3.html
 ---
 
 <div class="ab-szenario" markdown="1">

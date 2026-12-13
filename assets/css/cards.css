@@ -819,12 +819,12 @@ html.light .check-card[data-session-scope="outside"] {
 }
 
 /* Abstand der Karte zum Rand ringsum gleich (--stage-gap): seitlich statt des Seitenrands, und kein
-   freigehaltener Scrollbalken der Seite (es scrollt nur die Karte); Bibliothek und Player (lernen.css) */
-.mod-main:has(.check-stage, .lernen-activity) {
+   freigehaltener Scrollbalken der Seite (es scrollt nur die Karte) */
+.mod-main:has(.check-stage) {
     scrollbar-gutter: auto;
 }
 
-.page-shell.w-work:has(.check-stage, .lernen-activity) {
+.page-shell.w-work:has(.check-stage) {
     padding-inline: var(--stage-gap, 12px);
 }
 

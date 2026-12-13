@@ -1,0 +1,112 @@
+/* Modulabschluss in der Karte (assets/js/modules/ui/modul-abschluss.js, Konzept docs/plattform/lernformate.md).
+   Die Karte behält Kopf und Maß; Körper und Fuß des Moduls werden ausgeblendet, die Abschlussansicht
+   bringt eigenen Körper (scrollt) und Fuß mit. */
+
+.check-card.zeigt-abschluss > :not(.check-card__header):not(.modul-abschluss) {
+    display: none !important;
+}
+
+.modul-abschluss {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.modul-abschluss__koerper {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.modul-abschluss__titel {
+    margin: 24px 0 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+}
+
+.modul-abschluss__titel:focus {
+    outline: none;
+}
+
+.modul-abschluss__ergebnis {
+    margin: 18px 0 0;
+}
+
+.modul-abschluss__lauf {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+}
+
+.modul-abschluss__zahl {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.modul-abschluss__zahl-label,
+.modul-abschluss__text,
+.modul-abschluss__tendenz {
+    color: var(--text-dim);
+    font-size: .92rem;
+}
+
+.modul-abschluss__text,
+.modul-abschluss__tendenz,
+.modul-abschluss__notiz {
+    margin: 8px 0 0;
+    line-height: 1.55;
+}
+
+.modul-abschluss__notiz {
+    color: var(--text-dim);
+}
+
+.modul-abschluss__delta {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.modul-abschluss__tendenz.is-up .modul-abschluss__delta {
+    color: var(--green, #2f9e5b);
+}
+
+.modul-abschluss__weiter {
+    margin: 26px 0 8px;
+    padding: 18px 20px;
+    border: 1px solid color-mix(in srgb, var(--accent, #3a7bd5) 35%, var(--border));
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent, #3a7bd5) 6%, transparent);
+}
+
+.modul-abschluss__weiter-titel {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--text);
+}
+
+.modul-abschluss__weiter-text {
+    margin: 6px 0 0;
+    line-height: 1.55;
+    color: var(--text-body, var(--text));
+}
+
+.modul-abschluss__knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* Fuß des Abschlusses: drei kurze Aktionen, auch schmal in einer Zeile */
+.modul-abschluss > .check-card__fuss {
+    flex-wrap: nowrap;
+    gap: 8px;
+}

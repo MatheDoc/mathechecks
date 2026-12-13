@@ -9,7 +9,7 @@ page_css: /assets/css/dashboard.css?v=20261213-uebersicht
 published: true
 noindex: true
 permalink: /dashboard.html
-module_script: /assets/js/modules/dashboard.js?v=20261213-uebersicht
+module_script: /assets/js/modules/dashboard.js?v=20261214-abschluss
 ---
 
 {% include dashboard/content.html %}

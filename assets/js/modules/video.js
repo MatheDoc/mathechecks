@@ -7,6 +7,7 @@ import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js"
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
+import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261214-abschluss";
 
 const JUMP_NAV_ID = "video-jump-nav";
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -91,7 +92,7 @@ function buildPoster(entry, vorschauBase) {
   return poster;
 }
 
-function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onEnded = null, onProgress = null }) {
+function renderCard(entry, { vorschauBase }) {
   const section = el("section", "check-viewport-item check-viewport-item--scroll-card");
   section.id = `check-${entry.nummer}`;
   section.dataset.checkId = entry.check_id;
@@ -123,9 +124,16 @@ function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onE
   ende.hidden = true;
   const replay = el("button", "vid-btn vid-btn--ghost", `${REPLAY_ICON} Nochmal`);
   replay.type = "button";
-  // Jede Einheit steht in der Bibliothek für sich: am Ende nur „Nochmal“, keine Links zu anderen Aktivitäten
-  // (Übergänge regeln die Lernformate). Im Player (endOverlay: false) übernimmt dessen Übergangsleiste.
+  // Abschluss des Videos: Endbild mit „Nochmal“ und der Empfehlung (ui/modul-abschluss.js), ohne eigene Abschlussansicht.
   ende.append(replay);
+  if (entry.check) {
+    empfehlungFuer("video", entry.check).then((empfehlung) => {
+      if (!empfehlung?.href) return;
+      const weiter = el("a", "vid-btn vid-btn--primary", `${escapeHtml(empfehlung.label)} <span aria-hidden="true">→</span>`);
+      weiter.href = empfehlung.href;
+      ende.append(weiter);
+    });
+  }
 
   frame.append(host, poster, ende, status);
 
@@ -138,29 +146,15 @@ function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onE
 
   const showEnd = (visible) => {
     ended = visible;
-    ende.hidden = !visible || !endOverlay;
+    ende.hidden = !visible;
     frame.classList.toggle("is-ended", visible);
   };
-
-  // Player: Abspielstand (0–1) für die Fortschrittsanzeige, nur während das Video läuft.
-  let progressTimer = 0;
-  function trackProgress(playing) {
-    window.clearInterval(progressTimer);
-    if (!playing || typeof onProgress !== "function") return;
-    const report = () => {
-      const duration = Number(player?.getDuration?.()) || 0;
-      if (duration > 0) onProgress(Math.min(1, (Number(player.getCurrentTime?.()) || 0) / duration));
-    };
-    report();
-    progressTimer = window.setInterval(report, 500);
-  }
 
   async function start() {
     if (player) {
       player.playVideo();
       return;
     }
-    if (typeof onPlay === "function") onPlay();
     frame.classList.add("is-loading");
     poster.disabled = true;
     let YT;
@@ -195,11 +189,8 @@ function renderCard(entry, { vorschauBase, endOverlay = true, onPlay = null, onE
         },
         onStateChange: (event) => {
           if (event.data === YT.PlayerState.PLAYING) pauseOthers(player);
-          trackProgress(event.data === YT.PlayerState.PLAYING);
           if (event.data === YT.PlayerState.ENDED) {
             showEnd(true);
-            if (typeof onProgress === "function") onProgress(1);
-            if (typeof onEnded === "function") onEnded();
           }
           else if (event.data === YT.PlayerState.PLAYING && ended) showEnd(false);
         },
@@ -250,6 +241,7 @@ function buildEntries(checks) {
       const checkId = String(check.check_id || "");
       return {
         check_id: checkId,
+        check,
         video,
         nummer,
         titel: String(check.Schlagwort || "").trim(),
@@ -271,26 +263,6 @@ function renderJumpNav(navNode, entries) {
     navNode.appendChild(tab);
   });
   enhanceCheckJumpNav(navNode);
-}
-
-// Einzelne Videokarte für den Player (Format „Check lernen“, lernen.js).
-// Ohne Endbild: Nochmal und Weiter stehen in der Übergangsleiste des Players. Ohne Video: null.
-export function hasVideoForCheck(check) {
-  return YOUTUBE_ID.test(String(check?.video || "").trim());
-}
-
-export function renderVideoCardForCheck(check, { vorschauBase = "/assets/img/videos/", onPlay = null, onEnded = null, onProgress = null } = {}) {
-  if (!hasVideoForCheck(check)) return null;
-  const entry = {
-    check_id: String(check.check_id || ""),
-    video: String(check.video).trim(),
-    nummer: Number(check.Nummer),
-    titel: String(check.Schlagwort || "").trim(),
-    kompetenz: String(check["Ich kann"] || "").trim(),
-  };
-  const section = renderCard(entry, { vorschauBase, endOverlay: false, onPlay, onEnded, onProgress });
-  window.MathJax?.typesetPromise?.([section]).catch(() => {});
-  return section;
 }
 
 export async function initVideoModule({ root, lernbereich, preferredCheckId = "" } = {}) {

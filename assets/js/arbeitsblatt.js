@@ -1,12 +1,12 @@
-// Prototyp Lernformat Arbeitsblatt (_layouts/arbeitsblatt.html, Regeln: docs/plattform/lernformate/arbeitsblatt.md).
-// Setzt die deterministischen Bausteine der Check-Einheit ein und sammelt alle Lösungen im Lösungsblatt:
+// Modul Arbeitsblatt (_layouts/arbeitsblatt.html, Regeln: docs/arbeitsblatt.md).
+// Setzt die deterministischen Bausteine des Arbeitsblatts ein und sammelt alle Lösungen im Lösungsblatt:
 //   [data-ab-beispiel]                 Musterbeispiel (beispiele/NN-<sammlung>.html)
 //   [data-ab-training="auto"|"i"]      Trainingsaufgabe; auto = glatteste Ergebnisse (Index 0-basiert sonst);
 //                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe
 //   [data-ab-fehler]                   Fehler finden (fehlerloesungen/NN-<sammlung>.html);
 //                                      optional data-zusatz="…" als weiterer Auftrag, data-raum="n" Schreibzeilen
 //   [data-ab-test="auto"|"i,j"]        Abschlusscheck; auto = Fragen 1, 3, 5, 7, 9
-//   .ab-loesung[data-titel]            Lösung im Text der Einheit, wandert ins Lösungsblatt
+//   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261212-fuss4";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261212-fuss4";
 
@@ -300,7 +300,7 @@ async function test(host) {
     loesungen.push({ titel, el: lsg });
 }
 
-/* ---- Lösungen aus dem Text der Einheit ---- */
+/* ---- Lösungen aus dem Text der Quelldatei ---- */
 function textLoesung(block) {
     loesungen.push({ titel: block.dataset.titel || "", el: block });
 }

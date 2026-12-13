@@ -6,9 +6,8 @@
 // der Leiste; erneuter Klick schließt sie. Schmal (≤ 680 px): dieselben Werkzeuge im ⋮-Menü der Kopfzeile.
 //
 // Die Leiste ist überall gleich (alle Werkzeuge, gleiche Reihenfolge). Wo ein Werkzeug didaktisch nicht passt,
-// ist es gesperrt und nennt den Grund (MODULE_LOCKS); ein Lernformat darf nur weiter sperren
-// (Player: setToolModule je Schritt). KI-Hilfe gibt es, wo die sichtbare Karte einen Auftrag registriert hat.
-// Der sichtbare Check kommt aus der Bühne (ui/check-stage.js, Ereignis „check-stage:change“) bzw. vom Player.
+// ist es gesperrt und nennt den Grund (MODULE_LOCKS). KI-Hilfe gibt es, wo die sichtbare Karte einen Auftrag
+// registriert hat. Der sichtbare Check kommt aus der Bühne (ui/check-stage.js, Ereignis „check-stage:change“).
 // Öffnen/Andocken der Spalte: assets/js/calculator/dock.js (window.toggleCalculatorOverlay).
 
 import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
@@ -34,7 +33,7 @@ const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", noti
 const BEISPIEL_CACHE = new Map();
 const kiPrompts = new Map();
 
-let moduleKey = document.body?.dataset?.moduleKey || "";
+const moduleKey = document.body?.dataset?.moduleKey || "";
 let currentCheck = null;
 let activeTool = null;
 let pendingOpen = false;
@@ -44,7 +43,7 @@ const $ = (id) => document.getElementById(id);
 const overlayNode = () => $("calculator-overlay");
 const isOpen = () => Boolean(overlayNode()?.classList.contains("open"));
 
-/* ───────────────────────── Tipps (auch für den Player) ───────────────────────── */
+/* ───────────────────────── Tipps ───────────────────────── */
 
 function normalizeTipp(raw) {
   if (raw && typeof raw === "object") {
@@ -61,7 +60,7 @@ function getTipps(check) {
 }
 
 // Tipps als Liste im gleichen Markup wie im Recall (recall-list, recall-tipp__cue/__response).
-export function buildTippsList(check) {
+function buildTippsList(check) {
   const tipps = getTipps(check);
   if (!tipps.length) return null;
   const list = document.createElement("ul");
@@ -309,17 +308,10 @@ export function selectTool(tool) {
   }
 }
 
-/* ───────────────────────── Schnittstelle für Module und Player ───────────────────────── */
+/* ───────────────────────── Schnittstelle für Module ───────────────────────── */
 
-// Lernformat (Player): Sperren des Moduls, dessen Aktivität gerade läuft.
-export function setToolModule(key) {
-  moduleKey = String(key || "");
-  if (isOpen() && activeTool && !isAllowed(activeTool)) closeColumn();
-  sync();
-}
-
-// Sichtbarer Check (Player; in der Bibliothek über check-stage:change).
-export function setToolCheck(check) {
+// Sichtbarer Check (über check-stage:change).
+function setToolCheck(check) {
   const changed = checkId(check) !== checkId(currentCheck);
   currentCheck = check || null;
   if (isOpen() && activeTool && CHECK_TOOLS.has(activeTool)) {

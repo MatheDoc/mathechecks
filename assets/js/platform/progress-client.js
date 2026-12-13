@@ -201,6 +201,25 @@ export async function getUserTestProficiency() {
   }
 }
 
+export async function getUserWarmupProficiency() {
+  try {
+    const auth = await getAuthenticatedSupabaseClient();
+    if (!auth.ok) return auth;
+
+    const { data, error } = await auth.supabase.rpc("get_user_warmup_proficiency");
+
+    if (error) {
+      console.warn("MatheChecks: Warm-Up-Quoten konnten nicht geladen werden.", error);
+      return { ok: false, error };
+    }
+
+    return { ok: true, data: data && typeof data === "object" ? data : null };
+  } catch (error) {
+    console.warn("MatheChecks: Unerwarteter Fehler beim Laden der Warm-Up-Quoten.", error);
+    return { ok: false, error };
+  }
+}
+
 // Vergibt XP sofort für richtige Teilantworten (Training: Feld, Test: Frage, Warm-Up: Schritt)
 // bzw. den Zuwachs nach einer KI-Auswertung (Recall/Feynman).
 // units: [{ key, attempts }] bzw. [{ key, score, itemCount }]; Faktor und XP rechnet der Server.
@@ -280,7 +299,7 @@ function extractProficiencyRate(proficiency, checkId) {
   return Number.isFinite(rate) ? rate : null;
 }
 
-// Score des juengsten gewerteten Durchgangs (Prozent), fuer alle vier Quoten-RPCs gleich.
+// Score des juengsten gewerteten Durchgangs (Prozent), fuer alle Quoten-RPCs gleich.
 export function extractCheckLastTaskScore(proficiency, checkId) {
   const normalizedCheckId = normalizeText(checkId);
   if (!proficiency || typeof proficiency !== "object" || !normalizedCheckId) return null;
@@ -303,5 +322,9 @@ export function extractFeynmanProficiencyRate(proficiency, checkId) {
 }
 
 export function extractTestProficiencyRate(proficiency, checkId) {
+  return extractProficiencyRate(proficiency, checkId);
+}
+
+export function extractWarmupProficiencyRate(proficiency, checkId) {
   return extractProficiencyRate(proficiency, checkId);
 }

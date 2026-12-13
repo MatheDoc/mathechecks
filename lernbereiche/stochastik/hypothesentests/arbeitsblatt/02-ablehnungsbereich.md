@@ -7,7 +7,7 @@ lernbereich: hypothesentests
 published: true
 sitemap: false
 noindex: true
-permalink: /lernbereiche/stochastik/hypothesentests/einheiten/02-ablehnungsbereich.html
+permalink: /lernbereiche/stochastik/hypothesentests/arbeitsblatt/02-ablehnungsbereich.html
 ---
 
 <div class="ab-szenario" markdown="1">

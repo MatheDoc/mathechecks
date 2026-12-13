@@ -148,22 +148,10 @@
 }
 
 .ub-check__kompetenz {
-    margin: 0 0 12px;
+    margin: 0;
     color: var(--text-dim);
     font-size: .9rem;
     line-height: 1.5;
-}
-
-.ub-check__formate {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.ub-check__formate .knopf {
-    height: 32px;
-    padding: 0 12px;
-    font-size: .84rem;
 }
 
 /* ── Modulzelle: Icon, Name (nur mobil), Quote ───────── */

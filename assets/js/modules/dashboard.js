@@ -1,5 +1,5 @@
 import { initCardMenuDismiss, runCardMenuItemFeedbackAction } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { getUserRecallProficiency, getUserFeynmanProficiency, getUserTestProficiency } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
+import { getUserRecallProficiency, getUserFeynmanProficiency, getUserTestProficiency } from "../platform/progress-client.js?v=20261214-abschluss";
 import {
   FEED_STEP_ORDER,
   buildFeedContentMetaFromLernbereiche as buildSharedFeedContentMeta,

@@ -7,7 +7,7 @@ lernbereich: produktlebenszyklus
 published: true
 sitemap: false
 noindex: true
-permalink: /lernbereiche/analysis/produktlebenszyklus/einheiten/05-integrale-gemischt.html
+permalink: /lernbereiche/analysis/produktlebenszyklus/arbeitsblatt/05-integrale-gemischt.html
 ---
 
 <div class="ab-szenario" markdown="1">

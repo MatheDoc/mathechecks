@@ -7,7 +7,7 @@ lernbereich: marktgleichgewicht-grundlagen
 published: true
 sitemap: false
 noindex: true
-permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/01-kennzahlen-graphisch-linear.html
+permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/arbeitsblatt/01-kennzahlen-graphisch-linear.html
 ---
 
 <div class="ab-szenario" markdown="1">

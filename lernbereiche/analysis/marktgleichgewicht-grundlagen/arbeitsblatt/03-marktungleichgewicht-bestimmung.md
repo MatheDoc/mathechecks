@@ -1,14 +1,14 @@
 ---
 layout: arbeitsblatt
 title: "Nachfrage- und Angebotsüberschuss"
-description: "Prototyp Lernformat Arbeitsblatt: Check-Einheit Nachfrage- und Angebotsüberschuss."
+description: "Arbeitsblatt: Nachfrage- und Angebotsüberschuss."
 check_id: analysis__marktgleichgewicht-grundlagen__03
 gebiet: analysis
 lernbereich: marktgleichgewicht-grundlagen
 published: true
 sitemap: false
 noindex: true
-permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/einheiten/03-marktungleichgewicht-bestimmung.html
+permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/arbeitsblatt/03-marktungleichgewicht-bestimmung.html
 ---
 
 <div class="ab-szenario" markdown="1">

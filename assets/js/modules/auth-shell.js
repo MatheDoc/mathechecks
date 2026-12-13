@@ -1,6 +1,6 @@
 import { loadFeedAttentionSummary, loadFeedContentMeta, loadFeedProjection } from "../platform/feed-projection.js?v=20261213-uebersicht";
 import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
-import { syncXpIndicator } from "../platform/xp-indicator.js?v=20261213-ohne-flashcards";
+import { syncXpIndicator } from "../platform/xp-indicator.js?v=20261214-abschluss";
 
 const FEED_BADGE_UPDATE_EVENT = "mathechecks:feed-updated";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

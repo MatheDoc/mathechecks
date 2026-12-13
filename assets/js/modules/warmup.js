@@ -1,7 +1,7 @@
 // Warm-Up: geführter Einstieg in einen Check mit Fading (Modul-Reiter, kein Feed).
 // Bei Abschluss wird ein Ereignis 'warmup' mit den Versuchen je bewertetem Schritt gespeichert (Quote, XP).
 // Daten: lernbereiche/<gebiet>/<lb>/warmup-data.json mit allen Warm-Ups des Lernbereichs
-// (aus _data/warmup/<gebiet>/<lernbereich>/*.yml), einziger Ladeweg für Bibliothek und Player
+// (aus _data/warmup/<gebiet>/<lernbereich>/*.yml), einziger Ladeweg
 // (loadWarmupData). Titel, Kompetenz und Nummer kommen aus checks.json. Auswahl des Checks über
 // die Reiter, #check-<Nummer> oder ?check_id=.
 // Format und Leitlinien: _data/warmup/README.md
@@ -18,8 +18,8 @@ import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=2026
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { awardXp, recordUserActivity } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
+import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261214-abschluss";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 
 const JUMP_NAV_ID = "warmup-jump-nav";
@@ -1416,7 +1416,8 @@ function buildFinish(data) {
   return finish;
 }
 
-function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onResults = null, onProgress = null, contextKey = "free", popup = true } = {}) {
+// Abschluss: Nach der letzten Karte wird der Hauptknopf zu „Zum Abschluss“ (ui/modul-abschluss.js).
+function renderPlayer(root, data, { lernbereich = "", check = null, contextKey = "free" } = {}) {
   root.innerHTML = "";
   root.classList.add("cw-player");
 
@@ -1433,46 +1434,72 @@ function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onRe
   backButton.type = "button";
   const nextButton = el("button", "knopf knopf--haupt", "Weiter <span aria-hidden=\"true\">→</span>");
   nextButton.type = "button";
-  // Kein Knopf „Weiter zum Training“: In der Bibliothek steht das Warm-Up für sich,
-  // Übergänge regeln die Lernformate (Player, lernen.js).
   nav.append(backButton, el("span", "cw-nav__spacer"), nextButton);
   const header = buildCardHeader(data);
-  header.appendChild(phases);
+  // Rechts im Kopf wie in den anderen Modulen: Phasen und Warm-Up-Quote (nur mit Konto)
+  const rateBadge = el("span", "check-card__rate-badge", "–");
+  rateBadge.setAttribute("aria-label", "Warm-Up-Quote");
+  const headerActions = el("div", "check-card__header-actions");
+  headerActions.append(phases, rateBadge);
+  header.appendChild(headerActions);
+  const setRate = (rate) => {
+    if (rate === null || rate === undefined || !Number.isFinite(Number(rate))) return;
+    rateBadge.textContent = `${Math.round(Number(rate))}\u00a0%`;
+    rateBadge.dataset.hasRate = "true";
+  };
+  getUserWarmupProficiency().then((res) => {
+    if (res.ok) setRate(extractWarmupProficiencyRate(res.data, data.check_id));
+  });
   card.append(header, body, nav);
   root.append(stage);
 
   let active = 0;
-  let finishReadyNotified = false;
   const cards = data.karten || [];
   const stepResults = [];
-  let recorded = false;
+  let recorded = null;
 
+  // Speichert den Durchgang einmal und liefert das Ergebnis für den Abschluss: Quote dieses Durchgangs
+  // (lokal nach der Server-Formel, auch ohne Konto) und mit Konto die Warm-Up-Quote vorher/nachher.
   function recordCompletion() {
-    if (recorded) return;
-    recorded = true;
+    if (recorded) return recorded;
     const summary = {
       gradedCount: stepResults.length,
       firstTryCount: stepResults.filter((step) => !step.revealed && step.attempts === 1).length,
       revealedCount: stepResults.filter((step) => step.revealed).length,
     };
-    void recordUserActivity({
-      activityType: "warmup",
-      lernbereichSlug: lernbereich,
-      checkId: data.check_id,
-      contextKey,
-      details: { steps: stepResults, ...summary },
-    });
-    if (typeof onResults === "function") onResults(summary);
-    // Bibliothek: Abschluss-Popup mit Zusammenfassung; im Player übernimmt dessen Übergang.
-    if (popup) {
-      const revealed = summary.revealedCount ? `, ${summary.revealedCount} mit Lösung` : "";
-      showTaskCompletionPopup({
-        mode: "warmup",
-        summary: summary.gradedCount
-          ? `${summary.firstTryCount} von ${summary.gradedCount} Schritten auf Anhieb gelöst${revealed}.`
-          : "Alle Karten durchgearbeitet.",
+    const lauf = lokalerScore([stepResults.map((step) => ({ attempts: step.attempts, correct: !step.revealed, revealed: step.revealed }))]);
+    recorded = (async () => {
+      const before = await getUserWarmupProficiency();
+      await recordUserActivity({
+        activityType: "warmup",
+        lernbereichSlug: lernbereich,
+        checkId: data.check_id,
+        contextKey,
+        details: { steps: stepResults, ...summary },
       });
-    }
+      const after = before.ok ? await getUserWarmupProficiency() : before;
+      if (after.ok) setRate(extractWarmupProficiencyRate(after.data, data.check_id));
+      const text = summary.gradedCount
+        ? `${summary.firstTryCount} von ${summary.gradedCount} Schritten auf Anhieb gelöst${summary.revealedCount ? `, ${summary.revealedCount} mit Lösung` : ""}.`
+        : "Alle Karten durchgearbeitet.";
+      return {
+        lauf,
+        text,
+        vorher: before.ok ? extractWarmupProficiencyRate(before.data, data.check_id) : null,
+        nachher: after.ok ? extractWarmupProficiencyRate(after.data, data.check_id) : null,
+      };
+    })();
+    return recorded;
+  }
+
+  async function zeigeAbschluss() {
+    const ergebnis = await recordCompletion();
+    zeigeModulAbschluss(card, {
+      modul: "warmup",
+      check: check || { check_id: data.check_id, Nummer: data.nummer },
+      ergebnis,
+      onWiederholen: () => renderPlayer(root, data, { lernbereich, check, contextKey }),
+    });
   }
 
   const pages = cards.map((entry, index) =>
@@ -1507,19 +1534,12 @@ function renderPlayer(root, data, { lernbereich = "", onFinishReady = null, onRe
   function syncNav() {
     const isLast = active === pages.length - 1;
     backButton.disabled = active === 0;
-    nextButton.hidden = isLast;
     const complete = Boolean(pages[active]?.isComplete());
+    // Letzte Karte fertig: Hauptknopf wird zu „Zum Abschluss“.
+    abschlussKnopf(card, { bereit: isLast && complete, haupt: nextButton, onClick: () => void zeigeAbschluss() });
+    nextButton.hidden = isLast;
     nextButton.disabled = !complete;
-    // Player: letzte Karte fertig → Übergang anbieten (einmalig)
-    if (isLast && complete && typeof onFinishReady === "function" && !finishReadyNotified) {
-      finishReadyNotified = true;
-      onFinishReady();
-    }
     renderPhaseBar(phases, pages, active);
-    // Player: Anteil fertiger Karten (wie die Punkte im Kartenkopf)
-    if (typeof onProgress === "function" && pages.length) {
-      onProgress(pages.filter((page) => page.isComplete()).length / pages.length);
-    }
   }
 
   function goTo(index) {
@@ -1588,19 +1608,6 @@ export function loadWarmupData(gebiet, lernbereich) {
   return warmupDataCache.get(url);
 }
 
-// Warm-Up eines einzelnen Checks für den Player (Format „Check lernen“, lernen.js).
-// onFinishReady meldet die fertige letzte Karte, onResults die Auswertung, onProgress den Anteil fertiger Karten.
-export function hasWarmupForCheck(check, warmupData) {
-  return mergeWithChecks(warmupData, [check]).length > 0;
-}
-
-export function renderWarmupForCheck(root, check, { warmupData = null, lernbereich = "", onFinishReady = null, onResults = null, onProgress = null, contextKey = "free" } = {}) {
-  const entry = mergeWithChecks(warmupData, [check])[0];
-  if (!root || !entry) return false;
-  renderPlayer(root, entry, { lernbereich, onFinishReady, onResults, onProgress, contextKey, popup: false });
-  return true;
-}
-
 export async function initWarmupModule({ root, lernbereich, preferredCheckId = "" } = {}) {
   if (!root) return;
   const navNode = document.getElementById(JUMP_NAV_ID);
@@ -1642,7 +1649,8 @@ export async function initWarmupModule({ root, lernbereich, preferredCheckId = "
       if (!section || section.firstChild) return;
       const host = el("div", "cw-root");
       section.appendChild(host);
-      renderPlayer(host, entryById.get(checkId), { lernbereich });
+      const check = checks.find((entry) => String(entry.check_id) === checkId) || null;
+      renderPlayer(host, entryById.get(checkId), { lernbereich, check });
     },
   });
 }

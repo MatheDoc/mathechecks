@@ -7,7 +7,7 @@ lernbereich: zinseszinsrechnung
 published: true
 sitemap: false
 noindex: true
-permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/einheiten/01-zinseszinsformel-umformen.html
+permalink: /lernbereiche/finanzmathematik/zinseszinsrechnung/arbeitsblatt/01-zinseszinsformel-umformen.html
 ---
 
 <div class="ab-szenario" markdown="1">

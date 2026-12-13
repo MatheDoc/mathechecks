@@ -6,9 +6,11 @@ import {
   getUserTestProficiency,
   getUserRecallProficiency,
   getUserFeynmanProficiency,
-} from "../platform/progress-client.js?v=20261213-ohne-flashcards";
+  getUserWarmupProficiency,
+} from "../platform/progress-client.js?v=20261214-abschluss";
 
 const QUELLEN = {
+  warmup: getUserWarmupProficiency,
   training: getUserCheckProficiency,
   test: getUserTestProficiency,
   recall: getUserRecallProficiency,

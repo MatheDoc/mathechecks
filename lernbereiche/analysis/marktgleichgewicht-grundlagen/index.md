@@ -6,7 +6,7 @@ page_context: Lernbereich
 nav: dashboard
 body_class: page-module
 module_key: uebersicht
-page_css: /assets/css/uebersicht.css?v=20261213-uebersicht5
+page_css: /assets/css/uebersicht.css?v=20261213-ohne-formate
 published: true
 lernbereich: marktgleichgewicht-grundlagen
 gebiet: analysis

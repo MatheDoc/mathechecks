@@ -19,7 +19,7 @@ Anrede: systemweit „du“ (Aufgabentexte, Beispiele, Tests, Warm-Ups, Videos, 
 
 - **Lernbereiche** (`lernbereiche/<gebiet>/<lernbereich>/`) sind in **Checks** gegliedert. Ein Check = eine überprüfbare Kompetenz.
 - Zuordnung der Checks zu Lernbereichen und Modulen: `_data/checks.json`.
-- Einstieg je Lernbereich ist die **Übersicht** (`index.md`, Ordner-URL, `module_key: uebersicht`): Checks als Zeilen, Module in festen Spalten. Module pro Lernbereich (Reihenfolge der Navigation): pro Check `video`, `warmup`, `training`, `test`, `recall`, `feynman`, danach `skript`.
+- Einstieg je Lernbereich ist die **Übersicht** (`index.md`, Ordner-URL, `module_key: uebersicht`): Checks als Zeilen, Module in festen Spalten. Module pro Lernbereich (Reihenfolge der Navigation): pro Check `video`, `warmup`, `training`, `test`, `recall`, `feynman`, danach `skript` und, wo vorhanden, `arbeitsblatt`.
 - Pro Check: ein Eintrag in `checks.json` (Kompetenz „Ich kann …“), eine Aufgabensammlung (`aufgaben/exports/json/`, Python-generiert), Tipps, ein Beispiel (`beispiele/`), ein Test (`test/`), ein Check-Anker im Skript; optional Warm-Up und Video.
 - Ziel jedes Lernbereichs: Vorbereitung auf die Abituraufgaben seines Themas (Musterprüfungen in `muster-pruefungen/abitur/pruefungen-md/`, Index `_themen.json`).
 
@@ -36,7 +36,8 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 | `docs/glossary.md` | Begriffe (Session, Feed, Quote, XP …) |
 | `docs/widgets.md` | Skript-Widgets |
 | `docs/rechner-architektur.md` | Taschenrechner |
-| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase); Zielbild Lernformate (`lernformate.md`, Konzept; je Format `lernformate/<format-key>.md`) |
+| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept) |
+| `docs/arbeitsblatt.md` | Modul Arbeitsblatt: Gerüst, Regeln je Baustein, Umsetzung (Skill `/arbeitsblatt-erstellen`) |
 
 ## LaTeX-Konvention
 

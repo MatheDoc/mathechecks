@@ -9,7 +9,7 @@ module_key: video
 published: true
 lernbereich: marktgleichgewicht-grundlagen
 gebiet: analysis
-page_css: /assets/css/video.css?v=20261213-aufraeumen
+page_css: /assets/css/video.css?v=20261213-ohne-formate
 permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/video.html
 ---
 

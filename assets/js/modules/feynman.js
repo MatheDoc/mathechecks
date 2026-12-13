@@ -1,7 +1,7 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
 import { getAufgabenSammlung } from "../data/sammlungen-repo.js?v=20260614-expression-curves-b";
-import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
-import { createRunXpTracker } from "../platform/xp-awards.js?v=20261213-ohne-flashcards";
+import { recordUserActivity, getUserFeynmanProficiency, extractFeynmanProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261214-abschluss";
+import { createRunXpTracker } from "../platform/xp-awards.js?v=20261214-abschluss";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../../../../aufgaben/runtime/answers.js?v=20261212-matrix";
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261212-fuss4";
@@ -9,13 +9,12 @@ import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261213-ohne-flashcards";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-ohne-flashcards";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-ohne-formate";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
 
@@ -800,7 +799,7 @@ function renderCard(entry, aiAccess = null) {
         <div class="check-card__fuss">
           <span class="check-card__fuss-status" data-fy-status role="status"></span>
           ${evaluationBlocked ? `<template data-fy-gate>${renderAiEvaluationGateMarkup(aiAccess)}</template>` : ""}
-          <button class="knopf knopf--haupt" type="button" data-fy-run-evaluation${evaluationBlocked ? " disabled" : ""}>Auswerten</button>
+          <button class="knopf knopf--haupt" type="button" data-fy-run-evaluation>${evaluationBlocked ? "Feynman abschließen" : "Auswerten"}</button>
         </div>
       </article>
     </section>
@@ -838,6 +837,8 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     const runEvaluationButton = card.querySelector("[data-fy-run-evaluation]");
     const statusEl = card.querySelector("[data-fy-status]");
     const gateHtml = card.querySelector("template[data-fy-gate]")?.innerHTML || "";
+    // Ohne KI-Auswertung (kein Konto, Tageslimit): „Feynman abschließen“ führt ohne Wertung zum Abschluss.
+    const blocked = Boolean(card.querySelector("template[data-fy-gate]"));
 
     // Ein Hinweis zur Zeit im Fuß; ohne KI-Zugang steht dort der Anmelde- bzw. Limit-Hinweis.
     function setStatus(text = "") {
@@ -846,7 +847,6 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       else statusEl.innerHTML = gateHtml;
     }
 
-    let freeCompletionControl = null;
     let completionRecordPromise = null;
     let latestRates = null;
     let itemStates = [];
@@ -907,7 +907,8 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
         cardEvalState.delete(card);
       }
       section?.dispatchEvent(new CustomEvent("feynman:evaluation-ready", { detail: evalState, bubbles: true }));
-      ensureFreeCompletionControl(evalState.ready);
+      if (evalState.ready && evalState.checkableCount) void recordFeynmanActivityOnce();
+      abschlussKnopf(card, { bereit: Boolean(evalState.ready), haupt: runEvaluationButton, onClick: () => void zeigeAbschluss() });
       return evalState;
     }
 
@@ -955,7 +956,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     }
 
     function resetFeynmanCardWith(loadTask) {
-      if (freeCompletionControl) freeCompletionControl.setReady(false);
+      abschlussKnopf(card, { bereit: false });
       completionRecordPromise = null;
       latestRates = null;
       itemStates = [];
@@ -970,18 +971,6 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       setStatus("");
       section?.dispatchEvent(new CustomEvent("feynman:evaluation-ready", { detail: { ready: false }, bubbles: true }));
       if (evaluateStage) evaluateStage.hidden = false;
-    }
-
-    function ensureFreeCompletionControl(ready = true) {
-      if (!freeCompletionControl) {
-        freeCompletionControl = attachFreeCompletionControl(section, {
-          cardSelector: "[data-fy-card]",
-          onComplete: () => {
-            void openFreeCompletionPopup();
-          },
-        });
-      }
-      if (freeCompletionControl) freeCompletionControl.setReady(Boolean(ready));
     }
 
     async function recordFeynmanActivityOnce() {
@@ -1017,21 +1006,24 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
       return completionRecordPromise;
     }
 
-    async function openFreeCompletionPopup() {
-      const rates = latestRates || await recordFeynmanActivityOnce();
-      showTaskCompletionPopup({
-        mode: "feynman",
-        showQuote: true,
-        previousRate: rates.previousRate,
-        newRate: rates.newRate,
-        runRate: rates.runRate ?? null,
+    async function zeigeAbschluss({ ohneAuswertung = false } = {}) {
+      const rates = ohneAuswertung ? {} : (latestRates || await recordFeynmanActivityOnce());
+      zeigeModulAbschluss(card, {
+        modul: "feynman",
+        check,
+        ergebnis: ohneAuswertung
+          ? { text: "Diesmal ohne KI-Auswertung (ohne Anmeldung oder nach dem Tageslimit). Mit dem KI-Auftrag in der Werkzeugleiste kannst du deine Erklärung von einem KI-Chat deiner Wahl prüfen lassen." }
+          : { lauf: rates.runRate ?? null, vorher: rates.previousRate ?? null, nachher: rates.newRate ?? null },
+        onWiederholen: () => resetFeynmanCard(),
       });
     }
 
-    ensureFreeCompletionControl(false);
-
     runEvaluationButton?.addEventListener("click", async () => {
       if (runEvaluationButton.disabled || !task) return;
+      if (blocked) {
+        void zeigeAbschluss({ ohneAuswertung: true });
+        return;
+      }
 
       stopActiveSpeechInput();
 

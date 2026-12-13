@@ -4,7 +4,7 @@ Voraussetzung: `bundle exec jekyll build` ist gelaufen (liest `_site/`, kein Ser
 
     python .claude/skills/arbeitsblatt-erstellen/scripts/render.py [FILTER ...] [--out DIR] [--pruefung]
 
-FILTER: Teil der URL (z. B. `zinseszins`, `02-lgs`); ohne Filter alle Einheiten aus `_site/arbeitsblaetter.json`.
+FILTER: Teil der URL (z. B. `zinseszins`, `02-lgs`); ohne Filter alle Arbeitsblätter aus `_site/arbeitsblaetter.json`.
 Ausgabe je Blatt in DIR (Standard: Temp-Ordner `arbeitsblatt-render`):
   <name>.pdf              gedrucktes Blatt samt Lösungsblatt
   <name>-uebersicht.png   alle Seiten verkleinert nebeneinander (Umbrüche, Leerraum auf einen Blick)

@@ -1,16 +1,15 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { recordUserActivity, getUserRecallProficiency, extractRecallProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
-import { createRunXpTracker } from "../platform/xp-awards.js?v=20261213-ohne-flashcards";
+import { recordUserActivity, getUserRecallProficiency, extractRecallProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261214-abschluss";
+import { createRunXpTracker } from "../platform/xp-awards.js?v=20261214-abschluss";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261213-ohne-flashcards";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
+import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -282,7 +281,7 @@ const RECALL_MEMORIZE_DELAY_MS = 1000;
 const RECALL_TIPP_CUE_REVEAL_MS = 2000;
 const RECALL_TIPP_NEXT_REVEAL_MS = 4000;
 
-function renderCard(check, aiAccess = null, { player = false } = {}) {
+function renderCard(check, aiAccess = null) {
   const begriff = check?.recall?.begriff || check.Schlagwort || `Check ${check.Nummer}`;
   const ichKann = check?.["Ich kann"] || "";
   const checkId = getCheckId(check);
@@ -297,7 +296,7 @@ function renderCard(check, aiAccess = null, { player = false } = {}) {
   return `
     <section id="${escapeHtml(cardAnchorId)}" class="check-viewport-item check-viewport-item--scroll-card" data-recall-check-viewport data-check-id="${escapeHtml(
     checkId
-  )}" data-recall-ref-count="${fixedTipps.length}"${evaluationBlocked ? " data-recall-blocked" : ""}${player ? " data-recall-player" : ""}>
+  )}" data-recall-ref-count="${fixedTipps.length}"${evaluationBlocked ? " data-recall-blocked" : ""}>
       <article class="check-card check-card--recall" data-recall-card>
         <div class="check-card__header">
           ${renderCheckMetaRowMarkup({
@@ -435,14 +434,9 @@ function buildRecallCompletionDetails(evalState, source = "complete") {
   };
 }
 
-// Optionen für den Player (lernen.js): contextKey für die Ereignisse; onProgress(anteil 0–1) für die
-// Fortschrittsanzeige; onReady(rates, evalState) statt Abschluss-Haken und Popup, sobald alle Punkte
-// erkannt oder aufgedeckt sind (ohne Konto: nach „Recall abschließen“, rates = null, evalState.blocked).
-function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", onProgress = null, onReady = null } = {}) {
-  const player = typeof onReady === "function";
-  const reportProgress = (value) => {
-    if (typeof onProgress === "function") onProgress(Math.max(0, Math.min(1, value)));
-  };
+// Abschluss (ui/modul-abschluss.js): Sind alle Punkte erkannt oder aufgedeckt, wird der Hauptknopf zu
+// „Zum Abschluss“. Ohne KI-Auswertung (kein Konto, Tageslimit) heißt er „Recall abschließen“.
+function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } = {}) {
   const cards = root.querySelectorAll("[data-recall-card]");
   const cardEvalState = new WeakMap();
 
@@ -462,7 +456,7 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
     const verlaufEl = card.querySelector("[data-recall-verlauf]");
     const cueList = card.querySelector("[data-recall-cue-list]");
     const blocked = section?.hasAttribute("data-recall-blocked");
-    const inPlayer = section?.hasAttribute("data-recall-player");
+    const check = section?.__recallCheck || null;
 
     // Ablauf: idle → einpraegen → abfragen; ein Hauptknopf im Fuß am selben Platz.
     let mode = "idle";
@@ -494,10 +488,9 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
       const labels = {
         idle: "Start",
         einpraegen: "Jetzt abfragen",
-        abfragen: blocked && inPlayer ? "Recall abschließen" : "Auswerten",
+        abfragen: blocked ? "Recall abschließen" : "Auswerten",
       };
       if (!busy) mainBtn.textContent = labels[mode];
-      if (mode === "abfragen" && blocked && !inPlayer) mainBtn.disabled = true;
       if (revealAllBtn) revealAllBtn.hidden = !(mode === "abfragen" && blocked);
       setStatus(mode === "abfragen" && blocked ? (card.querySelector("template[data-recall-gate]")?.innerHTML || "") : "");
       renderVerlauf();
@@ -524,7 +517,6 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
       if (mainBtn) mainBtn.disabled = false;
     }
 
-    let freeCompletionControl = null;
     let completionRecordPromise = null;
     let latestRates = null;
     let itemStates = [];
@@ -588,14 +580,8 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
         cardEvalState.delete(card);
       }
       section?.dispatchEvent(new CustomEvent("recall:evaluation-ready", { detail: evalState, bubbles: true }));
-      ensureFreeCompletionControl(evalState.ready);
-      if (player && evalState.checkableCount) {
-        const resolved = ensureItemStates().filter((state) => state?.revealed || Number(state?.rawScore) >= RECALL_SCORE_THRESHOLDS.correct).length;
-        reportProgress(0.6 + 0.4 * (resolved / evalState.checkableCount));
-        if (evalState.ready) {
-          void recordRecallActivityOnce().then((rates) => onReady(rates, evalState));
-        }
-      }
+      if (evalState.ready && evalState.checkableCount) void recordRecallActivityOnce();
+      abschlussKnopf(card, { bereit: Boolean(evalState.ready), haupt: mainBtn, onClick: () => void zeigeAbschluss() });
       return evalState;
     }
 
@@ -632,14 +618,15 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
       return completionRecordPromise;
     }
 
-    async function openFreeCompletionPopup() {
-      const rates = latestRates || await recordRecallActivityOnce();
-      showTaskCompletionPopup({
-        mode: "recall",
-        showQuote: true,
-        previousRate: rates.previousRate,
-        newRate: rates.newRate,
-        runRate: rates.runRate ?? null,
+    async function zeigeAbschluss({ ohneAuswertung = false } = {}) {
+      const rates = ohneAuswertung ? {} : (latestRates || await recordRecallActivityOnce());
+      zeigeModulAbschluss(card, {
+        modul: "recall",
+        check,
+        ergebnis: ohneAuswertung
+          ? { text: "Diesmal ohne KI-Auswertung (ohne Anmeldung oder nach dem Tageslimit). Vergleiche deine Antworten selbst mit den Lösungen." }
+          : { lauf: rates.runRate ?? null, vorher: rates.previousRate ?? null, nachher: rates.newRate ?? null },
+        onWiederholen: () => resetRecallCard(),
       });
     }
 
@@ -686,7 +673,6 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
 
     function goToMemorizeStage() {
       mode = "einpraegen";
-      reportProgress(0.3);
       setStage("memorize");
       card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
       syncFuss();
@@ -715,31 +701,15 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
       setStage("retrieve");
       card.querySelector(".check-card__body")?.scrollTo({ top: 0 });
       syncFuss();
-      reportProgress(0.6);
       ensureItemStates();
       cueList?.querySelector(".recall-input-slot")?.focus({ preventScroll: true });
     }
 
     function resetRecallCard() {
-      if (freeCompletionControl) freeCompletionControl.setReady(false);
+      abschlussKnopf(card, { bereit: false });
       clearRetrieve();
       goToMemorizeStage();
     }
-
-    function ensureFreeCompletionControl(ready = false) {
-      if (player) return;
-      if (!freeCompletionControl) {
-        freeCompletionControl = attachFreeCompletionControl(section, {
-          cardSelector: "[data-recall-card]",
-          onComplete: () => {
-            void openFreeCompletionPopup();
-          },
-        });
-      }
-      if (freeCompletionControl) freeCompletionControl.setReady(Boolean(ready));
-    }
-
-    ensureFreeCompletionControl(false);
 
     // KI-Bewertung aller neuen oder geänderten Punkte
     async function evaluate() {
@@ -845,12 +815,8 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free", on
       else if (mode === "einpraegen") goToRetrieveStage();
       else if (mode === "abfragen") {
         if (blocked) {
-          // Player ohne KI-Auswertung (kein Konto, Tageslimit): eigenes Erinnern genügt zum Abschluss.
-          if (inPlayer) {
-            mainBtn.disabled = true;
-            reportProgress(1);
-            onReady?.(null, { blocked: true, ready: true, checkableCount: 0 });
-          }
+          // Ohne KI-Auswertung (kein Konto, Tageslimit): eigenes Erinnern genügt zum Abschluss.
+          void zeigeAbschluss({ ohneAuswertung: true });
           return;
         }
         void evaluate();
@@ -944,6 +910,9 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
   const aiAccess = await resolveAiEvaluationAccess("recall_evaluate");
 
   root.innerHTML = checks.map((check) => renderCard(check, aiAccess)).join("");
+  root.querySelectorAll("[data-recall-check-viewport][data-check-id]").forEach((section) => {
+    section.__recallCheck = byId.get(section.dataset.checkId) || null;
+  });
   initCheckStage({
     root,
     navNode,
@@ -968,24 +937,4 @@ export async function initRecallModule({ root, lernbereich, preferredCheckId = "
   enhanceSpeechInputs(root, ".recall-input-slot");
   bindCheckPositionPersistence(root, lernbereich, state);
   await renderMath(root);
-}
-
-// Eine Recall-Karte für einen einzelnen Check (Player, Format „Festigen“, lernen.js).
-export function hasRecallForCheck(check) {
-  return getFixedTipps(check).length > 0;
-}
-
-export async function renderRecallCardForCheck(host, check, { contextKey = "free", onProgress = null, onReady = null } = {}) {
-  if (!host || !check) return null;
-  const aiAccess = await resolveAiEvaluationAccess("recall_evaluate");
-  host.innerHTML = renderCard(check, aiAccess, { player: true });
-  initInteractiveRecallCards(host, check.Lernbereich || "", { contextKey, onProgress, onReady });
-  getUserRecallProficiency().then((proficiency) => {
-    if (!proficiency.ok) return;
-    const rate = extractRecallProficiencyRate(proficiency.data, getCheckId(check));
-    updateRecallRateBadge(host.querySelector(".check-card__rate-badge"), rate);
-  });
-  enhanceSpeechInputs(host, ".recall-input-slot");
-  await renderMath(host);
-  return host.firstElementChild;
 }

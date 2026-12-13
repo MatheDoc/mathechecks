@@ -8,4 +8,4 @@ Unabhängige Prüfung vom 2026-12-11 (frische Instanz, nur Seitenbilder und Text
 
 | # | Seite | Stelle | Art | Schwere | Befund | Vorschlag |
 |---|---|---|---|---|---|---|
-| 2 | 9 | Lösungen Aufgabe 4 und 5 | Quelle | wichtig | Die Trainingslösungen stehen ohne Einheit („≈ 6,52“), obwohl das Blatt durchgehend ME, ME/Monat und Monate betont. | Offene Frage im Format-Dokument („Lösung der Trainingsaufgabe ohne Einheit“), betrifft alle Blätter. Gerade bei diesem Check wäre die Einheit didaktisch wertvoll (Rate vs. Menge). |
+| 2 | 9 | Lösungen Aufgabe 4 und 5 | Quelle | wichtig | Die Trainingslösungen stehen ohne Einheit („≈ 6,52“), obwohl das Blatt durchgehend ME, ME/Monat und Monate betont. | Offene Frage im Regeldokument („Lösung der Trainingsaufgabe ohne Einheit“), betrifft alle Blätter. Gerade bei diesem Check wäre die Einheit didaktisch wertvoll (Rate vs. Menge). |

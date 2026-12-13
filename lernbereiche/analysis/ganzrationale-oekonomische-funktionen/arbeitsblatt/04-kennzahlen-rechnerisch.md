@@ -7,7 +7,7 @@ lernbereich: ganzrationale-oekonomische-funktionen
 published: true
 sitemap: false
 noindex: true
-permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/einheiten/04-kennzahlen-rechnerisch.html
+permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/arbeitsblatt/04-kennzahlen-rechnerisch.html
 ---
 
 <div class="ab-szenario" markdown="1">

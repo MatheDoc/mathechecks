@@ -5,8 +5,8 @@
 Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabase/migrations/20261121120000_feed_simplification.sql` (neues Modell) und `20261121130000_feed_legacy_cleanup.sql` (Altlasten des Cursor-Feeds entfernt); Flashcards und Retention entfernt mit `20261213120000_flashcards_und_retention_entfernen.sql`.
 
 - Tabellen und RPCs im Gesamtzusammenhang stehen in `docs/plattform/datenbank.md`.
-- Quoten und Abschluss-Popup stehen in `docs/plattform/quoten.md`.
-- Zielbild: Der Feed soll zum Erzeuger des Formats „Festigen“ werden (Konzept, noch nicht umgesetzt: `docs/plattform/lernformate.md`).
+- Quoten und Modulabschluss stehen in `docs/plattform/quoten.md`.
+- Zielbild: Die Empfehlungslogik des Feeds speist „fällig“ und „Weiterlernen“ in Meine Checks (Konzept, noch nicht umgesetzt: `docs/plattform/lernformate.md`).
 
 ## Leitidee
 
@@ -15,7 +15,7 @@ Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabas
 - Jede einmal durchgemachte Aktivität einer Session zählt für den Session-Fortschritt, egal ob sie aus dem Feed oder aus der freien Navigation gestartet wurde.
 - Der Session-Fortschritt ist rein quantitativ („Aktivität einmal durchgemacht“). Qualität zeigen die Quoten im Dashboard; gezielte Wiederholungen verbessern die Quote, nicht den Fortschritt.
 - Der Feed empfiehlt die didaktisch sinnvollste nächste offene Aktivität. Er sperrt nichts, hat keinen Cursor, keinen Sticky-Lock und keine gespeicherten Zeitfenster.
-- Check-Karten haben kein Feed-Icon und keinen Feed-Modus mehr. Alle Aktivitäten laufen gleich: Sobald eine Aktivität fertig ist, öffnet sich das Abschluss-Popup von selbst (Start: still beim Öffnen). Kartenköpfe haben kein Haken-Icon.
+- Check-Karten haben kein Feed-Icon und keinen Feed-Modus mehr. Alle Aktivitäten laufen gleich: Sobald eine Aktivität fertig ist, wird sie gespeichert und der Hauptknopf führt zum Modulabschluss (Start: still beim Öffnen). Kartenköpfe haben kein Haken-Icon.
 
 ## Aktivitäten einer Session
 
@@ -32,11 +32,11 @@ Didaktische Kettenreihenfolge je Check: `training` → `test` → `recall` → `
 
 ## Wann gilt eine Aktivität als abgeschlossen?
 
-Sobald das Modul die Aktivität als durchgemacht meldet (das Abschluss-Popup öffnet sich bzw. der Durchgang wird gespeichert):
+Sobald das Modul die Aktivität als durchgemacht meldet (der Durchgang wird gespeichert, der Hauptknopf wird zu „Zum Abschluss“):
 
 - `training`: Aufgabe vollständig bearbeitet. Ein Durchgang mit global eingeblendeten Lösungen wird nicht gewertet und zählt nicht.
 - `test`: Testdurchgang beendet.
-- `recall`, `feynman`: KI-Auswertung des Durchgangs liegt vor (Popup öffnet sich); das Ergebnis fließt nur in die Quote.
+- `recall`, `feynman`: KI-Auswertung des Durchgangs liegt vor; das Ergebnis fließt nur in die Quote.
 - `start`: Öffnen der Startseite des Lernbereichs.
 
 ## Datenmodell
@@ -82,9 +82,9 @@ Der rote Punkt mit Zahl im Header ist ein schlichtes Tagessignal („heute noch 
 - `badge = min(offen, max(0, tagesziel − heute erledigt))`; der Tag läuft nach `Europe/Berlin`.
 - Es gibt keine Zustände „fällig“/„überfällig“. Den Zeitdruck zeigt nur die Einschätzung neben dem Zieldatum (z. B. „Sportlich“).
 
-## Abschluss-Popup
+## Modulabschluss
 
-Einheitlich für alle Aktivitäten (`assets/js/modules/ui/task-completion-popup.js`), Details in `quoten.md`. Es enthält nur noch „OK“: keine „Nächste Aktion“ mehr, weil Übergänge zwischen Aktivitäten ausschließlich die Lernformate regeln (`lernformate.md`). Die Gutschrift ist beim Öffnen bereits gespeichert.
+Einheitlich für alle Aktivitäten (`assets/js/modules/ui/modul-abschluss.js`), Details in `quoten.md`: Ergebnis, Quote mit Tendenz und eine Empfehlung für das nächste Modul. Die Gutschrift ist beim Erreichen von „fertig“ bereits gespeichert.
 
 ## Links und Module
 

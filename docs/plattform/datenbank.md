@@ -45,7 +45,7 @@ Ist-Stand der persistenten Plattform: welche Tabelle und welche RPC wofür da is
 | Session | `save_active_learning_session`, `delete_active_learning_session`, `create_shared_session`, `get_shared_session` |
 | Aktivität | `record_user_activity` (alle Module), `complete_session_start` (Start eines Lernbereichs), `award_xp` |
 | Feed | `get_feed_recommendation`, `feed_attention_summary` |
-| Auswertung | `get_user_activity_overview`, `get_user_activity_review_schedule`, `get_user_check_proficiency`, `get_user_test_proficiency`, `get_user_recall_proficiency`, `get_user_feynman_proficiency`, `get_user_xp_summary` |
+| Auswertung | `get_user_activity_overview`, `get_user_activity_review_schedule`, `get_user_check_proficiency`, `get_user_test_proficiency`, `get_user_warmup_proficiency`, `get_user_recall_proficiency`, `get_user_feynman_proficiency`, `get_user_xp_summary` |
 | KI-Limit | `consume_ai_rate_limit`, `get_ai_rate_limit_status` |
 | Systemwerte | `get_system_setting_integer`, `get_system_setting_numeric` |
 

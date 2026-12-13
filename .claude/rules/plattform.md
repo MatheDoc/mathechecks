@@ -10,7 +10,7 @@ paths:
 Stand: Die Benutzerverwaltung ist vorläufig abgeschlossen und in Betrieb. Spezifikationen in `docs/plattform/`:
 
 - `feed.md`: Session-Fortschritt, Empfehlung, Tagesziel (normativ)
-- `quoten.md`: Quoten und Abschluss-Popup
+- `quoten.md`: Quoten und Modulabschluss
 - `datenbank.md`: Tabellen, RPCs, Sicherheitsmodell, Schreibflüsse
 - Begriffe: `docs/glossary.md`; Betrieb, CLI und Deploy: `supabase/README.md`
 

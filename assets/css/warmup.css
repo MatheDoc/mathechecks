@@ -18,8 +18,8 @@
     color: var(--text-body);
 }
 
-/* ─── Abspieler: füllt die Bühne (Bibliothek: ui/check-stage.js, Player: lernen.js) ─ */
-/* Kartenmaß und Bühnenhöhe kommen von außen (cards.css .check-stage, lernen.css); die Navigation
+/* ─── Abspieler: füllt die Bühne (ui/check-stage.js) ─ */
+/* Kartenmaß und Bühnenhöhe kommen von außen (cards.css .check-stage); die Navigation
    ist Fußzeile der Karte. */
 .cw-root.cw-player {
     height: 100%;

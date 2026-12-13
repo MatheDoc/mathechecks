@@ -143,8 +143,8 @@ Graph-Terme werden mit math.js ausgewertet (Dezimalpunkt, z. B. `0.5x^3-6x^2`).
 - **Dezimalzahlen:** LaTeX `0{,}5`, aber `loesung: 0.5`. `<` in HTML-Texten als `&lt;` schreiben.
 - **Negative Lösung in einem Feld:** Alle Felder des Schritts bekommen dann die normale Tastatur (auf iOS haben Ziffernblöcke kein Minus).
 - **Cache:**
-  - nach Änderungen an `warmup.js`: den `?v=` des Imports in `assets/js/app.js` und in `assets/js/modules/lernen.js` erhöhen (gleicher Wert), dazu den von `lernen.js` in `app.js` **und** den von `app.js` in `_layouts/module.html`
-  - nach Änderungen an `warmup.css`: `page_css` in allen `warmup.md` und den Eintrag in `lernen.md` erhöhen
+  - nach Änderungen an `warmup.js`: den `?v=` des Imports in `assets/js/app.js` erhöhen, dazu den von `app.js` in `_layouts/module.html`
+  - nach Änderungen an `warmup.css`: `page_css` in allen `warmup.md` erhöhen
 
 ### Test-Checkliste
 

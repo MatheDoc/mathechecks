@@ -3,7 +3,7 @@ layout: null
 permalink: /arbeitsblaetter.json
 ---
 {%- comment -%}
-  Zuordnung check_id → URL aller Arbeitsblätter (Einheiten). Liest das Render-Skript des Skills
+  Zuordnung check_id → URL aller Arbeitsblätter. Liest das Render-Skript des Skills
   arbeitsblatt-erstellen (scripts/render.py); die Übersicht findet die Blätter selbst per Liquid.
 {%- endcomment -%}
 {%- assign einheiten = site.pages | where: "layout", "arbeitsblatt" -%}

@@ -53,7 +53,7 @@ Technisch meldet `task-render.js` alle Felder als **eine** Gruppe in `question_f
 
 - Das Falsch-/Richtig-Styling nach dem Prüfen beeinflusst die Wertung nicht.
 - Die Lösung eines Felds (Auge) setzt nur dieses Feld auf `0`. „Alle Lösungen zeigen“ setzt alle **noch nicht korrekt geprüften Felder** auf `0`; bereits erzielte Feldscores bleiben erhalten.
-- „Alle Lösungen zeigen“ **vor dem ersten Prüfen** macht den Durchgang ungewertet (`solutionsRevealedGlobally`, Quote bleibt unverändert, siehe Abschluss-Popup).
+- „Alle Lösungen zeigen“ **vor dem ersten Prüfen** macht den Durchgang ungewertet (`solutionsRevealedGlobally`, Quote bleibt unverändert, siehe Modulabschluss).
 
 ### Wertungszeitpunkt
 
@@ -98,21 +98,17 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 
 ## UI und UX
 
-### Abschluss-Controls
+### Modulabschluss
 
-- Kartenköpfe haben **kein** Abschluss-Icon (Haken) mehr.
-- `warmup`, `training`, `test`, `recall` und `feynman` öffnen das Abschluss-Popup **von selbst**, sobald die Aktivität fertig ist (Warm-Up: letzte Karte; Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; Test: Durchgang beendet; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor), einmal je Durchgang. Ein beim Laden wiederhergestellter fertiger Stand öffnet kein Popup. Baustein: `attachFreeCompletionControl` (`ui/feed-card-controls.js`).
-- Der Feed-Schritt `start` gilt beim Öffnen der Übersicht als durchgemacht (still, ohne Popup). Im Player (`lernformate.md`) gibt es kein Popup.
+Seit 2026-12-14 ersetzt der **Modulabschluss** das Abschluss-Popup (`assets/js/modules/ui/modul-abschluss.js`, `assets/css/modul-abschluss.css`; Konzept `lernformate.md`, „Modulabschluss“).
 
-### Abschluss-Popup
-
-- Aufbau: Eyebrow, Titel, Quotendelta bzw. beim Warm-Up eine Zusammenfassung („x von y Schritten auf Anhieb“), ein Knopf „OK“. Man bleibt auf der Seite.
-- Trainings-Abschluss zeigt das **Quotendelta** des Checks, egal ob der Check zur Session gehört.
-- Aufwärts-Delta (z. B. 60 % → 80 %) wird motivierend animiert dargestellt.
-- Abwärts-Delta wird sachlich und ohne Demotivation dargestellt.
-- Keine Folge-Optionen: Übergänge zwischen Aktivitäten regeln die Lernformate. Eine neue Aufgabe wählt man am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer). Die Session-Gutschrift ist beim Öffnen des Popups bereits gespeichert.
-- `recall` und `feynman` zeigen ihr eigenes Quotendelta, aber verändern die Trainingsquote nicht.
-- **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und statt des Quotendeltas erscheint ein kurzer Hinweis im Popup. Ein solcher Durchgang zählt auch nicht für den Session-Fortschritt.
+- **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Punkte erkannt oder aufgedeckt sind, Feynman wenn die KI-Auswertung vollständig vorliegt. Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote, Session-Gutschrift), unabhängig davon, ob der Abschluss geöffnet wird.
+- Dann wird der **Hauptknopf unten rechts** im Kartenfuß zu „Zum Abschluss →“. Erst der Klick zeigt die **Abschlussansicht in derselben Karte** (Kopf und Kartenmaß bleiben, kein Overlay): Ergebnis dieses Durchgangs in Prozent (ohne Konto lokal nach derselben Formel wie auf dem Server; Recall und Feynman ohne Konto ohne Zahl), mit Konto die Modulquote mit Tendenz („Trainings-Quote für diesen Check: 72 % → 85 % +13“, Zuwachs grün, Rückgang sachlich), eine Empfehlung mit Hauptknopf und höchstens einer Alternative, im Fuß „← Zurück“ (zur Karte, etwa um Lösungen zu lesen), „Wiederholen“ und „Zur Übersicht“.
+- **Ohne KI-Auswertung** (kein Konto, Tageslimit) heißt der Hauptknopf in Recall „Recall abschließen“, in Feynman „Feynman abschließen“; beide führen ohne Wertung zum Abschluss.
+- **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
+- **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis. Ein solcher Durchgang zählt auch nicht für den Session-Fortschritt.
+- Der Feed-Schritt `start` gilt beim Öffnen der Übersicht als durchgemacht (still).
+- Eine neue Trainingsaufgabe wählt man auch am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer).
 
 ### Ablauf im Training
 
@@ -149,7 +145,7 @@ Neue `public.system_settings`-Schlüssel:
 ## Serverseitige Operationen (Zielbild)
 
 - `get_user_activity_overview()`: liefert u. a. die Gesamtquote als Komposition der Check-Quoten.
-- Eine Worklist-/Proficiency-Projektion liefert pro Check (und je Lernbereich) die aktuelle Quote für Dashboard und Abschluss-Popup, inklusive vorigem Wert für das Delta.
+- Eine Worklist-/Proficiency-Projektion liefert pro Check (und je Lernbereich) die aktuelle Quote für Dashboard und Modulabschluss, inklusive vorigem Wert für das Delta.
 
 Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (`user_activity_events`) und abgeleiteter Quote (Read-Model).
 
@@ -162,7 +158,7 @@ Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (
 5. Ein alter schwacher Taskscore verliert mit jeder neuen Variante an Gewicht und fällt nach `N` Varianten aus dem Fenster.
 6. Freies Training eines Session-Checks hebt die Session-Quote und zählt als Session-Aktivität.
 7. Die Lernbereichs-Quote berücksichtigt nur trainierte Checks.
-8. Das Abschluss-Popup zeigt nach jedem Training ein Quotendelta; aufwärts motivierend, abwärts sachlich.
+8. Der Modulabschluss zeigt nach jedem Training mit Konto die Tendenz der Quote; aufwärts motivierend, abwärts sachlich.
 9. `recall`/`feynman` erzeugen keine Quote und kein Delta **in diesem Training-Quote-Modell**. Beide haben eigene, separate Read-Models und ändern nichts am Training-Quote-Verhalten.
 10. „Alle Lösungen zeigen“ vor dem ersten Prüfen macht den Durchgang ungewertet; danach wird gewertet.
 11. Zwei Felder, eines sofort richtig und eines aufgelöst, ergeben Taskscore `0.5`.
@@ -199,7 +195,7 @@ mit eigenen Parametern `recall_proficiency.window_size` (Default `3`), `recall_p
 
 ### UI
 
-Die Bewertung erscheint inline am jeweiligen Response-Feld: gemeinsame Trainingsklassen `answer-input`, `is-correct`/`is-incorrect`, zusätzlich `is-partial` für orange, KI-Hinweis direkt unter dem Feld. Bei korrekten Antworten wird die hinterlegte Response direkt angezeigt; bei teilweise/falsch erscheint ein Button „Lösung anzeigen“. Das Header-Abschluss-Icon pulsiert und wird erst klickbar, wenn alle Items korrekt oder aufgelöst sind.
+Die Bewertung erscheint inline am jeweiligen Response-Feld: gemeinsame Trainingsklassen `answer-input`, `is-correct`/`is-incorrect`, zusätzlich `is-partial` für orange, KI-Hinweis direkt unter dem Feld. Bei korrekten Antworten wird die hinterlegte Response direkt angezeigt; bei teilweise/falsch erscheint ein Button „Lösung anzeigen“. Sind alle Items korrekt oder aufgelöst, wird der Hauptknopf zu „Zum Abschluss“ (siehe Modulabschluss).
 
 ## Feynman-Quote (separates, paralleles Read-Model)
 
@@ -236,3 +232,15 @@ mit eigenen Parametern `feynman_proficiency.window_size` (Default `3`), `feynman
 
 Feynman-Karten nutzen das breite Aufgabenlayout aus dem Training: links Einleitung/Visualisierung, rechts Teilfragen mit freien Erklärungstextfeldern und Mikrofon. Die Bewertung erscheint inline am jeweiligen Feld: grün `gut erklärt`, orange `nachbessern`, rot `noch unklar`. Der freie Abschluss und der Feed-Abschluss werden erst nach einer vollständigen KI-Auswertung aktiv. Dashboard und Kartenheader zeigen die Feynman-Quote als dritte eigenständige Quote neben Training und Recall.
 
+## Warm-Up-Quote (separates, paralleles Read-Model)
+
+Seit 2026-12-14 (`supabase/migrations/20261214120000_warmup_quote.sql`). Grundlage sind die Warm-Up-Ereignisse (`activity_type = 'warmup'`, ein Ereignis je abgeschlossenem Warm-Up) mit `details.steps = [{ typ, attempts, revealed }]` je bewertetem Schritt; ältere Ereignisse zählen rückwirkend.
+
+- **Schrittscore** wie der Feldscore im Training: aufgedeckt `0`, sonst `max(0, 1 - (n - 1) * p)`.
+- **Taskscore** = Mittel der Schrittscores (`public._compute_warmup_task_score(details, p)`); Warm-Ups ohne bewertete Schritte erzeugen keinen Taskscore.
+- **Warm-Up-Quote** je Check: recency-gewichtetes Mittel der letzten `N` Taskscores, eigene Stellschrauben `warmup_proficiency.window_size` (Default `3`), `warmup_proficiency.recency_decay` (Default `0.5`), `warmup_proficiency.retry_penalty` (Default `0.5`).
+- `public.get_user_warmup_proficiency()` liefert `overall`/`checks[]` (mit `lastTaskScore`)/`byLernbereich` wie die übrigen Quoten. Anzeige: Modulabschluss, Spalte Warm-Up der Übersicht.
+
+## Gleichwertigkeit der Modulquoten (entschieden 2026-12-14, noch nicht umgesetzt)
+
+Warm-Up, Training, Test, Recall und Feynman haben je eine Quote nach demselben Muster (Taskscore je Durchgang, recency-gewichtetes Fenster). Sie sollen **gleichwertig und gleichartig** behandelt werden, auch in einer Check-Quote bzw. einem Check-Fortschritt. Wie diese zusammengesetzt und gezeigt wird, entscheidet die Diskussion zu Meine Checks (`lernformate.md`). Bis dahin ist die „Check-Quote“ in Feed, Dashboard und Kompositionen weiter die Trainings-Quote.

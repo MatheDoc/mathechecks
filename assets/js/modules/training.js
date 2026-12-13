@@ -17,14 +17,13 @@ import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-ohne-flashcards";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261213-ohne-flashcards";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-ohne-formate";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
-import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
-import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261213-ohne-flashcards";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
+import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261214-abschluss";
+import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261214-abschluss";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
 
 const TR_BEISPIEL_CACHE = new Map();
 
@@ -1178,14 +1177,6 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     onTaskIndexChange = null,
     readPersistedState = true,
     onTaskCompleted = null,
-    // Player (lernen.js): onReady(rates, task) meldet „abschließbar“ mit Quoten (nur mit Konto) und
-    // Teilaufgaben-Ergebnis; onFreeComplete ersetzt das Abschluss-Popup.
-    onReady = null,
-    onFreeComplete = null,
-    // Player: Anteil gelöster oder aufgedeckter Teilaufgaben (0–1) für die Fortschrittsanzeige.
-    onProgress = null,
-    // Player: ohne Abschluss-Haken in der Karte; fertig ist die Aufgabe, wenn alles gelöst oder aufgedeckt ist.
-    freeComplete = true,
   } = options;
 
   const hasTasks = Array.isArray(sammlung) && sammlung.length > 0;
@@ -1223,47 +1214,39 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     taskIndex,
   }));
 
-  let freeCompleteControl = null;
-  let freeCompleteReady = false;
+  // Abschluss (ui/modul-abschluss.js): Ist jede Teilaufgabe gelöst oder aufgedeckt, wird „Prüfen“ zu
+  // „Zum Abschluss“. Quoten vorher/nachher nur mit Konto (latestRates); ohne Konto rechnet die Karte den
+  // Taskscore selbst aus den Feldzuständen (latestTask).
+  let abschlussBereit = false;
   let latestRates = null;
-  // Ergebnis der Aufgabe für den Player (auch ohne Konto): selbst gelöste und aufgedeckte Teilaufgaben.
   let latestTask = null;
 
-  const attachFreeCompleteControl = () => {
-    if (!freeComplete) return;
-    freeCompleteControl = attachFreeCompletionControl(viewportNode, {
-      cardSelector: ".check-card--training",
-      onComplete: () => {
-        void openFreeCompletionPopup();
-      },
-    });
-    if (freeCompleteControl) freeCompleteControl.setReady(freeCompleteReady);
+  const syncAbschlussKnopf = () => {
+    abschlussKnopf(cardNode, { bereit: abschlussBereit, onClick: () => zeigeAbschluss() });
   };
 
   const markFreeCompleteReady = () => {
-    freeCompleteReady = true;
-    if (freeCompleteControl) freeCompleteControl.setReady(true);
-    if (typeof onReady === "function") onReady(latestRates, latestTask);
+    abschlussBereit = true;
+    syncAbschlussKnopf();
   };
 
-  const openFreeCompletionPopup = async () => {
-    let rates = latestRates;
-    if (!rates) {
-      const proficiency = await getUserCheckProficiency();
-      const newRate = proficiency.ok ? extractCheckProficiencyRate(proficiency.data, checkId) : null;
-      rates = { previousRate: null, newRate };
-    }
-    if (typeof onFreeComplete === "function") {
-      onFreeComplete(rates);
-      return;
-    }
-    showTaskCompletionPopup({
-      mode: "training",
-      showQuote: true,
-      quoteUnchanged: Boolean(rates.quoteUnchanged),
-      previousRate: rates.previousRate,
-      newRate: rates.newRate,
-      runRate: rates.runRate ?? null,
+  const zeigeAbschluss = () => {
+    const rates = latestRates || {};
+    const task = latestTask || {};
+    const lauf = Number.isFinite(Number(rates.runRate)) && rates.runRate !== null
+      ? Number(rates.runRate)
+      : lokalerScore(task.questionFields);
+    zeigeModulAbschluss(cardNode, {
+      modul: "training",
+      check,
+      ergebnis: {
+        lauf,
+        vorher: rates.previousRate ?? null,
+        nachher: rates.newRate ?? null,
+        ungewertet: Boolean(rates.quoteUnchanged || task.solutionsRevealedGlobally),
+        aufgedeckt: (Number(task.revealedCount) || 0) > 0,
+      },
+      onWiederholen: () => reloadCurrentTask(),
     });
   };
 
@@ -1279,7 +1262,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     xpTracker.reset();
     latestRates = null;
     latestTask = null;
-    freeCompleteReady = false;
+    abschlussBereit = false;
     saveShuffleNonce(check.Lernbereich, checkId, shuffleNonce);
     if (typeof onTaskIndexChange === "function") {
       onTaskIndexChange(taskIndex);
@@ -1287,9 +1270,9 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
     const nextCard = renderCurrentCard(false);
     cardNode.replaceWith(nextCard);
     cardNode = nextCard;
+    syncAbschlussKnopf();
     updateCheckRateBadge(cardNode.querySelector(".check-card__rate-badge"), displayedRate);
     finalizeTaskRender(viewportNode);
-    attachFreeCompleteControl();
     viewportNode.dispatchEvent(new CustomEvent("training:task-reloaded", { bubbles: true }));
   };
 
@@ -1331,10 +1314,6 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
       // je Teilfrage die Feldzustände { attempts, revealed, correct } (Taskscore ohne Konto, quoten.md)
       questionFields: Array.isArray(progressDetail.questionFields) ? progressDetail.questionFields : [],
     };
-    if (typeof onProgress === "function") {
-      const total = Number(progressDetail.totalCount) || 0;
-      onProgress(total ? (Number(progressDetail.checkedCount) || 0) / total : (isComplete ? 1 : 0));
-    }
     xpTracker.handle(event.detail, { initial: !initialProgressSeen });
 
     if (!initialProgressSeen) {
@@ -1391,7 +1370,7 @@ function createBrowseTaskCardNode(check, sammlung, options = {}) {
 
   cardNode = renderCurrentCard();
   viewportNode.appendChild(cardNode);
-  attachFreeCompleteControl();
+  syncAbschlussKnopf();
   return viewportNode;
 }
 
@@ -1460,33 +1439,6 @@ async function recordCompletedTrainingTask(lernbereich, { checkId: completedChec
   const newRate = after.ok ? extractCheckProficiencyRate(after.data, completedCheckId) : null;
   const runRate = after.ok ? extractCheckLastTaskScore(after.data, completedCheckId) : null;
   return { previousRate, newRate, runRate };
-}
-
-// Eine Trainingskarte für einen einzelnen Check (Player, Format „Check lernen“, lernen.js).
-// Zufällige Aufgabe, kein gespeicherter Bearbeitungsstand; Wertung und Gutschrift wie im Modul.
-export async function renderTrainingCardForCheck(host, check, { onReady = null, onFreeComplete = null, onProgress = null, contextKey = "free", freeComplete = true } = {}) {
-  if (!host || !check) return null;
-  const sammlung = await getAufgabenSammlung(check.Sammlung, {
-    gebiet: check.Gebiet,
-    lernbereich: check.Lernbereich,
-  });
-  const totalTaskCount = Array.isArray(sammlung) ? sammlung.length : 0;
-  const node = createBrowseTaskCardNode(check, sammlung, {
-    initialTaskIndex: pickRandomTaskIndex(-1, totalTaskCount),
-    readPersistedState: false,
-    onTaskCompleted: (payload) => recordCompletedTrainingTask(check.Lernbereich || "", payload, contextKey),
-    onReady,
-    onFreeComplete,
-    onProgress,
-    freeComplete,
-  });
-  host.replaceChildren(node);
-  getUserCheckProficiency().then((proficiency) => {
-    if (!proficiency.ok) return;
-    updateCheckRateBadge(node.querySelector(".check-card__rate-badge"), extractCheckProficiencyRate(proficiency.data, getCheckId(check)));
-  });
-  finalizeTaskRender(host);
-  return node;
 }
 
 export async function initTrainingModule({

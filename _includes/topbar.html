@@ -1,6 +1,5 @@
 {% assign show_lb_switch = false %}
 {% if page.module_key %}{% assign show_lb_switch = true %}{% endif %}
-{% comment %} Player (lernen.html): nur Logo, Stufe und Menü {% endcomment %}
 {% if page.hide_lb_switch %}{% assign show_lb_switch = false %}{% endif %}
 {% if include.show_lb_switch or page.show_lb_switch %}{% assign show_lb_switch = true %}{% endif %}
 {% assign header_context = page.page_context | default: "" %}
