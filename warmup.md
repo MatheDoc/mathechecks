@@ -7,7 +7,7 @@ nav: dashboard
 body_class: page-module
 noindex: true
 published: true
-page_css: /assets/css/warmup.css?v=20261212-fuss6
+page_css: /assets/css/warmup.css?v=20261213-aufraeumen
 permalink: /warmup.html
 ---
 {% comment %}

@@ -15,6 +15,7 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-fy-ki";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
 
@@ -797,7 +798,6 @@ function renderCard(entry, aiAccess = null) {
         </div>
         </div>
         <div class="check-card__fuss">
-          <button class="knopf knopf--still" type="button" data-fy-ki-copy title="Auftrag für einen KI-Chat deiner Wahl in die Zwischenablage kopieren"><span class="nur-breit">Auftrag für eigene KI kopieren</span><span class="nur-schmal">Auftrag kopieren</span></button>
           <span class="check-card__fuss-status" data-fy-status role="status"></span>
           ${evaluationBlocked ? `<template data-fy-gate>${renderAiEvaluationGateMarkup(aiAccess)}</template>` : ""}
           <button class="knopf knopf--haupt" type="button" data-fy-run-evaluation${evaluationBlocked ? " disabled" : ""}>Auswerten</button>
@@ -840,14 +840,10 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     const gateHtml = card.querySelector("template[data-fy-gate]")?.innerHTML || "";
 
     // Ein Hinweis zur Zeit im Fuß; ohne KI-Zugang steht dort der Anmelde- bzw. Limit-Hinweis.
-    let statusTimer = null;
-    function setStatus(text = "", { kurz = false } = {}) {
+    function setStatus(text = "") {
       if (!statusEl) return;
-      window.clearTimeout(statusTimer);
       if (text) statusEl.textContent = text;
       else statusEl.innerHTML = gateHtml;
-      // Kurze Meldungen (Kopieren) weichen nach ein paar Sekunden wieder dem Grundhinweis
-      if (text && kurz) statusTimer = window.setTimeout(() => setStatus(""), 4000);
     }
 
     let freeCompletionControl = null;
@@ -1189,24 +1185,13 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
 
     section?.addEventListener("feynman:reset-request", resetFeynmanCard);
 
-    // Die Feynman-Aktivität ist selbst der KI-Lernpartner. Ersatz für eigene KI (z. B. ohne Konto):
-    // Auftrag kopieren, links im Kartenfuß.
-    const kiCopy = card.querySelector("[data-fy-ki-copy]");
-    if (kiCopy && check) {
-      kiCopy.addEventListener("click", async () => {
-        kiCopy.disabled = true;
-        setStatus("Auftrag wird erstellt …");
-        try {
-          await navigator.clipboard.writeText(buildKiAgentPrompt(check, await fetchBeispielHtml(check)));
-          setStatus("Kopiert. In einen KI-Chat einfügen.", { kurz: true });
-        } catch {
-          setStatus("Kopieren hat nicht geklappt.", { kurz: true });
-        } finally {
-          kiCopy.disabled = false;
-        }
+    // Die Feynman-Aktivität ist selbst der KI-Lernpartner. Ersatz für eine eigene KI (z. B. ohne Konto):
+    // Auftrag über die Werkzeugleiste (Werkzeug „KI-Hilfe“), wie im Training.
+    if (check) {
+      registerKiPrompt(checkId, {
+        intro: "Mit diesem Auftrag wird ein KI-Chat deiner Wahl zum Lernpartner nach der Feynman-Methode: Du erklärst ihm das Thema, er fragt nach und zeigt dir, was in deiner Erklärung noch fehlt.",
+        build: async () => buildKiAgentPrompt(check, await fetchBeispielHtml(check)),
       });
-    } else {
-      kiCopy?.remove();
     }
 
     setStatus("");

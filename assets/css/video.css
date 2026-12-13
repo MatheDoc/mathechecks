@@ -43,9 +43,7 @@
     border-radius: 18px;
     overflow: hidden;
     background: var(--vid-screen-bg);
-    box-shadow:
-        0 0 0 1px rgba(255, 255, 255, .07),
-        0 28px 70px -24px rgba(var(--vid-accent-rgb), .6);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07);
     isolation: isolate;
 }
 

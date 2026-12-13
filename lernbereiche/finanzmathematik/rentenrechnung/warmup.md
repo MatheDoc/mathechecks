@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: rentenrechnung
 gebiet: finanzmathematik
-page_css: /assets/css/warmup.css?v=20261212-fuss6
+page_css: /assets/css/warmup.css?v=20261213-aufraeumen
 permalink: /lernbereiche/finanzmathematik/rentenrechnung/warmup.html
 ---
 

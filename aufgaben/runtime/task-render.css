@@ -1,56 +1,7 @@
-/* Shared task rendering styles for preview and training runtime cards. */
-
-/* Preview scope */
-.task {
-    --qa-item-accent: #4c9aff;
-    --qa-item-text: #3d4452;
-    --qa-item-bg:
-        radial-gradient(circle at 16% 18%, color-mix(in srgb, var(--qa-item-accent) 8%, transparent), transparent 46%),
-        linear-gradient(180deg, #f7faff 0%, #e8f0fb 100%);
-    --qa-item-border: #d3ddea;
-    --qa-item-counter-border: #cdd7e8;
-    --qa-item-counter-bg: linear-gradient(180deg, #ffffff 0%, #f1f6fd 100%);
-    --qa-item-counter-text: #2f3a4c;
-    --qa-item-shadow: 0 1px 2px rgba(20, 25, 40, 0.05);
-    background: #fff;
-    border: 1px solid #dfe5f1;
-    border-radius: 12px;
-    padding: 14px;
-    box-shadow: 0 1px 2px rgba(20, 25, 40, 0.04);
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.task h2 {
-    margin: 0 0 10px;
-    font-size: 18px;
-}
-
-.task .intro {
-    margin-bottom: 10px;
-    color: #3d4452;
-    line-height: 1.6;
-    min-width: 0;
-    width: 100%;
-}
-
-.task .task-intro-column {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-    min-width: 0;
-}
-
-.task .intro .js-plotly-plot,
-.task .intro .plotly,
-.task .intro .plot-container,
-.task .intro .svg-container {
-    width: 100% !important;
-    max-width: 100% !important;
-}
+/* Aufgaben-Darstellung in Trainings- und Feynman-Karten (.check-card__runtime-task) und Warm-Up-Feldern (.feld-bereich). */
 
 /* Einzelnes Baumdiagramm (visual baum): begrenzte Breite, mittig */
-:is(.task, .check-card__runtime-task) .baum-einzeln {
+.check-card__runtime-task .baum-einzeln {
     max-width: 560px;
     margin-inline: auto;
 }
@@ -76,9 +27,6 @@
     color: var(--text);
 }
 
-.task .intro mjx-container[display="true"],
-.task .frage mjx-container[display="true"],
-.task .answer-preview mjx-container[display="true"],
 .check-card__runtime-task .intro mjx-container[display="true"],
 .check-card__runtime-task .frage mjx-container[display="true"],
 .check-card__runtime-task .answer-preview mjx-container[display="true"] {
@@ -96,116 +44,48 @@
     touch-action: pan-y !important;
 }
 
-/* Tabellenstil „Linien“ wie global (shared.css); hier zusätzlich für die Vorschau ohne shared.css */
-.task table,
+/* Tabellen: Stil „Linien“, Rahmen, Zellen und Vier-Felder-Tafel global (shared.css, table und .table-scroll).
+   Hier nur, was Aufgaben-Tabellen anders machen. */
 .check-card__runtime-task table {
-    --task-table-bg: transparent;
-    --task-table-border: #dfe5f1;
-    --task-table-head-line: rgba(31, 36, 48, 0.3);
-    --task-table-border-strong: rgba(31, 36, 48, 0.55);
-    --task-table-text: #3d4452;
-    --task-table-heading: #1f2430;
-    --task-table-cell-padding: 10px 12px;
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: var(--task-table-bg);
-    border: 1px solid var(--task-table-border);
-    border-radius: 10px;
-    color: var(--task-table-text);
-    margin: 16px 0 20px;
     overflow: hidden;
 }
 
-/* Auf der Plattform: Tokens wie die globalen Tabellen (shared.css). */
-.check-card__runtime-task table {
-    --task-table-border: var(--border, #dfe5f1);
-    --task-table-head-line: color-mix(in srgb, var(--text, #1a1a2e) 30%, transparent);
-    --task-table-border-strong: color-mix(in srgb, var(--text, #1a1a2e) 55%, transparent);
-    --task-table-text: var(--text-body, #3d4452);
-    --task-table-heading: var(--text, #1a1a2e);
-}
-
-.task .table-scroll>table.vft-table,
-.check-card__runtime-task .table-scroll>table.vft-table {
-    --task-table-col-width: 6.5rem;
-}
-
-.task .table-scroll>table.vft-table>colgroup>col,
-.check-card__runtime-task .table-scroll>table.vft-table>colgroup>col {
-    width: var(--task-table-col-width, 6.5rem);
-}
-
 /* Datentabelle (visual "tabelle"): kurze Werte, schmale Spalten */
-.task .table-scroll>table.daten-tabelle,
 .check-card__runtime-task .table-scroll>table.daten-tabelle {
-    --task-table-col-width: 4rem;
+    --table-col-width: 4rem;
 }
 
 /* Tabelle mit Eingaben (visual.spec.felder): unten Platz, damit der Scrollbereich die Lösungsschilder
    der letzten Zeile nicht abschneidet; Spalten so breit wie ein Feld samt Zellrand */
-.task .table-scroll:has(.feld-host),
 .check-card__runtime-task .table-scroll:has(.feld-host) {
     padding-bottom: 12px;
 }
 
 /* Spaltenbreite bei Eingaben; Schilder dürfen über den Tabellenrand ragen (Zellen sind transparent) */
-.task .table-scroll>table:has(.feld-host),
 .check-card__runtime-task .table-scroll>table:has(.feld-host) {
-    --task-table-col-width: calc(var(--feld-breite, 106px) + 26px);
+    --table-col-width: calc(var(--feld-breite, 106px) + 26px);
     overflow: visible;
 }
 
 /* Breite Tabelle (spec.breit, z. B. Tilgungsplan): breitere Felder für Geldbeträge, gleich breite Spalten,
    nur die erste (z. B. Jahr) schmal */
-.task .table-scroll>table.daten-tabelle--breit,
 .check-card__runtime-task .table-scroll>table.daten-tabelle--breit {
     --feld-breite: 148px;
-    --task-table-cell-padding: 8px;
-    --task-table-col-width: calc(var(--feld-breite) + 18px);
+    --table-cell-padding: 8px;
+    --table-col-width: calc(var(--feld-breite) + 18px);
 }
 
-.task .table-scroll>table.daten-tabelle--breit>colgroup>col:first-child,
 .check-card__runtime-task .table-scroll>table.daten-tabelle--breit>colgroup>col:first-child {
     width: 4rem;
 }
 
-.task .table-scroll,
-.check-card__runtime-task .table-scroll {
-    display: block;
-    margin: 16px 0 20px;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-}
-
 /* Tabellen der Aufgaben: feste, gleiche Spaltenbreite (colgroup aus ensureEqualColumns), Tabelle so breit
-   wie ihre Spalten und mittig, nicht auf die volle Breite gestreckt */
-.task .table-scroll>table,
+   wie ihre Spalten und mittig (global .table-scroll>table) */
 .check-card__runtime-task .table-scroll>table {
-    --task-table-col-width: 7rem;
-    width: max-content;
     min-width: 0;
-    table-layout: fixed;
-    margin: 0 auto;
 }
 
-.task .table-scroll>table>colgroup>col,
-.check-card__runtime-task .table-scroll>table>colgroup>col {
-    width: var(--task-table-col-width, 7rem);
-}
-
-/* Werte brechen nicht um; Kopfzellen schon (z. B. lange Ergebnisnamen bei fester Spaltenbreite),
-   gegen die globale Regel .table-scroll th (shared.css) */
-.task .table-scroll td,
-.check-card__runtime-task .table-scroll td {
-    white-space: nowrap;
-}
-
-.task .table-scroll th,
+/* Werte brechen nicht um (global); Kopfzellen schon (z. B. lange Ergebnisnamen bei fester Spaltenbreite) */
 .check-card__runtime-task .table-scroll th,
 .page-skript-md .mod-content .check-card__runtime-task .table-scroll th {
     white-space: normal;
@@ -213,73 +93,6 @@
     hyphens: auto;
 }
 
-.task th,
-.task td,
-.check-card__runtime-task th,
-.check-card__runtime-task td {
-    padding: var(--task-table-cell-padding);
-    border-right: 1px solid var(--task-table-border);
-    border-bottom: 1px solid var(--task-table-border);
-    text-align: center;
-    vertical-align: middle;
-    color: var(--task-table-text);
-    background: var(--task-table-bg);
-}
-
-.task th mjx-container,
-.task td mjx-container,
-.check-card__runtime-task th mjx-container,
-.check-card__runtime-task td mjx-container {
-    display: inline-block;
-    max-width: 100%;
-    vertical-align: middle;
-}
-
-.task tr> :last-child,
-.check-card__runtime-task tr> :last-child {
-    border-right: 0;
-}
-
-.task thead th,
-.task tbody th,
-.check-card__runtime-task thead th,
-.check-card__runtime-task tbody th {
-    font-weight: 700;
-    color: var(--task-table-heading);
-}
-
-.task thead th,
-.check-card__runtime-task thead th {
-    border-bottom: 1.5px solid var(--task-table-head-line);
-}
-
-.task tbody tr:last-child>*,
-.check-card__runtime-task tbody tr:last-child>* {
-    border-bottom: 0;
-}
-
-.task .vft-table tbody>tr> :first-child,
-.check-card__runtime-task .vft-table tbody>tr> :first-child {
-    color: var(--task-table-heading);
-    font-weight: 700;
-}
-
-.task .vft-table thead th,
-.check-card__runtime-task .vft-table thead th {
-    border-bottom: 1px solid var(--task-table-border);
-}
-
-.task .vft-table tbody>tr:last-child>*,
-.check-card__runtime-task .vft-table tbody>tr:last-child>* {
-    border-top: 2px solid var(--task-table-border-strong);
-}
-
-.task .vft-table tr> :last-child,
-.check-card__runtime-task .vft-table tr> :last-child {
-    border-left: 2px solid var(--task-table-border-strong);
-}
-
-.task .intro ul,
 .check-card__runtime-task .intro ul,
 .page-skript-md .mod-content .check-card__runtime-task .intro ul {
     list-style: disc;
@@ -288,7 +101,6 @@
     list-style-position: outside;
 }
 
-.task .intro ol,
 .check-card__runtime-task .intro ol,
 .page-skript-md .mod-content .check-card__runtime-task .intro ol {
     list-style: decimal;
@@ -297,87 +109,17 @@
     list-style-position: outside;
 }
 
-.task .intro li,
 .check-card__runtime-task .intro li,
 .page-skript-md .mod-content .check-card__runtime-task .intro li {
     margin: 0.2em 0;
 }
 
-.task .qa-list {
-    margin: 0;
-    padding-left: 0;
-    display: grid;
-    gap: 10px;
-    list-style: none;
-    counter-reset: qa-counter;
-}
-
-.task .qa-item {
-    counter-increment: qa-counter;
-    position: relative;
-    color: var(--qa-item-text);
-    line-height: 1.55;
-    background: var(--qa-item-bg);
-    border: 1px solid var(--qa-item-border);
-    border-radius: 12px;
-    padding: 10px 10px 10px 42px;
-    box-shadow: var(--qa-item-shadow);
-    transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.task .qa-item li,
-.task .qa-item li::marker {
-    color: var(--qa-item-text);
-}
-
-.task .qa-item li+li {
-    margin-top: 12px;
-}
-
-.task .qa-item::before {
-    content: counter(qa-counter);
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    width: 22px;
-    height: 22px;
-    border-radius: 999px;
-    border: 1px solid var(--qa-item-counter-border);
-    background: var(--qa-item-counter-bg);
-    color: var(--qa-item-counter-text);
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Hover und bearbeitete Teilfrage: blasse Systemfarbe wie die gewählte Antwort im Test */
-.task .qa-item:hover {
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-    background: linear-gradient(color-mix(in srgb, var(--accent) 6%, transparent) 0 0), var(--qa-item-bg);
-}
-
-.task .qa-item:focus-within {
-    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
-}
-
-.task .frage {
-    margin-bottom: 6px;
-    color: #1f2430;
-    white-space: pre-line;
-}
-
-.task .answer-preview,
 .check-card__runtime-task .answer-preview {
     margin-bottom: 4px;
     line-height: 1.55;
 }
 
-.task .answer-preview,
 .check-card__runtime-task .answer-preview,
-.task .answer-preview-line,
 .check-card__runtime-task .answer-preview-line {
     display: flex;
     flex-wrap: wrap;
@@ -385,34 +127,25 @@
     gap: 6px;
 }
 
-.task .answer-preview:has(> .answer-preview-line),
 .check-card__runtime-task .answer-preview:has(> .answer-preview-line) {
     display: block;
 }
 
-.task .answer-preview-line + .answer-preview-line {
-    margin-top: 4px;
-}
-
-.task .answer-preview-line.answer-preview-line--spaced {
-    margin-top: 10px;
-}
-
 /* Auswahlfeld (Select2): Maße und Rand wie die Textfelder */
-:is(.task, .check-card__runtime-task) .answer-preview .answer-field-group--select2 {
+.check-card__runtime-task .answer-preview .answer-field-group--select2 {
     width: auto;
     max-width: 100%;
     min-width: 0;
 }
 
-:is(.task, .check-card__runtime-task) .answer-field-group--select2 .select2-container {
+.check-card__runtime-task .answer-field-group--select2 .select2-container {
     width: var(--mc-select-width, var(--mc-answer-field-width)) !important;
     max-width: 100%;
     min-width: var(--mc-answer-field-width);
     flex: 0 1 auto;
 }
 
-:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection {
+.check-card__runtime-task .answer-field-group .select2-container .select2-selection {
     display: flex;
     align-items: center;
     box-sizing: border-box;
@@ -423,7 +156,7 @@
     background: var(--feld-flaeche);
 }
 
-:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection__rendered {
+.check-card__runtime-task .answer-field-group .select2-container .select2-selection__rendered {
     flex: 1 1 auto;
     min-width: 0;
     padding: 6px 28px 6px 10px;
@@ -434,12 +167,12 @@
     overflow-wrap: anywhere;
 }
 
-:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection__arrow {
+.check-card__runtime-task .answer-field-group .select2-container .select2-selection__arrow {
     top: 0;
     height: 100%;
 }
 
-:is(.task, .check-card__runtime-task) .answer-field-group .select2-container .select2-selection__placeholder {
+.check-card__runtime-task .answer-field-group .select2-container .select2-selection__placeholder {
     color: var(--feld-platzhalter);
     font-size: .78rem;
     font-weight: 400;
@@ -469,78 +202,6 @@
 .select2-dropdown.mc-select2-dropdown .select2-results__option--highlighted {
     background: color-mix(in srgb, var(--mt-training-soft, var(--accent-soft, #eef2f8)) 60%, transparent);
     color: var(--text, #253043);
-}
-
-.task .task-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    min-height: 28px;
-}
-
-.task .task-toolbar__stats {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 1;
-    font-size: 11.5px;
-    color: #7a8498;
-}
-
-.task .task-toolbar__actions {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-}
-
-.task .task-toolbar-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: #8a94a8;
-    cursor: pointer;
-    padding: 0;
-    transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.task .task-toolbar-link {
-    text-decoration: none;
-}
-
-.task .task-toolbar-btn:hover {
-    background: #eef2f8;
-    border-color: #cfd6e4;
-    color: #253043;
-}
-
-.task .task-toolbar-btn i {
-    font-size: 14px;
-    line-height: 1;
-    pointer-events: none;
-}
-
-.task .task-feedback {
-    font-size: 12.5px;
-}
-
-.task .task-feedback.is-correct {
-    color: #1f6d2d;
-}
-
-.task .task-feedback.is-incorrect {
-    color: #b13636;
-}
-
-.task .task-feedback.is-neutral {
-    color: #5c6677;
 }
 
 /* Training runtime scope */
@@ -577,11 +238,28 @@ html.light .check-card__runtime-task {
     width: 100%;
 }
 
+.check-card__runtime-task .intro:empty {
+    display: none;
+}
+
 .check-card__runtime-task .task-intro-column {
     display: grid;
     align-content: start;
     gap: 10px;
     min-width: 0;
+    /* Einleitung und Darstellung auf einer Fläche (--akzent-flaeche, cards.css) */
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--akzent-flaeche);
+    box-sizing: border-box;
+}
+
+.check-card__runtime-task .task-intro-column > .intro:last-child {
+    margin-bottom: 0;
+}
+
+.check-card__runtime-task .task-intro-column:not(:has(> :not(:empty))) {
+    display: none;
 }
 
 .check-card__runtime-task .intro .js-plotly-plot,
@@ -720,22 +398,6 @@ html.light .check-card__runtime-task {
     pointer-events: none;
 }
 
-.check-card__runtime-task .task-feedback {
-    font-size: 0.78rem;
-}
-
-.check-card__runtime-task .task-feedback.is-correct {
-    color: var(--green);
-}
-
-.check-card__runtime-task .task-feedback.is-incorrect {
-    color: var(--rose);
-}
-
-.check-card__runtime-task .task-feedback.is-neutral {
-    color: var(--text-dim);
-}
-
 .check-card__runtime-task .solution {
     font-size: 0.78rem;
 }
@@ -764,7 +426,7 @@ html.light .check-card__runtime-task {
 }
 
 /* Feldbaustein: auch außerhalb der Aufgaben nutzbar über .feld-bereich (Warm-Up) */
-:is(.task, .check-card__runtime-task, .feld-bereich) {
+:is(.check-card__runtime-task, .feld-bereich) {
     --mc-answer-field-width: 104px;
     --mc-answer-field-radius: 8px;
     --feld-rand: var(--field-border, #cfd6e4);
@@ -776,7 +438,7 @@ html.light .check-card__runtime-task {
     --feld-tinte: var(--ink, #2f43c9);
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select, .answer-numopt-input) {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select, .answer-numopt-input) {
     box-sizing: border-box;
     min-width: 0;
     width: min(var(--mc-answer-field-width), 100%);
@@ -795,26 +457,26 @@ html.light .check-card__runtime-task {
     transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(textarea.answer-input, .answer-numopt-input) {
+:is(.check-card__runtime-task, .feld-bereich) :is(textarea.answer-input, .answer-numopt-input) {
     resize: none;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-select {
+:is(.check-card__runtime-task, .feld-bereich) .answer-select {
     cursor: pointer;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input):focus {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input):focus {
     border-color: color-mix(in srgb, var(--accent) 60%, var(--feld-rand));
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input)::placeholder {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input)::placeholder {
     color: var(--feld-platzhalter);
     opacity: .78;
 }
 
 /* Aufgabenfelder (data-answer-part): Tinte, eine feste Breite (5 Ziffern mit Komma; breite Tabellen setzen --feld-breite für Geldbeträge), Längeres läuft seitlich weiter */
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input) {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input) {
     /* rechts Platz für das Symbol im Feld (Mikrofon oder Auge) */
     width: var(--feld-breite, 106px);
     height: 42px;
@@ -830,34 +492,34 @@ html.light .check-card__runtime-task {
 }
 
 /* <input> zentriert die Zeile selbst (anders als <textarea>): Polster unten statt oben, sonst sitzt die Tinte zu tief */
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(input.answer-input[data-answer-part], [data-answer-part] input.answer-numopt-input) {
+:is(.check-card__runtime-task, .feld-bereich) :is(input.answer-input[data-answer-part], [data-answer-part] input.answer-numopt-input) {
     padding-top: 0;
     padding-bottom: 3px;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input)::placeholder {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input[data-answer-part], [data-answer-part] .answer-numopt-input)::placeholder {
     font: 400 .78rem/2.5 system-ui, sans-serif;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select).is-correct,
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-numopt-group.is-correct .answer-numopt-input,
-:is(.task, .check-card__runtime-task, .feld-bereich) .select2-container .select2-selection.is-correct {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select).is-correct,
+:is(.check-card__runtime-task, .feld-bereich) .answer-numopt-group.is-correct .answer-numopt-input,
+:is(.check-card__runtime-task, .feld-bereich) .select2-container .select2-selection.is-correct {
     border-color: var(--feld-richtig);
     background: color-mix(in srgb, var(--feld-richtig) 10%, var(--feld-flaeche));
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select).is-incorrect,
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-numopt-group.is-incorrect .answer-numopt-input,
-:is(.task, .check-card__runtime-task, .feld-bereich) .select2-container .select2-selection.is-incorrect {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-select).is-incorrect,
+:is(.check-card__runtime-task, .feld-bereich) .answer-numopt-group.is-incorrect .answer-numopt-input,
+:is(.check-card__runtime-task, .feld-bereich) .select2-container .select2-selection.is-incorrect {
     border-color: var(--feld-falsch);
     background: color-mix(in srgb, var(--feld-falsch) 10%, var(--feld-flaeche));
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input):read-only:focus {
+:is(.check-card__runtime-task, .feld-bereich) :is(.answer-input, .answer-numopt-input):read-only:focus {
     box-shadow: none;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -869,11 +531,11 @@ html.light .check-card__runtime-task {
 }
 
 /* Symbol im Feld je nach Zustand (data-feld-zustand): offen = Mikrofon, falsch = Auge, fertig = nichts */
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group:not([data-feld-zustand="offen"]) .speech-mic {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group:not([data-feld-zustand="offen"]) .speech-mic {
     visibility: hidden;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .feld-auge {
+:is(.check-card__runtime-task, .feld-bereich) .feld-auge {
     display: none;
     align-items: center;
     justify-content: center;
@@ -888,28 +550,28 @@ html.light .check-card__runtime-task {
     cursor: pointer;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .feld-auge:hover {
+:is(.check-card__runtime-task, .feld-bereich) .feld-auge:hover {
     background: color-mix(in srgb, var(--feld-falsch) 12%, transparent);
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group[data-feld-zustand="falsch"] > .feld-auge {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group[data-feld-zustand="falsch"] > .feld-auge {
     display: inline-flex;
 }
 
 /* Bei Textfeldern liegt das Auge im Feld, an der Stelle des Mikrofons */
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--input > .feld-auge {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--input > .feld-auge {
     position: absolute;
     right: 4px;
     top: 50%;
     transform: translateY(-50%);
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group[data-feld-zustand="fertig"] :is(.answer-input, .answer-numopt-input)::placeholder {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group[data-feld-zustand="fertig"] :is(.answer-input, .answer-numopt-input)::placeholder {
     color: transparent;
 }
 
 /* Lösungsschild: hängt über dem unteren Feldrand, die eigene Eingabe bleibt stehen */
-:is(.task, .check-card__runtime-task, .feld-bereich) .feld-loesung {
+:is(.check-card__runtime-task, .feld-bereich) .feld-loesung {
     position: absolute;
     /* höchstens so breit wie das Feld; Längeres bricht um und wächst nach unten */
     top: calc(100% - 9px);
@@ -930,37 +592,37 @@ html.light .check-card__runtime-task {
 }
 
 /* Auswahlfelder: lange Texte, Schild daher unter dem Feld im Fluss statt darüber */
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--select2:has(> .feld-loesung) {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--select2:has(> .feld-loesung) {
     flex-direction: column;
     align-items: flex-start;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--select2 > .feld-loesung {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--select2 > .feld-loesung {
     position: static;
     max-width: calc(var(--mc-select-width, var(--mc-answer-field-width)) + 12px);
     margin: -9px -6px 0;
 }
 
 /* Teilweise richtig (Recall, Feynman): gelber Kasten, Auge wie bei falsch */
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-input.is-partial {
+:is(.check-card__runtime-task, .feld-bereich) .answer-input.is-partial {
     border-color: var(--feld-teilweise);
     background: color-mix(in srgb, var(--feld-teilweise) 10%, var(--feld-flaeche));
 }
 
 /* Freitext in Tinte (Recall, Feynman): volle Breite, wächst mit, Lösungsschild unter dem Feld im Fluss */
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--text {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--text {
     display: flex;
     width: 100%;
     white-space: normal;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--text > .speech-input-wrap {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--text > .speech-input-wrap {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) textarea.answer-input[data-answer-text] {
+:is(.check-card__runtime-task, .feld-bereich) textarea.answer-input[data-answer-text] {
     display: block;
     width: 100%;
     min-height: 44px;
@@ -974,18 +636,18 @@ html.light .check-card__runtime-task {
     overflow: hidden;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) textarea.answer-input[data-answer-text]::placeholder {
+:is(.check-card__runtime-task, .feld-bereich) textarea.answer-input[data-answer-text]::placeholder {
     font: 400 .85rem/2.3 system-ui, sans-serif;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--text > .feld-auge {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--text > .feld-auge {
     position: absolute;
     top: 9px;
     right: 6px;
 }
 
 /* Rückmeldung der KI unter einem Freitextfeld: Höhe reserviert, die Auswertung verschiebt nichts */
-:is(.task, .check-card__runtime-task, .feld-bereich) .feld-rueckmeldung {
+:is(.check-card__runtime-task, .feld-bereich) .feld-rueckmeldung {
     min-height: 1.4em;
     margin: 0;
     padding-left: 12px;
@@ -995,16 +657,16 @@ html.light .check-card__runtime-task {
     white-space: normal;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .feld-rueckmeldung.is-correct { color: var(--feld-richtig); }
-:is(.task, .check-card__runtime-task, .feld-bereich) .feld-rueckmeldung.is-partial { color: var(--feld-teilweise); }
-:is(.task, .check-card__runtime-task, .feld-bereich) .feld-rueckmeldung.is-incorrect { color: var(--feld-falsch); }
+:is(.check-card__runtime-task, .feld-bereich) .feld-rueckmeldung.is-correct { color: var(--feld-richtig); }
+:is(.check-card__runtime-task, .feld-bereich) .feld-rueckmeldung.is-partial { color: var(--feld-teilweise); }
+:is(.check-card__runtime-task, .feld-bereich) .feld-rueckmeldung.is-incorrect { color: var(--feld-falsch); }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--text:has(> .feld-loesung) {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--text:has(> .feld-loesung) {
     flex-direction: column;
     align-items: flex-start;
 }
 
-:is(.task, .check-card__runtime-task, .feld-bereich) .answer-field-group--text > .feld-loesung {
+:is(.check-card__runtime-task, .feld-bereich) .answer-field-group--text > .feld-loesung {
     position: static;
     max-width: calc(100% - 12px);
     margin: -9px 0 0 12px;
@@ -1012,14 +674,14 @@ html.light .check-card__runtime-task {
 }
 
 /* Zahl oder „existiert nicht“ (NUMERICAL_OPT, INTERVAL_BOUND) */
-:is(.task, .check-card__runtime-task) .answer-numopt-group {
+.check-card__runtime-task .answer-numopt-group {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     vertical-align: middle;
 }
 
-:is(.task, .check-card__runtime-task) .answer-numopt-label {
+.check-card__runtime-task .answer-numopt-label {
     display: inline-flex;
     align-items: center;
     gap: 3px;
@@ -1030,29 +692,29 @@ html.light .check-card__runtime-task {
     white-space: nowrap;
 }
 
-:is(.task, .check-card__runtime-task) .answer-numopt-none {
+.check-card__runtime-task .answer-numopt-none {
     cursor: pointer;
 }
 
-:is(.task, .check-card__runtime-task) .answer-numopt-input:disabled {
+.check-card__runtime-task .answer-numopt-input:disabled {
     opacity: .45;
 }
 
-:is(.task, .check-card__runtime-task) .answer-numopt-group:is(.is-correct, .is-incorrect) .answer-numopt-input:disabled {
+.check-card__runtime-task .answer-numopt-group:is(.is-correct, .is-incorrect) .answer-numopt-input:disabled {
     opacity: 1;
 }
 
-:is(.task, .check-card__runtime-task) .answer-numopt-group.is-correct .answer-numopt-label {
+.check-card__runtime-task .answer-numopt-group.is-correct .answer-numopt-label {
     color: var(--feld-richtig);
 }
 
-:is(.task, .check-card__runtime-task) .answer-numopt-group.is-incorrect .answer-numopt-label {
+.check-card__runtime-task .answer-numopt-group.is-incorrect .answer-numopt-label {
     color: var(--feld-falsch);
 }
 
 /* Eingabe in einer Darstellung (visual.spec.felder) */
-:is(.task, .check-card__runtime-task) .feld-host,
-:is(.task, .check-card__runtime-task) .answer-preview.answer-preview--feld {
+.check-card__runtime-task .feld-host,
+.check-card__runtime-task .answer-preview.answer-preview--feld {
     display: inline-flex;
     margin: 0;
     vertical-align: middle;
@@ -1061,7 +723,7 @@ html.light .check-card__runtime-task {
 /* Antwort als Matrix (matrix_eingabe im Generator): Felder zeilenweise in runden Klammern.
    Alle Felder gleich breit, daher stehen die Spalten ohne Raster untereinander. Der Zeilenabstand
    lässt Platz für das Lösungsschild unter einem Feld. */
-:is(.task, .check-card__runtime-task) .matrix-eingabe {
+.check-card__runtime-task .matrix-eingabe {
     position: relative;
     display: inline-flex;
     flex-direction: column;
@@ -1071,18 +733,18 @@ html.light .check-card__runtime-task {
     vertical-align: middle;
 }
 
-:is(.task, .check-card__runtime-task) .matrix-zeile {
+.check-card__runtime-task .matrix-zeile {
     display: flex;
     gap: 8px;
 }
 
 /* Leere Kästchen in Klammern erklären sich selbst; „Antwort“ in jeder Zelle wäre Rauschen */
-:is(.task, .check-card__runtime-task) .matrix-eingabe .answer-input::placeholder {
+.check-card__runtime-task .matrix-eingabe .answer-input::placeholder {
     color: transparent;
 }
 
-:is(.task, .check-card__runtime-task) .matrix-eingabe::before,
-:is(.task, .check-card__runtime-task) .matrix-eingabe::after {
+.check-card__runtime-task .matrix-eingabe::before,
+.check-card__runtime-task .matrix-eingabe::after {
     content: "";
     position: absolute;
     top: 0;
@@ -1091,13 +753,13 @@ html.light .check-card__runtime-task {
     border: 1.5px solid currentColor;
 }
 
-:is(.task, .check-card__runtime-task) .matrix-eingabe::before {
+.check-card__runtime-task .matrix-eingabe::before {
     left: 0;
     border-right: 0;
     border-radius: 10px 0 0 10px / 50% 0 0 50%;
 }
 
-:is(.task, .check-card__runtime-task) .matrix-eingabe::after {
+.check-card__runtime-task .matrix-eingabe::after {
     right: 0;
     border-left: 0;
     border-radius: 0 10px 10px 0 / 0 50% 50% 0;
@@ -1115,17 +777,13 @@ html.light .check-card__runtime-task {
     }
 }
 
-/* ═══ Prüfzeile: Inhalt des Kartenfußes (.check-card__fuss, cards.css); in der Vorschau unter der Aufgabe.
+/* ═══ Prüfzeile: Inhalt des Kartenfußes (.check-card__fuss, cards.css).
    Fester Platz, nur Inhalt und Zustand wechseln. ═══ */
 .task-actions {
     display: flex;
     align-items: center;
     gap: 12px;
     min-height: 40px;
-}
-
-.task > .task-actions {
-    margin-top: 12px;
 }
 
 /* Knöpfe der Prüfzeile: Baustein .knopf (assets/css/knopf.css) */
@@ -1136,47 +794,6 @@ html.light .check-card__runtime-task {
     text-align: right;
     font-size: .85rem;
     color: var(--text-dim, #5c6677);
-}
-
-/* Vorschau (aufgaben/preview): Fensterbreite */
-@media (min-width: 1080px) {
-    .task {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        column-gap: 16px;
-        row-gap: 10px;
-        align-items: start;
-    }
-
-    .task .task-toolbar,
-    .task h2,
-    .task .task-actions {
-        grid-column: 1 / -1;
-    }
-
-    .task:not(:has(> .qa-list)) .task-intro-column {
-        grid-column: 1 / -1;
-    }
-
-    .task .task-intro-column {
-        grid-column: 1;
-        grid-row: 2;
-        margin-bottom: 0;
-        min-width: 0;
-    }
-
-    .task .qa-list {
-        grid-column: 2;
-        grid-row: 2;
-        min-width: 0;
-        align-self: start;
-    }
-
-    /* Eingaben in der Darstellung (task-render.js): einspaltig, Teilaufgaben unter der Darstellung */
-    .task.task--felder > :is(.task-intro-column, .qa-list) {
-        grid-column: 1 / -1;
-        grid-row: auto;
-    }
 }
 
 /* Karten (Training, Feynman, Player): Breite des Kartenkörpers entscheidet, nicht die Fensterbreite,
@@ -1213,7 +830,13 @@ html.light .check-card__runtime-task {
         align-self: start;
     }
 
-    .check-card__runtime-task.task--felder > :is(.task-intro-column, .qa-list) {
+    /* Eingaben in der Darstellung: links mindestens die Hälfte und so breit wie die Darstellung
+       (--darstellung-breite, task-render.js), rechts die Teilfragen; passt das nicht, einspaltig */
+    .check-card__runtime-task.task--felder {
+        grid-template-columns: minmax(calc(50% - 8px), var(--darstellung-breite, 0px)) minmax(0, 1fr);
+    }
+
+    .check-card__runtime-task.task--gestapelt > :is(.task-intro-column, .qa-list) {
         grid-column: 1 / -1;
         grid-row: auto;
     }

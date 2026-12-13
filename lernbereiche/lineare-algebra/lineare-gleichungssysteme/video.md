@@ -9,7 +9,7 @@ module_key: video
 published: true
 lernbereich: lineare-gleichungssysteme
 gebiet: lineare-algebra
-page_css: /assets/css/video.css?v=20261130-buehne
+page_css: /assets/css/video.css?v=20261213-aufraeumen
 permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/video.html
 ---
 

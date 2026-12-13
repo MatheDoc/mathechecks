@@ -26,8 +26,7 @@ aufgaben/
 │   └── finanzmathematik/   # Generatoren für Finanzmathematik (shared.py: Formeln/Formatierung, szenarien.py: 20 Textszenarien)
 ├── exports/
 │   └── json/               # Ausgabeverzeichnis (gebiet/lernbereich/sammlung.json)
-├── preview/                # Lokale HTML-Vorschau der erzeugten Aufgaben
-├── runtime/                # JS-Rendering für Website und Vorschau (task-render.js, task-visuals.js)
+├── runtime/                # JS-Rendering für die Website (task-render.js, task-visuals.js)
 └── tools/
     └── validate_binomial_semantics.py
 ```
@@ -214,7 +213,7 @@ Beispiel:
 }
 ```
 
-Wenn `visual.spec` vorhanden ist, rendert `runtime/task-visuals.js` das Diagramm clientseitig, auf der Website wie in der Vorschau (`preview/`).
+Wenn `visual.spec` vorhanden ist, rendert `runtime/task-visuals.js` das Diagramm clientseitig auf der Website.
 
 ### Visuelle Spec-Typen (`visual.spec.type`)
 

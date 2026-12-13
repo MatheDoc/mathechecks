@@ -90,18 +90,6 @@
     line-height: 1.5;
 }
 
-.cw-goal__label {
-    flex: 0 0 auto;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--cw-accent-soft);
-    color: var(--cw-accent);
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
 .cw-page__head {
     display: flex;
     flex-wrap: wrap;
@@ -323,13 +311,12 @@
 .cw-after {
     padding: 10px 14px;
     border-radius: 12px;
-    background: color-mix(in srgb, var(--cw-accent-soft) 70%, transparent);
+    background: var(--akzent-flaeche);
     font-size: 0.93rem;
     line-height: 1.6;
     color: var(--text-body);
     animation: cwFadeIn 220ms ease;
 }
-
 
 /* Aufdecken an Ort und Stelle (buildRevealStep): Platzhalter in der Größe des Inhalts */
 .cw-verdeckt {

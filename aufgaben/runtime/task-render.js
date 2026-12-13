@@ -516,6 +516,36 @@ function wrapTablesForHorizontalScroll(root) {
     });
 }
 
+// Eingaben in der Darstellung (task--felder): zweispaltig, solange neben der Darstellung (natürliche Breite
+// der Tabelle bzw. des Baums, unabhängig vom Layout) noch FRAGEN_MIN_BREITE für die Teilfragen bleibt;
+// sonst einspaltig (task--gestapelt). Maße der linken Spalte: task-render.css.
+const FRAGEN_MIN_BREITE = 300;
+const SPALTEN_ABSTAND = 16;
+const DARSTELLUNG_POLSTER = 28;
+
+function beobachteDarstellungsbreite(wrapper, introColumn) {
+    if (typeof ResizeObserver !== "function") return;
+    let warEingehaengt = false;
+    const observer = new ResizeObserver(() => {
+        // Erst nach dem Einhängen messen; ist die Aufgabe danach wieder entfernt (neue Aufgabe), abmelden
+        if (!wrapper.isConnected) {
+            if (warEingehaengt) observer.disconnect();
+            return;
+        }
+        warEingehaengt = true;
+        if (!wrapper.clientWidth) return;
+        let breite = 0;
+        introColumn.querySelectorAll(".table-scroll > table, .ab-baum").forEach((el) => {
+            breite = Math.max(breite, el.offsetWidth);
+        });
+        if (!breite) return;
+        const links = breite + DARSTELLUNG_POLSTER;
+        wrapper.style.setProperty("--darstellung-breite", `${links}px`);
+        wrapper.classList.toggle("task--gestapelt", wrapper.clientWidth - SPALTEN_ABSTAND - links < FRAGEN_MIN_BREITE);
+    });
+    observer.observe(wrapper);
+}
+
 export function renderTask(task, options = {}) {
     const {
         index = 0,
@@ -583,8 +613,9 @@ export function renderTask(task, options = {}) {
             if (host && Number.isInteger(answerIndex)) feldHosts.set(answerIndex, host);
         });
     }
-    // Darstellung mit Eingaben braucht die volle Breite: einspaltig, Teilaufgaben darunter.
+    // Darstellung mit Eingaben: linke Spalte so breit wie die Darstellung, sonst einspaltig.
     wrapper.classList.toggle("task--felder", feldHosts.size > 0);
+    if (feldHosts.size > 0) beobachteDarstellungsbreite(wrapper, introColumn);
 
     const qaList = document.createElement("ol");
     qaList.className = "qa-list";

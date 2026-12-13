@@ -28,7 +28,6 @@ const MODULE_LOCKS = {
   flashcards: WITHOUT_HELP("Bei den Flashcards"),
   feynman: {
     tipps: "In Feynman erklärst du selbst, ohne Tipps",
-    ki: "Feynman ist selbst der KI-Lernpartner",
   },
 };
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);

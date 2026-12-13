@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: quadratische-funktionen
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261212-fuss6
+page_css: /assets/css/warmup.css?v=20261213-aufraeumen
 permalink: /lernbereiche/analysis/quadratische-funktionen/warmup.html
 ---
 

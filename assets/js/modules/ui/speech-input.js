@@ -699,6 +699,3 @@ export function enhanceSpeechInputs(root, selector) {
 }
 
 export { parseGermanNumberPhrase, parseGermanCardinalWord };
-
-/** Whether the browser supports speech recognition. */
-export const speechInputSupported = SUPPORTED;

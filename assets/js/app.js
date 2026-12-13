@@ -1,6 +1,6 @@
-import { initTrainingModule } from "./modules/training.js?v=20261212-auftrag";
+import { initTrainingModule } from "./modules/training.js?v=20261213-spalten";
 import { initRecallModule } from "./modules/recall.js?v=20261212-feinschliff";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261212-feinschliff";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261213-fy-ki";
 import { initTestModule } from "./modules/test.js?v=20261212-feinschliff";
 import { initFlashcardsModule } from "./modules/flashcards.js?v=20261212-auftrag";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261212-fuss4";
@@ -10,8 +10,8 @@ import { initStartModule } from "./modules/start.js?v=20261206-kein-haken";
 import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261207-player";
 import { initWarmupModule } from "./modules/warmup.js?v=20261212-feinschliff";
 import { initVideoModule } from "./modules/video.js?v=20261207-player";
-import "./modules/ui/tool-panel.js?v=20261212-fuss4"; // Werkzeugleiste aller Modulseiten
-import { initLernenModule } from "./modules/lernen.js?v=20261212-feinschliff";
+import "./modules/ui/tool-panel.js?v=20261213-fy-ki"; // Werkzeugleiste aller Modulseiten
+import { initLernenModule } from "./modules/lernen.js?v=20261213-spalten";
 import { initFeedActivityGuard } from "./modules/ui/feed-activity-guard.js?v=20260516-feed-dialog-polish";
 import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20260925-session-scope";
 

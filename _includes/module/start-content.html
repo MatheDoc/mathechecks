@@ -86,7 +86,7 @@
 
         <div class="s-podcast__links">
             {% if sd.podcast.transcript_url and sd.podcast.transcript_url != "" %}
-            <a class="module-action-button module-action-button--start" href="{{ sd.podcast.transcript_url }}">Transkript öffnen</a>
+            <a class="knopf" href="{{ sd.podcast.transcript_url }}">Transkript öffnen</a>
             {% endif %}
             {% if sd.podcast.credit and sd.podcast.credit != "" %}
             <span class="s-podcast__credit">{{ sd.podcast.credit }}</span>
@@ -110,7 +110,7 @@
         {% endfor %}
         {% if vk_gebiet %}
         <a href="{{ '/lernbereiche/' | append: vk_gebiet | append: '/' | append: vk.slug | append: '/start.html' | relative_url }}"
-            class="s-vk-link module-action-button module-action-button--start">{{ vk.name }}</a>
+            class="s-vk-link knopf">{{ vk.name }}</a>
         {% else %}
         <span class="s-vk-extern">{{ vk.name }}</span>
         {% endif %}

@@ -421,11 +421,6 @@ export function goToDashboard() {
   window.location.replace("/dashboard.html");
 }
 
-export function navigateFromFeedContext(url) {
-  disableFeedActivityGuard();
-  window.location.assign(url);
-}
-
 export function attachFeedCardControls(section, { cardSelector, stepLabel = "Feed" } = {}) {
   const card = section?.querySelector?.(cardSelector || ".check-card");
   if (!section || !card) return null;

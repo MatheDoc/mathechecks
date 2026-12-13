@@ -9,7 +9,7 @@ module_key: video
 published: true
 lernbereich: marktgleichgewicht-grundlagen
 gebiet: analysis
-page_css: /assets/css/video.css?v=20261130-buehne
+page_css: /assets/css/video.css?v=20261213-aufraeumen
 permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/video.html
 ---
 

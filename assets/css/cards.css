@@ -15,9 +15,6 @@
     --dcc-accent: var(--text);
     --dcc-accent-soft: var(--surface-hi);
     --dcc-border: var(--border);
-    --dcc-surface-tint: var(--dcc-accent-soft);
-    --dcc-surface-tint-strong: color-mix(in srgb, var(--dcc-accent) 18%, var(--dcc-accent-soft));
-    --dcc-surface-shell: var(--surface);
     --dcc-radius: 24px;
     --dcc-header-body-pad-x: clamp(0px, 1vw, 14px);
     --dcc-header-pad-top: 0px;
@@ -25,12 +22,12 @@
     --dcc-header-action-size: 36px;
     --dcc-header-min-block-size: calc(var(--dcc-header-action-size) + var(--dcc-header-pad-top) + var(--dcc-header-pad-bottom));
     --dcc-shell-pad-x: 18px;
-    --dcc-shell-pad-top: 18px;
     --dcc-shell-pad-bottom: 18px;
     --dcc-inner-border: var(--border);
     --dcc-inner-surface: var(--card-surface-1);
-    --dcc-inner-surface-strong: var(--card-surface-1);
     --dcc-inner-shadow: none;
+    /* Hinterlegte Fläche in der Systemfarbe, ohne Rand: Warm-Up-Erklärung, Recall-Tipps, Einführung im Training */
+    --akzent-flaeche: color-mix(in srgb, var(--accent) 11.2%, transparent);
     width: 100%;
     box-sizing: border-box;
     border: 1px solid var(--dcc-border);
@@ -400,8 +397,6 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 18%, transparent);
 }
 
-/* Feynman: Ersatzweg „Auftrag für eigene KI kopieren“, bewusst unauffällig */
-
 /* Aufgabenwahl im Kartenkopf (createCardTaskChooser): Abzeichen als <summary> */
 .check-card__task-chooser .check-card__task-chip {
     list-style: none;
@@ -755,10 +750,6 @@
     box-shadow: var(--shadow-card, none), 0 0 0 2px color-mix(in srgb, var(--dcc-accent) 30%, transparent), 0 0 34px color-mix(in srgb, var(--dcc-accent) 18%, transparent);
 }
 
-.check-card--feed-active .self-check-actions {
-    display: none;
-}
-
 .check-card__actions-item--disabled,
 .check-card__actions-item--disabled:disabled {
     cursor: not-allowed;
@@ -772,10 +763,6 @@
 
 .check-card__actions-item--pending .check-card__actions-icon {
     animation: dcc-menu-action-pulse 900ms ease-in-out infinite;
-}
-
-.check-card__actions-item--icon-pulse .check-card__actions-icon {
-    animation: dcc-menu-action-pulse 760ms ease-in-out infinite;
 }
 
 .check-card__actions-item--success .check-card__actions-icon,
@@ -847,8 +834,7 @@
 @media (prefers-reduced-motion: reduce) {
     .feed-card-menu[data-feed-ready="true"] .feed-card-menu__svg,
     .feed-card-menu[data-feed-ready="true"] .feed-card-menu__icon::after,
-    .check-card__actions-item--pending .check-card__actions-icon,
-    .check-card__actions-item--icon-pulse .check-card__actions-icon {
+    .check-card__actions-item--pending .check-card__actions-icon {
         animation: none;
     }
 }
@@ -962,42 +948,26 @@
     --mt-start-rgb: var(--dcc-neutral-rgb);
     --mt-start-soft: var(--dcc-neutral-soft);
     --mt-start-border: var(--dcc-neutral-border);
-    --mt-warmup: var(--dcc-neutral);
-    --mt-warmup-rgb: var(--dcc-neutral-rgb);
-    --mt-warmup-soft: var(--dcc-neutral-soft);
-    --mt-warmup-border: var(--dcc-neutral-border);
     --mt-video: var(--dcc-neutral);
     --mt-video-rgb: var(--dcc-neutral-rgb);
     --mt-video-soft: var(--dcc-neutral-soft);
-    --mt-video-border: var(--dcc-neutral-border);
     --mt-kompetenzliste: var(--dcc-neutral);
-    --mt-kompetenzliste-rgb: var(--dcc-neutral-rgb);
     --mt-kompetenzliste-soft: var(--dcc-neutral-soft);
     --mt-kompetenzliste-border: var(--dcc-neutral-border);
     --mt-training: var(--dcc-neutral);
-    --mt-training-rgb: var(--dcc-neutral-rgb);
     --mt-training-soft: var(--dcc-neutral-soft);
-    --mt-training-border: var(--dcc-neutral-border);
     --mt-recall: var(--dcc-neutral);
     --mt-recall-rgb: var(--dcc-neutral-rgb);
     --mt-recall-soft: var(--dcc-neutral-soft);
-    --mt-recall-border: var(--dcc-neutral-border);
     --mt-feynman: var(--dcc-neutral);
     --mt-feynman-rgb: var(--dcc-neutral-rgb);
     --mt-feynman-soft: var(--dcc-neutral-soft);
-    --mt-feynman-border: var(--dcc-neutral-border);
     --mt-test: var(--dcc-neutral);
-    --mt-test-rgb: var(--dcc-neutral-rgb);
     --mt-test-soft: var(--dcc-neutral-soft);
-    --mt-test-border: var(--dcc-neutral-border);
     --mt-skript: var(--dcc-neutral);
-    --mt-skript-rgb: var(--dcc-neutral-rgb);
     --mt-skript-soft: var(--dcc-neutral-soft);
-    --mt-skript-border: var(--dcc-neutral-border);
     --mt-flashcards: var(--dcc-neutral);
-    --mt-flashcards-rgb: var(--dcc-neutral-rgb);
     --mt-flashcards-soft: var(--dcc-neutral-soft);
-    --mt-flashcards-border: var(--dcc-neutral-border);
 }
 
 html.light .check-card[data-session-scope="outside"] {
@@ -1017,15 +987,6 @@ html.light .check-card[data-session-scope="outside"] {
 
 .check-card__title--skript {
     color: var(--mt-skript, var(--green));
-}
-
-.check-card .bl-prompt {
-    font-size: .92rem;
-    color: var(--text-body);
-    line-height: 1.55;
-    margin-bottom: 14px;
-    font-weight: 500;
-    letter-spacing: 0;
 }
 
 .check-card__body {
@@ -1117,10 +1078,6 @@ html.light .check-card[data-session-scope="outside"] {
     flex-shrink: 0;
 }
 
-.nur-schmal {
-    display: none;
-}
-
 /* Schmale Karten: Statuszeile über den Knöpfen statt dazwischen; Feynman ohne Kreise im Kopf
    (der Titel hat Vorrang, die Farben stehen an den Feldern) */
 @media (max-width: 600px) {
@@ -1138,16 +1095,7 @@ html.light .check-card[data-session-scope="outside"] {
     .check-card__fuss > .knopf--haupt {
         margin-left: auto;
     }
-
-    .nur-breit {
-        display: none;
-    }
-
-    .nur-schmal {
-        display: inline;
-    }
 }
-
 
 /* Status in der Mitte des Fußes (Test, Recall …): füllt den Platz zwischen Neben- und Hauptknopf */
 .check-card__fuss-status {
@@ -1214,6 +1162,16 @@ html.light .check-card[data-session-scope="outside"] {
     padding-bottom: 0;
 }
 
+/* Abstand der Karte zum Rand ringsum gleich (--stage-gap): seitlich statt des Seitenrands, und kein
+   freigehaltener Scrollbalken der Seite (es scrollt nur die Karte); Bibliothek und Player (lernen.css) */
+.mod-main:has(.check-stage, .lernen-activity) {
+    scrollbar-gutter: auto;
+}
+
+.page-shell.w-work:has(.check-stage, .lernen-activity) {
+    padding-inline: var(--stage-gap, 12px);
+}
+
 .check-stage > .check-viewport-item[hidden] {
     display: none;
 }
@@ -1222,7 +1180,7 @@ html.light .check-card[data-session-scope="outside"] {
     height: var(--check-stage-height, calc(100dvh - 132px));
     min-height: 0;
     max-height: none;
-    padding: var(--stage-gap, 12px) 0 calc(var(--stage-actions-h, 0px) + 2 * var(--stage-gap, 12px));
+    padding: var(--stage-gap, 12px) 0 calc(var(--stage-actions-h, 0px) + var(--stage-gap, 12px));
     overflow: hidden;
     scrollbar-gutter: auto;
     align-items: stretch;

@@ -11,8 +11,8 @@ published: true
 noindex: true
 page_css: /assets/css/lernen.css?v=20261207-trend
 page_css_extra:
-  - /assets/css/warmup.css?v=20261212-fuss6
-  - /assets/css/video.css?v=20261130-buehne
+  - /assets/css/warmup.css?v=20261213-aufraeumen
+  - /assets/css/video.css?v=20261213-aufraeumen
 permalink: /lernen.html
 ---
 

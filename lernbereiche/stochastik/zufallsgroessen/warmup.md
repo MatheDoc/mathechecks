@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: zufallsgroessen
 gebiet: stochastik
-page_css: /assets/css/warmup.css?v=20261212-fuss6
+page_css: /assets/css/warmup.css?v=20261213-aufraeumen
 permalink: /lernbereiche/stochastik/zufallsgroessen/warmup.html
 ---
 

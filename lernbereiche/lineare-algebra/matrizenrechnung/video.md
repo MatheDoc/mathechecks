@@ -9,7 +9,7 @@ module_key: video
 published: true
 lernbereich: matrizenrechnung
 gebiet: lineare-algebra
-page_css: /assets/css/video.css?v=20261130-buehne
+page_css: /assets/css/video.css?v=20261213-aufraeumen
 permalink: /lernbereiche/lineare-algebra/matrizenrechnung/video.html
 ---
 

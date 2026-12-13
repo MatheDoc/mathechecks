@@ -17,10 +17,10 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { hasVideoForCheck, renderVideoCardForCheck } from "./video.js?v=20261207-player";
 import { hasWarmupForCheck, loadWarmupData, renderWarmupForCheck } from "./warmup.js?v=20261212-feinschliff";
-import { renderTrainingCardForCheck } from "./training.js?v=20261212-auftrag";
+import { renderTrainingCardForCheck } from "./training.js?v=20261213-spalten";
 import { hasRecallForCheck, renderRecallCardForCheck } from "./recall.js?v=20261212-feinschliff";
 import { renderTestCardForCheck } from "./test.js?v=20261212-feinschliff";
-import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261212-fuss4";
+import { buildTippsList, setToolCheck, setToolModule } from "./ui/tool-panel.js?v=20261213-fy-ki";
 
 const STORAGE_KEY = "mathechecks.lernen.v1";
 const COUNTDOWN_SECONDS = 8;

@@ -2,7 +2,7 @@
    .knopf          normal (Nebenaktion mit Rahmen, z. B. „Zurück“)
    .knopf--haupt   Hauptknopf (Prüfen, Weiter, Antworten …), eine Farbe für alle Module
    .knopf--still   Textknopf ohne Fläche (z. B. „Alle Lösungen zeigen“)
-   Eingebunden über shared.css und die Aufgaben-Vorschau (aufgaben/preview/styles.css). */
+   Eingebunden über shared.css. */
 
 .knopf {
     display: inline-flex;
@@ -20,6 +20,7 @@
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
 }
