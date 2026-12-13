@@ -1,5 +1,5 @@
 // Einheitliches Abschluss-Popup freier Aktivitäten (Bibliothek): Start, Warm-Up, Training, Test, Recall,
-// Feynman, Flashcards. Zeigt Quote bzw. Zusammenfassung, einziger Knopf „OK“; man bleibt auf der Seite.
+// Feynman. Zeigt Quote bzw. Zusammenfassung, einziger Knopf „OK“; man bleibt auf der Seite.
 // Übergänge zu anderen Aktivitäten regeln die Lernformate (docs/plattform/lernformate.md).
 // Spezifikation Quotendelta: docs/plattform/quoten.md.
 
@@ -82,7 +82,7 @@ function buildQuoteDelta(previousRate, newRate, { labelText = "Deine Quote für 
 /**
  * Zeigt das Abschluss-Popup.
  * @param {object} options
- * @param {("start"|"warmup"|"training"|"test"|"recall"|"feynman"|"flashcards")} options.mode
+ * @param {("start"|"warmup"|"training"|"test"|"recall"|"feynman")} options.mode
  * @param {boolean} options.showQuote   Quotendelta anzeigen.
  * @param {number|null} options.previousRate
  * @param {number|null} options.newRate

@@ -8,7 +8,7 @@ import {
   loadShuffleNonce,
   saveShuffleNonce,
 } from "../state/check-state-store.js?v=20261121-feed-simple";
-import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261121-feed-simple";
+import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261213-ohne-flashcards";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
 import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261213-spalten";
 import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261212-matrix";
@@ -17,14 +17,14 @@ import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-fy-ki";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261213-ohne-flashcards";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261213-ohne-flashcards";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
-import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
-import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261121-feed-simple";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
+import { recordUserActivity, getUserCheckProficiency, extractCheckProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
+import { createTrainingXpTracker } from "../platform/xp-awards.js?v=20261213-ohne-flashcards";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
 
 const TR_BEISPIEL_CACHE = new Map();
 

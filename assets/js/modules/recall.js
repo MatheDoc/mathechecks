@@ -1,16 +1,16 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { recordUserActivity, getUserRecallProficiency, extractRecallProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
-import { createRunXpTracker } from "../platform/xp-awards.js?v=20261121-feed-simple";
+import { recordUserActivity, getUserRecallProficiency, extractRecallProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
+import { createRunXpTracker } from "../platform/xp-awards.js?v=20261213-ohne-flashcards";
 import { getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261213-ohne-flashcards";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
 
 const RECALL_STATE_PREFIX = "recall-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

@@ -1,4 +1,4 @@
-import { completeSessionStart } from "../platform/progress-client.js?v=20261121-feed-simple";
+import { completeSessionStart } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
 
 export async function initStartModule({ lernbereich = "" } = {}) {
     const root = document.querySelector(".mod-start-content");

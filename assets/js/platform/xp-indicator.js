@@ -3,7 +3,7 @@
 import {
   XP_AWARDED_EVENT,
   getUserXpSummary,
-} from "./progress-client.js?v=20261121-feed-simple";
+} from "./progress-client.js?v=20261213-ohne-flashcards";
 
 const TYPE_LABELS = {
   feynman: "Feynman",

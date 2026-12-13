@@ -2,7 +2,7 @@
 
 Jeder Lernbereich besteht aus einem definierten Set an Seiten.
 
-Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `start`, `kompetenzliste`, `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`, `flashcards`.
+Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `start`, `kompetenzliste`, `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`.
 
 Die sechs Module von `video` bis `feynman` gibt es pro Check, in dieser didaktischen Reihenfolge. Training, Test, Recall und Feynman bilden zugleich die Kette, nach der der Feed empfiehlt (`docs/plattform/feed.md`); Video und Warm-Up sind optionale Einstiege ohne Feed.
 
@@ -26,9 +26,8 @@ Zusätzlich, nicht verlinkt:
 | **Recall** | Geführter Abruf der Kernideen eines Checks | Active Recall mit Selbstüberprüfung | Pro Check nach dem Test |
 | **Feynman** | Erklären einer Technik/eines Sachverhalts | Elaboration und tieferes Verständnis | Pro Check nach dem Recall |
 | **Skript** | Mathematische Inhalte | Einführen, Verstehen, Nachschlagen, Beispiele mit Fading | Zu jedem Check gibt es einen Check-Anker |
-| **Flashcards** | Begriffe, Formeln, Zusammenhänge wiederholen | Retrieval Practice, Spaced Repetition | Karteninhalt aus Aufgaben; im Feed serverseitige Durchgänge und Fälligkeiten, frei ohne Persistenz |
 
-`_data/checks.json` enthält die verbindliche Zuordnung der Checks zu Kompetenzliste, Video, Warm-Up, Training, Recall, Feynman, Test, Skript und Flashcards.
+`_data/checks.json` enthält die verbindliche Zuordnung der Checks zu Kompetenzliste, Video, Warm-Up, Training, Recall, Feynman, Test und Skript.
 
 Konvention für Start-Podcasts:
 

@@ -1,19 +1,17 @@
-import { initTrainingModule } from "./modules/training.js?v=20261213-spalten";
-import { initRecallModule } from "./modules/recall.js?v=20261212-feinschliff";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261213-fy-ki";
-import { initTestModule } from "./modules/test.js?v=20261212-feinschliff";
-import { initFlashcardsModule } from "./modules/flashcards.js?v=20261212-auftrag";
+import { initTrainingModule } from "./modules/training.js?v=20261213-ohne-flashcards";
+import { initRecallModule } from "./modules/recall.js?v=20261213-ohne-flashcards";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261213-ohne-flashcards";
+import { initTestModule } from "./modules/test.js?v=20261213-ohne-flashcards";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261212-fuss4";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261212-fuss4";
-import { initStartModule } from "./modules/start.js?v=20261206-kein-haken";
+import { initStartModule } from "./modules/start.js?v=20261213-ohne-flashcards";
 import { initKompetenzlisteModule } from "./modules/kompetenzliste.js?v=20261207-player";
-import { initWarmupModule } from "./modules/warmup.js?v=20261212-feinschliff";
+import { initWarmupModule } from "./modules/warmup.js?v=20261213-ohne-flashcards";
 import { initVideoModule } from "./modules/video.js?v=20261207-player";
-import "./modules/ui/tool-panel.js?v=20261213-fy-ki"; // Werkzeugleiste aller Modulseiten
-import { initLernenModule } from "./modules/lernen.js?v=20261213-spalten";
-import { initFeedActivityGuard } from "./modules/ui/feed-activity-guard.js?v=20260516-feed-dialog-polish";
-import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20260925-session-scope";
+import "./modules/ui/tool-panel.js?v=20261213-ohne-flashcards"; // Werkzeugleiste aller Modulseiten
+import { initLernenModule } from "./modules/lernen.js?v=20261213-ohne-flashcards";
+import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261213-ohne-flashcards";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -82,21 +80,10 @@ function getPageContext() {
   const body = document.body;
   const params = new URLSearchParams(window.location.search);
   const checkIdFromQuery = params.get("check_id") || "";
-  const activityKey = params.get("activity_key") || "";
-  // Session-Aktivitäten laufen immer frei; nur Retention-Flashcards nutzen noch Serverrunden im Feed-Kontext.
-  const isRetentionFeedContext = params.get("feed") === "1" && activityKey.startsWith("retention:");
   return {
     lernbereich: body?.dataset?.lernbereich || "",
     moduleKey: body?.dataset?.moduleKey || "",
     checkId: checkIdFromQuery || body?.dataset?.checkId || "",
-    activityContext: isRetentionFeedContext
-      ? {
-        mode: "feed",
-        activityKey,
-        activityStep: params.get("activity_step") || "",
-        activityRun: params.get("activity_run") || "",
-      }
-      : null,
   };
 }
 
@@ -133,9 +120,6 @@ function getScrollPageKey() {
 
     // Keep scroll memory stable across transient navigation parameters.
     params.delete("check_id");
-    params.delete("feed");
-    params.delete("activity_key");
-    params.delete("activity_step");
 
     const search = params.toString();
     return `${url.pathname}${search ? `?${search}` : ""}`;
@@ -257,8 +241,8 @@ function bindScrollPersistence(pageKey) {
   });
 }
 
-function scheduleStabilizedRestore(pageKey, explicitTargetId, skipRestore = false) {
-  if (explicitTargetId || skipRestore) return;
+function scheduleStabilizedRestore(pageKey, explicitTargetId) {
+  if (explicitTargetId) return;
   if (!pageKey) return;
 
   const passesMs = [120, 320, 700, 1200];
@@ -365,15 +349,13 @@ async function bootstrap() {
   userInteractedSinceBootstrap = false;
 
   const context = getPageContext();
-  initFeedActivityGuard(context.activityContext);
   initSessionCardScope();
   const pageKey = getScrollPageKey();
   const explicitTargetId = resolveScrollTargetId(context);
-  const isFeedContext = context.activityContext?.mode === "feed";
   // Suppress scroll restore when a check_id is present – the module scrolls to
   // the target itself; restoring the old position would overwrite that scroll.
   const hasCheckTarget = Boolean(context.checkId);
-  const shouldRestoreRememberedScroll = !explicitTargetId && !isFeedContext && !hasCheckTarget;
+  const shouldRestoreRememberedScroll = !explicitTargetId && !hasCheckTarget;
   const contentRoot = document.querySelector(".mod-content") || document.body;
   const shouldDeferNativeSkriptHash = context.moduleKey === "skript" && Boolean(explicitTargetId);
   let handledSkriptTargetEarly = false;
@@ -394,7 +376,7 @@ async function bootstrap() {
 
   // Pass a truthy second arg to suppress the repeated stabilized restores
   // whenever the module will scroll to a specific check on its own.
-  scheduleStabilizedRestore(pageKey, explicitTargetId || (hasCheckTarget ? context.checkId : ""), isFeedContext);
+  scheduleStabilizedRestore(pageKey, explicitTargetId || (hasCheckTarget ? context.checkId : ""));
 
   if (context.moduleKey === "training") {
     const root = document.getElementById("training-root");
@@ -511,24 +493,6 @@ async function bootstrap() {
       root,
       lernbereich: context.lernbereich,
       preferredCheckId: context.checkId,
-    });
-    await typesetMath(root);
-    if (explicitTargetId) {
-      scrollToTargetId(explicitTargetId);
-    } else if (shouldRestoreRememberedScroll) {
-      restoreScrollPosition(pageKey);
-    }
-    return;
-  }
-
-  if (context.moduleKey === "flashcards") {
-    const root = document.getElementById("flashcards-root");
-    if (!root) return;
-    await initFlashcardsModule({
-      root,
-      lernbereich: context.lernbereich,
-      preferredCheckId: context.checkId,
-      activityContext: context.activityContext,
     });
     await typesetMath(root);
     if (explicitTargetId) {

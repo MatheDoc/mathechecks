@@ -3,91 +3,7 @@ const LERNBEREICH_ALIASES = {
   "zufallsexperimente-und-wahrscheinlichkeiten": ["zufallsexperimente"],
 };
 
-const MANUAL_RETENTION_PRIORITY_STORAGE_KEY = "mathechecks.manualRetentionPriority.v1";
 const contentMetaPromiseByKey = new Map();
-
-function readManualRetentionPriority() {
-  if (typeof window === "undefined") return [];
-
-  try {
-    const raw = window.sessionStorage?.getItem(MANUAL_RETENTION_PRIORITY_STORAGE_KEY);
-    if (!raw) return [];
-
-    const parsed = JSON.parse(raw);
-    const lernbereichSlugs = Array.isArray(parsed?.lernbereichSlugs)
-      ? parsed.lernbereichSlugs.map((value) => String(value || "").trim()).filter(Boolean)
-      : [];
-    return [...new Set(lernbereichSlugs)];
-  } catch {
-    return [];
-  }
-}
-
-function writeManualRetentionPriority(lernbereichSlugs = []) {
-  if (typeof window === "undefined") return;
-
-  const normalizedLernbereichSlugs = [...new Set(
-    (Array.isArray(lernbereichSlugs) ? lernbereichSlugs : [])
-      .map((value) => String(value || "").trim())
-      .filter(Boolean),
-  )];
-
-  try {
-    if (!normalizedLernbereichSlugs.length) {
-      window.sessionStorage?.removeItem(MANUAL_RETENTION_PRIORITY_STORAGE_KEY);
-      return;
-    }
-
-    window.sessionStorage?.setItem(MANUAL_RETENTION_PRIORITY_STORAGE_KEY, JSON.stringify({
-      lernbereichSlugs: normalizedLernbereichSlugs,
-    }));
-  } catch {
-    // Session-Storage dient hier nur als UX-Hinweis.
-  }
-}
-
-export function rememberManualRetentionPriority(lernbereichSlugs = []) {
-  writeManualRetentionPriority(lernbereichSlugs);
-}
-
-export function clearManualRetentionPriority() {
-  writeManualRetentionPriority([]);
-}
-
-function prioritizeManualRetentionEntries(retentionEntries = []) {
-  const manualPrioritySlugs = new Set(readManualRetentionPriority());
-  if (!manualPrioritySlugs.size) {
-    return {
-      entries: Array.isArray(retentionEntries) ? retentionEntries : [],
-      hasManualPriorityMatch: false,
-    };
-  }
-
-  const prioritizedEntries = [];
-  const remainingEntries = [];
-
-  (Array.isArray(retentionEntries) ? retentionEntries : []).forEach((entry) => {
-    const lernbereichSlug = String(entry?.lernbereich_slug || "").trim();
-    if (lernbereichSlug && manualPrioritySlugs.has(lernbereichSlug)) {
-      prioritizedEntries.push(entry);
-      return;
-    }
-    remainingEntries.push(entry);
-  });
-
-  if (!prioritizedEntries.length) {
-    clearManualRetentionPriority();
-    return {
-      entries: Array.isArray(retentionEntries) ? retentionEntries : [],
-      hasManualPriorityMatch: false,
-    };
-  }
-
-  return {
-    entries: [...prioritizedEntries, ...remainingEntries],
-    hasManualPriorityMatch: true,
-  };
-}
 
 // Didaktische Kettenreihenfolge je Check (siehe docs/plattform/feed.md).
 export const FEED_STEP_ORDER = {
@@ -389,24 +305,6 @@ function buildCheckActionHref(checkMeta, stepKey) {
   );
 }
 
-// Nur Retention-Flashcards laufen noch im Feed-Kontext (eigene Serverrunden).
-function buildRetentionFlashcardsHref(lernbereichMeta, entry) {
-  if (!lernbereichMeta || !entry?.activity_key) return "";
-
-  const params = new URLSearchParams({
-    feed: "1",
-    activity_key: entry.activity_key,
-    activity_step: "flashcards",
-    activity_run: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
-  });
-
-  if (entry.allow_early_feed_start) {
-    params.set("allow_early_retention_start", "1");
-  }
-
-  return buildModuleHref(lernbereichMeta.gebietKey, lernbereichMeta.lernbereichId, "flashcards", params);
-}
-
 async function loadActiveSession(supabase) {
   if (!supabase) return null;
 
@@ -432,179 +330,6 @@ async function loadFeedRecommendation(supabase, sessionId) {
   return Array.isArray(data) ? data[0] || null : null;
 }
 
-async function loadCurrentFeedActivityCompletionCount(supabase) {
-  if (!supabase) return 0;
-
-  const { data, error } = await supabase.rpc("get_current_feed_activity_completion_count");
-  if (error) throw error;
-
-  const count = Number(data);
-  return Number.isFinite(count) && count >= 0 ? count : 0;
-}
-
-async function loadRetentionFeedEntries(supabase, { activeSession = null } = {}) {
-  if (!supabase) return [];
-
-  const hasActiveSession = Boolean(activeSession?.id);
-
-  const [scopeResponse, completedActivityCount, exclusionResponse] = await Promise.all([
-    supabase
-      .from("user_retention_scopes")
-      .select("activity_type, scope_type, lernbereich_slug, status, next_due_after_activity_count, feed_queue_entry_activity_count, activity_due_exponent")
-      .eq("activity_type", "flashcards")
-      .eq("scope_type", "lernbereich")
-      .eq("status", "active"),
-    loadCurrentFeedActivityCompletionCount(supabase),
-    supabase
-      .from("user_retention_check_exclusions")
-      .select("lernbereich_slug, check_id"),
-  ]);
-
-  const { data: scopeRows, error: scopeError } = scopeResponse;
-  const { data: exclusionRows, error: exclusionError } = exclusionResponse;
-
-  if (scopeError) throw scopeError;
-  if (exclusionError) throw exclusionError;
-
-  const lernbereichSlugs = [...new Set((Array.isArray(scopeRows) ? scopeRows : [])
-    .map((row) => String(row?.lernbereich_slug || "").trim())
-    .filter(Boolean))];
-
-  if (!lernbereichSlugs.length) return [];
-
-  // Ausgeschlossene Check-IDs pro Lernbereich
-  const excludedChecksBySlug = new Map();
-  (Array.isArray(exclusionRows) ? exclusionRows : []).forEach((row) => {
-    const slug = String(row?.lernbereich_slug || "").trim();
-    const checkId = String(row?.check_id || "").trim();
-    if (!slug || !checkId) return;
-    if (!excludedChecksBySlug.has(slug)) excludedChecksBySlug.set(slug, new Set());
-    excludedChecksBySlug.get(slug).add(checkId);
-  });
-
-  const stateBySlug = new Map(lernbereichSlugs.map((slug) => [slug, {
-    hasState: false,
-    firstDueAt: "",
-  }]));
-
-  const nowIso = new Date().toISOString();
-  const { data: stateRows, error: stateError } = await supabase
-    .from("retention_flashcard_card_state")
-    .select("lernbereich_slug, check_id, next_due_at")
-    .in("lernbereich_slug", lernbereichSlugs)
-    .order("lernbereich_slug", { ascending: true })
-    .order("next_due_at", { ascending: true });
-
-  if (stateError) throw stateError;
-
-  (Array.isArray(stateRows) ? stateRows : []).forEach((row) => {
-    const lernbereichSlug = String(row?.lernbereich_slug || "").trim();
-    const checkId = String(row?.check_id || "").trim();
-    // Karten ausgeschlossener Checks nicht in die Due-Prüfung einbeziehen
-    if (checkId && excludedChecksBySlug.get(lernbereichSlug)?.has(checkId)) return;
-    const summary = stateBySlug.get(lernbereichSlug);
-    if (!summary) return;
-    summary.hasState = true;
-
-    const nextDueAt = String(row?.next_due_at || "").trim();
-    if (!summary.firstDueAt && nextDueAt && nextDueAt <= nowIso) {
-      summary.firstDueAt = nextDueAt;
-    }
-  });
-
-  if (hasActiveSession) {
-    return (Array.isArray(scopeRows) ? scopeRows : [])
-      .map((row) => {
-        const lernbereichSlug = String(row?.lernbereich_slug || "").trim();
-        const dueAfterActivityCount = Number(row?.next_due_after_activity_count);
-        const queueEntryActivityCount = Number(row?.feed_queue_entry_activity_count);
-        const dueExponent = Math.max(0, Number(row?.activity_due_exponent) || 0);
-        const summary = stateBySlug.get(lernbereichSlug) || { hasState: false, firstDueAt: "" };
-        const isDueByActivityCount = Number.isFinite(dueAfterActivityCount) && dueAfterActivityCount <= completedActivityCount;
-        const isVisibleByQueue = dueExponent === 0
-          && Number.isFinite(queueEntryActivityCount)
-          && queueEntryActivityCount <= completedActivityCount;
-
-        if (!lernbereichSlug || (!isDueByActivityCount && !isVisibleByQueue)) {
-          return null;
-        }
-
-        const queueAnchorActivityCount = Number.isFinite(queueEntryActivityCount)
-          ? queueEntryActivityCount
-          : (Number.isFinite(dueAfterActivityCount) ? dueAfterActivityCount : completedActivityCount);
-
-        return {
-          activity_key: `retention:lernbereich:${lernbereichSlug}:flashcards`,
-          activity_type: "flashcards",
-          scope_type: "lernbereich",
-          lernbereich_slug: lernbereichSlug,
-          due_after_activity_count: Number.isFinite(dueAfterActivityCount) ? dueAfterActivityCount : null,
-          queue_age: Math.max(0, completedActivityCount - queueAnchorActivityCount),
-          due_at: summary.firstDueAt,
-          allow_early_feed_start: isVisibleByQueue && !isDueByActivityCount,
-        };
-      })
-      .filter(Boolean)
-      .sort((left, right) => {
-        const queueAgeDelta = Number(right?.queue_age || 0) - Number(left?.queue_age || 0);
-        if (queueAgeDelta !== 0) return queueAgeDelta;
-
-        const activityDelta = Number(left?.due_after_activity_count || Number.MAX_SAFE_INTEGER)
-          - Number(right?.due_after_activity_count || Number.MAX_SAFE_INTEGER);
-        if (activityDelta !== 0) return activityDelta;
-
-        const dueAtDelta = String(left?.due_at || "").localeCompare(String(right?.due_at || ""));
-        if (dueAtDelta !== 0) return dueAtDelta;
-
-        return String(left?.lernbereich_slug || "").localeCompare(String(right?.lernbereich_slug || ""), "de");
-      });
-  }
-
-  return (Array.isArray(scopeRows) ? scopeRows : [])
-    .map((row) => {
-      const lernbereichSlug = String(row?.lernbereich_slug || "").trim();
-      const dueAfterActivityCount = Number(row?.next_due_after_activity_count);
-      const queueEntryActivityCount = Number(row?.feed_queue_entry_activity_count);
-      const dueExponent = Math.max(0, Number(row?.activity_due_exponent) || 0);
-      const summary = stateBySlug.get(lernbereichSlug) || { hasState: false, firstDueAt: "" };
-      const isDueByActivityCount = Number.isFinite(dueAfterActivityCount) && dueAfterActivityCount <= completedActivityCount;
-      const isVisibleByQueue = dueExponent === 0
-        && Number.isFinite(queueEntryActivityCount)
-        && queueEntryActivityCount <= completedActivityCount;
-
-      if (!lernbereichSlug || (!isDueByActivityCount && !isVisibleByQueue)) return null;
-
-      return {
-        activity_key: `retention:lernbereich:${lernbereichSlug}:flashcards`,
-        activity_type: "flashcards",
-        scope_type: "lernbereich",
-        lernbereich_slug: lernbereichSlug,
-        due_after_activity_count: Number.isFinite(dueAfterActivityCount) ? dueAfterActivityCount : null,
-        queue_age: Math.max(0, completedActivityCount - (Number.isFinite(queueEntryActivityCount)
-          ? queueEntryActivityCount
-          : (Number.isFinite(dueAfterActivityCount) ? dueAfterActivityCount : completedActivityCount))),
-        due_at: summary.firstDueAt,
-        allow_early_feed_start: isVisibleByQueue && !isDueByActivityCount,
-      };
-    })
-    .filter(Boolean)
-    .sort((left, right) => {
-      const queueAgeDelta = Number(right?.queue_age || 0) - Number(left?.queue_age || 0);
-      if (queueAgeDelta !== 0) return queueAgeDelta;
-
-      const activityDelta = Number(left?.due_after_activity_count || Number.MAX_SAFE_INTEGER)
-        - Number(right?.due_after_activity_count || Number.MAX_SAFE_INTEGER);
-      if (activityDelta !== 0) return activityDelta;
-
-      const leftDueAt = String(left.due_at || "");
-      const rightDueAt = String(right.due_at || "");
-      const dueDelta = leftDueAt.localeCompare(rightDueAt);
-      if (dueDelta !== 0) return dueDelta;
-
-      return String(left.lernbereich_slug || "").localeCompare(String(right.lernbereich_slug || ""), "de");
-    });
-}
-
 
 function createFeedItem({
   kind,
@@ -620,8 +345,6 @@ function createFeedItem({
   descText,
   badges,
   primaryBadge,
-  queueAge = 0,
-  dueAfterActivityCount = null,
 }) {
   return {
     kind,
@@ -637,8 +360,6 @@ function createFeedItem({
     descText,
     badges,
     primaryBadge,
-    queueAge,
-    dueAfterActivityCount,
   };
 }
 
@@ -672,21 +393,16 @@ function buildCheckFeedItem(contentMeta, entry) {
 function buildLernbereichFeedItem(contentMeta, entry) {
   const lernbereichMeta = contentMeta?.lernbereichMetaById?.get(entry?.lernbereich_slug);
   const activityType = String(entry?.activity_type || "").trim();
-  if (!lernbereichMeta || (activityType !== "start" && activityType !== "flashcards")) return null;
+  if (!lernbereichMeta || activityType !== "start") return null;
 
-  const isStart = activityType === "start";
-  const primaryBadge = isStart
-    ? { label: START_FEED_META.badgeLabel, type: START_FEED_META.badgeType }
-    : { label: "Flashcards", type: "flashcards" };
+  const primaryBadge = { label: START_FEED_META.badgeLabel, type: START_FEED_META.badgeType };
   return createFeedItem({
     kind: "session-activity",
     type: activityType,
     href: buildModuleHref(lernbereichMeta.gebietKey, lernbereichMeta.lernbereichId, activityType),
     activityKey: entry.activity_key,
-    icon: isStart ? START_FEED_META.icon : "📚",
-    iconStyle: isStart
-      ? START_FEED_META.iconStyle
-      : "background:var(--mt-flashcards-soft, var(--amber-soft));color:var(--mt-flashcards, var(--amber));",
+    icon: START_FEED_META.icon,
+    iconStyle: START_FEED_META.iconStyle,
     titleText: lernbereichMeta.lernbereichName,
     descText: "",
     badges: [primaryBadge],
@@ -699,35 +415,6 @@ function buildRecommendationFeedItem(contentMeta, recommendation) {
   return recommendation.check_id
     ? buildCheckFeedItem(contentMeta, recommendation)
     : buildLernbereichFeedItem(contentMeta, recommendation);
-}
-
-function buildRetentionFeedItem(contentMeta, entry) {
-  const lernbereichMeta = contentMeta?.lernbereichMetaById?.get(entry?.lernbereich_slug);
-  if (entry?.activity_type !== "flashcards" || !lernbereichMeta) return null;
-
-  const href = buildRetentionFlashcardsHref(lernbereichMeta, entry);
-  if (!href) return null;
-
-  const primaryBadge = { label: "Flashcards", type: "flashcards" };
-  const timingBadge = entry?.allow_early_feed_start
-    ? { label: "Verfügbar", type: "available" }
-    : { label: "Fällig", type: "due" };
-  return createFeedItem({
-    kind: "retention",
-    type: "flashcards",
-    href,
-    activityKey: entry.activity_key,
-    icon: "📚",
-    iconStyle: "background:var(--mt-flashcards-soft, var(--amber-soft));color:var(--mt-flashcards, var(--amber));",
-    titleText: lernbereichMeta.lernbereichName,
-    descText: "",
-    badges: [primaryBadge, timingBadge],
-    primaryBadge,
-    queueAge: Math.max(0, Number(entry?.queue_age || 0)),
-    dueAfterActivityCount: Number.isFinite(Number(entry?.due_after_activity_count))
-      ? Number(entry.due_after_activity_count)
-      : null,
-  });
 }
 
 export async function loadFeedAttentionSummary({ supabase } = {}) {
@@ -751,12 +438,6 @@ export async function loadFeedAttentionSummary({ supabase } = {}) {
     dueCount = Math.max(0, Number(summaryRow?.due_count) || 0);
   }
 
-  const retentionEntries = await loadRetentionFeedEntries(supabase, { activeSession });
-  (Array.isArray(retentionEntries) ? retentionEntries : []).forEach((entry) => {
-    if (entry?.allow_early_feed_start) return;
-    dueCount += 1;
-  });
-
   return {
     overdueCount,
     dueCount,
@@ -776,50 +457,19 @@ export async function loadFeedProjection({
   const activeSession = await loadActiveSession(supabase);
   let items = [];
   let source = "empty";
-  let retentionEntries = [];
 
   if (activeSession?.id) {
     const recommendation = await loadFeedRecommendation(supabase, activeSession.id);
     const currentItem = buildRecommendationFeedItem(contentMeta, recommendation);
-    retentionEntries = await loadRetentionFeedEntries(supabase, { activeSession });
-    const prioritizedRetention = prioritizeManualRetentionEntries(retentionEntries);
-    const dueRetentionItems = prioritizedRetention.entries
-      .filter((entry) => !entry?.allow_early_feed_start)
-      .map((entry) => buildRetentionFeedItem(contentMeta, entry))
-      .filter(Boolean);
-    // Fällige Wiederholung geht vor, wenn die Session nur einen vorgezogenen Folgeschritt (Klasse 3) hätte.
-    const shouldPreferRetention = dueRetentionItems.length > 0 && (
-      prioritizedRetention.hasManualPriorityMatch
-      || Number(recommendation?.priority_class) === 3
-    );
-
-    if (currentItem && !shouldPreferRetention) {
+    if (currentItem) {
       items = [currentItem];
       source = "session";
-    } else if (dueRetentionItems.length) {
-      items = dueRetentionItems;
-      source = "retention";
     }
   }
-
-  if (!items.length) {
-    const fallbackRetentionEntries = activeSession?.id
-      ? retentionEntries
-      : await loadRetentionFeedEntries(supabase);
-    items = (Array.isArray(fallbackRetentionEntries) ? fallbackRetentionEntries : [])
-      .map((entry) => buildRetentionFeedItem(contentMeta, entry))
-      .filter(Boolean);
-
-    if (items.length) {
-      source = "retention";
-    }
-  }
-
-  const visibleItems = items.slice(0, limit);
 
   return {
     activeSession,
-    items: visibleItems,
+    items: items.slice(0, limit),
     source,
   };
 }

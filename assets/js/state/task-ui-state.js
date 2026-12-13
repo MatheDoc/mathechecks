@@ -1,6 +1,6 @@
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
 const DASHBOARD_WORKLIST_FILTER_PREFIX = "dashboard-worklist-filter-v1::";
-const DASHBOARD_WORKLIST_FILTERS = new Set(["session", "retention", "all"]);
+const DASHBOARD_WORKLIST_FILTERS = new Set(["session", "all"]);
 
 function normalizeSegment(value, fallback = "unknown") {
     const text = String(value ?? "").trim();

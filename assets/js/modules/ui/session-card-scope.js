@@ -66,7 +66,7 @@ function scheduleScan() {
 
 function ensureObserver() {
   if (observer || !document.body) return;
-  // Karten entstehen asynchron (Training, Skript, Flashcard-Wechsel) -> neu markieren.
+  // Karten entstehen asynchron (Training, Skript) -> neu markieren.
   observer = new MutationObserver(scheduleScan);
   observer.observe(document.body, {
     childList: true,

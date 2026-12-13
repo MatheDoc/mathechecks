@@ -1,11 +1,11 @@
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261121-feed-simple";
+import { awardXp, recordUserActivity, getUserTestProficiency, extractTestProficiencyRate, extractCheckLastTaskScore } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js";
 import { renderKopfKreise } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
-import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261206-kein-haken";
+import { attachFreeCompletionControl } from "./ui/feed-card-controls.js?v=20261213-ohne-flashcards";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
 
 const TEST_STATE_PREFIX = "test-state-v1";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

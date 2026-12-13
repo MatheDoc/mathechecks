@@ -21,7 +21,7 @@ Verbindliche Ziele für die Inhalte eines Lernbereichs. Wo was liegt: `datenmode
 - Reihenfolge (`Nummer`) = didaktische Progression, z. B. graphisch → rechnerisch.
 - Pro Check gibt es genau eine Aufgabensammlung, ein Beispiel, einen Test und einen Abschnitt mit Check-Anker im Skript.
 - `check_id` ist der Primärschlüssel für Nutzerfortschritt. Checks umnummerieren, löschen oder umdeuten nur nach Rückfrage.
-- Werden Checks umnummeriert, gestrichen oder zusammengelegt, braucht es eine Supabase-Migration, die die Nutzerdaten umschlüsselt (Vorlage: `supabase/migrations/20261127120000_rentenrechnung_check_03_streichen.sql`; Zusammenlegen: `20261126140000_binomialverteilung_checks_zusammenlegen.sql`).
+- Werden Checks umnummeriert, gestrichen oder zusammengelegt, braucht es eine Supabase-Migration, die die Nutzerdaten umschlüsselt (Vorlage: `supabase/migrations/20261127120000_rentenrechnung_check_03_streichen.sql`; Zusammenlegen: `20261126140000_binomialverteilung_checks_zusammenlegen.sql`). Die Abschnitte zu Retention-Ausschlüssen und Lernkarten (`user_retention_*`, `*_flashcard_*`) aus den Vorlagen weglassen: Diese Tabellen gibt es seit `20261213120000_flashcards_und_retention_entfernen.sql` nicht mehr.
 
 
 ## Skript (`skript.md`)

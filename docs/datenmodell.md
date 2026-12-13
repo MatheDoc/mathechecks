@@ -6,7 +6,7 @@ Dieses Dokument beschreibt, wo Inhalte gespeichert sind und welche Module sie nu
 
 Jede Art von Inhalt wird **genau einmal** hinterlegt. Module sind Konsumenten, keine Eigentümer von Daten.
 
-Persistente Plattformdaten sind davon getrennt: Lern-Sessions, Check-Pipeline, Feed-Aktivitäten und nutzerbezogene Flashcard-Durchgänge liegen in Supabase. Das Repo bleibt Source of Truth für Lernbereiche, Checks, Aufgabenpools und Karteninhalt; Supabase speichert nur persönliche Zustände, Durchgänge, Bewertungen und Fälligkeiten.
+Persistente Plattformdaten sind davon getrennt: Lern-Sessions, Check-Pipeline und Feed-Aktivitäten liegen in Supabase. Das Repo bleibt Source of Truth für Lernbereiche, Checks und Aufgabenpools; Supabase speichert nur persönliche Zustände, Durchgänge und Bewertungen.
 
 
 ## Datenquellen
@@ -55,11 +55,10 @@ Das Bild für die Materialkarte eines Lernbereichs steht im Feld `bild` in `_dat
 | Recall | `recall.md` | `checks.json` (`Tipps`, `Ich kann`) | Geführter Active Recall, via JS |
 | Feynman | `feynman.md` | `checks.json` (Tipps) + `beispiele/*.md` | Tipps + Beispiel, via JS |
 | Skript | `skript.md` | direkt in MD; je Check-Anker: Beispiel | Fachinhalt mit Szenario und Check-Ankern |
-| Flashcards | `flashcards.md` | `aufgaben/exports/json/` | Karteninhalt aus Aufgaben; Feed-Spaced-Repetition serverseitig |
 
 ## Persistente Plattformdaten
 
-Nutzerbezogene Daten liegen in Supabase: Lern-Sessions, Gutschriften (Session-Fortschritt), ein Ereignis-Log je Durchgang (Grundlage für Quoten und Aktivitätsübersicht), XP-Vergaben und die Flashcard-Wiederholung über die Session hinaus. Karten- und Aufgabeninhalte bleiben in `aufgaben/exports/json/`; gespeichert werden nur IDs, Bewertungen und Fälligkeiten. Der freie Flashcards-Aufruf speichert keinen Wiederholungszustand.
+Nutzerbezogene Daten liegen in Supabase: Lern-Sessions, Gutschriften (Session-Fortschritt), ein Ereignis-Log je Durchgang (Grundlage für Quoten und Aktivitätsübersicht) und XP-Vergaben. Aufgabeninhalte bleiben in `aufgaben/exports/json/`; gespeichert werden nur IDs und Ergebnisse.
 
 Tabellen, RPCs und Regeln: `docs/plattform/datenbank.md`. XP-Anzeige im Client: `assets/js/platform/xp-indicator.js`, Vergabe: `assets/js/platform/xp-awards.js`.
 

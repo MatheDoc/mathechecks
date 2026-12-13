@@ -64,10 +64,6 @@ Vier weitere Aktivitäten ergänzen die Checks in jedem Lernbereich:
         <h3>Skript</h3>
         <p>Sämtliche Inhalte des Lernbereichs zusammengefasst, mit Beispielen und interaktiven Widgets zum Ausprobieren.</p>
     </article>
-    <article class="konzept-card" style="--kc-color: var(--mt-flashcards, #f472b6)">
-        <h3>Flashcards</h3>
-        <p>Zentrale Begriffe und Verfahren gezielt wiederholen, damit das Gelernte langfristig im Gedächtnis bleibt.</p>
-    </article>
 </div>
 
 

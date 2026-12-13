@@ -1,14 +1,13 @@
 import { initCardMenuDismiss, runCardMenuItemFeedbackAction } from "./ui/card-actions-menu.js?v=20261130-leiste";
-import { getUserRecallProficiency, getUserFeynmanProficiency, getUserTestProficiency } from "../platform/progress-client.js?v=20261121-feed-simple";
+import { getUserRecallProficiency, getUserFeynmanProficiency, getUserTestProficiency } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
 import {
   FEED_STEP_ORDER,
   buildFeedContentMetaFromLernbereiche as buildSharedFeedContentMeta,
   loadFeedProjection,
-  rememberManualRetentionPriority,
-} from "../platform/feed-projection.js?v=20261121-feed-simple";
+} from "../platform/feed-projection.js?v=20261213-ohne-flashcards";
 import { getDefaultSystemSettings, loadSystemSettings } from "../platform/system-settings.js?v=20261121-feed-simple";
 import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
-import { loadDashboardWorklistFilter, saveDashboardWorklistFilter } from "../state/task-ui-state.js?v=20261121-feed-simple";
+import { loadDashboardWorklistFilter, saveDashboardWorklistFilter } from "../state/task-ui-state.js?v=20261213-ohne-flashcards";
 
 const FEED_BADGE_UPDATE_EVENT = "mathechecks:feed-updated";
 const LERNBEREICH_ALIASES = {
@@ -35,12 +34,7 @@ const SESSION_MODAL_COPY = {
 };
 const SESSION_EMPTY_SUMMARY = "Aktuell ist keine Session aktiv.";
 const SESSION_EMPTY_LIST_MESSAGE = "Wähle Lernbereiche über Bearbeiten aus.";
-const RETENTION_EMPTY_SUMMARY = "Aktuell ist keine Wiederholung aktiv.";
-const RETENTION_EMPTY_LIST_MESSAGE = "Wähle Lernbereiche für Wiederholungen über Bearbeiten aus.";
-const RETENTION_LOADING_MESSAGE = "Wiederholungen werden geladen.";
-const RETENTION_UNAVAILABLE_MESSAGE = "Wiederholungen konnten gerade nicht geladen werden.";
-const RETENTION_LOAD_ERROR_MESSAGE = "Der Wiederholungsstand konnte gerade nicht geladen werden.";
-const ACTIVITY_SUMMARY_EMPTY = "Sobald du Training, Recall, Feynman oder Flashcards abschließt, erscheinen sie hier accountgebunden.";
+const ACTIVITY_SUMMARY_EMPTY = "Sobald du Training, Recall, Feynman oder Test abschließt, erscheinen sie hier accountgebunden.";
 const ACTIVITY_UNAVAILABLE_MESSAGE = "Die Aktivitätsstatistik ist gerade nicht verfügbar.";
 const ACTIVITY_LOAD_ERROR_MESSAGE = "Die Aktivitätsstatistik konnte gerade nicht geladen werden.";
 const ACTIVITY_MAP_SUMMARY_COPY = "Aktivitätskalender dieses Monats";
@@ -1545,7 +1539,7 @@ function applyActivityOverview(context, overview = null) {
 
   if (summaryNode) {
     summaryNode.textContent = totalCount > 0
-      ? "Gezählt werden abgeschlossene Trainingsaufgaben, Recall-, Feynman-, Test- und Flashcard-Durchgänge über Feed und freien Zugriff."
+      ? "Gezählt werden abgeschlossene Trainingsaufgaben, Recall-, Feynman- und Test-Durchgänge über Feed und freien Zugriff."
       : ACTIVITY_SUMMARY_EMPTY;
   }
   if (totalNode) totalNode.textContent = formatActivityCount(totalCount);
@@ -1558,7 +1552,6 @@ function applyActivityOverview(context, overview = null) {
   if (averageNode) averageNode.textContent = formatActivityAverage(averagePerActiveDay);
   if (trainingNode) trainingNode.textContent = formatActivityCount(getActivityTypeCount(overview, "training"));
   if (recallNode) recallNode.textContent = formatActivityCount(getActivityTypeCount(overview, "recall"));
-  if (feynmanNode) feynmanNode.textContent = formatActivityCount(getActivityTypeCount(overview, "feynman"));
   if (feynmanNode) feynmanNode.textContent = formatActivityCount(getActivityTypeCount(overview, "feynman"));
   if (testNode) testNode.textContent = formatActivityCount(getActivityTypeCount(overview, "test"));
 
@@ -1594,9 +1587,7 @@ function updateWorklistQuotes(context) {
   const filter = context.worklistFilter;
   const selectedCheckIds = filter === "session"
     ? summarizeActivePlan(context).selectedCheckIds
-    : filter === "retention"
-      ? Array.from(context.retentionCheckIds)
-      : [];
+    : [];
   const selectedCheckIdSet = new Set(selectedCheckIds.map((checkId) => String(checkId || "").trim()));
   const isScoped = filter !== "all";
 
@@ -1619,9 +1610,7 @@ function updateWorklistQuotes(context) {
 
   const scopeLabel = filter === "session"
     ? "deiner Session-Checks"
-    : filter === "retention"
-      ? "deiner Auffrischungs-Checks"
-      : "aller erfassten Checks";
+    : "aller erfassten Checks";
   if (trainingSuccessNode) {
     trainingSuccessNode.textContent = formatActivityPercent(Number.isFinite(trainingRate) ? Math.round(trainingRate) : NaN);
     trainingSuccessNode.title = Number.isFinite(trainingRate)
@@ -1771,9 +1760,7 @@ function applyProficiencyWorklist(context, overview = null) {
   const filter = context.worklistFilter;
   let checks = allChecks;
   if (filter !== "all") {
-    const selectedCheckIds = filter === "session"
-      ? summarizeActivePlan(context).selectedCheckIds
-      : Array.from(context.retentionCheckIds);
+    const selectedCheckIds = summarizeActivePlan(context).selectedCheckIds;
     const selectedCheckIdSet = new Set(selectedCheckIds.map((checkId) => String(checkId || "").trim()));
     checks = allChecks.filter((check) => selectedCheckIdSet.has(String(check?.checkId || "").trim()));
   }
@@ -1782,9 +1769,7 @@ function applyProficiencyWorklist(context, overview = null) {
     if (summaryNode) {
       summaryNode.textContent = filter === "session"
         ? "Noch keine Training-, Recall-, Feynman- oder Test-Quoten aus deiner aktiven Session."
-        : filter === "retention"
-          ? "Noch keine Training-, Recall-, Feynman- oder Test-Quoten aus deinen Auffrischungs-Checks."
-          : "Sobald du Training, Recall, Feynman oder Test abschließt, erscheinen hier deine nach Quote sortierten Checks – schwächste zuerst.";
+        : "Sobald du Training, Recall, Feynman oder Test abschließt, erscheinen hier deine nach Quote sortierten Checks – schwächste zuerst.";
     }
     return;
   }
@@ -1792,9 +1777,7 @@ function applyProficiencyWorklist(context, overview = null) {
   if (summaryNode) {
     summaryNode.textContent = filter === "session"
       ? "Checks deiner Session, nach Gebiet und Lernbereich geordnet."
-      : filter === "retention"
-        ? "Checks zum Auffrischen, nach Gebiet und Lernbereich geordnet."
-        : "Alle erfassten Quoten, nach Gebiet und Lernbereich geordnet.";
+      : "Alle erfassten Quoten, nach Gebiet und Lernbereich geordnet.";
   }
 
   const groupedChecks = collectProficiencyWorklistGroups(context, checks);
@@ -1961,59 +1944,13 @@ function setupWorklistFilters(context) {
   context.elements.worklistFilters.forEach((filterButton) => {
     filterButton.addEventListener("click", () => {
       const filter = String(filterButton.dataset.dashboardWorklistFilter || "").trim();
-      if (!["session", "retention", "all"].includes(filter) || filter === context.worklistFilter) return;
+      if (!["session", "all"].includes(filter) || filter === context.worklistFilter) return;
       context.worklistFilter = filter;
       saveDashboardWorklistFilter(filter);
       applyProficiencyWorklist(context, context.activityOverview);
     });
   });
   syncWorklistFilters(context);
-}
-
-async function loadRetentionCheckIds(context) {
-  if (!context.supabase) return new Set();
-
-  const [{ data: scopeRows, error: scopeError }, { data: exclusionRows, error: exclusionError }] = await Promise.all([
-    context.supabase
-      .from("user_retention_scopes")
-      .select("lernbereich_slug")
-      .eq("activity_type", "flashcards")
-      .eq("scope_type", "lernbereich")
-      .eq("status", "active"),
-    context.supabase
-      .from("user_retention_check_exclusions")
-      .select("lernbereich_slug, check_id"),
-  ]);
-
-  if (scopeError) throw scopeError;
-  if (exclusionError) throw exclusionError;
-
-  const activeLernbereichIds = new Set(
-    (Array.isArray(scopeRows) ? scopeRows : [])
-      .map((row) => String(row?.lernbereich_slug || "").trim())
-      .filter(Boolean),
-  );
-  const exclusionsByLernbereichId = new Map();
-  (Array.isArray(exclusionRows) ? exclusionRows : []).forEach((row) => {
-    const lernbereichId = String(row?.lernbereich_slug || "").trim();
-    const checkId = String(row?.check_id || "").trim();
-    if (!lernbereichId || !checkId) return;
-    if (!exclusionsByLernbereichId.has(lernbereichId)) exclusionsByLernbereichId.set(lernbereichId, new Set());
-    exclusionsByLernbereichId.get(lernbereichId).add(checkId);
-  });
-
-  const checkIds = new Set();
-  context.lernbereiche.forEach((group) => {
-    group.items.forEach((lernbereich) => {
-      if (!activeLernbereichIds.has(lernbereich.id)) return;
-      const excludedCheckIds = exclusionsByLernbereichId.get(lernbereich.id) || new Set();
-      lernbereich.checks.forEach((check) => {
-        if (!excludedCheckIds.has(check.id)) checkIds.add(check.id);
-      });
-    });
-  });
-
-  return checkIds;
 }
 
 async function refreshActivityOverview(context) {
@@ -2062,10 +1999,6 @@ async function refreshActivityOverview(context) {
   }
 }
 
-function getCheckLernbereichSlug(checkId) {
-  return String(checkId || "").split("__")[1] || "";
-}
-
 // Session-Fortschritt = abgeschlossene Aktivitäten (session_activity_completions), unabhängig von der Reihenfolge.
 function buildSessionCompletionIndex(context) {
   const doneStepCountByCheckId = new Map();
@@ -2086,7 +2019,7 @@ function buildSessionCompletionIndex(context) {
     }
 
     const lernbereichSlug = String(row?.lernbereich_slug || "").trim();
-    if (lernbereichSlug && (activityType === "start" || activityType === "flashcards")) {
+    if (lernbereichSlug && activityType === "start") {
       doneLernbereichActivityKeys.add(`${lernbereichSlug}:${activityType}`);
     }
   });
@@ -2108,9 +2041,9 @@ function isLernbereichActivityDone(completionIndex, lernbereichId, activityType)
   return Boolean(completionIndex?.doneLernbereichActivityKeys?.has(`${lernbereichId}:${activityType}`));
 }
 
-// Je Lernbereich: Start + Flashcards (nur mit Checks in der Session) + 4 Schritte je Check.
+// Je Lernbereich: Start + 4 Schritte je Check.
 function getLernbereichActivityTotal(checkCount) {
-  return 1 + (checkCount > 0 ? 1 : 0) + (checkCount * CHECK_PIPELINE_STEP_COUNT);
+  return 1 + (checkCount * CHECK_PIPELINE_STEP_COUNT);
 }
 
 function applyPrimaryFeedButtonState(context, {
@@ -2245,7 +2178,7 @@ function buildPrimaryFeedSubtitleText(item) {
   const explicitText = String(item?.lernbereichText || "").trim();
   if (explicitText) return explicitText;
 
-  if (item?.kind === "session-activity" || item?.kind === "retention") {
+  if (item?.kind === "session-activity") {
     return String(item?.titleText || "").trim();
   }
 
@@ -2287,18 +2220,6 @@ function buildDashboardStartStatusMarkup(accessibleLabel) {
   `;
 }
 
-function buildDashboardCountStatusMarkup(value, accessibleLabel) {
-  const count = Math.max(0, Number(value) || 0);
-  const compactValue = formatActivityCount(count);
-  const description = String(accessibleLabel || "").trim();
-
-  return `
-    <span class="dashboard-panel__action-status dashboard-panel__action-status--count" aria-label="${escapeHtml(description)}" title="${escapeHtml(description)}">
-      <span class="dashboard-panel__action-status-value">${escapeHtml(compactValue)}</span>
-    </span>
-  `;
-}
-
 function buildDashboardProgressStatusMarkup(progress = null) {
   const totalStepCount = Math.max(0, Number(progress?.totalStepCount) || 0);
   if (totalStepCount <= 0) return "";
@@ -2325,15 +2246,6 @@ function buildDashboardLernbereichStatusMarkup(entry) {
     return buildDashboardProgressStatusMarkup(entry?.sessionProgress || null);
   }
 
-  if (statusKind === "flashcard-count") {
-    const completedFlashcardCount = Math.max(0, Number(entry?.completedFlashcardCount) || 0);
-    const durchgangLabel = completedFlashcardCount === 1 ? "Durchgang" : "Durchgänge";
-    return buildDashboardCountStatusMarkup(
-      completedFlashcardCount,
-      `${completedFlashcardCount} abgeschlossene Flashcard-${durchgangLabel}`,
-    );
-  }
-
   return "";
 }
 
@@ -2344,10 +2256,6 @@ function buildDashboardLernbereichListCount(entry) {
     const totalStepCount = Math.max(0, Number(entry?.sessionProgress?.totalStepCount) || 0);
     const completedStepCount = Math.max(0, Math.min(totalStepCount, Number(entry?.sessionProgress?.completedStepCount) || 0));
     return totalStepCount > 0 ? `${formatActivityCount(completedStepCount)}/${formatActivityCount(totalStepCount)}` : "";
-  }
-
-  if (statusKind === "flashcard-count") {
-    return formatActivityCount(Math.max(0, Number(entry?.completedFlashcardCount) || 0));
   }
 
   return "";
@@ -2413,199 +2321,6 @@ function applyPrimaryFeedCardData(context, item) {
   });
 }
 
-function sortCompletedLernbereiche(entries) {
-  return [...entries].sort((left, right) => {
-    const completedDelta = String(right.lastCompletedAt || "").localeCompare(String(left.lastCompletedAt || ""));
-    if (completedDelta !== 0) return completedDelta;
-    return String(left.lernbereichName || "").localeCompare(String(right.lernbereichName || ""), "de");
-  });
-}
-
-async function loadActiveSessionCompletedLernbereiche(context) {
-  if (!context.activeSession?.id) return [];
-
-  if (context.supabase) {
-    context.sessionCompletions = await loadSessionCompletions(context.supabase, context.activeSession.id);
-  }
-
-  const completionIndex = buildSessionCompletionIndex(context);
-  const completedLernbereiche = [];
-
-  context.lernbereiche.forEach((group) => {
-    group.items.forEach((lb) => {
-      const lbState = context.state[lb.id];
-      if (!lbState?.active) return;
-
-      const selectedChecks = lb.checks.filter((check) => isCheckSelected(lbState, check.id));
-      if (!selectedChecks.length) return;
-
-      const allCompleted = selectedChecks.every((check) => getRemainingCheckStepCount(completionIndex, check.id) === 0);
-      if (!allCompleted) return;
-
-      const completionDates = selectedChecks
-        .map((check) => completionIndex.lastCompletedAtByCheckId.get(check.id) || "")
-        .filter(Boolean)
-        .sort((left, right) => right.localeCompare(left));
-
-      completedLernbereiche.push({
-        lernbereichId: lb.id,
-        lernbereichName: lb.name,
-        gebietKey: lb.gebietKey,
-        groupName: group.group,
-        checkCount: selectedChecks.length,
-        totalCheckCount: lb.checks.length,
-        lastCompletedAt: completionDates[0] || "",
-      });
-    });
-  });
-
-  return completedLernbereiche;
-}
-
-async function loadFlashcardCompletionStatsByLernbereich(context) {
-  if (!context.supabase) return new Map();
-
-  const statsBySlug = new Map();
-  const pageSize = 1000;
-  let fromIndex = 0;
-
-  while (true) {
-    const { data, error } = await context.supabase
-      .from("user_activity_events")
-      .select("lernbereich_slug, created_at")
-      .eq("activity_type", "flashcards")
-      .not("lernbereich_slug", "is", null)
-      .order("created_at", { ascending: false })
-      .range(fromIndex, fromIndex + pageSize - 1);
-
-    if (error) throw error;
-
-    const rows = Array.isArray(data) ? data : [];
-    rows.forEach((row) => {
-      const slug = String(row?.lernbereich_slug || "").trim();
-      const createdAt = String(row?.created_at || "").trim();
-      if (!slug) return;
-
-      const current = statsBySlug.get(slug) || { count: 0, lastCompletedAt: "" };
-      current.count += 1;
-      if (createdAt && createdAt.localeCompare(current.lastCompletedAt) > 0) {
-        current.lastCompletedAt = createdAt;
-      }
-      statsBySlug.set(slug, current);
-    });
-
-    if (rows.length < pageSize) break;
-    fromIndex += pageSize;
-  }
-
-  return statsBySlug;
-}
-
-function applyFlashcardCompletionStats(entries, statsBySlug) {
-  const sourceEntries = Array.isArray(entries) ? entries : [];
-
-  return sourceEntries.map((entry) => {
-    const slug = String(entry?.lernbereichId || "").trim();
-    const stats = slug ? statsBySlug.get(slug) : null;
-    const existingLastCompletedAt = String(entry?.lastCompletedAt || "").trim();
-    const statsLastCompletedAt = String(stats?.lastCompletedAt || "").trim();
-
-    return {
-      ...entry,
-      completedFlashcardCount: Math.max(0, Number(stats?.count) || 0),
-      lastCompletedAt: statsLastCompletedAt || existingLastCompletedAt,
-      statusKind: "flashcard-count",
-    };
-  });
-}
-
-async function loadRetentionCompletedLernbereiche(context) {
-  if (!context.supabase) return [];
-
-  const [
-    { data: scopeRows, error: scopeError },
-    { data: exclusionRows, error: exclusionError },
-  ] = await Promise.all([
-    context.supabase
-      .from("user_retention_scopes")
-      .select("lernbereich_slug, updated_at")
-      .eq("activity_type", "flashcards")
-      .eq("scope_type", "lernbereich")
-      .eq("status", "active"),
-    context.supabase
-      .from("user_retention_check_exclusions")
-      .select("lernbereich_slug, check_id"),
-  ]);
-
-  if (scopeError) throw scopeError;
-  if (exclusionError) throw exclusionError;
-
-  const activeBySlug = new Map(
-    (Array.isArray(scopeRows) ? scopeRows : [])
-      .filter((row) => String(row?.lernbereich_slug || "").trim())
-      .map((row) => [String(row.lernbereich_slug).trim(), String(row.updated_at || "")]),
-  );
-
-  if (!activeBySlug.size) return [];
-
-  const exclusionsBySlug = new Map();
-  (Array.isArray(exclusionRows) ? exclusionRows : []).forEach((row) => {
-    const slug = String(row?.lernbereich_slug || "").trim();
-    const checkId = String(row?.check_id || "").trim();
-    if (!slug || !checkId) return;
-    if (!exclusionsBySlug.has(slug)) exclusionsBySlug.set(slug, new Set());
-    exclusionsBySlug.get(slug).add(checkId);
-  });
-
-  const result = [];
-  context.lernbereiche.forEach((group) => {
-    group.items.forEach((lb) => {
-      if (!activeBySlug.has(lb.id)) return;
-      const excluded = exclusionsBySlug.get(lb.id) || new Set();
-      const totalCheckCount = lb.checks.length;
-      const checkCount = Math.max(0, totalCheckCount - excluded.size);
-      result.push({
-        lernbereichId: lb.id,
-        lernbereichName: lb.name,
-        gebietKey: lb.gebietKey,
-        groupName: group.group,
-        checkCount,
-        totalCheckCount,
-        lastCompletedAt: activeBySlug.get(lb.id),
-      });
-    });
-  });
-
-  return result;
-}
-
-async function loadCompletedLernbereiche(context) {
-  const [activeEntries, retentionEntries, flashcardCompletionStatsBySlug] = await Promise.all([
-    loadActiveSessionCompletedLernbereiche(context),
-    loadRetentionCompletedLernbereiche(context),
-    loadFlashcardCompletionStatsByLernbereich(context),
-  ]);
-
-  const decoratedActiveEntries = applyFlashcardCompletionStats(activeEntries, flashcardCompletionStatsBySlug);
-  const decoratedRetentionEntries = applyFlashcardCompletionStats(retentionEntries, flashcardCompletionStatsBySlug);
-
-  const latestByLernbereichId = new Map();
-  [...decoratedActiveEntries, ...decoratedRetentionEntries].forEach((entry) => {
-    const key = String(entry?.lernbereichId || "").trim();
-    if (!key) return;
-
-    const current = latestByLernbereichId.get(key);
-    if (!current || String(entry.lastCompletedAt || "").localeCompare(String(current.lastCompletedAt || "")) > 0) {
-      latestByLernbereichId.set(key, entry);
-    }
-  });
-
-  return {
-    items: sortCompletedLernbereiche(latestByLernbereichId.values()),
-    hasRetentionEntries: retentionEntries.length > 0,
-  };
-}
-
 function buildActiveLernbereichSummary(entries, emptyMessage) {
   const activeEntries = Array.isArray(entries) ? entries : [];
   if (!activeEntries.length) {
@@ -2666,46 +2381,6 @@ function renderDashboardLernbereichList(listNode, entries, emptyMessage) {
   listNode.hidden = false;
   listNode.setAttribute("aria-hidden", "false");
   listNode.innerHTML = activeEntries.map((entry) => renderDashboardLernbereichCard(entry)).join("");
-}
-
-function updateRetentionSummary(context, entries = [], fallbackMessage = "") {
-  const node = context.elements.retentionSummary;
-  if (!node) return;
-
-  const explicitMessage = String(fallbackMessage || "").trim();
-  if (explicitMessage) {
-    node.textContent = explicitMessage;
-    return;
-  }
-
-  node.textContent = buildActiveLernbereichSummary(entries, RETENTION_EMPTY_SUMMARY);
-}
-
-async function refreshCompletedPanel(context) {
-  const listNode = context.elements.retentionList;
-  if (!listNode) return;
-
-  if (!context.supabase) {
-    context.hasRetentionEntries = false;
-    updateRetentionActionButtons(context, false);
-    updateRetentionSummary(context, [], RETENTION_UNAVAILABLE_MESSAGE);
-    renderDashboardPanelMessage(listNode, RETENTION_UNAVAILABLE_MESSAGE);
-    return;
-  }
-
-  try {
-    const { items: completedLernbereiche, hasRetentionEntries } = await loadCompletedLernbereiche(context);
-    context.hasRetentionEntries = hasRetentionEntries;
-    updateRetentionActionButtons(context, false);
-    updateRetentionSummary(context, completedLernbereiche);
-    renderDashboardLernbereichList(listNode, completedLernbereiche, RETENTION_EMPTY_LIST_MESSAGE);
-  } catch (error) {
-    context.hasRetentionEntries = false;
-    updateRetentionActionButtons(context, false);
-    console.error("Abgeschlossene Lernbereiche konnten nicht geladen werden:", error);
-    updateRetentionSummary(context, [], RETENTION_LOAD_ERROR_MESSAGE);
-    renderDashboardPanelMessage(listNode, RETENTION_LOAD_ERROR_MESSAGE);
-  }
 }
 
 async function refreshPrimaryFeedCard(context) {
@@ -2922,8 +2597,7 @@ function buildSessionLernbereichProgressData(lernbereichId, selectedCheckIds, co
   const remainingCheckStepCount = normalizedCheckIds.reduce((sum, checkId) => {
     return sum + getRemainingCheckStepCount(completionIndex, checkId);
   }, 0);
-  const remainingLernbereichActivityCount = (isLernbereichActivityDone(completionIndex, lernbereichId, "start") ? 0 : 1)
-    + (normalizedCheckIds.length > 0 && !isLernbereichActivityDone(completionIndex, lernbereichId, "flashcards") ? 1 : 0);
+  const remainingLernbereichActivityCount = isLernbereichActivityDone(completionIndex, lernbereichId, "start") ? 0 : 1;
   const remainingStepCount = Math.max(
     0,
     Math.min(totalStepCount, remainingCheckStepCount + remainingLernbereichActivityCount),
@@ -2997,27 +2671,18 @@ function buildPayloadFromState(context, draft, lernbereiche, draftConfig) {
   return basePayload;
 }
 
-function getLernbereicheWithSelectedChecks(selectedCheckIds) {
-  return new Set(selectedCheckIds.map(getCheckLernbereichSlug).filter(Boolean));
-}
-
 function getSelectedSessionActivityTotal(selectedCheckIds, selectedLernbereichIds) {
-  const lernbereicheWithChecks = getLernbereicheWithSelectedChecks(selectedCheckIds);
-  const flashcardsCount = selectedLernbereichIds.filter((id) => lernbereicheWithChecks.has(id)).length;
-  return selectedLernbereichIds.length + flashcardsCount + (selectedCheckIds.length * CHECK_PIPELINE_STEP_COUNT);
+  return selectedLernbereichIds.length + (selectedCheckIds.length * CHECK_PIPELINE_STEP_COUNT);
 }
 
 function getRemainingSelectedSessionActivityCount(context, selectedCheckIds, selectedLernbereichIds) {
   const completionIndex = buildSessionCompletionIndex(context);
-  const lernbereicheWithChecks = getLernbereicheWithSelectedChecks(selectedCheckIds);
   const remainingCheckSteps = selectedCheckIds.reduce((sum, checkId) => {
     return sum + getRemainingCheckStepCount(completionIndex, checkId);
   }, 0);
   const remainingLernbereichActivities = selectedLernbereichIds.reduce((sum, lernbereichId) => {
     const id = String(lernbereichId || "").trim();
-    const startOpen = isLernbereichActivityDone(completionIndex, id, "start") ? 0 : 1;
-    const flashcardsOpen = lernbereicheWithChecks.has(id) && !isLernbereichActivityDone(completionIndex, id, "flashcards") ? 1 : 0;
-    return sum + startOpen + flashcardsOpen;
+    return sum + (isLernbereichActivityDone(completionIndex, id, "start") ? 0 : 1);
   }, 0);
   return remainingCheckSteps + remainingLernbereichActivities;
 }
@@ -3301,21 +2966,12 @@ function updateSessionActionButtons(context, disabled) {
   setDashboardMenuItemDisabledState(context.elements.deleteButton, disabled || !context.activeSession);
 }
 
-function updateRetentionActionButtons(context, disabled) {
-  setDashboardMenuItemDisabledState(context.elements.retentionManageButton, disabled);
-  setDashboardMenuItemDisabledState(context.elements.retentionDeleteButton, disabled || !context.hasRetentionEntries);
-}
-
 function setBarStatus(context, message, tone = "neutral") {
   setStatusNode(context.elements.statusNode, message, tone);
 }
 
 function setModalStatus(context, message, tone = "neutral") {
   setStatusNode(context.elements.modalStatusNode, message, tone);
-}
-
-function setRetentionBarStatus(context, message, tone = "neutral") {
-  setStatusNode(context.elements.retentionStatusNode, message, tone);
 }
 
 function closeModal(context) {
@@ -3558,8 +3214,6 @@ function mapSessionError(error) {
     || code === "42703"
     || normalized.includes("session_check_state")
     || normalized.includes("session_activity_completions")
-    || normalized.includes("session_flashcard")
-    || normalized.includes("refresh_flashcard_activity_for_lernbereich")
   ) {
      return "Die Session-/Feed-Migrationen sind im Supabase-Projekt noch nicht vollständig aktiv. Bitte die aktuellen Migrationen deployen und dann erneut speichern.";
   }
@@ -3590,30 +3244,6 @@ function mapDeleteSessionError(error) {
   }
 
    return "Die aktive Session konnte nicht gelöscht werden.";
-}
-
-function mapDeleteRetentionError(error) {
-  const code = String(error?.code || error?.error_code || "").trim();
-  const message = String(error?.message || "").trim();
-  const normalized = message.toLowerCase();
-
-  if (code === "PGRST202") {
-    return "Die Löschfunktion für Wiederholungen ist noch nicht im API-Schema verfügbar. Seite neu laden und erneut versuchen.";
-  }
-  if (message.includes("Authentication required")) {
-    return "Bitte melde dich zuerst an, um deine Wiederholungen zu löschen.";
-  }
-  if (
-   code === "42P01"
-   || code === "42703"
-   || normalized.includes("user_retention_scopes")
-   || normalized.includes("retention_flashcard")
-   || normalized.includes("user_retention_check_exclusions")
-  ) {
-    return "Die Retention-Löschlogik ist im Supabase-Projekt noch nicht vollständig aktiv. Bitte die aktuellen Migrationen deployen und erneut versuchen.";
-  }
-
-   return "Die Wiederholungen konnten nicht gelöscht werden.";
 }
 
 async function handleSave(context) {
@@ -3662,7 +3292,6 @@ async function handleSave(context) {
     updateSessionList(context);
     await Promise.all([
       refreshPrimaryFeedCard(context),
-      refreshCompletedPanel(context),
       refreshActivityOverview(context),
     ]);
     notifyFeedBadgeRefresh();
@@ -3689,7 +3318,7 @@ async function handleDelete(context) {
   }
 
   const confirmed = window.confirm(
-    "Aktive Session wirklich löschen? Das entfernt die aktive Session mit ihren sessionbezogenen Schritten, Versuchen und Feed-Einträgen. Wiederholungen bleiben unverändert.",
+    "Aktive Session wirklich löschen? Das entfernt die aktive Session mit ihren sessionbezogenen Schritten, Versuchen und Feed-Einträgen.",
   );
   if (!confirmed) return;
 
@@ -3709,54 +3338,16 @@ async function handleDelete(context) {
     updateSessionList(context);
     await Promise.all([
       refreshPrimaryFeedCard(context),
-      refreshCompletedPanel(context),
       refreshActivityOverview(context),
     ]);
     notifyFeedBadgeRefresh();
     closeModal(context);
-    setBarStatus(context, "Aktive Session gelöscht. Wiederholungen bleiben unverändert.", "success");
+    setBarStatus(context, "Aktive Session gelöscht.", "success");
   } catch (error) {
     console.error("Aktive Session konnte nicht gelöscht werden:", error);
     setBarStatus(context, mapDeleteSessionError(error), "error");
   } finally {
     setMutationBusy(context, false);
-  }
-}
-
-async function handleRetentionDelete(context) {
-  if (context.retentionIsSaving) return;
-  if (!context.supabase || !context.authState?.user) {
-    setRetentionBarStatus(context, "Bitte melde dich zuerst an, um deine Wiederholungen zu löschen.", "error");
-    return;
-  }
-
-  const confirmed = window.confirm(
-    "Alle Wiederholungen wirklich löschen? Das entfernt alle Retention-Lernbereiche mit Check-Auswahl, Flashcard-Ständen, laufenden Durchgängen und retentionbezogenen Feed-Einträgen. Die aktuelle Session bleibt unverändert.",
-  );
-  if (!confirmed) return;
-
-  setRetentionMutationBusy(context, true);
-  setRetentionBarStatus(context, "");
-
-  try {
-    const { error } = await context.supabase.rpc("delete_all_retention_data");
-    if (error) throw error;
-
-    if (context.elements.retentionOverlay?.classList.contains("open")) {
-      closeRetentionModal(context);
-    }
-
-    await Promise.all([
-      refreshPrimaryFeedCard(context),
-      refreshCompletedPanel(context),
-    ]);
-    notifyFeedBadgeRefresh();
-    setRetentionBarStatus(context, "Wiederholungen gelöscht. Die aktuelle Session bleibt unverändert.", "success");
-  } catch (error) {
-    console.error("Wiederholungen konnten nicht gelöscht werden:", error);
-    setRetentionBarStatus(context, mapDeleteRetentionError(error), "error");
-  } finally {
-    setRetentionMutationBusy(context, false);
   }
 }
 
@@ -3979,10 +3570,6 @@ function bindEvents(context) {
     void handleDelete(context);
   });
 
-  context.elements.retentionDeleteButton?.addEventListener("click", () => {
-    void handleRetentionDelete(context);
-  });
-
   context.elements.closeButton.addEventListener("click", () => {
     if (context.isSaving) return;
     closeModal(context);
@@ -4011,358 +3598,7 @@ function bindEvents(context) {
   context.elements.saveButton.addEventListener("click", () => {
     void handleSave(context);
   });
-
-  // Retention-Modal Events
-  context.elements.retentionManageButton?.addEventListener("click", () => {
-    void openRetentionModal(context);
-  });
-
-  context.elements.retentionCloseButton?.addEventListener("click", () => {
-    if (context.retentionIsSaving) return;
-    closeRetentionModal(context);
-  });
-
-  context.elements.retentionOverlay?.addEventListener("click", (event) => {
-    if (context.retentionIsSaving) return;
-    if (event.target === context.elements.retentionOverlay) {
-      closeRetentionModal(context);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      context.elements.retentionOverlay?.classList.contains("open") &&
-      !context.retentionIsSaving
-    ) {
-      closeRetentionModal(context);
-    }
-  });
-
-  context.elements.retentionResetButton?.addEventListener("click", () => {
-    if (context.retentionIsSaving) return;
-    void openRetentionModal(context);
-  });
-
-  context.elements.retentionSaveButton?.addEventListener("click", () => {
-    void handleRetentionSave(context);
-  });
 }
-
-// ─── Retention-Modal ───────────────────────────────────────────────────────
-
-function buildRetentionStateFromPersisted(lernbereiche, scopeRows, exclusionRows) {
-  const activeBySlug = new Set(
-    (Array.isArray(scopeRows) ? scopeRows : [])
-      .map((row) => String(row?.lernbereich_slug || "").trim())
-      .filter(Boolean),
-  );
-  const exclusionsBySlug = new Map();
-  (Array.isArray(exclusionRows) ? exclusionRows : []).forEach((row) => {
-    const slug = String(row?.lernbereich_slug || "").trim();
-    const checkId = String(row?.check_id || "").trim();
-    if (!slug || !checkId) return;
-    if (!exclusionsBySlug.has(slug)) exclusionsBySlug.set(slug, new Set());
-    exclusionsBySlug.get(slug).add(checkId);
-  });
-
-  const state = {};
-  lernbereiche.forEach((group) => {
-    group.items.forEach((lb) => {
-      const isActive = activeBySlug.has(lb.id);
-      const excluded = exclusionsBySlug.get(lb.id) || new Set();
-      const lbState = { active: isActive, checks: {} };
-      lb.checks.forEach((check) => {
-        if (excluded.has(check.id)) {
-          lbState.checks[check.id] = false;
-        }
-      });
-      state[lb.id] = lbState;
-    });
-  });
-  return state;
-}
-
-function buildRetentionDraftPayload(retentionDraft, lernbereiche) {
-  const activeLernbereiche = [];
-  const excludedChecksBySlug = {};
-
-  lernbereiche.forEach((group) => {
-    group.items.forEach((lb) => {
-      const lbState = retentionDraft[lb.id];
-      if (!lbState?.active) return;
-      activeLernbereiche.push(lb.id);
-      const excluded = lb.checks
-        .filter((check) => lbState.checks?.[check.id] === false)
-        .map((check) => check.id);
-      if (excluded.length) {
-        excludedChecksBySlug[lb.id] = excluded;
-      }
-    });
-  });
-
-  return {
-    p_active_lernbereiche: activeLernbereiche,
-    p_excluded_check_ids: Object.keys(excludedChecksBySlug).length ? excludedChecksBySlug : {},
-  };
-}
-
-function collectNewlyActivatedRetentionLernbereiche(retentionDraft, persistedRetentionDraft, lernbereiche) {
-  const newlyActivated = [];
-
-  lernbereiche.forEach((group) => {
-    group.items.forEach((lb) => {
-      const wasActive = Boolean(persistedRetentionDraft?.[lb.id]?.active);
-      const isActive = Boolean(retentionDraft?.[lb.id]?.active);
-      if (!wasActive && isActive) {
-        newlyActivated.push(lb.id);
-      }
-    });
-  });
-
-  return newlyActivated;
-}
-
-function setRetentionModalStatus(context, message, tone = "neutral") {
-  setStatusNode(context.elements.retentionModalStatusNode, message, tone);
-}
-
-function closeRetentionModal(context) {
-  context.elements.retentionOverlay.classList.remove("open");
-  document.body.style.overflow = "";
-  setRetentionModalStatus(context, "");
-}
-
-function updateRetentionCount(item, lb, retentionDraft) {
-  const lbState = retentionDraft[lb.id] || { active: false, checks: {} };
-  const total = lb.checks.length;
-  const selected = countSelectedChecks(lb, lbState);
-  item.querySelector(".lb-accord-count").textContent = `${lbState.active ? `${selected}/${total}` : total} Checks`;
-}
-
-function buildRetentionModal(context) {
-  const { retentionContainer } = context.elements;
-  retentionContainer.innerHTML = "";
-
-  context.lernbereiche.forEach((group) => {
-    const divider = document.createElement("div");
-    divider.className = "lb-group-divider";
-    divider.innerHTML = `<div class="lb-group-div-icon" style="background:${escapeHtml(group.iconBg)};color:${escapeHtml(group.iconColor)};">${escapeHtml(group.icon)}</div><span>${escapeHtml(group.group)}</span>`;
-    retentionContainer.appendChild(divider);
-
-    group.items.forEach((lb) => {
-      const lbState = context.retentionDraft[lb.id] || { active: false, checks: {} };
-      const item = document.createElement("div");
-      item.className = `lb-accord-item${lbState.active ? " active" : ""}`;
-      item.dataset.id = lb.id;
-
-      const total = lb.checks.length;
-      const selected = countSelectedChecks(lb, lbState);
-
-      item.innerHTML = `
-        <div class="lb-accord-head">
-          <label class="lb-toggle">
-            <input type="checkbox" ${lbState.active ? "checked" : ""}>
-            <span class="lb-toggle-slider"></span>
-          </label>
-          <span class="lb-accord-title">${escapeHtml(lb.name)}</span>
-          <span class="lb-accord-count">${lbState.active ? `${selected}/${total}` : total} Checks</span>
-          <span class="lb-accord-arrow">›</span>
-        </div>
-        <div class="lb-accord-body">
-          <div class="lb-kompetenz-actions">
-            <button class="btn-ghost btn-xs" data-action="all" type="button">Alle auswählen</button>
-            <button class="btn-ghost btn-xs" data-action="none" type="button">Alle abwählen</button>
-          </div>
-          <div class="lb-kompetenz-list">
-            ${lb.checks.map((check) => {
-              const checked = isCheckSelected(lbState, check.id);
-              const disabled = !lbState.active;
-              return `<label class="lb-kompetenz${disabled ? " disabled" : ""}">
-                <input type="checkbox" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} data-check-id="${escapeHtml(check.id)}">
-                ${escapeHtml(check.label)}
-              </label>`;
-            }).join("")}
-          </div>
-        </div>`;
-
-      const toggleLabel = item.querySelector(".lb-toggle");
-      const toggle = item.querySelector(".lb-toggle input");
-
-      toggleLabel?.addEventListener("click", (event) => {
-        event.stopPropagation();
-      });
-
-      toggle.addEventListener("change", () => {
-        const isActive = toggle.checked;
-        if (!context.retentionDraft[lb.id]) {
-          context.retentionDraft[lb.id] = { active: false, checks: {} };
-        }
-        context.retentionDraft[lb.id].active = isActive;
-        if (isActive) {
-          lb.checks.forEach((check) => {
-            if (context.retentionDraft[lb.id].checks[check.id] === undefined) {
-              context.retentionDraft[lb.id].checks[check.id] = true;
-            }
-          });
-          item.classList.add("active");
-        } else {
-          item.classList.remove("active");
-        }
-        const checkboxes = Array.from(item.querySelectorAll(".lb-kompetenz input"));
-        const labels = Array.from(item.querySelectorAll(".lb-kompetenz"));
-        checkboxes.forEach((checkbox, index) => {
-          checkbox.disabled = !isActive;
-          if (isActive && context.retentionDraft[lb.id].checks[lb.checks[index].id] !== false) {
-            checkbox.checked = true;
-          }
-          labels[index].classList.toggle("disabled", !isActive);
-        });
-        updateRetentionCount(item, lb, context.retentionDraft);
-      });
-
-      item.querySelector(".lb-accord-head")?.addEventListener("click", (event) => {
-        if (event.target.closest(".lb-toggle")) return;
-        item.classList.toggle("open");
-      });
-
-      item.querySelectorAll(".lb-kompetenz input").forEach((checkbox) => {
-        checkbox.addEventListener("change", () => {
-          if (!context.retentionDraft[lb.id]) {
-            context.retentionDraft[lb.id] = { active: true, checks: {} };
-          }
-          context.retentionDraft[lb.id].checks[checkbox.dataset.checkId] = checkbox.checked;
-          updateRetentionCount(item, lb, context.retentionDraft);
-        });
-      });
-
-      item.querySelector('[data-action="all"]')?.addEventListener("click", () => {
-        if (!context.retentionDraft[lb.id]?.active) return;
-        item.querySelectorAll(".lb-kompetenz input").forEach((checkbox) => {
-          checkbox.checked = true;
-          context.retentionDraft[lb.id].checks[checkbox.dataset.checkId] = true;
-        });
-        updateRetentionCount(item, lb, context.retentionDraft);
-      });
-
-      item.querySelector('[data-action="none"]')?.addEventListener("click", () => {
-        if (!context.retentionDraft[lb.id]?.active) return;
-        item.querySelectorAll(".lb-kompetenz input").forEach((checkbox) => {
-          checkbox.checked = false;
-          context.retentionDraft[lb.id].checks[checkbox.dataset.checkId] = false;
-        });
-        updateRetentionCount(item, lb, context.retentionDraft);
-      });
-
-      retentionContainer.appendChild(item);
-    });
-  });
-}
-
-async function openRetentionModal(context) {
-  if (!context.authState?.user || !context.lernbereiche.length || !context.supabase) return;
-
-  setRetentionModalStatus(context, "");
-  context.retentionDraft = {};
-  context.retentionPersistedDraft = {};
-  context.elements.retentionOverlay.classList.add("open");
-  document.body.style.overflow = "hidden";
-
-  try {
-    const [{ data: scopeRows, error: scopeError }, { data: exclusionRows, error: exclusionError }] = await Promise.all([
-      context.supabase
-        .from("user_retention_scopes")
-        .select("lernbereich_slug")
-        .eq("activity_type", "flashcards")
-        .eq("scope_type", "lernbereich")
-        .eq("status", "active"),
-      context.supabase
-        .from("user_retention_check_exclusions")
-        .select("lernbereich_slug, check_id"),
-    ]);
-
-    if (scopeError) throw scopeError;
-    if (exclusionError) throw exclusionError;
-
-    context.retentionDraft = buildRetentionStateFromPersisted(context.lernbereiche, scopeRows, exclusionRows);
-    context.retentionPersistedDraft = cloneState(context.retentionDraft);
-    buildRetentionModal(context);
-  } catch (error) {
-    console.error("Retention-Scopes konnten nicht geladen werden:", error);
-    setRetentionModalStatus(context, "Der aktuelle Wiederholungsstand konnte nicht geladen werden.", "error");
-  }
-}
-
-function setRetentionMutationBusy(context, busy) {
-  context.retentionIsSaving = busy;
-  updateRetentionActionButtons(context, busy);
-  context.elements.retentionSaveButton.disabled = busy;
-  context.elements.retentionResetButton.disabled = busy;
-  context.elements.retentionCloseButton.disabled = busy;
-  context.elements.retentionSaveButton.textContent = busy ? "Speichern ..." : "Übernehmen";
-}
-
-function mapRetentionError(error) {
-  const code = String(error?.code || error?.error_code || "").trim().toUpperCase();
-  const message = String(error?.message || "").trim();
-
-  if (code === "PGRST202") {
-    return "Die Retention-Funktion ist noch nicht im API-Schema verfügbar. Seite neu laden und erneut versuchen.";
-  }
-  if (message.includes("Authentication required")) {
-    return "Bitte melde dich zuerst an.";
-  }
-  if (code === "42P01" || code === "42703") {
-    return "Die Retention-Migrationen sind noch nicht vollständig aktiv. Bitte deployen und erneut versuchen.";
-  }
-  if (message) {
-    return `Wiederholungen konnten nicht gespeichert werden. Detail: ${message}`;
-  }
-  return "Wiederholungen konnten nicht gespeichert werden.";
-}
-
-async function handleRetentionSave(context) {
-  if (context.retentionIsSaving) return;
-  if (!context.supabase || !context.authState?.user) {
-    setRetentionModalStatus(context, "Bitte melde dich zuerst an.", "error");
-    return;
-  }
-
-  const payload = buildRetentionDraftPayload(context.retentionDraft, context.lernbereiche);
-  const newlyActivatedLernbereiche = collectNewlyActivatedRetentionLernbereiche(
-    context.retentionDraft,
-    context.retentionPersistedDraft,
-    context.lernbereiche,
-  );
-
-  setRetentionMutationBusy(context, true);
-  setRetentionModalStatus(context, "Speichere Wiederholungen ...");
-
-  try {
-    const { error } = await context.supabase.rpc("manage_retention_scopes", payload);
-    if (error) throw error;
-
-    if (newlyActivatedLernbereiche.length) {
-      rememberManualRetentionPriority(newlyActivatedLernbereiche);
-    }
-
-    context.retentionPersistedDraft = cloneState(context.retentionDraft);
-
-    await Promise.all([
-      refreshPrimaryFeedCard(context),
-      refreshCompletedPanel(context),
-    ]);
-    notifyFeedBadgeRefresh();
-    closeRetentionModal(context);
-  } catch (error) {
-    console.error("Retention-Scopes konnten nicht gespeichert werden:", error);
-    setRetentionModalStatus(context, mapRetentionError(error), "error");
-  } finally {
-    setRetentionMutationBusy(context, false);
-  }
-}
-
-// ─── Ende Retention-Modal ──────────────────────────────────────────────────
 
 function createContext(root, lernbereiche) {
   const elements = {
@@ -4395,17 +3631,6 @@ function createContext(root, lernbereiche) {
     targetDateInput: document.getElementById("lbTargetDateInput"),
     statusNode: document.getElementById("lbSessionStatus"),
     modalStatusNode: document.getElementById("lbModalStatus"),
-    retentionList: root.querySelector("[data-dashboard-retention-list]"),
-    retentionSummary: root.querySelector("[data-dashboard-retention-summary]"),
-    retentionManageButton: document.getElementById("retentionOpenBtn"),
-    retentionDeleteButton: document.getElementById("retentionDeleteBtn"),
-    retentionOverlay: document.getElementById("retentionOverlay"),
-    retentionContainer: document.getElementById("retentionAccordionContainer"),
-    retentionCloseButton: document.getElementById("retentionCloseBtn"),
-    retentionSaveButton: document.getElementById("retentionSaveBtn"),
-    retentionResetButton: document.getElementById("retentionResetBtn"),
-    retentionModalStatusNode: document.getElementById("retentionModalStatus"),
-    retentionStatusNode: document.getElementById("retentionStatus"),
     activitySummary: root.querySelector("[data-dashboard-activity-summary]"),
     activityTotal: root.querySelector("[data-dashboard-activity-total]"),
     activityMeta: root.querySelector("[data-dashboard-activity-meta]"),
@@ -4458,21 +3683,16 @@ function createContext(root, lernbereiche) {
     greetingRefreshTimerId: null,
     isSaving: false,
     persistedStateLoaded: false,
-    retentionDraft: {},
-    retentionPersistedDraft: {},
-    retentionIsSaving: false,
-    hasRetentionEntries: false,
     worklistFilter: loadDashboardWorklistFilter(),
-    retentionCheckIds: new Set(),
     elements,
   };
 }
 
 async function refreshDashboardFromServer(context) {
   if (!context.supabase || !context.authState?.user || !context.persistedStateLoaded) return;
-  if (context.isSaving || context.retentionIsSaving || context.isRefreshing) return;
+  if (context.isSaving || context.isRefreshing) return;
   // Offene Modals nicht unter dem Nutzer neu aufbauen.
-  if (context.elements.overlay?.classList.contains("open") || context.elements.retentionOverlay?.classList.contains("open")) return;
+  if (context.elements.overlay?.classList.contains("open")) return;
   if (Date.now() - (context.lastRefreshAt || 0) < 5000) return;
 
   context.isRefreshing = true;
@@ -4482,13 +3702,11 @@ async function refreshDashboardFromServer(context) {
     context.state = persisted.state;
     context.activeSession = persisted.session;
     context.sessionCompletions = persisted.completions;
-    context.retentionCheckIds = await loadRetentionCheckIds(context);
     updatePlanSummary(context);
     updateSessionList(context);
     updateSessionActionButtons(context, false);
     await Promise.all([
       refreshPrimaryFeedCard(context),
-      refreshCompletedPanel(context),
       refreshActivityOverview(context),
     ]);
   } catch (error) {
@@ -4560,7 +3778,6 @@ export async function initDashboardModule() {
   initProgressBars();
   initActionFeed(root, materialUrl);
   bindActionCardList(root.querySelector("[data-dashboard-session-list]"));
-  bindActionCardList(root.querySelector("[data-dashboard-retention-list]"));
   initCardMenuDismiss(root);
   initDashboardPanelHelp(root);
 
@@ -4588,10 +3805,7 @@ export async function initDashboardModule() {
   setupWorklistFilters(context);
   updatePlanSummary(context);
   updateSessionList(context);
-  updateRetentionSummary(context);
-  renderDashboardPanelMessage(context.elements.retentionList, RETENTION_LOADING_MESSAGE);
   updateSessionActionButtons(context, true);
-  updateRetentionActionButtons(context, true);
   setBarStatus(context, "");
   applyPrimaryFeedLoadingState(context);
   applyActivityOverview(context, null);
@@ -4604,8 +3818,6 @@ export async function initDashboardModule() {
 
   if (!authState.configured) {
     applyPrimaryFeedErrorState(context);
-    updateRetentionSummary(context, [], RETENTION_UNAVAILABLE_MESSAGE);
-    renderDashboardPanelMessage(context.elements.retentionList, RETENTION_UNAVAILABLE_MESSAGE);
     setStatusNode(context.elements.activityStatusNode, ACTIVITY_UNAVAILABLE_MESSAGE, "warning");
     setStatusNode(context.elements.activityMapStatusNode, ACTIVITY_UNAVAILABLE_MESSAGE, "warning");
     setBarStatus(context, "Der Session-Speicher ist noch nicht konfiguriert.");
@@ -4615,8 +3827,6 @@ export async function initDashboardModule() {
 
   if (authState.error) {
     applyPrimaryFeedErrorState(context);
-    updateRetentionSummary(context, [], RETENTION_UNAVAILABLE_MESSAGE);
-    renderDashboardPanelMessage(context.elements.retentionList, RETENTION_UNAVAILABLE_MESSAGE);
     setStatusNode(context.elements.activityStatusNode, ACTIVITY_UNAVAILABLE_MESSAGE, "error");
     setStatusNode(context.elements.activityMapStatusNode, ACTIVITY_UNAVAILABLE_MESSAGE, "error");
     setBarStatus(context, "Die Verbindung zur Session-Datenbank konnte nicht aufgebaut werden.", "error");
@@ -4631,7 +3841,6 @@ export async function initDashboardModule() {
   }
 
   updateGreetingHeading(context);
-  updateRetentionActionButtons(context, false);
 
   try {
     const persisted = await loadPersistedState(context.supabase, lernbereiche);
@@ -4641,17 +3850,14 @@ export async function initDashboardModule() {
     context.persistedStateLoaded = true;
     context.lastRefreshAt = Date.now();
     updateSessionActionButtons(context, false);
-    context.retentionCheckIds = await loadRetentionCheckIds(context);
     updatePlanSummary(context);
     updateSessionList(context);
     await Promise.all([
       refreshPrimaryFeedCard(context),
-      refreshCompletedPanel(context),
       refreshActivityOverview(context),
     ]);
     updateSessionActionButtons(context, false);
-    updateRetentionActionButtons(context, false);
-    setBarStatus(context, "");
+      setBarStatus(context, "");
     await openSharedSessionFromUrl(context);
   } catch (error) {
     console.error("Aktive Session konnte nicht geladen werden:", error);

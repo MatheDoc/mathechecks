@@ -18,8 +18,8 @@ import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=2026
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { awardXp, recordUserActivity } from "../platform/progress-client.js?v=20261121-feed-simple";
-import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261130-auto-popup";
+import { awardXp, recordUserActivity } from "../platform/progress-client.js?v=20261213-ohne-flashcards";
+import { showTaskCompletionPopup } from "./ui/task-completion-popup.js?v=20261213-ohne-flashcards";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 
 const JUMP_NAV_ID = "warmup-jump-nav";

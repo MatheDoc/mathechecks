@@ -143,13 +143,12 @@ Im aktuellen Projekt lief der MVP bewusst remote-first, weil Docker lokal noch f
 - Die Frontend-Brücke liest `supabase_oauth_providers` aus `_config.yml`; aktuell werden `google` und `apple` als OAuth-Buttons in `konto.html` gerendert.
 - E-Mail-Link-, OAuth- und Recovery-Redirects führen auf `konto.html` zurück; ein separater Auth-Callback ist nicht nötig.
 - `dashboard.html` lädt, speichert und löscht die aktive Lern-Session inzwischen über Supabase; die Session-Auswahl arbeitet dort mit stabilen `check_id`-Werten.
-- Feed-Links öffnen Module normal (`?check_id=…`); nur Retention-Flashcards laufen mit Feed-Kontext und Serverrunden.
+- Feed-Links öffnen Module normal (`?check_id=…`); es gibt keinen Feed-Kontext mehr.
 
 ## Aktuelle Frontend-Feed-Semantik
 
 - `activity_key` identifiziert eine Session-Aktivität, zum Beispiel `check:<check_id>:training` oder `lernbereich:<slug>:start`.
 - Session-Aktivitäten haben keinen eigenen Feed-Kontext mehr; Abschluss läuft überall über das Haken-Icon und das einheitliche Abschluss-Popup.
-- Nur Retention-Flashcards nutzen noch `feed=1`, `activity_key=retention:…`, `activity_step` und `activity_run`.
 
 ## Noch offen
 

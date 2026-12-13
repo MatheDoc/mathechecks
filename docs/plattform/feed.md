@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabase/migrations/20261121120000_feed_simplification.sql` (neues Modell) und `20261121130000_feed_legacy_cleanup.sql` (Altlasten des Cursor-Feeds entfernt).
+Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabase/migrations/20261121120000_feed_simplification.sql` (neues Modell) und `20261121130000_feed_legacy_cleanup.sql` (Altlasten des Cursor-Feeds entfernt); Flashcards und Retention entfernt mit `20261213120000_flashcards_und_retention_entfernen.sql`.
 
 - Tabellen und RPCs im Gesamtzusammenhang stehen in `docs/plattform/datenbank.md`.
 - Quoten und Abschluss-Popup stehen in `docs/plattform/quoten.md`.
@@ -23,7 +23,6 @@ Kanonische, normative Feed-Spezifikation. Umgesetzt mit den Migrationen `supabas
 | --- | --- | --- |
 | `start` | je Lernbereich | `lernbereich:{slug}:start` |
 | `training`, `test`, `recall`, `feynman` | je Check | `check:{check_id}:{step}` |
-| `flashcards` | je Lernbereich mit mindestens einem Check in der Session | `lernbereich:{slug}:flashcards` |
 
 Didaktische Kettenreihenfolge je Check: `training` → `test` → `recall` → `feynman`.
 
@@ -38,7 +37,6 @@ Sobald das Modul die Aktivität als durchgemacht meldet (das Abschluss-Popup öf
 - `training`: Aufgabe vollständig bearbeitet. Ein Durchgang mit global eingeblendeten Lösungen wird nicht gewertet und zählt nicht.
 - `test`: Testdurchgang beendet.
 - `recall`, `feynman`: KI-Auswertung des Durchgangs liegt vor (Popup öffnet sich); das Ergebnis fließt nur in die Quote.
-- `flashcards`: Durchgang beendet (frei oder Retention).
 - `start`: Öffnen der Startseite des Lernbereichs.
 
 ## Datenmodell
@@ -56,10 +54,7 @@ Es gibt genau einen Schreibweg mit zwei Einstiegen:
 - `record_user_activity(...)` (alle Module) ruft `credit_session_activity(...)` auf.
 - `complete_session_start(p_lernbereich_slug)` für `start`.
 
-`credit_session_activity` trägt den Abschluss idempotent in die aktive Session ein, falls die Aktivität dazugehört und noch offen ist. Bei neuer Gutschrift:
-
-- Der user-scoped Aktivitätszähler (`user_feed_activity_counters`) für den Retention-Takt steigt um 1.
-- Sind danach alle Check-Schritte eines Lernbereichs erledigt, startet die Flashcards-Wiederholung des Lernbereichs (`user_retention_scopes`).
+`credit_session_activity` trägt den Abschluss idempotent in die aktive Session ein, falls die Aktivität dazugehört und noch offen ist.
 
 ## Empfehlung (`get_feed_recommendation`)
 
@@ -67,19 +62,16 @@ Zustandslos berechnet bei jedem Aufruf. Kandidaten:
 
 - offenes `start`
 - je Check der erste offene Schritt in Kettenreihenfolge
-- offenes `flashcards`, sobald alle `training`-Schritte des Lernbereichs erledigt sind
 
 `G` = empfohlener Abstand zwischen zwei Schritten derselben Kette (`system_settings.feed.recommendation_gap_hours`, Standard 20 h, „über Nacht“). Anker einer Kette ist ihr letzter Abschluss.
 
 Prioritätsklassen:
 
-1. **Reife Folgeschritte**: Anker + `G` ist erreicht. Weiter fortgeschrittene Ketten zuerst (mehr erledigte Schritte), dann ältester Anker. `flashcards` reift mit dem letzten `training` des Lernbereichs + `G`.
+1. **Reife Folgeschritte**: Anker + `G` ist erreicht. Weiter fortgeschrittene Ketten zuerst (mehr erledigte Schritte), dann ältester Anker.
 2. **Neuer Stoff**: `start` und erste `training`s noch unberührter Checks, in Lernbereichs-Reihenfolge (Gebiet, Sortierindex), innerhalb eines Lernbereichs `start` vor den Trainings nach Check-Nummer.
 3. **Vorgezogene Folgeschritte**: Anker + `G` noch nicht erreicht; früheste Reife zuerst. Es gibt keinen Wartezustand: Solange etwas offen ist, gibt es eine Empfehlung.
 
 Konsolidieren geht damit vor neuem Stoff, und neuer Stoff vor zu frühem Wiederholen.
-
-Fällige Retention-Flashcards werden im Frontend vor einer Klasse-3-Empfehlung gezeigt (siehe Retention).
 
 ## Tagesziel und Badge (`feed_attention_summary`)
 
@@ -88,7 +80,6 @@ Der rote Punkt mit Zahl im Header ist ein schlichtes Tagessignal („heute noch 
 - `tagesziel = ceil(max(activities_per_day, erforderliches Tempo))`
 - erforderliches Tempo nur bei explizitem Zieldatum: `(offen + heute erledigt) / max(Zieldatum − heute, 1)` – bezogen auf den Stand zu Tagesbeginn, damit das Ziel über den Tag stabil bleibt.
 - `badge = min(offen, max(0, tagesziel − heute erledigt))`; der Tag läuft nach `Europe/Berlin`.
-- Im Frontend kommen fällige Retention-Flashcards dazu.
 - Es gibt keine Zustände „fällig“/„überfällig“. Den Zeitdruck zeigt nur die Einschätzung neben dem Zieldatum (z. B. „Sportlich“).
 
 ## Abschluss-Popup
@@ -98,14 +89,10 @@ Einheitlich für alle Aktivitäten (`assets/js/modules/ui/task-completion-popup.
 ## Links und Module
 
 - Feed-Links öffnen das Modul ganz normal, bei Check-Aktivitäten mit `?check_id=…` (Modul scrollt zum Check). Keine `feed`-/`activity_*`-Parameter.
-- Nur Retention-Flashcards laufen noch im Feed-Kontext (`?feed=1&activity_key=retention:…`) mit eigenen Serverrunden und eigenem Entscheidungsdialog.
 
-## Retention
+## Wiederholung
 
-- Retention bleibt user-scoped und getrennt vom Session-Fortschritt (`user_retention_scopes`, `retention_flashcard_*`).
-- Start: sobald alle Check-Schritte eines Lernbereichs der Session erledigt sind.
-- Takt: über den Aktivitätszähler (jede neue Session-Gutschrift zählt).
-- Ein Retention-Durchgang auf einem Lernbereich mit offener Session-`flashcards`-Aktivität schreibt diese gut.
+Es gibt derzeit keine Retention (Wiederholung über die Session hinaus). Karteikarten und Wiederholen entstehen neu als Lernformate (`lernformate.md`).
 
 ## Goldszenarien
 
@@ -117,5 +104,4 @@ Einheitlich für alle Aktivitäten (`assets/js/modules/ui/task-completion-popup.
 6. Start-Aktivität eines Lernbereichs frei abgehakt: zählt, Badge sinkt.
 7. Zieldatum geändert: Tagesziel ändert sich sofort; erledigte Aktivitäten bleiben.
 8. Check entfernt: seine Aktivitäten fallen aus Fortschritt und Empfehlung.
-9. Letzter Check-Schritt eines Lernbereichs erledigt: Flashcards-Wiederholung startet.
-10. Zwei Tabs: Es gibt keinen Lock; beide zeigen nach dem nächsten Laden dieselbe Empfehlung.
+9. Zwei Tabs: Es gibt keinen Lock; beide zeigen nach dem nächsten Laden dieselbe Empfehlung.

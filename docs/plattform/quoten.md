@@ -101,9 +101,8 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 ### Abschluss-Controls
 
 - Kartenköpfe haben **kein** Abschluss-Icon (Haken) mehr.
-- `warmup`, `training`, `test`, `recall`, `feynman` und `flashcards` öffnen das Abschluss-Popup **von selbst**, sobald die Aktivität fertig ist (Warm-Up: letzte Karte; Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; Test: Durchgang beendet; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor; Flashcards: letzte Karte der Runde bewertet), einmal je Durchgang. Ein beim Laden wiederhergestellter fertiger Stand öffnet kein Popup. Baustein: `attachFreeCompletionControl` (`ui/feed-card-controls.js`).
+- `warmup`, `training`, `test`, `recall` und `feynman` öffnen das Abschluss-Popup **von selbst**, sobald die Aktivität fertig ist (Warm-Up: letzte Karte; Training: alle prüfbaren Fragen korrekt beantwortet oder aufgelöst; Test: Durchgang beendet; `recall`: alle Items korrekt oder aufgelöst; `feynman`: KI-Auswertung liegt vor), einmal je Durchgang. Ein beim Laden wiederhergestellter fertiger Stand öffnet kein Popup. Baustein: `attachFreeCompletionControl` (`ui/feed-card-controls.js`).
 - `start` gilt beim Öffnen der Seite als durchgemacht (still, ohne Popup). `kompetenzliste` hat kein Abschlusssignal. Im Player (`lernformate.md`) gibt es kein Popup.
-- Nur Retention-Flashcards nutzen noch den Feed-Entscheidungsdialog (eigene Serverrunden).
 
 ### Abschluss-Popup
 
@@ -132,7 +131,7 @@ Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scr
 
 ### Dashboard-Worklist
 
-- Eine Box listet die Session-Checks (oder wahlweise alle Checks oder Auffrischen-Checks)als sortierte Fortschrittsbalken, die schwächsten oben.
+- Eine Box listet die Session-Checks (oder wahlweise alle Checks) als sortierte Fortschrittsbalken, die schwächsten oben.
 - Klick auf einen Check öffnet das Training dieses Checks. Ein abgeschlossenes Training zählt für den Session-Fortschritt und hebt die Session-Quote, weil diese nur ein View-Filter auf die Check-Quote ist.
 
 ### Session-Hervorhebung

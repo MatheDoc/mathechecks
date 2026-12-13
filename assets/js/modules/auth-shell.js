@@ -1,11 +1,10 @@
-import { loadFeedAttentionSummary, loadFeedContentMeta, loadFeedProjection } from "../platform/feed-projection.js?v=20261121-feed-simple";
+import { loadFeedAttentionSummary, loadFeedContentMeta, loadFeedProjection } from "../platform/feed-projection.js?v=20261213-ohne-flashcards";
 import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
-import { syncXpIndicator } from "../platform/xp-indicator.js?v=20261121-feed-simple";
+import { syncXpIndicator } from "../platform/xp-indicator.js?v=20261213-ohne-flashcards";
 
 const FEED_BADGE_UPDATE_EVENT = "mathechecks:feed-updated";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
 const TAB_USER_SESSION_KEY = "mathechecks.tabUser.v1";
-const MANUAL_RETENTION_PRIORITY_STORAGE_KEY = "mathechecks.manualRetentionPriority.v1";
 
 // Der lokale Aufgaben-/Lösungszustand ist an einen Tab-Scope gebunden. Wechselt der Nutzer
 // (Login, Logout, Kontowechsel), wird der alte Scope samt Daten verworfen und ein neuer erzeugt.
@@ -20,7 +19,6 @@ function syncTabScopeWithUser(userId) {
 
     const oldScope = window.sessionStorage.getItem(TAB_SCOPE_SESSION_KEY);
     window.sessionStorage.removeItem(TAB_SCOPE_SESSION_KEY);
-    window.sessionStorage.removeItem(MANUAL_RETENTION_PRIORITY_STORAGE_KEY);
     if (!oldScope) return;
 
     const scopeSegment = `::${oldScope}`;

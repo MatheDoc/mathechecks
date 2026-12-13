@@ -15,7 +15,7 @@ import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
 import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261212-fuss4";
 import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261130-notizen";
 
-// Sperren je Modul mit Grund (Tooltip). Test, Recall und Flashcards: Abruf ohne Hilfen; der Rechner bleibt frei.
+// Sperren je Modul mit Grund (Tooltip). Test und Recall: Abruf ohne Hilfen; der Rechner bleibt frei.
 const WITHOUT_HELP = (what) => ({
   tipps: `${what} ohne Hilfen`,
   beispiel: `${what} ohne Hilfen`,
@@ -25,7 +25,6 @@ const WITHOUT_HELP = (what) => ({
 const MODULE_LOCKS = {
   test: WITHOUT_HELP("Im Test"),
   recall: WITHOUT_HELP("Im Recall"),
-  flashcards: WITHOUT_HELP("Bei den Flashcards"),
   feynman: {
     tipps: "In Feynman erklärst du selbst, ohne Tipps",
   },

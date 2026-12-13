@@ -86,49 +86,6 @@
             </div>
         </article>
 
-        <article class="check-card dashboard-panel dashboard-panel--completed" data-dashboard-completed-panel>
-            <div class="check-card__header">
-                <div class="check-card__header-left">
-                    <span class="check-card__title dashboard-panel__title">Auffrischen</span>
-                </div>
-                <div class="check-card__header-actions">
-                    <details class="dashboard-panel__help">
-                        <summary class="dashboard-panel__help-trigger" aria-label="Erklärung zu Wiederholungen">
-                            <span class="dashboard-panel__help-icon" aria-hidden="true">i</span>
-                        </summary>
-                        <div class="dashboard-panel__help-popover" role="note">
-                            <p>Zeigt dir Lernbereiche, die du von Zeit zu Zeit auffrischen möchtest. Die Lernbereich-Checks werden als Flashcards unter den Session-Feed gemischt. Über Bearbeiten kannst du Checks hinzufügen und entfernen.</p>
-                        </div>
-                    </details>
-                    <details class="check-card__actions-menu" data-dashboard-retention-menu>
-                        <summary class="check-card__actions-trigger" aria-label="Aktionen zu Wiederholungen">
-                            <span class="check-card__actions-dots" aria-hidden="true">
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </span>
-                        </summary>
-                        <div class="check-card__actions-popover" role="menu" aria-label="Aktionen zu Wiederholungen">
-                            <button class="check-card__actions-item" type="button" id="retentionOpenBtn" role="menuitem">
-                                <span class="check-card__actions-icon" aria-hidden="true">✎</span>
-                                <span>Bearbeiten</span>
-                            </button>
-                            <button class="check-card__actions-item dashboard-panel__menu-item--danger" type="button" id="retentionDeleteBtn" role="menuitem">
-                                <span class="check-card__actions-icon" aria-hidden="true">✕</span>
-                                <span>Löschen</span>
-                            </button>
-                        </div>
-                    </details>
-                </div>
-            </div>
-
-            <div class="check-card__body dashboard-panel__body">
-                <p class="dashboard-panel__summary" data-dashboard-retention-summary></p>
-                <p class="dashboard-panel__status" id="retentionStatus" aria-live="polite" hidden></p>
-                <ul class="action-list dashboard-panel__list" data-dashboard-retention-list></ul>
-            </div>
-        </article>
-
         </div><!-- /.dashboard-col--left -->
 
         <div class="dashboard-col--middle">
@@ -158,10 +115,6 @@
                             <button class="check-card__actions-item dashboard-worklist__filter is-active" type="button" role="menuitemradio" aria-checked="true" data-dashboard-worklist-filter="session">
                                 <span class="check-card__actions-icon" aria-hidden="true">🎯</span>
                                 <span>Session</span>
-                            </button>
-                            <button class="check-card__actions-item dashboard-worklist__filter" type="button" role="menuitemradio" aria-checked="false" data-dashboard-worklist-filter="retention">
-                                <span class="check-card__actions-icon" aria-hidden="true">🔄</span>
-                                <span>Auffrischen</span>
                             </button>
                             <button class="check-card__actions-item dashboard-worklist__filter" type="button" role="menuitemradio" aria-checked="false" data-dashboard-worklist-filter="all">
                                 <span class="check-card__actions-icon" aria-hidden="true">📊</span>
@@ -320,26 +273,6 @@
         </div>
 
         <div id="lbAccordionContainer"></div>
-    </div>
-</div>
-
-<div class="lb-overlay" id="retentionOverlay">
-    <div class="lb-modal">
-        <div class="lb-modal-head">
-            <div>
-                <h2>Wiederholungen verwalten</h2>
-                <p>Wähle Lernbereiche für Retention-Flashcards und passe die Check-Auswahl an.</p>
-            </div>
-            <button class="lb-close" id="retentionCloseBtn" type="button">X</button>
-        </div>
-
-        <div id="retentionAccordionContainer"></div>
-
-        <div class="lb-modal-footer">
-            <p class="lb-status-message lb-modal-status" id="retentionModalStatus" aria-live="polite" hidden></p>
-            <button class="btn-ghost" type="button" id="retentionResetBtn">Zurücksetzen</button>
-            <button class="btn-primary" type="button" id="retentionSaveBtn">Übernehmen</button>
-        </div>
     </div>
 </div>
 

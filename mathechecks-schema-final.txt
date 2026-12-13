@@ -136,7 +136,7 @@ Hash-Zugriff aus dem Ordner `_data/lernbereiche/`; `lb_meta` liefert
 {% assign lb_meta = site.data.lernbereiche_liste | where: "slug", page.lernbereich | first %}
 {% assign gebiet_info = site.data.gebiete | where: "key", page.gebiet | first %}
 {% assign base_url = site.url | append: "/lernbereiche/" | append: page.gebiet | append: "/" | append: page.lernbereich | append: "/" %}
-{% assign modules = "start,kompetenzliste,training,recall,feynman,skript,flashcards" | split: "," %}
+{% assign modules = "start,kompetenzliste,training,recall,feynman,skript" | split: "," %}
 {% assign prereq_names = lb.vorkenntnisse | map: "name" %}
 <script type="application/ld+json">
 {
@@ -205,12 +205,9 @@ für die anderen Module kommen jetzt aus `checks.json`.
     {% assign resource_type = "self-explanation exercise" %}
   {% when "skript" %}
     {% assign entity_type = "Article" %}
-  {% when "flashcards" %}
-    {% assign entity_type = "LearningResource" %}
-    {% assign resource_type = "flashcards" %}
 {% endcase %}
 
-{% assign assesses_modules = "training,recall,feynman,flashcards" | split: "," %}
+{% assign assesses_modules = "training,recall,feynman" | split: "," %}
 
 <script type="application/ld+json">
 {
@@ -291,11 +288,6 @@ Kompetenzformulierungen aus `checks.json`.
 
   {% when "skript" %}
     <p class="module-intro-text">{{ lb.worum_geht_es }}</p>
-
-  {% when "flashcards" %}
-    <p class="module-intro-text">
-      Wiederhole zentrale Begriffe und Verfahren zu {{ lb_meta.name }} mit Karteikarten.
-    </p>
 
 {% endcase %}
 ```

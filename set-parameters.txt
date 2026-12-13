@@ -102,12 +102,6 @@ values
     'Gewicht eines offenen Kompetenzlisten-Schritts für die Druckberechnung.'
   ),
   (
-    'feed.retention_activity_base_gap',
-    5,
-    null,
-    'Basisabstand N für Retention-Flashcards; weitere Wiedereinblendungen wachsen linear als N, 2N, 3N, ...'
-  ),
-  (
     'proficiency.review_base_gap_days',
     5,
     null,
