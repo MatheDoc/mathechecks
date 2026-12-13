@@ -17,7 +17,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $repoRoot
 try {
   Write-Host "Nutze Supabase CLI: $SupabaseExe"
-  & $SupabaseExe db push @DbPushArgs
+  & $SupabaseExe db push --remote @DbPushArgs
   if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
   }

@@ -77,11 +77,12 @@ Wichtig:
 Bedeutung in MatheChecks:
 
 - Spielt die lokalen Migrationen in das verlinkte Remote-Supabase-Projekt ein.
+- Ab CLI v3 zielt `db push` standardmäßig auf die lokale Datenbank; für das gehostete Projekt ist `--remote` nötig: `supabase db push --remote` (Trockenlauf: `--dry-run`, Stand prüfen: `supabase migration list --remote`). `deploy-remote.ps1` setzt das Flag selbst.
 - Das ist der Schritt, der echte Tabellen, Funktionen und Policies im gehosteten Projekt anlegt oder ändert.
 
 Windows-Hinweis für dieses Repo:
 
-- Auf diesem Rechner liegt die CLI aktuell unter `C:\Users\fue\bin\supabase.exe` und nicht im globalen `PATH`.
+- Auf diesem Rechner liegt die CLI aktuell unter `C:\Users\fue\bin\supabase.exe` (v3.6.0, Update von Hand aus dem GitHub-Release) und nicht im globalen `PATH`.
 - Für verlässliche Remote-Deploys gibt es deshalb zusätzlich das Repo-Skript `supabase/deploy-remote.ps1`.
 - Typischer Aufruf: `& .\supabase\deploy-remote.ps1`
 - Das Skript spielt zuerst offene Datenbankmigrationen ein und deployt danach die Edge Functions `recall-evaluate` und `feynman-evaluate`.
@@ -100,7 +101,7 @@ Wichtig:
 3. `supabase db reset`
 4. lokale Prüfung von Auth, RPCs und Schema
 5. `supabase link`
-6. `supabase db push`
+6. `supabase db push --remote`
 
 Hinweis:
 
