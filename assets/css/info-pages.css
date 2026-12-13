@@ -132,24 +132,9 @@ body.page-legal.page-static-narrow .shell-main h2 {
   transition: fill 350ms ease, stroke 350ms ease;
 }
 
-.kg-node.active.type-training {
-  fill: var(--mt-training, #2f7fe6);
-  stroke: var(--mt-training, #2f7fe6);
-}
-
-.kg-node.active.type-recall {
-  fill: var(--mt-recall, #a78bfa);
-  stroke: var(--mt-recall, #a78bfa);
-}
-
-.kg-node.active.type-feynman {
-  fill: var(--mt-feynman, #31cda8);
-  stroke: var(--mt-feynman, #31cda8);
-}
-
-.kg-node.active.type-test {
-  fill: var(--mt-test, #38bdf8);
-  stroke: var(--mt-test, #38bdf8);
+.kg-node.active {
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
 .kg-node-label {
@@ -189,20 +174,8 @@ body.page-legal.page-static-narrow .shell-main h2 {
   transition: stroke-dashoffset 500ms ease;
 }
 
-.kg-ring-fg.type-training {
-  stroke: var(--mt-training, #2f7fe6);
-}
-
-.kg-ring-fg.type-recall {
-  stroke: var(--mt-recall, #a78bfa);
-}
-
-.kg-ring-fg.type-feynman {
-  stroke: var(--mt-feynman, #31cda8);
-}
-
-.kg-ring-fg.type-test {
-  stroke: var(--mt-test, #38bdf8);
+.kg-ring-fg {
+  stroke: var(--accent);
 }
 
 .kg-ring-pct {
@@ -241,27 +214,12 @@ body.page-legal.page-static-narrow .shell-main h2 {
   color: var(--text-dim);
 }
 
-.konzept-legend__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex: 0 0 auto;
-}
-
-.konzept-legend__dot--training {
-  background: var(--mt-training, #2f7fe6);
-}
-
-.konzept-legend__dot--recall {
-  background: var(--mt-recall, #a78bfa);
-}
-
-.konzept-legend__dot--feynman {
-  background: var(--mt-feynman, #31cda8);
-}
-
-.konzept-legend__dot--test {
-  background: var(--mt-test, #38bdf8);
+/* Kürzel wie in den Knoten der Grafik (konzept-grafik.js) */
+.konzept-legend__kuerzel {
+  min-width: 18px;
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
 }
 
 body.page-legal .shell-main p.konzept-note {

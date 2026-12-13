@@ -33,7 +33,7 @@
             <details class="topbar-picker topbar-picker--lb" data-topbar-picker>
                 <summary class="topbar-picker__trigger"
                     aria-label="Lernbereich wechseln{% if current_lb %} (aktuell: {{ current_lb.name }}){% endif %}"
-                    title="Lernbereich wechseln"{% if current_gebiet %} style="--picker-accent: {{ current_gebiet.chip_color }};"{% endif %}>
+                    title="Lernbereich wechseln">
                     <i class="topbar-picker__icon fa-solid {% if current_gebiet %}{{ current_gebiet.fa_icon }}{% else %}fa-layer-group{% endif %}" aria-hidden="true"></i>
                     <span class="topbar-picker__label">{% if current_lb %}{{ current_lb.name }}{% else %}Lernbereich wählen{% endif %}</span>
                     {{ picker_chevron }}
@@ -43,7 +43,7 @@
                     {% for g in gebiete_sorted %}
                     {% assign g_lbs = site.data.lernbereiche | where: "gebiet", g.key | sort: "didactic_order" %}
                     {% if g_lbs.size > 0 %}
-                    <div class="topbar-picker__group" style="--picker-accent: {{ g.chip_color }};">
+                    <div class="topbar-picker__group">
                         <p class="topbar-picker__group-title"><i class="fa-solid {{ g.fa_icon }}" aria-hidden="true"></i> {{ g.name }}</p>
                         {% for lb in g_lbs %}
                         {% assign lb_url = '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/' | append: lb_target_file %}
@@ -61,8 +61,7 @@
             {% assign module_base = '/lernbereiche/' | append: current_lb.gebiet | append: '/' | append: current_lb.slug | append: '/' %}
             <details class="topbar-picker topbar-picker--module" data-topbar-picker>
                 <summary class="topbar-picker__trigger"
-                    aria-label="Modul wechseln (aktuell: {{ current_mt.name }})" title="Modul wechseln"
-                    style="--picker-accent: var(--mt-{{ current_mt.key }});">
+                    aria-label="Modul wechseln (aktuell: {{ current_mt.name }})" title="Modul wechseln">
                     <i class="topbar-picker__icon fa-solid {{ current_mt.fa_icon }}" aria-hidden="true"></i>
                     <span class="topbar-picker__label">{{ current_mt.name }}</span>
                     {{ picker_chevron }}
@@ -74,8 +73,7 @@
                     </a>
                     {% for mt in site.data.moduletypen %}
                     <a class="topbar-picker__item{% if mt.key == current_mt.key %} is-active{% endif %}"
-                        href="{{ module_base | append: mt.key | append: '.html' | relative_url }}"
-                        style="--picker-accent: var(--mt-{{ mt.key }});"{% if mt.key == current_mt.key %} aria-current="page"{% endif %}>
+                        href="{{ module_base | append: mt.key | append: '.html' | relative_url }}"{% if mt.key == current_mt.key %} aria-current="page"{% endif %}>
                         <i class="topbar-picker__item-icon fa-solid {{ mt.fa_icon }}" aria-hidden="true"></i>
                         <span class="topbar-picker__item-label">{{ mt.name }}</span>
                     </a>
@@ -142,53 +140,53 @@
                 <a class="topbar-actions-item {% if page.nav==" dashboard" and page.module_key==nil %}active{% endif %}"
                     role="menuitem" data-dashboard-nav-item
                     data-dashboard-href="{{ '/dashboard.html' | relative_url }}" aria-disabled="true" tabindex="-1">
-                    <span class="topbar-nav-glyph" aria-hidden="true">📊</span>
+                    <i class="topbar-nav-glyph fa-solid fa-chart-column" aria-hidden="true"></i>
                     <span>Dashboard</span>
                 </a>
                 <a class="topbar-actions-item {% if page.nav==" material" and page.module_key==nil %}active{% endif %}"
                     href="{{ '/material.html' | relative_url }}" role="menuitem">
-                    <span class="topbar-nav-glyph" aria-hidden="true">🗂️</span>
+                    <i class="topbar-nav-glyph fa-solid fa-layer-group" aria-hidden="true"></i>
                     <span>Lernbereiche</span>
                 </a>
                 {% if page.module_key %}
                 {% comment %} Werkzeuge zum Check, nur schmal sichtbar (breit: Werkzeugleiste); gesperrte ausgegraut: ui/tool-panel.js {% endcomment %}
                 <button class="topbar-actions-item topbar-tool-item" data-tool-menu="tipps" type="button" role="menuitem">
-                    <span class="topbar-nav-glyph" aria-hidden="true">💡</span>
+                    <i class="topbar-nav-glyph fa-solid fa-lightbulb" aria-hidden="true"></i>
                     <span>Tipps zum Check</span>
                 </button>
                 <button class="topbar-actions-item topbar-tool-item" data-tool-menu="beispiel" type="button" role="menuitem">
-                    <span class="topbar-nav-glyph" aria-hidden="true">📖</span>
+                    <i class="topbar-nav-glyph fa-solid fa-book-open" aria-hidden="true"></i>
                     <span>Beispiel zum Check</span>
                 </button>
                 <button class="topbar-actions-item topbar-tool-item" data-tool-menu="ki" type="button" role="menuitem">
-                    <span class="topbar-nav-glyph" aria-hidden="true">✨</span>
+                    <i class="topbar-nav-glyph fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                     <span>KI-Hilfe zur Aufgabe</span>
                 </button>
                 <button class="topbar-actions-item topbar-tool-item" data-tool-menu="notizen" type="button" role="menuitem">
-                    <span class="topbar-nav-glyph" aria-hidden="true">📝</span>
+                    <i class="topbar-nav-glyph fa-solid fa-pen-to-square" aria-hidden="true"></i>
                     <span>Meine Notizen zum Check</span>
                 </button>
                 {% endif %}
                 <button class="topbar-actions-item" id="calculatorToggleMenu" type="button" role="menuitem"
                     aria-label="Taschenrechner">
-                    <span class="topbar-nav-glyph" aria-hidden="true">🧮</span>
+                    <i class="topbar-nav-glyph fa-solid fa-calculator" aria-hidden="true"></i>
                     <span>Taschenrechner</span>
                 </button>
                 {% if page.module_key %}
                 <button class="topbar-actions-item topbar-fullscreen-item" data-fullscreen-enter="true" type="button"
                     role="menuitem" aria-label="Vollbild">
-                    <span class="topbar-nav-glyph" aria-hidden="true">⛶</span>
+                    <i class="topbar-nav-glyph fa-solid fa-expand" aria-hidden="true"></i>
                     <span>Vollbild</span>
                 </button>
                 {% endif %}
                 <button class="topbar-actions-item" id="themeToggleMenu" data-theme-toggle="true" type="button"
                     role="menuitem" aria-label="Light / Dark Mode wechseln">
-                    <span class="topbar-nav-glyph" aria-hidden="true">🌗</span>
+                    <i class="topbar-nav-glyph fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
                     <span>Light / Dark</span>
                 </button>
                 <a class="topbar-actions-item" id="avatarMenuBtn" href="{{ '/konto.html' | relative_url }}" role="menuitem"
                     aria-label="Benutzerkonto öffnen">
-                    <span class="topbar-nav-glyph" aria-hidden="true">👤</span>
+                    <i class="topbar-nav-glyph fa-solid fa-user" aria-hidden="true"></i>
                     <span data-auth-label>Konto</span>
                 </a>
             </div>
@@ -198,45 +196,10 @@
 
 <span class="visually-hidden" data-auth-status>Auth nicht konfiguriert</span>
 
-<style id="moduletypen-runtime-colors">
-    /* Runtime-generated from moduletypen-data. */
-</style>
-
-<script id="moduletypen-data" type="application/json">{{ site.data.moduletypen | jsonify }}</script>
 <script id="gebiete-data" type="application/json">{{ site.data.gebiete | jsonify }}</script>
 <script id="gebiete-feed-data" type="application/json">{{ site.data.gebiete | jsonify }}</script>
 <script id="lernbereiche-feed-data" type="application/json">{{ site.data.lernbereiche | jsonify }}</script>
 <script>
-    (() => {
-        const dataNode = document.getElementById('moduletypen-data');
-        const styleNode = document.getElementById('moduletypen-runtime-colors');
-        if (!dataNode || !styleNode) return;
-
-        let moduletypen = [];
-        try {
-            moduletypen = JSON.parse(dataNode.textContent || '[]');
-        } catch (err) {
-            console.error('moduletypen konnten nicht geparst werden', err);
-            return;
-        }
-
-        const rootVars = [];
-        const iconRules = [];
-
-        moduletypen.forEach((mt) => {
-            if (!mt || !mt.key || !mt.system_color || !mt.system_rgb) return;
-            rootVars.push(`--mt-${mt.key}: ${mt.system_color};`);
-            rootVars.push(`--mt-${mt.key}-rgb: ${mt.system_rgb};`);
-            rootVars.push(`--mt-${mt.key}-soft: ${mt.system_soft || `rgba(${mt.system_rgb}, 0.12)`};`);
-            rootVars.push(`--mt-${mt.key}-border: rgba(${mt.system_rgb}, 0.30);`);
-
-            iconRules.push(`.module-icon-${mt.key} { color: ${mt.system_color}; }`);
-        });
-
-        if (!rootVars.length && !iconRules.length) return;
-        styleNode.textContent = `:root {\n  ${rootVars.join('\n  ')}\n}\n\n${iconRules.join('\n')}`;
-    })();
-
     (() => {
         const dataNode = document.getElementById('gebiete-data');
         if (!dataNode) return;

@@ -2,11 +2,11 @@
    MatheChecks – Shared Design System
    ═══════════════════════════════════════════════════════════════ */
 
-@import "../../../aufgaben/runtime/task-render.css?v=20261213-spalten";
+@import "../../../aufgaben/runtime/task-render.css?v=20261213-grau";
 @import "../../../aufgaben/runtime/baum.css?v=20261212-baum4";
 @import "./modul-abschluss.css?v=20261214-abschluss2";
 @import "./knopf.css?v=20261213-aufraeumen";
-@import "./cards.css?v=20261213-ohne-formate";
+@import "./cards.css?v=20261213-grau";
 @import "./dashboard.css?v=20261213-ohne-flashcards";
 @import "./speech-input.css?v=20261213-aufraeumen";
 
@@ -1109,21 +1109,6 @@ body.module-fullscreen .topbar {
   --action-accent-soft: var(--accent-soft);
 }
 
-.action-card[data-type="training"] {
-  --action-accent: var(--mt-training, var(--accent));
-  --action-accent-soft: var(--mt-training-soft, var(--accent-soft));
-}
-
-.action-card[data-type="recall"] {
-  --action-accent: var(--mt-recall, var(--amber));
-  --action-accent-soft: var(--mt-recall-soft, var(--amber-soft));
-}
-
-.action-card[data-type="feynman"] {
-  --action-accent: var(--mt-feynman, var(--teal));
-  --action-accent-soft: var(--mt-feynman-soft, var(--teal-soft));
-}
-
 .action-card[data-type="checkliste"] {
   --action-accent: var(--green);
   --action-accent-soft: var(--green-soft);
@@ -1188,18 +1173,6 @@ body.module-fullscreen .topbar {
   background: color-mix(in srgb, var(--action-badge-accent, var(--action-accent)) 14%, transparent);
   color: var(--action-badge-accent, var(--action-accent));
   box-shadow: 0 10px 24px color-mix(in srgb, var(--action-badge-accent, var(--action-accent)) 8%, transparent), inset 0 1px 0 rgba(255, 255, 255, .04);
-}
-
-.action-badge.type-training {
-  --action-badge-accent: var(--mt-training, var(--accent));
-}
-
-.action-badge.type-recall {
-  --action-badge-accent: var(--mt-recall, var(--amber));
-}
-
-.action-badge.type-feynman {
-  --action-badge-accent: var(--mt-feynman, var(--teal));
 }
 
 .action-badge.type-start {
@@ -1368,7 +1341,8 @@ body.module-fullscreen .topbar {
 }
 
 .topbar-picker {
-  --picker-accent: var(--accent);
+  /* Neutral wie die Übersicht: keine Modul- und Gebietsfarben in der Kopfzeile */
+  --picker-accent: var(--text-dim);
   position: relative;
   min-width: 0;
   flex: 0 1 auto;
@@ -1381,6 +1355,7 @@ body.module-fullscreen .topbar {
 .topbar-picker--module {
   flex-shrink: 0;
 }
+
 
 .topbar-picker__trigger {
   list-style: none;
@@ -1418,14 +1393,14 @@ body.module-fullscreen .topbar {
   outline-offset: 2px;
 }
 
-/* Icons (Font Awesome) wie in der Übersicht, in der Akzentfarbe des Gebiets bzw. Moduls */
+/* Icons (Font Awesome) wie in der Übersicht, dunkelgrau */
 .topbar-picker__icon {
   display: inline-grid;
   place-items: center;
   flex: 0 0 30px;
   width: 30px;
   height: 30px;
-  color: color-mix(in srgb, var(--picker-accent) 80%, var(--text));
+  color: var(--text-dim);
   font-size: .95rem;
   line-height: 1;
 }
@@ -1538,7 +1513,7 @@ body.module-fullscreen .topbar {
   flex: 0 0 26px;
   width: 26px;
   height: 26px;
-  color: color-mix(in srgb, var(--picker-accent) 80%, var(--text));
+  color: var(--text-dim);
   font-size: .9rem;
   line-height: 1;
 }
@@ -3611,8 +3586,8 @@ body.page-legal .shell-main mjx-container[display="true"] {
 
 @keyframes feynmanEvaluateReveal {
   0% {
-    background: linear-gradient(180deg, rgba(var(--mt-feynman-rgb, 61, 214, 200), .14), rgba(255, 255, 255, .02));
-    box-shadow: 0 0 0 4px rgba(var(--mt-feynman-rgb, 61, 214, 200), .12);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--text-dim) 14%, transparent), rgba(255, 255, 255, .02));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--text-dim) 12%, transparent);
   }
 
   100% {

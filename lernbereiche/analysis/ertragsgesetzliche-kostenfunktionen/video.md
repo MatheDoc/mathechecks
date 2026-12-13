@@ -9,7 +9,7 @@ module_key: video
 published: true
 lernbereich: ertragsgesetzliche-kostenfunktionen
 gebiet: analysis
-page_css: /assets/css/video.css?v=20261213-ohne-formate
+page_css: /assets/css/video.css?v=20261213-grau
 permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/video.html
 ---
 

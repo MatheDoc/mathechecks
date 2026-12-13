@@ -4,7 +4,7 @@ title: "Konzept"
 description: "Die Lernarchitektur von MatheChecks: Check-Ketten aus Training, Recall, Feynman und Test, Erfolgsquoten, KI-Rückmeldung mit vorbereitetem Kontext und Spaced Repetition."
 permalink: /konzept.html
 body_class: page-legal page-static-narrow page-konzept
-page_css: /assets/css/info-pages.css?v=20260827-test-ring
+page_css: /assets/css/info-pages.css?v=20261213-ohne-modulfarben
 show_footer: true
 ---
 
@@ -29,19 +29,19 @@ MatheChecks deckt aktuell Teile des Mathematikstoffs der Sekundarstufe II ab, vo
 Die Inhalte gliedern sich in [Lernbereiche]({{ '/material.html' | relative_url }}). Ein Lernbereich besteht aus mehreren Checks, die didaktisch sinnvoll aufeinander aufbauen. Zu jedem Check gehören Aktivitäten, die unterschiedliche kognitive Prozesse ansprechen:
 
 <div class="konzept-cards">
-    <article class="konzept-card" style="--kc-color: var(--mt-training, #2f7fe6)">
+    <article class="konzept-card">
         <h3>Training</h3>
         <p>Interaktive Aufgaben zur Kompetenz des Checks, mit direkter Rückmeldung zu jeder Eingabe.</p>
     </article>
-    <article class="konzept-card" style="--kc-color: var(--mt-recall, #a78bfa)">
+    <article class="konzept-card">
         <h3>Recall</h3>
         <p>Kernpunkte aus dem Gedächtnis abrufen. Eine KI bewertet die Antworten und meldet zurück, was fehlt oder unpräzise ist.</p>
     </article>
-    <article class="konzept-card" style="--kc-color: var(--mt-feynman, #31cda8)">
+    <article class="konzept-card">
         <h3>Feynman</h3>
         <p>Ein Konzept in eigenen Worten erklären, als würde man es jemandem beibringen. Eine KI prüft die Erklärung und benennt Lücken und Denkfehler.</p>
     </article>
-    <article class="konzept-card" style="--kc-color: var(--mt-test, #38bdf8)">
+    <article class="konzept-card">
         <h3>Test</h3>
         <p>Single-Choice-Fragen prüfen, ob die Kompetenz sitzt. Falsche Antworten spiegeln typische Fehlvorstellungen wider.</p>
     </article>
@@ -52,11 +52,11 @@ Im Training und Test werden die Eingaben mit hinterlegten Lösungen verglichen. 
 Zwei weitere Seiten ergänzen die Checks in jedem Lernbereich:
 
 <div class="konzept-cards">
-    <article class="konzept-card" style="--kc-color: var(--accent)">
+    <article class="konzept-card">
         <h3>Übersicht</h3>
         <p>Alle Checks des Lernbereichs auf einen Blick, mit direktem Sprung zu jeder Aktivität, dazu Vorkenntnisse und ein Podcast zum Einstieg.</p>
     </article>
-    <article class="konzept-card" style="--kc-color: var(--mt-skript, #4ade80)">
+    <article class="konzept-card">
         <h3>Skript</h3>
         <p>Sämtliche Inhalte des Lernbereichs zusammengefasst, mit Beispielen und interaktiven Widgets zum Ausprobieren.</p>
     </article>
@@ -90,10 +90,10 @@ Für Training, Recall, Feynman und Test wird jeweils eine Erfolgsquote ermittelt
             aria-label="Animierte Grafik: drei zeitlich versetzte Check-Ketten aus Training, Recall, Feynman und Test, darunter vier beispielhafte Erfolgsquoten-Ringe"></svg>
     </div>
     <div class="konzept-legend">
-        <div class="konzept-legend__item"><span class="konzept-legend__dot konzept-legend__dot--training"></span> Training</div>
-        <div class="konzept-legend__item"><span class="konzept-legend__dot konzept-legend__dot--recall"></span> Recall</div>
-        <div class="konzept-legend__item"><span class="konzept-legend__dot konzept-legend__dot--feynman"></span> Feynman</div>
-        <div class="konzept-legend__item"><span class="konzept-legend__dot konzept-legend__dot--test"></span> Test</div>
+        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">T</span> Training</div>
+        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">R</span> Recall</div>
+        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">F</span> Feynman</div>
+        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">Te</span> Test</div>
     </div>
     <p class="konzept-note">Oben: drei Check-Ketten im zeitlichen Ablauf. Unten: vier beispielhafte Erfolgsquoten. Sie füllen sich, sobald der Ablauf ihren Knoten passiert, und steigen danach unabhängig weiter. Klick auf einen Ring: erneut üben.</p>
 </div>

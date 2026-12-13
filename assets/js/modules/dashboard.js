@@ -4,7 +4,7 @@ import {
   FEED_STEP_ORDER,
   buildFeedContentMetaFromLernbereiche as buildSharedFeedContentMeta,
   loadFeedProjection,
-} from "../platform/feed-projection.js?v=20261213-uebersicht";
+} from "../platform/feed-projection.js?v=20261213-grau";
 import { getDefaultSystemSettings, loadSystemSettings } from "../platform/system-settings.js?v=20261121-feed-simple";
 import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { loadDashboardWorklistFilter, saveDashboardWorklistFilter } from "../state/task-ui-state.js?v=20261213-ohne-flashcards";

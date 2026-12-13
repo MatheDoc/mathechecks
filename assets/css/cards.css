@@ -120,10 +120,6 @@
     background: color-mix(in srgb, var(--dcc-accent) 28%, transparent);
 }
 
-.check-card__badge--skript {
-    color: var(--mt-skript, var(--green));
-}
-
 .check-card__header-actions {
     display: flex;
     align-items: center;
@@ -574,7 +570,8 @@
     }
 }
 
-/* Lernmodule ohne Modulfarbe (2026-12-12): neutraler Akzent, Hauptknöpfe in --accent (knopf.css) */
+/* Lernmodule ohne Modulfarbe (2026-12-12, Video seit 2026-12-13): neutraler Akzent, Hauptknöpfe in --accent (knopf.css) */
+.check-card--video,
 .check-card--training,
 .check-card--warmup,
 .check-card--test,
@@ -583,18 +580,6 @@
     --dcc-accent: var(--text-dim);
     --dcc-accent-soft: var(--surface-hi);
     --dcc-border: var(--border);
-}
-
-.check-card--skript {
-    --dcc-accent: var(--mt-skript, var(--green));
-    --dcc-accent-soft: var(--mt-skript-soft, var(--green-soft));
-    --dcc-border: color-mix(in srgb, var(--mt-skript, var(--green)) 36%, var(--border));
-}
-
-.check-card--video {
-    --dcc-accent: var(--mt-video, var(--accent));
-    --dcc-accent-soft: var(--mt-video-soft, var(--accent-soft));
-    --dcc-border: color-mix(in srgb, var(--mt-video, var(--accent)) 18%, var(--border));
 }
 
 /* Check außerhalb der aktiven Session: komplette Karte im neutralen Grau-Schema.
@@ -616,22 +601,6 @@
     --lavender-soft: var(--dcc-neutral-soft);
     --blue: var(--dcc-neutral);
     --blue-soft: var(--dcc-neutral-soft);
-
-    --mt-video: var(--dcc-neutral);
-    --mt-video-rgb: var(--dcc-neutral-rgb);
-    --mt-video-soft: var(--dcc-neutral-soft);
-    --mt-training: var(--dcc-neutral);
-    --mt-training-soft: var(--dcc-neutral-soft);
-    --mt-recall: var(--dcc-neutral);
-    --mt-recall-rgb: var(--dcc-neutral-rgb);
-    --mt-recall-soft: var(--dcc-neutral-soft);
-    --mt-feynman: var(--dcc-neutral);
-    --mt-feynman-rgb: var(--dcc-neutral-rgb);
-    --mt-feynman-soft: var(--dcc-neutral-soft);
-    --mt-test: var(--dcc-neutral);
-    --mt-test-soft: var(--dcc-neutral-soft);
-    --mt-skript: var(--dcc-neutral);
-    --mt-skript-soft: var(--dcc-neutral-soft);
 }
 
 html.light .check-card[data-session-scope="outside"] {
@@ -639,10 +608,6 @@ html.light .check-card[data-session-scope="outside"] {
     --dcc-neutral-rgb: 107, 107, 123;
     --dcc-neutral-soft: rgba(107, 107, 123, 0.10);
     --dcc-neutral-border: rgba(107, 107, 123, 0.28);
-}
-
-.check-card__title--skript {
-    color: var(--mt-skript, var(--green));
 }
 
 .check-card__body {

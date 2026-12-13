@@ -5,8 +5,9 @@
    ════════════════════════════════════════════════════════════ */
 
 .vid-root {
-    --vid-accent: var(--mt-video, var(--accent));
-    --vid-accent-rgb: var(--mt-video-rgb, 124, 106, 255);
+    /* Allgemeiner Akzent (keine Modulfarben mehr) */
+    --vid-accent: var(--accent);
+    --vid-accent-rgb: 124, 106, 255;
     /* Hintergrund der Videos (videos/mcvideo/theme.py), in beiden Farbschemata gleich */
     --vid-screen-bg: #0f0f14;
     --vid-on-screen: #f2f2f5;
