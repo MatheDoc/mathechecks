@@ -60,9 +60,11 @@
     color: var(--text);
 }
 
+/* Skript und Podcast nebeneinander, beide gleich breit, nie umbrechend */
 .ub-kopf__aktionen {
-    display: flex;
-    flex-wrap: wrap;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     gap: 10px;
 }
 
@@ -122,7 +124,7 @@
 }
 
 .ub-check:target {
-    background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
+    background: linear-gradient(90deg, var(--surface-hi), transparent 70%);
 }
 
 .ub-check__info {
@@ -173,11 +175,11 @@
 
 a.ub-modul:hover {
     background: var(--surface-hi);
-    color: var(--accent);
+    color: var(--text);
 }
 
 a.ub-modul:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--text-dim);
     outline-offset: 2px;
 }
 
@@ -196,26 +198,95 @@ a.ub-modul:focus-visible {
 /* ── Podcast ────────────────────────────────────────── */
 
 .ub-podcast {
-    margin-top: 44px;
-}
-
-.ub-podcast h2 {
-    margin: 0 0 8px;
+    --pos: 0%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px 0 4px;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 10px;
     color: var(--text);
-    font-size: 1.05rem;
-    font-weight: 700;
-}
-
-.ub-podcast p {
-    margin: 0 0 12px;
-    color: var(--text-dim);
     font-size: .9rem;
-    line-height: 1.6;
 }
 
-.ub-podcast__player {
-    width: 100%;
-    max-width: 560px;
+.ub-podcast__play {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.ub-podcast__play:hover,
+.ub-podcast__play:focus-visible {
+    background: var(--surface-hi);
+}
+
+.ub-podcast__zeit {
+    min-width: 2.6em;
+    text-align: right;
+    color: var(--text-dim);
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Fortschritt: schmale graue Spur, gespielter Teil dunkler (--pos setzt uebersicht.js) */
+.ub-podcast__pos {
+    /* füllt den Rest; die Leiste ist so breit wie „Skript lesen“ */
+    flex: 1 1 0;
+    min-width: 40px;
+    width: 0;
+    height: 16px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.ub-podcast__pos::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--text-dim) var(--pos), var(--border) var(--pos));
+}
+
+.ub-podcast__pos::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--text-dim) var(--pos), var(--border) var(--pos));
+}
+
+.ub-podcast__pos::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--text);
+    -webkit-appearance: none;
+}
+
+.ub-podcast__pos::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--text);
+}
+
+.ub-podcast__pos:focus-visible {
+    outline: 2px solid var(--text-dim);
+    outline-offset: 2px;
 }
 
 /* ── Schmal: Zeile wird Block, Module mit Namen ─────── */

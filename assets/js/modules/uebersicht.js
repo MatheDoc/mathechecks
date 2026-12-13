@@ -27,8 +27,53 @@ function rateJeCheck(proficiency) {
   return map;
 }
 
+// Podcast im Kopf: schmale Leiste (Play/Pause, Fortschritt, Zeit) statt der Browser-Steuerung.
+function zeitText(sekunden) {
+  if (!Number.isFinite(sekunden)) return "0:00";
+  const s = Math.max(0, Math.floor(sekunden));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function initPodcast(root) {
+  const box = root.querySelector("[data-podcast]");
+  const audio = box?.querySelector("audio");
+  const play = box?.querySelector("[data-podcast-play]");
+  const pos = box?.querySelector("[data-podcast-pos]");
+  const zeit = box?.querySelector("[data-podcast-zeit]");
+  if (!audio || !play || !pos || !zeit) return;
+
+  const anzeigen = () => {
+    const dauer = audio.duration;
+    const anteil = Number.isFinite(dauer) && dauer > 0 ? audio.currentTime / dauer : 0;
+    pos.value = String(Math.round(anteil * 1000));
+    box.style.setProperty("--pos", `${(anteil * 100).toFixed(1)}%`);
+    // Vor dem Start die Dauer, danach die Position; beides zusammen im Tooltip
+    const gestartet = audio.currentTime > 0 || !audio.paused;
+    zeit.textContent = zeitText(gestartet ? audio.currentTime : dauer);
+    zeit.title = `${zeitText(audio.currentTime)} / ${zeitText(dauer)}`;
+  };
+  const knopf = () => {
+    const laeuft = !audio.paused;
+    play.querySelector("i").className = `fa-solid ${laeuft ? "fa-pause" : "fa-play"}`;
+    play.setAttribute("aria-label", laeuft ? "Podcast anhalten" : "Podcast abspielen");
+  };
+
+  play.addEventListener("click", () => {
+    if (audio.paused) void audio.play().catch(() => {});
+    else audio.pause();
+  });
+  pos.addEventListener("input", () => {
+    if (Number.isFinite(audio.duration)) audio.currentTime = (Number(pos.value) / 1000) * audio.duration;
+    anzeigen();
+  });
+  ["loadedmetadata", "timeupdate", "ended"].forEach((name) => audio.addEventListener(name, anzeigen));
+  ["play", "pause", "ended"].forEach((name) => audio.addEventListener(name, knopf));
+  anzeigen();
+}
+
 export async function initUebersichtModule({ root = document.querySelector(".ub"), lernbereich = "" } = {}) {
   if (!root) return;
+  initPodcast(root);
 
   // Feed-Schritt „start“ (bis zum Abbau des Feeds): Wer die Übersicht öffnet, hat sich orientiert (idempotent, still).
   if (lernbereich) void completeSessionStart({ lernbereichSlug: lernbereich });

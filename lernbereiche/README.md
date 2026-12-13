@@ -29,9 +29,9 @@ Zusätzlich, nicht verlinkt:
 
 `_data/checks.json` enthält die verbindliche Zuordnung der Checks zu Übersicht, Video, Warm-Up, Training, Recall, Feynman, Test und Skript.
 
-Konvention für Podcasts (am Ende der Übersicht):
+Konvention für Podcasts (schmale Leiste im Kopf der Übersicht, neben „Skript lesen“):
 
 - Ein Podcast zum Lernbereich liegt standardmäßig unter `lernbereiche/<gebiet>/<lernbereich>/medien/podcast.mp3`.
 - Die Übersicht nutzt diesen Pfad automatisch, auch ohne zusätzlichen YAML-Eintrag.
 - Falls nötig, kann der Standardpfad im Start-Datensatz weiterhin über `podcast.audio_url` überschrieben werden.
-- Ein `podcast`-Block in `_data/start/<lernbereich>.yml` ist nur noch optional für `title`, `description`, `transcript_url` oder `credit`.
+- Weitere Podcast-Felder (Titel, Beschreibung, Transkript) werden nicht angezeigt.

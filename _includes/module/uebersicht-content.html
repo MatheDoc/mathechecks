@@ -68,7 +68,16 @@ Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul 
             <div class="ub-kopf__aktionen">
                 <a class="knopf" href="{{ lb_base | append: 'skript.html' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Skript lesen</a>
                 {% if podcast_url != '' %}
-                <a class="knopf" href="#podcast"><i class="fa-solid fa-headphones" aria-hidden="true"></i> Podcast hören</a>
+                {% comment %} Eigene schmale Leiste statt der Browser-Steuerung (Logik: assets/js/modules/uebersicht.js) {% endcomment %}
+                <div class="ub-podcast" data-podcast title="Podcast: gesprochener Überblick über den Lernbereich">
+                    <audio preload="metadata" src="{{ podcast_url }}"></audio>
+                    <button type="button" class="ub-podcast__play" data-podcast-play aria-label="Podcast abspielen">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    </button>
+                    <input type="range" class="ub-podcast__pos" data-podcast-pos min="0" max="1000" step="1" value="0"
+                        aria-label="Position im Podcast">
+                    <span class="ub-podcast__zeit" data-podcast-zeit>0:00</span>
+                </div>
                 {% endif %}
             </div>
         </div>
@@ -124,20 +133,4 @@ Eine Spalte erscheint nur, wenn mindestens ein Check des Lernbereichs das Modul 
         </ol>
     </section>
 
-    {% if podcast_url != '' %}
-    <section class="ub-podcast" id="podcast" aria-labelledby="ub-podcast-titel">
-        <h2 id="ub-podcast-titel">Podcast</h2>
-        {% if sd.podcast.description and sd.podcast.description != "" %}
-        {{ sd.podcast.description | markdownify }}
-        {% else %}
-        <p>Ein gesprochener Überblick über den ganzen Lernbereich, zum Einstieg oder zum Wiederholen unterwegs.</p>
-        {% endif %}
-        <audio class="ub-podcast__player" controls preload="none">
-            <source src="{{ podcast_url }}" type="audio/mp3">
-        </audio>
-        {% if sd.podcast.transcript_url and sd.podcast.transcript_url != "" %}
-        <p><a href="{{ sd.podcast.transcript_url }}">Transkript öffnen</a></p>
-        {% endif %}
-    </section>
-    {% endif %}
 </div>
