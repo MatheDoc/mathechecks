@@ -1117,13 +1117,6 @@ function addCalendarDays(date, dayCount) {
   return nextDate;
 }
 
-function formatPlanningRate(value) {
-  return new Intl.NumberFormat("de-DE", {
-    minimumFractionDigits: value < 10 && !Number.isInteger(value) ? 1 : 0,
-    maximumFractionDigits: 1,
-  }).format(value);
-}
-
 function formatActivityCount(value) {
   return new Intl.NumberFormat("de-DE", {
     maximumFractionDigits: 0,
@@ -1280,12 +1273,6 @@ function formatActivityMapTooltipDate(value) {
     day: "numeric",
     month: "short",
   }).format(date);
-}
-
-function formatActivityMapMonthLabel(value) {
-  const date = parseDateOnlyValue(value);
-  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("de-DE", { month: "short" }).format(date).replace(/\.$/, "");
 }
 
 function buildActivityMapCellLabel(dateValue, count, state, { isTargetDate = false } = {}) {
@@ -2218,35 +2205,6 @@ function buildDashboardStartStatusMarkup(accessibleLabel) {
       <span class="dashboard-panel__status-clock-label" aria-hidden="true">Los</span>
     </span>
   `;
-}
-
-function buildDashboardProgressStatusMarkup(progress = null) {
-  const totalStepCount = Math.max(0, Number(progress?.totalStepCount) || 0);
-  if (totalStepCount <= 0) return "";
-
-  const completedStepCount = Math.max(0, Math.min(totalStepCount, Number(progress?.completedStepCount) || 0));
-  const percent = Math.max(0, Math.min(100, Number(progress?.percent) || 0));
-  const compactLabel = `${formatActivityCount(completedStepCount)}/${formatActivityCount(totalStepCount)}`;
-  const accessibleLabel = `${completedStepCount} von ${totalStepCount} Session-Schritten abgeschlossen`;
-
-  return `
-    <span class="dashboard-panel__action-status dashboard-panel__action-status--progress" aria-label="${escapeHtml(accessibleLabel)}" title="${escapeHtml(accessibleLabel)}">
-      <span class="dashboard-panel__action-status-value">${escapeHtml(compactLabel)}</span>
-      <span class="dashboard-panel__action-status-track" aria-hidden="true">
-        <span class="dashboard-panel__action-status-fill" style="width:${percent}%"></span>
-      </span>
-    </span>
-  `;
-}
-
-function buildDashboardLernbereichStatusMarkup(entry) {
-  const statusKind = String(entry?.statusKind || "").trim();
-
-  if (statusKind === "session-progress") {
-    return buildDashboardProgressStatusMarkup(entry?.sessionProgress || null);
-  }
-
-  return "";
 }
 
 function buildDashboardLernbereichListCount(entry) {
