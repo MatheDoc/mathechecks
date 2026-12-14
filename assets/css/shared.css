@@ -69,6 +69,8 @@
   /* Menüs (Kopfzeile, Kartenmenüs, Dashboard): Überfahren hellgrau, aktive Option etwas kräftiger */
   --menu-hover: var(--surface-hi);
   --menu-active: rgba(255, 255, 255, 0.11);
+  --menu-text: var(--text-body);
+  --menu-text-strong: var(--text);
   --sticky-topbar-h: 72px;
   --sticky-topbar-h-mobile: 64px;
   /* Inhaltsbreiten: Lesen/Abfragen (eine Spalte) und Arbeiten (mehrspaltig, Widgets) */
@@ -123,6 +125,9 @@ html.light {
   --dropdown-shadow: 0 8px 24px rgba(20, 24, 48, 0.08);
   --menu-hover: var(--surface-hi);
   --menu-active: rgba(0, 0, 0, 0.09);
+  /* Menüschrift etwas heller als Fließtext; Überfahren/aktiv dunkler */
+  --menu-text: #4a4a54;
+  --menu-text-strong: var(--text-body);
   --scrollbar-thumb: #b8c3d3;
   --scrollbar-track: #e7edf4;
 }
@@ -481,15 +486,6 @@ body.page-shell .shell {
 .topbar-icon-button {
   font-family: inherit;
   cursor: pointer;
-}
-
-.topbar-nav-glyph {
-  font-size: 1rem;
-  line-height: 1;
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  flex: 0 0 20px;
 }
 
 .topbar-icon-button:hover {
@@ -883,7 +879,7 @@ body.module-fullscreen .topbar {
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: var(--text-body);
+  color: var(--menu-text);
   font-family: inherit;
   font-size: .84rem;
   font-weight: 600;
@@ -898,12 +894,12 @@ body.module-fullscreen .topbar {
 .menu__item:focus-visible {
   outline: none;
   background: var(--menu-hover);
-  color: var(--text);
+  color: var(--menu-text-strong);
 }
 
 .menu__item.is-active {
   background: var(--menu-active);
-  color: var(--text);
+  color: var(--menu-text-strong);
 }
 
 /* Font-Awesome-Symbol vor dem Eintrag */

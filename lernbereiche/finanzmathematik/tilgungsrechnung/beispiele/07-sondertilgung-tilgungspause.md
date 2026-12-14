@@ -12,7 +12,7 @@ c) Stattdessen bleibt die Annuität unverändert. Wie viele Jahre dauert die Rü
 
 **Lösung zu a): Restschuld**
 
-$$RK_5 = 100\,000 \cdot 1{,}04^5 - \frac{8\,994{,}11 \cdot (1{,}04^5 - 1)}{0{,}04} \approx 121\,665{,}29 - 48\,715{,}00 \approx 72\,950{,}29\,\text{€}$$
+$$RK_5 = 100\,000 \cdot 1{,}04^5 - \frac{8\,994{,}11 \cdot (1{,}04^5 - 1)}{0{,}04} \approx 121\,665{,}29 - 48\,715{,}00 = 72\,950{,}29\,\text{€}$$
 
 Nach der Sondertilgung: $RK_5' = 72\,950{,}29 - 20\,000 = 52\,950{,}29$ €.
 
@@ -20,7 +20,7 @@ Nach der Sondertilgung: $RK_5' = 72\,950{,}29 - 20\,000 = 52\,950{,}29$ €.
 
 Die verringerte Restschuld ist das „neue Darlehen“, die Restlaufzeit von 10 Jahren das neue $n$:
 
-$$A' = \frac{52\,950{,}29 \cdot 1{,}04^{10} \cdot 0{,}04}{1{,}04^{10} - 1} = \frac{52\,950{,}29 \cdot 1{,}4802 \cdot 0{,}04}{0{,}4802} \approx 6\,528{,}29\,\text{€}$$
+$$A' = \frac{52\,950{,}29 \cdot 1{,}04^{10} \cdot 0{,}04}{1{,}04^{10} - 1} = \frac{52\,950{,}29 \cdot 1{,}480244 \cdot 0{,}04}{0{,}480244} \approx 6\,528{,}29\,\text{€}$$
 
 Die jährliche Belastung sinkt um rund $2\,466$ €.
 

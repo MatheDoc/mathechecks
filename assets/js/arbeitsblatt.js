@@ -438,6 +438,8 @@ function istUeberleitung(e) {
     if (t.endsWith(":")) return true;
     const kind = e.firstElementChild;
     if (e.children.length === 1 && kind.tagName === "STRONG" && kind.textContent.trim() === t) return true;
+    // fette Zwischenzeile mit Formel oder kurzem Zusatz („**Potenz** $(A\cdot B)^2$“, „**a)** Dimensionen vergleichen“)
+    if (kind?.tagName === "STRONG" && t.startsWith(kind.textContent.trim()) && t.length < 60 && !/[.!?]$/.test(t)) return true;
     // kurzer Auftrag direkt unter einer Überschrift; Stichpunkt-Kopf eines Listeneintrags
     const vor = e.previousElementSibling;
     if (vor && UEBERSCHRIFT.test(vor.tagName) && t.length < 200) return true;
@@ -473,7 +475,9 @@ function mitFolgendemZusammenhalten(wurzel) {
         if (reserve.has(e) || !istUeberleitung(e)) return;
         const folge = e.nextElementSibling;
         if (folge.offsetHeight === 0) return;
-        reserve.set(e, Math.min(bedarf(folge), 200 * MM));
+        // Abstand bis zum Folgeblock (Außenabstand, z. B. über abgesetzten Formeln) gehört zum Bedarf, soweit er die Sicherheit übersteigt.
+        const luecke = Math.max(0, folge.getBoundingClientRect().top - e.getBoundingClientRect().bottom);
+        reserve.set(e, Math.min(bedarf(folge) + Math.max(0, luecke - SICHERHEIT), 200 * MM));
     });
     // Trainingsaufgabe und Abschlusscheck dürfen umbrechen (CSS), aber nur, wenn sie nicht auf eine Seite passen.
     wurzel.querySelectorAll(".ab-aufgabe:has([data-ab-training]), .ab-aufgabe:has([data-ab-test])").forEach((s) => {

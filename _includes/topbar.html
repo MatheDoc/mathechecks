@@ -127,7 +127,7 @@
                 <a class="menu__item topbar-feed-launcher" id="feedLaunchBtn"
                     href="{{ '/dashboard.html' | relative_url }}" role="menuitem"
                     aria-label="Aktuelles Feed-Element öffnen" title="Aktuelles Feed-Element öffnen">
-                    <span class="topbar-nav-glyph topbar-feed-launcher__icon" aria-hidden="true">
+                    <span class="menu__icon topbar-feed-launcher__icon" aria-hidden="true">
                         <svg class="feed-card-menu__svg" viewBox="0 0 24 24" focusable="false">
                             <path d="M4 12h3l2-5 4 10 2-5h5"></path>
                             <circle cx="19" cy="5" r="2"></circle>
@@ -140,53 +140,53 @@
                 <a class="menu__item {% if page.nav==" dashboard" and page.module_key==nil %}is-active{% endif %}"
                     role="menuitem" data-dashboard-nav-item
                     data-dashboard-href="{{ '/dashboard.html' | relative_url }}" aria-disabled="true" tabindex="-1">
-                    <i class="topbar-nav-glyph fa-solid fa-chart-column" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-chart-column" aria-hidden="true"></i>
                     <span>Dashboard</span>
                 </a>
                 <a class="menu__item {% if page.nav==" material" and page.module_key==nil %}is-active{% endif %}"
                     href="{{ '/material.html' | relative_url }}" role="menuitem">
-                    <i class="topbar-nav-glyph fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-layer-group" aria-hidden="true"></i>
                     <span>Lernbereiche</span>
                 </a>
                 {% if page.module_key %}
                 {% comment %} Werkzeuge zum Check, nur schmal sichtbar (breit: Werkzeugleiste); gesperrte ausgegraut: ui/tool-panel.js {% endcomment %}
                 <button class="menu__item topbar-tool-item" data-tool-menu="tipps" type="button" role="menuitem">
-                    <i class="topbar-nav-glyph fa-solid fa-lightbulb" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-lightbulb" aria-hidden="true"></i>
                     <span>Tipps zum Check</span>
                 </button>
                 <button class="menu__item topbar-tool-item" data-tool-menu="beispiel" type="button" role="menuitem">
-                    <i class="topbar-nav-glyph fa-solid fa-book-open" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-book-open" aria-hidden="true"></i>
                     <span>Beispiel zum Check</span>
                 </button>
                 <button class="menu__item topbar-tool-item" data-tool-menu="ki" type="button" role="menuitem">
-                    <i class="topbar-nav-glyph fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                     <span>KI-Hilfe zur Aufgabe</span>
                 </button>
                 <button class="menu__item topbar-tool-item" data-tool-menu="notizen" type="button" role="menuitem">
-                    <i class="topbar-nav-glyph fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-pen-to-square" aria-hidden="true"></i>
                     <span>Meine Notizen zum Check</span>
                 </button>
                 {% endif %}
                 <button class="menu__item" id="calculatorToggleMenu" type="button" role="menuitem"
                     aria-label="Taschenrechner">
-                    <i class="topbar-nav-glyph fa-solid fa-calculator" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-calculator" aria-hidden="true"></i>
                     <span>Taschenrechner</span>
                 </button>
                 {% if page.module_key %}
                 <button class="menu__item topbar-fullscreen-item" data-fullscreen-enter="true" type="button"
                     role="menuitem" aria-label="Vollbild">
-                    <i class="topbar-nav-glyph fa-solid fa-expand" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-expand" aria-hidden="true"></i>
                     <span>Vollbild</span>
                 </button>
                 {% endif %}
                 <button class="menu__item" id="themeToggleMenu" data-theme-toggle="true" type="button"
                     role="menuitem" aria-label="Light / Dark Mode wechseln">
-                    <i class="topbar-nav-glyph fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
                     <span>Light / Dark</span>
                 </button>
                 <a class="menu__item" id="avatarMenuBtn" href="{{ '/konto.html' | relative_url }}" role="menuitem"
                     aria-label="Benutzerkonto öffnen">
-                    <i class="topbar-nav-glyph fa-solid fa-user" aria-hidden="true"></i>
+                    <i class="menu__icon fa-solid fa-user" aria-hidden="true"></i>
                     <span data-auth-label>Konto</span>
                 </a>
             </div>
