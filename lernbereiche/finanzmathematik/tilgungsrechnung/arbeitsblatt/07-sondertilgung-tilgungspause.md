@@ -19,7 +19,7 @@ Nach fünf Jahren ändert sich Maras Lage. Läuft das Café gut, kann sie zusamm
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-**a)** Richtig oder falsch? Kreuze an.
+a) Richtig oder falsch? Kreuze an.
 
 <table>
 <thead><tr><th>Aussage</th><th style="width:16mm; text-align:center">richtig</th><th style="width:16mm; text-align:center">falsch</th></tr></thead>
@@ -31,7 +31,7 @@ Nach fünf Jahren ändert sich Maras Lage. Läuft das Café gut, kann sie zusamm
 </tbody>
 </table>
 
-**b)** Was vermutest du? Kreuze an.
+b) Was vermutest du? Kreuze an.
 
 <table>
 <thead><tr><th>Situation</th><th style="width:18mm; text-align:center">sinkt</th><th style="width:18mm; text-align:center">bleibt gleich</th><th style="width:18mm; text-align:center">steigt</th></tr></thead>
@@ -44,14 +44,14 @@ Nach fünf Jahren ändert sich Maras Lage. Läuft das Café gut, kann sie zusamm
 </table>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-**a)**
+a)
 
 1. Falsch: Getilgt sind $60\,000-33\,641{,}25=26\,358{,}75$ €, also weniger als die Hälfte. In den ersten Jahren besteht die Annuität zu einem großen Teil aus Zinsen.
 2. Richtig: Im 1. Jahr fallen 5 % von 60 000 €, also 3 000 € Zinsen an, Mara tilgt $7\,770{,}27-3\,000=4\,770{,}27$ €. Danach sinkt die Restschuld, damit sinken die Zinsen, und von der gleichen Annuität bleibt jedes Jahr mehr für die Tilgung.
 3. Richtig: Die Zinsen werden auf die Restschuld berechnet, und die ist nach der Sondertilgung kleiner.
 4. Richtig: Im Pausenjahr werden nur die Zinsen gezahlt, getilgt wird nichts.
 
-**b)** Sondertilgung: Die Annuität sinkt bzw. die Gesamtlaufzeit sinkt. Tilgungspause: Die Annuität steigt bzw. die Gesamtlaufzeit steigt (um das Pausenjahr). Die Begründung steht in der Erklärung nach dieser Aufgabe.
+b) Sondertilgung: Die Annuität sinkt bzw. die Gesamtlaufzeit sinkt. Tilgungspause: Die Annuität steigt bzw. die Gesamtlaufzeit steigt (um das Pausenjahr). Die Begründung steht in der Erklärung nach dieser Aufgabe.
 </div>
 </section>
 
@@ -92,19 +92,19 @@ $$
 
 Mara hat für ihr Café ein Annuitätendarlehen über 60 000 € zu 5 % mit einer Laufzeit von 10 Jahren aufgenommen; die Annuität beträgt 7 770,27 €. Nach 5 Jahren beträgt die Restschuld 33 641,25 €. Im 6. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen. Vervollständige die Rechnungen.
 
-**a)** Zahlung im 6. Jahr:
+a) Zahlung im 6. Jahr:
 
 $$
 Z_6=33\,641{,}25\cdot\luecke[20mm]\approx\luecke[35mm]\,\text{€}
 $$
 
-**b)** Die Gesamtlaufzeit von 10 Jahren bleibt. Nach dem Pausenjahr bleiben noch $n=\luecke[15mm]$ Jahre für die Tilgung:
+b) Die Gesamtlaufzeit von 10 Jahren bleibt. Nach dem Pausenjahr bleiben noch $n=\luecke[15mm]$ Jahre für die Tilgung:
 
 $$
 A'=\frac{33\,641{,}25\cdot 1{,}05^n\cdot 0{,}05}{1{,}05^n-1}\approx\luecke[35mm]\,\text{€}
 $$
 
-**c)** Stattdessen bleibt die Annuität bei 7 770,27 €.
+c) Stattdessen bleibt die Annuität bei 7 770,27 €.
 
 $$
 \begin{align*}
@@ -118,9 +118,9 @@ $$
 Nach der Pause dauert die Rückzahlung noch <span class="ab-luecke"></span> Jahre, die Gesamtlaufzeit beträgt <span class="ab-luecke"></span> Jahre.
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-**a)** $Z_6=33\,641{,}25\cdot 0{,}05\approx 1\,682{,}06$ €.
+a) $Z_6=33\,641{,}25\cdot 0{,}05\approx 1\,682{,}06$ €.
 
-**b)** $n=4$: Von den 10 Jahren sind 5 vorbei, das 6. ist das Pausenjahr. 
+b) $n=4$: Von den 10 Jahren sind 5 vorbei, das 6. ist das Pausenjahr. 
 
 $$
 A'=\frac{33\,641{,}25\cdot 1{,}05^4\cdot 0{,}05}{1{,}05^4-1}\approx 9\,487{,}23\,\text{€}
@@ -128,7 +128,7 @@ $$
 
 Das ist mehr als die bisherige Annuität.
 
-**c)**
+c)
 
 $$
 \begin{align*}

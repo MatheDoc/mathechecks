@@ -228,18 +228,18 @@ Die Gewinnschwelle liegt bei 3,33 ME, die Gewinngrenze bei 11,24 ME. Die gewin
 
 Bestimme jeweils die erlösmaximale Menge und den maximalen Erlös. Kreuze zuerst an, wie du vorgehst.
 
-**a)** Ein Unternehmen verkauft auf einem Markt mit vielen Anbietern zum Marktpreis von 45 GE/ME. Seine Kapazitätsgrenze beträgt 20 ME. <span class="ab-optionen"><span class="ab-kreuz">$E'(x)=0$ lösen</span><span class="ab-kreuz">Kapazitätsgrenze</span></span>
+a) Ein Unternehmen verkauft auf einem Markt mit vielen Anbietern zum Marktpreis von 45 GE/ME. Seine Kapazitätsgrenze beträgt 20 ME. <span class="ab-optionen"><span class="ab-kreuz">$E'(x)=0$ lösen</span><span class="ab-kreuz">Kapazitätsgrenze</span></span>
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
-**b)** Ein Unternehmen ist alleiniger Anbieter. Es gilt $p(x)=-5x+90$. <span class="ab-optionen"><span class="ab-kreuz">$E'(x)=0$ lösen</span><span class="ab-kreuz">Kapazitätsgrenze</span></span>
+b) Ein Unternehmen ist alleiniger Anbieter. Es gilt $p(x)=-5x+90$. <span class="ab-optionen"><span class="ab-kreuz">$E'(x)=0$ lösen</span><span class="ab-kreuz">Kapazitätsgrenze</span></span>
 
 <div class="ab-raum" style="--zeilen:4"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
-**a)** Kapazitätsgrenze: $E(x)=45x$ und $E'(x)=45$ wird nie null, die Erlösgerade steigt immer. Erlösmaximale Menge 20 ME, maximaler Erlös $E(20)=45\cdot 20=900$ GE.
+a) Kapazitätsgrenze: $E(x)=45x$ und $E'(x)=45$ wird nie null, die Erlösgerade steigt immer. Erlösmaximale Menge 20 ME, maximaler Erlös $E(20)=45\cdot 20=900$ GE.
 
-**b)** $E'(x)=0$ lösen: $E(x)=(-5x+90)\cdot x=-5x^2+90x$, $E'(x)=-10x+90=0 \Rightarrow x=9$, $E^{\prime\prime}(9)=-10<0$ (Maximum). 9 ME liegt unter der Sättigungsmenge von 18 ME. Erlösmaximale Menge 9 ME, maximaler Erlös $E(9)=-405+810=405$ GE.
+b) $E'(x)=0$ lösen: $E(x)=(-5x+90)\cdot x=-5x^2+90x$, $E'(x)=-10x+90=0 \Rightarrow x=9$, $E^{\prime\prime}(9)=-10<0$ (Maximum). 9 ME liegt unter der Sättigungsmenge von 18 ME. Erlösmaximale Menge 9 ME, maximaler Erlös $E(9)=-405+810=405$ GE.
 </div>
 </section>
 

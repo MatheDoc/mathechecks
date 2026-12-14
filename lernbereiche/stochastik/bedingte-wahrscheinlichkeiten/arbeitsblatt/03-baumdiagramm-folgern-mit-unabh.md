@@ -30,7 +30,7 @@ Die Wahrscheinlichkeiten der zweiten Stufe des Baumdiagramms sind **bedingte Wah
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-**a)** Richtig oder falsch? Kreuze an.
+a) Richtig oder falsch? Kreuze an.
 
 <table>
 <thead><tr><th>Aussage</th><th style="width:16mm; text-align:center">richtig</th><th style="width:16mm; text-align:center">falsch</th></tr></thead>
@@ -42,19 +42,19 @@ Die Wahrscheinlichkeiten der zweiten Stufe des Baumdiagramms sind **bedingte Wah
 </tbody>
 </table>
 
-**b)** Das Gerät schlägt bei einem Rahmen Alarm. Was vermutest du: Mit welcher Wahrscheinlichkeit hat dieser Rahmen einen Haarriss? Kreuze an.
+b) Das Gerät schlägt bei einem Rahmen Alarm. Was vermutest du: Mit welcher Wahrscheinlichkeit hat dieser Rahmen einen Haarriss? Kreuze an.
 
 <div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">mehr als 90 %</span><span class="ab-kreuz">zwischen 30 % und 60 %</span><span class="ab-kreuz">weniger als 10 %</span></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-**a)**
+a)
 
 1. Richtig: Die Bedingung $\overline{D}$ (intakter Rahmen) steht im Index.
 2. Richtig: $P(D\cap A)=0{,}04\cdot 0{,}95=0{,}038$.
 3. Falsch: $P_D(A)=0{,}95$ bezieht sich auf die Rahmen **mit Haarriss**: Bei 95 % von ihnen schlägt das Gerät Alarm. Die Aussage beschreibt $P_A(D)$, Bedingung und Ereignis sind vertauscht.
 4. Richtig: $P(A)$ ist die Summe der beiden Pfadenden mit $A$ (Haarriss und Alarm, intakt und Alarm).
 
-**b)** Zwischen 30 % und 60 %: Es sind etwa 44 % (siehe die Erklärung nach dieser Aufgabe).
+b) Zwischen 30 % und 60 %: Es sind etwa 44 % (siehe die Erklärung nach dieser Aufgabe).
 </div>
 </section>
 
@@ -142,13 +142,13 @@ In einem Fitnessstudio haben 60 % der Mitglieder einen Jahresvertrag. Von ihnen
 
 Vervollständige die Lösung.
 
-**a)** Bestimme die Wahrscheinlichkeit, dass ein Mitglied, das mindestens zweimal pro Woche trainiert, einen Jahresvertrag hat.
+a) Bestimme die Wahrscheinlichkeit, dass ein Mitglied, das mindestens zweimal pro Woche trainiert, einen Jahresvertrag hat.
 
 $$
 \luecke[20mm]=\frac{P(A\cap B)}{P(B)}=\frac{\luecke[15mm]}{\luecke[15mm]+\luecke[15mm]}=\luecke[15mm]
 $$
 
-**b)** Bestimme $P_{\overline{B}}(\overline{A})$ und deute den Wert im Sachzusammenhang.
+b) Bestimme $P_{\overline{B}}(\overline{A})$ und deute den Wert im Sachzusammenhang.
 
 $$
 P_{\overline{B}}(\overline{A})=\frac{P(\luecke[30mm])}{P(\overline{B})}=\frac{\luecke[15mm]}{\luecke[25mm]}=\luecke[15mm]
@@ -156,16 +156,16 @@ $$
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
-**c)** Prüfe, ob $A$ und $B$ stochastisch unabhängig sind.
+c) Prüfe, ob $A$ und $B$ stochastisch unabhängig sind.
 
 $P_A(B)=\luecke[15mm]$ und $P_{\overline{A}}(B)=\luecke[15mm]$, also sind $A$ und $B$ stochastisch <span class="ab-luecke"></span>.
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-**a)** $P_B(A)=\frac{P(A\cap B)}{P(B)}=\frac{0{,}3}{0{,}3+0{,}1}=0{,}75$
+a) $P_B(A)=\frac{P(A\cap B)}{P(B)}=\frac{0{,}3}{0{,}3+0{,}1}=0{,}75$
 
-**b)** $P_{\overline{B}}(\overline{A})=\frac{P(\overline{A}\cap\overline{B})}{P(\overline{B})}=\frac{0{,}3}{0{,}6}=0{,}5$ mit $P(\overline{B})=0{,}3+0{,}3=0{,}6$. Ein Mitglied, das weniger als zweimal pro Woche trainiert, hat mit einer Wahrscheinlichkeit von 50 % keinen Jahresvertrag.
+b) $P_{\overline{B}}(\overline{A})=\frac{P(\overline{A}\cap\overline{B})}{P(\overline{B})}=\frac{0{,}3}{0{,}6}=0{,}5$ mit $P(\overline{B})=0{,}3+0{,}3=0{,}6$. Ein Mitglied, das weniger als zweimal pro Woche trainiert, hat mit einer Wahrscheinlichkeit von 50 % keinen Jahresvertrag.
 
-**c)** $P_A(B)=0{,}5$ und $P_{\overline{A}}(B)=0{,}25$, also sind $A$ und $B$ stochastisch abhängig.
+c) $P_A(B)=0{,}5$ und $P_{\overline{A}}(B)=0{,}25$, also sind $A$ und $B$ stochastisch abhängig.
 </div>
 </section>
 

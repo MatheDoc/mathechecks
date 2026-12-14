@@ -15,7 +15,7 @@ a) Prüfe, ob die Produkte $A \cdot \vec{v}$ und $\vec{v} \cdot A$ definiert sin
 
 b) Berechne $A \cdot B$ und $(A \cdot B)^2$.
 
-**a)** Dimensionen vergleichen
+a) Dimensionen vergleichen
 
 $A$ ist eine $2 \times 3$-Matrix, $\vec{v}$ eine $3 \times 1$-Matrix.
 
@@ -28,7 +28,7 @@ $$
 A \cdot \vec{v} = \begin{pmatrix} 2 \cdot 1 + (-1) \cdot 0 + 3 \cdot 2 \\ 0 \cdot 1 + 4 \cdot 0 + 1 \cdot 2 \end{pmatrix} = \begin{pmatrix} 8 \\ 2 \end{pmatrix}
 $$
 
-**b)** Produkt $A \cdot B$
+b) Produkt $A \cdot B$
 
 $(2 \times 3) \cdot (3 \times 2)$: Das Produkt ist definiert und hat die Dimension $2 \times 2$. Den Eintrag $c_{ij}$ liefert die $i$-te Zeile von $A$ mal die $j$-te Spalte von $B$:
 

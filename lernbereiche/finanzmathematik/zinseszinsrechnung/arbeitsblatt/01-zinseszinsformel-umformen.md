@@ -35,7 +35,7 @@ Ein Jahr Verzinsung lässt sich als eine einzige Multiplikation schreiben: Zum K
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-**a)** Der Zeitstrahl zeigt Lenas Anlage: über jedem Jahr das Kapital, darunter die Zinsen und den Zinsfaktor, mit dem von Jahr zu Jahr multipliziert wird. Ergänze ihn für das zweite und dritte Jahr.
+a) Der Zeitstrahl zeigt Lenas Anlage: über jedem Jahr das Kapital, darunter die Zinsen und den Zinsfaktor, mit dem von Jahr zu Jahr multipliziert wird. Ergänze ihn für das zweite und dritte Jahr.
 
 <div class="ab-zeitstrahl" markdown="0" style="margin: 2mm auto 3mm; width: 92%;">
 <svg viewBox="0 0 178 65" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zeitstrahl zu Lenas Anlage mit Lücken" style="display:block; font-family: inherit;">
@@ -100,14 +100,14 @@ Ein Jahr Verzinsung lässt sich als eine einzige Multiplikation schreiben: Zum K
 </svg>
 </div>
 
-**b)** Ergänze die Formel für das Kapital nach $n$ Jahren: $\quad K_n=\luecke[30mm]$
+b) Ergänze die Formel für das Kapital nach $n$ Jahren: $\quad K_n=\luecke[30mm]$
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-**a)** Zinsen im zweiten Jahr: $3\,090\cdot0{,}03=92{,}70$ €, Kapital nach 2 Jahren: $3\,182{,}70$ €.
+a) Zinsen im zweiten Jahr: $3\,090\cdot0{,}03=92{,}70$ €, Kapital nach 2 Jahren: $3\,182{,}70$ €.
 Zinsen im dritten Jahr: $3\,182{,}70\cdot0{,}03\approx 95{,}48$ €, Kapital nach 3 Jahren: $3\,278{,}18$ €.
 Der Zinsfaktor ist in jedem Jahr $1{,}03$; der große Bogen steht für $\cdot\,1{,}03^3$.
 
-**b)** $K_n=K_0\cdot q^n$ (**Zinseszinsformel**): Nach $n$ Jahren wurde das Anfangskapital $n$-mal mit dem Zinsfaktor $q$ multipliziert.
+b) $K_n=K_0\cdot q^n$ (**Zinseszinsformel**): Nach $n$ Jahren wurde das Anfangskapital $n$-mal mit dem Zinsfaktor $q$ multipliziert.
 </div>
 </section>
 
@@ -134,7 +134,7 @@ Der Zinsfaktor ist in jedem Jahr $1{,}03$; der große Bogen steht für $\cdot\,1
 
 Vervollständige die Rechnungen zu Lenas 3 000 €.
 
-**a)** Lena möchte, dass daraus in 7 Jahren 3 600 € werden. Welchen Zinssatz braucht sie?
+a) Lena möchte, dass daraus in 7 Jahren 3 600 € werden. Welchen Zinssatz braucht sie?
 
 $$
 \begin{align*}
@@ -146,7 +146,7 @@ $$
 
 Der Zinssatz beträgt $p=(\luecke[25mm]-1)\cdot 100\approx\luecke[20mm]\,\%$.
 
-**b)** Lena findet ein Angebot mit 2,5 % pro Jahr. Nach wie vielen Jahren hat sie 4 200 €?
+b) Lena findet ein Angebot mit 2,5 % pro Jahr. Nach wie vielen Jahren hat sie 4 200 €?
 
 $$
 \begin{align*}
@@ -159,9 +159,9 @@ $$
 Die Zinsen werden am Jahresende gutgeschrieben. Lena hat also nach <span class="ab-luecke"></span> vollen Jahren zum ersten Mal mindestens 4 200 €.
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-**a)** $q^7=\frac{3\,600}{3\,000}=1{,}2$, $q=\sqrt[7]{1{,}2}\approx 1{,}0264$, $p=(1{,}0264-1)\cdot 100\approx 2{,}64\,\%$.
+a) $q^7=\frac{3\,600}{3\,000}=1{,}2$, $q=\sqrt[7]{1{,}2}\approx 1{,}0264$, $p=(1{,}0264-1)\cdot 100\approx 2{,}64\,\%$.
 
-**b)** $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\log_{1{,}025}(1{,}4)\approx 13{,}63$. Nach 13 Jahren hat Lena erst $3\,000\cdot 1{,}025^{13}\approx 4\,135{,}53$ €, nach 14 Jahren $3\,000\cdot 1{,}025^{14}\approx 4\,238{,}92$ €. Also nach 14 vollen Jahren.
+b) $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\log_{1{,}025}(1{,}4)\approx 13{,}63$. Nach 13 Jahren hat Lena erst $3\,000\cdot 1{,}025^{13}\approx 4\,135{,}53$ €, nach 14 Jahren $3\,000\cdot 1{,}025^{14}\approx 4\,238{,}92$ €. Also nach 14 vollen Jahren.
 </div>
 </section>
 
@@ -192,16 +192,16 @@ Löse die Aufgabe mit vollständigem Rechenweg.
 
 Ein Kapital wird mit 3 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto.
 
-**a)** Zeige, dass die Zeit, bis sich das Kapital verdoppelt hat, nicht von der Höhe des Anfangskapitals abhängt. Nach wie vielen vollen Jahren hat es sich zum ersten Mal verdoppelt?
+a) Zeige, dass die Zeit, bis sich das Kapital verdoppelt hat, nicht von der Höhe des Anfangskapitals abhängt. Nach wie vielen vollen Jahren hat es sich zum ersten Mal verdoppelt?
 
-**b)** Welchen Zinssatz bräuchte man, damit sich das Kapital schon in 12 Jahren verdoppelt?
+b) Welchen Zinssatz bräuchte man, damit sich das Kapital schon in 12 Jahren verdoppelt?
 
 <div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-**a)** Verdoppelt heißt $K_n=2\cdot K_0$. Teilt man $K_0\cdot 1{,}03^n=2\cdot K_0$ durch $K_0$, bleibt die Gleichung $1{,}03^n=2$ übrig, in der $K_0$ nicht mehr vorkommt. Also $n=\log_{1{,}03}(2)\approx 23{,}45$. Wegen $1{,}03^{23}\approx 1{,}9736<2$ und $1{,}03^{24}\approx 2{,}0328>2$ hat sich das Kapital nach 24 vollen Jahren zum ersten Mal verdoppelt.
+a) Verdoppelt heißt $K_n=2\cdot K_0$. Teilt man $K_0\cdot 1{,}03^n=2\cdot K_0$ durch $K_0$, bleibt die Gleichung $1{,}03^n=2$ übrig, in der $K_0$ nicht mehr vorkommt. Also $n=\log_{1{,}03}(2)\approx 23{,}45$. Wegen $1{,}03^{23}\approx 1{,}9736<2$ und $1{,}03^{24}\approx 2{,}0328>2$ hat sich das Kapital nach 24 vollen Jahren zum ersten Mal verdoppelt.
 
-**b)** $q^{12}=2$, also $q=\sqrt[12]{2}\approx 1{,}0595$ und $p\approx 5{,}95\,\%$. Für die halbe Verdopplungszeit braucht man also knapp den doppelten Zinssatz.
+b) $q^{12}=2$, also $q=\sqrt[12]{2}\approx 1{,}0595$ und $p\approx 5{,}95\,\%$. Für die halbe Verdopplungszeit braucht man also knapp den doppelten Zinssatz.
 </div>
 </section>
 

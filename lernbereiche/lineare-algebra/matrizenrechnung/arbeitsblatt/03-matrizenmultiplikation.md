@@ -109,7 +109,7 @@ B = \begin{pmatrix} 1 & 0 & 2 \\ 4 & -1 & 1 \end{pmatrix}, \quad
 \vec{v} = \begin{pmatrix} 3 \\ -1 \end{pmatrix}.
 $$
 
-**a)** Prüfe, ob $A \cdot B$ definiert ist, und berechne $A \cdot B$. Vervollständige dazu die Rechnung.
+a) Prüfe, ob $A \cdot B$ definiert ist, und berechne $A \cdot B$. Vervollständige dazu die Rechnung.
 
 $(2 \times \luecke[15mm]) \cdot (\luecke[15mm] \times 3)$: Das Produkt ist definiert und hat die Dimension $\luecke[20mm]$.
 
@@ -128,7 +128,7 @@ $$
 A \cdot B = \begin{pmatrix} 6 & \luecke[15mm] & \luecke[15mm] \\ \luecke[15mm] & \luecke[15mm] & \luecke[15mm] \end{pmatrix}
 $$
 
-**b)** Berechne $A^2$. Vervollständige dazu die Rechnung.
+b) Berechne $A^2$. Vervollständige dazu die Rechnung.
 
 $$
 A^2 = \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix}
@@ -136,12 +136,12 @@ A^2 = \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 2 & 1 
 = \begin{pmatrix} 3 & \luecke[15mm] \\ \luecke[15mm] & \luecke[15mm] \end{pmatrix}
 $$
 
-**c)** Berechne $A \cdot \vec{v}$ ohne Vorgaben.
+c) Berechne $A \cdot \vec{v}$ ohne Vorgaben.
 
 <div class="ab-raum" style="--zeilen:3"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-**a)** $(2 \times 2) \cdot (2 \times 3)$: definiert, Dimension $2 \times 3$.
+a) $(2 \times 2) \cdot (2 \times 3)$: definiert, Dimension $2 \times 3$.
 
 $$
 \begin{align*}
@@ -155,13 +155,13 @@ c_{23} &= (-1) \cdot 2 + 3 \cdot 1 = 1
 A \cdot B = \begin{pmatrix} 6 & -1 & 5 \\ 11 & -3 & 1 \end{pmatrix}
 $$
 
-**b)**
+b)
 
 $$
 A^2 = \begin{pmatrix} 2 \cdot 2 + 1 \cdot (-1) & 2 \cdot 1 + 1 \cdot 3 \\ (-1) \cdot 2 + 3 \cdot (-1) & (-1) \cdot 1 + 3 \cdot 3 \end{pmatrix} = \begin{pmatrix} 3 & 5 \\ -5 & 8 \end{pmatrix}
 $$
 
-**c)** $(2 \times 2) \cdot (2 \times 1)$: definiert, Dimension $2 \times 1$.
+c) $(2 \times 2) \cdot (2 \times 1)$: definiert, Dimension $2 \times 1$.
 
 $$
 A \cdot \vec{v} = \begin{pmatrix} 2 \cdot 3 + 1 \cdot (-1) \\ (-1) \cdot 3 + 3 \cdot (-1) \end{pmatrix} = \begin{pmatrix} 5 \\ -6 \end{pmatrix}
@@ -200,11 +200,11 @@ $$
 A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}.
 $$
 
-**a)** Berechne $A^2$ und $A^3$.
+a) Berechne $A^2$ und $A^3$.
 
 <div class="ab-raum" style="--zeilen:4"></div>
 
-**b)** Vermute, wie $A^{10}$ aussieht. Begründe deine Vermutung, indem du die folgende Matrix mit $A$ multiplizierst ($k$ ist eine beliebige Zahl):
+b) Vermute, wie $A^{10}$ aussieht. Begründe deine Vermutung, indem du die folgende Matrix mit $A$ multiplizierst ($k$ ist eine beliebige Zahl):
 
 $$
 \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}
@@ -213,14 +213,14 @@ $$
 <div class="ab-raum" style="--zeilen:4"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-**a)**
+a)
 
 $$
 A^2 = \begin{pmatrix} 1 \cdot 1 + 2 \cdot 0 & 1 \cdot 2 + 2 \cdot 1 \\ 0 \cdot 1 + 1 \cdot 0 & 0 \cdot 2 + 1 \cdot 1 \end{pmatrix} = \begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix}, \qquad
 A^3 = A^2 \cdot A = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix}
 $$
 
-**b)** Vermutung: Der Eintrag oben rechts wächst mit jedem Faktor $A$ um $2$, denn
+b) Vermutung: Der Eintrag oben rechts wächst mit jedem Faktor $A$ um $2$, denn
 
 $$
 \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 \cdot 1 + k \cdot 0 & 1 \cdot 2 + k \cdot 1 \\ 0 \cdot 1 + 1 \cdot 0 & 0 \cdot 2 + 1 \cdot 1 \end{pmatrix} = \begin{pmatrix} 1 & k + 2 \\ 0 & 1 \end{pmatrix}

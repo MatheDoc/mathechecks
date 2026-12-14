@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Stand 2026-12-10 (Rückmeldung zu den Prototypen eingearbeitet, siehe `arbeitsblatt/feedback.md`). Das Arbeitsblatt ist seit 2026-12-13 ein **Modul** (Dokument zu einem Check, Spalte der Übersicht), kein Lernformat (`plattform/lernformate.md`, „Module statt Formate zu einem Check“). Regeldokument des Moduls; Prüfberichte in `arbeitsblatt/pruefberichte/`. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
+Stand 2026-12-14 (Rückmeldung zu den Prototypen eingearbeitet, siehe `arbeitsblatt/feedback.md`; Auswertung der Prüfberichte vom 2026-12-14, siehe `arbeitsblatt/pruefberichte/extern/_auswertung.md`). Das Arbeitsblatt ist seit 2026-12-13 ein **Modul** (Dokument zu einem Check, Spalte der Übersicht), kein Lernformat (`plattform/lernformate.md`, „Module statt Formate zu einem Check“). Regeldokument des Moduls; Prüfberichte in `arbeitsblatt/pruefberichte/`. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
 
 Prototyp für sechs Checks gebaut, nach dem Gerüst unten, verlinkt in der Spalte „Arbeitsblatt“ der Übersicht (siehe **Umsetzung**): Marktgleichgewicht – Grundlagen (Checks 1 und 3), dann als Probelauf der Regeln an möglichst verschiedenen Checks LGS Check 2, Zinseszins Check 1, Hypothesentests Check 2, ganzrationale ökonomische Funktionen Check 4 (2026-12-08).
 
@@ -26,6 +26,11 @@ Was ein gutes Arbeitsblatt ausmacht (Diskussion 2026-12-07), als Maßstab für a
 - **Ein Ziel:** Alles dient der Kompetenz des Checks; das Lernziel steht oben.
 - **Erkennbarer Ablauf:** anknüpfen → erarbeiten → üben → kontrollieren.
 - **Ein rundes Gesamtkunstwerk** (oberstes Ziel, 2026-12-10): Jeder Inhalt steht einmal an der Stelle, an der er wirkt. Nichts erscheint zweimal fast gleich nacheinander (Infotext und Überblick, zwei hinführende Aufgaben mit derselben Frage, Szenario und Infotext).
+- **Das Blatt als Ganzes** (2026-12-14): Ziel ist ein in sich stimmiges, didaktisch optimiertes Blatt. Das Entscheidende steht auf den Punkt, Kleinkram tritt zurück; pragmatische Lösungen sind besser als Vollständigkeit. Dazu gehören:
+  - **Abdeckung:** Jeder Teil des Lernziels wird geübt (auch selbstständig, nicht nur gelenkt) und im Abschlusscheck abgefragt; die zentrale Fehlvorstellung des Blatts kommt im Abschlusscheck vor.
+  - **Nichts verraten:** Keine Vorgabe, keine spätere Zeile, kein Infotext und kein Szenario nimmt die Antwort einer Frage vorweg (Gegenbeispiele: Antwortzeile „Das Produkt ist definiert und hat die Dimension ___“ unter „Prüfe, ob definiert“; die nächste Matrix einer Lückenrechnung zeigt die Lücken der vorigen; der Infotext rechnet das Beispiel, das danach als Trainingsaufgabe kommt; der Überblick nennt den Fehler aus „Fehler finden“ wörtlich).
+  - **Konsistenz:** Notation, Bezeichner, Begriffe, Rundung und Zahlformat sind auf dem ganzen Blatt gleich, ausgerichtet am Musterbeispiel. Ein Buchstabe hat nur eine Rolle (nicht $A$ im Szenario für die zweite und im Überblick für die erste Stufe; Antwortlabels A–D nicht gleich Knotennamen; $n$ nicht zugleich Gesamt- und Restlaufzeit). Ziel ist Konsistenz im ganzen System: Kleinere Abweichungen, auch in Quellen (Beispiel, Test, Export), behebt die KI selbst und nennt sie in der Übergabe.
+  - **Länge:** Das Blatt darf nicht zu lang werden (Richtwert 6–8 Seiten ohne Lösungen). Leerraum durch geschlossen umbrechende Aufgaben ist in Ordnung; ein langes Blatt wird gekürzt (Teilaufgaben, Zahl der Trainingsaufgaben, Schreibraum, Doppelungen).
 - **Jede Aufgabe für sich lösbar** (Rückmeldung 2026-12-12): Wer nur die Aufgabe liest, kann sie bearbeiten. Sie nennt selbst, womit sie arbeitet: Funktion mit Term, Bedeutung der Variablen und Einheiten, nötige Umrechnungen (z. B. 1 ME = 1 000 Stück), auch wenn das alles schon im Szenario steht; ein Kurzverweis wie „zur Spielkonsole“ oder „aus dem Szenario“ genügt nicht. Kein Bezug auf frühere Aufgaben des Blatts („wie in Aufgabe 3“). Teilaufgaben derselben Aufgabe dürfen aufeinander aufbauen. Ausnahme: Die Verständnisfrage (5) steht direkt unter dem Szenario und darf sich auf dessen Graphen beziehen.
 - **Schnell ins Arbeiten** (Rückmeldung 2026-12-10): Vor dem Musterbeispiel nur, was zum Verstehen nötig ist; keine Begründungsaufträge, an denen sich die Stunde aufhält. Die Zeit gehört dem selbstständigen Üben.
 - **Steigende Schwierigkeit** (bestätigt nach der Erprobung, 2026-12-10): leichte Verständnis- bzw. Orientierungsfrage zu Beginn (ähnlich der Idee im Warm-Up), dann das Musterbeispiel, dann Aufgaben mit Hilfen (ähnlich dem Mitmachen im Warm-Up), dann eine klassische Aufgabe ohne Hilfe, zum Abschluss Fehler finden und Sternchenaufgabe.
@@ -74,6 +79,7 @@ Der Titel steht in der Quelldatei, weil `Schlagwort` für Dateinamen und Videoti
 - Abkürzungen und Symbole werden bei der ersten Verwendung auf dem Blatt eingeführt („lineares Gleichungssystem (kurz LGS)“), auch wenn das Skript sie früher einführt.
 - Mit Szenario: Kontext, Funktionen bzw. Größen und deren Bedeutung, knapp (Kasten, höchstens eine kleine Tabelle). Grundlage ist das Leitszenario der Skript-Einführung. Im ersten Check eines Lernbereichs etwas ausführlicher: auch das Modell in einem Satz (z. B. dass Angebots- und Nachfragefunktion das Verhalten von Anbietern und Käufern beschreiben). Bei Stochastik-Themen wie Hypothesentests kurz die Situation des Verfahrens (Nullhypothese, Gegenhypothese, Stichprobe).
 - Baut der Check auf ein zentrales Diagramm früherer Checks auf (z. B. Kosten, Erlös, Gewinn mit ihren Kennzahlen), darf das Szenario es wiederholen, damit die Größen auf einen Blick klar sind.
+- Verrät keine Antwort der Verständnisfrage (Gegenbeispiel: „Nach 8 Monaten erreicht der Absatz sein Maximum“ über der Prüfaussage zum Maximum).
 - Zweck: den Lernenden abholen, damit klar ist, worum es geht (Kontext, Größen). Das gilt auch, wenn das Musterbeispiel mit den Zahlen des Leitszenarios rechnet. Keine Leitfrage am Ende, die das Blatt nicht gleich danach beantwortet; eine Frage gehört in die Verständnisfrage (5).
 - **Keine Ergebnisse, die der Check oder sein Musterbeispiel erst berechnet oder herleitet**, auch keine Entscheidungsregel, wenn der Check sie herleitet (Gegenbeispiel: „kommen mindestens 8 von 50 zu spät, wird … angenommen“ im Check „Entscheidungsregel herleiten“). Was ein Check aus früheren Checks voraussetzt, nennt das Szenario des Checks als Kontrollwert („Zur Kontrolle: Im Marktgleichgewicht werden 2 000 Helme zu je 120 € verkauft.“), wie im Abitur. Deshalb steht das Szenario je Check in der Quelldatei; ein gemeinsamer Text je Lernbereich darf eingebunden und ergänzt werden.
 
@@ -87,7 +93,7 @@ Der Titel steht in der Quelldatei, weil `Schlagwort` für Dateinamen und Videoti
 - **Ohne Bild beantwortbar**, das auf dem Blatt noch nicht steht (Gegenbeispiel: „Ein Helm kostet 300 €. Was vermutest du?“ vor jedem Graphen). Gut sind Fragen zum Verlauf oder zur Bedeutung der gegebenen Funktionen („Was bedeutet $p_N(1\,000)=240$?“); den Verlauf darf dann die Frage statt des Szenarios behandeln.
 - **Darf wiederholen:** Braucht der Check Vorkenntnisse, reaktiviert die Frage sie niedrigschwellig, gern als Zuordnung (Nullstelle ↔ $f(x)=0$, Maximalstelle ↔ $f'(x)=0$ und $f^{\prime\prime}(x)<0$, Wendestelle ↔ …).
 - Eher allgemein zum Kern des Checks als ein Spezialfall (Beispiel Kennzahlen berechnen: am Bild der Gewinnfunktion, wann $G(x)=0$ und wann $G'(x)=0$ gesucht ist, statt einer Einzelfrage zum Erlös).
-- Wird im Infotext oder im Musterbeispiel aufgelöst. Quelle sind oft die Denkanstöße und Prüfaussagen des Skripts.
+- Wird im Infotext oder im Musterbeispiel aufgelöst, aber nicht als wörtliche Antwort direkt darunter (2026-12-14): Der Infotext erklärt den Zusammenhang, die Antwort selbst steht im Lösungsblatt. Quelle sind oft die Denkanstöße und Prüfaussagen des Skripts.
 - Leicht und ohne Stoff des Checks beantwortbar: mit Alltagswissen, dem Szenario oder Inhalten früherer Checks. Sie setzt keine Begriffe voraus, die erst der Infotext einführt (Gegenbeispiel: „Wo liegt die Gewinnschwelle?“ vor der Vorstellung der Kennzahlen).
 
 ### Infotext (6)
@@ -126,8 +132,11 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 
 ### Trainingsaufgabe (9)
 
-- In der Regel **zwei Aufgaben** aus dem Pool des Checks, ohne Anpassung, jede als eigene nummerierte Aufgabe; bei sehr langen Aufgaben eine, bei sehr kurzen bis zu drei. Die Aufgaben steigen in der Schwierigkeit, wie die Aufgabenblöcke des Integral-Blatts (siehe **Erprobung**): erst eine mit handlichen Zahlen (z. B. LGS mit Koeffizient 1 vor $x_1$), dann eine schwierigere (entschieden 2026-12-10).
-- Lückentext-Felder werden Antwortkästchen (Auswahl) oder Karofläche (Zahl); Hinweis „mit vollständigem Rechenweg“. Verlangt die schwierigere Aufgabe einen Schritt, den das Blatt noch nicht gezeigt hat, steht ein kurzer Hinweis davor (z. B. Vielfache beider Zeilen abziehen).
+- **1–3 Aufgaben** aus dem Pool des Checks je nach Länge (meist zwei; bei sehr langen eine, bei sehr kurzen auch mehr), ohne Anpassung, jede als eigene nummerierte Aufgabe.
+- **Verschieden, nicht doppelt** (2026-12-14): Mehrere Aufgaben decken möglichst die verschiedenen Varianten des Checks ab (Hypothesentest links- und rechtsseitig; $n$, $p$ und $k$ bei der Binomialverteilung; Rangkriterium mit eindeutiger, keiner und unendlich vielen Lösungen; Polypol und Monopol). Unabhängig davon möglichst verschiedene Reihenfolgen der Teilfragen (wo die Reihenfolge beliebig ist) und verschiedene Dimensionen (Matrizen). Zwei Aufgaben mit denselben Teilfragen in derselben Reihenfolge sind eine Wiederholung, keine Progression.
+- **Plausibel:** Aufgaben mit unplausiblem Kontext (Kleinwagen über 20 Jahre finanziert) oder mit einer Teilfrage, deren Antwort in der Angabe steht, nicht wählen; in der Übergabe melden (Generator). Die Aufgaben steigen in der Schwierigkeit, wie die Aufgabenblöcke des Integral-Blatts (siehe **Erprobung**): erst eine mit handlichen Zahlen (z. B. LGS mit Koeffizient 1 vor $x_1$), dann eine schwierigere (entschieden 2026-12-10).
+- Lückentext-Felder werden Antwortkästchen (Auswahl) oder Karofläche (Zahl); Hinweis „mit vollständigem Rechenweg“.
+- **Lösung mit Rechenweg und Einheit** (2026-12-14): Der Export kennt nur Endwerte. Die Quelldatei schreibt deshalb zu jeder gewählten Aufgabe die Lösung selbst (Ansatz, gerundete Zwischenwerte, Ergebnis mit Einheit, per Python nachgerechnet): `<div class="ab-training-loesung" data-aufgabe="6" markdown="1">` im Platzhalter, sie ersetzt die automatische Lösung. Knapp halten: die Schritte, an denen man einen Fehler findet. Verlangt die schwierigere Aufgabe einen Schritt, den das Blatt noch nicht gezeigt hat, steht ein kurzer Hinweis davor (z. B. Vielfache beider Zeilen abziehen).
 - Auswahl: Die Quelldatei nennt die Aufgaben mit ihrem Index im Pool (`data-ab-training="6"`), weil nur sie die Schwierigkeit einschätzt. `auto` (glatteste Ergebnisse, bei Gleichstand die erste) bleibt für eine einzelne Aufgabe ohne Stufung. Unrunde Zwischenrechnungen sind hinzunehmen (2026-12-08). Wird der Pool neu erzeugt, die Auswahl prüfen.
 - Hat der Check zwei Varianten (z. B. Polypol und Monopol, links- und rechtsseitiger Test), kommt aus jeder Variante eine Aufgabe, auch wenn das Blatt länger wird (bestätigt am Testlauf Hypothesentests 02, 2026-12-10).
 - Die schwierigere Aufgabe ist schwieriger durch die Sache, nicht durch große Zahlen: Unter gleich schweren Aufgaben die mit handlicheren Koeffizienten wählen.
@@ -139,7 +148,8 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 - **Genau ein Fehler**, und zwar ein inhaltlicher (Fehlvorstellung), kein Tipp- oder bloßer Rechenfehler. Folgefehler sind konsequent weitergerechnet, alles andere ist richtig. Alle Zahlen per Python nachrechnen.
 - Die Fehlvorstellung ist eine der typischen des Checks, bevorzugt eine, die im Test als Distraktor vorkommt (Feld `fehler`) oder im Skript als typischer Fehler genannt ist.
 - Eigenständig wie ein Beispiel (eigener Kontext, kein Bezug auf Skript-Szenario oder Musterbeispiel).
-- Auf dem Blatt ausdrücklich gekennzeichnet („Diese Lösung enthält einen Fehler.“), mit Aufträgen: Fehler finden und erklären (Partnerarbeit), korrigieren, Plausibilitätsprüfung („Woran hätte man ohne Rechnung erkennen können …?“), wo es eine gibt.
+- **Aufbau auf dem Blatt** (2026-12-14): Aufgabe und fehlerhafte Lösung bilden zusammen das Material im gestrichelten Kasten (Kopfzeilen „Aufgabe“ und „Lösung – sie enthält einen Fehler“). Darunter folgen die Aufträge als Teilaufgaben a), b), c), jede mit eigenem Schreibraum: a) Fehler finden und erklären, was falsch gedacht wurde; b) korrigieren; c) Plausibilitätsprüfung („Woran hätte man ohne Rechnung erkennen können …?“, `data-zusatz`), wo es eine gibt. Ohne Partnerarbeit: Das Blatt wird auch allein bearbeitet.
+- Die Plausibilitätsfrage ist nicht schon durch die fehlerhafte Lösung beantwortet (Gegenbeispiel: „0,0513 > 0,05“ steht schon in der Lösung).
 
 ### Sternchenaufgabe (11)
 
@@ -148,7 +158,9 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 
 ### Abschlusscheck (12)
 
-- 5 der 10 Test-Fragen zum Ankreuzen, Auswahl per Regel: Fragen 1, 3, 5, 7, 9 (über die Progression verteilt). Antwortreihenfolge fest gemischt, damit Blatt und Lösungsblatt zusammenpassen.
+- 5 der 10 Test-Fragen zum Ankreuzen, **je Blatt gewählt** (2026-12-14; `data-ab-test="0,3,4,7,9"`, Index 0-basiert): Die Auswahl deckt die Teile des Lernziels und die zentrale Fehlvorstellung des Blatts ab, über die Progression verteilt. Die frühere feste Regel (Fragen 1, 3, 5, 7, 9, `auto`) traf oft nicht den Kern. Antwortreihenfolge fest gemischt, damit Blatt und Lösungsblatt zusammenpassen.
+- Das Lösungsblatt nennt zu jeder falschen Antwort die Fehlvorstellung (Test-Feld `fehler`, automatisch).
+- Mängel der Testfragen selbst (schwache Distraktoren, richtige Antwort am längsten, Verteilung der Buchstaben) sind Sache des Moduls Test, nicht des Blatts; bei der Auswahl schwache Fragen meiden.
 - Keine Selbsteinschätzung auf dem Blatt (entschieden 2026-12-10): Am Ende eines Arbeitsblatts wirkt sie verloren. Ihr Platz ist später „Meine Checks“, wenn Dashboard und Kompetenzliste umgestellt sind. Das Lernziel oben bleibt.
 
 ### Graphen
@@ -160,7 +172,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 ### Schreibraum
 
 - Wo geschrieben oder gerechnet wird, steht eine Karofläche (5-mm-Kästchen) direkt unter dem Auftrag, nicht ein Verweis auf das Heft. Lückenrechnungen, Ankreuzen und Einzeichnen in ein Diagramm brauchen keine.
-- Die Höhe wird je Auftrag geschätzt, in **Schreibzeilen** (1 Zeile = 2 Kästchen = 1 cm; `<div class="ab-raum" style="--zeilen:n">`). Lieber etwas zu viel als zu wenig, aber kein Füllraum.
+- Die Höhe wird **je Teilauftrag am tatsächlichen Rechenweg** geschätzt (nicht pauschal je Aufgabentyp), in **Schreibzeilen** (1 Zeile = 2 Kästchen = 1 cm; `<div class="ab-raum" style="--zeilen:n">`). Lieber etwas zu viel als zu wenig, aber kein Füllraum.
 
 | Auftrag | Schreibzeilen |
 |---|---|
@@ -177,9 +189,16 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 
 - **Deterministische Bausteine** schätzen selbst: Trainingsaufgabe je Teilaufgabe 0 (Auswahl), 1 (Ablesen, erkennbar an Diagramm und Toleranz ≥ 0,5; eine große Toleranz allein kann relativ sein, z. B. bei Geldbeträgen) oder 4 (Rechnen); Fehler finden 6. Für lange Rechnungen (Gauß-Algorithmus, Hypothesentest) reicht die Schätzung nicht, dort überschreibt die Quelldatei (LGS 12, Hypothesentest 7). Die Quelldatei kann das überschreiben, weil nur sie den Rechenweg kennt: `data-raum="0,6"` (je Teilaufgabe) bei der Trainingsaufgabe, `data-raum="7"` bei Fehler finden.
 
+### Formelsatz
+
+- Keine Erläuterungen als `\text{…}` in zentrierten Formelblöcken („Notwendige Bedingung“, „($x_1$ liegt nicht im Definitionsbereich)“): als Fließtext davor oder danach.
+- Bezeichner aufrecht: römische Zeilennummern `\mathrm{II}`, Funktionsnamen `\operatorname{Bcd}`.
+- Zeilenvektoren und Matrixzeilen als Array (`\begin{pmatrix} 1 & 2 & -1 \end{pmatrix}`), nie als Zahlenfolge im Fließsatz, in der ein Minus wie ein Rechenzeichen wirkt.
+- Ergebnisfelder (Antwortzeilen) stehen unter dem Rechenraster, nicht darüber.
+
 ### Lösungsblatt
 
-- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Abschlusscheck (Buchstaben).
+- Sammelt die Lösungen aller Bausteine in der Reihenfolge des Blatts: Verständnisfrage, hinführende Aufgaben, Trainingsaufgabe (Ergebnisse), Fehler finden (Auflösung), Sternchenaufgabe, Abschlusscheck (Buchstaben, dazu die Fehlvorstellung jeder falschen Antwort).
 - Lösungen der KI-Stellen stehen in der Quelldatei direkt bei der Aufgabe (`<div class="ab-loesung" data-titel="…">`) und werden beim Aufbau ins Lösungsblatt verschoben.
 - Rechnungen zeigen gerundete Zwischenergebnisse, damit Lernende einzelne Schritte nachvollziehen können; jede Zeile muss mit den angegebenen Zahlen nachrechenbar sein (Regel in `docs/inhalte.md`, entschieden 2026-12-08).
 
@@ -190,7 +209,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 - **Skript bleibt Quelle.** Die Quelldatei ist ein abgeleitetes Produkt mit eigener Didaktik, kein umsortiertes Skript. Ein Umbau des Skripts in Abschnitte je Check wurde diskutiert und vorerst verworfen (2026-12-07).
 - **Erstellen bei Bedarf**, nicht auf Vorrat: Quelldatei und Fehlerlösung eines Checks entstehen, wenn ein Arbeitsblatt gebraucht wird, werden durchgesehen und bleiben im Repo.
 - **Skill** `/arbeitsblatt-erstellen` (`.claude/skills/arbeitsblatt-erstellen/`): Ablauf für neue Blätter und gezielte Änderungen, Render-Skript `scripts/render.py` (PDF, Übersichtsbild, Material für die Prüfung) und die Aufträge der unabhängigen Prüfung (`pruefauftrag-fachlich.md`, `pruefauftrag-satz.md`).
-- **Unabhängige Prüfung:** Eine frische Instanz ohne Erstellungskontext prüft Seitenbilder und Text samt Lösungsblatt und berichtet nur. Erprobt an den sechs Prototypen (2026-12-08): Die erste Runde fand Fehler, die beim Erstellen übersehen wurden, darunter Rundungen, zu schmale Lücken, Auftrag ohne Vorbereitung und Umbrüche. Offene Befunde je Blatt stehen in `arbeitsblatt-pruefberichte/`.
+- **Unabhängige Prüfung:** Eine frische Instanz ohne Erstellungskontext prüft Seitenbilder und Text samt Lösungsblatt und berichtet nur. Erprobt an den sechs Prototypen (2026-12-08): Die erste Runde fand Fehler, die beim Erstellen übersehen wurden, darunter Rundungen, zu schmale Lücken, Auftrag ohne Vorbereitung und Umbrüche. Offene Befunde je Blatt stehen in `arbeitsblatt/pruefberichte/`.
 - Alle Zahlen in Quelldatei und Fehlerlösung per Python nachrechnen.
 
 ## Umsetzung
@@ -203,14 +222,14 @@ Prototyp (2026-12-07):
 - **Seitenumbrüche** (`mitFolgendemZusammenhalten` in `arbeitsblatt.js`): Chromium beachtet `break-after: avoid` nicht zuverlässig. Überleitungen (Überschriften, fette Zwischenzeilen, auch mit kurzer Formel wie „**Potenz** $(A\cdot B)^2$“, Sätze mit „:“, kurzer Auftrag unter einer Überschrift, Stichpunkt-Kopf, alles vor den Teilaufgaben einer Trainingsaufgabe) reservieren deshalb unsichtbar die Höhe ihres Folgeblocks (`.ab-ueberleitung::after` mit negativem Rand), in Ketten samt dessen Reserve und dem Abstand zum Folgeblock, soweit er die Sicherheit von 3 mm übersteigt (Außenabstand abgesetzter Formeln, 2026-12-14); Inhalt höchstens 60 mm, kurze Listen ganz, lange bis zum ersten Eintrag, Diagramme mit Zuschlag. Trainingsaufgabe und Abschlusscheck bleiben ungeteilt, wenn sie auf eine Seite passen, sonst brechen sie zwischen Teilaufgaben um.
 - **Seitenzahlen** über ein Randfeld in `@page` (`@bottom-center`, „1 / 8“). Die Kopfzeile des Browsers (Datum, Titel) erscheint nur, wo oben Platz für sie ist: Chrome prüft die erste Seite, Edge jede Seite. Deshalb haben alle Seiten oben keinen Rand (`@page`, `margin-top: 0`); den Abstand gibt der Innenabstand von `.ab-blatt`, der sich mit `box-decoration-break: clone` auf jeder Seite wiederholt. Optimiert wird nur für den Druck aus Chromium (Chrome, Edge); die Lehrkraft erzeugt das PDF im Browser, andere Browser werden nicht eigens gepflegt (2026-12-10).
 - **Lösungen beim Austeilen:** Das Lösungsblatt beginnt auf einer neuen Seite, aber nicht sicher auf einer Vorderseite (`break-before: right` beachtet Chromium nicht). Zum Austeilen Blatt ohne Lösungen drucken (Schalter „Lösungen“) und die Lösungen getrennt.
-- Teilaufgaben werden überall mit fettem „a)“, „b)“ gezählt, auch die der Trainingsaufgaben und ihre Lösungen (`::marker` in `arbeitsblatt.css`, entschieden 2026-12-11).
+- Teilaufgaben werden überall mit „a)“, „b)“ gezählt, nicht fett (2026-12-14), auch die der Trainingsaufgaben, von „Fehler finden“ und ihre Lösungen (`::marker` in `arbeitsblatt.css`).
 - Lösung der Trainingsaufgabe: Zahlen mit so vielen Nachkommastellen wie die Toleranz braucht (mindestens 2, dann „≈“), Tausendertrennung ab fünf Stellen.
 - Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS.
 - Verlinkung: Spalte „Arbeitsblatt“ der Übersicht, nur bei Checks mit Blatt (per Liquid über `site.pages` mit `layout: arbeitsblatt`). `arbeitsblaetter.json` (check_id → URL) bleibt für `scripts/render.py` des Skills.
 
 Beobachtungen aus den Prototypen:
 
-- **Abschlusscheck:** Die Regel „Fragen 1, 3, 5, 7, 9“ trifft in Check 1 vier gleichartige Fragen („Welche Stelle des Graphen …?“), weil der Test dort paarweise aufgebaut ist (Stelle, dann Zahlenwert). Bessere Regel offen, z. B. nach verschiedenen Fehlvorstellungen in `fehler`.
+- **Abschlusscheck:** Die Regel „Fragen 1, 3, 5, 7, 9“ traf in Check 1 vier gleichartige Fragen; seit 2026-12-14 wählt die Quelldatei die Fragen (siehe Baustein 12).
 - **Trainingsaufgabe mit Diagramm** (Check 1): Lösung bei Ableseaufgaben als „≈ Wert“, ohne Toleranzangabe (entschieden 2026-12-08).
 
 Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag eingearbeitet (Szenario, Erarbeitungsaufgabe 6a, Widgets, Auswahl der Trainingsaufgabe, Merkkasten):
@@ -228,7 +247,6 @@ Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag 
 
 - **Satz:** Druck-CSS aus dem Browser (heute) oder später LaTeX bzw. Paged.js für einen saubereren Satz (Seitenumbrüche, Lücken in Formeln).
 - **QR-Code** zu Training oder Video im Fuß.
-- **Lösung der Trainingsaufgabe** ohne Einheit („95“ statt „95 ME“), weil der Aufgaben-Export keine Einheiten enthält.
 - **Prüfskript** (alle Bausteine vorhanden, Pflicht-Druckvariante bei Widgets) zusätzlich zur Prüfung durch eine zweite Instanz.
 - **Langes Musterbeispiel:** alle Teilaufgaben durchgerechnet zeigen (heute) oder einen Teil auswählen.
 - **Veralten des Infotexts**, wenn sich der Check-Abschnitt im Skript ändert (z. B. Hash des Abschnitts in der Quelldatei, Prüfskript meldet).

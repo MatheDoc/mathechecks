@@ -24,7 +24,7 @@ Wählen wir eine befragte Person zufällig aus, sind die Anteile zugleich Wahrsc
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-**a)** Richtig oder falsch? Kreuze an.
+a) Richtig oder falsch? Kreuze an.
 
 <table>
 <thead><tr><th>Aussage</th><th style="width:16mm; text-align:center">richtig</th><th style="width:16mm; text-align:center">falsch</th></tr></thead>
@@ -37,16 +37,16 @@ Wählen wir eine befragte Person zufällig aus, sind die Anteile zugleich Wahrsc
 </tbody>
 </table>
 
-**b)** Berechne, wie viele der Befragten die Bezahlversion vor allem zur Unterhaltung nutzen.
+b) Berechne, wie viele der Befragten die Bezahlversion vor allem zur Unterhaltung nutzen.
 
 <div class="ab-raum" style="--zeilen:1"></div>
 
-**c)** Was vermutest du: Wie viele Pfade hat das Baumdiagramm zu dieser Umfrage? Kreuze an.
+c) Was vermutest du: Wie viele Pfade hat das Baumdiagramm zu dieser Umfrage? Kreuze an.
 
 <div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">3</span><span class="ab-kreuz">5</span><span class="ab-kreuz">6</span></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-**a)**
+a)
 
 1. Falsch: Die 70 % beziehen sich nur auf die Nutzer der kostenlosen Version.
 2. Richtig: „12 % aller Befragten“.
@@ -54,9 +54,9 @@ Wählen wir eine befragte Person zufällig aus, sind die Anteile zugleich Wahrsc
 4. Falsch: Nur wer eine App nutzt, wurde zusätzlich nach dem Zweck gefragt.
 5. Richtig: „Insgesamt“ fasst beide Gruppen zusammen.
 
-**b)** $0{,}12\cdot 1\,200=144$ Befragte.
+b) $0{,}12\cdot 1\,200=144$ Befragte.
 
-**c)** 5 Pfade: je zwei nach G und nach B, dazu der Pfad K, der schon nach der ersten Stufe endet (siehe die Erklärung nach dieser Aufgabe).
+c) 5 Pfade: je zwei nach G und nach B, dazu der Pfad K, der schon nach der ersten Stufe endet (siehe die Erklärung nach dieser Aufgabe).
 </div>
 </section>
 
@@ -93,20 +93,20 @@ Nach verschiedenen Ästen kann es auch mit unterschiedlichen Ausgängen weiterge
 
 Zeichne zu jedem Sachverhalt das Baumdiagramm ohne Wahrscheinlichkeiten und gib an, wie viele Pfade es hat.
 
-**a)** In einem Café bestellen die Gäste Kaffee (K), Tee (T) oder nichts zu trinken (N). Kaffee gibt es mit Milch (M) oder schwarz (S), Tee mit Zucker (Z), mit Honig (H) oder ungesüßt (U).
+a) In einem Café bestellen die Gäste Kaffee (K), Tee (T) oder nichts zu trinken (N). Kaffee gibt es mit Milch (M) oder schwarz (S), Tee mit Zucker (Z), mit Honig (H) oder ungesüßt (U).
 
 <div class="ab-raum" style="--zeilen:5"></div>
 
-**b)** Ein Unternehmen wählt Auszubildende in zwei Schritten aus. Wer den Online-Test besteht (T), wird zum Vorstellungsgespräch eingeladen, wer ihn nicht besteht (N), erhält eine Absage. Nach dem Gespräch gibt es eine Zusage (Z) oder eine Absage (A).
+b) Ein Unternehmen wählt Auszubildende in zwei Schritten aus. Wer den Online-Test besteht (T), wird zum Vorstellungsgespräch eingeladen, wer ihn nicht besteht (N), erhält eine Absage. Nach dem Gespräch gibt es eine Zusage (Z) oder eine Absage (A).
 
 <div class="ab-raum" style="--zeilen:4"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-**a)** 6 Pfade: zwei nach K, drei nach T, der Pfad N endet nach der ersten Stufe.
+a) 6 Pfade: zwei nach K, drei nach T, der Pfad N endet nach der ersten Stufe.
 
 {% include baumdiagramm-allgemein.html baum="K(M S) T(Z H U) N" %}
 
-**b)** 3 Pfade: Nach N ist das Verfahren beendet.
+b) 3 Pfade: Nach N ist das Verfahren beendet.
 
 {% include baumdiagramm-allgemein.html baum="T(Z A) N" %}
 </div>
@@ -119,7 +119,7 @@ An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie
 
 {% include baumdiagramm-allgemein.html baum="G[①](U[②|③] V[④|⑤]) B[⑥](U[⑦|⑧] V[⑨|⑩]) K[⑪|⑫]" %}
 
-**a)** Gib zu jeder Angabe an, an welcher Stelle sie im Baumdiagramm steht, und trage den Wert ein. Die erste Zeile ist ausgefüllt.
+a) Gib zu jeder Angabe an, an welcher Stelle sie im Baumdiagramm steht, und trage den Wert ein. Die erste Zeile ist ausgefüllt.
 
 | Angabe | Stelle im Baum | Wert |
 |---|---|---|
@@ -129,7 +129,7 @@ An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie
 | Insgesamt nutzen 27 % aller Befragten eine App vor allem zur Unterhaltung. | | |
 {: .ab-ausfuelltabelle}
 
-**b)** Vervollständige die Rechnung:
+b) Vervollständige die Rechnung:
 
 $$
 \begin{align*}
@@ -146,16 +146,16 @@ $$
 
 Kontrolle: $③+⑤+⑧+⑩+⑫=\luecke[15mm]$
 
-**c)** Bestimme den Anteil aller Befragten, die eine Lern-App vor allem zur Prüfungsvorbereitung nutzen.
+c) Bestimme den Anteil aller Befragten, die eine Lern-App vor allem zur Prüfungsvorbereitung nutzen.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
-**d)** Nutzen die Nutzer der kostenlosen Version oder die der Bezahlversion ihre App häufiger vor allem zur Prüfungsvorbereitung? Begründe mit dem Baumdiagramm.
+d) Nutzen die Nutzer der kostenlosen Version oder die der Bezahlversion ihre App häufiger vor allem zur Prüfungsvorbereitung? Begründe mit dem Baumdiagramm.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-**a)**
+a)
 
 | Angabe | Stelle im Baum | Wert |
 |---|---|---|
@@ -163,7 +163,7 @@ Kontrolle: $③+⑤+⑧+⑩+⑫=\luecke[15mm]$
 | 12 % aller Befragten … | ⑧ (Pfadende von B → U) | $0{,}12$ |
 | Insgesamt 27 % … | keine einzelne Stelle: $③+⑧$ | $0{,}27$ |
 
-**b)**
+b)
 
 $$
 \begin{align*}
@@ -182,9 +182,9 @@ Kontrolle: $0{,}15+0{,}35+0{,}12+0{,}18+0{,}2=1$
 
 {% include baumdiagramm-allgemein.html baum="G[0,5](U[0,3|0,15] V[0,7|0,35]) B[0,3](U[0,4|0,12] V[0,6|0,18]) K[0,2|0,2]" %}
 
-**c)** Summe der Pfadenden von G → V und B → V: $0{,}35+0{,}18=0{,}53$, also 53 % aller Befragten.
+c) Summe der Pfadenden von G → V und B → V: $0{,}35+0{,}18=0{,}53$, also 53 % aller Befragten.
 
-**d)** Die Nutzer der kostenlosen Version: Am Ast von G nach V steht $0{,}7$, am Ast von B nach V nur $0{,}6$. Zu vergleichen sind die Äste (Anteile innerhalb der Gruppen), nicht die Pfadenden.
+d) Die Nutzer der kostenlosen Version: Am Ast von G nach V steht $0{,}7$, am Ast von B nach V nur $0{,}6$. Zu vergleichen sind die Äste (Anteile innerhalb der Gruppen), nicht die Pfadenden.
 </div>
 </section>
 
@@ -215,26 +215,26 @@ Löse die Aufgabe. Gib bei berechneten Werten den Rechenweg an.
 
 Ein Tischtennisspiel zwischen Anna und Bea endet, sobald eine der beiden zwei Sätze gewonnen hat. Anna gewinnt jeden Satz mit einer Wahrscheinlichkeit von 60 %, unabhängig vom Ausgang der vorherigen Sätze. Wir bezeichnen einen Satzgewinn von Anna mit A und einen von Bea mit B.
 
-**a)** Zeichne das Baumdiagramm mit allen Wahrscheinlichkeiten.
+a) Zeichne das Baumdiagramm mit allen Wahrscheinlichkeiten.
 
-**b)** Bestimme die Wahrscheinlichkeit, dass das Spiel drei Sätze dauert.
+b) Bestimme die Wahrscheinlichkeit, dass das Spiel drei Sätze dauert.
 
-**c)** Bestimme die Wahrscheinlichkeit, dass Anna das Spiel gewinnt, und vergleiche sie mit der Wahrscheinlichkeit, dass sie einen einzelnen Satz gewinnt.
+c) Bestimme die Wahrscheinlichkeit, dass Anna das Spiel gewinnt, und vergleiche sie mit der Wahrscheinlichkeit, dass sie einen einzelnen Satz gewinnt.
 
 <div class="ab-raum" style="--zeilen:10"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-**a)** Nach zwei gleichen Sätzen (A → A oder B → B) ist das Spiel beendet, nur nach 1 : 1 folgt ein dritter Satz.
+a) Nach zwei gleichen Sätzen (A → A oder B → B) ist das Spiel beendet, nur nach 1 : 1 folgt ein dritter Satz.
 
 {% include baumdiagramm-allgemein.html baum="A[0,6](A[0,6|0,36] B[0,4](A[0,6|0,144] B[0,4|0,096])) B[0,4](A[0,6](A[0,6|0,144] B[0,4|0,096]) B[0,4|0,16])" %}
 
-**b)** Ein dritter Satz wird gespielt, wenn die ersten beiden Sätze verschieden ausgehen. Das sind die vier Pfade mit drei Sätzen:
+b) Ein dritter Satz wird gespielt, wenn die ersten beiden Sätze verschieden ausgehen. Das sind die vier Pfade mit drei Sätzen:
 
 $$
 0{,}144+0{,}096+0{,}144+0{,}096=0{,}48
 $$
 
-**c)** Anna gewinnt auf den Pfaden A → A, A → B → A und B → A → A:
+c) Anna gewinnt auf den Pfaden A → A, A → B → A und B → A → A:
 
 $$
 0{,}36+0{,}144+0{,}144=0{,}648

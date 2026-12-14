@@ -12,15 +12,15 @@ Eine Musikschule hat ihre 400 Schülerinnen und Schüler befragt. Sie lernen Kla
 - 18 % aller Befragten lernen Klavier und besitzen ein eigenes Instrument.
 - Drei Fünftel der Gitarrenschüler besitzen ein eigenes Instrument.
 
-**a)** Stelle das Baumdiagramm auf und vervollständige es.
+a) Stelle das Baumdiagramm auf und vervollständige es.
 
-**b)** Bestimme den Anteil der Klavierschüler, die ein eigenes Instrument besitzen.
+b) Bestimme den Anteil der Klavierschüler, die ein eigenes Instrument besitzen.
 
-**c)** Bestimme den Anteil aller Befragten, die ein eigenes Instrument besitzen.
+c) Bestimme den Anteil aller Befragten, die ein eigenes Instrument besitzen.
 
 ## Fehlerhafte Lösung
 
-**a)** Erste Stufe K, G, C, zweite Stufe B und L nur nach K und G. Eingetragen: Ast zu C und Pfadende von C: $\frac{100}{400}=0{,}25$, Ast zu K: $0{,}4$, Ast von K nach B: $0{,}18$, Ast von G nach B: $0{,}6$. Daraus folgen:
+a) Erste Stufe K, G, C, zweite Stufe B und L nur nach K und G. Eingetragen: Ast zu C und Pfadende von C: $\frac{100}{400}=0{,}25$, Ast zu K: $0{,}4$, Ast von K nach B: $0{,}18$, Ast von G nach B: $0{,}6$. Daraus folgen:
 
 - Ast zu G: $1-0{,}4-0{,}25=0{,}35$
 - Ast von K nach L: $1-0{,}18=0{,}82$, Ast von G nach L: $1-0{,}6=0{,}4$
@@ -30,9 +30,9 @@ Kontrolle: $0{,}072+0{,}328+0{,}21+0{,}14+0{,}25=1$
 
 {% include baumdiagramm-allgemein.html baum="K[0,4](B[0,18|0,072] L[0,82|0,328]) G[0,35](B[0,6|0,21] L[0,4|0,14]) C[0,25|0,25]" %}
 
-**b)** Der Anteil steht am Ast von K nach B: $0{,}18$, also 18 %.
+b) Der Anteil steht am Ast von K nach B: $0{,}18$, also 18 %.
 
-**c)** Summe der Pfadenden von K → B und G → B: $0{,}072+0{,}21=0{,}282$, also 28,2 %.
+c) Summe der Pfadenden von K → B und G → B: $0{,}072+0{,}21=0{,}282$, also 28,2 %.
 
 ## Auflösung
 
@@ -42,8 +42,8 @@ Kontrolle: $0{,}072+0{,}328+0{,}21+0{,}14+0{,}25=1$
 
 {% include baumdiagramm-allgemein.html baum="K[0,4](B[0,45|0,18] L[0,55|0,22]) G[0,35](B[0,6|0,21] L[0,4|0,14]) C[0,25|0,25]" %}
 
-**b)** $0{,}45$: 45 % der Klavierschüler besitzen ein eigenes Instrument.
+b) $0{,}45$: 45 % der Klavierschüler besitzen ein eigenes Instrument.
 
-**c)** $0{,}18+0{,}21=0{,}39$, also 39 % aller Befragten.
+c) $0{,}18+0{,}21=0{,}39$, also 39 % aller Befragten.
 
 **Ohne Rechnung erkennbar:** Laut Text lernen 18 % aller Befragten Klavier und besitzen ein eigenes Instrument. Genau dieser Anteil muss am Pfadende von K → B stehen. Im fehlerhaften Baum steht dort $0{,}072$, also nur 7,2 %. Auch die Kontrolle „Summe der Pfadenden gleich 1“ deckt den Fehler nicht auf, deshalb lohnt der Abgleich mit dem Text.

@@ -3,7 +3,7 @@ layout: null
 permalink: /lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/beispiele/04-vierfelder-erstellen.html
 ---
 
-**a)** Gegeben ist die folgende unvollständige Vier-Felder-Tafel:
+a) Gegeben ist die folgende unvollständige Vier-Felder-Tafel:
 
 |                | $A$      | $\overline{A}$ | $\Sigma$ |
 | -------------- | -------- | -------------- | -------- |
@@ -27,7 +27,7 @@ $$
 
 Zur Kontrolle: Auch die $\overline{A}$-Spalte passt, denn $0{,}12+0{,}28=0{,}4$.
 
-**b)** Die Ereignisse $A$ und $B$ seien stochastisch unabhängig mit $P(A)=0{,}7$ und $P(B)=0{,}2$:
+b) Die Ereignisse $A$ und $B$ seien stochastisch unabhängig mit $P(A)=0{,}7$ und $P(B)=0{,}2$:
 
 |                | $A$     | $\overline{A}$ | $\Sigma$ |
 | -------------- | ------- | -------------- | -------- |

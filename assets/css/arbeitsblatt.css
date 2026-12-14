@@ -232,13 +232,10 @@ body {
     border-radius: 2mm;
 }
 
-.ab-fehler::before {
-    content: "Diese Lösung enthält einen Fehler.";
-    display: block;
-    margin-bottom: 1.5mm;
-    font-size: 9pt;
-    font-weight: bold;
-}
+/* Kopfzeilen im Kasten: „Aufgabe“ und „Lösung – sie enthält einen Fehler“ */
+.ab-fehler__kopf { margin: 0 0 1mm; font-size: 9pt; font-weight: bold; }
+.ab-fehler > div + .ab-fehler__kopf { margin-top: 3mm; }
+.ab-fehler > div > :last-child { margin-bottom: 0; }
 
 /* Überblick (Baustein 6b) vor dem Musterbeispiel */
 .ab-ueberblick {
@@ -300,10 +297,12 @@ body {
 
 .ab-sc > li { margin-bottom: 3mm; break-inside: avoid; }
 .ab-sc p { margin: 0; }
+/* Lösung des Abschlusschecks: Fehlvorstellung je falscher Antwort */
+.ab-sc-fehler { margin: 0.5mm 0 1.5mm; padding-left: 4mm; list-style: none; font-size: 9pt; color: #555; }
 
 .ab-teilaufgaben { list-style: lower-alpha; }
-/* Teilaufgaben wie in den eigenen Aufgaben des Blatts: fettes „a)“ */
-.ab-teilaufgaben > li::marker { content: counter(list-item, lower-alpha) ") "; font-weight: 700; }
+/* Teilaufgaben wie in den eigenen Aufgaben des Blatts: „a)“, nicht fett */
+.ab-teilaufgaben > li::marker { content: counter(list-item, lower-alpha) ") "; }
 
 /* Graphen */
 .ab-inhalt .graph-auto, .ab-inhalt .diagramm {

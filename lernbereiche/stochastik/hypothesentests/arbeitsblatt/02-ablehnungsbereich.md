@@ -53,9 +53,9 @@ Vorab legt man eine Schranke für die Wahrscheinlichkeit des Fehlers 1. Art fest
 
 Stelle die Hypothesen auf und gib an, wo der Ablehnungsbereich liegt ($\\{0,\ldots,k\\}$ oder $\\{k,\ldots,n\\}$).
 
-**a)** Ein Hersteller will belegen, dass der Anteil defekter Bauteile unter die bisherigen 4 % gesunken ist.<br>
-**b)** Eine Verbraucherzentrale will nachweisen, dass mehr als die vom Hersteller angegebenen 4 % der Bauteile defekt sind.<br>
-**c)** Eine Ärztin will zeigen, dass ein neues Medikament seltener Nebenwirkungen hat als das bisherige mit 15 %.
+a) Ein Hersteller will belegen, dass der Anteil defekter Bauteile unter die bisherigen 4 % gesunken ist.<br>
+b) Eine Verbraucherzentrale will nachweisen, dass mehr als die vom Hersteller angegebenen 4 % der Bauteile defekt sind.<br>
+c) Eine Ärztin will zeigen, dass ein neues Medikament seltener Nebenwirkungen hat als das bisherige mit 15 %.
 
 | | $H_0$ | $H_1$ | $\overline{A}$ |
 |---|---|---|---|

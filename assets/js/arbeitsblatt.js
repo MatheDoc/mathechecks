@@ -2,10 +2,12 @@
 // Setzt die deterministischen Bausteine des Arbeitsblatts ein und sammelt alle Lösungen im Lösungsblatt:
 //   [data-ab-beispiel]                 Musterbeispiel (beispiele/NN-<sammlung>.html)
 //   [data-ab-training="auto"|"i"]      Trainingsaufgabe; auto = glatteste Ergebnisse (Index 0-basiert sonst);
-//                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe
+//                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe;
+//                                      .ab-training-loesung[data-aufgabe="i"] darin ersetzt die Endwert-Lösung
 //   [data-ab-fehler]                   Fehler finden (fehlerloesungen/NN-<sammlung>.html);
-//                                      optional data-zusatz="…" als weiterer Auftrag, data-raum="n" Schreibzeilen
-//   [data-ab-test="auto"|"i,j"]        Abschlusscheck; auto = Fragen 1, 3, 5, 7, 9
+//                                      optional data-zusatz="…" als weiterer Auftrag,
+//                                      data-raum="n" (Summe) oder "a,b,c" (je Auftrag) Schreibzeilen
+//   [data-ab-test="i,j,…"|"auto"]      Abschlusscheck (Indizes 0-basiert, je Blatt gewählt); auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261214-baum9";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261214-baum9";
@@ -195,6 +197,13 @@ async function training(host) {
     const titel = host.dataset.titel || "Trainingsaufgabe";
     const wahl = host.dataset.abTraining === "auto" ? [glattesteAufgabe(daten)] : indexListe(host.dataset.abTraining);
     const raumVorgabe = String(host.dataset.raum || "").split(",").map((s) => parseInt(s, 10));
+    // Eigene Lösung mit Rechenweg und Einheit aus der Quelldatei (der Export kennt nur Endwerte):
+    // <div class="ab-training-loesung" data-aufgabe="6" markdown="1">…</div> im Platzhalter.
+    const eigene = new Map();
+    host.querySelectorAll(":scope > .ab-training-loesung").forEach((d) => {
+        d.remove();
+        eigene.set(parseInt(d.dataset.aufgabe, 10), d);
+    });
     wahl.forEach((i) => {
         const a = daten[i];
         if (!a) return;
@@ -234,7 +243,7 @@ async function training(host) {
             lsgInhalt.appendChild(lsg);
         }
         host.appendChild(box);
-        loesungen.push({ titel, el: lsgInhalt });
+        loesungen.push({ titel, el: eigene.get(i) || lsgInhalt });
     });
 }
 
@@ -263,15 +272,33 @@ async function fehlerFinden(host) {
     const aufloesung = teile["auflösung"];
     if (!aufgabe || !falsch || !aufloesung) throw new Error("Fehlerlösung ohne die Abschnitte Aufgabe, Fehlerhafte Lösung, Auflösung");
 
-    host.appendChild(aufgabe);
-    falsch.className = "ab-fehler";
-    host.appendChild(falsch);
-    const auftraege = el("ol");
-    auftraege.appendChild(el("li", null, "Finde den Fehler. Erkläre deiner Partnerin oder deinem Partner, was hier falsch gedacht wurde."));
-    auftraege.appendChild(el("li", null, "Korrigiere die Lösung."));
-    if (host.dataset.zusatz) auftraege.appendChild(el("li", null, host.dataset.zusatz));
-    host.appendChild(auftraege);
-    host.appendChild(rechenraum(parseInt(host.dataset.raum, 10) || 6));
+    // Aufgabe und fehlerhafte Lösung bilden zusammen das Material (gestrichelter Kasten);
+    // darunter die Aufträge als Teilaufgaben a), b), c), jede mit eigenem Schreibraum.
+    const material = el("div", "ab-fehler");
+    material.appendChild(el("p", "ab-fehler__kopf", "Aufgabe"));
+    material.appendChild(aufgabe);
+    material.appendChild(el("p", "ab-fehler__kopf", "Lösung – sie enthält einen Fehler"));
+    material.appendChild(falsch);
+    host.appendChild(material);
+
+    const texte = ["Finde den Fehler und erkläre, was hier falsch gedacht wurde.", "Korrigiere die Lösung."];
+    if (host.dataset.zusatz) texte.push(host.dataset.zusatz);
+    // data-raum: Schreibzeilen je Auftrag („2,5,2“) oder eine Summe („7“), die verteilt wird.
+    const vorgabe = String(host.dataset.raum || "").split(",").map((s) => parseInt(s, 10)).filter(Number.isInteger);
+    let raeume;
+    if (vorgabe.length === texte.length) raeume = vorgabe;
+    else {
+        const summe = vorgabe[0] || (texte.length === 3 ? 7 : 5);
+        const rest = summe - 2 - (texte.length === 3 ? 2 : 0);
+        raeume = texte.length === 3 ? [2, Math.max(3, rest), 2] : [2, Math.max(3, rest)];
+    }
+    const ol = el("ol", "ab-teilaufgaben");
+    texte.forEach((t, k) => {
+        const li = el("li", null, t);
+        li.appendChild(rechenraum(raeume[k]));
+        ol.appendChild(li);
+    });
+    host.appendChild(ol);
     loesungen.push({ titel, el: aufloesung });
 }
 
@@ -294,7 +321,16 @@ async function test(host) {
         li.appendChild(opts);
         ol.appendChild(li);
         const pos = reihenfolge.indexOf(0);
-        lsg.appendChild(el("li", null, `${"ABCD"[pos]})&nbsp;${f.antworten[0]}`));
+        const eintrag = el("li", null, `${"ABCD"[pos]})&nbsp;${f.antworten[0]}`);
+        // Zu jeder falschen Antwort die Fehlvorstellung (Test-Feld `fehler`, gehört zu antworten[1…]).
+        if (Array.isArray(f.fehler) && f.fehler.length) {
+            const diag = el("ul", "ab-sc-fehler");
+            reihenfolge.forEach((k, p) => {
+                if (k > 0 && f.fehler[k - 1]) diag.appendChild(el("li", null, `${"ABCD"[p]}) ${f.fehler[k - 1]}`));
+            });
+            eintrag.appendChild(diag);
+        }
+        lsg.appendChild(eintrag);
     });
     host.appendChild(ol);
     loesungen.push({ titel, el: lsg });

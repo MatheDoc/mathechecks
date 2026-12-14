@@ -10,11 +10,11 @@ An einer Schule fahren 30 % der Schülerinnen und Schüler mit dem Bus. Von ihn
 - $A$: Eine Person fährt mit dem Bus.
 - $B$: Eine Person kommt zu spät.
 
-**a)** Bestimme die Wahrscheinlichkeit, dass eine Person zu spät kommt.
+a) Bestimme die Wahrscheinlichkeit, dass eine Person zu spät kommt.
 
-**b)** Eine Person kommt zu spät. Bestimme die Wahrscheinlichkeit, dass sie mit dem Bus fährt.
+b) Eine Person kommt zu spät. Bestimme die Wahrscheinlichkeit, dass sie mit dem Bus fährt.
 
-**c)** Prüfe, ob $A$ und $B$ stochastisch unabhängig sind.
+c) Prüfe, ob $A$ und $B$ stochastisch unabhängig sind.
 
 ## Fehlerhafte Lösung
 
@@ -24,11 +24,11 @@ An einer Schule fahren 30 % der Schülerinnen und Schüler mit dem Bus. Von ihn
     pbna="0.1"
 %}
 
-**a)** $P(B)=0{,}3\cdot 0{,}2+0{,}7\cdot 0{,}1=0{,}06+0{,}07=0{,}13$
+a) $P(B)=0{,}3\cdot 0{,}2+0{,}7\cdot 0{,}1=0{,}06+0{,}07=0{,}13$
 
-**b)** Gesucht ist die Wahrscheinlichkeit, dass eine Person, die zu spät kommt, mit dem Bus fährt. Sie steht im Baum auf dem Ast von $A$ nach $B$: $P_A(B)=0{,}2$. Eine Person, die zu spät kommt, fährt also mit einer Wahrscheinlichkeit von 20 % mit dem Bus.
+b) Gesucht ist die Wahrscheinlichkeit, dass eine Person, die zu spät kommt, mit dem Bus fährt. Sie steht im Baum auf dem Ast von $A$ nach $B$: $P_A(B)=0{,}2$. Eine Person, die zu spät kommt, fährt also mit einer Wahrscheinlichkeit von 20 % mit dem Bus.
 
-**c)** $P_A(B)=0{,}2\neq 0{,}1=P_{\overline{A}}(B)$. Also sind $A$ und $B$ stochastisch abhängig.
+c) $P_A(B)=0{,}2\neq 0{,}1=P_{\overline{A}}(B)$. Also sind $A$ und $B$ stochastisch abhängig.
 
 ## Auflösung
 

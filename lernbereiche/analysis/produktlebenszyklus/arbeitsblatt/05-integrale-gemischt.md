@@ -134,19 +134,19 @@ $$
 
 Vervollständige die Rechnungen. Integrale und Gleichungen löst du mit dem Rechner. Runde auf zwei Nachkommastellen.
 
-**a)** Gesamtabsatz im ersten Jahr:
+a) Gesamtabsatz im ersten Jahr:
 
 $$
 t_2=\luecke[15mm],\qquad \int_0^{t_2} a(t)\,dt\approx\luecke[25mm]\text{ ME}
 $$
 
-**b)** Durchschnittlicher monatlicher Absatz im ersten Jahr (nutze das Ergebnis aus a):
+b) Durchschnittlicher monatlicher Absatz im ersten Jahr (nutze das Ergebnis aus a):
 
 $$
 \luecke[25mm]\,:\,\luecke[15mm]\approx\luecke[20mm]\text{ ME/Monat}
 $$
 
-**c)** Zeitpunkt, zu dem seit der Markteinführung insgesamt 100 000 Konsolen verkauft sind:
+c) Zeitpunkt, zu dem seit der Markteinführung insgesamt 100 000 Konsolen verkauft sind:
 
 $$
 \luecke[40mm]=\luecke[15mm]\quad\Rightarrow\quad z\approx\luecke[20mm]
@@ -154,18 +154,18 @@ $$
 
 Nach ca. <span class="ab-luecke"></span> Monaten sind insgesamt 100 000 Konsolen verkauft.
 
-**d)** Deute $\int_6^{12} a(t)\,dt\approx 76{,}33$ im Sachzusammenhang.
+d) Deute $\int_6^{12} a(t)\,dt\approx 76{,}33$ im Sachzusammenhang.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-**a)** $t_2=12$: $\int_0^{12} a(t)\,dt\approx 119{,}44$ ME
+a) $t_2=12$: $\int_0^{12} a(t)\,dt\approx 119{,}44$ ME
 
-**b)** $119{,}44:12\approx 9{,}95$ ME/Monat
+b) $119{,}44:12\approx 9{,}95$ ME/Monat
 
-**c)** $\int_0^{z} a(t)\,dt=100 \Rightarrow z\approx 10{,}39$. Nach ca. 10,39 Monaten sind insgesamt 100 000 Konsolen verkauft.
+c) $\int_0^{z} a(t)\,dt=100 \Rightarrow z\approx 10{,}39$. Nach ca. 10,39 Monaten sind insgesamt 100 000 Konsolen verkauft.
 
-**d)** Vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr, werden insgesamt ca. 76 330 Konsolen verkauft.
+d) Vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr, werden insgesamt ca. 76 330 Konsolen verkauft.
 </div>
 </section>
 
@@ -206,16 +206,16 @@ $$
 
 ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat). Für die Zeit nach dem ersten Halbjahr hat der Hersteller einen Vorrat von 60 ME angelegt und produziert nichts nach.
 
-**a)** Bestimme, wann der Vorrat aufgebraucht ist.
+a) Bestimme, wann der Vorrat aufgebraucht ist.
 
 <div class="ab-raum" style="--zeilen:3"></div>
 
-**b)** Bestimme den durchschnittlichen monatlichen Absatz in dieser Zeit, ohne ein weiteres Integral zu berechnen.
+b) Bestimme den durchschnittlichen monatlichen Absatz in dieser Zeit, ohne ein weiteres Integral zu berechnen.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
-**a)** Das erste Halbjahr endet bei $t=6$. Gesucht ist die obere Grenze $z$ mit
+a) Das erste Halbjahr endet bei $t=6$. Gesucht ist die obere Grenze $z$ mit
 
 $$
 \int_6^{z} a(t)\,dt=60 \quad\Rightarrow\quad z\approx 10{,}64
@@ -223,7 +223,7 @@ $$
 
 Nach ca. 10,64 Monaten ist der Vorrat aufgebraucht, also ca. 4,64 Monate nach dem Ende des ersten Halbjahrs.
 
-**b)** In den 4,64 Monaten werden 60 ME verkauft: $\frac{60}{4{,}64}\approx 12{,}93$ ME/Monat.
+b) In den 4,64 Monaten werden 60 ME verkauft: $\frac{60}{4{,}64}\approx 12{,}93$ ME/Monat.
 </div>
 </section>
 

@@ -4,7 +4,7 @@ permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/
 ---
 Gib jeweils an, welche Wahrscheinlichkeit durch den Inhalt der markierten Fläche dargestellt wird.
 
-**a)**
+a)
 
 {% include venn.html markiert="a,b,n" %}
 
@@ -25,7 +25,7 @@ $$
 
 dar.
 
-**b)**
+b)
 
 {% include venn.html markiert="a,b" %}
 
