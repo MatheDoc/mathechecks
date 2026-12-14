@@ -14,10 +14,10 @@ permalink: /lernbereiche/analysis/produktlebenszyklus/arbeitsblatt/05-integrale-
 **Szenario: Spielkonsole.** Ein Hersteller bringt eine neue Spielkonsole auf den Markt. Ihr monatlicher Absatz wird beschrieben durch
 
 $$
-a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
+a(t)=(t^2+t-4)e^{-0{,}25t}+4
 $$
 
-Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat); 1 ME entspricht 1 000 Konsolen. Zur Kontrolle: Nach 8 Monaten erreicht der monatliche Absatz mit ca. 13,2 ME/Monat sein Maximum, danach sinkt er; langfristig werden ca. 4 ME/Monat verkauft.
+Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat); 1 ME entspricht 1 000 Konsolen. Langfristig pendelt sich der monatliche Absatz bei ca. 4 ME/Monat ein.
 
 {% include graph.html
    funktionen='[
@@ -26,9 +26,6 @@ Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absat
    ]'
    flaechen='[
     {"term":"(x^2+x-4)*exp(-0.25*x)+4", "von":0, "bis":6, "farbe":"rgba(31,119,180,0.25)", "name":"markierte Fläche"}
-   ]'
-   punkte='[
-     {"x":8,"y":13.2,"text":"Hochpunkt","label":"Hochpunkt","label_seite":"oben"}
    ]'
    xachse="Zeit t in Monaten"
    yachse="Absatz in ME/Monat"
@@ -60,16 +57,16 @@ Richtig oder falsch? Kreuze an.
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
 1. Richtig: $a(0)=(0-4)\cdot e^0+4=0$.
 2. Richtig: Der Graph hat bei $t=8$ seinen Hochpunkt; dort ist der monatliche Absatz am größten.
-3. Falsch: Der monatliche Absatz sinkt, bleibt aber positiv (immer über 4 ME/Monat). Es kommen also weiter Konsolen hinzu, nur langsamer.
+3. Falsch: Der monatliche Absatz sinkt, bleibt aber positiv (nach dem Hochpunkt stets über 4 ME/Monat). Es kommen also weiter Konsolen hinzu, nur langsamer.
 4. Falsch: $a(6)$ ist der Absatz *pro Monat* nach 6 Monaten: Zu diesem Zeitpunkt werden ca. 12 480 Konsolen pro Monat verkauft.
 5. Richtig: Die Fläche unter dem Graphen von $t=0$ bis $t=6$ ist der Gesamtabsatz im ersten Halbjahr.
 </div>
 </section>
 
 <div class="ab-info" markdown="1">
-Die markierte Fläche ist der **Gesamtabsatz** im ersten Halbjahr. Mit dem Rechner ergibt sich $\int_0^6 a(t)\,dt\approx 43{,}11$, also ca. 43 110 Konsolen. Der Funktionswert $a(6)\approx 12{,}48$ ist dagegen eine Rate: Nach sechs Monaten werden ca. 12 480 Konsolen *pro Monat* verkauft. Zu unterscheiden sind also der **monatliche Absatz** (Funktionswert, ME/Monat) und der **Gesamtabsatz** (Integral, ME).
+Der Funktionswert $a(t)$ ist eine **Rate**: Er gibt den **monatlichen Absatz** zum Zeitpunkt $t$ in ME/Monat an. Den **Gesamtabsatz** in einem Zeitraum liefert die Fläche zwischen dem Graphen und der $t$-Achse, also das Integral: Breite in Monaten mal Höhe in ME/Monat ergibt ME. Mit dem Rechner wird das Integral bestimmt, z. B. $\int_0^3 a(t)\,dt\approx 11{,}52$: In den ersten drei Monaten werden insgesamt ca. 11 520 Konsolen verkauft.
 
-Verteilt man den Gesamtabsatz gleichmäßig auf die 6 Monate, erhält man den **durchschnittlichen monatlichen Absatz** $\frac{43{,}11}{6}\approx 7{,}19$ ME/Monat. Das ist die Höhe eines Rechtecks über $[0;6]$ mit derselben Fläche.
+Der **durchschnittliche monatliche Absatz** ist die Höhe des Rechtecks, das über demselben Zeitraum dieselbe Fläche hat: der Gesamtabsatz geteilt durch die Länge des Zeitraums.
 </div>
 
 <section class="ab-ueberblick" markdown="1">
@@ -80,6 +77,7 @@ Verteilt man den Gesamtabsatz gleichmäßig auf die 6 Monate, erhält man den **
 - **Durchschnittlicher monatlicher Absatz** von $t_1$ bis $t_2$ in ME/Monat: $\frac{1}{t_2-t_1}\int_{t_1}^{t_2} a(t)\,dt$.
 - **Zeitpunkt**, zu dem der Gesamtabsatz $X$ erreicht ist: $\int_0^{z} a(t)\,dt=X$ mit dem Rechner nach $z$ lösen.
 - **Grenzen** aus dem Text: Die Markteinführung ist $t=0$, das Ende des 3. Monats $t=3$. Der gesamte Lebenszyklus reicht bis zum angegebenen Ende oder bis zum Marktaustritt (Nullstelle von $a$); danach kommt kein Absatz mehr hinzu.
+- Für den **jährlichen Umsatz** $u(t)$ in GE/Jahr gilt dasselbe: Gesamtumsatz in GE, durchschnittlicher jährlicher Umsatz in GE/Jahr.
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -90,13 +88,7 @@ Verteilt man den Gesamtabsatz gleichmäßig auf die 6 Monate, erhält man den **
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Der monatliche Absatz einer Spielkonsole wird beschrieben durch
-
-$$
-a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
-$$
-
-($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Der Hersteller stellt sich die folgenden Fragen. Gib jeweils den Ansatz und die Einheit des Ergebnisses an. Rechnen musst du nicht.
+Der monatliche Absatz einer Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Der Hersteller stellt sich die folgenden Fragen. Gib jeweils den Ansatz und die Einheit des Ergebnisses an. Rechnen musst du nicht.
 
 <table class="ab-ausfuelltabelle">
 <thead><tr><th style="width:60%">Frage</th><th>Ansatz und Einheit</th></tr></thead>
@@ -104,7 +96,7 @@ $$
 <tr><td>Wie viele Konsolen werden ein Jahr nach der Markteinführung pro Monat verkauft?</td><td></td></tr>
 <tr><td>Wie viele Konsolen werden im zweiten Jahr insgesamt verkauft?</td><td></td></tr>
 <tr><td>Wie viele Konsolen werden vom Ende des 3. bis zum Ende des 8. Monats durchschnittlich pro Monat verkauft?</td><td></td></tr>
-<tr><td>Die Konsole wird nach drei Jahren vom Markt genommen. Wie viele Konsolen werden insgesamt verkauft?</td><td></td></tr>
+<tr><td>Die Konsole wird nach drei Jahren durch ein Nachfolgemodell ersetzt und vom Markt genommen. Wie viele Konsolen werden insgesamt verkauft?</td><td></td></tr>
 <tr><td>Nach wie vielen Monaten sind insgesamt 150 000 Konsolen verkauft?</td><td></td></tr>
 </tbody>
 </table>
@@ -124,13 +116,7 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Der monatliche Absatz einer Spielkonsole wird beschrieben durch
-
-$$
-a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
-$$
-
-($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen).
+Der monatliche Absatz einer Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen).
 
 Vervollständige die Rechnungen. Integrale und Gleichungen löst du mit dem Rechner. Runde auf zwei Nachkommastellen.
 
@@ -152,8 +138,6 @@ $$
 \luecke[40mm]=\luecke[15mm]\quad\Rightarrow\quad z\approx\luecke[20mm]
 $$
 
-Nach ca. <span class="ab-luecke"></span> Monaten sind insgesamt 100 000 Konsolen verkauft.
-
 d) Deute $\int_6^{12} a(t)\,dt\approx 76{,}33$ im Sachzusammenhang.
 
 <div class="ab-raum" style="--zeilen:2"></div>
@@ -163,7 +147,7 @@ a) $t_2=12$: $\int_0^{12} a(t)\,dt\approx 119{,}44$ ME
 
 b) $119{,}44:12\approx 9{,}95$ ME/Monat
 
-c) $\int_0^{z} a(t)\,dt=100 \Rightarrow z\approx 10{,}39$. Nach ca. 10,39 Monaten sind insgesamt 100 000 Konsolen verkauft.
+c) $\int_0^{z} a(t)\,dt=100 \Rightarrow z\approx 10{,}39$: Nach ca. 10,39 Monaten sind insgesamt 100 000 Konsolen verkauft.
 
 d) Vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr, werden insgesamt ca. 76 330 Konsolen verkauft.
 </div>
@@ -174,18 +158,42 @@ d) Vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr, werden
 
 Löse die Aufgabe mit vollständigem Ansatz. Integrale und Gleichungen löst du mit dem Rechner.
 
-<div data-ab-training="8" data-raum="1,2,2,2,2" data-titel="Aufgabe 4"></div>
+<div data-ab-training="7" data-raum="2,2,2,2,1" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="7" markdown="1">
+a) $\int_3^9 u(t)\,dt\approx 47{,}06$ GE
+
+b) $\int_0^{10} u(t)\,dt\approx 65{,}56$ GE
+
+c) $\frac{1}{2-0}\int_0^2 u(t)\,dt\approx\frac{6{,}16}{2}=3{,}08$ GE/Jahr
+
+d) $\int_0^{z} u(t)\,dt=33 \Rightarrow z\approx 5{,}74$, also nach ca. 5,74 Jahren
+
+e) $u(3)\approx 6{,}42$ GE/Jahr
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-Löse die Aufgabe mit vollständigem Ansatz. Für den Gesamtabsatz des gesamten Produktlebenszyklus bestimmst du zuerst, wann das Produkt vom Markt genommen wird.
+Löse die Aufgabe mit vollständigem Ansatz. Integrale und Gleichungen löst du mit dem Rechner.
 
-<div data-ab-training="6" data-raum="1,3,2,2,2" data-titel="Aufgabe 5"></div>
+<div data-ab-training="6" data-raum="1,4,2,2,2" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="6" markdown="1">
+Marktaustritt: $-1{,}8t^2+36t=t\cdot(-1{,}8t+36)=0 \Rightarrow t=0$ oder $t=20$. Das Produkt wird nach 20 Monaten vom Markt genommen.
 
-<div class="ab-loesung" data-titel="Aufgabe 5: Marktaustritt" markdown="1">
-Marktaustritt: $-1{,}8t^2+36t=t\cdot(-1{,}8t+36)=0 \Rightarrow t=0$ oder $t=20$. Das Produkt wird nach 20 Monaten vom Markt genommen; der Gesamtabsatz des Produktlebenszyklus ist $\int_0^{20} a(t)\,dt$.
+a) $a(9)\approx 4{,}87$ ME/Monat
+
+b) $\int_0^{20} a(t)\,dt\approx 168{,}84$ ME
+
+c) $\frac{1}{2-0}\int_0^2 a(t)\,dt\approx\frac{40{,}35}{2}\approx 20{,}18$ ME/Monat
+
+d) $\int_0^{z} a(t)\,dt=104 \Rightarrow z\approx 4{,}42$, also nach ca. 4,42 Monaten
+
+e) $\int_6^{15} a(t)\,dt\approx 36{,}93$ ME
+
+</div>
 </div>
 </section>
 
@@ -198,13 +206,7 @@ Marktaustritt: $-1{,}8t^2+36t=t\cdot(-1{,}8t+36)=0 \Rightarrow t=0$ oder $t=20$.
 <section class="ab-aufgabe ab-zusatz" markdown="1">
 <h3>Aufgabe 7</h3>
 
-Der monatliche Absatz einer Spielkonsole wird beschrieben durch
-
-$$
-a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
-$$
-
-($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat). Für die Zeit nach dem ersten Halbjahr hat der Hersteller einen Vorrat von 60 ME angelegt und produziert nichts nach.
+Der monatliche Absatz einer Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Für die Zeit nach dem ersten Halbjahr hat der Hersteller einen Vorrat von 60 ME angelegt und produziert nichts nach.
 
 a) Bestimme, wann der Vorrat aufgebraucht ist.
 
@@ -230,7 +232,7 @@ b) In den 4,64 Monaten werden 60 ME verkauft: $\frac{60}{4{,}64}\approx 12{,}93
 <section class="ab-aufgabe" markdown="1">
 <h3>Abschlusscheck</h3>
 
-Kreuze jeweils die richtige Antwort an. In allen Fragen beschreibt $u(t)$ den jährlichen Umsatz eines Produkts nach $t$ Jahren.
+Kreuze jeweils die richtige Antwort an. Dabei beschreibt $u(t)$ den jährlichen Umsatz eines Produkts nach $t$ Jahren.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="0,1,4,5,6" data-titel="Abschlusscheck"></div>
 </section>

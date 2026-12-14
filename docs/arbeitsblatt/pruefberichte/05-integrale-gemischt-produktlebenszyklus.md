@@ -1,11 +1,3 @@
 # Prüfberichte: 05-integrale-gemischt-produktlebenszyklus
 
-Unabhängige Prüfung vom 2026-12-11 (frische Instanz, nur Seitenbilder und Text, Auftrag `pruefauftrag-fachlich.md`). Eine Runde. Eingearbeitet sind: Hinweis und Lösung zum Marktaustritt in Aufgabe 5, Erklärung von $u(t)$ vor dem Abschlusscheck, Lücken in Aufgabe 3 a/b und ein gekürzter Infotext. Hier stehen nur die offenen Befunde; vor dem Abarbeiten am aktuellen Blatt prüfen.
-
-## Runde 1: fachlich und didaktisch
-
-**Gesamturteil:** Fachlich einwandfrei, alle Zahlen nachgerechnet (Szenario, Musterbeispiel, Aufgaben 3–7, Lösungsblatt). Kein kritischer Befund.
-
-| # | Seite | Stelle | Art | Schwere | Befund | Vorschlag |
-|---|---|---|---|---|---|---|
-| 2 | 9 | Lösungen Aufgabe 4 und 5 | Quelle | wichtig | Die Trainingslösungen stehen ohne Einheit („≈ 6,52“), obwohl das Blatt durchgehend ME, ME/Monat und Monate betont. | Offene Frage im Regeldokument („Lösung der Trainingsaufgabe ohne Einheit“), betrifft alle Blätter. Gerade bei diesem Check wäre die Einheit didaktisch wertvoll (Rate vs. Menge). |
+Unabhängige Prüfung vom 2026-12-14 nach Überarbeitung gemäß Harness-Stand 2026-12-14 (frische Instanz, nur Seitenbilder und Text, Auftrag `pruefauftrag-fachlich.md`). Eine Runde, kein kritischer oder wichtiger Befund; alle Zahlen nachgerechnet. Eingearbeitet sind: „exakt“ im Infotext, Schreibraum A5 b), Formulierung der Plausibilitätsprüfung in A6, Malpunkt vor $e$ und `\text` im Formelblock (Blatt, Fehlerlösung, Musterbeispiel). Verworfen: Mittelwert-Notation in A3 b) (Entscheidung Fachautor), Rundung in der Lösung zu A7 b) (Zeile mit den angegebenen Zahlen nachrechenbar), Umbrüche im Infotext und im Musterbeispiel (T14). Die verbliebenen Kleinigkeiten (NKS im Export, Intervall in Aufgabe 4 a, Einheit in Testfrage 3) bleiben auf Entscheidung des Fachautors unbearbeitet. Keine offenen Befunde.

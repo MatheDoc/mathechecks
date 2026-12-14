@@ -5,8 +5,10 @@ permalink: /lernbereiche/analysis/produktlebenszyklus/beispiele/05-integrale-gem
 Der monatliche Absatz eines Produkts wird beschrieben durch
 
 $$
-a(t)=(-0{,}1t^3+2t^2)\cdot e^{-0{,}2t} \qquad (t \text{ in Monaten},\ a(t) \text{ in ME/Monat}).
+a(t)=(-0{,}1t^3+2t^2)e^{-0{,}2t}
 $$
+
+($t$ in Monaten, $a(t)$ in ME/Monat).
 
 Wegen $-0{,}1t^3+2t^2=t^2(-0{,}1t+2)=0$ für $t=20$ wird das Produkt nach $20$ Monaten vom Markt genommen. Mit dem Rechner bestimmen wir:
 

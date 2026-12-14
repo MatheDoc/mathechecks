@@ -272,12 +272,11 @@ async function fehlerFinden(host) {
     const aufloesung = teile["auflösung"];
     if (!aufgabe || !falsch || !aufloesung) throw new Error("Fehlerlösung ohne die Abschnitte Aufgabe, Fehlerhafte Lösung, Auflösung");
 
-    // Aufgabe und fehlerhafte Lösung bilden zusammen das Material (gestrichelter Kasten);
+    // Aufgabe und fehlerhafte Lösung bilden zusammen das Material (gestrichelter Kasten, Aufgabe ohne Kopfzeile);
     // darunter die Aufträge als Teilaufgaben a), b), c), jede mit eigenem Schreibraum.
     const material = el("div", "ab-fehler");
-    material.appendChild(el("p", "ab-fehler__kopf", "Aufgabe"));
     material.appendChild(aufgabe);
-    material.appendChild(el("p", "ab-fehler__kopf", "Lösung – sie enthält einen Fehler"));
+    material.appendChild(el("p", "ab-fehler__kopf", "Diese Lösung enthält einen Fehler."));
     material.appendChild(falsch);
     host.appendChild(material);
 

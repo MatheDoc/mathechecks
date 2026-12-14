@@ -8,8 +8,10 @@ fehlvorstellung: "Der Zeitpunkt, zu dem ein Gesamtabsatz erreicht ist, wird übe
 Ein Start-up bringt einen Fahrradcomputer auf den Markt. Sein monatlicher Absatz wird beschrieben durch
 
 $$
-a(t)=(-t^2+15t)\cdot e^{-0{,}3t} \qquad (t \text{ in Monaten},\ a(t) \text{ in ME/Monat}).
+a(t)=(-t^2+15t)e^{-0{,}3t}
 $$
+
+($t$ in Monaten, $a(t)$ in ME/Monat).
 
 Bestimme den Zeitpunkt, zu dem seit der Markteinführung insgesamt 10 ME abgesetzt sind.
 
@@ -18,7 +20,7 @@ Bestimme den Zeitpunkt, zu dem seit der Markteinführung insgesamt 10 ME abgese
 Gesucht ist der Zeitpunkt $z$, zu dem der Absatz 10 ME erreicht:
 
 $$
-a(z)=10 \quad\Leftrightarrow\quad (-z^2+15z)\cdot e^{-0{,}3z}=10
+a(z)=10 \quad\Leftrightarrow\quad (-z^2+15z)e^{-0{,}3z}=10
 $$
 
 Mit dem Rechner: $z_1\approx 0{,}94$ und $z_2\approx 5{,}52$. Die 10 ME werden zum ersten Mal bei $z_1$ erreicht.
@@ -37,4 +39,4 @@ $$
 
 Nach ca. 1,36 Monaten sind insgesamt 10 ME abgesetzt.
 
-**Ohne Rechnung erkennbar:** Bis $z_1\approx 0{,}94$ liegt der monatliche Absatz unter 10 ME/Monat. In weniger als einem Monat werden dann weniger als $0{,}94\cdot 10=9{,}4$ ME abgesetzt, nicht 10 ME (tatsächlich $\int_0^{0{,}94} a(t)\,dt\approx 5{,}28$ ME). Außerdem liefert $a(z)=10$ zwei Zeitpunkte, der Gesamtabsatz wächst aber ständig und erreicht 10 ME nur einmal.
+**Ohne Rechnung erkennbar:** Bis $z_1\approx 0{,}94$ liegt der monatliche Absatz unter 10 ME/Monat. In den ersten 0,94 Monaten werden also weniger als $0{,}94\cdot 10=9{,}4$ ME abgesetzt, nicht 10 ME. Außerdem liefert $a(z)=10$ zwei Zeitpunkte, der Gesamtabsatz wächst aber ständig und erreicht 10 ME nur einmal.
