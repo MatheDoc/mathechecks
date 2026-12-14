@@ -224,12 +224,12 @@
 
     function getModeDefinitions() {
         return {
-            history: { icon: '↺', label: 'Verlauf' },
-            basic: { icon: '∑', label: 'Operationen' },
-            lgs: { icon: '▦', label: 'Gleichungssystem' },
-            binom: { icon: '◎', label: 'Binomialverteilung' },
-            graph: { icon: '↗', label: 'Graph' },
-            mat: { icon: '⊞', label: 'Matrizen' },
+            history: { icon: 'fa-clock-rotate-left', label: 'Verlauf' },
+            basic: { icon: 'fa-square-root-variable', label: 'Operationen' },
+            lgs: { icon: 'fa-table-cells', label: 'Gleichungssystem' },
+            binom: { icon: 'fa-chart-column', label: 'Binomialverteilung' },
+            graph: { icon: 'fa-chart-line', label: 'Graph' },
+            mat: { icon: 'fa-border-all', label: 'Matrizen' },
         };
     }
 
@@ -240,21 +240,14 @@
     function updateModePicker(mode = state.activeMode) {
         const { icon, label } = getModeDefinition(mode);
         const picker = byId('calculatorModePicker');
-        const iconNode = byId('calculatorModeIcon');
-        const modeSelect = byId('calculatorModeSelect');
-        const currentLabel = `Eingabehilfe: ${label}`;
-        if (picker) {
-            picker.dataset.mode = mode;
-            picker.title = currentLabel;
-            picker.setAttribute('aria-label', currentLabel);
-        }
-        if (iconNode) {
-            iconNode.textContent = icon;
-        }
-        if (modeSelect) {
-            modeSelect.title = `${currentLabel} wechseln`;
-            modeSelect.setAttribute('aria-label', `Eingabehilfe wählen, aktuell ${label}`);
-        }
+        if (!picker) return;
+        picker.dataset.mode = mode;
+        byId('calculatorModeIcon').className = `topbar-picker__icon fa-solid ${icon}`;
+        byId('calculatorModeLabel').textContent = label;
+        byId('calculatorModeTrigger').setAttribute('aria-label', `Eingabehilfe wählen (aktuell: ${label})`);
+        picker.querySelectorAll('[data-calculator-mode]').forEach((item) => {
+            item.classList.toggle('is-active', item.dataset.calculatorMode === mode);
+        });
     }
 
     // Auf Touch-Mobilgeräten ersetzt die Rechentastatur die Bildschirmtastatur.
@@ -529,10 +522,6 @@
         const calculator = getCalculator();
         if (calculator) {
             calculator.dataset.activeMode = state.activeMode;
-        }
-        const modeSelect = byId('calculatorModeSelect');
-        if (modeSelect && modeSelect.value !== state.activeMode) {
-            modeSelect.value = state.activeMode;
         }
         updateModePicker(state.activeMode);
         document.querySelectorAll('.calculator-panel').forEach((panel) => {
@@ -1475,8 +1464,12 @@
             syncCalculatorInputMode();
         });
 
-        byId('calculatorModeSelect')?.addEventListener('change', (event) => {
-            setMode(event.target.value);
+        byId('calculatorModePicker')?.addEventListener('click', (event) => {
+            const item = event.target.closest('[data-calculator-mode]');
+            if (!item) return;
+            event.currentTarget.removeAttribute('open');
+            setMode(item.dataset.calculatorMode);
+            window.dispatchEvent(new CustomEvent('calculator:mode', { detail: { mode: item.dataset.calculatorMode } }));
         });
 
         document.querySelector('.standard-tool-overview')?.addEventListener('click', (event) => {

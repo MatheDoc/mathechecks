@@ -138,7 +138,7 @@ body.module-fullscreen #fullscreenEnterBtn,
 body:not(.module-fullscreen) #fullscreenExitBtn { display: none; }
 
 /* Menüeintrag „Vollbild“ im Drei-Punkte-Menü: nur mobil (siehe unten) */
-.topbar-actions-item.topbar-fullscreen-item { display: none; }
+.menu__item.topbar-fullscreen-item { display: none; }
 
 /* ── Laserstift: Icon in Leuchtfarbe ── */
 #pen-btn-laser { color: #ff4a26; }
@@ -310,7 +310,7 @@ html.light #pen-btn-toggle.active {
 
   #pen-toolbar #fullscreenEnterBtn { display: none; }
 
-  .topbar-actions-item.topbar-fullscreen-item { display: flex; }
+  .menu__item.topbar-fullscreen-item { display: flex; }
 
   body.module-fullscreen #pen-toolbar { top: 6px; }
 

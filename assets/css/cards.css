@@ -325,61 +325,28 @@
 }
 
 .check-card__actions-popover {
-    position: absolute;
     top: calc(100% + 6px);
     right: 0;
     min-width: 220px;
-    background: var(--panel-solid);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 6px;
-    z-index: 80;
-    display: grid;
-    gap: 2px;
 }
 
-.check-card__actions-item {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--text-body);
-    font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 8px;
-    min-height: 34px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 10px;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-}
-
-.check-card__actions-item:disabled {
-    opacity: 1;
+.check-card__actions-popover .menu__item:disabled {
     cursor: wait;
 }
 
-.check-card__actions-item:hover {
-    background: var(--surface-hi);
-    color: var(--text);
-}
-
-.check-card__actions-item--pending {
+.menu__item--pending {
     color: var(--dcc-accent, var(--text));
     background: color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, transparent);
 }
 
-.check-card__actions-item--success {
+.menu__item--success {
     color: var(--green);
     background: color-mix(in srgb, var(--green) 14%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 18%, transparent);
 }
 
-.check-card__actions-item--error {
+.menu__item--error {
     color: var(--rose);
     background: color-mix(in srgb, var(--rose) 14%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 18%, transparent);
@@ -440,14 +407,13 @@
 }
 
 .check-card__task-picker-btn:hover:not(:disabled) {
-    background: var(--surface-hi);
+    background: var(--menu-hover);
     color: var(--text);
 }
 
 .check-card__task-picker-btn[aria-pressed="true"] {
-    color: var(--dcc-accent, var(--text));
-    border-color: var(--dcc-accent, var(--text));
-    background: color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, transparent);
+    color: var(--text);
+    background: var(--menu-active);
     cursor: default;
 }
 
@@ -466,23 +432,23 @@
     stroke-linejoin: round;
 }
 
-.check-card__actions-item--disabled,
-.check-card__actions-item--disabled:disabled {
+.menu__item--disabled,
+.menu__item--disabled:disabled {
     cursor: not-allowed;
     opacity: 0.46;
 }
 
-.check-card__actions-item--disabled:hover {
+.menu__item--disabled:hover {
     background: transparent;
     color: var(--text-body);
 }
 
-.check-card__actions-item--pending .check-card__actions-icon {
+.menu__item--pending .check-card__actions-icon {
     animation: dcc-menu-action-pulse 900ms ease-in-out infinite;
 }
 
-.check-card__actions-item--success .check-card__actions-icon,
-.check-card__actions-item--error .check-card__actions-icon {
+.menu__item--success .check-card__actions-icon,
+.menu__item--error .check-card__actions-icon {
     animation: dcc-menu-action-pop 220ms ease-out;
 }
 
@@ -521,7 +487,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .check-card__actions-item--pending .check-card__actions-icon {
+    .menu__item--pending .check-card__actions-icon {
         animation: none;
     }
 }

@@ -7,19 +7,40 @@
             <div class="calculator-shell">
                 <div class="calculator-workspace">
                     <div class="calculator-topbar">
-                        <div class="calculator-mode-picker calculator-mode-picker--compact" id="calculatorModePicker"
-                            title="Eingabehilfe: Standard" aria-label="Eingabehilfe: Standard">
-                            <select id="calculatorModeSelect"
-                                class="calculator-mode-select calculator-mode-select--compact"
-                                aria-label="Eingabehilfe wählen, aktuell Standard">
-                                <option value="history" selected>Verlauf</option>
-                                <option value="basic">Operationen</option>
-                                <option value="lgs">Gleichungssystem</option>
-                                <option value="binom">Binomialverteilung</option>
-                                <option value="graph">Graph</option>
-                                <option value="mat">Matrizen</option>
-                            </select>
-                        </div>
+                        <details class="topbar-picker calculator-mode-picker" id="calculatorModePicker" data-mode="history" data-topbar-picker>
+                            <summary class="topbar-picker__trigger" id="calculatorModeTrigger"
+                                aria-label="Eingabehilfe wählen (aktuell: Verlauf)" title="Eingabehilfe wählen">
+                                <i class="topbar-picker__icon fa-solid fa-clock-rotate-left" id="calculatorModeIcon" aria-hidden="true"></i>
+                                <span class="topbar-picker__label" id="calculatorModeLabel">Verlauf</span>
+                                <svg class="topbar-picker__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"></path></svg>
+                            </summary>
+                            <div class="menu topbar-picker__popover">
+                                <button type="button" class="menu__item is-active" data-calculator-mode="history">
+                                    <i class="menu__icon fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                                    <span>Verlauf</span>
+                                </button>
+                                <button type="button" class="menu__item" data-calculator-mode="basic">
+                                    <i class="menu__icon fa-solid fa-square-root-variable" aria-hidden="true"></i>
+                                    <span>Operationen</span>
+                                </button>
+                                <button type="button" class="menu__item" data-calculator-mode="lgs">
+                                    <i class="menu__icon fa-solid fa-table-cells" aria-hidden="true"></i>
+                                    <span>Gleichungssystem</span>
+                                </button>
+                                <button type="button" class="menu__item" data-calculator-mode="binom">
+                                    <i class="menu__icon fa-solid fa-chart-column" aria-hidden="true"></i>
+                                    <span>Binomialverteilung</span>
+                                </button>
+                                <button type="button" class="menu__item" data-calculator-mode="graph">
+                                    <i class="menu__icon fa-solid fa-chart-line" aria-hidden="true"></i>
+                                    <span>Graph</span>
+                                </button>
+                                <button type="button" class="menu__item" data-calculator-mode="mat">
+                                    <i class="menu__icon fa-solid fa-border-all" aria-hidden="true"></i>
+                                    <span>Matrizen</span>
+                                </button>
+                            </div>
+                        </details>
                         <button type="button" class="calculator-topbar__close" id="calculatorCloseBtn"
                             aria-label="Taschenrechner schließen" title="Taschenrechner schließen">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

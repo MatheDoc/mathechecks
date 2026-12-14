@@ -1,4 +1,4 @@
-import { initCardMenuDismiss, runCardMenuItemFeedbackAction } from "./ui/card-actions-menu.js?v=20261130-leiste";
+import { initCardMenuDismiss, runCardMenuItemFeedbackAction } from "./ui/card-actions-menu.js?v=20261214-menue";
 import { getUserRecallProficiency, getUserFeynmanProficiency, getUserTestProficiency } from "../platform/progress-client.js?v=20261214-abschluss";
 import {
   FEED_STEP_ORDER,
@@ -2915,7 +2915,7 @@ function setDashboardMenuItemDisabledState(button, disabled) {
   if (!button) return;
   const isDisabled = Boolean(disabled);
   button.disabled = isDisabled;
-  button.classList.toggle("check-card__actions-item--disabled", isDisabled);
+  button.classList.toggle("menu__item--disabled", isDisabled);
 }
 
 function updateSessionActionButtons(context, disabled) {

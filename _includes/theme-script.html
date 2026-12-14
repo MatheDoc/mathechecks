@@ -19,7 +19,7 @@
 
         function applyThemeState(isLight) {
             document.documentElement.classList.toggle('light', isLight);
-            toggles.forEach((toggle) => toggle.classList.toggle('active', isLight));
+            toggles.forEach((toggle) => toggle.classList.toggle('is-active', isLight));
         }
 
         applyThemeState(localStorage.getItem(THEME_KEY) === 'light');
@@ -73,8 +73,8 @@
             menu.addEventListener('toggle', () => {
                 if (!menu.open) return;
                 closeAll(menu);
-                const activeItem = menu.querySelector('.topbar-picker__item.is-active');
-                const popover = activeItem && activeItem.closest('.topbar-picker__popover');
+                const activeItem = menu.querySelector('.menu__item.is-active');
+                const popover = activeItem && activeItem.closest('.menu');
                 if (popover) {
                     popover.scrollTop = activeItem.offsetTop - (popover.clientHeight - activeItem.offsetHeight) / 2;
                 }
@@ -82,7 +82,7 @@
         });
 
         if (actionsMenu) {
-            actionsMenu.querySelectorAll('.topbar-actions-item').forEach((item) => {
+            actionsMenu.querySelectorAll('.menu__item').forEach((item) => {
                 item.addEventListener('click', () => {
                     window.setTimeout(() => actionsMenu.removeAttribute('open'), 0);
                 });

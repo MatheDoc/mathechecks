@@ -7,7 +7,7 @@ import { answerToSolution, matrixHinweis, replaceAnswerPlaceholders } from "../.
 import { renderVisual } from "../../../../aufgaben/runtime/task-visuals.js?v=20261212-fuss4";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { formatCheckNumber, renderCheckMetaRowMarkup, updateRateBadge, renderRateBadgeMarkup } from "./ui/check-meta.js?v=20261213-quote";
-import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261130-leiste";
+import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
 import { isAiEvaluationBlocked, renderAiEvaluationGateMarkup, resolveAiEvaluationAccess } from "./ui/ai-eval-gate.js?v=20261007-ai-gate-timeout";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";

@@ -261,16 +261,6 @@ body.page-dashboard .dashboard-worklist__checks {
   padding-top: 2px;
 }
 
-body.page-dashboard .dashboard-worklist__filter.is-active {
-  background: var(--surface-hi);
-  color: var(--text);
-}
-
-body.page-dashboard .dashboard-worklist__filter.is-active:hover,
-body.page-dashboard .dashboard-worklist__filter.is-active:focus-visible {
-  background: var(--surface-hi);
-}
-
 body.page-dashboard .dashboard-worklist__item {
   margin: 0;
   padding: 0;

@@ -11,9 +11,9 @@ function escapeAttr(value) {
 }
 
 const ACTION_FEEDBACK_TONE_CLASSES = [
-    "check-card__actions-item--pending",
-    "check-card__actions-item--success",
-    "check-card__actions-item--error",
+    "menu__item--pending",
+    "menu__item--success",
+    "menu__item--error",
 ];
 const menuItemFeedbackResetTimers = new WeakMap();
 
@@ -33,7 +33,7 @@ function setCardMenuItemTone(item, tone = "") {
     }
 
     if (tone) {
-        item.classList.add(`check-card__actions-item--${tone}`);
+        item.classList.add(`menu__item--${tone}`);
     }
 }
 
@@ -67,7 +67,7 @@ function clearCardMenuItemFeedbackReset(item) {
 function createCardMenuItem({ emoji, label, onClick, closeOnClick = true }) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "check-card__actions-item";
+    btn.className = "menu__item";
     btn.setAttribute("role", "menuitem");
     btn.innerHTML = `<span class="check-card__actions-icon" aria-hidden="true">${emoji}</span><span>${escapeAttr(label)}</span>`;
     if (onClick) {
@@ -95,7 +95,7 @@ export function createCardTaskChooser({ total, current = -1, enabledIndices = nu
     chip.className = "check-card__task-chip";
 
     const popover = document.createElement("div");
-    popover.className = "check-card__actions-popover";
+    popover.className = "menu check-card__actions-popover";
     popover.setAttribute("role", "menu");
 
     if (typeof onRandom === "function") {
@@ -213,7 +213,7 @@ export function initCardMenuDismiss(root) {
     });
 
     (root || document).addEventListener("click", (e) => {
-        const item = e.target.closest(".check-card__actions-item");
+        const item = e.target.closest(".menu__item");
         if (!item) return;
         const menu = item.closest(".check-card__actions-menu");
         if (menu) menu.removeAttribute("open");

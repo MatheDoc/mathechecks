@@ -11,7 +11,7 @@
     const clearButton = document.getElementById('calculatorHistoryClear');
     const mainInput = document.getElementById('mainInput');
     const scroller = document.querySelector('.calculator-panels');
-    const modeSelect = document.getElementById('calculatorModeSelect');
+    const modePicker = document.getElementById('calculatorModePicker');
     if (!section || !list || !mainInput) return;
 
     function load() {
@@ -48,7 +48,7 @@
 
     // Neuester Eintrag steht unten, direkt über Ergebnis und Eingabe.
     function scrollToLatest() {
-        if (!scroller || modeSelect?.value !== 'history') return;
+        if (!scroller || modePicker?.dataset.mode !== 'history') return;
         window.requestAnimationFrame(() => {
             scroller.scrollTop = scroller.scrollHeight;
         });
@@ -137,7 +137,7 @@
         if (event.isTrusted) historyIndex = -1;
     });
 
-    modeSelect?.addEventListener('change', scrollToLatest);
+    window.addEventListener('calculator:mode', scrollToLatest);
     window.addEventListener('calculator:visibility', (event) => {
         if (event.detail?.open) scrollToLatest();
     });

@@ -6,8 +6,8 @@
 @import "../../../aufgaben/runtime/baum.css?v=20261212-baum4";
 @import "./modul-abschluss.css?v=20261214-abschluss2";
 @import "./knopf.css?v=20261213-aufraeumen";
-@import "./cards.css?v=20261213-grau";
-@import "./dashboard.css?v=20261213-ohne-flashcards";
+@import "./cards.css?v=20261214-menue2";
+@import "./dashboard.css?v=20261214-menue2";
 @import "./speech-input.css?v=20261213-aufraeumen";
 
 /* ─────────────────────── Global scrollbar ──────────────────── */
@@ -65,9 +65,10 @@
   --nav-tab-text: #bfc0d4;
   --nav-tab-text-active: #f3f3fb;
   --dropdown-bg: #1d1d2a;
-  --dropdown-border: rgba(255, 255, 255, 0.18);
-  --dropdown-option-bg: #1a1a24;
-  --dropdown-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --dropdown-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  /* Menüs (Kopfzeile, Kartenmenüs, Dashboard): Überfahren hellgrau, aktive Option etwas kräftiger */
+  --menu-hover: var(--surface-hi);
+  --menu-active: rgba(255, 255, 255, 0.11);
   --sticky-topbar-h: 72px;
   --sticky-topbar-h-mobile: 64px;
   /* Inhaltsbreiten: Lesen/Abfragen (eine Spalte) und Arbeiten (mehrspaltig, Widgets) */
@@ -119,9 +120,9 @@ html.light {
   --nav-tab-text: #4a4d63;
   --nav-tab-text-active: #171a2b;
   --dropdown-bg: #ffffff;
-  --dropdown-border: rgba(0, 0, 0, 0.2);
-  --dropdown-option-bg: #ffffff;
-  --dropdown-shadow: 0 16px 40px rgba(20, 24, 48, 0.14);
+  --dropdown-shadow: 0 8px 24px rgba(20, 24, 48, 0.08);
+  --menu-hover: var(--surface-hi);
+  --menu-active: rgba(0, 0, 0, 0.09);
   --scrollbar-thumb: #b8c3d3;
   --scrollbar-track: #e7edf4;
 }
@@ -596,20 +597,8 @@ body.module-fullscreen .topbar {
 }
 
 .topbar-actions-popover {
-  position: absolute;
-  top: calc(100% + 8px);
   right: 0;
   min-width: 220px;
-  background: var(--panel-solid);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: none;
-  padding: 8px;
-  z-index: 80;
-  display: grid;
-  gap: 4px;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 /* XP-Anzeige (Stufe im Fortschrittsring, XP-Summe, Popover, "+x"-Einblendung) */
@@ -860,32 +849,79 @@ body.module-fullscreen .topbar {
   }
 }
 
-.topbar-actions-item {
+/* ─────────────── Menüs (Kopfzeile, Taschenrechner, Kartenmenüs, Dashboard) ─────────────── */
+/* Kasten unter dem Auslöser; Kontexte setzen nur Seite und Breite */
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 80;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel-solid);
+  box-shadow: var(--dropdown-shadow);
+  animation: menuIn 140ms ease-out both;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Eintrag als <a> oder <button>: Überfahren hellgrau, aktive Option etwas kräftiger */
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
   border: 0;
+  border-radius: 9px;
   background: transparent;
   color: var(--text-body);
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: .84rem;
   font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
   text-decoration: none;
-  border-radius: 9px;
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 10px;
   cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
 }
 
-.topbar-actions-item:hover {
-  background: var(--surface-hi);
+.menu__item:hover,
+.menu__item:focus-visible {
+  outline: none;
+  background: var(--menu-hover);
   color: var(--text);
 }
 
-.topbar-actions-item.active {
-  background: var(--surface-hi);
+.menu__item.is-active {
+  background: var(--menu-active);
   color: var(--text);
+}
+
+/* Font-Awesome-Symbol vor dem Eintrag */
+.menu__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  color: var(--text-dim);
+  font-size: .9rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
 }
 
 /* ─────────────────────── Buttons ─────────────────────── */
@@ -1429,12 +1465,7 @@ body.module-fullscreen .topbar {
 }
 
 .topbar-picker__popover {
-  position: absolute;
-  top: calc(100% + 8px);
   left: 0;
-  z-index: 80;
-  display: grid;
-  gap: 2px;
   min-width: 100%;
   width: max-content;
   max-width: min(380px, calc(100vw - 24px));
@@ -1442,19 +1473,6 @@ body.module-fullscreen .topbar {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
-  padding: 6px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--panel-solid);
-  box-shadow: var(--dropdown-shadow);
-  animation: topbarPickerIn 140ms ease-out both;
-}
-
-@keyframes topbarPickerIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 }
 
 .topbar-picker__group {
@@ -1478,45 +1496,6 @@ body.module-fullscreen .topbar {
   text-transform: uppercase;
 }
 
-.topbar-picker__item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 36px;
-  padding: 7px 10px;
-  border-radius: 9px;
-  color: var(--text-dim);
-  font-size: .84rem;
-  font-weight: 500;
-  line-height: 1.25;
-  text-decoration: none;
-  transition: background 140ms ease, color 140ms ease;
-}
-
-.topbar-picker__item:hover,
-.topbar-picker__item:focus-visible {
-  outline: none;
-  color: var(--text);
-  background: color-mix(in srgb, var(--picker-accent) 10%, transparent);
-}
-
-.topbar-picker__item.is-active {
-  color: var(--text);
-  font-weight: 650;
-  background: color-mix(in srgb, var(--picker-accent) 16%, transparent);
-  box-shadow: inset 3px 0 0 var(--picker-accent);
-}
-
-.topbar-picker__item-icon {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  color: var(--text-dim);
-  font-size: .9rem;
-  line-height: 1;
-}
 
 @media (max-width: 680px) {
   .topbar-left {
@@ -1532,20 +1511,20 @@ body.module-fullscreen .topbar {
   }
 
   /* Mobil: nur Icon + Pfeil; Popover spannt über die Topbar-Breite */
-  .topbar-picker {
+  .topbar-pickers .topbar-picker {
     position: static;
   }
 
-  .topbar-picker__trigger {
+  .topbar-pickers .topbar-picker__trigger {
     gap: 4px;
     padding: 0 6px 0 4px;
   }
 
-  .topbar-picker__label {
+  .topbar-pickers .topbar-picker__label {
     display: none;
   }
 
-  .topbar-picker__popover {
+  .topbar-pickers .topbar-picker__popover {
     top: calc(100% + 4px);
     left: 8px;
     right: 8px;
@@ -1555,7 +1534,7 @@ body.module-fullscreen .topbar {
     max-height: calc(100dvh - var(--sticky-topbar-h-mobile) - 24px);
   }
 
-  .topbar-picker__item {
+  .topbar-pickers .menu__item {
     min-height: 42px;
   }
 }

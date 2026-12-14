@@ -1,6 +1,6 @@
-import { initTrainingModule } from "./modules/training.js?v=20261213-spalte";
+import { initTrainingModule } from "./modules/training.js?v=20261214-menue";
 import { initRecallModule } from "./modules/recall.js?v=20261213-spalte";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261213-spalte";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261214-menue";
 import { initTestModule } from "./modules/test.js?v=20261213-spalte";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261213-spalte";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
