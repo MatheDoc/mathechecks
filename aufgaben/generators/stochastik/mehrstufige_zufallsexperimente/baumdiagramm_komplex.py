@@ -870,8 +870,6 @@ class BaumdiagrammKomplexGenerator(TaskGenerator):
         einleitung = " ".join(
             [sz.intro, sz.gesamt.format(N=_ganz(n))]
             + saetze
-            + ["Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. "
-               "Gib Anteile als Dezimalzahl an."]
         )
 
         # Frage 1: Baumwahl

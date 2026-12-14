@@ -285,8 +285,6 @@ class KomplexeSachverhalteGenerator(TaskGenerator):
         einleitung = " ".join(
             [sz.intro, sz.gesamt.format(N=_ganz(n))]
             + saetze
-            + ["Zeichne zuerst das Baumdiagramm und trage die gegebenen Werte ein. "
-               "Gib Anteile als Dezimalzahl auf 4 NKS gerundet an."]
         )
 
         # Frage 2
