@@ -1,17 +1,35 @@
-/* ═══ Baumdiagramm mit A und B (task-visuals.js, buildAbBaum) ═══
+/* ═══ Baumdiagramme (assets/js/visuals/baumdiagramm.js) ═══
+   Ein Renderer für Training, Skript, Beispiele, Warm-Up und Arbeitsblatt, wenige Klassen:
+     .baum (Fläche) mit .baum__ast, .baum__knoten, .baum__wert (.baum__ende am Pfadende), .kreisziffer
+     Varianten: .baum--frei (beliebige Form, Zeilenraster), .baum--knapp (nur Form, ohne Werte),
+     .baum--symbol (A/B-Baum mit P(A), P_A(B) …)
    Geladen von shared.css (Website) und _layouts/arbeitsblatt.html (Druck, dort Maße in mm überschrieben).
    Äste laufen von Knoten zu Knoten; Feld oder Wert steht neben dem Ast (aufsteigend darüber, absteigend
-   darunter). Die Geometrie hängt nur an den Variablen unten; die Steigungen --c1/--c2 sind so gewählt,
+   darunter).
+   Baum mit A und B: Die Geometrie hängt nur an den Variablen unten; die Steigungen --c1/--c2 sind so gewählt,
    dass sich Felder, Knoten und Lösungsschilder nicht überdecken:
      2·dy1 − dy2 ≥ 2·h + 2·g + c2·f + Schildhöhe   (Felder der Äste A→B̄ und Ā→B)
      2·dy2 ≥ h + Schildhöhe                         (Pfadenden untereinander)
    Bei geänderten Maßen nachrechnen. */
 
-.ab-baum-rahmen {
+.baum-rahmen {
     overflow-x: auto;
 }
 
-.ab-baum {
+/* Titel über dem Baum (Include baumdiagramm.html, Widget) */
+.baum-titel {
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Bezeichnungen statt Zahlen (mode symbol): breitere Beschriftung an Ästen und Pfadenden */
+.baum--symbol {
+    --wb: 4.6em;
+    --f: 7.5em;
+}
+
+.baum {
     /* Maße: Feldbreite und -höhe, Knotendurchmesser, Luft zwischen Feld und Ast bzw. Knoten */
     --f: var(--feld-breite, 106px);
     --h: 42px;
@@ -44,23 +62,43 @@
     --yN: calc(var(--yA) + 2 * var(--dy1));
 
     position: relative;
+    /* Größe des A/B-Baums; freie Bäume setzen sie aus Stufen und Zeilen (baumdiagramm.js) */
     width: calc(var(--xL) + var(--f) + 6px);
     height: calc(var(--yN) + var(--dy2) / 2 + var(--h) + var(--o2) + var(--unten));
     margin: 0 auto;
 }
 
-.ab-baum > * {
-    position: absolute;
+/* Beliebige Form: Stufenbreite --dx, Zeilenhöhe als Anteil --cz davon (Steigung = Zeilen · --cz) */
+.baum--frei {
+    --dx: 6.5em;
+    --cz: 0.5;
+    --dz: calc(var(--dx) * var(--cz));
+    --k: 1.9em;
+    --abstand: 0.6em;
+    --y0: 0.5em;
 }
 
-.ab-baum__ast {
+/* Nur die Form (Baumwahl, Aufbau im Warm-Up): kurze Äste, enge Zeilen */
+.baum--knapp {
+    --dx: 4.2em;
+    --cz: 0.78;
+    --y0: 0.2em;
+}
+
+.baum > * {
+    position: absolute;
+    z-index: 2;
+}
+
+.baum__ast {
+    z-index: 0;
     height: 0;
     margin-top: -1px;
     border-top: 2px solid var(--baum-linie);
     transform-origin: 0 0;
 }
 
-.ab-baum__knoten {
+.baum__knoten {
     z-index: 1;
     display: grid;
     place-items: center;
@@ -73,45 +111,73 @@
     background: var(--card-surface-1, #fff);
 }
 
-.ab-baum__platz {
-    z-index: 2;
-}
-
 /* Gegebener Wert: ohne Rahmen, wie handschriftlich an den Ast geschrieben */
-.ab-baum__wert {
+.baum__wert {
     line-height: 1.2;
     white-space: nowrap;
 }
 
+/* Platzhalter ①–⑩: in der Schrift sehr klein, daher größer (wie in Vierfeldertafeln, .kreisziffer) */
+.kreisziffer {
+    font-size: 1.3em;
+    line-height: 1;
+}
+
 /* Pfadende: Text auf Höhe des Feldtexts (Feldinnenabstand) */
-.ab-baum__wert.ab-baum__ende {
+.baum__wert.baum__ende {
     padding-left: 10px;
 }
 
 /* Leere Kästchen am Ast erklären sich selbst; „Antwort“ in jedem Feld wäre Rauschen */
-.ab-baum .answer-input::placeholder {
+.baum .answer-input::placeholder {
     color: transparent;
+}
+
+/* Schmaler Bildschirm außerhalb der Trainingskarte (Skript, Beispiele, Warm-Up): kürzere, steilere Äste */
+@media (max-width: 520px) {
+    .baum:not(.baum--frei) {
+        --feld-breite: 72px;
+        --k: 30px;
+        --luft: 6px;
+        --abstand: 6px;
+        --c1: 0.75;
+        --c2: 0.3;
+    }
+
+    .baum--symbol {
+        --f: 5.2em;
+        font-size: 0.9em;
+    }
+
+    .baum--frei {
+        font-size: 0.9em;
+    }
+
+    /* Baumwahl: vier Bäume im 2×2-Raster */
+    .baum--knapp {
+        --dx: 3.2em;
+    }
 }
 
 /* Schmale Karte: schmalere Felder, kleinere Tinte (senkrecht mittig), steilere Äste, damit die Pfadenden trotz
    kürzerer Äste genug Abstand haben. Das Mikrofon bleibt, verschwindet aber, sobald im Feld etwas steht
    (sonst läge es über den Ziffern). */
 @container card-body (max-width: 480px) {
-    .check-card__runtime-task .ab-baum {
+    .check-card__runtime-task .baum {
         --feld-breite: 72px;
         --k: 30px;
-        --luft: 8px;
+        --luft: 6px;
         --abstand: 6px;
         --c1: 0.75;
         --c2: 0.3;
     }
 
-    .check-card__runtime-task .ab-baum .answer-input[data-answer-part] {
+    .check-card__runtime-task .baum .answer-input[data-answer-part] {
         padding: 7px 8px 0;
         font-size: 1.2rem;
     }
 
-    .check-card__runtime-task .ab-baum .answer-input:not(:placeholder-shown) + .speech-mic {
+    .check-card__runtime-task .baum .answer-input:not(:placeholder-shown) + .speech-mic {
         visibility: hidden;
     }
 }

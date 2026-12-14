@@ -16,7 +16,6 @@ karten:
       pa: 0.4
       pba: 0.3
       pbna: 0.3
-      dezimal: 2
     schritte:
       - typ: text
         text: '<p>Die erste Stufe teilt die Gäste nach der Zahlungsart: $A$ oder $\overline{A}$. Die zweite Stufe zeigt, wie viele davon Kaffee bestellen: oben unter den Kartenzahlern ($P_A(B)$), unten unter den übrigen Gästen ($P_{\overline{A}}(B)$).</p>'
@@ -40,7 +39,6 @@ karten:
       pba: 0.3
       pbna: 0.3
       gegeben: [7, 8]
-      dezimal: 2
     schritte:
       - typ: aufdecken
         frage: '<strong>①</strong> – Pfadadditionsregel: Die beiden Pfade über $A$ ergeben zusammen $P(A)$.'
@@ -78,7 +76,6 @@ karten:
       pba: 0.25
       pbna: 0.25
       gegeben: [1, 5]
-      dezimal: 2
     schritte:
       - typ: eingabe
         frage: 'Zuerst die Gegenwahrscheinlichkeiten.'
@@ -115,7 +112,6 @@ karten:
       pba: 0.6
       pbna: 0.6
       gegeben: [5, 8]
-      dezimal: 2
     schritte:
       - typ: auswahl
         frage: 'Womit fängst du an?'

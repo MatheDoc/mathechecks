@@ -1,5 +1,4 @@
-import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261212-fuss4";
-import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
+import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure, binomialIntervalProbability } from "../visuals/histogramm.js";
 import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261208-baum";
@@ -133,6 +132,14 @@ function wrapTablesForHorizontalScroll(root) {
 
 export function refreshSkriptTables(root) {
     wrapTablesForHorizontalScroll(root);
+    markiereKreisziffern(root);
+}
+
+// Tabellenzellen nur mit Platzhalter ①–⑳ (Vierfeldertafel in Beispielen): größer setzen wie im Baum
+function markiereKreisziffern(root) {
+    root.querySelectorAll("td, th").forEach((zelle) => {
+        if (/^[\u2460-\u2473]$/.test(zelle.textContent.trim())) zelle.classList.add("kreisziffer");
+    });
 }
 
 const MONO_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -1740,6 +1747,22 @@ function initHypothesentestWidgets(root) {
     });
 }
 
+// Baumdiagramm (assets/js/visuals/baumdiagramm.js) in ein Element setzen, optional mit Titel
+function zeigeBaum(ziel, baum, titel = "") {
+    ziel.replaceChildren();
+    if (titel) {
+        const kopf = document.createElement("div");
+        kopf.className = "baum-titel";
+        kopf.textContent = titel;
+        ziel.appendChild(kopf);
+    }
+    const rahmen = document.createElement("div");
+    rahmen.className = "baum-rahmen";
+    rahmen.appendChild(baum);
+    ziel.appendChild(rahmen);
+    if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([ziel]).catch(() => { });
+}
+
 export function initSkriptVisuals(root) {
     if (!root) return;
 
@@ -1750,6 +1773,24 @@ export function initSkriptVisuals(root) {
     initGaussSchritteWidgets(root);
     initTilgungsplanWidgets(root);
     initZinseszinsHerleitungWidgets(root);
+
+    /* ---- Baumdiagramme mit A und B (Include baumdiagramm.html), HTML wie im Training ---- */
+    root.querySelectorAll(".baumdiagramm-auto").forEach((div) => {
+        zeigeBaum(div, buildAbBaum({
+            pa: div.dataset.pa,
+            pba: div.dataset.pba,
+            pbna: div.dataset.pbna,
+            labelA: div.dataset.labelA,
+            labelB: div.dataset.labelB,
+            mode: div.dataset.mode || "numeric",
+            givenSlots: parseSlots(div.dataset.givenSlots),
+        }), div.dataset.titel || "");
+    });
+
+    /* ---- Bäume beliebiger Form (Include baumdiagramm-allgemein.html) ---- */
+    root.querySelectorAll(".baumdiagramm-allgemein-auto").forEach((div) => {
+        zeigeBaum(div, buildBaum(parseBaumKurzform(div.dataset.baum)));
+    });
 
     if (!window.Plotly) return;
 
@@ -1772,33 +1813,6 @@ export function initSkriptVisuals(root) {
             labelB: div.dataset.labelB || "B",
             labelX: div.dataset.labelX || "X",
         });
-        plotlyRender(div, figure.data, figure.layout);
-    });
-
-    /* ---- Baumdiagramme ---- */
-    const divs = root.querySelectorAll(".baumdiagramm-auto");
-    divs.forEach((div) => {
-        const opts = {
-            pa: parseFloat(div.dataset.pa),
-            pba: parseFloat(div.dataset.pba),
-            pbna: parseFloat(div.dataset.pbna),
-            titel: div.dataset.titel || "",
-            labelA: div.dataset.labelA || "A",
-            labelAbar: div.dataset.labelAbar || "A\u0305",
-            labelB: div.dataset.labelB || "B",
-            labelBbar: div.dataset.labelBbar || "B\u0305",
-            mode: div.dataset.mode || "numeric",
-            givenSlots: parseSlots(div.dataset.givenSlots),
-        };
-
-        const figure = buildBaumdiagrammFigure(opts);
-        plotlyRender(div, figure.data, figure.layout);
-    });
-
-    /* ---- Allgemeine Baumdiagramme (Include baumdiagramm-allgemein.html) ---- */
-    root.querySelectorAll(".baumdiagramm-allgemein-auto").forEach((div) => {
-        const baum = parseBaumKurzform(div.dataset.baum);
-        const figure = buildAllgemeinerBaumFigure(baum, { breite: div.clientWidth || 480 });
         plotlyRender(div, figure.data, figure.layout);
     });
 
@@ -2075,26 +2089,12 @@ export function initSkriptVisuals(root) {
             pbaWert.textContent = fmtDe(pba, 2);
             pbnaWert.textContent = fmtDe(pbna, 2);
 
-            // Baumdiagramm
-            const figBaum = buildBaumdiagrammFigure({
-                pa, pba, pbna,
-                titel: "Baumdiagramm",
-                labelA: "A", labelAbar: "A\u0305",
-                labelB: "B", labelBbar: "B\u0305",
-            });
-            plotlyRender(plotBaum, figBaum.data, figBaum.layout);
-
-            // Inverses Baumdiagramm
+            // Baumdiagramm und inverses Baumdiagramm
             const pb = pa * pba + (1 - pa) * pbna;
             const pab = pb > 0 ? (pa * pba) / pb : 0;
             const panb = (1 - pb) > 0 ? (pa * (1 - pba)) / (1 - pb) : 0;
-            const figInvers = buildBaumdiagrammFigure({
-                pa: pb, pba: pab, pbna: panb,
-                titel: "Inverses Baumdiagramm",
-                labelA: "B", labelAbar: "B\u0305",
-                labelB: "A", labelBbar: "A\u0305",
-            });
-            plotlyRender(plotInvers, figInvers.data, figInvers.layout);
+            zeigeBaum(plotBaum, buildAbBaum({ pa, pba, pbna }), "Baumdiagramm");
+            zeigeBaum(plotInvers, buildAbBaum({ pa: pb, pba: pab, pbna: panb, labelA: "B", labelB: "A" }), "Inverses Baumdiagramm");
 
             // Vierfeldertafel
             const a_b = pa * pba;

@@ -164,13 +164,13 @@ Ein Baumdiagramm ist hier nicht vorgegeben, wir müssen es aus dem Text selbst a
 
 **Die Struktur des Baums:** Zuerst klären wir, wonach unterschieden wird. Auf der ersten Stufe steht die Art der Nutzung mit drei Ausgängen G, B und K. Auf der zweiten Stufe steht der Zweck mit U und V, allerdings nur nach G und B. Wer keine Lern-App nutzt, wurde nicht nach dem Zweck gefragt. Der Pfad K endet deshalb schon nach der ersten Stufe:
 
-{% include baumdiagramm-allgemein.html baum="G(U V) B(U V) K" breite=420 %}
+{% include baumdiagramm-allgemein.html baum="G(U V) B(U V) K" %}
 
 „Auch nach K müssen die Äste U und V folgen, damit der Baum vollständig ist.“ Stimmt das? Nein. Ein Baumdiagramm bildet nur ab, was im Sachverhalt tatsächlich passiert oder erfasst wird. Für K gibt es keine zweite Stufe.
 
 Andere Sachverhalte führen zu anderen Formen. Nach verschiedenen Ästen kann es mit unterschiedlichen Ausgängen weitergehen, zum Beispiel bei Flugreisen mit „pünktlich“, „verspätet“ und „ausgefallen“, bei Bahnreisen nur mit „pünktlich“ und „verspätet“. Bei Abläufen endet ein Pfad, sobald der Vorgang abgeschlossen ist. Hat eine Fahrprüfung höchstens drei Versuche, tritt nach dem Bestehen (B) niemand mehr an, nur nach dem Nichtbestehen (N) geht es weiter:
 
-{% include baumdiagramm-allgemein.html baum="B N(B N(B N))" breite=420 %}
+{% include baumdiagramm-allgemein.html baum="B N(B N(B N))" %}
 
 Bei solchen Abläufen gibt die Zeit die Reihenfolge der Stufen vor. Bei Umfragen wie der zu den Lern-Apps wählen wir die Reihenfolge, in der der Text die Anteile angibt.
 
@@ -181,7 +181,7 @@ Bei solchen Abläufen gibt die Zeit die Reihenfolge der Stufen vor. Bei Umfragen
 - **Gesamtanteil über mehrere Gruppen** ist eine Summe von Pfadenden. „Insgesamt 27 % … zur Unterhaltung“ steht an keiner einzelnen Stelle, sondern ist die Summe der Pfadenden von G → U und B → U.
 - **Absolute Häufigkeiten** teilen wir durch die Gesamtzahl: $\frac{240}{1200}=0{,}2$. Der Wert steht am Ast zu K und ist zugleich das Pfadende, weil der Pfad dort endet.
 
-{% include baumdiagramm-allgemein.html baum="G(U V[0,7]) B(U[|0,12] V) K[0,2|0,2]" breite=480 %}
+{% include baumdiagramm-allgemein.html baum="G(U V[0,7]) B(U[|0,12] V) K[0,2|0,2]" %}
 
 „‚12 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung‘ gehört an den Ast von B nach U.“ Stimmt das? Nein. Die 12 % beziehen sich auf alle Befragten, nicht nur auf die Nutzer der Bezahlversion. Am Ast von B nach U steht ein anderer Wert, nämlich der Anteil innerhalb der Gruppe B.
 

@@ -31,7 +31,7 @@
             "fehler": ["Pfadende mit dem Wert am Ast verwechselt", "Pfadende mit dem Gesamtanteil von X verwechselt", "Nur die erste Stufe beachtet"]
         },
         {
-            "frage": "Es gibt höchstens drei Versuche. Wer besteht (B), tritt nicht mehr an, sonst folgt ein neuer Versuch (N). Welcher Pfad kommt im Baum nicht vor?",
+            "frage": "Es gibt höchstens drei Versuche. Wer besteht (B), tritt nicht mehr an, wer nicht besteht (N), hat einen neuen Versuch. Welcher Pfad kommt im Baum nicht vor?",
             "antworten": ["B → N", "N → B", "N → N → B", "N → N → N"],
             "fehler": ["Gültiger Pfad: Bestehen im zweiten Versuch", "Gültiger Pfad: Bestehen im dritten Versuch", "Gültiger Pfad: dreimal nicht bestanden"]
         },

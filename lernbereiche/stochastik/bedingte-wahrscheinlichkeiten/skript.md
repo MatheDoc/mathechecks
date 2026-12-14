@@ -48,9 +48,7 @@ Das Baumdiagramm der Prüfung hat die Gestalt
     pbna="0.05"
     titel="Haarriss (D) und Alarm (A)"
     label_a="D"
-    label_abar="D̅"
     label_b="A"
-    label_bbar="A̅"
 %}
 
 Ob das Gerät Alarm schlägt, hängt davon ab, ob der Rahmen einen Haarriss hat: Mit Haarriss sind es 95&nbsp;%, ohne Haarriss nur 5&nbsp;%. Mit anderen Worten: Die Wahrscheinlichkeit für $A$ (und auch für $\overline{A}$) hängt davon ab, ob $D$ eingetreten ist (oder nicht). Diese Wahrscheinlichkeiten der zweiten Stufe des Baumdiagramms heißen **bedingte Wahrscheinlichkeiten**, da für sie eine Bedingung $-$ hier $D$ oder $\overline{D}$ $-$ vorliegt.
@@ -107,9 +105,7 @@ Der Hersteller betrachtet noch zwei andere Fehler. Ein Rahmen wird zuerst geschw
     pbna="0.08"
     titel="Schweißnaht (S) und Lackierung (L)"
     label_a="S"
-    label_abar="S̅"
     label_b="L"
-    label_bbar="L̅"
 %}
 
 Die Wahrscheinlichkeit von $L$ hängt nicht davon ab, ob $S$ eingetreten ist. Wir sagen dann, dass $S$ und $L$ **stochastisch unabhängig** sind. Allgemein: Zwei Ereignisse $A$ und $B$ sind stochastisch unabhängig, falls $P_A(B)=P_{\overline{A}}(B)$. Im Baumdiagramm sind dann die beiden Wahrscheinlichkeitspaare auf der zweiten Stufe gleich.
@@ -150,9 +146,7 @@ Die Pfadenden bleiben dabei dieselben, denn $P(A\cap D)=P(D\cap A)=0{,}038$. Mit
     pbna="0.0022"
     titel="1. Stufe A, 2. Stufe D"
     label_a="A"
-    label_abar="A̅"
     label_b="D"
-    label_bbar="D̅"
 %}
 
 Hier lesen wir die Antwort auf die Frage aus der Einführung ab: Bei einem Alarm hat der Rahmen mit einer Wahrscheinlichkeit von etwa 44,19&nbsp;% einen Haarriss. Umgekehrt ist ein Rahmen ohne Alarm nur mit etwa 0,22&nbsp;% defekt. Ohne Alarm kann sich der Hersteller also ziemlich sicher sein.

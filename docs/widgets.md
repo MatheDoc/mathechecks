@@ -108,7 +108,8 @@ Wrapper um `Plotly.newPlot()`. Merged automatisch:
 Einstiegspunkt: `initSkriptVisuals(root)`.
 - Findet alle Widget-Container via CSS-Klasse (`.hb-widget`, `.lf-widget`, …)
 - Bindet Slider-Events → ruft Figure-Builder → `plotlyRender()`
-- Findet auch statische Plotly-Blöcke (`.baumdiagramm-auto`, `.histogramm-einzel-auto`, …) und rendert sie
+- Findet auch statische Plotly-Blöcke (`.histogramm-einzel-auto`, …) und rendert sie
+- Baumdiagramme: `baumdiagramm.html` (`.baumdiagramm-auto`, Baum mit A und B), `baumdiagramm-allgemein.html` (`.baumdiagramm-allgemein-auto`, Kurzschreibweise) und das Widget `.bvt-widget` nutzen dasselbe HTML-Modul wie Training und Warm-Up (`buildAbBaum`, `buildBaum` in `assets/js/visuals/baumdiagramm.js`, Geometrie und Klassen `aufgaben/runtime/baum.css`), kein Plotly. Ausnahme: Bernoulli-Baum `.bb-widget` (bis 1024 Pfade, Plotly)
 - Statisches Venn-Diagramm `venn.html` (`.venn-auto` → `buildVennFigure`): `markiert` = Teilflächen `a` ($A\cap\overline{B}$), `ab` ($A\cap B$), `b` ($\overline{A}\cap B$), `n` ($\overline{A}\cap\overline{B}$), kommagetrennt, z. B. `markiert="a,b"`; optional `label_a`, `label_b`, `label_x`, `titel`. Dieselben Schlüssel nutzt der Aufgaben-Spec-Typ `venn`
 - Statischer Graph `graph.html` (`.graph-auto` → `buildGraphFigure`): Parameter `funktionen`, `punkte`, `flaechen`, `hilfslinien`, `titel`, `xachse`, `yachse`, `xmin`, `xmax`, `ymin`, `ymax`, optional `xdtick`/`ydtick` (festes Gitter ab 0, z. B. `xdtick=2 ydtick=2` zum Kästchenzählen)
 

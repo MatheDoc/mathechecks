@@ -313,6 +313,20 @@ body {
     break-inside: avoid;
 }
 
+/* Baumdiagramme (Includes baumdiagramm*.html): HTML-Baum, Größe aus baum.css */
+.ab-inhalt .baum-rahmen { margin: 2mm 0 3mm; break-inside: avoid; }
+
+/* Baumwahl A–D in Trainingsaufgaben (visual tree-choice): vier kleine Bäume nebeneinander */
+.ab-inhalt .tree-choice {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3mm;
+    margin: 2mm 0;
+    break-inside: avoid;
+}
+.tree-choice__option { margin: 0; min-width: 0; padding: 1mm 1.5mm 0; border: 0.3mm solid #999; border-radius: 2mm; }
+.tree-choice__label { text-align: center; font-weight: 700; }
+
 /* Diagramm zum Einzeichnen: größer, damit man darin arbeiten kann */
 .ab-inhalt .ab-zeichnen { break-inside: avoid; }
 .ab-inhalt .ab-zeichnen .graph-auto { height: 115mm; }
@@ -377,9 +391,13 @@ body {
 .ab-antwortzeile { margin-top: 1.5mm; }
 .ab-antwortzeile .ab-luecke { min-width: 25mm; margin: 0 2mm; }
 
-/* Baumdiagramm mit A und B (aufgaben/runtime/baum.css): Maße für den Druck (ohne Lösungsschilder),
-   leere Felder als Kästchen in Feldgröße */
-.ab-baum {
+/* Baumdiagramme (aufgaben/runtime/baum.css): Farben für den Druck; Maße in mm nur für den A/B-Baum
+   (ohne Lösungsschilder, leere Felder als Kästchen in Feldgröße), freie Bäume skalieren mit der Schrift */
+.baum {
+    --baum-linie: var(--ab-text);
+    --card-surface-1: #fff;
+}
+.baum:not(.baum--frei) {
     --f: 22mm;
     --h: 7mm;
     --k: 8mm;
@@ -389,10 +407,8 @@ body {
     --unten: 0mm;
     --c1: 0.5;
     --c2: 0.22;
-    --baum-linie: var(--ab-text);
-    --card-surface-1: #fff;
 }
-.ab-training-visual .ab-baum .feld-host {
+.ab-training-visual .baum .feld-host {
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
@@ -404,7 +420,7 @@ body {
     border: 0.3mm solid var(--ab-text);
     border-radius: 1mm;
 }
-.ab-baum__wert.ab-baum__ende { padding-left: 2mm; }
+.baum__wert.baum__ende { padding-left: 2mm; }
 
 /* Antwort als Matrix (matrix_eingabe): Lücken bzw. Werte zeilenweise in runden Klammern */
 .matrix-eingabe {

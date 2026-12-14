@@ -26,7 +26,6 @@ karten:
       pa: 0.7
       pba: 0.6
       pbna: 0.2
-      dezimal: 2
     schritte:
       - typ: text
         text: '<p>Jeder Pfad ist ein Ergebnis: $AB$, $A\overline{B}$, $\overline{A}B$, $\overline{A}\,\overline{B}$. Ein Ereignis besteht aus einigen dieser Pfade. Seine Wahrscheinlichkeit ist die Summe ihrer Pfadenden.</p>'
@@ -50,7 +49,6 @@ karten:
       pa: 0.5
       pba: 0.4
       pbna: 0.1
-      dezimal: 2
     schritte:
       - typ: aufdecken
         frage: '$P(A)$ und $P(B)$'
@@ -96,8 +94,6 @@ karten:
       pa: 0.3
       pba: 0.8
       pbna: 0.35
-      dezimal: 2
-      dezimal_blatt: 3
     schritte:
       - typ: eingabe
         frage: 'Der Ansatz für $P(B)$ steht da.'

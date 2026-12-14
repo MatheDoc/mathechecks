@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: regression
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261213-ohne-formate
+page_css: /assets/css/warmup.css?v=20261214-baum9
 permalink: /lernbereiche/analysis/regression/warmup.html
 ---
 

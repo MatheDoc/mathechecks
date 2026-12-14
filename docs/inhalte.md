@@ -136,6 +136,8 @@ Gilt in allen Modulen (Skript, Beispiele, Widgets, Training, Test, Warm-Up, Vide
   | $\overline{B}$ | ②   | ④              | ⑧        |
   | $\Sigma$       | ⑤   | ⑥              | $1$      |
 
+- **Baumdiagramme:** ein Renderer für alle Module und Baumformen (`assets/js/visuals/baumdiagramm.js`, im Markdown über `baumdiagramm.html` bzw. `baumdiagramm-allgemein.html`). Knoten in Formelschrift ($A$, $\overline{A}$), Äste und Pfadenden gleich formatiert: auf 4 NKS gerundet, ohne Endnullen ($0{,}79$, $0{,}632$, $0{,}04$), Platzhalter ①, ② … Werte von Hand (allgemeine Bäume, Texte) ebenso schreiben.
+
 - **Logarithmus zu beliebiger Basis:** Lösungen von $a^x=b$ als $x=\log_a(b)$ schreiben, z. B. $n=\log_{1{,}04}(1{,}5)\approx 10{,}34$, nicht $\frac{\ln b}{\ln a}$. Nur im Skript darf $\frac{\ln b}{\ln a}$ ergänzend erwähnt werden (etwa als Umrechnung für Rechner ohne $\log_a$). $\ln$ bleibt, wo die Basis $e$ ist (z. B. $e^{-0{,}04x}=0{,}625$).
 
 

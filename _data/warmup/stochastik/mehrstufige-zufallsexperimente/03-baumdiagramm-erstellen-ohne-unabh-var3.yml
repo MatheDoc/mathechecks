@@ -24,7 +24,6 @@ karten:
       pa: 0.6
       pba: 0.7
       pbna: 0.4
-      dezimal: 2
     schritte:
       - typ: text
         text: '<p><strong>Pfadadditionsregel:</strong> Tritt ein Ereignis auf mehreren Pfaden ein, addieren wir deren Pfadendwahrscheinlichkeiten. Zum Beispiel tritt $A$ auf den beiden oberen Pfaden ein:</p>$$P(A)=0{,}42+0{,}18=0{,}6$$<p>Die Pfadenden unter dem Ast zu $A$ ergeben zusammen genau diesen Ast.</p>'
@@ -48,7 +47,6 @@ karten:
       pba: 0.8
       pbna: 0.3
       gegeben: [3, 9, 10]
-      dezimal: 2
     schritte:
       - typ: auswahl
         frage: 'Womit fängst du an?'
@@ -81,7 +79,6 @@ karten:
       pba: 0.4
       pbna: 0.6
       gegeben: [5, 7, 8]
-      dezimal: 2
     schritte:
       - typ: eingabe
         frage: 'Erst die erste Stufe. Der erste Ansatz steht da.'
@@ -106,8 +103,6 @@ karten:
       pba: 0.3
       pbna: 0.45
       gegeben: [8, 9, 10]
-      dezimal: 2
-      dezimal_blatt: 3
     schritte:
       - typ: auswahl
         frage: 'Wie kommst du an das fehlende Pfadende ⑦?'

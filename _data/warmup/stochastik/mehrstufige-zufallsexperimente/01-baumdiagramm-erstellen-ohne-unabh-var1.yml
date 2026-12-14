@@ -23,7 +23,6 @@ karten:
       pba: 0.6
       pbna: 0.2
       gegeben: [1, 3, 5]
-      dezimal: 2
     schritte:
       - typ: text
         text: '<p>Die erste Stufe teilt die Kunden in $A$ und $\overline{A}$. Auf der zweiten Stufe steht, welcher Anteil <strong>dieser Gruppe</strong> Brötchen kauft: $0{,}6$ nach $A$, $0{,}2$ nach $\overline{A}$.</p>'
@@ -49,7 +48,6 @@ karten:
       pba: 0.5
       pbna: 0.8
       gegeben: [1, 3, 6]
-      dezimal: 2
     schritte:
       - typ: aufdecken
         frage: 'Zuerst die Gegenäste: Summe $1$ an jedem Knoten.'
@@ -82,8 +80,6 @@ karten:
       pba: 0.6
       pbna: 0.25
       gegeben: [2, 4, 5]
-      dezimal: 2
-      dezimal_blatt: 4
     schritte:
       - typ: eingabe
         frage: 'Ergänze die Gegenäste.'

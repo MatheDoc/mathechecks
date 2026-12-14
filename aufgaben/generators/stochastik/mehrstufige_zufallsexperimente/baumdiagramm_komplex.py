@@ -495,7 +495,7 @@ def _prozent(wert: Fraction) -> str:
 
 
 def _ganz(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
+    return f"{n:,}".replace(",", " ")
 
 
 def _pfeil(pfad: Pfad) -> str:

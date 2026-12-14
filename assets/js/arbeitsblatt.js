@@ -7,8 +7,8 @@
 //                                      optional data-zusatz="…" als weiterer Auftrag, data-raum="n" Schreibzeilen
 //   [data-ab-test="auto"|"i,j"]        Abschlusscheck; auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261212-fuss4";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261212-fuss4";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261214-baum9";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261214-baum9";
 
 const body = document.body;
 const ctx = {

@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: ganzrationale-oekonomische-funktionen
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261213-ohne-formate
+page_css: /assets/css/warmup.css?v=20261214-baum9
 permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/warmup.html
 ---
 

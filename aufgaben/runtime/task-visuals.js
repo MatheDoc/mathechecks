@@ -1,4 +1,4 @@
-import { baumBlaetter, baumTiefe, buildAllgemeinerBaumFigure } from "../../assets/js/visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
+import { baumBlaetter, baumTiefe, buildAbBaum, buildBaum } from "../../assets/js/visuals/baumdiagramm.js?v=20261214-baum9";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../../assets/js/visuals/histogramm.js";
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261205-title-wrap";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
@@ -771,102 +771,6 @@ function buildVftTable(spec) {
 }
 
 /**
- * Baumdiagramm mit A und B (vier Pfade) als HTML, Eingaben direkt am Ast (spec.felder).
- * Äste sind durchgehende Linien von Knoten zu Knoten; Feld oder gegebener Wert (ohne Rahmen) steht neben dem Ast:
- * bei aufsteigendem Ast darüber, bei absteigendem darunter. Alle Koordinaten sind CSS-Ausdrücke über die
- * Variablen in aufgaben/runtime/baum.css (Website, Handy, Druck), daher hier nur Formeln, keine Messung.
- * Slots: 1 P(A), 2 P(Ā), 3 P_A(B), 4 P_A(B̄), 5 P_Ā(B), 6 P_Ā(B̄), 7–10 Pfadenden von oben nach unten.
- */
-function buildAbBaum(spec) {
-    const pa = toNumber(spec?.pa, 0.5);
-    const pba = toNumber(spec?.pba, 0.5);
-    const pbna = toNumber(spec?.pbna, 0.5);
-    const werte = {
-        1: pa, 2: 1 - pa, 3: pba, 4: 1 - pba, 5: pbna, 6: 1 - pbna,
-        7: pa * pba, 8: pa * (1 - pba), 9: (1 - pa) * pbna, 10: (1 - pa) * (1 - pbna),
-    };
-    const gegeben = new Set(Array.isArray(spec?.givenSlots) ? spec.givenSlots.map(Number) : []);
-    const felder = typeof spec?.felder === "object" && spec.felder ? spec.felder : {};
-    const KREISZIFFERN = "①②③④⑤⑥⑦⑧⑨⑩";
-
-    const baum = document.createElement("div");
-    baum.className = "ab-baum";
-    const neu = (klasse, stil) => {
-        const el = document.createElement("span");
-        el.className = klasse;
-        Object.assign(el.style, stil);
-        baum.appendChild(el);
-        return el;
-    };
-    const inhalt = (slot, stil) => {
-        if (String(slot) in felder) {
-            const el = neu("feld-host ab-baum__platz", stil);
-            el.dataset.feld = String(slot);
-            return el;
-        }
-        const el = neu("ab-baum__wert ab-baum__platz", stil);
-        el.textContent = gegeben.has(slot)
-            ? werte[slot].toFixed(slot <= 6 ? 2 : 4).replace(".", ",")
-            : KREISZIFFERN[slot - 1];
-        return el;
-    };
-
-    // Punkte als CSS-Ausdrücke: x, y der Knotenmitten
-    const P = {
-        R: ["var(--x0)", "var(--yR)"],
-        A: ["var(--xA)", "var(--yA)"],
-        N: ["var(--xA)", "var(--yN)"],
-        B1: ["var(--xB)", "calc(var(--yA) - var(--dy2))"],
-        B2: ["var(--xB)", "calc(var(--yA) + var(--dy2))"],
-        B3: ["var(--xB)", "calc(var(--yN) - var(--dy2))"],
-        B4: ["var(--xB)", "calc(var(--yN) + var(--dy2))"],
-    };
-    // Ast von → nach mit Slot; Stufe bestimmt Steigung (Versatz --o1/--o2), oben = Feld über dem Ast
-    const aeste = [
-        ["R", "A", 1, 1, true], ["R", "N", 2, 1, false],
-        ["A", "B1", 3, 2, true], ["A", "B2", 4, 2, false],
-        ["N", "B3", 5, 2, true], ["N", "B4", 6, 2, false],
-    ];
-    aeste.forEach(([von, nach, slot, stufe, oben]) => {
-        const [x1, y1] = P[von];
-        const [x2, y2] = P[nach];
-        const dx = `calc(${x2} - ${x1})`;
-        const dy = `calc(${y2} - ${y1})`;
-        neu("ab-baum__ast", {
-            left: x1,
-            top: y1,
-            width: `hypot(${dx}, ${dy})`,
-            transform: `rotate(atan2(${dy}, ${dx}))`,
-        });
-        // Mitte des Asts; Abstand so, dass die zugewandte Ecke des Felds den Ast nicht schneidet
-        const mx = `calc((${x1} + ${x2}) / 2)`;
-        const my = `calc((${y1} + ${y2}) / 2)`;
-        // Feld: Abstand nach Feldbreite (--o), gegebener Wert ohne Kasten: nach Textbreite (--w), also näher am Ast
-        const abstand = String(slot) in felder ? `--o${stufe}` : `--w${stufe}`;
-        inhalt(slot, {
-            left: mx,
-            top: `calc(${my} ${oben ? "-" : "+"} var(${abstand}))`,
-            transform: oben ? "translate(-50%, -100%)" : "translate(-50%, 0)",
-        });
-    });
-
-    const knoten = (punkt, tex) => {
-        const [x, y] = P[punkt];
-        const el = neu("ab-baum__knoten", { left: x, top: y });
-        el.textContent = `\\(${tex}\\)`;
-    };
-    knoten("A", "A");
-    knoten("N", "\\overline{A}");
-    ["B1", "B2", "B3", "B4"].forEach((punkt, i) => {
-        knoten(punkt, i % 2 ? "\\overline{B}" : "B");
-        // Pfadende rechts neben dem Knoten
-        inhalt(7 + i, { left: "var(--xL)", top: P[punkt][1], transform: "translate(0, -50%)" })
-            .classList.add("ab-baum__ende");
-    });
-    return baum;
-}
-
-/**
  * Baumwahl: mehrere kleine Baumdiagramme nebeneinander (schmal: untereinander),
  * je mit Buchstabe. Gleiche Stufenbreite und Zeilenzahl, damit die Bäume vergleichbar sind.
  */
@@ -874,6 +778,7 @@ function renderTreeChoice(spec, wrapper) {
     const optionen = Array.isArray(spec?.options) ? spec.options : [];
     if (!optionen.length) return;
     const labels = Array.isArray(spec?.labels) ? spec.labels : [];
+    // Gleiche Stufen- und Zeilenzahl, damit die Bäume vergleichbar sind
     const maxTiefe = Math.max(...optionen.map(baumTiefe));
     const zeilen = Math.max(...optionen.map(baumBlaetter));
 
@@ -890,30 +795,17 @@ function renderTreeChoice(spec, wrapper) {
         const titel = document.createElement("figcaption");
         titel.className = "tree-choice__label";
         titel.textContent = String(labels[i] ?? String.fromCharCode(65 + i));
-        const plot = document.createElement("div");
         figur.appendChild(titel);
-        figur.appendChild(plot);
+        figur.appendChild(buildBaum(baum, { maxTiefe, zeilen }));
         raster.appendChild(figur);
-        const fig = buildAllgemeinerBaumFigure(baum, { maxTiefe, zeilen, breite: plot.clientWidth });
-        plotlyRender(plot, fig.data, fig.layout);
     });
 }
 
-/** Einzelnes Baumdiagramm mit Werten an Ästen und ggf. Pfadenden. */
-function renderBaum(spec, wrapper) {
-    if (!spec?.baum) return;
+function appendBaum(wrapper, baum) {
     const container = document.createElement("div");
-    container.className = "intro";
-    // Maximalbreite am Rahmen: das Plot-Element selbst bekommt von Plotly die Klasse js-plotly-plot (volle Breite)
-    const rahmen = document.createElement("div");
-    rahmen.className = "baum-einzeln";
-    const plot = document.createElement("div");
-    plot.className = "diagramm";
-    rahmen.appendChild(plot);
-    container.appendChild(rahmen);
+    container.className = "intro baum-rahmen";
+    container.appendChild(baum);
     wrapper.appendChild(container);
-    const fig = buildAllgemeinerBaumFigure(spec.baum, { breite: plot.clientWidth });
-    plotlyRender(plot, fig.data, fig.layout);
 }
 
 export function renderVisual(task, wrapper) {
@@ -941,14 +833,7 @@ export function renderVisual(task, wrapper) {
     }
 
     if (specType === "ab-tree") {
-        const container = document.createElement("div");
-        container.className = "intro ab-baum-rahmen";
-        container.appendChild(buildAbBaum(spec));
-        wrapper.appendChild(container);
-        return;
-    }
-
-    if (!window.Plotly) {
+        appendBaum(wrapper, buildAbBaum({ ...spec, mode: "slots" }));
         return;
     }
 
@@ -958,11 +843,16 @@ export function renderVisual(task, wrapper) {
     }
 
     if (specType === "baum") {
-        renderBaum(spec, wrapper);
+        if (spec.baum) appendBaum(wrapper, buildBaum(spec.baum));
         // Optional darunter die (leere) Verteilungstabelle zum Ausfüllen, Felder aus spec.felder
         if (spec.verteilung) appendScrollTable(wrapper, buildWktTable({ ...spec.verteilung, felder: spec.felder }));
         return;
     }
+
+    if (!window.Plotly) {
+        return;
+    }
+
 
     const plotContainer = document.createElement("div");
     plotContainer.className = "intro";

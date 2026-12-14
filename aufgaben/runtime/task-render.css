@@ -1,11 +1,5 @@
 /* Aufgaben-Darstellung in Trainings- und Feynman-Karten (.check-card__runtime-task) und Warm-Up-Feldern (.feld-bereich). */
 
-/* Einzelnes Baumdiagramm (visual baum): begrenzte Breite, mittig */
-.check-card__runtime-task .baum-einzeln {
-    max-width: 560px;
-    margin-inline: auto;
-}
-
 /* Baumwahl (visual tree-choice): vier kleine Bäume A–D im 2×2-Raster */
 .tree-choice {
     display: grid;
@@ -25,6 +19,10 @@
     text-align: center;
     font-weight: 700;
     color: var(--text);
+}
+
+.tree-choice .baum {
+    font-size: 0.85em;
 }
 
 .check-card__runtime-task .intro mjx-container[display="true"],

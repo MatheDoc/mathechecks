@@ -1,5 +1,5 @@
 import { answerPartSolutions, answerToPreview, evaluateAnswerFields } from "./answers.js?v=20261212-matrix";
-import { renderVisual } from "./task-visuals.js?v=20261212-fuss4";
+import { renderVisual } from "./task-visuals.js?v=20261214-baum9";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
 
 const TASK_UI_STATE_PREFIX = "task-ui-state-v1::";
@@ -535,7 +535,7 @@ function beobachteDarstellungsbreite(wrapper, introColumn) {
         warEingehaengt = true;
         if (!wrapper.clientWidth) return;
         let breite = 0;
-        introColumn.querySelectorAll(".table-scroll > table, .ab-baum").forEach((el) => {
+        introColumn.querySelectorAll(".table-scroll > table, .baum-rahmen > .baum").forEach((el) => {
             breite = Math.max(breite, el.offsetWidth);
         });
         if (!breite) return;

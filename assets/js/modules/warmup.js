@@ -7,8 +7,7 @@
 // Format und Leitlinien: _data/warmup/README.md
 
 import { buildGraphFigure } from "../visuals/graph.js";
-import { buildBaumdiagrammFigure } from "../visuals/baumdiagramm.js?v=20261212-fuss4";
-import { buildAllgemeinerBaumFigure, parseBaumKurzform } from "../visuals/baumdiagramm-allgemein.js?v=20261212-fuss4";
+import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "../visuals/histogramm.js";
 import { buildVennFigure, parseVennRegionen } from "../visuals/venn.js?v=20261127-venn";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
@@ -155,21 +154,19 @@ function createGraphVisual(spec) {
 }
 
 function createTreeVisual(spec) {
-  const node = el("div", "cw-plot cw-plot--tree");
+  const node = el("div", "baum-rahmen");
   const given = new Set((spec.gegeben || []).map(Number));
 
   function render() {
-    if (!node.isConnected || !window.Plotly) return;
-    const figure = buildBaumdiagrammFigure({
+    if (!node.isConnected) return;
+    node.replaceChildren(buildAbBaum({
       pa: spec.pa,
       pba: spec.pba,
       pbna: spec.pbna,
       mode: spec.modus || "slots",
       givenSlots: Array.from(given),
-      edgeDecimals: spec.dezimal ?? 2,
-      leafDecimals: spec.dezimal_blatt ?? spec.dezimal ?? 2,
-    });
-    plotlyRender(node, figure.data, figure.layout);
+    }));
+    typeset(node);
   }
 
   return {
@@ -186,15 +183,13 @@ function createTreeVisual(spec) {
 // baumdiagramm-allgemein.html, z. B. "B[0,4](R V[0,2|0,08]) Z[0,25|0,25]".
 // zeige.baum ersetzt den ganzen Baum (neue Werte, Platzhalter wie ① durch Zahlen ersetzen).
 function createGeneralTreeVisual(spec) {
-  const node = el("div", "cw-plot cw-plot--tree");
+  const node = el("div", "baum-rahmen");
   let kurzform = String(spec.baum || "");
 
   function render() {
-    if (!node.isConnected || !window.Plotly) return;
-    const figure = buildAllgemeinerBaumFigure(parseBaumKurzform(kurzform), {
-      breite: node.clientWidth || 360,
-    });
-    plotlyRender(node, figure.data, figure.layout);
+    if (!node.isConnected) return;
+    node.replaceChildren(buildBaum(parseBaumKurzform(kurzform)));
+    typeset(node);
   }
 
   return {
@@ -829,6 +824,7 @@ function createFourFieldVisual(spec) {
       const shown = given.has(slot);
       td.textContent = shown ? formatVftValue(values[slot], digits) : VFT_CIRCLED[slot];
       td.classList.toggle("is-slot", !shown);
+      td.classList.toggle("kreisziffer", !shown);
       td.classList.toggle("is-teil", marked.markiere.has(slot));
       td.classList.toggle("is-ganzes", marked.bezug.has(slot));
     }

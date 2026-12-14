@@ -50,7 +50,6 @@ karten:
       pa: 0.5
       pba: 0.4
       pbna: 0.1
-      dezimal: 2
     schritte:
       - typ: aufdecken
         frage: '$P_A(B)$: Bedingung $A$, also zweite Stufe.'
@@ -95,7 +94,6 @@ karten:
       pa: 0.4
       pba: 0.3
       pbna: 0.35
-      dezimal: 2
     schritte:
       - typ: eingabe
         frage: 'Der Ansatz für $P_B(A)$ steht schon da.'
@@ -127,7 +125,6 @@ karten:
       pa: 0.6
       pba: 0.25
       pbna: 0.25
-      dezimal: 2
     schritte:
       - typ: eingabe
         frage: 'Bestimme die Wahrscheinlichkeit, dass ein Besucher, der nicht Achterbahn fährt, eine Jahreskarte hat.'

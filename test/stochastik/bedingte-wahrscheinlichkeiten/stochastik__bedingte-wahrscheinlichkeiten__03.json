@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Im Baum steht am B-Ast nach \\(A\\) der Wert \\(0{,}4\\). Welche Wahrscheinlichkeit ist das?",
+            "frage": "Im Baum steht am \\(B\\)-Ast nach \\(A\\) der Wert \\(0{,}4\\). Welche Wahrscheinlichkeit ist das?",
             "antworten": ["\\(P_A(B)=0{,}4\\)", "\\(P_B(A)=0{,}4\\)", "\\(P(A\\cap B)=0{,}4\\)", "\\(P(A\\cup B)=0{,}4\\)"],
             "fehler": ["Bedingung und betrachtetes Ereignis vertauscht", "Astwert mit Endwahrscheinlichkeit verwechselt", "Astwert als Vereinigungswahrscheinlichkeit gedeutet"]
         },
@@ -11,7 +11,7 @@
             "fehler": ["Astwahrscheinlichkeiten addiert", "Astwahrscheinlichkeiten subtrahiert", "Nur den zweiten Astwert abgelesen"]
         },
         {
-            "frage": "Die Endwahrscheinlichkeiten der beiden B-Pfade sind \\(0{,}2\\) und \\(0{,}05\\). Welche Wahrscheinlichkeit folgt daraus?",
+            "frage": "Die Endwahrscheinlichkeiten der beiden \\(B\\)-Pfade sind \\(0{,}2\\) und \\(0{,}05\\). Welche Wahrscheinlichkeit folgt daraus?",
             "antworten": ["\\(P(B)=0{,}25\\)", "\\(P(B)=0{,}15\\)", "\\(P(B)=0{,}01\\)", "\\(P(B)=0{,}2\\)"],
             "fehler": ["Endwahrscheinlichkeiten subtrahiert", "Endwahrscheinlichkeiten multipliziert", "Nur einen der beiden B-Pfade berücksichtigt"]
         },

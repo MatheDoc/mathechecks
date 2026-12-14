@@ -230,8 +230,8 @@ Eigene kompakte Spec-Typen sind gegenüber rohen `"plotly"`-Trace-Arrays bevorzu
 | `polynomial-curves` | Kurven aus `curves[]` mit eigenem `layout` |
 | `linear-function`, `quadratic-function` | wie `polynomial-curves`, aber festes Koordinatensystem $[-8;8]^2$ mit Gitter 1 |
 | `ab-tree` | Baumdiagramm mit zwei Ereignissen (vier Pfade) als HTML (`runtime/baum.css`, kein Plotly; Äste von Knoten zu Knoten, Feld bzw. gegebener Wert neben dem Ast): `pa`, `pba`, `pbna`, `givenSlots` (gegebene Werte), `felder` mit Schlüsseln `"1"`–`"10"` (1 $P(A)$, 2 $P(\overline{A})$, 3–6 zweite Stufe von oben, 7–10 Pfadenden von oben); Generator-Helfer `baum_vervollstaendigen` in `stochastik/methoden/shared.py` |
-| `tree-choice` | Auswahl zwischen mehreren Baumdiagrammen: `options[]`, `labels[]` |
-| `baum` | Einzelnes allgemeines Baumdiagramm: `baum` (verschachtelt wie `Baum.to_spec()`, je Knoten `label`, optional `kante` und `ende` als Text); optional `verteilung` (wie `wkt-tabelle`: `ergebnisse`, `x`, `p`) als Verteilungstabelle unter dem Baum, Eingaben über `felder` |
+| `tree-choice` | Auswahl zwischen mehreren Baumdiagrammen: `options[]`, `labels[]` (HTML-Baum wie `ab-tree`, gleiche Stufen- und Zeilenzahl) |
+| `baum` | Einzelnes allgemeines Baumdiagramm (HTML-Baum wie `ab-tree`, `assets/js/visuals/baumdiagramm.js`): `baum` (verschachtelt wie `Baum.to_spec()`, je Knoten `label`, optional `kante` und `ende` als Text); optional `verteilung` (wie `wkt-tabelle`: `ergebnisse`, `x`, `p`) als Verteilungstabelle unter dem Baum, Eingaben über `felder` |
 | `binomial-histogramm-einzeln`, `binomial-histogramm-kumuliert` | Histogramm der Binomialverteilung: `n`, `p` |
 | `verflechtungsdiagramm` | Verflechtungsdiagramm mehrstufiger Produktionsprozesse |
 | `plotly` | Fallback: explizite Trace-Arrays mit x/y-Werten |

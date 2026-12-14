@@ -26,7 +26,6 @@ karten:
       pba: 0.6
       pbna: 0.3
       gegeben: [1, 7]
-      dezimal: 2
     schritte:
       - typ: text
         text: '<p>Die $0{,}8$ steht am Ast zu $A$. Die $0{,}48$ bezieht sich auf alle Besucher und auf zwei Merkmale zugleich: Sie ist das Pfadende ⑦. Gesucht ist der Ast ③ dazwischen.</p>'
@@ -55,7 +54,6 @@ karten:
       pba: 0.9
       pbna: 0.2
       gegeben: [1, 5, 7]
-      dezimal: 2
     schritte:
       - typ: aufdecken
         frage: 'Zuerst alles, was wie gewohnt geht: Summe $1$ und Pfadmultiplikation.'
@@ -103,8 +101,6 @@ karten:
       pba: 0.8
       pbna: 0.3
       gegeben: [4, 8, 9]
-      dezimal: 2
-      dezimal_blatt: 3
     schritte:
       - typ: eingabe
         frage: 'Auf dem Pfad zu ⑧ fehlt der erste Ast. Der Ansatz steht da.'
