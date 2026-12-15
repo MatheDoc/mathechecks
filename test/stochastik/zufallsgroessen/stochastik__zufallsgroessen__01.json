@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Ein Spiel kostet 2 € Einsatz, bei einem Treffer werden 5 € ausgezahlt. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einem Treffer?",
+            "frage": "Ein Spiel kostet 2 € Einsatz, bei einem Treffer werden 5 € ausgezahlt. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einem Treffer?",
             "antworten": [
                 "\\(3\\)",
                 "\\(5\\)",
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Ein Spiel kostet 2 € Einsatz. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einer Niete?",
+            "frage": "Ein Spiel kostet 2 € Einsatz. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einer Niete?",
             "antworten": [
                 "\\(-2\\)",
                 "\\(0\\)",
@@ -71,31 +71,31 @@
             ]
         },
         {
-            "frage": "Ein Stück wird für 30 € verkauft, die variablen Stückkosten betragen 12 €. Wie groß ist der Deckungsbeitrag pro Stück?",
+            "frage": "Ein Glücksrad hat drei gleich große Felder mit den Auszahlungen 0 €, 0 € und 3 €, der Einsatz beträgt 1 €. \\(X\\) ist der Gewinn. Welche Werte kann \\(X\\) annehmen?",
             "antworten": [
-                "\\(18\\) €",
-                "\\(30\\) €",
-                "\\(42\\) €",
-                "\\(-12\\) €"
+                "\\(-1\\) und \\(2\\)",
+                "\\(0\\) und \\(3\\)",
+                "\\(-1\\), \\(-1\\) und \\(2\\)",
+                "\\(0\\) und \\(2\\)"
             ],
             "fehler": [
-                "Erlös statt Deckungsbeitrag",
-                "Kosten addiert",
-                "Wert bei Ausschuss"
+                "Auszahlung statt Gewinn",
+                "gleiche Werte doppelt aufgeführt",
+                "Einsatz nur beim Gewinnfeld berücksichtigt"
             ]
         },
         {
-            "frage": "Ein unverkäufliches Stück verursacht variable Kosten von 12 €. Welchen Deckungsbeitrag hat es?",
+            "frage": "Eine Münze wird zweimal geworfen, \\(X\\) ist die Anzahl der Wappen. Wie groß ist \\(P(X=1)\\)?",
             "antworten": [
-                "\\(-12\\) €",
-                "\\(0\\) €",
-                "\\(12\\) €",
-                "\\(-24\\) €"
+                "\\(0{,}5\\)",
+                "\\(0{,}25\\)",
+                "\\(\\frac{1}{3}\\)",
+                "\\(0{,}75\\)"
             ],
             "fehler": [
-                "Kosten nicht berücksichtigt",
-                "Vorzeichen vergessen",
-                "Kosten doppelt abgezogen"
+                "nur einen der beiden Pfade berücksichtigt",
+                "drei Werte als gleich wahrscheinlich angenommen",
+                "Gegenwahrscheinlichkeit eines Pfads"
             ]
         },
         {

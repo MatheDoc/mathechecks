@@ -268,11 +268,11 @@ function applyInitialReveal(root) {
 
 const RECALL_MEMORIZE_DELAY_MS = 1000;
 const RECALL_TIPP_CUE_REVEAL_MS = 2000;
+const ZUM_ABSCHLUSS_HTML = "Zum Abschluss <span aria-hidden=\"true\">→</span>";
 const RECALL_TIPP_NEXT_REVEAL_MS = 4000;
 
 function renderCard(check, aiAccess = null) {
   const begriff = check?.recall?.begriff || check.Schlagwort || `Check ${check.Nummer}`;
-  const ichKann = check?.["Ich kann"] || "";
   const checkId = getCheckId(check);
   const cardAnchorId = getCheckCardAnchorId(checkId);
   const checkNummer = formatCheckNumber(check?.Nummer);
@@ -303,9 +303,8 @@ function renderCard(check, aiAccess = null) {
         </div>
         <div class="check-card__body">
           <div class="lern-spalte">
-            <div data-recall-stage="start">
-              <p class="lern-kompetenz">${escapeHtml(ichKann.replace(/\.$/, ""))}</p>
-              <p class="lern-hinweis">Präg dir zuerst die Tipps zu dieser Kompetenz ein, danach rufst du sie aus dem Gedächtnis ab.</p>
+            <div class="lern-start" data-recall-stage="start">
+              <button class="knopf knopf--haupt" type="button" data-recall-start>Start</button>
             </div>
             <div data-recall-stage="memorize" hidden>
               <p class="lern-auftrag">Präg dir die Tipps ein.</p>
@@ -424,7 +423,8 @@ function buildRecallCompletionDetails(evalState, source = "complete") {
 }
 
 // Abschluss (ui/modul-abschluss.js): Sind alle Punkte erkannt oder aufgedeckt, wird der Hauptknopf zu
-// „Zum Abschluss“. Ohne KI-Auswertung (kein Konto, Tageslimit) heißt er „Recall abschließen“.
+// „Zum Abschluss“. Ohne KI-Auswertung (kein Konto, Tageslimit) führt er beim Abfragen direkt zum Abschluss;
+// der Hinweis dazu steht von Anfang an im Fuß.
 function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } = {}) {
   const cards = root.querySelectorAll("[data-recall-card]");
   const cardEvalState = new WeakMap();
@@ -445,9 +445,10 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
     const verlaufEl = card.querySelector("[data-recall-verlauf]");
     const cueList = card.querySelector("[data-recall-cue-list]");
     const blocked = section?.hasAttribute("data-recall-blocked");
+    const startBtn = card.querySelector("[data-recall-start]");
     const check = section?.__recallCheck || null;
 
-    // Ablauf: idle → einpraegen → abfragen; ein Hauptknopf im Fuß am selben Platz.
+    // Ablauf: idle (Startknopf mittig) → einpraegen → abfragen; danach ein Hauptknopf im Fuß am selben Platz.
     let mode = "idle";
     let busy = false;
     let warteTimer = null;
@@ -477,11 +478,13 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       const labels = {
         idle: "Start",
         einpraegen: "Jetzt abfragen",
-        abfragen: blocked ? "Recall abschließen" : "Auswerten",
+        abfragen: blocked ? ZUM_ABSCHLUSS_HTML : "Mit KI auswerten",
       };
-      if (!busy) mainBtn.textContent = labels[mode];
+      if (!busy) mainBtn.innerHTML = labels[mode];
+      mainBtn.style.visibility = mode === "idle" ? "hidden" : "visible";
       if (revealAllBtn) revealAllBtn.hidden = !(mode === "abfragen" && blocked);
-      setStatus(mode === "abfragen" && blocked ? (card.querySelector("template[data-recall-gate]")?.innerHTML || "") : "");
+      // Ohne KI-Zugang steht der Anmelde- bzw. Limit-Hinweis von Anfang an im Fuß (wie bei Feynman).
+      setStatus(blocked ? (card.querySelector("template[data-recall-gate]")?.innerHTML || "") : "");
       renderVerlauf();
     }
 
@@ -771,7 +774,7 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
       setStatus("");
       busy = false;
       mainBtn.disabled = false;
-      mainBtn.textContent = "Auswerten";
+      mainBtn.textContent = "Mit KI auswerten";
       card.classList.remove("check-card--ai-busy");
 
       if (evaluationOk) {
@@ -811,6 +814,8 @@ function initInteractiveRecallCards(root, lernbereich, { contextKey = "free" } =
         void evaluate();
       }
     });
+
+    startBtn?.addEventListener("click", () => goToMemorizeStage());
 
     // Ohne KI-Auswertung: alle Lösungen als Schild zeigen (nur zum Vergleichen, ohne Wertung)
     revealAllBtn?.addEventListener("click", () => {

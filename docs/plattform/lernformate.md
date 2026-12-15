@@ -144,7 +144,7 @@ Aus den Prototypen bleiben als Grundlage für die Abschlussregeln:
 - **Feynman** als wirksamste und unbeliebteste Aktivität braucht Sichtbarkeit, etwa als Empfehlung nach einem guten Test.
 - **Anschlusstabellen der Prototypen** (Grenzen 80 % und 50 %): nach dem Training „Noch eine Aufgabe“, wenn eine Lösung aufgedeckt wurde oder die Quote unter 80 % liegt; nach dem Test ab 80 % Feynman, 50–79 % Training, unter 50 % zurück zu Video und Warm-Up.
 - **Ehrliche Rückmeldung** ohne Tadel; kein hartes Tor.
-- **Recall ohne Konto:** läuft bis zum Abfragen, Eingabe gesperrt mit Hinweis auf die Anmeldung, statt „Auswerten“ „Recall abschließen“ (bisher nur im Player; Entscheidung 2026-12-07).
+- **Recall ohne Konto:** läuft bis zum Abfragen, Eingabe gesperrt mit Hinweis auf die Anmeldung, statt „Mit KI auswerten“ „Zum Abschluss“ (Entscheidung 2026-12-07, Beschriftung vereinheitlicht 2026-12-15).
 - **Gezielt Teilaufgaben wiederholen** (geprüft 2026-12-05, nicht umgesetzt): Nur in 48 von 145 Sammlungen hat Teilaufgabe *i* in jeder Aufgabe denselben Wortlaut bis auf Zahlen; 64 variieren den Wortlaut, 30 haben nur eine Teilaufgabe, 3 eine ungleiche Zahl. Verlässlich ginge es erst mit einer Kennung je Teilaufgabe aus dem Generator. Bis dahin „Noch eine Aufgabe“ (neue, vollständige Aufgabe).
 
 ## Modulabschluss (umgesetzt 2026-12-14)
@@ -153,7 +153,7 @@ Ersetzt das Abschluss-Popup (wirkte störend: milchiger Hintergrund, nur „OK�
 
 - **Ablauf:** Ist das Modul fertig, wird der Hauptknopf unten rechts zu „Zum Abschluss →“. Der Klick zeigt die Abschlussansicht in derselben Karte.
 - **Inhalt:** Ergebnis dieses Durchgangs; mit Konto die Modulquote mit Tendenz; „Wie geht es weiter?“ mit einer begründeten Empfehlung (Hauptknopf, höchstens eine Alternative); schlicht „Wiederholen“ und „Zur Übersicht“; „← Zurück“ zur Karte. Andere Module wählt man weiter über den Modulwähler der Kopfzeile.
-- **Ohne Konto:** nur das Ergebnis dieses Durchgangs, keine Tendenz. Recall und Feynman lassen sich ohne KI-Auswertung abschließen („Recall abschließen“, „Feynman abschließen“).
+- **Ohne Konto:** nur das Ergebnis dieses Durchgangs, keine Tendenz. Recall und Feynman lassen sich ohne KI-Auswertung abschließen (Hauptknopf „Zum Abschluss“).
 - **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
 - Empfehlungen bleiben **im selben Check**, außer beim Weitergehen zum nächsten Check (dort Einstieg über Video, sonst Warm-Up, sonst Training; nach dem letzten Check die Übersicht).
 

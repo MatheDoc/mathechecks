@@ -788,7 +788,7 @@ function renderCard(entry, aiAccess = null) {
         <div class="check-card__fuss">
           <span class="check-card__fuss-status" data-fy-status role="status"></span>
           ${evaluationBlocked ? `<template data-fy-gate>${renderAiEvaluationGateMarkup(aiAccess)}</template>` : ""}
-          <button class="knopf knopf--haupt" type="button" data-fy-run-evaluation>${evaluationBlocked ? "Feynman abschließen" : "Auswerten"}</button>
+          <button class="knopf knopf--haupt" type="button" data-fy-run-evaluation>${evaluationBlocked ? 'Zum Abschluss <span aria-hidden="true">→</span>' : "Mit KI auswerten"}</button>
         </div>
       </article>
     </section>
@@ -826,7 +826,7 @@ function initInteractiveFeynmanCards(root, cardEntries, lernbereich, aiAccess = 
     const runEvaluationButton = card.querySelector("[data-fy-run-evaluation]");
     const statusEl = card.querySelector("[data-fy-status]");
     const gateHtml = card.querySelector("template[data-fy-gate]")?.innerHTML || "";
-    // Ohne KI-Auswertung (kein Konto, Tageslimit): „Feynman abschließen“ führt ohne Wertung zum Abschluss.
+    // Ohne KI-Auswertung (kein Konto, Tageslimit): „Zum Abschluss“ führt ohne Wertung zum Abschluss.
     const blocked = Boolean(card.querySelector("template[data-fy-gate]"));
 
     // Ein Hinweis zur Zeit im Fuß; ohne KI-Zugang steht dort der Anmelde- bzw. Limit-Hinweis.

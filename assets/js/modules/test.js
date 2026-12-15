@@ -176,7 +176,6 @@ function estimateVisibleLength(text) {
 
 function renderCard(check) {
   const begriff = check.Schlagwort || `Check ${check.Nummer}`;
-  const ichKann = check?.["Ich kann"] || "";
   const checkId = getCheckId(check);
   const cardAnchorId = getCheckCardAnchorId(checkId);
   const checkNummer = formatCheckNumber(check?.Nummer);
@@ -200,9 +199,8 @@ function renderCard(check) {
         </div>
         <div class="check-card__body">
           <div class="lern-spalte">
-            <div data-test-stage="idle">
-              <p class="lern-kompetenz">${escapeHtml(ichKann.replace(/\.$/, ""))}</p>
-              <p class="lern-hinweis">Wähle je Frage eine Antwort und bestätige mit „Antworten“. Der Ring oben zeigt, wie viel Zeit für die Frage gedacht ist.</p>
+            <div class="lern-start" data-test-stage="idle">
+              <button class="knopf knopf--haupt" type="button" data-test-start>Start</button>
               <p class="test-load-error" data-test-load-error role="status"></p>
             </div>
             <div data-test-stage="run" hidden>
@@ -315,10 +313,12 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
       const labels = {
         idle: "Start",
         frage: "Antworten",
-        ausgewertet: last ? "Zur Auswertung" : "Nächste Frage",
+        ausgewertet: last ? "Auswerten" : "Nächste Frage",
         summary: "Neuer Durchlauf",
       };
       mainBtn.textContent = labels[mode] || "Start";
+      // Vor dem Start steht der Startknopf mittig in der Karte; der Fußknopf hält nur den Platz.
+      mainBtn.style.visibility = mode === "idle" ? "hidden" : "visible";
       mainBtn.disabled = mode === "frage" && !answersEl?.querySelector(".test-answer.is-gewaehlt");
     }
 
@@ -604,7 +604,7 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
 
     syncFuss();
 
-    // Ein Hauptknopf am selben Platz: Start → Antworten → Nächste Frage → … → Zur Auswertung → Neuer Durchlauf
+    // Startknopf mittig, danach ein Hauptknopf am selben Platz: Antworten → Nächste Frage → … → Auswerten → Zum Abschluss
     mainBtn?.addEventListener("click", () => {
       if (mode === "idle" || mode === "summary") {
         void startRun();
@@ -613,6 +613,14 @@ function initInteractiveTestCards(root, lernbereich, { contextKey = "free" } = {
       } else if (mode === "ausgewertet") {
         nextQuestion();
       }
+    });
+
+    const startBtn = card.querySelector("[data-test-start]");
+    startBtn?.addEventListener("click", async () => {
+      if (startBtn.disabled) return;
+      startBtn.disabled = true;
+      await startRun();
+      startBtn.disabled = false;
     });
 
     skipBtn?.addEventListener("click", () => {

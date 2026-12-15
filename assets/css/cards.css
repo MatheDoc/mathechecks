@@ -702,22 +702,15 @@ html.light .check-card[data-session-scope="outside"] {
     padding: 8px 0 4px;
 }
 
-.lern-kompetenz {
-    margin: 24px 0 0;
-    padding: 16px 20px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    font-size: 1.05rem;
-    font-style: italic;
-    line-height: 1.6;
-    color: var(--text);
+/* Startbildschirm (Test, Recall): nur der Startknopf, mittig in der Karte */
+.check-card__body:has(> .lern-spalte > .lern-start:not([hidden])) {
+    align-content: center;
 }
 
-.lern-hinweis {
-    margin: 14px 0 0;
-    font-size: .9rem;
-    line-height: 1.6;
-    color: var(--text-dim);
+.lern-start:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* Auftrag einer Phase (Recall): ruhige Überschrift statt Etikett */

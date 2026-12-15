@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261214-baum9' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/shared.css?v=20261215-start' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/calculator.css?v=20261214-menue2' | relative_url }}">
 <script>
 	// Rechner-Dock vor dem ersten Rendern reservieren, damit der Inhalt nicht springt.
@@ -76,7 +76,8 @@
 {% endfor %}
 <script>
 	(function () {
-		const measurementId = "{{ site.google_analytics_measurement_id | default: '' | escape }}";
+		// Analytics (und damit das Einwilligungsbanner) nur im Production-Build (GitHub Pages); lokal nie.
+		const measurementId = "{% if jekyll.environment == 'production' %}{{ site.google_analytics_measurement_id | default: '' | escape }}{% endif %}";
 		const consentStorageKey = 'mathechecks.analytics-consent.v1';
 		const analyticsState = window.MatheChecksAnalytics = window.MatheChecksAnalytics || {};
 
