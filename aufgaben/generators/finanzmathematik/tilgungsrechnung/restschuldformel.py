@@ -14,7 +14,6 @@ from aufgaben.generators.finanzmathematik.shared import (
     q_of,
     restschuld,
     rund2,
-    sample_darlehen,
     sample_zinssatz,
 )
 from aufgaben.generators.finanzmathematik.szenarien import szenario_folge
@@ -27,14 +26,14 @@ class RestschuldformelGenerator(TaskGenerator):
         rng = random.Random(seed)
         tasks: list[Task] = []
 
-        for sz in szenario_folge(rng, count):
+        for sz in szenario_folge(rng, count, darlehen_jahre=(12, 30)):
             # Letzte Annuität über die Restschuldformel: RK_{n-1} * q. Ihre Abweichung von A stammt aus der
             # Rundung von A auf Cent; Kandidaten mit Abweichung unter 5 Cent werden verworfen, damit die
             # Toleranz 0,02 nicht auch „keine Abweichung“ akzeptiert.
             while True:
-                k0 = sample_darlehen(rng, sz.stufe)
+                k0 = sz.darlehen(rng)
                 p = sample_zinssatz(rng)
-                n = rng.randint(8, 30)
+                n = sz.laufzeit(rng, 12, 30)
                 q = q_of(p)
                 a = rund2(annuitaet(k0, q, n))
                 diff = restschuld(k0, a, q, n - 1) * q - a

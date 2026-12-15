@@ -15,7 +15,6 @@ from aufgaben.generators.finanzmathematik.shared import (
     q_of,
     restschuld,
     rund2,
-    sample_darlehen,
     sample_zinssatz,
     schoen,
 )
@@ -28,7 +27,7 @@ class SondertilgungTilgungspauseGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-        for index, sz in enumerate(szenario_folge(rng, count)):
+        for index, sz in enumerate(szenario_folge(rng, count, darlehen_jahre=(7, 25))):
             pause = index % 2 == 1
             task = None
             while task is None:
@@ -37,9 +36,9 @@ class SondertilgungTilgungspauseGenerator(TaskGenerator):
         return tasks
 
     def _build(self, rng: random.Random, sz: Szenario, pause: bool) -> Task | None:
-        k0 = sample_darlehen(rng, sz.stufe)
+        k0 = sz.darlehen(rng)
         p = sample_zinssatz(rng)
-        n = rng.randint(8, 25)
+        n = sz.laufzeit(rng, 7, 25)
         k = rng.randint(3, n - 4)
         q = q_of(p)
         a = rund2(annuitaet(k0, q, n))

@@ -179,7 +179,7 @@ Ein Alpha verursacht beim Hersteller variable Kosten von 142 GE und wird für 5
 
 Wichtig ist die Unterscheidung zwischen Stück- und Gesamtgrößen: $\vec{k}_v$ und $\vec{db}$ gelten je ME und sind Vektoren. $K_v$, $DB$ und $G$ gelten für das ganze Produktionsprogramm und sind Zahlen. Die Fixkosten fallen unabhängig von der Menge an und gehören daher nicht in $\vec{k}_v$.
 
-**Rückwärts rechnen:** Manchmal ist eine Kennzahl vorgegeben und ein Preis oder Kostensatz gesucht, zum Beispiel: Welcher Preis für Alpha führt zu einem Gewinn von 150000 GE? Dann stellt man die Formel für die Kennzahl mit der Unbekannten auf und löst die Gleichung. Alle anderen Größen werden wie gewohnt berechnet. Ändert sich nur der Preis von Alpha, ändert sich der Gewinn um Preisänderung mal verkaufte Menge.
+**Rückwärts rechnen:** Manchmal ist eine Kennzahl vorgegeben und ein Preis oder Kostensatz gesucht, zum Beispiel: Welcher Preis für Alpha führt zu einem Gewinn von 150 000 GE? Dann stellt man die Formel für die Kennzahl mit der Unbekannten auf und löst die Gleichung. Alle anderen Größen werden wie gewohnt berechnet. Ändert sich nur der Preis von Alpha, ändert sich der Gewinn um Preisänderung mal verkaufte Menge.
 
 {% include check-anker.html nummer="4" %}
 

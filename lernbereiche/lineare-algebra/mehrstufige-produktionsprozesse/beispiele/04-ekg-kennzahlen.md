@@ -15,7 +15,7 @@ $$
 \vec{k}_Z = \begin{pmatrix} 10 & 15 & 5 \end{pmatrix}, \quad
 \vec{k}_E = \begin{pmatrix} 20 & 25 \end{pmatrix}, \quad
 \vec{p} = \begin{pmatrix} 500 & 800 \end{pmatrix}, \quad
-K_f = 10000
+K_f = 10\,000
 $$
 
 **Frage:** Berechne die variablen Stückkosten, die variablen Kosten, die Erlöse, den Deckungsbeitrag und den Gewinn.
@@ -35,13 +35,13 @@ $$
 Variable Kosten:
 
 $$
-K_v = \vec{k}_v \cdot \vec{m} = 142 \cdot 100 + 246 \cdot 200 = 63400
+K_v = \vec{k}_v \cdot \vec{m} = 142 \cdot 100 + 246 \cdot 200 = 63\,400
 $$
 
 Erlöse:
 
 $$
-E = \vec{p} \cdot \vec{m} = 500 \cdot 100 + 800 \cdot 200 = 210000
+E = \vec{p} \cdot \vec{m} = 500 \cdot 100 + 800 \cdot 200 = 210\,000
 $$
 
 Stückdeckungsbeitrag:
@@ -53,24 +53,24 @@ $$
 Deckungsbeitrag:
 
 $$
-DB = \vec{db} \cdot \vec{m} = 358 \cdot 100 + 554 \cdot 200 = 146600
+DB = \vec{db} \cdot \vec{m} = 358 \cdot 100 + 554 \cdot 200 = 146\,600
 $$
 
 Gewinn:
 
 $$
-G = DB - K_f = 146600 - 10000 = 136600
+G = DB - K_f = 146\,600 - 10\,000 = 136\,600
 $$
 
-**Frage:** Bei unverändertem Preis von E2 soll der Gewinn 150000 GE betragen. Bestimme den dafür nötigen Preis von E1.
+**Frage:** Bei unverändertem Preis von E2 soll der Gewinn 150 000 GE betragen. Bestimme den dafür nötigen Preis von E1.
 
 **Lösung:** Mit dem gesuchten Preis $p_1$ für E1 gilt
 
 $$
 \begin{align*}
 G &= p_1 \cdot 100 + 800 \cdot 200 - K_v - K_f \\
-150000 &= 100\,p_1 + 160000 - 63400 - 10000 \\
-150000 &= 100\,p_1 + 86600 \\
+150\,000 &= 100\,p_1 + 160\,000 - 63\,400 - 10\,000 \\
+150\,000 &= 100\,p_1 + 86\,600 \\
 p_1 &= 634
 \end{align*}
 $$

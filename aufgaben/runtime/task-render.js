@@ -1,6 +1,7 @@
 import { answerPartSolutions, answerToPreview, evaluateAnswerFields } from "./answers.js?v=20261212-matrix";
-import { renderVisual } from "./task-visuals.js?v=20261214-baum9";
+import { renderVisual } from "./task-visuals.js?v=20261215-zahlformat";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
+import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 const TASK_UI_STATE_PREFIX = "task-ui-state-v1::";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -208,7 +209,7 @@ function setFieldState(control, state) {
 function solutionLabel(solution) {
     if (!solution) return "";
     if (solution.none) return "existiert nicht";
-    return solution.text;
+    return gruppiereZahltext(solution.text);
 }
 
 // Lösungsschild am unteren Feldrand: die eigene Eingabe bleibt stehen.

@@ -68,7 +68,7 @@ karten:
       - typ: aufdecken
         frage: 'Mengen der Stufe mal Kosten je ME'
         knopf: 'Rechnung zeigen'
-        text: '<p><strong>Rohstoffe:</strong> $\vec{r}=RE\cdot\vec{m}$ ergibt $5500$, $2000$ und $3800$ ME. Je ME kosten sie $2$, $8$ und $3$ GE, zusammen $\vec{k}_R\cdot\vec{r}=38\,400$ GE.</p><p><strong>Zwischenprodukte:</strong> $\vec{z}=ZE\cdot\vec{m}$ ergibt $800$, $500$ und $500$ ME. Ihre Fertigung kostet $\vec{k}_Z\cdot\vec{z}=18\,000$ GE.</p><p><strong>Endprodukte:</strong> Die Mengen stehen in $\vec{m}$. Ihre Fertigung kostet $\vec{k}_E\cdot\vec{m}=7000$ GE.</p><p>Probe: Zusammen sind das $63\,400$ GE, also die variablen Kosten $K_v$.</p>'
+        text: '<p><strong>Rohstoffe:</strong> $\vec{r}=RE\cdot\vec{m}$ ergibt $5\,500$, $2\,000$ und $3\,800$ ME. Je ME kosten sie $2$, $8$ und $3$ GE, zusammen $\vec{k}_R\cdot\vec{r}=38\,400$ GE.</p><p><strong>Zwischenprodukte:</strong> $\vec{z}=ZE\cdot\vec{m}$ ergibt $800$, $500$ und $500$ ME. Ihre Fertigung kostet $\vec{k}_Z\cdot\vec{z}=18\,000$ GE.</p><p><strong>Endprodukte:</strong> Die Mengen stehen in $\vec{m}$. Ihre Fertigung kostet $\vec{k}_E\cdot\vec{m}=7\,000$ GE.</p><p>Probe: Zusammen sind das $63\,400$ GE, also die variablen Kosten $K_v$.</p>'
 
   - phase: vormachen
     titel: 'Rückwärts: Preis für einen Gewinn'
@@ -124,4 +124,4 @@ karten:
         felder:
           - { label: '$G=$', loesung: 600, einheit: 'GE' }
         hinweis: 'Die Stückdeckungsbeiträge sind $\vec{p}-\vec{k}_v$, also $30$ und $40$ GE. Dann $DB=30\cdot 10+40\cdot 20$ und die Fixkosten abziehen.'
-        danach: '<p>$DB=1100$ GE, also $G=1100-500=600$ GE.</p>'
+        danach: '<p>$DB=1\,100$ GE, also $G=1\,100-500=600$ GE.</p>'

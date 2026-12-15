@@ -17,7 +17,7 @@
     "fragen": [
       "Bestimme die lineare Regressionsfunktion.",
       "Prognostiziere mit dem Modell die Verkaufszahl im Jahr $ t = 6 $.",
-      "In welchem Jahr $ t $ werden nach dem Modell erstmals 1360 E-Bikes verkauft?"
+      "In welchem Jahr $ t $ werden nach dem Modell erstmals 1 360 E-Bikes verkauft?"
     ],
     "antworten": [
       "$ V(t) = ${1:NUMERICAL:=90,00:0,01}$ \\,t + ${1:NUMERICAL:=550,00:0,01}",
@@ -169,11 +169,11 @@
     ]
   },
   {
-    "einleitung": "Ein Hersteller kalkuliert die Kosten quadratischer Werbetafeln: Materialkosten wachsen mit der Fläche, Rahmenkosten mit dem Umfang ($ x $: Kantenlänge in m, Kosten in €):<table class=\"TabelleEinleitung\">\n    <tr><td>Kante $ x $ (m)</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td></tr>\n    <tr><td>Kosten (€)</td><td>$ 150 $</td><td>$ 365 $</td><td>$ 770 $</td><td>$ 1265 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ K(x) = a x^2 + b x + c $ modelliert werden.",
+    "einleitung": "Ein Hersteller kalkuliert die Kosten quadratischer Werbetafeln: Materialkosten wachsen mit der Fläche, Rahmenkosten mit dem Umfang ($ x $: Kantenlänge in m, Kosten in €):<table class=\"TabelleEinleitung\">\n    <tr><td>Kante $ x $ (m)</td><td>$ 1 $</td><td>$ 2 $</td><td>$ 3 $</td><td>$ 4 $</td></tr>\n    <tr><td>Kosten (€)</td><td>$ 150 $</td><td>$ 365 $</td><td>$ 770 $</td><td>$ 1\\,265 $</td></tr>\n</table>Die Daten sollen durch eine quadratische Regressionsfunktion mit dem Ansatz $ K(x) = a x^2 + b x + c $ modelliert werden.",
     "fragen": [
       "Bestimme die quadratische Regressionsfunktion.",
       "Berechne mit dem Modell die Kosten (in €) einer Tafel mit Kantenlänge 7 m.",
-      "Welche Kantenlänge (in m) hat nach dem Modell eine Tafel, die 4730 € kostet?"
+      "Welche Kantenlänge (in m) hat nach dem Modell eine Tafel, die 4 730 € kostet?"
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=70,00:0,01}$ \\,x^2 + ${1:NUMERICAL:=25,00:0,01}$ \\,x + ${1:NUMERICAL:=50,00:0,01}",

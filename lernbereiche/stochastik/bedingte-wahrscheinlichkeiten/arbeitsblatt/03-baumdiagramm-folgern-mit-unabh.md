@@ -172,15 +172,11 @@ c) $P_A(B)=0{,}5$ und $P_{\overline{A}}(B)=0{,}25$, also sind $A$ und $B$ stocha
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Löse die Aufgabe. Gib bei berechneten Werten den Rechenweg an.
-
 <div data-ab-training="8" data-raum="1,1,1,1,1,2,2" data-titel="Aufgabe 4"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
-
-Löse die Aufgabe. Gib bei berechneten Werten den Rechenweg an.
 
 <div data-ab-training="6" data-raum="1,1,1,1,1,2,2" data-titel="Aufgabe 5"></div>
 </section>

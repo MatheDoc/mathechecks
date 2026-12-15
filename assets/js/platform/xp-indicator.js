@@ -4,6 +4,7 @@ import {
   XP_AWARDED_EVENT,
   getUserXpSummary,
 } from "./progress-client.js?v=20261214-abschluss";
+import { zahlDe } from "../utils/zahlformat.js";
 
 const TYPE_LABELS = {
   feynman: "Feynman",
@@ -59,11 +60,11 @@ function writeCache(entry) {
 }
 
 function formatInt(value) {
-  return Math.round(Number(value) || 0).toLocaleString("de-DE");
+  return zahlDe(Math.round(Number(value) || 0));
 }
 
 function formatFactor(value) {
-  return `×${Number(value).toLocaleString("de-DE", { maximumFractionDigits: 2 })}`;
+  return `×${zahlDe(Number(value), { maximumFractionDigits: 2 })}`;
 }
 
 function escapeHtml(value) {

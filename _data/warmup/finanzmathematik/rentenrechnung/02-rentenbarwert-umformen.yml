@@ -52,7 +52,7 @@ karten:
         - { id: n, text: '$n$ gesucht', gleichung: 'mit Nenner malnehmen, Klammer auflösen, $q^n$ zusammenfassen, Logarithmus' }
     schritte:
       - typ: auswahl
-        frage: '<strong>a) Barwert gesucht:</strong> nachschüssige Rente mit $r=6\,000$ €, $p=4\,\%$, $n=12$. Eingesetzt: $$R_0=\frac{6\,000\cdot(1{,}04^{12}-1)}{1{,}04^{12}\cdot 0{,}04}$$ Nach $6000\cdot$ folgt der Rest. Wie tippst du ihn in den Taschenrechner?'
+        frage: '<strong>a) Barwert gesucht:</strong> nachschüssige Rente mit $r=6\,000$ €, $p=4\,\%$, $n=12$. Eingesetzt: $$R_0=\frac{6\,000\cdot(1{,}04^{12}-1)}{1{,}04^{12}\cdot 0{,}04}$$ Nach $6\,000\cdot$ folgt der Rest. Wie tippst du ihn in den Taschenrechner?'
         optionen:
           - '$(1{,}04^{12}-1):(1{,}04^{12}\cdot 0{,}04)$'
           - '$(1{,}04^{12}-1):1{,}04^{12}\cdot 0{,}04$'

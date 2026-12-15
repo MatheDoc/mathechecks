@@ -172,15 +172,11 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Schreibe den vollständigen Rechenweg auf.
-
 <div data-ab-training="11" data-raum="0,4" data-titel="Aufgabe 4"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
-
-Schreibe den vollständigen Rechenweg auf.
 
 <div data-ab-training="15" data-raum="0,6" data-titel="Aufgabe 5"></div>
 </section>

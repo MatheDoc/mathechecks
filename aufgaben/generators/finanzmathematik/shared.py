@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 
 from aufgaben.core.latex import fmt
+from aufgaben.core.typografie import zahl_de
 from aufgaben.core.tolerances import finanz_geld_tolerance as finanz_geld_tolerance_for
 
 NBSP = "\u00a0"
@@ -49,12 +50,11 @@ def runde_auf(value: float, step: float) -> float:
 
 
 def _de_zahl(value: float, decimals: int) -> str:
-    text = f"{value:,.{decimals}f}"
-    return text.replace(",", "X").replace(".", ",").replace("X", ".")
+    return zahl_de(value, decimals)
 
 
 def geld(value: float, cents: bool | None = None) -> str:
-    """Betrag im Fließtext, z. B. '12.500 €' oder '12.345,67 €'."""
+    """Betrag im Fließtext, z. B. '12 500 €' oder '12 345,67 €' (geschützte Leerzeichen)."""
     v = rund2(value)
     if cents is None:
         cents = abs(v - round(v)) > 1e-9

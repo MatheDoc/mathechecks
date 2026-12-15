@@ -20,6 +20,7 @@ import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks
 import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261214-abschluss";
 import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
+import { zahlDe } from "../utils/zahlformat.js";
 
 const JUMP_NAV_ID = "warmup-jump-nav";
 
@@ -58,7 +59,7 @@ function parseNumber(raw) {
 }
 
 function formatNumber(value) {
-  return Number(value).toLocaleString("de-DE", { maximumFractionDigits: 4 });
+  return zahlDe(Number(value), { maximumFractionDigits: 4 });
 }
 
 async function typeset(node, retries = 20) {

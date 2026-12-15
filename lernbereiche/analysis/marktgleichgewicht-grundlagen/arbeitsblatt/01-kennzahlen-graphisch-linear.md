@@ -109,15 +109,13 @@ Das Diagramm zeigt die Graphen von $p_N$ und $p_A$ für den Helmmarkt. Vervollst
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 - Sättigungsmenge: $p_N$ schneidet die $x$-Achse bei 3 000, die Sättigungsmenge beträgt 3 000 Helme.
 - Mindestangebotspreis: $p_A$ schneidet die $y$-Achse bei 40, der Mindestangebotspreis beträgt 40 €.
-- Gleichgewichtspunkt $(2000\mid 120)$: $x_G=2000$ Helme, $p_G=120$ €.
-- Umsatz: Rechteck mit den Ecken $(0\mid 0)$ und $(2000\mid 120)$; $U_G=2000\cdot 120=240\,000$ €.
+- Gleichgewichtspunkt $(2\,000\mid 120)$: $x_G=2\,000$ Helme, $p_G=120$ €.
+- Umsatz: Rechteck mit den Ecken $(0\mid 0)$ und $(2\,000\mid 120)$; $U_G=2\,000\cdot 120=240\,000$ €.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
-
-Lies die Werte im Diagramm ab und gib sie mit Einheit an.
 
 <div data-ab-training="auto" data-titel="Aufgabe 3"></div>
 </section>

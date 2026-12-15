@@ -34,7 +34,7 @@ karten:
       - typ: aufdecken
         frage: 'Was steht am Ende eines Pfades?'
         knopf: 'Erklärung zeigen'
-        text: '<p>Stell dir $1000$ Kunden vor: $700$ kommen morgens, und $60\,\%$ davon, also $420$, kaufen Brötchen. Das sind $420$ von $1000$:</p>$$⑦=0{,}7\cdot 0{,}6=0{,}42$$<p>Am Pfadende steht ein Anteil vom Anteil. Er bezieht sich auf <strong>alle</strong> Kunden.</p>'
+        text: '<p>Stell dir $1\,000$ Kunden vor: $700$ kommen morgens, und $60\,\%$ davon, also $420$, kaufen Brötchen. Das sind $420$ von $1\,000$:</p>$$⑦=0{,}7\cdot 0{,}6=0{,}42$$<p>Am Pfadende steht ein Anteil vom Anteil. Er bezieht sich auf <strong>alle</strong> Kunden.</p>'
         zeige: { slots: [7] }
         danach: '<p><strong>Merke:</strong></p><ul><li>An jedem Knoten ergeben die Äste zusammen $1$.</li><li>Pfadmultiplikationsregel: Die Pfadendwahrscheinlichkeit ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.</li></ul>'
 

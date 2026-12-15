@@ -129,7 +129,7 @@ karten:
         frage: '$K_0=4\,000$ €, $p=3{,}5\,\%$, $n=5$. Gesucht: $K_n$ (Betrag ohne Tausenderpunkt eintragen).'
         felder:
           - { label: '$K_5=$', loesung: 4750.75, toleranz: 1, einheit: '€' }
-        hinweis: 'Einsetzen und ausrechnen: $K_5=4000\cdot 1{,}035^5$. Ergebnis ohne Tausenderpunkt, z. B. 1234,56.'
+        hinweis: 'Einsetzen und ausrechnen: $K_5=4\,000\cdot 1{,}035^5$. Ergebnis ohne Tausenderpunkt, z. B. 1234,56.'
       - typ: auswahl
         frage: '$K_n=6\,000$ €, $p=4\,\%$, $n=7$. Gesucht: $K_0$. Welcher Ansatz führt zum Ziel?'
         optionen:
@@ -142,7 +142,7 @@ karten:
         frage: 'Jetzt ausrechnen.'
         felder:
           - { label: '$K_0=$', loesung: 4559.51, toleranz: 1, einheit: '€' }
-        hinweis: 'Rechne $6000:1{,}04^7$. Probe: Das Ergebnis muss kleiner als $6\,000$ € sein.'
+        hinweis: 'Rechne $6\,000:1{,}04^7$. Probe: Das Ergebnis muss kleiner als $6\,000$ € sein.'
 
   - phase: mitmachen
     titel: 'Neue Zahlen: Zinssatz'

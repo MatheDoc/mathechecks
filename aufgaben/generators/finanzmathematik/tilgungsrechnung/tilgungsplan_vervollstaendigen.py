@@ -15,7 +15,6 @@ from aufgaben.generators.finanzmathematik.shared import (
     prozent,
     q_of,
     rund2,
-    sample_darlehen,
     sample_zinssatz,
     tilgungsplan,
     tilgungsplan_visual,
@@ -37,10 +36,10 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
         rng = random.Random(seed)
         tasks: list[Task] = []
 
-        for index, sz in enumerate(szenario_folge(rng, count)):
-            k0 = sample_darlehen(rng, sz.stufe)
+        for index, sz in enumerate(szenario_folge(rng, count, darlehen_jahre=(5, 20))):
+            k0 = sz.darlehen(rng)
             p = sample_zinssatz(rng)
-            n = rng.randint(6, 20)
+            n = sz.laufzeit(rng, 5, 20)
             a = rund2(annuitaet(k0, q_of(p), n))
             plan = tilgungsplan(k0, p, a, n)
             k = rng.randint(2, n - 2)

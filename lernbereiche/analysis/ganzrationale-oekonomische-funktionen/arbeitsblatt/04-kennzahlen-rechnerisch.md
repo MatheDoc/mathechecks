@@ -246,15 +246,11 @@ b) $E'(x)=0$ lösen: $E(x)=(-5x+90)\cdot x=-5x^2+90x$, $E'(x)=-10x+90=0 \Rightar
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-Löse die Aufgabe mit vollständigem Rechenweg.
-
 <div data-ab-training="4" data-raum="3,3,4,2,1,2" data-titel="Aufgabe 5"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
-
-Löse die Aufgabe mit vollständigem Rechenweg.
 
 <div data-ab-training="13" data-raum="3,3,4,2,3,2" data-titel="Aufgabe 6"></div>
 </section>

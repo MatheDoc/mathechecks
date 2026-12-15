@@ -101,7 +101,7 @@ karten:
         paare:
           - { links: '„Welcher Betrag muss zusätzlich heute einmalig angelegt werden?“', rechts: '$K_0$ gesucht' }
           - { links: '„Welcher Betrag muss zusätzlich jährlich eingezahlt werden?“', rechts: '$r$ gesucht' }
-          - { links: '„Nach 7 Jahren soll noch ein Restbetrag von 60.000 € vorhanden sein.“', rechts: '$E_n$ gegeben' }
+          - { links: '„Nach 7 Jahren soll noch ein Restbetrag von 60 000 € vorhanden sein.“', rechts: '$E_n$ gegeben' }
           - { links: '„Welcher Betrag ist danach noch vorhanden?“', rechts: '$E_n$ gesucht' }
           - { links: '„Nach wie vielen Jahren ist das Kapital aufgebraucht?“', rechts: '$n$ gesucht, $E_n=0$' }
         danach: '<p>„heute“ gehört zu $K_0$, „am Ende“, „danach“ oder „Restbetrag“ zu $E_n$.</p>'

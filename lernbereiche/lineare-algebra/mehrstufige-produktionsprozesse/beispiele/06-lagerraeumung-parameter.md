@@ -30,21 +30,21 @@ $$
 
 Probe: $t = 12 \in [0;\,15]$ ✓, dann ist $m_3 = 6$ und $m_4 = 12$.
 
-**Frage:** Bestimme $t$ so, dass die variablen Kosten 2020 GE betragen.
+**Frage:** Bestimme $t$ so, dass die variablen Kosten 2 020 GE betragen.
 
 **Lösung:** Zuerst die variablen Kosten in Abhängigkeit von $t$:
 
 $$
 \begin{align*}
 K_v &= 10(50 + 2t) + 15(80 - 3t) + 20(30 - 2t) + 30t \\
-&= 2300 - 35t
+&= 2\,300 - 35t
 \end{align*}
 $$
 
 Damit:
 
 $$
-2300 - 35t = 2020 \quad\Rightarrow\quad 35t = 280 \quad\Rightarrow\quad t = 8
+2\,300 - 35t = 2\,020 \quad\Rightarrow\quad 35t = 280 \quad\Rightarrow\quad t = 8
 $$
 
 Probe: $t = 8 \in [0;\,15]$ ✓

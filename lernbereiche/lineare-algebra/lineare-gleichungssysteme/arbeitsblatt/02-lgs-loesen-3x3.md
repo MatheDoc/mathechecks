@@ -167,15 +167,13 @@ Probe: $2-1+6=7$, $\ 4-3+3=4$, $\ 6-1+12=17$.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Schreibe den vollständigen Rechenweg auf.
-
 <div data-ab-training="6" data-raum="12" data-titel="Aufgabe 3"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Schreibe den vollständigen Rechenweg auf. Hier steht vor $x_1$ in der ersten Gleichung keine $1$. Damit keine Brüche entstehen, darfst du auch die Zeile, die du umformst, mit einer Zahl multiplizieren, z. B. $2\cdot II-3\cdot I$.
+Hier steht vor $x_1$ in der ersten Gleichung keine $1$. Damit keine Brüche entstehen, darfst du auch die Zeile, die du umformst, mit einer Zahl multiplizieren, z. B. $2\cdot II-3\cdot I$.
 
 <div data-ab-training="5" data-raum="12" data-titel="Aufgabe 4"></div>
 </section>

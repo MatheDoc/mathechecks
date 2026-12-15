@@ -91,7 +91,7 @@ karten:
         - { id: e, text: 'Erwartungswert', gleichung: '$E(X)=-0{,}5+2{,}4+7{,}2=9{,}1$' }
         - { id: var, text: 'Varianz', gleichung: '$19{,}881+0{,}363+5{,}046=25{,}29$' }
         - { id: sd, text: 'Standardabweichung', gleichung: '$\sigma=\sqrt{25{,}29}\approx 5{,}03$' }
-        - { id: n, text: '2 000 Bestellungen', gleichung: '$2\,000\cdot 9{,}1=18\,200$' }
+        - { id: n, text: '2 000 Bestellungen', gleichung: '$2\,000\cdot 9{,}1=18\,200$' }
     schritte:
       - typ: auswahl
         frage: 'Welcher Ansatz liefert den Erwartungswert?'

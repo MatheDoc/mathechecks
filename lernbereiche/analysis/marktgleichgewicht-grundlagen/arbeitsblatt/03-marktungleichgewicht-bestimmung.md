@@ -14,7 +14,7 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-grundlagen/arbeitsblatt/03-
 <div class="ab-szenario" markdown="1">
 {% include_relative 00-szenario.md %}
 
-**Zur Kontrolle:** Im Marktgleichgewicht werden $x_G=2000$ Helme zum Gleichgewichtspreis $p_G=120$ € verkauft.
+**Zur Kontrolle:** Im Marktgleichgewicht werden $x_G=2\,000$ Helme zum Gleichgewichtspreis $p_G=120$ € verkauft.
 </div>
 
 <section class="ab-aufgabe" markdown="1">
@@ -112,9 +112,9 @@ $$
 Es liegt ein <span class="ab-luecke" style="min-width:45mm"></span> von <span class="ab-luecke"></span> Helmen vor.
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-$-0{,}12x=-270$, also $x_N=2250$. $\quad 0{,}04x=50$, also $x_A=1250$.
+$-0{,}12x=-270$, also $x_N=2\,250$. $\quad 0{,}04x=50$, also $x_A=1\,250$.
 
-Es liegt ein Nachfrageüberschuss von $x_N-x_A=2250-1250=1000$ Helmen vor.
+Es liegt ein Nachfrageüberschuss von $x_N-x_A=2\,250-1\,250=1\,000$ Helmen vor.
 </div>
 </section>
 
@@ -149,16 +149,14 @@ Jetzt wird ein Preis über dem Gleichgewichtspreis festgelegt, z. B. für Agrar
 
 <div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
 1. Waagerechte Gerade auf der Höhe $p=180$.
-2. $x_N=1500$, $x_A=3500$. Es liegt ein Angebotsüberschuss von $3500-1500=2000$ Helmen vor.
-3. Beim Gleichgewichtspreis $p_G=120$ €: Dort schneiden sich die beiden Geraden, angebotene und nachgefragte Menge sind gleich ($x_G=2000$).
+2. $x_N=1\,500$, $x_A=3\,500$. Es liegt ein Angebotsüberschuss von $3\,500-1\,500=2\,000$ Helmen vor.
+3. Beim Gleichgewichtspreis $p_G=120$ €: Dort schneiden sich die beiden Geraden, angebotene und nachgefragte Menge sind gleich ($x_G=2\,000$).
 </div>
 </section>
 
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
-
-Löse die Aufgabe mit vollständigem Rechenweg.
 
 <div data-ab-training="auto" data-raum="0,6" data-titel="Aufgabe 5"></div>
 </section>
@@ -179,7 +177,7 @@ Für den Helmmarkt wird ein Preis von $P=400$ € festgelegt. Bestimme die nach
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
 $-0{,}12x+360=400$ liefert $x\approx -333{,}33$. Eine negative Menge ist nicht sinnvoll: Der Preis liegt über dem Höchstpreis von $360$ €, niemand kauft, also $x_N=0$.
 
-$0{,}04x+40=400$ liefert $x_A=9000$. Es liegt ein Angebotsüberschuss von $9000$ Helmen vor.
+$0{,}04x+40=400$ liefert $x_A=9\,000$. Es liegt ein Angebotsüberschuss von $9\,000$ Helmen vor.
 </div>
 </section>
 

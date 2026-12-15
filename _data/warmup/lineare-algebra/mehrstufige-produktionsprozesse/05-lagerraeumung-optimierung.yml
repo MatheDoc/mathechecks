@@ -57,13 +57,13 @@ karten:
       xAchse: 't'
       yAchse: 'GE'
       punkte:
-        - { id: links, x: 0, y: 2300, label: '2300 GE', ax: 46, ay: -18 }
-        - { id: rechts, x: 15, y: 1775, label: '1775 GE', hilfslinie: true, ax: -6, ay: -30 }
+        - { id: links, x: 0, y: 2300, label: '2 300 GE', ax: 46, ay: -18 }
+        - { id: rechts, x: 15, y: 1775, label: '1 775 GE', hilfslinie: true, ax: -6, ay: -30 }
     schritte:
       - typ: aufdecken
         frage: 'Kosten als Funktion von $t$'
         knopf: 'Aufstellen'
-        text: '<p>Stückkosten mal Menge, für jedes der vier Endprodukte:</p>$$\begin{align*}10\cdot(50+2t)&=500+20t\\15\cdot(80-3t)&=1200-45t\\20\cdot(30-2t)&=600-40t\\30\cdot t&=30t\end{align*}$$<p>Die Summe ist $K_v(t)=2300-35t$. Jede Kennzahl hat diese Form $a+bt$, ihr Graph ist eine Gerade.</p>'
+        text: '<p>Stückkosten mal Menge, für jedes der vier Endprodukte:</p>$$\begin{align*}10\cdot(50+2t)&=500+20t\\15\cdot(80-3t)&=1\,200-45t\\20\cdot(30-2t)&=600-40t\\30\cdot t&=30t\end{align*}$$<p>Die Summe ist $K_v(t)=2\,300-35t$. Jede Kennzahl hat diese Form $a+bt$, ihr Graph ist eine Gerade.</p>'
       - typ: auswahl
         frage: 'Schau dir die Gerade im Bereich $[0;\,15]$ an. Für welches $t$ sind die Kosten am kleinsten?'
         optionen:
@@ -73,7 +73,7 @@ karten:
         mischen: false
         korrekt: 2
         hinweis: 'Der Vorfaktor von $t$ ist negativ: Mit jedem Schritt nach rechts sinken die Kosten um $35$ GE.'
-        danach: '<p>Am rechten Rand ist $K_v(15)=1775$ GE.</p><p><strong>Merke:</strong> Eine Kennzahl $a+bt$ hat ihr Optimum am Rand. Bei $b>0$ liegt das Maximum rechts und das Minimum links, bei $b&lt;0$ umgekehrt.</p>'
+        danach: '<p>Am rechten Rand ist $K_v(15)=1\,775$ GE.</p><p><strong>Merke:</strong> Eine Kennzahl $a+bt$ hat ihr Optimum am Rand. Bei $b>0$ liegt das Maximum rechts und das Minimum links, bei $b&lt;0$ umgekehrt.</p>'
         zeige: { punkte: [links, rechts] }
       - typ: aufdecken
         frage: 'Dasselbe gilt für einzelne Mengen'
@@ -93,7 +93,7 @@ karten:
           - { label: '$t_{max}=$', loesung: 12 }
         hinweis: 'Obere Grenzen liefern $40-2t\ge 0$ und $36-3t\ge 0$, also $t\le 20$ und $t\le 12$. Die kleinere zählt.'
       - typ: auswahl
-        frage: 'Der Erlös ist $E(t)=1120-19t$. Für welches $t$ ist er maximal?'
+        frage: 'Der Erlös ist $E(t)=1\,120-19t$. Für welches $t$ ist er maximal?'
         optionen:
           - '$t=0$'
           - '$t=6$'
@@ -101,7 +101,7 @@ karten:
         mischen: false
         korrekt: 0
         hinweis: 'Der Vorfaktor von $t$ ist negativ: Der Erlös sinkt, wenn $t$ wächst.'
-        danach: '<p>Der maximale Erlös ist $E(0)=1120$ GE. Das Optimum liegt nicht immer am rechten Rand.</p>'
+        danach: '<p>Der maximale Erlös ist $E(0)=1\,120$ GE. Das Optimum liegt nicht immer am rechten Rand.</p>'
       - typ: eingabe
         frage: 'Bestimme die minimalen variablen Kosten.'
         felder:

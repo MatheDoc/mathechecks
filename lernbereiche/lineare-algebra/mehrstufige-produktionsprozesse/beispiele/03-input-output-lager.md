@@ -21,32 +21,32 @@ $$
 \vec{r} &= RE \cdot \vec{m} \\
 &= \begin{pmatrix} 13 & 21 \\ 4 & 8 \\ 8 & 15 \end{pmatrix} \cdot \begin{pmatrix} 100 \\ 200 \end{pmatrix} \\
 &= \begin{pmatrix} 13 \cdot 100 + 21 \cdot 200 \\ 4 \cdot 100 + 8 \cdot 200 \\ 8 \cdot 100 + 15 \cdot 200 \end{pmatrix}
-= \begin{pmatrix} 5500 \\ 2000 \\ 3800 \end{pmatrix}
+= \begin{pmatrix} 5\,500 \\ 2\,000 \\ 3\,800 \end{pmatrix}
 \end{align*}
 $$
 
-Es werden **5500 ME R1**, **2000 ME R2** und **3800 ME R3** benötigt.
+Es werden **5 500 ME R1**, **2 000 ME R2** und **3 800 ME R3** benötigt.
 
-**Frage:** Im Lager liegen 2000 ME R1, 800 ME R2 und 900 ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimme die herstellbaren Zwischenprodukte.
+**Frage:** Im Lager liegen 2 000 ME R1, 800 ME R2 und 900 ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden. Bestimme die herstellbaren Zwischenprodukte.
 
 **Lösung:** Gesucht ist $\vec{z}$ mit $RZ \cdot \vec{z} = \vec{r}$. Da $RZ$ quadratisch und invertierbar ist:
 
 $$
 \begin{align*}
 \vec{z} &= RZ^{-1} \cdot \vec{r} \\
-&= \begin{pmatrix} 5 & 2 & 1 \\ 0 & 4 & 0 \\ 1 & 0 & 6 \end{pmatrix}^{-1} \cdot \begin{pmatrix} 2000 \\ 800 \\ 900 \end{pmatrix}
+&= \begin{pmatrix} 5 & 2 & 1 \\ 0 & 4 & 0 \\ 1 & 0 & 6 \end{pmatrix}^{-1} \cdot \begin{pmatrix} 2\,000 \\ 800 \\ 900 \end{pmatrix}
 = \begin{pmatrix} 300 \\ 200 \\ 100 \end{pmatrix}
 \end{align*}
 $$
 
 Es können **300 ME Z1**, **200 ME Z2** und **100 ME Z3** hergestellt werden.
 
-**Frage:** Für den Auftrag über 100 ME E1 und 200 ME E2 liegen 6000 ME R1, 1800 ME R2 und 3800 ME R3 im Lager. Bestimme die Nachbestellmengen.
+**Frage:** Für den Auftrag über 100 ME E1 und 200 ME E2 liegen 6 000 ME R1, 1 800 ME R2 und 3 800 ME R3 im Lager. Bestimme die Nachbestellmengen.
 
 **Lösung:** Lagerbestand minus Bedarf (Bedarf aus der ersten Frage):
 
 $$
-\begin{pmatrix} 6000 \\ 1800 \\ 3800 \end{pmatrix} - \begin{pmatrix} 5500 \\ 2000 \\ 3800 \end{pmatrix} = \begin{pmatrix} 500 \\ -200 \\ 0 \end{pmatrix}
+\begin{pmatrix} 6\,000 \\ 1\,800 \\ 3\,800 \end{pmatrix} - \begin{pmatrix} 5\,500 \\ 2\,000 \\ 3\,800 \end{pmatrix} = \begin{pmatrix} 500 \\ -200 \\ 0 \end{pmatrix}
 $$
 
 Nur die negative Komponente fehlt: Es müssen **200 ME R2** nachbestellt werden; R1 und R3 reichen.
@@ -68,12 +68,12 @@ $$
 Jeder Rohstoff begrenzt $x$:
 
 $$
-55x \leq 6000 \;\Rightarrow\; x \leq 109{,}1, \qquad 20x \leq 1800 \;\Rightarrow\; x \leq 90, \qquad 38x \leq 3800 \;\Rightarrow\; x \leq 100
+55x \leq 6\,000 \;\Rightarrow\; x \leq 109{,}1, \qquad 20x \leq 1\,800 \;\Rightarrow\; x \leq 90, \qquad 38x \leq 3\,800 \;\Rightarrow\; x \leq 100
 $$
 
 Der Engpass ist R2, also $x = 90$. Es können höchstens **90 ME E1** und **180 ME E2** hergestellt werden.
 
-**Frage:** Von Z1 sind noch 1600 ME vorrätig, die vollständig verbraucht werden sollen; Z2 und Z3 werden passend hergestellt. E1 und E2 sollen im Verhältnis $1:1$ produziert werden. Bestimme die Endproduktmengen.
+**Frage:** Von Z1 sind noch 1 600 ME vorrätig, die vollständig verbraucht werden sollen; Z2 und Z3 werden passend hergestellt. E1 und E2 sollen im Verhältnis $1:1$ produziert werden. Bestimme die Endproduktmengen.
 
 **Lösung:** Ansatz
 
@@ -84,7 +84,7 @@ $$
 Nur die Z1-Zeile von $ZE$ liefert eine Bedingung:
 
 $$
-2x + 3x = 1600 \quad\Rightarrow\quad x = 320
+2x + 3x = 1\,600 \quad\Rightarrow\quad x = 320
 $$
 
 Es werden **320 ME E1** und **320 ME E2** produziert.

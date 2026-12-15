@@ -25,10 +25,28 @@ class Szenario:
     kauf_akk: str
     intro_anlage: str
     intro_darlehen: str
+    # Plausibler Rahmen für ein Darlehen zum Zweck ``zweck_darlehen``: Betrag (von, bis, Schritt) und Laufzeit
+    # in Jahren (von, bis). Tilgungsgeneratoren ziehen nur innerhalb dieser Grenzen (kein Kleinwagen über 20 Jahre).
+    darlehen_betrag: tuple[int, int, int]
+    darlehen_jahre: tuple[int, int]
 
     @property
     def stufe(self) -> Stufe:
         return STUFEN[self.stufe_name]
+
+    def darlehen(self, rng: random.Random) -> float:
+        lo, hi, step = self.darlehen_betrag
+        return float(rng.randrange(lo, hi + step, step))
+
+    def passt_laufzeit(self, lo: int, hi: int) -> bool:
+        return max(lo, self.darlehen_jahre[0]) <= min(hi, self.darlehen_jahre[1])
+
+    def laufzeit(self, rng: random.Random, lo: int, hi: int) -> int:
+        """Darlehenslaufzeit im Schnitt aus dem Bedarf des Generators (lo, hi) und dem plausiblen Rahmen."""
+        von, bis = max(lo, self.darlehen_jahre[0]), min(hi, self.darlehen_jahre[1])
+        if von > bis:
+            raise ValueError(f"{self.subjekt}: keine Laufzeit in {lo}–{hi} plausibel")
+        return rng.randint(von, bis)
 
     @property
     def subjekt_im_satz(self) -> str:
@@ -64,6 +82,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="ein E-Bike mit Zubehör",
         intro_anlage="Familie Berger möchte für ein Auslandsjahr der Tochter Geld zurücklegen und lässt sich bei der Bank verschiedene Sparmöglichkeiten erklären.",
         intro_darlehen="Familie Berger benötigt für die Anschaffung eines Kleinwagens ein Darlehen und vergleicht die Konditionen ihrer Hausbank.",
+        darlehen_betrag=(8_000, 20_000, 1_000),
+        darlehen_jahre=(3, 8),
     ),
     Szenario(
         subjekt="Herr Nowak",
@@ -75,6 +95,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="einen gebrauchten Kleinwagen",
         intro_anlage="Herr Nowak möchte seine Weiterbildung zum Meister aus eigenen Ersparnissen finanzieren und überlegt, wie er sein Geld am besten anlegt.",
         intro_darlehen="Herr Nowak plant den Kauf einer neuen Einbauküche und möchte dafür ein Darlehen aufnehmen.",
+        darlehen_betrag=(6_000, 20_000, 1_000),
+        darlehen_jahre=(3, 10),
     ),
     Szenario(
         subjekt="Frau Lindqvist",
@@ -86,6 +108,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="ein gebrauchtes Motorrad",
         intro_anlage="Frau Lindqvist spart für eine Weltreise nach dem Studium und rechnet verschiedene Anlagevarianten durch.",
         intro_darlehen="Frau Lindqvist richtet ihre erste eigene Wohnung ein und prüft, welches Darlehen dafür infrage kommt.",
+        darlehen_betrag=(5_000, 12_000, 1_000),
+        darlehen_jahre=(3, 8),
     ),
     Szenario(
         subjekt="Der Sportverein Blau-Weiß Hartmannsdorf",
@@ -97,6 +121,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="eine Flutlichtanlage",
         intro_anlage="Der Sportverein Blau-Weiß Hartmannsdorf legt Geld für die Sanierung des Vereinsheims zurück und berät in der Vorstandssitzung über die Geldanlage.",
         intro_darlehen="Der Sportverein Blau-Weiß Hartmannsdorf benötigt einen neuen Rasentraktor und holt Angebote für ein Darlehen ein.",
+        darlehen_betrag=(8_000, 25_000, 1_000),
+        darlehen_jahre=(3, 8),
     ),
     Szenario(
         subjekt="Die Schülerfirma „Grüne Kiste“",
@@ -108,6 +134,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="einen Lastenanhänger",
         intro_anlage="Die Schülerfirma „Grüne Kiste“ verkauft Gemüsekisten und möchte ihre Überschüsse für die Anschaffung eines Lastenrads anlegen.",
         intro_darlehen="Die Schülerfirma „Grüne Kiste“ braucht einen Kühlschrank für den Verkaufsstand und überlegt, ihn über ein kleines Darlehen zu finanzieren.",
+        darlehen_betrag=(5_000, 8_000, 500),
+        darlehen_jahre=(2, 5),
     ),
     Szenario(
         subjekt="Familie Yilmaz",
@@ -119,6 +147,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="ein gebrauchtes Wohnmobil",
         intro_anlage="Familie Yilmaz möchte rechtzeitig für die Hochzeitsfeier der Tochter vorsorgen und vergleicht Sparangebote.",
         intro_darlehen="Familie Yilmaz möchte eine Photovoltaikanlage auf dem Dach installieren und sie teilweise über ein Darlehen finanzieren.",
+        darlehen_betrag=(10_000, 30_000, 1_000),
+        darlehen_jahre=(8, 20),
     ),
     Szenario(
         subjekt="Der Musiker Jonas Reuter",
@@ -130,6 +160,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="einen gebrauchten Konzertflügel",
         intro_anlage="Der Musiker Jonas Reuter spart auf die Aufnahme eines eigenen Albums und überlegt, wie er seine Einnahmen anlegt.",
         intro_darlehen="Der Musiker Jonas Reuter möchte ein neues Klavier kaufen und dafür ein Darlehen aufnehmen.",
+        darlehen_betrag=(5_000, 25_000, 1_000),
+        darlehen_jahre=(4, 10),
     ),
     # ── privat, große Beträge ────────────────────────────────────────────
     Szenario(
@@ -142,6 +174,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="ein Baugrundstück",
         intro_anlage="Familie Osterloh spart Eigenkapital für ein Eigenheim an und lässt sich verschiedene Anlageformen vorrechnen.",
         intro_darlehen="Familie Osterloh möchte eine Eigentumswohnung kaufen und vergleicht Darlehensangebote.",
+        darlehen_betrag=(150_000, 400_000, 10_000),
+        darlehen_jahre=(15, 30),
     ),
     Szenario(
         subjekt="Frau Dr. Ahrens",
@@ -153,6 +187,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="ein Ferienhaus in den Bergen",
         intro_anlage="Frau Dr. Ahrens kümmert sich um ihre private Altersvorsorge und prüft, wie sich verschiedene Anlagen entwickeln.",
         intro_darlehen="Frau Dr. Ahrens plant die Modernisierung ihres Hauses und möchte dafür ein Darlehen aufnehmen.",
+        darlehen_betrag=(50_000, 200_000, 10_000),
+        darlehen_jahre=(10, 25),
     ),
     Szenario(
         subjekt="Herr Brandt",
@@ -164,6 +200,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="ein Grundstück am See",
         intro_anlage="Herr Brandt möchte das Studium seiner Kinder finanziell absichern und vergleicht dafür Sparpläne und Einmalanlagen.",
         intro_darlehen="Herr Brandt möchte das Dachgeschoss seines Hauses ausbauen und benötigt dafür ein Darlehen.",
+        darlehen_betrag=(50_000, 150_000, 10_000),
+        darlehen_jahre=(8, 20),
     ),
     Szenario(
         subjekt="Frau Kowalski",
@@ -175,6 +213,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="eine Ferienwohnung",
         intro_anlage="Frau Kowalski träumt von einer Weltumsegelung im Ruhestand und legt dafür planmäßig Geld an.",
         intro_darlehen="Frau Kowalski möchte einen Wintergarten anbauen lassen und holt dafür Darlehensangebote ein.",
+        darlehen_betrag=(30_000, 80_000, 5_000),
+        darlehen_jahre=(5, 20),
     ),
     Szenario(
         subjekt="Herr Petersen",
@@ -186,6 +226,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="einen Bauplatz am Stadtrand",
         intro_anlage="Herr Petersen möchte vorzeitig in den Ruhestand gehen und rechnet aus, wie sich seine Ersparnisse entwickeln.",
         intro_darlehen="Herr Petersen möchte eine Ferienwohnung kaufen und dafür ein Darlehen aufnehmen.",
+        darlehen_betrag=(150_000, 400_000, 10_000),
+        darlehen_jahre=(10, 30),
     ),
     # ── Unternehmen ──────────────────────────────────────────────────────
     Szenario(
@@ -198,6 +240,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="eine Teigknetmaschine",
         intro_anlage="Die Bäckerei Konrad bildet Rücklagen für einen neuen Backofen und lässt sich von ihrer Bank Anlagemöglichkeiten vorrechnen.",
         intro_darlehen="Die Bäckerei Konrad plant den Umbau der Backstube und prüft verschiedene Finanzierungsangebote.",
+        darlehen_betrag=(100_000, 600_000, 50_000),
+        darlehen_jahre=(5, 15),
     ),
     Szenario(
         subjekt="Die Möbelmanufaktur Lindner",
@@ -209,6 +253,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="eine Lackieranlage",
         intro_anlage="Die Möbelmanufaktur Lindner möchte ihre Ausstellungsfläche erweitern und legt dafür Gewinne zurück.",
         intro_darlehen="Die Möbelmanufaktur Lindner will eine CNC-Fräse anschaffen und diese über ein Darlehen finanzieren.",
+        darlehen_betrag=(100_000, 500_000, 50_000),
+        darlehen_jahre=(4, 10),
     ),
     Szenario(
         subjekt="Das Start-up „Solvia Energy“",
@@ -220,6 +266,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="eine Testanlage",
         intro_anlage="Das Start-up „Solvia Energy“ hat eine Finanzierungsrunde abgeschlossen und möchte einen Teil des Geldes bis zur Entwicklung eines neuen Speichersystems anlegen.",
         intro_darlehen="Das Start-up „Solvia Energy“ richtet ein Prüflabor ein und verhandelt mit der Bank über ein Darlehen.",
+        darlehen_betrag=(200_000, 1_500_000, 50_000),
+        darlehen_jahre=(5, 12),
     ),
     Szenario(
         subjekt="Die Spedition Rademacher",
@@ -231,6 +279,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="einen Gabelstapler",
         intro_anlage="Die Spedition Rademacher spart auf die Erneuerung ihrer Fahrzeugflotte und vergleicht Anlageangebote.",
         intro_darlehen="Die Spedition Rademacher plant den Bau einer Lagerhalle und benötigt dafür ein Darlehen.",
+        darlehen_betrag=(500_000, 3_000_000, 50_000),
+        darlehen_jahre=(10, 25),
     ),
     Szenario(
         subjekt="Das Hotel Seeblick",
@@ -242,6 +292,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="eine neue Küchenausstattung",
         intro_anlage="Das Hotel Seeblick legt Rücklagen für die Renovierung der Zimmer an und lässt verschiedene Anlagevarianten durchrechnen.",
         intro_darlehen="Das Hotel Seeblick möchte einen Wellnessbereich bauen und prüft die Konditionen eines Darlehens.",
+        darlehen_betrag=(300_000, 2_000_000, 50_000),
+        darlehen_jahre=(10, 25),
     ),
     Szenario(
         subjekt="Die Gärtnerei Wendland",
@@ -253,6 +305,8 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="einen Kühlraum",
         intro_anlage="Die Gärtnerei Wendland plant den Neubau eines Gewächshauses und legt dafür regelmäßig Geld an.",
         intro_darlehen="Die Gärtnerei Wendland möchte eine Bewässerungsanlage anschaffen und dafür ein Darlehen aufnehmen.",
+        darlehen_betrag=(100_000, 400_000, 50_000),
+        darlehen_jahre=(5, 12),
     ),
     Szenario(
         subjekt="Das Architekturbüro Feld & Vogt",
@@ -264,26 +318,36 @@ SZENARIEN: tuple[Szenario, ...] = (
         kauf_akk="eine größere Bürofläche",
         intro_anlage="Das Architekturbüro Feld & Vogt spart auf den Umzug in größere Räume und rechnet verschiedene Sparvarianten durch.",
         intro_darlehen="Das Architekturbüro Feld & Vogt benötigt neue Büroausstattung und Software und will die Investition über ein Darlehen finanzieren.",
+        darlehen_betrag=(100_000, 300_000, 50_000),
+        darlehen_jahre=(3, 8),
     ),
     Szenario(
         subjekt="Die Zahnarztpraxis Dr. Steinbach",
         pron="sie",
         stufe_name="unternehmen",
         zweck_anlage="für die Erweiterung der Praxis",
-        zweck_darlehen="für eine neue Behandlungseinheit",
+        zweck_darlehen="für zwei neue Behandlungseinheiten",
         verkauf_akk="ein älteres Röntgengerät",
         kauf_akk="einen 3D-Scanner",
         intro_anlage="Die Zahnarztpraxis Dr. Steinbach bildet Rücklagen für die Erweiterung der Praxis und vergleicht Anlageformen.",
-        intro_darlehen="Die Zahnarztpraxis Dr. Steinbach möchte eine neue Behandlungseinheit anschaffen und dafür ein Darlehen aufnehmen.",
+        intro_darlehen="Die Zahnarztpraxis Dr. Steinbach möchte zwei neue Behandlungseinheiten anschaffen und dafür ein Darlehen aufnehmen.",
+        darlehen_betrag=(100_000, 300_000, 50_000),
+        darlehen_jahre=(5, 10),
     ),
 )
 
 
-def szenario_folge(rng: random.Random, count: int) -> list[Szenario]:
-    """Liefert ``count`` Szenarien; jedes Szenario kommt erst wieder vor, wenn alle genutzt wurden."""
+def szenario_folge(
+    rng: random.Random, count: int, darlehen_jahre: tuple[int, int] | None = None
+) -> list[Szenario]:
+    """Liefert ``count`` Szenarien; jedes Szenario kommt erst wieder vor, wenn alle genutzt wurden.
+
+    Mit ``darlehen_jahre`` nur Szenarien, deren plausible Darlehenslaufzeit diesen Bereich trifft.
+    """
+    pool = [sz for sz in SZENARIEN if darlehen_jahre is None or sz.passt_laufzeit(*darlehen_jahre)]
     folge: list[Szenario] = []
     while len(folge) < count:
-        block = list(SZENARIEN)
+        block = list(pool)
         rng.shuffle(block)
         folge.extend(block)
     return folge[:count]

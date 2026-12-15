@@ -38,9 +38,9 @@ karten:
         hinweis: 'Klammer auflösen: $t=60-4t$, also $5t=60$.'
         danach: '<p>Probe: $m_3=30-2\cdot 12=6$ und $m_4=12$, also doppelt so viele. $t=12$ liegt im Bereich.</p>'
       - typ: aufdecken
-        frage: 'Die variablen Kosten sollen $2020$ GE betragen.'
+        frage: 'Die variablen Kosten sollen $2\,020$ GE betragen.'
         knopf: 'Rechnung zeigen'
-        text: '<p>Mit $\vec{k}_v=\begin{pmatrix}10&15&20&30\end{pmatrix}$ zuerst die Kennzahl als Funktion von $t$ aufstellen, Stückkosten mal Menge für jedes Endprodukt:</p>$$\begin{align*}10\cdot(50+2t)&=500+20t\\15\cdot(80-3t)&=1200-45t\\20\cdot(30-2t)&=600-40t\\30\cdot t&=30t\end{align*}$$<p>Die Summe ist $K_v(t)=2300-35t$. Dann gleichsetzen:</p>$$\begin{align*}2300-35t&=2020\\35t&=280\\t&=8\end{align*}$$<p>Genauso geht es mit dem Erlös oder dem Deckungsbeitrag.</p>'
+        text: '<p>Mit $\vec{k}_v=\begin{pmatrix}10&15&20&30\end{pmatrix}$ zuerst die Kennzahl als Funktion von $t$ aufstellen, Stückkosten mal Menge für jedes Endprodukt:</p>$$\begin{align*}10\cdot(50+2t)&=500+20t\\15\cdot(80-3t)&=1\,200-45t\\20\cdot(30-2t)&=600-40t\\30\cdot t&=30t\end{align*}$$<p>Die Summe ist $K_v(t)=2\,300-35t$. Dann gleichsetzen:</p>$$\begin{align*}2\,300-35t&=2\,020\\35t&=280\\t&=8\end{align*}$$<p>Genauso geht es mit dem Erlös oder dem Deckungsbeitrag.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -64,8 +64,8 @@ karten:
         hinweis: 'Klammer auflösen: $12+t=96-6t$, also $7t=84$.'
         danach: '<p>Probe: $m_1=24$ und $m_2=12$. $t=12$ liegt im Bereich $[0;\,16]$.</p>'
       - typ: eingabe
-        frage: 'Der Erlös soll $1100$ GE betragen. Bestimme $t$.'
+        frage: 'Der Erlös soll $1\,100$ GE betragen. Bestimme $t$.'
         felder:
           - { label: '$t=$', loesung: 7 }
-        hinweis: 'Stelle zuerst $E(t)$ auf: Rechne $10(12+t)$, $20(48-3t)$, $15(20-t)$ und $25t$ aus und addiere. Setze das Ergebnis gleich $1100$.'
-        danach: '<p>$E(t)=1380-40t$. Aus $1380-40t=1100$ folgt $40t=280$, also $t=7$.</p>'
+        hinweis: 'Stelle zuerst $E(t)$ auf: Rechne $10(12+t)$, $20(48-3t)$, $15(20-t)$ und $25t$ aus und addiere. Setze das Ergebnis gleich $1\,100$.'
+        danach: '<p>$E(t)=1\,380-40t$. Aus $1\,380-40t=1\,100$ folgt $40t=280$, also $t=7$.</p>'

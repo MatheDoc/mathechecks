@@ -5,7 +5,7 @@
       "Es sollen 1 ME B1, 6 ME B2, 1 ME B3 und 2 ME B4 hergestellt werden. Bestimme die dafür benötigten Mengen der Werkstoffe.",
       "Im Lager befinden sich 24 ME W1, 61 ME W2, 16 ME W3 und 23 ME W4. Sie sollen vollständig zu Baugruppen verarbeitet werden. Bestimme die Mengen der Baugruppen, die damit hergestellt werden können.",
       "Ein Auftrag umfasst 5 ME F1 und 10 ME F2. Im Lager befinden sich 45 ME B1, 20 ME B2, 55 ME B3 und 85 ME B4. Bestimme die Mengen der Baugruppen, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 2515 ME W1, 5842 ME W2, 1772 ME W3 und 2476 ME W4. Die Fahrräder F1 und F2 sollen im Verhältnis 4:1 hergestellt werden. Bestimme die Mengen der Fahrräder, die damit höchstens hergestellt werden können."
+      "Im Lager befinden sich 2 515 ME W1, 5 842 ME W2, 1 772 ME W3 und 2 476 ME W4. Die Fahrräder F1 und F2 sollen im Verhältnis 4:1 hergestellt werden. Bestimme die Mengen der Fahrräder, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "W1: {1:NUMERICAL:=5:0} \\(\\quad\\) W2: {1:NUMERICAL:=31:0} \\(\\quad\\) W3: {1:NUMERICAL:=10:0} \\(\\quad\\) W4: {1:NUMERICAL:=11:0}",
@@ -65,7 +65,7 @@
       "Es sollen 7 ME G1 und 9 ME G2 hergestellt werden. Bestimme die dafür benötigten Mengen der Wirkstoffe.",
       "Im Lager befinden sich 6 ME G1 und 29 ME G2. Sie sollen vollständig zu Tabletten verarbeitet werden. Bestimme die Mengen der Tabletten, die damit hergestellt werden können.",
       "Ein Auftrag umfasst 25 ME T1 und 10 ME T2. Im Lager befinden sich 15 ME G1 und 130 ME G2. Bestimme die Mengen der Granulate, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 3752 ME W1, 1403 ME W2 und 3930 ME W3. Die Tabletten T1 und T2 sollen im Verhältnis 4:1 hergestellt werden. Bestimme die Mengen der Tabletten, die damit höchstens hergestellt werden können."
+      "Im Lager befinden sich 3 752 ME W1, 1 403 ME W2 und 3 930 ME W3. Die Tabletten T1 und T2 sollen im Verhältnis 4:1 hergestellt werden. Bestimme die Mengen der Tabletten, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "W1: {1:NUMERICAL:=108:0} \\(\\quad\\) W2: {1:NUMERICAL:=58:0} \\(\\quad\\) W3: {1:NUMERICAL:=84:0}",
@@ -95,7 +95,7 @@
       "Es sollen 5 ME B1, 6 ME B2, 3 ME B3 und 2 ME B4 hergestellt werden. Bestimme die dafür benötigten Mengen der Teige.",
       "Im Lager befinden sich 7 ME M1 und 16 ME M2. Sie sollen vollständig zu Teigen verarbeitet werden. Bestimme die Mengen der Teige, die damit hergestellt werden können.",
       "Ein Auftrag umfasst 30 ME B1, 20 ME B2, 20 ME B3 und 5 ME B4. Im Lager befinden sich 165 ME T1 und 685 ME T2. Bestimme die Mengen der Teige, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 1526 ME M1 und 3696 ME M2. Die Brote B1, B2, B3 und B4 sollen im Verhältnis 3:1:2:3 hergestellt werden. Bestimme die Mengen der Brote, die damit höchstens hergestellt werden können."
+      "Im Lager befinden sich 1 526 ME M1 und 3 696 ME M2. Die Brote B1, B2, B3 und B4 sollen im Verhältnis 3:1:2:3 hergestellt werden. Bestimme die Mengen der Brote, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "T1: {1:NUMERICAL:=67:0} \\(\\quad\\) T2: {1:NUMERICAL:=102:0}",
@@ -125,7 +125,7 @@
       "Es sollen 4 ME K1 und 9 ME K2 hergestellt werden. Bestimme die dafür benötigten Mengen der Formteile.",
       "Im Lager befinden sich 74 ME G1 und 255 ME G2. Sie sollen vollständig zu Koffern verarbeitet werden. Bestimme die Mengen der Koffer, die damit hergestellt werden können.",
       "Ein Auftrag umfasst 5 ME K1 und 10 ME K2. Im Lager befinden sich 5 ME F1 und 80 ME F2. Bestimme die Mengen der Formteile, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Im Lager befinden sich 522 ME G1 und 2048 ME G2. Die Koffer K1 und K2 sollen im Verhältnis 2:1 hergestellt werden. Bestimme die Mengen der Koffer, die damit höchstens hergestellt werden können."
+      "Im Lager befinden sich 522 ME G1 und 2 048 ME G2. Die Koffer K1 und K2 sollen im Verhältnis 2:1 hergestellt werden. Bestimme die Mengen der Koffer, die damit höchstens hergestellt werden können."
     ],
     "antworten": [
       "F1: {1:NUMERICAL:=13:0} \\(\\quad\\) F2: {1:NUMERICAL:=61:0}",
@@ -155,7 +155,7 @@
       "Es sollen 2 ME B1, 4 ME B2 und 1 ME B3 hergestellt werden. Bestimme die dafür benötigten Mengen der Pigmente.",
       "Im Lager befinden sich 46 ME B1, 17 ME B2 und 47 ME B3. Sie sollen vollständig zu Lacken verarbeitet werden. Bestimme die Mengen der Lacke, die damit hergestellt werden können.",
       "Ein Auftrag umfasst 20 ME B1, 20 ME B2 und 30 ME B3. Im Lager befinden sich 750 ME P1, 460 ME P2, 720 ME P3 und 120 ME P4. Bestimme die Mengen der Pigmente, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von P2 sind noch 2744 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Pigmente werden passend beschafft. Die Lacke L1, L2 und L3 sollen im Verhältnis 1:4:1 hergestellt werden. Bestimme die Mengen der Lacke, die dann hergestellt werden."
+      "Von P2 sind noch 2 744 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Pigmente werden passend beschafft. Die Lacke L1, L2 und L3 sollen im Verhältnis 1:4:1 hergestellt werden. Bestimme die Mengen der Lacke, die dann hergestellt werden."
     ],
     "antworten": [
       "P1: {1:NUMERICAL:=41:0} \\(\\quad\\) P2: {1:NUMERICAL:=38:0} \\(\\quad\\) P3: {1:NUMERICAL:=55:0} \\(\\quad\\) P4: {1:NUMERICAL:=23:0}",
@@ -229,7 +229,7 @@
     "fragen": [
       "Es sollen 1 ME T1, 1 ME T2 und 2 ME T3 hergestellt werden. Bestimme die dafür benötigten Mengen der Schokoladenmassen.",
       "Im Lager befinden sich 178 ME K1, 94 ME K2 und 218 ME K3. Sie sollen vollständig zu Tafeln verarbeitet werden. Bestimme die Mengen der Tafeln, die damit hergestellt werden können.",
-      "Ein Auftrag umfasst 30 ME T1, 20 ME T2 und 25 ME T3. Im Lager befinden sich 665 ME K1, 350 ME K2 und 1165 ME K3. Bestimme die Mengen der Kakaosorten, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
+      "Ein Auftrag umfasst 30 ME T1, 20 ME T2 und 25 ME T3. Im Lager befinden sich 665 ME K1, 350 ME K2 und 1 165 ME K3. Bestimme die Mengen der Kakaosorten, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
       "Von S2 sind noch 102 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Schokoladenmassen werden passend beschafft. Die Tafeln T1, T2 und T3 sollen im Verhältnis 2:1:4 hergestellt werden. Bestimme die Mengen der Tafeln, die dann hergestellt werden."
     ],
     "antworten": [
@@ -245,7 +245,7 @@
       "Es sollen 8 ME S1, 3 ME S2, 5 ME S3 und 5 ME S4 hergestellt werden. Bestimme die dafür benötigten Mengen der Platten.",
       "Im Lager befinden sich 10 ME H1, 24 ME H2 und 12 ME H3. Sie sollen vollständig zu Platten verarbeitet werden. Bestimme die Mengen der Platten, die damit hergestellt werden können.",
       "Ein Auftrag umfasst 20 ME P1, 5 ME P2 und 25 ME P3. Im Lager befinden sich 20 ME H1, 85 ME H2 und 65 ME H3. Bestimme die Mengen der Hölzer, die für den Auftrag nachbestellt werden müssen (jeweils 0, falls der Bestand ausreicht).",
-      "Von P1 sind noch 1431 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Platten werden passend beschafft. Die Schränke S1, S2, S3 und S4 sollen im Verhältnis 1:4:3:2 hergestellt werden. Bestimme die Mengen der Schränke, die dann hergestellt werden."
+      "Von P1 sind noch 1 431 ME vorrätig, die vollständig verbraucht werden sollen; alle übrigen Platten werden passend beschafft. Die Schränke S1, S2, S3 und S4 sollen im Verhältnis 1:4:3:2 hergestellt werden. Bestimme die Mengen der Schränke, die dann hergestellt werden."
     ],
     "antworten": [
       "P1: {1:NUMERICAL:=113:0} \\(\\quad\\) P2: {1:NUMERICAL:=123:0} \\(\\quad\\) P3: {1:NUMERICAL:=114:0}",

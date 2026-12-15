@@ -191,17 +191,43 @@ d) Die Nutzer der kostenlosen Version: Am Ast von G nach V steht $0{,}7$, am Ast
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Löse die Aufgabe. Gib bei berechneten Werten den Rechenweg an.
+<div data-ab-training="5" data-raum="6,0,3,2,3" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="5" markdown="1">
+a) Erste Stufe Verkehrsmittel (F, B), zweite Stufe Ergebnis; nur nach F gibt es den Ausgang A. Gegeben: Pfadende F → V: $\frac{15}{500}=0{,}03$, Pfadende F → A: $0{,}045$, Ast von B nach V: $0{,}6$. Die 225 verspäteten Reisen, also $\frac{225}{500}=0{,}45$, stehen an keiner einzelnen Stelle: Sie sind die Summe der Pfadenden F → V und B → V.
 
-<div data-ab-training="5" data-raum="6,0,3,2,3" data-titel="Aufgabe 4"></div>
+{% include baumdiagramm-allgemein.html baum="F(R V[|0,03] A[|0,045]) B(R V[0,6])" %}
+
+b) Am Ende des Pfades F → A.
+
+c) Pfadende B → V: $0{,}45-0{,}03=0{,}42$. Ast zu B: $0{,}42:0{,}6=0{,}7$, also Ast zu F: $1-0{,}7=0{,}3$.
+Pfadende F → R: $0{,}3-0{,}03-0{,}045=0{,}225$. Ast von F nach R: $0{,}225:0{,}3=0{,}75$, also 75 % der Flugreisen.
+
+d) Pfadende B → V: $0{,}45-0{,}03=0{,}42$, also 42 % aller Reisen.
+
+e) Pfadende B → R: $0{,}7\cdot 0{,}4=0{,}28$. Pünktlich: $0{,}225+0{,}28=0{,}505$, also 50,5 % aller Reisen.
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-Löse die Aufgabe. Gib bei berechneten Werten den Rechenweg an.
+<div data-ab-training="0" data-raum="6,0,3,3,2" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="0" markdown="1">
+a) Jede Prüfung ist eine Stufe (F oder M). Nur nach M geht es weiter, nach der zweiten Nachbesserung endet jeder Pfad. Gegeben: Ast zu M: $0{,}4$, Pfadende M → F: $\frac{1\,600}{5\,000}=0{,}32$, Ast von M → M nach F: $0{,}3$.
 
-<div data-ab-training="13" data-raum="7,0,4,2,3" data-titel="Aufgabe 5"></div>
+{% include baumdiagramm-allgemein.html baum="F M[0,4](F[|0,32] M(F[0,3] M))" %}
+
+b) Am Ende des Pfades M → F.
+
+c) Ast von M nach F: $0{,}32:0{,}4=0{,}8$, also 80 % der bei der ersten Prüfung mangelhaften Teile.
+
+d) Ast von M nach M: $1-0{,}8=0{,}2$, Ast von M → M nach M: $1-0{,}3=0{,}7$.
+Pfadende M → M → M: $0{,}4\cdot 0{,}2\cdot 0{,}7=0{,}056$, also 5,6 % aller Bauteile.
+
+e) Pfade F und M → F: $0{,}6+0{,}32=0{,}92$, also 92 % aller Bauteile.
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">

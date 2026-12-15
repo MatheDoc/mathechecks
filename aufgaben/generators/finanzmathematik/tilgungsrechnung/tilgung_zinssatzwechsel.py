@@ -14,7 +14,6 @@ from aufgaben.generators.finanzmathematik.shared import (
     q_of,
     restschuld,
     rund2,
-    sample_darlehen,
     sample_zinssatz,
 )
 from aufgaben.generators.finanzmathematik.szenarien import szenario_folge
@@ -27,11 +26,11 @@ class TilgungZinssatzwechselGenerator(TaskGenerator):
         rng = random.Random(seed)
         tasks: list[Task] = []
 
-        for sz in szenario_folge(rng, count):
-            k0 = sample_darlehen(rng, sz.stufe)
+        for sz in szenario_folge(rng, count, darlehen_jahre=(6, 25)):
+            k0 = sz.darlehen(rng)
             p1 = sample_zinssatz(rng)
             p2 = sample_zinssatz(rng, ohne=p1)
-            n = rng.randint(8, 25)
+            n = sz.laufzeit(rng, 6, 25)
             k = rng.randint(3, n - 3)
             q1, q2 = q_of(p1), q_of(p2)
 

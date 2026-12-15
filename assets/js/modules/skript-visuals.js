@@ -10,14 +10,15 @@ import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagra
 import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js";
 import { berechneTilgungsplan, buildTilgungsplanFigure } from "../visuals/tilgungsplan.js";
 import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinseszins-herleitung.js?v=20261211-zzh2";
-import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261024-gesamtabsatz";
-import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261025-abschoepfung";
+import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261215-zahlformat";
+import { berechneMarkt, berechneAbschoepfung, buildAbschoepfungMarktFigure, buildAbschoepfungZielFigure } from "../visuals/abschoepfung.js?v=20261215-zahlformat";
 import { buildMarktgleichgewichtFigure } from "../visuals/marktgleichgewicht.js?v=20261205-mg-einheiten";
 import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_EREIGNISSE, VENN_FARBEN, VENN_REGIONEN } from "../visuals/venn.js?v=20261127-venn";
 import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261128-oekonomie9";
 import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261201-hypothesentest";
 import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261206-ggz";
 import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261205-title-wrap";
+import { zahlDe, zahlFormat } from "../utils/zahlformat.js";
 
 function parseNum(raw) {
     if (raw == null || raw === "") return null;
@@ -913,8 +914,8 @@ function initGaussSchritteWidgets(root) {
 }
 
 function initTilgungsplanWidgets(root) {
-    const euro = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const ganz = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
+    const euro = zahlFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const ganz = zahlFormat({ maximumFractionDigits: 0 });
 
     root.querySelectorAll(".tp-widget").forEach((widget) => {
         if (widget.dataset.bound === "true") return;
@@ -945,9 +946,9 @@ function initTilgungsplanWidgets(root) {
             const plan = berechneTilgungsplan({ k0, p, n });
 
             const q = (1 + p / 100).toFixed(4).replace(/0+$/, "").replace(".", "{,}");
-            const k0Tex = ganz.format(k0).replace(/\./g, "\\,");
+            const k0Tex = ganz.format(k0).replace(/\u00a0/g, "\\,");
             // erst Dezimalkomma, dann Tausenderpunkte ersetzen – sonst trifft replace(",") das Komma in "\,"
-            const aTex = euro.format(plan.annuitaet).replace(",", "{,}").replace(/\./g, "\\,");
+            const aTex = euro.format(plan.annuitaet).replace(",", "{,}").replace(/\u00a0/g, "\\,");
             annuitaetNode.innerHTML =
                 `$ A = \\dfrac{K_0 \\cdot q^n \\cdot (q-1)}{q^n - 1} = \\dfrac{${k0Tex} \\cdot ${q}^{${n}} \\cdot (${q} - 1)}{${q}^{${n}} - 1} \\approx ${aTex}\\,\\text{€} $`;
             if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([annuitaetNode]).catch(() => { });
@@ -976,10 +977,10 @@ function initTilgungsplanWidgets(root) {
 }
 
 function initZinseszinsHerleitungWidgets(root) {
-    const euro = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const ganz = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
+    const euro = zahlFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const ganz = zahlFormat({ maximumFractionDigits: 0 });
     // erst Dezimalkomma, dann Tausenderpunkte ersetzen – sonst trifft replace(",") das Komma in "\,"
-    const tex = (formatted) => formatted.replace(",", "{,}").replace(/\./g, "\\,");
+    const tex = (formatted) => formatted.replace(",", "{,}").replace(/\u00a0/g, "\\,");
 
     root.querySelectorAll(".zzh-widget").forEach((widget, index) => {
         if (widget.dataset.bound === "true") return;
@@ -1057,9 +1058,9 @@ function gaZeitraumText(t1, t2, zeiteinheit) {
 }
 
 function initGesamtabsatzWidgets(root) {
-    const zahl = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const zahl = zahlFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
     // erst Dezimalkomma, dann Tausenderpunkte ersetzen – sonst trifft replace(",") das Komma in "\,"
-    const tex = (n) => zahl.format(n).replace(",", "{,}").replace(/\./g, "\\,");
+    const tex = (n) => zahl.format(n).replace(",", "{,}").replace(/\u00a0/g, "\\,");
     const texText = (s) => String(s).replace(/([%&#_$])/g, "\\$1");
 
     root.querySelectorAll(".ga-widget").forEach((widget) => {
@@ -1188,8 +1189,8 @@ function initGesamtabsatzWidgets(root) {
 const AB_SCHRITTE = 200;
 
 function initAbschoepfungWidgets(root) {
-    const zahl = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const tex = (n) => zahl.format(n).replace(",", "{,}").replace(/\./g, "\\,");
+    const zahl = zahlFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const tex = (n) => zahl.format(n).replace(",", "{,}").replace(/\u00a0/g, "\\,");
     const texText = (s) => String(s).replace(/([%&#_$])/g, "\\$1");
 
     root.querySelectorAll(".ab-widget").forEach((widget) => {
@@ -1296,9 +1297,9 @@ function initAbschoepfungWidgets(root) {
 
 /* ---- Marktgleichgewicht mit linearen Funktionen ---- */
 function initMarktgleichgewichtWidgets(root) {
-    const zahl = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const zahl = zahlFormat({ minimumFractionDigits: 0, maximumFractionDigits: 2 });
     const f2 = (n) => zahl.format(n);
-    const steigung = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
+    const steigung = zahlFormat({ minimumFractionDigits: 0, maximumFractionDigits: 4 });
 
     root.querySelectorAll(".mg-widget").forEach((widget) => {
         if (widget.dataset.bound === "true") return;
@@ -1402,7 +1403,7 @@ function initMarktgleichgewichtWidgets(root) {
 
 /* ---- Ökonomische Funktionen (Polypol/Monopol, Gewinn als Abstand E − K) ---- */
 function initOekonomischeFunktionenWidgets(root) {
-    const zahl = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const zahl = zahlFormat({ minimumFractionDigits: 0, maximumFractionDigits: 2 });
     const f2 = (n) => zahl.format(n);
     const MENGE_SCHRITTE = 200;
 
@@ -2232,8 +2233,8 @@ f'(x_0) & = \\lim_{h \\to 0} m_h = 2x_0 = ${fmtTex(tangentSteigung)}
             const bern = anz * pw;
 
             anzahlPfade.textContent = `$ \\binom{n}{k}=  ${anz} $`;
-            pfadwkeit.textContent = `$ p^${k} \\cdot (1-p)^${n - k} =  ${pw.toLocaleString(undefined, { maximumFractionDigits: 4 })}$`;
-            bernoulli.textContent = `\\begin{align*} P(X=k) &= \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k} \\\\ &=${anz}\\cdot ${pw.toLocaleString(undefined, { maximumFractionDigits: 4 })} \\\\ &=  ${bern.toLocaleString(undefined, { maximumFractionDigits: 4 })}\\end{align*}`;
+            pfadwkeit.textContent = `$ p^${k} \\cdot (1-p)^${n - k} =  ${zahlDe(pw, { maximumFractionDigits: 4 })}$`;
+            bernoulli.textContent = `\\begin{align*} P(X=k) &= \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k} \\\\ &=${anz}\\cdot ${zahlDe(pw, { maximumFractionDigits: 4 })} \\\\ &=  ${zahlDe(bern, { maximumFractionDigits: 4 })}\\end{align*}`;
 
             if (window.MathJax?.typesetPromise) {
                 MathJax.typesetPromise([anzahlPfade, pfadwkeit, bernoulli]);

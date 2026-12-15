@@ -106,10 +106,10 @@ karten:
         titel_links: 'Formulierung im Text'
         titel_rechts: 'Bedeutung'
         paare:
-          - { links: '„zahlt 10 Jahre lang 2.000 € ein. Wie hoch ist das Guthaben am Ende?“', rechts: '$r$ gegeben, Endwert gesucht' }
-          - { links: '„möchte 10 Jahre lang 2.000 € entnehmen. Welcher Betrag muss heute angelegt werden?“', rechts: '$r$ gegeben, Barwert gesucht' }
-          - { links: '„möchte nach 10 Jahren über 30.000 € verfügen und zahlt jährlich einen festen Betrag ein.“', rechts: 'Endwert gegeben, Rate $r$ gesucht' }
-          - { links: '„legt heute 30.000 € an und entnimmt 10 Jahre lang einen gleich hohen Betrag, bis alles aufgebraucht ist.“', rechts: 'Barwert gegeben, Rate $r$ gesucht' }
+          - { links: '„zahlt 10 Jahre lang 2 000 € ein. Wie hoch ist das Guthaben am Ende?“', rechts: '$r$ gegeben, Endwert gesucht' }
+          - { links: '„möchte 10 Jahre lang 2 000 € entnehmen. Welcher Betrag muss heute angelegt werden?“', rechts: '$r$ gegeben, Barwert gesucht' }
+          - { links: '„möchte nach 10 Jahren über 30 000 € verfügen und zahlt jährlich einen festen Betrag ein.“', rechts: 'Endwert gegeben, Rate $r$ gesucht' }
+          - { links: '„legt heute 30 000 € an und entnimmt 10 Jahre lang einen gleich hohen Betrag, bis alles aufgebraucht ist.“', rechts: 'Barwert gegeben, Rate $r$ gesucht' }
       - typ: auswahl
         frage: 'Und woran erkennst du den Unterschied, wenn nach der <strong>Laufzeit $n$</strong> gefragt wird?<br><em>Fall A: „zahlt jährlich $1\,500$ € ein. Nach wie vielen Jahren ist ein Guthaben von $20\,000$ € erreicht?“</em><br><em>Fall B: „legt $20\,000$ € an und entnimmt jährlich $1\,500$ €. Wie viele Jahre lang kann dieser Betrag entnommen werden?“</em>'
         optionen:
@@ -136,7 +136,7 @@ karten:
         frage: 'Berechne den heute nötigen Betrag (ohne Tausenderpunkt).'
         felder:
           - { label: '$R_0=$', loesung: 10099.12, toleranz: 1, einheit: '€' }
-        hinweis: 'Rechne $1500\cdot(1{,}04^8-1):(1{,}04^8\cdot 0{,}04)$.'
+        hinweis: 'Rechne $1\,500\cdot(1{,}04^8-1):(1{,}04^8\cdot 0{,}04)$.'
       - typ: eingabe
         frage: '<strong>2.</strong> <em>„Für neue Flutlichter legt der Verein $10$ Jahre lang jeweils zu Beginn eines Jahres $2\,000$ € zu $3\,\%$ an. Wie hoch ist das Guthaben am Ende des letzten Jahres?“</em><br>Kläre die drei Fragen und rechne aus.'
         felder:

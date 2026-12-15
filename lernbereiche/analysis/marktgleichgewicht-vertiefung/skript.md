@@ -70,7 +70,7 @@ Die Kennzahlen des Helmmarkts sind besondere Punkte der beiden Graphen im Diagra
 - **Marktgleichgewicht** (Schnittpunkt der Graphen): Hier stimmen angebotene und nachgefragte Menge überein. Seine Koordinaten sind die **Gleichgewichtsmenge** $x_G$ und der **Gleichgewichtspreis** $p_G$.
 - **Umsatz im Marktgleichgewicht** $x_G\cdot p_G$: Das ist der Betrag, den die Konsumenten insgesamt bezahlen. Graphisch ist er die Fläche des grauen Rechtecks mit den Seitenlängen $x_G$ und $p_G$.
 
-Beim Helmmarkt liest man ab: Höchstpreis $390$ €, Mindestangebotspreis $60$ €, Sättigungsmenge etwa $4700$ Helme und das Marktgleichgewicht bei etwa $(2150\mid 125)$. Der Umsatz ist dann ungefähr $2150\cdot 125=268\,750$ €. Abgelesene Werte sind Näherungen; die genauen Werte liefert die Rechnung.
+Beim Helmmarkt liest man ab: Höchstpreis $390$ €, Mindestangebotspreis $60$ €, Sättigungsmenge etwa $4\,700$ Helme und das Marktgleichgewicht bei etwa $(2\,150\mid 125)$. Der Umsatz ist dann ungefähr $2\,150\cdot 125=268\,750$ €. Abgelesene Werte sind Näherungen; die genauen Werte liefert die Rechnung.
 
 **Diagramm vervollständigen.** Manchmal sind zwei Graphen ohne Beschriftung gegeben. Welcher gehört zu welcher Funktion? Das verrät die Monotonie: Der fallende Graph ist der von $p_N$, der steigende der von $p_A$. Die waagerechte Achse ist die Mengenachse, beschriftet mit „$x$ in ME“ (beim Helmmarkt: Helme), die senkrechte die Preisachse mit „$p$ in GE/ME“ (beim Helmmarkt: € pro Helm). Zur Skalierung trägt man an beiden Achsen gleichmäßige Schritte ein, die zu den Kennzahlen passen, etwa $0$ bis $420$ € in Schritten von $50$ € beim Helmmarkt. Das Marktgleichgewicht wird als Schnittpunkt markiert und mit seinen Koordinaten $(x_G\mid p_G)$ beschriftet.
 
@@ -108,13 +108,13 @@ Mit Zwischenergebnissen wie $x_G$ und $p_G$ rechnen wir ungerundet weiter, sonst
    ymax=420
 %}
 
-Beim Helmmarkt liegt der festgelegte Preis von $100$ € unter dem Gleichgewichtspreis. Zu diesem günstigen Preis wollen mehr Konsumenten kaufen, als Produzenten anbieten: $x_N>x_A$, es besteht ein **Nachfrageüberschuss** der Höhe $x_N-x_A$. Mit dem CAS erhält man $x_N\approx 2489$ und $x_A\approx 1333$ Helme, also einen Nachfrageüberschuss von rund $1155$ Helmen. Liegt der festgelegte Preis über $p_G$, ist es umgekehrt, es entsteht ein **Angebotsüberschuss** $x_A-x_N$.
+Beim Helmmarkt liegt der festgelegte Preis von $100$ € unter dem Gleichgewichtspreis. Zu diesem günstigen Preis wollen mehr Konsumenten kaufen, als Produzenten anbieten: $x_N>x_A$, es besteht ein **Nachfrageüberschuss** der Höhe $x_N-x_A$. Mit dem CAS erhält man $x_N\approx 2\,489$ und $x_A\approx 1\,333$ Helme, also einen Nachfrageüberschuss von rund $1\,155$ Helmen. Liegt der festgelegte Preis über $p_G$, ist es umgekehrt, es entsteht ein **Angebotsüberschuss** $x_A-x_N$.
 
 Typische Fehler: die beiden Mengen in der falschen Funktion bestimmen, die Art des Überschusses vertauschen oder bei $p_A(x)=P$ eine negative Lösung übernehmen.
 
 Aus dem Alltag kennt man beide Fälle: Ein staatlich gedeckelter Preis unter dem Gleichgewichtspreis (z. B. bei Mieten) führt zu Wartelisten, also einem Nachfrageüberschuss. Ein garantierter Mindestpreis über dem Gleichgewichtspreis (z. B. für Agrarprodukte) führt zu Überproduktion, also einem Angebotsüberschuss.
 
-**Andere Einheiten.** Beim Helmmarkt ist 1 ME = 1 Helm und 1 GE = 1 €, Ergebnisse lassen sich direkt ablesen. Oft sind die Einheiten größer, etwa 1 ME = 1000 Helme und 1 GE = 1000 €. Dann bedeutet $x_G\approx 2{,}15$ ME eine Menge von rund 2 150 Helmen. Ein Preis in GE/ME ist dann $1000$ € pro $1000$ Helme, also gerade $1$ € pro Helm: $p_G\approx 124{,}54$ GE/ME heißt $124{,}54$ € pro Helm. Ein Umsatz von $268$ GE sind dagegen $268\,000$ €. Mengen und Beträge werden also umgerechnet, bevor man sie mit Angaben in Stück oder € vergleicht; beim Preis kommt es auf das Verhältnis der beiden Einheiten an.
+**Andere Einheiten.** Beim Helmmarkt ist 1 ME = 1 Helm und 1 GE = 1 €, Ergebnisse lassen sich direkt ablesen. Oft sind die Einheiten größer, etwa 1 ME = 1 000 Helme und 1 GE = 1 000 €. Dann bedeutet $x_G\approx 2{,}15$ ME eine Menge von rund 2 150 Helmen. Ein Preis in GE/ME ist dann $1\,000$ € pro $1\,000$ Helme, also gerade $1$ € pro Helm: $p_G\approx 124{,}54$ GE/ME heißt $124{,}54$ € pro Helm. Ein Umsatz von $268$ GE sind dagegen $268\,000$ €. Mengen und Beträge werden also umgerechnet, bevor man sie mit Angaben in Stück oder € vergleicht; beim Preis kommt es auf das Verhältnis der beiden Einheiten an.
 
 {% include check-anker.html nummer="2" %}
 
@@ -220,13 +220,13 @@ Schätze für den Helmmarkt zuerst nach Augenmaß: Ist die blaue Fläche mehr al
    \text{Rente}\approx\frac{x_G}{4}\left(h_0+2h_m\right).
    $$
 
-Beim Helmmarkt ist das Dreieck der Konsumentenrente etwa $2151$ Helme breit und $390-124{,}54=265{,}46$ € hoch, also $\frac{1}{2}\cdot 2151\cdot 265{,}46\approx 285\,500$ € groß. In der Mitte liegt der Graph von $p_N$ aber nur etwa $105$ € statt $133$ € über $p_G$, die Fläche ist also kleiner:
+Beim Helmmarkt ist das Dreieck der Konsumentenrente etwa $2\,151$ Helme breit und $390-124{,}54=265{,}46$ € hoch, also $\frac{1}{2}\cdot 2\,151\cdot 265{,}46\approx 285\,500$ € groß. In der Mitte liegt der Graph von $p_N$ aber nur etwa $105$ € statt $133$ € über $p_G$, die Fläche ist also kleiner:
 
 $$
-KR\approx\frac{2151}{4}\left(265{,}46+2\cdot 105\right)\approx 255\,700 \text{ €}
+KR\approx\frac{2\,151}{4}\left(265{,}46+2\cdot 105\right)\approx 255\,700 \text{ €}
 $$
 
-Bei der Produzentenrente ist $p_A$ eine Gerade. Das Dreieck stimmt hier genau: $PR=\frac{1}{2}\cdot 2151{,}43\cdot(124{,}54-60)\approx 69\,430$ €.
+Bei der Produzentenrente ist $p_A$ eine Gerade. Das Dreieck stimmt hier genau: $PR=\frac{1}{2}\cdot 2\,151{,}43\cdot(124{,}54-60)\approx 69\,430$ €.
 
 Typische Fehler:
 
@@ -288,7 +288,7 @@ $$
 \text{abgeschöpfter Betrag}=x_2\cdot(p_2-p_G).
 $$
 
-Beim Helmmarkt sind das $x_2\approx 1332$ Helme und ein abgeschöpfter Betrag von etwa $1332\cdot(200-124{,}54)\approx 100\,500$ €. Dieser Betrag geht von den Konsumenten an die Produzenten. Den Konsumenten bleibt nur noch die Konsumentenrente $KR_1+KR_2$: das Flächenstück über dem Rechteck und das Flächenstück rechts davon.
+Beim Helmmarkt sind das $x_2\approx 1\,332$ Helme und ein abgeschöpfter Betrag von etwa $1\,332\cdot(200-124{,}54)\approx 100\,500$ €. Dieser Betrag geht von den Konsumenten an die Produzenten. Den Konsumenten bleibt nur noch die Konsumentenrente $KR_1+KR_2$: das Flächenstück über dem Rechteck und das Flächenstück rechts davon.
 
 {% include graph.html
    funktionen='[
@@ -378,7 +378,7 @@ Die Nachfragefunktion $p_N(x)=460e^{-0{,}0004x}-70$ bleibt gleich. Zu jedem Wert
    ymax=420
 %}
 
-Ein größeres $w$ verschiebt den Graphen von $p_{A,w}$ nach oben. Der Schnittpunkt mit dem fallenden Graphen von $p_N$ rückt dadurch nach links oben: Die Gleichgewichtsmenge sinkt, der Gleichgewichtspreis steigt. Steigt $w$ von $60$ auf $100$, sinkt $x_G$ von etwa $2151$ auf $1799$ Helme, und $p_G$ steigt von $124{,}54$ € auf $153{,}98$ €. Auch die Konsumentenrente wird kleiner, von etwa $245\,000$ € auf $187\,000$ €: Die Käufer zahlen mehr und kaufen weniger.
+Ein größeres $w$ verschiebt den Graphen von $p_{A,w}$ nach oben. Der Schnittpunkt mit dem fallenden Graphen von $p_N$ rückt dadurch nach links oben: Die Gleichgewichtsmenge sinkt, der Gleichgewichtspreis steigt. Steigt $w$ von $60$ auf $100$, sinkt $x_G$ von etwa $2\,151$ auf $1\,799$ Helme, und $p_G$ steigt von $124{,}54$ € auf $153{,}98$ €. Auch die Konsumentenrente wird kleiner, von etwa $245\,000$ € auf $187\,000$ €: Die Käufer zahlen mehr und kaufen weniger.
 
 Die Richtung lässt sich ohne Rechnung begründen. Hängt der Parameter mit der Angebotsfunktion zusammen, gilt: Liegt der Graph von $p_A$ höher, sinkt die Gleichgewichtsmenge. Liegt dagegen der Graph von $p_N$ höher, etwa weil mehr Menschen einen Helm wollen, steigt sie. Der Gleichgewichtspreis steigt in beiden Fällen. Bei den Renten hilft dieselbe Überlegung: Liegt $p_A$ höher, sinkt die Konsumentenrente; liegt $p_N$ höher, steigt die Produzentenrente, denn die Anbieter verkaufen mehr zu einem höheren Preis. Unverändert bleibt dabei der Startwert der anderen Funktion, also der Höchstpreis, wenn der Parameter in $p_A$ steht, und der Mindestangebotspreis, wenn er in $p_N$ steht. Steht der Parameter als Faktor vor der Funktion, wie bei $p_A(x)=w\cdot e^{0{,}1x}$, wird der Graph in $y$-Richtung gestreckt; für $w>0$ liegt er dann ebenfalls umso höher, je größer $w$ ist.
 
@@ -391,7 +391,7 @@ Die Richtung lässt sich ohne Rechnung begründen. Hängt der Parameter mit der 
 | der Gleichgewichtspreis beträgt $P$ | $p_N(x)=P$ nach $x$ lösen, dann $p_{A,w}(x)=P$ |
 | der Mindestangebotspreis beträgt $P$ | $p_{A,w}(0)=P$ |
 
-Bei welchem Kunststoffpreis liegt das Marktgleichgewicht bei 1 900 Helmen? Aus $p_N(1900)=p_{A,w}(1900)$ folgt $w\approx 88{,}13$. Weil die Menge kleiner ist als heute, muss $w$ größer sein als $60$, das passt zur Verschiebung nach oben. Soll der Gleichgewichtspreis $150$ € betragen, liefert $p_N(x)=150$ zuerst die Menge $x\approx 1844$ und dann $p_{A,w}(1844)=150$ den Wert $w\approx 94{,}68$.
+Bei welchem Kunststoffpreis liegt das Marktgleichgewicht bei 1 900 Helmen? Aus $p_N(1\,900)=p_{A,w}(1\,900)$ folgt $w\approx 88{,}13$. Weil die Menge kleiner ist als heute, muss $w$ größer sein als $60$, das passt zur Verschiebung nach oben. Soll der Gleichgewichtspreis $150$ € betragen, liefert $p_N(x)=150$ zuerst die Menge $x\approx 1\,844$ und dann $p_{A,w}(1\,844)=150$ den Wert $w\approx 94{,}68$.
 
 Ist eine Rente vorgegeben, hängen $x_G$ und $p_G$ selbst von $w$ ab. Mit dem CAS bestimmt man dann zuerst $x_G$ in Abhängigkeit von $w$, definiert damit die Rente als Funktion von $w$ und löst die Gleichung, etwa $KR(w)=187\,000$; beim Helmmarkt ergibt sich $w\approx 100{,}06$.
 

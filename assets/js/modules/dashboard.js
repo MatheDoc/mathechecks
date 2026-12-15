@@ -8,6 +8,7 @@ import {
 import { getDefaultSystemSettings, loadSystemSettings } from "../platform/system-settings.js?v=20261121-feed-simple";
 import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
 import { loadDashboardWorklistFilter, saveDashboardWorklistFilter } from "../state/task-ui-state.js?v=20261213-ohne-flashcards";
+import { zahlFormat } from "../utils/zahlformat.js";
 
 const FEED_BADGE_UPDATE_EVENT = "mathechecks:feed-updated";
 const LERNBEREICH_ALIASES = {
@@ -1118,14 +1119,14 @@ function addCalendarDays(date, dayCount) {
 }
 
 function formatActivityCount(value) {
-  return new Intl.NumberFormat("de-DE", {
+  return zahlFormat({
     maximumFractionDigits: 0,
   }).format(Math.max(0, Number(value) || 0));
 }
 
 function formatActivityAverage(value) {
   const numericValue = Number(value) || 0;
-  return new Intl.NumberFormat("de-DE", {
+  return zahlFormat({
     minimumFractionDigits: numericValue > 0 && !Number.isInteger(numericValue) ? 1 : 0,
     maximumFractionDigits: 1,
   }).format(Math.max(0, numericValue));
@@ -1134,7 +1135,7 @@ function formatActivityAverage(value) {
 function formatActivityPercent(value) {
   if (!Number.isFinite(Number(value))) return "–";
   const numericValue = Math.max(0, Number(value) || 0);
-  const formatted = new Intl.NumberFormat("de-DE", {
+  const formatted = zahlFormat({
     minimumFractionDigits: numericValue > 0 && !Number.isInteger(numericValue) ? 1 : 0,
     maximumFractionDigits: 1,
   }).format(numericValue);

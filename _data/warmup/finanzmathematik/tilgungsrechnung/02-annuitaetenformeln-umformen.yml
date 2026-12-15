@@ -40,7 +40,7 @@ karten:
     text: '<p>Ist $A$ oder $K_0$ gesucht, setzt du in die Annuitätenformel ein.</p>'
     schritte:
       - typ: auswahl
-        frage: '<strong>a)</strong> $K_0=150\,000$ €, $p=4\,\%$, $n=20$. Gesucht: $A$. $$A=\frac{150\,000\cdot 1{,}04^{20}\cdot 0{,}04}{1{,}04^{20}-1}$$ Nach $150000\cdot$ folgt der Rest. Wie tippst du ihn in den Taschenrechner?'
+        frage: '<strong>a)</strong> $K_0=150\,000$ €, $p=4\,\%$, $n=20$. Gesucht: $A$. $$A=\frac{150\,000\cdot 1{,}04^{20}\cdot 0{,}04}{1{,}04^{20}-1}$$ Nach $150\,000\cdot$ folgt der Rest. Wie tippst du ihn in den Taschenrechner?'
         optionen:
           - '$1{,}04^{20}\cdot 0{,}04:(1{,}04^{20}-1)$'
           - '$1{,}04^{20}\cdot 0{,}04:1{,}04^{20}-1$'

@@ -188,7 +188,8 @@ const CalculatorUtils = (() => {
         const parts = text.split('.');
         const intPart = parts[0] || '0';
         const fracPart = parts[1] || '';
-        const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        // Tausendergruppen ab vier Stellen mit geschütztem Leerzeichen (Zahlformat der Plattform)
+        const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
         return fracPart ? `${sign}${formattedInt},${fracPart}` : `${sign}${formattedInt}`;
     }
 

@@ -20,7 +20,7 @@ karten:
         frage: 'Wie viel R1 wird gebraucht?'
         vorher: { markiere: [0, 0], rechnung: true }
         knopf: 'Ausrechnen'
-        text: '<p>Je ME E1 sind es $13$ ME R1, je ME E2 $21$ ME R1. Für den ganzen Auftrag: $13\cdot 100+21\cdot 200=5500$ ME R1. Das ist Zeile 1 von $RE$ mal Mengenvektor $\vec{m}$.</p>'
+        text: '<p>Je ME E1 sind es $13$ ME R1, je ME E2 $21$ ME R1. Für den ganzen Auftrag: $13\cdot 100+21\cdot 200=5\,500$ ME R1. Das ist Zeile 1 von $RE$ mal Mengenvektor $\vec{m}$.</p>'
         zeige: { eintraege: [[0, 0]] }
       - typ: aufdecken
         frage: 'Alle drei Rohstoffe'
@@ -31,7 +31,7 @@ karten:
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Vom Input zum Output'
-    text: '<p>Im Lager liegen $2000$ ME R1, $800$ ME R2 und $900$ ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden.</p>$$RZ=\begin{pmatrix}5&2&1\\0&4&0\\1&0&6\end{pmatrix},\quad\vec{r}=\begin{pmatrix}2000\\800\\900\end{pmatrix}$$'
+    text: '<p>Im Lager liegen $2\,000$ ME R1, $800$ ME R2 und $900$ ME R3. Sie sollen vollständig zu Zwischenprodukten verarbeitet werden.</p>$$RZ=\begin{pmatrix}5&2&1\\0&4&0\\1&0&6\end{pmatrix},\quad\vec{r}=\begin{pmatrix}2\,000\\800\\900\end{pmatrix}$$'
     schritte:
       - typ: auswahl
         frage: 'Jetzt ist der Input $\vec{r}$ bekannt und der Output $\vec{z}$ gesucht. Welche Rechnung liefert $\vec{z}$?'
@@ -45,7 +45,7 @@ karten:
 
   - phase: vormachen
     titel: 'Reicht das Lager?'
-    text: '<p>Für den Auftrag über $100$ ME E1 und $200$ ME E2 werden $5500$ ME R1, $2000$ ME R2 und $3800$ ME R3 benötigt. Im Lager liegen $6000$ ME R1, $1800$ ME R2 und $3800$ ME R3.</p>'
+    text: '<p>Für den Auftrag über $100$ ME E1 und $200$ ME E2 werden $5\,500$ ME R1, $2\,000$ ME R2 und $3\,800$ ME R3 benötigt. Im Lager liegen $6\,000$ ME R1, $1\,800$ ME R2 und $3\,800$ ME R3.</p>'
     schritte:
       - typ: eingabe
         frage: 'Vergleiche Rohstoff für Rohstoff: Wie viel muss nachbestellt werden? Trage $0$ ein, wenn der Bestand reicht.'
@@ -54,18 +54,18 @@ karten:
           - { label: 'R2:', loesung: 200, einheit: 'ME' }
           - { label: 'R3:', loesung: 0, einheit: 'ME' }
         hinweis: 'Rechne Lagerbestand minus Bedarf. Nur wo das Ergebnis negativ ist, fehlt etwas.'
-        danach: '$$\begin{pmatrix}6000\\1800\\3800\end{pmatrix}-\begin{pmatrix}5500\\2000\\3800\end{pmatrix}=\begin{pmatrix}500\\-200\\0\end{pmatrix}$$<p>Nur R2 fehlt: $200$ ME nachbestellen. Der Überschuss bei R1 gleicht das nicht aus.</p>'
+        danach: '$$\begin{pmatrix}6\,000\\1\,800\\3\,800\end{pmatrix}-\begin{pmatrix}5\,500\\2\,000\\3\,800\end{pmatrix}=\begin{pmatrix}500\\-200\\0\end{pmatrix}$$<p>Nur R2 fehlt: $200$ ME nachbestellen. Der Überschuss bei R1 gleicht das nicht aus.</p>'
 
   - phase: vormachen
     titel: 'Produktion im Verhältnis'
-    text: '<p>Mit demselben Lagerbestand ($6000$ ME R1, $1800$ ME R2, $3800$ ME R3) sollen E1 und E2 im Verhältnis $1:2$ hergestellt werden, und zwar so viel wie möglich.</p>'
+    text: '<p>Mit demselben Lagerbestand ($6\,000$ ME R1, $1\,800$ ME R2, $3\,800$ ME R3) sollen E1 und E2 im Verhältnis $1:2$ hergestellt werden, und zwar so viel wie möglich.</p>'
     schritte:
       - typ: aufdecken
         frage: 'Ansatz mit $x$'
         knopf: 'Zeigen'
         text: '<p>Verhältnis $1:2$ heißt: von E2 doppelt so viel wie von E1.</p>$$\vec{m}=\begin{pmatrix}x\\2x\end{pmatrix}$$<p>Der Rohstoffbedarf hängt dann von $x$ ab:</p>$$\begin{align*}RE\cdot\begin{pmatrix}x\\2x\end{pmatrix}&=\begin{pmatrix}13x+42x\\4x+16x\\8x+30x\end{pmatrix}\\&=\begin{pmatrix}55x\\20x\\38x\end{pmatrix}\end{align*}$$'
       - typ: auswahl
-        frage: 'Der Bedarf darf den Bestand nicht übersteigen: $$\begin{align*}55x&\le 6000\\20x&\le 1800\\38x&\le 3800\end{align*}$$ Das ergibt $x\le 109{,}1$, $x\le 90$ und $x\le 100$. Welches $x$ ist das größte mögliche?'
+        frage: 'Der Bedarf darf den Bestand nicht übersteigen: $$\begin{align*}55x&\le 6\,000\\20x&\le 1\,800\\38x&\le 3\,800\end{align*}$$ Das ergibt $x\le 109{,}1$, $x\le 90$ und $x\le 100$. Welches $x$ ist das größte mögliche?'
         optionen:
           - '$x=90$'
           - '$x=100$'
@@ -77,7 +77,7 @@ karten:
       - typ: aufdecken
         frage: 'Variante: Nur ein Bestand ist vorgegeben'
         knopf: 'Zeigen'
-        text: '<p>Von Z1 sind $1600$ ME vorrätig und sollen vollständig verbraucht werden, alles andere wird passend beschafft. E1 und E2 sollen im Verhältnis $1:1$ entstehen, also $\vec{m}=\begin{pmatrix}x\\x\end{pmatrix}$.</p><p>Dann zählt nur die Zeile von Z1 in $ZE$, sie lautet $(2\;\;3)$. Statt Ungleichungen entsteht eine Gleichung:</p>$$\begin{align*}2x+3x&=1600\\ x&=320\end{align*}$$<p>Es werden je $320$ ME E1 und E2 hergestellt.</p>'
+        text: '<p>Von Z1 sind $1\,600$ ME vorrätig und sollen vollständig verbraucht werden, alles andere wird passend beschafft. E1 und E2 sollen im Verhältnis $1:1$ entstehen, also $\vec{m}=\begin{pmatrix}x\\x\end{pmatrix}$.</p><p>Dann zählt nur die Zeile von Z1 in $ZE$, sie lautet $(2\;\;3)$. Statt Ungleichungen entsteht eine Gleichung:</p>$$\begin{align*}2x+3x&=1\,600\\ x&=320\end{align*}$$<p>Es werden je $320$ ME E1 und E2 hergestellt.</p>'
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen

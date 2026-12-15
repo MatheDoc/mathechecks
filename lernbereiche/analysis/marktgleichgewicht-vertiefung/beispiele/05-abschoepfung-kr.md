@@ -44,8 +44,8 @@ Durch einen Teilmarkt soll ein Teil der Konsumentenrente abgeschöpft werden. Au
 $$
 \begin{align*}
 -0{,}02x^2-0{,}5x+60&=0{,}5x+10\\
-x^2+50x-2500&=0\\
-x&=-25\pm\sqrt{625+2500}\\
+x^2+50x-2\,500&=0\\
+x&=-25\pm\sqrt{625+2\,500}\\
 x_G&\approx 30{,}90 \quad (x\approx -80{,}90 \text{ entfällt})\\
 p_G&=p_A(30{,}90)\approx 25{,}45
 \end{align*}
@@ -58,7 +58,7 @@ Auf dem Teilmarkt kaufen alle, die mindestens $40$ GE/ME zu zahlen bereit sind:
 $$
 \begin{align*}
 -0{,}02x^2-0{,}5x+60&=40\\
-x^2+25x-1000&=0\\
+x^2+25x-1\,000&=0\\
 x&\approx 21{,}50 \quad (x\approx -46{,}50 \text{ entfällt})
 \end{align*}
 $$

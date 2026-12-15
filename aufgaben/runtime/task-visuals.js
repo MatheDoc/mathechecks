@@ -3,6 +3,7 @@ import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure } from "..
 import { plotlyRender } from "../../assets/js/visuals/plotly-defaults.js?v=20261205-title-wrap";
 import { buildVerflechtungsdiagrammFigure } from "../../assets/js/visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
 import { buildVennFigure } from "../../assets/js/visuals/venn.js?v=20261127-venn";
+import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 
 function toNumber(value, fallback) {
     const numeric = Number(value);
@@ -635,7 +636,7 @@ function buildWktTable(spec) {
     // Reine Zahlen als Text wie in der Vier-Felder-Tafel (Minuszeichen U+2212), Terme wie p-2{,}8 als LaTeX
     const zahlOderTerm = (v) => {
         const text = String(v).replace("{,}", ",").replace(".", ",");
-        return /^-?\d+(,\d+)?$/.test(text) ? text.replace("-", "\u2212") : `\\( ${String(v).replace(".", "{,}")} \\)`;
+        return /^-?\d+(,\d+)?$/.test(text) ? gruppiereZahltext(text).replace("-", "\u2212") : `\\( ${String(v).replace(".", "{,}")} \\)`;
     };
     const xZellen = xVals.map((v, i) => wert(v, `x${i}`, zahlOderTerm));
     const pZellen = pVals.map((v, i) => wert(v, `p${i}`, zahlOderTerm));
@@ -681,7 +682,7 @@ function buildDatenTabelle(spec) {
             if (wert == null && zeilenIndex !== null && key in felder) {
                 el.innerHTML = `<span class="feld-host" data-feld="${key}"></span>`;
             } else if (typeof wert === "number") {
-                el.textContent = String(wert).replace(".", ",");
+                el.textContent = gruppiereZahltext(String(wert).replace(".", ","));
             } else {
                 // Texte aus dem Generator, LaTeX in $…$ erlaubt (MathJax setzt es mit der Einleitung)
                 el.innerHTML = String(wert ?? "");

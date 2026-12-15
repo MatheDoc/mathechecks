@@ -51,7 +51,7 @@ In der Fahrschule bestehen 60 % die Theorieprüfung im ersten Versuch ($A$). Vo
 
 **Summe an jedem Knoten:** Jede Person, die an einem Knoten ankommt, geht genau einen der Äste weiter: Sie besteht oder sie fällt durch. Da die Summe aller Wahrscheinlichkeiten eines Zufallsexperiments immer gleich 1 ist, ist auch die Summe der Wahrscheinlichkeiten aller Äste, die von einem Knotenpunkt starten, gleich 1. So erhalten wir $P(\overline{A})=1-0{,}6=0{,}4$, und auf der zweiten Stufe stehen an den Ästen zu $\overline{B}$ die Werte $0{,}25$ und $0{,}45$.
 
-**Warum multipliziert wird:** Stell dir 1000 Personen vor. 600 von ihnen bestehen die Theorieprüfung im ersten Versuch, und 75 % dieser 600, also 450, bestehen auch die praktische Prüfung im ersten Versuch. Das sind 450 von 1000, also $0{,}45=0{,}6\cdot 0{,}75$. Am Pfadende steht ein Anteil vom Anteil. Jedes Pfadende gehört zu einem „und“-Ereignis: $P(A\cap B)=0{,}45$ ist die Wahrscheinlichkeit, beide Prüfungen im ersten Versuch zu bestehen. Die übrigen Pfadendwahrscheinlichkeiten sind $0{,}15$, $0{,}22$ und $0{,}18$.
+**Warum multipliziert wird:** Stell dir 1 000 Personen vor. 600 von ihnen bestehen die Theorieprüfung im ersten Versuch, und 75 % dieser 600, also 450, bestehen auch die praktische Prüfung im ersten Versuch. Das sind 450 von 1 000, also $0{,}45=0{,}6\cdot 0{,}75$. Am Pfadende steht ein Anteil vom Anteil. Jedes Pfadende gehört zu einem „und“-Ereignis: $P(A\cap B)=0{,}45$ ist die Wahrscheinlichkeit, beide Prüfungen im ersten Versuch zu bestehen. Die übrigen Pfadendwahrscheinlichkeiten sind $0{,}15$, $0{,}22$ und $0{,}18$.
 
 **Kontrolle:** Jede Person endet auf genau einem Pfad. Deshalb ist auch die Summe der Pfadendwahrscheinlichkeiten gleich 1: $0{,}45+0{,}15+0{,}22+0{,}18=1$.
 
@@ -153,9 +153,9 @@ Bisher war das Baumdiagramm vorgegeben und hatte die Standardform mit zwei Ereig
 
 ### Baumdiagramme aus Sachtexten aufstellen und auswerten
 
-An einer Schule wurden 1200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
+An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
 
-- 240 der 1200 Befragten nutzen keine Lern-App.
+- 240 der 1 200 Befragten nutzen keine Lern-App.
 - 70 % der Nutzer der kostenlosen Version nutzen sie vor allem zur Prüfungsvorbereitung.
 - 12 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung.
 - Insgesamt nutzen 27 % aller Befragten eine Lern-App vor allem zur Unterhaltung.
@@ -179,7 +179,7 @@ Bei solchen Abläufen gibt die Zeit die Reihenfolge der Stufen vor. Bei Umfragen
 - **Anteil einer Gruppe** steht am Ast, der aus dieser Gruppe herausführt. „70 % der Nutzer der kostenlosen Version …“ bezieht sich nur auf G und gehört an den Ast von G nach V.
 - **Anteil aller mit zwei Merkmalen** ist ein Pfadende. „12 % aller Befragten nutzen die Bezahlversion vor allem zur Unterhaltung“ ist das Pfadende von B → U.
 - **Gesamtanteil über mehrere Gruppen** ist eine Summe von Pfadenden. „Insgesamt 27 % … zur Unterhaltung“ steht an keiner einzelnen Stelle, sondern ist die Summe der Pfadenden von G → U und B → U.
-- **Absolute Häufigkeiten** teilen wir durch die Gesamtzahl: $\frac{240}{1200}=0{,}2$. Der Wert steht am Ast zu K und ist zugleich das Pfadende, weil der Pfad dort endet.
+- **Absolute Häufigkeiten** teilen wir durch die Gesamtzahl: $\frac{240}{1\,200}=0{,}2$. Der Wert steht am Ast zu K und ist zugleich das Pfadende, weil der Pfad dort endet.
 
 {% include baumdiagramm-allgemein.html baum="G(U V[0,7]) B(U[|0,12] V) K[0,2|0,2]" %}
 

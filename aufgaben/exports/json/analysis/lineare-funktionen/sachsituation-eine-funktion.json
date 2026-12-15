@@ -67,11 +67,11 @@
     ]
   },
   {
-    "einleitung": "Für die lineare Abschreibung einer Maschine sind zwei Buchwerte bekannt:\n\nNach 3 Jahren beträgt der Buchwert 1720 €, nach 4 Jahren nur noch 1660 €.",
+    "einleitung": "Für die lineare Abschreibung einer Maschine sind zwei Buchwerte bekannt:\n\nNach 3 Jahren beträgt der Buchwert 1 720 €, nach 4 Jahren nur noch 1 660 €.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $B(t)$, die den Buchwert in Euro in Abhängigkeit von der Nutzungsdauer $t$ in Jahren angibt.",
       "Berechne den Buchwert der Maschine nach 9 Jahren.",
-      "Bestimme die Nutzungsdauer, nach der der Buchwert 1300 € beträgt."
+      "Bestimme die Nutzungsdauer, nach der der Buchwert 1 300 € beträgt."
     ],
     "antworten": [
       "$ B(t) = ${1:NUMERICAL:=-60,00:0,01}$ \\cdot t + ${1:NUMERICAL:=1900,00:0,01}",

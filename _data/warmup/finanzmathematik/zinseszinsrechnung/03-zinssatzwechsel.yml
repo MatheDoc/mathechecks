@@ -118,7 +118,7 @@ karten:
         frage: 'Gesucht ist die Dauer $n_2$, also liegt die Unbekannte in Phase 2. Berechne den Zwischenwert vorwärts: $$K_4=8\,000\cdot 1{,}03^4$$'
         felder:
           - { label: '$K_4=$', loesung: 9004.07, toleranz: 1, einheit: '€' }
-        hinweis: 'Taschenrechner: $8000\cdot 1{,}03^4$. Betrag ohne Tausenderpunkt eintragen, z. B. 1234,56.'
+        hinweis: 'Taschenrechner: $8\,000\cdot 1{,}03^4$. Betrag ohne Tausenderpunkt eintragen, z. B. 1234,56.'
       - typ: eingabe
         frage: 'In Phase 2 gilt $$11\,500=K_4\cdot 1{,}05^{n_2}$$ Löse nach $n_2$ auf, auf 2 Nachkommastellen.'
         felder:
@@ -142,7 +142,7 @@ karten:
         frage: 'Rechne den Zwischenwert aus.'
         felder:
           - { label: '$K_5=$', loesung: 6934.17, toleranz: 1, einheit: '€' }
-        hinweis: 'Rechne $7800:1{,}04^3$. Probe: Das Ergebnis liegt zwischen $6\,000$ € und $7\,800$ €.'
+        hinweis: 'Rechne $7\,800:1{,}04^3$. Probe: Das Ergebnis liegt zwischen $6\,000$ € und $7\,800$ €.'
       - typ: eingabe
         frage: 'Bestimme den Zinssatz der ersten Phase, auf 2 Nachkommastellen.'
         felder:

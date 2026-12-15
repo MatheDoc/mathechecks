@@ -116,15 +116,11 @@ Kommen mindestens 10 von 50 Schülern zu spät, geht die Lehrerin von einem gest
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Löse die Aufgabe mit vollständigem Rechenweg.
-
 <div data-ab-training="2" data-raum="7" data-titel="Aufgabe 4"></div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
-
-Löse die Aufgabe mit vollständigem Rechenweg.
 
 <div data-ab-training="3" data-raum="7" data-titel="Aufgabe 5"></div>
 </section>

@@ -185,7 +185,7 @@ karten:
         frage: 'Jetzt ausrechnen (Betrag ohne Tausenderpunkt eintragen).'
         felder:
           - { label: '$K_0=$', loesung: 8151.58, toleranz: 1, einheit: '€' }
-        hinweis: 'Rechne $9000:1{,}02^5$. Probe: Das Ergebnis muss kleiner als $9\,000$ € sein.'
+        hinweis: 'Rechne $9\,000:1{,}02^5$. Probe: Das Ergebnis muss kleiner als $9\,000$ € sein.'
         danach: '<p>Herr Klein müsste heute rund $8\,151{,}58$ € zurücklegen.</p>'
 
   - phase: mitmachen

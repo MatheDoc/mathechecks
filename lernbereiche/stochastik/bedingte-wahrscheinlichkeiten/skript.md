@@ -20,7 +20,7 @@ Ein Hersteller von Fahrradrahmen prüft jeden Rahmen mit einem Ultraschallgerät
 
 Das Gerät schlägt bei einem Rahmen Alarm. Wie wahrscheinlich ist es, dass dieser Rahmen wirklich einen Haarriss hat? Naheliegend ist die Antwort „95&nbsp;%“. Sie ist falsch, und der Grund dafür ist der Kern dieses Lernbereichs.
 
-Wir stellen uns 1000 geprüfte Rahmen vor:
+Wir stellen uns 1 000 geprüfte Rahmen vor:
 
 - 40 Rahmen haben einen Haarriss. Bei 95&nbsp;% davon, also bei 38 Rahmen, schlägt das Gerät Alarm.
 - 960 Rahmen sind intakt. Bei 5&nbsp;% davon, also bei 48 Rahmen, schlägt das Gerät trotzdem Alarm.
@@ -134,7 +134,7 @@ $$
 \text{Wahrscheinlichkeit} = \text{Anteil} =\frac{\text{Teil}}{\text{Ganzes}}.
 $$
 
-Bei $P(D\cap A)$ ist das Ganze die Menge **aller Rahmen**, bei $P_A(D)$ nur die Menge **der Rahmen mit Alarm**. In der Einführung waren das 38 von 1000 bzw. 38 von 86 Rahmen.
+Bei $P(D\cap A)$ ist das Ganze die Menge **aller Rahmen**, bei $P_A(D)$ nur die Menge **der Rahmen mit Alarm**. In der Einführung waren das 38 von 1 000 bzw. 38 von 86 Rahmen.
 
 **Das inverse Baumdiagramm.** Die Wahrscheinlichkeiten $P_A(D)$, $P_A(\overline{D})$, $P_{\overline{A}}(D)$ und $P_{\overline{A}}(\overline{D})$ können wir im Baumdiagramm der Prüfung **nicht** ablesen. Um diese bedingten Wahrscheinlichkeiten ablesen zu können, benötigen wir $A$ und $\overline{A}$ auf der ersten und $D$ und $\overline{D}$ auf der zweiten Stufe. Mit anderen Worten: Wir müssen ein neues Baumdiagramm aufstellen, das sogenannte **inverse Baumdiagramm**, in dem die Stufen vertauscht sind.
 
@@ -317,7 +317,7 @@ Der Qualitätsbericht des Rahmenherstellers ($D$: Haarriss, $A$: Alarm des Prüf
 
 Signalwörter wie „von den …“, „bei den …“ oder „unter den …“ zeigen eine Bedingung an, „aller“ oder „insgesamt“ das Ganze.
 
-**Baum oder Tafel?** Beide Darstellungen führen zum Ziel. Ein Baumdiagramm liegt nahe, wenn der Text Anteile einer Gruppe in Baumrichtung nennt wie in Satz 2. Eine Vier-Felder-Tafel ist bequem, wenn vor allem Anteile aller gegeben sind wie in Satz 1 und 3, oder wenn Bedingungen in beiden Richtungen vorkommen. Eine bedingte Angabe tragen wir in die Tafel nicht direkt ein, sondern rechnen sie mit der Pfadmultiplikationsregel in ein inneres Feld um. Bei absoluten Häufigkeiten wie „48 von 1000 Rahmen“ können wir auch eine Tafel mit Anzahlen aufstellen und die Anteile am Ende durch Division bestimmen.
+**Baum oder Tafel?** Beide Darstellungen führen zum Ziel. Ein Baumdiagramm liegt nahe, wenn der Text Anteile einer Gruppe in Baumrichtung nennt wie in Satz 2. Eine Vier-Felder-Tafel ist bequem, wenn vor allem Anteile aller gegeben sind wie in Satz 1 und 3, oder wenn Bedingungen in beiden Richtungen vorkommen. Eine bedingte Angabe tragen wir in die Tafel nicht direkt ein, sondern rechnen sie mit der Pfadmultiplikationsregel in ein inneres Feld um. Bei absoluten Häufigkeiten wie „48 von 1 000 Rahmen“ können wir auch eine Tafel mit Anzahlen aufstellen und die Anteile am Ende durch Division bestimmen.
 
 **Behauptungen beurteilen.** Viele Aufgaben formulieren eine Behauptung, etwa „Wenn das Gerät Alarm schlägt, ist der Rahmen mit 95&nbsp;% Wahrscheinlichkeit defekt“. Wir übersetzen sie zuerst in Symbole, hier $P_A(D)=0{,}95$, und bestimmen dann den tatsächlichen Wert. Mit $P_A(D)\approx 0{,}4419$ ist die Behauptung falsch, sie verwechselt $P_A(D)$ mit $P_D(A)$.
 

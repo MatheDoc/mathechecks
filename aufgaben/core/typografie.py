@@ -4,7 +4,13 @@ Gesetzt werden sie zwischen Zahl und Einheit (5 %, 120 €, 3 ME, 2 h),
 zwischen einer Formel und einer folgenden Einheit ($p = 3$ %), in
 Tausendergruppen (10 000) und in mehrteiligen Abkürzungen (z. B., d. h.).
 
-Nicht angefasst werden LaTeX-Bereiche, Code, HTML-Tags, Liquid-Tags, URLs
+Tausendergruppen (Konvention seit 2026-12-15): ab vier Stellen vor dem Komma,
+im Fließtext mit geschütztem Leerzeichen (7 770,27 €), in Formeln mit \\,
+(7\\,770{,}27), nie mit Punkt. Ungruppierte Zahlen werden gruppiert, Tausender-
+punkte ersetzt. Zahlenformat für Generatoren: ``zahl_de``.
+
+In LaTeX-Bereichen werden nur \\% und Tausendergruppen gesetzt. Nicht angefasst
+werden Code, HTML-Tags, Liquid-Tags, URLs
 und CLOZE-Platzhalter. Die Funktion ist idempotent.
 """
 
@@ -59,6 +65,12 @@ _ZAHL_EINHEIT = re.compile(r"(?<=\d) (?=" + _EINHEIT + ")")
 _FORMEL_EINHEIT = re.compile(_F_ZU + " (?=" + _EINHEIT + ")")
 _ZAHL_PROZENT_OHNE = re.compile(r"(?<![\w,.])(\d+(?:,\d+)?)(?=%(?![\w]))")
 _TAUSENDER = re.compile(r"(?<![\d,.])\d{1,3}(?: \d{3})+(?![\d])")
+# Ganzzahlteil ab vier Stellen (nicht vor Bindestrich/Halbgeviertstrich mit Ziffer: Zeiträume 1903–1987), ungruppiert oder mit Tausenderpunkten (12.345,67); nicht in Wörtern,
+# Farbcodes, Dezimalstellen (0,1234 bzw. 0{,}1234) oder Punktdezimalzahlen (0.1234).
+_TEXT_ZAHL = re.compile(r"(?<![\w#.,/\\])(?<!\{,\})(\d{1,3}(?:\.\d{3})+|\d{4,})(?![-/–]\d)(?=,\d|[^\w.]|\.(?!\d)|$)")
+_FORMEL_ZAHL = re.compile(r"(?<![\w.,])(?<!(?<!\\)\\)(?<!\{,\})(\d{4,})(?![\d.])")
+_REINE_ZAHL = re.compile(r"\s*[-+−]?[\d.,]+\s*")
+
 _ABKUERZUNG = re.compile(
     r"\b(" + "|".join(f"{a}\\. ?{b}" for a, b in _ABKUERZUNGEN) + r")\."
 )
@@ -81,14 +93,49 @@ def _demaskiere(text: str, auf: str, zu: str, ablage: list[str]) -> str:
     return text
 
 
+def _gruppiere(ziffern: str, trenner: str) -> str:
+    if len(ziffern) < 4:
+        return ziffern
+    kopf = len(ziffern) % 3 or 3
+    return ziffern[:kopf] + "".join(trenner + ziffern[i:i + 3] for i in range(kopf, len(ziffern), 3))
+
+
+def zahl_de(value: float, decimals: int = 0, trenner: str = NBSP) -> str:
+    """Zahl im deutschen Format: Dezimalkomma, Tausendergruppen ab vier Stellen (Standard: geschütztes
+    Leerzeichen; in LaTeX ``trenner="\\,"`` und Komma als ``{,}`` selbst setzen)."""
+    text = f"{abs(value):.{decimals}f}"
+    ganz, _, nach = text.partition(".")
+    vorzeichen = "-" if value < 0 and float(text) != 0 else ""
+    return vorzeichen + _gruppiere(ganz, trenner) + (f",{nach}" if nach else "")
+
+
+_JAHR_DAVOR = re.compile(
+    r"(?:\b(?:Jahr|Jahre|Jahren|Jahres|seit|im|bis|ab|von|vor|nach|um|Ende|Anfang|Mitte|Herbst|Frühjahr|Sommer|Winter|"
+    r"Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)|[–-])\s*$",
+    re.I,
+)
+
+
+def _text_zahl(m: re.Match[str]) -> str:
+    roh = m.group(1)
+    # Jahreszahlen („seit 2020“, „im Jahr 2025“) bleiben ungruppiert.
+    if roh.isdigit() and len(roh) == 4 and 1800 <= int(roh) <= 2199 and _JAHR_DAVOR.search(m.string[:m.start()]):
+        return roh
+    # Im deutschen Fließtext ist „1.500“ ein Tausenderpunkt (Dezimalzahlen stehen mit Komma).
+    return _gruppiere(roh.replace(".", ""), NBSP)
+
+
 def _formel(segment: str) -> str:
-    """In Formeln: 63\\% -> 63\\,\\% (ein normales Leerzeichen verschluckt LaTeX)."""
-    return _MATHE_PROZENT.sub(lambda m: "\\,", segment)
+    """In Formeln: 63\\% -> 63\\,\\% (ein normales Leerzeichen verschluckt LaTeX), 4195 -> 4\\,195."""
+    segment = _MATHE_PROZENT.sub(lambda m: "\\,", segment)
+    return _FORMEL_ZAHL.sub(lambda m: _gruppiere(m.group(1), "\\,"), segment)
 
 
 def schuetze_leerzeichen(text: str) -> str:
     if not text or not any(c.isdigit() or c == "." for c in text):
         return text
+    if _REINE_ZAHL.fullmatch(text):
+        return text  # Datenwert (Achsenwert, Antwort), kein Satz
     geschuetzt: list[str] = []
     formeln: list[str] = []
     for muster in _SCHUTZ:
@@ -97,6 +144,7 @@ def schuetze_leerzeichen(text: str) -> str:
 
     text = _ZAHL_PROZENT_OHNE.sub(r"\1" + NBSP, text)
     text = _TAUSENDER.sub(lambda m: m.group(0).replace(" ", NBSP), text)
+    text = _TEXT_ZAHL.sub(_text_zahl, text)
     text = _ZAHL_EINHEIT.sub(NBSP, text)
     text = _FORMEL_EINHEIT.sub(_F_ZU + NBSP, text)
     text = _ABKUERZUNG.sub(lambda m: m.group(0)[:2] + NBSP + m.group(0)[2:].lstrip(" "), text)

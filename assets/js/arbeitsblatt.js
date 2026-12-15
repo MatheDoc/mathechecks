@@ -4,13 +4,14 @@
 //   [data-ab-training="auto"|"i"]      Trainingsaufgabe; auto = glatteste Ergebnisse (Index 0-basiert sonst);
 //                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe;
 //                                      .ab-training-loesung[data-aufgabe="i"] darin ersetzt die Endwert-Lösung
+//                                      Baumwahl (tree-choice) wird zu „Zeichne das Baumdiagramm“
 //   [data-ab-fehler]                   Fehler finden (fehlerloesungen/NN-<sammlung>.html);
 //                                      optional data-zusatz="…" als weiterer Auftrag,
 //                                      data-raum="n" (Summe) oder "a,b,c" (je Auftrag) Schreibzeilen
 //   [data-ab-test="i,j,…"|"auto"]      Abschlusscheck (Indizes 0-basiert, je Blatt gewählt); auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
-import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261214-baum9";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261214-baum9";
+import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261215-zahlformat";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261215-zahlformat";
 
 const body = document.body;
 const ctx = {
@@ -134,8 +135,8 @@ function zahlLoesung(wert, toleranz, ablesen) {
         }
     }
     const [ganz, nach] = Math.abs(zahl).toFixed(stellen).split(".");
-    // Tausendertrennung mit schmalem Leerzeichen ab fünf Stellen (1 537 148,30)
-    const gruppiert = ganz.length > 4 ? ganz.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ganz;
+    // Tausendergruppen ab vier Stellen mit geschütztem Leerzeichen (7 770,27; Zahlformat der Plattform)
+    const gruppiert = ganz.length > 3 ? ganz.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") : ganz;
     return `${prefix}${zahl < 0 ? "−" : ""}${gruppiert}${nach ? "," + nach : ""}`;
 }
 
@@ -192,6 +193,22 @@ function darstellungMitLoesungen(aufgabe, felder) {
     return vis;
 }
 
+// Baumwahl (visual tree-choice): Auf Papier wird der Baum gezeichnet statt aus A–D gewählt. Liefert die
+// Teilaufgabe der Wahl und den passenden Baum fürs Lösungsblatt, sonst null.
+function baumZeichnen(aufgabe) {
+    const spec = aufgabe.visual?.spec;
+    if (spec?.type !== "tree-choice") return null;
+    const labels = (spec.labels || []).map(String);
+    for (const [k, antwort] of (aufgabe.antworten || []).entries()) {
+        const m = [...String(antwort).matchAll(CLOZE)][0];
+        if (!m || (m[1] !== "MC" && m[1] !== "MULTICHOICE")) continue;
+        const richtig = m[2].split("~").find((o) => o.startsWith("="))?.slice(1);
+        const idx = labels.indexOf(richtig);
+        if (idx >= 0 && spec.options?.[idx]) return { k, baum: spec.options[idx] };
+    }
+    return null;
+}
+
 async function training(host) {
     const daten = await ladeJson(`/aufgaben/exports/json/${ctx.gebiet}/${ctx.lernbereich}/${ctx.sammlung}.json`);
     const titel = host.dataset.titel || "Trainingsaufgabe";
@@ -210,7 +227,8 @@ async function training(host) {
         const box = el("div", "ab-training");
         // Arbeitsauftrag für die Eingaben in der Darstellung (a.auftrag) steht im Druck hinter der Einleitung.
         box.appendChild(el("p", null, a.auftrag ? `${a.einleitung} ${a.auftrag}` : a.einleitung));
-        if (a.visual) {
+        const zeichnen = baumZeichnen(a);
+        if (a.visual && !zeichnen) {
             const vis = el("div", "ab-training-visual");
             box.appendChild(vis);
             host.appendChild(box);
@@ -231,6 +249,15 @@ async function training(host) {
         const ol = el("ol", listenklasse);
         const lsg = el("ol", listenklasse);
         teile.forEach(({ frage, k }) => {
+            if (zeichnen?.k === k) {
+                const li = el("li", null, "Zeichne das Baumdiagramm zum Sachverhalt.");
+                li.appendChild(rechenraum(Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : 6));
+                ol.appendChild(li);
+                const lsgLi = el("li");
+                renderVisual({ visual: { spec: { type: "baum", baum: zeichnen.baum } } }, lsgLi);
+                lsg.appendChild(lsgLi);
+                return;
+            }
             const d = clozeDruck(a.antworten[k] || "", Boolean(a.visual));
             const li = el("li", null, `${frage}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
             const raum = Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : d.raum;

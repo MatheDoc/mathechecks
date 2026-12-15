@@ -68,7 +68,7 @@ Ein Unternehmen ist alleiniger Anbieter eines Produkts mit der Preis-Absatz-Funk
     \begin{align*}
     -1{,}5x^2-4x+108-a&=0 \quad |\cdot(-2)\\
     3x^2+8x+2a-216&=0\\
-    x_{1,2}&=\frac{-8\pm\sqrt{8^2-4\cdot 3\cdot(2a-216)}}{2\cdot 3}=\frac{-8\pm\sqrt{2656-24a}}{6}\\
+    x_{1,2}&=\frac{-8\pm\sqrt{8^2-4\cdot 3\cdot(2a-216)}}{2\cdot 3}=\frac{-8\pm\sqrt{2\,656-24a}}{6}\\
     x_{Gmax}&=\frac{-4+\sqrt{664-6a}}{3}
     \end{align*}
     $$

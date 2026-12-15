@@ -27,7 +27,7 @@ a) Richtig oder falsch? Kreuze an.
 <tr><td>Nach fünf Jahren hat Mara schon mehr als die Hälfte der 60 000 € getilgt.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 <tr><td>Im 5. Jahr tilgt Mara mehr als im 1. Jahr.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 <tr><td>Nach einer Sondertilgung zahlt Mara in den Folgejahren weniger Zinsen.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
-<tr><td>Nach einer Tilgungspause im 6. Jahr beträgt die Restschuld am Ende des 6. Jahres immer noch 33 641,25 €.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Im Pausenjahr zahlt Mara weniger Zinsen als im 5. Jahr.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 </tbody>
 </table>
 
@@ -49,19 +49,26 @@ a)
 1. Falsch: Getilgt sind $60\,000-33\,641{,}25=26\,358{,}75$ €, also weniger als die Hälfte. In den ersten Jahren besteht die Annuität zu einem großen Teil aus Zinsen.
 2. Richtig: Im 1. Jahr fallen 5 % von 60 000 €, also 3 000 € Zinsen an, Mara tilgt $7\,770{,}27-3\,000=4\,770{,}27$ €. Danach sinkt die Restschuld, damit sinken die Zinsen, und von der gleichen Annuität bleibt jedes Jahr mehr für die Tilgung.
 3. Richtig: Die Zinsen werden auf die Restschuld berechnet, und die ist nach der Sondertilgung kleiner.
-4. Richtig: Im Pausenjahr werden nur die Zinsen gezahlt, getilgt wird nichts.
+4. Richtig: Die Zinsen im 6. Jahr werden auf die Restschuld nach 5 Jahren berechnet, die Zinsen im 5. Jahr auf die größere Restschuld nach 4 Jahren.
 
-b) Sondertilgung: Die Annuität sinkt bzw. die Gesamtlaufzeit sinkt. Tilgungspause: Die Annuität steigt bzw. die Gesamtlaufzeit steigt (um das Pausenjahr). Die Begründung steht in der Erklärung nach dieser Aufgabe.
+b)
+
+1. Sinkt: In derselben Zeit ist weniger Schuld zu tilgen.
+2. Sinkt: Die kleinere Restschuld ist mit derselben Annuität schneller getilgt.
+3. Steigt: Dieselbe Schuld muss in einem Jahr weniger getilgt werden.
+4. Steigt: Nach der Pause ist noch dieselbe Schuld offen wie vorher, die Rückzahlung verschiebt sich um das Pausenjahr.
 </div>
 </section>
 
 <div class="ab-info" markdown="1">
 Ob Sondertilgung oder Tilgungspause: Für die Zeit danach zählt nur die **Restschuld** nach der Änderung. Sie wird wie ein **neues Darlehen** zum selben Zinssatz behandelt.
 
-- **Gesamtlaufzeit fest:** Nach einer Sondertilgung ist in derselben Zeit weniger zu tilgen, die Annuität sinkt. Nach einer Tilgungspause fehlt ein Tilgungsjahr, die Annuität steigt.
-- **Annuität fest:** Nach einer Sondertilgung ist die kleinere Restschuld schneller getilgt, die Laufzeit verkürzt sich. Nach einer Tilgungspause ist die Lage wie vor der Pause, die Gesamtlaufzeit verlängert sich um das Pausenjahr.
+Dabei sind zwei Laufzeiten zu unterscheiden:
 
-Gerechnet wird mit den Formeln für Annuitätendarlehen ($RK_k$: Restschuld nach $k$ Jahren, $T_1$: Tilgung im ersten Jahr):
+- **Gesamtlaufzeit:** vom Beginn des Darlehens bis zur letzten Annuität, ein Pausenjahr eingeschlossen.
+- **Restlaufzeit:** die Jahre, in denen nach der Änderung noch Annuitäten gezahlt werden.
+
+Gerechnet wird mit den Formeln für Annuitätendarlehen ($RK_k$: Restschuld nach $k$ Jahren, $T_1$: Tilgung im ersten Jahr, $n$: Laufzeit des Darlehens):
 
 $$
 A=\frac{K_0\cdot q^n\cdot(q-1)}{q^n-1}\qquad\qquad RK_k=K_0\cdot q^k-\frac{A\cdot(q^k-1)}{q-1}\qquad\qquad A=T_1\cdot q^n
@@ -77,9 +84,9 @@ $$
    - Sondertilgung: Restschuld minus Sonderbetrag.
    - Tilgungspause: Im Pausenjahr werden nur die Zinsen $RK\cdot\frac{p}{100}$ gezahlt, die Restschuld bleibt gleich.
 3. **Neu rechnen** mit der Restschuld $RK'$ nach der Änderung als neuem $K_0$:
-   - Gesamtlaufzeit fest: Annuitätenformel mit der Restlaufzeit als $n$; ein Pausenjahr zählt dabei nicht mit.
-   - Annuität fest: Tilgung im ersten Jahr nach der Änderung $T_1'=A-RK'\cdot\frac{p}{100}$, dann $n=\log_q\left(\frac{A}{T_1'}\right)$.
-4. **Ergebnis deuten:** mit der alten Annuität bzw. Laufzeit vergleichen; zur Gesamtlaufzeit gehört ein Pausenjahr dazu.
+   - Gesamtlaufzeit fest: Annuitätenformel mit der Restlaufzeit als $n$.
+   - Annuität fest: Tilgung im ersten Jahr nach der Änderung $T_1'=A-RK'\cdot\frac{p}{100}$, dann Restlaufzeit $n=\log_q\left(\frac{A}{T_1'}\right)$.
+4. **Ergebnis deuten:** mit der alten Annuität bzw. Laufzeit vergleichen. Gesamtlaufzeit = abgelaufene Jahre + ggf. Pausenjahr + Restlaufzeit.
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -90,37 +97,28 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Mara hat für ihr Café ein Annuitätendarlehen über 60 000 € zu 5 % mit einer Laufzeit von 10 Jahren aufgenommen; die Annuität beträgt 7 770,27 €. Nach 5 Jahren beträgt die Restschuld 33 641,25 €. Im 6. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen. Vervollständige die Rechnungen.
+Mara hat für ihr Café ein Annuitätendarlehen über 60 000 € zu 5 % mit einer Laufzeit von 10 Jahren aufgenommen; die Annuität beträgt 7 770,27 €. Nach 5 Jahren beträgt die Restschuld 33 641,25 €. Im 6. Jahr setzt sie die Tilgung aus und zahlt nur die Zinsen. Vervollständige die Rechnungen in a) und b).
 
 a) Zahlung im 6. Jahr:
 
 $$
-Z_6=33\,641{,}25\cdot\luecke[20mm]\approx\luecke[35mm]\,\text{€}
+Z_6=33\,641{,}25\cdot\luecke[20mm]\approx\luecke[40mm]\,\text{€}
 $$
 
 b) Die Gesamtlaufzeit von 10 Jahren bleibt. Nach dem Pausenjahr bleiben noch $n=\luecke[15mm]$ Jahre für die Tilgung:
 
 $$
-A'=\frac{33\,641{,}25\cdot 1{,}05^n\cdot 0{,}05}{1{,}05^n-1}\approx\luecke[35mm]\,\text{€}
+A'=\frac{33\,641{,}25\cdot 1{,}05^n\cdot 0{,}05}{1{,}05^n-1}\approx\luecke[40mm]\,\text{€}
 $$
 
-c) Stattdessen bleibt die Annuität bei 7 770,27 €.
+c) Stattdessen bleibt die Annuität bei 7 770,27 €. Wie viele Jahre dauert die Rückzahlung nach dem Pausenjahr noch, wie lange ist die Gesamtlaufzeit? Begründe ohne Rechnung.
 
-$$
-\begin{align*}
-T_1'&=7\,770{,}27-\luecke[35mm]=\luecke[35mm]\,\text{€}\\
-7\,770{,}27&=\luecke[35mm]\cdot 1{,}05^n\\
-1{,}05^n&\approx\luecke[30mm]\\
-n&=\log_{1{,}05}(\luecke[30mm])\approx\luecke[20mm]
-\end{align*}
-$$
-
-Nach der Pause dauert die Rückzahlung noch <span class="ab-luecke"></span> Jahre, die Gesamtlaufzeit beträgt <span class="ab-luecke"></span> Jahre.
+<div class="ab-raum" style="--zeilen:3"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-a) $Z_6=33\,641{,}25\cdot 0{,}05\approx 1\,682{,}06$ €.
+a) $Z_6=33\,641{,}25\cdot 0{,}05\approx 1\,682{,}06$ €.
 
-b) $n=4$: Von den 10 Jahren sind 5 vorbei, das 6. ist das Pausenjahr. 
+b) $n=4$: Von den 10 Jahren sind 5 vorbei, das 6. ist das Pausenjahr.
 
 $$
 A'=\frac{33\,641{,}25\cdot 1{,}05^4\cdot 0{,}05}{1{,}05^4-1}\approx 9\,487{,}23\,\text{€}
@@ -128,35 +126,58 @@ $$
 
 Das ist mehr als die bisherige Annuität.
 
-c)
-
-$$
-\begin{align*}
-T_1'&=7\,770{,}27-1\,682{,}06=6\,088{,}21\,\text{€}\\
-7\,770{,}27&=6\,088{,}21\cdot 1{,}05^n\\
-1{,}05^n&\approx 1{,}2763\\
-n&=\log_{1{,}05}(1{,}2763)\approx 5{,}00
-\end{align*}
-$$
-
-Nach der Pause dauert die Rückzahlung noch 5 Jahre, die Gesamtlaufzeit beträgt $5+1+5=11$ Jahre.
+c) Noch 5 Jahre, Gesamtlaufzeit $5+1+5=11$ Jahre: Nach dem Pausenjahr ist dieselbe Restschuld offen wie nach dem 5. Jahr, und Mara zahlt dieselbe Annuität. Also dauert die Rückzahlung genau so lange wie ohne Pause, nur ein Jahr später.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Löse die Aufgabe mit vollständigem Rechenweg.
+<div data-ab-training="0" data-raum="4,1,3,5" data-titel="Aufgabe 3">
+<div class="ab-training-loesung" data-aufgabe="0" markdown="1">
+a)
 
-<div data-ab-training="12" data-raum="4,1,3,6" data-titel="Aufgabe 3"></div>
+$$
+RK_5=100\,000\cdot 1{,}0425^5-\frac{9\,623{,}81\cdot(1{,}0425^5-1)}{0{,}0425}\approx 123\,134{,}66-52\,386{,}72=70\,747{,}94\,\text{€}
+$$
+
+b) $RK_5'=70\,747{,}94-14\,000=56\,747{,}94$ €
+
+c) Restlaufzeit $14-5=9$ Jahre:
+
+$$
+A'=\frac{56\,747{,}94\cdot 1{,}0425^9\cdot 0{,}0425}{1{,}0425^9-1}\approx 7\,719{,}39\,\text{€}
+$$
+
+d) $T_1'=9\,623{,}81-56\,747{,}94\cdot 0{,}0425\approx 9\,623{,}81-2\,411{,}79=7\,212{,}02$ €, also $1{,}0425^n=\frac{9\,623{,}81}{7\,212{,}02}\approx 1{,}3344$ und $n=\log_{1{,}0425}(1{,}3344)\approx 6{,}93$. Die Rückzahlung dauert noch knapp 7 Jahre statt 9.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Löse die Aufgabe mit vollständigem Rechenweg.
+<div data-ab-training="13" data-raum="4,1,3,5" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="13" markdown="1">
+a)
 
-<div data-ab-training="9" data-raum="4,1,3,6" data-titel="Aufgabe 4"></div>
+$$
+RK_{10}=100\,000\cdot 1{,}05^{10}-\frac{9\,226{,}99\cdot(1{,}05^{10}-1)}{0{,}05}\approx 162\,889{,}46-116\,056{,}09=46\,833{,}37\,\text{€}
+$$
+
+b) Nur die Zinsen: $Z_{11}=46\,833{,}37\cdot 0{,}05\approx 2\,341{,}67$ €. Die Restschuld bleibt bei $46\,833{,}37$ €.
+
+c) Restlaufzeit $16-11=5$ Jahre (das 11. Jahr ist das Pausenjahr):
+
+$$
+A'=\frac{46\,833{,}37\cdot 1{,}05^5\cdot 0{,}05}{1{,}05^5-1}\approx 10\,817{,}33\,\text{€}
+$$
+
+d) $T_1'=9\,226{,}99-2\,341{,}67=6\,885{,}32$ €, also $1{,}05^n=\frac{9\,226{,}99}{6\,885{,}32}\approx 1{,}3401$ und $n=\log_{1{,}05}(1{,}3401)\approx 6{,}00$. Die Rückzahlung dauert nach dem Pausenjahr noch 6 Jahre, die Gesamtlaufzeit beträgt $10+1+6=17$ Jahre.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
@@ -170,7 +191,7 @@ Löse die Aufgabe mit vollständigem Rechenweg.
 
 Herr Albers hat ein Annuitätendarlehen über 120 000 € zu 3 % mit einer Laufzeit von 20 Jahren aufgenommen; die Annuität beträgt 8 065,88 €. Zusammen mit der 10. Annuität möchte er eine Sondertilgung leisten. Danach will er die Annuität unverändert weiterzahlen und nach genau 5 weiteren Annuitäten schuldenfrei sein. Wie hoch muss die Sondertilgung sein?
 
-<div class="ab-raum" style="--zeilen:7"></div>
+<div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
 Restschuld nach 10 Jahren:
@@ -194,5 +215,5 @@ Die Sondertilgung beträgt $68\,803{,}69-36\,939{,}37=31\,864{,}32$ €. Das Da
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="4,5,7,8,9" data-titel="Abschlusscheck"></div>
 </section>

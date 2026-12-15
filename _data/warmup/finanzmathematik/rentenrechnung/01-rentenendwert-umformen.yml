@@ -130,7 +130,7 @@ karten:
         frage: '<strong>1.</strong> Vorschüssige Rente mit $r=1\,500$ €, $p=4\,\%$, $n=6$. Gesucht: $\overline{R}_n$. Der Ansatz steht da: $$\overline{R}_6=\frac{1\,500\cdot 1{,}04\cdot(1{,}04^6-1)}{0{,}04}$$ (Betrag ohne Tausenderpunkt eintragen)'
         felder:
           - { label: '$\overline{R}_6=$', loesung: 10347.44, toleranz: 1, einheit: '€' }
-        hinweis: 'Rechne $1500\cdot 1{,}04\cdot(1{,}04^6-1):0{,}04$ und runde auf 2 Nachkommastellen.'
+        hinweis: 'Rechne $1\,500\cdot 1{,}04\cdot(1{,}04^6-1):0{,}04$ und runde auf 2 Nachkommastellen.'
       - typ: eingabe
         frage: '<strong>2.</strong> Nachschüssige Rente mit $R_n=15\,000$ €, $p=4\,\%$, $n=10$. Gesucht: $r$. Eingesetzt: $$15\,000=r\cdot\frac{1{,}04^{10}-1}{0{,}04}$$ Rechne den Bruch ohne $r$ aus und teile $15\,000$ durch diesen Faktor.'
         felder:

@@ -37,7 +37,7 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
 - **Umsatz im Marktgleichgewicht:** Das ist die Fläche des grauen Rechtecks mit den Seitenlängen $x_G$ und $p_G$:
 
   $$
-  x_G\cdot p_G\approx 40\cdot 117=4680
+  x_G\cdot p_G\approx 40\cdot 117=4\,680
   $$
 
-  Der Umsatz im Marktgleichgewicht beträgt etwa $4680$ GE. Abgelesene Werte sind Näherungen; mit den exakten Werten ergibt sich $4742{,}13$ GE.
+  Der Umsatz im Marktgleichgewicht beträgt etwa $4\,680$ GE. Abgelesene Werte sind Näherungen; mit den exakten Werten ergibt sich $4\,742{,}13$ GE.

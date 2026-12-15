@@ -22,7 +22,7 @@ $$
 a(t)=(t^2+t-4)\cdot e^{-0{,}25t}+4
 $$
 
-entwickelt. Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat), 1 ME entspricht 1000 Konsolen.
+entwickelt. Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat), 1 ME entspricht 1 000 Konsolen.
 
 Wichtig ist die Einheit: $a(t)$ ist kein Bestand, sondern eine **Rate**. $a(4)\approx 9{,}89$ bedeutet: Vier Monate nach der Markteinführung werden ca. $9\,890$ Konsolen *pro Monat* verkauft. Wie viele Konsolen insgesamt verkauft wurden, klären wir erst im Abschnitt zum Gesamtabsatz.
 

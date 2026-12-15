@@ -16,6 +16,7 @@
  */
 
 import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261205-title-wrap";
+import { zahlDe } from "../utils/zahlformat.js";
 
 const FARBE_NACHFRAGE = "#1f77b4";
 const FARBE_ANGEBOT = "#d62728";
@@ -344,7 +345,7 @@ export function buildAbschoepfungZielFigure({
             hovertemplate: `Maximum<br>x<sub>2</sub> = %{x:.2f} ${einheitX}<br>A = %{y:.2f} ${einheitA}<extra></extra>`,
             cliponaxis: false,
         });
-        const fmt = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fmt = (n) => zahlDe(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         annotations.push({
             x: maximum.xMax,
             y: maximum.aMax,

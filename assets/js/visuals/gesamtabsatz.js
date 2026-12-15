@@ -13,6 +13,7 @@
  */
 
 import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261205-title-wrap";
+import { zahlDe } from "../utils/zahlformat.js";
 
 const FARBE_GRAPH = "#4363d8";
 const FARBE_FLAECHE = "rgba(67, 99, 216, 0.28)";
@@ -267,7 +268,7 @@ export function buildKumuliertFigure({
         { type: "line", x0: t1, x1: t2, y0: at1, y1: at1, line: { color: FARBE_GRAPH, dash: "dash", width: 1.5 } },
     ];
 
-    const fmt = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmt = (n) => zahlDe(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const rechtsVonT2 = t2 < 0.7 * tmax;
     const annotations = [
         {

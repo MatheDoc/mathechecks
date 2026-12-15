@@ -89,7 +89,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Marktgleichgewicht und Umsatz</strong>'
         knopf: 'Ablesen und rechnen'
-        text: '<p>Die Graphen schneiden sich etwa bei $(40\mid 117)$: $x_G\approx 40$ ME und $p_G\approx 117$ GE/ME.</p>$$x_G\cdot p_G\approx 40\cdot 117=4680$$<p>Der Umsatz beträgt etwa $4680$ GE. Abgelesene Werte sind Näherungen, genau sind es $4742{,}13$ GE.</p>'
+        text: '<p>Die Graphen schneiden sich etwa bei $(40\mid 117)$: $x_G\approx 40$ ME und $p_G\approx 117$ GE/ME.</p>$$x_G\cdot p_G\approx 40\cdot 117=4\,680$$<p>Der Umsatz beträgt etwa $4\,680$ GE. Abgelesene Werte sind Näherungen, genau sind es $4\,742{,}13$ GE.</p>'
         zeige: { punkte: [mg], flaechen: [umsatz] }
 
   # ── Phase C: Mitmachen ────────────────────────────────────

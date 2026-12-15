@@ -56,12 +56,12 @@
     ]
   },
   {
-    "einleitung": "Tagesproduktion in Stück wird für Linie A und Linie B als Zufallsgröße $ P $ modelliert. Für Linie A: $ E(P_A) = 2200 $, $ \\sigma(P_A) = 250 $. Für Linie B: $ E(P_B) = 2000 $, $ \\sigma(P_B) = 125 $.",
+    "einleitung": "Tagesproduktion in Stück wird für Linie A und Linie B als Zufallsgröße $ P $ modelliert. Für Linie A: $ E(P_A) = 2\\,200 $, $ \\sigma(P_A) = 250 $. Für Linie B: $ E(P_B) = 2\\,000 $, $ \\sigma(P_B) = 125 $.",
     "fragen": [
       "Bei welcher Linie ist die durchschnittliche Tagesproduktion höher?",
       "Welche Linie produziert konstanter?",
-      "An einem Arbeitstag produzierte Linie A 2125 Stück. Wie würdest du diesen Wert einordnen?",
-      "Linie B fertigte an einem Tag 1652 Stück. Ist das eine deutliche Abweichung vom Erwartungswert?"
+      "An einem Arbeitstag produzierte Linie A 2 125 Stück. Wie würdest du diesen Wert einordnen?",
+      "Linie B fertigte an einem Tag 1 652 Stück. Ist das eine deutliche Abweichung vom Erwartungswert?"
     ],
     "antworten": [
       "{1:MC:~=Linie A.~Linie B.~Beide Linien haben die gleiche mittlere Tagesproduktion.}",
@@ -75,7 +75,7 @@
     "fragen": [
       "Gib an, welche Aussage den Erwartungswert $ E(S) $ richtig deutet.",
       "Beurteile, ob sich das Angebot für die Versicherung im Mittel lohnt.",
-      "Bestimme den Gewinn, den die Versicherung bei 2000 Verträgen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
+      "Bestimme den Gewinn, den die Versicherung bei 2 000 Verträgen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
     ],
     "antworten": [
       "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 114 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 114 €.~Die Schadenzahlung beträgt höchstens 114 €.}",
@@ -112,12 +112,12 @@
     ]
   },
   {
-    "einleitung": "Tagesumsatz in € wird für Filiale Nord und Filiale Süd als Zufallsgröße $ U $ modelliert. Für Filiale Nord: $ E(U_A) = 11500 $, $ \\sigma(U_A) = 1200 $. Für Filiale Süd: $ E(U_B) = 9500 $, $ \\sigma(U_B) = 1800 $.",
+    "einleitung": "Tagesumsatz in € wird für Filiale Nord und Filiale Süd als Zufallsgröße $ U $ modelliert. Für Filiale Nord: $ E(U_A) = 11\\,500 $, $ \\sigma(U_A) = 1\\,200 $. Für Filiale Süd: $ E(U_B) = 9\\,500 $, $ \\sigma(U_B) = 1\\,800 $.",
     "fragen": [
       "Welche Filiale erzielt im Durchschnitt den höheren Tagesumsatz?",
       "Bei welcher Filiale schwankt der Tagesumsatz weniger?",
-      "Filiale Nord erzielte an einem Tag einen Umsatz von 9487 €. Handelt es sich um eine ungewöhnliche Abweichung?",
-      "An einem Verkaufstag erwirtschaftete Filiale Süd 10410 €. Wie ist dieser Wert zu bewerten?"
+      "Filiale Nord erzielte an einem Tag einen Umsatz von 9 487 €. Handelt es sich um eine ungewöhnliche Abweichung?",
+      "An einem Verkaufstag erwirtschaftete Filiale Süd 10 410 €. Wie ist dieser Wert zu bewerten?"
     ],
     "antworten": [
       "{1:MC:~=Filiale Nord.~Filiale Süd.~Beide Filialen haben den gleichen mittleren Tagesumsatz.}",
@@ -187,7 +187,7 @@
     "fragen": [
       "Gib an, welche Aussage den Erwartungswert $ E(S) $ richtig deutet.",
       "Beurteile, ob sich das Angebot für die Versicherung im Mittel lohnt.",
-      "Bestimme den Gewinn, den die Versicherung bei 5000 Verträgen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
+      "Bestimme den Gewinn, den die Versicherung bei 5 000 Verträgen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
     ],
     "antworten": [
       "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 89,10 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 89,10 €.~Die Schadenzahlung beträgt höchstens 89,10 €.}",
@@ -252,12 +252,12 @@
     ]
   },
   {
-    "einleitung": "Tägliche Ernte in kg wird für Betrieb A und Betrieb B als Zufallsgröße $ M $ modelliert. Für Betrieb A: $ E(M_A) = 1100 $, $ \\sigma(M_A) = 225 $. Für Betrieb B: $ E(M_B) = 1250 $, $ \\sigma(M_B) = 151 $.",
+    "einleitung": "Tägliche Ernte in kg wird für Betrieb A und Betrieb B als Zufallsgröße $ M $ modelliert. Für Betrieb A: $ E(M_A) = 1\\,100 $, $ \\sigma(M_A) = 225 $. Für Betrieb B: $ E(M_B) = 1\\,250 $, $ \\sigma(M_B) = 151 $.",
     "fragen": [
       "Bei welchem Betrieb ist der mittlere Tagesertrag größer?",
       "Bei welchem Betrieb ist der Tagesertrag konstanter?",
-      "Betrieb A erntete an einem Tag 1637 kg. Ist das eine deutliche Abweichung vom Erwartungswert?",
-      "An einem Erntetag brachte Betrieb B 1472 kg ein. Wie ist dieser Wert zu bewerten?"
+      "Betrieb A erntete an einem Tag 1 637 kg. Ist das eine deutliche Abweichung vom Erwartungswert?",
+      "An einem Erntetag brachte Betrieb B 1 472 kg ein. Wie ist dieser Wert zu bewerten?"
     ],
     "antworten": [
       "{1:MC:~Betrieb A.~=Betrieb B.~Beide Betriebe haben den gleichen mittleren Tagesertrag.}",

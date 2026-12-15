@@ -154,16 +154,16 @@ Wird ein Experiment $n$-mal durchgeführt und tritt das Ereignis $E$ dabei $H_n$
 
 **Empirisches Gesetz der großen Zahlen:** Wird ein Zufallsexperiment sehr oft unter gleichen Bedingungen wiederholt, so stabilisiert sich die relative Häufigkeit eines Ereignisses in der Nähe seiner Wahrscheinlichkeit.
 
-Das Widget simuliert solche Versuchsreihen und zeichnet die relative Häufigkeit nach jedem Wurf auf. Wähle den Würfel und erzeuge mit „+10“ eine kurze Reihe: Wie weit liegt die relative Häufigkeit von $\frac{1}{6}$ entfernt? Ergänze dann bis über $1000$ Würfe und starte mehrere neue Reihen. Wo liegen die Kurven am Anfang, wo am Ende? Wähle anschließend die Reißzwecke, deren Wahrscheinlichkeit verdeckt ist, schätze sie aus einer langen Reihe und decke sie dann auf.
+Das Widget simuliert solche Versuchsreihen und zeichnet die relative Häufigkeit nach jedem Wurf auf. Wähle den Würfel und erzeuge mit „+10“ eine kurze Reihe: Wie weit liegt die relative Häufigkeit von $\frac{1}{6}$ entfernt? Ergänze dann bis über $1\,000$ Würfe und starte mehrere neue Reihen. Wo liegen die Kurven am Anfang, wo am Ende? Wähle anschließend die Reißzwecke, deren Wahrscheinlichkeit verdeckt ist, schätze sie aus einer langen Reihe und decke sie dann auf.
 
 {% include widgets/widget-gesetz-grosse-zahlen.html id="ggz-skript" experiment="wuerfel" %}
 
 Am Anfang laufen die Kurven weit auseinander, mit wachsender Wurfanzahl rücken sie zusammen und liegen schließlich alle nahe bei der Wahrscheinlichkeit. Daraus folgen zwei Anwendungen:
 
-- **Schätzen:** Ist die Wahrscheinlichkeit unbekannt, verwendet man die relative Häufigkeit einer langen Versuchsreihe als Schätzwert. Landet eine Reißzwecke bei $1000$ Würfen $618$-mal mit der Spitze nach oben, so schätzt man $P(\text{Spitze oben})\approx 0{,}618$. Eine Reihe mit $1000$ Würfen liefert einen verlässlicheren Schätzwert als eine mit $50$.
+- **Schätzen:** Ist die Wahrscheinlichkeit unbekannt, verwendet man die relative Häufigkeit einer langen Versuchsreihe als Schätzwert. Landet eine Reißzwecke bei $1\,000$ Würfen $618$-mal mit der Spitze nach oben, so schätzt man $P(\text{Spitze oben})\approx 0{,}618$. Eine Reihe mit $1\,000$ Würfen liefert einen verlässlicheren Schätzwert als eine mit $50$.
 - **Vorhersagen:** Bei $n$ Durchführungen erwartet man ungefähr $n\cdot P(E)$ Treffer. Bei $600$ Würfen mit einem fairen Würfel sind das etwa $600\cdot\frac{1}{6}=100$ Sechsen, nicht genau $100$.
 
-**Absolute und relative Abweichung:** Fallen bei $600$ Würfen $104$ Sechsen, liegt die Trefferzahl um $4$ über den erwarteten $100$. Bei $6000$ Würfen mit $1023$ Sechsen sind es schon $23$ über den erwarteten $1000$. Die absolute Abweichung ist größer geworden, die relative Häufigkeit liegt mit $0{,}1705$ aber näher an $\frac{1}{6}$ als $\frac{104}{600}\approx 0{,}1733$. Das Gesetz der großen Zahlen macht eine Aussage über die relative Häufigkeit, nicht über die Anzahl der Treffer.
+**Absolute und relative Abweichung:** Fallen bei $600$ Würfen $104$ Sechsen, liegt die Trefferzahl um $4$ über den erwarteten $100$. Bei $6\,000$ Würfen mit $1\,023$ Sechsen sind es schon $23$ über den erwarteten $1\,000$. Die absolute Abweichung ist größer geworden, die relative Häufigkeit liegt mit $0{,}1705$ aber näher an $\frac{1}{6}$ als $\frac{104}{600}\approx 0{,}1733$. Das Gesetz der großen Zahlen macht eine Aussage über die relative Häufigkeit, nicht über die Anzahl der Treffer.
 
 Typische Fehler:
 

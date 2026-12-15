@@ -3,14 +3,14 @@ layout: null
 permalink: /lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/beispiele/04-gesetz-der-grossen-zahlen.html
 ---
 
-Ein Legostein wird immer wieder geworfen. Gesucht ist die Wahrscheinlichkeit, dass er mit den Noppen nach oben landet. In Reihe 1 landete er bei $40$ Würfen $13$-mal mit den Noppen nach oben, in Reihe 2 bei $1500$ Würfen $594$-mal.
+Ein Legostein wird immer wieder geworfen. Gesucht ist die Wahrscheinlichkeit, dass er mit den Noppen nach oben landet. In Reihe 1 landete er bei $40$ Würfen $13$-mal mit den Noppen nach oben, in Reihe 2 bei $1\,500$ Würfen $594$-mal.
 
 **Relative Häufigkeiten:**
 
 $$
 \begin{align*}
 h_{40}&=\frac{13}{40}=0{,}325\\
-h_{1500}&=\frac{594}{1500}=0{,}396
+h_{1\,500}&=\frac{594}{1\,500}=0{,}396
 \end{align*}
 $$
 

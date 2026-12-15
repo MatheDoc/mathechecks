@@ -17,7 +17,6 @@ from aufgaben.generators.finanzmathematik.shared import (
     q_of,
     restschuld,
     rund2,
-    sample_darlehen,
     sample_zinssatz,
     schoen,
 )
@@ -57,19 +56,19 @@ class DarlehenSachaufgabenGenerator(TaskGenerator):
         rng = random.Random(seed)
         tasks: list[Task] = []
 
-        for sz in szenario_folge(rng, count):
+        for sz in szenario_folge(rng, count, darlehen_jahre=(4, 30)):
             stufe = sz.stufe
             paare: list[tuple[str, str]] = []
 
             # A gesucht
-            k0, p, n = sample_darlehen(rng, stufe), sample_zinssatz(rng), rng.randint(4, 30)
+            k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
             paare.append((
                 _fill(rng.choice(_T_A), sz, k0=geld(k0), p=prozent(p), n=n),
                 numerical_finanz_geld(annuitaet(k0, q_of(p), n)),
             ))
 
             # K_0 gesucht
-            k0, p, n = sample_darlehen(rng, stufe), sample_zinssatz(rng), rng.randint(4, 30)
+            k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
             a = schoen(annuitaet(k0, q_of(p), n), stufe)
             paare.append((
                 _fill(rng.choice(_T_K0), sz, a=geld(a), p=prozent(p), n=n),
@@ -78,7 +77,7 @@ class DarlehenSachaufgabenGenerator(TaskGenerator):
 
             # n gesucht
             while True:
-                k0, p, n = sample_darlehen(rng, stufe), sample_zinssatz(rng), rng.randint(4, 30)
+                k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
                 a = schoen(annuitaet(k0, q_of(p), n), stufe)
                 n_antwort = annuitaet_n(k0, a, q_of(p))
                 if n_antwort is not None and n_antwort > 1.0:
@@ -90,7 +89,7 @@ class DarlehenSachaufgabenGenerator(TaskGenerator):
 
             # RK_k gesucht
             while True:
-                k0, p, n = sample_darlehen(rng, stufe), sample_zinssatz(rng), rng.randint(6, 30)
+                k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
                 a = schoen(annuitaet(k0, q_of(p), n), stufe)
                 k = rng.randint(2, n - 2)
                 rk = restschuld(k0, a, q_of(p), k)
@@ -102,7 +101,7 @@ class DarlehenSachaufgabenGenerator(TaskGenerator):
             ))
 
             # Gesamtzinsen gesucht (Annuität zuerst bestimmen, auf Cent gerundet)
-            k0, p, n = sample_darlehen(rng, stufe), sample_zinssatz(rng), rng.randint(4, 30)
+            k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
             a = rund2(annuitaet(k0, q_of(p), n))
             paare.append((
                 _fill(rng.choice(_T_ZG), sz, k0=geld(k0), p=prozent(p), n=n),
