@@ -87,6 +87,8 @@ Die Prüfungs-KI sieht nur das Papier und findet so Fehler, die beim Schreiben n
 
 Kurz, als Grundlage für die Sichtung durch den Nutzer: was entstanden oder geändert ist, selbst behobene Inkonsistenzen in Quellen (Beispiel, Test, Export), gemiedene Trainingsaufgaben mit Generatormängeln, betroffene Dateien, Seitenzahl je Blatt, Pfad zum PDF, wie geprüft (Build, Render ohne Fehlerhinweise, Übersichtsbilder, Prüfrunden). Keine Planentscheidungen und keine Befundlisten; Zwischenüberlegungen der beiden KIs nur, wenn etwas Ungewöhnliches auffällt (z. B. Fehler in Quelldaten, ein Befund gegen eine Regel des Regeldokuments, der die Regel selbst in Frage stellt).
 
+Unter „Offen“ kurz Feedback zu den beteiligten Kontexten, wenn dort etwas nicht optimal ist, vor allem zu den Aufgaben-Generatoren, aber auch zu Test und Beispiel (unrealistisches Szenario, Typografie, holprige Formulierung, ungünstige Zahlen u. Ä.): je Punkt Datei bzw. Generator und Problem in einem Satz, ohne dort etwas zu ändern.
+
 Neue Regeln oder Entscheidungen ins Regeldokument, nicht in diesen Skill.
 
 ## Gezielte Änderung

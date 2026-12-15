@@ -1,14 +1,14 @@
 [
   {
-    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Großkunde bestellt Halbleiter.</li><li>$B$: Halbleiter werden in Premium-Qualität bestellt.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
+    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Auftrag stammt von einem Großkunden.</li><li>$B$: Ein Auftrag erfordert Premium-Qualität.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
     "fragen": [
-      "die Wahrscheinlichkeit, dass ein Großkunde Halbleiter bestellt",
-      "die Wahrscheinlichkeit, dass eine Bestellung von einem Großkunden stammt und Basis-Qualität erfordert",
-      "die Wahrscheinlichkeit, dass ein Kleinkunde Halbleiter bestellt oder Halbleiter in Basis-Qualität bestellt werden",
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt",
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt und Basis-Qualität erfordert",
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Kleinkunden stammt oder Basis-Qualität erfordert",
       "$P(B \\cup \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass der Auftrag eines Kleinkunden Basis-Qualität erfordert",
+      "die Wahrscheinlichkeit, dass ein Auftrag eines Kleinkunden Basis-Qualität erfordert",
       "$P_{\\overline{B}}(\\overline{A})$.",
-      "Überprüfe die folgende Behauptung: Die Art eines Kunden hat eine Auswirkung auf die Qualität der bestellten Halbleiter."
+      "Überprüfe die folgende Behauptung: Ob ein Auftrag von einem Groß- oder Kleinkunden stammt, hat einen Einfluss auf die gewählte Qualität."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6500:0,0001}",

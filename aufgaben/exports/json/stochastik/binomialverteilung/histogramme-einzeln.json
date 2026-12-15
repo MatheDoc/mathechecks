@@ -1,11 +1,11 @@
 [
   {
-    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Es werden 10 Halbleiter betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele defekte Halbleiter beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Es werden 10 Halbleiter betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Halbleiter defekt sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den kontrollierten Halbleitern sind genau 5 defekte Halbleiter.",
-      "Von den kontrollierten Halbleitern sind mehr als 7 defekte Halbleiter.",
-      "Von den kontrollierten Halbleitern sind höchstens 7 defekte Halbleiter.",
-      "Von den kontrollierten Halbleitern sind mindestens 6 und weniger als 8 defekte Halbleiter."
+      "Genau 5 der Halbleiter sind defekt.",
+      "Mehr als 7 der Halbleiter sind defekt.",
+      "Höchstens 7 der Halbleiter sind defekt.",
+      "Mindestens 6 und weniger als 8 der Halbleiter sind defekt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,15:0,01}",
@@ -23,12 +23,12 @@
     }
   },
   {
-    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Es werden 11 Passagiere betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Passagiere ohne gültigen Fahrschein beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. Es werden 11 Passagiere betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Passagiere keinen gültigen Fahrschein haben. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den kontrollierten Passagieren sind genau 2 Passagiere ohne gültigen Fahrschein.",
-      "Von den kontrollierten Passagieren sind mehr als 2 Passagiere ohne gültigen Fahrschein.",
-      "Von den kontrollierten Passagieren sind höchstens 5 Passagiere ohne gültigen Fahrschein.",
-      "Von den kontrollierten Passagieren sind mindestens 1 und weniger als 6 Passagiere ohne gültigen Fahrschein."
+      "Genau 2 der Passagiere haben keinen gültigen Fahrschein.",
+      "Mehr als 2 der Passagiere haben keinen gültigen Fahrschein.",
+      "Höchstens 5 der Passagiere haben keinen gültigen Fahrschein.",
+      "Mindestens 1 und weniger als 6 der Passagiere haben keinen gültigen Fahrschein."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,11:0,01}",
@@ -46,12 +46,12 @@
     }
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Es werden 11 Bestellungen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Bestellungen mit Streuseln beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Es werden 11 Bestellungen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Bestellungen Streusel enthalten. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den betrachteten Bestellungen sind genau 4 Bestellungen mit Streuseln.",
-      "Von den betrachteten Bestellungen sind mehr als 6 Bestellungen mit Streuseln.",
-      "Von den betrachteten Bestellungen sind höchstens 5 Bestellungen mit Streuseln.",
-      "Von den betrachteten Bestellungen sind mindestens 4 und weniger als 7 Bestellungen mit Streuseln."
+      "Genau 4 der Bestellungen enthalten Streusel.",
+      "Mehr als 6 der Bestellungen enthalten Streusel.",
+      "Höchstens 5 der Bestellungen enthalten Streusel.",
+      "Mindestens 4 und weniger als 7 der Bestellungen enthalten Streusel."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,09:0,01}",
@@ -69,12 +69,12 @@
     }
   },
   {
-    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. 15 Freiwürfe werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Treffer beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. 15 Freiwürfe werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Freiwürfe verwandelt werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den beobachteten Freiwürfen sind genau 6 Treffer.",
-      "Von den beobachteten Freiwürfen sind mehr als 1 Treffer.",
-      "Von den beobachteten Freiwürfen sind höchstens 3 Treffer.",
-      "Von den beobachteten Freiwürfen sind mindestens 2 und weniger als 7 Treffer."
+      "Genau 6 der Freiwürfe werden verwandelt.",
+      "Mehr als 1 der Freiwürfe werden verwandelt.",
+      "Höchstens 3 der Freiwürfe werden verwandelt.",
+      "Mindestens 2 und weniger als 7 der Freiwürfe werden verwandelt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,15:0,01}",
@@ -92,12 +92,12 @@
     }
   },
   {
-    "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. In einer Stichprobe befinden sich 12 Bewerber. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele erfolgreiche Bewerber beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. In einer Stichprobe befinden sich 12 Bewerber. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Bewerber erfolgreich sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den Bewerbern sind genau 9 erfolgreiche Bewerber.",
-      "Von den Bewerbern sind mehr als 8 erfolgreiche Bewerber.",
-      "Von den Bewerbern sind höchstens 8 erfolgreiche Bewerber.",
-      "Von den Bewerbern sind mindestens 4 und weniger als 8 erfolgreiche Bewerber."
+      "Genau 9 der Bewerber sind erfolgreich.",
+      "Mehr als 8 der Bewerber sind erfolgreich.",
+      "Höchstens 8 der Bewerber sind erfolgreich.",
+      "Mindestens 4 und weniger als 8 der Bewerber sind erfolgreich."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,09:0,01}",
@@ -115,12 +115,12 @@
     }
   },
   {
-    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. In einer Stichprobe befinden sich 10 Prüfungen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele nicht bestandene Prüfungen beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. In einer Stichprobe befinden sich 10 Prüfungen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Prüfungen nicht bestanden werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den ausgewerteten Prüfungen sind genau 7 nicht bestandene Prüfungen.",
-      "Von den ausgewerteten Prüfungen sind mehr als 7 nicht bestandene Prüfungen.",
-      "Von den ausgewerteten Prüfungen sind höchstens 9 nicht bestandene Prüfungen.",
-      "Von den ausgewerteten Prüfungen sind mindestens 5 und weniger als 10 nicht bestandene Prüfungen."
+      "Genau 7 der Prüfungen werden nicht bestanden.",
+      "Mehr als 7 der Prüfungen werden nicht bestanden.",
+      "Höchstens 9 der Prüfungen werden nicht bestanden.",
+      "Mindestens 5 und weniger als 10 der Prüfungen werden nicht bestanden."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,23:0,01}",
@@ -138,12 +138,12 @@
     }
   },
   {
-    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. 10 Turnschuhe werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele gefälschte Turnschuhe beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. 10 Turnschuhe werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Turnschuhe gefälscht sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den untersuchten Turnschuhen sind genau 5 gefälschte Turnschuhe.",
-      "Von den untersuchten Turnschuhen sind mehr als 3 gefälschte Turnschuhe.",
-      "Von den untersuchten Turnschuhen sind höchstens 7 gefälschte Turnschuhe.",
-      "Von den untersuchten Turnschuhen sind mindestens 3 und weniger als 5 gefälschte Turnschuhe."
+      "Genau 5 der Turnschuhe sind gefälscht.",
+      "Mehr als 3 der Turnschuhe sind gefälscht.",
+      "Höchstens 7 der Turnschuhe sind gefälscht.",
+      "Mindestens 3 und weniger als 5 der Turnschuhe sind gefälscht."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,16:0,01}",
@@ -161,12 +161,12 @@
     }
   },
   {
-    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Es werden 10 Torschüsse betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Fehlschüsse beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Es werden 10 Torschüsse betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Torschüsse das Tor verfehlen. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den beobachteten Torschüssen sind genau 3 Fehlschüsse.",
-      "Von den beobachteten Torschüssen sind mehr als 4 Fehlschüsse.",
-      "Von den beobachteten Torschüssen sind höchstens 7 Fehlschüsse.",
-      "Von den beobachteten Torschüssen sind mindestens 2 und weniger als 7 Fehlschüsse."
+      "Genau 3 der Torschüsse verfehlen das Tor.",
+      "Mehr als 4 der Torschüsse verfehlen das Tor.",
+      "Höchstens 7 der Torschüsse verfehlen das Tor.",
+      "Mindestens 2 und weniger als 7 der Torschüsse verfehlen das Tor."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,10:0,01}",
@@ -184,12 +184,12 @@
     }
   },
   {
-    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. 10 befragte Mitarbeitende werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele zufriedene Mitarbeitende beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. 10 befragte Mitarbeitende werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der befragten Mitarbeitenden zufrieden sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den befragten Mitarbeitenden sind genau 6 zufriedene Mitarbeitende.",
-      "Von den befragten Mitarbeitenden sind mehr als 6 zufriedene Mitarbeitende.",
-      "Von den befragten Mitarbeitenden sind höchstens 7 zufriedene Mitarbeitende.",
-      "Von den befragten Mitarbeitenden sind mindestens 3 und weniger als 8 zufriedene Mitarbeitende."
+      "Genau 6 der befragten Mitarbeitenden sind zufrieden.",
+      "Mehr als 6 der befragten Mitarbeitenden sind zufrieden.",
+      "Höchstens 7 der befragten Mitarbeitenden sind zufrieden.",
+      "Mindestens 3 und weniger als 8 der befragten Mitarbeitenden sind zufrieden."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,24:0,01}",
@@ -207,12 +207,12 @@
     }
   },
   {
-    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Es werden 11 Bestellungen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele vegetarische Bestellungen beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Es werden 11 Bestellungen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Bestellungen vegetarisch sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den ausgewerteten Bestellungen sind genau 6 vegetarische Bestellungen.",
-      "Von den ausgewerteten Bestellungen sind mehr als 5 vegetarische Bestellungen.",
-      "Von den ausgewerteten Bestellungen sind höchstens 3 vegetarische Bestellungen.",
-      "Von den ausgewerteten Bestellungen sind mindestens 4 und weniger als 6 vegetarische Bestellungen."
+      "Genau 6 der Bestellungen sind vegetarisch.",
+      "Mehr als 5 der Bestellungen sind vegetarisch.",
+      "Höchstens 3 der Bestellungen sind vegetarisch.",
+      "Mindestens 4 und weniger als 6 der Bestellungen sind vegetarisch."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,11:0,01}",
@@ -230,12 +230,12 @@
     }
   },
   {
-    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. In einer Stichprobe befinden sich 10 Pflanzen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele zu trockene Pflanzen beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. In einer Stichprobe befinden sich 10 Pflanzen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Pflanzen zu trocken sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den geprüften Pflanzen sind genau 5 zu trockene Pflanzen.",
-      "Von den geprüften Pflanzen sind mehr als 4 zu trockene Pflanzen.",
-      "Von den geprüften Pflanzen sind höchstens 7 zu trockene Pflanzen.",
-      "Von den geprüften Pflanzen sind mindestens 4 und weniger als 9 zu trockene Pflanzen."
+      "Genau 5 der Pflanzen sind zu trocken.",
+      "Mehr als 4 der Pflanzen sind zu trocken.",
+      "Höchstens 7 der Pflanzen sind zu trocken.",
+      "Mindestens 4 und weniger als 9 der Pflanzen sind zu trocken."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,08:0,01}",
@@ -253,12 +253,12 @@
     }
   },
   {
-    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. In einer Stichprobe befinden sich 18 Werkzeuge. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Werkzeuge mit Akku beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. In einer Stichprobe befinden sich 18 Werkzeuge. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Werkzeuge mit Akku betrieben werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den verkauften Werkzeugen sind genau 13 Werkzeuge mit Akku.",
-      "Von den verkauften Werkzeugen sind mehr als 11 Werkzeuge mit Akku.",
-      "Von den verkauften Werkzeugen sind höchstens 14 Werkzeuge mit Akku.",
-      "Von den verkauften Werkzeugen sind mindestens 14 und weniger als 16 Werkzeuge mit Akku."
+      "Genau 13 der Werkzeuge werden mit Akku betrieben.",
+      "Mehr als 11 der Werkzeuge werden mit Akku betrieben.",
+      "Höchstens 14 der Werkzeuge werden mit Akku betrieben.",
+      "Mindestens 14 und weniger als 16 der Werkzeuge werden mit Akku betrieben."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,20:0,01}",
@@ -276,12 +276,12 @@
     }
   },
   {
-    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. In einer Stichprobe befinden sich 16 Computer. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Computer ohne ausreichenden Virenschutz beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. In einer Stichprobe befinden sich 16 Computer. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Computer keinen ausreichenden Virenschutz haben. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den untersuchten Computern sind genau 10 Computer ohne ausreichenden Virenschutz.",
-      "Von den untersuchten Computern sind mehr als 13 Computer ohne ausreichenden Virenschutz.",
-      "Von den untersuchten Computern sind höchstens 14 Computer ohne ausreichenden Virenschutz.",
-      "Von den untersuchten Computern sind mindestens 12 und weniger als 16 Computer ohne ausreichenden Virenschutz."
+      "Genau 10 der Computer haben keinen ausreichenden Virenschutz.",
+      "Mehr als 13 der Computer haben keinen ausreichenden Virenschutz.",
+      "Höchstens 14 der Computer haben keinen ausreichenden Virenschutz.",
+      "Mindestens 12 und weniger als 16 der Computer haben keinen ausreichenden Virenschutz."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,08:0,01}",
@@ -299,12 +299,12 @@
     }
   },
   {
-    "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Es werden 16 Krüge betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Krüge mit Kratzer beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Es werden 16 Krüge betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Krüge Kratzer haben. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den überprüften Krügen sind genau 6 Krüge mit Kratzer.",
-      "Von den überprüften Krügen sind mehr als 5 Krüge mit Kratzer.",
-      "Von den überprüften Krügen sind höchstens 8 Krüge mit Kratzer.",
-      "Von den überprüften Krügen sind mindestens 3 und weniger als 5 Krüge mit Kratzer."
+      "Genau 6 der Krüge haben Kratzer.",
+      "Mehr als 5 der Krüge haben Kratzer.",
+      "Höchstens 8 der Krüge haben Kratzer.",
+      "Mindestens 3 und weniger als 5 der Krüge haben Kratzer."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,16:0,01}",
@@ -322,12 +322,12 @@
     }
   },
   {
-    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. In einer Stichprobe befinden sich 10 angezeigte Empfehlungen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele angeklickte Empfehlungen beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. In einer Stichprobe befinden sich 10 angezeigte Empfehlungen. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der angezeigten Empfehlungen angeklickt werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den angezeigten Empfehlungen sind genau 7 angeklickte Empfehlungen.",
-      "Von den angezeigten Empfehlungen sind mehr als 7 angeklickte Empfehlungen.",
-      "Von den angezeigten Empfehlungen sind höchstens 8 angeklickte Empfehlungen.",
-      "Von den angezeigten Empfehlungen sind mindestens 3 und weniger als 8 angeklickte Empfehlungen."
+      "Genau 7 der angezeigten Empfehlungen werden angeklickt.",
+      "Mehr als 7 der angezeigten Empfehlungen werden angeklickt.",
+      "Höchstens 8 der angezeigten Empfehlungen werden angeklickt.",
+      "Mindestens 3 und weniger als 8 der angezeigten Empfehlungen werden angeklickt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,19:0,01}",
@@ -345,12 +345,12 @@
     }
   },
   {
-    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. In einer Stichprobe befinden sich 10 Pakete. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Pakete mit Gutschein beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. In einer Stichprobe befinden sich 10 Pakete. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Pakete einen Gutschein enthalten. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den geprüften Paketen sind genau 4 Pakete mit Gutschein.",
-      "Von den geprüften Paketen sind mehr als 4 Pakete mit Gutschein.",
-      "Von den geprüften Paketen sind höchstens 6 Pakete mit Gutschein.",
-      "Von den geprüften Paketen sind mindestens 1 und weniger als 5 Pakete mit Gutschein."
+      "Genau 4 der Pakete enthalten einen Gutschein.",
+      "Mehr als 4 der Pakete enthalten einen Gutschein.",
+      "Höchstens 6 der Pakete enthalten einen Gutschein.",
+      "Mindestens 1 und weniger als 5 der Pakete enthalten einen Gutschein."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,23:0,01}",
@@ -368,12 +368,12 @@
     }
   },
   {
-    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Es werden 15 gedruckte Seiten betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele Seiten mit Rechtschreibfehler beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. Es werden 15 gedruckte Seiten betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Seiten Rechtschreibfehler enthalten. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den geprüften Seiten sind genau 6 Seiten mit Rechtschreibfehler.",
-      "Von den geprüften Seiten sind mehr als 6 Seiten mit Rechtschreibfehler.",
-      "Von den geprüften Seiten sind höchstens 9 Seiten mit Rechtschreibfehler.",
-      "Von den geprüften Seiten sind mindestens 4 und weniger als 6 Seiten mit Rechtschreibfehler."
+      "Genau 6 der Seiten enthalten Rechtschreibfehler.",
+      "Mehr als 6 der Seiten enthalten Rechtschreibfehler.",
+      "Höchstens 9 der Seiten enthalten Rechtschreibfehler.",
+      "Mindestens 4 und weniger als 6 der Seiten enthalten Rechtschreibfehler."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,21:0,01}",
@@ -391,12 +391,12 @@
     }
   },
   {
-    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Es werden 13 Wasserproben betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele auffällige Wasserproben beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Es werden 13 Wasserproben betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Wasserproben auffällig sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den analysierten Wasserproben sind genau 10 auffällige Wasserproben.",
-      "Von den analysierten Wasserproben sind mehr als 10 auffällige Wasserproben.",
-      "Von den analysierten Wasserproben sind höchstens 9 auffällige Wasserproben.",
-      "Von den analysierten Wasserproben sind mindestens 8 und weniger als 13 auffällige Wasserproben."
+      "Genau 10 der Wasserproben sind auffällig.",
+      "Mehr als 10 der Wasserproben sind auffällig.",
+      "Höchstens 9 der Wasserproben sind auffällig.",
+      "Mindestens 8 und weniger als 13 der Wasserproben sind auffällig."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,24:0,01}",
@@ -414,12 +414,12 @@
     }
   },
   {
-    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Es werden 17 Serviceanfragen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele im Erstkontakt gelöste Anfragen beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Es werden 17 Serviceanfragen betrachtet. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Anfragen im Erstkontakt gelöst werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den erfassten Serviceanfragen sind genau 3 im Erstkontakt gelöste Anfragen.",
-      "Von den erfassten Serviceanfragen sind mehr als 2 im Erstkontakt gelöste Anfragen.",
-      "Von den erfassten Serviceanfragen sind höchstens 8 im Erstkontakt gelöste Anfragen.",
-      "Von den erfassten Serviceanfragen sind mindestens 4 und weniger als 8 im Erstkontakt gelöste Anfragen."
+      "Genau 3 der Anfragen werden im Erstkontakt gelöst.",
+      "Mehr als 2 der Anfragen werden im Erstkontakt gelöst.",
+      "Höchstens 8 der Anfragen werden im Erstkontakt gelöst.",
+      "Mindestens 4 und weniger als 8 der Anfragen werden im Erstkontakt gelöst."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,14:0,01}",
@@ -437,12 +437,12 @@
     }
   },
   {
-    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. 13 Hausaufgaben werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele unvollständige Hausaufgaben beobachtet werden. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
+    "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. 13 Hausaufgaben werden zufällig ausgewählt. Das Histogramm zeigt die Verteilung der Zufallsgröße $X$. Dabei gibt $X$ an, wie viele der Hausaufgaben unvollständig sind. Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
     "fragen": [
-      "Von den kontrollierten Hausaufgaben sind genau 7 unvollständige Hausaufgaben.",
-      "Von den kontrollierten Hausaufgaben sind mehr als 7 unvollständige Hausaufgaben.",
-      "Von den kontrollierten Hausaufgaben sind höchstens 5 unvollständige Hausaufgaben.",
-      "Von den kontrollierten Hausaufgaben sind mindestens 3 und weniger als 8 unvollständige Hausaufgaben."
+      "Genau 7 der Hausaufgaben sind unvollständig.",
+      "Mehr als 7 der Hausaufgaben sind unvollständig.",
+      "Höchstens 5 der Hausaufgaben sind unvollständig.",
+      "Mindestens 3 und weniger als 8 der Hausaufgaben sind unvollständig."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,19:0,01}",

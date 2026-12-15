@@ -55,7 +55,7 @@ class BinomialKennzahlenNMuGegebenGenerator(TaskGenerator):
                             "(in\u00a0% auf eine ganze Zahl gerundet)."
                         ),
                         rng.choice([
-                            "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet).",
+                            "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet).",
                             "Berechne $\\sigma$ (auf 2 NKS gerundet).",
                         ]),
                     ],

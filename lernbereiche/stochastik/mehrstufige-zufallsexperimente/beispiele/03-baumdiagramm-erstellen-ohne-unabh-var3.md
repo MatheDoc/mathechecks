@@ -1,6 +1,6 @@
 ﻿---
 layout: null
-permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/beispiele/03-baumdiagramm-erstellen-ohneUnabh-var3.html
+permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/beispiele/03-baumdiagramm-erstellen-ohne-unabh-var3.html
 ---
 Gegeben ist das folgende unvollständige Baumdiagramm eines mehrstufigen Zufallsexperiments:
 

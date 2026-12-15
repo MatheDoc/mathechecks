@@ -1,12 +1,12 @@
 [
   {
-    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. In einer Erhebung wurden insgesamt 259 Fälle beobachtet: 83 Fälle, in denen eine Bestellung von einem Großkunden stammt und Premium-Qualität erfordert; 34 Fälle, in denen eine Bestellung von einem Großkunden stammt und Basis-Qualität erfordert; 85 Fälle, in denen eine Bestellung von einem Kleinkunden stammt und Premium-Qualität erfordert; 57 Fälle, in denen eine Bestellung von einem Kleinkunden stammt und Basis-Qualität erfordert. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. In einer Erhebung wurden insgesamt 259 Fälle beobachtet: 83 Fälle, in denen ein Auftrag von einem Großkunden stammt und Premium-Qualität erfordert; 34 Fälle, in denen ein Auftrag von einem Großkunden stammt und Basis-Qualität erfordert; 85 Fälle, in denen ein Auftrag von einem Kleinkunden stammt und Premium-Qualität erfordert; 57 Fälle, in denen ein Auftrag von einem Kleinkunden stammt und Basis-Qualität erfordert. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Kleinkunde Halbleiter bestellt.",
-      "eine Bestellung von einem Kleinkunden stammt und Basis-Qualität erfordert.",
-      "ein Großkunde Halbleiter bestellt oder Halbleiter in Premium-Qualität bestellt werden.",
-      "entweder ein Großkunde Halbleiter bestellt oder Halbleiter in Premium-Qualität bestellt werden.",
-      "eine Bestellung weder von einem Kleinkunden stammt noch Basis-Qualität erfordert."
+      "ein Auftrag von einem Kleinkunden stammt.",
+      "ein Auftrag von einem Kleinkunden stammt und Basis-Qualität erfordert.",
+      "ein Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert.",
+      "entweder ein Auftrag von einem Großkunden stammt oder ein Auftrag Premium-Qualität erfordert.",
+      "ein Auftrag weder von einem Kleinkunden stammt noch Basis-Qualität erfordert."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,5483:0,0010}",

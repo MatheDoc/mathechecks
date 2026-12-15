@@ -12,8 +12,6 @@ class InterpretationContext:
     intro: str
     item_plural: str
     item_singular_with_article: str
-    success_plural: str
-    failure_plural: str
     success_predicate: str
     failure_predicate: str
     p_min: float
@@ -28,8 +26,6 @@ CONTEXTS: list[InterpretationContext] = [
         ),
         item_plural="Vasen",
         item_singular_with_article="eine Vase",
-        success_plural="defekte Vasen",
-        failure_plural="verkaufsfähige Vasen",
         success_predicate="defekt ist",
         failure_predicate="verkaufsfähig ist",
         p_min=0.03,
@@ -42,8 +38,6 @@ CONTEXTS: list[InterpretationContext] = [
         ),
         item_plural="Bremshebel",
         item_singular_with_article="ein Bremshebel",
-        success_plural="fehlerhafte Bremshebel",
-        failure_plural="einwandfreie Bremshebel",
         success_predicate="fehlerhaft ist",
         failure_predicate="einwandfrei ist",
         p_min=0.03,
@@ -56,8 +50,6 @@ CONTEXTS: list[InterpretationContext] = [
         ),
         item_plural="Blutproben",
         item_singular_with_article="eine Blutprobe",
-        success_plural="positive Blutproben",
-        failure_plural="negative Blutproben",
         success_predicate="positiv ist",
         failure_predicate="negativ ist",
         p_min=0.03,
@@ -70,8 +62,6 @@ CONTEXTS: list[InterpretationContext] = [
         ),
         item_plural="Pakete",
         item_singular_with_article="ein Paket",
-        success_plural="beschädigte Pakete",
-        failure_plural="unbeschädigte Pakete",
         success_predicate="beschädigt ist",
         failure_predicate="unbeschädigt ist",
         p_min=0.03,
@@ -84,8 +74,6 @@ CONTEXTS: list[InterpretationContext] = [
         ),
         item_plural="Tests",
         item_singular_with_article="ein Test",
-        success_plural="nicht bestandene Tests",
-        failure_plural="bestandene Tests",
         success_predicate="nicht bestanden ist",
         failure_predicate="bestanden ist",
         p_min=0.18,
@@ -98,8 +86,6 @@ CONTEXTS: list[InterpretationContext] = [
         ),
         item_plural="Äpfel",
         item_singular_with_article="ein Apfel",
-        success_plural="aussortierte Äpfel",
-        failure_plural="verkaufsfähige Äpfel",
         success_predicate="aussortiert wird",
         failure_predicate="verkaufsfähig ist",
         p_min=0.03,
@@ -159,8 +145,6 @@ class BinomialInterpretationParameterGenerator(TaskGenerator):
 
             use_complement_as_success = rng.choice([False, True])
             if use_complement_as_success:
-                event_plural = context.failure_plural
-                anti_event_plural = context.success_plural
                 event_predicate = context.failure_predicate
                 anti_event_predicate = context.success_predicate
                 event_probability = q
@@ -168,8 +152,6 @@ class BinomialInterpretationParameterGenerator(TaskGenerator):
                 event_count = n_minus_k
                 anti_event_count = k
             else:
-                event_plural = context.success_plural
-                anti_event_plural = context.failure_plural
                 event_predicate = context.success_predicate
                 anti_event_predicate = context.failure_predicate
                 event_probability = p
@@ -192,8 +174,7 @@ class BinomialInterpretationParameterGenerator(TaskGenerator):
             )
 
             intro = (
-                f"{context.intro} In einer Stichprobe werden {event_plural} und "
-                f"{anti_event_plural} festgestellt. Danach wird die folgende Rechnung aufgestellt: "
+                f"{context.intro} Für eine Stichprobe wird die folgende Rechnung aufgestellt: "
                 f"{formula}"
             )
 
@@ -216,12 +197,12 @@ class BinomialInterpretationParameterGenerator(TaskGenerator):
             ]
 
             fragen = [
-                f"Was bedeutet die Zahl ${n}$ im Sachzusammenhang?",
-                f"Was bedeutet die Zahl ${event_count}$ im Sachzusammenhang?",
-                f"Was bedeutet die Zahl ${_latex_decimal(event_probability, 2)}$ im Sachzusammenhang?",
-                f"Was bedeutet die Zahl ${_latex_decimal(anti_event_probability, 2)}$ im Sachzusammenhang?",
-                f"Was bedeutet die Zahl ${anti_event_count}$ im Sachzusammenhang?",
-                f"Was bedeutet die Zahl ${_latex_decimal(formula_result, 4)}$ im Sachzusammenhang?",
+                f"Gib an, was die Zahl ${n}$ im Sachzusammenhang bedeutet.",
+                f"Gib an, was die Zahl ${event_count}$ im Sachzusammenhang bedeutet.",
+                f"Gib an, was die Zahl ${_latex_decimal(event_probability, 2)}$ im Sachzusammenhang bedeutet.",
+                f"Gib an, was die Zahl ${_latex_decimal(anti_event_probability, 2)}$ im Sachzusammenhang bedeutet.",
+                f"Gib an, was die Zahl ${anti_event_count}$ im Sachzusammenhang bedeutet.",
+                f"Gib an, was die Zahl ${_latex_decimal(formula_result, 4)}$ im Sachzusammenhang bedeutet.",
             ]
 
             antworten = [

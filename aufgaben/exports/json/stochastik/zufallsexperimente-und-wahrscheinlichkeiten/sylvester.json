@@ -1,9 +1,9 @@
 [
   {
-    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Großkunde bestellt Halbleiter.</li><li>$B$: Halbleiter werden in Premium-Qualität bestellt.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Großkunde Halbleiter bestellt, 45 % beträgt, dass $ P(B) = 0{,}4975 $ und dass die Wahrscheinlichkeit, dass ein Großkunde Halbleiter bestellt oder Halbleiter in Premium-Qualität bestellt werden, 78,55 % beträgt. Berechne (auf 4 NKS gerundet)",
+    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Auftrag stammt von einem Großkunden.</li><li>$B$: Ein Auftrag erfordert Premium-Qualität.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt, 45 % beträgt, dass $ P(B) = 0{,}4975 $ und dass die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert, 78,55 % beträgt. Berechne (auf 4 NKS gerundet)",
     "fragen": [
-      "die Wahrscheinlichkeit, dass eine Bestellung von einem Großkunden stammt und Premium-Qualität erfordert.",
-      "die Wahrscheinlichkeit, dass Halbleiter in Basis-Qualität bestellt werden."
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt und Premium-Qualität erfordert.",
+      "die Wahrscheinlichkeit, dass ein Auftrag Basis-Qualität erfordert."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,1620:0,0001}",

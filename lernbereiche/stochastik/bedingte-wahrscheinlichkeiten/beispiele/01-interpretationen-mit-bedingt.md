@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/beispiele/01-interpretationen-mitBedingt.html
+permalink: /lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/beispiele/01-interpretationen-mit-bedingt.html
 ---
 
 Wir betrachten die Ereignisse:

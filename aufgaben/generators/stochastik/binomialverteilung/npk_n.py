@@ -44,15 +44,13 @@ def _build_intro(
     rng: random.Random,
     intro_prefix: str,
     success_event_accusative: str,
-    success_plural: str,
-    group_dative_plural: str,
     p: float,
 ) -> str:
     p_text = _random_percent_phrase(p)
     variants = [
         f"{intro_prefix} Die Wahrscheinlichkeit für {success_event_accusative} beträgt {p_text}.",
         f"{intro_prefix} Die Wahrscheinlichkeit für {success_event_accusative} liegt bei {p_text}.",
-        f"{intro_prefix} Unter den {group_dative_plural} liegt die Wahrscheinlichkeit für {success_event_accusative} bei {p_text}.",
+        f"{intro_prefix} Im betrachteten Modell beträgt die Wahrscheinlichkeit für {success_event_accusative} {p_text}.",
     ]
     return rng.choice(variants)
 
@@ -146,8 +144,6 @@ class BinomialNpkNGenerator(TaskGenerator):
                     rng=rng,
                     intro_prefix=scenario.intro_prefix,
                     success_event_accusative=scenario.success_event_accusative,
-                    success_plural=scenario.success_plural,
-                    group_dative_plural=scenario.group_dative_plural,
                     p=p,
                 )
 

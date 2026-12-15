@@ -36,7 +36,7 @@ class BinomialKennzahlenPSigmaGegebenGenerator(TaskGenerator):
                     f"{probability_intros[0]} Die Standardabweichung beträgt $\\sigma = {_de(sigma, 4)}$."
                 ),
                 (
-                    f"{probability_intros[2]} Für die Zufallsgröße gilt "
+                    f"{probability_intros[2]} Die Standardabweichung beträgt "
                     f"$\\sigma = {_de(sigma, 4)}$."
                 ),
             ]
@@ -47,7 +47,7 @@ class BinomialKennzahlenPSigmaGegebenGenerator(TaskGenerator):
                     fragen=[
                         rng.choice([
                             f"Bestimme, wie viele {scenario.success_plural} im Durchschnitt zu erwarten sind.",
-                            "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
+                            "Bestimme den Erwartungswert $\\mu$.",
                         ]),
                         (
                             f"Bestimme, wie viele {scenario.sample_object_plural} insgesamt betrachtet "

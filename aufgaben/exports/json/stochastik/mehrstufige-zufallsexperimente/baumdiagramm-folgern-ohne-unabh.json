@@ -1,10 +1,10 @@
 [
   {
-    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Großkunde bestellt Halbleiter.</li><li>$B$: Halbleiter werden in Premium-Qualität bestellt.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
+    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Auftrag stammt von einem Großkunden.</li><li>$B$: Ein Auftrag erfordert Premium-Qualität.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "$P(A)$.",
-      "die Wahrscheinlichkeit, dass eine Bestellung von einem Großkunden stammt und Premium-Qualität erfordert",
-      "die Wahrscheinlichkeit, dass ein Großkunde Halbleiter bestellt oder Halbleiter in Premium-Qualität bestellt werden",
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt und Premium-Qualität erfordert",
+      "die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt oder Premium-Qualität erfordert",
       "$P(A \\cap \\overline{B}) + P(\\overline{A} \\cap B)$."
     ],
     "antworten": [

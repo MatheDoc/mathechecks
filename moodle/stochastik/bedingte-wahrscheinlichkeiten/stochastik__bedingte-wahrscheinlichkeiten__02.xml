@@ -20,7 +20,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum gilt auf der ersten Stufe \(P(A)=0{,}4\). Welche Wahrscheinlichkeit ergänzt den Gegenast?</p>]]></text>
+      <text><![CDATA[<p>Im Baum gilt auf der ersten Stufe \(P(A)=0{,}3\). Welche Wahrscheinlichkeit ergänzt den Gegenast?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A})=0{,}7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A})=0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert des A-Astes unverändert übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=1{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A})=1{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wahrscheinlichkeit zu 1 addiert statt von 1 abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A})=0{,}16\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A})=0{,}09\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Astwahrscheinlichkeiten multipliziert</p>]]></text>
       </feedback>
@@ -73,7 +73,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum sind \(P(A)=0{,}4\) und \(P(A\cap B)=0{,}12\) gegeben. Welcher Wert steht am B-Ast nach A?</p>]]></text>
+      <text><![CDATA[<p>Im Baum sind \(P(A)=0{,}5\) und \(P(A\cap B)=0{,}2\) gegeben. Welcher Wert steht am B-Ast nach A?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,25 +97,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_A(B)=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)=0{,}048\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Pfadwerte multipliziert statt Endwert durch ersten Ast zu teilen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)=0{,}52\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}7\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Pfadwerte addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(B)=0{,}28\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)=0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Schnittwahrscheinlichkeit vom ersten Ast abgezogen</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach \(A\) gilt \(P_A(B)=0{,}3\). Welcher Wert ergänzt den zweiten Ast dieses Knotens?</p>]]></text>
+      <text><![CDATA[<p>Nach \(A\) gilt \(P_A(B)=0{,}2\). Welcher Wert ergänzt den zweiten Ast dieses Knotens?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wert des B-Astes übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=1{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=1{,}2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zu 1 addiert statt von 1 abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}09\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}04\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden ausgehenden Astwerte multipliziert</p>]]></text>
+        <text><![CDATA[<p>Den Wert des B-Astes mit sich selbst multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig und \(P(\overline{A})>0\). Im Baum gilt \(P_A(B)=0{,}3\). Welcher Wert gehört an den B-Ast nach \(\overline{A}\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig und \(P(\overline{A})>0\). Im Baum gilt \(P_A(B)=0{,}4\). Welcher Wert gehört an den B-Ast nach \(\overline{A}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,19 +203,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Trotz Unabhängigkeit die Gegenwahrscheinlichkeit eingesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}09\)</p>]]></text>
+      <text><![CDATA[<p>\(P_{\overline{A}}(B)=0{,}16\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingte Wahrscheinlichkeiten trotz Unabhängigkeit multipliziert</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum gilt \(P(\overline{A})=0{,}6\) und \(P_{\overline{A}}(B)=0{,}25\). Welche Endwahrscheinlichkeit ergänzt den Pfad?</p>]]></text>
+      <text><![CDATA[<p>Im Baum gilt \(P(\overline{A})=0{,}8\) und \(P_{\overline{A}}(B)=0{,}25\). Welche Endwahrscheinlichkeit ergänzt den Pfad?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,19 +256,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}15\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}85\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=1{,}05\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Pfadwahrscheinlichkeiten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}35\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}55\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Astwahrscheinlichkeiten subtrahiert</p>]]></text>
       </feedback>
@@ -285,7 +285,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Im Baum gilt \(P(A)=0{,}4\) und \(P(A\cap\overline{B})=0{,}28\). Welcher Wert gehört an den Ast zu \(\overline{B}\) nach \(A\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Im Baum gilt \(P_{\overline{A}}(B)=0{,}25\) und \(P(A\cap B)=0{,}15\). Wie groß ist \(P(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}112\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadwerte multipliziert statt dividiert</p>]]></text>
+        <text><![CDATA[<p>Statt desselben Astwerts die Gegenwahrscheinlichkeit 0,75 als B-Ast nach A verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}12\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}0375\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittwahrscheinlichkeit vom ersten Ast abgezogen</p>]]></text>
+        <text><![CDATA[<p>Endwert und Astwert multipliziert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P_A(\overline{B})=0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Gegenast zum gesuchten Ast angegeben</p>]]></text>
+        <text><![CDATA[<p>Endwert und Astwert addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die beiden Endwahrscheinlichkeiten unter \(A\) sind \(0{,}18\) und \(0{,}42\). Welcher Wert ergänzt den A-Ast der ersten Stufe?</p>]]></text>
+      <text><![CDATA[<p>Die beiden Endwahrscheinlichkeiten unter \(A\) sind \(0{,}14\) und \(0{,}56\). Welcher Wert ergänzt den A-Ast der ersten Stufe?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}24\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}42\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kleineren Endwert vom größeren subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}0756\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}0784\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Endwahrscheinlichkeiten multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)=0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenwahrscheinlichkeit der korrekten Summe angegeben</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig mit \(P(A)=0{,}3\) und \(P(B)=0{,}4\). Welche Endwahrscheinlichkeit steht am Pfad \(A\)–\(B\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig mit \(P(A)=0{,}3\) und \(P(B)=0{,}5\). Welche Endwahrscheinlichkeit steht am Pfad \(A\)–\(B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=0{,}12\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}15\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Randwahrscheinlichkeiten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(A\cap B)=0{,}4\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A\cap B)=0{,}5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur die Wahrscheinlichkeit des zweiten Astes übernommen</p>]]></text>
       </feedback>

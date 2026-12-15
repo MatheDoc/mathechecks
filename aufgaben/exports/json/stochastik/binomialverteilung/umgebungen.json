@@ -2,9 +2,9 @@
   {
     "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Es werden 85 Halbleiter betrachtet. Die Wahrscheinlichkeit für einen defekten Halbleiter beträgt 56 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der defekten Halbleiter unter den kontrollierten Halbleitern um mindestens 5 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der defekten Halbleiter unter den kontrollierten Halbleitern um mindestens 16 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der defekten Halbleiter unter den kontrollierten Halbleitern um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der defekten Halbleiter um mindestens 5 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der defekten Halbleiter um mindestens 16 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der defekten Halbleiter um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,2747:0,0001}",
@@ -15,9 +15,9 @@
   {
     "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. 70 Passagiere werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein beträgt jeweils 70 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Passagiere ohne gültigen Fahrschein unter den kontrollierten Passagieren um mindestens 5 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Passagiere ohne gültigen Fahrschein unter den kontrollierten Passagieren um höchstens 17 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Passagiere ohne gültigen Fahrschein unter den kontrollierten Passagieren um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Passagiere ohne gültigen Fahrschein um mindestens 5 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Passagiere ohne gültigen Fahrschein um höchstens 17 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Passagiere ohne gültigen Fahrschein um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,2400:0,0001}",
@@ -28,9 +28,9 @@
   {
     "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Es werden 104 Bestellungen betrachtet. Die Wahrscheinlichkeit für eine Bestellung mit Streuseln beträgt 43 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Bestellungen mit Streuseln unter den betrachteten Bestellungen um höchstens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Bestellungen mit Streuseln unter den betrachteten Bestellungen um höchstens 22 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Bestellungen mit Streuseln unter den betrachteten Bestellungen um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Bestellungen mit Streuseln um höchstens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Bestellungen mit Streuseln um höchstens 22 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Bestellungen mit Streuseln um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4472:0,0001}",
@@ -41,9 +41,9 @@
   {
     "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. 69 Freiwürfe werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen Treffer beträgt jeweils 55 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Treffer unter den beobachteten Freiwürfen um höchstens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Treffer unter den beobachteten Freiwürfen um mindestens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Treffer unter den beobachteten Freiwürfen um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Treffer um höchstens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Treffer um mindestens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Treffer um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6636:0,0001}",
@@ -54,9 +54,9 @@
   {
     "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. Es werden 85 Bewerber betrachtet. Die Wahrscheinlichkeit für einen erfolgreichen Bewerber beträgt 57 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der erfolgreichen Bewerber unter den Bewerbern um mindestens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der erfolgreichen Bewerber unter den Bewerbern um mindestens 11 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der erfolgreichen Bewerber unter den Bewerbern um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der erfolgreichen Bewerber um mindestens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der erfolgreichen Bewerber um mindestens 11 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der erfolgreichen Bewerber um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3809:0,0001}",
@@ -67,9 +67,9 @@
   {
     "einleitung": "Ein Fahrlehrer wertet theoretische Führerscheinprüfungen aus. Die Stichprobe umfasst 107 Prüfungen. Dabei liegt die Wahrscheinlichkeit für eine nicht bestandene Prüfung bei 71 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der nicht bestandenen Prüfungen unter den ausgewerteten Prüfungen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der nicht bestandenen Prüfungen unter den ausgewerteten Prüfungen um höchstens 17 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der nicht bestandenen Prüfungen unter den ausgewerteten Prüfungen um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der nicht bestandenen Prüfungen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der nicht bestandenen Prüfungen um höchstens 17 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der nicht bestandenen Prüfungen um höchstens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,2038:0,0001}",
@@ -80,9 +80,9 @@
   {
     "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. 71 Turnschuhe werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen gefälschten Turnschuh beträgt jeweils 43 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der gefälschten Turnschuhe unter den untersuchten Turnschuhen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der gefälschten Turnschuhe unter den untersuchten Turnschuhen um mindestens 23 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der gefälschten Turnschuhe unter den untersuchten Turnschuhen um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der gefälschten Turnschuhe um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der gefälschten Turnschuhe um mindestens 23 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der gefälschten Turnschuhe um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,1498:0,0001}",
@@ -93,9 +93,9 @@
   {
     "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Die Stichprobe umfasst 74 Torschüsse. Dabei liegt die Wahrscheinlichkeit für einen Fehlschuss bei 57 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Fehlschüsse unter den beobachteten Torschüssen um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Fehlschüsse unter den beobachteten Torschüssen um mindestens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Fehlschüsse unter den beobachteten Torschüssen um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Fehlschüsse um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Fehlschüsse um mindestens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Fehlschüsse um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3605:0,0001}",
@@ -106,9 +106,9 @@
   {
     "einleitung": "Ein Unternehmen erhebt die Zufriedenheit der Mitarbeitenden. Die Stichprobe umfasst 83 befragte Mitarbeitende. Dabei liegt die Wahrscheinlichkeit für eine zufriedene Person bei 49 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der zufriedenen Mitarbeitenden unter den befragten Mitarbeitenden um höchstens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der zufriedenen Mitarbeitenden unter den befragten Mitarbeitenden um höchstens 9 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der zufriedenen Mitarbeitenden unter den befragten Mitarbeitenden um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der zufriedenen Mitarbeitenden um höchstens 4 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der zufriedenen Mitarbeitenden um höchstens 9 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der zufriedenen Mitarbeitenden um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,6198:0,0001}",
@@ -119,9 +119,9 @@
   {
     "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. 41 Bestellungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine vegetarische Bestellung beträgt jeweils 46 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der vegetarischen Bestellungen unter den ausgewerteten Bestellungen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der vegetarischen Bestellungen unter den ausgewerteten Bestellungen um höchstens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der vegetarischen Bestellungen unter den ausgewerteten Bestellungen um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der vegetarischen Bestellungen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der vegetarischen Bestellungen um höchstens 8 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der vegetarischen Bestellungen um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0605:0,0001}",
@@ -132,9 +132,9 @@
   {
     "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. 68 Pflanzen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine zu trockene Pflanze beträgt jeweils 29 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der zu trockenen Pflanzen unter den geprüften Pflanzen um mindestens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der zu trockenen Pflanzen unter den geprüften Pflanzen um höchstens 12 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der zu trockenen Pflanzen unter den geprüften Pflanzen um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der zu trockenen Pflanzen um mindestens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der zu trockenen Pflanzen um höchstens 12 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der zu trockenen Pflanzen um mindestens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,5929:0,0001}",
@@ -143,11 +143,11 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. 63 Werkzeuge werden zufällig ausgewählt. Die Wahrscheinlichkeit für ein Werkzeug mit Akku beträgt jeweils 29 %.",
+    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. 63 Werkzeuge werden zufällig ausgewählt. Die Wahrscheinlichkeit für ein Werkzeug mit Akku beträgt jeweils 29 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Werkzeuge mit Akku unter den verkauften Werkzeugen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Werkzeuge mit Akku unter den verkauften Werkzeugen um höchstens 20 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Werkzeuge mit Akku unter den verkauften Werkzeugen um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Werkzeuge mit Akku um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Werkzeuge mit Akku um höchstens 20 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Werkzeuge mit Akku um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0952:0,0001}",
@@ -158,9 +158,9 @@
   {
     "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. 93 Computer werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz beträgt jeweils 60 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Computer ohne ausreichenden Virenschutz unter den untersuchten Computern um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Computer ohne ausreichenden Virenschutz unter den untersuchten Computern um höchstens 19 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Computer ohne ausreichenden Virenschutz unter den untersuchten Computern um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Computer ohne ausreichenden Virenschutz um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Computer ohne ausreichenden Virenschutz um höchstens 19 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Computer ohne ausreichenden Virenschutz um mindestens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3267:0,0001}",
@@ -171,9 +171,9 @@
   {
     "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. 35 Krüge werden zufällig ausgewählt. Die Wahrscheinlichkeit für einen Krug mit Kratzer beträgt jeweils 24 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Krüge mit Kratzer unter den überprüften Krügen um höchstens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Krüge mit Kratzer unter den überprüften Krügen um höchstens 16 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Krüge mit Kratzer unter den überprüften Krügen um mindestens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Krüge mit Kratzer um höchstens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Krüge mit Kratzer um höchstens 16 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Krüge mit Kratzer um mindestens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,9844:0,0001}",
@@ -184,9 +184,9 @@
   {
     "einleitung": "Eine Plattform wertet Reaktionen auf Produktempfehlungen aus. 78 angezeigte Empfehlungen werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine angeklickte Empfehlung beträgt jeweils 24 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der angeklickten Empfehlungen unter den angezeigten Empfehlungen um höchstens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der angeklickten Empfehlungen unter den angezeigten Empfehlungen um mindestens 9 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der angeklickten Empfehlungen unter den angezeigten Empfehlungen um mindestens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der angeklickten Empfehlungen um höchstens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der angeklickten Empfehlungen um mindestens 9 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der angeklickten Empfehlungen um mindestens eine Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,8893:0,0001}",
@@ -197,9 +197,9 @@
   {
     "einleitung": "Ein Versandhändler legt zufällig ausgewählten Paketen einen Gutschein bei. Die Stichprobe umfasst 91 Pakete. Dabei liegt die Wahrscheinlichkeit für ein Paket mit Gutschein bei 41 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Pakete mit Gutschein unter den geprüften Paketen um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Pakete mit Gutschein unter den geprüften Paketen um mindestens 13 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Pakete mit Gutschein unter den geprüften Paketen um höchstens die 2,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Pakete mit Gutschein um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Pakete mit Gutschein um mindestens 13 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Pakete mit Gutschein um höchstens die 2,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,3294:0,0001}",
@@ -210,9 +210,9 @@
   {
     "einleitung": "Ein Verlag prüft Drucke auf Rechtschreibfehler. 102 gedruckte Seiten werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine Seite mit Rechtschreibfehler beträgt jeweils 35 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Seiten mit Rechtschreibfehler unter den geprüften Seiten um höchstens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Seiten mit Rechtschreibfehler unter den geprüften Seiten um höchstens 23 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der Seiten mit Rechtschreibfehler unter den geprüften Seiten um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Seiten mit Rechtschreibfehler um höchstens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Seiten mit Rechtschreibfehler um höchstens 23 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der Seiten mit Rechtschreibfehler um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4665:0,0001}",
@@ -223,9 +223,9 @@
   {
     "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Die Stichprobe umfasst 62 Wasserproben. Dabei liegt die Wahrscheinlichkeit für eine auffällige Wasserprobe bei 62 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der auffälligen Wasserproben unter den analysierten Wasserproben um mindestens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der auffälligen Wasserproben unter den analysierten Wasserproben um höchstens 21 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der auffälligen Wasserproben unter den analysierten Wasserproben um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der auffälligen Wasserproben um mindestens 3 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der auffälligen Wasserproben um höchstens 21 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der auffälligen Wasserproben um höchstens die 3-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4326:0,0001}",
@@ -236,9 +236,9 @@
   {
     "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Es werden 60 Serviceanfragen betrachtet. Die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage beträgt 71 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der im Erstkontakt gelösten Anfragen unter den erfassten Serviceanfragen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der im Erstkontakt gelösten Anfragen unter den erfassten Serviceanfragen um höchstens 25 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der im Erstkontakt gelösten Anfragen unter den erfassten Serviceanfragen um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der im Erstkontakt gelösten Anfragen um mindestens 6 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der im Erstkontakt gelösten Anfragen um höchstens 25 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der im Erstkontakt gelösten Anfragen um höchstens die 1,5-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,0865:0,0001}",
@@ -249,9 +249,9 @@
   {
     "einleitung": "Eine Lehrerin kontrolliert, ob die Hausaufgaben ihrer Klasse vollständig sind. 56 Hausaufgaben werden zufällig ausgewählt. Die Wahrscheinlichkeit für eine unvollständige Hausaufgabe beträgt jeweils 63 %.",
     "fragen": [
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der unvollständigen Hausaufgaben unter den kontrollierten Hausaufgaben um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der unvollständigen Hausaufgaben unter den kontrollierten Hausaufgaben um höchstens 7 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
-      "Bestimme die Wahrscheinlichkeit, dass die Zahl der unvollständigen Hausaufgaben unter den kontrollierten Hausaufgaben um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der unvollständigen Hausaufgaben um höchstens 2 vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der unvollständigen Hausaufgaben um höchstens 7 % vom Erwartungswert abweicht (auf 4 NKS gerundet).",
+      "Bestimme die Wahrscheinlichkeit, dass die Anzahl der unvollständigen Hausaufgaben um mindestens die 2-fache Standardabweichung vom Erwartungswert abweicht (auf 4 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4197:0,0001}",

@@ -11,7 +11,7 @@ from aufgaben.generators.stochastik.binomialverteilung.shared import (
     prob_less_than,
     violates_probability_rounding_policy,
 )
-from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, join_sentences
+from aufgaben.generators.stochastik.binomialverteilung.textbausteine import SCENARIOS, count_clause, count_sentence, join_sentences
 
 
 def _sample_parameters(rng: random.Random) -> tuple[int, float]:
@@ -97,18 +97,15 @@ class BinomialHistogrammeEinzelnGenerator(TaskGenerator):
             intro = join_sentences(
                 rng.choice(intro_base_variants),
                 "Das Histogramm zeigt die Verteilung der Zufallsgröße $X$.",
-                f"Dabei gibt $X$ an, wie viele {scenario.success_plural} beobachtet werden.",
+                f"Dabei gibt $X$ an, {count_clause(scenario)}.",
                 "Bestimme die Wahrscheinlichkeiten der folgenden Ereignisse (auf 2 NKS gerundet).",
             )
 
             questions = [
-                f"Von den {scenario.group_dative_plural} sind genau {exact_k} {scenario.success_plural}.",
-                f"Von den {scenario.group_dative_plural} sind mehr als {more_than_k} {scenario.success_plural}.",
-                f"Von den {scenario.group_dative_plural} sind höchstens {at_most_k} {scenario.success_plural}.",
-                (
-                    f"Von den {scenario.group_dative_plural} sind mindestens {interval_low} und weniger als "
-                    f"{interval_high_exclusive} {scenario.success_plural}."
-                ),
+                count_sentence(scenario, f"genau {exact_k}"),
+                count_sentence(scenario, f"mehr als {more_than_k}"),
+                count_sentence(scenario, f"höchstens {at_most_k}"),
+                count_sentence(scenario, f"mindestens {interval_low} und weniger als {interval_high_exclusive}"),
             ]
 
             pmf = _pmf_values(n=n, p=p)

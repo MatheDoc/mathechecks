@@ -1,12 +1,12 @@
 [
   {
-    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Großkunde bestellt Halbleiter.</li><li>$B$: Halbleiter werden in Premium-Qualität bestellt.</li></ul>Die Wahrscheinlichkeit, dass Halbleiter in Premium-Qualität bestellt werden, beträgt 59 %. Die Wahrscheinlichkeit, dass eine Bestellung von einem Großkunden stammt und Basis-Qualität erfordert, beträgt 14 %. Die Wahrscheinlichkeit, dass der Auftrag eines Kleinkunden Premium-Qualität erfordert, beträgt 10 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
+    "einleitung": "Ein Hersteller von Halbleitern erhält Aufträge von Groß- und Kleinkunden. Alle Kunden können zwischen Basis- und Premium-Qualität wählen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Auftrag stammt von einem Großkunden.</li><li>$B$: Ein Auftrag erfordert Premium-Qualität.</li></ul>Die Wahrscheinlichkeit, dass ein Auftrag Premium-Qualität erfordert, beträgt 59 %. Die Wahrscheinlichkeit, dass ein Auftrag von einem Großkunden stammt und Basis-Qualität erfordert, beträgt 14 %. Die Wahrscheinlichkeit, dass ein Auftrag eines Kleinkunden Premium-Qualität erfordert, beträgt 10 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass der Auftrag eines Kleinkunden Premium-Qualität erfordert, beträgt 10 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass der Auftrag eines Großkunden Premium-Qualität erfordert.",
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Auftrag eines Kleinkunden Premium-Qualität erfordert, beträgt 10 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Auftrag eines Großkunden Premium-Qualität erfordert.",
       "Bestimme die Wahrscheinlichkeit, dass ein Auftrag in Basis-Qualität von einem Kleinkunden stammt.",
-      "Bestimme die Wahrscheinlichkeit, dass ein Kleinkunde Halbleiter bestellt.",
-      "Überprüfe die folgende Behauptung: Die Art eines Kunden hat keine Auswirkung auf die Qualität der bestellten Halbleiter.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Auftrag von einem Kleinkunden stammt.",
+      "Überprüfe die folgende Behauptung: Ob ein Auftrag von einem Groß- oder Kleinkunden stammt, hat keinen Einfluss auf die gewählte Qualität.",
       "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein Auftrag in Premium-Qualität von einem Großkunden stammt, beträgt 80,0 %."
     ],
     "antworten": [

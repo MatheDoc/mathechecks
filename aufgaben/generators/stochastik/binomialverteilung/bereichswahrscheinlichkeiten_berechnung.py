@@ -15,6 +15,8 @@ from aufgaben.generators.stochastik.binomialverteilung.shared import (
 )
 from aufgaben.generators.stochastik.binomialverteilung.textbausteine import (
     SCENARIOS,
+    count_sentence,
+    edge_sentence,
     join_sentences,
     sample_probability_intro_variants,
 )
@@ -48,10 +50,6 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
             if all(question_successes) or not any(question_successes):
                 question_successes[rng.randrange(7)] = not question_successes[0]
 
-            outcomes = [
-                scenario.success_plural if is_success else scenario.failure_plural
-                for is_success in question_successes
-            ]
             for _ in range(200):
                 n, p = _sample_parameters(rng)
                 q = 1.0 - p
@@ -74,16 +72,14 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
                 percent_value = _bounded_int(rng, 35, 72)
 
                 if percent_direction_at_most:
-                    percent_question = (
-                        f"Von den {scenario.group_dative_plural} sind höchstens {percent_value}% "
-                        f"{outcomes[4]}."
+                    percent_question = count_sentence(
+                        scenario, f"höchstens {percent_value}%", question_successes[4]
                     )
                     percent_threshold = percent_to_threshold_floor(n=n, percent_value=percent_value)
                     percent_probability = prob_less_than(n=n, p=rates[4], k=percent_threshold + 1)
                 else:
-                    percent_question = (
-                        f"Von den {scenario.group_dative_plural} sind mindestens {percent_value}% "
-                        f"{outcomes[4]}."
+                    percent_question = count_sentence(
+                        scenario, f"mindestens {percent_value}%", question_successes[4]
                     )
                     percent_threshold = percent_to_threshold_ceil(n=n, percent_value=percent_value)
                     percent_probability = prob_at_least(n=n, p=rates[4], k=percent_threshold)
@@ -143,22 +139,17 @@ class BinomialBereichswahrscheinlichkeitenBerechnungGenerator(TaskGenerator):
             )
 
             questions = [
-                f"Von den {scenario.group_dative_plural} sind genau {exact_k} {outcomes[0]}.",
-                f"Von den {scenario.group_dative_plural} sind mindestens {at_least_k} {outcomes[1]}.",
-                f"Von den {scenario.group_dative_plural} sind weniger als {less_than_k} {outcomes[2]}.",
-                (
-                    f"Von den {scenario.group_dative_plural} sind mehr als {lower_open} und höchstens "
-                    f"{upper_closed} {outcomes[3]}."
+                count_sentence(scenario, f"genau {exact_k}", question_successes[0]),
+                count_sentence(scenario, f"mindestens {at_least_k}", question_successes[1]),
+                count_sentence(scenario, f"weniger als {less_than_k}", question_successes[2]),
+                count_sentence(
+                    scenario, f"mehr als {lower_open} und höchstens {upper_closed}", question_successes[3]
                 ),
                 percent_question,
-                (
-                    f"Von den {scenario.group_dative_plural} sind höchstens {union_left} oder mindestens "
-                    f"{union_right} {outcomes[5]}."
+                count_sentence(
+                    scenario, f"höchstens {union_left} oder mindestens {union_right}", question_successes[5]
                 ),
-                (
-                    f"Von den {scenario.group_dative_plural} sind die {edge_word} {edge_count} "
-                    f"{outcomes[6]}."
-                ),
+                edge_sentence(scenario, edge_word, edge_count, question_successes[6]),
             ]
 
             answers = [

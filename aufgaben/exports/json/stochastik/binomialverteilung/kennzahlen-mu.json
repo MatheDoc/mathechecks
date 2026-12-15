@@ -2,8 +2,8 @@
   {
     "einleitung": "Ein Kontrolleur überprüft die Funktionsfähigkeit von Halbleitern. Die Stichprobe umfasst 112 Halbleiter. Dabei liegt die Wahrscheinlichkeit für einen defekten Halbleiter bei 43 %.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme den Erwartungswert $\\mu$.",
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=48,1600:0,0001}",
@@ -14,7 +14,7 @@
     "einleitung": "Eine Schaffnerin kontrolliert Fahrscheine in einer Regionalbahn. 190 Passagiere werden zufällig ausgewählt. Der Erwartungswert liegt bei $\\mu = 68{,}40$.",
     "fragen": [
       "Bestimme die Wahrscheinlichkeit für einen Passagier ohne gültigen Fahrschein (in % auf eine ganze Zahl gerundet).",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=36:1} %",
@@ -22,10 +22,10 @@
     ]
   },
   {
-    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Es gilt p = 41 % und die durchschnittlich erwartete Anzahl liegt bei $\\mu = 61{,}91$.",
+    "einleitung": "Ein Eisstand untersucht Bestellungen mit und ohne Streusel. Die Wahrscheinlichkeit für eine Bestellung mit Streuseln liegt bei 41 %. Der Erwartungswert der Anzahl der Bestellungen mit Streuseln beträgt $\\mu = 61{,}91$.",
     "fragen": [
       "Bestimme, wie viele Bestellungen insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=151:0}",
@@ -35,8 +35,8 @@
   {
     "einleitung": "Eine Trainerin protokolliert Treffer bei Freiwürfen. Es werden 252 Freiwürfe betrachtet. Die Wahrscheinlichkeit für einen Treffer beträgt 71 %.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme den Erwartungswert $\\mu$.",
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=178,9200:0,0001}",
@@ -47,7 +47,7 @@
     "einleitung": "Eine Ärztin bewertet Eignungstests von Bewerbern. Es werden insgesamt 179 Bewerber betrachtet. Im Durchschnitt sind 44,75 erfolgreiche Bewerber zu erwarten.",
     "fragen": [
       "Bestimme die Wahrscheinlichkeit für einen erfolgreichen Bewerber (in % auf eine ganze Zahl gerundet).",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=25:1} %",
@@ -68,8 +68,8 @@
   {
     "einleitung": "Ein Zollbeamter überprüft Turnschuhe auf Fälschungen. Es werden 182 Turnschuhe betrachtet. Die Wahrscheinlichkeit für einen gefälschten Turnschuh beträgt 36 %.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme den Erwartungswert $\\mu$.",
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=65,5200:0,0001}",
@@ -80,7 +80,7 @@
     "einleitung": "Eine Fußballspielerin dokumentiert Torschüsse im Training. Für 284 Torschüsse wird im Mittel mit 195,96 Fehlschüsse gerechnet.",
     "fragen": [
       "Bestimme die Wahrscheinlichkeit für einen Fehlschuss (in % auf eine ganze Zahl gerundet).",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=69:1} %",
@@ -102,7 +102,7 @@
     "einleitung": "Ein Restaurant wertet aus, wie oft vegetarische Gerichte bestellt werden. Die Stichprobe umfasst 173 Bestellungen. Dabei liegt die Wahrscheinlichkeit für eine vegetarische Bestellung bei 78 %.",
     "fragen": [
       "Bestimme, wie viele vegetarische Bestellungen im Durchschnitt zu erwarten sind.",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=134,9400:0,0001}",
@@ -113,7 +113,7 @@
     "einleitung": "Eine Gärtnerei überprüft Pflanzen auf Trockenstress. Für 196 Pflanzen wird im Mittel mit 54,88 zu trockene Pflanzen gerechnet.",
     "fragen": [
       "Bestimme die Wahrscheinlichkeit für eine zu trockene Pflanze (in % auf eine ganze Zahl gerundet).",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=28:1} %",
@@ -121,7 +121,7 @@
     ]
   },
   {
-    "einleitung": "Ein Onlineshop wertet aus, wie viele der verkauften Werkzeuge mit Akku betrieben werden. Im betrachteten Modell beträgt die Wahrscheinlichkeit für ein Werkzeug mit Akku 48 %. Der Erwartungswert beträgt $\\mu = 113{,}76$.",
+    "einleitung": "Ein Onlineshop verkauft Werkzeuge mit Akku und mit Kabel. Im betrachteten Modell beträgt die Wahrscheinlichkeit für ein Werkzeug mit Akku 48 %. Der Erwartungswert beträgt $\\mu = 113{,}76$.",
     "fragen": [
       "Bestimme, wie viele Werkzeuge insgesamt betrachtet werden (als ganze Zahl).",
       "Berechne $\\sigma$ (auf 2 NKS gerundet)."
@@ -135,7 +135,7 @@
     "einleitung": "Eine IT-Abteilung kontrolliert Geräte auf ausreichenden Virenschutz. Die Stichprobe umfasst 163 Computer. Dabei liegt die Wahrscheinlichkeit für einen Computer ohne ausreichenden Virenschutz bei 59 %.",
     "fragen": [
       "Bestimme, wie viele Computer ohne ausreichenden Virenschutz im Durchschnitt zu erwarten sind.",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=96,1700:0,0001}",
@@ -146,7 +146,7 @@
     "einleitung": "Eine Glaserei untersucht Krüge auf Kratzer. Für 170 Krüge wird im Mittel mit 62,90 Krüge mit Kratzer gerechnet.",
     "fragen": [
       "Bestimme die Wahrscheinlichkeit für einen Krug mit Kratzer (in % auf eine ganze Zahl gerundet).",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=37:1} %",
@@ -190,7 +190,7 @@
     "einleitung": "Ein Labor prüft, ob Wasserproben einen Grenzwert überschreiten. Im betrachteten Modell beträgt die Wahrscheinlichkeit für eine auffällige Wasserprobe 75 %. Der Erwartungswert beträgt $\\mu = 153{,}00$.",
     "fragen": [
       "Bestimme, wie viele Wasserproben insgesamt betrachtet werden (als ganze Zahl).",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=204:0}",
@@ -200,8 +200,8 @@
   {
     "einleitung": "Ein Kundendienst erfasst Anfragen, die im Erstkontakt gelöst werden. Die Stichprobe umfasst 199 Serviceanfragen. Dabei liegt die Wahrscheinlichkeit für eine im Erstkontakt gelöste Anfrage bei 38 %.",
     "fragen": [
-      "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
-      "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet)."
+      "Bestimme den Erwartungswert $\\mu$.",
+      "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet)."
     ],
     "antworten": [
       "{1:NUMERICAL:=75,6200:0,0001}",

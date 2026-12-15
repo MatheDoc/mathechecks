@@ -1,6 +1,6 @@
 ﻿---
 layout: null
-permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/beispiele/04-baumdiagramm-folgern-ohneUnabh.html
+permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/beispiele/04-baumdiagramm-folgern-ohne-unabh.html
 ---
 
 Wir betrachten die Ereignisse

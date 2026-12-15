@@ -48,11 +48,11 @@ def _build_question(
     threshold_text = "kleinsten" if objective == "min" else "größten"
     variants = [
         (
-            f"Bestimme den {threshold_text} Wert von k, für den die Wahrscheinlichkeit, {event_phrase}, "
+            f"Bestimme den {threshold_text} Wert von $k$, für den die Wahrscheinlichkeit, {event_phrase}, "
             f"{comp_text} {alpha_percent}% beträgt."
         ),
         (
-            f"Bestimme den {threshold_text} Schwellenwert k, sodass die Wahrscheinlichkeit, {event_phrase}, "
+            f"Bestimme den {threshold_text} Schwellenwert $k$, sodass die Wahrscheinlichkeit, {event_phrase}, "
             f"{comp_text} {alpha_percent}% beträgt."
         ),
     ]
@@ -134,9 +134,9 @@ class BinomialNpkKGenerator(TaskGenerator):
 
                 comp_text = "mindestens" if comparator == "ge" else "höchstens"
                 if kind == "at_least":
-                    event_phrase = f"in der Stichprobe mindestens k {scenario.success_plural} zu beobachten"
+                    event_phrase = f"in der Stichprobe mindestens $k$ {scenario.success_plural} zu beobachten"
                 else:
-                    event_phrase = f"in der Stichprobe höchstens k {scenario.success_plural} zu beobachten"
+                    event_phrase = f"in der Stichprobe höchstens $k$ {scenario.success_plural} zu beobachten"
 
                 question = _build_question(
                     rng=rng,

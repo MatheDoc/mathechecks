@@ -1,12 +1,3 @@
-const LEGACY_BEISPIEL_SAMMLUNGEN = new Map([
-  ["baumdiagramm-erstellen-ohne-unabh-var1", "baumdiagramm-erstellen-ohneUnabh-var1"],
-  ["baumdiagramm-erstellen-ohne-unabh-var2", "baumdiagramm-erstellen-ohneUnabh-var2"],
-  ["baumdiagramm-erstellen-ohne-unabh-var3", "baumdiagramm-erstellen-ohneUnabh-var3"],
-  ["baumdiagramm-folgern-ohne-unabh", "baumdiagramm-folgern-ohneUnabh"],
-  ["interpretationen-mit-bedingt", "interpretationen-mitBedingt"],
-  ["baumdiagramm-erstellen-mit-unabh", "baumdiagramm-erstellen-mitUnabh"],
-]);
-
 function getBeispielContext(check) {
   const nummer = String(Number(check?.Nummer) || 0).padStart(2, "0");
   const sammlung = String(check?.Sammlung || "").trim();
@@ -17,27 +8,8 @@ function getBeispielContext(check) {
   return { nummer, sammlung, gebiet, lernbereich };
 }
 
-function buildBeispielUrl(context, sammlung) {
-  return `/lernbereiche/${context.gebiet}/${context.lernbereich}/beispiele/${context.nummer}-${sammlung}.html`;
-}
-
-function toLegacyBeispielSammlung(sammlung) {
-  return LEGACY_BEISPIEL_SAMMLUNGEN.get(sammlung) || sammlung;
-}
-
-export function buildBeispielUrlCandidates(check) {
-  const context = getBeispielContext(check);
-  if (!context) return [];
-
-  const legacySammlung = toLegacyBeispielSammlung(context.sammlung);
-  if (legacySammlung !== context.sammlung) {
-    return [
-      buildBeispielUrl(context, legacySammlung),
-      buildBeispielUrl(context, context.sammlung),
-    ];
-  }
-
-  return [buildBeispielUrl(context, context.sammlung)];
+function buildBeispielUrl(context) {
+  return `/lernbereiche/${context.gebiet}/${context.lernbereich}/beispiele/${context.nummer}-${context.sammlung}.html`;
 }
 
 export async function fetchBeispielHtml(check, cache = null) {
@@ -47,19 +19,17 @@ export async function fetchBeispielHtml(check, cache = null) {
   const cacheKey = `${context.gebiet}/${context.lernbereich}/${context.nummer}-${context.sammlung}`;
   if (cache?.has(cacheKey)) return cache.get(cacheKey);
 
-  for (const url of buildBeispielUrlCandidates(check)) {
-    try {
-      const response = await fetch(url);
-      if (!response.ok) continue;
-
+  try {
+    const response = await fetch(buildBeispielUrl(context));
+    if (response.ok) {
       const html = (await response.text()).trim();
-      if (!html) continue;
-
-      if (cache) cache.set(cacheKey, html);
-      return html;
-    } catch {
-      // Try the next known URL variant.
+      if (html) {
+        if (cache) cache.set(cacheKey, html);
+        return html;
+      }
     }
+  } catch {
+    // Kein Beispiel erreichbar: leer zurückgeben.
   }
 
   if (cache) cache.set(cacheKey, "");

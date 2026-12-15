@@ -36,8 +36,8 @@ class BinomialKennzahlenPMuGegebenGenerator(TaskGenerator):
                     f"{probability_intros[0]} Im Durchschnitt sind {_de(mu, 2)} {scenario.success_plural} zu erwarten."
                 ),
                 (
-                    f"{scenario.intro_prefix} Es gilt p = {_percent_text(p)} und die durchschnittlich erwartete "
-                    f"Anzahl liegt bei $\\mu = {_de(mu, 2)}$."
+                    f"{probability_intros[1]} Der Erwartungswert der Anzahl der "
+                    f"{scenario.success_genitive_plural or scenario.success_plural} beträgt $\\mu = {_de(mu, 2)}$."
                 ),
                 (
                     f"{probability_intros[2]} Der Erwartungswert beträgt $\\mu = {_de(mu, 2)}$."
@@ -53,7 +53,7 @@ class BinomialKennzahlenPMuGegebenGenerator(TaskGenerator):
                             "werden (als ganze Zahl)."
                         ),
                         rng.choice([
-                            "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet).",
+                            "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet).",
                             "Berechne $\\sigma$ (auf 2 NKS gerundet).",
                         ]),
                     ],

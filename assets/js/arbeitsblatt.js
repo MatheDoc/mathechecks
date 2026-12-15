@@ -367,6 +367,46 @@ function textLoesung(block) {
     loesungen.push({ titel: block.dataset.titel || "", el: block });
 }
 
+// Histogramme der Binomialverteilung: Balkenhöhen auf dem Papier auf zwei Nachkommastellen ablesbar machen
+// (beschriftetes Gitter alle 0,05, feines Gitter alle 0,01, oberer Rand auf das nächste Vielfache von 0,05),
+// mit Achsentiteln, Dezimalkomma und schmalen Rändern.
+function histogrammeAblesbar(wurzel) {
+    if (!window.Plotly) return;
+    wurzel.querySelectorAll(".js-plotly-plot").forEach((div) => {
+        if (!Array.isArray(div.data)) return;
+        const balken = div.data.find((tr) => tr.type === "bar" && /^P\(X\s*[=≤]/.test(tr.name || ""));
+        if (!balken) {
+            // Leeres Diagramm zum Einzeichnen eines Histogramms (graph.html mit y-Achse „P(X = k)“): gleiches Gitter
+            const yTitel = div.layout?.yaxis?.title;
+            if (/^P\(X\s*=/.test(typeof yTitel === "string" ? yTitel : yTitel?.text || "")) {
+                window.Plotly.relayout(div, {
+                    separators: ", ",
+                    "xaxis.zeroline": false,
+                    "yaxis.tickformat": ".2f",
+                    "yaxis.gridcolor": "#999",
+                    "yaxis.minor": { dtick: 0.01, showgrid: true, gridcolor: "#ddd" },
+                });
+            }
+            return;
+        }
+        const max = Math.max(...balken.y);
+        const kumuliert = (balken.name || "").includes("≤");
+        const oben = kumuliert ? 1 : Math.min(1, Math.ceil((max + 0.005) / 0.05) * 0.05);
+        window.Plotly.relayout(div, {
+            separators: ", ",
+            margin: { t: 10, r: 10, b: 45, l: 60 },
+            "xaxis.title": { text: "Anzahl der Treffer k" },
+            "yaxis.title": { text: kumuliert ? "P(X ≤ k)" : "P(X = k)" },
+            "yaxis.range": [0, oben],
+            "yaxis.dtick": kumuliert ? 0.1 : 0.05,
+            "yaxis.tickformat": ".2f",
+            "yaxis.showgrid": true,
+            "yaxis.gridcolor": "#999",
+            "yaxis.minor": { dtick: kumuliert ? 0.02 : 0.01, showgrid: true, gridcolor: "#ddd" },
+        });
+    });
+}
+
 /* ---- Graphen beschriften ---- */
 // Auf Papier, oft schwarz-weiß gedruckt, sind Linien nur über Farbe nicht zu unterscheiden. Jede benannte
 // Funktionslinie bekommt ihren Namen direkt am Graphen; die Legende entfällt. Standardposition: letzter
@@ -474,6 +514,7 @@ async function aufbauen() {
 
     // Druck (auch schwarz-weiß): Funktionsnamen direkt an die Graphen statt in eine Legende.
     graphenBeschriften(document.body); // Blatt und Lösungsblatt
+    histogrammeAblesbar(document.body);
 
     if (window.MathJax?.startup?.promise) {
         await window.MathJax.startup.promise;

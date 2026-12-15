@@ -39,11 +39,11 @@ class BinomialKennzahlenNPGegebenGenerator(TaskGenerator):
                     fragen=[
                         rng.choice([
                             f"Bestimme, wie viele {scenario.success_plural} im Durchschnitt zu erwarten sind.",
-                            "Bestimme den Erwartungswert $\\mu$ der Zufallsgröße.",
+                            "Bestimme den Erwartungswert $\\mu$.",
                             f"Bestimme, wie viele {scenario.success_plural} im Mittel zu erwarten sind.",
                         ]),
                         rng.choice([
-                            "Bestimme die Standardabweichung $\\sigma$ der Zufallsgröße (auf 2 NKS gerundet).",
+                            "Bestimme die Standardabweichung $\\sigma$ (auf 2 NKS gerundet).",
                             "Berechne $\\sigma$ (auf 2 NKS gerundet).",
                         ]),
                     ],
