@@ -11,7 +11,7 @@ permalink: /lernbereiche/stochastik/mehrstufige-zufallsexperimente/arbeitsblatt/
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario: Lern-Apps an einer Schule.** An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
+**Szenario.** An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie Lern-Apps nutzen. Sie nutzen eine kostenlose Version (G), eine Bezahlversion (B) oder keine Lern-App (K). Wer eine App nutzt, wurde zusätzlich gefragt, ob er sie vor allem zur Unterhaltung (U) oder zur Prüfungsvorbereitung (V) nutzt. Die Auswertung liefert:
 
 - 240 der 1 200 Befragten nutzen keine Lern-App.
 - 70 % der Nutzer der kostenlosen Version nutzen sie vor allem zur Prüfungsvorbereitung.

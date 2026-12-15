@@ -11,7 +11,7 @@ permalink: /lernbereiche/analysis/ganzrationale-oekonomische-funktionen/arbeitsb
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario: Velotec.** Die Velotec GmbH stellt Fahrradanhänger her (Menge $x$ in Mengeneinheiten ME, Beträge in Geldeinheiten GE, Preise in GE/ME). Ihre Kosten beschreibt $K(x)=0{,}5x^3-6x^2+30x+48$. Erlös und Gewinn ergeben sich aus der Preis-Absatz-Funktion $p$: $E(x)=p(x)\cdot x$ und $G(x)=E(x)-K(x)$.
+**Szenario.** Die Velotec GmbH stellt Fahrradanhänger her (Menge $x$ in Mengeneinheiten ME, Beträge in Geldeinheiten GE, Preise in GE/ME). Ihre Kosten beschreibt $K(x)=0{,}5x^3-6x^2+30x+48$. Erlös und Gewinn ergeben sich aus der Preis-Absatz-Funktion $p$: $E(x)=p(x)\cdot x$ und $G(x)=E(x)-K(x)$.
 
 <div style="display:flex; gap:6mm; align-items:flex-start">
 <div style="flex:1; min-width:0" markdown="1">
@@ -153,7 +153,7 @@ Am Graphen lassen sich die Kennzahlen nur ungefähr ablesen. Genau berechnet man
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Ein Fahrradhersteller stellt sich die folgenden Fragen. Gib jeweils an, welche Kennzahl gesucht ist und mit welchem Ansatz man sie berechnet. Rechnen musst du nicht.
+Die Velotec GmbH stellt sich die folgenden Fragen. Gib jeweils an, welche Kennzahl gesucht ist und mit welchem Ansatz man sie berechnet. Rechnen musst du nicht.
 
 | Frage | Kennzahl | Ansatz |
 |---|---|---|

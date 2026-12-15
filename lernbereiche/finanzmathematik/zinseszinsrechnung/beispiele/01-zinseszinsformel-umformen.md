@@ -48,6 +48,6 @@ $$\begin{aligned}
 n &= \log_{1{,}04}(1{,}5) \approx 10{,}34
 \end{aligned}$$
 
-Das Kapital ist nach etwa $10{,}34$ Jahren auf $15\,000$ € angewachsen.
+Weil die Zinsen am Jahresende gutgeschrieben werden, ist das Kapital nach 11 Jahren zum ersten Mal auf mindestens $15\,000$ € angewachsen; nach 10 Jahren sind es erst $10\,000\cdot 1{,}04^{10}\approx 14\,802{,}44$ €.
 
 Tipp: Zwischenwerte wie $q^n$ mit mindestens vier Nachkommastellen weiterrechnen, sonst wird das Ergebnis bei großen Beträgen ungenau.

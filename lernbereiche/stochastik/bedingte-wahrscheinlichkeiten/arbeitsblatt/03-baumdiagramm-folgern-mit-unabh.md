@@ -11,7 +11,7 @@ permalink: /lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/arbeitsblatt/0
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario: Prüfung von Fahrradrahmen.** Ein Hersteller prüft jeden Fahrradrahmen mit einem Ultraschallgerät auf Haarrisse. 4 % der Rahmen haben einen Haarriss. Bei einem Rahmen mit Haarriss schlägt das Gerät mit einer Wahrscheinlichkeit von 95 % Alarm, bei einem intakten Rahmen mit 5 % (Fehlalarm). Wir betrachten die Ereignisse
+**Szenario.** Ein Hersteller prüft jeden Fahrradrahmen mit einem Ultraschallgerät auf Haarrisse. 4 % der Rahmen haben einen Haarriss. Bei einem Rahmen mit Haarriss schlägt das Gerät mit einer Wahrscheinlichkeit von 95 % Alarm, bei einem intakten Rahmen mit 5 % (Fehlalarm). Wir betrachten die Ereignisse
 
 - $D$: Ein Rahmen hat einen Haarriss (ist defekt).
 - $A$: Das Gerät schlägt Alarm.
@@ -90,7 +90,7 @@ Für ein Baumdiagramm mit $A$ und $\overline{A}$ auf der ersten und $B$ und $\ov
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Ein Hersteller prüft Fahrradrahmen mit einem Ultraschallgerät auf Haarrisse. Wir betrachten die Ereignisse $D$: Ein Rahmen hat einen Haarriss, und $A$: Das Gerät schlägt Alarm.
+Der Hersteller prüft die Fahrradrahmen mit dem Ultraschallgerät auf Haarrisse. Wir betrachten die Ereignisse $D$: Ein Rahmen hat einen Haarriss, und $A$: Das Gerät schlägt Alarm.
 
 {% include baumdiagramm.html
     pa="0.04"

@@ -17,25 +17,36 @@ Wer Geld auf einem Konto anlegt, bekommt dafür Zinsen. Wie viel, legt der **Zin
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-Ein Kapital wird 10 Jahre lang mit 3 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Um wie viel Prozent ist es nach 10 Jahren gewachsen? Kreuze an.
+Lena legt 3 000 € zu 3 % pro Jahr an, die Zinsen bleiben auf dem Konto. Richtig oder falsch? Kreuze an.
 
-<div class="ab-optionen ab-optionen--sc" markdown="0" style="grid-template-columns: 1fr 1fr 1fr;"><span class="ab-kreuz">um weniger als 30 %</span><span class="ab-kreuz">um genau 30 %</span><span class="ab-kreuz">um mehr als 30 %</span></div>
+<table>
+<thead><tr><th>Aussage</th><th style="width:16mm; text-align:center">richtig</th><th style="width:16mm; text-align:center">falsch</th></tr></thead>
+<tbody>
+<tr><td>Im zweiten Jahr bekommt Lena wieder 90 € Zinsen.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Einen Betrag um 3 % zu erhöhen ist dasselbe, wie ihn mit $1{,}03$ zu multiplizieren.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Hätte Lena 6 000 € angelegt, bekäme sie jedes Jahr doppelt so viele Zinsen.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Nach 10 Jahren ist Lenas Guthaben um genau 30 % gewachsen.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+</tbody>
+</table>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Um mehr als 30 %: Die Zinsen bringen in den folgenden Jahren selbst Zinsen, deshalb kommt jedes Jahr etwas mehr hinzu als im Jahr davor. Genau ist das Kapital um etwa 34,4 % gewachsen, denn $1{,}03^{10}\approx 1{,}3439$.
+1. Falsch: Im zweiten Jahr wird das ganze Guthaben von 3 090 € verzinst, die Zinsen betragen $3\,090\cdot 0{,}03=92{,}70$ €.
+2. Richtig: $3\,000+3\,000\cdot 0{,}03=3\,000\cdot 1{,}03=3\,090$.
+3. Richtig: Die Zinsen sind jedes Jahr 3 % des Guthabens, und das Guthaben ist dann in jedem Jahr doppelt so groß.
+4. Falsch: Die Zinsen bringen selbst Zinsen, deshalb kommt jedes Jahr etwas mehr hinzu als im Jahr davor. Das Guthaben ist um mehr als 30 % gewachsen, um etwa 34,4 %, denn $1{,}03^{10}\approx 1{,}3439$.
 </div>
 </section>
 
 <div class="ab-info" markdown="1">
-Im zweiten Jahr verzinst die Bank nicht mehr nur die 3 000 €, sondern das ganze Guthaben von 3 090 €: Auch die Zinsen des ersten Jahres bringen Zinsen. Man spricht von **Zinseszins**. Weil das Guthaben wächst, wachsen auch die Zinsen von Jahr zu Jahr; nach 10 Jahren ist das Kapital deshalb um mehr als $10\cdot 3\,\%=30\,\%$ gewachsen.
+Ab dem zweiten Jahr verzinst die Bank nicht mehr nur das Anfangskapital, sondern das ganze Guthaben: Auch die bisherigen Zinsen bringen Zinsen. Man spricht von **Zinseszins**. Weil das Guthaben wächst, wachsen auch die Zinsen von Jahr zu Jahr.
 
-Ein Jahr Verzinsung lässt sich als eine einzige Multiplikation schreiben: Zum Kapital $K$ kommen die Zinsen $K\cdot\frac{p}{100}$ hinzu, also $K+K\cdot\frac{p}{100}=K\cdot\left(1+\frac{p}{100}\right)$. Der Faktor $q=1+\frac{p}{100}$ heißt **Zinsfaktor**. Bei 3 % ist $q=1{,}03$.
+Ein Jahr Verzinsung lässt sich als eine einzige Multiplikation schreiben: Zum Kapital $K$ kommen die Zinsen $K\cdot\frac{p}{100}$ hinzu, also $K+K\cdot\frac{p}{100}=K\cdot\left(1+\frac{p}{100}\right)$. Der Faktor $q=1+\frac{p}{100}$ heißt **Zinsfaktor**. Bei 2,5 % ist zum Beispiel $q=1{,}025$.
 </div>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-a) Der Zeitstrahl zeigt Lenas Anlage: über jedem Jahr das Kapital, darunter die Zinsen und den Zinsfaktor, mit dem von Jahr zu Jahr multipliziert wird. Ergänze ihn für das zweite und dritte Jahr.
+a) Der Zeitstrahl zeigt Lenas Anlage: unter jedem Jahr das Kapital, darunter die Zinsen und den Zinsfaktor, mit dem von Jahr zu Jahr multipliziert wird. Ergänze ihn für das zweite und dritte Jahr, auch den Exponenten am großen Bogen unten.
 
 <div class="ab-zeitstrahl" markdown="0" style="margin: 2mm auto 3mm; width: 92%;">
 <svg viewBox="0 0 178 65" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zeitstrahl zu Lenas Anlage mit Lücken" style="display:block; font-family: inherit;">
@@ -121,7 +132,7 @@ b) $K_n=K_0\cdot q^n$ (**Zinseszinsformel**): Nach $n$ Jahren wurde das Anfangsk
    - $K_0$: durch $q^n$ teilen.
    - $p$: durch $K_0$ teilen und die $n$-te Wurzel ziehen, das liefert $q$; dann $p=(q-1)\cdot 100$.
    - $n$: durch $K_0$ teilen und logarithmieren: $n=\log_q(K_n/K_0)$.
-4. **Ergebnis** mit Einheit angeben (€, %, Jahre). Zwischenwerte wie $q^n$ nicht runden.
+4. **Ergebnis** mit Einheit angeben (€, %, Jahre).
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -132,7 +143,7 @@ b) $K_n=K_0\cdot q^n$ (**Zinseszinsformel**): Nach $n$ Jahren wurde das Anfangsk
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Vervollständige die Rechnungen zu Lenas 3 000 €.
+Lena legt 3 000 € an, die Zinsen bleiben auf dem Konto. Vervollständige die Rechnungen.
 
 a) Lena möchte, dass daraus in 7 Jahren 3 600 € werden. Welchen Zinssatz braucht sie?
 
@@ -168,40 +179,45 @@ b) $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\log_{1{,}025}(1{,}4)\approx 13{,
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Löse die Aufgabe mit vollständigem Rechenweg.
+Löse die Teilaufgaben mit vollständigem Rechenweg.
 
-<div data-ab-training="6" data-raum="2,3,4,3" data-titel="Aufgabe 4"></div>
+<div data-ab-training="6" data-raum="2,3,5,4" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="6" markdown="1">
+a) $K_{17}=8\,000\cdot 1{,}02^{17}=8\,000\cdot 1{,}400241\approx 11\,201{,}93$ €
+
+b) $27\,260=K_0\cdot 1{,}03^{15}=K_0\cdot 1{,}557967$, also $K_0=\frac{27\,260}{1{,}557967}\approx 17\,497{,}16$ €
+
+c) $18\,100=12\,500\cdot q^{15}$, also $q^{15}=1{,}448$ und $q=\sqrt[15]{1{,}448}\approx 1{,}0250$. Der Zinssatz beträgt $p\approx 2{,}50\,\%$.
+
+d) $5\,860=3\,500\cdot 1{,}0275^n$, also $1{,}0275^n\approx 1{,}6743$ und $n=\log_{1{,}0275}(1{,}6743)\approx 19{,}00$. Nach 19 Jahren ist das Kapital auf 5 860 € angewachsen.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-Löse die Aufgabe mit vollständigem Rechenweg.
-
-<div data-ab-training="19" data-raum="2,3,4,3" data-titel="Aufgabe 5"></div>
-</section>
-
-<section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6</h3>
-
-<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Mache mit dem Zinssatz aus der fehlerhaften Lösung die Probe: Welches Guthaben ergibt sich nach 8 Jahren? Was sagt das über diesen Zinssatz?"></div>
+<div data-ab-fehler data-raum="7" data-titel="Aufgabe 5" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass der Zinssatz der fehlerhaften Lösung zu hoch ist?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 7</h3>
+<h3>Aufgabe 6</h3>
 
 Ein Kapital wird mit 3 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto.
 
 a) Zeige, dass die Zeit, bis sich das Kapital verdoppelt hat, nicht von der Höhe des Anfangskapitals abhängt. Nach wie vielen vollen Jahren hat es sich zum ersten Mal verdoppelt?
 
-b) Welchen Zinssatz bräuchte man, damit sich das Kapital schon in 12 Jahren verdoppelt?
-
 <div class="ab-raum" style="--zeilen:6"></div>
 
-<div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
+b) Welchen Zinssatz bräuchte man, damit sich das Kapital schon in 12 Jahren verdoppelt?
+
+<div class="ab-raum" style="--zeilen:3"></div>
+
+<div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
 a) Verdoppelt heißt $K_n=2\cdot K_0$. Teilt man $K_0\cdot 1{,}03^n=2\cdot K_0$ durch $K_0$, bleibt die Gleichung $1{,}03^n=2$ übrig, in der $K_0$ nicht mehr vorkommt. Also $n=\log_{1{,}03}(2)\approx 23{,}45$. Wegen $1{,}03^{23}\approx 1{,}9736<2$ und $1{,}03^{24}\approx 2{,}0328>2$ hat sich das Kapital nach 24 vollen Jahren zum ersten Mal verdoppelt.
 
-b) $q^{12}=2$, also $q=\sqrt[12]{2}\approx 1{,}0595$ und $p\approx 5{,}95\,\%$. Für die halbe Verdopplungszeit braucht man also knapp den doppelten Zinssatz.
+b) $q^{12}=2$, also $q=\sqrt[12]{2}\approx 1{,}0595$ und $p\approx 5{,}95\,\%$. Für eine etwa halb so lange Verdopplungszeit braucht man also knapp den doppelten Zinssatz.
 </div>
 </section>
 
@@ -210,5 +226,5 @@ b) $q^{12}=2$, also $q=\sqrt[12]{2}\approx 1{,}0595$ und $p\approx 5{,}95\,\%$. 
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="0,2,3,4,5" data-titel="Abschlusscheck"></div>
 </section>

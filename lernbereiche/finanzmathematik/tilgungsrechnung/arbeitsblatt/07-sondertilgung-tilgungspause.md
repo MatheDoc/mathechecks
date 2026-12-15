@@ -11,7 +11,7 @@ permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/arbeitsblatt/07-sonde
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario: Maras Café.** Mara hat für ihr Café ein **Annuitätendarlehen** über $K_0=60\,000$ € zu $p=5$ % aufgenommen, der Zinsfaktor ist also $q=1{,}05$. Sie zahlt zehn Jahre lang ($n=10$) am Ende jedes Jahres denselben Betrag, die **Annuität** $A=7\,770{,}27$ €. Darin stecken die Zinsen auf die noch offene Schuld und ein Tilgungsanteil, der die Schuld verringert. Zur Kontrolle: Die **Restschuld** nach fünf Jahren beträgt $RK_5\approx 33\,641{,}25$ €.
+**Szenario.** Mara hat für ihr Café ein **Annuitätendarlehen** über $K_0=60\,000$ € zu $p=5$ % aufgenommen, der Zinsfaktor ist also $q=1{,}05$. Sie zahlt zehn Jahre lang ($n=10$) am Ende jedes Jahres denselben Betrag, die **Annuität** $A=7\,770{,}27$ €. Darin stecken die Zinsen auf die noch offene Schuld und ein Tilgungsanteil, der die Schuld verringert. Zur Kontrolle: Die **Restschuld** nach fünf Jahren beträgt $RK_5\approx 33\,641{,}25$ €.
 
 Nach fünf Jahren ändert sich Maras Lage. Läuft das Café gut, kann sie zusammen mit der 5. Annuität eine **Sondertilgung** leisten: eine zusätzliche Zahlung, die die Restschuld sofort verringert. Läuft es schlecht, kann sie mit der Bank eine **Tilgungspause** vereinbaren: Im 6. Jahr zahlt sie nur die Zinsen und tilgt nichts. Danach gibt es jeweils zwei Möglichkeiten: Die Gesamtlaufzeit von zehn Jahren bleibt und die Annuität wird neu festgelegt, oder die Annuität bleibt und die Laufzeit ändert sich.
 </div>

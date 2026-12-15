@@ -11,7 +11,7 @@ permalink: /lernbereiche/analysis/produktlebenszyklus/arbeitsblatt/05-integrale-
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario: Spielkonsole.** Ein Hersteller bringt eine neue Spielkonsole auf den Markt. Ihr monatlicher Absatz wird beschrieben durch
+**Szenario.** Ein Hersteller bringt eine neue Spielkonsole auf den Markt. Ihr monatlicher Absatz wird beschrieben durch
 
 $$
 a(t)=(t^2+t-4)e^{-0{,}25t}+4
@@ -88,7 +88,7 @@ Der **durchschnittliche monatliche Absatz** ist die Höhe des Rechtecks, das üb
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Der monatliche Absatz einer Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Der Hersteller stellt sich die folgenden Fragen. Gib jeweils den Ansatz und die Einheit des Ergebnisses an. Rechnen musst du nicht.
+Der monatliche Absatz der Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Der Hersteller stellt sich die folgenden Fragen. Gib jeweils den Ansatz und die Einheit des Ergebnisses an. Rechnen musst du nicht.
 
 <table class="ab-ausfuelltabelle">
 <thead><tr><th style="width:60%">Frage</th><th>Ansatz und Einheit</th></tr></thead>
@@ -116,7 +116,7 @@ Der monatliche Absatz einer Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Der monatliche Absatz einer Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen).
+Der monatliche Absatz der Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen).
 
 Vervollständige die Rechnungen. Integrale und Gleichungen löst du mit dem Rechner. Runde auf zwei Nachkommastellen.
 
@@ -206,7 +206,7 @@ e) $\int_6^{15} a(t)\,dt\approx 36{,}93$ ME
 <section class="ab-aufgabe ab-zusatz" markdown="1">
 <h3>Aufgabe 7</h3>
 
-Der monatliche Absatz einer Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Für die Zeit nach dem ersten Halbjahr hat der Hersteller einen Vorrat von 60 ME angelegt und produziert nichts nach.
+Der monatliche Absatz der Spielkonsole wird beschrieben durch $a(t)=(t^2+t-4)e^{-0{,}25t}+4$ ($t$ in Monaten seit der Markteinführung, $a(t)$ in ME/Monat, 1 ME entspricht 1 000 Konsolen). Für die Zeit nach dem ersten Halbjahr hat der Hersteller einen Vorrat von 60 ME angelegt und produziert nichts nach.
 
 a) Bestimme, wann der Vorrat aufgebraucht ist.
 
