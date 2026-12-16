@@ -7,7 +7,7 @@ nav: dashboard
 body_class: page-module
 noindex: true
 published: true
-page_css: /assets/css/warmup.css?v=20261216-frage
+page_css: /assets/css/warmup.css?v=20261216-scroll
 permalink: /warmup.html
 ---
 {% comment %}

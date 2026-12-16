@@ -78,10 +78,34 @@ async function typeset(node, retries = 20) {
   }
 }
 
-function scrollIntoViewSoft(node) {
-  if (!node || typeof node.scrollIntoView !== "function") return;
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  node.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+// Kein automatisches Scrollen, wenn Inhalt erscheint (man liest gerade, was aufgedeckt wurde).
+// Stattdessen zeigt ein halbtransparenter Pfeil unten im Kartenkörper, dass es weiter unten weitergeht;
+// er verschwindet, sobald das Ende sichtbar ist. Antippen scrollt ein Stück weiter.
+function attachScrollHint(body) {
+  const hint = el("div", "cw-scroll-hint");
+  const button = el("button", "cw-scroll-hint__knopf", '<span aria-hidden="true">↓</span>');
+  button.type = "button";
+  button.setAttribute("aria-label", "Weiter nach unten scrollen");
+  hint.appendChild(button);
+  body.appendChild(hint);
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const rest = body.scrollHeight - body.scrollTop - body.clientHeight;
+    hint.classList.toggle("is-sichtbar", rest > 24);
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  body.addEventListener("scroll", schedule, { passive: true });
+  new ResizeObserver(schedule).observe(body);
+  new MutationObserver(schedule).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+  button.addEventListener("click", () => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    body.scrollBy({ top: Math.round(body.clientHeight * 0.7), behavior: reduce ? "auto" : "smooth" });
+  });
+  schedule();
 }
 
 /* ───────────────────────── Visualisierungen ───────────────────────── */
@@ -1391,10 +1415,7 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
         if (spec.danach) {
           const after = el("div", "cw-after", spec.danach);
           stepNode.querySelector(".cw-step__body").appendChild(after);
-          typeset(after).then(() => {
-            scrollIntoViewSoft(after);
-            finishStep();
-          });
+          typeset(after).then(finishStep);
           return;
         }
         finishStep();
@@ -1406,9 +1427,7 @@ function buildPage(card, pageIndex, { onComplete, onStepResult }) {
     steps.appendChild(stepNode);
     // vorher: Bildänderung, sobald der Schritt erscheint (zeige: sobald er erledigt ist)
     if (spec.vorher) applyVisual(spec.vorher);
-    typeset(stepNode).then(() => {
-      if (current > 0) scrollIntoViewSoft(stepNode);
-    });
+    typeset(stepNode);
   }
 
   let started = false;
@@ -1571,7 +1590,7 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
           recordCompletion();
           const finish = buildFinish(data);
           pageNode.appendChild(finish);
-          typeset(finish).then(() => scrollIntoViewSoft(finish));
+          typeset(finish);
         }
         if (index === active) syncNav();
       },
@@ -1581,6 +1600,7 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
     page.hide();
     body.appendChild(page.node);
   });
+  attachScrollHint(body);
 
   function syncNav() {
     const isLast = active === pages.length - 1;
