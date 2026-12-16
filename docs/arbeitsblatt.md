@@ -198,7 +198,8 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 - Keine Erläuterungen als `\text{…}` in zentrierten Formelblöcken („Notwendige Bedingung“, „($x_1$ liegt nicht im Definitionsbereich)“): als Fließtext davor oder danach.
 - Bezeichner aufrecht: römische Zeilennummern `\mathrm{II}`, Funktionsnamen `\operatorname{Bcd}`.
 - Zeilenvektoren und Matrixzeilen als Array (`\begin{pmatrix} 1 & 2 & -1 \end{pmatrix}`), nie als Zahlenfolge im Fließsatz, in der ein Minus wie ein Rechenzeichen wirkt.
-- Ergebnisfelder (Antwortzeilen) stehen unter dem Rechenraster, nicht darüber.
+- Ergebnisfelder (Antwortzeilen) stehen unter dem Rechenraster, nicht darüber. Ausnahme (2026-12-16): Lückentext-Antworten von Trainingsaufgaben (z. B. $K(x)=$ ___ $x^3+\ldots$) stehen über der Karofläche; gerechnet wird darunter, eingetragen oben. Das ist gewollt und kein Befund.
+- **Zeilenlänge** (Rückmeldung 2026-12-16): Eine abgesetzte Formel passt in die Satzbreite, auch im HTML (im PDF fällt ein Überstand nicht auf). Lange Ketten, besonders Rechnungen im Lösungsblatt, mit `aligned` an `=` oder `\approx` umbrechen: Ansatz in die erste Zeile, Zahlen und Ergebnis in die zweite. Richtwert: etwa 70 Zeichen TeX ohne Brüche je Zeile.
 
 ### Lösungsblatt
 

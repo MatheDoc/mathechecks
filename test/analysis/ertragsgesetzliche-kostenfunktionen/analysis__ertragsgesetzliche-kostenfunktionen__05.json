@@ -15,17 +15,17 @@
             ]
         },
         {
-            "frage": "Welche Gleichung beschreibt die Fixkosten beim Ansatz \\(K(x)=ax^3+bx^2+cx+d\\)?",
+            "frage": "Bei \\(4\\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung folgt für \\(K(x)=ax^3+bx^2+cx+d\\)?",
             "antworten": [
-                "\\(K(0)=d\\)",
-                "\\(K(1)=d\\)",
-                "\\(K'(0)=d\\)",
-                "\\(k_v(0)=d\\)"
+                "\\(24a+2b=0\\)",
+                "\\(48a+8b+c=0\\)",
+                "\\(8a+b=0\\)",
+                "\\(12a+2b=0\\)"
             ],
             "fehler": [
-                "Kosten bei einer Mengeneinheit statt bei Produktion null verwendet",
-                "Grenzkosten bei null statt Fixkosten verwendet",
-                "Variable Stückkosten fälschlich mit Fixkosten gleichgesetzt"
+                "Grenzkosten \\(K'(4)=0\\) statt Wendestelle \\(K''(4)=0\\) angesetzt",
+                "Betriebsminimum \\(k_v'(4)=0\\) statt Wendestelle angesetzt",
+                "Faktor \\(6\\) in \\(K''(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"
             ]
         },
         {
@@ -127,17 +127,17 @@
             ]
         },
         {
-            "frage": "\\(P(3\\mid25)\\) liegt auf \\(K(x)=ax^3+bx^2+cx+d\\). Welche Gleichung folgt?",
+            "frage": "Das Betriebsoptimum liegt bei \\(2\\) ME. Welche Bedingung folgt?",
             "antworten": [
-                "\\(27a+9b+3c+d=25\\)",
-                "\\(9a+9b+3c+d=25\\)",
-                "\\(27a+9b+3c=25\\)",
-                "\\(27a+9b+3c+d=3\\)"
+                "\\(k'(2)=0\\)",
+                "\\(k_v'(2)=0\\)",
+                "\\(K'(2)=0\\)",
+                "\\(k(2)=0\\)"
             ],
             "fehler": [
-                "Kubischen Term beim Einsetzen fälschlich mit \\(3^2\\) statt \\(3^3\\) berechnet",
-                "Konstanten Term \\(d\\) beim Einsetzen in \\(K\\) weggelassen",
-                "x-Koordinate statt y-Koordinate auf die rechte Seite gesetzt"
+                "Betriebsminimum (variable Stückkosten) statt Betriebsoptimum angesetzt",
+                "Extremstelle der Gesamtkosten statt der Stückkosten angesetzt",
+                "Funktionswert statt Ableitung der Stückkosten null gesetzt"
             ]
         }
     ]

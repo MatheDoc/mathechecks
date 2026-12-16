@@ -113,7 +113,10 @@ $$
 b) Die übrigen Balken liegen über 0, 1, 2 und 3.
 
 $$
-P(X\geq 4)=1-\big(P(X=0)+P(X=1)+P(X=2)+P(X=3)\big)\approx 1-(0{,}01+0{,}07+0{,}17+0{,}24)=1-0{,}49=0{,}51
+\begin{aligned}
+P(X\geq 4)&=1-\big(P(X=0)+P(X=1)+P(X=2)+P(X=3)\big)\\
+&\approx 1-(0{,}01+0{,}07+0{,}17+0{,}24)=1-0{,}49=0{,}51
+\end{aligned}
 $$
 
 c) „Mehr als 6“ umfasst die Trefferanzahlen 7 bis 12. Die Balken über 9 bis 12 sind kaum zu sehen und zählen als 0.

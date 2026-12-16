@@ -16,7 +16,7 @@ Prüfe Seite für Seite:
 1. **Seitenumbrüche:** Steht eine Überschrift, Zwischenüberschrift oder ein Einleitungssatz („… :“) am Seitenende, getrennt von dem, was er einleitet? Ist eine kurze Aufgabe zerrissen? Beginnt eine Aufgabe auf einer anderen Seite als das Material (Diagramm, Tabelle), mit dem sie arbeitet?
 2. **Leerraum:** Gibt es auffällig leere Seitenbereiche (mehr als etwa ein Drittel einer Seite) ohne erkennbaren Grund, oder eine Seite mit fast nichts darauf?
 3. **Platz zum Schreiben:** Reichen Karoflächen, Lücken in Rechnungen und Tabellenzellen für Handschrift (Handschrift ist größer als Druckschrift)?
-4. **Darstellung:** abgeschnittene, überlappende oder verrutschte Elemente, falsch oder nicht gesetzte Formeln, uneinheitliche Abstände.
+4. **Darstellung:** abgeschnittene, überlappende oder verrutschte Elemente, falsch oder nicht gesetzte Formeln, Formeln, die über den Rand ragen oder nur knapp hineinpassen (zu lange Zeile, besser umbrechen), uneinheitliche Abstände.
 5. **Einstieg:** Ist der Anfang des Blatts (bis zur ersten Aufgabe) für sich verständlich? Werden Abkürzungen und Symbole eingeführt, bevor sie benutzt werden?
 
 Fachliche oder didaktische Fehler, die dir dabei ins Auge springen, darfst du kurz mitmelden; eine vollständige fachliche Prüfung ist diesmal nicht verlangt.

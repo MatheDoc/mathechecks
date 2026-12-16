@@ -2213,7 +2213,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung beschreibt die Fixkosten beim Ansatz \(K(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
+      <text><![CDATA[<p>Bei \(4\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung folgt für \(K(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2237,27 +2237,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(K(0)=d\)</p>]]></text>
+      <text><![CDATA[<p>\(24a+2b=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K(1)=d\)</p>]]></text>
+      <text><![CDATA[<p>\(48a+8b+c=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kosten bei einer Mengeneinheit statt bei Produktion null verwendet</p>]]></text>
+        <text><![CDATA[<p>Grenzkosten \(K'(4)=0\) statt Wendestelle \(K''(4)=0\) angesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K'(0)=d\)</p>]]></text>
+      <text><![CDATA[<p>\(8a+b=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenzkosten bei null statt Fixkosten verwendet</p>]]></text>
+        <text><![CDATA[<p>Betriebsminimum \(k_v'(4)=0\) statt Wendestelle angesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k_v(0)=d\)</p>]]></text>
+      <text><![CDATA[<p>\(12a+2b=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Variable Stückkosten fälschlich mit Fixkosten gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Faktor \(6\) in \(K''(x)=6ax+2b\) fälschlich als \(3\) gerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2637,7 +2637,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(P(3\mid25)\) liegt auf \(K(x)=ax^3+bx^2+cx+d\). Welche Gleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Das Betriebsoptimum liegt bei \(2\) ME. Welche Bedingung folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2661,27 +2661,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(27a+9b+3c+d=25\)</p>]]></text>
+      <text><![CDATA[<p>\(k'(2)=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(9a+9b+3c+d=25\)</p>]]></text>
+      <text><![CDATA[<p>\(k_v'(2)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kubischen Term beim Einsetzen fälschlich mit \(3^2\) statt \(3^3\) berechnet</p>]]></text>
+        <text><![CDATA[<p>Betriebsminimum (variable Stückkosten) statt Betriebsoptimum angesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(27a+9b+3c=25\)</p>]]></text>
+      <text><![CDATA[<p>\(K'(2)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term \(d\) beim Einsetzen in \(K\) weggelassen</p>]]></text>
+        <text><![CDATA[<p>Extremstelle der Gesamtkosten statt der Stückkosten angesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(27a+9b+3c+d=3\)</p>]]></text>
+      <text><![CDATA[<p>\(k(2)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate statt y-Koordinate auf die rechte Seite gesetzt</p>]]></text>
+        <text><![CDATA[<p>Funktionswert statt Ableitung der Stückkosten null gesetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
