@@ -1,0 +1,852 @@
+[
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-4x+2 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-2,00:0,01}",
+      "{1:NUMERICAL:=-6,00:0,01}",
+      "{1:NUMERICAL:=-18,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            "−10",
+            "−14",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1,00:0,01}",
+      "{1:NUMERICAL:=3,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "2",
+            null,
+            "4",
+            "5"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s3": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=0{,}5x+2 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=1,00:0,01}",
+      "{1:NUMERICAL:=4,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−4",
+          "−2",
+          "0",
+          "2",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            "2",
+            "3",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-1,00:0,01}",
+      "{1:NUMERICAL:=3,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-1,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−5",
+            "−3",
+            null,
+            "1",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s3": 0,
+          "z0s5": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=2{,}5x+6 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=13,50:0,01}",
+      "{1:NUMERICAL:=16,00:0,01}",
+      "{1:NUMERICAL:=18,50:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "8,5",
+            "11",
+            null,
+            null,
+            null
+          ]
+        ],
+        "felder": {
+          "z0s3": 0,
+          "z0s4": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=18,50:0,01}",
+      "{1:NUMERICAL:=11,50:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=1,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−5",
+          "−4",
+          "−3",
+          "−2",
+          "−1"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "15",
+            null,
+            "8",
+            "4,5"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s3": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=3{,}5x+3 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-0,50:0,01}",
+      "{1:NUMERICAL:=3,00:0,01}",
+      "{1:NUMERICAL:=10,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−4",
+            null,
+            null,
+            "6,5",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s2": 0,
+          "z0s3": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4,00:0,01}",
+      "{1:NUMERICAL:=24,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-1,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "9",
+            "14",
+            "19",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s5": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=x+5 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=8,00:0,01}",
+      "{1:NUMERICAL:=10,00:0,01}",
+      "{1:NUMERICAL:=11,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "7",
+            null,
+            "9",
+            null,
+            null
+          ]
+        ],
+        "felder": {
+          "z0s2": 0,
+          "z0s4": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=2,00:0,01}",
+      "{1:NUMERICAL:=-4,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ \\cdot x + ${1:NUMERICAL:=2,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "−1",
+            null,
+            "−7",
+            "−10"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s3": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-1{,}5x+2 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=5,00:0,01}",
+      "{1:NUMERICAL:=2,00:0,01}",
+      "{1:NUMERICAL:=-1,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "3,5",
+            null,
+            "0,5",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s3": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=3,00:0,01}",
+      "{1:NUMERICAL:=1,50:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-3,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−5",
+          "−4",
+          "−3",
+          "−2",
+          "−1"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "4,5",
+            null,
+            null,
+            "0",
+            "−1,5"
+          ]
+        ],
+        "felder": {
+          "z0s2": 0,
+          "z0s3": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-3{,}5x-5 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-12,00:0,01}",
+      "{1:NUMERICAL:=-19,00:0,01}",
+      "{1:NUMERICAL:=-33,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−5",
+            null,
+            null,
+            "−26",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s2": 0,
+          "z0s3": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=6,00:0,01}",
+      "{1:NUMERICAL:=12,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "7,5",
+            "9",
+            "10,5",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s5": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-x-6 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-10,00:0,01}",
+      "{1:NUMERICAL:=-12,00:0,01}",
+      "{1:NUMERICAL:=-14,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−8",
+            null,
+            null,
+            null,
+            "−16"
+          ]
+        ],
+        "felder": {
+          "z0s2": 0,
+          "z0s3": 1,
+          "z0s4": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=7,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=0,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−4",
+          "−2",
+          "0",
+          "2",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−14",
+            "−7",
+            null,
+            null,
+            "14"
+          ]
+        ],
+        "felder": {
+          "z0s3": 0,
+          "z0s4": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-4x+1 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1,00:0,01}",
+      "{1:NUMERICAL:=-3,00:0,01}",
+      "{1:NUMERICAL:=-11,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "5",
+            null,
+            null,
+            "−7",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s2": 0,
+          "z0s3": 1,
+          "z0s5": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-5,00:0,01}",
+      "{1:NUMERICAL:=-7,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-1,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−3",
+            null,
+            null,
+            "−9",
+            "−11"
+          ]
+        ],
+        "felder": {
+          "z0s2": 0,
+          "z0s3": 1
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-0{,}5x+4 $$",
+    "fragen": [
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=4,00:0,01}",
+      "{1:NUMERICAL:=1,50:0,01}",
+      "{1:NUMERICAL:=-1,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "5",
+          "10",
+          "15",
+          "20"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            null,
+            "−3,5",
+            "−6"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s3": 2
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+    "fragen": [
+      "",
+      "",
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=-4,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ \\cdot x + ${1:NUMERICAL:=0,00:0,01}"
+    ],
+    "auftrag": "Ergänze die fehlenden Werte.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "−2",
+            null,
+            "−6",
+            "−8"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s3": 1
+        }
+      }
+    }
+  }
+]

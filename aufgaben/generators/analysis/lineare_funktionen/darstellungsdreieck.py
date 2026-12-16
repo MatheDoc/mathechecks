@@ -1,9 +1,9 @@
-"""Generatoren für Checks 01–04 (Darstellungswechsel).
+"""Generatoren für Checks 02–05 (Darstellungswechsel).
 
-01  Zuordnung Graphen ↔ Gleichungen    (zuordnung-graphen)
-02  Graph → Gleichung                  (graph-zu-gleichung)
-03  Gleichung → Wertetabelle           (gleichung-zu-tabelle)
-04  Punkte → Gleichung                 (gleichung-aus-punkten)
+02  Zuordnung Graphen ↔ Gleichungen    (zuordnung-graphen)
+03  Graph → Gleichung                  (graph-zu-gleichung)
+04  Wertetabelle ↔ Gleichung           (wertetabelle-gleichung)
+05  Punkte → Gleichung                 (gleichung-aus-punkten)
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ _GRAPH_LABELS = ["a", "b", "c", "d", "e"]
 
 
 # ===================================================================
-# Check 02 – Graph → Gleichung
+# Check 03 – Graph → Gleichung
 # ===================================================================
 
 class GraphZuGleichungGenerator(TaskGenerator):
@@ -73,7 +73,7 @@ class GraphZuGleichungGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 03 – Gleichung → Wertetabelle
+# Check 04 – Wertetabelle ↔ Gleichung
 # ===================================================================
 
 def _zahl(value: float) -> str:
@@ -93,10 +93,16 @@ def _wertetabelle(x_vals: list[int], y_vals: list[float], hidden_indices: list[i
     return {"type": "plot", "spec": spec}
 
 
-class GleichungZuTabelleGenerator(TaskGenerator):
-    """Wertetabelle vervollständigen (Eingaben in den Zellen)."""
+# x-Werte der Tabellen: Schrittweite 1 um 0, Schrittweite 1 ohne 0, größere Schrittweiten
+_X_MIT_NULL = [[-2, -1, 0, 1, 2], [-1, 0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 2, 4, 6, 8], [-4, -2, 0, 2, 4]]
+_X_OHNE_NULL = [[1, 2, 3, 4, 5], [2, 3, 4, 5, 6], [2, 4, 6, 8, 10], [-5, -4, -3, -2, -1]]
+_X_GROSS = [[0, 5, 10, 15, 20], [0, 10, 20, 30, 40]]
 
-    generator_key = "analysis.lineare_funktionen.gleichung_zu_tabelle"
+
+class WertetabelleGleichungGenerator(TaskGenerator):
+    """Im Wechsel: Tabelle zur Gleichung ergänzen bzw. lückenhafte Tabelle ergänzen und Gleichung angeben."""
+
+    generator_key = "analysis.lineare_funktionen.wertetabelle_gleichung"
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
@@ -107,30 +113,51 @@ class GleichungZuTabelleGenerator(TaskGenerator):
             m, b = sample_linear(rng)
             if (m, b) in used:
                 continue
+            aus_tabelle = len(tasks) % 2 == 1
+
+            if aus_tabelle:
+                x_vals = rng.choice(_X_MIT_NULL + _X_OHNE_NULL)
+            else:
+                x_vals = rng.choice(_X_MIT_NULL + _X_OHNE_NULL + _X_GROSS)
+            y_vals = [m * x + b for x in x_vals]
+            if any(abs(y) > 60 for y in y_vals):
+                continue
             used.add((m, b))
 
-            x_vals = list(range(-2, 3))  # 5 x-Werte
-            y_vals = [m * x + b for x in x_vals]
+            if not aus_tabelle:
+                # Gleichung gegeben, drei Werte fehlen
+                hidden = sorted(rng.sample(range(5), 3))
+                tasks.append(Task(
+                    einleitung=f"Gegeben ist die lineare Funktion $ f $ mit{display_eq(linear_latex(m, b))}",
+                    auftrag="Vervollständige die Wertetabelle.",
+                    fragen=[""] * 3,
+                    antworten=[numerical_analysis_calc(y_vals[i]) for i in hidden],
+                    visual=_wertetabelle(x_vals, y_vals, hidden),
+                ))
+                continue
 
-            # 3 Werte verbergen
-            hidden_indices = sorted(rng.sample(range(len(x_vals)), 3))
-
-            eq = linear_latex(m, b)
-            antworten = [numerical_analysis_calc(y_vals[idx]) for idx in hidden_indices]
-
+            # Tabelle gegeben (zwei Lücken, der Wert bei x = 0 fehlt oder kommt gar nicht vor)
+            kandidaten = [i for i in range(5) if x_vals[i] != 0]
+            hidden = sorted(rng.sample(kandidaten, 1) + ([x_vals.index(0)] if 0 in x_vals else rng.sample(kandidaten, 2)[:1]))
+            hidden = sorted(set(hidden))
+            while len(hidden) < 2:
+                hidden = sorted(set(hidden + [rng.choice(kandidaten)]))
             tasks.append(Task(
-                einleitung=f"Gegeben:{display_eq(eq)}",
-                auftrag="Vervollständige die Wertetabelle.",
-                fragen=[""] * len(antworten),
-                antworten=antworten,
-                visual=_wertetabelle(x_vals, y_vals, hidden_indices),
+                einleitung="Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
+                auftrag="Ergänze die fehlenden Werte.",
+                fragen=["", "", "Gib die Funktionsgleichung an."],
+                antworten=[
+                    *[numerical_analysis_calc(y_vals[i]) for i in hidden],
+                    f"$ f(x) = ${numerical_analysis_calc(m)}$ \\cdot x + ${numerical_analysis_calc(b)}",
+                ],
+                visual=_wertetabelle(x_vals, y_vals, hidden),
             ))
 
         return tasks
 
 
 # ===================================================================
-# Check 01 – Zuordnung Graphen ↔ Gleichungen
+# Check 02 – Zuordnung Graphen ↔ Gleichungen
 # ===================================================================
 
 class ZuordnungGraphenGenerator(TaskGenerator):
@@ -228,7 +255,7 @@ class ZuordnungGraphenGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 04 – Punkte → Gleichung
+# Check 05 – Punkte → Gleichung
 # ===================================================================
 
 class GleichungAusPunktenGenerator(TaskGenerator):

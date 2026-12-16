@@ -1,6 +1,6 @@
 ﻿---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/01-zuordnung-graphen.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/02-zuordnung-graphen.html
 ---
 
 Im Diagramm sind fünf Graphen linearer Funktionen (a–e) dargestellt. Gefragt ist nach dem Graphen der Funktion $ f(x) = -2x + 3 $.

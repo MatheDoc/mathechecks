@@ -20,7 +20,7 @@
       <text>analysis__lineare-funktionen__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade steigt mit Steigung \(2\) und schneidet die y-Achse bei \(3\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Woran erkennst du einen linearen Zusammenhang?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=2x+3\)</p>]]></text>
+      <text><![CDATA[<p>Gleiche Schritte in \(x\) ändern \(y\) immer um denselben Betrag.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x+2\)</p>]]></text>
+      <text><![CDATA[<p>Die \(y\)-Werte werden immer größer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Wachstum mit Linearität gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-2x+3\)</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0\) gehört der Wert \(0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Linear mit proportional verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=2x-3\)</p>]]></text>
+      <text><![CDATA[<p>Die \(y\)-Werte verdoppeln sich bei jedem Schritt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Gleichmäßiges Vervielfachen mit gleichmäßigem Addieren verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__lineare-funktionen__01-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade fällt mit Steigung \(-3\) und schneidet die y-Achse bei \(1\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,3\) gehören die Werte \(2;\,5;\,8;\,11\). Ist der Zusammenhang linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(g(x)=-3x+1\)</p>]]></text>
+      <text><![CDATA[<p>Ja, die Werte wachsen jeweils um \(3\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=3x+1\)</p>]]></text>
+      <text><![CDATA[<p>Nein, der Startwert ist nicht \(0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive statt negative Steigung verwendet</p>]]></text>
+        <text><![CDATA[<p>Linear mit proportional verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=-x+3\)</p>]]></text>
+      <text><![CDATA[<p>Nein, die Werte wachsen zu schnell.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Größe der Änderung statt ihrer Gleichmäßigkeit beurteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=-3x-1\)</p>]]></text>
+      <text><![CDATA[<p>Ja, weil alle Werte positiv sind.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Werte statt der Änderung betrachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__lineare-funktionen__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Beschreibung passt zum Graphen von \(f(x)=-2x+3\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,3\) gehören die Werte \(1;\,2;\,4;\,8\). Ist der Zusammenhang linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>fällt, schneidet die y-Achse bei \(3\)</p>]]></text>
+      <text><![CDATA[<p>Nein, die Änderung wird von Schritt zu Schritt größer.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>steigt, schneidet die y-Achse bei \(3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, die Werte verdoppeln sich gleichmäßig.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung nicht beachtet</p>]]></text>
+        <text><![CDATA[<p>Gleichmäßiges Verdoppeln mit linearem Wachstum verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>fällt, schneidet die y-Achse bei \(-2\)</p>]]></text>
+      <text><![CDATA[<p>Ja, die Werte wachsen immer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Wachstum mit Linearität gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>steigt, schneidet die y-Achse bei \(-2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, weil der Startwert nicht \(0\) ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht und Vorzeichen falsch gedeutet</p>]]></text>
+        <text><![CDATA[<p>Richtige Entscheidung mit falscher Begründung</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__lineare-funktionen__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher der vier Graphen verläuft am steilsten?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,3\) gehören die Werte \(10;\,7;\,4;\,1\). Ist der Zusammenhang linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=-4x+1\)</p>]]></text>
+      <text><![CDATA[<p>Ja, die Werte nehmen jeweils um \(3\) ab.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x+5\)</p>]]></text>
+      <text><![CDATA[<p>Nein, die Werte werden kleiner.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur positive Steigungen verglichen</p>]]></text>
+        <text><![CDATA[<p>Abnahme als nicht linear gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0{,}5x+8\)</p>]]></text>
+      <text><![CDATA[<p>Nein, der Startwert ist nicht \(0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größten y-Achsenabschnitt gewählt</p>]]></text>
+        <text><![CDATA[<p>Linear mit proportional verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x-6\)</p>]]></text>
+      <text><![CDATA[<p>Ja, weil der letzte Wert \(1\) ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Betragsmäßig größten y-Achsenabschnitt gewählt</p>]]></text>
+        <text><![CDATA[<p>Einzelnen Wert statt der Änderung betrachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__lineare-funktionen__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade ist horizontal und schneidet die y-Achse bei \(-4\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,4\) gehören die Werte \(3;\,5;\,7;\,9\). Ist der Zusammenhang linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=-4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, der letzte Schritt in \(x\) ist doppelt so groß.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-4x\)</p>]]></text>
+      <text><![CDATA[<p>Ja, die Werte wachsen jeweils um \(2\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Achsenabschnitt als Steigung verwendet</p>]]></text>
+        <text><![CDATA[<p>Ungleiche Schritte in \(x\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=4\)</p>]]></text>
+      <text><![CDATA[<p>Ja, weil alle Werte ungerade sind.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Zahleneigenschaft statt Änderung betrachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x-4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, weil der Startwert nicht \(0\) ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung \(1\) statt \(0\) verwendet</p>]]></text>
+        <text><![CDATA[<p>Richtige Entscheidung mit falscher Begründung</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade steigt mit Steigung \(1\) und verläuft durch den Ursprung. Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Zusammenhang ist linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=x\)</p>]]></text>
+      <text><![CDATA[<p>Preis in Abhängigkeit von der Menge bei \(3\) € je Kilogramm</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-x\)</p>]]></text>
+      <text><![CDATA[<p>Kapital mit \(3\,\%\) Zinseszins in Abhängigkeit von der Zeit</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Prozentuales Wachstum für linear gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x+1\)</p>]]></text>
+      <text><![CDATA[<p>Flächeninhalt eines Quadrats in Abhängigkeit von der Seitenlänge</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung zusätzlich als y-Achsenabschnitt verwendet</p>]]></text>
+        <text><![CDATA[<p>Quadratischen Zusammenhang für linear gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=1\)</p>]]></text>
+      <text><![CDATA[<p>Anzahl von Bakterien, die sich stündlich verdoppeln</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und Funktionswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Verdoppeln für linear gehalten</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade fällt mit Steigung \(-1\) und schneidet die y-Achse bei \(-3\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Zusammenhang ist nicht linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(g(x)=-x-3\)</p>]]></text>
+      <text><![CDATA[<p>Wert eines Autos, das jährlich \(15\,\%\) seines Werts verliert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=x-3\)</p>]]></text>
+      <text><![CDATA[<p>Höhe einer Kerze, die stündlich \(2\) cm abbrennt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive statt negative Steigung verwendet</p>]]></text>
+        <text><![CDATA[<p>Gleichmäßige Abnahme für nicht linear gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=-3x-1\)</p>]]></text>
+      <text><![CDATA[<p>Kosten bei \(4\) € Grundgebühr und \(3\) € je Stunde</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Grundgebühr als Hindernis für Linearität gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=-x+3\)</p>]]></text>
+      <text><![CDATA[<p>Umfang eines Quadrats in Abhängigkeit von der Seitenlänge</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Umfang mit Flächeninhalt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__lineare-funktionen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade steigt mit Steigung \(3\) und schneidet die y-Achse im Ursprung. Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,2;\,4;\,6\) gehören die Werte \(1;\,4;\,7;\,10\). Ist der Zusammenhang linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(h(x)=3x\)</p>]]></text>
+      <text><![CDATA[<p>Ja, bei gleichen Schritten wachsen die Werte jeweils um \(3\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=x+3\)</p>]]></text>
+      <text><![CDATA[<p>Nein, die Schritte in \(x\) sind größer als \(1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung als y-Achsenabschnitt verwendet</p>]]></text>
+        <text><![CDATA[<p>Schrittweite \(1\) für nötig gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=-3x\)</p>]]></text>
+      <text><![CDATA[<p>Nein, der Startwert ist nicht \(0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Linear mit proportional verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=3\)</p>]]></text>
+      <text><![CDATA[<p>Ja, weil alle \(x\)-Werte gerade sind.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstante Funktion statt Gerade durch den Ursprung gewählt</p>]]></text>
+        <text><![CDATA[<p>Zahleneigenschaft statt Änderung betrachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__lineare-funktionen__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Gerade fällt mit Steigung \(-4\) und schneidet die y-Achse bei \(2\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Ein Parkhaus verlangt \(2\) € Grundgebühr und \(1{,}50\) € je Stunde. Ist der Preis in Abhängigkeit von der Parkdauer linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(k(x)=-4x+2\)</p>]]></text>
+      <text><![CDATA[<p>Ja, je Stunde kommt derselbe Betrag dazu.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=4x+2\)</p>]]></text>
+      <text><![CDATA[<p>Nein, wegen der Grundgebühr.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Grundgebühr als Hindernis für Linearität gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-2x+4\)</p>]]></text>
+      <text><![CDATA[<p>Nein, weil der Preis immer weiter steigt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Wachstum mit Nichtlinearität verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-4x-2\)</p>]]></text>
+      <text><![CDATA[<p>Ja, weil der Preis nie \(0\) € beträgt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Richtige Entscheidung mit falscher Begründung</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage über die Graphen von \(f(x)=2x+1\) und \(g(x)=2x-4\) stimmt?</p>]]></text>
+      <text><![CDATA[<p>Ein Vorrat wächst pro Tag um \(10\,\%\) des jeweiligen Bestands. Warum ist das nicht linear?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie verlaufen parallel.</p>]]></text>
+      <text><![CDATA[<p>Der tägliche Zuwachs wird immer größer.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie schneiden sich auf der y-Achse.</p>]]></text>
+      <text><![CDATA[<p>Weil Prozentangaben nie zu Funktionen gehören.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Verschiedene y-Achsenabschnitte übersehen</p>]]></text>
+        <text><![CDATA[<p>Prozentangaben pauschal ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) ist steiler.</p>]]></text>
+      <text><![CDATA[<p>Weil der Vorrat wächst statt abnimmt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Achsenabschnitt als Maß für die Steilheit gedeutet</p>]]></text>
+        <text><![CDATA[<p>Richtung der Änderung statt ihrer Gleichmäßigkeit betrachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie sind identisch.</p>]]></text>
+      <text><![CDATA[<p>Weil der Zuwachs jeden Tag gleich groß ist.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleiche Steigung mit gleicher Gerade verwechselt</p>]]></text>
+        <text><![CDATA[<p>Prozentualen mit absolutem Zuwachs verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

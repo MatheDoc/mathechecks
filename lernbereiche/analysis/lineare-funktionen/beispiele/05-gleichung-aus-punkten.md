@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/04-gleichung-aus-punkten.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/05-gleichung-aus-punkten.html
 ---
 
 Die Punkte $P_1(1 \mid 4)$ und $P_2(4 \mid -2)$ liegen auf dem Graphen einer linearen Funktion $f$.

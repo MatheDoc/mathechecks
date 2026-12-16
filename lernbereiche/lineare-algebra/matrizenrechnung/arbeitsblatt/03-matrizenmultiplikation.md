@@ -62,7 +62,7 @@ Beim Produkt $C = A \cdot B$ zweier Matrizen wird jede Zeile von $A$ mit jeder S
 
 1. Dimensionen in der gegebenen Reihenfolge nebeneinanderschreiben, z. B. $(2 \times \underline{3}) \cdot (\underline{3} \times 1)$. Ein Spaltenvektor mit $n$ Einträgen ist eine $n \times 1$-Matrix, ein Zeilenvektor eine $1 \times n$-Matrix.
 2. Innere Zahlen gleich: Das Produkt ist definiert, die äußeren Zahlen geben seine Dimension. Innere Zahlen verschieden: Das Produkt ist nicht definiert.
-3. Einträge einzeln ausrechnen und notieren ($c_{11}$, $c_{12}$, …), negative Einträge in Klammern; erst dann zur Ergebnismatrix zusammensetzen.
+3. Jeden Eintrag als „Zeile mal Spalte“ ausschreiben, einzeln ($c_{11}$, $c_{12}$, …) oder direkt in der Matrix, negative Einträge in Klammern; erst dann zusammenfassen.
 4. Potenzen nur bei quadratischen Matrizen: $A^2 = A \cdot A$, $A^3 = A \cdot A \cdot A$; nicht die Einträge einzeln quadrieren.
 </section>
 
@@ -109,7 +109,7 @@ B = \begin{pmatrix} 1 & 0 & 2 \\ 4 & -1 & 1 \end{pmatrix}, \quad
 \vec{v} = \begin{pmatrix} 3 \\ -1 \end{pmatrix}.
 $$
 
-a) Prüfe, ob $A \cdot B$ definiert ist, und berechne $A \cdot B$. Vervollständige dazu die Rechnung.
+a) Berechne $A \cdot B$. Vervollständige dazu die Rechnung.
 
 $(2 \times \luecke[15mm]) \cdot (\luecke[15mm] \times 3)$: Das Produkt ist definiert und hat die Dimension $\luecke[20mm]$.
 
@@ -216,7 +216,7 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-fehler data-raum="11" data-titel="Aufgabe 6" data-zusatz="Es gilt $A^2 \cdot \vec{v} = A \cdot (A \cdot \vec{v})$. Berechne $A \cdot (A \cdot \vec{v})$ und vergleiche mit der fehlerhaften Lösung."></div>
+<div data-ab-fehler data-raum="3,4,5" data-titel="Aufgabe 6" data-zusatz="Es gilt $A^2 \cdot \vec{v} = A \cdot (A \cdot \vec{v})$. Berechne $A \cdot (A \cdot \vec{v})$ und vergleiche mit der fehlerhaften Lösung."></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
@@ -232,10 +232,10 @@ a) Berechne $A^2$ und $A^3$.
 
 <div class="ab-raum" style="--zeilen:4"></div>
 
-b) Vermute, wie $A^{10}$ aussieht. Begründe deine Vermutung, indem du die folgende Matrix mit $A$ multiplizierst ($k$ ist eine beliebige Zahl):
+b) Vermute, wie $A^{10}$ aussieht. Begründe deine Vermutung, indem du das folgende Produkt berechnest ($k$ ist eine beliebige Zahl):
 
 $$
-\begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}
+\begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix} \cdot A
 $$
 
 <div class="ab-raum" style="--zeilen:4"></div>

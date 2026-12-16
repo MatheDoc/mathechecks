@@ -3,52 +3,52 @@
         {
             "frage": "Für \\(f(x)=2x+1\\) steht in einer Wertetabelle \\(x=3\\). Welcher Wert gehört in die Zeile für \\(f(x)\\)?",
             "antworten": ["\\(7\\)", "\\(6\\)", "\\(5\\)", "\\(9\\)"],
-            "fehler": ["y-Achsenabschnitt nicht addiert", "Steigung und \\(x\\)-Wert addiert statt multipliziert", "Steigung und y-Achsenabschnitt zuerst addiert und dann mit \\(x\\) multipliziert"]
+            "fehler": ["y-Achsenabschnitt vergessen", "\\(x\\) und Steigung addiert statt multipliziert", "Erst addiert, dann multipliziert"]
         },
         {
-            "frage": "Für \\(g(x)=3x-2\\) steht in einer Wertetabelle \\(x=2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(4\\)", "\\(6\\)", "\\(1\\)", "\\(8\\)"],
-            "fehler": ["y-Achsenabschnitt nicht subtrahiert", "Nur \\(x-1\\) gerechnet", "Minuszeichen vor dem y-Achsenabschnitt als Plus gelesen"]
+            "frage": "Für \\(f(x)=-2x+5\\) steht in einer Wertetabelle \\(x=-1\\). Welcher Funktionswert fehlt?",
+            "antworten": ["\\(7\\)", "\\(3\\)", "\\(-7\\)", "\\(6\\)"],
+            "fehler": ["Minus mal Minus als Minus gerechnet", "Vorzeichen des Ergebnisses vertauscht", "\\(-2\\) nicht mit \\(-1\\) multipliziert, sondern \\(1\\) addiert"]
         },
         {
-            "frage": "Für \\(h(x)=-2x+5\\) steht in einer Wertetabelle \\(x=1\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(3\\)", "\\(7\\)", "\\(-3\\)", "\\(5\\)"],
-            "fehler": ["Negative Steigung als positive Steigung verwendet", "Vorzeichen des gesamten Terms vertauscht", "x-Term weggelassen"]
+            "frage": "In der Wertetabelle von \\(f(x)=3x-2\\) wächst \\(x\\) von Spalte zu Spalte um \\(1\\). Wie ändert sich \\(f(x)\\)?",
+            "antworten": ["jeweils um \\(3\\)", "jeweils um \\(-2\\)", "jeweils um \\(1\\)", "jedes Mal um einen anderen Betrag"],
+            "fehler": ["y-Achsenabschnitt als Änderung gedeutet", "Schrittweite in \\(x\\) als Änderung übernommen", "Muster der linearen Tabelle nicht erkannt"]
         },
         {
-            "frage": "Für \\(k(x)=-x+4\\) steht in einer Wertetabelle \\(x=3\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(1\\)", "\\(7\\)", "\\(-1\\)", "\\(4\\)"],
-            "fehler": ["Negative Steigung als positive Steigung verwendet", "Reihenfolge von \\(3\\) und \\(4\\) vertauscht", "x-Term weggelassen"]
+            "frage": "In der Wertetabelle von \\(f(x)=3x+1\\) wächst \\(x\\) von Spalte zu Spalte um \\(2\\). Wie ändert sich \\(f(x)\\)?",
+            "antworten": ["jeweils um \\(6\\)", "jeweils um \\(3\\)", "jeweils um \\(2\\)", "jeweils um \\(7\\)"],
+            "fehler": ["Schrittweite nicht berücksichtigt", "Schrittweite in \\(x\\) als Änderung übernommen", "y-Achsenabschnitt zur Änderung addiert"]
         },
         {
-            "frage": "Für \\(f(x)=4x-1\\) steht in einer Wertetabelle \\(x=0\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-1\\)", "\\(0\\)", "\\(1\\)", "\\(4\\)"],
-            "fehler": ["Nur den x-Term ausgewertet", "Vorzeichen des y-Achsenabschnitts vertauscht", "Steigung statt y-Achsenabschnitt eingetragen"]
+            "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(4;\\,6;\\,8;\\,10\\) einer linearen Funktion. Wie groß ist \\(m\\)?",
+            "antworten": ["\\(2\\)", "\\(4\\)", "\\(10\\)", "\\(0{,}5\\)"],
+            "fehler": ["y-Achsenabschnitt als Steigung angegeben", "Letzten Tabellenwert angegeben", "Schrittweite durch Änderung geteilt"]
         },
         {
-            "frage": "Für \\(g(x)=2x+3\\) steht in einer Wertetabelle \\(x=-1\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(1\\)", "\\(5\\)", "\\(-1\\)", "\\(-5\\)"],
-            "fehler": ["Negatives \\(x\\) als positives \\(x\\) eingesetzt", "Vorzeichen des Ergebnisses vertauscht", "Beide Terme als negativ behandelt"]
+            "frage": "Zu \\(x=0;\\,2;\\,4;\\,6\\) gehören die Werte \\(1;\\,7;\\,13;\\,19\\) einer linearen Funktion. Wie groß ist \\(m\\)?",
+            "antworten": ["\\(3\\)", "\\(6\\)", "\\(2\\)", "\\(1\\)"],
+            "fehler": ["Änderung nicht durch die Schrittweite geteilt", "Schrittweite als Steigung angegeben", "y-Achsenabschnitt als Steigung angegeben"]
         },
         {
-            "frage": "Für \\(h(x)=-3x+2\\) steht in einer Wertetabelle \\(x=-2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(8\\)", "\\(-4\\)", "\\(4\\)", "\\(-8\\)"],
-            "fehler": ["Produkt aus zwei negativen Zahlen als negativ behandelt", "y-Achsenabschnitt vom Produkt abgezogen", "Vorzeichen des korrekten Ergebnisses vertauscht"]
+            "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(4;\\,6;\\,8;\\,10\\) einer linearen Funktion. Wie groß ist \\(b\\)?",
+            "antworten": ["\\(4\\)", "\\(2\\)", "\\(6\\)", "\\(0\\)"],
+            "fehler": ["Steigung als y-Achsenabschnitt angegeben", "Wert bei \\(x=1\\) abgelesen", "\\(x\\)-Wert statt Funktionswert abgelesen"]
         },
         {
-            "frage": "Für \\(k(x)=x-5\\) steht in einer Wertetabelle \\(x=2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-3\\)", "\\(3\\)", "\\(-7\\)", "\\(7\\)"],
-            "fehler": ["Reihenfolge der Subtraktion vertauscht", "Beide Zahlen mit negativem Vorzeichen addiert", "Beträge addiert"]
+            "frage": "Zu \\(x=1;\\,2;\\,3\\) gehören die Werte \\(5;\\,8;\\,11\\) einer linearen Funktion. Wie groß ist \\(b\\)?",
+            "antworten": ["\\(2\\)", "\\(5\\)", "\\(3\\)", "\\(8\\)"],
+            "fehler": ["Ersten Tabellenwert als y-Achsenabschnitt genommen", "Steigung als y-Achsenabschnitt angegeben", "Einen Schritt vor statt zurück gerechnet"]
         },
         {
-            "frage": "Für \\(f(x)=-2x-1\\) steht in einer Wertetabelle \\(x=2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-5\\)", "\\(-3\\)", "\\(3\\)", "\\(5\\)"],
-            "fehler": ["y-Achsenabschnitt addiert statt subtrahiert", "Vorzeichen der Steigung vertauscht und dann \\(1\\) subtrahiert", "Beide Minuszeichen ignoriert"]
+            "frage": "Zu \\(x=0;\\,1;\\,2\\) gehören die Werte \\(3;\\,1;\\,-1\\) einer linearen Funktion. Welche Gleichung passt?",
+            "antworten": ["\\(f(x)=-2x+3\\)", "\\(f(x)=2x+3\\)", "\\(f(x)=3x-2\\)", "\\(f(x)=-2x+1\\)"],
+            "fehler": ["Abnahme nicht als negative Steigung erkannt", "Steigung und y-Achsenabschnitt vertauscht", "Wert bei \\(x=1\\) als y-Achsenabschnitt genommen"]
         },
         {
-            "frage": "Für \\(g(x)=3x+2\\) steht in einer Wertetabelle \\(x=-2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-4\\)", "\\(8\\)", "\\(-8\\)", "\\(4\\)"],
-            "fehler": ["Negatives \\(x\\) als positives \\(x\\) eingesetzt", "y-Achsenabschnitt subtrahiert statt addiert", "Vorzeichen des korrekten Ergebnisses vertauscht"]
+            "frage": "In einer Wertetabelle einer linearen Funktion fehlt die Spalte \\(x=0\\). Wie findest du \\(b\\)?",
+            "antworten": ["Vom ersten Wertepaar schrittweise bis \\(x=0\\) zurückrechnen", "Den ersten Funktionswert der Tabelle nehmen", "Die Änderung von \\(f(x)\\) je Schritt nehmen", "\\(b\\) ist dann immer \\(0\\)."],
+            "fehler": ["Ersten Tabellenwert mit dem y-Achsenabschnitt verwechselt", "Steigung mit y-Achsenabschnitt verwechselt", "Fehlende Spalte als fehlenden Achsenabschnitt gedeutet"]
         }
     ]
 }

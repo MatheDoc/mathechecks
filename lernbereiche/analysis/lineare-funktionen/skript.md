@@ -44,7 +44,40 @@ Trägst du die Wertepaare der Tabelle in ein Koordinatensystem ein, liegen sie a
    xmin=0 xmax=6 ymin=0 ymax=22
 %}
 
-Gleichung, Wertetabelle und Graph beschreiben dieselbe Funktion auf drei Arten. Im ersten Teil dieses Lernbereichs wechselst du zwischen diesen Darstellungen. Im zweiten Teil rechnest du mit linearen Funktionen: Funktionswerte, Nullstellen und Schnittpunkte. Im dritten Teil beschreibst du Sachsituationen wie den Fahrradverleih mit linearen Funktionen und vergleichst zwei Angebote.
+Gleichung, Wertetabelle und Graph beschreiben dieselbe Funktion auf drei Arten. In diesem Lernbereich klärst du zuerst, woran man lineare Zusammenhänge erkennt. Danach wechselst du zwischen den drei Darstellungen und rechnest mit linearen Funktionen: Funktionswerte, Nullstellen und Schnittpunkte. Zum Schluss beschreibst du Sachsituationen wie den Fahrradverleih mit linearen Funktionen und vergleichst zwei Angebote.
+
+## Lineare Zusammenhänge
+
+Nicht alles, was gleichmäßig aussieht, ist linear. Bevor du mit linearen Funktionen arbeitest, lohnt sich ein genauer Blick auf das Kennzeichen.
+
+### Lineare Zusammenhänge erkennen
+
+Das Kennzeichen steckt schon in der Tabelle des Radwerks: Jede weitere Stunde kostet 3 € mehr, egal ob es die erste oder die zehnte ist. Ein Zusammenhang ist linear, wenn **gleiche Schritte in $x$ immer dieselbe Änderung von $y$ bewirken**.
+
+Zum Vergleich ein Angebot, bei dem sich der Preis mit jeder Stunde verdoppelt: 1 €, 2 €, 4 €, 8 €, 16 €. Auch hier steckt eine Regel dahinter, aber die Änderung wird von Schritt zu Schritt größer. Der Graph ist keine Gerade, sondern eine Kurve, die immer steiler wird.
+
+{% include graph.html
+   funktionen='[{"name":"3 € je Stunde", "term":"3*x+4"},{"name":"Verdoppeln", "term":"2^x"}]'
+   xachse="t in Stunden" yachse="Kosten in €"
+   xmin=0 xmax=5 ymin=0 ymax=34
+%}
+
+**An der Wertetabelle** prüfst du die Änderungen. Wachsen die $x$-Werte in gleichen Schritten, müssen sich die Funktionswerte immer um denselben Betrag ändern. Sind die Schritte in $x$ verschieden groß, reicht dieser Blick nicht: Teile dann jede Änderung von $y$ durch den zugehörigen Schritt in $x$. Nur wenn stets derselbe Wert herauskommt, ist die Tabelle linear.
+
+„Zu $x=0;\,1;\,2;\,4$ gehören die Werte $3;\,5;\,7;\,9$. Die Werte wachsen immer um 2, also ist das linear.“ Stimmt das? Nein. Der letzte Schritt in $x$ ist doppelt so groß wie die anderen, die Änderung aber nicht. Bei einer linearen Funktion müsste zu $x=4$ der Wert $11$ gehören.
+
+**An der Sachsituation** achtest du auf die Art der Änderung:
+
+- Linear: Je Einheit kommt ein fester Betrag dazu oder geht ab, etwa 3 € je Stunde, 12 Liter am Tag, 80 km in jeder Stunde.
+- Nicht linear: Die Änderung hängt vom aktuellen Wert ab (3 % Zinsen auf das jeweilige Kapital, Verdoppeln, Halbieren), es wird quadriert (Flächeninhalt eines Quadrats) oder aufgeteilt (Anteil je Person bei wachsender Personenzahl).
+
+Ein Startwert ändert daran nichts. Die Kosten beim Radwerk sind linear, obwohl schon bei 0 Stunden 4 € anfallen. Auch eine gleichmäßige Abnahme ist linear.
+
+**An der Gleichung** erkennst du eine lineare Funktion daran, dass sie sich in die Form $f(x)=mx+b$ bringen lässt. Die Variable kommt nur in erster Potenz vor, nicht als $x^2$, nicht im Nenner, nicht im Exponenten und nicht unter einer Wurzel. Manchmal ist die Form versteckt: $f(x)=4-2x$ ist $-2x+4$, und $f(x)=2(x+3)$ ist $2x+6$. Auch $f(x)=5$ ist linear, nämlich mit $m=0$.
+
+„Die Werte werden immer größer, also ist der Zusammenhang linear.“ Stimmt das? Nein. Auch beim Verdoppeln werden die Werte immer größer. Entscheidend ist nicht, dass sich etwas ändert, sondern dass die Änderung je Schritt gleich bleibt.
+
+{% include check-anker.html nummer="1" %}
 
 ## Darstellungsformen
 
@@ -75,7 +108,7 @@ Beim Zuordnen mehrerer Graphen hilft eine feste Reihenfolge: zuerst über $b$ di
 
 „Zu $f(x)=3x-2$ gehört die Gerade, die die $y$-Achse bei $3$ schneidet.“ Stimmt das? Nein, hier sind $m$ und $b$ vertauscht. Die Zahl vor dem $x$ ist die Steigung, die Zahl ohne $x$ der $y$-Achsenabschnitt. Die Gerade schneidet die $y$-Achse bei $-2$.
 
-{% include check-anker.html nummer="1" %}
+{% include check-anker.html nummer="2" %}
 
 ### Gleichung aus dem Graphen bestimmen
 
@@ -107,24 +140,28 @@ Typische Fehler:
 
 Zur Kontrolle setzt du einen weiteren abgelesenen Punkt in die Gleichung ein. Für $(4 \mid 4)$ ergibt $0{,}75\cdot 4+1$ tatsächlich $4$.
 
-{% include check-anker.html nummer="2" %}
+{% include check-anker.html nummer="3" %}
 
 ### Wertetabelle und Gleichung
 
-Eine Wertetabelle listet zu ausgewählten $x$-Werten die Funktionswerte auf. Du erhältst sie, indem du jeden $x$-Wert in die Gleichung einsetzt.
+Eine Wertetabelle listet zu ausgewählten $x$-Werten die Funktionswerte auf. Zwischen Tabelle und Gleichung kannst du in beide Richtungen wechseln.
 
-Bei einer linearen Funktion hat die Tabelle ein festes Muster. Die Tabelle des Radwerks mit $K(t)=3t+4$ zeigt es: Von Spalte zu Spalte wächst $t$ um 1 und der Funktionswert jedes Mal um 3, also um die Steigung. Das erspart Rechenarbeit, denn nach dem ersten Wert kannst du die übrigen durch fortgesetztes Addieren von $m$ gewinnen. Bei fallenden Geraden nehmen die Werte entsprechend ab.
+**Von der Gleichung zur Tabelle.** Du setzt jeden $x$-Wert in die Gleichung ein. Schneller geht es mit dem Muster der linearen Tabelle: Wächst $x$ von Spalte zu Spalte um 1, ändert sich der Funktionswert jedes Mal um die Steigung $m$. Nach dem ersten Wert gewinnst du die übrigen also durch fortgesetztes Addieren von $m$. Wächst $x$ in größeren Schritten, ändert sich der Funktionswert um das entsprechende Vielfache: Beim Radwerk mit $K(t)=3t+4$ sind es bei Schrittweite 2 jeweils 6 €.
 
-Wächst $x$ in größeren Schritten, wächst der Funktionswert um das entsprechende Vielfache: Bei Schrittweite 2 ändert sich $K(t)$ jeweils um 6.
+**Von der Tabelle zur Gleichung.** Jetzt liest du $m$ und $b$ aus der Tabelle:
 
-Das Muster funktioniert in beide Richtungen:
+- Die Steigung ist die Änderung des Funktionswerts geteilt durch die Schrittweite in $x$. Wachsen die Werte bei Schrittweite 2 jeweils um 6, ist $m=3$.
+- Der $y$-Achsenabschnitt steht in der Spalte $x=0$. Fehlt diese Spalte, rechnest du von einem bekannten Wertepaar schrittweise zurück oder setzt es in $y=mx+b$ ein.
 
-- **Lineare Funktion erkennen:** Ändern sich die Funktionswerte bei gleichen Schritten in $x$ immer um denselben Betrag, gehört die Tabelle zu einer linearen Funktion. Die Werte $1;\,4;\,9;\,16$ für $x=1;\,2;\,3;\,4$ wachsen um $3$, $5$ und $7$. Diese Tabelle ist nicht linear.
-- **Gleichung aus der Tabelle lesen:** Die Steigung ist die Änderung des Funktionswerts geteilt durch die Schrittweite. Den $y$-Achsenabschnitt findest du in der Spalte $x=0$.
+Dasselbe Muster füllt auch Lücken: Kennst du zwei Werte der Tabelle, kennst du die Änderung je Schritt und damit alle übrigen Werte.
 
-Achte beim Einsetzen negativer $x$-Werte auf die Vorzeichen. Für $f(x)=-2x+3$ ist $f(-2)=-2\cdot(-2)+3=7$ und nicht $-1$: Minus mal Minus ergibt Plus. Ein solcher Fehler fällt sofort auf, wenn du das Muster prüfst, denn die Werte müssen sich von Spalte zu Spalte um $-2$ ändern.
+Typische Fehler:
 
-{% include check-anker.html nummer="3" %}
+- Vorzeichen beim Einsetzen negativer $x$-Werte: Für $f(x)=-2x+3$ ist $f(-2)=-2\cdot(-2)+3=7$ und nicht $-1$, denn Minus mal Minus ergibt Plus. Der Fehler fällt auf, wenn du das Muster prüfst: Die Werte müssen sich von Spalte zu Spalte um $-2$ ändern.
+- Schrittweite übersehen: Wachsen die Werte bei Schrittweite 2 um 6, ist die Steigung 3 und nicht 6.
+- Ersten Tabellenwert als $b$ genommen: Der $y$-Achsenabschnitt gehört zu $x=0$, nicht zur ersten Spalte.
+
+{% include check-anker.html nummer="4" %}
 
 ### Gleichung aus zwei Punkten
 
@@ -148,7 +185,7 @@ Typische Fehler:
 
 **Sonderfälle:** Haben beide Punkte denselben $y$-Wert, ist $m=0$ und die Funktion konstant. Haben beide Punkte denselben $x$-Wert, etwa $(2 \mid 3)$ und $(2 \mid 7)$, müsste man durch $0$ teilen. Die Punkte liegen senkrecht übereinander, und eine senkrechte Gerade ist kein Graph einer Funktion.
 
-{% include check-anker.html nummer="4" %}
+{% include check-anker.html nummer="5" %}
 
 ## Rechnen mit linearen Funktionen
 
@@ -174,7 +211,7 @@ Der häufigste Fehler ist die Verwechslung der beiden ersten Fragen. Lies deshal
 
 Bei der Punktprobe wird immer die $x$-Koordinate eingesetzt und das Ergebnis mit der $y$-Koordinate verglichen, nicht umgekehrt.
 
-{% include check-anker.html nummer="5" %}
+{% include check-anker.html nummer="6" %}
 
 ### Nullstellen, Achsenschnittpunkte und Vorzeichen
 
@@ -209,7 +246,7 @@ Auswendig lernen musst du die Tabelle nicht. Eine steigende Gerade kommt von unt
 
 **Sonderfall $m=0$:** Eine konstante Funktion $f(x)=b$ mit $b\neq 0$ hat keine Nullstelle. Ihr Graph verläuft parallel zur $x$-Achse.
 
-{% include check-anker.html nummer="6" %}
+{% include check-anker.html nummer="7" %}
 
 ### Schnittpunkte zweier Geraden
 
@@ -241,7 +278,7 @@ Typische Fehler:
 - Nur die Schnittstelle angegeben: Ein Schnittpunkt hat zwei Koordinaten, $S(x_S \mid y_S)$.
 - Beim Sortieren der Gleichung das Vorzeichen vergessen: Aus $x+1=-2x+7$ wird nach Addition von $2x$ die Gleichung $3x+1=7$, nicht $-x+1=7$.
 
-{% include check-anker.html nummer="7" %}
+{% include check-anker.html nummer="8" %}
 
 ## Anwendungen
 
@@ -275,7 +312,7 @@ Jedes Ergebnis gehört mit Einheit in einen Antwortsatz. Prüfe dabei, ob es zur
 
 „Ein Tank enthält 200 Liter und verliert 15 Liter je Stunde, also $V(t)=15t+200$.“ Stimmt das? Nein. Der Inhalt nimmt ab, die Änderungsrate ist negativ: $V(t)=-15t+200$.
 
-{% include check-anker.html nummer="8" %}
+{% include check-anker.html nummer="9" %}
 
 ### Zwei Zusammenhänge vergleichen
 
@@ -313,4 +350,4 @@ Achte auf die Fragestellung. „Günstiger“ meint den kleineren Funktionswert.
 
 Haben zwei Angebote denselben Preis je Einheit, sind die Geraden parallel. Dann ist das Angebot mit der niedrigeren Grundgebühr immer günstiger.
 
-{% include check-anker.html nummer="9" %}
+{% include check-anker.html nummer="10" %}

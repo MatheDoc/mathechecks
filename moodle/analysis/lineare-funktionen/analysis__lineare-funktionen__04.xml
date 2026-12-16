@@ -20,7 +20,7 @@
       <text>analysis__lineare-funktionen__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel berechnet die Steigung aus \(P_1(x_1\mid y_1)\) und \(P_2(x_2\mid y_2)\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(f(x)=2x+1\) steht in einer Wertetabelle \(x=3\). Welcher Wert gehört in die Zeile für \(f(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(m=\frac{y_2-y_1}{x_2-x_1}\)</p>]]></text>
+      <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(m=\frac{x_2-x_1}{y_2-y_1}\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zähler und Nenner vertauscht</p>]]></text>
+        <text><![CDATA[<p>y-Achsenabschnitt vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(m=\frac{y_2+y_1}{x_2+x_1}\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenzen durch Summen ersetzt</p>]]></text>
+        <text><![CDATA[<p>\(x\) und Steigung addiert statt multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(m=y_2-y_1\)</p>]]></text>
+      <text><![CDATA[<p>\(9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Änderung von \(x\) im Nenner weggelassen</p>]]></text>
+        <text><![CDATA[<p>Erst addiert, dann multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__lineare-funktionen__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für zwei Punkte gilt \(y_2-y_1=6\) und \(x_2-x_1=3\). Wie groß ist \(m\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(f(x)=-2x+5\) steht in einer Wertetabelle \(x=-1\). Welcher Funktionswert fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,7 +97,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -105,19 +105,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nenner statt Quotient übernommen</p>]]></text>
+        <text><![CDATA[<p>Minus mal Minus als Minus gerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(9\)</p>]]></text>
+      <text><![CDATA[<p>\(-7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenzen addiert statt dividiert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen des Ergebnisses vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen ohne Anlass vertauscht</p>]]></text>
+        <text><![CDATA[<p>\(-2\) nicht mit \(-1\) multipliziert, sondern \(1\) addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__lineare-funktionen__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für zwei Punkte gilt \(y_2-y_1=-8\) und \(x_2-x_1=4\). Wie groß ist \(m\)?</p>]]></text>
+      <text><![CDATA[<p>In der Wertetabelle von \(f(x)=3x-2\) wächst \(x\) von Spalte zu Spalte um \(1\). Wie ändert sich \(f(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>jeweils um \(3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>jeweils um \(-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negatives Vorzeichen des Zählers ignoriert</p>]]></text>
+        <text><![CDATA[<p>y-Achsenabschnitt als Änderung gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-4\)</p>]]></text>
+      <text><![CDATA[<p>jeweils um \(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Nenner mit negativem Vorzeichen übernommen</p>]]></text>
+        <text><![CDATA[<p>Schrittweite in \(x\) als Änderung übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-12\)</p>]]></text>
+      <text><![CDATA[<p>jedes Mal um einen anderen Betrag</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenzen addiert statt dividiert</p>]]></text>
+        <text><![CDATA[<p>Muster der linearen Tabelle nicht erkannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__lineare-funktionen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gerade geht durch \(P(1\mid 5)\) und hat \(m=2\). Welcher Ansatz bestimmt \(b\)?</p>]]></text>
+      <text><![CDATA[<p>In der Wertetabelle von \(f(x)=3x+1\) wächst \(x\) von Spalte zu Spalte um \(2\). Wie ändert sich \(f(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(b=5-2\cdot 1\)</p>]]></text>
+      <text><![CDATA[<p>jeweils um \(6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(b=5+2\cdot 1\)</p>]]></text>
+      <text><![CDATA[<p>jeweils um \(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Umstellen \(mx\) addiert statt subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Schrittweite nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(b=2-5\cdot 1\)</p>]]></text>
+      <text><![CDATA[<p>jeweils um \(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Wert vertauscht</p>]]></text>
+        <text><![CDATA[<p>Schrittweite in \(x\) als Änderung übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(b=5-1\)</p>]]></text>
+      <text><![CDATA[<p>jeweils um \(7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor \(m\) weggelassen</p>]]></text>
+        <text><![CDATA[<p>y-Achsenabschnitt zur Änderung addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__lineare-funktionen__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gerade geht durch \(P(2\mid 7)\) und hat \(m=3\). Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,3\) gehören die Werte \(4;\,6;\,8;\,10\) einer linearen Funktion. Wie groß ist \(m\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(13\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>\(mx\) addiert statt subtrahiert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur \(y-m\) gerechnet</p>]]></text>
+        <text><![CDATA[<p>y-Achsenabschnitt als Steigung angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-1\)</p>]]></text>
+      <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Reihenfolge der Subtraktion vertauscht</p>]]></text>
+        <text><![CDATA[<p>Letzten Tabellenwert angegeben</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Schrittweite durch Änderung geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gerade geht durch \(P(1\mid -1)\) und hat \(m=-2\). Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,2;\,4;\,6\) gehören die Werte \(1;\,7;\,13;\,19\) einer linearen Funktion. Wie groß ist \(m\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-3\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negatives Produkt addiert statt subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Änderung nicht durch die Schrittweite geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-1\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Term weggelassen</p>]]></text>
+        <text><![CDATA[<p>Schrittweite als Steigung angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der y-Koordinate vertauscht: \(1-(-2)=3\)</p>]]></text>
+        <text><![CDATA[<p>y-Achsenabschnitt als Steigung angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid 2)\) und \(P_2(1\mid 5)\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,3\) gehören die Werte \(4;\,6;\,8;\,10\) einer linearen Funktion. Wie groß ist \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=3x+2\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=2x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Steigung als y-Achsenabschnitt angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-3x+2\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Wert bei \(x=1\) abgelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=3x-2\)</p>]]></text>
+      <text><![CDATA[<p>\(0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>\(x\)-Wert statt Funktionswert abgelesen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__lineare-funktionen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid -1)\) und \(P_2(1\mid 1)\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=1;\,2;\,3\) gehören die Werte \(5;\,8;\,11\) einer linearen Funktion. Wie groß ist \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(g(x)=2x-1\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=x-1\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Änderung von \(y\) als \(1\) statt \(2\) gelesen</p>]]></text>
+        <text><![CDATA[<p>Ersten Tabellenwert als y-Achsenabschnitt genommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=-2x-1\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Steigung als y-Achsenabschnitt angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=2x+1\)</p>]]></text>
+      <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Einen Schritt vor statt zurück gerechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__lineare-funktionen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung gehört zur Geraden durch \(P_1(0\mid 4)\) und \(P_2(2\mid 0)\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2\) gehören die Werte \(3;\,1;\,-1\) einer linearen Funktion. Welche Gleichung passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(h(x)=-2x+4\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=-2x+3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=2x+4\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=2x+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Abnahme nicht als negative Steigung erkannt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=-4x+2\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3x-2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=-2x-4\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=-2x+1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Wert bei \(x=1\) als y-Achsenabschnitt genommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach der Berechnung von \(m\) und \(b\) gilt \(m=-1\) und \(b=3\). Welche Funktionsgleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>In einer Wertetabelle einer linearen Funktion fehlt die Spalte \(x=0\). Wie findest du \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(k(x)=-x+3\)</p>]]></text>
+      <text><![CDATA[<p>Vom ersten Wertepaar schrittweise bis \(x=0\) zurückrechnen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=x+3\)</p>]]></text>
+      <text><![CDATA[<p>Den ersten Funktionswert der Tabelle nehmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Steigung vertauscht</p>]]></text>
+        <text><![CDATA[<p>Ersten Tabellenwert mit dem y-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-3x+1\)</p>]]></text>
+      <text><![CDATA[<p>Die Änderung von \(f(x)\) je Schritt nehmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung und y-Achsenabschnitt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Steigung mit y-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k(x)=-x-3\)</p>]]></text>
+      <text><![CDATA[<p>\(b\) ist dann immer \(0\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Fehlende Spalte als fehlenden Achsenabschnitt gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/07-schnittpunkte-vergleich.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/08-schnittpunkte-vergleich.html
 ---
 
 Gegeben sind $f(x) = x + 1$ und $g(x) = -2x + 7$.

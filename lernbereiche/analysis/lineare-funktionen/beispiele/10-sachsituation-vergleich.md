@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/09-sachsituation-vergleich.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/10-sachsituation-vergleich.html
 ---
 
 Für einen Streaming-Dienst stehen zwei Abomodelle zur Auswahl:

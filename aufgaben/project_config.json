@@ -16,13 +16,24 @@
             ]
         },
         {
-            "generator": "analysis.lineare_funktionen.gleichung_zu_tabelle",
+            "generator": "analysis.lineare_funktionen.wertetabelle_gleichung",
             "seed": 2002,
             "targets": [
                 {
                     "gebiet": "analysis",
                     "lernbereich": "lineare-funktionen",
-                    "sammlung": "gleichung-zu-tabelle"
+                    "sammlung": "wertetabelle-gleichung"
+                }
+            ]
+        },
+        {
+            "generator": "analysis.lineare_funktionen.linear_erkennen",
+            "seed": 2011,
+            "targets": [
+                {
+                    "gebiet": "analysis",
+                    "lernbereich": "lineare-funktionen",
+                    "sammlung": "linear-erkennen"
                 }
             ]
         },

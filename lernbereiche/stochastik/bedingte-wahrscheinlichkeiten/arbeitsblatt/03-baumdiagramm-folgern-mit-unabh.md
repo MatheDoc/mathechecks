@@ -102,22 +102,22 @@ Gib zu jeder Beschreibung die Wahrscheinlichkeit in Symbolen an und bestimme ihr
 
 | Beschreibung | Symbol | Wert |
 |---|---|---|
-| Ein Rahmen hat einen Haarriss, und das Gerät schlägt Alarm. | $P(D\cap G)$ | $0{,}038$ |
-| Das Gerät schlägt bei einem intakten Rahmen keinen Alarm. | | |
-| Ein Rahmen hat einen Haarriss, und das Gerät schlägt keinen Alarm. | | |
-| Das Gerät schlägt keinen Alarm. | | |
-| Ein Rahmen hat einen Haarriss, oder das Gerät schlägt Alarm. | | |
-| Ein Rahmen, bei dem das Gerät keinen Alarm schlägt, hat einen Haarriss. | | |
+| Haarriss und Alarm | $P(D\cap G)$ | $0{,}038$ |
+| kein Alarm bei einem intakten Rahmen | | |
+| Haarriss und kein Alarm | | |
+| kein Alarm | | |
+| Haarriss oder Alarm | | |
+| Haarriss bei einem Rahmen ohne Alarm | | |
 {: .ab-ausfuelltabelle}
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 | Beschreibung | Symbol | Wert |
 |---|---|---|
-| intakt, kein Alarm | $P_{\overline{D}}(\overline{G})$ | $0{,}95$ (Ast der zweiten Stufe) |
+| kein Alarm bei einem intakten Rahmen | $P_{\overline{D}}(\overline{G})$ | $0{,}95$ (Ast der zweiten Stufe) |
 | Haarriss und kein Alarm | $P(D\cap\overline{G})$ | $0{,}04\cdot 0{,}05=0{,}002$ |
 | kein Alarm | $P(\overline{G})$ | $0{,}002+0{,}912=0{,}914$ |
 | Haarriss oder Alarm | $P(D\cup G)$ | $0{,}038+0{,}002+0{,}048=0{,}088$ |
-| Haarriss unter der Bedingung kein Alarm | $P_{\overline{G}}(D)$ | $\frac{0{,}002}{0{,}914}\approx 0{,}0022$ |
+| Haarriss bei einem Rahmen ohne Alarm | $P_{\overline{G}}(D)$ | $\frac{0{,}002}{0{,}914}\approx 0{,}0022$ |
 
 Ohne Alarm hat ein Rahmen nur mit einer Wahrscheinlichkeit von etwa 0,22 % einen Haarriss.
 
@@ -195,7 +195,7 @@ g) Falsch: $P_A(B)=0{,}82\neq 0{,}77=P_{\overline{A}}(B)$, die Ereignisse sind s
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-fehler data-raum="4" data-titel="Aufgabe 5" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass das Ergebnis in b) nicht stimmen kann?"></div>
+<div data-ab-fehler data-raum="4" data-titel="Aufgabe 5"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
@@ -208,7 +208,7 @@ Ein Spamfilter prüft eingehende E-Mails. 20 % der E-Mails sind Spam. Der Filte
 
 Stelle das Baumdiagramm mit $M$ und $\overline{M}$ auf der ersten und $S$ und $\overline{S}$ auf der zweiten Stufe auf (inverses Baumdiagramm). Beurteile damit, wie verlässlich eine Markierung des Filters ist und wie verlässlich das Fehlen einer Markierung ist.
 
-<div class="ab-raum" style="--zeilen:7"></div>
+<div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
 Aus dem Baum mit $S$ auf der ersten Stufe: $P(S\cap M)=0{,}2\cdot 0{,}9=0{,}18$, $P(S\cap\overline{M})=0{,}2\cdot 0{,}1=0{,}02$, $P(\overline{S}\cap M)=0{,}8\cdot 0{,}05=0{,}04$, $P(\overline{S}\cap\overline{M})=0{,}8\cdot 0{,}95=0{,}76$.

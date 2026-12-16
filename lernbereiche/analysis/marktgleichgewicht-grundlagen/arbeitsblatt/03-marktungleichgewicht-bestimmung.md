@@ -24,10 +24,6 @@ Die Politik will Fahrradhelme für alle erschwinglich machen und legt einen Prei
 
 <span class="ab-optionen"><span class="ab-kreuz">Es werden mehr Helme nachgefragt als angeboten.</span><span class="ab-kreuz">Es werden mehr Helme angeboten als nachgefragt.</span></span>
 
-Begründe deine Vermutung in einem Satz.
-
-<div class="ab-raum" style="--zeilen:2"></div>
-
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
 Es werden mehr Helme nachgefragt als angeboten: Der günstige Preis lockt mehr Käufer an, aber für weniger Hersteller lohnt sich die Produktion.
 </div>
@@ -66,7 +62,7 @@ Wird mehr nachgefragt als angeboten, spricht man von einem **Nachfrageüberschus
 - **Nachgefragte Menge:** $p_N(x)=P$ nach $x$ auflösen, die Lösung ist $x_N$.
 - **Angebotene Menge:** $p_A(x)=P$ nach $x$ auflösen, die Lösung ist $x_A$.
 - **Art des Überschusses:** Für $x_N>x_A$ ist es ein Nachfrageüberschuss, für $x_A>x_N$ ein Angebotsüberschuss.
-- **Höhe des Überschusses:** größere Menge minus kleinere Menge. Der Überschuss ist eine Menge (in ME), kein Preis.
+- **Höhe des Überschusses:** größere Menge minus kleinere Menge. Der Überschuss ist eine Menge (z. B. in ME oder in Helmen), kein Preis.
 - **Kontrolle:** Ein Preis unter $p_G$ führt zu einem Nachfrageüberschuss, ein Preis über $p_G$ zu einem Angebotsüberschuss.
 </section>
 
@@ -132,7 +128,7 @@ Es liegt ein Nachfrageüberschuss von $x_N-x_A=2\,250-1\,250=1\,000$ Helmen vor.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Um die Hersteller zu stützen, wird für den Helmmarkt ein Preis von $P=180$ € pro Helm festgelegt. Er liegt über dem Gleichgewichtspreis von 120 €.
+Um die Hersteller zu stützen, wird für den Helmmarkt ein Preis von $P=180$ € pro Helm festgelegt.
 
 <div class="ab-zeichnen" markdown="1">
 {% include graph.html
@@ -148,7 +144,7 @@ Um die Hersteller zu stützen, wird für den Helmmarkt ein Preis von $P=180$ �
    ymin=0
    ymax=400
    xdtick=500
-   ydtick=20
+   ydtick=60
 %}
 </div>
 
@@ -175,7 +171,7 @@ c) Beim Gleichgewichtspreis $p_G=120$ €: Dort schneiden sich die beiden Gerad
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="18" data-raum="0,5" data-titel="Aufgabe 5">
+<div data-ab-training="18" data-raum="0,7" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="18" markdown="1">
 Nachgefragte Menge: $-x+230=85 \Rightarrow x_N=145$. Angebotene Menge: $0{,}8x+45=85 \Rightarrow 0{,}8x=40 \Rightarrow x_A=50$.
 
@@ -190,7 +186,7 @@ b) $x_N-x_A=145-50=95$. Der Nachfrageüberschuss beträgt 95 ME.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-training="3" data-raum="0,5" data-titel="Aufgabe 6">
+<div data-ab-training="3" data-raum="0,7" data-titel="Aufgabe 6">
 <div class="ab-training-loesung" data-aufgabe="3" markdown="1">
 Nachgefragte Menge: $-0{,}4x+43=32 \Rightarrow -0{,}4x=-11 \Rightarrow x_N=27{,}5$. Angebotene Menge: $0{,}56x+8=32 \Rightarrow 0{,}56x=24 \Rightarrow x_A\approx 42{,}86$.
 
@@ -211,12 +207,12 @@ b) $x_A-x_N\approx 42{,}86-27{,}5=15{,}36$. Der Angebotsüberschuss beträgt etw
 <section class="ab-aufgabe ab-zusatz" markdown="1">
 <h3>Aufgabe 8</h3>
 
-Für den Helmmarkt wird ein Preis von $P=400$ € festgelegt. Bestimme die nachgefragte und die angebotene Menge sowie Art und Höhe des Überschusses. Was fällt dir bei der nachgefragten Menge auf?
+Für den Helmmarkt mit $p_N(x)=-0{,}12x+360$ und $p_A(x)=0{,}04x+40$ ($x$ in Helmen, $p$ in € pro Helm) wird ein Preis von $P=400$ € festgelegt. Bestimme die nachgefragte und die angebotene Menge sowie Art und Höhe des Überschusses. Was fällt dir bei der nachgefragten Menge auf?
 
 <div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 8" markdown="1">
-$-0{,}12x+360=400$ liefert $x\approx -333{,}33$. Eine negative Menge ist nicht sinnvoll: Der Preis liegt über dem Höchstpreis von $360$ €, niemand kauft, also $x_N=0$.
+$-0{,}12x+360=400$ liefert $x\approx -333{,}33$. Eine negative Menge ist nicht sinnvoll: Der Preis liegt über dem Höchstpreis $p_N(0)=360$ €, niemand kauft, also $x_N=0$.
 
 $0{,}04x+40=400$ liefert $x_A=9\,000$. Es liegt ein Angebotsüberschuss von $9\,000$ Helmen vor.
 </div>
@@ -227,5 +223,5 @@ $0{,}04x+40=400$ liefert $x_A=9\,000$. Es liegt ein Angebotsüberschuss von $9\,
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="0,3,5,7,8" data-titel="Abschlusscheck"></div>
+<div data-ab-test="0,3,4,7,8" data-titel="Abschlusscheck"></div>
 </section>

@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/05-funktionswerte-punktprobe.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/06-funktionswerte-punktprobe.html
 ---
 
 Gegeben ist $f(x) = -0{,}5x + 4$.

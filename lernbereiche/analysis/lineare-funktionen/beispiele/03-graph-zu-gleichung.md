@@ -1,6 +1,6 @@
 ﻿---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/02-graph-zu-gleichung.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/03-graph-zu-gleichung.html
 ---
 
 Gegeben ist der Graph einer linearen Funktion $f$. Bestimme die Funktionsgleichung.

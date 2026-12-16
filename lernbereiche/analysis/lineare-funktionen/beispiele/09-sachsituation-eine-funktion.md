@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/08-sachsituation-eine-funktion.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/09-sachsituation-eine-funktion.html
 ---
 
 Ein Wasserreservoir in einem Dorf fasst zu Beginn der Messung 200 Liter. Durch einen gleichmäßigen Abfluss verliert das Reservoir pro Stunde genau 15 Liter Wasser. Die Gemeinde möchte wissen, wann das Reservoir leer sein wird.

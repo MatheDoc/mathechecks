@@ -1,6 +1,6 @@
-"""Generator für Check 05 (Grundoperationen).
+"""Generator für Check 06 (Grundoperationen).
 
-05  Funktionswert, Stelle zu gegebenem Funktionswert, Punktprobe  (funktionswerte-punktprobe)
+06  Funktionswert, Stelle zu gegebenem Funktionswert, Punktprobe  (funktionswerte-punktprobe)
 """
 
 from __future__ import annotations

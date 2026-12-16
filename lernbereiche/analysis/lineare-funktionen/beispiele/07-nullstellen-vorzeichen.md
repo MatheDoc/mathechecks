@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/06-nullstellen-vorzeichen.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/07-nullstellen-vorzeichen.html
 ---
 
 Gegeben ist $f(x) = 2x - 5$.

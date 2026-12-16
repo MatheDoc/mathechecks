@@ -1,7 +1,7 @@
-"""Generatoren für Checks 08-09 (Sachsituationen).
+"""Generatoren für Checks 09-10 (Sachsituationen).
 
-08  Sachsituation - eine Funktion  (sachsituation-eine-funktion)
-09  Sachsituation - Vergleich      (sachsituation-vergleich)
+09  Sachsituation - eine Funktion  (sachsituation-eine-funktion)
+10  Sachsituation - Vergleich      (sachsituation-vergleich)
 """
 
 from __future__ import annotations
@@ -131,7 +131,7 @@ def _model_answer(fn: str, var: str, m: float, b: float) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Szenario-Vorlagen - eine Funktion (Check 08)
+# Szenario-Vorlagen - eine Funktion (Check 09)
 # ---------------------------------------------------------------------------
 
 _SZENARIEN_EINZELN: list[dict] = [
@@ -652,7 +652,7 @@ _SZENARIEN_EINZELN: list[dict] = [
 
 
 # ---------------------------------------------------------------------------
-# Szenario-Vorlagen - Vergleich (Check 09)
+# Szenario-Vorlagen - Vergleich (Check 10)
 # ---------------------------------------------------------------------------
 
 _SZENARIEN_VERGLEICH: list[dict] = [
@@ -1080,7 +1080,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
 
 
 # ===================================================================
-# Check 08 - Sachsituation (eine Funktion)
+# Check 09 - Sachsituation (eine Funktion)
 # ===================================================================
 
 class SachsituationEineFunktionGenerator(TaskGenerator):
@@ -1194,7 +1194,7 @@ class SachsituationEineFunktionGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 09 - Sachsituation Vergleich (Stelle gleicher Werte)
+# Check 10 - Sachsituation Vergleich (Stelle gleicher Werte)
 # ===================================================================
 
 class SachsituationVergleichGenerator(TaskGenerator):

@@ -1,7 +1,7 @@
-"""Generatoren für Checks 06–07 (Gleichungen / Ungleichungen).
+"""Generatoren für Checks 07–08 (Gleichungen / Ungleichungen).
 
-06  Achsenschnittpunkte + Vorzeichenbereiche                  (nullstellen-vorzeichen)
-07  Schnittpunkte + Vergleichsbereiche, parallele Geraden     (schnittpunkte-vergleich)
+07  Achsenschnittpunkte + Vorzeichenbereiche                  (nullstellen-vorzeichen)
+08  Schnittpunkte + Vergleichsbereiche, parallele Geraden     (schnittpunkte-vergleich)
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from aufgaben.generators.analysis.lineare_funktionen.shared import (
 
 
 # ===================================================================
-# Check 06 – Achsenschnittpunkte + Vorzeichenbereiche
+# Check 07 – Achsenschnittpunkte + Vorzeichenbereiche
 # ===================================================================
 
 class NullstellenVorzeichenGenerator(TaskGenerator):
@@ -74,7 +74,7 @@ class NullstellenVorzeichenGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 07 – Schnittpunkte + Vergleichsbereiche, parallele Geraden
+# Check 08 – Schnittpunkte + Vergleichsbereiche, parallele Geraden
 # ===================================================================
 
 class SchnittpunkteVergleichGenerator(TaskGenerator):

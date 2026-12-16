@@ -1,0 +1,54 @@
+{
+    "fragen": [
+        {
+            "frage": "Woran erkennst du einen linearen Zusammenhang?",
+            "antworten": ["Gleiche Schritte in \\(x\\) ändern \\(y\\) immer um denselben Betrag.", "Die \\(y\\)-Werte werden immer größer.", "Zu \\(x=0\\) gehört der Wert \\(0\\).", "Die \\(y\\)-Werte verdoppeln sich bei jedem Schritt."],
+            "fehler": ["Wachstum mit Linearität gleichgesetzt", "Linear mit proportional verwechselt", "Gleichmäßiges Vervielfachen mit gleichmäßigem Addieren verwechselt"]
+        },
+        {
+            "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(2;\\,5;\\,8;\\,11\\). Ist der Zusammenhang linear?",
+            "antworten": ["Ja, die Werte wachsen jeweils um \\(3\\).", "Nein, der Startwert ist nicht \\(0\\).", "Nein, die Werte wachsen zu schnell.", "Ja, weil alle Werte positiv sind."],
+            "fehler": ["Linear mit proportional verwechselt", "Größe der Änderung statt ihrer Gleichmäßigkeit beurteilt", "Vorzeichen der Werte statt der Änderung betrachtet"]
+        },
+        {
+            "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(1;\\,2;\\,4;\\,8\\). Ist der Zusammenhang linear?",
+            "antworten": ["Nein, die Änderung wird von Schritt zu Schritt größer.", "Ja, die Werte verdoppeln sich gleichmäßig.", "Ja, die Werte wachsen immer.", "Nein, weil der Startwert nicht \\(0\\) ist."],
+            "fehler": ["Gleichmäßiges Verdoppeln mit linearem Wachstum verwechselt", "Wachstum mit Linearität gleichgesetzt", "Richtige Entscheidung mit falscher Begründung"]
+        },
+        {
+            "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(10;\\,7;\\,4;\\,1\\). Ist der Zusammenhang linear?",
+            "antworten": ["Ja, die Werte nehmen jeweils um \\(3\\) ab.", "Nein, die Werte werden kleiner.", "Nein, der Startwert ist nicht \\(0\\).", "Ja, weil der letzte Wert \\(1\\) ist."],
+            "fehler": ["Abnahme als nicht linear gedeutet", "Linear mit proportional verwechselt", "Einzelnen Wert statt der Änderung betrachtet"]
+        },
+        {
+            "frage": "Zu \\(x=0;\\,1;\\,2;\\,4\\) gehören die Werte \\(3;\\,5;\\,7;\\,9\\). Ist der Zusammenhang linear?",
+            "antworten": ["Nein, der letzte Schritt in \\(x\\) ist doppelt so groß.", "Ja, die Werte wachsen jeweils um \\(2\\).", "Ja, weil alle Werte ungerade sind.", "Nein, weil der Startwert nicht \\(0\\) ist."],
+            "fehler": ["Ungleiche Schritte in \\(x\\) übersehen", "Zahleneigenschaft statt Änderung betrachtet", "Richtige Entscheidung mit falscher Begründung"]
+        },
+        {
+            "frage": "Welcher Zusammenhang ist linear?",
+            "antworten": ["Preis in Abhängigkeit von der Menge bei \\(3\\) € je Kilogramm", "Kapital mit \\(3\\,\\%\\) Zinseszins in Abhängigkeit von der Zeit", "Flächeninhalt eines Quadrats in Abhängigkeit von der Seitenlänge", "Anzahl von Bakterien, die sich stündlich verdoppeln"],
+            "fehler": ["Prozentuales Wachstum für linear gehalten", "Quadratischen Zusammenhang für linear gehalten", "Verdoppeln für linear gehalten"]
+        },
+        {
+            "frage": "Welcher Zusammenhang ist nicht linear?",
+            "antworten": ["Wert eines Autos, das jährlich \\(15\\,\\%\\) seines Werts verliert", "Höhe einer Kerze, die stündlich \\(2\\) cm abbrennt", "Kosten bei \\(4\\) € Grundgebühr und \\(3\\) € je Stunde", "Umfang eines Quadrats in Abhängigkeit von der Seitenlänge"],
+            "fehler": ["Gleichmäßige Abnahme für nicht linear gehalten", "Grundgebühr als Hindernis für Linearität gedeutet", "Umfang mit Flächeninhalt verwechselt"]
+        },
+        {
+            "frage": "Zu \\(x=0;\\,2;\\,4;\\,6\\) gehören die Werte \\(1;\\,4;\\,7;\\,10\\). Ist der Zusammenhang linear?",
+            "antworten": ["Ja, bei gleichen Schritten wachsen die Werte jeweils um \\(3\\).", "Nein, die Schritte in \\(x\\) sind größer als \\(1\\).", "Nein, der Startwert ist nicht \\(0\\).", "Ja, weil alle \\(x\\)-Werte gerade sind."],
+            "fehler": ["Schrittweite \\(1\\) für nötig gehalten", "Linear mit proportional verwechselt", "Zahleneigenschaft statt Änderung betrachtet"]
+        },
+        {
+            "frage": "Ein Parkhaus verlangt \\(2\\) € Grundgebühr und \\(1{,}50\\) € je Stunde. Ist der Preis in Abhängigkeit von der Parkdauer linear?",
+            "antworten": ["Ja, je Stunde kommt derselbe Betrag dazu.", "Nein, wegen der Grundgebühr.", "Nein, weil der Preis immer weiter steigt.", "Ja, weil der Preis nie \\(0\\) € beträgt."],
+            "fehler": ["Grundgebühr als Hindernis für Linearität gedeutet", "Wachstum mit Nichtlinearität verwechselt", "Richtige Entscheidung mit falscher Begründung"]
+        },
+        {
+            "frage": "Ein Vorrat wächst pro Tag um \\(10\\,\\%\\) des jeweiligen Bestands. Warum ist das nicht linear?",
+            "antworten": ["Der tägliche Zuwachs wird immer größer.", "Weil Prozentangaben nie zu Funktionen gehören.", "Weil der Vorrat wächst statt abnimmt.", "Weil der Zuwachs jeden Tag gleich groß ist."],
+            "fehler": ["Prozentangaben pauschal ausgeschlossen", "Richtung der Änderung statt ihrer Gleichmäßigkeit betrachtet", "Prozentualen mit absolutem Zuwachs verwechselt"]
+        }
+    ]
+}
