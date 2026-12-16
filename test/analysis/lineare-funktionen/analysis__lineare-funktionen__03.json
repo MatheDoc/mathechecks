@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Für \\(f(x)=2x+1\\) steht in einer Wertetabelle \\(x=3\\). Welcher Wert gehört in die Zeile für \\(f(x)\\)?",
-            "antworten": ["\\(7\\)", "\\(6\\)", "\\(5\\)", "\\(9\\)"],
-            "fehler": ["y-Achsenabschnitt nicht addiert", "Steigung und \\(x\\)-Wert addiert statt multipliziert", "Steigung und y-Achsenabschnitt zuerst addiert und dann mit \\(x\\) multipliziert"]
+            "frage": "Ein Graph steigt pro Einheit nach rechts um \\(2\\) Einheiten nach oben. Welche Steigung hat er?",
+            "antworten": ["\\(m=2\\)", "\\(m=-2\\)", "\\(m=1\\)", "\\(m=0\\)"],
+            "fehler": ["Vorzeichen der Steigung vertauscht", "Schrittweite nach rechts statt Höhenänderung verwendet", "Horizontale Gerade angenommen"]
         },
         {
-            "frage": "Für \\(g(x)=3x-2\\) steht in einer Wertetabelle \\(x=2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(4\\)", "\\(6\\)", "\\(1\\)", "\\(8\\)"],
-            "fehler": ["y-Achsenabschnitt nicht subtrahiert", "Nur \\(x-1\\) gerechnet", "Minuszeichen vor dem y-Achsenabschnitt als Plus gelesen"]
+            "frage": "Ein Graph fällt pro Einheit nach rechts um \\(3\\) Einheiten nach unten. Welche Steigung hat er?",
+            "antworten": ["\\(m=-3\\)", "\\(m=3\\)", "\\(m=-1\\)", "\\(m=0\\)"],
+            "fehler": ["Betrag ohne negatives Vorzeichen verwendet", "Schrittweite nach rechts statt Höhenänderung verwendet", "Horizontale Gerade angenommen"]
         },
         {
-            "frage": "Für \\(h(x)=-2x+5\\) steht in einer Wertetabelle \\(x=1\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(3\\)", "\\(7\\)", "\\(-3\\)", "\\(5\\)"],
-            "fehler": ["Negative Steigung als positive Steigung verwendet", "Vorzeichen des gesamten Terms vertauscht", "x-Term weggelassen"]
+            "frage": "Ein Graph schneidet die y-Achse bei \\((0\\mid 4)\\). Wie groß ist \\(b\\)?",
+            "antworten": ["\\(b=4\\)", "\\(b=0\\)", "\\(b=-4\\)", "\\(b=1\\)"],
+            "fehler": ["x-Koordinate statt y-Koordinate verwendet", "Vorzeichen des Achsenabschnitts vertauscht", "Steigung \\(1\\) ohne Angabe angenommen"]
         },
         {
-            "frage": "Für \\(k(x)=-x+4\\) steht in einer Wertetabelle \\(x=3\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(1\\)", "\\(7\\)", "\\(-1\\)", "\\(4\\)"],
-            "fehler": ["Negative Steigung als positive Steigung verwendet", "Reihenfolge von \\(3\\) und \\(4\\) vertauscht", "x-Term weggelassen"]
+            "frage": "Ein Graph schneidet die y-Achse bei \\((0\\mid -2)\\). Wie groß ist \\(b\\)?",
+            "antworten": ["\\(b=-2\\)", "\\(b=2\\)", "\\(b=0\\)", "\\(b=-1\\)"],
+            "fehler": ["Vorzeichen des Achsenabschnitts vertauscht", "x-Koordinate statt y-Koordinate verwendet", "Steigung mit y-Achsenabschnitt verwechselt"]
         },
         {
-            "frage": "Für \\(f(x)=4x-1\\) steht in einer Wertetabelle \\(x=0\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-1\\)", "\\(0\\)", "\\(1\\)", "\\(4\\)"],
-            "fehler": ["Nur den x-Term ausgewertet", "Vorzeichen des y-Achsenabschnitts vertauscht", "Steigung statt y-Achsenabschnitt eingetragen"]
+            "frage": "Ein Graph schneidet die y-Achse bei \\(1\\) und steigt pro Einheit nach rechts um \\(3\\). Welche Gleichung gehört zum Graphen?",
+            "antworten": ["\\(f(x)=3x+1\\)", "\\(f(x)=x+3\\)", "\\(f(x)=-3x+1\\)", "\\(f(x)=3x-1\\)"],
+            "fehler": ["Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         },
         {
-            "frage": "Für \\(g(x)=2x+3\\) steht in einer Wertetabelle \\(x=-1\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(1\\)", "\\(5\\)", "\\(-1\\)", "\\(-5\\)"],
-            "fehler": ["Negatives \\(x\\) als positives \\(x\\) eingesetzt", "Vorzeichen des Ergebnisses vertauscht", "Beide Terme als negativ behandelt"]
+            "frage": "Ein Graph schneidet die y-Achse bei \\(5\\) und fällt pro Einheit nach rechts um \\(2\\). Welche Gleichung gehört zum Graphen?",
+            "antworten": ["\\(g(x)=-2x+5\\)", "\\(g(x)=2x+5\\)", "\\(g(x)=-5x+2\\)", "\\(g(x)=-2x-5\\)"],
+            "fehler": ["Steigung mit falschem Vorzeichen verwendet", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         },
         {
-            "frage": "Für \\(h(x)=-3x+2\\) steht in einer Wertetabelle \\(x=-2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(8\\)", "\\(-4\\)", "\\(4\\)", "\\(-8\\)"],
-            "fehler": ["Produkt aus zwei negativen Zahlen als negativ behandelt", "y-Achsenabschnitt vom Produkt abgezogen", "Vorzeichen des korrekten Ergebnisses vertauscht"]
+            "frage": "Ein horizontaler Graph verläuft durch \\((0\\mid 3)\\). Welche Gleichung gehört zum Graphen?",
+            "antworten": ["\\(h(x)=3\\)", "\\(h(x)=3x\\)", "\\(h(x)=x+3\\)", "\\(h(x)=-3\\)"],
+            "fehler": ["y-Achsenabschnitt als Steigung verwendet", "Steigung \\(1\\) statt \\(0\\) verwendet", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         },
         {
-            "frage": "Für \\(k(x)=x-5\\) steht in einer Wertetabelle \\(x=2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-3\\)", "\\(3\\)", "\\(-7\\)", "\\(7\\)"],
-            "fehler": ["Reihenfolge der Subtraktion vertauscht", "Beide Zahlen mit negativem Vorzeichen addiert", "Beträge addiert"]
+            "frage": "Ein Graph verläuft durch den Ursprung und fällt pro Einheit nach rechts um \\(4\\). Welche Gleichung gehört zum Graphen?",
+            "antworten": ["\\(k(x)=-4x\\)", "\\(k(x)=4x\\)", "\\(k(x)=-x+4\\)", "\\(k(x)=-4\\)"],
+            "fehler": ["Vorzeichen der Steigung vertauscht", "Steigung als y-Achsenabschnitt verwendet", "Konstante Funktion statt Gerade durch den Ursprung gewählt"]
         },
         {
-            "frage": "Für \\(f(x)=-2x-1\\) steht in einer Wertetabelle \\(x=2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-5\\)", "\\(-3\\)", "\\(3\\)", "\\(5\\)"],
-            "fehler": ["y-Achsenabschnitt addiert statt subtrahiert", "Vorzeichen der Steigung vertauscht und dann \\(1\\) subtrahiert", "Beide Minuszeichen ignoriert"]
+            "frage": "Ein Graph steigt pro Einheit nach rechts um \\(1\\) und schneidet die y-Achse bei \\(-3\\). Welche Werte haben \\(m\\) und \\(b\\)?",
+            "antworten": ["\\(m=1, b=-3\\)", "\\(m=-1, b=-3\\)", "\\(m=-3, b=1\\)", "\\(m=1, b=3\\)"],
+            "fehler": ["Vorzeichen der Steigung vertauscht", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         },
         {
-            "frage": "Für \\(g(x)=3x+2\\) steht in einer Wertetabelle \\(x=-2\\). Welcher Funktionswert fehlt?",
-            "antworten": ["\\(-4\\)", "\\(8\\)", "\\(-8\\)", "\\(4\\)"],
-            "fehler": ["Negatives \\(x\\) als positives \\(x\\) eingesetzt", "y-Achsenabschnitt subtrahiert statt addiert", "Vorzeichen des korrekten Ergebnisses vertauscht"]
+            "frage": "Ein Graph fällt pro Einheit nach rechts um \\(1\\) und schneidet die y-Achse bei \\(2\\). Welche Werte haben \\(m\\) und \\(b\\)?",
+            "antworten": ["\\(m=-1, b=2\\)", "\\(m=1, b=2\\)", "\\(m=2, b=-1\\)", "\\(m=-1, b=-2\\)"],
+            "fehler": ["Betrag ohne negatives Vorzeichen verwendet", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         }
     ]
 }

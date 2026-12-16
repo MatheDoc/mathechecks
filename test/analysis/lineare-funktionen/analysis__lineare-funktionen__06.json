@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Welcher Ansatz bestimmt die Nullstelle einer linearen Funktion \\(f\\)?",
-            "antworten": ["\\(f(x)=0\\)", "\\(x=0\\)", "\\(f(x)=x\\)", "\\(f(0)=1\\)"],
-            "fehler": ["y-Achsenabschnitt statt Nullstelle betrachtet", "Schnittpunkt mit der Winkelhalbierenden gesucht", "Beliebigen Funktionswert statt null vorgegeben"]
+            "frage": "Gegeben ist \\(f(x)=2x+1\\). Wie groß ist \\(f(3)\\)?",
+            "antworten": ["\\(7\\)", "\\(6\\)", "\\(4\\)", "\\(9\\)"],
+            "fehler": ["Nur \\(2\\cdot 3\\) berechnet und den y-Achsenabschnitt vergessen", "\\(x\\)-Wert und y-Achsenabschnitt addiert", "Zuerst addiert und dann mit \\(2\\) multipliziert"]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=2x-6\\). Wo liegt die Nullstelle?",
-            "antworten": ["\\(x_0=3\\)", "\\(x_0=-3\\)", "\\(x_0=6\\)", "\\(x_0=2\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Konstanten Term ohne Division durch \\(2\\) übernommen", "Steigung statt Nullstelle angegeben"]
+            "frage": "Gegeben ist \\(f(x)=-x+4\\). Wie groß ist \\(f(6)\\)?",
+            "antworten": ["\\(-2\\)", "\\(2\\)", "\\(10\\)", "\\(-10\\)"],
+            "fehler": ["Vorzeichen des Ergebnisses vertauscht", "Minuszeichen vor \\(x\\) übersehen", "Beide Terme fälschlich negativ gerechnet"]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=-x+4\\). Wo liegt die Nullstelle?",
-            "antworten": ["\\(x_0=4\\)", "\\(x_0=-4\\)", "\\(x_0=1\\)", "\\(x_0=0\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Betrag der Steigung als Nullstelle angegeben", "\\(x=0\\) gesetzt und den y-Achsenabschnitt statt der Nullstelle betrachtet"]
+            "frage": "Gegeben ist \\(f(x)=2x+3\\). Für welches \\(x\\) gilt \\(f(x)=11\\)?",
+            "antworten": ["\\(4\\)", "\\(8\\)", "\\(5{,}5\\)", "\\(14\\)"],
+            "fehler": ["\\(3\\) subtrahiert, aber nicht durch \\(2\\) geteilt", "\\(11\\) nur durch \\(2\\) geteilt", "\\(11\\) und \\(3\\) addiert"]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=0{,}5x+2\\). Wo liegt die Nullstelle?",
-            "antworten": ["\\(x_0=-4\\)", "\\(x_0=4\\)", "\\(x_0=-2\\)", "\\(x_0=2{,}5\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Nach \\(0{,}5x=-2\\) nicht durch \\(0{,}5\\) geteilt", "Koeffizient und y-Achsenabschnitt addiert"]
+            "frage": "Gegeben ist \\(f(x)=-x+5\\). Für welches \\(x\\) gilt \\(f(x)=2\\)?",
+            "antworten": ["\\(3\\)", "\\(-3\\)", "\\(7\\)", "\\(-7\\)"],
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "\\(2\\) und \\(5\\) addiert", "Beim Addieren zusätzlich ein Minuszeichen gesetzt"]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=3x+6\\). Wo liegt die Nullstelle?",
-            "antworten": ["\\(x_0=-2\\)", "\\(x_0=2\\)", "\\(x_0=-6\\)", "\\(x_0=3\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Konstanten Term ohne Division durch \\(3\\) übernommen", "Steigung statt Nullstelle angegeben"]
+            "frage": "Gegeben ist \\(f(x)=0{,}5x+1\\). Für welches \\(x\\) gilt \\(f(x)=3\\)?",
+            "antworten": ["\\(4\\)", "\\(2\\)", "\\(6\\)", "\\(1\\)"],
+            "fehler": ["Nach dem Subtrahieren von \\(1\\) nicht durch \\(0{,}5\\) geteilt", "\\(3\\) durch \\(0{,}5\\) geteilt, ohne vorher \\(1\\) zu subtrahieren", "Nur \\(3-1\\) mit \\(0{,}5\\) multipliziert"]
         },
         {
-            "frage": "Eine lineare Funktion hat \\(m>0\\) und die Nullstelle \\(x_0=2\\). Wo gilt \\(f(x)>0\\)?",
-            "antworten": ["Für \\(x>2\\)", "Für \\(x<2\\)", "Nur für \\(x=2\\)", "Für alle \\(x\\)"],
-            "fehler": ["Vorzeichenbereiche einer fallenden Funktion verwendet", "An der Nullstelle positiv statt gleich null angenommen", "Vorzeichenwechsel an der Nullstelle ignoriert"]
+            "frage": "Gegeben ist \\(f(x)=2x-1\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=7\\). Welcher Ansatz passt?",
+            "antworten": ["\\(2x-1=7\\)", "\\(2\\cdot 7-1=x\\)", "\\(2x-1=0\\)", "\\(2x=7\\)"],
+            "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt", "Nullstellenansatz statt \\(f(x)=7\\) gewählt", "Y-Achsenabschnitt im Ansatz weggelassen"]
         },
         {
-            "frage": "Eine lineare Funktion hat \\(m>0\\) und die Nullstelle \\(x_0=2\\). Wo gilt \\(f(x)<0\\)?",
-            "antworten": ["Für \\(x<2\\)", "Für \\(x>2\\)", "Nur für \\(x=2\\)", "Nirgends"],
-            "fehler": ["Vorzeichenbereiche einer fallenden Funktion verwendet", "An der Nullstelle negativ statt gleich null angenommen", "Negativen Bereich links der Nullstelle übersehen"]
+            "frage": "Für die Punktprobe von \\(P(2\\mid 5)\\) bei \\(f(x)=2x+1\\): Welchen Funktionswert vergleichst du mit \\(5\\)?",
+            "antworten": ["\\(f(2)=5\\)", "\\(f(5)=11\\)", "\\(f(2)=4\\)", "\\(f(5)=2\\)"],
+            "fehler": ["y-Koordinate statt x-Koordinate eingesetzt", "y-Achsenabschnitt nicht addiert", "Koordinaten und Funktionswert vertauscht"]
         },
         {
-            "frage": "Eine lineare Funktion hat \\(m<0\\) und die Nullstelle \\(x_0=-1\\). Wo gilt \\(f(x)>0\\)?",
-            "antworten": ["Für \\(x<-1\\)", "Für \\(x>-1\\)", "Nur für \\(x=-1\\)", "Für alle \\(x\\)"],
-            "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "An der Nullstelle positiv statt gleich null angenommen", "Vorzeichenwechsel an der Nullstelle ignoriert"]
+            "frage": "Es gilt \\(f(2)=4\\). Wo liegt \\(P(2\\mid 6)\\) relativ zum Graphen von \\(f\\)?",
+            "antworten": ["oberhalb des Graphen", "auf dem Graphen", "unterhalb des Graphen", "auf der x-Achse"],
+            "fehler": ["Ungleiche y-Werte als gleich behandelt", "Vergleichsrichtung vertauscht", "Positive y-Koordinate mit der x-Achse verwechselt"]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=2x-6\\). In welchem Punkt schneidet der Graph die y-Achse?",
-            "antworten": ["\\((0\\mid -6)\\)", "\\((3\\mid 0)\\)", "\\((-6\\mid 0)\\)", "\\((0\\mid 6)\\)"],
-            "fehler": ["Schnittpunkt mit der x-Achse angegeben", "Koordinaten vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
+            "frage": "Es gilt \\(f(-1)=3\\). Wo liegt \\(P(-1\\mid 1)\\) relativ zum Graphen von \\(f\\)?",
+            "antworten": ["unterhalb des Graphen", "auf dem Graphen", "oberhalb des Graphen", "auf der y-Achse"],
+            "fehler": ["Ungleiche y-Werte als gleich behandelt", "Vergleichsrichtung vertauscht", "Negative x-Koordinate mit der y-Achse verwechselt"]
         },
         {
-            "frage": "Gegeben ist \\(f(x)=-2x+4\\). Für welchen Bereich gilt \\(f(x)>0\\)?",
-            "antworten": ["Für \\(x<2\\)", "Für \\(x>2\\)", "Für \\(x<4\\)", "Für \\(x>4\\)"],
-            "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "Y-Achsenabschnitt statt Nullstelle als Grenze verwendet", "Y-Achsenabschnitt als Grenze verwendet und zusätzlich die Seite vertauscht"]
+            "frage": "Liegt \\(P(1\\mid 4)\\) auf dem Graphen von \\(f(x)=3x+1\\)?",
+            "antworten": ["Ja, denn \\(f(1)=4\\)", "Nein, der Punkt liegt oberhalb", "Nein, der Punkt liegt unterhalb", "Nein, denn \\(f(4)=13\\)"],
+            "fehler": ["Passende y-Werte trotzdem als oberhalb gedeutet", "Passende y-Werte trotzdem als unterhalb gedeutet", "y-Koordinate statt x-Koordinate eingesetzt"]
         }
     ]
 }
