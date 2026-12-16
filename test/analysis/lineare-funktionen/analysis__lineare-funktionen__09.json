@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Taxikosten in Euro werden durch \\(K(x)=2x+4\\) beschrieben, wobei \\(x\\) die gefahrenen Kilometer angibt. Was bedeutet \\(m=2\\)?",
-            "antworten": ["Jeder Kilometer kostet zusätzlich \\(2\\) €.", "Die Grundgebühr beträgt \\(2\\) €.", "Nach \\(2\\) km kostet die Fahrt \\(4\\) €.", "Die Fahrt kostet immer \\(2\\) €."],
-            "fehler": ["Steigung mit der Grundgebühr verwechselt", "Steigung als konkrete Kilometerzahl gedeutet", "Änderungsrate als konstanten Gesamtpreis gedeutet"]
+            "frage": "Gegeben sind \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\). Welcher Ansatz bestimmt den Break-Even-Punkt?",
+            "antworten": ["\\(2x+4=x+8\\)", "\\(2x+4=0\\)", "\\(x+8=0\\)", "\\(2x+x=4+8\\)"],
+            "fehler": ["Nullstelle von Option A statt Kosten-Gleichheit gesucht", "Nullstelle von Option B statt Kosten-Gleichheit gesucht", "Gleichartige Terme beider Modelle zusammengefasst statt die Kosten gleichzusetzen"]
         },
         {
-            "frage": "Die Taxikosten in Euro sind \\(K(x)=2x+4\\), mit \\(x\\) in km. Was bedeutet \\(b=4\\)?",
-            "antworten": ["Die Grundgebühr beträgt \\(4\\) €.", "Jeder Kilometer kostet \\(4\\) €.", "Nach \\(4\\) km ist die Fahrt kostenlos.", "Die Fahrtstrecke beträgt immer \\(4\\) km."],
-            "fehler": ["Y-Achsenabschnitt mit der Änderungsrate verwechselt", "Y-Achsenabschnitt als Nullstelle gedeutet", "Kostenwert als feste Eingabegröße gedeutet"]
+            "frage": "Für den Break-Even gilt \\(2x+4=x+8\\). Wie groß ist \\(x\\)?",
+            "antworten": ["\\(4\\)", "\\(-4\\)", "\\(12\\)", "\\(3\\)"],
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Konstanten addiert statt ihre Differenz zu bilden", "Von \\(8-4\\) zusätzlich die Koeffizientendifferenz \\(2-1\\) abgezogen"]
         },
         {
-            "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet \\(m=-5\\)?",
-            "antworten": ["Der Vorrat nimmt pro Stunde um \\(5\\) Liter ab.", "Zu Beginn sind \\(5\\) Liter vorhanden.", "Der Vorrat nimmt pro Stunde um \\(5\\) Liter zu.", "Nach \\(5\\) Stunden ist der Vorrat leer."],
-            "fehler": ["Steigung mit dem Anfangswert verwechselt", "Vorzeichen der Änderungsrate übersehen", "Änderungsrate als Zeitpunkt der Leerung gedeutet"]
+            "frage": "Die Modelle \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\) haben bei \\(x=4\\) ihren Break-Even-Punkt. Wie hoch sind dort die Kosten?",
+            "antworten": ["\\(12\\) €", "\\(4\\) €", "\\(8\\) €", "\\(16\\) €"],
+            "fehler": ["x-Koordinate als Kostenwert übernommen", "Nur den variablen Kostenanteil von A berechnet", "Bei \\(K_A\\) die Grundkosten \\(8\\) von Option B eingesetzt: \\(2\\cdot4+8=16\\)"]
         },
         {
-            "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet \\(b=40\\)?",
-            "antworten": ["Zu Beginn sind \\(40\\) Liter vorhanden.", "Pro Stunde fließen \\(40\\) Liter ab.", "Nach \\(40\\) Stunden ist der Vorrat leer.", "Der Vorrat nimmt auf \\(40\\) Liter pro Stunde zu."],
-            "fehler": ["Anfangswert mit der Änderungsrate verwechselt", "Anfangswert als Zeitpunkt gedeutet", "Anfangswert als Änderungsrate gedeutet"]
+            "frage": "Für \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\) liegt der Break-Even bei \\(x=4\\). Welche Option ist für \\(x<4\\) günstiger?",
+            "antworten": ["Option A", "Option B", "Beide sind immer gleich teuer.", "Das lässt sich nicht entscheiden."],
+            "fehler": ["Die kleinere Steigung unabhängig von der Grundgebühr gewählt", "Gleichheit am Break-Even auf alle Werte übertragen", "Vergleichsbereich trotz gegebener Modelle und Schnittstelle nicht ausgewertet"]
         },
         {
-            "frage": "Eine Größe startet bei \\(3\\) und wächst pro Zeiteinheit um \\(2\\). Welches Modell passt?",
-            "antworten": ["\\(y=2x+3\\)", "\\(y=3x+2\\)", "\\(y=-2x+3\\)", "\\(y=2x-3\\)"],
-            "fehler": ["Startwert und Änderungsrate vertauscht", "Wachstum als Abnahme modelliert", "Positiven Startwert mit negativem Vorzeichen eingesetzt"]
+            "frage": "Für \\(K_A(x)=2x+4\\) und \\(K_B(x)=x+8\\) liegt der Break-Even bei \\(x=4\\). Welche Option ist für \\(x>4\\) günstiger?",
+            "antworten": ["Option B", "Option A", "Beide sind immer gleich teuer.", "Das lässt sich nicht entscheiden."],
+            "fehler": ["Die niedrigere Grundgebühr unabhängig von der größeren Steigung gewählt", "Gleichheit am Break-Even auf alle Werte übertragen", "Vergleichsbereich trotz gegebener Modelle und Schnittstelle nicht ausgewertet"]
         },
         {
-            "frage": "Ein Vorrat beträgt anfangs \\(20\\) Liter und sinkt pro Stunde um \\(4\\) Liter. Welches Modell passt?",
-            "antworten": ["\\(V(t)=-4t+20\\)", "\\(V(t)=4t+20\\)", "\\(V(t)=-20t+4\\)", "\\(V(t)=20t-4\\)"],
-            "fehler": ["Abnahme mit positiver Steigung modelliert", "Anfangswert und Änderungsrate vertauscht", "Anfangswert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet"]
+            "frage": "Für einen Vergleich gilt \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\). Bei welchem \\(x\\) sind die Kosten gleich?",
+            "antworten": ["\\(4\\)", "\\(-4\\)", "\\(8\\)", "\\(2\\)"],
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Grundkosten addiert statt ihre Differenz zu bilden", "Y-Achsenabschnitt von B als Lösung übernommen"]
         },
         {
-            "frage": "Ein Taxi verlangt \\(5\\) € Grundgebühr und \\(2\\) € pro Kilometer. Wie viel kosten \\(3\\) km?",
-            "antworten": ["\\(11\\) €", "\\(6\\) €", "\\(10\\) €", "\\(7\\) €"],
-            "fehler": ["Nur die Kilometerkosten berechnet", "Grundgebühr mit dem Kilometerpreis multipliziert", "Grundgebühr und Kilometerpreis nur einmal addiert"]
+            "frage": "Für \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\) liegt der Break-Even bei \\(x=4\\). Welche Option ist für \\(x<4\\) günstiger?",
+            "antworten": ["Option B", "Option A", "Beide sind immer gleich teuer.", "Keine der beiden Optionen"],
+            "fehler": ["Kleinere Steigung unabhängig von der höheren Grundgebühr gewählt", "Gleichheit am Break-Even auf alle Werte übertragen", "Vorhandene günstigere Option übersehen"]
         },
         {
-            "frage": "Ein Wasservorrat wird durch \\(V(t)=-5t+30\\) beschrieben. Wie viele Liter sind nach \\(4\\) Stunden vorhanden?",
-            "antworten": ["\\(10\\) Liter", "\\(20\\) Liter", "\\(50\\) Liter", "\\(6\\) Liter"],
-            "fehler": ["Nur den Abfluss nach vier Stunden angegeben", "Vorzeichen der Abnahme vertauscht", "Anfangswert durch die Abnahmerate geteilt: \\(30:5=6\\)"]
+            "frage": "Für \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\) liegt der Break-Even bei \\(x=4\\). Welche Option ist für \\(x>4\\) günstiger?",
+            "antworten": ["Option A", "Option B", "Beide sind immer gleich teuer.", "Keine der beiden Optionen"],
+            "fehler": ["Niedrigere Grundgebühr unabhängig von der größeren Steigung gewählt", "Gleichheit am Break-Even auf alle Werte übertragen", "Vorhandene günstigere Option übersehen"]
         },
         {
-            "frage": "Beim Kauf von Heften entstehen Kosten, die durch \\(K(x)=3x+6\\) beschrieben werden. Wofür steht \\(x\\) in diesem Modell?",
-            "antworten": ["Für die Anzahl der Hefte", "Für die Gesamtkosten in Euro", "Für den Preis pro Heft", "Für die Grundkosten"],
-            "fehler": ["Eingabegröße mit der Ausgabegröße verwechselt", "Eingabegröße mit der Steigung verwechselt", "Eingabegröße mit dem y-Achsenabschnitt verwechselt"]
+            "frage": "Bei \\(x=3\\) gilt \\(K_A(x)=x+6\\) und \\(K_B(x)=2x+2\\). Welche Option ist günstiger?",
+            "antworten": ["Option B mit \\(8\\) €", "Option A mit \\(9\\) €", "Beide mit \\(8\\) €", "Option B mit \\(9\\) €"],
+            "fehler": ["Zwar die Kosten von A richtig berechnet, aber die teurere Option gewählt", "Kosten von A und B fälschlich gleichgesetzt", "Kostenwert von A der Option B zugeordnet"]
         },
         {
-            "frage": "Eine Füllmenge wird durch \\(F(t)=3t+10\\) beschrieben. Wie groß ist \\(F(2)\\)?",
-            "antworten": ["\\(16\\)", "\\(13\\)", "\\(20\\)", "\\(8\\)"],
-            "fehler": ["Die Zeit nicht mit der Änderungsrate multipliziert", "Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \\(10\\cdot2=20\\)", "Zeit vom Anfangswert abgezogen: \\(10-2=8\\)"]
+            "frage": "Was bedeutet der Break-Even-Punkt beim Vergleich zweier Kostenmodelle?",
+            "antworten": ["Beide Optionen verursachen dort gleich hohe Kosten.", "Beide Optionen haben dort keine Kosten.", "Eine Option hat dort ihre höchsten Kosten.", "Beide Optionen haben dort dieselbe Grundgebühr."],
+            "fehler": ["Break-Even mit gemeinsamen Nullkosten verwechselt", "Break-Even mit einem Kostenmaximum verwechselt", "Gleiche Gesamtkosten mit gleicher Grundgebühr verwechselt"]
         }
     ]
 }
