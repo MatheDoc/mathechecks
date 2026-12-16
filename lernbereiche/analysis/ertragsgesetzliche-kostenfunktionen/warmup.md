@@ -9,7 +9,7 @@ module_key: warmup
 published: true
 lernbereich: ertragsgesetzliche-kostenfunktionen
 gebiet: analysis
-page_css: /assets/css/warmup.css?v=20261214-baum9
+page_css: /assets/css/warmup.css?v=20261216-frage
 permalink: /lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/warmup.html
 ---
 

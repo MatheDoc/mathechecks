@@ -28,8 +28,8 @@ karten:
       punkte:
         - { id: n1, x: -2, y: 0 }
         - { id: n2, x: 2, y: 0 }
-        - { id: hp, x: -2, y: 2.6667, label: 'Hochpunkt von f', ax: -20, ay: -30 }
-        - { id: tp, x: 2, y: -2.6667, label: 'Tiefpunkt von f', ax: -10, ay: 38 }
+        - { id: hp, x: -2, y: 2.6667, label: 'Hochpunkt von f', ax: -20, ay: -30, hilfslinie: true }
+        - { id: tp, x: 2, y: -2.6667, label: 'Tiefpunkt von f', ax: -10, ay: 38, hilfslinie: true }
         - { id: tf, x: 0, y: -2, label: 'Tiefpunkt von f′', ax: -60, ay: 28 }
         - { id: wp, x: 0, y: 0, label: 'Wendepunkt von f', ax: 60, ay: -35 }
     schritte:

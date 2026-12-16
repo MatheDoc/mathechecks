@@ -892,11 +892,64 @@ function createVisual(spec) {
 
 /* ───────────────────────── Schritttypen ───────────────────────── */
 
+// Kopfzeile eines Schritts: Kontext normal, nur die eigentliche Frage fett.
+// Fett wird der letzte Satz, der auf „?“ endet; ohne Frage der letzte Satz, der mit einer
+// Aufforderung beginnt („Bestimme …“, „Gesucht: …“); ein einzelner Satz ganz.
+// Satzgrenze: . ? ! vor einem Leerzeichen, : nur vor Großbuchstaben; außerhalb von Formeln
+// und Inline-Tags, nicht nach Ziffern oder Einzelbuchstaben („1.“, „z. B.“).
+// Unverändert bleiben Zeilen mit abgesetzter Formel und solche, die schon auf </strong> enden.
+const AUFFORDERUNG = /^(Addiere|Berechne|Bestimme|Bilde|Entscheide|Ergänze|Finde|Gesucht|Gib|Leite|Lies|Löse|Markiere|Notiere|Ordne|Prüfe|Rechne|Runde|Schätze|Setze|Stelle|Trag|Trage|Vergleiche|Wähle|Zeichne)\b/;
+
+function emphasizeQuestion(html) {
+  const src = String(html).trim();
+  if (!src || src.includes("$$") || /<\/strong>$/.test(src)) return src;
+  const cuts = [0];
+  let inMath = false;
+  let depth = 0;
+  for (let i = 0; i < src.length; i += 1) {
+    const ch = src[i];
+    if (ch === "<") {
+      const end = src.indexOf(">", i);
+      if (end < 0) break;
+      const tag = src.slice(i, end + 1);
+      if (/^<(strong|em|span|b|i)\b/i.test(tag)) depth += 1;
+      else if (/^<\/(strong|em|span|b|i)>/i.test(tag)) depth -= 1;
+      i = end;
+      continue;
+    }
+    if (ch === "$") {
+      inMath = !inMath;
+      continue;
+    }
+    if (inMath || depth > 0 || !".?!:".includes(ch)) continue;
+    const rest = src.slice(i + 1);
+    if (!/^ +\S/.test(rest)) continue;
+    if (ch === ":" && !/^ +[A-ZÄÖÜ]/.test(rest)) continue;
+    if (ch === "." && /(^|[\s(])(\d+|[A-Za-zÄÖÜäöüß])$/.test(src.slice(0, i))) continue;
+    cuts.push(i + 1);
+  }
+  cuts.push(src.length);
+  const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/\$[^$]*\$/g, "x").trim();
+  const segs = [];
+  for (let k = 0; k < cuts.length - 1; k += 1) {
+    if (src.slice(cuts[k], cuts[k + 1]).trim()) segs.push([cuts[k], cuts[k + 1]]);
+  }
+  const rev = segs.slice().reverse();
+  let pick = rev.find(([a, b]) => /\?[“"«»)]*$/.test(plain(src.slice(a, b))));
+  if (!pick) pick = rev.find(([a, b]) => AUFFORDERUNG.test(plain(src.slice(a, b))));
+  if (!pick && segs.length === 1) pick = segs[0];
+  if (!pick) return src;
+  const [a, b] = pick;
+  const head = src.slice(0, a).trim();
+  const tail = src.slice(b).trim();
+  return `${head ? `${head} ` : ""}<strong>${src.slice(a, b).trim()}</strong>${tail ? ` ${tail}` : ""}`;
+}
+
 function stepShell(step) {
   const node = el("li", `cw-step cw-step--${step.typ}`);
   const body = el("div", "cw-step__body");
   node.appendChild(body);
-  if (step.frage) body.appendChild(el("div", "cw-step__lead", step.frage));
+  if (step.frage) body.appendChild(el("div", "cw-step__lead", emphasizeQuestion(step.frage)));
   return { node, body };
 }
 
@@ -966,7 +1019,8 @@ function buildChoiceStep(step, ctx) {
     : shuffle(options.map((_, index) => index));
   let wrongCount = 0;
   const buttons = order.map((index) => {
-    const button = el("button", "cw-option", options[index]);
+    const button = el("button", "cw-option");
+    button.appendChild(el("span", "cw-option__text", options[index]));
     button.type = "button";
     button.addEventListener("click", () => {
       if (index === correctIndex) {

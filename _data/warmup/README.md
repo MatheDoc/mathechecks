@@ -85,7 +85,7 @@ karten:
 
 ### Schritte
 
-Gemeinsame Felder: `frage` (Kopfzeile), `hinweis` (bei falscher Antwort), `danach` (erscheint nach Erledigung), `zeige` (Bildänderung nach Erledigung), `vorher` (Bildänderung, sobald der Schritt erscheint, z. B. den zu berechnenden Eintrag hervorheben).
+Gemeinsame Felder: `frage` (Kopfzeile; normal gesetzt, der Abspieler macht nur die eigentliche Frage fett: den letzten Satz mit „?“, sonst den letzten mit einer Aufforderung wie „Bestimme …“/„Gesucht: …“, einen einzelnen Satz ganz; endet `frage` auf `</strong>` oder enthält `$$`, bleibt sie unverändert), `hinweis` (bei falscher Antwort), `danach` (erscheint nach Erledigung), `zeige` (Bildänderung nach Erledigung), `vorher` (Bildänderung, sobald der Schritt erscheint, z. B. den zu berechnenden Eintrag hervorheben).
 
 | `typ` | Felder | Verhalten |
 |---|---|---|
