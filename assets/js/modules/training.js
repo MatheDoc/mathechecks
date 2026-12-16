@@ -10,8 +10,8 @@ import {
 } from "../state/check-state-store.js?v=20261121-feed-simple";
 import { buildTaskUiStateKey } from "../state/task-ui-state.js?v=20261213-ohne-flashcards";
 import { shuffleQuestionsInTask } from "../utils/task-order.js";
-import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261215-zahlformat";
-import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261212-matrix";
+import { renderTask as renderRuntimeTask } from "../../../../aufgaben/runtime/task-render.js?v=20261216-gruppe";
+import { matrixHinweis } from "../../../../aufgaben/runtime/answers.js?v=20261216-gruppe";
 import { fetchBeispielHtml as fetchSharedBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
 import { createCheckMetaRowNode, formatCheckNumber, updateRateBadge } from "./ui/check-meta.js?v=20261213-quote";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";

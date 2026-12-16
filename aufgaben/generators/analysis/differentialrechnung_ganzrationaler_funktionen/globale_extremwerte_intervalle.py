@@ -33,7 +33,7 @@ from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen
 
 _DOMAIN_VARIANTS = ("finite", "left_unbounded", "right_unbounded", "all_reals")
 _NON_ALL_REAL_DEGREES = (2, 3, 4)
-_QUARTIC_ROOT_VALUES = tuple(value / 2.0 for value in range(-10, 11))
+_QUARTIC_ROOT_VALUES = tuple(float(value) for value in range(-4, 5))
 _QUARTIC_SCALES = (-1.0, -0.5, 0.5, 1.0)
 _Y_SHIFTS = tuple(float(value) for value in range(-6, 7))
 _FINITE_ENDPOINT_VALUES = tuple(value / 2.0 for value in range(-14, 15))
@@ -196,7 +196,7 @@ def _sample_quartic_base_case(rng: random.Random) -> _BasePolynomialCase:
                 function_case,
                 derivative_case,
                 tuple(roots),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue

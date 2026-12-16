@@ -243,6 +243,6 @@ def _point_solution_answer(points: list[tuple[int, float]]) -> str:
         x_value, y_value = points[0]
         return point_answer(x_value, y_value)
     return "\n".join(
-        f"$ x_{index} = ${numerical_analysis_calc(x_value)}, $ y_{index} = ${numerical_analysis_calc(y_value)}"
+        point_answer(x_value, y_value, name=f"P_{index}")
         for index, (x_value, y_value) in enumerate(points, start=1)
     )

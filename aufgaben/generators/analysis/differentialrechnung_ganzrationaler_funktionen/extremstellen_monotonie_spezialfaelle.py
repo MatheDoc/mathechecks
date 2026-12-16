@@ -6,6 +6,7 @@ import random
 
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import (
+    eingabe_gruppe,
     interval_bound_analysis,
     interval_bound_neg_inf,
     interval_bound_pos_inf,
@@ -81,7 +82,7 @@ def _interval_answer(intervals: tuple[tuple[float | None, float | None], ...]) -
     if len(intervals) > 1:
         raise ValueError("Dieser Check erwartet hoechstens ein zusammenhaengendes Monotonieintervall pro Richtung.")
     interval_bounds = intervals[0] if intervals else None
-    return _render_interval(interval_bounds)
+    return eingabe_gruppe(_render_interval(interval_bounds))
 
 
 def _render_interval(interval_bounds: tuple[float | None, float | None] | None) -> str:

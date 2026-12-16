@@ -1,27 +1,18 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/14-steckbrief-ganzrationale-funktionen.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/15-steckbrief-ganzrationale-funktionen.html
 ---
 
-Stelle eine ganzrationale Funktion dritten Grades auf, die bei $E(0\mid 3)$ einen Hochpunkt und bei $W(1\mid 1)$ eine Wendestelle hat.
+a) Gesucht ist eine ganzrationale Funktion $f$ dritten Grades, deren Graph im Punkt $H(0\mid 3)$ einen Hochpunkt und im Punkt $W(1\mid 1)$ einen Wendepunkt hat.
 
-- Allgemeinen Funktionsterm ansetzen
+b) Gesucht ist eine ganzrationale Funktion $g$ vierten Grades, deren Graph achsensymmetrisch zur $y$-Achse ist. Der Graph schneidet die $y$-Achse bei $y=2$ und hat im Punkt $T(1\mid 1)$ einen Tiefpunkt.
 
-    $$f(x)=ax^3+bx^2+cx+d$$
+**a)** Kubische Funktion
 
-- Bedingungen aus den Angaben formulieren
-
-    Aus $E(0\mid 3)$ folgt:
-
-    $$f(0)=3 \quad\text{und}\quad f'(0)=0$$
-
-    Aus $W(1\mid 1)$ folgt:
-
-    $$f(1)=1 \quad\text{und}\quad f^{\prime\prime}(1)=0$$
-
-- Ableitungen bilden
+- Ansatz und Ableitungen
 
     $$\begin{aligned}
+    f(x) &= ax^3+bx^2+cx+d \\
     f'(x) &= 3ax^2+2bx+c \\
     f^{\prime\prime}(x) &= 6ax+2b
     \end{aligned}$$
@@ -35,25 +26,46 @@ Stelle eine ganzrationale Funktion dritten Grades auf, die bei $E(0\mid 3)$ eine
     f^{\prime\prime}(1)=0 &\Rightarrow 6a+2b=0
     \end{aligned}$$
 
-    Mit $c=0$ und $d=3$ wird daraus das LGS
+- Gleichungssystem lösen
+
+    Mit $c=0$ und $d=3$ bleibt
 
     $$\begin{aligned}
     a+b &= -2 \\
     3a+b &= 0
     \end{aligned}$$
 
-- LGS lösen
+    Subtrahiert man die erste von der zweiten Gleichung, folgt $2a=2$, also $a=1$ und $b=-3$.
 
-    Das Auflösen ist hier nicht der Kern der Aufgabe. Mit Gauß-Verfahren oder dem Taschenrechner erhält man
-
-    $$a=1, \qquad b=-3, \qquad c=0, \qquad d=3.$$
-
-- Funktion angeben und Hochpunkt kurz prüfen
+- Ergebnis
 
     $$f(x)=x^3-3x^2+3$$
 
-    Zur Kontrolle:
+    Kontrolle: $f^{\prime\prime}(0)=-6<0$, also liegt bei $H(0\mid 3)$ tatsächlich ein Hochpunkt.
 
-    $$f^{\prime\prime}(0)=6\cdot 0+2\cdot(-3)=-6<0,$$
+**b)** Achsensymmetrische Funktion vierten Grades
 
-    also liegt bei $E(0\mid 3)$ tatsächlich ein Hochpunkt vor.
+- Ansatz: Der Graph ist achsensymmetrisch zur $y$-Achse, also kommen nur gerade Exponenten vor.
+
+    $$\begin{aligned}
+    g(x) &= ax^4+bx^2+c \\
+    g'(x) &= 4ax^3+2bx
+    \end{aligned}$$
+
+- Drei Koeffizienten, drei Bedingungen
+
+    $$\begin{aligned}
+    g(0)=2 &\Rightarrow c=2 \\
+    g(1)=1 &\Rightarrow a+b+c=1 \\
+    g'(1)=0 &\Rightarrow 4a+2b=0
+    \end{aligned}$$
+
+- Gleichungssystem lösen
+
+    Aus der dritten Gleichung folgt $b=-2a$. Eingesetzt in die zweite: $a-2a+2=1$, also $a=1$ und $b=-2$.
+
+- Ergebnis
+
+    $$g(x)=x^4-2x^2+2$$
+
+    Kontrolle: $g^{\prime\prime}(x)=12x^2-4$, $g^{\prime\prime}(1)=8>0$, also liegt bei $T(1\mid 1)$ tatsächlich ein Tiefpunkt. Wegen der Symmetrie hat der Graph einen zweiten Tiefpunkt bei $(-1\mid 1)$.

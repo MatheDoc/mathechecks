@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/06-extremstellen-bestimmen.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/07-extremstellen-bestimmen.html
 ---
 
 Bestimme Hochpunkt und Tiefpunkt der Funktion $f(x)=x^3-3x+1$.

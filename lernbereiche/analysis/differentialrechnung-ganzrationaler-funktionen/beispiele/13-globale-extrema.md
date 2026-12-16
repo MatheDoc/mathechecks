@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/12-globale-extrema.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/13-globale-extrema.html
 ---
 
 Bestimme die globalen Extremwerte der Funktion $f(x)=-x^2+2x+3$ auf dem Intervall $D=[-2;\infty)$.

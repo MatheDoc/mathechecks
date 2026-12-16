@@ -265,6 +265,10 @@ Jede Eingabe zählt in der Quote gleich viel, egal wo sie steht (`docs/plattform
 
 Ist eine Matrix oder ein Vektor gesucht, stehen die Felder als Matrix in Klammern in der Teilaufgabe, nicht als Buchstabenliste `a=`, `b=` …: `matrix_eingabe(name, zellen)` aus `core/placeholders.py` (in der Linearen Algebra über `matrix_antwort` bzw. `antwort_matrix`). Die Teilaufgabe nennt nur die Matrix („Berechne $ A \cdot B $.“), die Antwort zeigt `name =` und die Felder zeilenweise. So bleiben Teilaufgaben-Reihenfolge und mehrere Matrizen je Aufgabe erhalten. Auf schmalen Karten werden Matrizen ab drei Spalten mit schmaleren Feldern gezeigt; Einträge dort höchstens dreistellig halten.
 
+### Punkte und Intervalle als Antwort (`punkt_eingabe`, `eingabe_gruppe`)
+
+Ist ein Punkt gesucht (Hochpunkt, Wendepunkt, Berührpunkt …), stehen die Felder an den Koordinaten: `punkt_eingabe(name, x_feld, y_feld)` aus `core/placeholders.py` ergibt $H(\square\mid\square)$. Allgemein fasst `eingabe_gruppe(inhalt)` mehrere Felder zu einer Einheit zusammen, etwa die beiden Grenzen eines Intervalls (`punkt_eingabe` nutzt sie). Haben die Felder einer Gruppe die Option „existiert nicht“ (`numerical_opt`, Intervallgrenzen), zeigt das Training statt eines Häkchens je Feld ein einziges Häkchen rechts neben der schließenden Klammer; es graut alle Felder der Gruppe aus (`verbindeEingabeGruppe` in `runtime/task-render.js`). So bleibt offen, ob Punkt oder Intervall existiert, ohne mehrere Häkchen je Antwort.
+
 Neue Diagrammtypen erhalten einen eigenen Branch in `runtime/task-visuals.js` (`renderVisual` bzw. `buildPlotlyFigure` → `else if (specType === '...')`). Tabellendaten nie als HTML in `einleitung` hartcodieren, sondern als `visual` mit passendem `spec.type` übergeben.
 
 ### Parameter-Format für Funktionen in Specs

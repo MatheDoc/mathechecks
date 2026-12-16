@@ -1,6 +1,6 @@
 ﻿---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/11-wendestellen-kruemmung-spezialfaelle.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/12-wendestellen-kruemmung-spezialfaelle.html
 ---
 
 Untersuche die Funktion $f(x)=\frac{3}{4}x^5-\frac{15}{2}x^3-15x^2$ auf Wendestellen und Krümmung.

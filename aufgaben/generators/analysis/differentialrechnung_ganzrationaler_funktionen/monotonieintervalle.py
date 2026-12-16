@@ -6,6 +6,7 @@ import random
 
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import (
+    eingabe_gruppe,
     interval_bound_analysis,
     interval_bound_neg_inf,
     interval_bound_pos_inf,
@@ -70,7 +71,7 @@ def _interval_slot_answer(
     for index in range(2):
         label = index + 1
         interval_bounds = sorted_intervals[index] if index < len(sorted_intervals) else None
-        entries.append(_single_interval_answer(label, interval_bounds))
+        entries.append(eingabe_gruppe(_single_interval_answer(label, interval_bounds)))
     return " <br> ".join(entries)
 
 

@@ -1,0 +1,262 @@
+[
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-x^2+4x-1 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=1 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-3x+11 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=3 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=8,00:0,01}$ x $ + {1:NUMERICAL:=3,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-0,50:0,01}$ x $ + {1:NUMERICAL:=2,50:0,01}",
+      "{1:MC:~ja~=nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-0{,}5x^3-x^2+2x $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=1 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-17{,}5x+35 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=3 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-1,50:0,01}$ x $ + {1:NUMERICAL:=2,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-0,50:0,01}$ x $ + {1:NUMERICAL:=0,00:0,01}",
+      "{1:MC:~ja~nein, die Steigung passt nicht~=nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=x(x-3) $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-3 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=2 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-7x-3 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=-1 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-9,00:0,01}$ x $ + {1:NUMERICAL:=-9,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-1,00:0,01}$ x $ + {1:NUMERICAL:=0,00:0,01}",
+      "{1:MC:~ja~=nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-0{,}5x^3-2x^2+2x-2 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-3 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=4x-3 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=0,50:0,01}$ x $ + {1:NUMERICAL:=-11,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-0,50:0,01}$ x $ + {1:NUMERICAL:=-2,00:0,01}",
+      "{1:MC:~ja~nein, die Steigung passt nicht~=nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=0{,}5x^2-4x+5 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=3 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-6x+6 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-4,00:0,01}$ x $ + {1:NUMERICAL:=5,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=1,00:0,01}$ x $ + {1:NUMERICAL:=-5,50:0,01}",
+      "{1:MC:~ja~nein, die Steigung passt nicht~=nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-2\\cdot x(x^2-1) $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=1 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=-1 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-21x-30 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-4,00:0,01}$ x $ + {1:NUMERICAL:=4,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,25:0,01}$ x $ + {1:NUMERICAL:=0,25:0,01}",
+      "{1:MC:~ja~=nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-2x^2+2x-2 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=1 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-10x+16 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=3 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-6,00:0,01}$ x $ + {1:NUMERICAL:=6,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,50:0,01}$ x $ + {1:NUMERICAL:=-2,50:0,01}",
+      "{1:MC:~=ja~nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-0{,}5x^3+x^2+2 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=3 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=1 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-3{,}5x $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=-1 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-7,50:0,01}$ x $ + {1:NUMERICAL:=20,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-2,00:0,01}$ x $ + {1:NUMERICAL:=4,50:0,01}",
+      "{1:MC:~=ja~nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=0{,}5\\cdot x(x+2) $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=3 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=-3 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=x-3 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=0 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=4,00:0,01}$ x $ + {1:NUMERICAL:=-4,50:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,50:0,01}$ x $ + {1:NUMERICAL:=3,00:0,01}",
+      "{1:MC:~ja~nein, die Steigung passt nicht~=nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=0{,}5x^3+x^2-x+5 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=2{,}5x+5 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=1 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=1,00:0,01}$ x $ + {1:NUMERICAL:=9,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=1,00:0,01}$ x $ + {1:NUMERICAL:=5,00:0,01}",
+      "{1:MC:~ja~nein, die Steigung passt nicht~=nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-x^2+2x-3 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=3 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=8x+5 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-2,00:0,01}$ x $ + {1:NUMERICAL:=1,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,25:0,01}$ x $ + {1:NUMERICAL:=-6,75:0,01}",
+      "{1:MC:~ja~=nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-0{,}5\\cdot x(x^2-4) $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-1 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-3x+6 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=0,50:0,01}$ x $ + {1:NUMERICAL:=-1,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,25:0,01}$ x $ + {1:NUMERICAL:=0,50:0,01}",
+      "{1:MC:~ja~=nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-x^2-3x-4 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-4x-4 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=1 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-7,00:0,01}$ x $ + {1:NUMERICAL:=0,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-1,00:0,01}$ x $ + {1:NUMERICAL:=-4,00:0,01}",
+      "{1:MC:~ja~=nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-0{,}5x^3-2x+4 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=-3{,}5x+5 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=1 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-8,00:0,01}$ x $ + {1:NUMERICAL:=-4,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,50:0,01}$ x $ + {1:NUMERICAL:=4,00:0,01}",
+      "{1:MC:~=ja~nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=x(x+2) $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=4x $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=2,00:0,01}$ x $ + {1:NUMERICAL:=0,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,50:0,01}$ x $ + {1:NUMERICAL:=1,00:0,01}",
+      "{1:MC:~ja~=nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=x^3+x^2-2x-5 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=14x-28 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=6,00:0,01}$ x $ + {1:NUMERICAL:=7,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=0,50:0,01}$ x $ + {1:NUMERICAL:=-5,00:0,01}",
+      "{1:MC:~ja~nein, die Steigung passt nicht~=nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=-x^2-3x-4 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=-1 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=3x+5 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=-3 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=1,00:0,01}$ x $ + {1:NUMERICAL:=0,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=1,00:0,01}$ x $ + {1:NUMERICAL:=-1,00:0,01}",
+      "{1:MC:~=ja~nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=x(x^2-1) $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=-1 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=11x-16 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=11,00:0,01}$ x $ + {1:NUMERICAL:=16,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-0,50:0,01}$ x $ + {1:NUMERICAL:=-0,50:0,01}",
+      "{1:MC:~=ja~nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=x^2+2x+3 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-2 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=0 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=6x-1 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=2 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=-2,00:0,01}$ x $ + {1:NUMERICAL:=-1,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-0,50:0,01}$ x $ + {1:NUMERICAL:=3,00:0,01}",
+      "{1:MC:~=ja~nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die Funktion $ f $ mit $$ f(x)=0{,}5x^3-x^2+x+2 $$",
+    "fragen": [
+      "Bestimme die Gleichung der Tangente an den Graphen von $ f $ an der Stelle $ x=-3 $.",
+      "Bestimme die Gleichung der Normale an den Graphen von $ f $ an der Stelle $ x=1 $.",
+      "Gegeben ist die Gerade $ g $ mit $ g(x)=8{,}5x-16 $. Entscheide, ob $ g $ die Tangente an den Graphen von $ f $ an der Stelle $ x=3 $ ist."
+    ],
+    "antworten": [
+      "$ t(x)= ${1:NUMERICAL:=20,50:0,01}$ x $ + {1:NUMERICAL:=38,00:0,01}",
+      "$ n(x)= ${1:NUMERICAL:=-2,00:0,01}$ x $ + {1:NUMERICAL:=4,50:0,01}",
+      "{1:MC:~=ja~nein, die Steigung passt nicht~nein, der Berührpunkt liegt nicht auf g}"
+    ]
+  }
+]

@@ -1,4 +1,17 @@
 worum_geht_es: >
-  Die Differentialrechnung untersucht das lokale Verhalten ganzrationaler
-  Funktionen. Mithilfe von Ableitungen bestimmen wir Steigungen, Extremstellen
-  und Wendepunkte und führen vollständige Kurvendiskussionen durch.
+  Die Differentialrechnung beschreibt die Steigung eines Graphen an jeder
+  Stelle durch die Ableitung. Damit berechnen wir Tangenten, Hoch-, Tief-
+  und Wendepunkte, Monotonie und Krümmung ganzrationaler Funktionen, lesen
+  Eigenschaften aus dem Ableitungsgraphen ab und stellen Funktionen aus
+  Bedingungen auf.
+
+vorkenntnisse:
+  - name: Lineare Funktionen
+    slug: lineare-funktionen
+  - name: Quadratische Funktionen
+    slug: quadratische-funktionen
+
+vorkenntnisse_extern:
+  - Terme umformen (Ausmultiplizieren, Ausklammern)
+  - Gleichungen lösen mit dem Satz vom Nullprodukt
+  - Lineare Gleichungssysteme lösen

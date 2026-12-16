@@ -10,7 +10,7 @@ Neue Szenen entstehen aus der Vorlage, die dem Check am nächsten kommt (alle un
 
 | Art des Checks | Vorlage |
 |---|---|
-| Rechenverfahren in Schritten, tragender Graph | `analysis/differentialrechnung-ganzrationaler-funktionen/06-extremstellen-bestimmen.py` |
+| Rechenverfahren in Schritten, tragender Graph | `analysis/differentialrechnung-ganzrationaler-funktionen/07-extremstellen-bestimmen.py` |
 | Algorithmus an einer Matrix | `lineare-algebra/lineare-gleichungssysteme/02-lgs-loesen-3x3.py` |
 | Gauß-Jordan an (A \| E), Inverse ablesen, Probe Zeile mal Spalte | `lineare-algebra/matrizenrechnung/05-inverse-3x3.py` |
 | Matrizen multiplizieren: Zeile und Spalte färben, Faktoren wandern in die Rechnung | `lineare-algebra/matrizenrechnung/03-matrizenmultiplikation.py` |

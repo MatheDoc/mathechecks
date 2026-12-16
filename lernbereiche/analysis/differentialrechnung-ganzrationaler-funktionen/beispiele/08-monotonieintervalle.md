@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/07-monotonieintervalle.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/08-monotonieintervalle.html
 ---
 
 Bestimme die Monotonieintervalle der Funktion $f(x)=x^3-3x+1$.

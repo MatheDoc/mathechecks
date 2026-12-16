@@ -223,6 +223,25 @@ def analysis_bound_analysis(
 
 
 # ---------------------------------------------------------------------------
+# Eingabegruppen: Punkt, Intervall
+# ---------------------------------------------------------------------------
+
+def eingabe_gruppe(inhalt: str) -> str:
+    """Fasst die Felder eines Punkts oder Intervalls zusammen.
+
+    Mit ``numerical_opt``- bzw. ``interval_bound``-Feldern zeigt das Training nur ein
+    „existiert nicht“-Häkchen rechts neben der Gruppe; es gilt für alle Felder der Gruppe
+    (``verbindeEingabeGruppe`` in task-render.js).
+    """
+    return f'<span class="eingabe-gruppe">{inhalt}</span>'
+
+
+def punkt_eingabe(name: str, x_feld: str, y_feld: str) -> str:
+    r"""Antwort als Punkt ``name(x | y)`` mit zwei Feldern an den Koordinaten."""
+    return eingabe_gruppe(f"$ {name}\\big( ${x_feld}$ \\,\\big|\\, ${y_feld}$ \\big) $")
+
+
+# ---------------------------------------------------------------------------
 # Matrix aus Eingabefeldern
 # ---------------------------------------------------------------------------
 

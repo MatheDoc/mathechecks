@@ -1,4 +1,4 @@
-import { answerPartSolutions, answerToPreview, evaluateAnswerFields } from "./answers.js?v=20261212-matrix";
+import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261216-gruppe";
 import { renderVisual } from "./task-visuals.js?v=20261215-zahlformat";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
@@ -82,7 +82,7 @@ function readFieldUiState(field) {
 
     if (field.classList?.contains("answer-numopt-group")) {
         const input = field.querySelector(".answer-numopt-input");
-        const checkbox = field.querySelector(".answer-numopt-none");
+        const checkbox = noneCheckboxOf(field);
         return {
             tag: "numopt",
             value: input?.value ?? "",
@@ -113,7 +113,7 @@ function applyFieldUiState(field, state) {
 
     if (state.tag === "numopt" && field.classList?.contains("answer-numopt-group")) {
         const input = field.querySelector(".answer-numopt-input");
-        const checkbox = field.querySelector(".answer-numopt-none");
+        const checkbox = noneCheckboxOf(field);
         if (input && typeof state.value === "string") input.value = state.value;
         if (checkbox && typeof state.noneChecked === "boolean") {
             checkbox.checked = state.noneChecked;
@@ -174,7 +174,7 @@ function readPartValue(control) {
     if (!control) return "";
     if (control.classList.contains("answer-numopt-group")) {
         const input = control.querySelector(".answer-numopt-input");
-        const none = control.querySelector(".answer-numopt-none");
+        const none = noneCheckboxOf(control);
         return none?.checked ? "#none" : String(input?.value ?? "").trim();
     }
     return String(control.value ?? "").trim();
@@ -189,7 +189,7 @@ function lockControl(control) {
     if (!control) return;
     if (control.classList.contains("answer-numopt-group")) {
         const input = control.querySelector(".answer-numopt-input");
-        const none = control.querySelector(".answer-numopt-none");
+        const none = noneCheckboxOf(control);
         if (input) input.readOnly = true;
         if (none) none.disabled = true;
         return;
@@ -227,6 +227,32 @@ function showSolutionBadge(control, solution) {
     }
     badge.setAttribute("aria-label", `Lösung: ${label}`);
     group.appendChild(badge);
+}
+
+// Eingabegruppe (Punkt H( x | y ), Intervall [ a ; b ]; eingabe_gruppe im Generator): ein „existiert nicht“-
+// Häkchen rechts neben der Gruppe statt je Feld. Alle Felder der Gruppe lesen es über noneCheckboxOf.
+function verbindeEingabeGruppe(field) {
+    const gruppe = field.closest(".eingabe-gruppe");
+    if (!gruppe || !field.classList?.contains("answer-numopt-group")) return;
+    let haken = gruppe._gruppenNone;
+    if (!haken) {
+        const label = document.createElement("label");
+        label.className = "answer-numopt-label eingabe-gruppe__none";
+        label.title = "keine Lösung";
+        haken = document.createElement("input");
+        haken.type = "checkbox";
+        haken.className = "answer-numopt-none";
+        label.append(haken, " 🚫");
+        gruppe.after(label);
+        gruppe._gruppenNone = haken;
+        // Neue Eingabe für alle Felder der Gruppe: Markierung zurücksetzen (onEdit über das input-Ereignis).
+        haken.addEventListener("change", () => {
+            gruppe.querySelectorAll(".answer-numopt-input").forEach((input) => {
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+            });
+        });
+    }
+    field._gruppenNone = haken;
 }
 
 function wrapFieldControl(field, { interactive }) {
@@ -804,9 +830,10 @@ export function renderTask(task, options = {}) {
             const group = wrapFieldControl(field, { interactive: interactiveMode });
             if (!interactiveMode) return;
             answerFields.push(field);
+            verbindeEingabeGruppe(field);
             if (field.classList.contains("answer-numopt-group")) {
                 const numoptInput = field.querySelector(".answer-numopt-input");
-                const numoptNone = field.querySelector(".answer-numopt-none");
+                const numoptNone = noneCheckboxOf(field);
                 if (numoptNone && numoptInput) {
                     numoptNone.addEventListener("change", () => {
                         numoptInput.disabled = numoptNone.checked;

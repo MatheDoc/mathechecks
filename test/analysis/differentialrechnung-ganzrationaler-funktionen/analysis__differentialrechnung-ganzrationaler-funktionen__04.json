@@ -1,0 +1,144 @@
+{
+    "fragen": [
+        {
+            "frage": "Welche Steigung hat die Tangente an den Graphen von \\(f(x)=x^2\\) an der Stelle \\(x=3\\)?",
+            "antworten": [
+                "\\(6\\)",
+                "\\(9\\)",
+                "\\(3\\)",
+                "\\(2\\)"
+            ],
+            "fehler": [
+                "Funktionswert \\(f(3)\\) statt Ableitung berechnet",
+                "Stelle als Steigung übernommen",
+                "Nur den Faktor der Ableitung \\(2x\\) genommen"
+            ]
+        },
+        {
+            "frage": "Welche Gleichung hat die Tangente an den Graphen von \\(f(x)=x^2\\) im Punkt \\(P(1 \\mid 1)\\)?",
+            "antworten": [
+                "\\(t(x)=2x-1\\)",
+                "\\(t(x)=2x+1\\)",
+                "\\(t(x)=2x\\)",
+                "\\(t(x)=x\\)"
+            ],
+            "fehler": [
+                "Vorzeichenfehler beim Auflösen nach \\(b\\)",
+                "Achsenabschnitt \\(b\\) vergessen",
+                "Funktionswert \\(f(1)=1\\) als Steigung genommen"
+            ]
+        },
+        {
+            "frage": "Welche beiden Bedingungen erfüllt die Tangente \\(t\\) an den Graphen von \\(f\\) an der Stelle \\(x_0\\)?",
+            "antworten": [
+                "\\(t(x_0)=f(x_0)\\) und \\(t'(x_0)=f'(x_0)\\)",
+                "\\(t(x_0)=f(x_0)\\) und \\(f'(x_0)=0\\)",
+                "\\(t(x_0)=0\\) und \\(t'(x_0)=f'(x_0)\\)",
+                "\\(t'(x_0)=f(x_0)\\) und \\(t(x_0)=f'(x_0)\\)"
+            ],
+            "fehler": [
+                "Tangente mit waagrechter Tangente verwechselt",
+                "Berührpunkt mit Nullstelle verwechselt",
+                "Funktionswert und Steigung vertauscht"
+            ]
+        },
+        {
+            "frage": "Eine Tangente hat die Steigung \\(m=3\\) und verläuft durch \\(P(2 \\mid 5)\\). Welchen Wert hat \\(b\\) in \\(y=mx+b\\)?",
+            "antworten": [
+                "\\(-1\\)",
+                "\\(11\\)",
+                "\\(5\\)",
+                "\\(-13\\)"
+            ],
+            "fehler": [
+                "\\(m\\cdot x_0\\) addiert statt subtrahiert",
+                "\\(y\\)-Wert des Punkts als \\(b\\) übernommen",
+                "\\(x\\)- und \\(y\\)-Wert vertauscht eingesetzt"
+            ]
+        },
+        {
+            "frage": "Der Graph von \\(f\\) hat den Hochpunkt \\(H(2 \\mid 7)\\). Welche Gleichung hat die Tangente in \\(H\\)?",
+            "antworten": [
+                "\\(t(x)=7\\)",
+                "\\(x=2\\)",
+                "\\(t(x)=7x\\)",
+                "\\(t(x)=2x+7\\)"
+            ],
+            "fehler": [
+                "Waagrechte mit senkrechter Gerade verwechselt",
+                "\\(y\\)-Wert als Steigung genommen",
+                "\\(x\\)-Wert als Steigung genommen"
+            ]
+        },
+        {
+            "frage": "Die Tangente an einer Stelle hat die Steigung \\(2\\). Welche Steigung hat die Normale an derselben Stelle?",
+            "antworten": [
+                "\\(-0{,}5\\)",
+                "\\(0{,}5\\)",
+                "\\(-2\\)",
+                "\\(2\\)"
+            ],
+            "fehler": [
+                "Vorzeichen nicht umgekehrt",
+                "Nur das Vorzeichen umgekehrt",
+                "Tangentensteigung übernommen"
+            ]
+        },
+        {
+            "frage": "Was gilt für die Steigung \\(m_t\\) der Tangente und die Steigung \\(m_n\\) der Normale an derselben Stelle (\\(m_t \\neq 0\\))?",
+            "antworten": [
+                "\\(m_t\\cdot m_n=-1\\)",
+                "\\(m_t\\cdot m_n=1\\)",
+                "\\(m_t+m_n=0\\)",
+                "\\(m_t=m_n\\)"
+            ],
+            "fehler": [
+                "Vorzeichen der Orthogonalitätsbedingung vergessen",
+                "Senkrecht mit gespiegelt verwechselt",
+                "Normale mit Tangente verwechselt"
+            ]
+        },
+        {
+            "frage": "Die Tangente an den Graphen von \\(f\\) im Punkt \\(P(1 \\mid 2)\\) hat die Steigung \\(1\\). Welche Gleichung hat die Normale in \\(P\\)?",
+            "antworten": [
+                "\\(n(x)=-x+3\\)",
+                "\\(n(x)=-x+1\\)",
+                "\\(n(x)=x+1\\)",
+                "\\(n(x)=-x+2\\)"
+            ],
+            "fehler": [
+                "Vorzeichenfehler beim Auflösen nach \\(b\\)",
+                "Tangente statt Normale aufgestellt",
+                "\\(y\\)-Wert des Punkts als \\(b\\) übernommen"
+            ]
+        },
+        {
+            "frage": "Ist \\(g(x)=4x-4\\) die Tangente an den Graphen von \\(f(x)=x^2\\) an der Stelle \\(x=2\\)?",
+            "antworten": [
+                "Ja, Punkt und Steigung stimmen überein.",
+                "Nein, die Steigung stimmt nicht.",
+                "Nein, \\(g\\) geht nicht durch \\((2 \\mid 4)\\).",
+                "Nein, die Steigung müsste \\(f(2)=4\\) sein."
+            ],
+            "fehler": [
+                "\\(f'(2)\\) falsch berechnet",
+                "\\(g(2)\\) falsch berechnet",
+                "Steigung mit Funktionswert verwechselt, obwohl zufällig gleich"
+            ]
+        },
+        {
+            "frage": "Ist \\(g(x)=3x-2\\) die Tangente an den Graphen von \\(f(x)=x^2\\) an der Stelle \\(x=1\\)?",
+            "antworten": [
+                "Nein, die Steigung stimmt nicht.",
+                "Ja, \\(g\\) geht durch \\((1 \\mid 1)\\).",
+                "Nein, \\(g\\) geht nicht durch \\((1 \\mid 1)\\).",
+                "Ja, \\(g\\) und \\(f\\) schneiden sich bei \\(x=1\\)."
+            ],
+            "fehler": [
+                "Nur die Punktbedingung geprüft",
+                "\\(g(1)\\) falsch berechnet",
+                "Schnittpunkt mit Berührpunkt gleichgesetzt"
+            ]
+        }
+    ]
+}

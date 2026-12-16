@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/09-wendestellen-bestimmen.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/10-wendestellen-bestimmen.html
 ---
 
 Bestimme die Wendestelle der Funktion $f(x)=x^3-3x^2+2$.

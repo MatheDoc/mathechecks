@@ -7,7 +7,7 @@ import math
 import random
 
 from aufgaben.core.latex import coeff_latex, const_latex, display_eq, fmt
-from aufgaben.core.placeholders import numerical_analysis_calc
+from aufgaben.core.placeholders import numerical_analysis_calc, punkt_eingabe
 from aufgaben.core.tolerances import axis_tick_step
 
 
@@ -150,12 +150,11 @@ def coefficient_answer(labels: list[str], values: list[float]) -> str:
     )
 
 
-def point_answer(x_value: float, y_value: float) -> str:
-    return ", ".join(
-        [
-            f"$x=${numerical_analysis_calc(float(x_value))}",
-            f"$y=${numerical_analysis_calc(float(y_value))}",
-        ]
+def point_answer(x_value: float, y_value: float, name: str = "P") -> str:
+    return punkt_eingabe(
+        name,
+        numerical_analysis_calc(float(x_value)),
+        numerical_analysis_calc(float(y_value)),
     )
 
 

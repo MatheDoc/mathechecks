@@ -1625,7 +1625,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f'\) liegt bei \(x=2\) oberhalb der x-Achse. Welche Aussage über \(f\) gilt dort?</p>]]></text>
+      <text><![CDATA[<p>Welche Steigung hat die Tangente an den Graphen von \(f(x)=x^2\) an der Stelle \(x=3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1649,27 +1649,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f\) steigt bei \(x=2\).</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) fällt bei \(x=2\).</p>]]></text>
+      <text><![CDATA[<p>\(9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positives Vorzeichen von \(f'\) als fallenden Verlauf gedeutet</p>]]></text>
+        <text><![CDATA[<p>Funktionswert \(f(3)\) statt Ableitung berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) hat bei \(x=2\) eine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Ableitung mit einer Ableitung gleich null verwechselt</p>]]></text>
+        <text><![CDATA[<p>Stelle als Steigung übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(2)\) ist positiv.</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Ableitung auf den Funktionswert übertragen</p>]]></text>
+        <text><![CDATA[<p>Nur den Faktor der Ableitung \(2x\) genommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1678,7 +1678,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f'\) liegt bei \(x=-1\) unterhalb der x-Achse. Welche Aussage über \(f\) gilt dort?</p>]]></text>
+      <text><![CDATA[<p>Welche Gleichung hat die Tangente an den Graphen von \(f(x)=x^2\) im Punkt \(P(1 \mid 1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1702,27 +1702,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f\) fällt bei \(x=-1\).</p>]]></text>
+      <text><![CDATA[<p>\(t(x)=2x-1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) steigt bei \(x=-1\).</p>]]></text>
+      <text><![CDATA[<p>\(t(x)=2x+1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negatives Vorzeichen von \(f'\) als steigenden Verlauf gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenfehler beim Auflösen nach \(b\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(-1)\) ist negativ.</p>]]></text>
+      <text><![CDATA[<p>\(t(x)=2x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Ableitung auf den Funktionswert übertragen</p>]]></text>
+        <text><![CDATA[<p>Achsenabschnitt \(b\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f\) hat bei \(x=-1\) eine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>\(t(x)=x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negative Ableitung mit einer Ableitung gleich null verwechselt</p>]]></text>
+        <text><![CDATA[<p>Funktionswert \(f(1)=1\) als Steigung genommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1731,7 +1731,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f'\) schneidet bei \(x=3\) die x-Achse. Was besitzt der Graph von \(f\) dort sicher?</p>]]></text>
+      <text><![CDATA[<p>Welche beiden Bedingungen erfüllt die Tangente \(t\) an den Graphen von \(f\) an der Stelle \(x_0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1755,27 +1755,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>eine waagrechte Tangente</p>]]></text>
+      <text><![CDATA[<p>\(t(x_0)=f(x_0)\) und \(t'(x_0)=f'(x_0)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine senkrechte Tangente</p>]]></text>
+      <text><![CDATA[<p>\(t(x_0)=f(x_0)\) und \(f'(x_0)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitung gleich null fälschlich als senkrechte Tangente gedeutet</p>]]></text>
+        <text><![CDATA[<p>Tangente mit waagrechter Tangente verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Nullstelle</p>]]></text>
+      <text><![CDATA[<p>\(t(x_0)=0\) und \(t'(x_0)=f'(x_0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(f'\) mit Nullstelle von \(f\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Berührpunkt mit Nullstelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die Steigung \(3\)</p>]]></text>
+      <text><![CDATA[<p>\(t'(x_0)=f(x_0)\) und \(t(x_0)=f'(x_0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate der Nullstelle als Steigungswert übernommen</p>]]></text>
+        <text><![CDATA[<p>Funktionswert und Steigung vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1784,7 +1784,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>An welcher Stelle verläuft der Graph von \(f\) am steilsten?</p>]]></text>
+      <text><![CDATA[<p>Eine Tangente hat die Steigung \(m=3\) und verläuft durch \(P(2 \mid 5)\). Welchen Wert hat \(b\) in \(y=mx+b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1808,27 +1808,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=4\) mit \(f'(4)=-5\)</p>]]></text>
+      <text><![CDATA[<p>\(-1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=1\) mit \(f'(1)=3\)</p>]]></text>
+      <text><![CDATA[<p>\(11\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die größte positive Ableitung statt des größten Betrags gewählt</p>]]></text>
+        <text><![CDATA[<p>\(m\cdot x_0\) addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\) mit \(f'(2)=-2\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negative Steigung mit kleinerem Betrag gewählt</p>]]></text>
+        <text><![CDATA[<p>\(y\)-Wert des Punkts als \(b\) übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=0\) mit \(f'(0)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(-13\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Waagrechte Tangente als besonders steil gedeutet</p>]]></text>
+        <text><![CDATA[<p>\(x\)- und \(y\)-Wert vertauscht eingesetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1837,7 +1837,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage beschreibt \(f'(x)=0\) graphisch richtig?</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(f\) hat den Hochpunkt \(H(2 \mid 7)\). Welche Gleichung hat die Tangente in \(H\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1861,27 +1861,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) hat bei \(x\) eine waagrechte Tangente.</p>]]></text>
+      <text><![CDATA[<p>\(t(x)=7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) schneidet bei \(x\) die x-Achse.</p>]]></text>
+      <text><![CDATA[<p>\(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle der Ableitung mit Nullstelle der Funktion verwechselt</p>]]></text>
+        <text><![CDATA[<p>Waagrechte mit senkrechter Gerade verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) hat bei \(x\) die Steigung \(1\).</p>]]></text>
+      <text><![CDATA[<p>\(t(x)=7x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitungswert null als Steigung eins gedeutet</p>]]></text>
+        <text><![CDATA[<p>\(y\)-Wert als Steigung genommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(f'\) hat bei \(x\) einen Extrempunkt.</p>]]></text>
+      <text><![CDATA[<p>\(t(x)=2x+7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(f'\) ohne Grundlage als Extrempunkt von \(f'\) gedeutet</p>]]></text>
+        <text><![CDATA[<p>\(x\)-Wert als Steigung genommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1890,7 +1890,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) steigt links von \(x_0\) und fällt rechts von \(x_0\). Wie wechselt das Vorzeichen von \(f'\)?</p>]]></text>
+      <text><![CDATA[<p>Die Tangente an einer Stelle hat die Steigung \(2\). Welche Steigung hat die Normale an derselben Stelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1914,27 +1914,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>von positiv nach negativ</p>]]></text>
+      <text><![CDATA[<p>\(-0{,}5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>von negativ nach positiv</p>]]></text>
+      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel eines Tiefpunkts statt eines Hochpunkts gewählt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen nicht umgekehrt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>von positiv nach positiv</p>]]></text>
+      <text><![CDATA[<p>\(-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Wechsel vom Steigen zum Fallen übersehen</p>]]></text>
+        <text><![CDATA[<p>Nur das Vorzeichen umgekehrt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>von negativ nach negativ</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigen und Fallen beide als negative Ableitung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Tangentensteigung übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1943,7 +1943,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f\) fällt links von \(x_0\) und steigt rechts von \(x_0\). Wie wechselt das Vorzeichen von \(f'\)?</p>]]></text>
+      <text><![CDATA[<p>Was gilt für die Steigung \(m_t\) der Tangente und die Steigung \(m_n\) der Normale an derselben Stelle (\(m_t \neq 0\))?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1967,27 +1967,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>von negativ nach positiv</p>]]></text>
+      <text><![CDATA[<p>\(m_t\cdot m_n=-1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>von positiv nach negativ</p>]]></text>
+      <text><![CDATA[<p>\(m_t\cdot m_n=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel eines Hochpunkts statt eines Tiefpunkts gewählt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Orthogonalitätsbedingung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>von negativ nach negativ</p>]]></text>
+      <text><![CDATA[<p>\(m_t+m_n=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Wechsel vom Fallen zum Steigen übersehen</p>]]></text>
+        <text><![CDATA[<p>Senkrecht mit gespiegelt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>von positiv nach positiv</p>]]></text>
+      <text><![CDATA[<p>\(m_t=m_n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fallen und Steigen beide als positive Ableitung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Normale mit Tangente verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1996,7 +1996,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information liefert die Angabe \(g(0)=1\) beim Identifizieren eines Funktionsgraphen?</p>]]></text>
+      <text><![CDATA[<p>Die Tangente an den Graphen von \(f\) im Punkt \(P(1 \mid 2)\) hat die Steigung \(1\). Welche Gleichung hat die Normale in \(P\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2020,27 +2020,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) schneidet die y-Achse bei \(1\).</p>]]></text>
+      <text><![CDATA[<p>\(n(x)=-x+3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) schneidet die x-Achse bei \(1\).</p>]]></text>
+      <text><![CDATA[<p>\(n(x)=-x+1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert bei null als x-Achsenabschnitt gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenfehler beim Auflösen nach \(b\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g\) hat bei \(x=0\) die Steigung \(1\).</p>]]></text>
+      <text><![CDATA[<p>\(n(x)=x+1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert mit Ableitungswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Tangente statt Normale aufgestellt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Graph von \(g'\) schneidet die y-Achse bei \(1\).</p>]]></text>
+      <text><![CDATA[<p>\(n(x)=-x+2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Angabe über \(g\) ohne Ableiten auf \(g'\) übertragen</p>]]></text>
+        <text><![CDATA[<p>\(y\)-Wert des Punkts als \(b\) übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2049,7 +2049,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph einer ganzrationalen Funktion dritten Grades wird abgeleitet. Welche Graphenart hat die Ableitung?</p>]]></text>
+      <text><![CDATA[<p>Ist \(g(x)=4x-4\) die Tangente an den Graphen von \(f(x)=x^2\) an der Stelle \(x=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2073,27 +2073,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>eine Parabel</p>]]></text>
+      <text><![CDATA[<p>Ja, Punkt und Steigung stimmen überein.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Gerade</p>]]></text>
+      <text><![CDATA[<p>Nein, die Steigung stimmt nicht.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grad beim Ableiten um zwei statt um eins verringert</p>]]></text>
+        <text><![CDATA[<p>\(f'(2)\) falsch berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Funktion dritten Grades</p>]]></text>
+      <text><![CDATA[<p>Nein, \(g\) geht nicht durch \((2 \mid 4)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grad beim Ableiten unverändert gelassen</p>]]></text>
+        <text><![CDATA[<p>\(g(2)\) falsch berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Funktion vierten Grades</p>]]></text>
+      <text><![CDATA[<p>Nein, die Steigung müsste \(f(2)=4\) sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grad beim Ableiten erhöht</p>]]></text>
+        <text><![CDATA[<p>Steigung mit Funktionswert verwechselt, obwohl zufällig gleich</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2102,7 +2102,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(a)=2\) und \(f'(b)=-4\). Wo verläuft der Graph von \(f\) steiler?</p>]]></text>
+      <text><![CDATA[<p>Ist \(g(x)=3x-2\) die Tangente an den Graphen von \(f(x)=x^2\) an der Stelle \(x=1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2126,27 +2126,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(b\)</p>]]></text>
+      <text><![CDATA[<p>Nein, die Steigung stimmt nicht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(a\)</p>]]></text>
+      <text><![CDATA[<p>Ja, \(g\) geht durch \((1 \mid 1)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positive Steigung ungeachtet ihres kleineren Betrags gewählt</p>]]></text>
+        <text><![CDATA[<p>Nur die Punktbedingung geprüft</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>an beiden Stellen gleich steil</p>]]></text>
+      <text><![CDATA[<p>Nein, \(g\) geht nicht durch \((1 \mid 1)\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Unterschiedliche Beträge der Ableitungswerte übersehen</p>]]></text>
+        <text><![CDATA[<p>\(g(1)\) falsch berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das hängt von \(f(a)\) und \(f(b)\) ab.</p>]]></text>
+      <text><![CDATA[<p>Ja, \(g\) und \(f\) schneiden sich bei \(x=1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steilheit von Funktionswerten statt vom Betrag der Ableitung abhängig gemacht</p>]]></text>
+        <text><![CDATA[<p>Schnittpunkt mit Berührpunkt gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2695,6 +2695,541 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-01</text>
     </name>
     <questiontext format="html">
+      <text><![CDATA[<p>Der Graph von \(f'\) liegt bei \(x=2\) oberhalb der x-Achse. Welche Aussage über \(f\) gilt dort?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f\) steigt bei \(x=2\).</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f\) fällt bei \(x=2\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Positives Vorzeichen von \(f'\) als fallenden Verlauf gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f\) hat bei \(x=2\) eine waagrechte Tangente.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Positive Ableitung mit einer Ableitung gleich null verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(2)\) ist positiv.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen der Ableitung auf den Funktionswert übertragen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Der Graph von \(f'\) liegt bei \(x=-1\) unterhalb der x-Achse. Welche Aussage über \(f\) gilt dort?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f\) fällt bei \(x=-1\).</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f\) steigt bei \(x=-1\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Negatives Vorzeichen von \(f'\) als steigenden Verlauf gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(-1)\) ist negativ.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen der Ableitung auf den Funktionswert übertragen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f\) hat bei \(x=-1\) eine waagrechte Tangente.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Negative Ableitung mit einer Ableitung gleich null verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-03</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Der Graph von \(f'\) schneidet bei \(x=3\) die x-Achse. Was besitzt der Graph von \(f\) dort sicher?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>eine waagrechte Tangente</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>eine senkrechte Tangente</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Ableitung gleich null fälschlich als senkrechte Tangente gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>eine Nullstelle</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nullstelle von \(f'\) mit Nullstelle von \(f\) verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>die Steigung \(3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>x-Koordinate der Nullstelle als Steigungswert übernommen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>An welcher Stelle verläuft der Graph von \(f\) am steilsten?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>bei \(x=4\) mit \(f'(4)=-5\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>bei \(x=1\) mit \(f'(1)=3\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nur die größte positive Ableitung statt des größten Betrags gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>bei \(x=2\) mit \(f'(2)=-2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Negative Steigung mit kleinerem Betrag gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>bei \(x=0\) mit \(f'(0)=0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Waagrechte Tangente als besonders steil gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-05</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welche Aussage beschreibt \(f'(x)=0\) graphisch richtig?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Der Graph von \(f\) hat bei \(x\) eine waagrechte Tangente.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Der Graph von \(f\) schneidet bei \(x\) die x-Achse.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nullstelle der Ableitung mit Nullstelle der Funktion verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Der Graph von \(f\) hat bei \(x\) die Steigung \(1\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Ableitungswert null als Steigung eins gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Der Graph von \(f'\) hat bei \(x\) einen Extrempunkt.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nullstelle von \(f'\) ohne Grundlage als Extrempunkt von \(f'\) gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Der Graph von \(f\) steigt links von \(x_0\) und fällt rechts von \(x_0\). Wie wechselt das Vorzeichen von \(f'\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>von positiv nach negativ</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>von negativ nach positiv</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichenwechsel eines Tiefpunkts statt eines Hochpunkts gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>von positiv nach positiv</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Den Wechsel vom Steigen zum Fallen übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>von negativ nach negativ</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Steigen und Fallen beide als negative Ableitung gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-07</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Der Graph von \(f\) fällt links von \(x_0\) und steigt rechts von \(x_0\). Wie wechselt das Vorzeichen von \(f'\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>von negativ nach positiv</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>von positiv nach negativ</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichenwechsel eines Hochpunkts statt eines Tiefpunkts gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>von negativ nach negativ</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Den Wechsel vom Fallen zum Steigen übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>von positiv nach positiv</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Fallen und Steigen beide als positive Ableitung gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welche Information liefert die Angabe \(g(0)=1\) beim Identifizieren eines Funktionsgraphen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Der Graph von \(g\) schneidet die y-Achse bei \(1\).</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Der Graph von \(g\) schneidet die x-Achse bei \(1\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Funktionswert bei null als x-Achsenabschnitt gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Der Graph von \(g\) hat bei \(x=0\) die Steigung \(1\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Funktionswert mit Ableitungswert verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Der Graph von \(g'\) schneidet die y-Achse bei \(1\).</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Angabe über \(g\) ohne Ableiten auf \(g'\) übertragen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Der Graph einer ganzrationalen Funktion dritten Grades wird abgeleitet. Welche Graphenart hat die Ableitung?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>eine Parabel</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>eine Gerade</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Grad beim Ableiten um zwei statt um eins verringert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>eine Funktion dritten Grades</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Grad beim Ableiten unverändert gelassen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>eine Funktion vierten Grades</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Grad beim Ableiten erhöht</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Es gilt \(f'(a)=2\) und \(f'(b)=-4\). Wo verläuft der Graph von \(f\) steiler?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>bei \(b\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>bei \(a\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Positive Steigung ungeachtet ihres kleineren Betrags gewählt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>an beiden Stellen gleich steil</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Unterschiedliche Beträge der Ableitungswerte übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das hängt von \(f(a)\) und \(f(b)\) ab.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Steilheit von Funktionswerten statt vom Betrag der Ableitung abhängig gemacht</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__07</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-01</text>
+    </name>
+    <questiontext format="html">
       <text><![CDATA[<p>Wie lautet die notwendige Bedingung für eine Extremstelle \(x_0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
@@ -2745,7 +3280,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Was sind Lösungen der Gleichung \(f'(x)=0\) zunächst?</p>]]></text>
@@ -2798,7 +3333,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f''(x_0)>0\). Welche Art von Extrempunkt liegt vor?</p>]]></text>
@@ -2851,7 +3386,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f''(x_0)<0\). Welche Art von Extrempunkt liegt vor?</p>]]></text>
@@ -2904,7 +3439,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f'(x)=2x-4\). Welche Stelle erfüllt die notwendige Extremstellenbedingung?</p>]]></text>
@@ -2957,7 +3492,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für eine Kandidatenstelle \(x=1\) gilt \(f''(1)=-6\). Was folgt?</p>]]></text>
@@ -3010,7 +3545,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für eine Kandidatenstelle \(x=-2\) gilt \(f''(-2)=5\). Was folgt?</p>]]></text>
@@ -3063,7 +3598,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Die Extremstelle \(x_0\) und ihre Art sind bekannt. Wie erhältst du die y-Koordinate des Extrempunkts?</p>]]></text>
@@ -3116,7 +3651,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f(2)=3\), \(f'(2)=0\) und \(f''(2)<0\). Welcher Extrempunkt liegt vor?</p>]]></text>
@@ -3169,7 +3704,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__06-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>In welcher Reihenfolge bestimmst du einen einfachen Extrempunkt?</p>]]></text>
@@ -3222,12 +3757,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__07</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__08</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Aussage folgt auf einem Intervall aus \(f'(x)>0\)?</p>]]></text>
@@ -3280,7 +3815,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Aussage folgt auf einem Intervall aus \(f'(x)<0\)?</p>]]></text>
@@ -3333,7 +3868,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Stellen zerlegen die Zahlengerade für eine Monotonieuntersuchung in Prüfintervalle?</p>]]></text>
@@ -3386,7 +3921,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Die Nullstellen von \(f'\) sind \(x=-1\) und \(x=2\). Welches ist ein vollständiges Prüfintervall?</p>]]></text>
@@ -3439,7 +3974,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(x<0\) gilt \(f'(x)<0\), für \(x>0\) gilt \(f'(x)>0\). Wie verläuft \(f\)?</p>]]></text>
@@ -3492,7 +4027,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(x<3\) gilt \(f'(x)>0\), für \(x>3\) gilt \(f'(x)<0\). Wie verläuft \(f\)?</p>]]></text>
@@ -3545,7 +4080,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f'(x)=(x-1)(x+2)\). Welches Vorzeichen hat \(f'\) für \(x>1\)?</p>]]></text>
@@ -3598,7 +4133,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f'(x)=(x-1)(x+2)\). Welches Vorzeichen hat \(f'\) zwischen \(x=-2\) und \(x=1\)?</p>]]></text>
@@ -3651,7 +4186,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Ein Testwert liefert in einem Prüfintervall \(f'(x)=-7\). Welche Monotonie gilt dort?</p>]]></text>
@@ -3704,7 +4239,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Was folgt aus dem Vorzeichenmuster \(+|-|+\) von \(f'\) in drei aufeinanderfolgenden Intervallen?</p>]]></text>
@@ -3757,12 +4292,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__08</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__09</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f''(x_0)=0\). Welche Aussage ist richtig?</p>]]></text>
@@ -3815,7 +4350,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Was prüfst du bei \(f'(x_0)=0\) und \(f''(x_0)=0\) als Nächstes?</p>]]></text>
@@ -3868,7 +4403,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Links von \(x_0\) ist \(f'<0\), rechts von \(x_0\) ist \(f'>0\). Was liegt bei \(x_0\) vor?</p>]]></text>
@@ -3921,7 +4456,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Links von \(x_0\) ist \(f'>0\), rechts von \(x_0\) ist \(f'<0\). Was liegt bei \(x_0\) vor?</p>]]></text>
@@ -3974,7 +4509,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Links und rechts von \(x_0\) ist \(f'>0\), außerdem gilt \(f'(x_0)=0\). Was liegt im Spezialfall vor?</p>]]></text>
@@ -4027,7 +4562,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Links und rechts von \(x_0\) ist \(f'<0\), außerdem gilt \(f'(x_0)=0\). Was liegt im Spezialfall vor?</p>]]></text>
@@ -4080,7 +4615,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f'(x)=(x-1)^2\). Wie wechselt das Vorzeichen von \(f'\) bei \(x=1\)?</p>]]></text>
@@ -4133,7 +4668,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f'(x)=(x+2)^3\). Wie wechselt das Vorzeichen von \(f'\) bei \(x=-2\)?</p>]]></text>
@@ -4186,7 +4721,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(f'(x)=4(x+2)(x-1)^2\): Was geschieht mit dem Vorzeichen von \(f'\) bei \(x=1\)?</p>]]></text>
@@ -4239,7 +4774,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Bei \(x=1\) gilt \(f'(1)=f''(1)=0\), und \(f'\) ist auf beiden Seiten positiv. Wie verläuft \(f\) dort?</p>]]></text>
@@ -4292,12 +4827,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__09</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__10</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wie lautet die notwendige Bedingung für eine Wendestelle bei \(x_0\)?</p>]]></text>
@@ -4350,7 +4885,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Bedingung bestätigt in einem einfachen Fall den Wendestellenkandidaten \(x_0\)?</p>]]></text>
@@ -4403,7 +4938,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f^{\prime\prime}(x)=6x-12\). Welche Stelle erfüllt die notwendige Wendebedingung?</p>]]></text>
@@ -4456,7 +4991,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(1)=0\) und \(f^{\prime\prime\prime}(1)=-4\). Welche Aussage ist richtig?</p>]]></text>
@@ -4509,7 +5044,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Was bedeutet \(f^{\prime\prime\prime}(x_0)>0\) an einer bestätigten Wendestelle?</p>]]></text>
@@ -4562,7 +5097,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Was bedeutet \(f^{\prime\prime\prime}(x_0)<0\) an einer bestätigten Wendestelle?</p>]]></text>
@@ -4615,7 +5150,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Wendestelle \(x_0\) ist bestätigt. Wie erhältst du die y-Koordinate des Wendepunkts?</p>]]></text>
@@ -4668,7 +5203,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Wendestelle hat \(f(x)=x^3\)?</p>]]></text>
@@ -4721,7 +5256,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(0)=0\) und \(f^{\prime\prime\prime}(0)=0\). Was folgt aus diesem Test?</p>]]></text>
@@ -4774,7 +5309,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f^{\prime\prime}(x)=12x+6\). Welche Gleichung bestimmt den Wendestellenkandidaten?</p>]]></text>
@@ -4827,12 +5362,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__10</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__11</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Krümmung hat der Graph von \(f\), wenn \(f^{\prime\prime}(x)>0\) gilt?</p>]]></text>
@@ -4885,7 +5420,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Krümmung hat der Graph von \(f\), wenn \(f^{\prime\prime}(x)<0\) gilt?</p>]]></text>
@@ -4938,7 +5473,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wozu bestimmt man zuerst die Nullstellen von \(f^{\prime\prime}\)?</p>]]></text>
@@ -4991,7 +5526,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=2x\). Wo ist \(f\) linksgekrümmt?</p>]]></text>
@@ -5044,7 +5579,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=-3x\). Wo ist \(f\) rechtsgekrümmt?</p>]]></text>
@@ -5097,7 +5632,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=(x-1)(x+1)\). In welchem Intervall ist \(f\) rechtsgekrümmt?</p>]]></text>
@@ -5150,7 +5685,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Was prüft ein Testwert innerhalb eines Krümmungsintervalls?</p>]]></text>
@@ -5203,7 +5738,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=x-2\). Welche Aussage ist richtig?</p>]]></text>
@@ -5256,7 +5791,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt für alle \(x\): \(f^{\prime\prime}(x)=4\). Welche Aussage folgt?</p>]]></text>
@@ -5309,7 +5844,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__10-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welcher Schritt folgt direkt auf das Bestimmen der Nullstellen von \(f^{\prime\prime}\)?</p>]]></text>
@@ -5362,12 +5897,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__11</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__12</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x_0)=0\) und \(f^{\prime\prime\prime}(x_0)=0\). Was ist als Nächstes zu prüfen?</p>]]></text>
@@ -5420,7 +5955,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wann liegt im Spezialfall sicher eine Wendestelle bei \(x_0\) vor?</p>]]></text>
@@ -5473,7 +6008,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Links von \(x_0\) ist \(f^{\prime\prime}<0\), rechts davon \(f^{\prime\prime}>0\). Was folgt?</p>]]></text>
@@ -5526,7 +6061,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Auf beiden Seiten von \(x_0\) gilt \(f^{\prime\prime}>0\). Was folgt trotz \(f^{\prime\prime}(x_0)=0\)?</p>]]></text>
@@ -5579,7 +6114,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=(x-1)^2\). Ist \(x=1\) eine Wendestelle?</p>]]></text>
@@ -5632,7 +6167,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=x^3\). Ist \(x=0\) eine Wendestelle?</p>]]></text>
@@ -5685,7 +6220,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstelle eines Polynoms führt typischerweise zu keinem Vorzeichenwechsel?</p>]]></text>
@@ -5738,7 +6273,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstelle eines Polynoms führt typischerweise zu einem Vorzeichenwechsel?</p>]]></text>
@@ -5791,7 +6326,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x)=x^2(x-2)\). Welche Nullstelle ist eine Wendestelle?</p>]]></text>
@@ -5844,7 +6379,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Links von \(x_0\) gilt \(f^{\prime\prime}<0\), rechts davon ebenfalls. Wie ändert sich die Krümmung?</p>]]></text>
@@ -5897,12 +6432,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__12</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__13</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Stellen sind auf einem abgeschlossenen Intervall Kandidaten für globale Extremwerte von \(f\)?</p>]]></text>
@@ -5955,7 +6490,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Warum müssen Randpunkte eines abgeschlossenen Intervalls geprüft werden?</p>]]></text>
@@ -6008,7 +6543,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Größen werden zur Bestimmung globaler Extremwerte von \(f\) verglichen?</p>]]></text>
@@ -6061,7 +6596,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wo nimmt \(f(x)=x^2\) auf \([-1;2]\) sein globales Maximum an?</p>]]></text>
@@ -6114,7 +6649,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wo nimmt \(f(x)=-x^2\) auf \([-2;1]\) sein globales Minimum an?</p>]]></text>
@@ -6167,7 +6702,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f(x)=-x^2+2x+3\) auf \([-2;\infty)\). Welcher globale Extremwert existiert?</p>]]></text>
@@ -6220,7 +6755,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f(x)\to-\infty\) für \(x\to\infty\). Was folgt für ein globales Minimum?</p>]]></text>
@@ -6273,7 +6808,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche globalen Extrema besitzt \(f(x)=x^2\) auf \(\mathbb{R}\)?</p>]]></text>
@@ -6326,7 +6861,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche globalen Extrema besitzt \(f(x)=-x^2\) auf \(\mathbb{R}\)?</p>]]></text>
@@ -6379,7 +6914,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche globalen Extrema besitzt \(f(x)=x\) auf dem offenen Intervall \((0;1)\)?</p>]]></text>
@@ -6432,12 +6967,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__13</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__14</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Funktion wird untersucht, wenn die größte Steigung von \(f\) gesucht ist?</p>]]></text>
@@ -6490,7 +7025,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Gleichung liefert innere Kandidaten für globale Steigungsextrema?</p>]]></text>
@@ -6543,7 +7078,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche zusätzlichen Kandidaten sind auf \([a;b]\) für globale Steigungsextrema zu prüfen?</p>]]></text>
@@ -6596,7 +7131,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Werte werden am Ende für globale Steigungsextrema verglichen?</p>]]></text>
@@ -6649,7 +7184,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x)=3x^2-6x\) auf \([0;3]\). Wo ist die Steigung global maximal?</p>]]></text>
@@ -6702,7 +7237,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x)=3x^2-6x\) auf \([0;3]\). Wo ist die Steigung global minimal?</p>]]></text>
@@ -6755,7 +7290,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x)=2x+1\) auf \([0;2]\). Wo ist die Steigung global maximal?</p>]]></text>
@@ -6808,7 +7343,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x)=-x+4\) auf \([1;3]\). Wo ist die Steigung global minimal?</p>]]></text>
@@ -6861,7 +7396,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Im Inneren von \([a;b]\) hat \(f^{\prime\prime}\) keine Nullstelle. Wo können globale Steigungsextrema dennoch liegen?</p>]]></text>
@@ -6914,7 +7449,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt \(f'(x)=x^2\) auf \(\mathbb{R}\). Welche globalen Steigungsextrema besitzt \(f\)?</p>]]></text>
@@ -6967,12 +7502,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__14</text>
+      <text>$course$/analysis/differentialrechnung-ganzrationaler-funktionen/analysis__differentialrechnung-ganzrationaler-funktionen__15</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-01</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wie lautet der allgemeine Ansatz für eine ganzrationale Funktion dritten Grades?</p>]]></text>
@@ -7025,10 +7560,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-02</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lautet die erste Ableitung von \(f(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
+      <text><![CDATA[<p>Wie viele Bedingungen braucht man, um die Koeffizienten von \(f(x)=ax^4+bx^2+c\) zu bestimmen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -7052,33 +7587,33 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f'(x)=3ax^2+2bx+c\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(x)=3ax^2+2bx+d\)</p>]]></text>
+      <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitung von \(cx\) mit dem konstanten Term \(d\) verwechselt</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Koeffizienten des allgemeinen Ansatzes vierten Grades</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(x)=ax^2+bx+c\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponenten nicht als Faktoren übernommen</p>]]></text>
+        <text><![CDATA[<p>Grad als Anzahl genommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(x)=3ax^3+2bx^2+cx\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Exponenten beim Ableiten nicht verringert</p>]]></text>
+        <text><![CDATA[<p>Absolutglied nicht mitgezählt</p>]]></text>
       </feedback>
     </answer>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-03</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wie lautet die zweite Ableitung von \(f(x)=ax^3+bx^2+cx+d\)?</p>]]></text>
@@ -7131,7 +7666,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-04</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Der Punkt \(E(x_E\mid y_E)\) liegt auf dem Graphen von \(f\). Welche Gleichung folgt?</p>]]></text>
@@ -7184,7 +7719,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-05</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Ableitungsbedingung gehört zum Extrempunkt \(E(x_E\mid y_E)\)?</p>]]></text>
@@ -7237,10 +7772,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-06</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Punkt \(W(x_W\mid y_W)\) liegt auf dem Graphen von \(f\). Welche Gleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Der Graph einer ganzrationalen Funktion vierten Grades ist achsensymmetrisch zur y-Achse. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -7264,33 +7799,33 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x_W)=y_W\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^4+bx^2+c\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f'(x_W)=y_W\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^4+bx^3+cx\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Koordinate fälschlich als Steigung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Achsen- mit Punktsymmetrie verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(y_W)=x_W\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^4+bx^2+cx\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x- und y-Koordinate beim Einsetzen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Ungeraden Exponenten \(x^1\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f^{\prime\prime}(y_W)=x_W\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^3+bx\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koordinaten vertauscht und zusätzlich die zweite Ableitung verwendet</p>]]></text>
+        <text><![CDATA[<p>Grad nicht beachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-07</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche notwendige Bedingung gehört zum Wendepunkt \(W(x_W\mid y_W)\)?</p>]]></text>
@@ -7343,7 +7878,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-08</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(f(x)=ax^3+bx^2+cx+d\) gilt \(f(0)=3\). Was folgt direkt?</p>]]></text>
@@ -7396,10 +7931,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-09</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=ax^3+bx^2+cx+d\) gilt \(f'(0)=0\). Was folgt direkt?</p>]]></text>
+      <text><![CDATA[<p>Der Graph einer ganzrationalen Funktion dritten Grades ist punktsymmetrisch zum Ursprung. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -7423,33 +7958,33 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(c=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^3+bx\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(d=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^3+bx^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term der Funktion statt konstanten Term der ersten Ableitung gewählt</p>]]></text>
+        <text><![CDATA[<p>Punkt- mit Achsensymmetrie verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^3+bx+c\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kubischen Koeffizienten statt konstanten Term der ersten Ableitung gewählt</p>]]></text>
+        <text><![CDATA[<p>Absolutglied \(x^0\) hat geraden Exponenten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(b=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^3+bx^2+c\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadratischen Koeffizienten statt konstanten Term der ersten Ableitung gewählt</p>]]></text>
+        <text><![CDATA[<p>Gerade statt ungerade Exponenten gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__differentialrechnung-ganzrationaler-funktionen__14-10</text>
+      <text>analysis__differentialrechnung-ganzrationaler-funktionen__15-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(f(x)=ax^3+bx^2+cx+d\) gilt \(f^{\prime\prime}(1)=0\). Welche Gleichung folgt?</p>]]></text>

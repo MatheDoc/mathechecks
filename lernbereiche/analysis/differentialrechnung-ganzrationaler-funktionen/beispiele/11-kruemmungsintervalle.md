@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/10-kruemmungsintervalle.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/11-kruemmungsintervalle.html
 ---
 
 Bestimme die Krümmungsintervalle der Funktion $f(x)=x^3-3x^2+2$.

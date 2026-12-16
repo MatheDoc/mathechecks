@@ -1,6 +1,6 @@
 ﻿---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/08-extremstellen-monotonie-spezialfaelle.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/09-extremstellen-monotonie-spezialfaelle.html
 ---
 
 Untersuche die Funktion $f(x)=x^4-6x^2+8x$ auf Hochpunkt, Tiefpunkt, Sattelpunkt und Monotonie.

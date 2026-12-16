@@ -2209,25 +2209,29 @@
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
         "Nummer": 4,
         "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__04",
-        "Ich kann": "Zusammenhänge zwischen ganzrationalen Funktionen und ihren ersten Ableitungen graphisch deuten.",
-        "Sammlung": "graphische-deutung-ableitungen",
-        "Schlagwort": "Graphen deuten",
+        "Ich kann": "Gleichungen von Tangenten und Normalen an Graphen ganzrationaler Funktionen aufstellen.",
+        "Sammlung": "tangentengleichung",
+        "Schlagwort": "Tangente und Normale",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-04",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
+        "questionOrder": "fixed",
+        "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Nullstellen von $f'$",
-                "response": "Extrem- oder Sattelpunkte von $f$"
+                "cue": "1. Berührpunkt",
+                "response": "$y_0=f(x_0)$ berechnen"
             },
             {
-                "cue": "Vorzeichen von $f'$ positiv bzw. negativ",
-                "response": "Funktionsgraph steigt bzw. fällt"
+                "cue": "2. Tangentensteigung",
+                "response": "$m=f'(x_0)$ berechnen"
             },
             {
-                "cue": "Punkt auf Graph",
-                "response": "vorgegebener Funktionspunkt identifiziert ggf. einen Graphen"
+                "cue": "3. Gleichung",
+                "response": "$m$ und $P(x_0\\mid y_0)$ in $y=mx+b$ einsetzen, nach $b$ auflösen"
+            },
+            {
+                "cue": "Normale",
+                "response": "senkrecht zur Tangente, Steigung $-\\frac{1}{m}$ (für $m\\neq 0$)"
             }
         ]
     },
@@ -2269,12 +2273,40 @@
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
         "Nummer": 6,
         "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__06",
+        "Ich kann": "Zusammenhänge zwischen ganzrationalen Funktionen und ihren ersten Ableitungen graphisch deuten.",
+        "Sammlung": "graphische-deutung-ableitungen",
+        "Schlagwort": "Graphen deuten",
+        "Flashtyp": "einzeln",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-06",
+        "questionOrder": "shuffle",
+        "tippOrder": "shuffle",
+        "Tipps": [
+            {
+                "cue": "Nullstellen von $f'$",
+                "response": "Extrem- oder Sattelpunkte von $f$"
+            },
+            {
+                "cue": "Vorzeichen von $f'$ positiv bzw. negativ",
+                "response": "Funktionsgraph steigt bzw. fällt"
+            },
+            {
+                "cue": "Punkt auf Graph",
+                "response": "vorgegebener Funktionspunkt identifiziert ggf. einen Graphen"
+            }
+        ]
+    },
+    {
+        "Gebiet": "analysis",
+        "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
+        "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
+        "Nummer": 7,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__07",
         "video": "-ttbPZOyYdk",
         "Ich kann": "einfache Extrempunkte ganzrationaler Funktionen 2. und 3. Grades über notwendige und hinreichende Bedingung bestimmen.",
         "Sammlung": "extremstellen-bestimmen",
         "Schlagwort": "Einfache Extrempunkte",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-06",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-07",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
@@ -2296,13 +2328,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 7,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__07",
+        "Nummer": 8,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__08",
         "Ich kann": "Monotonieintervalle einfacher ganzrationaler Funktionen 2. und 3. Grades mithilfe der ersten Ableitung bestimmen.",
         "Sammlung": "monotonieintervalle",
         "Schlagwort": "Einfache Monotonie",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-07",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-08",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
@@ -2328,13 +2360,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 8,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__08",
+        "Nummer": 9,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__09",
         "Ich kann": "schwierige Fälle bei Extremstellen, Sattelstellen und Monotonie ganzrationaler Funktionen 3. und 4. Grades mithilfe der ersten Ableitung entscheiden.",
         "Sammlung": "extremstellen-monotonie-spezialfaelle",
         "Schlagwort": "Komplizierte Extremfälle",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-08",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-09",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
@@ -2360,13 +2392,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 9,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__09",
+        "Nummer": 10,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__10",
         "Ich kann": "einfache Wendestellen ganzrationaler Funktionen 3. und 4. Grades über notwendige und hinreichende Bedingung bestimmen.",
         "Sammlung": "wendestellen-bestimmen",
         "Schlagwort": "Einfache Wendestellen",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-09",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-10",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
@@ -2388,13 +2420,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 10,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__10",
+        "Nummer": 11,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__11",
         "Ich kann": "Krümmungsintervalle einfacher ganzrationaler Funktionen 3. und 4. Grades mithilfe der zweiten Ableitung bestimmen.",
         "Sammlung": "kruemmungsintervalle",
         "Schlagwort": "Einfache Krümmung",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-10",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-11",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
@@ -2420,13 +2452,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 11,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__11",
+        "Nummer": 12,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__12",
         "Ich kann": "schwierige Fälle bei Wendestellen und Krümmungsintervallen ganzrationaler Funktionen 4. und 5. Grades mithilfe der zweiten Ableitung entscheiden.",
         "Sammlung": "wendestellen-kruemmung-spezialfaelle",
         "Schlagwort": "Komplizierte Wendefälle",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-11",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-12",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
@@ -2452,13 +2484,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 12,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__12",
+        "Nummer": 13,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__13",
         "Ich kann": "globale Extremwerte ganzrationaler Funktionen auf Intervallen bestimmen.",
         "Sammlung": "globale-extrema",
         "Schlagwort": "Globale Extrema",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-12",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-13",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
@@ -2488,13 +2520,13 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 13,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__13",
+        "Nummer": 14,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__14",
         "Ich kann": "globale Extremwerte der Steigung ganzrationaler Funktionen auf Intervallen bestimmen.",
         "Sammlung": "globale-steigungsextrema",
         "Schlagwort": "Globale Steigungsextrema",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-13",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-14",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
@@ -2524,31 +2556,31 @@
         "Gebiet": "analysis",
         "Lernbereich": "differentialrechnung-ganzrationaler-funktionen",
         "LernbereichAnzeigename": "Differentialrechnung ganzrationaler Funktionen",
-        "Nummer": 14,
-        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__14",
-        "Ich kann": "kubische Funktionen aus Bedingungen an einem Extrempunkt und einem Wendepunkt aufstellen.",
+        "Nummer": 15,
+        "check_id": "analysis__differentialrechnung-ganzrationaler-funktionen__15",
+        "Ich kann": "ganzrationale Funktionen bis zum 5. Grad aus Bedingungen an Punkte, Steigungen, Extrem- und Wendepunkte aufstellen und dabei Symmetrie nutzen.",
         "Sammlung": "steckbrief-ganzrationale-funktionen",
-        "Schlagwort": "Steckbriefaufgaben kubisch",
+        "Schlagwort": "Steckbriefaufgaben",
         "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-14",
+        "skript_anchor": "check-analysis-differentialrechnung-ganzrationaler-funktionen-15",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "1. allgemeine Form notieren",
-                "response": "allgemeine Form: $f(x)=ax^3+bx^2+cx+d$"
+                "cue": "1. Ansatz",
+                "response": "allgemeine Form zum Grad, bei Symmetrie nur gerade bzw. nur ungerade Exponenten"
             },
             {
-                "cue": "2. Bedingungen als Gleichungen formulieren",
-                "response": "Extrempunkt $E(x_E\\mid y_E)$: $f(x_E)=y_E$ und $f'(x_E)=0$ bzw. Wendepunkt $W(x_W\\mid y_W)$: $f(x_W)=y_W$ und $f''(x_W)=0$"
+                "cue": "2. Bedingungen übersetzen",
+                "response": "Punkt: $f(x_P)=y_P$; Steigung: $f'(x_0)=m$; Extremstelle: $f'(x_E)=0$; Wendestelle: $f^{\\prime\\prime}(x_W)=0$"
             },
             {
                 "cue": "3. Gleichungssystem",
-                "response": "Lineares Gleichungssystem aufstellen"
+                "response": "so viele Gleichungen wie unbekannte Koeffizienten"
             },
             {
-                "cue": "4. Lösung",
-                "response": "Lineares Gleichungssystem mit Taschenrechner oder Gauß-Algorithmus lösen"
+                "cue": "4. Lösen",
+                "response": "Gleichungssystem lösen, Koeffizienten in den Ansatz einsetzen"
             }
         ]
     },

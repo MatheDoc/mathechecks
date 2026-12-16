@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from aufgaben.core.placeholders import mc, numerical_opt_analysis, numerical_opt_none
+from aufgaben.core.placeholders import mc, numerical_opt_analysis, numerical_opt_none, punkt_eingabe
 from aufgaben.core.models import Task
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
@@ -50,8 +50,8 @@ def _build_task(case: SimpleExtremMonotonicityCase) -> Task:
         fragen=[
             "die x-Werte $x_1$ und $x_2$, die die notwendige Bedingung für Extremstellen erfüllen.",
             "die Werte $f''(x_1)$ und $f''(x_2)$ für die Prüfung der hinreichenden Bedingung und folgere jeweils, ob dort ein Hochpunkt oder Tiefpunkt vorliegt.",
-            "den Hochpunkt von $f$.",
-            "den Tiefpunkt von $f$.",
+            "den Hochpunkt des Graphen von $f$.",
+            "den Tiefpunkt des Graphen von $f$.",
         ],
         antworten=[
             _x_slot_answer(case.candidate_xs, slot_count=2),
@@ -113,9 +113,4 @@ def _point_slot_answer(point: tuple[float, float] | None, *, prefix: str) -> str
         x_placeholder = numerical_opt_analysis(point[0])
         y_placeholder = numerical_opt_analysis(point[1])
 
-    return " ".join(
-        [
-            f"$x_{prefix}=${x_placeholder}",
-            f"$\\quad y_{prefix}=${y_placeholder}",
-        ]
-    )
+    return punkt_eingabe(prefix, x_placeholder, y_placeholder)

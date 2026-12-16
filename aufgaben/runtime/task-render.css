@@ -694,6 +694,25 @@ html.light .check-card__runtime-task {
     cursor: pointer;
 }
 
+/* Eingabegruppe (Punkt, Intervall): ein Häkchen rechts neben der Klammer statt je Feld
+   (task-render.js, verbindeEingabeGruppe) */
+.check-card__runtime-task .eingabe-gruppe .answer-numopt-label {
+    display: none;
+}
+
+.check-card__runtime-task .eingabe-gruppe__none {
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.check-card__runtime-task .eingabe-gruppe:has(.answer-numopt-group.is-incorrect) + .eingabe-gruppe__none {
+    color: var(--feld-falsch);
+}
+
+.check-card__runtime-task .eingabe-gruppe:has(.answer-numopt-group.is-correct):not(:has(.answer-numopt-group:not(.is-correct))) + .eingabe-gruppe__none {
+    color: var(--feld-richtig);
+}
+
 .check-card__runtime-task .answer-numopt-input:disabled {
     opacity: .45;
 }

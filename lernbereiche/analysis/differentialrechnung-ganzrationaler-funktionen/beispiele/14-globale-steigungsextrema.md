@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/13-globale-steigungsextrema.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/14-globale-steigungsextrema.html
 ---
 
 Bestimme die Stellen maximaler und minimaler Steigung der Funktion $f(x)=x^3-3x^2+1$ auf dem Intervall $D=[0;3]$.

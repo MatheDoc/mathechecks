@@ -1,6 +1,6 @@
-import { initTrainingModule } from "./modules/training.js?v=20261215-zahlformat";
+import { initTrainingModule } from "./modules/training.js?v=20261216-gruppe";
 import { initRecallModule } from "./modules/recall.js?v=20261215-start";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261215-zahlformat";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261216-gruppe";
 import { initTestModule } from "./modules/test.js?v=20261215-start";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261215-zahlformat";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";

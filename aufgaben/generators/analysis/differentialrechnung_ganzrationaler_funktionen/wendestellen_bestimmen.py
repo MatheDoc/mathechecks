@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import mc, numerical_opt_analysis, numerical_opt_none
+from aufgaben.core.placeholders import mc, numerical_opt_analysis, numerical_opt_none, punkt_eingabe
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen.extrem_monotonie_shared import (
     SimpleInflectionCurvatureCase,
@@ -122,9 +122,4 @@ def _point_for_slope_kind_answer(case: SimpleInflectionCurvatureCase, *, maximal
         y_placeholder = numerical_opt_analysis(point[1])
 
     label = r"W_{\max}" if maximal else r"W_{\min}"
-    return " ".join(
-        [
-            f"$x_{{{label}}}=${x_placeholder}",
-            f"$\\quad y_{{{label}}}=${y_placeholder}",
-        ]
-    )
+    return punkt_eingabe(label, x_placeholder, y_placeholder)

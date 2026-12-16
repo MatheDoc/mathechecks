@@ -419,6 +419,12 @@ export function answerPartSolutions(answerText) {
     });
 }
 
+// „existiert nicht“-Häkchen eines Felds. In einer Eingabegruppe (Punkt, Intervall; eingabe_gruppe im
+// Generator) teilen sich alle Felder ein Häkchen rechts neben der Gruppe (task-render.js, verbindeEingabeGruppe).
+export function noneCheckboxOf(control) {
+    return control?._gruppenNone || control?.querySelector?.(".answer-numopt-none") || null;
+}
+
 export function evaluateAnswerFields(answerText, answerPreviewNode) {
     const specs = getPlaceholderSpecs(answerText);
     const controls = Array.from(
@@ -430,7 +436,7 @@ export function evaluateAnswerFields(answerText, answerPreviewNode) {
 
         if (spec.kind === "NUMERICAL_OPT") {
             const inputField = control?.querySelector?.(".answer-numopt-input");
-            const noneCheckbox = control?.querySelector?.(".answer-numopt-none");
+            const noneCheckbox = noneCheckboxOf(control);
             const value = inputField ? inputField.value : "";
             const noneChecked = noneCheckbox ? noneCheckbox.checked : false;
             const result = evaluateNumericalOpt(spec.raw, value, noneChecked);
@@ -444,7 +450,7 @@ export function evaluateAnswerFields(answerText, answerPreviewNode) {
 
         if (spec.kind === "INTERVAL_BOUND") {
             const inputField = control?.querySelector?.(".answer-numopt-input");
-            const noneCheckbox = control?.querySelector?.(".answer-numopt-none");
+            const noneCheckbox = noneCheckboxOf(control);
             const value = inputField ? inputField.value : "";
             const noneChecked = noneCheckbox ? noneCheckbox.checked : false;
             const result = evaluateIntervalBound(spec.raw, value, noneChecked);

@@ -15,34 +15,34 @@ from aufgaben.generators.analysis.differentialrechnung_ganzrationaler_funktionen
 )
 
 
-_ROOT_VALUES = tuple(value / 10.0 for value in range(-90, 91))
+_ROOT_VALUES = tuple(float(value) for value in range(-4, 5))
 _QUADRATIC_DERIVATIVE_SLOPES = (-2.0, -1.5, -1.0, -0.5, 0.5, 1.0, 1.5, 2.0)
 _CUBIC_DERIVATIVE_SCALES = (-3.0, -1.5, 1.5, 3.0)
-_SPECIAL_CUBIC_DOUBLE_ROOT_VALUES = tuple(value / 10.0 for value in range(-45, 46))
-_SPECIAL_QUARTIC_TRIPLE_ROOT_VALUES = tuple(value / 2.0 for value in range(-6, 7))
-_SPECIAL_QUARTIC_MIXED_DOUBLE_ROOT_VALUES = tuple(value / 10.0 for value in range(-20, 21))
-_SPECIAL_QUARTIC_MIXED_SIMPLE_ROOT_VALUES = tuple(float(value) for value in range(-5, 6))
+_SPECIAL_CUBIC_DOUBLE_ROOT_VALUES = tuple(float(value) for value in range(-3, 4))
+_SPECIAL_QUARTIC_TRIPLE_ROOT_VALUES = tuple(float(value) for value in range(-3, 4))
+_SPECIAL_QUARTIC_MIXED_DOUBLE_ROOT_VALUES = tuple(float(value) for value in range(-2, 3))
+_SPECIAL_QUARTIC_MIXED_SIMPLE_ROOT_VALUES = tuple(float(value) for value in range(-3, 4))
 _SPECIAL_CUBIC_DOUBLE_SCALES = (-6.0, -3.0, 3.0, 6.0)
 _SPECIAL_QUARTIC_TRIPLE_SCALES = (-4.0, 4.0)
 _SPECIAL_QUARTIC_MIXED_SCALES = (-6.0, 6.0)
-_INFLECTION_ROOT_VALUES = tuple(value / 10.0 for value in range(-70, 71))
+_INFLECTION_ROOT_VALUES = tuple(float(value) for value in range(-3, 4))
 _LINEAR_SECOND_DERIVATIVE_SLOPES = (-6.0, -3.0, -1.5, 1.5, 3.0, 6.0)
 _QUADRATIC_SECOND_DERIVATIVE_SCALES = (-6.0, -3.0, 3.0, 6.0)
-_SPECIAL_QUARTIC_DOUBLE_ROOT_VALUES = tuple(value / 10.0 for value in range(-40, 41))
-_SPECIAL_QUINTIC_TRIPLE_ROOT_VALUES = tuple(value / 2.0 for value in range(-5, 6))
-_SPECIAL_QUINTIC_MIXED_DOUBLE_ROOT_VALUES = tuple(value / 10.0 for value in range(-30, 31))
-_SPECIAL_QUINTIC_MIXED_SIMPLE_ROOT_VALUES = tuple(float(value) for value in range(-5, 6))
+_SPECIAL_QUARTIC_DOUBLE_ROOT_VALUES = tuple(float(value) for value in range(-2, 3))
+_SPECIAL_QUINTIC_TRIPLE_ROOT_VALUES = tuple(float(value) for value in range(-2, 3))
+_SPECIAL_QUINTIC_MIXED_DOUBLE_ROOT_VALUES = tuple(float(value) for value in range(-2, 3))
+_SPECIAL_QUINTIC_MIXED_SIMPLE_ROOT_VALUES = tuple(float(value) for value in range(-3, 4))
 _SPECIAL_QUARTIC_DOUBLE_SCALES = (-12.0, -6.0, 6.0, 12.0)
 _SPECIAL_QUINTIC_TRIPLE_SCALES = (-10.0, -5.0, 5.0, 10.0)
-_SPECIAL_QUINTIC_MIXED_SCALES = (-10.0, -5.0, 5.0, 10.0)
+_SPECIAL_QUINTIC_MIXED_SCALES = (-12.0, -6.0, 6.0, 12.0)
 _FIRST_DERIVATIVE_SHIFTS = tuple(float(value) for value in range(-6, 7))
 _Y_SHIFTS = tuple(float(value) for value in range(-6, 7))
-_CLEANUP_MULTIPLIERS = (1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 15.0, 20.0)
+_CLEANUP_MULTIPLIERS = (1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 10.0)
 _MIN_ROOT_GAP = 1.5
-_MAX_FUNCTION_ABS = 500.0
+_MAX_FUNCTION_ABS = 400.0
 _MAX_DERIVATIVE_ABS = 300.0
-_MAX_FUNCTION_COEFF_ABS = 120.0
-_MAX_DERIVATIVE_COEFF_ABS = 120.0
+_MAX_FUNCTION_COEFF_ABS = 40.0
+_MAX_DERIVATIVE_COEFF_ABS = 80.0
 
 
 @dataclass(frozen=True)
@@ -185,7 +185,7 @@ def _sample_quadratic_case(rng: random.Random) -> SimpleExtremMonotonicityCase:
                 function_case,
                 derivative_case,
                 (root,),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -235,7 +235,7 @@ def _sample_cubic_case(rng: random.Random) -> SimpleExtremMonotonicityCase:
                 function_case,
                 derivative_case,
                 (left_root, right_root),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -290,7 +290,7 @@ def _sample_special_cubic_saddle_case(rng: random.Random) -> SimpleExtremMonoton
                 function_case,
                 derivative_case,
                 (root,),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -321,7 +321,7 @@ def _sample_special_quartic_triple_case(rng: random.Random) -> SimpleExtremMonot
                 function_case,
                 derivative_case,
                 (root,),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -359,7 +359,7 @@ def _sample_special_quartic_mixed_case(rng: random.Random) -> SimpleExtremMonoto
                 function_case,
                 derivative_case,
                 tuple(sorted((double_root, simple_root))),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -390,7 +390,7 @@ def _sample_cubic_inflection_case(rng: random.Random) -> SimpleInflectionCurvatu
                 function_case,
                 second_derivative_case,
                 (root,),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -439,7 +439,7 @@ def _sample_quartic_inflection_case(rng: random.Random) -> SimpleInflectionCurva
                 function_case,
                 second_derivative_case,
                 (left_root, right_root),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -490,7 +490,7 @@ def _sample_special_quartic_flat_case(rng: random.Random) -> SimpleInflectionCur
                 function_case,
                 second_derivative_case,
                 (root,),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -526,7 +526,7 @@ def _sample_special_quintic_triple_case(rng: random.Random) -> SimpleInflectionC
                 function_case,
                 second_derivative_case,
                 (root,),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue
@@ -569,7 +569,7 @@ def _sample_special_quintic_mixed_case(rng: random.Random) -> SimpleInflectionCu
                 function_case,
                 second_derivative_case,
                 tuple(sorted((double_root, simple_root))),
-                preferred_decimal_targets=(1, 2),
+                preferred_decimal_targets=(0, 1),
             )
         except ValueError:
             continue

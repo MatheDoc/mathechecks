@@ -1,6 +1,6 @@
 ﻿---
 layout: null
-permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/04-graphische-deutung-ableitungen.html
+permalink: /lernbereiche/analysis/differentialrechnung-ganzrationaler-funktionen/beispiele/06-graphische-deutung-ableitungen.html
 ---
 
 Die fünf Graphen $a$ bis $e$ zeigen die Funktionen $f$, $f'$, $g$, $g'$ sowie einen zusätzlichen Störgraphen. Zusätzlich ist bekannt: $g(0)=1$.
