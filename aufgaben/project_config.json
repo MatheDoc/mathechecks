@@ -49,24 +49,13 @@
             ]
         },
         {
-            "generator": "analysis.lineare_funktionen.punktprobe",
+            "generator": "analysis.lineare_funktionen.funktionswerte_punktprobe",
             "seed": 2004,
             "targets": [
                 {
                     "gebiet": "analysis",
                     "lernbereich": "lineare-funktionen",
-                    "sammlung": "punktprobe"
-                }
-            ]
-        },
-        {
-            "generator": "analysis.lineare_funktionen.funktionswerte_umkehrwerte",
-            "seed": 2005,
-            "targets": [
-                {
-                    "gebiet": "analysis",
-                    "lernbereich": "lineare-funktionen",
-                    "sammlung": "funktionswerte-umkehrwerte"
+                    "sammlung": "funktionswerte-punktprobe"
                 }
             ]
         },

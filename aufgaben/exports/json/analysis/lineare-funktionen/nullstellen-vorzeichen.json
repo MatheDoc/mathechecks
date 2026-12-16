@@ -1,262 +1,302 @@
 [
   {
-    "einleitung": "Gegeben:$$ f(x)=-3x-9 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=x+4 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
-    ],
-    "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=-3,00:0,01}",
-      "{1:MC:~=positiv~negativ}",
-      "{1:MC:~positiv~=negativ}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=-x+5 $$",
-    "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
-    ],
-    "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=5,00:0,01}",
-      "{1:MC:~=positiv~negativ}",
-      "{1:MC:~positiv~=negativ}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=x+4 $$",
-    "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=-4,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=4,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-x+8 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-x+8 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=8,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=8,00:0,01}$ \\big) $</span>",
       "{1:MC:~=positiv~negativ}",
       "{1:MC:~positiv~=negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=3{,}5x+14 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=3{,}5x+14 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=-4,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=14,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-3x-12 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=2x+2 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
-    ],
-    "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=-4,00:0,01}",
-      "{1:MC:~=positiv~negativ}",
-      "{1:MC:~positiv~=negativ}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=2x+2 $$",
-    "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=-1,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=2,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=x-3 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=x-3 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=3,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-3,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-2x-10 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-2x-9 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=-5,00:0,01}",
+      "$ x_0 = ${1:NUMERICAL:=-4,50:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-9,00:0,01}$ \\big) $</span>",
       "{1:MC:~=positiv~negativ}",
       "{1:MC:~positiv~=negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=3x-12 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=3x-12 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=4,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-12,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-x-7 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-x-7 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=-7,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-7,00:0,01}$ \\big) $</span>",
       "{1:MC:~=positiv~negativ}",
       "{1:MC:~positiv~=negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-2{,}5x+15 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-x+7 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
-    ],
-    "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=6,00:0,01}",
-      "{1:MC:~=positiv~negativ}",
-      "{1:MC:~positiv~=negativ}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=-1{,}5x+12 $$",
-    "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
-    ],
-    "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=8,00:0,01}",
-      "{1:MC:~=positiv~negativ}",
-      "{1:MC:~positiv~=negativ}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=-x+7 $$",
-    "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=7,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=7,00:0,01}$ \\big) $</span>",
       "{1:MC:~=positiv~negativ}",
       "{1:MC:~positiv~=negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-3x+15 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-3x+15 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=5,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=15,00:0,01}$ \\big) $</span>",
       "{1:MC:~=positiv~negativ}",
       "{1:MC:~positiv~=negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=x-4 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=x-4 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=4,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-4,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-x-6 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=2x-2 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
-    ],
-    "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=-6,00:0,01}",
-      "{1:MC:~=positiv~negativ}",
-      "{1:MC:~positiv~=negativ}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=2x-2 $$",
-    "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
       "$ x_0 = ${1:NUMERICAL:=1,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-2,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-x-8 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=2x-11 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=-8,00:0,01}",
+      "$ x_0 = ${1:NUMERICAL:=5,50:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-11,00:0,01}$ \\big) $</span>",
+      "{1:MC:~positiv~=negativ}",
+      "{1:MC:~=positiv~negativ}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=x-9 $$",
+    "fragen": [
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
+    ],
+    "antworten": [
+      "$ x_0 = ${1:NUMERICAL:=9,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-9,00:0,01}$ \\big) $</span>",
+      "{1:MC:~positiv~=negativ}",
+      "{1:MC:~=positiv~negativ}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=2x+13 $$",
+    "fragen": [
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
+    ],
+    "antworten": [
+      "$ x_0 = ${1:NUMERICAL:=-6,50:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=13,00:0,01}$ \\big) $</span>",
+      "{1:MC:~positiv~=negativ}",
+      "{1:MC:~=positiv~negativ}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=2{,}5x-15 $$",
+    "fragen": [
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
+    ],
+    "antworten": [
+      "$ x_0 = ${1:NUMERICAL:=6,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-15,00:0,01}$ \\big) $</span>",
+      "{1:MC:~positiv~=negativ}",
+      "{1:MC:~=positiv~negativ}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-x+4 $$",
+    "fragen": [
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
+    ],
+    "antworten": [
+      "$ x_0 = ${1:NUMERICAL:=4,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=4,00:0,01}$ \\big) $</span>",
       "{1:MC:~=positiv~negativ}",
       "{1:MC:~positiv~=negativ}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=2x-12 $$",
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-1{,}5x-3 $$",
     "fragen": [
-      "Nullstelle $ x_0 = $",
-      "$ f(x) $ ist links der Nullstelle …",
-      "$ f(x) $ ist rechts der Nullstelle …"
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
     ],
     "antworten": [
-      "$ x_0 = ${1:NUMERICAL:=6,00:0,01}",
+      "$ x_0 = ${1:NUMERICAL:=-2,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-3,00:0,01}$ \\big) $</span>",
+      "{1:MC:~=positiv~negativ}",
+      "{1:MC:~positiv~=negativ}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=2x+15 $$",
+    "fragen": [
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
+    ],
+    "antworten": [
+      "$ x_0 = ${1:NUMERICAL:=-7,50:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=15,00:0,01}$ \\big) $</span>",
       "{1:MC:~positiv~=negativ}",
       "{1:MC:~=positiv~negativ}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die lineare Funktion $ f $ mit$$ f(x)=-3x+12 $$",
+    "fragen": [
+      "Berechne die Nullstelle.",
+      "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+      "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+      "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat."
+    ],
+    "antworten": [
+      "$ x_0 = ${1:NUMERICAL:=4,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S_y\\big( ${1:NUMERICAL:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=12,00:0,01}$ \\big) $</span>",
+      "{1:MC:~=positiv~negativ}",
+      "{1:MC:~positiv~=negativ}"
     ]
   }
 ]

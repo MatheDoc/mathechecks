@@ -1,7 +1,7 @@
-"""Generatoren für Checks 09-10 (Sachsituationen).
+"""Generatoren für Checks 08-09 (Sachsituationen).
 
-09  Sachsituation - eine Funktion  (sachsituation-eine-funktion)
-10  Sachsituation - Vergleich      (sachsituation-vergleich)
+08  Sachsituation - eine Funktion  (sachsituation-eine-funktion)
+09  Sachsituation - Vergleich      (sachsituation-vergleich)
 """
 
 from __future__ import annotations
@@ -131,7 +131,7 @@ def _model_answer(fn: str, var: str, m: float, b: float) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Szenario-Vorlagen - eine Funktion (Check 09)
+# Szenario-Vorlagen - eine Funktion (Check 08)
 # ---------------------------------------------------------------------------
 
 _SZENARIEN_EINZELN: list[dict] = [
@@ -652,7 +652,7 @@ _SZENARIEN_EINZELN: list[dict] = [
 
 
 # ---------------------------------------------------------------------------
-# Szenario-Vorlagen - Vergleich (Check 10)
+# Szenario-Vorlagen - Vergleich (Check 09)
 # ---------------------------------------------------------------------------
 
 _SZENARIEN_VERGLEICH: list[dict] = [
@@ -1080,11 +1080,11 @@ _SZENARIEN_VERGLEICH: list[dict] = [
 
 
 # ===================================================================
-# Check 09 - Sachsituation (eine Funktion)
+# Check 08 - Sachsituation (eine Funktion)
 # ===================================================================
 
 class SachsituationEineFunktionGenerator(TaskGenerator):
-    """Sachsituation modellieren und auswerten (inkl. Umkehrwert)."""
+    """Sachsituation modellieren und auswerten (Funktionswert, Stelle, ggf. Nullstelle)."""
 
     generator_key = "analysis.lineare_funktionen.sachsituation_eine_funktion"
 
@@ -1104,10 +1104,10 @@ class SachsituationEineFunktionGenerator(TaskGenerator):
             var = sz["var"]
             fn = sz["func_name"]
 
-            # Funktionsgleichung immer aus zwei kontextbezogenen Punkten
-            # aufstellen (keine explizite Nennung von Steigung/y-Achsenabschnitt).
+            # Zwei Einstiege im Wechsel: zwei kontextbezogene Wertepaare oder
+            # Startwert und Änderungsrate im Text (Szenarien ohne "punkte" nur so).
             points = None
-            if "punkte" in sz:
+            if "punkte" in sz and len(tasks) % 2 == 0:
                 points = _choose_two_points(rng, sz["x_choices"], m, b, y_min, y_max)
 
             used_x: set[float] = set()
@@ -1194,11 +1194,11 @@ class SachsituationEineFunktionGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 10 - Sachsituation Vergleich (Break-Even)
+# Check 09 - Sachsituation Vergleich (Stelle gleicher Werte)
 # ===================================================================
 
 class SachsituationVergleichGenerator(TaskGenerator):
-    """Zwei Modelle vergleichen, Break-Even-Punkt bestimmen."""
+    """Zwei Modelle vergleichen, Stelle gleicher Werte bestimmen."""
 
     generator_key = "analysis.lineare_funktionen.sachsituation_vergleich"
 

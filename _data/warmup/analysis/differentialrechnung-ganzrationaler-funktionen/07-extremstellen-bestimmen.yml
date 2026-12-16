@@ -1,0 +1,115 @@
+# Warm-Up zu Check 07 „Einfache Extrempunkte“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__07
+abschluss: '<p>Im Training gehst du dieselben drei Schritte: $f''(x)=0$ lösen, mit $f^{\prime\prime}$ die Art bestimmen, $y$-Werte mit $f$ berechnen. Fehlt ein Hoch- oder Tiefpunkt, wählst du „keine Lösung“.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Waagrecht und gekrümmt'
+    text: '<p>Der Graph zeigt</p>$$f(x)=-x^3+3x+2$$<p>mit einem Tiefpunkt und einem Hochpunkt.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-x^3+3*x+2', name: 'f(x)' }
+        - { term: '4', name: 'Tangente in H', xmin: 0.2, xmax: 1.8, dash: 'dash' }
+      xMin: -2.5
+      xMax: 2.5
+      yMin: -2
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: t, x: -1, y: 0, label: 'T(−1|0)', ax: -30, ay: 30 }
+        - { id: h, x: 1, y: 4, label: 'H(1|4)', ax: 40, ay: -25 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was haben H und T gemeinsam?'
+        text: '<p>In beiden Punkten verläuft der Graph <strong>waagrecht</strong>, die Steigung ist $0$. Rechnerisch beginnt man deshalb mit der <strong>notwendigen Bedingung</strong> $f''(x)=0$.</p><p>Die Lösungen sind nur <strong>Kandidaten</strong>: Auch ein Sattelpunkt hat eine waagrechte Tangente.</p>'
+        zeige: { punkte: [t, h] }
+      - typ: aufdecken
+        knopf: 'Hoch oder tief?'
+        text: '<p>Die Krümmung entscheidet (<strong>hinreichende Bedingung</strong>):</p><ul><li>Am Hochpunkt ist der Graph rechtsgekrümmt: $f^{\prime\prime}(x)&lt;0$.</li><li>Am Tiefpunkt ist er linksgekrümmt: $f^{\prime\prime}(x)&gt;0$.</li></ul><p>Den $y$-Wert liefert zum Schluss $f$ selbst.</p><p><strong>Merke:</strong> $f''(x)=0$ → $f^{\prime\prime}$ prüfen → $y=f(x)$.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Drei Schritte'
+    text: '<p>Gesucht sind Hoch- und Tiefpunkt von</p>$$f(x)=x^3-3x+1.$$'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> notwendige Bedingung $f''(x)=0$.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}f''(x)&=3x^2-3=0\\ x^2&=1\end{align*}$$<p>Kandidaten: $x=-1$ und $x=1$.</p>'
+      - typ: auswahl
+        frage: '<strong>Schritt 2:</strong> Mit $f^{\prime\prime}(x)=6x$ ist $f^{\prime\prime}(-1)=-6$. Was liegt bei $x=-1$ vor?'
+        optionen:
+          - 'ein Hochpunkt'
+          - 'ein Tiefpunkt'
+        korrekt: 0
+        mischen: false
+        hinweis: '$f^{\prime\prime}&lt;0$ heißt rechtsgekrümmt.'
+        danach: '<p>Entsprechend $f^{\prime\prime}(1)=6&gt;0$: Tiefpunkt bei $x=1$.</p>'
+      - typ: eingabe
+        frage: '<strong>Schritt 3:</strong> $y$-Werte mit $f$ berechnen. Wie groß ist $f(-1)$?'
+        felder:
+          - { label: '$f(-1)=$', loesung: 3 }
+        hinweis: '$(-1)^3-3\cdot(-1)+1=-1+3+1$.'
+        danach: '<p>Mit $f(1)=-1$ ergibt sich $H(-1\mid 3)$ und $T(1\mid -1)$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=2x^3-3x^2-12x+5$$<p>mit $f''(x)=6x^2-6x-12$ und $f^{\prime\prime}(x)=12x-6$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Löse $f''(x)=0$.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }
+          - { loesung: 2 }
+        hinweis: 'Teile durch $6$: $x^2-x-2=0$. Dann $pq$-Formel.'
+      - typ: eingabe
+        frage: 'Berechne $f^{\prime\prime}(x_1)$ und $f^{\prime\prime}(x_2)$.'
+        layout: zeile
+        felder:
+          - { label: '$f^{\prime\prime}(-1)=$', loesung: -18, einheit: '$\quad f^{\prime\prime}(2)=$' }
+          - { loesung: 18 }
+        hinweis: '$12\cdot(-1)-6$ und $12\cdot 2-6$.'
+      - typ: zuordnen
+        frage: 'Was folgt daraus?'
+        titel_links: 'Prüfung'
+        titel_rechts: 'Art'
+        paare:
+          - { links: '$f^{\prime\prime}(-1)=-18$', rechts: 'Hochpunkt' }
+          - { links: '$f^{\prime\prime}(2)=18$', rechts: 'Tiefpunkt' }
+        hilfe: 'Tippe erst links, dann rechts.'
+      - typ: eingabe
+        frage: 'Berechne die $y$-Werte.'
+        layout: zeile
+        felder:
+          - { label: '$H(-1\mid$', loesung: 12, einheit: '$)\quad T(2\mid$' }
+          - { loesung: -15, einheit: '$)$' }
+        hinweis: 'Setze in $f$ ein: $f(-1)=-2-3+12+5$.'
+
+  - phase: mitmachen
+    titel: 'Eine Parabel'
+    text: '<p>Gegeben ist</p>$$f(x)=-x^2+6x-5.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Ohne Vorgabe: Bestimme den Extrempunkt.'
+        layout: zeile
+        felder:
+          - { label: '$E\big($', loesung: 3, einheit: '$\,\big|\,$' }
+          - { loesung: 4, einheit: '$\big)$' }
+        hinweis: '$f''(x)=-2x+6=0$, dann $f(3)$ berechnen.'
+      - typ: auswahl
+        frage: 'Mit $f^{\prime\prime}(x)=-2$ ist der Extrempunkt ein Hochpunkt. Was gilt für den Tiefpunkt?'
+        optionen:
+          - 'Es gibt keinen.'
+          - 'Er liegt bei $x=-3$.'
+          - 'Er liegt bei $x=0$.'
+        korrekt: 0
+        hinweis: '$f''(x)=0$ hat nur eine Lösung.'
+        danach: '<p>Eine quadratische Funktion hat genau einen Extrempunkt, ihren Scheitelpunkt. Im Training wählst du beim Tiefpunkt „keine Lösung“.</p>'

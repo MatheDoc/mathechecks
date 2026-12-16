@@ -41,15 +41,17 @@ def fmt_int_or_frac(value: float) -> str:
 SLOPES = [v / 2 for v in range(-8, 9) if v != 0]
 # y-Achsenabschnitte: ganzzahlig
 INTERCEPTS = list(range(-6, 7))
+# Ableseaufgaben: zusätzlich Viertel-Steigungen, die ein Steigungsdreieck mit Δx = 4 verlangen
+SLOPES_GRAPH = SLOPES + [-1.25, -0.75, -0.25, 0.25, 0.75, 1.25]
 
 
-def sample_linear(rng: random.Random) -> tuple[float, float]:
+def sample_linear(rng: random.Random, slopes: list[float] | None = None) -> tuple[float, float]:
     """Zufällige Steigung und y-Achsenabschnitt.
 
     Stellt sicher, dass Nullstelle und y-Abschnitt im Bereich [-8, 8] liegen.
     """
     while True:
-        m = rng.choice(SLOPES)
+        m = rng.choice(slopes or SLOPES)
         b = rng.choice(INTERCEPTS)
         # Nullstelle x0 = -b/m muss im Sichtbereich liegen
         x0 = -b / m
@@ -59,11 +61,10 @@ def sample_linear(rng: random.Random) -> tuple[float, float]:
 
 
 def sample_linear_nice_null(rng: random.Random) -> tuple[float, float]:
-    """Lineare Funktion mit ganzzahliger Nullstelle (≠ 0)."""
+    """Lineare Funktion mit ganz- oder halbzahliger Nullstelle (≠ 0) und ganzzahligem b."""
     while True:
         m = rng.choice(SLOPES)
-        # Nullstelle x0 = -b/m soll ganzzahlig sein
-        x0 = rng.choice([v for v in range(-10, 11) if v != 0])
+        x0 = rng.choice([v / 2 for v in range(-20, 21) if v != 0])
         b = -m * x0
         if b == int(b) and abs(b) <= 15:
             return m, float(int(b))
@@ -72,14 +73,14 @@ def sample_linear_nice_null(rng: random.Random) -> tuple[float, float]:
 def sample_two_linear_intersecting(
     rng: random.Random,
 ) -> tuple[float, float, float, float]:
-    """Zwei lineare Funktionen mit ganzzahligem Schnittpunkt."""
+    """Zwei lineare Funktionen, Schnittpunkt mit ganz- oder halbzahligen Koordinaten."""
     while True:
         m1 = rng.choice(SLOPES)
         m2 = rng.choice(SLOPES)
         if m1 == m2:
             continue
-        x_s = rng.randint(-8, 8)
-        y_s = rng.randint(-8, 8)
+        x_s = rng.randint(-16, 16) / 2
+        y_s = rng.randint(-16, 16) / 2
         b1 = y_s - m1 * x_s
         b2 = y_s - m2 * x_s
         if b1 != int(b1) or b2 != int(b2):

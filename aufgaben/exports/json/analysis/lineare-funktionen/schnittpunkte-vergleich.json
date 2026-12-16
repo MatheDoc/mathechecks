@@ -1,262 +1,254 @@
 [
   {
-    "einleitung": "Gegeben:$$ f(x)=-4x+2 $$$$ g(x)=-3x+2 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-4x-10 $$$$ g(x)=-3x-6 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-0,00:0,01}$ \\mid ${1:NUMERICAL:=2,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-4x-10 $$$$ g(x)=-3x-6 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-3{,}5x-7 $$$$ g(x)=-0{,}5x-4 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-4,00:0,01}$ \\mid ${1:NUMERICAL:=6,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-3,50:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-x-3 $$$$ g(x)=-2{,}5x-12 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-4x+7 $$$$ g(x)=-0{,}5x $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-6,00:0,01}$ \\mid ${1:NUMERICAL:=3,00:0,01}$ ) $",
-      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
-      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=3x-2 $$$$ g(x)=x+2 $$",
-    "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
-    ],
-    "antworten": [
-      "$ P( ${1:NUMERICAL:=2,00:0,01}$ \\mid ${1:NUMERICAL:=4,00:0,01}$ ) $",
-      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
-      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=x-4 $$$$ g(x)=2{,}5x-10 $$",
-    "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
-    ],
-    "antworten": [
-      "$ P( ${1:NUMERICAL:=4,00:0,01}$ \\mid ${1:NUMERICAL:=0,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=2{,}5x+8 $$$$ g(x)=-x+8 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=3x-8 $$$$ g(x)=-4x-1 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=0,00:0,01}$ \\mid ${1:NUMERICAL:=8,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-1{,}5x-9 $$$$ g(x)=1{,}5x+3 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=x+6 $$$$ g(x)=x-3 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, welcher Graph oberhalb des anderen verläuft."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-4,00:0,01}$ \\mid ${1:NUMERICAL:=-3,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "{1:MC:~=Graph von $ f $~Graph von $ g $}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-4x $$$$ g(x)=1{,}5x+11 $$",
+    "fragen": [
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=8,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-4x+7 $$$$ g(x)=-0{,}5x $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=0{,}5x-1 $$$$ g(x)=-x+5 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=2,00:0,01}$ \\mid ${1:NUMERICAL:=-1,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,00:0,01}$ \\big) $</span>",
+      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
+      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=0{,}5x-5 $$$$ g(x)=-x-11 $$",
+    "fragen": [
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-7,00:0,01}$ \\big) $</span>",
+      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
+      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-x-1 $$$$ g(x)=0{,}5x+2 $$",
+    "fragen": [
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-2x+2 $$$$ g(x)=2x+10 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-x+6 $$$$ g(x)=-x-5 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, welcher Graph oberhalb des anderen verläuft."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-2,00:0,01}$ \\mid ${1:NUMERICAL:=6,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "{1:MC:~=Graph von $ f $~Graph von $ g $}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-2x-4 $$$$ g(x)=3x+11 $$",
+    "fragen": [
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=2,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=3x-8 $$$$ g(x)=-4x-1 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-2{,}5x+1 $$$$ g(x)=-1{,}5x $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=1,00:0,01}$ \\mid ${1:NUMERICAL:=-5,00:0,01}$ ) $",
-      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
-      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=x+9 $$$$ g(x)=-0{,}5x+3 $$",
-    "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
-    ],
-    "antworten": [
-      "$ P( ${1:NUMERICAL:=-4,00:0,01}$ \\mid ${1:NUMERICAL:=5,00:0,01}$ ) $",
-      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
-      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=2x-10 $$$$ g(x)=1{,}5x-8 $$",
-    "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
-    ],
-    "antworten": [
-      "$ P( ${1:NUMERICAL:=4,00:0,01}$ \\mid ${1:NUMERICAL:=-2,00:0,01}$ ) $",
-      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
-      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
-    ]
-  },
-  {
-    "einleitung": "Gegeben:$$ f(x)=-0{,}5x $$$$ g(x)=2{,}5x-12 $$",
-    "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
-    ],
-    "antworten": [
-      "$ P( ${1:NUMERICAL:=4,00:0,01}$ \\mid ${1:NUMERICAL:=-2,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,50:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=x-4 $$$$ g(x)=2x $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=1{,}5x-8 $$$$ g(x)=2x-9 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-4,00:0,01}$ \\mid ${1:NUMERICAL:=-8,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-3x-11 $$$$ g(x)=-2{,}5x-8 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-2{,}5x-3 $$$$ g(x)=-x-6 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-6,00:0,01}$ \\mid ${1:NUMERICAL:=7,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-8,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-3x-7 $$$$ g(x)=-x-5 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=-x-2 $$$$ g(x)=-x-3 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, welcher Graph oberhalb des anderen verläuft."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-1,00:0,01}$ \\mid ${1:NUMERICAL:=-4,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "{1:MC:~=Graph von $ f $~Graph von $ g $}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=x-1 $$$$ g(x)=2{,}5x+5 $$",
+    "fragen": [
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=2x+1 $$$$ g(x)=-2{,}5x-8 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=4x+11 $$$$ g(x)=2x+6 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-2,00:0,01}$ \\mid ${1:NUMERICAL:=-3,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=-2,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,00:0,01}$ \\big) $</span>",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=3{,}5x-7 $$$$ g(x)=2x-7 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=4x-12 $$$$ g(x)=2x-3 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=0,00:0,01}$ \\mid ${1:NUMERICAL:=-7,00:0,01}$ ) $",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=4,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,00:0,01}$ \\big) $</span>",
       "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
       "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=2x+9 $$$$ g(x)=-x+3 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=2x-5 $$$$ g(x)=3{,}5x-8 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, was links der Schnittstelle gilt.",
+      "Gib an, was rechts der Schnittstelle gilt."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=-2,00:0,01}$ \\mid ${1:NUMERICAL:=5,00:0,01}$ ) $",
-      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
-      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>",
+      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}",
+      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}"
     ]
   },
   {
-    "einleitung": "Gegeben:$$ f(x)=-x $$$$ g(x)=-3x+10 $$",
+    "einleitung": "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit$$ f(x)=2{,}5x-5 $$$$ g(x)=2{,}5x-1 $$",
     "fragen": [
-      "Schnittpunkt",
-      "Links der Schnittstelle gilt …",
-      "Rechts der Schnittstelle gilt …"
+      "Bestimme den Schnittpunkt der beiden Graphen. Gibt es keinen, wähle „existiert nicht“.",
+      "Gib an, welcher Graph oberhalb des anderen verläuft."
     ],
     "antworten": [
-      "$ P( ${1:NUMERICAL:=5,00:0,01}$ \\mid ${1:NUMERICAL:=-5,00:0,01}$ ) $",
-      "{1:MC:~=$ f(x) < g(x) $~$ f(x) > g(x) $}",
-      "{1:MC:~$ f(x) < g(x) $~=$ f(x) > g(x) $}"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "{1:MC:~Graph von $ f $~=Graph von $ g $}"
     ]
   }
 ]

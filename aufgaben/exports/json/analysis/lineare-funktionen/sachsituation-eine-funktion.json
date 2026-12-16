@@ -15,254 +15,254 @@
     ]
   },
   {
-    "einleitung": "Für die Preisgestaltung eines Taxiunternehmens sind zwei abgerechnete Fahrten bekannt:\n\nEine Fahrt über 11 km kostet 24,2 €, eine Fahrt über 16 km kostet 32,7 €.",
+    "einleitung": "Ein Taxiunternehmen kalkuliert Stadtfahrten mit einem festen Grundpreis von 5,5 € und einem kilometerabhängigen Preis von 1,7 € pro gefahrenem Kilometer. Die Kundschaft soll vor der Fahrt eine verlässliche Kostenschätzung erhalten.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die die Fahrtkosten in Euro in Abhängigkeit von der Fahrstrecke $x$ in Kilometern angibt.",
-      "Berechne die Fahrtkosten für eine Strecke von 12 km.",
-      "Bestimme die Fahrstrecke, bei der die Fahrt 14 € kostet."
+      "Berechne die Fahrtkosten für eine Strecke von 11 km.",
+      "Bestimme die Fahrstrecke, bei der die Fahrt 36,1 € kostet."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=1,70:0,01}$ \\cdot x + ${1:NUMERICAL:=5,50:0,01}",
-      "$ K(12) = ${1:NUMERICAL:=25,90:0,01}",
-      "$ x = ${1:NUMERICAL:=5,00:0,01}"
+      "$ K(11) = ${1:NUMERICAL:=24,20:0,01}",
+      "$ x = ${1:NUMERICAL:=18,00:0,01}"
     ]
   },
   {
-    "einleitung": "Für die Gebühren eines Parkhauses sind zwei Parkvorgänge bekannt:\n\nBei 2 Stunden sind 9 € zu zahlen, bei 8 Stunden sind es 30 €.",
+    "einleitung": "Für die Gebühren eines Parkhauses sind zwei Parkvorgänge bekannt:\n\nBei 2 Stunden sind 8,5 € zu zahlen, bei 6 Stunden sind es 18,5 €.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(t)$, die die Parkkosten in Euro in Abhängigkeit von der Parkdauer $t$ in Stunden angibt.",
       "Berechne die Parkkosten für eine Parkdauer von 5 Stunden.",
-      "Bestimme die Parkdauer, bei der 23 € zu zahlen sind."
+      "Bestimme die Parkdauer, bei der 28,5 € zu zahlen sind."
     ],
     "antworten": [
-      "$ K(t) = ${1:NUMERICAL:=3,50:0,01}$ \\cdot t + ${1:NUMERICAL:=2,00:0,01}",
-      "$ K(5) = ${1:NUMERICAL:=19,50:0,01}",
-      "$ t = ${1:NUMERICAL:=6,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Für einen Mobilfunktarif liegen zwei Monatsabrechnungen mit unterschiedlichem Datenverbrauch vor:\n\nBei einem Verbrauch von 5 GB fallen 17,5 € an, bei 13 GB sind es 29,5 €.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Kosten in Euro in Abhängigkeit von der Datenmenge $x$ in Gigabyte angibt.",
-      "Berechne die monatlichen Kosten bei einem Datenvolumen von 17 GB.",
-      "Bestimme das Datenvolumen, bei dem monatlich 44,5 € anfallen."
-    ],
-    "antworten": [
-      "$ K(x) = ${1:NUMERICAL:=1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=10,00:0,01}",
-      "$ K(17) = ${1:NUMERICAL:=35,50:0,01}",
-      "$ x = ${1:NUMERICAL:=23,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Für einen Kopierer-Leasingvertrag liegen zwei Monatsabrechnungen vor:\n\nBei 350 Farbseiten betragen die Kosten 44,5 €, bei 450 Farbseiten betragen sie 51,5 €.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Leasingkosten in Euro in Abhängigkeit von der Anzahl $x$ gedruckter Farbseiten angibt.",
-      "Berechne die Leasingkosten bei 600 Farbseiten.",
-      "Bestimme die Anzahl gedruckter Farbseiten, bei der monatlich 48 € anfallen."
-    ],
-    "antworten": [
-      "$ K(x) = ${1:NUMERICAL:=0,07:0,01}$ \\cdot x + ${1:NUMERICAL:=20,00:0,01}",
-      "$ K(600) = ${1:NUMERICAL:=62,00:0,01}",
-      "$ x = ${1:NUMERICAL:=400,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Für die lineare Abschreibung einer Maschine sind zwei Buchwerte bekannt:\n\nNach 3 Jahren beträgt der Buchwert 1 720 €, nach 4 Jahren nur noch 1 660 €.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $B(t)$, die den Buchwert in Euro in Abhängigkeit von der Nutzungsdauer $t$ in Jahren angibt.",
-      "Berechne den Buchwert der Maschine nach 9 Jahren.",
-      "Bestimme die Nutzungsdauer, nach der der Buchwert 1 300 € beträgt."
-    ],
-    "antworten": [
-      "$ B(t) = ${1:NUMERICAL:=-60,00:0,01}$ \\cdot t + ${1:NUMERICAL:=1900,00:0,01}",
-      "$ B(9) = ${1:NUMERICAL:=1360,00:0,01}",
+      "$ K(t) = ${1:NUMERICAL:=2,50:0,01}$ \\cdot t + ${1:NUMERICAL:=3,50:0,01}",
+      "$ K(5) = ${1:NUMERICAL:=16,00:0,01}",
       "$ t = ${1:NUMERICAL:=10,00:0,01}"
     ]
   },
   {
-    "einleitung": "Für die Kosten eines Tagesmietwagens liegen zwei Abrechnungen vor:\n\nBei 60 km Fahrleistung entstehen Kosten von 72 €, bei 70 km Kosten von 74 €.",
+    "einleitung": "Ein Mobilfunktarif besteht aus einer monatlichen Grundgebühr von 14 € und einem Preis von 1,5 € pro Gigabyte Datenvolumen.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die Mietkosten in Euro in Abhängigkeit von der gefahrenen Strecke $x$ in Kilometern angibt.",
-      "Berechne die Mietkosten für eine Fahrtstrecke von 140 km.",
-      "Bestimme die Fahrtstrecke, bei der die Mietkosten 96 € betragen."
+      "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Kosten in Euro in Abhängigkeit von der Datenmenge $x$ in Gigabyte angibt.",
+      "Berechne die monatlichen Kosten bei einem Datenvolumen von 14 GB.",
+      "Bestimme das Datenvolumen, bei dem monatlich 47 € anfallen."
     ],
     "antworten": [
-      "$ K(x) = ${1:NUMERICAL:=0,20:0,01}$ \\cdot x + ${1:NUMERICAL:=60,00:0,01}",
-      "$ K(140) = ${1:NUMERICAL:=88,00:0,01}",
-      "$ x = ${1:NUMERICAL:=180,00:0,01}"
+      "$ K(x) = ${1:NUMERICAL:=1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=14,00:0,01}",
+      "$ K(14) = ${1:NUMERICAL:=35,00:0,01}",
+      "$ x = ${1:NUMERICAL:=22,00:0,01}"
     ]
   },
   {
-    "einleitung": "Für die Druckkosten einer Broschüre liegen zwei Auflagen mit unterschiedlichem Umfang vor:\n\nBei 100 Seiten betragen die Druckkosten 21 €, bei 280 Seiten betragen sie 26,4 €.",
+    "einleitung": "Für einen Kopierer-Leasingvertrag liegen zwei Monatsabrechnungen vor:\n\nBei 150 Farbseiten betragen die Kosten 39 €, bei 350 Farbseiten betragen sie 51 €.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K(s)$, die die Druckkosten in Euro in Abhängigkeit von der Seitenzahl $s$ angibt.",
-      "Berechne die Druckkosten für 320 Seiten.",
-      "Bestimme die Seitenzahl, bei der die Druckkosten 31,2 € betragen."
+      "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Leasingkosten in Euro in Abhängigkeit von der Anzahl $x$ gedruckter Farbseiten angibt.",
+      "Berechne die Leasingkosten bei 500 Farbseiten.",
+      "Bestimme die Anzahl gedruckter Farbseiten, bei der monatlich 72 € anfallen."
     ],
     "antworten": [
-      "$ K(s) = ${1:NUMERICAL:=0,03:0,01}$ \\cdot s + ${1:NUMERICAL:=18,00:0,01}",
-      "$ K(320) = ${1:NUMERICAL:=27,60:0,01}",
-      "$ s = ${1:NUMERICAL:=440,00:0,01}"
+      "$ K(x) = ${1:NUMERICAL:=0,06:0,01}$ \\cdot x + ${1:NUMERICAL:=30,00:0,01}",
+      "$ K(500) = ${1:NUMERICAL:=60,00:0,01}",
+      "$ x = ${1:NUMERICAL:=700,00:0,01}"
     ]
   },
   {
-    "einleitung": "Für die Versandkosten eines Paketdienstes sind zwei Pakete bekannt:\n\nEin Paket mit 13 kg kostet 22,3 €, ein Paket mit 14 kg kostet 23,4 €.",
+    "einleitung": "Ein Betrieb schreibt eine Maschine linear ab. Der Anschaffungswert beträgt 1 000 €; pro Jahr sinkt der Buchwert um 170 €.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die Versandkosten in Euro in Abhängigkeit von dem Paketgewicht $x$ in Kilogramm angibt.",
-      "Berechne die Versandkosten für ein Paket mit 5 kg Gewicht.",
-      "Bestimme das Paketgewicht, bei dem Versandkosten von 20,1 € entstehen."
+      "Bestimme die Gleichung der Funktion $B(t)$, die den Buchwert in Euro in Abhängigkeit von der Nutzungsdauer $t$ in Jahren angibt.",
+      "Berechne den Buchwert der Maschine nach 2 Jahren.",
+      "Bestimme die Nutzungsdauer, nach der der Buchwert 150 € beträgt."
     ],
     "antworten": [
-      "$ K(x) = ${1:NUMERICAL:=1,10:0,01}$ \\cdot x + ${1:NUMERICAL:=8,00:0,01}",
-      "$ K(5) = ${1:NUMERICAL:=13,50:0,01}",
-      "$ x = ${1:NUMERICAL:=11,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Für die Kostenstruktur einer Vasen-Manufaktur sind zwei Produktionsmengen mit ihren Gesamtkosten bekannt:\n\nBei 6 Vasen entstehen Gesamtkosten von 166 €, bei 14 Vasen Gesamtkosten von 214 €.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die Gesamtkosten in Euro in Abhängigkeit von der Anzahl $x$ produzierter Vasen angibt.",
-      "Berechne die Gesamtkosten für 10 Vasen.",
-      "Bestimme, wie viele Vasen mit einem Budget von 172 € produziert werden können."
-    ],
-    "antworten": [
-      "$ K(x) = ${1:NUMERICAL:=6,00:0,01}$ \\cdot x + ${1:NUMERICAL:=130,00:0,01}",
-      "$ K(10) = ${1:NUMERICAL:=190,00:0,01}",
-      "$ x = ${1:NUMERICAL:=7,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Ein Veranstaltungsbüro tauscht US-Dollar in Euro um. Zwei Umtauschvorgänge sind bekannt:\n\nFür 50 US-Dollar ergeben sich Kosten von 52 €, für 310 US-Dollar Kosten von 301,6 €.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die Kosten in Euro in Abhängigkeit von dem umzutauschenden Betrag $x$ in US-Dollar angibt.",
-      "Berechne die Kosten für einen Umtauschbetrag von 90 US-Dollar.",
-      "Bestimme den Dollarbetrag, bei dem Kosten von 157,6 € entstehen."
-    ],
-    "antworten": [
-      "$ K(x) = ${1:NUMERICAL:=0,96:0,01}$ \\cdot x + ${1:NUMERICAL:=4,00:0,01}",
-      "$ K(90) = ${1:NUMERICAL:=90,40:0,01}",
-      "$ x = ${1:NUMERICAL:=160,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Ein Schwimmbecken wird für Wartungsarbeiten gleichmäßig entleert. Bei zwei Kontrollen wird der Füllstand notiert:\n\nNach 6 Stunden befinden sich noch 121 m³ im Becken, nach 7 Stunden nur noch 117 m³.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $W(t)$, die das Wasservolumen in Kubikmetern in Abhängigkeit von der Zeit $t$ in Stunden angibt.",
-      "Berechne das Wasservolumen nach 2 Stunden.",
-      "Bestimme den Zeitpunkt, zu dem sich noch 101 m³ im Becken befinden.",
-      "Bestimme, nach wie vielen Stunden das Becken vollständig entleert ist."
-    ],
-    "antworten": [
-      "$ W(t) = ${1:NUMERICAL:=-4,00:0,01}$ \\cdot t + ${1:NUMERICAL:=145,00:0,01}",
-      "$ W(2) = ${1:NUMERICAL:=137,00:0,01}",
-      "$ t = ${1:NUMERICAL:=11,00:0,01}",
-      "$ t = ${1:NUMERICAL:=36,25:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zwei Positionen wurden erfasst:\n\nNach 3 Stunden ist es 245 km vom Lager entfernt, nach 5 Stunden bereits 375 km.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $s(t)$, die die Entfernung vom Lager in Kilometern in Abhängigkeit von der Fahrzeit $t$ in Stunden angibt.",
-      "Berechne die Entfernung vom Lager nach 4 Stunden.",
-      "Bestimme die Fahrzeit, nach der das Fahrzeug 180 km vom Lager entfernt ist."
-    ],
-    "antworten": [
-      "$ s(t) = ${1:NUMERICAL:=65,00:0,01}$ \\cdot t + ${1:NUMERICAL:=50,00:0,01}",
-      "$ s(4) = ${1:NUMERICAL:=310,00:0,01}",
-      "$ t = ${1:NUMERICAL:=2,00:0,01}"
-    ]
-  },
-  {
-    "einleitung": "Eine zylindrische Kerze brennt unter gleichbleibenden Bedingungen gleichmäßig ab. Zwei Höhen wurden gemessen:\n\nNach 2 Stunden ist sie noch 22 cm hoch, nach 9 Stunden nur noch 1 cm.",
-    "fragen": [
-      "Bestimme die Gleichung der Funktion $h(t)$, die die Kerzenhöhe in Zentimetern in Abhängigkeit von der Brenndauer $t$ in Stunden angibt.",
-      "Berechne die Höhe der Kerze nach 4 Stunden.",
-      "Bestimme die Brenndauer, bei der die Kerze noch 13 cm hoch ist."
-    ],
-    "antworten": [
-      "$ h(t) = ${1:NUMERICAL:=-3,00:0,01}$ \\cdot t + ${1:NUMERICAL:=28,00:0,01}",
-      "$ h(4) = ${1:NUMERICAL:=16,00:0,01}",
+      "$ B(t) = ${1:NUMERICAL:=-170,00:0,01}$ \\cdot t + ${1:NUMERICAL:=1000,00:0,01}",
+      "$ B(2) = ${1:NUMERICAL:=660,00:0,01}",
       "$ t = ${1:NUMERICAL:=5,00:0,01}"
     ]
   },
   {
-    "einleitung": "In einer Baumschule wird das annähernd gleichmäßige Wachstum einer jungen Linde dokumentiert. Zwei Messungen liegen vor:\n\nNach 3 Jahren ist sie 156 cm hoch, nach 11 Jahren bereits 292 cm hoch.",
+    "einleitung": "Für die Kosten eines Tagesmietwagens liegen zwei Abrechnungen vor:\n\nBei 50 km Fahrleistung entstehen Kosten von 92,5 €, bei 140 km Kosten von 133 €.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $h(t)$, die die Baumhöhe in Zentimetern in Abhängigkeit von der Zeit $t$ in Jahren angibt.",
-      "Berechne die Höhe der Linde nach 12 Jahren.",
-      "Bestimme, nach wie vielen Jahren die Linde eine Höhe von 275 cm erreicht."
+      "Bestimme die Gleichung der Funktion $K(x)$, die die Mietkosten in Euro in Abhängigkeit von der gefahrenen Strecke $x$ in Kilometern angibt.",
+      "Berechne die Mietkosten für eine Fahrtstrecke von 100 km.",
+      "Bestimme die Fahrtstrecke, bei der die Mietkosten 110,5 € betragen."
     ],
     "antworten": [
-      "$ h(t) = ${1:NUMERICAL:=17,00:0,01}$ \\cdot t + ${1:NUMERICAL:=105,00:0,01}",
-      "$ h(12) = ${1:NUMERICAL:=309,00:0,01}",
-      "$ t = ${1:NUMERICAL:=10,00:0,01}"
+      "$ K(x) = ${1:NUMERICAL:=0,45:0,01}$ \\cdot x + ${1:NUMERICAL:=70,00:0,01}",
+      "$ K(100) = ${1:NUMERICAL:=115,00:0,01}",
+      "$ x = ${1:NUMERICAL:=90,00:0,01}"
     ]
   },
   {
-    "einleitung": "Für die Vergütung einer Aushilfe sind zwei Einsätze mit unterschiedlicher Dauer bekannt:\n\nFür 2 Stunden wird ein Lohn von 64 € gezahlt, für 8 Stunden ein Lohn von 166 €.",
+    "einleitung": "Eine Druckerei berechnet für eine Broschüre eine Einrichtungspauschale von 14 € und anschließend 0,08 € pro gedruckter Seite.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $K(s)$, die die Druckkosten in Euro in Abhängigkeit von der Seitenzahl $s$ angibt.",
+      "Berechne die Druckkosten für 120 Seiten.",
+      "Bestimme die Seitenzahl, bei der die Druckkosten 46 € betragen."
+    ],
+    "antworten": [
+      "$ K(s) = ${1:NUMERICAL:=0,08:0,01}$ \\cdot s + ${1:NUMERICAL:=14,00:0,01}",
+      "$ K(120) = ${1:NUMERICAL:=23,60:0,01}",
+      "$ s = ${1:NUMERICAL:=400,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Für die Versandkosten eines Paketdienstes sind zwei Pakete bekannt:\n\nEin Paket mit 9 kg kostet 13,4 €, ein Paket mit 11 kg kostet 15,6 €.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $K(x)$, die die Versandkosten in Euro in Abhängigkeit von dem Paketgewicht $x$ in Kilogramm angibt.",
+      "Berechne die Versandkosten für ein Paket mit 14 kg Gewicht.",
+      "Bestimme das Paketgewicht, bei dem Versandkosten von 24,4 € entstehen."
+    ],
+    "antworten": [
+      "$ K(x) = ${1:NUMERICAL:=1,10:0,01}$ \\cdot x + ${1:NUMERICAL:=3,50:0,01}",
+      "$ K(14) = ${1:NUMERICAL:=18,90:0,01}",
+      "$ x = ${1:NUMERICAL:=19,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Eine Manufaktur produziert handgefertigte Vasen. Die monatlichen Fixkosten betragen 60 €; für jede Vase fallen zusätzlich 7,5 € Material- und Fertigungskosten an.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $K(x)$, die die Gesamtkosten in Euro in Abhängigkeit von der Anzahl $x$ produzierter Vasen angibt.",
+      "Berechne die Gesamtkosten für 26 Vasen.",
+      "Bestimme, wie viele Vasen mit einem Budget von 172,5 € produziert werden können."
+    ],
+    "antworten": [
+      "$ K(x) = ${1:NUMERICAL:=7,50:0,01}$ \\cdot x + ${1:NUMERICAL:=60,00:0,01}",
+      "$ K(26) = ${1:NUMERICAL:=255,00:0,01}",
+      "$ x = ${1:NUMERICAL:=15,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Ein Veranstaltungsbüro tauscht US-Dollar in Euro um. Zwei Umtauschvorgänge sind bekannt:\n\nFür 230 US-Dollar ergeben sich Kosten von 246,8 €, für 340 US-Dollar Kosten von 363,4 €.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $K(x)$, die die Kosten in Euro in Abhängigkeit von dem umzutauschenden Betrag $x$ in US-Dollar angibt.",
+      "Berechne die Kosten für einen Umtauschbetrag von 80 US-Dollar.",
+      "Bestimme den Dollarbetrag, bei dem Kosten von 554,2 € entstehen."
+    ],
+    "antworten": [
+      "$ K(x) = ${1:NUMERICAL:=1,06:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}",
+      "$ K(80) = ${1:NUMERICAL:=87,80:0,01}",
+      "$ x = ${1:NUMERICAL:=520,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Ein Schwimmbecken wird für Wartungsarbeiten entleert. Zu Beginn befinden sich 130 m³ Wasser im Becken; die Pumpe fördert gleichmäßig 8,5 m³ pro Stunde ab.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $W(t)$, die das Wasservolumen in Kubikmetern in Abhängigkeit von der Zeit $t$ in Stunden angibt.",
+      "Berechne das Wasservolumen nach 5 Stunden.",
+      "Bestimme den Zeitpunkt, zu dem sich noch 53,5 m³ im Becken befinden."
+    ],
+    "antworten": [
+      "$ W(t) = ${1:NUMERICAL:=-8,50:0,01}$ \\cdot t + ${1:NUMERICAL:=130,00:0,01}",
+      "$ W(5) = ${1:NUMERICAL:=87,50:0,01}",
+      "$ t = ${1:NUMERICAL:=9,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zwei Positionen wurden erfasst:\n\nNach 1 Stunde ist es 135 km vom Lager entfernt, nach 3 Stunden bereits 325 km.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $s(t)$, die die Entfernung vom Lager in Kilometern in Abhängigkeit von der Fahrzeit $t$ in Stunden angibt.",
+      "Berechne die Entfernung vom Lager nach 4 Stunden.",
+      "Bestimme die Fahrzeit, nach der das Fahrzeug 230 km vom Lager entfernt ist."
+    ],
+    "antworten": [
+      "$ s(t) = ${1:NUMERICAL:=95,00:0,01}$ \\cdot t + ${1:NUMERICAL:=40,00:0,01}",
+      "$ s(4) = ${1:NUMERICAL:=420,00:0,01}",
+      "$ t = ${1:NUMERICAL:=2,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Eine zylindrische Kerze ist zu Beginn 20 cm hoch. Beim Abbrennen nimmt ihre Höhe unter gleichbleibenden Bedingungen pro Stunde um 2,5 cm ab.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $h(t)$, die die Kerzenhöhe in Zentimetern in Abhängigkeit von der Brenndauer $t$ in Stunden angibt.",
+      "Berechne die Höhe der Kerze nach 8 Stunden.",
+      "Bestimme die Brenndauer, bei der die Kerze noch 10 cm hoch ist.",
+      "Bestimme, nach wie vielen Stunden die Kerze rechnerisch abgebrannt ist."
+    ],
+    "antworten": [
+      "$ h(t) = ${1:NUMERICAL:=-2,50:0,01}$ \\cdot t + ${1:NUMERICAL:=20,00:0,01}",
+      "$ h(8) = ${1:NUMERICAL:=0,00:0,01}",
+      "$ t = ${1:NUMERICAL:=4,00:0,01}",
+      "$ t = ${1:NUMERICAL:=8,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "In einer Baumschule wird das annähernd gleichmäßige Wachstum einer jungen Linde dokumentiert. Zwei Messungen liegen vor:\n\nNach 3 Jahren ist sie 53 cm hoch, nach 12 Jahren bereits 107 cm hoch.",
+    "fragen": [
+      "Bestimme die Gleichung der Funktion $h(t)$, die die Baumhöhe in Zentimetern in Abhängigkeit von der Zeit $t$ in Jahren angibt.",
+      "Berechne die Höhe der Linde nach 10 Jahren.",
+      "Bestimme, nach wie vielen Jahren die Linde eine Höhe von 83 cm erreicht."
+    ],
+    "antworten": [
+      "$ h(t) = ${1:NUMERICAL:=6,00:0,01}$ \\cdot t + ${1:NUMERICAL:=35,00:0,01}",
+      "$ h(10) = ${1:NUMERICAL:=95,00:0,01}",
+      "$ t = ${1:NUMERICAL:=8,00:0,01}"
+    ]
+  },
+  {
+    "einleitung": "Eine Aushilfe erhält für einen Einsatz eine feste Anfahrtspauschale von 20 € und zusätzlich 16 € pro geleisteter Arbeitsstunde.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $L(t)$, die den Lohn in Euro in Abhängigkeit von der Arbeitszeit $t$ in Stunden angibt.",
-      "Berechne den Lohn für 9 Stunden Arbeitszeit.",
+      "Berechne den Lohn für 5 Stunden Arbeitszeit.",
       "Bestimme die Arbeitszeit, bei der ein Lohn von 132 € erreicht wird."
     ],
     "antworten": [
-      "$ L(t) = ${1:NUMERICAL:=17,00:0,01}$ \\cdot t + ${1:NUMERICAL:=30,00:0,01}",
-      "$ L(9) = ${1:NUMERICAL:=183,00:0,01}",
-      "$ t = ${1:NUMERICAL:=6,00:0,01}"
+      "$ L(t) = ${1:NUMERICAL:=16,00:0,01}$ \\cdot t + ${1:NUMERICAL:=20,00:0,01}",
+      "$ L(5) = ${1:NUMERICAL:=100,00:0,01}",
+      "$ t = ${1:NUMERICAL:=7,00:0,01}"
     ]
   },
   {
     "einleitung": "Bei der Umrechnung von Temperaturen gilt: 0 °C entsprechen 32 °F, und 20 °C entsprechen 68 °F. Zwischen Celsius- und Fahrenheitwerten besteht ein linearer Zusammenhang.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $F(C)$, die die Temperatur in Grad Fahrenheit in Abhängigkeit von der Temperatur $C$ in Grad Celsius angibt.",
-      "Berechne die Temperatur in Fahrenheit für 20 °C.",
-      "Bestimme die Celsius-Temperatur, bei der das Thermometer 50 °F anzeigt."
+      "Berechne die Temperatur in Fahrenheit für 25 °C.",
+      "Bestimme die Celsius-Temperatur, bei der das Thermometer 104 °F anzeigt."
     ],
     "antworten": [
       "$ F(C) = ${1:NUMERICAL:=1,80:0,01}$ \\cdot C + ${1:NUMERICAL:=32,00:0,01}",
-      "$ F(20) = ${1:NUMERICAL:=68,00:0,01}",
-      "$ C = ${1:NUMERICAL:=10,00:0,01}"
+      "$ F(25) = ${1:NUMERICAL:=77,00:0,01}",
+      "$ C = ${1:NUMERICAL:=40,00:0,01}"
     ]
   },
   {
-    "einleitung": "Ein Regenrückhaltebecken füllt sich bei konstantem Zufluss gleichmäßig. Zwei Messungen liegen vor:\n\nNach 6 Stunden enthält es 60 m³, nach 12 Stunden bereits 105 m³.",
+    "einleitung": "Ein Regenrückhaltebecken enthält zu Beginn einer Messung 25 m³ Wasser. Durch einen konstanten Zufluss steigt das Volumen um 13,5 m³ pro Stunde.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $V(t)$, die das Wasservolumen in Kubikmetern in Abhängigkeit von der Zeit $t$ in Stunden angibt.",
-      "Berechne das Wasservolumen nach 14 Stunden.",
-      "Bestimme, nach wie vielen Stunden das Becken 127,5 m³ enthält."
+      "Berechne das Wasservolumen nach 4 Stunden.",
+      "Bestimme, nach wie vielen Stunden das Becken 160 m³ enthält."
     ],
     "antworten": [
-      "$ V(t) = ${1:NUMERICAL:=7,50:0,01}$ \\cdot t + ${1:NUMERICAL:=15,00:0,01}",
-      "$ V(14) = ${1:NUMERICAL:=120,00:0,01}",
-      "$ t = ${1:NUMERICAL:=15,00:0,01}"
+      "$ V(t) = ${1:NUMERICAL:=13,50:0,01}$ \\cdot t + ${1:NUMERICAL:=25,00:0,01}",
+      "$ V(4) = ${1:NUMERICAL:=79,00:0,01}",
+      "$ t = ${1:NUMERICAL:=10,00:0,01}"
     ]
   },
   {
-    "einleitung": "Für einen Stromtarif liegen zwei Monatsabrechnungen vor:\n\nBei einem Verbrauch von 320 kWh betragen die Kosten 114,8 €, bei 340 kWh betragen sie 121,6 €.",
+    "einleitung": "Für einen Stromtarif liegen zwei Monatsabrechnungen vor:\n\nBei einem Verbrauch von 130 kWh betragen die Kosten 57,5 €, bei 200 kWh betragen sie 82 €.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Stromkosten in Euro in Abhängigkeit von dem Stromverbrauch $x$ in Kilowattstunden angibt.",
-      "Berechne die monatlichen Stromkosten bei einem Verbrauch von 160 kWh.",
-      "Bestimme den Stromverbrauch, bei dem monatliche Kosten von 111,4 € entstehen."
+      "Berechne die monatlichen Stromkosten bei einem Verbrauch von 290 kWh.",
+      "Bestimme den Stromverbrauch, bei dem monatliche Kosten von 173 € entstehen."
     ],
     "antworten": [
-      "$ K(x) = ${1:NUMERICAL:=0,34:0,01}$ \\cdot x + ${1:NUMERICAL:=6,00:0,01}",
-      "$ K(160) = ${1:NUMERICAL:=60,40:0,01}",
-      "$ x = ${1:NUMERICAL:=310,00:0,01}"
+      "$ K(x) = ${1:NUMERICAL:=0,35:0,01}$ \\cdot x + ${1:NUMERICAL:=12,00:0,01}",
+      "$ K(290) = ${1:NUMERICAL:=113,50:0,01}",
+      "$ x = ${1:NUMERICAL:=460,00:0,01}"
     ]
   },
   {
-    "einleitung": "Nach dem Einschalten sinkt die Temperatur in einem Kühlraum näherungsweise gleichmäßig. Zwei Messungen liegen vor:\n\nNach 4 Stunden beträgt die Temperatur 16 °C, nach 5 Stunden nur noch 14 °C.",
+    "einleitung": "In einem Kühlraum beträgt die Temperatur zu Beginn 24 °C. Nach dem Einschalten der Anlage sinkt sie näherungsweise gleichmäßig um 1,5 °C pro Stunde.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $T(t)$, die die Temperatur in Grad Celsius in Abhängigkeit von der Laufzeit $t$ in Stunden angibt.",
-      "Berechne die Temperatur im Kühlraum nach 8 Stunden.",
-      "Bestimme die Laufzeit, nach der die Temperatur 10 °C beträgt.",
+      "Berechne die Temperatur im Kühlraum nach 5 Stunden.",
+      "Bestimme die Laufzeit, nach der die Temperatur 10,5 °C beträgt.",
       "Bestimme, nach wie vielen Stunden die Temperatur rechnerisch 0 °C erreicht."
     ],
     "antworten": [
-      "$ T(t) = ${1:NUMERICAL:=-2,00:0,01}$ \\cdot t + ${1:NUMERICAL:=24,00:0,01}",
-      "$ T(8) = ${1:NUMERICAL:=8,00:0,01}",
-      "$ t = ${1:NUMERICAL:=7,00:0,01}",
-      "$ t = ${1:NUMERICAL:=12,00:0,01}"
+      "$ T(t) = ${1:NUMERICAL:=-1,50:0,01}$ \\cdot t + ${1:NUMERICAL:=24,00:0,01}",
+      "$ T(5) = ${1:NUMERICAL:=16,50:0,01}",
+      "$ t = ${1:NUMERICAL:=9,00:0,01}",
+      "$ t = ${1:NUMERICAL:=16,00:0,01}"
     ]
   }
 ]

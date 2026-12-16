@@ -181,9 +181,9 @@ b) $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\log_{1{,}025}(1{,}4)\approx 13{,
 
 <div data-ab-training="6" data-raum="2,3,5,4" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="6" markdown="1">
-a) $K_{17}=8\,000\cdot 1{,}02^{17}=8\,000\cdot 1{,}400241\approx 11\,201{,}93$ €
+a) $K_{17}=8\,000\cdot 1{,}02^{17}=8\,000\cdot 1{,}400241\approx 11\,201{,}93$ €
 
-b) $27\,260=K_0\cdot 1{,}03^{15}=K_0\cdot 1{,}557967$, also $K_0=\frac{27\,260}{1{,}557967}\approx 17\,497{,}16$ €
+b) $27\,260=K_0\cdot 1{,}03^{15}=K_0\cdot 1{,}557967$, also $K_0=\frac{27\,260}{1{,}557967}\approx 17\,497{,}16$ €
 
 c) $18\,100=12\,500\cdot q^{15}$, also $q^{15}=1{,}448$ und $q=\sqrt[15]{1{,}448}\approx 1{,}0250$. Der Zinssatz beträgt $p\approx 2{,}50\,\%$.
 

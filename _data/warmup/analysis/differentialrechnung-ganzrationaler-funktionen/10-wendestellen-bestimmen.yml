@@ -1,0 +1,119 @@
+# Warm-Up zu Check 10 „Einfache Wendestellen“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__10
+abschluss: '<p>Im Training: $f^{\prime\prime}(x)=0$ lösen, mit $f^{\prime\prime\prime}$ die Art bestimmen ($&lt;0$ maximale, $&gt;0$ minimale Steigung), $y$-Werte mit $f$ berechnen. Fehlt ein Wendepunkt, wählst du „keine Lösung“.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Wo die Steigung extrem ist'
+    text: '<p>Der Graph zeigt</p>$$f(x)=-x^3+3x^2+1$$<p>und seine Ableitung $f''(x)=-3x^2+6x$, also die Steigung von $f$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-x^3+3*x^2+1', name: 'f(x)' }
+        - { term: '-3*x^2+6*x', name: 'f′(x)' }
+      xMin: -1
+      xMax: 3
+      yMin: -4
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: w, x: 1, y: 3, label: 'W(1|3)', ax: -50, ay: -25, hilfslinie: true }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was ist ein Wendepunkt?'
+        text: '<p>Im <strong>Wendepunkt</strong> wechselt die Krümmung von $f$: Hier von links- nach rechtsgekrümmt. Dort ist die Steigung lokal am größten oder kleinsten, $f''$ hat also einen Extrempunkt.</p><p>Deshalb lautet die <strong>notwendige Bedingung</strong> $f^{\prime\prime}(x)=0$.</p>'
+        zeige: { punkte: [w] }
+      - typ: auswahl
+        frage: 'Schau dir $f''$ bei $x=1$ an. Was gilt für die Steigung von $f$ im Wendepunkt?'
+        optionen:
+          - 'Sie ist maximal, $f''$ hat dort einen Hochpunkt.'
+          - 'Sie ist minimal, $f''$ hat dort einen Tiefpunkt.'
+          - 'Sie ist $0$, $f''$ hat dort eine Nullstelle.'
+        korrekt: 0
+        hinweis: 'Liegt der Punkt von $f''$ bei $x=1$ oben oder unten im Bogen?'
+        danach: '<p>Genau: $f''(1)=3$ ist die größte Steigung.</p><p><strong>Merke:</strong> $f^{\prime\prime}(x)=0$ liefert Kandidaten. Mit $f^{\prime\prime\prime}$ entscheidest du: $f^{\prime\prime\prime}&lt;0$ maximale Steigung, $f^{\prime\prime\prime}&gt;0$ minimale Steigung. Hier ist $f^{\prime\prime\prime}(x)=-6$.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Wie bei Extremstellen, eine Ableitung höher'
+    text: '<p>Gesucht ist der Wendepunkt von</p>$$f(x)=x^3-3x^2+2.$$'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> notwendige Bedingung $f^{\prime\prime}(x)=0$.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}f''(x)&=3x^2-6x\\ f^{\prime\prime}(x)&=6x-6=0\\ x&=1\end{align*}$$'
+      - typ: auswahl
+        frage: '<strong>Schritt 2:</strong> Es gilt $f^{\prime\prime\prime}(x)=6$. Was liegt bei $x=1$ vor?'
+        optionen:
+          - 'eine Wendestelle mit minimaler Steigung'
+          - 'eine Wendestelle mit maximaler Steigung'
+          - 'ein Tiefpunkt'
+        korrekt: 0
+        hinweis: '$f^{\prime\prime\prime}(1)=6&gt;0$: Die Steigung ist dort am kleinsten.'
+      - typ: eingabe
+        frage: '<strong>Schritt 3:</strong> $y$-Wert mit $f$ berechnen.'
+        felder:
+          - { label: '$f(1)=$', loesung: 0 }
+        hinweis: '$1-3+2$.'
+        danach: '<p>Wendepunkt $W(1\mid 0)$ mit der minimalen Steigung $f''(1)=-3$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=x^4-4x^3+5$$<p>mit $f^{\prime\prime}(x)=12x^2-24x$ und $f^{\prime\prime\prime}(x)=24x-24$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Löse $f^{\prime\prime}(x)=0$.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }
+          - { loesung: 2 }
+        hinweis: 'Klammere $12x$ aus.'
+      - typ: eingabe
+        frage: 'Berechne $f^{\prime\prime\prime}$ an beiden Stellen.'
+        layout: zeile
+        felder:
+          - { label: '$f^{\prime\prime\prime}(0)=$', loesung: -24, einheit: '$\quad f^{\prime\prime\prime}(2)=$' }
+          - { loesung: 24 }
+        hinweis: 'Setze in $24x-24$ ein.'
+      - typ: zuordnen
+        frage: 'Was folgt daraus?'
+        titel_links: 'Prüfung'
+        titel_rechts: 'Art'
+        paare:
+          - { links: '$f^{\prime\prime\prime}(0)=-24$', rechts: 'maximale Steigung' }
+          - { links: '$f^{\prime\prime\prime}(2)=24$', rechts: 'minimale Steigung' }
+        hilfe: 'Tippe erst links, dann rechts.'
+      - typ: eingabe
+        frage: 'Berechne die $y$-Werte der Wendepunkte.'
+        layout: zeile
+        felder:
+          - { label: '$W_{\max}(0\mid$', loesung: 5, einheit: '$)\quad W_{\min}(2\mid$' }
+          - { loesung: -11, einheit: '$)$' }
+        hinweis: 'Setze in $f$ ein, nicht in $f''$: $f(2)=16-32+5$.'
+
+  - phase: mitmachen
+    titel: 'Ohne Vorgabe'
+    text: '<p>Gegeben ist</p>$$f(x)=-x^3+6x^2-4.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme den Wendepunkt.'
+        layout: zeile
+        felder:
+          - { label: '$W\big($', loesung: 2, einheit: '$\,\big|\,$' }
+          - { loesung: 12, einheit: '$\big)$' }
+        hinweis: '$f^{\prime\prime}(x)=-6x+12=0$ liefert $x=2$, dann $f(2)=-8+24-4$.'
+      - typ: auswahl
+        frage: 'Mit $f^{\prime\prime\prime}(x)=-6$ hat $f$ dort maximale Steigung. Gibt es auch einen Wendepunkt mit minimaler Steigung?'
+        optionen:
+          - 'Nein, eine Funktion dritten Grades hat genau einen Wendepunkt.'
+          - 'Ja, bei $x=-2$.'
+          - 'Ja, bei $x=0$.'
+        korrekt: 0
+        hinweis: '$f^{\prime\prime}$ ist linear und hat nur eine Nullstelle.'
+        danach: '<p>Im Training wählst du dann bei $W_{\min}$ „keine Lösung“.</p>'

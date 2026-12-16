@@ -196,13 +196,9 @@ $$
 
 **Gewinnmaximale Menge** mit $G'(x)=\luecke[30mm]$ und $G^{\prime\prime}(x)=\luecke[25mm]$:
 
-$$
-\begin{align*}
-\text{Notwendige Bedingung: }& \luecke[30mm]=0 \Rightarrow x_1=\luecke[15mm],\ x_2=\luecke[15mm]\\
-\text{Hinreichende Bedingung: }& G^{\prime\prime}(0)=12>0 \text{ (Minimum)}\\
-& G^{\prime\prime}(\luecke[15mm])=\luecke[15mm]<0 \text{ (Maximum)}
-\end{align*}
-$$
+Notwendige Bedingung: $\luecke[30mm]=0 \Rightarrow x_1=\luecke[15mm],\ x_2=\luecke[15mm]$
+
+Hinreichende Bedingung: $G^{\prime\prime}(0)=12>0$ (Minimum) und $G^{\prime\prime}(\luecke[15mm])=\luecke[15mm]<0$ (Maximum)
 
 **Maximaler Gewinn:**
 
@@ -246,13 +242,43 @@ b) $E'(x)=0$ lösen: $E(x)=(-5x+90)\cdot x=-5x^2+90x$, $E'(x)=-10x+90=0 \Rightar
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="4" data-raum="3,3,4,2,1,2" data-titel="Aufgabe 5"></div>
+<div data-ab-training="4" data-raum="3,3,4,2,1,2" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="4" markdown="1">
+a) $K^{\prime\prime}(x)=0{,}72x-3{,}12=0 \Rightarrow x_w\approx 4{,}33$, und $K^{\prime\prime\prime}(x)=0{,}72\neq 0$. Der Übergang vom degressiven zum progressiven Kostenwachstum liegt bei etwa 4,33 ME.
+
+b) $G(x)=0 \Rightarrow x_1=-5,\ x_2=3,\ x_3=15$. $x_1$ liegt nicht im ökonomischen Definitionsbereich. Die Gewinnschwelle liegt bei 3 ME.
+
+c) $G'(x)=-0{,}36x^2+3{,}12x+5{,}4$ und $G^{\prime\prime}(x)=-0{,}72x+3{,}12$. Notwendige Bedingung: $G'(x)=0 \Rightarrow x_1\approx -1{,}48,\ x_2\approx 10{,}15$. Hinreichende Bedingung: $G^{\prime\prime}(10{,}15)\approx -4{,}19<0$ (Maximum). Die gewinnmaximale Menge beträgt etwa 10,15 ME, sie liegt unterhalb der Kapazitätsgrenze.
+
+d) $G(10{,}15)\approx 63{,}04$. Der maximale Gewinn beträgt etwa 63,04 GE.
+
+e) Der Marktpreis ist der konstante Wert von $p$: 15,4 GE/ME.
+
+f) $E$ ist eine steigende Gerade, der Erlös ist an der Kapazitätsgrenze am größten: $E(19)=15{,}4\cdot 19=292{,}6$. Der maximale Erlös beträgt 292,6 GE.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-training="13" data-raum="3,3,4,2,3,2" data-titel="Aufgabe 6"></div>
+<div data-ab-training="19" data-raum="3,3,4,2,1,2" data-titel="Aufgabe 6">
+<div class="ab-training-loesung" data-aufgabe="19" markdown="1">
+a) $K^{\prime\prime}(x)=0{,}276x-1{,}66=0 \Rightarrow x_w\approx 6{,}01$, und $K^{\prime\prime\prime}(x)=0{,}276\neq 0$. Der Übergang vom degressiven zum progressiven Kostenwachstum liegt bei etwa 6,01 ME.
+
+b) $G(x)=0 \Rightarrow x_1\approx -84{,}24,\ x_2\approx 1{,}23,\ x_3\approx 18{,}44$. Die Gewinngrenze ist die zweite positive Lösung: etwa 18,44 ME.
+
+c) $G'(x)=-0{,}138x^2-5{,}94x+75{,}2$ und $G^{\prime\prime}(x)=-0{,}276x-5{,}94$. Notwendige Bedingung: $G'(x)=0 \Rightarrow x_1\approx -53{,}27,\ x_2\approx 10{,}23$. Hinreichende Bedingung: $G^{\prime\prime}(10{,}23)\approx -8{,}76<0$ (Maximum). Die gewinnmaximale Menge beträgt etwa 10,23 ME.
+
+d) $G(10{,}23)\approx 321{,}23$. Der maximale Gewinn beträgt etwa 321,23 GE.
+
+e) $p(0)=85$. Der Höchstpreis beträgt 85 GE/ME.
+
+f) $p(x)=0$: $-3{,}8x+85=0 \Rightarrow x\approx 22{,}37$. Die Sättigungsmenge beträgt etwa 22,37 ME.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
@@ -290,5 +316,5 @@ Erst bei 15 ME hört der Gewinn auf zu steigen ($G^{\prime\prime}(15)=-6<0$, Ma
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="1,2,4,7,8" data-titel="Abschlusscheck"></div>
 </section>

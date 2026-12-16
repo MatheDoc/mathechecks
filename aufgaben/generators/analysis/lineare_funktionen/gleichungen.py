@@ -1,7 +1,7 @@
-"""Generatoren für Checks 07–08 (Gleichungen / Ungleichungen).
+"""Generatoren für Checks 06–07 (Gleichungen / Ungleichungen).
 
-07  Nullstellen + Vorzeichenbereiche  (nullstellen-vorzeichen)
-08  Schnittpunkte + Vergleichsbereiche (schnittpunkte-vergleich)
+06  Achsenschnittpunkte + Vorzeichenbereiche                  (nullstellen-vorzeichen)
+07  Schnittpunkte + Vergleichsbereiche, parallele Geraden     (schnittpunkte-vergleich)
 """
 
 from __future__ import annotations
@@ -9,11 +9,18 @@ from __future__ import annotations
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical_analysis_calc, mc
+from aufgaben.core.placeholders import (
+    mc,
+    numerical_analysis_calc,
+    numerical_opt_analysis,
+    numerical_opt_none,
+    punkt_eingabe,
+)
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.lineare_funktionen.shared import (
+    INTERCEPTS,
+    SLOPES,
     display_eq,
-    fmt_number,
     linear_latex,
     sample_linear_nice_null,
     sample_two_linear_intersecting,
@@ -21,11 +28,11 @@ from aufgaben.generators.analysis.lineare_funktionen.shared import (
 
 
 # ===================================================================
-# Check 07 – Nullstellen + Vorzeichenbereiche
+# Check 06 – Achsenschnittpunkte + Vorzeichenbereiche
 # ===================================================================
 
 class NullstellenVorzeichenGenerator(TaskGenerator):
-    """Nullstelle berechnen, Vorzeichen links/rechts angeben."""
+    """Nullstelle, Schnittpunkt mit der y-Achse, Vorzeichen links/rechts der Nullstelle."""
 
     generator_key = "analysis.lineare_funktionen.nullstellen_vorzeichen"
 
@@ -40,30 +47,24 @@ class NullstellenVorzeichenGenerator(TaskGenerator):
                 continue
             used.add((m, b))
 
-            x0 = -b / m  # ganzzahlig per Konstruktion
+            x0 = -b / m
             eq = linear_latex(m, b)
 
-            # Vorzeichen links/rechts der Nullstelle
-            if m > 0:
-                links = "negativ"
-                rechts = "positiv"
-            else:
-                links = "positiv"
-                rechts = "negativ"
-
             options_vz = ["positiv", "negativ"]
-            idx_links = options_vz.index(links)
-            idx_rechts = options_vz.index(rechts)
+            idx_links = 1 if m > 0 else 0
+            idx_rechts = 1 - idx_links
 
             tasks.append(Task(
-                einleitung=f"Gegeben:{display_eq(eq)}",
+                einleitung=f"Gegeben ist die lineare Funktion $ f $ mit{display_eq(eq)}",
                 fragen=[
-                    "Nullstelle $ x_0 = $",
-                    "$ f(x) $ ist links der Nullstelle …",
-                    "$ f(x) $ ist rechts der Nullstelle …",
+                    "Berechne die Nullstelle.",
+                    "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
+                    "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
+                    "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat.",
                 ],
                 antworten=[
                     f"$ x_0 = ${numerical_analysis_calc(x0)}",
+                    punkt_eingabe("S_y", numerical_analysis_calc(0), numerical_analysis_calc(b)),
                     mc(options_vz, idx_links),
                     mc(options_vz, idx_rechts),
                 ],
@@ -73,11 +74,11 @@ class NullstellenVorzeichenGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 08 – Schnittpunkte + Vergleichsbereiche
+# Check 07 – Schnittpunkte + Vergleichsbereiche, parallele Geraden
 # ===================================================================
 
 class SchnittpunkteVergleichGenerator(TaskGenerator):
-    """Schnittpunkt zweier Geraden und Vergleich links/rechts."""
+    """Schnittpunkt zweier Geraden und Vergleich links/rechts; jede fünfte Aufgabe mit Parallelen."""
 
     generator_key = "analysis.lineare_funktionen.schnittpunkte_vergleich"
 
@@ -87,52 +88,60 @@ class SchnittpunkteVergleichGenerator(TaskGenerator):
         used: set[tuple[float, float, float, float]] = set()
 
         while len(tasks) < count:
-            m1, b1, m2, b2 = sample_two_linear_intersecting(rng)
+            parallel = len(tasks) % 5 == 4
+            if parallel:
+                m1 = m2 = rng.choice(SLOPES)
+                b1, b2 = rng.sample(INTERCEPTS, 2)
+            else:
+                m1, b1, m2, b2 = sample_two_linear_intersecting(rng)
             key = (m1, b1, m2, b2)
             if key in used:
                 continue
             used.add(key)
 
+            einleitung = (
+                "Gegeben sind die linearen Funktionen $ f $ und $ g $ mit"
+                f"{display_eq(linear_latex(m1, b1, name='f'))}"
+                f"{display_eq(linear_latex(m2, b2, name='g'))}"
+            )
+            frage_s = (
+                "Bestimme den Schnittpunkt der beiden Graphen. "
+                "Gibt es keinen, wähle „existiert nicht“."
+            )
+
+            if parallel:
+                # gleiche Steigung: der Graph mit dem größeren b liegt überall oben
+                tasks.append(Task(
+                    einleitung=einleitung,
+                    fragen=[
+                        frage_s,
+                        "Gib an, welcher Graph oberhalb des anderen verläuft.",
+                    ],
+                    antworten=[
+                        punkt_eingabe("S", numerical_opt_none(), numerical_opt_none()),
+                        mc(["Graph von $ f $", "Graph von $ g $"], 0 if b1 > b2 else 1),
+                    ],
+                ))
+                continue
+
             x_s = (b2 - b1) / (m1 - m2)
             y_s = m1 * x_s + b1
 
-            eq1 = linear_latex(m1, b1, name="f")
-            eq2 = linear_latex(m2, b2, name="g")
-
-            # Wer liegt links vom Schnittpunkt oben?
-            # Vergleiche f(x_s - 1) mit g(x_s - 1)
-            diff_slope = m1 - m2  # f(x) - g(x) = (m1-m2)x + (b1-b2)
-            if diff_slope > 0:
-                # f steigt stärker → links f < g, rechts f > g
-                links = "$ f(x) < g(x) $"
-                rechts = "$ f(x) > g(x) $"
-                idx_links = 0
-                idx_rechts = 1
-            else:
-                links = "$ f(x) > g(x) $"
-                rechts = "$ f(x) < g(x) $"
-                idx_links = 1
-                idx_rechts = 0
-
-            x_s_display = int(x_s) if x_s == int(x_s) else fmt_number(x_s)
-
+            # f(x) - g(x) = (m1 - m2)(x - x_s): bei m1 > m2 links f < g, rechts f > g
             options_vergleich = ["$ f(x) < g(x) $", "$ f(x) > g(x) $"]
+            idx_links = 0 if m1 > m2 else 1
 
             tasks.append(Task(
-                einleitung=(
-                    f"Gegeben:"
-                    f"{display_eq(eq1)}"
-                    f"{display_eq(eq2)}"
-                ),
+                einleitung=einleitung,
                 fragen=[
-                    "Schnittpunkt",
-                    "Links der Schnittstelle gilt …",
-                    "Rechts der Schnittstelle gilt …",
+                    frage_s,
+                    "Gib an, was links der Schnittstelle gilt.",
+                    "Gib an, was rechts der Schnittstelle gilt.",
                 ],
                 antworten=[
-                    f"$ P( ${numerical_analysis_calc(x_s)}$ \\mid ${numerical_analysis_calc(y_s)}$ ) $",
+                    punkt_eingabe("S", numerical_opt_analysis(x_s), numerical_opt_analysis(y_s)),
                     mc(options_vergleich, idx_links),
-                    mc(options_vergleich, idx_rechts),
+                    mc(options_vergleich, 1 - idx_links),
                 ],
             ))
 

@@ -1,0 +1,97 @@
+# Warm-Up zu Check 02 „Polynome ableiten“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__02
+abschluss: '<p>Im Training leitest du sechs Funktionen ab und gibst die Koeffizienten von $f''$ in Normalform an. Produkte multiplizierst du zuerst aus, Konstanten fallen weg.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Drei Regeln reichen'
+    text: '<p>Die Ableitung $f''$ gibt an jeder Stelle die Steigung des Graphen von $f$ an. Für ganzrationale Funktionen bekommst du $f''$ mit drei Regeln, ohne Grenzwert.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Potenzregel'
+        text: '<p><strong>Potenzregel:</strong> Der Exponent wandert als Faktor nach vorn und sinkt um $1$:</p>$$(x^n)''=n\cdot x^{n-1}$$<p>Zum Beispiel $(x^3)''=3x^2$ und $(x)''=(x^1)''=1\cdot x^0=1$.</p>'
+      - typ: aufdecken
+        knopf: 'Faktor- und Summenregel'
+        text: '<p><strong>Faktorregel:</strong> Ein Faktor bleibt stehen: $(4x^3)''=4\cdot 3x^2=12x^2$.</p><p><strong>Summenregel:</strong> Eine Summe wird Summand für Summand abgeleitet. Eine Konstante ohne $x$ ergibt $0$.</p>'
+      - typ: auswahl
+        frage: 'Was ist die Ableitung von $5x$?'
+        optionen:
+          - '$5$'
+          - '$0$'
+          - '$5x$'
+        korrekt: 0
+        hinweis: '$5x=5x^1$. Wende Faktor- und Potenzregel an.'
+        danach: '<p>Genau: $5\cdot 1\cdot x^0=5$. Nur Konstanten ohne $x$ fallen weg.</p><p><strong>Merke:</strong> Termweise ableiten, jeder Summand nach $a\cdot x^n\to a\cdot n\cdot x^{n-1}$. Der Grad sinkt um $1$.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Normalform: termweise'
+    text: '<p>Gesucht ist die Ableitung von</p>$$f(x)=0{,}5x^4-2x^3+3x-7.$$'
+    schritte:
+      - typ: aufdecken
+        frage: 'Jeden Summanden einzeln ableiten.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}(0{,}5x^4)''&=0{,}5\cdot 4x^3=2x^3\\ (3x)''&=3\\ (-7)''&=0\end{align*}$$'
+      - typ: eingabe
+        frage: 'Und der Summand $-2x^3$?'
+        felder:
+          - { label: '$(-2x^3)''=$', loesung: -6, einheit: '$x^2$' }
+        hinweis: 'Faktor mal Exponent: $-2\cdot 3$, der Exponent sinkt auf $2$.'
+        danach: '$$f''(x)=2x^3-6x^2+3$$<p>In $f$ fehlt $x^2$, deshalb fehlt in $f''$ der Summand mit $x$.</p>'
+
+  - phase: vormachen
+    titel: 'Produkt: erst ausmultiplizieren'
+    text: '<p>Gesucht ist die Ableitung von</p>$$g(x)=-(x^2-1)(x-2).$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Wie gehst du vor?'
+        optionen:
+          - 'Erst ausmultiplizieren, dann termweise ableiten.'
+          - 'Jeden Faktor ableiten und die Ableitungen multiplizieren.'
+          - 'Nur den ersten Faktor ableiten.'
+        korrekt: 0
+        hinweis: 'Die drei Regeln gelten für Summen. Ein Produkt musst du erst in eine Summe verwandeln.'
+        danach: '<p>Faktorweise ergäbe $-2x\cdot 1=-2x$, und das ist falsch.</p>'
+      - typ: aufdecken
+        knopf: 'Rechnung zeigen'
+        text: '$$\begin{align*}g(x)&=-(x^3-2x^2-x+2)\\ &=-x^3+2x^2+x-2\\ g''(x)&=-3x^2+4x+1\end{align*}$$'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$h(x)=-x^3+1{,}5x^2-4x+2.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme $h''(x)$ in Normalform.'
+        layout: zeile
+        felder:
+          - { label: '$h''(x)=$', loesung: -3, einheit: '$x^2\;+$', aria: 'Koeffizient von x hoch 2' }
+          - { loesung: 3, einheit: '$x\;+$', aria: 'Koeffizient von x' }
+          - { loesung: -4, aria: 'Absolutglied' }
+        hinweis: '$(-x^3)''=-3x^2$, $(1{,}5x^2)''=3x$, $(-4x)''=-4$, die $2$ fällt weg.'
+
+  - phase: mitmachen
+    titel: 'Ein Produkt'
+    text: '<p>Gegeben ist</p>$$q(x)=-(x^2-2)(x^2-x+1).$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Welcher Term ist $q(x)$ ausmultipliziert?'
+        optionen:
+          - '$-x^4+x^3+x^2-2x+2$'
+          - '$-x^4+x^3-x^2+2x-2$'
+          - '$-x^4+x^3+x^2-2x-2$'
+        korrekt: 0
+        hinweis: 'Erst $(x^2-2)(x^2-x+1)=x^4-x^3-x^2+2x-2$ bilden, dann jedes Vorzeichen umdrehen.'
+      - typ: eingabe
+        frage: 'Bestimme $q''(x)$ in Normalform.'
+        layout: zeile
+        felder:
+          - { label: '$q''(x)=$', loesung: -4, einheit: '$x^3\;+$', aria: 'Koeffizient von x hoch 3' }
+          - { loesung: 3, einheit: '$x^2\;+$', aria: 'Koeffizient von x hoch 2' }
+          - { loesung: 2, einheit: '$x\;+$', aria: 'Koeffizient von x' }
+          - { loesung: -2, aria: 'Absolutglied' }
+        hinweis: 'Leite $-x^4+x^3+x^2-2x+2$ termweise ab.'

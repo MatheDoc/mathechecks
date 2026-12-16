@@ -167,7 +167,34 @@ Probe: $2-1+6=7$, $\ 4-3+3=4$, $\ 6-1+12=17$.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-<div data-ab-training="6" data-raum="12" data-titel="Aufgabe 3"></div>
+<div data-ab-training="6" data-raum="12" data-titel="Aufgabe 3">
+<div class="ab-training-loesung" data-aufgabe="6" markdown="1">
+$$
+\begin{pmatrix}
+1 & 2 & -2 & | & 7\\
+-1 & -3 & 3 & | & -6\\
+-2 & -7 & 6 & | & -19
+\end{pmatrix}
+\xrightarrow[III+2\cdot I]{II+I}
+\begin{pmatrix}
+1 & 2 & -2 & | & 7\\
+0 & -1 & 1 & | & 1\\
+0 & -3 & 2 & | & -5
+\end{pmatrix}
+\xrightarrow{III-3\cdot II}
+\begin{pmatrix}
+1 & 2 & -2 & | & 7\\
+0 & -1 & 1 & | & 1\\
+0 & 0 & -1 & | & -8
+\end{pmatrix}
+$$
+
+$-x_3=-8$, also $x_3=8$. Aus $-x_2+8=1$ folgt $x_2=7$, aus $x_1+2\cdot 7-2\cdot 8=7$ folgt $x_1=9$.
+
+Probe: $9+14-16=7$, $\ -9-21+24=-6$, $\ -18-49+48=-19$.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
@@ -175,7 +202,34 @@ Probe: $2-1+6=7$, $\ 4-3+3=4$, $\ 6-1+12=17$.
 
 Hier steht vor $x_1$ in der ersten Gleichung keine $1$. Damit keine Brüche entstehen, darfst du auch die Zeile, die du umformst, mit einer Zahl multiplizieren, z. B. $2\cdot II-3\cdot I$.
 
-<div data-ab-training="5" data-raum="12" data-titel="Aufgabe 4"></div>
+<div data-ab-training="5" data-raum="12" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="5" markdown="1">
+$$
+\begin{pmatrix}
+2 & -1 & 2 & | & 9\\
+2 & 0 & 1 & | & 15\\
+-1 & 2 & -3 & | & 4
+\end{pmatrix}
+\xrightarrow[2\cdot III+I]{II-I}
+\begin{pmatrix}
+2 & -1 & 2 & | & 9\\
+0 & 1 & -1 & | & 6\\
+0 & 3 & -4 & | & 17
+\end{pmatrix}
+\xrightarrow{III-3\cdot II}
+\begin{pmatrix}
+2 & -1 & 2 & | & 9\\
+0 & 1 & -1 & | & 6\\
+0 & 0 & -1 & | & -1
+\end{pmatrix}
+$$
+
+$-x_3=-1$, also $x_3=1$. Aus $x_2-1=6$ folgt $x_2=7$, aus $2x_1-7+2\cdot 1=9$ folgt $2x_1=14$, also $x_1=7$.
+
+Probe: $14-7+2=9$, $\ 14+1=15$, $\ -7+14-3=4$.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
@@ -233,5 +287,5 @@ $-7x_3=-7$, also $x_3=1$. Aus $x_2+4\cdot 1=2$ folgt $x_2=-2$, aus $x_1+(-2)+2\c
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="0,2,4,5,8" data-titel="Abschlusscheck"></div>
 </section>

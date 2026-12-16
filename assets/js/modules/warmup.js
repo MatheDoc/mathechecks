@@ -1606,9 +1606,10 @@ function renderPlayer(root, data, { lernbereich = "", check = null, contextKey =
     const isLast = active === pages.length - 1;
     backButton.disabled = active === 0;
     const complete = Boolean(pages[active]?.isComplete());
-    // Letzte Karte fertig: Hauptknopf wird zu „Zum Abschluss“.
+    // Letzte Karte: Der Knopf heißt von Anfang an „Zum Abschluss“ (inaktiv, damit der Fuß seine Höhe behält);
+    // ist die Karte fertig, tritt der aktive Abschlussknopf an seine Stelle.
+    nextButton.innerHTML = `${isLast ? "Zum Abschluss" : "Weiter"} <span aria-hidden="true">→</span>`;
     abschlussKnopf(card, { bereit: isLast && complete, haupt: nextButton, onClick: () => void zeigeAbschluss() });
-    nextButton.hidden = isLast;
     nextButton.disabled = !complete;
     renderPhaseBar(phases, pages, active);
   }

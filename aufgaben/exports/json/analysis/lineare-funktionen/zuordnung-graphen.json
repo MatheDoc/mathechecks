@@ -8,8 +8,8 @@
     ],
     "antworten": [
       "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}",
-      "{1:MC:~a~b~c~=d~e}"
+      "{1:MC:~a~b~c~=d~e}",
+      "{1:MC:~a~b~c~d~=e}"
     ],
     "visual": {
       "type": "plot",
@@ -42,8 +42,8 @@
           },
           {
             "coefficients": [
-              3.5,
-              1.0
+              0.75,
+              2.0
             ],
             "mode": "lines",
             "name": "c",
@@ -54,8 +54,8 @@
           },
           {
             "coefficients": [
-              0.5,
-              -3.0
+              3.5,
+              1.0
             ],
             "mode": "lines",
             "name": "d",
@@ -66,8 +66,8 @@
           },
           {
             "coefficients": [
-              -1.0,
-              2.0
+              0.5,
+              -3.0
             ],
             "mode": "lines",
             "name": "e",
@@ -109,9 +109,116 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-2x+3 $?",
-      "Welcher Graph gehört zu $ f(x)=4x-2 $?",
+      "Welcher Graph gehört zu $ f(x)=0{,}25x+2 $?",
+      "Welcher Graph gehört zu $ f(x)=2{,}5x+1 $?",
       "Welcher Graph gehört zu $ f(x)=-0{,}5x-3 $?"
+    ],
+    "antworten": [
+      "{1:MC:~=a~b~c~d~e}",
+      "{1:MC:~a~=b~c~d~e}",
+      "{1:MC:~a~b~c~d~=e}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              0.25,
+              2.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              2.5,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.0,
+              3.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.25,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.5,
+              -3.0
+            ],
+            "mode": "lines",
+            "name": "e",
+            "line": {
+              "color": "#9467bd",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 209,
+        "layout": {
+          "title": "",
+          "xaxis": {
+            "title": "x",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "yaxis": {
+            "title": "y",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "showlegend": true
+        },
+        "width": 700,
+        "height": 500,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne die Gleichungen den Graphen zu.",
+    "fragen": [
+      "Welcher Graph gehört zu $ f(x)=-x+6 $?",
+      "Welcher Graph gehört zu $ f(x)=0{,}75x+6 $?",
+      "Welcher Graph gehört zu $ f(x)=-0{,}75x-3 $?"
     ],
     "antworten": [
       "{1:MC:~a~=b~c~d~e}",
@@ -125,8 +232,8 @@
         "curves": [
           {
             "coefficients": [
-              2.5,
-              1.0
+              0.75,
+              0.0
             ],
             "mode": "lines",
             "name": "a",
@@ -137,8 +244,8 @@
           },
           {
             "coefficients": [
-              -2.0,
-              3.0
+              -1.0,
+              6.0
             ],
             "mode": "lines",
             "name": "b",
@@ -149,8 +256,8 @@
           },
           {
             "coefficients": [
-              4.0,
-              -2.0
+              0.75,
+              6.0
             ],
             "mode": "lines",
             "name": "c",
@@ -161,7 +268,7 @@
           },
           {
             "coefficients": [
-              -0.5,
+              -0.75,
               -3.0
             ],
             "mode": "lines",
@@ -173,8 +280,8 @@
           },
           {
             "coefficients": [
-              -3.5,
-              -2.0
+              -1.5,
+              3.0
             ],
             "mode": "lines",
             "name": "e",
@@ -216,9 +323,116 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-0{,}5x-4 $?",
-      "Welcher Graph gehört zu $ f(x)=x-5 $?",
-      "Welcher Graph gehört zu $ f(x)=-2{,}5x+1 $?"
+      "Welcher Graph gehört zu $ f(x)=-2{,}5x-5 $?",
+      "Welcher Graph gehört zu $ f(x)=3{,}5x-6 $?",
+      "Welcher Graph gehört zu $ f(x)=-3x+3 $?"
+    ],
+    "antworten": [
+      "{1:MC:~a~=b~c~d~e}",
+      "{1:MC:~a~b~=c~d~e}",
+      "{1:MC:~a~b~c~=d~e}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              -3.0,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.5,
+              -5.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              3.5,
+              -6.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -3.0,
+              3.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.0,
+              2.0
+            ],
+            "mode": "lines",
+            "name": "e",
+            "line": {
+              "color": "#9467bd",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 209,
+        "layout": {
+          "title": "",
+          "xaxis": {
+            "title": "x",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "yaxis": {
+            "title": "y",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "showlegend": true
+        },
+        "width": 700,
+        "height": 500,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne die Gleichungen den Graphen zu.",
+    "fragen": [
+      "Welcher Graph gehört zu $ f(x)=2x+3 $?",
+      "Welcher Graph gehört zu $ f(x)=-1{,}25x+3 $?",
+      "Welcher Graph gehört zu $ f(x)=-4x+2 $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
@@ -232,8 +446,8 @@
         "curves": [
           {
             "coefficients": [
-              -0.5,
-              -4.0
+              2.0,
+              3.0
             ],
             "mode": "lines",
             "name": "a",
@@ -245,7 +459,7 @@
           {
             "coefficients": [
               2.0,
-              0.0
+              -1.0
             ],
             "mode": "lines",
             "name": "b",
@@ -256,8 +470,8 @@
           },
           {
             "coefficients": [
-              1.0,
-              -5.0
+              -1.25,
+              3.0
             ],
             "mode": "lines",
             "name": "c",
@@ -268,8 +482,8 @@
           },
           {
             "coefficients": [
-              -2.0,
-              -5.0
+              -1.25,
+              -2.0
             ],
             "mode": "lines",
             "name": "d",
@@ -280,115 +494,8 @@
           },
           {
             "coefficients": [
-              -2.5,
-              1.0
-            ],
-            "mode": "lines",
-            "name": "e",
-            "line": {
-              "color": "#9467bd",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 209,
-        "layout": {
-          "title": "",
-          "xaxis": {
-            "title": "x",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "yaxis": {
-            "title": "y",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "showlegend": true
-        },
-        "width": 700,
-        "height": 500,
-        "scale": 1
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne die Gleichungen den Graphen zu.",
-    "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-2x+2 $?",
-      "Welcher Graph gehört zu $ f(x)=2x-1 $?",
-      "Welcher Graph gehört zu $ f(x)=x-6 $?"
-    ],
-    "antworten": [
-      "{1:MC:~=a~b~c~d~e}",
-      "{1:MC:~a~b~c~=d~e}",
-      "{1:MC:~a~b~c~d~=e}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
+              -4.0,
               2.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.5,
-              -1.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              -1.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -6.0
             ],
             "mode": "lines",
             "name": "e",
@@ -432,12 +539,12 @@
     "fragen": [
       "Welcher Graph gehört zu $ f(x)=-3x-5 $?",
       "Welcher Graph gehört zu $ f(x)=-0{,}5x+2 $?",
-      "Welcher Graph gehört zu $ f(x)=-3{,}5x+6 $?"
+      "Welcher Graph gehört zu $ f(x)=1{,}5x+6 $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
       "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}"
+      "{1:MC:~a~b~c~d~=e}"
     ],
     "visual": {
       "type": "plot",
@@ -470,8 +577,8 @@
           },
           {
             "coefficients": [
-              -3.5,
-              6.0
+              1.0,
+              0.0
             ],
             "mode": "lines",
             "name": "c",
@@ -482,8 +589,8 @@
           },
           {
             "coefficients": [
-              1.0,
-              0.0
+              1.5,
+              -6.0
             ],
             "mode": "lines",
             "name": "d",
@@ -495,7 +602,7 @@
           {
             "coefficients": [
               1.5,
-              -6.0
+              6.0
             ],
             "mode": "lines",
             "name": "e",
@@ -538,12 +645,12 @@
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
       "Welcher Graph gehört zu $ f(x)=-x+6 $?",
-      "Welcher Graph gehört zu $ f(x)=-1{,}5x-6 $?",
-      "Welcher Graph gehört zu $ f(x)=-x+4 $?"
+      "Welcher Graph gehört zu $ f(x)=0{,}25x-1 $?",
+      "Welcher Graph gehört zu $ f(x)=-3{,}5x-3 $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}",
+      "{1:MC:~a~=b~c~d~e}",
       "{1:MC:~a~b~c~=d~e}"
     ],
     "visual": {
@@ -565,7 +672,7 @@
           },
           {
             "coefficients": [
-              1.5,
+              0.25,
               -1.0
             ],
             "mode": "lines",
@@ -577,7 +684,114 @@
           },
           {
             "coefficients": [
-              -1.5,
+              1.5,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -3.5,
+              -3.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.25,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "e",
+            "line": {
+              "color": "#9467bd",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 209,
+        "layout": {
+          "title": "",
+          "xaxis": {
+            "title": "x",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "yaxis": {
+            "title": "y",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "showlegend": true
+        },
+        "width": 700,
+        "height": 500,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne die Gleichungen den Graphen zu.",
+    "fragen": [
+      "Welcher Graph gehört zu $ f(x)=-4x-2 $?",
+      "Welcher Graph gehört zu $ f(x)=1{,}5x-4 $?",
+      "Welcher Graph gehört zu $ f(x)=x-3 $?"
+    ],
+    "antworten": [
+      "{1:MC:~=a~b~c~d~e}",
+      "{1:MC:~a~=b~c~d~e}",
+      "{1:MC:~a~b~c~d~=e}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              -4.0,
+              -2.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.5,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.5,
               -6.0
             ],
             "mode": "lines",
@@ -589,8 +803,8 @@
           },
           {
             "coefficients": [
-              -1.0,
-              4.0
+              1.5,
+              0.0
             ],
             "mode": "lines",
             "name": "d",
@@ -599,117 +813,10 @@
               "width": 2.5
             }
           },
-          {
-            "coefficients": [
-              3.0,
-              -5.0
-            ],
-            "mode": "lines",
-            "name": "e",
-            "line": {
-              "color": "#9467bd",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 209,
-        "layout": {
-          "title": "",
-          "xaxis": {
-            "title": "x",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "yaxis": {
-            "title": "y",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "showlegend": true
-        },
-        "width": 700,
-        "height": 500,
-        "scale": 1
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne die Gleichungen den Graphen zu.",
-    "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-2x-5 $?",
-      "Welcher Graph gehört zu $ f(x)=-4x-1 $?",
-      "Welcher Graph gehört zu $ f(x)=-2{,}5x+5 $?"
-    ],
-    "antworten": [
-      "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}",
-      "{1:MC:~a~b~c~d~=e}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
           {
             "coefficients": [
               1.0,
-              -1.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              -5.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -4.0,
-              -1.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              3.0,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.5,
-              5.0
+              -3.0
             ],
             "mode": "lines",
             "name": "e",
@@ -751,8 +858,8 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-3x+2 $?",
       "Welcher Graph gehört zu $ f(x)=-1{,}5x+3 $?",
+      "Welcher Graph gehört zu $ f(x)=1{,}25x-3 $?",
       "Welcher Graph gehört zu $ f(x)=-x-1 $?"
     ],
     "antworten": [
@@ -767,8 +874,8 @@
         "curves": [
           {
             "coefficients": [
-              -0.5,
-              -4.0
+              -3.0,
+              2.0
             ],
             "mode": "lines",
             "name": "a",
@@ -779,8 +886,8 @@
           },
           {
             "coefficients": [
-              -3.0,
-              2.0
+              -1.5,
+              3.0
             ],
             "mode": "lines",
             "name": "b",
@@ -791,8 +898,8 @@
           },
           {
             "coefficients": [
-              -1.5,
-              3.0
+              1.25,
+              -3.0
             ],
             "mode": "lines",
             "name": "c",
@@ -860,12 +967,12 @@
     "fragen": [
       "Welcher Graph gehört zu $ f(x)=x-6 $?",
       "Welcher Graph gehört zu $ f(x)=4x+5 $?",
-      "Welcher Graph gehört zu $ f(x)=3{,}5x $?"
+      "Welcher Graph gehört zu $ f(x)=-0{,}75x-3 $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
       "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}"
+      "{1:MC:~a~b~c~d~=e}"
     ],
     "visual": {
       "type": "plot",
@@ -922,8 +1029,8 @@
           },
           {
             "coefficients": [
-              -1.0,
-              -6.0
+              -0.75,
+              -3.0
             ],
             "mode": "lines",
             "name": "e",
@@ -965,13 +1072,13 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=3{,}5x+2 $?",
-      "Welcher Graph gehört zu $ f(x)=2x+3 $?",
-      "Welcher Graph gehört zu $ f(x)=-4x-5 $?"
+      "Welcher Graph gehört zu $ f(x)=3{,}5x+3 $?",
+      "Welcher Graph gehört zu $ f(x)=-1{,}25x-1 $?",
+      "Welcher Graph gehört zu $ f(x)=-2{,}5x+1 $?"
     ],
     "antworten": [
-      "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}",
+      "{1:MC:~=a~b~c~d~e}",
+      "{1:MC:~a~b~c~=d~e}",
       "{1:MC:~a~b~c~d~=e}"
     ],
     "visual": {
@@ -982,7 +1089,7 @@
           {
             "coefficients": [
               3.5,
-              6.0
+              3.0
             ],
             "mode": "lines",
             "name": "a",
@@ -994,7 +1101,7 @@
           {
             "coefficients": [
               3.5,
-              2.0
+              6.0
             ],
             "mode": "lines",
             "name": "b",
@@ -1005,8 +1112,8 @@
           },
           {
             "coefficients": [
-              2.0,
-              3.0
+              -0.75,
+              1.0
             ],
             "mode": "lines",
             "name": "c",
@@ -1017,8 +1124,8 @@
           },
           {
             "coefficients": [
-              -2.5,
-              1.0
+              -1.25,
+              -1.0
             ],
             "mode": "lines",
             "name": "d",
@@ -1029,8 +1136,8 @@
           },
           {
             "coefficients": [
-              -4.0,
-              -5.0
+              -2.5,
+              1.0
             ],
             "mode": "lines",
             "name": "e",
@@ -1073,13 +1180,13 @@
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
       "Welcher Graph gehört zu $ f(x)=-3x+4 $?",
-      "Welcher Graph gehört zu $ f(x)=3x-3 $?",
-      "Welcher Graph gehört zu $ f(x)=4x-1 $?"
+      "Welcher Graph gehört zu $ f(x)=-0{,}75x-3 $?",
+      "Welcher Graph gehört zu $ f(x)=-2{,}5x-5 $?"
     ],
     "antworten": [
-      "{1:MC:~=a~b~c~d~e}",
+      "{1:MC:~a~=b~c~d~e}",
       "{1:MC:~a~b~=c~d~e}",
-      "{1:MC:~a~b~c~d~=e}"
+      "{1:MC:~a~b~c~=d~e}"
     ],
     "visual": {
       "type": "plot",
@@ -1088,8 +1195,8 @@
         "curves": [
           {
             "coefficients": [
-              -3.0,
-              4.0
+              -2.0,
+              2.0
             ],
             "mode": "lines",
             "name": "a",
@@ -1100,8 +1207,8 @@
           },
           {
             "coefficients": [
-              -1.0,
-              -5.0
+              -3.0,
+              4.0
             ],
             "mode": "lines",
             "name": "b",
@@ -1112,7 +1219,7 @@
           },
           {
             "coefficients": [
-              3.0,
+              -0.75,
               -3.0
             ],
             "mode": "lines",
@@ -1124,8 +1231,8 @@
           },
           {
             "coefficients": [
-              0.5,
-              3.0
+              -2.5,
+              -5.0
             ],
             "mode": "lines",
             "name": "d",
@@ -1136,8 +1243,8 @@
           },
           {
             "coefficients": [
-              4.0,
-              -1.0
+              0.75,
+              0.0
             ],
             "mode": "lines",
             "name": "e",
@@ -1179,9 +1286,9 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-3x+6 $?",
-      "Welcher Graph gehört zu $ f(x)=-3x+2 $?",
-      "Welcher Graph gehört zu $ f(x)=-x+4 $?"
+      "Welcher Graph gehört zu $ f(x)=4x-1 $?",
+      "Welcher Graph gehört zu $ f(x)=-0{,}75x-5 $?",
+      "Welcher Graph gehört zu $ f(x)=-0{,}75x+6 $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
@@ -1195,8 +1302,8 @@
         "curves": [
           {
             "coefficients": [
-              -3.0,
-              6.0
+              4.0,
+              -1.0
             ],
             "mode": "lines",
             "name": "a",
@@ -1207,8 +1314,8 @@
           },
           {
             "coefficients": [
-              -3.0,
-              2.0
+              -0.75,
+              -5.0
             ],
             "mode": "lines",
             "name": "b",
@@ -1219,8 +1326,8 @@
           },
           {
             "coefficients": [
-              -1.0,
-              4.0
+              -0.75,
+              6.0
             ],
             "mode": "lines",
             "name": "c",
@@ -1231,8 +1338,8 @@
           },
           {
             "coefficients": [
-              -1.5,
-              -2.0
+              -0.75,
+              4.0
             ],
             "mode": "lines",
             "name": "d",
@@ -1243,8 +1350,8 @@
           },
           {
             "coefficients": [
-              -1.0,
-              -2.0
+              -3.0,
+              6.0
             ],
             "mode": "lines",
             "name": "e",
@@ -1286,13 +1393,13 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=3x+6 $?",
-      "Welcher Graph gehört zu $ f(x)=-2x-4 $?",
-      "Welcher Graph gehört zu $ f(x)=-2{,}5x+1 $?"
+      "Welcher Graph gehört zu $ f(x)=-1{,}5x-2 $?",
+      "Welcher Graph gehört zu $ f(x)=2x-4 $?",
+      "Welcher Graph gehört zu $ f(x)=3x+6 $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}",
+      "{1:MC:~a~b~c~=d~e}",
       "{1:MC:~a~b~c~d~=e}"
     ],
     "visual": {
@@ -1302,8 +1409,8 @@
         "curves": [
           {
             "coefficients": [
-              3.0,
-              6.0
+              -1.5,
+              -2.0
             ],
             "mode": "lines",
             "name": "a",
@@ -1314,7 +1421,114 @@
           },
           {
             "coefficients": [
-              2.5,
+              -3.0,
+              3.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -1.0,
+              -2.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              2.0,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              3.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "e",
+            "line": {
+              "color": "#9467bd",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 209,
+        "layout": {
+          "title": "",
+          "xaxis": {
+            "title": "x",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "yaxis": {
+            "title": "y",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "showlegend": true
+        },
+        "width": 700,
+        "height": 500,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne die Gleichungen den Graphen zu.",
+    "fragen": [
+      "Welcher Graph gehört zu $ f(x)=-2x-4 $?",
+      "Welcher Graph gehört zu $ f(x)=-0{,}75x-5 $?",
+      "Welcher Graph gehört zu $ f(x)=1{,}25x-5 $?"
+    ],
+    "antworten": [
+      "{1:MC:~=a~b~c~d~e}",
+      "{1:MC:~a~=b~c~d~e}",
+      "{1:MC:~a~b~=c~d~e}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              -2.0,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.75,
               -5.0
             ],
             "mode": "lines",
@@ -1326,7 +1540,221 @@
           },
           {
             "coefficients": [
-              -2.0,
+              1.25,
+              -5.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              4.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.5,
+              5.0
+            ],
+            "mode": "lines",
+            "name": "e",
+            "line": {
+              "color": "#9467bd",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 209,
+        "layout": {
+          "title": "",
+          "xaxis": {
+            "title": "x",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "yaxis": {
+            "title": "y",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "showlegend": true
+        },
+        "width": 700,
+        "height": 500,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne die Gleichungen den Graphen zu.",
+    "fragen": [
+      "Welcher Graph gehört zu $ f(x)=-1{,}25x-5 $?",
+      "Welcher Graph gehört zu $ f(x)=2{,}5x-5 $?",
+      "Welcher Graph gehört zu $ f(x)=-4x+6 $?"
+    ],
+    "antworten": [
+      "{1:MC:~a~=b~c~d~e}",
+      "{1:MC:~a~b~=c~d~e}",
+      "{1:MC:~a~b~c~=d~e}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              2.0,
+              2.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -1.25,
+              -5.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              2.5,
+              -5.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -4.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.5,
+              5.0
+            ],
+            "mode": "lines",
+            "name": "e",
+            "line": {
+              "color": "#9467bd",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 209,
+        "layout": {
+          "title": "",
+          "xaxis": {
+            "title": "x",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "yaxis": {
+            "title": "y",
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1,
+            "zeroline": true
+          },
+          "showlegend": true
+        },
+        "width": 700,
+        "height": 500,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne die Gleichungen den Graphen zu.",
+    "fragen": [
+      "Welcher Graph gehört zu $ f(x)=-0{,}75x-4 $?",
+      "Welcher Graph gehört zu $ f(x)=-3x-4 $?",
+      "Welcher Graph gehört zu $ f(x)=0{,}5x+3 $?"
+    ],
+    "antworten": [
+      "{1:MC:~a~=b~c~d~e}",
+      "{1:MC:~a~b~=c~d~e}",
+      "{1:MC:~a~b~c~d~=e}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              2.5,
+              -5.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.75,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -3.0,
               -4.0
             ],
             "mode": "lines",
@@ -1338,8 +1766,8 @@
           },
           {
             "coefficients": [
-              -2.5,
-              4.0
+              0.25,
+              1.0
             ],
             "mode": "lines",
             "name": "d",
@@ -1350,8 +1778,8 @@
           },
           {
             "coefficients": [
-              -2.5,
-              1.0
+              0.5,
+              3.0
             ],
             "mode": "lines",
             "name": "e",
@@ -1393,12 +1821,12 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=x-1 $?",
-      "Welcher Graph gehört zu $ f(x)=-2{,}5x-6 $?",
-      "Welcher Graph gehört zu $ f(x)=-2{,}5x+5 $?"
+      "Welcher Graph gehört zu $ f(x)=-1{,}25x+5 $?",
+      "Welcher Graph gehört zu $ f(x)=-2x-3 $?",
+      "Welcher Graph gehört zu $ f(x)=-1{,}25x+2 $?"
     ],
     "antworten": [
-      "{1:MC:~=a~b~c~d~e}",
+      "{1:MC:~a~=b~c~d~e}",
       "{1:MC:~a~b~=c~d~e}",
       "{1:MC:~a~b~c~=d~e}"
     ],
@@ -1409,8 +1837,8 @@
         "curves": [
           {
             "coefficients": [
-              1.0,
-              -1.0
+              -1.5,
+              -3.0
             ],
             "mode": "lines",
             "name": "a",
@@ -1421,127 +1849,20 @@
           },
           {
             "coefficients": [
-              -3.0,
-              0.0
+              -1.25,
+              5.0
             ],
             "mode": "lines",
             "name": "b",
             "line": {
               "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.5,
-              -6.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.5,
-              5.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              3.5,
-              -1.0
-            ],
-            "mode": "lines",
-            "name": "e",
-            "line": {
-              "color": "#9467bd",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 209,
-        "layout": {
-          "title": "",
-          "xaxis": {
-            "title": "x",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "yaxis": {
-            "title": "y",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "showlegend": true
-        },
-        "width": 700,
-        "height": 500,
-        "scale": 1
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne die Gleichungen den Graphen zu.",
-    "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-1{,}5x-5 $?",
-      "Welcher Graph gehört zu $ f(x)=-2x+3 $?",
-      "Welcher Graph gehört zu $ f(x)=-1{,}5x-3 $?"
-    ],
-    "antworten": [
-      "{1:MC:~=a~b~c~d~e}",
-      "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~c~d~=e}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -1.5,
-              -5.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
               "width": 2.5
             }
           },
           {
             "coefficients": [
               -2.0,
-              3.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              3.5,
-              -2.0
+              -3.0
             ],
             "mode": "lines",
             "name": "c",
@@ -1552,8 +1873,8 @@
           },
           {
             "coefficients": [
-              0.5,
-              -3.0
+              -1.25,
+              2.0
             ],
             "mode": "lines",
             "name": "d",
@@ -1562,117 +1883,10 @@
               "width": 2.5
             }
           },
-          {
-            "coefficients": [
-              -1.5,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "e",
-            "line": {
-              "color": "#9467bd",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 209,
-        "layout": {
-          "title": "",
-          "xaxis": {
-            "title": "x",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "yaxis": {
-            "title": "y",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "showlegend": true
-        },
-        "width": 700,
-        "height": 500,
-        "scale": 1
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne die Gleichungen den Graphen zu.",
-    "fragen": [
-      "Welcher Graph gehört zu $ f(x)=2x-3 $?",
-      "Welcher Graph gehört zu $ f(x)=-2x-2 $?",
-      "Welcher Graph gehört zu $ f(x)=2x+3 $?"
-    ],
-    "antworten": [
-      "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~c~=d~e}",
-      "{1:MC:~a~b~c~d~=e}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
           {
             "coefficients": [
               -2.5,
               6.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -5.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              3.0
             ],
             "mode": "lines",
             "name": "e",
@@ -1715,8 +1929,8 @@
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
       "Welcher Graph gehört zu $ f(x)=-3x-4 $?",
-      "Welcher Graph gehört zu $ f(x)=2x+4 $?",
-      "Welcher Graph gehört zu $ f(x)=-2x+1 $?"
+      "Welcher Graph gehört zu $ f(x)=0{,}5x-1 $?",
+      "Welcher Graph gehört zu $ f(x)=-1{,}5x-6 $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
@@ -1742,233 +1956,19 @@
           },
           {
             "coefficients": [
-              2.0,
-              4.0
+              0.5,
+              -1.0
             ],
             "mode": "lines",
             "name": "b",
             "line": {
               "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.5,
-              -6.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.5,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              1.0
-            ],
-            "mode": "lines",
-            "name": "e",
-            "line": {
-              "color": "#9467bd",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 209,
-        "layout": {
-          "title": "",
-          "xaxis": {
-            "title": "x",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "yaxis": {
-            "title": "y",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "showlegend": true
-        },
-        "width": 700,
-        "height": 500,
-        "scale": 1
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne die Gleichungen den Graphen zu.",
-    "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-0{,}5x $?",
-      "Welcher Graph gehört zu $ f(x)=3{,}5x+5 $?",
-      "Welcher Graph gehört zu $ f(x)=-3x+6 $?"
-    ],
-    "antworten": [
-      "{1:MC:~=a~b~c~d~e}",
-      "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~c~=d~e}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -0.5,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
               "width": 2.5
             }
           },
           {
             "coefficients": [
               3.5,
-              5.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              3.0,
-              -6.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -3.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -0.5,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "e",
-            "line": {
-              "color": "#9467bd",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 209,
-        "layout": {
-          "title": "",
-          "xaxis": {
-            "title": "x",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "yaxis": {
-            "title": "y",
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1,
-            "zeroline": true
-          },
-          "showlegend": true
-        },
-        "width": 700,
-        "height": 500,
-        "scale": 1
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne die Gleichungen den Graphen zu.",
-    "fragen": [
-      "Welcher Graph gehört zu $ f(x)=-2x+4 $?",
-      "Welcher Graph gehört zu $ f(x)=2x+3 $?",
-      "Welcher Graph gehört zu $ f(x)=-1{,}5x $?"
-    ],
-    "antworten": [
-      "{1:MC:~a~=b~c~d~e}",
-      "{1:MC:~a~b~c~=d~e}",
-      "{1:MC:~a~b~c~d~=e}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -3.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              0.5,
               0.0
             ],
             "mode": "lines",
@@ -1981,7 +1981,7 @@
           {
             "coefficients": [
               2.0,
-              3.0
+              4.0
             ],
             "mode": "lines",
             "name": "d",
@@ -1993,7 +1993,7 @@
           {
             "coefficients": [
               -1.5,
-              0.0
+              -6.0
             ],
             "mode": "lines",
             "name": "e",
@@ -2035,14 +2035,14 @@
   {
     "einleitung": "Ordne die Gleichungen den Graphen zu.",
     "fragen": [
-      "Welcher Graph gehört zu $ f(x)=3x-4 $?",
-      "Welcher Graph gehört zu $ f(x)=1{,}5x+5 $?",
-      "Welcher Graph gehört zu $ f(x)=x $?"
+      "Welcher Graph gehört zu $ f(x)=3{,}5x-4 $?",
+      "Welcher Graph gehört zu $ f(x)=-4x+4 $?",
+      "Welcher Graph gehört zu $ f(x)=-0{,}5x $?"
     ],
     "antworten": [
       "{1:MC:~=a~b~c~d~e}",
-      "{1:MC:~a~b~=c~d~e}",
-      "{1:MC:~a~b~c~=d~e}"
+      "{1:MC:~a~=b~c~d~e}",
+      "{1:MC:~a~b~=c~d~e}"
     ],
     "visual": {
       "type": "plot",
@@ -2051,7 +2051,7 @@
         "curves": [
           {
             "coefficients": [
-              3.0,
+              3.5,
               -4.0
             ],
             "mode": "lines",
@@ -2064,7 +2064,7 @@
           {
             "coefficients": [
               -4.0,
-              6.0
+              4.0
             ],
             "mode": "lines",
             "name": "b",
@@ -2075,8 +2075,8 @@
           },
           {
             "coefficients": [
-              1.5,
-              5.0
+              -0.5,
+              0.0
             ],
             "mode": "lines",
             "name": "c",
@@ -2087,8 +2087,8 @@
           },
           {
             "coefficients": [
-              1.0,
-              0.0
+              3.5,
+              5.0
             ],
             "mode": "lines",
             "name": "d",
@@ -2099,8 +2099,8 @@
           },
           {
             "coefficients": [
-              3.5,
-              5.0
+              3.0,
+              -6.0
             ],
             "mode": "lines",
             "name": "e",

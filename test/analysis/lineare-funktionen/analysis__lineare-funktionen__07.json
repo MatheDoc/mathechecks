@@ -26,9 +26,9 @@
             "fehler": ["Vorzeichen beim Auflösen vertauscht", "Differenz der Steigungen als Schnittstelle angegeben", "Steigung \\(2\\) mit dem y-Achsenabschnitt \\(3\\) multipliziert"]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x+4\\) und \\(g(x)=3x\\). Wie groß ist \\(x_S\\)?",
-            "antworten": ["\\(2\\)", "\\(-2\\)", "\\(4\\)", "\\(1\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Y-Achsenabschnitt ohne Division durch \\(2\\) übernommen", "Steigung von \\(f\\) als Schnittstelle angegeben"]
+            "frage": "Gegeben sind \\(f(x)=2x+1\\) und \\(g(x)=2x-3\\). Wie viele Schnittpunkte haben die Graphen?",
+            "antworten": ["keinen", "genau einen", "genau zwei", "unendlich viele"],
+            "fehler": ["Gleiche Steigung übersehen", "Zwei Geraden mit zwei Schnittpunkten angenommen", "Parallele mit identischen Geraden verwechselt"]
         },
         {
             "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Es gilt \\(m_f=1\\) und \\(m_g=-1\\). Welche Aussage stimmt für \\(x>2\\)?",

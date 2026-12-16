@@ -20,7 +20,7 @@
       <text>analysis__lineare-funktionen__08-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz bestimmt den Schnittpunkt der Graphen von \(f\) und \(g\)?</p>]]></text>
+      <text><![CDATA[<p>Taxikosten in Euro werden durch \(K(x)=2x+4\) beschrieben, wobei \(x\) die gefahrenen Kilometer angibt. Was bedeutet \(m=2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=g(x)\)</p>]]></text>
+      <text><![CDATA[<p>Jeder Kilometer kostet zusätzlich \(2\) €.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0\)</p>]]></text>
+      <text><![CDATA[<p>Die Grundgebühr beträgt \(2\) €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(f\) statt Schnittpunkt gesucht</p>]]></text>
+        <text><![CDATA[<p>Steigung mit der Grundgebühr verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(g(x)=0\)</p>]]></text>
+      <text><![CDATA[<p>Nach \(2\) km kostet die Fahrt \(4\) €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstelle von \(g\) statt Schnittpunkt gesucht</p>]]></text>
+        <text><![CDATA[<p>Steigung als konkrete Kilometerzahl gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(0)=g(1)\)</p>]]></text>
+      <text><![CDATA[<p>Die Fahrt kostet immer \(2\) €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswerte an verschiedenen Stellen verglichen</p>]]></text>
+        <text><![CDATA[<p>Änderungsrate als konstanten Gesamtpreis gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__lineare-funktionen__08-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x+1\) und \(g(x)=-x+5\). Welche Gleichung liefert die x-Koordinate des Schnittpunkts?</p>]]></text>
+      <text><![CDATA[<p>Die Taxikosten in Euro sind \(K(x)=2x+4\), mit \(x\) in km. Was bedeutet \(b=4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x+1=-x+5\)</p>]]></text>
+      <text><![CDATA[<p>Die Grundgebühr beträgt \(4\) €.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x+1=0\)</p>]]></text>
+      <text><![CDATA[<p>Jeder Kilometer kostet \(4\) €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Nullstelle von \(f\) angesetzt</p>]]></text>
+        <text><![CDATA[<p>Y-Achsenabschnitt mit der Änderungsrate verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-x+5=0\)</p>]]></text>
+      <text><![CDATA[<p>Nach \(4\) km ist die Fahrt kostenlos.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Nullstelle von \(g\) angesetzt</p>]]></text>
+        <text><![CDATA[<p>Y-Achsenabschnitt als Nullstelle gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x+1=x+5\)</p>]]></text>
+      <text><![CDATA[<p>Die Fahrtstrecke beträgt immer \(4\) km.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen im Funktionsterm von \(g\) verloren</p>]]></text>
+        <text><![CDATA[<p>Kostenwert als feste Eingabegröße gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__lineare-funktionen__08-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x+1\) und \(g(x)=-x+5\). Wie groß ist \(x_S\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet \(m=-5\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>Der Vorrat nimmt pro Stunde um \(5\) Liter ab.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>Zu Beginn sind \(5\) Liter vorhanden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Steigung mit dem Anfangswert verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>Der Vorrat nimmt pro Stunde um \(5\) Liter zu.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Koordinate des Schnittpunkts vermutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Änderungsrate übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>Nach \(5\) Stunden ist der Vorrat leer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenz der y-Achsenabschnitte ohne Division durch \(2\) übernommen</p>]]></text>
+        <text><![CDATA[<p>Änderungsrate als Zeitpunkt der Leerung gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__lineare-funktionen__08-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für einen Schnittpunkt gilt \(x_S=2\) und \(f(x)=x+1\). Wie groß ist \(y_S\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet \(b=40\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>Zu Beginn sind \(40\) Liter vorhanden.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>Pro Stunde fließen \(40\) Liter ab.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate direkt als y-Koordinate übernommen</p>]]></text>
+        <text><![CDATA[<p>Anfangswert mit der Änderungsrate verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>Nach \(40\) Stunden ist der Vorrat leer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den y-Achsenabschnitt angegeben</p>]]></text>
+        <text><![CDATA[<p>Anfangswert als Zeitpunkt gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>Der Vorrat nimmt auf \(40\) Liter pro Stunde zu.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zuerst addiert und dann nochmals \(1\) addiert</p>]]></text>
+        <text><![CDATA[<p>Anfangswert als Änderungsrate gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__lineare-funktionen__08-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=2x\) und \(g(x)=x+3\). Wie groß ist \(x_S\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Größe startet bei \(3\) und wächst pro Zeiteinheit um \(2\). Welches Modell passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(y=2x+3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-3\)</p>]]></text>
+      <text><![CDATA[<p>\(y=3x+2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Startwert und Änderungsrate vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(y=-2x+3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenz der Steigungen als Schnittstelle angegeben</p>]]></text>
+        <text><![CDATA[<p>Wachstum als Abnahme modelliert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(y=2x-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung \(2\) mit dem y-Achsenabschnitt \(3\) multipliziert</p>]]></text>
+        <text><![CDATA[<p>Positiven Startwert mit negativem Vorzeichen eingesetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__08-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x+4\) und \(g(x)=3x\). Wie groß ist \(x_S\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Vorrat beträgt anfangs \(20\) Liter und sinkt pro Stunde um \(4\) Liter. Welches Modell passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(V(t)=-4t+20\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>\(V(t)=4t+20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Abnahme mit positiver Steigung modelliert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(V(t)=-20t+4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt ohne Division durch \(2\) übernommen</p>]]></text>
+        <text><![CDATA[<p>Anfangswert und Änderungsrate vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(V(t)=20t-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung von \(f\) als Schnittstelle angegeben</p>]]></text>
+        <text><![CDATA[<p>Anfangswert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__08-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Es gilt \(m_f=1\) und \(m_g=-1\). Welche Aussage stimmt für \(x>2\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Taxi verlangt \(5\) € Grundgebühr und \(2\) € pro Kilometer. Wie viel kosten \(3\) km?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)>g(x)\)</p>]]></text>
+      <text><![CDATA[<p>\(11\) €</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)<g(x)\)</p>]]></text>
+      <text><![CDATA[<p>\(6\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigungsreihenfolge rechts vom Schnittpunkt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Nur die Kilometerkosten berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=g(x)\)</p>]]></text>
+      <text><![CDATA[<p>\(10\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichheit fälschlich über den Schnittpunkt hinaus angenommen</p>]]></text>
+        <text><![CDATA[<p>Grundgebühr mit dem Kilometerpreis multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Funktionswerte sind negativ.</p>]]></text>
+      <text><![CDATA[<p>\(7\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet</p>]]></text>
+        <text><![CDATA[<p>Grundgebühr und Kilometerpreis nur einmal addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__lineare-funktionen__08-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Es gilt \(m_f=1\) und \(m_g=-1\). Welche Aussage stimmt für \(x<2\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Wasservorrat wird durch \(V(t)=-5t+30\) beschrieben. Wie viele Liter sind nach \(4\) Stunden vorhanden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)<g(x)\)</p>]]></text>
+      <text><![CDATA[<p>\(10\) Liter</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)>g(x)\)</p>]]></text>
+      <text><![CDATA[<p>\(20\) Liter</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigungsreihenfolge links vom Schnittpunkt vertauscht</p>]]></text>
+        <text><![CDATA[<p>Nur den Abfluss nach vier Stunden angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=g(x)\)</p>]]></text>
+      <text><![CDATA[<p>\(50\) Liter</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichheit fälschlich über den Schnittpunkt hinaus angenommen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Abnahme vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Funktionswerte sind positiv.</p>]]></text>
+      <text><![CDATA[<p>\(6\) Liter</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet</p>]]></text>
+        <text><![CDATA[<p>Anfangswert durch die Abnahmerate geteilt: \(30:5=6\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__lineare-funktionen__08-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=4\). Es gilt \(m_f=2\) und \(m_g=1\). Wo gilt \(f(x)>g(x)\)?</p>]]></text>
+      <text><![CDATA[<p>Beim Kauf von Heften entstehen Kosten, die durch \(K(x)=3x+6\) beschrieben werden. Wofür steht \(x\) in diesem Modell?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x>4\)</p>]]></text>
+      <text><![CDATA[<p>Für die Anzahl der Hefte</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x<4\)</p>]]></text>
+      <text><![CDATA[<p>Für die Gesamtkosten in Euro</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Größere Steigung links statt rechts vom Schnittpunkt oben eingeordnet</p>]]></text>
+        <text><![CDATA[<p>Eingabegröße mit der Ausgabegröße verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur für \(x=4\)</p>]]></text>
+      <text><![CDATA[<p>Für den Preis pro Heft</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Am Schnittpunkt größer statt gleich angenommen</p>]]></text>
+        <text><![CDATA[<p>Eingabegröße mit der Steigung verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
+      <text><![CDATA[<p>Für die Grundkosten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittpunkt und Seitenwechsel ignoriert</p>]]></text>
+        <text><![CDATA[<p>Eingabegröße mit dem y-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__08-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=-2x+6\) und \(g(x)=-x+3\). Beide Graphen schneiden sich bei \(x_S=3\). Wo gilt \(f(x)>g(x)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Füllmenge wird durch \(F(t)=3t+10\) beschrieben. Wie groß ist \(F(2)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x<3\)</p>]]></text>
+      <text><![CDATA[<p>\(16\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x>3\)</p>]]></text>
+      <text><![CDATA[<p>\(13\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vergleichsbereiche der beiden fallenden Geraden vertauscht</p>]]></text>
+        <text><![CDATA[<p>Die Zeit nicht mit der Änderungsrate multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur für \(x=3\)</p>]]></text>
+      <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Am Schnittpunkt größer statt gleich angenommen</p>]]></text>
+        <text><![CDATA[<p>Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \(10\cdot2=20\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
+      <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittpunkt und Seitenwechsel ignoriert</p>]]></text>
+        <text><![CDATA[<p>Zeit vom Anfangswert abgezogen: \(10-2=8\)</p>]]></text>
       </feedback>
     </answer>
   </question>

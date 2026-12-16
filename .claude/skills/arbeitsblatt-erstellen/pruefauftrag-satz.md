@@ -5,9 +5,9 @@ Du prüfst ein gedrucktes Mathematik-Arbeitsblatt (Sekundarstufe II, Abiturvorbe
 ## Material (Ordner wird im Aufruf genannt, erzeugt mit `render.py --pruefung`)
 
 - `seite-NN.png`: die gedruckten Seiten in Reihenfolge, am Ende das Lösungsblatt („Lösungen“). Sieh dir **jede Seite als Bild** an.
-- `text.txt`: derselbe Inhalt als Text, Formeln als TeX in `$…$`, zum sicheren Lesen.
+- `blatt.txt` und `loesungen.txt`: derselbe Inhalt als Text (Blatt, Lösungsblatt), Formeln als TeX in `$…$`, zum sicheren Lesen.
 
-Lies keine anderen Dateien im Repository.
+Lies keine anderen Dateien im Repository, außer dem Abschnitt „Entschieden, nicht melden“ in `C:/dev/mathechecks/docs/arbeitsblatt.md`: Was dort steht, ist kein Befund.
 
 ## Schwerpunkt: Satz und Seitengestaltung
 

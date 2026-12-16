@@ -141,7 +141,10 @@ $$
 $$
 
 $$
-a=\luecke[15mm],\quad b=\luecke[15mm],\quad c=\luecke[15mm],\quad d=\luecke[15mm]\qquad K(x)=\luecke[50mm]
+\begin{gathered}
+a=\luecke[15mm],\quad b=\luecke[15mm],\quad c=\luecke[15mm],\quad d=\luecke[15mm]\\[1mm]
+K(x)=\luecke[80mm]
+\end{gathered}
 $$
 
 b) Prüfe, ob die Kostenfunktion aus a) ertragsgesetzlich ist.

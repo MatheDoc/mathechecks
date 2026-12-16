@@ -1,0 +1,99 @@
+# Warm-Up zu Check 15 „Steckbriefaufgaben“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__15
+abschluss: '<p>Im Training wählst du zuerst den Ansatz und bestimmst dann die Koeffizienten. Ein Extrem- oder Wendepunkt liefert zwei Gleichungen, Symmetrie spart Koeffizienten. Das Gleichungssystem darfst du mit dem Taschenrechner lösen.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Vom Graphen zur Gleichung'
+    text: '<p>Bei Steckbriefaufgaben ist $f$ gesucht. Gegeben sind Eigenschaften des Graphen, und jede liefert eine Gleichung für die unbekannten Koeffizienten.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: '1. Ansatz'
+        text: '<p>Grad $n$ heißt $n+1$ Koeffizienten, für Grad $3$ also $f(x)=ax^3+bx^2+cx+d$.</p><ul><li><strong>Achsensymmetrisch</strong> zur $y$-Achse: nur gerade Exponenten, z. B. $ax^4+bx^2+c$.</li><li><strong>Punktsymmetrisch</strong> zum Ursprung: nur ungerade Exponenten, z. B. $ax^3+bx$.</li></ul>'
+      - typ: aufdecken
+        knopf: '2. Bedingungen übersetzen'
+        text: '<table class="cw-table"><tr><th>Angabe</th><th>Gleichung(en)</th></tr><tr><td>Punkt $P(x_P\mid y_P)$</td><td>$f(x_P)=y_P$</td></tr><tr><td>Steigung $m$ bei $x_0$</td><td>$f''(x_0)=m$</td></tr><tr><td>Extrempunkt $E(x_E\mid y_E)$</td><td>$f(x_E)=y_E$, $f''(x_E)=0$</td></tr><tr><td>Wendepunkt $W(x_W\mid y_W)$</td><td>$f(x_W)=y_W$, $f^{\prime\prime}(x_W)=0$</td></tr></table><p><strong>Merke:</strong> Ein Extrem- oder Wendepunkt liefert <strong>zwei</strong> Gleichungen. Man braucht so viele Gleichungen wie Koeffizienten.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Hochpunkt und Wendepunkt'
+    text: '<p>Gesucht ist eine Funktion $f$ dritten Grades mit Hochpunkt $H(0\mid 3)$ und Wendepunkt $W(1\mid 1)$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: 'Ansatz und Ableitungen.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}f(x)&=ax^3+bx^2+cx+d\\ f''(x)&=3ax^2+2bx+c\\ f^{\prime\prime}(x)&=6ax+2b\end{align*}$$'
+      - typ: aufdecken
+        frage: 'Zwei Punkte, vier Gleichungen.'
+        knopf: 'Übersetzen'
+        text: '$$\begin{align*}f(0)=3&\;\Rightarrow\; d=3\\ f''(0)=0&\;\Rightarrow\; c=0\\ f(1)=1&\;\Rightarrow\; a+b+c+d=1\\ f^{\prime\prime}(1)=0&\;\Rightarrow\; 6a+2b=0\end{align*}$$'
+      - typ: eingabe
+        frage: 'Mit $c=0$ und $d=3$ bleiben $a+b=-2$ und $3a+b=0$. Löse.'
+        layout: zeile
+        felder:
+          - { label: '$a=$', loesung: 1, einheit: '$\quad b=$' }
+          - { loesung: -3 }
+        hinweis: 'Subtrahiere die erste Gleichung von der zweiten: $2a=2$.'
+        danach: '$$f(x)=x^3-3x^2+3$$<p>Kontrolle: $f^{\prime\prime}(0)=-6&lt;0$, also wirklich ein Hochpunkt.</p>'
+
+  - phase: vormachen
+    titel: 'Symmetrie nutzen'
+    text: '<p>Gesucht ist eine Funktion $g$ vierten Grades, deren Graph <strong>achsensymmetrisch zur $y$-Achse</strong> ist, die $y$-Achse bei $2$ schneidet und den Tiefpunkt $T(1\mid 1)$ hat.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welcher Ansatz passt?'
+        optionen:
+          - '$g(x)=ax^4+bx^2+c$'
+          - '$g(x)=ax^4+bx^3+cx^2+dx+e$'
+          - '$g(x)=ax^3+bx$'
+        korrekt: 0
+        hinweis: 'Achsensymmetrie: nur gerade Exponenten, die Konstante zählt als $x^0$.'
+        danach: '<p>Der allgemeine Ansatz wäre nicht falsch, bräuchte aber fünf Gleichungen. Hier reichen drei:</p>$$\begin{align*}g(0)=2&\;\Rightarrow\; c=2\\ g(1)=1&\;\Rightarrow\; a+b+c=1\\ g''(1)=0&\;\Rightarrow\; 4a+2b=0\end{align*}$$<p>Daraus $a=1$, $b=-2$, also $g(x)=x^4-2x^2+2$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gesucht ist eine Funktion $f$ zweiten Grades, $f(x)=ax^2+bx+c$. Ihr Graph schneidet die $y$-Achse bei $1$ und hat den Hochpunkt $H(2\mid 5)$.</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jeder Angabe ihre Gleichung zu. Es gilt $f''(x)=2ax+b$.'
+        titel_links: 'Angabe'
+        titel_rechts: 'Gleichung'
+        paare:
+          - { links: 'Schnitt mit der $y$-Achse bei $1$', rechts: '$c=1$' }
+          - { links: '$H$ liegt auf dem Graphen', rechts: '$4a+2b+c=5$' }
+          - { links: 'waagrechte Tangente in $H$', rechts: '$4a+b=0$' }
+        hilfe: 'Tippe erst links, dann rechts.'
+      - typ: eingabe
+        frage: 'Löse das Gleichungssystem.'
+        layout: zeile
+        felder:
+          - { label: '$a=$', loesung: -1, einheit: '$\quad b=$' }
+          - { loesung: 4, einheit: '$\quad c=$' }
+          - { loesung: 1 }
+        hinweis: 'Mit $c=1$: $4a+2b=4$ und $4a+b=0$. Subtrahieren liefert $b$.'
+
+  - phase: mitmachen
+    titel: 'Ohne Vorgabe'
+    text: '<p>Gesucht ist eine Funktion $f$ dritten Grades, deren Graph <strong>punktsymmetrisch zum Ursprung</strong> ist und den Tiefpunkt $T(1\mid -2)$ hat.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welcher Ansatz passt?'
+        optionen:
+          - '$f(x)=ax^3+bx$'
+          - '$f(x)=ax^3+bx^2$'
+          - '$f(x)=ax^3+bx^2+cx+d$'
+        korrekt: 0
+        hinweis: 'Punktsymmetrie: nur ungerade Exponenten.'
+      - typ: eingabe
+        frage: 'Bestimme die Koeffizienten.'
+        layout: zeile
+        felder:
+          - { label: '$a=$', loesung: 1, einheit: '$\quad b=$' }
+          - { loesung: -3 }
+        hinweis: '$T$ liefert zwei Gleichungen: $f(1)=-2$, also $a+b=-2$, und $f''(1)=0$, also $3a+b=0$.'
+        danach: '<p>$f(x)=x^3-3x$. Kontrolle: $f^{\prime\prime}(1)=6&gt;0$, also wirklich ein Tiefpunkt.</p>'

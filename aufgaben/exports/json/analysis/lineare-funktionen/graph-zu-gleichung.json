@@ -1,11 +1,11 @@
 [
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-4,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-1,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\cdot x + ${1:NUMERICAL:=6,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -15,8 +15,8 @@
         "curves": [
           {
             "coefficients": [
-              -4.0,
-              -1.0
+              2.0,
+              6.0
             ],
             "mode": "lines",
             "name": "f(x)",
@@ -31,9 +31,9 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
       "$ f(x) = ${1:NUMERICAL:=-3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-5,00:0,01}"
@@ -62,12 +62,12 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=0,75:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -77,7 +77,7 @@
         "curves": [
           {
             "coefficients": [
-              -3.5,
+              0.75,
               3.0
             ],
             "mode": "lines",
@@ -93,12 +93,12 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=0,75:0,01}$ \\cdot x + ${1:NUMERICAL:=-4,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -108,69 +108,7 @@
         "curves": [
           {
             "coefficients": [
-              -1.5,
-              3.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-2,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -3.5,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-4,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              3.5,
+              0.75,
               -4.0
             ],
             "mode": "lines",
@@ -186,12 +124,12 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ \\cdot x + ${1:NUMERICAL:=4,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ \\cdot x + ${1:NUMERICAL:=1,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -201,8 +139,8 @@
         "curves": [
           {
             "coefficients": [
-              -3.0,
-              4.0
+              0.5,
+              1.0
             ],
             "mode": "lines",
             "name": "f(x)",
@@ -217,12 +155,12 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-5,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-5,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -232,7 +170,7 @@
         "curves": [
           {
             "coefficients": [
-              3.0,
+              -2.0,
               -5.0
             ],
             "mode": "lines",
@@ -248,12 +186,12 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-4,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=0,75:0,01}$ \\cdot x + ${1:NUMERICAL:=0,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -263,100 +201,7 @@
         "curves": [
           {
             "coefficients": [
-              2.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ \\cdot x + ${1:NUMERICAL:=1,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              3.0,
-              1.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-2,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              2.0,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\cdot x + ${1:NUMERICAL:=0,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              2.5,
+              0.75,
               0.0
             ],
             "mode": "lines",
@@ -372,12 +217,12 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=1,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-1,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -387,8 +232,8 @@
         "curves": [
           {
             "coefficients": [
-              -1.5,
-              1.0
+              -3.0,
+              -1.0
             ],
             "mode": "lines",
             "name": "f(x)",
@@ -403,164 +248,9 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-2,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              2.5,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=1,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -3.5,
-              1.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-3,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              3.5,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=4,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-4,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              4.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ \\cdot x + ${1:NUMERICAL:=2,00:0,01}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "linear-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -0.5,
-              2.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
-    "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
       "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=0,00:0,01}"
@@ -589,12 +279,12 @@
     }
   },
   {
-    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $.",
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
     "fragen": [
-      "Gleichung"
+      "Gib die Funktionsgleichung an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-4,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=4,00:0,01}$ \\cdot x + ${1:NUMERICAL:=4,00:0,01}"
     ],
     "visual": {
       "type": "plot",
@@ -604,8 +294,318 @@
         "curves": [
           {
             "coefficients": [
-              -1.0,
+              4.0,
+              4.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-2,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              2.0,
+              -2.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\cdot x + ${1:NUMERICAL:=0,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              2.5,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ \\cdot x + ${1:NUMERICAL:=1,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              -1.5,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=2,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-2,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              2.5,
+              -2.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=1,25:0,01}$ \\cdot x + ${1:NUMERICAL:=5,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              1.25,
+              5.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=1,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              -3.5,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=3,50:0,01}$ \\cdot x + ${1:NUMERICAL:=-3,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              3.5,
+              -3.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=1,25:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              1.25,
+              3.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=4,00:0,01}$ \\cdot x + ${1:NUMERICAL:=-4,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              4.0,
               -4.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist.",
+    "fragen": [
+      "Gib die Funktionsgleichung an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ \\cdot x + ${1:NUMERICAL:=2,00:0,01}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "linear-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              -0.5,
+              2.0
             ],
             "mode": "lines",
             "name": "f(x)",

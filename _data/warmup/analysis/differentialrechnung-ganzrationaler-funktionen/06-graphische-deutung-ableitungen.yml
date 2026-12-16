@@ -1,0 +1,124 @@
+# Warm-Up zu Check 06 „Graphen deuten“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__06
+abschluss: '<p>Im Training ordnest du fünf Graphen $f$, $f''$, $g$, $g''$ und einem Störgraphen zu. Starte mit der Zusatzangabe, dann folgt der Partner über Grad, Nullstellen von $f''$ und Vorzeichen. Der Störgraph passt zu keinem Paar.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Woran man ein Paar erkennt'
+    text: '<p>Der Graph zeigt eine Funktion $f$ dritten Grades und ihre Ableitung $f''$. $f''$ gibt an jeder Stelle die Steigung von $f$ an.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x^3/3-x', name: 'f(x)' }
+        - { term: 'x^2-1', name: 'f′(x)' }
+      xMin: -2.5
+      xMax: 2.5
+      yMin: -2.5
+      yMax: 4
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: h, x: -1, y: 0.6667, label: 'Hochpunkt von f', ax: -30, ay: -35, hilfslinie: true }
+        - { id: t, x: 1, y: -0.6667, label: 'Tiefpunkt von f', ax: 30, ay: 35, hilfslinie: true }
+        - { id: n1, x: -1, y: 0 }
+        - { id: n2, x: 1, y: 0 }
+        - { id: w, x: 0, y: -1, label: 'Tiefpunkt von f′', ax: 60, ay: 25 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Merkmale zeigen'
+        text: '<ul><li><strong>Grad:</strong> Beim Ableiten sinkt der Grad um $1$. Zu einem kubischen Graphen gehört eine Parabel.</li><li><strong>Waagrechte Tangente:</strong> Wo $f$ einen Hoch- oder Tiefpunkt hat, hat $f''$ eine Nullstelle.</li><li><strong>Vorzeichen:</strong> Wo $f$ steigt, liegt $f''$ über der $x$-Achse, wo $f$ fällt, darunter.</li></ul>'
+        zeige: { punkte: [h, t, n1, n2] }
+      - typ: auswahl
+        frage: '$f$ hat bei $x=0$ seinen Wendepunkt, dort fällt $f$ am steilsten. Schau dir $f''$ an dieser Stelle an. Was hat $f''$ dort?'
+        optionen:
+          - 'einen Tiefpunkt'
+          - 'eine Nullstelle'
+          - 'einen Hochpunkt'
+        korrekt: 0
+        hinweis: 'Folge dem Graphen von $f''$ bis $x=0$.'
+        danach: '<p><strong>Merke:</strong> Extremstelle von $f$ ↔ Nullstelle von $f''$. Wendestelle von $f$ ↔ Extremstelle von $f''$. Steigt $f$, ist $f''$ positiv.</p>'
+        zeige: { punkte: [w] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Fünf Graphen sortieren'
+    text: '<p>Die Graphen $a$ bis $e$ zeigen $f$, $f''$, $g$, $g''$ und einen Störgraphen. Bekannt ist $g(0)=1$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x', name: 'a' }
+        - { term: 'x^2-2', name: 'b' }
+        - { term: '-x^3+3*x+1', name: 'c' }
+        - { term: '-3*x^2+3', name: 'd' }
+        - { term: 'x^3-3*x', name: 'e' }
+      xMin: -3
+      xMax: 3
+      yMin: -6
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+    schritte:
+      - typ: auswahl
+        frage: '<strong>Schritt 1:</strong> Die Zusatzangabe zuerst. Welcher Graph geht durch $(0\mid 1)$ und ist damit $g$?'
+        optionen: ['$a$', '$b$', '$c$', '$d$', '$e$']
+        korrekt: 2
+        mischen: false
+        hinweis: 'Suche den Graphen, der die $y$-Achse bei $1$ schneidet.'
+      - typ: auswahl
+        frage: '<strong>Schritt 2:</strong> $g=c$ ist kubisch und hat bei $x=-1$ einen Tief-, bei $x=1$ einen Hochpunkt. Welcher Graph ist $g''$?'
+        optionen: ['$a$', '$b$', '$d$', '$e$']
+        korrekt: 2
+        mischen: false
+        hinweis: 'Gesucht ist eine Parabel mit Nullstellen bei $-1$ und $1$, die dazwischen positiv ist, weil $g$ dort steigt.'
+      - typ: auswahl
+        frage: '<strong>Schritt 3:</strong> Übrig sind $a$, $b$ und $e$. Welche Zuordnung passt?'
+        optionen:
+          - '$f=b$, $f''=a$'
+          - '$f=a$, $f''=b$'
+          - '$f=e$, $f''=b$'
+        korrekt: 0
+        hinweis: 'Parabel und Gerade passen zusammen. Wo hat die Parabel ihre waagrechte Tangente, wo die Gerade ihre Nullstelle?'
+        danach: '<p>$b$ hat bei $x=0$ eine waagrechte Tangente, $a$ dort eine Nullstelle. Also $f=b$, $f''=a$. Graph $e$ ist der Störgraph: Seine Ableitung wäre eine Parabel mit Nullstellen bei $\pm 1$, die außen positiv ist, und die fehlt.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Die Graphen $a$ bis $e$ zeigen $f$, $f''$, $g$, $g''$ und einen Störgraphen. Bekannt ist $f''(1)=1$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '1.5*x^2-1.5', name: 'a' }
+        - { term: '-0.5*x^2+2*x', name: 'b' }
+        - { term: '-1.5*x^2+1.5', name: 'c' }
+        - { term: '-x+2', name: 'd' }
+        - { term: '0.5*x^3-1.5*x+1', name: 'e' }
+      xMin: -2.5
+      xMax: 4
+      yMin: -4
+      yMax: 5
+      xSchritt: 1
+      ySchritt: 1
+    schritte:
+      - typ: auswahl
+        frage: 'Welcher Graph geht durch $(1\mid 1)$ und ist damit $f''$?'
+        optionen: ['$a$', '$b$', '$c$', '$d$', '$e$']
+        korrekt: 3
+        mischen: false
+        hinweis: 'Geh bei $x=1$ senkrecht nach oben bis zur Höhe $1$.'
+      - typ: auswahl
+        frage: '$f''=d$ ist eine Gerade mit Nullstelle bei $x=2$. Welcher Graph ist $f$?'
+        optionen: ['$a$', '$b$', '$c$', '$e$']
+        korrekt: 1
+        mischen: false
+        hinweis: 'Gesucht ist eine Parabel mit waagrechter Tangente bei $x=2$.'
+      - typ: auswahl
+        frage: 'Übrig sind $a$, $c$ und $e$. $g=e$ ist kubisch und steigt für $x&lt;-1$. Welcher Graph ist $g''$?'
+        optionen: ['$a$', '$c$']
+        korrekt: 0
+        mischen: false
+        hinweis: 'Wo $g$ steigt, muss $g''$ über der $x$-Achse liegen.'
+        danach: '<p>$g''=a$: positiv außen, negativ zwischen $-1$ und $1$, genau wie $g$ steigt und fällt. Graph $c$ ist der Störgraph.</p>'

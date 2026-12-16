@@ -160,6 +160,23 @@ def untereinander(*zeilen: MathTex, abstand: float = 0.45, an: str = "=") -> VGr
     return block
 
 
+def bruch(zaehler: Mobject, nenner: Mobject) -> VGroup:
+    """Bruch aus zwei Formeln, die sich einzeln färben lassen (etwa Zähler ROSE, Nenner BLAU)."""
+    strich = Line(LEFT, RIGHT, color=t.TEXT, stroke_width=3).set_width(max(zaehler.width, nenner.width) + 0.2)
+    return VGroup(zaehler, strich, nenner).arrange(DOWN, buff=0.14)
+
+
+def tangente(
+    achsen: Mobject, x0: float, y0: float, steigung: float,
+    laenge: float = 2.2, farbe: str = t.HERVOR, breite: float = 5,
+) -> Line:
+    """Tangentenstück fester Bildlänge durch den Punkt (x0 | y0) mit der Steigung im Koordinatensystem achsen."""
+    ort = achsen.c2p(x0, y0)
+    richtung = achsen.c2p(x0 + 1, y0 + steigung) - ort
+    richtung = richtung / np.linalg.norm(richtung)
+    return Line(ort - laenge / 2 * richtung, ort + laenge / 2 * richtung, color=farbe, stroke_width=breite)
+
+
 def legende(*paare: tuple[Mobject, Mobject], abstand: float = 0.4) -> VGroup:
     """Zweispaltige Erklärung: links das Zeichen, rechts seine Bedeutung, beide Spalten bündig."""
     spalte = max(zeichen.width for zeichen, _ in paare)

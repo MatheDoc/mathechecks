@@ -207,13 +207,25 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 - Lösungen der KI-Stellen stehen in der Quelldatei direkt bei der Aufgabe (`<div class="ab-loesung" data-titel="…">`) und werden beim Aufbau ins Lösungsblatt verschoben.
 - Rechnungen zeigen gerundete Zwischenergebnisse, damit Lernende einzelne Schritte nachvollziehen können; jede Zeile muss mit den angegebenen Zahlen nachrechenbar sein (Regel in `docs/inhalte.md`, entschieden 2026-12-08).
 
+## Entschieden, nicht melden
+
+Vom Fachautor entschieden. Die unabhängige Prüfung meldet diese Punkte nicht, die Kontext-KI ändert sie nicht. Neue Grundsatzentscheidungen aus der Sichtung kommen hier dazu (mit Datum), nicht in einzelne Prüfberichte.
+
+- **Aufbau:** keine Überschrift über Infotext und Erarbeitung; kein Merkkasten am Ende; keine Selbsteinschätzung; keine Angaben zur Sozialform; keine Fußzeile.
+- **Differenzierung:** Grundanforderung für alle, die Sternchenaufgabe für Schnelle. Keine eigenen Hilfen für Schwächere, keine Erklärung des Sterns (2026-12-14).
+- **Abschlusscheck:** kein Rückverweis „falsch → Aufgabe X“; die Lösung nennt die Fehlvorstellung je falscher Antwort (2026-12-14).
+- **Sprache:** „wir“ im Musterbeispiel, Wechsel zwischen „wir“- und „man“-Stil und uneinheitliches Gendern sind in Ordnung (2026-12-14, 2026-12-16). Die Anrede bleibt „du“.
+- **Umbruch und Leerraum:** Das Musterbeispiel darf über zwei Seiten umbrechen (2026-12-14). Leerraum, weil eine Aufgabe geschlossen auf die nächste Seite rückt, und Leerraum nach der letzten Aufgabe sind in Ordnung.
+- **Trainingsaufgaben** (aus dem Export, unverändert): unrunde Zwischenrechnungen (2026-12-08); Lösungen von Ableseaufgaben als „≈ Wert“ ohne Toleranzangabe (2026-12-08); Lückentext-Antworten über der Karofläche (2026-12-16); Ergebnisschablone „$+$ ___ $x^2$“ auch bei negativem Koeffizienten; Formulierung „Das Betriebsoptimum beträgt … ME“ (2026-12-16).
+- **Musterbeispiel einer Steckbriefaufgabe:** Bedingungen aufstellen und das Gleichungssystem lösen genügt, eine eigene Probe braucht es nicht (2026-12-16).
+
 ## Ablage und Erstellung
 
 - **Quelldatei:** `lernbereiche/<gebiet>/<lb>/arbeitsblatt/<NN>-<sammlung>.md` (Dateiname wie bei den Beispielen), `layout: arbeitsblatt`, Front Matter mit `title` und `check_id`. Enthält nur die KI-Stellen (4, 5, 6, 6a, 6b, 8, 11) und Platzhalter für die deterministischen Bausteine.
 - **Fehlerlösung:** `lernbereiche/<gebiet>/<lb>/fehlerloesungen/<NN>-<sammlung>.md` (siehe 10).
 - **Skript bleibt Quelle.** Die Quelldatei ist ein abgeleitetes Produkt mit eigener Didaktik, kein umsortiertes Skript. Ein Umbau des Skripts in Abschnitte je Check wurde diskutiert und vorerst verworfen (2026-12-07).
 - **Erstellen bei Bedarf**, nicht auf Vorrat: Quelldatei und Fehlerlösung eines Checks entstehen, wenn ein Arbeitsblatt gebraucht wird, werden durchgesehen und bleiben im Repo.
-- **Skill** `/arbeitsblatt-erstellen` (`.claude/skills/arbeitsblatt-erstellen/`): Ablauf für neue Blätter und gezielte Änderungen, Render-Skript `scripts/render.py` (PDF, Übersichtsbild, Material für die Prüfung) und die Aufträge der unabhängigen Prüfung (`pruefauftrag-fachlich.md`, `pruefauftrag-satz.md`).
+- **Skill** `/arbeitsblatt-erstellen` (`.claude/skills/arbeitsblatt-erstellen/`): Ablauf für neue Blätter und gezielte Änderungen, Render-Skript `scripts/render.py` (PDF, Übersichtsbild, mechanische Prüfhinweise, Material für die Prüfung) und die Aufträge der unabhängigen Prüfung (`pruefauftrag-fachlich.md`, `pruefauftrag-satz.md`).
 - **Unabhängige Prüfung:** Eine frische Instanz ohne Erstellungskontext prüft Seitenbilder und Text samt Lösungsblatt und berichtet nur. Erprobt an den sechs Prototypen (2026-12-08): Die erste Runde fand Fehler, die beim Erstellen übersehen wurden, darunter Rundungen, zu schmale Lücken, Auftrag ohne Vorbereitung und Umbrüche. Offene Befunde je Blatt stehen in `arbeitsblatt/pruefberichte/`.
 - Alle Zahlen in Quelldatei und Fehlerlösung per Python nachrechnen.
 
@@ -222,7 +234,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 Prototyp (2026-12-07):
 
 - Layout `_layouts/arbeitsblatt.html` (eigenes A4-Druckmedium ohne App-Stylesheets; Kopf mit kleinem Logo in der Kopfzeile, Lernziel, Lösungsblatt; keine Fußzeile und keine Sozialform-Angaben, entschieden 2026-12-10), `assets/css/arbeitsblatt.css`, `assets/js/arbeitsblatt.js` (setzt die deterministischen Bausteine ein, sammelt die Lösungen, setzt MathJax und Plotly-Graphen; Diagramme von Trainingsaufgaben über `aufgaben/runtime/task-visuals.js`).
-- Platzhalter in der Quelldatei: `data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler` (optional `data-zusatz` als weiterer Auftrag), `data-ab-test="auto"`; Lösungen der KI-Stellen als `.ab-loesung`.
+- Platzhalter in der Quelldatei: `data-ab-beispiel`, `data-ab-training="i"` (Index im Pool, 0-basiert), `data-ab-fehler` (optional `data-zusatz` als weiterer Auftrag), `data-ab-test="i,j,…"`; Lösungen der KI-Stellen als `.ab-loesung`. Der frühere Wert `auto` wird noch gelesen, neue Blätter verwenden ihn nicht.
 - Quelldateien und Fehlerlösungen in `lernbereiche/<gebiet>/<lb>/arbeitsblatt/` und `fehlerloesungen/`: Marktgleichgewicht – Grundlagen `01-…`, `03-…` (gemeinsamer Szenariotext `00-szenario.md`), LGS `02-…`, Zinseszins `01-…`, Hypothesentests `02-…`, ganzrationale ökonomische Funktionen `04-…`.
 - **Seitenumbrüche** (`mitFolgendemZusammenhalten` in `arbeitsblatt.js`): Chromium beachtet `break-after: avoid` nicht zuverlässig. Überleitungen (Überschriften, fette Zwischenzeilen, auch mit kurzer Formel wie „**Potenz** $(A\cdot B)^2$“, Sätze mit „:“, kurzer Auftrag unter einer Überschrift, Stichpunkt-Kopf, alles vor den Teilaufgaben einer Trainingsaufgabe) reservieren deshalb unsichtbar die Höhe ihres Folgeblocks (`.ab-ueberleitung::after` mit negativem Rand), in Ketten samt dessen Reserve und dem Abstand zum Folgeblock, soweit er die Sicherheit von 3 mm übersteigt (Außenabstand abgesetzter Formeln, 2026-12-14); Inhalt höchstens 60 mm, kurze Listen ganz, lange bis zum ersten Eintrag, Diagramme mit Zuschlag. Trainingsaufgabe und Abschlusscheck bleiben ungeteilt, wenn sie auf eine Seite passen, sonst brechen sie zwischen Teilaufgaben um.
 - **Seitenzahlen** über ein Randfeld in `@page` (`@bottom-center`, „1 / 8“). Die Kopfzeile des Browsers (Datum, Titel) erscheint nur, wo oben Platz für sie ist: Chrome prüft die erste Seite, Edge jede Seite. Deshalb haben alle Seiten oben keinen Rand (`@page`, `margin-top: 0`); den Abstand gibt der Innenabstand von `.ab-blatt`, der sich mit `box-decoration-break: clone` auf jeder Seite wiederholt. Optimiert wird nur für den Druck aus Chromium (Chrome, Edge); die Lehrkraft erzeugt das PDF im Browser, andere Browser werden nicht eigens gepflegt (2026-12-10).
@@ -252,6 +264,6 @@ Beobachtungen aus dem Probelauf (2026-12-08), mit Entscheidungen vom selben Tag 
 
 - **Satz:** Druck-CSS aus dem Browser (heute) oder später LaTeX bzw. Paged.js für einen saubereren Satz (Seitenumbrüche, Lücken in Formeln).
 - **QR-Code** zu Training oder Video im Fuß.
-- **Prüfskript** (alle Bausteine vorhanden, Pflicht-Druckvariante bei Widgets) zusätzlich zur Prüfung durch eine zweite Instanz.
+- **Prüfskript:** umgesetzt als Prüfhinweise in `scripts/render.py` (2026-12-16): Satzbreite, Bausteine, Lösungen, Auswahl, Satzregeln, geschützte Leerzeichen, Widget im Check-Abschnitt, Seitenzahl. Offen bleibt, was sich nur am Inhalt entscheiden lässt.
 - **Langes Musterbeispiel:** alle Teilaufgaben durchgerechnet zeigen (heute) oder einen Teil auswählen.
 - **Veralten des Infotexts**, wenn sich der Check-Abschnitt im Skript ändert (z. B. Hash des Abschnitts in der Quelldatei, Prüfskript meldet).

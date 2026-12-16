@@ -20,7 +20,7 @@
       <text>analysis__lineare-funktionen__07-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Ansatz bestimmt die Nullstelle einer linearen Funktion \(f\)?</p>]]></text>
+      <text><![CDATA[<p>Welcher Ansatz bestimmt den Schnittpunkt der Graphen von \(f\) und \(g\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=g(x)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Achsenabschnitt statt Nullstelle betrachtet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle von \(f\) statt Schnittpunkt gesucht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x\)</p>]]></text>
+      <text><![CDATA[<p>\(g(x)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittpunkt mit der Winkelhalbierenden gesucht</p>]]></text>
+        <text><![CDATA[<p>Nullstelle von \(g\) statt Schnittpunkt gesucht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(0)=1\)</p>]]></text>
+      <text><![CDATA[<p>\(f(0)=g(1)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beliebigen Funktionswert statt null vorgegeben</p>]]></text>
+        <text><![CDATA[<p>Funktionswerte an verschiedenen Stellen verglichen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__lineare-funktionen__07-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=2x-6\). Wo liegt die Nullstelle?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=x+1\) und \(g(x)=-x+5\). Welche Gleichung liefert die x-Koordinate des Schnittpunkts?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_0=3\)</p>]]></text>
+      <text><![CDATA[<p>\(x+1=-x+5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=-3\)</p>]]></text>
+      <text><![CDATA[<p>\(x+1=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Nur die Nullstelle von \(f\) angesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=6\)</p>]]></text>
+      <text><![CDATA[<p>\(-x+5=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term ohne Division durch \(2\) übernommen</p>]]></text>
+        <text><![CDATA[<p>Nur die Nullstelle von \(g\) angesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=2\)</p>]]></text>
+      <text><![CDATA[<p>\(x+1=x+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung statt Nullstelle angegeben</p>]]></text>
+        <text><![CDATA[<p>Minuszeichen im Funktionsterm von \(g\) verloren</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__lineare-funktionen__07-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=-x+4\). Wo liegt die Nullstelle?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=x+1\) und \(g(x)=-x+5\). Wie groß ist \(x_S\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_0=4\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=-4\)</p>]]></text>
+      <text><![CDATA[<p>\(-2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=1\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Betrag der Steigung als Nullstelle angegeben</p>]]></text>
+        <text><![CDATA[<p>Y-Koordinate des Schnittpunkts vermutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=0\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(x=0\) gesetzt und den y-Achsenabschnitt statt der Nullstelle betrachtet</p>]]></text>
+        <text><![CDATA[<p>Differenz der y-Achsenabschnitte ohne Division durch \(2\) übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__lineare-funktionen__07-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=0{,}5x+2\). Wo liegt die Nullstelle?</p>]]></text>
+      <text><![CDATA[<p>Für einen Schnittpunkt gilt \(x_S=2\) und \(f(x)=x+1\). Wie groß ist \(y_S\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_0=-4\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=4\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
+        <text><![CDATA[<p>x-Koordinate direkt als y-Koordinate übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=-2\)</p>]]></text>
+      <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach \(0{,}5x=-2\) nicht durch \(0{,}5\) geteilt</p>]]></text>
+        <text><![CDATA[<p>Nur den y-Achsenabschnitt angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=2{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizient und y-Achsenabschnitt addiert</p>]]></text>
+        <text><![CDATA[<p>Zuerst addiert und dann nochmals \(1\) addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__lineare-funktionen__07-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=3x+6\). Wo liegt die Nullstelle?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=2x\) und \(g(x)=x+3\). Wie groß ist \(x_S\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_0=-2\)</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=2\)</p>]]></text>
+      <text><![CDATA[<p>\(-3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=-6\)</p>]]></text>
+      <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term ohne Division durch \(3\) übernommen</p>]]></text>
+        <text><![CDATA[<p>Differenz der Steigungen als Schnittstelle angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0=3\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung statt Nullstelle angegeben</p>]]></text>
+        <text><![CDATA[<p>Steigung \(2\) mit dem y-Achsenabschnitt \(3\) multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__07-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine lineare Funktion hat \(m>0\) und die Nullstelle \(x_0=2\). Wo gilt \(f(x)>0\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=2x+1\) und \(g(x)=2x-3\). Wie viele Schnittpunkte haben die Graphen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x>2\)</p>]]></text>
+      <text><![CDATA[<p>keinen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x<2\)</p>]]></text>
+      <text><![CDATA[<p>genau einen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenbereiche einer fallenden Funktion verwendet</p>]]></text>
+        <text><![CDATA[<p>Gleiche Steigung übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur für \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>genau zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>An der Nullstelle positiv statt gleich null angenommen</p>]]></text>
+        <text><![CDATA[<p>Zwei Geraden mit zwei Schnittpunkten angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
+      <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel an der Nullstelle ignoriert</p>]]></text>
+        <text><![CDATA[<p>Parallele mit identischen Geraden verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__07-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine lineare Funktion hat \(m>0\) und die Nullstelle \(x_0=2\). Wo gilt \(f(x)<0\)?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Es gilt \(m_f=1\) und \(m_g=-1\). Welche Aussage stimmt für \(x>2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x<2\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)>g(x)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x>2\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)<g(x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenbereiche einer fallenden Funktion verwendet</p>]]></text>
+        <text><![CDATA[<p>Steigungsreihenfolge rechts vom Schnittpunkt vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur für \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=g(x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>An der Nullstelle negativ statt gleich null angenommen</p>]]></text>
+        <text><![CDATA[<p>Gleichheit fälschlich über den Schnittpunkt hinaus angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nirgends</p>]]></text>
+      <text><![CDATA[<p>Beide Funktionswerte sind negativ.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negativen Bereich links der Nullstelle übersehen</p>]]></text>
+        <text><![CDATA[<p>Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__lineare-funktionen__07-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine lineare Funktion hat \(m<0\) und die Nullstelle \(x_0=-1\). Wo gilt \(f(x)>0\)?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=2\). Es gilt \(m_f=1\) und \(m_g=-1\). Welche Aussage stimmt für \(x<2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x<-1\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)<g(x)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x>-1\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)>g(x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenbereiche einer steigenden Funktion verwendet</p>]]></text>
+        <text><![CDATA[<p>Steigungsreihenfolge links vom Schnittpunkt vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur für \(x=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=g(x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>An der Nullstelle positiv statt gleich null angenommen</p>]]></text>
+        <text><![CDATA[<p>Gleichheit fälschlich über den Schnittpunkt hinaus angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
+      <text><![CDATA[<p>Beide Funktionswerte sind positiv.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenwechsel an der Nullstelle ignoriert</p>]]></text>
+        <text><![CDATA[<p>Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__lineare-funktionen__07-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine lineare Funktion hat \(m<0\) und die Nullstelle \(x_0=-1\). Wo gilt \(f(x)<0\)?</p>]]></text>
+      <text><![CDATA[<p>Die Graphen von \(f\) und \(g\) schneiden sich bei \(x_S=4\). Es gilt \(m_f=2\) und \(m_g=1\). Wo gilt \(f(x)>g(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x>-1\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x>4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x<-1\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x<4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenbereiche einer steigenden Funktion verwendet</p>]]></text>
+        <text><![CDATA[<p>Größere Steigung links statt rechts vom Schnittpunkt oben eingeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur für \(x=-1\)</p>]]></text>
+      <text><![CDATA[<p>Nur für \(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>An der Nullstelle negativ statt gleich null angenommen</p>]]></text>
+        <text><![CDATA[<p>Am Schnittpunkt größer statt gleich angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nirgends</p>]]></text>
+      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negativen Bereich rechts der Nullstelle übersehen</p>]]></text>
+        <text><![CDATA[<p>Schnittpunkt und Seitenwechsel ignoriert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__07-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=-2x+4\). Für welchen Bereich gilt \(f(x)>0\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=-2x+6\) und \(g(x)=-x+3\). Beide Graphen schneiden sich bei \(x_S=3\). Wo gilt \(f(x)>g(x)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für \(x<2\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x<3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x>2\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x>3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenbereiche einer steigenden Funktion verwendet</p>]]></text>
+        <text><![CDATA[<p>Vergleichsbereiche der beiden fallenden Geraden vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x<4\)</p>]]></text>
+      <text><![CDATA[<p>Nur für \(x=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt statt Nullstelle als Grenze verwendet</p>]]></text>
+        <text><![CDATA[<p>Am Schnittpunkt größer statt gleich angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für \(x>4\)</p>]]></text>
+      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt als Grenze verwendet und zusätzlich die Seite vertauscht</p>]]></text>
+        <text><![CDATA[<p>Schnittpunkt und Seitenwechsel ignoriert</p>]]></text>
       </feedback>
     </answer>
   </question>

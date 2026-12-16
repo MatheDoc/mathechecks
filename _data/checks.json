@@ -2412,7 +2412,7 @@
             },
             {
                 "cue": "3. $y$-Wert",
-                "response": "Extremstellen in $f$ einsetzen, $y=f(x)$"
+                "response": "Wendestellen in $f$ einsetzen, $y=f(x)$"
             }
         ]
     },
@@ -3346,7 +3346,7 @@
         "check_id": "analysis__lineare-funktionen__01",
         "Ich kann": "Graphen linearer Funktionen den zugehörigen Funktionsgleichungen zuordnen.",
         "Sammlung": "zuordnung-graphen",
-        "Schlagwort": "Zuordnung Graphen",
+        "Schlagwort": "Graphen zuordnen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-lineare-funktionen-01",
         "questionOrder": "shuffle",
@@ -3365,8 +3365,16 @@
                 "response": "Graph fällt"
             },
             {
+                "cue": "Steigung $m = 0$",
+                "response": "Graph verläuft waagerecht"
+            },
+            {
                 "cue": "Steigungsdreieck",
-                "response": "1 Einheit nach rechts, $m$ Einheiten nach oben/unten"
+                "response": "$\\Delta x$ nach rechts, $\\Delta y$ nach oben bzw. unten, $m = \\frac{\\Delta y}{\\Delta x}$"
+            },
+            {
+                "cue": "größerer Betrag von $m$",
+                "response": "steilerer Graph"
             }
         ]
     },
@@ -3378,23 +3386,27 @@
         "check_id": "analysis__lineare-funktionen__02",
         "Ich kann": "Steigung und y-Achsenabschnitt einer linearen Funktion aus dem Graphen ablesen und die Funktionsgleichung angeben.",
         "Sammlung": "graph-zu-gleichung",
-        "Schlagwort": "Graph → Gleichung",
+        "Schlagwort": "Gleichung aus dem Graphen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-lineare-funktionen-02",
         "questionOrder": "shuffle",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Steigung $m$",
-                "response": "Steigungsdreieck, 1 Einheit nach rechts, $m$ Einheiten nach oben/unten"
+                "cue": "1. $y$-Achsenabschnitt $b$",
+                "response": "Schnittpunkt mit $y$-Achse ablesen"
             },
             {
-                "cue": "$y$-Achsenabschnitt $b$",
-                "response": "Schnittpunkt mit $y$-Achse"
+                "cue": "2. Steigung $m$",
+                "response": "zwei Gitterpunkte wählen, $m = \\frac{\\Delta y}{\\Delta x}$"
             },
             {
-                "cue": "Funktionsgleichung",
+                "cue": "3. Funktionsgleichung",
                 "response": "$f(x) = mx + b$"
+            },
+            {
+                "cue": "Beachte",
+                "response": "fallender Graph: $\\Delta y$ und damit $m$ negativ"
             }
         ]
     },
@@ -3426,23 +3438,27 @@
         "check_id": "analysis__lineare-funktionen__04",
         "Ich kann": "aus zwei gegebenen Punkten die Gleichung einer linearen Funktion bestimmen.",
         "Sammlung": "gleichung-aus-punkten",
-        "Schlagwort": "Punkte → Gleichung",
+        "Schlagwort": "Gleichung aus zwei Punkten",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-analysis-lineare-funktionen-04",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Steigungsformel",
+                "cue": "1. Steigung",
                 "response": "$m = \\frac{y_2 - y_1}{x_2 - x_1}$"
             },
             {
-                "cue": "$y$-Abschnitt",
-                "response": "$b = y_1 - m \\cdot x_1$"
+                "cue": "2. $y$-Achsenabschnitt",
+                "response": "Punkt in $y = mx + b$ einsetzen, nach $b$ auflösen"
             },
             {
-                "cue": "Funktionsgleichung",
+                "cue": "3. Funktionsgleichung",
                 "response": "$f(x) = mx + b$"
+            },
+            {
+                "cue": "Beachte",
+                "response": "Differenzen in Zähler und Nenner in derselben Reihenfolge bilden"
             }
         ]
     },
@@ -3452,29 +3468,37 @@
         "LernbereichAnzeigename": "Lineare Funktionen",
         "Nummer": 5,
         "check_id": "analysis__lineare-funktionen__05",
-        "Ich kann": "prüfen, ob ein Punkt auf dem Graphen einer linearen Funktion liegt, und bestimmen, ob er ober- oder unterhalb des Graphen liegt.",
-        "Sammlung": "punktprobe",
-        "Schlagwort": "Punktprobe + Lage",
+        "Ich kann": "Funktionswerte und Stellen zu gegebenen Funktionswerten berechnen und die Lage eines Punktes zum Graphen einer linearen Funktion bestimmen.",
+        "Sammlung": "funktionswerte-punktprobe",
+        "Schlagwort": "Funktionswerte und Punktprobe",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-lineare-funktionen-05",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "$f(x_0)$ berechnen",
-                "response": "$x_0$ in Funktionsgleichung einsetzen"
+                "cue": "Funktionswert $f(x_0)$",
+                "response": "$x_0$ in die Funktionsgleichung einsetzen"
             },
             {
-                "cue": "falls $y_0 = f(x_0)$",
+                "cue": "Stelle $x$ mit $f(x) = y_0$",
+                "response": "$mx + b = y_0$ nach $x$ auflösen"
+            },
+            {
+                "cue": "Punktprobe für $P(x_0 \\mid y_0)$",
+                "response": "$f(x_0)$ berechnen und mit $y_0$ vergleichen"
+            },
+            {
+                "cue": "$y_0 = f(x_0)$",
                 "response": "Punkt liegt auf dem Graphen"
             },
             {
-                "cue": "falls $y_0 > f(x_0)$",
-                "response": "Punkt liegt oberhalb"
+                "cue": "$y_0 > f(x_0)$",
+                "response": "Punkt liegt oberhalb des Graphen"
             },
             {
-                "cue": "falls $y_0 < f(x_0)$",
-                "response": "Punkt liegt unterhalb"
+                "cue": "$y_0 < f(x_0)$",
+                "response": "Punkt liegt unterhalb des Graphen"
             }
         ]
     },
@@ -3484,41 +3508,25 @@
         "LernbereichAnzeigename": "Lineare Funktionen",
         "Nummer": 6,
         "check_id": "analysis__lineare-funktionen__06",
-        "Ich kann": "Funktionswerte und Umkehrwerte linearer Funktionen berechnen.",
-        "Sammlung": "funktionswerte-umkehrwerte",
-        "Schlagwort": "Funktions- und Umkehrwerte",
+        "Ich kann": "Nullstellen und Achsenschnittpunkte linearer Funktionen berechnen und angeben, in welchen Bereichen der Graph ober- bzw. unterhalb der x-Achse verläuft.",
+        "Sammlung": "nullstellen-vorzeichen",
+        "Schlagwort": "Nullstellen und Vorzeichen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-lineare-funktionen-06",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
-        "Tipps": [
-            {
-                "cue": "Funktionswert berechnen, $x_0$ gegeben",
-                "response": "$x_0$ in $f(x) = mx + b$ einsetzen"
-            },
-            {
-                "cue": "Umkehrwert berechnen, $y_0$ gegeben",
-                "response": "$f(x) = y_0$ setzen und nach $x$ auflösen"
-            }
-        ]
-    },
-    {
-        "Gebiet": "analysis",
-        "Lernbereich": "lineare-funktionen",
-        "LernbereichAnzeigename": "Lineare Funktionen",
-        "Nummer": 7,
-        "check_id": "analysis__lineare-funktionen__07",
-        "Ich kann": "Nullstellen linearer Funktionen berechnen und angeben, in welchen Bereichen der Graph ober- bzw. unterhalb der x-Achse verläuft.",
-        "Sammlung": "nullstellen-vorzeichen",
-        "Schlagwort": "Nullstellen + Vorzeichen",
-        "Flashtyp": "einzeln",
-        "skript_anchor": "check-analysis-lineare-funktionen-07",
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Nullstellen",
+                "cue": "Nullstelle",
                 "response": "$f(x) = 0$ setzen und nach $x$ auflösen"
+            },
+            {
+                "cue": "Schnittpunkt mit der $y$-Achse",
+                "response": "$S_y(0 \\mid b)$"
+            },
+            {
+                "cue": "Schnittpunkt mit der $x$-Achse",
+                "response": "$N(x_0 \\mid 0)$ mit Nullstelle $x_0$"
             },
             {
                 "cue": "falls $m > 0$",
@@ -3534,27 +3542,71 @@
         "Gebiet": "analysis",
         "Lernbereich": "lineare-funktionen",
         "LernbereichAnzeigename": "Lineare Funktionen",
+        "Nummer": 7,
+        "check_id": "analysis__lineare-funktionen__07",
+        "Ich kann": "Schnittpunkte zweier linearer Funktionen berechnen, parallele Geraden erkennen und angeben, in welchen Bereichen der Graph der einen Funktion ober- bzw. unterhalb des Graphen der anderen verläuft.",
+        "Sammlung": "schnittpunkte-vergleich",
+        "Schlagwort": "Schnittpunkte zweier Geraden",
+        "Flashtyp": "einzeln",
+        "skript_anchor": "check-analysis-lineare-funktionen-07",
+        "questionOrder": "fixed",
+        "tippOrder": "fixed",
+        "Tipps": [
+            {
+                "cue": "1. Ansatz",
+                "response": "Funktionsterme gleichsetzen: $f(x) = g(x)$"
+            },
+            {
+                "cue": "2. $x$-Wert",
+                "response": "Gleichung nach $x$ auflösen"
+            },
+            {
+                "cue": "3. $y$-Wert",
+                "response": "$x$-Wert in eine der Funktionsgleichungen einsetzen"
+            },
+            {
+                "cue": "gleiche Steigung, verschiedene $b$",
+                "response": "Geraden parallel, kein Schnittpunkt"
+            },
+            {
+                "cue": "rechts der Schnittstelle oben",
+                "response": "Graph mit der größeren Steigung"
+            }
+        ]
+    },
+    {
+        "Gebiet": "analysis",
+        "Lernbereich": "lineare-funktionen",
+        "LernbereichAnzeigename": "Lineare Funktionen",
         "Nummer": 8,
         "check_id": "analysis__lineare-funktionen__08",
-        "Ich kann": "Schnittpunkte zweier linearer Funktionen berechnen und angeben, in welchen Bereichen der Graph der einen Funktion ober- bzw. unterhalb des Graphen der anderen verläuft.",
-        "Sammlung": "schnittpunkte-vergleich",
-        "Schlagwort": "Schnittpunkte + Vergleich",
-        "Flashtyp": "einzeln",
+        "Ich kann": "eine Sachsituation durch eine lineare Funktion modellieren und auswerten.",
+        "Sammlung": "sachsituation-eine-funktion",
+        "Schlagwort": "Sachsituation modellieren",
+        "Flashtyp": "gruppiert",
         "skript_anchor": "check-analysis-lineare-funktionen-08",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Ansatz",
-                "response": "Gleichsetzen der Funktionsgleichungen"
+                "cue": "1. Vorüberlegung",
+                "response": "Bedeutung von $x$ und $y$ mit Einheiten festhalten"
             },
             {
-                "cue": "$x$-Wert",
-                "response": "Gleichung nach $x$ auflösen"
+                "cue": "2. Startwert und Änderungsrate gegeben",
+                "response": "$b$ = Startwert, $m$ = Änderung pro Einheit"
             },
             {
-                "cue": "$y$-Wert",
-                "response": "$x$-Wert in eine Funktionsgleichung einsetzen"
+                "cue": "2. zwei Wertepaare gegeben",
+                "response": "$m$ aus den Differenzen, dann $b$ durch Einsetzen"
+            },
+            {
+                "cue": "3. Auswerten",
+                "response": "Funktionswert berechnen oder Gleichung nach $x$ auflösen"
+            },
+            {
+                "cue": "4. Antwort",
+                "response": "Ergebnis mit Einheit im Sachzusammenhang deuten"
             }
         ]
     },
@@ -3564,57 +3616,33 @@
         "LernbereichAnzeigename": "Lineare Funktionen",
         "Nummer": 9,
         "check_id": "analysis__lineare-funktionen__09",
-        "Ich kann": "eine Sachsituation durch eine lineare Funktion modellieren und auswerten.",
-        "Sammlung": "sachsituation-eine-funktion",
-        "Schlagwort": "Sachsituation modellieren",
+        "Ich kann": "zwei lineare Zusammenhänge vergleichen und die Stelle bestimmen, an der beide denselben Wert annehmen.",
+        "Sammlung": "sachsituation-vergleich",
+        "Schlagwort": "Sachsituationen vergleichen",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-analysis-lineare-funktionen-09",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Vorüberlegung",
-                "response": "$x$ und $y$-Wert im Sachzusammenhang interpretieren"
+                "cue": "1. Vorüberlegung",
+                "response": "Bedeutung von $x$ und $y$ mit Einheiten festhalten"
             },
             {
-                "cue": "Aufstellen der Funktionsgleichung",
-                "response": "zwei Punkte herauslesen und Gleichung aufstellen"
+                "cue": "2. Funktionsgleichungen",
+                "response": "für jedes Angebot Startwert $b$ und Änderungsrate $m$ bestimmen"
             },
             {
-                "cue": "Rechnung:",
-                "response": "gesuchten $x$- oder $y$-Wert berechnen"
-            }
-        ]
-    },
-    {
-        "Gebiet": "analysis",
-        "Lernbereich": "lineare-funktionen",
-        "LernbereichAnzeigename": "Lineare Funktionen",
-        "Nummer": 10,
-        "check_id": "analysis__lineare-funktionen__10",
-        "Ich kann": "zwei lineare Zusammenhänge vergleichen und den Break-Even-Punkt bestimmen.",
-        "Sammlung": "sachsituation-vergleich",
-        "Schlagwort": "Modellvergleich + Break-Even",
-        "Flashtyp": "gruppiert",
-        "skript_anchor": "check-analysis-lineare-funktionen-10",
-        "questionOrder": "fixed",
-        "tippOrder": "fixed",
-        "Tipps": [
-            {
-                "cue": "Vorüberlegung",
-                "response": "$x$ und $y$-Wert im Sachzusammenhang interpretieren"
+                "cue": "3. Stelle gleicher Werte",
+                "response": "Funktionsterme gleichsetzen und nach $x$ auflösen"
             },
             {
-                "cue": "Aufstellen der Funktionsgleichung",
-                "response": "Steigung und $y$-Abschnitt herauslesen und Gleichung aufstellen"
+                "cue": "4. Vergleich",
+                "response": "Wert links oder rechts der Stelle in beide Terme einsetzen"
             },
             {
-                "cue": "Bestimmung der Stelle gleicher Kosten",
-                "response": "Gleichsetzen der Funktionsgleichungen"
-            },
-            {
-                "cue": "günstigere Option",
-                "response": "Funktionswerte berechnen und vergleichen; oder prüfen, welcher Graph unterhalb des anderen liegt"
+                "cue": "Merkregel",
+                "response": "größere Steigung: rechts der Schnittstelle der größere Wert"
             }
         ]
     },

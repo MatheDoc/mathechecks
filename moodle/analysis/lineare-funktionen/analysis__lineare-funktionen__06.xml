@@ -20,7 +20,7 @@
       <text>analysis__lineare-funktionen__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=2x+1\). Wie groß ist \(f(3)\)?</p>]]></text>
+      <text><![CDATA[<p>Welcher Ansatz bestimmt die Nullstelle einer linearen Funktion \(f\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(7\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(x=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur \(2\cdot 3\) berechnet und den y-Achsenabschnitt vergessen</p>]]></text>
+        <text><![CDATA[<p>y-Achsenabschnitt statt Nullstelle betrachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(x\)-Wert und y-Achsenabschnitt addiert</p>]]></text>
+        <text><![CDATA[<p>Schnittpunkt mit der Winkelhalbierenden gesucht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(9\)</p>]]></text>
+      <text><![CDATA[<p>\(f(0)=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zuerst addiert und dann mit \(2\) multipliziert</p>]]></text>
+        <text><![CDATA[<p>Beliebigen Funktionswert statt null vorgegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__lineare-funktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=-x+4\). Wie groß ist \(f(6)\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=2x-6\). Wo liegt die Nullstelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des Ergebnisses vertauscht</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(10\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen vor \(x\) übersehen</p>]]></text>
+        <text><![CDATA[<p>Konstanten Term ohne Division durch \(2\) übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-10\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Terme fälschlich negativ gerechnet</p>]]></text>
+        <text><![CDATA[<p>Steigung statt Nullstelle angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__lineare-funktionen__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=0{,}5x+2\). Wie groß ist \(f(4)\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=-x+4\). Wo liegt die Nullstelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor \(0{,}5\) ignoriert und \(4+2\) gerechnet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur \(0{,}5+2\) gerechnet</p>]]></text>
+        <text><![CDATA[<p>Betrag der Steigung als Nullstelle angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den y-Achsenabschnitt nur halb berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>\(x=0\) gesetzt und den y-Achsenabschnitt statt der Nullstelle betrachtet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__lineare-funktionen__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=3x-2\). Wie groß ist \(f(0)\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=0{,}5x+2\). Wo liegt die Nullstelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=-4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei \(x=0\) den gesamten Funktionswert gleich null gesetzt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
+        <text><![CDATA[<p>Nach \(0{,}5x=-2\) nicht durch \(0{,}5\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=2{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung statt Funktionswert bei \(x=0\) angegeben</p>]]></text>
+        <text><![CDATA[<p>Koeffizient und y-Achsenabschnitt addiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__lineare-funktionen__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=2x+3\). Für welches \(x\) gilt \(f(x)=11\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=3x+6\). Wo liegt die Nullstelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=-2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(3\) subtrahiert, aber nicht durch \(2\) geteilt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(5{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=-6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(11\) nur durch \(2\) geteilt</p>]]></text>
+        <text><![CDATA[<p>Konstanten Term ohne Division durch \(3\) übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(14\)</p>]]></text>
+      <text><![CDATA[<p>\(x_0=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(11\) und \(3\) addiert</p>]]></text>
+        <text><![CDATA[<p>Steigung statt Nullstelle angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=-x+5\). Für welches \(x\) gilt \(f(x)=2\)?</p>]]></text>
+      <text><![CDATA[<p>Eine lineare Funktion hat \(m>0\) und die Nullstelle \(x_0=2\). Wo gilt \(f(x)>0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x>2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-3\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x<2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenbereiche einer fallenden Funktion verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7\)</p>]]></text>
+      <text><![CDATA[<p>Nur für \(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(2\) und \(5\) addiert</p>]]></text>
+        <text><![CDATA[<p>An der Nullstelle positiv statt gleich null angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-7\)</p>]]></text>
+      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Addieren zusätzlich ein Minuszeichen gesetzt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenwechsel an der Nullstelle ignoriert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=0{,}5x+1\). Für welches \(x\) gilt \(f(x)=3\)?</p>]]></text>
+      <text><![CDATA[<p>Eine lineare Funktion hat \(m>0\) und die Nullstelle \(x_0=2\). Wo gilt \(f(x)<0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x<2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x>2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach dem Subtrahieren von \(1\) nicht durch \(0{,}5\) geteilt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenbereiche einer fallenden Funktion verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>Nur für \(x=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(3\) durch \(0{,}5\) geteilt, ohne vorher \(1\) zu subtrahieren</p>]]></text>
+        <text><![CDATA[<p>An der Nullstelle negativ statt gleich null angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>Nirgends</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur \(3-1\) mit \(0{,}5\) multipliziert</p>]]></text>
+        <text><![CDATA[<p>Negativen Bereich links der Nullstelle übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__lineare-funktionen__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=3x-6\). Für welches \(x\) gilt \(f(x)=0\)?</p>]]></text>
+      <text><![CDATA[<p>Eine lineare Funktion hat \(m<0\) und die Nullstelle \(x_0=-1\). Wo gilt \(f(x)>0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x<-1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x>-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenbereiche einer steigenden Funktion verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>Nur für \(x=-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term ohne Division durch \(3\) übernommen</p>]]></text>
+        <text><![CDATA[<p>An der Nullstelle positiv statt gleich null angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>Für alle \(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten von \(x\) als Lösung übernommen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenwechsel an der Nullstelle ignoriert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__lineare-funktionen__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein \(x\)-Wert ist gegeben und \(f(x)\) gesucht. Was ist der passende erste Schritt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=2x-6\). In welchem Punkt schneidet der Graph die y-Achse?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Den \(x\)-Wert in die Funktionsgleichung einsetzen.</p>]]></text>
+      <text><![CDATA[<p>\((0\mid -6)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0\) setzen.</p>]]></text>
+      <text><![CDATA[<p>\((3\mid 0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellenberechnung statt Funktionswertberechnung gewählt</p>]]></text>
+        <text><![CDATA[<p>Schnittpunkt mit der x-Achse angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Funktionsgleichung nach \(x\) auflösen.</p>]]></text>
+      <text><![CDATA[<p>\((-6\mid 0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Umkehrwertberechnung statt Funktionswertberechnung gewählt</p>]]></text>
+        <text><![CDATA[<p>Koordinaten vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur den y-Achsenabschnitt ablesen.</p>]]></text>
+      <text><![CDATA[<p>\((0\mid 6)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigungseinfluss auf den Funktionswert ignoriert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen des y-Achsenabschnitts vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=2x-1\), gesucht ist der Umkehrwert zu \(y=7\). Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(f(x)=-2x+4\). Für welchen Bereich gilt \(f(x)>0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2x-1=7\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x<2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\cdot 7-1=x\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x>2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den gegebenen y-Wert als x-Wert eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenbereiche einer steigenden Funktion verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2x-1=0\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x<4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellenansatz statt Umkehrwertansatz gewählt</p>]]></text>
+        <text><![CDATA[<p>Y-Achsenabschnitt statt Nullstelle als Grenze verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2x=7\)</p>]]></text>
+      <text><![CDATA[<p>Für \(x>4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt im Ansatz weggelassen</p>]]></text>
+        <text><![CDATA[<p>Y-Achsenabschnitt als Grenze verwendet und zusätzlich die Seite vertauscht</p>]]></text>
       </feedback>
     </answer>
   </question>

@@ -1,0 +1,118 @@
+# Warm-Up zu Check 12 „Komplizierte Wendefälle“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__12
+abschluss: '<p>Im Training bestimmst du die Wendestellen und je ein Krümmungsintervall. Gilt $f^{\prime\prime}(x_0)=0$ und $f^{\prime\prime\prime}(x_0)=0$, entscheidet der Vorzeichenwechsel von $f^{\prime\prime}$. Ohne Wechsel bleibt die Krümmung gleich, das Intervall läuft durch.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Wenn f‴ nichts verrät'
+    text: '<p>Der Graph zeigt $x^4$ und $x^5$. Für beide gilt an der Stelle $0$ sowohl $f^{\prime\prime}(0)=0$ als auch $f^{\prime\prime\prime}(0)=0$. Der Test mit $f^{\prime\prime\prime}$ gibt hier keine Antwort.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x^4', name: 'x⁴' }
+        - { term: 'x^5', name: 'x⁵' }
+      xMin: -1.5
+      xMax: 1.5
+      yMin: -2
+      yMax: 2.5
+      xSchritt: 1
+      ySchritt: 1
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was entscheidet?'
+        text: '<p>Eine Wendestelle braucht einen <strong>Wechsel der Krümmung</strong>, also einen <strong>Vorzeichenwechsel von $f^{\prime\prime}$</strong>:</p><ul><li>$x^4$: $f^{\prime\prime}(x)=12x^2$ ist links und rechts von $0$ positiv.</li><li>$x^5$: $f^{\prime\prime}(x)=20x^3$ wechselt von $-$ nach $+$.</li></ul>'
+      - typ: auswahl
+        frage: 'Welcher Graph hat bei $x=0$ eine Wendestelle?'
+        optionen:
+          - 'nur $x^5$'
+          - 'nur $x^4$'
+          - 'beide'
+        korrekt: 0
+        hinweis: 'Schau, ob der Graph bei $0$ von einer Rechts- in eine Linkskurve übergeht.'
+        danach: '<p>$x^4$ ist überall linksgekrümmt, $x^5$ wechselt im Ursprung von rechts- nach linksgekrümmt.</p><p><strong>Merke:</strong> Mit Vorzeichenwechsel von $f^{\prime\prime}$ Wendestelle, ohne keine. Ein quadrierter Faktor wie $(x+1)^2$ wechselt sein Vorzeichen nie.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Ein Kandidat fällt durch'
+    text: '<p>Untersucht wird</p>$$f(x)=\tfrac{3}{4}x^5-\tfrac{15}{2}x^3-15x^2$$<p>mit</p>$$\begin{align*}f^{\prime\prime}(x)&=15(x+1)^2(x-2)\\ f^{\prime\prime\prime}(x)&=45x^2-45\end{align*}$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '15*(x+1)^2*(x-2)', name: 'f″(x)' }
+      xMin: -2
+      xMax: 3
+      yMin: -80
+      yMax: 40
+      xSchritt: 1
+      ySchritt: 20
+      xAchse: 'x'
+      yAchse: 'f″(x)'
+      punkte:
+        - { id: n1, x: -1, y: 0, label: 'x = −1', ax: -30, ay: -30 }
+        - { id: n2, x: 2, y: 0, label: 'x = 2', ax: 30, ay: -30 }
+    schritte:
+      - typ: aufdecken
+        frage: 'Kandidaten aus $f^{\prime\prime}(x)=0$ und der übliche Test.'
+        knopf: 'Zeigen'
+        text: '<p>Kandidaten: $x=-1$ und $x=2$.</p><p>$f^{\prime\prime\prime}(2)=135\neq 0$: Wendestelle bei $x=2$.</p>'
+        zeige: { punkte: [n1, n2] }
+      - typ: auswahl
+        frage: 'Bei $x=-1$ gilt $f^{\prime\prime\prime}(-1)=0$. Schau dir $f^{\prime\prime}$ dort an. Was folgt?'
+        optionen:
+          - 'Kein Vorzeichenwechsel, also keine Wendestelle.'
+          - 'Vorzeichenwechsel, also eine Wendestelle.'
+          - 'Wegen $f^{\prime\prime\prime}(-1)=0$ ein Sattelpunkt.'
+        korrekt: 0
+        hinweis: 'Der Graph von $f^{\prime\prime}$ berührt die $x$-Achse bei $-1$ nur und bleibt darunter.'
+        danach: '<p>Krümmung: rechtsgekrümmt auf $(-\infty;2]$, linksgekrümmt auf $[2;\infty)$. Die Stelle $-1$ teilt das Intervall nicht. Mit $f(2)=-96$ ist $W(2\mid -96)$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=x^4+4x^3+6x^2-3x$$<p>mit $f^{\prime\prime}(x)=12x^2+24x+12$ und $f^{\prime\prime\prime}(x)=24x+24$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme den Kandidaten aus $f^{\prime\prime}(x)=0$ und den Wert von $f^{\prime\prime\prime}$ dort.'
+        layout: zeile
+        felder:
+          - { label: '$x_0=$', loesung: -1, einheit: '$\quad f^{\prime\prime\prime}(x_0)=$' }
+          - { loesung: 0 }
+        hinweis: '$12x^2+24x+12=12(x+1)^2$.'
+      - typ: auswahl
+        frage: 'Was folgt für Wendestellen und Krümmung?'
+        optionen:
+          - 'Keine Wendestelle, $f$ ist auf $(-\infty;\infty)$ linksgekrümmt.'
+          - 'Wendestelle bei $x=-1$, danach linksgekrümmt.'
+          - 'Keine Wendestelle, $f$ ist auf $(-\infty;\infty)$ rechtsgekrümmt.'
+        korrekt: 0
+        hinweis: '$12(x+1)^2$ ist links und rechts von $-1$ positiv.'
+
+  - phase: mitmachen
+    titel: 'Zwei Kandidaten'
+    text: '<p>Gegeben ist</p>$$f(x)=0{,}5x^5-2{,}5x^4+x,\quad f^{\prime\prime}(x)=10x^3-30x^2.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Klammere aus und bestimme die Nullstellen von $f^{\prime\prime}$.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }
+          - { loesung: 3 }
+        hinweis: '$10x^3-30x^2=10x^2(x-3)$.'
+      - typ: zuordnen
+        frage: 'Ordne zu. Achte auf den quadrierten Faktor $x^2$.'
+        titel_links: 'Stelle'
+        titel_rechts: 'Ergebnis'
+        paare:
+          - { links: '$x=0$', rechts: 'keine Wendestelle' }
+          - { links: '$x=3$', rechts: 'Wendestelle' }
+        hilfe: 'Tippe erst links, dann rechts.'
+        danach: '<p>Bei $0$ ist $f^{\prime\prime}$ links und rechts negativ, bei $3$ wechselt es von $-$ nach $+$.</p>'
+      - typ: eingabe
+        frage: 'Bis wohin ist $f$ rechtsgekrümmt?'
+        felder:
+          - { label: '$I=(-\infty;$', loesung: 3, einheit: '$]$' }
+        hinweis: 'Die Stelle $0$ ändert die Krümmung nicht. Erst bei der Wendestelle wechselt sie.'

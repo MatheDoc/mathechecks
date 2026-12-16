@@ -11,7 +11,7 @@ permalink: /lernbereiche/stochastik/binomialverteilung/arbeitsblatt/04-histogram
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario.** Eine Basketballspielerin verwandelt einen Freiwurf mit einer Wahrscheinlichkeit von 70 %, unabhängig vom Ausgang der anderen Würfe. Im Training wirft sie 10 Freiwürfe. Die Zufallsgröße $X$ gibt die Anzahl der Treffer an. Sie ist binomialverteilt mit $n=10$ und $p=0{,}7$.
+**Szenario.** Eine Basketballspielerin verwandelt einen Freiwurf mit einer Wahrscheinlichkeit von 70 %, unabhängig vom Ausgang der anderen Würfe. Im Training wirft sie 10 Freiwürfe. Die Zufallsgröße $X$ gibt die Anzahl der Treffer an. Sie ist binomialverteilt mit $n=10$ und $p=0{,}7$.
 
 Einzelwahrscheinlichkeiten liefert die Bernoulli-Formel. Zur Kontrolle: Die Wahrscheinlichkeit für genau 7 Treffer beträgt
 
@@ -49,7 +49,7 @@ a)
 4. Falsch: „mehr als 7“ schließt die 7 aus, richtig ist $P(X>7)=P(X=8)+P(X=9)+P(X=10)$.
 5. Richtig: $X$ nimmt sicher einen der Werte 0 bis 10 an.
 
-b) 7 Treffer. Das passt zu 70 % von 10 Würfen; das Histogramm nach dieser Aufgabe zeigt es: Der Balken über 7 ist der höchste.
+b) 7 Treffer. Das passt zu 70 % von 10 Würfen; das Histogramm nach dieser Aufgabe zeigt es: Der Balken über 7 ist der höchste.
 </div>
 </section>
 
@@ -77,7 +77,7 @@ Der hervorgehobene Balken über 7 ist etwa $0{,}27$ hoch, das ist $P(X=7)$ aus d
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Von der Dreierlinie trifft die Basketballspielerin mit einer Wahrscheinlichkeit von 30 %, unabhängig vom Ausgang der anderen Würfe. Sie wirft 12 Dreier. Das Histogramm zeigt die Verteilung der Anzahl $X$ ihrer Treffer.
+Von der Dreierlinie trifft die Basketballspielerin mit einer Wahrscheinlichkeit von 30 %, unabhängig vom Ausgang der anderen Würfe. Sie wirft 12 Dreier. Das Histogramm zeigt die Verteilung der Anzahl $X$ ihrer Treffer.
 
 {% include histogramm-binomial-einzel.html n="12" p="0.3" %}
 
@@ -210,7 +210,7 @@ oder kürzer über die übrigen Balken: $1-(0{,}0625+0{,}0625)=0{,}875$.
 <section class="ab-aufgabe ab-zusatz" markdown="1">
 <h3>Aufgabe 6</h3>
 
-In einer Stadt fahren 60 % der Pendler mit dem Fahrrad zur Arbeit. Es werden 15 Pendler zufällig ausgewählt. Die Zufallsgröße $X$ gibt an, wie viele von ihnen mit dem Fahrrad fahren. Das Histogramm zeigt ihre Verteilung.
+In einer Stadt fahren 60 % der Pendler mit dem Fahrrad zur Arbeit. Es werden 15 Pendler zufällig ausgewählt. Die Zufallsgröße $X$ gibt an, wie viele von ihnen mit dem Fahrrad fahren. Das Histogramm zeigt ihre Verteilung.
 
 {% include histogramm-binomial-einzel.html n="15" p="0.6" %}
 

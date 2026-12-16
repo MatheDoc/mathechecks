@@ -11,7 +11,7 @@ permalink: /lernbereiche/stochastik/hypothesentests/arbeitsblatt/02-ablehnungsbe
 ---
 
 <div class="ab-szenario" markdown="1">
-Laut langjähriger Erfahrung kommen 10 % der Schüler verspätet zum Unterricht. Eine Lehrerin vermutet, dass dieser Anteil gestiegen ist. Sie will das mit einem **Hypothesentest** an einer Stichprobe von 50 Schülern prüfen. Die Testgröße $X$ ist die Anzahl der verspäteten Schüler unter den 50. Beträgt der Anteil weiterhin 10 %, ist $X$ binomialverteilt mit $n=50$ und $p=0{,}1$.
+**Szenario.** Laut langjähriger Erfahrung kommen 10 % der Schüler verspätet zum Unterricht. Eine Lehrerin vermutet, dass dieser Anteil gestiegen ist. Sie will das mit einem **Hypothesentest** an einer Stichprobe von 50 Schülern prüfen. Die Testgröße $X$ ist die Anzahl der verspäteten Schüler unter den 50. Beträgt der Anteil weiterhin 10 %, ist $X$ binomialverteilt mit $n=50$ und $p=0{,}1$.
 
 Der Test entscheidet zwischen der **Nullhypothese** $H_0$ (Ausgangsvermutung) und der **Gegenhypothese** $H_1$ (vermutete Abweichung). Vor der Datenerhebung legt eine **Entscheidungsregel** fest, bei welchen Werten von $X$ die Nullhypothese beibehalten wird (**Annahmebereich** $A$) und bei welchen sie verworfen wird (**Ablehnungsbereich** $\overline{A}$). Wird $H_0$ verworfen, obwohl sie wahr ist, ist das ein **Fehler 1. Art**.
 </div>
@@ -116,13 +116,55 @@ Kommen mindestens 10 von 50 Schülern zu spät, geht die Lehrerin von einem gest
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="2" data-raum="7" data-titel="Aufgabe 4"></div>
+<div data-ab-training="4" data-raum="7" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="4" markdown="1">
+$X$ ist die Anzahl der Passagiere ohne gültigen Fahrschein unter 70, gerechnet wird mit $p_0=0{,}2$. Nachgewiesen werden soll ein gesunkener Anteil, also ein linksseitiger Test:
+
+| Nullhypothese | Gegenhypothese |
+|---|---|
+| $H_0: p\geq 0{,}2$ | $H_1: p<0{,}2$ |
+| $A=\\{k+1,\ldots,70\\}$ | $\overline{A}=\\{0,1,\ldots,k\\}$ |
+
+Gesucht ist das größte $k$, sodass $P(X\leq k)\leq 0{,}1$.
+
+$$
+\begin{align*}
+P(X\leq 9)&=Bcd(0;9;70;0{,}2)=0{,}0845\leq 0{,}1\\
+P(X\leq 10)&=Bcd(0;10;70;0{,}2)=0{,}1468>0{,}1
+\end{align*}
+$$
+
+Damit folgt $k=9$, also $\overline{A}=\\{0,1,\ldots,9\\}$ und $A=\\{10,\ldots,70\\}$. Haben höchstens 9 der 70 Passagiere keinen gültigen Fahrschein, geht man von einem gesunkenen Anteil aus.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="3" data-raum="7" data-titel="Aufgabe 5"></div>
+<div data-ab-training="0" data-raum="7" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="0" markdown="1">
+$X$ ist die Anzahl der im Erstkontakt gelösten Anfragen unter 72, gerechnet wird mit $p_0=0{,}42$. Nachgewiesen werden soll ein gestiegener Anteil, also ein rechtsseitiger Test:
+
+| Nullhypothese | Gegenhypothese |
+|---|---|
+| $H_0: p\leq 0{,}42$ | $H_1: p>0{,}42$ |
+| $A=\\{0,1,\ldots,k-1\\}$ | $\overline{A}=\\{k,\ldots,72\\}$ |
+
+Gesucht ist das kleinste $k$, sodass $P(X\geq k)\leq 0{,}05$.
+
+$$
+\begin{align*}
+P(X\geq 37)&=Bcd(37;72;72;0{,}42)=0{,}0682>0{,}05\\
+P(X\geq 38)&=Bcd(38;72;72;0{,}42)=0{,}0423\leq 0{,}05
+\end{align*}
+$$
+
+Damit folgt $k=38$, also $\overline{A}=\\{38,\ldots,72\\}$ und $A=\\{0,1,\ldots,37\\}$. Werden mindestens 38 der 72 Anfragen im Erstkontakt gelöst, geht man von einem gestiegenen Anteil aus.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
@@ -154,5 +196,5 @@ Bei 9 Gästen: $P(X\leq 0)=0{,}7^9\approx 0{,}0404\leq 0{,}05$, $P(X\leq 1)\appr
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="1,2,4,6,9" data-titel="Abschlusscheck"></div>
 </section>

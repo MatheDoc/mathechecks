@@ -17,7 +17,7 @@ $$
 a(t)=(t^2+t-4)e^{-0{,}25t}+4
 $$
 
-Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat); 1 ME entspricht 1 000 Konsolen. Langfristig pendelt sich der monatliche Absatz bei ca. 4 ME/Monat ein.
+Dabei ist $t$ die Zeit in Monaten seit der Markteinführung und $a(t)$ der Absatz in Mengeneinheiten pro Monat (ME/Monat); 1 ME entspricht 1 000 Konsolen. Langfristig pendelt sich der monatliche Absatz bei ca. 4 ME/Monat ein.
 
 {% include graph.html
    funktionen='[

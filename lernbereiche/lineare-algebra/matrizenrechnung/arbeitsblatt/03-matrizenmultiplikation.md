@@ -34,7 +34,7 @@ Die Aussagen beziehen sich auf $A$, $\vec{v}$ und $\vec{w}$ aus dem Kasten. Rich
 <tr><td>$a_{21} = 0$</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 <tr><td>$\vec{v}$ ist eine $3 \times 1$-Matrix.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 <tr><td>$\vec{v}$ und $\vec{w}$ haben dieselbe Dimension, weil beide drei Einträge haben.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
-<tr><td>Zu $A$ lässt sich jede Matrix mit sechs Einträgen addieren, z. B. auch eine $3 \times 2$-Matrix.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Zu $A$ lässt sich jede Matrix mit sechs Einträgen addieren, z. B. auch eine $3 \times 2$-Matrix.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 </tbody>
 </table>
 
@@ -60,7 +60,7 @@ Beim Produkt $C = A \cdot B$ zweier Matrizen wird jede Zeile von $A$ mit jeder S
 <section class="ab-ueberblick" markdown="1">
 <h3>Überblick</h3>
 
-1. Dimensionen in der gegebenen Reihenfolge nebeneinanderschreiben, z. B. $(2 \times \underline{3}) \cdot (\underline{3} \times 1)$. Ein Spaltenvektor mit $n$ Einträgen ist eine $n \times 1$-Matrix, ein Zeilenvektor eine $1 \times n$-Matrix.
+1. Dimensionen in der gegebenen Reihenfolge nebeneinanderschreiben, z. B. $(2 \times \underline{3}) \cdot (\underline{3} \times 1)$. Ein Spaltenvektor mit $n$ Einträgen ist eine $n \times 1$-Matrix, ein Zeilenvektor eine $1 \times n$-Matrix.
 2. Innere Zahlen gleich: Das Produkt ist definiert, die äußeren Zahlen geben seine Dimension. Innere Zahlen verschieden: Das Produkt ist nicht definiert.
 3. Einträge einzeln ausrechnen und notieren ($c_{11}$, $c_{12}$, …), negative Einträge in Klammern; erst dann zur Ergebnismatrix zusammensetzen.
 4. Potenzen nur bei quadratischen Matrizen: $A^2 = A \cdot A$, $A^3 = A \cdot A \cdot A$; nicht die Einträge einzeln quadrieren.
@@ -131,9 +131,11 @@ $$
 b) Berechne $A^2$. Vervollständige dazu die Rechnung.
 
 $$
-A^2 = \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix}
-= \begin{pmatrix} 2 \cdot 2 + 1 \cdot (-1) & \luecke[40mm] \\[1mm] \luecke[40mm] & \luecke[40mm] \end{pmatrix}
+\begin{aligned}
+A^2 &= \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 2 & 1 \\ -1 & 3 \end{pmatrix}\\[2mm]
+&= \begin{pmatrix} 2 \cdot 2 + 1 \cdot (-1) & \luecke[40mm] \\[1mm] \luecke[40mm] & \luecke[40mm] \end{pmatrix}
 = \begin{pmatrix} 3 & \luecke[15mm] \\ \luecke[15mm] & \luecke[15mm] \end{pmatrix}
+\end{aligned}
 $$
 
 c) Berechne $A \cdot \vec{v}$ ohne Vorgaben.
@@ -172,13 +174,43 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="11" data-raum="0,4" data-titel="Aufgabe 4"></div>
+<div data-ab-training="11" data-raum="0,4" data-titel="Aufgabe 4">
+<div class="ab-training-loesung" data-aufgabe="11" markdown="1">
+a) Nur $A \cdot B$ ist definiert: $(2 \times \underline{3}) \cdot (\underline{3} \times 1)$, die inneren Zahlen sind gleich, das Produkt hat die Dimension $2 \times 1$. Bei $B \cdot A$ sind sie verschieden: $(3 \times \underline{1}) \cdot (\underline{2} \times 3)$.
+
+b)
+
+$$
+A \cdot B = \begin{pmatrix} (-3) \cdot 5 + (-2) \cdot (-2) + (-1) \cdot 3 \\ 0 \cdot 5 + 0 \cdot (-2) + (-5) \cdot 3 \end{pmatrix} = \begin{pmatrix} -14 \\ -15 \end{pmatrix}
+$$
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="15" data-raum="0,6" data-titel="Aufgabe 5"></div>
+<div data-ab-training="15" data-raum="0,6" data-titel="Aufgabe 5">
+<div class="ab-training-loesung" data-aufgabe="15" markdown="1">
+a) Nur $B \cdot A$ ist definiert: $(2 \times \underline{2}) \cdot (\underline{2} \times 3)$, das Produkt hat die Dimension $2 \times 3$. Bei $A \cdot B$ sind die inneren Zahlen verschieden: $(2 \times \underline{3}) \cdot (\underline{2} \times 2)$.
+
+b)
+
+$$
+\begin{align*}
+c_{11} &= (-4) \cdot 3 + (-4) \cdot (-3) = 0 & c_{21} &= 0 \cdot 3 + (-3) \cdot (-3) = 9 \\
+c_{12} &= (-4) \cdot (-2) + (-4) \cdot (-2) = 16 & c_{22} &= 0 \cdot (-2) + (-3) \cdot (-2) = 6 \\
+c_{13} &= (-4) \cdot (-4) + (-4) \cdot 5 = -4 & c_{23} &= 0 \cdot (-4) + (-3) \cdot 5 = -15
+\end{align*}
+$$
+
+$$
+B \cdot A = \begin{pmatrix} 0 & 16 & -4 \\ 9 & 6 & -15 \end{pmatrix}
+$$
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
@@ -235,5 +267,5 @@ $$
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="2,3,4,6,8" data-titel="Abschlusscheck"></div>
 </section>

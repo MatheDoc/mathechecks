@@ -1,8 +1,8 @@
 """Generatoren für Checks 01–04 (Darstellungswechsel).
 
-01  Graph → Gleichung                  (graph-zu-gleichung)
-02  Gleichung → Wertetabelle           (gleichung-zu-tabelle)
-03  Zuordnung Graphen ↔ Gleichungen    (zuordnung-graphen)
+01  Zuordnung Graphen ↔ Gleichungen    (zuordnung-graphen)
+02  Graph → Gleichung                  (graph-zu-gleichung)
+03  Gleichung → Wertetabelle           (gleichung-zu-tabelle)
 04  Punkte → Gleichung                 (gleichung-aus-punkten)
 """
 
@@ -23,8 +23,7 @@ from aufgaben.generators.analysis.lineare_funktionen.shared import (
     linear_latex,
     sample_linear,
     sample_linear_nice_null,
-    INTERCEPTS,
-    SLOPES,
+    SLOPES_GRAPH,
 )
 
 
@@ -36,7 +35,7 @@ _GRAPH_LABELS = ["a", "b", "c", "d", "e"]
 
 
 # ===================================================================
-# Check 01 – Graph → Gleichung
+# Check 02 – Graph → Gleichung
 # ===================================================================
 
 class GraphZuGleichungGenerator(TaskGenerator):
@@ -50,7 +49,7 @@ class GraphZuGleichungGenerator(TaskGenerator):
         used: set[tuple[float, float]] = set()
 
         while len(tasks) < count:
-            m, b = sample_linear(rng)
+            m, b = sample_linear(rng, SLOPES_GRAPH)
             if (m, b) in used:
                 continue
             used.add((m, b))
@@ -59,10 +58,10 @@ class GraphZuGleichungGenerator(TaskGenerator):
 
             tasks.append(Task(
                 einleitung=(
-                    "Bestimme die Gleichung der linearen Funktion $ f $."
+                    "Bestimme die Gleichung der linearen Funktion $ f $, deren Graph abgebildet ist."
                 ),
                 fragen=[
-                    "Gleichung",
+                    "Gib die Funktionsgleichung an.",
                 ],
                 antworten=[
                     f"$ f(x) = ${numerical_analysis_calc(m)}$ \\cdot x + ${numerical_analysis_calc(b)}",
@@ -74,7 +73,7 @@ class GraphZuGleichungGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 02 – Gleichung → Wertetabelle
+# Check 03 – Gleichung → Wertetabelle
 # ===================================================================
 
 def _zahl(value: float) -> str:
@@ -131,7 +130,7 @@ class GleichungZuTabelleGenerator(TaskGenerator):
 
 
 # ===================================================================
-# Check 03 – Zuordnung Graphen ↔ Gleichungen (NEU)
+# Check 01 – Zuordnung Graphen ↔ Gleichungen
 # ===================================================================
 
 class ZuordnungGraphenGenerator(TaskGenerator):
@@ -157,7 +156,7 @@ class ZuordnungGraphenGenerator(TaskGenerator):
             attempts = 0
             while len(funcs) < n_graphs and attempts < 200:
                 attempts += 1
-                m, b = sample_linear(rng)
+                m, b = sample_linear(rng, SLOPES_GRAPH)
                 # y-Achsenabschnitt und Nullstelle im sichtbaren Bereich
                 if abs(b) > 7:
                     continue
@@ -233,7 +232,7 @@ class ZuordnungGraphenGenerator(TaskGenerator):
 # ===================================================================
 
 class GleichungAusPunktenGenerator(TaskGenerator):
-    """Aus zwei Punkten die Funktionsgleichung bestimmen."""
+    """Funktionsgleichung aus zwei Punkten oder aus Punkt und Steigung bestimmen."""
 
     generator_key = "analysis.lineare_funktionen.gleichung_aus_punkten"
 
@@ -245,7 +244,7 @@ class GleichungAusPunktenGenerator(TaskGenerator):
         while len(tasks) < count:
             x1 = rng.randint(-8, 8)
             x2 = rng.randint(-8, 8)
-            if x1 == x2:
+            if x1 == x2 or 0 in (x1, x2):
                 continue
             y1 = rng.randint(-8, 8)
             y2 = rng.randint(-8, 8)
@@ -259,24 +258,31 @@ class GleichungAusPunktenGenerator(TaskGenerator):
 
             if m == 0:
                 continue
-            if m * 2 != int(m * 2):
+            if m * 4 != int(m * 4):
                 continue
-            if b != int(b):
+            if b * 2 != int(b * 2):
                 continue
             if abs(m) > 6 or abs(b) > 12:
                 continue
 
             used.add(key)
-            b = float(int(b))
+
+            # Jede vierte Aufgabe: Punkt und Steigung statt zweier Punkte
+            if len(tasks) % 4 == 3:
+                einleitung = (
+                    f"Der Graph einer linearen Funktion $ f $ hat die Steigung "
+                    f"$ m = {fmt_number(m)} $ und verläuft durch den Punkt $ P({x1} \\mid {y1}) $."
+                )
+            else:
+                einleitung = (
+                    f"Die Punkte $ P_1({x1} \\mid {y1}) $ und $ P_2({x2} \\mid {y2}) $ "
+                    "liegen auf dem Graphen einer linearen Funktion $ f $."
+                )
 
             tasks.append(Task(
-                einleitung=(
-                    f"Die Punkte $ P_1({x1}|{y1}) $ und $ P_2({x2}|{y2}) $ "
-                    "liegen auf dem Graphen einer linearen Funktion $ f $.\n\n"
-                    "Bestimme die Gleichung."
-                ),
+                einleitung=einleitung,
                 fragen=[
-                    "Gleichung",
+                    "Bestimme die Funktionsgleichung.",
                 ],
                 antworten=[
                     f"$ f(x) = ${numerical_analysis_calc(m)}$ \\cdot x + ${numerical_analysis_calc(b)}",

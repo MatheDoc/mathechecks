@@ -1,0 +1,107 @@
+# Warm-Up zu Check 13 „Globale Extrema“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__13
+abschluss: '<p>Im Training gibst du Stelle und Wert des globalen Maximums und Minimums an. Kandidaten: lokale Extremstellen im Inneren und die Ränder. Fehlt ein globales Extremum, weil $f$ gegen $\pm\infty$ läuft, trägst du die unbeschränkte Stelle und den Wert $\pm\infty$ ein, z. B. $x_{\min}=+\infty$, $y_{\min}=-\infty$.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Lokal ist nicht global'
+    text: '<p>Der Graph zeigt</p>$$f(x)=2x^3-9x^2+5$$<p>auf dem Definitionsbereich $D=[-1;5]$ mit dem Hochpunkt $H(0\mid 5)$ und dem Tiefpunkt $T(3\mid -22)$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x^3-9*x^2+5', name: 'f(x)', xmin: -1, xmax: 5 }
+      xMin: -1.5
+      xMax: 5.5
+      yMin: -25
+      yMax: 32
+      xSchritt: 1
+      ySchritt: 10
+      punkte:
+        - { id: h, x: 0, y: 5, label: 'H(0|5)', ax: 40, ay: -25, sichtbar: true }
+        - { id: t, x: 3, y: -22, label: 'T(3|−22)', ax: -50, ay: 10, sichtbar: true }
+        - { id: l, x: -1, y: -6, label: '(−1|−6)', ax: -10, ay: 30 }
+        - { id: r, x: 5, y: 30, label: '(5|30)', ax: -45, ay: 0 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was heißt global?'
+        text: '<p>Ein Hochpunkt ist nur höher als seine <strong>Umgebung</strong>. Das <strong>globale Maximum</strong> ist der größte Funktionswert auf ganz $D$, das <strong>globale Minimum</strong> der kleinste. Kandidaten sind die lokalen Extremstellen im Inneren <strong>und die Ränder</strong> von $D$.</p>'
+        zeige: { punkte: [l, r] }
+      - typ: auswahl
+        frage: 'Vergleiche die vier markierten Punkte. Wo liegt das globale Maximum?'
+        optionen:
+          - 'am rechten Rand, bei $x=5$'
+          - 'im Hochpunkt, bei $x=0$'
+          - 'am linken Rand, bei $x=-1$'
+        korrekt: 0
+        hinweis: 'Welcher der Punkte liegt am höchsten?'
+        danach: '<p>Das globale Maximum ist $30$ an der Stelle $5$, das globale Minimum $-22$ im Tiefpunkt.</p><p><strong>Merke:</strong> Funktionswerte aller Kandidaten vergleichen: lokale Extremstellen und Ränder. Bei unbeschränktem $D$ zusätzlich das Verhalten für $x\to\pm\infty$.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Ein Rand im Unendlichen'
+    text: '<p>Gesucht sind die globalen Extrema von</p>$$f(x)=-x^2+2x+3$$<p>auf $D=[-2;\infty)$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> Kandidaten sammeln.'
+        knopf: 'Zeigen'
+        text: '<p>Im Inneren: $f''(x)=-2x+2=0$ liefert $x=1$. Am Rand: $x=-2$. Rechts ist $D$ unbeschränkt.</p>'
+      - typ: eingabe
+        frage: '<strong>Schritt 2:</strong> Funktionswerte der Kandidaten berechnen.'
+        layout: zeile
+        felder:
+          - { label: '$f(-2)=$', loesung: -5, einheit: '$\quad f(1)=$' }
+          - { loesung: 4 }
+        hinweis: '$f(-2)=-4-4+3$ und $f(1)=-1+2+3$.'
+      - typ: auswahl
+        frage: '<strong>Schritt 3:</strong> Für $x\to\infty$ bestimmt $-x^2$ den Verlauf. Was folgt?'
+        optionen:
+          - '$f(x)\to-\infty$, es gibt kein globales Minimum.'
+          - '$f(x)\to\infty$, es gibt kein globales Maximum.'
+          - 'Das globale Minimum ist $-5$ bei $x=-2$.'
+        korrekt: 0
+        hinweis: 'Für große $x$ ist $-x^2$ stark negativ.'
+        danach: '<p>Globales Maximum $4$ bei $x=1$. Ein globales Minimum gibt es nicht: Die Werte fallen nach rechts unter jede Grenze, im Training $x_{\min}=+\infty$, $y_{\min}=-\infty$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=2x^3-3x^2-12x-4$$<p>auf $D=[-2;4]$, mit $f''(x)=6x^2-6x-12$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme die Kandidaten im Inneren aus $f''(x)=0$.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }
+          - { loesung: 2 }
+        hinweis: 'Teile durch $6$: $x^2-x-2=0$.'
+      - typ: eingabe
+        frage: 'Berechne die Funktionswerte aller vier Kandidaten.'
+        layout: zeile
+        felder:
+          - { label: '$f(-2)=$', loesung: -8, einheit: '$\quad f(-1)=$' }
+          - { loesung: 3, einheit: '$\quad f(2)=$' }
+          - { loesung: -24, einheit: '$\quad f(4)=$' }
+          - { loesung: 28 }
+        hinweis: 'Die Ränder $-2$ und $4$ gehören dazu. Zum Beispiel $f(4)=128-48-48-4$.'
+      - typ: eingabe
+        frage: 'Gib globales Maximum und globales Minimum an.'
+        layout: zeile
+        felder:
+          - { label: '$x_{\max}=$', loesung: 4, einheit: '$\quad y_{\max}=$' }
+          - { loesung: 28, einheit: '$\quad x_{\min}=$' }
+          - { loesung: 2, einheit: '$\quad y_{\min}=$' }
+          - { loesung: -24 }
+        hinweis: 'Größter Wert $28$, kleinster Wert $-24$.'
+      - typ: auswahl
+        frage: 'Jetzt sei $D=[-2;\infty)$. Was ändert sich?'
+        optionen:
+          - 'Es gibt kein globales Maximum, das Minimum bleibt $-24$ bei $x=2$.'
+          - 'Es gibt kein globales Minimum, das Maximum bleibt $28$.'
+          - 'Nichts.'
+        korrekt: 0
+        hinweis: 'Für $x\to\infty$ bestimmt $2x^3$ den Verlauf. Und $f(-2)=-8$ liegt über $-24$.'
+        danach: '<p>$f(x)\to\infty$ für $x\to\infty$, im Training $x_{\max}=+\infty$, $y_{\max}=+\infty$.</p>'

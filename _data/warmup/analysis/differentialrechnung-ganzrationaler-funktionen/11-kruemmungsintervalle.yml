@@ -1,0 +1,97 @@
+# Warm-Up zu Check 11 „Einfache Krümmung“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__11
+abschluss: '<p>Im Training gibst du die Krümmungsintervalle mit Grenzen ein, unbeschränkte als $-\infty$ bzw. $+\infty$. Vorgehen wie bei der Monotonie, nur mit $f^{\prime\prime}$: $f^{\prime\prime}&gt;0$ linksgekrümmt, $f^{\prime\prime}&lt;0$ rechtsgekrümmt. Ob $f$ steigt oder fällt, spielt dafür keine Rolle.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Linkskurve, Rechtskurve'
+    text: '<p>Der Graph zeigt</p>$$f(x)=-x^3+3x^2$$<p>und seine zweite Ableitung $f^{\prime\prime}(x)=-6x+6$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-x^3+3*x^2', name: 'f(x)' }
+        - { term: '-6*x+6', name: 'f″(x)' }
+      xMin: -1.2
+      xMax: 3.2
+      yMin: -6
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+      flaechen:
+        - { id: p, term: '-6*x+6', von: -1.2, bis: 1, farbe: 'rgba(44,160,44,0.3)' }
+        - { id: m, term: '-6*x+6', von: 1, bis: 3.2, farbe: 'rgba(214,39,40,0.25)' }
+      punkte:
+        - { id: n, x: 1, y: 0, label: 'x = 1', ax: 40, ay: -30 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Vorzeichen zeigen'
+        text: '<p>Durchläuft man den Graphen von links nach rechts, beschreibt er eine Links- oder eine Rechtskurve.</p><p><strong>Grün:</strong> $f^{\prime\prime}(x)&gt;0$, die Steigung nimmt zu, $f$ ist <strong>linksgekrümmt</strong> (konvex).</p><p><strong>Rot:</strong> $f^{\prime\prime}(x)&lt;0$, die Steigung nimmt ab, $f$ ist <strong>rechtsgekrümmt</strong> (konkav).</p>'
+        zeige: { flaechen: [p, m], punkte: [n] }
+      - typ: auswahl
+        frage: 'Auf welchem Intervall ist $f$ rechtsgekrümmt?'
+        optionen:
+          - '$[1;\infty)$'
+          - '$(-\infty;1]$'
+          - '$[0;2]$'
+        korrekt: 0
+        hinweis: 'Suche den roten Bereich von $f^{\prime\prime}$.'
+        danach: '<p><strong>Merke:</strong> Nullstellen von $f^{\prime\prime}$ → Intervalle → Vorzeichen von $f^{\prime\prime}$ → Krümmung. Genau wie bei der Monotonie, eine Ableitung höher.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Mit Vorzeichentabelle'
+    text: '<p>Gesucht sind die Krümmungsintervalle von</p>$$f(x)=x^3-3x^2+2.$$'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> Nullstellen von $f^{\prime\prime}$.'
+        knopf: 'Zeigen'
+        text: '$$f^{\prime\prime}(x)=6x-6=6(x-1)$$<p>Einzige Nullstelle $x=1$: zwei Intervalle.</p>'
+      - typ: auswahl
+        frage: '<strong>Schritt 2:</strong> Es gilt $f^{\prime\prime}(0)=-6$. Was folgt für $(-\infty;1]$?'
+        optionen:
+          - 'rechtsgekrümmt'
+          - 'linksgekrümmt'
+          - 'streng monoton fallend'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Das Vorzeichen von $f^{\prime\prime}$ sagt etwas über die Krümmung, nicht über die Monotonie.'
+        danach: '<p>Mit $f^{\prime\prime}(2)=6&gt;0$: rechtsgekrümmt auf $(-\infty;1]$, linksgekrümmt auf $[1;\infty)$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=x^4-2x^3-12x^2+1.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme $f^{\prime\prime}(x)$.'
+        layout: zeile
+        felder:
+          - { label: '$f^{\prime\prime}(x)=$', loesung: 12, einheit: '$x^2\;+$', aria: 'Koeffizient von x hoch 2' }
+          - { loesung: -12, einheit: '$x\;+$', aria: 'Koeffizient von x' }
+          - { loesung: -24, aria: 'Absolutglied' }
+        hinweis: 'Zuerst $f''(x)=4x^3-6x^2-24x$, dann noch einmal ableiten.'
+      - typ: eingabe
+        frage: 'Bestimme die Nullstellen von $f^{\prime\prime}$.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }
+          - { loesung: 2 }
+        hinweis: 'Teile durch $12$: $x^2-x-2=0$.'
+      - typ: eingabe
+        frage: 'Prüfe das Vorzeichen im mittleren Intervall an der Teststelle $0$.'
+        felder:
+          - { label: '$f^{\prime\prime}(0)=$', loesung: -24 }
+        hinweis: 'Setze $0$ in $f^{\prime\prime}$ ein.'
+      - typ: auswahl
+        frage: 'Wo ist $f$ linksgekrümmt? Außen gilt $f^{\prime\prime}(-2)=48$ und $f^{\prime\prime}(3)=48$.'
+        optionen:
+          - '$(-\infty;-1]$ und $[2;\infty)$'
+          - '$[-1;2]$'
+          - '$(-\infty;2]$'
+        korrekt: 0
+        hinweis: 'Linksgekrümmt heißt $f^{\prime\prime}&gt;0$.'
+        danach: '<p>Auf $[-1;2]$ ist $f$ rechtsgekrümmt.</p>'

@@ -1,0 +1,97 @@
+# Warm-Up zu Check 14 „Globale Steigungsextrema“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__14
+abschluss: '<p>Im Training gibst du Stelle und Wert der global größten und kleinsten Steigung an. Kandidaten: Wendestellen ($f^{\prime\prime}(x)=0$) und Ränder, verglichen werden die Werte von $f''$. Bei unbeschränktem $D$ entscheidet das Verhalten von $f''$ für $x\to\pm\infty$.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Jetzt zählt die Steigung'
+    text: '<p>Der Graph zeigt</p>$$f(x)=-x^3+3x^2+1$$<p>und seine Steigungsfunktion $f''(x)=-3x^2+6x$ auf $D=[0;3]$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-x^3+3*x^2+1', name: 'f(x)', xmin: 0, xmax: 3 }
+        - { term: '-3*x^2+6*x', name: 'f′(x)', xmin: 0, xmax: 3 }
+      xMin: -0.5
+      xMax: 3.5
+      yMin: -10
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 2
+      punkte:
+        - { id: w, x: 1, y: 3, label: 'Hochpunkt von f′', ax: 50, ay: -20, hilfslinie: true }
+        - { id: r0, x: 0, y: 0, label: 'f′(0) = 0', ax: -40, ay: 25 }
+        - { id: r3, x: 3, y: -9, label: 'f′(3) = −9', ax: -60, ay: 0 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Was wird verglichen?'
+        text: '<p>Gesucht ist, wo $f$ am steilsten steigt bzw. fällt. Verglichen werden also nicht die Werte von $f$, sondern die von $f''$: Gesucht sind die globalen Extrema von $f''$.</p><p>Kandidaten im Inneren sind die Extremstellen von $f''$, also die Wendestellen von $f$ mit $f^{\prime\prime}(x)=0$. Dazu kommen die Ränder.</p>'
+        zeige: { punkte: [w, r0, r3] }
+      - typ: auswahl
+        frage: 'Schau dir $f''$ auf $[0;3]$ an. Wo ist die Steigung von $f$ am kleinsten?'
+        optionen:
+          - 'am rechten Rand, bei $x=3$'
+          - 'an der Wendestelle, bei $x=1$'
+          - 'am linken Rand, bei $x=0$'
+        korrekt: 0
+        hinweis: 'Suche den tiefsten Punkt von $f''$.'
+        danach: '<p>Die größte Steigung $3$ liegt an der Wendestelle $x=1$, die kleinste $-9$ am Rand $x=3$.</p><p><strong>Merke:</strong> Werte von $f''$ an Wendestellen und Rändern vergleichen. Hoch- und Tiefpunkte von $f$ spielen dabei keine Rolle, dort ist die Steigung nur $0$.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Kandidaten vergleichen'
+    text: '<p>Gesucht sind die Stellen maximaler und minimaler Steigung von</p>$$f(x)=x^3-3x^2+1$$<p>auf $D=[0;3]$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> Kandidaten über $f^{\prime\prime}(x)=0$.'
+        knopf: 'Zeigen'
+        text: '$$\begin{align*}f''(x)&=3x^2-6x\\ f^{\prime\prime}(x)&=6x-6=0\\ x&=1\end{align*}$$<p>Dazu die Ränder $x=0$ und $x=3$.</p>'
+      - typ: eingabe
+        frage: '<strong>Schritt 2:</strong> Werte von $f''$ an den Kandidaten.'
+        layout: zeile
+        felder:
+          - { label: '$f''(0)=$', loesung: 0, einheit: '$\quad f''(1)=$' }
+          - { loesung: -3, einheit: '$\quad f''(3)=$' }
+          - { loesung: 9 }
+        hinweis: 'Setze in $f''(x)=3x^2-6x$ ein, nicht in $f$.'
+        danach: '<p>Maximale Steigung $9$ bei $x=3$, minimale Steigung $-3$ bei $x=1$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=x^3-6x^2+5x$$<p>auf $D=[-1;3]$, mit $f''(x)=3x^2-12x+5$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme den Kandidaten im Inneren.'
+        felder:
+          - { label: '$x=$', loesung: 2 }
+        hinweis: '$f^{\prime\prime}(x)=6x-12=0$.'
+      - typ: eingabe
+        frage: 'Berechne $f''$ an allen Kandidaten.'
+        layout: zeile
+        felder:
+          - { label: '$f''(-1)=$', loesung: 20, einheit: '$\quad f''(2)=$' }
+          - { loesung: -7, einheit: '$\quad f''(3)=$' }
+          - { loesung: -4 }
+        hinweis: '$f''(-1)=3+12+5$. Die Ränder $-1$ und $3$ gehören dazu.'
+      - typ: eingabe
+        frage: 'Gib die maximale und die minimale Steigung an.'
+        layout: zeile
+        felder:
+          - { label: '$x_{\max}=$', loesung: -1, einheit: '$\quad m_{\max}=$' }
+          - { loesung: 20, einheit: '$\quad x_{\min}=$' }
+          - { loesung: 2, einheit: '$\quad m_{\min}=$' }
+          - { loesung: -7 }
+        hinweis: 'Größter Wert von $f''$ ist $20$, kleinster $-7$.'
+      - typ: auswahl
+        frage: 'Jetzt sei $D=[0;\infty)$. Was gilt?'
+        optionen:
+          - 'Keine maximale Steigung, die minimale bleibt $-7$ bei $x=2$.'
+          - 'Keine minimale Steigung, die maximale ist $5$ bei $x=0$.'
+          - 'Maximale Steigung $5$ bei $x=0$, minimale $-7$ bei $x=2$.'
+        korrekt: 0
+        hinweis: 'Für $x\to\infty$ bestimmt $3x^2$ den Verlauf von $f''$.'
+        danach: '<p>$f''(x)\to\infty$, im Training $x_{\max}=+\infty$, $m_{\max}=+\infty$.</p>'

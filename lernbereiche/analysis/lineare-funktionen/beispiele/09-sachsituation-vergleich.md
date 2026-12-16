@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/10-sachsituation-vergleich.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/09-sachsituation-vergleich.html
 ---
 
 Für einen Streaming-Dienst stehen zwei Abomodelle zur Auswahl:
@@ -14,7 +14,7 @@ $$K_B(x) = 0{,}3x + 5 \qquad K_P(x) = 0{,}1x + 15$$
 
 Dabei ist $x$ die Anzahl der Filme und $K(x)$ die monatlichen Kosten in Euro.
 
-**b) Schnittpunkt (Break-Even)**
+**b) Stelle gleicher Kosten**
 
 $$
 \begin{align*}
@@ -33,7 +33,9 @@ Bei $50$ Filmen kosten beide Abos $20{,}00$ € pro Monat.
 
 **c) Vergleich**
 
-- Für $x < 50$ Filme: $K_B(x) < K_P(x)$ → Abo Basis ist günstiger.
-- Für $x > 50$ Filme: $K_B(x) > K_P(x)$ → Abo Premium ist günstiger.
+Ein Wert links der Stelle, z. B. $x = 20$: $K_B(20) = 11$ und $K_P(20) = 17$.
 
-Begründung: Abo Basis hat die größere Steigung ($0{,}3 > 0{,}1$), also steigen dort die Kosten pro Film schneller.
+- Für weniger als $50$ Filme ist $K_B(x) < K_P(x)$: Abo Basis ist günstiger.
+- Für mehr als $50$ Filme ist $K_B(x) > K_P(x)$: Abo Premium ist günstiger.
+
+Das passt zu den Steigungen: Bei Abo Basis kostet jeder Film mehr ($0{,}3 > 0{,}1$), seine Kosten wachsen also schneller.

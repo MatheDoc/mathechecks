@@ -117,7 +117,20 @@ Das Diagramm zeigt die Graphen von $p_N$ und $p_A$ für den Helmmarkt. Vervollst
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-<div data-ab-training="auto" data-titel="Aufgabe 3"></div>
+<div data-ab-training="6" data-titel="Aufgabe 3">
+<div class="ab-training-loesung" data-aufgabe="6" markdown="1">
+a) Der Graph von $p_A$ schneidet die $y$-Achse bei 10. Der Mindestangebotspreis beträgt 10 GE/ME.
+
+b) Der Graph von $p_N$ schneidet die $y$-Achse bei 50. Der Höchstpreis beträgt 50 GE/ME.
+
+c) Der Graph von $p_N$ schneidet die $x$-Achse bei 100. Die Sättigungsmenge beträgt 100 ME.
+
+d) Die Graphen schneiden sich im Punkt $(40\mid 30)$. Die Gleichgewichtsmenge beträgt $x_G=40$ ME.
+
+e) Der Gleichgewichtspreis beträgt $p_G=30$ GE/ME.
+
+</div>
+</div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
@@ -140,16 +153,22 @@ Auf dem Markt für Trinkflaschen ($x$ in ME, $p$ in GE/ME) sind Angebots- und Na
 %}
 </div>
 
-1. Zeichne die Graphen von $p_N$ und $p_A$ in das Diagramm.
-2. Lies Gleichgewichtsmenge und Gleichgewichtspreis ab und bestimme den Umsatz im Marktgleichgewicht.
-3. Die Herstellung wird teurer: Der Mindestangebotspreis steigt auf 30 GE/ME, die Angebotsgerade verschiebt sich parallel nach oben. Zeichne die neue Angebotsgerade ein. Wie ändern sich Gleichgewichtsmenge und Gleichgewichtspreis?
+a) Zeichne die Graphen von $p_N$ und $p_A$ in das Diagramm.
 
-<div class="ab-raum" style="--zeilen:4"></div>
+b) Lies Gleichgewichtsmenge und Gleichgewichtspreis ab und bestimme den Umsatz im Marktgleichgewicht.
+
+<div class="ab-raum" style="--zeilen:2"></div>
+
+c) Die Herstellung wird teurer: Der Mindestangebotspreis steigt auf 30 GE/ME, die Angebotsgerade verschiebt sich parallel nach oben. Zeichne die neue Angebotsgerade ein. Wie ändern sich Gleichgewichtsmenge und Gleichgewichtspreis?
+
+<div class="ab-raum" style="--zeilen:2"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 4" markdown="1">
-1. Nachfragegerade durch $(0\mid 60)$ und $(30\mid 0)$, Angebotsgerade durch $(0\mid 15)$ und $(20\mid 35)$.
-2. Schnittpunkt $(15\mid 30)$: $x_G=15$ ME, $p_G=30$ GE/ME, $U_G=15\cdot 30=450$ GE.
-3. Neue Angebotsgerade durch $(0\mid 30)$, parallel zur alten. Neuer Schnittpunkt $(10\mid 40)$: Die Gleichgewichtsmenge sinkt von 15 ME auf 10 ME, der Gleichgewichtspreis steigt von 30 GE/ME auf 40 GE/ME.
+a) Nachfragegerade durch $(0\mid 60)$ und $(30\mid 0)$, Angebotsgerade durch $(0\mid 15)$ und $(20\mid 35)$.
+
+b) Schnittpunkt $(15\mid 30)$: $x_G=15$ ME, $p_G=30$ GE/ME, $U_G=15\cdot 30=450$ GE.
+
+c) Neue Angebotsgerade durch $(0\mid 30)$, parallel zur alten. Neuer Schnittpunkt $(10\mid 40)$: Die Gleichgewichtsmenge sinkt von 15 ME auf 10 ME, der Gleichgewichtspreis steigt von 30 GE/ME auf 40 GE/ME.
 
 {% include graph.html
    funktionen='[
@@ -203,5 +222,5 @@ Ein Marktgleichgewicht gibt es nur, wenn der Mindestangebotspreis unter dem Höc
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="0,3,4,6,8" data-titel="Abschlusscheck"></div>
 </section>

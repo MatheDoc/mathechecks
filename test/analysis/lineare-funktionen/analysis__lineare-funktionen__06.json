@@ -41,9 +41,9 @@
             "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "An der Nullstelle positiv statt gleich null angenommen", "Vorzeichenwechsel an der Nullstelle ignoriert"]
         },
         {
-            "frage": "Eine lineare Funktion hat \\(m<0\\) und die Nullstelle \\(x_0=-1\\). Wo gilt \\(f(x)<0\\)?",
-            "antworten": ["Für \\(x>-1\\)", "Für \\(x<-1\\)", "Nur für \\(x=-1\\)", "Nirgends"],
-            "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "An der Nullstelle negativ statt gleich null angenommen", "Negativen Bereich rechts der Nullstelle übersehen"]
+            "frage": "Gegeben ist \\(f(x)=2x-6\\). In welchem Punkt schneidet der Graph die y-Achse?",
+            "antworten": ["\\((0\\mid -6)\\)", "\\((3\\mid 0)\\)", "\\((-6\\mid 0)\\)", "\\((0\\mid 6)\\)"],
+            "fehler": ["Schnittpunkt mit der x-Achse angegeben", "Koordinaten vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
         },
         {
             "frage": "Gegeben ist \\(f(x)=-2x+4\\). Für welchen Bereich gilt \\(f(x)>0\\)?",

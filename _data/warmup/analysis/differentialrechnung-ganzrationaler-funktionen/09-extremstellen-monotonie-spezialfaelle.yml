@@ -1,0 +1,128 @@
+# Warm-Up zu Check 09 „Komplizierte Extremfälle“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__09
+abschluss: '<p>Im Training bestimmst du Hoch-, Tief- und Sattelpunkte und die Monotonieintervalle. Gilt $f''(x_0)=0$ und $f^{\prime\prime}(x_0)=0$, entscheidet der Vorzeichenwechsel von $f''$. Ein Sattelpunkt unterbricht ein Monotonieintervall nicht.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Wenn f″ nichts verrät'
+    text: '<p>Der Graph zeigt $x^3$ und $x^4$. Für beide gilt an der Stelle $0$ sowohl $f''(0)=0$ als auch $f^{\prime\prime}(0)=0$. Der Test mit $f^{\prime\prime}$ gibt hier also keine Antwort.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x^3', name: 'x³' }
+        - { term: 'x^4', name: 'x⁴' }
+      xMin: -1.6
+      xMax: 1.6
+      yMin: -2
+      yMax: 2.5
+      xSchritt: 1
+      ySchritt: 1
+    schritte:
+      - typ: aufdecken
+        knopf: 'Zwei Möglichkeiten'
+        text: '<p>Bei waagrechter Tangente liegt entweder ein <strong>Extrempunkt</strong> vor, oder der Graph wird nur kurz flach und steigt bzw. fällt danach weiter. Dann heißt der Punkt <strong>Sattelpunkt</strong>.</p>'
+      - typ: auswahl
+        frage: 'Schau dir beide Graphen bei $x=0$ an. Was siehst du?'
+        optionen:
+          - '$x^4$ hat dort einen Tiefpunkt, $x^3$ einen Sattelpunkt.'
+          - 'Beide haben dort einen Tiefpunkt.'
+          - 'Beide haben dort einen Sattelpunkt.'
+        korrekt: 0
+        hinweis: 'Verfolge jeden Graphen von links nach rechts durch den Ursprung.'
+      - typ: aufdecken
+        knopf: 'Woran man es rechnerisch erkennt'
+        text: '<p>Entscheidend ist der <strong>Vorzeichenwechsel von $f''$</strong>:</p><ul><li>$x^3$: $f''(x)=3x^2$ ist links und rechts von $0$ positiv. Kein Wechsel, also Sattelpunkt.</li><li>$x^4$: $f''(x)=4x^3$ wechselt von $-$ nach $+$. Also Tiefpunkt.</li></ul><p><strong>Merke:</strong> Mit Vorzeichenwechsel von $f''$ Extremstelle, ohne Sattelstelle. Ein quadrierter Faktor wie $(x-1)^2$ wechselt sein Vorzeichen nie.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Ein Kandidat, zwei Tests'
+    text: '<p>Untersucht wird</p>$$f(x)=x^4-6x^2+8x$$<p>mit</p>$$\begin{align*}f''(x)&=4(x+2)(x-1)^2\\ f^{\prime\prime}(x)&=12x^2-12\end{align*}$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '4*(x+2)*(x-1)^2', name: 'f′(x)' }
+      xMin: -2.5
+      xMax: 2.5
+      yMin: -5
+      yMax: 20
+      xSchritt: 1
+      ySchritt: 5
+      xAchse: 'x'
+      yAchse: 'f′(x)'
+      punkte:
+        - { id: n1, x: -2, y: 0, label: 'x = −2', ax: -40, ay: -30 }
+        - { id: n2, x: 1, y: 0, label: 'x = 1', ax: 40, ay: -30 }
+    schritte:
+      - typ: aufdecken
+        frage: 'Kandidaten aus $f''(x)=0$ und der übliche Test.'
+        knopf: 'Zeigen'
+        text: '<p>Kandidaten: $x=-2$ und $x=1$.</p><p>$f^{\prime\prime}(-2)=36&gt;0$: Tiefpunkt bei $x=-2$.</p>'
+        zeige: { punkte: [n1, n2] }
+      - typ: auswahl
+        frage: 'Bei $x=1$ gilt $f^{\prime\prime}(1)=0$. Was folgt daraus?'
+        optionen:
+          - 'Der Test entscheidet nicht. Man prüft den Vorzeichenwechsel von $f''$.'
+          - 'Bei $x=1$ liegt kein Extrempunkt.'
+          - 'Bei $x=1$ liegt ein Sattelpunkt.'
+        korrekt: 0
+        hinweis: 'Denk an $x^4$: Auch dort ist $f^{\prime\prime}(0)=0$, und trotzdem liegt ein Tiefpunkt vor.'
+      - typ: auswahl
+        frage: 'Schau dir $f''$ bei $x=1$ an. Wechselt das Vorzeichen?'
+        optionen:
+          - 'Nein, $f''$ bleibt positiv: Sattelpunkt.'
+          - 'Ja, von $+$ nach $-$: Hochpunkt.'
+          - 'Ja, von $-$ nach $+$: Tiefpunkt.'
+        korrekt: 0
+        hinweis: 'Der Graph von $f''$ berührt die $x$-Achse bei $x=1$ nur. Der Faktor $(x-1)^2$ ist nie negativ.'
+        danach: '<p>Mit $f(-2)=-24$ und $f(1)=3$: $T(-2\mid -24)$, $S(1\mid 3)$.</p><p>Monotonie: fallend auf $(-\infty;-2]$, wachsend auf $[-2;\infty)$. Der Sattelpunkt teilt das Intervall nicht.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=x^3+3x^2+3x-2$$<p>mit $f''(x)=3(x+1)^2$ und $f^{\prime\prime}(x)=6x+6$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme den Kandidaten aus $f''(x)=0$ und den Wert von $f^{\prime\prime}$ dort.'
+        layout: zeile
+        felder:
+          - { label: '$x_0=$', loesung: -1, einheit: '$\quad f^{\prime\prime}(x_0)=$' }
+          - { loesung: 0 }
+        hinweis: '$(x+1)^2=0$ nur für $x=-1$.'
+      - typ: auswahl
+        frage: 'Was liegt bei $x=-1$ vor, und wie verläuft $f$?'
+        optionen:
+          - 'Ein Sattelpunkt, $f$ ist auf $(-\infty;\infty)$ streng monoton wachsend.'
+          - 'Ein Tiefpunkt, $f$ fällt bis $x=-1$ und steigt danach.'
+          - 'Ein Sattelpunkt, $f$ wächst auf $(-\infty;-1]$ und fällt auf $[-1;\infty)$.'
+        korrekt: 0
+        hinweis: '$3(x+1)^2$ ist links und rechts von $-1$ positiv.'
+
+  - phase: mitmachen
+    titel: 'Zwei Kandidaten'
+    text: '<p>Gegeben ist</p>$$f(x)=x^4-4x^3,\quad f''(x)=4x^3-12x^2.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Klammere aus und bestimme die Nullstellen von $f''$.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }
+          - { loesung: 3 }
+        hinweis: '$4x^3-12x^2=4x^2(x-3)$.'
+      - typ: zuordnen
+        frage: 'Ordne zu. Achte auf den quadrierten Faktor $x^2$.'
+        titel_links: 'Stelle'
+        titel_rechts: 'Art'
+        paare:
+          - { links: '$x=0$', rechts: 'Sattelpunkt' }
+          - { links: '$x=3$', rechts: 'Tiefpunkt' }
+        hilfe: 'Tippe erst links, dann rechts.'
+        danach: '<p>Bei $0$ ist $f''$ links und rechts negativ (kein Wechsel), bei $3$ wechselt $f''$ von $-$ nach $+$.</p>'
+      - typ: eingabe
+        frage: 'Bis wohin ist $f$ streng monoton fallend?'
+        felder:
+          - { label: '$I=(-\infty;$', loesung: 3, einheit: '$]$' }
+        hinweis: 'Der Sattelpunkt bei $0$ unterbricht das Fallen nicht. Erst am Tiefpunkt wechselt die Monotonie.'

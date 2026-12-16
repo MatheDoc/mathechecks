@@ -1,0 +1,93 @@
+# Warm-Up zu Check 08 „Einfache Monotonie“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__08
+abschluss: '<p>Im Training gibst du die Intervalle mit ihren Grenzen ein, unbeschränkte Grenzen als $-\infty$ bzw. $+\infty$. Die Nullstellen von $f''$ gehören mit eckiger Klammer dazu. Hat $f''$ nur eine Nullstelle, gibt es je nur ein Intervall; das zweite Feld bekommt „keine Lösung“.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Das Vorzeichen von f′ entscheidet'
+    text: '<p>Der Graph zeigt</p>$$f(x)=x^3-3x^2$$<p>und seine Ableitung $f''(x)=3x^2-6x$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x^3-3*x^2', name: 'f(x)' }
+        - { term: '3*x^2-6*x', name: 'f′(x)' }
+      xMin: -1.5
+      xMax: 3.5
+      yMin: -5
+      yMax: 5
+      xSchritt: 1
+      ySchritt: 1
+      flaechen:
+        - { id: p1, term: '3*x^2-6*x', von: -1.5, bis: 0, farbe: 'rgba(44,160,44,0.3)' }
+        - { id: m, term: '3*x^2-6*x', von: 0, bis: 2, farbe: 'rgba(214,39,40,0.25)' }
+        - { id: p2, term: '3*x^2-6*x', von: 2, bis: 3.5, farbe: 'rgba(44,160,44,0.3)' }
+      punkte:
+        - { id: n1, x: 0, y: 0, label: 'x = 0', ax: -40, ay: -30 }
+        - { id: n2, x: 2, y: 0, label: 'x = 2', ax: 40, ay: -30 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Vorzeichen zeigen'
+        text: '<p><strong>Grün:</strong> $f''(x)&gt;0$, dort ist $f$ <strong>streng monoton wachsend</strong>.</p><p><strong>Rot:</strong> $f''(x)&lt;0$, dort ist $f$ <strong>streng monoton fallend</strong>.</p><p>Das Vorzeichen kann nur an den Nullstellen von $f''$ wechseln. Sie zerlegen die Zahlengerade in Intervalle.</p>'
+        zeige: { flaechen: [p1, m, p2], punkte: [n1, n2] }
+      - typ: auswahl
+        frage: 'Auf welchem Intervall ist $f$ streng monoton fallend?'
+        optionen:
+          - '$[0;2]$'
+          - '$(-\infty;0]$'
+          - '$[2;\infty)$'
+        korrekt: 0
+        hinweis: 'Suche den roten Bereich und lies seine Grenzen ab.'
+        danach: '<p>Die Grenzen $0$ und $2$ gehören dazu: Eine einzelne Stelle mit Steigung $0$ ändert nichts daran, dass $f$ auf dem ganzen Intervall fällt. Ein unbeschränktes Ende bekommt eine runde Klammer: $(-\infty;0]$.</p><p><strong>Merke:</strong> Nullstellen von $f''$ → Intervalle → Vorzeichen von $f''$ → Monotonie.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Mit Vorzeichentabelle'
+    text: '<p>Gesucht sind die Monotonieintervalle von</p>$$f(x)=x^3-3x+1.$$'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Schritt 1:</strong> Nullstellen von $f''$.'
+        knopf: 'Zeigen'
+        text: '$$f''(x)=3x^2-3=3(x-1)(x+1)$$<p>Nullstellen: $x=-1$ und $x=1$. Sie zerlegen die Zahlengerade in drei Intervalle.</p>'
+      - typ: eingabe
+        frage: '<strong>Schritt 2:</strong> Vorzeichen an Teststellen. Aus $f''(-2)=9$ folgt $+$. Berechne $f''(0)$ für das mittlere Intervall.'
+        felder:
+          - { label: '$f''(0)=$', loesung: -3 }
+        hinweis: 'Setze $0$ in $3x^2-3$ ein.'
+      - typ: aufdecken
+        frage: '<strong>Schritt 3:</strong> Folgerung.'
+        knopf: 'Tabelle zeigen'
+        text: '<table class="cw-table"><tr><th></th><th>$(-\infty;-1]$</th><th>$[-1;1]$</th><th>$[1;\infty)$</th></tr><tr><td>$f''$</td><td>$+$</td><td>$-$</td><td>$+$</td></tr><tr><td>$f$</td><td>wachsend</td><td>fallend</td><td>wachsend</td></tr></table><p>$f$ ist auf $(-\infty;-1]$ und $[1;\infty)$ streng monoton wachsend und auf $[-1;1]$ streng monoton fallend.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=-x^3+3x^2+9x-2.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme die Nullstellen von $f''(x)=-3x^2+6x+9$.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }
+          - { loesung: 3 }
+        hinweis: 'Teile durch $-3$: $x^2-2x-3=0$.'
+      - typ: eingabe
+        frage: 'Berechne $f''$ an je einer Teststelle pro Intervall.'
+        layout: zeile
+        felder:
+          - { label: '$f''(-2)=$', loesung: -15, einheit: '$\quad f''(0)=$' }
+          - { loesung: 9, einheit: '$\quad f''(4)=$' }
+          - { loesung: -15 }
+        hinweis: '$f''(-2)=-12-12+9$ und $f''(4)=-48+24+9$.'
+      - typ: auswahl
+        frage: 'Auf welchen Intervallen ist $f$ streng monoton fallend?'
+        optionen:
+          - '$(-\infty;-1]$ und $[3;\infty)$'
+          - '$[-1;3]$'
+          - '$(-\infty;3]$'
+        korrekt: 0
+        hinweis: 'Fallend heißt $f''&lt;0$. Welche Teststellen liefern einen negativen Wert?'
+        danach: '<p>Auf $[-1;3]$ ist $f$ streng monoton wachsend.</p>'

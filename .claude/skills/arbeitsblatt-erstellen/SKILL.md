@@ -13,14 +13,14 @@ Rollen: Die **Kontext-KI** führt diesen Skill aus, erstellt das Blatt und entsc
 
 Verbindlich: `docs/arbeitsblatt.md` (Gerüst, Regeln je Baustein, Schreibraum, Lücken, Lösungsblatt, Umsetzung), `docs/inhalte.md` (u. a. Rundung von Zwischenergebnissen), LaTeX- und Typografie-Konventionen aus `CLAUDE.md`. Anrede „du“.
 
-Vorbilder: die sechs Prototypen in `lernbereiche/*/*/arbeitsblatt/` mit ihren `fehlerloesungen/` (mit Szenario: Marktgleichgewicht 01/03, ganzrationale ökonomische Funktionen 04; mit Einstieg: LGS 02, Zinseszins 01; Hypothesentests 02). Sie entstanden vor der Rückmeldung vom 2026-12-10 (`docs/arbeitsblatt/feedback.md`); wo sie vom Regeldokument abweichen, gilt das Regeldokument.
+Vorbilder (Aufbau der Quelldatei, Platzhalter, Ton), jeweils mit ihrer Datei in `fehlerloesungen/`: die nach den Regeln vom 2026-12-14 erstellten Blätter ertragsgesetzliche Kostenfunktionen 05 (Szenario), Binomialverteilung 04 (Histogramme), Tilgungsrechnung 07, bedingte Wahrscheinlichkeiten 02 (Baumdiagramme). Ältere Blätter wählen Training oder Abschlusscheck zum Teil noch mit `auto` und ohne eigene Trainingslösung; Marktgleichgewicht 03 ist bewusst noch auf altem Stand und kein Vorbild. Wo ein Blatt vom Regeldokument abweicht, gilt das Regeldokument.
 
 ## 1. Quellen lesen
 
 - `_data/checks.json`: `Ich kann`, `Tipps` (Grundlage des Überblicks), `Sammlung`.
 - Skript: Einführung (Leitszenario, Begriffe), Check-Abschnitt (Formulierungen, Denkanstöße, Prüfaussagen, Widgets).
 - Musterbeispiel `beispiele/<NN>-<sammlung>.md` (wird eingebunden; Zahlen nachrechnen, Rundung nach `docs/inhalte.md`).
-- Aufgaben-Export `aufgaben/exports/json/<gebiet>/<lb>/<sammlung>.json`: welche Aufgabe die Auswahlregel trifft (glatteste Ergebnisse, sonst die erste), ihre Teilaufgaben und ob ein Diagramm dabei ist.
+- Aufgaben-Export `aufgaben/exports/json/<gebiet>/<lb>/<sammlung>.json`: der ganze Pool mit Index (0-basiert). Welche Varianten des Checks kommen vor, welche Aufgaben sind leichter oder schwieriger, welche haben einen plausiblen Kontext, welche Teilaufgaben und ob ein Diagramm dabei ist (Auswahl nach Baustein 9).
 - Test `test/<gebiet>/<lb>/<check_id>.json`: alle 10 Fragen (Auswahl für den Abschlusscheck), Feld `fehler` (Fehlvorstellungen für „Fehler finden“).
 - Was der Check aus früheren Checks voraussetzt (Kontrollwerte für das Szenario, Anknüpfung für den Einstieg).
 
@@ -40,7 +40,7 @@ Vor dem Schreiben für sich festlegen, ohne Rückfrage:
 
 ## 3. Schreiben
 
-- **Quelldatei** `lernbereiche/<gebiet>/<lb>/arbeitsblatt/<NN>-<sammlung>.md` (Front Matter wie die Vorbilder: `layout: arbeitsblatt`, `title`, `check_id`, `gebiet`, `lernbereich`, `permalink`, `sitemap: false`, `noindex: true`). Nur die KI-Stellen und die Platzhalter (`data-ab-beispiel`, `data-ab-training="auto"`, `data-ab-fehler`, `data-ab-test="i,j,…"`, Fragen je Blatt gewählt); Überblick als `<section class="ab-ueberblick" markdown="1">` mit `<h3>Überblick</h3>` direkt vor dem Musterbeispiel; Lösungen als `<div class="ab-loesung" data-titel="…">` direkt bei der Aufgabe. Keine Überschrift über Infotext oder Erarbeitung, keine Emojis aus dem Skript. Verlinkung entsteht automatisch über `arbeitsblaetter.json`.
+- **Quelldatei** `lernbereiche/<gebiet>/<lb>/arbeitsblatt/<NN>-<sammlung>.md` (Front Matter wie die Vorbilder: `layout: arbeitsblatt`, `title`, `check_id`, `gebiet`, `lernbereich`, `permalink`, `sitemap: false`, `noindex: true`). Nur die KI-Stellen und die Platzhalter (`data-ab-beispiel`, `data-ab-training="i"` mit dem Index im Pool, je Trainingsaufgabe ein Platzhalter, `data-ab-fehler`, `data-ab-test="i,j,…"`, Fragen je Blatt gewählt, beide Indizes 0-basiert); Überblick als `<section class="ab-ueberblick" markdown="1">` mit `<h3>Überblick</h3>` direkt vor dem Musterbeispiel; Lösungen als `<div class="ab-loesung" data-titel="…">` direkt bei der Aufgabe. Keine Überschrift über Infotext oder Erarbeitung, keine Emojis aus dem Skript. Verlinkung entsteht automatisch über `arbeitsblaetter.json`.
 - **Fehlerlösung** `lernbereiche/<gebiet>/<lb>/fehlerloesungen/<NN>-<sammlung>.md` mit `## Aufgabe`, `## Fehlerhafte Lösung`, `## Auflösung` und `fehlvorstellung:` im Front Matter.
 - **Lösungen der Trainingsaufgaben** mit Rechenweg und Einheit als `.ab-training-loesung` im Platzhalter (siehe Regeldokument, Baustein 9).
 - **Trainingsaufgaben ohne Einleitungssatz:** Platzhalter direkt nach der Überschrift, keine Floskel wie „Löse die Aufgabe mit vollständigem Rechenweg.“; nur ein inhaltlicher Hinweis ist erlaubt (Baustein 9).
@@ -57,18 +57,25 @@ python .claude/skills/arbeitsblatt-erstellen/scripts/render.py <filter> --out <s
 ```
 
 - Die Ausgabe muss für jedes Blatt „Fehlerhinweise: keine | Konsole: ok“ melden.
+- **Prüfhinweise** (mechanische Prüfung, je eine Zeile unter dem Blatt): Formel oder Tabelle über der Satzbreite, Aufgabe ohne Lösung, fehlender Baustein, Auswahl mit `auto`, Trainingsaufgabe ohne eigene Lösung, Emojis, Satzregeln und geschützte Leerzeichen in Quelldatei und Fehlerlösung, mehr als 8 Seiten ohne Lösungen. Jeden beheben. Stehen bleiben darf nur, was begründet ist: der Hinweis auf ein Widget im Check-Abschnitt, wenn die Druckvariante da ist, und ein Fehlalarm der Leerzeichen-Prüfung. Die Hinweise ersetzen keinen der Prüfpunkte unten.
+- Die Seitenzahl steht in der Ausgabe als „Blatt + Lösungen“ (z. B. „8 + 3 Seiten“).
 - `<name>-uebersicht.png` ansehen (alle Seiten). Prüfen:
   - Steht eine Überschrift oder ein Einleitungssatz allein am Seitenende?
   - Ist eine Aufgabe von ihrem Material getrennt?
   - Gibt es Leerraum über etwa ein Drittel einer Seite ohne Grund (eine Aufgabe, die geschlossen auf die nächste Seite rückt, ist ein Grund)?
-  - Wie viele Seiten hat das Blatt ohne Lösungen? Über 8: kürzen (siehe „Das Blatt als Ganzes“ im Regeldokument).
+  - Hat das Blatt ohne Lösungen mehr als 8 Seiten? Dann kürzen (siehe „Das Blatt als Ganzes“ im Regeldokument).
+- Vor der unabhängigen Prüfung selbst nachsehen, was diese bisher am häufigsten fand:
+  - Schreibraum je Teilauftrag am eigenen Rechenweg der Lösung nachzählen (Umformungsschritte plus Antwortsatz), auch `data-raum` bei Training und Fehler finden.
+  - Infotext und Überblick nebeneinander lesen: Kein Punkt des Überblicks wiederholt einen Satz des Infotexts.
+  - Zahlen des Musterbeispiels kommen in keiner Aufgabe, nicht in der Sternchenaufgabe und in keiner gewählten Testfrage noch einmal vor.
+  - Fehler finden: Die fehlerhafte Lösung enthält genau einen inhaltlichen Fehler, alles danach ist konsequent weitergerechnet (per Python), und die Plausibilitätsfrage ist nicht schon im Material beantwortet.
 - Bei Auffälligkeiten einzelne Seiten aus dem PDF in höherer Auflösung ansehen (oder `--pruefung` für `seite-NN.png`).
 - Nach Änderungen an `arbeitsblatt.js` oder `arbeitsblatt.css` die Asset-Version (`?v=…`) in `_layouts/arbeitsblatt.html` hochzählen. Dann alle Blätter rendern, weil sich die Umbrüche überall verschieben können.
 - Umbrüche werden in `mitFolgendemZusammenhalten` (`assets/js/arbeitsblatt.js`) gesteuert, nicht mit `break-after` (das beachtet Chromium nicht). Mechanismus und Grenzen stehen im Regeldokument unter „Umsetzung“.
 
 ## 5. Unabhängige Prüfung (bei neuen Blättern immer, ohne Rückfrage)
 
-Die Prüfungs-KI sieht nur das Papier und findet so Fehler, die beim Schreiben nicht auffallen: Auftrag passt nicht zum Material, Begriff vor seiner Einführung, Rundung nicht nachrechenbar, zu wenig Platz. Sie kostet je Blatt etwa 70 000–90 000 Tokens und 2–3 Minuten. Bei gezielten Änderungen nur, wenn der Auftrag es verlangt.
+Die Prüfungs-KI sieht nur das Papier (Seitenbilder, `blatt.txt`, `loesungen.txt`) und findet so Fehler, die beim Schreiben nicht auffallen: Auftrag passt nicht zum Material, Begriff vor seiner Einführung, Rundung nicht nachrechenbar, zu wenig Platz. Sie kostet je Blatt etwa 70 000–90 000 Tokens und 2–3 Minuten. Bei gezielten Änderungen nur, wenn der Auftrag es verlangt.
 
 1. Material erzeugen: `render.py <filter> --pruefung --out <scratchpad>/pruefung`.
 2. Je Blatt einen Agenten starten, Typ `general-purpose`, **nicht** `fork` (ein Fork erbt den Erstellungskontext). Prompt: „Lies `<repo>/.claude/skills/arbeitsblatt-erstellen/pruefauftrag-fachlich.md` und führe den Prüfauftrag aus. Materialordner: `<scratchpad>/pruefung/<name>/`.“ Mehrere Blätter parallel.
@@ -77,11 +84,11 @@ Die Prüfungs-KI sieht nur das Papier und findet so Fehler, die beim Schreiben n
 3. Die Kontext-KI bewertet jeden Befund selbst, nicht blind übernehmen, und setzt ihre Entscheidungen ohne Rücksprache um:
    - berechtigte Befunde abarbeiten (Zahlen per Python, neu bauen und rendern);
    - Befunde aus „Das Blatt als Ganzes“ zuerst: Sie wiegen schwerer als Einzelstellen;
-   - Geschmacksfragen und Befunde gegen eine entschiedene Regel verwerfen, mit kurzem Grund; nicht im Kleinklein verlieren;
+   - Geschmacksfragen und Befunde gegen eine entschiedene Regel verwerfen, mit kurzem Grund; nicht im Kleinklein verlieren. Was der Nutzer bei der Sichtung grundsätzlich verwirft, kommt in den Abschnitt „Entschieden, nicht melden“ des Regeldokuments, damit die nächste Prüfung es nicht wieder meldet;
    - Befunde zu Quelldaten (Export, Test, Beispiel, Skript): klare Fehler korrigieren, alles andere nicht ändern, sondern in der Übergabe nennen (Quellen wirken über das Blatt hinaus);
    - nach dem Einarbeiten neu bauen, rendern und die Übersichtsbilder selbst prüfen wie in Abschnitt 4;
    - nach größeren Änderungen eine zweite Runde mit dem passenden Auftrag; danach keine weitere, offene Befunde gehen in die Übergabe.
-4. Befunde, die offen bleiben, nach `docs/arbeitsblatt/pruefberichte/<name>.md` (Kopf mit Datum und Stand wie bei den vorhandenen Berichten).
+4. Befunde, die offen bleiben, nach `docs/arbeitsblatt/pruefberichte/<name>.md` (Kopf mit Datum und Stand wie bei den vorhandenen Berichten). Nur offene Befunde, keine Liste des Eingearbeiteten oder Verworfenen; bleibt nichts offen, entsteht keine Datei.
 
 ## 6. Übergabe
 

@@ -63,11 +63,9 @@ c) 5 Pfade: je zwei nach G und nach B, dazu der Pfad K, der schon nach der erste
 <div class="ab-info" markdown="1">
 An einem **Ast** steht der Anteil innerhalb der Gruppe, aus der er herausführt, am **Pfadende** das Produkt der Äste entlang des Pfads. Beschreibt ein Text einen Sachverhalt, klären wir zuerst, wonach unterschieden wird: Bei den Lern-Apps steht auf der ersten Stufe die Art der Nutzung (G, B, K), auf der zweiten der Zweck (U, V). Wer keine Lern-App nutzt, wurde nicht nach dem Zweck gefragt, deshalb endet der Pfad K schon nach der ersten Stufe.
 
-{% include baumdiagramm-allgemein.html baum="G(U V) B(U V) K" %}
-
 Nach verschiedenen Ästen kann es auch mit unterschiedlichen Ausgängen weitergehen. Bei Abläufen gibt die Zeit die Reihenfolge der Stufen vor, und ein Pfad endet, sobald der Vorgang abgeschlossen ist: Bei einer Fahrprüfung mit höchstens drei Versuchen geht es nur nach dem Nichtbestehen (N) weiter. Bei Umfragen steht vorn das Merkmal, innerhalb dessen Gruppen die Anteile angegeben sind (hier: „70 % der Nutzer der kostenlosen Version …“).
 
-{% include baumdiagramm-allgemein.html baum="B N(B N(B N))" %}
+{% include baumdiagramm-allgemein.html baum="G(U V) B(U V) K" %}
 </div>
 
 <section class="ab-ueberblick" markdown="1">
@@ -95,11 +93,11 @@ Zeichne zu jedem Sachverhalt das Baumdiagramm ohne Wahrscheinlichkeiten und gib 
 
 a) In einem Café bestellen die Gäste Kaffee (K), Tee (T) oder nichts zu trinken (N). Kaffee gibt es mit Milch (M) oder schwarz (S), Tee mit Zucker (Z), mit Honig (H) oder ungesüßt (U).
 
-<div class="ab-raum" style="--zeilen:5"></div>
+<div class="ab-raum" style="--zeilen:4"></div>
 
 b) Ein Unternehmen wählt Auszubildende in zwei Schritten aus. Wer den Online-Test besteht (T), wird zum Vorstellungsgespräch eingeladen, wer ihn nicht besteht (N), erhält eine Absage. Nach dem Gespräch gibt es eine Zusage (Z) oder eine Absage (A).
 
-<div class="ab-raum" style="--zeilen:4"></div>
+<div class="ab-raum" style="--zeilen:3"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 a) 6 Pfade: zwei nach K, drei nach T, der Pfad N endet nach der ersten Stufe.
@@ -191,28 +189,7 @@ d) Die Nutzer der kostenlosen Version: Am Ast von G nach V steht $0{,}7$, am Ast
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="5" data-raum="6,0,3,2,3" data-titel="Aufgabe 4">
-<div class="ab-training-loesung" data-aufgabe="5" markdown="1">
-a) Erste Stufe Verkehrsmittel (F, B), zweite Stufe Ergebnis; nur nach F gibt es den Ausgang A. Gegeben: Pfadende F → V: $\frac{15}{500}=0{,}03$, Pfadende F → A: $0{,}045$, Ast von B nach V: $0{,}6$. Die 225 verspäteten Reisen, also $\frac{225}{500}=0{,}45$, stehen an keiner einzelnen Stelle: Sie sind die Summe der Pfadenden F → V und B → V.
-
-{% include baumdiagramm-allgemein.html baum="F(R V[|0,03] A[|0,045]) B(R V[0,6])" %}
-
-b) Am Ende des Pfades F → A.
-
-c) Pfadende B → V: $0{,}45-0{,}03=0{,}42$. Ast zu B: $0{,}42:0{,}6=0{,}7$, also Ast zu F: $1-0{,}7=0{,}3$.
-Pfadende F → R: $0{,}3-0{,}03-0{,}045=0{,}225$. Ast von F nach R: $0{,}225:0{,}3=0{,}75$, also 75 % der Flugreisen.
-
-d) Pfadende B → V: $0{,}45-0{,}03=0{,}42$, also 42 % aller Reisen.
-
-e) Pfadende B → R: $0{,}7\cdot 0{,}4=0{,}28$. Pünktlich: $0{,}225+0{,}28=0{,}505$, also 50,5 % aller Reisen.
-</div>
-</div>
-</section>
-
-<section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5</h3>
-
-<div data-ab-training="0" data-raum="6,0,3,3,2" data-titel="Aufgabe 5">
+<div data-ab-training="0" data-raum="5,0,2,3,2" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="0" markdown="1">
 a) Jede Prüfung ist eine Stufe (F oder M). Nur nach M geht es weiter, nach der zweiten Nachbesserung endet jeder Pfad. Gegeben: Ast zu M: $0{,}4$, Pfadende M → F: $\frac{1\,600}{5\,000}=0{,}32$, Ast von M → M nach F: $0{,}3$.
 
@@ -231,13 +208,13 @@ e) Pfade F und M → F: $0{,}6+0{,}32=0{,}92$, also 92 % aller Bauteile.
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6</h3>
+<h3>Aufgabe 5</h3>
 
-<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass das Pfadende von K → B im fehlerhaften Baum nicht stimmen kann?"></div>
+<div data-ab-fehler data-raum="6" data-titel="Aufgabe 5" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass das Pfadende von K → B im fehlerhaften Baum nicht stimmen kann?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 7</h3>
+<h3>Aufgabe 6</h3>
 
 Ein Tischtennisspiel zwischen Anna und Bea endet, sobald eine der beiden zwei Sätze gewonnen hat. Anna gewinnt jeden Satz mit einer Wahrscheinlichkeit von 60 %, unabhängig vom Ausgang der vorherigen Sätze. Wir bezeichnen einen Satzgewinn von Anna mit A und einen von Bea mit B.
 
@@ -247,9 +224,9 @@ b) Bestimme die Wahrscheinlichkeit, dass das Spiel drei Sätze dauert.
 
 c) Bestimme die Wahrscheinlichkeit, dass Anna das Spiel gewinnt, und vergleiche sie mit der Wahrscheinlichkeit, dass sie einen einzelnen Satz gewinnt.
 
-<div class="ab-raum" style="--zeilen:10"></div>
+<div class="ab-raum" style="--zeilen:8"></div>
 
-<div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
+<div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
 a) Nach zwei gleichen Sätzen (A → A oder B → B) ist das Spiel beendet, nur nach 1 : 1 folgt ein dritter Satz.
 
 {% include baumdiagramm-allgemein.html baum="A[0,6](A[0,6|0,36] B[0,4](A[0,6|0,144] B[0,4|0,096])) B[0,4](A[0,6](A[0,6|0,144] B[0,4|0,096]) B[0,4|0,16])" %}
@@ -275,5 +252,5 @@ Mit $0{,}648>0{,}6$ gewinnt Anna das Spiel mit größerer Wahrscheinlichkeit als
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="auto" data-titel="Abschlusscheck"></div>
+<div data-ab-test="0,2,3,6,8" data-titel="Abschlusscheck"></div>
 </section>

@@ -20,7 +20,7 @@
       <text>analysis__lineare-funktionen__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Taxikosten in Euro werden durch \(K(x)=2x+4\) beschrieben, wobei \(x\) die gefahrenen Kilometer angibt. Was bedeutet \(m=2\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(K_A(x)=2x+4\) und \(K_B(x)=x+8\). Welcher Ansatz bestimmt die Stelle gleicher Kosten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Jeder Kilometer kostet zusätzlich \(2\) €.</p>]]></text>
+      <text><![CDATA[<p>\(2x+4=x+8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Grundgebühr beträgt \(2\) €.</p>]]></text>
+      <text><![CDATA[<p>\(2x+4=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung mit der Grundgebühr verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nullstelle von Option A statt Kosten-Gleichheit gesucht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach \(2\) km kostet die Fahrt \(4\) €.</p>]]></text>
+      <text><![CDATA[<p>\(x+8=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung als konkrete Kilometerzahl gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle von Option B statt Kosten-Gleichheit gesucht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Fahrt kostet immer \(2\) €.</p>]]></text>
+      <text><![CDATA[<p>\(2x+x=4+8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Änderungsrate als konstanten Gesamtpreis gedeutet</p>]]></text>
+        <text><![CDATA[<p>Gleichartige Terme beider Modelle zusammengefasst statt die Kosten gleichzusetzen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__lineare-funktionen__09-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Taxikosten in Euro sind \(K(x)=2x+4\), mit \(x\) in km. Was bedeutet \(b=4\)?</p>]]></text>
+      <text><![CDATA[<p>Für die Stelle gleicher Kosten gilt \(2x+4=x+8\). Wie groß ist \(x\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Grundgebühr beträgt \(4\) €.</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Jeder Kilometer kostet \(4\) €.</p>]]></text>
+      <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt mit der Änderungsrate verwechselt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach \(4\) km ist die Fahrt kostenlos.</p>]]></text>
+      <text><![CDATA[<p>\(12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt als Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Konstanten addiert statt ihre Differenz zu bilden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Fahrtstrecke beträgt immer \(4\) km.</p>]]></text>
+      <text><![CDATA[<p>\(3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kostenwert als feste Eingabegröße gedeutet</p>]]></text>
+        <text><![CDATA[<p>Von \(8-4\) zusätzlich die Koeffizientendifferenz \(2-1\) abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__lineare-funktionen__09-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet \(m=-5\)?</p>]]></text>
+      <text><![CDATA[<p>Die Modelle \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) liefern bei \(x=4\) gleiche Kosten. Wie hoch sind sie dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Vorrat nimmt pro Stunde um \(5\) Liter ab.</p>]]></text>
+      <text><![CDATA[<p>\(12\) €</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zu Beginn sind \(5\) Liter vorhanden.</p>]]></text>
+      <text><![CDATA[<p>\(4\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung mit dem Anfangswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>x-Koordinate als Kostenwert übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Vorrat nimmt pro Stunde um \(5\) Liter zu.</p>]]></text>
+      <text><![CDATA[<p>\(8\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Änderungsrate übersehen</p>]]></text>
+        <text><![CDATA[<p>Nur den variablen Kostenanteil von A berechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach \(5\) Stunden ist der Vorrat leer.</p>]]></text>
+      <text><![CDATA[<p>\(16\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Änderungsrate als Zeitpunkt der Leerung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Bei \(K_A\) die Grundkosten \(8\) von Option B eingesetzt: \(2\cdot4+8=16\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__lineare-funktionen__09-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Wasservorrat in Litern ist \(V(t)=-5t+40\), mit \(t\) in Stunden. Was bedeutet \(b=40\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x<4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Zu Beginn sind \(40\) Liter vorhanden.</p>]]></text>
+      <text><![CDATA[<p>Option A</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Pro Stunde fließen \(40\) Liter ab.</p>]]></text>
+      <text><![CDATA[<p>Option B</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert mit der Änderungsrate verwechselt</p>]]></text>
+        <text><![CDATA[<p>Die kleinere Steigung unabhängig von der Grundgebühr gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach \(40\) Stunden ist der Vorrat leer.</p>]]></text>
+      <text><![CDATA[<p>Beide sind immer gleich teuer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert als Zeitpunkt gedeutet</p>]]></text>
+        <text><![CDATA[<p>Gleichheit an der Schnittstelle auf alle Werte übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Vorrat nimmt auf \(40\) Liter pro Stunde zu.</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert als Änderungsrate gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vergleichsbereich trotz gegebener Modelle und Schnittstelle nicht ausgewertet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__lineare-funktionen__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Größe startet bei \(3\) und wächst pro Zeiteinheit um \(2\). Welches Modell passt?</p>]]></text>
+      <text><![CDATA[<p>Für \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x>4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(y=2x+3\)</p>]]></text>
+      <text><![CDATA[<p>Option B</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(y=3x+2\)</p>]]></text>
+      <text><![CDATA[<p>Option A</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Startwert und Änderungsrate vertauscht</p>]]></text>
+        <text><![CDATA[<p>Die niedrigere Grundgebühr unabhängig von der größeren Steigung gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(y=-2x+3\)</p>]]></text>
+      <text><![CDATA[<p>Beide sind immer gleich teuer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wachstum als Abnahme modelliert</p>]]></text>
+        <text><![CDATA[<p>Gleichheit an der Schnittstelle auf alle Werte übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(y=2x-3\)</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positiven Startwert mit negativem Vorzeichen eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Vergleichsbereich trotz gegebener Modelle und Schnittstelle nicht ausgewertet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__lineare-funktionen__09-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Vorrat beträgt anfangs \(20\) Liter und sinkt pro Stunde um \(4\) Liter. Welches Modell passt?</p>]]></text>
+      <text><![CDATA[<p>Für einen Vergleich gilt \(K_A(x)=x+6\) und \(K_B(x)=2x+2\). Bei welchem \(x\) sind die Kosten gleich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(V(t)=-4t+20\)</p>]]></text>
+      <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(V(t)=4t+20\)</p>]]></text>
+      <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abnahme mit positiver Steigung modelliert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Auflösen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(V(t)=-20t+4\)</p>]]></text>
+      <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert und Änderungsrate vertauscht</p>]]></text>
+        <text><![CDATA[<p>Grundkosten addiert statt ihre Differenz zu bilden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(V(t)=20t-4\)</p>]]></text>
+      <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Y-Achsenabschnitt von B als Lösung übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__lineare-funktionen__09-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Taxi verlangt \(5\) € Grundgebühr und \(2\) € pro Kilometer. Wie viel kosten \(3\) km?</p>]]></text>
+      <text><![CDATA[<p>Für \(K_A(x)=x+6\) und \(K_B(x)=2x+2\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x<4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(11\) €</p>]]></text>
+      <text><![CDATA[<p>Option B</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\) €</p>]]></text>
+      <text><![CDATA[<p>Option A</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Kilometerkosten berechnet</p>]]></text>
+        <text><![CDATA[<p>Kleinere Steigung unabhängig von der höheren Grundgebühr gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(10\) €</p>]]></text>
+      <text><![CDATA[<p>Beide sind immer gleich teuer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grundgebühr mit dem Kilometerpreis multipliziert</p>]]></text>
+        <text><![CDATA[<p>Gleichheit an der Schnittstelle auf alle Werte übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(7\) €</p>]]></text>
+      <text><![CDATA[<p>Keine der beiden Optionen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grundgebühr und Kilometerpreis nur einmal addiert</p>]]></text>
+        <text><![CDATA[<p>Vorhandene günstigere Option übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__lineare-funktionen__09-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Wasservorrat wird durch \(V(t)=-5t+30\) beschrieben. Wie viele Liter sind nach \(4\) Stunden vorhanden?</p>]]></text>
+      <text><![CDATA[<p>Für \(K_A(x)=x+6\) und \(K_B(x)=2x+2\) sind die Kosten bei \(x=4\) gleich. Welche Option ist für \(x>4\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(10\) Liter</p>]]></text>
+      <text><![CDATA[<p>Option A</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(20\) Liter</p>]]></text>
+      <text><![CDATA[<p>Option B</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Abfluss nach vier Stunden angegeben</p>]]></text>
+        <text><![CDATA[<p>Niedrigere Grundgebühr unabhängig von der größeren Steigung gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(50\) Liter</p>]]></text>
+      <text><![CDATA[<p>Beide sind immer gleich teuer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Abnahme vertauscht</p>]]></text>
+        <text><![CDATA[<p>Gleichheit an der Schnittstelle auf alle Werte übertragen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\) Liter</p>]]></text>
+      <text><![CDATA[<p>Keine der beiden Optionen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert durch die Abnahmerate geteilt: \(30:5=6\)</p>]]></text>
+        <text><![CDATA[<p>Vorhandene günstigere Option übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__lineare-funktionen__09-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Kauf von Heften entstehen Kosten, die durch \(K(x)=3x+6\) beschrieben werden. Wofür steht \(x\) in diesem Modell?</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=3\) gilt \(K_A(x)=x+6\) und \(K_B(x)=2x+2\). Welche Option ist günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Für die Anzahl der Hefte</p>]]></text>
+      <text><![CDATA[<p>Option B mit \(8\) €</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für die Gesamtkosten in Euro</p>]]></text>
+      <text><![CDATA[<p>Option A mit \(9\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eingabegröße mit der Ausgabegröße verwechselt</p>]]></text>
+        <text><![CDATA[<p>Zwar die Kosten von A richtig berechnet, aber die teurere Option gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für den Preis pro Heft</p>]]></text>
+      <text><![CDATA[<p>Beide mit \(8\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eingabegröße mit der Steigung verwechselt</p>]]></text>
+        <text><![CDATA[<p>Kosten von A und B fälschlich gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Für die Grundkosten</p>]]></text>
+      <text><![CDATA[<p>Option B mit \(9\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eingabegröße mit dem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Kostenwert von A der Option B zugeordnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__09-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Füllmenge wird durch \(F(t)=3t+10\) beschrieben. Wie groß ist \(F(2)\)?</p>]]></text>
+      <text><![CDATA[<p>Was bedeutet der Schnittpunkt der Graphen beim Vergleich zweier Kostenmodelle?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(16\)</p>]]></text>
+      <text><![CDATA[<p>Beide Optionen verursachen dort gleich hohe Kosten.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(13\)</p>]]></text>
+      <text><![CDATA[<p>Beide Optionen haben dort keine Kosten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Zeit nicht mit der Änderungsrate multipliziert</p>]]></text>
+        <text><![CDATA[<p>Schnittpunkt mit gemeinsamen Nullkosten verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(20\)</p>]]></text>
+      <text><![CDATA[<p>Eine Option hat dort ihre höchsten Kosten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \(10\cdot2=20\)</p>]]></text>
+        <text><![CDATA[<p>Schnittpunkt mit einem Kostenmaximum verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>Beide Optionen haben dort dieselbe Grundgebühr.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeit vom Anfangswert abgezogen: \(10-2=8\)</p>]]></text>
+        <text><![CDATA[<p>Gleiche Gesamtkosten mit gleicher Grundgebühr verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

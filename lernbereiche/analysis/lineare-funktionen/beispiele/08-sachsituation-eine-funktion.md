@@ -1,6 +1,6 @@
 ---
 layout: null
-permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/09-sachsituation-eine-funktion.html
+permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/08-sachsituation-eine-funktion.html
 ---
 
 Ein Wasserreservoir in einem Dorf fasst zu Beginn der Messung 200 Liter. Durch einen gleichmäßigen Abfluss verliert das Reservoir pro Stunde genau 15 Liter Wasser. Die Gemeinde möchte wissen, wann das Reservoir leer sein wird.
@@ -18,7 +18,7 @@ $$V(6) = -15 \cdot 6 + 200 = -90 + 200 = 110$$
 
 Nach 6 Stunden sind noch $110$ Liter im Reservoir.
 
-**c) Umkehrwert:** Wann sind noch $50$ Liter vorhanden?
+**c) Stelle zu einem Wert:** Wann sind noch $50$ Liter vorhanden?
 
 $$
 \begin{align*}

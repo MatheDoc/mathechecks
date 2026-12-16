@@ -1,0 +1,106 @@
+# Warm-Up zu Check 03 „f und f' auswerten“ (Differentialrechnung ganzrationaler Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__differentialrechnung-ganzrationaler-funktionen__03
+abschluss: '<p>Im Training sind $f$ und $f''$ gegeben. Frag dich jedes Mal: Ist eine <strong>Stelle</strong> gegeben (einsetzen) oder ein <strong>Wert</strong> (Gleichung lösen)? Und geht es um $f$ oder um die Steigung $f''$? Ist ein Punkt gesucht, gehört der $y$-Wert aus $f$ dazu.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Höhe und Steigung'
+    text: '<p>Der Graph zeigt $f(x)=x^2-2x-1$ und die Tangente im Punkt $P(3\mid 2)$. Zu jeder Stelle $x$ gehören zwei Zahlen: die <strong>Höhe</strong> $f(x)$ und die <strong>Steigung</strong> $f''(x)$ mit $f''(x)=2x-2$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: 'x^2-2*x-1', name: 'f(x)' }
+        - { term: '4*x-10', name: 'Tangente', xmin: 1.6, xmax: 4.2, dash: 'dash' }
+      xMin: -1.5
+      xMax: 4.5
+      yMin: -3
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: p, x: 3, y: 2, label: 'P(3|2)', ax: -45, ay: -20, sichtbar: true }
+        - { id: q, x: -1, y: 2, label: 'Q(−1|2)', ax: 40, ay: -20 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Vier Fragen, zwei Wege'
+        text: '<p>Ist die <strong>Stelle</strong> gegeben, setzt du ein:</p><ul><li>Funktionswert: $f(3)=2$</li><li>Tangentensteigung: $f''(3)=4$</li></ul><p>Ist ein <strong>Wert</strong> gegeben, löst du eine Gleichung:</p><ul><li>Stellen mit Funktionswert $y_0$: $f(x)=y_0$</li><li>Stellen mit Steigung $m$: $f''(x)=m$</li></ul>'
+      - typ: auswahl
+        frage: 'Eine Gleichung wie $f(x)=2$ kann mehrere Lösungen haben. Schau in den Graphen: An welcher weiteren Stelle hat $f$ den Wert $2$?'
+        optionen:
+          - '$x=-1$'
+          - '$x=1$'
+          - 'an keiner weiteren Stelle'
+        korrekt: 0
+        hinweis: 'Suche links vom Scheitel die Stelle, an der der Graph auf der Höhe $2$ liegt.'
+        zeige: { punkte: [q] }
+        danach: '<p>Genau: $f(-1)=1+2-1=2$. Rechnerisch liefert $x^2-2x-1=2$ beide Stellen $x=-1$ und $x=3$.</p><p><strong>Merke:</strong> Stelle gegeben → einsetzen. Wert gegeben → Gleichung lösen. Höhe → $f$, Steigung → $f''$.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Vier Fragen an eine Funktion'
+    text: '<p>Gegeben ist</p>$$f(x)=x^2-4x+1,\quad f''(x)=2x-4.$$'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>Stelle gegeben:</strong> Funktionswert an $x=3$, Tangentensteigung an $x=0$.'
+        knopf: 'Einsetzen'
+        text: '$$\begin{align*}f(3)&=9-12+1=-2\\ f''(0)&=0-4=-4\end{align*}$$'
+      - typ: auswahl
+        frage: '<strong>Wert gegeben:</strong> Gesucht sind alle Stellen mit $f(x)=1$. Welcher Ansatz passt?'
+        optionen:
+          - '$x^2-4x+1=1$'
+          - '$2x-4=1$'
+          - '$f(1)$ berechnen'
+        korrekt: 0
+        hinweis: 'Gegeben ist ein Funktionswert, gesucht die Stellen: Setze den Term von $f$ gleich $1$.'
+        danach: '$$\begin{align*}x^2-4x&=0\\ x(x-4)&=0\end{align*}$$<p>Also $x=0$ oder $x=4$.</p>'
+      - typ: eingabe
+        frage: 'Gesucht ist die Stelle mit der Steigung $6$, also $2x-4=6$.'
+        felder:
+          - { label: '$x=$', loesung: 5 }
+        hinweis: 'Addiere $4$ und teile durch $2$.'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welcher Weg?'
+    text: '<p>Gegeben ist eine Funktion $f$ mit ihrer Ableitung $f''$.</p>'
+    schritte:
+      - typ: zuordnen
+        frage: 'Ordne jeder Frage den passenden Ansatz zu.'
+        titel_links: 'Gesucht'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: 'Funktionswert an der Stelle $x=2$', rechts: '$f(2)$ berechnen' }
+          - { links: 'Stellen mit dem Funktionswert $5$', rechts: '$f(x)=5$ lösen' }
+          - { links: 'Tangentensteigung an der Stelle $x=2$', rechts: '$f''(2)$ berechnen' }
+          - { links: 'Stellen mit der Steigung $5$', rechts: '$f''(x)=5$ lösen' }
+        hilfe: 'Tippe erst links, dann rechts.'
+
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist</p>$$f(x)=x^3-3x^2+2,\quad f''(x)=3x^2-6x.$$'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme alle Stellen, an denen $f$ den Wert $2$ hat.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: 0, einheit: '$\quad x_2=$' }
+          - { loesung: 3 }
+        hinweis: '$x^3-3x^2=0$. Klammere $x^2$ aus.'
+      - typ: eingabe
+        frage: 'Bestimme alle Stellen, an denen die Tangente die Steigung $9$ hat.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }
+          - { loesung: 3 }
+        hinweis: '$3x^2-6x=9$, also $x^2-2x-3=0$. Nutze die $pq$-Formel.'
+      - typ: eingabe
+        frage: 'Gesucht sind die <strong>Punkte</strong> mit Steigung $9$. Bestimme die $y$-Werte.'
+        layout: zeile
+        felder:
+          - { label: '$P_1(-1\mid$', loesung: -2, einheit: '$)\quad P_2(3\mid$' }
+          - { loesung: 2, einheit: '$)$' }
+        hinweis: 'Den $y$-Wert eines Punktes liefert $f$, nicht $f''$: $f(-1)=-1-3+2$.'
