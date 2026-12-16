@@ -1,143 +1,143 @@
 {
     "fragen": [
         {
-            "frage": "Welche Aussage folgt auf einem Intervall aus \\(f'(x)>0\\)?",
+            "frage": "Wie lautet die notwendige Bedingung für eine Extremstelle \\(x_0\\)?",
             "antworten": [
-                "\\(f\\) ist dort streng monoton wachsend.",
-                "\\(f\\) ist dort streng monoton fallend.",
-                "\\(f\\) ist dort überall positiv.",
-                "\\(f\\) ist dort konstant."
+                "\\(f'(x_0)=0\\)",
+                "\\(f(x_0)=0\\)",
+                "\\(f''(x_0)=0\\)",
+                "\\(f'(x_0)=1\\)"
             ],
             "fehler": [
-                "Positives Vorzeichen der Ableitung als fallenden Verlauf gedeutet",
-                "Vorzeichen der Ableitung auf die Funktionswerte übertragen",
-                "Positive Ableitung mit Ableitung null verwechselt"
+                "Extremstelle mit Nullstelle der Funktion verwechselt",
+                "Notwendige Extremstellenbedingung mit einer Wendestellenbedingung verwechselt",
+                "Waagrechte Tangente fälschlich als Steigung eins beschrieben"
             ]
         },
         {
-            "frage": "Welche Aussage folgt auf einem Intervall aus \\(f'(x)<0\\)?",
+            "frage": "Was sind Lösungen der Gleichung \\(f'(x)=0\\) zunächst?",
             "antworten": [
-                "\\(f\\) ist dort streng monoton fallend.",
-                "\\(f\\) ist dort streng monoton wachsend.",
-                "\\(f\\) ist dort überall negativ.",
-                "\\(f\\) ist dort konstant."
+                "Kandidaten für Extremstellen",
+                "sichere Hochpunkte",
+                "sichere Tiefpunkte",
+                "Nullstellen von \\(f\\)"
             ],
             "fehler": [
-                "Negatives Vorzeichen der Ableitung als steigenden Verlauf gedeutet",
-                "Vorzeichen der Ableitung auf die Funktionswerte übertragen",
-                "Negative Ableitung mit Ableitung null verwechselt"
+                "Notwendige Bedingung ohne hinreichende Prüfung als Hochpunkt gewertet",
+                "Notwendige Bedingung ohne hinreichende Prüfung als Tiefpunkt gewertet",
+                "Nullstellen der Ableitung mit Nullstellen der Funktion verwechselt"
             ]
         },
         {
-            "frage": "Welche Stellen zerlegen die Zahlengerade für eine Monotonieuntersuchung in Prüfintervalle?",
+            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f''(x_0)>0\\). Welche Art von Extrempunkt liegt vor?",
             "antworten": [
-                "die Nullstellen von \\(f'\\)",
-                "die Nullstellen von \\(f\\)",
-                "die Extremstellen von \\(f'\\)",
-                "der y-Achsenabschnitt von \\(f\\)"
+                "ein Tiefpunkt",
+                "ein Hochpunkt",
+                "ein Wendepunkt",
+                "kein stationärer Punkt"
             ],
             "fehler": [
-                "Nullstellen der Funktion statt mögliche Vorzeichenwechsel der Ableitung gewählt",
-                "Kriterium für Wendestellen statt Intervallgrenzen der Monotonie gewählt",
-                "y-Achsenabschnitt ohne Bezug zum Vorzeichen von \\(f'\\) gewählt"
+                "Vorzeichenkriterium der zweiten Ableitung vertauscht",
+                "Positive zweite Ableitung als Wendepunktbedingung gedeutet",
+                "Die Bedingung \\(f'(x_0)=0\\) für einen stationären Punkt ignoriert"
             ]
         },
         {
-            "frage": "Die Nullstellen von \\(f'\\) sind \\(x=-1\\) und \\(x=2\\). Welches ist ein vollständiges Prüfintervall?",
+            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f''(x_0)<0\\). Welche Art von Extrempunkt liegt vor?",
             "antworten": [
-                "zwischen \\(-1\\) und \\(2\\)",
-                "zwischen \\(-2\\) und \\(1\\)",
-                "zwischen \\(0\\) und \\(1\\)",
-                "rechts von \\(x=-1\\)"
+                "ein Hochpunkt",
+                "ein Tiefpunkt",
+                "ein Wendepunkt",
+                "kein stationärer Punkt"
             ],
             "fehler": [
-                "Intervallgrenzen mit vertauschten Vorzeichen verwendet",
-                "Nur ein Teilintervall zwischen den Nullstellen gewählt",
-                "Eine Nullstelle als Intervallgrenze ausgelassen"
+                "Vorzeichenkriterium der zweiten Ableitung vertauscht",
+                "Negative zweite Ableitung als Wendepunktbedingung gedeutet",
+                "Die Bedingung \\(f'(x_0)=0\\) für einen stationären Punkt ignoriert"
             ]
         },
         {
-            "frage": "Für \\(x<0\\) gilt \\(f'(x)<0\\), für \\(x>0\\) gilt \\(f'(x)>0\\). Wie verläuft \\(f\\)?",
+            "frage": "Gegeben ist \\(f'(x)=2x-4\\). Welche Stelle erfüllt die notwendige Extremstellenbedingung?",
             "antworten": [
-                "links fallend, rechts wachsend",
-                "links wachsend, rechts fallend",
-                "auf beiden Seiten wachsend",
-                "auf beiden Seiten fallend"
+                "\\(x=2\\)",
+                "\\(x=-2\\)",
+                "\\(x=4\\)",
+                "\\(x=0\\)"
             ],
             "fehler": [
-                "Zuordnung der Vorzeichen zu Steigen und Fallen vollständig vertauscht",
-                "Negatives Vorzeichen links als wachsend gedeutet",
-                "Positives Vorzeichen rechts als fallend gedeutet"
+                "Vorzeichen beim Lösen von \\(2x-4=0\\) vertauscht",
+                "Konstanten Term direkt als Lösung übernommen",
+                "Die Gleichung \\(f'(x)=0\\) nicht gelöst"
             ]
         },
         {
-            "frage": "Für \\(x<3\\) gilt \\(f'(x)>0\\), für \\(x>3\\) gilt \\(f'(x)<0\\). Wie verläuft \\(f\\)?",
+            "frage": "Für eine Kandidatenstelle \\(x=1\\) gilt \\(f''(1)=-6\\). Was folgt?",
             "antworten": [
-                "links wachsend, rechts fallend",
-                "links fallend, rechts wachsend",
-                "auf beiden Seiten wachsend",
-                "auf beiden Seiten fallend"
+                "Bei \\(x=1\\) liegt eine Hochstelle.",
+                "Bei \\(x=1\\) liegt eine Tiefstelle.",
+                "Bei \\(x=-6\\) liegt eine Hochstelle.",
+                "Bei \\(x=1\\) liegt eine Nullstelle von \\(f\\)."
             ],
             "fehler": [
-                "Zuordnung der Vorzeichen zu Steigen und Fallen vollständig vertauscht",
-                "Negatives Vorzeichen rechts als wachsend gedeutet",
-                "Positives Vorzeichen links als fallend gedeutet"
+                "Negativen Wert der zweiten Ableitung als Tiefstelle gedeutet",
+                "Wert der zweiten Ableitung als x-Koordinate übernommen",
+                "Extremstellenprüfung mit Nullstellenprüfung von \\(f\\) verwechselt"
             ]
         },
         {
-            "frage": "Gegeben ist \\(f'(x)=(x-1)(x+2)\\). Welches Vorzeichen hat \\(f'\\) für \\(x>1\\)?",
+            "frage": "Für eine Kandidatenstelle \\(x=-2\\) gilt \\(f''(-2)=5\\). Was folgt?",
             "antworten": [
-                "positiv",
-                "negativ",
-                "null",
-                "Das Vorzeichen wechselt in diesem Intervall."
+                "Bei \\(x=-2\\) liegt eine Tiefstelle.",
+                "Bei \\(x=-2\\) liegt eine Hochstelle.",
+                "Bei \\(x=5\\) liegt eine Tiefstelle.",
+                "Bei \\(x=-2\\) liegt eine Nullstelle von \\(f\\)."
             ],
             "fehler": [
-                "Produkt zweier positiver Faktoren als negativ gedeutet",
-                "Nullstelle \\(x=1\\) auf das gesamte Intervall übertragen",
-                "Weitere Nullstelle rechts von \\(1\\) fälschlich angenommen"
+                "Positiven Wert der zweiten Ableitung als Hochstelle gedeutet",
+                "Wert der zweiten Ableitung als x-Koordinate übernommen",
+                "Extremstellenprüfung mit Nullstellenprüfung von \\(f\\) verwechselt"
             ]
         },
         {
-            "frage": "Gegeben ist \\(f'(x)=(x-1)(x+2)\\). Welches Vorzeichen hat \\(f'\\) zwischen \\(x=-2\\) und \\(x=1\\)?",
+            "frage": "Die Extremstelle \\(x_0\\) und ihre Art sind bekannt. Wie erhältst du die y-Koordinate des Extrempunkts?",
             "antworten": [
-                "negativ",
-                "positiv",
-                "null",
-                "Das Vorzeichen ist nicht bestimmbar."
+                "\\(x_0\\) in \\(f(x)\\) einsetzen",
+                "\\(x_0\\) in \\(f'(x)\\) einsetzen",
+                "\\(x_0\\) in \\(f''(x)\\) einsetzen",
+                "die Gleichung \\(f(x)=0\\) lösen"
             ],
             "fehler": [
-                "Produkt eines negativen und eines positiven Faktors als positiv gedeutet",
-                "Randnullstellen auf das Innere des Intervalls übertragen",
-                "Vorzeichen trotz eindeutig verschiedener Faktorvorzeichen für unbestimmbar gehalten"
+                "Erneut die Steigung statt des Funktionswerts berechnet",
+                "Krümmungswert statt der y-Koordinate berechnet",
+                "y-Koordinate eines Extrempunkts mit einer Nullstelle verwechselt"
             ]
         },
         {
-            "frage": "Ein Testwert liefert in einem Prüfintervall \\(f'(x)=-7\\). Welche Monotonie gilt dort?",
+            "frage": "Es gilt \\(f(2)=3\\), \\(f'(2)=0\\) und \\(f''(2)<0\\). Welcher Extrempunkt liegt vor?",
             "antworten": [
-                "streng monoton fallend",
-                "streng monoton wachsend",
-                "konstant",
-                "nicht bestimmbar"
+                "\\(H(2|3)\\)",
+                "\\(T(2|3)\\)",
+                "\\(H(3|2)\\)",
+                "\\(H(2|0)\\)"
             ],
             "fehler": [
-                "Negativen Ableitungswert als wachsend gedeutet",
-                "Von einem von null verschiedenen Ableitungswert auf Konstanz geschlossen",
-                "Konstantes Vorzeichen innerhalb des Prüfintervalls nicht genutzt"
+                "Negatives Vorzeichen der zweiten Ableitung als Tiefpunkt gedeutet",
+                "x- und y-Koordinate vertauscht",
+                "Ableitungswert null als y-Koordinate des Extrempunkts verwendet"
             ]
         },
         {
-            "frage": "Was folgt aus dem Vorzeichenmuster \\(+|-|+\\) von \\(f'\\) in drei aufeinanderfolgenden Intervallen?",
+            "frage": "In welcher Reihenfolge bestimmst du einen einfachen Extrempunkt?",
             "antworten": [
-                "\\(f\\) ist wachsend, dann fallend, dann wachsend.",
-                "\\(f\\) ist fallend, dann wachsend, dann fallend.",
-                "\\(f\\) ist in allen drei Intervallen wachsend.",
-                "\\(f\\) ist in allen drei Intervallen fallend."
+                "\\(f'(x)=0\\) lösen, mit \\(f''\\) prüfen, y-Wert mit \\(f\\) berechnen",
+                "\\(f(x)=0\\) lösen, mit \\(f'\\) prüfen, y-Wert mit \\(f''\\) berechnen",
+                "y-Wert mit \\(f\\) berechnen, dann \\(f'(x)=0\\) lösen",
+                "\\(f''(x)=0\\) lösen, dann \\(f'(x)\\) als y-Wert verwenden"
             ],
             "fehler": [
-                "Zuordnung von Ableitungsvorzeichen und Monotonie vollständig vertauscht",
-                "Negative Ableitung im mittleren Intervall ignoriert",
-                "Positive Ableitung in den äußeren Intervallen ignoriert"
+                "Nullstellenverfahren und Rollen der Ableitungen vertauscht",
+                "y-Wert vor der Bestimmung einer Kandidatenstelle berechnen wollen",
+                "Wendestellenansatz gewählt und Ableitungswert als y-Koordinate verwendet"
             ]
         }
     ]

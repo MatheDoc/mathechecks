@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Welche Funktion wird untersucht, wenn die größte Steigung von \\(f\\) gesucht ist?",
-            "antworten": ["die Ableitungsfunktion \\(f'\\)", "die Funktion \\(f\\)", "die zweite Ableitung \\(f^{\\prime\\prime}\\) als Vergleichsgröße", "die Stammfunktion von \\(f\\)"],
-            "fehler": ["Funktionswerte statt Steigungswerte optimiert", "Zweite Ableitung mit der zu vergleichenden Steigung verwechselt", "Steigungsextremum fälschlich über eine Stammfunktion gesucht"]
+            "frage": "Welche Stellen sind auf einem abgeschlossenen Intervall Kandidaten für globale Extremwerte von \\(f\\)?",
+            "antworten": ["innere lokale Extremstellen und beide Randpunkte", "nur innere lokale Extremstellen", "nur die beiden Randpunkte", "alle Nullstellen von \\(f\\)"],
+            "fehler": ["Randpunkte beim globalen Vergleich weggelassen", "Innere lokale Extremstellen beim globalen Vergleich weggelassen", "Nullstellen mit Kandidaten für globale Extremwerte verwechselt"]
         },
         {
-            "frage": "Welche Gleichung liefert innere Kandidaten für globale Steigungsextrema?",
-            "antworten": ["\\(f^{\\prime\\prime}(x)=0\\)", "\\(f'(x)=0\\)", "\\(f(x)=0\\)", "\\(f^{\\prime\\prime}(x)=1\\)"],
-            "fehler": ["Extremstellen von \\(f\\) statt von \\(f'\\) gesucht", "Nullstellen von \\(f\\) statt Extremstellen von \\(f'\\) gesucht", "Zweite Ableitung auf \\(1\\) statt auf \\(0\\) gesetzt"]
+            "frage": "Warum müssen Randpunkte eines abgeschlossenen Intervalls geprüft werden?",
+            "antworten": ["Dort kann ein globales Extremum angenommen werden.", "Dort gilt immer \\(f'(x)=0\\).", "Dort gilt immer \\(f(x)=0\\).", "Dort ist \\(f\\) immer nicht definiert."],
+            "fehler": ["Randpunkte fälschlich als stationäre Stellen behandelt", "Randpunkte fälschlich als Nullstellen behandelt", "Zum Definitionsintervall gehörende Randpunkte fälschlich ausgeschlossen"]
         },
         {
-            "frage": "Welche zusätzlichen Kandidaten sind auf \\([a;b]\\) für globale Steigungsextrema zu prüfen?",
-            "antworten": ["die Randpunkte \\(a\\) und \\(b\\)", "nur die Nullstellen von \\(f\\)", "nur die Stelle \\(x=0\\)", "alle Stellen mit \\(f'(x)=0\\) außerhalb des Intervalls"],
-            "fehler": ["Nullstellen der Funktion mit Randkandidaten verwechselt", "Randprüfung fälschlich auf \\(x=0\\) beschränkt", "Stellen außerhalb des betrachteten Intervalls einbezogen"]
+            "frage": "Welche Größen werden zur Bestimmung globaler Extremwerte von \\(f\\) verglichen?",
+            "antworten": ["die Funktionswerte aller Kandidaten", "die x-Koordinaten aller Kandidaten", "nur die Werte von \\(f'\\)", "nur die Werte von \\(f^{\\prime\\prime}\\)"],
+            "fehler": ["Lage der Kandidaten statt ihrer Funktionswerte verglichen", "Steigungen statt Funktionswerte verglichen", "Krümmungswerte statt Funktionswerte verglichen"]
         },
         {
-            "frage": "Welche Werte werden am Ende für globale Steigungsextrema verglichen?",
-            "antworten": ["die Werte von \\(f'\\) an allen Kandidaten", "die Werte von \\(f\\) an allen Kandidaten", "die Werte von \\(f^{\\prime\\prime}\\) an allen Kandidaten", "nur die x-Koordinaten der Kandidaten"],
-            "fehler": ["Funktionswerte statt Steigungswerte verglichen", "Zweite Ableitungswerte statt Steigungswerte verglichen", "Lage der Kandidaten statt ihrer Steigungswerte verglichen"]
+            "frage": "Wo nimmt \\(f(x)=x^2\\) auf \\([-1;2]\\) sein globales Maximum an?",
+            "antworten": ["bei \\(x=2\\)", "bei \\(x=-1\\)", "bei \\(x=0\\)", "bei \\(x=1\\)"],
+            "fehler": ["Linken Randwert \\(1\\) statt des größeren rechten Randwerts \\(4\\) gewählt", "Lokales und globales Minimum bei \\(0\\) mit dem Maximum verwechselt", "Gleiche Funktionswerte bei \\(1\\) und \\(-1\\) ohne Randvergleich gewählt"]
         },
         {
-            "frage": "Es gilt \\(f'(x)=3x^2-6x\\) auf \\([0;3]\\). Wo ist die Steigung global maximal?",
-            "antworten": ["bei \\(x=3\\)", "bei \\(x=1\\)", "bei \\(x=0\\)", "bei \\(x=2\\)"],
-            "fehler": ["Inneres Minimum von \\(f'\\) mit dem Maximum verwechselt", "Randwert \\(0\\) statt des größeren Randwerts \\(9\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Maximum gewählt"]
+            "frage": "Wo nimmt \\(f(x)=-x^2\\) auf \\([-2;1]\\) sein globales Minimum an?",
+            "antworten": ["bei \\(x=-2\\)", "bei \\(x=0\\)", "bei \\(x=1\\)", "bei \\(x=2\\)"],
+            "fehler": ["Globales Maximum bei \\(0\\) mit dem Minimum verwechselt", "Rechten Randwert \\(-1\\) statt des kleineren linken Randwerts \\(-4\\) gewählt", "Stelle außerhalb des vorgegebenen Intervalls gewählt"]
         },
         {
-            "frage": "Es gilt \\(f'(x)=3x^2-6x\\) auf \\([0;3]\\). Wo ist die Steigung global minimal?",
-            "antworten": ["bei \\(x=1\\)", "bei \\(x=3\\)", "bei \\(x=0\\)", "bei \\(x=2\\)"],
-            "fehler": ["Globales Maximum von \\(f'\\) mit dem Minimum verwechselt", "Randwert \\(0\\) statt des kleineren Werts \\(-3\\) gewählt", "Nullstelle von \\(f'\\) ohne Vergleich als Minimum gewählt"]
+            "frage": "Gegeben ist \\(f(x)=-x^2+2x+3\\) auf \\([-2;\\infty)\\). Welcher globale Extremwert existiert?",
+            "antworten": ["ein globales Maximum \\(4\\) bei \\(x=1\\)", "ein globales Minimum \\(-5\\) bei \\(x=-2\\)", "ein globales Maximum \\(-5\\) bei \\(x=-2\\)", "kein globaler Extremwert"],
+            "fehler": ["Randwert als globales Minimum behandelt, obwohl \\(f(x)\\to-\\infty\\) gilt", "Kleineren Randwert fälschlich als globales Maximum gewählt", "Vorhandenes Scheitelmaximum bei \\(x=1\\) übersehen"]
         },
         {
-            "frage": "Es gilt \\(f'(x)=2x+1\\) auf \\([0;2]\\). Wo ist die Steigung global maximal?",
-            "antworten": ["bei \\(x=2\\)", "bei \\(x=0\\)", "bei \\(x=1\\)", "bei \\(x=-1\\)"],
-            "fehler": ["Kleineren linken Randwert statt des größeren rechten Randwerts gewählt", "Intervallmitte ohne Wertevergleich gewählt", "Stelle außerhalb des Intervalls gewählt"]
+            "frage": "Es gilt \\(f(x)\\to-\\infty\\) für \\(x\\to\\infty\\). Was folgt für ein globales Minimum?",
+            "antworten": ["Auf diesem unbeschränkten Weg wird kein globales Minimum angenommen.", "Der Grenzwert \\(-\\infty\\) ist das globale Minimum.", "Am linken Rand liegt immer das globale Minimum.", "Es existiert deshalb immer ein globales Maximum."],
+            "fehler": ["\\(-\\infty\\) fälschlich als angenommenen Funktionswert behandelt", "Unendlichkeitsverhalten ignoriert und den Rand pauschal gewählt", "Aus fehlender unterer Schranke ohne weitere Prüfung ein Maximum gefolgert"]
         },
         {
-            "frage": "Es gilt \\(f'(x)=-x+4\\) auf \\([1;3]\\). Wo ist die Steigung global minimal?",
-            "antworten": ["bei \\(x=3\\)", "bei \\(x=1\\)", "bei \\(x=2\\)", "bei \\(x=4\\)"],
-            "fehler": ["Größeren linken Randwert statt des kleineren rechten Randwerts gewählt", "Intervallmitte ohne Wertevergleich gewählt", "Nullstelle von \\(f'\\) außerhalb des Intervalls gewählt"]
+            "frage": "Welche globalen Extrema besitzt \\(f(x)=x^2\\) auf \\(\\mathbb{R}\\)?",
+            "antworten": ["ein globales Minimum bei \\(x=0\\), aber kein globales Maximum", "ein globales Maximum bei \\(x=0\\), aber kein globales Minimum", "ein globales Minimum und Maximum bei \\(x=0\\)", "weder Minimum noch Maximum"],
+            "fehler": ["Minimum und Maximum der nach oben geöffneten Parabel vertauscht", "Unbeschränktes Wachstum fälschlich als angenommenes Maximum bei \\(0\\) behandelt", "Das angenommene Minimum bei \\(0\\) übersehen"]
         },
         {
-            "frage": "Im Inneren von \\([a;b]\\) hat \\(f^{\\prime\\prime}\\) keine Nullstelle. Wo können globale Steigungsextrema dennoch liegen?",
-            "antworten": ["an den Randpunkten", "nirgends", "nur an Nullstellen von \\(f\\)", "nur außerhalb des Intervalls"],
-            "fehler": ["Randkandidaten wegen fehlender innerer Kandidaten übersehen", "Nullstellen von \\(f\\) fälschlich als einzige Kandidaten verwendet", "Betrachtung fälschlich auf Stellen außerhalb des Intervalls verlagert"]
+            "frage": "Welche globalen Extrema besitzt \\(f(x)=-x^2\\) auf \\(\\mathbb{R}\\)?",
+            "antworten": ["ein globales Maximum bei \\(x=0\\), aber kein globales Minimum", "ein globales Minimum bei \\(x=0\\), aber kein globales Maximum", "ein globales Minimum und Maximum bei \\(x=0\\)", "weder Minimum noch Maximum"],
+            "fehler": ["Maximum und Minimum der nach unten geöffneten Parabel vertauscht", "Unbeschränktes Fallen fälschlich als angenommenes Minimum bei \\(0\\) behandelt", "Das angenommene Maximum bei \\(0\\) übersehen"]
         },
         {
-            "frage": "Es gilt \\(f'(x)=x^2\\) auf \\(\\mathbb{R}\\). Welche globalen Steigungsextrema besitzt \\(f\\)?",
-            "antworten": ["eine minimale Steigung \\(0\\) bei \\(x=0\\), aber keine maximale Steigung", "eine maximale Steigung \\(0\\) bei \\(x=0\\), aber keine minimale Steigung", "minimale und maximale Steigung \\(0\\) bei \\(x=0\\)", "weder minimale noch maximale Steigung"],
-            "fehler": ["Minimum und Maximum der Steigungsfunktion \\(x^2\\) vertauscht", "Unbeschränktes Wachstum von \\(f'\\) fälschlich als Maximum bei \\(0\\) behandelt", "Angenommenes Minimum der Steigungsfunktion bei \\(0\\) übersehen"]
+            "frage": "Welche globalen Extrema besitzt \\(f(x)=x\\) auf dem offenen Intervall \\((0;1)\\)?",
+            "antworten": ["weder ein globales Minimum noch ein globales Maximum", "ein Minimum bei \\(0\\) und ein Maximum bei \\(1\\)", "nur ein globales Minimum bei \\(0\\)", "nur ein globales Maximum bei \\(1\\)"],
+            "fehler": ["Nicht zum offenen Intervall gehörende Randpunkte als Extrema verwendet", "Nicht enthaltenen linken Randpunkt als Minimum verwendet", "Nicht enthaltenen rechten Randpunkt als Maximum verwendet"]
         }
     ]
 }

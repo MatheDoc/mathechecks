@@ -1,54 +1,144 @@
 {
     "fragen": [
         {
-            "frage": "Welche Krümmung hat der Graph von \\(f\\), wenn \\(f^{\\prime\\prime}(x)>0\\) gilt?",
-            "antworten": ["linksgekrümmt und konvex", "rechtsgekrümmt und konkav", "streng steigend", "streng fallend"],
-            "fehler": ["Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet", "Krümmung mit Monotonie verwechselt", "Positive zweite Ableitung fälschlich als fallenden Verlauf gedeutet"]
+            "frage": "Wie lautet die notwendige Bedingung für eine Wendestelle bei \\(x_0\\)?",
+            "antworten": [
+                "\\(f^{\\prime\\prime}(x_0)=0\\)",
+                "\\(f'(x_0)=0\\)",
+                "\\(f(x_0)=0\\)",
+                "\\(f^{\\prime\\prime\\prime}(x_0)=0\\)"
+            ],
+            "fehler": [
+                "Bedingung für eine mögliche Extremstelle statt für eine Wendestelle gewählt",
+                "Wendestelle mit Nullstelle der Funktion verwechselt",
+                "Dritte statt zweite Ableitung als notwendige Bedingung verwendet"
+            ]
         },
         {
-            "frage": "Welche Krümmung hat der Graph von \\(f\\), wenn \\(f^{\\prime\\prime}(x)<0\\) gilt?",
-            "antworten": ["rechtsgekrümmt und konkav", "linksgekrümmt und konvex", "streng fallend", "streng steigend"],
-            "fehler": ["Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet", "Krümmung mit Monotonie verwechselt", "Negative zweite Ableitung fälschlich als steigenden Verlauf gedeutet"]
+            "frage": "Welche Bedingung bestätigt in einem einfachen Fall den Wendestellenkandidaten \\(x_0\\)?",
+            "antworten": [
+                "\\(f^{\\prime\\prime\\prime}(x_0)\\neq 0\\)",
+                "\\(f^{\\prime\\prime\\prime}(x_0)=0\\)",
+                "\\(f'(x_0)\\neq 0\\)",
+                "\\(f(x_0)=0\\)"
+            ],
+            "fehler": [
+                "Hinreichenden Test durch seinen unentscheidbaren Fall ersetzt",
+                "Nicht waagrechte Tangente fälschlich als Wendekriterium verwendet",
+                "Wendestelle fälschlich an eine Nullstelle von \\(f\\) gebunden"
+            ]
         },
         {
-            "frage": "Wozu bestimmt man zuerst die Nullstellen von \\(f^{\\prime\\prime}\\)?",
-            "antworten": ["Sie zerlegen die Zahlengerade in mögliche Krümmungsintervalle.", "Sie sind immer Nullstellen von \\(f\\).", "Sie geben direkt die Funktionswerte an.", "Sie bestimmen das Vorzeichen von \\(f'\\)."],
-            "fehler": ["Nullstellen der zweiten Ableitung mit Nullstellen der Funktion verwechselt", "Stellen mit Funktionswerten verwechselt", "Krümmungsuntersuchung fälschlich auf das Vorzeichen der ersten Ableitung bezogen"]
+            "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=6x-12\\). Welche Stelle erfüllt die notwendige Wendebedingung?",
+            "antworten": [
+                "\\(x=2\\)",
+                "\\(x=-2\\)",
+                "\\(x=6\\)",
+                "\\(x=12\\)"
+            ],
+            "fehler": [
+                "Vorzeichen beim Lösen von \\(6x-12=0\\) vertauscht",
+                "Koeffizienten \\(6\\) als Lösung übernommen",
+                "Konstanten Term \\(12\\) als Lösung übernommen"
+            ]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=2x\\). Wo ist \\(f\\) linksgekrümmt?",
-            "antworten": ["auf \\((0;\\infty)\\)", "auf \\(( -\\infty;0)\\)", "auf ganz \\(\\mathbb{R}\\)", "nirgends"],
-            "fehler": ["Negatives statt positives Vorzeichen von \\(2x\\) gewählt", "Vorzeichenwechsel bei \\(x=0\\) nicht berücksichtigt", "Den positiven Bereich von \\(2x\\) übersehen"]
+            "frage": "Es gilt \\(f^{\\prime\\prime}(1)=0\\) und \\(f^{\\prime\\prime\\prime}(1)=-4\\). Welche Aussage ist richtig?",
+            "antworten": [
+                "Bei \\(x=1\\) liegt eine Wendestelle vor.",
+                "Bei \\(x=1\\) liegt keine Wendestelle vor.",
+                "Die Bedingungen erlauben keine Entscheidung.",
+                "Bei \\(x=-4\\) liegt eine Wendestelle vor."
+            ],
+            "fehler": [
+                "Von \\(f^{\\prime\\prime\\prime}(1)<0\\) fälschlich auf das Fehlen einer Wendestelle geschlossen",
+                "Den von null verschiedenen Wert der dritten Ableitung nicht als hinreichend erkannt",
+                "Ableitungswert \\(-4\\) mit der Wendestelle verwechselt"
+            ]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=-3x\\). Wo ist \\(f\\) rechtsgekrümmt?",
-            "antworten": ["auf \\((0;\\infty)\\)", "auf \\(( -\\infty;0)\\)", "auf ganz \\(\\mathbb{R}\\)", "nirgends"],
-            "fehler": ["Vorzeichen des Faktors \\(-3\\) nicht berücksichtigt", "Vorzeichenwechsel bei \\(x=0\\) nicht berücksichtigt", "Den negativen Bereich von \\(-3x\\) übersehen"]
+            "frage": "Was bedeutet \\(f^{\\prime\\prime\\prime}(x_0)>0\\) an einer bestätigten Wendestelle?",
+            "antworten": [
+                "Die Steigung von \\(f\\) ist dort lokal minimal.",
+                "Die Steigung von \\(f\\) ist dort lokal maximal.",
+                "Der Funktionswert von \\(f\\) ist dort lokal minimal.",
+                "Der Funktionswert von \\(f\\) ist dort null."
+            ],
+            "fehler": [
+                "Positive dritte Ableitung mit maximaler statt minimaler Steigung verbunden",
+                "Extremum der Steigung mit einem Tiefpunkt von \\(f\\) verwechselt",
+                "Wendestelle fälschlich als Nullstelle von \\(f\\) gedeutet"
+            ]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=(x-1)(x+1)\\). In welchem Intervall ist \\(f\\) rechtsgekrümmt?",
-            "antworten": ["\\((-1;1)\\)", "\\((1;\\infty)\\)", "\\(( -\\infty;-1)\\)", "\\(( -\\infty;1)\\)"],
-            "fehler": ["Intervall mit zwei positiven Faktoren statt negativem Produkt gewählt", "Intervall mit zwei negativen Faktoren statt negativem Produkt gewählt", "Vorzeichenwechsel an \\(x=-1\\) nicht berücksichtigt"]
+            "frage": "Was bedeutet \\(f^{\\prime\\prime\\prime}(x_0)<0\\) an einer bestätigten Wendestelle?",
+            "antworten": [
+                "Die Steigung von \\(f\\) ist dort lokal maximal.",
+                "Die Steigung von \\(f\\) ist dort lokal minimal.",
+                "Der Funktionswert von \\(f\\) ist dort lokal maximal.",
+                "Die Steigung von \\(f\\) ist dort null."
+            ],
+            "fehler": [
+                "Negative dritte Ableitung mit minimaler statt maximaler Steigung verbunden",
+                "Extremum der Steigung mit einem Hochpunkt von \\(f\\) verwechselt",
+                "Maximale Steigung fälschlich mit waagrechter Tangente gleichgesetzt"
+            ]
         },
         {
-            "frage": "Was prüft ein Testwert innerhalb eines Krümmungsintervalls?",
-            "antworten": ["das Vorzeichen von \\(f^{\\prime\\prime}\\)", "das Vorzeichen von \\(f\\)", "den größten Funktionswert", "die Länge des Intervalls"],
-            "fehler": ["Vorzeichen der Funktion statt ihrer zweiten Ableitung geprüft", "Krümmungstest mit globaler Extremwertsuche verwechselt", "Testwert fälschlich zur Bestimmung der Intervalllänge verwendet"]
+            "frage": "Eine Wendestelle \\(x_0\\) ist bestätigt. Wie erhältst du die y-Koordinate des Wendepunkts?",
+            "antworten": [
+                "\\(x_0\\) in \\(f\\) einsetzen",
+                "\\(x_0\\) in \\(f'\\) einsetzen",
+                "\\(x_0\\) in \\(f^{\\prime\\prime}\\) einsetzen",
+                "\\(x_0\\) in \\(f^{\\prime\\prime\\prime}\\) einsetzen"
+            ],
+            "fehler": [
+                "Steigung statt y-Koordinate des Graphen berechnet",
+                "Notwendige Wendebedingung erneut ausgewertet statt den Funktionswert zu berechnen",
+                "Hinreichenden Test erneut ausgewertet statt den Funktionswert zu berechnen"
+            ]
         },
         {
-            "frage": "Es gilt \\(f^{\\prime\\prime}(x)=x-2\\). Welche Aussage ist richtig?",
-            "antworten": ["Für \\(x<2\\) ist \\(f\\) rechtsgekrümmt.", "Für \\(x<2\\) ist \\(f\\) linksgekrümmt.", "Für \\(x>2\\) ist \\(f\\) rechtsgekrümmt.", "Auf beiden Seiten von \\(2\\) ist die Krümmung gleich."],
-            "fehler": ["Negatives Vorzeichen von \\(x-2\\) links von \\(2\\) falsch zugeordnet", "Positives Vorzeichen von \\(x-2\\) rechts von \\(2\\) falsch zugeordnet", "Vorzeichenwechsel von \\(x-2\\) bei \\(2\\) übersehen"]
+            "frage": "Welche Wendestelle hat \\(f(x)=x^3\\)?",
+            "antworten": [
+                "\\(x=0\\)",
+                "\\(x=1\\)",
+                "\\(x=-1\\)",
+                "keine"
+            ],
+            "fehler": [
+                "Stelle \\(1\\) ohne Lösen von \\(f^{\\prime\\prime}(x)=6x=0\\) gewählt",
+                "Stelle \\(-1\\) ohne Lösen von \\(f^{\\prime\\prime}(x)=6x=0\\) gewählt",
+                "Den Kandidaten \\(x=0\\) trotz \\(f^{\\prime\\prime\\prime}(0)=6\\neq0\\) verworfen"
+            ]
         },
         {
-            "frage": "Es gilt für alle \\(x\\): \\(f^{\\prime\\prime}(x)=4\\). Welche Aussage folgt?",
-            "antworten": ["\\(f\\) ist auf \\(\\mathbb{R}\\) linksgekrümmt.", "\\(f\\) ist auf \\(\\mathbb{R}\\) rechtsgekrümmt.", "\\(f\\) wechselt bei \\(x=4\\) die Krümmung.", "\\(f\\) besitzt keine Krümmung."],
-            "fehler": ["Positives Vorzeichen der zweiten Ableitung falsch zugeordnet", "Ableitungswert \\(4\\) als Stelle eines Krümmungswechsels gedeutet", "Konstante positive zweite Ableitung fälschlich als fehlende Krümmung gedeutet"]
+            "frage": "Es gilt \\(f^{\\prime\\prime}(0)=0\\) und \\(f^{\\prime\\prime\\prime}(0)=0\\). Was folgt aus diesem Test?",
+            "antworten": [
+                "Der Test erlaubt noch keine Entscheidung über eine Wendestelle.",
+                "Bei \\(x=0\\) liegt sicher eine Wendestelle vor.",
+                "Bei \\(x=0\\) liegt sicher keine Wendestelle vor.",
+                "Bei \\(x=0\\) liegt sicher ein Hochpunkt vor."
+            ],
+            "fehler": [
+                "Das Versagen des hinreichenden Tests fälschlich als Bestätigung gedeutet",
+                "Das Versagen des hinreichenden Tests fälschlich als Ausschluss gedeutet",
+                "Bedingungen an zweite und dritte Ableitung fälschlich als Hochpunktkriterium gedeutet"
+            ]
         },
         {
-            "frage": "Welcher Schritt folgt direkt auf das Bestimmen der Nullstellen von \\(f^{\\prime\\prime}\\)?",
-            "antworten": ["Das Vorzeichen von \\(f^{\\prime\\prime}\\) in jedem Teilintervall prüfen.", "Die Nullstellen in \\(f'\\) einsetzen.", "Die Funktionswerte aller Nullstellen gleichsetzen.", "Nur die dritte Ableitung bilden."],
-            "fehler": ["Krümmung fälschlich über Werte der ersten Ableitung untersucht", "Statt einer Vorzeichenprüfung unnötig Funktionswerte gleichgesetzt", "Vorzeichenanalyse durch einen nicht allgemein nötigen Ableitungsschritt ersetzt"]
+            "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=12x+6\\). Welche Gleichung bestimmt den Wendestellenkandidaten?",
+            "antworten": [
+                "\\(12x+6=0\\)",
+                "\\(12x+6=1\\)",
+                "\\(12x=0\\)",
+                "\\(6=0\\)"
+            ],
+            "fehler": [
+                "Zweite Ableitung auf \\(1\\) statt auf \\(0\\) gesetzt",
+                "Konstanten Term der zweiten Ableitung weggelassen",
+                "Variablen Term der zweiten Ableitung weggelassen"
+            ]
         }
     ]
 }
