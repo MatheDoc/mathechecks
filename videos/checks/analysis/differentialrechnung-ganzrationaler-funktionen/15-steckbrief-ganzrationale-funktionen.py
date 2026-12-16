@@ -15,7 +15,7 @@ def f(x: float) -> float:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-1.5, 3.5, 1), y=(-2, 4, 1), x_zahlen=(-1, 1, 2, 3), y_zahlen=(-1, 1, 2))
+        achsen = self.achsen(x=(-1.5, 3.5, 1), y=(-2, 4, 1), x_zahlen=(1, 2, 3), y_zahlen=(-1, 1, 2))
         graph = achsen.plot(f, x_range=[-1.09, 3.09], color=GRAPH, stroke_width=6)
         ort_h, ort_w = achsen.c2p(0, 3), achsen.c2p(1, 1)
         punkt_h, punkt_w = Dot(ort_h, color=GRAPH, radius=0.13), Dot(ort_w, color=GRAPH, radius=0.13)

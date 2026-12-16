@@ -4,7 +4,7 @@ Kernidee: Das Bild zeigt f', jeder y-Wert ist eine Steigung von f. Nullstellen m
 Extremstellen von f, Extremstellen von f' sind Wendestellen von f.
 Beispiel: f'(x) = -x^2 + 2x + 3, unverändert aus dem Musterbeispiel des Checks.
 """
-from manim import BOLD, DOWN, LEFT, RIGHT, SEMIBOLD, UP, Dot, FadeIn, FadeOut, GrowFromCenter
+from manim import BOLD, DOWN, LEFT, RIGHT, SEMIBOLD, UP, Dot, FadeIn, FadeOut, GrowFromCenter, VGroup
 
 from mcvideo import MCSzene, auftritt, aufzaehlung, formel, reihe, text, welle, zeichnen
 from mcvideo.theme import BLAU, GRAPH, HERVOR, ROSE, S_SCHRITT, TEXT_LEISE, TUERKIS
@@ -16,7 +16,7 @@ def f1(x: float) -> float:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-3, 5, 1), y=(-3.5, 5, 1), x_zahlen=(-2, 1, 2, 4), y_zahlen=(-2, 2, 4))
+        achsen = self.achsen(x=(-3, 5, 1), y=(-3.5, 5, 1), x_zahlen=(1, 2), y_zahlen=(-2, 4))
         graph = achsen.plot(f1, x_range=[-1.6, 3.6], color=GRAPH, stroke_width=6)
         name = formel("f'", groesse=44).next_to(achsen.c2p(2.4, f1(2.4)), UP + RIGHT, buff=0.1)
         ort_t, ort_h, ort_w = achsen.c2p(-1, 0), achsen.c2p(3, 0), achsen.c2p(1, 4)
@@ -33,13 +33,16 @@ class Video(MCSzene):
         links = achsen.get_area(graph, x_range=(-1.6, -1), color=GRAPH, opacity=0.14)
         rechts = achsen.get_area(graph, x_range=(3, 3.6), color=GRAPH, opacity=0.14)
         plus = formel("+", groesse=60).move_to(achsen.c2p(1, 1.6))
-        minus_l = formel("-", groesse=60).move_to(achsen.c2p(-2.1, -1.4))
-        minus_r = formel("-", groesse=60).move_to(achsen.c2p(4.1, -1.4))
+        minus_l = formel("-", groesse=54).move_to(achsen.c2p(-1.95, -1.7))
+        minus_r = formel("-", groesse=54).move_to(achsen.c2p(3.95, -1.7))
         idee = self.tafel(
-            reihe(
-                text("Jeder y-Wert ist eine Steigung von", gewicht=SEMIBOLD), formel("f", groesse=42),
-                grundlinie=True, abstand=0.18,
-            ),
+            VGroup(
+                text("Jeder y-Wert ist", groesse=40, gewicht=SEMIBOLD),
+                reihe(
+                    text("eine Steigung von", groesse=40, gewicht=SEMIBOLD), formel("f", groesse=52),
+                    grundlinie=True, abstand=0.18,
+                ),
+            ).arrange(DOWN, buff=0.25),
             aufzaehlung(
                 (text("über der x-Achse"), reihe(formel("f", groesse=42), text("steigt"), grundlinie=True, abstand=0.18)),
                 (text("unter der x-Achse"), reihe(formel("f", groesse=42), text("fällt"), grundlinie=True, abstand=0.18)),

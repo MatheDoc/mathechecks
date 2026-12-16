@@ -37,7 +37,7 @@ a) Richtig oder falsch? Kreuze an.
 <tbody>
 <tr><td>$P_{\overline{D}}(G)=0{,}05$ ist die Wahrscheinlichkeit, dass das Gerät bei einem intakten Rahmen Alarm schlägt.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 <tr><td>$P_D(G)=0{,}95$ bedeutet: Von den Rahmen, bei denen das Gerät Alarm schlägt, haben 95 % einen Haarriss.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
-<tr><td>Die Wahrscheinlichkeit, dass das Gerät Alarm schlägt, beträgt $0{,}038+0{,}048=0{,}086$.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Die Wahrscheinlichkeit für einen Alarm beträgt $0{,}038+0{,}048=0{,}086$.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
 </tbody>
 </table>
 
@@ -127,15 +127,15 @@ Ohne Alarm hat ein Rahmen nur mit einer Wahrscheinlichkeit von etwa 0,22 % eine
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-In einem Fitnessstudio haben 60 % der Mitglieder einen Jahresvertrag. Von ihnen trainieren 50 % mindestens zweimal pro Woche, von den übrigen Mitgliedern 25 %. Wir betrachten die Ereignisse
+In einem Fitnessstudio haben 60 % der Mitglieder einen Jahresvertrag. Das Baumdiagramm zeigt, wie häufig Mitglieder mit und ohne Jahresvertrag mindestens zweimal pro Woche trainieren. Wir betrachten die Ereignisse
 
 - $A$: Ein Mitglied hat einen Jahresvertrag.
 - $B$: Ein Mitglied trainiert mindestens zweimal pro Woche.
 
 {% include baumdiagramm.html
     pa="0.6"
-    pba="0.5"
-    pbna="0.25"
+    pba="0.7"
+    pbna="0.7"
 %}
 
 Vervollständige die Lösung.
@@ -159,34 +159,34 @@ c) Prüfe, ob $A$ und $B$ stochastisch unabhängig sind.
 $P_A(B)=\luecke[15mm]$ und $P_{\overline{A}}(B)=\luecke[15mm]$, also sind $A$ und $B$ stochastisch <span class="ab-luecke"></span>.
 
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
-a) $P_B(A)=\frac{P(A\cap B)}{P(B)}=\frac{0{,}3}{0{,}3+0{,}1}=0{,}75$
+a) $P_B(A)=\frac{P(A\cap B)}{P(B)}=\frac{0{,}42}{0{,}42+0{,}28}=0{,}6$
 
-b) $P_{\overline{B}}(\overline{A})=\frac{P(\overline{A}\cap\overline{B})}{P(\overline{B})}=\frac{0{,}3}{0{,}6}=0{,}5$ mit $P(\overline{B})=0{,}3+0{,}3=0{,}6$. Ein Mitglied, das weniger als zweimal pro Woche trainiert, hat mit einer Wahrscheinlichkeit von 50 % keinen Jahresvertrag.
+b) $P_{\overline{B}}(\overline{A})=\frac{P(\overline{A}\cap\overline{B})}{P(\overline{B})}=\frac{0{,}12}{0{,}3}=0{,}4$ mit $P(\overline{B})=0{,}18+0{,}12=0{,}3$. Ein Mitglied, das weniger als zweimal pro Woche trainiert, hat mit einer Wahrscheinlichkeit von 40 % keinen Jahresvertrag.
 
-c) $P_A(B)=0{,}5$ und $P_{\overline{A}}(B)=0{,}25$, also sind $A$ und $B$ stochastisch abhängig.
+c) $P_A(B)=0{,}7$ und $P_{\overline{A}}(B)=0{,}7$, also sind $A$ und $B$ stochastisch unabhängig. Deshalb ist auch $P_B(A)=0{,}6=P(A)$: Wie oft jemand trainiert, sagt hier nichts über den Vertrag aus.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="6" data-raum="1,1,1,1,1,2,2" data-titel="Aufgabe 4">
+<div data-ab-training="6" data-raum="2,1,1,1,1,2,1" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="6" markdown="1">
 Pfadenden: $P(A\cap B)=0{,}7\cdot 0{,}82=0{,}574$, $P(A\cap\overline{B})=0{,}7\cdot 0{,}18=0{,}126$, $P(\overline{A}\cap B)=0{,}3\cdot 0{,}77=0{,}231$, $P(\overline{A}\cap\overline{B})=0{,}3\cdot 0{,}23=0{,}069$.
 
-a) $P(\overline{A})=1-0{,}7=0{,}3$ (Ast der ersten Stufe)
+a) Falsch: $P_A(B)=0{,}82\neq 0{,}77=P_{\overline{A}}(B)$, die Ereignisse sind stochastisch abhängig. Das Material beeinflusst also die Art des Griffes.
 
-b) $P(A\cap\overline{B})=0{,}126$ (Pfadende)
+b) $P(A\cap\overline{A})=0$ (tritt nie ein)
 
-c) $P(A\cup B)=0{,}574+0{,}126+0{,}231=0{,}931$
+c) $P(A\cap\overline{B})=0{,}126$ (Pfadende)
 
-d) $P(A\cap\overline{A})=0$ (tritt nie ein)
+d) $P_A(\overline{B})=0{,}18$ (Ast der zweiten Stufe)
 
-e) $P_A(\overline{B})=0{,}18$ (Ast der zweiten Stufe)
+e) $P(\overline{A})=1-0{,}7=0{,}3$ (Ast der ersten Stufe)
 
 f) $P_{\overline{B}}(A)=\frac{P(A\cap\overline{B})}{P(\overline{B})}=\frac{0{,}126}{0{,}126+0{,}069}=\frac{0{,}126}{0{,}195}\approx 0{,}6462$
 
-g) Falsch: $P_A(B)=0{,}82\neq 0{,}77=P_{\overline{A}}(B)$, die Ereignisse sind stochastisch abhängig. Das Material beeinflusst also die Art des Griffes.
+g) $P(A\cup B)=0{,}574+0{,}126+0{,}231=0{,}931$
 
 </div>
 </div>
@@ -206,31 +206,20 @@ Ein Spamfilter prüft eingehende E-Mails. 20 % der E-Mails sind Spam. Der Filte
 - $S$: Eine E-Mail ist Spam.
 - $M$: Der Filter markiert eine E-Mail als Spam.
 
-Stelle das Baumdiagramm mit $M$ und $\overline{M}$ auf der ersten und $S$ und $\overline{S}$ auf der zweiten Stufe auf (inverses Baumdiagramm). Beurteile damit, wie verlässlich eine Markierung des Filters ist und wie verlässlich das Fehlen einer Markierung ist.
+Bestimme die Wahrscheinlichkeit, dass eine markierte E-Mail tatsächlich Spam ist, und die Wahrscheinlichkeit, dass eine nicht markierte E-Mail kein Spam ist. Beurteile damit, wie verlässlich eine Markierung des Filters ist und wie verlässlich das Fehlen einer Markierung ist.
 
 <div class="ab-raum" style="--zeilen:6"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
-Aus dem Baum mit $S$ auf der ersten Stufe: $P(S\cap M)=0{,}2\cdot 0{,}9=0{,}18$, $P(S\cap\overline{M})=0{,}2\cdot 0{,}1=0{,}02$, $P(\overline{S}\cap M)=0{,}8\cdot 0{,}05=0{,}04$, $P(\overline{S}\cap\overline{M})=0{,}8\cdot 0{,}95=0{,}76$.
+Pfadenden des Baumdiagramms mit $S$ auf der ersten Stufe: $P(S\cap M)=0{,}2\cdot 0{,}9=0{,}18$, $P(S\cap\overline{M})=0{,}2\cdot 0{,}1=0{,}02$, $P(\overline{S}\cap M)=0{,}8\cdot 0{,}05=0{,}04$, $P(\overline{S}\cap\overline{M})=0{,}8\cdot 0{,}95=0{,}76$.
 
-Erste Stufe des inversen Baums: $P(M)=0{,}18+0{,}04=0{,}22$, $P(\overline{M})=0{,}78$. Die Pfadenden bleiben dieselben, die zweite Stufe folgt mit der Formel:
+Daraus $P(M)=0{,}18+0{,}04=0{,}22$ und $P(\overline{M})=0{,}02+0{,}76=0{,}78$.
 
 $$
-\begin{align*}
-P_M(S)&=\frac{0{,}18}{0{,}22}\approx 0{,}8182, & P_M(\overline{S})&=\frac{0{,}04}{0{,}22}\approx 0{,}1818,\\
-P_{\overline{M}}(S)&=\frac{0{,}02}{0{,}78}\approx 0{,}0256, & P_{\overline{M}}(\overline{S})&=\frac{0{,}76}{0{,}78}\approx 0{,}9744.
-\end{align*}
+P_M(S)=\frac{0{,}18}{0{,}22}\approx 0{,}8182,\qquad P_{\overline{M}}(\overline{S})=\frac{0{,}76}{0{,}78}\approx 0{,}9744
 $$
 
-{% include baumdiagramm.html
-    pa="0.22"
-    pba="0.8182"
-    pbna="0.0256"
-    label_a="M"
-    label_b="S"
-%}
-
-Eine markierte E-Mail ist nur mit etwa 81,82 % Spam; knapp jede fünfte Markierung trifft eine erwünschte E-Mail. Eine nicht markierte E-Mail ist dagegen mit etwa 97,44 % kein Spam. Das Fehlen einer Markierung ist also verlässlicher als eine Markierung.
+Eine markierte E-Mail ist nur mit einer Wahrscheinlichkeit von etwa 81,82 % Spam; knapp jede fünfte Markierung trifft eine erwünschte E-Mail. Eine nicht markierte E-Mail ist dagegen mit einer Wahrscheinlichkeit von etwa 97,44 % kein Spam. Das Fehlen einer Markierung ist also verlässlicher als eine Markierung.
 </div>
 </section>
 

@@ -4,7 +4,7 @@
     "fragen": [
       "Bestimme die Gleichung der Funktion $G(t)$, die die gelagerte Getreidemenge in Tonnen in Abhängigkeit von der Zeit $t$ in Tagen angibt.",
       "Berechne die Getreidemenge im Silo nach 12 Tagen.",
-      "Bestimme den Tag, an dem noch 12 Tonnen Getreide im Silo lagern.",
+      "Bestimme, nach wie vielen Tagen noch 12 Tonnen Getreide im Silo lagern.",
       "Bestimme, nach wie vielen Tagen das Silo rechnerisch leer ist."
     ],
     "antworten": [
@@ -15,11 +15,11 @@
     ]
   },
   {
-    "einleitung": "Ein Taxiunternehmen kalkuliert Stadtfahrten mit einem festen Grundpreis von 5,5 € und einem kilometerabhängigen Preis von 1,7 € pro gefahrenem Kilometer. Die Kundschaft soll vor der Fahrt eine verlässliche Kostenschätzung erhalten.",
+    "einleitung": "Ein Taxiunternehmen berechnet für Stadtfahrten einen Grundpreis von 5,50 € und zusätzlich 1,70 € pro gefahrenem Kilometer.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die die Fahrtkosten in Euro in Abhängigkeit von der Fahrstrecke $x$ in Kilometern angibt.",
       "Berechne die Fahrtkosten für eine Strecke von 11 km.",
-      "Bestimme die Fahrstrecke, bei der die Fahrt 36,1 € kostet."
+      "Bestimme die Fahrstrecke, bei der die Fahrt 36,10 € kostet."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=1,70:0,01}$ \\cdot x + ${1:NUMERICAL:=5,50:0,01}",
@@ -28,11 +28,11 @@
     ]
   },
   {
-    "einleitung": "Für die Gebühren eines Parkhauses sind zwei Parkvorgänge bekannt:\n\nBei 2 Stunden sind 8,5 € zu zahlen, bei 6 Stunden sind es 18,5 €.",
+    "einleitung": "Für die Gebühren eines Parkhauses sind zwei Parkvorgänge bekannt:\n\nBei 2 Stunden sind 8,50 € zu zahlen, bei 6 Stunden sind es 18,50 €.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(t)$, die die Parkkosten in Euro in Abhängigkeit von der Parkdauer $t$ in Stunden angibt.",
       "Berechne die Parkkosten für eine Parkdauer von 5 Stunden.",
-      "Bestimme die Parkdauer, bei der 28,5 € zu zahlen sind."
+      "Bestimme die Parkdauer, bei der 28,50 € zu zahlen sind."
     ],
     "antworten": [
       "$ K(t) = ${1:NUMERICAL:=2,50:0,01}$ \\cdot t + ${1:NUMERICAL:=3,50:0,01}",
@@ -41,7 +41,7 @@
     ]
   },
   {
-    "einleitung": "Ein Mobilfunktarif besteht aus einer monatlichen Grundgebühr von 14 € und einem Preis von 1,5 € pro Gigabyte Datenvolumen.",
+    "einleitung": "Ein Mobilfunktarif besteht aus einer monatlichen Grundgebühr von 14 € und einem Preis von 1,50 € pro Gigabyte Datenvolumen.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Kosten in Euro in Abhängigkeit von der Datenmenge $x$ in Gigabyte angibt.",
       "Berechne die monatlichen Kosten bei einem Datenvolumen von 14 GB.",
@@ -54,10 +54,10 @@
     ]
   },
   {
-    "einleitung": "Für einen Kopierer-Leasingvertrag liegen zwei Monatsabrechnungen vor:\n\nBei 150 Farbseiten betragen die Kosten 39 €, bei 350 Farbseiten betragen sie 51 €.",
+    "einleitung": "Für ein geleastes Kopiergerät liegen zwei Monatsabrechnungen vor:\n\nBei 150 Farbseiten betragen die Kosten 39 €, bei 350 Farbseiten betragen sie 51 €.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Leasingkosten in Euro in Abhängigkeit von der Anzahl $x$ gedruckter Farbseiten angibt.",
-      "Berechne die Leasingkosten bei 500 Farbseiten.",
+      "Berechne die monatlichen Leasingkosten bei 500 Farbseiten.",
       "Bestimme die Anzahl gedruckter Farbseiten, bei der monatlich 72 € anfallen."
     ],
     "antworten": [
@@ -80,11 +80,11 @@
     ]
   },
   {
-    "einleitung": "Für die Kosten eines Tagesmietwagens liegen zwei Abrechnungen vor:\n\nBei 50 km Fahrleistung entstehen Kosten von 92,5 €, bei 140 km Kosten von 133 €.",
+    "einleitung": "Für die Kosten eines Tagesmietwagens liegen zwei Abrechnungen vor:\n\nFür eine Strecke von 50 km sind 92,50 € zu zahlen, für 140 km sind es 133 €.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die die Mietkosten in Euro in Abhängigkeit von der gefahrenen Strecke $x$ in Kilometern angibt.",
       "Berechne die Mietkosten für eine Fahrtstrecke von 100 km.",
-      "Bestimme die Fahrtstrecke, bei der die Mietkosten 110,5 € betragen."
+      "Bestimme die Fahrtstrecke, bei der die Mietkosten 110,50 € betragen."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=0,45:0,01}$ \\cdot x + ${1:NUMERICAL:=70,00:0,01}",
@@ -93,7 +93,7 @@
     ]
   },
   {
-    "einleitung": "Eine Druckerei berechnet für eine Broschüre eine Einrichtungspauschale von 14 € und anschließend 0,08 € pro gedruckter Seite.",
+    "einleitung": "Eine Druckerei berechnet für eine Broschüre eine Einrichtungspauschale von 14 € und zusätzlich 0,08 € pro gedruckter Seite.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(s)$, die die Druckkosten in Euro in Abhängigkeit von der Seitenzahl $s$ angibt.",
       "Berechne die Druckkosten für 120 Seiten.",
@@ -106,11 +106,11 @@
     ]
   },
   {
-    "einleitung": "Für die Versandkosten eines Paketdienstes sind zwei Pakete bekannt:\n\nEin Paket mit 9 kg kostet 13,4 €, ein Paket mit 11 kg kostet 15,6 €.",
+    "einleitung": "Von einem Paketdienst sind die Versandkosten für zwei Pakete bekannt:\n\nEin Paket mit 9 kg kostet 13,40 €, ein Paket mit 11 kg kostet 15,60 €.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die Versandkosten in Euro in Abhängigkeit von dem Paketgewicht $x$ in Kilogramm angibt.",
-      "Berechne die Versandkosten für ein Paket mit 14 kg Gewicht.",
-      "Bestimme das Paketgewicht, bei dem Versandkosten von 24,4 € entstehen."
+      "Bestimme die Gleichung der Funktion $K(x)$, die die Versandkosten in Euro in Abhängigkeit vom Paketgewicht $x$ in Kilogramm angibt.",
+      "Berechne die Versandkosten für ein Paket mit einem Gewicht von 14 kg.",
+      "Bestimme das Paketgewicht, bei dem Versandkosten von 24,40 € entstehen."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=1,10:0,01}$ \\cdot x + ${1:NUMERICAL:=3,50:0,01}",
@@ -119,11 +119,11 @@
     ]
   },
   {
-    "einleitung": "Eine Manufaktur produziert handgefertigte Vasen. Die monatlichen Fixkosten betragen 60 €; für jede Vase fallen zusätzlich 7,5 € Material- und Fertigungskosten an.",
+    "einleitung": "Eine Manufaktur produziert handgefertigte Vasen. Die monatlichen Fixkosten betragen 60 €; für jede Vase fallen zusätzlich 7,50 € Material- und Fertigungskosten an.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die die Gesamtkosten in Euro in Abhängigkeit von der Anzahl $x$ produzierter Vasen angibt.",
       "Berechne die Gesamtkosten für 26 Vasen.",
-      "Bestimme, wie viele Vasen mit einem Budget von 172,5 € produziert werden können."
+      "Bestimme, wie viele Vasen mit einem Budget von 172,50 € produziert werden können."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=7,50:0,01}$ \\cdot x + ${1:NUMERICAL:=60,00:0,01}",
@@ -132,11 +132,11 @@
     ]
   },
   {
-    "einleitung": "Ein Veranstaltungsbüro tauscht US-Dollar in Euro um. Zwei Umtauschvorgänge sind bekannt:\n\nFür 230 US-Dollar ergeben sich Kosten von 246,8 €, für 340 US-Dollar Kosten von 363,4 €.",
+    "einleitung": "Eine Wechselstube verkauft US-Dollar gegen Euro. Zwei Umtauschvorgänge sind bekannt:\n\nFür 230 US−Dollar bezahlt man 246,80 €, für 340 US−Dollar sind es 363,40 €.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die Kosten in Euro in Abhängigkeit von dem umzutauschenden Betrag $x$ in US-Dollar angibt.",
-      "Berechne die Kosten für einen Umtauschbetrag von 80 US-Dollar.",
-      "Bestimme den Dollarbetrag, bei dem Kosten von 554,2 € entstehen."
+      "Bestimme die Gleichung der Funktion $K(x)$, die den zu zahlenden Betrag in Euro in Abhängigkeit vom gekauften Betrag $x$ in US-Dollar angibt.",
+      "Berechne, wie viel Euro man für 80 US−Dollar bezahlt.",
+      "Bestimme, wie viele US-Dollar man für 554,20 € erhält."
     ],
     "antworten": [
       "$ K(x) = ${1:NUMERICAL:=1,06:0,01}$ \\cdot x + ${1:NUMERICAL:=3,00:0,01}",
@@ -145,7 +145,7 @@
     ]
   },
   {
-    "einleitung": "Ein Schwimmbecken wird für Wartungsarbeiten entleert. Zu Beginn befinden sich 130 m³ Wasser im Becken; die Pumpe fördert gleichmäßig 8,5 m³ pro Stunde ab.",
+    "einleitung": "Ein Schwimmbecken wird für Wartungsarbeiten entleert. Zu Beginn befinden sich 130 m³ Wasser im Becken; eine Pumpe entnimmt gleichmäßig 8,5 m³ pro Stunde.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $W(t)$, die das Wasservolumen in Kubikmetern in Abhängigkeit von der Zeit $t$ in Stunden angibt.",
       "Berechne das Wasservolumen nach 5 Stunden.",
@@ -158,7 +158,7 @@
     ]
   },
   {
-    "einleitung": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zwei Positionen wurden erfasst:\n\nNach 1 Stunde ist es 135 km vom Lager entfernt, nach 3 Stunden bereits 325 km.",
+    "einleitung": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zweimal wurde seine Entfernung erfasst:\n\nNach 1 Stunde ist es 135 km vom Lager entfernt, nach 3 Stunden bereits 325 km.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $s(t)$, die die Entfernung vom Lager in Kilometern in Abhängigkeit von der Fahrzeit $t$ in Stunden angibt.",
       "Berechne die Entfernung vom Lager nach 4 Stunden.",
@@ -171,7 +171,7 @@
     ]
   },
   {
-    "einleitung": "Eine zylindrische Kerze ist zu Beginn 20 cm hoch. Beim Abbrennen nimmt ihre Höhe unter gleichbleibenden Bedingungen pro Stunde um 2,5 cm ab.",
+    "einleitung": "Eine zylindrische Kerze ist zu Beginn 20 cm hoch. Sie brennt gleichmäßig ab, ihre Höhe nimmt pro Stunde um 2,5 cm ab.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $h(t)$, die die Kerzenhöhe in Zentimetern in Abhängigkeit von der Brenndauer $t$ in Stunden angibt.",
       "Berechne die Höhe der Kerze nach 8 Stunden.",
@@ -186,7 +186,7 @@
     ]
   },
   {
-    "einleitung": "In einer Baumschule wird das annähernd gleichmäßige Wachstum einer jungen Linde dokumentiert. Zwei Messungen liegen vor:\n\nNach 3 Jahren ist sie 53 cm hoch, nach 12 Jahren bereits 107 cm hoch.",
+    "einleitung": "In einer Baumschule wächst eine junge Linde annähernd gleichmäßig. Zwei Messungen liegen vor:\n\nNach 3 Jahren ist sie 53 cm hoch, nach 12 Jahren bereits 107 cm.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $h(t)$, die die Baumhöhe in Zentimetern in Abhängigkeit von der Zeit $t$ in Jahren angibt.",
       "Berechne die Höhe der Linde nach 10 Jahren.",
@@ -202,8 +202,8 @@
     "einleitung": "Eine Aushilfe erhält für einen Einsatz eine feste Anfahrtspauschale von 20 € und zusätzlich 16 € pro geleisteter Arbeitsstunde.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $L(t)$, die den Lohn in Euro in Abhängigkeit von der Arbeitszeit $t$ in Stunden angibt.",
-      "Berechne den Lohn für 5 Stunden Arbeitszeit.",
-      "Bestimme die Arbeitszeit, bei der ein Lohn von 132 € erreicht wird."
+      "Berechne den Lohn für eine Arbeitszeit von 5 Stunden.",
+      "Bestimme die Arbeitszeit, für die ein Lohn von 132 € gezahlt wird."
     ],
     "antworten": [
       "$ L(t) = ${1:NUMERICAL:=16,00:0,01}$ \\cdot t + ${1:NUMERICAL:=20,00:0,01}",
@@ -215,8 +215,8 @@
     "einleitung": "Bei der Umrechnung von Temperaturen gilt: 0 °C entsprechen 32 °F, und 20 °C entsprechen 68 °F. Zwischen Celsius- und Fahrenheitwerten besteht ein linearer Zusammenhang.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $F(C)$, die die Temperatur in Grad Fahrenheit in Abhängigkeit von der Temperatur $C$ in Grad Celsius angibt.",
-      "Berechne die Temperatur in Fahrenheit für 25 °C.",
-      "Bestimme die Celsius-Temperatur, bei der das Thermometer 104 °F anzeigt."
+      "Rechne 25 °C in Grad Fahrenheit um.",
+      "Bestimme die Temperatur in Grad Celsius, die 104 °F entspricht."
     ],
     "antworten": [
       "$ F(C) = ${1:NUMERICAL:=1,80:0,01}$ \\cdot C + ${1:NUMERICAL:=32,00:0,01}",
@@ -238,9 +238,9 @@
     ]
   },
   {
-    "einleitung": "Für einen Stromtarif liegen zwei Monatsabrechnungen vor:\n\nBei einem Verbrauch von 130 kWh betragen die Kosten 57,5 €, bei 200 kWh betragen sie 82 €.",
+    "einleitung": "Für einen Stromtarif liegen zwei Monatsabrechnungen vor:\n\nBei einem Verbrauch von 130 kWh betragen die Kosten 57,50 €, bei 200 kWh betragen sie 82 €.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Stromkosten in Euro in Abhängigkeit von dem Stromverbrauch $x$ in Kilowattstunden angibt.",
+      "Bestimme die Gleichung der Funktion $K(x)$, die die monatlichen Stromkosten in Euro in Abhängigkeit vom Stromverbrauch $x$ in Kilowattstunden angibt.",
       "Berechne die monatlichen Stromkosten bei einem Verbrauch von 290 kWh.",
       "Bestimme den Stromverbrauch, bei dem monatliche Kosten von 173 € entstehen."
     ],

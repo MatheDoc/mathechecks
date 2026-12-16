@@ -242,7 +242,7 @@ async def main(filter_, out, pruefung):
             # Seiten ohne Lösungen: Das Lösungsblatt beginnt auf einer neuen Seite mit der Überschrift „Lösungen: …“.
             ohne = next((i for i, s in enumerate(fitz.open(pdf)) if re.search(r"^Lösungen: ", s.get_text(), re.M)), n)
             if ohne > 8:
-                pruefhinweise.insert(0, f"{ohne} Seiten ohne Lösungen (Richtwert 6–8): kürzen")
+                pruefhinweise.insert(0, f"{ohne} Seiten ohne Lösungen (Richtwert 6–8): Inhalt prüfen, Schreibraum nicht kürzen")
             print(f"{name}: {ohne} + {n - ohne} Seiten", "| Fehlerhinweise:", hinweise or "keine", "| Konsole:", meldungen or "ok")
             for h in pruefhinweise:
                 print("   Prüfhinweis:", h)

@@ -1,0 +1,120 @@
+# Warm-Up zu Check 03 „Gleichung aus dem Graphen“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__03
+abschluss: '<p>Im Training liest du an einem Graphen $b$ und $m$ ab und gibst $f(x)=mx+b$ an. Wähle für das Steigungsdreieck zwei Gitterpunkte; $\Delta y$ steht oben, und bei fallender Gerade ist $m$ negativ.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Ablesen mit dem Steigungsdreieck'
+    text: '<p>Gesucht ist die Gleichung $f(x)=mx+b$ der abgebildeten Geraden.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.75*x-1', name: 'f(x)' }
+      xMin: -2
+      xMax: 6
+      yMin: -3
+      yMax: 5
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: sy, x: 0, y: -1, label: '(0|−1)', ax: -40, ay: 25 }
+        - { id: p, x: 4, y: 2, label: '(4|2)', ax: 30, ay: 25 }
+      flaechen:
+        - { id: dreieck, term: '0.75*x-1', basis: -1, von: 0, bis: 4 }
+    schritte:
+      - typ: aufdecken
+        knopf: '$b$ ablesen'
+        text: '<p>Die Gerade schneidet die $y$-Achse bei $-1$. Also ist $b=-1$.</p>'
+        zeige: { punkte: [sy] }
+      - typ: auswahl
+        frage: 'Gehst du von $(0\mid -1)$ eine Einheit nach rechts, liegt die Gerade nicht auf einem Gitterpunkt. Bei welchem Punkt trifft sie den nächsten Gitterpunkt?'
+        optionen:
+          - '$(4\mid 2)$'
+          - '$(1\mid 0)$'
+          - '$(3\mid 2)$'
+        korrekt: 0
+        hinweis: 'Folge der Geraden nach rechts, bis sie genau durch einen Kreuzungspunkt des Gitters geht.'
+        zeige: { punkte: [p], flaechen: [dreieck] }
+      - typ: aufdecken
+        knopf: 'Steigung berechnen'
+        text: '<p>Das Steigungsdreieck ist $\Delta x=4$ breit und $\Delta y=3$ hoch:</p>$$m=\frac{\Delta y}{\Delta x}=\frac{3}{4}=0{,}75$$<p>Also $f(x)=0{,}75x-1$.</p><p><strong>Merke:</strong> $b$ an der $y$-Achse ablesen, $m$ an einem Steigungsdreieck zwischen zwei Gitterpunkten. Die Änderung in $y$-Richtung steht im Zähler.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Eine steigende Gerade'
+    text: '<p>Bestimme die Funktionsgleichung.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x+1', name: 'f(x)' }
+      xMin: -1
+      xMax: 5
+      yMin: -1
+      yMax: 7
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: sy, x: 0, y: 1, label: '(0|1)', ax: -40, ay: -20 }
+        - { id: p, x: 2, y: 5, label: '(2|5)', ax: 35, ay: 20 }
+      flaechen:
+        - { id: dreieck, term: '2*x+1', basis: 1, von: 0, bis: 2 }
+    schritte:
+      - typ: aufdecken
+        knopf: '$b$ ablesen'
+        text: '<p>Schnittpunkt mit der $y$-Achse: $(0\mid 1)$, also $b=1$.</p>'
+        zeige: { punkte: [sy] }
+      - typ: eingabe
+        frage: 'Von $(0\mid 1)$ nach $(2\mid 5)$ geht es $2$ nach rechts und $4$ nach oben. Wie groß ist $m$?'
+        felder:
+          - { label: '$m=$', loesung: 2 }
+        hinweis: '$m=\frac{\Delta y}{\Delta x}=\frac{4}{2}$'
+        vorher: { punkte: [p], flaechen: [dreieck] }
+        danach: '$$f(x)=2x+1$$'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Eine fallende Gerade'
+    text: '<p>Bestimme die Gleichung dieser Geraden.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-1.5*x+3', name: 'f(x)' }
+      xMin: -2
+      xMax: 5
+      yMin: -4
+      yMax: 5
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: n, x: 2, y: 0, label: '(2|0)', ax: 35, ay: -25 }
+      flaechen:
+        - { id: dreieck, term: '-1.5*x+3', basis: 3, von: 0, bis: 2 }
+    schritte:
+      - typ: auswahl
+        frage: 'Wie groß ist der $y$-Achsenabschnitt $b$?'
+        optionen:
+          - '$3$'
+          - '$2$'
+          - '$-1{,}5$'
+        korrekt: 0
+        hinweis: 'Bei $2$ schneidet die Gerade die $x$-Achse, das ist die Nullstelle. $b$ liest du an der $y$-Achse ab.'
+      - typ: auswahl
+        frage: 'Von $(0\mid 3)$ nach $(2\mid 0)$ geht es $2$ nach rechts und $3$ nach unten. Welche Steigung hat die Gerade?'
+        optionen:
+          - '$-1{,}5$'
+          - '$1{,}5$'
+          - '$-\frac{2}{3}$'
+        korrekt: 0
+        hinweis: 'Nach unten heißt $\Delta y=-3$. Und $\Delta y$ steht im Zähler.'
+        vorher: { punkte: [n], flaechen: [dreieck] }
+      - typ: eingabe
+        frage: 'Gib die Funktionsgleichung an.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: -1.5, einheit: '$x\;+$' }
+          - { loesung: 3 }
+        hinweis: 'Setze $m=-1{,}5$ und $b=3$ in $f(x)=mx+b$ ein.'

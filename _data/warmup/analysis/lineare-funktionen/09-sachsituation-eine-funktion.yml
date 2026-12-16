@@ -1,0 +1,103 @@
+# Warm-Up zu Check 09 „Sachsituation modellieren“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__09
+abschluss: '<p>Im Training stellst du aus einem Text die Gleichung auf und beantwortest Fragen dazu. Startwert und Änderungsrate liest du ab; bei zwei Wertepaaren rechnest du $m$ und $b$ wie bei zwei Punkten. Nimmt eine Größe ab, ist $m$ negativ.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Startwert und Änderungsrate'
+    text: '<p>Ein Wassertank enthält 480 Liter. Jeden Tag werden gleichmäßig 40 Liter entnommen.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-40*x+480', name: 'V(t)' }
+      xMin: 0
+      xMax: 14
+      yMin: 0
+      yMax: 520
+      xSchritt: 2
+      ySchritt: 80
+      xAchse: 't in Tagen'
+      yAchse: 'V(t) in Liter'
+      punkte:
+        - { id: n, x: 12, y: 0, label: '(12|0)', ax: 0, ay: -35 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Gleichung aufstellen'
+        text: '<p>$t$: Zeit in Tagen, $V(t)$: Inhalt in Litern.</p><p><strong>Startwert</strong> bei $t=0$: $b=480$.<br><strong>Änderungsrate</strong> je Tag: $m=-40$, negativ, weil der Inhalt abnimmt.</p>$$V(t)=-40t+480$$'
+      - typ: auswahl
+        frage: 'Lies im Bild ab: Nach wie vielen Tagen ist der Tank leer?'
+        optionen:
+          - 'nach $12$ Tagen'
+          - 'nach $40$ Tagen'
+          - 'nach $480$ Tagen'
+        korrekt: 0
+        hinweis: 'Leer heißt $V(t)=0$. Wo trifft die Gerade die $t$-Achse?'
+        zeige: { punkte: [n] }
+        danach: '<p>Rechnerisch ist das die <strong>Nullstelle</strong>: $-40t+480=0$ ergibt $t=12$. Danach wäre der Inhalt negativ, das Modell gilt nur für $0\le t\le 12$.</p><p><strong>Merke:</strong> $b$ ist der Startwert, $m$ die Änderung je Einheit. Wert gesucht → einsetzen. Zeitpunkt gesucht → Gleichung lösen. Aufgebraucht → Nullstelle.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Ein Reservoir leert sich'
+    text: '<p>Ein Wasserreservoir fasst zu Beginn 200 Liter. Durch einen gleichmäßigen Abfluss verliert es pro Stunde 15 Liter.</p>'
+    schritte:
+      - typ: auswahl
+        frage: '<strong>a)</strong> Welche Gleichung beschreibt den Inhalt $V(t)$ in Litern nach $t$ Stunden?'
+        optionen:
+          - '$V(t)=-15t+200$'
+          - '$V(t)=15t+200$'
+          - '$V(t)=200t-15$'
+        korrekt: 0
+        hinweis: 'Der Inhalt nimmt ab, die Änderungsrate ist also negativ. Der Startwert steht ohne $t$.'
+      - typ: aufdecken
+        frage: '<strong>b)</strong> Inhalt nach 6 Stunden, <strong>c)</strong> wann noch 50 Liter, <strong>d)</strong> wann leer?'
+        knopf: 'Rechnungen zeigen'
+        text: '<p><strong>b)</strong> einsetzen:</p>$$V(6)=-90+200=110$$<p><strong>c)</strong> Gleichung lösen:</p>$$\begin{align*}-15t+200&=50\quad|-200\\ -15t&=-150\quad|:(-15)\\ t&=10\end{align*}$$<p><strong>d)</strong> Nullstelle:</p>$$\begin{align*}-15t+200&=0\\ t&\approx 13{,}3\end{align*}$$<p>Nach 6 Stunden sind noch 110 Liter da, nach 10 Stunden noch 50 Liter, nach etwa 13,3 Stunden ist das Reservoir leer.</p>'
+
+  - phase: vormachen
+    titel: 'Zwei Wertepaare statt Startwert'
+    text: '<p>Ein Handwerksbetrieb berechnet einen festen Anfahrtsbetrag und einen festen Stundensatz. Ein Einsatz von 2 Stunden kostet 110 €, einer von 5 Stunden 230 €.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Steigung berechnen'
+        text: '<p>Die Wertepaare sind Punkte $(2\mid 110)$ und $(5\mid 230)$:</p>$$m=\frac{230-110}{5-2}=\frac{120}{3}=40$$<p>Jede Stunde kostet 40 €.</p>'
+      - typ: eingabe
+        frage: 'Setze $(2\mid 110)$ in $K(x)=40x+b$ ein. Wie hoch ist der Anfahrtsbetrag $b$?'
+        felder:
+          - { label: '$b=$', loesung: 30, einheit: '€' }
+        hinweis: '$110=40\cdot 2+b$, also $110=80+b$.'
+        danach: '$$K(x)=40x+30$$'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Rechnung passt?'
+    text: '<p>Ein Futtersilo enthält 18 Tonnen. Jede Woche werden gleichmäßig 1,5 Tonnen entnommen. Der Inhalt nach $t$ Wochen ist $F(t)=-1{,}5t+18$.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Frage'
+        titel_rechts: 'Rechnung'
+        paare:
+          - { links: 'Wie viel ist nach 4 Wochen noch da?', rechts: '$F(4)$ berechnen' }
+          - { links: 'Wann sind noch 6 Tonnen da?', rechts: '$-1{,}5t+18=6$ lösen' }
+          - { links: 'Wann ist das Silo leer?', rechts: '$-1{,}5t+18=0$ lösen' }
+      - typ: eingabe
+        frage: 'Nach wie vielen Wochen sind noch 6 Tonnen im Silo?'
+        felder:
+          - { label: '$t=$', loesung: 8, einheit: 'Wochen' }
+        hinweis: '$-1{,}5t+18=6$: erst $-18$, dann durch $-1{,}5$ teilen.'
+
+  - phase: mitmachen
+    titel: 'Zwei Messungen'
+    text: '<p>Eine Pflanze wächst gleichmäßig. Nach 2 Wochen ist sie 34 cm hoch, nach 6 Wochen 70 cm.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Bestimme die Gleichung der Funktion $h$, die die Höhe in cm nach $t$ Wochen angibt.'
+        layout: zeile
+        felder:
+          - { label: '$h(t)=$', loesung: 9, einheit: '$t\;+$' }
+          - { loesung: 16 }
+        hinweis: '$m=\frac{70-34}{6-2}$. Dann $(2\mid 34)$ einsetzen: $34=2m+b$.'
+        danach: '<p>$m=9$: Die Pflanze wächst 9 cm je Woche. $b=16$: Zu Beginn war sie 16 cm hoch.</p>'

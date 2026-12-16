@@ -55,7 +55,7 @@ x_1 &{}-{}& 2x_2 &{}+{}& x_3 &{}={}& 4 \\
 \end{pmatrix}
 $$
 
-Die erlaubten Umformungen aus Aufgabe 1 heißen **elementare Zeilenumformungen**: zwei Zeilen vertauschen, eine Zeile mit einer Zahl ungleich $0$ multiplizieren, ein Vielfaches einer Zeile zu einer anderen addieren. Mit ihnen bringt man die Matrix in **obere Dreiecksform**: Unterhalb der Diagonalen stehen nur Nullen. Dann enthält die letzte Zeile nur noch $x_3$, und die Zeilen lassen sich von unten nach oben lösen (**Rückwärtseinsetzen**).
+Umformungen, die die Lösung eines LGS nicht ändern, heißen **elementare Zeilenumformungen** (Zeilen vertauschen, vervielfachen, Vielfache addieren). Mit ihnen bringt man die Matrix in **obere Dreiecksform**: Unterhalb der Diagonalen stehen nur Nullen. Dann enthält die letzte Zeile nur noch $x_3$, und die Zeilen lassen sich von unten nach oben lösen (**Rückwärtseinsetzen**).
 </div>
 
 <section class="ab-ueberblick" markdown="1">
@@ -104,7 +104,7 @@ $$
 $$
 \begin{pmatrix}
 1 & 1 & 2 & | & 7\\
-0 & 1 & \luecke[15mm] & | & \luecke[15mm]\\
+0 & 1 & -3 & | & -10\\
 0 & \luecke[15mm] & \luecke[15mm] & | & \luecke[15mm]
 \end{pmatrix}
 \quad
@@ -133,7 +133,7 @@ Rückwärtseinsetzen:
 
 $$
 \begin{alignat*}{2}
-III:\quad & -8x_3=\luecke[15mm] &&\Rightarrow\ x_3=\luecke[15mm]\\[1mm]
+III:\quad & \luecke[15mm]\cdot x_3=\luecke[15mm] &&\Rightarrow\ x_3=\luecke[15mm]\\[1mm]
 II:\quad  & x_2-3\cdot\luecke[15mm]=-10 &&\Rightarrow\ x_2=\luecke[15mm]\\[1mm]
 I:\quad   & x_1+(\luecke[15mm])+2\cdot\luecke[15mm]=7 &&\Rightarrow\ x_1=\luecke[15mm]
 \end{alignat*}
@@ -141,7 +141,7 @@ $$
 
 Mache die Probe in allen drei Ausgangsgleichungen.
 
-<div class="ab-raum" style="--zeilen:2"></div>
+<div class="ab-raum" style="--zeilen:3"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 $$
@@ -200,7 +200,7 @@ Probe: $9+14-16=7$, $\ -9-21+24=-6$, $\ -18-49+48=-19$.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Hier steht vor $x_1$ in der ersten Gleichung keine $1$. Damit keine Brüche entstehen, darfst du auch die Zeile, die du umformst, mit einer Zahl multiplizieren, z. B. $2\cdot II-3\cdot I$.
+Hier steht vor $x_1$ in der ersten Gleichung keine $1$. Damit keine Brüche entstehen, darfst du auch die Zeile, die du umformst, vorher mit einer Zahl multiplizieren.
 
 <div data-ab-training="5" data-raum="12" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="5" markdown="1">
@@ -235,7 +235,7 @@ Probe: $14-7+2=9$, $\ 14+1=15$, $\ -7+14-3=4$.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-fehler data-raum="10" data-titel="Aufgabe 5" data-zusatz="Mache mit der fehlerhaften Lösung die Probe in allen drei Gleichungen. Was zeigt sie?"></div>
+<div data-ab-fehler data-raum="3,8,4" data-titel="Aufgabe 5" data-zusatz="Mache mit der fehlerhaften Lösung die Probe in allen drei Gleichungen. Was zeigt sie?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">

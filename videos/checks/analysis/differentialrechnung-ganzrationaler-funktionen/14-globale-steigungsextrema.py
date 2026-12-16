@@ -19,7 +19,7 @@ def f1(x: float) -> float:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-0.5, 3.5, 1), y=(-3.5, 1.5, 1), x_zahlen=(1, 2, 3), y_zahlen=(-3, -2, -1, 1))
+        achsen = self.achsen(x=(-0.5, 3.5, 1), y=(-3.5, 2.5, 1), x_zahlen=(1, 2, 3), y_zahlen=(-3, -2, -1, 2))
         graph = achsen.plot(f, x_range=[0, 3], color=GRAPH, stroke_width=6)
         enden = [Dot(achsen.c2p(x, f(x)), color=GRAPH, radius=0.11) for x in (0, 3)]
         self.add(self.buehne(), achsen)
@@ -74,7 +74,9 @@ class Video(MCSzene):
         # ---------- Schritt 2 ----------
         kopf2 = schritt(2, "Steigungen berechnen")
         werte = [formel(r"f'(0)=", "0"), formel(r"f'(1)=3-6=", "-3"), formel(r"f'(3)=27-18=", "9")]
-        block2 = self.tafel(kopf2, *werte, abstand=0.5)
+        kleinste = reihe(text("kleinste Steigung:", farbe=BLAU, gewicht=SEMIBOLD), formel("-3"), text("bei"), formel("x=1"))
+        groesste = reihe(text("größte Steigung:", farbe=ROSE, gewicht=SEMIBOLD), formel("9"), text("bei"), formel("x=3"))
+        self.tafel(kopf2, *werte, kleinste, groesste, abstand=0.45)
         tangenten = [tangente(achsen, x, f(x), f1(x), laenge=1.6) for x in (0, 1, 3)]
         orte = [achsen.c2p(x, f(x)) for x in (0, 1, 3)]
         punkte = [Dot(ort, color=HERVOR, radius=0.11) for ort in orte]
@@ -85,12 +87,8 @@ class Video(MCSzene):
                 self.warte_bis(beginn)
                 self.play(FadeIn(wert), Create(gerade), FadeIn(punkt_k), run_time=0.6)
         self.wait(0.4)
-        self.play(FadeOut(kopf2, shift=0.25 * UP), run_time=0.4)
 
-        # ---------- Ergebnis ----------
-        kleinste = reihe(text("kleinste Steigung:", farbe=BLAU, gewicht=SEMIBOLD), formel("-3"), text("bei"), formel("x=1"))
-        groesste = reihe(text("größte Steigung:", farbe=ROSE, gewicht=SEMIBOLD), formel("9"), text("bei"), formel("x=3"))
-        self.tafel(kopf2.copy().set_opacity(0), *[wert.copy().set_opacity(0) for wert in werte], kleinste, groesste, abstand=0.5)
+        # ---------- Ergebnis (steht im selben Block unter den Steigungen) ----------
         with self.sprich("Die kleinste Steigung ist minus 3 an der Wendestelle."):
             self.play(
                 auftritt(kleinste), werte[1][1].animate.set_color(BLAU), tangenten[1].animate.set_color(BLAU),
@@ -101,7 +99,7 @@ class Video(MCSzene):
                 auftritt(groesste), werte[2][1].animate.set_color(ROSE), tangenten[2].animate.set_color(ROSE),
                 punkte[2].animate.set_color(ROSE), welle(orte[2], ROSE), run_time=0.7,
             )
-        self.play(FadeOut(*werte, kleinste, groesste, shift=0.25 * UP), run_time=0.4)
+        self.play(FadeOut(kopf2, *werte, kleinste, groesste, shift=0.25 * UP), run_time=0.4)
 
         # ---------- Kurzfassung ----------
         liste = kurzfassung(

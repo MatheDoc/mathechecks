@@ -39,7 +39,7 @@ Vorab legt man eine Schranke für die Wahrscheinlichkeit des Fehlers 1. Art fest
 
 1. **Hypothesen** aufstellen und Testrichtung bestimmen: $H_1: p<p_0$ linksseitig, $H_1: p>p_0$ rechtsseitig.
 2. **Bereiche** ansetzen: linksseitig $\overline{A}=\\{0,\ldots,k\\}$ und $A=\\{k+1,\ldots,n\\}$, rechtsseitig $A=\\{0,\ldots,k-1\\}$ und $\overline{A}=\\{k,\ldots,n\\}$. Die Grenze $k$ gehört zum Ablehnungsbereich.
-3. **$k$ bestimmen** durch Probieren, gerechnet mit $p_0$: linksseitig das größte $k$ mit $P(X\leq k)\leq\alpha$, rechtsseitig das kleinste $k$ mit $P(X\geq k)\leq\alpha$. Der Rechner liefert $P(a\leq X\leq b)=Bcd(a;b;n;p_0)$; den Nachbarwert, bei dem die Bedingung kippt, mit angeben.
+3. **$k$ bestimmen** durch Probieren, gerechnet mit $p_0$, links (linksseitig) bzw. rechts (rechtsseitig) vom Erwartungswert $n\cdot p_0$: linksseitig das größte $k$ mit $P(X\leq k)\leq\alpha$, rechtsseitig das kleinste $k$ mit $P(X\geq k)\leq\alpha$. Der Rechner liefert $P(a\leq X\leq b)=Bcd(a;b;n;p_0)$; den Nachbarwert, bei dem die Bedingung kippt, mit angeben.
 4. **Entscheidungsregel** im Sachzusammenhang formulieren.
 </section>
 
@@ -78,7 +78,7 @@ Hersteller und Verbraucherzentrale prüfen denselben Anteil, aber mit vertauscht
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-Die Lehrerin legt das Signifikanzniveau $\alpha=5\,\%$ fest. Vervollständige ihre Herleitung der Entscheidungsregel. Trage in der Tabelle die Bereiche mit der Grenze $k$ ein.
+$X$ zählt die verspäteten unter den 50 Schülern der Stichprobe; bisher kamen 10 % zu spät. Die Lehrerin legt das Signifikanzniveau $\alpha=5\,\%$ fest. Vervollständige ihre Herleitung der Entscheidungsregel. Trage in der Tabelle die Bereiche mit der Grenze $k$ ein.
 
 | Nullhypothese | Gegenhypothese |
 |---|---|
@@ -170,7 +170,7 @@ Damit folgt $k=38$, also $\overline{A}=\\{38,\ldots,72\\}$ und $A=\\{0,1,\ldots,
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Woran hätte man ohne neue Rechnung erkennen können, dass die gewählte Grenze nicht zulässig ist?"></div>
+<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Auch $k=15$ hält das Signifikanzniveau ein, denn $P(X\leq 15)\approx 0{,}0175$. Warum ist $k=15$ trotzdem nicht die gesuchte Grenze?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
@@ -180,7 +180,7 @@ In einem Café bestellen bisher 30 % der Gäste einen Nachtisch. Nach einer Pre
 
 Zeige, dass es keinen Ablehnungsbereich gibt, und erkläre, was das für den Test bedeutet. Bestimme den Ablehnungsbereich, wenn der Wirt stattdessen 9 Gäste beobachtet.
 
-<div class="ab-raum" style="--zeilen:6"></div>
+<div class="ab-raum" style="--zeilen:8"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
 Linksseitiger Test: $H_0: p\geq 0{,}3$, $H_1: p<0{,}3$, $\overline{A}=\\{0,\ldots,k\\}$. Schon der kleinste mögliche Ablehnungsbereich $\\{0\\}$ ist zu wahrscheinlich: $P(X\leq 0)=0{,}7^8\approx 0{,}0576>0{,}05$.

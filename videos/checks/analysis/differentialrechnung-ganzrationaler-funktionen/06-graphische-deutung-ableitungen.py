@@ -19,11 +19,11 @@ FUNKTIONEN = {
 }
 # Stelle, an der der Name steht, und Richtung vom Graphen weg
 NAMEN = {
-    "a": (-2.75, UP + LEFT),
+    "a": (2.85, DOWN + RIGHT),
     "b": (-2.7, LEFT),
     "c": (-2.15, UP + RIGHT),
     "d": (1.65, RIGHT),
-    "e": (2.2, DOWN + RIGHT),
+    "e": (-2.2, LEFT),
 }
 
 
@@ -36,7 +36,7 @@ def bereich(funktion: object, grenze: float = 5.9) -> list[float]:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-3, 3, 1), y=(-6, 6, 2), x_zahlen=(-2, 2), y_zahlen=(-4, 4))
+        achsen = self.achsen(x=(-3, 3, 1), y=(-6, 6, 2), x_zahlen=(-3, 3), y_zahlen=(-4, 4))
         graphen = {
             name: achsen.plot(funktion, x_range=bereich(funktion), color=GRAPH, stroke_width=4.5)
             for name, funktion in FUNKTIONEN.items()
@@ -108,9 +108,9 @@ class Video(MCSzene):
             text("suchen", groesse=S_SCHRITT, gewicht=SEMIBOLD), grundlinie=True, abstand=0.18,
         )
         zeilen2 = VGroup(
-            text("c: waagrechte Tangenten bei −1 und 1"),
-            text("Ableitung: Nullstellen bei −1 und 1"),
-            text("c steigt dazwischen: Ableitung positiv"),
+            text("c: waagrecht bei −1 und 1", groesse=36),
+            text("Ableitung: dort Nullstellen", groesse=36),
+            text("c steigt dazwischen: positiv", groesse=36),
         ).arrange(DOWN, buff=0.35, aligned_edge=LEFT)
         ergebnis2 = formel("g'=d", groesse=S_GROSS, farbe=HERVOR)
         block2 = self.tafel(kopf2, zeilen2, ergebnis2, abstand=0.55)
@@ -128,9 +128,9 @@ class Video(MCSzene):
         # ---------- f und f' ----------
         kopf3 = text("Das zweite Paar", groesse=S_SCHRITT, gewicht=SEMIBOLD)
         zeilen3 = VGroup(
-            text("b: waagrechte Tangente bei 0"),
-            text("a: Nullstelle bei 0"),
-            text("b fällt links: a ist dort negativ"),
+            text("b: waagrecht bei 0", groesse=36),
+            text("a: Nullstelle bei 0", groesse=36),
+            text("b fällt links: a negativ", groesse=36),
         ).arrange(DOWN, buff=0.35, aligned_edge=LEFT)
         ergebnis3 = formel(r"f=b,\quad f'=a", groesse=S_GROSS, farbe=BLAU)
         block3 = self.tafel(kopf3, zeilen3, ergebnis3, abstand=0.55)
@@ -149,9 +149,9 @@ class Video(MCSzene):
 
         # ---------- Kurzfassung ----------
         liste = aufzaehlung(
-            text("gegebenen Punkt nutzen"),
-            text("waagrechte Tangente ↔ Nullstelle"),
-            text("steigt / fällt ↔ positiv / negativ"),
+            text("gegebenen Punkt nutzen", groesse=36),
+            text("waagrecht ↔ Nullstelle", groesse=36),
+            text("steigt ↔ positiv, fällt ↔ negativ", groesse=36),
             abstand=0.5,
         )
         self.tafel(liste)

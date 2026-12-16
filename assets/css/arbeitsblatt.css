@@ -366,6 +366,8 @@ body {
    Sonst richten sich die Breiten nach dem Gedruckten, und leere Spalten zum Ausfüllen werden zu schmal. */
 .ab-inhalt table.ab-ausfuelltabelle { width: 100%; table-layout: fixed; }
 .ab-inhalt table.ab-ausfuelltabelle tr > :first-child { width: 25%; }
+/* Lange Angaben in der ersten Spalte: {: .ab-ausfuelltabelle .ab-ausfuelltabelle--breit} */
+.ab-inhalt table.ab-ausfuelltabelle--breit tr > :first-child { width: 50%; }
 .ab-inhalt table.ab-ausfuelltabelle td { height: 9mm; }
 
 /* Ankreuzoptionen außerhalb einer Liste brauchen Abstand zum folgenden Text */

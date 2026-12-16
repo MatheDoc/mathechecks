@@ -693,13 +693,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((0\;2\;1\mid5)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Zeile nur einmal subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Faktor 2 nur auf den ersten Eintrag angewendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((1\;2\;1\mid5)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ersten Eintrag falsch berechnet</p>]]></text>
+        <text><![CDATA[<p>Zeile I nur einmal subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -799,13 +799,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((0\;0\;5\mid11)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeile II nur einmal subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Faktor 3 nur auf den zweiten Eintrag angewendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\((0\;2\;5\mid11)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Faktor 3 nicht auf alle Einträge angewendet</p>]]></text>
+        <text><![CDATA[<p>Zeile II nur einmal subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1011,13 +1011,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur einen bekannten Wert berücksichtigt</p>]]></text>
+        <text><![CDATA[<p>Summe der bekannten Werte angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechenfehler bei der Subtraktion</p>]]></text>
+        <text><![CDATA[<p>Einen bekannten Wert addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

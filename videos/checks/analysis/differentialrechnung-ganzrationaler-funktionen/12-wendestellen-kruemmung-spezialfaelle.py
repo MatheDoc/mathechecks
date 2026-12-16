@@ -18,7 +18,7 @@ class Video(MCSzene):
         return text(inhalt, groesse=S_SCHRITT, gewicht=SEMIBOLD)
 
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-2.5, 3, 1), y=(-80, 40, 20), x_zahlen=(-2, 1), y_zahlen=(-60, -40, -20, 20))
+        achsen = self.achsen(x=(-2.5, 3, 1), y=(-80, 40, 20), x_zahlen=(-2, 1), y_zahlen=(-60, -40, 20))
         graph = achsen.plot(f2, x_range=[-2.13, 2.25], color=GRAPH, stroke_width=6)
         name = formel("f''", groesse=44).next_to(achsen.c2p(2.2, f2(2.2)), RIGHT, buff=0.15)
         ort_b, ort_w = achsen.c2p(-1, 0), achsen.c2p(2, 0)

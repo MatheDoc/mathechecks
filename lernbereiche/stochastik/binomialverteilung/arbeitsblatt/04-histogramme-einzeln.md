@@ -130,17 +130,18 @@ $$
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 3</h3>
 
-<div data-ab-training="11" data-raum="1,2,2,2" data-titel="Aufgabe 3">
+<div data-ab-training="11" data-raum="2,1,2,2" data-titel="Aufgabe 3">
 <div class="ab-training-loesung" data-aufgabe="11" markdown="1">
 Abgelesene Werte dürfen um etwa 0,01 abweichen; die Balken über 18 und über 8 sind kaum zu sehen.
 
-a) $P(X=13)\approx 0{,}20$
+a) $P(X\leq 14)=1-\big(P(X=15)+\ldots+P(X=18)\big)\approx 1-(0{,}17+0{,}10+0{,}03+0{,}01)=1-0{,}31=0{,}69$
 
-b) $P(X>11)=P(X=12)+\ldots+P(X=18)\approx 0{,}14+0{,}20+0{,}21+0{,}17+0{,}10+0{,}03+0{,}01=0{,}86$
+b) $P(X=13)\approx 0{,}20$
 
-c) $P(X\leq 14)=1-\big(P(X=15)+\ldots+P(X=18)\big)\approx 1-(0{,}17+0{,}10+0{,}03+0{,}01)=1-0{,}31=0{,}69$
+c) $P(X>11)=P(X=12)+\ldots+P(X=18)\approx 0{,}14+0{,}20+0{,}21+0{,}17+0{,}10+0{,}03+0{,}01=0{,}86$
 
 d) $P(14\leq X<16)=P(X=14)+P(X=15)\approx 0{,}21+0{,}17=0{,}38$
+
 </div>
 </div>
 </section>

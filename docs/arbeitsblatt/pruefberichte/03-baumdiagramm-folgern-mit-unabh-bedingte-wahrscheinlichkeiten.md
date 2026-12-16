@@ -1,13 +1,11 @@
-# Prüfberichte: 03-baumdiagramm-folgern-mit-unabh-bedingte-wahrscheinlichkeiten
+# Prüfbericht: 03-baumdiagramm-folgern-mit-unabh-bedingte-wahrscheinlichkeiten
 
-Unabhängige Prüfung vom 2026-12-14 (frische Instanz, nur Seitenbilder und Text, Auftrag `pruefauftrag-fachlich.md`). Eine Runde. Übernommene Befunde sind eingearbeitet (Lücken in Aufgabe 3 b), Verständnisfrage ohne Unabhängigkeit, Schreibraum der Sternchenaufgabe und der Teilaufgaben g), Rundungsvorgabe in Aufgabe 2, Formulierung im Musterbeispiel, $B$-Ast im Test). Hier stehen nur die offenen Befunde.
+Unabhängige Prüfung vom 2026-12-16 nach der Überarbeitung (frische Instanz, nur Seitenbilder und Text, Auftrag `pruefauftrag-fachlich.md`). Fachlich ohne Befund, alle Zahlen nachgerechnet. Berechtigte Befunde zum Blatt sind eingearbeitet; offen ist nur, was unten steht.
 
 ## Offen
 
-| # | Seite | Stelle | Art | Schwere | Befund | Stand |
-|---|---|---|---|---|---|---|
-| 8 | 6–7 | Aufgaben 4 und 5 (Training) | Quelle | klein | „auf 4 NKS gerundet“: Die Abkürzung NKS wird auf dem Blatt nicht eingeführt. Die Bäume der Trainingsaufgaben sind anders gesetzt als die übrigen Bäume des Blatts (Äste mit 2 statt 4 Nachkommastellen, kursive Knotenbeschriftung). | Nicht geändert: Rundungshinweis im Generator bleibt vorerst unverändert (Entscheidung zu den Rundungshinweisen im Training). Satz der Bäume ist eine Frage für Training und Blatt gemeinsam. |
-
-## Verworfen
-
-- **#4 Inverses Baumdiagramm als Stoff eines späteren Checks:** Das inverse Baumdiagramm gehört laut Skript zum Abschnitt dieses Checks („Baumdiagramme interpretieren“); die Sternchenaufgabe bleibt.
+- Aufgabe 4 g) steht allein auf Seite 6 (die Trainingsaufgabe ist mit sieben Teilaufgaben gut eine Seite lang).
+- Fehler finden ohne Plausibilitätsfrage (mit ihr 9 Seiten); der Absatz dazu steht als „Zur Kontrolle“ im Lösungsblatt.
+- Test 03: Fragen mit Index 0, 2, 3, 4 verwenden die Zahlen des Musterbeispiels (Frage 2 des Abschlusschecks ist deshalb abschreibbar); „Endpfade“, „Endwahrscheinlichkeit“ statt „Pfadende“.
+- Szenario: 95 % / 5 % stehen gespiegelt an beiden Astpaaren, ein falsch gewählter Ast liefert in Aufgabe 2 denselben Wert.
+- Generator `baumdiagramm-folgern-mit-unabh`: „4 NKS“ nicht ausgeschrieben, Satzzeichen der Teilaufgaben uneinheitlich; im Pool überwiegt der abhängige Fall.

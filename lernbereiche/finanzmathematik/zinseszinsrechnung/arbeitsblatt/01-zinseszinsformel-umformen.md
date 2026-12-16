@@ -157,7 +157,7 @@ $$
 
 Der Zinssatz beträgt $p=(\luecke[25mm]-1)\cdot 100\approx\luecke[20mm]\,\%$.
 
-b) Lena findet ein Angebot mit 2,5 % pro Jahr. Nach wie vielen Jahren hat sie 4 200 €?
+b) Lena findet ein Angebot mit 2,5 % pro Jahr. Wie lange dauert es, bis sie 4 200 € hat?
 
 $$
 \begin{align*}
@@ -167,27 +167,25 @@ n&=\log_{\luecke[15mm]}(\luecke[20mm])\approx\luecke[25mm]
 \end{align*}
 $$
 
-Die Zinsen werden am Jahresende gutgeschrieben. Lena hat also nach <span class="ab-luecke"></span> vollen Jahren zum ersten Mal mindestens 4 200 €.
-
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
 a) $q^7=\frac{3\,600}{3\,000}=1{,}2$, $q=\sqrt[7]{1{,}2}\approx 1{,}0264$, $p=(1{,}0264-1)\cdot 100\approx 2{,}64\,\%$.
 
-b) $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\log_{1{,}025}(1{,}4)\approx 13{,}63$. Nach 13 Jahren hat Lena erst $3\,000\cdot 1{,}025^{13}\approx 4\,135{,}53$ €, nach 14 Jahren $3\,000\cdot 1{,}025^{14}\approx 4\,238{,}92$ €. Also nach 14 vollen Jahren.
+b) $1{,}025^n=\frac{4\,200}{3\,000}=1{,}4$, $n=\log_{1{,}025}(1{,}4)\approx 13{,}63$. Es dauert etwa 13,63 Jahre.
 </div>
 </section>
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="6" data-raum="2,3,5,4" data-titel="Aufgabe 4">
+<div data-ab-training="6" data-raum="2,3,4,5" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="6" markdown="1">
 a) $K_{17}=8\,000\cdot 1{,}02^{17}=8\,000\cdot 1{,}400241\approx 11\,201{,}93$ €
 
 b) $27\,260=K_0\cdot 1{,}03^{15}=K_0\cdot 1{,}557967$, also $K_0=\frac{27\,260}{1{,}557967}\approx 17\,497{,}16$ €
 
-c) $18\,100=12\,500\cdot q^{15}$, also $q^{15}=1{,}448$ und $q=\sqrt[15]{1{,}448}\approx 1{,}0250$. Der Zinssatz beträgt $p\approx 2{,}50\,\%$.
+c) $5\,860=3\,500\cdot 1{,}0275^n$, also $1{,}0275^n\approx 1{,}6743$ und $n=\log_{1{,}0275}(1{,}6743)\approx 19{,}00$. Die Laufzeit beträgt etwa 19,00 Jahre.
 
-d) $5\,860=3\,500\cdot 1{,}0275^n$, also $1{,}0275^n\approx 1{,}6743$ und $n=\log_{1{,}0275}(1{,}6743)\approx 19{,}00$. Nach 19 Jahren ist das Kapital auf 5 860 € angewachsen.
+d) $18\,100=12\,500\cdot q^{15}$, also $q^{15}=1{,}448$ und $q=\sqrt[15]{1{,}448}\approx 1{,}0250$. Der Zinssatz beträgt $p\approx 2{,}50\,\%$.
 
 </div>
 </div>
@@ -204,7 +202,7 @@ d) $5\,860=3\,500\cdot 1{,}0275^n$, also $1{,}0275^n\approx 1{,}6743$ und $n=\lo
 
 Ein Kapital wird mit 3 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto.
 
-a) Zeige, dass die Zeit, bis sich das Kapital verdoppelt hat, nicht von der Höhe des Anfangskapitals abhängt. Nach wie vielen vollen Jahren hat es sich zum ersten Mal verdoppelt?
+a) Zeige, dass die Zeit, bis sich das Kapital verdoppelt hat, nicht von der Höhe des Anfangskapitals abhängt. Nach wie vielen Jahren hat es sich verdoppelt?
 
 <div class="ab-raum" style="--zeilen:6"></div>
 
@@ -213,7 +211,7 @@ b) Welchen Zinssatz bräuchte man, damit sich das Kapital schon in 12 Jahren ver
 <div class="ab-raum" style="--zeilen:3"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
-a) Verdoppelt heißt $K_n=2\cdot K_0$. Teilt man $K_0\cdot 1{,}03^n=2\cdot K_0$ durch $K_0$, bleibt die Gleichung $1{,}03^n=2$ übrig, in der $K_0$ nicht mehr vorkommt. Also $n=\log_{1{,}03}(2)\approx 23{,}45$. Wegen $1{,}03^{23}\approx 1{,}9736<2$ und $1{,}03^{24}\approx 2{,}0328>2$ hat sich das Kapital nach 24 vollen Jahren zum ersten Mal verdoppelt.
+a) Verdoppelt heißt $K_n=2\cdot K_0$. Teilt man $K_0\cdot 1{,}03^n=2\cdot K_0$ durch $K_0$, bleibt die Gleichung $1{,}03^n=2$ übrig, in der $K_0$ nicht mehr vorkommt. Also $n=\log_{1{,}03}(2)\approx 23{,}45$: Nach etwa 23,45 Jahren hat sich das Kapital verdoppelt.
 
 b) $q^{12}=2$, also $q=\sqrt[12]{2}\approx 1{,}0595$ und $p\approx 5{,}95\,\%$. Für eine etwa halb so lange Verdopplungszeit braucht man also knapp den doppelten Zinssatz.
 </div>

@@ -15,7 +15,7 @@ def f(x: float) -> float:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-3, 5, 1), y=(-6.5, 5, 1), x_zahlen=(-2, -1, 1, 2, 4), y_zahlen=(-4, -2, 2, 4))
+        achsen = self.achsen(x=(-3, 5, 1), y=(-6.5, 5, 1), x_zahlen=(-2, 1, 2, 4), y_zahlen=(-4, -2, 4))
         graph = achsen.plot(f, x_range=[-2, 4], color=GRAPH, stroke_width=6)
         ort_r, ort_h = achsen.c2p(-2, -5), achsen.c2p(1, 4)
         rand = Dot(ort_r, color=GRAPH, radius=0.12)
@@ -68,8 +68,8 @@ class Video(MCSzene):
         wert_r = formel(r"f(-2)=-4-4+3=", "-5")
         wert_h = formel(r"f(1)=-1+2+3=", "4")
         block2 = self.tafel(kopf2, wert_r, wert_h, abstand=0.55)
-        name_r = formel(r"(-2\mid -5)", groesse=34).next_to(rand, RIGHT, buff=0.2)
-        name_h = formel(r"(1\mid 4)", groesse=34).next_to(punkt_h, UP, buff=0.15)
+        name_r = formel(r"(-2\mid -5)", groesse=34).next_to(rand, DOWN, buff=0.12).shift(0.55 * RIGHT)
+        name_h = formel(r"(1\mid 4)", groesse=34).next_to(punkt_h, UP + RIGHT, buff=0.08)
         with self.sprich("Schritt 2: Funktionswerte berechnen. f von minus 2 ist minus 5, f von 1 ist 4."):
             self.play(auftritt(kopf2), run_time=0.5)
             self.warte_bis(0.35)
@@ -83,7 +83,7 @@ class Video(MCSzene):
         verhalten = formel(r"x\to\infty{:}\quad f(x)\to-\infty")
         grund = text("der Graph fällt immer weiter", groesse=S_KLEIN, farbe=TEXT_LEISE)
         block3 = self.tafel(kopf3, verhalten, grund, abstand=0.5)
-        pfeil = Arrow(achsen.c2p(4, f(4)), achsen.c2p(4.17, f(4.17)), color=BLAU, stroke_width=6, buff=0)
+        pfeil = Arrow(achsen.c2p(4, f(4)), achsen.c2p(4.3, f(4.3)), color=BLAU, stroke_width=6, buff=0, max_tip_length_to_length_ratio=0.45)
         with self.sprich("Schritt 3: Nach rechts ist der Bereich offen. Dort fällt der Graph immer weiter, gegen minus unendlich."):
             self.play(auftritt(kopf3), run_time=0.5)
             self.warte_bis(0.45)

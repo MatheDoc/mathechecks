@@ -30,4 +30,4 @@ $$\begin{aligned}
 n &= \log_{1{,}02}(1{,}3077) \approx 13{,}55
 \end{aligned}$$
 
-Das Kapital reicht für etwa $13{,}5$ Jahre: 13 volle Entnahmen von $5\,000$ €, die 14. Entnahme ist nur noch teilweise möglich.
+Das Kapital reicht für etwa $13{,}55$ Jahre.

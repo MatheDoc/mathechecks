@@ -17,7 +17,7 @@ def f(x: float) -> float:
 class Video(MCSzene):
     def inhalt(self) -> None:
         # Beide Achsen im selben Maßstab, damit die Normale im Bild senkrecht auf der Tangente steht.
-        achsen = self.achsen(x=(-2.5, 2.5, 1), y=(-1.5, 1.5, 1), x_zahlen=(-2, -1, 2), y_zahlen=(-1, 1))
+        achsen = self.achsen(x=(-2.5, 2.5, 1), y=(-1.5, 1.5, 1), x_zahlen=(-2, 2), y_zahlen=(-1, 1))
         graph = achsen.plot(f, x_range=[-1.38, 1.38], color=GRAPH, stroke_width=6)
         ort_p = achsen.c2p(1, 0)
         gerade_t = achsen.plot(lambda x: 2 * x - 2, x_range=[0.28, 1.72], color=HERVOR, stroke_width=5)

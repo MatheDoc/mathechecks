@@ -34,4 +34,4 @@ $$\begin{aligned}
 n &= \log_{1{,}02}(1{,}2888) \approx 12{,}81
 \end{aligned}$$
 
-Das Kapital reicht für etwa $12{,}8$ Jahre, also für 12 volle Entnahmen von $7\,000$ € und eine kleinere Restentnahme im 13. Jahr.
+Das Kapital reicht für etwa $12{,}81$ Jahre.

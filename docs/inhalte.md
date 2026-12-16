@@ -138,6 +138,8 @@ Gilt in allen Modulen (Skript, Beispiele, Widgets, Training, Test, Warm-Up, Vide
 
 - **Baumdiagramme:** ein Renderer für alle Module und Baumformen (`assets/js/visuals/baumdiagramm.js`, im Markdown über `baumdiagramm.html` bzw. `baumdiagramm-allgemein.html`). Knoten in Formelschrift ($A$, $\overline{A}$), Äste und Pfadenden gleich formatiert: auf 4 NKS gerundet, ohne Endnullen ($0{,}79$, $0{,}632$, $0{,}04$), Platzhalter ①, ② … Werte von Hand (allgemeine Bäume, Texte) ebenso schreiben.
 
+- **Laufzeit $n$ in der Finanzmathematik** (2026-12-17): wie jede andere Größe als Kommazahl auf zwei Nachkommastellen angeben („Die Laufzeit beträgt etwa 13,63 Jahre.“), ohne Umdeutung in volle Jahre („nach 14 vollen Jahren“, „im 14. Jahr“). Werte knapp neben einer ganzen Zahl (25,0008) werden ebenso gerundet (25,00).
+
 - **Logarithmus zu beliebiger Basis:** Lösungen von $a^x=b$ als $x=\log_a(b)$ schreiben, z. B. $n=\log_{1{,}04}(1{,}5)\approx 10{,}34$, nicht $\frac{\ln b}{\ln a}$. Nur im Skript darf $\frac{\ln b}{\ln a}$ ergänzend erwähnt werden (etwa als Umrechnung für Rechner ohne $\log_a$). $\ln$ bleibt, wo die Basis $e$ ist (z. B. $e^{-0{,}04x}=0{,}625$).
 
 

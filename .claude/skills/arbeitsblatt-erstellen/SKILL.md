@@ -63,7 +63,7 @@ python .claude/skills/arbeitsblatt-erstellen/scripts/render.py <filter> --out <s
   - Steht eine Überschrift oder ein Einleitungssatz allein am Seitenende?
   - Ist eine Aufgabe von ihrem Material getrennt?
   - Gibt es Leerraum über etwa ein Drittel einer Seite ohne Grund (eine Aufgabe, die geschlossen auf die nächste Seite rückt, ist ein Grund)?
-  - Hat das Blatt ohne Lösungen mehr als 8 Seiten? Dann kürzen (siehe „Das Blatt als Ganzes“ im Regeldokument).
+  - Hat das Blatt ohne Lösungen mehr als 8 Seiten? Dann am Inhalt kürzen, nie am Schreibraum (siehe „Das Blatt als Ganzes“ im Regeldokument); bei einem umfangreichen Check sind 9 oder 10 Seiten in Ordnung.
 - Vor der unabhängigen Prüfung selbst nachsehen, was diese bisher am häufigsten fand:
   - Schreibraum je Teilauftrag am eigenen Rechenweg der Lösung nachzählen (Umformungsschritte plus Antwortsatz), auch `data-raum` bei Training und Fehler finden.
   - Infotext und Überblick nebeneinander lesen: Kein Punkt des Überblicks wiederholt einen Satz des Infotexts.

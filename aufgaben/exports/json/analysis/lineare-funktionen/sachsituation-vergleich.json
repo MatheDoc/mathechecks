@@ -4,7 +4,7 @@
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_B(x)$, die die monatlichen Kosten im Abo Basis in Euro in Abhängigkeit von der Anzahl $x$ heruntergeladener Filme pro Monat angibt.",
       "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Kosten im Abo Premium in Euro in Abhängigkeit von der Anzahl $x$ heruntergeladener Filme pro Monat angibt.",
-      "Bestimme die Filmzahl, bei der beide Abos gleich teuer sind.",
+      "Bestimme die Anzahl der Filme, bei der beide Abos gleich teuer sind.",
       "In einem Monat werden 12 Filme heruntergeladen. Entscheide, welches Abo günstiger ist."
     ],
     "antworten": [
@@ -15,22 +15,22 @@
     ]
   },
   {
-    "einleitung": "Ein Betrieb vergleicht zwei Maschinen für eine geplante Produktion:\n\n<ul>\n<li>Maschine A kostet in der Anschaffung 120 € und verursacht 9 € Betriebskosten pro Stunde.</li>\n<li>Maschine B kostet in der Anschaffung 220 € und verursacht 4 € Betriebskosten pro Stunde.</li>\n</ul>",
+    "einleitung": "Ein Betrieb vergleicht zwei Maschinen für eine geplante Produktion:\n\n<ul>\n<li>Maschine A kostet in der Anschaffung 1 200 € und verursacht Betriebskosten von 9 € pro Stunde.</li>\n<li>Maschine B kostet in der Anschaffung 2 200 € und verursacht Betriebskosten von 4 € pro Stunde.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_A(t)$, die die Gesamtkosten von Maschine A in Euro in Abhängigkeit von der Nutzungsdauer $t$ in Betriebsstunden angibt.",
       "Bestimme die Gleichung der Funktion $K_B(t)$, die die Gesamtkosten von Maschine B in Euro in Abhängigkeit von der Nutzungsdauer $t$ in Betriebsstunden angibt.",
       "Bestimme die Nutzungsdauer, bei der beide Maschinen gleich hohe Gesamtkosten haben.",
-      "Die Maschine soll 30 Stunden laufen. Entscheide, welche Maschine kostengünstiger ist."
+      "Die Maschine soll insgesamt 300 Stunden laufen. Entscheide, welche Maschine günstiger ist."
     ],
     "antworten": [
-      "$ K_A(t) = ${1:NUMERICAL:=9,00:0,01}$ \\cdot t + ${1:NUMERICAL:=120,00:0,01}",
-      "$ K_B(t) = ${1:NUMERICAL:=4,00:0,01}$ \\cdot t + ${1:NUMERICAL:=220,00:0,01}",
-      "$ t = ${1:NUMERICAL:=20,00:0,01}",
+      "$ K_A(t) = ${1:NUMERICAL:=9,00:0,01}$ \\cdot t + ${1:NUMERICAL:=1200,00:0,01}",
+      "$ K_B(t) = ${1:NUMERICAL:=4,00:0,01}$ \\cdot t + ${1:NUMERICAL:=2200,00:0,01}",
+      "$ t = ${1:NUMERICAL:=200,00:0,01}",
       "{1:MC:~Maschine A~=Maschine B}"
     ]
   },
   {
-    "einleitung": "Zwei Fahrradverleihe bieten Preise für Ausflüge an:\n\n<ul>\n<li>RadPunkt verlangt 4 € Servicepauschale und 6 € pro Stunde.</li>\n<li>BikeHafen verlangt 12 € Servicepauschale und 4 € pro Stunde.</li>\n</ul>",
+    "einleitung": "Zwei Fahrradverleihe berechnen ihre Preise unterschiedlich:\n\n<ul>\n<li>RadPunkt verlangt 4 € Servicepauschale und 6 € pro Stunde.</li>\n<li>BikeHafen verlangt 12 € Servicepauschale und 4 € pro Stunde.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_R(t)$, die die Ausleihkosten bei RadPunkt in Euro in Abhängigkeit von der Ausleihdauer $t$ in Stunden angibt.",
       "Bestimme die Gleichung der Funktion $K_B(t)$, die die Ausleihkosten bei BikeHafen in Euro in Abhängigkeit von der Ausleihdauer $t$ in Stunden angibt.",
@@ -45,10 +45,10 @@
     ]
   },
   {
-    "einleitung": "Zwei Energieversorger bieten Tarife für Privathaushalte an:\n\n<ul>\n<li>GrünStrom verlangt 6 € Grundpreis pro Monat und 36 Cent pro kWh.</li>\n<li>Bei StadtEnergie ist der monatliche Grundpreis um 12 € höher als bei GrünStrom, der Arbeitspreis dafür um 6 Cent niedriger.</li>\n</ul>",
+    "einleitung": "Zwei Energieversorger bieten Tarife für Privathaushalte an:\n\n<ul>\n<li>GrünStrom verlangt einen Grundpreis von 6 € pro Monat und einen Arbeitspreis von 36 Cent pro kWh.</li>\n<li>Bei StadtEnergie ist der monatliche Grundpreis um 12 € höher als bei GrünStrom, der Arbeitspreis dafür um 6 Cent niedriger.</li>\n</ul>",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K_G(x)$, die die monatlichen Stromkosten bei GrünStrom in Euro in Abhängigkeit von dem monatlichen Stromverbrauch $x$ in Kilowattstunden angibt.",
-      "Bestimme die Gleichung der Funktion $K_S(x)$, die die monatlichen Stromkosten bei StadtEnergie in Euro in Abhängigkeit von dem monatlichen Stromverbrauch $x$ in Kilowattstunden angibt.",
+      "Bestimme die Gleichung der Funktion $K_G(x)$, die die monatlichen Stromkosten bei GrünStrom in Euro in Abhängigkeit vom monatlichen Stromverbrauch $x$ in Kilowattstunden angibt.",
+      "Bestimme die Gleichung der Funktion $K_S(x)$, die die monatlichen Stromkosten bei StadtEnergie in Euro in Abhängigkeit vom monatlichen Stromverbrauch $x$ in Kilowattstunden angibt.",
       "Bestimme den Stromverbrauch, bei dem beide Tarife gleich hohe monatliche Kosten verursachen.",
       "Ein Haushalt verbraucht monatlich 300 kWh. Entscheide, welcher Tarif günstiger ist."
     ],
@@ -60,11 +60,11 @@
     ]
   },
   {
-    "einleitung": "Zwei Copyshops bieten Tarife für Farbkopien an:\n\n<ul>\n<li>Copy Schnell verlangt 2 € Auftragspauschale und 0,18 € pro Farbkopie.</li>\n<li>Copy Groß verlangt 10 € Auftragspauschale und 0,1 € pro Farbkopie.</li>\n</ul>",
+    "einleitung": "Zwei Copyshops bieten Tarife für Farbkopien an:\n\n<ul>\n<li>Copy Schnell verlangt 2 € Auftragspauschale und 0,18 € pro Farbkopie.</li>\n<li>Copy Groß verlangt 10 € Auftragspauschale und 0,10 € pro Farbkopie.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_S(x)$, die die Kopierkosten bei Copy Schnell in Euro in Abhängigkeit von der Anzahl $x$ angefertigter Farbkopien angibt.",
       "Bestimme die Gleichung der Funktion $K_G(x)$, die die Kopierkosten bei Copy Groß in Euro in Abhängigkeit von der Anzahl $x$ angefertigter Farbkopien angibt.",
-      "Bestimme die Kopienzahl, bei der beide Copyshops gleich teuer sind.",
+      "Bestimme die Anzahl der Kopien, bei der beide Copyshops gleich teuer sind.",
       "Ein Auftrag umfasst 150 Farbkopien. Entscheide, welcher Copyshop günstiger ist."
     ],
     "antworten": [
@@ -75,12 +75,12 @@
     ]
   },
   {
-    "einleitung": "Zwei Lieferdienste bieten Mitgliedschaften für Essensbestellungen an:\n\n<ul>\n<li>MealBasic verlangt 4 € Monatsgebühr und 3 € Lieferkosten pro Bestellung.</li>\n<li>Die Monatsgebühr bei MealPlus ist um 14 € höher als bei MealBasic, pro Bestellung fallen dafür 2 € weniger an.</li>\n</ul>",
+    "einleitung": "Zwei Lieferdienste bieten Mitgliedschaften für Essensbestellungen an:\n\n<ul>\n<li>MealBasic verlangt 4 € Monatsgebühr und 3 € Lieferkosten pro Bestellung.</li>\n<li>Bei MealPlus ist die Monatsgebühr um 14 € höher als bei MealBasic, die Lieferkosten pro Bestellung sind dafür um 2 € niedriger.</li>\n</ul>",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K_B(x)$, die die monatlichen Kosten bei MealBasic in Euro in Abhängigkeit von der Anzahl $x$ Bestellungen pro Monat angibt.",
-      "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Kosten bei MealPlus in Euro in Abhängigkeit von der Anzahl $x$ Bestellungen pro Monat angibt.",
-      "Bestimme die Bestellanzahl, bei der beide Lieferdienstmodelle gleich teuer sind.",
-      "In einem Monat werden 10 Bestellungen aufgegeben. Entscheide, welches Modell günstiger ist."
+      "Bestimme die Gleichung der Funktion $K_B(x)$, die die monatlichen Kosten bei MealBasic in Euro in Abhängigkeit von der Anzahl $x$ der Bestellungen pro Monat angibt.",
+      "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Kosten bei MealPlus in Euro in Abhängigkeit von der Anzahl $x$ der Bestellungen pro Monat angibt.",
+      "Bestimme die Anzahl der Bestellungen, bei der beide Mitgliedschaften gleich teuer sind.",
+      "In einem Monat werden 10 Bestellungen aufgegeben. Entscheide, welche Mitgliedschaft günstiger ist."
     ],
     "antworten": [
       "$ K_B(x) = ${1:NUMERICAL:=3,00:0,01}$ \\cdot x + ${1:NUMERICAL:=4,00:0,01}",
@@ -90,7 +90,7 @@
     ]
   },
   {
-    "einleitung": "Zwei Umzugsunternehmen geben Angebote für einen Transport ab:\n\n<ul>\n<li>MoveDirekt verlangt 60 € Bereitstellungspauschale und 2,2 € pro Kilometer.</li>\n<li>Bei StadtUmzug ist die Bereitstellungspauschale um 80 € höher als bei MoveDirekt, der Kilometerpreis dafür um 0,8 € niedriger.</li>\n</ul>",
+    "einleitung": "Zwei Umzugsunternehmen geben Angebote für einen Transport ab:\n\n<ul>\n<li>MoveDirekt verlangt 60 € Bereitstellungspauschale und 2,20 € pro Kilometer.</li>\n<li>Bei StadtUmzug ist die Bereitstellungspauschale um 80 € höher als bei MoveDirekt, der Kilometerpreis dafür um 0,80 € niedriger.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_M(x)$, die die Umzugskosten bei MoveDirekt in Euro in Abhängigkeit von der Transportstrecke $x$ in Kilometern angibt.",
       "Bestimme die Gleichung der Funktion $K_S(x)$, die die Umzugskosten bei StadtUmzug in Euro in Abhängigkeit von der Transportstrecke $x$ in Kilometern angibt.",
@@ -105,22 +105,22 @@
     ]
   },
   {
-    "einleitung": "Zwei Schwimmbadpumpen können ein Becken mit Wasser füllen:\n\n<ul>\n<li>Pumpe A ist bereits mit 20 m³ Vorfüllung verbunden und fördert 8 m³ pro Stunde.</li>\n<li>Pumpe B startet bei 0 m³ Vorfüllung und fördert 12 m³ pro Stunde.</li>\n</ul>",
+    "einleitung": "Zwei Becken werden gleichzeitig mit Wasser gefüllt, jedes mit einer eigenen Pumpe:\n\n<ul>\n<li>Becken A enthält zu Beginn bereits 20 m³ Wasser, seine Pumpe fördert 8 m³ pro Stunde.</li>\n<li>Becken B ist zu Beginn leer, seine Pumpe fördert 12 m³ pro Stunde.</li>\n</ul>",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $W_A(t)$, die das erreichte Wasservolumen mit Pumpe A in Kubikmetern in Abhängigkeit von der Füllzeit $t$ in Stunden angibt.",
-      "Bestimme die Gleichung der Funktion $W_B(t)$, die das erreichte Wasservolumen mit Pumpe B in Kubikmetern in Abhängigkeit von der Füllzeit $t$ in Stunden angibt.",
-      "Bestimme die Füllzeit, nach der beide Pumpenmodelle dasselbe Wasservolumen ergeben.",
-      "Das Becken soll nach 3 Stunden möglichst viel Wasser enthalten. Entscheide, welche Pumpe vorteilhafter ist."
+      "Bestimme die Gleichung der Funktion $W_A(t)$, die das Wasservolumen in Becken A in Kubikmetern in Abhängigkeit von der Füllzeit $t$ in Stunden angibt.",
+      "Bestimme die Gleichung der Funktion $W_B(t)$, die das Wasservolumen in Becken B in Kubikmetern in Abhängigkeit von der Füllzeit $t$ in Stunden angibt.",
+      "Bestimme die Zeit, nach der beide Becken gleich viel Wasser enthalten.",
+      "Entscheide, welches Becken nach 3 Stunden mehr Wasser enthält."
     ],
     "antworten": [
       "$ W_A(t) = ${1:NUMERICAL:=8,00:0,01}$ \\cdot t + ${1:NUMERICAL:=20,00:0,01}",
       "$ W_B(t) = ${1:NUMERICAL:=12,00:0,01}$ \\cdot t + ${1:NUMERICAL:=0,00:0,01}",
       "$ t = ${1:NUMERICAL:=5,00:0,01}",
-      "{1:MC:~Pumpe A~=Pumpe B}"
+      "{1:MC:~Becken A~=Becken B}"
     ]
   },
   {
-    "einleitung": "Zwei Parkhäuser in der Innenstadt verwenden unterschiedliche Preisstrukturen:\n\n<ul>\n<li>Parkhaus Mitte berechnet 2 € beim Einfahren und 3 € pro Stunde.</li>\n<li>Parkhaus Galerie berechnet 8 € beim Einfahren und 2 € pro Stunde.</li>\n</ul>",
+    "einleitung": "Zwei Parkhäuser in der Innenstadt berechnen ihre Gebühren unterschiedlich:\n\n<ul>\n<li>Parkhaus Mitte berechnet 2 € beim Einfahren und 3 € pro Stunde.</li>\n<li>Parkhaus Galerie berechnet 8 € beim Einfahren und 2 € pro Stunde.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_M(t)$, die die Parkkosten im Parkhaus Mitte in Euro in Abhängigkeit von der Parkdauer $t$ in Stunden angibt.",
       "Bestimme die Gleichung der Funktion $K_G(t)$, die die Parkkosten im Parkhaus Galerie in Euro in Abhängigkeit von der Parkdauer $t$ in Stunden angibt.",
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "einleitung": "Zwei Nachhilfeangebote unterscheiden sich bei Anfahrt und Stundenpreis:\n\n<ul>\n<li>LernMobil verlangt 10 € Anfahrtspauschale und 28 € pro Unterrichtsstunde.</li>\n<li>LernStudio verlangt 40 € Anfahrtspauschale und 22 € pro Unterrichtsstunde.</li>\n</ul>",
+    "einleitung": "Zwei Nachhilfeangebote unterscheiden sich bei der Grundgebühr und beim Stundenpreis:\n\n<ul>\n<li>LernMobil verlangt 10 € Anfahrtspauschale und 28 € pro Unterrichtsstunde.</li>\n<li>LernStudio verlangt eine einmalige Anmeldegebühr von 40 € und 22 € pro Unterrichtsstunde.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_M(t)$, die die Kosten bei LernMobil in Euro in Abhängigkeit von der Unterrichtszeit $t$ in Stunden angibt.",
       "Bestimme die Gleichung der Funktion $K_S(t)$, die die Kosten bei LernStudio in Euro in Abhängigkeit von der Unterrichtszeit $t$ in Stunden angibt.",
@@ -150,12 +150,12 @@
     ]
   },
   {
-    "einleitung": "Für regelmäßige Bahnfahrten werden zwei Ticketmodelle betrachtet:\n\n<ul>\n<li>Einzelticket-Modell: keine Monatsgebühr und 4 € pro Fahrt.</li>\n<li>Pendlerkarte: 50 € Monatsgebühr, dafür kostet jede Fahrt 2,5 € weniger als im Einzelticket-Modell.</li>\n</ul>",
+    "einleitung": "Für regelmäßige Bahnfahrten werden zwei Ticketmodelle betrachtet:\n\n<ul>\n<li>Einzeltickets: keine Grundgebühr, jede Fahrt kostet 4 €.</li>\n<li>Pendlerkarte: 50 € Monatsgebühr, dafür kostet jede Fahrt 2,50 € weniger als mit Einzelticket.</li>\n</ul>",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K_E(x)$, die die monatlichen Kosten beim Einzelticket-Modell in Euro in Abhängigkeit von der Anzahl $x$ Fahrten pro Monat angibt.",
-      "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Kosten mit Pendlerkarte in Euro in Abhängigkeit von der Anzahl $x$ Fahrten pro Monat angibt.",
-      "Bestimme die Fahrtenzahl, bei der beide Ticketmodelle gleich teuer sind.",
-      "Eine Person fährt monatlich 12 Fahrten. Entscheide, welches Ticketmodell günstiger ist."
+      "Bestimme die Gleichung der Funktion $K_E(x)$, die die monatlichen Kosten mit Einzeltickets in Euro in Abhängigkeit von der Anzahl $x$ der Fahrten pro Monat angibt.",
+      "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Kosten mit Pendlerkarte in Euro in Abhängigkeit von der Anzahl $x$ der Fahrten pro Monat angibt.",
+      "Bestimme die Anzahl der Fahrten, bei der beide Ticketmodelle gleich teuer sind.",
+      "Eine Person unternimmt monatlich 12 Fahrten. Entscheide, welches Ticketmodell günstiger ist."
     ],
     "antworten": [
       "$ K_E(x) = ${1:NUMERICAL:=4,00:0,01}$ \\cdot x + ${1:NUMERICAL:=0,00:0,01}",
@@ -180,11 +180,11 @@
     ]
   },
   {
-    "einleitung": "Zwei Fitnessstudios bieten Monatsmodelle für Kurse an:\n\n<ul>\n<li>FitActive verlangt 20 € Monatsbeitrag und 5 € pro Kursbesuch.</li>\n<li>Der Monatsbeitrag bei SportPlus ist um 20 € höher als bei FitActive, ein Kursbesuch kostet dafür 2,5 € weniger.</li>\n</ul>",
+    "einleitung": "Zwei Fitnessstudios rechnen Kursbesuche unterschiedlich ab:\n\n<ul>\n<li>FitActive verlangt 20 € Monatsbeitrag und 5 € pro Kursbesuch.</li>\n<li>Der Monatsbeitrag bei SportPlus ist um 20 € höher als bei FitActive, ein Kursbesuch kostet dafür 2,50 € weniger.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_F(x)$, die die monatlichen Kosten bei FitActive in Euro in Abhängigkeit von der Anzahl $x$ besuchter Kurse pro Monat angibt.",
       "Bestimme die Gleichung der Funktion $K_S(x)$, die die monatlichen Kosten bei SportPlus in Euro in Abhängigkeit von der Anzahl $x$ besuchter Kurse pro Monat angibt.",
-      "Bestimme die Kursanzahl, bei der beide Studios gleich teuer sind.",
+      "Bestimme die Anzahl der Kursbesuche, bei der beide Studios gleich teuer sind.",
       "Eine Person besucht monatlich 12 Kurse. Entscheide, welches Studio günstiger ist."
     ],
     "antworten": [
@@ -195,12 +195,12 @@
     ]
   },
   {
-    "einleitung": "Zwei Softwarelizenzen werden für ein Team verglichen:\n\n<ul>\n<li>Team Basic kostet 20 € Grundgebühr und 14 € pro Nutzerlizenz.</li>\n<li>Bei Team Pro ist die Grundgebühr um 50 € höher als bei Team Basic, jede Nutzerlizenz kostet dafür 5 € weniger.</li>\n</ul>",
+    "einleitung": "Für ein Team werden zwei Lizenzmodelle einer Software verglichen:\n\n<ul>\n<li>Team Basic kostet monatlich 20 € Grundgebühr und 14 € pro Nutzerlizenz.</li>\n<li>Bei Team Pro ist die monatliche Grundgebühr um 50 € höher als bei Team Basic, jede Nutzerlizenz kostet dafür 5 € weniger.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_B(x)$, die die monatlichen Lizenzkosten für Team Basic in Euro in Abhängigkeit von der Anzahl $x$ benötigter Nutzerlizenzen angibt.",
       "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Lizenzkosten für Team Pro in Euro in Abhängigkeit von der Anzahl $x$ benötigter Nutzerlizenzen angibt.",
-      "Bestimme die Nutzerzahl, bei der beide Softwarelizenzen gleich teuer sind.",
-      "Das Team benötigt 15 Lizenzen. Entscheide, welche Lizenz günstiger ist."
+      "Bestimme die Anzahl der Nutzerlizenzen, bei der beide Lizenzmodelle gleich teuer sind.",
+      "Das Team benötigt 15 Lizenzen. Entscheide, welches Lizenzmodell günstiger ist."
     ],
     "antworten": [
       "$ K_B(x) = ${1:NUMERICAL:=14,00:0,01}$ \\cdot x + ${1:NUMERICAL:=20,00:0,01}",
@@ -210,7 +210,7 @@
     ]
   },
   {
-    "einleitung": "Für einen Tagesausflug werden zwei Mietwagenangebote verglichen:\n\n<ul>\n<li>CityCar verlangt 35 € Tagespauschale und 0,45 € pro gefahrenem Kilometer.</li>\n<li>Bei TourMobil ist die Tagespauschale um 20 € höher als bei CityCar, der Kilometerpreis dafür um 0,2 € niedriger.</li>\n</ul>",
+    "einleitung": "Für einen Tagesausflug werden zwei Mietwagenangebote verglichen:\n\n<ul>\n<li>CityCar verlangt 35 € Tagespauschale und 0,45 € pro gefahrenem Kilometer.</li>\n<li>Bei TourMobil ist die Tagespauschale um 20 € höher als bei CityCar, der Kilometerpreis dafür um 0,20 € niedriger.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_C(x)$, die die Mietkosten bei CityCar in Euro in Abhängigkeit von der gefahrenen Strecke $x$ in Kilometern angibt.",
       "Bestimme die Gleichung der Funktion $K_T(x)$, die die Mietkosten bei TourMobil in Euro in Abhängigkeit von der gefahrenen Strecke $x$ in Kilometern angibt.",
@@ -240,7 +240,7 @@
     ]
   },
   {
-    "einleitung": "Zwei Mobilfunkanbieter werben mit unterschiedlichen Datentarifen:\n\n<ul>\n<li>Connect S kostet 8 € Grundgebühr und 4 € pro Gigabyte.</li>\n<li>Bei Connect L ist die Grundgebühr um 20 € höher als bei Connect S, jedes Gigabyte kostet dafür 2,5 € weniger.</li>\n</ul>",
+    "einleitung": "Ein Mobilfunkanbieter bietet zwei Datentarife an:\n\n<ul>\n<li>Connect S kostet 8 € Grundgebühr und 4 € pro Gigabyte.</li>\n<li>Bei Connect L ist die Grundgebühr um 20 € höher als bei Connect S, jedes Gigabyte kostet dafür 2,50 € weniger.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_S(x)$, die die monatlichen Kosten bei Connect S in Euro in Abhängigkeit von der Datenmenge $x$ in Gigabyte angibt.",
       "Bestimme die Gleichung der Funktion $K_L(x)$, die die monatlichen Kosten bei Connect L in Euro in Abhängigkeit von der Datenmenge $x$ in Gigabyte angibt.",
@@ -255,12 +255,12 @@
     ]
   },
   {
-    "einleitung": "Zwei Cloudspeicher-Anbieter rechnen Speicherplatz unterschiedlich ab:\n\n<ul>\n<li>CloudStart verlangt 4 € Grundpreis und 5 € pro 100 GB Speicherplatz.</li>\n<li>CloudPro verlangt 28 € Grundpreis und 2 € pro 100 GB Speicherplatz.</li>\n</ul>",
+    "einleitung": "Zwei Cloudspeicher-Anbieter rechnen Speicherplatz unterschiedlich ab. Gebucht wird in Blöcken zu je 100 GB:\n\n<ul>\n<li>CloudStart verlangt 4 € Grundpreis im Monat und 5 € pro Block.</li>\n<li>CloudPro verlangt 28 € Grundpreis im Monat und 2 € pro Block.</li>\n</ul>",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K_S(x)$, die die monatlichen Kosten bei CloudStart in Euro in Abhängigkeit von dem gebuchten Speicherplatz $x$ in Blöcken zu je 100 GB angibt.",
-      "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Kosten bei CloudPro in Euro in Abhängigkeit von dem gebuchten Speicherplatz $x$ in Blöcken zu je 100 GB angibt.",
-      "Bestimme die Speichermenge, bei der beide Cloudtarife gleich teuer sind.",
-      "Ein Softwareprojekt belegt 12 Blöcke à 100 GB. Entscheide, welcher Cloudtarif günstiger ist."
+      "Bestimme die Gleichung der Funktion $K_S(x)$, die die monatlichen Kosten bei CloudStart in Euro in Abhängigkeit von der Anzahl $x$ gebuchter Blöcke angibt.",
+      "Bestimme die Gleichung der Funktion $K_P(x)$, die die monatlichen Kosten bei CloudPro in Euro in Abhängigkeit von der Anzahl $x$ gebuchter Blöcke angibt.",
+      "Bestimme die Anzahl der Blöcke, bei der beide Cloudtarife gleich teuer sind.",
+      "Ein Softwareprojekt benötigt 1 200 GB Speicherplatz. Entscheide, welcher Cloudtarif günstiger ist."
     ],
     "antworten": [
       "$ K_S(x) = ${1:NUMERICAL:=5,00:0,01}$ \\cdot x + ${1:NUMERICAL:=4,00:0,01}",
@@ -270,12 +270,12 @@
     ]
   },
   {
-    "einleitung": "Zwei Druckereien erstellen Flyer für eine Schulveranstaltung:\n\n<ul>\n<li>DruckExpress berechnet 20 € Einrichtungspauschale und 6 € pro 100 Flyer.</li>\n<li>PrintProfi berechnet 80 € Einrichtungspauschale und 3 € pro 100 Flyer.</li>\n</ul>",
+    "einleitung": "Für eine Schulveranstaltung holt eine Schule bei zwei Druckereien Angebote für Flyer ein. Gedruckt wird in Packungen zu je 100 Stück:\n\n<ul>\n<li>DruckExpress berechnet 20 € Einrichtungspauschale und 6 € pro Packung.</li>\n<li>PrintProfi berechnet 80 € Einrichtungspauschale und 3 € pro Packung.</li>\n</ul>",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $K_D(x)$, die die Druckkosten bei DruckExpress in Euro in Abhängigkeit von der Bestellmenge $x$ in Einheiten zu je 100 Flyern angibt.",
-      "Bestimme die Gleichung der Funktion $K_P(x)$, die die Druckkosten bei PrintProfi in Euro in Abhängigkeit von der Bestellmenge $x$ in Einheiten zu je 100 Flyern angibt.",
-      "Bestimme die Bestellmenge, bei der beide Druckereien gleich teuer sind.",
-      "Die Schule bestellt 30 Hunderterpakete. Entscheide, welche Druckerei günstiger ist."
+      "Bestimme die Gleichung der Funktion $K_D(x)$, die die Druckkosten bei DruckExpress in Euro in Abhängigkeit von der Anzahl $x$ bestellter Packungen angibt.",
+      "Bestimme die Gleichung der Funktion $K_P(x)$, die die Druckkosten bei PrintProfi in Euro in Abhängigkeit von der Anzahl $x$ bestellter Packungen angibt.",
+      "Bestimme die Anzahl der Packungen, bei der beide Druckereien gleich teuer sind.",
+      "Die Schule bestellt 3 000 Flyer. Entscheide, welche Druckerei günstiger ist."
     ],
     "antworten": [
       "$ K_D(x) = ${1:NUMERICAL:=6,00:0,01}$ \\cdot x + ${1:NUMERICAL:=20,00:0,01}",
@@ -285,12 +285,12 @@
     ]
   },
   {
-    "einleitung": "Zwei Wartungsverträge für eine Heizungsanlage werden verglichen:\n\n<ul>\n<li>Vertrag Standard kostet 30 € Grundpauschale und 55 € pro Einsatzstunde.</li>\n<li>Beim Vertrag Komfort ist die Grundpauschale um 80 € höher als beim Vertrag Standard, jede Einsatzstunde kostet dafür 20 € weniger.</li>\n</ul>",
+    "einleitung": "Zwei Wartungsverträge für eine Heizungsanlage werden verglichen:\n\n<ul>\n<li>Der Vertrag Standard kostet eine jährliche Grundpauschale von 30 € und 55 € pro Einsatzstunde.</li>\n<li>Beim Vertrag Komfort ist die Grundpauschale um 80 € höher als beim Vertrag Standard, jede Einsatzstunde kostet dafür 20 € weniger.</li>\n</ul>",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K_S(t)$, die die jährlichen Wartungskosten im Vertrag Standard in Euro in Abhängigkeit von der Einsatzzeit $t$ in Stunden pro Jahr angibt.",
       "Bestimme die Gleichung der Funktion $K_K(t)$, die die jährlichen Wartungskosten im Vertrag Komfort in Euro in Abhängigkeit von der Einsatzzeit $t$ in Stunden pro Jahr angibt.",
       "Bestimme die Einsatzzeit, bei der beide Wartungsverträge gleich teuer sind.",
-      "Im Jahr werden 2 Stunden Einsatzzeit erwartet. Entscheide, welcher Vertrag günstiger ist."
+      "Erwartet wird eine Einsatzzeit von 2 Stunden im Jahr. Entscheide, welcher Vertrag günstiger ist."
     ],
     "antworten": [
       "$ K_S(t) = ${1:NUMERICAL:=55,00:0,01}$ \\cdot t + ${1:NUMERICAL:=30,00:0,01}",

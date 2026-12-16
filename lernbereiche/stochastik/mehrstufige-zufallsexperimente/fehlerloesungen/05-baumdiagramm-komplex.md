@@ -46,4 +46,4 @@ b) $0{,}45$: 45 % der Klavierschüler besitzen ein eigenes Instrument.
 
 c) $0{,}18+0{,}21=0{,}39$, also 39 % aller Befragten.
 
-**Ohne Rechnung erkennbar:** Laut Text lernen 18 % aller Befragten Klavier und besitzen ein eigenes Instrument. Genau dieser Anteil muss am Pfadende von K → B stehen. Im fehlerhaften Baum steht dort $0{,}072$, also nur 7,2 %. Auch die Kontrolle „Summe der Pfadenden gleich 1“ deckt den Fehler nicht auf, deshalb lohnt der Abgleich mit dem Text.
+**Abgleich mit dem Text:** Laut Text lernen 18 % aller Befragten Klavier und besitzen ein eigenes Instrument. Genau dieser Anteil muss am Pfadende von K → B stehen. Im fehlerhaften Baum steht dort $0{,}072$, also nur 7,2 %. Auch die Kontrolle „Summe der Pfadenden gleich 1“ deckt den Fehler nicht auf, deshalb lohnt der Abgleich mit dem Text.

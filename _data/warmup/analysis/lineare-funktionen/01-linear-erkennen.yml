@@ -1,0 +1,101 @@
+# Warm-Up zu Check 01 „Lineare Zusammenhänge erkennen“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__01
+abschluss: '<p>Im Training entscheidest du bei zwei Wertetabellen und zwei Sachsituationen, ob der Zusammenhang linear ist. Prüfe in der Tabelle zuerst die Schritte in $x$. In der Sachsituation fragst du: Kommt je Einheit ein fester Betrag dazu oder geht ab?</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Gleiche Schritte, gleiche Änderung'
+    text: '<p>Zwei Vorgänge, Stunde für Stunde beobachtet:</p><p><strong>A:</strong> Eine Kerze ist 20 cm hoch und brennt jede Stunde gleichmäßig ab.<br><strong>B:</strong> Ein Algenteppich auf einem Teich verdoppelt jede Stunde seine Fläche.</p><table class="cw-table"><tr><td>$t$ in h</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr><tr><td>A in cm</td><td>$20$</td><td>$18$</td><td>$16$</td><td>$14$</td><td>$12$</td></tr><tr><td>B in m²</td><td>$1$</td><td>$2$</td><td>$4$</td><td>$8$</td><td>$16$</td></tr></table>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '20-2*x', name: 'A: Kerze' }
+        - { term: '2^x', name: 'B: Algen' }
+      xMin: 0
+      xMax: 4.5
+      yMin: 0
+      yMax: 22
+      xSchritt: 1
+      ySchritt: 2
+      xAchse: 't in h'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Änderungen zeigen'
+        text: '<p><strong>A:</strong> von Stunde zu Stunde immer $-2$.<br><strong>B:</strong> von Stunde zu Stunde $+1$, $+2$, $+4$, $+8$.</p><p>Bei A bewirkt jeder Schritt in $t$ dieselbe Änderung. Ein solcher Zusammenhang heißt <strong>linear</strong>. Bei B wird die Änderung immer größer.</p>'
+      - typ: auswahl
+        frage: 'Schau dir die beiden Graphen an. Woran erkennst du den linearen Zusammenhang A?'
+        optionen:
+          - 'Sein Graph ist eine Gerade.'
+          - 'Seine Werte werden immer größer.'
+          - 'Sein Graph beginnt im Ursprung.'
+        korrekt: 0
+        hinweis: 'Die Werte von A werden kleiner, und keiner der beiden Graphen beginnt im Ursprung. Achte auf die Form.'
+        danach: '<p><strong>Merke:</strong> Ein Zusammenhang ist linear, wenn gleiche Schritte in $x$ immer dieselbe Änderung von $y$ bewirken. Sein Graph ist eine Gerade. Auch eine gleichmäßige Abnahme ist linear.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Wertetabellen prüfen'
+    text: '<p>Gehören die Tabellen zu linearen Funktionen?</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>a)</strong><table class="cw-table"><tr><td>$x$</td><td>$0$</td><td>$2$</td><td>$4$</td><td>$6$</td><td>$8$</td></tr><tr><td>$f(x)$</td><td>$5$</td><td>$8$</td><td>$11$</td><td>$14$</td><td>$17$</td></tr></table>'
+        knopf: 'Prüfen'
+        text: '<p>Die $x$-Werte wachsen jeweils um $2$, die Funktionswerte jeweils um $3$. Gleiche Schritte, gleiche Änderung: <strong>linear</strong>.</p>'
+      - typ: auswahl
+        frage: '<strong>b)</strong><table class="cw-table"><tr><td>$x$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$4$</td><td>$8$</td></tr><tr><td>$g(x)$</td><td>$1$</td><td>$4$</td><td>$7$</td><td>$10$</td><td>$13$</td></tr></table>Die Werte wachsen immer um $3$. Ist $g$ linear?'
+        optionen:
+          - 'nein, denn die Schritte in $x$ sind verschieden groß'
+          - 'ja, denn die Werte wachsen immer um $3$'
+          - 'ja, denn die Werte werden immer größer'
+        korrekt: 0
+        hinweis: 'Schau auf die erste Zeile: Von $2$ nach $4$ ist der Schritt doppelt so groß wie von $1$ nach $2$, die Änderung aber nicht.'
+        danach: '<p>Teile jede Änderung von $y$ durch den Schritt in $x$:</p>$$\frac{4-1}{1}=3\qquad \frac{10-7}{2}=1{,}5\qquad \frac{13-10}{4}=0{,}75$$<p>Der Quotient ist nicht immer gleich: <strong>nicht linear</strong>.</p>'
+
+  - phase: vormachen
+    titel: 'Sachsituationen prüfen'
+    text: '<p><strong>c)</strong> Ein Tank enthält 600 Liter Heizöl, täglich werden 12 Liter verbraucht: Tankinhalt in Abhängigkeit von der Zeit.</p><p><strong>d)</strong> Eine Bakterienkultur verdoppelt sich jede Stunde: Anzahl der Bakterien in Abhängigkeit von der Zeit.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Entscheiden'
+        text: '<p><strong>c)</strong> Jeden Tag geht derselbe Betrag ab, also <strong>linear</strong>. Der Startwert von 600 Litern ändert daran nichts.</p><p><strong>d)</strong> Aus 100 Bakterien werden 200, dann 400, dann 800. Der Zuwachs hängt vom aktuellen Wert ab, also <strong>nicht linear</strong>.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welche Art der Änderung?'
+    text: '<p>Ordne jeder Situation zu, wie sich die Größe ändert.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Situation'
+        titel_rechts: 'Art der Änderung'
+        paare:
+          - { links: 'Ein Taxi kostet 4 € Grundpreis und 2 € je Kilometer.', rechts: 'fester Betrag je Einheit' }
+          - { links: 'Ein Guthaben wächst jedes Jahr um 3 % Zinsen.', rechts: 'hängt vom aktuellen Wert ab' }
+          - { links: 'Flächeninhalt eines Quadrats je nach Seitenlänge', rechts: 'Seitenlänge wird quadriert' }
+          - { links: '120 € werden gleichmäßig auf alle Personen aufgeteilt.', rechts: 'Betrag wird aufgeteilt' }
+        danach: '<p>Nur das Taxi ist linear: je Kilometer kommen immer 2 € dazu.</p>'
+
+  - phase: mitmachen
+    titel: 'Ungleiche Schritte in $x$'
+    text: '<table class="cw-table"><tr><td>$x$</td><td>$1$</td><td>$3$</td><td>$4$</td><td>$7$</td></tr><tr><td>$h(x)$</td><td>$2$</td><td>$8$</td><td>$11$</td><td>$20$</td></tr></table>'
+    schritte:
+      - typ: eingabe
+        frage: 'Teile jede Änderung von $h(x)$ durch den Schritt in $x$.'
+        layout: zeile
+        felder:
+          - { label: '$\frac{8-2}{3-1}=$', loesung: 3, einheit: '$\quad\frac{11-8}{4-3}=$' }
+          - { loesung: 3, einheit: '$\quad\frac{20-11}{7-4}=$' }
+          - { loesung: 3 }
+        hinweis: 'Zum Beispiel $\frac{6}{2}=3$. Rechne die anderen beiden Brüche genauso.'
+      - typ: auswahl
+        frage: 'Gehört die Tabelle zu einer linearen Funktion?'
+        optionen:
+          - 'linear'
+          - 'nicht linear'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Ist der Quotient immer gleich, ist die Änderung je Einheit konstant.'
+        danach: '<p>Der Quotient ist immer $3$: Die Tabelle ist linear, obwohl die Werte in verschieden großen Schritten wachsen.</p>'

@@ -171,7 +171,7 @@ c) Beim Gleichgewichtspreis $p_G=120$ €: Dort schneiden sich die beiden Gerad
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-training="18" data-raum="0,7" data-titel="Aufgabe 5">
+<div data-ab-training="18" data-raum="0,8" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="18" markdown="1">
 Nachgefragte Menge: $-x+230=85 \Rightarrow x_N=145$. Angebotene Menge: $0{,}8x+45=85 \Rightarrow 0{,}8x=40 \Rightarrow x_A=50$.
 
@@ -186,7 +186,7 @@ b) $x_N-x_A=145-50=95$. Der Nachfrageüberschuss beträgt 95 ME.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-training="3" data-raum="0,7" data-titel="Aufgabe 6">
+<div data-ab-training="3" data-raum="0,8" data-titel="Aufgabe 6">
 <div class="ab-training-loesung" data-aufgabe="3" markdown="1">
 Nachgefragte Menge: $-0{,}4x+43=32 \Rightarrow -0{,}4x=-11 \Rightarrow x_N=27{,}5$. Angebotene Menge: $0{,}56x+8=32 \Rightarrow 0{,}56x=24 \Rightarrow x_A\approx 42{,}86$.
 

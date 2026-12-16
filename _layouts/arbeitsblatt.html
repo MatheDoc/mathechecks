@@ -23,8 +23,8 @@
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
     <link rel="stylesheet" href="{{ '/aufgaben/runtime/baum.css?v=20261214-pruef1' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261214-fehler2' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261215-histogramm4' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261216-tabelle' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261217-reihenfolge2' | relative_url }}"></script>
 </head>
 
 <body class="ab-ohne-loesungen"
@@ -32,7 +32,8 @@
     data-lernbereich="{{ check.Lernbereich }}"
     data-check-id="{{ check.check_id }}"
     data-sammlung="{{ check.Sammlung }}"
-    data-nummer="{{ check.Nummer }}">
+    data-nummer="{{ check.Nummer }}"
+    data-question-order="{{ check.questionOrder }}">
 
     <div class="ab-werkzeug">
         <label><input type="checkbox" id="ab-loesungen-schalter"> Lösungsblatt anzeigen und mitdrucken</label>

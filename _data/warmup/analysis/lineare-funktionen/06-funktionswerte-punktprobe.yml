@@ -1,0 +1,97 @@
+# Warm-Up zu Check 06 „Funktionswerte und Punktprobe“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__06
+abschluss: '<p>Im Training berechnest du einen Funktionswert, eine Stelle und machst eine Punktprobe. Lies genau, was gegeben ist: Bei $f(4)$ wird eingesetzt, bei $f(x)=4$ eine Gleichung gelöst.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Drei Fragen an eine Gerade'
+    text: '<p>Im Bild ist der Graph von $f(x)=0{,}5x+1$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.5*x+1', name: 'f(x)' }
+      xMin: -1
+      xMax: 8
+      yMin: -1
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: fw, x: 4, y: 3, label: '(4|3)', ax: 35, ay: 25, hilfslinie: true }
+        - { id: st, x: 6, y: 4, label: '(6|4)', ax: 35, ay: 25, hilfslinie: true }
+        - { id: p, x: 2, y: 3, label: 'P(2|3)', ax: -40, ay: -20 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Funktionswert $f(4)$'
+        text: '<p>Die <strong>Stelle</strong> $x=4$ ist gegeben, gesucht ist der Funktionswert. Du setzt ein:</p>$$f(4)=0{,}5\cdot 4+1=3$$'
+        zeige: { punkte: [fw] }
+      - typ: aufdecken
+        knopf: 'Stelle mit $f(x)=4$'
+        text: '<p>Jetzt ist der <strong>Funktionswert</strong> $4$ gegeben, gesucht ist die Stelle. Du löst eine Gleichung:</p>$$\begin{align*}0{,}5x+1&=4\quad|-1\\ 0{,}5x&=3\quad|:0{,}5\\ x&=6\end{align*}$$'
+        zeige: { punkte: [st] }
+      - typ: auswahl
+        frage: 'Schau dir den Punkt $P(2\mid 3)$ im Bild an. Wie liegt er zum Graphen?'
+        optionen:
+          - 'auf dem Graphen'
+          - 'oberhalb des Graphen'
+          - 'unterhalb des Graphen'
+        korrekt: 1
+        mischen: false
+        vorher: { punkte: [p] }
+        hinweis: 'Vergleiche den Punkt mit der Geraden an derselben Stelle $x=2$.'
+        danach: '<p>Rechnerisch ist das eine <strong>Punktprobe</strong>: $f(2)=2$, und die $y$-Koordinate $3$ ist größer. Also liegt $P$ oberhalb.</p><p><strong>Merke:</strong> Stelle gegeben → einsetzen. Funktionswert gegeben → Gleichung lösen. Punktprobe → $f(x_0)$ berechnen und mit $y_0$ vergleichen.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Alle drei Fragen gerechnet'
+    text: '<p>Gegeben ist $f(x)=-0{,}5x+4$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>a)</strong> Berechne $f(6)$.'
+        knopf: 'Einsetzen'
+        text: '$$f(6)=-0{,}5\cdot 6+4=1$$'
+      - typ: auswahl
+        frage: '<strong>b)</strong> Bestimme die Stelle $x$ mit $f(x)=7$. Welcher Ansatz passt?'
+        optionen:
+          - '$-0{,}5x+4=7$'
+          - '$f(7)=-0{,}5\cdot 7+4$'
+        korrekt: 0
+        hinweis: 'Gegeben ist der Funktionswert $7$, nicht die Stelle.'
+        danach: '$$\begin{align*}-0{,}5x+4&=7\quad|-4\\ -0{,}5x&=3\quad|:(-0{,}5)\\ x&=-6\end{align*}$$'
+      - typ: aufdecken
+        frage: '<strong>c)</strong> Wie liegt $P(2\mid 5)$ zum Graphen?'
+        knopf: 'Punktprobe'
+        text: '<p>Die $x$-Koordinate einsetzen, das Ergebnis mit der $y$-Koordinate vergleichen:</p>$$f(2)=-1+4=3$$<p>Wegen $5>3$ liegt $P$ <strong>oberhalb</strong> des Graphen.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Jetzt du'
+    text: '<p>Gegeben ist $f(x)=2{,}5x-4$.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Frage'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: 'Berechne $f(4)$.', rechts: '$2{,}5\cdot 4-4$ ausrechnen' }
+          - { links: 'Bestimme $x$ mit $f(x)=4$.', rechts: '$2{,}5x-4=4$ lösen' }
+          - { links: 'Wie liegt $P(4\mid 5)$ zum Graphen?', rechts: '$f(4)$ mit $5$ vergleichen' }
+        danach: '<p>Dieselbe Zahl $4$, drei verschiedene Rechnungen. Entscheidend ist, ob die Stelle oder der Funktionswert gegeben ist.</p>'
+      - typ: eingabe
+        frage: 'Bestimme die Stelle $x$ mit $f(x)=11$.'
+        felder:
+          - { label: '$x=$', loesung: 6 }
+        hinweis: 'Löse $2{,}5x-4=11$: erst $+4$, dann durch $2{,}5$ teilen.'
+      - typ: auswahl
+        frage: 'Wie liegt der Punkt $P(-2\mid -10)$ zum Graphen von $f$?'
+        optionen:
+          - 'auf dem Graphen'
+          - 'oberhalb des Graphen'
+          - 'unterhalb des Graphen'
+        korrekt: 2
+        mischen: false
+        hinweis: 'Es ist $f(-2)=-9$. Welche Zahl ist größer, $-10$ oder $-9$?'
+        danach: '<p>$f(-2)=-5-4=-9$ und $-10&lt;-9$: $P$ liegt unterhalb des Graphen.</p>'

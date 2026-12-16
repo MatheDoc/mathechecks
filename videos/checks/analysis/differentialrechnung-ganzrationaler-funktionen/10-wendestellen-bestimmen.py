@@ -19,10 +19,11 @@ def f1(x: float) -> float:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-1.5, 3.5, 1), y=(-3, 3, 1), x_zahlen=(-1, 2, 3), y_zahlen=(-2, -1, 1, 2))
+        achsen = self.achsen(x=(-1.5, 3.5, 1), y=(-3, 3, 1), x_zahlen=(2, 3), y_zahlen=(-2, -1, 1))
         graph = achsen.plot(f, x_range=[-1.09, 3.09], color=GRAPH, stroke_width=6)
         ort_w = achsen.c2p(1, 0)
-        self.add(self.buehne(), achsen)
+        eins = formel("1", groesse=32).move_to(achsen.c2p(0.72, -0.45))
+        self.add(self.buehne(), achsen, eins)
 
         self.einstieg(
             "Wie bestimmst du", "Wendepunkte?",

@@ -41,9 +41,9 @@
             "fehler": ["Ohne Zuordnung ist unklar, was berechnet werden soll", "Es wird nur nach der konkret gesuchten Größe aufgelöst", "Zahlen haben unterschiedliche Bedeutung und Einheit"]
         },
         {
-            "frage": "Das Ergebnis einer Laufzeitberechnung lautet \\(n \\approx 8{,}4\\). Wie ist das zu interpretieren?",
-            "antworten": ["Der Zielbetrag wird im Laufe des 9. Jahres erreicht", "Der Zielbetrag wird nie erreicht", "Man muss auf 8 abrunden, nach 8 Jahren ist das Ziel erreicht", "Das Ergebnis ist falsch, \\(n\\) muss ganzzahlig sein"],
-            "fehler": ["Das Ergebnis zeigt, dass das Ziel erreicht wird", "Nach 8 Jahren ist der Betrag noch nicht ganz erreicht", "Nicht-ganzzahlige Laufzeiten sind rechnerisch sinnvoll und werden so angegeben"]
+            "frage": "Die Rechnung für die Laufzeit liefert \\(n=\\log_{1{,}04}(1{,}39)\\approx 8{,}3962\\). Wie lautet der Antwortsatz?",
+            "antworten": ["Die Laufzeit beträgt etwa 8,40 Jahre.", "Die Laufzeit beträgt 8 Jahre.", "Die Laufzeit beträgt 9 Jahre.", "Das Ergebnis ist falsch, \\(n\\) muss ganzzahlig sein."],
+            "fehler": ["Abgerundet statt auf zwei Nachkommastellen gerundet", "Aufgerundet statt auf zwei Nachkommastellen gerundet", "Nicht ganzzahlige Laufzeiten sind sinnvoll und werden als Kommazahl angegeben"]
         },
         {
             "frage": "Ein Ergebnis für den Zinssatz lautet \\(q = 1{,}0333\\). Wie lautet der Antwortsatz?",

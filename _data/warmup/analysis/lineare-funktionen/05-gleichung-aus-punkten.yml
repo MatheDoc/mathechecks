@@ -1,0 +1,90 @@
+# Warm-Up zu Check 05 „Gleichung aus zwei Punkten“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__05
+abschluss: '<p>Im Training bestimmst du die Gleichung aus zwei Punkten, manchmal aus einem Punkt und der Steigung. Zuerst $m=\frac{y_2-y_1}{x_2-x_1}$ mit gleicher Reihenfolge oben und unten, dann einen Punkt in $y=mx+b$ einsetzen.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Zwei Punkte legen die Gerade fest'
+    text: '<p>Die Punkte $P_1(1\mid 3)$ und $P_2(4\mid 9)$ liegen auf einer Geraden. Durch zwei Punkte geht genau eine Gerade.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x+1', name: 'f(x)' }
+      xMin: -1
+      xMax: 6
+      yMin: -1
+      yMax: 11
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: p1, x: 1, y: 3, label: 'P₁(1|3)', ax: 40, ay: 20, sichtbar: true }
+        - { id: p2, x: 4, y: 9, label: 'P₂(4|9)', ax: -45, ay: -15, sichtbar: true }
+        - { id: sy, x: 0, y: 1, label: '(0|1)', ax: -40, ay: -20 }
+      flaechen:
+        - { id: dreieck, term: '2*x+1', basis: 3, von: 1, bis: 4 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Steigung aus dem Dreieck'
+        text: '<p>Die beiden Punkte sind Ecken eines Steigungsdreiecks. Es ist $x_2-x_1=3$ breit und $y_2-y_1=6$ hoch:</p>$$m=\frac{y_2-y_1}{x_2-x_1}=\frac{9-3}{4-1}=2$$'
+        zeige: { flaechen: [dreieck] }
+      - typ: aufdecken
+        knopf: '$b$ durch Einsetzen'
+        text: '<p>$P_1$ liegt auf der Geraden, erfüllt also $y=mx+b$. Mit $m=2$:</p>$$\begin{align*}3&=2\cdot 1+b\\ b&=1\end{align*}$$<p>Also $f(x)=2x+1$.</p><p><strong>Merke:</strong> Erst die Steigung aus den Differenzen, dann einen Punkt einsetzen und nach $b$ auflösen. Welchen Punkt du nimmst, ist gleich.</p>'
+        zeige: { punkte: [sy] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Eine fallende Gerade'
+    text: '<p>Die Punkte $P_1(1\mid 4)$ und $P_2(4\mid -2)$ liegen auf dem Graphen einer linearen Funktion $f$.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Steigung berechnen'
+        text: '$$\begin{align*}m&=\frac{-2-4}{4-1}\\ &=\frac{-6}{3}=-2\end{align*}$$'
+      - typ: eingabe
+        frage: 'Setze $P_1$ ein: $4=-2\cdot 1+b$. Wie groß ist $b$?'
+        felder:
+          - { label: '$b=$', loesung: 6 }
+        hinweis: '$4=-2+b$. Rechne auf beiden Seiten $+2$.'
+        danach: '$$f(x)=-2x+6$$<p>Probe mit $P_2$: $-2\cdot 4+6=-2$ ✓</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Negative Koordinaten'
+    text: '<p>Die Punkte $P_1(-2\mid 5)$ und $P_2(2\mid -1)$ liegen auf dem Graphen einer linearen Funktion $f$.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welcher Ansatz für die Steigung ist richtig?'
+        optionen:
+          - '$\frac{-1-5}{2-(-2)}$'
+          - '$\frac{-1-5}{-2-2}$'
+          - '$\frac{2-(-2)}{-1-5}$'
+        korrekt: 0
+        hinweis: 'Oben die $y$-Werte, unten die $x$-Werte, und oben wie unten steht derselbe Punkt vorn.'
+      - typ: eingabe
+        frage: 'Berechne die Steigung.'
+        felder:
+          - { label: '$m=$', loesung: -1.5 }
+        hinweis: '$2-(-2)=4$, also $m=\frac{-6}{4}$.'
+      - typ: eingabe
+        frage: 'Setze einen Punkt ein und gib die Funktionsgleichung an.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: -1.5, einheit: '$x\;+$' }
+          - { loesung: 2 }
+        hinweis: 'Mit $P_2$: $-1=-1{,}5\cdot 2+b$, also $-1=-3+b$.'
+
+  - phase: mitmachen
+    titel: 'Ein Punkt und die Steigung'
+    text: '<p>Der Graph einer linearen Funktion $f$ hat die Steigung $m=0{,}5$ und verläuft durch $P(4\mid 1)$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Gib die Funktionsgleichung an.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: 0.5, einheit: '$x\;+$' }
+          - { loesung: -1 }
+        hinweis: 'Die Steigung ist schon gegeben. Setze $P$ ein: $1=0{,}5\cdot 4+b$.'

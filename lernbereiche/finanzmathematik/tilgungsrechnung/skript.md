@@ -80,7 +80,7 @@ $$
 
 Er ergibt sich aus der Beobachtung, dass die Tilgung von Jahr zu Jahr um den Faktor $q$ wächst ($T_{k+1} = T_k \cdot q$, weil die eingesparten Zinsen der Tilgung zugutekommen). Im letzten Jahr ist $T_n = T_1 \cdot q^{n-1}$; diese Restschuld wird samt Zinsen durch die letzte Annuität abgelöst: $A = T_n \cdot q = T_1 \cdot q^n$. Aufgelöst nach $q^n = \frac{A}{T_1}$ liefert der Logarithmus die Laufzeit.
 
-Könnte Mara jährlich 9 000 € aufbringen, wäre $T_1 = 9\,000 - 3\,000 = 6\,000$ € und $n = \log_{1{,}05}(9\,000 / 6\,000) \approx 8{,}31$ – das Darlehen wäre schon im neunten Jahr getilgt.
+Könnte Mara jährlich 9 000 € aufbringen, wäre $T_1 = 9\,000 - 3\,000 = 6\,000$ € und $n = \log_{1{,}05}(9\,000 / 6\,000) \approx 8{,}31$ – das Darlehen wäre schon nach etwa 8,31 Jahren getilgt.
 
 {% include check-anker.html nummer="2" %}
 

@@ -1,0 +1,89 @@
+# Warm-Up zu Check 07 „Nullstellen und Vorzeichen“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__07
+abschluss: '<p>Im Training berechnest du Nullstelle und $S_y$ und gibst die Vorzeichen links und rechts der Nullstelle an. Eine steigende Gerade kommt von unten, eine fallende von oben; im Zweifel setzt du einen Wert links der Nullstelle ein.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Wo die Gerade die Achsen schneidet'
+    text: '<p>Im Bild ist der Graph von $f(x)=2x-4$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x-4', name: 'f(x)' }
+      xMin: -2
+      xMax: 5
+      yMin: -6
+      yMax: 5
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: sy, x: 0, y: -4, label: 'S<sub>y</sub>(0|−4)', ax: -50, ay: 0 }
+        - { id: n, x: 2, y: 0, label: 'N(2|0)', ax: 40, ay: 25 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Achsenschnittpunkte zeigen'
+        text: '<p><strong>$y$-Achse:</strong> bei $x=0$, also $S_y(0\mid b)=S_y(0\mid -4)$.</p><p><strong>$x$-Achse:</strong> Dort ist der Funktionswert $0$. Die <strong>Nullstelle</strong> erhältst du mit dem Ansatz $f(x)=0$:</p>$$\begin{align*}2x-4&=0\quad|+4\\ 2x&=4\quad|:2\\ x_0&=2\end{align*}$$<p>Schnittpunkt mit der $x$-Achse: $N(2\mid 0)$.</p>'
+        zeige: { punkte: [sy, n] }
+      - typ: auswahl
+        frage: 'Schau dir den Graphen an. Wo verläuft er links der Nullstelle?'
+        optionen:
+          - 'unterhalb der $x$-Achse'
+          - 'oberhalb der $x$-Achse'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Folge der Geraden von $N(2\mid 0)$ aus nach links.'
+        danach: '<p>Für $x&lt;2$ ist $f(x)&lt;0$, für $x>2$ ist $f(x)>0$. Nur an der Nullstelle wechselt die Gerade die Seite.</p><p><strong>Merke:</strong> $m>0$: links negativ, rechts positiv. $m&lt;0$: links positiv, rechts negativ.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Nullstelle, $S_y$, Vorzeichen'
+    text: '<p>Gegeben ist $f(x)=2x-5$.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>a)</strong> Nullstelle'
+        knopf: '$f(x)=0$ lösen'
+        text: '$$\begin{align*}2x-5&=0\quad|+5\\ 2x&=5\quad|:2\\ x_0&=2{,}5\end{align*}$$<p>Der Graph schneidet die $x$-Achse in $N(2{,}5\mid 0)$.</p>'
+      - typ: eingabe
+        frage: '<strong>b)</strong> Gib den Schnittpunkt mit der $y$-Achse an.'
+        layout: zeile
+        felder:
+          - { label: '$S_y($', loesung: 0, einheit: '$\mid$' }
+          - { loesung: -5, einheit: '$)$' }
+        hinweis: 'Auf der $y$-Achse ist $x=0$. Berechne $f(0)$.'
+        danach: '<p>$S_y(0\mid -5)$. Die Zahl $-5$ ist der $y$-Achsenabschnitt, nicht die Nullstelle.</p>'
+      - typ: aufdecken
+        frage: '<strong>c)</strong> Vorzeichen'
+        knopf: 'Zeigen'
+        text: '<p>$m=2>0$, der Graph steigt. Für $x&lt;2{,}5$ ist $f(x)&lt;0$, für $x>2{,}5$ ist $f(x)>0$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Eine fallende Gerade'
+    text: '<p>Gegeben ist $f(x)=-0{,}5x+3$.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Mit welchem Ansatz bestimmst du die Nullstelle?'
+        optionen:
+          - '$-0{,}5x+3=0$'
+          - '$f(0)=3$'
+          - '$-0{,}5\cdot 3$'
+        korrekt: 0
+        hinweis: 'An der Nullstelle ist der Funktionswert $0$. $f(0)$ liefert dagegen den $y$-Achsenabschnitt.'
+      - typ: eingabe
+        frage: 'Berechne die Nullstelle.'
+        felder:
+          - { label: '$x_0=$', loesung: 6 }
+        hinweis: '$-0{,}5x=-3$, dann durch $-0{,}5$ teilen.'
+      - typ: auswahl
+        frage: 'Welches Vorzeichen hat $f(x)$ links der Nullstelle?'
+        optionen:
+          - 'positiv'
+          - 'negativ'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Die Gerade fällt, kommt also von oben. Oder setze $x=0$ ein: $f(0)=3$.'
+        danach: '<p>Links von $x_0=6$ ist $f(x)>0$, rechts davon $f(x)&lt;0$.</p>'

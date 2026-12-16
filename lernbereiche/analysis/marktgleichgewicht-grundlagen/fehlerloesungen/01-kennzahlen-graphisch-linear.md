@@ -37,4 +37,4 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
 
 **Richtig:** Der Graph von $p_N$ schneidet die $x$-Achse bei $16$. Die Sättigungsmenge beträgt $x_S=16$ ME. Alle anderen Angaben stimmen.
 
-**Ohne Rechnung erkennbar:** Bei $x=8$ beträgt der Preis auf der Nachfragegeraden noch $20$ GE/ME. Zu einem positiven Preis werden also noch mehr als 8 ME gekauft; gesättigt ist die Nachfrage erst beim Preis $0$.
+**Am Diagramm erkennbar:** Bei $x=8$ liegt der Preis auf der Nachfragegeraden noch bei $20$ GE/ME. Sinkt er weiter, werden mehr als 8 ME nachgefragt; gesättigt ist die Nachfrage erst beim Preis $0$.

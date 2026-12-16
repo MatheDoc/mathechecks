@@ -1,0 +1,133 @@
+# Warm-Up zu Check 02 „Graphen zuordnen“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__02
+abschluss: '<p>Im Training ordnest du Gleichungen einem von fünf Graphen zu. Immer in dieser Reihenfolge: über $b$ die Kandidaten eingrenzen, dann über das Vorzeichen von $m$, zuletzt über die Steilheit.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Was $m$ und $b$ am Graphen zeigen'
+    text: '<p>Im Bild sind die Graphen von</p>$$f(x)=2x+1\qquad g(x)=-0{,}5x+1$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x+1', name: 'f(x)' }
+        - { term: '-0.5*x+1', name: 'g(x)' }
+      xMin: -3
+      xMax: 4
+      yMin: -3
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: sy, x: 0, y: 1, label: '(0|1)', ax: -40, ay: -25 }
+      flaechen:
+        - { id: dreieck, term: '2*x+1', basis: 1, von: 0, bis: 1 }
+    schritte:
+      - typ: aufdecken
+        knopf: '$y$-Achsenabschnitt zeigen'
+        text: '<p>Die Zahl ohne $x$ ist der <strong>$y$-Achsenabschnitt</strong> $b$. Die Gerade schneidet die $y$-Achse im Punkt $(0\mid b)$. Beide Funktionen haben $b=1$.</p>'
+        zeige: { punkte: [sy] }
+      - typ: aufdecken
+        knopf: 'Steigung zeigen'
+        text: '<p>Die Zahl vor dem $x$ ist die <strong>Steigung</strong> $m$. Bei $f$ geht es je Schritt nach rechts $2$ nach oben (Steigungsdreieck), bei $g$ je Schritt $0{,}5$ nach unten.</p><p>$m>0$: Die Gerade steigt.<br>$m&lt;0$: Die Gerade fällt.<br>$m=0$: Die Gerade verläuft waagerecht.</p>'
+        zeige: { flaechen: [dreieck] }
+      - typ: auswahl
+        frage: 'Schau dir die beiden Geraden an. Welche ist steiler?'
+        optionen:
+          - 'der Graph von $f$'
+          - 'der Graph von $g$'
+          - 'beide sind gleich steil'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Vergleiche, wie stark sich die Geraden je Schritt nach rechts nach oben bzw. unten bewegen.'
+        danach: '<p>Je größer der <strong>Betrag</strong> von $m$, desto steiler die Gerade: $\lvert 2\rvert>\lvert -0{,}5\rvert$.</p><p><strong>Merke:</strong> $b$ zeigt den Schnittpunkt mit der $y$-Achse, das Vorzeichen von $m$ die Richtung, der Betrag von $m$ die Steilheit.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Fünf Geraden, eine Gleichung'
+    text: '<p>Welcher Graph gehört zu $f(x)=-2x+3$?</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.5*x+3', name: 'a' }
+        - { term: 'x-1', name: 'b' }
+        - { term: '-2*x+3', name: 'c' }
+        - { term: '-x-2', name: 'd' }
+        - { term: '2*x+3', name: 'e' }
+      xMin: -4
+      xMax: 5
+      yMin: -6
+      yMax: 7
+      xSchritt: 1
+      ySchritt: 1
+    schritte:
+      - typ: auswahl
+        frage: 'Zuerst $b=3$. Welche Graphen schneiden die $y$-Achse bei $3$?'
+        optionen:
+          - 'a, c und e'
+          - 'b und d'
+          - 'nur c'
+        korrekt: 0
+        hinweis: 'Lies an der $y$-Achse ab, welche Geraden durch $(0\mid 3)$ gehen.'
+      - typ: auswahl
+        frage: 'Dann das Vorzeichen: $m=-2&lt;0$. Welcher der drei Kandidaten passt?'
+        optionen:
+          - 'c'
+          - 'a'
+          - 'e'
+        korrekt: 0
+        hinweis: 'Bei negativer Steigung fällt die Gerade von links nach rechts.'
+        danach: '<p>Nur c fällt. Zur Kontrolle: Je Schritt nach rechts geht es $2$ nach unten. Graph c gehört zu $f$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Gleichung lesen'
+    text: '<p>Ordne jeder Gleichung den Verlauf ihres Graphen zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Gleichung'
+        titel_rechts: 'Verlauf'
+        paare:
+          - { links: '$f(x)=3x-2$', rechts: 'steigt, schneidet die $y$-Achse bei $-2$' }
+          - { links: '$f(x)=-2x+3$', rechts: 'fällt, schneidet die $y$-Achse bei $3$' }
+          - { links: '$f(x)=2x+3$', rechts: 'steigt, schneidet die $y$-Achse bei $3$' }
+          - { links: '$f(x)=-3$', rechts: 'waagerecht, schneidet die $y$-Achse bei $-3$' }
+        danach: '<p>Die Zahl vor dem $x$ ist die Steigung, die Zahl ohne $x$ der $y$-Achsenabschnitt. Nicht vertauschen.</p>'
+
+  - phase: mitmachen
+    titel: 'Gleicher Startpunkt, andere Steilheit'
+    text: '<p>Welcher Graph gehört zu $f(x)=0{,}5x-2$?</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*x-2', name: 'a' }
+        - { term: '0.5*x+1', name: 'b' }
+        - { term: '-x-2', name: 'c' }
+        - { term: '0.5*x-2', name: 'd' }
+      xMin: -4
+      xMax: 5
+      yMin: -6
+      yMax: 5
+      xSchritt: 1
+      ySchritt: 1
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Graphen schneiden die $y$-Achse bei $-2$ und steigen?'
+        optionen:
+          - 'a und d'
+          - 'a, c und d'
+          - 'b und d'
+        korrekt: 0
+        hinweis: 'c schneidet die $y$-Achse zwar bei $-2$, fällt aber.'
+      - typ: auswahl
+        frage: 'Welcher der beiden gehört zu $f$?'
+        optionen:
+          - 'a'
+          - 'd'
+        korrekt: 1
+        mischen: false
+        hinweis: '$m=0{,}5$ ist klein: Die Gerade steigt nur flach, je Schritt nach rechts eine halbe Einheit.'
+        danach: '<p>d steigt flach mit $m=0{,}5$. a ist steiler und gehört zu $2x-2$.</p>'

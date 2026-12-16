@@ -36,4 +36,4 @@ c) $P_A(B)=0{,}2\neq 0{,}1=P_{\overline{A}}(B)$. Also sind $A$ und $B$ stochasti
 
 **Richtig:** $P_B(A)=\frac{P(A\cap B)}{P(B)}=\frac{0{,}06}{0{,}13}\approx 0{,}4615$. Eine Person, die zu spät kommt, fährt mit einer Wahrscheinlichkeit von etwa 46,15 % mit dem Bus. Teil a) und c) sind richtig.
 
-**Ohne Rechnung erkennbar:** Wer mit dem Bus fährt, kommt häufiger zu spät als die übrigen. Unter den Verspäteten muss der Anteil der Busfahrenden deshalb größer sein als ihr Anteil von 30 % an allen. 20 % ist kleiner und kann nicht stimmen.
+**Zur Kontrolle:** Wer mit dem Bus fährt, kommt häufiger zu spät als die übrigen. Unter den Verspäteten muss der Anteil der Busfahrenden deshalb größer sein als ihr Anteil von 30 % an allen. 20 % ist kleiner und kann nicht stimmen.

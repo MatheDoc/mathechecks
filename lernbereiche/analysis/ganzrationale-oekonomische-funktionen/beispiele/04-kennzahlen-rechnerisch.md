@@ -19,7 +19,7 @@ mit einer Kapazitätsgrenze von 13 ME.
 
 - Marktpreis
 
-    Der Marktpreis ist der konstante Wert von $p$: Er beträgt 32 GE.
+    Der Marktpreis ist der konstante Wert von $p$: Er beträgt 32 GE/ME.
 
 - Maximaler Erlös
 
@@ -99,7 +99,7 @@ Der Übergang vom degressiven zum progressiven Kostenwachstum liegt unverändert
     p(0) = 108
     $$
 
-    Der Höchstpreis beträgt 108 GE.
+    Der Höchstpreis beträgt 108 GE/ME.
 
 - Sättigungsmenge
 

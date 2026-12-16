@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import random
+import re
 
 from aufgaben.core.models import Task
 from aufgaben.core.placeholders import numerical_analysis_calc, mc
@@ -34,13 +35,21 @@ _UNIT_LANGFORM = {
 }
 
 
+_EURO_EINE_STELLE = re.compile(r"(?<![\d,])(\d+,\d)(?=\s*€)")
+
+
+def _euro(text: str) -> str:
+    """Eurobeträge mit Cents immer zweistellig: 2,1 € -> 2,10 €."""
+    return _EURO_EINE_STELLE.sub(r"\g<1>0", text)
+
+
 def _fmt_wert(value: float, unit: str) -> str:
     # In Fließtext unschöne Einheiten-Kürzel ausschreiben; konventionelle
     # Einheiten (km, kg, cm, m³, kWh, GB, %, °C, °F, €) bleiben unverändert.
     if unit in _UNIT_LANGFORM:
         singular, plural = _UNIT_LANGFORM[unit]
         unit = singular if value == 1 else plural
-    return f"{_fmt_dez(value)} {unit}".strip()
+    return f"{_fmt_dez(value)} {unit}".strip().replace("-", "−")
 
 
 def _r(low: float, high: float, step: float) -> list[float]:
@@ -116,10 +125,17 @@ def _format_template(template: str, **values: object) -> str:
     return template.format(**values)
 
 
-def _equation_question(sz: dict, fn: str, var: str) -> str:
+def _von(beschreibung: str) -> str:
+    """„von“ mit Dativ-Artikel, „von dem“ zusammengezogen zu „vom“."""
+    if beschreibung.startswith("dem "):
+        return "vom " + beschreibung[4:]
+    return "von " + beschreibung
+
+
+def _equation_question(sz: dict, fn: str, var: str, y_key: str = "y_beschreibung") -> str:
     return (
         f"Bestimme die Gleichung der Funktion ${fn}({var})$, die "
-        f"{sz['y_beschreibung']} in Abhängigkeit von {sz['x_beschreibung']} angibt."
+        f"{sz[y_key]} in Abhängigkeit {_von(sz['x_beschreibung'])} angibt."
     )
 
 
@@ -137,10 +153,8 @@ def _model_answer(fn: str, var: str, m: float, b: float) -> str:
 _SZENARIEN_EINZELN: list[dict] = [
     {
         "kontext": (
-            "Ein Taxiunternehmen kalkuliert Stadtfahrten mit einem festen Grundpreis "
-            "von {b} € und einem kilometerabhängigen Preis von {m} € pro gefahrenem "
-            "Kilometer. Die Kundschaft soll vor der Fahrt eine verlässliche "
-            "Kostenschätzung erhalten."
+            "Ein Taxiunternehmen berechnet für Stadtfahrten einen Grundpreis von "
+            "{b} € und zusätzlich {m} € pro gefahrenem Kilometer."
         ),
         "var": "x",
         "func_name": "K",
@@ -156,7 +170,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Fahrtkosten für eine Strecke von {x_text}.",
         "uw_frage": "Bestimme die Fahrstrecke, bei der die Fahrt {y_text} kostet.",
         "punkte": {
-            "intro": "Für die Preisgestaltung eines Taxiunternehmens sind zwei abgerechnete Fahrten bekannt:",
+            "intro": "Von einem Taxiunternehmen sind zwei abgerechnete Stadtfahrten bekannt:",
             "satz": "Eine Fahrt über {x1_text} kostet {y1_text}, eine Fahrt über {x2_text} kostet {y2_text}.",
         },
     },
@@ -177,14 +191,14 @@ _SZENARIEN_EINZELN: list[dict] = [
         "m_sign": 1,
         "x_choices": _r(-15, 35, 5),
         "inverse_choices": _r(-10, 40, 5),
-        "fw_frage": "Berechne die Temperatur in Fahrenheit für {x_text}.",
-        "uw_frage": "Bestimme die Celsius-Temperatur, bei der das Thermometer {y_text} anzeigt.",
+        "fw_frage": "Rechne {x_text} in Grad Fahrenheit um.",
+        "uw_frage": "Bestimme die Temperatur in Grad Celsius, die {y_text} entspricht.",
     },
     {
         "kontext": (
             "Ein Schwimmbecken wird für Wartungsarbeiten entleert. Zu Beginn "
-            "befinden sich {b} m³ Wasser im Becken; die Pumpe fördert gleichmäßig "
-            "{m_abs} m³ pro Stunde ab."
+            "befinden sich {b} m³ Wasser im Becken; eine Pumpe entnimmt gleichmäßig "
+            "{m_abs} m³ pro Stunde."
         ),
         "var": "t",
         "func_name": "W",
@@ -259,8 +273,8 @@ _SZENARIEN_EINZELN: list[dict] = [
     },
     {
         "kontext": (
-            "Eine zylindrische Kerze ist zu Beginn {b} cm hoch. Beim Abbrennen nimmt "
-            "ihre Höhe unter gleichbleibenden Bedingungen pro Stunde um {m_abs} cm ab."
+            "Eine zylindrische Kerze ist zu Beginn {b} cm hoch. Sie brennt gleichmäßig "
+            "ab, ihre Höhe nimmt pro Stunde um {m_abs} cm ab."
         ),
         "var": "t",
         "func_name": "h",
@@ -278,7 +292,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "uw_frage": "Bestimme die Brenndauer, bei der die Kerze noch {y_text} hoch ist.",
         "null_frage": "Bestimme, nach wie vielen Stunden die Kerze rechnerisch abgebrannt ist.",
         "punkte": {
-            "intro": "Eine zylindrische Kerze brennt unter gleichbleibenden Bedingungen gleichmäßig ab. Zwei Höhen wurden gemessen:",
+            "intro": "Eine zylindrische Kerze brennt gleichmäßig ab. Ihre Höhe wurde zweimal gemessen:",
             "satz": "Nach {x1_text} ist sie noch {y1_text} hoch, nach {x2_text} nur noch {y2_text}.",
         },
     },
@@ -303,8 +317,8 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Höhe der Linde nach {x_text}.",
         "uw_frage": "Bestimme, nach wie vielen Jahren die Linde eine Höhe von {y_text} erreicht.",
         "punkte": {
-            "intro": "In einer Baumschule wird das annähernd gleichmäßige Wachstum einer jungen Linde dokumentiert. Zwei Messungen liegen vor:",
-            "satz": "Nach {x1_text} ist sie {y1_text} hoch, nach {x2_text} bereits {y2_text} hoch.",
+            "intro": "In einer Baumschule wächst eine junge Linde annähernd gleichmäßig. Zwei Messungen liegen vor:",
+            "satz": "Nach {x1_text} ist sie {y1_text} hoch, nach {x2_text} bereits {y2_text}.",
         },
     },
     {
@@ -328,14 +342,14 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Gesamtkosten für {x_text}.",
         "uw_frage": "Bestimme, wie viele Vasen mit einem Budget von {y_text} produziert werden können.",
         "punkte": {
-            "intro": "Für die Kostenstruktur einer Vasen-Manufaktur sind zwei Produktionsmengen mit ihren Gesamtkosten bekannt:",
+            "intro": "Eine Manufaktur produziert handgefertigte Vasen. Für zwei Monate sind die Produktionsmengen und die Gesamtkosten bekannt:",
             "satz": "Bei {x1_text} entstehen Gesamtkosten von {y1_text}, bei {x2_text} Gesamtkosten von {y2_text}.",
         },
     },
     {
         "kontext": (
             "Eine Druckerei berechnet für eine Broschüre eine Einrichtungspauschale "
-            "von {b} € und anschließend {m} € pro gedruckter Seite."
+            "von {b} € und zusätzlich {m} € pro gedruckter Seite."
         ),
         "var": "s",
         "func_name": "K",
@@ -352,14 +366,14 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Druckkosten für {x_text}.",
         "uw_frage": "Bestimme die Seitenzahl, bei der die Druckkosten {y_text} betragen.",
         "punkte": {
-            "intro": "Für die Druckkosten einer Broschüre liegen zwei Auflagen mit unterschiedlichem Umfang vor:",
+            "intro": "Eine Druckerei hat für eine Broschüre zwei Angebote mit unterschiedlicher Seitenzahl erstellt:",
             "satz": "Bei {x1_text} betragen die Druckkosten {y1_text}, bei {x2_text} betragen sie {y2_text}.",
         },
     },
     {
         "kontext": (
-            "Ein Parkhaus erhebt beim Einfahren eine Startgebühr von {b} € und berechnet "
-            "danach {m} € pro angefangener Stunde im linearen Modell."
+            "Ein Parkhaus erhebt beim Einfahren eine Gebühr von {b} €. Danach kostet "
+            "jede Stunde {m} €, abgerechnet wird minutengenau."
         ),
         "var": "t",
         "func_name": "K",
@@ -401,7 +415,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "uw_frage": "Bestimme die Fahrtstrecke, bei der die Mietkosten {y_text} betragen.",
         "punkte": {
             "intro": "Für die Kosten eines Tagesmietwagens liegen zwei Abrechnungen vor:",
-            "satz": "Bei {x1_text} Fahrleistung entstehen Kosten von {y1_text}, bei {x2_text} Kosten von {y2_text}.",
+            "satz": "Für eine Strecke von {x1_text} sind {y1_text} zu zahlen, für {x2_text} sind es {y2_text}.",
         },
     },
     {
@@ -454,13 +468,13 @@ _SZENARIEN_EINZELN: list[dict] = [
     },
     {
         "kontext": (
-            "Ein Veranstaltungsbüro tauscht US-Dollar in Euro um. Es rechnet mit "
-            "{m} € pro Dollar und erhebt zusätzlich eine Bearbeitungsgebühr von {b} €."
+            "Eine Wechselstube verkauft US-Dollar. Für jeden Dollar verlangt sie "
+            "{m} € und je Umtausch zusätzlich eine Bearbeitungsgebühr von {b} €."
         ),
         "var": "x",
         "func_name": "K",
-        "x_beschreibung": "dem umzutauschenden Betrag $x$ in US-Dollar",
-        "y_beschreibung": "die Kosten in Euro",
+        "x_beschreibung": "dem gekauften Betrag $x$ in US-Dollar",
+        "y_beschreibung": "den zu zahlenden Betrag in Euro",
         "x_unit": "$",
         "y_unit": "€",
         "m_choices": _r(0.85, 1.10, 0.01),
@@ -469,11 +483,11 @@ _SZENARIEN_EINZELN: list[dict] = [
         "y_min": 0,
         "x_choices": _r(50, 500, 10),
         "inverse_choices": _r(80, 600, 10),
-        "fw_frage": "Berechne die Kosten für einen Umtauschbetrag von {x_text}.",
-        "uw_frage": "Bestimme den Dollarbetrag, bei dem Kosten von {y_text} entstehen.",
+        "fw_frage": "Berechne, wie viel Euro man für {x_text} bezahlt.",
+        "uw_frage": "Bestimme, wie viele US-Dollar man für {y_text} erhält.",
         "punkte": {
-            "intro": "Ein Veranstaltungsbüro tauscht US-Dollar in Euro um. Zwei Umtauschvorgänge sind bekannt:",
-            "satz": "Für {x1_text} ergeben sich Kosten von {y1_text}, für {x2_text} Kosten von {y2_text}.",
+            "intro": "Eine Wechselstube verkauft US-Dollar gegen Euro. Zwei Umtauschvorgänge sind bekannt:",
+            "satz": "Für {x1_text} bezahlt man {y1_text}, für {x2_text} sind es {y2_text}.",
         },
     },
     {
@@ -503,9 +517,9 @@ _SZENARIEN_EINZELN: list[dict] = [
     },
     {
         "kontext": (
-            "Ein Lieferfahrzeug startet bereits {b} km vom Lager entfernt und fährt "
-            "anschließend mit konstanter Geschwindigkeit weiter. Pro Stunde legt es "
-            "{m} km zurück."
+            "Ein Lieferfahrzeug ist zu Beginn der Beobachtung bereits {b} km vom Lager "
+            "entfernt und fährt mit konstanter Geschwindigkeit weiter vom Lager weg. "
+            "Pro Stunde legt es {m} km zurück."
         ),
         "var": "t",
         "func_name": "s",
@@ -522,7 +536,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "fw_frage": "Berechne die Entfernung vom Lager nach {x_text}.",
         "uw_frage": "Bestimme die Fahrzeit, nach der das Fahrzeug {y_text} vom Lager entfernt ist.",
         "punkte": {
-            "intro": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zwei Positionen wurden erfasst:",
+            "intro": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zweimal wurde seine Entfernung erfasst:",
             "satz": "Nach {x1_text} ist es {y1_text} vom Lager entfernt, nach {x2_text} bereits {y2_text}.",
         },
     },
@@ -544,7 +558,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         "x_choices": _r(2, 13, 1),
         "inverse_choices": _r(1, 20, 1),
         "fw_frage": "Berechne die Getreidemenge im Silo nach {x_text}.",
-        "uw_frage": "Bestimme den Tag, an dem noch {y_text} Getreide im Silo lagern.",
+        "uw_frage": "Bestimme, nach wie vielen Tagen noch {y_text} Getreide im Silo lagern.",
         "null_frage": "Bestimme, nach wie vielen Tagen das Silo rechnerisch leer ist.",
         "punkte": {
             "intro": "Aus einem Getreidesilo wird täglich eine gleichbleibende Menge entnommen. Zwei Kontrollen liegen vor:",
@@ -593,8 +607,8 @@ _SZENARIEN_EINZELN: list[dict] = [
         "y_min": 0,
         "x_choices": _r(2, 11, 1),
         "inverse_choices": _r(3, 13, 1),
-        "fw_frage": "Berechne den Lohn für {x_text} Arbeitszeit.",
-        "uw_frage": "Bestimme die Arbeitszeit, bei der ein Lohn von {y_text} erreicht wird.",
+        "fw_frage": "Berechne den Lohn für eine Arbeitszeit von {x_text}.",
+        "uw_frage": "Bestimme die Arbeitszeit, für die ein Lohn von {y_text} gezahlt wird.",
         "punkte": {
             "intro": "Für die Vergütung einer Aushilfe sind zwei Einsätze mit unterschiedlicher Dauer bekannt:",
             "satz": "Für {x1_text} wird ein Lohn von {y1_text} gezahlt, für {x2_text} ein Lohn von {y2_text}.",
@@ -617,17 +631,17 @@ _SZENARIEN_EINZELN: list[dict] = [
         "y_min": 0,
         "x_choices": _r(2, 18, 1),
         "inverse_choices": _r(3, 20, 1),
-        "fw_frage": "Berechne die Versandkosten für ein Paket mit {x_text} Gewicht.",
+        "fw_frage": "Berechne die Versandkosten für ein Paket mit einem Gewicht von {x_text}.",
         "uw_frage": "Bestimme das Paketgewicht, bei dem Versandkosten von {y_text} entstehen.",
         "punkte": {
-            "intro": "Für die Versandkosten eines Paketdienstes sind zwei Pakete bekannt:",
+            "intro": "Von einem Paketdienst sind die Versandkosten für zwei Pakete bekannt:",
             "satz": "Ein Paket mit {x1_text} kostet {y1_text}, ein Paket mit {x2_text} kostet {y2_text}.",
         },
     },
     {
         "kontext": (
-            "Ein Kopiergerät wird geleast. Der Vertrag enthält eine monatliche "
-            "Grundrate von {b} € und Kosten von {m} € pro gedruckter Farbseite."
+            "Ein Kopiergerät wird geleast. Der Vertrag sieht eine monatliche "
+            "Grundrate von {b} € und {m} € pro gedruckter Farbseite vor."
         ),
         "var": "x",
         "func_name": "K",
@@ -641,10 +655,10 @@ _SZENARIEN_EINZELN: list[dict] = [
         "y_min": 0,
         "x_choices": _r(100, 700, 50),
         "inverse_choices": _r(150, 800, 50),
-        "fw_frage": "Berechne die Leasingkosten bei {x_text}.",
+        "fw_frage": "Berechne die monatlichen Leasingkosten bei {x_text}.",
         "uw_frage": "Bestimme die Anzahl gedruckter Farbseiten, bei der monatlich {y_text} anfallen.",
         "punkte": {
-            "intro": "Für einen Kopierer-Leasingvertrag liegen zwei Monatsabrechnungen vor:",
+            "intro": "Für ein geleastes Kopiergerät liegen zwei Monatsabrechnungen vor:",
             "satz": "Bei {x1_text} betragen die Kosten {y1_text}, bei {x2_text} betragen sie {y2_text}.",
         },
     },
@@ -659,7 +673,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
     {
         "kontext": "Zwei Energieversorger bieten Tarife für Privathaushalte an:",
         "items": [
-            "GrünStrom verlangt {b1} € Grundpreis pro Monat und {m1_cent} Cent pro kWh.",
+            "GrünStrom verlangt einen Grundpreis von {b1} € pro Monat und einen Arbeitspreis von {m1_cent} Cent pro kWh.",
             "Bei StadtEnergie ist der monatliche Grundpreis um {b_diff} € höher als bei GrünStrom, der Arbeitspreis dafür um {m_diff_cent} Cent niedriger.",
         ],
         "variants": [(0.36, 6.0, 0.30, 18.0, 150, 300)],
@@ -677,7 +691,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "x_unit": "kWh",
     },
     {
-        "kontext": "Zwei Mobilfunkanbieter werben mit unterschiedlichen Datentarifen:",
+        "kontext": "Ein Mobilfunkanbieter bietet zwei Datentarife an:",
         "items": [
             "Connect S kostet {b1} € Grundgebühr und {m1} € pro Gigabyte.",
             "Bei Connect L ist die Grundgebühr um {b_diff} € höher als bei Connect S, jedes Gigabyte kostet dafür {m_diff} € weniger.",
@@ -717,7 +731,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "x_unit": "km",
     },
     {
-        "kontext": "Zwei Parkhäuser in der Innenstadt verwenden unterschiedliche Preisstrukturen:",
+        "kontext": "Zwei Parkhäuser in der Innenstadt berechnen ihre Gebühren unterschiedlich:",
         "items": [
             "Parkhaus Mitte berechnet {b1} € beim Einfahren und {m1} € pro Stunde.",
             "Parkhaus Galerie berechnet {b2} € beim Einfahren und {m2} € pro Stunde.",
@@ -737,7 +751,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "x_unit": "h",
     },
     {
-        "kontext": "Zwei Fitnessstudios bieten Monatsmodelle für Kurse an:",
+        "kontext": "Zwei Fitnessstudios rechnen Kursbesuche unterschiedlich ab:",
         "items": [
             "FitActive verlangt {b1} € Monatsbeitrag und {m1} € pro Kursbesuch.",
             "Der Monatsbeitrag bei SportPlus ist um {b_diff} € höher als bei FitActive, ein Kursbesuch kostet dafür {m_diff} € weniger.",
@@ -751,30 +765,31 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "name2": "SportPlus",
         "func_name1": "K_F",
         "func_name2": "K_S",
-        "breakeven_frage": "Bestimme die Kursanzahl, bei der beide Studios gleich teuer sind.",
+        "breakeven_frage": "Bestimme die Anzahl der Kursbesuche, bei der beide Studios gleich teuer sind.",
         "links_frage": "Eine Person besucht monatlich {x_left_text}. Entscheide, welches Studio günstiger ist.",
         "rechts_frage": "Eine Person besucht monatlich {x_right_text}. Entscheide, welches Studio günstiger ist.",
         "x_unit": "Kurse",
     },
     {
-        "kontext": "Zwei Druckereien erstellen Flyer für eine Schulveranstaltung:",
+        "kontext": "Für eine Schulveranstaltung holt eine Schule bei zwei Druckereien Angebote für Flyer ein. Gedruckt wird in Packungen zu je 100 Stück:",
         "items": [
-            "DruckExpress berechnet {b1} € Einrichtungspauschale und {m1} € pro 100 Flyer.",
-            "PrintProfi berechnet {b2} € Einrichtungspauschale und {m2} € pro 100 Flyer.",
+            "DruckExpress berechnet {b1} € Einrichtungspauschale und {m1} € pro Packung.",
+            "PrintProfi berechnet {b2} € Einrichtungspauschale und {m2} € pro Packung.",
         ],
         "variants": [(6.0, 20.0, 3.0, 80.0, 10, 30)],
         "var": "x",
-        "x_beschreibung": "der Bestellmenge $x$ in Einheiten zu je 100 Flyern",
+        "x_beschreibung": "der Anzahl $x$ bestellter Packungen",
         "y_beschreibung1": "die Druckkosten bei DruckExpress in Euro",
         "y_beschreibung2": "die Druckkosten bei PrintProfi in Euro",
         "name1": "DruckExpress",
         "name2": "PrintProfi",
         "func_name1": "K_D",
         "func_name2": "K_P",
-        "breakeven_frage": "Bestimme die Bestellmenge, bei der beide Druckereien gleich teuer sind.",
-        "links_frage": "Die Schule bestellt {x_left_text}. Entscheide, welche Druckerei günstiger ist.",
-        "rechts_frage": "Die Schule bestellt {x_right_text}. Entscheide, welche Druckerei günstiger ist.",
-        "x_unit": "Hunderterpakete",
+        "breakeven_frage": "Bestimme die Anzahl der Packungen, bei der beide Druckereien gleich teuer sind.",
+        "links_frage": "Die Schule bestellt {x_left_text} Flyer. Entscheide, welche Druckerei günstiger ist.",
+        "rechts_frage": "Die Schule bestellt {x_right_text} Flyer. Entscheide, welche Druckerei günstiger ist.",
+        "x_unit": "",
+        "x_anzeige_faktor": 100,
     },
     {
         "kontext": "Ein Streamingdienst stellt zwei Download-Abos zur Wahl:",
@@ -791,7 +806,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "name2": "Premium",
         "func_name1": "K_B",
         "func_name2": "K_P",
-        "breakeven_frage": "Bestimme die Filmzahl, bei der beide Abos gleich teuer sind.",
+        "breakeven_frage": "Bestimme die Anzahl der Filme, bei der beide Abos gleich teuer sind.",
         "links_frage": "In einem Monat werden {x_left_text} heruntergeladen. Entscheide, welches Abo günstiger ist.",
         "rechts_frage": "In einem Monat werden {x_right_text} heruntergeladen. Entscheide, welches Abo günstiger ist.",
         "x_unit": "Filme",
@@ -799,10 +814,10 @@ _SZENARIEN_VERGLEICH: list[dict] = [
     {
         "kontext": "Ein Betrieb vergleicht zwei Maschinen für eine geplante Produktion:",
         "items": [
-            "Maschine A kostet in der Anschaffung {b1} € und verursacht {m1} € Betriebskosten pro Stunde.",
-            "Maschine B kostet in der Anschaffung {b2} € und verursacht {m2} € Betriebskosten pro Stunde.",
+            "Maschine A kostet in der Anschaffung {b1} € und verursacht Betriebskosten von {m1} € pro Stunde.",
+            "Maschine B kostet in der Anschaffung {b2} € und verursacht Betriebskosten von {m2} € pro Stunde.",
         ],
-        "variants": [(9.0, 120.0, 4.0, 220.0, 10, 30)],
+        "variants": [(9.0, 1200.0, 4.0, 2200.0, 100, 300)],
         "var": "t",
         "x_beschreibung": "der Nutzungsdauer $t$ in Betriebsstunden",
         "y_beschreibung1": "die Gesamtkosten von Maschine A in Euro",
@@ -812,8 +827,8 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "func_name1": "K_A",
         "func_name2": "K_B",
         "breakeven_frage": "Bestimme die Nutzungsdauer, bei der beide Maschinen gleich hohe Gesamtkosten haben.",
-        "links_frage": "Die Maschine soll {x_left_text} laufen. Entscheide, welche Maschine kostengünstiger ist.",
-        "rechts_frage": "Die Maschine soll {x_right_text} laufen. Entscheide, welche Maschine kostengünstiger ist.",
+        "links_frage": "Die Maschine soll insgesamt {x_left_text} laufen. Entscheide, welche Maschine günstiger ist.",
+        "rechts_frage": "Die Maschine soll insgesamt {x_right_text} laufen. Entscheide, welche Maschine günstiger ist.",
         "x_unit": "h",
     },
     {
@@ -877,7 +892,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "x_unit": "h",
     },
     {
-        "kontext": "Zwei Fahrradverleihe bieten Preise für Ausflüge an:",
+        "kontext": "Zwei Fahrradverleihe berechnen ihre Preise unterschiedlich:",
         "items": [
             "RadPunkt verlangt {b1} € Servicepauschale und {m1} € pro Stunde.",
             "BikeHafen verlangt {b2} € Servicepauschale und {m2} € pro Stunde.",
@@ -911,36 +926,37 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "name2": "Copy Groß",
         "func_name1": "K_S",
         "func_name2": "K_G",
-        "breakeven_frage": "Bestimme die Kopienzahl, bei der beide Copyshops gleich teuer sind.",
+        "breakeven_frage": "Bestimme die Anzahl der Kopien, bei der beide Copyshops gleich teuer sind.",
         "links_frage": "Ein Auftrag umfasst {x_left_text}. Entscheide, welcher Copyshop günstiger ist.",
         "rechts_frage": "Ein Auftrag umfasst {x_right_text}. Entscheide, welcher Copyshop günstiger ist.",
         "x_unit": "Farbkopien",
     },
     {
-        "kontext": "Zwei Cloudspeicher-Anbieter rechnen Speicherplatz unterschiedlich ab:",
+        "kontext": "Zwei Cloudspeicher-Anbieter rechnen Speicherplatz unterschiedlich ab. Gebucht wird in Blöcken zu je 100 GB:",
         "items": [
-            "CloudStart verlangt {b1} € Grundpreis und {m1} € pro 100 GB Speicherplatz.",
-            "CloudPro verlangt {b2} € Grundpreis und {m2} € pro 100 GB Speicherplatz.",
+            "CloudStart verlangt {b1} € Grundpreis im Monat und {m1} € pro Block.",
+            "CloudPro verlangt {b2} € Grundpreis im Monat und {m2} € pro Block.",
         ],
         "variants": [(5.0, 4.0, 2.0, 28.0, 4, 12)],
         "var": "x",
-        "x_beschreibung": "dem gebuchten Speicherplatz $x$ in Blöcken zu je 100 GB",
+        "x_beschreibung": "der Anzahl $x$ gebuchter Blöcke",
         "y_beschreibung1": "die monatlichen Kosten bei CloudStart in Euro",
         "y_beschreibung2": "die monatlichen Kosten bei CloudPro in Euro",
         "name1": "CloudStart",
         "name2": "CloudPro",
         "func_name1": "K_S",
         "func_name2": "K_P",
-        "breakeven_frage": "Bestimme die Speichermenge, bei der beide Cloudtarife gleich teuer sind.",
-        "links_frage": "Ein Softwareprojekt belegt {x_left_text}. Entscheide, welcher Cloudtarif günstiger ist.",
-        "rechts_frage": "Ein Softwareprojekt belegt {x_right_text}. Entscheide, welcher Cloudtarif günstiger ist.",
-        "x_unit": "Blöcke à 100 GB",
+        "breakeven_frage": "Bestimme die Anzahl der Blöcke, bei der beide Cloudtarife gleich teuer sind.",
+        "links_frage": "Ein Softwareprojekt benötigt {x_left_text} Speicherplatz. Entscheide, welcher Cloudtarif günstiger ist.",
+        "rechts_frage": "Ein Softwareprojekt benötigt {x_right_text} Speicherplatz. Entscheide, welcher Cloudtarif günstiger ist.",
+        "x_unit": "GB",
+        "x_anzeige_faktor": 100,
     },
     {
-        "kontext": "Zwei Nachhilfeangebote unterscheiden sich bei Anfahrt und Stundenpreis:",
+        "kontext": "Zwei Nachhilfeangebote unterscheiden sich bei der Grundgebühr und beim Stundenpreis:",
         "items": [
             "LernMobil verlangt {b1} € Anfahrtspauschale und {m1} € pro Unterrichtsstunde.",
-            "LernStudio verlangt {b2} € Anfahrtspauschale und {m2} € pro Unterrichtsstunde.",
+            "LernStudio verlangt eine einmalige Anmeldegebühr von {b2} € und {m2} € pro Unterrichtsstunde.",
         ],
         "variants": [(28.0, 10.0, 22.0, 40.0, 3, 8)],
         "var": "t",
@@ -960,47 +976,47 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "kontext": "Zwei Lieferdienste bieten Mitgliedschaften für Essensbestellungen an:",
         "items": [
             "MealBasic verlangt {b1} € Monatsgebühr und {m1} € Lieferkosten pro Bestellung.",
-            "Die Monatsgebühr bei MealPlus ist um {b_diff} € höher als bei MealBasic, pro Bestellung fallen dafür {m_diff} € weniger an.",
+            "Bei MealPlus ist die Monatsgebühr um {b_diff} € höher als bei MealBasic, die Lieferkosten pro Bestellung sind dafür um {m_diff} € niedriger.",
         ],
         "variants": [(3.0, 4.0, 1.0, 18.0, 4, 10)],
         "var": "x",
-        "x_beschreibung": "der Anzahl $x$ Bestellungen pro Monat",
+        "x_beschreibung": "der Anzahl $x$ der Bestellungen pro Monat",
         "y_beschreibung1": "die monatlichen Kosten bei MealBasic in Euro",
         "y_beschreibung2": "die monatlichen Kosten bei MealPlus in Euro",
         "name1": "MealBasic",
         "name2": "MealPlus",
         "func_name1": "K_B",
         "func_name2": "K_P",
-        "breakeven_frage": "Bestimme die Bestellanzahl, bei der beide Lieferdienstmodelle gleich teuer sind.",
-        "links_frage": "In einem Monat werden {x_left_text} aufgegeben. Entscheide, welches Modell günstiger ist.",
-        "rechts_frage": "In einem Monat werden {x_right_text} aufgegeben. Entscheide, welches Modell günstiger ist.",
+        "breakeven_frage": "Bestimme die Anzahl der Bestellungen, bei der beide Mitgliedschaften gleich teuer sind.",
+        "links_frage": "In einem Monat werden {x_left_text} aufgegeben. Entscheide, welche Mitgliedschaft günstiger ist.",
+        "rechts_frage": "In einem Monat werden {x_right_text} aufgegeben. Entscheide, welche Mitgliedschaft günstiger ist.",
         "x_unit": "Bestellungen",
     },
     {
         "kontext": "Für regelmäßige Bahnfahrten werden zwei Ticketmodelle betrachtet:",
         "items": [
-            "Einzelticket-Modell: keine Monatsgebühr und {m1} € pro Fahrt.",
-            "Pendlerkarte: {b2} € Monatsgebühr, dafür kostet jede Fahrt {m_diff} € weniger als im Einzelticket-Modell.",
+            "Einzeltickets: keine Grundgebühr, jede Fahrt kostet {m1} €.",
+            "Pendlerkarte: {b2} € Monatsgebühr, dafür kostet jede Fahrt {m_diff} € weniger als mit Einzelticket.",
         ],
         "variants": [(4.0, 0.0, 1.5, 50.0, 12, 30)],
         "var": "x",
-        "x_beschreibung": "der Anzahl $x$ Fahrten pro Monat",
-        "y_beschreibung1": "die monatlichen Kosten beim Einzelticket-Modell in Euro",
+        "x_beschreibung": "der Anzahl $x$ der Fahrten pro Monat",
+        "y_beschreibung1": "die monatlichen Kosten mit Einzeltickets in Euro",
         "y_beschreibung2": "die monatlichen Kosten mit Pendlerkarte in Euro",
         "name1": "Einzeltickets",
         "name2": "Pendlerkarte",
         "func_name1": "K_E",
         "func_name2": "K_P",
-        "breakeven_frage": "Bestimme die Fahrtenzahl, bei der beide Ticketmodelle gleich teuer sind.",
-        "links_frage": "Eine Person fährt monatlich {x_left_text}. Entscheide, welches Ticketmodell günstiger ist.",
-        "rechts_frage": "Eine Person fährt monatlich {x_right_text}. Entscheide, welches Ticketmodell günstiger ist.",
+        "breakeven_frage": "Bestimme die Anzahl der Fahrten, bei der beide Ticketmodelle gleich teuer sind.",
+        "links_frage": "Eine Person unternimmt monatlich {x_left_text}. Entscheide, welches Ticketmodell günstiger ist.",
+        "rechts_frage": "Eine Person unternimmt monatlich {x_right_text}. Entscheide, welches Ticketmodell günstiger ist.",
         "x_unit": "Fahrten",
     },
     {
-        "kontext": "Zwei Softwarelizenzen werden für ein Team verglichen:",
+        "kontext": "Für ein Team werden zwei Lizenzmodelle einer Software verglichen:",
         "items": [
-            "Team Basic kostet {b1} € Grundgebühr und {m1} € pro Nutzerlizenz.",
-            "Bei Team Pro ist die Grundgebühr um {b_diff} € höher als bei Team Basic, jede Nutzerlizenz kostet dafür {m_diff} € weniger.",
+            "Team Basic kostet monatlich {b1} € Grundgebühr und {m1} € pro Nutzerlizenz.",
+            "Bei Team Pro ist die monatliche Grundgebühr um {b_diff} € höher als bei Team Basic, jede Nutzerlizenz kostet dafür {m_diff} € weniger.",
         ],
         "variants": [(14.0, 20.0, 9.0, 70.0, 5, 15)],
         "var": "x",
@@ -1011,9 +1027,9 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "name2": "Team Pro",
         "func_name1": "K_B",
         "func_name2": "K_P",
-        "breakeven_frage": "Bestimme die Nutzerzahl, bei der beide Softwarelizenzen gleich teuer sind.",
-        "links_frage": "Das Team benötigt {x_left_text}. Entscheide, welche Lizenz günstiger ist.",
-        "rechts_frage": "Das Team benötigt {x_right_text}. Entscheide, welche Lizenz günstiger ist.",
+        "breakeven_frage": "Bestimme die Anzahl der Nutzerlizenzen, bei der beide Lizenzmodelle gleich teuer sind.",
+        "links_frage": "Das Team benötigt {x_left_text}. Entscheide, welches Lizenzmodell günstiger ist.",
+        "rechts_frage": "Das Team benötigt {x_right_text}. Entscheide, welches Lizenzmodell günstiger ist.",
         "x_unit": "Lizenzen",
     },
     {
@@ -1039,7 +1055,7 @@ _SZENARIEN_VERGLEICH: list[dict] = [
     {
         "kontext": "Zwei Wartungsverträge für eine Heizungsanlage werden verglichen:",
         "items": [
-            "Vertrag Standard kostet {b1} € Grundpauschale und {m1} € pro Einsatzstunde.",
+            "Der Vertrag Standard kostet eine jährliche Grundpauschale von {b1} € und {m1} € pro Einsatzstunde.",
             "Beim Vertrag Komfort ist die Grundpauschale um {b_diff} € höher als beim Vertrag Standard, jede Einsatzstunde kostet dafür {m_diff} € weniger.",
         ],
         "variants": [(55.0, 30.0, 35.0, 110.0, 2, 6)],
@@ -1052,28 +1068,28 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "func_name1": "K_S",
         "func_name2": "K_K",
         "breakeven_frage": "Bestimme die Einsatzzeit, bei der beide Wartungsverträge gleich teuer sind.",
-        "links_frage": "Im Jahr werden {x_left_text} Einsatzzeit erwartet. Entscheide, welcher Vertrag günstiger ist.",
-        "rechts_frage": "Im Jahr werden {x_right_text} Einsatzzeit erwartet. Entscheide, welcher Vertrag günstiger ist.",
+        "links_frage": "Erwartet wird eine Einsatzzeit von {x_left_text} im Jahr. Entscheide, welcher Vertrag günstiger ist.",
+        "rechts_frage": "Erwartet wird eine Einsatzzeit von {x_right_text} im Jahr. Entscheide, welcher Vertrag günstiger ist.",
         "x_unit": "h",
     },
     {
-        "kontext": "Zwei Schwimmbadpumpen können ein Becken mit Wasser füllen:",
+        "kontext": "Zwei Becken werden gleichzeitig mit Wasser gefüllt, jedes mit einer eigenen Pumpe:",
         "items": [
-            "Pumpe A ist bereits mit {b1} m³ Vorfüllung verbunden und fördert {m1} m³ pro Stunde.",
-            "Pumpe B startet bei {b2} m³ Vorfüllung und fördert {m2} m³ pro Stunde.",
+            "Becken A enthält zu Beginn bereits {b1} m³ Wasser, seine Pumpe fördert {m1} m³ pro Stunde.",
+            "Becken B ist zu Beginn leer, seine Pumpe fördert {m2} m³ pro Stunde.",
         ],
         "variants": [(8.0, 20.0, 12.0, 0.0, 3, 8)],
         "var": "t",
         "x_beschreibung": "der Füllzeit $t$ in Stunden",
-        "y_beschreibung1": "das erreichte Wasservolumen mit Pumpe A in Kubikmetern",
-        "y_beschreibung2": "das erreichte Wasservolumen mit Pumpe B in Kubikmetern",
-        "name1": "Pumpe A",
-        "name2": "Pumpe B",
+        "y_beschreibung1": "das Wasservolumen in Becken A in Kubikmetern",
+        "y_beschreibung2": "das Wasservolumen in Becken B in Kubikmetern",
+        "name1": "Becken A",
+        "name2": "Becken B",
         "func_name1": "W_A",
         "func_name2": "W_B",
-        "breakeven_frage": "Bestimme die Füllzeit, nach der beide Pumpenmodelle dasselbe Wasservolumen ergeben.",
-        "links_frage": "Das Becken soll nach {x_left_text} möglichst viel Wasser enthalten. Entscheide, welche Pumpe vorteilhafter ist.",
-        "rechts_frage": "Das Becken soll nach {x_right_text} möglichst viel Wasser enthalten. Entscheide, welche Pumpe vorteilhafter ist.",
+        "breakeven_frage": "Bestimme die Zeit, nach der beide Becken gleich viel Wasser enthalten.",
+        "links_frage": "Entscheide, welches Becken nach {x_left_text} mehr Wasser enthält.",
+        "rechts_frage": "Entscheide, welches Becken nach {x_right_text} mehr Wasser enthält.",
         "x_unit": "h",
     },
 ]
@@ -1185,8 +1201,8 @@ class SachsituationEineFunktionGenerator(TaskGenerator):
                     antworten.append(f"$ {var} = ${numerical_analysis_calc(x0)}")
 
             tasks.append(Task(
-                einleitung=text,
-                fragen=fragen,
+                einleitung=_euro(text),
+                fragen=[_euro(f) for f in fragen],
                 antworten=antworten,
             ))
 
@@ -1257,23 +1273,21 @@ class SachsituationVergleichGenerator(TaskGenerator):
             # damit die richtige Wahl zwischen beiden Angeboten wechselt.
             if rng.random() < 0.5:
                 dec_frage = sz["links_frage"].format(
-                    x_left_text=_fmt_wert(x_left, sz["x_unit"])
+                    x_left_text=_fmt_wert(x_left * sz.get("x_anzeige_faktor", 1), sz["x_unit"])
                 )
                 dec_x = x_left
             else:
                 dec_frage = sz["rechts_frage"].format(
-                    x_right_text=_fmt_wert(x_right, sz["x_unit"])
+                    x_right_text=_fmt_wert(x_right * sz.get("x_anzeige_faktor", 1), sz["x_unit"])
                 )
                 dec_x = x_right
 
             fragen = [
                 (
-                    f"Bestimme die Gleichung der Funktion ${fn1}({var})$, die "
-                    f"{sz['y_beschreibung1']} in Abhängigkeit von {sz['x_beschreibung']} angibt."
+                    _equation_question(sz, fn1, var, "y_beschreibung1")
                 ),
                 (
-                    f"Bestimme die Gleichung der Funktion ${fn2}({var})$, die "
-                    f"{sz['y_beschreibung2']} in Abhängigkeit von {sz['x_beschreibung']} angibt."
+                    _equation_question(sz, fn2, var, "y_beschreibung2")
                 ),
                 sz["breakeven_frage"],
                 dec_frage,
@@ -1286,8 +1300,8 @@ class SachsituationVergleichGenerator(TaskGenerator):
             ]
 
             tasks.append(Task(
-                einleitung=text,
-                fragen=fragen,
+                einleitung=_euro(text),
+                fragen=[_euro(f) for f in fragen],
                 antworten=antworten,
             ))
 

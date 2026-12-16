@@ -160,11 +160,11 @@ Integrale und Gleichungen löst du mit dem Rechner.
 
 <div data-ab-training="7" data-raum="2,2,2,2,1" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="7" markdown="1">
-a) $\int_3^9 u(t)\,dt\approx 47{,}06$ GE
+a) $\frac{1}{2-0}\int_0^2 u(t)\,dt\approx\frac{6{,}16}{2}=3{,}08$ GE/Jahr
 
-b) $\int_0^{10} u(t)\,dt\approx 65{,}56$ GE
+b) $\int_3^9 u(t)\,dt\approx 47{,}06$ GE
 
-c) $\frac{1}{2-0}\int_0^2 u(t)\,dt\approx\frac{6{,}16}{2}=3{,}08$ GE/Jahr
+c) $\int_0^{10} u(t)\,dt\approx 65{,}56$ GE
 
 d) $\int_0^{z} u(t)\,dt=33 \Rightarrow z\approx 5{,}74$, also nach ca. 5,74 Jahren
 
@@ -179,19 +179,19 @@ e) $u(3)\approx 6{,}42$ GE/Jahr
 
 Integrale und Gleichungen löst du mit dem Rechner.
 
-<div data-ab-training="6" data-raum="1,4,2,2,2" data-titel="Aufgabe 5">
+<div data-ab-training="6" data-raum="4,1,2,2,2" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="6" markdown="1">
 Marktaustritt: $-1{,}8t^2+36t=t\cdot(-1{,}8t+36)=0 \Rightarrow t=0$ oder $t=20$. Das Produkt wird nach 20 Monaten vom Markt genommen.
 
-a) $a(9)\approx 4{,}87$ ME/Monat
+a) $\int_0^{20} a(t)\,dt\approx 168{,}84$ ME
 
-b) $\int_0^{20} a(t)\,dt\approx 168{,}84$ ME
+b) $a(9)\approx 4{,}87$ ME/Monat
 
-c) $\frac{1}{2-0}\int_0^2 a(t)\,dt\approx\frac{40{,}35}{2}\approx 20{,}18$ ME/Monat
+c) $\int_6^{15} a(t)\,dt\approx 36{,}93$ ME
 
 d) $\int_0^{z} a(t)\,dt=104 \Rightarrow z\approx 4{,}42$, also nach ca. 4,42 Monaten
 
-e) $\int_6^{15} a(t)\,dt\approx 36{,}93$ ME
+e) $\frac{1}{2-0}\int_0^2 a(t)\,dt\approx\frac{40{,}35}{2}\approx 20{,}18$ ME/Monat
 
 </div>
 </div>

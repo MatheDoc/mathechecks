@@ -115,7 +115,7 @@ Drei Fragen sind zu klären:
 2. Zu welchem Zeitpunkt wird bewertet? Guthaben am Ende → Endwert, heute nötiger oder angelegter Betrag → Barwert.
 3. Welche Größe ist gesucht: der End- oder Barwert, die Rate $r$ oder die Laufzeit $n$?
 
-Bei Jonas könnte zum Beispiel gefragt sein, wie lange er 1 200 € nachschüssig einzahlen muss, bis 10 000 € zusammen sind: Aus $10\,000 = \frac{1\,200 \cdot (1{,}025^n - 1)}{0{,}025}$ folgt $1{,}025^n \approx 1{,}2083$ und $n \approx 7{,}66$ – also erst im achten Jahr.
+Bei Jonas könnte zum Beispiel gefragt sein, wie lange er 1 200 € nachschüssig einzahlen muss, bis 10 000 € zusammen sind: Aus $10\,000 = \frac{1\,200 \cdot (1{,}025^n - 1)}{0{,}025}$ folgt $1{,}025^n \approx 1{,}2083$ und $n \approx 7{,}66$ Jahre.
 
 {% include check-anker.html nummer="3" %}
 
@@ -147,7 +147,7 @@ $$
 0 = 7\,212{,}72 \cdot 1{,}025^n - \frac{1\,000 \cdot (1{,}025^n - 1)}{0{,}025}
 $$
 
-Ausklammern von $1{,}025^n$ liefert $1{,}025^n \approx 1{,}22$ und $n \approx 8{,}05$: Das Kapital reicht für acht volle Entnahmen, im neunten Jahr bleibt nur noch ein kleiner Rest.
+Ausklammern von $1{,}025^n$ liefert $1{,}025^n \approx 1{,}22$ und $n \approx 8{,}05$: So viele Jahre reicht das Kapital.
 
 {% include check-anker.html nummer="5" %}
 

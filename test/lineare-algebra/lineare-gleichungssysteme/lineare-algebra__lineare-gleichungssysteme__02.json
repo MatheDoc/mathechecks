@@ -13,7 +13,7 @@
         {
             "frage": "Es gilt \\(I=(1\\;1\\;0\\mid3)\\) und \\(II=(2\\;3\\;1\\mid8)\\). Was ergibt \\(II-2I\\)?",
             "antworten": ["\\((0\\;1\\;1\\mid2)\\)", "\\((0\\;2\\;1\\mid5)\\)", "\\((1\\;2\\;1\\mid5)\\)", "\\((0\\;1\\;1\\mid5)\\)"],
-            "fehler": ["Erste Zeile nur einmal subtrahiert", "Ersten Eintrag falsch berechnet", "Rechte Seite nur einmal vermindert"]
+            "fehler": ["Faktor 2 nur auf den ersten Eintrag angewendet", "Zeile I nur einmal subtrahiert", "Rechte Seite nur einmal vermindert"]
         },
         {
             "frage": "Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Pivot bereits null. Welcher Eintrag wird als Nächstes eliminiert?",
@@ -23,7 +23,7 @@
         {
             "frage": "Es gilt \\(II=(0\\;1\\;2\\mid5)\\) und \\(III=(0\\;3\\;7\\mid16)\\). Was ergibt \\(III-3II\\)?",
             "antworten": ["\\((0\\;0\\;1\\mid1)\\)", "\\((0\\;0\\;5\\mid11)\\)", "\\((0\\;2\\;5\\mid11)\\)", "\\((0\\;0\\;1\\mid16)\\)"],
-            "fehler": ["Zeile II nur einmal subtrahiert", "Faktor 3 nicht auf alle Einträge angewendet", "Rechte Seite nicht mit umgeformt"]
+            "fehler": ["Faktor 3 nur auf den zweiten Eintrag angewendet", "Zeile II nur einmal subtrahiert", "Rechte Seite nicht mit umgeformt"]
         },
         {
             "frage": "Woran erkennst du bei einem 3×3-LGS die obere Dreiecksform?",
@@ -43,7 +43,7 @@
         {
             "frage": "Es gilt \\(x_1+x_2+x_3=9\\), \\(x_2=2\\) und \\(x_3=3\\). Wie groß ist \\(x_1\\)?",
             "antworten": ["\\(4\\)", "\\(5\\)", "\\(10\\)", "\\(14\\)"],
-            "fehler": ["Nur einen bekannten Wert berücksichtigt", "Rechenfehler bei der Subtraktion", "Bekannte Werte addiert statt subtrahiert"]
+            "fehler": ["Summe der bekannten Werte angegeben", "Einen bekannten Wert addiert statt subtrahiert", "Bekannte Werte addiert statt subtrahiert"]
         },
         {
             "frage": "Der erste Eintrag der ersten Matrixzeile ist 0, darunter steht eine 1. Was ist ein sinnvoller erster Schritt?",

@@ -5,6 +5,8 @@
 //                                      optional data-raum="a,b,…" Schreibzeilen je Teilaufgabe;
 //                                      .ab-training-loesung[data-aufgabe="i"] darin ersetzt die Endwert-Lösung
 //                                      Baumwahl (tree-choice) wird zu „Zeichne das Baumdiagramm“
+//                                      questionOrder „shuffle“ (checks.json): Teilfragen fest gemischt wie im
+//                                      Training (Seed check_id#i); data-raum und eigene Lösung folgen der gemischten Reihenfolge
 //   [data-ab-fehler]                   Fehler finden (fehlerloesungen/NN-<sammlung>.html);
 //                                      optional data-zusatz="…" als weiterer Auftrag,
 //                                      data-raum="n" (Summe) oder "a,b,c" (je Auftrag) Schreibzeilen
@@ -12,6 +14,7 @@
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261215-zahlformat";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261215-zahlformat";
+import { shuffleQuestionsInTask } from "./utils/task-order.js";
 
 const body = document.body;
 const ctx = {
@@ -20,6 +23,7 @@ const ctx = {
     checkId: body.dataset.checkId,
     sammlung: body.dataset.sammlung,
     nummer: String(body.dataset.nummer).padStart(2, "0"),
+    questionOrder: body.dataset.questionOrder,
 };
 const basis = `/lernbereiche/${ctx.gebiet}/${ctx.lernbereich}`;
 
@@ -222,8 +226,9 @@ async function training(host) {
         eigene.set(parseInt(d.dataset.aufgabe, 10), d);
     });
     wahl.forEach((i) => {
-        const a = daten[i];
-        if (!a) return;
+        if (!daten[i]) return;
+        // Reihenfolge der Teilfragen wie in checks.json festgelegt; fester Seed, damit Blatt und Lösung zusammenpassen.
+        const a = ctx.questionOrder === "shuffle" ? shuffleQuestionsInTask(daten[i], `${ctx.checkId}#${i}`) : daten[i];
         const box = el("div", "ab-training");
         // Arbeitsauftrag für die Eingaben in der Darstellung (a.auftrag) steht im Druck hinter der Einleitung.
         box.appendChild(el("p", null, a.auftrag ? `${a.einleitung} ${a.auftrag}` : a.einleitung));
@@ -596,6 +601,11 @@ function mitFolgendemZusammenhalten(wurzel) {
 const schalter = document.getElementById("ab-loesungen-schalter");
 schalter?.addEventListener("change", () => {
     body.classList.toggle("ab-ohne-loesungen", !schalter.checked);
+    // Im verborgenen Lösungsblatt gezeichnete Diagramme haben die Plotly-Standardbreite (700 px, breiter als
+    // der Satzspiegel); dann verkleinert Chromium beim Drucken das ganze Dokument. Beim Einblenden anpassen.
+    if (schalter.checked) {
+        document.querySelectorAll("#ab-loesungsblatt .js-plotly-plot").forEach((d) => window.Plotly?.Plots.resize(d));
+    }
 });
 
 aufbauen();

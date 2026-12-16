@@ -1,0 +1,94 @@
+# Warm-Up zu Check 10 „Zwei Zusammenhänge vergleichen“ (Lineare Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__lineare-funktionen__10
+abschluss: '<p>Im Training stellst du zwei Gleichungen auf, berechnest die Stelle gleicher Werte und entscheidest, welches Angebot günstiger ist. Rechts der Stelle liegt das Angebot mit der größeren Steigung oben; „günstiger“ ist der kleinere Wert.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Wann lohnt sich welches Angebot?'
+    text: '<p>Eine Kletterhalle bietet zwei Modelle an. Ohne Mitgliedschaft kostet jeder Besuch 8 €. Mit Mitgliedschaft zahlt man 20 € im Monat und 3 € je Besuch. Für $x$ Besuche im Monat:</p>$$K_O(x)=8x\qquad K_M(x)=3x+20$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '8*x', name: 'ohne Mitgliedschaft' }
+        - { term: '3*x+20', name: 'mit Mitgliedschaft' }
+      xMin: 0
+      xMax: 8
+      yMin: 0
+      yMax: 64
+      xSchritt: 1
+      ySchritt: 8
+      xAchse: 'x: Besuche'
+      yAchse: 'Kosten in €'
+      punkte:
+        - { id: s, x: 4, y: 32, label: '(4|32)', ax: -40, ay: -25 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Gleich teuer wann?'
+        text: '<p>Wo sich die Geraden schneiden, kosten beide gleich viel. Gleichsetzen:</p>$$\begin{align*}8x&=3x+20\quad|-3x\\ 5x&=20\quad|:5\\ x&=4\end{align*}$$<p>Bei 4 Besuchen kosten beide Modelle 32 €.</p>'
+        zeige: { punkte: [s] }
+      - typ: auswahl
+        frage: 'Schau dir die Geraden an. Welches Modell ist bei 6 Besuchen günstiger?'
+        optionen:
+          - 'mit Mitgliedschaft'
+          - 'ohne Mitgliedschaft'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Günstiger ist das Modell, dessen Gerade bei $x=6$ unten liegt.'
+        danach: '<p>Rechts der Schnittstelle liegt die Gerade mit der größeren Steigung oben, hier „ohne Mitgliedschaft“. Ab 5 Besuchen lohnt sich also die Mitgliedschaft.</p><p><strong>Merke:</strong> Terme gleichsetzen ergibt die Stelle gleicher Werte. Auf jeder Seite davon ist ein Angebot vorn: Testwert einsetzen oder Steigungen vergleichen.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Zwei Abos'
+    text: '<p>Ein Streamingdienst bietet zwei Abos an. <strong>Basis:</strong> 5 € im Monat und 0,30 € je heruntergeladenem Film. <strong>Premium:</strong> 15 € im Monat und 0,10 € je Film.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>a)</strong> Gleichungen und <strong>b)</strong> Stelle gleicher Kosten'
+        knopf: 'Rechnung zeigen'
+        text: '<p>$x$: Anzahl der Filme, $K(x)$: Kosten in € pro Monat.</p>$$K_B(x)=0{,}3x+5\qquad K_P(x)=0{,}1x+15$$$$\begin{align*}0{,}3x+5&=0{,}1x+15\quad|-0{,}1x\\ 0{,}2x+5&=15\quad|-5\\ 0{,}2x&=10\quad|:0{,}2\\ x&=50\end{align*}$$<p>Bei 50 Filmen kosten beide Abos 20 €.</p>'
+      - typ: auswahl
+        frage: '<strong>c)</strong> Testwert $x=20$: $K_B(20)=11$, $K_P(20)=17$. Welches Abo ist bei weniger als 50 Filmen günstiger?'
+        optionen:
+          - 'Basis'
+          - 'Premium'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Günstiger ist der kleinere Wert: $11&lt;17$.'
+        danach: '<p>Unter 50 Filmen ist Basis günstiger, darüber Premium. Das passt zu den Steigungen: Bei Basis kostet jeder Film mehr, seine Kosten wachsen schneller.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Ein Angebot im Vergleich beschrieben'
+    text: '<p>Zwei Carsharing-Angebote für einen Tag:</p><p><strong>A:</strong> 6 € Grundbetrag und 0,40 € je Kilometer.<br><strong>B:</strong> Der Grundbetrag ist um 9 € höher als bei A, dafür ist jeder Kilometer um 0,15 € günstiger.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Angabe'
+        titel_rechts: 'Bedeutung'
+        paare:
+          - { links: '6 € Grundbetrag', rechts: '$b_A=6$' }
+          - { links: '0,40 € je Kilometer', rechts: '$m_A=0{,}4$' }
+          - { links: 'Grundbetrag um 9 € höher', rechts: '$b_B=6+9=15$' }
+          - { links: 'Kilometer um 0,15 € günstiger', rechts: '$m_B=0{,}4-0{,}15=0{,}25$' }
+        danach: '$$K_A(x)=0{,}4x+6\qquad K_B(x)=0{,}25x+15$$'
+
+  - phase: mitmachen
+    titel: 'Gleich teuer, und dann?'
+    text: '$$K_A(x)=0{,}4x+6\qquad K_B(x)=0{,}25x+15$$<p>$x$: gefahrene Kilometer, $K(x)$: Kosten in €.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Bei welcher Strecke sind beide Angebote gleich teuer?'
+        felder:
+          - { label: '$x=$', loesung: 60, einheit: 'km' }
+        hinweis: 'Setze gleich: $0{,}4x+6=0{,}25x+15$. Dann $-0{,}25x$ und $-6$.'
+      - typ: auswahl
+        frage: 'Geplant ist eine Fahrt von 80 km. Welches Angebot ist günstiger?'
+        optionen:
+          - 'A'
+          - 'B'
+        korrekt: 1
+        mischen: false
+        hinweis: 'A hat die größere Steigung und liegt rechts von $x=60$ oben, ist dort also teurer.'
+        danach: '<p>$K_A(80)=38$ €, $K_B(80)=35$ €. Bei mehr als 60 km ist B günstiger.</p>'

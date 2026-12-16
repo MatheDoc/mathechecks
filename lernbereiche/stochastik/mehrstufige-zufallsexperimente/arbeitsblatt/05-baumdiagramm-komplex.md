@@ -77,8 +77,8 @@ Nach verschiedenen Ästen kann es auch mit unterschiedlichen Ausgängen weiterge
    - Anteil aller mit zwei Merkmalen: am Pfadende.
    - Gesamtanteil über mehrere Gruppen: Summe von Pfadenden, an keiner einzelnen Stelle.
    - Absolute Häufigkeit: durch die Gesamtzahl teilen.
-3. **Baumdiagramm vervollständigen:** An jedem Knoten summieren sich die Äste zu 1. Pfadende = Produkt der Äste, rückwärts: fehlender Ast = Pfadende : Produkt der übrigen Äste des Pfads. Fehlendes Pfadende = Summe − übrige Pfadenden. Kontrolle: Alle Pfadenden ergeben 1.
-4. **Baumdiagramm auswerten:** Anteil innerhalb einer Gruppe am Ast, Anteil aller mit zwei Merkmalen am Pfadende, Gesamtanteil als Summe von Pfadenden.
+3. **Baumdiagramm vervollständigen:** An jedem Knoten summieren sich die Äste zu 1. Pfadende = Produkt der Äste, rückwärts: fehlender Ast = Pfadende : Produkt der übrigen Äste des Pfads. Fehlendes Pfadende = Gesamtanteil − übrige Pfadenden. Kontrolle: Alle Pfadenden ergeben 1.
+4. **Baumdiagramm auswerten:** dieselbe Zuordnung rückwärts lesen, im Sachzusammenhang antworten.
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -93,7 +93,7 @@ Zeichne zu jedem Sachverhalt das Baumdiagramm ohne Wahrscheinlichkeiten und gib 
 
 a) In einem Café bestellen die Gäste Kaffee (K), Tee (T) oder nichts zu trinken (N). Kaffee gibt es mit Milch (M) oder schwarz (S), Tee mit Zucker (Z), mit Honig (H) oder ungesüßt (U).
 
-<div class="ab-raum" style="--zeilen:4"></div>
+<div class="ab-raum" style="--zeilen:5"></div>
 
 b) Ein Unternehmen wählt Auszubildende in zwei Schritten aus. Wer den Online-Test besteht (T), wird zum Vorstellungsgespräch eingeladen, wer ihn nicht besteht (N), erhält eine Absage. Nach dem Gespräch gibt es eine Zusage (Z) oder eine Absage (A).
 
@@ -117,7 +117,7 @@ An einer Schule wurden 1 200 Schülerinnen und Schüler gefragt, ob und wie sie
 
 {% include baumdiagramm-allgemein.html baum="G[①](U[②|③] V[④|⑤]) B[⑥](U[⑦|⑧] V[⑨|⑩]) K[⑪|⑫]" %}
 
-a) Gib zu jeder Angabe an, an welcher Stelle sie im Baumdiagramm steht, und trage den Wert ein. Die erste Zeile ist ausgefüllt.
+a) Gib zu jeder Angabe an, an welcher Stelle sie im Baumdiagramm steht oder aus welchen Stellen sie sich ergibt, und trage den Wert ein. Die erste Zeile ist ausgefüllt.
 
 | Angabe | Stelle im Baum | Wert |
 |---|---|---|
@@ -125,20 +125,16 @@ a) Gib zu jeder Angabe an, an welcher Stelle sie im Baumdiagramm steht, und trag
 | 70 % der Nutzer von G nutzen die App vor allem zur Prüfungsvorbereitung. | | |
 | 12 % aller Befragten nutzen B vor allem zur Unterhaltung. | | |
 | Insgesamt nutzen 27 % aller Befragten eine App vor allem zur Unterhaltung. | | |
-{: .ab-ausfuelltabelle}
+{: .ab-ausfuelltabelle .ab-ausfuelltabelle--breit}
 
-b) Vervollständige die Rechnung:
+b) Vervollständige die Rechnung (erst die linke, dann die rechte Spalte):
 
 $$
 \begin{align*}
-② &= 1-\luecke[15mm]=\luecke[15mm]\\
-③ &= 0{,}27-\luecke[15mm]=\luecke[15mm]\\
-① \cdot ② &= ③ \Rightarrow ① = \luecke[15mm] : \luecke[15mm]=\luecke[15mm]\\
-⑥ &= 1-\luecke[15mm]-\luecke[15mm]=\luecke[15mm]\\
-⑥ \cdot ⑦ &= ⑧ \Rightarrow ⑦ = \luecke[15mm] : \luecke[15mm]=\luecke[15mm]\\
-⑨ &= \luecke[15mm]\\
-⑤ &= \luecke[15mm]\cdot\luecke[15mm]=\luecke[15mm]\\
-⑩ &= \luecke[15mm]\cdot\luecke[15mm]=\luecke[15mm]
+② &= 1-\luecke[15mm]=\luecke[15mm] & ⑦ &= \luecke[15mm] : \luecke[15mm]=\luecke[15mm]\\[1mm]
+③ &= 0{,}27-\luecke[15mm]=\luecke[15mm] & ⑨ &= \luecke[15mm]\\[1mm]
+① &= \luecke[15mm] : \luecke[15mm]=\luecke[15mm] & ⑤ &= \luecke[15mm]\cdot\luecke[15mm]=\luecke[15mm]\\[1mm]
+⑥ &= 1-\luecke[15mm]-\luecke[15mm]=\luecke[15mm] & ⑩ &= \luecke[15mm]\cdot\luecke[15mm]=\luecke[15mm]
 \end{align*}
 $$
 
@@ -189,7 +185,7 @@ d) Die Nutzer der kostenlosen Version: Am Ast von G nach V steht $0{,}7$, am Ast
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="0" data-raum="5,0,2,3,2" data-titel="Aufgabe 4">
+<div data-ab-training="0" data-raum="6,0,2,3,2" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="0" markdown="1">
 a) Jede Prüfung ist eine Stufe (F oder M). Nur nach M geht es weiter, nach der zweiten Nachbesserung endet jeder Pfad. Gegeben: Ast zu M: $0{,}4$, Pfadende M → F: $\frac{1\,600}{5\,000}=0{,}32$, Ast von M → M nach F: $0{,}3$.
 
@@ -210,7 +206,7 @@ e) Pfade F und M → F: $0{,}6+0{,}32=0{,}92$, also 92 % aller Bauteile.
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-<div data-ab-fehler data-raum="6" data-titel="Aufgabe 5" data-zusatz="Woran hätte man ohne Rechnung erkennen können, dass das Pfadende von K → B im fehlerhaften Baum nicht stimmen kann?"></div>
+<div data-ab-fehler data-raum="7" data-titel="Aufgabe 5" data-zusatz="Die Kontrolle „Summe der Pfadenden gleich 1“ geht im fehlerhaften Baum auf. Mit welchem Abgleich wäre der Fehler trotzdem aufgefallen?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
@@ -224,7 +220,7 @@ b) Bestimme die Wahrscheinlichkeit, dass das Spiel drei Sätze dauert.
 
 c) Bestimme die Wahrscheinlichkeit, dass Anna das Spiel gewinnt, und vergleiche sie mit der Wahrscheinlichkeit, dass sie einen einzelnen Satz gewinnt.
 
-<div class="ab-raum" style="--zeilen:8"></div>
+<div class="ab-raum" style="--zeilen:11"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
 a) Nach zwei gleichen Sätzen (A → A oder B → B) ist das Spiel beendet, nur nach 1 : 1 folgt ein dritter Satz.

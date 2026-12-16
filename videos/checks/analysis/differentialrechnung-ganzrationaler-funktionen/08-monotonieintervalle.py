@@ -16,7 +16,7 @@ def f(x: float) -> float:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-2.5, 2.5, 1), y=(-2, 4, 1), x_zahlen=(-1, 1))
+        achsen = self.achsen(x=(-2.5, 2.5, 1), y=(-2, 4, 1), x_zahlen=(-1, 1), y_zahlen=(-2, -1, 3, 4))
         graph = achsen.plot(f, x_range=[-2.1, 2.1], color=GRAPH, stroke_width=6)
         # Abschnitte des Graphen: wachsend BLAU, fallend ROSE
         teile = [
