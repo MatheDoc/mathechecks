@@ -2,9 +2,9 @@
 
 ## Dokumentstatus
 
-Stand 2026-12-14 (Rückmeldung zu den Prototypen eingearbeitet, siehe `arbeitsblatt/feedback.md`; Auswertung der Prüfberichte vom 2026-12-14, siehe `arbeitsblatt/pruefberichte/extern/_auswertung.md`). Das Arbeitsblatt ist seit 2026-12-13 ein **Modul** (Dokument zu einem Check, Spalte der Übersicht), kein Lernformat (`plattform/lernformate.md`, „Module statt Formate zu einem Check“). Regeldokument des Moduls; Prüfberichte in `arbeitsblatt/pruefberichte/`. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
+Stand 2026-12-17 (eingearbeitet: Rückmeldung des Fachautors zu den Prototypen vom 2026-12-10, Auswertung der Prüfberichte vom 2026-12-14). Das Arbeitsblatt ist seit 2026-12-13 ein **Modul** (Dokument zu einem Check, Spalte der Übersicht), kein Lernformat (`plattform/lernformate.md`, „Module statt Formate zu einem Check“). Regeldokument des Moduls; Prüfberichte in `arbeitsblatt/pruefberichte/`. Abschnitt **Offene Fragen** ist Diskussionsgrundlage, nicht entschieden.
 
-Prototyp für sechs Checks gebaut, nach dem Gerüst unten, verlinkt in der Spalte „Arbeitsblatt“ der Übersicht (siehe **Umsetzung**): Marktgleichgewicht – Grundlagen (Checks 1 und 3), dann als Probelauf der Regeln an möglichst verschiedenen Checks LGS Check 2, Zinseszins Check 1, Hypothesentests Check 2, ganzrationale ökonomische Funktionen Check 4 (2026-12-08).
+Begonnen mit sechs Prototypen (2026-12-08); inzwischen 16 Blätter in 13 Lernbereichen, nach dem Gerüst unten, verlinkt in der Spalte „Arbeitsblatt“ der Übersicht (siehe **Umsetzung**).
 
 ## Zweck
 
@@ -133,7 +133,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 
 ### Trainingsaufgabe (9)
 
-- **1–3 Aufgaben** aus dem Pool des Checks je nach Länge (meist zwei; bei sehr langen eine, bei sehr kurzen auch mehr), ohne Anpassung, jede als eigene nummerierte Aufgabe.
+- **1–3 Aufgaben** aus dem Pool des Checks je nach Länge (meist zwei; bei sehr langen eine, bei sehr kurzen auch mehr; nur eine auch, wenn sich die Aufgaben des Pools so gleichen, dass eine zweite nichts Neues übt, dann lieber eine eigene Aufgabe, z. B. selbst zeichnen, Vorbild Binomialverteilung 04), ohne Anpassung, jede als eigene nummerierte Aufgabe.
 - **Verschieden, nicht doppelt** (2026-12-14): Mehrere Aufgaben decken möglichst die verschiedenen Varianten des Checks ab (Hypothesentest links- und rechtsseitig; $n$, $p$ und $k$ bei der Binomialverteilung; Rangkriterium mit eindeutiger, keiner und unendlich vielen Lösungen; Polypol und Monopol). Unabhängig davon möglichst verschiedene Reihenfolgen der Teilfragen (wo die Reihenfolge beliebig ist) und verschiedene Dimensionen (Matrizen). Zwei Aufgaben mit denselben Teilfragen in derselben Reihenfolge sind eine Wiederholung, keine Progression.
 - **Plausibel:** Aufgaben mit unplausiblem Kontext (Kleinwagen über 20 Jahre finanziert) oder mit einer Teilfrage, deren Antwort in der Angabe steht, nicht wählen; in der Übergabe melden (Generator). Die Aufgaben steigen in der Schwierigkeit, wie die Aufgabenblöcke des Integral-Blatts (siehe **Erprobung**): erst eine mit handlichen Zahlen (z. B. LGS mit Koeffizient 1 vor $x_1$), dann eine schwierigere (entschieden 2026-12-10).
 - Lückentext-Felder werden Antwortkästchen (Auswahl) oder Karofläche (Zahl).

@@ -13,7 +13,14 @@ Rollen: Die **Kontext-KI** führt diesen Skill aus, erstellt das Blatt und entsc
 
 Verbindlich: `docs/arbeitsblatt.md` (Gerüst, Regeln je Baustein, Schreibraum, Lücken, Lösungsblatt, Umsetzung), `docs/inhalte.md` (u. a. Rundung von Zwischenergebnissen), LaTeX- und Typografie-Konventionen aus `CLAUDE.md`. Anrede „du“.
 
-Vorbilder (Aufbau der Quelldatei, Platzhalter, Ton), jeweils mit ihrer Datei in `fehlerloesungen/`: die nach den Regeln vom 2026-12-14 erstellten Blätter ertragsgesetzliche Kostenfunktionen 05 (Szenario), Binomialverteilung 04 (Histogramme), Tilgungsrechnung 07, bedingte Wahrscheinlichkeiten 02 (Baumdiagramme). Ältere Blätter wählen Training oder Abschlusscheck zum Teil noch mit `auto` und ohne eigene Trainingslösung; Marktgleichgewicht 03 ist bewusst noch auf altem Stand und kein Vorbild. Wo ein Blatt vom Regeldokument abweicht, gilt das Regeldokument.
+Vorbilder, jeweils mit ihrer Datei in `fehlerloesungen/`: vier nach den Regeln vom 2026-12-14 erstellte Blätter. Sie zeigen Format und Ton, vor allem aber gute didaktische Entscheidungen: Progression, Auswahl und Anzahl der Trainingsaufgaben, eigene Aufgaben, wo der Pool nicht reicht.
+
+- **Ertragsgesetzliche Kostenfunktionen 05:** Der schwierigste Schritt (Information → Bedingung → Gleichung) wird zuerst isoliert in einer Ausfülltabelle geübt, dann im Szenario mit vorgegebenem Gerüst, dann frei. Zwei Trainingsaufgaben mit verschiedenen Kennzahlen (variable Stückkosten bzw. Betriebsoptimum).
+- **Binomialverteilung 04:** Nur eine Trainingsaufgabe, weil der Pool gleichförmig ist und eine zweite nichts Neues übt. Dafür eine eigene Aufgabe, in der die Lernenden selbst ein Histogramm berechnen und zeichnen.
+- **Tilgungsrechnung 07:** Die zwei Trainingsaufgaben decken die beiden Varianten des Checks ab (Sondertilgung, Tilgungspause); die hinführende Lückenrechnung bleibt im Szenario.
+- **Bedingte Wahrscheinlichkeiten 02:** Vor dem Rechnen eine Strukturfrage ohne Zahlen (welche zwei Angaben legen den Baum fest?), danach ein teilweise gelöster Baum, eine Trainingsaufgabe.
+
+Übertragen wird die Überlegung, nicht die Gestalt: Aufgabentypen, Anzahl, Reihenfolge und Formulierungen ergeben sich aus Check, Skript, Pool und Test des jeweiligen Blatts. Gleicht ein neues Blatt im Aufbau einem Vorbild, ist das zu begründen. Ältere Blätter wählen Training oder Abschlusscheck zum Teil noch mit `auto` und ohne eigene Trainingslösung; Marktgleichgewicht 03 ist bewusst noch auf altem Stand und kein Vorbild. Wo ein Blatt vom Regeldokument abweicht, gilt das Regeldokument.
 
 ## 1. Quellen lesen
 
