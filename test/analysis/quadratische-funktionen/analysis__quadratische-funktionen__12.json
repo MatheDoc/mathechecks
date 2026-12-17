@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Eine Zielfunktion ist eine nach unten geöffnete Parabel. Welche Art von Extremwert liegt im Scheitel?",
-            "antworten": ["ein Maximum", "ein Minimum", "eine Nullstelle", "kein Extremwert"],
-            "fehler": ["Öffnungsrichtung dem falschen Extremwert zugeordnet", "Scheitel mit einer Nullstelle verwechselt", "Den Extremwert einer nach unten geöffneten Parabel übersehen"]
+            "frage": "Eine Zielfunktion ist eine nach unten geöffnete Parabel. Was liefert ihr Scheitelpunkt?",
+            "antworten": ["den größten Wert", "den kleinsten Wert", "eine Nullstelle", "den Schnittpunkt mit der \\(y\\)-Achse"],
+            "fehler": ["Öffnung und Art des Extremwerts verwechselt", "Scheitelpunkt mit Nullstelle verwechselt", "Scheitelpunkt mit \\(y\\)-Achsenabschnitt verwechselt"]
         },
         {
-            "frage": "Eine Zielfunktion ist eine nach oben geöffnete Parabel. Welche Art von Extremwert liegt im Scheitel?",
-            "antworten": ["ein Minimum", "ein Maximum", "eine Wendestelle", "kein Extremwert"],
-            "fehler": ["Öffnungsrichtung dem falschen Extremwert zugeordnet", "Scheitel einer Parabel mit einer Wendestelle verwechselt", "Den Extremwert einer nach oben geöffneten Parabel übersehen"]
+            "frage": "Für welche Zielfunktion liefert der Scheitelpunkt einen kleinsten Wert?",
+            "antworten": ["\\(V(v)=0{,}01v^2-v+40\\)", "\\(A(x)=-2x^2+40x\\)", "\\(h(t)=-5t^2+30t\\)", "\\(E(p)=-50p^2+600p\\)"],
+            "fehler": ["negatives \\(a\\) bedeutet größter Wert", "negatives \\(a\\) bedeutet größter Wert", "negatives \\(a\\) bedeutet größter Wert"]
         },
         {
-            "frage": "Der Gewinn \\(G(x)\\) hat den Scheitel \\(S(5\\mid20)\\), wobei \\(x\\) der Stückpreis ist. Was bedeutet die x-Koordinate?",
-            "antworten": ["Bei einem Stückpreis von \\(5\\) € ist der Gewinn extremal.", "Der größte Gewinn beträgt \\(5\\) €.", "Es werden genau \\(5\\) Stück verkauft.", "Die Fixkosten betragen \\(5\\) €."],
-            "fehler": ["x-Koordinate mit dem extremalen Gewinnwert verwechselt", "Stückpreis ohne Angabe als Verkaufsmenge gedeutet", "Stückpreis fälschlich als Fixkosten gedeutet"]
+            "frage": "Die Höhe einer Rakete ist \\(h(t)=-5(t-4)^2+80\\) (\\(t\\) in s, \\(h\\) in m). Was bedeutet die \\(4\\)?",
+            "antworten": ["Nach \\(4\\) s ist die Rakete am höchsten.", "Die Rakete erreicht höchstens \\(4\\) m.", "Die Rakete landet nach \\(4\\) s.", "Die Rakete startet in \\(4\\) m Höhe."],
+            "fehler": ["Stelle und Wert verwechselt", "Scheitelstelle mit Nullstelle verwechselt", "Scheitelstelle mit Startwert verwechselt"]
         },
         {
-            "frage": "Der Gewinn \\(G(x)\\) hat den Hochpunkt \\(S(5\\mid20)\\). Was bedeutet die y-Koordinate?",
-            "antworten": ["Der maximale Gewinn beträgt \\(20\\) €.", "Der optimale Stückpreis beträgt \\(20\\) €.", "Es werden \\(20\\) Stück verkauft.", "Der Gewinn ist bei \\(x=20\\) null."],
-            "fehler": ["Extremalen Gewinnwert mit dem optimalen Eingabewert verwechselt", "Gewinnwert ohne Angabe als Verkaufsmenge gedeutet", "y-Koordinate des Hochpunkts fälschlich als Nullstelle interpretiert"]
+            "frage": "Die Höhe einer Rakete ist \\(h(t)=-5(t-4)^2+80\\) (\\(t\\) in s, \\(h\\) in m). Wie hoch fliegt sie höchstens?",
+            "antworten": ["\\(80\\) m", "\\(4\\) m", "\\(75\\) m", "\\(400\\) m"],
+            "fehler": ["Stelle statt Wert", "Öffnungsfaktor mit dem Wert verrechnet", "Werte multipliziert"]
         },
         {
-            "frage": "Die Fläche ist \\(A(x)=-2(x-3)^2+18\\). Bei welchem \\(x\\) ist sie maximal?",
-            "antworten": ["bei \\(x=3\\)", "bei \\(x=-3\\)", "bei \\(x=18\\)", "bei \\(x=2\\)"],
-            "fehler": ["Vorzeichen in der Scheitelpunktform falsch abgelesen", "y-Koordinate des Scheitels als x-Stelle übernommen", "Betrag des Leitkoeffizienten als Scheitelstelle übernommen"]
+            "frage": "Der Verbrauch eines Fahrzeugs ist \\(V(v)=0{,}002(v-60)^2+4{,}8\\). Bei welcher Geschwindigkeit ist er am kleinsten?",
+            "antworten": ["bei \\(60\\) km/h", "bei \\(4{,}8\\) km/h", "bei \\(-60\\) km/h", "bei \\(0\\) km/h"],
+            "fehler": ["Wert statt Stelle", "Vorzeichen in der Klammer falsch gedeutet", "kleinsten Wert am Rand vermutet"]
         },
         {
-            "frage": "Die Fläche ist \\(A(x)=-2(x-3)^2+18\\). Wie groß ist ihr Maximum?",
-            "antworten": ["\\(18\\)", "\\(3\\)", "\\(-2\\)", "\\(15\\)"],
-            "fehler": ["x-Koordinate statt y-Koordinate des Scheitels abgelesen", "Leitkoeffizienten statt Scheitelwert übernommen", "Scheitelkoordinaten fälschlich voneinander subtrahiert"]
+            "frage": "Ein Rechteck hat den Umfang \\(20\\) m und die Seitenlänge \\(x\\). Wie lang ist die andere Seite?",
+            "antworten": ["\\(10-x\\)", "\\(20-x\\)", "\\(20-2x\\)", "\\(\\frac{20}{x}\\)"],
+            "fehler": ["Umfang nicht halbiert", "nur eine Seite doppelt gezählt", "Flächeninhalt statt Umfang vorgegeben"]
         },
         {
-            "frage": "Für \\(f(x)=-x^2+6x+1\\): Welche Rechnung bestimmt die Scheitelstelle \\(d\\)?",
-            "antworten": ["\\(d=-\\frac{6}{2\\cdot(-1)}\\)", "\\(d=\\frac{6}{2\\cdot(-1)}\\)", "\\(d=-\\frac{1}{2\\cdot6}\\)", "\\(d=-\\frac{-1}{2\\cdot6}\\)"],
-            "fehler": ["Minuszeichen in \\(d=-\\frac{b}{2a}\\) weggelassen", "Konstanten Term \\(c\\) statt des linearen Koeffizienten \\(b\\) in den Zähler eingesetzt", "Leitkoeffizienten und linearen Koeffizienten vertauscht"]
+            "frage": "Ein Rechteck hat den Umfang \\(20\\) m und die Seitenlänge \\(x\\). Welche Zielfunktion beschreibt den Flächeninhalt?",
+            "antworten": ["\\(A(x)=x(10-x)\\)", "\\(A(x)=x(20-x)\\)", "\\(A(x)=2x+2(10-x)\\)", "\\(A(x)=x^2+10\\)"],
+            "fehler": ["Umfang nicht halbiert", "Umfang statt Flächeninhalt", "Seitenlänge falsch aufgestellt"]
         },
         {
-            "frage": "Für \\(f(x)=-x^2+6x+1\\): Wie groß ist die Scheitelstelle \\(d\\)?",
-            "antworten": ["\\(3\\)", "\\(-3\\)", "\\(6\\)", "\\(1\\)"],
-            "fehler": ["Vorzeichen in \\(d=-\\frac{b}{2a}\\) falsch ausgewertet", "Linearen Koeffizienten ohne Division übernommen", "Konstanten Term als Scheitelstelle übernommen"]
+            "frage": "Für \\(A(x)=-2x^2+40x\\): Wie groß ist die Scheitelstelle \\(d\\)?",
+            "antworten": ["\\(10\\)", "\\(20\\)", "\\(-10\\)", "\\(40\\)"],
+            "fehler": ["durch \\(2\\) statt durch \\(2a\\) geteilt", "Vorzeichen in \\(d=-\\frac{b}{2a}\\) vergessen", "\\(b\\) übernommen"]
         },
         {
-            "frage": "Die Kostenfunktion \\(K(x)=2(x-4)^2+10\\) besitzt ein Minimum. Welche Aussage ist richtig?",
-            "antworten": ["Die minimalen Kosten betragen \\(10\\) bei \\(x=4\\).", "Die minimalen Kosten betragen \\(4\\) bei \\(x=10\\).", "Die maximalen Kosten betragen \\(10\\) bei \\(x=4\\).", "Die minimalen Kosten betragen \\(2\\) bei \\(x=4\\)."],
-            "fehler": ["x- und y-Koordinate des Scheitels vertauscht", "Bei positiver Öffnung den Scheitel als Maximum gedeutet", "Leitkoeffizienten statt y-Koordinate des Scheitels als Minimum verwendet"]
+            "frage": "Du hast die Scheitelstelle \\(d\\) einer Zielfunktion \\(Z\\) bestimmt. Wie erhältst du den größten bzw. kleinsten Wert?",
+            "antworten": ["\\(Z(d)\\) berechnen", "\\(Z(0)\\) berechnen", "\\(Z(x)=0\\) lösen", "\\(d\\) ist bereits der Wert."],
+            "fehler": ["\\(y\\)-Achsenabschnitt statt Scheitelwert", "Nullstellen statt Scheitelwert", "Stelle und Wert verwechselt"]
         },
         {
-            "frage": "Welche Information brauchst du nach der Scheitelstelle \\(d\\), um den extremalen Wert einer Zielfunktion \\(Z\\) zu erhalten?",
-            "antworten": ["den Funktionswert \\(Z(d)\\)", "nur den Leitkoeffizienten \\(a\\)", "eine beliebige Nullstelle", "die Steigung einer Geraden"],
-            "fehler": ["Leitkoeffizienten allein mit dem extremalen Funktionswert verwechselt", "Eine Nullstelle statt der y-Koordinate des Scheitels gesucht", "Ein lineares Merkmal statt des Funktionswerts am Scheitel verwendet"]
+            "frage": "Ein Draht der Länge \\(40\\) cm wird geteilt. Aus dem einen Stück (Länge \\(x\\)) wird ein Quadrat gebogen. Wie lang ist eine Seite dieses Quadrats?",
+            "antworten": ["\\(\\frac{x}{4}\\)", "\\(\\frac{40-x}{4}\\)", "\\(x\\)", "\\(\\frac{x}{2}\\)"],
+            "fehler": ["anderes Drahtstück genommen", "Stücklänge als Seitenlänge", "Umfang nur halbiert"]
         }
     ]
 }

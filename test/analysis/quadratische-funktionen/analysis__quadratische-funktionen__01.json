@@ -1,54 +1,54 @@
 {
     "fragen": [
         {
-            "frage": "Der Graph von \\(f(x)=2x^2-3\\) ist eine Parabel. In welche Richtung ist sie geöffnet?",
-            "antworten": ["nach oben", "nach unten", "nach rechts", "Das hängt vom Vorzeichen von \\(c\\) ab."],
-            "fehler": ["Das positive Vorzeichen von \\(a\\) wurde als Öffnung nach unten gedeutet", "Eine quadratische Funktion wurde mit einer seitlich geöffneten Parabel verwechselt", "Die Öffnungsrichtung wurde fälschlich vom konstanten Term statt von \\(a\\) abhängig gemacht"]
+            "frage": "Eine Tabelle hat gleiche \\(x\\)-Schritte, die ersten Differenzen der Funktionswerte sind \\(3;\\ 5;\\ 7;\\ 9\\). Welcher Zusammenhang liegt vor?",
+            "antworten": ["quadratisch", "linear", "weder linear noch quadratisch", "Das lässt sich nicht entscheiden."],
+            "fehler": ["erste Differenzen nicht konstant, daher linear ausgeschlossen, aber nicht weiter geprüft", "zweite Differenzen (konstant 2) übersehen", "Prüfkriterium unbekannt"]
         },
         {
-            "frage": "Der Graph von \\(f(x)=-3x^2+1\\) ist eine Parabel. In welche Richtung ist sie geöffnet?",
-            "antworten": ["nach unten", "nach oben", "nach rechts", "Das hängt vom konstanten Term ab."],
-            "fehler": ["Das negative Vorzeichen von \\(a\\) wurde als Öffnung nach oben gedeutet", "Eine quadratische Funktion wurde mit einer seitlich geöffneten Parabel verwechselt", "Die Öffnungsrichtung wurde fälschlich vom konstanten Term statt von \\(a\\) abhängig gemacht"]
+            "frage": "Eine Tabelle hat gleiche \\(x\\)-Schritte, die ersten Differenzen der Funktionswerte sind \\(4;\\ 4;\\ 4;\\ 4\\). Welcher Zusammenhang liegt vor?",
+            "antworten": ["linear", "quadratisch", "weder linear noch quadratisch", "Das lässt sich nicht entscheiden."],
+            "fehler": ["konstante Differenzen mit konstanten zweiten Differenzen verwechselt", "Kriterium für linear unbekannt", "Prüfkriterium unbekannt"]
         },
         {
-            "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=(x-2)^2-3\\)?",
-            "antworten": ["\\(S(2\\mid -3)\\)", "\\(S(-2\\mid -3)\\)", "\\(S(2\\mid 3)\\)", "\\(S(-3\\mid 2)\\)"],
-            "fehler": ["Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt", "Vorzeichen des Summanden außerhalb der Klammer verändert", "Koordinaten des Scheitels vertauscht"]
+            "frage": "Die Funktionswerte einer Tabelle mit gleichen \\(x\\)-Schritten lauten \\(1;\\ 2;\\ 4;\\ 8;\\ 16\\). Welcher Zusammenhang liegt vor?",
+            "antworten": ["weder linear noch quadratisch", "quadratisch", "linear", "Das lässt sich nicht entscheiden."],
+            "fehler": ["wachsende Zuwächse vorschnell als quadratisch gedeutet", "nur die Zunahme gesehen", "Prüfkriterium unbekannt"]
         },
         {
-            "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=-2(x+1)^2+4\\)?",
-            "antworten": ["\\(S(-1\\mid 4)\\)", "\\(S(1\\mid 4)\\)", "\\(S(-1\\mid -4)\\)", "\\(S(4\\mid -1)\\)"],
-            "fehler": ["Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt", "Das negative \\(a\\) wurde fälschlich auf die Scheitelhöhe übertragen", "Koordinaten des Scheitels vertauscht"]
+            "frage": "Was ist bei einer quadratischen Funktion mit gleichen \\(x\\)-Schritten in der Wertetabelle konstant?",
+            "antworten": ["die zweiten Differenzen", "die ersten Differenzen", "die Quotienten aufeinanderfolgender Werte", "die Funktionswerte"],
+            "fehler": ["Kriterium für lineare Funktionen", "Kriterium für exponentielles Wachstum", "Zusammenhang nicht verstanden"]
         },
         {
-            "frage": "Welche Nullstellen hat \\(f(x)=(x-2)(x+3)\\)?",
-            "antworten": ["\\(x_1=2\\) und \\(x_2=-3\\)", "\\(x_1=-2\\) und \\(x_2=3\\)", "\\(x_1=2\\) und \\(x_2=3\\)", "\\(x_1=-2\\) und \\(x_2=-3\\)"],
-            "fehler": ["Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt", "Beim Faktor \\(x+3\\) wurde das Vorzeichen nicht umgekehrt", "Beim Faktor \\(x-2\\) wurde das Vorzeichen nicht umgekehrt"]
+            "frage": "Welche Funktion ist quadratisch?",
+            "antworten": ["\\(f(x)=x(4-x)\\)", "\\(f(x)=(x+3)^2-x^2\\)", "\\(f(x)=2^x\\)", "\\(f(x)=3x+9\\)"],
+            "fehler": ["Quadrat in der Klammer gesehen, \\(x^2\\) hebt sich aber weg", "Exponentialfunktion mit Potenz verwechselt", "lineare Funktion"]
         },
         {
-            "frage": "Welche Nullstellen hat \\(f(x)=-(x+1)(x-4)\\)?",
-            "antworten": ["\\(x_1=-1\\) und \\(x_2=4\\)", "\\(x_1=1\\) und \\(x_2=-4\\)", "\\(x_1=-1\\) und \\(x_2=-4\\)", "\\(x_1=1\\) und \\(x_2=4\\)"],
-            "fehler": ["Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt", "Beim Faktor \\(x-4\\) wurde das Vorzeichen nicht umgekehrt", "Beim Faktor \\(x+1\\) wurde das Vorzeichen nicht umgekehrt"]
+            "frage": "Welcher Zusammenhang liegt bei \\(f(x)=(x+5)^2-x^2\\) vor?",
+            "antworten": ["linear", "quadratisch", "weder linear noch quadratisch", "konstant"],
+            "fehler": ["nur das Quadrat gesehen, nicht ausmultipliziert", "Term nicht vereinfacht", "\\(10x\\) beim Ausmultiplizieren vergessen"]
         },
         {
-            "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitel \\(S(1\\mid -2)\\). Welche Gleichung passt?",
-            "antworten": ["\\(f(x)=(x-1)^2-2\\)", "\\(f(x)=-(x-1)^2-2\\)", "\\(f(x)=(x+1)^2-2\\)", "\\(f(x)=(x-1)^2+2\\)"],
-            "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen der Scheitelstelle in der Klammer verwechselt", "Vorzeichen der Scheitelhöhe verwechselt"]
+            "frage": "Wie verändert sich der Flächeninhalt eines Quadrats, wenn die Seitenlänge verdoppelt wird?",
+            "antworten": ["Er wird vervierfacht.", "Er wird verdoppelt.", "Er wächst um 4 Einheiten.", "Er bleibt gleich."],
+            "fehler": ["proportionalen Zusammenhang angenommen", "additiv statt multiplikativ gedacht", "Zusammenhang nicht erkannt"]
         },
         {
-            "frage": "Eine Parabel ist nach unten geöffnet und hat die Nullstellen \\(-2\\) und \\(2\\). Welche Gleichung passt?",
-            "antworten": ["\\(f(x)=-(x+2)(x-2)\\)", "\\(f(x)=(x+2)(x-2)\\)", "\\(f(x)=-(x-2)^2\\)", "\\(f(x)=-(x+2)^2\\)"],
-            "fehler": ["Positives \\(a\\) öffnet die Parabel nach oben", "Die doppelte Nullstelle \\(2\\) statt der beiden gegebenen Nullstellen verwendet", "Die doppelte Nullstelle \\(-2\\) statt der beiden gegebenen Nullstellen verwendet"]
+            "frage": "Welcher Zusammenhang ist quadratisch?",
+            "antworten": ["Flächeninhalt eines Kreises in Abhängigkeit vom Radius", "Umfang eines Kreises in Abhängigkeit vom Radius", "Preis in Abhängigkeit von der Menge bei festem Stückpreis", "Kontostand bei jährlich 3 % Zinsen in Abhängigkeit von der Zeit"],
+            "fehler": ["Umfang wächst linear mit dem Radius", "proportionaler, also linearer Zusammenhang", "exponentielles Wachstum"]
         },
         {
-            "frage": "Eine nach oben geöffnete Parabel berührt die \\(x\\)-Achse im Punkt \\((3\\mid 0)\\). Welche Gleichung passt?",
-            "antworten": ["\\(f(x)=(x-3)^2\\)", "\\(f(x)=-(x-3)^2\\)", "\\(f(x)=(x+3)^2\\)", "\\(f(x)=x^2-3\\)"],
-            "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen der Berührstelle in der Klammer verwechselt", "Die Berührstelle wurde als Verschiebung nach unten gedeutet"]
+            "frage": "Für \\(f(x)=ax^2+bx+c\\) gilt \\(a=0\\). Welche Art von Funktion liegt vor?",
+            "antworten": ["eine lineare Funktion", "eine quadratische Funktion", "eine Exponentialfunktion", "keine Funktion"],
+            "fehler": ["Bedingung \\(a\\neq0\\) übersehen", "Funktionstypen verwechselt", "Begriff Funktion missverstanden"]
         },
         {
-            "frage": "Eine Parabel ist nach oben geöffnet und hat die Nullstellen \\(-1\\) und \\(3\\). Welche Gleichung passt?",
-            "antworten": ["\\(f(x)=(x+1)(x-3)\\)", "\\(f(x)=-(x+1)(x-3)\\)", "\\(f(x)=(x-1)(x+3)\\)", "\\(f(x)=(x+1)(x+3)\\)"],
-            "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen beider Nullstellen in den Faktoren verwechselt", "Beim Faktor zur Nullstelle \\(3\\) wurde das Vorzeichen verwechselt"]
+            "frage": "Die zweiten Differenzen einer Wertetabelle mit gleichen \\(x\\)-Schritten sind alle \\(0\\). Welcher Zusammenhang liegt vor?",
+            "antworten": ["linear", "quadratisch", "weder linear noch quadratisch", "Das lässt sich nicht entscheiden."],
+            "fehler": ["konstante zweite Differenzen ohne Blick auf den Wert 0 gedeutet", "Prüfkriterium falsch angewendet", "Prüfkriterium unbekannt"]
         }
     ]
 }
