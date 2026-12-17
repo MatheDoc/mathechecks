@@ -359,6 +359,9 @@ body {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
+    /* Unsichtbare Screenreader-Kopie jeder Formel (MathJax): Sie ist im Druck mitunter breiter als die Formel und
+       ragt dann über den Satzspiegel; Chromium verkleinert deshalb das ganze Dokument. Auf Papier überflüssig. */
+    .ab-blatt mjx-assistive-mml { display: none !important; }
 }
 
 /* Tabelle zum Ausfüllen (leere Zellen mit Schreibhöhe) */

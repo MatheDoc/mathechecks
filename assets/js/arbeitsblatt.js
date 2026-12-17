@@ -490,6 +490,8 @@ function graphenBeschriften(wurzel) {
 
 async function aufbauen() {
     const blatt = document.querySelector(".ab-blatt");
+    // Lösungsblatt während des Aufbaus sichtbar: Nur dann haben seine Diagramme und Formeln die echte Satzbreite.
+    body.classList.remove("ab-ohne-loesungen");
 
     // In Dokumentreihenfolge abarbeiten, damit das Lösungsblatt der Reihenfolge des Blatts folgt.
     const knoten = blatt.querySelectorAll(
@@ -525,6 +527,10 @@ async function aufbauen() {
         await window.MathJax.startup.promise;
         await window.MathJax.typesetPromise([document.body]);
     }
+    // Diagramme, die vor dem Einfügen gezeichnet wurden, haben die Plotly-Standardbreite (700 px, breiter als der
+    // Satzspiegel; dann verkleinert Chromium beim Drucken das ganze Dokument): an die Satzbreite anpassen.
+    if (window.Plotly) await Promise.all([...document.querySelectorAll(".js-plotly-plot")].map((d) => window.Plotly.Plots.resize(d)));
+    body.classList.toggle("ab-ohne-loesungen", !schalter?.checked);
     mitFolgendemZusammenhalten(blatt);
     body.classList.add("ab-bereit");
 }
@@ -601,11 +607,6 @@ function mitFolgendemZusammenhalten(wurzel) {
 const schalter = document.getElementById("ab-loesungen-schalter");
 schalter?.addEventListener("change", () => {
     body.classList.toggle("ab-ohne-loesungen", !schalter.checked);
-    // Im verborgenen Lösungsblatt gezeichnete Diagramme haben die Plotly-Standardbreite (700 px, breiter als
-    // der Satzspiegel); dann verkleinert Chromium beim Drucken das ganze Dokument. Beim Einblenden anpassen.
-    if (schalter.checked) {
-        document.querySelectorAll("#ab-loesungsblatt .js-plotly-plot").forEach((d) => window.Plotly?.Plots.resize(d));
-    }
 });
 
 aufbauen();

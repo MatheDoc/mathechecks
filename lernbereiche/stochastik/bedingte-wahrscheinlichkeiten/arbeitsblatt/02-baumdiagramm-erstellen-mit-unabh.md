@@ -232,7 +232,14 @@ b) Bekannt sind nur $P(A\cap B)=0{,}15$ und $P(\overline{A}\cap B)=0{,}1$. Vervo
 <div class="ab-raum" style="--zeilen:5"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
-a) $P(B)=P(A\cap B)+P(\overline{A}\cap B)=P(A)\cdot p+P(\overline{A})\cdot p=\left(P(A)+P(\overline{A})\right)\cdot p=1\cdot p=p$
+a)
+
+$$
+\begin{aligned}
+P(B)&=P(A\cap B)+P(\overline{A}\cap B)=P(A)\cdot p+P(\overline{A})\cdot p\\
+&=\left(P(A)+P(\overline{A})\right)\cdot p=1\cdot p=p
+\end{aligned}
+$$
 
 b) Mit a): $③=⑤=P(B)=0{,}15+0{,}1=0{,}25$, also $④=⑥=0{,}75$.
 

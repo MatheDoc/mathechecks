@@ -13,10 +13,11 @@ Ausgabe je Blatt in DIR (Standard: Temp-Ordner `arbeitsblatt-render`):
   <name>/loesungen.txt    mit --pruefung: Text des Lösungsblatts
 Meldet je Blatt die Seitenzahl (Blatt + Lösungen), Fehlerhinweise des Aufbaus (.ab-fehlerhinweis) und
 Konsolenfehler; beides muss leer sein. Dazu Prüfhinweise (mechanische Prüfung, ändert nichts am Blatt):
-Formeln und Tabellen über der Satzbreite, Aufgabe ohne Lösung, fehlender Baustein, Auswahl von Training
-und Abschlusscheck, Emojis, Satzregeln und geschützte Leerzeichen in Quelldatei und Fehlerlösung, Widget
-im Check-Abschnitt des Skripts, mehr als 8 Seiten ohne Lösungen. Jeden Prüfhinweis beheben oder bewusst
-stehen lassen (z. B. Widget mit vorhandener Druckvariante).
+verkleinerter Druck (etwas ragt über den Satzspiegel), Formeln und Tabellen über der Satzbreite,
+Aufgabe ohne Lösung, fehlender Baustein, Auswahl von Training und Abschlusscheck, Emojis, Satzregeln
+und geschützte Leerzeichen in Quelldatei und Fehlerlösung, Widget im Check-Abschnitt des Skripts,
+mehr als 8 Seiten ohne Lösungen. Jeden Prüfhinweis beheben oder bewusst stehen lassen (z. B. Widget mit
+vorhandener Druckvariante).
 Benötigt: playwright (mit Chromium), pymupdf, pillow.
 """
 import argparse
@@ -203,6 +204,17 @@ def uebersicht(pdf, ziel, spalten=5):
     return len(seiten)
 
 
+def druckgroesse(pdf):
+    """Maßstab des Drucks: Ragt etwas über den Satzspiegel, verkleinert Chromium das ganze Dokument.
+    Gemessen an der Titelzeile des Blatts (.ab-kopf h1, 17 pt)."""
+    for b in fitz.open(pdf)[0].get_text("dict")["blocks"]:
+        for zeile in b.get("lines", []):
+            for s in zeile["spans"]:
+                if 12 < s["size"] < 30:
+                    return s["size"] / 17
+    return 1.0
+
+
 def seitenbilder(pdf, ordner):
     for i, p in enumerate(fitz.open(pdf), 1):
         p.get_pixmap(dpi=110).save(ordner / f"seite-{i:02d}.png")
@@ -243,6 +255,10 @@ async def main(filter_, out, pruefung):
             ohne = next((i for i, s in enumerate(fitz.open(pdf)) if re.search(r"^Lösungen: ", s.get_text(), re.M)), n)
             if ohne > 8:
                 pruefhinweise.insert(0, f"{ohne} Seiten ohne Lösungen (Richtwert 6–8): Inhalt prüfen, Schreibraum nicht kürzen")
+            skala = druckgroesse(pdf)
+            if skala < 0.995:
+                pruefhinweise.insert(0, f"Druck auf {skala:.0%} verkleinert: etwas in Blatt oder Lösungen ragt über den Satzspiegel"
+                                        " (Seitenzahlen gelten für den verkleinerten Druck)")
             print(f"{name}: {ohne} + {n - ohne} Seiten", "| Fehlerhinweise:", hinweise or "keine", "| Konsole:", meldungen or "ok")
             for h in pruefhinweise:
                 print("   Prüfhinweis:", h)

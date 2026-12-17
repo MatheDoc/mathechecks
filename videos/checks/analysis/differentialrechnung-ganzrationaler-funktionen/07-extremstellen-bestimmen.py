@@ -1,4 +1,4 @@
-"""Check 06 – Einfache Extrempunkte.
+"""Check 07 – Einfache Extrempunkte.
 
 Kernidee: Am Hoch- und Tiefpunkt liegt die Tangente waagrecht, deshalb f'(x) = 0.
 Beispiel: f(x) = x^3 - 3x + 1, unverändert aus dem Musterbeispiel des Checks.
