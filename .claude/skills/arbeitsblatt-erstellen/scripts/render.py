@@ -18,7 +18,9 @@ Aufgabe ohne Lösung, fehlender Baustein, Auswahl von Training und Abschlusschec
 und geschützte Leerzeichen in Quelldatei und Fehlerlösung, Widget im Check-Abschnitt des Skripts,
 mehr als 8 Seiten ohne Lösungen. Jeden Prüfhinweis beheben oder bewusst stehen lassen (z. B. Widget mit
 vorhandener Druckvariante).
-Benötigt: playwright (mit Chromium), pymupdf, pillow.
+Benötigt: playwright (mit Chromium), pymupdf, pillow, in der Projekt-.venv installiert:
+    .venv/Scripts/python -m pip install -r .claude/skills/arbeitsblatt-erstellen/scripts/requirements.txt
+    .venv/Scripts/python -m playwright install chromium
 """
 import argparse
 import asyncio
@@ -31,7 +33,7 @@ import sys
 import tempfile
 import urllib.parse
 
-import fitz  # PyMuPDF
+import pymupdf as fitz
 from PIL import Image
 from playwright.async_api import async_playwright
 

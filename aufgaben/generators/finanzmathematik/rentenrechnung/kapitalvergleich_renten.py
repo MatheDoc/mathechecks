@@ -90,17 +90,19 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
         labels = ["Angebot A", "Angebot B", "Angebot C"]
 
         if verkauf:
-            kopf = f"{sz.subjekt} verkauft {sz.verkauf_akk}. Drei Interessenten machen folgende Angebote:<br>"
+            kopf = f"{sz.subjekt} verkauft {sz.verkauf_akk}. Drei Interessenten machen folgende Angebote:"
             entscheidung = f"Für welches Angebot sollte sich {sz.subjekt_im_satz} aus finanzmathematischer Sicht entscheiden?"
         else:
-            kopf = f"{sz.subjekt} kauft {sz.kauf_akk}. Der Verkäufer bietet drei Zahlungsvarianten an:<br>"
+            kopf = f"{sz.subjekt} kauft {sz.kauf_akk}. Der Verkäufer bietet drei Zahlungsvarianten an:"
             entscheidung = f"Welche Zahlungsvariante ist für {sz.subjekt_akk} aus finanzmathematischer Sicht am günstigsten?"
 
         intro = (
             kopf
-            + f"Angebot A: {text_a}.<br>"
-            + f"Angebot B: {text_b}.<br>"
-            + f"Angebot C: {text_c}.<br>"
+            + "<ul>"
+            + f"<li>Angebot A: {text_a}.</li>"
+            + f"<li>Angebot B: {text_b}.</li>"
+            + f"<li>Angebot C: {text_c}.</li>"
+            + "</ul>"
             + f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
         )
 

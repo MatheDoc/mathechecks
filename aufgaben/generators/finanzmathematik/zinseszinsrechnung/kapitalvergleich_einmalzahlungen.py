@@ -33,6 +33,11 @@ def _angebot_text(zahlungen: list[tuple[float, int]]) -> str:
     return ", ".join(teile[:-1]) + " und " + teile[-1]
 
 
+def _angebote_liste(a, b, c) -> str:
+    zeilen = (f"<li>Angebot {name}: {_angebot_text(z)}.</li>" for name, z in zip("ABC", (a, b, c)))
+    return "<ul>" + "".join(zeilen) + "</ul>"
+
+
 class KapitalvergleichEinmalzahlungenGenerator(TaskGenerator):
     generator_key = "finanzmathematik.zinseszinsrechnung.kapitalvergleich_einmalzahlungen"
 
@@ -88,19 +93,15 @@ class KapitalvergleichEinmalzahlungenGenerator(TaskGenerator):
 
         if verkauf:
             intro = (
-                f"{sz.subjekt} verkauft {sz.verkauf_akk}. Drei Interessenten machen folgende Angebote:<br>"
-                f"Angebot A: {_angebot_text(a)}.<br>"
-                f"Angebot B: {_angebot_text(b)}.<br>"
-                f"Angebot C: {_angebot_text(c)}.<br>"
+                f"{sz.subjekt} verkauft {sz.verkauf_akk}. Drei Interessenten machen folgende Angebote:"
+                f"{_angebote_liste(a, b, c)}"
                 f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
             )
             entscheidung = f"Für welches Angebot sollte sich {sz.subjekt_im_satz} aus finanzmathematischer Sicht entscheiden?"
         else:
             intro = (
-                f"{sz.subjekt} kauft {sz.kauf_akk}. Der Verkäufer bietet drei Zahlungsvarianten an:<br>"
-                f"Angebot A: {_angebot_text(a)}.<br>"
-                f"Angebot B: {_angebot_text(b)}.<br>"
-                f"Angebot C: {_angebot_text(c)}.<br>"
+                f"{sz.subjekt} kauft {sz.kauf_akk}. Der Verkäufer bietet drei Zahlungsvarianten an:"
+                f"{_angebote_liste(a, b, c)}"
                 f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
             )
             entscheidung = f"Welche Zahlungsvariante ist für {sz.subjekt_akk} aus finanzmathematischer Sicht am günstigsten?"

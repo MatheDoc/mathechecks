@@ -497,7 +497,7 @@
       <text>finanzmathematik__zinseszinsrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach der ersten Phase beträgt das Kapital 21 224,16 €. In der zweiten Phase gilt \(q_2 = 1{,}035\), \(n_2 = 4\). Welcher Ansatz liefert \(K_7\)?</p>]]></text>
+      <text><![CDATA[<p>Nach der ersten Phase beträgt das Kapital 15 600 €. In der zweiten Phase gilt \(q_2 = 1{,}025\), \(n_2 = 4\). Welcher Ansatz liefert das Endkapital \(K_{10}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(K_7 = 21\,224{,}16 \cdot 1{,}035^4\)</p>]]></text>
+      <text><![CDATA[<p>\(K_{10} = 15\,600 \cdot 1{,}025^4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K_7 = 21\,224{,}16 \cdot 1{,}035 \cdot 4\)</p>]]></text>
+      <text><![CDATA[<p>\(K_{10} = 15\,600 \cdot 1{,}025 \cdot 4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Das wäre lineare Verzinsung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K_7 = 21\,224{,}16 + 1{,}035^4\)</p>]]></text>
+      <text><![CDATA[<p>\(K_{10} = 15\,600 + 1{,}025^4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zinsfaktor wird multipliziert, nicht addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K_7 = 21\,224{,}16 \cdot 1{,}035^7\)</p>]]></text>
+      <text><![CDATA[<p>\(K_{10} = 15\,600 \cdot 1{,}025^{10}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Der zweite Zinsfaktor gilt nur für 4 Jahre</p>]]></text>
       </feedback>

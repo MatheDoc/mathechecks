@@ -8,7 +8,7 @@ a) Wie hoch ist das Guthaben am Ende der ersten Zinsphase?
 
 b) Mit welchem Zinssatz wurde das Kapital in der zweiten Zinsphase verzinst?
 
-**Schritt 1: Gegeben und gesucht am Zeitstrahl ordnen**
+**Gegeben und gesucht in einer Tabelle ordnen**
 
 | | Phase 1 | Phase 2 |
 | Dauer | $n_1 = 3$ | $n_2 = 5$ |
@@ -47,4 +47,4 @@ K_3 = \frac{25\,200}{1{,}035^5} \approx 21\,217{,}72\,\text{€}, \qquad
 q_1 = \sqrt[3]{\frac{21\,217{,}72}{20\,000}} \approx 1{,}0199
 $$
 
-also $p_1 \approx 1{,}99\,\%$. Die erste Teilfrage lautet in beiden Fällen gleich, die Rechenrichtung ist aber verschieden – deshalb lohnt sich der Blick auf den Zeitstrahl, bevor gerechnet wird.
+also $p_1 \approx 1{,}99\,\%$. Die erste Teilfrage lautet in beiden Fällen gleich, die Rechenrichtung ist aber verschieden – deshalb lohnt sich der Blick auf die Tabelle, bevor gerechnet wird: In welcher Phase liegt die Unbekannte?

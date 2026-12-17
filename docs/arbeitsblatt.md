@@ -39,7 +39,7 @@ Was ein gutes Arbeitsblatt ausmacht (Diskussion 2026-12-07), als Maßstab für a
 - **Abwechslungsreiche Aufgaben**, keine Reihen gleicher Aufgaben; Operatoren wie im Abitur.
 - **Differenzierung:** Grundanforderung für alle, Sternchenaufgabe für Schnelle.
 - **Selbstkontrolle:** Lösungsblatt und Ankreuzfragen (Abschlusscheck).
-- **Gestaltung:** wenig Text, klare Aufträge, Schreibraum (Karo) dort, wo gerechnet wird, wiederkehrende Elemente sehen auf allen Blättern gleich aus (Szenario grau hinterlegt, Überblick mit Rahmen, Musterbeispiel blau gerahmt, Fehler finden gestrichelt gerahmt, Aufgaben mit dünner Linie über dem Aufgabenkopf, dieselbe Linie zwischen Verständnisfrage und Infotext; keine Linie zwischen grauem Kasten und Verständnisfrage, weil beide zusammengehören). Musterbeispiel und Fehler finden sehen bewusst verschieden aus, damit sofort erkennbar ist, was richtig und was fehlerhaft ist. Keine Emojis oder Häkchen, auch wenn das Skript sie verwendet. Tabellen sind überall zentriert (Aufgaben, Musterbeispiel, Fehler finden, Lösungsblatt).
+- **Gestaltung:** wenig Text, klare Aufträge, Schreibraum (Karo) dort, wo gerechnet wird, wiederkehrende Elemente sehen auf allen Blättern gleich aus (Szenario grau hinterlegt, Überblick mit Rahmen, Musterbeispiel blau gerahmt, Fehler finden gestrichelt gerahmt, Aufgaben mit dünner Linie über dem Aufgabenkopf, dieselbe Linie zwischen Verständnisfrage und Infotext; keine Linie zwischen grauem Kasten und Verständnisfrage, weil beide zusammengehören). Musterbeispiel und Fehler finden sehen bewusst verschieden aus, damit sofort erkennbar ist, was richtig und was fehlerhaft ist. Keine Emojis oder Häkchen, auch wenn das Skript sie verwendet. Tabellen sind überall zentriert (Aufgaben, Musterbeispiel, Fehler finden, Lösungsblatt), ihre Zellen vertikal mittig (2026-12-17).
 
 ## Gerüst
 
@@ -219,7 +219,8 @@ Vom Fachautor entschieden. Die unabhängige Prüfung meldet diese Punkte nicht, 
 - **Abschlusscheck:** kein Rückverweis „falsch → Aufgabe X“; die Lösung nennt die Fehlvorstellung je falscher Antwort (2026-12-14).
 - **Sprache:** „wir“ im Musterbeispiel, Wechsel zwischen „wir“- und „man“-Stil und uneinheitliches Gendern sind in Ordnung (2026-12-14, 2026-12-16). Die Anrede bleibt „du“.
 - **Umbruch und Leerraum:** Das Musterbeispiel darf über zwei Seiten umbrechen (2026-12-14). Leerraum, weil eine Aufgabe geschlossen auf die nächste Seite rückt, und Leerraum nach der letzten Aufgabe sind in Ordnung.
-- **Trainingsaufgaben** (aus dem Export, unverändert): unrunde Zwischenrechnungen (2026-12-08); Lösungen von Ableseaufgaben als „≈ Wert“ ohne Toleranzangabe (2026-12-08); Lückentext-Antworten über der Karofläche (2026-12-16); Ergebnisschablone „$+$ ___ $x^2$“ auch bei negativem Koeffizienten; Formulierung „Das Betriebsoptimum beträgt … ME“ (2026-12-16).
+- **Trainingsaufgaben** (aus dem Export, unverändert): unrunde Zwischenrechnungen (2026-12-08); Lösungen von Ableseaufgaben als „≈ Wert“ ohne Toleranzangabe (2026-12-08); Lückentext-Antworten über der Karofläche (2026-12-16); Ergebnisschablone „$+$ ___ $x^2$“ auch bei negativem Koeffizienten; Formulierung „Das Betriebsoptimum beträgt … ME“ (2026-12-16); Entscheidungsfragen nur zum Ankreuzen, ohne eigene Begründung, auch wenn das Lernziel „begründen“ nennt (2026-12-17).
+- **Zahlsatz:** Beträge in Rechnungen (Musterbeispiel, Fehler finden, Lösungen) als Formel, im Fließtext (Trainingsaufgaben, Aufgabentexte) als normaler Text; der Wechsel der Schrift ist gewollt (2026-12-17).
 - **Musterbeispiel einer Steckbriefaufgabe:** Bedingungen aufstellen und das Gleichungssystem lösen genügt, eine eigene Probe braucht es nicht (2026-12-16).
 
 ## Ablage und Erstellung
