@@ -15,7 +15,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X=6) &= P(X\leq 6) - P(X\leq 5) = 0{,}9976 - 0{,}9887 = 0{,}0089 \\
-    P(X=6) &= Bcd(6;6;20;0{,}1) = 0{,}0089
+    P(X=6) &= \operatorname{Bcd}(6;6;20;0{,}1) = 0{,}0089
     \end{align*}
     $$
 
@@ -24,7 +24,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X\leq 4) &= 0{,}9568 \\
-    P(X\leq 4) &= Bcd(0;4;20;0{,}1) = 0{,}9568
+    P(X\leq 4) &= \operatorname{Bcd}(0;4;20;0{,}1) = 0{,}9568
     \end{align*}
     $$
 
@@ -33,7 +33,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X\geq 6) &= 1 - P(X\leq 5)=1-0{,}9887= 0{,}0113 \\
-    P(X\geq 6) &= Bcd(6;20;20;0{,}1) = 0{,}0113
+    P(X\geq 6) &= \operatorname{Bcd}(6;20;20;0{,}1) = 0{,}0113
     \end{align*}
     $$
 
@@ -42,7 +42,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X<3) &= P(X\leq 2)=0{,}6769 \\
-    P(X<3) &= Bcd(0;2;20;0{,}1) = 0{,}6769
+    P(X<3) &= \operatorname{Bcd}(0;2;20;0{,}1) = 0{,}6769
     \end{align*}
     $$
 
@@ -51,7 +51,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X>3) &= 1 - P(X\leq 3)=1-0{,}8670=0{,}1330 \\
-    P(X>3) &= Bcd(4;20;20;0{,}1) = 0{,}1330
+    P(X>3) &= \operatorname{Bcd}(4;20;20;0{,}1) = 0{,}1330
     \end{align*}
     $$
 
@@ -60,7 +60,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(1 < X \leq 5) &= P(X\leq 5) - P(X\leq 1)=0{,}9887-0{,}3917=0{,}5970 \\
-    P(1 < X \leq 5) &= Bcd(2;5;20;0{,}1) = 0{,}5970
+    P(1 < X \leq 5) &= \operatorname{Bcd}(2;5;20;0{,}1) = 0{,}5970
     \end{align*}
     $$
 
@@ -69,7 +69,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(3 \leq X < 9) &= P(X\leq 8) - P(X\leq 2)=0{,}9999-0{,}6769 = 0{,}3230 \\
-    P(3 \leq X < 9) &= Bcd(3;8;20;0{,}1) = 0{,}3230
+    P(3 \leq X < 9) &= \operatorname{Bcd}(3;8;20;0{,}1) = 0{,}3230
     \end{align*}
     $$
 
@@ -80,7 +80,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X<4 \text{ oder } X>7) &= P(X\leq 3) + (1 - P(X\leq 7))=0{,}8670 + 0{,}0004=0{,}8674 \\
-    P(X<4 \text{ oder } X>7) &= Bcd(0;3;20;0{,}1) + Bcd(8;20;20;0{,}1) =0{,}8670 + 0{,}0004=0{,}8674
+    P(X<4 \text{ oder } X>7) &= \operatorname{Bcd}(0;3;20;0{,}1) + \operatorname{Bcd}(8;20;20;0{,}1) =0{,}8670 + 0{,}0004=0{,}8674
     \end{align*}
     $$
 
@@ -91,7 +91,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X \leq 2{,}6) &= P(X \leq 2) = 0{,}6769\\
-    P(X \leq 2{,}6) &= Bcd(0;2;20;0{,}1) = 0{,}6769
+    P(X \leq 2{,}6) &= \operatorname{Bcd}(0;2;20;0{,}1) = 0{,}6769
     \end{align*}
     $$
 
@@ -102,7 +102,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X > 6{,}7) &= P(X \geq 7) = 1 - P(X \leq 6) = 1 - 0{,}9976 = 0{,}0024 \\
-    P(X > 6{,}7) &= P(X \geq 7)= Bcd(7;20;20;0{,}1) = 0{,}0024
+    P(X > 6{,}7) &= P(X \geq 7)= \operatorname{Bcd}(7;20;20;0{,}1) = 0{,}0024
     \end{align*}
     $$
 
@@ -113,7 +113,7 @@ Eine Basketballspielerin erzielt ($n=20$ und $p=0{,}1$)
     $$
     \begin{align*}
     P(X \leq 15)&=0{,}0432\\
-    P(X \leq 15)&=Bcd(0;15;20;0{,}9)=0{,}0432
+    P(X \leq 15)&=\operatorname{Bcd}(0;15;20;0{,}9)=0{,}0432
     \end{align*}
     $$
 

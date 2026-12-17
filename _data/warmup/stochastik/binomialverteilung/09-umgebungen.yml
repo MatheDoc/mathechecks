@@ -27,7 +27,7 @@ karten:
       - typ: aufdecken
         frage: 'Was heißt: $X$ weicht um <strong>höchstens 2</strong> vom Erwartungswert ab?'
         knopf: 'Zeigen'
-        text: '<p>$X$ liegt <strong>innerhalb</strong> der Grenzen $10-2=8$ und $10+2=12$:</p>$$\begin{align*}&P(8\leq X\leq 12)\\&=Bcd(8;12;20;0{,}5)\\&\approx 0{,}7368\end{align*}$$'
+        text: '<p>$X$ liegt <strong>innerhalb</strong> der Grenzen $10-2=8$ und $10+2=12$:</p>$$\begin{align*}&P(8\leq X\leq 12)\\&=\operatorname{Bcd}(8;12;20;0{,}5)\\&\approx 0{,}7368\end{align*}$$'
         zeige: { bereiche: [[8, 12]] }
       - typ: auswahl
         frage: 'Und: $X$ weicht um <strong>mindestens 3</strong> vom Erwartungswert ab. Welche Anzahlen gehören dazu?'
@@ -109,7 +109,7 @@ karten:
         frage: '<strong>Höchstens die 1,5-fache Standardabweichung</strong>: Die Grenzen sind $14{,}80$ und $25{,}20$. Trage die Anzahlen ein und berechne die Wahrscheinlichkeit.'
         layout: zeile
         felder:
-          - { label: '$Bcd($', einheit: '$;$', loesung: 15, toleranz: 0, aria: 'untere Grenze a' }
+          - { label: '$\operatorname{Bcd}($', einheit: '$;$', loesung: 15, toleranz: 0, aria: 'untere Grenze a' }
           - { einheit: '$;50;0{,}4)\approx$', loesung: 25, toleranz: 0, aria: 'obere Grenze b', zeige: { bereiche: [[15, 25]] } }
           - { loesung: 0.8887, aria: 'Wahrscheinlichkeit' }
         hinweis: 'Innerhalb bleiben: $14{,}80$ wird zu $15$, $25{,}20$ wird zu $25$.'
@@ -117,4 +117,4 @@ karten:
         frage: '<strong>Mindestens 12&nbsp;%</strong> vom Erwartungswert entfernt. Tipp: Die Grenzen sind $17{,}6$ und $22{,}4$.'
         felder:
           - { label: '$P\approx$', loesung: 0.4709, aria: 'Wahrscheinlichkeit', zeige: { bereiche: [[0, 17], [23, 50]] } }
-        hinweis: 'Außerhalb: $X\leq 17$ oder $X\geq 23$. Also $Bcd(0;17;50;0{,}4)+Bcd(23;50;50;0{,}4)$, erst am Ende runden.'
+        hinweis: 'Außerhalb: $X\leq 17$ oder $X\geq 23$. Also $\operatorname{Bcd}(0;17;50;0{,}4)+\operatorname{Bcd}(23;50;50;0{,}4)$, erst am Ende runden.'

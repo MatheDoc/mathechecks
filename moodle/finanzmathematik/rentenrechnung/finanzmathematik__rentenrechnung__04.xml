@@ -64,7 +64,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E_n = (K_0 + r) \cdot q^n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Raten werden nicht alle n Jahre verzinst</p>]]></text>
+        <text><![CDATA[<p>Die Raten werden nicht alle \(n\) Jahre verzinst</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>finanzmathematik__rentenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche beiden Formeln werden beim Kapitalauf- und -abbau kombiniert?</p>]]></text>
+      <text><![CDATA[<p>\(E_n\) und \(K_0\) sind gegeben, \(r\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Zinseszinsformel und Rentenendwertformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zinseszinsformel und Annuitätenformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n + K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Annuitätenformel gehört zur Tilgungsrechnung</p>]]></text>
+        <text><![CDATA[<p>Beim Kapitalaufbau wird der Zinseszinsanteil abgezogen, nicht addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Rentenbarwert- und Rentenendwertformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0)\cdot(q-1)}{q^n-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital wird mit der Zinseszinsformel bewertet</p>]]></text>
+        <text><![CDATA[<p>Das Startkapital muss aufgezinst werden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Annuitätenformel und Restschuldformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q^n-1)}{q-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide gehören zur Tilgungsrechnung</p>]]></text>
+        <text><![CDATA[<p>Durch den Faktor vor \(r\) teilen heißt mit seinem Kehrwert multiplizieren</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -276,7 +276,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(990\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechenfehler</p>]]></text>
+        <text><![CDATA[<p>Die nachschüssige Entnahme wurde wie eine vorschüssige mitverzinst: 1 100 − 110</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -476,7 +476,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Statt \(K_0 \cdot q^n\) wird \(K_0 \cdot q^{n+1}\) verwendet</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital wird unabhängig von der Zahlungsweise n Jahre verzinst</p>]]></text>
+        <text><![CDATA[<p>Das Startkapital wird unabhängig von der Zahlungsweise \(n\) Jahre verzinst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

@@ -11,24 +11,24 @@
             "fehler": ["Einheitsmatrix durch Nullmatrix ersetzt", "Gesuchtes Ergebnis bereits eingesetzt", "Matrix \\(A\\) doppelt statt Einheitsmatrix"]
         },
         {
-            "frage": "Wie viele Pivotspalten müssen links nacheinander bearbeitet werden, damit \\(E_3\\) entsteht?",
+            "frage": "Wie viele Spalten müssen links nacheinander bearbeitet werden, damit \\(E_3\\) entsteht?",
             "antworten": ["\\(3\\)", "\\(2\\)", "\\(4\\)", "\\(6\\)"],
-            "fehler": ["Eine Pivotspalte ausgelassen", "Trennspalte mitgezählt", "Spalten beider Hälften gezählt"]
+            "fehler": ["Eine Spalte ausgelassen", "Trennspalte mitgezählt", "Spalten beider Hälften gezählt"]
         },
         {
             "frage": "Links beginnen die ersten Einträge der Zeilen mit \\(1,1,3\\). Welche Umformung eliminiert den ersten Eintrag in \\(Z_3\\)?",
             "antworten": ["\\(Z_3\\leftarrow Z_3-3Z_1\\)", "\\(Z_3\\leftarrow Z_3-Z_1\\)", "\\(Z_1\\leftarrow Z_1-3Z_3\\)", "\\(Z_3\\leftarrow 3Z_3-Z_1\\)"],
-            "fehler": ["Falsches Vielfaches der Pivotzeile verwendet", "Falsche Zielzeile verändert", "Linearkombination eliminiert den Eintrag nicht"]
+            "fehler": ["Falsches Vielfaches von \\(Z_1\\) verwendet", "Falsche Zielzeile verändert", "Linearkombination eliminiert den Eintrag nicht"]
         },
         {
             "frage": "Eine 3×3-Matrix wird durch Vorwärtselimination in obere Dreiecksform gebracht. Welches Nullmuster ist das Ziel?",
             "antworten": ["\\(\\begin{pmatrix}*&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&0&0\\\\*&*&0\\\\*&*&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}0&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&*&0\\\\0&*&0\\\\0&0&0\\end{pmatrix}\\)"],
-            "fehler": ["Obere statt untere Einträge eliminiert", "Ersten Pivot fälschlich zu null gemacht", "Dritten Pivot fälschlich als null vorausgesetzt"]
+            "fehler": ["Obere statt untere Einträge eliminiert", "Ersten Diagonaleintrag fälschlich zu null gemacht", "Dritten Diagonaleintrag fälschlich als null vorausgesetzt"]
         },
         {
-            "frage": "Der dritte Pivot links ist \\(-1\\). Welcher Mikroschritt normiert ihn?",
-            "antworten": ["Die gesamte dritte Zeile mit \\(-1\\) multiplizieren", "Nur den linken Pivoteintrag durch \\(-1\\) teilen", "Die dritte Spalte mit \\(-1\\) multiplizieren", "Die dritte Zeile zur ersten addieren"],
-            "fehler": ["Zeilenumformung nicht auf die rechte Hälfte angewendet", "Spaltenoperation statt Zeilenoperation verwendet", "Pivot nicht normiert"]
+            "frage": "Der dritte Diagonaleintrag links ist \\(-1\\). Welcher Mikroschritt normiert ihn?",
+            "antworten": ["Die gesamte dritte Zeile mit \\(-1\\) multiplizieren", "Nur den linken Diagonaleintrag durch \\(-1\\) teilen", "Die dritte Spalte mit \\(-1\\) multiplizieren", "Die dritte Zeile zur ersten addieren"],
+            "fehler": ["Zeilenumformung nicht auf die rechte Hälfte angewendet", "Spaltenoperation statt Zeilenoperation verwendet", "Diagonaleintrag nicht normiert"]
         },
         {
             "frage": "Am Ende steht \\((E_3\\mid B)\\). Wo wird \\(A^{-1}\\) abgelesen?",
@@ -42,8 +42,8 @@
         },
         {
             "frage": "Welche Beobachtung bei vollständiger Reduktion zeigt, dass \\(A\\) nicht invertierbar ist?",
-            "antworten": ["In der linken Hälfte bleibt eine Nullzeile; \\(E_3\\) ist nicht erreichbar.", "In der rechten Hälfte tritt eine Null auf.", "Ein Pivot ist vor der Normierung nicht \\(1\\).", "Eine Zeile wird getauscht."],
-            "fehler": ["Einzelne Null rechts fälschlich als Ausschlusskriterium verwendet", "Nicht normierten Pivot fälschlich als endgültiges Hindernis angesehen", "Zulässigen Zeilentausch fälschlich als Nichtinvertierbarkeit gedeutet"]
+            "antworten": ["In der linken Hälfte bleibt eine Nullzeile; \\(E_3\\) ist nicht erreichbar.", "In der rechten Hälfte tritt eine Null auf.", "Ein Diagonaleintrag ist vor der Normierung nicht \\(1\\).", "Eine Zeile wird getauscht."],
+            "fehler": ["Einzelne Null rechts fälschlich als Ausschlusskriterium verwendet", "Nicht normierten Diagonaleintrag fälschlich als endgültiges Hindernis angesehen", "Zulässigen Zeilentausch fälschlich als Nichtinvertierbarkeit gedeutet"]
         },
         {
             "frage": "Welche Rechnung liefert den Eintrag \\((AB)_{31}\\) bei der Inversenkontrolle?",

@@ -3,12 +3,12 @@
         {
             "frage": "Wie lautet die Formel für das Endkapital beim Kapitalaufbau (nachschüssig)?",
             "antworten": ["\\(E_n = K_0 \\cdot q^n + R_n\\)", "\\(E_n = K_0 \\cdot q^n - R_n\\)", "\\(E_n = K_0 + R_n\\)", "\\(E_n = (K_0 + r) \\cdot q^n\\)"],
-            "fehler": ["Minus gilt beim Kapitalabbau", "Das Startkapital muss aufgezinst werden", "Die Raten werden nicht alle n Jahre verzinst"]
+            "fehler": ["Minus gilt beim Kapitalabbau", "Das Startkapital muss aufgezinst werden", "Die Raten werden nicht alle \\(n\\) Jahre verzinst"]
         },
         {
-            "frage": "Welche beiden Formeln werden beim Kapitalauf- und -abbau kombiniert?",
-            "antworten": ["Zinseszinsformel und Rentenendwertformel", "Zinseszinsformel und Annuitätenformel", "Rentenbarwert- und Rentenendwertformel", "Annuitätenformel und Restschuldformel"],
-            "fehler": ["Die Annuitätenformel gehört zur Tilgungsrechnung", "Das Startkapital wird mit der Zinseszinsformel bewertet", "Beide gehören zur Tilgungsrechnung"]
+            "frage": "\\(E_n\\) und \\(K_0\\) sind gegeben, \\(r\\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?",
+            "antworten": ["\\(r = \\dfrac{(E_n - K_0 \\cdot q^n)\\cdot(q-1)}{q^n-1}\\)", "\\(r = \\dfrac{(E_n + K_0 \\cdot q^n)\\cdot(q-1)}{q^n-1}\\)", "\\(r = \\dfrac{(E_n - K_0)\\cdot(q-1)}{q^n-1}\\)", "\\(r = \\dfrac{(E_n - K_0 \\cdot q^n)\\cdot(q^n-1)}{q-1}\\)"],
+            "fehler": ["Beim Kapitalaufbau wird der Zinseszinsanteil abgezogen, nicht addiert", "Das Startkapital muss aufgezinst werden", "Durch den Faktor vor \\(r\\) teilen heißt mit seinem Kehrwert multiplizieren"]
         },
         {
             "frage": "Beim Kapitalabbau werden Beträge …",
@@ -23,7 +23,7 @@
         {
             "frage": "\\(K_0 = 1\\,000\\) €, \\(r = 100\\) € nachschüssig, \\(q = 1{,}1\\), \\(n = 1\\), Kapitalabbau. Wie groß ist \\(E_1\\)?",
             "antworten": ["\\(1\\,000\\) €", "\\(900\\) €", "\\(1\\,100\\) €", "\\(990\\) €"],
-            "fehler": ["Das Startkapital muss zuerst aufgezinst werden: 1 100 − 100", "Die Entnahme wurde vergessen", "Rechenfehler"]
+            "fehler": ["Das Startkapital muss zuerst aufgezinst werden: 1 100 − 100", "Die Entnahme wurde vergessen", "Die nachschüssige Entnahme wurde wie eine vorschüssige mitverzinst: 1 100 − 110"]
         },
         {
             "frage": "\\(E_n\\) und \\(r\\) sind gegeben, \\(K_0\\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?",
@@ -43,7 +43,7 @@
         {
             "frage": "Vorschüssige Zahlungen beim Kapitalaufbau: Wie ändert sich die Formel?",
             "antworten": ["Statt \\(R_n\\) wird \\(\\overline{R}_n\\) verwendet", "Statt \\(K_0 \\cdot q^n\\) wird \\(K_0 \\cdot q^{n+1}\\) verwendet", "Es ändert sich nichts", "Das Vorzeichen vor \\(R_n\\) wechselt"],
-            "fehler": ["Das Startkapital wird unabhängig von der Zahlungsweise n Jahre verzinst", "Vorschüssige Raten werden ein Jahr länger verzinst", "Das Vorzeichen hängt von Aufbau oder Abbau ab"]
+            "fehler": ["Das Startkapital wird unabhängig von der Zahlungsweise \\(n\\) Jahre verzinst", "Vorschüssige Raten werden ein Jahr länger verzinst", "Das Vorzeichen hängt von Aufbau oder Abbau ab"]
         },
         {
             "frage": "Beim Kapitalabbau soll \\(n\\) bestimmt werden. Unter welcher Bedingung wird das Kapital überhaupt aufgebraucht?",

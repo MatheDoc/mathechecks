@@ -11,12 +11,12 @@
             "fehler": ["Gegenhypothese als Nullhypothese wiederholt", "Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen", "Gegenwahrscheinlichkeit statt Ausgangswert verwendet"]
         },
         {
-            "frage": "Bei einem linksseitigen Test bezeichnet \\(k\\) die größte Trefferzahl, bei der \\(H_0\\) verworfen wird. Wie lautet der Ablehnungsbereich?",
+            "frage": "Bei einem linksseitigen Test bezeichnet \\(k\\) den größten Wert von \\(X\\), bei dem \\(H_0\\) verworfen wird. Wie lautet der Ablehnungsbereich?",
             "antworten": ["\\(\\overline{A}=\\{0,\\ldots,k\\}\\)", "\\(\\overline{A}=\\{k,\\ldots,n\\}\\)", "\\(\\overline{A}=\\{k+1,\\ldots,n\\}\\)", "\\(\\overline{A}=\\{0,\\ldots,k-1\\}\\)"],
             "fehler": ["Rechtsseitigen Ablehnungsbereich gewählt", "Annahmebereich des linksseitigen Tests gewählt", "Grenzwert \\(k\\) fälschlich ausgeschlossen"]
         },
         {
-            "frage": "Bei einem rechtsseitigen Test bezeichnet \\(k\\) die kleinste Trefferzahl, bei der \\(H_0\\) verworfen wird. Wie lautet der Annahmebereich?",
+            "frage": "Bei einem rechtsseitigen Test bezeichnet \\(k\\) den kleinsten Wert von \\(X\\), bei dem \\(H_0\\) verworfen wird. Wie lautet der Annahmebereich?",
             "antworten": ["\\(A=\\{0,\\ldots,k-1\\}\\)", "\\(A=\\{0,\\ldots,k\\}\\)", "\\(A=\\{k,\\ldots,n\\}\\)", "\\(A=\\{k+1,\\ldots,n\\}\\)"],
             "fehler": ["Grenzwert \\(k\\) beiden Bereichen zugeordnet", "Ablehnungsbereich angegeben", "Annahmebereich eines linksseitigen Tests gewählt"]
         },
@@ -31,12 +31,12 @@
             "fehler": ["Ablehnungsbereich unnötig verkleinert", "Signifikanzniveau überschritten", "Erwartungswert ohne Wahrscheinlichkeitsprüfung als Grenze verwendet"]
         },
         {
-            "frage": "Linksseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\leq27)=0{,}041\\), \\(P(X\\leq28)=0{,}056\\). Welche größte Ablehnungsgrenze passt zu \\(\\alpha=0{,}05\\)?",
+            "frage": "Linksseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\leq27)=0{,}0410\\) und \\(P(X\\leq28)=0{,}0560\\). Wie lautet die Grenze \\(k\\) des Ablehnungsbereichs \\(\\{0,\\ldots,k\\}\\) zum Signifikanzniveau \\(\\alpha=0{,}05\\)?",
             "antworten": ["\\(k=27\\)", "\\(k=28\\)", "\\(k=26\\)", "\\(k=29\\)"],
             "fehler": ["Signifikanzniveau überschritten", "Zulässigen Ablehnungsbereich unnötig verkleinert", "Grenze trotz bereits zu großer Wahrscheinlichkeit weiter erhöht"]
         },
         {
-            "frage": "Rechtsseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\geq34)=0{,}058\\), \\(P(X\\geq35)=0{,}044\\). Welche kleinste Ablehnungsgrenze passt zu \\(\\alpha=0{,}05\\)?",
+            "frage": "Rechtsseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\geq34)=0{,}0580\\) und \\(P(X\\geq35)=0{,}0440\\). Wie lautet die Grenze \\(k\\) des Ablehnungsbereichs \\(\\{k,\\ldots,n\\}\\) zum Signifikanzniveau \\(\\alpha=0{,}05\\)?",
             "antworten": ["\\(k=35\\)", "\\(k=34\\)", "\\(k=36\\)", "\\(k=33\\)"],
             "fehler": ["Signifikanzniveau überschritten", "Zulässigen Ablehnungsbereich unnötig verkleinert", "Grenze trotz bereits zu großer Wahrscheinlichkeit weiter abgesenkt"]
         },

@@ -56,9 +56,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle Variablen sind 0.</p>]]></text>
+      <text><![CDATA[<p>Alle Unbekannten sind 0.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullzeile als Variablenwert gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nullzeile als Wert einer Unbekannten gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -73,7 +73,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein lösbares LGS mit drei Variablen hat nur zwei Pivotzeilen. Welche Festlegung ist möglich?</p>]]></text>
+      <text><![CDATA[<p>Die Stufenform eines LGS mit drei Unbekannten endet mit einer Nullzeile, ein Widerspruch tritt nicht auf. Welche Festlegung ist möglich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -105,13 +105,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_3=0\) zwingend</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Freie Variable unnötig festgelegt</p>]]></text>
+        <text><![CDATA[<p>Freie Unbekannte unnötig festgelegt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_1=x_2=x_3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichheit der Variablen folgt nicht</p>]]></text>
+        <text><![CDATA[<p>Gleichheit der Unbekannten folgt nicht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -126,7 +126,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Wertemenge ist für einen freien Parameter \(t\) vorgesehen?</p>]]></text>
+      <text><![CDATA[<p>Welche Werte darf ein freier Parameter \(t\) annehmen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(-x_2-t=-2\). Welche Darstellung von \(x_2\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(-x_2+2t=-3\). Welche Darstellung von \(x_2\) ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_2=2-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=3+2t\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_2=-2-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=-3+2t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Konstanten falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_2=2+t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=3-2t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen von \(t\) falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_2=t-2\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=-3-2t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichung nicht korrekt mit \(-1\) multipliziert</p>]]></text>
+        <text><![CDATA[<p>Gleichung nicht mit \(-1\) multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_1+x_2+2x_3=5\), \(x_2=2-t\) und \(x_3=t\). Wie lautet \(x_1\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(x_1+2x_2+x_3=6\), \(x_2=1-t\) und \(x_3=t\). Wie lautet \(x_1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=3-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4+t\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3+t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4-t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen des Parameterterms falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=7-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=8+t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konstante addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3-3t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4-3t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Parameterterme falsch zusammengefasst</p>]]></text>
       </feedback>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösungsdarstellung gehört zu \(x_1=3-t\), \(x_2=2-t\), \(x_3=t\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Lösungsdarstellung gehört zu \(x_1=4+t\), \(x_2=1-2t\), \(x_3=t\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3-t,2-t,t)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4+t,1-2t,t)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3+t,2-t,t)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4-t,1-2t,t)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen bei \(x_1\) geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3-t,2+t,t)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4+t,1+2t,t)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen bei \(x_2\) geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3-t,2-t,0)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4+t,1-2t,0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Freie Variable festgelegt</p>]]></text>
+        <text><![CDATA[<p>Freie Unbekannte festgelegt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \((x_1,x_2,x_3)=(3-t,2-t,t)\) wird \(t=1\) gewählt. Welcher Lösungspunkt entsteht?</p>]]></text>
+      <text><![CDATA[<p>Für \((x_1,x_2,x_3)=(4+t,1-2t,t)\) wird \(t=2\) gewählt. Welcher Lösungspunkt entsteht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((2,1,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((6,-3,2)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((4,3,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((2,-3,2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter addiert statt subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Parameter bei \(x_1\) subtrahiert statt addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((2,3,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((6,5,2)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen nur bei \(x_2\) falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((3,2,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((4,1,2)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Parameter nicht in \(x_1\) und \(x_2\) eingesetzt</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein lösbares LGS mit drei Variablen besitzt zwei Pivotvariablen. Wie viele freie Parameter werden benötigt?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat drei Unbekannte. Nach dem Gauß-Algorithmus bleiben zwei Gleichungen ohne Widerspruch übrig. Wie viele freie Parameter werden benötigt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -429,13 +429,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivotvariablen mit freien Variablen verwechselt</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Gleichungen statt der freien Unbekannten gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Drei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle Variablen als frei behandelt</p>]]></text>
+        <text><![CDATA[<p>Alle Unbekannten als frei behandelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -474,7 +474,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine Variable ist frei wählbar.</p>]]></text>
+      <text><![CDATA[<p>Eine Unbekannte ist frei wählbar.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Widerspruch mit Identität verwechselt</p>]]></text>
       </feedback>

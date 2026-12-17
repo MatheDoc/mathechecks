@@ -63,27 +63,27 @@ def _gen_cat_value(mu: float, sigma: float, cat: int,
 
 _Q34_OPTION_SETS: tuple[tuple[str, str, str], ...] = (
     (
-        "Kein ungewöhnlicher Wert – er liegt innerhalb einer Standardabweichung"
+        "Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung"
         " vom Erwartungswert.",
-        "Leicht erhöhte Abweichung – der Wert liegt ein bis zwei"
+        "Leicht erhöhte Abweichung, der Wert liegt ein bis zwei"
         " Standardabweichungen vom Erwartungswert entfernt.",
-        "Deutliche Abweichung – der Wert liegt mehr als zwei"
+        "Deutliche Abweichung, der Wert liegt mehr als zwei"
         " Standardabweichungen vom Erwartungswert entfernt.",
     ),
     (
-        "Normaler Bereich – der Abstand zum Erwartungswert beträgt weniger als"
+        "Normaler Bereich, der Abstand zum Erwartungswert beträgt weniger als"
         " eine Standardabweichung.",
-        "Erhöhte, aber noch übliche Abweichung – zwischen einer und zwei"
+        "Erhöhte, aber noch übliche Abweichung, zwischen einer und zwei"
         " Standardabweichungen vom Erwartungswert.",
-        "Ungewöhnlicher Wert – der Abstand zum Erwartungswert überschreitet"
+        "Ungewöhnlicher Wert, der Abstand zum Erwartungswert überschreitet"
         " zwei Standardabweichungen.",
     ),
     (
-        "Keine deutliche Abweichung – der Wert liegt im Bereich"
+        "Keine deutliche Abweichung, der Wert liegt im Bereich"
         " $ \\mu \\pm \\sigma $.",
-        "Moderate Abweichung – der Wert liegt ein bis zwei Standardabweichungen"
+        "Moderate Abweichung, der Wert liegt ein bis zwei Standardabweichungen"
         " außerhalb des Erwartungswerts.",
-        "Starke Abweichung – der Abstand zum Erwartungswert übersteigt zwei"
+        "Starke Abweichung, der Abstand zum Erwartungswert übersteigt zwei"
         " Standardabweichungen.",
     ),
 )

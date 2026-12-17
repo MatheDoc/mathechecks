@@ -8,7 +8,7 @@
         {
             "frage": "Wodurch unterscheidet sich die Barwertformel von der Endwertformel?",
             "antworten": ["Durch den zusätzlichen Faktor \\(q^n\\) im Nenner", "Durch den zusätzlichen Faktor \\(q\\) im Zähler", "Durch ein Minuszeichen", "Gar nicht"],
-            "fehler": ["Der Faktor q im Zähler kennzeichnet vorschüssig", "Es gibt kein zusätzliches Minuszeichen", "Barwert = Endwert abgezinst mit q^n"]
+            "fehler": ["Der Faktor \\(q\\) im Zähler kennzeichnet vorschüssig", "Es gibt kein zusätzliches Minuszeichen", "Barwert = Endwert abgezinst mit \\(q^n\\)"]
         },
         {
             "frage": "Ein Rentenbarwert soll bestimmt werden. Was ist er anschaulich?",
@@ -18,7 +18,7 @@
         {
             "frage": "Ist der Rentenbarwert einer Rente kleiner oder größer als die Summe aller Raten?",
             "antworten": ["Kleiner, weil das angelegte Kapital Zinsen erwirtschaftet", "Größer, weil Zinsen hinzukommen", "Genau gleich", "Das hängt von der Rate ab"],
-            "fehler": ["Die Zinsen ermöglichen, dass weniger Kapital nötig ist", "Zinsen machen den Barwert kleiner als die Summe", "Das gilt für jede Rate, sofern q > 1"]
+            "fehler": ["Die Zinsen ermöglichen, dass weniger Kapital nötig ist", "Zinsen machen den Barwert kleiner als die Summe", "Das gilt für jede Rate, sofern \\(q>1\\)"]
         },
         {
             "frage": "\\(r = 1\\,000\\) €, \\(q = 1{,}1\\), \\(n = 1\\), nachschüssig. Wie groß ist \\(R_0\\)?",
@@ -31,14 +31,14 @@
             "fehler": ["Die vorschüssige Rate wird sofort gezahlt und nicht abgezinst", "Aufzinsen ist hier falsch", "Die Rate hat ihren vollen Wert"]
         },
         {
-            "frage": "Der Rentenbarwert ist gegeben, gesucht ist \\(r\\). Welcher Schritt ist richtig?",
+            "frage": "Der nachschüssige Rentenbarwert ist gegeben, gesucht ist \\(r\\). Welcher Schritt ist richtig?",
             "antworten": ["Den Faktor \\(\\dfrac{q^n - 1}{q^n \\cdot (q - 1)}\\) ausrechnen und \\(R_0\\) dadurch teilen", "\\(R_0\\) durch \\(n\\) teilen", "\\(R_0\\) mit \\(q^n\\) multiplizieren und durch \\(n\\) teilen", "Den Logarithmus bilden"],
-            "fehler": ["Zinsen bleiben unberücksichtigt", "Das ist keine korrekte Umformung", "Der Logarithmus wird nur bei gesuchtem n gebraucht"]
+            "fehler": ["Zinsen bleiben unberücksichtigt", "Das ist keine korrekte Umformung", "Der Logarithmus wird nur bei gesuchtem \\(n\\) gebraucht"]
         },
         {
             "frage": "Der Rentenbarwert ist gegeben, gesucht ist \\(n\\). Warum ist die Umformung schwieriger als beim Endwert?",
             "antworten": ["Weil \\(q^n\\) sowohl im Zähler als auch im Nenner steht", "Weil \\(r\\) unbekannt ist", "Weil der Logarithmus nicht anwendbar ist", "Sie ist nicht schwieriger"],
-            "fehler": ["r ist gegeben", "Der Logarithmus ist am Ende anwendbar", "Man muss zuerst mit q^n multiplizieren und q^n ausklammern"]
+            "fehler": ["\\(r\\) ist gegeben", "Der Logarithmus ist am Ende anwendbar", "Man muss zuerst mit dem Nenner multiplizieren und die Glieder mit \\(q^n\\) zusammenfassen"]
         },
         {
             "frage": "Eine Rente mit \\(r = 5\\,000\\) € soll aus \\(R_0 = 40\\,000\\) € bei 2,5 % gezahlt werden. Was ist über \\(n\\) sicher?",

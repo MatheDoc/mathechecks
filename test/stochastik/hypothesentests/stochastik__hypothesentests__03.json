@@ -22,33 +22,33 @@
         },
         {
             "frage": "Welcher Parameterwert gehört in die Berechnung eines Fehlers 1. Art?",
-            "antworten": ["Der Wert \\(p_0\\) aus \\(H_0\\)", "Ein Wert \\(p_1\\) aus \\(H_1\\)", "Der beobachtete relative Anteil", "Immer \\(p=0{,}5\\)"],
-            "fehler": ["Fehler 1. Art unter der Gegenhypothese berechnet", "Stichprobenergebnis als Populationsparameter verwendet", "Parameter ohne Bezug zu den Hypothesen festgelegt"]
+            "antworten": ["Der Wert \\(p_0\\) aus \\(H_0\\)", "Ein Wert \\(p_1\\) aus \\(H_1\\)", "Der beobachtete relative Anteil", "Der Wert \\(1-p_0\\)"],
+            "fehler": ["Fehler 1. Art unter der Gegenhypothese berechnet", "Stichprobenergebnis als Populationsparameter verwendet", "Gegenwahrscheinlichkeit des Parameters verwendet"]
         },
         {
             "frage": "Welcher Parameterwert gehört in die Berechnung eines Fehlers 2. Art?",
-            "antworten": ["Ein konkreter Wert \\(p_1\\) aus \\(H_1\\)", "Der Wert \\(p_0\\) aus \\(H_0\\)", "Der beobachtete relative Anteil", "Immer \\(p=0{,}5\\)"],
-            "fehler": ["Fehler 2. Art unter der Nullhypothese berechnet", "Stichprobenergebnis als Populationsparameter verwendet", "Parameter ohne Bezug zu den Hypothesen festgelegt"]
+            "antworten": ["Ein konkreter Wert \\(p_1\\) aus \\(H_1\\)", "Der Wert \\(p_0\\) aus \\(H_0\\)", "Der beobachtete relative Anteil", "Der Wert \\(1-p_1\\)"],
+            "fehler": ["Fehler 2. Art unter der Nullhypothese berechnet", "Stichprobenergebnis als Populationsparameter verwendet", "Gegenwahrscheinlichkeit des Parameters verwendet"]
         },
         {
             "frage": "Wie wird ein unbekanntes \\(p\\) aus einer gegebenen Binomialwahrscheinlichkeit typischerweise bestimmt?",
-            "antworten": ["Passende Werte für \\(p\\) systematisch probieren", "\\(p\\) stets durch \\(n\\) teilen", "Die Fehlerwahrscheinlichkeit von \\(1\\) abziehen", "Den Grenzwert \\(k\\) als \\(p\\) einsetzen"],
-            "fehler": ["Parameter und Stichprobenumfang ohne Grundlage verrechnet", "Gegenwahrscheinlichkeit mit gesuchtem Parameter verwechselt", "Ganzzahlige Grenze als Wahrscheinlichkeit verwendet"]
+            "antworten": ["Werte für \\(p\\) systematisch probieren", "Die Gleichung nach \\(p\\) umstellen", "\\(p=\\frac{k}{n}\\) setzen", "\\(p\\) gleich der gegebenen Wahrscheinlichkeit setzen"],
+            "fehler": ["Gleichung mit Bcd für umformbar gehalten", "Grenze k als Erwartungswert gedeutet", "Wahrscheinlichkeit als Parameter übernommen"]
         },
         {
             "frage": "Wie wird ein unbekannter Stichprobenumfang \\(n\\) aus einer gegebenen Fehlerwahrscheinlichkeit typischerweise bestimmt?",
-            "antworten": ["Ganzzahlige Werte für \\(n\\) systematisch probieren", "Die Fehlerwahrscheinlichkeit auf die nächste ganze Zahl runden", "\\(n=p\\cdot k\\) setzen", "Den Wert \\(p\\) als Stichprobenumfang verwenden"],
-            "fehler": ["Wahrscheinlichkeit fälschlich als Stichprobenumfang interpretiert", "Nicht vorhandene Produktformel verwendet", "Parameter und Stichprobenumfang vertauscht"]
+            "antworten": ["Ganzzahlige Werte für \\(n\\) systematisch probieren", "Die Gleichung nach \\(n\\) umstellen", "\\(n=\\frac{k}{p}\\) setzen", "\\(n=k\\) setzen"],
+            "fehler": ["Gleichung mit Bcd für umformbar gehalten", "Grenze k als Erwartungswert gedeutet", "Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen"]
         },
         {
-            "frage": "Bei \\(n=80\\) und \\(\\overline{A}=\\{0,\\ldots,22\\}\\) soll \\(P_{p_0}(X\\leq22)=0{,}0324\\) gelten. Probieren ergibt \\(P_{0{,}35}(X\\leq22)\\approx0{,}0971\\) und \\(P_{0{,}38}(X\\leq22)\\approx0{,}0324\\). Welcher Wert \\(p_0\\) ist gesucht?",
-            "antworten": ["\\(p_0=0{,}38\\)", "\\(p_0=0{,}35\\)", "\\(p_0=0{,}0324\\)", "\\(p_0=22\\)"],
-            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Fehlerwahrscheinlichkeit als Parameter übernommen", "Grenzwert als Parameter übernommen"]
+            "frage": "Bei \\(n=60\\) und \\(\\overline{A}=\\{0,\\ldots,12\\}\\) soll \\(P_{p_0}(X\\leq12)=0{,}0568\\) gelten. Probieren ergibt \\(P_{0{,}28}(X\\leq12)\\approx0{,}1056\\) und \\(P_{0{,}30}(X\\leq12)\\approx0{,}0568\\). Welcher Wert \\(p_0\\) ist gesucht?",
+            "antworten": ["\\(p_0=0{,}30\\)", "\\(p_0=0{,}28\\)", "\\(p_0=0{,}0568\\)", "\\(p_0=0{,}2\\)"],
+            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Fehlerwahrscheinlichkeit als Parameter übernommen", "Grenze k als Erwartungswert gedeutet"]
         },
         {
-            "frage": "Bei \\(p_0=0{,}28\\) und \\(\\overline{A}=\\{33,\\ldots,n\\}\\) soll \\(P_{0{,}28}(X\\geq33)=0{,}1580\\) gelten. Probieren ergibt für \\(n=90\\) den Wert \\(0{,}0459\\) und für \\(n=100\\) den Wert \\(0{,}1580\\). Welcher Stichprobenumfang ist gesucht?",
-            "antworten": ["Der Stichprobenumfang ist \\(n=100\\)", "Der Stichprobenumfang ist \\(n=90\\)", "Der Stichprobenumfang ist \\(n=33\\)", "Der Stichprobenumfang ist \\(n=0{,}28\\)"],
-            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Untere Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen", "Parameter als Stichprobenumfang übernommen"]
+            "frage": "Bei \\(p_0=0{,}2\\) und \\(\\overline{A}=\\{20,\\ldots,n\\}\\) soll \\(P_{0{,}2}(X\\geq20)=0{,}0545\\) gelten. Probieren ergibt für \\(n=65\\) den Wert \\(0{,}0261\\) und für \\(n=70\\) den Wert \\(0{,}0545\\). Welcher Stichprobenumfang ist gesucht?",
+            "antworten": ["\\(n=70\\)", "\\(n=65\\)", "\\(n=20\\)", "\\(n=100\\)"],
+            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen", "Grenze k als Erwartungswert gedeutet"]
         }
     ]
 }

@@ -142,7 +142,7 @@ SCENARIOS: list[ScenarioTemplate] = [
         success_event_accusative="einen Treffer",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Ärztin bewertet Eignungstests von Bewerbern.",
+        intro_prefix="Eine Personalabteilung wertet Eignungstests von Bewerbern aus.",
         sample_object_plural="Bewerber",
         objects_definite_plural="Bewerber",
         success_predicate=("erfolgreich", "sind", "ist"),
@@ -238,7 +238,7 @@ SCENARIOS: list[ScenarioTemplate] = [
         success_event_accusative="einen Computer ohne ausreichenden Virenschutz",
     ),
     ScenarioTemplate(
-        intro_prefix="Eine Glaserei untersucht Krüge auf Kratzer.",
+        intro_prefix="Eine Manufaktur prüft Glaskrüge auf Kratzer.",
         sample_object_plural="Krüge",
         objects_definite_plural="Krüge",
         success_predicate=("Kratzer", "haben", "hat"),

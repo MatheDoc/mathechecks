@@ -142,6 +142,10 @@ Gilt in allen Modulen (Skript, Beispiele, Widgets, Training, Test, Warm-Up, Vide
 
 - **Logarithmus zu beliebiger Basis:** Lösungen von $a^x=b$ als $x=\log_a(b)$ schreiben, z. B. $n=\log_{1{,}04}(1{,}5)\approx 10{,}34$, nicht $\frac{\ln b}{\ln a}$. Nur im Skript darf $\frac{\ln b}{\ln a}$ ergänzend erwähnt werden (etwa als Umrechnung für Rechner ohne $\log_a$). $\ln$ bleibt, wo die Basis $e$ ist (z. B. $e^{-0{,}04x}=0{,}625$).
 
+- **Erweiterte Koeffizientenmatrix** (2026-12-17): mit durchgezogenem senkrechtem Strich vor der rechten Seite, als `\left(\begin{array}{ccc|c} … \end{array}\right)`, nicht als `pmatrix` mit einer Spalte `|` oder `\vert`; Bezeichnung $(A\mid y)$ mit `\mid`, nicht `(A|y)`. Satzfalle: In einer Inline-Formel `$…$` in einer Markdown-Zeile deutet kramdown das `|` der Spaltenangabe als Tabelle; dort `{ccc\|c}` schreiben (kramdown entfernt den Backslash). In `$$`-Blöcken, HTML-Zellen, JSON und YAML bleibt `|`.
+
+- **Rang:** aufrecht als `\operatorname{rg}(A)`, `\operatorname{rg}(A\mid y)`, nicht kursiv `rg(A)`.
+
 
 ## Fertig, wenn
 

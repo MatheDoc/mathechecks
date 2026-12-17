@@ -158,7 +158,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1{,}04\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist q selbst</p>]]></text>
+        <text><![CDATA[<p>Das ist \(q\) selbst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -170,7 +170,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist p, nicht q − 1</p>]]></text>
+        <text><![CDATA[<p>Das ist \(p\), nicht \(q-1\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -211,7 +211,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\,000\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die erste Rate wird ein Jahr verzinst: 1 100 + 1 000</p>]]></text>
+        <text><![CDATA[<p>Zinsen wurden ganz vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -223,7 +223,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\,200\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Raten fälschlich mit q multipliziert</p>]]></text>
+        <text><![CDATA[<p>Beide Raten fälschlich mit \(q\) multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -270,7 +270,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\,200\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die erste Rate wird zwei Jahre verzinst: 1 210 + 1 100</p>]]></text>
+        <text><![CDATA[<p>Beide Raten nur je ein Jahr verzinst: 1 100 + 1 100</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -329,7 +329,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Den Logarithmus von \(R_n\) bilden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Logarithmus wird gebraucht, wenn n gesucht ist</p>]]></text>
+        <text><![CDATA[<p>Der Logarithmus wird gebraucht, wenn \(n\) gesucht ist</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die \(n\)-te Wurzel ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>n steht im Exponenten, dafür braucht man den Logarithmus</p>]]></text>
+        <text><![CDATA[<p>\(n\) steht im Exponenten, dafür braucht man den Logarithmus</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Durch \(r\) teilen und fertig</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach dem Teilen durch r bleibt noch q^n − 1 im Term</p>]]></text>
+        <text><![CDATA[<p>Nach dem Teilen durch \(r\) bleibt noch \(q^n-1\) im Term</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nach \(q\) auflösen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Umformung nach q wird nicht behandelt</p>]]></text>
+        <text><![CDATA[<p>Die Umformung nach \(q\) wird nicht behandelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -476,13 +476,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Rate \(r\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach r wird durch Division aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Nach \(r\) wird durch Division aufgelöst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Laufzeit \(n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach n wird mit dem Logarithmus aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Nach \(n\) wird mit dem Logarithmus aufgelöst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -529,7 +529,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(R_n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der vorschüssige Endwert ist um den Faktor q größer</p>]]></text>
+        <text><![CDATA[<p>Der vorschüssige Endwert ist um den Faktor \(q\) größer</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

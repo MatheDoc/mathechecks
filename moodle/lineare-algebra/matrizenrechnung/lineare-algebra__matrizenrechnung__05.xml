@@ -126,7 +126,7 @@
       <text>lineare-algebra__matrizenrechnung__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie viele Pivotspalten müssen links nacheinander bearbeitet werden, damit \(E_3\) entsteht?</p>]]></text>
+      <text><![CDATA[<p>Wie viele Spalten müssen links nacheinander bearbeitet werden, damit \(E_3\) entsteht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -158,7 +158,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Pivotspalte ausgelassen</p>]]></text>
+        <text><![CDATA[<p>Eine Spalte ausgelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -211,7 +211,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(Z_3\leftarrow Z_3-Z_1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsches Vielfaches der Pivotzeile verwendet</p>]]></text>
+        <text><![CDATA[<p>Falsches Vielfaches von \(Z_1\) verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -270,13 +270,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}0&*&*\\0&*&*\\0&0&*\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ersten Pivot fälschlich zu null gemacht</p>]]></text>
+        <text><![CDATA[<p>Ersten Diagonaleintrag fälschlich zu null gemacht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}*&*&0\\0&*&0\\0&0&0\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Dritten Pivot fälschlich als null vorausgesetzt</p>]]></text>
+        <text><![CDATA[<p>Dritten Diagonaleintrag fälschlich als null vorausgesetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>lineare-algebra__matrizenrechnung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der dritte Pivot links ist \(-1\). Welcher Mikroschritt normiert ihn?</p>]]></text>
+      <text><![CDATA[<p>Der dritte Diagonaleintrag links ist \(-1\). Welcher Mikroschritt normiert ihn?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -315,7 +315,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur den linken Pivoteintrag durch \(-1\) teilen</p>]]></text>
+      <text><![CDATA[<p>Nur den linken Diagonaleintrag durch \(-1\) teilen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zeilenumformung nicht auf die rechte Hälfte angewendet</p>]]></text>
       </feedback>
@@ -329,7 +329,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die dritte Zeile zur ersten addieren</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivot nicht normiert</p>]]></text>
+        <text><![CDATA[<p>Diagonaleintrag nicht normiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -480,9 +480,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Pivot ist vor der Normierung nicht \(1\).</p>]]></text>
+      <text><![CDATA[<p>Ein Diagonaleintrag ist vor der Normierung nicht \(1\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht normierten Pivot fälschlich als endgültiges Hindernis angesehen</p>]]></text>
+        <text><![CDATA[<p>Nicht normierten Diagonaleintrag fälschlich als endgültiges Hindernis angesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

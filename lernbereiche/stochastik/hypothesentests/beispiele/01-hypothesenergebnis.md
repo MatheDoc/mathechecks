@@ -18,7 +18,7 @@ Es wird vermutet, dass der Anteil der Expressbestellungen gesunken ist. Werden h
 
 $$
 \begin{align*}
-P(X\leq 70) &= Bcd(0;70;200;0{,}4) \\
+P(X\leq 70) &= \operatorname{Bcd}(0;70;200;0{,}4) \\
             &= 0{,}0844
 \end{align*}
 $$
@@ -27,7 +27,7 @@ $$
 
 $$
 \begin{align*}
-P(X\geq 71) &= Bcd(71;200;200;0{,}3) \\
+P(X\geq 71) &= \operatorname{Bcd}(71;200;200;0{,}3) \\
             &= 0{,}0542
 \end{align*}
 $$
@@ -46,7 +46,7 @@ Nun wird umgekehrt vermutet, dass der Anteil der Expressbestellungen gestiegen i
 
 $$
 \begin{align*}
-P(X\geq 91) &= Bcd(91;200;200;0{,}4) \\
+P(X\geq 91) &= \operatorname{Bcd}(91;200;200;0{,}4) \\
             &= 0{,}0655
 \end{align*}
 $$
@@ -55,7 +55,7 @@ $$
 
 $$
 \begin{align*}
-P(X\leq 90) &= Bcd(0;90;200;0{,}5) \\
+P(X\leq 90) &= \operatorname{Bcd}(0;90;200;0{,}5) \\
             &= 0{,}0895
 \end{align*}
 $$

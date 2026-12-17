@@ -274,9 +274,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Immer \(p=0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>Der Wert \(1-p_0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter ohne Bezug zu den Hypothesen festgelegt</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeit des Parameters verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -327,9 +327,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Immer \(p=0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>Der Wert \(1-p_1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter ohne Bezug zu den Hypothesen festgelegt</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeit des Parameters verwendet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Passende Werte für \(p\) systematisch probieren</p>]]></text>
+      <text><![CDATA[<p>Werte für \(p\) systematisch probieren</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p\) stets durch \(n\) teilen</p>]]></text>
+      <text><![CDATA[<p>Die Gleichung nach \(p\) umstellen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter und Stichprobenumfang ohne Grundlage verrechnet</p>]]></text>
+        <text><![CDATA[<p>Gleichung mit Bcd für umformbar gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Fehlerwahrscheinlichkeit von \(1\) abziehen</p>]]></text>
+      <text><![CDATA[<p>\(p=\frac{k}{n}\) setzen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gegenwahrscheinlichkeit mit gesuchtem Parameter verwechselt</p>]]></text>
+        <text><![CDATA[<p>Grenze k als Erwartungswert gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Den Grenzwert \(k\) als \(p\) einsetzen</p>]]></text>
+      <text><![CDATA[<p>\(p\) gleich der gegebenen Wahrscheinlichkeit setzen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ganzzahlige Grenze als Wahrscheinlichkeit verwendet</p>]]></text>
+        <text><![CDATA[<p>Wahrscheinlichkeit als Parameter übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -421,21 +421,21 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Fehlerwahrscheinlichkeit auf die nächste ganze Zahl runden</p>]]></text>
+      <text><![CDATA[<p>Die Gleichung nach \(n\) umstellen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit fälschlich als Stichprobenumfang interpretiert</p>]]></text>
+        <text><![CDATA[<p>Gleichung mit Bcd für umformbar gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(n=p\cdot k\) setzen</p>]]></text>
+      <text><![CDATA[<p>\(n=\frac{k}{p}\) setzen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht vorhandene Produktformel verwendet</p>]]></text>
+        <text><![CDATA[<p>Grenze k als Erwartungswert gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Den Wert \(p\) als Stichprobenumfang verwenden</p>]]></text>
+      <text><![CDATA[<p>\(n=k\) setzen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter und Stichprobenumfang vertauscht</p>]]></text>
+        <text><![CDATA[<p>Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__hypothesentests__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(n=80\) und \(\overline{A}=\{0,\ldots,22\}\) soll \(P_{p_0}(X\leq22)=0{,}0324\) gelten. Probieren ergibt \(P_{0{,}35}(X\leq22)\approx0{,}0971\) und \(P_{0{,}38}(X\leq22)\approx0{,}0324\). Welcher Wert \(p_0\) ist gesucht?</p>]]></text>
+      <text><![CDATA[<p>Bei \(n=60\) und \(\overline{A}=\{0,\ldots,12\}\) soll \(P_{p_0}(X\leq12)=0{,}0568\) gelten. Probieren ergibt \(P_{0{,}28}(X\leq12)\approx0{,}1056\) und \(P_{0{,}30}(X\leq12)\approx0{,}0568\). Welcher Wert \(p_0\) ist gesucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(p_0=0{,}38\)</p>]]></text>
+      <text><![CDATA[<p>\(p_0=0{,}30\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p_0=0{,}35\)</p>]]></text>
+      <text><![CDATA[<p>\(p_0=0{,}28\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kandidaten mit nicht passendem Prüfwert gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p_0=0{,}0324\)</p>]]></text>
+      <text><![CDATA[<p>\(p_0=0{,}0568\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Fehlerwahrscheinlichkeit als Parameter übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p_0=22\)</p>]]></text>
+      <text><![CDATA[<p>\(p_0=0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grenzwert als Parameter übernommen</p>]]></text>
+        <text><![CDATA[<p>Grenze k als Erwartungswert gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>stochastik__hypothesentests__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(p_0=0{,}28\) und \(\overline{A}=\{33,\ldots,n\}\) soll \(P_{0{,}28}(X\geq33)=0{,}1580\) gelten. Probieren ergibt für \(n=90\) den Wert \(0{,}0459\) und für \(n=100\) den Wert \(0{,}1580\). Welcher Stichprobenumfang ist gesucht?</p>]]></text>
+      <text><![CDATA[<p>Bei \(p_0=0{,}2\) und \(\overline{A}=\{20,\ldots,n\}\) soll \(P_{0{,}2}(X\geq20)=0{,}0545\) gelten. Probieren ergibt für \(n=65\) den Wert \(0{,}0261\) und für \(n=70\) den Wert \(0{,}0545\). Welcher Stichprobenumfang ist gesucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Stichprobenumfang ist \(n=100\)</p>]]></text>
+      <text><![CDATA[<p>\(n=70\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Stichprobenumfang ist \(n=90\)</p>]]></text>
+      <text><![CDATA[<p>\(n=65\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kandidaten mit nicht passendem Prüfwert gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Stichprobenumfang ist \(n=33\)</p>]]></text>
+      <text><![CDATA[<p>\(n=20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Untere Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen</p>]]></text>
+        <text><![CDATA[<p>Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Stichprobenumfang ist \(n=0{,}28\)</p>]]></text>
+      <text><![CDATA[<p>\(n=100\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter als Stichprobenumfang übernommen</p>]]></text>
+        <text><![CDATA[<p>Grenze k als Erwartungswert gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

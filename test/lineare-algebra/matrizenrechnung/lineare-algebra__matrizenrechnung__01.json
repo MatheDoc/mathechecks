@@ -18,7 +18,7 @@
         {
             "frage": "Für \\(A=\\begin{pmatrix}3&0&-2\\\\1&4&5\\end{pmatrix}\\): Welchen Wert hat \\(a_{23}\\)?",
             "antworten": ["\\(5\\)", "\\(-2\\)", "\\(4\\)", "\\(1\\)"],
-            "fehler": ["Zeile und Spalte vertauscht gelesen (Zeile 1)", "Eintrag \\(a_{22}\\) abgelesen", "Eintrag \\(a_{21}\\) abgelesen"]
+            "fehler": ["Eintrag \\(a_{13}\\) abgelesen (falsche Zeile)", "Eintrag \\(a_{22}\\) abgelesen", "Eintrag \\(a_{21}\\) abgelesen"]
         },
         {
             "frage": "Was bezeichnet \\(a_{ij}\\) in einer Matrix \\(A\\)?",

@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Welche Beziehung berechnet die Rohstoff-Endprodukt-Matrix?",
+            "frage": "Mit welcher Gleichung berechnet man die Rohstoff-Endprodukt-Matrix?",
             "antworten": ["\\(RE=RZ\\cdot ZE\\)", "\\(RE=ZE\\cdot RZ\\)", "\\(RE=RZ+ZE\\)", "\\(RE=RZ^{-1}\\cdot ZE\\)"],
             "fehler": ["Multiplikationsreihenfolge vertauscht", "Produkt durch Addition ersetzt", "RZ unnötig invertiert"]
         },
@@ -33,7 +33,7 @@
         {
             "frage": "Die erste Zeile von \\(RZ\\) ist \\(\\begin{pmatrix}2&1\\end{pmatrix}\\), die zweite Spalte von \\(ZE\\) ist \\(\\begin{pmatrix}3\\\\4\\end{pmatrix}\\). Wie groß ist \\((RE)_{1,2}\\)?",
             "antworten": ["\\(10\\)", "\\(7\\)", "\\(11\\)", "\\(24\\)"],
-            "fehler": ["Passende Komponenten nur addiert", "Zweites Produkt mit falschem Faktor berechnet", "Alle vier Zahlen miteinander multipliziert"]
+            "fehler": ["Nur die Einträge der Spalte addiert", "Über Kreuz multipliziert", "Alle vier Zahlen miteinander multipliziert"]
         },
         {
             "frage": "Für einen Eintrag von \\(RE\\) werden die Beiträge \\(1\\cdot4\\) und \\(2\\cdot1\\) addiert. Welchen Wert hat der Eintrag?",

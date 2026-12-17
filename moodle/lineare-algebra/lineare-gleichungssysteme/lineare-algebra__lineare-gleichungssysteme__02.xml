@@ -179,7 +179,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Pivot bereits null. Welcher Eintrag wird als Nächstes eliminiert?</p>]]></text>
+      <text><![CDATA[<p>Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Diagonaleintrag bereits null. Welcher Eintrag wird als Nächstes eliminiert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -209,15 +209,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der erste Pivot</p>]]></text>
+      <text><![CDATA[<p>Der erste Diagonaleintrag</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivot muss erhalten bleiben</p>]]></text>
+        <text><![CDATA[<p>Diagonaleintrag muss erhalten bleiben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Der Eintrag in Zeile I, Spalte 3</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag liegt oberhalb statt unterhalb des Pivots</p>]]></text>
+        <text><![CDATA[<p>Eintrag liegt oberhalb statt unterhalb der Diagonalen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -329,7 +329,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Alle Diagonaleinträge sind 1.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Normierung der Pivots ist nicht erforderlich</p>]]></text>
+        <text><![CDATA[<p>Diagonaleinträge müssen nicht 1 sein</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -541,7 +541,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Zur letzten Zeile springen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivotproblem wird nicht behoben</p>]]></text>
+        <text><![CDATA[<p>Oben links bleibt eine 0 stehen</p>]]></text>
       </feedback>
     </answer>
   </question>

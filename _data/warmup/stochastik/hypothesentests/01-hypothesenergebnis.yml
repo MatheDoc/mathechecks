@@ -62,16 +62,16 @@ karten:
       - typ: aufdecken
         frage: '<strong>Fehler 1. Art:</strong> $\overline{A}$ mit $p_0=0{,}2$.'
         knopf: 'Rechnen'
-        text: '$$\begin{align*}P(X\leq 5)&=Bcd(0;5;50;0{,}2)\\&\approx 0{,}0480\end{align*}$$<p>In etwa $4{,}8\,\%$ der Fälle beschuldigt man den Hersteller zu Unrecht.</p>'
+        text: '$$\begin{align*}P(X\leq 5)&=\operatorname{Bcd}(0;5;50;0{,}2)\\&\approx 0{,}0480\end{align*}$$<p>In etwa $4{,}8\,\%$ der Fälle beschuldigt man den Hersteller zu Unrecht.</p>'
       - typ: auswahl
         frage: '<strong>Fehler 2. Art:</strong> Tatsächlich wurde der Anteil auf $10\,\%$ gesenkt. Welche Eingabe passt?'
         optionen:
-          - '$Bcd(6;50;50;0{,}1)$'
-          - '$Bcd(0;5;50;0{,}1)$'
-          - '$Bcd(6;50;50;0{,}2)$'
+          - '$\operatorname{Bcd}(6;50;50;0{,}1)$'
+          - '$\operatorname{Bcd}(0;5;50;0{,}1)$'
+          - '$\operatorname{Bcd}(6;50;50;0{,}2)$'
         korrekt: 0
         hinweis: 'Beim Fehler 2. Art bleibt man bei $H_0$, das Ergebnis liegt also in $A$. Gerechnet wird mit dem tatsächlichen Anteil.'
-        danach: '$$\begin{align*}P(X\geq 6)&=Bcd(6;50;50;0{,}1)\\&\approx 0{,}3839\end{align*}$$<p>In etwa $38\,\%$ der Fälle bemerkt der Test die Senkung also nicht.</p>'
+        danach: '$$\begin{align*}P(X\geq 6)&=\operatorname{Bcd}(6;50;50;0{,}1)\\&\approx 0{,}3839\end{align*}$$<p>In etwa $38\,\%$ der Fälle bemerkt der Test die Senkung also nicht.</p>'
 
   # ── Phase C: Mitmachen (erst linksseitig, dann rechtsseitig) ─
   - phase: mitmachen
@@ -85,8 +85,8 @@ karten:
         paare:
           - { links: 'Ergebnis: $17$ Matches', rechts: '$H_0$ verwerfen' }
           - { links: 'Ergebnis: $18$ Matches', rechts: '$H_0$ beibehalten' }
-          - { links: 'Fehler 1. Art', rechts: '$Bcd(0;17;60;0{,}4)$' }
-          - { links: 'Fehler 2. Art, tatsächlich $p_1=0{,}25$', rechts: '$Bcd(18;60;60;0{,}25)$' }
+          - { links: 'Fehler 1. Art', rechts: '$\operatorname{Bcd}(0;17;60;0{,}4)$' }
+          - { links: 'Fehler 2. Art, tatsächlich $p_1=0{,}25$', rechts: '$\operatorname{Bcd}(18;60;60;0{,}25)$' }
         hilfe: 'Tippe erst links, dann rechts.'
         danach: '<p>„Höchstens 17“ schließt die $17$ ein, sie liegt also noch in $\overline{A}$.</p>'
       - typ: eingabe
@@ -121,9 +121,9 @@ karten:
         frage: '<strong>Fehler 1. Art:</strong> Berechne die Wahrscheinlichkeit auf 4 Nachkommastellen.'
         felder:
           - { label: '$P\approx$', loesung: 0.0544, aria: 'Wahrscheinlichkeit für den Fehler 1. Art' }
-        hinweis: 'Fehler 1. Art: $\overline{A}=\{15,\ldots,40\}$ mit $p_0=0{,}25$, also $Bcd(15;40;40;0{,}25)$.'
+        hinweis: 'Fehler 1. Art: $\overline{A}=\{15,\ldots,40\}$ mit $p_0=0{,}25$, also $\operatorname{Bcd}(15;40;40;0{,}25)$.'
       - typ: eingabe
         frage: '<strong>Fehler 2. Art:</strong> Tatsächlich hält der Torwart inzwischen $40\,\%$. Berechne die Wahrscheinlichkeit auf 4 Nachkommastellen.'
         felder:
           - { label: '$P\approx$', loesung: 0.3174, aria: 'Wahrscheinlichkeit für den Fehler 2. Art' }
-        hinweis: 'Fehler 2. Art: $A$ mit $p_1=0{,}4$, also $Bcd(0;14;40;0{,}4)$.'
+        hinweis: 'Fehler 2. Art: $A$ mit $p_1=0{,}4$, also $\operatorname{Bcd}(0;14;40;0{,}4)$.'

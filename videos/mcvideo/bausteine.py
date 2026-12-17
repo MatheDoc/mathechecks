@@ -177,6 +177,17 @@ def tangente(
     return Line(ort - laenge / 2 * richtung, ort + laenge / 2 * richtung, color=farbe, stroke_width=breite)
 
 
+def graph_im_bild(achsen: Mobject, f: object, farbe: str = t.GRAPH, breite: float = 6) -> VMobject:
+    """Graph von f, beschnitten auf den Bereich des Koordinatensystems (etwa eine Parabel, die oben hinausläuft).
+
+    Gezeichnet wird zwischen der ersten und der letzten Stelle, an der der Funktionswert im Bild liegt.
+    """
+    x0, x1 = achsen.x_range[0], achsen.x_range[1]
+    y0, y1 = achsen.y_range[0], achsen.y_range[1]
+    stellen = [x for x in np.linspace(x0, x1, 4001) if y0 <= f(x) <= y1]
+    return achsen.plot(f, x_range=[stellen[0], stellen[-1]], color=farbe, stroke_width=breite)
+
+
 def legende(*paare: tuple[Mobject, Mobject], abstand: float = 0.4) -> VGroup:
     """Zweispaltige Erklärung: links das Zeichen, rechts seine Bedeutung, beide Spalten bündig."""
     spalte = max(zeichen.width for zeichen, _ in paare)

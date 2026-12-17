@@ -20,7 +20,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(I:x+y=7\) und \(II:x-y=1\). Welche Verknüpfung eliminiert \(y\) direkt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(\mathrm{I}:x+y=7\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(y\) direkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(I+II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I-II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Subtrahieren nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2I+II\)</p>]]></text>
+      <text><![CDATA[<p>\(2\cdot \mathrm{I}+\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Unnötiges Vielfaches verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I+2II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+2\cdot \mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Dadurch fällt \(y\) nicht weg</p>]]></text>
       </feedback>
@@ -317,7 +317,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=9-2y\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht den gesamten Ausdruck durch 2 geteilt</p>]]></text>
+        <text><![CDATA[<p>Faktor 2 zur falschen Unbekannten gezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -391,7 +391,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(I:2x+3y=8\) und \(II:x-y=1\). Welche Verknüpfung eliminiert \(x\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(\mathrm{I}:2x+3y=8\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(x\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(I-2II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-2\cdot \mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I-II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Koeffizienten von \(x\) noch verschieden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I+2II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+2\cdot \mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der zweiten Gleichung falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2I-II\)</p>]]></text>
+      <text><![CDATA[<p>\(2\cdot \mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Falsche Gleichung vervielfacht</p>]]></text>
       </feedback>

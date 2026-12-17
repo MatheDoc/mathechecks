@@ -19,11 +19,11 @@ Das LGS hat unendlich viele Lösungen. Setze $x_3 = t$ mit $t \in \mathbb{R}$ un
 Wir überführen das LGS in Matrixform und wenden den Gauß-Algorithmus an:
 
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 5 \\
-2 & 1 & 3 & | & 8 \\
-3 & 2 & 5 & | & 13
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 5 \\
+2 & 1 & 3 & 8 \\
+3 & 2 & 5 & 13
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -33,11 +33,11 @@ $$
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 5 \\
-0 & -1 & -1 & | & -2 \\
-0 & -1 & -1 & | & -2
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 5 \\
+0 & -1 & -1 & -2 \\
+0 & -1 & -1 & -2
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -47,11 +47,11 @@ $$
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 5 \\
-0 & -1 & -1 & | & -2 \\
-0 & 0 & 0 & | & 0
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 5 \\
+0 & -1 & -1 & -2 \\
+0 & 0 & 0 & 0
+\end{array}\right)
 $$
 
 Die dritte Zeile liefert $0 = 0$, also ist $x_3$ frei wählbar. Wir setzen $x_3 = t$.

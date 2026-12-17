@@ -51,11 +51,11 @@ x_1 &{}-{}& 2x_2 &{}+{}& x_3 &{}={}& 4 \\
 2x_1 & & &{}+{}& 5x_3 &{}={}& 1
 \end{alignat*}
 \qquad\longrightarrow\qquad
-\begin{pmatrix}
-1 & -2 & 1 & | & 4\\
-3 & 1 & 0 & | & 7\\
-2 & 0 & 5 & | & 1
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & -2 & 1 & 4\\
+3 & 1 & 0 & 7\\
+2 & 0 & 5 & 1
+\end{array}\right)
 $$
 
 Umformungen, die die Lösung eines LGS nicht ändern, heißen **elementare Zeilenumformungen** (Zeilen vertauschen, vervielfachen, Vielfache addieren). Mit ihnen bringt man die Matrix in **obere Dreiecksform**: Unterhalb der Diagonalen stehen nur Nullen. Dann enthält die letzte Zeile nur noch $x_3$, und die Zeilen lassen sich von unten nach oben lösen (**Rückwärtseinsetzen**).
@@ -91,11 +91,11 @@ x_1 + x_2 + 2x_3 &= 7 \\
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 7\\
-2 & 3 & 1 & | & 4\\
-3 & 1 & 4 & | & 17
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 7\\
+2 & 3 & 1 & 4\\
+3 & 1 & 4 & 17
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -105,11 +105,11 @@ III-3\cdot I
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 7\\
-0 & 1 & -3 & | & -10\\
-0 & \luecke[15mm] & \luecke[15mm] & | & \luecke[15mm]
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 7\\
+0 & 1 & -3 & -10\\
+0 & \luecke[15mm] & \luecke[15mm] & \luecke[15mm]
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -119,11 +119,11 @@ III+\luecke[15mm]\cdot II
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 7\\
-0 & 1 & -3 & | & -10\\
-0 & 0 & \luecke[15mm] & | & \luecke[15mm]
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 7\\
+0 & 1 & -3 & -10\\
+0 & 0 & \luecke[15mm] & \luecke[15mm]
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -148,17 +148,17 @@ Mache die Probe in allen drei Ausgangsgleichungen.
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 7\\
-0 & 1 & -3 & | & -10\\
-0 & -2 & -2 & | & -4
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 7\\
+0 & 1 & -3 & -10\\
+0 & -2 & -2 & -4
+\end{array}\right)
 \xrightarrow{III+2\cdot II}
-\begin{pmatrix}
-1 & 1 & 2 & | & 7\\
-0 & 1 & -3 & | & -10\\
-0 & 0 & -8 & | & -24
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 7\\
+0 & 1 & -3 & -10\\
+0 & 0 & -8 & -24
+\end{array}\right)
 $$
 
 $-8x_3=-24$, also $x_3=3$. Aus $x_2-3\cdot 3=-10$ folgt $x_2=-1$, aus $x_1+(-1)+2\cdot 3=7$ folgt $x_1=2$.
@@ -173,23 +173,23 @@ Probe: $2-1+6=7$, $\ 4-3+3=4$, $\ 6-1+12=17$.
 <div data-ab-training="6" data-raum="12" data-titel="Aufgabe 3">
 <div class="ab-training-loesung" data-aufgabe="6" markdown="1">
 $$
-\begin{pmatrix}
-1 & 2 & -2 & | & 7\\
--1 & -3 & 3 & | & -6\\
--2 & -7 & 6 & | & -19
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 2 & -2 & 7\\
+-1 & -3 & 3 & -6\\
+-2 & -7 & 6 & -19
+\end{array}\right)
 \xrightarrow[III+2\cdot I]{II+I}
-\begin{pmatrix}
-1 & 2 & -2 & | & 7\\
-0 & -1 & 1 & | & 1\\
-0 & -3 & 2 & | & -5
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 2 & -2 & 7\\
+0 & -1 & 1 & 1\\
+0 & -3 & 2 & -5
+\end{array}\right)
 \xrightarrow{III-3\cdot II}
-\begin{pmatrix}
-1 & 2 & -2 & | & 7\\
-0 & -1 & 1 & | & 1\\
-0 & 0 & -1 & | & -8
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 2 & -2 & 7\\
+0 & -1 & 1 & 1\\
+0 & 0 & -1 & -8
+\end{array}\right)
 $$
 
 $-x_3=-8$, also $x_3=8$. Aus $-x_2+8=1$ folgt $x_2=7$, aus $x_1+2\cdot 7-2\cdot 8=7$ folgt $x_1=9$.
@@ -206,23 +206,23 @@ Probe: $9+14-16=7$, $\ -9-21+24=-6$, $\ -18-49+48=-19$.
 <div data-ab-training="5" data-raum="12" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="5" markdown="1">
 $$
-\begin{pmatrix}
-2 & -1 & 2 & | & 9\\
-2 & 0 & 1 & | & 15\\
--1 & 2 & -3 & | & 4
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+2 & -1 & 2 & 9\\
+2 & 0 & 1 & 15\\
+-1 & 2 & -3 & 4
+\end{array}\right)
 \xrightarrow[2\cdot III+I]{II-I}
-\begin{pmatrix}
-2 & -1 & 2 & | & 9\\
-0 & 1 & -1 & | & 6\\
-0 & 3 & -4 & | & 17
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+2 & -1 & 2 & 9\\
+0 & 1 & -1 & 6\\
+0 & 3 & -4 & 17
+\end{array}\right)
 \xrightarrow{III-3\cdot II}
-\begin{pmatrix}
-2 & -1 & 2 & | & 9\\
-0 & 1 & -1 & | & 6\\
-0 & 0 & -1 & | & -1
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+2 & -1 & 2 & 9\\
+0 & 1 & -1 & 6\\
+0 & 0 & -1 & -1
+\end{array}\right)
 $$
 
 $-x_3=-1$, also $x_3=1$. Aus $x_2-1=6$ folgt $x_2=7$, aus $2x_1-7+2\cdot 1=9$ folgt $2x_1=14$, also $x_1=7$.
@@ -260,23 +260,23 @@ Beschreibe, wie du den Gauß-Algorithmus hier beginnst, und löse das LGS.
 In der Matrix steht links oben eine $0$. Mit Vielfachen dieser Zeile lassen sich die Einträge darunter nicht zu null machen. Deshalb zuerst zwei Zeilen vertauschen, sodass oben eine Gleichung mit $x_1$ steht, hier $I\leftrightarrow II$. Danach ist die erste Spalte in Zeile $II$ schon null, nur Zeile $III$ muss noch umgeformt werden.
 
 $$
-\begin{pmatrix}
-1 & 1 & 2 & | & 3\\
-0 & 1 & 4 & | & 2\\
-2 & 3 & 1 & | & 1
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 3\\
+0 & 1 & 4 & 2\\
+2 & 3 & 1 & 1
+\end{array}\right)
 \xrightarrow{III-2\cdot I}
-\begin{pmatrix}
-1 & 1 & 2 & | & 3\\
-0 & 1 & 4 & | & 2\\
-0 & 1 & -3 & | & -5
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 3\\
+0 & 1 & 4 & 2\\
+0 & 1 & -3 & -5
+\end{array}\right)
 \xrightarrow{III-II}
-\begin{pmatrix}
-1 & 1 & 2 & | & 3\\
-0 & 1 & 4 & | & 2\\
-0 & 0 & -7 & | & -7
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 2 & 3\\
+0 & 1 & 4 & 2\\
+0 & 0 & -7 & -7
+\end{array}\right)
 $$
 
 $-7x_3=-7$, also $x_3=1$. Aus $x_2+4\cdot 1=2$ folgt $x_2=-2$, aus $x_1+(-2)+2\cdot 1=3$ folgt $x_1=3$.

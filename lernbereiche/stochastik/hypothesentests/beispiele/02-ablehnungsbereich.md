@@ -16,10 +16,10 @@ Gesucht ist das größte $k$, sodass $P(X\leq k)\leq 0{,}05$.
 
 $$
 \begin{align*}
-P(X\leq 68)&=Bcd(0;68;200;0{,}4)\\
+P(X\leq 68)&=\operatorname{Bcd}(0;68;200;0{,}4)\\
             &=0{,}0475\leq 0{,}05\\
             \\
-P(X\leq 69)&=Bcd(0;69;200;0{,}4)\\
+P(X\leq 69)&=\operatorname{Bcd}(0;69;200;0{,}4)\\
             &=0{,}0639>0{,}05
 \end{align*}
 $$
@@ -40,10 +40,10 @@ Gesucht ist das kleinste $k$, sodass $P(X\geq k)\leq 0{,}05$.
 
 $$
 \begin{align*}
-P(X\geq 91)&=Bcd(91;200;200;0{,}4)\\
+P(X\geq 91)&=\operatorname{Bcd}(91;200;200;0{,}4)\\
             &=0{,}0655>0{,}05\\
             \\
-P(X\geq 92)&=Bcd(92;200;200;0{,}4)\\
+P(X\geq 92)&=\operatorname{Bcd}(92;200;200;0{,}4)\\
             &=0{,}0492\leq 0{,}05
 \end{align*}
 $$

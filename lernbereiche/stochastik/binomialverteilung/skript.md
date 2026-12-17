@@ -138,20 +138,20 @@ Damit wir die Bernoulli-Formel geeignet anwenden können, müssen wir gut auf di
 
 Für Bereichswahrscheinlichkeiten wird die Bernoulli-Formel mehrfach nacheinander angewendet. Das ist bei vielen Summanden aufwendig und fehleranfällig. Bereichswahrscheinlichkeiten werden daher mit dem Taschenrechner oder einem Tafelwerk bestimmt:
 
-- **Taschenrechner:** Eine Funktion wie $Bcd(a;b;n;p)$ liefert direkt $P(a\leq X\leq b)$. Dafür muss der Bereich nur als kleinste Trefferanzahl $a$ und größte Trefferanzahl $b$ geschrieben werden.
+- **Taschenrechner:** Eine Funktion wie $\operatorname{Bcd}(a;b;n;p)$ liefert direkt $P(a\leq X\leq b)$. Dafür muss der Bereich nur als kleinste Trefferanzahl $a$ und größte Trefferanzahl $b$ geschrieben werden.
 - **Tafelwerk:** Hier stehen in der Regel nur die **kumulierten Wahrscheinlichkeiten** $P(X\leq k)$. Der Bereich muss daher in Ausdrücke umgeformt werden, die nur kumulierte Wahrscheinlichkeiten enthalten.
 
 | Bereich | mit kumulierten Wahrscheinlichkeiten | mit dem Taschenrechner |
 | ------- | ------------------------------------ | ---------------------- |
-| genau $k$ Treffer | $P(X=k)=P(X\leq k)-P(X\leq k-1)$ | $Bcd(k;k;n;p)$ |
-| höchstens $k$ Treffer | $P(X\leq k)$ | $Bcd(0;k;n;p)$ |
-| mindestens $k$ Treffer | $P(X\geq k)=1-P(X\leq k-1)$ | $Bcd(k;n;n;p)$ |
-| zwischen $a$ und $b$ Treffer | $P(a\leq X\leq b)=P(X\leq b)-P(X\leq a-1)$ | $Bcd(a;b;n;p)$ |
+| genau $k$ Treffer | $P(X=k)=P(X\leq k)-P(X\leq k-1)$ | $\operatorname{Bcd}(k;k;n;p)$ |
+| höchstens $k$ Treffer | $P(X\leq k)$ | $\operatorname{Bcd}(0;k;n;p)$ |
+| mindestens $k$ Treffer | $P(X\geq k)=1-P(X\leq k-1)$ | $\operatorname{Bcd}(k;n;n;p)$ |
+| zwischen $a$ und $b$ Treffer | $P(a\leq X\leq b)=P(X\leq b)-P(X\leq a-1)$ | $\operatorname{Bcd}(a;b;n;p)$ |
 
 Beide Wege führen zum selben Ergebnis. Für die Basketballspielerin mit $n=20$ und $p=0{,}1$ gilt etwa
 
 $$
-P(X\geq 6)=1-P(X\leq 5)=Bcd(6;20;20;0{,}1)=0{,}0113.
+P(X\geq 6)=1-P(X\leq 5)=\operatorname{Bcd}(6;20;20;0{,}1)=0{,}0113.
 $$
 
 ### Weitere Hinweise

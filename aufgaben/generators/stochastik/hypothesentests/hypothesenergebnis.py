@@ -50,7 +50,7 @@ _STICHPROBE = [
 ]
 
 _ENTSCHEIDUNG = [
-    "Werden dabei {grenze} {k} {success_plural} festgestellt, gilt die Vermutung als bestätigt - andernfalls hält man an der bisherigen Annahme fest.",
+    "Werden dabei {grenze} {k} {success_plural} festgestellt, gilt die Vermutung als bestätigt, andernfalls hält man an der bisherigen Annahme fest.",
     "Falls {grenze} {k} {success_plural} auftreten, sieht man die Vermutung als bestätigt an.",
     "Werden {grenze} {k} {success_plural} festgestellt, geht man von der neuen Annahme aus, ansonsten bleibt man beim bisherigen Wert.",
     "Finden sich in der Stichprobe {grenze} {k} {success_plural}, wird die Vermutung als richtig angesehen.",

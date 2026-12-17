@@ -28,10 +28,10 @@ karten:
   # ── Phase B: Vormachen ─────────────────────────────────────
   - phase: vormachen
     titel: 'Zeilen zählen: der Rang'
-    text: '<p>Der <strong>Rang</strong> einer Matrix in Stufenform ist die Anzahl ihrer Zeilen, die nicht nur aus Nullen bestehen. Gezählt wird zweimal: für $A$ (links vom Strich) und für $(A|y)$ (mit rechter Seite).</p>'
+    text: '<p>Der <strong>Rang</strong> einer Matrix in Stufenform ist die Anzahl ihrer Zeilen, die nicht nur aus Nullen bestehen. Gezählt wird zweimal: für $A$ (links vom Strich) und für $(A\mid y)$ (mit rechter Seite).</p>'
     visual:
       typ: matrix
-      name: '$(A|y)=$'
+      name: '$(A\mid y)=$'
       trenn: 3
       zeilen:
         - [1, 2, -1, 4]
@@ -39,16 +39,16 @@ karten:
         - [0, 0, 0, 5]
     schritte:
       - typ: aufdecken
-        frage: '<strong>$rg(A)$</strong> – nur der Teil links vom Strich zählt.'
+        frage: '<strong>$\operatorname{rg}(A)$</strong> – nur der Teil links vom Strich zählt.'
         knopf: 'Zeilen markieren'
-        text: '<p>Zeile 1 und 2 enthalten links vom Strich Zahlen ungleich $0$, Zeile 3 nur Nullen. Also ist $rg(A)=2$.</p>'
+        text: '<p>Zeile 1 und 2 enthalten links vom Strich Zahlen ungleich $0$, Zeile 3 nur Nullen. Also ist $\operatorname{rg}(A)=2$.</p>'
         zeige: { zeilen: [0, 1], bereich: A }
       - typ: markieren
-        frage: '<strong>$rg(A|y)$</strong> – jetzt zählt die ganze Zeile. Tippe alle Zeilen an, die nicht nur aus Nullen bestehen.'
+        frage: '<strong>$\operatorname{rg}(A\mid y)$</strong> – jetzt zählt die ganze Zeile. Tippe alle Zeilen an, die nicht nur aus Nullen bestehen.'
         bereich: Ay
         korrekt: [0, 1, 2]
-        hinweis: 'In $(A|y)$ zählt auch die Zahl rechts vom Strich.'
-        danach: '<p>Zeile 3 enthält rechts eine $5$. Also ist $rg(A|y)=3$.</p>'
+        hinweis: 'In $(A\mid y)$ zählt auch die Zahl rechts vom Strich.'
+        danach: '<p>Zeile 3 enthält rechts eine $5$. Also ist $\operatorname{rg}(A\mid y)=3$.</p>'
       - typ: aufdecken
         frage: '<strong>$n$</strong> – die Anzahl der Unbekannten.'
         knopf: 'Zeigen'
@@ -57,15 +57,15 @@ karten:
       - typ: aufdecken
         frage: '<strong>Entscheidung</strong>'
         knopf: 'Rangkriterium anwenden'
-        text: '<p>$rg(A)=2\neq 3=rg(A|y)$ – die Ränge sind verschieden. Das LGS hat <strong>keine Lösung</strong>. Die dritte Zeile bedeutet ja $0=5$.</p>'
+        text: '<p>$\operatorname{rg}(A)=2\neq 3=\operatorname{rg}(A\mid y)$ – die Ränge sind verschieden. Das LGS hat <strong>keine Lösung</strong>. Die dritte Zeile bedeutet ja $0=5$.</p>'
         zeige: { zeilen: [2], bereich: Ay }
 
   - phase: vormachen
     titel: 'Das Rangkriterium auf einen Blick'
-    text: '<p>Mit den drei Zahlen $rg(A)$, $rg(A|y)$ und $n$ steht sofort fest, wie viele Lösungen es gibt:</p><table class="cw-table"><tr><th>Bedingung</th><th>Lösungen</th></tr><tr><td>$rg(A)\neq rg(A|y)$</td><td>keine</td></tr><tr><td>$rg(A)=rg(A|y)=n$</td><td>genau eine</td></tr><tr><td>$rg(A)=rg(A|y)&lt;n$</td><td>unendlich viele</td></tr></table>'
+    text: '<p>Mit den drei Zahlen $\operatorname{rg}(A)$, $\operatorname{rg}(A\mid y)$ und $n$ steht sofort fest, wie viele Lösungen es gibt:</p><table class="cw-table"><tr><th>Bedingung</th><th>Lösungen</th></tr><tr><td>$\operatorname{rg}(A)\neq \operatorname{rg}(A\mid y)$</td><td>keine</td></tr><tr><td>$\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n$</td><td>genau eine</td></tr><tr><td>$\operatorname{rg}(A)=\operatorname{rg}(A\mid y)&lt;n$</td><td>unendlich viele</td></tr></table>'
     schritte:
       - typ: auswahl
-        frage: 'Zurück zu LGS (III) vom Anfang: Dort ist $rg(A)=rg(A|y)=1$ und $n=2$. Was folgt?'
+        frage: 'Zurück zu LGS (III) vom Anfang: Dort ist $\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=1$ und $n=2$. Was folgt?'
         optionen:
           - 'keine Lösung'
           - 'genau eine Lösung'
@@ -80,7 +80,7 @@ karten:
     text: '<p>Neue Matrix. Markieren und Zählen übernimmst du, die Spaltenzahl steht schon da.</p>'
     visual:
       typ: matrix
-      name: '$(A|y)=$'
+      name: '$(A\mid y)=$'
       trenn: 3
       zeilen:
         - [2, -1, 3, 1]
@@ -94,8 +94,8 @@ karten:
         hinweis: 'Schau nur links vom Strich: Steht dort irgendwo eine Zahl ungleich $0$?'
       - typ: eingabe
         felder:
-          - { label: '$rg(A)=$', loesung: 3 }
-          - { label: '$rg(A|y)=$', loesung: 3 }
+          - { label: '$\operatorname{rg}(A)=$', loesung: 3 }
+          - { label: '$\operatorname{rg}(A\mid y)=$', loesung: 3 }
         hinweis: 'Zähle die Zeilen, die nicht nur aus Nullen bestehen – einmal ohne, einmal mit der rechten Seite.'
       - typ: text
         text: '<p>$n=3$, denn $A$ hat drei Spalten.</p>'
@@ -108,4 +108,4 @@ karten:
           - 'unendlich viele Lösungen'
         korrekt: 1
         hinweis: 'Vergleiche zuerst die beiden Ränge miteinander, dann mit $n$.'
-        danach: '<p>$rg(A)=rg(A|y)=n=3$ – genau eine Lösung.</p>'
+        danach: '<p>$\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n=3$ – genau eine Lösung.</p>'

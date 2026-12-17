@@ -16,49 +16,49 @@ $$
 In Matrixform erhalten wir:
 
 $$
-\begin{pmatrix}
-1 & 1   & 1 & | & 3\\
-4 & 2   & 1 & | & 14\\
-16 & -4 & 1 & | & 8
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1   & 1 & 3\\
+4 & 2   & 1 & 14\\
+16 & -4 & 1 & 8
+\end{array}\right)
 $$
 
 Wir formen diese Matrix mit Hilfe des Gauß-Algorithmus in eine obere Dreiecksform um:
 
 $$
-\begin{pmatrix}
-1 & 1 & 1 & | & 3\\
-4 & 2 & 1 & | & 14\\
-16 & -4 & 1 &| & 8
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 3\\
+4 & 2 & 1 & 14\\
+16 & -4 & 1 & 8
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
-II-4\cdot I\\
-III-16\cdot I
+\mathrm{II}-4\cdot \mathrm{I}\\
+\mathrm{III}-16\cdot \mathrm{I}
 \end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 1 & | & 3\\
-0 & -2 & -3 & | & 2\\
-0 & -20 & -15 &| & -40
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 3\\
+0 & -2 & -3 & 2\\
+0 & -20 & -15 & -40
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
 \\
-III-10\cdot II
+\mathrm{III}-10\cdot \mathrm{II}
 \end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 1 & | & 3\\
-0 & -2 & -3 & | & 2\\
-0 & 0 & 15 &| & -60
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 3\\
+0 & -2 & -3 & 2\\
+0 & 0 & 15 & -60
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -72,9 +72,9 @@ Nun verwenden wir wieder die ausführliche Schreibweise, um angefangen von der l
 
 $$
 \begin{alignat*}{3}
-I:\quad   & x_1+x_2+x_3 & = & 3\\
-II:\quad  & -2x_2-3x_3  & = & 2\\
-III:\quad & 15x_3       & = & -60\\
+\mathrm{I}:\quad   & x_1+x_2+x_3 & = & 3\\
+\mathrm{II}:\quad  & -2x_2-3x_3  & = & 2\\
+\mathrm{III}:\quad & 15x_3       & = & -60\\
 \end{alignat*}
 $$
 
@@ -82,9 +82,9 @@ Auflösen nach den Unbekannten:
 
 $$
 \begin{alignat*}{2}
-III:\quad & 15x_3=-60 \Rightarrow x_3=-4\\
-II:\quad  & -2x_2-3\cdot (-4)=2 \Rightarrow -2x_2=-10 \Rightarrow x_2=5\\
-I:\quad   & x_1+5-4=3 \Rightarrow x_1=2\\
+\mathrm{III}:\quad & 15x_3=-60 \Rightarrow x_3=-4\\
+\mathrm{II}:\quad  & -2x_2-3\cdot (-4)=2 \Rightarrow -2x_2=-10 \Rightarrow x_2=5\\
+\mathrm{I}:\quad   & x_1+5-4=3 \Rightarrow x_1=2\\
 \end{alignat*}
 $$
 

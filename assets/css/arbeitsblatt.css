@@ -340,6 +340,9 @@
 .ab-optionen { display: inline-flex; flex-wrap: wrap; gap: 2mm 7mm; margin-left: 2mm; }
 
 .ab-optionen--sc { display: grid; grid-template-columns: 1fr 1fr; margin: 1mm 0 0; }
+/* Lange Antwort bricht mit hängendem Einzug um, nicht unter das Kästchen (2026-12-18) */
+.ab-optionen--sc > .ab-kreuz { padding-left: 4.7mm; text-indent: -4.7mm; }
+.ab-optionen--sc > .ab-kreuz > * { text-indent: 0; }
 
 .ab-kreuz::before {
     content: "";
@@ -484,6 +487,10 @@
 .ab-teilaufgaben--einzeln { list-style: none; padding-left: 0; }
 .ab-teilaufgaben--einzeln > li::marker { content: none; }
 .ab-antwortzeile { margin-top: 1.5mm; }
+/* Ankreuzzeile ohne Karofläche: Abstand zur nächsten Teilaufgabe (2026-12-17) */
+.ab-antwortzeile:last-child:has(.ab-optionen) { margin-bottom: 3mm; }
+/* Lückenzeile ohne Karofläche („m = ___ n = ___“): ebenso (2026-12-18) */
+.ab-teilaufgaben > li:not(:last-child) > .ab-antwortzeile:last-child:has(.ab-luecke) { margin-bottom: 3mm; }
 .ab-antwortzeile .ab-luecke { min-width: 25mm; margin: 0 2mm; }
 
 /* Baumdiagramme (aufgaben/runtime/baum.css): Farben für den Druck; Maße in mm nur für den A/B-Baum
@@ -525,7 +532,10 @@
     gap: 1mm;
     padding: 1mm 3mm;
     vertical-align: middle;
+    margin-left: 1.5mm;
 }
+/* Matrix zum Ausfüllen zentriert wie abgesetzte Formeln (2026-12-18) */
+.ab-antwortzeile:has(.matrix-eingabe) { text-align: center; }
 .matrix-zeile { display: flex; gap: 2mm; }
 .matrix-zeile > * { min-width: 12mm; text-align: center; }
 .ab-antwortzeile .matrix-zeile .ab-luecke { min-width: 14mm; margin: 0; }

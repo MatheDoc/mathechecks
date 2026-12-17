@@ -53,14 +53,14 @@ def _ep_fmt(ep: float) -> str:
 def _entsch(rng: random.Random, side: str, k: int, success_plural: str) -> str:
     if side == "links":
         return rng.choice([
-            f"Werden dabei höchstens ${k}$ {success_plural} festgestellt, wird $H_0$ abgelehnt.",
+            f"Werden in der Stichprobe höchstens {k} {success_plural} festgestellt, wird $H_0$ abgelehnt.",
             f"Die Entscheidungsregel lautet $\\overline{{A}}=\\{{0, 1, \\ldots, {k}\\}}$.",
-            f"Finden sich höchstens ${k}$ {success_plural}, wird $H_0$ verworfen.",
+            f"Finden sich in der Stichprobe höchstens {k} {success_plural}, wird $H_0$ verworfen.",
         ])
     else:
         return rng.choice([
-            f"Werden dabei mindestens ${k}$ {success_plural} festgestellt, wird $H_0$ abgelehnt.",
-            f"Finden sich mindestens ${k}$ {success_plural}, wird $H_0$ verworfen.",
+            f"Werden in der Stichprobe mindestens {k} {success_plural} festgestellt, wird $H_0$ abgelehnt.",
+            f"Finden sich in der Stichprobe mindestens {k} {success_plural}, wird $H_0$ verworfen.",
         ])
 
 
@@ -72,13 +72,13 @@ _HISTORISCH = [
 ]
 
 _VERMUTUNG_LINKS = [
-    "Es besteht nun die Vermutung, dass sich dieser Anteil verringert hat.",
+    "Es wird vermutet, dass sich dieser Anteil verringert hat.",
     "Man vermutet, dass die aktuelle Rate darunter liegt.",
     "Neuere Beobachtungen legen nahe, dass der Anteil gesunken sein könnte.",
 ]
 
 _VERMUTUNG_RECHTS = [
-    "Es besteht nun die Vermutung, dass sich dieser Anteil erhöht hat.",
+    "Es wird vermutet, dass sich dieser Anteil erhöht hat.",
     "Man vermutet, dass die aktuelle Rate darüber liegt.",
     "Neuere Beobachtungen legen nahe, dass der Anteil gestiegen sein könnte.",
 ]
@@ -90,21 +90,21 @@ _STICHPROBE_N = [
 ]
 
 _P1_BEKANNT = [
-    "Es ist nun bekannt, dass die Wahrscheinlichkeit für {event_acc} tatsächlich {p1} beträgt.",
-    "Es stellt sich heraus, dass der wahre Anteil bei {p1} liegt.",
-    "Inzwischen ist bekannt, dass die tatsächliche Wahrscheinlichkeit für {event_acc} gleich {p1} ist.",
+    "Angenommen, die Wahrscheinlichkeit für {event_acc} beträgt tatsächlich {p1}.",
+    "Angenommen, der tatsächliche Anteil liegt bei {p1}.",
+    "Angenommen, die tatsächliche Wahrscheinlichkeit für {event_acc} ist {p1}.",
 ]
 
 _FEHLER1_GEGEBEN = [
-    "Die Wahrscheinlichkeit für den Fehler 1. Art beträgt ${ep}$.",
+    "Die Wahrscheinlichkeit für den Fehler 1. Art beträgt {ep}.",
 ]
 
 _FEHLER2_GEGEBEN = [
-    "Die Wahrscheinlichkeit für den Fehler 2. Art beträgt ${ep}$.",
+    "Die Wahrscheinlichkeit für den Fehler 2. Art beträgt {ep}.",
     "Es gilt $\\beta = {ep}$.",
 ]
 
-_FRAGE_P0 = "Bestimme die Wahrscheinlichkeit $p_0$ der Nullhypothese auf zwei Nachkommastellen."
+_FRAGE_P0 = "Bestimme den bisherigen Wert $p_0$ auf zwei Nachkommastellen."
 
 _FRAGE_P1 = "Bestimme die tatsächliche Wahrscheinlichkeit $p_1$ auf zwei Nachkommastellen."
 
@@ -171,10 +171,10 @@ class ParameterAusFehlerwahrscheinlichkeitGenerator(TaskGenerator):
 
         if error_type == 1 and unknown == "p":
             # n, k, alpha gegeben → p0 gesucht
+            richtung = "gesunken" if side == "links" else "gestiegen"
             side_phrase = (
-                "Es wird ein linksseitiger Hypothesentest durchgeführt."
-                if side == "links"
-                else "Es wird ein rechtsseitiger Hypothesentest durchgeführt."
+                f"Es wird vermutet, dass die Wahrscheinlichkeit für {sc.success_event_accusative} "
+                f"gegenüber dem bisherigen Wert $p_0$ {richtung} ist."
             )
             parts.append(side_phrase)
             parts.append(rng.choice(_STICHPROBE_N).format(n=n, sample_plural=sc.sample_object_plural))
@@ -211,8 +211,9 @@ class ParameterAusFehlerwahrscheinlichkeitGenerator(TaskGenerator):
             hist = rng.choice(_HISTORISCH).format(event_acc=sc.success_event_accusative, p0=p0_fmt)
             vermutung = rng.choice(_VERMUTUNG_LINKS if side == "links" else _VERMUTUNG_RECHTS)
             p1_info = rng.choice(_P1_BEKANNT).format(event_acc=sc.success_event_accusative, p1=p1_fmt)
-            parts.extend([hist, vermutung, p1_info])
+            parts.extend([hist, vermutung])
             parts.append(_entsch(rng, side, k, sc.success_plural))
+            parts.append(p1_info)
             parts.append(rng.choice(_FEHLER2_GEGEBEN).format(ep=ep_fmt))
             question = _FRAGE_N
             answer = numerical(n, tolerance=0, decimals=0)

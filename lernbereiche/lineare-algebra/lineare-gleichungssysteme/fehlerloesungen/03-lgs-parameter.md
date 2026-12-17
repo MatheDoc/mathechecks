@@ -18,23 +18,23 @@ $$
 ## Fehlerhafte Lösung
 
 $$
-\begin{pmatrix}
-1 & -1 & 2 & | & 1\\
-2 & -1 & 5 & | & 4\\
-1 & 1 & 4 & | & 5
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & -1 & 2 & 1\\
+2 & -1 & 5 & 4\\
+1 & 1 & 4 & 5
+\end{array}\right)
 \xrightarrow[\mathrm{III}-\mathrm{I}]{\mathrm{II}-2\cdot \mathrm{I}}
-\begin{pmatrix}
-1 & -1 & 2 & | & 1\\
-0 & 1 & 1 & | & 2\\
-0 & 2 & 2 & | & 4
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & -1 & 2 & 1\\
+0 & 1 & 1 & 2\\
+0 & 2 & 2 & 4
+\end{array}\right)
 \xrightarrow{\mathrm{III}-2\cdot \mathrm{II}}
-\begin{pmatrix}
-1 & -1 & 2 & | & 1\\
-0 & 1 & 1 & | & 2\\
-0 & 0 & 0 & | & 0
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & -1 & 2 & 1\\
+0 & 1 & 1 & 2\\
+0 & 0 & 0 & 0
+\end{array}\right)
 $$
 
 Die dritte Zeile bedeutet $0=0$, also setzen wir $x_3=t$.

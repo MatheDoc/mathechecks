@@ -1,7 +1,8 @@
 """Matrizen beschreiben (Check 1).
 
 Aufgabentypen im Wechsel:
-  - Ablesen: Dimension m × n und zwei Einträge a_ij, a_ji (Zeile/Spalte nicht verwechseln)
+  - Ablesen: Dimension m × n, zwei Einträge a_ij, a_ji (Zeile/Spalte nicht verwechseln) und ein dritter
+    Eintrag an anderer Stelle, bei nicht quadratischen Matrizen außerhalb des quadratischen Teils
   - Bildungsvorschrift: Matrix aus a_ij = f(i, j) aufstellen (zwei von drei Aufgaben)
 """
 
@@ -36,6 +37,9 @@ _VORSCHRIFTEN = [
 def _bildungsvorschrift_task(rng: random.Random, seen: set) -> Task | None:
     rows, cols = rng.choice(_DIMENSIONEN_BV)
     vorschrift_latex, func = rng.choice(_VORSCHRIFTEN)
+    # 2 × 3 mit 2i − j ist das Musterbeispiel des Checks.
+    if (rows, cols) == (2, 3) and vorschrift_latex == r"a_{ij} = 2i - j":
+        return None
     sig = ("bv", rows, cols, vorschrift_latex)
     if sig in seen:
         return None
@@ -65,15 +69,22 @@ def _lesen_task(rng: random.Random, seen: set) -> Task | None:
         return None
     seen.add(sig)
 
+    # Dritter Eintrag: eigener Zufallsgenerator (aus der Matrix), damit der übrige Pool unverändert bleibt.
+    rng3 = random.Random(repr(A))
+    rest = [(r, c) for r in range(rows) for c in range(cols) if (r, c) not in ((i, j), (j, i))]
+    aussen = [(r, c) for r, c in rest if r >= cols or c >= rows]
+    r3, c3 = rng3.choice(aussen or rest)
+
     einleitung = f"Gegeben ist die Matrix $$ A = {matrix_to_latex(A)}. $$"
     fragen = [
         r"$ A $ ist eine $ m \times n $-Matrix. Gib $ m $ und $ n $ an.",
-        f"Gib die Einträge $ a_{{{i + 1}{j + 1}}} $ und $ a_{{{j + 1}{i + 1}}} $ an.",
+        f"Gib die Einträge $ a_{{{i + 1}{j + 1}}} $, $ a_{{{j + 1}{i + 1}}} $ und $ a_{{{r3 + 1}{c3 + 1}}} $ an.",
     ]
     antworten = [
         f"\\( m= \\){numerical_int(rows)}\\( n= \\){numerical_int(cols)}",
         f"\\( a_{{{i + 1}{j + 1}}}= \\){numerical_int(A[i][j])}"
-        f"\\( a_{{{j + 1}{i + 1}}}= \\){numerical_int(A[j][i])}",
+        f"\\( a_{{{j + 1}{i + 1}}}= \\){numerical_int(A[j][i])}"
+        f"\\( a_{{{r3 + 1}{c3 + 1}}}= \\){numerical_int(A[r3][c3])}",
     ]
     return Task(einleitung=einleitung, fragen=fragen, antworten=antworten)
 

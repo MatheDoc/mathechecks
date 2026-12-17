@@ -16,7 +16,7 @@ b) Die Praxis legt heute $40\,000$ € zu $2{,}5\,\%$ an und möchte daraus 10 
 
 **Lösung zu a): Vorschüssiger Rentenendwert**
 
-$$\overline{R}_{15} = \frac{1\,800 \cdot 1{,}03 \cdot (1{,}03^{15} - 1)}{0{,}03} = 1\,800 \cdot 19{,}1569 \approx 34\,482{,}39\,\text{€}$$
+$$\overline{R}_{15} = \frac{1\,800 \cdot 1{,}03 \cdot (1{,}03^{15} - 1)}{0{,}03} = 1\,800 \cdot 19{,}156881 \approx 34\,482{,}39\,\text{€}$$
 
 Am Ende des 15. Jahres stehen rund $34\,482{,}39$ € zur Verfügung.
 

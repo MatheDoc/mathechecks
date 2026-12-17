@@ -20,7 +20,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Koeffizientenmatrix in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist \(rg(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Koeffizientenmatrix in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist \(\operatorname{rg}(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,7 +97,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie erhöht \(rg(A\mid y)\), aber nicht \(rg(A)\).</p>]]></text>
+      <text><![CDATA[<p>Sie erhöht \(\operatorname{rg}(A\mid y)\), aber nicht \(\operatorname{rg}(A)\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -109,7 +109,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie erhöht nur \(rg(A)\).</p>]]></text>
+      <text><![CDATA[<p>Sie erhöht nur \(\operatorname{rg}(A)\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erweiterte Spalte nicht berücksichtigt</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Koeffizientenmatrix \(A\) hat vier Spalten. Wie groß ist die Variablenanzahl \(n\)?</p>]]></text>
+      <text><![CDATA[<p>Die Koeffizientenmatrix \(A\) hat vier Spalten. Wie groß ist die Anzahl der Unbekannten \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)=n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)<rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)>rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)>\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
       </feedback>
@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)=n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für genau eine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)<rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A\mid y)<rg(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A\mid y)<\operatorname{rg}(A)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
       </feedback>
@@ -309,25 +309,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(rg(A)<rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)=n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für genau eine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)>n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)>n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Rang einer Matrix kann ihre Spaltenzahl nicht übersteigen</p>]]></text>
       </feedback>
@@ -338,7 +338,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(rg(A)=3\), \(rg(A\mid y)=3\) und \(n=3\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=3\), \(\operatorname{rg}(A\mid y)=3\) und \(n=3\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(rg(A)=2\), \(rg(A\mid y)=2\) und \(n=4\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=2\), \(\operatorname{rg}(A\mid y)=2\) und \(n=4\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(rg(A)=2\) und \(rg(A\mid y)=3\). Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=2\) und \(\operatorname{rg}(A\mid y)=3\). Welche Folgerung ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -486,7 +486,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Variablenanzahl muss zuerst bekannt sein.</p>]]></text>
+      <text><![CDATA[<p>Die Anzahl der Unbekannten muss zuerst bekannt sein.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bei ungleichen Rängen ist \(n\) für die Folgerung nicht nötig</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein LGS hat drei Variablen und es gilt \(rg(A)=rg(A\mid y)=2\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat drei Variablen und es gilt \(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2\). Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

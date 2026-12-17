@@ -151,7 +151,7 @@ class LgsRangkriteriumGenerator(TaskGenerator):
 
                 rank_augmented = rank_a + 1 if case == "keine_loesung" else rank_a
                 solution_answer = mc(
-                    ["Keine Lösung", "eine Lösung", "unendlich viele Lösungen"],
+                    ["keine Lösung", "genau eine Lösung", "unendlich viele Lösungen"],
                     correct_index=_solution_type_index(case),
                 )
 
@@ -159,12 +159,12 @@ class LgsRangkriteriumGenerator(TaskGenerator):
                     Task(
                         einleitung=(
                             "Gegeben ist die bereits in Zeilenstufenform vorliegende "
-                            "erweiterte Koeffizientenmatrix $$(A|y)="
+                            r"erweiterte Koeffizientenmatrix $$(A\mid y)="
                             + _matrix_latex(matrix=matrix, cols=cols)
                         ),
                         fragen=[
                             "Bestimme den Rang von $A$.",
-                            "Bestimme den Rang von $(A|y)$.",
+                            r"Bestimme den Rang von $(A\mid y)$.",
                             "Bestimme $n$ (Anzahl der Unbekannten).",
                             "Folgerung zur Lösungsmenge:",
                         ],

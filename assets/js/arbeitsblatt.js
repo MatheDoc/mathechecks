@@ -218,6 +218,16 @@ function baumZeichnen(aufgabe) {
     return null;
 }
 
+// Gleichungssysteme der Generatoren stehen als Inline-Formel `\( \begin{align}…\end{align} \)` im Text und
+// rücken auf Papier linksbündig und ungleichmäßig ein. Auf dem Blatt werden sie abgesetzt und zentriert
+// gesetzt wie im Musterbeispiel (`aligned` in `\[…\]`, abschließendes `\\` entfernt).
+function gleichungssystemAbsetzen(text) {
+    return String(text || "").replace(
+        /\\\(\s*\\begin\{align\*?\}([\s\S]*?)(?:\\\\\s*)?\\end\{align\*?\}\s*\\\)/g,
+        (_, zeilen) => `\\[\\begin{aligned}${zeilen}\\end{aligned}\\]`
+    );
+}
+
 async function training(host) {
     const daten = await ladeJson(`/aufgaben/exports/json/${ctx.gebiet}/${ctx.lernbereich}/${ctx.sammlung}.json`);
     const titel = host.dataset.titel || "Trainingsaufgabe";
@@ -236,7 +246,8 @@ async function training(host) {
         const a = ctx.questionOrder === "shuffle" ? shuffleQuestionsInTask(daten[i], `${ctx.checkId}#${i}`) : daten[i];
         const box = el("div", "ab-training");
         // Arbeitsauftrag für die Eingaben in der Darstellung (a.auftrag) steht im Druck hinter der Einleitung.
-        box.appendChild(el("p", null, a.auftrag ? `${a.einleitung} ${a.auftrag}` : a.einleitung));
+        const einleitung = gleichungssystemAbsetzen(a.einleitung);
+        box.appendChild(el("p", null, a.auftrag ? `${einleitung} ${a.auftrag}` : einleitung));
         const zeichnen = baumZeichnen(a);
         if (a.visual && !zeichnen) {
             const vis = el("div", "ab-training-visual");
@@ -275,7 +286,7 @@ async function training(host) {
             const variable = /^[a-zA-Z]$/.test(frage.trim()) ? frage.trim() : null;
             const li = variable
                 ? el("li", "ab-wertfrage", `$${variable}=$ <span class="ab-luecke"></span>`)
-                : el("li", null, `${frage}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
+                : el("li", null, `${gleichungssystemAbsetzen(frage)}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
             const raum = Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : variable ? 0 : d.raum;
             if (raum) li.appendChild(rechenraum(raum));
             ol.appendChild(li);

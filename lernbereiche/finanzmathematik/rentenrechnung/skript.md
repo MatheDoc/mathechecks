@@ -131,6 +131,8 @@ E_n = K_0 \cdot q^n \pm R_n
 \overline{E}_n = K_0 \cdot q^n \pm \overline{R}_n
 $$
 
+Mit dem aufgezinsten Startkapital $K_n = K_0\cdot q^n$ lautet das kurz $E_n = K_n \pm R_n$.
+
 Für Jonas (nachschüssig): $E_5 = 800 \cdot 1{,}025^5 + 6\,307{,}59 \approx 905{,}13 + 6\,307{,}59 = 7\,212{,}72$ €.
 
 Einzahlungen erhöhen das Kapital ($+$, **Kapitalaufbau**), Entnahmen verringern es ($-$, **Kapitalabbau**) – etwa wenn Jonas später aus dem angesparten Betrag jährlich einen festen Betrag für Versicherung und Wartung entnimmt. Ist $n$ gesucht, wird $q^n$ ausgeklammert und anschließend logarithmiert.

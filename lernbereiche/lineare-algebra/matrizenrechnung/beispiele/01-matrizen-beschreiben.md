@@ -13,7 +13,7 @@ Gib die Dimension von $B$ sowie die Einträge $b_{23}$ und $b_{32}$ an.
 
 b) Die $2 \times 3$-Matrix $A = (a_{ij})$ ist gegeben durch die Bildungsvorschrift $a_{ij} = 2i - j$. Bestimme $A$.
 
-a) Dimension und Einträge ablesen
+**a) Dimension und Einträge ablesen**
 
 $B$ hat 3 Zeilen und 4 Spalten, ist also eine $3 \times 4$-Matrix.
 
@@ -22,7 +22,7 @@ Der erste Index nennt die Zeile, der zweite die Spalte:
 - $b_{23}$ steht in Zeile 2 und Spalte 3: $b_{23} = -5$.
 - $b_{32}$ steht in Zeile 3 und Spalte 2: $b_{32} = 6$.
 
-b) Matrix aus der Bildungsvorschrift aufstellen
+**b) Matrix aus der Bildungsvorschrift aufstellen**
 
 $A$ hat 2 Zeilen ($i = 1, 2$) und 3 Spalten ($j = 1, 2, 3$). Für jeden Eintrag setzen wir Zeilen- und Spaltennummer in $a_{ij} = 2i - j$ ein:
 

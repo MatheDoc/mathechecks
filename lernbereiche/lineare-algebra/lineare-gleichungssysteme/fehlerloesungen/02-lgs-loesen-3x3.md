@@ -18,11 +18,11 @@ $$
 ## Fehlerhafte Lösung
 
 $$
-\begin{pmatrix}
-1 & 1 & 1 & | & 6\\
-2 & 3 & 1 & | & 11\\
-1 & 3 & 1 & | & 10
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 6\\
+2 & 3 & 1 & 11\\
+1 & 3 & 1 & 10
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -32,11 +32,11 @@ III-I
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 1 & | & 6\\
-0 & 1 & -1 & | & 11\\
-0 & 2 & 0 & | & 10
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 6\\
+0 & 1 & -1 & 11\\
+0 & 2 & 0 & 10
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
@@ -46,11 +46,11 @@ III-2\cdot II
 $$
 
 $$
-\begin{pmatrix}
-1 & 1 & 1 & | & 6\\
-0 & 1 & -1 & | & 11\\
-0 & 0 & 2 & | & 10
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 6\\
+0 & 1 & -1 & 11\\
+0 & 0 & 2 & 10
+\end{array}\right)
 $$
 
 Rückwärtseinsetzen: $2x_3=10$, also $x_3=5$. Aus $x_2-5=11$ folgt $x_2=16$, aus $x_1+16+5=6$ folgt $x_1=-15$.
@@ -62,17 +62,17 @@ Rückwärtseinsetzen: $2x_3=10$, also $x_3=5$. Aus $x_2-5=11$ folgt $x_2=16$, au
 **Richtig:**
 
 $$
-\begin{pmatrix}
-1 & 1 & 1 & | & 6\\
-0 & 1 & -1 & | & -1\\
-0 & 2 & 0 & | & 4
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 6\\
+0 & 1 & -1 & -1\\
+0 & 2 & 0 & 4
+\end{array}\right)
 \xrightarrow{III-2\cdot II}
-\begin{pmatrix}
-1 & 1 & 1 & | & 6\\
-0 & 1 & -1 & | & -1\\
-0 & 0 & 2 & | & 6
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 6\\
+0 & 1 & -1 & -1\\
+0 & 0 & 2 & 6
+\end{array}\right)
 $$
 
 $x_3=3$, $x_2=-1+3=2$, $x_1=6-2-3=1$.

@@ -179,7 +179,7 @@
       <text>lineare-algebra__matrizenrechnung__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die zweite Zeile beginnt links mit \((0\;-1)\). Welche Umformung erzeugt dort den Pivot \(1\)?</p>]]></text>
+      <text><![CDATA[<p>Die zweite Zeile beginnt links mit \((0\;-1)\). Welche Umformung macht daraus \((0\;1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -211,7 +211,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(Z_2\leftarrow Z_2+Z_1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addition beseitigt den Pivotwert nicht gezielt</p>]]></text>
+        <text><![CDATA[<p>Addition erzeugt die 1 nicht gezielt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -232,7 +232,7 @@
       <text>lineare-algebra__matrizenrechnung__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Links steht \(\begin{pmatrix}1&2\\0&1\end{pmatrix}\). Welche Umformung macht den Eintrag über dem zweiten Pivot zu null?</p>]]></text>
+      <text><![CDATA[<p>Links steht \(\begin{pmatrix}1&2\\0&1\end{pmatrix}\). Welche Umformung macht den Eintrag über dem zweiten Diagonaleintrag zu null?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -480,9 +480,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Nullzeile wird als Pivotzeile verwendet.</p>]]></text>
+      <text><![CDATA[<p>Man tauscht die Nullzeile nach oben und rechnet weiter.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullzeile fälschlich als Pivotzeile angesehen</p>]]></text>
+        <text><![CDATA[<p>Zeilentausch beseitigt die Nullzeile nicht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

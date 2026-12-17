@@ -20,7 +20,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(I:x+y=7\) und \(II:x-y=1\). Welche Verknüpfung eliminiert \(y\) direkt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(\mathrm{I}:x+y=7\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(y\) direkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(I+II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I-II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Subtrahieren nicht beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2I+II\)</p>]]></text>
+      <text><![CDATA[<p>\(2\cdot \mathrm{I}+\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Unnötiges Vielfaches verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I+2II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+2\cdot \mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Dadurch fällt \(y\) nicht weg</p>]]></text>
       </feedback>
@@ -317,7 +317,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=9-2y\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht den gesamten Ausdruck durch 2 geteilt</p>]]></text>
+        <text><![CDATA[<p>Faktor 2 zur falschen Unbekannten gezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -391,7 +391,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(I:2x+3y=8\) und \(II:x-y=1\). Welche Verknüpfung eliminiert \(x\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(\mathrm{I}:2x+3y=8\) und \(\mathrm{II}:x-y=1\). Welche Verknüpfung eliminiert \(x\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,25 +415,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(I-2II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-2\cdot \mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I-II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Koeffizienten von \(x\) noch verschieden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(I+2II\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+2\cdot \mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der zweiten Gleichung falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2I-II\)</p>]]></text>
+      <text><![CDATA[<p>\(2\cdot \mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Falsche Gleichung vervielfacht</p>]]></text>
       </feedback>
@@ -714,7 +714,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Pivot bereits null. Welcher Eintrag wird als Nächstes eliminiert?</p>]]></text>
+      <text><![CDATA[<p>Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Diagonaleintrag bereits null. Welcher Eintrag wird als Nächstes eliminiert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -744,15 +744,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der erste Pivot</p>]]></text>
+      <text><![CDATA[<p>Der erste Diagonaleintrag</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivot muss erhalten bleiben</p>]]></text>
+        <text><![CDATA[<p>Diagonaleintrag muss erhalten bleiben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Der Eintrag in Zeile I, Spalte 3</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag liegt oberhalb statt unterhalb des Pivots</p>]]></text>
+        <text><![CDATA[<p>Eintrag liegt oberhalb statt unterhalb der Diagonalen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -864,7 +864,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Alle Diagonaleinträge sind 1.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Normierung der Pivots ist nicht erforderlich</p>]]></text>
+        <text><![CDATA[<p>Diagonaleinträge müssen nicht 1 sein</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1076,7 +1076,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Zur letzten Zeile springen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivotproblem wird nicht behoben</p>]]></text>
+        <text><![CDATA[<p>Oben links bleibt eine 0 stehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1126,9 +1126,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle Variablen sind 0.</p>]]></text>
+      <text><![CDATA[<p>Alle Unbekannten sind 0.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullzeile als Variablenwert gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nullzeile als Wert einer Unbekannten gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1143,7 +1143,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein lösbares LGS mit drei Variablen hat nur zwei Pivotzeilen. Welche Festlegung ist möglich?</p>]]></text>
+      <text><![CDATA[<p>Die Stufenform eines LGS mit drei Unbekannten endet mit einer Nullzeile, ein Widerspruch tritt nicht auf. Welche Festlegung ist möglich?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1175,13 +1175,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_3=0\) zwingend</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Freie Variable unnötig festgelegt</p>]]></text>
+        <text><![CDATA[<p>Freie Unbekannte unnötig festgelegt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x_1=x_2=x_3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichheit der Variablen folgt nicht</p>]]></text>
+        <text><![CDATA[<p>Gleichheit der Unbekannten folgt nicht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1196,7 +1196,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Wertemenge ist für einen freien Parameter \(t\) vorgesehen?</p>]]></text>
+      <text><![CDATA[<p>Welche Werte darf ein freier Parameter \(t\) annehmen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(-x_2-t=-2\). Welche Darstellung von \(x_2\) ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(-x_2+2t=-3\). Welche Darstellung von \(x_2\) ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1273,27 +1273,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_2=2-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=3+2t\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_2=-2-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=-3+2t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen der Konstanten falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_2=2+t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=3-2t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen von \(t\) falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_2=t-2\)</p>]]></text>
+      <text><![CDATA[<p>\(x_2=-3-2t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichung nicht korrekt mit \(-1\) multipliziert</p>]]></text>
+        <text><![CDATA[<p>Gleichung nicht mit \(-1\) multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1302,7 +1302,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_1+x_2+2x_3=5\), \(x_2=2-t\) und \(x_3=t\). Wie lautet \(x_1\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(x_1+2x_2+x_3=6\), \(x_2=1-t\) und \(x_3=t\). Wie lautet \(x_1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1326,25 +1326,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=3-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4+t\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3+t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4-t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen des Parameterterms falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=7-t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=8+t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konstante addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3-3t\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=4-3t\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Parameterterme falsch zusammengefasst</p>]]></text>
       </feedback>
@@ -1355,7 +1355,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösungsdarstellung gehört zu \(x_1=3-t\), \(x_2=2-t\), \(x_3=t\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Lösungsdarstellung gehört zu \(x_1=4+t\), \(x_2=1-2t\), \(x_3=t\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1379,27 +1379,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3-t,2-t,t)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4+t,1-2t,t)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3+t,2-t,t)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4-t,1-2t,t)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen bei \(x_1\) geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3-t,2+t,t)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4+t,1+2t,t)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen bei \(x_2\) geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x_1,x_2,x_3)=(3-t,2-t,0)\)</p>]]></text>
+      <text><![CDATA[<p>\((x_1,x_2,x_3)=(4+t,1-2t,0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Freie Variable festgelegt</p>]]></text>
+        <text><![CDATA[<p>Freie Unbekannte festgelegt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1408,7 +1408,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \((x_1,x_2,x_3)=(3-t,2-t,t)\) wird \(t=1\) gewählt. Welcher Lösungspunkt entsteht?</p>]]></text>
+      <text><![CDATA[<p>Für \((x_1,x_2,x_3)=(4+t,1-2t,t)\) wird \(t=2\) gewählt. Welcher Lösungspunkt entsteht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1432,25 +1432,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((2,1,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((6,-3,2)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((4,3,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((2,-3,2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter addiert statt subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Parameter bei \(x_1\) subtrahiert statt addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((2,3,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((6,5,2)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen nur bei \(x_2\) falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((3,2,1)\)</p>]]></text>
+      <text><![CDATA[<p>\((4,1,2)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Parameter nicht in \(x_1\) und \(x_2\) eingesetzt</p>]]></text>
       </feedback>
@@ -1461,7 +1461,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein lösbares LGS mit drei Variablen besitzt zwei Pivotvariablen. Wie viele freie Parameter werden benötigt?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat drei Unbekannte. Nach dem Gauß-Algorithmus bleiben zwei Gleichungen ohne Widerspruch übrig. Wie viele freie Parameter werden benötigt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1499,13 +1499,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pivotvariablen mit freien Variablen verwechselt</p>]]></text>
+        <text><![CDATA[<p>Anzahl der Gleichungen statt der freien Unbekannten gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Drei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Alle Variablen als frei behandelt</p>]]></text>
+        <text><![CDATA[<p>Alle Unbekannten als frei behandelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1544,7 +1544,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Eine Variable ist frei wählbar.</p>]]></text>
+      <text><![CDATA[<p>Eine Unbekannte ist frei wählbar.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Widerspruch mit Identität verwechselt</p>]]></text>
       </feedback>
@@ -1625,7 +1625,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Koeffizientenmatrix in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist \(rg(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Koeffizientenmatrix in Zeilenstufenform hat zwei Nicht-Nullzeilen und eine Nullzeile. Wie groß ist \(\operatorname{rg}(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1702,7 +1702,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Sie erhöht \(rg(A\mid y)\), aber nicht \(rg(A)\).</p>]]></text>
+      <text><![CDATA[<p>Sie erhöht \(\operatorname{rg}(A\mid y)\), aber nicht \(\operatorname{rg}(A)\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1714,7 +1714,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie erhöht nur \(rg(A)\).</p>]]></text>
+      <text><![CDATA[<p>Sie erhöht nur \(\operatorname{rg}(A)\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erweiterte Spalte nicht berücksichtigt</p>]]></text>
       </feedback>
@@ -1731,7 +1731,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Koeffizientenmatrix \(A\) hat vier Spalten. Wie groß ist die Variablenanzahl \(n\)?</p>]]></text>
+      <text><![CDATA[<p>Die Koeffizientenmatrix \(A\) hat vier Spalten. Wie groß ist die Anzahl der Unbekannten \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1808,25 +1808,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)=n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)<rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)>rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)>\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
       </feedback>
@@ -1861,25 +1861,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)=n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für genau eine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)<rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für keine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A\mid y)<rg(A)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A\mid y)<\operatorname{rg}(A)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Für eine Erweiterung unmögliche Rangrelation</p>]]></text>
       </feedback>
@@ -1914,25 +1914,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(rg(A)<rg(A\mid y)\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)<\operatorname{rg}(A\mid y)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)=n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für genau eine Lösung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)=rg(A\mid y)<n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)<n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bedingung für unendlich viele Lösungen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(rg(A)>n\)</p>]]></text>
+      <text><![CDATA[<p>\(\operatorname{rg}(A)>n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Rang einer Matrix kann ihre Spaltenzahl nicht übersteigen</p>]]></text>
       </feedback>
@@ -1943,7 +1943,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(rg(A)=3\), \(rg(A\mid y)=3\) und \(n=3\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=3\), \(\operatorname{rg}(A\mid y)=3\) und \(n=3\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(rg(A)=2\), \(rg(A\mid y)=2\) und \(n=4\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=2\), \(\operatorname{rg}(A\mid y)=2\) und \(n=4\). Wie viele Lösungen besitzt das LGS?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(rg(A)=2\) und \(rg(A\mid y)=3\). Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\operatorname{rg}(A)=2\) und \(\operatorname{rg}(A\mid y)=3\). Welche Folgerung ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2091,7 +2091,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Variablenanzahl muss zuerst bekannt sein.</p>]]></text>
+      <text><![CDATA[<p>Die Anzahl der Unbekannten muss zuerst bekannt sein.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bei ungleichen Rängen ist \(n\) für die Folgerung nicht nötig</p>]]></text>
       </feedback>
@@ -2102,7 +2102,7 @@
       <text>lineare-algebra__lineare-gleichungssysteme__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein LGS hat drei Variablen und es gilt \(rg(A)=rg(A\mid y)=2\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Ein LGS hat drei Variablen und es gilt \(\operatorname{rg}(A)=\operatorname{rg}(A\mid y)=2\). Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

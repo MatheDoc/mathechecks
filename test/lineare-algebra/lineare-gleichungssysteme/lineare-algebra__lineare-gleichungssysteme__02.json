@@ -16,9 +16,9 @@
             "fehler": ["Faktor 2 nur auf den ersten Eintrag angewendet", "Zeile I nur einmal subtrahiert", "Rechte Seite nur einmal vermindert"]
         },
         {
-            "frage": "Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Pivot bereits null. Welcher Eintrag wird als Nächstes eliminiert?",
-            "antworten": ["Der Eintrag in Zeile III, Spalte 2", "Der erste Pivot", "Der Eintrag in Zeile I, Spalte 3", "Die rechte Seite von Zeile III"],
-            "fehler": ["Pivot muss erhalten bleiben", "Eintrag liegt oberhalb statt unterhalb des Pivots", "Rechte Seiten werden nicht separat eliminiert"]
+            "frage": "Bei einem 3×3-LGS ist die erste Spalte unter dem ersten Diagonaleintrag bereits null. Welcher Eintrag wird als Nächstes eliminiert?",
+            "antworten": ["Der Eintrag in Zeile III, Spalte 2", "Der erste Diagonaleintrag", "Der Eintrag in Zeile I, Spalte 3", "Die rechte Seite von Zeile III"],
+            "fehler": ["Diagonaleintrag muss erhalten bleiben", "Eintrag liegt oberhalb statt unterhalb der Diagonalen", "Rechte Seiten werden nicht separat eliminiert"]
         },
         {
             "frage": "Es gilt \\(II=(0\\;1\\;2\\mid5)\\) und \\(III=(0\\;3\\;7\\mid16)\\). Was ergibt \\(III-3II\\)?",
@@ -28,7 +28,7 @@
         {
             "frage": "Woran erkennst du bei einem 3×3-LGS die obere Dreiecksform?",
             "antworten": ["Unterhalb der Diagonalen stehen nur Nullen.", "Oberhalb der Diagonalen stehen nur Nullen.", "In jeder Zeile steht genau eine Null.", "Alle Diagonaleinträge sind 1."],
-            "fehler": ["Beschreibt eine untere Dreiecksform", "Nullenanzahl ist nicht entscheidend", "Normierung der Pivots ist nicht erforderlich"]
+            "fehler": ["Beschreibt eine untere Dreiecksform", "Nullenanzahl ist nicht entscheidend", "Diagonaleinträge müssen nicht 1 sein"]
         },
         {
             "frage": "Die letzte Zeile lautet \\(2x_3=6\\). Welcher Wert wird zuerst bestimmt?",
@@ -48,7 +48,7 @@
         {
             "frage": "Der erste Eintrag der ersten Matrixzeile ist 0, darunter steht eine 1. Was ist ein sinnvoller erster Schritt?",
             "antworten": ["Die beiden Zeilen vertauschen", "Die erste Zeile mit 0 multiplizieren", "Die erste Spalte streichen", "Zur letzten Zeile springen"],
-            "fehler": ["Erzeugt eine Nullzeile", "Verändert das LGS unzulässig", "Pivotproblem wird nicht behoben"]
+            "fehler": ["Erzeugt eine Nullzeile", "Verändert das LGS unzulässig", "Oben links bleibt eine 0 stehen"]
         }
     ]
 }

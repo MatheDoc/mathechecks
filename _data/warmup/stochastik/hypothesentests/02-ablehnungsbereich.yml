@@ -52,9 +52,9 @@ karten:
       typ: liste
       titel: 'Probieren (n = 50, p₀ = 0,3)'
       eintraege:
-        - { id: k8, text: 'k = 8', gleichung: '$Bcd(0;8;50;0{,}3)$<br>$\approx 0{,}0183\leq 0{,}05$' }
-        - { id: k9, text: 'k = 9', gleichung: '$Bcd(0;9;50;0{,}3)$<br>$\approx 0{,}0402\leq 0{,}05$' }
-        - { id: k10, text: 'k = 10', gleichung: '$Bcd(0;10;50;0{,}3)$<br>$\approx 0{,}0789&gt;0{,}05$' }
+        - { id: k8, text: 'k = 8', gleichung: '$\operatorname{Bcd}(0;8;50;0{,}3)$<br>$\approx 0{,}0183\leq 0{,}05$' }
+        - { id: k9, text: 'k = 9', gleichung: '$\operatorname{Bcd}(0;9;50;0{,}3)$<br>$\approx 0{,}0402\leq 0{,}05$' }
+        - { id: k10, text: 'k = 10', gleichung: '$\operatorname{Bcd}(0;10;50;0{,}3)$<br>$\approx 0{,}0789&gt;0{,}05$' }
     schritte:
       - typ: auswahl
         frage: 'Welche Bedingung muss $k$ erfüllen?'
@@ -105,7 +105,7 @@ karten:
         felder:
           - { label: '$P(X\geq 36)\approx$', loesung: 0.0540, aria: 'P(X größer gleich 36)' }
           - { label: '$P(X\geq 37)\approx$', loesung: 0.0280, aria: 'P(X größer gleich 37)' }
-        hinweis: 'Gib $Bcd(36;50;50;0{,}6)$ und $Bcd(37;50;50;0{,}6)$ ein. Die obere Grenze ist $n=50$.'
+        hinweis: 'Gib $\operatorname{Bcd}(36;50;50;0{,}6)$ und $\operatorname{Bcd}(37;50;50;0{,}6)$ ein. Die obere Grenze ist $n=50$.'
       - typ: eingabe
         frage: 'Gib den Ablehnungsbereich an.'
         layout: zeile
@@ -133,5 +133,5 @@ karten:
         felder:
           - { label: '$\overline{A}=\{$', einheit: '$,\ldots,$', loesung: 35, aria: 'untere Grenze des Ablehnungsbereichs' }
           - { einheit: '$\}$', loesung: 50, aria: 'obere Grenze des Ablehnungsbereichs' }
-        hinweis: 'Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq 0{,}1$. Probiere $k=36$, $35$, $34$, … mit $Bcd(k;50;50;0{,}6)$.'
+        hinweis: 'Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq 0{,}1$. Probiere $k=36$, $35$, $34$, … mit $\operatorname{Bcd}(k;50;50;0{,}6)$.'
         danach: '<p>$P(X\geq 35)\approx 0{,}0955\leq 0{,}1$, aber $P(X\geq 34)\approx 0{,}1561&gt;0{,}1$. Also $\overline{A}=\{35,\ldots,50\}$.</p>'

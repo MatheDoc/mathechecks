@@ -22,12 +22,23 @@ Der Test entscheidet zwischen der **Nullhypothese** $H_0$ (Ausgangsvermutung) un
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 1</h3>
 
-Die Lehrerin überlegt, erst dann von einem gestiegenen Anteil auszugehen, wenn mindestens 25 der 50 Schüler zu spät kommen. Ist das eine gute Entscheidungsregel? Kreuze an.
+Die Lehrerin überlegt, erst dann von einem gestiegenen Anteil auszugehen, wenn mindestens 25 der 50 Schüler zu spät kommen. Richtig oder falsch? Kreuze an.
 
-<div class="ab-optionen ab-optionen--sc" markdown="0"><span class="ab-kreuz">Ja, so irrt sie sich kaum.</span><span class="ab-kreuz">Nein, so erkennt sie einen Anstieg kaum.</span><span class="ab-kreuz">Das hängt vom Ergebnis der Stichprobe ab.</span></div>
+<table>
+<thead><tr><th>Aussage</th><th style="width:16mm; text-align:center">richtig</th><th style="width:16mm; text-align:center">falsch</th></tr></thead>
+<tbody>
+<tr><td>Mit dieser Regel geht sie nur sehr selten von einem gestiegenen Anteil aus, obwohl er weiterhin 10 % beträgt.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Ist der Anteil tatsächlich auf 20 % gestiegen, erkennt sie das mit dieser Regel meistens.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Die Grenze darf sie erst festlegen, wenn sie das Ergebnis der Stichprobe kennt.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+<tr><td>Eine gute Regel hält die Wahrscheinlichkeit für den Fehler 1. Art klein und erkennt einen Anstieg trotzdem möglichst oft.</td><td style="text-align:center"><span class="ab-kreuz"></span></td><td style="text-align:center"><span class="ab-kreuz"></span></td></tr>
+</tbody>
+</table>
 
 <div class="ab-loesung" data-titel="Aufgabe 1" markdown="1">
-Nein, so erkennt sie einen Anstieg kaum. Der Fehler 1. Art wäre zwar sehr unwahrscheinlich, aber auch bei einem tatsächlich gestiegenen Anteil (etwa 20 %) bliebe sie fast immer bei 10 %. Der Ablehnungsbereich soll deshalb so groß wie möglich sein, solange die Wahrscheinlichkeit für den Fehler 1. Art klein genug bleibt. Die Regel vom Ergebnis der Stichprobe abhängig zu machen, ist nicht erlaubt: Sie wird vor der Datenerhebung festgelegt.
+1. Richtig: Bei einem Anteil von 10 % kommen im Mittel 5 von 50 zu spät; 25 oder mehr sind praktisch ausgeschlossen.
+2. Falsch: Auch bei 20 % kommen im Mittel nur 10 von 50 zu spät. Die Lehrerin bliebe fast immer bei 10 %, der Fehler 2. Art wäre fast sicher.
+3. Falsch: Die Entscheidungsregel wird vor der Datenerhebung festgelegt.
+4. Richtig: Deshalb wird der Ablehnungsbereich so groß wie möglich gewählt, solange die Wahrscheinlichkeit für den Fehler 1. Art klein genug bleibt.
 </div>
 </section>
 
@@ -42,7 +53,7 @@ Vorab legt man eine Schranke für die Wahrscheinlichkeit des Fehlers 1. Art fest
 
 1. **Hypothesen** aufstellen und Testrichtung bestimmen: $H_1: p<p_0$ linksseitig, $H_1: p>p_0$ rechtsseitig.
 2. **Bereiche** ansetzen: linksseitig $\overline{A}=\\{0,\ldots,k\\}$ und $A=\\{k+1,\ldots,n\\}$, rechtsseitig $A=\\{0,\ldots,k-1\\}$ und $\overline{A}=\\{k,\ldots,n\\}$. Die Grenze $k$ gehört zum Ablehnungsbereich.
-3. **$k$ bestimmen** durch Probieren, gerechnet mit $p_0$, links (linksseitig) bzw. rechts (rechtsseitig) vom Erwartungswert $n\cdot p_0$: linksseitig das größte $k$ mit $P(X\leq k)\leq\alpha$, rechtsseitig das kleinste $k$ mit $P(X\geq k)\leq\alpha$. Der Rechner liefert $P(a\leq X\leq b)=Bcd(a;b;n;p_0)$; den Nachbarwert, bei dem die Bedingung kippt, mit angeben.
+3. **$k$ bestimmen** durch Probieren, gerechnet mit $p_0$, links (linksseitig) bzw. rechts (rechtsseitig) vom Erwartungswert $n\cdot p_0$: linksseitig das größte $k$ mit $P(X\leq k)\leq\alpha$, rechtsseitig das kleinste $k$ mit $P(X\geq k)\leq\alpha$. Der Rechner liefert $P(a\leq X\leq b)=\operatorname{Bcd}(a;b;n;p_0)$; den Nachbarwert, bei dem die Bedingung kippt, mit angeben.
 4. **Entscheidungsregel** im Sachzusammenhang formulieren.
 </section>
 
@@ -92,9 +103,9 @@ Gesucht ist das <span class="ab-luecke"></span> $k$, sodass $P(X\geq k)\leq 0{,}
 
 $$
 \begin{align*}
-P(X\geq 9)&=Bcd(9;50;50;0{,}1)\\
+P(X\geq 9)&=\operatorname{Bcd}(9;50;50;0{,}1)\\
             &=0{,}0579\ \luecke[15mm]\ 0{,}05\\[2mm]
-P(X\geq 10)&=Bcd(\luecke[15mm];\luecke[15mm];\luecke[15mm];\luecke[15mm])\\
+P(X\geq 10)&=\operatorname{Bcd}(\luecke[15mm];\luecke[15mm];\luecke[15mm];\luecke[15mm])\\
             &=\luecke[30mm]\ \luecke[15mm]\ 0{,}05
 \end{align*}
 $$
@@ -108,7 +119,7 @@ Formuliere die Entscheidungsregel im Sachzusammenhang.
 <div class="ab-loesung" data-titel="Aufgabe 3" markdown="1">
 $A=\\{0,1,\ldots,k-1\\}$, $\overline{A}=\\{k,k+1,\ldots,50\\}$. Gesucht ist das kleinste $k$.
 
-$P(X\geq 9)=0{,}0579>0{,}05$, $P(X\geq 10)=Bcd(10;50;50;0{,}1)=0{,}0245\leq 0{,}05$.
+$P(X\geq 9)=0{,}0579>0{,}05$, $P(X\geq 10)=\operatorname{Bcd}(10;50;50;0{,}1)=0{,}0245\leq 0{,}05$.
 
 Damit folgt $k=10$, also $A=\\{0,1,\ldots,9\\}$ und $\overline{A}=\\{10,\ldots,50\\}$.
 
@@ -132,8 +143,8 @@ Gesucht ist das größte $k$, sodass $P(X\leq k)\leq 0{,}1$.
 
 $$
 \begin{align*}
-P(X\leq 9)&=Bcd(0;9;70;0{,}2)=0{,}0845\leq 0{,}1\\
-P(X\leq 10)&=Bcd(0;10;70;0{,}2)=0{,}1468>0{,}1
+P(X\leq 9)&=\operatorname{Bcd}(0;9;70;0{,}2)=0{,}0845\leq 0{,}1\\
+P(X\leq 10)&=\operatorname{Bcd}(0;10;70;0{,}2)=0{,}1468>0{,}1
 \end{align*}
 $$
 
@@ -159,8 +170,8 @@ Gesucht ist das kleinste $k$, sodass $P(X\geq k)\leq 0{,}05$.
 
 $$
 \begin{align*}
-P(X\geq 37)&=Bcd(37;72;72;0{,}42)=0{,}0682>0{,}05\\
-P(X\geq 38)&=Bcd(38;72;72;0{,}42)=0{,}0423\leq 0{,}05
+P(X\geq 37)&=\operatorname{Bcd}(37;72;72;0{,}42)=0{,}0682>0{,}05\\
+P(X\geq 38)&=\operatorname{Bcd}(38;72;72;0{,}42)=0{,}0423\leq 0{,}05
 \end{align*}
 $$
 
@@ -173,7 +184,7 @@ Damit folgt $k=38$, also $\overline{A}=\\{38,\ldots,72\\}$ und $A=\\{0,1,\ldots,
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 6</h3>
 
-<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Auch $k=15$ hält das Signifikanzniveau ein, denn $P(X\leq 15)\approx 0{,}0175$. Warum ist $k=15$ trotzdem nicht die gesuchte Grenze?"></div>
+<div data-ab-fehler data-raum="7" data-titel="Aufgabe 6" data-zusatz="Auch $k=15$ hält das Signifikanzniveau ein, denn $P(X\leq 15)=0{,}0175$. Warum ist $k=15$ trotzdem nicht die gesuchte Grenze?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">

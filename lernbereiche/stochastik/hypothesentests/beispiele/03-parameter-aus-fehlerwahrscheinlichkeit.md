@@ -15,15 +15,15 @@ Gesucht: der bisherige Anteil $p_0$
 
 Der Fehler 1. Art tritt ein, wenn $H_0$ zutrifft, das Ergebnis aber im Ablehnungsbereich liegt. Es muss also gelten:
 
-$$P(X\leq 22)=Bcd(0;22;80;p_0)=0{,}0324$$
+$$P(X\leq 22)=\operatorname{Bcd}(0;22;80;p_0)=0{,}0324$$
 
 Durch Probieren mit dem Taschenrechner:
 
 $$
 \begin{align*}
-Bcd(0;22;80;0{,}37)&=0{,}0479>0{,}0324\\
-Bcd(0;22;80;0{,}38)&=0{,}0324=0{,}0324\quad\checkmark\\
-Bcd(0;22;80;0{,}39)&=0{,}0213<0{,}0324
+\operatorname{Bcd}(0;22;80;0{,}37)&=0{,}0479>0{,}0324\\
+\operatorname{Bcd}(0;22;80;0{,}38)&=0{,}0324\\
+\operatorname{Bcd}(0;22;80;0{,}39)&=0{,}0213<0{,}0324
 \end{align*}
 $$
 
@@ -43,15 +43,15 @@ Gesucht: der Stichprobenumfang $n$
 
 Der Fehler 2. Art tritt ein, wenn tatsächlich $p=0{,}28$ gilt, das Ergebnis aber im Annahmebereich liegt. Es muss also gelten:
 
-$$P(X\geq 33)=Bcd(33;n;n;0{,}28)=0{,}1580$$
+$$P(X\geq 33)=\operatorname{Bcd}(33;n;n;0{,}28)=0{,}1580$$
 
 Durch Probieren mit dem Taschenrechner:
 
 $$
 \begin{align*}
-Bcd(33;99;99;0{,}28)&=0{,}1427<0{,}1580\\
-Bcd(33;100;100;0{,}28)&=0{,}1580=0{,}1580\quad\checkmark\\
-Bcd(33;101;101;0{,}28)&=0{,}1743>0{,}1580
+\operatorname{Bcd}(33;99;99;0{,}28)&=0{,}1427<0{,}1580\\
+\operatorname{Bcd}(33;100;100;0{,}28)&=0{,}1580\\
+\operatorname{Bcd}(33;101;101;0{,}28)&=0{,}1743>0{,}1580
 \end{align*}
 $$
 

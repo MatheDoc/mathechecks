@@ -2695,27 +2695,27 @@
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Rang $rg(A)$",
+                "cue": "Rang $\\operatorname{rg}(A)$",
                 "response": "Anzahl Nicht-Nullzeilen der Koeffizientenmatrix $A$"
             },
             {
-                "cue": "$rg(A|y)$",
-                "response": "Anzahl Nicht-Nullzeilen der erweiterten Koeffizientenmatrix $(A|y)$"
+                "cue": "$\\operatorname{rg}(A\\mid y)$",
+                "response": "Anzahl Nicht-Nullzeilen der erweiterten Koeffizientenmatrix $(A\\mid y)$"
             },
             {
-                "cue": "Variablenanzahl $n$",
+                "cue": "Anzahl der Unbekannten $n$",
                 "response": "Anzahl der Spalten von $A$"
             },
             {
-                "cue": "$rg(A) \\neq rg(A|y)$",
+                "cue": "$\\operatorname{rg}(A) \\neq \\operatorname{rg}(A\\mid y)$",
                 "response": "keine Lösung"
             },
             {
-                "cue": "$rg(A) = rg(A|y) = n$",
+                "cue": "$\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) = n$",
                 "response": "eindeutig lösbar"
             },
             {
-                "cue": "$rg(A) = rg(A|y) < n$",
+                "cue": "$\\operatorname{rg}(A) = \\operatorname{rg}(A\\mid y) < n$",
                 "response": "unendlich viele Lösungen"
             }
         ]
@@ -4410,11 +4410,11 @@
         "Tipps": [
             {
                 "cue": "Kapitalaufbau",
-                "response": "nachschüssig: $E_n = K_n + R_n$, vorschüssig: $\\overline{E}_n = K_n + \\overline{R}_n$"
+                "response": "nachschüssig: $E_n = K_0\\cdot q^n + \\frac{r\\cdot(q^n-1)}{q-1}$, vorschüssig: $\\overline{E}_n = K_0\\cdot q^n + \\frac{r\\cdot q\\cdot(q^n-1)}{q-1}$"
             },
             {
                 "cue": "Kapitalabbau",
-                "response": "nachschüssig: $E_n = K_n - R_n$, vorschüssig: $\\overline{E}_n = K_n - \\overline{R}_n$"
+                "response": "nachschüssig: $E_n = K_0\\cdot q^n - \\frac{r\\cdot(q^n-1)}{q-1}$, vorschüssig: $\\overline{E}_n = K_0\\cdot q^n - \\frac{r\\cdot q\\cdot(q^n-1)}{q-1}$"
             },
             {
                 "cue": "$K_0$ oder $r$ gesucht",
@@ -4446,8 +4446,8 @@
                 "response": "am Anfang des Jahres → vorschüssig; am Ende des Jahres → nachschüssig"
             },
             {
-                "cue": "Aufbau oder Abbau",
-                "response": "Einzahlungen erhöhen ($+R_n$), Entnahmen verringern ($-R_n$) das Kapital"
+                "cue": "Endkapital",
+                "response": "nachschüssig: $E_n = K_0\\cdot q^n \\pm \\frac{r\\cdot(q^n-1)}{q-1}$, vorschüssig: $\\overline{E}_n = K_0\\cdot q^n \\pm \\frac{r\\cdot q\\cdot(q^n-1)}{q-1}$; $+$ bei Einzahlungen, $-$ bei Entnahmen"
             },
             {
                 "cue": "Gesuchte Größe identifizieren",

@@ -243,7 +243,7 @@ und schon der erste Eintrag des Produkts mit $A$ ist $2 \cdot \frac{1}{2} + 1 \c
 
 Bei einer $3 \times 3$-Matrix bleibt das Verfahren dasselbe: $(A \mid E_3)$ aufstellen und umformen, bis links $E_3$ steht. Es sind nur mehr Schritte nötig, und eine feste Reihenfolge hilft, den Überblick zu behalten:
 
-1. **Unterhalb der Diagonale Nullen erzeugen,** Spalte für Spalte von links nach rechts. Steht in der Pivotposition (auf der Diagonale) eine Null, tauscht man vorher mit einer Zeile darunter.
+1. **Unterhalb der Diagonale Nullen erzeugen,** Spalte für Spalte von links nach rechts. Steht dabei auf der Diagonale eine Null, tauscht man vorher mit einer Zeile darunter.
 2. **Oberhalb der Diagonale Nullen erzeugen,** jetzt von der letzten Spalte aus nach links.
 3. **Diagonaleinträge auf 1 bringen,** indem man jede Zeile durch ihren Diagonaleintrag teilt.
 4. **Ablesen:** Rechts steht $A^{-1}$.

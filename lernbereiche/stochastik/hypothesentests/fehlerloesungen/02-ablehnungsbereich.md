@@ -18,8 +18,8 @@ $X$ ist die Anzahl der verspäteten Pakete unter 250, $X\sim B(250;\,0{,}1)$.
 
 $$
 \begin{align*}
-P(X\leq 16)&\approx 0{,}0309\\
-P(X\leq 17)&\approx 0{,}0513
+P(X\leq 16)&=0{,}0309\\
+P(X\leq 17)&=0{,}0513
 \end{align*}
 $$
 
@@ -31,6 +31,6 @@ Werden höchstens 17 Pakete verspätet zugestellt, geht die Leitung von einem ge
 
 **Fehler:** Gewählt wurde das $k$, dessen Wahrscheinlichkeit am nächsten an $\alpha$ liegt. Die Wahrscheinlichkeit für den Fehler 1. Art darf $\alpha$ aber nicht überschreiten. Nur unter dieser Bedingung wird der Ablehnungsbereich so groß wie möglich gewählt.
 
-**Richtig:** $P(X\leq 17)\approx 0{,}0513>0{,}05$ ist zu groß, $P(X\leq 16)\approx 0{,}0309\leq 0{,}05$. Also $k=16$, $\overline{A}=\\{0,1,\ldots,16\\}$ und $A=\\{17,\ldots,250\\}$. Werden höchstens 16 Pakete verspätet zugestellt, geht die Leitung von einem gesunkenen Anteil aus.
+**Richtig:** $P(X\leq 17)=0{,}0513>0{,}05$ ist zu groß, $P(X\leq 16)=0{,}0309\leq 0{,}05$. Also $k=16$, $\overline{A}=\\{0,1,\ldots,16\\}$ und $A=\\{17,\ldots,250\\}$. Werden höchstens 16 Pakete verspätet zugestellt, geht die Leitung von einem gesunkenen Anteil aus.
 
 **Warum nicht $k=15$:** Der Ablehnungsbereich soll so groß wie möglich sein, damit ein gesunkener Anteil möglichst oft erkannt wird. Auch $k=16$ hält das Signifikanzniveau ein ($0{,}0309\leq 0{,}05$), also ist 16 die größte zulässige Grenze. Das Signifikanzniveau ist eine Obergrenze, die man so weit wie möglich ausschöpft.

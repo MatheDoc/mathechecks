@@ -158,7 +158,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1{,}04\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist q selbst</p>]]></text>
+        <text><![CDATA[<p>Das ist \(q\) selbst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -170,7 +170,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist p, nicht q − 1</p>]]></text>
+        <text><![CDATA[<p>Das ist \(p\), nicht \(q-1\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -211,7 +211,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\,000\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die erste Rate wird ein Jahr verzinst: 1 100 + 1 000</p>]]></text>
+        <text><![CDATA[<p>Zinsen wurden ganz vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -223,7 +223,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\,200\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide Raten fälschlich mit q multipliziert</p>]]></text>
+        <text><![CDATA[<p>Beide Raten fälschlich mit \(q\) multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -270,7 +270,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(2\,200\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die erste Rate wird zwei Jahre verzinst: 1 210 + 1 100</p>]]></text>
+        <text><![CDATA[<p>Beide Raten nur je ein Jahr verzinst: 1 100 + 1 100</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -329,7 +329,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Den Logarithmus von \(R_n\) bilden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Logarithmus wird gebraucht, wenn n gesucht ist</p>]]></text>
+        <text><![CDATA[<p>Der Logarithmus wird gebraucht, wenn \(n\) gesucht ist</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -370,19 +370,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die \(n\)-te Wurzel ziehen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>n steht im Exponenten, dafür braucht man den Logarithmus</p>]]></text>
+        <text><![CDATA[<p>\(n\) steht im Exponenten, dafür braucht man den Logarithmus</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Durch \(r\) teilen und fertig</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach dem Teilen durch r bleibt noch q^n − 1 im Term</p>]]></text>
+        <text><![CDATA[<p>Nach dem Teilen durch \(r\) bleibt noch \(q^n-1\) im Term</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nach \(q\) auflösen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Umformung nach q wird nicht behandelt</p>]]></text>
+        <text><![CDATA[<p>Die Umformung nach \(q\) wird nicht behandelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -476,13 +476,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Rate \(r\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach r wird durch Division aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Nach \(r\) wird durch Division aufgelöst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Laufzeit \(n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach n wird mit dem Logarithmus aufgelöst</p>]]></text>
+        <text><![CDATA[<p>Nach \(n\) wird mit dem Logarithmus aufgelöst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -529,7 +529,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(R_n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der vorschüssige Endwert ist um den Faktor q größer</p>]]></text>
+        <text><![CDATA[<p>Der vorschüssige Endwert ist um den Faktor \(q\) größer</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -640,7 +640,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Durch den zusätzlichen Faktor \(q\) im Zähler</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Faktor q im Zähler kennzeichnet vorschüssig</p>]]></text>
+        <text><![CDATA[<p>Der Faktor \(q\) im Zähler kennzeichnet vorschüssig</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -652,7 +652,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Gar nicht</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Barwert = Endwert abgezinst mit q^n</p>]]></text>
+        <text><![CDATA[<p>Barwert = Endwert abgezinst mit \(q^n\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -758,7 +758,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Das hängt von der Rate ab</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das gilt für jede Rate, sofern q > 1</p>]]></text>
+        <text><![CDATA[<p>Das gilt für jede Rate, sofern \(q>1\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -873,7 +873,7 @@
       <text>finanzmathematik__rentenrechnung__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenbarwert ist gegeben, gesucht ist \(r\). Welcher Schritt ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der nachschüssige Rentenbarwert ist gegeben, gesucht ist \(r\). Welcher Schritt ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -917,7 +917,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Den Logarithmus bilden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Logarithmus wird nur bei gesuchtem n gebraucht</p>]]></text>
+        <text><![CDATA[<p>Der Logarithmus wird nur bei gesuchtem \(n\) gebraucht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -958,7 +958,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil \(r\) unbekannt ist</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>r ist gegeben</p>]]></text>
+        <text><![CDATA[<p>\(r\) ist gegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -970,7 +970,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie ist nicht schwieriger</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Man muss zuerst mit q^n multiplizieren und q^n ausklammern</p>]]></text>
+        <text><![CDATA[<p>Man muss zuerst mit dem Nenner multiplizieren und die Glieder mit \(q^n\) zusammenfassen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1167,25 +1167,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Rentenendwert</p>]]></text>
+      <text><![CDATA[<p>Rentenendwert \(R_n\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Rentenbarwert</p>]]></text>
+      <text><![CDATA[<p>Rentenbarwert \(R_0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Der Barwert bezieht sich auf heute</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Rate</p>]]></text>
+      <text><![CDATA[<p>Rate \(r\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Rate ist gegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Laufzeit</p>]]></text>
+      <text><![CDATA[<p>Laufzeit \(n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Laufzeit ist gegeben</p>]]></text>
       </feedback>
@@ -1220,25 +1220,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Rentenbarwert</p>]]></text>
+      <text><![CDATA[<p>Rentenbarwert \(R_0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Rentenendwert</p>]]></text>
+      <text><![CDATA[<p>Rentenendwert \(R_n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gefragt ist der heutige Betrag</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Rate</p>]]></text>
+      <text><![CDATA[<p>Rate \(r\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Rate 3 000 € ist gegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Laufzeit</p>]]></text>
+      <text><![CDATA[<p>Laufzeit \(n\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>10 Jahre sind gegeben</p>]]></text>
       </feedback>
@@ -1355,7 +1355,7 @@
       <text>finanzmathematik__rentenrechnung__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Jemand zahlt 5 Jahre lang jeweils am Jahresende 1 000 € ein. Wie oft wird die erste Rate verzinst?</p>]]></text>
+      <text><![CDATA[<p>Jemand zahlt 5 Jahre lang jeweils am Jahresende 1 000 € ein. Wie lange wird die erste Rate verzinst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1408,7 +1408,7 @@
       <text>finanzmathematik__rentenrechnung__03-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Jemand zahlt 5 Jahre lang jeweils zu Jahresbeginn 1 000 € ein. Wie oft wird die letzte Rate bis zum Ende des 5. Jahres verzinst?</p>]]></text>
+      <text><![CDATA[<p>Jemand zahlt 5 Jahre lang jeweils zu Jahresbeginn 1 000 € ein. Wie lange wird die letzte Rate bis zum Ende des 5. Jahres verzinst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1669,7 +1669,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E_n = (K_0 + r) \cdot q^n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Raten werden nicht alle n Jahre verzinst</p>]]></text>
+        <text><![CDATA[<p>Die Raten werden nicht alle \(n\) Jahre verzinst</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1678,7 +1678,7 @@
       <text>finanzmathematik__rentenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche beiden Formeln werden beim Kapitalauf- und -abbau kombiniert?</p>]]></text>
+      <text><![CDATA[<p>\(E_n\) und \(K_0\) sind gegeben, \(r\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1702,27 +1702,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Zinseszinsformel und Rentenendwertformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zinseszinsformel und Annuitätenformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n + K_0 \cdot q^n)\cdot(q-1)}{q^n-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Annuitätenformel gehört zur Tilgungsrechnung</p>]]></text>
+        <text><![CDATA[<p>Beim Kapitalaufbau wird der Zinseszinsanteil abgezogen, nicht addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Rentenbarwert- und Rentenendwertformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0)\cdot(q-1)}{q^n-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital wird mit der Zinseszinsformel bewertet</p>]]></text>
+        <text><![CDATA[<p>Das Startkapital muss aufgezinst werden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Annuitätenformel und Restschuldformel</p>]]></text>
+      <text><![CDATA[<p>\(r = \dfrac{(E_n - K_0 \cdot q^n)\cdot(q^n-1)}{q-1}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beide gehören zur Tilgungsrechnung</p>]]></text>
+        <text><![CDATA[<p>Durch den Faktor vor \(r\) teilen heißt mit seinem Kehrwert multiplizieren</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1881,7 +1881,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(990\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rechenfehler</p>]]></text>
+        <text><![CDATA[<p>Die nachschüssige Entnahme wurde wie eine vorschüssige mitverzinst: 1 100 − 110</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2081,7 +2081,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Statt \(K_0 \cdot q^n\) wird \(K_0 \cdot q^{n+1}\) verwendet</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Startkapital wird unabhängig von der Zahlungsweise n Jahre verzinst</p>]]></text>
+        <text><![CDATA[<p>Das Startkapital wird unabhängig von der Zahlungsweise \(n\) Jahre verzinst</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

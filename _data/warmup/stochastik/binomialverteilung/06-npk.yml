@@ -59,18 +59,18 @@ karten:
       - typ: aufdecken
         frage: 'Zuerst den Startwert testen.'
         knopf: 'n = 10 testen'
-        text: '$$\begin{align*}&Bcd(3;10;10;0{,}3)\\&\approx 0{,}6172\end{align*}$$<p>Das ist kleiner als $0{,}85$. Weil $P(X\geq 3)$ mit $n$ wächst, geht es mit größerem $n$ weiter.</p>'
+        text: '$$\begin{align*}&\operatorname{Bcd}(3;10;10;0{,}3)\\&\approx 0{,}6172\end{align*}$$<p>Das ist kleiner als $0{,}85$. Weil $P(X\geq 3)$ mit $n$ wächst, geht es mit größerem $n$ weiter.</p>'
         zeige: { eintraege: [n10] }
       - typ: auswahl
         frage: 'Wie lautet die Eingabe für $n=14$? Die obere Grenze ist die größte mögliche Anzahl.'
         optionen:
-          - '$Bcd(3;14;14;0{,}3)$'
-          - '$Bcd(3;10;14;0{,}3)$'
-          - '$Bcd(3;3;14;0{,}3)$'
+          - '$\operatorname{Bcd}(3;14;14;0{,}3)$'
+          - '$\operatorname{Bcd}(3;10;14;0{,}3)$'
+          - '$\operatorname{Bcd}(3;3;14;0{,}3)$'
         korrekt: 0
         hinweis: '„Mindestens 3“ reicht bis zur größten Anzahl, und die ist jetzt $n=14$.'
         zeige: { eintraege: [n14, n15] }
-        danach: '<p>Mit jedem neuen $n$ ändert sich also auch die obere Grenze:</p>$$\begin{align*}&Bcd(3;14;14;0{,}3)\\&\approx 0{,}8392\\&Bcd(3;15;15;0{,}3)\\&\approx 0{,}8732\end{align*}$$<p>Bei $n=14$ ist es knapp zu klein, bei $n=15$ reicht es.</p>'
+        danach: '<p>Mit jedem neuen $n$ ändert sich also auch die obere Grenze:</p>$$\begin{align*}&\operatorname{Bcd}(3;14;14;0{,}3)\\&\approx 0{,}8392\\&\operatorname{Bcd}(3;15;15;0{,}3)\\&\approx 0{,}8732\end{align*}$$<p>Bei $n=14$ ist es knapp zu klein, bei $n=15$ reicht es.</p>'
       - typ: auswahl
         frage: 'Welches $n$ ist die Antwort?'
         optionen:
@@ -94,13 +94,13 @@ karten:
       - typ: auswahl
         frage: 'Bei $p=0{,}6$ reicht es knapp nicht. Wie lautet die Eingabe für $p=0{,}61$? Nur $p$ ändert sich.'
         optionen:
-          - '$Bcd(12;20;20;0{,}61)$'
-          - '$Bcd(12;20;20;61)$'
-          - '$Bcd(0;12;20;0{,}61)$'
+          - '$\operatorname{Bcd}(12;20;20;0{,}61)$'
+          - '$\operatorname{Bcd}(12;20;20;61)$'
+          - '$\operatorname{Bcd}(0;12;20;0{,}61)$'
         korrekt: 0
         hinweis: '$p$ gehört als Dezimalzahl an die vierte Stelle, und „mindestens 12“ reicht bis $20$.'
         zeige: { eintraege: [p60, p61] }
-        danach: '$$\begin{align*}&Bcd(12;20;20;0{,}61)\\&\approx 0{,}6312\end{align*}$$<p>Das ist größer als $0{,}6$: Es reicht.</p>'
+        danach: '$$\begin{align*}&\operatorname{Bcd}(12;20;20;0{,}61)\\&\approx 0{,}6312\end{align*}$$<p>Das ist größer als $0{,}6$: Es reicht.</p>'
       - typ: auswahl
         frage: 'Welches $p$ ist die Antwort?'
         optionen:
@@ -124,13 +124,13 @@ karten:
       - typ: auswahl
         frage: 'Bei $k=7$ reicht es nicht, also geht es mit kleinerem $k$ weiter. Wie lautet die Eingabe für $k=6$? Jetzt ändert sich die <strong>untere</strong> Grenze.'
         optionen:
-          - '$Bcd(6;20;20;0{,}35)$'
-          - '$Bcd(0;6;20;0{,}35)$'
-          - '$Bcd(6;6;20;0{,}35)$'
+          - '$\operatorname{Bcd}(6;20;20;0{,}35)$'
+          - '$\operatorname{Bcd}(0;6;20;0{,}35)$'
+          - '$\operatorname{Bcd}(6;6;20;0{,}35)$'
         korrekt: 0
         hinweis: '„Mindestens 6“ reicht von $6$ bis zur größten Anzahl $n=20$.'
         zeige: { eintraege: [k7, k6] }
-        danach: '$$\begin{align*}&Bcd(6;20;20;0{,}35)\\&\approx 0{,}7546\end{align*}$$<p>Das ist größer als $0{,}6$: Es reicht.</p>'
+        danach: '$$\begin{align*}&\operatorname{Bcd}(6;20;20;0{,}35)\\&\approx 0{,}7546\end{align*}$$<p>Das ist größer als $0{,}6$: Es reicht.</p>'
       - typ: auswahl
         frage: 'Welches $k$ ist die Antwort?'
         optionen:
@@ -181,12 +181,12 @@ karten:
         - { id: k14, text: 'k = 14', gleichung: '$P(X\leq 14)\approx 0{,}4278$<br>$0{,}4278&gt;0{,}3$: gilt nicht' }
     schritte:
       - typ: eingabe
-        frage: 'Die Nachbarn sind $k=13$ und $k=14$. Rechne mit $Bcd(0;k;30;0{,}5)$, auf 4 Nachkommastellen gerundet.'
+        frage: 'Die Nachbarn sind $k=13$ und $k=14$. Rechne mit $\operatorname{Bcd}(0;k;30;0{,}5)$, auf 4 Nachkommastellen gerundet.'
         layout: zeile
         felder:
           - { label: '$k=13$:', loesung: 0.2923, aria: 'P für k gleich 13', zeige: { eintraege: [k13] } }
           - { label: '$k=14$:', loesung: 0.4278, aria: 'P für k gleich 14', zeige: { eintraege: [k14] } }
-        hinweis: 'Gib $Bcd(0;13;30;0{,}5)$ und $Bcd(0;14;30;0{,}5)$ ein. Die obere Grenze ist das gesuchte $k$.'
+        hinweis: 'Gib $\operatorname{Bcd}(0;13;30;0{,}5)$ und $\operatorname{Bcd}(0;14;30;0{,}5)$ ein. Die obere Grenze ist das gesuchte $k$.'
       - typ: eingabe
         frage: 'Welches $k$ ist die Antwort?'
         felder:
@@ -212,7 +212,7 @@ karten:
         felder:
           - { label: '$n=$', loesung: 24, aria: 'Startwert n' }
           - { label: '$P(X\leq 6)\approx$', loesung: 0.6074, aria: 'P für den Startwert', zeige: { eintraege: [n24] } }
-        hinweis: '$n=6/0{,}25$. Dann $Bcd(0;6;n;0{,}25)$ mit diesem $n$ an dritter Stelle.'
+        hinweis: '$n=6/0{,}25$. Dann $\operatorname{Bcd}(0;6;n;0{,}25)$ mit diesem $n$ an dritter Stelle.'
       - typ: auswahl
         frage: 'Die Wahrscheinlichkeit ist viel zu groß ($0{,}6074&gt;0{,}2$). Wie geht es weiter?'
         optionen:

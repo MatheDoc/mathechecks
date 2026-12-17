@@ -19,39 +19,39 @@ Untersuche, für welche Werte von $r$ das LGS keine, genau eine oder unendlich v
 Wir wenden den Gauß-Algorithmus an und führen $r$ wie eine Zahl mit:
 
 $$
-\begin{pmatrix}
-1 & 2 & 1 & | & 3 \\
-2 & 5 & 3 & | & 7 \\
-1 & 3 & r & | & 6
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 2 & 1 & 3 \\
+2 & 5 & 3 & 7 \\
+1 & 3 & r & 6
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
-II - 2 \cdot I \\
-III - I
+\mathrm{II} - 2 \cdot \mathrm{I} \\
+\mathrm{III} - \mathrm{I}
 \end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 2 & 1 & | & 3 \\
-0 & 1 & 1 & | & 1 \\
-0 & 1 & r-1 & | & 3
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 2 & 1 & 3 \\
+0 & 1 & 1 & 1 \\
+0 & 1 & r-1 & 3
+\end{array}\right)
 \quad
 \begin{matrix}
 \\
 \\
-III - II
+\mathrm{III} - \mathrm{II}
 \end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 2 & 1 & | & 3 \\
-0 & 1 & 1 & | & 1 \\
-0 & 0 & r-2 & | & 2
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+1 & 2 & 1 & 3 \\
+0 & 1 & 1 & 1 \\
+0 & 0 & r-2 & 2
+\end{array}\right)
 $$
 
 Die letzte Zeile lautet $(r-2)\cdot x_3 = 2$. Wir unterscheiden zwei Fälle:

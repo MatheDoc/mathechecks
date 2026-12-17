@@ -6,14 +6,14 @@ Gegeben ist die bereits in Zeilenstufenform vorliegende erweiterte Koeffizienten
 
 $$
 (A\mid y)=
-\begin{pmatrix}
-2 & -1 & 3 & | & 4 \\
-0 & 5 & -2 & | & 1 \\
-0 & 0 & 0 & | & 6
-\end{pmatrix}
+\left(\begin{array}{ccc|c}
+2 & -1 & 3 & 4 \\
+0 & 5 & -2 & 1 \\
+0 & 0 & 0 & 6
+\end{array}\right)
 $$
 
-Bestimme $rg(A)$, $rg(A\mid y)$ und $n$ und gib mit Hilfe des Rangkriteriums an, wie viele Lösungen das LGS besitzt.
+Bestimme $\operatorname{rg}(A)$, $\operatorname{rg}(A\mid y)$ und $n$ und gib mit Hilfe des Rangkriteriums an, wie viele Lösungen das LGS besitzt.
 
 **Lösung:**
 
@@ -33,13 +33,13 @@ $$
 Die dritte Zeile von $A$ besteht nur aus Nullen, die ersten beiden Zeilen nicht. Also ist
 
 $$
-rg(A)=2.
+\operatorname{rg}(A)=2.
 $$
 
 Erweiterte Koeffizientenmatrix $(A\mid y)$: Hier hat auch die dritte Zeile ein Element ungleich 0, nämlich die $6$ hinter dem Strich. Alle drei Zeilen zählen, also ist
 
 $$
-rg(A\mid y)=3.
+\operatorname{rg}(A\mid y)=3.
 $$
 
 Die Anzahl der Unbekannten ist die Anzahl der Spalten von $A$:
@@ -52,8 +52,8 @@ Rangkriterium:
 
 $$
 \begin{align*}
-rg(A)=2 \;&<\; rg(A\mid y)=3
+\operatorname{rg}(A)=2 \;&<\; \operatorname{rg}(A\mid y)=3
 \end{align*}
 $$
 
-Das LGS hat **keine Lösung**. Das sieht man auch an der dritten Zeile, die die Gleichung $0 = 6$ liefert – ein Widerspruch. ✅
+Das LGS hat **keine Lösung**. Das sieht man auch an der dritten Zeile, die die Gleichung $0 = 6$ liefert – ein Widerspruch.

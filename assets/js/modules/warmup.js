@@ -413,7 +413,7 @@ function createNumberLineVisual(spec) {
       const pTex = String(state.p).replace(".", "{,}");
       // Jeder Summand als eigene Formel, damit die Zeile auf schmalen Bildschirmen umbrechen kann.
       const terms = state.ranges
-        .map(([a, b], index) => `$${index ? "+" : ""}Bcd(${a};${b};${n};${pTex})$`)
+        .map(([a, b], index) => `$${index ? "+" : ""}\\operatorname{Bcd}(${a};${b};${n};${pTex})$`)
         .join(" ");
       caption.innerHTML = `<span class="cw-zs__caption-label">Eingabe</span> ${terms}`;
       typeset(caption);

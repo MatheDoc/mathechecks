@@ -105,7 +105,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Durch den zusätzlichen Faktor \(q\) im Zähler</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Faktor q im Zähler kennzeichnet vorschüssig</p>]]></text>
+        <text><![CDATA[<p>Der Faktor \(q\) im Zähler kennzeichnet vorschüssig</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -117,7 +117,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Gar nicht</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Barwert = Endwert abgezinst mit q^n</p>]]></text>
+        <text><![CDATA[<p>Barwert = Endwert abgezinst mit \(q^n\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -223,7 +223,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Das hängt von der Rate ab</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das gilt für jede Rate, sofern q > 1</p>]]></text>
+        <text><![CDATA[<p>Das gilt für jede Rate, sofern \(q>1\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>finanzmathematik__rentenrechnung__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Rentenbarwert ist gegeben, gesucht ist \(r\). Welcher Schritt ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Der nachschüssige Rentenbarwert ist gegeben, gesucht ist \(r\). Welcher Schritt ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -382,7 +382,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Den Logarithmus bilden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Logarithmus wird nur bei gesuchtem n gebraucht</p>]]></text>
+        <text><![CDATA[<p>Der Logarithmus wird nur bei gesuchtem \(n\) gebraucht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -423,7 +423,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Weil \(r\) unbekannt ist</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>r ist gegeben</p>]]></text>
+        <text><![CDATA[<p>\(r\) ist gegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -435,7 +435,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Sie ist nicht schwieriger</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Man muss zuerst mit q^n multiplizieren und q^n ausklammern</p>]]></text>
+        <text><![CDATA[<p>Man muss zuerst mit dem Nenner multiplizieren und die Glieder mit \(q^n\) zusammenfassen</p>]]></text>
       </feedback>
     </answer>
   </question>
