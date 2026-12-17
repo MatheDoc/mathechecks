@@ -1,5 +1,8 @@
 ---
 layout: arbeitsblatt
+module_key: arbeitsblatt
+page_context: Lernbereich
+nav: dashboard
 title: "Kennzahlen mit Integralen berechnen"
 check_id: analysis__produktlebenszyklus__05
 gebiet: analysis

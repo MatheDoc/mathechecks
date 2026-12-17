@@ -1,0 +1,8 @@
+# Prüfberichte: 01-kennzahlen-graphisch-umsatz-produktlebenszyklus
+
+Unabhängige Prüfung vom 2026-12-17 (frische Instanz, nur Seitenbilder und Text, Auftrag `pruefauftrag-fachlich.md`), eine Runde. Kein kritischer Befund, alle Zahlen nachgerechnet. Stand: 8 + 3 Seiten. Offen sind nur Befunde zu Quellen und gemeinsamem Code:
+
+- **Diagramm der Trainingsaufgabe** (`aufgaben/runtime/task-visuals.js` bzw. `arbeitsblatt.js`): keine Achsentitel, Beschriftung „u(t)“ am rechten Rand abgeschnitten (fallender Graph, Standardplatz „rechts“), Dezimalpunkt in Achsenwerten bei `dtick` 2,5 (Index 11). Gilt vermutlich für alle Trainingsdiagramme auf Blättern.
+- **Generator `kennzahlen-graphisch-umsatz`:** Das Fenster endet bei mehreren Aufgaben, bevor die Asymptote ablesbar ist (Index 9: Endwert 3,34 bei Asymptote 2; Index 7: 3,05 bei 2; Index 1: 6,68 bei 5; Index 11: 5,79 bei 5,5). Bei allen Aufgaben vom Typ $k t^2 e^{-ct}+d$ gilt Startwert = langfristiger Wert (nach `docs/inhalte.md` zu meiden). Gitter grob (x-`dtick` 5 bei Wendestellen um 1,4).
+- **Abschlusscheck** (Test Check 01): Keine Frage prüft direkt die zentrale Fehlvorstellung des Blatts (stärkster Rückgang an der Nullstelle statt an der Wendestelle), keine Frage zu progressiv/degressiv oder Rate statt Bestand. Frage 5 (Index 4) verrät die Antwort („wechselt die Krümmung“). Frage Index 9: „6 GE“ statt „6 GE/Jahr“.
+- **Musterbeispiel** `beispiele/01-kennzahlen-graphisch-umsatz.md`: Abgelesene Werte auf eine Nachkommastelle (12,6; 13,7 Monate), das Diagramm hat aber nur ein Gitter alle 10 Monate bzw. 5 ME/Monat. Den Randstellen-Fall (stärkster Anstieg bei $t=0$) zeigt es nicht.

@@ -248,6 +248,8 @@ async def main(filter_, out, pruefung):
                 (ordner / "blatt.txt").write_text(await pg.evaluate(TEXT_JS, ".ab-blatt:not(.ab-loesungsblatt)"), encoding="utf-8")
                 (ordner / "loesungen.txt").write_text(await pg.evaluate(TEXT_JS, "#ab-loesungsblatt"), encoding="utf-8")
                 seitenbilder(pdf, ordner)
+            # Am Bildschirm ist das Papier skaliert (.ab-papier): für die Messung in Druckgröße zurücksetzen.
+            await pg.add_style_tag(content=".ab-papier { transform: none !important; }")
             pruefhinweise = await pg.evaluate(PRUEF_JS) + quellhinweise(url)
             await pg.close()
             n = uebersicht(pdf, out / f"{name}-uebersicht.png")

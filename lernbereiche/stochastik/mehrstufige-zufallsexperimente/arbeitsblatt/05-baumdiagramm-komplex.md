@@ -1,5 +1,8 @@
 ---
 layout: arbeitsblatt
+module_key: arbeitsblatt
+page_context: Lernbereich
+nav: dashboard
 title: "Komplexe Baumdiagramme aufstellen und auswerten"
 check_id: stochastik__mehrstufige-zufallsexperimente__05
 gebiet: stochastik

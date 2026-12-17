@@ -28,6 +28,8 @@
         {% comment %} Lernbereich wechseln: im selben Modul bleiben, sonst zur Übersicht (Ordner-URL) {% endcomment %}
         {% assign lb_target_file = '' %}
         {% if current_mt %}{% assign lb_target_file = current_mt.key | append: '.html' %}{% endif %}
+        {% comment %} Arbeitsblatt: eine Seite je Check, Ziel ist das erste Blatt des Lernbereichs (ohne Blatt: Übersicht).
+           Die Ziele setzt das Skript unten aus arbeitsblaetter.json (site.pages im Liquid kostet je Seite über 1 s Build). {% endcomment %}
         {% assign picker_chevron = '<svg class="topbar-picker__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"></path></svg>' %}
         <nav class="topbar-pickers" aria-label="Lernbereich und Modul">
             <details class="topbar-picker topbar-picker--lb" data-topbar-picker>
@@ -47,8 +49,9 @@
                         <p class="topbar-picker__group-title"><i class="fa-solid {{ g.fa_icon }}" aria-hidden="true"></i> {{ g.name }}</p>
                         {% for lb in g_lbs %}
                         {% assign lb_url = '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/' | append: lb_target_file %}
+                        {% if current_mt.key == 'arbeitsblatt' %}{% assign lb_url = '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/' %}{% endif %}
                         <a class="menu__item{% if page.lernbereich == lb.slug %} is-active{% endif %}"
-                            href="{{ lb_url | relative_url }}"{% if page.lernbereich == lb.slug %} aria-current="page"{% endif %}>
+                            href="{{ lb_url | relative_url }}"{% if current_mt.key == 'arbeitsblatt' %} data-ab-ziel="/{{ lb.slug }}/arbeitsblatt/"{% endif %}{% if page.lernbereich == lb.slug %} aria-current="page"{% endif %}>
                             <span>{{ lb.name }}</span>
                         </a>
                         {% endfor %}
@@ -72,8 +75,18 @@
                         <span>Übersicht</span>
                     </a>
                     {% for mt in site.data.moduletypen %}
+                    {% assign mt_url = module_base | append: mt.key | append: '.html' %}
+                    {% if mt.key == 'arbeitsblatt' %}
+                    {% if current_mt.key == 'arbeitsblatt' %}{% assign mt_url = page.url %}{% else %}
+                    <a class="menu__item" href="{{ module_base | relative_url }}" data-ab-ziel="/{{ current_lb.slug }}/arbeitsblatt/" data-ab-nur-mit-blatt style="display: none">
+                        <i class="menu__icon fa-solid {{ mt.fa_icon }}" aria-hidden="true"></i>
+                        <span>{{ mt.name }}</span>
+                    </a>
+                    {% continue %}
+                    {% endif %}
+                    {% endif %}
                     <a class="menu__item{% if mt.key == current_mt.key %} is-active{% endif %}"
-                        href="{{ module_base | append: mt.key | append: '.html' | relative_url }}"{% if mt.key == current_mt.key %} aria-current="page"{% endif %}>
+                        href="{{ mt_url | relative_url }}"{% if mt.key == current_mt.key %} aria-current="page"{% endif %}>
                         <i class="menu__icon fa-solid {{ mt.fa_icon }}" aria-hidden="true"></i>
                         <span>{{ mt.name }}</span>
                     </a>
@@ -82,6 +95,23 @@
             </details>
             {% endif %}
         </nav>
+        <script>
+            // Ziele zum Modul Arbeitsblatt (arbeitsblaetter.json): erstes Blatt des Lernbereichs. Modulmenü: Eintrag nur in
+            // Lernbereichen mit Blatt. Lernbereichswechsel auf einem Blatt: ohne Blatt bleibt die Übersicht das Ziel.
+            (function () {
+                var links = document.querySelectorAll('[data-ab-ziel]');
+                if (!links.length || !window.fetch) return;
+                fetch('{{ "/arbeitsblaetter.json" | relative_url }}').then(function (r) { return r.json(); }).then(function (blaetter) {
+                    var urls = Object.keys(blaetter).sort().map(function (k) { return blaetter[k]; });
+                    links.forEach(function (link) {
+                        var url = urls.filter(function (u) { return u.indexOf(link.dataset.abZiel) >= 0; })[0];
+                        if (!url) return;
+                        link.href = url;
+                        if (link.hasAttribute('data-ab-nur-mit-blatt')) link.style.display = '';
+                    });
+                }).catch(function () {});
+            })();
+        </script>
         {% endif %}
     </div>
     <div class="topbar-right">

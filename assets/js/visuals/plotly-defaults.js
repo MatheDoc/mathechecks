@@ -14,29 +14,29 @@ export const PLOTLY_LAYOUT_DEFAULTS = {
     dragmode: false,
 };
 
-/** Returns the current CSS --text color (adapts to dark/light theme). */
-export function themeTextColor() {
-    return getComputedStyle(document.documentElement)
+/** Returns the current CSS --text color (adapts to dark/light theme). Optional: color of another element (e.g. paper). */
+export function themeTextColor(node = document.documentElement) {
+    return getComputedStyle(node)
         .getPropertyValue("--text").trim() || "#1a1a2e";
 }
 
 /** Returns the current CSS --surface color for themed overlays and tooltips. */
-export function themeSurfaceColor() {
-    return getComputedStyle(document.documentElement)
+export function themeSurfaceColor(node = document.documentElement) {
+    return getComputedStyle(node)
         .getPropertyValue("--surface").trim() || "#ffffff";
 }
 
 /** Returns a solid hover background; transparent surfaces render incorrectly in Plotly SVG hovers. */
-export function themeHoverSurfaceColor() {
-    const styles = getComputedStyle(document.documentElement);
+export function themeHoverSurfaceColor(node = document.documentElement) {
+    const styles = getComputedStyle(node);
     return styles.getPropertyValue("--bg-subtle").trim()
         || styles.getPropertyValue("--panel-solid").trim()
         || "#1a1a24";
 }
 
 /** Returns the current CSS --border color for themed overlays and tooltips. */
-export function themeBorderColor() {
-    return getComputedStyle(document.documentElement)
+export function themeBorderColor(node = document.documentElement) {
+    return getComputedStyle(node)
         .getPropertyValue("--border").trim() || "rgba(26, 26, 46, 0.18)";
 }
 
@@ -240,8 +240,40 @@ export function plotlyRender(container, data, layout = {}, config = {}) {
  * werden diese Farbstrings in allen gerenderten Plots durch die neuen
  * ersetzt und per Plotly.react neu gezeichnet. */
 
-function themePalette() {
-    return [themeTextColor(), themeBorderColor(), themeSurfaceColor(), themeHoverSurfaceColor()];
+function themePalette(node = document.documentElement) {
+    return [themeTextColor(node), themeBorderColor(node), themeSurfaceColor(node), themeHoverSurfaceColor(node)];
+}
+
+// Farben in allen Plots unter root von ihrer bisherigen Palette auf next umstellen.
+function recolorPlots(root, next, { papier = false } = {}) {
+    if (!window.Plotly) return Promise.resolve();
+    return Promise.all([...root.querySelectorAll(".js-plotly-plot")].map((plotEl) => {
+        if (papier) plotEl._mcPapier = true;
+        else if (plotEl._mcPapier) return null;
+        const prev = plotEl._mcThemePalette;
+        if (!prev) return null;
+        const pairs = prev
+            .map((from, i) => [from, next[i]])
+            .filter(([from, to]) => from && from !== to);
+        plotEl._mcThemePalette = next;
+        if (!pairs.length) return null;
+        const layout = replaceColors(plotEl.layout, pairs);
+        // Vor dem Einhängen gezeichnete Diagramme (z. B. task-visuals) haben ihre Höhe nur aus der ersten Zeichnung;
+        // react würde sie mit responsive auf 100 % des Containers (Höhe 0) setzen. Auf Papier die Höhe festhalten.
+        if (papier && layout.height === undefined && plotEl._fullLayout?.height) layout.height = plotEl._fullLayout.height;
+        return window.Plotly.react(
+            plotEl,
+            replaceColors(plotEl.data, pairs),
+            layout,
+            plotEl._mcConfig,
+        );
+    }));
+}
+
+/** Diagramme auf weißem Papier (Arbeitsblatt): Farben aus den Variablen des Papiers (--text, --border …)
+ *  statt aus dem Theme der Seite; beim Theme-Wechsel bleiben sie so. */
+export function plotsAufPapier(root, papier = root) {
+    return recolorPlots(root, themePalette(papier), { papier: true });
 }
 
 function replaceColors(value, pairs) {
@@ -262,23 +294,7 @@ function replaceColors(value, pairs) {
 }
 
 function rethemePlots() {
-    if (!window.Plotly) return;
-    const next = themePalette();
-    document.querySelectorAll(".js-plotly-plot").forEach((plotEl) => {
-        const prev = plotEl._mcThemePalette;
-        if (!prev) return;
-        const pairs = prev
-            .map((from, i) => [from, next[i]])
-            .filter(([from, to]) => from && from !== to);
-        plotEl._mcThemePalette = next;
-        if (!pairs.length) return;
-        window.Plotly.react(
-            plotEl,
-            replaceColors(plotEl.data, pairs),
-            replaceColors(plotEl.layout, pairs),
-            plotEl._mcConfig,
-        );
-    });
+    return recolorPlots(document, themePalette());
 }
 
 if (typeof document !== "undefined" && !window.__mcPlotlyThemeListener) {

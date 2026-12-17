@@ -1,5 +1,8 @@
 ---
 layout: arbeitsblatt
+module_key: arbeitsblatt
+page_context: Lernbereich
+nav: dashboard
 title: "Entscheidungsregel herleiten"
 check_id: stochastik__hypothesentests__02
 gebiet: stochastik

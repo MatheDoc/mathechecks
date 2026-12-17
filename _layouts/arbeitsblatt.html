@@ -1,33 +1,31 @@
-<!DOCTYPE html>
-<html lang="de">
+---
+layout: module
+---
 {% comment %}
   Modul Arbeitsblatt: rendert ein Arbeitsblatt (Quelldatei lernbereiche/<gebiet>/<lb>/arbeitsblatt/NN-<sammlung>.md)
-  als druckfertiges A4-Arbeitsblatt mit getrenntem Lösungsblatt.
+  als druckfertiges A4-Arbeitsblatt mit getrenntem Lösungsblatt, eingebettet wie die anderen Module
+  (Kopfzeile mit Modulauswahl, Check-Reiter, Werkzeugleiste). Die Quelldatei setzt module_key: arbeitsblatt.
+  Eine Seite je Check: Die Reiter führen zu den Blättern der anderen Checks (nur Checks mit Blatt; arbeitsblatt.js
+  setzt sie aus arbeitsblaetter.json, denn site.pages im Liquid kostet je Seite über 1 s Build).
+  Am Bildschirm steht das Blatt wie ein PDF in Seitenbreite: immer in Druckbreite gesetzt (.ab-papier, 210 mm) und als
+  Ganzes auf die Modulbreite skaliert. Im Druck erscheint nur das Blatt (assets/css/arbeitsblatt.css, @media print).
   Tipps kommen per Liquid aus _data/checks.json, Beispiel, Training und Test werden zur Laufzeit
-  aus ihren Quellen geladen (assets/js/arbeitsblatt.js).
+  aus ihren Quellen geladen (assets/js/arbeitsblatt.js). Kopf-Einbindungen: _includes/module/arbeitsblatt-head.html.
 {% endcomment %}
 {% assign check = site.data.checks | where: "check_id", page.check_id | first %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Arbeitsblatt: {{ page.title }} – MatheChecks</title>
-    {% include mathjax.html %}
-    <script>
-      // Schreiblücke in Formeln: \luecke (4 cm) oder \luecke[Breite]. Die unsichtbare Stütze
-      // (\rule mit Breite 0) gibt Platz für Handschrift und vergrößert Wurzeln, Klammern und Zeilenabstand mit.
-      window.MathJax.tex.macros = {
-        luecke: ["\\underline{\\rule[-0.3em]{0pt}{2em}\\hspace{#1}}", 1, "4cm"],
-      };
-    </script>
-    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
-    <link rel="stylesheet" href="{{ '/aufgaben/runtime/baum.css?v=20261214-pruef1' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/arbeitsblatt.css?v=20261217-satzbreite' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/arbeitsblatt.js?v=20261217-satzbreite' | relative_url }}"></script>
-</head>
+<div class="check-jump-nav-wrap">
+    <nav id="ab-jump-nav" class="check-jump-nav" aria-label="Check-Navigation"
+        data-blaetter-url="{{ '/arbeitsblaetter.json' | relative_url }}">
+        <a class="check-jump-tab active" href="{{ page.url | relative_url }}" aria-current="page">{{ check.Nummer }}. {{ check.Schlagwort }}</a>
+    </nav>
+</div>
 
-<body class="ab-ohne-loesungen"
+<div class="ab-werkzeug">
+    <label><input type="checkbox" id="ab-loesungen-schalter"> Lösungsblatt anzeigen und mitdrucken</label>
+    <button type="button" class="knopf" onclick="window.print()"><i class="fa-solid fa-print" aria-hidden="true"></i> Drucken</button>
+</div>
+
+<div id="ab-dokument" class="ab-dokument page-shell w-work"
     data-gebiet="{{ check.Gebiet }}"
     data-lernbereich="{{ check.Lernbereich }}"
     data-check-id="{{ check.check_id }}"
@@ -35,11 +33,7 @@
     data-nummer="{{ check.Nummer }}"
     data-question-order="{{ check.questionOrder }}">
 
-    <div class="ab-werkzeug">
-        <label><input type="checkbox" id="ab-loesungen-schalter"> Lösungsblatt anzeigen und mitdrucken</label>
-        <button type="button" onclick="window.print()">Drucken</button>
-    </div>
-
+    <div class="ab-papier">
     <article class="ab-blatt">
         <header class="ab-kopf">
             <div class="ab-kopf__zeile">
@@ -67,7 +61,5 @@
         </header>
         <div id="ab-loesungen"></div>
     </article>
-
-</body>
-
-</html>
+    </div>
+</div>

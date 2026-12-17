@@ -48,3 +48,11 @@
   fa_icon: "fa-book-open"
   subtitle: "Theorie · Beispiele · Struktur"
   description: "Kompakte Theorie mit Beispielen und klaren Leitgedanken."
+
+# Arbeitsblatt: nur in Lernbereichen mit mindestens einem Blatt, eine Seite je Check (arbeitsblatt/NN-<sammlung>.html);
+# die Kopfzeile verlinkt das erste Blatt des Lernbereichs (_includes/topbar.html).
+- key: arbeitsblatt
+  name: Arbeitsblatt
+  fa_icon: "fa-file-lines"
+  subtitle: "Drucken · Bearbeiten · Kontrollieren"
+  description: "Druckfertiges A4-Arbeitsblatt zu einem Check mit getrenntem Lösungsblatt."

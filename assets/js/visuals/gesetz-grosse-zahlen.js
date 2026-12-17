@@ -5,7 +5,7 @@
  * buildGgzFigure          – Verlaufslinien mehrerer Versuchsreihen + Wahrscheinlichkeit als Linie
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261205-title-wrap";
+import { themeTextColor } from "./plotly-defaults.js?v=20261217-papier";
 
 export const GGZ_MAX_N = 10000;
 export const GGZ_MAX_REIHEN = 5;

@@ -1,7 +1,9 @@
-/* Modul Arbeitsblatt: eigenständiges Druckmedium (A4, schwarz-weiß-tauglich).
-   Bewusst ohne die App-Stylesheets: Das Blatt ist kein Bildschirmmodul, sondern eine Druckvorlage. */
+/* Modul Arbeitsblatt: Druckvorlage (A4, schwarz-weiß-tauglich) in einer Modulseite (_layouts/arbeitsblatt.html).
+   Am Bildschirm steht das Blatt als weißes Papier zwischen Kopfzeile, Check-Reitern und Werkzeugleiste, auch im
+   dunklen Theme; gedruckt wird nur das Blatt. Alle Farben und Schriften gelten deshalb nur in .ab-dokument,
+   die App-Variablen (--text, --border …) setzt .ab-blatt auf Papierwerte (auch für Plotly, plotsAufPapier). */
 
-:root {
+.ab-dokument {
     --ab-text: #1a1a2e;
     --ab-gedaempft: color-mix(in srgb, var(--ab-text) 60%, white);
     --ab-linie: color-mix(in srgb, var(--ab-text) 35%, white);
@@ -10,9 +12,21 @@
     --ab-akzent: #2f6fdd;
     --ab-akzent-flaeche: color-mix(in srgb, var(--ab-akzent) 8%, white);
     --ab-karo-mass: 5mm;
-    /* Plotly-Graphen (plotly-defaults.js) lesen die Textfarbe aus --text */
+}
+
+.ab-blatt {
+    /* App-Variablen auf Papierwerte; Diagramme übernehmen sie (plotsAufPapier in plotly-defaults.js) */
     --text: var(--ab-text);
+    --text-body: var(--ab-text);
     --surface: #ffffff;
+    --border: rgba(26, 26, 46, 0.18);
+    --bg-subtle: #f3f3f6;
+    color: var(--ab-text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    /* shared.css setzt optimizeLegibility (Unterschneidung): ändert Wortbreiten und damit Umbrüche */
+    text-rendering: auto;
 }
 
 /* Seitenzahl als Randfeld. Die Kopfzeile des Browsers (Datum, Titel) erscheint nur, wo oben Platz
@@ -29,47 +43,89 @@
     }
 }
 
-* { box-sizing: border-box; }
+.ab-dokument * { box-sizing: border-box; }
+/* shared.css setzt border-box auch für Pseudo-Elemente; das Blatt (Ankreuzkästchen u. a.) rechnet mit dem Standard */
+.ab-dokument *::before, .ab-dokument *::after { box-sizing: content-box; }
 
-body {
-    margin: 0;
-    background: #e9eaee;
-    color: var(--ab-text);
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    font-size: 10.5pt;
-    line-height: 1.45;
+/* App-Reset im Blatt zurücknehmen (shared.css: margin/padding 0 für alle Elemente, Tabellen 100 % breit mit
+   fester Aufteilung): Browser-Standard wie im früheren eigenständigen Druckmedium. :where hält die Spezifität
+   niedrig, alle Regeln unten gehen vor. */
+:where(.ab-dokument) :where(p, ol, ul, dl, blockquote, figure, pre, table) { margin-block: 1em; }
+:where(.ab-dokument) :where(ol, ul) { padding-left: 40px; }
+:where(.ab-dokument) :where(h1) { margin-block: 0.67em; font-size: 2em; }
+:where(.ab-dokument) :where(h2) { margin-block: 0.83em; font-size: 1.5em; }
+:where(.ab-dokument) :where(h3) { margin-block: 1em; font-size: 1.17em; }
+:where(.ab-dokument) :where(h4) { margin-block: 1.33em; font-size: 1em; }
+/* Tabellen: Die App gestaltet sie global (shared.css: table, th/td, .table-scroll mit nowrap, Spaltenbreiten,
+   .vft-table, letzte Zeile ohne Linie). Im Blatt gilt der Browser-Standard, die Regeln des Blatts weiter unten
+   gehen vor (gleiche oder höhere Spezifität, spätere Stelle). */
+.ab-dokument .table-scroll { display: block; max-width: none; margin: 0; overflow: visible; }
+/* Namensgleichheit: .ab-info heißt auch der Infobereich des Abschöpfungs-Widgets (shared.css, overflow auto) */
+.ab-blatt .ab-info { overflow: visible; }
+.ab-dokument table {
+    width: auto;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 2px;
+    border: 0;
+    border-radius: 0;
+    margin: 1em 0;
+    color: inherit;
+    background: none;
 }
+.ab-dokument table > colgroup > col { width: auto; }
+.ab-dokument tr > :is(th, td) {
+    border: 0;
+    padding: 1px;
+    text-align: start;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    vertical-align: inherit;
+    background: none;
+    white-space: normal;
+}
+.ab-dokument tr > th { text-align: center; font-weight: bold; }
+.ab-dokument :is(th, td) mjx-container { display: inline; max-width: none; vertical-align: baseline; }
 
-/* ---- Bildschirm: Werkzeugleiste und Blatt als Papier ---- */
+/* ---- Bildschirm: Druckleiste und Blatt als Papier in der Modulseite ---- */
+
 
 .ab-werkzeug {
-    position: sticky;
-    top: 0;
-    z-index: 10;
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
     align-items: center;
     justify-content: center;
-    padding: 0.6rem 1rem;
-    background: #ffffff;
-    border-bottom: 1px solid var(--ab-linie);
-    font-size: 10pt;
+    padding: 10px 16px;
+    color: var(--text);
+    font-size: 0.9rem;
 }
 
-.ab-werkzeug button {
-    font: inherit;
-    padding: 0.35rem 1rem;
-    border: 1px solid var(--ab-akzent);
-    border-radius: 6px;
-    background: var(--ab-akzent);
-    color: #ffffff;
-    cursor: pointer;
+.ab-werkzeug label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+
+
+/* Am Bildschirm wie ein PDF in Seitenbreite: Das Papier ist immer in Druckbreite gesetzt (210 mm), Umbrüche,
+   Abstände und Diagramme sind also die des Drucks. Gezeigt wird es als Ganzes skaliert auf die Modulbreite
+   (.w-work am Dokument): arbeitsblatt.js setzt den Maßstab und gleicht die Höhe aus (die Skalierung ändert den
+   Platz im Seitenfluss nicht). Bis der Aufbau fertig ist (ab-bereit), bleibt das Papier unskaliert und verborgen:
+   Die Seitenumbrüche werden in Druckgröße gemessen. */
+.ab-papier { width: 210mm; }
+
+@media screen {
+    /* flow-root: Der Höhenausgleich (Rand des Papiers) zählt zur Höhe des Dokuments */
+    .ab-dokument { display: flow-root; }
+    .ab-papier { visibility: hidden; transform-origin: 0 0; }
+    .ab-bereit .ab-papier {
+        visibility: visible;
+        transform: scale(var(--ab-massstab, 1));
+        margin-bottom: var(--ab-ausgleich, 0);
+    }
 }
 
 .ab-blatt {
-    width: 210mm;
     min-height: 297mm;
-    margin: 1.5rem auto;
+    margin: 0 0 6mm;
     padding: 14mm 16mm 16mm;
     background: #ffffff;
     box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
@@ -141,7 +197,7 @@ body {
     margin: 0 auto 3mm;
 }
 
-.ab-inhalt th, .ab-inhalt td {
+.ab-inhalt tr > :is(th, td) {
     padding: 1mm 2.5mm;
     border: 1px solid var(--ab-linie);
     text-align: left;
@@ -341,10 +397,31 @@ body {
 /* ---- Druck ---- */
 
 @media print {
-    body { background: #ffffff; }
-    .ab-werkzeug { display: none; }
+    /* Nur das Blatt: Kopfzeile, Reiter, Druckleiste, Werkzeugleiste, Rechner und Stift ausblenden,
+       Modulseite (feste Höhe, eigener Scrollbereich) in normalen Fluss setzen */
+    .page-arbeitsblatt .topbar,
+    .page-arbeitsblatt .check-jump-nav-wrap,
+    .page-arbeitsblatt .ab-werkzeug,
+    .page-arbeitsblatt .tool-rail,
+    .page-arbeitsblatt .calculator-overlay,
+    .page-arbeitsblatt #pen-canvas,
+    .page-arbeitsblatt #pen-lasso-hint { display: none !important; }
+    /* !important: Die Modulregeln (body.page-module .shell u. a.) sind spezifischer */
+    html, body.page-arbeitsblatt { background: #ffffff !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+    .page-arbeitsblatt .shell,
+    .page-arbeitsblatt .designs-body,
+    .page-arbeitsblatt .mod-main,
+    .page-arbeitsblatt .mod-content {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+    .ab-dokument { padding: 0 !important; max-width: none; }
+    .ab-papier { width: auto; }
     .ab-blatt {
-        width: auto;
         min-height: 0;
         margin: 0;
         padding: 0;
@@ -378,7 +455,7 @@ body {
 
 /* Tabellen im Lösungsblatt wie im Blatt */
 .ab-loesungsblatt table { border-collapse: collapse; margin: 0 auto 3mm; }
-.ab-loesungsblatt th, .ab-loesungsblatt td {
+.ab-loesungsblatt tr > :is(th, td) {
     padding: 1mm 2.5mm;
     border: 1px solid var(--ab-linie);
     text-align: left;

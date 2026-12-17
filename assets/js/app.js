@@ -347,6 +347,8 @@ async function bootstrap() {
   userInteractedSinceBootstrap = false;
 
   const context = getPageContext();
+  // Arbeitsblatt baut, setzt Formeln und meldet den Check selbst (assets/js/arbeitsblatt.js).
+  if (context.moduleKey === "arbeitsblatt") return;
   initSessionCardScope();
   const pageKey = getScrollPageKey();
   const explicitTargetId = resolveScrollTargetId(context);

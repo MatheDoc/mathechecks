@@ -1,5 +1,8 @@
 ---
 layout: arbeitsblatt
+module_key: arbeitsblatt
+page_context: Lernbereich
+nav: dashboard
 title: "Baumdiagramme bei Unabhängigkeit vervollständigen"
 check_id: stochastik__bedingte-wahrscheinlichkeiten__02
 gebiet: stochastik

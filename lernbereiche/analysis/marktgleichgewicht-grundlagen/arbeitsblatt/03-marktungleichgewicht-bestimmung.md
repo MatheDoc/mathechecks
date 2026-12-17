@@ -1,5 +1,8 @@
 ---
 layout: arbeitsblatt
+module_key: arbeitsblatt
+page_context: Lernbereich
+nav: dashboard
 title: "Nachfrage- und Angebotsüberschuss"
 description: "Arbeitsblatt: Nachfrage- und Angebotsüberschuss."
 check_id: analysis__marktgleichgewicht-grundlagen__03

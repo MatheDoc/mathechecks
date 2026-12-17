@@ -17,7 +17,7 @@ import { buildVennFigure, parseVennRegionen, vennKey, vennRegionAusTrace, VENN_E
 import { berechneOekonomie, buildOekonomieFigure, buildGrenzFigure } from "../visuals/oekonomische-funktionen.js?v=20261128-oekonomie9";
 import { berechneHypothesentest, buildHypothesentestFigure, sichtbarerBereich } from "../visuals/hypothesentest.js?v=20261201-hypothesentest";
 import { buildGgzFigure, GGZ_EXPERIMENTE, GGZ_MAX_N, GGZ_MAX_REIHEN } from "../visuals/gesetz-grosse-zahlen.js?v=20261206-ggz";
-import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261205-title-wrap";
+import { plotlyRender, themeTextColor } from "../visuals/plotly-defaults.js?v=20261217-papier";
 import { zahlDe, zahlFormat } from "../utils/zahlformat.js";
 
 function parseNum(raw) {

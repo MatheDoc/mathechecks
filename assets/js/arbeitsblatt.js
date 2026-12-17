@@ -1,4 +1,5 @@
 // Modul Arbeitsblatt (_layouts/arbeitsblatt.html, Regeln: docs/arbeitsblatt.md).
+// Die Seite ist eine Modulseite (Kopfzeile, Check-Reiter, Werkzeugleiste); das Blatt steht in #ab-dokument.
 // Setzt die deterministischen Bausteine des Arbeitsblatts ein und sammelt alle Lösungen im Lösungsblatt:
 //   [data-ab-beispiel]                 Musterbeispiel (beispiele/NN-<sammlung>.html)
 //   [data-ab-training="auto"|"i"]      Trainingsaufgabe; auto = glatteste Ergebnisse (Index 0-basiert sonst);
@@ -15,15 +16,19 @@
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261215-zahlformat";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261215-zahlformat";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
+import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261217-papier";
+import { enhanceCheckJumpNav } from "./modules/ui/check-jump-nav.js";
+import { getChecksByLernbereich } from "./data/checks-repo.js?v=20260523-checks-url-fix";
 
 const body = document.body;
+const dokument = document.getElementById("ab-dokument");
 const ctx = {
-    gebiet: body.dataset.gebiet,
-    lernbereich: body.dataset.lernbereich,
-    checkId: body.dataset.checkId,
-    sammlung: body.dataset.sammlung,
-    nummer: String(body.dataset.nummer).padStart(2, "0"),
-    questionOrder: body.dataset.questionOrder,
+    gebiet: dokument.dataset.gebiet,
+    lernbereich: dokument.dataset.lernbereich,
+    checkId: dokument.dataset.checkId,
+    sammlung: dokument.dataset.sammlung,
+    nummer: String(dokument.dataset.nummer).padStart(2, "0"),
+    questionOrder: dokument.dataset.questionOrder,
 };
 const basis = `/lernbereiche/${ctx.gebiet}/${ctx.lernbereich}`;
 
@@ -517,19 +522,21 @@ async function aufbauen() {
         ziel.appendChild(abschnitt);
     });
 
-    initSkriptVisuals(document.body);
+    initSkriptVisuals(dokument);
 
     // Druck (auch schwarz-weiß): Funktionsnamen direkt an die Graphen statt in eine Legende.
-    graphenBeschriften(document.body); // Blatt und Lösungsblatt
-    histogrammeAblesbar(document.body);
+    graphenBeschriften(dokument); // Blatt und Lösungsblatt
+    histogrammeAblesbar(dokument);
 
     if (window.MathJax?.startup?.promise) {
         await window.MathJax.startup.promise;
-        await window.MathJax.typesetPromise([document.body]);
+        await window.MathJax.typesetPromise([dokument]);
     }
     // Diagramme, die vor dem Einfügen gezeichnet wurden, haben die Plotly-Standardbreite (700 px, breiter als der
     // Satzspiegel; dann verkleinert Chromium beim Drucken das ganze Dokument): an die Satzbreite anpassen.
-    if (window.Plotly) await Promise.all([...document.querySelectorAll(".js-plotly-plot")].map((d) => window.Plotly.Plots.resize(d)));
+    // Das Blatt ist weißes Papier, auch im dunklen Theme der Seite: Diagrammfarben aus den Variablen von .ab-blatt.
+    await plotsAufPapier(dokument, blatt);
+    if (window.Plotly) await Promise.all([...dokument.querySelectorAll(".js-plotly-plot")].map((d) => window.Plotly.Plots.resize(d)));
     body.classList.toggle("ab-ohne-loesungen", !schalter?.checked);
     mitFolgendemZusammenhalten(blatt);
     body.classList.add("ab-bereit");
@@ -604,9 +611,55 @@ function mitFolgendemZusammenhalten(wurzel) {
     });
 }
 
+// Bildschirm: Das Papier (immer in Druckbreite gesetzt) als Ganzes auf die Modulbreite skalieren, wie ein PDF in
+// Seitenbreite (CSS: .ab-papier). Die Skalierung ändert den Platz im Seitenfluss nicht: Höhe über den Rand ausgleichen.
+const papier = dokument.querySelector(".ab-papier");
+function massstabSetzen() {
+    const stil = getComputedStyle(dokument);
+    const platz = dokument.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight);
+    if (platz <= 0 || !papier.offsetWidth) return;
+    const massstab = platz / papier.offsetWidth;
+    papier.style.setProperty("--ab-massstab", massstab.toFixed(4));
+    papier.style.setProperty("--ab-ausgleich", `${Math.round(papier.offsetHeight * (massstab - 1))}px`);
+}
+const beobachter = new ResizeObserver(massstabSetzen);
+beobachter.observe(dokument);
+beobachter.observe(papier);
+
 const schalter = document.getElementById("ab-loesungen-schalter");
 schalter?.addEventListener("change", () => {
     body.classList.toggle("ab-ohne-loesungen", !schalter.checked);
 });
 
-aufbauen();
+// Check-Reiter: ein Reiter je Check mit Blatt, jeder führt zu seiner Seite (arbeitsblaetter.json: check_id → URL).
+// Werkzeugleiste (Tipps, Beispiel, Notizen) auf den Check des Blatts einstellen.
+async function reiterUndWerkzeuge() {
+    const reiter = document.getElementById("ab-jump-nav");
+    const checks = await getChecksByLernbereich(ctx.lernbereich);
+    const check = checks.find((c) => String(c.check_id) === ctx.checkId);
+    // Erst melden, wenn die Werkzeugleiste verdrahtet ist (app.js lädt nach diesem Skript).
+    if (document.readyState !== "complete") await new Promise((r) => window.addEventListener("load", r, { once: true }));
+    if (check) window.dispatchEvent(new CustomEvent("check-stage:change", { detail: { checkId: ctx.checkId, check } }));
+    if (!reiter) return;
+    try {
+        const blaetter = await (await fetch(reiter.dataset.blaetterUrl)).json();
+        const tabs = checks.filter((c) => blaetter[c.check_id]).map((c) => {
+            const tab = el("a", "check-jump-tab", `${c.Nummer}. ${c.Schlagwort || "Check"}`);
+            tab.href = blaetter[c.check_id];
+            if (String(c.check_id) === ctx.checkId) {
+                tab.classList.add("active");
+                tab.setAttribute("aria-current", "page");
+            }
+            return tab;
+        });
+        if (tabs.length) reiter.replaceChildren(...tabs);
+    } catch {
+        // ohne Liste bleibt der Reiter des eigenen Blatts
+    }
+    enhanceCheckJumpNav(reiter);
+    reiter.querySelector(".check-jump-tab.active")?.scrollIntoView({ block: "nearest", inline: "center" });
+}
+reiterUndWerkzeuge().catch(() => {});
+
+// Auch nach einem Fehler im Aufbau zeigen: Das Papier ist bis ab-bereit verborgen.
+aufbauen().finally(() => body.classList.add("ab-bereit"));

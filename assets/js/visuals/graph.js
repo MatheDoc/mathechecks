@@ -6,7 +6,7 @@
  * optional points and optional shaded areas.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261205-title-wrap";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261217-papier";
 
 export function buildGraphFigure({
     funktionen,

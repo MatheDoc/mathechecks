@@ -1,5 +1,8 @@
 ---
 layout: arbeitsblatt
+module_key: arbeitsblatt
+page_context: Lernbereich
+nav: dashboard
 title: "Die Rentenendwertformel anwenden und umformen"
 check_id: finanzmathematik__rentenrechnung__01
 gebiet: finanzmathematik

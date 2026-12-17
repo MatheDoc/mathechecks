@@ -8,7 +8,7 @@
  * When omitted all bars use a neutral colour (task mode).
  */
 
-import { themeTextColor } from "./plotly-defaults.js?v=20261205-title-wrap";
+import { themeTextColor } from "./plotly-defaults.js?v=20261217-papier";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */

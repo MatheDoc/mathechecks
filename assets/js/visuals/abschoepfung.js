@@ -15,7 +15,7 @@
  * No DOM access apart from theme colors, no Plotly call.
  */
 
-import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261205-title-wrap";
+import { themeTextColor, themeBorderColor } from "./plotly-defaults.js?v=20261217-papier";
 import { zahlDe } from "../utils/zahlformat.js";
 
 const FARBE_NACHFRAGE = "#1f77b4";

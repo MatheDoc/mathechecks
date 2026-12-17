@@ -4,6 +4,7 @@
 <head>
     {% include head.html %}
     {% include mathjax.html %}
+    {% if page.module_key == "arbeitsblatt" %}{% include module/arbeitsblatt-head.html %}{% endif %}
     {% include supabase-runtime-config.html %}
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
@@ -28,7 +29,7 @@
 </head>
 
 <body
-    class="{{ page.body_class | default: 'page-module' }}{% if page.module_key == 'skript' %} page-skript-md{% endif %}"
+    class="{{ page.body_class | default: 'page-module' }}{% if page.module_key == 'skript' %} page-skript-md{% endif %}{% if page.module_key == 'arbeitsblatt' %} page-arbeitsblatt ab-ohne-loesungen{% endif %}"
     data-lernbereich="{{ page.lernbereich | default: '' | escape }}"
     data-module-key="{{ page.module_key | default: '' | escape }}"
     data-checks-url="{{ '/checks.json' | relative_url }}">
@@ -57,7 +58,7 @@
     <script src="{{ '/assets/js/calculator/history.js?v=20261214-menue' | relative_url }}"></script>
     <script src="{{ '/assets/js/calculator/answer-transfer.js?v=20261109-calculator-ux5' | relative_url }}"></script>
     <script type="module" src="{{ '/assets/js/calculator/speech.js?v=20261201-tab-skip' | relative_url }}"></script>
-    <script type="module" src="{{ '/assets/js/app.js?v=20261216-abschlussknopf' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/app.js?v=20261217-arbeitsblatt' | relative_url }}"></script>
     {% include theme-script.html %}
     <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261215-zahlformat' | relative_url }}"></script>
     {{ page.after_scripts }}

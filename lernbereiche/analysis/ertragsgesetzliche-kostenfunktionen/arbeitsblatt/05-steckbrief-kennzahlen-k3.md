@@ -1,5 +1,8 @@
 ---
 layout: arbeitsblatt
+module_key: arbeitsblatt
+page_context: Lernbereich
+nav: dashboard
 title: "Ertragsgesetzliche Kostenfunktion aufstellen"
 check_id: analysis__ertragsgesetzliche-kostenfunktionen__05
 gebiet: analysis
