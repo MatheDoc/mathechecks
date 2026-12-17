@@ -344,7 +344,7 @@ Typische Fehler:
 
 {% include check-anker.html nummer="8" %}
 
-### Scheitelpunkt und Darstellungsformen umwandeln
+### Scheitelpunktform und faktorisierte Form
 
 Der Scheitelpunkt ist bei Optimierungsfragen der wichtigste Punkt einer Parabel. In der Normalform ist er nicht zu sehen, in der Scheitelpunktform schon. Darum wandelst du um.
 

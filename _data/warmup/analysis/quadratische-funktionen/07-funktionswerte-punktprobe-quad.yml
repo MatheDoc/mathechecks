@@ -1,0 +1,99 @@
+# Warm-Up zu Check 07 „Funktionswerte und Punktprobe“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__07
+abschluss: '<p>Im Training berechnest du einen Funktionswert, alle Stellen zu einem Funktionswert und die Lage eines Punktes. Bei $f(x)=y_0$ erst $y_0$ auf die linke Seite bringen; meist gibt es zwei Stellen.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Vorwärts und rückwärts'
+    text: '<p>Im Bild ist der Graph von $f(x)=0{,}5x^2-2x-1$ mit dem Scheitelpunkt $S(2\mid -3)$, dazu die waagerechten Geraden $y=5$ und $y=-4$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.5*x^2-2*x-1', name: 'f(x)' }
+        - { term: '5+0*x', name: 'y = 5', color: '#999999' }
+        - { term: '-4+0*x', name: 'y = −4', color: '#bbbbbb' }
+      xMin: -4
+      xMax: 8
+      yMin: -6
+      yMax: 8
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: p1, x: -2, y: 5, label: '(−2|5)', ax: -40, ay: -20 }
+        - { id: p2, x: 6, y: 5, label: '(6|5)', ax: 40, ay: -20 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Funktionswert'
+        text: '<p><strong>Gegeben die Stelle, gesucht der Wert:</strong> einsetzen, negative Zahlen in Klammern.</p>$$f(-2)=0{,}5\cdot(-2)^2-2\cdot(-2)-1=5$$'
+        zeige: { punkte: [p1] }
+      - typ: aufdecken
+        knopf: 'Stellen zu einem Wert'
+        text: '<p><strong>Gegeben der Wert, gesucht alle Stellen:</strong> $f(x)=5$ lösen. Die $5$ kommt auf die linke Seite, dann geht es wie bei Nullstellen:</p>$$0{,}5x^2-2x-6=0$$<p>Lösungen: $x=-2$ und $x=6$. Die Gerade $y=5$ schneidet die Parabel zweimal.</p>'
+        zeige: { punkte: [p2] }
+      - typ: auswahl
+        frage: 'Schau dir die Gerade $y=-4$ an. Wie viele Stellen mit $f(x)=-4$ gibt es?'
+        optionen:
+          - 'keine'
+          - 'eine'
+          - 'zwei'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Trifft die Gerade $y=-4$ die Parabel?'
+        danach: '<p>Die nach oben geöffnete Parabel kommt nie unter $-3$. Für $y=-3$ gäbe es genau eine Stelle, den Scheitel.</p><p><strong>Merke:</strong> $f(5)$ ist ein Funktionswert, $f(x)=5$ eine Gleichung mit zwei, einer oder keiner Lösung.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Drei Fragen an eine Funktion'
+    text: '<p>Gegeben ist $f(x)=2x^2-4x-3$.</p>'
+    schritte:
+      - typ: eingabe
+        frage: '<strong>a)</strong> Berechne $f(-1{,}5)$.'
+        felder:
+          - { label: '$f(-1{,}5)=$', loesung: 7.5 }
+        hinweis: '$(-1{,}5)^2=2{,}25$, also $2\cdot 2{,}25=4{,}5$. Dazu $-4\cdot(-1{,}5)=+6$.'
+        danach: '$$f(-1{,}5)=4{,}5+6-3=7{,}5$$'
+      - typ: aufdecken
+        frage: '<strong>b)</strong> Bestimme alle Stellen mit $f(x)=3$.'
+        knopf: 'Lösen'
+        text: '$$\begin{align*}2x^2-4x-3&=3\quad|-3\\ 2x^2-4x-6&=0\quad|:2\\ x^2-2x-3&=0\end{align*}$$<p>pq-Formel: $x_{1,2}=1\pm\sqrt{1+3}=1\pm 2$, also $x_1=-1$ und $x_2=3$.</p>'
+      - typ: auswahl
+        frage: '<strong>c)</strong> Für $P(2\mid -2)$ ist $f(2)=8-8-3=-3$. Wie liegt $P$ zum Graphen?'
+        optionen:
+          - 'oberhalb des Graphen'
+          - 'unterhalb des Graphen'
+          - 'auf dem Graphen'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Vergleiche die $y$-Koordinate $-2$ mit dem Funktionswert $-3$.'
+        danach: '<p>Wegen $-2>-3$ liegt $P$ oberhalb des Graphen.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Eine nach unten geöffnete Parabel'
+    text: '<p>Gegeben ist $f(x)=-x^2+4x+1$.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Gesucht sind alle Stellen mit $f(x)=-4$. Welche Gleichung löst du?'
+        optionen:
+          - '$-x^2+4x+5=0$'
+          - '$-x^2+4x-3=0$'
+          - '$-x^2+4x+1=0$'
+        korrekt: 0
+        hinweis: 'Bringe $-4$ auf die linke Seite: Aus $-4$ rechts wird $+4$ links.'
+      - typ: eingabe
+        frage: 'Löse die Gleichung. Gib die Stellen in aufsteigender Reihenfolge an.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -1, einheit: '$\quad x_2=$' }
+          - { loesung: 5 }
+        hinweis: 'Durch $-1$ teilen: $x^2-4x-5=0$. Dann $x_{1,2}=2\pm\sqrt{4+5}$.'
+      - typ: eingabe
+        frage: 'Punktprobe für $P(3\mid 5)$: Berechne $f(3)$.'
+        felder:
+          - { label: '$f(3)=$', loesung: 4 }
+        hinweis: '$-3^2=-9$, das Minus bleibt vor dem Quadrat stehen. Dazu $4\cdot 3=12$.'
+        danach: '<p>$f(3)=-9+12+1=4$. Wegen $5>4$ liegt $P$ oberhalb des Graphen.</p>'

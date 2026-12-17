@@ -27,8 +27,8 @@ $$
 \quad
 \begin{matrix}
 \\
-II - 2 \cdot I \\
-III - 3 \cdot I
+\mathrm{II} - 2 \cdot \mathrm{I} \\
+\mathrm{III} - 3 \cdot \mathrm{I}
 \end{matrix}
 $$
 
@@ -42,7 +42,7 @@ $$
 \begin{matrix}
 \\
 \\
-III - II
+\mathrm{III} - \mathrm{II}
 \end{matrix}
 $$
 
@@ -58,8 +58,8 @@ Die dritte Zeile liefert $0 = 0$, also ist $x_3$ frei wählbar. Wir setzen $x_3 
 
 $$
 \begin{align}
-II: \quad & {-x_2 - t = -2} \Rightarrow x_2 = 2 - t \\
-I: \quad & x_1 + (2 - t) + 2t = 5 \Rightarrow x_1 = 3 - t
+\mathrm{II}: \quad & {-x_2 - t = -2} \Rightarrow x_2 = 2 - t \\
+\mathrm{I}: \quad & x_1 + (2 - t) + 2t = 5 \Rightarrow x_1 = 3 - t
 \end{align}
 $$
 

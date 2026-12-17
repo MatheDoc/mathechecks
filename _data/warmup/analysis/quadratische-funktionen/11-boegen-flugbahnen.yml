@@ -1,0 +1,125 @@
+# Warm-Up zu Check 11 „Bögen und Flugbahnen“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__11
+abschluss: '<p>Im Training beschreibst du Bögen, Seile und Flugbahnen und beantwortest Fragen zu Höhen und Breiten. Jede Angabe aus dem Text erst in eine Koordinate übersetzen. Höhe: Funktionswert; Breite: $f(x)=h$ lösen; Aufprallpunkt: positive Nullstelle.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Erst das Koordinatensystem'
+    text: '<p>Ein Brückenbogen überspannt einen 40 m breiten Fluss und ist in der Mitte 12 m hoch. Im Koordinatensystem entspricht eine Einheit einem Meter, der Ursprung liegt am Wasser genau unter dem höchsten Punkt.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-0.03*x^2+12', name: 'f(x)' }
+      xMin: -24
+      xMax: 24
+      yMin: 0
+      yMax: 14
+      xSchritt: 4
+      ySchritt: 2
+      xAchse: 'x in m'
+      yAchse: 'Höhe in m'
+      punkte:
+        - { id: s, x: 0, y: 12, label: 'S(0|12)', ax: 0, ay: -25 }
+        - { id: l, x: -20, y: 0, label: '(−20|0)', ax: 10, ay: -25 }
+        - { id: r, x: 20, y: 0, label: '(20|0)', ax: -10, ay: -25 }
+        - { id: p, x: -12, y: 7.68, label: '(−12|7,68)', ax: -20, ay: -30, hilfslinie: true }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Punkte und Gleichung'
+        text: '<p>Höchster Punkt $S(0\mid 12)$, Fußpunkte $(-20\mid 0)$ und $(20\mid 0)$. Ansatz über den Scheitelpunkt, $a$ über einen Fußpunkt:</p>$$\begin{align*}a\cdot 20^2+12&=0\\ a&=-0{,}03\end{align*}$$$$f(x)=-0{,}03x^2+12$$'
+        zeige: { punkte: [s, l, r] }
+      - typ: aufdecken
+        knopf: 'Angabe übersetzen'
+        text: '<p>Wie hoch ist der Bogen 8 m vom linken Ufer entfernt? Das linke Ufer liegt bei $x=-20$, also gehört dazu die Koordinate $x=-12$, nicht $x=8$:</p>$$f(-12)=7{,}68$$<p><strong>Merke:</strong> Erst das Koordinatensystem aus dem Text übernehmen und jede Angabe in eine Koordinate übersetzen. Scheitel bekannt: Scheitelpunktform. Fußpunkte bekannt: faktorisierte Form.</p>'
+        zeige: { punkte: [p] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Das Tor einer Lagerhalle'
+    text: '<p>Ein parabelförmiges Tor ist am Boden 10 m breit und in der Mitte 5 m hoch. Eine Einheit entspricht einem Meter, der Ursprung liegt am linken Rand des Tors auf dem Boden.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-0.2*x^2+2*x', name: 'f(x)' }
+      xMin: -1
+      xMax: 11
+      yMin: 0
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 1
+      xAchse: 'x in m'
+      yAchse: 'Höhe in m'
+      punkte:
+        - { id: s, x: 5, y: 5, label: 'S(5|5)', ax: 0, ay: -25 }
+        - { id: h1, x: 2, y: 3.2, label: '(2|3,2)', ax: -40, ay: -10 }
+        - { id: h2, x: 8, y: 3.2, label: '(8|3,2)', ax: 40, ay: -10 }
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Punkte des Tors kennst du in diesem Koordinatensystem?'
+        optionen:
+          - '$(0\mid 0)$, $(10\mid 0)$ und $S(5\mid 5)$'
+          - '$(-5\mid 0)$, $(5\mid 0)$ und $S(0\mid 5)$'
+          - '$(0\mid 0)$, $(10\mid 0)$ und $S(5\mid 10)$'
+        korrekt: 0
+        hinweis: 'Der Ursprung liegt am linken Rand. Die Mitte ist 5 m davon entfernt, dort ist das Tor 5 m hoch.'
+        zeige: { punkte: [s] }
+      - typ: eingabe
+        frage: 'Ansatz über die Nullstellen: $f(x)=a\cdot x\cdot(x-10)$. Setze $S(5\mid 5)$ ein und bestimme $a$.'
+        felder:
+          - { label: '$a=$', loesung: -0.2 }
+        hinweis: '$a\cdot 5\cdot(5-10)=5$, also $-25a=5$.'
+        danach: '$$f(x)=-0{,}2x(x-10)=-0{,}2x^2+2x$$'
+      - typ: aufdecken
+        frage: 'Wie hoch ist das Tor 2 m vom linken Rand, und wie breit ist es in dieser Höhe?'
+        knopf: 'Höhe und Breite'
+        text: '<p>Höhe: $f(2)=-0{,}8+4=3{,}2$, also 3,2 m.</p><p>Breite: $f(x)=3{,}2$ lösen.</p>$$\begin{align*}-0{,}2x^2+2x&=3{,}2\\ x^2-10x+16&=0\\ x_{1,2}&=5\pm 3\end{align*}$$<p>In 3,2 m Höhe reicht das Tor von $x=2$ bis $x=8$: Es ist $8-2=6$ m breit.</p>'
+        zeige: { punkte: [h1, h2] }
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Eine Flugbahn'
+    text: '<p>Ein Ball wird aus 2 m Höhe geworfen und erreicht seine größte Höhe von 4,5 m in 5 m waagerechter Entfernung. Eine Einheit entspricht einem Meter, der Ursprung liegt auf dem Boden senkrecht unter dem Abwurfpunkt.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welcher Ansatz passt?'
+        optionen:
+          - '$f(x)=a(x-5)^2+4{,}5$'
+          - '$f(x)=a\cdot x\cdot(x-5)$'
+          - '$f(x)=a(x-4{,}5)^2+5$'
+        korrekt: 0
+        hinweis: 'Bekannt ist der höchste Punkt $S(5\mid 4{,}5)$, nicht die Nullstellen.'
+      - typ: eingabe
+        frage: 'Der Abwurfpunkt ist $(0\mid 2)$. Bestimme $a$.'
+        felder:
+          - { label: '$a=$', loesung: -0.1 }
+        hinweis: '$a\cdot(0-5)^2+4{,}5=2$, also $25a=-2{,}5$.'
+        danach: '$$\begin{align*}f(x)&=-0{,}1(x-5)^2+4{,}5\\ &=-0{,}1x^2+x+2\end{align*}$$'
+      - typ: eingabe
+        frage: 'Wie weit vom Abwurfpunkt entfernt trifft der Ball auf den Boden? Runde auf zwei Nachkommastellen.'
+        felder:
+          - { label: '$x=$', loesung: 11.71, toleranz: 0.01, einheit: 'm' }
+        hinweis: '$f(x)=0$: $x^2-10x-20=0$, also $x_{1,2}=5\pm\sqrt{45}$. Nur die positive Lösung passt.'
+        danach: '<p>Der Ball trifft nach etwa 11,71 m auf. Die negative Nullstelle $-1{,}71$ läge hinter dem Werfer.</p>'
+
+  - phase: mitmachen
+    titel: 'Passt es durch?'
+    text: '<p>Ein Gewächshaus hat einen parabelförmigen Querschnitt, am Boden 8 m breit und in der Mitte 4 m hoch. Der Ursprung liegt auf dem Boden genau unter dem höchsten Punkt, also $f(x)=-0{,}25x^2+4$. Ein Regal ist 4 m breit und 3,2 m hoch und soll genau in der Mitte stehen.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'An welcher Stelle musst du die Höhe des Gewächshauses prüfen?'
+        optionen:
+          - 'bei $x=2$, am Rand des Regals'
+          - 'bei $x=4$, am Rand des Gewächshauses'
+          - 'bei $x=0$, in der Mitte'
+        korrekt: 0
+        hinweis: 'Das Regal reicht von der Mitte aus 2 m nach links und rechts. Am Rand ist es am engsten.'
+      - typ: eingabe
+        frage: 'Berechne die Höhe dort.'
+        felder:
+          - { label: '$f(2)=$', loesung: 3, einheit: 'm' }
+        hinweis: '$-0{,}25\cdot 4+4$.'
+        danach: '<p>Wegen $3&lt;3{,}2$ passt das Regal nicht: An seinen Rändern ist das Gewächshaus nur 3 m hoch.</p>'

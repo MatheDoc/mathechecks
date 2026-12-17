@@ -1,0 +1,103 @@
+# Warm-Up zu Check 12 „Optimierung“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__12
+abschluss: '<p>Im Training ist die Zielfunktion gegeben oder du stellst sie selbst auf. Der Scheitelpunkt liefert die beste Stelle und den besten Wert; $a&lt;0$ bedeutet größter, $a>0$ kleinster Wert. Gib beide Werte mit Einheit an.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Die Zielfunktion'
+    text: '<p>An einer Hauswand soll ein rechteckiges Beet entstehen. Für die drei übrigen Seiten gibt es 40 m Zaun. Die beiden Seiten senkrecht zur Wand sind je $x$ Meter lang. Wann ist das Beet am größten?</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-2*x^2+40*x', name: 'A(x)', xmin: 0, xmax: 20 }
+      xMin: 0
+      xMax: 20
+      yMin: 0
+      yMax: 220
+      xSchritt: 2
+      ySchritt: 20
+      xAchse: 'x in m'
+      yAchse: 'A(x) in m²'
+      punkte:
+        - { id: s, x: 10, y: 200, label: 'S(10|200)', ax: 0, ay: -25, hilfslinie: true }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Zielfunktion aufstellen'
+        text: '<p><strong>Zielgröße</strong> ist der Flächeninhalt $A$. Er hängt von zwei Seiten ab. Die <strong>Nebenbedingung</strong> verbindet sie: Für die Seite parallel zur Wand bleiben $40-2x$ Meter. Damit hängt $A$ nur noch von $x$ ab:</p>$$A(x)=x(40-2x)=-2x^2+40x$$'
+      - typ: auswahl
+        frage: 'Schau dir den Graphen von $A$ an. Bei welcher Länge $x$ ist der Flächeninhalt am größten?'
+        optionen:
+          - '$x=10$'
+          - '$x=20$'
+          - '$x=200$'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Gesucht ist die Stelle des höchsten Punkts, nicht seine Höhe.'
+        danach: '<p>Der Scheitelpunkt $S(10\mid 200)$: Bei $x=10$ m ist das Beet mit 200 m² am größten. Die Seite an der Wand ist dann 20 m lang.</p><p><strong>Merke:</strong> Die Scheitelstelle ist die beste Wahl der Variablen, der Scheitelwert der beste Wert. $a&lt;0$: größter Wert, $a>0$: kleinster Wert.</p>'
+        zeige: { punkte: [s] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Der beste Preis'
+    text: '<p>Ein Freibad verkauft die Tageskarte für 4 € und hat damit 600 Gäste am Tag. Jeder Euro mehr kostet 100 Gäste, jeder Euro weniger bringt ebenso viele dazu. Bei welchem Preis sind die Tageseinnahmen am größten?</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Zielfunktion'
+        text: '<p>Einnahmen = Preis mal Gästezahl. Beim Preis $p$ ist die Karte $p-4$ Euro teurer, die Gästezahl beträgt</p>$$600-100(p-4)=1\,000-100p$$$$E(p)=p(1\,000-100p)=-100p^2+1\,000p$$<p>Wegen $a=-100&lt;0$ ist der Scheitelpunkt ein Hochpunkt.</p>'
+      - typ: eingabe
+        frage: 'Berechne die Scheitelstelle $d=-\frac{b}{2a}$.'
+        felder:
+          - { label: '$d=$', loesung: 5, einheit: '€' }
+        hinweis: '$d=-\frac{1\,000}{2\cdot(-100)}$.'
+      - typ: aufdecken
+        knopf: 'Größte Einnahmen'
+        text: '$$E(5)=-100\cdot 25+5\,000=2\,500$$<p>Bei 5 € kommen 500 Gäste, die Einnahmen sind mit 2 500 € am größten. Die Karte wird also um 1 € teurer.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Gegebene Zielfunktion'
+    text: '<p>Die Temperatur an einem Wintermorgen wird beschrieben durch</p>$$T(t)=0{,}5t^2-4t+3$$<p>mit der Zeit $t$ in Stunden nach Mitternacht ($0\le t\le 8$) und $T(t)$ in °C.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Nimmt $T$ am Scheitelpunkt den größten oder den kleinsten Wert an?'
+        optionen:
+          - 'den kleinsten Wert'
+          - 'den größten Wert'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Achte auf das Vorzeichen von $a$.'
+        danach: '<p>$a=0{,}5>0$: Die Parabel ist nach oben geöffnet, der Scheitelpunkt ist der Tiefpunkt.</p>'
+      - typ: eingabe
+        frage: 'Wann ist es am kältesten, und wie kalt ist es dann?'
+        layout: zeile
+        felder:
+          - { label: '$t=$', loesung: 4, einheit: 'h$\quad T=$' }
+          - { loesung: -5, einheit: '°C' }
+        hinweis: '$d=-\frac{-4}{2\cdot 0{,}5}=4$, dann $T(4)=8-16+3$.'
+        danach: '<p>Um 4 Uhr ist es mit $-5$ °C am kältesten.</p>'
+
+  - phase: mitmachen
+    titel: 'Zielfunktion selbst aufstellen'
+    text: '<p>Eine Kletterhalle verkauft die Tageskarte für 10 € und hat damit 300 Gäste am Tag. Jeder Euro mehr kostet 20 Gäste, jeder Euro weniger bringt ebenso viele dazu.</p>'
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Zielfunktion beschreibt die Tageseinnahmen beim Preis $p$?'
+        optionen:
+          - '$E(p)=p(300-20(p-10))$'
+          - '$E(p)=p(300-20p)$'
+          - '$E(p)=10(300-20(p-10))$'
+        korrekt: 0
+        hinweis: 'Die Gästezahl sinkt um 20 je Euro über 10 €, also um $20(p-10)$. Die Einnahmen sind Preis mal Gästezahl.'
+        danach: '$$E(p)=p(500-20p)=-20p^2+500p$$'
+      - typ: eingabe
+        frage: 'Bestimme den besten Preis und die größten Einnahmen.'
+        layout: zeile
+        felder:
+          - { label: '$p=$', loesung: 12.5, einheit: '€$\quad E=$' }
+          - { loesung: 3125, einheit: '€' }
+        hinweis: '$d=-\frac{500}{2\cdot(-20)}$, dann $E(d)$ berechnen.'
+        danach: '<p>Bei 12,50 € kommen 250 Gäste, die Einnahmen sind mit 3 125 € am größten.</p>'

@@ -33,9 +33,11 @@
   {
     "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-x^2+x+6 $$",
     "fragen": [
+      "Bestimme die Nullstellen von $ f $ in aufsteigender Reihenfolge.",
       "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL:=-2,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=3,00:0,01}</span>",
       "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
     ]
   },
@@ -91,18 +93,22 @@
   {
     "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-4x^2-2x+12 $$",
     "fragen": [
+      "Bestimme die Nullstellen von $ f $ in aufsteigender Reihenfolge.",
       "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL:=-2,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=1,50:0,01}</span>",
       "$ f(x) = ${1:NUMERICAL:=-4,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)(x - ${1:NUMERICAL:=1,50:0,01}$)$"
     ]
   },
   {
     "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=0{,}2x^2-0{,}1x-0{,}3 $$",
     "fragen": [
+      "Bestimme die Nullstellen von $ f $ in aufsteigender Reihenfolge.",
       "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL:=-1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=1,50:0,01}</span>",
       "$ f(x) = ${1:NUMERICAL:=0,20:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)(x - ${1:NUMERICAL:=1,50:0,01}$)$"
     ]
   },
@@ -149,9 +155,11 @@
   {
     "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=0{,}25x^2+2x+3 $$",
     "fragen": [
+      "Bestimme die Nullstellen von $ f $ in aufsteigender Reihenfolge.",
       "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL:=-6,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=-2,00:0,01}</span>",
       "$ f(x) = ${1:NUMERICAL:=0,25:0,01}$ (x - ${1:NUMERICAL:=-6,00:0,01}$)(x - ${1:NUMERICAL:=-2,00:0,01}$)$"
     ]
   },

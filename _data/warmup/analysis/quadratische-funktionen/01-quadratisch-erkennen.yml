@@ -1,0 +1,127 @@
+# Warm-Up zu Check 01 „Quadratische Zusammenhänge erkennen“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__01
+abschluss: '<p>Im Training entscheidest du bei zwei Wertetabellen, zwei Termen und zwei Sachsituationen. Tabelle: erste, dann zweite Differenzen. Term: erst ausmultiplizieren. Sachsituation: Wird eine Größe quadriert oder werden zwei linear abhängige Größen multipliziert?</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Umfang und Flächeninhalt eines Quadrats'
+    text: '<p>Ein Quadrat hat die Seitenlänge $x$ (in cm). Sein Umfang ist $U(x)=4x$, sein Flächeninhalt $A(x)=x^2$.</p><table class="cw-table"><tr><td>$x$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr><tr><td>$U(x)$</td><td>$0$</td><td>$4$</td><td>$8$</td><td>$12$</td><td>$16$</td></tr><tr><td>$A(x)$</td><td>$0$</td><td>$1$</td><td>$4$</td><td>$9$</td><td>$16$</td></tr></table>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '4*x', name: 'U(x)', xmin: 0 }
+        - { term: 'x^2', name: 'A(x)', xmin: 0 }
+      xMin: 0
+      xMax: 4.5
+      yMin: 0
+      yMax: 18
+      xSchritt: 1
+      ySchritt: 2
+      xAchse: 'x in cm'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Erste Differenzen zeigen'
+        text: '<p>Die Änderungen von Spalte zu Spalte heißen <strong>erste Differenzen</strong>.</p><p><strong>$U$:</strong> $4;\ 4;\ 4;\ 4$, immer gleich: linear.<br><strong>$A$:</strong> $1;\ 3;\ 5;\ 7$, die Änderungen wachsen.</p>'
+      - typ: aufdecken
+        knopf: 'Zweite Differenzen zeigen'
+        text: '<p>Die Differenzen der ersten Differenzen heißen <strong>zweite Differenzen</strong>. Bei $A$ sind das $2;\ 2;\ 2$: Die Änderungen wachsen gleichmäßig. Das ist das Kennzeichen eines <strong>quadratischen</strong> Zusammenhangs.</p>'
+      - typ: auswahl
+        frage: 'Schau in die Tabelle: Die Seitenlänge verdoppelt sich von $2$ auf $4$. Was passiert mit dem Flächeninhalt?'
+        optionen:
+          - 'Er wird viermal so groß.'
+          - 'Er wird doppelt so groß.'
+          - 'Er wächst um $4$.'
+        korrekt: 0
+        hinweis: 'Lies $A(2)$ und $A(4)$ in der Tabelle ab.'
+        danach: '<p>Aus $4$ wird $16$. Bei doppelter Seitenlänge vervierfacht sich der Flächeninhalt, denn die Seitenlänge wird quadriert.</p><p><strong>Merke:</strong> Bei gleichen Schritten in $x$ gilt: erste Differenzen konstant: linear; zweite Differenzen konstant (nicht $0$): quadratisch.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Wertetabellen prüfen'
+    text: '<p>Gehören die Tabellen zu linearen, quadratischen oder anderen Funktionen?</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>a)</strong><table class="cw-table"><tr><td>$x$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr><tr><td>$f(x)$</td><td>$3$</td><td>$5$</td><td>$11$</td><td>$21$</td><td>$35$</td></tr></table>'
+        knopf: 'Erste Differenzen'
+        text: '<p>Erste Differenzen: $2;\ 6;\ 10;\ 14$. Nicht konstant, also nicht linear.</p>'
+      - typ: eingabe
+        frage: 'Bilde die zweiten Differenzen.'
+        layout: zeile
+        felder:
+          - { loesung: 4, einheit: ';' }
+          - { loesung: 4, einheit: ';' }
+          - { loesung: 4 }
+        hinweis: 'Ziehe jeweils benachbarte erste Differenzen voneinander ab: $6-2$, $10-6$, $14-10$.'
+        danach: '<p>Die zweiten Differenzen sind konstant: $f$ ist <strong>quadratisch</strong>.</p>'
+      - typ: auswahl
+        frage: '<strong>b)</strong><table class="cw-table"><tr><td>$x$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr><tr><td>$g(x)$</td><td>$2$</td><td>$6$</td><td>$18$</td><td>$54$</td><td>$162$</td></tr></table>Erste Differenzen: $4;\ 12;\ 36;\ 108$. Zweite Differenzen: $8;\ 24;\ 72$. Welche Art von Zusammenhang liegt vor?'
+        optionen:
+          - 'weder linear noch quadratisch'
+          - 'quadratisch'
+          - 'linear'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Für „quadratisch“ müssten die zweiten Differenzen konstant sein.'
+        danach: '<p>Die Werte verdreifachen sich von Spalte zu Spalte. Auch die zweiten Differenzen wachsen: <strong>weder linear noch quadratisch</strong>.</p>'
+
+  - phase: vormachen
+    titel: 'Terme prüfen'
+    text: '<p>Bei einem Term zählt die höchste Potenz von $x$, <strong>nachdem</strong> alle Klammern ausmultipliziert sind.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>c)</strong> $h(x)=(x-4)^2-x^2$'
+        knopf: 'Ausmultiplizieren'
+        text: '$$\begin{align*}h(x)&=x^2-8x+16-x^2\\ &=-8x+16\end{align*}$$<p>$x^2$ hebt sich weg: $h$ ist <strong>linear</strong>, obwohl im Term ein Quadrat steht.</p>'
+      - typ: auswahl
+        frage: '<strong>d)</strong> Ausmultipliziert ist $k(x)=x(6-x)=6x-x^2$. Welche Art von Funktion ist $k$?'
+        optionen:
+          - 'quadratisch'
+          - 'linear'
+          - 'weder linear noch quadratisch'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Welche Potenz von $x$ ist nach dem Ausmultiplizieren die höchste?'
+        danach: '<p>Die höchste Potenz ist $x^2$, also <strong>quadratisch</strong>. Ein Produkt aus zwei Klammern, die beide $x$ enthalten, liefert $x^2$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Sachsituationen'
+    text: '<p>Ordne jeder Situation zu, wie die Größe von $x$ abhängt.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Situation'
+        titel_rechts: 'Abhängigkeit'
+        paare:
+          - { links: 'Flächeninhalt eines Kreises je nach Radius', rechts: 'eine Größe wird quadriert' }
+          - { links: 'Flächeninhalt eines Rechtecks mit 20 cm Umfang je nach Seitenlänge $x$', rechts: 'zwei Größen, beide linear in $x$, werden multipliziert' }
+          - { links: 'Umfang eines Kreises je nach Radius', rechts: 'fester Betrag je Einheit' }
+          - { links: 'Eine Bakterienkultur verdoppelt sich jede Stunde.', rechts: 'Zuwachs hängt vom aktuellen Wert ab' }
+        danach: '<p>Quadratisch sind die beiden Flächeninhalte: $A(r)=\pi r^2$ und $A(x)=x(10-x)$. Der Kreisumfang ist linear, die Verdopplung weder linear noch quadratisch.</p>'
+
+  - phase: mitmachen
+    titel: 'Ein Term und eine Tabelle'
+    text: '<table class="cw-table"><tr><td>$x$</td><td>$0$</td><td>$2$</td><td>$4$</td><td>$6$</td><td>$8$</td></tr><tr><td>$f(x)$</td><td>$1$</td><td>$1$</td><td>$5$</td><td>$13$</td><td>$25$</td></tr></table>'
+    schritte:
+      - typ: auswahl
+        frage: 'Zuerst ein Term: Welche Art von Funktion ist $g(x)=2x(x+3)-2x^2$?'
+        optionen:
+          - 'linear'
+          - 'quadratisch'
+          - 'weder linear noch quadratisch'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Multipliziere $2x(x+3)$ aus und fasse mit $-2x^2$ zusammen.'
+        danach: '<p>$g(x)=2x^2+6x-2x^2=6x$. Die Funktion ist linear.</p>'
+      - typ: eingabe
+        frage: 'Nun die Tabelle von $f$. Die $x$-Werte wachsen in Zweierschritten. Die ersten Differenzen sind $0;\ 4;\ 8;\ 12$. Bilde die zweiten Differenzen.'
+        layout: zeile
+        felder:
+          - { loesung: 4, einheit: ';' }
+          - { loesung: 4, einheit: ';' }
+          - { loesung: 4 }
+        hinweis: 'Rechne $4-0$, $8-4$ und $12-8$.'
+        danach: '<p>Die zweiten Differenzen sind konstant: Die Tabelle gehört zu einer <strong>quadratischen</strong> Funktion. Gleich große Zweierschritte in $x$ genügen.</p>'

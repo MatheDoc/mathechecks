@@ -1,7 +1,7 @@
-"""Generator 09 – Scheitelpunkt bestimmen und Darstellungsformen umwandeln.
+"""Generator 09 – Scheitelpunktform und faktorisierte Form.
 
 Varianten (reihum): Normalform → Scheitelpunkt und Scheitelpunktform (doppelt gewichtet),
-Normalform → faktorisierte Form, Scheitelpunktform → Normalform, faktorisierte Form → Normalform.
+Normalform → Nullstellen und faktorisierte Form, Scheitelpunktform → Normalform, faktorisierte Form → Normalform.
 Öffnungsfaktoren breit gestreut, Scheitel und Nullstellen auch halbzahlig.
 """
 
@@ -10,7 +10,7 @@ from __future__ import annotations
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical_analysis_calc, punkt_eingabe
+from aufgaben.core.placeholders import eingabe_gruppe, numerical_analysis_calc, punkt_eingabe
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.quadratische_funktionen.shared import (
     A_POOL,
@@ -33,8 +33,8 @@ def _wert(rng: random.Random, lo: int, hi: int, anteil_halb: float) -> float:
     return v + 0.5 if rng.random() < anteil_halb else v
 
 
-class DarstellungsformenUmwandelnGenerator(TaskGenerator):
-    generator_key = "analysis.quadratische_funktionen.darstellungsformen_umwandeln"
+class ScheitelpunktformFaktorisierteFormGenerator(TaskGenerator):
+    generator_key = "analysis.quadratische_funktionen.scheitelpunktform_faktorisierte_form"
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
@@ -79,8 +79,16 @@ class DarstellungsformenUmwandelnGenerator(TaskGenerator):
             return None, None
         return Task(
             einleitung=f"Gegeben ist die quadratische Funktion $ f $ in Normalform:{display_eq(nf_latex(a, b, c))}",
-            fragen=["Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."],
-            antworten=[ff_antwort(a, x1, x2)],
+            fragen=[
+                "Bestimme die Nullstellen von $ f $ in aufsteigender Reihenfolge.",
+                "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an.",
+            ],
+            antworten=[
+                eingabe_gruppe(
+                    f"$ x_1 = ${numerical_analysis_calc(x1)}$ \\quad x_2 = ${numerical_analysis_calc(x2)}"
+                ),
+                ff_antwort(a, x1, x2),
+            ],
         ), ("nf_ff", a, x1, x2)
 
     def _spf_nf(self, rng: random.Random):

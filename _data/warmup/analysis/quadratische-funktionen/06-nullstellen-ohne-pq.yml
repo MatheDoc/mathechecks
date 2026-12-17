@@ -1,0 +1,105 @@
+# Warm-Up zu Check 06 „Nullstellen ohne pq-Formel“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__06
+abschluss: '<p>Im Training bestimmst du Nullstellen ohne pq-Formel und wählst den schnellsten Weg. Faktorisierte Form: ablesen. Quadrat ohne $x$-Glied: auflösen, Wurzel ziehen, an $\pm$ denken. Kein Absolutglied: $x$ ausklammern, nie durch $x$ teilen.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Zwei Abkürzungen'
+    text: '<p>Die pq-Formel funktioniert immer. Bei manchen Gleichungen geht es aber ohne sie schneller.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '2*(x-1)*(x+3)', name: 'f(x)' }
+      xMin: -5
+      xMax: 3
+      yMin: -9
+      yMax: 6
+      xSchritt: 1
+      ySchritt: 2
+      punkte:
+        - { id: n1, x: -3, y: 0, label: '(−3|0)', ax: -35, ay: -20 }
+        - { id: n2, x: 1, y: 0, label: '(1|0)', ax: 35, ay: -20 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Satz vom Nullprodukt'
+        text: '<p>Ein Produkt ist $0$, wenn mindestens ein Faktor $0$ ist. Bei $f(x)=2(x-1)(x+3)$ also, wenn $x-1=0$ oder $x+3=0$ ist:</p>$$x_1=-3,\qquad x_2=1$$<p>Der Faktor $2$ wird nie $0$ und spielt keine Rolle.</p>'
+        zeige: { punkte: [n1, n2] }
+      - typ: aufdecken
+        knopf: 'Wurzel ziehen'
+        text: '<p>Steht $x$ nur im Quadrat, löst du nach dem Quadrat auf und ziehst die Wurzel. Aus $x^2=9$ folgt $x=3$ <strong>oder</strong> $x=-3$, denn auch $(-3)^2=9$. Steht rechts eine negative Zahl, gibt es keine Lösung.</p><p><strong>Merke:</strong> Faktorisierte Form: ablesen. $a(x-d)^2+e$ oder $ax^2+c$: nach dem Quadrat auflösen. $ax^2+bx$: $x$ ausklammern. Nur bei $ax^2+bx+c$ die pq-Formel.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Faktorisierte Form und Scheitelpunktform'
+    text: '<p>Bestimme die Nullstellen ohne pq-Formel.</p>'
+    schritte:
+      - typ: aufdecken
+        frage: '<strong>a)</strong> $f(x)=3(x+2)(x-5)$'
+        knopf: 'Ablesen'
+        text: '<p>$x+2=0$ oder $x-5=0$, also $x_1=-2$ und $x_2=5$.</p>'
+      - typ: eingabe
+        frage: '<strong>b)</strong> $g(x)=0{,}5(x-3)^2-8$. Löse nach dem Quadrat auf: $$0{,}5(x-3)^2=8$$'
+        felder:
+          - { label: '$(x-3)^2=$', loesung: 16 }
+        hinweis: 'Teile beide Seiten durch $0{,}5$, also mal $2$.'
+      - typ: aufdecken
+        knopf: 'Wurzel ziehen'
+        text: '<p>$x-3=4$ oder $x-3=-4$, also $x_1=-1$ und $x_2=7$, symmetrisch um die Scheitelstelle $3$.</p>'
+
+  - phase: vormachen
+    titel: 'Wenn ein Glied fehlt'
+    text: '<p>Bestimme die Nullstellen ohne pq-Formel.</p>'
+    schritte:
+      - typ: auswahl
+        frage: '<strong>c)</strong> $h(x)=2x^2+10x$ hat kein Absolutglied. Welcher Schritt führt zum Ziel?'
+        optionen:
+          - '$x$ ausklammern: $2x(x+5)=0$'
+          - 'durch $x$ teilen: $2x+10=0$'
+          - 'nach $x^2$ auflösen: $x^2=-5x$'
+        korrekt: 0
+        hinweis: 'Wer durch $x$ teilt, verliert die Lösung $x=0$.'
+        danach: '<p>Satz vom Nullprodukt: $x_1=-5$, $x_2=0$. Ohne Absolutglied ist $0$ immer eine Nullstelle.</p>'
+      - typ: aufdecken
+        frage: '<strong>d)</strong> $k(x)=4x^2-36$ hat kein $x$-Glied.'
+        knopf: 'Lösen'
+        text: '$$\begin{align*}4x^2-36&=0\\ x^2&=9\end{align*}$$<p>$x_1=-3$ und $x_2=3$. Bei $4x^2+36$ stünde $x^2=-9$ da: keine Nullstelle.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Den schnellsten Weg wählen'
+    text: '<p>Ordne jeder Funktion den schnellsten Weg zu ihren Nullstellen zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'Funktion'
+        titel_rechts: 'schnellster Weg'
+        paare:
+          - { links: '$f(x)=-(x-4)(x+1)$', rechts: 'Nullstellen ablesen (Satz vom Nullprodukt)' }
+          - { links: '$f(x)=0{,}5(x+2)^2-8$', rechts: 'nach dem Quadrat auflösen und Wurzel ziehen' }
+          - { links: '$f(x)=3x^2-12x$', rechts: 'Ausklammern' }
+          - { links: '$f(x)=-2x^2+x+3$', rechts: 'pq-Formel' }
+        danach: '<p>Nur die letzte Funktion hat alle drei Glieder $ax^2$, $bx$ und $c$. Dort hilft nur die pq-Formel.</p>'
+
+  - phase: mitmachen
+    titel: 'Selbst lösen'
+    text: '<p>Bestimme die Nullstellen in aufsteigender Reihenfolge.</p>'
+    schritte:
+      - typ: eingabe
+        frage: '$g(x)=-2(x+1)^2+18$'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -4, einheit: '$\quad x_2=$' }
+          - { loesung: 2 }
+        hinweis: '$-2(x+1)^2=-18$, also $(x+1)^2=9$. Dann $x+1=3$ oder $x+1=-3$.'
+        danach: '<p>$x_1=-4$, $x_2=2$, symmetrisch um die Scheitelstelle $-1$.</p>'
+      - typ: eingabe
+        frage: '$h(x)=0{,}5x^2+3x$'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -6, einheit: '$\quad x_2=$' }
+          - { loesung: 0 }
+        hinweis: 'Klammere $x$ aus: $x(0{,}5x+3)=0$. Dann $x=0$ oder $0{,}5x+3=0$.'
+        danach: '<p>$x_1=-6$, $x_2=0$. Der Graph geht durch den Ursprung.</p>'

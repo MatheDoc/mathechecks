@@ -1,0 +1,121 @@
+# Warm-Up zu Check 03 „Gleichung aus dem Graphen“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__03
+abschluss: '<p>Im Training liest du an einem Graphen Scheitelpunkt und Nullstellen ab und gibst beide Formen an. Der Öffnungsfaktor $a$ ist in beiden Formen derselbe: eine Einheit neben dem Scheitelpunkt ablesen oder einen Gitterpunkt einsetzen.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Ablesen, ansetzen, $a$ bestimmen'
+    text: '<p>Im Bild ist der Graph einer quadratischen Funktion $f$, dazu grau die Normalparabel mit demselben Scheitelpunkt.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '(x-1)^2-2', name: 'Normalparabel', color: '#999999' }
+        - { term: '2*(x-1)^2-2', name: 'f(x)' }
+      xMin: -2
+      xMax: 4
+      yMin: -3
+      yMax: 5
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: s, x: 1, y: -2, label: 'S(1|−2)', ax: 45, ay: 15 }
+        - { id: p, x: 2, y: 0, label: '(2|0)', ax: 40, ay: -10 }
+        - { id: n1, x: 0, y: 0, label: '(0|0)', ax: -40, ay: -10 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Scheitelpunkt ablesen'
+        text: '<p>Der tiefste Punkt ist $S(1\mid -2)$. Damit sind $d=1$ und $e=-2$ bekannt. Der Ansatz in <strong>Scheitelpunktform</strong>:</p>$$f(x)=a(x-1)^2-2$$<p>Offen bleibt nur der Öffnungsfaktor $a$.</p>'
+        zeige: { punkte: [s] }
+      - typ: auswahl
+        frage: 'Die Normalparabel steigt eine Einheit rechts vom Scheitelpunkt um $1$. Um wie viel steigt der Graph von $f$ dort?'
+        optionen:
+          - 'um $2$'
+          - 'um $1$'
+          - 'um $4$'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Gehe vom Scheitelpunkt eine Einheit nach rechts zu $x=2$ und lies die Höhe von $f$ ab.'
+        danach: '<p>Von $-2$ auf $0$: Er steigt um $2$, also ist $a=2$ und $f(x)=2(x-1)^2-2$. Eine Einheit neben dem Scheitelpunkt ändert sich der Funktionswert immer um $a$.</p>'
+        zeige: { punkte: [p] }
+      - typ: aufdecken
+        knopf: 'Faktorisierte Form'
+        text: '<p>Die Nullstellen sind $0$ und $2$. Der Ansatz in <strong>faktorisierter Form</strong> mit demselben $a$:</p>$$f(x)=2(x-0)(x-2)=2x(x-2)$$<p><strong>Merke:</strong> Scheitelpunkt ablesen → $a(x-d)^2+e$. Nullstellen ablesen → $a(x-x_1)(x-x_2)$. $a$ über einen weiteren Punkt bestimmen.</p>'
+        zeige: { punkte: [n1] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Wenn neben dem Scheitelpunkt kein Gitterpunkt liegt'
+    text: '<p>Bestimme die Gleichung in Scheitelpunktform und in faktorisierter Form.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.5*(x-1)^2-2', name: 'f(x)' }
+      xMin: -3
+      xMax: 5
+      yMin: -3
+      yMax: 4
+      xSchritt: 1
+      ySchritt: 1
+      punkte:
+        - { id: s, x: 1, y: -2, label: 'S(1|−2)', ax: 40, ay: 20, sichtbar: true }
+        - { id: n1, x: -1, y: 0, label: '(−1|0)', ax: -35, ay: -20, sichtbar: true }
+        - { id: n2, x: 3, y: 0, label: '(3|0)', ax: 35, ay: -20, sichtbar: true }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Ansatz'
+        text: '$$f(x)=a(x-1)^2-2$$<p>Eine Einheit rechts vom Scheitelpunkt liegt kein Gitterpunkt. Gut ablesbar ist die Nullstelle $(3\mid 0)$.</p>'
+      - typ: eingabe
+        frage: 'Setze $(3\mid 0)$ ein: $$a\cdot(3-1)^2-2=0$$ Bestimme $a$.'
+        felder:
+          - { label: '$a=$', loesung: 0.5 }
+        hinweis: '$4a-2=0$, also $4a=2$.'
+        danach: '<p>$a=0{,}5$: Die Parabel ist breiter als die Normalparabel.</p>$$f(x)=0{,}5(x-1)^2-2$$'
+      - typ: aufdecken
+        knopf: 'Faktorisierte Form'
+        text: '<p>Nullstellen $-1$ und $3$, Öffnungsfaktor wie eben:</p>$$f(x)=0{,}5(x+1)(x-3)$$<p>Aus der Nullstelle $-1$ wird der Faktor $(x+1)$.</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Eine nach unten geöffnete Parabel'
+    text: '<p>Bestimme die Gleichung von $f$.</p>'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '-0.5*(x+3)^2+2', name: 'f(x)' }
+      xMin: -7
+      xMax: 1
+      yMin: -3
+      yMax: 3
+      xSchritt: 1
+      ySchritt: 1
+    schritte:
+      - typ: auswahl
+        frage: 'Der Scheitelpunkt ist $S(-3\mid 2)$. Welcher Ansatz passt?'
+        optionen:
+          - '$f(x)=a(x+3)^2+2$'
+          - '$f(x)=a(x-3)^2+2$'
+          - '$f(x)=a(x+2)^2-3$'
+        korrekt: 0
+        hinweis: 'In der Klammer steht $x-d$. Mit $d=-3$ wird daraus $x-(-3)=x+3$.'
+      - typ: eingabe
+        frage: 'Lies einen Gitterpunkt ab, setze ihn ein und gib die Scheitelpunktform an.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: -0.5, einheit: '$(x-$' }
+          - { loesung: -3, einheit: '$)^2+$' }
+          - { loesung: 2 }
+        hinweis: 'Zum Beispiel die Nullstelle $(-1\mid 0)$: $a\cdot(-1+3)^2+2=0$, also $4a=-2$. In das mittlere Feld gehört $d$ mit Vorzeichen.'
+        danach: '$$f(x)=-0{,}5(x+3)^2+2$$<p>Der Graph fällt zwei Einheiten neben dem Scheitelpunkt um $2=4\cdot 0{,}5$.</p>'
+      - typ: eingabe
+        frage: 'Gib die faktorisierte Form an, die Nullstellen in aufsteigender Reihenfolge.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: -0.5, einheit: '$(x-$' }
+          - { loesung: -5, einheit: '$)(x-$' }
+          - { loesung: -1, einheit: '$)$' }
+        hinweis: 'Die Nullstellen sind $-5$ und $-1$. $a$ bleibt derselbe wie in der Scheitelpunktform.'
+        danach: '$$f(x)=-0{,}5(x+5)(x+1)$$'

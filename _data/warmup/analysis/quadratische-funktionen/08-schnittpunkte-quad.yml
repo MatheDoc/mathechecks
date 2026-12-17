@@ -1,0 +1,89 @@
+# Warm-Up zu Check 08 „Schnittpunkte“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__08
+abschluss: '<p>Im Training bestimmst du die Schnittpunkte einer Parabel mit einer Geraden oder einer zweiten Parabel: gleichsetzen, alles auf eine Seite, lösen, $y$-Werte durch Einsetzen. Ein Schnittpunkt hat immer zwei Koordinaten.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Gleiche Stelle, gleicher Wert'
+    text: '<p>Im Bild sind die Parabel $f(x)=0{,}5x^2$ und drei Geraden:</p>$$g(x)=x+4\qquad h(x)=2x-2\qquad k(x)=x-3$$'
+    visual:
+      typ: graph
+      funktionen:
+        - { term: '0.5*x^2', name: 'f(x)' }
+        - { term: 'x+4', name: 'g(x)' }
+        - { term: '2*x-2', name: 'h(x)' }
+        - { term: 'x-3', name: 'k(x)' }
+      xMin: -5
+      xMax: 6
+      yMin: -6
+      yMax: 10
+      xSchritt: 1
+      ySchritt: 2
+      punkte:
+        - { id: s1, x: -2, y: 2, label: '(−2|2)', ax: -40, ay: -15 }
+        - { id: s2, x: 4, y: 8, label: '(4|8)', ax: 40, ay: 10 }
+        - { id: b, x: 2, y: 2, label: 'B(2|2)', ax: 40, ay: 20 }
+    schritte:
+      - typ: aufdecken
+        knopf: 'Gleichsetzen'
+        text: '<p>In einem Schnittpunkt haben beide Funktionen an derselben Stelle denselben Wert. Ansatz: $f(x)=g(x)$.</p>$$\begin{align*}0{,}5x^2&=x+4\\ 0{,}5x^2-x-4&=0\\ x^2-2x-8&=0\end{align*}$$<p>pq-Formel: $x=-2$ oder $x=4$. Die $y$-Werte liefert $g$: Schnittpunkte $(-2\mid 2)$ und $(4\mid 8)$.</p>'
+        zeige: { punkte: [s1, s2] }
+      - typ: auswahl
+        frage: 'Schau dir die Gerade $k$ an. Wie viele gemeinsame Punkte hat sie mit der Parabel?'
+        optionen:
+          - 'keinen'
+          - 'einen'
+          - 'zwei'
+        korrekt: 0
+        mischen: false
+        hinweis: 'Verfolge $k(x)=x-3$ im Bild.'
+        danach: '<p>$k$ verläuft ganz unterhalb der Parabel, $h$ berührt sie nur in $B(2\mid 2)$.</p><p><strong>Merke:</strong> Gleichsetzen führt auf eine quadratische Gleichung. Zwei, eine oder keine Lösung bedeutet zwei Schnittpunkte, einen Berührpunkt oder keinen gemeinsamen Punkt.</p>'
+        zeige: { punkte: [b] }
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Parabel und Gerade'
+    text: '<p>Bestimme die Schnittpunkte von $f(x)=0{,}5x^2-x-2$ und $g(x)=x+4$.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Gleichsetzen und umformen'
+        text: '$$\begin{align*}0{,}5x^2-x-2&=x+4\quad|-x-4\\ 0{,}5x^2-2x-6&=0\quad|\cdot 2\\ x^2-4x-12&=0\end{align*}$$<p>Beide Summanden der rechten Seite wechseln beim Herüberbringen das Vorzeichen.</p>'
+      - typ: eingabe
+        frage: 'Löse mit der pq-Formel. Gib die $x$-Werte in aufsteigender Reihenfolge an.'
+        layout: zeile
+        felder:
+          - { label: '$x_1=$', loesung: -2, einheit: '$\quad x_2=$' }
+          - { loesung: 6 }
+        hinweis: '$p=-4$, $q=-12$: $x_{1,2}=2\pm\sqrt{4+12}$.'
+      - typ: aufdecken
+        knopf: '$y$-Werte'
+        text: '<p>Einsetzen in die Gerade ist bequemer: $g(-2)=2$, $g(6)=10$.</p>$$S_1(-2\mid 2)\qquad S_2(6\mid 10)$$<p>Probe mit der Parabel: $f(6)=18-6-2=10$ $\checkmark$</p>'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Zwei Parabeln'
+    text: '<p>Bestimme die Schnittpunkte von</p>$$f(x)=x^2-3\qquad g(x)=-x^2+2x+1$$'
+    schritte:
+      - typ: auswahl
+        frage: 'Welche Gleichung entsteht aus $f(x)=g(x)$, wenn du alles auf die linke Seite bringst?'
+        optionen:
+          - '$2x^2-2x-4=0$'
+          - '$-2x-4=0$'
+          - '$2x^2+2x-2=0$'
+        korrekt: 0
+        hinweis: 'Ziehe $-x^2+2x+1$ ab: Aus $-x^2$ wird $+x^2$, aus $+2x$ wird $-2x$, aus $+1$ wird $-1$.'
+        danach: '<p>Durch $2$ teilen: $x^2-x-2=0$.</p>'
+      - typ: eingabe
+        frage: 'Gib beide Schnittpunkte an, nach aufsteigender $x$-Koordinate.'
+        layout: zeile
+        felder:
+          - { label: '$S_1($', loesung: -1, einheit: '$\mid$' }
+          - { loesung: -2, einheit: '$)\quad S_2($' }
+          - { loesung: 2, einheit: '$\mid$' }
+          - { loesung: 1, einheit: '$)$' }
+        hinweis: '$x_{1,2}=0{,}5\pm\sqrt{2{,}25}$, also $0{,}5\pm 1{,}5$. Setze $x=-1$ und $x=2$ in $f(x)=x^2-3$ ein.'
+        danach: '<p>$S_1(-1\mid -2)$ und $S_2(2\mid 1)$. Hätten beide Parabeln dasselbe $a$, fiele $x^2$ weg, und es bliebe eine lineare Gleichung.</p>'

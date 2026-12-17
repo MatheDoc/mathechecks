@@ -1,0 +1,86 @@
+# Warm-Up zu Check 10 „Gleichung aufstellen“ (Quadratische Funktionen)
+# titel, kompetenz, nummer und training_url kommen aus _data/checks.json (über check_id).
+# Format und Leitlinien: _data/warmup/README.md
+
+check_id: analysis__quadratische-funktionen__10
+abschluss: '<p>Im Training bestimmst du die Gleichung in Normalform aus drei Punkten, aus Scheitelpunkt und Punkt oder aus Nullstellen und Punkt. Ansatz nach den Angaben wählen; ein Punkt auf der $y$-Achse liefert sofort $c$.</p>'
+karten:
+
+  # ── Phase A: Idee ─────────────────────────────────────────
+  - phase: orientierung
+    titel: 'Der Ansatz folgt den Angaben'
+    text: '<p>Eine quadratische Funktion hat drei Unbekannte. Je mehr davon der Ansatz schon enthält, desto weniger musst du rechnen.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Scheitelpunkt oder Nullstellen gegeben'
+        text: '<p><strong>Scheitelpunkt</strong> $S(d\mid e)$ und ein Punkt: $f(x)=a(x-d)^2+e$.<br><strong>Nullstellen</strong> $x_1$, $x_2$ und ein Punkt: $f(x)=a(x-x_1)(x-x_2)$.</p><p>Nur $a$ ist unbekannt. Den Punkt einsetzen ergibt eine Gleichung für $a$.</p>'
+      - typ: aufdecken
+        knopf: 'Drei Punkte gegeben'
+        text: '<p>Ansatz $f(x)=ax^2+bx+c$. Jeder Punkt liefert eine Gleichung, zusammen ein lineares Gleichungssystem für $a$, $b$ und $c$.</p><p><strong>Merke:</strong> Scheitelpunkt → Scheitelpunktform, Nullstellen → faktorisierte Form, sonst drei Punkte in die Normalform. Ein Punkt $(0\mid c)$ liefert $c$ sofort.</p>'
+
+  # ── Phase B: Zuschauen ─────────────────────────────────────
+  - phase: vormachen
+    titel: 'Drei Punkte'
+    text: '<p>Der Graph von $f$ verläuft durch $A(0\mid 3)$, $B(1\mid 4)$ und $C(2\mid 9)$. Bestimme die Gleichung in Normalform.</p>'
+    schritte:
+      - typ: aufdecken
+        knopf: 'Punkte einsetzen'
+        text: '$$\begin{align*}f(0)=3:&\quad c=3\\ f(1)=4:&\quad a+b+c=4\\ f(2)=9:&\quad 4a+2b+c=9\end{align*}$$<p>Mit $c=3$ bleiben zwei Gleichungen:</p>$$\begin{align*}\mathrm{I:}&\quad a+b=1\\ \mathrm{II:}&\quad 4a+2b=6\end{align*}$$'
+      - typ: eingabe
+        frage: 'Löse das Gleichungssystem, z. B. mit II $-\,2\cdot$ I.'
+        layout: zeile
+        felder:
+          - { label: '$a=$', loesung: 2, einheit: '$\quad b=$' }
+          - { loesung: -1 }
+        hinweis: 'II $-\,2\cdot$ I ergibt $2a=4$. Dann $b=1-a$.'
+        danach: '$$f(x)=2x^2-x+3$$<p>Probe mit $C$: $8-2+3=9$ $\checkmark$</p>'
+
+  - phase: vormachen
+    titel: 'Scheitelpunkt und Punkt'
+    text: '<p>Der Graph von $g$ hat den Scheitelpunkt $S(2\mid 5)$ und verläuft durch $P(4\mid -3)$. Bestimme die Gleichung in Normalform.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Ansatz $g(x)=a(x-2)^2+5$. Setze $P$ ein: $$a\cdot(4-2)^2+5=-3$$ Bestimme $a$.'
+        felder:
+          - { label: '$a=$', loesung: -2 }
+        hinweis: '$4a+5=-3$, also $4a=-8$.'
+      - typ: aufdecken
+        knopf: 'Ausmultiplizieren'
+        text: '$$\begin{align*}g(x)&=-2(x-2)^2+5\\ &=-2(x^2-4x+4)+5\\ &=-2x^2+8x-3\end{align*}$$'
+
+  # ── Phase C: Mitmachen ────────────────────────────────────
+  - phase: mitmachen
+    titel: 'Welcher Ansatz?'
+    text: '<p>Ordne jeder Angabe den passenden Ansatz zu.</p>'
+    schritte:
+      - typ: zuordnen
+        titel_links: 'gegeben'
+        titel_rechts: 'Ansatz'
+        paare:
+          - { links: '$S(1\mid -2)$ und $P(3\mid 6)$', rechts: '$f(x)=a(x-1)^2-2$' }
+          - { links: 'Nullstellen $-1$ und $4$, $P(0\mid -8)$', rechts: '$f(x)=a(x+1)(x-4)$' }
+          - { links: '$A(0\mid 2)$, $B(1\mid 5)$, $C(-1\mid 3)$', rechts: '$f(x)=ax^2+bx+2$' }
+        danach: '<p>Beim Ansatz zu den drei Punkten ist $c=2$ schon eingesetzt.</p>'
+
+  - phase: mitmachen
+    titel: 'Selbst aufstellen'
+    text: '<p>Bestimme die Gleichungen in Normalform.</p>'
+    schritte:
+      - typ: eingabe
+        frage: 'Nullstellen $-1$ und $4$, Punkt $P(0\mid -8)$: Ansatz $f(x)=a(x+1)(x-4)$.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: 2, einheit: '$x^2+$' }
+          - { loesung: -6, einheit: '$x+$' }
+          - { loesung: -8 }
+        hinweis: '$a\cdot 1\cdot(-4)=-8$ ergibt $a=2$. Dann $2(x+1)(x-4)=2(x^2-3x-4)$.'
+        danach: '$$f(x)=2x^2-6x-8$$'
+      - typ: eingabe
+        frage: 'Punkte $A(0\mid 2)$, $B(1\mid 5)$, $C(-1\mid 3)$: Ansatz $f(x)=ax^2+bx+2$.'
+        layout: zeile
+        felder:
+          - { label: '$f(x)=$', loesung: 2, einheit: '$x^2+$' }
+          - { loesung: 1, einheit: '$x+$' }
+          - { loesung: 2 }
+        hinweis: '$B$: $a+b+2=5$, also $a+b=3$. $C$: $a-b+2=3$, also $a-b=1$. Addieren ergibt $2a=4$.'
+        danach: '$$f(x)=2x^2+x+2$$<p>Für $C(-1\mid 3)$ wird $a\cdot(-1)^2$ zu $+a$: Das Quadrat macht das Vorzeichen positiv.</p>'
