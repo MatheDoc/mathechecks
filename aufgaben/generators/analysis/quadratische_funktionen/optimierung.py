@@ -1,8 +1,15 @@
-"""Generator 12 – Optimierung (quadratisch).
+"""Generator 12 – Optimierung mit quadratischen Funktionen.
 
-Sachaufgabe: Die Zielfunktion wird aus drei kontextbezogenen
-Beobachtungswerten aufgestellt. Scheitel (Optimum) und Nullstellen
-werden bewusst nicht in der Einleitung verraten.
+Größter oder kleinster Wert über den Scheitelpunkt, Max und Min etwa gleich häufig.
+Allgemein verständliche Kontexte, keine betriebswirtschaftlichen Fachbegriffe.
+
+Zielfunktion aufstellen:
+- zaun:      Rechteck an einer Wand mit fester Zaunlänge (max)
+- eintritt:  Eintrittspreis und Besucherzahl, Einnahmen (max)
+- quadrat:   Quadrat in einem Quadrat, Eckpunkte wandern (min)
+- draht:     Draht in zwei Stücke, zwei Quadrate, Gesamtfläche (min)
+Zielfunktion gegeben (mit Frage, ob größter oder kleinster Wert):
+- gegeben:   Flughöhe, Besucherzahl (max); Verbrauch, Temperatur, Wasserstand (min)
 """
 
 from __future__ import annotations
@@ -10,464 +17,101 @@ from __future__ import annotations
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical_analysis_calc
+from aufgaben.core.placeholders import mc, numerical_analysis_calc as num
 from aufgaben.generators.base import TaskGenerator
+from aufgaben.generators.analysis.quadratische_funktionen.shared import (
+    display_eq,
+    fmt,
+    ist_glatt,
+    nf_antwort,
+    nf_latex,
+    spf_to_nf,
+    zyklus,
+)
+
+_GROESSTER = ["größten Wert", "kleinsten Wert"]
 
 
-def _fmt_dez(value: float) -> str:
-    """Zahl mit deutschem Komma für Fließtext."""
-    if abs(value) < 1e-9:
-        value = 0
-    if value == int(value):
-        return str(int(value))
-    return f"{value:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+def _z(v: float) -> str:
+    return fmt(v, 2)
 
 
-def _scenario_order(rng: random.Random, count: int, scenario_count: int) -> list[int]:
-    order: list[int] = []
-    while len(order) < count:
-        block = list(range(scenario_count))
-        rng.shuffle(block)
-        order.extend(block)
-    return order[:count]
+def _einheit(feld: str, einheit: str) -> str:
+    return f"{feld}\u00a0{einheit}" if einheit else feld
 
 
 # ---------------------------------------------------------------------------
-# Szenarien
-#
-# extremum "max": a < 0, Scheitelwert e > 0, Nullstellen = z. B. Gewinnschwellen.
-# extremum "min": a > 0, Scheitelwert e < 0, Nullstellen = z. B. Nulldurchgänge.
-# Nullstellen liegen bei d − w und d + w (beide >= 0); d = w erlaubt Nullstelle bei 0.
+# Zielfunktion gegeben
 # ---------------------------------------------------------------------------
 
-_SZENARIEN: list[dict] = [
+_GEGEBEN = [
     {
-        "extremum": "max",
-        "intro": (
-            "Ein Streetfood-Stand testet verschiedene Verkaufspreise für sein "
-            "beliebtestes Gericht. Über mehrere Wochen wurde der Tagesgewinn "
-            "bei drei Preisen ermittelt:"
-        ),
-        "punkte_satz": "Bei einem Preis von {x1} € ergibt sich ein Tagesgewinn von {y1} €, bei {x2} € sind es {y2} € und bei {x3} € noch {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den Tagesgewinn in Euro",
-        "x_beschreibung": "dem Verkaufspreis $p$ in Euro",
-        "frage_xs": "Bestimme den Verkaufspreis, bei dem der Tagesgewinn am größten ist.",
-        "frage_ys": "Bestimme den maximalen Tagesgewinn.",
-        "frage_ns": "Bestimme die beiden Preise, bei denen der Tagesgewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den Tagesgewinn bei einem Verkaufspreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Verkaufspreis, bei dem der Tagesgewinn ebenfalls {y_text} € beträgt.",
-        "a_choices": [-20, -30],
-        "w_choices": [3, 4],
-        "d_choices": [6, 7, 8, 9],
+        "max": True,
+        "text": "Ein Feuerwerkskörper wird senkrecht nach oben geschossen. Seine Höhe über dem Boden wird näherungsweise beschrieben durch",
+        "fn": "h", "var": "t", "bed": "mit der Zeit $ t $ in Sekunden nach dem Start und der Höhe $ h(t) $ in Metern.",
+        "a": [-5], "d": [2, 2.5, 3, 4], "e": [21, 32, 46, 82], "c_min": 0.5,
+        "frage_stelle": "Bestimme den Zeitpunkt, zu dem der Feuerwerkskörper am höchsten ist.",
+        "frage_wert": "Bestimme die größte Höhe.",
+        "e_stelle": "s", "e_wert": "m",
     },
     {
-        "extremum": "max",
-        "intro": (
-            "Ein Kino kalkuliert den Ticketpreis für den Samstagabend neu. "
-            "Aus früheren Preisaktionen ist der Tagesgewinn bei drei "
-            "verschiedenen Preisen bekannt:"
-        ),
-        "punkte_satz": "Bei einem Ticketpreis von {x1} € beträgt der Tagesgewinn {y1} €, bei {x2} € sind es {y2} € und bei {x3} € ergeben sich {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den Tagesgewinn in Euro",
-        "x_beschreibung": "dem Ticketpreis $p$ in Euro",
-        "frage_xs": "Bestimme den Ticketpreis, bei dem der Tagesgewinn maximal wird.",
-        "frage_ys": "Bestimme den maximalen Tagesgewinn.",
-        "frage_ns": "Bestimme die beiden Ticketpreise, bei denen der Tagesgewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den Tagesgewinn bei einem Ticketpreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Ticketpreis, bei dem der Tagesgewinn ebenfalls {y_text} € beträgt.",
-        "a_choices": [-30, -40],
-        "w_choices": [3, 4],
-        "d_choices": [7, 8, 9, 10],
+        "max": True,
+        "text": "Die Anzahl der Gäste in einem Freibad an einem Sommertag wird näherungsweise beschrieben durch",
+        "fn": "G", "var": "t", "bed": "mit der Uhrzeit $ t $ in Stunden ($ 8 \\le t \\le 20 $) und der Anzahl der Gäste $ G(t) $.",
+        "a": [-12, -15, -20, -10], "d": [14, 14.5, 15, 15.5], "e": [900, 1200, 1500, 1800], "c_min": None,
+        "frage_stelle": "Bestimme die Uhrzeit, zu der die meisten Gäste im Freibad sind.",
+        "frage_wert": "Bestimme die größte Anzahl der Gäste.",
+        "e_stelle": "Uhr", "e_wert": "",
     },
     {
-        "extremum": "max",
-        "intro": (
-            "Ein Freibad untersucht, wie die tägliche Besucherzahl vom "
-            "Eintrittspreis abhängt. Drei Beobachtungen aus den letzten "
-            "Sommern liegen vor:"
-        ),
-        "punkte_satz": "Bei einem Eintrittspreis von {x1} € kommen {y1} Gäste, bei {x2} € sind es {y2} Gäste und bei {x3} € nur noch {y3} Gäste.",
-        "fn": "B",
-        "var": "p",
-        "y_beschreibung": "die tägliche Besucherzahl",
-        "x_beschreibung": "dem Eintrittspreis $p$ in Euro",
-        "frage_xs": "Bestimme den Eintrittspreis, bei dem die Besucherzahl am größten ist.",
-        "frage_ys": "Bestimme die maximale Besucherzahl.",
-        "frage_ns": "Bestimme die beiden Eintrittspreise, bei denen die Besucherzahl auf 0 sinken würde.",
-        "frage_eval": "Bestimme die erwartete Besucherzahl bei einem Eintrittspreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Eintrittspreis, bei dem ebenfalls {y_text} Gäste erwartet werden.",
-        "eval_step": 1,
-        "a_choices": [-20, -25],
-        "w_choices": [3, 4, 5],
-        "d_choices": [5, 6, 7, 8],
+        "max": True,
+        "text": "Eine Wasserrakete startet vom Boden. Ihre Flugbahn wird näherungsweise beschrieben durch",
+        "fn": "h", "var": "x", "bed": "mit der waagerechten Entfernung $ x $ vom Startpunkt in Metern und der Höhe $ h(x) $ in Metern.",
+        "a": [-0.05, -0.1, -0.2, -0.04, -0.08], "d": [10, 15, 20], "e": [8, 10, 16, 20], "c_min": None,
+        "frage_stelle": "Bestimme die waagerechte Entfernung vom Startpunkt, in der die Rakete am höchsten fliegt.",
+        "frage_wert": "Bestimme die größte Flughöhe.",
+        "e_stelle": "m", "e_wert": "m",
     },
     {
-        "extremum": "max",
-        "intro": (
-            "Eine Konzertveranstalterin plant die Ticketpreise für eine "
-            "Hallentour. Die Kalkulation ergibt für drei Preise folgende "
-            "Gewinne pro Abend:"
-        ),
-        "punkte_satz": "Bei einem Ticketpreis von {x1} € liegt der Gewinn bei {y1} €, bei {x2} € bei {y2} € und bei {x3} € bei {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den Gewinn pro Abend in Euro",
-        "x_beschreibung": "dem Ticketpreis $p$ in Euro",
-        "frage_xs": "Bestimme den Ticketpreis, bei dem der Gewinn pro Abend maximal wird.",
-        "frage_ys": "Bestimme den maximalen Gewinn pro Abend.",
-        "frage_ns": "Bestimme die beiden Ticketpreise, bei denen der Gewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den Gewinn pro Abend bei einem Ticketpreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Ticketpreis, bei dem der Gewinn pro Abend ebenfalls {y_text} € beträgt.",
-        "a_choices": [-10, -20],
-        "w_choices": [4, 5],
-        "d_choices": [8, 9, 10, 11, 12],
+        "max": False,
+        "text": "Der Kraftstoffverbrauch eines Autos bei konstanter Geschwindigkeit wird näherungsweise beschrieben durch",
+        "fn": "V", "var": "v", "bed": "mit der Geschwindigkeit $ v $ in km/h und dem Verbrauch $ V(v) $ in Litern je 100 km.",
+        "a": [0.002, 0.001, 0.0025], "d": [60, 70, 80], "e": [4.5, 5, 5.5, 6], "c_min": None,
+        "frage_stelle": "Bestimme die Geschwindigkeit, bei der der Verbrauch am geringsten ist.",
+        "frage_wert": "Bestimme den geringsten Verbrauch.",
+        "e_stelle": "km/h", "e_wert": "l",
     },
     {
-        "extremum": "max",
-        "intro": (
-            "Eine Bäckerei überlegt, welchen Preis sie für ihr Sauerteigbrot "
-            "verlangen soll. Testwochen mit drei verschiedenen Preisen ergaben "
-            "folgende Tagesgewinne:"
-        ),
-        "punkte_satz": "Bei einem Brotpreis von {x1} € beträgt der Tagesgewinn {y1} €, bei {x2} € sind es {y2} € und bei {x3} € ergeben sich {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den Tagesgewinn in Euro",
-        "x_beschreibung": "dem Brotpreis $p$ in Euro",
-        "frage_xs": "Bestimme den Brotpreis, bei dem der Tagesgewinn am größten ist.",
-        "frage_ys": "Bestimme den maximalen Tagesgewinn.",
-        "frage_ns": "Bestimme die beiden Brotpreise, bei denen der Tagesgewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den Tagesgewinn bei einem Brotpreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Brotpreis, bei dem der Tagesgewinn ebenfalls {y_text} € beträgt.",
-        "a_choices": [-15, -25],
-        "w_choices": [3],
-        "d_choices": [4, 5],
+        "max": False,
+        "text": "Die Temperatur an einem Wintermorgen wird näherungsweise beschrieben durch",
+        "fn": "T", "var": "t", "bed": "mit der Zeit $ t $ in Stunden nach Mitternacht ($ 0 \\le t \\le 10 $) und der Temperatur $ T(t) $ in °C.",
+        "a": [0.5, 0.25, 0.4, 0.2], "d": [4, 5, 6], "e": [-6, -4, -3, -2], "c_min": None,
+        "frage_stelle": "Bestimme den Zeitpunkt, zu dem es am kältesten ist.",
+        "frage_wert": "Bestimme die niedrigste Temperatur.",
+        "e_stelle": "h", "e_wert": "°C",
     },
     {
-        "extremum": "max",
-        "intro": (
-            "Ein Obsthof untersucht, wie viele Apfelbäume pro Reihe den "
-            "größten Ernteertrag liefern: Stehen die Bäume zu dicht, nehmen "
-            "sie sich gegenseitig Licht und Wasser. Drei Versuchsreihen ergaben:"
-        ),
-        "punkte_satz": "Mit {x1} Bäumen pro Reihe liegt der Ertrag bei {y1} Kisten, mit {x2} Bäumen bei {y2} Kisten und mit {x3} Bäumen bei {y3} Kisten.",
-        "fn": "E",
-        "var": "x",
-        "y_beschreibung": "den Ernteertrag in Kisten",
-        "x_beschreibung": "der Anzahl $x$ der Bäume pro Reihe",
-        "frage_xs": "Bestimme die Baumanzahl pro Reihe, bei der der Ertrag maximal wird.",
-        "frage_ys": "Bestimme den maximalen Ertrag.",
-        "frage_ns": "Bestimme die beiden Baumanzahlen, bei denen der Ertrag rechnerisch auf 0 Kisten fällt.",
-        "frage_eval": "Bestimme den rechnerischen Ertrag bei {x_text} Bäumen pro Reihe.",
-        "frage_inverse": "Bestimme die weitere Baumanzahl pro Reihe, bei der der Ertrag ebenfalls {y_text} Kisten beträgt.",
-        "eval_step": 1,
-        "a_choices": [-5, -10],
-        "w_choices": [3, 4],
-        "d_choices": [6, 7, 8, 9],
+        "max": False,
+        "text": "Der Wasserstand eines Stausees über ein Jahr wird näherungsweise beschrieben durch",
+        "fn": "W", "var": "t", "bed": "mit der Zeit $ t $ in Monaten seit Jahresbeginn ($ 0 \\le t \\le 12 $) und dem Wasserstand $ W(t) $ in Metern.",
+        "a": [0.2, 0.25, 0.1, 0.4], "d": [7, 7.5, 8, 8.5], "e": [14, 16, 18, 20], "c_min": None,
+        "frage_stelle": "Bestimme den Zeitpunkt, zu dem der Wasserstand am niedrigsten ist.",
+        "frage_wert": "Bestimme den niedrigsten Wasserstand.",
+        "e_stelle": "Monate", "e_wert": "m",
     },
-    {
-        "extremum": "max",
-        "intro": (
-            "Eine Hausverwaltung analysiert, wie die monatlichen Mieteinnahmen "
-            "eines Wohnblocks vom Mietpreis pro Quadratmeter abhängen: Bei zu "
-            "hohen Mieten stehen Wohnungen leer. Drei Auswertungen liegen vor:"
-        ),
-        "punkte_satz": "Bei {x1} € pro Quadratmeter betragen die Einnahmen {y1} €, bei {x2} € sind es {y2} € und bei {x3} € noch {y3} €.",
-        "fn": "M",
-        "var": "p",
-        "y_beschreibung": "die monatlichen Mieteinnahmen in Euro",
-        "x_beschreibung": "dem Mietpreis $p$ in Euro pro Quadratmeter",
-        "frage_xs": "Bestimme den Mietpreis, bei dem die Einnahmen maximal werden.",
-        "frage_ys": "Bestimme die maximalen monatlichen Einnahmen.",
-        "frage_ns": "Bestimme die beiden Mietpreise, bei denen die Einnahmen rechnerisch 0 € betragen.",
-        "frage_eval": "Bestimme die monatlichen Einnahmen bei einem Mietpreis von {x_text} € pro Quadratmeter.",
-        "frage_inverse": "Bestimme den weiteren Mietpreis pro Quadratmeter, bei dem die monatlichen Einnahmen ebenfalls {y_text} € betragen.",
-        "a_choices": [-50],
-        "w_choices": [3, 4],
-        "d_choices": [8, 9, 10, 11, 12],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Ein Gartenbesitzer möchte mit einer festen Zaunlänge eine "
-            "rechteckige Gemüsefläche an einer Mauer abstecken. Für drei "
-            "verschiedene Seitenlängen wurde die eingezäunte Fläche berechnet:"
-        ),
-        "punkte_satz": "Bei einer Seitenlänge von {x1} m ergibt sich eine Fläche von {y1} m², bei {x2} m sind es {y2} m² und bei {x3} m ergeben sich {y3} m².",
-        "fn": "A",
-        "var": "x",
-        "y_beschreibung": "die eingezäunte Fläche in Quadratmetern",
-        "x_beschreibung": "der Seitenlänge $x$ in Metern",
-        "frage_xs": "Bestimme die Seitenlänge, bei der die Fläche maximal wird.",
-        "frage_ys": "Bestimme die maximale Fläche.",
-        "frage_ns": "Bestimme die beiden Seitenlängen, bei denen die Fläche 0 m² beträgt.",
-        "frage_eval": "Bestimme die eingezäunte Fläche bei einer Seitenlänge von {x_text} m.",
-        "frage_inverse": "Bestimme die weitere Seitenlänge, bei der die eingezäunte Fläche ebenfalls {y_text} m² beträgt.",
-        "a_choices": [-1],
-        "w_choices": [5, 6, 7, 8, 9],
-        "d_choices": [],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Ein Foodtruck verkauft mittags ein Wochengericht. Der Betreiber "
-            "hat notiert, wie viele Portionen bei verschiedenen Preisen "
-            "verkauft wurden, und daraus den Tagesgewinn berechnet:"
-        ),
-        "punkte_satz": "Bei einem Preis von {x1} € beträgt der Tagesgewinn {y1} €, bei {x2} € sind es {y2} € und bei {x3} € ergeben sich {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den Tagesgewinn in Euro",
-        "x_beschreibung": "dem Portionspreis $p$ in Euro",
-        "frage_xs": "Bestimme den Portionspreis, bei dem der Tagesgewinn am größten ist.",
-        "frage_ys": "Bestimme den maximalen Tagesgewinn.",
-        "frage_ns": "Bestimme die beiden Portionspreise, bei denen der Tagesgewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den Tagesgewinn bei einem Portionspreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Portionspreis, bei dem der Tagesgewinn ebenfalls {y_text} € beträgt.",
-        "a_choices": [-15, -20],
-        "w_choices": [3, 4],
-        "d_choices": [6, 7, 8, 9],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Eine Theatergruppe plant die Ticketpreise für ihre neue "
-            "Produktion. Aus den letzten Spielzeiten sind die Einnahmen "
-            "pro Vorstellung bei drei Preisen bekannt:"
-        ),
-        "punkte_satz": "Bei einem Ticketpreis von {x1} € lagen die Einnahmen bei {y1} €, bei {x2} € bei {y2} € und bei {x3} € bei {y3} €.",
-        "fn": "E",
-        "var": "p",
-        "y_beschreibung": "die Einnahmen pro Vorstellung in Euro",
-        "x_beschreibung": "dem Ticketpreis $p$ in Euro",
-        "frage_xs": "Bestimme den Ticketpreis, bei dem die Einnahmen maximal werden.",
-        "frage_ys": "Bestimme die maximalen Einnahmen pro Vorstellung.",
-        "frage_ns": "Bestimme die beiden Ticketpreise, bei denen die Einnahmen rechnerisch 0 € betragen.",
-        "frage_eval": "Bestimme die Einnahmen pro Vorstellung bei einem Ticketpreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Ticketpreis, bei dem die Einnahmen pro Vorstellung ebenfalls {y_text} € betragen.",
-        "a_choices": [-25],
-        "w_choices": [3, 4],
-        "d_choices": [6, 7, 8, 9],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Ein Hofladen verkauft im Juni Erdbeerkörbe. Die Betreiberin hat "
-            "in drei Wochen unterschiedliche Preise getestet und jeweils den "
-            "Wochengewinn bestimmt:"
-        ),
-        "punkte_satz": "Bei einem Korbpreis von {x1} € ergab sich ein Wochengewinn von {y1} €, bei {x2} € waren es {y2} € und bei {x3} € noch {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den Wochengewinn in Euro",
-        "x_beschreibung": "dem Korbpreis $p$ in Euro",
-        "frage_xs": "Bestimme den Korbpreis, bei dem der Wochengewinn maximal wird.",
-        "frage_ys": "Bestimme den maximalen Wochengewinn.",
-        "frage_ns": "Bestimme die beiden Korbpreise, bei denen der Wochengewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den Wochengewinn bei einem Korbpreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Korbpreis, bei dem der Wochengewinn ebenfalls {y_text} € beträgt.",
-        "a_choices": [-20, -30],
-        "w_choices": [3],
-        "d_choices": [5, 6, 7],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Ein Fitnessstudio untersucht, wie die Zahl der Neuanmeldungen "
-            "pro Monat vom Monatsbeitrag abhängt. Drei Auswertungen aus "
-            "Aktionsmonaten liegen vor:"
-        ),
-        "punkte_satz": "Bei einem Monatsbeitrag von {x1} € gab es {y1} Neuanmeldungen, bei {x2} € waren es {y2} und bei {x3} € nur {y3}.",
-        "fn": "N",
-        "var": "p",
-        "y_beschreibung": "die Zahl der Neuanmeldungen pro Monat",
-        "x_beschreibung": "dem Monatsbeitrag $p$ in Euro",
-        "frage_xs": "Bestimme den Monatsbeitrag, bei dem die Zahl der Neuanmeldungen maximal wird.",
-        "frage_ys": "Bestimme die maximale Zahl der Neuanmeldungen.",
-        "frage_ns": "Bestimme die beiden Monatsbeiträge, bei denen die Zahl der Neuanmeldungen rechnerisch auf 0 fällt.",
-        "frage_eval": "Bestimme die erwartete Zahl der Neuanmeldungen bei einem Monatsbeitrag von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Monatsbeitrag, bei dem ebenfalls {y_text} Neuanmeldungen erwartet werden.",
-        "eval_step": 1,
-        "a_choices": [-10],
-        "w_choices": [3, 4],
-        "d_choices": [6, 7, 8],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Ein Kleingärtner testet, wie viel Dünger sein Gemüsebeet "
-            "vertragen kann: Zu wenig bringt kaum Wirkung, zu viel schadet "
-            "den Pflanzen. Drei Versuche ergaben folgende Erträge:"
-        ),
-        "punkte_satz": "Mit {x1} kg Dünger liegt der Ertrag bei {y1} kg Gemüse, mit {x2} kg bei {y2} kg und mit {x3} kg bei {y3} kg.",
-        "fn": "E",
-        "var": "x",
-        "y_beschreibung": "den Ernteertrag in Kilogramm",
-        "x_beschreibung": "der Düngermenge $x$ in Kilogramm",
-        "frage_xs": "Bestimme die Düngermenge, bei der der Ertrag maximal wird.",
-        "frage_ys": "Bestimme den maximalen Ertrag.",
-        "frage_ns": "Bestimme die beiden Düngermengen, bei denen der Ertrag rechnerisch auf 0 kg fällt.",
-        "frage_eval": "Bestimme den rechnerischen Ertrag bei einer Düngermenge von {x_text} kg.",
-        "frage_inverse": "Bestimme die weitere Düngermenge, bei der der Ertrag ebenfalls {y_text} kg beträgt.",
-        "a_choices": [-2],
-        "w_choices": [4, 5],
-        "d_choices": [6, 7, 8, 9],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Ein Webshop testet Rabattaktionen: Kleine Rabatte locken kaum "
-            "Kundschaft, sehr große Rabatte drücken den Erlös. Für drei "
-            "Rabattsätze wurde der zusätzliche Tagesumsatz gemessen:"
-        ),
-        "punkte_satz": "Bei {x1} % Rabatt beträgt der zusätzliche Umsatz {y1} €, bei {x2} % sind es {y2} € und bei {x3} % noch {y3} €.",
-        "fn": "U",
-        "var": "r",
-        "y_beschreibung": "den zusätzlichen Tagesumsatz in Euro",
-        "x_beschreibung": "dem Rabattsatz $r$ in Prozent",
-        "frage_xs": "Bestimme den Rabattsatz, bei dem der zusätzliche Umsatz maximal wird.",
-        "frage_ys": "Bestimme den maximalen zusätzlichen Umsatz.",
-        "frage_ns": "Bestimme die beiden Rabattsätze, bei denen der zusätzliche Umsatz 0 € beträgt.",
-        "frage_eval": "Bestimme den zusätzlichen Tagesumsatz bei einem Rabattsatz von {x_text} %.",
-        "frage_inverse": "Bestimme den weiteren Rabattsatz, bei dem der zusätzliche Tagesumsatz ebenfalls {y_text} € beträgt.",
-        "a_choices": [-50],
-        "w_choices": [3, 4],
-        "d_choices": [5, 6, 7, 8],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Auf einem Stadtfest verkauft ein Stand Crêpes. Der Betreiber hat "
-            "an drei Tagen unterschiedliche Preise verlangt und jeweils den "
-            "Tagesgewinn notiert:"
-        ),
-        "punkte_satz": "Bei einem Preis von {x1} € ergab sich ein Tagesgewinn von {y1} €, bei {x2} € waren es {y2} € und bei {x3} € noch {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den Tagesgewinn in Euro",
-        "x_beschreibung": "dem Crêpes-Preis $p$ in Euro",
-        "frage_xs": "Bestimme den Preis, bei dem der Tagesgewinn maximal wird.",
-        "frage_ys": "Bestimme den maximalen Tagesgewinn.",
-        "frage_ns": "Bestimme die beiden Preise, bei denen der Tagesgewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den Tagesgewinn bei einem Crêpes-Preis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Crêpes-Preis, bei dem der Tagesgewinn ebenfalls {y_text} € beträgt.",
-        "a_choices": [-20],
-        "w_choices": [3],
-        "d_choices": [5, 6, 7],
-    },
-    {
-        "extremum": "max",
-        "intro": (
-            "Ein kleiner Verlag kalkuliert den Verkaufspreis eines neuen "
-            "Romans. Die Marktanalyse liefert den erwarteten Monatsgewinn "
-            "für drei Preise:"
-        ),
-        "punkte_satz": "Bei einem Verkaufspreis von {x1} € wird ein Monatsgewinn von {y1} € erwartet, bei {x2} € sind es {y2} € und bei {x3} € noch {y3} €.",
-        "fn": "G",
-        "var": "p",
-        "y_beschreibung": "den erwarteten Monatsgewinn in Euro",
-        "x_beschreibung": "dem Verkaufspreis $p$ in Euro",
-        "frage_xs": "Bestimme den Verkaufspreis, bei dem der Monatsgewinn maximal wird.",
-        "frage_ys": "Bestimme den maximalen Monatsgewinn.",
-        "frage_ns": "Bestimme die beiden Verkaufspreise, bei denen der Monatsgewinn genau 0 € beträgt.",
-        "frage_eval": "Bestimme den erwarteten Monatsgewinn bei einem Verkaufspreis von {x_text} €.",
-        "frage_inverse": "Bestimme den weiteren Verkaufspreis, bei dem der Monatsgewinn ebenfalls {y_text} € beträgt.",
-        "a_choices": [-10, -15],
-        "w_choices": [4, 5],
-        "d_choices": [10, 11, 12, 13, 14],
-    },
-    {
-        "extremum": "min",
-        "intro": (
-            "In einer klaren Winternacht wird die Lufttemperatur an einer "
-            "Wetterstation aufgezeichnet. Zwischen dem Abend und dem nächsten "
-            "Vormittag lässt sich der Verlauf gut quadratisch beschreiben; "
-            "$t$ ist die Zeit in Stunden seit 18 Uhr:"
-        ),
-        "punkte_satz": "Zum Zeitpunkt $t = {x1}$ werden {y1} °C gemessen, zum Zeitpunkt $t = {x2}$ sind es {y2} °C und zum Zeitpunkt $t = {x3}$ wieder {y3} °C.",
-        "fn": "T",
-        "var": "t",
-        "y_beschreibung": "die Temperatur in Grad Celsius",
-        "x_beschreibung": "der Zeit $t$ in Stunden seit 18 Uhr",
-        "frage_xs": "Bestimme den Zeitpunkt, zu dem die Temperatur am niedrigsten ist.",
-        "frage_ys": "Bestimme die tiefste Temperatur.",
-        "frage_ns": "Bestimme die beiden Zeitpunkte, zu denen die Temperatur genau 0 °C beträgt.",
-        "frage_eval": "Bestimme die Temperatur zum Zeitpunkt $t = {x_text}$.",
-        "frage_inverse": "Bestimme den weiteren Zeitpunkt, zu dem die Temperatur ebenfalls {y_text} °C beträgt.",
-        "a_choices": [0.5],
-        "w_choices": [3, 4],
-        "d_choices": [6, 7, 8, 9],
-    },
-    {
-        "extremum": "min",
-        "intro": (
-            "An einem Messpfahl im Wattenmeer wird der Wasserstand relativ "
-            "zum Normalwert erfasst. Rund um die Ebbe lässt sich der Verlauf "
-            "quadratisch modellieren; $t$ ist die Zeit in Stunden seit Messbeginn:"
-        ),
-        "punkte_satz": "Zum Zeitpunkt $t = {x1}$ liegt der Wasserstand bei {y1} cm, zum Zeitpunkt $t = {x2}$ bei {y2} cm und zum Zeitpunkt $t = {x3}$ bei {y3} cm.",
-        "fn": "P",
-        "var": "t",
-        "y_beschreibung": "den Wasserstand relativ zum Normalwert in Zentimetern",
-        "x_beschreibung": "der Zeit $t$ in Stunden seit Messbeginn",
-        "frage_xs": "Bestimme den Zeitpunkt des niedrigsten Wasserstands.",
-        "frage_ys": "Bestimme den niedrigsten Wasserstand.",
-        "frage_ns": "Bestimme die beiden Zeitpunkte, zu denen der Wasserstand genau dem Normalwert entspricht.",
-        "frage_eval": "Bestimme den Wasserstand zum Zeitpunkt $t = {x_text}$.",
-        "frage_inverse": "Bestimme den weiteren Zeitpunkt, zu dem der Wasserstand ebenfalls {y_text} cm beträgt.",
-        "a_choices": [5, 10],
-        "w_choices": [3, 4],
-        "d_choices": [5, 6, 7],
-    },
-    {
-        "extremum": "min",
-        "intro": (
-            "Ein Sportverein wertet seinen Kontostand im Jahresverlauf aus: "
-            "Zu Jahresbeginn und am Jahresende ist das Konto gut gefüllt, in "
-            "der Saisonmitte wird es durch große Ausgaben knapp. Drei "
-            "Kontostände relativ zum Jahresanfangswert liegen vor; $m$ ist der Monat:"
-        ),
-        "punkte_satz": "Im Monat $m = {x1}$ liegt der Kontostand relativ zum Anfangswert bei {y1} €, im Monat $m = {x2}$ bei {y2} € und im Monat $m = {x3}$ wieder bei {y3} €.",
-        "fn": "K",
-        "var": "m",
-        "y_beschreibung": "den Kontostand relativ zum Jahresanfangswert in Euro",
-        "x_beschreibung": "dem Monat $m$",
-        "frage_xs": "Bestimme den Monat, in dem der Kontostand am niedrigsten ist.",
-        "frage_ys": "Bestimme den niedrigsten Kontostand relativ zum Anfangswert.",
-        "frage_ns": "Bestimme die beiden Monate, in denen der Kontostand genau dem Anfangswert entspricht.",
-        "frage_eval": "Bestimme den Kontostand relativ zum Anfangswert im Monat $m = {x_text}$.",
-        "frage_inverse": "Bestimme den weiteren Monat, in dem der Kontostand ebenfalls {y_text} € relativ zum Anfangswert beträgt.",
-        "eval_step": 1,
-        "a_choices": [50],
-        "w_choices": [3, 4],
-        "d_choices": [5, 6, 7, 8],
-    },
-    {
-        "extremum": "min",
-        "intro": (
-            "Eine Straße führt durch eine Unterführung unter einer Bahnlinie "
-            "hindurch. Die Fahrbahnhöhe relativ zum normalen Straßenniveau "
-            "lässt sich quadratisch beschreiben; $x$ ist der Abstand vom "
-            "Beginn der Absenkung:"
-        ),
-        "punkte_satz": "In {x1} m Abstand liegt die Fahrbahnhöhe relativ zum Normalniveau bei {y1} m, in {x2} m Abstand bei {y2} m und in {x3} m Abstand bei {y3} m.",
-        "fn": "h",
-        "var": "x",
-        "y_beschreibung": "die Fahrbahnhöhe relativ zum Normalniveau in Metern",
-        "x_beschreibung": "dem Abstand $x$ vom Beginn der Absenkung in Metern",
-        "frage_xs": "Bestimme den Abstand, in dem die Fahrbahn am tiefsten liegt.",
-        "frage_ys": "Bestimme die niedrigste Fahrbahnhöhe relativ zum Normalniveau.",
-        "frage_ns": "Bestimme die beiden Stellen, an denen die Fahrbahn genau auf Normalniveau liegt.",
-        "frage_eval": "Bestimme die Fahrbahnhöhe relativ zum Normalniveau in {x_text} m Abstand vom Beginn der Absenkung.",
-        "frage_inverse": "Bestimme den weiteren Abstand vom Beginn der Absenkung, in dem die Fahrbahnhöhe ebenfalls {y_text} m relativ zum Normalniveau beträgt.",
-        "a_choices": [0.05],
-        "w_choices": [8, 10],
-        "d_choices": [],
-    },
+]
+
+_EINTRITT = [
+    ("Ein Kino", "Kinokarte", "Besucherinnen und Besucher", "je Vorstellung", "Einnahmen je Vorstellung"),
+    ("Ein Freibad", "Tageskarte", "Gäste", "am Tag", "Tageseinnahmen"),
+    ("Eine Kletterhalle", "Tageskarte", "Gäste", "am Tag", "Tageseinnahmen"),
+    ("Ein Schultheater", "Eintrittskarte", "Zuschauerinnen und Zuschauer", "je Aufführung", "Einnahmen je Aufführung"),
+]
+
+_ZAUN = [
+    ("An einer Hauswand soll ein rechteckiges Gemüsebeet angelegt werden. Die Hauswand bildet eine Seite, für die anderen drei Seiten stehen {L} m Zaun zur Verfügung.", "das Beet"),
+    ("Für Hühner soll an einer Scheunenwand ein rechteckiges Gehege entstehen. Die Wand bildet eine Seite, für die übrigen drei Seiten gibt es {L} m Zaun.", "das Gehege"),
+    ("Am Ufer eines geraden Kanals soll eine rechteckige Liegewiese abgesperrt werden. Das Ufer bildet eine Seite, für die übrigen drei Seiten stehen {L} m Absperrband zur Verfügung.", "die Liegewiese"),
 ]
 
 
@@ -477,115 +121,164 @@ class OptimierungQuadGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-
-        for idx in _scenario_order(rng, count, len(_SZENARIEN)):
-            task = None
-            while task is None:
-                task = self._build(rng, _SZENARIEN[idx])
-            tasks.append(task)
-
+        max_gegeben = zyklus(rng, [i for i, g in enumerate(_GEGEBEN) if g["max"]], count)
+        min_gegeben = zyklus(rng, [i for i, g in enumerate(_GEGEBEN) if not g["max"]], count)
+        zaehler = {"max": 0, "min": 0}
+        # 10 Typen je Durchlauf: 5 max, 5 min
+        typen = zyklus(rng, ["zaun", "eintritt", "gegeben_max", "gegeben_max", "eintritt",
+                             "quadrat", "draht", "gegeben_min", "gegeben_min", "quadrat"], count)
+        used: set = set()
+        for typ in typen:
+            while True:
+                if typ.startswith("gegeben"):
+                    art = typ.split("_")[1]
+                    pool = max_gegeben if art == "max" else min_gegeben
+                    task, key = self._gegeben(rng, _GEGEBEN[pool[zaehler[art]]])
+                else:
+                    task, key = getattr(self, "_" + typ)(rng)
+                if task is not None and key not in used:
+                    used.add(key)
+                    if typ.startswith("gegeben"):
+                        zaehler[typ.split("_")[1]] += 1
+                    tasks.append(task)
+                    break
         return tasks
 
-    def _build(self, rng: random.Random, sz: dict) -> Task | None:
-        is_max = sz["extremum"] == "max"
-        a = rng.choice(sz["a_choices"])
-        w = rng.choice(sz["w_choices"])
-
-        if sz["d_choices"]:
-            d_options = [d for d in sz["d_choices"] if d >= w]
-            if not d_options:
-                return None
-            d = rng.choice(d_options)
+    # -----------------------------------------------------------------
+    def _gegeben(self, rng: random.Random, g: dict):
+        a, d, e = rng.choice(g["a"]), rng.choice(g["d"]), rng.choice(g["e"])
+        _, b, c = spf_to_nf(a, d, e)
+        if not (ist_glatt(b, 4) and ist_glatt(c, 4)):
+            return None, None
+        if g["c_min"] is not None and c < g["c_min"]:
+            return None, None
+        if g["fn"] == "G" and a * (8 - d) ** 2 + e < 50:
+            return None, None
+        if g["fn"] == "h" and g["var"] == "x" and abs(c) > 1e-9:
+            return None, None
+        eq = nf_latex(a, b, c, name=g["fn"], var=g["var"])
+        stelle = num(d)
+        if g["e_stelle"] == "Uhr":
+            stelle_ant = f"{stelle}\u00a0Uhr"
         else:
-            # Nullstelle bei 0 (z. B. Fläche, Unterführung).
-            d = w
-
-        x1_ns = d - w
-        x2_ns = d + w
-
-        def f(x: float) -> float:
-            return a * (x - x1_ns) * (x - x2_ns)
-
-        def clean(v: float) -> bool:
-            return abs(round(v * 100) - v * 100) < 1e-6
-
-        b = -a * (x1_ns + x2_ns)
-        c = a * x1_ns * x2_ns
-        y_s = f(d)
-        if not all(clean(v) for v in (a, b, c, y_s)):
-            return None
-
-        # Drei Beobachtungspunkte zwischen den Nullstellen, nie Scheitel/Nullstellen.
-        pool = [x for x in range(x1_ns + 1, x2_ns) if x != d]
-        if len(pool) < 3:
-            return None
-        px = sorted(rng.sample(pool, 3))
-        py = [f(x) for x in px]
-        if not all(clean(v) for v in py):
-            return None
-        if is_max and not all(v > 0 for v in py):
-            return None
-        if not is_max and not all(v < 0 for v in py):
-            return None
-
-        eval_step = sz.get("eval_step", 0.5)
-        eval_pool = [
-            x1_ns + step * eval_step
-            for step in range(1, round(2 * w / eval_step))
-            if x1_ns + step * eval_step != d
-            and x1_ns + step * eval_step not in px
-            and 2 * d - (x1_ns + step * eval_step) not in px
-        ]
-        if not eval_pool:
-            return None
-        x_eval = rng.choice(eval_pool)
-        y_eval = f(x_eval)
-        x_inverse = 2 * d - x_eval
-
-        einleitung = (
-            sz["intro"]
-            + "\n\n"
-            + sz["punkte_satz"].format(
-                x1=_fmt_dez(px[0]), y1=_fmt_dez(py[0]),
-                x2=_fmt_dez(px[1]), y2=_fmt_dez(py[1]),
-                x3=_fmt_dez(px[2]), y3=_fmt_dez(py[2]),
-            )
-        )
-
-        fn = sz["fn"]
-        var = sz["var"]
-
-        fragen = [
-            (
-                f"Bestimme die Gleichung der Funktion "
-                f"$ {fn}({var}) = a{var}^2 + b{var} + c $, die "
-                f"{sz['y_beschreibung']} in Abhängigkeit von "
-                f"{sz['x_beschreibung']} angibt."
-            ),
-            sz["frage_xs"],
-            sz["frage_ys"],
-            sz["frage_ns"],
-            sz["frage_eval"].format(x_text=_fmt_dez(x_eval)),
-            sz["frage_inverse"].format(y_text=_fmt_dez(y_eval)),
-        ]
-        antworten = [
-            (
-                f"$ {fn}({var})= ${numerical_analysis_calc(float(a))}"
-                f"$ {var}^2+ ${numerical_analysis_calc(float(b))}"
-                f"$ {var}+ ${numerical_analysis_calc(float(c))}"
-            ),
-            f"$ {var} = ${numerical_analysis_calc(float(d))}",
-            numerical_analysis_calc(float(y_s)),
-            (
-                f"$ {var}_1 = ${numerical_analysis_calc(float(x1_ns))}"
-                f"$ \\quad {var}_2 = ${numerical_analysis_calc(float(x2_ns))}"
-            ),
-            numerical_analysis_calc(float(y_eval)),
-            numerical_analysis_calc(float(x_inverse)),
-        ]
-
+            stelle_ant = _einheit(stelle, g["e_stelle"])
         return Task(
-            einleitung=einleitung,
-            fragen=fragen,
-            antworten=antworten,
-        )
+            einleitung=f"{g['text']}{display_eq(eq)}{g['bed']}",
+            fragen=[
+                f"Gib an, ob $ {g['fn']} $ am Scheitelpunkt den größten oder den kleinsten Wert annimmt.",
+                g["frage_stelle"],
+                g["frage_wert"],
+            ],
+            antworten=[
+                mc(_GROESSTER, 0 if g["max"] else 1),
+                stelle_ant,
+                _einheit(num(e), g["e_wert"]),
+            ],
+        ), ("g", g["fn"], g["var"], a, d, e)
+
+    # -----------------------------------------------------------------
+    def _zaun(self, rng: random.Random):
+        text, objekt = rng.choice(_ZAUN)
+        L = rng.choice([16, 20, 24, 30, 36, 40, 50, 60])
+        # x = Länge der beiden Seiten senkrecht zur Wand, A(x) = x(L - 2x)
+        x_opt = L / 4
+        return Task(
+            einleitung=(
+                text.format(L=_z(L))
+                + " Die beiden Seiten, die senkrecht zur Wand stehen, sind jeweils $ x $ Meter lang."
+            ),
+            fragen=[
+                f"Stelle eine Funktion $ A $ auf, die den Flächeninhalt in Quadratmetern in Abhängigkeit von $ x $ angibt. Gib sie in Normalform an.",
+                "Bestimme die Länge $ x $, für die der Flächeninhalt am größten ist.",
+                "Bestimme die Länge der Seite, die parallel zur Wand verläuft.",
+                "Bestimme den größten Flächeninhalt.",
+            ],
+            antworten=[
+                nf_antwort(-2, L, 0, name="A"),
+                _einheit(num(x_opt), "m"),
+                _einheit(num(L - 2 * x_opt), "m"),
+                _einheit(num(x_opt * (L - 2 * x_opt)), "m²"),
+            ],
+        ), ("zaun", L, objekt)
+
+    # -----------------------------------------------------------------
+    def _eintritt(self, rng: random.Random):
+        ort, karte, personen, zeit, einnahmen = rng.choice(_EINTRITT)
+        p0 = rng.choice([6, 8, 10, 12, 15])
+        n0 = rng.choice([150, 200, 240, 300, 400, 500])
+        k = rng.choice([10, 12, 15, 20, 25, 30])
+        # B(p) = n0 - k(p - p0); E(p) = p·B(p) = -k p² + (n0 + k p0) p
+        b = n0 + k * p0
+        p_opt = b / (2 * k)
+        if not ist_glatt(p_opt) or abs(p_opt - p0) < 0.5 or n0 - k * (p_opt - p0) <= 0:
+            return None, None
+        e_max = p_opt * (n0 - k * (p_opt - p0))
+        richtung = "teurer" if p_opt > p0 else "billiger"
+        return Task(
+            einleitung=(
+                f"{ort} verkauft eine {karte} zurzeit für {_z(p0)} € und hat damit {_z(n0)} {personen} {zeit}. "
+                f"Eine Umfrage zeigt: Jeder Euro, um den die {karte} teurer wird, kostet {_z(k)} {personen}; "
+                f"jeder Euro, um den sie billiger wird, bringt ebenso viele dazu."
+            ),
+            fragen=[
+                f"Stelle eine Funktion $ E $ auf, die die {einnahmen} in Euro in Abhängigkeit vom Preis $ p $ der {karte} in Euro angibt. Gib sie in Normalform an.",
+                f"Bestimme den Preis der {karte}, bei dem die {einnahmen} am größten sind.",
+                f"Bestimme die größten {einnahmen}.",
+                f"Gib an, ob die {karte} dafür teurer oder billiger werden muss.",
+            ],
+            antworten=[
+                nf_antwort(-k, b, 0, name="E", var="p"),
+                _einheit(num(p_opt), "€"),
+                _einheit(num(e_max), "€"),
+                mc(["teurer", "billiger"], 0 if richtung == "teurer" else 1),
+            ],
+        ), ("eintritt", p0, n0, k)
+
+    # -----------------------------------------------------------------
+    def _quadrat(self, rng: random.Random):
+        s = rng.choice([4, 6, 8, 10, 12, 20])
+        # A(x) = x² + (s-x)² = 2x² - 2sx + s²
+        return Task(
+            einleitung=(
+                f"Ein Quadrat $ ABCD $ hat die Seitenlänge {_z(s)} cm. Auf jeder Seite wird ein Punkt so gewählt, "
+                f"dass er von der vorherigen Ecke (im Umlauf $ A \\to B \\to C \\to D $) jeweils $ x $ cm entfernt ist. "
+                f"Die vier Punkte bilden ein kleineres, gedrehtes Quadrat. Nach dem Satz des Pythagoras hat es den Flächeninhalt "
+                f"$ A(x) = x^2 + ({fmt(s)}-x)^2 $ (in cm²)."
+            ),
+            fragen=[
+                "Gib $ A(x) $ in Normalform an.",
+                "Bestimme $ x $ so, dass das innere Quadrat den kleinsten Flächeninhalt hat.",
+                "Bestimme den kleinsten Flächeninhalt.",
+                "Gib an, welchen Anteil der Fläche des großen Quadrats das innere Quadrat dann einnimmt.",
+            ],
+            antworten=[
+                nf_antwort(2, -2 * s, s * s, name="A"),
+                _einheit(num(s / 2), "cm"),
+                _einheit(num(s * s / 2), "cm²"),
+                mc(["ein Viertel", "die Hälfte", "drei Viertel"], 1),
+            ],
+        ), ("quadrat", s)
+
+    # -----------------------------------------------------------------
+    def _draht(self, rng: random.Random):
+        L = rng.choice([16, 20, 24, 32, 40, 48, 60, 80])
+        # Stück x und L-x, je zu einem Quadrat: A(x) = (x/4)² + ((L-x)/4)²
+        x_opt = L / 2
+        a_min = 2 * (x_opt / 4) ** 2
+        return Task(
+            einleitung=(
+                f"Ein Draht von {_z(L)} cm Länge wird in zwei Stücke geschnitten. Aus jedem Stück wird ein Quadrat gebogen. "
+                f"Das erste Stück ist $ x $ cm lang. Die beiden Quadrate haben zusammen den Flächeninhalt "
+                f"$$ A(x) = \\left(\\frac{{x}}{{4}}\\right)^2 + \\left(\\frac{{{fmt(L)}-x}}{{4}}\\right)^2 $$ (in cm²)."
+            ),
+            fragen=[
+                "Bestimme die Länge des ersten Stücks, für die der gesamte Flächeninhalt am kleinsten ist.",
+                "Bestimme den kleinsten gesamten Flächeninhalt.",
+                "Bestimme die Seitenlänge der beiden Quadrate in diesem Fall.",
+            ],
+            antworten=[
+                _einheit(num(x_opt), "cm"),
+                _einheit(num(a_min), "cm²"),
+                _einheit(num(x_opt / 4), "cm"),
+            ],
+        ), ("draht", L)

@@ -14,7 +14,7 @@ import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { enhanceSpeechInputs, stopActiveSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { FELD_ERGEBNIS_KLASSEN, renderFreitextFeldMarkup, resetFreitextFeld, setFeldRueckmeldung, setFeldZustand, showFeldLoesung } from "./ui/freitext-feld.js?v=20261212-fy1";
 import { abschlussKnopf, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261215-zahlformat";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261219-qf";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";
 

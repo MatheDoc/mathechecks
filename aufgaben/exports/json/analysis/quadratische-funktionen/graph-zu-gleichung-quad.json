@@ -2,12 +2,80 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=6,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)(x - ${1:NUMERICAL:=7,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)^2 + ${1:NUMERICAL:=-2,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)(x - ${1:NUMERICAL:=6,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              0.5,
+              -4.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)^2 + ${1:NUMERICAL:=-2,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=5,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              0.5,
+              -3.0,
+              2.5
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
     ],
     "visual": {
       "type": "plot",
@@ -18,8 +86,8 @@
           {
             "coefficients": [
               -1.0,
-              12.0,
-              -35.0
+              6.0,
+              -8.0
             ],
             "mode": "lines",
             "name": "f(x)",
@@ -36,12 +104,12 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=-1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)(x - ${1:NUMERICAL:=6,00:0,01}$)$"
     ],
     "visual": {
       "type": "plot",
@@ -51,9 +119,9 @@
         "curves": [
           {
             "coefficients": [
-              1.0,
-              -4.0,
-              3.0
+              -1.0,
+              10.0,
+              -24.0
             ],
             "mode": "lines",
             "name": "f(x)",
@@ -70,110 +138,8 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)^2 + ${1:NUMERICAL:=-1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)(x - ${1:NUMERICAL:=5,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              1.0,
-              -8.0,
-              15.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -0.5,
-              1.0,
-              1.5
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=5,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -0.25,
-              1.5,
-              -1.25
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
       "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
@@ -206,46 +172,12 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=6,00:0,01}$)^2 + ${1:NUMERICAL:=-1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)(x - ${1:NUMERICAL:=7,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              1.0,
-              -12.0,
-              35.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)(x - ${1:NUMERICAL:=1,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)(x - ${1:NUMERICAL:=7,00:0,01}$)$"
     ],
     "visual": {
       "type": "plot",
@@ -256,8 +188,8 @@
           {
             "coefficients": [
               -0.5,
-              -1.0,
-              1.5
+              5.0,
+              -10.5
             ],
             "mode": "lines",
             "name": "f(x)",
@@ -274,12 +206,12 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)^2 + ${1:NUMERICAL:=-2,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=-5,00:0,01}$)(x - ${1:NUMERICAL:=-1,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=6,00:0,01}$)^2 + ${1:NUMERICAL:=-3,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)(x - ${1:NUMERICAL:=7,00:0,01}$)$"
     ],
     "visual": {
       "type": "plot",
@@ -289,9 +221,9 @@
         "curves": [
           {
             "coefficients": [
-              0.5,
               3.0,
-              2.5
+              -36.0,
+              105.0
             ],
             "mode": "lines",
             "name": "f(x)",
@@ -308,178 +240,8 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)^2 + ${1:NUMERICAL:=-2,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)(x - ${1:NUMERICAL:=-1,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              2.0,
-              8.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -0.25,
-              0.5,
-              0.75
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -1.0,
-              4.0,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=4,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -1.0,
-              4.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)(x - ${1:NUMERICAL:=2,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -0.25,
-              0.0,
-              1.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
       "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=6,00:0,01}$)^2 + ${1:NUMERICAL:=-2,00:0,01}",
@@ -512,46 +274,12 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)^2 + ${1:NUMERICAL:=4,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)(x - ${1:NUMERICAL:=6,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -1.0,
-              8.0,
-              -12.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)(x - ${1:NUMERICAL:=2,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)(x - ${1:NUMERICAL:=-1,00:0,01}$)$"
     ],
     "visual": {
       "type": "plot",
@@ -562,75 +290,7 @@
           {
             "coefficients": [
               -2.0,
-              4.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)(x - ${1:NUMERICAL:=6,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              20.0,
-              -48.0
-            ],
-            "mode": "lines",
-            "name": "f(x)",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201
-      }
-    }
-  },
-  {
-    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
-    "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
-    ],
-    "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "quadratic-function",
-        "title": "Graph von f",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              8.0,
+              -8.0,
               -6.0
             ],
             "mode": "lines",
@@ -648,12 +308,182 @@
   {
     "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
     "fragen": [
-      "Scheitelpunktform:",
-      "Faktorisierte Form:"
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)^2 + ${1:NUMERICAL:=4,00:0,01}",
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)(x - ${1:NUMERICAL:=7,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)^2 + ${1:NUMERICAL:=-4,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)(x - ${1:NUMERICAL:=7,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              1.0,
+              -10.0,
+              21.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)^2 + ${1:NUMERICAL:=-3,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              3.0,
+              -18.0,
+              24.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)^2 + ${1:NUMERICAL:=-2,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=-4,00:0,01}$)(x - ${1:NUMERICAL:=0,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              0.5,
+              2.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=-4,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              1.0,
+              -4.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-0,50:0,01}$ (x - ${1:NUMERICAL:=-4,00:0,01}$)(x - ${1:NUMERICAL:=0,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              -0.5,
+              -2.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)(x - ${1:NUMERICAL:=1,00:0,01}$)$"
     ],
     "visual": {
       "type": "plot",
@@ -664,8 +494,178 @@
           {
             "coefficients": [
               -1.0,
-              10.0,
-              -21.0
+              0.0,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=-1,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              1.0,
+              -4.0,
+              3.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)^2 + ${1:NUMERICAL:=3,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)(x - ${1:NUMERICAL:=2,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              -3.0,
+              6.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)^2 + ${1:NUMERICAL:=3,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)(x - ${1:NUMERICAL:=6,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              -3.0,
+              30.0,
+              -72.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=6,00:0,01}$)^2 + ${1:NUMERICAL:=1,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=5,00:0,01}$)(x - ${1:NUMERICAL:=7,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              -1.0,
+              12.0,
+              -35.0
+            ],
+            "mode": "lines",
+            "name": "f(x)",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201
+      }
+    }
+  },
+  {
+    "einleitung": "Bestimme die Gleichung der quadratischen Funktion $ f $ in der angegebenen Form.",
+    "fragen": [
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+      "Gib die Gleichung von $ f $ in faktorisierter Form an."
+    ],
+    "antworten": [
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=-3,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "quadratic-function",
+        "title": "Graph von f",
+        "curves": [
+          {
+            "coefficients": [
+              3.0,
+              -12.0,
+              9.0
             ],
             "mode": "lines",
             "name": "f(x)",

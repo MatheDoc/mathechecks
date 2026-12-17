@@ -1,0 +1,902 @@
+[
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-1,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-2,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=0,25:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)^2 + ${1:NUMERICAL:=-2,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "0,25",
+            "−1",
+            "−1,75",
+            "−2",
+            "−1,75",
+            null,
+            "0,25"
+          ]
+        ],
+        "felder": {
+          "z0s6": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=1{,}5x^2+3x+4 $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=2,50:0,01}",
+      "{1:NUMERICAL:=4,00:0,01}",
+      "{1:NUMERICAL:=16,00:0,01}",
+      "{1:NUMERICAL:=26,50:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            "8,5",
+            null,
+            null,
+            "40"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s4": 2,
+          "z0s5": 3
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-0{,}5(x-1)^2-1 $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-9,00:0,01}",
+      "{1:NUMERICAL:=-5,50:0,01}",
+      "{1:NUMERICAL:=-3,00:0,01}",
+      "{1:NUMERICAL:=-1,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−3",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            null,
+            "−1,5",
+            null,
+            "−1,5"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s3": 2,
+          "z0s5": 3
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $.",
+    "fragen": [
+      "Gib die Nullstellen von $ f $ in aufsteigender Reihenfolge an.",
+      "Bestimme die Gleichung von $ f $ in faktorisierter Form."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL:=-3,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=0,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)(x - ${1:NUMERICAL:=0,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−4",
+          "−3",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−6",
+            "0",
+            "3",
+            "3",
+            "0",
+            "−6",
+            "−15"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=2,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−0,25",
+            null,
+            "1,75",
+            "2",
+            "1,75",
+            "1",
+            "−0,25"
+          ]
+        ],
+        "felder": {
+          "z0s2": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}5x^2+5x $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-4,50:0,01}",
+      "{1:NUMERICAL:=5,50:0,01}",
+      "{1:NUMERICAL:=12,00:0,01}",
+      "{1:NUMERICAL:=28,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "0",
+            null,
+            null,
+            "19,5",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s3": 1,
+          "z0s4": 2,
+          "z0s6": 3
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}5(x-1)^2+1 $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1,50:0,01}",
+      "{1:NUMERICAL:=1,00:0,01}",
+      "{1:NUMERICAL:=1,50:0,01}",
+      "{1:NUMERICAL:=3,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "5,5",
+            "3",
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "felder": {
+          "z0s3": 0,
+          "z0s4": 1,
+          "z0s5": 2,
+          "z0s6": 3
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=3,50:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=3,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=0,50:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=3,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "7,5",
+            "5",
+            "3,5",
+            "3",
+            null,
+            "5",
+            "7,5"
+          ]
+        ],
+        "felder": {
+          "z0s5": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-3,25:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-1,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-0,25:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=-1,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−3,25",
+            "−2",
+            "−1,25",
+            "−1",
+            "−1,25",
+            "−2",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s7": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $.",
+    "fragen": [
+      "Gib die Nullstellen von $ f $ in aufsteigender Reihenfolge an.",
+      "Bestimme die Gleichung von $ f $ in faktorisierter Form."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL:=1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=4,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "20",
+            "8",
+            "0",
+            "−4",
+            "−4",
+            "0",
+            "8"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}25x^2-3 $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-0,75:0,01}",
+      "{1:NUMERICAL:=-3,00:0,01}",
+      "{1:NUMERICAL:=-2,75:0,01}",
+      "{1:NUMERICAL:=-2,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−3",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            "−2",
+            "−2,75",
+            null,
+            null,
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s4": 1,
+          "z0s5": 2,
+          "z0s6": 3
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=5,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=5,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−4",
+            "1",
+            "4",
+            "5",
+            "4",
+            null,
+            "−4"
+          ]
+        ],
+        "felder": {
+          "z0s6": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-0{,}5x^2+4x-5 $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-9,50:0,01}",
+      "{1:NUMERICAL:=-5,00:0,01}",
+      "{1:NUMERICAL:=1,00:0,01}",
+      "{1:NUMERICAL:=3,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            "−1,5",
+            null,
+            "2,5",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s4": 2,
+          "z0s6": 3
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=-3,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=0,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)^2 + ${1:NUMERICAL:=0,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "−27",
+            "−12",
+            null,
+            "0",
+            "−3",
+            "−12",
+            "−27"
+          ]
+        ],
+        "felder": {
+          "z0s3": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $.",
+    "fragen": [
+      "Gib die Nullstellen von $ f $ in aufsteigender Reihenfolge an.",
+      "Bestimme die Gleichung von $ f $ in faktorisierter Form."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL:=1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=4,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "12",
+            "0",
+            "−6",
+            "−6",
+            "0",
+            "12",
+            "30"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=1{,}5x^2+3x $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=-1,50:0,01}",
+      "{1:NUMERICAL:=0,00:0,01}",
+      "{1:NUMERICAL:=4,50:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            null,
+            null,
+            "12",
+            "22,5"
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s3": 2,
+          "z0s4": 3
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=6,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-6,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=3,00:0,01}$ (x - ${1:NUMERICAL:=3,00:0,01}$)^2 + ${1:NUMERICAL:=-6,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "21",
+            "6",
+            "−3",
+            "−6",
+            "−3",
+            null,
+            "21"
+          ]
+        ],
+        "felder": {
+          "z0s6": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $. Ein Funktionswert fehlt.",
+    "fragen": [
+      "",
+      "Gib den Scheitelpunkt des Graphen von $ f $ an.",
+      "Bestimme die Gleichung von $ f $ in Scheitelpunktform."
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=3,25:0,01}",
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=3,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=0,25:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)^2 + ${1:NUMERICAL:=3,00:0,01}"
+    ],
+    "auftrag": "Ergänze den fehlenden Funktionswert mithilfe der Symmetrie.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "5,25",
+            "4",
+            null,
+            "3",
+            "3,25",
+            "4",
+            "5,25"
+          ]
+        ],
+        "felder": {
+          "z0s3": 0
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Die Wertetabelle gehört zu einer quadratischen Funktion $ f $.",
+    "fragen": [
+      "Gib die Nullstellen von $ f $ in aufsteigender Reihenfolge an.",
+      "Bestimme die Gleichung von $ f $ in faktorisierter Form."
+    ],
+    "antworten": [
+      "$ x_1 = ${1:NUMERICAL:=-2,00:0,01}$ \\quad x_2 = ${1:NUMERICAL:=2,00:0,01}",
+      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)(x - ${1:NUMERICAL:=2,00:0,01}$)$"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−3",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            "10",
+            "0",
+            "−6",
+            "−8",
+            "−6",
+            "0",
+            "10"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-0{,}25(x-1)^2+4 $$",
+    "fragen": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "antworten": [
+      "{1:NUMERICAL:=1,75:0,01}",
+      "{1:NUMERICAL:=3,00:0,01}",
+      "{1:NUMERICAL:=4,00:0,01}",
+      "{1:NUMERICAL:=3,00:0,01}"
+    ],
+    "auftrag": "Vervollständige die Wertetabelle.",
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "kopf": [
+          "$ x $",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "zeilen": [
+          [
+            "$ f(x) $",
+            null,
+            null,
+            "3,75",
+            null,
+            "3,75",
+            null
+          ]
+        ],
+        "felder": {
+          "z0s1": 0,
+          "z0s2": 1,
+          "z0s4": 2,
+          "z0s6": 3
+        }
+      }
+    }
+  }
+]

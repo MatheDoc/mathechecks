@@ -126,59 +126,6 @@
       <text>analysis__quadratische-funktionen__07-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=(x-1)^2\). Wie groß ist \(f(4)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(9\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(15\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur \(4^2-1\) gerechnet und die Klammer nicht quadriert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Quadrat nicht ausgeführt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(11\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Fälschlich \(4^2-4-1\) gerechnet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-04</text>
-    </name>
-    <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-4x\). Wie groß ist \(f(-1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
@@ -229,60 +176,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__07-05</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Für welche \(x\) gilt \(x^2=9\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-3\) oder \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Negativen Wert beim Wurzelziehen übersehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-9\) oder \(x=9\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nicht die Wurzel aus \(9\), sondern \(9\) verwendet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=-3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Positiven Wert beim Wurzelziehen übersehen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-06</text>
+      <text>analysis__quadratische-funktionen__07-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für welche \(x\) gilt \((x-2)^2=4\)?</p>]]></text>
@@ -335,166 +229,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__07-07</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Für welche \(x\) gilt \(x(x-5)=0\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=0\) oder \(x=5\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\) oder \(x=-5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors \(x-5\) vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nullstelle des Faktors \(x\) übersehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\) oder \(x=5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Faktor \(x\) fälschlich bei \(x=1\) null gesetzt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-08</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-1\). Für welche \(x\) gilt \(f(x)=0\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-1\) oder \(x=1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Negativen Wert beim Wurzelziehen übersehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-2\) oder \(x=2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Aus \(1\) fälschlich die Wurzel \(2\) gezogen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt keine reelle Lösung.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gleichung \(x^2=1\) fälschlich als nicht lösbar angesehen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-09</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=(x+1)(x-3)\). Für welche \(x\) gilt \(f(x)=0\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-1\) oder \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\) oder \(x=-3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-1\) oder \(x=-3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x-3\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\) oder \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+1\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-10</text>
+      <text>analysis__quadratische-funktionen__07-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-4\). Für welche \(x\) gilt \(f(x)=5\)?</p>]]></text>
@@ -542,6 +277,271 @@
       <text><![CDATA[<p>Nur \(x=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negativen Wert beim Wurzelziehen übersehen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2+1\). Für welche \(x\) gilt \(f(x)=-3\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>für kein \(x\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x=-2\) oder \(x=2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen übersehen, Wurzel aus \(4\) gezogen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x=2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen übersehen und negative Lösung vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x=-4\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\(-3\) und \(1\) falsch verrechnet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-07</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-3\). Wie liegt der Punkt \(P(2\mid 3)\) zum Graphen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>oberhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>auf dem Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe nicht durchgeführt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>unterhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vergleich umgedreht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=2x^2\). Wie liegt der Punkt \(P(-1\mid 2)\) zum Graphen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>auf dem Graphen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>oberhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\((-1)^2\) als \(-1\) gerechnet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>unterhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vergleich ohne Rechnung</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=-x^2+5\). Wie liegt der Punkt \(P(1\mid 2)\) zum Graphen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>unterhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>oberhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vergleich umgedreht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>auf dem Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen von \(-x^2\) übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Wie prüfst du, ob \(P(3\mid 7)\) auf dem Graphen von \(f\) liegt?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f(3)\) berechnen und mit \(7\) vergleichen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(7)\) berechnen und mit \(3\) vergleichen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Koordinaten vertauscht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=0\) lösen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nullstellen statt Punktprobe</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(3\) und \(7\) addieren</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>keine sinnvolle Methode</p>]]></text>
       </feedback>
     </answer>
   </question>

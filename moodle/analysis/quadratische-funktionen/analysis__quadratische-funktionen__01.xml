@@ -20,7 +20,7 @@
       <text>analysis__quadratische-funktionen__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f(x)=2x^2-3\) ist eine Parabel. In welche Richtung ist sie geöffnet?</p>]]></text>
+      <text><![CDATA[<p>Eine Tabelle hat gleiche \(x\)-Schritte, die ersten Differenzen der Funktionswerte sind \(3;\ 5;\ 7;\ 9\). Welcher Zusammenhang liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>nach oben</p>]]></text>
+      <text><![CDATA[<p>quadratisch</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nach unten</p>]]></text>
+      <text><![CDATA[<p>linear</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das positive Vorzeichen von \(a\) wurde als Öffnung nach unten gedeutet</p>]]></text>
+        <text><![CDATA[<p>erste Differenzen nicht konstant, daher linear ausgeschlossen, aber nicht weiter geprüft</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nach rechts</p>]]></text>
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine quadratische Funktion wurde mit einer seitlich geöffneten Parabel verwechselt</p>]]></text>
+        <text><![CDATA[<p>zweite Differenzen (konstant 2) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das hängt vom Vorzeichen von \(c\) ab.</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Öffnungsrichtung wurde fälschlich vom konstanten Term statt von \(a\) abhängig gemacht</p>]]></text>
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__quadratische-funktionen__01-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Graph von \(f(x)=-3x^2+1\) ist eine Parabel. In welche Richtung ist sie geöffnet?</p>]]></text>
+      <text><![CDATA[<p>Eine Tabelle hat gleiche \(x\)-Schritte, die ersten Differenzen der Funktionswerte sind \(4;\ 4;\ 4;\ 4\). Welcher Zusammenhang liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>nach unten</p>]]></text>
+      <text><![CDATA[<p>linear</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nach oben</p>]]></text>
+      <text><![CDATA[<p>quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das negative Vorzeichen von \(a\) wurde als Öffnung nach oben gedeutet</p>]]></text>
+        <text><![CDATA[<p>konstante Differenzen mit konstanten zweiten Differenzen verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nach rechts</p>]]></text>
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine quadratische Funktion wurde mit einer seitlich geöffneten Parabel verwechselt</p>]]></text>
+        <text><![CDATA[<p>Kriterium für linear unbekannt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das hängt vom konstanten Term ab.</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Öffnungsrichtung wurde fälschlich vom konstanten Term statt von \(a\) abhängig gemacht</p>]]></text>
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__quadratische-funktionen__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=(x-2)^2-3\)?</p>]]></text>
+      <text><![CDATA[<p>Die Funktionswerte einer Tabelle mit gleichen \(x\)-Schritten lauten \(1;\ 2;\ 4;\ 8;\ 16\). Welcher Zusammenhang liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(S(2\mid -3)\)</p>]]></text>
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(-2\mid -3)\)</p>]]></text>
+      <text><![CDATA[<p>quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>wachsende Zuwächse vorschnell als quadratisch gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(2\mid 3)\)</p>]]></text>
+      <text><![CDATA[<p>linear</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des Summanden außerhalb der Klammer verändert</p>]]></text>
+        <text><![CDATA[<p>nur die Zunahme gesehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(-3\mid 2)\)</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koordinaten des Scheitels vertauscht</p>]]></text>
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__01-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=-2(x+1)^2+4\)?</p>]]></text>
+      <text><![CDATA[<p>Was ist bei einer quadratischen Funktion mit gleichen \(x\)-Schritten in der Wertetabelle konstant?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(S(-1\mid 4)\)</p>]]></text>
+      <text><![CDATA[<p>die zweiten Differenzen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(1\mid 4)\)</p>]]></text>
+      <text><![CDATA[<p>die ersten Differenzen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>Kriterium für lineare Funktionen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(-1\mid -4)\)</p>]]></text>
+      <text><![CDATA[<p>die Quotienten aufeinanderfolgender Werte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das negative \(a\) wurde fälschlich auf die Scheitelhöhe übertragen</p>]]></text>
+        <text><![CDATA[<p>Kriterium für exponentielles Wachstum</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(S(4\mid -1)\)</p>]]></text>
+      <text><![CDATA[<p>die Funktionswerte</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koordinaten des Scheitels vertauscht</p>]]></text>
+        <text><![CDATA[<p>Zusammenhang nicht verstanden</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x-2)(x+3)\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Funktion ist quadratisch?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=2\) und \(x_2=-3\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=x(4-x)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-2\) und \(x_2=3\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=(x+3)^2-x^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>Quadrat in der Klammer gesehen, \(x^2\) hebt sich aber weg</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=2\) und \(x_2=3\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=2^x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+3\) wurde das Vorzeichen nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>Exponentialfunktion mit Potenz verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-2\) und \(x_2=-3\)</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=3x+9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x-2\) wurde das Vorzeichen nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>lineare Funktion</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__quadratische-funktionen__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=-(x+1)(x-4)\)?</p>]]></text>
+      <text><![CDATA[<p>Welcher Zusammenhang liegt bei \(f(x)=(x+5)^2-x^2\) vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=4\)</p>]]></text>
+      <text><![CDATA[<p>linear</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=1\) und \(x_2=-4\)</p>]]></text>
+      <text><![CDATA[<p>quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>nur das Quadrat gesehen, nicht ausmultipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=-4\)</p>]]></text>
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x-4\) wurde das Vorzeichen nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>Term nicht vereinfacht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=1\) und \(x_2=4\)</p>]]></text>
+      <text><![CDATA[<p>konstant</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+1\) wurde das Vorzeichen nicht umgekehrt</p>]]></text>
+        <text><![CDATA[<p>\(10x\) beim Ausmultiplizieren vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__quadratische-funktionen__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat den Scheitel \(S(1\mid -2)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Wie verändert sich der Flächeninhalt eines Quadrats, wenn die Seitenlänge verdoppelt wird?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=(x-1)^2-2\)</p>]]></text>
+      <text><![CDATA[<p>Er wird vervierfacht.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-(x-1)^2-2\)</p>]]></text>
+      <text><![CDATA[<p>Er wird verdoppelt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negatives \(a\) öffnet die Parabel nach unten</p>]]></text>
+        <text><![CDATA[<p>proportionalen Zusammenhang angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x+1)^2-2\)</p>]]></text>
+      <text><![CDATA[<p>Er wächst um 4 Einheiten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Scheitelstelle in der Klammer verwechselt</p>]]></text>
+        <text><![CDATA[<p>additiv statt multiplikativ gedacht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x-1)^2+2\)</p>]]></text>
+      <text><![CDATA[<p>Er bleibt gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Scheitelhöhe verwechselt</p>]]></text>
+        <text><![CDATA[<p>Zusammenhang nicht erkannt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__01-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach unten geöffnet und hat die Nullstellen \(-2\) und \(2\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Welcher Zusammenhang ist quadratisch?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=-(x+2)(x-2)\)</p>]]></text>
+      <text><![CDATA[<p>Flächeninhalt eines Kreises in Abhängigkeit vom Radius</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x+2)(x-2)\)</p>]]></text>
+      <text><![CDATA[<p>Umfang eines Kreises in Abhängigkeit vom Radius</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positives \(a\) öffnet die Parabel nach oben</p>]]></text>
+        <text><![CDATA[<p>Umfang wächst linear mit dem Radius</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-(x-2)^2\)</p>]]></text>
+      <text><![CDATA[<p>Preis in Abhängigkeit von der Menge bei festem Stückpreis</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die doppelte Nullstelle \(2\) statt der beiden gegebenen Nullstellen verwendet</p>]]></text>
+        <text><![CDATA[<p>proportionaler, also linearer Zusammenhang</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-(x+2)^2\)</p>]]></text>
+      <text><![CDATA[<p>Kontostand bei jährlich 3 % Zinsen in Abhängigkeit von der Zeit</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die doppelte Nullstelle \(-2\) statt der beiden gegebenen Nullstellen verwendet</p>]]></text>
+        <text><![CDATA[<p>exponentielles Wachstum</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__quadratische-funktionen__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine nach oben geöffnete Parabel berührt die \(x\)-Achse im Punkt \((3\mid 0)\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Für \(f(x)=ax^2+bx+c\) gilt \(a=0\). Welche Art von Funktion liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=(x-3)^2\)</p>]]></text>
+      <text><![CDATA[<p>eine lineare Funktion</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-(x-3)^2\)</p>]]></text>
+      <text><![CDATA[<p>eine quadratische Funktion</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negatives \(a\) öffnet die Parabel nach unten</p>]]></text>
+        <text><![CDATA[<p>Bedingung \(a\neq0\) übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x+3)^2\)</p>]]></text>
+      <text><![CDATA[<p>eine Exponentialfunktion</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Berührstelle in der Klammer verwechselt</p>]]></text>
+        <text><![CDATA[<p>Funktionstypen verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=x^2-3\)</p>]]></text>
+      <text><![CDATA[<p>keine Funktion</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Berührstelle wurde als Verschiebung nach unten gedeutet</p>]]></text>
+        <text><![CDATA[<p>Begriff Funktion missverstanden</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__quadratische-funktionen__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat die Nullstellen \(-1\) und \(3\). Welche Gleichung passt?</p>]]></text>
+      <text><![CDATA[<p>Die zweiten Differenzen einer Wertetabelle mit gleichen \(x\)-Schritten sind alle \(0\). Welcher Zusammenhang liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(x)=(x+1)(x-3)\)</p>]]></text>
+      <text><![CDATA[<p>linear</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=-(x+1)(x-3)\)</p>]]></text>
+      <text><![CDATA[<p>quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Negatives \(a\) öffnet die Parabel nach unten</p>]]></text>
+        <text><![CDATA[<p>konstante zweite Differenzen ohne Blick auf den Wert 0 gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x-1)(x+3)\)</p>]]></text>
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beider Nullstellen in den Faktoren verwechselt</p>]]></text>
+        <text><![CDATA[<p>Prüfkriterium falsch angewendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=(x+1)(x+3)\)</p>]]></text>
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor zur Nullstelle \(3\) wurde das Vorzeichen verwechselt</p>]]></text>
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
       </feedback>
     </answer>
   </question>

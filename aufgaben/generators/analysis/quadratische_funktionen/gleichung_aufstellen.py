@@ -1,7 +1,7 @@
-"""Generator 09 – Gleichung aufstellen (quadratisch).
+"""Generator 10 – Gleichung aufstellen (quadratisch).
 
-Varianten: Scheitel+Punkt, 2 NS+Punkt, 3 Punkte.
-Ganzzahlige a, b, c. Kein Matrixverfahren nötig.
+Varianten (reihum): Scheitelpunkt + Punkt, zwei Nullstellen + Punkt, drei Punkte (doppelt gewichtet,
+meist mit einem Punkt auf der y-Achse wie im Abitur). Ergebnis jeweils in Normalform.
 """
 
 from __future__ import annotations
@@ -9,14 +9,22 @@ from __future__ import annotations
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical_analysis_calc
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.quadratische_funktionen.shared import (
-    A_VALUES_INT,
-    display_eq,
+    A_POOL,
+    ff_to_nf,
     fmt,
-    nf_latex,
+    ist_glatt,
+    nf_antwort,
+    spf_to_nf,
+    zyklus,
 )
+
+_FRAGE = "Bestimme die Gleichung von $ f $ in Normalform $ f(x)=ax^2+bx+c $."
+
+
+def _p(name: str, x: float, y: float) -> str:
+    return f"{name}({fmt(x)} \\mid {fmt(y)})"
 
 
 class GleichungAufstellenQuadGenerator(TaskGenerator):
@@ -25,113 +33,67 @@ class GleichungAufstellenQuadGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-
-        variants = ["scheitel_punkt", "zwei_ns_punkt", "drei_punkte"]
-
-        while len(tasks) < count:
-            variant = rng.choice(variants)
-            if variant == "scheitel_punkt":
-                task = self._scheitel_punkt(rng)
-            elif variant == "zwei_ns_punkt":
-                task = self._zwei_ns_punkt(rng)
-            else:
-                task = self._drei_punkte(rng)
-            if task is not None:
-                tasks.append(task)
-
+        used: set = set()
+        for variante in zyklus(rng, ["scheitel", "nullstellen", "drei", "drei"], count):
+            while True:
+                res = getattr(self, "_" + variante)(rng)
+                if res is None:
+                    continue
+                text, (a, b, c) = res
+                if not all(ist_glatt(v) for v in (a, b, c)) or (a, b, c) in used:
+                    continue
+                used.add((a, b, c))
+                tasks.append(Task(
+                    einleitung=text,
+                    fragen=[_FRAGE],
+                    antworten=[nf_antwort(a, b, c)],
+                ))
+                break
         return tasks
 
-    def _scheitel_punkt(self, rng: random.Random) -> Task:
-        """Scheitel S(d|e) und ein weiterer Punkt gegeben → NF."""
-        a = rng.choice(A_VALUES_INT)
-        d = rng.randint(-4, 4)
-        e = rng.randint(-6, 6)
-
-        # Weiterer Punkt: x ≠ d
-        px = d + rng.choice([-3, -2, -1, 1, 2, 3])
+    def _scheitel(self, rng: random.Random):
+        a = rng.choice(A_POOL)
+        d = float(rng.randint(-5, 5))
+        e = float(rng.randint(-8, 8))
+        px = d + rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
         py = a * (px - d) ** 2 + e
-
-        # NF berechnen
-        b_nf = -2 * a * d
-        c_nf = a * d**2 + e
-
-        return Task(
-            einleitung=(
-                f"Die Parabel $ f $ hat den Scheitel $ S({fmt(d)} \\mid {fmt(e)}) $ "
-                f"und geht durch den Punkt $ P({fmt(px)} \\mid {fmt(py)}) $.\n\n"
-                f"Bestimme die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
-            ),
-            fragen=["Normalform"],
-            antworten=[
-                f"$ f(x)= ${numerical_analysis_calc(a)}$ x^2+ ${numerical_analysis_calc(b_nf)}$ x+ ${numerical_analysis_calc(c_nf)}",
-            ],
-        )
-
-    def _zwei_ns_punkt(self, rng: random.Random) -> Task:
-        """2 Nullstellen und ein weiterer Punkt → NF."""
-        x1 = rng.randint(-5, 5)
-        x2 = rng.randint(-5, 5)
-        while x1 == x2:
-            x2 = rng.randint(-5, 5)
-
-        # Weiterer Punkt: weder x1 noch x2
-        px = rng.randint(-6, 6)
-        while px == x1 or px == x2:
-            px = rng.randint(-6, 6)
-
-        # a so bestimmen, dass ganzzahlig
-        denom = (px - x1) * (px - x2)
-        if denom == 0:
+        if not ist_glatt(py) or abs(py) > 80:
             return None
-        # py = a · (px-x1)(px-x2) → wähle a ganzzahlig
-        a = rng.choice(A_VALUES_INT)
-        py = a * denom
-
-        b = -a * (x1 + x2)
-        c = a * x1 * x2
-
-        x_lo, x_hi = sorted([x1, x2])
-
-        return Task(
-            einleitung=(
-                f"Die Parabel $ f $ hat die Nullstellen "
-                f"$ x_1 = {fmt(x_lo)} $ und $ x_2 = {fmt(x_hi)} $ "
-                f"und geht durch den Punkt $ P({fmt(px)} \\mid {fmt(py)}) $.\n\n"
-                f"Bestimme die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
-            ),
-            fragen=["Normalform"],
-            antworten=[
-                f"$ f(x)= ${numerical_analysis_calc(float(a))}$ x^2+ ${numerical_analysis_calc(float(b))}$ x+ ${numerical_analysis_calc(float(c))}",
-            ],
+        text = (
+            f"Der Graph der quadratischen Funktion $ f $ hat den Scheitelpunkt "
+            f"$ {_p('S', d, e)} $ und verläuft durch den Punkt $ {_p('P', px, py)} $."
         )
+        return text, spf_to_nf(a, d, e)
 
-    def _drei_punkte(self, rng: random.Random) -> Task | None:
-        """3 Punkte → NF. Einfache ganzzahlige Koeffizienten."""
-        a = rng.choice(A_VALUES_INT)
-        b = rng.randint(-4, 4)
-        c = rng.randint(-6, 6)
-
-        # 3 verschiedene x-Werte (klein)
-        x_vals = rng.sample(range(-4, 5), 3)
-        x_vals.sort()
-        points = [(x, a * x**2 + b * x + c) for x in x_vals]
-
-        # Prüfe ob y-Werte nicht zu groß
-        if any(abs(y) > 40 for _, y in points):
+    def _nullstellen(self, rng: random.Random):
+        a = rng.choice(A_POOL)
+        x1 = float(rng.randint(-6, 4))
+        x2 = x1 + rng.randint(1, 7)
+        if rng.random() < 0.25:
+            x2 += 0.5
+        px = float(rng.choice([v for v in range(-7, 8) if v not in (x1, x2)]))
+        py = a * (px - x1) * (px - x2)
+        if not ist_glatt(py) or abs(py) > 80:
             return None
-
-        p1, p2, p3 = points
-
-        return Task(
-            einleitung=(
-                f"Die Parabel $ f $ geht durch die Punkte "
-                f"$ A({fmt(p1[0])} \\mid {fmt(p1[1])}) $, "
-                f"$ B({fmt(p2[0])} \\mid {fmt(p2[1])}) $ und "
-                f"$ C({fmt(p3[0])} \\mid {fmt(p3[1])}) $.\n\n"
-                f"Bestimme die Gleichung in Normalform $ f(x)=ax^2+bx+c $."
-            ),
-            fragen=["Normalform"],
-            antworten=[
-                f"$ f(x)= ${numerical_analysis_calc(float(a))}$ x^2+ ${numerical_analysis_calc(float(b))}$ x+ ${numerical_analysis_calc(float(c))}",
-            ],
+        text = (
+            f"Die quadratische Funktion $ f $ hat die Nullstellen $ x_1 = {fmt(x1)} $ "
+            f"und $ x_2 = {fmt(x2)} $. Ihr Graph verläuft durch den Punkt $ {_p('P', px, py)} $."
         )
+        return text, ff_to_nf(a, x1, x2)
+
+    def _drei(self, rng: random.Random):
+        a = rng.choice([-3, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 3])
+        b = float(rng.randint(-6, 6))
+        c = float(rng.randint(-8, 10))
+        if rng.random() < 0.7:
+            xs = sorted([0.0] + [float(v) for v in rng.sample([-4, -3, -2, -1, 1, 2, 3, 4, 5], 2)])
+        else:
+            xs = sorted(float(v) for v in rng.sample([-4, -3, -2, -1, 1, 2, 3, 4, 5], 3))
+        pts = [(x, a * x * x + b * x + c) for x in xs]
+        if any(abs(y) > 80 for _, y in pts):
+            return None
+        text = (
+            "Der Graph der quadratischen Funktion $ f $ verläuft durch die Punkte "
+            f"$ {_p('A', *pts[0])} $, $ {_p('B', *pts[1])} $ und $ {_p('C', *pts[2])} $."
+        )
+        return text, (a, b, c)

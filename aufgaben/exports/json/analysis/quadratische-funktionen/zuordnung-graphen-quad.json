@@ -8,10 +8,10 @@
       "Graph d gehört zu …"
     ],
     "antworten": [
-      "{1:MC:~=$ f(x)=-(x-1)x $~$ f(x)=2(x-2,5)^2-4,5 $~$ f(x)=x^2-4x+3 $~$ f(x)=x^2+x-6 $}",
-      "{1:MC:~$ f(x)=-(x-1)x $~=$ f(x)=2(x-2,5)^2-4,5 $~$ f(x)=x^2-4x+3 $~$ f(x)=x^2+x-6 $}",
-      "{1:MC:~$ f(x)=-(x-1)x $~$ f(x)=2(x-2,5)^2-4,5 $~=$ f(x)=x^2-4x+3 $~$ f(x)=x^2+x-6 $}",
-      "{1:MC:~$ f(x)=-(x-1)x $~$ f(x)=2(x-2,5)^2-4,5 $~$ f(x)=x^2-4x+3 $~=$ f(x)=x^2+x-6 $}"
+      "{1:MC:~$ f(x)=0,5x^2-0,5x-1 $~$ f(x)=-0,5x^2-0,5x+3 $~$ f(x)=0,5(x-2,5)^2-1,125 $~=$ f(x)=-1,5(x-1)x $}",
+      "{1:MC:~$ f(x)=0,5x^2-0,5x-1 $~$ f(x)=-0,5x^2-0,5x+3 $~=$ f(x)=0,5(x-2,5)^2-1,125 $~$ f(x)=-1,5(x-1)x $}",
+      "{1:MC:~$ f(x)=0,5x^2-0,5x-1 $~=$ f(x)=-0,5x^2-0,5x+3 $~$ f(x)=0,5(x-2,5)^2-1,125 $~$ f(x)=-1,5(x-1)x $}",
+      "{1:MC:~=$ f(x)=0,5x^2-0,5x-1 $~$ f(x)=-0,5x^2-0,5x+3 $~$ f(x)=0,5(x-2,5)^2-1,125 $~$ f(x)=-1,5(x-1)x $}"
     ],
     "visual": {
       "type": "plot",
@@ -20,8 +20,8 @@
         "curves": [
           {
             "coefficients": [
-              -1.0,
-              1.0,
+              -1.5,
+              1.5,
               0.0
             ],
             "mode": "lines",
@@ -33,9 +33,9 @@
           },
           {
             "coefficients": [
-              2.0,
-              -10.0,
-              8.0
+              0.5,
+              -2.5,
+              2.0
             ],
             "mode": "lines",
             "name": "b",
@@ -46,8 +46,8 @@
           },
           {
             "coefficients": [
-              1.0,
-              -4.0,
+              -0.5,
+              -0.5,
               3.0
             ],
             "mode": "lines",
@@ -59,9 +59,9 @@
           },
           {
             "coefficients": [
-              1.0,
-              1.0,
-              -6.0
+              0.5,
+              -0.5,
+              -1.0
             ],
             "mode": "lines",
             "name": "d",
@@ -100,10 +100,10 @@
       "Graph d gehört zu …"
     ],
     "antworten": [
-      "{1:MC:~$ f(x)=-x(x+2) $~$ f(x)=-2x^2-12x-16 $~$ f(x)=x^2+x-2 $~=$ f(x)=-2(x-2)^2+2 $}",
-      "{1:MC:~$ f(x)=-x(x+2) $~$ f(x)=-2x^2-12x-16 $~=$ f(x)=x^2+x-2 $~$ f(x)=-2(x-2)^2+2 $}",
-      "{1:MC:~=$ f(x)=-x(x+2) $~$ f(x)=-2x^2-12x-16 $~$ f(x)=x^2+x-2 $~$ f(x)=-2(x-2)^2+2 $}",
-      "{1:MC:~$ f(x)=-x(x+2) $~=$ f(x)=-2x^2-12x-16 $~$ f(x)=x^2+x-2 $~$ f(x)=-2(x-2)^2+2 $}"
+      "{1:MC:~$ f(x)=0,25x^2-0,25 $~=$ f(x)=x^2+x-2 $~$ f(x)=-0,5(x+0,5)^2+6,125 $~$ f(x)=-3(x+1)(x+3) $}",
+      "{1:MC:~=$ f(x)=0,25x^2-0,25 $~$ f(x)=x^2+x-2 $~$ f(x)=-0,5(x+0,5)^2+6,125 $~$ f(x)=-3(x+1)(x+3) $}",
+      "{1:MC:~$ f(x)=0,25x^2-0,25 $~$ f(x)=x^2+x-2 $~$ f(x)=-0,5(x+0,5)^2+6,125 $~=$ f(x)=-3(x+1)(x+3) $}",
+      "{1:MC:~$ f(x)=0,25x^2-0,25 $~$ f(x)=x^2+x-2 $~=$ f(x)=-0,5(x+0,5)^2+6,125 $~$ f(x)=-3(x+1)(x+3) $}"
     ],
     "visual": {
       "type": "plot",
@@ -112,9 +112,9 @@
         "curves": [
           {
             "coefficients": [
-              -2.0,
-              8.0,
-              -6.0
+              1.0,
+              1.0,
+              -2.0
             ],
             "mode": "lines",
             "name": "a",
@@ -125,9 +125,193 @@
           },
           {
             "coefficients": [
+              0.25,
+              0.0,
+              -0.25
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -3.0,
+              -12.0,
+              -9.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.5,
+              -0.5,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=-(x-1)x $~$ f(x)=0,5x^2+x $~=$ f(x)=-3(x+2,5)^2+0,75 $~$ f(x)=0,25x^2-x+0,75 $}",
+      "{1:MC:~$ f(x)=-(x-1)x $~=$ f(x)=0,5x^2+x $~$ f(x)=-3(x+2,5)^2+0,75 $~$ f(x)=0,25x^2-x+0,75 $}",
+      "{1:MC:~$ f(x)=-(x-1)x $~$ f(x)=0,5x^2+x $~$ f(x)=-3(x+2,5)^2+0,75 $~=$ f(x)=0,25x^2-x+0,75 $}",
+      "{1:MC:~=$ f(x)=-(x-1)x $~$ f(x)=0,5x^2+x $~$ f(x)=-3(x+2,5)^2+0,75 $~$ f(x)=0,25x^2-x+0,75 $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              -3.0,
+              -15.0,
+              -18.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.5,
               1.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.25,
+              -1.0,
+              0.75
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -1.0,
               1.0,
-              -2.0
+              0.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=1,5x^2+1,5x $~=$ f(x)=(x+1)^2-4 $~$ f(x)=-x^2+4x $~$ f(x)=-3(x-1)(x+1) $}",
+      "{1:MC:~=$ f(x)=1,5x^2+1,5x $~$ f(x)=(x+1)^2-4 $~$ f(x)=-x^2+4x $~$ f(x)=-3(x-1)(x+1) $}",
+      "{1:MC:~$ f(x)=1,5x^2+1,5x $~$ f(x)=(x+1)^2-4 $~=$ f(x)=-x^2+4x $~$ f(x)=-3(x-1)(x+1) $}",
+      "{1:MC:~$ f(x)=1,5x^2+1,5x $~$ f(x)=(x+1)^2-4 $~$ f(x)=-x^2+4x $~=$ f(x)=-3(x-1)(x+1) $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              1.0,
+              2.0,
+              -3.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.5,
+              1.5,
+              0.0
             ],
             "mode": "lines",
             "name": "b",
@@ -139,7 +323,7 @@
           {
             "coefficients": [
               -1.0,
-              -2.0,
+              4.0,
               0.0
             ],
             "mode": "lines",
@@ -151,9 +335,9 @@
           },
           {
             "coefficients": [
-              -2.0,
-              -12.0,
-              -16.0
+              -3.0,
+              0.0,
+              3.0
             ],
             "mode": "lines",
             "name": "d",
@@ -192,10 +376,10 @@
       "Graph d gehört zu …"
     ],
     "antworten": [
-      "{1:MC:~$ f(x)=-(x-1)x $~$ f(x)=x^2-5x+4 $~=$ f(x)=x^2+3x-4 $~$ f(x)=-2(x+2,5)^2+0,5 $}",
-      "{1:MC:~$ f(x)=-(x-1)x $~=$ f(x)=x^2-5x+4 $~$ f(x)=x^2+3x-4 $~$ f(x)=-2(x+2,5)^2+0,5 $}",
-      "{1:MC:~$ f(x)=-(x-1)x $~$ f(x)=x^2-5x+4 $~$ f(x)=x^2+3x-4 $~=$ f(x)=-2(x+2,5)^2+0,5 $}",
-      "{1:MC:~=$ f(x)=-(x-1)x $~$ f(x)=x^2-5x+4 $~$ f(x)=x^2+3x-4 $~$ f(x)=-2(x+2,5)^2+0,5 $}"
+      "{1:MC:~$ f(x)=0,5(x-1)^2-2 $~$ f(x)=-x^2+x+6 $~=$ f(x)=-0,25x^2-1,5x-2 $~$ f(x)=0,5(x+3)(x-1) $}",
+      "{1:MC:~$ f(x)=0,5(x-1)^2-2 $~$ f(x)=-x^2+x+6 $~$ f(x)=-0,25x^2-1,5x-2 $~=$ f(x)=0,5(x+3)(x-1) $}",
+      "{1:MC:~=$ f(x)=0,5(x-1)^2-2 $~$ f(x)=-x^2+x+6 $~$ f(x)=-0,25x^2-1,5x-2 $~$ f(x)=0,5(x+3)(x-1) $}",
+      "{1:MC:~$ f(x)=0,5(x-1)^2-2 $~=$ f(x)=-x^2+x+6 $~$ f(x)=-0,25x^2-1,5x-2 $~$ f(x)=0,5(x+3)(x-1) $}"
     ],
     "visual": {
       "type": "plot",
@@ -204,9 +388,9 @@
         "curves": [
           {
             "coefficients": [
-              1.0,
-              3.0,
-              -4.0
+              -0.25,
+              -1.5,
+              -2.0
             ],
             "mode": "lines",
             "name": "a",
@@ -217,37 +401,129 @@
           },
           {
             "coefficients": [
+              0.5,
               1.0,
-              -5.0,
+              -1.5
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.5,
+              -1.0,
+              -1.5
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -1.0,
+              1.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~=$ f(x)=x^2-x-6 $~$ f(x)=-0,25(x-3)(x-1) $~$ f(x)=(x+2,5)^2-2,25 $~$ f(x)=0,5x^2+0,5x-3 $}",
+      "{1:MC:~$ f(x)=x^2-x-6 $~=$ f(x)=-0,25(x-3)(x-1) $~$ f(x)=(x+2,5)^2-2,25 $~$ f(x)=0,5x^2+0,5x-3 $}",
+      "{1:MC:~$ f(x)=x^2-x-6 $~$ f(x)=-0,25(x-3)(x-1) $~$ f(x)=(x+2,5)^2-2,25 $~=$ f(x)=0,5x^2+0,5x-3 $}",
+      "{1:MC:~$ f(x)=x^2-x-6 $~$ f(x)=-0,25(x-3)(x-1) $~=$ f(x)=(x+2,5)^2-2,25 $~$ f(x)=0,5x^2+0,5x-3 $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              1.0,
+              -1.0,
+              -6.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.25,
+              1.0,
+              -0.75
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.5,
+              0.5,
+              -3.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.0,
+              5.0,
               4.0
             ],
             "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              -10.0,
-              -12.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              1.0,
-              0.0
-            ],
-            "mode": "lines",
             "name": "d",
             "line": {
               "color": "#d62728",
@@ -284,10 +560,10 @@
       "Graph d gehört zu …"
     ],
     "antworten": [
-      "{1:MC:~$ f(x)=x^2-3x-4 $~$ f(x)=2(x-1)(x-3) $~$ f(x)=-2x^2+2 $~=$ f(x)=(x+2)^2-1 $}",
-      "{1:MC:~=$ f(x)=x^2-3x-4 $~$ f(x)=2(x-1)(x-3) $~$ f(x)=-2x^2+2 $~$ f(x)=(x+2)^2-1 $}",
-      "{1:MC:~$ f(x)=x^2-3x-4 $~$ f(x)=2(x-1)(x-3) $~=$ f(x)=-2x^2+2 $~$ f(x)=(x+2)^2-1 $}",
-      "{1:MC:~$ f(x)=x^2-3x-4 $~=$ f(x)=2(x-1)(x-3) $~$ f(x)=-2x^2+2 $~$ f(x)=(x+2)^2-1 $}"
+      "{1:MC:~=$ f(x)=1,5(x+3)(x+1) $~$ f(x)=0,5x^2-4,5 $~$ f(x)=3x^2-9x $~$ f(x)=2x^2-6x $}",
+      "{1:MC:~$ f(x)=1,5(x+3)(x+1) $~$ f(x)=0,5x^2-4,5 $~=$ f(x)=3x^2-9x $~$ f(x)=2x^2-6x $}",
+      "{1:MC:~$ f(x)=1,5(x+3)(x+1) $~$ f(x)=0,5x^2-4,5 $~$ f(x)=3x^2-9x $~=$ f(x)=2x^2-6x $}",
+      "{1:MC:~$ f(x)=1,5(x+3)(x+1) $~=$ f(x)=0,5x^2-4,5 $~$ f(x)=3x^2-9x $~$ f(x)=2x^2-6x $}"
     ],
     "visual": {
       "type": "plot",
@@ -296,285 +572,9 @@
         "curves": [
           {
             "coefficients": [
-              1.0,
-              4.0,
-              3.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -3.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              0.0,
-              2.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              -8.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=-x^2+5x-6 $~$ f(x)=2x^2+2x-4 $~=$ f(x)=-(x-0,5)^2+6,25 $~$ f(x)=2(x-1)(x-3) $}",
-      "{1:MC:~=$ f(x)=-x^2+5x-6 $~$ f(x)=2x^2+2x-4 $~$ f(x)=-(x-0,5)^2+6,25 $~$ f(x)=2(x-1)(x-3) $}",
-      "{1:MC:~$ f(x)=-x^2+5x-6 $~=$ f(x)=2x^2+2x-4 $~$ f(x)=-(x-0,5)^2+6,25 $~$ f(x)=2(x-1)(x-3) $}",
-      "{1:MC:~$ f(x)=-x^2+5x-6 $~$ f(x)=2x^2+2x-4 $~$ f(x)=-(x-0,5)^2+6,25 $~=$ f(x)=2(x-1)(x-3) $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -1.0,
-              1.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              5.0,
-              -6.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              2.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              -8.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~=$ f(x)=-2(x-1)^2+2 $~$ f(x)=x^2+x-2 $~$ f(x)=-x(x+3) $~$ f(x)=x^2+7x+12 $}",
-      "{1:MC:~$ f(x)=-2(x-1)^2+2 $~$ f(x)=x^2+x-2 $~=$ f(x)=-x(x+3) $~$ f(x)=x^2+7x+12 $}",
-      "{1:MC:~$ f(x)=-2(x-1)^2+2 $~$ f(x)=x^2+x-2 $~$ f(x)=-x(x+3) $~=$ f(x)=x^2+7x+12 $}",
-      "{1:MC:~$ f(x)=-2(x-1)^2+2 $~=$ f(x)=x^2+x-2 $~$ f(x)=-x(x+3) $~$ f(x)=x^2+7x+12 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              4.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              -3.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              7.0,
-              12.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              1.0,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=(x+1)(x-2) $~$ f(x)=2x^2-2x-4 $~=$ f(x)=2x^2+6x $~$ f(x)=-(x-0,5)^2+2,25 $}",
-      "{1:MC:~$ f(x)=(x+1)(x-2) $~$ f(x)=2x^2-2x-4 $~$ f(x)=2x^2+6x $~=$ f(x)=-(x-0,5)^2+2,25 $}",
-      "{1:MC:~$ f(x)=(x+1)(x-2) $~=$ f(x)=2x^2-2x-4 $~$ f(x)=2x^2+6x $~$ f(x)=-(x-0,5)^2+2,25 $}",
-      "{1:MC:~=$ f(x)=(x+1)(x-2) $~$ f(x)=2x^2-2x-4 $~$ f(x)=2x^2+6x $~$ f(x)=-(x-0,5)^2+2,25 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              2.0,
+              1.5,
               6.0,
-              0.0
+              4.5
             ],
             "mode": "lines",
             "name": "a",
@@ -585,9 +585,9 @@
           },
           {
             "coefficients": [
-              -1.0,
-              1.0,
-              2.0
+              3.0,
+              -9.0,
+              0.0
             ],
             "mode": "lines",
             "name": "b",
@@ -599,8 +599,8 @@
           {
             "coefficients": [
               2.0,
-              -2.0,
-              -4.0
+              -6.0,
+              0.0
             ],
             "mode": "lines",
             "name": "c",
@@ -611,9 +611,9 @@
           },
           {
             "coefficients": [
-              1.0,
-              -1.0,
-              -2.0
+              0.5,
+              0.0,
+              -4.5
             ],
             "mode": "lines",
             "name": "d",
@@ -652,10 +652,10 @@
       "Graph d gehört zu …"
     ],
     "antworten": [
-      "{1:MC:~=$ f(x)=-x^2+x $~$ f(x)=2(x+4)(x+2) $~$ f(x)=(x-1)^2-4 $~$ f(x)=-x^2-6x-8 $}",
-      "{1:MC:~$ f(x)=-x^2+x $~$ f(x)=2(x+4)(x+2) $~$ f(x)=(x-1)^2-4 $~=$ f(x)=-x^2-6x-8 $}",
-      "{1:MC:~$ f(x)=-x^2+x $~$ f(x)=2(x+4)(x+2) $~=$ f(x)=(x-1)^2-4 $~$ f(x)=-x^2-6x-8 $}",
-      "{1:MC:~$ f(x)=-x^2+x $~=$ f(x)=2(x+4)(x+2) $~$ f(x)=(x-1)^2-4 $~$ f(x)=-x^2-6x-8 $}"
+      "{1:MC:~$ f(x)=-0,25x^2+0,5x+2 $~=$ f(x)=2(x+2)^2-2 $~$ f(x)=1,5x^2-7,5x+6 $~$ f(x)=x(x-1) $}",
+      "{1:MC:~$ f(x)=-0,25x^2+0,5x+2 $~$ f(x)=2(x+2)^2-2 $~=$ f(x)=1,5x^2-7,5x+6 $~$ f(x)=x(x-1) $}",
+      "{1:MC:~=$ f(x)=-0,25x^2+0,5x+2 $~$ f(x)=2(x+2)^2-2 $~$ f(x)=1,5x^2-7,5x+6 $~$ f(x)=x(x-1) $}",
+      "{1:MC:~$ f(x)=-0,25x^2+0,5x+2 $~$ f(x)=2(x+2)^2-2 $~$ f(x)=1,5x^2-7,5x+6 $~=$ f(x)=x(x-1) $}"
     ],
     "visual": {
       "type": "plot",
@@ -664,9 +664,101 @@
         "curves": [
           {
             "coefficients": [
-              -1.0,
+              2.0,
+              8.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.5,
+              -7.5,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.25,
+              0.5,
+              2.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
               1.0,
+              -1.0,
               0.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=2(x+3)^2-2 $~=$ f(x)=0,5(x+1)(x-2) $~$ f(x)=-x^2+1 $~$ f(x)=0,5x^2+2,5x+3 $}",
+      "{1:MC:~$ f(x)=2(x+3)^2-2 $~$ f(x)=0,5(x+1)(x-2) $~=$ f(x)=-x^2+1 $~$ f(x)=0,5x^2+2,5x+3 $}",
+      "{1:MC:~$ f(x)=2(x+3)^2-2 $~$ f(x)=0,5(x+1)(x-2) $~$ f(x)=-x^2+1 $~=$ f(x)=0,5x^2+2,5x+3 $}",
+      "{1:MC:~=$ f(x)=2(x+3)^2-2 $~$ f(x)=0,5(x+1)(x-2) $~$ f(x)=-x^2+1 $~$ f(x)=0,5x^2+2,5x+3 $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              0.5,
+              -0.5,
+              -1.0
             ],
             "mode": "lines",
             "name": "a",
@@ -678,8 +770,8 @@
           {
             "coefficients": [
               -1.0,
-              -6.0,
-              -8.0
+              0.0,
+              1.0
             ],
             "mode": "lines",
             "name": "b",
@@ -690,9 +782,9 @@
           },
           {
             "coefficients": [
-              1.0,
-              -2.0,
-              -3.0
+              0.5,
+              2.5,
+              3.0
             ],
             "mode": "lines",
             "name": "c",
@@ -744,10 +836,10 @@
       "Graph d gehört zu …"
     ],
     "antworten": [
-      "{1:MC:~$ f(x)=-2(x-2)^2+2 $~=$ f(x)=-(x-3)(x+1) $~$ f(x)=2x^2+2x $~$ f(x)=2x^2-6x $}",
-      "{1:MC:~=$ f(x)=-2(x-2)^2+2 $~$ f(x)=-(x-3)(x+1) $~$ f(x)=2x^2+2x $~$ f(x)=2x^2-6x $}",
-      "{1:MC:~$ f(x)=-2(x-2)^2+2 $~$ f(x)=-(x-3)(x+1) $~=$ f(x)=2x^2+2x $~$ f(x)=2x^2-6x $}",
-      "{1:MC:~$ f(x)=-2(x-2)^2+2 $~$ f(x)=-(x-3)(x+1) $~$ f(x)=2x^2+2x $~=$ f(x)=2x^2-6x $}"
+      "{1:MC:~=$ f(x)=1,5(x+3,5)^2-0,375 $~$ f(x)=0,5(x+4)(x-1) $~$ f(x)=0,5x^2-0,5x-1 $~$ f(x)=3x^2-15x+18 $}",
+      "{1:MC:~$ f(x)=1,5(x+3,5)^2-0,375 $~=$ f(x)=0,5(x+4)(x-1) $~$ f(x)=0,5x^2-0,5x-1 $~$ f(x)=3x^2-15x+18 $}",
+      "{1:MC:~$ f(x)=1,5(x+3,5)^2-0,375 $~$ f(x)=0,5(x+4)(x-1) $~=$ f(x)=0,5x^2-0,5x-1 $~$ f(x)=3x^2-15x+18 $}",
+      "{1:MC:~$ f(x)=1,5(x+3,5)^2-0,375 $~$ f(x)=0,5(x+4)(x-1) $~$ f(x)=0,5x^2-0,5x-1 $~=$ f(x)=3x^2-15x+18 $}"
     ],
     "visual": {
       "type": "plot",
@@ -756,8 +848,560 @@
         "curves": [
           {
             "coefficients": [
-              -1.0,
+              1.5,
+              10.5,
+              18.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.5,
+              1.5,
+              -2.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.5,
+              -0.5,
+              -1.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              3.0,
+              -15.0,
+              18.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=-3x^2-3x+6 $~$ f(x)=-0,25(x-2)(x+1) $~=$ f(x)=2(x-3)^2-2 $~$ f(x)=-0,5x^2-3x-4 $}",
+      "{1:MC:~=$ f(x)=-3x^2-3x+6 $~$ f(x)=-0,25(x-2)(x+1) $~$ f(x)=2(x-3)^2-2 $~$ f(x)=-0,5x^2-3x-4 $}",
+      "{1:MC:~$ f(x)=-3x^2-3x+6 $~=$ f(x)=-0,25(x-2)(x+1) $~$ f(x)=2(x-3)^2-2 $~$ f(x)=-0,5x^2-3x-4 $}",
+      "{1:MC:~$ f(x)=-3x^2-3x+6 $~$ f(x)=-0,25(x-2)(x+1) $~$ f(x)=2(x-3)^2-2 $~=$ f(x)=-0,5x^2-3x-4 $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
               2.0,
+              -12.0,
+              16.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -3.0,
+              -3.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.25,
+              0.25,
+              0.5
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.5,
+              -3.0,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=1,5x^2+3x-4,5 $~$ f(x)=-1,5(x-3)(x+1) $~$ f(x)=-0,25x^2-0,75x $~=$ f(x)=-1,5(x-3,5)^2+0,375 $}",
+      "{1:MC:~$ f(x)=1,5x^2+3x-4,5 $~=$ f(x)=-1,5(x-3)(x+1) $~$ f(x)=-0,25x^2-0,75x $~$ f(x)=-1,5(x-3,5)^2+0,375 $}",
+      "{1:MC:~$ f(x)=1,5x^2+3x-4,5 $~$ f(x)=-1,5(x-3)(x+1) $~=$ f(x)=-0,25x^2-0,75x $~$ f(x)=-1,5(x-3,5)^2+0,375 $}",
+      "{1:MC:~=$ f(x)=1,5x^2+3x-4,5 $~$ f(x)=-1,5(x-3)(x+1) $~$ f(x)=-0,25x^2-0,75x $~$ f(x)=-1,5(x-3,5)^2+0,375 $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              -1.5,
+              10.5,
+              -18.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -1.5,
+              3.0,
+              4.5
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.25,
+              -0.75,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.5,
+              3.0,
+              -4.5
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=-2(x+2)(x+4) $~=$ f(x)=0,25x^2-0,25 $~$ f(x)=1,5x^2+6x+4,5 $~$ f(x)=-(x+0,5)^2+2,25 $}",
+      "{1:MC:~$ f(x)=-2(x+2)(x+4) $~$ f(x)=0,25x^2-0,25 $~=$ f(x)=1,5x^2+6x+4,5 $~$ f(x)=-(x+0,5)^2+2,25 $}",
+      "{1:MC:~=$ f(x)=-2(x+2)(x+4) $~$ f(x)=0,25x^2-0,25 $~$ f(x)=1,5x^2+6x+4,5 $~$ f(x)=-(x+0,5)^2+2,25 $}",
+      "{1:MC:~$ f(x)=-2(x+2)(x+4) $~$ f(x)=0,25x^2-0,25 $~$ f(x)=1,5x^2+6x+4,5 $~=$ f(x)=-(x+0,5)^2+2,25 $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              0.25,
+              0.0,
+              -0.25
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.5,
+              6.0,
+              4.5
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.0,
+              -12.0,
+              -16.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -1.0,
+              -1.0,
+              2.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=x^2-4 $~$ f(x)=-0,25x^2+0,5x+0,75 $~=$ f(x)=2(x+1)^2-2 $~$ f(x)=2(x-1)(x-4) $}",
+      "{1:MC:~$ f(x)=x^2-4 $~=$ f(x)=-0,25x^2+0,5x+0,75 $~$ f(x)=2(x+1)^2-2 $~$ f(x)=2(x-1)(x-4) $}",
+      "{1:MC:~=$ f(x)=x^2-4 $~$ f(x)=-0,25x^2+0,5x+0,75 $~$ f(x)=2(x+1)^2-2 $~$ f(x)=2(x-1)(x-4) $}",
+      "{1:MC:~$ f(x)=x^2-4 $~$ f(x)=-0,25x^2+0,5x+0,75 $~$ f(x)=2(x+1)^2-2 $~=$ f(x)=2(x-1)(x-4) $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              2.0,
+              4.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -0.25,
+              0.5,
+              0.75
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.0,
+              0.0,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              2.0,
+              -10.0,
+              8.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=3x^2+3x-6 $~$ f(x)=-2x^2+2x+4 $~=$ f(x)=(x-1)(x-4) $~$ f(x)=2(x-0,5)^2-4,5 $}",
+      "{1:MC:~$ f(x)=3x^2+3x-6 $~=$ f(x)=-2x^2+2x+4 $~$ f(x)=(x-1)(x-4) $~$ f(x)=2(x-0,5)^2-4,5 $}",
+      "{1:MC:~=$ f(x)=3x^2+3x-6 $~$ f(x)=-2x^2+2x+4 $~$ f(x)=(x-1)(x-4) $~$ f(x)=2(x-0,5)^2-4,5 $}",
+      "{1:MC:~$ f(x)=3x^2+3x-6 $~$ f(x)=-2x^2+2x+4 $~$ f(x)=(x-1)(x-4) $~=$ f(x)=2(x-0,5)^2-4,5 $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              1.0,
+              -5.0,
+              4.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -2.0,
+              2.0,
+              4.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              3.0,
+              3.0,
+              -6.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              2.0,
+              -2.0,
+              -4.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=3x^2-6x $~$ f(x)=(x+1)^2-4 $~=$ f(x)=-3x^2+3 $~$ f(x)=0,25(x+4)(x-2) $}",
+      "{1:MC:~=$ f(x)=3x^2-6x $~$ f(x)=(x+1)^2-4 $~$ f(x)=-3x^2+3 $~$ f(x)=0,25(x+4)(x-2) $}",
+      "{1:MC:~$ f(x)=3x^2-6x $~=$ f(x)=(x+1)^2-4 $~$ f(x)=-3x^2+3 $~$ f(x)=0,25(x+4)(x-2) $}",
+      "{1:MC:~$ f(x)=3x^2-6x $~$ f(x)=(x+1)^2-4 $~$ f(x)=-3x^2+3 $~=$ f(x)=0,25(x+4)(x-2) $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              -3.0,
+              0.0,
               3.0
             ],
             "mode": "lines",
@@ -769,9 +1413,9 @@
           },
           {
             "coefficients": [
-              -2.0,
-              8.0,
-              -6.0
+              3.0,
+              -6.0,
+              0.0
             ],
             "mode": "lines",
             "name": "b",
@@ -782,9 +1426,9 @@
           },
           {
             "coefficients": [
+              1.0,
               2.0,
-              2.0,
-              0.0
+              -3.0
             ],
             "mode": "lines",
             "name": "c",
@@ -795,8 +1439,100 @@
           },
           {
             "coefficients": [
-              2.0,
-              -6.0,
+              0.25,
+              0.5,
+              -2.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=-1,5(x-2)(x+2) $~$ f(x)=0,25x^2+0,5x $~$ f(x)=0,25(x-1,5)^2-1,5625 $~=$ f(x)=3x^2-9x $}",
+      "{1:MC:~=$ f(x)=-1,5(x-2)(x+2) $~$ f(x)=0,25x^2+0,5x $~$ f(x)=0,25(x-1,5)^2-1,5625 $~$ f(x)=3x^2-9x $}",
+      "{1:MC:~$ f(x)=-1,5(x-2)(x+2) $~$ f(x)=0,25x^2+0,5x $~=$ f(x)=0,25(x-1,5)^2-1,5625 $~$ f(x)=3x^2-9x $}",
+      "{1:MC:~$ f(x)=-1,5(x-2)(x+2) $~=$ f(x)=0,25x^2+0,5x $~$ f(x)=0,25(x-1,5)^2-1,5625 $~$ f(x)=3x^2-9x $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              3.0,
+              -9.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -1.5,
+              0.0,
+              6.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.25,
+              -0.75,
+              -1.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.25,
+              0.5,
               0.0
             ],
             "mode": "lines",
@@ -836,10 +1572,10 @@
       "Graph d gehört zu …"
     ],
     "antworten": [
-      "{1:MC:~$ f(x)=x^2-x-2 $~$ f(x)=-(x-3)(x-1) $~$ f(x)=2(x+2)^2-2 $~=$ f(x)=-2x^2-2x+4 $}",
-      "{1:MC:~=$ f(x)=x^2-x-2 $~$ f(x)=-(x-3)(x-1) $~$ f(x)=2(x+2)^2-2 $~$ f(x)=-2x^2-2x+4 $}",
-      "{1:MC:~$ f(x)=x^2-x-2 $~=$ f(x)=-(x-3)(x-1) $~$ f(x)=2(x+2)^2-2 $~$ f(x)=-2x^2-2x+4 $}",
-      "{1:MC:~$ f(x)=x^2-x-2 $~$ f(x)=-(x-3)(x-1) $~=$ f(x)=2(x+2)^2-2 $~$ f(x)=-2x^2-2x+4 $}"
+      "{1:MC:~$ f(x)=-2x^2-8x-6 $~$ f(x)=(x+1)(x-2) $~$ f(x)=0,25x^2-1,25x+1 $~=$ f(x)=-0,25(x-1)^2+1 $}",
+      "{1:MC:~$ f(x)=-2x^2-8x-6 $~=$ f(x)=(x+1)(x-2) $~$ f(x)=0,25x^2-1,25x+1 $~$ f(x)=-0,25(x-1)^2+1 $}",
+      "{1:MC:~=$ f(x)=-2x^2-8x-6 $~$ f(x)=(x+1)(x-2) $~$ f(x)=0,25x^2-1,25x+1 $~$ f(x)=-0,25(x-1)^2+1 $}",
+      "{1:MC:~$ f(x)=-2x^2-8x-6 $~$ f(x)=(x+1)(x-2) $~=$ f(x)=0,25x^2-1,25x+1 $~$ f(x)=-0,25(x-1)^2+1 $}"
     ],
     "visual": {
       "type": "plot",
@@ -848,9 +1584,9 @@
         "curves": [
           {
             "coefficients": [
-              -2.0,
-              -2.0,
-              4.0
+              -0.25,
+              0.5,
+              0.75
             ],
             "mode": "lines",
             "name": "a",
@@ -874,192 +1610,8 @@
           },
           {
             "coefficients": [
-              -1.0,
-              4.0,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              8.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=-2x^2+2 $~$ f(x)=(x-3)^2-1 $~$ f(x)=-(x+2)(x+4) $~=$ f(x)=x^2+3x $}",
-      "{1:MC:~$ f(x)=-2x^2+2 $~$ f(x)=(x-3)^2-1 $~=$ f(x)=-(x+2)(x+4) $~$ f(x)=x^2+3x $}",
-      "{1:MC:~=$ f(x)=-2x^2+2 $~$ f(x)=(x-3)^2-1 $~$ f(x)=-(x+2)(x+4) $~$ f(x)=x^2+3x $}",
-      "{1:MC:~$ f(x)=-2x^2+2 $~=$ f(x)=(x-3)^2-1 $~$ f(x)=-(x+2)(x+4) $~$ f(x)=x^2+3x $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              1.0,
-              3.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              -6.0,
-              -8.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
               -2.0,
-              0.0,
-              2.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -6.0,
-              8.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~=$ f(x)=-2x^2+2x+4 $~$ f(x)=-(x-1)(x+4) $~$ f(x)=-x^2+5x-6 $~$ f(x)=(x+2,5)^2-0,25 $}",
-      "{1:MC:~$ f(x)=-2x^2+2x+4 $~$ f(x)=-(x-1)(x+4) $~$ f(x)=-x^2+5x-6 $~=$ f(x)=(x+2,5)^2-0,25 $}",
-      "{1:MC:~$ f(x)=-2x^2+2x+4 $~$ f(x)=-(x-1)(x+4) $~=$ f(x)=-x^2+5x-6 $~$ f(x)=(x+2,5)^2-0,25 $}",
-      "{1:MC:~$ f(x)=-2x^2+2x+4 $~=$ f(x)=-(x-1)(x+4) $~$ f(x)=-x^2+5x-6 $~$ f(x)=(x+2,5)^2-0,25 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              2.0,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              5.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              5.0,
+              -8.0,
               -6.0
             ],
             "mode": "lines",
@@ -1071,524 +1623,156 @@
           },
           {
             "coefficients": [
-              -1.0,
+              0.25,
+              -1.25,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~=$ f(x)=-0,5x^2-0,5x+1 $~$ f(x)=0,25x^2+0,75x-1 $~$ f(x)=2(x-1,5)^2-4,5 $~$ f(x)=(x-1)(x-2) $}",
+      "{1:MC:~$ f(x)=-0,5x^2-0,5x+1 $~=$ f(x)=0,25x^2+0,75x-1 $~$ f(x)=2(x-1,5)^2-4,5 $~$ f(x)=(x-1)(x-2) $}",
+      "{1:MC:~$ f(x)=-0,5x^2-0,5x+1 $~$ f(x)=0,25x^2+0,75x-1 $~=$ f(x)=2(x-1,5)^2-4,5 $~$ f(x)=(x-1)(x-2) $}",
+      "{1:MC:~$ f(x)=-0,5x^2-0,5x+1 $~$ f(x)=0,25x^2+0,75x-1 $~$ f(x)=2(x-1,5)^2-4,5 $~=$ f(x)=(x-1)(x-2) $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              -0.5,
+              -0.5,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "a",
+            "line": {
+              "color": "#1f77b4",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              0.25,
+              0.75,
+              -1.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              2.0,
+              -6.0,
+              0.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              1.0,
               -3.0,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=2x^2-8x+6 $~=$ f(x)=(x+3)(x-2) $~$ f(x)=-x^2+4 $~$ f(x)=2(x+1)^2-2 $}",
-      "{1:MC:~=$ f(x)=2x^2-8x+6 $~$ f(x)=(x+3)(x-2) $~$ f(x)=-x^2+4 $~$ f(x)=2(x+1)^2-2 $}",
-      "{1:MC:~$ f(x)=2x^2-8x+6 $~$ f(x)=(x+3)(x-2) $~$ f(x)=-x^2+4 $~=$ f(x)=2(x+1)^2-2 $}",
-      "{1:MC:~$ f(x)=2x^2-8x+6 $~$ f(x)=(x+3)(x-2) $~=$ f(x)=-x^2+4 $~$ f(x)=2(x+1)^2-2 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              1.0,
-              1.0,
-              -6.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              -8.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              4.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              0.0,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=(x+1,5)^2-6,25 $~=$ f(x)=-2x^2+8x-6 $~$ f(x)=-2(x+1)(x+3) $~$ f(x)=2x^2-10x+8 $}",
-      "{1:MC:~$ f(x)=(x+1,5)^2-6,25 $~$ f(x)=-2x^2+8x-6 $~=$ f(x)=-2(x+1)(x+3) $~$ f(x)=2x^2-10x+8 $}",
-      "{1:MC:~$ f(x)=(x+1,5)^2-6,25 $~$ f(x)=-2x^2+8x-6 $~$ f(x)=-2(x+1)(x+3) $~=$ f(x)=2x^2-10x+8 $}",
-      "{1:MC:~=$ f(x)=(x+1,5)^2-6,25 $~$ f(x)=-2x^2+8x-6 $~$ f(x)=-2(x+1)(x+3) $~$ f(x)=2x^2-10x+8 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              8.0,
-              -6.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              -8.0,
-              -6.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              -10.0,
-              8.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              3.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=-(x-3,5)^2+0,25 $~$ f(x)=-2x^2-2x+4 $~$ f(x)=-2x^2+6x-4 $~=$ f(x)=2(x+1)(x-1) $}",
-      "{1:MC:~$ f(x)=-(x-3,5)^2+0,25 $~$ f(x)=-2x^2-2x+4 $~=$ f(x)=-2x^2+6x-4 $~$ f(x)=2(x+1)(x-1) $}",
-      "{1:MC:~=$ f(x)=-(x-3,5)^2+0,25 $~$ f(x)=-2x^2-2x+4 $~$ f(x)=-2x^2+6x-4 $~$ f(x)=2(x+1)(x-1) $}",
-      "{1:MC:~$ f(x)=-(x-3,5)^2+0,25 $~=$ f(x)=-2x^2-2x+4 $~$ f(x)=-2x^2+6x-4 $~$ f(x)=2(x+1)(x-1) $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              2.0,
-              0.0,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              6.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              7.0,
-              -12.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              -2.0,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~=$ f(x)=-2(x-3)(x-2) $~$ f(x)=-2x^2-6x $~$ f(x)=x^2-x-2 $~$ f(x)=(x-3)^2-1 $}",
-      "{1:MC:~$ f(x)=-2(x-3)(x-2) $~=$ f(x)=-2x^2-6x $~$ f(x)=x^2-x-2 $~$ f(x)=(x-3)^2-1 $}",
-      "{1:MC:~$ f(x)=-2(x-3)(x-2) $~$ f(x)=-2x^2-6x $~=$ f(x)=x^2-x-2 $~$ f(x)=(x-3)^2-1 $}",
-      "{1:MC:~$ f(x)=-2(x-3)(x-2) $~$ f(x)=-2x^2-6x $~$ f(x)=x^2-x-2 $~=$ f(x)=(x-3)^2-1 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              10.0,
-              -12.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              -6.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -1.0,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -6.0,
-              8.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=-(x+3)^2+1 $~=$ f(x)=-2x^2-10x-8 $~$ f(x)=2(x+1)(x-1) $~$ f(x)=2x^2+8x+6 $}",
-      "{1:MC:~=$ f(x)=-(x+3)^2+1 $~$ f(x)=-2x^2-10x-8 $~$ f(x)=2(x+1)(x-1) $~$ f(x)=2x^2+8x+6 $}",
-      "{1:MC:~$ f(x)=-(x+3)^2+1 $~$ f(x)=-2x^2-10x-8 $~$ f(x)=2(x+1)(x-1) $~=$ f(x)=2x^2+8x+6 $}",
-      "{1:MC:~$ f(x)=-(x+3)^2+1 $~$ f(x)=-2x^2-10x-8 $~=$ f(x)=2(x+1)(x-1) $~$ f(x)=2x^2+8x+6 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              -10.0,
-              -8.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              -6.0,
-              -8.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              8.0,
-              6.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              0.0,
-              -2.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=(x+1)(x-3) $~$ f(x)=-2x^2+6x-4 $~$ f(x)=-2(x+2,5)^2+0,5 $~=$ f(x)=-x^2+x+2 $}",
-      "{1:MC:~$ f(x)=(x+1)(x-3) $~$ f(x)=-2x^2+6x-4 $~=$ f(x)=-2(x+2,5)^2+0,5 $~$ f(x)=-x^2+x+2 $}",
-      "{1:MC:~=$ f(x)=(x+1)(x-3) $~$ f(x)=-2x^2+6x-4 $~$ f(x)=-2(x+2,5)^2+0,5 $~$ f(x)=-x^2+x+2 $}",
-      "{1:MC:~$ f(x)=(x+1)(x-3) $~=$ f(x)=-2x^2+6x-4 $~$ f(x)=-2(x+2,5)^2+0,5 $~$ f(x)=-x^2+x+2 $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -1.0,
-              1.0,
               2.0
             ],
             "mode": "lines",
+            "name": "d",
+            "line": {
+              "color": "#d62728",
+              "width": 2.5
+            }
+          }
+        ],
+        "points": 201,
+        "layout": {
+          "xaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          },
+          "yaxis": {
+            "range": [
+              -8,
+              8
+            ],
+            "dtick": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
+    "fragen": [
+      "Graph a gehört zu …",
+      "Graph b gehört zu …",
+      "Graph c gehört zu …",
+      "Graph d gehört zu …"
+    ],
+    "antworten": [
+      "{1:MC:~$ f(x)=-3x^2+12x-9 $~$ f(x)=-0,25x^2+1 $~=$ f(x)=0,25(x+0,5)^2-0,5625 $~$ f(x)=2(x-2)(x-3) $}",
+      "{1:MC:~$ f(x)=-3x^2+12x-9 $~=$ f(x)=-0,25x^2+1 $~$ f(x)=0,25(x+0,5)^2-0,5625 $~$ f(x)=2(x-2)(x-3) $}",
+      "{1:MC:~=$ f(x)=-3x^2+12x-9 $~$ f(x)=-0,25x^2+1 $~$ f(x)=0,25(x+0,5)^2-0,5625 $~$ f(x)=2(x-2)(x-3) $}",
+      "{1:MC:~$ f(x)=-3x^2+12x-9 $~$ f(x)=-0,25x^2+1 $~$ f(x)=0,25(x+0,5)^2-0,5625 $~=$ f(x)=2(x-2)(x-3) $}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "polynomial-curves",
+        "curves": [
+          {
+            "coefficients": [
+              0.25,
+              0.25,
+              -0.5
+            ],
+            "mode": "lines",
             "name": "a",
             "line": {
               "color": "#1f77b4",
@@ -1597,219 +1781,35 @@
           },
           {
             "coefficients": [
-              -2.0,
+              -0.25,
+              0.0,
+              1.0
+            ],
+            "mode": "lines",
+            "name": "b",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              -3.0,
+              12.0,
+              -9.0
+            ],
+            "mode": "lines",
+            "name": "c",
+            "line": {
+              "color": "#2ca02c",
+              "width": 2.5
+            }
+          },
+          {
+            "coefficients": [
+              2.0,
               -10.0,
-              -12.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -2.0,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -2.0,
-              6.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~=$ f(x)=2x^2+6x+4 $~$ f(x)=(x-1)^2-4 $~$ f(x)=x^2+2x-3 $~$ f(x)=-(x+1)(x+3) $}",
-      "{1:MC:~$ f(x)=2x^2+6x+4 $~$ f(x)=(x-1)^2-4 $~$ f(x)=x^2+2x-3 $~=$ f(x)=-(x+1)(x+3) $}",
-      "{1:MC:~$ f(x)=2x^2+6x+4 $~=$ f(x)=(x-1)^2-4 $~$ f(x)=x^2+2x-3 $~$ f(x)=-(x+1)(x+3) $}",
-      "{1:MC:~$ f(x)=2x^2+6x+4 $~$ f(x)=(x-1)^2-4 $~=$ f(x)=x^2+2x-3 $~$ f(x)=-(x+1)(x+3) $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              2.0,
-              6.0,
-              4.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              -4.0,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              -2.0,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              2.0,
-              -3.0
-            ],
-            "mode": "lines",
-            "name": "d",
-            "line": {
-              "color": "#d62728",
-              "width": 2.5
-            }
-          }
-        ],
-        "points": 201,
-        "layout": {
-          "xaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          },
-          "yaxis": {
-            "range": [
-              -8,
-              8
-            ],
-            "dtick": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "einleitung": "Ordne jedem Graphen die passende Gleichung zu.",
-    "fragen": [
-      "Graph a gehört zu …",
-      "Graph b gehört zu …",
-      "Graph c gehört zu …",
-      "Graph d gehört zu …"
-    ],
-    "antworten": [
-      "{1:MC:~$ f(x)=-(x+1)(x+4) $~$ f(x)=2x^2+2x-4 $~$ f(x)=(x+1,5)^2-0,25 $~=$ f(x)=-2x^2+6x $}",
-      "{1:MC:~$ f(x)=-(x+1)(x+4) $~$ f(x)=2x^2+2x-4 $~=$ f(x)=(x+1,5)^2-0,25 $~$ f(x)=-2x^2+6x $}",
-      "{1:MC:~=$ f(x)=-(x+1)(x+4) $~$ f(x)=2x^2+2x-4 $~$ f(x)=(x+1,5)^2-0,25 $~$ f(x)=-2x^2+6x $}",
-      "{1:MC:~$ f(x)=-(x+1)(x+4) $~=$ f(x)=2x^2+2x-4 $~$ f(x)=(x+1,5)^2-0,25 $~$ f(x)=-2x^2+6x $}"
-    ],
-    "visual": {
-      "type": "plot",
-      "spec": {
-        "type": "polynomial-curves",
-        "curves": [
-          {
-            "coefficients": [
-              -2.0,
-              6.0,
-              0.0
-            ],
-            "mode": "lines",
-            "name": "a",
-            "line": {
-              "color": "#1f77b4",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              1.0,
-              3.0,
-              2.0
-            ],
-            "mode": "lines",
-            "name": "b",
-            "line": {
-              "color": "#ff7f0e",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              -1.0,
-              -5.0,
-              -4.0
-            ],
-            "mode": "lines",
-            "name": "c",
-            "line": {
-              "color": "#2ca02c",
-              "width": 2.5
-            }
-          },
-          {
-            "coefficients": [
-              2.0,
-              2.0,
-              -4.0
+              12.0
             ],
             "mode": "lines",
             "name": "d",

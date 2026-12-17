@@ -7,7 +7,7 @@ import { buildHMethodeAbleitungFigure } from "../visuals/h-methode-ableitung.js"
 import { buildPunktwolkeRegressionFigure, createPunktwolkeRegressionScenario } from "../visuals/punktwolke-regression.js";
 import { buildRegressionMinimierungFigure, leastSquaresFit, sumSquaredErrors, REGRESSION_MINIMIERUNG_PUNKTE } from "../visuals/regression-minimierung.js";
 import { buildVerflechtungsdiagrammFigure } from "../visuals/verflechtungsdiagramm.js?v=20260917-edge-labels";
-import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js";
+import { buildQuadratischeFunktionenFigure } from "../visuals/quadratische-funktionen.js?v=20261219-qf";
 import { berechneTilgungsplan, buildTilgungsplanFigure } from "../visuals/tilgungsplan.js";
 import { buildZinseszinsZeitstrahlSvg, formatQ, formatP } from "../visuals/zinseszins-herleitung.js?v=20261211-zzh2";
 import { berechneGesamtabsatz, buildGesamtabsatzFigure, buildKumuliertFigure } from "../visuals/gesamtabsatz.js?v=20261215-zahlformat";
@@ -2250,16 +2250,19 @@ f'(x_0) & = \\lim_{h \\to 0} m_h = 2x_0 = ${fmtTex(tangentSteigung)}
         update();
     });
 
-    /* ---- Quadratische Funktionen (Normalform) ---- */
+    /* ---- Quadratische Funktionen (Normalform oder Scheitelpunktform) ---- */
     root.querySelectorAll(".qf-widget").forEach((row) => {
         const aSlider = row.querySelector(".qf-aSlider");
         if (!aSlider) return;
+        const spf = row.dataset.form === "spf";
+        const normalparabel = row.dataset.normalparabel === "true";
         const bSlider = row.querySelector(".qf-bSlider");
         const cSlider = row.querySelector(".qf-cSlider");
         const aWert = row.querySelector(".qf-aWert");
         const bWert = row.querySelector(".qf-bWert");
         const cWert = row.querySelector(".qf-cWert");
         const eqDisplay = row.querySelector(".qf-eqDisplay");
+        const info = row.querySelector(".qf-info");
         const plotDiv = row.querySelector(".qf-plotGraph");
         const tableBody = row.querySelector(".qf-tableBody");
 
@@ -2268,41 +2271,57 @@ f'(x_0) & = \\lim_{h \\to 0} m_h = 2x_0 = ${fmtTex(tangentSteigung)}
             return r % 1 === 0 ? String(r) : r.toFixed(2).replace(/0+$/, "");
         }
         function fmtDe(n) { return fmt(n).replace(".", ","); }
+        function fmtTex(n) { return fmt(n).replace(".", "{,}"); }
 
-        function buildEquation(a, b, c) {
-            let parts = [];
-            // a·x²
-            if (a === 1) parts.push("x^2");
-            else if (a === -1) parts.push("-x^2");
-            else parts.push(fmtDe(a) + "x^2");
-            // b·x
-            if (b !== 0) {
-                const sign = b > 0 ? "+" : "-";
-                const bAbs = Math.abs(b);
-                parts.push(sign + " " + (bAbs === 1 ? "x" : fmtDe(bAbs) + "x"));
+        function summand(wert, variable) {
+            if (wert === 0) return "";
+            const sign = wert > 0 ? " + " : " - ";
+            const betrag = Math.abs(wert);
+            return sign + (variable && betrag === 1 ? "" : fmtTex(betrag)) + variable;
+        }
+
+        function vorfaktor(a) {
+            if (a === 1) return "";
+            if (a === -1) return "-";
+            return fmtTex(a);
+        }
+
+        function buildEquation(a, p2, p3) {
+            if (spf) {
+                if (a === 0) return "$ f(x) = " + fmtTex(p3) + " $";
+                const klammer = p2 === 0 ? "x^2" : "(x" + summand(-p2, "") + ")^2";
+                return "$ f(x) = " + vorfaktor(a) + klammer + summand(p3, "") + " $";
             }
-            // c
-            if (c !== 0) {
-                const sign = c > 0 ? "+" : "-";
-                parts.push(sign + " " + fmtDe(Math.abs(c)));
-            }
-            return "$ f(x) = " + parts.join(" ") + " $";
+            let term = a === 0 ? "" : vorfaktor(a) + "x^2";
+            term += summand(p2, "x") + summand(p3, "");
+            term = term.replace(/^ \+ /, "").replace(/^ - /, "-");
+            return "$ f(x) = " + (term || "0") + " $";
         }
 
         function update() {
             const a = parseFloat(aSlider.value);
-            const b = parseFloat(bSlider.value);
-            const c = parseFloat(cSlider.value);
+            const p2 = parseFloat(bSlider.value);
+            const p3 = parseFloat(cSlider.value);
+            const b = spf ? -2 * a * p2 : p2;
+            const c = spf ? a * p2 * p2 + p3 : p3;
 
             aWert.textContent = fmtDe(a);
-            bWert.textContent = fmtDe(b);
-            cWert.textContent = fmtDe(c);
+            bWert.textContent = fmtDe(p2);
+            cWert.textContent = fmtDe(p3);
 
-            eqDisplay.innerHTML = buildEquation(a, b, c);
-            if (window.MathJax?.typesetPromise) MathJax.typesetPromise([eqDisplay]);
+            eqDisplay.innerHTML = buildEquation(a, p2, p3);
+            if (a === 0) {
+                info.textContent = "Für a = 0 fällt x² weg: Die Funktion ist nicht quadratisch, ihr Graph ist eine Gerade.";
+            } else {
+                const sx = -b / (2 * a);
+                const sy = a * sx * sx + b * sx + c;
+                info.innerHTML = "Scheitelpunkt $ S(" + fmtTex(sx) + " \\mid " + fmtTex(sy) + ") $, Parabel nach "
+                    + (a > 0 ? "oben" : "unten") + " geöffnet";
+            }
+            if (window.MathJax?.typesetPromise) MathJax.typesetPromise([eqDisplay, info]);
 
             // Graph
-            const figure = buildQuadratischeFunktionenFigure({ a, b, c });
+            const figure = buildQuadratischeFunktionenFigure({ a, b, c, normalparabel });
             plotlyRender(plotDiv, figure.data, figure.layout);
 
             // Wertetabelle

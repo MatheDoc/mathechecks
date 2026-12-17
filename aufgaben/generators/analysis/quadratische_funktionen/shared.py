@@ -13,6 +13,7 @@ from aufgaben.core.latex import (
     inline,
     signed_number,
 )
+from aufgaben.core.placeholders import numerical_analysis_calc as num
 from aufgaben.core.tolerances import nice_axis_max
 
 # Rückwärtskompatible Aliase (intern verwendet)
@@ -109,6 +110,12 @@ def ff_to_nf(a: float, x1: float, x2: float) -> tuple[float, float, float]:
 A_VALUES = [-2, -1, -0.5, 0.5, 1, 2]
 A_VALUES_INT = [-2, -1, 1, 2]
 
+# Öffnungsfaktoren für Rechenaufgaben: breit gestreut, 1 und -1 selten.
+A_POOL = [-5, -4, -3, -2.5, -2, -1.5, -1, -0.75, -0.5, -0.25, -0.2,
+          0.2, 0.25, 0.5, 0.75, 1.5, 2, 2.5, 3, 4, 5]
+# Öffnungsfaktoren für Graphen mit Gitter 1 (Scheitel und Nachbarpunkte ablesbar).
+A_POOL_GRAPH = [-3, -2, -1.5, -1, -0.5, -0.25, 0.25, 0.5, 1, 1.5, 2, 3]
+
 
 def sample_nf_nice(rng: random.Random) -> tuple[float, float, float, float, float]:
     """NF mit ganzzahligen Nullstellen. Gibt (a, b, c, x1, x2) zurück."""
@@ -146,6 +153,50 @@ def sample_spf_nice_ns(rng: random.Random) -> tuple[float, float, float] | None:
     if abs(e) > 30:
         return None
     return a, float(d), float(e)
+
+
+def ist_glatt(value: float, stellen: int = 2) -> bool:
+    """Wert hat höchstens ``stellen`` Nachkommastellen."""
+    f = 10 ** stellen
+    return abs(round(value * f) - value * f) < 1e-6
+
+
+def nullstellen(a: float, b: float, c: float) -> list[float]:
+    """Reelle Lösungen von ax²+bx+c=0, aufsteigend (doppelte Lösung einmal)."""
+    D = b * b - 4 * a * c
+    if D < -1e-12:
+        return []
+    if abs(D) < 1e-12:
+        return [-b / (2 * a)]
+    w = math.sqrt(D)
+    return sorted([(-b - w) / (2 * a), (-b + w) / (2 * a)])
+
+
+def nf_antwort(a: float, b: float, c: float, name: str = "f", var: str = "x") -> str:
+    """Antwortfelder für die Normalform ``f(x)=▢x²+▢x+▢``."""
+    return (
+        f"$ {name}({var})= ${num(a)}$ {var}^2+ ${num(b)}$ {var}+ ${num(c)}"
+    )
+
+
+def spf_antwort(a: float, d: float, e: float, name: str = "f") -> str:
+    """Antwortfelder für die Scheitelpunktform ``f(x)=▢(x-▢)²+▢``."""
+    return f"$ {name}(x) = ${num(a)}$ (x - ${num(d)}$)^2 + ${num(e)}"
+
+
+def ff_antwort(a: float, x1: float, x2: float, name: str = "f") -> str:
+    """Antwortfelder für die faktorisierte Form ``f(x)=▢(x-▢)(x-▢)``."""
+    return f"$ {name}(x) = ${num(a)}$ (x - ${num(x1)}$)(x - ${num(x2)}$)$"
+
+
+def zyklus(rng: random.Random, pool: list, anzahl: int) -> list:
+    """Pool reihum in zufälliger Reihenfolge, damit jede Variante gleich oft vorkommt."""
+    folge: list = []
+    while len(folge) < anzahl:
+        block = list(pool)
+        rng.shuffle(block)
+        folge.extend(block)
+    return folge[:anzahl]
 
 
 # ---------------------------------------------------------------------------

@@ -1,182 +1,198 @@
 [
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=(x-2)(x-5) $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in faktorisierter Form:$$ f(x)=-0{,}75(x-3)(x-6) $$",
     "fragen": [
-      "Normalform"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=1,00:0,01}$ x^2+ ${1:NUMERICAL:=-7,00:0,01}$ x+ ${1:NUMERICAL:=10,00:0,01}"
+      "$ f(x)= ${1:NUMERICAL:=-0,75:0,01}$ x^2+ ${1:NUMERICAL:=6,75:0,01}$ x+ ${1:NUMERICAL:=-13,50:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=x^2-7x+10 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-1{,}5x^2+6x-3 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)(x - ${1:NUMERICAL:=5,00:0,01}$)$"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=3,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-1,50:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=3,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=-(x-3)(x-5) $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=0{,}25x^2+1{,}5x+6{,}25 $$",
     "fragen": [
-      "Normalform"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-1,00:0,01}$ x^2+ ${1:NUMERICAL:=8,00:0,01}$ x+ ${1:NUMERICAL:=-15,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=4,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=0,25:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)^2 + ${1:NUMERICAL:=4,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=2x^2-2x-24 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-x^2+x+6 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
     ]
   },
   {
-    "einleitung": "Wandle in die Scheitelpunktform $ f(x) = a(x-d)^2+e $ um:$$ f(x)=-x^2+4x $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Scheitelpunktform:$$ f(x)=-(x+5)^2+1 $$",
     "fragen": [
-      "Scheitelpunktform"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=2,00:0,01}$)^2 + ${1:NUMERICAL:=4,00:0,01}"
+      "$ f(x)= ${1:NUMERICAL:=-1,00:0,01}$ x^2+ ${1:NUMERICAL:=-10,00:0,01}$ x+ ${1:NUMERICAL:=-24,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=(x+1)^2-6 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=0{,}2x^2+1{,}6x+5{,}2 $$",
     "fragen": [
-      "Normalform"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=1,00:0,01}$ x^2+ ${1:NUMERICAL:=2,00:0,01}$ x+ ${1:NUMERICAL:=-5,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=2,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=0,20:0,01}$ (x - ${1:NUMERICAL:=-4,00:0,01}$)^2 + ${1:NUMERICAL:=2,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=2x^2+2x $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-x^2-9x-21{,}25 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)(x - ${1:NUMERICAL:=0,00:0,01}$)$"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=-4,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-1,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=-4,50:0,01}$)^2 + ${1:NUMERICAL:=-1,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Scheitelpunktform $ f(x) = a(x-d)^2+e $ um:$$ f(x)=-x^2-x+2 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in faktorisierter Form:$$ f(x)=2(x+3)(x-2) $$",
     "fragen": [
-      "Scheitelpunktform"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=-0,50:0,01}$)^2 + ${1:NUMERICAL:=2,25:0,01}"
+      "$ f(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=2,00:0,01}$ x+ ${1:NUMERICAL:=-12,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=-2x^2+2x $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Scheitelpunktform:$$ f(x)=-0{,}25(x-1)^2+7{,}5 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)(x - ${1:NUMERICAL:=1,00:0,01}$)$"
+      "$ f(x)= ${1:NUMERICAL:=-0,25:0,01}$ x^2+ ${1:NUMERICAL:=0,50:0,01}$ x+ ${1:NUMERICAL:=7,25:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=x^2-4x $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-4x^2-2x+12 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=0,00:0,01}$)(x - ${1:NUMERICAL:=4,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=-4,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)(x - ${1:NUMERICAL:=1,50:0,01}$)$"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=-2x^2+8x+10 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=0{,}2x^2-0{,}1x-0{,}3 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=-2,00:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)(x - ${1:NUMERICAL:=5,00:0,01}$)$"
+      "$ f(x) = ${1:NUMERICAL:=0,20:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)(x - ${1:NUMERICAL:=1,50:0,01}$)$"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=x^2-x-20 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-0{,}75x^2+1{,}5x+6{,}75 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=-4,00:0,01}$)(x - ${1:NUMERICAL:=5,00:0,01}$)$"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=7,50:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-0,75:0,01}$ (x - ${1:NUMERICAL:=1,00:0,01}$)^2 + ${1:NUMERICAL:=7,50:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=(x+1)^2-6 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Scheitelpunktform:$$ f(x)=-0{,}75(x+4)^2-8 $$",
     "fragen": [
-      "Normalform"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=1,00:0,01}$ x^2+ ${1:NUMERICAL:=2,00:0,01}$ x+ ${1:NUMERICAL:=-5,00:0,01}"
+      "$ f(x)= ${1:NUMERICAL:=-0,75:0,01}$ x^2+ ${1:NUMERICAL:=-6,00:0,01}$ x+ ${1:NUMERICAL:=-20,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Scheitelpunktform $ f(x) = a(x-d)^2+e $ um:$$ f(x)=x^2-x-6 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in faktorisierter Form:$$ f(x)=2(x+3)(x-5{,}5) $$",
     "fragen": [
-      "Scheitelpunktform"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=1,00:0,01}$ (x - ${1:NUMERICAL:=0,50:0,01}$)^2 + ${1:NUMERICAL:=-6,25:0,01}"
+      "$ f(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-5,00:0,01}$ x+ ${1:NUMERICAL:=-33,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:$$ f(x)=2x^2-2x-12 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-x^2-6x-2 $$",
     "fragen": [
-      "Faktorisierte Form"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x) = ${1:NUMERICAL:=2,00:0,01}$ (x - ${1:NUMERICAL:=-2,00:0,01}$)(x - ${1:NUMERICAL:=3,00:0,01}$)$"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=7,00:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-1,00:0,01}$ (x - ${1:NUMERICAL:=-3,00:0,01}$)^2 + ${1:NUMERICAL:=7,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=2x^2-4 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=0{,}25x^2+2x+3 $$",
     "fragen": [
-      "Normalform"
+      "Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-0,00:0,01}$ x+ ${1:NUMERICAL:=-4,00:0,01}"
+      "$ f(x) = ${1:NUMERICAL:=0,25:0,01}$ (x - ${1:NUMERICAL:=-6,00:0,01}$)(x - ${1:NUMERICAL:=-2,00:0,01}$)$"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=-2x(x+5) $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Scheitelpunktform:$$ f(x)=-0{,}5(x-3)^2+5{,}5 $$",
     "fragen": [
-      "Normalform"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-2,00:0,01}$ x^2+ ${1:NUMERICAL:=-10,00:0,01}$ x+ ${1:NUMERICAL:=0,00:0,01}"
+      "$ f(x)= ${1:NUMERICAL:=-0,50:0,01}$ x^2+ ${1:NUMERICAL:=3,00:0,01}$ x+ ${1:NUMERICAL:=1,00:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=2(x-3)^2-6 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=-3x^2+24x-51{,}5 $$",
     "fragen": [
-      "Normalform"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-12,00:0,01}$ x+ ${1:NUMERICAL:=12,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=-3,50:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=-3,00:0,01}$ (x - ${1:NUMERICAL:=4,00:0,01}$)^2 + ${1:NUMERICAL:=-3,50:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=(x-4)^2+6 $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in Normalform:$$ f(x)=0{,}2x^2+0{,}4x+6{,}7 $$",
     "fragen": [
-      "Normalform"
+      "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+      "Gib die Gleichung von $ f $ in Scheitelpunktform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=1,00:0,01}$ x^2+ ${1:NUMERICAL:=-8,00:0,01}$ x+ ${1:NUMERICAL:=22,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S\\big( ${1:NUMERICAL:=-1,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL:=6,50:0,01}$ \\big) $</span>",
+      "$ f(x) = ${1:NUMERICAL:=0,20:0,01}$ (x - ${1:NUMERICAL:=-1,00:0,01}$)^2 + ${1:NUMERICAL:=6,50:0,01}"
     ]
   },
   {
-    "einleitung": "Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:$$ f(x)=-(x-4)(x-5) $$",
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ in faktorisierter Form:$$ f(x)=2(x-4)(x-2) $$",
     "fragen": [
-      "Normalform"
+      "Gib die Gleichung von $ f $ in Normalform an."
     ],
     "antworten": [
-      "$ f(x)= ${1:NUMERICAL:=-1,00:0,01}$ x^2+ ${1:NUMERICAL:=9,00:0,01}$ x+ ${1:NUMERICAL:=-20,00:0,01}"
+      "$ f(x)= ${1:NUMERICAL:=2,00:0,01}$ x^2+ ${1:NUMERICAL:=-12,00:0,01}$ x+ ${1:NUMERICAL:=16,00:0,01}"
     ]
   }
 ]

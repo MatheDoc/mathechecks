@@ -1,0 +1,262 @@
+[
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-4x^2+16x-16 $$",
+    "fragen": [
+      "Berechne $ f(-1{,}5) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -36 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(1 \\mid -4) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-1{,}5) = ${1:NUMERICAL:=-49,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=5,00:0,01}</span>",
+      "{1:MC:~=auf dem Graphen~oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-2x^2-8 $$",
+    "fragen": [
+      "Berechne $ f(2) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -20 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(4 \\mid -39{,}5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(2) = ${1:NUMERICAL:=-16,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,45:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,45:0,01}</span>",
+      "{1:MC:~auf dem Graphen~=oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=2x^2-4x+3 $$",
+    "fragen": [
+      "Berechne $ f(-3{,}5) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 13 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-1 \\mid 8) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-3{,}5) = ${1:NUMERICAL:=41,50:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,45:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=3,45:0,01}</span>",
+      "{1:MC:~auf dem Graphen~oberhalb des Graphen~=unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}5(x+3)^2+1 $$",
+    "fragen": [
+      "Berechne $ f(-1) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 3 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(4 \\mid 25{,}5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-1) = ${1:NUMERICAL:=3,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}</span>",
+      "{1:MC:~=auf dem Graphen~oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=3(x+4)^2-6 $$",
+    "fragen": [
+      "Berechne $ f(-2{,}5) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 9 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-3 \\mid -2) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-2{,}5) = ${1:NUMERICAL:=0,75:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-6,24:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-1,76:0,01}</span>",
+      "{1:MC:~auf dem Graphen~=oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}75(x+3)^2+1 $$",
+    "fragen": [
+      "Berechne $ f(-2) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -2 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(3 \\mid 27) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-2) = ${1:NUMERICAL:=1,75:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "{1:MC:~auf dem Graphen~oberhalb des Graphen~=unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-0{,}25x^2-3 $$",
+    "fragen": [
+      "Berechne $ f(-1) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -4{,}5 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-4 \\mid -7) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-1) = ${1:NUMERICAL:=-3,25:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,45:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,45:0,01}</span>",
+      "{1:MC:~=auf dem Graphen~oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=2{,}5x^2-5x-1{,}5 $$",
+    "fragen": [
+      "Berechne $ f(-3) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -1{,}5 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-4 \\mid 60{,}5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-3) = ${1:NUMERICAL:=36,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}</span>",
+      "{1:MC:~auf dem Graphen~=oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-0{,}5x^2-2x-2 $$",
+    "fragen": [
+      "Berechne $ f(-2{,}5) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -1 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-1 \\mid -1) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-2{,}5) = ${1:NUMERICAL:=-0,12:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-3,41:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-0,59:0,01}</span>",
+      "{1:MC:~auf dem Graphen~oberhalb des Graphen~=unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-3x^2+6x-4 $$",
+    "fragen": [
+      "Berechne $ f(4) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -16 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-4 \\mid -76) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(4) = ${1:NUMERICAL:=-28,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,24:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=3,24:0,01}</span>",
+      "{1:MC:~=auf dem Graphen~oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-0{,}5(x+4)^2+4 $$",
+    "fragen": [
+      "Berechne $ f(-5) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 2{,}5 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(3 \\mid -18{,}5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-5) = ${1:NUMERICAL:=3,50:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-5,73:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-2,27:0,01}</span>",
+      "{1:MC:~auf dem Graphen~=oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-4x^2+16x-15 $$",
+    "fragen": [
+      "Berechne $ f(5{,}5) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 9 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-3 \\mid -99{,}5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(5{,}5) = ${1:NUMERICAL:=-48,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "{1:MC:~auf dem Graphen~oberhalb des Graphen~=unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}5(x+1)^2+1 $$",
+    "fragen": [
+      "Berechne $ f(1) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 6 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-3 \\mid 3) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(1) = ${1:NUMERICAL:=3,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-4,16:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,16:0,01}</span>",
+      "{1:MC:~=auf dem Graphen~oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}75x^2-3x-5 $$",
+    "fragen": [
+      "Berechne $ f(4) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -5 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-2 \\mid 5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(4) = ${1:NUMERICAL:=-5,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}</span>",
+      "{1:MC:~auf dem Graphen~=oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-4(x-3)^2-5 $$",
+    "fragen": [
+      "Berechne $ f(4) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -45 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-3 \\mid -149{,}5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(4) = ${1:NUMERICAL:=-9,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-0,16:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=6,16:0,01}</span>",
+      "{1:MC:~auf dem Graphen~oberhalb des Graphen~=unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=0{,}75x^2-1{,}5x+0{,}75 $$",
+    "fragen": [
+      "Berechne $ f(1) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 3 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(4 \\mid 6{,}75) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(1) = ${1:NUMERICAL:=0,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=3,00:0,01}</span>",
+      "{1:MC:~=auf dem Graphen~oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=4x^2+6 $$",
+    "fragen": [
+      "Berechne $ f(-5) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = 54 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(2 \\mid 22{,}5) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-5) = ${1:NUMERICAL:=106,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-3,46:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=3,46:0,01}</span>",
+      "{1:MC:~auf dem Graphen~=oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-0{,}75(x+1)^2-7 $$",
+    "fragen": [
+      "Berechne $ f(3) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -6{,}25 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-4 \\mid -14{,}75) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(3) = ${1:NUMERICAL:=-19,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "{1:MC:~auf dem Graphen~oberhalb des Graphen~=unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-2x^2+8x-11 $$",
+    "fragen": [
+      "Berechne $ f(-2) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -35 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(-4 \\mid -75) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-2) = ${1:NUMERICAL:=-35,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=6,00:0,01}</span>",
+      "{1:MC:~=auf dem Graphen~oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  },
+  {
+    "einleitung": "Gegeben ist die quadratische Funktion $ f $ mit$$ f(x)=-5(x+2)^2-4 $$",
+    "fragen": [
+      "Berechne $ f(-1) $.",
+      "Bestimme alle Stellen $ x $ mit $ f(x) = -34 $. Gib sie in aufsteigender Reihenfolge an.",
+      "Gib an, wie der Punkt $ P(3 \\mid -126) $ zum Graphen von $ f $ liegt."
+    ],
+    "antworten": [
+      "$ f(-1) = ${1:NUMERICAL:=-9,00:0,01}",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-4,45:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=0,45:0,01}</span>",
+      "{1:MC:~auf dem Graphen~=oberhalb des Graphen~unterhalb des Graphen}"
+    ]
+  }
+]

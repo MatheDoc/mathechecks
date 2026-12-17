@@ -1,0 +1,1342 @@
+[
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=(3x-1)(x+3) $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=(x+5)^2-x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Flächeninhalt eines Quadrats in Abhängigkeit von der Seitenlänge.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Zug fährt mit konstant 80 km/h: zurückgelegte Strecke in Abhängigkeit von der Fahrzeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "2",
+              "4",
+              "6",
+              "8"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "6",
+                "6",
+                "−2",
+                "−18",
+                "−42"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "−2",
+                "3",
+                "2",
+                "−5",
+                "−18"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=\\frac{x^2}{4}-5 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=(x+5)^2-x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Umfang eines Quadrats in Abhängigkeit von der Seitenlänge.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Eine Kerze ist 20 cm hoch und brennt jede Stunde um 2 cm ab: Höhe der Kerze in Abhängigkeit von der Brenndauer."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "2",
+                "−3",
+                "−13",
+                "−25",
+                "−42"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "−18",
+                "−4",
+                "−2",
+                "0",
+                "14"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=x(5-x) $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=4x(x-5)-4x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Tank enthält 600 Liter Heizöl, täglich werden 12 Liter verbraucht: Tankinhalt in Abhängigkeit von der Zeit.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Rechteck hat den Umfang 20 cm: Flächeninhalt in Abhängigkeit von der Länge einer Seite."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "3,5",
+                "5",
+                "7,5",
+                "11",
+                "15,5"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "5",
+                "10",
+                "20",
+                "40",
+                "80"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=5\\cdot 3^x $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=0{,}5x^2-3x $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Bei einem Treffen gibt jede Person jeder anderen genau einmal die Hand: Anzahl der Handschläge in Abhängigkeit von der Anzahl der Personen.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Die Oberfläche eines Würfels in Abhängigkeit von der Kantenlänge."
+    ],
+    "antworten": [
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "3",
+                "5",
+                "7",
+                "9",
+                "11"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "7",
+                "3",
+                "−1",
+                "−5",
+                "−9"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=3(x-4)^2+1 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=\\frac{12}{x^2} $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Flächeninhalt einer runden Pizza in Abhängigkeit von ihrem Durchmesser.",
+      "Gib an, welche Art von Zusammenhang vorliegt. In ein Becken fließen gleichmäßig 40 Liter Wasser je Minute: Wassermenge in Abhängigkeit von der Zeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "8",
+                "13",
+                "20",
+                "29",
+                "40"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "4",
+                "9",
+                "16",
+                "31",
+                "52"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=x(x-3)(x+2) $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=2x(x-4)-2x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Eine Strecke von 120 km wird mit konstanter Geschwindigkeit gefahren: Fahrzeit in Abhängigkeit von der Geschwindigkeit.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Stein fällt aus der Ruhe nach unten. Die Fallstrecke beträgt nach $t$ Sekunden etwa $5t^2$ Meter: Fallstrecke in Abhängigkeit von der Zeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "5",
+                "−1",
+                "−1",
+                "5",
+                "17"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "2",
+              "4",
+              "6",
+              "8"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "4",
+                "10",
+                "20",
+                "34",
+                "52"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=-3x+4 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=x^3-3x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Taxi kostet 4 € Grundgebühr und 2,50 € je Kilometer: Fahrpreis in Abhängigkeit von der Strecke.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Flächeninhalt eines Kreises in Abhängigkeit vom Radius."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "−14",
+                "0",
+                "2",
+                "4",
+                "18"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "2",
+                "6",
+                "18",
+                "54",
+                "162"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=(2x-1)(x+3) $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=-2x^2+5x $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Kapital wird jährlich mit 3 % verzinst, die Zinsen werden mitverzinst: Kapital in Abhängigkeit von der Zeit.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Umfang eines Kreises in Abhängigkeit vom Radius."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "3",
+                "0,5",
+                "−3",
+                "−7,5",
+                "−13"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "3",
+                "4",
+                "9",
+                "15",
+                "23"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=x(x-4)(x+4) $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=-3x+4 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Das Volumen eines Würfels in Abhängigkeit von der Kantenlänge.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Gewinn von 600 € wird gleichmäßig aufgeteilt: Anteil je Person in Abhängigkeit von der Anzahl der Personen."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "2",
+                "6",
+                "18",
+                "54",
+                "162"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "2",
+              "4",
+              "6",
+              "8"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "0",
+                "1",
+                "0",
+                "−3",
+                "−8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=\\frac{x^2}{5}-5 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=-2(x-3)^2+4 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Kino verkauft bei 8 € Eintritt 200 Karten. Jeder Euro mehr kostet 20 Besucher: Einnahmen in Abhängigkeit vom Eintrittspreis.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein quadratisches Beet wird von einem 1 m breiten Weg umgeben: Fläche des Wegs und des Beets zusammen in Abhängigkeit von der Seitenlänge des Beets."
+    ],
+    "antworten": [
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "9",
+                "7",
+                "5",
+                "3",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "−3",
+                "0",
+                "5",
+                "12",
+                "21"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=(x+3)^2-x^2 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=3x(x-2)-3x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Von einem Medikament wird jede Stunde die Hälfte der noch vorhandenen Menge abgebaut: Menge im Blut in Abhängigkeit von der Zeit.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein gleichschenklig-rechtwinkliges Dreieck: Flächeninhalt in Abhängigkeit von der Länge der Schenkel."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "11",
+                "4",
+                "3",
+                "2",
+                "−5"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "2",
+              "4",
+              "6",
+              "8"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "5",
+                "−3",
+                "−19",
+                "−43",
+                "−75"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=\\frac{6}{x^2} $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=3x(x-5)-3x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Rechteck ist 5 cm breit: Flächeninhalt in Abhängigkeit von der Länge.",
+      "Gib an, welche Art von Zusammenhang vorliegt. In einem Turnier spielt jede Mannschaft genau einmal gegen jede andere: Anzahl der Spiele in Abhängigkeit von der Anzahl der Mannschaften."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "−1",
+                "−0,5",
+                "−1",
+                "−1,5",
+                "−5"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "5",
+                "0",
+                "−3",
+                "−4",
+                "−3"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=(x+2)^2-x^2 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=5\\cdot 2^x $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Rechteck hat den Flächeninhalt 24 cm²: Länge in Abhängigkeit von der Breite.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Eine Bakterienkultur verdoppelt sich jede Stunde: Anzahl der Bakterien in Abhängigkeit von der Zeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "2",
+                "4",
+                "8",
+                "16",
+                "32"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "−13",
+                "1",
+                "3",
+                "5",
+                "19"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=x^3-3x^2 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=x(5-x) $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Ball wird senkrecht nach oben geworfen, steigt, wird langsamer und fällt wieder herunter: Höhe in Abhängigkeit von der Zeit.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Tank enthält 600 Liter Heizöl, täglich werden 12 Liter verbraucht: Tankinhalt in Abhängigkeit von der Zeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "−2",
+                "2,5",
+                "6",
+                "8,5",
+                "10"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "2",
+                "−1",
+                "−4",
+                "−7",
+                "−10"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=x(x-2)(x+5) $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=x(6-x) $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Von einem Medikament wird jede Stunde die Hälfte der noch vorhandenen Menge abgebaut: Menge im Blut in Abhängigkeit von der Zeit.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Kapital wird jährlich mit 3 % verzinst, die Zinsen werden mitverzinst: Kapital in Abhängigkeit von der Zeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "7,5",
+                "8",
+                "11,5",
+                "12",
+                "15,5"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "8",
+                "1",
+                "0",
+                "−1",
+                "−8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=-2(x-4)^2+4 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=-3x+5 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein gleichschenklig-rechtwinkliges Dreieck: Flächeninhalt in Abhängigkeit von der Länge der Schenkel.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Das Volumen eines Würfels in Abhängigkeit von der Kantenlänge."
+    ],
+    "antworten": [
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "−14",
+                "−9",
+                "−4",
+                "1",
+                "6"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "3",
+                "6",
+                "12",
+                "24",
+                "48"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=2x(x-1)-2x^2 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=2\\cdot 2^x $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Zug fährt mit konstant 80 km/h: zurückgelegte Strecke in Abhängigkeit von der Fahrzeit.",
+      "Gib an, welche Art von Zusammenhang vorliegt. In ein Becken fließen gleichmäßig 40 Liter Wasser je Minute: Wassermenge in Abhängigkeit von der Zeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "2",
+              "4",
+              "6",
+              "8"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "8",
+                "12",
+                "12",
+                "8",
+                "0"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "0",
+                "−0,5",
+                "2",
+                "7,5",
+                "16"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=-0{,}5x^2+5x $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=\\frac{6}{x^2} $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Rechteck ist 5 cm breit: Flächeninhalt in Abhängigkeit von der Länge.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Ein Ball wird senkrecht nach oben geworfen, steigt, wird langsamer und fällt wieder herunter: Höhe in Abhängigkeit von der Zeit."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "2",
+                "1,5",
+                "−2",
+                "−8,5",
+                "−18"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "2",
+                "0",
+                "−2",
+                "−4",
+                "−6"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=(2x-2)(x+2) $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=x^3-2x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Flächeninhalt eines Kreises in Abhängigkeit vom Radius.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Umfang eines Kreises in Abhängigkeit vom Radius."
+    ],
+    "antworten": [
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "11",
+                "4",
+                "3",
+                "2",
+                "−5"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "−3",
+                "−1,5",
+                "3",
+                "10,5",
+                "21"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "einleitung": "Entscheide jeweils, ob der Zusammenhang linear, quadratisch oder weder linear noch quadratisch ist.",
+    "fragen": [
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ f $ zeigt.",
+      "Gib an, welche Art von Zusammenhang die Wertetabelle von $ g $ zeigt.",
+      "Gib an, welche Art von Funktion $ h(x)=3x(x-1)-3x^2 $ ist.",
+      "Gib an, welche Art von Funktion $ k(x)=(x+2)^2-x^2 $ ist.",
+      "Gib an, welche Art von Zusammenhang vorliegt. Der Flächeninhalt eines Quadrats in Abhängigkeit von der Seitenlänge.",
+      "Gib an, welche Art von Zusammenhang vorliegt. In einem Turnier spielt jede Mannschaft genau einmal gegen jede andere: Anzahl der Spiele in Abhängigkeit von der Anzahl der Mannschaften."
+    ],
+    "antworten": [
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~quadratisch~=weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~=linear~quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}",
+      "{1:MC:~linear~=quadratisch~weder linear noch quadratisch}"
+    ],
+    "visual": {
+      "type": "plot",
+      "spec": {
+        "type": "tabelle",
+        "bloecke": [
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "2",
+              "4",
+              "6",
+              "8"
+            ],
+            "zeilen": [
+              [
+                "$ f(x) $",
+                "5",
+                "2",
+                "1",
+                "2",
+                "5"
+              ]
+            ]
+          },
+          {
+            "kopf": [
+              "$ x $",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "zeilen": [
+              [
+                "$ g(x) $",
+                "4",
+                "0,5",
+                "−2",
+                "−4,5",
+                "−4"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

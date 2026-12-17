@@ -115,6 +115,17 @@
             ]
         },
         {
+            "generator": "analysis.quadratische_funktionen.quadratisch_erkennen",
+            "seed": 3100,
+            "targets": [
+                {
+                    "gebiet": "analysis",
+                    "lernbereich": "quadratische-funktionen",
+                    "sammlung": "quadratisch-erkennen"
+                }
+            ]
+        },
+        {
             "generator": "analysis.quadratische_funktionen.zuordnung_graphen_quad",
             "seed": 3101,
             "targets": [
@@ -137,13 +148,13 @@
             ]
         },
         {
-            "generator": "analysis.quadratische_funktionen.gleichung_zu_tabelle_quad",
+            "generator": "analysis.quadratische_funktionen.wertetabelle_gleichung_quad",
             "seed": 3103,
             "targets": [
                 {
                     "gebiet": "analysis",
                     "lernbereich": "quadratische-funktionen",
-                    "sammlung": "gleichung-zu-tabelle-quad"
+                    "sammlung": "wertetabelle-gleichung-quad"
                 }
             ]
         },
@@ -159,35 +170,24 @@
             ]
         },
         {
-            "generator": "analysis.quadratische_funktionen.nullstellen_faktorisiert",
+            "generator": "analysis.quadratische_funktionen.nullstellen_ohne_pq",
             "seed": 3105,
             "targets": [
                 {
                     "gebiet": "analysis",
                     "lernbereich": "quadratische-funktionen",
-                    "sammlung": "nullstellen-faktorisiert"
+                    "sammlung": "nullstellen-ohne-pq"
                 }
             ]
         },
         {
-            "generator": "analysis.quadratische_funktionen.nullstellen_scheitelpunktform",
-            "seed": 3106,
-            "targets": [
-                {
-                    "gebiet": "analysis",
-                    "lernbereich": "quadratische-funktionen",
-                    "sammlung": "nullstellen-scheitelpunktform"
-                }
-            ]
-        },
-        {
-            "generator": "analysis.quadratische_funktionen.funktionswerte_umkehrwerte_quad",
+            "generator": "analysis.quadratische_funktionen.funktionswerte_punktprobe_quad",
             "seed": 3113,
             "targets": [
                 {
                     "gebiet": "analysis",
                     "lernbereich": "quadratische-funktionen",
-                    "sammlung": "funktionswerte-umkehrwerte-quad"
+                    "sammlung": "funktionswerte-punktprobe-quad"
                 }
             ]
         },
@@ -225,13 +225,13 @@
             ]
         },
         {
-            "generator": "analysis.quadratische_funktionen.geometrisches_szenario_quad",
+            "generator": "analysis.quadratische_funktionen.boegen_flugbahnen",
             "seed": 3110,
             "targets": [
                 {
                     "gebiet": "analysis",
                     "lernbereich": "quadratische-funktionen",
-                    "sammlung": "geometrisches-szenario-quad"
+                    "sammlung": "boegen-flugbahnen"
                 }
             ]
         },

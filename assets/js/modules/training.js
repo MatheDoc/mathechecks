@@ -17,7 +17,7 @@ import { createCheckMetaRowNode, formatCheckNumber, updateRateBadge } from "./ui
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
 import { createCardTaskChooser } from "./ui/card-actions-menu.js?v=20261214-menue";
-import { registerKiPrompt } from "./ui/tool-panel.js?v=20261215-zahlformat";
+import { registerKiPrompt } from "./ui/tool-panel.js?v=20261219-qf";
 import { enhanceSpeechInputs } from "./ui/speech-input.js?v=20261212-spalten";
 import { vennKontext } from "../visuals/venn.js?v=20261127-venn";
 import { baumKontext, treeChoiceKontext } from "../visuals/baumdiagramm.js?v=20261214-baum9";

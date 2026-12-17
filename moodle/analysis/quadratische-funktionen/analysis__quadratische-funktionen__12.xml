@@ -20,7 +20,7 @@
       <text>analysis__quadratische-funktionen__12-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Zielfunktion ist eine nach unten geöffnete Parabel. Welche Art von Extremwert liegt im Scheitel?</p>]]></text>
+      <text><![CDATA[<p>Eine Zielfunktion ist eine nach unten geöffnete Parabel. Was liefert ihr Scheitelpunkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>ein Maximum</p>]]></text>
+      <text><![CDATA[<p>den größten Wert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Minimum</p>]]></text>
+      <text><![CDATA[<p>den kleinsten Wert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Öffnungsrichtung dem falschen Extremwert zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Öffnung und Art des Extremwerts verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>eine Nullstelle</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitel mit einer Nullstelle verwechselt</p>]]></text>
+        <text><![CDATA[<p>Scheitelpunkt mit Nullstelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kein Extremwert</p>]]></text>
+      <text><![CDATA[<p>den Schnittpunkt mit der \(y\)-Achse</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Extremwert einer nach unten geöffneten Parabel übersehen</p>]]></text>
+        <text><![CDATA[<p>Scheitelpunkt mit \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__quadratische-funktionen__12-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Zielfunktion ist eine nach oben geöffnete Parabel. Welche Art von Extremwert liegt im Scheitel?</p>]]></text>
+      <text><![CDATA[<p>Für welche Zielfunktion liefert der Scheitelpunkt einen kleinsten Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>ein Minimum</p>]]></text>
+      <text><![CDATA[<p>\(V(v)=0{,}01v^2-v+40\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Maximum</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=-2x^2+40x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Öffnungsrichtung dem falschen Extremwert zugeordnet</p>]]></text>
+        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Wendestelle</p>]]></text>
+      <text><![CDATA[<p>\(h(t)=-5t^2+30t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitel einer Parabel mit einer Wendestelle verwechselt</p>]]></text>
+        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kein Extremwert</p>]]></text>
+      <text><![CDATA[<p>\(E(p)=-50p^2+600p\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Extremwert einer nach oben geöffneten Parabel übersehen</p>]]></text>
+        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__quadratische-funktionen__12-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Gewinn \(G(x)\) hat den Scheitel \(S(5\mid20)\), wobei \(x\) der Stückpreis ist. Was bedeutet die x-Koordinate?</p>]]></text>
+      <text><![CDATA[<p>Die Höhe einer Rakete ist \(h(t)=-5(t-4)^2+80\) (\(t\) in s, \(h\) in m). Was bedeutet die \(4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei einem Stückpreis von \(5\) € ist der Gewinn extremal.</p>]]></text>
+      <text><![CDATA[<p>Nach \(4\) s ist die Rakete am höchsten.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der größte Gewinn beträgt \(5\) €.</p>]]></text>
+      <text><![CDATA[<p>Die Rakete erreicht höchstens \(4\) m.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate mit dem extremalen Gewinnwert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Stelle und Wert verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es werden genau \(5\) Stück verkauft.</p>]]></text>
+      <text><![CDATA[<p>Die Rakete landet nach \(4\) s.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stückpreis ohne Angabe als Verkaufsmenge gedeutet</p>]]></text>
+        <text><![CDATA[<p>Scheitelstelle mit Nullstelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Fixkosten betragen \(5\) €.</p>]]></text>
+      <text><![CDATA[<p>Die Rakete startet in \(4\) m Höhe.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stückpreis fälschlich als Fixkosten gedeutet</p>]]></text>
+        <text><![CDATA[<p>Scheitelstelle mit Startwert verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__12-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Gewinn \(G(x)\) hat den Hochpunkt \(S(5\mid20)\). Was bedeutet die y-Koordinate?</p>]]></text>
+      <text><![CDATA[<p>Die Höhe einer Rakete ist \(h(t)=-5(t-4)^2+80\) (\(t\) in s, \(h\) in m). Wie hoch fliegt sie höchstens?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der maximale Gewinn beträgt \(20\) €.</p>]]></text>
+      <text><![CDATA[<p>\(80\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der optimale Stückpreis beträgt \(20\) €.</p>]]></text>
+      <text><![CDATA[<p>\(4\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Extremalen Gewinnwert mit dem optimalen Eingabewert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Stelle statt Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es werden \(20\) Stück verkauft.</p>]]></text>
+      <text><![CDATA[<p>\(75\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gewinnwert ohne Angabe als Verkaufsmenge gedeutet</p>]]></text>
+        <text><![CDATA[<p>Öffnungsfaktor mit dem Wert verrechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Gewinn ist bei \(x=20\) null.</p>]]></text>
+      <text><![CDATA[<p>\(400\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Koordinate des Hochpunkts fälschlich als Nullstelle interpretiert</p>]]></text>
+        <text><![CDATA[<p>Werte multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__12-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Fläche ist \(A(x)=-2(x-3)^2+18\). Bei welchem \(x\) ist sie maximal?</p>]]></text>
+      <text><![CDATA[<p>Der Verbrauch eines Fahrzeugs ist \(V(v)=0{,}002(v-60)^2+4{,}8\). Bei welcher Geschwindigkeit ist er am kleinsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=3\)</p>]]></text>
+      <text><![CDATA[<p>bei \(60\) km/h</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=-3\)</p>]]></text>
+      <text><![CDATA[<p>bei \(4{,}8\) km/h</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen in der Scheitelpunktform falsch abgelesen</p>]]></text>
+        <text><![CDATA[<p>Wert statt Stelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=18\)</p>]]></text>
+      <text><![CDATA[<p>bei \(-60\) km/h</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Koordinate des Scheitels als x-Stelle übernommen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen in der Klammer falsch gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>bei \(0\) km/h</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Betrag des Leitkoeffizienten als Scheitelstelle übernommen</p>]]></text>
+        <text><![CDATA[<p>kleinsten Wert am Rand vermutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__quadratische-funktionen__12-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Fläche ist \(A(x)=-2(x-3)^2+18\). Wie groß ist ihr Maximum?</p>]]></text>
+      <text><![CDATA[<p>Ein Rechteck hat den Umfang \(20\) m und die Seitenlänge \(x\). Wie lang ist die andere Seite?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(18\)</p>]]></text>
+      <text><![CDATA[<p>\(10-x\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(20-x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate statt y-Koordinate des Scheitels abgelesen</p>]]></text>
+        <text><![CDATA[<p>Umfang nicht halbiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>\(20-2x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten statt Scheitelwert übernommen</p>]]></text>
+        <text><![CDATA[<p>nur eine Seite doppelt gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(15\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{20}{x}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelkoordinaten fälschlich voneinander subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Flächeninhalt statt Umfang vorgegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__quadratische-funktionen__12-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=-x^2+6x+1\): Welche Rechnung bestimmt die Scheitelstelle \(d\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Rechteck hat den Umfang \(20\) m und die Seitenlänge \(x\). Welche Zielfunktion beschreibt den Flächeninhalt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(d=-\frac{6}{2\cdot(-1)}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x(10-x)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(d=\frac{6}{2\cdot(-1)}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x(20-x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen in \(d=-\frac{b}{2a}\) weggelassen</p>]]></text>
+        <text><![CDATA[<p>Umfang nicht halbiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(d=-\frac{1}{2\cdot6}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=2x+2(10-x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term \(c\) statt des linearen Koeffizienten \(b\) in den Zähler eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Umfang statt Flächeninhalt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(d=-\frac{-1}{2\cdot6}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x^2+10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten und linearen Koeffizienten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Seitenlänge falsch aufgestellt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__12-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=-x^2+6x+1\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(A(x)=-2x^2+40x\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-3\)</p>]]></text>
+      <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen in \(d=-\frac{b}{2a}\) falsch ausgewertet</p>]]></text>
+        <text><![CDATA[<p>durch \(2\) statt durch \(2a\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(-10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linearen Koeffizienten ohne Division übernommen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen in \(d=-\frac{b}{2a}\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(40\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term als Scheitelstelle übernommen</p>]]></text>
+        <text><![CDATA[<p>\(b\) übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__quadratische-funktionen__12-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Kostenfunktion \(K(x)=2(x-4)^2+10\) besitzt ein Minimum. Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Du hast die Scheitelstelle \(d\) einer Zielfunktion \(Z\) bestimmt. Wie erhältst du den größten bzw. kleinsten Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die minimalen Kosten betragen \(10\) bei \(x=4\).</p>]]></text>
+      <text><![CDATA[<p>\(Z(d)\) berechnen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die minimalen Kosten betragen \(4\) bei \(x=10\).</p>]]></text>
+      <text><![CDATA[<p>\(Z(0)\) berechnen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x- und y-Koordinate des Scheitels vertauscht</p>]]></text>
+        <text><![CDATA[<p>\(y\)-Achsenabschnitt statt Scheitelwert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die maximalen Kosten betragen \(10\) bei \(x=4\).</p>]]></text>
+      <text><![CDATA[<p>\(Z(x)=0\) lösen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei positiver Öffnung den Scheitel als Maximum gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nullstellen statt Scheitelwert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die minimalen Kosten betragen \(2\) bei \(x=4\).</p>]]></text>
+      <text><![CDATA[<p>\(d\) ist bereits der Wert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten statt y-Koordinate des Scheitels als Minimum verwendet</p>]]></text>
+        <text><![CDATA[<p>Stelle und Wert verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__quadratische-funktionen__12-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information brauchst du nach der Scheitelstelle \(d\), um den extremalen Wert einer Zielfunktion \(Z\) zu erhalten?</p>]]></text>
+      <text><![CDATA[<p>Ein Draht der Länge \(40\) cm wird geteilt. Aus dem einen Stück (Länge \(x\)) wird ein Quadrat gebogen. Wie lang ist eine Seite dieses Quadrats?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>den Funktionswert \(Z(d)\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{x}{4}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur den Leitkoeffizienten \(a\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{40-x}{4}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten allein mit dem extremalen Funktionswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>anderes Drahtstück genommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine beliebige Nullstelle</p>]]></text>
+      <text><![CDATA[<p>\(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Nullstelle statt der y-Koordinate des Scheitels gesucht</p>]]></text>
+        <text><![CDATA[<p>Stücklänge als Seitenlänge</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die Steigung einer Geraden</p>]]></text>
+      <text><![CDATA[<p>\(\frac{x}{2}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ein lineares Merkmal statt des Funktionswerts am Scheitel verwendet</p>]]></text>
+        <text><![CDATA[<p>Umfang nur halbiert</p>]]></text>
       </feedback>
     </answer>
   </question>

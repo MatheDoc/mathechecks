@@ -20,7 +20,7 @@
       <text>analysis__quadratische-funktionen__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage ist der Satz vom Nullprodukt?</p>]]></text>
+      <text><![CDATA[<p>Auf welche Form muss eine quadratische Gleichung vor der Anwendung der \(p\)-\(q\)-Formel gebracht werden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ein Produkt ist null, wenn mindestens ein Faktor null ist.</p>]]></text>
+      <text><![CDATA[<p>\(x^2+px+q=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Produkt ist null, wenn alle Faktoren gleich sind.</p>]]></text>
+      <text><![CDATA[<p>\(ax^2+bx+c=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gleichheit der Faktoren fälschlich als Bedingung verwendet</p>]]></text>
+        <text><![CDATA[<p>Die Normalform ist noch nicht auf den Leitkoeffizienten \(1\) normiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Produkt ist null, wenn die Faktoren addiert null ergeben.</p>]]></text>
+      <text><![CDATA[<p>\(x^2+px=q\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Summe statt Produkt betrachtet</p>]]></text>
+        <text><![CDATA[<p>Der konstante Term wurde nicht auf die linke Seite gebracht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ein Produkt ist null, wenn kein Faktor null ist.</p>]]></text>
+      <text><![CDATA[<p>\(x+pq=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung des Satzes vom Nullprodukt ins Gegenteil verkehrt</p>]]></text>
+        <text><![CDATA[<p>Quadratischer und linearer Term wurden zu einem linearen Term verkürzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__quadratische-funktionen__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x-3)(x+2)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie wird \(2x^2+4x-6=0\) für die \(p\)-\(q\)-Formel normiert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-2\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+2x-3=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=2\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+4x-6=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Nur der Leitkoeffizient wurde durch \(2\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=2\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+2x-6=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+2\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Der konstante Term wurde nicht durch \(2\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=-2\)</p>]]></text>
+      <text><![CDATA[<p>\(2x^2+2x-3=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x-3\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Nur die letzten beiden Terme wurden durch \(2\) geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__quadratische-funktionen__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=4(x+1)(x-5)\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die normierte Form von \(-2x^2+8x+10=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2-4x-5=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=1\) und \(x_2=-5\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+8x+10=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Faktor \(-2\) einfach weggelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=4\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+4x+5=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor \(4\) fälschlich als erste Nullstelle verwendet</p>]]></text>
+        <text><![CDATA[<p>beim Teilen durch \(-2\) die Vorzeichen nicht umgekehrt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2-4x+10=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Vorfaktor \(4\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \(5\) übersehen</p>]]></text>
+        <text><![CDATA[<p>nur das \(x\)-Glied geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=-2(x-4)(x-1)\)?</p>]]></text>
+      <text><![CDATA[<p>Welche \(p\)-\(q\)-Formel ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=4\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=-\frac{p}{2}\pm\sqrt{\left(\frac{p}{2}\right)^2-q}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=\frac{p}{2}\pm\sqrt{\left(\frac{p}{2}\right)^2-q}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Minuszeichen vor \(\frac{p}{2}\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-2\) und \(x_2=4\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=-\frac{p}{2}\pm\sqrt{\left(\frac{p}{2}\right)^2+q}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor \(-2\) fälschlich als Nullstelle verwendet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen vor \(q\) unter der Wurzel verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=2\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=-p\pm\sqrt{p^2-q}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Betrag des Vorfaktors fälschlich als Nullstelle verwendet</p>]]></text>
+        <text><![CDATA[<p>Die Halbierung von \(p\) wurde an beiden Stellen vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstelle gehört zum Faktor \(x+7\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die Diskriminante bei der \(p\)-\(q\)-Formel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-7\)</p>]]></text>
+      <text><![CDATA[<p>\(D=\left(\frac{p}{2}\right)^2-q\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=7\)</p>]]></text>
+      <text><![CDATA[<p>\(D=\left(\frac{p}{2}\right)^2+q\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen vor \(q\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\)</p>]]></text>
+      <text><![CDATA[<p>\(D=p^2-q\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Variable fälschlich direkt null gesetzt</p>]]></text>
+        <text><![CDATA[<p>Die Halbierung von \(p\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(D=-\frac{p}{2}-q\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten von \(x\) statt konstanten Term betrachtet</p>]]></text>
+        <text><![CDATA[<p>Den Term außerhalb der Wurzel mit der Diskriminante vermischt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__quadratische-funktionen__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstelle gehört zum Faktor \(x-6\)?</p>]]></text>
+      <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=9\). Wie viele verschiedene reelle Nullstellen hat sie?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=6\)</p>]]></text>
+      <text><![CDATA[<p>zwei</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-6\)</p>]]></text>
+      <text><![CDATA[<p>eine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Eine positive Diskriminante wurde mit dem Fall \(D=0\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\)</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Variable fälschlich direkt null gesetzt</p>]]></text>
+        <text><![CDATA[<p>Eine positive Diskriminante wurde als Fall ohne reelle Nullstellen gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\)</p>]]></text>
+      <text><![CDATA[<p>neun</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten von \(x\) statt konstanten Term betrachtet</p>]]></text>
+        <text><![CDATA[<p>Den Wert der Diskriminante mit der Anzahl der Nullstellen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__quadratische-funktionen__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x+3)(x+5)\)?</p>]]></text>
+      <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=0\). Wie viele verschiedene reelle Nullstellen hat sie?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=-5\)</p>]]></text>
+      <text><![CDATA[<p>eine</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Den Fall \(D=0\) mit einer positiven Diskriminante verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=5\)</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+5\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Den Fall \(D=0\) als negative Diskriminante gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-5\)</p>]]></text>
+      <text><![CDATA[<p>unendlich viele</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+3\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Eine doppelte Nullstelle fälschlich als unendlich viele Lösungen gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=3x(x-4)\)?</p>]]></text>
+      <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=-4\). Wie viele reelle Nullstellen hat sie?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=0\) und \(x_2=4\)</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=4\)</p>]]></text>
+      <text><![CDATA[<p>eine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor \(3\) statt Faktor \(x\) als Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Eine negative Diskriminante wurde mit dem Fall \(D=0\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=0\) und \(x_2=-4\)</p>]]></text>
+      <text><![CDATA[<p>zwei</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x-4\) wurde das Vorzeichen beim Nullsetzen nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Eine negative Diskriminante wurde als positive Diskriminante gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-4\)</p>]]></text>
+      <text><![CDATA[<p>vier</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor als Nullstelle verwendet und zusätzlich das Vorzeichen der zweiten Nullstelle vertauscht</p>]]></text>
+        <text><![CDATA[<p>Den Betrag der Diskriminante mit der Anzahl der Nullstellen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__quadratische-funktionen__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie beeinflusst der Vorfaktor \(5\) in \(f(x)=5(x-2)(x+4)\) die Nullstellen?</p>]]></text>
+      <text><![CDATA[<p>Für \(x^2-2x-3=0\) wurde \(D=4\) berechnet. Welcher nächste Ausdruck ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Er verändert die Nullstellen nicht.</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=1\pm\sqrt{4}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er verschiebt beide Nullstellen um \(5\).</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=-1\pm\sqrt{4}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor fälschlich als Verschiebung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen bei \(-\frac{p}{2}\) mit \(p=-2\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er multipliziert beide Nullstellen mit \(5\).</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=1\pm4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor fälschlich auf die Nullstellen übertragen</p>]]></text>
+        <text><![CDATA[<p>Die Wurzel aus der Diskriminante nicht gebildet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er erzeugt die zusätzliche Nullstelle \(x=5\).</p>]]></text>
+      <text><![CDATA[<p>\(x_{1{,}2}=2\pm\sqrt{4}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor fälschlich als weiterer Linearfaktor gedeutet</p>]]></text>
+        <text><![CDATA[<p>\(p\) nicht halbiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__quadratische-funktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x-2)^2\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt bereits \(x_{1{,}2}=2\pm3\). Welche Nullstellen folgen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=2\) ist eine doppelte Nullstelle.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=5\) und \(x_2=-1\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-2\) ist eine doppelte Nullstelle.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=6\) und \(x_2=-1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors nicht gewechselt</p>]]></text>
+        <text><![CDATA[<p>Beim Plusfall fälschlich multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=2\) und \(x=-2\) sind Nullstellen.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=5\) und \(x_2=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Quadrat fälschlich als Plus-minus-Zeichen vor der Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Beim Minusfall das negative Ergebnis als positiv notiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\) ist die einzige Nullstelle.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=2\) und \(x_2=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Variable statt Faktor \(x-2\) null gesetzt</p>]]></text>
+        <text><![CDATA[<p>Die beiden Zahlen ohne Plus- und Minusrechnung übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>

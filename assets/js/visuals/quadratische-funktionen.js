@@ -5,7 +5,7 @@
 
 import { themeTextColor } from "./plotly-defaults.js?v=20261217-papier";
 
-export function buildQuadratischeFunktionenFigure({ a, b, c, xMin = -6, xMax = 6, yMin = -8, yMax = 12 }) {
+export function buildQuadratischeFunktionenFigure({ a, b, c, xMin = -6, xMax = 6, yMin = -8, yMax = 12, normalparabel = false }) {
     const step = 0.05;
     const xWerte = [];
     for (let x = xMin; x <= xMax + step / 2; x += step) xWerte.push(x);
@@ -23,6 +23,20 @@ export function buildQuadratischeFunktionenFigure({ a, b, c, xMin = -6, xMax = 6
             hoverinfo: "name+x+y",
         },
     ];
+
+    // Normalparabel y = x² zum Vergleich (gestrichelt, grau)
+    if (normalparabel) {
+        data.unshift({
+            x: xWerte,
+            y: xWerte.map((x) => x * x),
+            type: "scatter",
+            mode: "lines",
+            name: "y = x²",
+            line: { width: 1.5, dash: "dash", color: themeTextColor() },
+            opacity: 0.45,
+            hoverinfo: "skip",
+        });
+    }
 
     // Scheitelpunkt markieren (falls a ≠ 0)
     if (a !== 0) {

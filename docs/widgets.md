@@ -26,7 +26,7 @@ Widgets werden per `{% include widgets/widget-*.html %}` eingebunden und über S
 | Monoalphabetische Substitution | `widget-monoalphabetische-substitution.html` | `.ms-widget` | Geheimtext + Häufigkeitsanalyse + Zuordnung |
 | Lineare Funktionen | `widget-lineare-funktionen.html` | `.lf-widget` | Graph + Wertetabelle |
 | h-Methode der Ableitung | `widget-h-methode-ableitung.html` | `.qhm-widget` | Graph von $f(x)=x^2$ + Sekante/Tangente + Differenzenquotient |
-| Quadratische Funktionen | `widget-quadratische-funktionen.html` | `.qf-widget` | Graph + Wertetabelle + Formel |
+| Quadratische Funktionen | `widget-quadratische-funktionen.html` | `.qf-widget` | Graph mit markiertem Scheitelpunkt + Wertetabelle + Formel + Infozeile (Scheitelpunkt, Öffnung; Hinweis bei $a=0$). Parameter `form` (`nf`: Regler $a$, $b$, $c$, Standard; `spf`: Regler $a$, $d$, $e$ der Scheitelpunktform), Startwerte `a`, `b`, `c` bzw. `a`, `d`, `e`, `normalparabel` (`true`: $y=x^2$ gestrichelt zum Vergleich). `id` (Pflicht bei mehreren Widgets). Mehrere Instanzen je Seite möglich |
 | Gauß-Schritte | `widget-gauss-schritte.html` | `.gauss-widget` | Matrix mit Schritt-für-Schritt-Umformungen (vor/zurück); Parameter `id`, `matrix`, `steps`, optional `split` (Spalten links vom Strich, Standard: alle außer der letzten, z. B. `2` für $(A\mid E)$) und `done` (Text nach dem letzten Schritt); kein Plotly |
 | Regression erkennen | `widget-punktwolke-regression.html` | `.pr-widget` | Zufällige Punktewolke + verzögert eingeblendete Regressionsfunktion |
 | Regression Minimierung | `widget-regression-minimierung.html` | `.rm-widget` | Feste Punktwolke + verstellbare Gerade + Residuen-Quadrate + Quadratsumme (SSE) |

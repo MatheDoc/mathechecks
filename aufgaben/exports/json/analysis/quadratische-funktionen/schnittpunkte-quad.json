@@ -1,222 +1,222 @@
 [
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-x^2-2x+7 $$$$ g(x)=-x+1 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-0{,}75x^2-0{,}25x+2{,}5 $$$$ g(x)=2x-5 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-3,00:0,01}$ y = ${1:NUMERICAL:=4,00:0,01}",
-      "$ x = ${1:NUMERICAL:=2,00:0,01}$ y = ${1:NUMERICAL:=-1,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-15,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=x^2+7x-14 $$$$ g(x)=-2x^2+x-5 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-0{,}5x^2+2x+5 $$$$ g(x)=4x+3 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-3,00:0,01}$ y = ${1:NUMERICAL:=-26,00:0,01}",
-      "$ x = ${1:NUMERICAL:=1,00:0,01}$ y = ${1:NUMERICAL:=-6,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-4,83:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-16,31:0,03}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=0,83:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=6,31:0,03}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-x^2+6x+2 $$$$ g(x)=-2x^2+2x+2 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Parabel $ g $ mit$$ f(x)=1{,}75x^2-0{,}75x+3{,}25 $$$$ g(x)=2{,}5x^2-2 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-4,00:0,01}$ y = ${1:NUMERICAL:=-38,00:0,01}",
-      "$ x = ${1:NUMERICAL:=0,00:0,01}$ y = ${1:NUMERICAL:=2,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-3,19:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=23,48:0,09}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=2,19:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=10,02:0,07}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=2x^2+x-2 $$$$ g(x)=-x^2-2x-2 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-1{,}5x^2+5x+20 $$$$ g(x)=2x+5 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=-1,00:0,01}",
-      "$ x = ${1:NUMERICAL:=0,00:0,01}$ y = ${1:NUMERICAL:=-2,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-2,32:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=0,37:0,02}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=4,32:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=13,63:0,02}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=2x^2-3x-6 $$$$ g(x)=x $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Parabel $ g $ mit$$ f(x)=-1{,}25x^2-7x-8{,}5 $$$$ g(x)=0{,}25x^2+2x+5 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=-1,00:0,01}",
-      "$ x = ${1:NUMERICAL:=3,00:0,01}$ y = ${1:NUMERICAL:=3,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,25:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=1,25:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=2x^2-9x-14 $$$$ g(x)=-x^2-2 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-4x^2-21x-31 $$$$ g(x)=3x+1 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=-3,00:0,01}",
-      "$ x = ${1:NUMERICAL:=4,00:0,01}$ y = ${1:NUMERICAL:=-18,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-11,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-2x^2+x+2 $$$$ g(x)=-x^2+2x-4 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=5x^2+4x+9 $$$$ g(x)=4x-6 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-3,00:0,01}$ y = ${1:NUMERICAL:=-19,00:0,01}",
-      "$ x = ${1:NUMERICAL:=2,00:0,01}$ y = ${1:NUMERICAL:=-4,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-2x^2+2x+11 $$$$ g(x)=-x^2+3x-1 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Parabel $ g $ mit$$ f(x)=-1{,}5x^2+1{,}75x+5{,}5 $$$$ g(x)=-x^2+2x+3 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-4,00:0,01}$ y = ${1:NUMERICAL:=-29,00:0,01}",
-      "$ x = ${1:NUMERICAL:=3,00:0,01}$ y = ${1:NUMERICAL:=-1,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-2,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-8,25:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=3,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-x^2+5x-11 $$$$ g(x)=-2x-1 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-0{,}5x^2-1{,}75x-1{,}75 $$$$ g(x)=-1 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=2,00:0,01}$ y = ${1:NUMERICAL:=-5,00:0,01}",
-      "$ x = ${1:NUMERICAL:=5,00:0,01}$ y = ${1:NUMERICAL:=-11,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=-0,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=x^2-2x+8 $$$$ g(x)=3x+4 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Parabel $ g $ mit$$ f(x)=-4{,}2x^2-17x-1 $$$$ g(x)=-0{,}2x^2-x-1 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=1,00:0,01}$ y = ${1:NUMERICAL:=7,00:0,01}",
-      "$ x = ${1:NUMERICAL:=4,00:0,01}$ y = ${1:NUMERICAL:=16,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-0,20:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=0,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-2x^2+3x-4 $$$$ g(x)=-x^2-2x $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-1{,}5x^2+14x-27 $$$$ g(x)=2x-3 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=1,00:0,01}$ y = ${1:NUMERICAL:=-3,00:0,01}",
-      "$ x = ${1:NUMERICAL:=4,00:0,01}$ y = ${1:NUMERICAL:=-24,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=5,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=5,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-2x^2-6 $$$$ g(x)=2x-6 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-4x^2-11x+6 $$$$ g(x)=x-2 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=-8,00:0,01}",
-      "$ x = ${1:NUMERICAL:=0,00:0,01}$ y = ${1:NUMERICAL:=-6,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-3,56:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-5,56:0,02}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=0,56:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-1,44:0,02}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-x^2-9x-10 $$$$ g(x)=-2x $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Parabel $ g $ mit$$ f(x)=-4x^2-12x+17 $$$$ g(x)=-2x^2-4x-3 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-5,00:0,01}$ y = ${1:NUMERICAL:=10,00:0,01}",
-      "$ x = ${1:NUMERICAL:=-2,00:0,01}$ y = ${1:NUMERICAL:=4,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-5,74:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-45,97:0,11}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=1,74:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-16,03:0,07}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=x^2+2x+2 $$$$ g(x)=-x $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=-1{,}5x^2+3x+1{,}5 $$$$ g(x)=+6 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-2,00:0,01}$ y = ${1:NUMERICAL:=2,00:0,01}",
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=1,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=NONE}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=NONE}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=x^2-8x-19 $$$$ g(x)=-2x^2-2x+5 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=2x^2+7x $$$$ g(x)=2x-2 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-2,00:0,01}$ y = ${1:NUMERICAL:=1,00:0,01}",
-      "$ x = ${1:NUMERICAL:=4,00:0,01}$ y = ${1:NUMERICAL:=-35,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-6,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=-0,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-x^2+4x-2 $$$$ g(x)=-2x+3 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=2{,}5x^2+15{,}5x+35 $$$$ g(x)=-2x+5 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=1,00:0,01}$ y = ${1:NUMERICAL:=1,00:0,01}",
-      "$ x = ${1:NUMERICAL:=5,00:0,01}$ y = ${1:NUMERICAL:=-7,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=13,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=11,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=2x^2-9x-14 $$$$ g(x)=-x^2-3x-5 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=0{,}5x^2+0{,}5x+6 $$$$ g(x)=-2x+3 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=-3,00:0,01}",
-      "$ x = ${1:NUMERICAL:=3,00:0,01}$ y = ${1:NUMERICAL:=-23,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=9,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=7,00:0,01}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=2x^2+9x+2 $$$$ g(x)=x-4 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Parabel $ g $ mit$$ f(x)=4{,}75x^2+18x-15 $$$$ g(x)=0{,}75x^2-2x+1 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-3,00:0,01}$ y = ${1:NUMERICAL:=-7,00:0,01}",
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=-5,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-5,70:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=36,78:0,07}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=0,70:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-0,03:0,02}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-x^2+x+3 $$$$ g(x)=+1 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Parabel $ g $ mit$$ f(x)=-3{,}75x^2+5{,}25x+4{,}75 $$$$ g(x)=-3x^2+3x-2 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-1,00:0,01}$ y = ${1:NUMERICAL:=1,00:0,01}",
-      "$ x = ${1:NUMERICAL:=2,00:0,01}$ y = ${1:NUMERICAL:=1,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-1,85:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-17,88:0,09}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=4,85:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-58,12:0,15}$ \\big) $</span>"
     ]
   },
   {
-    "einleitung": "Bestimme die Schnittpunkte von $ f $ und $ g $.$$ f(x)=-x^2-2x+12 $$$$ g(x)=x^2+4x+4 $$Gib die Schnittpunkte nach aufsteigender $ x $-Koordinate geordnet an.",
+    "einleitung": "Gegeben sind die Parabel $ f $ und die Gerade $ g $ mit$$ f(x)=2{,}5x^2-5{,}25x-15{,}75 $$$$ g(x)=-4x+3 $$Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. Gib sie nach aufsteigender $ x $-Koordinate an. Bei nur einem Schnittpunkt: beide Punkte gleich angeben.",
     "fragen": [
-      "Schnittpunkt $ S_1 $",
-      "Schnittpunkt $ S_2 $"
+      "Gib den ersten Schnittpunkt an.",
+      "Gib den zweiten Schnittpunkt an."
     ],
     "antworten": [
-      "$ x = ${1:NUMERICAL:=-4,00:0,01}$ y = ${1:NUMERICAL:=4,00:0,01}",
-      "$ x = ${1:NUMERICAL:=1,00:0,01}$ y = ${1:NUMERICAL:=9,00:0,01}"
+      "<span class=\"eingabe-gruppe\">$ S_1\\big( ${1:NUMERICAL_OPT:=-2,50:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=13,00:0,01}$ \\big) $</span>",
+      "<span class=\"eingabe-gruppe\">$ S_2\\big( ${1:NUMERICAL_OPT:=3,00:0,01}$ \\,\\big|\\, ${1:NUMERICAL_OPT:=-9,00:0,01}$ \\big) $</span>"
     ]
   }
 ]

@@ -5,10 +5,10 @@ permalink: /lernbereiche/lineare-algebra/lineare-gleichungssysteme/beispiele/01-
 Gesucht ist die Lösung des LGS
 
 $$
-\begin{align}
-x + 2y &= 21 \\
-4x - 2y &= -6
-\end{align}
+\begin{align*}
+\mathrm{I}:\quad x + 2y &= 21 \\
+\mathrm{II}:\quad 4x - 2y &= -6
+\end{align*}
 $$
 
 - Gleichsetzungsverfahren:
@@ -37,9 +37,9 @@ $$
 
     $$
     \begin{align*}
-    4(21 - 2y) - 2y &= -6\quad :4\\
-    21 - 2y - \frac{1}{2}y &= -\frac{3}{2}\quad +\frac{3}{2}+\frac{5}{2}y\\
-    \frac{5}{2}y &= \frac{27}{2}\quad :\frac{5}{2}\\
+    4(21 - 2y) - 2y &= -6\\
+    84 - 10y &= -6\quad -84\\
+    -10y &= -90\quad :(-10)\\
     y &= 9
     \end{align*}
     $$
@@ -48,23 +48,17 @@ $$
 
 - Additionsverfahren:
 
-    Addieren der beiden Gleichungen:
-    
+    Damit $x$ herausfällt, wird $\mathrm{I}$ mit $4$ multipliziert und $\mathrm{II}$ davon subtrahiert:
+
     $$
     \begin{align*}
-    5x &= 15\quad :5\\
-    x &= 3
+    4\cdot\mathrm{I}:\quad 4x + 8y &= 84\\
+    4\cdot\mathrm{I}-\mathrm{II}:\quad 8y-(-2y) &= 84-(-6)\\
+    10y &= 90\quad :10\\
+    y &= 9
     \end{align*}
     $$
 
-    Einsetzen in die erste Gleichung:
-    
-    $$
-    \begin{align*}
-    3 + 2y = 21\quad -3\\
-    2y = 18\quad :2\\
-    y = 9
-    \end{align*}
-    $$
+    Weiter gilt $ x = 21 - 2\cdot 9 = 3 $.
 
-
+Alle drei Verfahren liefern die Lösung $x=3$, $y=9$.

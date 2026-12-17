@@ -1,6 +1,6 @@
 """Generator 02 – Graph → Gleichung (quadratisch).
 
-1 Graph, Gleichung in SPF und FF; a ∈ {-2,-1,-0.5,0.5,1,2}.
+1 Graph, Gleichung in SPF und FF; a aus ±{0,25; 0,5; 1; 1,5; 2; 3}.
 Nur Funktionen mit zwei reellen Nullstellen (ganzzahlig).
 """
 
@@ -27,7 +27,7 @@ class GraphZuGleichungQuadGenerator(TaskGenerator):
         tasks: list[Task] = []
         used: set[tuple[float, int, int]] = set()
 
-        a_pool = [-2, -1, -0.5, -0.25, 0.25, 0.5, 1, 2]
+        a_pool = [-3, -2, -1.5, -1, -0.5, -0.25, 0.25, 0.5, 1, 1.5, 2, 3]
 
         while len(tasks) < count:
             a = rng.choice(a_pool)
@@ -70,8 +70,8 @@ class GraphZuGleichungQuadGenerator(TaskGenerator):
                     "$ f $ in der angegebenen Form."
                 ),
                 fragen=[
-                    "Scheitelpunktform:",
-                    "Faktorisierte Form:",
+                    "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
+                    "Gib die Gleichung von $ f $ in faktorisierter Form an.",
                 ],
                 antworten=[
                     (

@@ -20,6 +20,541 @@
       <text>analysis__quadratische-funktionen__01-01</text>
     </name>
     <questiontext format="html">
+      <text><![CDATA[<p>Eine Tabelle hat gleiche \(x\)-Schritte, die ersten Differenzen der Funktionswerte sind \(3;\ 5;\ 7;\ 9\). Welcher Zusammenhang liegt vor?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>quadratisch</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>linear</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>erste Differenzen nicht konstant, daher linear ausgeschlossen, aber nicht weiter geprüft</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>zweite Differenzen (konstant 2) übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Eine Tabelle hat gleiche \(x\)-Schritte, die ersten Differenzen der Funktionswerte sind \(4;\ 4;\ 4;\ 4\). Welcher Zusammenhang liegt vor?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>linear</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>konstante Differenzen mit konstanten zweiten Differenzen verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kriterium für linear unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-03</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Die Funktionswerte einer Tabelle mit gleichen \(x\)-Schritten lauten \(1;\ 2;\ 4;\ 8;\ 16\). Welcher Zusammenhang liegt vor?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>wachsende Zuwächse vorschnell als quadratisch gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>linear</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>nur die Zunahme gesehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-04</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Was ist bei einer quadratischen Funktion mit gleichen \(x\)-Schritten in der Wertetabelle konstant?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>die zweiten Differenzen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>die ersten Differenzen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kriterium für lineare Funktionen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>die Quotienten aufeinanderfolgender Werte</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kriterium für exponentielles Wachstum</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>die Funktionswerte</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Zusammenhang nicht verstanden</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-05</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welche Funktion ist quadratisch?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f(x)=x(4-x)\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=(x+3)^2-x^2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Quadrat in der Klammer gesehen, \(x^2\) hebt sich aber weg</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=2^x\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Exponentialfunktion mit Potenz verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=3x+9\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>lineare Funktion</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welcher Zusammenhang liegt bei \(f(x)=(x+5)^2-x^2\) vor?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>linear</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>nur das Quadrat gesehen, nicht ausmultipliziert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Term nicht vereinfacht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>konstant</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\(10x\) beim Ausmultiplizieren vergessen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-07</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Wie verändert sich der Flächeninhalt eines Quadrats, wenn die Seitenlänge verdoppelt wird?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Er wird vervierfacht.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Er wird verdoppelt.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>proportionalen Zusammenhang angenommen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Er wächst um 4 Einheiten.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>additiv statt multiplikativ gedacht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Er bleibt gleich.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Zusammenhang nicht erkannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Welcher Zusammenhang ist quadratisch?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Flächeninhalt eines Kreises in Abhängigkeit vom Radius</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Umfang eines Kreises in Abhängigkeit vom Radius</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Umfang wächst linear mit dem Radius</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Preis in Abhängigkeit von der Menge bei festem Stückpreis</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>proportionaler, also linearer Zusammenhang</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Kontostand bei jährlich 3 % Zinsen in Abhängigkeit von der Zeit</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>exponentielles Wachstum</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Für \(f(x)=ax^2+bx+c\) gilt \(a=0\). Welche Art von Funktion liegt vor?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>eine lineare Funktion</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>eine quadratische Funktion</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Bedingung \(a\neq0\) übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>eine Exponentialfunktion</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Funktionstypen verwechselt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>keine Funktion</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Begriff Funktion missverstanden</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__01-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Die zweiten Differenzen einer Wertetabelle mit gleichen \(x\)-Schritten sind alle \(0\). Welcher Zusammenhang liegt vor?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>linear</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>konstante zweite Differenzen ohne Blick auf den Wert 0 gedeutet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>weder linear noch quadratisch</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Prüfkriterium falsch angewendet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Prüfkriterium unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__02</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__02-01</text>
+    </name>
+    <questiontext format="html">
       <text><![CDATA[<p>Der Graph von \(f(x)=2x^2-3\) ist eine Parabel. In welche Richtung ist sie geöffnet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
@@ -70,7 +605,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-02</text>
+      <text>analysis__quadratische-funktionen__02-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Der Graph von \(f(x)=-3x^2+1\) ist eine Parabel. In welche Richtung ist sie geöffnet?</p>]]></text>
@@ -123,7 +658,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-03</text>
+      <text>analysis__quadratische-funktionen__02-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=(x-2)^2-3\)?</p>]]></text>
@@ -176,7 +711,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-04</text>
+      <text>analysis__quadratische-funktionen__02-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welchen Scheitel hat die Parabel zu \(f(x)=-2(x+1)^2+4\)?</p>]]></text>
@@ -229,7 +764,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-05</text>
+      <text>analysis__quadratische-funktionen__02-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x-2)(x+3)\)?</p>]]></text>
@@ -282,7 +817,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-06</text>
+      <text>analysis__quadratische-funktionen__02-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=-(x+1)(x-4)\)?</p>]]></text>
@@ -335,7 +870,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-07</text>
+      <text>analysis__quadratische-funktionen__02-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat den Scheitel \(S(1\mid -2)\). Welche Gleichung passt?</p>]]></text>
@@ -388,7 +923,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-08</text>
+      <text>analysis__quadratische-funktionen__02-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel ist nach unten geöffnet und hat die Nullstellen \(-2\) und \(2\). Welche Gleichung passt?</p>]]></text>
@@ -441,7 +976,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-09</text>
+      <text>analysis__quadratische-funktionen__02-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine nach oben geöffnete Parabel berührt die \(x\)-Achse im Punkt \((3\mid 0)\). Welche Gleichung passt?</p>]]></text>
@@ -494,7 +1029,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__01-10</text>
+      <text>analysis__quadratische-funktionen__02-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel ist nach oben geöffnet und hat die Nullstellen \(-1\) und \(3\). Welche Gleichung passt?</p>]]></text>
@@ -547,12 +1082,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__02</text>
+      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__03</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-01</text>
+      <text>analysis__quadratische-funktionen__03-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(2\mid -1)\) und den Öffnungsfaktor \(a=1\). Welche Scheitelpunktform passt?</p>]]></text>
@@ -605,7 +1140,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-02</text>
+      <text>analysis__quadratische-funktionen__03-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(-1\mid 3)\) und den Öffnungsfaktor \(a=-1\). Welche Scheitelpunktform passt?</p>]]></text>
@@ -658,7 +1193,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-03</text>
+      <text>analysis__quadratische-funktionen__03-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(-2\) und \(4\) sowie \(a=1\). Welche faktorisierte Form passt?</p>]]></text>
@@ -711,7 +1246,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-04</text>
+      <text>analysis__quadratische-funktionen__03-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(1\) und \(5\) sowie \(a=-1\). Welche faktorisierte Form passt?</p>]]></text>
@@ -764,7 +1299,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-05</text>
+      <text>analysis__quadratische-funktionen__03-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Ein Graph hat den Scheitel \(S(3\mid 2)\). Welcher Ansatz ist richtig, solange \(a\) noch unbekannt ist?</p>]]></text>
@@ -817,7 +1352,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-06</text>
+      <text>analysis__quadratische-funktionen__03-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(1\mid 2)\) und geht durch \((2\mid 3)\). Welche Gleichung bestimmt \(a\)?</p>]]></text>
@@ -870,7 +1405,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-07</text>
+      <text>analysis__quadratische-funktionen__03-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(0\mid 1)\) und geht durch \((1\mid -1)\). Wie groß ist \(a\)?</p>]]></text>
@@ -923,7 +1458,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-08</text>
+      <text>analysis__quadratische-funktionen__03-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(0\) und \(2\) und geht durch \((1\mid -1)\). Wie groß ist \(a\)?</p>]]></text>
@@ -976,7 +1511,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-09</text>
+      <text>analysis__quadratische-funktionen__03-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat die Nullstellen \(-1\) und \(1\) und geht durch \((0\mid 2)\). Wie groß ist \(a\)?</p>]]></text>
@@ -1029,7 +1564,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__02-10</text>
+      <text>analysis__quadratische-funktionen__03-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Eine Parabel hat den Scheitel \(S(2\mid 0)\) und geht durch \((3\mid 2)\). Welche Gleichung passt?</p>]]></text>
@@ -1082,12 +1617,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__03</text>
+      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__04</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-01</text>
+      <text>analysis__quadratische-funktionen__04-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(f(x)=x^2+2\): Welcher Tabellenwert gehört zu \(x=3\)?</p>]]></text>
@@ -1140,7 +1675,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-02</text>
+      <text>analysis__quadratische-funktionen__04-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(f(x)=2x^2-1\): Welcher Tabellenwert gehört zu \(x=2\)?</p>]]></text>
@@ -1193,7 +1728,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-03</text>
+      <text>analysis__quadratische-funktionen__04-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(f(x)=x^2-4x\): Welcher Tabellenwert gehört zu \(x=-1\)?</p>]]></text>
@@ -1246,60 +1781,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=(x-1)^2-2\): Welcher Tabellenwert gehört zu \(x=1\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(1)=-2\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(1)=0\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Der Summand \(-2\) wurde vergessen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(1)=2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des Summanden außerhalb der Klammer verwechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(1)=-1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Die Verschiebung \(-1\) innerhalb der Klammer wurde weggelassen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__03-05</text>
+      <text>analysis__quadratische-funktionen__04-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(f(x)=-x^2+4\): Welcher Tabellenwert gehört zu \(x=2\)?</p>]]></text>
@@ -1352,7 +1834,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-06</text>
+      <text>analysis__quadratische-funktionen__04-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Die Symmetrieachse einer Parabel ist \(x=2\). Zu welchem \(x\)-Wert ist \(x=1\) symmetrisch?</p>]]></text>
@@ -1405,60 +1887,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-07</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Die Symmetrieachse einer Parabel ist \(x=-1\). Zu welchem \(x\)-Wert ist \(x=-3\) symmetrisch?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>An der \(y\)-Achse statt an \(x=-1\) gespiegelt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Die Symmetrieachse selbst statt des Spiegelwerts gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>In gleicher Richtung weitergegangen statt zu spiegeln</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__03-08</text>
+      <text>analysis__quadratische-funktionen__04-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für eine Parabel mit Symmetrieachse \(x=1\) gilt \(f(-1)=7\). Welcher weitere Wert folgt durch Symmetrie?</p>]]></text>
@@ -1511,7 +1940,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-09</text>
+      <text>analysis__quadratische-funktionen__04-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>In einer symmetrischen Wertetabelle gilt \(f(0)=4\) und \(f(4)=4\). Wo liegt die Symmetrieachse?</p>]]></text>
@@ -1564,10 +1993,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__03-10</text>
+      <text>analysis__quadratische-funktionen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Wertetabelle gehört zu einer Parabel mit Scheitelstelle \(x=0\). Es gilt \(f(2)=6\). Welcher Wert muss ebenfalls \(6\) sein?</p>]]></text>
+      <text><![CDATA[<p>Eine Wertetabelle einer quadratischen Funktion enthält \(f(1)=0\), \(f(2)=-2\), \(f(3)=0\). Wie lautet der Scheitelpunkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1591,38 +2020,144 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f(-2)\)</p>]]></text>
+      <text><![CDATA[<p>\(S(2\mid -2)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(0)\)</p>]]></text>
+      <text><![CDATA[<p>\(S(-2\mid 2)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelstelle statt symmetrischer Stelle gewählt</p>]]></text>
+        <text><![CDATA[<p>Koordinaten vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(4)\)</p>]]></text>
+      <text><![CDATA[<p>\(S(1\mid 0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Abstand verdoppelt statt an \(x=0\) zu spiegeln</p>]]></text>
+        <text><![CDATA[<p>Nullstelle statt Scheitelpunkt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(-4)\)</p>]]></text>
+      <text><![CDATA[<p>\(S(2\mid 0)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gespiegelt und zugleich den Abstand verdoppelt</p>]]></text>
+        <text><![CDATA[<p>Scheitelstelle mit Nullstellen-Wert kombiniert</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__04-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Eine Parabel hat den Scheitelpunkt \(S(2\mid 1)\), außerdem gilt \(f(3)=4\). Wie groß ist \(a\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(4\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Funktionswert ohne Abzug von \(e\) übernommen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(5\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\(e\) addiert statt subtrahiert</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(\frac{1}{3}\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Kehrwert gebildet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__04-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Eine Wertetabelle zeigt die Nullstellen \(x=-1\) und \(x=4\). Welcher Ansatz passt?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f(x)=a(x+1)(x-4)\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=a(x-1)(x+4)\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen in den Klammern vertauscht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=a(x+1)^2+4\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Scheitelpunktform statt faktorisierter Form</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=(x-1)(x-4)\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen falsch und Faktor \(a\) vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__04</text>
+      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__05</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-01</text>
+      <text>analysis__quadratische-funktionen__05-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Auf welche Form muss eine quadratische Gleichung vor der Anwendung der \(p\)-\(q\)-Formel gebracht werden?</p>]]></text>
@@ -1657,7 +2192,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(ax^2+bx+c=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die allgemeine Form ist noch nicht auf den Leitkoeffizienten \(1\) normiert</p>]]></text>
+        <text><![CDATA[<p>Die Normalform ist noch nicht auf den Leitkoeffizienten \(1\) normiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1675,7 +2210,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-02</text>
+      <text>analysis__quadratische-funktionen__05-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wie wird \(2x^2+4x-6=0\) für die \(p\)-\(q\)-Formel normiert?</p>]]></text>
@@ -1728,10 +2263,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-03</text>
+      <text>analysis__quadratische-funktionen__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In \(x^2-6x+5=0\): Welche Werte haben \(p\) und \(q\)?</p>]]></text>
+      <text><![CDATA[<p>Wie lautet die normierte Form von \(-2x^2+8x+10=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1755,33 +2290,33 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(p=-6\), \(q=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2-4x-5=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p=6\), \(q=5\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+8x+10=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen von \(p\) beim Ablesen verändert</p>]]></text>
+        <text><![CDATA[<p>Faktor \(-2\) einfach weggelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p=-6\), \(q=-5\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2+4x+5=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen von \(q\) beim Ablesen verändert</p>]]></text>
+        <text><![CDATA[<p>beim Teilen durch \(-2\) die Vorzeichen nicht umgekehrt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p=1\), \(q=-6\)</p>]]></text>
+      <text><![CDATA[<p>\(x^2-4x+10=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizient und linearer Koeffizient als \(p\) und \(q\) verwendet</p>]]></text>
+        <text><![CDATA[<p>nur das \(x\)-Glied geteilt</p>]]></text>
       </feedback>
     </answer>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-04</text>
+      <text>analysis__quadratische-funktionen__05-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche \(p\)-\(q\)-Formel ist richtig?</p>]]></text>
@@ -1834,7 +2369,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-05</text>
+      <text>analysis__quadratische-funktionen__05-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Wie lautet die Diskriminante bei der \(p\)-\(q\)-Formel?</p>]]></text>
@@ -1887,7 +2422,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-06</text>
+      <text>analysis__quadratische-funktionen__05-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=9\). Wie viele verschiedene reelle Nullstellen hat sie?</p>]]></text>
@@ -1940,7 +2475,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-07</text>
+      <text>analysis__quadratische-funktionen__05-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=0\). Wie viele verschiedene reelle Nullstellen hat sie?</p>]]></text>
@@ -1993,7 +2528,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-08</text>
+      <text>analysis__quadratische-funktionen__05-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für eine quadratische Gleichung gilt \(D=-4\). Wie viele reelle Nullstellen hat sie?</p>]]></text>
@@ -2046,7 +2581,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-09</text>
+      <text>analysis__quadratische-funktionen__05-09</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für \(x^2-2x-3=0\) wurde \(D=4\) berechnet. Welcher nächste Ausdruck ist richtig?</p>]]></text>
@@ -2099,7 +2634,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__04-10</text>
+      <text>analysis__quadratische-funktionen__05-10</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Es gilt bereits \(x_{1{,}2}=2\pm3\). Welche Nullstellen folgen?</p>]]></text>
@@ -2152,12 +2687,12 @@
   </question>
   <question type="category">
     <category>
-      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__05</text>
+      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__06</text>
     </category>
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__05-01</text>
+      <text>analysis__quadratische-funktionen__06-01</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Aussage ist der Satz vom Nullprodukt?</p>]]></text>
@@ -2210,60 +2745,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__05-02</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x-3)(x+2)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-2\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+2\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=-2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x-3\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__05-03</text>
+      <text>analysis__quadratische-funktionen__06-02</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=4(x+1)(x-5)\)?</p>]]></text>
@@ -2316,60 +2798,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__05-04</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=-2(x-4)(x-1)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=4\) und \(x_2=1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=-1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-2\) und \(x_2=4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor \(-2\) fälschlich als Nullstelle verwendet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=2\) und \(x_2=1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Betrag des Vorfaktors fälschlich als Nullstelle verwendet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__05-05</text>
+      <text>analysis__quadratische-funktionen__06-03</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstelle gehört zum Faktor \(x+7\)?</p>]]></text>
@@ -2422,113 +2851,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__05-06</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstelle gehört zum Faktor \(x-6\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=6\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-6\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Variable fälschlich direkt null gesetzt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten von \(x\) statt konstanten Term betrachtet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__05-07</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x+3)(x+5)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=-5\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+5\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+3\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__05-08</text>
+      <text>analysis__quadratische-funktionen__06-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=3x(x-4)\)?</p>]]></text>
@@ -2581,60 +2904,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__05-09</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Wie beeinflusst der Vorfaktor \(5\) in \(f(x)=5(x-2)(x+4)\) die Nullstellen?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Er verändert die Nullstellen nicht.</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er verschiebt beide Nullstellen um \(5\).</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor fälschlich als Verschiebung gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er multipliziert beide Nullstellen mit \(5\).</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor fälschlich auf die Nullstellen übertragen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er erzeugt die zusätzliche Nullstelle \(x=5\).</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor fälschlich als weiterer Linearfaktor gedeutet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__05-10</text>
+      <text>analysis__quadratische-funktionen__06-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x-2)^2\)?</p>]]></text>
@@ -2685,67 +2955,9 @@
       </feedback>
     </answer>
   </question>
-  <question type="category">
-    <category>
-      <text>$course$/analysis/quadratische-funktionen/analysis__quadratische-funktionen__06</text>
-    </category>
-  </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__06-01</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Wann besitzt \(f(x)=a(x-d)^2+e\) reelle Nullstellen?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wenn \(-\frac{e}{a}\geq 0\) gilt.</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wenn \(-\frac{e}{a}<0\) gilt.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Existenzbedingung für die Wurzel ins Gegenteil verkehrt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wenn \(a=0\) gilt.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Quadratische Funktion durch \(a=0\) ausgeschlossen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wenn \(d=0\) gilt.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Lage der Symmetrieachse fälschlich als Existenzbedingung verwendet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__06-02</text>
+      <text>analysis__quadratische-funktionen__06-06</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Gleichung entsteht aus \((x-2)^2-9=0\)?</p>]]></text>
@@ -2798,7 +3010,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__06-03</text>
+      <text>analysis__quadratische-funktionen__06-07</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x-2)^2-9\)?</p>]]></text>
@@ -2851,7 +3063,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__06-04</text>
+      <text>analysis__quadratische-funktionen__06-08</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Besitzt \(f(x)=(x+1)^2+4\) reelle Nullstellen?</p>]]></text>
@@ -2904,222 +3116,10 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__06-05</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=(x+3)^2-4\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=-5\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Scheitelverschiebung mit falschem Vorzeichen verwendet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-3\) und \(x_2=4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Scheitelstelle und Quadratwert statt der Nullstellen angegeben</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=1\) und \(x_2=-5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim größeren Wert \(-3+2\) das Vorzeichen falsch berechnet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__06-06</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche rechte Seite erhält man aus \(2(x-1)^2-8=0\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((x-1)^2=4\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x-1)^2=8\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nach dem Addieren von \(8\) nicht durch \(2\) geteilt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x-1)^2=-4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Umstellen vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((x-1)^2=16\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Mit \(2\) multipliziert statt durch \(2\) geteilt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__06-07</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=2(x-1)^2-8\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=-1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=5\) und \(x_2=-3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Aus \((x-1)^2=4\) den Abstand \(4\) statt \(\sqrt{4}=2\) verwendet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=2\) und \(x_2=0\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Aus \(4\) fälschlich die Wurzel \(1\) gezogen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Die Nullstelle \(x=3\) wurde richtig bestimmt, aber statt des Minus-Zweigs wurde die Scheitelstelle \(x=1\) als zweite Nullstelle verwendet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__06-08</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Wie viele reelle Nullstellen hat \(f(x)=-2(x-4)^2\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>Genau eine bei \(x=4\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Zwei bei \(x=2\) und \(x=6\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorfaktor \(-2\) fälschlich als quadratischen Abstand verwendet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Keine</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Quadratgleichung mit rechter Seite \(0\) fälschlich als unlösbar angesehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau eine bei \(x=-4\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen der Scheitelstelle vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
       <text>analysis__quadratische-funktionen__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=-(x+2)^2+1\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=2x^2-6x\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3143,27 +3143,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=-3\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=3\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=3\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>\(x=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelverschiebung mit falschem Vorzeichen verwendet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle \(x=0\) beim Ausklammern verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-2\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelstelle und Quadratwert statt der Nullstellen angegeben</p>]]></text>
+        <text><![CDATA[<p>nur \(x\), nicht \(2x\) ausgeklammert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=-1\) und \(x_2=3\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=-3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Beim zweiten Wert \(-2-1\) das Vorzeichen falsch berechnet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichenfehler</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3172,7 +3172,7 @@
       <text>analysis__quadratische-funktionen__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=3(x-5)^2-27\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Nullstellen hat \(f(x)=x^2-25\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3196,27 +3196,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x_1=8\) und \(x_2=2\)</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-5\) und \(x_2=5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=14\) und \(x_2=-4\)</p>]]></text>
+      <text><![CDATA[<p>\(x=5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus \((x-5)^2=9\) den Abstand \(9\) statt \(\sqrt{9}=3\) verwendet</p>]]></text>
+        <text><![CDATA[<p>negative Lösung vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=6\) und \(x_2=4\)</p>]]></text>
+      <text><![CDATA[<p>\(x=25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus \(9\) fälschlich die Wurzel \(1\) gezogen</p>]]></text>
+        <text><![CDATA[<p>Wurzel nicht gezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_1=9\) und \(x_2=1\)</p>]]></text>
+      <text><![CDATA[<p>keine</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Aus \(9\) fälschlich die Wurzel \(4\) gezogen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen von \(-25\) falsch gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3336,59 +3336,6 @@
       <text>analysis__quadratische-funktionen__07-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=(x-1)^2\). Wie groß ist \(f(4)\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(9\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(15\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur \(4^2-1\) gerechnet und die Klammer nicht quadriert</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Quadrat nicht ausgeführt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(11\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Fälschlich \(4^2-4-1\) gerechnet</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-04</text>
-    </name>
-    <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-4x\). Wie groß ist \(f(-1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
@@ -3439,60 +3386,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__07-05</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Für welche \(x\) gilt \(x^2=9\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-3\) oder \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Negativen Wert beim Wurzelziehen übersehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-9\) oder \(x=9\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nicht die Wurzel aus \(9\), sondern \(9\) verwendet</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=-3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Positiven Wert beim Wurzelziehen übersehen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-06</text>
+      <text>analysis__quadratische-funktionen__07-04</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Für welche \(x\) gilt \((x-2)^2=4\)?</p>]]></text>
@@ -3545,166 +3439,7 @@
   </question>
   <question type="multichoice">
     <name>
-      <text>analysis__quadratische-funktionen__07-07</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Für welche \(x\) gilt \(x(x-5)=0\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=0\) oder \(x=5\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=0\) oder \(x=-5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Nullsetzen des Faktors \(x-5\) vertauscht</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nullstelle des Faktors \(x\) übersehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\) oder \(x=5\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Faktor \(x\) fälschlich bei \(x=1\) null gesetzt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-08</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-1\). Für welche \(x\) gilt \(f(x)=0\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-1\) oder \(x=1\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(x=1\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Negativen Wert beim Wurzelziehen übersehen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-2\) oder \(x=2\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Aus \(1\) fälschlich die Wurzel \(2\) gezogen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es gibt keine reelle Lösung.</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Gleichung \(x^2=1\) fälschlich als nicht lösbar angesehen</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-09</text>
-    </name>
-    <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(f(x)=(x+1)(x-3)\). Für welche \(x\) gilt \(f(x)=0\)?</p>]]></text>
-    </questiontext>
-    <generalfeedback format="html">
-      <text></text>
-    </generalfeedback>
-    <defaultgrade>1.0000000</defaultgrade>
-    <penalty>0.3333333</penalty>
-    <hidden>0</hidden>
-    <idnumber></idnumber>
-    <single>true</single>
-    <shuffleanswers>true</shuffleanswers>
-    <answernumbering>abc</answernumbering>
-    <showstandardinstruction>0</showstandardinstruction>
-    <correctfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
-    </correctfeedback>
-    <partiallycorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
-    </partiallycorrectfeedback>
-    <incorrectfeedback format="html">
-      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
-    </incorrectfeedback>
-    <shownumcorrect/>
-    <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(x=-1\) oder \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\) oder \(x=-3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Bei beiden Faktoren das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=-1\) oder \(x=-3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x-3\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x=1\) oder \(x=3\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Beim Faktor \(x+1\) das Vorzeichen der Nullstelle nicht gewechselt</p>]]></text>
-      </feedback>
-    </answer>
-  </question>
-  <question type="multichoice">
-    <name>
-      <text>analysis__quadratische-funktionen__07-10</text>
+      <text>analysis__quadratische-funktionen__07-05</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-4\). Für welche \(x\) gilt \(f(x)=5\)?</p>]]></text>
@@ -3752,6 +3487,271 @@
       <text><![CDATA[<p>Nur \(x=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negativen Wert beim Wurzelziehen übersehen</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-06</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2+1\). Für welche \(x\) gilt \(f(x)=-3\)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>für kein \(x\)</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x=-2\) oder \(x=2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen übersehen, Wurzel aus \(4\) gezogen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x=2\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen übersehen und negative Lösung vergessen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(x=-4\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\(-3\) und \(1\) falsch verrechnet</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-07</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=x^2-3\). Wie liegt der Punkt \(P(2\mid 3)\) zum Graphen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>oberhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>auf dem Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe nicht durchgeführt</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>unterhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vergleich umgedreht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-08</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=2x^2\). Wie liegt der Punkt \(P(-1\mid 2)\) zum Graphen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>auf dem Graphen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>oberhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>\((-1)^2\) als \(-1\) gerechnet</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>unterhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vergleich ohne Rechnung</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-09</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Gegeben ist \(f(x)=-x^2+5\). Wie liegt der Punkt \(P(1\mid 2)\) zum Graphen?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>unterhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>oberhalb des Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vergleich umgedreht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>auf dem Graphen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Vorzeichen von \(-x^2\) übersehen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Das lässt sich nicht entscheiden.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Punktprobe unbekannt</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>analysis__quadratische-funktionen__07-10</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Wie prüfst du, ob \(P(3\mid 7)\) auf dem Graphen von \(f\) liegt?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist richtig.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist teilweise richtig.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Die Antwort ist falsch.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>\(f(3)\) berechnen und mit \(7\) vergleichen</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(7)\) berechnen und mit \(3\) vergleichen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Koordinaten vertauscht</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(f(x)=0\) lösen</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nullstellen statt Punktprobe</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(3\) und \(7\) addieren</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>keine sinnvolle Methode</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5370,7 +5370,7 @@
       <text>analysis__quadratische-funktionen__11-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Brückenbogen wird durch \(h(x)\) beschrieben. \(x\) ist die waagerechte Entfernung vom linken Auflagepunkt. Was bedeutet \(h(x)\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor ist am Boden \(8\) m breit. Der Ursprung liegt am linken Fußpunkt auf dem Boden. Welche Nullstellen hat die Funktion des Tors?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5394,27 +5394,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>die Höhe des Bogens an dieser Stelle</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die gesamte Breite der Brücke</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert mit einer festen Gesamtbreite verwechselt</p>]]></text>
+        <text><![CDATA[<p>Ursprung in der Mitte angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die Länge des Bogens</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Senkrechte Höhe mit der gekrümmten Bogenlänge verwechselt</p>]]></text>
+        <text><![CDATA[<p>halbe Breite als zweite Nullstelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die Entfernung zum rechten Auflagepunkt</p>]]></text>
+      <text><![CDATA[<p>\(x=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ausgabegröße fälschlich als weitere waagerechte Entfernung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle im Ursprung vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5423,7 +5423,7 @@
       <text>analysis__quadratische-funktionen__11-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Flugbahn hat den Scheitel \(S(6\mid4)\). Was bedeutet die y-Koordinate \(4\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor ist am Boden \(8\) m breit. Der Ursprung liegt in der Mitte auf dem Boden. Welche Nullstellen hat die Funktion des Tors?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5447,27 +5447,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die maximale Flughöhe beträgt \(4\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Ball landet nach \(4\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelhöhe als Landestelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Ursprung am linken Rand angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Flugweite beträgt \(4\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-8\) und \(x_2=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vertikale Scheitelkoordinate als gesamte horizontale Flugweite gedeutet</p>]]></text>
+        <text><![CDATA[<p>volle statt halbe Breite</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Ball startet in \(4\) Einheiten Entfernung.</p>]]></text>
+      <text><![CDATA[<p>\(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelhöhe als horizontale Startposition gedeutet</p>]]></text>
+        <text><![CDATA[<p>linke Nullstelle vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5476,7 +5476,7 @@
       <text>analysis__quadratische-funktionen__11-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Flugbahn hat den Scheitel \(S(6\mid4)\). Was bedeutet die x-Koordinate \(6\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen ist \(6\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5500,27 +5500,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Nach \(6\) horizontalen Einheiten ist der Ball am höchsten.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2+6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die maximale Höhe beträgt \(6\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=a(x-6)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Horizontale Scheitelposition mit der maximalen Höhe verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe als Verschiebung nach rechts gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Ball landet bei der Höhe \(6\).</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2-6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate als Höhenangabe gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Höhe falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Flugbahn ist \(6\) Einheiten lang.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=a(x+6)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Horizontale Scheitelposition mit der Länge der gekrümmten Bahn verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe als Verschiebung nach links gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5529,7 +5529,7 @@
       <text>analysis__quadratische-funktionen__11-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Torbogen berührt den Boden bei \(x=0\) und \(x=8\). Was bedeuten diese Nullstellen?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen ist \(5\) m hoch, der Ursprung liegt im höchsten Punkt. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5553,27 +5553,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Dort trifft der Bogen auf den Boden.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Dort erreicht der Bogen seine größte Höhe.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen mit dem Scheitel verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe trotz Ursprung im Scheitel addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Dort ist der Bogen \(8\) Einheiten hoch.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2-5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Horizontale Lage einer Nullstelle als Höhe gedeutet</p>]]></text>
+        <text><![CDATA[<p>Fußpunkte statt Scheitel im Ursprung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Dort wechselt der Bogen seine Öffnungsrichtung.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=a(x-5)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen fälschlich mit einem Wechsel der Öffnungsrichtung verbunden</p>]]></text>
+        <text><![CDATA[<p>Höhe als Verschiebung nach rechts gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5582,7 +5582,7 @@
       <text>analysis__quadratische-funktionen__11-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein symmetrischer Brückenbogen hat den Scheitel \(S(5\mid3)\). Welche Ansatzform nutzt diese Angabe direkt?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen wird durch \(f(x)=-0{,}5x^2+8\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5606,27 +5606,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-5)^2+3\)</p>]]></text>
+      <text><![CDATA[<p>\(8\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-5)(x-3)\)</p>]]></text>
+      <text><![CDATA[<p>\(4\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelkoordinaten fälschlich als Nullstellen verwendet</p>]]></text>
+        <text><![CDATA[<p>Breite und Höhe verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=ax^2+5x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}5\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelkoordinaten fälschlich als Koeffizienten der Normalform eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Öffnungsfaktor als Höhe gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x+5)^2-3\)</p>]]></text>
+      <text><![CDATA[<p>\(16\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenregel der Scheitelpunktform bei beiden Koordinaten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Höhe verdoppelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5635,7 +5635,7 @@
       <text>analysis__quadratische-funktionen__11-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Torbogen hat Bodenpunkte bei \(x=1\) und \(x=7\). Welche Ansatzform nutzt diese Angaben direkt?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen wird durch \(f(x)=-x^2+9\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie breit ist er am Boden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5659,27 +5659,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-1)(x-7)\)</p>]]></text>
+      <text><![CDATA[<p>\(6\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x+1)(x+7)\)</p>]]></text>
+      <text><![CDATA[<p>\(3\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen in beiden Nullstellenfaktoren vertauscht</p>]]></text>
+        <text><![CDATA[<p>nur eine Nullstelle als Breite genommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-1)^2+7\)</p>]]></text>
+      <text><![CDATA[<p>\(9\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden Bodenpunkte fälschlich als Scheitelkoordinaten gedeutet</p>]]></text>
+        <text><![CDATA[<p>Höhe als Breite gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=ax^2+x+7\)</p>]]></text>
+      <text><![CDATA[<p>\(18\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen fälschlich direkt als Koeffizienten der Normalform verwendet</p>]]></text>
+        <text><![CDATA[<p>Höhe verdoppelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5688,7 +5688,7 @@
       <text>analysis__quadratische-funktionen__11-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Höhe eines Wasserstrahls ist \(h(x)=-(x-2)^2+4\). Wie hoch ist er bei \(x=1\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Ball fliegt entlang \(h(x)=-0{,}2x^2+x+2\) (\(x\), \(h\) in m, Ursprung am Boden unter der Abwurfstelle). Aus welcher Höhe wird er abgeworfen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5712,27 +5712,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(2\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(0\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Scheitelhöhe abgelesen, ohne \(x=1\) einzusetzen</p>]]></text>
+        <text><![CDATA[<p>Abwurf am Boden angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(5\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(1\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen vor dem Quadrat übersehen</p>]]></text>
+        <text><![CDATA[<p>Koeffizient von \(x\) als Höhe gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\) Einheit</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Abstand \(|1-2|\) berechnet</p>]]></text>
+        <text><![CDATA[<p>Öffnungsfaktor als Höhe gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5741,7 +5741,7 @@
       <text>analysis__quadratische-funktionen__11-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Bogen wird durch \(h(x)=-\frac{1}{2}(x-2)^2+2\) beschrieben. Welche Höhe hat er in der Mitte bei \(x=2\)?</p>]]></text>
+      <text><![CDATA[<p>Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \(h\) auf dem Boden aufkommt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5765,27 +5765,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(h(x)=0\) lösen und die positive Lösung nehmen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(h(0)\) berechnen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Scheitelstelle fälschlich als Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Abwurfhöhe statt Aufprall</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-\frac{1}{2}\) Einheit</p>]]></text>
+      <text><![CDATA[<p>den Scheitelpunkt bestimmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Vorfaktor als Scheitelhöhe übernommen</p>]]></text>
+        <text><![CDATA[<p>höchsten statt Aufprallpunkt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(h(x)=0\) lösen und die negative Lösung nehmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Scheitelkoordinaten addiert statt den Funktionswert abzulesen</p>]]></text>
+        <text><![CDATA[<p>Lösung hinter dem Abwurf gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5794,7 +5794,7 @@
       <text>analysis__quadratische-funktionen__11-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Wurfparabel ist nach unten geöffnet. Welche Aussage passt zur realen Flugbahn?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\), \(f(x)\) in m). Wie prüfst du, ob ein \(3\) m hoher Wagen \(1\) m neben der Mitte durchpasst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5818,27 +5818,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Höhe steigt zunächst und fällt nach dem Scheitel wieder.</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors an dieser Stelle mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Höhe besitzt am Scheitel ein Minimum.</p>]]></text>
+      <text><![CDATA[<p>Breite des Tors am Boden mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei einer nach unten geöffneten Parabel den Scheitel als Minimum gedeutet</p>]]></text>
+        <text><![CDATA[<p>Höhe und Breite verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Höhe wächst für alle Entfernungen weiter.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=0\) lösen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Richtungswechsel am Scheitel übersehen</p>]]></text>
+        <text><![CDATA[<p>Nullstellen statt Höhe an der Stelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Flugbahn ist eine Gerade.</p>]]></text>
+      <text><![CDATA[<p>maximale Höhe mit der Breite des Wagens vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine quadratische Flugbahn fälschlich als linear eingeordnet</p>]]></text>
+        <text><![CDATA[<p>Größen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5847,7 +5847,7 @@
       <text>analysis__quadratische-funktionen__11-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Punkt \(P(3\mid2)\) liegt auf dem Modell eines Brückenbogens. Was bedeutet das?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor wird durch \(f(x)=-0{,}5x^2+8\) beschrieben, Ursprung in der Mitte auf dem Boden. Wie hoch ist es \(2\) m neben der Mitte?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5871,27 +5871,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>In \(3\) Einheiten Entfernung ist der Bogen \(2\) Einheiten hoch.</p>]]></text>
+      <text><![CDATA[<p>\(6\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Bogen ist insgesamt \(3\) Einheiten hoch und \(2\) breit.</p>]]></text>
+      <text><![CDATA[<p>\(7\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Punktkoordinaten als Gesamtmaße des Bogens gedeutet</p>]]></text>
+        <text><![CDATA[<p>nicht quadriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der höchste Punkt liegt immer bei \(P(3\mid2)\).</p>]]></text>
+      <text><![CDATA[<p>\(4\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen beliebigen Modellpunkt ohne Begründung als Scheitel gedeutet</p>]]></text>
+        <text><![CDATA[<p>\(0{,}5\cdot 2^2\) als \(4\) gerechnet und \(8-4\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Bogen berührt bei \(x=3\) den Boden.</p>]]></text>
+      <text><![CDATA[<p>\(10\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen positiven Höhenwert fälschlich als Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen von \(a\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5905,7 +5905,7 @@
       <text>analysis__quadratische-funktionen__12-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Zielfunktion ist eine nach unten geöffnete Parabel. Welche Art von Extremwert liegt im Scheitel?</p>]]></text>
+      <text><![CDATA[<p>Eine Zielfunktion ist eine nach unten geöffnete Parabel. Was liefert ihr Scheitelpunkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5929,27 +5929,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>ein Maximum</p>]]></text>
+      <text><![CDATA[<p>den größten Wert</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Minimum</p>]]></text>
+      <text><![CDATA[<p>den kleinsten Wert</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Öffnungsrichtung dem falschen Extremwert zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Öffnung und Art des Extremwerts verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>eine Nullstelle</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitel mit einer Nullstelle verwechselt</p>]]></text>
+        <text><![CDATA[<p>Scheitelpunkt mit Nullstelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kein Extremwert</p>]]></text>
+      <text><![CDATA[<p>den Schnittpunkt mit der \(y\)-Achse</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Extremwert einer nach unten geöffneten Parabel übersehen</p>]]></text>
+        <text><![CDATA[<p>Scheitelpunkt mit \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -5958,7 +5958,7 @@
       <text>analysis__quadratische-funktionen__12-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Zielfunktion ist eine nach oben geöffnete Parabel. Welche Art von Extremwert liegt im Scheitel?</p>]]></text>
+      <text><![CDATA[<p>Für welche Zielfunktion liefert der Scheitelpunkt einen kleinsten Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5982,27 +5982,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>ein Minimum</p>]]></text>
+      <text><![CDATA[<p>\(V(v)=0{,}01v^2-v+40\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>ein Maximum</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=-2x^2+40x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Öffnungsrichtung dem falschen Extremwert zugeordnet</p>]]></text>
+        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Wendestelle</p>]]></text>
+      <text><![CDATA[<p>\(h(t)=-5t^2+30t\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitel einer Parabel mit einer Wendestelle verwechselt</p>]]></text>
+        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>kein Extremwert</p>]]></text>
+      <text><![CDATA[<p>\(E(p)=-50p^2+600p\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Extremwert einer nach oben geöffneten Parabel übersehen</p>]]></text>
+        <text><![CDATA[<p>negatives \(a\) bedeutet größter Wert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6011,7 +6011,7 @@
       <text>analysis__quadratische-funktionen__12-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Gewinn \(G(x)\) hat den Scheitel \(S(5\mid20)\), wobei \(x\) der Stückpreis ist. Was bedeutet die x-Koordinate?</p>]]></text>
+      <text><![CDATA[<p>Die Höhe einer Rakete ist \(h(t)=-5(t-4)^2+80\) (\(t\) in s, \(h\) in m). Was bedeutet die \(4\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6035,27 +6035,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Bei einem Stückpreis von \(5\) € ist der Gewinn extremal.</p>]]></text>
+      <text><![CDATA[<p>Nach \(4\) s ist die Rakete am höchsten.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der größte Gewinn beträgt \(5\) €.</p>]]></text>
+      <text><![CDATA[<p>Die Rakete erreicht höchstens \(4\) m.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate mit dem extremalen Gewinnwert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Stelle und Wert verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es werden genau \(5\) Stück verkauft.</p>]]></text>
+      <text><![CDATA[<p>Die Rakete landet nach \(4\) s.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stückpreis ohne Angabe als Verkaufsmenge gedeutet</p>]]></text>
+        <text><![CDATA[<p>Scheitelstelle mit Nullstelle verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Fixkosten betragen \(5\) €.</p>]]></text>
+      <text><![CDATA[<p>Die Rakete startet in \(4\) m Höhe.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stückpreis fälschlich als Fixkosten gedeutet</p>]]></text>
+        <text><![CDATA[<p>Scheitelstelle mit Startwert verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6064,7 +6064,7 @@
       <text>analysis__quadratische-funktionen__12-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Gewinn \(G(x)\) hat den Hochpunkt \(S(5\mid20)\). Was bedeutet die y-Koordinate?</p>]]></text>
+      <text><![CDATA[<p>Die Höhe einer Rakete ist \(h(t)=-5(t-4)^2+80\) (\(t\) in s, \(h\) in m). Wie hoch fliegt sie höchstens?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6088,27 +6088,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der maximale Gewinn beträgt \(20\) €.</p>]]></text>
+      <text><![CDATA[<p>\(80\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der optimale Stückpreis beträgt \(20\) €.</p>]]></text>
+      <text><![CDATA[<p>\(4\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Extremalen Gewinnwert mit dem optimalen Eingabewert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Stelle statt Wert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es werden \(20\) Stück verkauft.</p>]]></text>
+      <text><![CDATA[<p>\(75\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gewinnwert ohne Angabe als Verkaufsmenge gedeutet</p>]]></text>
+        <text><![CDATA[<p>Öffnungsfaktor mit dem Wert verrechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Gewinn ist bei \(x=20\) null.</p>]]></text>
+      <text><![CDATA[<p>\(400\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Koordinate des Hochpunkts fälschlich als Nullstelle interpretiert</p>]]></text>
+        <text><![CDATA[<p>Werte multipliziert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6117,7 +6117,7 @@
       <text>analysis__quadratische-funktionen__12-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Fläche ist \(A(x)=-2(x-3)^2+18\). Bei welchem \(x\) ist sie maximal?</p>]]></text>
+      <text><![CDATA[<p>Der Verbrauch eines Fahrzeugs ist \(V(v)=0{,}002(v-60)^2+4{,}8\). Bei welcher Geschwindigkeit ist er am kleinsten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6141,27 +6141,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>bei \(x=3\)</p>]]></text>
+      <text><![CDATA[<p>bei \(60\) km/h</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=-3\)</p>]]></text>
+      <text><![CDATA[<p>bei \(4{,}8\) km/h</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen in der Scheitelpunktform falsch abgelesen</p>]]></text>
+        <text><![CDATA[<p>Wert statt Stelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=18\)</p>]]></text>
+      <text><![CDATA[<p>bei \(-60\) km/h</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>y-Koordinate des Scheitels als x-Stelle übernommen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen in der Klammer falsch gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>bei \(x=2\)</p>]]></text>
+      <text><![CDATA[<p>bei \(0\) km/h</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Betrag des Leitkoeffizienten als Scheitelstelle übernommen</p>]]></text>
+        <text><![CDATA[<p>kleinsten Wert am Rand vermutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6170,7 +6170,7 @@
       <text>analysis__quadratische-funktionen__12-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Fläche ist \(A(x)=-2(x-3)^2+18\). Wie groß ist ihr Maximum?</p>]]></text>
+      <text><![CDATA[<p>Ein Rechteck hat den Umfang \(20\) m und die Seitenlänge \(x\). Wie lang ist die andere Seite?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6194,27 +6194,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(18\)</p>]]></text>
+      <text><![CDATA[<p>\(10-x\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(20-x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate statt y-Koordinate des Scheitels abgelesen</p>]]></text>
+        <text><![CDATA[<p>Umfang nicht halbiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-2\)</p>]]></text>
+      <text><![CDATA[<p>\(20-2x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten statt Scheitelwert übernommen</p>]]></text>
+        <text><![CDATA[<p>nur eine Seite doppelt gezählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(15\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{20}{x}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelkoordinaten fälschlich voneinander subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Flächeninhalt statt Umfang vorgegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6223,7 +6223,7 @@
       <text>analysis__quadratische-funktionen__12-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=-x^2+6x+1\): Welche Rechnung bestimmt die Scheitelstelle \(d\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Rechteck hat den Umfang \(20\) m und die Seitenlänge \(x\). Welche Zielfunktion beschreibt den Flächeninhalt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6247,27 +6247,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(d=-\frac{6}{2\cdot(-1)}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x(10-x)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(d=\frac{6}{2\cdot(-1)}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x(20-x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen in \(d=-\frac{b}{2a}\) weggelassen</p>]]></text>
+        <text><![CDATA[<p>Umfang nicht halbiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(d=-\frac{1}{2\cdot6}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=2x+2(10-x)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term \(c\) statt des linearen Koeffizienten \(b\) in den Zähler eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Umfang statt Flächeninhalt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(d=-\frac{-1}{2\cdot6}\)</p>]]></text>
+      <text><![CDATA[<p>\(A(x)=x^2+10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten und linearen Koeffizienten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Seitenlänge falsch aufgestellt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6276,7 +6276,7 @@
       <text>analysis__quadratische-funktionen__12-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(f(x)=-x^2+6x+1\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(A(x)=-2x^2+40x\): Wie groß ist die Scheitelstelle \(d\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6300,27 +6300,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\)</p>]]></text>
+      <text><![CDATA[<p>\(10\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-3\)</p>]]></text>
+      <text><![CDATA[<p>\(20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen in \(d=-\frac{b}{2a}\) falsch ausgewertet</p>]]></text>
+        <text><![CDATA[<p>durch \(2\) statt durch \(2a\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(6\)</p>]]></text>
+      <text><![CDATA[<p>\(-10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linearen Koeffizienten ohne Division übernommen</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen in \(d=-\frac{b}{2a}\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(40\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Konstanten Term als Scheitelstelle übernommen</p>]]></text>
+        <text><![CDATA[<p>\(b\) übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6329,7 +6329,7 @@
       <text>analysis__quadratische-funktionen__12-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Kostenfunktion \(K(x)=2(x-4)^2+10\) besitzt ein Minimum. Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Du hast die Scheitelstelle \(d\) einer Zielfunktion \(Z\) bestimmt. Wie erhältst du den größten bzw. kleinsten Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6353,27 +6353,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die minimalen Kosten betragen \(10\) bei \(x=4\).</p>]]></text>
+      <text><![CDATA[<p>\(Z(d)\) berechnen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die minimalen Kosten betragen \(4\) bei \(x=10\).</p>]]></text>
+      <text><![CDATA[<p>\(Z(0)\) berechnen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x- und y-Koordinate des Scheitels vertauscht</p>]]></text>
+        <text><![CDATA[<p>\(y\)-Achsenabschnitt statt Scheitelwert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die maximalen Kosten betragen \(10\) bei \(x=4\).</p>]]></text>
+      <text><![CDATA[<p>\(Z(x)=0\) lösen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei positiver Öffnung den Scheitel als Maximum gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nullstellen statt Scheitelwert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die minimalen Kosten betragen \(2\) bei \(x=4\).</p>]]></text>
+      <text><![CDATA[<p>\(d\) ist bereits der Wert.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten statt y-Koordinate des Scheitels als Minimum verwendet</p>]]></text>
+        <text><![CDATA[<p>Stelle und Wert verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -6382,7 +6382,7 @@
       <text>analysis__quadratische-funktionen__12-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Information brauchst du nach der Scheitelstelle \(d\), um den extremalen Wert einer Zielfunktion \(Z\) zu erhalten?</p>]]></text>
+      <text><![CDATA[<p>Ein Draht der Länge \(40\) cm wird geteilt. Aus dem einen Stück (Länge \(x\)) wird ein Quadrat gebogen. Wie lang ist eine Seite dieses Quadrats?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6406,27 +6406,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>den Funktionswert \(Z(d)\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{x}{4}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur den Leitkoeffizienten \(a\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{40-x}{4}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten allein mit dem extremalen Funktionswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>anderes Drahtstück genommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine beliebige Nullstelle</p>]]></text>
+      <text><![CDATA[<p>\(x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Nullstelle statt der y-Koordinate des Scheitels gesucht</p>]]></text>
+        <text><![CDATA[<p>Stücklänge als Seitenlänge</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die Steigung einer Geraden</p>]]></text>
+      <text><![CDATA[<p>\(\frac{x}{2}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ein lineares Merkmal statt des Funktionswerts am Scheitel verwendet</p>]]></text>
+        <text><![CDATA[<p>Umfang nur halbiert</p>]]></text>
       </feedback>
     </answer>
   </question>

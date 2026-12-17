@@ -1,21 +1,37 @@
-<!-- Widget: Quadratische Funktionen (a, b, c in Normalform) -->
-<div class="skript-widget skript-widget--aside qf-widget">
+<!-- Widget: Quadratische Funktionen
+     Parameter (alle optional):
+       id     eindeutige id (bei mehreren Widgets auf einer Seite)
+       form   "nf" (Normalform, Regler a, b, c; Standard) oder "spf" (Scheitelpunktform, Regler a, d, e)
+       a, b, c bzw. a, d, e   Startwerte
+       normalparabel  "true": Normalparabel y = x^2 gestrichelt zum Vergleich -->
+{%- assign qf_form = include.form | default: "nf" -%}
+{%- if qf_form == "spf" -%}
+  {%- assign qf_n2 = "d" -%}{%- assign qf_n3 = "e" -%}
+  {%- assign qf_v2 = include.d | default: 0 -%}{%- assign qf_v3 = include.e | default: 0 -%}
+  {%- assign qf_min2 = -4 -%}{%- assign qf_max2 = 4 -%}{%- assign qf_min3 = -6 -%}{%- assign qf_max3 = 8 -%}
+{%- else -%}
+  {%- assign qf_n2 = "b" -%}{%- assign qf_n3 = "c" -%}
+  {%- assign qf_v2 = include.b | default: 0 -%}{%- assign qf_v3 = include.c | default: 0 -%}
+  {%- assign qf_min2 = -5 -%}{%- assign qf_max2 = 5 -%}{%- assign qf_min3 = -5 -%}{%- assign qf_max3 = 5 -%}
+{%- endif -%}
+<div class="skript-widget skript-widget--aside qf-widget"{% if include.id %} id="{{ include.id }}"{% endif %} data-form="{{ qf_form }}" data-normalparabel="{{ include.normalparabel | default: 'false' }}">
     <div class="widget-controls">
         <div class="widget-row">
-            <label>$ a $ = <span class="qf-aWert">1</span></label>
-            <input type="range" class="qf-aSlider" min="-3" max="3" step="0.25" value="1">
+            <label>$ a $ = <span class="qf-aWert">{{ include.a | default: 1 }}</span></label>
+            <input type="range" class="qf-aSlider" min="-3" max="3" step="0.25" value="{{ include.a | default: 1 }}">
         </div>
         <div class="widget-row">
-            <label>$ b $ = <span class="qf-bWert">0</span></label>
-            <input type="range" class="qf-bSlider" min="-5" max="5" step="0.5" value="0">
+            <label>$ {{ qf_n2 }} $ = <span class="qf-bWert">{{ qf_v2 }}</span></label>
+            <input type="range" class="qf-bSlider" min="{{ qf_min2 }}" max="{{ qf_max2 }}" step="0.5" value="{{ qf_v2 }}">
         </div>
         <div class="widget-row">
-            <label>$ c $ = <span class="qf-cWert">0</span></label>
-            <input type="range" class="qf-cSlider" min="-5" max="5" step="0.5" value="0">
+            <label>$ {{ qf_n3 }} $ = <span class="qf-cWert">{{ qf_v3 }}</span></label>
+            <input type="range" class="qf-cSlider" min="{{ qf_min3 }}" max="{{ qf_max3 }}" step="0.5" value="{{ qf_v3 }}">
         </div>
         <div class="widget-row widget-row--center">
-            <span class="qf-eqDisplay">$ f(x) = 1 \cdot x^2 $</span>
+            <span class="qf-eqDisplay"></span>
         </div>
+        <div class="widget-info qf-info"></div>
     </div>
 
     <div class="widget-outputs">

@@ -1,0 +1,262 @@
+[
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-(x-6)(x+6) $.",
+      "Bestimme die Nullstellen von $ g(x)=-5(x-2{,}5)^2+25 $.",
+      "Gib an, welcher Weg bei $ h(x)=2(x+4)(x-6) $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-6,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=6,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,26:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=4,74:0,01}</span>",
+      "{1:MC:~=Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=1{,}5(x-1)^2+3 $.",
+      "Bestimme die Nullstellen von $ g(x)=-0{,}25x^2+1{,}25 $.",
+      "Gib an, welcher Weg bei $ h(x)=0{,}75(x+3)^2-6 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,24:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,24:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=(5x-1)(x-2) $.",
+      "Bestimme die Nullstellen von $ g(x)=4x^2-20 $.",
+      "Gib an, welcher Weg bei $ h(x)=0{,}2x^2-12 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,20:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,24:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,24:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-0{,}2x^2+11x $.",
+      "Bestimme die Nullstellen von $ g(x)=4(x-2{,}5)(x-1) $.",
+      "Gib an, welcher Weg bei $ h(x)=-2x^2-7x-4 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=55,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,50:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~=pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-2x^2-16 $.",
+      "Bestimme die Nullstellen von $ g(x)=-2(x+1)^2+32 $.",
+      "Gib an, welcher Weg bei $ h(x)=0{,}75x^2+8x $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=3,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~=Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=2{,}5x^2-5x $.",
+      "Bestimme die Nullstellen von $ g(x)=-4(x+1)^2 $.",
+      "Gib an, welcher Weg bei $ h(x)=-0{,}5(x+3)(x-2) $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-1,00:0,01}</span>",
+      "{1:MC:~=Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-0{,}25(x+4)(x-2) $.",
+      "Bestimme die Nullstellen von $ g(x)=-(x-1)^2+12 $.",
+      "Gib an, welcher Weg bei $ h(x)=2{,}5x^2-8 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-4,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,46:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=4,46:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-2(x-4)(x-6) $.",
+      "Bestimme die Nullstellen von $ g(x)=-4(x-2)^2+16 $.",
+      "Gib an, welcher Weg bei $ h(x)=3x^2+8x $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=6,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~=Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=(2x-9)(x+3) $.",
+      "Bestimme die Nullstellen von $ g(x)=-1{,}5x^2+1{,}5 $.",
+      "Gib an, welcher Weg bei $ h(x)=-4x^2+5x+6 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=4,50:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=1,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~=pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=2(x-1{,}5)^2 $.",
+      "Bestimme die Nullstellen von $ g(x)=-x^2-7x $.",
+      "Gib an, welcher Weg bei $ h(x)=3(x+3)^2-4 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=1,50:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=1,50:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-7,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-2x^2-2x $.",
+      "Bestimme die Nullstellen von $ g(x)=-1{,}5x^2-4{,}5 $.",
+      "Gib an, welcher Weg bei $ h(x)=5x^2-6x $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~=Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-1{,}5x^2-4{,}5 $.",
+      "Bestimme die Nullstellen von $ g(x)=0{,}25x^2-2 $.",
+      "Gib an, welcher Weg bei $ h(x)=-x^2+2 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,83:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,83:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=0{,}2(x-3)^2-4 $.",
+      "Bestimme die Nullstellen von $ g(x)=-3(x+3)(x-5) $.",
+      "Gib an, welcher Weg bei $ h(x)=5(x+3)^2-6 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,47:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=7,47:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-3,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=5,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=0{,}5x^2-7x $.",
+      "Bestimme die Nullstellen von $ g(x)=-x^2-4 $.",
+      "Gib an, welcher Weg bei $ h(x)=-0{,}2(x+3)(x-5) $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=14,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "{1:MC:~=Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=3(x+4)^2-6 $.",
+      "Bestimme die Nullstellen von $ g(x)=3x^2-24 $.",
+      "Gib an, welcher Weg bei $ h(x)=-4x^2+5x+1 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-5,41:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-2,59:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,83:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,83:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~=pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-(3x+5)(x+2) $.",
+      "Bestimme die Nullstellen von $ g(x)=4x^2+6x $.",
+      "Gib an, welcher Weg bei $ h(x)=-3(x-4)^2+6 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-2,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-1,67:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-1,50:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=0,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=2{,}5(x-4)^2 $.",
+      "Bestimme die Nullstellen von $ g(x)=-1{,}5x^2+15 $.",
+      "Gib an, welcher Weg bei $ h(x)=0{,}75(x+3)^2-4 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=4,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=4,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-3,16:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=3,16:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~=nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-2{,}5(x+4)^2-2{,}5 $.",
+      "Bestimme die Nullstellen von $ g(x)=-4(x+3)(x+4{,}5) $.",
+      "Gib an, welcher Weg bei $ h(x)=-3x^2-6x $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=NONE}$ \\quad x_2 = ${1:NUMERICAL_OPT:=NONE}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-4,50:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=-3,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~=Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=0{,}75(x-6)(x+6) $.",
+      "Bestimme die Nullstellen von $ g(x)=2x^2-4x $.",
+      "Gib an, welcher Weg bei $ h(x)=-0{,}25x^2+5x-4 $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-6,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=6,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=0,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=2,00:0,01}</span>",
+      "{1:MC:~Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~=pq-Formel}"
+    ]
+  },
+  {
+    "einleitung": "Bestimme die Nullstellen ohne pq-Formel. Gib die Nullstellen in aufsteigender Reihenfolge an. Bei nur einer Nullstelle: beide Felder füllen.",
+    "fragen": [
+      "Bestimme die Nullstellen von $ f(x)=-x^2+25 $.",
+      "Bestimme die Nullstellen von $ g(x)=-2(x+2)^2+12 $.",
+      "Gib an, welcher Weg bei $ h(x)=-3(x+2)(x-6) $ am schnellsten zu den Nullstellen führt."
+    ],
+    "antworten": [
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-5,00:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=5,00:0,01}</span>",
+      "<span class=\"eingabe-gruppe\">$ x_1 = ${1:NUMERICAL_OPT:=-4,45:0,01}$ \\quad x_2 = ${1:NUMERICAL_OPT:=0,45:0,01}</span>",
+      "{1:MC:~=Nullstellen ablesen (Satz vom Nullprodukt)~Ausklammern~nach dem Quadrat auflösen und Wurzel ziehen~pq-Formel}"
+    ]
+  }
+]

@@ -11,7 +11,7 @@ from aufgaben.core.models import Task
 from aufgaben.core.placeholders import mc
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.quadratische_funktionen.shared import (
-    A_VALUES_INT,
+    A_POOL_GRAPH,
     display_eq,
     ff_latex,
     ff_to_nf,
@@ -64,7 +64,7 @@ class ZuordnungGraphenQuadGenerator(TaskGenerator):
             attempts = 0
             while len(funcs) < n and attempts < 300:
                 attempts += 1
-                a = rng.choice(A_VALUES_INT)
+                a = rng.choice(A_POOL_GRAPH)
                 x1 = rng.randint(-4, 4)
                 x2 = rng.randint(-4, 4)
                 if x1 == x2:

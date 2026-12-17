@@ -1,152 +1,125 @@
-"""Generator 07 – Schnittpunkte (Parabel–Gerade und Parabel–Parabel)."""
+"""Generator 08 – Schnittpunkte (Parabel–Gerade und Parabel–Parabel).
+
+Differenzfunktion f − g = A(x² + px + q) mit den Fällen
+zwei Schnittpunkte (glatt oder gerundet), ein Berührpunkt, kein Schnittpunkt.
+Antwort: zwei Punkte S₁, S₂ (Gruppe mit „existiert nicht“).
+"""
 
 from __future__ import annotations
 
+import math
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical_analysis_calc
+from aufgaben.core.placeholders import numerical_opt, numerical_opt_analysis, numerical_opt_none, punkt_eingabe
 from aufgaben.generators.base import TaskGenerator
+from aufgaben.generators.analysis.lineare_funktionen.shared import linear_latex
 from aufgaben.generators.analysis.quadratische_funktionen.shared import (
-    A_VALUES_INT,
+    A_POOL,
     display_eq,
-    fmt,
+    ist_glatt,
     nf_latex,
+    nullstellen,
+    zyklus,
 )
-from aufgaben.generators.analysis.lineare_funktionen.shared import (
-    linear_latex,
+
+_FRAGE = (
+    "Bestimme die Schnittpunkte der Graphen von $ f $ und $ g $. "
+    "Gib sie nach aufsteigender $ x $-Koordinate an. "
+    "Bei nur einem Schnittpunkt: beide Punkte gleich angeben."
 )
+
+
+def _differenz(rng: random.Random, fall: str) -> tuple[float, float] | None:
+    """(p, q) der normierten Differenz x² + px + q."""
+    if fall == "glatt":
+        s1, s2 = rng.randint(-5, 4), rng.randint(-5, 4)
+        if s1 == s2:
+            return None
+        if rng.random() < 0.35:
+            s1 += 0.5
+        return float(-(s1 + s2)), float(s1 * s2)
+    if fall == "wurzel":
+        p, q = float(rng.randint(-6, 6)), float(rng.randint(-10, 4))
+        D = (p / 2) ** 2 - q
+        if D <= 0 or ist_glatt(math.sqrt(D)):
+            return None
+        return p, q
+    if fall == "eine":
+        s = float(rng.randint(-4, 4))
+        return -2 * s, s * s
+    p = float(rng.randint(-5, 5))
+    return p, (p / 2) ** 2 + rng.choice([1, 2, 3])
+
+
+def _y_feld(g, a2: float, b2: float, x: float) -> str:
+    """y-Feld; ist x gerundet, darf y mit dem gerundeten x berechnet sein (Toleranz nach Steigung)."""
+    if ist_glatt(x, 2):
+        return numerical_opt_analysis(g(x))
+    tol = max(0.01, math.ceil(abs(2 * a2 * x + b2) * 0.005 * 100 + 1) / 100)
+    return numerical_opt(g(x), tolerance=tol)
 
 
 class SchnittpunkteQuadGenerator(TaskGenerator):
-    """Parabel–Gerade und Parabel–Parabel Schnittpunkte."""
-
     generator_key = "analysis.quadratische_funktionen.schnittpunkte_quad"
 
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
+        faelle = zyklus(rng, ["glatt"] * 4 + ["wurzel"] * 3 + ["eine", "keine"], count)
+        varianten = zyklus(rng, ["pg", "pg", "pp"], count)
 
-        # Ca. 50/50 Parabel-Gerade / Parabel-Parabel
-        while len(tasks) < count:
-            variant = rng.choice(["pg", "pp"])
-
-            if variant == "pg":
-                task = self._parabel_gerade(rng)
-            else:
-                task = self._parabel_parabel(rng)
-
-            if task is not None:
-                tasks.append(task)
-
+        for fall, variante in zip(faelle, varianten):
+            task = None
+            while task is None:
+                task = self._task(rng, fall, variante)
+            tasks.append(task)
         return tasks
 
-    def _parabel_gerade(self, rng: random.Random) -> Task | None:
-        """f(x)=ax²+bx+c, g(x)=mx+n, 2 ganzzahlige Schnittpunkte."""
-        for _ in range(50):
-            a = rng.choice(A_VALUES_INT)
-            # 2 ganzzahlige Schnittstellen xs1, xs2
-            xs1 = rng.randint(-5, 5)
-            xs2 = rng.randint(-5, 5)
-            if xs1 == xs2:
-                continue
+    def _task(self, rng: random.Random, fall: str, variante: str) -> Task | None:
+        pq = _differenz(rng, fall)
+        if pq is None:
+            return None
+        p, q = pq
+        if variante == "pg":
+            A = rng.choice(A_POOL)
+            a2, b2, c2 = 0.0, float(rng.randint(-4, 4)), float(rng.randint(-6, 6))
+        else:
+            a2 = rng.choice(A_POOL)
+            A = rng.choice([v for v in A_POOL if v != -a2])
+            b2, c2 = float(rng.randint(-4, 4)), float(rng.randint(-6, 6))
+        a1, b1, c1 = a2 + A, b2 + A * p, c2 + A * q
+        if a1 == 0 or not all(ist_glatt(v) for v in (a1, b1, c1)):
+            return None
+        if abs(b1) > 30 or abs(c1) > 40:
+            return None
 
-            # Gerade durch diese Punkte auf der Parabel
-            m_g = rng.randint(-3, 3)
-            n_g_val = rng.randint(-6, 6)
+        eq_f = nf_latex(a1, b1, c1, name="f")
+        eq_g = linear_latex(b2, c2, name="g") if variante == "pg" else nf_latex(a2, b2, c2, name="g")
 
-            # f(x) - g(x) = ax² + (b-m)x + (c-n) muss NS bei xs1, xs2 haben
-            # Also: ax² + (b-m)x + (c-n) = a(x-xs1)(x-xs2)
-            # b - m = -a(xs1+xs2)  →  b = m - a(xs1+xs2)
-            # c - n = a·xs1·xs2   →  c = n + a·xs1·xs2
-            b_f = m_g - a * (xs1 + xs2)
-            c_f = n_g_val + a * xs1 * xs2
+        xs = nullstellen(1, p, q)
+        if not xs:
+            antworten = [
+                punkt_eingabe("S_1", numerical_opt_none(), numerical_opt_none()),
+                punkt_eingabe("S_2", numerical_opt_none(), numerical_opt_none()),
+            ]
+        else:
+            lo, hi = xs[0], xs[-1]
+            g = lambda x: a2 * x * x + b2 * x + c2  # noqa: E731
+            if abs(g(lo)) > 60 or abs(g(hi)) > 60:
+                return None
+            antworten = [
+                punkt_eingabe("S_1", numerical_opt_analysis(lo), _y_feld(g, a2, b2, lo)),
+                punkt_eingabe("S_2", numerical_opt_analysis(hi), _y_feld(g, a2, b2, hi)),
+            ]
 
-            if abs(b_f) > 16 or abs(c_f) > 25:
-                continue
-
-            # y-Koordinaten
-            y1 = m_g * xs1 + n_g_val
-            y2 = m_g * xs2 + n_g_val
-
-            eq_f = nf_latex(float(a), float(b_f), float(c_f), name="f")
-            eq_g = linear_latex(float(m_g), float(n_g_val), name="g")
-
-            x_lo, x_hi = sorted([xs1, xs2])
-            y_lo = y1 if xs1 <= xs2 else y2
-            y_hi = y2 if xs1 <= xs2 else y1
-
-            return Task(
-                einleitung=(
-                    f"Bestimme die Schnittpunkte von $ f $ und $ g $."
-                    f"{display_eq(eq_f)}"
-                    f"{display_eq(eq_g)}"
-                    f"Gib die Schnittpunkte nach aufsteigender "
-                    f"$ x $-Koordinate geordnet an."
-                ),
-                fragen=[
-                    "Schnittpunkt $ S_1 $",
-                    "Schnittpunkt $ S_2 $",
-                ],
-                antworten=[
-                    f"$ x = ${numerical_analysis_calc(x_lo)}$ y = ${numerical_analysis_calc(y_lo)}",
-                    f"$ x = ${numerical_analysis_calc(x_hi)}$ y = ${numerical_analysis_calc(y_hi)}",
-                ],
-            )
-        return None
-
-    def _parabel_parabel(self, rng: random.Random) -> Task | None:
-        """f(x)=a₁x²+b₁x+c₁, g(x)=a₂x²+b₂x+c₂, 2 ganzzahlige SP."""
-        for _ in range(50):
-            a1 = rng.choice(A_VALUES_INT)
-            a2 = rng.choice(A_VALUES_INT)
-            if a1 == a2:
-                continue
-
-            xs1 = rng.randint(-4, 4)
-            xs2 = rng.randint(-4, 4)
-            if xs1 == xs2:
-                continue
-
-            # f(x)-g(x) = (a1-a2)x² + (b1-b2)x + (c1-c2)
-            # = (a1-a2)(x-xs1)(x-xs2)
-            da = a1 - a2
-            db = -da * (xs1 + xs2)
-            dc = da * xs1 * xs2
-
-            b2 = rng.randint(-4, 4)
-            c2 = rng.randint(-6, 6)
-            b1 = b2 + db
-            c1 = c2 + dc
-
-            if abs(b1) > 16 or abs(c1) > 25 or abs(b2) > 16 or abs(c2) > 25:
-                continue
-
-            y1 = a1 * xs1**2 + b1 * xs1 + c1
-            y2 = a1 * xs2**2 + b1 * xs2 + c1
-
-            eq_f = nf_latex(float(a1), float(b1), float(c1), name="f")
-            eq_g = nf_latex(float(a2), float(b2), float(c2), name="g")
-
-            x_lo, x_hi = sorted([xs1, xs2])
-            y_lo = y1 if xs1 <= xs2 else y2
-            y_hi = y2 if xs1 <= xs2 else y1
-
-            return Task(
-                einleitung=(
-                    f"Bestimme die Schnittpunkte von $ f $ und $ g $."
-                    f"{display_eq(eq_f)}"
-                    f"{display_eq(eq_g)}"
-                    f"Gib die Schnittpunkte nach aufsteigender "
-                    f"$ x $-Koordinate geordnet an."
-                ),
-                fragen=[
-                    "Schnittpunkt $ S_1 $",
-                    "Schnittpunkt $ S_2 $",
-                ],
-                antworten=[
-                    f"$ x = ${numerical_analysis_calc(x_lo)}$ y = ${numerical_analysis_calc(y_lo)}",
-                    f"$ x = ${numerical_analysis_calc(x_hi)}$ y = ${numerical_analysis_calc(y_hi)}",
-                ],
-            )
-        return None
+        art = "die Gerade $ g $" if variante == "pg" else "die Parabel $ g $"
+        return Task(
+            einleitung=(
+                f"Gegeben sind die Parabel $ f $ und {art} mit"
+                f"{display_eq(eq_f)}{display_eq(eq_g)}"
+                + _FRAGE
+            ),
+            fragen=["Gib den ersten Schnittpunkt an.", "Gib den zweiten Schnittpunkt an."],
+            antworten=antworten,
+        )

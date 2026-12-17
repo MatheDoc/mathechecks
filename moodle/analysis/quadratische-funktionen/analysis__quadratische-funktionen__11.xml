@@ -20,7 +20,7 @@
       <text>analysis__quadratische-funktionen__11-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Brückenbogen wird durch \(h(x)\) beschrieben. \(x\) ist die waagerechte Entfernung vom linken Auflagepunkt. Was bedeutet \(h(x)\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor ist am Boden \(8\) m breit. Der Ursprung liegt am linken Fußpunkt auf dem Boden. Welche Nullstellen hat die Funktion des Tors?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>die Höhe des Bogens an dieser Stelle</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die gesamte Breite der Brücke</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert mit einer festen Gesamtbreite verwechselt</p>]]></text>
+        <text><![CDATA[<p>Ursprung in der Mitte angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die Länge des Bogens</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Senkrechte Höhe mit der gekrümmten Bogenlänge verwechselt</p>]]></text>
+        <text><![CDATA[<p>halbe Breite als zweite Nullstelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die Entfernung zum rechten Auflagepunkt</p>]]></text>
+      <text><![CDATA[<p>\(x=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ausgabegröße fälschlich als weitere waagerechte Entfernung gedeutet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle im Ursprung vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__quadratische-funktionen__11-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Flugbahn hat den Scheitel \(S(6\mid4)\). Was bedeutet die y-Koordinate \(4\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor ist am Boden \(8\) m breit. Der Ursprung liegt in der Mitte auf dem Boden. Welche Nullstellen hat die Funktion des Tors?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die maximale Flughöhe beträgt \(4\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-4\) und \(x_2=4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Ball landet nach \(4\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=0\) und \(x_2=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelhöhe als Landestelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Ursprung am linken Rand angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Flugweite beträgt \(4\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(x_1=-8\) und \(x_2=8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vertikale Scheitelkoordinate als gesamte horizontale Flugweite gedeutet</p>]]></text>
+        <text><![CDATA[<p>volle statt halbe Breite</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Ball startet in \(4\) Einheiten Entfernung.</p>]]></text>
+      <text><![CDATA[<p>\(x=4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelhöhe als horizontale Startposition gedeutet</p>]]></text>
+        <text><![CDATA[<p>linke Nullstelle vergessen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__quadratische-funktionen__11-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Flugbahn hat den Scheitel \(S(6\mid4)\). Was bedeutet die x-Koordinate \(6\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen ist \(6\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Nach \(6\) horizontalen Einheiten ist der Ball am höchsten.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2+6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die maximale Höhe beträgt \(6\) Einheiten.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=a(x-6)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Horizontale Scheitelposition mit der maximalen Höhe verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe als Verschiebung nach rechts gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Ball landet bei der Höhe \(6\).</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2-6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>x-Koordinate als Höhenangabe gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen der Höhe falsch</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Flugbahn ist \(6\) Einheiten lang.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=a(x+6)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Horizontale Scheitelposition mit der Länge der gekrümmten Bahn verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe als Verschiebung nach links gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -179,7 +179,7 @@
       <text>analysis__quadratische-funktionen__11-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Torbogen berührt den Boden bei \(x=0\) und \(x=8\). Was bedeuten diese Nullstellen?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen ist \(5\) m hoch, der Ursprung liegt im höchsten Punkt. Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,27 +203,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Dort trifft der Bogen auf den Boden.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Dort erreicht der Bogen seine größte Höhe.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2+5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen mit dem Scheitel verwechselt</p>]]></text>
+        <text><![CDATA[<p>Höhe trotz Ursprung im Scheitel addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Dort ist der Bogen \(8\) Einheiten hoch.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=ax^2-5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Horizontale Lage einer Nullstelle als Höhe gedeutet</p>]]></text>
+        <text><![CDATA[<p>Fußpunkte statt Scheitel im Ursprung</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Dort wechselt der Bogen seine Öffnungsrichtung.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=a(x-5)^2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen fälschlich mit einem Wechsel der Öffnungsrichtung verbunden</p>]]></text>
+        <text><![CDATA[<p>Höhe als Verschiebung nach rechts gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>analysis__quadratische-funktionen__11-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein symmetrischer Brückenbogen hat den Scheitel \(S(5\mid3)\). Welche Ansatzform nutzt diese Angabe direkt?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen wird durch \(f(x)=-0{,}5x^2+8\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie hoch ist der Bogen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-5)^2+3\)</p>]]></text>
+      <text><![CDATA[<p>\(8\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-5)(x-3)\)</p>]]></text>
+      <text><![CDATA[<p>\(4\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelkoordinaten fälschlich als Nullstellen verwendet</p>]]></text>
+        <text><![CDATA[<p>Breite und Höhe verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=ax^2+5x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}5\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Scheitelkoordinaten fälschlich als Koeffizienten der Normalform eingesetzt</p>]]></text>
+        <text><![CDATA[<p>Öffnungsfaktor als Höhe gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x+5)^2-3\)</p>]]></text>
+      <text><![CDATA[<p>\(16\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenregel der Scheitelpunktform bei beiden Koordinaten vertauscht</p>]]></text>
+        <text><![CDATA[<p>Höhe verdoppelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__quadratische-funktionen__11-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Torbogen hat Bodenpunkte bei \(x=1\) und \(x=7\). Welche Ansatzform nutzt diese Angaben direkt?</p>]]></text>
+      <text><![CDATA[<p>Ein Bogen wird durch \(f(x)=-x^2+9\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie breit ist er am Boden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,27 +309,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-1)(x-7)\)</p>]]></text>
+      <text><![CDATA[<p>\(6\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x+1)(x+7)\)</p>]]></text>
+      <text><![CDATA[<p>\(3\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen in beiden Nullstellenfaktoren vertauscht</p>]]></text>
+        <text><![CDATA[<p>nur eine Nullstelle als Breite genommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=a(x-1)^2+7\)</p>]]></text>
+      <text><![CDATA[<p>\(9\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die beiden Bodenpunkte fälschlich als Scheitelkoordinaten gedeutet</p>]]></text>
+        <text><![CDATA[<p>Höhe als Breite gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(h(x)=ax^2+x+7\)</p>]]></text>
+      <text><![CDATA[<p>\(18\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nullstellen fälschlich direkt als Koeffizienten der Normalform verwendet</p>]]></text>
+        <text><![CDATA[<p>Höhe verdoppelt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>analysis__quadratische-funktionen__11-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Höhe eines Wasserstrahls ist \(h(x)=-(x-2)^2+4\). Wie hoch ist er bei \(x=1\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Ball fliegt entlang \(h(x)=-0{,}2x^2+x+2\) (\(x\), \(h\) in m, Ursprung am Boden unter der Abwurfstelle). Aus welcher Höhe wird er abgeworfen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,27 +362,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(2\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(0\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Scheitelhöhe abgelesen, ohne \(x=1\) einzusetzen</p>]]></text>
+        <text><![CDATA[<p>Abwurf am Boden angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(5\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(1\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Minuszeichen vor dem Quadrat übersehen</p>]]></text>
+        <text><![CDATA[<p>Koeffizient von \(x\) als Höhe gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\) Einheit</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Abstand \(|1-2|\) berechnet</p>]]></text>
+        <text><![CDATA[<p>Öffnungsfaktor als Höhe gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -391,7 +391,7 @@
       <text>analysis__quadratische-funktionen__11-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Bogen wird durch \(h(x)=-\frac{1}{2}(x-2)^2+2\) beschrieben. Welche Höhe hat er in der Mitte bei \(x=2\)?</p>]]></text>
+      <text><![CDATA[<p>Wie bestimmst du, wo ein geworfener Ball mit Flugbahn \(h\) auf dem Boden aufkommt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -415,27 +415,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(h(x)=0\) lösen und die positive Lösung nehmen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(h(0)\) berechnen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Scheitelstelle fälschlich als Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Abwurfhöhe statt Aufprall</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-\frac{1}{2}\) Einheit</p>]]></text>
+      <text><![CDATA[<p>den Scheitelpunkt bestimmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Vorfaktor als Scheitelhöhe übernommen</p>]]></text>
+        <text><![CDATA[<p>höchsten statt Aufprallpunkt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\) Einheiten</p>]]></text>
+      <text><![CDATA[<p>\(h(x)=0\) lösen und die negative Lösung nehmen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Scheitelkoordinaten addiert statt den Funktionswert abzulesen</p>]]></text>
+        <text><![CDATA[<p>Lösung hinter dem Abwurf gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>analysis__quadratische-funktionen__11-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Wurfparabel ist nach unten geöffnet. Welche Aussage passt zur realen Flugbahn?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor wird durch \(f\) beschrieben (\(x\), \(f(x)\) in m). Wie prüfst du, ob ein \(3\) m hoher Wagen \(1\) m neben der Mitte durchpasst?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Höhe steigt zunächst und fällt nach dem Scheitel wieder.</p>]]></text>
+      <text><![CDATA[<p>Höhe des Tors an dieser Stelle mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Höhe besitzt am Scheitel ein Minimum.</p>]]></text>
+      <text><![CDATA[<p>Breite des Tors am Boden mit \(3\) m vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei einer nach unten geöffneten Parabel den Scheitel als Minimum gedeutet</p>]]></text>
+        <text><![CDATA[<p>Höhe und Breite verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Höhe wächst für alle Entfernungen weiter.</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=0\) lösen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Den Richtungswechsel am Scheitel übersehen</p>]]></text>
+        <text><![CDATA[<p>Nullstellen statt Höhe an der Stelle</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Flugbahn ist eine Gerade.</p>]]></text>
+      <text><![CDATA[<p>maximale Höhe mit der Breite des Wagens vergleichen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine quadratische Flugbahn fälschlich als linear eingeordnet</p>]]></text>
+        <text><![CDATA[<p>Größen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__quadratische-funktionen__11-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Punkt \(P(3\mid2)\) liegt auf dem Modell eines Brückenbogens. Was bedeutet das?</p>]]></text>
+      <text><![CDATA[<p>Ein Tor wird durch \(f(x)=-0{,}5x^2+8\) beschrieben, Ursprung in der Mitte auf dem Boden. Wie hoch ist es \(2\) m neben der Mitte?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>In \(3\) Einheiten Entfernung ist der Bogen \(2\) Einheiten hoch.</p>]]></text>
+      <text><![CDATA[<p>\(6\) m</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Bogen ist insgesamt \(3\) Einheiten hoch und \(2\) breit.</p>]]></text>
+      <text><![CDATA[<p>\(7\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Punktkoordinaten als Gesamtmaße des Bogens gedeutet</p>]]></text>
+        <text><![CDATA[<p>nicht quadriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der höchste Punkt liegt immer bei \(P(3\mid2)\).</p>]]></text>
+      <text><![CDATA[<p>\(4\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen beliebigen Modellpunkt ohne Begründung als Scheitel gedeutet</p>]]></text>
+        <text><![CDATA[<p>\(0{,}5\cdot 2^2\) als \(4\) gerechnet und \(8-4\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Bogen berührt bei \(x=3\) den Boden.</p>]]></text>
+      <text><![CDATA[<p>\(10\) m</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einen positiven Höhenwert fälschlich als Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen von \(a\) übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>

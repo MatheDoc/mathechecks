@@ -1,6 +1,8 @@
-"""Generator 08 – Darstellungsformen umwandeln.
+"""Generator 09 – Scheitelpunkt bestimmen und Darstellungsformen umwandeln.
 
-NF→SPF, NF→FF, SPF→NF, FF→NF zufällig.
+Varianten (reihum): Normalform → Scheitelpunkt und Scheitelpunktform (doppelt gewichtet),
+Normalform → faktorisierte Form, Scheitelpunktform → Normalform, faktorisierte Form → Normalform.
+Öffnungsfaktoren breit gestreut, Scheitel und Nullstellen auch halbzahlig.
 """
 
 from __future__ import annotations
@@ -8,21 +10,27 @@ from __future__ import annotations
 import random
 
 from aufgaben.core.models import Task
-from aufgaben.core.placeholders import numerical_analysis_calc
+from aufgaben.core.placeholders import numerical_analysis_calc, punkt_eingabe
 from aufgaben.generators.base import TaskGenerator
 from aufgaben.generators.analysis.quadratische_funktionen.shared import (
-    A_VALUES_INT,
+    A_POOL,
     display_eq,
+    ff_antwort,
     ff_latex,
     ff_to_nf,
-    fmt,
+    ist_glatt,
+    nf_antwort,
     nf_latex,
-    nf_to_ff,
-    nf_to_spf,
-    sample_nf_nice,
+    spf_antwort,
     spf_latex,
     spf_to_nf,
+    zyklus,
 )
+
+
+def _wert(rng: random.Random, lo: int, hi: int, anteil_halb: float) -> float:
+    v = float(rng.randint(lo, hi))
+    return v + 0.5 if rng.random() < anteil_halb else v
 
 
 class DarstellungsformenUmwandelnGenerator(TaskGenerator):
@@ -31,95 +39,74 @@ class DarstellungsformenUmwandelnGenerator(TaskGenerator):
     def generate(self, count: int, seed: int | None = None) -> list[Task]:
         rng = random.Random(seed)
         tasks: list[Task] = []
-
-        variants = ["nf_to_spf", "nf_to_ff", "spf_to_nf", "ff_to_nf"]
-
-        while len(tasks) < count:
-            variant = rng.choice(variants)
-
-            if variant == "nf_to_spf":
-                task = self._nf_to_spf(rng)
-            elif variant == "nf_to_ff":
-                task = self._nf_to_ff(rng)
-            elif variant == "spf_to_nf":
-                task = self._spf_to_nf(rng)
-            else:
-                task = self._ff_to_nf(rng)
-
-            if task is not None:
-                tasks.append(task)
-
+        used: set = set()
+        for variante in zyklus(rng, ["nf_spf", "nf_spf", "nf_ff", "spf_nf", "ff_nf"], count):
+            while True:
+                task, key = getattr(self, "_" + variante)(rng)
+                if task is not None and key not in used:
+                    used.add(key)
+                    tasks.append(task)
+                    break
         return tasks
 
-    def _nf_to_spf(self, rng: random.Random) -> Task:
-        a, b, c, _, _ = sample_nf_nice(rng)
-        eq = nf_latex(a, b, c)
-        a2, d, e = nf_to_spf(a, b, c)
+    def _nf_spf(self, rng: random.Random):
+        a = rng.choice(A_POOL)
+        d = _wert(rng, -5, 4, 0.3)
+        e = _wert(rng, -8, 8, 0.2)
+        _, b, c = spf_to_nf(a, d, e)
+        if d == 0 or not (ist_glatt(b) and ist_glatt(c)) or abs(b) > 30 or abs(c) > 60:
+            return None, None
         return Task(
-            einleitung=(
-                f"Wandle in die Scheitelpunktform $ f(x) = a(x-d)^2+e $ um:"
-                f"{display_eq(eq)}"
-            ),
-            fragen=["Scheitelpunktform"],
-            antworten=[
-                (
-                    f"$ f(x) = ${numerical_analysis_calc(a2)}"
-                    f"$ (x - ${numerical_analysis_calc(d)}"
-                    f"$)^2 + ${numerical_analysis_calc(e)}"
-                ),
+            einleitung=f"Gegeben ist die quadratische Funktion $ f $ in Normalform:{display_eq(nf_latex(a, b, c))}",
+            fragen=[
+                "Bestimme den Scheitelpunkt des Graphen von $ f $.",
+                "Gib die Gleichung von $ f $ in Scheitelpunktform an.",
             ],
-        )
+            antworten=[
+                punkt_eingabe("S", numerical_analysis_calc(d), numerical_analysis_calc(e)),
+                spf_antwort(a, d, e),
+            ],
+        ), ("nf_spf", a, d, e)
 
-    def _nf_to_ff(self, rng: random.Random) -> Task:
-        a, b, c, x1, x2 = sample_nf_nice(rng)
-        eq = nf_latex(a, b, c)
+    def _nf_ff(self, rng: random.Random):
+        a = rng.choice(A_POOL)
+        x1 = _wert(rng, -6, 5, 0.3)
+        x2 = _wert(rng, -6, 5, 0.3)
+        if x1 >= x2:
+            return None, None
+        _, b, c = ff_to_nf(a, x1, x2)
+        if not (ist_glatt(b) and ist_glatt(c)) or abs(b) > 30 or abs(c) > 60 or c == 0:
+            return None, None
         return Task(
-            einleitung=(
-                f"Wandle in die faktorisierte Form $ f(x) = a(x-x_1)(x-x_2) $ mit $ x_1 \\leq x_2 $ um:"
-                f"{display_eq(eq)}"
-            ),
-            fragen=["Faktorisierte Form"],
-            antworten=[
-                (
-                    f"$ f(x) = ${numerical_analysis_calc(a)}"
-                    f"$ (x - ${numerical_analysis_calc(x1)}"
-                    f"$)(x - ${numerical_analysis_calc(x2)}$)$"
-                ),
-            ],
-        )
+            einleitung=f"Gegeben ist die quadratische Funktion $ f $ in Normalform:{display_eq(nf_latex(a, b, c))}",
+            fragen=["Gib die Gleichung von $ f $ in faktorisierter Form mit $ x_1 < x_2 $ an."],
+            antworten=[ff_antwort(a, x1, x2)],
+        ), ("nf_ff", a, x1, x2)
 
-    def _spf_to_nf(self, rng: random.Random) -> Task:
-        a = rng.choice(A_VALUES_INT)
-        d = rng.randint(-4, 4)
-        e = rng.randint(-6, 6)
-        eq = spf_latex(float(a), float(d), float(e))
-        a2, b, c = spf_to_nf(float(a), float(d), float(e))
+    def _spf_nf(self, rng: random.Random):
+        a = rng.choice(A_POOL)
+        d = _wert(rng, -5, 5, 0.2)
+        e = _wert(rng, -8, 8, 0.2)
+        _, b, c = spf_to_nf(a, d, e)
+        if d == 0 or not (ist_glatt(b) and ist_glatt(c)):
+            return None, None
         return Task(
-            einleitung=(
-                f"Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:"
-                f"{display_eq(eq)}"
-            ),
-            fragen=["Normalform"],
-            antworten=[
-                f"$ f(x)= ${numerical_analysis_calc(a2)}$ x^2+ ${numerical_analysis_calc(b)}$ x+ ${numerical_analysis_calc(c)}",
-            ],
-        )
+            einleitung=f"Gegeben ist die quadratische Funktion $ f $ in Scheitelpunktform:{display_eq(spf_latex(a, d, e))}",
+            fragen=["Gib die Gleichung von $ f $ in Normalform an."],
+            antworten=[nf_antwort(a, b, c)],
+        ), ("spf_nf", a, d, e)
 
-    def _ff_to_nf(self, rng: random.Random) -> Task:
-        a = rng.choice(A_VALUES_INT)
-        x1 = rng.randint(-5, 5)
-        x2 = rng.randint(-5, 5)
-        while x1 == x2:
-            x2 = rng.randint(-5, 5)
-        eq = ff_latex(float(a), float(x1), float(x2))
-        a2, b, c = ff_to_nf(float(a), float(x1), float(x2))
+    def _ff_nf(self, rng: random.Random):
+        a = rng.choice(A_POOL)
+        x1 = _wert(rng, -6, 6, 0.2)
+        x2 = _wert(rng, -6, 6, 0.2)
+        if x1 == x2:
+            return None, None
+        _, b, c = ff_to_nf(a, x1, x2)
+        if not (ist_glatt(b) and ist_glatt(c)):
+            return None, None
         return Task(
-            einleitung=(
-                f"Wandle in die Normalform $ f(x) = ax^2+bx+c $ um:"
-                f"{display_eq(eq)}"
-            ),
-            fragen=["Normalform"],
-            antworten=[
-                f"$ f(x)= ${numerical_analysis_calc(a2)}$ x^2+ ${numerical_analysis_calc(b)}$ x+ ${numerical_analysis_calc(c)}",
-            ],
-        )
+            einleitung=f"Gegeben ist die quadratische Funktion $ f $ in faktorisierter Form:{display_eq(ff_latex(a, x1, x2))}",
+            fragen=["Gib die Gleichung von $ f $ in Normalform an."],
+            antworten=[nf_antwort(a, b, c)],
+        ), ("ff_nf", a, x1, x2)

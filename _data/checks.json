@@ -3696,25 +3696,37 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 1,
         "check_id": "analysis__quadratische-funktionen__01",
-        "Ich kann": "Graphen quadratischer Funktionen den zugehörigen Funktionsgleichungen zuordnen.",
-        "Sammlung": "zuordnung-graphen-quad",
-        "Schlagwort": "Zuordnung Graphen",
+        "Ich kann": "quadratische, lineare und andere Zusammenhänge an Funktionsterm, Wertetabelle und Sachsituation unterscheiden.",
+        "Sammlung": "quadratisch-erkennen",
+        "Schlagwort": "Quadratische Zusammenhänge erkennen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-01",
         "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Öffnungsfaktor $a$",
-                "response": "$a > 0$: Graph nach oben geöffnet, $a < 0$: Graph nach unten geöffnet"
+                "cue": "quadratische Funktion",
+                "response": "höchste Potenz von $x$ ist $x^2$: $f(x)=ax^2+bx+c$ mit $a\\neq 0$"
             },
             {
-                "cue": "Scheitelpunktform gegeben",
-                "response": "Scheitelpunkt aus Gleichung bestimmen und mit Graph vergleichen"
+                "cue": "Term in Klammerform",
+                "response": "erst ausmultiplizieren, dann höchste Potenz prüfen"
             },
             {
-                "cue": "Faktorform gegeben",
-                "response": "Nullstellen aus Gleichung bestimmen und mit Graph vergleichen"
+                "cue": "Wertetabelle mit gleichen $x$-Schritten",
+                "response": "erste Differenzen bilden, dann zweite Differenzen"
+            },
+            {
+                "cue": "zweite Differenzen konstant, nicht 0",
+                "response": "quadratisch"
+            },
+            {
+                "cue": "erste Differenzen konstant",
+                "response": "linear"
+            },
+            {
+                "cue": "Sachsituation quadratisch",
+                "response": "Größe wird quadriert oder zwei linear abhängige Größen werden multipliziert, z. B. Fläche"
             }
         ]
     },
@@ -3724,25 +3736,41 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 2,
         "check_id": "analysis__quadratische-funktionen__02",
-        "Ich kann": "aus dem Graphen einer quadratischen Funktion die Gleichung in Scheitelpunkt- oder faktorisierter Form bestimmen.",
-        "Sammlung": "graph-zu-gleichung-quad",
-        "Schlagwort": "Graph → Gleichung",
+        "Ich kann": "Graphen quadratischer Funktionen den zugehörigen Funktionsgleichungen zuordnen.",
+        "Sammlung": "zuordnung-graphen-quad",
+        "Schlagwort": "Graphen zuordnen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-02",
         "questionOrder": "shuffle",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Scheitel $(d, e)$ ablesen",
-                "response": "$f(x) = a(x - d)^2 + e$"
+                "cue": "$a>0$",
+                "response": "Parabel nach oben geöffnet"
             },
             {
-                "cue": "Nullstellen $x_1, x_2$ ablesen",
-                "response": "$f(x) = a(x - x_1)(x - x_2)$"
+                "cue": "$a<0$",
+                "response": "Parabel nach unten geöffnet"
             },
             {
-                "cue": "Öffnungsfaktor $a$",
-                "response": "über weiteren Punkt bestimmen"
+                "cue": "$|a|>1$",
+                "response": "Parabel schmaler als die Normalparabel"
+            },
+            {
+                "cue": "$|a|<1$",
+                "response": "Parabel breiter als die Normalparabel"
+            },
+            {
+                "cue": "Normalform $f(x)=ax^2+bx+c$",
+                "response": "$c$ ist der $y$-Achsenabschnitt"
+            },
+            {
+                "cue": "Scheitelpunktform $f(x)=a(x-d)^2+e$",
+                "response": "Scheitelpunkt $S(d\\mid e)$"
+            },
+            {
+                "cue": "faktorisierte Form $f(x)=a(x-x_1)(x-x_2)$",
+                "response": "Nullstellen $x_1$ und $x_2$"
             }
         ]
     },
@@ -3752,21 +3780,33 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 3,
         "check_id": "analysis__quadratische-funktionen__03",
-        "Ich kann": "zu einer quadratischen Funktionsgleichung eine Wertetabelle erstellen.",
-        "Sammlung": "gleichung-zu-tabelle-quad",
-        "Schlagwort": "Gleichung → Wertetabelle",
+        "Ich kann": "die Gleichung einer quadratischen Funktion aus ihrem Graphen in Scheitelpunktform und in faktorisierter Form angeben.",
+        "Sammlung": "graph-zu-gleichung-quad",
+        "Schlagwort": "Gleichung aus dem Graphen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-03",
         "questionOrder": "fixed",
-        "tippOrder": "shuffle",
+        "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "$y$-Werte bestimmen",
-                "response": "$x$-Werte in Gleichung einsetzen"
+                "cue": "1. Ansatz Scheitelpunktform",
+                "response": "Scheitelpunkt $S(d\\mid e)$ ablesen: $f(x)=a(x-d)^2+e$"
             },
             {
-                "cue": "Symmetrie-Test",
-                "response": "Wertetabelle muss symmetrisch zur Scheitelstelle sein"
+                "cue": "1. Ansatz faktorisierte Form",
+                "response": "Nullstellen $x_1$, $x_2$ ablesen: $f(x)=a(x-x_1)(x-x_2)$"
+            },
+            {
+                "cue": "2. Öffnungsfaktor $a$",
+                "response": "weiteren Gitterpunkt ablesen, in den Ansatz einsetzen, nach $a$ auflösen"
+            },
+            {
+                "cue": "Merkregel",
+                "response": "vom Scheitel eine Einheit nach rechts: der Graph steigt bzw. fällt um $a$"
+            },
+            {
+                "cue": "Beachte",
+                "response": "$S(2\\mid 1)$ ergibt $(x-2)^2$, $S(-2\\mid 1)$ ergibt $(x+2)^2$"
             }
         ]
     },
@@ -3776,33 +3816,37 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 4,
         "check_id": "analysis__quadratische-funktionen__04",
-        "Ich kann": "die Nullstellen einer quadratischen Funktion in Normalform mit der pq-Formel berechnen.",
-        "Sammlung": "nullstellen-pq-formel",
-        "Schlagwort": "Nullstellen (pq-Formel)",
+        "Ich kann": "Wertetabellen quadratischer Funktionen aus der Gleichung erstellen und aus einer Wertetabelle mit Scheitelpunkt oder Nullstellen die Gleichung bestimmen.",
+        "Sammlung": "wertetabelle-gleichung-quad",
+        "Schlagwort": "Wertetabelle und Gleichung",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-04",
-        "questionOrder": "shuffle",
-        "tippOrder": "fixed",
+        "questionOrder": "fixed",
+        "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Normalform, ggf. durch $a$ geteilt",
-                "response": "$x^2 + px + q = 0$"
+                "cue": "Tabelle aus Gleichung",
+                "response": "$x$-Werte einsetzen, Rechenregel: Potenz vor Punkt vor Strich"
             },
             {
-                "cue": "pq-Formel",
-                "response": "$x_{1{,}2} = -\\frac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q}$"
+                "cue": "Beachte",
+                "response": "$(-3)^2=9$, aber $-3^2=-9$: negative Zahlen beim Einsetzen einklammern"
             },
             {
-                "cue": "falls Terme unter der Wurzel positiv",
-                "response": "zwei Nullstellen"
+                "cue": "Symmetrie in der Tabelle",
+                "response": "gleiche Funktionswerte liegen symmetrisch zur Scheitelstelle"
             },
             {
-                "cue": "falls Terme unter der Wurzel 0",
-                "response": "eine Nullstelle"
+                "cue": "Scheitelpunkt in der Tabelle",
+                "response": "Wert in der Mitte zwischen gleichen Funktionswerten"
             },
             {
-                "cue": "falls Terme unter der Wurzel negativ",
-                "response": "keine Nullstellen"
+                "cue": "$a$ aus der Tabelle, Scheitel $S(d\\mid e)$ bekannt",
+                "response": "$a=f(d+1)-e$"
+            },
+            {
+                "cue": "$a$ aus der Tabelle, Nullstellen bekannt",
+                "response": "weiteres Wertepaar in $f(x)=a(x-x_1)(x-x_2)$ einsetzen"
             }
         ]
     },
@@ -3812,25 +3856,33 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 5,
         "check_id": "analysis__quadratische-funktionen__05",
-        "Ich kann": "die Nullstellen einer quadratischen Funktion in faktorisierter Form bestimmen.",
-        "Sammlung": "nullstellen-faktorisiert",
-        "Schlagwort": "Nullstellen (faktorisierte Form)",
+        "Ich kann": "die Nullstellen einer quadratischen Funktion in Normalform mit der pq-Formel berechnen.",
+        "Sammlung": "nullstellen-pq-formel",
+        "Schlagwort": "Nullstellen mit der pq-Formel",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-05",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "faktorisierte Form",
-                "response": "$f(x) = a(x - x_1)(x - x_2)$"
+                "cue": "1. Ansatz",
+                "response": "$f(x)=0$ setzen"
             },
             {
-                "cue": "Satz vom Nullprodukt",
-                "response": "Produkt ist 0, falls mindestens ein Faktor 0 ist"
+                "cue": "2. normierte Form",
+                "response": "durch $a$ teilen: $x^2+px+q=0$"
             },
             {
-                "cue": "Nullstellen direkt ablesbar",
-                "response": "$x_1$ und $x_2$"
+                "cue": "3. pq-Formel",
+                "response": "$x_{1,2}=-\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2-q}$"
+            },
+            {
+                "cue": "Diskriminante $D=\\left(\\frac{p}{2}\\right)^2-q$",
+                "response": "$D>0$: zwei, $D=0$: eine, $D<0$: keine Nullstelle"
+            },
+            {
+                "cue": "Beachte",
+                "response": "Vorzeichen von $p$ und $q$ mitnehmen: aus $+4x$ wird $-\\frac{p}{2}=-2$"
             }
         ]
     },
@@ -3840,25 +3892,37 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 6,
         "check_id": "analysis__quadratische-funktionen__06",
-        "Ich kann": "die Nullstellen einer quadratischen Funktion aus der Scheitelpunktform berechnen.",
-        "Sammlung": "nullstellen-scheitelpunktform",
-        "Schlagwort": "Nullstellen (Scheitelpunktform)",
+        "Ich kann": "die Nullstellen quadratischer Funktionen in faktorisierter Form, in Scheitelpunktform und in den Sonderfällen ohne $x$-Glied oder ohne Absolutglied ohne pq-Formel bestimmen und den schnellsten Lösungsweg wählen.",
+        "Sammlung": "nullstellen-ohne-pq",
+        "Schlagwort": "Nullstellen ohne pq-Formel",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-06",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Scheitelpunktform",
-                "response": "$a(x - d)^2 + e = 0$"
+                "cue": "Satz vom Nullprodukt",
+                "response": "Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist."
             },
             {
-                "cue": "elementare Umformungen minus $e$ und geteilt durch $a$ führt zu",
-                "response": "$(x - d)^2 = -\\frac{e}{a}$"
+                "cue": "faktorisierte Form $a(x-x_1)(x-x_2)$",
+                "response": "Nullstellen $x_1$ und $x_2$ ablesen"
             },
             {
-                "cue": "Existenzbedingung",
-                "response": "Nullstellen existieren nur, wenn $-\\frac{e}{a} \\geq 0$"
+                "cue": "Scheitelpunktform $a(x-d)^2+e=0$",
+                "response": "nach $(x-d)^2$ auflösen, Wurzel ziehen: $x=d\\pm\\sqrt{-\\frac{e}{a}}$"
+            },
+            {
+                "cue": "kein Absolutglied: $ax^2+bx=0$",
+                "response": "$x$ ausklammern: $x(ax+b)=0$, eine Nullstelle ist 0"
+            },
+            {
+                "cue": "kein $x$-Glied: $ax^2+c=0$",
+                "response": "nach $x^2$ auflösen, Wurzel ziehen: zwei Lösungen $\\pm$"
+            },
+            {
+                "cue": "Beachte",
+                "response": "Wurzel aus einer negativen Zahl: keine Nullstelle"
             }
         ]
     },
@@ -3868,25 +3932,37 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 7,
         "check_id": "analysis__quadratische-funktionen__07",
-        "Ich kann": "Funktionswerte und Umkehrwerte quadratischer Funktionen berechnen.",
-        "Sammlung": "funktionswerte-umkehrwerte-quad",
-        "Schlagwort": "Funktions- und Umkehrwerte",
+        "Ich kann": "Funktionswerte quadratischer Funktionen berechnen, alle Stellen zu einem gegebenen Funktionswert bestimmen und die Lage eines Punktes zum Graphen angeben.",
+        "Sammlung": "funktionswerte-punktprobe-quad",
+        "Schlagwort": "Funktionswerte und Punktprobe",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-07",
-        "questionOrder": "shuffle",
-        "tippOrder": "shuffle",
+        "questionOrder": "fixed",
+        "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Funktionswert berechnen, $x_0$ gegeben",
-                "response": "$x_0$ in $f(x)$ einsetzen und berechnen"
+                "cue": "Funktionswert $f(x_0)$",
+                "response": "$x_0$ einsetzen, negative Zahlen einklammern"
             },
             {
-                "cue": "Umkehrwert berechnen, $y_0$ gegeben",
-                "response": "$f(x) = y_0$ setzen und nach $x$ auflösen"
+                "cue": "Stellen mit $f(x)=y_0$",
+                "response": "$y_0$ auf die linke Seite bringen, $f(x)-y_0=0$ wie eine Nullstellenaufgabe lösen"
             },
             {
-                "cue": "Lösungsmethode für Umkehrwert",
-                "response": "quadratische Gleichung mit $pq$-Formel lösen"
+                "cue": "Anzahl der Stellen mit $f(x)=y_0$",
+                "response": "zwei, eine (Scheitel) oder keine"
+            },
+            {
+                "cue": "Punktprobe für $P(x_0\\mid y_0)$",
+                "response": "$f(x_0)$ berechnen und mit $y_0$ vergleichen"
+            },
+            {
+                "cue": "$y_0>f(x_0)$",
+                "response": "Punkt liegt oberhalb des Graphen"
+            },
+            {
+                "cue": "$y_0<f(x_0)$",
+                "response": "Punkt liegt unterhalb des Graphen"
             }
         ]
     },
@@ -3899,22 +3975,34 @@
         "Ich kann": "die Schnittpunkte einer Parabel mit einer Geraden oder einer weiteren Parabel berechnen.",
         "Sammlung": "schnittpunkte-quad",
         "Schlagwort": "Schnittpunkte",
-        "Flashtyp": "gruppiert",
+        "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-08",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Ansatz",
-                "response": "Gleichsetzen der Funktionsgleichungen"
+                "cue": "1. Ansatz",
+                "response": "Funktionsterme gleichsetzen: $f(x)=g(x)$"
             },
             {
-                "cue": "x-Wert",
-                "response": "quadratische Gleichung mit $pq$-Formel lösen"
+                "cue": "2. Umformen",
+                "response": "alles auf eine Seite bringen, zusammenfassen: $\\ldots=0$"
             },
             {
-                "cue": "y-Wert",
-                "response": "$x$-Wert in eine Funktionsgleichung einsetzen"
+                "cue": "3. $x$-Werte",
+                "response": "quadratische Gleichung lösen, z. B. mit der pq-Formel"
+            },
+            {
+                "cue": "4. $y$-Werte",
+                "response": "$x$-Werte in eine der beiden Funktionsgleichungen einsetzen"
+            },
+            {
+                "cue": "Anzahl der Schnittpunkte",
+                "response": "zwei, einer (Berührpunkt) oder keiner"
+            },
+            {
+                "cue": "gleiches $a$ bei zwei Parabeln",
+                "response": "$x^2$ fällt weg, lineare Gleichung"
             }
         ]
     },
@@ -3924,25 +4012,37 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 9,
         "check_id": "analysis__quadratische-funktionen__09",
-        "Ich kann": "zwischen Normal-, Scheitelpunkt- und faktorisierter Form einer quadratischen Funktion umwandeln.",
+        "Ich kann": "den Scheitelpunkt einer quadratischen Funktion bestimmen und zwischen Normalform, Scheitelpunktform und faktorisierter Form umwandeln.",
         "Sammlung": "darstellungsformen-umwandeln",
-        "Schlagwort": "Darstellungsformen umwandeln",
+        "Schlagwort": "Scheitelpunkt und Darstellungsformen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-09",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Normalform → faktorisierte Form",
-                "response": "Nullstellen mit pq-Formel berechnen"
+                "cue": "Scheitelpunktform oder faktorisierte Form → Normalform",
+                "response": "ausmultiplizieren und zusammenfassen"
             },
             {
                 "cue": "Normalform → Scheitelpunktform",
-                "response": "quadratische Ergänzung"
+                "response": "$a$ ausklammern, quadratisch ergänzen"
             },
             {
-                "cue": "Scheitelpunktform / faktorisierte Form → Normalform",
-                "response": "Ausmultiplizieren"
+                "cue": "quadratische Ergänzung",
+                "response": "$x^2+px$: $\\left(\\frac{p}{2}\\right)^2$ addieren und wieder abziehen"
+            },
+            {
+                "cue": "Scheitelstelle aus der Normalform",
+                "response": "$d=-\\frac{b}{2a}$, Scheitelwert $e=f(d)$"
+            },
+            {
+                "cue": "Normalform → faktorisierte Form",
+                "response": "Nullstellen berechnen, $a$ bleibt als Vorfaktor"
+            },
+            {
+                "cue": "Beachte",
+                "response": "ohne Nullstellen keine faktorisierte Form"
             }
         ]
     },
@@ -3952,25 +4052,33 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 10,
         "check_id": "analysis__quadratische-funktionen__10",
-        "Ich kann": "aus gegebenen Informationen (Punkte, Nullstellen, Scheitel) die Gleichung einer quadratischen Funktion bestimmen.",
+        "Ich kann": "aus Scheitelpunkt, Nullstellen oder drei Punkten die Gleichung einer quadratischen Funktion bestimmen.",
         "Sammlung": "gleichung-aufstellen-quad",
         "Schlagwort": "Gleichung aufstellen",
         "Flashtyp": "einzeln",
         "skript_anchor": "check-analysis-quadratische-funktionen-10",
-        "questionOrder": "shuffle",
+        "questionOrder": "fixed",
         "tippOrder": "shuffle",
         "Tipps": [
             {
-                "cue": "Nullstellen gegeben",
-                "response": "faktorisierte Form ansetzen"
+                "cue": "Scheitelpunkt und ein weiterer Punkt",
+                "response": "Scheitelpunktform ansetzen, Punkt einsetzen, $a$ bestimmen"
             },
             {
-                "cue": "Scheitel gegeben",
-                "response": "Scheitelpunktform ansetzen"
+                "cue": "zwei Nullstellen und ein weiterer Punkt",
+                "response": "faktorisierte Form ansetzen, Punkt einsetzen, $a$ bestimmen"
             },
             {
-                "cue": "drei Punkte gegeben",
-                "response": "Normalform ansetzen, Punkte einsetzen und lineares Gleichungssystem lösen"
+                "cue": "drei Punkte",
+                "response": "in $f(x)=ax^2+bx+c$ einsetzen, lineares Gleichungssystem für $a$, $b$, $c$ lösen"
+            },
+            {
+                "cue": "Punkt auf der $y$-Achse $(0\\mid c)$",
+                "response": "liefert $c$ sofort, zwei Gleichungen bleiben"
+            },
+            {
+                "cue": "Probe",
+                "response": "alle gegebenen Punkte in die Gleichung einsetzen"
             }
         ]
     },
@@ -3980,29 +4088,33 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 11,
         "check_id": "analysis__quadratische-funktionen__11",
-        "Ich kann": "eine geometrische Sachsituation durch eine quadratische Funktion modellieren und auswerten.",
-        "Sammlung": "geometrisches-szenario-quad",
-        "Schlagwort": "Geometrisches Szenario",
+        "Ich kann": "Bögen, Flugbahnen und ähnliche Formen in einem vorgegebenen Koordinatensystem durch eine quadratische Funktion beschreiben und Fragen zu Höhen und Breiten beantworten.",
+        "Sammlung": "boegen-flugbahnen",
+        "Schlagwort": "Bögen und Flugbahnen",
         "Flashtyp": "gruppiert",
         "skript_anchor": "check-analysis-quadratische-funktionen-11",
         "questionOrder": "fixed",
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Vorüberlegung",
-                "response": "$x$ und $y$-Wert im Sachzusammenhang interpretieren"
+                "cue": "1. Koordinatensystem",
+                "response": "Lage des Ursprungs aus dem Text übernehmen, Punkte mit Koordinaten notieren"
             },
             {
-                "cue": "Aufstellen der Funktionsgleichung",
-                "response": "drei Punkte herauslesen und Gleichung aufstellen"
+                "cue": "2. Ansatz",
+                "response": "Scheitel bekannt: Scheitelpunktform; Fußpunkte bekannt: faktorisierte Form"
             },
             {
-                "cue": "für Maximum oder Minimum",
-                "response": "Scheitelpunkt bestimmen"
+                "cue": "3. Höhe an einer Stelle",
+                "response": "Stelle im Koordinatensystem bestimmen, Funktionswert berechnen"
             },
             {
-                "cue": "Rechnung:",
-                "response": "gesuchten $x$- oder $y$-Wert berechnen"
+                "cue": "4. Stellen zu einer Höhe",
+                "response": "$f(x)=h$ lösen, Breite = Abstand der beiden Lösungen"
+            },
+            {
+                "cue": "Aufprallpunkt einer Flugbahn",
+                "response": "positive Nullstelle"
             }
         ]
     },
@@ -4012,7 +4124,7 @@
         "LernbereichAnzeigename": "Quadratische Funktionen",
         "Nummer": 12,
         "check_id": "analysis__quadratische-funktionen__12",
-        "Ich kann": "mithilfe des Scheitelpunkts ein Maximum oder Minimum im Sachkontext bestimmen.",
+        "Ich kann": "in Sachsituationen eine quadratische Zielfunktion aufstellen oder verwenden und mithilfe des Scheitelpunkts einen größten oder kleinsten Wert bestimmen.",
         "Sammlung": "optimierung-quad",
         "Schlagwort": "Optimierung",
         "Flashtyp": "gruppiert",
@@ -4021,20 +4133,28 @@
         "tippOrder": "fixed",
         "Tipps": [
             {
-                "cue": "Vorüberlegung",
-                "response": "$x$ und $y$-Wert im Sachzusammenhang interpretieren"
+                "cue": "1. Zielgröße",
+                "response": "Größe festlegen, die möglichst groß oder klein werden soll"
             },
             {
-                "cue": "Aufstellen der Funktionsgleichung",
-                "response": "drei Punkte herauslesen und Gleichung aufstellen"
+                "cue": "2. Zielfunktion",
+                "response": "Zielgröße in Abhängigkeit von einer Variablen ausdrücken, Nebenbedingung einsetzen"
             },
             {
-                "cue": "für Maximum oder Minimum",
-                "response": "Scheitelpunkt bestimmen"
+                "cue": "3. Scheitelpunkt",
+                "response": "Scheitelstelle $d=-\\frac{b}{2a}$ oder quadratische Ergänzung"
             },
             {
-                "cue": "Rechnung:",
-                "response": "gesuchten $x$- oder $y$-Wert berechnen"
+                "cue": "$a<0$",
+                "response": "Scheitel ist Hochpunkt: größter Wert"
+            },
+            {
+                "cue": "$a>0$",
+                "response": "Scheitel ist Tiefpunkt: kleinster Wert"
+            },
+            {
+                "cue": "4. Antwort",
+                "response": "beide Größen angeben, Ergebnis im Sachzusammenhang deuten"
             }
         ]
     },
