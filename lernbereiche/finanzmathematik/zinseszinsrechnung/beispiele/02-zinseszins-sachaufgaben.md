@@ -18,7 +18,7 @@ Bevor gerechnet wird, werden die Werte des Textes den Größen der Zinseszinsfor
 
 **Lösung zu a): Endkapital**
 
-$$K_7 = 12\,000 \cdot 1{,}025^7 \approx 12\,000 \cdot 1{,}1887 \approx 14\,264{,}23\,\text{€}$$
+$$K_7 = 12\,000 \cdot 1{,}025^7 \approx 12\,000 \cdot 1{,}188686 \approx 14\,264{,}23\,\text{€}$$
 
 Nach 7 Jahren kann der Verein über rund $14\,264{,}23$ € verfügen.
 

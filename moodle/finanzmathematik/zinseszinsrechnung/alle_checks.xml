@@ -52,13 +52,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(q = 1{,}35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Prozent nicht durch 100 geteilt</p>]]></text>
+        <text><![CDATA[<p>Prozent durch 10 statt durch 100 geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(q = 0{,}035\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die 1 für das Grundkapital vergessen</p>]]></text>
+        <text><![CDATA[<p>Die 1 für das Anfangskapital vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -168,7 +168,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\,020\) €</p>]]></text>
+      <text><![CDATA[<p>\(1\,020{,}10\) €</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zinssatz als Faktor 1,01 statt 1,1 verwendet</p>]]></text>
       </feedback>
@@ -873,7 +873,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Kapital von 2 000 € wird ein Jahr mit 5 % verzinst. Wie hoch ist es danach?</p>]]></text>
+      <text><![CDATA[<p>„Herr A hat vor 8 Jahren 5 000 € angelegt; heute beträgt sein Guthaben 6 200 €.“ Welche Rolle hat der Betrag 6 200 €?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -897,27 +897,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(2\,100\) €</p>]]></text>
+      <text><![CDATA[<p>\(K_n\) mit \(n=8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\,010\) €</p>]]></text>
+      <text><![CDATA[<p>\(K_0\), weil er heute vorliegt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zinsfaktor 1,005 statt 1,05 verwendet</p>]]></text>
+        <text><![CDATA[<p>„Heute“ ist hier das Ende der Anlage, nicht ihr Beginn</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\,500\) €</p>]]></text>
+      <text><![CDATA[<p>die Zinsen der 8 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>25 % statt 5 % gerechnet</p>]]></text>
+        <text><![CDATA[<p>Die Zinsen sind \(6\,200-5\,000=1\,200\) €</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2\,050\) €</p>]]></text>
+      <text><![CDATA[<p>\(K_n\) mit \(n=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>2,5 % statt 5 % gerechnet</p>]]></text>
+        <text><![CDATA[<p>Seit Beginn der Anlage sind 8 Jahre vergangen, also \(n=8\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -979,7 +979,7 @@
       <text>finanzmathematik__zinseszinsrechnung__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Ergebnis einer Laufzeitberechnung lautet \(n \approx 8{,}4\). Wie ist das zu interpretieren?</p>]]></text>
+      <text><![CDATA[<p>Die Rechnung für die Laufzeit liefert \(n=\log_{1{,}04}(1{,}39)\approx 8{,}3962\). Wie lautet der Antwortsatz?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1003,27 +1003,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der Zielbetrag wird im Laufe des 9. Jahres erreicht</p>]]></text>
+      <text><![CDATA[<p>Die Laufzeit beträgt etwa 8,40 Jahre.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Zielbetrag wird nie erreicht</p>]]></text>
+      <text><![CDATA[<p>Die Laufzeit beträgt 8 Jahre.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das Ergebnis zeigt, dass das Ziel erreicht wird</p>]]></text>
+        <text><![CDATA[<p>Abgerundet statt auf zwei Nachkommastellen gerundet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Man muss auf 8 abrunden, nach 8 Jahren ist das Ziel erreicht</p>]]></text>
+      <text><![CDATA[<p>Die Laufzeit beträgt 9 Jahre.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach 8 Jahren ist der Betrag noch nicht ganz erreicht</p>]]></text>
+        <text><![CDATA[<p>Aufgerundet statt auf zwei Nachkommastellen gerundet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Ergebnis ist falsch, \(n\) muss ganzzahlig sein</p>]]></text>
+      <text><![CDATA[<p>Das Ergebnis ist falsch, \(n\) muss ganzzahlig sein.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht-ganzzahlige Laufzeiten sind rechnerisch sinnvoll und werden so angegeben</p>]]></text>
+        <text><![CDATA[<p>Nicht ganzzahlige Laufzeiten sind sinnvoll und werden als Kommazahl angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>

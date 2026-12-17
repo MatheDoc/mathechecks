@@ -52,7 +52,7 @@ Ist nicht $K_n$, sondern eine andere Größe gesucht, wird die Formel nach ihr u
 
 - $K_0$ gesucht: durch $q^n$ teilen. Damit Lena in sechs Jahren 4 000 € hat, müsste sie heute $\frac{4\,000}{1{,}03^6} \approx 3\,349{,}94$ € anlegen.
 - $p$ gesucht: durch $K_0$ teilen und die $n$-te Wurzel ziehen, das liefert $q$ und damit $p$. Sollen aus 3 000 € in sechs Jahren 3 600 € werden, ist $q = \sqrt[6]{1{,}2} \approx 1{,}0309$, also ein Zinssatz von gut 3,09 %.
-- $n$ gesucht: durch $K_0$ teilen und logarithmieren. Aus $1{,}03^n = \frac{4\,000}{3\,000}$ folgt $n \approx 9{,}73$: Weil die Zinsen am Jahresende gutgeschrieben werden, hat Lena nach zehn Jahren mehr als 4 000 €.
+- $n$ gesucht: durch $K_0$ teilen und logarithmieren. Aus $1{,}03^n = \frac{4\,000}{3\,000}$ folgt $n \approx 9{,}73$: Nach etwa 9,73 Jahren hat Lenas Guthaben 4 000 € erreicht.
 
 {% include check-anker.html nummer="1" %}
 
@@ -60,7 +60,7 @@ Ist nicht $K_n$, sondern eine andere Größe gesucht, wird die Formel nach ihr u
 
 In Textaufgaben steht die gesuchte Größe nicht dabei. Deshalb ist zunächst zu klären, welche Werte gegeben sind und welche Größe gesucht ist. Hierbei helfen Signalwörter: „Kapital nach $n$ Jahren“ → $K_n$, „heute anlegen“ → $K_0$, „nach wie vielen Jahren“ → $n$, „mit welchem Zinssatz“ → $p$.
 
-Bei Lena könnte gefragt sein: „Nach wie vielen Jahren hat sich das Geld verdoppelt?“ Gegeben sind $K_0 = 3\,000$ € und $p = 3$, gesucht ist $n$ mit $K_n = 6\,000$ €. Aus $3\,000 \cdot 1{,}03^n = 6\,000$ folgt $1{,}03^n = 2$ und $n \approx 23{,}45$: Nach 24 Jahren hat sich Lenas Geld verdoppelt. Das Anfangskapital kürzt sich dabei heraus – bei 3 % verdoppelt sich jeder Betrag in dieser Zeit.
+Bei Lena könnte gefragt sein: „Nach wie vielen Jahren hat sich das Geld verdoppelt?“ Gegeben sind $K_0 = 3\,000$ € und $p = 3$, gesucht ist $n$ mit $K_n = 6\,000$ €. Aus $3\,000 \cdot 1{,}03^n = 6\,000$ folgt $1{,}03^n = 2$ und $n \approx 23{,}45$: Nach etwa 23,45 Jahren hat sich Lenas Geld verdoppelt. Das Anfangskapital kürzt sich dabei heraus – bei 3 % verdoppelt sich jeder Betrag in dieser Zeit.
 
 {% include check-anker.html nummer="2" %}
 

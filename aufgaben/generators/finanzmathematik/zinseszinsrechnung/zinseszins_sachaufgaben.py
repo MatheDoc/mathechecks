@@ -1,4 +1,7 @@
-"""Check 02 – Zinseszins im Sachkontext (vier Teilfragen mit eigenen Zahlen, zufällige Reihenfolge)."""
+"""Check 02 – Zinseszins im Sachkontext (vier Teilfragen mit eigenen Zahlen, zufällige Reihenfolge).
+
+Kapital und Anlagedauer kommen aus dem plausiblen Anlagerahmen des Szenarios (``anlage_kapital``, ``anlage_jahre``).
+"""
 
 from __future__ import annotations
 
@@ -17,8 +20,6 @@ from aufgaben.generators.finanzmathematik.shared import (
     mische_teilfragen,
     prozent,
     q_of,
-    sample_kapital,
-    sample_laufzeit,
     sample_zinssatz,
     schoen,
     zinseszins_k0,
@@ -34,7 +35,7 @@ _T_KN = (
 )
 _T_K0 = (
     "{S} möchte in {n} über {kn} verfügen. Welchen Betrag muss {pron} heute zu {p} anlegen?",
-    "{S} soll in {n} eine Zahlung von {kn} leisten. Welcher Betrag müsste dafür heute bei einem Zinssatz von {p} zurückgelegt werden?",
+    "{S} benötigt in {n} {kn} {zweck}. Welchen Betrag muss {pron} dafür heute zu {p} zurücklegen?",
 )
 _T_P = (
     "{S} hat vor {n} einen Betrag von {k0} angelegt; heute beträgt das Guthaben {kn}. Mit welchem Zinssatz wurde das Kapital verzinst?",
@@ -58,38 +59,38 @@ class ZinseszinsSachaufgabenGenerator(TaskGenerator):
         tasks: list[Task] = []
 
         for sz in szenario_folge(rng, count):
-            stufe = sz.stufe
+            stufe = sz.stufe  # nur noch für die Rundung gegebener Beträge
             paare: list[tuple[str, str]] = []
 
-            k0 = sample_kapital(rng, stufe)
+            k0 = sz.anlagekapital(rng)
             p = sample_zinssatz(rng)
-            n = sample_laufzeit(rng)
+            n = sz.anlagedauer(rng)
             paare.append((
                 _fill(rng.choice(_T_KN), sz, k0=geld(k0), p=prozent(p), n=jahren(n)),
                 numerical_finanz_geld(zinseszins_kn(k0, q_of(p), n)),
             ))
 
-            k0 = sample_kapital(rng, stufe)
+            k0 = sz.anlagekapital(rng)
             p = sample_zinssatz(rng)
-            n = sample_laufzeit(rng)
+            n = sz.anlagedauer(rng)
             kn = schoen(zinseszins_kn(k0, q_of(p), n), stufe)
             paare.append((
                 _fill(rng.choice(_T_K0), sz, kn=geld(kn), p=prozent(p), n=jahren(n)),
                 numerical_finanz_geld(zinseszins_k0(kn, q_of(p), n)),
             ))
 
-            k0 = sample_kapital(rng, stufe)
+            k0 = sz.anlagekapital(rng)
             p = sample_zinssatz(rng)
-            n = sample_laufzeit(rng)
+            n = sz.anlagedauer(rng)
             kn = schoen(zinseszins_kn(k0, q_of(p), n), stufe)
             paare.append((
                 _fill(rng.choice(_T_P), sz, k0=geld(k0), kn=geld(kn), n=jahren(n)),
                 numerical_finanz_zinssatz(zinseszins_p(k0, kn, n)),
             ))
 
-            k0 = sample_kapital(rng, stufe)
+            k0 = sz.anlagekapital(rng)
             p = sample_zinssatz(rng)
-            n = sample_laufzeit(rng)
+            n = sz.anlagedauer(rng)
             kn = schoen(zinseszins_kn(k0, q_of(p), n), stufe)
             paare.append((
                 _fill(rng.choice(_T_N), sz, k0=geld(k0), kn=geld(kn), p=prozent(p)),

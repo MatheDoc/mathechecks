@@ -240,6 +240,7 @@ async function training(host) {
         const zeichnen = baumZeichnen(a);
         if (a.visual && !zeichnen) {
             const vis = el("div", "ab-training-visual");
+            if (a.visual.spec?.type) vis.dataset.typ = a.visual.spec.type;
             box.appendChild(vis);
             host.appendChild(box);
             renderVisual(a, vis);
@@ -269,8 +270,13 @@ async function training(host) {
                 return;
             }
             const d = clozeDruck(a.antworten[k] || "", Boolean(a.visual));
-            const li = el("li", null, `${frage}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
-            const raum = Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : d.raum;
+            // Frage nur aus einem Variablennamen (z. B. „a“, gesuchter Wert in Diagramm oder Matrix):
+            // auf Papier „a = ___“ ohne Rechenraum.
+            const variable = /^[a-zA-Z]$/.test(frage.trim()) ? frage.trim() : null;
+            const li = variable
+                ? el("li", "ab-wertfrage", `$${variable}=$ <span class="ab-luecke"></span>`)
+                : el("li", null, `${frage}${d.html ? `<div class="ab-antwortzeile">${d.html}</div>` : ""}`);
+            const raum = Number.isInteger(raumVorgabe[k]) ? raumVorgabe[k] : variable ? 0 : d.raum;
             if (raum) li.appendChild(rechenraum(raum));
             ol.appendChild(li);
             lsg.appendChild(el("li", null, d.loesung));

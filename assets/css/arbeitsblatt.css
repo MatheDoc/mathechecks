@@ -359,11 +359,22 @@
 .ab-teilaufgaben { list-style: lower-alpha; }
 /* Teilaufgaben wie in den eigenen Aufgaben des Blatts: „a)“, nicht fett */
 .ab-teilaufgaben > li::marker { content: counter(list-item, lower-alpha) ") "; }
+/* Gesuchter Wert („a = ___“, ohne Karofläche): Abstand zur nächsten Teilaufgabe */
+.ab-teilaufgaben > li.ab-wertfrage { margin-bottom: 2mm; }
 
 /* Graphen */
 .ab-inhalt .graph-auto, .ab-inhalt .diagramm {
     width: 100%;
     height: 80mm;
+    margin: 2mm 0 3mm;
+    break-inside: avoid;
+}
+
+/* Verflechtungsdiagramme (Div im Markdown und Trainingsaufgabe): flach, die Knoten brauchen wenig Höhe */
+.ab-blatt .verflechtungsdiagramm-auto,
+.ab-training-visual[data-typ="verflechtungsdiagramm"] .intro {
+    width: 100%;
+    height: 62mm;
     margin: 2mm 0 3mm;
     break-inside: avoid;
 }
@@ -408,6 +419,9 @@
     .page-arbeitsblatt #pen-lasso-hint { display: none !important; }
     /* !important: Die Modulregeln (body.page-module .shell u. a.) sind spezifischer */
     html, body.page-arbeitsblatt { background: #ffffff !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+    /* Farbflecken des App-Hintergrunds (shared.css: body::before/::after, fixiert) erschienen sonst als grauer Schleier */
+    body.page-arbeitsblatt::before,
+    body.page-arbeitsblatt::after { display: none !important; }
     .page-arbeitsblatt .shell,
     .page-arbeitsblatt .designs-body,
     .page-arbeitsblatt .mod-main,

@@ -24,3 +24,9 @@ Die Punkte $P_1(1 \mid 4)$ und $P_2(4 \mid -2)$ liegen auf dem Graphen einer lin
 - Funktionsgleichung
 
     $$f(x) = -2x + 6$$
+
+- Kontrolle mit $P_2$
+
+    $$f(4) = -2 \cdot 4 + 6 = -2$$
+
+    Das ist der $y$-Wert von $P_2$.

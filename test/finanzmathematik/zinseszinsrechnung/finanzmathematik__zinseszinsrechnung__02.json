@@ -31,9 +31,9 @@
             "fehler": ["Das fragt nach dem Endkapital", "Das fragt nach der Laufzeit", "Das fragt nach dem Zinssatz"]
         },
         {
-            "frage": "Ein Kapital von 2 000 € wird ein Jahr mit 5 % verzinst. Wie hoch ist es danach?",
-            "antworten": ["\\(2\\,100\\) €", "\\(2\\,010\\) €", "\\(2\\,500\\) €", "\\(2\\,050\\) €"],
-            "fehler": ["Zinsfaktor 1,005 statt 1,05 verwendet", "25 % statt 5 % gerechnet", "2,5 % statt 5 % gerechnet"]
+            "frage": "„Herr A hat vor 8 Jahren 5 000 € angelegt; heute beträgt sein Guthaben 6 200 €.“ Welche Rolle hat der Betrag 6 200 €?",
+            "antworten": ["\\(K_n\\) mit \\(n=8\\)", "\\(K_0\\), weil er heute vorliegt", "die Zinsen der 8 Jahre", "\\(K_n\\) mit \\(n=0\\)"],
+            "fehler": ["„Heute“ ist hier das Ende der Anlage, nicht ihr Beginn", "Die Zinsen sind \\(6\\,200-5\\,000=1\\,200\\) €", "Seit Beginn der Anlage sind 8 Jahre vergangen, also \\(n=8\\)"]
         },
         {
             "frage": "Was ist der erste sinnvolle Schritt beim Lösen einer Textaufgabe zur Zinseszinsrechnung?",
