@@ -16,14 +16,14 @@ def f(x: float) -> float:
 
 class Video(MCSzene):
     def inhalt(self) -> None:
-        achsen = self.achsen(x=(-2, 6, 1), y=(-7, 5, 1), x_zahlen=(-1, 1, 2, 3, 4, 5), y_zahlen=(-6, -4, -2, 2, 4))
+        achsen = self.achsen(x=(-2, 6, 1), y=(-7, 5, 1), x_zahlen=(-1, 1, 2, 4, 5), y_zahlen=(-4, -2, 2, 4))
         graph = achsen.plot(f, x_range=[-1, 5], color=GRAPH, stroke_width=6)
         ort_n, ort_s = achsen.c2p(2.5, 0), achsen.c2p(0, -5)
         self.add(self.buehne(), achsen)
 
         self.einstieg(
             "Wie bestimmst du Nullstelle", "und Achsenschnittpunkte?",
-            zusatz="(und wo der Graph über der x-Achse liegt)",
+            zusatz="(und Vorzeichenbereiche)",
             bild=zeichnen(graph),
             kopf=self.kopf(r"f(x)=2x-5"),
         )
@@ -40,7 +40,7 @@ class Video(MCSzene):
         punkt_n = formel(r"N(2{,}5\mid 0)", farbe=HERVOR)
         block1 = self.tafel(kopf1, rechnung, punkt_n, abstand=0.45)
         dot_n = Dot(ort_n, color=HERVOR, radius=0.12)
-        name_n = formel("N", groesse=38, farbe=HERVOR).next_to(dot_n, DOWN + RIGHT, buff=0.1)
+        name_n = formel("N", groesse=38, farbe=HERVOR).next_to(dot_n, UP + LEFT, buff=0.1)
 
         with self.sprich("Schritt 1: die Nullstelle. Wir setzen f von x gleich 0."):
             self.play(auftritt(kopf1), run_time=0.5)
@@ -59,7 +59,7 @@ class Video(MCSzene):
         punkt_s = formel(r"S_y(0\mid -5)", farbe=BLAU)
         block2 = self.tafel(kopf2, wert, punkt_s, abstand=0.5)
         dot_s = Dot(ort_s, color=BLAU, radius=0.12)
-        name_s = formel("S_y", groesse=38, farbe=BLAU).next_to(dot_s, LEFT, buff=0.15)
+        name_s = formel("S_y", groesse=38, farbe=BLAU).next_to(dot_s, RIGHT, buff=0.2)
 
         with self.sprich("Schritt 2: An der y-Achse ist x gleich 0. f von 0 ist b, also minus 5. Das ergibt S y von 0, minus 5."):
             self.play(auftritt(kopf2), run_time=0.5)

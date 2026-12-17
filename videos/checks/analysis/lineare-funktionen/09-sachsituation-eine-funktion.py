@@ -40,7 +40,7 @@ class Video(MCSzene):
 
         self.einstieg(
             "Wie beschreibst du eine Sachsituation", "mit einer linearen Funktion?",
-            bild=[FadeIn(satz)],
+            bild=zeichnen(graph),
         )
 
         # ---------- Schritt 1 ----------
@@ -52,7 +52,7 @@ class Video(MCSzene):
         block1 = self.tafel(kopf1, bedeutung, unter=satz, abstand=0.4)
 
         with self.sprich("Schritt 1: Was bedeuten die Variablen? t ist die Zeit in Stunden, V von t der Inhalt in Litern."):
-            self.play(auftritt(kopf1), run_time=0.5)
+            self.play(FadeIn(satz), auftritt(kopf1), run_time=0.5)
             self.warte_bis(0.4)
             self.play(FadeIn(bedeutung, shift=0.2 * UP), run_time=0.8)
         self.play(FadeOut(block1, shift=0.25 * UP), run_time=0.4)
@@ -75,7 +75,7 @@ class Video(MCSzene):
             self.warte_bis(0.5)
             self.play(Write(werte[2:]), run_time=0.8)
         with self.sprich("Also V von t gleich minus 15 t plus 200."):
-            self.play(Write(gleichung), *zeichnen(graph.set_color(HERVOR)), run_time=1.4)
+            self.play(Write(gleichung), graph.animate.set_color(HERVOR), run_time=1.4)
         with self.sprich(
             "Stehen im Text statt Startwert und Änderung zwei Messwerte, bestimmst du m aus den Differenzen "
             "und b durch Einsetzen."

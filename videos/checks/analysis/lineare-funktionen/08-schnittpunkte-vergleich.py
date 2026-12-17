@@ -17,7 +17,7 @@ class Video(MCSzene):
         graph_f = achsen.plot(lambda x: x + 1, x_range=[-2, 6], color=GRAPH, stroke_width=6)
         graph_g = achsen.plot(lambda x: -2 * x + 7, x_range=[-1, 4.5], color=GRAPH, stroke_width=6)
         name_f = formel("f", groesse=40).next_to(achsen.c2p(5.5, 6.5), UP + LEFT, buff=0.1)
-        name_g = formel("g", groesse=40).next_to(achsen.c2p(-0.6, 8.2), RIGHT, buff=0.15)
+        name_g = formel("g", groesse=40).next_to(achsen.c2p(3.8, -0.6), RIGHT, buff=0.15)
         kopf = self.kopf(r"f(x)=x+1", r",\quad", r"g(x)=-2x+7")
         ort_s = achsen.c2p(2, 3)
 
@@ -43,13 +43,12 @@ class Video(MCSzene):
         block1 = self.tafel(kopf1, rechnung, abstand=0.4)
 
         with self.sprich(
-            "Schritt 1: Im Schnittpunkt haben beide Funktionen denselben Wert. "
-            "Also setzen wir die Terme gleich: x plus 1 gleich minus 2 x plus 7."
+            "Schritt 1: Im Schnittpunkt sind beide Funktionswerte gleich. Also setzen wir die Terme gleich."
         ):
             self.play(auftritt(kopf1), graph_f.animate.set_color(ROSE), graph_g.animate.set_color(BLAU),
                       kopf[0].animate.set_color(ROSE), kopf[2].animate.set_color(BLAU),
                       FadeIn(name_f.set_color(ROSE)), FadeIn(name_g.set_color(BLAU)), run_time=0.7)
-            self.warte_bis(0.6)
+            self.warte_bis(0.5)
             self.play(Write(z1), run_time=1.2)
         with self.sprich("Schritt 2: nach x auflösen. Plus 2 x, minus 1, durch 3: x S gleich 2."):
             kopf2.move_to(kopf1)
@@ -83,8 +82,7 @@ class Video(MCSzene):
         block4 = self.tafel(links, rechts, regel, abstand=0.45)
 
         with self.sprich(
-            "Links der Schnittstelle liegt g oben, rechts davon f. Rechts liegt immer die Gerade mit der größeren "
-            "Steigung oben: f mit 1 statt minus 2."
+            "Links der Schnittstelle liegt g oben, rechts f, die Gerade mit der größeren Steigung."
         ):
             self.play(FadeIn(senk), FadeIn(links, shift=0.2 * UP), run_time=0.7)
             self.warte_bis(0.25)
@@ -108,15 +106,15 @@ class Video(MCSzene):
         block5 = self.tafel(gleich, falsch, urteil, oben, abstand=0.45)
 
         with self.sprich(
-            "Und bei gleicher Steigung? f von x gleich x plus 1 und h von x gleich x plus 4. "
-            "Beim Gleichsetzen fällt x heraus, übrig bleibt 1 gleich 4. Das ist falsch."
+            "Und bei gleicher Steigung, etwa h von x gleich x plus 4? Beim Gleichsetzen fällt x heraus: "
+            "1 gleich 4, falsch."
         ):
             self.play(FadeOut(kopf), FadeIn(neuer_kopf), *zeichnen(graph_h), FadeIn(name_h), run_time=1)
             self.warte_bis(0.45)
             self.play(Write(gleich), run_time=0.8)
             self.warte_bis(0.75)
             self.play(Write(falsch), run_time=0.7)
-        with self.sprich("Die Geraden sind parallel und schneiden sich nie. h liegt überall oben, wegen des größeren b."):
+        with self.sprich("Die Geraden sind parallel, es gibt keinen Schnittpunkt. h liegt wegen des größeren b überall oben."):
             self.play(auftritt(urteil), run_time=0.5)
             self.warte_bis(0.5)
             self.play(auftritt(oben), run_time=0.5)
@@ -134,9 +132,9 @@ class Video(MCSzene):
         ).arrange(DOWN, buff=0.25)
         self.tafel(liste, zusatz, abstand=0.6)
         with self.sprich(
-            "Kurz gesagt: Terme gleichsetzen, nach x auflösen, in eine Gleichung einsetzen. Rechts der Schnittstelle "
-            "liegt die Gerade mit der größeren Steigung oben. Bei gleicher Steigung sind die Geraden parallel."
+            "Kurz gesagt: gleichsetzen, nach x auflösen, einsetzen. Rechts oben liegt die größere Steigung. "
+            "Gleiche Steigung heißt parallel."
         ):
-            for zeile, beginn in zip([*liste, zusatz], (0.05, 0.15, 0.3, 0.5)):
+            for zeile, beginn in zip([*liste, zusatz], (0.05, 0.15, 0.3, 0.55)):
                 self.warte_bis(beginn)
                 self.play(FadeIn(zeile, shift=0.3 * UP), run_time=0.5)

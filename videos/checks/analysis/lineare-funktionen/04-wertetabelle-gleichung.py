@@ -18,7 +18,8 @@ class Video(MCSzene):
         kopf_f = self.kopf(r"f(x)=-2x+3")
 
         self.einstieg(
-            "Wie kommst du von der Gleichung", "zur Wertetabelle und zurück?",
+            "Wie kommst du von der", "Gleichung zur Tabelle?",
+            zusatz="(und zurück)",
             bild=tab_f.aufbau(),
             kopf=kopf_f,
         )
@@ -35,8 +36,7 @@ class Video(MCSzene):
         block_a = self.tafel(titel_a, *zeilen, abstand=0.45)
 
         with self.sprich(
-            "Von der Gleichung zur Tabelle: Wir setzen die x-Werte ein. "
-            "f von minus 2 ist minus 2 mal minus 2 plus 3, also 7."
+            "Von der Gleichung zur Tabelle: Wir setzen ein. f von minus 2 ist minus 2 mal minus 2 plus 3, also 7."
         ):
             self.play(auftritt(titel_a), run_time=0.5)
             self.warte_bis(0.4)
@@ -67,8 +67,8 @@ class Video(MCSzene):
         block_b = self.tafel(titel_b, steigung, abstand=0.5)
 
         with self.sprich(
-            "Jetzt umgekehrt: Die Tabelle gehört zu einer linearen Funktion g. "
-            "Von x gleich 1 zu 2 wächst g um 1,5. Bei Schrittweite 1 ist das die Steigung."
+            "Jetzt umgekehrt, für eine lineare Funktion g: Von x gleich 1 zu 2 wächst g um 1,5. "
+            "Bei Schrittweite 1 ist das die Steigung."
         ):
             self.play(*tab_g.aufbau(), auftritt(titel_b), run_time=1.2)
             self.warte_bis(0.45)
@@ -97,8 +97,8 @@ class Video(MCSzene):
         gleichung = formel(r"g(x)=1{,}5x+2", groesse=S_GROSS)
         block_r = self.tafel(hinweis, rueck, gleichung, abstand=0.55)
         with self.sprich(
-            "Der y-Achsenabschnitt ist der Wert bei x gleich 0. Die Spalte fehlt, "
-            "also gehen wir von x gleich 1 einen Schritt zurück: 3,5 minus 1,5 gleich 2."
+            "b ist der Wert bei x gleich 0. Diese Spalte fehlt, also gehen wir einen Schritt zurück: "
+            "3,5 minus 1,5 gleich 2."
         ):
             self.play(auftritt(hinweis), run_time=0.5)
             self.warte_bis(0.5)
@@ -110,18 +110,16 @@ class Video(MCSzene):
 
         # ---------- Kurzfassung ----------
         liste = aufzaehlung(
-            (text("Gleichung → Tabelle"), text("x-Werte einsetzen")),
-            (text("Tabelle → Gleichung"), VGroup(
-                reihe(formel("m"), text("= Änderung je Schritt"), grundlinie=True),
-                reihe(formel("b"), text("= Wert bei x = 0"), grundlinie=True),
-            ).arrange(DOWN, aligned_edge=LEFT, buff=0.2)),
-            abstand=0.6,
+            (formel("f(x)", groesse=52), text("x-Werte einsetzen")),
+            (formel("m", groesse=52), text("Änderung je Schritt\n÷ Schrittweite")),
+            (formel("b", groesse=52), text("Wert bei x = 0")),
+            abstand=0.55,
         )
         self.tafel(liste)
         with self.sprich(
-            "Kurz gesagt: Von der Gleichung zur Tabelle setzt du ein. Von der Tabelle zur Gleichung ist m die Änderung "
-            "je Schritt, geteilt durch die Schrittweite, und b der Wert bei x gleich 0."
+            "Kurz gesagt: Für die Tabelle setzt du ein. Für die Gleichung ist m die Änderung je Schritt "
+            "geteilt durch die Schrittweite und b der Wert bei x gleich 0."
         ):
-            for zeile, beginn in zip(liste, (0.05, 0.35)):
+            for zeile, beginn in zip(liste, (0.05, 0.3, 0.75)):
                 self.warte_bis(beginn)
                 self.play(FadeIn(zeile, shift=0.3 * UP), run_time=0.5)
