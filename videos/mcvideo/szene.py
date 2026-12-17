@@ -18,6 +18,7 @@ from manim import (
     FadeOut,
     Group,
     LaggedStart,
+    Line,
     ManimColor,
     MathTex,
     Mobject,
@@ -159,12 +160,14 @@ class MCSzene(VoiceoverScene):
         x_zahlen: tuple[float, ...] | None = None,
         y_zahlen: tuple[float, ...] | None = None,
         namen: tuple[str, str] = ("x", "y"),
+        gitter: bool = False,
     ) -> Axes:
         """Beschriftetes Koordinatensystem, eingepasst in die Bühne.
 
         x_zahlen, y_zahlen: nur diese Werte beschriften, etwa wenn der Graph sonst
         durch eine Achsenzahl läuft. Ohne Angabe wird jeder Teilstrich beschriftet.
         namen: Beschriftung der Achsen (LaTeX), etwa ("t", "a(t)") im Sachzusammenhang.
+        gitter: blasse Linien an jedem Teilstrich, etwa zum Ablesen von Gitterpunkten (lineare Funktionen).
         """
         hoehe = t.KARTE_OBEN - self._karte_unten - 2 * t.KARTE_INNENRAND
         achsen = Axes(
@@ -179,6 +182,16 @@ class MCSzene(VoiceoverScene):
             x_axis_config={"numbers_to_include": x_zahlen},
             y_axis_config={"numbers_to_include": y_zahlen},
         )
+        if gitter:
+            x0, x1, dx = x
+            y0, y1, dy = y
+            linien = VGroup(
+                *[Line(achsen.c2p(x0 + i * dx, y0), achsen.c2p(x0 + i * dx, y1))
+                  for i in range(round((x1 - x0) / dx) + 1)],
+                *[Line(achsen.c2p(x0, y0 + i * dy), achsen.c2p(x1, y0 + i * dy))
+                  for i in range(round((y1 - y0) / dy) + 1)],
+            ).set_stroke(t.ACHSE, width=1.5, opacity=0.22)
+            achsen.add_to_back(linien)
         achsen.add(
             formel(namen[0], groesse=36, farbe=t.ACHSE).next_to(achsen.x_axis.get_end(), UP, buff=0.15),
             formel(namen[1], groesse=36, farbe=t.ACHSE).next_to(achsen.y_axis.get_end(), RIGHT, buff=0.2),

@@ -62,7 +62,7 @@ Umformungen, die die Lösung eines LGS nicht ändern, heißen **elementare Zeile
 <h3>Überblick</h3>
 
 1. Das LGS als erweiterte Koeffizientenmatrix schreiben.
-2. Erste Spalte: unter Zeile $I$ Nullen erzeugen, mit Vielfachen von Zeile $I$.
+2. Erste Spalte: unter Zeile $I$ Nullen erzeugen, mit Vielfachen von Zeile $I$. Steht vor $x_1$ in Zeile $I$ keine $1$, darfst du die Zeile, die du umformst, vorher mit einer Zahl multiplizieren, damit keine Brüche entstehen (z. B. $2\cdot III+I$).
 3. Zweite Spalte: unter Zeile $II$ eine Null erzeugen, mit einem Vielfachen von Zeile $II$.
 4. Jede Umformung notieren, z. B. $II-4\cdot I$; sie wirkt auf die ganze Zeile, auch rechts vom Strich.
 5. Rückwärtseinsetzen: $x_3$ aus Zeile $III$, dann $x_2$ aus Zeile $II$, dann $x_1$ aus Zeile $I$.
@@ -199,8 +199,6 @@ Probe: $9+14-16=7$, $\ -9-21+24=-6$, $\ -18-49+48=-19$.
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
-
-Hier steht vor $x_1$ in der ersten Gleichung keine $1$. Damit keine Brüche entstehen, darfst du auch die Zeile, die du umformst, vorher mit einer Zahl multiplizieren.
 
 <div data-ab-training="5" data-raum="12" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="5" markdown="1">

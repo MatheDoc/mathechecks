@@ -2502,6 +2502,142 @@ class Verteilungstabelle(VGroup):
         ])
 
 
+class Wertetabelle(VGroup):
+    """Wertetabelle einer Funktion wie im Training: oben x, darunter f(x), links die Kopfspalte, getrennt durch Linien.
+
+    werte, funktionswerte: TeX je Spalte; None lässt eine Zelle leer (Lücke), bis setze() den Wert bringt.
+    name: Kopf der zweiten Zeile, etwa "g(x)".
+    bogen() setzt die Änderung von Spalte zu Spalte als Bogen über die x-Zeile oder unter die Funktionswerte.
+    """
+
+    def __init__(
+        self,
+        werte: Iterable[str],
+        funktionswerte: Iterable[str | None],
+        name: str = "f(x)",
+        groesse: float = 42,
+        spaltenbreite: float = 0,
+    ) -> None:
+        super().__init__()
+        werte, funktionswerte = list(werte), list(funktionswerte)
+        self._groesse = groesse
+        zeilen = (werte, funktionswerte)
+        kopf = (formel("x", groesse=groesse), formel(name, groesse=groesse))
+        proben = [formel(tex, groesse=groesse) for zeile in zeilen for tex in zeile if tex is not None]
+        breite = max([p.width for p in proben] + [formel("-10", groesse=groesse).width]) + 0.45
+        breite = max(breite, spaltenbreite)
+        hoehe = 0.95 * groesse / 42
+        kopfbreite = max(k.width for k in kopf) + 0.5
+        n = len(werte)
+        self._hoehe = hoehe
+        orte = [[np.array([kopfbreite + (j + 0.5) * breite, -z * hoehe, 0]) for j in range(n)] for z in range(2)]
+        for z, k in enumerate(kopf):
+            k.move_to([kopfbreite / 2, -z * hoehe, 0])
+        gesamt = kopfbreite + n * breite
+        self.linien = VGroup(
+            Line([0, -hoehe / 2, 0], [gesamt, -hoehe / 2, 0]),
+            Line([kopfbreite, hoehe / 2, 0], [kopfbreite, -1.5 * hoehe, 0]),
+            *[Line([kopfbreite + j * breite, hoehe / 2, 0], [kopfbreite + j * breite, -1.5 * hoehe, 0])
+              for j in range(1, n)],
+        ).set_stroke(t.ACHSE, width=2)
+        for linie in self.linien[2:]:
+            linie.set_stroke(opacity=0.45)
+        self.kopf = VGroup(*kopf)
+        # Unsichtbare Marken: Zellmitten sowie Ober- und Unterkante der Tabelle; sie wandern beim Einpassen mit.
+        self._marken = [[Dot(ort, radius=0.001).set_opacity(0) for ort in zeile] for zeile in orte]
+        self._kanten = VGroup(
+            Dot([0, hoehe / 2, 0], radius=0.001).set_opacity(0),
+            Dot([0, -1.5 * hoehe, 0], radius=0.001).set_opacity(0),
+        )
+        self.zellen: dict[tuple[int, int], Mobject] = {}
+        for z, zeile in enumerate(zeilen):
+            for j, tex in enumerate(zeile):
+                zelle = Dot(radius=0.001).set_opacity(0) if tex is None else formel(tex, groesse=groesse)
+                self.zellen[(z, j)] = zelle.move_to(orte[z][j])
+        self._linie_breite = self.linien[0].width
+        self.add(self.linien, self.kopf, self._kanten, *[m for zeile in self._marken for m in zeile],
+                 *self.zellen.values())
+
+    def _massstab(self) -> float:
+        return self.linien[0].width / self._linie_breite
+
+    def zelle(self, z: int, j: int) -> Mobject:
+        """Zelle in Zeile z (0: x, 1: Funktionswert) und Spalte j (ab 0)."""
+        return self.zellen[(z, j)]
+
+    def spalte(self, j: int) -> VGroup:
+        return VGroup(self.zelle(0, j), self.zelle(1, j))
+
+    def aufbau(self) -> list[Animation]:
+        """Linien und Kopf entstehen, dann die Spalten von links nach rechts."""
+        n = len(self._marken[0])
+        return [
+            Create(self.linien),
+            FadeIn(self.kopf),
+            LaggedStart(*[FadeIn(self.spalte(j), shift=0.15 * DOWN) for j in range(n)], lag_ratio=0.25),
+        ]
+
+    def bogen(self, j: int, tex: str, farbe: str = t.TEXT, oben: bool = True, bis: int | None = None) -> VGroup:
+        """Bogen von Spalte j zu Spalte bis (sonst j + 1) mit der Änderung tex, etwa "+2".
+
+        oben: über der x-Zeile (Schritt in x), sonst unter den Funktionswerten (Änderung von f(x)).
+        """
+        bis = j + 1 if bis is None else bis
+        m = self._massstab()
+        kante = self._kanten[0 if oben else 1].get_y()
+        abstand = 0.12 * m if oben else -0.12 * m
+        z = 0 if oben else 1
+        a = np.array([self._marken[z][j].get_x() + 0.12 * m, kante + abstand, 0])
+        b = np.array([self._marken[z][bis].get_x() - 0.12 * m, kante + abstand, 0])
+        linie = ArcBetweenPoints(a, b, angle=-PI / 2 if oben else PI / 2, color=farbe, stroke_width=3)
+        linie.add_tip(tip_length=0.14 * m, tip_width=0.14 * m)
+        schrift = formel(tex, groesse=0.72 * self._groesse * m, farbe=farbe)
+        schrift.next_to(linie, UP if oben else DOWN, buff=0.06 * m)
+        return VGroup(linie, schrift)
+
+    def setze(self, z: int, j: int, tex: str, farbe: str = t.TEXT, quelle: Mobject | None = None) -> Animation:
+        """Füllt oder ersetzt eine Zelle; mit quelle wandert der Wert sichtbar aus der Rechnung dorthin."""
+        alt = self.zellen[(z, j)]
+        neu = formel(tex, groesse=self._groesse, farbe=farbe).scale(self._massstab())
+        neu.move_to(self._marken[z][j])
+        self.remove(alt)
+        self.zellen[(z, j)] = neu
+        self.add(neu)
+        ankunft = TransformFromCopy(quelle, neu) if quelle is not None else FadeIn(neu, scale=1.3)
+        return AnimationGroup(FadeOut(alt, scale=0.6), ankunft)
+
+    def faerbe(self, zellen: Mapping[tuple[int, int], str]) -> Animation:
+        """Färbt Zellen, (Zeile, Spalte) → Farbe."""
+        return AnimationGroup(*[self.zelle(z, j).animate.set_color(farbe) for (z, j), farbe in zellen.items()])
+
+    def betone(self, *spalten: int) -> Animation:
+        """Die genannten Spalten pulsieren kurz."""
+        return AnimationGroup(*[
+            self.spalte(j).animate(rate_func=rate_functions.there_and_back).scale(1.2) for j in spalten
+        ])
+
+
+def steigungsdreieck(
+    achsen: Mobject, x1: float, y1: float, x2: float, y2: float,
+    dx: str | None = None, dy: str | None = None,
+    farben: tuple[str, str] = (t.BLAU, t.ROSE), groesse: float = 36,
+) -> VGroup:
+    """Steigungsdreieck von (x1 | y1) nach (x2 | y2): erst waagrecht (Δx, BLAU), dann senkrecht (Δy, ROSE).
+
+    dx, dy: Beschriftung der Seiten (TeX), etwa "2" und "-3"; ohne Angabe die Differenzen.
+    Ergebnis: VGroup(waagrecht, senkrecht, schrift_x, schrift_y).
+    """
+    ecke = achsen.c2p(x2, y1)
+    waagrecht = Line(achsen.c2p(x1, y1), ecke, color=farben[0], stroke_width=5)
+    senkrecht = Line(ecke, achsen.c2p(x2, y2), color=farben[1], stroke_width=5)
+    dx = dx if dx is not None else _zahl(x2 - x1)
+    dy = dy if dy is not None else _zahl(y2 - y1)
+    schrift_x = formel(dx, groesse=groesse, farbe=farben[0])
+    schrift_x.next_to(waagrecht, DOWN if y2 > y1 else UP, buff=0.12)
+    schrift_y = formel(dy, groesse=groesse, farbe=farben[1]).next_to(senkrecht, RIGHT, buff=0.12)
+    return VGroup(waagrecht, senkrecht, schrift_x, schrift_y)
+
+
 class Dezimalzahl(DecimalNumber):
     """Veränderliche Zahl mit Dezimalkomma."""
 

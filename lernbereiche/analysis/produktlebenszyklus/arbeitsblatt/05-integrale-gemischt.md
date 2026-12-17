@@ -156,8 +156,6 @@ d) Vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr, werden
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-Integrale und Gleichungen löst du mit dem Rechner.
-
 <div data-ab-training="7" data-raum="2,2,2,2,1" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="7" markdown="1">
 a) $\frac{1}{2-0}\int_0^2 u(t)\,dt\approx\frac{6{,}16}{2}=3{,}08$ GE/Jahr
@@ -176,8 +174,6 @@ e) $u(3)\approx 6{,}42$ GE/Jahr
 
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
-
-Integrale und Gleichungen löst du mit dem Rechner.
 
 <div data-ab-training="6" data-raum="4,1,2,2,2" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="6" markdown="1">
