@@ -170,11 +170,11 @@ b) Familie Roth zahlt, sie wählt also den niedrigsten Barwert: Angebot C mit et
 
 <div data-ab-training="0" data-raum="3,2,0" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="0" markdown="1">
-a) $B_B=1\,570+\dfrac{4\,050}{1{,}035^3}\approx 1\,570+3\,652{,}87=5\,222{,}87$ €
+a) $B_A=1\,570+\dfrac{4\,050}{1{,}035^3}\approx 1\,570+3\,652{,}87=5\,222{,}87$ €
 
-b) $B_C=\dfrac{7\,090}{1{,}035^7}\approx 5\,572{,}68$ €
+b) $B_B=\dfrac{7\,090}{1{,}035^7}\approx 5\,572{,}68$ €
 
-c) Angebot C: Die Schülerfirma bekommt das Geld und wählt den höchsten Barwert. Angebot C liegt mit etwa 5 572,68 € über A (5 500 €) und B (5 222,87 €).
+c) Angebot B: Die Schülerfirma bekommt das Geld und wählt den höchsten Barwert. Angebot B liegt mit etwa 5 572,68 € über C (5 500 €) und A (5 222,87 €).
 </div>
 </div>
 </section>
@@ -184,11 +184,11 @@ c) Angebot C: Die Schülerfirma bekommt das Geld und wählt den höchsten Barwer
 
 <div data-ab-training="17" data-raum="3,3,0" data-titel="Aufgabe 5">
 <div class="ab-training-loesung" data-aufgabe="17" markdown="1">
-a) $B_B=49\,000+\dfrac{135\,000}{1{,}06^3}\approx 49\,000+113\,348{,}60=162\,348{,}60$ €
+a) $B_A=\dfrac{113\,000}{1{,}06^2}+\dfrac{85\,000}{1{,}06^4}\approx 100\,569{,}60+67\,327{,}96=167\,897{,}56$ €
 
-b) $B_C=\dfrac{113\,000}{1{,}06^2}+\dfrac{85\,000}{1{,}06^4}\approx 100\,569{,}60+67\,327{,}96=167\,897{,}56$ €
+b) $B_C=49\,000+\dfrac{135\,000}{1{,}06^3}\approx 49\,000+113\,348{,}60=162\,348{,}60$ €
 
-c) Angebot A: Die Praxis zahlt und wählt den niedrigsten Barwert. Angebot A liegt mit 160 000 € unter B (162 348,60 €) und C (167 897,56 €).
+c) Angebot B: Die Praxis zahlt und wählt den niedrigsten Barwert. Angebot B liegt mit 160 000 € unter C (162 348,60 €) und A (167 897,56 €).
 </div>
 </div>
 </section>

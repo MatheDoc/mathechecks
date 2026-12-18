@@ -33,10 +33,19 @@ class ABCase:
     p_not_a_and_not_b: float
 
 
+def _in_bereich(wert: int, lo: int, hi: int, bereich: tuple[int, int] | None) -> int:
+    """Rechnet einen in [lo, hi] gezogenen Prozentwert linear in den Szenario-Bereich um."""
+    if bereich is None:
+        return wert
+    b_lo, b_hi = bereich
+    return b_lo + round((wert - lo) * (b_hi - b_lo) / (hi - lo))
+
+
 def sample_ab_case(rng: random.Random, scenario: ABScenarioTemplate) -> ABCase:
-    p_a = Decimal(rng.randint(20, 80)) * _Q2
-    p_b_given_a = Decimal(rng.randint(15, 85)) * _Q2
-    p_b_given_not_a = Decimal(rng.randint(15, 85)) * _Q2
+    bereiche = scenario.bereiche
+    p_a = Decimal(_in_bereich(rng.randint(20, 80), 20, 80, bereiche.get("pa"))) * _Q2
+    p_b_given_a = Decimal(_in_bereich(rng.randint(15, 85), 15, 85, bereiche.get("pba"))) * _Q2
+    p_b_given_not_a = Decimal(_in_bereich(rng.randint(15, 85), 15, 85, bereiche.get("pbna"))) * _Q2
 
     p_not_a = _round4(Decimal("1") - p_a)
     p_not_b_given_a = _round4(Decimal("1") - p_b_given_a)

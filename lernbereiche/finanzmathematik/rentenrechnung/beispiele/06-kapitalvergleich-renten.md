@@ -26,7 +26,7 @@ $$B_B = 12\,000 + \frac{22\,000}{1{,}03^5} \approx 12\,000 + 18\,977{,}39 = 30\,
 
 Die erste Zahlung erfolgt in einem Jahr, also am Ende des ersten Jahres: nachschüssige Rente mit $r = 4\,500$ €, $n = 8$.
 
-$$B_C = R_0 = \frac{4\,500 \cdot (1{,}03^8 - 1)}{1{,}03^8 \cdot 0{,}03} \approx 4\,500 \cdot 7{,}0197 \approx 31\,588{,}61\,\text{€}$$
+$$B_C = R_0 = \frac{4\,500 \cdot (1{,}03^8 - 1)}{1{,}03^8 \cdot 0{,}03} \approx 4\,500 \cdot 7{,}019692 \approx 31\,588{,}61\,\text{€}$$
 
 **Entscheidung**
 

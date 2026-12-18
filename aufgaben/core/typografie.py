@@ -111,14 +111,15 @@ def zahl_de(value: float, decimals: int = 0, trenner: str = NBSP) -> str:
 
 _JAHR_DAVOR = re.compile(
     r"(?:\b(?:Jahr|Jahre|Jahren|Jahres|seit|im|bis|ab|von|vor|nach|um|Ende|Anfang|Mitte|Herbst|Frühjahr|Sommer|Winter|"
-    r"Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)|[–-])\s*$",
+    r"Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)|\d\s*[–-])\s*$",
     re.I,
 )
 
 
 def _text_zahl(m: re.Match[str]) -> str:
     roh = m.group(1)
-    # Jahreszahlen („seit 2020“, „im Jahr 2025“) bleiben ungruppiert.
+    # Jahreszahlen („seit 2020“, „im Jahr 2025“, „1903–1987“) bleiben ungruppiert; ein Strich ohne Ziffer
+    # davor ist ein Minuszeichen („-2070 GE“), keine Zeitspanne.
     if roh.isdigit() and len(roh) == 4 and 1800 <= int(roh) <= 2199 and _JAHR_DAVOR.search(m.string[:m.start()]):
         return roh
     # Im deutschen Fließtext ist „1.500“ ein Tausenderpunkt (Dezimalzahlen stehen mit Komma).

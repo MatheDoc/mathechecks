@@ -554,9 +554,21 @@ async function aufbauen() {
     // Das Blatt ist weißes Papier, auch im dunklen Theme der Seite: Diagrammfarben aus den Variablen von .ab-blatt.
     await plotsAufPapier(dokument, blatt);
     if (window.Plotly) await Promise.all([...dokument.querySelectorAll(".js-plotly-plot")].map((d) => window.Plotly.Plots.resize(d)));
+    kurzeOptionenInEinerZeile(dokument);
     body.classList.toggle("ab-ohne-loesungen", !schalter?.checked);
     mitFolgendemZusammenhalten(blatt);
     body.classList.add("ab-bereit");
+}
+
+// Ankreuzoptionen (Verständnisfrage, Abschlusscheck): Passen alle Optionen nebeneinander in eine Zeile
+// (z. B. „34 %“, „52 %“, „80 %“), stehen sie in einer Zeile statt in zwei Spalten (2026-12-18).
+// Nach dem Formelsatz messen; verborgene Listen (Breite 0) bleiben unverändert.
+function kurzeOptionenInEinerZeile(wurzel) {
+    wurzel.querySelectorAll(".ab-optionen--sc").forEach((liste) => {
+        if (!liste.clientWidth) return;
+        liste.classList.add("ab-optionen--zeile");
+        if (liste.scrollWidth > liste.clientWidth + 1) liste.classList.remove("ab-optionen--zeile");
+    });
 }
 
 // Seitenumbruch: Überleitungen (Überschrift, fette Zwischenzeile, Satz mit „:“) nicht allein am Seitenende

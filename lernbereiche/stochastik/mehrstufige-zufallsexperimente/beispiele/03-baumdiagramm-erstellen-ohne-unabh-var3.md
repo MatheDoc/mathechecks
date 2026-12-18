@@ -29,5 +29,4 @@ Die weiteren fehlenden Wahrscheinlichkeiten sind
 - $⑦=0{,}4\cdot 0{,}8=0{,}32$
 - $⑧=0{,}4\cdot 0{,}2=0{,}08$
 
-
-
+Kontrolle: $0{,}32+0{,}08+0{,}18+0{,}42=1$

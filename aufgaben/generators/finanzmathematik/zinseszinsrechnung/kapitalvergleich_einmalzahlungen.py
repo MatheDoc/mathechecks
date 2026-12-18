@@ -1,4 +1,9 @@
-"""Check 04 – Kapitalvergleich mit Einmalzahlungen (Barwerte, Entscheidung per MC)."""
+"""Check 04 – Kapitalvergleich mit Einmalzahlungen (Barwerte, Entscheidung per MC).
+
+Die drei Angebote (sofort, Anzahlung plus spätere Zahlung, nur spätere Zahlungen) erscheinen in
+zufälliger Reihenfolge als A, B, C. Die Reihenfolge kommt aus einem eigenen Zufallsstrom je
+Aufgabe, damit die Zahlen des Pools davon unabhängig bleiben.
+"""
 
 from __future__ import annotations
 
@@ -33,8 +38,8 @@ def _angebot_text(zahlungen: list[tuple[float, int]]) -> str:
     return ", ".join(teile[:-1]) + " und " + teile[-1]
 
 
-def _angebote_liste(a, b, c) -> str:
-    zeilen = (f"<li>Angebot {name}: {_angebot_text(z)}.</li>" for name, z in zip("ABC", (a, b, c)))
+def _angebote_liste(angebote) -> str:
+    zeilen = (f"<li>Angebot {name}: {_angebot_text(z)}.</li>" for name, z in zip("ABC", angebote))
     return "<ul>" + "".join(zeilen) + "</ul>"
 
 
@@ -46,13 +51,17 @@ class KapitalvergleichEinmalzahlungenGenerator(TaskGenerator):
         tasks: list[Task] = []
         for index, sz in enumerate(szenario_folge(rng, count)):
             verkauf = index % 2 == 0
+            reihenfolge = [0, 1, 2]
+            random.Random(f"{seed}-{index}").shuffle(reihenfolge)
             task = None
             while task is None:
-                task = self._build(rng, sz, verkauf)
+                task = self._build(rng, sz, verkauf, reihenfolge)
             tasks.append(task)
         return tasks
 
-    def _build(self, rng: random.Random, sz: Szenario, verkauf: bool) -> Task | None:
+    def _build(
+        self, rng: random.Random, sz: Szenario, verkauf: bool, reihenfolge: list[int]
+    ) -> Task | None:
         stufe = sz.stufe
         p = sample_zinssatz(rng)
         q = q_of(p)
@@ -88,20 +97,24 @@ class KapitalvergleichEinmalzahlungenGenerator(TaskGenerator):
         if any(sortiert[i + 1] - sortiert[i] < mindestabstand for i in range(2)):
             return None
 
-        bestes = barwerte.index(max(barwerte) if verkauf else min(barwerte))
+        # reihenfolge[i] = Angebotstyp an Position i (0 sofort, 1 Anzahlung + später, 2 nur später)
+        angebote = [(a, b, c)[typ] for typ in reihenfolge]
+        bestes_typ = barwerte.index(max(barwerte) if verkauf else min(barwerte))
+        bestes = reihenfolge.index(bestes_typ)
         labels = ("Angebot A", "Angebot B", "Angebot C")
+        gesucht = [i for i, typ in enumerate(reihenfolge) if typ != 0]
 
         if verkauf:
             intro = (
                 f"{sz.subjekt} verkauft {sz.verkauf_akk}. Drei Interessenten machen folgende Angebote:"
-                f"{_angebote_liste(a, b, c)}"
+                f"{_angebote_liste(angebote)}"
                 f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
             )
             entscheidung = f"Für welches Angebot sollte sich {sz.subjekt_im_satz} aus finanzmathematischer Sicht entscheiden?"
         else:
             intro = (
                 f"{sz.subjekt} kauft {sz.kauf_akk}. Der Verkäufer bietet drei Zahlungsvarianten an:"
-                f"{_angebote_liste(a, b, c)}"
+                f"{_angebote_liste(angebote)}"
                 f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
             )
             entscheidung = f"Welche Zahlungsvariante ist für {sz.subjekt_akk} aus finanzmathematischer Sicht am günstigsten?"
@@ -109,13 +122,11 @@ class KapitalvergleichEinmalzahlungenGenerator(TaskGenerator):
         return Task(
             einleitung=intro,
             fragen=[
-                "Bestimme den Barwert von Angebot B.",
-                "Bestimme den Barwert von Angebot C.",
+                *(f"Bestimme den Barwert von {labels[i]}." for i in gesucht),
                 entscheidung,
             ],
             antworten=[
-                numerical_finanz_geld(barwerte[1]),
-                numerical_finanz_geld(barwerte[2]),
+                *(numerical_finanz_geld(barwerte[reihenfolge[i]]) for i in gesucht),
                 mc(list(labels), bestes),
             ],
         )

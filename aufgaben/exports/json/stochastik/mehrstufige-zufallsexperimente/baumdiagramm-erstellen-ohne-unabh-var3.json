@@ -686,22 +686,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6800:0,0001}",
-      "{1:NUMERICAL:=0,3200:0,0001}",
-      "{1:NUMERICAL:=0,7700:0,0001}",
-      "{1:NUMERICAL:=0,2300:0,0001}",
-      "{1:NUMERICAL:=0,1600:0,0001}",
-      "{1:NUMERICAL:=0,8400:0,0001}",
-      "{1:NUMERICAL:=0,5236:0,0001}"
+      "{1:NUMERICAL:=0,9100:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,1400:0,0001}",
+      "{1:NUMERICAL:=0,8600:0,0001}",
+      "{1:NUMERICAL:=0,7500:0,0001}",
+      "{1:NUMERICAL:=0,2500:0,0001}",
+      "{1:NUMERICAL:=0,1274:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.68,
-        "pba": 0.77,
-        "pbna": 0.16,
+        "pa": 0.91,
+        "pba": 0.14,
+        "pbna": 0.75,
         "givenSlots": [
           8,
           9,

@@ -59,7 +59,7 @@ class BestimmungProduktionsmatrizenGenerator(TaskGenerator):
                     seen.add(sig)
 
                     alle = {"RZ": rz, "ZE": ze, "RE": re}
-                    gegeben = r"\(;\quad\)".join(
+                    gegeben = r"\(,\quad\)".join(
                         matrix_latex(kontext.matrix(name), alle[name])
                         for name in ("RZ", "ZE", "RE")
                         if name != gesucht

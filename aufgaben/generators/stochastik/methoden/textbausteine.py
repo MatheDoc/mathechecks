@@ -25,6 +25,9 @@ class ABScenarioTemplate:
     # "weder ... noch"-Formulierungen: "pnanb" = weder A noch B (Pflicht),
     # "pab" = weder Gegenteil von A noch Gegenteil von B (nur wo sprachlich natürlich)
     weder_noch: dict[str, str] = field(default_factory=dict)
+    # Plausible Bereiche in Prozent je Szenario (optional), Schlüssel "pa", "pba", "pbna".
+    # sample_ab_case rechnet die gezogenen Werte in diesen Bereich um, ohne weitere Zufallszahlen.
+    bereiche: dict[str, tuple[int, int]] = field(default_factory=dict)
 
 
 SCENARIOS: list[ABScenarioTemplate] = [
@@ -555,6 +558,8 @@ SCENARIOS: list[ABScenarioTemplate] = [
         trivial_1_text="eine Smartwatch aussortiert wird oder nicht",
         trivial_0_text="eine Smartwatch weder fehlerfrei noch fehlerbehaftet ist",
         weder_noch={"pnanb": "eine Smartwatch weder fehlerfrei ist noch aussortiert wird"},
+        # Meist fehlerfrei; fehlerfreie werden selten, fehlerhafte meist aussortiert.
+        bereiche={"pa": (75, 95), "pba": (2, 15), "pbna": (75, 98)},
     ),
     # 17) Pommes
     ABScenarioTemplate(

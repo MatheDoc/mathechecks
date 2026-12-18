@@ -14,7 +14,7 @@ Gegeben ist das folgende unvollständige Baumdiagramm eines mehrstufigen Zufalls
 
 Wie lauten die fehlenden Wahrscheinlichkeiten?
 
-Die Summe aller Wahrscheinlichkeiten aller Pfade, die von einem Knoten starten, ist immer 1. Daher ist
+Die Summe aller Wahrscheinlichkeiten der Äste, die von einem Knoten ausgehen, ist immer 1. Daher ist
 
 - $②=1-0{,}4=0{,}6$
 - $⑥=1-0{,}2=0{,}8$
@@ -36,5 +36,4 @@ Die weiteren fehlenden Wahrscheinlichkeiten sind
 - $④=1-0{,}9=0{,}1$
 - $⑧=0{,}4\cdot 0{,}1=0{,}04$
 
-
-
+Kontrolle: $0{,}36+0{,}04+0{,}12+0{,}48=1$

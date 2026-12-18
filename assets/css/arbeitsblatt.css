@@ -343,6 +343,9 @@
 /* Lange Antwort bricht mit hängendem Einzug um, nicht unter das Kästchen (2026-12-18) */
 .ab-optionen--sc > .ab-kreuz { padding-left: 4.7mm; text-indent: -4.7mm; }
 .ab-optionen--sc > .ab-kreuz > * { text-indent: 0; }
+/* Kurze Optionen in einer Zeile, gesetzt von arbeitsblatt.js (kurzeOptionenInEinerZeile, 2026-12-18) */
+.ab-optionen--sc.ab-optionen--zeile { display: flex; flex-wrap: nowrap; gap: 2mm 12mm; }
+.ab-optionen--zeile > .ab-kreuz { flex: 0 0 auto; white-space: nowrap; }
 
 .ab-kreuz::before {
     content: "";

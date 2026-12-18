@@ -1,6 +1,8 @@
 """Check 3: Input und Output bestimmen, mit dem Lagerbestand abgleichen.
 
-Zwei der drei Produktionsmatrizen sind gegeben (die dritte ggf. berechnen).
+Alle drei Produktionsmatrizen sind gegeben (wie im Musterbeispiel); zu jeder
+Teilfrage ist die passende Matrix zu wählen. Fehlende Matrizen zu bestimmen ist
+Gegenstand von Check 2.
 Güter und Matrizen heißen nach dem Sachkontext (siehe szenarien.py); intern
 stehen r, z, m für die drei Stufen und RZ, ZE, RE für die Matrizen.
 Mengen stehen im Fließtext („5 ME S1 und 10 ME S2“).
@@ -46,6 +48,12 @@ _INDEX = {"r": 0, "z": 1, "m": 2}
 
 def _random_vec(rng: random.Random, n: int, low: int = 1, high: int = 9) -> list[int]:
     return [rng.randint(low, high) for _ in range(n)]
+
+
+def _hat_doppelte(mat: list[list[int]]) -> bool:
+    zeilen = [tuple(z) for z in mat]
+    spalten = list(zip(*mat))
+    return len(set(zeilen)) < len(zeilen) or len(set(spalten)) < len(spalten)
 
 
 def _verhaeltnis_text(v: list[int]) -> str:
@@ -183,21 +191,17 @@ class InputOutputGenerator(TaskGenerator):
         seen: set[tuple] = set()
 
         for kontext in kontext_folge(seed, count):
-            # Output-Variante und Matrizenpaar vorab wählen (Gleichverteilung)
+            # Output-Variante vorab wählen (Gleichverteilung); nur die dafür
+            # nötige Matrix muss invertierbar sein
             output_stufe = rng.choice(list(_STUFEN))
             brauche_inv = {"z_r": {"RZ"}, "m_z": {"ZE"}, "m_r": {"RZ", "ZE"}}[output_stufe]
-            paar = rng.choice(["RZ_ZE", "RZ_RE", "ZE_RE"])
-            if paar == "ZE_RE":
-                brauche_inv = brauche_inv | {"ZE"}
-            elif paar == "RZ_RE":
-                brauche_inv = brauche_inv | {"RZ"}
 
             for _ in range(5000):
                 result = erzeuge_mpp_triple(rng, brauche_inv=brauche_inv)
                 if result is None:
                     continue
                 nR, nZ, nE, rz, ze, re = result
-                sig = (tuple(map(tuple, rz)), tuple(map(tuple, ze)), paar)
+                sig = (tuple(map(tuple, rz)), tuple(map(tuple, ze)))
                 if sig in seen:
                     continue
                 alle = {"RZ": rz, "ZE": ze, "RE": re}
@@ -211,13 +215,17 @@ class InputOutputGenerator(TaskGenerator):
                 ]
                 if any(t is None for t in teile):
                     continue
+                # keine Matrix mit zwei gleichen Zeilen oder Spalten (zwei Güter mit
+                # identischem Bedarf bzw. identischer Zusammensetzung wirken konstruiert)
+                if any(_hat_doppelte(mat) for mat in (rz, ze, re)):
+                    continue
                 seen.add(sig)
 
                 tasks.append(Task(
                     einleitung=(
                         f"{kontext.prozess_text(nR, nZ, nE)}</p> <p>"
                         + einleitung_matrizen(
-                            {kontext.matrix(name): alle[name] for name in paar.split("_")}
+                            {kontext.matrix(name): alle[name] for name in ("RZ", "ZE", "RE")}
                         )
                     ),
                     fragen=[t[0] for t in teile],

@@ -14,7 +14,7 @@ Gegeben ist das folgende unvollständige Baumdiagramm eines mehrstufigen Zufalls
 
 Wie lauten die fehlenden Wahrscheinlichkeiten?
 
-Die Summe aller Wahrscheinlichkeiten aller Pfade, die von einem Knoten starten, ist immer 1. Daher ist
+Die Summe aller Wahrscheinlichkeiten der Äste, die von einem Knoten ausgehen, ist immer 1. Daher ist
 
 - $②=1-0{,}3=0{,}7$
 - $④=1-0{,}5=0{,}5$
@@ -26,3 +26,5 @@ Die fehlenden Pfadendwahrscheinlichkeiten können wir nun mithilfe der Pfadmulti
 - $⑧=0{,}3\cdot 0{,}5=0{,}15$
 - $⑨=0{,}7\cdot 0{,}8=0{,}56$
 - $⑩=0{,}7\cdot 0{,}2=0{,}14$
+
+Kontrolle: $0{,}15+0{,}15+0{,}56+0{,}14=1$

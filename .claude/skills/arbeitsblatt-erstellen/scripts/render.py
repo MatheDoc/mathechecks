@@ -161,6 +161,9 @@ def quellhinweise(url):
         for nr, zeile in enumerate(koerper.splitlines(), text.count("\n") - koerper.count("\n") + 1):
             if zeile.lstrip().startswith(("<", "{%", "{:")) and "markdown" not in zeile and ">" not in zeile.strip()[1:-1]:
                 continue  # reine HTML-, Liquid- oder Attributzeile
+            for formel in re.findall(r"(?<!\$)\$(?!\$)[^$]+\$(?!\$)", zeile):
+                if re.search(r"(?<!\\)\\\\(?!\\)", formel):
+                    hinweise.append(f"{wo}:{nr}: Zeilenumbruch \\\\ in Inline-Formel (kramdown verschluckt ihn; dort vier Backslashes schreiben): {formel[:50]}")
             soll = schuetze_leerzeichen(zeile)
             if soll != zeile:
                 stelle = next(i for i, (a, b) in enumerate(zip(zeile, soll + " ")) if a != b)

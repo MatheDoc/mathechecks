@@ -116,6 +116,9 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     groesse, ziel = "der Gewinn", gewinn + aenderung
                 else:
                     groesse, ziel = "der Deckungsbeitrag", deckungsbeitrag + aenderung
+                # kein negativer oder verschwindender Zielwert („Gewinn soll -2 070 GE betragen“)
+                if ziel <= 0:
+                    continue
 
                 sig = (
                     tuple(tuple(row) for row in rz),

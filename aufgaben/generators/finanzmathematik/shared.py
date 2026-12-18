@@ -110,8 +110,8 @@ def g_n(value: int, symbol: str = "n") -> str:
 
 def zeitpunkt_phrase(rng: random.Random, vorschuessig: bool) -> str:
     if vorschuessig:
-        return rng.choice(("jeweils zu Beginn eines Jahres", "jeweils am Jahresanfang", "vorschüssig"))
-    return rng.choice(("jeweils am Ende eines Jahres", "jeweils zum Jahresende", "nachschüssig"))
+        return rng.choice(("jeweils zu Beginn eines Jahres", "jeweils am Jahresanfang", "jährlich vorschüssig"))
+    return rng.choice(("jeweils am Ende eines Jahres", "jeweils zum Jahresende", "jährlich nachschüssig"))
 
 
 def rentenart(vorschuessig: bool) -> str:

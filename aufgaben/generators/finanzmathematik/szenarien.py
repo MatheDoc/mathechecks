@@ -379,35 +379,38 @@ class RentenRahmen:
     Sparen (Endwert): jährliche Rate ``spar_rate`` über ``anlage_jahre`` des Szenarios, Zweck ``zweck_anlage``.
     Entnehmen (Barwert): jährliche Rate ``entnahme_rate`` über ``entnahme_jahre`` für ``zweck_entnahme``
     (Präpositionalgruppe, passt in „… 5 000 € {zweck_entnahme} entnehmen“).
+    ``sparziel_max``: höchster plausibler Betrag, der für ``zweck_anlage`` angespart wird (Startkapital und Raten
+    samt Zinsen); bisher nur vom Kapitalaufbau in Check 05 beachtet (keine 39 000 € für eine Hochzeitsfeier).
     """
 
     spar_rate: tuple[int, int, int]
     zweck_entnahme: str
     entnahme_jahre: tuple[int, int]
     entnahme_rate: tuple[int, int, int]
+    sparziel_max: int
 
 
 RENTEN_RAHMEN: dict[str, RentenRahmen] = {
-    "Familie Berger": RentenRahmen((100, 1_500, 50), "für das Studium der Tochter", (3, 6), (3_000, 8_000, 500)),
-    "Herr Nowak": RentenRahmen((300, 2_000, 50), "für den Lebensunterhalt während der Meisterschule", (2, 3), (6_000, 12_000, 500)),
-    "Frau Lindqvist": RentenRahmen((200, 2_400, 50), "für ihr Masterstudium", (2, 4), (4_000, 10_000, 500)),
-    "Der Sportverein Blau-Weiß Hartmannsdorf": RentenRahmen((500, 3_000, 100), "für den Unterhalt des Vereinsheims", (5, 15), (1_000, 5_000, 250)),
-    "Die Schülerfirma „Grüne Kiste“": RentenRahmen((200, 800, 50), "für die Wartung des Lastenrads", (2, 4), (100, 250, 25)),
-    "Familie Yilmaz": RentenRahmen((200, 1_500, 50), "für die Ausbildung des Sohnes", (3, 6), (2_000, 6_000, 500)),
-    "Der Musiker Jonas Reuter": RentenRahmen((300, 2_000, 50), "für die Miete seines Proberaums", (3, 10), (1_200, 4_800, 100)),
-    "Familie Osterloh": RentenRahmen((2_000, 12_000, 500), "für die Instandhaltung des Eigenheims", (10, 20), (1_500, 5_000, 250)),
-    "Frau Dr. Ahrens": RentenRahmen((1_000, 8_000, 500), "als Zusatzrente im Ruhestand", (10, 25), (3_000, 15_000, 500)),
-    "Herr Brandt": RentenRahmen((1_000, 6_000, 500), "für die Miete der Studentenwohnung seines Sohnes", (4, 6), (3_000, 9_000, 500)),
-    "Frau Kowalski": RentenRahmen((1_000, 8_000, 500), "für die laufenden Kosten der Weltumsegelung", (3, 8), (10_000, 30_000, 1_000)),
-    "Herr Petersen": RentenRahmen((2_000, 12_000, 500), "für die Zeit bis zum Beginn der gesetzlichen Rente", (5, 15), (12_000, 30_000, 1_000)),
-    "Die Bäckerei Konrad": RentenRahmen((5_000, 25_000, 1_000), "für die Leasingraten eines Lieferwagens", (3, 6), (5_000, 15_000, 500)),
-    "Die Möbelmanufaktur Lindner": RentenRahmen((10_000, 50_000, 5_000), "für die Miete einer zusätzlichen Lagerhalle", (3, 10), (12_000, 48_000, 1_000)),
-    "Das Start-up „Solvia Energy“": RentenRahmen((20_000, 100_000, 5_000), "für die Gehälter des Entwicklungsteams", (2, 5), (100_000, 400_000, 10_000)),
-    "Die Spedition Rademacher": RentenRahmen((50_000, 200_000, 10_000), "für die Leasingraten neuer Lkw", (3, 8), (50_000, 200_000, 5_000)),
-    "Das Hotel Seeblick": RentenRahmen((10_000, 60_000, 5_000), "für die Pacht des Seegrundstücks", (5, 20), (10_000, 40_000, 1_000)),
-    "Die Gärtnerei Wendland": RentenRahmen((10_000, 40_000, 5_000), "für die Heizkosten der Gewächshäuser", (5, 15), (10_000, 40_000, 1_000)),
-    "Das Architekturbüro Feld & Vogt": RentenRahmen((10_000, 50_000, 5_000), "für die Miete der neuen Räume", (3, 10), (24_000, 72_000, 2_000)),
-    "Die Zahnarztpraxis Dr. Steinbach": RentenRahmen((20_000, 80_000, 5_000), "für die Leasingraten der Behandlungseinheiten", (3, 8), (10_000, 40_000, 1_000)),
+    "Familie Berger": RentenRahmen((100, 1_500, 50), "für das Studium der Tochter", (3, 6), (3_000, 8_000, 500), 15_000),
+    "Herr Nowak": RentenRahmen((300, 2_000, 50), "für den Lebensunterhalt während der Meisterschule", (2, 3), (6_000, 12_000, 500), 15_000),
+    "Frau Lindqvist": RentenRahmen((200, 2_400, 50), "für ihr Masterstudium", (2, 4), (4_000, 10_000, 500), 15_000),
+    "Der Sportverein Blau-Weiß Hartmannsdorf": RentenRahmen((500, 3_000, 100), "für den Unterhalt des Vereinsheims", (5, 15), (1_000, 5_000, 250), 40_000),
+    "Die Schülerfirma „Grüne Kiste“": RentenRahmen((200, 800, 50), "für die Wartung des Lastenrads", (2, 4), (100, 250, 25), 5_000),
+    "Familie Yilmaz": RentenRahmen((200, 1_500, 50), "für die Ausbildung des Sohnes", (3, 6), (2_000, 6_000, 500), 25_000),
+    "Der Musiker Jonas Reuter": RentenRahmen((300, 2_000, 50), "für die Miete seines Proberaums", (3, 10), (1_200, 4_800, 100), 15_000),
+    "Familie Osterloh": RentenRahmen((2_000, 12_000, 500), "für die Instandhaltung des Eigenheims", (10, 20), (1_500, 5_000, 250), 120_000),
+    "Frau Dr. Ahrens": RentenRahmen((1_000, 8_000, 500), "als Zusatzrente im Ruhestand", (10, 25), (3_000, 15_000, 500), 300_000),
+    "Herr Brandt": RentenRahmen((1_000, 6_000, 500), "für die Miete der Studentenwohnung seines Sohnes", (4, 6), (3_000, 9_000, 500), 80_000),
+    "Frau Kowalski": RentenRahmen((1_000, 8_000, 500), "für die laufenden Kosten der Weltumsegelung", (3, 8), (10_000, 30_000, 1_000), 150_000),
+    "Herr Petersen": RentenRahmen((2_000, 12_000, 500), "für die Zeit bis zum Beginn der gesetzlichen Rente", (5, 15), (12_000, 30_000, 1_000), 400_000),
+    "Die Bäckerei Konrad": RentenRahmen((5_000, 25_000, 1_000), "für die Leasingraten eines Lieferwagens", (3, 6), (5_000, 15_000, 500), 120_000),
+    "Die Möbelmanufaktur Lindner": RentenRahmen((10_000, 50_000, 5_000), "für die Miete einer zusätzlichen Lagerhalle", (3, 10), (12_000, 48_000, 1_000), 400_000),
+    "Das Start-up „Solvia Energy“": RentenRahmen((20_000, 100_000, 5_000), "für die Gehälter des Entwicklungsteams", (2, 5), (100_000, 400_000, 10_000), 800_000),
+    "Die Spedition Rademacher": RentenRahmen((50_000, 200_000, 10_000), "für die Leasingraten neuer Lkw", (3, 8), (50_000, 200_000, 5_000), 1_500_000),
+    "Das Hotel Seeblick": RentenRahmen((10_000, 60_000, 5_000), "für die Pacht des Seegrundstücks", (5, 20), (10_000, 40_000, 1_000), 600_000),
+    "Die Gärtnerei Wendland": RentenRahmen((10_000, 40_000, 5_000), "für die Heizkosten der Gewächshäuser", (5, 15), (10_000, 40_000, 1_000), 400_000),
+    "Das Architekturbüro Feld & Vogt": RentenRahmen((10_000, 50_000, 5_000), "für die Miete der neuen Räume", (3, 10), (24_000, 72_000, 2_000), 300_000),
+    "Die Zahnarztpraxis Dr. Steinbach": RentenRahmen((20_000, 80_000, 5_000), "für die Leasingraten der Behandlungseinheiten", (3, 8), (10_000, 40_000, 1_000), 600_000),
 }
 
 

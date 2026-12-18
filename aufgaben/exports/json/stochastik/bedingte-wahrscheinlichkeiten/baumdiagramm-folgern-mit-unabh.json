@@ -641,21 +641,21 @@
       "Überprüfe die folgende Behauptung: Fehlerbehaftete Smartwatches werden mit einer anderen Wahrscheinlichkeit als fehlerfreie Smartwatches aussortiert."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,1729:0,0001}",
-      "{1:NUMERICAL:=0,0817:0,0001}",
-      "{1:NUMERICAL:=0,6517:0,0001}",
-      "{1:NUMERICAL:=0,5605:0,0001}",
-      "{1:NUMERICAL:=0,8100:0,0001}",
-      "{1:NUMERICAL:=0,4211:0,0001}",
+      "{1:NUMERICAL:=0,1524:0,0001}",
+      "{1:NUMERICAL:=0,0249:0,0001}",
+      "{1:NUMERICAL:=0,1949:0,0001}",
+      "{1:NUMERICAL:=0,0674:0,0001}",
+      "{1:NUMERICAL:=0,9700:0,0001}",
+      "{1:NUMERICAL:=0,9499:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.43,
-        "pba": 0.19,
-        "pbna": 0.16,
+        "pa": 0.83,
+        "pba": 0.03,
+        "pbna": 0.75,
         "givenSlots": [
           1,
           2,

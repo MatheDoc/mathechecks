@@ -1,4 +1,9 @@
-"""Check 07 – Kapitalvergleich mit Einmalzahlungen und Renten (Barwerte, Entscheidung per MC)."""
+"""Check 06 – Kapitalvergleich mit Einmalzahlungen und Renten (Barwerte, Entscheidung per MC).
+
+Die drei Angebote (sofort, Anzahlung plus spätere Zahlung, Rente) erscheinen in zufälliger
+Reihenfolge als A, B, C. Die Reihenfolge kommt aus einem eigenen Zufallsstrom je Aufgabe, damit
+die Zahlen des Pools davon unabhängig bleiben.
+"""
 
 from __future__ import annotations
 
@@ -29,13 +34,17 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
         tasks: list[Task] = []
         for index, sz in enumerate(szenario_folge(rng, count)):
             verkauf = index % 2 == 0
+            reihenfolge = [0, 1, 2]
+            random.Random(f"{seed}-{index}").shuffle(reihenfolge)
             task = None
             while task is None:
-                task = self._build(rng, sz, verkauf)
+                task = self._build(rng, sz, verkauf, reihenfolge)
             tasks.append(task)
         return tasks
 
-    def _build(self, rng: random.Random, sz: Szenario, verkauf: bool) -> Task | None:
+    def _build(
+        self, rng: random.Random, sz: Szenario, verkauf: bool, reihenfolge: list[int]
+    ) -> Task | None:
         stufe = sz.stufe
         p = sample_zinssatz(rng)
         q = q_of(p)
@@ -86,8 +95,12 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
         if any(sortiert[i + 1] - sortiert[i] < mindestabstand for i in range(2)):
             return None
 
-        bestes = barwerte.index(max(barwerte) if verkauf else min(barwerte))
+        # reihenfolge[i] = Angebotstyp an Position i (0 sofort, 1 Anzahlung + später, 2 Rente)
+        texte = [text_a, text_b, text_c]
+        bestes_typ = barwerte.index(max(barwerte) if verkauf else min(barwerte))
+        bestes = reihenfolge.index(bestes_typ)
         labels = ["Angebot A", "Angebot B", "Angebot C"]
+        gesucht = [i for i, typ in enumerate(reihenfolge) if typ != 0]
 
         if verkauf:
             kopf = f"{sz.subjekt} verkauft {sz.verkauf_akk}. Drei Interessenten machen folgende Angebote:"
@@ -99,9 +112,7 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
         intro = (
             kopf
             + "<ul>"
-            + f"<li>Angebot A: {text_a}.</li>"
-            + f"<li>Angebot B: {text_b}.</li>"
-            + f"<li>Angebot C: {text_c}.</li>"
+            + "".join(f"<li>{labels[i]}: {texte[typ]}.</li>" for i, typ in enumerate(reihenfolge))
             + "</ul>"
             + f"Für den Vergleich wird ein Zinssatz von {prozent(p)} zugrunde gelegt."
         )
@@ -109,13 +120,11 @@ class KapitalvergleichRentenGenerator(TaskGenerator):
         return Task(
             einleitung=intro,
             fragen=[
-                "Bestimme den Barwert von Angebot B.",
-                "Bestimme den Barwert von Angebot C.",
+                *(f"Bestimme den Barwert von {labels[i]}." for i in gesucht),
                 entscheidung,
             ],
             antworten=[
-                numerical_finanz_geld(barwert_b),
-                numerical_finanz_geld(barwert_c),
+                *(numerical_finanz_geld(barwerte[reihenfolge[i]]) for i in gesucht),
                 mc(labels, bestes),
             ],
         )

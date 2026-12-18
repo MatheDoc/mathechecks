@@ -126,7 +126,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad hat die Astwahrscheinlichkeiten \(0{,}4\) und \(0{,}5\). Wie groß ist seine Endwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Ein Pfad hat die Astwahrscheinlichkeiten \(0{,}4\) und \(0{,}5\). Wie groß ist seine Pfadendwahrscheinlichkeit?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -215,7 +215,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle Endwahrscheinlichkeiten multiplizieren</p>]]></text>
+      <text><![CDATA[<p>Alle Pfadendwahrscheinlichkeiten multiplizieren</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Verschiedene vollständige Pfade miteinander multipliziert</p>]]></text>
       </feedback>
@@ -338,7 +338,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Pfad hat nacheinander die Wahrscheinlichkeiten \(0{,}5\), \(0{,}4\) und \(0{,}2\). Wie groß ist seine Endwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>Ein Pfad hat nacheinander die Wahrscheinlichkeiten \(0{,}5\), \(0{,}4\) und \(0{,}2\). Wie groß ist seine Pfadendwahrscheinlichkeit?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(\overline{A})=0{,}7\) und der folgende Ast zu \(B\) hat Wahrscheinlichkeit \(0{,}8\). Wie groß ist die Endwahrscheinlichkeit?</p>]]></text>
+      <text><![CDATA[<p>\(A\): Theorie bestanden, \(B\): Praxis bestanden. Von denen, die die Theorie nicht bestehen, fallen 30 % auch in der Praxis durch. Welche Wahrscheinlichkeit steht am Ast von \(\overline{A}\) nach \(B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}56\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwahrscheinlichkeiten addiert</p>]]></text>
+        <text><![CDATA[<p>Angabe zum Gegenereignis an den Ast zu \(B\) geschrieben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
+      <text><![CDATA[<p>\(1{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Astwahrscheinlichkeiten subtrahiert</p>]]></text>
+        <text><![CDATA[<p>Angabe zu 1 addiert statt von 1 subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}64\)</p>]]></text>
+      <text><![CDATA[<p>Ohne \(P(\overline{A})\) nicht bestimmbar</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die zweite Astwahrscheinlichkeit quadriert</p>]]></text>
+        <text><![CDATA[<p>Ast mit Pfadende verwechselt: Der Anteil innerhalb der Gruppe steht direkt am Ast</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Aussage über die Endwahrscheinlichkeiten eines vollständigen Baumdiagramms ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Welche Aussage über die Pfadendwahrscheinlichkeiten eines vollständigen Baumdiagramms ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -527,7 +527,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Jede Endwahrscheinlichkeit ist \(1\)</p>]]></text>
+      <text><![CDATA[<p>Jede Pfadendwahrscheinlichkeit ist \(1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gesamtsumme mit jedem Einzelwert verwechselt</p>]]></text>
       </feedback>

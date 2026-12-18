@@ -11,13 +11,13 @@
             "fehler": ["Wahrscheinlichkeiten fälschlich als Gegensätze mit Summe 0 behandelt", "Wert eines fairen Zweigs verallgemeinert", "Anzahl der Äste mit ihrer Wahrscheinlichkeit verwechselt"]
         },
         {
-            "frage": "Ein Pfad hat die Astwahrscheinlichkeiten \\(0{,}4\\) und \\(0{,}5\\). Wie groß ist seine Endwahrscheinlichkeit?",
+            "frage": "Ein Pfad hat die Astwahrscheinlichkeiten \\(0{,}4\\) und \\(0{,}5\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
             "antworten": ["\\(0{,}2\\)", "\\(0{,}9\\)", "\\(0{,}45\\)", "\\(0{,}1\\)"],
             "fehler": ["Astwahrscheinlichkeiten addiert", "Ziffern ohne Multiplikation zusammengesetzt", "Astwahrscheinlichkeiten subtrahiert"]
         },
         {
             "frage": "Welche Rechnung gehört zur Pfadmultiplikationsregel?",
-            "antworten": ["Wahrscheinlichkeiten entlang eines Pfades multiplizieren", "Wahrscheinlichkeiten entlang eines Pfades addieren", "Alle Endwahrscheinlichkeiten multiplizieren", "Die erste Wahrscheinlichkeit von der zweiten abziehen"],
+            "antworten": ["Wahrscheinlichkeiten entlang eines Pfades multiplizieren", "Wahrscheinlichkeiten entlang eines Pfades addieren", "Alle Pfadendwahrscheinlichkeiten multiplizieren", "Die erste Wahrscheinlichkeit von der zweiten abziehen"],
             "fehler": ["Pfadmultiplikation mit Pfadaddition verwechselt", "Verschiedene vollständige Pfade miteinander multipliziert", "Ohne sachlichen Grund eine Differenz gebildet"]
         },
         {
@@ -31,7 +31,7 @@
             "fehler": ["Ereignis und Gegenereignis gleichgesetzt", "Nur das Vorzeichen geändert", "Statt \\(1-P(A)\\) die Summe gebildet"]
         },
         {
-            "frage": "Ein Pfad hat nacheinander die Wahrscheinlichkeiten \\(0{,}5\\), \\(0{,}4\\) und \\(0{,}2\\). Wie groß ist seine Endwahrscheinlichkeit?",
+            "frage": "Ein Pfad hat nacheinander die Wahrscheinlichkeiten \\(0{,}5\\), \\(0{,}4\\) und \\(0{,}2\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
             "antworten": ["\\(0{,}04\\)", "\\(1{,}1\\)", "\\(0{,}1\\)", "\\(0{,}08\\)"],
             "fehler": ["Alle Astwahrscheinlichkeiten addiert", "Nur ersten und letzten Ast multipliziert", "Mittleren und letzten Ast multipliziert, ersten Ast vergessen"]
         },
@@ -41,13 +41,13 @@
             "fehler": ["Nur einen Münzwurf berücksichtigt", "Astwahrscheinlichkeiten addiert", "Eine Pfadwahrscheinlichkeit zu einem Einzelast addiert"]
         },
         {
-            "frage": "Es gilt \\(P(\\overline{A})=0{,}7\\) und der folgende Ast zu \\(B\\) hat Wahrscheinlichkeit \\(0{,}8\\). Wie groß ist die Endwahrscheinlichkeit?",
-            "antworten": ["\\(0{,}56\\)", "\\(1{,}5\\)", "\\(0{,}1\\)", "\\(0{,}64\\)"],
-            "fehler": ["Astwahrscheinlichkeiten addiert", "Astwahrscheinlichkeiten subtrahiert", "Nur die zweite Astwahrscheinlichkeit quadriert"]
+            "frage": "\\(A\\): Theorie bestanden, \\(B\\): Praxis bestanden. Von denen, die die Theorie nicht bestehen, fallen 30 % auch in der Praxis durch. Welche Wahrscheinlichkeit steht am Ast von \\(\\overline{A}\\) nach \\(B\\)?",
+            "antworten": ["\\(0{,}7\\)", "\\(0{,}3\\)", "\\(1{,}3\\)", "Ohne \\(P(\\overline{A})\\) nicht bestimmbar"],
+            "fehler": ["Angabe zum Gegenereignis an den Ast zu \\(B\\) geschrieben", "Angabe zu 1 addiert statt von 1 subtrahiert", "Ast mit Pfadende verwechselt: Der Anteil innerhalb der Gruppe steht direkt am Ast"]
         },
         {
-            "frage": "Welche Aussage über die Endwahrscheinlichkeiten eines vollständigen Baumdiagramms ist richtig?",
-            "antworten": ["Ihre Summe ist \\(1\\)", "Jede Endwahrscheinlichkeit ist \\(1\\)", "Ihr Produkt ist \\(1\\)", "Sie müssen alle gleich groß sein"],
+            "frage": "Welche Aussage über die Pfadendwahrscheinlichkeiten eines vollständigen Baumdiagramms ist richtig?",
+            "antworten": ["Ihre Summe ist \\(1\\)", "Jede Pfadendwahrscheinlichkeit ist \\(1\\)", "Ihr Produkt ist \\(1\\)", "Sie müssen alle gleich groß sein"],
             "fehler": ["Gesamtsumme mit jedem Einzelwert verwechselt", "Summenregel fälschlich als Produktregel formuliert", "Gleichverteilung ohne Grundlage angenommen"]
         }
     ]

@@ -68,7 +68,7 @@ $$
 Jeder Rohstoff begrenzt $x$:
 
 $$
-55x \leq 6\,000 \;\Rightarrow\; x \leq 109{,}1, \qquad 20x \leq 1\,800 \;\Rightarrow\; x \leq 90, \qquad 38x \leq 3\,800 \;\Rightarrow\; x \leq 100
+55x \leq 6\,000 \;\Rightarrow\; x \leq 109{,}09, \qquad 20x \leq 1\,800 \;\Rightarrow\; x \leq 90, \qquad 38x \leq 3\,800 \;\Rightarrow\; x \leq 100
 $$
 
 Der Engpass ist R2, also $x = 90$. Es können höchstens **90 ME E1** und **180 ME E2** hergestellt werden.

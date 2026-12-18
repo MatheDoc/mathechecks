@@ -14,13 +14,19 @@ In beiden Fällen gibt es ein Startkapital *und* regelmäßige Zahlungen. Deshal
 
 **Lösung zu a): Kapitalaufbau, nachschüssig**
 
+Eingezahlt wird jeweils am Jahresende, also nachschüssig. Deshalb gilt $E_n = K_0 \cdot q^n + R_n$ mit dem nachschüssigen Rentenendwert $R_n$.
+
 $$\begin{aligned}
 K_0 \cdot q^n &= 25\,000 \cdot 1{,}03^{12} \approx 35\,644{,}02\,\text{€} \\
 R_{12} &= \frac{3\,000 \cdot (1{,}03^{12} - 1)}{0{,}03} \approx 42\,576{,}09\,\text{€} \\
 E_{12} &= 35\,644{,}02 + 42\,576{,}09 = 78\,220{,}11\,\text{€}
 \end{aligned}$$
 
+Das Guthaben beträgt am Ende der Laufzeit $78\,220{,}11$ €.
+
 **Lösung zu b): Kapitalabbau, vorschüssig, bis $\overline{E}_n = 0$**
+
+Entnommen wird jeweils zu Jahresbeginn, also vorschüssig. Deshalb gilt $\overline{E}_n = K_0 \cdot q^n - \overline{R}_n$ mit dem vorschüssigen Rentenendwert $\overline{R}_n$, der den zusätzlichen Faktor $q$ enthält.
 
 $$\begin{aligned}
 0 &= 60\,000 \cdot 1{,}02^n - \frac{5\,000 \cdot 1{,}02 \cdot (1{,}02^n - 1)}{0{,}02} \\

@@ -157,7 +157,7 @@ def einleitung_matrizen(teile: dict[str, list[list[int]]]) -> str:
 
     teile: Mapping Anzeigename → Matrix, z. B. {"KL": [[...]], "LS": [[...]]}
     """
-    joined = r"\(;\quad\)".join(
+    joined = r"\(,\quad\)".join(
         matrix_latex(name, mat) for name, mat in teile.items()
     )
     return f"Gegeben:</p> <p>{joined}"

@@ -228,6 +228,7 @@ Vom Fachautor entschieden. Die unabhängige Prüfung meldet diese Punkte nicht, 
 - **Musterbeispiel eines LGS mit Parameter:** keine Probe nötig; den Lösungsvektor kann es angeben, muss es aber nicht (2026-12-17).
 - **Trainingspool LGS mit Parameter:** immer $x_3=t$ ist eintönig, bleibt aber so (2026-12-17).
 - **Finanzmathematik:** $q=1+\frac{p}{100}$ gilt als bekannt; Generator-Einleitungen und Aufgaben müssen es nicht eigens erklären (2026-12-17).
+- **Baumdiagramme in Trainingsaufgaben:** Die eigene Lösung nennt die Stellen mit Kreisziffern ①–⑩, auch wenn der Aufgabenbaum nur leere Kästchen zeigt (2026-12-18). Antwortlabels A)–D) im Abschlusscheck neben Ereignissen $A$, $B$ bleiben vorerst (2026-12-18). Der Generator-Hinweis „(auf 4 NKS gerundet)“ ist systemweit offen, nicht je Blatt melden.
 - **Sternchenaufgabe:** darf etwas über den Stoff des Checks hinausgehen (z. B. ewige Rente als Grenzfall), solange sie für sich lösbar ist (2026-12-17).
 
 ## Ablage und Erstellung
@@ -255,7 +256,7 @@ Prototyp (2026-12-07):
 - Endet eine Teilaufgabe mit einer Ankreuzzeile ohne Karofläche (Auswahl in Trainingsaufgaben), hält `arbeitsblatt.css` 3 mm Abstand zur nächsten Teilaufgabe (2026-12-17).
 - Teilaufgaben werden überall mit „a)“, „b)“ gezählt, nicht fett (2026-12-14), auch die der Trainingsaufgaben, von „Fehler finden“ und ihre Lösungen (`::marker` in `arbeitsblatt.css`).
 - Lösung der Trainingsaufgabe: Zahlen mit so vielen Nachkommastellen wie die Toleranz braucht (mindestens 2, dann „≈“), Tausendergruppen ab vier Stellen mit geschütztem Leerzeichen (Zahlformat der Plattform, `CLAUDE.md`).
-- Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS.
+- Satzfallen: Eine Markdown-Tabelle als letztes Element eines `markdown="1"`-Blocks braucht eine Leerzeile vor `</div>`, sonst setzt kramdown sie nicht. `<` in Formeln der JSON-Daten (Tipps, Testfragen, z. B. `p<p_0`) maskiert das JS. In einer Inline-Formel `$…$` in einer Markdown-Zeile verschluckt kramdown den Zeilenumbruch `\\`, ein Spaltenvektor steht dann in einer Zeile; dort vier Backslashes schreiben (`\begin{pmatrix} x \\\\ 2x \end{pmatrix}`). In `$$`-Blöcken und in reinen HTML-Zeilen (z. B. Tabellenzellen) bleibt `\\`; `render.py` meldet die Stelle.
 - Verlinkung: Spalte „Arbeitsblatt“ der Übersicht, nur bei Checks mit Blatt (per Liquid über `site.pages` mit `layout: arbeitsblatt`). `arbeitsblaetter.json` (check_id → URL) bleibt für `scripts/render.py` des Skills.
 
 Beobachtungen aus den Prototypen:

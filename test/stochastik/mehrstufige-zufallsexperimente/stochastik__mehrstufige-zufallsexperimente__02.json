@@ -33,7 +33,7 @@
         {
             "frage": "Ein erster Ast hat Wahrscheinlichkeit \\(0{,}3\\). Welche Endwahrscheinlichkeit ist auf einem anschließenden Pfad unmöglich?",
             "antworten": ["\\(0{,}4\\)", "\\(0{,}3\\)", "\\(0{,}15\\)", "\\(0{,}03\\)"],
-            "fehler": ["Endwahrscheinlichkeit darf bei zweitem Ast 1 gleich der ersten Astwahrscheinlichkeit sein", "Mögliche zweite Astwahrscheinlichkeit \\(0{,}5\\) übersehen", "Mögliche zweite Astwahrscheinlichkeit \\(0{,}1\\) übersehen"]
+            "fehler": ["Übersehen, dass das Pfadende bei einem zweiten Ast von 1 gleich der ersten Astwahrscheinlichkeit ist", "Mögliche zweite Astwahrscheinlichkeit \\(0{,}5\\) übersehen", "Mögliche zweite Astwahrscheinlichkeit \\(0{,}1\\) übersehen"]
         },
         {
             "frage": "Ein Pfad beginnt mit \\(0{,}4\\) und endet mit \\(0{,}04\\). Wie groß ist die zweite Astwahrscheinlichkeit?",

@@ -1,6 +1,6 @@
 """Check 05 – Kapitalauf- und -abbau im Sachkontext (vier Teilfragen, zufällige Reihenfolge).
 
-Aufbau (Startkapital und Sparrate) folgt dem Sparziel des Szenarios, Abbau (Kapital und Entnahme)
+Aufbau (Startkapital und Sparrate) folgt dem Sparziel des Szenarios und bleibt unter dessen Höchstbetrag, Abbau (Kapital und Entnahme)
 dem Entnahmezweck (``RENTEN_RAHMEN``). Beim Abbau sinkt das Kapital tatsächlich (Entnahme > Zinsen),
 gesuchte Laufzeiten liegen im plausiblen Rahmen des Szenarios.
 """
@@ -69,9 +69,15 @@ def _fill(template: str, sz: Szenario, **werte) -> str:
 
 
 def _aufbau(rng: random.Random, sz: Szenario) -> tuple[float, float, float, int, bool]:
-    """Startkapital, Sparrate, Zinssatz, Laufzeit, Zahlungsweise eines Kapitalaufbaus."""
-    r, n = ziehe_sparen(rng, sz)
-    return ziehe_startkapital(rng, sz), r, sample_zinssatz(rng), n, rng.random() < 0.5
+    """Startkapital, Sparrate, Zinssatz, Laufzeit, Zahlungsweise eines Kapitalaufbaus.
+
+    Das Endkapital bleibt im plausiblen Rahmen des Sparziels (``sparziel_max``).
+    """
+    while True:
+        r, n = ziehe_sparen(rng, sz)
+        k0, p, vor = ziehe_startkapital(rng, sz), sample_zinssatz(rng), rng.random() < 0.5
+        if kapital_en(k0, r, q_of(p), n, vor, True) <= renten_rahmen(sz).sparziel_max:
+            return k0, r, p, n, vor
 
 
 def _abbau(rng: random.Random, sz: Szenario) -> tuple[float, float, float, int, bool] | None:

@@ -18,7 +18,7 @@
         {
             "frage": "Eine nachschüssige Rente beginnt erst in 4 Jahren (erste Zahlung am Ende des 4. Jahres). Wie wird der Barwert bestimmt?",
             "antworten": ["Rentenbarwert \\(R_0\\) berechnen und zusätzlich durch \\(q^3\\) teilen", "Rentenbarwert \\(R_0\\) berechnen und zusätzlich durch \\(q^4\\) teilen", "Rentenbarwert \\(R_0\\) berechnen, fertig", "Rentenendwert berechnen"],
-            "fehler": ["R_0 bewertet die Rente ein Jahr vor der ersten Zahlung, also zum Zeitpunkt 3", "Die Verschiebung gegenüber dem Normalfall beträgt 3 Jahre", "Die Verschiebung muss berücksichtigt werden"]
+            "fehler": ["\\(R_0\\) bewertet die Rente ein Jahr vor der ersten Zahlung, also zum Zeitpunkt 3", "Die Verschiebung gegenüber dem Normalfall beträgt 3 Jahre", "Die Verschiebung muss berücksichtigt werden"]
         },
         {
             "frage": "Der Empfänger vergleicht: A = 30 000 € sofort, B = Rente mit Barwert 31 500 €, C = Einmalzahlung mit Barwert 29 800 €. Welches Angebot wählt er?",
@@ -42,8 +42,8 @@
         },
         {
             "frage": "Warum ist die Summe aller Raten kein geeignetes Vergleichskriterium?",
-            "antworten": ["Weil spätere Zahlungen weniger wert sind als frühere", "Weil Raten immer gleich hoch sind", "Weil die Summe zu groß wird", "Sie ist ein geeignetes Kriterium"],
-            "fehler": ["Gleich hohe Raten ändern nichts am Zeitwert", "Die Größe der Summe ist nicht das Problem", "Der Zeitwert des Geldes wird ignoriert"]
+            "antworten": ["Weil spätere Zahlungen weniger wert sind als frühere", "Weil Raten immer gleich hoch sind", "Weil Raten nicht verzinst werden", "Weil die Summe die Anzahl der Raten nicht berücksichtigt"],
+            "fehler": ["Gleich hohe Raten ändern nichts am Zeitwert", "Gerade weil Geld verzinst wird, zählt der Zeitpunkt jeder Rate", "Die Anzahl steckt in der Summe; unberücksichtigt bleiben die Zahlungszeitpunkte"]
         },
         {
             "frage": "Zwei Angebote haben denselben Barwert. Was gilt?",

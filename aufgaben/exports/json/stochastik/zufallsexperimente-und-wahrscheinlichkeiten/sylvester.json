@@ -165,14 +165,14 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass eine Smartwatch fehlerfrei ist, 50 % beträgt, dass $ P(B) = 0{,}44 $ und dass $ P(A\\cap B) = 0{,}09 $. Berechne (auf 4 NKS gerundet)",
+    "einleitung": "Ein Unternehmen produziert Smartwatches, die vor dem Verkauf durch ein automatisiertes Verfahren ausgiebig getestet werden. Fehlerhafte Smartwatches werden aussortiert, allerdings kommt es auch zu Fehlentscheidungen. Wir betrachten die Ereignisse:<ul><li>$A$: Eine Smartwatch ist fehlerfrei.</li><li>$B$: Eine Smartwatch wird aussortiert.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass eine Smartwatch fehlerfrei ist, 85 % beträgt, dass $ P(B) = 0{,}165 $ und dass $ P(A\\cap B) = 0{,}0255 $. Berechne (auf 4 NKS gerundet)",
     "fragen": [
       "die Wahrscheinlichkeit, dass eine Smartwatch fehlerfrei ist oder aussortiert wird.",
       "$ P(\\overline{B}) $."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,8500:0,0001}",
-      "{1:NUMERICAL:=0,5600:0,0001}"
+      "{1:NUMERICAL:=0,9895:0,0001}",
+      "{1:NUMERICAL:=0,8350:0,0001}"
     ]
   },
   {

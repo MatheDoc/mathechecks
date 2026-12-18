@@ -211,7 +211,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Rentenbarwert \(R_0\) berechnen und zusätzlich durch \(q^4\) teilen</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>R_0 bewertet die Rente ein Jahr vor der ersten Zahlung, also zum Zeitpunkt 3</p>]]></text>
+        <text><![CDATA[<p>\(R_0\) bewertet die Rente ein Jahr vor der ersten Zahlung, also zum Zeitpunkt 3</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -480,15 +480,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Weil die Summe zu groß wird</p>]]></text>
+      <text><![CDATA[<p>Weil Raten nicht verzinst werden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Größe der Summe ist nicht das Problem</p>]]></text>
+        <text><![CDATA[<p>Gerade weil Geld verzinst wird, zählt der Zeitpunkt jeder Rate</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Sie ist ein geeignetes Kriterium</p>]]></text>
+      <text><![CDATA[<p>Weil die Summe die Anzahl der Raten nicht berücksichtigt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Zeitwert des Geldes wird ignoriert</p>]]></text>
+        <text><![CDATA[<p>Die Anzahl steckt in der Summe; unberücksichtigt bleiben die Zahlungszeitpunkte</p>]]></text>
       </feedback>
     </answer>
   </question>
