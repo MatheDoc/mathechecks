@@ -219,7 +219,7 @@ k&=\log_{1{,}03}(1{,}40306)\approx 11{,}46
 \end{aligned}
 $$
 
-Die Restschuld ist nach etwa 11,46 Jahren auf die Hälfte gesunken, also erst im 12. Jahr. (Mit der Restschuldformel mit $A$ ergibt sich derselbe Wert.)
+Die Restschuld ist nach etwa 11,46 Jahren auf die Hälfte gesunken, deutlich nach der halben Laufzeit von 10 Jahren. (Mit der Restschuldformel mit $A$ ergibt sich derselbe Wert.)
 </div>
 </section>
 
