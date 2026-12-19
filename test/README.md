@@ -10,7 +10,7 @@ test/<gebiet>/<lernbereich>/<check_id>.json
 ```
 
 - Eine JSON-Datei pro Check, Dateiname = `check_id` (z. B. `stochastik__binomialverteilung__01.json`).
-- Handgepflegte **Quelldateien** – keine Generator-Pipeline, kein Eintrag in `project_config.json`.
+- Handgepflegte **Quelldateien** – keine Generator-Pipeline, kein Eintrag in `project_config.json`. Varianten einer Rechenfrage stehen als Wertezeilen in derselben Datei (Abschnitt „Varianten“).
 - Erzeugte Moodle-XMLs liegen unter `moodle/<gebiet>/<lernbereich>/`: eine pro Check (`<check_id>.xml`) sowie eine Sammeldatei für alle Checks des Lernbereichs (`alle_checks.xml`).
 
 ## JSON-Schema
@@ -33,6 +33,34 @@ test/<gebiet>/<lernbereich>/<check_id>.json
 - `fehler` (optional): beschreibt die Distraktoren, `fehler[i]` gehört zu `antworten[i+1]`. Dient der Dokumentation/Selbstkontrolle beim Schreiben und kann später falsch-spezifisches Feedback speisen. Allgemeine Beschreibungen sind zulässig.
 - `kurz` (optional, Boolean, Standard `true`): Die Testfragen bilden zugleich den Kurzfragen-Pool für Karteikarten, „Wo stehe ich?“ und Spiele (`docs/plattform/lernformate.md`, `docs/plattform/spiele.md`), dort gemischt über Lernbereiche. `"kurz": false` nimmt eine Frage aus diesem Pool; im Test-Modul und im Moodle-Export bleibt sie. Nur setzen, wenn sich die Frage nicht sinnvoll eigenständig formulieren lässt (Regel „Eigenständig verständlich“).
 
+## Varianten (Erprobung)
+
+Wo eine Frage eine kleine Rechnung mit konkreten Zahlen ist, droht nach wenigen Durchläufen Auswendiglernen der Antwort. Solche Fragen können mehrere Fassungen mit anderen Zahlen tragen. Für Begriffs-, Notations- und Formelfragen ist das Wiedererkennen erwünscht; sie bekommen keine Varianten. Umgesetzt für die Stochastik und in der Analysis für lineare und quadratische Funktionen; der Rest steht aus.
+
+```json
+{
+    "frage": "Für \\(X\\sim B(4;0{,}5)\\): Wie groß ist \\(\\mu\\)?",
+    "antworten": ["\\(2\\)","\\(4\\)","\\(0{,}5\\)","\\(8\\)"],
+    "fehler": ["Versuchsanzahl unverändert übernommen","…","…"],
+    "vorlage": {
+        "frage": "Für \\(X\\sim B([[n]];[[p]])\\): Wie groß ist \\(\\mu\\)?",
+        "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+    },
+    "rechnung": {"r": "n*p", "f1": "n", "f2": "p", "f3": "n/p"},
+    "varianten": [
+        {"n": "4", "p": "0{,}5", "r": "2", "f1": "4", "f2": "0{,}5", "f3": "8"},
+        {"n": "10", "p": "0{,}2", "r": "2", "f1": "10", "f2": "0{,}2", "f3": "50"}
+    ]
+}
+```
+
+- `vorlage`: Fragetext und vier Antworten mit Platzhaltern `[[name]]`. Die Reihenfolge der Antworten und `fehler` gelten für alle Varianten. Nennt ein Fehlertext konkrete Zahlen der Aufgabe, bekommt die Vorlage zusätzlich `fehler` mit Platzhaltern.
+- `varianten`: Wertezeilen, eine je Fassung. Werte sind Texte, so wie sie eingesetzt werden (`"0{,}5"`, `"\\sqrt{5}"`). Jede Zeile enthält alle Platzhalter der Vorlage; zusätzliche Hilfswerte sind erlaubt, wenn die `rechnung` sie verwendet (z. B. Steigung und Achsenabschnitt, aus denen der Term entsteht). Richtwert: 5 bis 8 Zeilen, bei reinen Rechenfragen (Nullstelle, Funktionswert) 12 bis 20.
+- `frage`/`antworten` bleiben ausgeschrieben und entsprechen der ersten Wertezeile. Das Arbeitsblatt (Abschlusscheck) und alles, was keine Varianten kennt, nutzen diese Grundfassung.
+- `rechnung` (dringend empfohlen): Formel je berechnetem Platzhalter in Python-Schreibweise (erlaubt: `sqrt`, `floor`, `ceil`, `round`, `abs`, `min`, `max` sowie für Texte `term(…)` für Polynomterme, `term(2,-6)` ergibt `2x-6`, und `vz(…)` für Zahlen mit Vorzeichen), ausgedrückt in den übrigen Platzhaltern. `test/test_coverage.py` rechnet damit jede Wertezeile nach und meldet Abweichungen sowie Zeilen, in denen zwei Antworten gleich sind.
+- Die Wertezeilen wählt man beim Schreiben aus (kopfrechenbar, jeder Distraktor bleibt als eigener Fehler erkennbar); sie werden nicht zur Laufzeit ausgewürfelt. Glatte Ergebnisse entstehen durch Rückwärtskonstruktion: Die Zeile gibt das Ergebnis vor (z. B. die Nullstelle), die `rechnung` bildet daraus die Angaben der Frage. Auswertung an einer Stelle: `test/fassungen.py`. Zum Eintragen dient `test/varianten_eintragen.py` (Wegwerfskript je Lernbereich, Beispiel im Kopf der Datei): Es fügt die Varianten hinter der bestehenden Frage ein, ohne die Datei neu zu formatieren, und prüft jede Zeile sofort.
+- Wirkung: Das Test-Modul und die Spiele ziehen je Durchlauf eine Fassung, sodass nie zwei Fassungen derselben Frage in einem Test stehen. Der Moodle-Export kennt keine Varianten: Er schreibt je Frage die Grundfassung, also weiterhin 10 Fragen je Check.
+- Eine Frage mit Varianten zählt weiter als eine der 10 Fragen des Checks.
 
 ## Didaktische Regeln
 
@@ -40,6 +68,7 @@ test/<gebiet>/<lernbereich>/<check_id>.json
 - Keine Hilfsmittel (kein Taschenrechner, keine Formelsammlung); ca. 10–20 Sekunden pro Frage.
 - **Eigenständig verständlich:** Jede Frage funktioniert ohne vorherige Fragen, Skript, Training oder Kenntnis ihrer Lernbereichszuordnung. Konkrete Angaben und Ereigniszuordnungen müssen in der Frage stehen; keine Verweise wie „in diesem Check“.
 - Typische Fachnotation (auch RZ, ZE, m), Fachbegriffe und naheliegende Standardannahmen dürfen vorausgesetzt werden. Nur nötige Angaben ergänzen, keine langen Definitionen. Kontext-Checks prüfen übertragbare Teilkompetenzen statt die Erinnerung an eine konkrete Trainingsaufgabe.
+- **Kontextfrei:** Testfragen lehnen sich nicht an die Sachkontexte aus Skript, Beispiel, Training oder Video an (kein Leitszenario, keine wiederkehrenden Flugreisen, Lieferanten usw.). Sie prüfen die Teilkompetenz am abstrakten Kern: Ereignisse \(A\), \(B\), Funktionen, Baum, Tafel, Formel. Wo ein Sachbezug zur Kompetenz gehört (z. B. Text in Symbole übersetzen), genügt ein neutraler Einzeiler ohne Bezug zu den übrigen Inhalten des Lernbereichs.
 - **Atomarität:** Jede Frage prüft möglichst eine kleine Teilkompetenz, kein mehrschrittiges Verfahren.
   - Zu groß: „Aus zwei Punkten die Funktionsgleichung bestimmen."
   - Geeignet: „Welche Formel brauchst du zuerst, um m zu berechnen?" – oder bei bewusst trivialen Zahlen nur die Berechnung von m.

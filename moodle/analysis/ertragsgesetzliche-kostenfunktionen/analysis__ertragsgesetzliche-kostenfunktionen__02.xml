@@ -179,7 +179,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Damit \(K_a(x)=x^3-9x^2+ax+60\) ertragsgesetzlich ist, muss \(9-\frac{a}{3}\leq0\) gelten. Welcher Parameterbereich folgt?</p>]]></text>
+      <text><![CDATA[<p>Für eine Kostenfunktion \(K_a\) liefert die Monotoniebedingung \(6-\frac{a}{3}\leq0\). Welcher Parameterbereich folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a\geq27\)</p>]]></text>
+      <text><![CDATA[<p>\(a\geq18\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a\leq27\)</p>]]></text>
+      <text><![CDATA[<p>\(a\leq18\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ungleichungsrichtung beim Umstellen vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a\geq3\)</p>]]></text>
+      <text><![CDATA[<p>\(a\geq2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit \(3\) statt mit \(27\) als Grenzwert gerechnet</p>]]></text>
+        <text><![CDATA[<p>Mit \(2\) statt mit \(18\) als Grenzwert gerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a\leq3\)</p>]]></text>
+      <text><![CDATA[<p>\(a\leq2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Grenzwert und Ungleichungsrichtung falsch bestimmt</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__02-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(x)=x^3-9x^2+ax+60\) gilt: ertragsgesetzlich genau für \(a\geq27\). Welcher Wert ist zulässig?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) ist genau für \(a\geq18\) ertragsgesetzlich. Welcher Wert ist zulässig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a=30\)</p>]]></text>
+      <text><![CDATA[<p>\(a=20\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=20\)</p>]]></text>
+      <text><![CDATA[<p>\(a=15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(27\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(a=10\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(27\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(a=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(27\) gewählt</p>]]></text>
+        <text><![CDATA[<p>Parameterwert unterhalb der Grenze \(18\) gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>

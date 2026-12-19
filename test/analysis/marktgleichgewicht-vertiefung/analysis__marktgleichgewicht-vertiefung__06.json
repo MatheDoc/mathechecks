@@ -82,6 +82,21 @@
                 "\\(2\\cdot 3\\) addiert statt subtrahiert",
                 "Faktor \\(2\\) vergessen",
                 "durch \\(2\\) statt mit \\(2\\cdot 3\\) gerechnet: \\((10-3)/2\\)"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(p_{A,w}(x)=2x+w\\). Bei einem Preis von \\([[p]]\\) GE/ME werden \\([[x]]\\) ME angeboten. Wie groß ist \\(w\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["\\(2\\cdot [[x]]\\) addiert statt subtrahiert","Faktor \\(2\\) vergessen","durch \\(2\\) statt mit \\(2\\cdot [[x]]\\) gerechnet: \\(([[p]]-[[x]])/2\\)"]
+            },
+            "rechnung": {"r": "p-2*x", "f1": "p+2*x", "f2": "p-x", "f3": "(p-x)/2"},
+            "varianten": [
+                {"p": "10", "x": "3", "r": "4", "f1": "16", "f2": "7", "f3": "3{,}5"},
+                {"p": "15", "x": "4", "r": "7", "f1": "23", "f2": "11", "f3": "5{,}5"},
+                {"p": "20", "x": "6", "r": "8", "f1": "32", "f2": "14", "f3": "7"},
+                {"p": "13", "x": "5", "r": "3", "f1": "23", "f2": "8", "f3": "4"},
+                {"p": "18", "x": "5", "r": "8", "f1": "28", "f2": "13", "f3": "6{,}5"},
+                {"p": "11", "x": "2", "r": "7", "f1": "15", "f2": "9", "f3": "4{,}5"},
+                {"p": "16", "x": "3", "r": "10", "f1": "22", "f2": "13", "f3": "6{,}5"}
             ]
         },
         {
@@ -96,6 +111,21 @@
                 "Summand \\(1\\) nicht berücksichtigt",
                 "\\(1\\) addiert statt subtrahiert",
                 "multipliziert statt dividiert"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(p_{A,w}(x)=w\\cdot x+[[c]]\\). Bei einem Preis von \\([[p]]\\) GE/ME werden \\([[x]]\\) ME angeboten. Wie groß ist \\(w\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Summand \\([[c]]\\) nicht berücksichtigt","\\([[c]]\\) addiert statt subtrahiert","multipliziert statt dividiert"]
+            },
+            "rechnung": {"r": "(p-c)/x", "f1": "p/x", "f2": "(p+c)/x", "f3": "p*x-c"},
+            "varianten": [
+                {"c": "1", "p": "9", "x": "4", "r": "2", "f1": "2{,}25", "f2": "2{,}5", "f3": "35"},
+                {"c": "2", "p": "14", "x": "4", "r": "3", "f1": "3{,}5", "f2": "4", "f3": "54"},
+                {"c": "1", "p": "11", "x": "5", "r": "2", "f1": "2{,}2", "f2": "2{,}4", "f3": "54"},
+                {"c": "3", "p": "15", "x": "4", "r": "3", "f1": "3{,}75", "f2": "4{,}5", "f3": "57"},
+                {"c": "1", "p": "7", "x": "2", "r": "3", "f1": "3{,}5", "f2": "4", "f3": "13"},
+                {"c": "2", "p": "10", "x": "4", "r": "2", "f1": "2{,}5", "f2": "3", "f3": "38"},
+                {"c": "1", "p": "13", "x": "4", "r": "3", "f1": "3{,}25", "f2": "3{,}5", "f3": "51"}
             ]
         },
         {
@@ -124,6 +154,20 @@
                 "Gleichgewichtspreis statt Parameter angegeben",
                 "Höchstpreis angegeben",
                 "Gleichgewichtsmenge doppelt abgezogen"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(p_N(x)=-x+[[c]]\\) und \\(p_{A,w}(x)=x+w\\). Für welches \\(w\\) liegt die Gleichgewichtsmenge bei \\([[x]]\\) ME?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[c]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "c-2*x", "f1": "c-x", "f3": "c-3*x"},
+            "varianten": [
+                {"c": "20", "x": "6", "r": "8", "f1": "14", "f3": "2"},
+                {"c": "25", "x": "7", "r": "11", "f1": "18", "f3": "4"},
+                {"c": "18", "x": "5", "r": "8", "f1": "13", "f3": "3"},
+                {"c": "16", "x": "4", "r": "8", "f1": "12", "f3": "4"},
+                {"c": "30", "x": "8", "r": "14", "f1": "22", "f3": "6"},
+                {"c": "22", "x": "6", "r": "10", "f1": "16", "f3": "4"},
+                {"c": "40", "x": "12", "r": "16", "f1": "28", "f3": "4"}
             ]
         },
         {

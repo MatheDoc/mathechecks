@@ -3,52 +3,182 @@
         {
             "frage": "Im Baum gilt auf der ersten Stufe \\(P(A)=0{,}3\\). Welche Wahrscheinlichkeit ergänzt den Gegenast?",
             "antworten": ["\\(P(\\overline{A})=0{,}7\\)", "\\(P(\\overline{A})=0{,}3\\)", "\\(P(\\overline{A})=1{,}3\\)", "\\(P(\\overline{A})=0{,}09\\)"],
-            "fehler": ["Wert des A-Astes unverändert übernommen", "Wahrscheinlichkeit zu 1 addiert statt von 1 abgezogen", "Astwahrscheinlichkeiten multipliziert"]
+            "fehler": ["Wert des A-Astes unverändert übernommen", "Wahrscheinlichkeit zu 1 addiert statt von 1 abgezogen", "Astwahrscheinlichkeiten multipliziert"],
+            "vorlage": {
+                "frage": "Im Baum gilt auf der ersten Stufe \\(P(A)=[[p]]\\). Welche Wahrscheinlichkeit ergänzt den Gegenast?",
+                "antworten": ["\\(P(\\overline{A})=[[r]]\\)","\\(P(\\overline{A})=[[f1]]\\)","\\(P(\\overline{A})=[[f2]]\\)","\\(P(\\overline{A})=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "1-p", "f1": "p", "f2": "1+p", "f3": "p*p"},
+            "varianten": [
+                {"p": "0{,}3", "r": "0{,}7", "f1": "0{,}3", "f2": "1{,}3", "f3": "0{,}09"},
+                {"p": "0{,}4", "r": "0{,}6", "f1": "0{,}4", "f2": "1{,}4", "f3": "0{,}16"},
+                {"p": "0{,}2", "r": "0{,}8", "f1": "0{,}2", "f2": "1{,}2", "f3": "0{,}04"},
+                {"p": "0{,}6", "r": "0{,}4", "f1": "0{,}6", "f2": "1{,}6", "f3": "0{,}36"},
+                {"p": "0{,}1", "r": "0{,}9", "f1": "0{,}1", "f2": "1{,}1", "f3": "0{,}01"},
+                {"p": "0{,}7", "r": "0{,}3", "f1": "0{,}7", "f2": "1{,}7", "f3": "0{,}49"}
+            ]
         },
         {
             "frage": "Im Baum sind \\(P(A)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\) gegeben. Welcher Wert steht am B-Ast nach A?",
             "antworten": ["\\(P_A(B)=0{,}4\\)", "\\(P_A(B)=0{,}1\\)", "\\(P_A(B)=0{,}7\\)", "\\(P_A(B)=0{,}3\\)"],
-            "fehler": ["Pfadwerte multipliziert statt Endwert durch ersten Ast zu teilen", "Pfadwerte addiert", "Schnittwahrscheinlichkeit vom ersten Ast abgezogen"]
+            "fehler": ["Pfadwerte multipliziert statt Endwert durch ersten Ast zu teilen", "Pfadwerte addiert", "Schnittwahrscheinlichkeit vom ersten Ast abgezogen"],
+            "vorlage": {
+                "frage": "Im Baum sind \\(P(A)=[[a]]\\) und \\(P(A\\cap B)=[[e]]\\) gegeben. Welcher Wert steht am B-Ast nach A?",
+                "antworten": ["\\(P_A(B)=[[r]]\\)","\\(P_A(B)=[[f1]]\\)","\\(P_A(B)=[[f2]]\\)","\\(P_A(B)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "e/a", "f1": "a*e", "f2": "a+e", "f3": "a-e"},
+            "varianten": [
+                {"a": "0{,}5", "e": "0{,}2", "r": "0{,}4", "f1": "0{,}1", "f2": "0{,}7", "f3": "0{,}3"},
+                {"a": "0{,}4", "e": "0{,}1", "r": "0{,}25", "f1": "0{,}04", "f2": "0{,}5", "f3": "0{,}3"},
+                {"a": "0{,}6", "e": "0{,}3", "r": "0{,}5", "f1": "0{,}18", "f2": "0{,}9", "f3": "0{,}3"},
+                {"a": "0{,}5", "e": "0{,}1", "r": "0{,}2", "f1": "0{,}05", "f2": "0{,}6", "f3": "0{,}4"},
+                {"a": "0{,}2", "e": "0{,}1", "r": "0{,}5", "f1": "0{,}02", "f2": "0{,}3", "f3": "0{,}1"},
+                {"a": "0{,}5", "e": "0{,}35", "r": "0{,}7", "f1": "0{,}175", "f2": "0{,}85", "f3": "0{,}15"}
+            ]
         },
         {
             "frage": "Nach \\(A\\) gilt \\(P_A(B)=0{,}2\\). Welcher Wert ergänzt den zweiten Ast dieses Knotens?",
             "antworten": ["\\(P_A(\\overline{B})=0{,}8\\)", "\\(P_A(\\overline{B})=0{,}2\\)", "\\(P_A(\\overline{B})=1{,}2\\)", "\\(P_A(\\overline{B})=0{,}04\\)"],
-            "fehler": ["Wert des B-Astes übernommen", "Zu 1 addiert statt von 1 abgezogen", "Den Wert des B-Astes mit sich selbst multipliziert"]
+            "fehler": ["Wert des B-Astes übernommen", "Zu 1 addiert statt von 1 abgezogen", "Den Wert des B-Astes mit sich selbst multipliziert"],
+            "vorlage": {
+                "frage": "Nach \\(A\\) gilt \\(P_A(B)=[[q]]\\). Welcher Wert ergänzt den zweiten Ast dieses Knotens?",
+                "antworten": ["\\(P_A(\\overline{B})=[[r]]\\)","\\(P_A(\\overline{B})=[[f1]]\\)","\\(P_A(\\overline{B})=[[f2]]\\)","\\(P_A(\\overline{B})=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "1-q", "f1": "q", "f2": "1+q", "f3": "q*q"},
+            "varianten": [
+                {"q": "0{,}2", "r": "0{,}8", "f1": "0{,}2", "f2": "1{,}2", "f3": "0{,}04"},
+                {"q": "0{,}3", "r": "0{,}7", "f1": "0{,}3", "f2": "1{,}3", "f3": "0{,}09"},
+                {"q": "0{,}4", "r": "0{,}6", "f1": "0{,}4", "f2": "1{,}4", "f3": "0{,}16"},
+                {"q": "0{,}1", "r": "0{,}9", "f1": "0{,}1", "f2": "1{,}1", "f3": "0{,}01"},
+                {"q": "0{,}7", "r": "0{,}3", "f1": "0{,}7", "f2": "1{,}7", "f3": "0{,}49"},
+                {"q": "0{,}6", "r": "0{,}4", "f1": "0{,}6", "f2": "1{,}6", "f3": "0{,}36"}
+            ]
         },
         {
             "frage": "\\(A\\) und \\(B\\) sind unabhängig und \\(P(\\overline{A})>0\\). Im Baum gilt \\(P_A(B)=0{,}4\\). Welcher Wert gehört an den B-Ast nach \\(\\overline{A}\\)?",
             "antworten": ["\\(P_{\\overline{A}}(B)=0{,}4\\)", "\\(P_{\\overline{A}}(B)=0{,}6\\)", "\\(P_{\\overline{A}}(B)=0{,}16\\)", "\\(P_{\\overline{A}}(B)=1\\)"],
-            "fehler": ["Trotz Unabhängigkeit die Gegenwahrscheinlichkeit eingesetzt", "Bedingte Wahrscheinlichkeiten trotz Unabhängigkeit multipliziert", "Unabhängigkeit mit sicherem Eintreten verwechselt"]
+            "fehler": ["Trotz Unabhängigkeit die Gegenwahrscheinlichkeit eingesetzt", "Bedingte Wahrscheinlichkeiten trotz Unabhängigkeit multipliziert", "Unabhängigkeit mit sicherem Eintreten verwechselt"],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig und \\(P(\\overline{A})>0\\). Im Baum gilt \\(P_A(B)=[[q]]\\). Welcher Wert gehört an den B-Ast nach \\(\\overline{A}\\)?",
+                "antworten": ["\\(P_{\\overline{A}}(B)=[[q]]\\)","\\(P_{\\overline{A}}(B)=[[f1]]\\)","\\(P_{\\overline{A}}(B)=[[f2]]\\)","\\(P_{\\overline{A}}(B)=1\\)"]
+            },
+            "rechnung": {"f1": "1-q", "f2": "q*q"},
+            "varianten": [
+                {"q": "0{,}4", "f1": "0{,}6", "f2": "0{,}16"},
+                {"q": "0{,}3", "f1": "0{,}7", "f2": "0{,}09"},
+                {"q": "0{,}2", "f1": "0{,}8", "f2": "0{,}04"},
+                {"q": "0{,}7", "f1": "0{,}3", "f2": "0{,}49"},
+                {"q": "0{,}1", "f1": "0{,}9", "f2": "0{,}01"}
+            ]
         },
         {
             "frage": "Im Baum gilt \\(P(\\overline{A})=0{,}8\\) und \\(P_{\\overline{A}}(B)=0{,}25\\). Welche Endwahrscheinlichkeit ergänzt den Pfad?",
             "antworten": ["\\(P(\\overline{A}\\cap B)=0{,}2\\)", "\\(P(\\overline{A}\\cap B)=1{,}05\\)", "\\(P(\\overline{A}\\cap B)=0{,}55\\)", "\\(P(\\overline{A}\\cap B)=0{,}25\\)"],
-            "fehler": ["Pfadwahrscheinlichkeiten addiert", "Astwahrscheinlichkeiten subtrahiert", "Nur den zweiten Astwert übernommen"]
+            "fehler": ["Pfadwahrscheinlichkeiten addiert", "Astwahrscheinlichkeiten subtrahiert", "Nur den zweiten Astwert übernommen"],
+            "vorlage": {
+                "frage": "Im Baum gilt \\(P(\\overline{A})=[[a]]\\) und \\(P_{\\overline{A}}(B)=[[b]]\\). Welche Endwahrscheinlichkeit ergänzt den Pfad?",
+                "antworten": ["\\(P(\\overline{A}\\cap B)=[[r]]\\)","\\(P(\\overline{A}\\cap B)=[[f1]]\\)","\\(P(\\overline{A}\\cap B)=[[f2]]\\)","\\(P(\\overline{A}\\cap B)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a-b", "f3": "b"},
+            "varianten": [
+                {"a": "0{,}8", "b": "0{,}25", "r": "0{,}2", "f1": "1{,}05", "f2": "0{,}55", "f3": "0{,}25"},
+                {"a": "0{,}6", "b": "0{,}5", "r": "0{,}3", "f1": "1{,}1", "f2": "0{,}1", "f3": "0{,}5"},
+                {"a": "0{,}4", "b": "0{,}25", "r": "0{,}1", "f1": "0{,}65", "f2": "0{,}15", "f3": "0{,}25"},
+                {"a": "0{,}7", "b": "0{,}2", "r": "0{,}14", "f1": "0{,}9", "f2": "0{,}5", "f3": "0{,}2"},
+                {"a": "0{,}5", "b": "0{,}3", "r": "0{,}15", "f1": "0{,}8", "f2": "0{,}2", "f3": "0{,}3"},
+                {"a": "0{,}6", "b": "0{,}15", "r": "0{,}09", "f1": "0{,}75", "f2": "0{,}45", "f3": "0{,}15"}
+            ]
         },
         {
             "frage": "\\(A\\) und \\(B\\) sind unabhängig. Im Baum gilt \\(P_{\\overline{A}}(B)=0{,}25\\) und \\(P(A\\cap B)=0{,}15\\). Wie groß ist \\(P(A)\\)?",
             "antworten": ["\\(P(A)=0{,}6\\)", "\\(P(A)=0{,}2\\)", "\\(P(A)=0{,}0375\\)", "\\(P(A)=0{,}4\\)"],
-            "fehler": ["Statt desselben Astwerts die Gegenwahrscheinlichkeit 0,75 als B-Ast nach A verwendet", "Endwert und Astwert multipliziert statt dividiert", "Endwert und Astwert addiert"]
+            "fehler": ["Statt desselben Astwerts die Gegenwahrscheinlichkeit 0,75 als B-Ast nach A verwendet", "Endwert und Astwert multipliziert statt dividiert", "Endwert und Astwert addiert"],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Im Baum gilt \\(P_{\\overline{A}}(B)=[[b]]\\) und \\(P(A\\cap B)=[[e]]\\). Wie groß ist \\(P(A)\\)?",
+                "antworten": ["\\(P(A)=[[r]]\\)","\\(P(A)=[[f1]]\\)","\\(P(A)=[[f2]]\\)","\\(P(A)=[[f3]]\\)"],
+                "fehler": ["Statt desselben Astwerts die Gegenwahrscheinlichkeit [[qb]] als B-Ast nach A verwendet","Endwert und Astwert multipliziert statt dividiert","Endwert und Astwert addiert"]
+            },
+            "rechnung": {"r": "e/b", "f1": "e/(1-b)", "f2": "e*b", "f3": "e+b", "qb": "1-b"},
+            "varianten": [
+                {"b": "0{,}25", "e": "0{,}15", "r": "0{,}6", "f1": "0{,}2", "f2": "0{,}0375", "f3": "0{,}4", "qb": "0,75"},
+                {"b": "0{,}2", "e": "0{,}1", "r": "0{,}5", "f1": "0{,}125", "f2": "0{,}02", "f3": "0{,}3", "qb": "0,8"},
+                {"b": "0{,}2", "e": "0{,}08", "r": "0{,}4", "f1": "0{,}1", "f2": "0{,}016", "f3": "0{,}28", "qb": "0,8"},
+                {"b": "0{,}6", "e": "0{,}3", "r": "0{,}5", "f1": "0{,}75", "f2": "0{,}18", "f3": "0{,}9", "qb": "0,4"},
+                {"b": "0{,}4", "e": "0{,}3", "r": "0{,}75", "f1": "0{,}5", "f2": "0{,}12", "f3": "0{,}7", "qb": "0,6"},
+                {"b": "0{,}2", "e": "0{,}16", "r": "0{,}8", "f1": "0{,}2", "f2": "0{,}032", "f3": "0{,}36", "qb": "0,8"}
+            ]
         },
         {
             "frage": "\\(A\\) und \\(B\\) sind unabhängig. Es gilt \\(P_A(B)=0{,}2\\), \\(P(\\overline{A})=0{,}5\\). Wie groß ist \\(P(\\overline{A}\\cap B)\\)?",
             "antworten": ["\\(P(\\overline{A}\\cap B)=0{,}1\\)", "\\(P(\\overline{A}\\cap B)=0{,}7\\)", "\\(P(\\overline{A}\\cap B)=0{,}3\\)", "\\(P(\\overline{A}\\cap B)=0{,}2\\)"],
-            "fehler": ["Erste und zweite Pfadwahrscheinlichkeit addiert", "Zweite Pfadwahrscheinlichkeit von der ersten abgezogen", "Nur die bedingte Wahrscheinlichkeit übernommen"]
+            "fehler": ["Erste und zweite Pfadwahrscheinlichkeit addiert", "Zweite Pfadwahrscheinlichkeit von der ersten abgezogen", "Nur die bedingte Wahrscheinlichkeit übernommen"],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Es gilt \\(P_A(B)=[[b]]\\), \\(P(\\overline{A})=[[a]]\\). Wie groß ist \\(P(\\overline{A}\\cap B)\\)?",
+                "antworten": ["\\(P(\\overline{A}\\cap B)=[[r]]\\)","\\(P(\\overline{A}\\cap B)=[[f1]]\\)","\\(P(\\overline{A}\\cap B)=[[f2]]\\)","\\(P(\\overline{A}\\cap B)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a-b", "f3": "b"},
+            "varianten": [
+                {"b": "0{,}2", "a": "0{,}5", "r": "0{,}1", "f1": "0{,}7", "f2": "0{,}3", "f3": "0{,}2"},
+                {"b": "0{,}3", "a": "0{,}4", "r": "0{,}12", "f1": "0{,}7", "f2": "0{,}1", "f3": "0{,}3"},
+                {"b": "0{,}1", "a": "0{,}6", "r": "0{,}06", "f1": "0{,}7", "f2": "0{,}5", "f3": "0{,}1"},
+                {"b": "0{,}4", "a": "0{,}7", "r": "0{,}28", "f1": "1{,}1", "f2": "0{,}3", "f3": "0{,}4"},
+                {"b": "0{,}25", "a": "0{,}8", "r": "0{,}2", "f1": "1{,}05", "f2": "0{,}55", "f3": "0{,}25"},
+                {"b": "0{,}3", "a": "0{,}9", "r": "0{,}27", "f1": "1{,}2", "f2": "0{,}6", "f3": "0{,}3"}
+            ]
         },
         {
             "frage": "In einem Baum mit \\(A\\) auf der ersten Stufe haben die beiden Pfade über \\(A\\) die Endwahrscheinlichkeiten \\(0{,}14\\) und \\(0{,}56\\). Welcher Wert ergänzt den A-Ast der ersten Stufe?",
             "antworten": ["\\(P(A)=0{,}7\\)", "\\(P(A)=0{,}42\\)", "\\(P(A)=0{,}0784\\)", "\\(P(A)=0{,}3\\)"],
-            "fehler": ["Kleineren Endwert vom größeren subtrahiert", "Endwahrscheinlichkeiten multipliziert", "Gegenwahrscheinlichkeit der korrekten Summe angegeben"]
+            "fehler": ["Kleineren Endwert vom größeren subtrahiert", "Endwahrscheinlichkeiten multipliziert", "Gegenwahrscheinlichkeit der korrekten Summe angegeben"],
+            "vorlage": {
+                "frage": "In einem Baum mit \\(A\\) auf der ersten Stufe haben die beiden Pfade über \\(A\\) die Endwahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Welcher Wert ergänzt den A-Ast der ersten Stufe?",
+                "antworten": ["\\(P(A)=[[r]]\\)","\\(P(A)=[[f1]]\\)","\\(P(A)=[[f2]]\\)","\\(P(A)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "b-a", "f2": "a*b", "f3": "1-a-b"},
+            "varianten": [
+                {"a": "0{,}14", "b": "0{,}56", "r": "0{,}7", "f1": "0{,}42", "f2": "0{,}0784", "f3": "0{,}3"},
+                {"a": "0{,}12", "b": "0{,}28", "r": "0{,}4", "f1": "0{,}16", "f2": "0{,}0336", "f3": "0{,}6"},
+                {"a": "0{,}24", "b": "0{,}36", "r": "0{,}6", "f1": "0{,}12", "f2": "0{,}0864", "f3": "0{,}4"},
+                {"a": "0{,}08", "b": "0{,}12", "r": "0{,}2", "f1": "0{,}04", "f2": "0{,}0096", "f3": "0{,}8"},
+                {"a": "0{,}15", "b": "0{,}45", "r": "0{,}6", "f1": "0{,}3", "f2": "0{,}0675", "f3": "0{,}4"},
+                {"a": "0{,}27", "b": "0{,}63", "r": "0{,}9", "f1": "0{,}36", "f2": "0{,}1701", "f3": "0{,}1"}
+            ]
         },
         {
             "frage": "Unter \\(A\\) enden zwei Pfade. Es gilt \\(P(A)=0{,}8\\) und \\(P(A\\cap B)=0{,}24\\). Welche zweite Endwahrscheinlichkeit fehlt?",
             "antworten": ["\\(P(A\\cap\\overline{B})=0{,}56\\)", "\\(P(A\\cap\\overline{B})=1{,}04\\)", "\\(P(A\\cap\\overline{B})=0{,}192\\)", "\\(P(A\\cap\\overline{B})=0{,}3\\)"],
-            "fehler": ["Endwahrscheinlichkeit zum A-Ast addiert", "A-Ast und bekannten Endwert multipliziert", "Bedingten Astwert statt Endwahrscheinlichkeit angegeben"]
+            "fehler": ["Endwahrscheinlichkeit zum A-Ast addiert", "A-Ast und bekannten Endwert multipliziert", "Bedingten Astwert statt Endwahrscheinlichkeit angegeben"],
+            "vorlage": {
+                "frage": "Unter \\(A\\) enden zwei Pfade. Es gilt \\(P(A)=[[a]]\\) und \\(P(A\\cap B)=[[e]]\\). Welche zweite Endwahrscheinlichkeit fehlt?",
+                "antworten": ["\\(P(A\\cap\\overline{B})=[[r]]\\)","\\(P(A\\cap\\overline{B})=[[f1]]\\)","\\(P(A\\cap\\overline{B})=[[f2]]\\)","\\(P(A\\cap\\overline{B})=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "a-e", "f1": "a+e", "f2": "a*e", "f3": "e/a"},
+            "varianten": [
+                {"a": "0{,}8", "e": "0{,}24", "r": "0{,}56", "f1": "1{,}04", "f2": "0{,}192", "f3": "0{,}3"},
+                {"a": "0{,}5", "e": "0{,}2", "r": "0{,}3", "f1": "0{,}7", "f2": "0{,}1", "f3": "0{,}4"},
+                {"a": "0{,}6", "e": "0{,}15", "r": "0{,}45", "f1": "0{,}75", "f2": "0{,}09", "f3": "0{,}25"},
+                {"a": "0{,}4", "e": "0{,}1", "r": "0{,}3", "f1": "0{,}5", "f2": "0{,}04", "f3": "0{,}25"},
+                {"a": "0{,}7", "e": "0{,}21", "r": "0{,}49", "f1": "0{,}91", "f2": "0{,}147", "f3": "0{,}3"},
+                {"a": "0{,}5", "e": "0{,}35", "r": "0{,}15", "f1": "0{,}85", "f2": "0{,}175", "f3": "0{,}7"}
+            ]
         },
         {
             "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=0{,}3\\) und \\(P(B)=0{,}5\\). Welche Endwahrscheinlichkeit steht am Pfad \\(A\\)–\\(B\\)?",
             "antworten": ["\\(P(A\\cap B)=0{,}15\\)", "\\(P(A\\cap B)=0{,}8\\)", "\\(P(A\\cap B)=0{,}2\\)", "\\(P(A\\cap B)=0{,}5\\)"],
-            "fehler": ["Randwahrscheinlichkeiten addiert", "Randwahrscheinlichkeiten subtrahiert", "Nur die Wahrscheinlichkeit des zweiten Astes übernommen"]
+            "fehler": ["Randwahrscheinlichkeiten addiert", "Randwahrscheinlichkeiten subtrahiert", "Nur die Wahrscheinlichkeit des zweiten Astes übernommen"],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=[[a]]\\) und \\(P(B)=[[b]]\\). Welche Endwahrscheinlichkeit steht am Pfad \\(A\\)–\\(B\\)?",
+                "antworten": ["\\(P(A\\cap B)=[[r]]\\)","\\(P(A\\cap B)=[[f1]]\\)","\\(P(A\\cap B)=[[f2]]\\)","\\(P(A\\cap B)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "b-a", "f3": "b"},
+            "varianten": [
+                {"a": "0{,}3", "b": "0{,}5", "r": "0{,}15", "f1": "0{,}8", "f2": "0{,}2", "f3": "0{,}5"},
+                {"a": "0{,}2", "b": "0{,}6", "r": "0{,}12", "f1": "0{,}8", "f2": "0{,}4", "f3": "0{,}6"},
+                {"a": "0{,}4", "b": "0{,}5", "r": "0{,}2", "f1": "0{,}9", "f2": "0{,}1", "f3": "0{,}5"},
+                {"a": "0{,}1", "b": "0{,}7", "r": "0{,}07", "f1": "0{,}8", "f2": "0{,}6", "f3": "0{,}7"},
+                {"a": "0{,}3", "b": "0{,}4", "r": "0{,}12", "f1": "0{,}7", "f2": "0{,}1", "f3": "0{,}4"},
+                {"a": "0{,}2", "b": "0{,}9", "r": "0{,}18", "f1": "1{,}1", "f2": "0{,}7", "f3": "0{,}9"}
+            ]
         }
     ]
 }

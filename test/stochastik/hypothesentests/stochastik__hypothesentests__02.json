@@ -3,12 +3,38 @@
         {
             "frage": "Ein Anteil soll darauf geprüft werden, ob er kleiner als \\(0{,}3\\) geworden ist. Welche Gegenhypothese passt?",
             "antworten": ["\\(H_1:p<0{,}3\\)", "\\(H_1:p>0{,}3\\)", "\\(H_1:p=0{,}3\\)", "\\(H_0:p<0{,}3\\)"],
-            "fehler": ["Testrichtung vertauscht", "Nullhypothese statt Gegenhypothese formuliert", "Ungleichung fälschlich der Nullhypothese zugeordnet"]
+            "fehler": ["Testrichtung vertauscht", "Nullhypothese statt Gegenhypothese formuliert", "Ungleichung fälschlich der Nullhypothese zugeordnet"],
+            "vorlage": {
+                "frage": "Ein Anteil soll darauf geprüft werden, ob er kleiner als \\([[p]]\\) geworden ist. Welche Gegenhypothese passt?",
+                "antworten": ["\\(H_1:p<[[p]]\\)","\\(H_1:p>[[p]]\\)","\\(H_1:p=[[p]]\\)","\\(H_0:p<[[p]]\\)"]
+            },
+            "varianten": [
+                {"p": "0{,}3"},
+                {"p": "0{,}2"},
+                {"p": "0{,}45"},
+                {"p": "0{,}6"},
+                {"p": "0{,}15"},
+                {"p": "0{,}08"}
+            ]
         },
         {
             "frage": "Welche Nullhypothese gehört zur Gegenhypothese \\(H_1:p>0{,}3\\)?",
             "antworten": ["\\(H_0:p\\leq 0{,}3\\)", "\\(H_0:p>0{,}3\\)", "\\(H_0:p<0{,}3\\)", "\\(H_0:p=0{,}7\\)"],
-            "fehler": ["Gegenhypothese als Nullhypothese wiederholt", "Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen", "Gegenwahrscheinlichkeit statt Ausgangswert verwendet"]
+            "fehler": ["Gegenhypothese als Nullhypothese wiederholt", "Ausgangswert 0,3 nicht in die Nullhypothese aufgenommen", "Gegenwahrscheinlichkeit statt Ausgangswert verwendet"],
+            "vorlage": {
+                "frage": "Welche Nullhypothese gehört zur Gegenhypothese \\(H_1:p>[[p]]\\)?",
+                "antworten": ["\\(H_0:p\\leq [[p]]\\)","\\(H_0:p>[[p]]\\)","\\(H_0:p<[[p]]\\)","\\(H_0:p=[[q]]\\)"],
+                "fehler": ["Gegenhypothese als Nullhypothese wiederholt","Ausgangswert [[pf]] nicht in die Nullhypothese aufgenommen","Gegenwahrscheinlichkeit statt Ausgangswert verwendet"]
+            },
+            "rechnung": {"q": "1-p"},
+            "varianten": [
+                {"p": "0{,}3", "q": "0{,}7", "pf": "0,3"},
+                {"p": "0{,}2", "q": "0{,}8", "pf": "0,2"},
+                {"p": "0{,}4", "q": "0{,}6", "pf": "0,4"},
+                {"p": "0{,}15", "q": "0{,}85", "pf": "0,15"},
+                {"p": "0{,}6", "q": "0{,}4", "pf": "0,6"},
+                {"p": "0{,}05", "q": "0{,}95", "pf": "0,05"}
+            ]
         },
         {
             "frage": "Bei einem linksseitigen Test bezeichnet \\(k\\) den größten Wert von \\(X\\), bei dem \\(H_0\\) verworfen wird. Wie lautet der Ablehnungsbereich?",
@@ -33,12 +59,38 @@
         {
             "frage": "Linksseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\leq27)=0{,}0410\\) und \\(P(X\\leq28)=0{,}0560\\). Wie lautet die Grenze \\(k\\) des Ablehnungsbereichs \\(\\{0,\\ldots,k\\}\\) zum Signifikanzniveau \\(\\alpha=0{,}05\\)?",
             "antworten": ["\\(k=27\\)", "\\(k=28\\)", "\\(k=26\\)", "\\(k=29\\)"],
-            "fehler": ["Signifikanzniveau überschritten", "Zulässigen Ablehnungsbereich unnötig verkleinert", "Grenze trotz bereits zu großer Wahrscheinlichkeit weiter erhöht"]
+            "fehler": ["Signifikanzniveau überschritten", "Zulässigen Ablehnungsbereich unnötig verkleinert", "Grenze trotz bereits zu großer Wahrscheinlichkeit weiter erhöht"],
+            "vorlage": {
+                "frage": "Linksseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\leq[[k]])=[[w1]]\\) und \\(P(X\\leq[[k1]])=[[w2]]\\). Wie lautet die Grenze \\(k\\) des Ablehnungsbereichs \\(\\{0,\\ldots,k\\}\\) zum Signifikanzniveau \\(\\alpha=0{,}05\\)?",
+                "antworten": ["\\(k=[[k]]\\)","\\(k=[[k1]]\\)","\\(k=[[k0]]\\)","\\(k=[[k2]]\\)"]
+            },
+            "rechnung": {"k1": "k+1", "k0": "k-1", "k2": "k+2"},
+            "varianten": [
+                {"k": "27", "w1": "0{,}0410", "w2": "0{,}0560", "k1": "28", "k0": "26", "k2": "29"},
+                {"k": "14", "w1": "0{,}0378", "w2": "0{,}0612", "k1": "15", "k0": "13", "k2": "16"},
+                {"k": "41", "w1": "0{,}0455", "w2": "0{,}0689", "k1": "42", "k0": "40", "k2": "43"},
+                {"k": "8", "w1": "0{,}0321", "w2": "0{,}0583", "k1": "9", "k0": "7", "k2": "10"},
+                {"k": "19", "w1": "0{,}0436", "w2": "0{,}0721", "k1": "20", "k0": "18", "k2": "21"},
+                {"k": "33", "w1": "0{,}0289", "w2": "0{,}0507", "k1": "34", "k0": "32", "k2": "35"}
+            ]
         },
         {
             "frage": "Rechtsseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\geq34)=0{,}0580\\) und \\(P(X\\geq35)=0{,}0440\\). Wie lautet die Grenze \\(k\\) des Ablehnungsbereichs \\(\\{k,\\ldots,n\\}\\) zum Signifikanzniveau \\(\\alpha=0{,}05\\)?",
             "antworten": ["\\(k=35\\)", "\\(k=34\\)", "\\(k=36\\)", "\\(k=33\\)"],
-            "fehler": ["Signifikanzniveau überschritten", "Zulässigen Ablehnungsbereich unnötig verkleinert", "Grenze trotz bereits zu großer Wahrscheinlichkeit weiter abgesenkt"]
+            "fehler": ["Signifikanzniveau überschritten", "Zulässigen Ablehnungsbereich unnötig verkleinert", "Grenze trotz bereits zu großer Wahrscheinlichkeit weiter abgesenkt"],
+            "vorlage": {
+                "frage": "Rechtsseitiger Test: Unter \\(H_0\\) gilt \\(P(X\\geq[[g]])=[[w1]]\\) und \\(P(X\\geq[[k]])=[[w2]]\\). Wie lautet die Grenze \\(k\\) des Ablehnungsbereichs \\(\\{k,\\ldots,n\\}\\) zum Signifikanzniveau \\(\\alpha=0{,}05\\)?",
+                "antworten": ["\\(k=[[k]]\\)","\\(k=[[g]]\\)","\\(k=[[k2]]\\)","\\(k=[[k0]]\\)"]
+            },
+            "rechnung": {"k": "g+1", "k2": "g+2", "k0": "g-1"},
+            "varianten": [
+                {"g": "34", "w1": "0{,}0580", "w2": "0{,}0440", "k": "35", "k2": "36", "k0": "33"},
+                {"g": "17", "w1": "0{,}0634", "w2": "0{,}0391", "k": "18", "k2": "19", "k0": "16"},
+                {"g": "52", "w1": "0{,}0712", "w2": "0{,}0468", "k": "53", "k2": "54", "k0": "51"},
+                {"g": "11", "w1": "0{,}0559", "w2": "0{,}0302", "k": "12", "k2": "13", "k0": "10"},
+                {"g": "23", "w1": "0{,}0825", "w2": "0{,}0477", "k": "24", "k2": "25", "k0": "22"},
+                {"g": "40", "w1": "0{,}0516", "w2": "0{,}0334", "k": "41", "k2": "42", "k0": "39"}
+            ]
         },
         {
             "frage": "In welcher Reihenfolge wird eine Entscheidungsregel hergeleitet?",

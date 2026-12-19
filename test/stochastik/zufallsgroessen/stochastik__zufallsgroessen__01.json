@@ -12,6 +12,19 @@
                 "Wahrscheinlichkeiten addiert statt multipliziert",
                 "Differenz gebildet",
                 "Mittelwert gebildet"
+            ],
+            "vorlage": {
+                "frage": "Ein Pfad im Baumdiagramm hat die Äste \\([[a]]\\) und \\([[b]]\\). Wie groß ist seine Wahrscheinlichkeit?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "abs(a-b)", "f3": "(a+b)/2"},
+            "varianten": [
+                {"a": "0{,}5", "b": "0{,}4", "r": "0{,}2", "f1": "0{,}9", "f2": "0{,}1", "f3": "0{,}45"},
+                {"a": "0{,}6", "b": "0{,}3", "r": "0{,}18", "f1": "0{,}9", "f2": "0{,}3", "f3": "0{,}45"},
+                {"a": "0{,}8", "b": "0{,}5", "r": "0{,}4", "f1": "1{,}3", "f2": "0{,}3", "f3": "0{,}65"},
+                {"a": "0{,}7", "b": "0{,}2", "r": "0{,}14", "f1": "0{,}9", "f2": "0{,}5", "f3": "0{,}45"},
+                {"a": "0{,}4", "b": "0{,}3", "r": "0{,}12", "f1": "0{,}7", "f2": "0{,}1", "f3": "0{,}35"},
+                {"a": "0{,}9", "b": "0{,}6", "r": "0{,}54", "f1": "1{,}5", "f2": "0{,}3", "f3": "0{,}75"}
             ]
         },
         {
@@ -26,6 +39,19 @@
                 "Pfadwahrscheinlichkeiten multipliziert",
                 "Nur einen Pfad berücksichtigt",
                 "Differenz gebildet"
+            ],
+            "vorlage": {
+                "frage": "Zwei Pfade führen zum selben Wert von \\(X\\), ihre Wahrscheinlichkeiten sind \\([[a]]\\) und \\([[b]]\\). Wie groß ist \\(P(X=x_i)\\) für diesen Wert?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "a*b", "f3": "b-a"},
+            "varianten": [
+                {"a": "0{,}12", "b": "0{,}28", "r": "0{,}4", "f1": "0{,}0336", "f3": "0{,}16"},
+                {"a": "0{,}15", "b": "0{,}25", "r": "0{,}4", "f1": "0{,}0375", "f3": "0{,}1"},
+                {"a": "0{,}08", "b": "0{,}32", "r": "0{,}4", "f1": "0{,}0256", "f3": "0{,}24"},
+                {"a": "0{,}20", "b": "0{,}30", "r": "0{,}5", "f1": "0{,}06", "f3": "0{,}1"},
+                {"a": "0{,}18", "b": "0{,}24", "r": "0{,}42", "f1": "0{,}0432", "f3": "0{,}06"},
+                {"a": "0{,}10", "b": "0{,}35", "r": "0{,}45", "f1": "0{,}035", "f3": "0{,}25"}
             ]
         },
         {
@@ -54,6 +80,19 @@
                 "Auszahlung statt Gewinn",
                 "Einsatz addiert",
                 "Wert bei Niete"
+            ],
+            "vorlage": {
+                "frage": "Ein Spiel kostet [[e]] € Einsatz, bei einem Treffer werden [[a]] € ausgezahlt. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einem Treffer?",
+                "antworten": ["\\([[r]]\\)","\\([[a]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a-e", "f2": "a+e", "f3": "-e"},
+            "varianten": [
+                {"e": "2", "a": "5", "r": "3", "f2": "7", "f3": "-2"},
+                {"e": "1", "a": "4", "r": "3", "f2": "5", "f3": "-1"},
+                {"e": "3", "a": "10", "r": "7", "f2": "13", "f3": "-3"},
+                {"e": "2", "a": "8", "r": "6", "f2": "10", "f3": "-2"},
+                {"e": "5", "a": "20", "r": "15", "f2": "25", "f3": "-5"},
+                {"e": "4", "a": "6", "r": "2", "f2": "10", "f3": "-4"}
             ]
         },
         {
@@ -68,6 +107,18 @@
                 "Einsatz nicht abgezogen",
                 "Vorzeichen vergessen",
                 "Einsatz doppelt abgezogen"
+            ],
+            "vorlage": {
+                "frage": "Ein Spiel kostet [[e]] € Einsatz. \\(X\\) ist der Gewinn. Welchen Wert hat \\(X\\) bei einer Niete?",
+                "antworten": ["\\([[r]]\\)","\\(0\\)","\\([[e]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "-e", "f3": "-2*e"},
+            "varianten": [
+                {"e": "2", "r": "-2", "f3": "-4"},
+                {"e": "1", "r": "-1", "f3": "-2"},
+                {"e": "3", "r": "-3", "f3": "-6"},
+                {"e": "5", "r": "-5", "f3": "-10"},
+                {"e": "4", "r": "-4", "f3": "-8"}
             ]
         },
         {
@@ -82,6 +133,18 @@
                 "Auszahlung statt Gewinn",
                 "gleiche Werte doppelt aufgeführt",
                 "Einsatz nur beim Gewinnfeld berücksichtigt"
+            ],
+            "vorlage": {
+                "frage": "Ein Glücksrad hat drei gleich große Felder mit den Auszahlungen 0 €, 0 € und [[a]] €, der Einsatz beträgt [[e]] €. \\(X\\) ist der Gewinn. Welche Werte kann \\(X\\) annehmen?",
+                "antworten": ["\\(-[[e]]\\) und \\([[g]]\\)","\\(0\\) und \\([[a]]\\)","\\(-[[e]]\\), \\(-[[e]]\\) und \\([[g]]\\)","\\(0\\) und \\([[g]]\\)"]
+            },
+            "rechnung": {"g": "a-e"},
+            "varianten": [
+                {"a": "3", "e": "1", "g": "2"},
+                {"a": "5", "e": "2", "g": "3"},
+                {"a": "4", "e": "1", "g": "3"},
+                {"a": "6", "e": "2", "g": "4"},
+                {"a": "10", "e": "3", "g": "7"}
             ]
         },
         {
@@ -110,6 +173,18 @@
                 "Summenbedingung nicht geprüft",
                 "Summe statt Ergänzung zu 1",
                 "Wahrscheinlichkeiten mit Werten verwechselt"
+            ],
+            "vorlage": {
+                "frage": "In einer Verteilungstabelle stehen die Wahrscheinlichkeiten \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Was folgt?",
+                "antworten": ["Es fehlt eine Wahrscheinlichkeit von \\([[r]]\\)","Die Tabelle ist vollständig","Es fehlt eine Wahrscheinlichkeit von \\([[s]]\\)","Die Werte müssen addiert \\(0\\) ergeben"]
+            },
+            "rechnung": {"r": "1-(a+b+c)", "s": "a+b+c"},
+            "varianten": [
+                {"a": "0{,}5", "b": "0{,}3", "c": "0{,}1", "r": "0{,}1", "s": "0{,}9"},
+                {"a": "0{,}4", "b": "0{,}3", "c": "0{,}1", "r": "0{,}2", "s": "0{,}8"},
+                {"a": "0{,}2", "b": "0{,}3", "c": "0{,}1", "r": "0{,}4", "s": "0{,}6"},
+                {"a": "0{,}3", "b": "0{,}3", "c": "0{,}1", "r": "0{,}3", "s": "0{,}7"},
+                {"a": "0{,}25", "b": "0{,}35", "c": "0{,}15", "r": "0{,}25", "s": "0{,}75"}
             ]
         },
         {
@@ -124,6 +199,19 @@
                 "Addiert statt multipliziert",
                 "Wahrscheinlichkeit für keinen Fehler",
                 "Nur den größeren Fehler genommen"
+            ],
+            "vorlage": {
+                "frage": "Zwei unabhängige Fehler treten mit \\([[a]]\\) und \\([[b]]\\) auf. Wie groß ist die Wahrscheinlichkeit für beide Fehler?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[b]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "(1-a)*(1-b)"},
+            "varianten": [
+                {"a": "0{,}1", "b": "0{,}2", "r": "0{,}02", "f1": "0{,}3", "f2": "0{,}72"},
+                {"a": "0{,}1", "b": "0{,}3", "r": "0{,}03", "f1": "0{,}4", "f2": "0{,}63"},
+                {"a": "0{,}2", "b": "0{,}3", "r": "0{,}06", "f1": "0{,}5", "f2": "0{,}56"},
+                {"a": "0{,}1", "b": "0{,}4", "r": "0{,}04", "f1": "0{,}5", "f2": "0{,}54"},
+                {"a": "0{,}2", "b": "0{,}5", "r": "0{,}1", "f1": "0{,}7", "f2": "0{,}4"},
+                {"a": "0{,}05", "b": "0{,}2", "r": "0{,}01", "f1": "0{,}25", "f2": "0{,}76"}
             ]
         },
         {
@@ -138,6 +226,19 @@
                 "Gegenwahrscheinlichkeiten vergessen",
                 "Wahrscheinlichkeit für beide Fehler",
                 "Wahrscheinlichkeit für keinen Fehler"
+            ],
+            "vorlage": {
+                "frage": "Zwei unabhängige Fehler treten mit \\([[a]]\\) und \\([[b]]\\) auf. Welcher Term liefert die Wahrscheinlichkeit für genau einen Fehler?",
+                "antworten": ["\\([[a]]\\cdot[[qb]]+[[qa]]\\cdot[[b]]\\)","\\([[a]]+[[b]]\\)","\\([[a]]\\cdot[[b]]\\)","\\([[qa]]\\cdot[[qb]]\\)"]
+            },
+            "rechnung": {"qa": "1-a", "qb": "1-b"},
+            "varianten": [
+                {"a": "0{,}1", "b": "0{,}2", "qa": "0{,}9", "qb": "0{,}8"},
+                {"a": "0{,}1", "b": "0{,}3", "qa": "0{,}9", "qb": "0{,}7"},
+                {"a": "0{,}2", "b": "0{,}3", "qa": "0{,}8", "qb": "0{,}7"},
+                {"a": "0{,}1", "b": "0{,}4", "qa": "0{,}9", "qb": "0{,}6"},
+                {"a": "0{,}2", "b": "0{,}5", "qa": "0{,}8", "qb": "0{,}5"},
+                {"a": "0{,}05", "b": "0{,}2", "qa": "0{,}95", "qb": "0{,}8"}
             ]
         }
     ]

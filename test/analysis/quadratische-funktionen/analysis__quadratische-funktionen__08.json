@@ -18,12 +18,38 @@
         {
             "frage": "Welche Lösungen hat \\(x^2-x-2=0\\)?",
             "antworten": ["\\(x=-1\\) oder \\(x=2\\)", "\\(x=1\\) oder \\(x=-2\\)", "\\(x=-1\\) oder \\(x=-2\\)", "\\(x=1\\) oder \\(x=2\\)"],
-            "fehler": ["Vorzeichen beider Lösungen vertauscht", "Vorzeichen der positiven Lösung vertauscht", "Vorzeichen der negativen Lösung vertauscht"]
+            "fehler": ["Vorzeichen beider Lösungen vertauscht", "Vorzeichen der positiven Lösung vertauscht", "Vorzeichen der negativen Lösung vertauscht"],
+            "vorlage": {
+                "frage": "Welche Lösungen hat \\([[T]]=0\\)?",
+                "antworten": ["\\(x=[[a]]\\) oder \\(x=[[b]]\\)","\\(x=[[na]]\\) oder \\(x=[[nb]]\\)","\\(x=[[a]]\\) oder \\(x=[[nb]]\\)","\\(x=[[na]]\\) oder \\(x=[[b]]\\)"]
+            },
+            "rechnung": {"T": "term(1,-(a+b),a*b)", "na": "-a", "nb": "-b"},
+            "varianten": [
+                {"a": "-1", "b": "2", "T": "x^2-x-2", "na": "1", "nb": "-2"},
+                {"a": "-2", "b": "3", "T": "x^2-x-6", "na": "2", "nb": "-3"},
+                {"a": "-1", "b": "3", "T": "x^2-2x-3", "na": "1", "nb": "-3"},
+                {"a": "-3", "b": "1", "T": "x^2+2x-3", "na": "3", "nb": "-1"},
+                {"a": "-2", "b": "5", "T": "x^2-3x-10", "na": "2", "nb": "-5"},
+                {"a": "-4", "b": "2", "T": "x^2+2x-8", "na": "4", "nb": "-2"},
+                {"a": "-1", "b": "4", "T": "x^2-3x-4", "na": "1", "nb": "-4"}
+            ]
         },
         {
             "frage": "Für einen Schnittpunkt von \\(f(x)=x^2\\) und \\(g(x)=x+2\\) gilt \\(x=2\\). Wie groß ist die y-Koordinate?",
             "antworten": ["\\(y=4\\)", "\\(y=2\\)", "\\(y=6\\)", "\\(y=8\\)"],
-            "fehler": ["x-Koordinate direkt als y-Koordinate übernommen", "Zum Funktionswert \\(f(2)=4\\) fälschlich die x-Koordinate \\(2\\) addiert", "Fälschlich \\(2^3\\) statt \\(2^2\\) berechnet"]
+            "fehler": ["x-Koordinate direkt als y-Koordinate übernommen", "Zum Funktionswert \\(f(2)=4\\) fälschlich die x-Koordinate \\(2\\) addiert", "Fälschlich \\(2^3\\) statt \\(2^2\\) berechnet"],
+            "vorlage": {
+                "frage": "Für einen Schnittpunkt von \\(f(x)=x^2\\) und \\(g(x)=x+[[c]]\\) gilt \\(x=[[x]]\\). Wie groß ist die y-Koordinate?",
+                "antworten": ["\\(y=[[r]]\\)","\\(y=[[x]]\\)","\\(y=[[s]]\\)","\\(y=[[k]]\\)"],
+                "fehler": ["x-Koordinate direkt als y-Koordinate übernommen","Zum Funktionswert \\(f([[x]])=[[r]]\\) fälschlich die x-Koordinate \\([[x]]\\) addiert","Fälschlich \\([[x]]^3\\) statt \\([[x]]^2\\) berechnet"]
+            },
+            "rechnung": {"c": "x*x-x", "r": "x*x", "s": "x*x+x", "k": "x*x*x"},
+            "varianten": [
+                {"x": "2", "c": "2", "r": "4", "s": "6", "k": "8"},
+                {"x": "3", "c": "6", "r": "9", "s": "12", "k": "27"},
+                {"x": "4", "c": "12", "r": "16", "s": "20", "k": "64"},
+                {"x": "5", "c": "20", "r": "25", "s": "30", "k": "125"}
+            ]
         },
         {
             "frage": "Gegeben sind \\(f(x)=x^2-1\\) und \\(g(x)=3\\). Welche Gleichung bestimmt die x-Koordinaten der Schnittpunkte?",
@@ -33,12 +59,41 @@
         {
             "frage": "Welche x-Koordinaten erfüllen \\(x^2-1=3\\)?",
             "antworten": ["\\(x=-2\\) oder \\(x=2\\)", "\\(x=-4\\) oder \\(x=4\\)", "\\(x=-\\sqrt{3}\\) oder \\(x=\\sqrt{3}\\)", "Nur \\(x=2\\)"],
-            "fehler": ["Nicht die Wurzel aus \\(4\\), sondern \\(4\\) verwendet", "Konstanten Term \\(-1\\) beim Umstellen nicht berücksichtigt", "Negativen Wert beim Wurzelziehen übersehen"]
+            "fehler": ["Nicht die Wurzel aus \\(4\\), sondern \\(4\\) verwendet", "Konstanten Term \\(-1\\) beim Umstellen nicht berücksichtigt", "Negativen Wert beim Wurzelziehen übersehen"],
+            "vorlage": {
+                "frage": "Welche x-Koordinaten erfüllen \\(x^2-[[c]]=[[y]]\\)?",
+                "antworten": ["\\(x=[[nw]]\\) oder \\(x=[[w]]\\)","\\(x=[[nq]]\\) oder \\(x=[[q]]\\)","\\(x=-[[v]]\\) oder \\(x=[[v]]\\)","Nur \\(x=[[w]]\\)"],
+                "fehler": ["Nicht die Wurzel aus \\([[q]]\\), sondern \\([[q]]\\) verwendet","Konstanten Term \\(-[[c]]\\) beim Umstellen nicht berücksichtigt","Negativen Wert beim Wurzelziehen übersehen"]
+            },
+            "rechnung": {"y": "w*w-c", "q": "w*w", "nw": "-w", "nq": "-w*w", "v": "sqrt(w*w-c)"},
+            "varianten": [
+                {"c": "1", "w": "2", "y": "3", "q": "4", "nw": "-2", "nq": "-4", "v": "\\sqrt{3}"},
+                {"c": "1", "w": "3", "y": "8", "q": "9", "nw": "-3", "nq": "-9", "v": "\\sqrt{8}"},
+                {"c": "2", "w": "3", "y": "7", "q": "9", "nw": "-3", "nq": "-9", "v": "\\sqrt{7}"},
+                {"c": "3", "w": "4", "y": "13", "q": "16", "nw": "-4", "nq": "-16", "v": "\\sqrt{13}"},
+                {"c": "2", "w": "4", "y": "14", "q": "16", "nw": "-4", "nq": "-16", "v": "\\sqrt{14}"},
+                {"c": "1", "w": "4", "y": "15", "q": "16", "nw": "-4", "nq": "-16", "v": "\\sqrt{15}"}
+            ]
         },
         {
             "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x=-1\\). Es gilt \\(g(x)=2x+3\\). Wie groß ist die y-Koordinate?",
             "antworten": ["\\(y=1\\)", "\\(y=5\\)", "\\(y=-1\\)", "\\(y=3\\)"],
-            "fehler": ["Vorzeichen von \\(x=-1\\) beim Einsetzen übersehen", "x-Koordinate direkt als y-Koordinate übernommen", "Nur den y-Achsenabschnitt angegeben"]
+            "fehler": ["Vorzeichen von \\(x=-1\\) beim Einsetzen übersehen", "x-Koordinate direkt als y-Koordinate übernommen", "Nur den y-Achsenabschnitt angegeben"],
+            "vorlage": {
+                "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x=[[x]]\\). Es gilt \\(g(x)=[[T]]\\). Wie groß ist die y-Koordinate?",
+                "antworten": ["\\(y=[[r]]\\)","\\(y=[[f1]]\\)","\\(y=[[x]]\\)","\\(y=[[b]]\\)"],
+                "fehler": ["Vorzeichen von \\(x=[[x]]\\) beim Einsetzen übersehen","x-Koordinate direkt als y-Koordinate übernommen","Nur den y-Achsenabschnitt angegeben"]
+            },
+            "rechnung": {"T": "term(m,b)", "r": "m*x+b", "f1": "-m*x+b"},
+            "varianten": [
+                {"m": "2", "b": "3", "x": "-1", "T": "2x+3", "r": "1", "f1": "5"},
+                {"m": "3", "b": "5", "x": "-1", "T": "3x+5", "r": "2", "f1": "8"},
+                {"m": "2", "b": "7", "x": "-2", "T": "2x+7", "r": "3", "f1": "11"},
+                {"m": "4", "b": "6", "x": "-1", "T": "4x+6", "r": "2", "f1": "10"},
+                {"m": "3", "b": "10", "x": "-2", "T": "3x+10", "r": "4", "f1": "16"},
+                {"m": "2", "b": "9", "x": "-3", "T": "2x+9", "r": "3", "f1": "15"},
+                {"m": "5", "b": "7", "x": "-1", "T": "5x+7", "r": "2", "f1": "12"}
+            ]
         },
         {
             "frage": "Gegeben sind \\(f(x)=x^2+1\\) und \\(g(x)=2x\\). Welche Gleichung entsteht nach dem Gleichsetzen?",

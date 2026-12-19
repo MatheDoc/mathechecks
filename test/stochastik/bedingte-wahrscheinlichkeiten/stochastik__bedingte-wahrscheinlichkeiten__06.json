@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „Von den Großkunden bestellen 30 % Premium-Qualität.“ Welche Angabe ist das?",
+            "frage": "\\(A\\) und \\(B\\) sind Ereignisse. „Unter den Fällen, in denen \\(A\\) eintritt, tritt in 30 % auch \\(B\\) ein.“ Welche Angabe ist das?",
             "antworten": [
                 "\\(P_A(B)=0{,}3\\)",
                 "\\(P_B(A)=0{,}3\\)",
@@ -15,7 +15,7 @@
             ]
         },
         {
-            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „12 % aller Kunden sind Großkunden, die Premium-Qualität bestellen.“ Welche Angabe ist das?",
+            "frage": "\\(A\\) und \\(B\\) sind Ereignisse. „In 12 % aller Fälle treten \\(A\\) und \\(B\\) gemeinsam ein.“ Welche Angabe ist das?",
             "antworten": [
                 "\\(P(A\\cap B)=0{,}12\\)",
                 "\\(P_A(B)=0{,}12\\)",
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „Von den Premium-Bestellungen stammen 40 % von Großkunden.“ Welche Angabe ist das?",
+            "frage": "\\(A\\) und \\(B\\) sind Ereignisse. „Unter den Fällen, in denen \\(B\\) eintritt, tritt in 40 % auch \\(A\\) ein.“ Welche Angabe ist das?",
             "antworten": [
                 "\\(P_B(A)=0{,}4\\)",
                 "\\(P_A(B)=0{,}4\\)",
@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. „Insgesamt bestellen 25 % aller Kunden Premium-Qualität.“ Welche Angabe ist das?",
+            "frage": "\\(A\\) und \\(B\\) sind Ereignisse. „Insgesamt tritt \\(B\\) in 25 % aller Fälle ein.“ Welche Angabe ist das?",
             "antworten": [
                 "\\(P(B)=0{,}25\\)",
                 "\\(P(A\\cap B)=0{,}25\\)",
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "10 % der Personen sind infiziert (\\(I\\)). Ein Test ist bei 90 % der Infizierten positiv (\\(T\\)). Wie groß ist \\(P(I\\cap T)\\)?",
+            "frage": "In 10 % aller Fälle tritt \\(A\\) ein. Unter diesen Fällen tritt in 90 % auch \\(B\\) ein. Wie groß ist \\(P(A\\cap B)\\)?",
             "antworten": [
                 "\\(0{,}09\\)",
                 "\\(0{,}9\\)",
@@ -82,10 +82,25 @@
                 "bedingte Wahrscheinlichkeit statt Pfadende",
                 "nur erste Stufe",
                 "mit Gegenwahrscheinlichkeit 0,1 multipliziert"
+            ],
+            "vorlage": {
+                "frage": "In [[a]] % aller Fälle tritt \\(A\\) ein. Unter diesen Fällen tritt in [[b]] % auch \\(B\\) ein. Wie groß ist \\(P(A\\cap B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["bedingte Wahrscheinlichkeit statt Pfadende","nur erste Stufe","mit Gegenwahrscheinlichkeit [[qb]] multipliziert"]
+            },
+            "rechnung": {"r": "a*b/10000", "f1": "b/100", "f2": "a/100", "f3": "a/100*(1-b/100)", "qb": "1-b/100"},
+            "varianten": [
+                {"a": "10", "b": "90", "r": "0{,}09", "f1": "0{,}9", "f2": "0{,}1", "f3": "0{,}01", "qb": "0,1"},
+                {"a": "20", "b": "80", "r": "0{,}16", "f1": "0{,}8", "f2": "0{,}2", "f3": "0{,}04", "qb": "0,2"},
+                {"a": "5", "b": "90", "r": "0{,}045", "f1": "0{,}9", "f2": "0{,}05", "f3": "0{,}005", "qb": "0,1"},
+                {"a": "10", "b": "95", "r": "0{,}095", "f1": "0{,}95", "f2": "0{,}1", "f3": "0{,}005", "qb": "0,05"},
+                {"a": "2", "b": "90", "r": "0{,}018", "f1": "0{,}9", "f2": "0{,}02", "f3": "0{,}002", "qb": "0,1"},
+                {"a": "20", "b": "95", "r": "0{,}19", "f1": "0{,}95", "f2": "0{,}2", "f3": "0{,}01", "qb": "0,05"},
+                {"a": "4", "b": "75", "r": "0{,}03", "f1": "0{,}75", "f2": "0{,}04", "f3": "0{,}01", "qb": "0,25"}
             ]
         },
         {
-            "frage": "\\(I\\): Person ist infiziert, \\(T\\): Test ist positiv. Es gilt \\(P(T)=0{,}2\\) und \\(P(I\\cap T)=0{,}09\\). Wie groß ist \\(P_T(I)\\)?",
+            "frage": "Es gilt \\(P(B)=0{,}2\\) und \\(P(A\\cap B)=0{,}09\\). Wie groß ist \\(P_B(A)\\)?",
             "antworten": [
                 "\\(0{,}45\\)",
                 "\\(0{,}09\\)",
@@ -96,24 +111,37 @@
                 "Schnitt statt bedingte Wahrscheinlichkeit",
                 "subtrahiert statt dividiert",
                 "multipliziert statt dividiert"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(P(B)=[[t]]\\) und \\(P(A\\cap B)=[[e]]\\). Wie groß ist \\(P_B(A)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "e/t", "f1": "e", "f2": "t-e", "f3": "t*e"},
+            "varianten": [
+                {"t": "0{,}2", "e": "0{,}09", "r": "0{,}45", "f1": "0{,}09", "f2": "0{,}11", "f3": "0{,}018"},
+                {"t": "0{,}25", "e": "0{,}1", "r": "0{,}4", "f1": "0{,}1", "f2": "0{,}15", "f3": "0{,}025"},
+                {"t": "0{,}4", "e": "0{,}3", "r": "0{,}75", "f1": "0{,}3", "f2": "0{,}1", "f3": "0{,}12"},
+                {"t": "0{,}5", "e": "0{,}2", "r": "0{,}4", "f1": "0{,}2", "f2": "0{,}3", "f3": "0{,}1"},
+                {"t": "0{,}3", "e": "0{,}06", "r": "0{,}2", "f1": "0{,}06", "f2": "0{,}24", "f3": "0{,}018"},
+                {"t": "0{,}1", "e": "0{,}08", "r": "0{,}8", "f1": "0{,}08", "f2": "0{,}02", "f3": "0{,}008"}
             ]
         },
         {
-            "frage": "Ein Test ist bei 90 % der Infizierten positiv. Jemand folgert: „90 % der positiv Getesteten sind infiziert.“ Welche Aussage ist richtig?",
+            "frage": "Es gilt \\(P_A(B)=0{,}9\\). Jemand folgert daraus \\(P_B(A)=0{,}9\\). Welche Aussage ist richtig?",
             "antworten": [
                 "Falsch, Bedingung und Teil sind vertauscht.",
-                "Richtig, beides ist derselbe Anteil.",
+                "Richtig, beide Wahrscheinlichkeiten sind stets gleich.",
                 "Richtig, wenn die Ereignisse abhängig sind.",
-                "Falsch, es sind dann genau 10 %."
+                "Falsch, es gilt dann \\(P_B(A)=0{,}1\\)."
             ],
             "fehler": [
-                "\\(P_I(T)\\) und \\(P_T(I)\\) gleichgesetzt",
+                "\\(P_A(B)\\) und \\(P_B(A)\\) gleichgesetzt",
                 "Abhängigkeit als Grund für Gleichheit",
                 "Gegenwahrscheinlichkeit gebildet"
             ]
         },
         {
-            "frage": "\\(A\\): Kunde ist Großkunde, \\(B\\): Kunde bestellt Premium-Qualität. Von den Großkunden bestellen 40 % Premium-Qualität, insgesamt bestellen 40 % aller Kunden Premium-Qualität. Was folgt?",
+            "frage": "\\(A\\) und \\(B\\) sind Ereignisse. Unter den Fällen, in denen \\(A\\) eintritt, tritt in 40 % auch \\(B\\) ein, insgesamt tritt \\(B\\) ebenfalls in 40 % aller Fälle ein. Was folgt?",
             "antworten": [
                 "\\(A\\) und \\(B\\) sind stochastisch unabhängig.",
                 "\\(A\\) und \\(B\\) sind stochastisch abhängig.",
@@ -127,12 +155,12 @@
             ]
         },
         {
-            "frage": "„3 % aller Teile sind fehlerhaft (\\(F\\)) und werden aussortiert (\\(S\\)).“ Wo steht der Wert im Baumdiagramm mit \\(F\\) auf der ersten Stufe?",
+            "frage": "„In 3 % aller Fälle treten \\(A\\) und \\(B\\) gemeinsam ein.“ Wo steht der Wert im Baumdiagramm mit \\(A\\) auf der ersten Stufe?",
             "antworten": [
-                "am Ende des Pfades \\(F\\to S\\)",
-                "am Ast von \\(F\\) nach \\(S\\)",
-                "am Ast zu \\(F\\)",
-                "am Ast von \\(\\overline{F}\\) nach \\(S\\)"
+                "am Ende des Pfades \\(A\\to B\\)",
+                "am Ast von \\(A\\) nach \\(B\\)",
+                "am Ast zu \\(A\\)",
+                "am Ast von \\(\\overline{A}\\) nach \\(B\\)"
             ],
             "fehler": [
                 "Anteil aller als Anteil einer Gruppe gelesen",

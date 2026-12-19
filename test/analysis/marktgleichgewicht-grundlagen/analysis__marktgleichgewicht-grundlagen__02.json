@@ -8,7 +8,21 @@
         {
             "frage": "Gegeben ist \\(p_N(x)=-2x+20\\). Wie groß ist der Höchstpreis?",
             "antworten": ["\\(20\\) GE/ME", "\\(10\\) GE/ME", "\\(-2\\) GE/ME", "\\(0\\) GE/ME"],
-            "fehler": ["Sättigungsmenge statt Höchstpreis berechnet", "Steigung statt y-Achsenabschnitt verwendet", "Bei \\(x=0\\) fälschlich den gesamten Term zu null gesetzt"]
+            "fehler": ["Sättigungsmenge statt Höchstpreis berechnet", "Steigung statt y-Achsenabschnitt verwendet", "Bei \\(x=0\\) fälschlich den gesamten Term zu null gesetzt"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(p_N(x)=[[T]]\\). Wie groß ist der Höchstpreis?",
+                "antworten": ["\\([[c]]\\) GE/ME","\\([[s]]\\) GE/ME","\\([[m]]\\) GE/ME","\\(0\\) GE/ME"]
+            },
+            "rechnung": {"T": "term(m,c)", "s": "-c/m"},
+            "varianten": [
+                {"m": "-2", "c": "20", "T": "-2x+20", "s": "10"},
+                {"m": "-3", "c": "24", "T": "-3x+24", "s": "8"},
+                {"m": "-4", "c": "40", "T": "-4x+40", "s": "10"},
+                {"m": "-5", "c": "30", "T": "-5x+30", "s": "6"},
+                {"m": "-2", "c": "18", "T": "-2x+18", "s": "9"},
+                {"m": "-6", "c": "48", "T": "-6x+48", "s": "8"},
+                {"m": "-3", "c": "21", "T": "-3x+21", "s": "7"}
+            ]
         },
         {
             "frage": "Welcher Ansatz bestimmt die Sättigungsmenge?",
@@ -18,12 +32,41 @@
         {
             "frage": "Gegeben ist \\(p_N(x)=-3x+18\\). Wie groß ist die Sättigungsmenge?",
             "antworten": ["\\(6\\) ME", "\\(18\\) ME", "\\(3\\) ME", "\\(-6\\) ME"],
-            "fehler": ["y-Achsenabschnitt statt Nullstelle angegeben", "Nur den Betrag der Steigung verwendet", "Vorzeichen beim Lösen der Gleichung vertauscht"]
+            "fehler": ["y-Achsenabschnitt statt Nullstelle angegeben", "Nur den Betrag der Steigung verwendet", "Vorzeichen beim Lösen der Gleichung vertauscht"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(p_N(x)=[[T]]\\). Wie groß ist die Sättigungsmenge?",
+                "antworten": ["\\([[s]]\\) ME","\\([[c]]\\) ME","\\([[m]]\\) ME","\\([[ns]]\\) ME"]
+            },
+            "rechnung": {"c": "m*s", "T": "term(-m,m*s)", "ns": "-s"},
+            "varianten": [
+                {"m": "3", "s": "6", "c": "18", "T": "-3x+18", "ns": "-6"},
+                {"m": "2", "s": "9", "c": "18", "T": "-2x+18", "ns": "-9"},
+                {"m": "4", "s": "5", "c": "20", "T": "-4x+20", "ns": "-5"},
+                {"m": "5", "s": "4", "c": "20", "T": "-5x+20", "ns": "-4"},
+                {"m": "2", "s": "7", "c": "14", "T": "-2x+14", "ns": "-7"},
+                {"m": "6", "s": "3", "c": "18", "T": "-6x+18", "ns": "-3"},
+                {"m": "4", "s": "8", "c": "32", "T": "-4x+32", "ns": "-8"},
+                {"m": "3", "s": "10", "c": "30", "T": "-3x+30", "ns": "-10"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(p_A(x)=2x+5\\). Wie groß ist der Mindestangebotspreis?",
             "antworten": ["\\(5\\) GE/ME", "\\(2\\) GE/ME", "\\(7\\) GE/ME", "\\(0\\) GE/ME"],
-            "fehler": ["Steigung statt y-Achsenabschnitt verwendet", "Ohne Anlass \\(x=1\\) eingesetzt", "y-Achsenabschnitt der Angebotsfunktion übergangen"]
+            "fehler": ["Steigung statt y-Achsenabschnitt verwendet", "Ohne Anlass \\(x=1\\) eingesetzt", "y-Achsenabschnitt der Angebotsfunktion übergangen"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(p_A(x)=[[T]]\\). Wie groß ist der Mindestangebotspreis?",
+                "antworten": ["\\([[c]]\\) GE/ME","\\([[m]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\(0\\) GE/ME"]
+            },
+            "rechnung": {"T": "term(m,c)", "f2": "m+c"},
+            "varianten": [
+                {"m": "2", "c": "5", "T": "2x+5", "f2": "7"},
+                {"m": "3", "c": "4", "T": "3x+4", "f2": "7"},
+                {"m": "4", "c": "3", "T": "4x+3", "f2": "7"},
+                {"m": "1", "c": "8", "T": "x+8", "f2": "9"},
+                {"m": "3", "c": "10", "T": "3x+10", "f2": "13"},
+                {"m": "5", "c": "2", "T": "5x+2", "f2": "7"},
+                {"m": "2", "c": "9", "T": "2x+9", "f2": "11"}
+            ]
         },
         {
             "frage": "Welcher Ansatz bestimmt die Gleichgewichtsmenge?",
@@ -33,22 +76,79 @@
         {
             "frage": "Es gilt \\(p_N(x)=-x+12\\) und \\(p_A(x)=x+4\\). Wie groß ist die Gleichgewichtsmenge \\(x_G\\)?",
             "antworten": ["\\(4\\) ME", "\\(8\\) ME", "\\(12\\) ME", "\\(16\\) ME"],
-            "fehler": ["Nur die Differenz der konstanten Terme berechnet", "Höchstpreis statt Gleichgewichtsmenge angegeben", "Konstante Terme addiert statt die Gleichung zu lösen"]
+            "fehler": ["Nur die Differenz der konstanten Terme berechnet", "Höchstpreis statt Gleichgewichtsmenge angegeben", "Konstante Terme addiert statt die Gleichung zu lösen"],
+            "vorlage": {
+                "frage": "Es gilt \\(p_N(x)=-x+[[c]]\\) und \\(p_A(x)=x+[[d]]\\). Wie groß ist die Gleichgewichtsmenge \\(x_G\\)?",
+                "antworten": ["\\([[r]]\\) ME","\\([[f1]]\\) ME","\\([[c]]\\) ME","\\([[f3]]\\) ME"]
+            },
+            "rechnung": {"r": "(c-d)/2", "f1": "c-d", "f3": "c+d"},
+            "varianten": [
+                {"c": "12", "d": "4", "r": "4", "f1": "8", "f3": "16"},
+                {"c": "20", "d": "6", "r": "7", "f1": "14", "f3": "26"},
+                {"c": "15", "d": "5", "r": "5", "f1": "10", "f3": "20"},
+                {"c": "18", "d": "2", "r": "8", "f1": "16", "f3": "20"},
+                {"c": "10", "d": "4", "r": "3", "f1": "6", "f3": "14"},
+                {"c": "24", "d": "8", "r": "8", "f1": "16", "f3": "32"},
+                {"c": "16", "d": "10", "r": "3", "f1": "6", "f3": "26"}
+            ]
         },
         {
             "frage": "Die Gleichgewichtsmenge ist \\(x_G=3\\) und \\(p_N(x)=-2x+14\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
             "antworten": ["\\(8\\) GE/ME", "\\(11\\) GE/ME", "\\(14\\) GE/ME", "\\(20\\) GE/ME"],
-            "fehler": ["Nur \\(14-3\\) statt \\(14-2\\cdot3\\) gerechnet", "Höchstpreis statt Gleichgewichtspreis angegeben", "Vorzeichen des x-Terms vertauscht"]
+            "fehler": ["Nur \\(14-3\\) statt \\(14-2\\cdot3\\) gerechnet", "Höchstpreis statt Gleichgewichtspreis angegeben", "Vorzeichen des x-Terms vertauscht"],
+            "vorlage": {
+                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\) und \\(p_N(x)=[[T]]\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+                "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[c]]\\) GE/ME","\\([[f3]]\\) GE/ME"],
+                "fehler": ["Nur \\([[c]]-[[x]]\\) statt \\([[c]]-[[m]]\\cdot[[x]]\\) gerechnet","Höchstpreis statt Gleichgewichtspreis angegeben","Vorzeichen des x-Terms vertauscht"]
+            },
+            "rechnung": {"T": "term(-m,c)", "r": "c-m*x", "f1": "c-x", "f3": "c+m*x"},
+            "varianten": [
+                {"x": "3", "m": "2", "c": "14", "T": "-2x+14", "r": "8", "f1": "11", "f3": "20"},
+                {"x": "2", "m": "3", "c": "20", "T": "-3x+20", "r": "14", "f1": "18", "f3": "26"},
+                {"x": "4", "m": "2", "c": "20", "T": "-2x+20", "r": "12", "f1": "16", "f3": "28"},
+                {"x": "5", "m": "3", "c": "30", "T": "-3x+30", "r": "15", "f1": "25", "f3": "45"},
+                {"x": "2", "m": "4", "c": "15", "T": "-4x+15", "r": "7", "f1": "13", "f3": "23"},
+                {"x": "3", "m": "3", "c": "18", "T": "-3x+18", "r": "9", "f1": "15", "f3": "27"},
+                {"x": "4", "m": "5", "c": "30", "T": "-5x+30", "r": "10", "f1": "26", "f3": "50"}
+            ]
         },
         {
             "frage": "Die Gleichgewichtsmenge ist \\(x_G=4\\) und \\(p_A(x)=2x+3\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
             "antworten": ["\\(11\\) GE/ME", "\\(9\\) GE/ME", "\\(8\\) GE/ME", "\\(5\\) GE/ME"],
-            "fehler": ["Nur \\(2+4+3\\) gerechnet", "Konstanten Term beim Einsetzen weggelassen", "Produkt \\(2\\cdot4\\) als \\(2\\) gerechnet"]
+            "fehler": ["Nur \\(2+4+3\\) gerechnet", "Konstanten Term beim Einsetzen weggelassen", "Produkt \\(2\\cdot4\\) als \\(2\\) gerechnet"],
+            "vorlage": {
+                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\) und \\(p_A(x)=[[T]]\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+                "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\([[f3]]\\) GE/ME"],
+                "fehler": ["Nur \\([[m]]+[[x]]+[[c]]\\) gerechnet","Konstanten Term beim Einsetzen weggelassen","Produkt \\([[m]]\\cdot[[x]]\\) als \\([[m]]\\) gerechnet"]
+            },
+            "rechnung": {"T": "term(m,c)", "r": "m*x+c", "f1": "m+x+c", "f2": "m*x", "f3": "m+c"},
+            "varianten": [
+                {"x": "4", "m": "2", "c": "3", "T": "2x+3", "r": "11", "f1": "9", "f2": "8", "f3": "5"},
+                {"x": "3", "m": "2", "c": "5", "T": "2x+5", "r": "11", "f1": "10", "f2": "6", "f3": "7"},
+                {"x": "5", "m": "3", "c": "2", "T": "3x+2", "r": "17", "f1": "10", "f2": "15", "f3": "5"},
+                {"x": "2", "m": "5", "c": "4", "T": "5x+4", "r": "14", "f1": "11", "f2": "10", "f3": "9"},
+                {"x": "6", "m": "2", "c": "1", "T": "2x+1", "r": "13", "f1": "9", "f2": "12", "f3": "3"},
+                {"x": "3", "m": "5", "c": "2", "T": "5x+2", "r": "17", "f1": "10", "f2": "15", "f3": "7"},
+                {"x": "5", "m": "2", "c": "4", "T": "2x+4", "r": "14", "f1": "11", "f2": "10", "f3": "6"}
+            ]
         },
         {
             "frage": "Im Marktgleichgewicht gilt \\(x_G=5\\) ME und \\(p_G=6\\) GE. Wie groß ist der Umsatz \\(U_G\\)?",
             "antworten": ["\\(30\\) GE", "\\(11\\) GE", "\\(1\\) GE", "\\(60\\) GE"],
-            "fehler": ["Gleichgewichtsmenge und Gleichgewichtspreis addiert", "Differenz statt Produkt berechnet", "Produkt ohne Anlass verdoppelt"]
+            "fehler": ["Gleichgewichtsmenge und Gleichgewichtspreis addiert", "Differenz statt Produkt berechnet", "Produkt ohne Anlass verdoppelt"],
+            "vorlage": {
+                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\) ME und \\(p_G=[[p]]\\) GE. Wie groß ist der Umsatz \\(U_G\\)?",
+                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+            },
+            "rechnung": {"r": "x*p", "f1": "x+p", "f2": "p-x", "f3": "2*x*p"},
+            "varianten": [
+                {"x": "5", "p": "6", "r": "30", "f1": "11", "f2": "1", "f3": "60"},
+                {"x": "4", "p": "9", "r": "36", "f1": "13", "f2": "5", "f3": "72"},
+                {"x": "3", "p": "7", "r": "21", "f1": "10", "f2": "4", "f3": "42"},
+                {"x": "2", "p": "8", "r": "16", "f1": "10", "f2": "6", "f3": "32"},
+                {"x": "6", "p": "10", "r": "60", "f1": "16", "f2": "4", "f3": "120"},
+                {"x": "5", "p": "12", "r": "60", "f1": "17", "f2": "7", "f3": "120"}
+            ]
         }
     ]
 }

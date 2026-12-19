@@ -33,17 +33,60 @@
         {
             "frage": "Ein LGS mit drei Unbekannten ist in Dreiecksform, die letzte Zeile lautet \\(2x_3=6\\). Welcher Wert wird zuerst bestimmt?",
             "antworten": ["\\(x_3=3\\)", "\\(x_2=3\\)", "\\(x_3=4\\)", "\\(x_1=3\\)"],
-            "fehler": ["Falsche Variable gewählt", "Falsch dividiert", "Mit der ersten Variable begonnen"]
+            "fehler": ["Falsche Variable gewählt", "Falsch dividiert", "Mit der ersten Variable begonnen"],
+            "vorlage": {
+                "frage": "Ein LGS mit drei Unbekannten ist in Dreiecksform, die letzte Zeile lautet \\([[a]]x_3=[[b]]\\). Welcher Wert wird zuerst bestimmt?",
+                "antworten": ["\\(x_3=[[r]]\\)","\\(x_2=[[r]]\\)","\\(x_3=[[f2]]\\)","\\(x_1=[[r]]\\)"]
+            },
+            "rechnung": {"b": "a*r", "f2": "a*r-a"},
+            "varianten": [
+                {"a": "2", "r": "3", "b": "6", "f2": "4"},
+                {"a": "3", "r": "2", "b": "6", "f2": "3"},
+                {"a": "4", "r": "2", "b": "8", "f2": "4"},
+                {"a": "5", "r": "3", "b": "15", "f2": "10"},
+                {"a": "2", "r": "5", "b": "10", "f2": "8"},
+                {"a": "3", "r": "4", "b": "12", "f2": "9"},
+                {"a": "4", "r": "3", "b": "12", "f2": "8"}
+            ]
         },
         {
             "frage": "Es gilt \\(x_2+x_3=5\\) und \\(x_3=3\\). Wie groß ist \\(x_2\\)?",
             "antworten": ["\\(2\\)", "\\(8\\)", "\\(-2\\)", "\\(5\\)"],
-            "fehler": ["3 addiert statt subtrahiert", "Vorzeichenfehler", "Bekannten Wert nicht eingesetzt"]
+            "fehler": ["3 addiert statt subtrahiert", "Vorzeichenfehler", "Bekannten Wert nicht eingesetzt"],
+            "vorlage": {
+                "frage": "Es gilt \\(x_2+x_3=[[s]]\\) und \\(x_3=[[c]]\\). Wie groß ist \\(x_2\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[s]]\\)"],
+                "fehler": ["[[c]] addiert statt subtrahiert","Vorzeichenfehler","Bekannten Wert nicht eingesetzt"]
+            },
+            "rechnung": {"r": "s-c", "f1": "s+c", "f2": "c-s"},
+            "varianten": [
+                {"s": "5", "c": "3", "r": "2", "f1": "8", "f2": "-2"},
+                {"s": "7", "c": "4", "r": "3", "f1": "11", "f2": "-3"},
+                {"s": "9", "c": "2", "r": "7", "f1": "11", "f2": "-7"},
+                {"s": "6", "c": "1", "r": "5", "f1": "7", "f2": "-5"},
+                {"s": "8", "c": "5", "r": "3", "f1": "13", "f2": "-3"},
+                {"s": "10", "c": "3", "r": "7", "f1": "13", "f2": "-7"},
+                {"s": "4", "c": "1", "r": "3", "f1": "5", "f2": "-3"}
+            ]
         },
         {
             "frage": "Es gilt \\(x_1+x_2+x_3=9\\), \\(x_2=2\\) und \\(x_3=3\\). Wie groß ist \\(x_1\\)?",
             "antworten": ["\\(4\\)", "\\(5\\)", "\\(10\\)", "\\(14\\)"],
-            "fehler": ["Summe der bekannten Werte angegeben", "Einen bekannten Wert addiert statt subtrahiert", "Bekannte Werte addiert statt subtrahiert"]
+            "fehler": ["Summe der bekannten Werte angegeben", "Einen bekannten Wert addiert statt subtrahiert", "Bekannte Werte addiert statt subtrahiert"],
+            "vorlage": {
+                "frage": "Es gilt \\(x_1+x_2+x_3=[[s]]\\), \\(x_2=[[b]]\\) und \\(x_3=[[c]]\\). Wie groß ist \\(x_1\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "s-b-c", "f1": "b+c", "f2": "s-b+c", "f3": "s+b+c"},
+            "varianten": [
+                {"s": "9", "b": "2", "c": "3", "r": "4", "f1": "5", "f2": "10", "f3": "14"},
+                {"s": "10", "b": "3", "c": "4", "r": "3", "f1": "7", "f2": "11", "f3": "17"},
+                {"s": "12", "b": "4", "c": "1", "r": "7", "f1": "5", "f2": "9", "f3": "17"},
+                {"s": "8", "b": "1", "c": "2", "r": "5", "f1": "3", "f2": "9", "f3": "11"},
+                {"s": "11", "b": "2", "c": "5", "r": "4", "f1": "7", "f2": "14", "f3": "18"},
+                {"s": "15", "b": "3", "c": "6", "r": "6", "f1": "9", "f2": "18", "f3": "24"},
+                {"s": "7", "b": "2", "c": "1", "r": "4", "f1": "3", "f2": "6", "f3": "10"}
+            ]
         },
         {
             "frage": "Beim Gauß-Algorithmus ist der erste Eintrag der ersten Matrixzeile 0, darunter steht eine 1. Was ist ein sinnvoller erster Schritt?",

@@ -17,7 +17,7 @@ Statt zehn Zeilen des Tilgungsplans zu berechnen, wird die Restschuldformel verw
 $$\begin{aligned}
 RK_{10} &= K_0 \cdot q^{10} - \frac{A \cdot (q^{10} - 1)}{q - 1} \\
 &= 200\,000 \cdot 1{,}035^{10} - \frac{12\,134{,}81 \cdot (1{,}035^{10} - 1)}{0{,}035} \\
-&\approx 200\,000 \cdot 1{,}4106 - \frac{12\,134{,}81 \cdot 0{,}4106}{0{,}035} \\
+&\approx 200\,000 \cdot 1{,}41059876 - \frac{12\,134{,}81 \cdot 0{,}41059876}{0{,}035} \\
 &\approx 282\,119{,}75 - 142\,358{,}23 \\
 &\approx 139\,761{,}53\,\text{€}
 \end{aligned}$$

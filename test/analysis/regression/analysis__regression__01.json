@@ -13,32 +13,114 @@
         {
             "frage": "Die x-Werte sind \\(1,3,5\\). Wie groß ist \\(\\bar{x}\\)?",
             "antworten": ["\\(3\\)", "\\(9\\)", "\\(2\\)", "\\(5\\)"],
-            "fehler": ["Summe der x-Werte nicht durch ihre Anzahl geteilt", "Anzahl der Abstände statt Mittelwert verwendet", "Größten x-Wert als Mittelwert übernommen"]
+            "fehler": ["Summe der x-Werte nicht durch ihre Anzahl geteilt", "Anzahl der Abstände statt Mittelwert verwendet", "Größten x-Wert als Mittelwert übernommen"],
+            "vorlage": {
+                "frage": "Die x-Werte sind \\([[a]],[[b]],[[c]]\\). Wie groß ist \\(\\bar{x}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\(2\\)","\\([[c]]\\)"]
+            },
+            "rechnung": {"b": "a+d", "c": "a+2*d", "r": "a+d", "f1": "3*a+3*d"},
+            "varianten": [
+                {"a": "1", "d": "2", "b": "3", "c": "5", "r": "3", "f1": "9"},
+                {"a": "2", "d": "3", "b": "5", "c": "8", "r": "5", "f1": "15"},
+                {"a": "2", "d": "2", "b": "4", "c": "6", "r": "4", "f1": "12"},
+                {"a": "3", "d": "4", "b": "7", "c": "11", "r": "7", "f1": "21"},
+                {"a": "1", "d": "4", "b": "5", "c": "9", "r": "5", "f1": "15"},
+                {"a": "4", "d": "1", "b": "5", "c": "6", "r": "5", "f1": "15"},
+                {"a": "0", "d": "5", "b": "5", "c": "10", "r": "5", "f1": "15"}
+            ]
         },
         {
             "frage": "Die y-Werte sind \\(2,4,6,8\\). Wie groß ist \\(\\bar{y}\\)?",
             "antworten": ["\\(5\\)", "\\(20\\)", "\\(4\\)", "\\(6\\)"],
-            "fehler": ["Summe der y-Werte nicht durch ihre Anzahl geteilt", "Anzahl der Werte als Mittelwert verwendet", "Einen mittleren Tabellenwert statt des Mittelwerts gewählt"]
+            "fehler": ["Summe der y-Werte nicht durch ihre Anzahl geteilt", "Anzahl der Werte als Mittelwert verwendet", "Einen mittleren Tabellenwert statt des Mittelwerts gewählt"],
+            "vorlage": {
+                "frage": "Die y-Werte sind \\([[a]],[[b]],[[c]],[[e]]\\). Wie groß ist \\(\\bar{y}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\(4\\)","\\([[c]]\\)"]
+            },
+            "rechnung": {"b": "a+d", "c": "a+2*d", "e": "a+3*d", "r": "a+1.5*d", "f1": "4*a+6*d"},
+            "varianten": [
+                {"a": "2", "d": "2", "b": "4", "c": "6", "e": "8", "r": "5", "f1": "20"},
+                {"a": "1", "d": "4", "b": "5", "c": "9", "e": "13", "r": "7", "f1": "28"},
+                {"a": "3", "d": "2", "b": "5", "c": "7", "e": "9", "r": "6", "f1": "24"},
+                {"a": "0", "d": "6", "b": "6", "c": "12", "e": "18", "r": "9", "f1": "36"},
+                {"a": "5", "d": "2", "b": "7", "c": "9", "e": "11", "r": "8", "f1": "32"},
+                {"a": "2", "d": "4", "b": "6", "c": "10", "e": "14", "r": "8", "f1": "32"}
+            ]
         },
         {
             "frage": "Für einen Datenpunkt gilt \\(x_i-\\bar{x}=-2\\) und \\(y_i-\\bar{y}=-3\\). Wie groß ist das Produkt der beiden Terme?",
             "antworten": ["\\(6\\)", "\\(-6\\)", "\\(5\\)", "\\(1\\)"],
-            "fehler": ["Vorzeichenregel beim Multiplizieren zweier negativer Zahlen missachtet", "Beträge addiert statt multipliziert", "Abweichungen voneinander subtrahiert"]
+            "fehler": ["Vorzeichenregel beim Multiplizieren zweier negativer Zahlen missachtet", "Beträge addiert statt multipliziert", "Abweichungen voneinander subtrahiert"],
+            "vorlage": {
+                "frage": "Für einen Datenpunkt gilt \\(x_i-\\bar{x}=[[u]]\\) und \\(y_i-\\bar{y}=[[v]]\\). Wie groß ist das Produkt der beiden Terme?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "u*v", "f1": "-u*v", "f2": "-u-v", "f3": "u-v"},
+            "varianten": [
+                {"u": "-2", "v": "-3", "r": "6", "f1": "-6", "f2": "5", "f3": "1"},
+                {"u": "-1", "v": "-4", "r": "4", "f1": "-4", "f2": "5", "f3": "3"},
+                {"u": "-3", "v": "-4", "r": "12", "f1": "-12", "f2": "7", "f3": "1"},
+                {"u": "-2", "v": "-5", "r": "10", "f1": "-10", "f2": "7", "f3": "3"},
+                {"u": "-4", "v": "-1", "r": "4", "f1": "-4", "f2": "5", "f3": "-3"},
+                {"u": "-3", "v": "-2", "r": "6", "f1": "-6", "f2": "5", "f3": "-1"},
+                {"u": "-5", "v": "-2", "r": "10", "f1": "-10", "f2": "7", "f3": "-3"}
+            ]
         },
         {
             "frage": "Für einen Datenpunkt gilt \\(x_i-\\bar{x}=-2\\). Wie groß ist \\((x_i-\\bar{x})^2\\)?",
             "antworten": ["\\(4\\)", "\\(-4\\)", "\\(2\\)", "\\(-2\\)"],
-            "fehler": ["Quadrat einer negativen Zahl fälschlich negativ berechnet", "Nur den Betrag der Abweichung gebildet statt quadriert", "Abweichung ohne Quadrieren übernommen"]
+            "fehler": ["Quadrat einer negativen Zahl fälschlich negativ berechnet", "Nur den Betrag der Abweichung gebildet statt quadriert", "Abweichung ohne Quadrieren übernommen"],
+            "vorlage": {
+                "frage": "Für einen Datenpunkt gilt \\(x_i-\\bar{x}=[[u]]\\). Wie groß ist \\((x_i-\\bar{x})^2\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "u*u", "f1": "-u*u", "f2": "-u", "f3": "u"},
+            "varianten": [
+                {"u": "-2", "r": "4", "f1": "-4", "f2": "2", "f3": "-2"},
+                {"u": "-3", "r": "9", "f1": "-9", "f2": "3", "f3": "-3"},
+                {"u": "-4", "r": "16", "f1": "-16", "f2": "4", "f3": "-4"},
+                {"u": "-5", "r": "25", "f1": "-25", "f2": "5", "f3": "-5"},
+                {"u": "-6", "r": "36", "f1": "-36", "f2": "6", "f3": "-6"},
+                {"u": "-7", "r": "49", "f1": "-49", "f2": "7", "f3": "-7"}
+            ]
         },
         {
             "frage": "Es gilt \\(\\sum (x_i-\\bar{x})(y_i-\\bar{y})=8\\) und \\(\\sum (x_i-\\bar{x})^2=4\\). Wie groß ist die Steigung \\(m\\) der linearen Regressionsgeraden?",
             "antworten": ["\\(2\\)", "\\(\\frac{1}{2}\\)", "\\(4\\)", "\\(12\\)"],
-            "fehler": ["Zähler und Nenner vertauscht", "Nur den Nenner als Steigung übernommen", "Zähler und Nenner addiert statt dividiert"]
+            "fehler": ["Zähler und Nenner vertauscht", "Nur den Nenner als Steigung übernommen", "Zähler und Nenner addiert statt dividiert"],
+            "vorlage": {
+                "frage": "Es gilt \\(\\sum (x_i-\\bar{x})(y_i-\\bar{y})=[[s]]\\) und \\(\\sum (x_i-\\bar{x})^2=[[q]]\\). Wie groß ist die Steigung \\(m\\) der linearen Regressionsgeraden?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "s/q", "f1": "q/s", "f2": "q", "f3": "s+q"},
+            "varianten": [
+                {"s": "8", "q": "4", "r": "2", "f1": "\\frac{1}{2}", "f2": "4", "f3": "12"},
+                {"s": "12", "q": "4", "r": "3", "f1": "\\frac{1}{3}", "f2": "4", "f3": "16"},
+                {"s": "6", "q": "3", "r": "2", "f1": "\\frac{1}{2}", "f2": "3", "f3": "9"},
+                {"s": "15", "q": "5", "r": "3", "f1": "\\frac{1}{3}", "f2": "5", "f3": "20"},
+                {"s": "10", "q": "2", "r": "5", "f1": "\\frac{1}{5}", "f2": "2", "f3": "12"},
+                {"s": "18", "q": "6", "r": "3", "f1": "\\frac{1}{3}", "f2": "6", "f3": "24"},
+                {"s": "20", "q": "4", "r": "5", "f1": "\\frac{1}{5}", "f2": "4", "f3": "24"}
+            ]
         },
         {
             "frage": "Für eine lineare Regressionsgerade \\(y=mx+b\\) gelten \\(m=2\\), \\(\\bar{x}=3\\) und \\(\\bar{y}=7\\). Wie groß ist \\(b\\)?",
-            "antworten": ["\\(1\\)", "\\(11\\)", "\\(5\\)", "\\(-1\\)"],
-            "fehler": ["\\(m\\cdot\\bar{x}\\) zum y-Mittelwert addiert", "Nur \\(\\bar{y}-m\\) berechnet", "Subtraktionsreihenfolge vertauscht"]
+            "antworten": ["\\(1\\)", "\\(13\\)", "\\(5\\)", "\\(-1\\)"],
+            "fehler": ["\\(m\\cdot\\bar{x}\\) zum y-Mittelwert addiert", "Nur \\(\\bar{y}-m\\) berechnet", "Subtraktionsreihenfolge vertauscht"],
+            "vorlage": {
+                "frage": "Für eine lineare Regressionsgerade \\(y=mx+b\\) gelten \\(m=[[m]]\\), \\(\\bar{x}=[[x]]\\) und \\(\\bar{y}=[[y]]\\). Wie groß ist \\(b\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "y-m*x", "f1": "y+m*x", "f2": "y-m", "f3": "m*x-y"},
+            "varianten": [
+                {"m": "2", "x": "3", "y": "7", "r": "1", "f1": "13", "f2": "5", "f3": "-1"},
+                {"m": "3", "x": "2", "y": "10", "r": "4", "f1": "16", "f2": "7", "f3": "-4"},
+                {"m": "2", "x": "4", "y": "11", "r": "3", "f1": "19", "f2": "9", "f3": "-3"},
+                {"m": "4", "x": "2", "y": "9", "r": "1", "f1": "17", "f2": "5", "f3": "-1"},
+                {"m": "3", "x": "3", "y": "12", "r": "3", "f1": "21", "f2": "9", "f3": "-3"},
+                {"m": "5", "x": "2", "y": "13", "r": "3", "f1": "23", "f2": "8", "f3": "-3"},
+                {"m": "2", "x": "5", "y": "13", "r": "3", "f1": "23", "f2": "11", "f3": "-3"}
+            ]
         },
         {
             "frage": "Durch welchen Punkt verläuft jede lineare Regressionsgerade der gegebenen Daten?",

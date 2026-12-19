@@ -20,7 +20,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+75x+128\): Wie lautet die variable Stückkostenfunktion?</p>]]></text>
+      <text><![CDATA[<p>Für \(K_a(x)=x^3-ax^2+64x+100\): Wie lautet die variable Stückkostenfunktion?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,25 +44,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(k_v(x)=x^2-ax+75\)</p>]]></text>
+      <text><![CDATA[<p>\(k_v(x)=x^2-ax+64\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k_v(x)=x^2-ax+75+\frac{128}{x}\)</p>]]></text>
+      <text><![CDATA[<p>\(k_v(x)=x^2-ax+64+\frac{100}{x}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Fixkosten mit durch \(x\) geteilt: Stückkosten statt variabler Stückkosten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k_v(x)=x^3-ax^2+75x\)</p>]]></text>
+      <text><![CDATA[<p>\(k_v(x)=x^3-ax^2+64x\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Variable Kosten nicht durch \(x\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k_v(x)=3x^2-2ax+75\)</p>]]></text>
+      <text><![CDATA[<p>\(k_v(x)=3x^2-2ax+64\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ableitung statt Division durch \(x\) gebildet</p>]]></text>
       </feedback>
@@ -73,7 +73,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(k_v(x)=x^2-ax+75\) mit \(a>0\): Wo liegt das Betriebsminimum?</p>]]></text>
+      <text><![CDATA[<p>Für \(k_v(x)=x^2-ax+64\) mit \(a>0\): Wo liegt das Betriebsminimum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -115,7 +115,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_{BM}=75-\frac{a^2}{4}\)</p>]]></text>
+      <text><![CDATA[<p>\(x_{BM}=64-\frac{a^2}{4}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Kurzfristige Preisuntergrenze statt Betriebsminimum angegeben</p>]]></text>
       </feedback>
@@ -179,7 +179,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welche \(a>0\) gilt \(75-\frac{a^2}{4}<50\)?</p>]]></text>
+      <text><![CDATA[<p>Für welche \(a>0\) gilt \(64-\frac{a^2}{4}<48\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a>10\)</p>]]></text>
+      <text><![CDATA[<p>\(a>8\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a<10\)</p>]]></text>
+      <text><![CDATA[<p>\(a<8\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beim Multiplizieren mit einer negativen Zahl das Ungleichheitszeichen nicht umgedreht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>5\)</p>]]></text>
+      <text><![CDATA[<p>\(a>4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktor 4 falsch verrechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a>100\)</p>]]></text>
+      <text><![CDATA[<p>\(a>64\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wurzel nicht gezogen</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welches \(a>0\) beträgt die kurzfristige Preisuntergrenze \(KPU=75-\frac{a^2}{4}\) genau 59 GE/ME?</p>]]></text>
+      <text><![CDATA[<p>Für welches \(a>0\) beträgt die kurzfristige Preisuntergrenze \(KPU=64-\frac{a^2}{4}\) genau 55 GE/ME?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(a=8\)</p>]]></text>
+      <text><![CDATA[<p>\(a=6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=4\)</p>]]></text>
+      <text><![CDATA[<p>\(a=3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Mit 4 nicht multipliziert, nur Wurzel aus 16 gezogen</p>]]></text>
+        <text><![CDATA[<p>Mit 4 nicht multipliziert, nur Wurzel aus 9 gezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=16\)</p>]]></text>
+      <text><![CDATA[<p>\(a=9\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wurzel nicht gezogen und Faktor 4 vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(a=64\)</p>]]></text>
+      <text><![CDATA[<p>\(a=36\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wurzel nicht gezogen</p>]]></text>
       </feedback>
@@ -338,7 +338,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) hat die Stückkostenfunktion \(k_a\). Welche Gleichung liefert den Parameter \(a\), wenn das Betriebsoptimum bei 8 ME liegen soll?</p>]]></text>
+      <text><![CDATA[<p>Eine Kostenfunktion \(K_a\) hat die Stückkostenfunktion \(k_a\). Welche Gleichung liefert den Parameter \(a\), wenn das Betriebsoptimum bei 5 ME liegen soll?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,25 +362,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(k_a'(8)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(k_a'(5)=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k_a(8)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(k_a(5)=0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Minimalstelle mit Nullstelle der Stückkosten verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(k_v'(8)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(k_v'(5)=0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Betriebsminimum statt Betriebsoptimum angesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K_a'(8)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(K_a'(5)=0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Extremstelle der Kostenfunktion statt der Stückkosten gesucht</p>]]></text>
       </feedback>
@@ -391,7 +391,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was wird beim Ableiten von \(k_a(x)=x^2-ax+75+\frac{128}{x}\) nach \(x\) aus \(-ax\)?</p>]]></text>
+      <text><![CDATA[<p>Was wird beim Ableiten von \(k_a(x)=x^2-ax+64+\frac{100}{x}\) nach \(x\) aus \(-ax\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

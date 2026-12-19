@@ -20,7 +20,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Von den Großkunden bestellen 30 % Premium-Qualität.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „Unter den Fällen, in denen \(A\) eintritt, tritt in 30 % auch \(B\) ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -73,7 +73,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „12 % aller Kunden sind Großkunden, die Premium-Qualität bestellen.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „In 12 % aller Fälle treten \(A\) und \(B\) gemeinsam ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Von den Premium-Bestellungen stammen 40 % von Großkunden.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „Unter den Fällen, in denen \(B\) eintritt, tritt in 40 % auch \(A\) ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Insgesamt bestellen 25 % aller Kunden Premium-Qualität.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „Insgesamt tritt \(B\) in 25 % aller Fälle ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>10 % der Personen sind infiziert (\(I\)). Ein Test ist bei 90 % der Infizierten positiv (\(T\)). Wie groß ist \(P(I\cap T)\)?</p>]]></text>
+      <text><![CDATA[<p>In 10 % aller Fälle tritt \(A\) ein. Unter diesen Fällen tritt in 90 % auch \(B\) ein. Wie groß ist \(P(A\cap B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(I\): Person ist infiziert, \(T\): Test ist positiv. Es gilt \(P(T)=0{,}2\) und \(P(I\cap T)=0{,}09\). Wie groß ist \(P_T(I)\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}09\). Wie groß ist \(P_B(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Test ist bei 90 % der Infizierten positiv. Jemand folgert: „90 % der positiv Getesteten sind infiziert.“ Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}9\). Jemand folgert daraus \(P_B(A)=0{,}9\). Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -421,9 +421,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Richtig, beides ist derselbe Anteil.</p>]]></text>
+      <text><![CDATA[<p>Richtig, beide Wahrscheinlichkeiten sind stets gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P_I(T)\) und \(P_T(I)\) gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>\(P_A(B)\) und \(P_B(A)\) gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -433,7 +433,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Falsch, es sind dann genau 10 %.</p>]]></text>
+      <text><![CDATA[<p>Falsch, es gilt dann \(P_B(A)=0{,}1\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenwahrscheinlichkeit gebildet</p>]]></text>
       </feedback>
@@ -444,7 +444,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. Von den Großkunden bestellen 40 % Premium-Qualität, insgesamt bestellen 40 % aller Kunden Premium-Qualität. Was folgt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. Unter den Fällen, in denen \(A\) eintritt, tritt in 40 % auch \(B\) ein, insgesamt tritt \(B\) ebenfalls in 40 % aller Fälle ein. Was folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>„3 % aller Teile sind fehlerhaft (\(F\)) und werden aussortiert (\(S\)).“ Wo steht der Wert im Baumdiagramm mit \(F\) auf der ersten Stufe?</p>]]></text>
+      <text><![CDATA[<p>„In 3 % aller Fälle treten \(A\) und \(B\) gemeinsam ein.“ Wo steht der Wert im Baumdiagramm mit \(A\) auf der ersten Stufe?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,25 +521,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>am Ende des Pfades \(F\to S\)</p>]]></text>
+      <text><![CDATA[<p>am Ende des Pfades \(A\to B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>am Ast von \(F\) nach \(S\)</p>]]></text>
+      <text><![CDATA[<p>am Ast von \(A\) nach \(B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>am Ast zu \(F\)</p>]]></text>
+      <text><![CDATA[<p>am Ast zu \(A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>nur erstes Merkmal beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>am Ast von \(\overline{F}\) nach \(S\)</p>]]></text>
+      <text><![CDATA[<p>am Ast von \(\overline{A}\) nach \(B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>falsche Gruppe</p>]]></text>
       </feedback>

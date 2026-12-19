@@ -138,6 +138,19 @@
                 "Koordinaten addiert statt multipliziert",
                 "Nur den Gleichgewichtspreis angegeben",
                 "Nur die Gleichgewichtsmenge angegeben"
+            ],
+            "vorlage": {
+                "frage": "Nachfrage- und Angebotsgraph schneiden sich bei \\(([[x]]\\mid [[p]])\\). Wie groß ist der Umsatz im Marktgleichgewicht?",
+                "antworten": ["\\([[r]]\\) GE","\\([[s]]\\) GE","\\([[p]]\\) GE","\\([[x]]\\) GE"]
+            },
+            "rechnung": {"r": "x*p", "s": "x+p"},
+            "varianten": [
+                {"x": "12", "p": "20", "r": "240", "s": "32"},
+                {"x": "10", "p": "15", "r": "150", "s": "25"},
+                {"x": "8", "p": "25", "r": "200", "s": "33"},
+                {"x": "6", "p": "30", "r": "180", "s": "36"},
+                {"x": "15", "p": "12", "r": "180", "s": "27"},
+                {"x": "20", "p": "9", "r": "180", "s": "29"}
             ]
         }
     ]

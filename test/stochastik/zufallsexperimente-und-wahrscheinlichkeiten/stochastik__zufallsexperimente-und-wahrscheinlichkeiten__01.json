@@ -3,17 +3,52 @@
         {
             "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\) und \\(A=\\{2,4,6\\}\\). Wie lautet \\(\\overline{A}\\)?",
             "antworten": ["\\(\\{1,3,5\\}\\)", "\\(\\{2,4,6\\}\\)", "\\(\\{1,2,3,4,5,6\\}\\)", "\\(\\emptyset\\)"],
-            "fehler": ["Ereignis statt Gegenereignis angegeben", "Gesamte Grundmenge angegeben", "Komplement fälschlich als leere Menge gedeutet"]
+            "fehler": ["Ereignis statt Gegenereignis angegeben", "Gesamte Grundmenge angegeben", "Komplement fälschlich als leere Menge gedeutet"],
+            "vorlage": {
+                "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\) und \\(A=[[A]]\\). Wie lautet \\(\\overline{A}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[A]]\\)","\\(\\{1,2,3,4,5,6\\}\\)","\\(\\emptyset\\)"]
+            },
+            "varianten": [
+                {"A": "\\{2,4,6\\}", "r": "\\{1,3,5\\}"},
+                {"A": "\\{1,2\\}", "r": "\\{3,4,5,6\\}"},
+                {"A": "\\{3,6\\}", "r": "\\{1,2,4,5\\}"},
+                {"A": "\\{1,3,5\\}", "r": "\\{2,4,6\\}"},
+                {"A": "\\{4,5,6\\}", "r": "\\{1,2,3\\}"},
+                {"A": "\\{1,2,3,4\\}", "r": "\\{5,6\\}"}
+            ]
         },
         {
             "frage": "Es gilt \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Wie lautet \\(A\\cap B\\)?",
             "antworten": ["\\(\\{6\\}\\)", "\\(\\{2,3,4,6\\}\\)", "\\(\\{2,4\\}\\)", "\\(\\emptyset\\)"],
-            "fehler": ["Schnittmenge mit Vereinigung verwechselt", "Elemente aus A ohne gemeinsame Elemente gewählt", "Gemeinsames Element 6 übersehen"]
+            "fehler": ["Schnittmenge mit Vereinigung verwechselt", "Elemente aus A ohne gemeinsame Elemente gewählt", "Gemeinsames Element 6 übersehen"],
+            "vorlage": {
+                "frage": "Es gilt \\(A=[[A]]\\) und \\(B=[[B]]\\). Wie lautet \\(A\\cap B\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[u]]\\)","\\([[d]]\\)","\\(\\emptyset\\)"],
+                "fehler": ["Schnittmenge mit Vereinigung verwechselt","Elemente aus A ohne gemeinsame Elemente gewählt","Gemeinsames Element [[g]] übersehen"]
+            },
+            "varianten": [
+                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{6\\}", "u": "\\{2,3,4,6\\}", "d": "\\{2,4\\}", "g": "6"},
+                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{3\\}", "u": "\\{1,2,3,5\\}", "d": "\\{1,2\\}", "g": "3"},
+                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{1\\}", "u": "\\{1,2,3,5\\}", "d": "\\{3,5\\}", "g": "1"},
+                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{4\\}", "u": "\\{2,4,5,6\\}", "d": "\\{5,6\\}", "g": "4"},
+                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{2\\}", "u": "\\{1,2,4,6\\}", "d": "\\{1,4\\}", "g": "2"}
+            ]
         },
         {
             "frage": "Es gilt \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Wie lautet \\(A\\cup B\\)?",
             "antworten": ["\\(\\{2,3,4,6\\}\\)", "\\(\\{6\\}\\)", "\\(\\{2,4\\}\\)", "\\(\\{2,3,4,6,6\\}\\)"],
-            "fehler": ["Vereinigung mit Schnittmenge verwechselt", "Nur die nicht gemeinsamen Elemente aus A gewählt", "Gemeinsames Element in einer Menge unnötig doppelt aufgeführt"]
+            "fehler": ["Vereinigung mit Schnittmenge verwechselt", "Nur die nicht gemeinsamen Elemente aus A gewählt", "Gemeinsames Element in einer Menge unnötig doppelt aufgeführt"],
+            "vorlage": {
+                "frage": "Es gilt \\(A=[[A]]\\) und \\(B=[[B]]\\). Wie lautet \\(A\\cup B\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[d]]\\)","\\([[x]]\\)"]
+            },
+            "varianten": [
+                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{2,3,4,6\\}", "s": "\\{6\\}", "d": "\\{2,4\\}", "x": "\\{2,3,4,6,6\\}"},
+                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{1,2,3,5\\}", "s": "\\{3\\}", "d": "\\{1,2\\}", "x": "\\{1,2,3,5,3\\}"},
+                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{1,2,3,5\\}", "s": "\\{1\\}", "d": "\\{3,5\\}", "x": "\\{1,2,3,5,1\\}"},
+                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{2,4,5,6\\}", "s": "\\{4\\}", "d": "\\{5,6\\}", "x": "\\{2,4,5,6,4\\}"},
+                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{1,2,4,6\\}", "s": "\\{2\\}", "d": "\\{1,4\\}", "x": "\\{1,2,4,6,2\\}"}
+            ]
         },
         {
             "frage": "Welche Mengenoperation bedeutet ‚A oder B, möglicherweise auch beides‘?",
@@ -28,17 +63,50 @@
         {
             "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Wie lautet \\(A\\cap\\overline{B}\\)?",
             "antworten": ["\\(\\{2,4\\}\\)", "\\(\\{6\\}\\)", "\\(\\{3\\}\\)", "\\(\\{1,5\\}\\)"],
-            "fehler": ["B statt Gegenereignis von B verwendet", "A und B vertauscht", "Elemente außerhalb beider Mengen gewählt"]
+            "fehler": ["B statt Gegenereignis von B verwendet", "A und B vertauscht", "Elemente außerhalb beider Mengen gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=[[A]]\\) und \\(B=[[B]]\\). Wie lautet \\(A\\cap\\overline{B}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[d]]\\)","\\([[o]]\\)"]
+            },
+            "varianten": [
+                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{2,4\\}", "s": "\\{6\\}", "d": "\\{3\\}", "o": "\\{1,5\\}"},
+                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{1,2\\}", "s": "\\{3\\}", "d": "\\{5\\}", "o": "\\{4,6\\}"},
+                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{3,5\\}", "s": "\\{1\\}", "d": "\\{2\\}", "o": "\\{4,6\\}"},
+                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{5,6\\}", "s": "\\{4\\}", "d": "\\{2\\}", "o": "\\{1,3\\}"},
+                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{1,4\\}", "s": "\\{2\\}", "d": "\\{6\\}", "o": "\\{3,5\\}"}
+            ]
         },
         {
             "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Welche Menge beschreibt ‚weder A noch B‘?",
             "antworten": ["\\(\\{1,5\\}\\)", "\\(\\{6\\}\\)", "\\(\\{2,3,4\\}\\)", "\\(\\{2,3,4,6\\}\\)"],
-            "fehler": ["Gemeinsamen Teil statt Außenbereich gewählt", "Genau eines der Ereignisse gewählt", "Vereinigung statt Komplement der Vereinigung gewählt"]
+            "fehler": ["Gemeinsamen Teil statt Außenbereich gewählt", "Genau eines der Ereignisse gewählt", "Vereinigung statt Komplement der Vereinigung gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(\\Omega=\\{1,2,3,4,5,6\\}\\), \\(A=[[A]]\\) und \\(B=[[B]]\\). Welche Menge beschreibt ‚weder A noch B‘?",
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[y]]\\)","\\([[u]]\\)"]
+            },
+            "varianten": [
+                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{1,5\\}", "s": "\\{6\\}", "y": "\\{2,3,4\\}", "u": "\\{2,3,4,6\\}"},
+                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{4,6\\}", "s": "\\{3\\}", "y": "\\{1,2,5\\}", "u": "\\{1,2,3,5\\}"},
+                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{4,6\\}", "s": "\\{1\\}", "y": "\\{2,3,5\\}", "u": "\\{1,2,3,5\\}"},
+                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{1,3\\}", "s": "\\{4\\}", "y": "\\{2,5,6\\}", "u": "\\{2,4,5,6\\}"},
+                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{3,5\\}", "s": "\\{2\\}", "y": "\\{1,4,6\\}", "u": "\\{1,2,4,6\\}"}
+            ]
         },
         {
             "frage": "Es gilt \\(A=\\{2,4,6\\}\\) und \\(B=\\{3,6\\}\\). Welche Menge enthält die Elemente, die in genau einer der beiden Mengen liegen?",
             "antworten": ["\\(\\{2,3,4\\}\\)", "\\(\\{6\\}\\)", "\\(\\{2,3,4,6\\}\\)", "\\(\\{1,5\\}\\)"],
-            "fehler": ["Schnittmenge gewählt", "Vereinigung einschließlich des gemeinsamen Elements gewählt", "Elemente außerhalb beider Mengen gewählt"]
+            "fehler": ["Schnittmenge gewählt", "Vereinigung einschließlich des gemeinsamen Elements gewählt", "Elemente außerhalb beider Mengen gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(A=[[A]]\\) und \\(B=[[B]]\\). Welche Menge enthält die Elemente, die in genau einer der beiden Mengen liegen?",
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[u]]\\)","\\([[o]]\\)"]
+            },
+            "varianten": [
+                {"A": "\\{2,4,6\\}", "B": "\\{3,6\\}", "r": "\\{2,3,4\\}", "s": "\\{6\\}", "u": "\\{2,3,4,6\\}", "o": "\\{1,5\\}"},
+                {"A": "\\{1,2,3\\}", "B": "\\{3,5\\}", "r": "\\{1,2,5\\}", "s": "\\{3\\}", "u": "\\{1,2,3,5\\}", "o": "\\{4,6\\}"},
+                {"A": "\\{1,3,5\\}", "B": "\\{1,2\\}", "r": "\\{2,3,5\\}", "s": "\\{1\\}", "u": "\\{1,2,3,5\\}", "o": "\\{4,6\\}"},
+                {"A": "\\{4,5,6\\}", "B": "\\{2,4\\}", "r": "\\{2,5,6\\}", "s": "\\{4\\}", "u": "\\{2,4,5,6\\}", "o": "\\{1,3\\}"},
+                {"A": "\\{1,2,4\\}", "B": "\\{2,6\\}", "r": "\\{1,4,6\\}", "s": "\\{2\\}", "u": "\\{1,2,4,6\\}", "o": "\\{3,5\\}"}
+            ]
         },
         {
             "frage": "Welche Vereinfachung ist richtig?",

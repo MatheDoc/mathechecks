@@ -4,7 +4,7 @@ permalink: /lernbereiche/finanzmathematik/tilgungsrechnung/beispiele/05-tilgungs
 ---
 Von einem Tilgungsplan (Annuitätentilgung, Beträge in €) ist nur der folgende Auszug bekannt:
 
-| Jahr | Restschuld Anfang | Zinsen | Tilgung | Annuität | Restschuld Ende |
+| Jahr | Restschuld (Jahresanfang) | Zinsen | Tilgung | Annuität | Restschuld (Jahresende) |
 | 4 | 44 682,76 | 2 010,72 | ? | 7 582,73 | ? |
 | 5 | ? | ? | ? | ? | ? |
 
@@ -37,7 +37,7 @@ T_5 &= 7\,582{,}73 - 1\,759{,}98 = 5\,822{,}75 \\
 RK_5 &= 39\,110{,}75 - 5\,822{,}75 = 33\,288{,}00
 \end{aligned}$$
 
-| Jahr | Restschuld Anfang | Zinsen | Tilgung | Annuität | Restschuld Ende |
+| Jahr | Restschuld (Jahresanfang) | Zinsen | Tilgung | Annuität | Restschuld (Jahresende) |
 | 4 | 44 682,76 | 2 010,72 | 5 572,01 | 7 582,73 | 39 110,75 |
 | 5 | 39 110,75 | 1 759,98 | 5 822,75 | 7 582,73 | 33 288,00 |
 

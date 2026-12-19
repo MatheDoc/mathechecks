@@ -2695,7 +2695,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Von den Großkunden bestellen 30 % Premium-Qualität.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „Unter den Fällen, in denen \(A\) eintritt, tritt in 30 % auch \(B\) ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2748,7 +2748,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „12 % aller Kunden sind Großkunden, die Premium-Qualität bestellen.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „In 12 % aller Fälle treten \(A\) und \(B\) gemeinsam ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2801,7 +2801,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Von den Premium-Bestellungen stammen 40 % von Großkunden.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „Unter den Fällen, in denen \(B\) eintritt, tritt in 40 % auch \(A\) ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2854,7 +2854,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. „Insgesamt bestellen 25 % aller Kunden Premium-Qualität.“ Welche Angabe ist das?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. „Insgesamt tritt \(B\) in 25 % aller Fälle ein.“ Welche Angabe ist das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2960,7 +2960,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>10 % der Personen sind infiziert (\(I\)). Ein Test ist bei 90 % der Infizierten positiv (\(T\)). Wie groß ist \(P(I\cap T)\)?</p>]]></text>
+      <text><![CDATA[<p>In 10 % aller Fälle tritt \(A\) ein. Unter diesen Fällen tritt in 90 % auch \(B\) ein. Wie groß ist \(P(A\cap B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3013,7 +3013,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(I\): Person ist infiziert, \(T\): Test ist positiv. Es gilt \(P(T)=0{,}2\) und \(P(I\cap T)=0{,}09\). Wie groß ist \(P_T(I)\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}09\). Wie groß ist \(P_B(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3066,7 +3066,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Test ist bei 90 % der Infizierten positiv. Jemand folgert: „90 % der positiv Getesteten sind infiziert.“ Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}9\). Jemand folgert daraus \(P_B(A)=0{,}9\). Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3096,9 +3096,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Richtig, beides ist derselbe Anteil.</p>]]></text>
+      <text><![CDATA[<p>Richtig, beide Wahrscheinlichkeiten sind stets gleich.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P_I(T)\) und \(P_T(I)\) gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>\(P_A(B)\) und \(P_B(A)\) gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -3108,7 +3108,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Falsch, es sind dann genau 10 %.</p>]]></text>
+      <text><![CDATA[<p>Falsch, es gilt dann \(P_B(A)=0{,}1\).</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenwahrscheinlichkeit gebildet</p>]]></text>
       </feedback>
@@ -3119,7 +3119,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\): Kunde ist Großkunde, \(B\): Kunde bestellt Premium-Qualität. Von den Großkunden bestellen 40 % Premium-Qualität, insgesamt bestellen 40 % aller Kunden Premium-Qualität. Was folgt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind Ereignisse. Unter den Fällen, in denen \(A\) eintritt, tritt in 40 % auch \(B\) ein, insgesamt tritt \(B\) ebenfalls in 40 % aller Fälle ein. Was folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3172,7 +3172,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>„3 % aller Teile sind fehlerhaft (\(F\)) und werden aussortiert (\(S\)).“ Wo steht der Wert im Baumdiagramm mit \(F\) auf der ersten Stufe?</p>]]></text>
+      <text><![CDATA[<p>„In 3 % aller Fälle treten \(A\) und \(B\) gemeinsam ein.“ Wo steht der Wert im Baumdiagramm mit \(A\) auf der ersten Stufe?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3196,25 +3196,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>am Ende des Pfades \(F\to S\)</p>]]></text>
+      <text><![CDATA[<p>am Ende des Pfades \(A\to B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>am Ast von \(F\) nach \(S\)</p>]]></text>
+      <text><![CDATA[<p>am Ast von \(A\) nach \(B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Anteil aller als Anteil einer Gruppe gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>am Ast zu \(F\)</p>]]></text>
+      <text><![CDATA[<p>am Ast zu \(A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>nur erstes Merkmal beachtet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>am Ast von \(\overline{F}\) nach \(S\)</p>]]></text>
+      <text><![CDATA[<p>am Ast von \(\overline{A}\) nach \(B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>falsche Gruppe</p>]]></text>
       </feedback>
@@ -3230,7 +3230,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Teile stammen zu 50 %, 30 % und 20 % von den Lieferanten A, B und C. Die Fehlerquoten sind 2 %, 4 % und 5 %. Wie groß ist der Anteil fehlerhafter Teile insgesamt?</p>]]></text>
+      <text><![CDATA[<p>Drei Pfade eines Baumdiagramms führen zum Ereignis \(B\). Ihre Pfadwahrscheinlichkeiten sind \(0{,}1\), \(0{,}2\) und \(0{,}3\). Wie groß ist \(P(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3254,27 +3254,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}032\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}11\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}006\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlerquoten addiert</p>]]></text>
+        <text><![CDATA[<p>Pfadwahrscheinlichkeiten multipliziert statt addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}0367\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehlerquoten gemittelt</p>]]></text>
+        <text><![CDATA[<p>Pfadwahrscheinlichkeiten gemittelt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}01\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur Lieferant A</p>]]></text>
+        <text><![CDATA[<p>Nur den größten Pfad berücksichtigt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3283,7 +3283,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Insgesamt sind 3,2 % der Teile fehlerhaft, 1 % aller Teile stammen von Lieferant A und sind fehlerhaft. Welcher Ansatz liefert den Anteil von A unter den fehlerhaften Teilen?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(B)=0{,}2\) und \(P(A\cap B)=0{,}05\). Welcher Ansatz liefert \(P_B(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3307,27 +3307,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\frac{0{,}01}{0{,}032}\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{0{,}05}{0{,}2}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\frac{0{,}032}{0{,}01}\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{0{,}2}{0{,}05}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bruch umgedreht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}01\cdot 0{,}032\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}05\cdot 0{,}2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>multipliziert statt dividiert</p>]]></text>
+        <text><![CDATA[<p>Multipliziert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}032-0{,}01\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2-0{,}05\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>subtrahiert statt dividiert</p>]]></text>
+        <text><![CDATA[<p>Subtrahiert statt dividiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3336,7 +3336,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Anteil \(x\) der Reisenden ist unter 50. Von ihnen treten 6 % die Reise nicht an, von den übrigen 2 %. Insgesamt treten 5 % nicht an. Welche Gleichung gilt?</p>]]></text>
+      <text><![CDATA[<p>Im Baumdiagramm hat der Ast zu \(A\) die Wahrscheinlichkeit \(x\). Nach \(A\) tritt \(B\) mit \(0{,}6\) ein, nach \(\overline{A}\) mit \(0{,}2\). Es gilt \(P(B)=0{,}5\). Welche Gleichung gilt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3360,25 +3360,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}06x+0{,}02(1-x)=0{,}05\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6x+0{,}2(1-x)=0{,}5\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}06x+0{,}02x=0{,}05\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6x+0{,}2x=0{,}5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenwahrscheinlichkeit \(1-x\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}06+0{,}02(1-x)=0{,}05\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6+0{,}2(1-x)=0{,}5\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>erste Stufe beim ersten Pfad vergessen</p>]]></text>
+        <text><![CDATA[<p>Erste Stufe beim ersten Pfad vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}06x\cdot 0{,}02(1-x)=0{,}05\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6x\cdot 0{,}2(1-x)=0{,}5\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Pfade multipliziert statt addiert</p>]]></text>
       </feedback>
@@ -3389,7 +3389,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>40 % aller Reisen sind Bahnreisen, der Rest Flugreisen. Von den Bahnreisen sind 20 % verspätet, von den Flugreisen ebenfalls 20 %, außerdem fallen 5 % der Flugreisen aus. Welche Aussage zur stochastischen Unabhängigkeit stimmt?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P_A(B)=0{,}2\) und \(P_{\overline{A}}(B)=0{,}2\). Was folgt daraus?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3413,27 +3413,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Ob eine Reise verspätet ist, ist unabhängig davon, ob sie eine Bahnreise ist.</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch unabhängig.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ob eine Reise pünktlich ist, ist unabhängig davon, ob sie eine Bahnreise ist.</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch abhängig.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>„pünktlich“ ist bei Flugreisen nicht das Gegenteil von „verspätet“ (80 % gegenüber 77 %)</p>]]></text>
+        <text><![CDATA[<p>Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„verspätet“ hängt von „Bahnreise“ ab, denn 40 % sind nicht 20 %.</p>]]></text>
+      <text><![CDATA[<p>\(P(B)=0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil der Gruppe mit dem Anteil des Ereignisses verglichen</p>]]></text>
+        <text><![CDATA[<p>Bedingte Wahrscheinlichkeiten addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>„verspätet“ hängt von „Bahnreise“ ab, denn nur Flugreisen können ausfallen.</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) können nicht zugleich eintreten.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>dritten Ausgang mit Abhängigkeit verwechselt</p>]]></text>
+        <text><![CDATA[<p>Unabhängigkeit mit Unvereinbarkeit verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3442,7 +3442,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zwei Fehler treten unabhängig auf: Verpackung beschädigt mit 3 %, Etikett fehlerhaft mit Wahrscheinlichkeit \(p\). 96 % sollen einwandfrei sein. Welche Gleichung gilt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind stochastisch unabhängig mit \(P(A)=0{,}5\) und \(P(A\cap B)=0{,}2\). Wie groß ist \(P(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3466,27 +3466,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}97\cdot(1-p)=0{,}96\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}97-p=0{,}96\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten subtrahiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Multipliziert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}97\cdot p=0{,}96\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Etikettfehler statt einwandfrei</p>]]></text>
+        <text><![CDATA[<p>Subtrahiert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}03\cdot p=0{,}04\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fehler statt einwandfrei multipliziert</p>]]></text>
+        <text><![CDATA[<p>Addiert statt dividiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3495,7 +3495,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein defektes Teil wird zweimal unabhängig geprüft. Jede Prüfung erkennt den Defekt mit 90 %. Wie wahrscheinlich wird es beide Male erkannt?</p>]]></text>
+      <text><![CDATA[<p>Zwei Ereignisse sind stochastisch unabhängig und treten jeweils mit der Wahrscheinlichkeit \(0{,}9\) ein. Wie wahrscheinlich treten beide ein?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3527,19 +3527,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>zweite Prüfung ignoriert</p>]]></text>
+        <text><![CDATA[<p>Zweites Ereignis ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1{,}8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>addiert statt multipliziert</p>]]></text>
+        <text><![CDATA[<p>Addiert statt multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}99\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>mindestens einmal statt beide Male</p>]]></text>
+        <text><![CDATA[<p>Mindestens eines statt beide berechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3548,7 +3548,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Prüfung darf bis zu dreimal versucht werden. Was gilt im Baumdiagramm nach dem Ast „bestanden“?</p>]]></text>
+      <text><![CDATA[<p>Ein Versuch wird so lange wiederholt, bis er zum ersten Mal gelingt, höchstens aber dreimal. Was gilt im Baumdiagramm nach einem Ast „gelungen“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3578,15 +3578,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es folgen wieder „bestanden“ und „nicht bestanden“.</p>]]></text>
+      <text><![CDATA[<p>Es folgen wieder „gelungen“ und „misslungen“.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Baum schematisch fortgesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es folgt nur noch „bestanden“.</p>]]></text>
+      <text><![CDATA[<p>Es folgt nur noch „gelungen“.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Stufe ohne Sachbezug ergänzt</p>]]></text>
+        <text><![CDATA[<p>Stufe ohne Bezug zum Abbruch ergänzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -3601,7 +3601,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Jede Reise ist eine Bahn- oder eine Flugreise. 10 % aller Reisen sind verspätete Flugreisen, 30 % aller Reisen sind verspätete Bahnreisen. Welcher Anteil der verspäteten Reisen sind Bahnreisen?</p>]]></text>
+      <text><![CDATA[<p>Zwei Pfade führen zu \(B\): der Pfad über \(A\) mit der Wahrscheinlichkeit \(0{,}3\), der Pfad über \(\overline{A}\) mit \(0{,}1\). Wie groß ist \(P_B(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3633,19 +3633,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Pfadende statt Anteil am Ereignis</p>]]></text>
+        <text><![CDATA[<p>Pfadwahrscheinlichkeit statt Anteil an \(B\) angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeit des Ereignisses</p>]]></text>
+        <text><![CDATA[<p>\(P(B)\) angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anteil der Flugreisen</p>]]></text>
+        <text><![CDATA[<p>Anteil des anderen Pfades angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3654,7 +3654,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig mit \(P(A)=0{,}4\) und \(P(\overline{A}\cap\overline{B})=0{,}3\). Wie groß ist \(P(B)\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Baumdiagramm hat auf der ersten Stufe \(A\) und \(\overline{A}\), auf der zweiten \(B\) und \(\overline{B}\). Welche Wahrscheinlichkeit steht an keinem Ast und muss berechnet werden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3678,27 +3678,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(P_B(A)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}7\)</p>]]></text>
+      <text><![CDATA[<p>\(P(A)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(1-0{,}3\) gerechnet</p>]]></text>
+        <text><![CDATA[<p>Ast der ersten Stufe gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}75\)</p>]]></text>
+      <text><![CDATA[<p>\(P_A(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>durch \(P(A)\) statt \(P(\overline{A})\) geteilt</p>]]></text>
+        <text><![CDATA[<p>Ast der zweiten Stufe nach \(A\) gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
+      <text><![CDATA[<p>\(P_{\overline{A}}(B)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>\(P(\overline{B})\) angegeben</p>]]></text>
+        <text><![CDATA[<p>Ast der zweiten Stufe nach \(\overline{A}\) gewählt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -3707,7 +3707,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__07-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Jede Flugreise ist pünktlich, verspätet oder fällt aus. 70 % sind pünktlich, 25 % verspätet. Welcher Anteil der Flugreisen fällt aus?</p>]]></text>
+      <text><![CDATA[<p>Von einem Knoten im Baumdiagramm gehen drei Äste aus. Zwei tragen die Wahrscheinlichkeiten \(0{,}7\) und \(0{,}25\). Welche Wahrscheinlichkeit trägt der dritte Ast?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3739,19 +3739,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur ein Ast abgezogen</p>]]></text>
+        <text><![CDATA[<p>Nur den ersten Ast von 1 abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>verspätete Flüge angegeben</p>]]></text>
+        <text><![CDATA[<p>Wert eines gegebenen Astes übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}75\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ausfall mit pünktlich verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nur den zweiten Ast von 1 abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>

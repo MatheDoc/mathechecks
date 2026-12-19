@@ -138,6 +138,19 @@
                 "Gleichgewichtspreis addiert statt subtrahiert",
                 "Preisdifferenz in falscher Reihenfolge gebildet",
                 "Faktor \\(x_2\\) aus der Flächenformel weggelassen"
+            ],
+            "vorlage": {
+                "frage": "Setze \\(p_N(x_2)=[[c]]-x_2\\) und \\(p_G=[[g]]\\) in \\(A(x_2)=x_2(p_N(x_2)-p_G)\\) ein. Welche Zielfunktion folgt?",
+                "antworten": ["\\(A(x_2)=x_2\\cdot([[d]]-x_2)\\)","\\(A(x_2)=x_2\\cdot([[s]]-x_2)\\)","\\(A(x_2)=x_2\\cdot(x_2-[[d]])\\)","\\(A(x_2)=[[d]]-x_2\\)"]
+            },
+            "rechnung": {"d": "c-g", "s": "c+g"},
+            "varianten": [
+                {"c": "10", "g": "4", "d": "6", "s": "14"},
+                {"c": "12", "g": "5", "d": "7", "s": "17"},
+                {"c": "8", "g": "3", "d": "5", "s": "11"},
+                {"c": "15", "g": "6", "d": "9", "s": "21"},
+                {"c": "20", "g": "8", "d": "12", "s": "28"},
+                {"c": "9", "g": "2", "d": "7", "s": "11"}
             ]
         }
     ]

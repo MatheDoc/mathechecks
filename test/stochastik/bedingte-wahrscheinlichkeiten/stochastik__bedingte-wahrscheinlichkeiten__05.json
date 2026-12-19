@@ -40,6 +40,19 @@
                 "Nur das gemeinsame Feld berücksichtigt",
                 "Das gemeinsame Feld nicht berücksichtigt",
                 "Nur das Feld außerhalb beider Ereignisse betrachtet"
+            ],
+            "vorlage": {
+                "frage": "Die inneren Felder für \\(A\\cap B\\), \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) enthalten \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist \\(P(A\\cup B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[a]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b+c", "f2": "b+c", "f3": "1-a-b-c"},
+            "varianten": [
+                {"a": "0{,}08", "b": "0{,}52", "c": "0{,}12", "r": "0{,}72", "f2": "0{,}64", "f3": "0{,}28"},
+                {"a": "0{,}10", "b": "0{,}40", "c": "0{,}20", "r": "0{,}7", "f2": "0{,}6", "f3": "0{,}3"},
+                {"a": "0{,}15", "b": "0{,}25", "c": "0{,}35", "r": "0{,}75", "f2": "0{,}6", "f3": "0{,}25"},
+                {"a": "0{,}25", "b": "0{,}15", "c": "0{,}20", "r": "0{,}6", "f2": "0{,}35", "f3": "0{,}4"},
+                {"a": "0{,}12", "b": "0{,}28", "c": "0{,}20", "r": "0{,}6", "f2": "0{,}48", "f3": "0{,}4"},
+                {"a": "0{,}05", "b": "0{,}45", "c": "0{,}30", "r": "0{,}8", "f2": "0{,}75", "f3": "0{,}2"}
             ]
         },
         {
@@ -54,6 +67,20 @@
                 "Die beiden Felder subtrahiert",
                 "Die beiden Felder multipliziert",
                 "Nur das Feld 0,3 von 1 abgezogen"
+            ],
+            "vorlage": {
+                "frage": "Die Felder \\(A\\cap\\overline{B}\\) und \\(\\overline{A}\\cap B\\) enthalten \\([[a]]\\) und \\([[b]]\\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Die beiden Felder subtrahiert","Die beiden Felder multipliziert","Nur das Feld [[af]] von 1 abgezogen"]
+            },
+            "rechnung": {"r": "a+b", "f1": "a-b", "f2": "a*b", "f3": "1-a"},
+            "varianten": [
+                {"a": "0{,}3", "b": "0{,}2", "r": "0{,}5", "f1": "0{,}1", "f2": "0{,}06", "f3": "0{,}7", "af": "0,3"},
+                {"a": "0{,}4", "b": "0{,}1", "r": "0{,}5", "f1": "0{,}3", "f2": "0{,}04", "f3": "0{,}6", "af": "0,4"},
+                {"a": "0{,}25", "b": "0{,}15", "r": "0{,}4", "f1": "0{,}1", "f2": "0{,}0375", "f3": "0{,}75", "af": "0,25"},
+                {"a": "0{,}35", "b": "0{,}25", "r": "0{,}6", "f1": "0{,}1", "f2": "0{,}0875", "f3": "0{,}65", "af": "0,35"},
+                {"a": "0{,}2", "b": "0{,}1", "r": "0{,}3", "f1": "0{,}1", "f2": "0{,}02", "f3": "0{,}8", "af": "0,2"},
+                {"a": "0{,}45", "b": "0{,}15", "r": "0{,}6", "f1": "0{,}3", "f2": "0{,}0675", "f3": "0{,}55", "af": "0,45"}
             ]
         },
         {
@@ -68,6 +95,19 @@
                 "Schnitt- und Randwahrscheinlichkeit multipliziert",
                 "Schnitt- und Randwahrscheinlichkeit addiert",
                 "Inneres Feld direkt als bedingte Wahrscheinlichkeit abgelesen"
+            ],
+            "vorlage": {
+                "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap B)=[[e]]\\) und den A-Randwert \\(P(A)=[[a]]\\). Wie groß ist \\(P_A(B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "e/a", "f1": "e*a", "f2": "e+a", "f3": "e"},
+            "varianten": [
+                {"e": "0{,}12", "a": "0{,}4", "r": "0{,}3", "f1": "0{,}048", "f2": "0{,}52", "f3": "0{,}12"},
+                {"e": "0{,}1", "a": "0{,}5", "r": "0{,}2", "f1": "0{,}05", "f2": "0{,}6", "f3": "0{,}1"},
+                {"e": "0{,}15", "a": "0{,}6", "r": "0{,}25", "f1": "0{,}09", "f2": "0{,}75", "f3": "0{,}15"},
+                {"e": "0{,}24", "a": "0{,}8", "r": "0{,}3", "f1": "0{,}192", "f2": "1{,}04", "f3": "0{,}24"},
+                {"e": "0{,}21", "a": "0{,}3", "r": "0{,}7", "f1": "0{,}063", "f2": "0{,}51", "f3": "0{,}21"},
+                {"e": "0{,}1", "a": "0{,}25", "r": "0{,}4", "f1": "0{,}025", "f2": "0{,}35", "f3": "0{,}1"}
             ]
         },
         {
@@ -82,6 +122,19 @@
                 "Schnitt- und Randwahrscheinlichkeit multipliziert",
                 "Schnitt- und Randwahrscheinlichkeit addiert",
                 "Inneres Feld ohne Division übernommen"
+            ],
+            "vorlage": {
+                "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap B)=[[e]]\\) und den B-Randwert \\(P(B)=[[a]]\\). Wie groß ist \\(P_B(A)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "e/a", "f1": "e*a", "f2": "e+a", "f3": "e"},
+            "varianten": [
+                {"e": "0{,}15", "a": "0{,}3", "r": "0{,}5", "f1": "0{,}045", "f2": "0{,}45", "f3": "0{,}15"},
+                {"e": "0{,}08", "a": "0{,}2", "r": "0{,}4", "f1": "0{,}016", "f2": "0{,}28", "f3": "0{,}08"},
+                {"e": "0{,}3", "a": "0{,}4", "r": "0{,}75", "f1": "0{,}12", "f2": "0{,}7", "f3": "0{,}3"},
+                {"e": "0{,}06", "a": "0{,}3", "r": "0{,}2", "f1": "0{,}018", "f2": "0{,}36", "f3": "0{,}06"},
+                {"e": "0{,}35", "a": "0{,}5", "r": "0{,}7", "f1": "0{,}175", "f2": "0{,}85", "f3": "0{,}35"},
+                {"e": "0{,}18", "a": "0{,}6", "r": "0{,}3", "f1": "0{,}108", "f2": "0{,}78", "f3": "0{,}18"}
             ]
         },
         {
@@ -110,6 +163,19 @@
                 "Inneres Feld und A-Randwert multipliziert",
                 "Inneres Feld und A-Randwert addiert",
                 "Inneres Feld direkt als bedingte Wahrscheinlichkeit übernommen"
+            ],
+            "vorlage": {
+                "frage": "Eine Vier-Felder-Tafel enthält \\(P(A\\cap\\overline{B})=[[e]]\\) und \\(P(A)=[[a]]\\). Welche bedingte Wahrscheinlichkeit folgt?",
+                "antworten": ["\\(P_A(\\overline{B})=[[r]]\\)","\\(P_A(\\overline{B})=[[f1]]\\)","\\(P_A(\\overline{B})=[[f2]]\\)","\\(P_A(\\overline{B})=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "e/a", "f1": "e*a", "f2": "e+a", "f3": "e"},
+            "varianten": [
+                {"e": "0{,}3", "a": "0{,}5", "r": "0{,}6", "f1": "0{,}15", "f2": "0{,}8", "f3": "0{,}3"},
+                {"e": "0{,}2", "a": "0{,}4", "r": "0{,}5", "f1": "0{,}08", "f2": "0{,}6", "f3": "0{,}2"},
+                {"e": "0{,}14", "a": "0{,}7", "r": "0{,}2", "f1": "0{,}098", "f2": "0{,}84", "f3": "0{,}14"},
+                {"e": "0{,}45", "a": "0{,}6", "r": "0{,}75", "f1": "0{,}27", "f2": "1{,}05", "f3": "0{,}45"},
+                {"e": "0{,}08", "a": "0{,}2", "r": "0{,}4", "f1": "0{,}016", "f2": "0{,}28", "f3": "0{,}08"},
+                {"e": "0{,}27", "a": "0{,}3", "r": "0{,}9", "f1": "0{,}081", "f2": "0{,}57", "f3": "0{,}27"}
             ]
         },
         {
@@ -138,6 +204,19 @@
                 "Inneres Feld und Randwert multipliziert",
                 "Inneres Feld und Randwert addiert",
                 "Inneres Feld ohne Division übernommen"
+            ],
+            "vorlage": {
+                "frage": "Eine Vier-Felder-Tafel enthält \\(P(\\overline{A}\\cap B)=[[e]]\\) und \\(P(\\overline{A})=[[a]]\\). Wie groß ist \\(P_{\\overline{A}}(B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "e/a", "f1": "e*a", "f2": "e+a", "f3": "e"},
+            "varianten": [
+                {"e": "0{,}18", "a": "0{,}6", "r": "0{,}3", "f1": "0{,}108", "f2": "0{,}78", "f3": "0{,}18"},
+                {"e": "0{,}1", "a": "0{,}4", "r": "0{,}25", "f1": "0{,}04", "f2": "0{,}5", "f3": "0{,}1"},
+                {"e": "0{,}35", "a": "0{,}7", "r": "0{,}5", "f1": "0{,}245", "f2": "1{,}05", "f3": "0{,}35"},
+                {"e": "0{,}12", "a": "0{,}3", "r": "0{,}4", "f1": "0{,}036", "f2": "0{,}42", "f3": "0{,}12"},
+                {"e": "0{,}4", "a": "0{,}5", "r": "0{,}8", "f1": "0{,}2", "f2": "0{,}9", "f3": "0{,}4"},
+                {"e": "0{,}06", "a": "0{,}2", "r": "0{,}3", "f1": "0{,}012", "f2": "0{,}26", "f3": "0{,}06"}
             ]
         }
     ]

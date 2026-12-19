@@ -33,12 +33,40 @@
         {
             "frage": "Es gilt \\(f'(x)=2x+1\\) auf \\([0;2]\\). Wo ist die Steigung global maximal?",
             "antworten": ["bei \\(x=2\\)", "bei \\(x=0\\)", "bei \\(x=1\\)", "bei \\(x=-1\\)"],
-            "fehler": ["Kleineren linken Randwert statt des größeren rechten Randwerts gewählt", "Intervallmitte ohne Wertevergleich gewählt", "Stelle außerhalb des Intervalls gewählt"]
+            "fehler": ["Kleineren linken Randwert statt des größeren rechten Randwerts gewählt", "Intervallmitte ohne Wertevergleich gewählt", "Stelle außerhalb des Intervalls gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(f'(x)=[[T]]\\) auf \\([[[a]];[[b]]]\\). Wo ist die Steigung global maximal?",
+                "antworten": ["bei \\(x=[[b]]\\)","bei \\(x=[[a]]\\)","bei \\(x=[[mid]]\\)","bei \\(x=-1\\)"]
+            },
+            "rechnung": {"T": "term(m,c)", "mid": "(a+b)/2"},
+            "varianten": [
+                {"m": "2", "c": "1", "a": "0", "b": "2", "T": "2x+1", "mid": "1"},
+                {"m": "3", "c": "-2", "a": "1", "b": "3", "T": "3x-2", "mid": "2"},
+                {"m": "1", "c": "4", "a": "0", "b": "4", "T": "x+4", "mid": "2"},
+                {"m": "2", "c": "-3", "a": "2", "b": "4", "T": "2x-3", "mid": "3"},
+                {"m": "4", "c": "1", "a": "1", "b": "5", "T": "4x+1", "mid": "3"},
+                {"m": "3", "c": "2", "a": "0", "b": "6", "T": "3x+2", "mid": "3"},
+                {"m": "1", "c": "-1", "a": "2", "b": "6", "T": "x-1", "mid": "4"}
+            ]
         },
         {
             "frage": "Es gilt \\(f'(x)=-x+4\\) auf \\([1;3]\\). Wo ist die Steigung global minimal?",
             "antworten": ["bei \\(x=3\\)", "bei \\(x=1\\)", "bei \\(x=2\\)", "bei \\(x=4\\)"],
-            "fehler": ["Größeren linken Randwert statt des kleineren rechten Randwerts gewählt", "Intervallmitte ohne Wertevergleich gewählt", "Nullstelle von \\(f'\\) außerhalb des Intervalls gewählt"]
+            "fehler": ["Größeren linken Randwert statt des kleineren rechten Randwerts gewählt", "Intervallmitte ohne Wertevergleich gewählt", "Nullstelle von \\(f'\\) außerhalb des Intervalls gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(f'(x)=[[T]]\\) auf \\([[[a]];[[b]]]\\). Wo ist die Steigung global minimal?",
+                "antworten": ["bei \\(x=[[b]]\\)","bei \\(x=[[a]]\\)","bei \\(x=[[mid]]\\)","bei \\(x=[[n]]\\)"]
+            },
+            "rechnung": {"T": "term(m,-m*n)", "mid": "(a+b)/2"},
+            "varianten": [
+                {"m": "-1", "n": "4", "a": "1", "b": "3", "T": "-x+4", "mid": "2"},
+                {"m": "-2", "n": "5", "a": "0", "b": "2", "T": "-2x+10", "mid": "1"},
+                {"m": "-1", "n": "6", "a": "2", "b": "4", "T": "-x+6", "mid": "3"},
+                {"m": "-3", "n": "4", "a": "0", "b": "2", "T": "-3x+12", "mid": "1"},
+                {"m": "-2", "n": "7", "a": "1", "b": "5", "T": "-2x+14", "mid": "3"},
+                {"m": "-1", "n": "8", "a": "2", "b": "6", "T": "-x+8", "mid": "4"},
+                {"m": "-2", "n": "-1", "a": "0", "b": "4", "T": "-2x-2", "mid": "2"}
+            ]
         },
         {
             "frage": "Im Inneren von \\([a;b]\\) hat \\(f^{\\prime\\prime}\\) keine Nullstelle. Wo können globale Steigungsextrema dennoch liegen?",

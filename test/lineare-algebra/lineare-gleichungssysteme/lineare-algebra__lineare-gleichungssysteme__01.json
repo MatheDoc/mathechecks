@@ -8,17 +8,73 @@
         {
             "frage": "Was entsteht aus \\(x+y=7\\) und \\(x-y=1\\) durch Addition?",
             "antworten": ["\\(2x=8\\)", "\\(2x=6\\)", "\\(2y=8\\)", "\\(x=8\\)"],
-            "fehler": ["Rechte Seiten subtrahiert", "Falsche Variable eliminiert", "Koeffizient von \\(x\\) vergessen"]
+            "fehler": ["Rechte Seiten subtrahiert", "Falsche Variable eliminiert", "Koeffizient von \\(x\\) vergessen"],
+            "vorlage": {
+                "frage": "Was entsteht aus \\(x+y=[[s]]\\) und \\(x-y=[[d]]\\) durch Addition?",
+                "antworten": ["\\(2x=[[r]]\\)","\\(2x=[[f1]]\\)","\\(2y=[[r]]\\)","\\(x=[[r]]\\)"]
+            },
+            "rechnung": {"r": "s+d", "f1": "s-d"},
+            "varianten": [
+                {"s": "7", "d": "1", "r": "8", "f1": "6"},
+                {"s": "9", "d": "3", "r": "12", "f1": "6"},
+                {"s": "10", "d": "2", "r": "12", "f1": "8"},
+                {"s": "8", "d": "4", "r": "12", "f1": "4"},
+                {"s": "11", "d": "5", "r": "16", "f1": "6"},
+                {"s": "6", "d": "2", "r": "8", "f1": "4"},
+                {"s": "12", "d": "6", "r": "18", "f1": "6"}
+            ]
         },
         {
             "frage": "Aus \\(2x=8\\) folgt …",
             "antworten": ["\\(x=4\\)", "\\(x=6\\)", "\\(x=8\\)", "\\(x=16\\)"],
-            "fehler": ["Falsch dividiert", "Division nicht ausgeführt", "Mit 2 multipliziert"]
+            "fehler": ["Falsch dividiert", "Division nicht ausgeführt", "Mit 2 multipliziert"],
+            "vorlage": {
+                "frage": "Aus \\([[a]]x=[[b]]\\) folgt …",
+                "antworten": ["\\(x=[[r]]\\)","\\(x=[[f1]]\\)","\\(x=[[b]]\\)","\\(x=[[f3]]\\)"],
+                "fehler": ["Falsch dividiert","Division nicht ausgeführt","Mit [[a]] multipliziert"]
+            },
+            "rechnung": {"b": "a*r", "f1": "a*r-a", "f3": "a*a*r"},
+            "varianten": [
+                {"a": "2", "r": "4", "b": "8", "f1": "6", "f3": "16"},
+                {"a": "3", "r": "5", "b": "15", "f1": "12", "f3": "45"},
+                {"a": "2", "r": "7", "b": "14", "f1": "12", "f3": "28"},
+                {"a": "4", "r": "3", "b": "12", "f1": "8", "f3": "48"},
+                {"a": "5", "r": "2", "b": "10", "f1": "5", "f3": "50"},
+                {"a": "3", "r": "6", "b": "18", "f1": "15", "f3": "54"},
+                {"a": "2", "r": "9", "b": "18", "f1": "16", "f3": "36"},
+                {"a": "6", "r": "4", "b": "24", "f1": "18", "f3": "144"},
+                {"a": "4", "r": "5", "b": "20", "f1": "16", "f3": "80"},
+                {"a": "3", "r": "4", "b": "12", "f1": "9", "f3": "36"},
+                {"a": "7", "r": "2", "b": "14", "f1": "7", "f3": "98"},
+                {"a": "5", "r": "3", "b": "15", "f1": "10", "f3": "75"},
+                {"a": "2", "r": "6", "b": "12", "f1": "10", "f3": "24"},
+                {"a": "8", "r": "3", "b": "24", "f1": "16", "f3": "192"}
+            ]
         },
         {
             "frage": "Für \\(x=4\\) gilt in \\(x+y=7\\): Wie groß ist \\(y\\)?",
             "antworten": ["\\(3\\)", "\\(11\\)", "\\(-3\\)", "\\(7\\)"],
-            "fehler": ["4 addiert statt subtrahiert", "Vorzeichenfehler", "Eingesetzten Wert ignoriert"]
+            "fehler": ["4 addiert statt subtrahiert", "Vorzeichenfehler", "Eingesetzten Wert ignoriert"],
+            "vorlage": {
+                "frage": "Für \\(x=[[x]]\\) gilt in \\(x+y=[[s]]\\): Wie groß ist \\(y\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[s]]\\)"],
+                "fehler": ["[[x]] addiert statt subtrahiert","Vorzeichenfehler","Eingesetzten Wert ignoriert"]
+            },
+            "rechnung": {"r": "s-x", "f1": "s+x", "f2": "x-s"},
+            "varianten": [
+                {"x": "4", "s": "7", "r": "3", "f1": "11", "f2": "-3"},
+                {"x": "3", "s": "8", "r": "5", "f1": "11", "f2": "-5"},
+                {"x": "2", "s": "9", "r": "7", "f1": "11", "f2": "-7"},
+                {"x": "5", "s": "6", "r": "1", "f1": "11", "f2": "-1"},
+                {"x": "6", "s": "10", "r": "4", "f1": "16", "f2": "-4"},
+                {"x": "1", "s": "5", "r": "4", "f1": "6", "f2": "-4"},
+                {"x": "7", "s": "12", "r": "5", "f1": "19", "f2": "-5"},
+                {"x": "2", "s": "5", "r": "3", "f1": "7", "f2": "-3"},
+                {"x": "8", "s": "10", "r": "2", "f1": "18", "f2": "-2"},
+                {"x": "5", "s": "13", "r": "8", "f1": "18", "f2": "-8"},
+                {"x": "4", "s": "10", "r": "6", "f1": "14", "f2": "-6"},
+                {"x": "6", "s": "9", "r": "3", "f1": "15", "f2": "-3"}
+            ]
         },
         {
             "frage": "Welche Umformung von \\(x+y=7\\) nach \\(y\\) ist richtig?",
@@ -43,7 +99,21 @@
         {
             "frage": "Welches Zahlenpaar löst \\(x+y=5\\) und \\(x-y=1\\)?",
             "antworten": ["\\((3;2)\\)", "\\((2;3)\\)", "\\((3;-2)\\)", "\\((4;1)\\)"],
-            "fehler": ["Variablen vertauscht", "Vorzeichenfehler bei \\(y\\)", "Nur die erste Gleichung erfüllt"]
+            "fehler": ["Variablen vertauscht", "Vorzeichenfehler bei \\(y\\)", "Nur die erste Gleichung erfüllt"],
+            "vorlage": {
+                "frage": "Welches Zahlenpaar löst \\(x+y=[[s]]\\) und \\(x-y=[[d]]\\)?",
+                "antworten": ["\\(([[x]];[[y]])\\)","\\(([[y]];[[x]])\\)","\\(([[x]];[[ny]])\\)","\\(([[x1]];[[y1]])\\)"]
+            },
+            "rechnung": {"s": "x+y", "d": "x-y", "ny": "-y", "x1": "x+1", "y1": "y-1"},
+            "varianten": [
+                {"x": "3", "y": "2", "s": "5", "d": "1", "ny": "-2", "x1": "4", "y1": "1"},
+                {"x": "4", "y": "1", "s": "5", "d": "3", "ny": "-1", "x1": "5", "y1": "0"},
+                {"x": "5", "y": "2", "s": "7", "d": "3", "ny": "-2", "x1": "6", "y1": "1"},
+                {"x": "4", "y": "3", "s": "7", "d": "1", "ny": "-3", "x1": "5", "y1": "2"},
+                {"x": "6", "y": "1", "s": "7", "d": "5", "ny": "-1", "x1": "7", "y1": "0"},
+                {"x": "5", "y": "3", "s": "8", "d": "2", "ny": "-3", "x1": "6", "y1": "2"},
+                {"x": "7", "y": "4", "s": "11", "d": "3", "ny": "-4", "x1": "8", "y1": "3"}
+            ]
         },
         {
             "frage": "Du hast \\(x\\) durch Elimination bestimmt. Was ist der nächste notwendige Schritt?",

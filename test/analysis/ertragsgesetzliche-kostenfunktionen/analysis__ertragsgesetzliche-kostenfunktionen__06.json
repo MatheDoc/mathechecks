@@ -1,12 +1,12 @@
 {
     "fragen": [
         {
-            "frage": "Für \\(K_a(x)=x^3-ax^2+75x+128\\): Wie lautet die variable Stückkostenfunktion?",
+            "frage": "Für \\(K_a(x)=x^3-ax^2+64x+100\\): Wie lautet die variable Stückkostenfunktion?",
             "antworten": [
-                "\\(k_v(x)=x^2-ax+75\\)",
-                "\\(k_v(x)=x^2-ax+75+\\frac{128}{x}\\)",
-                "\\(k_v(x)=x^3-ax^2+75x\\)",
-                "\\(k_v(x)=3x^2-2ax+75\\)"
+                "\\(k_v(x)=x^2-ax+64\\)",
+                "\\(k_v(x)=x^2-ax+64+\\frac{100}{x}\\)",
+                "\\(k_v(x)=x^3-ax^2+64x\\)",
+                "\\(k_v(x)=3x^2-2ax+64\\)"
             ],
             "fehler": [
                 "Fixkosten mit durch \\(x\\) geteilt: Stückkosten statt variabler Stückkosten",
@@ -15,12 +15,12 @@
             ]
         },
         {
-            "frage": "Für \\(k_v(x)=x^2-ax+75\\) mit \\(a>0\\): Wo liegt das Betriebsminimum?",
+            "frage": "Für \\(k_v(x)=x^2-ax+64\\) mit \\(a>0\\): Wo liegt das Betriebsminimum?",
             "antworten": [
                 "\\(x_{BM}=\\frac{a}{2}\\)",
                 "\\(x_{BM}=a\\)",
                 "\\(x_{BM}=2a\\)",
-                "\\(x_{BM}=75-\\frac{a^2}{4}\\)"
+                "\\(x_{BM}=64-\\frac{a^2}{4}\\)"
             ],
             "fehler": [
                 "Faktor 2 aus der Ableitung \\(2x\\) vergessen",
@@ -40,34 +40,75 @@
                 "Durch 2 geteilt statt mit 2 multipliziert",
                 "Menge und Parameter gleichgesetzt",
                 "Menge quadriert"
+            ],
+            "vorlage": {
+                "frage": "Das Betriebsminimum liegt bei \\(x_{BM}=\\frac{a}{2}\\). Für welches \\(a\\) liegt es bei [[m]] ME?",
+                "antworten": ["\\(a=[[r]]\\)","\\(a=[[f1]]\\)","\\(a=[[f2]]\\)","\\(a=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "2*m", "f1": "m/2", "f2": "m", "f3": "m*m"},
+            "varianten": [
+                {"m": "6", "r": "12", "f1": "3", "f2": "6", "f3": "36"},
+                {"m": "4", "r": "8", "f1": "2", "f2": "4", "f3": "16"},
+                {"m": "5", "r": "10", "f1": "2{,}5", "f2": "5", "f3": "25"},
+                {"m": "8", "r": "16", "f1": "4", "f2": "8", "f3": "64"},
+                {"m": "7", "r": "14", "f1": "3{,}5", "f2": "7", "f3": "49"},
+                {"m": "10", "r": "20", "f1": "5", "f2": "10", "f3": "100"}
             ]
         },
         {
-            "frage": "Für welche \\(a>0\\) gilt \\(75-\\frac{a^2}{4}<50\\)?",
+            "frage": "Für welche \\(a>0\\) gilt \\(64-\\frac{a^2}{4}<48\\)?",
             "antworten": [
-                "\\(a>10\\)",
-                "\\(a<10\\)",
-                "\\(a>5\\)",
-                "\\(a>100\\)"
+                "\\(a>8\\)",
+                "\\(a<8\\)",
+                "\\(a>4\\)",
+                "\\(a>64\\)"
             ],
             "fehler": [
                 "Beim Multiplizieren mit einer negativen Zahl das Ungleichheitszeichen nicht umgedreht",
                 "Faktor 4 falsch verrechnet",
                 "Wurzel nicht gezogen"
+            ],
+            "vorlage": {
+                "frage": "Für welche \\(a>0\\) gilt \\([[c]]-\\frac{a^2}{4}<[[p]]\\)?",
+                "antworten": ["\\(a>[[r]]\\)","\\(a<[[r]]\\)","\\(a>[[f2]]\\)","\\(a>[[f3]]\\)"]
+            },
+            "rechnung": {"p": "c-r*r/4", "f2": "r/2", "f3": "r*r"},
+            "varianten": [
+                {"c": "64", "r": "8", "p": "48", "f2": "4", "f3": "64"},
+                {"c": "60", "r": "6", "p": "51", "f2": "3", "f3": "36"},
+                {"c": "80", "r": "10", "p": "55", "f2": "5", "f3": "100"},
+                {"c": "50", "r": "4", "p": "46", "f2": "2", "f3": "16"},
+                {"c": "90", "r": "14", "p": "41", "f2": "7", "f3": "196"},
+                {"c": "70", "r": "12", "p": "34", "f2": "6", "f3": "144"}
             ]
         },
         {
-            "frage": "Für welches \\(a>0\\) beträgt die kurzfristige Preisuntergrenze \\(KPU=75-\\frac{a^2}{4}\\) genau 59 GE/ME?",
+            "frage": "Für welches \\(a>0\\) beträgt die kurzfristige Preisuntergrenze \\(KPU=64-\\frac{a^2}{4}\\) genau 55 GE/ME?",
             "antworten": [
-                "\\(a=8\\)",
-                "\\(a=4\\)",
-                "\\(a=16\\)",
-                "\\(a=64\\)"
+                "\\(a=6\\)",
+                "\\(a=3\\)",
+                "\\(a=9\\)",
+                "\\(a=36\\)"
             ],
             "fehler": [
-                "Mit 4 nicht multipliziert, nur Wurzel aus 16 gezogen",
+                "Mit 4 nicht multipliziert, nur Wurzel aus 9 gezogen",
                 "Wurzel nicht gezogen und Faktor 4 vergessen",
                 "Wurzel nicht gezogen"
+            ],
+            "vorlage": {
+                "frage": "Für welches \\(a>0\\) beträgt die kurzfristige Preisuntergrenze \\(KPU=[[c]]-\\frac{a^2}{4}\\) genau [[p]] GE/ME?",
+                "antworten": ["\\(a=[[r]]\\)","\\(a=[[f1]]\\)","\\(a=[[f2]]\\)","\\(a=[[f3]]\\)"],
+                "fehler": ["Mit 4 nicht multipliziert, nur Wurzel aus [[f2]] gezogen","Wurzel nicht gezogen und Faktor 4 vergessen","Wurzel nicht gezogen"]
+            },
+            "rechnung": {"p": "c-r*r/4", "f1": "r/2", "f2": "r*r/4", "f3": "r*r"},
+            "varianten": [
+                {"c": "64", "r": "6", "p": "55", "f1": "3", "f2": "9", "f3": "36"},
+                {"c": "84", "r": "8", "p": "68", "f1": "4", "f2": "16", "f3": "64"},
+                {"c": "80", "r": "10", "p": "55", "f1": "5", "f2": "25", "f3": "100"},
+                {"c": "90", "r": "12", "p": "54", "f1": "6", "f2": "36", "f3": "144"},
+                {"c": "70", "r": "8", "p": "54", "f1": "4", "f2": "16", "f3": "64"},
+                {"c": "100", "r": "14", "p": "51", "f1": "7", "f2": "49", "f3": "196"},
+                {"c": "60", "r": "10", "p": "35", "f1": "5", "f2": "25", "f3": "100"}
             ]
         },
         {
@@ -85,12 +126,12 @@
             ]
         },
         {
-            "frage": "Eine Kostenfunktion \\(K_a\\) hat die Stückkostenfunktion \\(k_a\\). Welche Gleichung liefert den Parameter \\(a\\), wenn das Betriebsoptimum bei 8 ME liegen soll?",
+            "frage": "Eine Kostenfunktion \\(K_a\\) hat die Stückkostenfunktion \\(k_a\\). Welche Gleichung liefert den Parameter \\(a\\), wenn das Betriebsoptimum bei 5 ME liegen soll?",
             "antworten": [
-                "\\(k_a'(8)=0\\)",
-                "\\(k_a(8)=0\\)",
-                "\\(k_v'(8)=0\\)",
-                "\\(K_a'(8)=0\\)"
+                "\\(k_a'(5)=0\\)",
+                "\\(k_a(5)=0\\)",
+                "\\(k_v'(5)=0\\)",
+                "\\(K_a'(5)=0\\)"
             ],
             "fehler": [
                 "Minimalstelle mit Nullstelle der Stückkosten verwechselt",
@@ -99,7 +140,7 @@
             ]
         },
         {
-            "frage": "Was wird beim Ableiten von \\(k_a(x)=x^2-ax+75+\\frac{128}{x}\\) nach \\(x\\) aus \\(-ax\\)?",
+            "frage": "Was wird beim Ableiten von \\(k_a(x)=x^2-ax+64+\\frac{100}{x}\\) nach \\(x\\) aus \\(-ax\\)?",
             "antworten": [
                 "\\(-a\\)",
                 "\\(-x\\)",

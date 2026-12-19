@@ -20,7 +20,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚Eine Person putzt regelmäßig die Zähne.‘ Was bedeutet \(P(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): ‚An einem Tag regnet es.‘ Was bedeutet \(P(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für regelmäßiges Zähneputzen</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es regnet</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ereignis ‚regelmäßiges Zähneputzen‘</p>]]></text>
+      <text><![CDATA[<p>Ereignis ‚Es regnet‘</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ereignis A und seine Wahrscheinlichkeit nicht unterschieden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für nicht regelmäßiges Zähneputzen</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es nicht regnet</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ereignis durch sein Gegenereignis ersetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit, dass alle Personen regelmäßig putzen</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es an jedem Tag regnet</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelauswahl fälschlich als Aussage über alle Personen gelesen</p>]]></text>
+        <text><![CDATA[<p>Einzelnen Tag fälschlich als Aussage über alle Tage gelesen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚Eine Person putzt regelmäßig die Zähne.‘ Was bedeutet \(P(\overline{A})\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): ‚An einem Tag regnet es.‘ Was bedeutet \(P(\overline{A})\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für nicht regelmäßiges Zähneputzen</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es nicht regnet</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für regelmäßiges Zähneputzen</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es regnet</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Komplementzeichen ignoriert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Ereignis ‚nicht regelmäßiges Zähneputzen‘</p>]]></text>
+      <text><![CDATA[<p>Ereignis ‚Es regnet nicht‘</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenereignis und seine Wahrscheinlichkeit nicht unterschieden</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit, dass keine Person regelmäßig putzt</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit, dass es an keinem Tag regnet</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einzelauswahl fälschlich als Aussage über alle Personen gelesen</p>]]></text>
+        <text><![CDATA[<p>Einzelnen Tag fälschlich als Aussage über alle Tage gelesen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚regelmäßiges Zähneputzen‘ und \(B\): ‚gesunde Zähne‘. Was bedeutet \(P(A\cap B)\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Was bedeutet \(P(A\cap B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,25 +150,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für regelmäßiges Putzen und gesunde Zähne</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für Regen und einen pünktlichen Bus</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für regelmäßiges Putzen oder gesunde Zähne</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für Regen oder einen pünktlichen Bus</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Schnittmenge als Oder-Verknüpfung gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für regelmäßiges Putzen ohne gesunde Zähne</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für Regen und einen unpünktlichen Bus</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenereignis von B ergänzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für keine der beiden Eigenschaften</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für keines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Schnittmenge der beiden Gegenereignisse gewählt</p>]]></text>
       </feedback>
@@ -179,7 +179,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es sei \(A\): ‚regelmäßiges Zähneputzen‘ und \(B\): ‚gesunde Zähne‘. Was bedeutet \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Was bedeutet \(P(A\cup B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -203,25 +203,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für mindestens eine der Eigenschaften</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für mindestens eines der Ereignisse</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für regelmäßiges Putzen und gesunde Zähne</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für Regen und einen pünktlichen Bus</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vereinigung als Schnittmenge gelesen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für genau eine der beiden Eigenschaften</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für genau eines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gemeinsames Eintreten fälschlich ausgeschlossen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Wahrscheinlichkeit für keine der beiden Eigenschaften</p>]]></text>
+      <text><![CDATA[<p>Wahrscheinlichkeit für keines der beiden Ereignisse</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenereignis der Vereinigung gewählt</p>]]></text>
       </feedback>
@@ -232,7 +232,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>A: regelmäßiges Zähneputzen, B: gesunde Zähne. Welche Schreibweise passt zu „nicht regelmäßig putzen und gesunde Zähne haben“?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet nicht und der Bus ist pünktlich“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__02-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>A: regelmäßiges Zähneputzen, B: gesunde Zähne. Welche Schreibweise passt zu „regelmäßig putzen oder keine gesunden Zähne haben“?</p>]]></text>
+      <text><![CDATA[<p>Es sei \(A\): ‚Es regnet‘ und \(B\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet oder der Bus ist nicht pünktlich“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

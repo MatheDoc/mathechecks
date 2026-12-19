@@ -3,22 +3,76 @@
         {
             "frage": "Es ist \\(\\mu=7{,}5\\). Welche reelle absolute Umgebung beschreibt „Abweichung höchstens 2“?",
             "antworten": ["\\(5{,}5\\leq X\\leq9{,}5\\)","\\(5\\leq X\\leq10\\)","\\(2\\leq X\\leq7{,}5\\)","\\(7{,}5\\leq X\\leq9{,}5\\)"],
-            "fehler": ["Grenzen bereits nach außen gerundet","Abweichung 2 als untere Grenze verwendet","Nur die obere Hälfte der Umgebung betrachtet"]
+            "fehler": ["Grenzen bereits nach außen gerundet","Abweichung 2 als untere Grenze verwendet","Nur die obere Hälfte der Umgebung betrachtet"],
+            "vorlage": {
+                "frage": "Es ist \\(\\mu=[[mu]]\\). Welche reelle absolute Umgebung beschreibt „Abweichung höchstens [[d]]“?",
+                "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[fa]]\\leq X\\leq[[fb]]\\)","\\([[d]]\\leq X\\leq[[mu]]\\)","\\([[mu]]\\leq X\\leq[[b]]\\)"],
+                "fehler": ["Grenzen bereits nach außen gerundet","Abweichung [[d]] als untere Grenze verwendet","Nur die obere Hälfte der Umgebung betrachtet"]
+            },
+            "rechnung": {"a": "mu-d", "b": "mu+d", "fa": "floor(mu-d)", "fb": "ceil(mu+d)"},
+            "varianten": [
+                {"mu": "7{,}5", "d": "2", "a": "5{,}5", "b": "9{,}5", "fa": "5", "fb": "10"},
+                {"mu": "12{,}5", "d": "3", "a": "9{,}5", "b": "15{,}5", "fa": "9", "fb": "16"},
+                {"mu": "4{,}5", "d": "2", "a": "2{,}5", "b": "6{,}5", "fa": "2", "fb": "7"},
+                {"mu": "10{,}5", "d": "4", "a": "6{,}5", "b": "14{,}5", "fa": "6", "fb": "15"},
+                {"mu": "8{,}5", "d": "3", "a": "5{,}5", "b": "11{,}5", "fa": "5", "fb": "12"},
+                {"mu": "15{,}5", "d": "2", "a": "13{,}5", "b": "17{,}5", "fa": "13", "fb": "18"}
+            ]
         },
         {
             "frage": "Es ist \\(\\mu=8{,}2\\). Welche ganzzahlige Umgebung gehört zur absoluten Abweichung höchstens \\(1{,}5\\)?",
             "antworten": ["\\(7\\leq X\\leq9\\)","\\(6\\leq X\\leq10\\)","\\(7\\leq X\\leq10\\)","\\(6\\leq X\\leq9\\)"],
-            "fehler": ["Beide reellen Grenzen nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
+            "fehler": ["Beide reellen Grenzen nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
+            "vorlage": {
+                "frage": "Es ist \\(\\mu=[[mu]]\\). Welche ganzzahlige Umgebung gehört zur absoluten Abweichung höchstens \\([[d]]\\)?",
+                "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"]
+            },
+            "rechnung": {"a": "ceil(mu-d)", "b": "floor(mu+d)", "am": "ceil(mu-d)-1", "bp": "floor(mu+d)+1"},
+            "varianten": [
+                {"mu": "8{,}2", "d": "1{,}5", "a": "7", "b": "9", "am": "6", "bp": "10"},
+                {"mu": "12{,}4", "d": "2{,}5", "a": "10", "b": "14", "am": "9", "bp": "15"},
+                {"mu": "5{,}6", "d": "1{,}5", "a": "5", "b": "7", "am": "4", "bp": "8"},
+                {"mu": "20{,}3", "d": "2{,}5", "a": "18", "b": "22", "am": "17", "bp": "23"},
+                {"mu": "9{,}7", "d": "2{,}5", "a": "8", "b": "12", "am": "7", "bp": "13"},
+                {"mu": "14{,}6", "d": "3{,}5", "a": "12", "b": "18", "am": "11", "bp": "19"}
+            ]
         },
         {
             "frage": "Es ist \\(\\mu=7{,}5\\). Wie groß ist der Radius einer relativen \\(10\\,\\%\\)-Umgebung?",
             "antworten": ["\\(0{,}75\\)","\\(0{,}10\\)","\\(7{,}5\\)","\\(75\\)"],
-            "fehler": ["Prozentsatz ohne Multiplikation mit \\(\\mu\\) übernommen","Erwartungswert statt Anteil gewählt","Prozentangabe ohne Division durch 100 multipliziert"]
+            "fehler": ["Prozentsatz ohne Multiplikation mit \\(\\mu\\) übernommen","Erwartungswert statt Anteil gewählt","Prozentangabe ohne Division durch 100 multipliziert"],
+            "vorlage": {
+                "frage": "Es ist \\(\\mu=[[mu]]\\). Wie groß ist der Radius einer relativen \\([[pr]]\\,\\%\\)-Umgebung?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[mu]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "mu*pr/100", "f1": "pr/100", "f3": "mu*pr"},
+            "varianten": [
+                {"mu": "7{,}5", "pr": "10", "r": "0{,}75", "f1": "0{,}10", "f3": "75"},
+                {"mu": "12", "pr": "20", "r": "2{,}4", "f1": "0{,}20", "f3": "240"},
+                {"mu": "40", "pr": "5", "r": "2", "f1": "0{,}05", "f3": "200"},
+                {"mu": "8", "pr": "25", "r": "2", "f1": "0{,}25", "f3": "200"},
+                {"mu": "15", "pr": "10", "r": "1{,}5", "f1": "0{,}10", "f3": "150"},
+                {"mu": "30", "pr": "20", "r": "6", "f1": "0{,}20", "f3": "600"}
+            ]
         },
         {
             "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen bei \\(\\mu=7{,}5\\) und höchstens \\(10\\,\\%\\) Abweichung?",
             "antworten": ["\\(7\\leq X\\leq8\\)","\\(6\\leq X\\leq9\\)","\\(7\\leq X\\leq9\\)","\\(6\\leq X\\leq8\\)"],
-            "fehler": ["Reelle Grenzen 6,75 und 8,25 nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
+            "fehler": ["Reelle Grenzen 6,75 und 8,25 nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
+            "vorlage": {
+                "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen bei \\(\\mu=[[mu]]\\) und höchstens \\([[pr]]\\,\\%\\) Abweichung?",
+                "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"],
+                "fehler": ["Reelle Grenzen [[ra]] und [[rb]] nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
+            },
+            "rechnung": {"a": "ceil(mu*(1-pr/100))", "b": "floor(mu*(1+pr/100))", "am": "ceil(mu*(1-pr/100))-1", "bp": "floor(mu*(1+pr/100))+1", "ra": "mu*(1-pr/100)", "rb": "mu*(1+pr/100)"},
+            "varianten": [
+                {"mu": "7{,}5", "pr": "10", "a": "7", "b": "8", "am": "6", "bp": "9", "ra": "6,75", "rb": "8,25"},
+                {"mu": "12", "pr": "20", "a": "10", "b": "14", "am": "9", "bp": "15", "ra": "9,6", "rb": "14,4"},
+                {"mu": "15", "pr": "10", "a": "14", "b": "16", "am": "13", "bp": "17", "ra": "13,5", "rb": "16,5"},
+                {"mu": "22", "pr": "10", "a": "20", "b": "24", "am": "19", "bp": "25", "ra": "19,8", "rb": "24,2"},
+                {"mu": "8", "pr": "20", "a": "7", "b": "9", "am": "6", "bp": "10", "ra": "6,4", "rb": "9,6"},
+                {"mu": "25", "pr": "10", "a": "23", "b": "27", "am": "22", "bp": "28", "ra": "22,5", "rb": "27,5"}
+            ]
         },
         {
             "frage": "Welche Faktoren begrenzen eine relative \\(r\\)-Umgebung von \\(\\mu\\)?",
@@ -28,27 +82,92 @@
         {
             "frage": "Es ist \\(\\mu=10\\) und \\(\\sigma=2\\). Welche Grenzen hat die \\(2\\sigma\\)-Umgebung?",
             "antworten": ["\\(6\\leq X\\leq14\\)","\\(8\\leq X\\leq12\\)","\\(4\\leq X\\leq16\\)","\\(2\\leq X\\leq20\\)"],
-            "fehler": ["Nur eine Standardabweichung verwendet","Drei statt zwei Standardabweichungen verwendet","Faktoren und Kennzahlen als Grenzen verwendet"]
+            "fehler": ["Nur eine Standardabweichung verwendet","Drei statt zwei Standardabweichungen verwendet","Faktoren und Kennzahlen als Grenzen verwendet"],
+            "vorlage": {
+                "frage": "Es ist \\(\\mu=[[mu]]\\) und \\(\\sigma=[[sigma]]\\). Welche Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+                "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[a1]]\\leq X\\leq[[b1]]\\)","\\([[a3]]\\leq X\\leq[[b3]]\\)","\\(2\\leq X\\leq[[m2]]\\)"]
+            },
+            "rechnung": {"a": "mu-2*sigma", "b": "mu+2*sigma", "a1": "mu-sigma", "b1": "mu+sigma", "a3": "mu-3*sigma", "b3": "mu+3*sigma", "m2": "2*mu"},
+            "varianten": [
+                {"mu": "10", "sigma": "2", "a": "6", "b": "14", "a1": "8", "b1": "12", "a3": "4", "b3": "16", "m2": "20"},
+                {"mu": "20", "sigma": "3", "a": "14", "b": "26", "a1": "17", "b1": "23", "a3": "11", "b3": "29", "m2": "40"},
+                {"mu": "15", "sigma": "4", "a": "7", "b": "23", "a1": "11", "b1": "19", "a3": "3", "b3": "27", "m2": "30"},
+                {"mu": "30", "sigma": "5", "a": "20", "b": "40", "a1": "25", "b1": "35", "a3": "15", "b3": "45", "m2": "60"},
+                {"mu": "12", "sigma": "3", "a": "6", "b": "18", "a1": "9", "b1": "15", "a3": "3", "b3": "21", "m2": "24"},
+                {"mu": "25", "sigma": "4", "a": "17", "b": "33", "a1": "21", "b1": "29", "a3": "13", "b3": "37", "m2": "50"}
+            ]
         },
         {
             "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen aus \\(2{,}92\\leq X\\leq12{,}08\\)?",
             "antworten": ["\\(3\\leq X\\leq12\\)","\\(2\\leq X\\leq13\\)","\\(3\\leq X\\leq13\\)","\\(2\\leq X\\leq12\\)"],
-            "fehler": ["Beide Grenzen nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
+            "fehler": ["Beide Grenzen nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
+            "vorlage": {
+                "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen aus \\([[x]]\\leq X\\leq[[y]]\\)?",
+                "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"]
+            },
+            "rechnung": {"a": "ceil(x)", "b": "floor(y)", "am": "floor(x)", "bp": "ceil(y)"},
+            "varianten": [
+                {"x": "2{,}92", "y": "12{,}08", "a": "3", "b": "12", "am": "2", "bp": "13"},
+                {"x": "4{,}37", "y": "15{,}63", "a": "5", "b": "15", "am": "4", "bp": "16"},
+                {"x": "7{,}4", "y": "18{,}6", "a": "8", "b": "18", "am": "7", "bp": "19"},
+                {"x": "1{,}25", "y": "8{,}75", "a": "2", "b": "8", "am": "1", "bp": "9"},
+                {"x": "10{,}62", "y": "21{,}38", "a": "11", "b": "21", "am": "10", "bp": "22"},
+                {"x": "5{,}81", "y": "14{,}19", "a": "6", "b": "14", "am": "5", "bp": "15"}
+            ]
         },
         {
             "frage": "Es ist \\(\\mu=12{,}5\\) und \\(\\sigma=1{,}5\\). Welche ganzzahligen Grenzen hat die \\(2\\sigma\\)-Umgebung?",
             "antworten": ["\\(10\\leq X\\leq15\\)","\\(9\\leq X\\leq16\\)","\\(10\\leq X\\leq16\\)","\\(9\\leq X\\leq15\\)"],
-            "fehler": ["Reelle Grenzen 9,5 und 15,5 nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
+            "fehler": ["Reelle Grenzen 9,5 und 15,5 nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"],
+            "vorlage": {
+                "frage": "Es ist \\(\\mu=[[mu]]\\) und \\(\\sigma=[[sigma]]\\). Welche ganzzahligen Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+                "antworten": ["\\([[a]]\\leq X\\leq[[b]]\\)","\\([[am]]\\leq X\\leq[[bp]]\\)","\\([[a]]\\leq X\\leq[[bp]]\\)","\\([[am]]\\leq X\\leq[[b]]\\)"],
+                "fehler": ["Reelle Grenzen [[ra]] und [[rb]] nach außen gerundet","Obere Grenze nach außen gerundet","Untere Grenze nach außen gerundet"]
+            },
+            "rechnung": {"a": "ceil(mu-2*sigma)", "b": "floor(mu+2*sigma)", "am": "ceil(mu-2*sigma)-1", "bp": "floor(mu+2*sigma)+1", "ra": "mu-2*sigma", "rb": "mu+2*sigma"},
+            "varianten": [
+                {"mu": "12{,}5", "sigma": "1{,}5", "a": "10", "b": "15", "am": "9", "bp": "16", "ra": "9,5", "rb": "15,5"},
+                {"mu": "20{,}4", "sigma": "2{,}5", "a": "16", "b": "25", "am": "15", "bp": "26", "ra": "15,4", "rb": "25,4"},
+                {"mu": "8{,}5", "sigma": "1{,}5", "a": "6", "b": "11", "am": "5", "bp": "12", "ra": "5,5", "rb": "11,5"},
+                {"mu": "16{,}2", "sigma": "3{,}5", "a": "10", "b": "23", "am": "9", "bp": "24", "ra": "9,2", "rb": "23,2"},
+                {"mu": "30{,}5", "sigma": "4{,}5", "a": "22", "b": "39", "am": "21", "bp": "40", "ra": "21,5", "rb": "39,5"},
+                {"mu": "11{,}8", "sigma": "2{,}5", "a": "7", "b": "16", "am": "6", "bp": "17", "ra": "6,8", "rb": "16,8"}
+            ]
         },
         {
             "frage": "Es ist \\(\\mu=10\\). Welche ganzzahligen Werte gehören zu „um mindestens 3 vom Erwartungswert abweichen“?",
             "antworten": ["\\(X\\leq7\\) oder \\(X\\geq13\\)","\\(7\\leq X\\leq13\\)","\\(X\\leq6\\) oder \\(X\\geq14\\)","\\(X\\geq13\\)"],
-            "fehler": ["innerhalb statt außerhalb der Grenzen","Grenzen fälschlich ausgeschlossen","nur eine Seite betrachtet"]
+            "fehler": ["innerhalb statt außerhalb der Grenzen","Grenzen fälschlich ausgeschlossen","nur eine Seite betrachtet"],
+            "vorlage": {
+                "frage": "Es ist \\(\\mu=[[mu]]\\). Welche ganzzahligen Werte gehören zu „um mindestens [[d]] vom Erwartungswert abweichen“?",
+                "antworten": ["\\(X\\leq[[a]]\\) oder \\(X\\geq[[b]]\\)","\\([[a]]\\leq X\\leq[[b]]\\)","\\(X\\leq[[am]]\\) oder \\(X\\geq[[bp]]\\)","\\(X\\geq[[b]]\\)"]
+            },
+            "rechnung": {"a": "mu-d", "b": "mu+d", "am": "mu-d-1", "bp": "mu+d+1"},
+            "varianten": [
+                {"mu": "10", "d": "3", "a": "7", "b": "13", "am": "6", "bp": "14"},
+                {"mu": "20", "d": "4", "a": "16", "b": "24", "am": "15", "bp": "25"},
+                {"mu": "15", "d": "2", "a": "13", "b": "17", "am": "12", "bp": "18"},
+                {"mu": "12", "d": "5", "a": "7", "b": "17", "am": "6", "bp": "18"},
+                {"mu": "25", "d": "6", "a": "19", "b": "31", "am": "18", "bp": "32"},
+                {"mu": "8", "d": "3", "a": "5", "b": "11", "am": "4", "bp": "12"}
+            ]
         },
         {
             "frage": "Welches Ereignis ist das Gegenereignis zu \\(|X-\\mu|\\leq4\\)?",
             "antworten": ["\\(|X-\\mu|>4\\)","\\(|X-\\mu|\\geq4\\)","\\(|X-\\mu|<4\\)","\\(|X-\\mu|=4\\)"],
-            "fehler": ["Randwerte 4 fälschlich beiden Ereignissen zugeordnet","Inneres Ereignis nur streng formuliert","Nur die Randwerte statt des gesamten Gegenereignisses gewählt"]
+            "fehler": ["Randwerte 4 fälschlich beiden Ereignissen zugeordnet","Inneres Ereignis nur streng formuliert","Nur die Randwerte statt des gesamten Gegenereignisses gewählt"],
+            "vorlage": {
+                "frage": "Welches Ereignis ist das Gegenereignis zu \\(|X-\\mu|\\leq[[d]]\\)?",
+                "antworten": ["\\(|X-\\mu|>[[d]]\\)","\\(|X-\\mu|\\geq[[d]]\\)","\\(|X-\\mu|<[[d]]\\)","\\(|X-\\mu|=[[d]]\\)"],
+                "fehler": ["Randwerte [[d]] fälschlich beiden Ereignissen zugeordnet","Inneres Ereignis nur streng formuliert","Nur die Randwerte statt des gesamten Gegenereignisses gewählt"]
+            },
+            "varianten": [
+                {"d": "4"},
+                {"d": "3"},
+                {"d": "5"},
+                {"d": "2"},
+                {"d": "6"}
+            ]
         }
     ]
 }

@@ -8,42 +8,148 @@
         {
             "frage": "In einer Urne liegen 1 rote, 2 blaue, 3 gelbe und 4 grüne Kugeln. Wie viele Kugeln liegen insgesamt darin?",
             "antworten": ["\\(10\\)", "\\(4\\)", "\\(9\\)", "\\(24\\)"],
-            "fehler": ["Anzahl der Farben statt Anzahl der Kugeln gewählt", "Eine rote Kugel beim Addieren ausgelassen", "Absolute Häufigkeiten multipliziert"]
+            "fehler": ["Anzahl der Farben statt Anzahl der Kugeln gewählt", "Eine rote Kugel beim Addieren ausgelassen", "Absolute Häufigkeiten multipliziert"],
+            "vorlage": {
+                "frage": "In einer Urne liegen 1 rote, [[b]] blaue, [[c]] gelbe und [[d]] grüne Kugeln. Wie viele Kugeln liegen insgesamt darin?",
+                "antworten": ["\\([[r]]\\)","\\(4\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "1+b+c+d", "f2": "b+c+d", "f3": "b*c*d"},
+            "varianten": [
+                {"b": "2", "c": "3", "d": "4", "r": "10", "f2": "9", "f3": "24"},
+                {"b": "2", "c": "5", "d": "4", "r": "12", "f2": "11", "f3": "40"},
+                {"b": "3", "c": "5", "d": "6", "r": "15", "f2": "14", "f3": "90"},
+                {"b": "4", "c": "2", "d": "8", "r": "15", "f2": "14", "f3": "64"},
+                {"b": "3", "c": "2", "d": "6", "r": "12", "f2": "11", "f3": "36"},
+                {"b": "5", "c": "2", "d": "7", "r": "15", "f2": "14", "f3": "70"}
+            ]
         },
         {
             "frage": "In einer Urne liegen insgesamt 10 Kugeln, davon 1 rote. Wie groß ist die Wahrscheinlichkeit für Rot?",
             "antworten": ["\\(0{,}1\\)", "\\(1\\)", "\\(0{,}9\\)", "\\(10\\)"],
-            "fehler": ["Absolute Häufigkeit als Wahrscheinlichkeit übernommen", "Gegenwahrscheinlichkeit berechnet", "Gesamtzahl durch Trefferzahl geteilt"]
+            "fehler": ["Absolute Häufigkeit als Wahrscheinlichkeit übernommen", "Gegenwahrscheinlichkeit berechnet", "Gesamtzahl durch Trefferzahl geteilt"],
+            "vorlage": {
+                "frage": "In einer Urne liegen insgesamt [[N]] Kugeln, davon 1 rote. Wie groß ist die Wahrscheinlichkeit für Rot?",
+                "antworten": ["\\([[r]]\\)","\\(1\\)","\\([[f2]]\\)","\\([[N]]\\)"]
+            },
+            "rechnung": {"r": "1/N", "f2": "1-1/N"},
+            "varianten": [
+                {"N": "10", "r": "0{,}1", "f2": "0{,}9"},
+                {"N": "20", "r": "0{,}05", "f2": "0{,}95"},
+                {"N": "5", "r": "0{,}2", "f2": "0{,}8"},
+                {"N": "4", "r": "0{,}25", "f2": "0{,}75"},
+                {"N": "25", "r": "0{,}04", "f2": "0{,}96"},
+                {"N": "50", "r": "0{,}02", "f2": "0{,}98"}
+            ]
         },
         {
             "frage": "In einer Urne liegen insgesamt 10 Kugeln, davon 2 blaue. Wie groß ist die Wahrscheinlichkeit für Blau?",
             "antworten": ["\\(0{,}2\\)", "\\(2\\)", "\\(0{,}8\\)", "\\(5\\)"],
-            "fehler": ["Absolute Häufigkeit als Wahrscheinlichkeit übernommen", "Gegenwahrscheinlichkeit berechnet", "Zähler und Nenner vertauscht"]
+            "fehler": ["Absolute Häufigkeit als Wahrscheinlichkeit übernommen", "Gegenwahrscheinlichkeit berechnet", "Zähler und Nenner vertauscht"],
+            "vorlage": {
+                "frage": "In einer Urne liegen insgesamt [[N]] Kugeln, davon [[b]] blaue. Wie groß ist die Wahrscheinlichkeit für Blau?",
+                "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "b/N", "f2": "1-b/N", "f3": "N/b"},
+            "varianten": [
+                {"N": "10", "b": "2", "r": "0{,}2", "f2": "0{,}8", "f3": "5"},
+                {"N": "20", "b": "4", "r": "0{,}2", "f2": "0{,}8", "f3": "5"},
+                {"N": "10", "b": "4", "r": "0{,}4", "f2": "0{,}6", "f3": "2{,}5"},
+                {"N": "20", "b": "5", "r": "0{,}25", "f2": "0{,}75", "f3": "4"},
+                {"N": "50", "b": "10", "r": "0{,}2", "f2": "0{,}8", "f3": "5"},
+                {"N": "8", "b": "2", "r": "0{,}25", "f2": "0{,}75", "f3": "4"}
+            ]
         },
         {
             "frage": "Von 10 Kugeln sind 2 blau und 3 gelb. Wie groß ist die Wahrscheinlichkeit für Blau oder Gelb?",
             "antworten": ["\\(0{,}5\\)", "\\(0{,}6\\)", "\\(0{,}06\\)", "\\(5\\)"],
-            "fehler": ["Absolute Häufigkeiten multipliziert und durch 10 geteilt", "Einzelwahrscheinlichkeiten multipliziert", "Günstige Anzahl ohne Division als Wahrscheinlichkeit verwendet"]
+            "fehler": ["Absolute Häufigkeiten multipliziert und durch 10 geteilt", "Einzelwahrscheinlichkeiten multipliziert", "Günstige Anzahl ohne Division als Wahrscheinlichkeit verwendet"],
+            "vorlage": {
+                "frage": "Von [[N]] Kugeln sind [[b]] blau und [[g]] gelb. Wie groß ist die Wahrscheinlichkeit für Blau oder Gelb?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Absolute Häufigkeiten multipliziert und durch [[N]] geteilt","Einzelwahrscheinlichkeiten multipliziert","Günstige Anzahl ohne Division als Wahrscheinlichkeit verwendet"]
+            },
+            "rechnung": {"r": "(b+g)/N", "f1": "b*g/N", "f2": "b*g/N/N", "f3": "b+g"},
+            "varianten": [
+                {"N": "10", "b": "2", "g": "3", "r": "0{,}5", "f1": "0{,}6", "f2": "0{,}06", "f3": "5"},
+                {"N": "10", "b": "1", "g": "4", "r": "0{,}5", "f1": "0{,}4", "f2": "0{,}04", "f3": "5"},
+                {"N": "20", "b": "4", "g": "6", "r": "0{,}5", "f1": "1{,}2", "f2": "0{,}06", "f3": "10"},
+                {"N": "10", "b": "3", "g": "4", "r": "0{,}7", "f1": "1{,}2", "f2": "0{,}12", "f3": "7"},
+                {"N": "20", "b": "5", "g": "3", "r": "0{,}4", "f1": "0{,}75", "f2": "0{,}0375", "f3": "8"},
+                {"N": "10", "b": "2", "g": "6", "r": "0{,}8", "f1": "1{,}2", "f2": "0{,}12", "f3": "8"}
+            ]
         },
         {
             "frage": "Von 10 Kugeln sind 4 grün. Wie groß ist die Wahrscheinlichkeit für ‚nicht grün‘?",
             "antworten": ["\\(0{,}6\\)", "\\(0{,}4\\)", "\\(0{,}04\\)", "\\(6\\)"],
-            "fehler": ["Wahrscheinlichkeit für Grün statt Gegenereignis gewählt", "Absolute Häufigkeit durch 100 statt durch 10 geteilt", "Günstige Anzahl ohne Division als Wahrscheinlichkeit verwendet"]
+            "fehler": ["Wahrscheinlichkeit für Grün statt Gegenereignis gewählt", "Absolute Häufigkeit durch 100 statt durch 10 geteilt", "Günstige Anzahl ohne Division als Wahrscheinlichkeit verwendet"],
+            "vorlage": {
+                "frage": "Von [[N]] Kugeln sind [[g]] grün. Wie groß ist die Wahrscheinlichkeit für ‚nicht grün‘?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Wahrscheinlichkeit für Grün statt Gegenereignis gewählt","Absolute Häufigkeit durch [[N10]] statt durch [[N]] geteilt","Günstige Anzahl ohne Division als Wahrscheinlichkeit verwendet"]
+            },
+            "rechnung": {"r": "1-g/N", "f1": "g/N", "f2": "g/N/10", "f3": "N-g", "N10": "10*N"},
+            "varianten": [
+                {"N": "10", "g": "4", "r": "0{,}6", "f1": "0{,}4", "f2": "0{,}04", "f3": "6", "N10": "100"},
+                {"N": "10", "g": "3", "r": "0{,}7", "f1": "0{,}3", "f2": "0{,}03", "f3": "7", "N10": "100"},
+                {"N": "20", "g": "5", "r": "0{,}75", "f1": "0{,}25", "f2": "0{,}025", "f3": "15", "N10": "200"},
+                {"N": "10", "g": "1", "r": "0{,}9", "f1": "0{,}1", "f2": "0{,}01", "f3": "9", "N10": "100"},
+                {"N": "20", "g": "8", "r": "0{,}6", "f1": "0{,}4", "f2": "0{,}04", "f3": "12", "N10": "200"},
+                {"N": "5", "g": "2", "r": "0{,}6", "f1": "0{,}4", "f2": "0{,}04", "f3": "3", "N10": "50"}
+            ]
         },
         {
             "frage": "Von 10 Kugeln sind 1 rot und 2 blau. Wie groß ist die Wahrscheinlichkeit für ‚weder rot noch blau‘?",
             "antworten": ["\\(0{,}7\\)", "\\(0{,}3\\)", "\\(0{,}2\\)", "\\(0{,}8\\)"],
-            "fehler": ["Wahrscheinlichkeit für Rot oder Blau gewählt", "Wahrscheinlichkeit für Blau statt für das Gegenereignis berechnet", "Nur blaue Kugeln ausgeschlossen"]
+            "fehler": ["Wahrscheinlichkeit für Rot oder Blau gewählt", "Wahrscheinlichkeit für Blau statt für das Gegenereignis berechnet", "Nur blaue Kugeln ausgeschlossen"],
+            "vorlage": {
+                "frage": "Von [[N]] Kugeln sind [[a]] rot und [[b]] blau. Wie groß ist die Wahrscheinlichkeit für ‚weder rot noch blau‘?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "1-(a+b)/N", "f1": "(a+b)/N", "f2": "b/N", "f3": "1-b/N"},
+            "varianten": [
+                {"N": "10", "a": "1", "b": "2", "r": "0{,}7", "f1": "0{,}3", "f2": "0{,}2", "f3": "0{,}8"},
+                {"N": "10", "a": "1", "b": "3", "r": "0{,}6", "f1": "0{,}4", "f2": "0{,}3", "f3": "0{,}7"},
+                {"N": "20", "a": "2", "b": "4", "r": "0{,}7", "f1": "0{,}3", "f2": "0{,}2", "f3": "0{,}8"},
+                {"N": "20", "a": "3", "b": "5", "r": "0{,}6", "f1": "0{,}4", "f2": "0{,}25", "f3": "0{,}75"},
+                {"N": "20", "a": "1", "b": "3", "r": "0{,}8", "f1": "0{,}2", "f2": "0{,}15", "f3": "0{,}85"},
+                {"N": "10", "a": "3", "b": "1", "r": "0{,}6", "f1": "0{,}4", "f2": "0{,}1", "f3": "0{,}9"}
+            ]
         },
         {
             "frage": "Ein Ereignis tritt bei 8 von 40 Beobachtungen ein. Wie groß ist seine relative Häufigkeit?",
             "antworten": ["\\(0{,}2\\)", "\\(0{,}8\\)", "\\(5\\)", "\\(32\\)"],
-            "fehler": ["Absolute Häufigkeit als Dezimalzahl fehlinterpretiert", "Zähler und Nenner vertauscht", "Gegenhäufigkeit als absolute Anzahl angegeben"]
+            "fehler": ["Absolute Häufigkeit als Dezimalzahl fehlinterpretiert", "Zähler und Nenner vertauscht", "Gegenhäufigkeit als absolute Anzahl angegeben"],
+            "vorlage": {
+                "frage": "Ein Ereignis tritt bei [[k]] von [[n]] Beobachtungen ein. Wie groß ist seine relative Häufigkeit?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "k/n", "f1": "k/10", "f2": "n/k", "f3": "n-k"},
+            "varianten": [
+                {"k": "8", "n": "40", "r": "0{,}2", "f1": "0{,}8", "f2": "5", "f3": "32"},
+                {"k": "6", "n": "30", "r": "0{,}2", "f1": "0{,}6", "f2": "5", "f3": "24"},
+                {"k": "5", "n": "20", "r": "0{,}25", "f1": "0{,}5", "f2": "4", "f3": "15"},
+                {"k": "4", "n": "16", "r": "0{,}25", "f1": "0{,}4", "f2": "4", "f3": "12"},
+                {"k": "7", "n": "35", "r": "0{,}2", "f1": "0{,}7", "f2": "5", "f3": "28"},
+                {"k": "6", "n": "24", "r": "0{,}25", "f1": "0{,}6", "f2": "4", "f3": "18"}
+            ]
         },
         {
             "frage": "Ein Ereignis tritt bei 15 von 60 Beobachtungen ein. Wie groß ist seine relative Häufigkeit?",
             "antworten": ["\\(0{,}25\\)", "\\(0{,}4\\)", "\\(4\\)", "\\(0{,}75\\)"],
-            "fehler": ["Quotient falsch berechnet", "Zähler und Nenner vertauscht", "Gegenhäufigkeit berechnet"]
+            "fehler": ["Quotient falsch berechnet", "Zähler und Nenner vertauscht", "Gegenhäufigkeit berechnet"],
+            "vorlage": {
+                "frage": "Ein Ereignis tritt bei [[k]] von [[n]] Beobachtungen ein. Wie groß ist seine relative Häufigkeit?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "k/n", "f1": "n/k/10", "f2": "n/k", "f3": "1-k/n"},
+            "varianten": [
+                {"k": "15", "n": "60", "r": "0{,}25", "f1": "0{,}4", "f2": "4", "f3": "0{,}75"},
+                {"k": "10", "n": "50", "r": "0{,}2", "f1": "0{,}5", "f2": "5", "f3": "0{,}8"},
+                {"k": "20", "n": "80", "r": "0{,}25", "f1": "0{,}4", "f2": "4", "f3": "0{,}75"},
+                {"k": "12", "n": "60", "r": "0{,}2", "f1": "0{,}5", "f2": "5", "f3": "0{,}8"},
+                {"k": "9", "n": "45", "r": "0{,}2", "f1": "0{,}5", "f2": "5", "f3": "0{,}8"},
+                {"k": "25", "n": "100", "r": "0{,}25", "f1": "0{,}4", "f2": "4", "f3": "0{,}75"}
+            ]
         },
         {
             "frage": "Für die Wahrscheinlichkeit eines Ereignisses aus absoluten Häufigkeiten: Was gehört in den Nenner?",

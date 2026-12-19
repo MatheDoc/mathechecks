@@ -2,8 +2,24 @@
     "fragen": [
         {
             "frage": "Gegeben ist \\(f(x)=2x+1\\). Wie groß ist \\(f(3)\\)?",
-            "antworten": ["\\(7\\)", "\\(6\\)", "\\(4\\)", "\\(9\\)"],
-            "fehler": ["Nur \\(2\\cdot 3\\) berechnet und den y-Achsenabschnitt vergessen", "\\(x\\)-Wert und y-Achsenabschnitt addiert", "Zuerst addiert und dann mit \\(2\\) multipliziert"]
+            "antworten": ["\\(7\\)", "\\(6\\)", "\\(4\\)", "\\(8\\)"],
+            "fehler": ["Nur \\(2\\cdot 3\\) berechnet und den y-Achsenabschnitt vergessen", "\\(x\\)-Wert und y-Achsenabschnitt addiert", "Zuerst addiert und dann mit \\(2\\) multipliziert"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\). Wie groß ist \\(f([[x]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Nur \\([[m]]\\cdot [[x]]\\) berechnet und den y-Achsenabschnitt vergessen","\\(x\\)-Wert und y-Achsenabschnitt addiert","Zuerst addiert und dann mit \\([[m]]\\) multipliziert"]
+            },
+            "rechnung": {"T": "term(m,b)", "r": "m*x+b", "f1": "m*x", "f2": "x+b", "f3": "(x+b)*m"},
+            "varianten": [
+                {"m": "2", "b": "1", "x": "3", "T": "2x+1", "r": "7", "f1": "6", "f2": "4", "f3": "8"},
+                {"m": "3", "b": "2", "x": "2", "T": "3x+2", "r": "8", "f1": "6", "f2": "4", "f3": "12"},
+                {"m": "2", "b": "3", "x": "4", "T": "2x+3", "r": "11", "f1": "8", "f2": "7", "f3": "14"},
+                {"m": "4", "b": "1", "x": "2", "T": "4x+1", "r": "9", "f1": "8", "f2": "3", "f3": "12"},
+                {"m": "3", "b": "1", "x": "4", "T": "3x+1", "r": "13", "f1": "12", "f2": "5", "f3": "15"},
+                {"m": "2", "b": "5", "x": "3", "T": "2x+5", "r": "11", "f1": "6", "f2": "8", "f3": "16"},
+                {"m": "5", "b": "2", "x": "2", "T": "5x+2", "r": "12", "f1": "10", "f2": "4", "f3": "20"},
+                {"m": "3", "b": "4", "x": "3", "T": "3x+4", "r": "13", "f1": "9", "f2": "7", "f3": "21"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=-x+4\\). Wie groß ist \\(f(6)\\)?",
@@ -13,7 +29,23 @@
         {
             "frage": "Gegeben ist \\(f(x)=2x+3\\). Für welches \\(x\\) gilt \\(f(x)=11\\)?",
             "antworten": ["\\(4\\)", "\\(8\\)", "\\(5{,}5\\)", "\\(14\\)"],
-            "fehler": ["\\(3\\) subtrahiert, aber nicht durch \\(2\\) geteilt", "\\(11\\) nur durch \\(2\\) geteilt", "\\(11\\) und \\(3\\) addiert"]
+            "fehler": ["\\(3\\) subtrahiert, aber nicht durch \\(2\\) geteilt", "\\(11\\) nur durch \\(2\\) geteilt", "\\(11\\) und \\(3\\) addiert"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\). Für welches \\(x\\) gilt \\(f(x)=[[y]]\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["\\([[b]]\\) subtrahiert, aber nicht durch \\([[m]]\\) geteilt","\\([[y]]\\) nur durch \\([[m]]\\) geteilt","\\([[y]]\\) und \\([[b]]\\) addiert"]
+            },
+            "rechnung": {"T": "term(m,b)", "y": "m*r+b", "f1": "m*r", "f2": "(m*r+b)/m", "f3": "m*r+2*b"},
+            "varianten": [
+                {"m": "2", "b": "3", "r": "4", "T": "2x+3", "y": "11", "f1": "8", "f2": "5{,}5", "f3": "14"},
+                {"m": "2", "b": "1", "r": "3", "T": "2x+1", "y": "7", "f1": "6", "f2": "3{,}5", "f3": "8"},
+                {"m": "4", "b": "2", "r": "3", "T": "4x+2", "y": "14", "f1": "12", "f2": "3{,}5", "f3": "16"},
+                {"m": "2", "b": "5", "r": "2", "T": "2x+5", "y": "9", "f1": "4", "f2": "4{,}5", "f3": "14"},
+                {"m": "5", "b": "2", "r": "2", "T": "5x+2", "y": "12", "f1": "10", "f2": "2{,}4", "f3": "14"},
+                {"m": "4", "b": "1", "r": "2", "T": "4x+1", "y": "9", "f1": "8", "f2": "2{,}25", "f3": "10"},
+                {"m": "2", "b": "3", "r": "6", "T": "2x+3", "y": "15", "f1": "12", "f2": "7{,}5", "f3": "18"},
+                {"m": "5", "b": "1", "r": "3", "T": "5x+1", "y": "16", "f1": "15", "f2": "3{,}2", "f3": "17"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=-x+5\\). Für welches \\(x\\) gilt \\(f(x)=2\\)?",
@@ -23,12 +55,42 @@
         {
             "frage": "Gegeben ist \\(f(x)=0{,}5x+1\\). Für welches \\(x\\) gilt \\(f(x)=3\\)?",
             "antworten": ["\\(4\\)", "\\(2\\)", "\\(6\\)", "\\(1\\)"],
-            "fehler": ["Nach dem Subtrahieren von \\(1\\) nicht durch \\(0{,}5\\) geteilt", "\\(3\\) durch \\(0{,}5\\) geteilt, ohne vorher \\(1\\) zu subtrahieren", "Nur \\(3-1\\) mit \\(0{,}5\\) multipliziert"]
+            "fehler": ["Nach dem Subtrahieren von \\(1\\) nicht durch \\(0{,}5\\) geteilt", "\\(3\\) durch \\(0{,}5\\) geteilt, ohne vorher \\(1\\) zu subtrahieren", "Nur \\(3-1\\) mit \\(0{,}5\\) multipliziert"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=0{,}5x+[[b]]\\). Für welches \\(x\\) gilt \\(f(x)=[[y]]\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Nach dem Subtrahieren von \\([[b]]\\) nicht durch \\(0{,}5\\) geteilt","\\([[y]]\\) durch \\(0{,}5\\) geteilt, ohne vorher \\([[b]]\\) zu subtrahieren","Nur \\([[y]]-[[b]]\\) mit \\(0{,}5\\) multipliziert"]
+            },
+            "rechnung": {"y": "0.5*r+b", "f1": "0.5*r", "f2": "r+2*b", "f3": "0.25*r"},
+            "varianten": [
+                {"b": "1", "r": "4", "y": "3", "f1": "2", "f2": "6", "f3": "1"},
+                {"b": "2", "r": "6", "y": "5", "f1": "3", "f2": "10", "f3": "1{,}5"},
+                {"b": "1", "r": "6", "y": "4", "f1": "3", "f2": "8", "f3": "1{,}5"},
+                {"b": "3", "r": "4", "y": "5", "f1": "2", "f2": "10", "f3": "1"},
+                {"b": "2", "r": "2", "y": "3", "f1": "1", "f2": "6", "f3": "0{,}5"},
+                {"b": "1", "r": "8", "y": "5", "f1": "4", "f2": "10", "f3": "2"},
+                {"b": "4", "r": "2", "y": "5", "f1": "1", "f2": "10", "f3": "0{,}5"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=2x-1\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=7\\). Welcher Ansatz passt?",
             "antworten": ["\\(2x-1=7\\)", "\\(2\\cdot 7-1=x\\)", "\\(2x-1=0\\)", "\\(2x=7\\)"],
-            "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt", "Nullstellenansatz statt \\(f(x)=7\\) gewählt", "Y-Achsenabschnitt im Ansatz weggelassen"]
+            "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt", "Nullstellenansatz statt \\(f(x)=7\\) gewählt", "Y-Achsenabschnitt im Ansatz weggelassen"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=[[y]]\\). Welcher Ansatz passt?",
+                "antworten": ["\\([[T]]=[[y]]\\)","\\([[m]]\\cdot [[y]][[vb]]=x\\)","\\([[T]]=0\\)","\\([[m]]x=[[y]]\\)"],
+                "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt","Nullstellenansatz statt \\(f(x)=[[y]]\\) gewählt","Y-Achsenabschnitt im Ansatz weggelassen"]
+            },
+            "rechnung": {"T": "term(m,b)", "vb": "vz(b)"},
+            "varianten": [
+                {"m": "2", "b": "-1", "y": "7", "T": "2x-1", "vb": "-1"},
+                {"m": "3", "b": "2", "y": "11", "T": "3x+2", "vb": "+2"},
+                {"m": "2", "b": "5", "y": "9", "T": "2x+5", "vb": "+5"},
+                {"m": "4", "b": "-3", "y": "5", "T": "4x-3", "vb": "-3"},
+                {"m": "3", "b": "-2", "y": "7", "T": "3x-2", "vb": "-2"},
+                {"m": "5", "b": "1", "y": "6", "T": "5x+1", "vb": "+1"},
+                {"m": "2", "b": "3", "y": "13", "T": "2x+3", "vb": "+3"}
+            ]
         },
         {
             "frage": "Für die Punktprobe von \\(P(2\\mid 5)\\) bei \\(f(x)=2x+1\\): Welchen Funktionswert vergleichst du mit \\(5\\)?",

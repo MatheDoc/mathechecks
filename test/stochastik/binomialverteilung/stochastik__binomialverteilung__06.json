@@ -33,22 +33,77 @@
         {
             "frage": "Gesucht ist das kleinste \\(n\\) mit \\(P(X\\geq12)\\geq0{,}30\\). Für \\(n=20\\) gilt \\(0{,}27\\), für \\(n=21\\) gilt \\(0{,}33\\). Welches \\(n\\) passt?",
             "antworten": ["\\(21\\)","\\(20\\)","\\(12\\)","\\(22\\)"],
-            "fehler": ["Prüfwert unter 0,30 akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Kleinsten bestätigten Wert unnötig überschritten"]
+            "fehler": ["Prüfwert unter 0,30 akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Kleinsten bestätigten Wert unnötig überschritten"],
+            "vorlage": {
+                "frage": "Gesucht ist das kleinste \\(n\\) mit \\(P(X\\geq[[k]])\\geq[[s]]\\). Für \\(n=[[n1]]\\) gilt \\([[v1]]\\), für \\(n=[[n2]]\\) gilt \\([[v2]]\\). Welches \\(n\\) passt?",
+                "antworten": ["\\([[n2]]\\)","\\([[n1]]\\)","\\([[k]]\\)","\\([[n3]]\\)"],
+                "fehler": ["Prüfwert unter [[sf]] akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Kleinsten bestätigten Wert unnötig überschritten"]
+            },
+            "rechnung": {"n2": "n1+1", "n3": "n1+2"},
+            "varianten": [
+                {"k": "12", "s": "0{,}30", "n1": "20", "v1": "0{,}27", "v2": "0{,}33", "n2": "21", "n3": "22", "sf": "0,30"},
+                {"k": "8", "s": "0{,}50", "n1": "15", "v1": "0{,}46", "v2": "0{,}54", "n2": "16", "n3": "17", "sf": "0,50"},
+                {"k": "5", "s": "0{,}90", "n1": "12", "v1": "0{,}87", "v2": "0{,}92", "n2": "13", "n3": "14", "sf": "0,90"},
+                {"k": "20", "s": "0{,}75", "n1": "34", "v1": "0{,}72", "v2": "0{,}77", "n2": "35", "n3": "36", "sf": "0,75"},
+                {"k": "3", "s": "0{,}95", "n1": "9", "v1": "0{,}93", "v2": "0{,}96", "n2": "10", "n3": "11", "sf": "0,95"},
+                {"k": "15", "s": "0{,}60", "n1": "27", "v1": "0{,}57", "v2": "0{,}63", "n2": "28", "n3": "29", "sf": "0,60"}
+            ]
         },
         {
             "frage": "Gesucht ist das kleinste \\(p\\) in Hundertstelschritten mit \\(P(X\\leq10)\\leq0{,}30\\). Prüfwerte: \\(p=0{,}40:0{,}34\\), \\(p=0{,}41:0{,}28\\). Ergebnis?",
             "antworten": ["\\(p=0{,}41\\)","\\(p=0{,}40\\)","\\(p=0{,}30\\)","\\(p=0{,}42\\)"],
-            "fehler": ["Prüfwert über 0,30 akzeptiert","Schranke als Trefferwahrscheinlichkeit übernommen","Kleinsten bestätigten Wert überschritten"]
+            "fehler": ["Prüfwert über 0,30 akzeptiert","Schranke als Trefferwahrscheinlichkeit übernommen","Kleinsten bestätigten Wert überschritten"],
+            "vorlage": {
+                "frage": "Gesucht ist das kleinste \\(p\\) in Hundertstelschritten mit \\(P(X\\leq[[k]])\\leq[[s]]\\). Prüfwerte: \\(p=[[p1]]:[[v1]]\\), \\(p=[[p2]]:[[v2]]\\). Ergebnis?",
+                "antworten": ["\\(p=[[p2]]\\)","\\(p=[[p1]]\\)","\\(p=[[s]]\\)","\\(p=[[p3]]\\)"],
+                "fehler": ["Prüfwert über [[sf]] akzeptiert","Schranke als Trefferwahrscheinlichkeit übernommen","Kleinsten bestätigten Wert überschritten"]
+            },
+            "rechnung": {"p2": "p1+0.01", "p3": "p1+0.02"},
+            "varianten": [
+                {"k": "10", "s": "0{,}30", "p1": "0{,}40", "v1": "0{,}34", "v2": "0{,}28", "p2": "0{,}41", "p3": "0{,}42", "sf": "0,30"},
+                {"k": "6", "s": "0{,}10", "p1": "0{,}25", "v1": "0{,}12", "v2": "0{,}09", "p2": "0{,}26", "p3": "0{,}27", "sf": "0,10"},
+                {"k": "15", "s": "0{,}20", "p1": "0{,}55", "v1": "0{,}23", "v2": "0{,}18", "p2": "0{,}56", "p3": "0{,}57", "sf": "0,20"},
+                {"k": "4", "s": "0{,}05", "p1": "0{,}31", "v1": "0{,}06", "v2": "0{,}04", "p2": "0{,}32", "p3": "0{,}33", "sf": "0,05"},
+                {"k": "8", "s": "0{,}25", "p1": "0{,}36", "v1": "0{,}27", "v2": "0{,}22", "p2": "0{,}37", "p3": "0{,}38", "sf": "0,25"}
+            ]
         },
         {
             "frage": "Gesucht ist das größte \\(k\\) mit \\(P(X\\geq k)\\geq0{,}80\\). Prüfwerte: \\(k=4:0{,}84\\), \\(k=5:0{,}76\\). Ergebnis?",
             "antworten": ["\\(k=4\\)","\\(k=5\\)","\\(k=0{,}80\\)","\\(k=3\\)"],
-            "fehler": ["Prüfwert unter 0,80 akzeptiert","Wahrscheinlichkeitsschranke als Trefferzahl gewählt","Größten zulässigen Wert unterschritten"]
+            "fehler": ["Prüfwert unter 0,80 akzeptiert","Wahrscheinlichkeitsschranke als Trefferzahl gewählt","Größten zulässigen Wert unterschritten"],
+            "vorlage": {
+                "frage": "Gesucht ist das größte \\(k\\) mit \\(P(X\\geq k)\\geq[[s]]\\). Prüfwerte: \\(k=[[k1]]:[[v1]]\\), \\(k=[[k2]]:[[v2]]\\). Ergebnis?",
+                "antworten": ["\\(k=[[k1]]\\)","\\(k=[[k2]]\\)","\\(k=[[s]]\\)","\\(k=[[k0]]\\)"],
+                "fehler": ["Prüfwert unter [[sf]] akzeptiert","Wahrscheinlichkeitsschranke als Trefferzahl gewählt","Größten zulässigen Wert unterschritten"]
+            },
+            "rechnung": {"k2": "k1+1", "k0": "k1-1"},
+            "varianten": [
+                {"s": "0{,}80", "k1": "4", "v1": "0{,}84", "v2": "0{,}76", "k2": "5", "k0": "3", "sf": "0,80"},
+                {"s": "0{,}90", "k1": "7", "v1": "0{,}93", "v2": "0{,}88", "k2": "8", "k0": "6", "sf": "0,90"},
+                {"s": "0{,}75", "k1": "12", "v1": "0{,}78", "v2": "0{,}71", "k2": "13", "k0": "11", "sf": "0,75"},
+                {"s": "0{,}95", "k1": "3", "v1": "0{,}97", "v2": "0{,}92", "k2": "4", "k0": "2", "sf": "0,95"},
+                {"s": "0{,}60", "k1": "9", "v1": "0{,}65", "v2": "0{,}55", "k2": "10", "k0": "8", "sf": "0,60"},
+                {"s": "0{,}85", "k1": "6", "v1": "0{,}88", "v2": "0{,}82", "k2": "7", "k0": "5", "sf": "0,85"}
+            ]
         },
         {
             "frage": "Gesucht ist das größte \\(n\\) mit \\(P(X\\leq5)\\geq0{,}70\\). Prüfwerte: \\(n=9:0{,}74\\), \\(n=10:0{,}68\\). Ergebnis?",
             "antworten": ["\\(n=9\\)","\\(n=10\\)","\\(n=5\\)","\\(n=8\\)"],
-            "fehler": ["Prüfwert unter 0,70 akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Größten zulässigen Wert unnötig unterschritten"]
+            "fehler": ["Prüfwert unter 0,70 akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Größten zulässigen Wert unnötig unterschritten"],
+            "vorlage": {
+                "frage": "Gesucht ist das größte \\(n\\) mit \\(P(X\\leq[[k]])\\geq[[s]]\\). Prüfwerte: \\(n=[[n1]]:[[v1]]\\), \\(n=[[n2]]:[[v2]]\\). Ergebnis?",
+                "antworten": ["\\(n=[[n1]]\\)","\\(n=[[n2]]\\)","\\(n=[[k]]\\)","\\(n=[[n0]]\\)"],
+                "fehler": ["Prüfwert unter [[sf]] akzeptiert","Treffergrenze statt Versuchsanzahl gewählt","Größten zulässigen Wert unnötig unterschritten"]
+            },
+            "rechnung": {"n2": "n1+1", "n0": "n1-1"},
+            "varianten": [
+                {"k": "5", "s": "0{,}70", "n1": "9", "v1": "0{,}74", "v2": "0{,}68", "n2": "10", "n0": "8", "sf": "0,70"},
+                {"k": "3", "s": "0{,}80", "n1": "7", "v1": "0{,}83", "v2": "0{,}78", "n2": "8", "n0": "6", "sf": "0,80"},
+                {"k": "8", "s": "0{,}90", "n1": "14", "v1": "0{,}92", "v2": "0{,}89", "n2": "15", "n0": "13", "sf": "0,90"},
+                {"k": "10", "s": "0{,}60", "n1": "22", "v1": "0{,}63", "v2": "0{,}58", "n2": "23", "n0": "21", "sf": "0,60"},
+                {"k": "4", "s": "0{,}75", "n1": "11", "v1": "0{,}77", "v2": "0{,}73", "n2": "12", "n0": "10", "sf": "0,75"},
+                {"k": "6", "s": "0{,}85", "n1": "10", "v1": "0{,}87", "v2": "0{,}82", "n2": "11", "n0": "9", "sf": "0,85"}
+            ]
         }
     ]
 }

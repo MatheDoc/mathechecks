@@ -12,6 +12,19 @@
                 "Innere Felder subtrahiert",
                 "Innere Felder multipliziert",
                 "Spaltensumme stets mit 1 gleichgesetzt"
+            ],
+            "vorlage": {
+                "frage": "In einer Vier-Felder-Tafel stehen in der A-Spalte innen \\([[a]]\\) und \\([[b]]\\). Welche Spaltensumme fehlt?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\(1\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "b-a", "f2": "a*b"},
+            "varianten": [
+                {"a": "0{,}08", "b": "0{,}52", "r": "0{,}6", "f1": "0{,}44", "f2": "0{,}0416"},
+                {"a": "0{,}12", "b": "0{,}28", "r": "0{,}4", "f1": "0{,}16", "f2": "0{,}0336"},
+                {"a": "0{,}15", "b": "0{,}35", "r": "0{,}5", "f1": "0{,}2", "f2": "0{,}0525"},
+                {"a": "0{,}24", "b": "0{,}36", "r": "0{,}6", "f1": "0{,}12", "f2": "0{,}0864"},
+                {"a": "0{,}05", "b": "0{,}25", "r": "0{,}3", "f1": "0{,}2", "f2": "0{,}0125"},
+                {"a": "0{,}30", "b": "0{,}45", "r": "0{,}75", "f1": "0{,}15", "f2": "0{,}135"}
             ]
         },
         {
@@ -26,6 +39,19 @@
                 "Inneres Feld zur Zeilensumme addiert",
                 "Inneres Feld mit Zeilensumme multipliziert",
                 "Bekanntes inneres Feld übernommen"
+            ],
+            "vorlage": {
+                "frage": "In der B-Zeile beträgt die Zeilensumme \\([[s]]\\), das innere Feld \\(A\\cap B\\) ist \\([[e]]\\). Welcher Wert fehlt daneben?",
+                "antworten": ["\\(P(\\overline{A}\\cap B)=[[r]]\\)","\\(P(\\overline{A}\\cap B)=[[f1]]\\)","\\(P(\\overline{A}\\cap B)=[[f2]]\\)","\\(P(\\overline{A}\\cap B)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
+            "varianten": [
+                {"s": "0{,}2", "e": "0{,}08", "r": "0{,}12", "f1": "0{,}28", "f2": "0{,}016", "f3": "0{,}08"},
+                {"s": "0{,}4", "e": "0{,}15", "r": "0{,}25", "f1": "0{,}55", "f2": "0{,}06", "f3": "0{,}15"},
+                {"s": "0{,}3", "e": "0{,}12", "r": "0{,}18", "f1": "0{,}42", "f2": "0{,}036", "f3": "0{,}12"},
+                {"s": "0{,}5", "e": "0{,}2", "r": "0{,}3", "f1": "0{,}7", "f2": "0{,}1", "f3": "0{,}2"},
+                {"s": "0{,}6", "e": "0{,}25", "r": "0{,}35", "f1": "0{,}85", "f2": "0{,}15", "f3": "0{,}25"},
+                {"s": "0{,}35", "e": "0{,}1", "r": "0{,}25", "f1": "0{,}45", "f2": "0{,}035", "f3": "0{,}1"}
             ]
         },
         {
@@ -40,6 +66,19 @@
                 "Inneres Feld zur Spaltensumme addiert",
                 "Inneres Feld mit Spaltensumme multipliziert",
                 "Bekanntes Feld unverändert übernommen"
+            ],
+            "vorlage": {
+                "frage": "In der A-Spalte ist die Summe \\([[s]]\\), und \\(P(A\\cap B)=[[e]]\\). Welches zweite innere Feld fehlt?",
+                "antworten": ["\\(P(A\\cap\\overline{B})=[[r]]\\)","\\(P(A\\cap\\overline{B})=[[f1]]\\)","\\(P(A\\cap\\overline{B})=[[f2]]\\)","\\(P(A\\cap\\overline{B})=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
+            "varianten": [
+                {"s": "0{,}7", "e": "0{,}3", "r": "0{,}4", "f1": "1", "f2": "0{,}21", "f3": "0{,}3"},
+                {"s": "0{,}6", "e": "0{,}2", "r": "0{,}4", "f1": "0{,}8", "f2": "0{,}12", "f3": "0{,}2"},
+                {"s": "0{,}5", "e": "0{,}1", "r": "0{,}4", "f1": "0{,}6", "f2": "0{,}05", "f3": "0{,}1"},
+                {"s": "0{,}8", "e": "0{,}3", "r": "0{,}5", "f1": "1{,}1", "f2": "0{,}24", "f3": "0{,}3"},
+                {"s": "0{,}45", "e": "0{,}2", "r": "0{,}25", "f1": "0{,}65", "f2": "0{,}09", "f3": "0{,}2"},
+                {"s": "0{,}9", "e": "0{,}4", "r": "0{,}5", "f1": "1{,}3", "f2": "0{,}36", "f3": "0{,}4"}
             ]
         },
         {
@@ -54,6 +93,19 @@
                 "Innere Felder subtrahiert",
                 "Innere Felder multipliziert",
                 "Gegenwahrscheinlichkeit der korrekten Spaltensumme angegeben"
+            ],
+            "vorlage": {
+                "frage": "In der \\(\\overline{A}\\)-Spalte stehen innen \\([[a]]\\) und \\([[b]]\\). Welche Spaltensumme fehlt?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "b-a", "f2": "a*b", "f3": "1-a-b"},
+            "varianten": [
+                {"a": "0{,}15", "b": "0{,}25", "r": "0{,}4", "f1": "0{,}1", "f2": "0{,}0375", "f3": "0{,}6"},
+                {"a": "0{,}1", "b": "0{,}2", "r": "0{,}3", "f1": "0{,}1", "f2": "0{,}02", "f3": "0{,}7"},
+                {"a": "0{,}05", "b": "0{,}3", "r": "0{,}35", "f1": "0{,}25", "f2": "0{,}015", "f3": "0{,}65"},
+                {"a": "0{,}12", "b": "0{,}18", "r": "0{,}3", "f1": "0{,}06", "f2": "0{,}0216", "f3": "0{,}7"},
+                {"a": "0{,}25", "b": "0{,}35", "r": "0{,}6", "f1": "0{,}1", "f2": "0{,}0875", "f3": "0{,}4"},
+                {"a": "0{,}1", "b": "0{,}6", "r": "0{,}7", "f1": "0{,}5", "f2": "0{,}06", "f3": "0{,}3"}
             ]
         },
         {
@@ -68,6 +120,19 @@
                 "Schnittfeld von der falschen Randwahrscheinlichkeit abgezogen",
                 "Randwahrscheinlichkeiten addiert und Schnittfeld ebenfalls addiert",
                 "Schnittfeld mit A-Spaltensumme multipliziert"
+            ],
+            "vorlage": {
+                "frage": "Die A-Spaltensumme ist \\([[a]]\\), die B-Zeilensumme \\([[b]]\\) und das Feld \\(A\\cap B\\) ist \\([[e]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a-e", "f1": "b-e", "f2": "a+b+e", "f3": "a*e"},
+            "varianten": [
+                {"a": "0{,}45", "b": "0{,}35", "e": "0{,}2", "r": "0{,}25", "f1": "0{,}15", "f2": "1", "f3": "0{,}09"},
+                {"a": "0{,}6", "b": "0{,}3", "e": "0{,}2", "r": "0{,}4", "f1": "0{,}1", "f2": "1{,}1", "f3": "0{,}12"},
+                {"a": "0{,}5", "b": "0{,}4", "e": "0{,}15", "r": "0{,}35", "f1": "0{,}25", "f2": "1{,}05", "f3": "0{,}075"},
+                {"a": "0{,}7", "b": "0{,}25", "e": "0{,}1", "r": "0{,}6", "f1": "0{,}15", "f2": "1{,}05", "f3": "0{,}07"},
+                {"a": "0{,}4", "b": "0{,}5", "e": "0{,}3", "r": "0{,}1", "f1": "0{,}2", "f2": "1{,}2", "f3": "0{,}12"},
+                {"a": "0{,}55", "b": "0{,}3", "e": "0{,}25", "r": "0{,}3", "f1": "0{,}05", "f2": "1{,}1", "f3": "0{,}1375"}
             ]
         },
         {
@@ -82,6 +147,19 @@
                 "Inneres Feld zur Spaltensumme addiert",
                 "Inneres Feld mit Spaltensumme multipliziert",
                 "Bekanntes inneres Feld übernommen"
+            ],
+            "vorlage": {
+                "frage": "Die \\(\\overline{A}\\)-Spaltensumme ist \\([[s]]\\), und das Feld \\(\\overline{A}\\cap B\\) enthält \\([[e]]\\). Welcher Wert ergänzt die Spalte?",
+                "antworten": ["\\(P(\\overline{A}\\cap\\overline{B})=[[r]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f1]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f2]]\\)","\\(P(\\overline{A}\\cap\\overline{B})=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "s-e", "f1": "s+e", "f2": "s*e", "f3": "e"},
+            "varianten": [
+                {"s": "0{,}55", "e": "0{,}15", "r": "0{,}4", "f1": "0{,}7", "f2": "0{,}0825", "f3": "0{,}15"},
+                {"s": "0{,}4", "e": "0{,}1", "r": "0{,}3", "f1": "0{,}5", "f2": "0{,}04", "f3": "0{,}1"},
+                {"s": "0{,}6", "e": "0{,}25", "r": "0{,}35", "f1": "0{,}85", "f2": "0{,}15", "f3": "0{,}25"},
+                {"s": "0{,}3", "e": "0{,}12", "r": "0{,}18", "f1": "0{,}42", "f2": "0{,}036", "f3": "0{,}12"},
+                {"s": "0{,}7", "e": "0{,}2", "r": "0{,}5", "f1": "0{,}9", "f2": "0{,}14", "f3": "0{,}2"},
+                {"s": "0{,}45", "e": "0{,}3", "r": "0{,}15", "f1": "0{,}75", "f2": "0{,}135", "f3": "0{,}3"}
             ]
         },
         {
@@ -96,6 +174,19 @@
                 "Randwahrscheinlichkeiten addiert",
                 "Randwahrscheinlichkeiten subtrahiert",
                 "Nur den kleineren Randwert übernommen"
+            ],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \\(P(A)=[[a]]\\) und \\(P(B)=[[b]]\\). Welcher Wert gehört in das Feld \\(A\\cap B\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a-b", "f3": "b"},
+            "varianten": [
+                {"a": "0{,}7", "b": "0{,}2", "r": "0{,}14", "f1": "0{,}9", "f2": "0{,}5", "f3": "0{,}2"},
+                {"a": "0{,}5", "b": "0{,}4", "r": "0{,}2", "f1": "0{,}9", "f2": "0{,}1", "f3": "0{,}4"},
+                {"a": "0{,}8", "b": "0{,}1", "r": "0{,}08", "f1": "0{,}9", "f2": "0{,}7", "f3": "0{,}1"},
+                {"a": "0{,}6", "b": "0{,}5", "r": "0{,}3", "f1": "1{,}1", "f2": "0{,}1", "f3": "0{,}5"},
+                {"a": "0{,}9", "b": "0{,}2", "r": "0{,}18", "f1": "1{,}1", "f2": "0{,}7", "f3": "0{,}2"},
+                {"a": "0{,}4", "b": "0{,}3", "r": "0{,}12", "f1": "0{,}7", "f2": "0{,}1", "f3": "0{,}3"}
             ]
         },
         {
@@ -110,6 +201,19 @@
                 "Randwahrscheinlichkeiten addiert",
                 "Randwahrscheinlichkeiten subtrahiert",
                 "Nur die Wahrscheinlichkeit von Nicht-B übernommen"
+            ],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. Es gilt \\(P(A)=[[a]]\\) und \\(P(\\overline{B})=[[b]]\\). Welcher Wert steht im Feld \\(A\\cap\\overline{B}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a-b", "f3": "b"},
+            "varianten": [
+                {"a": "0{,}4", "b": "0{,}3", "r": "0{,}12", "f1": "0{,}7", "f2": "0{,}1", "f3": "0{,}3"},
+                {"a": "0{,}5", "b": "0{,}2", "r": "0{,}1", "f1": "0{,}7", "f2": "0{,}3", "f3": "0{,}2"},
+                {"a": "0{,}7", "b": "0{,}6", "r": "0{,}42", "f1": "1{,}3", "f2": "0{,}1", "f3": "0{,}6"},
+                {"a": "0{,}8", "b": "0{,}3", "r": "0{,}24", "f1": "1{,}1", "f2": "0{,}5", "f3": "0{,}3"},
+                {"a": "0{,}5", "b": "0{,}4", "r": "0{,}2", "f1": "0{,}9", "f2": "0{,}1", "f3": "0{,}4"},
+                {"a": "0{,}9", "b": "0{,}7", "r": "0{,}63", "f1": "1{,}6", "f2": "0{,}2", "f3": "0{,}7"}
             ]
         },
         {
@@ -124,6 +228,19 @@
                 "Randwert und Schnittwahrscheinlichkeit multipliziert",
                 "Randwert und Schnittwahrscheinlichkeit addiert",
                 "Schnittwahrscheinlichkeit unverändert als Randwert übernommen"
+            ],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind unabhängig. In der Tafel gilt \\(P(A)=[[a]]\\) und \\(P(A\\cap B)=[[e]]\\). Welcher B-Randwert fehlt?",
+                "antworten": ["\\(P(B)=[[r]]\\)","\\(P(B)=[[f1]]\\)","\\(P(B)=[[f2]]\\)","\\(P(B)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "e/a", "f1": "a*e", "f2": "a+e", "f3": "e"},
+            "varianten": [
+                {"a": "0{,}5", "e": "0{,}2", "r": "0{,}4", "f1": "0{,}1", "f2": "0{,}7", "f3": "0{,}2"},
+                {"a": "0{,}4", "e": "0{,}1", "r": "0{,}25", "f1": "0{,}04", "f2": "0{,}5", "f3": "0{,}1"},
+                {"a": "0{,}8", "e": "0{,}4", "r": "0{,}5", "f1": "0{,}32", "f2": "1{,}2", "f3": "0{,}4"},
+                {"a": "0{,}6", "e": "0{,}3", "r": "0{,}5", "f1": "0{,}18", "f2": "0{,}9", "f3": "0{,}3"},
+                {"a": "0{,}5", "e": "0{,}35", "r": "0{,}7", "f1": "0{,}175", "f2": "0{,}85", "f3": "0{,}35"},
+                {"a": "0{,}2", "e": "0{,}16", "r": "0{,}8", "f1": "0{,}032", "f2": "0{,}36", "f3": "0{,}16"}
             ]
         },
         {

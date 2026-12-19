@@ -8,12 +8,38 @@
         {
             "frage": "Zwei vollständige Pfade eines Ereignisses haben die Wahrscheinlichkeiten \\(0{,}18\\) und \\(0{,}42\\). Wie groß ist die Ereigniswahrscheinlichkeit?",
             "antworten": ["\\(0{,}6\\)", "\\(0{,}0756\\)", "\\(0{,}24\\)", "\\(0{,}3\\)"],
-            "fehler": ["Endwahrscheinlichkeiten multipliziert", "Differenz der Endwahrscheinlichkeiten gebildet", "Mittelwert der Endwahrscheinlichkeiten gebildet"]
+            "fehler": ["Endwahrscheinlichkeiten multipliziert", "Differenz der Endwahrscheinlichkeiten gebildet", "Mittelwert der Endwahrscheinlichkeiten gebildet"],
+            "vorlage": {
+                "frage": "Zwei vollständige Pfade eines Ereignisses haben die Wahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist die Ereigniswahrscheinlichkeit?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "a*b", "f2": "b-a", "f3": "(a+b)/2"},
+            "varianten": [
+                {"a": "0{,}18", "b": "0{,}42", "r": "0{,}6", "f1": "0{,}0756", "f2": "0{,}24", "f3": "0{,}3"},
+                {"a": "0{,}12", "b": "0{,}28", "r": "0{,}4", "f1": "0{,}0336", "f2": "0{,}16", "f3": "0{,}2"},
+                {"a": "0{,}24", "b": "0{,}36", "r": "0{,}6", "f1": "0{,}0864", "f2": "0{,}12", "f3": "0{,}3"},
+                {"a": "0{,}08", "b": "0{,}32", "r": "0{,}4", "f1": "0{,}0256", "f2": "0{,}24", "f3": "0{,}2"},
+                {"a": "0{,}14", "b": "0{,}56", "r": "0{,}7", "f1": "0{,}0784", "f2": "0{,}42", "f3": "0{,}35"},
+                {"a": "0{,}16", "b": "0{,}34", "r": "0{,}5", "f1": "0{,}0544", "f2": "0{,}18", "f3": "0{,}25"}
+            ]
         },
         {
             "frage": "Es gilt \\(P(A\\cap B)=0{,}2\\) und \\(P(\\overline{A}\\cap B)=0{,}05\\). Wie groß ist \\(P(B)\\)?",
             "antworten": ["\\(0{,}25\\)", "\\(0{,}01\\)", "\\(0{,}15\\)", "\\(0{,}4\\)"],
-            "fehler": ["Pfadendwahrscheinlichkeiten multipliziert", "Differenz statt Summe gebildet", "Erste Pfadwahrscheinlichkeit verdoppelt"]
+            "fehler": ["Pfadendwahrscheinlichkeiten multipliziert", "Differenz statt Summe gebildet", "Erste Pfadwahrscheinlichkeit verdoppelt"],
+            "vorlage": {
+                "frage": "Es gilt \\(P(A\\cap B)=[[a]]\\) und \\(P(\\overline{A}\\cap B)=[[b]]\\). Wie groß ist \\(P(B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "a*b", "f2": "abs(a-b)", "f3": "2*a"},
+            "varianten": [
+                {"a": "0{,}2", "b": "0{,}05", "r": "0{,}25", "f1": "0{,}01", "f2": "0{,}15", "f3": "0{,}4"},
+                {"a": "0{,}3", "b": "0{,}1", "r": "0{,}4", "f1": "0{,}03", "f2": "0{,}2", "f3": "0{,}6"},
+                {"a": "0{,}15", "b": "0{,}25", "r": "0{,}4", "f1": "0{,}0375", "f2": "0{,}1", "f3": "0{,}3"},
+                {"a": "0{,}4", "b": "0{,}1", "r": "0{,}5", "f1": "0{,}04", "f2": "0{,}3", "f3": "0{,}8"},
+                {"a": "0{,}12", "b": "0{,}08", "r": "0{,}2", "f1": "0{,}0096", "f2": "0{,}04", "f3": "0{,}24"},
+                {"a": "0{,}35", "b": "0{,}15", "r": "0{,}5", "f1": "0{,}0525", "f2": "0{,}2", "f3": "0{,}7"}
+            ]
         },
         {
             "frage": "Bei zwei fairen Münzwürfen besteht das Ereignis ‚zweimal gleich‘ aus den Pfaden KK und ZZ. Wie groß ist seine Wahrscheinlichkeit?",
@@ -33,12 +59,38 @@
         {
             "frage": "Die Pfade \\(A\\cap B\\) und \\(A\\cap\\overline{B}\\) haben Wahrscheinlichkeiten \\(0{,}32\\) und \\(0{,}08\\). Wie groß ist \\(P(A)\\)?",
             "antworten": ["\\(0{,}4\\)", "\\(0{,}0256\\)", "\\(0{,}24\\)", "\\(0{,}32\\)"],
-            "fehler": ["Pfadendwahrscheinlichkeiten multipliziert", "Differenz statt Summe gebildet", "Nur ersten Pfad berücksichtigt"]
+            "fehler": ["Pfadendwahrscheinlichkeiten multipliziert", "Differenz statt Summe gebildet", "Nur ersten Pfad berücksichtigt"],
+            "vorlage": {
+                "frage": "Die Pfade \\(A\\cap B\\) und \\(A\\cap\\overline{B}\\) haben Wahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist \\(P(A)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[a]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "a*b", "f2": "a-b"},
+            "varianten": [
+                {"a": "0{,}32", "b": "0{,}08", "r": "0{,}4", "f1": "0{,}0256", "f2": "0{,}24"},
+                {"a": "0{,}25", "b": "0{,}15", "r": "0{,}4", "f1": "0{,}0375", "f2": "0{,}1"},
+                {"a": "0{,}42", "b": "0{,}18", "r": "0{,}6", "f1": "0{,}0756", "f2": "0{,}24"},
+                {"a": "0{,}36", "b": "0{,}24", "r": "0{,}6", "f1": "0{,}0864", "f2": "0{,}12"},
+                {"a": "0{,}45", "b": "0{,}05", "r": "0{,}5", "f1": "0{,}0225", "f2": "0{,}4"},
+                {"a": "0{,}28", "b": "0{,}12", "r": "0{,}4", "f1": "0{,}0336", "f2": "0{,}16"}
+            ]
         },
         {
             "frage": "In einem Baum mit \\(A\\) und \\(\\overline{A}\\) auf der ersten Stufe haben die beiden Pfade über \\(\\overline{A}\\) die Endwahrscheinlichkeiten \\(0{,}18\\) und \\(0{,}42\\). Wie groß ist \\(P(\\overline{A})\\)?",
             "antworten": ["\\(0{,}6\\)", "\\(0{,}0756\\)", "\\(0{,}24\\)", "\\(0{,}7\\)"],
-            "fehler": ["Pfade multipliziert", "Differenz statt Summe gebildet", "Summe falsch berechnet"]
+            "fehler": ["Pfade multipliziert", "Differenz statt Summe gebildet", "Summe falsch berechnet"],
+            "vorlage": {
+                "frage": "In einem Baum mit \\(A\\) und \\(\\overline{A}\\) auf der ersten Stufe haben die beiden Pfade über \\(\\overline{A}\\) die Endwahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist \\(P(\\overline{A})\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "a*b", "f2": "b-a", "f3": "a+b+0.1"},
+            "varianten": [
+                {"a": "0{,}18", "b": "0{,}42", "r": "0{,}6", "f1": "0{,}0756", "f2": "0{,}24", "f3": "0{,}7"},
+                {"a": "0{,}12", "b": "0{,}28", "r": "0{,}4", "f1": "0{,}0336", "f2": "0{,}16", "f3": "0{,}5"},
+                {"a": "0{,}24", "b": "0{,}36", "r": "0{,}6", "f1": "0{,}0864", "f2": "0{,}12", "f3": "0{,}7"},
+                {"a": "0{,}08", "b": "0{,}32", "r": "0{,}4", "f1": "0{,}0256", "f2": "0{,}24", "f3": "0{,}5"},
+                {"a": "0{,}14", "b": "0{,}56", "r": "0{,}7", "f1": "0{,}0784", "f2": "0{,}42", "f3": "0{,}8"},
+                {"a": "0{,}22", "b": "0{,}33", "r": "0{,}55", "f1": "0{,}0726", "f2": "0{,}11", "f3": "0{,}65"}
+            ]
         },
         {
             "frage": "Welche Pfade werden für das Ereignis ‚mindestens einmal Kopf‘ bei zwei Münzwürfen addiert?",

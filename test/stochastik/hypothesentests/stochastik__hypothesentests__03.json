@@ -43,12 +43,38 @@
         {
             "frage": "Bei \\(n=60\\) und \\(\\overline{A}=\\{0,\\ldots,12\\}\\) soll \\(P_{p_0}(X\\leq12)=0{,}0568\\) gelten. Probieren ergibt \\(P_{0{,}28}(X\\leq12)\\approx0{,}1056\\) und \\(P_{0{,}30}(X\\leq12)\\approx0{,}0568\\). Welcher Wert \\(p_0\\) ist gesucht?",
             "antworten": ["\\(p_0=0{,}30\\)", "\\(p_0=0{,}28\\)", "\\(p_0=0{,}0568\\)", "\\(p_0=0{,}2\\)"],
-            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Fehlerwahrscheinlichkeit als Parameter übernommen", "Grenze k als Erwartungswert gedeutet"]
+            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Fehlerwahrscheinlichkeit als Parameter übernommen", "Grenze k als Erwartungswert gedeutet"],
+            "vorlage": {
+                "frage": "Bei \\(n=[[n]]\\) und \\(\\overline{A}=\\{0,\\ldots,[[k]]\\}\\) soll \\(P_{p_0}(X\\leq[[k]])=[[wb]]\\) gelten. Probieren ergibt \\(P_{[[pa]]}(X\\leq[[k]])\\approx[[wa]]\\) und \\(P_{[[pb]]}(X\\leq[[k]])\\approx[[wb]]\\). Welcher Wert \\(p_0\\) ist gesucht?",
+                "antworten": ["\\(p_0=[[pb]]\\)","\\(p_0=[[pa]]\\)","\\(p_0=[[wb]]\\)","\\(p_0=[[f3]]\\)"]
+            },
+            "rechnung": {"f3": "k/n"},
+            "varianten": [
+                {"n": "60", "k": "12", "pa": "0{,}28", "pb": "0{,}30", "wa": "0{,}1056", "wb": "0{,}0568", "f3": "0{,}2"},
+                {"n": "50", "k": "10", "pa": "0{,}26", "pb": "0{,}30", "wa": "0{,}2129", "wb": "0{,}0789", "f3": "0{,}2"},
+                {"n": "40", "k": "10", "pa": "0{,}35", "pb": "0{,}40", "wa": "0{,}1215", "wb": "0{,}0352", "f3": "0{,}25"},
+                {"n": "80", "k": "16", "pa": "0{,}28", "pb": "0{,}30", "wa": "0{,}0675", "wb": "0{,}0302", "f3": "0{,}2"},
+                {"n": "50", "k": "15", "pa": "0{,}40", "pb": "0{,}45", "wa": "0{,}0955", "wb": "0{,}0220", "f3": "0{,}3"},
+                {"n": "100", "k": "25", "pa": "0{,}32", "pb": "0{,}35", "wa": "0{,}0796", "wb": "0{,}0211", "f3": "0{,}25"}
+            ]
         },
         {
             "frage": "Bei \\(p_0=0{,}2\\) und \\(\\overline{A}=\\{20,\\ldots,n\\}\\) soll \\(P_{0{,}2}(X\\geq20)=0{,}0545\\) gelten. Probieren ergibt für \\(n=65\\) den Wert \\(0{,}0261\\) und für \\(n=70\\) den Wert \\(0{,}0545\\). Welcher Stichprobenumfang ist gesucht?",
             "antworten": ["\\(n=70\\)", "\\(n=65\\)", "\\(n=20\\)", "\\(n=100\\)"],
-            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen", "Grenze k als Erwartungswert gedeutet"]
+            "fehler": ["Kandidaten mit nicht passendem Prüfwert gewählt", "Grenze des Ablehnungsbereichs als Stichprobenumfang übernommen", "Grenze k als Erwartungswert gedeutet"],
+            "vorlage": {
+                "frage": "Bei \\(p_0=[[p]]\\) und \\(\\overline{A}=\\{[[k]],\\ldots,n\\}\\) soll \\(P_{[[p]]}(X\\geq[[k]])=[[wb]]\\) gelten. Probieren ergibt für \\(n=[[na]]\\) den Wert \\([[wa]]\\) und für \\(n=[[nb]]\\) den Wert \\([[wb]]\\). Welcher Stichprobenumfang ist gesucht?",
+                "antworten": ["\\(n=[[nb]]\\)","\\(n=[[na]]\\)","\\(n=[[k]]\\)","\\(n=[[f3]]\\)"]
+            },
+            "rechnung": {"f3": "k/p"},
+            "varianten": [
+                {"p": "0{,}2", "k": "20", "na": "65", "nb": "70", "wa": "0{,}0261", "wb": "0{,}0545", "f3": "100"},
+                {"p": "0{,}25", "k": "15", "na": "35", "nb": "40", "wa": "0{,}0158", "wb": "0{,}0544", "f3": "60"},
+                {"p": "0{,}1", "k": "10", "na": "50", "nb": "60", "wa": "0{,}0245", "wb": "0{,}0731", "f3": "100"},
+                {"p": "0{,}4", "k": "20", "na": "30", "nb": "35", "wa": "0{,}0029", "wb": "0{,}0300", "f3": "50"},
+                {"p": "0{,}5", "k": "15", "na": "18", "nb": "20", "wa": "0{,}0038", "wb": "0{,}0207", "f3": "30"},
+                {"p": "0{,}3", "k": "12", "na": "20", "nb": "25", "wa": "0{,}0051", "wb": "0{,}0442", "f3": "40"}
+            ]
         }
     ]
 }

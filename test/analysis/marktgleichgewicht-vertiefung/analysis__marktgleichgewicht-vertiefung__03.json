@@ -110,6 +110,20 @@
                 "Halbieren vergessen",
                 "Breite und Höhe addiert",
                 "Höhe nicht berücksichtigt"
+            ],
+            "vorlage": {
+                "frage": "Die Konsumentenrente wird durch ein Dreieck mit der Breite \\([[b]]\\) ME und der Höhe \\([[h]]\\) GE/ME angenähert. Wie groß ist der Schätzwert?",
+                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+            },
+            "rechnung": {"r": "b*h/2", "f1": "b*h", "f2": "b+h", "f3": "b/2"},
+            "varianten": [
+                {"b": "10", "h": "6", "r": "30", "f1": "60", "f2": "16", "f3": "5"},
+                {"b": "8", "h": "5", "r": "20", "f1": "40", "f2": "13", "f3": "4"},
+                {"b": "12", "h": "4", "r": "24", "f1": "48", "f2": "16", "f3": "6"},
+                {"b": "6", "h": "9", "r": "27", "f1": "54", "f2": "15", "f3": "3"},
+                {"b": "14", "h": "4", "r": "28", "f1": "56", "f2": "18", "f3": "7"},
+                {"b": "20", "h": "3", "r": "30", "f1": "60", "f2": "23", "f3": "10"},
+                {"b": "8", "h": "7", "r": "28", "f1": "56", "f2": "15", "f3": "4"}
             ]
         },
         {

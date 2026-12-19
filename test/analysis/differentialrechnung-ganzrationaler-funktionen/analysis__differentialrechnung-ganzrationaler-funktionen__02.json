@@ -40,6 +40,22 @@
                 "Exponent verringert, aber nicht als Faktor übernommen",
                 "Exponent als Faktor übernommen, aber nicht verringert",
                 "Ursprünglichen Faktor \\(5\\) beim Ableiten weggelassen"
+            ],
+            "vorlage": {
+                "frage": "Wie lautet die erste Ableitung von \\(f(x)=[[a]]x^[[n]]\\)?",
+                "antworten": ["\\(f'(x)=[[c]]x^[[e]]\\)","\\(f'(x)=[[a]]x^[[e]]\\)","\\(f'(x)=[[c]]x^[[n]]\\)","\\(f'(x)=[[n]]x^[[e]]\\)"],
+                "fehler": ["Exponent verringert, aber nicht als Faktor übernommen","Exponent als Faktor übernommen, aber nicht verringert","Ursprünglichen Faktor \\([[a]]\\) beim Ableiten weggelassen"]
+            },
+            "rechnung": {"c": "a*n", "e": "n-1"},
+            "varianten": [
+                {"a": "5", "n": "4", "c": "20", "e": "3"},
+                {"a": "3", "n": "5", "c": "15", "e": "4"},
+                {"a": "2", "n": "3", "c": "6", "e": "2"},
+                {"a": "4", "n": "3", "c": "12", "e": "2"},
+                {"a": "6", "n": "4", "c": "24", "e": "3"},
+                {"a": "3", "n": "4", "c": "12", "e": "3"},
+                {"a": "2", "n": "5", "c": "10", "e": "4"},
+                {"a": "7", "n": "3", "c": "21", "e": "2"}
             ]
         },
         {
@@ -54,6 +70,19 @@
                 "Minuszeichen beim Ableiten verloren",
                 "Exponent nicht als Faktor übernommen",
                 "Exponent nicht um eins verringert"
+            ],
+            "vorlage": {
+                "frage": "Wie lautet die erste Ableitung von \\(f(x)=[[a]]x^2\\)?",
+                "antworten": ["\\(f'(x)=[[r]]x\\)","\\(f'(x)=[[f1]]x\\)","\\(f'(x)=[[a]]x\\)","\\(f'(x)=[[r]]x^2\\)"]
+            },
+            "rechnung": {"r": "2*a", "f1": "-2*a"},
+            "varianten": [
+                {"a": "-3", "r": "-6", "f1": "6"},
+                {"a": "-2", "r": "-4", "f1": "4"},
+                {"a": "-4", "r": "-8", "f1": "8"},
+                {"a": "-5", "r": "-10", "f1": "10"},
+                {"a": "-6", "r": "-12", "f1": "12"},
+                {"a": "-7", "r": "-14", "f1": "14"}
             ]
         },
         {
@@ -68,6 +97,22 @@
                 "Linearen Term nicht vollständig abgeleitet",
                 "Konstante beim Ableiten beibehalten",
                 "Exponent von \\(2x^3\\) nicht als Faktor übernommen"
+            ],
+            "vorlage": {
+                "frage": "Wie lautet die erste Ableitung von \\(f(x)=[[T]]\\)?",
+                "antworten": ["\\(f'(x)=[[r]]\\)","\\(f'(x)=[[f1]]\\)","\\(f'(x)=[[f2]]\\)","\\(f'(x)=[[f3]]\\)"],
+                "fehler": ["Linearen Term nicht vollständig abgeleitet","Konstante beim Ableiten beibehalten","Exponent von \\([[L]]\\) nicht als Faktor übernommen"]
+            },
+            "rechnung": {"T": "term(a,0,b,c)", "r": "term(3*a,0,b)", "f1": "term(3*a,b,0)", "f2": "term(3*a,0,b)+vz(c)", "f3": "term(a,0,b)", "L": "term(a,0,0,0)"},
+            "varianten": [
+                {"a": "2", "b": "-4", "c": "7", "T": "2x^3-4x+7", "r": "6x^2-4", "f1": "6x^2-4x", "f2": "6x^2-4+7", "f3": "2x^2-4", "L": "2x^3"},
+                {"a": "1", "b": "-5", "c": "2", "T": "x^3-5x+2", "r": "3x^2-5", "f1": "3x^2-5x", "f2": "3x^2-5+2", "f3": "x^2-5", "L": "x^3"},
+                {"a": "3", "b": "2", "c": "-1", "T": "3x^3+2x-1", "r": "9x^2+2", "f1": "9x^2+2x", "f2": "9x^2+2-1", "f3": "3x^2+2", "L": "3x^3"},
+                {"a": "4", "b": "-3", "c": "5", "T": "4x^3-3x+5", "r": "12x^2-3", "f1": "12x^2-3x", "f2": "12x^2-3+5", "f3": "4x^2-3", "L": "4x^3"},
+                {"a": "2", "b": "6", "c": "-3", "T": "2x^3+6x-3", "r": "6x^2+6", "f1": "6x^2+6x", "f2": "6x^2+6-3", "f3": "2x^2+6", "L": "2x^3"},
+                {"a": "-1", "b": "4", "c": "3", "T": "-x^3+4x+3", "r": "-3x^2+4", "f1": "-3x^2+4x", "f2": "-3x^2+4+3", "f3": "-x^2+4", "L": "-x^3"},
+                {"a": "5", "b": "-2", "c": "1", "T": "5x^3-2x+1", "r": "15x^2-2", "f1": "15x^2-2x", "f2": "15x^2-2+1", "f3": "5x^2-2", "L": "5x^3"},
+                {"a": "-2", "b": "3", "c": "-4", "T": "-2x^3+3x-4", "r": "-6x^2+3", "f1": "-6x^2+3x", "f2": "-6x^2+3-4", "f3": "-2x^2+3", "L": "-2x^3"}
             ]
         },
         {
@@ -110,6 +155,22 @@
                 "Nach dem Ausmultiplizieren den Term \\(x^2\\) wie \\(x\\) abgeleitet",
                 "Linearen Term \\(3x\\) beim Ableiten weggelassen",
                 "Exponent von \\(x^2\\) nicht verringert und \\(3x\\) unvollständig abgeleitet"
+            ],
+            "vorlage": {
+                "frage": "Wie lautet die erste Ableitung von \\(f(x)=x(x[[K]])\\)?",
+                "antworten": ["\\(f'(x)=[[r]]\\)","\\(f'(x)=[[f1]]\\)","\\(f'(x)=2x\\)","\\(f'(x)=[[f3]]\\)"],
+                "fehler": ["Nach dem Ausmultiplizieren den Term \\(x^2\\) wie \\(x\\) abgeleitet","Linearen Term \\([[L]]\\) beim Ableiten weggelassen","Exponent von \\(x^2\\) nicht verringert und \\([[L]]\\) unvollständig abgeleitet"]
+            },
+            "rechnung": {"K": "vz(k)", "r": "term(2,k)", "f1": "term(1,k)", "f3": "term(1,0,k)", "L": "term(k,0)"},
+            "varianten": [
+                {"k": "3", "K": "+3", "r": "2x+3", "f1": "x+3", "f3": "x^2+3", "L": "3x"},
+                {"k": "5", "K": "+5", "r": "2x+5", "f1": "x+5", "f3": "x^2+5", "L": "5x"},
+                {"k": "-2", "K": "-2", "r": "2x-2", "f1": "x-2", "f3": "x^2-2", "L": "-2x"},
+                {"k": "4", "K": "+4", "r": "2x+4", "f1": "x+4", "f3": "x^2+4", "L": "4x"},
+                {"k": "-3", "K": "-3", "r": "2x-3", "f1": "x-3", "f3": "x^2-3", "L": "-3x"},
+                {"k": "1", "K": "+1", "r": "2x+1", "f1": "x+1", "f3": "x^2+1", "L": "x"},
+                {"k": "-4", "K": "-4", "r": "2x-4", "f1": "x-4", "f3": "x^2-4", "L": "-4x"},
+                {"k": "6", "K": "+6", "r": "2x+6", "f1": "x+6", "f3": "x^2+6", "L": "6x"}
             ]
         },
         {

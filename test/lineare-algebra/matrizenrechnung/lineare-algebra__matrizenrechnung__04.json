@@ -38,7 +38,20 @@
         {
             "frage": "Für \\(A=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}\\): Welche Matrix ist \\(A^{-1}\\)?",
             "antworten": ["\\(\\begin{pmatrix}\\frac12&0\\\\0&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}\\)", "\\(\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix}\\)", "\\(\\begin{pmatrix}-2&0\\\\0&-1\\end{pmatrix}\\)"],
-            "fehler": ["Diagonaleinträge nicht invertiert", "Diagonaleinträge nur vertauscht", "Vorzeichenwechsel mit Invertieren verwechselt"]
+            "fehler": ["Diagonaleinträge nicht invertiert", "Diagonaleinträge nur vertauscht", "Vorzeichenwechsel mit Invertieren verwechselt"],
+            "vorlage": {
+                "frage": "Für \\(A=\\begin{pmatrix}[[a]]&0\\\\0&[[b]]\\end{pmatrix}\\): Welche Matrix ist \\(A^{-1}\\)?",
+                "antworten": ["\\(\\begin{pmatrix}[[ia]]&0\\\\0&[[ib]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[a]]&0\\\\0&[[b]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[b]]&0\\\\0&[[a]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[na]]&0\\\\0&[[nb]]\\end{pmatrix}\\)"]
+            },
+            "rechnung": {"na": "-a", "nb": "-b"},
+            "varianten": [
+                {"a": "2", "b": "1", "ia": "\\frac12", "ib": "1", "na": "-2", "nb": "-1"},
+                {"a": "4", "b": "1", "ia": "\\frac14", "ib": "1", "na": "-4", "nb": "-1"},
+                {"a": "1", "b": "3", "ia": "1", "ib": "\\frac13", "na": "-1", "nb": "-3"},
+                {"a": "5", "b": "2", "ia": "\\frac15", "ib": "\\frac12", "na": "-5", "nb": "-2"},
+                {"a": "2", "b": "4", "ia": "\\frac12", "ib": "\\frac14", "na": "-2", "nb": "-4"},
+                {"a": "3", "b": "1", "ia": "\\frac13", "ib": "1", "na": "-3", "nb": "-1"}
+            ]
         },
         {
             "frage": "Bei der Reduktion von \\((A\\mid E_2)\\) entsteht links eine Nullzeile. Welche Folgerung ist richtig?",

@@ -1,9 +1,15 @@
-"""Check 4: Erlöse, Kosten, Gewinn – Kennzahlen.
+"""Check 4: Erlös, Kosten, Gewinn – Kennzahlen.
 
 Gegeben sind alle drei Produktionsmatrizen, die produzierten Mengen, die
 Verkaufspreise und die Fixkosten (im Text) sowie die Kosten je ME aller
 Güter (als Tabelle, visual „tabelle“). Güter und Matrizen heißen nach dem
-Sachkontext (siehe szenarien.py).
+Sachkontext (siehe szenarien.py). Alle drei Matrizen werden genannt, obwohl
+zwei genügen: Die passenden herauszusuchen gehört zur Aufgabe.
+
+Plausibilität: Preise zwischen 80 % und 180 % der variablen Stückkosten
+(negative Stückdeckungsbeiträge sind erlaubt), Deckungsbeitrag insgesamt
+positiv, Fixkosten in der Größenordnung des Deckungsbeitrags (meist Gewinn,
+gelegentlich Verlust).
 
 10 Fragen:
   1. variable Stückkosten der Güter der letzten Stufe
@@ -64,11 +70,10 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     continue
                 nR, nZ, nE, rz, ze, re = result
 
-                m = _random_vec(rng, nE, low=1, high=9)
+                m = _random_vec(rng, nE, low=2, high=15)
                 k_R = _random_vec(rng, nR, low=1, high=9)
                 k_Z = _random_vec(rng, nZ, low=1, high=9)
                 k_E = _random_vec(rng, nE, low=1, high=9)
-                K_fix = rng.randint(10, 80) * 100  # 1000 – 8000 in 100er-Schritten
 
                 # Variable Stückkosten: k_v_j = k_R^T · RE_col_j + k_Z^T · ZE_col_j + k_E_j
                 k_v = []
@@ -76,15 +81,10 @@ class EkgKennzahlenGenerator(TaskGenerator):
                     kv_j = dot(k_R, _col(re, j)) + dot(k_Z, _col(ze, j)) + k_E[j]
                     k_v.append(kv_j)
 
-                # Preis pro Stück: um Aufgaben spannender zu machen,
-                # Preis = k_v_j ± Δ (mal positiv, mal negativ)
-                p = []
-                for j in range(nE):
-                    delta = rng.randint(-200, 600)
-                    p.append(k_v[j] + delta)
-                # Preise müssen positiv sein
-                if any(pj <= 0 for pj in p):
-                    continue
+                # Preis je ME: 80 % bis 180 % der variablen Stückkosten, auf 5 GE
+                # gerundet. Ein negativer Stückdeckungsbeitrag ist ausdrücklich
+                # möglich (kommt in der Praxis vor).
+                p = [max(5, round(kv * rng.uniform(0.8, 1.8) / 5) * 5) for kv in k_v]
 
                 # Stückdeckungsbeiträge
                 db = [p[j] - k_v[j] for j in range(nE)]
@@ -97,6 +97,13 @@ class EkgKennzahlenGenerator(TaskGenerator):
                 fk1 = dot(k_Z, z)    # Fertigungskosten 1. Stufe
                 fk2 = dot(k_E, m)    # Fertigungskosten 2. Stufe
                 K_var_total = rohstoffkosten + fk1 + fk2
+                db_gesamt = dot(p, m) - K_var_total
+                # Insgesamt soll das Programm die variablen Kosten decken.
+                if db_gesamt < 300:
+                    continue
+                # Fixkosten passend zur Größenordnung: meist Gewinn, in etwa
+                # einem Viertel der Fälle Verlust (höchstens 40 % des DB).
+                K_fix = max(500, round(db_gesamt * rng.uniform(0.35, 1.4) / 100) * 100)
                 K_total = K_var_total + K_fix
                 erloesval = dot(p, m)
                 deckungsbeitrag = erloesval - K_var_total

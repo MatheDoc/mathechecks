@@ -22,8 +22,8 @@
         },
         {
             "frage": "Wie groß ist das Maximum von \\(Z(t)=5+2t\\) auf \\([0;3]\\)?",
-            "antworten": ["\\(11\\)", "\\(5\\)", "\\(10\\)", "\\(8\\)"],
-            "fehler": ["Wert am unteren Randpunkt verwendet", "Konstantenanteil nicht addiert", "Parameter und Funktionswert addiert"]
+            "antworten": ["\\(11\\)", "\\(5\\)", "\\(6\\)", "\\(8\\)"],
+            "fehler": ["Wert am unteren Randpunkt verwendet", "Konstantenanteil nicht addiert", "Koeffizienten von \\(t\\) nicht berücksichtigt"]
         },
         {
             "frage": "Die Zielgröße lautet \\(Z(t)=18\\) für \\(2\\le t\\le7\\). Wo wird das Maximum erreicht?",

@@ -1,32 +1,32 @@
 {
     "fragen": [
         {
-            "frage": "Es sei \\(A\\): ‚Eine Person putzt regelmäßig die Zähne.‘ Was bedeutet \\(P(A)\\)?",
-            "antworten": ["Wahrscheinlichkeit für regelmäßiges Zähneputzen", "Ereignis ‚regelmäßiges Zähneputzen‘", "Wahrscheinlichkeit für nicht regelmäßiges Zähneputzen", "Wahrscheinlichkeit, dass alle Personen regelmäßig putzen"],
-            "fehler": ["Ereignis A und seine Wahrscheinlichkeit nicht unterschieden", "Ereignis durch sein Gegenereignis ersetzt", "Einzelauswahl fälschlich als Aussage über alle Personen gelesen"]
+            "frage": "Es sei \\(A\\): ‚An einem Tag regnet es.‘ Was bedeutet \\(P(A)\\)?",
+            "antworten": ["Wahrscheinlichkeit, dass es regnet", "Ereignis ‚Es regnet‘", "Wahrscheinlichkeit, dass es nicht regnet", "Wahrscheinlichkeit, dass es an jedem Tag regnet"],
+            "fehler": ["Ereignis A und seine Wahrscheinlichkeit nicht unterschieden", "Ereignis durch sein Gegenereignis ersetzt", "Einzelnen Tag fälschlich als Aussage über alle Tage gelesen"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚Eine Person putzt regelmäßig die Zähne.‘ Was bedeutet \\(P(\\overline{A})\\)?",
-            "antworten": ["Wahrscheinlichkeit für nicht regelmäßiges Zähneputzen", "Wahrscheinlichkeit für regelmäßiges Zähneputzen", "Ereignis ‚nicht regelmäßiges Zähneputzen‘", "Wahrscheinlichkeit, dass keine Person regelmäßig putzt"],
-            "fehler": ["Komplementzeichen ignoriert", "Gegenereignis und seine Wahrscheinlichkeit nicht unterschieden", "Einzelauswahl fälschlich als Aussage über alle Personen gelesen"]
+            "frage": "Es sei \\(A\\): ‚An einem Tag regnet es.‘ Was bedeutet \\(P(\\overline{A})\\)?",
+            "antworten": ["Wahrscheinlichkeit, dass es nicht regnet", "Wahrscheinlichkeit, dass es regnet", "Ereignis ‚Es regnet nicht‘", "Wahrscheinlichkeit, dass es an keinem Tag regnet"],
+            "fehler": ["Komplementzeichen ignoriert", "Gegenereignis und seine Wahrscheinlichkeit nicht unterschieden", "Einzelnen Tag fälschlich als Aussage über alle Tage gelesen"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚regelmäßiges Zähneputzen‘ und \\(B\\): ‚gesunde Zähne‘. Was bedeutet \\(P(A\\cap B)\\)?",
-            "antworten": ["Wahrscheinlichkeit für regelmäßiges Putzen und gesunde Zähne", "Wahrscheinlichkeit für regelmäßiges Putzen oder gesunde Zähne", "Wahrscheinlichkeit für regelmäßiges Putzen ohne gesunde Zähne", "Wahrscheinlichkeit für keine der beiden Eigenschaften"],
+            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Was bedeutet \\(P(A\\cap B)\\)?",
+            "antworten": ["Wahrscheinlichkeit für Regen und einen pünktlichen Bus", "Wahrscheinlichkeit für Regen oder einen pünktlichen Bus", "Wahrscheinlichkeit für Regen und einen unpünktlichen Bus", "Wahrscheinlichkeit für keines der beiden Ereignisse"],
             "fehler": ["Schnittmenge als Oder-Verknüpfung gelesen", "Gegenereignis von B ergänzt", "Schnittmenge der beiden Gegenereignisse gewählt"]
         },
         {
-            "frage": "Es sei \\(A\\): ‚regelmäßiges Zähneputzen‘ und \\(B\\): ‚gesunde Zähne‘. Was bedeutet \\(P(A\\cup B)\\)?",
-            "antworten": ["Wahrscheinlichkeit für mindestens eine der Eigenschaften", "Wahrscheinlichkeit für regelmäßiges Putzen und gesunde Zähne", "Wahrscheinlichkeit für genau eine der beiden Eigenschaften", "Wahrscheinlichkeit für keine der beiden Eigenschaften"],
+            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Was bedeutet \\(P(A\\cup B)\\)?",
+            "antworten": ["Wahrscheinlichkeit für mindestens eines der Ereignisse", "Wahrscheinlichkeit für Regen und einen pünktlichen Bus", "Wahrscheinlichkeit für genau eines der beiden Ereignisse", "Wahrscheinlichkeit für keines der beiden Ereignisse"],
             "fehler": ["Vereinigung als Schnittmenge gelesen", "Gemeinsames Eintreten fälschlich ausgeschlossen", "Gegenereignis der Vereinigung gewählt"]
         },
         {
-            "frage": "A: regelmäßiges Zähneputzen, B: gesunde Zähne. Welche Schreibweise passt zu „nicht regelmäßig putzen und gesunde Zähne haben“?",
+            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet nicht und der Bus ist pünktlich“?",
             "antworten": ["\\(P(\\overline{A}\\cap B)\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(\\overline{A}\\cup B)\\)", "\\(P(A\\cap B)\\)"],
             "fehler": ["Komplement dem falschen Ereignis zugeordnet", "Und-Verknüpfung als Oder-Verknüpfung geschrieben", "Verneinung von A ausgelassen"]
         },
         {
-            "frage": "A: regelmäßiges Zähneputzen, B: gesunde Zähne. Welche Schreibweise passt zu „regelmäßig putzen oder keine gesunden Zähne haben“?",
+            "frage": "Es sei \\(A\\): ‚Es regnet‘ und \\(B\\): ‚Der Bus ist pünktlich‘. Welche Schreibweise passt zu „Es regnet oder der Bus ist nicht pünktlich“?",
             "antworten": ["\\(P(A\\cup\\overline{B})\\)", "\\(P(A\\cap\\overline{B})\\)", "\\(P(\\overline{A}\\cup B)\\)", "\\(P(A\\cup B)\\)"],
             "fehler": ["Oder-Verknüpfung als Und-Verknüpfung geschrieben", "Komplemente beiden Ereignissen falsch zugeordnet", "Verneinung von B ausgelassen"]
         },

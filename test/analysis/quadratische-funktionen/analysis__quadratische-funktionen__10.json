@@ -18,7 +18,20 @@
         {
             "frage": "Der Scheitel ist \\(S(-2\\mid5)\\). Welcher Scheitelpunktansatz passt?",
             "antworten": ["\\(f(x)=a(x+2)^2+5\\)", "\\(f(x)=a(x-2)^2+5\\)", "\\(f(x)=a(x+2)^2-5\\)", "\\(f(x)=a(x-2)(x-5)\\)"],
-            "fehler": ["Vorzeichen der x-Koordinate in der Klammer nicht gewechselt", "Vorzeichen der y-Koordinate außerhalb der Klammer gewechselt", "Scheitelkoordinaten fälschlich als Nullstellen verwendet"]
+            "fehler": ["Vorzeichen der x-Koordinate in der Klammer nicht gewechselt", "Vorzeichen der y-Koordinate außerhalb der Klammer gewechselt", "Scheitelkoordinaten fälschlich als Nullstellen verwendet"],
+            "vorlage": {
+                "frage": "Der Scheitel ist \\(S(-[[k]]\\mid[[e]])\\). Welcher Scheitelpunktansatz passt?",
+                "antworten": ["\\(f(x)=a(x+[[k]])^2+[[e]]\\)","\\(f(x)=a(x-[[k]])^2+[[e]]\\)","\\(f(x)=a(x+[[k]])^2-[[e]]\\)","\\(f(x)=a(x-[[k]])(x-[[e]])\\)"]
+            },
+            "varianten": [
+                {"k": "2", "e": "5"},
+                {"k": "1", "e": "3"},
+                {"k": "3", "e": "2"},
+                {"k": "4", "e": "1"},
+                {"k": "2", "e": "6"},
+                {"k": "5", "e": "4"},
+                {"k": "3", "e": "7"}
+            ]
         },
         {
             "frage": "Für \\(f(x)=a(x-1)^2+3\\) liegt \\(P(0\\mid7)\\) auf dem Graphen. Welche Gleichung entsteht durch Einsetzen?",
@@ -28,7 +41,22 @@
         {
             "frage": "Für \\(f(x)=a(x-1)^2+3\\) liegt \\(P(0\\mid7)\\) auf dem Graphen. Wie groß ist \\(a\\)?",
             "antworten": ["\\(4\\)", "\\(10\\)", "\\(-4\\)", "\\(7\\)"],
-            "fehler": ["Die beiden Seiten addiert statt \\(3\\) zu subtrahieren", "Vorzeichen beim Auflösen von \\(7=a+3\\) vertauscht", "Den Funktionswert direkt als Streckfaktor übernommen"]
+            "fehler": ["Die beiden Seiten addiert statt \\(3\\) zu subtrahieren", "Vorzeichen beim Auflösen von \\(7=a+3\\) vertauscht", "Den Funktionswert direkt als Streckfaktor übernommen"],
+            "vorlage": {
+                "frage": "Für \\(f(x)=a(x-1)^2+[[e]]\\) liegt \\(P(0\\mid[[y]])\\) auf dem Graphen. Wie groß ist \\(a\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[s]]\\)","\\([[n]]\\)","\\([[y]]\\)"],
+                "fehler": ["Die beiden Seiten addiert statt \\([[e]]\\) zu subtrahieren","Vorzeichen beim Auflösen von \\([[y]]=a+[[e]]\\) vertauscht","Den Funktionswert direkt als Streckfaktor übernommen"]
+            },
+            "rechnung": {"r": "y-e", "s": "y+e", "n": "e-y"},
+            "varianten": [
+                {"e": "3", "y": "7", "r": "4", "s": "10", "n": "-4"},
+                {"e": "2", "y": "5", "r": "3", "s": "7", "n": "-3"},
+                {"e": "1", "y": "6", "r": "5", "s": "7", "n": "-5"},
+                {"e": "4", "y": "9", "r": "5", "s": "13", "n": "-5"},
+                {"e": "5", "y": "8", "r": "3", "s": "13", "n": "-3"},
+                {"e": "2", "y": "9", "r": "7", "s": "11", "n": "-7"},
+                {"e": "6", "y": "7", "r": "1", "s": "13", "n": "-1"}
+            ]
         },
         {
             "frage": "Für \\(f(x)=a(x+1)(x-2)\\) liegt \\(P(0\\mid-4)\\) auf dem Graphen. Welche Gleichung entsteht?",
@@ -38,7 +66,21 @@
         {
             "frage": "Der Punkt \\(P(2\\mid5)\\) liegt auf \\(f(x)=ax^2+bx+c\\). Welche Bedingung folgt?",
             "antworten": ["\\(4a+2b+c=5\\)", "\\(2a+2b+c=5\\)", "\\(4a+5b+c=2\\)", "\\(4a+2b+5=c\\)"],
-            "fehler": ["Beim quadratischen Term \\(2^2\\) nicht berechnet", "x- und y-Koordinate beim Einsetzen teilweise vertauscht", "Funktionswert fälschlich in den Funktionsterm eingebaut"]
+            "fehler": ["Beim quadratischen Term \\(2^2\\) nicht berechnet", "x- und y-Koordinate beim Einsetzen teilweise vertauscht", "Funktionswert fälschlich in den Funktionsterm eingebaut"],
+            "vorlage": {
+                "frage": "Der Punkt \\(P([[x]]\\mid[[y]])\\) liegt auf \\(f(x)=ax^2+bx+c\\). Welche Bedingung folgt?",
+                "antworten": ["\\([[q]]a+[[x]]b+c=[[y]]\\)","\\([[x]]a+[[x]]b+c=[[y]]\\)","\\([[q]]a+[[y]]b+c=[[x]]\\)","\\([[q]]a+[[x]]b+[[y]]=c\\)"],
+                "fehler": ["Beim quadratischen Term \\([[x]]^2\\) nicht berechnet","x- und y-Koordinate beim Einsetzen teilweise vertauscht","Funktionswert fälschlich in den Funktionsterm eingebaut"]
+            },
+            "rechnung": {"q": "x*x"},
+            "varianten": [
+                {"x": "2", "y": "5", "q": "4"},
+                {"x": "3", "y": "4", "q": "9"},
+                {"x": "2", "y": "7", "q": "4"},
+                {"x": "3", "y": "10", "q": "9"},
+                {"x": "4", "y": "3", "q": "16"},
+                {"x": "3", "y": "5", "q": "9"}
+            ]
         },
         {
             "frage": "Welche Angabe reicht allein noch nicht aus, um eine quadratische Funktion eindeutig zu bestimmen?",

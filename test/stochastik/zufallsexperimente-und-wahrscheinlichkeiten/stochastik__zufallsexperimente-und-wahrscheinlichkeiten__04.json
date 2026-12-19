@@ -3,7 +3,21 @@
         {
             "frage": "Eine Reißzwecke landet bei 200 Würfen 124-mal mit der Spitze nach oben. Welcher Schätzwert ergibt sich für die Wahrscheinlichkeit von „Spitze oben“?",
             "antworten": ["\\(0{,}62\\)", "\\(124\\)", "\\(0{,}38\\)", "\\(1{,}24\\)"],
-            "fehler": ["Absolute statt relative Häufigkeit", "Relative Häufigkeit des Gegenereignisses", "Durch 100 statt durch 200 geteilt"]
+            "fehler": ["Absolute statt relative Häufigkeit", "Relative Häufigkeit des Gegenereignisses", "Durch 100 statt durch 200 geteilt"],
+            "vorlage": {
+                "frage": "Eine Reißzwecke landet bei [[n]] Würfen [[k]]-mal mit der Spitze nach oben. Welcher Schätzwert ergibt sich für die Wahrscheinlichkeit von „Spitze oben“?",
+                "antworten": ["\\([[r]]\\)","\\([[k]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Absolute statt relative Häufigkeit","Relative Häufigkeit des Gegenereignisses","Durch 100 statt durch [[n]] geteilt"]
+            },
+            "rechnung": {"r": "k/n", "f2": "1-k/n", "f3": "k/100"},
+            "varianten": [
+                {"n": "200", "k": "124", "r": "0{,}62", "f2": "0{,}38", "f3": "1{,}24"},
+                {"n": "500", "k": "310", "r": "0{,}62", "f2": "0{,}38", "f3": "3{,}1"},
+                {"n": "200", "k": "86", "r": "0{,}43", "f2": "0{,}57", "f3": "0{,}86"},
+                {"n": "400", "k": "240", "r": "0{,}6", "f2": "0{,}4", "f3": "2{,}4"},
+                {"n": "250", "k": "150", "r": "0{,}6", "f2": "0{,}4", "f3": "1{,}5"},
+                {"n": "500", "k": "145", "r": "0{,}29", "f2": "0{,}71", "f3": "1{,}45"}
+            ]
         },
         {
             "frage": "Was besagt das empirische Gesetz der großen Zahlen?",
@@ -23,7 +37,19 @@
         {
             "frage": "Ein fairer Würfel wird 600-mal geworfen. Mit wie vielen Sechsen ist ungefähr zu rechnen?",
             "antworten": ["\\(100\\)", "\\(6\\)", "\\(60\\)", "\\(500\\)"],
-            "fehler": ["Augenzahl statt Anzahl", "Durch 10 statt durch 6 geteilt", "Anzahl der Nicht-Sechsen"]
+            "fehler": ["Augenzahl statt Anzahl", "Durch 10 statt durch 6 geteilt", "Anzahl der Nicht-Sechsen"],
+            "vorlage": {
+                "frage": "Ein fairer Würfel wird [[n]]-mal geworfen. Mit wie vielen Sechsen ist ungefähr zu rechnen?",
+                "antworten": ["\\([[r]]\\)","\\(6\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "n/6", "f2": "n/10", "f3": "5*n/6"},
+            "varianten": [
+                {"n": "600", "r": "100", "f2": "60", "f3": "500"},
+                {"n": "300", "r": "50", "f2": "30", "f3": "250"},
+                {"n": "120", "r": "20", "f2": "12", "f3": "100"},
+                {"n": "240", "r": "40", "f2": "24", "f3": "200"},
+                {"n": "900", "r": "150", "f2": "90", "f3": "750"}
+            ]
         },
         {
             "frage": "Ein fairer Würfel wird 600-mal geworfen. Welche Aussage über die Anzahl der Sechsen ist richtig?",
@@ -38,7 +64,21 @@
         {
             "frage": "Bei 1 000 Würfen tritt ein Ereignis 350-mal ein. Mit wie vielen Treffern ist bei 200 weiteren Würfen etwa zu rechnen?",
             "antworten": ["\\(70\\)", "\\(35\\)", "\\(350\\)", "\\(130\\)"],
-            "fehler": ["Mit 100 statt 200 Würfen gerechnet", "Bisherige Trefferzahl übernommen", "Mit der Gegenwahrscheinlichkeit gerechnet"]
+            "fehler": ["Mit 100 statt 200 Würfen gerechnet", "Bisherige Trefferzahl übernommen", "Mit der Gegenwahrscheinlichkeit gerechnet"],
+            "vorlage": {
+                "frage": "Bei 1 000 Würfen tritt ein Ereignis [[k]]-mal ein. Mit wie vielen Treffern ist bei [[m]] weiteren Würfen etwa zu rechnen?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[k]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Mit 100 statt [[m]] Würfen gerechnet","Bisherige Trefferzahl übernommen","Mit der Gegenwahrscheinlichkeit gerechnet"]
+            },
+            "rechnung": {"r": "k/1000*m", "f1": "k/10", "f3": "m-k/1000*m"},
+            "varianten": [
+                {"k": "350", "m": "200", "r": "70", "f1": "35", "f3": "130"},
+                {"k": "420", "m": "500", "r": "210", "f1": "42", "f3": "290"},
+                {"k": "150", "m": "400", "r": "60", "f1": "15", "f3": "340"},
+                {"k": "600", "m": "300", "r": "180", "f1": "60", "f3": "120"},
+                {"k": "250", "m": "200", "r": "50", "f1": "25", "f3": "150"},
+                {"k": "80", "m": "500", "r": "40", "f1": "8", "f3": "460"}
+            ]
         },
         {
             "frage": "Mit wachsender Wurfanzahl \\(n\\): Was passiert typischerweise mit der Abweichung der Trefferzahl von \\(n\\cdot p\\)?",

@@ -3,12 +3,12 @@
         {
             "frage": "Wie lautet die Annuitätenformel?",
             "antworten": ["\\(A = \\dfrac{K_0 \\cdot q^n \\cdot (q-1)}{q^n - 1}\\)", "\\(A = \\dfrac{K_0 \\cdot (q^n - 1)}{q^n \\cdot (q-1)}\\)", "\\(A = K_0 \\cdot q^n\\)", "\\(A = \\dfrac{K_0}{n}\\)"],
-            "fehler": ["Das ist die Barwertformel mit K_0 statt r", "Das ist die Zinseszinsformel", "Das wäre eine zinslose Ratenzahlung"]
+            "fehler": ["Das ist die Barwertformel mit \\(K_0\\) statt \\(r\\)", "Das ist die Zinseszinsformel", "Das wäre eine zinslose Ratenzahlung"]
         },
         {
             "frage": "Welcher Zusammenhang besteht zwischen Annuität und erster Tilgung?",
             "antworten": ["\\(A = T_1 \\cdot q^n\\)", "\\(A = T_1 + q^n\\)", "\\(A = T_1 \\cdot n\\)", "\\(A = \\dfrac{T_1}{q^n}\\)"],
-            "fehler": ["Der Zusammenhang ist multiplikativ", "Die Laufzeit steht im Exponenten", "T_1 wird aufgezinst, nicht abgezinst"]
+            "fehler": ["Der Zusammenhang ist multiplikativ", "Die Laufzeit steht im Exponenten", "\\(T_1\\) wird aufgezinst, nicht abgezinst"]
         },
         {
             "frage": "Wie wird die Tilgung des ersten Jahres berechnet?",
@@ -18,7 +18,7 @@
         {
             "frage": "Die Annuität ist gegeben, gesucht ist die Darlehenssumme \\(K_0\\). Wie geht man vor?",
             "antworten": ["Den Bruch \\(\\frac{q^n \\cdot (q-1)}{q^n - 1}\\) ausrechnen und \\(A\\) dadurch teilen", "\\(A\\) mit \\(n\\) multiplizieren", "\\(A\\) durch \\(q^n\\) teilen", "Den Logarithmus bilden"],
-            "fehler": ["Das ignoriert die Zinsen", "Das ist nur die Abzinsung einer einzelnen Zahlung", "Der Logarithmus wird bei gesuchtem n gebraucht"]
+            "fehler": ["Das ignoriert die Zinsen", "Das ist nur die Abzinsung einer einzelnen Zahlung", "Der Logarithmus wird bei gesuchtem \\(n\\) gebraucht"]
         },
         {
             "frage": "Bei einem Annuitätendarlehen sind \\(K_0\\), \\(p\\) und \\(A\\) bekannt, die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?",

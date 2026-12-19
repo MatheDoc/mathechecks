@@ -138,6 +138,20 @@
                 "Erste statt zweite Ableitung bei \\(x=1\\) eingesetzt",
                 "Funktion statt zweite Ableitung bei \\(x=1\\) eingesetzt",
                 "In der zweiten Ableitung den Koeffizienten \\(b\\) mit \\(c\\) verwechselt"
+            ],
+            "vorlage": {
+                "frage": "Für \\(f(x)=ax^3+bx^2+cx+d\\) gilt \\(f^{\\prime\\prime}([[k]])=0\\). Welche Gleichung folgt?",
+                "antworten": ["\\([[r]]=0\\)","\\([[f1]]=0\\)","\\([[f2]]=0\\)","\\([[f3]]=0\\)"],
+                "fehler": ["Erste statt zweite Ableitung bei \\(x=[[k]]\\) eingesetzt","Funktion statt zweite Ableitung bei \\(x=[[k]]\\) eingesetzt","In der zweiten Ableitung den Koeffizienten \\(b\\) mit \\(c\\) verwechselt"]
+            },
+            "rechnung": {"r": "term(6*k,0).replace('x','a')+'+2b'", "f1": "term(3*k*k,2*k,0).replace('x^2','a').replace('x','b')+'+c'", "f2": "term(k**3,k*k,k,0).replace('x^3','a').replace('x^2','b').replace('x','c')+'+d'", "f3": "term(6*k,0).replace('x','a')+'+2c'"},
+            "varianten": [
+                {"k": "1", "r": "6a+2b", "f1": "3a+2b+c", "f2": "a+b+c+d", "f3": "6a+2c"},
+                {"k": "2", "r": "12a+2b", "f1": "12a+4b+c", "f2": "8a+4b+2c+d", "f3": "12a+2c"},
+                {"k": "-1", "r": "-6a+2b", "f1": "3a-2b+c", "f2": "-a+b-c+d", "f3": "-6a+2c"},
+                {"k": "3", "r": "18a+2b", "f1": "27a+6b+c", "f2": "27a+9b+3c+d", "f3": "18a+2c"},
+                {"k": "-2", "r": "-12a+2b", "f1": "12a-4b+c", "f2": "-8a+4b-2c+d", "f3": "-12a+2c"},
+                {"k": "4", "r": "24a+2b", "f1": "48a+8b+c", "f2": "64a+16b+4c+d", "f3": "24a+2c"}
             ]
         }
     ]

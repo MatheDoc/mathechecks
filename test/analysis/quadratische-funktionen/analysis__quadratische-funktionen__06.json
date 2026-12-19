@@ -8,7 +8,21 @@
         {
             "frage": "Welche Nullstellen hat \\(f(x)=4(x+1)(x-5)\\)?",
             "antworten": ["\\(x_1=-1\\) und \\(x_2=5\\)", "\\(x_1=1\\) und \\(x_2=-5\\)", "\\(x_1=4\\) und \\(x_2=5\\)", "\\(x_1=-4\\) und \\(x_2=-1\\)"],
-            "fehler": ["Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt", "Vorfaktor \\(4\\) fälschlich als erste Nullstelle verwendet", "Der Vorfaktor \\(4\\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \\(5\\) übersehen"]
+            "fehler": ["Bei beiden Linearfaktoren das Vorzeichen der Nullstelle nicht gewechselt", "Vorfaktor \\(4\\) fälschlich als erste Nullstelle verwendet", "Der Vorfaktor \\(4\\) wurde mit falschem Vorzeichen als Nullstelle verwendet und die Nullstelle \\(5\\) übersehen"],
+            "vorlage": {
+                "frage": "Welche Nullstellen hat \\(f(x)=4([[A]])([[B]])\\)?",
+                "antworten": ["\\(x_1=[[a]]\\) und \\(x_2=[[b]]\\)","\\(x_1=[[na]]\\) und \\(x_2=[[nb]]\\)","\\(x_1=4\\) und \\(x_2=[[b]]\\)","\\(x_1=-4\\) und \\(x_2=[[a]]\\)"]
+            },
+            "rechnung": {"A": "term(1,-a)", "B": "term(1,-b)", "na": "-a", "nb": "-b"},
+            "varianten": [
+                {"a": "-1", "b": "5", "A": "x+1", "B": "x-5", "na": "1", "nb": "-5"},
+                {"a": "-2", "b": "3", "A": "x+2", "B": "x-3", "na": "2", "nb": "-3"},
+                {"a": "-3", "b": "1", "A": "x+3", "B": "x-1", "na": "3", "nb": "-1"},
+                {"a": "-1", "b": "6", "A": "x+1", "B": "x-6", "na": "1", "nb": "-6"},
+                {"a": "-2", "b": "7", "A": "x+2", "B": "x-7", "na": "2", "nb": "-7"},
+                {"a": "-5", "b": "2", "A": "x+5", "B": "x-2", "na": "5", "nb": "-2"},
+                {"a": "-3", "b": "2", "A": "x+3", "B": "x-2", "na": "3", "nb": "-2"}
+            ]
         },
         {
             "frage": "Welche Nullstelle gehört zum Faktor \\(x+7\\)?",
@@ -18,7 +32,21 @@
         {
             "frage": "Welche Nullstellen hat \\(f(x)=3x(x-4)\\)?",
             "antworten": ["\\(x_1=0\\) und \\(x_2=4\\)", "\\(x_1=3\\) und \\(x_2=4\\)", "\\(x_1=0\\) und \\(x_2=-4\\)", "\\(x_1=3\\) und \\(x_2=-4\\)"],
-            "fehler": ["Vorfaktor \\(3\\) statt Faktor \\(x\\) als Nullstelle gedeutet", "Beim Faktor \\(x-4\\) wurde das Vorzeichen beim Nullsetzen nicht gewechselt", "Vorfaktor als Nullstelle verwendet und zusätzlich das Vorzeichen der zweiten Nullstelle vertauscht"]
+            "fehler": ["Vorfaktor \\(3\\) statt Faktor \\(x\\) als Nullstelle gedeutet", "Beim Faktor \\(x-4\\) wurde das Vorzeichen beim Nullsetzen nicht gewechselt", "Vorfaktor als Nullstelle verwendet und zusätzlich das Vorzeichen der zweiten Nullstelle vertauscht"],
+            "vorlage": {
+                "frage": "Welche Nullstellen hat \\(f(x)=3x(x-[[b]])\\)?",
+                "antworten": ["\\(x_1=0\\) und \\(x_2=[[b]]\\)","\\(x_1=3\\) und \\(x_2=[[b]]\\)","\\(x_1=0\\) und \\(x_2=[[n]]\\)","\\(x_1=3\\) und \\(x_2=[[n]]\\)"],
+                "fehler": ["Vorfaktor \\(3\\) statt Faktor \\(x\\) als Nullstelle gedeutet","Beim Faktor \\(x-[[b]]\\) wurde das Vorzeichen beim Nullsetzen nicht gewechselt","Vorfaktor als Nullstelle verwendet und zusätzlich das Vorzeichen der zweiten Nullstelle vertauscht"]
+            },
+            "rechnung": {"n": "-b"},
+            "varianten": [
+                {"b": "4", "n": "-4"},
+                {"b": "2", "n": "-2"},
+                {"b": "5", "n": "-5"},
+                {"b": "1", "n": "-1"},
+                {"b": "6", "n": "-6"},
+                {"b": "7", "n": "-7"}
+            ]
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=(x-2)^2\\)?",
@@ -33,7 +61,22 @@
         {
             "frage": "Welche Nullstellen hat \\(f(x)=(x-2)^2-9\\)?",
             "antworten": ["\\(x_1=5\\) und \\(x_2=-1\\)", "\\(x_1=3\\) und \\(x_2=-3\\)", "\\(x_1=11\\) und \\(x_2=-7\\)", "\\(x_1=5\\) und \\(x_2=1\\)"],
-            "fehler": ["Verschiebung \\(d=2\\) nach dem Wurzelziehen nicht berücksichtigt", "Nicht die Wurzel aus \\(9\\), sondern \\(9\\) addiert und subtrahiert", "Beim kleineren Wert \\(2-3\\) das Vorzeichen falsch berechnet"]
+            "fehler": ["Verschiebung \\(d=2\\) nach dem Wurzelziehen nicht berücksichtigt", "Nicht die Wurzel aus \\(9\\), sondern \\(9\\) addiert und subtrahiert", "Beim kleineren Wert \\(2-3\\) das Vorzeichen falsch berechnet"],
+            "vorlage": {
+                "frage": "Welche Nullstellen hat \\(f(x)=(x-[[d]])^2-[[q]]\\)?",
+                "antworten": ["\\(x_1=[[s]]\\) und \\(x_2=[[t]]\\)","\\(x_1=[[w]]\\) und \\(x_2=[[nw]]\\)","\\(x_1=[[u]]\\) und \\(x_2=[[v]]\\)","\\(x_1=[[s]]\\) und \\(x_2=[[e]]\\)"],
+                "fehler": ["Verschiebung \\(d=[[d]]\\) nach dem Wurzelziehen nicht berücksichtigt","Nicht die Wurzel aus \\([[q]]\\), sondern \\([[q]]\\) addiert und subtrahiert","Beim kleineren Wert \\([[d]]-[[w]]\\) das Vorzeichen falsch berechnet"]
+            },
+            "rechnung": {"q": "w*w", "s": "d+w", "t": "d-w", "nw": "-w", "u": "d+w*w", "v": "d-w*w", "e": "w-d"},
+            "varianten": [
+                {"d": "2", "w": "3", "q": "9", "s": "5", "t": "-1", "nw": "-3", "u": "11", "v": "-7", "e": "1"},
+                {"d": "1", "w": "2", "q": "4", "s": "3", "t": "-1", "nw": "-2", "u": "5", "v": "-3", "e": "1"},
+                {"d": "1", "w": "3", "q": "9", "s": "4", "t": "-2", "nw": "-3", "u": "10", "v": "-8", "e": "2"},
+                {"d": "3", "w": "4", "q": "16", "s": "7", "t": "-1", "nw": "-4", "u": "19", "v": "-13", "e": "1"},
+                {"d": "2", "w": "5", "q": "25", "s": "7", "t": "-3", "nw": "-5", "u": "27", "v": "-23", "e": "3"},
+                {"d": "1", "w": "4", "q": "16", "s": "5", "t": "-3", "nw": "-4", "u": "17", "v": "-15", "e": "3"},
+                {"d": "3", "w": "5", "q": "25", "s": "8", "t": "-2", "nw": "-5", "u": "28", "v": "-22", "e": "2"}
+            ]
         },
         {
             "frage": "Besitzt \\(f(x)=(x+1)^2+4\\) reelle Nullstellen?",
@@ -43,12 +86,41 @@
         {
             "frage": "Welche Nullstellen hat \\(f(x)=2x^2-6x\\)?",
             "antworten": ["\\(x_1=0\\) und \\(x_2=3\\)", "\\(x=3\\)", "\\(x_1=0\\) und \\(x_2=6\\)", "\\(x_1=0\\) und \\(x_2=-3\\)"],
-            "fehler": ["Nullstelle \\(x=0\\) beim Ausklammern verloren", "nur \\(x\\), nicht \\(2x\\) ausgeklammert", "Vorzeichenfehler"]
+            "fehler": ["Nullstelle \\(x=0\\) beim Ausklammern verloren", "nur \\(x\\), nicht \\(2x\\) ausgeklammert", "Vorzeichenfehler"],
+            "vorlage": {
+                "frage": "Welche Nullstellen hat \\(f(x)=[[T]]\\)?",
+                "antworten": ["\\(x_1=0\\) und \\(x_2=[[r]]\\)","\\(x=[[r]]\\)","\\(x_1=0\\) und \\(x_2=[[z]]\\)","\\(x_1=0\\) und \\(x_2=[[n]]\\)"]
+            },
+            "rechnung": {"T": "term(2,-2*r,0)", "z": "2*r", "n": "-r"},
+            "varianten": [
+                {"r": "3", "T": "2x^2-6x", "z": "6", "n": "-3"},
+                {"r": "2", "T": "2x^2-4x", "z": "4", "n": "-2"},
+                {"r": "4", "T": "2x^2-8x", "z": "8", "n": "-4"},
+                {"r": "5", "T": "2x^2-10x", "z": "10", "n": "-5"},
+                {"r": "1", "T": "2x^2-2x", "z": "2", "n": "-1"},
+                {"r": "6", "T": "2x^2-12x", "z": "12", "n": "-6"}
+            ]
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=x^2-25\\)?",
             "antworten": ["\\(x_1=-5\\) und \\(x_2=5\\)", "\\(x=5\\)", "\\(x=25\\)", "keine"],
-            "fehler": ["negative Lösung vergessen", "Wurzel nicht gezogen", "Vorzeichen von \\(-25\\) falsch gedeutet"]
+            "fehler": ["negative Lösung vergessen", "Wurzel nicht gezogen", "Vorzeichen von \\(-25\\) falsch gedeutet"],
+            "vorlage": {
+                "frage": "Welche Nullstellen hat \\(f(x)=x^2-[[q]]\\)?",
+                "antworten": ["\\(x_1=[[n]]\\) und \\(x_2=[[w]]\\)","\\(x=[[w]]\\)","\\(x=[[q]]\\)","keine"],
+                "fehler": ["negative Lösung vergessen","Wurzel nicht gezogen","Vorzeichen von \\(-[[q]]\\) falsch gedeutet"]
+            },
+            "rechnung": {"q": "w*w", "n": "-w"},
+            "varianten": [
+                {"w": "5", "q": "25", "n": "-5"},
+                {"w": "3", "q": "9", "n": "-3"},
+                {"w": "4", "q": "16", "n": "-4"},
+                {"w": "6", "q": "36", "n": "-6"},
+                {"w": "7", "q": "49", "n": "-7"},
+                {"w": "8", "q": "64", "n": "-8"},
+                {"w": "9", "q": "81", "n": "-9"},
+                {"w": "10", "q": "100", "n": "-10"}
+            ]
         }
     ]
 }

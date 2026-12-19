@@ -18,7 +18,7 @@ $$
 K_f = 10\,000
 $$
 
-**Frage:** Berechne die variablen Stückkosten, die variablen Kosten, die Erlöse, den Deckungsbeitrag und den Gewinn.
+**Frage:** Berechne die variablen Stückkosten, die variablen Kosten, den Erlös, den Deckungsbeitrag und den Gewinn.
 
 **Lösung:**
 
@@ -38,7 +38,7 @@ $$
 K_v = \vec{k}_v \cdot \vec{m} = 142 \cdot 100 + 246 \cdot 200 = 63\,400
 $$
 
-Erlöse:
+Erlös:
 
 $$
 E = \vec{p} \cdot \vec{m} = 500 \cdot 100 + 800 \cdot 200 = 210\,000

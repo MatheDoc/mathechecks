@@ -68,6 +68,20 @@
                 "Erlös und Menge addiert statt dividiert",
                 "Menge vom Erlös abgezogen statt den Erlös zu teilen",
                 "Erlös und Menge multipliziert statt dividiert"
+            ],
+            "vorlage": {
+                "frage": "Bei \\(x=[[x]]\\) ME beträgt der Erlös \\([[E]]\\) GE. Wie groß ist der Marktpreis?",
+                "antworten": ["\\([[r]]\\) GE pro ME","\\([[f1]]\\) GE pro ME","\\([[f2]]\\) GE pro ME","\\([[f3]]\\) GE pro ME"]
+            },
+            "rechnung": {"E": "x*r", "f1": "x*r+x", "f2": "x*r-x", "f3": "x*r*x"},
+            "varianten": [
+                {"x": "5", "r": "7", "E": "35", "f1": "40", "f2": "30", "f3": "175"},
+                {"x": "4", "r": "9", "E": "36", "f1": "40", "f2": "32", "f3": "144"},
+                {"x": "6", "r": "8", "E": "48", "f1": "54", "f2": "42", "f3": "288"},
+                {"x": "3", "r": "12", "E": "36", "f1": "39", "f2": "33", "f3": "108"},
+                {"x": "8", "r": "5", "E": "40", "f1": "48", "f2": "32", "f3": "320"},
+                {"x": "7", "r": "6", "E": "42", "f1": "49", "f2": "35", "f3": "294"},
+                {"x": "9", "r": "4", "E": "36", "f1": "45", "f2": "27", "f3": "324"}
             ]
         },
         {
@@ -82,6 +96,20 @@
                 "Erlösfunktion unverändert als Preis-Absatz-Funktion übernommen",
                 "Nur den quadratischen Term durch \\(x\\) geteilt",
                 "Mit \\(x\\) multipliziert statt durch \\(x\\) dividiert"
+            ],
+            "vorlage": {
+                "frage": "Gegeben ist \\(E(x)=[[E]]\\). Welche Preis-Absatz-Funktion gehört dazu?",
+                "antworten": ["\\(p(x)=[[r]]\\)","\\(p(x)=[[E]]\\)","\\(p(x)=[[f2]]\\)","\\(p(x)=[[f3]]\\)"]
+            },
+            "rechnung": {"E": "term(a,b,0)", "r": "term(a,b)", "f2": "term(a,0)+vz(b)+'x'", "f3": "term(a,b,0,0)"},
+            "varianten": [
+                {"a": "-2", "b": "12", "E": "-2x^2+12x", "r": "-2x+12", "f2": "-2x+12x", "f3": "-2x^3+12x^2"},
+                {"a": "-3", "b": "18", "E": "-3x^2+18x", "r": "-3x+18", "f2": "-3x+18x", "f3": "-3x^3+18x^2"},
+                {"a": "-1", "b": "10", "E": "-x^2+10x", "r": "-x+10", "f2": "-x+10x", "f3": "-x^3+10x^2"},
+                {"a": "-4", "b": "20", "E": "-4x^2+20x", "r": "-4x+20", "f2": "-4x+20x", "f3": "-4x^3+20x^2"},
+                {"a": "-5", "b": "30", "E": "-5x^2+30x", "r": "-5x+30", "f2": "-5x+30x", "f3": "-5x^3+30x^2"},
+                {"a": "-3", "b": "15", "E": "-3x^2+15x", "r": "-3x+15", "f2": "-3x+15x", "f3": "-3x^3+15x^2"},
+                {"a": "-2", "b": "16", "E": "-2x^2+16x", "r": "-2x+16", "f2": "-2x+16x", "f3": "-2x^3+16x^2"}
             ]
         },
         {
@@ -96,6 +124,18 @@
                 "Multiplikation der Preis-Absatz-Funktion mit \\(x\\) weggelassen",
                 "Menge additiv abgezogen statt mit der Preis-Absatz-Funktion multipliziert",
                 "Preis-Absatz-Funktion durch die Menge geteilt statt multipliziert"
+            ],
+            "vorlage": {
+                "frage": "Gegeben ist \\(p(x)=[[c]]-x\\). Welcher Erlösterm passt?",
+                "antworten": ["\\(E(x)=([[c]]-x)x\\)","\\(E(x)=[[c]]\\)","\\(E(x)=[[c]]-2x\\)","\\(E(x)=\\frac{[[c]]-x}{x}\\)"]
+            },
+            "varianten": [
+                {"c": "10"},
+                {"c": "8"},
+                {"c": "12"},
+                {"c": "20"},
+                {"c": "15"},
+                {"c": "6"}
             ]
         },
         {
@@ -110,6 +150,21 @@
                 "Gewinn von den Kosten abgezogen statt Gewinn und Kosten zu addieren",
                 "Kosten vom Gewinn abgezogen statt addiert",
                 "Gewinn und Kosten multipliziert"
+            ],
+            "vorlage": {
+                "frage": "Bei einer Menge gilt \\(G=[[g]]\\) GE und \\(K=[[k]]\\) GE. Wie groß ist der Erlös?",
+                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+            },
+            "rechnung": {"r": "g+k", "f1": "k-g", "f2": "g-k", "f3": "g*k"},
+            "varianten": [
+                {"g": "9", "k": "11", "r": "20", "f1": "2", "f2": "-2", "f3": "99"},
+                {"g": "7", "k": "12", "r": "19", "f1": "5", "f2": "-5", "f3": "84"},
+                {"g": "15", "k": "8", "r": "23", "f1": "-7", "f2": "7", "f3": "120"},
+                {"g": "6", "k": "14", "r": "20", "f1": "8", "f2": "-8", "f3": "84"},
+                {"g": "12", "k": "5", "r": "17", "f1": "-7", "f2": "7", "f3": "60"},
+                {"g": "10", "k": "13", "r": "23", "f1": "3", "f2": "-3", "f3": "130"},
+                {"g": "4", "k": "9", "r": "13", "f1": "5", "f2": "-5", "f3": "36"},
+                {"g": "8", "k": "17", "r": "25", "f1": "9", "f2": "-9", "f3": "136"}
             ]
         },
         {
@@ -124,6 +179,20 @@
                 "Gewinn zum Erlös addiert statt abgezogen",
                 "Reihenfolge der Subtraktion vertauscht",
                 "Erlös und Gewinn multipliziert"
+            ],
+            "vorlage": {
+                "frage": "Bei einer Menge gilt \\(E=[[e]]\\) GE und \\(G=[[g]]\\) GE. Wie groß sind die Kosten?",
+                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+            },
+            "rechnung": {"r": "e-g", "f1": "e+g", "f2": "g-e", "f3": "e*g"},
+            "varianten": [
+                {"e": "25", "g": "7", "r": "18", "f1": "32", "f2": "-18", "f3": "175"},
+                {"e": "30", "g": "12", "r": "18", "f1": "42", "f2": "-18", "f3": "360"},
+                {"e": "40", "g": "15", "r": "25", "f1": "55", "f2": "-25", "f3": "600"},
+                {"e": "18", "g": "5", "r": "13", "f1": "23", "f2": "-13", "f3": "90"},
+                {"e": "50", "g": "20", "r": "30", "f1": "70", "f2": "-30", "f3": "1\\,000"},
+                {"e": "36", "g": "9", "r": "27", "f1": "45", "f2": "-27", "f3": "324"},
+                {"e": "28", "g": "11", "r": "17", "f1": "39", "f2": "-17", "f3": "308"}
             ]
         },
         {
@@ -138,6 +207,20 @@
                 "Kosten zum Erlös addiert statt abgezogen",
                 "Reihenfolge \\(K-E\\) statt \\(E-K\\) verwendet",
                 "Vorzeichen des konstanten Kostenterms beim Subtrahieren nicht geändert"
+            ],
+            "vorlage": {
+                "frage": "Gegeben sind \\(E(x)=[[E]]\\) und \\(K(x)=[[K]]\\). Welcher Gewinnterm passt?",
+                "antworten": ["\\(G(x)=[[r]]\\)","\\(G(x)=[[f1]]\\)","\\(G(x)=[[f2]]\\)","\\(G(x)=[[f3]]\\)"]
+            },
+            "rechnung": {"E": "term(-q,b,0)", "K": "term(m,c)", "r": "term(-q,b-m,-c)", "f1": "term(-q,b+m,c)", "f2": "term(q,m-b,c)", "f3": "term(-q,b-m,c)"},
+            "varianten": [
+                {"q": "1", "b": "8", "m": "2", "c": "3", "E": "-x^2+8x", "K": "2x+3", "r": "-x^2+6x-3", "f1": "-x^2+10x+3", "f2": "x^2-6x+3", "f3": "-x^2+6x+3"},
+                {"q": "2", "b": "20", "m": "4", "c": "10", "E": "-2x^2+20x", "K": "4x+10", "r": "-2x^2+16x-10", "f1": "-2x^2+24x+10", "f2": "2x^2-16x+10", "f3": "-2x^2+16x+10"},
+                {"q": "1", "b": "12", "m": "3", "c": "5", "E": "-x^2+12x", "K": "3x+5", "r": "-x^2+9x-5", "f1": "-x^2+15x+5", "f2": "x^2-9x+5", "f3": "-x^2+9x+5"},
+                {"q": "3", "b": "30", "m": "6", "c": "20", "E": "-3x^2+30x", "K": "6x+20", "r": "-3x^2+24x-20", "f1": "-3x^2+36x+20", "f2": "3x^2-24x+20", "f3": "-3x^2+24x+20"},
+                {"q": "1", "b": "15", "m": "5", "c": "12", "E": "-x^2+15x", "K": "5x+12", "r": "-x^2+10x-12", "f1": "-x^2+20x+12", "f2": "x^2-10x+12", "f3": "-x^2+10x+12"},
+                {"q": "2", "b": "16", "m": "6", "c": "9", "E": "-2x^2+16x", "K": "6x+9", "r": "-2x^2+10x-9", "f1": "-2x^2+22x+9", "f2": "2x^2-10x+9", "f3": "-2x^2+10x+9"},
+                {"q": "1", "b": "9", "m": "4", "c": "6", "E": "-x^2+9x", "K": "4x+6", "r": "-x^2+5x-6", "f1": "-x^2+13x+6", "f2": "x^2-5x+6", "f3": "-x^2+5x+6"}
             ]
         }
     ]

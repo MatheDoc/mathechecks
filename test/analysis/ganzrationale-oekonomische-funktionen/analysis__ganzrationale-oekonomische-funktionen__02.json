@@ -12,6 +12,20 @@
                 "Nur die Mengenkoordinate des zweiten Punkts abgelesen",
                 "Nur die Erlöskoordinate des zweiten Punkts abgelesen",
                 "Koordinaten addiert statt die Steigung der Erlösgeraden zu bestimmen"
+            ],
+            "vorlage": {
+                "frage": "Im Polypol verläuft die Erlösgerade durch \\((0\\mid 0)\\) und \\(([[x]]\\mid [[E]])\\). Wie groß ist der Marktpreis?",
+                "antworten": ["\\([[r]]\\) GE pro ME","\\([[x]]\\) GE pro ME","\\([[E]]\\) GE pro ME","\\([[f3]]\\) GE pro ME"]
+            },
+            "rechnung": {"E": "x*r", "f3": "x+x*r"},
+            "varianten": [
+                {"x": "4", "r": "5", "E": "20", "f3": "24"},
+                {"x": "3", "r": "7", "E": "21", "f3": "24"},
+                {"x": "5", "r": "6", "E": "30", "f3": "35"},
+                {"x": "2", "r": "9", "E": "18", "f3": "20"},
+                {"x": "6", "r": "4", "E": "24", "f3": "30"},
+                {"x": "8", "r": "3", "E": "24", "f3": "32"},
+                {"x": "10", "r": "7", "E": "70", "f3": "80"}
             ]
         },
         {
@@ -40,6 +54,20 @@
                 "Preis und Kapazitätsgrenze addiert statt multipliziert",
                 "Preis von der Kapazitätsgrenze abgezogen",
                 "Kapazitätsgrenze durch den Preis geteilt"
+            ],
+            "vorlage": {
+                "frage": "Im Polypol gilt \\(p=[[p]]\\) GE pro ME und die Kapazitätsgrenze liegt bei \\([[c]]\\) ME. Wie groß ist der maximale Erlös?",
+                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+            },
+            "rechnung": {"r": "p*c", "f1": "p+c", "f2": "c-p", "f3": "c/p"},
+            "varianten": [
+                {"p": "6", "c": "8", "r": "48", "f1": "14", "f2": "2", "f3": "\\frac{4}{3}"},
+                {"p": "4", "c": "10", "r": "40", "f1": "14", "f2": "6", "f3": "\\frac{5}{2}"},
+                {"p": "5", "c": "12", "r": "60", "f1": "17", "f2": "7", "f3": "\\frac{12}{5}"},
+                {"p": "3", "c": "10", "r": "30", "f1": "13", "f2": "7", "f3": "\\frac{10}{3}"},
+                {"p": "8", "c": "12", "r": "96", "f1": "20", "f2": "4", "f3": "\\frac{3}{2}"},
+                {"p": "6", "c": "10", "r": "60", "f1": "16", "f2": "4", "f3": "\\frac{5}{3}"},
+                {"p": "9", "c": "12", "r": "108", "f1": "21", "f2": "3", "f3": "\\frac{4}{3}"}
             ]
         },
         {
@@ -82,6 +110,19 @@
                 "y-Wert des Hochpunkts statt x-Wert abgelesen",
                 "Koordinaten des Hochpunkts voneinander abgezogen",
                 "Koordinaten des Hochpunkts addiert"
+            ],
+            "vorlage": {
+                "frage": "Der Hochpunkt von \\(E\\) ist \\(([[x]]\\mid [[y]])\\). Welche Menge ist erlösmaximal?",
+                "antworten": ["\\([[x]]\\) ME","\\([[y]]\\) ME","\\([[f2]]\\) ME","\\([[f3]]\\) ME"]
+            },
+            "rechnung": {"f2": "y-x", "f3": "x+y"},
+            "varianten": [
+                {"x": "4", "y": "80", "f2": "76", "f3": "84"},
+                {"x": "5", "y": "60", "f2": "55", "f3": "65"},
+                {"x": "3", "y": "45", "f2": "42", "f3": "48"},
+                {"x": "6", "y": "90", "f2": "84", "f3": "96"},
+                {"x": "8", "y": "120", "f2": "112", "f3": "128"},
+                {"x": "10", "y": "150", "f2": "140", "f3": "160"}
             ]
         },
         {
@@ -110,6 +151,20 @@
                 "Erste und letzte positive Nullstelle vertauscht",
                 "Differenz und Summe der Nullstellen statt der Nullstellen selbst verwendet",
                 "Summe und Differenz der Nullstellen statt der Nullstellen selbst verwendet"
+            ],
+            "vorlage": {
+                "frage": "Die positiven Nullstellen von \\(G\\) liegen bei \\(x=[[a]]\\) und \\(x=[[b]]\\). Welche Zuordnung ist richtig?",
+                "antworten": ["Gewinnschwelle: \\([[a]]\\) ME; Gewinngrenze: \\([[b]]\\) ME","Gewinnschwelle: \\([[b]]\\) ME; Gewinngrenze: \\([[a]]\\) ME","Gewinnschwelle: \\([[d]]\\) ME; Gewinngrenze: \\([[s]]\\) ME","Gewinnschwelle: \\([[s]]\\) ME; Gewinngrenze: \\([[d]]\\) ME"]
+            },
+            "rechnung": {"d": "b-a", "s": "a+b"},
+            "varianten": [
+                {"a": "2", "b": "8", "d": "6", "s": "10"},
+                {"a": "1", "b": "7", "d": "6", "s": "8"},
+                {"a": "3", "b": "9", "d": "6", "s": "12"},
+                {"a": "2", "b": "10", "d": "8", "s": "12"},
+                {"a": "4", "b": "9", "d": "5", "s": "13"},
+                {"a": "1", "b": "5", "d": "4", "s": "6"},
+                {"a": "3", "b": "11", "d": "8", "s": "14"}
             ]
         },
         {
@@ -124,6 +179,19 @@
                 "y-Wert des Hochpunkts statt x-Wert abgelesen",
                 "Koordinaten des Hochpunkts voneinander abgezogen",
                 "Koordinaten des Hochpunkts addiert"
+            ],
+            "vorlage": {
+                "frage": "Der Hochpunkt von \\(G\\) ist \\(([[x]]\\mid [[y]])\\). Welche Menge ist gewinnmaximal?",
+                "antworten": ["\\([[x]]\\) ME","\\([[y]]\\) ME","\\([[f2]]\\) ME","\\([[f3]]\\) ME"]
+            },
+            "rechnung": {"f2": "y-x", "f3": "x+y"},
+            "varianten": [
+                {"x": "6", "y": "20", "f2": "14", "f3": "26"},
+                {"x": "4", "y": "50", "f2": "46", "f3": "54"},
+                {"x": "5", "y": "30", "f2": "25", "f3": "35"},
+                {"x": "3", "y": "40", "f2": "37", "f3": "43"},
+                {"x": "8", "y": "25", "f2": "17", "f3": "33"},
+                {"x": "7", "y": "60", "f2": "53", "f3": "67"}
             ]
         },
         {
@@ -138,6 +206,19 @@
                 "x-Wert des Hochpunkts statt y-Wert abgelesen",
                 "Koordinaten des Hochpunkts voneinander abgezogen",
                 "Koordinaten des Hochpunkts addiert"
+            ],
+            "vorlage": {
+                "frage": "Der Hochpunkt von \\(G\\) ist \\(([[x]]\\mid [[y]])\\). Wie groß ist der maximale Gewinn?",
+                "antworten": ["\\([[y]]\\) GE","\\([[x]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+            },
+            "rechnung": {"f2": "y-x", "f3": "x+y"},
+            "varianten": [
+                {"x": "6", "y": "20", "f2": "14", "f3": "26"},
+                {"x": "4", "y": "50", "f2": "46", "f3": "54"},
+                {"x": "5", "y": "30", "f2": "25", "f3": "35"},
+                {"x": "3", "y": "40", "f2": "37", "f3": "43"},
+                {"x": "8", "y": "25", "f2": "17", "f3": "33"},
+                {"x": "7", "y": "60", "f2": "53", "f3": "67"}
             ]
         }
     ]

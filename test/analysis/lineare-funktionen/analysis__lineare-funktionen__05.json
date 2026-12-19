@@ -8,12 +8,42 @@
         {
             "frage": "Für zwei Punkte gilt \\(y_2-y_1=6\\) und \\(x_2-x_1=3\\). Wie groß ist \\(m\\)?",
             "antworten": ["\\(2\\)", "\\(3\\)", "\\(9\\)", "\\(-2\\)"],
-            "fehler": ["Nenner statt Quotient übernommen", "Differenzen addiert statt dividiert", "Vorzeichen ohne Anlass vertauscht"]
+            "fehler": ["Nenner statt Quotient übernommen", "Differenzen addiert statt dividiert", "Vorzeichen ohne Anlass vertauscht"],
+            "vorlage": {
+                "frage": "Für zwei Punkte gilt \\(y_2-y_1=[[dy]]\\) und \\(x_2-x_1=[[dx]]\\). Wie groß ist \\(m\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[dx]]\\)","\\([[s]]\\)","\\([[n]]\\)"]
+            },
+            "rechnung": {"r": "dy/dx", "s": "dy+dx", "n": "-dy/dx"},
+            "varianten": [
+                {"dy": "6", "dx": "3", "r": "2", "s": "9", "n": "-2"},
+                {"dy": "8", "dx": "2", "r": "4", "s": "10", "n": "-4"},
+                {"dy": "10", "dx": "5", "r": "2", "s": "15", "n": "-2"},
+                {"dy": "12", "dx": "4", "r": "3", "s": "16", "n": "-3"},
+                {"dy": "12", "dx": "3", "r": "4", "s": "15", "n": "-4"},
+                {"dy": "15", "dx": "5", "r": "3", "s": "20", "n": "-3"},
+                {"dy": "6", "dx": "2", "r": "3", "s": "8", "n": "-3"},
+                {"dy": "20", "dx": "4", "r": "5", "s": "24", "n": "-5"}
+            ]
         },
         {
             "frage": "Für zwei Punkte gilt \\(y_2-y_1=-8\\) und \\(x_2-x_1=4\\). Wie groß ist \\(m\\)?",
             "antworten": ["\\(-2\\)", "\\(2\\)", "\\(-4\\)", "\\(-12\\)"],
-            "fehler": ["Negatives Vorzeichen des Zählers ignoriert", "Differenzen addiert statt dividiert", "Differenzen subtrahiert statt dividiert"]
+            "fehler": ["Negatives Vorzeichen des Zählers ignoriert", "Differenzen addiert statt dividiert", "Differenzen subtrahiert statt dividiert"],
+            "vorlage": {
+                "frage": "Für zwei Punkte gilt \\(y_2-y_1=[[dy]]\\) und \\(x_2-x_1=[[dx]]\\). Wie groß ist \\(m\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "dy/dx", "f1": "-dy/dx", "f2": "dy+dx", "f3": "dy-dx"},
+            "varianten": [
+                {"dy": "-8", "dx": "4", "r": "-2", "f1": "2", "f2": "-4", "f3": "-12"},
+                {"dy": "-6", "dx": "2", "r": "-3", "f1": "3", "f2": "-4", "f3": "-8"},
+                {"dy": "-10", "dx": "5", "r": "-2", "f1": "2", "f2": "-5", "f3": "-15"},
+                {"dy": "-12", "dx": "3", "r": "-4", "f1": "4", "f2": "-9", "f3": "-15"},
+                {"dy": "-6", "dx": "3", "r": "-2", "f1": "2", "f2": "-3", "f3": "-9"},
+                {"dy": "-15", "dx": "3", "r": "-5", "f1": "5", "f2": "-12", "f3": "-18"},
+                {"dy": "-12", "dx": "2", "r": "-6", "f1": "6", "f2": "-10", "f3": "-14"},
+                {"dy": "-20", "dx": "5", "r": "-4", "f1": "4", "f2": "-15", "f3": "-25"}
+            ]
         },
         {
             "frage": "Die Gerade \\(y=mx+b\\) geht durch \\(P(1\\mid 5)\\) und hat \\(m=2\\). Welcher Ansatz bestimmt \\(b\\)?",
@@ -23,7 +53,23 @@
         {
             "frage": "Die Gerade \\(y=mx+b\\) geht durch \\(P(2\\mid 7)\\) und hat \\(m=3\\). Wie groß ist \\(b\\)?",
             "antworten": ["\\(1\\)", "\\(13\\)", "\\(4\\)", "\\(-1\\)"],
-            "fehler": ["\\(mx\\) addiert statt subtrahiert", "Nur \\(y-m\\) gerechnet", "Reihenfolge der Subtraktion vertauscht"]
+            "fehler": ["\\(mx\\) addiert statt subtrahiert", "Nur \\(y-m\\) gerechnet", "Reihenfolge der Subtraktion vertauscht"],
+            "vorlage": {
+                "frage": "Die Gerade \\(y=mx+b\\) geht durch \\(P([[x]]\\mid [[y]])\\) und hat \\(m=[[m]]\\). Wie groß ist \\(b\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "y-m*x", "f1": "y+m*x", "f2": "y-m", "f3": "m*x-y"},
+            "varianten": [
+                {"x": "2", "y": "7", "m": "3", "r": "1", "f1": "13", "f2": "4", "f3": "-1"},
+                {"x": "2", "y": "9", "m": "4", "r": "1", "f1": "17", "f2": "5", "f3": "-1"},
+                {"x": "3", "y": "7", "m": "2", "r": "1", "f1": "13", "f2": "5", "f3": "-1"},
+                {"x": "2", "y": "8", "m": "3", "r": "2", "f1": "14", "f2": "5", "f3": "-2"},
+                {"x": "3", "y": "10", "m": "2", "r": "4", "f1": "16", "f2": "8", "f3": "-4"},
+                {"x": "2", "y": "5", "m": "2", "r": "1", "f1": "9", "f2": "3", "f3": "-1"},
+                {"x": "4", "y": "9", "m": "2", "r": "1", "f1": "17", "f2": "7", "f3": "-1"},
+                {"x": "2", "y": "11", "m": "4", "r": "3", "f1": "19", "f2": "7", "f3": "-3"},
+                {"x": "3", "y": "11", "m": "3", "r": "2", "f1": "20", "f2": "8", "f3": "-2"}
+            ]
         },
         {
             "frage": "Die Gerade \\(y=mx+b\\) geht durch \\(P(1\\mid -1)\\) und hat \\(m=-2\\). Wie groß ist \\(b\\)?",
@@ -33,7 +79,22 @@
         {
             "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid 2)\\) und \\(P_2(1\\mid 5)\\)?",
             "antworten": ["\\(f(x)=3x+2\\)", "\\(f(x)=2x+3\\)", "\\(f(x)=-3x+2\\)", "\\(f(x)=3x-2\\)"],
-            "fehler": ["Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
+            "fehler": ["Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
+            "vorlage": {
+                "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid [[b]])\\) und \\(P_2(1\\mid [[y]])\\)?",
+                "antworten": ["\\(f(x)=[[T]]\\)","\\(f(x)=[[Ta]]\\)","\\(f(x)=[[Tb]]\\)","\\(f(x)=[[Tc]]\\)"]
+            },
+            "rechnung": {"T": "term(y-b,b)", "Ta": "term(b,y-b)", "Tb": "term(b-y,b)", "Tc": "term(y-b,-b)"},
+            "varianten": [
+                {"b": "2", "y": "5", "T": "3x+2", "Ta": "2x+3", "Tb": "-3x+2", "Tc": "3x-2"},
+                {"b": "1", "y": "4", "T": "3x+1", "Ta": "x+3", "Tb": "-3x+1", "Tc": "3x-1"},
+                {"b": "3", "y": "5", "T": "2x+3", "Ta": "3x+2", "Tb": "-2x+3", "Tc": "2x-3"},
+                {"b": "1", "y": "3", "T": "2x+1", "Ta": "x+2", "Tb": "-2x+1", "Tc": "2x-1"},
+                {"b": "4", "y": "7", "T": "3x+4", "Ta": "4x+3", "Tb": "-3x+4", "Tc": "3x-4"},
+                {"b": "2", "y": "6", "T": "4x+2", "Ta": "2x+4", "Tb": "-4x+2", "Tc": "4x-2"},
+                {"b": "3", "y": "8", "T": "5x+3", "Ta": "3x+5", "Tb": "-5x+3", "Tc": "5x-3"},
+                {"b": "1", "y": "5", "T": "4x+1", "Ta": "x+4", "Tb": "-4x+1", "Tc": "4x-1"}
+            ]
         },
         {
             "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid -1)\\) und \\(P_2(1\\mid 1)\\)?",
@@ -43,7 +104,22 @@
         {
             "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid 4)\\) und \\(P_2(2\\mid 0)\\)?",
             "antworten": ["\\(h(x)=-2x+4\\)", "\\(h(x)=2x+4\\)", "\\(h(x)=-4x+2\\)", "\\(h(x)=-2x-4\\)"],
-            "fehler": ["Vorzeichen der Steigung vertauscht", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
+            "fehler": ["Vorzeichen der Steigung vertauscht", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
+            "vorlage": {
+                "frage": "Welche Gleichung gehört zur Geraden durch \\(P_1(0\\mid [[b]])\\) und \\(P_2([[x]]\\mid 0)\\)?",
+                "antworten": ["\\(h(x)=[[T]]\\)","\\(h(x)=[[Ta]]\\)","\\(h(x)=[[Tb]]\\)","\\(h(x)=[[Tc]]\\)"]
+            },
+            "rechnung": {"b": "k*x", "T": "term(-k,k*x)", "Ta": "term(k,k*x)", "Tb": "term(-k*x,k)", "Tc": "term(-k,-k*x)"},
+            "varianten": [
+                {"k": "2", "x": "2", "b": "4", "T": "-2x+4", "Ta": "2x+4", "Tb": "-4x+2", "Tc": "-2x-4"},
+                {"k": "3", "x": "2", "b": "6", "T": "-3x+6", "Ta": "3x+6", "Tb": "-6x+3", "Tc": "-3x-6"},
+                {"k": "2", "x": "3", "b": "6", "T": "-2x+6", "Ta": "2x+6", "Tb": "-6x+2", "Tc": "-2x-6"},
+                {"k": "3", "x": "3", "b": "9", "T": "-3x+9", "Ta": "3x+9", "Tb": "-9x+3", "Tc": "-3x-9"},
+                {"k": "2", "x": "4", "b": "8", "T": "-2x+8", "Ta": "2x+8", "Tb": "-8x+2", "Tc": "-2x-8"},
+                {"k": "5", "x": "2", "b": "10", "T": "-5x+10", "Ta": "5x+10", "Tb": "-10x+5", "Tc": "-5x-10"},
+                {"k": "4", "x": "2", "b": "8", "T": "-4x+8", "Ta": "4x+8", "Tb": "-8x+4", "Tc": "-4x-8"},
+                {"k": "2", "x": "5", "b": "10", "T": "-2x+10", "Ta": "2x+10", "Tb": "-10x+2", "Tc": "-2x-10"}
+            ]
         },
         {
             "frage": "Für die lineare Funktion \\(k(x)=mx+b\\) gilt \\(m=-1\\) und \\(b=3\\). Welche Funktionsgleichung folgt?",

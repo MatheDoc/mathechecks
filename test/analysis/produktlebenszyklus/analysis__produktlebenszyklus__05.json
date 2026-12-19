@@ -22,8 +22,23 @@
         },
         {
             "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Es gilt \\(\\int_1^4 u(t)\\,dt=60\\). Wie groß ist der durchschnittliche jährliche Umsatz in diesem Zeitraum?",
-            "antworten": ["\\(20\\)", "\\(60\\)", "\\(15\\)", "\\(240\\)"],
-            "fehler": ["Gesamtumsatz statt Durchschnitt angegeben", "Durch die obere Grenze 4 statt durch die Zeitspanne 3 geteilt", "Integralwert mit der Zeitspanne multipliziert statt durch sie geteilt"]
+            "antworten": ["\\(20\\)", "\\(60\\)", "\\(15\\)", "\\(180\\)"],
+            "fehler": ["Gesamtumsatz statt Durchschnitt angegeben", "Durch die obere Grenze 4 statt durch die Zeitspanne 3 geteilt", "Integralwert mit der Zeitspanne multipliziert statt durch sie geteilt"],
+            "vorlage": {
+                "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Es gilt \\(\\int_[[a]]^[[b]] u(t)\\,dt=[[I]]\\). Wie groß ist der durchschnittliche jährliche Umsatz in diesem Zeitraum?",
+                "antworten": ["\\([[r]]\\)","\\([[I]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Gesamtumsatz statt Durchschnitt angegeben","Durch die obere Grenze [[b]] statt durch die Zeitspanne [[d]] geteilt","Integralwert mit der Zeitspanne multipliziert statt durch sie geteilt"]
+            },
+            "rechnung": {"r": "I/(b-a)", "f2": "I/b", "f3": "I*(b-a)", "d": "b-a"},
+            "varianten": [
+                {"a": "1", "b": "4", "I": "60", "r": "20", "f2": "15", "f3": "180", "d": "3"},
+                {"a": "2", "b": "5", "I": "30", "r": "10", "f2": "6", "f3": "90", "d": "3"},
+                {"a": "1", "b": "5", "I": "40", "r": "10", "f2": "8", "f3": "160", "d": "4"},
+                {"a": "2", "b": "6", "I": "48", "r": "12", "f2": "8", "f3": "192", "d": "4"},
+                {"a": "3", "b": "6", "I": "36", "r": "12", "f2": "6", "f3": "108", "d": "3"},
+                {"a": "1", "b": "3", "I": "24", "r": "12", "f2": "8", "f3": "48", "d": "2"},
+                {"a": "2", "b": "4", "I": "16", "r": "8", "f2": "4", "f3": "32", "d": "2"}
+            ]
         },
         {
             "frage": "\\(a(t)\\) ist der monatliche Absatz in ME/Monat. Zu welchem Zeitpunkt \\(z\\) sind seit Markteinführung insgesamt 50 ME abgesetzt? Welcher Ansatz passt?",
@@ -38,7 +53,21 @@
         {
             "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Es gilt \\(\\int_3^8 u(t)\\,dt=75\\). Wie groß ist der Gesamtumsatz in diesem Zeitraum?",
             "antworten": ["\\(75\\)", "\\(15\\)", "\\(375\\)", "\\(11\\)"],
-            "fehler": ["Gesamtumsatz unnötig durch die Zeitspanne 5 geteilt", "Integralwert unnötig mit der Zeitspanne 5 multipliziert", "Intervallgrenzen addiert statt den gegebenen Integralwert zu verwenden"]
+            "fehler": ["Gesamtumsatz unnötig durch die Zeitspanne 5 geteilt", "Integralwert unnötig mit der Zeitspanne 5 multipliziert", "Intervallgrenzen addiert statt den gegebenen Integralwert zu verwenden"],
+            "vorlage": {
+                "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Es gilt \\(\\int_[[a]]^[[b]] u(t)\\,dt=[[I]]\\). Wie groß ist der Gesamtumsatz in diesem Zeitraum?",
+                "antworten": ["\\([[I]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Gesamtumsatz unnötig durch die Zeitspanne [[d]] geteilt","Integralwert unnötig mit der Zeitspanne [[d]] multipliziert","Intervallgrenzen addiert statt den gegebenen Integralwert zu verwenden"]
+            },
+            "rechnung": {"d": "b-a", "f1": "I/(b-a)", "f2": "I*(b-a)", "f3": "a+b"},
+            "varianten": [
+                {"a": "3", "b": "8", "I": "75", "d": "5", "f1": "15", "f2": "375", "f3": "11"},
+                {"a": "2", "b": "6", "I": "48", "d": "4", "f1": "12", "f2": "192", "f3": "8"},
+                {"a": "1", "b": "5", "I": "60", "d": "4", "f1": "15", "f2": "240", "f3": "6"},
+                {"a": "2", "b": "7", "I": "40", "d": "5", "f1": "8", "f2": "200", "f3": "9"},
+                {"a": "4", "b": "9", "I": "90", "d": "5", "f1": "18", "f2": "450", "f3": "13"},
+                {"a": "1", "b": "4", "I": "36", "d": "3", "f1": "12", "f2": "108", "f3": "5"}
+            ]
         },
         {
             "frage": "\\(u(t)\\) beschreibt den jährlichen Umsatz nach \\(t\\) Jahren. Was bedeutet \\(u(6)=14\\)?",

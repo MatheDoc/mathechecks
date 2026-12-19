@@ -3,17 +3,56 @@
         {
             "frage": "Für \\(X\\sim B(1;0{,}3)\\): Wie groß ist \\(P(X=1)\\)?",
             "antworten": ["\\(0{,}3\\)","\\(0{,}7\\)","\\(1\\)","\\(0\\)"],
-            "fehler": ["Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit gewählt","Sicheres Ereignis angenommen","Treffer fälschlich für unmöglich gehalten"]
+            "fehler": ["Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit gewählt","Sicheres Ereignis angenommen","Treffer fälschlich für unmöglich gehalten"],
+            "vorlage": {
+                "frage": "Für \\(X\\sim B(1;[[p]])\\): Wie groß ist \\(P(X=1)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\(1\\)","\\(0\\)"]
+            },
+            "rechnung": {"r": "p", "f1": "1-p"},
+            "varianten": [
+                {"p": "0{,}3", "r": "0{,}3", "f1": "0{,}7"},
+                {"p": "0{,}4", "r": "0{,}4", "f1": "0{,}6"},
+                {"p": "0{,}2", "r": "0{,}2", "f1": "0{,}8"},
+                {"p": "0{,}6", "r": "0{,}6", "f1": "0{,}4"},
+                {"p": "0{,}1", "r": "0{,}1", "f1": "0{,}9"},
+                {"p": "0{,}7", "r": "0{,}7", "f1": "0{,}3"}
+            ]
         },
         {
             "frage": "Für \\(X\\sim B(1;0{,}3)\\): Wie groß ist \\(P(X=0)\\)?",
             "antworten": ["\\(0{,}7\\)","\\(0{,}3\\)","\\(1\\)","\\(0\\)"],
-            "fehler": ["Trefferwahrscheinlichkeit statt Nietenwahrscheinlichkeit gewählt","Niete als sicheres Ereignis gedeutet","Niete fälschlich für unmöglich gehalten"]
+            "fehler": ["Trefferwahrscheinlichkeit statt Nietenwahrscheinlichkeit gewählt","Niete als sicheres Ereignis gedeutet","Niete fälschlich für unmöglich gehalten"],
+            "vorlage": {
+                "frage": "Für \\(X\\sim B(1;[[p]])\\): Wie groß ist \\(P(X=0)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\(1\\)","\\(0\\)"]
+            },
+            "rechnung": {"r": "1-p", "f1": "p"},
+            "varianten": [
+                {"p": "0{,}3", "r": "0{,}7", "f1": "0{,}3"},
+                {"p": "0{,}4", "r": "0{,}6", "f1": "0{,}4"},
+                {"p": "0{,}2", "r": "0{,}8", "f1": "0{,}2"},
+                {"p": "0{,}6", "r": "0{,}4", "f1": "0{,}6"},
+                {"p": "0{,}1", "r": "0{,}9", "f1": "0{,}1"},
+                {"p": "0{,}7", "r": "0{,}3", "f1": "0{,}7"}
+            ]
         },
         {
             "frage": "Für \\(X\\sim B(2;0{,}5)\\): Wie groß ist \\(P(X=2)\\)?",
             "antworten": ["\\(0{,}25\\)","\\(0{,}5\\)","\\(0{,}75\\)","\\(1\\)"],
-            "fehler": ["Nur eine Trefferwahrscheinlichkeit berücksichtigt","Gegenwahrscheinlichkeit zu null Treffern gebildet","Zwei Treffer als sicher angenommen"]
+            "fehler": ["Nur eine Trefferwahrscheinlichkeit berücksichtigt","Gegenwahrscheinlichkeit zu null Treffern gebildet","Zwei Treffer als sicher angenommen"],
+            "vorlage": {
+                "frage": "Für \\(X\\sim B(2;[[p]])\\): Wie groß ist \\(P(X=2)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\(1\\)"]
+            },
+            "rechnung": {"r": "p*p", "f1": "p", "f2": "1-(1-p)**2"},
+            "varianten": [
+                {"p": "0{,}5", "r": "0{,}25", "f1": "0{,}5", "f2": "0{,}75"},
+                {"p": "0{,}2", "r": "0{,}04", "f1": "0{,}2", "f2": "0{,}36"},
+                {"p": "0{,}4", "r": "0{,}16", "f1": "0{,}4", "f2": "0{,}64"},
+                {"p": "0{,}1", "r": "0{,}01", "f1": "0{,}1", "f2": "0{,}19"},
+                {"p": "0{,}3", "r": "0{,}09", "f1": "0{,}3", "f2": "0{,}51"},
+                {"p": "0{,}6", "r": "0{,}36", "f1": "0{,}6", "f2": "0{,}84"}
+            ]
         },
         {
             "frage": "Für \\(X\\sim B(2;0{,}5)\\): Wie groß ist \\(P(X\\geq1)\\)?",
@@ -23,7 +62,19 @@
         {
             "frage": "Für \\(X\\sim B(2;0{,}5)\\): Wie groß ist \\(P(X=1)\\)?",
             "antworten": ["\\(0{,}5\\)","\\(0{,}25\\)","\\(0{,}75\\)","\\(1\\)"],
-            "fehler": ["Nur eine der zwei möglichen Anordnungen gezählt","Mindestens einen statt genau einen Treffer berechnet","Genau einen Treffer als sicher angenommen"]
+            "fehler": ["Nur eine der zwei möglichen Anordnungen gezählt","Mindestens einen statt genau einen Treffer berechnet","Genau einen Treffer als sicher angenommen"],
+            "vorlage": {
+                "frage": "Für \\(X\\sim B(2;[[p]])\\): Wie groß ist \\(P(X=1)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\(1\\)"]
+            },
+            "rechnung": {"r": "2*p*(1-p)", "f1": "p*(1-p)", "f2": "1-(1-p)**2"},
+            "varianten": [
+                {"p": "0{,}5", "r": "0{,}5", "f1": "0{,}25", "f2": "0{,}75"},
+                {"p": "0{,}2", "r": "0{,}32", "f1": "0{,}16", "f2": "0{,}36"},
+                {"p": "0{,}4", "r": "0{,}48", "f1": "0{,}24", "f2": "0{,}64"},
+                {"p": "0{,}1", "r": "0{,}18", "f1": "0{,}09", "f2": "0{,}19"},
+                {"p": "0{,}3", "r": "0{,}42", "f1": "0{,}21", "f2": "0{,}51"}
+            ]
         },
         {
             "frage": "Für \\(X\\sim B(3;1)\\): Wie groß ist \\(P(2\\leq X\\leq3)\\)?",
@@ -43,7 +94,21 @@
         {
             "frage": "\\(X\\) zählt die Treffer bei 10 Schüssen. Welche ganzzahlige Grenze beschreibt „höchstens \\(26\\,\\%\\) Treffer“?",
             "antworten": ["\\(X\\leq2\\)","\\(X\\leq3\\)","\\(X\\geq2\\)","\\(X\\geq3\\)"],
-            "fehler": ["\\(2{,}6\\) für höchstens nach außen aufgerundet","Höchstens als mindestens gedeutet und abgerundet","Höchstens als mindestens gedeutet und aufgerundet"]
+            "fehler": ["\\(2{,}6\\) für höchstens nach außen aufgerundet","Höchstens als mindestens gedeutet und abgerundet","Höchstens als mindestens gedeutet und aufgerundet"],
+            "vorlage": {
+                "frage": "\\(X\\) zählt die Treffer bei [[n]] Schüssen. Welche ganzzahlige Grenze beschreibt „höchstens \\([[pr]]\\,\\%\\) Treffer“?",
+                "antworten": ["\\(X\\leq[[g]]\\)","\\(X\\leq[[h]]\\)","\\(X\\geq[[g]]\\)","\\(X\\geq[[h]]\\)"],
+                "fehler": ["\\([[x]]\\) für höchstens nach außen aufgerundet","Höchstens als mindestens gedeutet und abgerundet","Höchstens als mindestens gedeutet und aufgerundet"]
+            },
+            "rechnung": {"g": "floor(n*pr/100)", "h": "floor(n*pr/100)+1", "x": "n*pr/100"},
+            "varianten": [
+                {"n": "10", "pr": "26", "g": "2", "h": "3", "x": "2{,}6"},
+                {"n": "20", "pr": "32", "g": "6", "h": "7", "x": "6{,}4"},
+                {"n": "10", "pr": "45", "g": "4", "h": "5", "x": "4{,}5"},
+                {"n": "20", "pr": "18", "g": "3", "h": "4", "x": "3{,}6"},
+                {"n": "50", "pr": "15", "g": "7", "h": "8", "x": "7{,}5"},
+                {"n": "10", "pr": "72", "g": "7", "h": "8", "x": "7{,}2"}
+            ]
         },
         {
             "frage": "Bei \\(X\\sim B(2;0{,}5)\\) ist \\(P(X\\leq0)=0{,}25\\). Wie groß ist \\(P(X\\geq1)\\)?",

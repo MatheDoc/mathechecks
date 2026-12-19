@@ -13,12 +13,38 @@
         {
             "frage": "Es werden \\(9\\) ME nachgefragt und \\(4\\) ME angeboten. Welcher Überschuss liegt vor?",
             "antworten": ["Nachfrageüberschuss von \\(5\\) ME", "Angebotsüberschuss von \\(5\\) ME", "Nachfrageüberschuss von \\(13\\) ME", "Kein Überschuss"],
-            "fehler": ["Überschussart trotz größerer Nachfrage vertauscht", "Mengen addiert statt subtrahiert", "Ungleiche Mengen als Marktgleichgewicht gedeutet"]
+            "fehler": ["Überschussart trotz größerer Nachfrage vertauscht", "Mengen addiert statt subtrahiert", "Ungleiche Mengen als Marktgleichgewicht gedeutet"],
+            "vorlage": {
+                "frage": "Es werden \\([[n]]\\) ME nachgefragt und \\([[a]]\\) ME angeboten. Welcher Überschuss liegt vor?",
+                "antworten": ["Nachfrageüberschuss von \\([[d]]\\) ME","Angebotsüberschuss von \\([[d]]\\) ME","Nachfrageüberschuss von \\([[s]]\\) ME","Kein Überschuss"]
+            },
+            "rechnung": {"d": "n-a", "s": "n+a"},
+            "varianten": [
+                {"n": "9", "a": "4", "d": "5", "s": "13"},
+                {"n": "12", "a": "5", "d": "7", "s": "17"},
+                {"n": "8", "a": "3", "d": "5", "s": "11"},
+                {"n": "10", "a": "6", "d": "4", "s": "16"},
+                {"n": "7", "a": "2", "d": "5", "s": "9"},
+                {"n": "15", "a": "9", "d": "6", "s": "24"}
+            ]
         },
         {
             "frage": "Es werden \\(3\\) ME nachgefragt und \\(8\\) ME angeboten. Welcher Überschuss liegt vor?",
             "antworten": ["Angebotsüberschuss von \\(5\\) ME", "Nachfrageüberschuss von \\(5\\) ME", "Angebotsüberschuss von \\(11\\) ME", "Kein Überschuss"],
-            "fehler": ["Überschussart trotz größeren Angebots vertauscht", "Mengen addiert statt subtrahiert", "Ungleiche Mengen als Marktgleichgewicht gedeutet"]
+            "fehler": ["Überschussart trotz größeren Angebots vertauscht", "Mengen addiert statt subtrahiert", "Ungleiche Mengen als Marktgleichgewicht gedeutet"],
+            "vorlage": {
+                "frage": "Es werden \\([[n]]\\) ME nachgefragt und \\([[a]]\\) ME angeboten. Welcher Überschuss liegt vor?",
+                "antworten": ["Angebotsüberschuss von \\([[d]]\\) ME","Nachfrageüberschuss von \\([[d]]\\) ME","Angebotsüberschuss von \\([[s]]\\) ME","Kein Überschuss"]
+            },
+            "rechnung": {"d": "a-n", "s": "n+a"},
+            "varianten": [
+                {"n": "3", "a": "8", "d": "5", "s": "11"},
+                {"n": "4", "a": "10", "d": "6", "s": "14"},
+                {"n": "2", "a": "9", "d": "7", "s": "11"},
+                {"n": "5", "a": "12", "d": "7", "s": "17"},
+                {"n": "6", "a": "9", "d": "3", "s": "15"},
+                {"n": "1", "a": "7", "d": "6", "s": "8"}
+            ]
         },
         {
             "frage": "Nachfrage und Angebot betragen jeweils \\(6\\) ME. Welche Situation liegt vor?",
@@ -33,7 +59,20 @@
         {
             "frage": "Die Nachfrage beträgt \\(5\\) ME, das Angebot \\(9\\) ME. Wie groß ist der Angebotsüberschuss?",
             "antworten": ["\\(4\\) ME", "\\(-4\\) ME", "\\(5\\) ME", "\\(14\\) ME"],
-            "fehler": ["Nachfrage minus Angebot statt Angebot minus Nachfrage gerechnet", "Nachfragemenge statt Differenz angegeben", "Mengen addiert statt subtrahiert"]
+            "fehler": ["Nachfrage minus Angebot statt Angebot minus Nachfrage gerechnet", "Nachfragemenge statt Differenz angegeben", "Mengen addiert statt subtrahiert"],
+            "vorlage": {
+                "frage": "Die Nachfrage beträgt \\([[n]]\\) ME, das Angebot \\([[a]]\\) ME. Wie groß ist der Angebotsüberschuss?",
+                "antworten": ["\\([[d]]\\) ME","\\([[nd]]\\) ME","\\([[n]]\\) ME","\\([[s]]\\) ME"]
+            },
+            "rechnung": {"d": "a-n", "nd": "n-a", "s": "n+a"},
+            "varianten": [
+                {"n": "5", "a": "9", "d": "4", "nd": "-4", "s": "14"},
+                {"n": "3", "a": "10", "d": "7", "nd": "-7", "s": "13"},
+                {"n": "6", "a": "8", "d": "2", "nd": "-2", "s": "14"},
+                {"n": "4", "a": "11", "d": "7", "nd": "-7", "s": "15"},
+                {"n": "7", "a": "12", "d": "5", "nd": "-5", "s": "19"},
+                {"n": "2", "a": "9", "d": "7", "nd": "-7", "s": "11"}
+            ]
         },
         {
             "frage": "Bei einem Preis von \\(6\\) GE/ME gilt \\(p_N(x)=-x+10\\); angeboten werden \\(2\\) ME. Welcher Überschuss liegt vor?",
@@ -48,7 +87,21 @@
         {
             "frage": "Bei einem Preis von \\(8\\) GE/ME gilt \\(p_N(x)=-2x+12\\); angeboten wird \\(1\\) ME. Wie groß ist der Nachfrageüberschuss?",
             "antworten": ["\\(1\\) ME", "\\(2\\) ME", "\\(3\\) ME", "\\(-1\\) ME"],
-            "fehler": ["Nachfragemenge statt Überschuss angegeben", "Nachfrage und Angebot addiert", "Angebot minus Nachfrage statt Nachfrage minus Angebot gerechnet"]
+            "fehler": ["Nachfragemenge statt Überschuss angegeben", "Nachfrage und Angebot addiert", "Angebot minus Nachfrage statt Nachfrage minus Angebot gerechnet"],
+            "vorlage": {
+                "frage": "Bei einem Preis von \\([[p]]\\) GE/ME gilt \\(p_N(x)=[[T]]\\); angeboten wird \\(1\\) ME. Wie groß ist der Nachfrageüberschuss?",
+                "antworten": ["\\([[r]]\\) ME","\\([[xn]]\\) ME","\\([[f2]]\\) ME","\\([[f3]]\\) ME"]
+            },
+            "rechnung": {"T": "term(-m,c)", "xn": "(c-p)/m", "r": "(c-p)/m-1", "f2": "(c-p)/m+1", "f3": "1-(c-p)/m"},
+            "varianten": [
+                {"p": "8", "m": "2", "c": "12", "T": "-2x+12", "xn": "2", "r": "1", "f2": "3", "f3": "-1"},
+                {"p": "6", "m": "2", "c": "16", "T": "-2x+16", "xn": "5", "r": "4", "f2": "6", "f3": "-4"},
+                {"p": "4", "m": "1", "c": "10", "T": "-x+10", "xn": "6", "r": "5", "f2": "7", "f3": "-5"},
+                {"p": "5", "m": "2", "c": "15", "T": "-2x+15", "xn": "5", "r": "4", "f2": "6", "f3": "-4"},
+                {"p": "9", "m": "3", "c": "21", "T": "-3x+21", "xn": "4", "r": "3", "f2": "5", "f3": "-3"},
+                {"p": "7", "m": "1", "c": "10", "T": "-x+10", "xn": "3", "r": "2", "f2": "4", "f3": "-2"},
+                {"p": "12", "m": "4", "c": "24", "T": "-4x+24", "xn": "3", "r": "2", "f2": "4", "f3": "-2"}
+            ]
         }
     ]
 }

@@ -33,12 +33,38 @@
         {
             "frage": "In \\(\\binom{8}{2}\\cdot0{,}1^2\\cdot0{,}9^6\\): Wie viele Versuche gibt es?",
             "antworten": ["\\(8\\)","\\(2\\)","\\(6\\)","\\(0{,}1\\)"],
-            "fehler": ["Trefferzahl statt Versuchsanzahl gewählt","Nietenanzahl statt Versuchsanzahl gewählt","Trefferwahrscheinlichkeit statt Versuchsanzahl gewählt"]
+            "fehler": ["Trefferzahl statt Versuchsanzahl gewählt","Nietenanzahl statt Versuchsanzahl gewählt","Trefferwahrscheinlichkeit statt Versuchsanzahl gewählt"],
+            "vorlage": {
+                "frage": "In \\(\\binom{[[n]]}{[[k]]}\\cdot[[p]]^[[k]]\\cdot[[q]]^[[m]]\\): Wie viele Versuche gibt es?",
+                "antworten": ["\\([[n]]\\)","\\([[k]]\\)","\\([[m]]\\)","\\([[p]]\\)"]
+            },
+            "rechnung": {"q": "1-p", "m": "n-k"},
+            "varianten": [
+                {"n": "8", "k": "2", "p": "0{,}1", "q": "0{,}9", "m": "6"},
+                {"n": "10", "k": "3", "p": "0{,}2", "q": "0{,}8", "m": "7"},
+                {"n": "12", "k": "4", "p": "0{,}3", "q": "0{,}7", "m": "8"},
+                {"n": "9", "k": "2", "p": "0{,}4", "q": "0{,}6", "m": "7"},
+                {"n": "15", "k": "5", "p": "0{,}2", "q": "0{,}8", "m": "10"},
+                {"n": "7", "k": "3", "p": "0{,}6", "q": "0{,}4", "m": "4"}
+            ]
         },
         {
             "frage": "In \\(\\binom{8}{2}\\cdot0{,}1^2\\cdot0{,}9^6\\): Wie viele Treffer werden betrachtet?",
             "antworten": ["\\(2\\)","\\(8\\)","\\(6\\)","\\(0{,}9\\)"],
-            "fehler": ["Versuchsanzahl statt Trefferzahl gewählt","Nietenanzahl statt Trefferzahl gewählt","Nietenwahrscheinlichkeit statt Trefferzahl gewählt"]
+            "fehler": ["Versuchsanzahl statt Trefferzahl gewählt","Nietenanzahl statt Trefferzahl gewählt","Nietenwahrscheinlichkeit statt Trefferzahl gewählt"],
+            "vorlage": {
+                "frage": "In \\(\\binom{[[n]]}{[[k]]}\\cdot[[p]]^[[k]]\\cdot[[q]]^[[m]]\\): Wie viele Treffer werden betrachtet?",
+                "antworten": ["\\([[k]]\\)","\\([[n]]\\)","\\([[m]]\\)","\\([[q]]\\)"]
+            },
+            "rechnung": {"q": "1-p", "m": "n-k"},
+            "varianten": [
+                {"n": "8", "k": "2", "p": "0{,}1", "q": "0{,}9", "m": "6"},
+                {"n": "10", "k": "3", "p": "0{,}2", "q": "0{,}8", "m": "7"},
+                {"n": "12", "k": "4", "p": "0{,}3", "q": "0{,}7", "m": "8"},
+                {"n": "9", "k": "2", "p": "0{,}4", "q": "0{,}6", "m": "7"},
+                {"n": "15", "k": "5", "p": "0{,}2", "q": "0{,}8", "m": "10"},
+                {"n": "7", "k": "3", "p": "0{,}6", "q": "0{,}4", "m": "4"}
+            ]
         },
         {
             "frage": "In \\(\\binom{10}{4}p^4(1-p)^6\\): Was zählt der Exponent \\(6\\)?",

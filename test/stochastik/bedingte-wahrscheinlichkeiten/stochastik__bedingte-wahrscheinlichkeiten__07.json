@@ -1,77 +1,140 @@
 {
     "fragen": [
         {
-            "frage": "Teile stammen zu 50 %, 30 % und 20 % von den Lieferanten A, B und C. Die Fehlerquoten sind 2 %, 4 % und 5 %. Wie groß ist der Anteil fehlerhafter Teile insgesamt?",
+            "frage": "Drei Pfade eines Baumdiagramms führen zum Ereignis \\(B\\). Ihre Pfadwahrscheinlichkeiten sind \\(0{,}1\\), \\(0{,}2\\) und \\(0{,}3\\). Wie groß ist \\(P(B)\\)?",
             "antworten": [
-                "\\(0{,}032\\)",
-                "\\(0{,}11\\)",
-                "\\(0{,}0367\\)",
-                "\\(0{,}01\\)"
+                "\\(0{,}6\\)",
+                "\\(0{,}006\\)",
+                "\\(0{,}2\\)",
+                "\\(0{,}3\\)"
             ],
             "fehler": [
-                "Fehlerquoten addiert",
-                "Fehlerquoten gemittelt",
-                "nur Lieferant A"
+                "Pfadwahrscheinlichkeiten multipliziert statt addiert",
+                "Pfadwahrscheinlichkeiten gemittelt",
+                "Nur den größten Pfad berücksichtigt"
+            ],
+            "vorlage": {
+                "frage": "Drei Pfade eines Baumdiagramms führen zum Ereignis \\(B\\). Ihre Pfadwahrscheinlichkeiten sind \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist \\(P(B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b+c", "f1": "a*b*c", "f2": "(a+b+c)/3", "f3": "max(a,b,c)"},
+            "varianten": [
+                {"a": "0{,}1", "b": "0{,}2", "c": "0{,}3", "r": "0{,}6", "f1": "0{,}006", "f2": "0{,}2", "f3": "0{,}3"},
+                {"a": "0{,}1", "b": "0{,}1", "c": "0{,}4", "r": "0{,}6", "f1": "0{,}004", "f2": "0{,}2", "f3": "0{,}4"},
+                {"a": "0{,}2", "b": "0{,}2", "c": "0{,}5", "r": "0{,}9", "f1": "0{,}02", "f2": "0{,}3", "f3": "0{,}5"},
+                {"a": "0{,}2", "b": "0{,}3", "c": "0{,}4", "r": "0{,}9", "f1": "0{,}024", "f2": "0{,}3", "f3": "0{,}4"},
+                {"a": "0{,}1", "b": "0{,}3", "c": "0{,}5", "r": "0{,}9", "f1": "0{,}015", "f2": "0{,}3", "f3": "0{,}5"},
+                {"a": "0{,}1", "b": "0{,}2", "c": "0{,}6", "r": "0{,}9", "f1": "0{,}012", "f2": "0{,}3", "f3": "0{,}6"}
             ]
         },
         {
-            "frage": "Insgesamt sind 3,2 % der Teile fehlerhaft, 1 % aller Teile stammen von Lieferant A und sind fehlerhaft. Welcher Ansatz liefert den Anteil von A unter den fehlerhaften Teilen?",
+            "frage": "Es gilt \\(P(B)=0{,}2\\) und \\(P(A\\cap B)=0{,}05\\). Welcher Ansatz liefert \\(P_B(A)\\)?",
             "antworten": [
-                "\\(\\frac{0{,}01}{0{,}032}\\)",
-                "\\(\\frac{0{,}032}{0{,}01}\\)",
-                "\\(0{,}01\\cdot 0{,}032\\)",
-                "\\(0{,}032-0{,}01\\)"
+                "\\(\\frac{0{,}05}{0{,}2}\\)",
+                "\\(\\frac{0{,}2}{0{,}05}\\)",
+                "\\(0{,}05\\cdot 0{,}2\\)",
+                "\\(0{,}2-0{,}05\\)"
             ],
             "fehler": [
                 "Bruch umgedreht",
-                "multipliziert statt dividiert",
-                "subtrahiert statt dividiert"
+                "Multipliziert statt dividiert",
+                "Subtrahiert statt dividiert"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(P(B)=[[b]]\\) und \\(P(A\\cap B)=[[s]]\\). Welcher Ansatz liefert \\(P_B(A)\\)?",
+                "antworten": ["\\(\\frac{[[s]]}{[[b]]}\\)","\\(\\frac{[[b]]}{[[s]]}\\)","\\([[s]]\\cdot [[b]]\\)","\\([[b]]-[[s]]\\)"]
+            },
+            "varianten": [
+                {"s": "0{,}05", "b": "0{,}2"},
+                {"s": "0{,}1", "b": "0{,}4"},
+                {"s": "0{,}12", "b": "0{,}3"},
+                {"s": "0{,}06", "b": "0{,}5"},
+                {"s": "0{,}2", "b": "0{,}25"},
+                {"s": "0{,}03", "b": "0{,}1"}
             ]
         },
         {
-            "frage": "Ein Anteil \\(x\\) der Reisenden ist unter 50. Von ihnen treten 6 % die Reise nicht an, von den übrigen 2 %. Insgesamt treten 5 % nicht an. Welche Gleichung gilt?",
+            "frage": "Im Baumdiagramm hat der Ast zu \\(A\\) die Wahrscheinlichkeit \\(x\\). Nach \\(A\\) tritt \\(B\\) mit \\(0{,}6\\) ein, nach \\(\\overline{A}\\) mit \\(0{,}2\\). Es gilt \\(P(B)=0{,}5\\). Welche Gleichung gilt?",
             "antworten": [
-                "\\(0{,}06x+0{,}02(1-x)=0{,}05\\)",
-                "\\(0{,}06x+0{,}02x=0{,}05\\)",
-                "\\(0{,}06+0{,}02(1-x)=0{,}05\\)",
-                "\\(0{,}06x\\cdot 0{,}02(1-x)=0{,}05\\)"
+                "\\(0{,}6x+0{,}2(1-x)=0{,}5\\)",
+                "\\(0{,}6x+0{,}2x=0{,}5\\)",
+                "\\(0{,}6+0{,}2(1-x)=0{,}5\\)",
+                "\\(0{,}6x\\cdot 0{,}2(1-x)=0{,}5\\)"
             ],
             "fehler": [
                 "Gegenwahrscheinlichkeit \\(1-x\\) vergessen",
-                "erste Stufe beim ersten Pfad vergessen",
+                "Erste Stufe beim ersten Pfad vergessen",
                 "Pfade multipliziert statt addiert"
+            ],
+            "vorlage": {
+                "frage": "Im Baumdiagramm hat der Ast zu \\(A\\) die Wahrscheinlichkeit \\(x\\). Nach \\(A\\) tritt \\(B\\) mit \\([[p]]\\) ein, nach \\(\\overline{A}\\) mit \\([[q]]\\). Es gilt \\(P(B)=[[g]]\\). Welche Gleichung gilt?",
+                "antworten": ["\\([[p]]x+[[q]](1-x)=[[g]]\\)","\\([[p]]x+[[q]]x=[[g]]\\)","\\([[p]]+[[q]](1-x)=[[g]]\\)","\\([[p]]x\\cdot [[q]](1-x)=[[g]]\\)"]
+            },
+            "varianten": [
+                {"p": "0{,}6", "q": "0{,}2", "g": "0{,}5"},
+                {"p": "0{,}8", "q": "0{,}3", "g": "0{,}5"},
+                {"p": "0{,}5", "q": "0{,}1", "g": "0{,}2"},
+                {"p": "0{,}7", "q": "0{,}4", "g": "0{,}6"},
+                {"p": "0{,}9", "q": "0{,}2", "g": "0{,}4"},
+                {"p": "0{,}3", "q": "0{,}1", "g": "0{,}25"}
             ]
         },
         {
-            "frage": "40 % aller Reisen sind Bahnreisen, der Rest Flugreisen. Von den Bahnreisen sind 20 % verspätet, von den Flugreisen ebenfalls 20 %, außerdem fallen 5 % der Flugreisen aus. Welche Aussage zur stochastischen Unabhängigkeit stimmt?",
+            "frage": "Es gilt \\(P_A(B)=0{,}2\\) und \\(P_{\\overline{A}}(B)=0{,}2\\). Was folgt daraus?",
             "antworten": [
-                "Ob eine Reise verspätet ist, ist unabhängig davon, ob sie eine Bahnreise ist.",
-                "Ob eine Reise pünktlich ist, ist unabhängig davon, ob sie eine Bahnreise ist.",
-                "„verspätet“ hängt von „Bahnreise“ ab, denn 40 % sind nicht 20 %.",
-                "„verspätet“ hängt von „Bahnreise“ ab, denn nur Flugreisen können ausfallen."
+                "\\(A\\) und \\(B\\) sind stochastisch unabhängig.",
+                "\\(A\\) und \\(B\\) sind stochastisch abhängig.",
+                "\\(P(B)=0{,}4\\)",
+                "\\(A\\) und \\(B\\) können nicht zugleich eintreten."
             ],
             "fehler": [
-                "„pünktlich“ ist bei Flugreisen nicht das Gegenteil von „verspätet“ (80 % gegenüber 77 %)",
-                "Anteil der Gruppe mit dem Anteil des Ereignisses verglichen",
-                "dritten Ausgang mit Abhängigkeit verwechselt"
+                "Gleiche bedingte Wahrscheinlichkeiten als Abhängigkeit gedeutet",
+                "Bedingte Wahrscheinlichkeiten addiert",
+                "Unabhängigkeit mit Unvereinbarkeit verwechselt"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(P_A(B)=[[p]]\\) und \\(P_{\\overline{A}}(B)=[[p]]\\). Was folgt daraus?",
+                "antworten": ["\\(A\\) und \\(B\\) sind stochastisch unabhängig.","\\(A\\) und \\(B\\) sind stochastisch abhängig.","\\(P(B)=[[d]]\\)","\\(A\\) und \\(B\\) können nicht zugleich eintreten."]
+            },
+            "rechnung": {"d": "2*p"},
+            "varianten": [
+                {"p": "0{,}2", "d": "0{,}4"},
+                {"p": "0{,}3", "d": "0{,}6"},
+                {"p": "0{,}15", "d": "0{,}3"},
+                {"p": "0{,}4", "d": "0{,}8"},
+                {"p": "0{,}25", "d": "0{,}5"},
+                {"p": "0{,}35", "d": "0{,}7"}
             ]
         },
         {
-            "frage": "Zwei Fehler treten unabhängig auf: Verpackung beschädigt mit 3 %, Etikett fehlerhaft mit Wahrscheinlichkeit \\(p\\). 96 % sollen einwandfrei sein. Welche Gleichung gilt?",
+            "frage": "\\(A\\) und \\(B\\) sind stochastisch unabhängig mit \\(P(A)=0{,}5\\) und \\(P(A\\cap B)=0{,}2\\). Wie groß ist \\(P(B)\\)?",
             "antworten": [
-                "\\(0{,}97\\cdot(1-p)=0{,}96\\)",
-                "\\(0{,}97-p=0{,}96\\)",
-                "\\(0{,}97\\cdot p=0{,}96\\)",
-                "\\(0{,}03\\cdot p=0{,}04\\)"
+                "\\(0{,}4\\)",
+                "\\(0{,}1\\)",
+                "\\(0{,}3\\)",
+                "\\(0{,}7\\)"
             ],
             "fehler": [
-                "Wahrscheinlichkeiten subtrahiert statt multipliziert",
-                "Etikettfehler statt einwandfrei",
-                "Fehler statt einwandfrei multipliziert"
+                "Multipliziert statt dividiert",
+                "Subtrahiert statt dividiert",
+                "Addiert statt dividiert"
+            ],
+            "vorlage": {
+                "frage": "\\(A\\) und \\(B\\) sind stochastisch unabhängig mit \\(P(A)=[[a]]\\) und \\(P(A\\cap B)=[[s]]\\). Wie groß ist \\(P(B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "s/a", "f1": "a*s", "f2": "a-s", "f3": "a+s"},
+            "varianten": [
+                {"a": "0{,}5", "s": "0{,}2", "r": "0{,}4", "f1": "0{,}1", "f2": "0{,}3", "f3": "0{,}7"},
+                {"a": "0{,}4", "s": "0{,}2", "r": "0{,}5", "f1": "0{,}08", "f2": "0{,}2", "f3": "0{,}6"},
+                {"a": "0{,}5", "s": "0{,}3", "r": "0{,}6", "f1": "0{,}15", "f2": "0{,}2", "f3": "0{,}8"},
+                {"a": "0{,}8", "s": "0{,}4", "r": "0{,}5", "f1": "0{,}32", "f2": "0{,}4", "f3": "1{,}2"},
+                {"a": "0{,}2", "s": "0{,}1", "r": "0{,}5", "f1": "0{,}02", "f2": "0{,}1", "f3": "0{,}3"},
+                {"a": "0{,}6", "s": "0{,}3", "r": "0{,}5", "f1": "0{,}18", "f2": "0{,}3", "f3": "0{,}9"}
             ]
         },
         {
-            "frage": "Ein defektes Teil wird zweimal unabhängig geprüft. Jede Prüfung erkennt den Defekt mit 90 %. Wie wahrscheinlich wird es beide Male erkannt?",
+            "frage": "Zwei Ereignisse sind stochastisch unabhängig und treten jeweils mit der Wahrscheinlichkeit \\(0{,}9\\) ein. Wie wahrscheinlich treten beide ein?",
             "antworten": [
                 "\\(0{,}81\\)",
                 "\\(0{,}9\\)",
@@ -79,27 +142,40 @@
                 "\\(0{,}99\\)"
             ],
             "fehler": [
-                "zweite Prüfung ignoriert",
-                "addiert statt multipliziert",
-                "mindestens einmal statt beide Male"
+                "Zweites Ereignis ignoriert",
+                "Addiert statt multipliziert",
+                "Mindestens eines statt beide berechnet"
+            ],
+            "vorlage": {
+                "frage": "Zwei Ereignisse sind stochastisch unabhängig und treten jeweils mit der Wahrscheinlichkeit \\([[p]]\\) ein. Wie wahrscheinlich treten beide ein?",
+                "antworten": ["\\([[r]]\\)","\\([[p]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "p*p", "f2": "2*p", "f3": "1-(1-p)*(1-p)"},
+            "varianten": [
+                {"p": "0{,}9", "r": "0{,}81", "f2": "1{,}8", "f3": "0{,}99"},
+                {"p": "0{,}8", "r": "0{,}64", "f2": "1{,}6", "f3": "0{,}96"},
+                {"p": "0{,}5", "r": "0{,}25", "f2": "1", "f3": "0{,}75"},
+                {"p": "0{,}7", "r": "0{,}49", "f2": "1{,}4", "f3": "0{,}91"},
+                {"p": "0{,}6", "r": "0{,}36", "f2": "1{,}2", "f3": "0{,}84"},
+                {"p": "0{,}4", "r": "0{,}16", "f2": "0{,}8", "f3": "0{,}64"}
             ]
         },
         {
-            "frage": "Eine Prüfung darf bis zu dreimal versucht werden. Was gilt im Baumdiagramm nach dem Ast „bestanden“?",
+            "frage": "Ein Versuch wird so lange wiederholt, bis er zum ersten Mal gelingt, höchstens aber dreimal. Was gilt im Baumdiagramm nach einem Ast „gelungen“?",
             "antworten": [
                 "Der Pfad endet dort.",
-                "Es folgen wieder „bestanden“ und „nicht bestanden“.",
-                "Es folgt nur noch „bestanden“.",
+                "Es folgen wieder „gelungen“ und „misslungen“.",
+                "Es folgt nur noch „gelungen“.",
                 "Der Ast erhält die Wahrscheinlichkeit 1."
             ],
             "fehler": [
                 "Baum schematisch fortgesetzt",
-                "Stufe ohne Sachbezug ergänzt",
+                "Stufe ohne Bezug zum Abbruch ergänzt",
                 "Pfadende mit Astwahrscheinlichkeit verwechselt"
             ]
         },
         {
-            "frage": "Jede Reise ist eine Bahn- oder eine Flugreise. 10 % aller Reisen sind verspätete Flugreisen, 30 % aller Reisen sind verspätete Bahnreisen. Welcher Anteil der verspäteten Reisen sind Bahnreisen?",
+            "frage": "Zwei Pfade führen zu \\(B\\): der Pfad über \\(A\\) mit der Wahrscheinlichkeit \\(0{,}3\\), der Pfad über \\(\\overline{A}\\) mit \\(0{,}1\\). Wie groß ist \\(P_B(A)\\)?",
             "antworten": [
                 "\\(0{,}75\\)",
                 "\\(0{,}3\\)",
@@ -107,27 +183,40 @@
                 "\\(0{,}25\\)"
             ],
             "fehler": [
-                "Pfadende statt Anteil am Ereignis",
-                "Wahrscheinlichkeit des Ereignisses",
-                "Anteil der Flugreisen"
+                "Pfadwahrscheinlichkeit statt Anteil an \\(B\\) angegeben",
+                "\\(P(B)\\) angegeben",
+                "Anteil des anderen Pfades angegeben"
+            ],
+            "vorlage": {
+                "frage": "Zwei Pfade führen zu \\(B\\): der Pfad über \\(A\\) mit der Wahrscheinlichkeit \\([[a]]\\), der Pfad über \\(\\overline{A}\\) mit \\([[b]]\\). Wie groß ist \\(P_B(A)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[a]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a/(a+b)", "f2": "a+b", "f3": "b/(a+b)"},
+            "varianten": [
+                {"a": "0{,}3", "b": "0{,}1", "r": "0{,}75", "f2": "0{,}4", "f3": "0{,}25"},
+                {"a": "0{,}2", "b": "0{,}3", "r": "0{,}4", "f2": "0{,}5", "f3": "0{,}6"},
+                {"a": "0{,}1", "b": "0{,}4", "r": "0{,}2", "f2": "0{,}5", "f3": "0{,}8"},
+                {"a": "0{,}3", "b": "0{,}2", "r": "0{,}6", "f2": "0{,}5", "f3": "0{,}4"},
+                {"a": "0{,}15", "b": "0{,}05", "r": "0{,}75", "f2": "0{,}2", "f3": "0{,}25"},
+                {"a": "0{,}2", "b": "0{,}6", "r": "0{,}25", "f2": "0{,}8", "f3": "0{,}75"}
             ]
         },
         {
-            "frage": "\\(A\\) und \\(B\\) sind unabhängig mit \\(P(A)=0{,}4\\) und \\(P(\\overline{A}\\cap\\overline{B})=0{,}3\\). Wie groß ist \\(P(B)\\)?",
+            "frage": "Ein Baumdiagramm hat auf der ersten Stufe \\(A\\) und \\(\\overline{A}\\), auf der zweiten \\(B\\) und \\(\\overline{B}\\). Welche Wahrscheinlichkeit steht an keinem Ast und muss berechnet werden?",
             "antworten": [
-                "\\(0{,}5\\)",
-                "\\(0{,}7\\)",
-                "\\(0{,}75\\)",
-                "\\(0{,}3\\)"
+                "\\(P_B(A)\\)",
+                "\\(P(A)\\)",
+                "\\(P_A(B)\\)",
+                "\\(P_{\\overline{A}}(B)\\)"
             ],
             "fehler": [
-                "\\(1-0{,}3\\) gerechnet",
-                "durch \\(P(A)\\) statt \\(P(\\overline{A})\\) geteilt",
-                "\\(P(\\overline{B})\\) angegeben"
+                "Ast der ersten Stufe gewählt",
+                "Ast der zweiten Stufe nach \\(A\\) gewählt",
+                "Ast der zweiten Stufe nach \\(\\overline{A}\\) gewählt"
             ]
         },
         {
-            "frage": "Jede Flugreise ist pünktlich, verspätet oder fällt aus. 70 % sind pünktlich, 25 % verspätet. Welcher Anteil der Flugreisen fällt aus?",
+            "frage": "Von einem Knoten im Baumdiagramm gehen drei Äste aus. Zwei tragen die Wahrscheinlichkeiten \\(0{,}7\\) und \\(0{,}25\\). Welche Wahrscheinlichkeit trägt der dritte Ast?",
             "antworten": [
                 "\\(0{,}05\\)",
                 "\\(0{,}3\\)",
@@ -135,9 +224,22 @@
                 "\\(0{,}75\\)"
             ],
             "fehler": [
-                "nur ein Ast abgezogen",
-                "verspätete Flüge angegeben",
-                "Ausfall mit pünktlich verwechselt"
+                "Nur den ersten Ast von 1 abgezogen",
+                "Wert eines gegebenen Astes übernommen",
+                "Nur den zweiten Ast von 1 abgezogen"
+            ],
+            "vorlage": {
+                "frage": "Von einem Knoten im Baumdiagramm gehen drei Äste aus. Zwei tragen die Wahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Welche Wahrscheinlichkeit trägt der dritte Ast?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "1-a-b", "f1": "1-a", "f3": "1-b"},
+            "varianten": [
+                {"a": "0{,}7", "b": "0{,}25", "r": "0{,}05", "f1": "0{,}3", "f3": "0{,}75"},
+                {"a": "0{,}5", "b": "0{,}3", "r": "0{,}2", "f1": "0{,}5", "f3": "0{,}7"},
+                {"a": "0{,}6", "b": "0{,}3", "r": "0{,}1", "f1": "0{,}4", "f3": "0{,}7"},
+                {"a": "0{,}4", "b": "0{,}35", "r": "0{,}25", "f1": "0{,}6", "f3": "0{,}65"},
+                {"a": "0{,}2", "b": "0{,}6", "r": "0{,}2", "f1": "0{,}8", "f3": "0{,}4"},
+                {"a": "0{,}45", "b": "0{,}4", "r": "0{,}15", "f1": "0{,}55", "f3": "0{,}6"}
             ]
         }
     ]

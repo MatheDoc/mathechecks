@@ -18,12 +18,38 @@
         {
             "frage": "Es gilt \\(-x_2+2t=-3\\). Welche Darstellung von \\(x_2\\) ist richtig?",
             "antworten": ["\\(x_2=3+2t\\)", "\\(x_2=-3+2t\\)", "\\(x_2=3-2t\\)", "\\(x_2=-3-2t\\)"],
-            "fehler": ["Vorzeichen der Konstanten falsch", "Vorzeichen von \\(t\\) falsch", "Gleichung nicht mit \\(-1\\) multipliziert"]
+            "fehler": ["Vorzeichen der Konstanten falsch", "Vorzeichen von \\(t\\) falsch", "Gleichung nicht mit \\(-1\\) multipliziert"],
+            "vorlage": {
+                "frage": "Es gilt \\(-x_2+[[k]]t=-[[c]]\\). Welche Darstellung von \\(x_2\\) ist richtig?",
+                "antworten": ["\\(x_2=[[c]]+[[k]]t\\)","\\(x_2=-[[c]]+[[k]]t\\)","\\(x_2=[[c]]-[[k]]t\\)","\\(x_2=-[[c]]-[[k]]t\\)"]
+            },
+            "varianten": [
+                {"c": "3", "k": "2"},
+                {"c": "4", "k": "3"},
+                {"c": "1", "k": "2"},
+                {"c": "5", "k": "4"},
+                {"c": "2", "k": "3"},
+                {"c": "6", "k": "4"}
+            ]
         },
         {
             "frage": "Es gilt \\(x_1+2x_2+x_3=6\\), \\(x_2=1-t\\) und \\(x_3=t\\). Wie lautet \\(x_1\\)?",
             "antworten": ["\\(x_1=4+t\\)", "\\(x_1=4-t\\)", "\\(x_1=8+t\\)", "\\(x_1=4-3t\\)"],
-            "fehler": ["Vorzeichen des Parameterterms falsch", "Konstante addiert statt subtrahiert", "Parameterterme falsch zusammengefasst"]
+            "fehler": ["Vorzeichen des Parameterterms falsch", "Konstante addiert statt subtrahiert", "Parameterterme falsch zusammengefasst"],
+            "vorlage": {
+                "frage": "Es gilt \\(x_1+2x_2+x_3=[[s]]\\), \\(x_2=[[p]]-t\\) und \\(x_3=t\\). Wie lautet \\(x_1\\)?",
+                "antworten": ["\\(x_1=[[c]]+t\\)","\\(x_1=[[c]]-t\\)","\\(x_1=[[g]]+t\\)","\\(x_1=[[c]]-3t\\)"]
+            },
+            "rechnung": {"c": "s-2*p", "g": "s+2*p"},
+            "varianten": [
+                {"s": "6", "p": "1", "c": "4", "g": "8"},
+                {"s": "7", "p": "2", "c": "3", "g": "11"},
+                {"s": "9", "p": "1", "c": "7", "g": "11"},
+                {"s": "10", "p": "3", "c": "4", "g": "16"},
+                {"s": "8", "p": "1", "c": "6", "g": "10"},
+                {"s": "11", "p": "4", "c": "3", "g": "19"},
+                {"s": "5", "p": "1", "c": "3", "g": "7"}
+            ]
         },
         {
             "frage": "Welche Lösungsdarstellung gehört zu \\(x_1=4+t\\), \\(x_2=1-2t\\), \\(x_3=t\\)?",
@@ -33,7 +59,20 @@
         {
             "frage": "Für \\((x_1,x_2,x_3)=(4+t,1-2t,t)\\) wird \\(t=2\\) gewählt. Welcher Lösungspunkt entsteht?",
             "antworten": ["\\((6,-3,2)\\)", "\\((2,-3,2)\\)", "\\((6,5,2)\\)", "\\((4,1,2)\\)"],
-            "fehler": ["Parameter bei \\(x_1\\) subtrahiert statt addiert", "Vorzeichen nur bei \\(x_2\\) falsch", "Parameter nicht in \\(x_1\\) und \\(x_2\\) eingesetzt"]
+            "fehler": ["Parameter bei \\(x_1\\) subtrahiert statt addiert", "Vorzeichen nur bei \\(x_2\\) falsch", "Parameter nicht in \\(x_1\\) und \\(x_2\\) eingesetzt"],
+            "vorlage": {
+                "frage": "Für \\((x_1,x_2,x_3)=(4+t,1-2t,t)\\) wird \\(t=[[t]]\\) gewählt. Welcher Lösungspunkt entsteht?",
+                "antworten": ["\\(([[a]],[[b]],[[t]])\\)","\\(([[c]],[[b]],[[t]])\\)","\\(([[a]],[[d]],[[t]])\\)","\\((4,1,[[t]])\\)"]
+            },
+            "rechnung": {"a": "4+t", "b": "1-2*t", "c": "4-t", "d": "1+2*t"},
+            "varianten": [
+                {"t": "2", "a": "6", "b": "-3", "c": "2", "d": "5"},
+                {"t": "3", "a": "7", "b": "-5", "c": "1", "d": "7"},
+                {"t": "1", "a": "5", "b": "-1", "c": "3", "d": "3"},
+                {"t": "4", "a": "8", "b": "-7", "c": "0", "d": "9"},
+                {"t": "-1", "a": "3", "b": "3", "c": "5", "d": "-1"},
+                {"t": "5", "a": "9", "b": "-9", "c": "-1", "d": "11"}
+            ]
         },
         {
             "frage": "Ein LGS hat drei Unbekannte. Nach dem Gauß-Algorithmus bleiben zwei Gleichungen ohne Widerspruch übrig. Wie viele freie Parameter werden benötigt?",

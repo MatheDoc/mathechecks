@@ -26,6 +26,18 @@
                 "Nur den wahrscheinlicheren Wert übernommen",
                 "Vorzeichen der negativen Ausprägung vertauscht",
                 "Werte ungewichtet gemittelt"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(P(X=-1)=[[a]]\\) und \\(P(X=1)=[[b]]\\). Wie groß ist \\(E(X)\\)?",
+                "antworten": ["\\([[r]]\\)","\\(1\\)","\\([[f2]]\\)","\\(0\\)"]
+            },
+            "rechnung": {"b": "1-a", "r": "1-2*a", "f2": "2*a-1"},
+            "varianten": [
+                {"a": "0{,}25", "b": "0{,}75", "r": "0{,}5", "f2": "-0{,}5"},
+                {"a": "0{,}2", "b": "0{,}8", "r": "0{,}6", "f2": "-0{,}6"},
+                {"a": "0{,}4", "b": "0{,}6", "r": "0{,}2", "f2": "-0{,}2"},
+                {"a": "0{,}1", "b": "0{,}9", "r": "0{,}8", "f2": "-0{,}8"},
+                {"a": "0{,}3", "b": "0{,}7", "r": "0{,}4", "f2": "-0{,}4"}
             ]
         },
         {
@@ -96,6 +108,19 @@
                 "Wert und Erwartungswert addiert",
                 "Subtraktionsrichtung vertauscht",
                 "Wert und Erwartungswert multipliziert"
+            ],
+            "vorlage": {
+                "frage": "Es gilt \\(E(X)=[[m]]\\) und \\(x_i=[[x]]\\). Wie groß ist die Abweichung \\(x_i-E(X)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "x-m", "f1": "x+m", "f2": "m-x", "f3": "x*m"},
+            "varianten": [
+                {"m": "2", "x": "3", "r": "1", "f1": "5", "f2": "-1", "f3": "6"},
+                {"m": "4", "x": "7", "r": "3", "f1": "11", "f2": "-3", "f3": "28"},
+                {"m": "3", "x": "5", "r": "2", "f1": "8", "f2": "-2", "f3": "15"},
+                {"m": "1", "x": "6", "r": "5", "f1": "7", "f2": "-5", "f3": "6"},
+                {"m": "5", "x": "8", "r": "3", "f1": "13", "f2": "-3", "f3": "40"},
+                {"m": "2", "x": "6", "r": "4", "f1": "8", "f2": "-4", "f3": "12"}
             ]
         },
         {
@@ -110,6 +135,20 @@
                 "Quadrierte Abweichung und Wahrscheinlichkeit addiert",
                 "Durch die Wahrscheinlichkeit geteilt",
                 "Wahrscheinlichkeit subtrahiert"
+            ],
+            "vorlage": {
+                "frage": "Die quadrierte Abweichung ist \\([[q]]\\), die zugehörige Wahrscheinlichkeit \\([[p]]\\). Welchen Beitrag liefert dieser Wert zur Varianz?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "q*p", "f1": "q+p", "f2": "q/p", "f3": "q-p"},
+            "varianten": [
+                {"q": "4", "p": "0{,}2", "r": "0{,}8", "f1": "4{,}2", "f2": "20", "f3": "3{,}8"},
+                {"q": "9", "p": "0{,}1", "r": "0{,}9", "f1": "9{,}1", "f2": "90", "f3": "8{,}9"},
+                {"q": "16", "p": "0{,}25", "r": "4", "f1": "16{,}25", "f2": "64", "f3": "15{,}75"},
+                {"q": "4", "p": "0{,}5", "r": "2", "f1": "4{,}5", "f2": "8", "f3": "3{,}5"},
+                {"q": "9", "p": "0{,}2", "r": "1{,}8", "f1": "9{,}2", "f2": "45", "f3": "8{,}8"},
+                {"q": "25", "p": "0{,}1", "r": "2{,}5", "f1": "25{,}1", "f2": "250", "f3": "24{,}9"},
+                {"q": "4", "p": "0{,}1", "r": "0{,}4", "f1": "4{,}1", "f2": "40", "f3": "3{,}9"}
             ]
         },
         {
@@ -138,6 +177,18 @@
                 "Sicheren Wert mit Streuung verwechselt",
                 "Wert quadriert",
                 "Sichere Wahrscheinlichkeit als Standardabweichung übernommen"
+            ],
+            "vorlage": {
+                "frage": "Eine Zufallsgröße nimmt sicher den Wert \\([[c]]\\) an. Wie groß ist ihre Standardabweichung?",
+                "antworten": ["\\(0\\)","\\([[c]]\\)","\\([[q]]\\)","\\(1\\)"]
+            },
+            "rechnung": {"q": "c*c"},
+            "varianten": [
+                {"c": "5", "q": "25"},
+                {"c": "3", "q": "9"},
+                {"c": "4", "q": "16"},
+                {"c": "7", "q": "49"},
+                {"c": "10", "q": "100"}
             ]
         }
     ]

@@ -3,7 +3,21 @@
         {
             "frage": "Von einem Knoten gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \\(0{,}3\\). Welche Wahrscheinlichkeit hat der andere?",
             "antworten": ["\\(0{,}7\\)", "\\(0{,}3\\)", "\\(1{,}3\\)", "\\(0{,}09\\)"],
-            "fehler": ["Gegebenen Wert unverändert übernommen", "Gegebenen Wert zu 1 addiert", "Gegebenen Wert quadriert"]
+            "fehler": ["Gegebenen Wert unverändert übernommen", "Gegebenen Wert zu 1 addiert", "Gegebenen Wert quadriert"],
+            "vorlage": {
+                "frage": "Von einem Knoten gehen zwei Äste ab. Ein Ast hat die Wahrscheinlichkeit \\([[p]]\\). Welche Wahrscheinlichkeit hat der andere?",
+                "antworten": ["\\([[r]]\\)","\\([[p]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "1-p", "f2": "1+p", "f3": "p*p"},
+            "varianten": [
+                {"p": "0{,}3", "r": "0{,}7", "f2": "1{,}3", "f3": "0{,}09"},
+                {"p": "0{,}4", "r": "0{,}6", "f2": "1{,}4", "f3": "0{,}16"},
+                {"p": "0{,}2", "r": "0{,}8", "f2": "1{,}2", "f3": "0{,}04"},
+                {"p": "0{,}6", "r": "0{,}4", "f2": "1{,}6", "f3": "0{,}36"},
+                {"p": "0{,}1", "r": "0{,}9", "f2": "1{,}1", "f3": "0{,}01"},
+                {"p": "0{,}7", "r": "0{,}3", "f2": "1{,}7", "f3": "0{,}49"},
+                {"p": "0{,}8", "r": "0{,}2", "f2": "1{,}8", "f3": "0{,}64"}
+            ]
         },
         {
             "frage": "Welche Summe haben alle Wahrscheinlichkeiten, die von demselben Knoten ausgehen?",
@@ -13,7 +27,21 @@
         {
             "frage": "Ein Pfad hat die Astwahrscheinlichkeiten \\(0{,}4\\) und \\(0{,}5\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
             "antworten": ["\\(0{,}2\\)", "\\(0{,}9\\)", "\\(0{,}45\\)", "\\(0{,}1\\)"],
-            "fehler": ["Astwahrscheinlichkeiten addiert", "Ziffern ohne Multiplikation zusammengesetzt", "Astwahrscheinlichkeiten subtrahiert"]
+            "fehler": ["Astwahrscheinlichkeiten addiert", "Ziffern ohne Multiplikation zusammengesetzt", "Astwahrscheinlichkeiten subtrahiert"],
+            "vorlage": {
+                "frage": "Ein Pfad hat die Astwahrscheinlichkeiten \\([[a]]\\) und \\([[b]]\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a+b/10", "f3": "abs(a-b)"},
+            "varianten": [
+                {"a": "0{,}4", "b": "0{,}5", "r": "0{,}2", "f1": "0{,}9", "f2": "0{,}45", "f3": "0{,}1"},
+                {"a": "0{,}3", "b": "0{,}6", "r": "0{,}18", "f1": "0{,}9", "f2": "0{,}36", "f3": "0{,}3"},
+                {"a": "0{,}2", "b": "0{,}7", "r": "0{,}14", "f1": "0{,}9", "f2": "0{,}27", "f3": "0{,}5"},
+                {"a": "0{,}6", "b": "0{,}8", "r": "0{,}48", "f1": "1{,}4", "f2": "0{,}68", "f3": "0{,}2"},
+                {"a": "0{,}5", "b": "0{,}9", "r": "0{,}45", "f1": "1{,}4", "f2": "0{,}59", "f3": "0{,}4"},
+                {"a": "0{,}3", "b": "0{,}4", "r": "0{,}12", "f1": "0{,}7", "f2": "0{,}34", "f3": "0{,}1"},
+                {"a": "0{,}2", "b": "0{,}6", "r": "0{,}12", "f1": "0{,}8", "f2": "0{,}26", "f3": "0{,}4"}
+            ]
         },
         {
             "frage": "Welche Rechnung gehört zur Pfadmultiplikationsregel?",
@@ -23,17 +51,57 @@
         {
             "frage": "Es gilt \\(P(A)=0{,}6\\) und am anschließenden Ast zu \\(B\\) steht \\(0{,}2\\). Wie groß ist \\(P(A\\cap B)\\)?",
             "antworten": ["\\(0{,}12\\)", "\\(0{,}8\\)", "\\(0{,}4\\)", "\\(0{,}48\\)"],
-            "fehler": ["Astwahrscheinlichkeiten addiert", "Astwahrscheinlichkeiten subtrahiert", "Am zweiten Ast die Gegenwahrscheinlichkeit 0,8 verwendet"]
+            "fehler": ["Astwahrscheinlichkeiten addiert", "Astwahrscheinlichkeiten subtrahiert", "Am zweiten Ast die Gegenwahrscheinlichkeit 0,8 verwendet"],
+            "vorlage": {
+                "frage": "Es gilt \\(P(A)=[[a]]\\) und am anschließenden Ast zu \\(B\\) steht \\([[b]]\\). Wie groß ist \\(P(A\\cap B)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Astwahrscheinlichkeiten addiert","Astwahrscheinlichkeiten subtrahiert","Am zweiten Ast die Gegenwahrscheinlichkeit [[qb]] verwendet"]
+            },
+            "rechnung": {"r": "a*b", "f1": "a+b", "f2": "a-b", "f3": "a*(1-b)", "qb": "1-b"},
+            "varianten": [
+                {"a": "0{,}6", "b": "0{,}2", "r": "0{,}12", "f1": "0{,}8", "f2": "0{,}4", "f3": "0{,}48", "qb": "0,8"},
+                {"a": "0{,}5", "b": "0{,}3", "r": "0{,}15", "f1": "0{,}8", "f2": "0{,}2", "f3": "0{,}35", "qb": "0,7"},
+                {"a": "0{,}4", "b": "0{,}1", "r": "0{,}04", "f1": "0{,}5", "f2": "0{,}3", "f3": "0{,}36", "qb": "0,9"},
+                {"a": "0{,}7", "b": "0{,}2", "r": "0{,}14", "f1": "0{,}9", "f2": "0{,}5", "f3": "0{,}56", "qb": "0,8"},
+                {"a": "0{,}8", "b": "0{,}3", "r": "0{,}24", "f1": "1{,}1", "f2": "0{,}5", "f3": "0{,}56", "qb": "0,7"},
+                {"a": "0{,}3", "b": "0{,}2", "r": "0{,}06", "f1": "0{,}5", "f2": "0{,}1", "f3": "0{,}24", "qb": "0,8"}
+            ]
         },
         {
             "frage": "Es gilt \\(P(A)=0{,}3\\). Welche Wahrscheinlichkeit steht am ersten Ast zu \\(\\overline{A}\\)?",
             "antworten": ["\\(0{,}7\\)", "\\(0{,}3\\)", "\\(-0{,}3\\)", "\\(1{,}3\\)"],
-            "fehler": ["Ereignis und Gegenereignis gleichgesetzt", "Nur das Vorzeichen geändert", "Statt \\(1-P(A)\\) die Summe gebildet"]
+            "fehler": ["Ereignis und Gegenereignis gleichgesetzt", "Nur das Vorzeichen geändert", "Statt \\(1-P(A)\\) die Summe gebildet"],
+            "vorlage": {
+                "frage": "Es gilt \\(P(A)=[[p]]\\). Welche Wahrscheinlichkeit steht am ersten Ast zu \\(\\overline{A}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[p]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "1-p", "f2": "-p", "f3": "1+p"},
+            "varianten": [
+                {"p": "0{,}3", "r": "0{,}7", "f2": "-0{,}3", "f3": "1{,}3"},
+                {"p": "0{,}4", "r": "0{,}6", "f2": "-0{,}4", "f3": "1{,}4"},
+                {"p": "0{,}2", "r": "0{,}8", "f2": "-0{,}2", "f3": "1{,}2"},
+                {"p": "0{,}6", "r": "0{,}4", "f2": "-0{,}6", "f3": "1{,}6"},
+                {"p": "0{,}1", "r": "0{,}9", "f2": "-0{,}1", "f3": "1{,}1"},
+                {"p": "0{,}8", "r": "0{,}2", "f2": "-0{,}8", "f3": "1{,}8"}
+            ]
         },
         {
             "frage": "Ein Pfad hat nacheinander die Wahrscheinlichkeiten \\(0{,}5\\), \\(0{,}4\\) und \\(0{,}2\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
             "antworten": ["\\(0{,}04\\)", "\\(1{,}1\\)", "\\(0{,}1\\)", "\\(0{,}08\\)"],
-            "fehler": ["Alle Astwahrscheinlichkeiten addiert", "Nur ersten und letzten Ast multipliziert", "Mittleren und letzten Ast multipliziert, ersten Ast vergessen"]
+            "fehler": ["Alle Astwahrscheinlichkeiten addiert", "Nur ersten und letzten Ast multipliziert", "Mittleren und letzten Ast multipliziert, ersten Ast vergessen"],
+            "vorlage": {
+                "frage": "Ein Pfad hat nacheinander die Wahrscheinlichkeiten \\([[a]]\\), \\([[b]]\\) und \\([[c]]\\). Wie groß ist seine Pfadendwahrscheinlichkeit?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*b*c", "f1": "a+b+c", "f2": "a*c", "f3": "b*c"},
+            "varianten": [
+                {"a": "0{,}5", "b": "0{,}4", "c": "0{,}2", "r": "0{,}04", "f1": "1{,}1", "f2": "0{,}1", "f3": "0{,}08"},
+                {"a": "0{,}5", "b": "0{,}6", "c": "0{,}3", "r": "0{,}09", "f1": "1{,}4", "f2": "0{,}15", "f3": "0{,}18"},
+                {"a": "0{,}8", "b": "0{,}5", "c": "0{,}2", "r": "0{,}08", "f1": "1{,}5", "f2": "0{,}16", "f3": "0{,}1"},
+                {"a": "0{,}6", "b": "0{,}5", "c": "0{,}4", "r": "0{,}12", "f1": "1{,}5", "f2": "0{,}24", "f3": "0{,}2"},
+                {"a": "0{,}9", "b": "0{,}2", "c": "0{,}5", "r": "0{,}09", "f1": "1{,}6", "f2": "0{,}45", "f3": "0{,}1"},
+                {"a": "0{,}5", "b": "0{,}8", "c": "0{,}1", "r": "0{,}04", "f1": "1{,}4", "f2": "0{,}05", "f3": "0{,}08"}
+            ]
         },
         {
             "frage": "Bei zwei fairen Münzwürfen: Wie groß ist die Wahrscheinlichkeit des Pfades Kopf–Zahl?",
@@ -41,9 +109,22 @@
             "fehler": ["Nur einen Münzwurf berücksichtigt", "Astwahrscheinlichkeiten addiert", "Eine Pfadwahrscheinlichkeit zu einem Einzelast addiert"]
         },
         {
-            "frage": "\\(A\\): Theorie bestanden, \\(B\\): Praxis bestanden. Von denen, die die Theorie nicht bestehen, fallen 30 % auch in der Praxis durch. Welche Wahrscheinlichkeit steht am Ast von \\(\\overline{A}\\) nach \\(B\\)?",
+            "frage": "Im Baumdiagramm steht \\(A\\) auf der ersten, \\(B\\) auf der zweiten Stufe. Unter den Fällen, in denen \\(A\\) nicht eintritt, tritt in 30 % auch \\(B\\) nicht ein. Welche Wahrscheinlichkeit steht am Ast von \\(\\overline{A}\\) nach \\(B\\)?",
             "antworten": ["\\(0{,}7\\)", "\\(0{,}3\\)", "\\(1{,}3\\)", "Ohne \\(P(\\overline{A})\\) nicht bestimmbar"],
-            "fehler": ["Angabe zum Gegenereignis an den Ast zu \\(B\\) geschrieben", "Angabe zu 1 addiert statt von 1 subtrahiert", "Ast mit Pfadende verwechselt: Der Anteil innerhalb der Gruppe steht direkt am Ast"]
+            "fehler": ["Angabe zum Gegenereignis an den Ast zu \\(B\\) geschrieben", "Angabe zu 1 addiert statt von 1 subtrahiert", "Ast mit Pfadende verwechselt: Der Anteil innerhalb der Gruppe steht direkt am Ast"],
+            "vorlage": {
+                "frage": "Im Baumdiagramm steht \\(A\\) auf der ersten, \\(B\\) auf der zweiten Stufe. Unter den Fällen, in denen \\(A\\) nicht eintritt, tritt in [[pr]] % auch \\(B\\) nicht ein. Welche Wahrscheinlichkeit steht am Ast von \\(\\overline{A}\\) nach \\(B\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","Ohne \\(P(\\overline{A})\\) nicht bestimmbar"]
+            },
+            "rechnung": {"r": "1-pr/100", "f1": "pr/100", "f2": "1+pr/100"},
+            "varianten": [
+                {"pr": "30", "r": "0{,}7", "f1": "0{,}3", "f2": "1{,}3"},
+                {"pr": "20", "r": "0{,}8", "f1": "0{,}2", "f2": "1{,}2"},
+                {"pr": "40", "r": "0{,}6", "f1": "0{,}4", "f2": "1{,}4"},
+                {"pr": "10", "r": "0{,}9", "f1": "0{,}1", "f2": "1{,}1"},
+                {"pr": "25", "r": "0{,}75", "f1": "0{,}25", "f2": "1{,}25"},
+                {"pr": "15", "r": "0{,}85", "f1": "0{,}15", "f2": "1{,}15"}
+            ]
         },
         {
             "frage": "Welche Aussage über die Pfadendwahrscheinlichkeiten eines vollständigen Baumdiagramms ist richtig?",

@@ -138,6 +138,18 @@
                 "x-Koordinate statt y-Koordinate als Preisuntergrenze abgelesen",
                 "y-Koordinate fälschlich als Betriebsminimum bezeichnet",
                 "Minimum von \\(k_v\\) der langfristigen statt der kurzfristigen Preisuntergrenze zugeordnet"
+            ],
+            "vorlage": {
+                "frage": "Der Tiefpunkt von \\(k_v\\) ist \\(T([[x]]\\mid[[y]])\\). Wie groß ist die kurzfristige Preisuntergrenze?",
+                "antworten": ["\\(KPU=[[y]]\\)","\\(KPU=[[x]]\\)","\\(BM=[[y]]\\)","\\(LPU=[[y]]\\)"]
+            },
+            "varianten": [
+                {"x": "6", "y": "12"},
+                {"x": "4", "y": "20"},
+                {"x": "5", "y": "8"},
+                {"x": "10", "y": "15"},
+                {"x": "3", "y": "7"},
+                {"x": "8", "y": "30"}
             ]
         }
     ]

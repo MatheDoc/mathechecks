@@ -1,6 +1,7 @@
 """Prüft die Abdeckung der Test-Aktivität: je Check aus _data/checks.json muss unter
 test/<gebiet>/<lernbereich>/<check_id>.json eine gültige Quelldatei liegen
-(10 Fragen, je genau 4 Antworten, erste Antwort = richtig, fehler optional mit max. 3 Einträgen).
+(10 Fragen, je genau 4 Antworten, erste Antwort = richtig, fehler optional mit max. 3 Einträgen;
+Varianten einer Frage: Vorlage, Wertezeilen und Rechnung, siehe test/fassungen.py).
 
 Aufruf: python test/test_coverage.py
 """
@@ -10,6 +11,8 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+
+from fassungen import pruefe as pruefe_varianten
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKS_PATH = REPO_ROOT / "_data" / "checks.json"
@@ -55,6 +58,7 @@ def validate_source(path: Path) -> list[str]:
                 problems.append(f"Frage {index}: 'fehler' ungültig (max. {EXPECTED_ANSWER_COUNT - 1} Einträge)")
         if "kurz" in frage and not isinstance(frage["kurz"], bool):
             problems.append(f"Frage {index}: 'kurz' muss true oder false sein")
+        problems.extend(f"Frage {index}: {problem}" for problem in pruefe_varianten(frage))
 
     return problems
 

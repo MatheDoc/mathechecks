@@ -8,7 +8,20 @@
         {
             "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(2;\\,5;\\,8;\\,11\\). Ist der Zusammenhang linear?",
             "antworten": ["Ja, die Werte wachsen jeweils um \\(3\\).", "Nein, der Startwert ist nicht \\(0\\).", "Nein, die Werte wachsen zu schnell.", "Ja, weil alle Werte positiv sind."],
-            "fehler": ["Linear mit proportional verwechselt", "Größe der Änderung statt ihrer Gleichmäßigkeit beurteilt", "Vorzeichen der Werte statt der Änderung betrachtet"]
+            "fehler": ["Linear mit proportional verwechselt", "Größe der Änderung statt ihrer Gleichmäßigkeit beurteilt", "Vorzeichen der Werte statt der Änderung betrachtet"],
+            "vorlage": {
+                "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\([[a]];\\,[[b]];\\,[[c]];\\,[[e]]\\). Ist der Zusammenhang linear?",
+                "antworten": ["Ja, die Werte wachsen jeweils um \\([[d]]\\).","Nein, der Startwert ist nicht \\(0\\).","Nein, die Werte wachsen zu schnell.","Ja, weil alle Werte positiv sind."]
+            },
+            "rechnung": {"b": "a+d", "c": "a+2*d", "e": "a+3*d"},
+            "varianten": [
+                {"a": "2", "d": "3", "b": "5", "c": "8", "e": "11"},
+                {"a": "1", "d": "4", "b": "5", "c": "9", "e": "13"},
+                {"a": "5", "d": "2", "b": "7", "c": "9", "e": "11"},
+                {"a": "3", "d": "5", "b": "8", "c": "13", "e": "18"},
+                {"a": "4", "d": "6", "b": "10", "c": "16", "e": "22"},
+                {"a": "7", "d": "2", "b": "9", "c": "11", "e": "13"}
+            ]
         },
         {
             "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(1;\\,2;\\,4;\\,8\\). Ist der Zusammenhang linear?",
@@ -18,7 +31,21 @@
         {
             "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(10;\\,7;\\,4;\\,1\\). Ist der Zusammenhang linear?",
             "antworten": ["Ja, die Werte nehmen jeweils um \\(3\\) ab.", "Nein, die Werte werden kleiner.", "Nein, der Startwert ist nicht \\(0\\).", "Ja, weil der letzte Wert \\(1\\) ist."],
-            "fehler": ["Abnahme als nicht linear gedeutet", "Linear mit proportional verwechselt", "Einzelnen Wert statt der Änderung betrachtet"]
+            "fehler": ["Abnahme als nicht linear gedeutet", "Linear mit proportional verwechselt", "Einzelnen Wert statt der Änderung betrachtet"],
+            "vorlage": {
+                "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\([[a]];\\,[[b]];\\,[[c]];\\,[[e]]\\). Ist der Zusammenhang linear?",
+                "antworten": ["Ja, die Werte nehmen jeweils um \\([[d]]\\) ab.","Nein, die Werte werden kleiner.","Nein, der Startwert ist nicht \\(0\\).","Ja, weil der letzte Wert \\([[e]]\\) ist."]
+            },
+            "rechnung": {"b": "a-d", "c": "a-2*d", "e": "a-3*d"},
+            "varianten": [
+                {"a": "10", "d": "3", "b": "7", "c": "4", "e": "1"},
+                {"a": "12", "d": "4", "b": "8", "c": "4", "e": "0"},
+                {"a": "9", "d": "2", "b": "7", "c": "5", "e": "3"},
+                {"a": "20", "d": "5", "b": "15", "c": "10", "e": "5"},
+                {"a": "15", "d": "4", "b": "11", "c": "7", "e": "3"},
+                {"a": "8", "d": "2", "b": "6", "c": "4", "e": "2"},
+                {"a": "14", "d": "3", "b": "11", "c": "8", "e": "5"}
+            ]
         },
         {
             "frage": "Zu \\(x=0;\\,1;\\,2;\\,4\\) gehören die Werte \\(3;\\,5;\\,7;\\,9\\). Ist der Zusammenhang linear?",
@@ -38,7 +65,20 @@
         {
             "frage": "Zu \\(x=0;\\,2;\\,4;\\,6\\) gehören die Werte \\(1;\\,4;\\,7;\\,10\\). Ist der Zusammenhang linear?",
             "antworten": ["Ja, bei gleichen Schritten wachsen die Werte jeweils um \\(3\\).", "Nein, die Schritte in \\(x\\) sind größer als \\(1\\).", "Nein, der Startwert ist nicht \\(0\\).", "Ja, weil alle \\(x\\)-Werte gerade sind."],
-            "fehler": ["Schrittweite \\(1\\) für nötig gehalten", "Linear mit proportional verwechselt", "Zahleneigenschaft statt Änderung betrachtet"]
+            "fehler": ["Schrittweite \\(1\\) für nötig gehalten", "Linear mit proportional verwechselt", "Zahleneigenschaft statt Änderung betrachtet"],
+            "vorlage": {
+                "frage": "Zu \\(x=0;\\,2;\\,4;\\,6\\) gehören die Werte \\([[a]];\\,[[b]];\\,[[c]];\\,[[e]]\\). Ist der Zusammenhang linear?",
+                "antworten": ["Ja, bei gleichen Schritten wachsen die Werte jeweils um \\([[d]]\\).","Nein, die Schritte in \\(x\\) sind größer als \\(1\\).","Nein, der Startwert ist nicht \\(0\\).","Ja, weil alle \\(x\\)-Werte gerade sind."]
+            },
+            "rechnung": {"b": "a+d", "c": "a+2*d", "e": "a+3*d"},
+            "varianten": [
+                {"a": "1", "d": "3", "b": "4", "c": "7", "e": "10"},
+                {"a": "2", "d": "5", "b": "7", "c": "12", "e": "17"},
+                {"a": "3", "d": "4", "b": "7", "c": "11", "e": "15"},
+                {"a": "5", "d": "2", "b": "7", "c": "9", "e": "11"},
+                {"a": "4", "d": "6", "b": "10", "c": "16", "e": "22"},
+                {"a": "6", "d": "3", "b": "9", "c": "12", "e": "15"}
+            ]
         },
         {
             "frage": "Ein Parkhaus verlangt \\(2\\) € Grundgebühr und \\(1{,}50\\) € je Stunde. Ist der Preis in Abhängigkeit von der Parkdauer linear?",

@@ -127,7 +127,23 @@ function normalizeQuestion(raw, sourceIndex) {
     ? raw.fehler.map((item) => (typeof item === "string" ? item.trim() : ""))
     : [];
   if (!frage || antworten.length !== 4) return null;
-  return { frage, antworten, fehler, sourceIndex };
+  const vorlage = raw?.vorlage;
+  const varianten = Array.isArray(raw?.varianten) ? raw.varianten : [];
+  const hatVarianten = typeof vorlage?.frage === "string" && Array.isArray(vorlage?.antworten) && vorlage.antworten.length === 4 && varianten.length > 0;
+  return { frage, antworten, fehler, sourceIndex, ...(hatVarianten ? { vorlage, varianten } : {}) };
+}
+
+// Fragen mit Varianten (test/README.md): je Durchlauf eine Wertezeile in die Vorlage einsetzen.
+function waehleFassung(question) {
+  if (!question.vorlage) return question;
+  const zeile = question.varianten[Math.floor(Math.random() * question.varianten.length)];
+  const fuelle = (text) => String(text).replace(/\[\[(\w+)\]\]/g, (platzhalter, name) => (name in zeile ? zeile[name] : platzhalter));
+  return {
+    frage: fuelle(question.vorlage.frage),
+    antworten: question.vorlage.antworten.map(fuelle),
+    fehler: Array.isArray(question.vorlage.fehler) ? question.vorlage.fehler.map(fuelle) : question.fehler,
+    sourceIndex: question.sourceIndex,
+  };
 }
 
 async function loadTestQuestions(check) {
@@ -150,7 +166,7 @@ function buildRun(questions) {
   return shuffleArray(questions).map((question) => {
     // answerOrder[i] = Original-Index der Antwort an Anzeigeposition i (0 = richtig).
     const answerOrder = shuffleArray([0, 1, 2, 3]);
-    return { question, answerOrder };
+    return { question: waehleFassung(question), answerOrder };
   });
 }
 

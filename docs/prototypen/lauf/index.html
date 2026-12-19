@@ -240,6 +240,13 @@ function mische(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+/* Fragen mit Varianten (test/README.md): eine Wertezeile in die Vorlage einsetzen. */
+function fassung(q) {
+  if (!q.vorlage || !q.varianten || !q.varianten.length) return q;
+  const zeile = q.varianten[Math.floor(Math.random() * q.varianten.length)];
+  const fuelle = t => t.replace(/\[\[(\w+)\]\]/g, (p, name) => name in zeile ? zeile[name] : p);
+  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle), fehler: q.vorlage.fehler ? q.vorlage.fehler.map(fuelle) : q.fehler };
+}
 /* Zieht eine Frage eines Checks: in diesem Lauf noch nicht gestellt, bevorzugt selten gesehen. */
 function zieheFrage(check, benutzt, gesehen) {
   let frei = check.fragen.map((_, i) => i).filter(i => !benutzt.has(check.id + '#' + i));
@@ -247,7 +254,7 @@ function zieheFrage(check, benutzt, gesehen) {
   const min = Math.min(...frei.map(i => gesehen[check.id + '#' + i] || 0));
   const kand = frei.filter(i => (gesehen[check.id + '#' + i] || 0) === min);
   const i = kand[Math.floor(Math.random() * kand.length)];
-  const key = check.id + '#' + i, q = check.fragen[i];
+  const key = check.id + '#' + i, q = fassung(check.fragen[i]);
   benutzt.add(key); gesehen[key] = (gesehen[key] || 0) + 1;
   const ordnung = mische([0, 1, 2, 3]);
   return {

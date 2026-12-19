@@ -43,7 +43,7 @@
         {
             "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}4&6\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}3&2\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}1&5\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
             "antworten": ["\\(\\begin{pmatrix}8&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}7&8\\end{pmatrix}\\)", "\\(\\begin{pmatrix}12&60\\end{pmatrix}\\)", "\\(\\begin{pmatrix}13&8\\end{pmatrix}\\)"],
-            "fehler": ["Fertigungskosten der zweiten Stufe nicht addiert", "Alle Komponenten miteinander multipliziert", "Komponenten vertauscht"]
+            "fehler": ["Kosten \\(\\vec{k}_E\\) der Endprodukte nicht addiert", "Alle Komponenten miteinander multipliziert", "Komponenten vertauscht"]
         },
         {
             "frage": "Der Deckungsbeitrag beträgt \\(DB=50\\), die Fixkosten betragen \\(K_f=18\\). Wie groß ist der Gewinn?",

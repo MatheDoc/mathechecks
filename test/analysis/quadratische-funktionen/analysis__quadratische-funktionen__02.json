@@ -13,7 +13,21 @@
         {
             "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=(x-2)^2-3\\)?",
             "antworten": ["\\(S(2\\mid -3)\\)", "\\(S(-2\\mid -3)\\)", "\\(S(2\\mid 3)\\)", "\\(S(-3\\mid 2)\\)"],
-            "fehler": ["Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt", "Vorzeichen des Summanden außerhalb der Klammer verändert", "Koordinaten des Scheitels vertauscht"]
+            "fehler": ["Vorzeichen der Scheitelstelle in der Klammer nicht umgekehrt", "Vorzeichen des Summanden außerhalb der Klammer verändert", "Koordinaten des Scheitels vertauscht"],
+            "vorlage": {
+                "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=([[A]])^2[[ve]]\\)?",
+                "antworten": ["\\(S([[d]]\\mid [[e]])\\)","\\(S([[nd]]\\mid [[e]])\\)","\\(S([[d]]\\mid [[ne]])\\)","\\(S([[e]]\\mid [[d]])\\)"]
+            },
+            "rechnung": {"A": "term(1,-d)", "ve": "vz(e)", "nd": "-d", "ne": "-e"},
+            "varianten": [
+                {"d": "2", "e": "-3", "A": "x-2", "ve": "-3", "nd": "-2", "ne": "3"},
+                {"d": "3", "e": "1", "A": "x-3", "ve": "+1", "nd": "-3", "ne": "-1"},
+                {"d": "-1", "e": "4", "A": "x+1", "ve": "+4", "nd": "1", "ne": "-4"},
+                {"d": "4", "e": "-2", "A": "x-4", "ve": "-2", "nd": "-4", "ne": "2"},
+                {"d": "-3", "e": "-1", "A": "x+3", "ve": "-1", "nd": "3", "ne": "1"},
+                {"d": "1", "e": "5", "A": "x-1", "ve": "+5", "nd": "-1", "ne": "-5"},
+                {"d": "-2", "e": "3", "A": "x+2", "ve": "+3", "nd": "2", "ne": "-3"}
+            ]
         },
         {
             "frage": "Welchen Scheitel hat die Parabel zu \\(f(x)=-2(x+1)^2+4\\)?",
@@ -23,7 +37,22 @@
         {
             "frage": "Welche Nullstellen hat \\(f(x)=(x-2)(x+3)\\)?",
             "antworten": ["\\(x_1=2\\) und \\(x_2=-3\\)", "\\(x_1=-2\\) und \\(x_2=3\\)", "\\(x_1=2\\) und \\(x_2=3\\)", "\\(x_1=-2\\) und \\(x_2=-3\\)"],
-            "fehler": ["Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt", "Beim Faktor \\(x+3\\) wurde das Vorzeichen nicht umgekehrt", "Beim Faktor \\(x-2\\) wurde das Vorzeichen nicht umgekehrt"]
+            "fehler": ["Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt", "Beim Faktor \\(x+3\\) wurde das Vorzeichen nicht umgekehrt", "Beim Faktor \\(x-2\\) wurde das Vorzeichen nicht umgekehrt"],
+            "vorlage": {
+                "frage": "Welche Nullstellen hat \\(f(x)=([[A]])([[B]])\\)?",
+                "antworten": ["\\(x_1=[[a]]\\) und \\(x_2=[[b]]\\)","\\(x_1=[[na]]\\) und \\(x_2=[[nb]]\\)","\\(x_1=[[a]]\\) und \\(x_2=[[nb]]\\)","\\(x_1=[[na]]\\) und \\(x_2=[[b]]\\)"],
+                "fehler": ["Bei beiden Faktoren wurden die Vorzeichen nicht umgekehrt","Beim Faktor \\([[B]]\\) wurde das Vorzeichen nicht umgekehrt","Beim Faktor \\([[A]]\\) wurde das Vorzeichen nicht umgekehrt"]
+            },
+            "rechnung": {"A": "term(1,-a)", "B": "term(1,-b)", "na": "-a", "nb": "-b"},
+            "varianten": [
+                {"a": "2", "b": "-3", "A": "x-2", "B": "x+3", "na": "-2", "nb": "3"},
+                {"a": "1", "b": "-4", "A": "x-1", "B": "x+4", "na": "-1", "nb": "4"},
+                {"a": "3", "b": "-1", "A": "x-3", "B": "x+1", "na": "-3", "nb": "1"},
+                {"a": "5", "b": "-2", "A": "x-5", "B": "x+2", "na": "-5", "nb": "2"},
+                {"a": "4", "b": "-6", "A": "x-4", "B": "x+6", "na": "-4", "nb": "6"},
+                {"a": "1", "b": "-2", "A": "x-1", "B": "x+2", "na": "-1", "nb": "2"},
+                {"a": "6", "b": "-5", "A": "x-6", "B": "x+5", "na": "-6", "nb": "5"}
+            ]
         },
         {
             "frage": "Welche Nullstellen hat \\(f(x)=-(x+1)(x-4)\\)?",
@@ -33,7 +62,21 @@
         {
             "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitel \\(S(1\\mid -2)\\). Welche Gleichung passt?",
             "antworten": ["\\(f(x)=(x-1)^2-2\\)", "\\(f(x)=-(x-1)^2-2\\)", "\\(f(x)=(x+1)^2-2\\)", "\\(f(x)=(x-1)^2+2\\)"],
-            "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen der Scheitelstelle in der Klammer verwechselt", "Vorzeichen der Scheitelhöhe verwechselt"]
+            "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen der Scheitelstelle in der Klammer verwechselt", "Vorzeichen der Scheitelhöhe verwechselt"],
+            "vorlage": {
+                "frage": "Eine Parabel ist nach oben geöffnet und hat den Scheitel \\(S([[d]]\\mid [[e]])\\). Welche Gleichung passt?",
+                "antworten": ["\\(f(x)=([[A]])^2[[ve]]\\)","\\(f(x)=-([[A]])^2[[ve]]\\)","\\(f(x)=([[B]])^2[[ve]]\\)","\\(f(x)=([[A]])^2[[vn]]\\)"]
+            },
+            "rechnung": {"A": "term(1,-d)", "B": "term(1,d)", "ve": "vz(e)", "vn": "vz(-e)"},
+            "varianten": [
+                {"d": "1", "e": "-2", "A": "x-1", "B": "x+1", "ve": "-2", "vn": "+2"},
+                {"d": "2", "e": "3", "A": "x-2", "B": "x+2", "ve": "+3", "vn": "-3"},
+                {"d": "3", "e": "-1", "A": "x-3", "B": "x+3", "ve": "-1", "vn": "+1"},
+                {"d": "-2", "e": "1", "A": "x+2", "B": "x-2", "ve": "+1", "vn": "-1"},
+                {"d": "4", "e": "2", "A": "x-4", "B": "x+4", "ve": "+2", "vn": "-2"},
+                {"d": "-1", "e": "-3", "A": "x+1", "B": "x-1", "ve": "-3", "vn": "+3"},
+                {"d": "2", "e": "-5", "A": "x-2", "B": "x+2", "ve": "-5", "vn": "+5"}
+            ]
         },
         {
             "frage": "Eine Parabel ist nach unten geöffnet und hat die Nullstellen \\(-2\\) und \\(2\\). Welche Gleichung passt?",
@@ -48,7 +91,22 @@
         {
             "frage": "Eine Parabel ist nach oben geöffnet und hat die Nullstellen \\(-1\\) und \\(3\\). Welche Gleichung passt?",
             "antworten": ["\\(f(x)=(x+1)(x-3)\\)", "\\(f(x)=-(x+1)(x-3)\\)", "\\(f(x)=(x-1)(x+3)\\)", "\\(f(x)=(x+1)(x+3)\\)"],
-            "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen beider Nullstellen in den Faktoren verwechselt", "Beim Faktor zur Nullstelle \\(3\\) wurde das Vorzeichen verwechselt"]
+            "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten", "Vorzeichen beider Nullstellen in den Faktoren verwechselt", "Beim Faktor zur Nullstelle \\(3\\) wurde das Vorzeichen verwechselt"],
+            "vorlage": {
+                "frage": "Eine Parabel ist nach oben geöffnet und hat die Nullstellen \\([[a]]\\) und \\([[b]]\\). Welche Gleichung passt?",
+                "antworten": ["\\(f(x)=([[A]])([[B]])\\)","\\(f(x)=-([[A]])([[B]])\\)","\\(f(x)=([[An]])([[Bn]])\\)","\\(f(x)=([[A]])([[Bn]])\\)"],
+                "fehler": ["Negatives \\(a\\) öffnet die Parabel nach unten","Vorzeichen beider Nullstellen in den Faktoren verwechselt","Beim Faktor zur Nullstelle \\([[b]]\\) wurde das Vorzeichen verwechselt"]
+            },
+            "rechnung": {"A": "term(1,-a)", "B": "term(1,-b)", "An": "term(1,a)", "Bn": "term(1,b)"},
+            "varianten": [
+                {"a": "-1", "b": "3", "A": "x+1", "B": "x-3", "An": "x-1", "Bn": "x+3"},
+                {"a": "-2", "b": "5", "A": "x+2", "B": "x-5", "An": "x-2", "Bn": "x+5"},
+                {"a": "-3", "b": "1", "A": "x+3", "B": "x-1", "An": "x-3", "Bn": "x+1"},
+                {"a": "-4", "b": "2", "A": "x+4", "B": "x-2", "An": "x-4", "Bn": "x+2"},
+                {"a": "-1", "b": "6", "A": "x+1", "B": "x-6", "An": "x-1", "Bn": "x+6"},
+                {"a": "-5", "b": "4", "A": "x+5", "B": "x-4", "An": "x-5", "Bn": "x+4"},
+                {"a": "-2", "b": "3", "A": "x+2", "B": "x-3", "An": "x-2", "Bn": "x+3"}
+            ]
         }
     ]
 }

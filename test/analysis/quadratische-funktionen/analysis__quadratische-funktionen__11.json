@@ -3,12 +3,36 @@
         {
             "frage": "Ein parabelförmiges Tor ist am Boden \\(8\\) m breit. Der Ursprung liegt am linken Fußpunkt auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
             "antworten": ["\\(x_1=0\\) und \\(x_2=8\\)", "\\(x_1=-4\\) und \\(x_2=4\\)", "\\(x_1=0\\) und \\(x_2=4\\)", "\\(x=8\\)"],
-            "fehler": ["Ursprung in der Mitte angenommen", "halbe Breite als zweite Nullstelle", "Nullstelle im Ursprung vergessen"]
+            "fehler": ["Ursprung in der Mitte angenommen", "halbe Breite als zweite Nullstelle", "Nullstelle im Ursprung vergessen"],
+            "vorlage": {
+                "frage": "Ein parabelförmiges Tor ist am Boden \\([[B]]\\) m breit. Der Ursprung liegt am linken Fußpunkt auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
+                "antworten": ["\\(x_1=0\\) und \\(x_2=[[B]]\\)","\\(x_1=[[nh]]\\) und \\(x_2=[[h]]\\)","\\(x_1=0\\) und \\(x_2=[[h]]\\)","\\(x=[[B]]\\)"]
+            },
+            "rechnung": {"h": "B/2", "nh": "-B/2"},
+            "varianten": [
+                {"B": "8", "h": "4", "nh": "-4"},
+                {"B": "6", "h": "3", "nh": "-3"},
+                {"B": "10", "h": "5", "nh": "-5"},
+                {"B": "4", "h": "2", "nh": "-2"},
+                {"B": "12", "h": "6", "nh": "-6"}
+            ]
         },
         {
             "frage": "Ein parabelförmiges Tor ist am Boden \\(8\\) m breit. Der Ursprung liegt in der Mitte auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
             "antworten": ["\\(x_1=-4\\) und \\(x_2=4\\)", "\\(x_1=0\\) und \\(x_2=8\\)", "\\(x_1=-8\\) und \\(x_2=8\\)", "\\(x=4\\)"],
-            "fehler": ["Ursprung am linken Rand angenommen", "volle statt halbe Breite", "linke Nullstelle vergessen"]
+            "fehler": ["Ursprung am linken Rand angenommen", "volle statt halbe Breite", "linke Nullstelle vergessen"],
+            "vorlage": {
+                "frage": "Ein parabelförmiges Tor ist am Boden \\([[B]]\\) m breit. Der Ursprung liegt in der Mitte auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
+                "antworten": ["\\(x_1=[[nh]]\\) und \\(x_2=[[h]]\\)","\\(x_1=0\\) und \\(x_2=[[B]]\\)","\\(x_1=[[nB]]\\) und \\(x_2=[[B]]\\)","\\(x=[[h]]\\)"]
+            },
+            "rechnung": {"h": "B/2", "nh": "-B/2", "nB": "-B"},
+            "varianten": [
+                {"B": "8", "h": "4", "nh": "-4", "nB": "-8"},
+                {"B": "6", "h": "3", "nh": "-3", "nB": "-6"},
+                {"B": "10", "h": "5", "nh": "-5", "nB": "-10"},
+                {"B": "4", "h": "2", "nh": "-2", "nB": "-4"},
+                {"B": "12", "h": "6", "nh": "-6", "nB": "-12"}
+            ]
         },
         {
             "frage": "Ein parabelförmiger Bogen ist \\(6\\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Welcher Ansatz passt?",
@@ -28,7 +52,18 @@
         {
             "frage": "Ein Bogen wird durch \\(f(x)=-x^2+9\\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie breit ist er am Boden?",
             "antworten": ["\\(6\\) m", "\\(3\\) m", "\\(9\\) m", "\\(18\\) m"],
-            "fehler": ["nur eine Nullstelle als Breite genommen", "Höhe als Breite gedeutet", "Höhe verdoppelt"]
+            "fehler": ["nur eine Nullstelle als Breite genommen", "Höhe als Breite gedeutet", "Höhe verdoppelt"],
+            "vorlage": {
+                "frage": "Ein Bogen wird durch \\(f(x)=-x^2+[[q]]\\) beschrieben, der Ursprung liegt in der Mitte auf dem Boden. Wie breit ist er am Boden?",
+                "antworten": ["\\([[r]]\\) m","\\([[w]]\\) m","\\([[q]]\\) m","\\([[v]]\\) m"]
+            },
+            "rechnung": {"q": "w*w", "r": "2*w", "v": "2*w*w"},
+            "varianten": [
+                {"w": "3", "q": "9", "r": "6", "v": "18"},
+                {"w": "4", "q": "16", "r": "8", "v": "32"},
+                {"w": "5", "q": "25", "r": "10", "v": "50"},
+                {"w": "6", "q": "36", "r": "12", "v": "72"}
+            ]
         },
         {
             "frage": "Ein Ball fliegt entlang \\(h(x)=-0{,}2x^2+x+2\\) (\\(x\\), \\(h\\) in m, Ursprung am Boden unter der Abwurfstelle). Aus welcher Höhe wird er abgeworfen?",

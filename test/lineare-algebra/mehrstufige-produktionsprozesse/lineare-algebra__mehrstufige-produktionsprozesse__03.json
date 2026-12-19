@@ -23,7 +23,7 @@
         {
             "frage": "Gegeben sind \\(RE=\\begin{pmatrix}2&0\\\\0&4\\end{pmatrix}\\) und der Rohstoffbestand \\(\\vec{r}=\\begin{pmatrix}6\\\\8\\end{pmatrix}\\). Welcher Produktionsvektor räumt das Lager vollständig?",
             "antworten": ["\\(\\vec{m}=\\begin{pmatrix}3\\\\2\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}12\\\\32\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}4\\\\4\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}2\\\\3\\end{pmatrix}\\)"],
-            "fehler": ["Mit RE statt mit der Inversen multipliziert", "Rohstoffmengen durch falsche Werte geteilt", "Ergebniskomponenten vertauscht"]
+            "fehler": ["Mit RE statt mit der Inversen multipliziert", "Diagonaleinträge abgezogen statt durch sie geteilt", "Ergebniskomponenten vertauscht"]
         },
         {
             "frage": "Für einen Auftrag werden die Rohstoffe \\(\\vec{r}=\\begin{pmatrix}50\\\\30\\end{pmatrix}\\) benötigt, im Lager liegen \\(\\begin{pmatrix}40\\\\35\\end{pmatrix}\\). Welche Mengen müssen nachbestellt werden?",

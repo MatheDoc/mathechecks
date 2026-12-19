@@ -3,7 +3,22 @@
         {
             "frage": "Für \\(f(x)=2x+1\\) steht in einer Wertetabelle \\(x=3\\). Welcher Wert gehört in die Zeile für \\(f(x)\\)?",
             "antworten": ["\\(7\\)", "\\(6\\)", "\\(5\\)", "\\(9\\)"],
-            "fehler": ["y-Achsenabschnitt vergessen", "\\(x\\) und Steigung addiert statt multipliziert", "Erst addiert, dann multipliziert"]
+            "fehler": ["y-Achsenabschnitt vergessen", "\\(x\\) und Steigung addiert statt multipliziert", "Erst addiert, dann multipliziert"],
+            "vorlage": {
+                "frage": "Für \\(f(x)=[[T]]\\) steht in einer Wertetabelle \\(x=[[x]]\\). Welcher Wert gehört in die Zeile für \\(f(x)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"T": "term(m,b)", "r": "m*x+b", "f1": "m*x", "f2": "m+x", "f3": "(m+b)*x"},
+            "varianten": [
+                {"m": "2", "b": "1", "x": "3", "T": "2x+1", "r": "7", "f1": "6", "f2": "5", "f3": "9"},
+                {"m": "3", "b": "2", "x": "2", "T": "3x+2", "r": "8", "f1": "6", "f2": "5", "f3": "10"},
+                {"m": "2", "b": "3", "x": "4", "T": "2x+3", "r": "11", "f1": "8", "f2": "6", "f3": "20"},
+                {"m": "4", "b": "1", "x": "2", "T": "4x+1", "r": "9", "f1": "8", "f2": "6", "f3": "10"},
+                {"m": "3", "b": "1", "x": "3", "T": "3x+1", "r": "10", "f1": "9", "f2": "6", "f3": "12"},
+                {"m": "2", "b": "5", "x": "3", "T": "2x+5", "r": "11", "f1": "6", "f2": "5", "f3": "21"},
+                {"m": "5", "b": "2", "x": "2", "T": "5x+2", "r": "12", "f1": "10", "f2": "7", "f3": "14"},
+                {"m": "3", "b": "4", "x": "2", "T": "3x+4", "r": "10", "f1": "6", "f2": "5", "f3": "14"}
+            ]
         },
         {
             "frage": "Für \\(f(x)=-2x+5\\) steht in einer Wertetabelle \\(x=-1\\). Welcher Funktionswert fehlt?",
@@ -13,32 +28,114 @@
         {
             "frage": "In der Wertetabelle von \\(f(x)=3x-2\\) wächst \\(x\\) von Spalte zu Spalte um \\(1\\). Wie ändert sich \\(f(x)\\)?",
             "antworten": ["jeweils um \\(3\\)", "jeweils um \\(-2\\)", "jeweils um \\(1\\)", "jedes Mal um einen anderen Betrag"],
-            "fehler": ["y-Achsenabschnitt als Änderung gedeutet", "Schrittweite in \\(x\\) als Änderung übernommen", "Muster der linearen Tabelle nicht erkannt"]
+            "fehler": ["y-Achsenabschnitt als Änderung gedeutet", "Schrittweite in \\(x\\) als Änderung übernommen", "Muster der linearen Tabelle nicht erkannt"],
+            "vorlage": {
+                "frage": "In der Wertetabelle von \\(f(x)=[[T]]\\) wächst \\(x\\) von Spalte zu Spalte um \\(1\\). Wie ändert sich \\(f(x)\\)?",
+                "antworten": ["jeweils um \\([[m]]\\)","jeweils um \\([[b]]\\)","jeweils um \\(1\\)","jedes Mal um einen anderen Betrag"]
+            },
+            "rechnung": {"T": "term(m,b)"},
+            "varianten": [
+                {"m": "3", "b": "-2", "T": "3x-2"},
+                {"m": "2", "b": "-5", "T": "2x-5"},
+                {"m": "4", "b": "-3", "T": "4x-3"},
+                {"m": "5", "b": "-1", "T": "5x-1"},
+                {"m": "6", "b": "-4", "T": "6x-4"},
+                {"m": "3", "b": "-5", "T": "3x-5"}
+            ]
         },
         {
             "frage": "In der Wertetabelle von \\(f(x)=3x+1\\) wächst \\(x\\) von Spalte zu Spalte um \\(2\\). Wie ändert sich \\(f(x)\\)?",
             "antworten": ["jeweils um \\(6\\)", "jeweils um \\(3\\)", "jeweils um \\(2\\)", "jeweils um \\(7\\)"],
-            "fehler": ["Schrittweite nicht berücksichtigt", "Schrittweite in \\(x\\) als Änderung übernommen", "y-Achsenabschnitt zur Änderung addiert"]
+            "fehler": ["Schrittweite nicht berücksichtigt", "Schrittweite in \\(x\\) als Änderung übernommen", "y-Achsenabschnitt zur Änderung addiert"],
+            "vorlage": {
+                "frage": "In der Wertetabelle von \\(f(x)=[[T]]\\) wächst \\(x\\) von Spalte zu Spalte um \\(2\\). Wie ändert sich \\(f(x)\\)?",
+                "antworten": ["jeweils um \\([[r]]\\)","jeweils um \\([[m]]\\)","jeweils um \\(2\\)","jeweils um \\([[s]]\\)"]
+            },
+            "rechnung": {"T": "term(m,b)", "r": "2*m", "s": "2*m+b"},
+            "varianten": [
+                {"m": "3", "b": "1", "T": "3x+1", "r": "6", "s": "7"},
+                {"m": "4", "b": "3", "T": "4x+3", "r": "8", "s": "11"},
+                {"m": "5", "b": "1", "T": "5x+1", "r": "10", "s": "11"},
+                {"m": "3", "b": "2", "T": "3x+2", "r": "6", "s": "8"},
+                {"m": "6", "b": "1", "T": "6x+1", "r": "12", "s": "13"},
+                {"m": "4", "b": "5", "T": "4x+5", "r": "8", "s": "13"}
+            ]
         },
         {
             "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(4;\\,6;\\,8;\\,10\\) einer linearen Funktion. Wie groß ist \\(m\\)?",
             "antworten": ["\\(2\\)", "\\(4\\)", "\\(10\\)", "\\(0{,}5\\)"],
-            "fehler": ["y-Achsenabschnitt als Steigung angegeben", "Letzten Tabellenwert angegeben", "Schrittweite durch Änderung geteilt"]
+            "fehler": ["y-Achsenabschnitt als Steigung angegeben", "Letzten Tabellenwert angegeben", "Schrittweite durch Änderung geteilt"],
+            "vorlage": {
+                "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\([[a]];\\,[[b]];\\,[[c]];\\,[[e]]\\) einer linearen Funktion. Wie groß ist \\(m\\)?",
+                "antworten": ["\\([[d]]\\)","\\([[a]]\\)","\\([[e]]\\)","\\([[k]]\\)"]
+            },
+            "rechnung": {"b": "a+d", "c": "a+2*d", "e": "a+3*d", "k": "1/d"},
+            "varianten": [
+                {"a": "4", "d": "2", "b": "6", "c": "8", "e": "10", "k": "0{,}5"},
+                {"a": "3", "d": "4", "b": "7", "c": "11", "e": "15", "k": "0{,}25"},
+                {"a": "1", "d": "5", "b": "6", "c": "11", "e": "16", "k": "0{,}2"},
+                {"a": "7", "d": "2", "b": "9", "c": "11", "e": "13", "k": "0{,}5"},
+                {"a": "2", "d": "4", "b": "6", "c": "10", "e": "14", "k": "0{,}25"},
+                {"a": "6", "d": "5", "b": "11", "c": "16", "e": "21", "k": "0{,}2"},
+                {"a": "1", "d": "2", "b": "3", "c": "5", "e": "7", "k": "0{,}5"}
+            ]
         },
         {
             "frage": "Zu \\(x=0;\\,2;\\,4;\\,6\\) gehören die Werte \\(1;\\,7;\\,13;\\,19\\) einer linearen Funktion. Wie groß ist \\(m\\)?",
             "antworten": ["\\(3\\)", "\\(6\\)", "\\(2\\)", "\\(1\\)"],
-            "fehler": ["Änderung nicht durch die Schrittweite geteilt", "Schrittweite als Steigung angegeben", "y-Achsenabschnitt als Steigung angegeben"]
+            "fehler": ["Änderung nicht durch die Schrittweite geteilt", "Schrittweite als Steigung angegeben", "y-Achsenabschnitt als Steigung angegeben"],
+            "vorlage": {
+                "frage": "Zu \\(x=0;\\,2;\\,4;\\,6\\) gehören die Werte \\([[a]];\\,[[b]];\\,[[c]];\\,[[e]]\\) einer linearen Funktion. Wie groß ist \\(m\\)?",
+                "antworten": ["\\([[m]]\\)","\\([[z]]\\)","\\(2\\)","\\([[a]]\\)"]
+            },
+            "rechnung": {"b": "a+2*m", "c": "a+4*m", "e": "a+6*m", "z": "2*m"},
+            "varianten": [
+                {"a": "1", "m": "3", "b": "7", "c": "13", "e": "19", "z": "6"},
+                {"a": "3", "m": "4", "b": "11", "c": "19", "e": "27", "z": "8"},
+                {"a": "4", "m": "5", "b": "14", "c": "24", "e": "34", "z": "10"},
+                {"a": "5", "m": "3", "b": "11", "c": "17", "e": "23", "z": "6"},
+                {"a": "1", "m": "4", "b": "9", "c": "17", "e": "25", "z": "8"},
+                {"a": "7", "m": "5", "b": "17", "c": "27", "e": "37", "z": "10"},
+                {"a": "3", "m": "5", "b": "13", "c": "23", "e": "33", "z": "10"}
+            ]
         },
         {
             "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(4;\\,6;\\,8;\\,10\\) einer linearen Funktion \\(f(x)=mx+b\\). Wie groß ist \\(b\\)?",
             "antworten": ["\\(4\\)", "\\(2\\)", "\\(6\\)", "\\(0\\)"],
-            "fehler": ["Steigung als y-Achsenabschnitt angegeben", "Wert bei \\(x=1\\) abgelesen", "\\(x\\)-Wert statt Funktionswert abgelesen"]
+            "fehler": ["Steigung als y-Achsenabschnitt angegeben", "Wert bei \\(x=1\\) abgelesen", "\\(x\\)-Wert statt Funktionswert abgelesen"],
+            "vorlage": {
+                "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\([[a]];\\,[[b]];\\,[[c]];\\,[[e]]\\) einer linearen Funktion \\(f(x)=mx+b\\). Wie groß ist \\(b\\)?",
+                "antworten": ["\\([[a]]\\)","\\([[d]]\\)","\\([[b]]\\)","\\(0\\)"]
+            },
+            "rechnung": {"b": "a+d", "c": "a+2*d", "e": "a+3*d"},
+            "varianten": [
+                {"a": "4", "d": "2", "b": "6", "c": "8", "e": "10"},
+                {"a": "3", "d": "5", "b": "8", "c": "13", "e": "18"},
+                {"a": "7", "d": "3", "b": "10", "c": "13", "e": "16"},
+                {"a": "5", "d": "4", "b": "9", "c": "13", "e": "17"},
+                {"a": "1", "d": "6", "b": "7", "c": "13", "e": "19"},
+                {"a": "8", "d": "3", "b": "11", "c": "14", "e": "17"},
+                {"a": "2", "d": "7", "b": "9", "c": "16", "e": "23"}
+            ]
         },
         {
             "frage": "Zu \\(x=1;\\,2;\\,3\\) gehören die Werte \\(5;\\,8;\\,11\\) einer linearen Funktion \\(f(x)=mx+b\\). Wie groß ist \\(b\\)?",
             "antworten": ["\\(2\\)", "\\(5\\)", "\\(3\\)", "\\(8\\)"],
-            "fehler": ["Ersten Tabellenwert als y-Achsenabschnitt genommen", "Steigung als y-Achsenabschnitt angegeben", "Einen Schritt vor statt zurück gerechnet"]
+            "fehler": ["Ersten Tabellenwert als y-Achsenabschnitt genommen", "Steigung als y-Achsenabschnitt angegeben", "Einen Schritt vor statt zurück gerechnet"],
+            "vorlage": {
+                "frage": "Zu \\(x=1;\\,2;\\,3\\) gehören die Werte \\([[p]];\\,[[q]];\\,[[s]]\\) einer linearen Funktion \\(f(x)=mx+b\\). Wie groß ist \\(b\\)?",
+                "antworten": ["\\([[c]]\\)","\\([[p]]\\)","\\([[d]]\\)","\\([[q]]\\)"]
+            },
+            "rechnung": {"p": "c+d", "q": "c+2*d", "s": "c+3*d"},
+            "varianten": [
+                {"c": "2", "d": "3", "p": "5", "q": "8", "s": "11"},
+                {"c": "1", "d": "4", "p": "5", "q": "9", "s": "13"},
+                {"c": "3", "d": "2", "p": "5", "q": "7", "s": "9"},
+                {"c": "4", "d": "3", "p": "7", "q": "10", "s": "13"},
+                {"c": "1", "d": "5", "p": "6", "q": "11", "s": "16"},
+                {"c": "5", "d": "2", "p": "7", "q": "9", "s": "11"},
+                {"c": "2", "d": "4", "p": "6", "q": "10", "s": "14"}
+            ]
         },
         {
             "frage": "Zu \\(x=0;\\,1;\\,2\\) gehören die Werte \\(3;\\,1;\\,-1\\) einer linearen Funktion. Welche Gleichung passt?",

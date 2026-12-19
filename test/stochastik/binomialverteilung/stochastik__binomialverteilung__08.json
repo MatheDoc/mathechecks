@@ -13,12 +13,38 @@
         {
             "frage": "Für eine Binomialverteilung gilt \\(\\mu=5\\), \\(\\sigma=2\\). Wie groß ist \\(p\\)?",
             "antworten": ["\\(0{,}2\\)","\\(0{,}8\\)","\\(0{,}4\\)","\\(4\\)"],
-            "fehler": ["\\(\\sigma^2/\\mu\\) als \\(p\\) statt als \\(1-p\\) verwendet","\\(\\sigma/\\mu\\) statt \\(1-\\sigma^2/\\mu\\) berechnet","Varianz als Wahrscheinlichkeit verwendet"]
+            "fehler": ["\\(\\sigma^2/\\mu\\) als \\(p\\) statt als \\(1-p\\) verwendet","\\(\\sigma/\\mu\\) statt \\(1-\\sigma^2/\\mu\\) berechnet","Varianz als Wahrscheinlichkeit verwendet"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(\\mu=[[mu]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(p\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "1-sigma**2/mu", "f1": "sigma**2/mu", "f2": "sigma/mu", "f3": "sigma**2"},
+            "varianten": [
+                {"mu": "5", "sigma": "2", "r": "0{,}2", "f1": "0{,}8", "f2": "0{,}4", "f3": "4"},
+                {"mu": "10", "sigma": "3", "r": "0{,}1", "f1": "0{,}9", "f2": "0{,}3", "f3": "9"},
+                {"mu": "20", "sigma": "2", "r": "0{,}8", "f1": "0{,}2", "f2": "0{,}1", "f3": "4"},
+                {"mu": "40", "sigma": "6", "r": "0{,}1", "f1": "0{,}9", "f2": "0{,}15", "f3": "36"},
+                {"mu": "80", "sigma": "8", "r": "0{,}2", "f1": "0{,}8", "f2": "0{,}1", "f3": "64"},
+                {"mu": "80", "sigma": "4", "r": "0{,}8", "f1": "0{,}2", "f2": "0{,}05", "f3": "16"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(\\mu=5\\), \\(\\sigma=2\\). Wie groß ist \\(n\\)?",
             "antworten": ["\\(25\\)","\\(5\\)","\\(10\\)","\\(4\\)"],
-            "fehler": ["Erwartungswert übernommen","Mit \\(\\sigma\\) multipliziert statt durch \\(p\\) geteilt","Varianz als Versuchsanzahl verwendet"]
+            "fehler": ["Erwartungswert übernommen","Mit \\(\\sigma\\) multipliziert statt durch \\(p\\) geteilt","Varianz als Versuchsanzahl verwendet"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(\\mu=[[mu]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "mu/(1-sigma**2/mu)", "f1": "mu", "f2": "mu*sigma", "f3": "sigma**2"},
+            "varianten": [
+                {"mu": "5", "sigma": "2", "r": "25", "f1": "5", "f2": "10", "f3": "4"},
+                {"mu": "10", "sigma": "3", "r": "100", "f1": "10", "f2": "30", "f3": "9"},
+                {"mu": "20", "sigma": "2", "r": "25", "f1": "20", "f2": "40", "f3": "4"},
+                {"mu": "40", "sigma": "6", "r": "400", "f1": "40", "f2": "240", "f3": "36"},
+                {"mu": "80", "sigma": "8", "r": "400", "f1": "80", "f2": "640", "f3": "64"},
+                {"mu": "80", "sigma": "4", "r": "100", "f1": "80", "f2": "320", "f3": "16"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(\\mu=3\\), \\(\\sigma=\\sqrt{2}\\). Wie groß ist \\(p\\)?",
@@ -28,22 +54,76 @@
         {
             "frage": "Für eine Binomialverteilung gilt \\(\\mu=8\\), \\(\\sigma=2\\). Wie groß ist \\(n\\)?",
             "antworten": ["\\(16\\)","\\(8\\)","\\(4\\)","\\(32\\)"],
-            "fehler": ["Erwartungswert übernommen","Varianz als Versuchsanzahl verwendet","Mit \\(1/p\\) doppelt multipliziert"]
+            "fehler": ["Erwartungswert übernommen","Varianz als Versuchsanzahl verwendet","Mit \\(1/p\\) doppelt multipliziert"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(\\mu=[[mu]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "mu/(1-sigma**2/mu)", "f1": "mu", "f2": "sigma**2", "f3": "mu/(1-sigma**2/mu)**2"},
+            "varianten": [
+                {"mu": "8", "sigma": "2", "r": "16", "f1": "8", "f2": "4", "f3": "32"},
+                {"mu": "18", "sigma": "3", "r": "36", "f1": "18", "f2": "9", "f3": "72"},
+                {"mu": "32", "sigma": "4", "r": "64", "f1": "32", "f2": "16", "f3": "128"},
+                {"mu": "50", "sigma": "5", "r": "100", "f1": "50", "f2": "25", "f3": "200"},
+                {"mu": "2", "sigma": "1", "r": "4", "f1": "2", "f2": "1", "f3": "8"},
+                {"mu": "5", "sigma": "2", "r": "25", "f1": "5", "f2": "4", "f3": "125"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(p=0{,}5\\), \\(\\sigma=1\\). Wie groß ist \\(n\\)?",
             "antworten": ["\\(4\\)","\\(2\\)","\\(1\\)","\\(0{,}25\\)"],
-            "fehler": ["Nur durch \\(p\\) geteilt","Standardabweichung als Versuchsanzahl übernommen","\\(p(1-p)\\) statt Quotient berechnet"]
+            "fehler": ["Nur durch \\(p\\) geteilt","Standardabweichung als Versuchsanzahl übernommen","\\(p(1-p)\\) statt Quotient berechnet"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "sigma**2/(p*(1-p))", "f1": "sigma**2/p", "f2": "sigma", "f3": "p*(1-p)"},
+            "varianten": [
+                {"p": "0{,}5", "sigma": "1", "r": "4", "f1": "2", "f2": "1", "f3": "0{,}25"},
+                {"p": "0{,}5", "sigma": "2", "r": "16", "f1": "8", "f2": "2", "f3": "0{,}25"},
+                {"p": "0{,}5", "sigma": "3", "r": "36", "f1": "18", "f2": "3", "f3": "0{,}25"},
+                {"p": "0{,}2", "sigma": "2", "r": "25", "f1": "20", "f2": "2", "f3": "0{,}16"},
+                {"p": "0{,}1", "sigma": "3", "r": "100", "f1": "90", "f2": "3", "f3": "0{,}09"},
+                {"p": "0{,}2", "sigma": "4", "r": "100", "f1": "80", "f2": "4", "f3": "0{,}16"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(p=0{,}5\\), \\(\\sigma=2\\). Wie groß ist \\(\\mu\\)?",
             "antworten": ["\\(8\\)","\\(16\\)","\\(4\\)","\\(2\\)"],
-            "fehler": ["Versuchsanzahl übernommen","Varianz statt Erwartungswert gewählt","Standardabweichung übernommen"]
+            "fehler": ["Versuchsanzahl übernommen","Varianz statt Erwartungswert gewählt","Standardabweichung übernommen"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(\\mu\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "sigma**2/(1-p)", "f1": "sigma**2/(p*(1-p))", "f2": "sigma**2", "f3": "sigma"},
+            "varianten": [
+                {"p": "0{,}5", "sigma": "2", "r": "8", "f1": "16", "f2": "4", "f3": "2"},
+                {"p": "0{,}5", "sigma": "3", "r": "18", "f1": "36", "f2": "9", "f3": "3"},
+                {"p": "0{,}2", "sigma": "2", "r": "5", "f1": "25", "f2": "4", "f3": "2"},
+                {"p": "0{,}1", "sigma": "3", "r": "10", "f1": "100", "f2": "9", "f3": "3"},
+                {"p": "0{,}2", "sigma": "4", "r": "20", "f1": "100", "f2": "16", "f3": "4"},
+                {"p": "0{,}5", "sigma": "4", "r": "32", "f1": "64", "f2": "16", "f3": "4"},
+                {"p": "0{,}8", "sigma": "2", "r": "20", "f1": "25", "f2": "4", "f3": "2"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(p=0{,}2\\), \\(\\sigma=2\\). Wie groß ist \\(n\\)?",
             "antworten": ["\\(25\\)","\\(20\\)","\\(5\\)","\\(4\\)"],
-            "fehler": ["Durch \\(p\\) geteilt, aber \\(1-p\\) vergessen","Späteren Erwartungswert statt \\(n\\) gewählt","Varianz als Versuchsanzahl übernommen"]
+            "fehler": ["Durch \\(p\\) geteilt, aber \\(1-p\\) vergessen","Späteren Erwartungswert statt \\(n\\) gewählt","Varianz als Versuchsanzahl übernommen"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "sigma**2/(p*(1-p))", "f1": "sigma**2/p", "f2": "sigma**2/(1-p)", "f3": "sigma**2"},
+            "varianten": [
+                {"p": "0{,}2", "sigma": "2", "r": "25", "f1": "20", "f2": "5", "f3": "4"},
+                {"p": "0{,}1", "sigma": "3", "r": "100", "f1": "90", "f2": "10", "f3": "9"},
+                {"p": "0{,}2", "sigma": "4", "r": "100", "f1": "80", "f2": "20", "f3": "16"},
+                {"p": "0{,}8", "sigma": "2", "r": "25", "f1": "5", "f2": "20", "f3": "4"},
+                {"p": "0{,}25", "sigma": "3", "r": "48", "f1": "36", "f2": "12", "f3": "9"},
+                {"p": "0{,}9", "sigma": "3", "r": "100", "f1": "10", "f2": "90", "f3": "9"},
+                {"p": "0{,}75", "sigma": "3", "r": "48", "f1": "12", "f2": "36", "f3": "9"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(p=0{,}75\\), \\(\\sigma=\\sqrt{3}\\). Welches Paar \\((n;\\mu)\\) folgt?",

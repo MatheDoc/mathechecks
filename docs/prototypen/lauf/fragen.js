@@ -255,6 +255,63 @@ window.LAUF_DATEN = {
       "Trefferzahl statt Versuchsanzahl gewählt",
       "Nietenanzahl statt Versuchsanzahl gewählt",
       "Trefferwahrscheinlichkeit statt Versuchsanzahl gewählt"
+     ],
+     "vorlage": {
+      "frage": "In \\(\\binom{[[n]]}{[[k]]}\\cdot[[p]]^[[k]]\\cdot[[q]]^[[m]]\\): Wie viele Versuche gibt es?",
+      "antworten": [
+       "\\([[n]]\\)",
+       "\\([[k]]\\)",
+       "\\([[m]]\\)",
+       "\\([[p]]\\)"
+      ]
+     },
+     "rechnung": {
+      "q": "1-p",
+      "m": "n-k"
+     },
+     "varianten": [
+      {
+       "n": "8",
+       "k": "2",
+       "p": "0{,}1",
+       "q": "0{,}9",
+       "m": "6"
+      },
+      {
+       "n": "10",
+       "k": "3",
+       "p": "0{,}2",
+       "q": "0{,}8",
+       "m": "7"
+      },
+      {
+       "n": "12",
+       "k": "4",
+       "p": "0{,}3",
+       "q": "0{,}7",
+       "m": "8"
+      },
+      {
+       "n": "9",
+       "k": "2",
+       "p": "0{,}4",
+       "q": "0{,}6",
+       "m": "7"
+      },
+      {
+       "n": "15",
+       "k": "5",
+       "p": "0{,}2",
+       "q": "0{,}8",
+       "m": "10"
+      },
+      {
+       "n": "7",
+       "k": "3",
+       "p": "0{,}6",
+       "q": "0{,}4",
+       "m": "4"
+      }
      ]
     },
     {
@@ -269,6 +326,63 @@ window.LAUF_DATEN = {
       "Versuchsanzahl statt Trefferzahl gewählt",
       "Nietenanzahl statt Trefferzahl gewählt",
       "Nietenwahrscheinlichkeit statt Trefferzahl gewählt"
+     ],
+     "vorlage": {
+      "frage": "In \\(\\binom{[[n]]}{[[k]]}\\cdot[[p]]^[[k]]\\cdot[[q]]^[[m]]\\): Wie viele Treffer werden betrachtet?",
+      "antworten": [
+       "\\([[k]]\\)",
+       "\\([[n]]\\)",
+       "\\([[m]]\\)",
+       "\\([[q]]\\)"
+      ]
+     },
+     "rechnung": {
+      "q": "1-p",
+      "m": "n-k"
+     },
+     "varianten": [
+      {
+       "n": "8",
+       "k": "2",
+       "p": "0{,}1",
+       "q": "0{,}9",
+       "m": "6"
+      },
+      {
+       "n": "10",
+       "k": "3",
+       "p": "0{,}2",
+       "q": "0{,}8",
+       "m": "7"
+      },
+      {
+       "n": "12",
+       "k": "4",
+       "p": "0{,}3",
+       "q": "0{,}7",
+       "m": "8"
+      },
+      {
+       "n": "9",
+       "k": "2",
+       "p": "0{,}4",
+       "q": "0{,}6",
+       "m": "7"
+      },
+      {
+       "n": "15",
+       "k": "5",
+       "p": "0{,}2",
+       "q": "0{,}8",
+       "m": "10"
+      },
+      {
+       "n": "7",
+       "k": "3",
+       "p": "0{,}6",
+       "q": "0{,}4",
+       "m": "4"
+      }
      ]
     },
     {
@@ -319,6 +433,51 @@ window.LAUF_DATEN = {
       "Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit gewählt",
       "Sicheres Ereignis angenommen",
       "Treffer fälschlich für unmöglich gehalten"
+     ],
+     "vorlage": {
+      "frage": "Für \\(X\\sim B(1;[[p]])\\): Wie groß ist \\(P(X=1)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\(1\\)",
+       "\\(0\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "p",
+      "f1": "1-p"
+     },
+     "varianten": [
+      {
+       "p": "0{,}3",
+       "r": "0{,}3",
+       "f1": "0{,}7"
+      },
+      {
+       "p": "0{,}4",
+       "r": "0{,}4",
+       "f1": "0{,}6"
+      },
+      {
+       "p": "0{,}2",
+       "r": "0{,}2",
+       "f1": "0{,}8"
+      },
+      {
+       "p": "0{,}6",
+       "r": "0{,}6",
+       "f1": "0{,}4"
+      },
+      {
+       "p": "0{,}1",
+       "r": "0{,}1",
+       "f1": "0{,}9"
+      },
+      {
+       "p": "0{,}7",
+       "r": "0{,}7",
+       "f1": "0{,}3"
+      }
      ]
     },
     {
@@ -333,6 +492,51 @@ window.LAUF_DATEN = {
       "Trefferwahrscheinlichkeit statt Nietenwahrscheinlichkeit gewählt",
       "Niete als sicheres Ereignis gedeutet",
       "Niete fälschlich für unmöglich gehalten"
+     ],
+     "vorlage": {
+      "frage": "Für \\(X\\sim B(1;[[p]])\\): Wie groß ist \\(P(X=0)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\(1\\)",
+       "\\(0\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "1-p",
+      "f1": "p"
+     },
+     "varianten": [
+      {
+       "p": "0{,}3",
+       "r": "0{,}7",
+       "f1": "0{,}3"
+      },
+      {
+       "p": "0{,}4",
+       "r": "0{,}6",
+       "f1": "0{,}4"
+      },
+      {
+       "p": "0{,}2",
+       "r": "0{,}8",
+       "f1": "0{,}2"
+      },
+      {
+       "p": "0{,}6",
+       "r": "0{,}4",
+       "f1": "0{,}6"
+      },
+      {
+       "p": "0{,}1",
+       "r": "0{,}9",
+       "f1": "0{,}1"
+      },
+      {
+       "p": "0{,}7",
+       "r": "0{,}3",
+       "f1": "0{,}7"
+      }
      ]
     },
     {
@@ -347,6 +551,58 @@ window.LAUF_DATEN = {
       "Nur eine Trefferwahrscheinlichkeit berücksichtigt",
       "Gegenwahrscheinlichkeit zu null Treffern gebildet",
       "Zwei Treffer als sicher angenommen"
+     ],
+     "vorlage": {
+      "frage": "Für \\(X\\sim B(2;[[p]])\\): Wie groß ist \\(P(X=2)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\(1\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "p*p",
+      "f1": "p",
+      "f2": "1-(1-p)**2"
+     },
+     "varianten": [
+      {
+       "p": "0{,}5",
+       "r": "0{,}25",
+       "f1": "0{,}5",
+       "f2": "0{,}75"
+      },
+      {
+       "p": "0{,}2",
+       "r": "0{,}04",
+       "f1": "0{,}2",
+       "f2": "0{,}36"
+      },
+      {
+       "p": "0{,}4",
+       "r": "0{,}16",
+       "f1": "0{,}4",
+       "f2": "0{,}64"
+      },
+      {
+       "p": "0{,}1",
+       "r": "0{,}01",
+       "f1": "0{,}1",
+       "f2": "0{,}19"
+      },
+      {
+       "p": "0{,}3",
+       "r": "0{,}09",
+       "f1": "0{,}3",
+       "f2": "0{,}51"
+      },
+      {
+       "p": "0{,}6",
+       "r": "0{,}36",
+       "f1": "0{,}6",
+       "f2": "0{,}84"
+      }
      ]
     },
     {
@@ -375,6 +631,52 @@ window.LAUF_DATEN = {
       "Nur eine der zwei möglichen Anordnungen gezählt",
       "Mindestens einen statt genau einen Treffer berechnet",
       "Genau einen Treffer als sicher angenommen"
+     ],
+     "vorlage": {
+      "frage": "Für \\(X\\sim B(2;[[p]])\\): Wie groß ist \\(P(X=1)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\(1\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "2*p*(1-p)",
+      "f1": "p*(1-p)",
+      "f2": "1-(1-p)**2"
+     },
+     "varianten": [
+      {
+       "p": "0{,}5",
+       "r": "0{,}5",
+       "f1": "0{,}25",
+       "f2": "0{,}75"
+      },
+      {
+       "p": "0{,}2",
+       "r": "0{,}32",
+       "f1": "0{,}16",
+       "f2": "0{,}36"
+      },
+      {
+       "p": "0{,}4",
+       "r": "0{,}48",
+       "f1": "0{,}24",
+       "f2": "0{,}64"
+      },
+      {
+       "p": "0{,}1",
+       "r": "0{,}18",
+       "f1": "0{,}09",
+       "f2": "0{,}19"
+      },
+      {
+       "p": "0{,}3",
+       "r": "0{,}42",
+       "f1": "0{,}21",
+       "f2": "0{,}51"
+      }
      ]
     },
     {
@@ -431,6 +733,69 @@ window.LAUF_DATEN = {
       "\\(2{,}6\\) für höchstens nach außen aufgerundet",
       "Höchstens als mindestens gedeutet und abgerundet",
       "Höchstens als mindestens gedeutet und aufgerundet"
+     ],
+     "vorlage": {
+      "frage": "\\(X\\) zählt die Treffer bei [[n]] Schüssen. Welche ganzzahlige Grenze beschreibt „höchstens \\([[pr]]\\,\\%\\) Treffer“?",
+      "antworten": [
+       "\\(X\\leq[[g]]\\)",
+       "\\(X\\leq[[h]]\\)",
+       "\\(X\\geq[[g]]\\)",
+       "\\(X\\geq[[h]]\\)"
+      ],
+      "fehler": [
+       "\\([[x]]\\) für höchstens nach außen aufgerundet",
+       "Höchstens als mindestens gedeutet und abgerundet",
+       "Höchstens als mindestens gedeutet und aufgerundet"
+      ]
+     },
+     "rechnung": {
+      "g": "floor(n*pr/100)",
+      "h": "floor(n*pr/100)+1",
+      "x": "n*pr/100"
+     },
+     "varianten": [
+      {
+       "n": "10",
+       "pr": "26",
+       "g": "2",
+       "h": "3",
+       "x": "2{,}6"
+      },
+      {
+       "n": "20",
+       "pr": "32",
+       "g": "6",
+       "h": "7",
+       "x": "6{,}4"
+      },
+      {
+       "n": "10",
+       "pr": "45",
+       "g": "4",
+       "h": "5",
+       "x": "4{,}5"
+      },
+      {
+       "n": "20",
+       "pr": "18",
+       "g": "3",
+       "h": "4",
+       "x": "3{,}6"
+      },
+      {
+       "n": "50",
+       "pr": "15",
+       "g": "7",
+       "h": "8",
+       "x": "7{,}5"
+      },
+      {
+       "n": "10",
+       "pr": "72",
+       "g": "7",
+       "h": "8",
+       "x": "7{,}2"
+      }
      ]
     },
     {
@@ -467,6 +832,64 @@ window.LAUF_DATEN = {
       "Gegenwahrscheinlichkeit gebildet",
       "Balkenhöhe verdoppelt",
       "Balkenhöhe durch Trefferzahl geteilt"
+     ],
+     "vorlage": {
+      "frage": "Ein Einzelwahrscheinlichkeits-Histogramm hat bei \\(k=[[k]]\\) die Balkenhöhe \\([[h]]\\). Was ist \\(P(X=[[k]])\\)?",
+      "antworten": [
+       "\\([[h]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "f1": "1-h",
+      "f2": "2*h",
+      "f3": "h/k"
+     },
+     "varianten": [
+      {
+       "k": "3",
+       "h": "0{,}24",
+       "f1": "0{,}76",
+       "f2": "0{,}48",
+       "f3": "0{,}08"
+      },
+      {
+       "k": "2",
+       "h": "0{,}36",
+       "f1": "0{,}64",
+       "f2": "0{,}72",
+       "f3": "0{,}18"
+      },
+      {
+       "k": "4",
+       "h": "0{,}28",
+       "f1": "0{,}72",
+       "f2": "0{,}56",
+       "f3": "0{,}07"
+      },
+      {
+       "k": "5",
+       "h": "0{,}15",
+       "f1": "0{,}85",
+       "f2": "0{,}30",
+       "f3": "0{,}03"
+      },
+      {
+       "k": "2",
+       "h": "0{,}14",
+       "f1": "0{,}86",
+       "f2": "0{,}28",
+       "f3": "0{,}07"
+      },
+      {
+       "k": "3",
+       "h": "0{,}12",
+       "f1": "0{,}88",
+       "f2": "0{,}24",
+       "f3": "0{,}04"
+      }
      ]
     },
     {
@@ -481,6 +904,84 @@ window.LAUF_DATEN = {
       "Nur den mittleren Balken verwendet",
       "Balken bei 4 vergessen",
       "Größten und kleinsten Balken subtrahiert"
+     ],
+     "vorlage": {
+      "frage": "Die Einzelbalken bei \\(k=[[k1]],[[k2]],[[k3]]\\) haben die Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P([[k1]]\\leq X\\leq[[k3]])\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[b]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ],
+      "fehler": [
+       "Nur den mittleren Balken verwendet",
+       "Balken bei [[k3]] vergessen",
+       "Größten und kleinsten Balken subtrahiert"
+      ]
+     },
+     "rechnung": {
+      "k2": "k1+1",
+      "k3": "k1+2",
+      "r": "a+b+c",
+      "f2": "a+b",
+      "f3": "max(a,b,c)-min(a,b,c)"
+     },
+     "varianten": [
+      {
+       "k1": "2",
+       "a": "0{,}15",
+       "b": "0{,}25",
+       "c": "0{,}20",
+       "k2": "3",
+       "k3": "4",
+       "r": "0{,}60",
+       "f2": "0{,}40",
+       "f3": "0{,}10"
+      },
+      {
+       "k1": "3",
+       "a": "0{,}10",
+       "b": "0{,}30",
+       "c": "0{,}25",
+       "k2": "4",
+       "k3": "5",
+       "r": "0{,}65",
+       "f2": "0{,}40",
+       "f3": "0{,}20"
+      },
+      {
+       "k1": "1",
+       "a": "0{,}20",
+       "b": "0{,}35",
+       "c": "0{,}15",
+       "k2": "2",
+       "k3": "3",
+       "r": "0{,}70",
+       "f2": "0{,}55",
+       "f3": "0{,}20"
+      },
+      {
+       "k1": "4",
+       "a": "0{,}12",
+       "b": "0{,}28",
+       "c": "0{,}18",
+       "k2": "5",
+       "k3": "6",
+       "r": "0{,}58",
+       "f2": "0{,}40",
+       "f3": "0{,}16"
+      },
+      {
+       "k1": "5",
+       "a": "0{,}22",
+       "b": "0{,}24",
+       "c": "0{,}14",
+       "k2": "6",
+       "k3": "7",
+       "r": "0{,}60",
+       "f2": "0{,}46",
+       "f3": "0{,}10"
+      }
      ]
     },
     {
@@ -495,6 +996,84 @@ window.LAUF_DATEN = {
       "Balken bei 5 statt bei 7 einbezogen",
       "Nur den Balken bei 6 verwendet",
       "Gegenwahrscheinlichkeit zum Balken bei 7 gebildet"
+     ],
+     "vorlage": {
+      "frage": "Die Einzelbalken bei \\(k=[[k1]],[[k2]],[[k3]]\\) sind \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X\\geq[[k2]])\\), wenn für größere \\(k\\) keine Balkenhöhe mehr positiv ist?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[b]]\\)",
+       "\\([[f3]]\\)"
+      ],
+      "fehler": [
+       "Balken bei [[k1]] statt bei [[k3]] einbezogen",
+       "Nur den Balken bei [[k2]] verwendet",
+       "Gegenwahrscheinlichkeit zum Balken bei [[k3]] gebildet"
+      ]
+     },
+     "rechnung": {
+      "k2": "k1+1",
+      "k3": "k1+2",
+      "r": "b+c",
+      "f1": "a+b",
+      "f3": "1-c"
+     },
+     "varianten": [
+      {
+       "k1": "5",
+       "a": "0{,}18",
+       "b": "0{,}12",
+       "c": "0{,}05",
+       "k2": "6",
+       "k3": "7",
+       "r": "0{,}17",
+       "f1": "0{,}30",
+       "f3": "0{,}95"
+      },
+      {
+       "k1": "3",
+       "a": "0{,}20",
+       "b": "0{,}10",
+       "c": "0{,}04",
+       "k2": "4",
+       "k3": "5",
+       "r": "0{,}14",
+       "f1": "0{,}30",
+       "f3": "0{,}96"
+      },
+      {
+       "k1": "6",
+       "a": "0{,}15",
+       "b": "0{,}08",
+       "c": "0{,}03",
+       "k2": "7",
+       "k3": "8",
+       "r": "0{,}11",
+       "f1": "0{,}23",
+       "f3": "0{,}97"
+      },
+      {
+       "k1": "4",
+       "a": "0{,}25",
+       "b": "0{,}15",
+       "c": "0{,}06",
+       "k2": "5",
+       "k3": "6",
+       "r": "0{,}21",
+       "f1": "0{,}40",
+       "f3": "0{,}94"
+      },
+      {
+       "k1": "7",
+       "a": "0{,}12",
+       "b": "0{,}07",
+       "c": "0{,}02",
+       "k2": "8",
+       "k3": "9",
+       "r": "0{,}09",
+       "f1": "0{,}19",
+       "f3": "0{,}98"
+      }
      ]
     },
     {
@@ -509,6 +1088,62 @@ window.LAUF_DATEN = {
       "Balken bei 2 trotz strenger Grenze einbezogen",
       "Nur den Balken bei 1 verwendet",
       "Restwahrscheinlichkeit statt Balkensumme gebildet"
+     ],
+     "vorlage": {
+      "frage": "Die Einzelbalken bei \\(k=0,1,2\\) sind \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X<2)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[b]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "a+b",
+      "f1": "a+b+c",
+      "f3": "1-(a+b+c)"
+     },
+     "varianten": [
+      {
+       "a": "0{,}10",
+       "b": "0{,}30",
+       "c": "0{,}40",
+       "r": "0{,}40",
+       "f1": "0{,}80",
+       "f3": "0{,}20"
+      },
+      {
+       "a": "0{,}15",
+       "b": "0{,}35",
+       "c": "0{,}30",
+       "r": "0{,}50",
+       "f1": "0{,}80",
+       "f3": "0{,}20"
+      },
+      {
+       "a": "0{,}20",
+       "b": "0{,}30",
+       "c": "0{,}25",
+       "r": "0{,}50",
+       "f1": "0{,}75",
+       "f3": "0{,}25"
+      },
+      {
+       "a": "0{,}10",
+       "b": "0{,}20",
+       "c": "0{,}30",
+       "r": "0{,}30",
+       "f1": "0{,}60",
+       "f3": "0{,}40"
+      },
+      {
+       "a": "0{,}05",
+       "b": "0{,}20",
+       "c": "0{,}35",
+       "r": "0{,}25",
+       "f1": "0{,}60",
+       "f3": "0{,}40"
+      }
      ]
     },
     {
@@ -537,6 +1172,64 @@ window.LAUF_DATEN = {
       "Nur den Balken bei 2 verwendet",
       "Balkenhöhen subtrahiert",
       "Balkenhöhen multipliziert"
+     ],
+     "vorlage": {
+      "frage": "Einzelbalken: bei \\(k=1\\) Höhe \\([[a]]\\), bei \\(k=2\\) Höhe \\([[b]]\\). Wie groß ist \\(P(1\\leq X<3)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[b]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "a+b",
+      "f2": "b-a",
+      "f3": "a*b"
+     },
+     "varianten": [
+      {
+       "a": "0{,}2",
+       "b": "0{,}3",
+       "r": "0{,}5",
+       "f2": "0{,}1",
+       "f3": "0{,}06"
+      },
+      {
+       "a": "0{,}1",
+       "b": "0{,}4",
+       "r": "0{,}5",
+       "f2": "0{,}3",
+       "f3": "0{,}04"
+      },
+      {
+       "a": "0{,}3",
+       "b": "0{,}4",
+       "r": "0{,}7",
+       "f2": "0{,}1",
+       "f3": "0{,}12"
+      },
+      {
+       "a": "0{,}2",
+       "b": "0{,}5",
+       "r": "0{,}7",
+       "f2": "0{,}3",
+       "f3": "0{,}1"
+      },
+      {
+       "a": "0{,}1",
+       "b": "0{,}3",
+       "r": "0{,}4",
+       "f2": "0{,}2",
+       "f3": "0{,}03"
+      },
+      {
+       "a": "0{,}3",
+       "b": "0{,}5",
+       "r": "0{,}8",
+       "f2": "0{,}2",
+       "f3": "0{,}15"
+      }
      ]
     },
     {
@@ -551,6 +1244,56 @@ window.LAUF_DATEN = {
       "Nur den Balken bei 1 verwendet",
       "Balken bei 2 zusätzlich einbezogen",
       "Nur den Balken bei 2 verwendet"
+     ],
+     "vorlage": {
+      "frage": "Einzelbalken: \\(P(X=0)=[[a]]\\), \\(P(X=1)=[[b]]\\), \\(P(X=2)=[[c]]\\). Wie groß ist \\(P(X\\leq1)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[b]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[c]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "a+b",
+      "f2": "a+b+c"
+     },
+     "varianten": [
+      {
+       "a": "0{,}1",
+       "b": "0{,}4",
+       "c": "0{,}3",
+       "r": "0{,}5",
+       "f2": "0{,}8"
+      },
+      {
+       "a": "0{,}2",
+       "b": "0{,}3",
+       "c": "0{,}4",
+       "r": "0{,}5",
+       "f2": "0{,}9"
+      },
+      {
+       "a": "0{,}1",
+       "b": "0{,}2",
+       "c": "0{,}5",
+       "r": "0{,}3",
+       "f2": "0{,}8"
+      },
+      {
+       "a": "0{,}3",
+       "b": "0{,}4",
+       "c": "0{,}2",
+       "r": "0{,}7",
+       "f2": "0{,}9"
+      },
+      {
+       "a": "0{,}2",
+       "b": "0{,}5",
+       "c": "0{,}1",
+       "r": "0{,}7",
+       "f2": "0{,}8"
+      }
      ]
     },
     {
@@ -565,6 +1308,50 @@ window.LAUF_DATEN = {
       "Einzelbalken subtrahiert",
       "Gegenwahrscheinlichkeit eines Balkens gebildet",
       "Einzelbalken multipliziert"
+     ],
+     "vorlage": {
+      "frage": "Einzelbalken bei \\(k=[[k]]\\) und \\(k=[[kp]]\\) haben die Höhen \\([[a]]\\) und \\([[b]]\\). Welche Summe liefert \\(P([[k]]\\leq X\\leq[[kp]])\\)?",
+      "antworten": [
+       "\\([[a]]+[[b]]\\)",
+       "\\([[a]]-[[b]]\\)",
+       "\\(1-[[a]]\\)",
+       "\\([[a]]\\cdot[[b]]\\)"
+      ]
+     },
+     "rechnung": {
+      "kp": "k+1"
+     },
+     "varianten": [
+      {
+       "k": "3",
+       "a": "0{,}22",
+       "b": "0{,}18",
+       "kp": "4"
+      },
+      {
+       "k": "2",
+       "a": "0{,}25",
+       "b": "0{,}15",
+       "kp": "3"
+      },
+      {
+       "k": "5",
+       "a": "0{,}12",
+       "b": "0{,}08",
+       "kp": "6"
+      },
+      {
+       "k": "4",
+       "a": "0{,}20",
+       "b": "0{,}16",
+       "kp": "5"
+      },
+      {
+       "k": "6",
+       "a": "0{,}14",
+       "b": "0{,}09",
+       "kp": "7"
+      }
      ]
     },
     {
@@ -579,6 +1366,56 @@ window.LAUF_DATEN = {
       "Nur den ausgeschlossenen Balken bei 0 gewählt",
       "Nur den Balken bei 1 gewählt",
       "Balken bei 0 trotz strenger Grenze einbezogen"
+     ],
+     "vorlage": {
+      "frage": "Die einzigen positiven Einzelbalken liegen bei \\(k=0,1,2\\) mit Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X>0)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[a]]\\)",
+       "\\([[b]]\\)",
+       "\\(1\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "b+c"
+     },
+     "varianten": [
+      {
+       "a": "0{,}25",
+       "b": "0{,}50",
+       "c": "0{,}25",
+       "r": "0{,}75"
+      },
+      {
+       "a": "0{,}10",
+       "b": "0{,}60",
+       "c": "0{,}30",
+       "r": "0{,}90"
+      },
+      {
+       "a": "0{,}20",
+       "b": "0{,}50",
+       "c": "0{,}30",
+       "r": "0{,}80"
+      },
+      {
+       "a": "0{,}15",
+       "b": "0{,}45",
+       "c": "0{,}40",
+       "r": "0{,}85"
+      },
+      {
+       "a": "0{,}30",
+       "b": "0{,}50",
+       "c": "0{,}20",
+       "r": "0{,}70"
+      },
+      {
+       "a": "0{,}36",
+       "b": "0{,}48",
+       "c": "0{,}16",
+       "r": "0{,}64"
+      }
      ]
     },
     {
@@ -593,6 +1430,57 @@ window.LAUF_DATEN = {
       "Ausgeschlossene Untergrenze 2 einbezogen",
       "Eingeschlossene Obergrenze 5 ausgelassen",
       "Intervallwahrscheinlichkeit auf einen Einzelbalken reduziert"
+     ],
+     "vorlage": {
+      "frage": "Welche Balken werden für \\(P([[a]]<X\\leq[[b]])\\) in einer Einzeldarstellung addiert?",
+      "antworten": [
+       "Die Balken bei \\([[a1]],[[a2]],[[b]]\\)",
+       "Die Balken bei \\([[a]],[[a1]],[[a2]],[[b]]\\)",
+       "Die Balken bei \\([[a1]],[[a2]]\\)",
+       "Nur der Balken bei \\([[b]]\\)"
+      ],
+      "fehler": [
+       "Ausgeschlossene Untergrenze [[a]] einbezogen",
+       "Eingeschlossene Obergrenze [[b]] ausgelassen",
+       "Intervallwahrscheinlichkeit auf einen Einzelbalken reduziert"
+      ]
+     },
+     "rechnung": {
+      "a1": "a+1",
+      "a2": "a+2",
+      "b": "a+3"
+     },
+     "varianten": [
+      {
+       "a": "2",
+       "a1": "3",
+       "a2": "4",
+       "b": "5"
+      },
+      {
+       "a": "4",
+       "a1": "5",
+       "a2": "6",
+       "b": "7"
+      },
+      {
+       "a": "1",
+       "a1": "2",
+       "a2": "3",
+       "b": "4"
+      },
+      {
+       "a": "6",
+       "a1": "7",
+       "a2": "8",
+       "b": "9"
+      },
+      {
+       "a": "3",
+       "a1": "4",
+       "a2": "5",
+       "b": "6"
+      }
      ]
     }
    ]
@@ -615,6 +1503,42 @@ window.LAUF_DATEN = {
       "Kumulierte mit Einzelwahrscheinlichkeit verwechselt",
       "Kumulierte Unterseite als Oberseite gedeutet",
       "Wert 4 fälschlich ausgeschlossen"
+     ],
+     "vorlage": {
+      "frage": "Ein kumulierter Balken bei \\(k=[[k]]\\) hat die Höhe \\([[h]]\\). Was bedeutet sie?",
+      "antworten": [
+       "\\(P(X\\leq[[k]])=[[h]]\\)",
+       "\\(P(X=[[k]])=[[h]]\\)",
+       "\\(P(X\\geq[[k]])=[[h]]\\)",
+       "\\(P(X<[[k]])=[[h]]\\)"
+      ],
+      "fehler": [
+       "Kumulierte mit Einzelwahrscheinlichkeit verwechselt",
+       "Kumulierte Unterseite als Oberseite gedeutet",
+       "Wert [[k]] fälschlich ausgeschlossen"
+      ]
+     },
+     "varianten": [
+      {
+       "k": "4",
+       "h": "0{,}70"
+      },
+      {
+       "k": "3",
+       "h": "0{,}55"
+      },
+      {
+       "k": "6",
+       "h": "0{,}85"
+      },
+      {
+       "k": "2",
+       "h": "0{,}30"
+      },
+      {
+       "k": "5",
+       "h": "0{,}64"
+      }
      ]
     },
     {
@@ -629,6 +1553,75 @@ window.LAUF_DATEN = {
       "Kumulierte Höhe bei 4 direkt als Einzelwert verwendet",
       "Vorherige kumulierte Höhe als Einzelwert verwendet",
       "Kumulierte Höhen addiert"
+     ],
+     "vorlage": {
+      "frage": "Kumulierte Höhen: bei \\(k=[[k]]\\) \\([[a]]\\), bei \\(k=[[kp]]\\) \\([[b]]\\). Wie groß ist \\(P(X=[[kp]])\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[b]]\\)",
+       "\\([[a]]\\)",
+       "\\([[f3]]\\)"
+      ],
+      "fehler": [
+       "Kumulierte Höhe bei [[kp]] direkt als Einzelwert verwendet",
+       "Vorherige kumulierte Höhe als Einzelwert verwendet",
+       "Kumulierte Höhen addiert"
+      ]
+     },
+     "rechnung": {
+      "kp": "k+1",
+      "r": "b-a",
+      "f3": "a+b"
+     },
+     "varianten": [
+      {
+       "k": "3",
+       "a": "0{,}55",
+       "b": "0{,}75",
+       "kp": "4",
+       "r": "0{,}20",
+       "f3": "1{,}30"
+      },
+      {
+       "k": "2",
+       "a": "0{,}30",
+       "b": "0{,}55",
+       "kp": "3",
+       "r": "0{,}25",
+       "f3": "0{,}85"
+      },
+      {
+       "k": "5",
+       "a": "0{,}60",
+       "b": "0{,}82",
+       "kp": "6",
+       "r": "0{,}22",
+       "f3": "1{,}42"
+      },
+      {
+       "k": "1",
+       "a": "0{,}15",
+       "b": "0{,}40",
+       "kp": "2",
+       "r": "0{,}25",
+       "f3": "0{,}55"
+      },
+      {
+       "k": "4",
+       "a": "0{,}48",
+       "b": "0{,}70",
+       "kp": "5",
+       "r": "0{,}22",
+       "f3": "1{,}18"
+      },
+      {
+       "k": "6",
+       "a": "0{,}72",
+       "b": "0{,}90",
+       "kp": "7",
+       "r": "0{,}18",
+       "f3": "1{,}62"
+      }
      ]
     },
     {
@@ -643,6 +1636,69 @@ window.LAUF_DATEN = {
       "Kumulierte Wahrscheinlichkeit statt Gegenwahrscheinlichkeit gewählt",
       "\\(1-0{,}82\\) falsch berechnet",
       "Mindestens 6 als sicher angenommen"
+     ],
+     "vorlage": {
+      "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Wie groß ist \\(P(X\\geq[[kp]])\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[h]]\\)",
+       "\\([[f2]]\\)",
+       "\\(1\\)"
+      ],
+      "fehler": [
+       "Kumulierte Wahrscheinlichkeit statt Gegenwahrscheinlichkeit gewählt",
+       "\\(1-[[h]]\\) falsch berechnet",
+       "Mindestens [[kp]] als sicher angenommen"
+      ]
+     },
+     "rechnung": {
+      "kp": "k+1",
+      "r": "1-h",
+      "f2": "1-h+0.05"
+     },
+     "varianten": [
+      {
+       "k": "5",
+       "h": "0{,}82",
+       "kp": "6",
+       "r": "0{,}18",
+       "f2": "0{,}23"
+      },
+      {
+       "k": "3",
+       "h": "0{,}64",
+       "kp": "4",
+       "r": "0{,}36",
+       "f2": "0{,}41"
+      },
+      {
+       "k": "7",
+       "h": "0{,}91",
+       "kp": "8",
+       "r": "0{,}09",
+       "f2": "0{,}14"
+      },
+      {
+       "k": "4",
+       "h": "0{,}73",
+       "kp": "5",
+       "r": "0{,}27",
+       "f2": "0{,}32"
+      },
+      {
+       "k": "6",
+       "h": "0{,}88",
+       "kp": "7",
+       "r": "0{,}12",
+       "f2": "0{,}17"
+      },
+      {
+       "k": "2",
+       "h": "0{,}46",
+       "kp": "3",
+       "r": "0{,}54",
+       "f2": "0{,}59"
+      }
      ]
     },
     {
@@ -657,6 +1713,76 @@ window.LAUF_DATEN = {
       "Kumulierte Höhen addiert",
       "Nur obere kumulierte Höhe verwendet",
       "Nur abzuziehende untere Höhe verwendet"
+     ],
+     "vorlage": {
+      "frage": "Kumulierte Höhen: bei \\(k=[[k1]]\\) \\([[a]]\\), bei \\(k=[[k2]]\\) \\([[b]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[b]]\\)",
+       "\\([[a]]\\)"
+      ]
+     },
+     "rechnung": {
+      "ku": "k1+1",
+      "r": "b-a",
+      "f1": "a+b"
+     },
+     "varianten": [
+      {
+       "k1": "1",
+       "k2": "4",
+       "a": "0{,}25",
+       "b": "0{,}80",
+       "ku": "2",
+       "r": "0{,}55",
+       "f1": "1{,}05"
+      },
+      {
+       "k1": "2",
+       "k2": "5",
+       "a": "0{,}30",
+       "b": "0{,}75",
+       "ku": "3",
+       "r": "0{,}45",
+       "f1": "1{,}05"
+      },
+      {
+       "k1": "1",
+       "k2": "3",
+       "a": "0{,}20",
+       "b": "0{,}65",
+       "ku": "2",
+       "r": "0{,}45",
+       "f1": "0{,}85"
+      },
+      {
+       "k1": "3",
+       "k2": "6",
+       "a": "0{,}40",
+       "b": "0{,}90",
+       "ku": "4",
+       "r": "0{,}50",
+       "f1": "1{,}30"
+      },
+      {
+       "k1": "2",
+       "k2": "6",
+       "a": "0{,}35",
+       "b": "0{,}85",
+       "ku": "3",
+       "r": "0{,}50",
+       "f1": "1{,}20"
+      },
+      {
+       "k1": "0",
+       "k2": "3",
+       "a": "0{,}10",
+       "b": "0{,}70",
+       "ku": "1",
+       "r": "0{,}60",
+       "f1": "0{,}80"
+      }
      ]
     },
     {
@@ -671,6 +1797,51 @@ window.LAUF_DATEN = {
       "Kumulierten Wert direkt als Einzelwert verwendet",
       "Einzelwahrscheinlichkeit für 8 vorbereitet",
       "Falsche Ausgangshöhe 0 gewählt"
+     ],
+     "vorlage": {
+      "frage": "Welche Höhen braucht man für \\(P(X=[[k]])\\) in einer kumulierten Darstellung?",
+      "antworten": [
+       "Die Höhen bei \\([[k]]\\) und \\([[km]]\\)",
+       "Nur die Höhe bei \\([[k]]\\)",
+       "Die Höhen bei \\([[kp]]\\) und \\([[k]]\\)",
+       "Die Höhen bei \\([[k]]\\) und \\(0\\)"
+      ],
+      "fehler": [
+       "Kumulierten Wert direkt als Einzelwert verwendet",
+       "Einzelwahrscheinlichkeit für [[kp]] vorbereitet",
+       "Falsche Ausgangshöhe 0 gewählt"
+      ]
+     },
+     "rechnung": {
+      "km": "k-1",
+      "kp": "k+1"
+     },
+     "varianten": [
+      {
+       "k": "7",
+       "km": "6",
+       "kp": "8"
+      },
+      {
+       "k": "4",
+       "km": "3",
+       "kp": "5"
+      },
+      {
+       "k": "9",
+       "km": "8",
+       "kp": "10"
+      },
+      {
+       "k": "5",
+       "km": "4",
+       "kp": "6"
+      },
+      {
+       "k": "12",
+       "km": "11",
+       "kp": "13"
+      }
      ]
     },
     {
@@ -685,6 +1856,62 @@ window.LAUF_DATEN = {
       "Kumulierten Anteil unverändert übernommen",
       "Gegenwahrscheinlichkeit falsch berechnet",
       "Mehr als 2 als sicher angenommen"
+     ],
+     "vorlage": {
+      "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Wie groß ist \\(P(X>[[k]])\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[h]]\\)",
+       "\\([[f2]]\\)",
+       "\\(1\\)"
+      ],
+      "fehler": [
+       "Kumulierten Anteil unverändert übernommen",
+       "Gegenwahrscheinlichkeit falsch berechnet",
+       "Mehr als [[k]] als sicher angenommen"
+      ]
+     },
+     "rechnung": {
+      "r": "1-h",
+      "f2": "h/2"
+     },
+     "varianten": [
+      {
+       "k": "2",
+       "h": "0{,}40",
+       "r": "0{,}60",
+       "f2": "0{,}20"
+      },
+      {
+       "k": "3",
+       "h": "0{,}30",
+       "r": "0{,}70",
+       "f2": "0{,}15"
+      },
+      {
+       "k": "4",
+       "h": "0{,}60",
+       "r": "0{,}40",
+       "f2": "0{,}30"
+      },
+      {
+       "k": "1",
+       "h": "0{,}20",
+       "r": "0{,}80",
+       "f2": "0{,}10"
+      },
+      {
+       "k": "5",
+       "h": "0{,}70",
+       "r": "0{,}30",
+       "f2": "0{,}35"
+      },
+      {
+       "k": "6",
+       "h": "0{,}80",
+       "r": "0{,}20",
+       "f2": "0{,}40"
+      }
      ]
     },
     {
@@ -699,6 +1926,57 @@ window.LAUF_DATEN = {
       "Höhe bei 1 direkt verwendet",
       "Höhe bei 0 statt Differenz verwendet",
       "Kumulierte Höhen addiert"
+     ],
+     "vorlage": {
+      "frage": "Kumulierte Höhen: bei \\(k=0\\) \\([[a]]\\), bei \\(k=1\\) \\([[b]]\\). Wie groß ist \\(P(X=1)\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[b]]\\)",
+       "\\([[a]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "b-a",
+      "f3": "a+b"
+     },
+     "varianten": [
+      {
+       "a": "0{,}10",
+       "b": "0{,}35",
+       "r": "0{,}25",
+       "f3": "0{,}45"
+      },
+      {
+       "a": "0{,}20",
+       "b": "0{,}50",
+       "r": "0{,}30",
+       "f3": "0{,}70"
+      },
+      {
+       "a": "0{,}05",
+       "b": "0{,}30",
+       "r": "0{,}25",
+       "f3": "0{,}35"
+      },
+      {
+       "a": "0{,}15",
+       "b": "0{,}55",
+       "r": "0{,}40",
+       "f3": "0{,}70"
+      },
+      {
+       "a": "0{,}25",
+       "b": "0{,}60",
+       "r": "0{,}35",
+       "f3": "0{,}85"
+      },
+      {
+       "a": "0{,}10",
+       "b": "0{,}45",
+       "r": "0{,}35",
+       "f3": "0{,}55"
+      }
      ]
     },
     {
@@ -713,6 +1991,76 @@ window.LAUF_DATEN = {
       "Kumulierte Höhen addiert",
       "Nur obere kumulierte Höhe verwendet",
       "Nur untere kumulierte Höhe verwendet"
+     ],
+     "vorlage": {
+      "frage": "Kumulierte Höhen: bei \\(k=[[k1]]\\) \\([[a]]\\), bei \\(k=[[k2]]\\) \\([[b]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[b]]\\)",
+       "\\([[a]]\\)"
+      ]
+     },
+     "rechnung": {
+      "ku": "k1+1",
+      "r": "b-a",
+      "f1": "a+b"
+     },
+     "varianten": [
+      {
+       "k1": "4",
+       "k2": "8",
+       "a": "0{,}60",
+       "b": "0{,}95",
+       "ku": "5",
+       "r": "0{,}35",
+       "f1": "1{,}55"
+      },
+      {
+       "k1": "3",
+       "k2": "7",
+       "a": "0{,}40",
+       "b": "0{,}85",
+       "ku": "4",
+       "r": "0{,}45",
+       "f1": "1{,}25"
+      },
+      {
+       "k1": "5",
+       "k2": "9",
+       "a": "0{,}55",
+       "b": "0{,}90",
+       "ku": "6",
+       "r": "0{,}35",
+       "f1": "1{,}45"
+      },
+      {
+       "k1": "2",
+       "k2": "6",
+       "a": "0{,}25",
+       "b": "0{,}70",
+       "ku": "3",
+       "r": "0{,}45",
+       "f1": "0{,}95"
+      },
+      {
+       "k1": "6",
+       "k2": "10",
+       "a": "0{,}50",
+       "b": "0{,}92",
+       "ku": "7",
+       "r": "0{,}42",
+       "f1": "1{,}42"
+      },
+      {
+       "k1": "4",
+       "k2": "7",
+       "a": "0{,}45",
+       "b": "0{,}80",
+       "ku": "5",
+       "r": "0{,}35",
+       "f1": "1{,}25"
+      }
      ]
     },
     {
@@ -741,6 +2089,45 @@ window.LAUF_DATEN = {
       "Kumulierten unteren Anteil direkt übernommen",
       "Gegenwahrscheinlichkeit addiert statt subtrahiert",
       "Subtraktionsreihenfolge vertauscht"
+     ],
+     "vorlage": {
+      "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Welcher Ausdruck liefert \\(P(X\\geq[[kp]])\\)?",
+      "antworten": [
+       "\\(1-[[h]]\\)",
+       "\\([[h]]\\)",
+       "\\(1+[[h]]\\)",
+       "\\([[h]]-1\\)"
+      ]
+     },
+     "rechnung": {
+      "kp": "k+1"
+     },
+     "varianten": [
+      {
+       "k": "6",
+       "h": "0{,}92",
+       "kp": "7"
+      },
+      {
+       "k": "4",
+       "h": "0{,}75",
+       "kp": "5"
+      },
+      {
+       "k": "8",
+       "h": "0{,}96",
+       "kp": "9"
+      },
+      {
+       "k": "3",
+       "h": "0{,}58",
+       "kp": "4"
+      },
+      {
+       "k": "5",
+       "h": "0{,}81",
+       "kp": "6"
+      }
      ]
     }
    ]
@@ -847,6 +2234,86 @@ window.LAUF_DATEN = {
       "Prüfwert unter 0,30 akzeptiert",
       "Treffergrenze statt Versuchsanzahl gewählt",
       "Kleinsten bestätigten Wert unnötig überschritten"
+     ],
+     "vorlage": {
+      "frage": "Gesucht ist das kleinste \\(n\\) mit \\(P(X\\geq[[k]])\\geq[[s]]\\). Für \\(n=[[n1]]\\) gilt \\([[v1]]\\), für \\(n=[[n2]]\\) gilt \\([[v2]]\\). Welches \\(n\\) passt?",
+      "antworten": [
+       "\\([[n2]]\\)",
+       "\\([[n1]]\\)",
+       "\\([[k]]\\)",
+       "\\([[n3]]\\)"
+      ],
+      "fehler": [
+       "Prüfwert unter [[sf]] akzeptiert",
+       "Treffergrenze statt Versuchsanzahl gewählt",
+       "Kleinsten bestätigten Wert unnötig überschritten"
+      ]
+     },
+     "rechnung": {
+      "n2": "n1+1",
+      "n3": "n1+2"
+     },
+     "varianten": [
+      {
+       "k": "12",
+       "s": "0{,}30",
+       "n1": "20",
+       "v1": "0{,}27",
+       "v2": "0{,}33",
+       "n2": "21",
+       "n3": "22",
+       "sf": "0,30"
+      },
+      {
+       "k": "8",
+       "s": "0{,}50",
+       "n1": "15",
+       "v1": "0{,}46",
+       "v2": "0{,}54",
+       "n2": "16",
+       "n3": "17",
+       "sf": "0,50"
+      },
+      {
+       "k": "5",
+       "s": "0{,}90",
+       "n1": "12",
+       "v1": "0{,}87",
+       "v2": "0{,}92",
+       "n2": "13",
+       "n3": "14",
+       "sf": "0,90"
+      },
+      {
+       "k": "20",
+       "s": "0{,}75",
+       "n1": "34",
+       "v1": "0{,}72",
+       "v2": "0{,}77",
+       "n2": "35",
+       "n3": "36",
+       "sf": "0,75"
+      },
+      {
+       "k": "3",
+       "s": "0{,}95",
+       "n1": "9",
+       "v1": "0{,}93",
+       "v2": "0{,}96",
+       "n2": "10",
+       "n3": "11",
+       "sf": "0,95"
+      },
+      {
+       "k": "15",
+       "s": "0{,}60",
+       "n1": "27",
+       "v1": "0{,}57",
+       "v2": "0{,}63",
+       "n2": "28",
+       "n3": "29",
+       "sf": "0,60"
+      }
      ]
     },
     {
@@ -861,6 +2328,76 @@ window.LAUF_DATEN = {
       "Prüfwert über 0,30 akzeptiert",
       "Schranke als Trefferwahrscheinlichkeit übernommen",
       "Kleinsten bestätigten Wert überschritten"
+     ],
+     "vorlage": {
+      "frage": "Gesucht ist das kleinste \\(p\\) in Hundertstelschritten mit \\(P(X\\leq[[k]])\\leq[[s]]\\). Prüfwerte: \\(p=[[p1]]:[[v1]]\\), \\(p=[[p2]]:[[v2]]\\). Ergebnis?",
+      "antworten": [
+       "\\(p=[[p2]]\\)",
+       "\\(p=[[p1]]\\)",
+       "\\(p=[[s]]\\)",
+       "\\(p=[[p3]]\\)"
+      ],
+      "fehler": [
+       "Prüfwert über [[sf]] akzeptiert",
+       "Schranke als Trefferwahrscheinlichkeit übernommen",
+       "Kleinsten bestätigten Wert überschritten"
+      ]
+     },
+     "rechnung": {
+      "p2": "p1+0.01",
+      "p3": "p1+0.02"
+     },
+     "varianten": [
+      {
+       "k": "10",
+       "s": "0{,}30",
+       "p1": "0{,}40",
+       "v1": "0{,}34",
+       "v2": "0{,}28",
+       "p2": "0{,}41",
+       "p3": "0{,}42",
+       "sf": "0,30"
+      },
+      {
+       "k": "6",
+       "s": "0{,}10",
+       "p1": "0{,}25",
+       "v1": "0{,}12",
+       "v2": "0{,}09",
+       "p2": "0{,}26",
+       "p3": "0{,}27",
+       "sf": "0,10"
+      },
+      {
+       "k": "15",
+       "s": "0{,}20",
+       "p1": "0{,}55",
+       "v1": "0{,}23",
+       "v2": "0{,}18",
+       "p2": "0{,}56",
+       "p3": "0{,}57",
+       "sf": "0,20"
+      },
+      {
+       "k": "4",
+       "s": "0{,}05",
+       "p1": "0{,}31",
+       "v1": "0{,}06",
+       "v2": "0{,}04",
+       "p2": "0{,}32",
+       "p3": "0{,}33",
+       "sf": "0,05"
+      },
+      {
+       "k": "8",
+       "s": "0{,}25",
+       "p1": "0{,}36",
+       "v1": "0{,}27",
+       "v2": "0{,}22",
+       "p2": "0{,}37",
+       "p3": "0{,}38",
+       "sf": "0,25"
+      }
      ]
     },
     {
@@ -875,6 +2412,80 @@ window.LAUF_DATEN = {
       "Prüfwert unter 0,80 akzeptiert",
       "Wahrscheinlichkeitsschranke als Trefferzahl gewählt",
       "Größten zulässigen Wert unterschritten"
+     ],
+     "vorlage": {
+      "frage": "Gesucht ist das größte \\(k\\) mit \\(P(X\\geq k)\\geq[[s]]\\). Prüfwerte: \\(k=[[k1]]:[[v1]]\\), \\(k=[[k2]]:[[v2]]\\). Ergebnis?",
+      "antworten": [
+       "\\(k=[[k1]]\\)",
+       "\\(k=[[k2]]\\)",
+       "\\(k=[[s]]\\)",
+       "\\(k=[[k0]]\\)"
+      ],
+      "fehler": [
+       "Prüfwert unter [[sf]] akzeptiert",
+       "Wahrscheinlichkeitsschranke als Trefferzahl gewählt",
+       "Größten zulässigen Wert unterschritten"
+      ]
+     },
+     "rechnung": {
+      "k2": "k1+1",
+      "k0": "k1-1"
+     },
+     "varianten": [
+      {
+       "s": "0{,}80",
+       "k1": "4",
+       "v1": "0{,}84",
+       "v2": "0{,}76",
+       "k2": "5",
+       "k0": "3",
+       "sf": "0,80"
+      },
+      {
+       "s": "0{,}90",
+       "k1": "7",
+       "v1": "0{,}93",
+       "v2": "0{,}88",
+       "k2": "8",
+       "k0": "6",
+       "sf": "0,90"
+      },
+      {
+       "s": "0{,}75",
+       "k1": "12",
+       "v1": "0{,}78",
+       "v2": "0{,}71",
+       "k2": "13",
+       "k0": "11",
+       "sf": "0,75"
+      },
+      {
+       "s": "0{,}95",
+       "k1": "3",
+       "v1": "0{,}97",
+       "v2": "0{,}92",
+       "k2": "4",
+       "k0": "2",
+       "sf": "0,95"
+      },
+      {
+       "s": "0{,}60",
+       "k1": "9",
+       "v1": "0{,}65",
+       "v2": "0{,}55",
+       "k2": "10",
+       "k0": "8",
+       "sf": "0,60"
+      },
+      {
+       "s": "0{,}85",
+       "k1": "6",
+       "v1": "0{,}88",
+       "v2": "0{,}82",
+       "k2": "7",
+       "k0": "5",
+       "sf": "0,85"
+      }
      ]
     },
     {
@@ -889,6 +2500,86 @@ window.LAUF_DATEN = {
       "Prüfwert unter 0,70 akzeptiert",
       "Treffergrenze statt Versuchsanzahl gewählt",
       "Größten zulässigen Wert unnötig unterschritten"
+     ],
+     "vorlage": {
+      "frage": "Gesucht ist das größte \\(n\\) mit \\(P(X\\leq[[k]])\\geq[[s]]\\). Prüfwerte: \\(n=[[n1]]:[[v1]]\\), \\(n=[[n2]]:[[v2]]\\). Ergebnis?",
+      "antworten": [
+       "\\(n=[[n1]]\\)",
+       "\\(n=[[n2]]\\)",
+       "\\(n=[[k]]\\)",
+       "\\(n=[[n0]]\\)"
+      ],
+      "fehler": [
+       "Prüfwert unter [[sf]] akzeptiert",
+       "Treffergrenze statt Versuchsanzahl gewählt",
+       "Größten zulässigen Wert unnötig unterschritten"
+      ]
+     },
+     "rechnung": {
+      "n2": "n1+1",
+      "n0": "n1-1"
+     },
+     "varianten": [
+      {
+       "k": "5",
+       "s": "0{,}70",
+       "n1": "9",
+       "v1": "0{,}74",
+       "v2": "0{,}68",
+       "n2": "10",
+       "n0": "8",
+       "sf": "0,70"
+      },
+      {
+       "k": "3",
+       "s": "0{,}80",
+       "n1": "7",
+       "v1": "0{,}83",
+       "v2": "0{,}78",
+       "n2": "8",
+       "n0": "6",
+       "sf": "0,80"
+      },
+      {
+       "k": "8",
+       "s": "0{,}90",
+       "n1": "14",
+       "v1": "0{,}92",
+       "v2": "0{,}89",
+       "n2": "15",
+       "n0": "13",
+       "sf": "0,90"
+      },
+      {
+       "k": "10",
+       "s": "0{,}60",
+       "n1": "22",
+       "v1": "0{,}63",
+       "v2": "0{,}58",
+       "n2": "23",
+       "n0": "21",
+       "sf": "0,60"
+      },
+      {
+       "k": "4",
+       "s": "0{,}75",
+       "n1": "11",
+       "v1": "0{,}77",
+       "v2": "0{,}73",
+       "n2": "12",
+       "n0": "10",
+       "sf": "0,75"
+      },
+      {
+       "k": "6",
+       "s": "0{,}85",
+       "n1": "10",
+       "v1": "0{,}87",
+       "v2": "0{,}82",
+       "n2": "11",
+       "n0": "9",
+       "sf": "0,85"
+      }
      ]
     }
    ]
@@ -939,6 +2630,87 @@ window.LAUF_DATEN = {
       "Versuchsanzahl unverändert übernommen",
       "Trefferwahrscheinlichkeit statt Erwartungswert gewählt",
       "Durch \\(p\\) geteilt statt mit \\(p\\) multipliziert"
+     ],
+     "vorlage": {
+      "frage": "Für \\(X\\sim B([[n]];[[p]])\\): Wie groß ist \\(\\mu\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "n*p",
+      "f1": "n",
+      "f2": "p",
+      "f3": "n/p"
+     },
+     "varianten": [
+      {
+       "n": "4",
+       "p": "0{,}5",
+       "r": "2",
+       "f1": "4",
+       "f2": "0{,}5",
+       "f3": "8"
+      },
+      {
+       "n": "10",
+       "p": "0{,}2",
+       "r": "2",
+       "f1": "10",
+       "f2": "0{,}2",
+       "f3": "50"
+      },
+      {
+       "n": "20",
+       "p": "0{,}5",
+       "r": "10",
+       "f1": "20",
+       "f2": "0{,}5",
+       "f3": "40"
+      },
+      {
+       "n": "20",
+       "p": "0{,}25",
+       "r": "5",
+       "f1": "20",
+       "f2": "0{,}25",
+       "f3": "80"
+      },
+      {
+       "n": "30",
+       "p": "0{,}1",
+       "r": "3",
+       "f1": "30",
+       "f2": "0{,}1",
+       "f3": "300"
+      },
+      {
+       "n": "50",
+       "p": "0{,}2",
+       "r": "10",
+       "f1": "50",
+       "f2": "0{,}2",
+       "f3": "250"
+      },
+      {
+       "n": "40",
+       "p": "0{,}25",
+       "r": "10",
+       "f1": "40",
+       "f2": "0{,}25",
+       "f3": "160"
+      },
+      {
+       "n": "10",
+       "p": "0{,}4",
+       "r": "4",
+       "f1": "10",
+       "f2": "0{,}4",
+       "f3": "25"
+      }
      ]
     },
     {
@@ -953,6 +2725,87 @@ window.LAUF_DATEN = {
       "Varianz statt Standardabweichung gewählt",
       "Erwartungswert statt Standardabweichung gewählt",
       "Faktor \\(1-p\\) vergessen"
+     ],
+     "vorlage": {
+      "frage": "Für \\(X\\sim B([[n]];[[p]])\\): Wie groß ist \\(\\sigma\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "sqrt(n*p*(1-p))",
+      "f1": "n*p*(1-p)",
+      "f2": "n*p",
+      "f3": "sqrt(n*p)"
+     },
+     "varianten": [
+      {
+       "n": "25",
+       "p": "0{,}2",
+       "r": "2",
+       "f1": "4",
+       "f2": "5",
+       "f3": "\\sqrt{5}"
+      },
+      {
+       "n": "100",
+       "p": "0{,}5",
+       "r": "5",
+       "f1": "25",
+       "f2": "50",
+       "f3": "\\sqrt{50}"
+      },
+      {
+       "n": "100",
+       "p": "0{,}2",
+       "r": "4",
+       "f1": "16",
+       "f2": "20",
+       "f3": "\\sqrt{20}"
+      },
+      {
+       "n": "100",
+       "p": "0{,}1",
+       "r": "3",
+       "f1": "9",
+       "f2": "10",
+       "f3": "\\sqrt{10}"
+      },
+      {
+       "n": "16",
+       "p": "0{,}5",
+       "r": "2",
+       "f1": "4",
+       "f2": "8",
+       "f3": "\\sqrt{8}"
+      },
+      {
+       "n": "36",
+       "p": "0{,}5",
+       "r": "3",
+       "f1": "9",
+       "f2": "18",
+       "f3": "\\sqrt{18}"
+      },
+      {
+       "n": "48",
+       "p": "0{,}25",
+       "r": "3",
+       "f1": "9",
+       "f2": "12",
+       "f3": "\\sqrt{12}"
+      },
+      {
+       "n": "64",
+       "p": "0{,}5",
+       "r": "4",
+       "f1": "16",
+       "f2": "32",
+       "f3": "\\sqrt{32}"
+      }
      ]
     },
     {
@@ -981,6 +2834,87 @@ window.LAUF_DATEN = {
       "Erwartungswert als Wahrscheinlichkeit verwendet",
       "Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit gewählt",
       "Kehrwert von \\(n\\) statt \\(\\mu/n\\) gebildet"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(n=[[n]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(p\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "mu/n",
+      "f1": "mu",
+      "f2": "1-mu/n",
+      "f3": "1/n"
+     },
+     "varianten": [
+      {
+       "n": "25",
+       "mu": "5",
+       "r": "0{,}2",
+       "f1": "5",
+       "f2": "0{,}8",
+       "f3": "0{,}04"
+      },
+      {
+       "n": "10",
+       "mu": "2",
+       "r": "0{,}2",
+       "f1": "2",
+       "f2": "0{,}8",
+       "f3": "0{,}1"
+      },
+      {
+       "n": "20",
+       "mu": "5",
+       "r": "0{,}25",
+       "f1": "5",
+       "f2": "0{,}75",
+       "f3": "0{,}05"
+      },
+      {
+       "n": "50",
+       "mu": "10",
+       "r": "0{,}2",
+       "f1": "10",
+       "f2": "0{,}8",
+       "f3": "0{,}02"
+      },
+      {
+       "n": "10",
+       "mu": "4",
+       "r": "0{,}4",
+       "f1": "4",
+       "f2": "0{,}6",
+       "f3": "0{,}1"
+      },
+      {
+       "n": "20",
+       "mu": "4",
+       "r": "0{,}2",
+       "f1": "4",
+       "f2": "0{,}8",
+       "f3": "0{,}05"
+      },
+      {
+       "n": "10",
+       "mu": "3",
+       "r": "0{,}3",
+       "f1": "3",
+       "f2": "0{,}7",
+       "f3": "0{,}1"
+      },
+      {
+       "n": "40",
+       "mu": "10",
+       "r": "0{,}25",
+       "f1": "10",
+       "f2": "0{,}75",
+       "f3": "0{,}025"
+      }
      ]
     },
     {
@@ -995,6 +2929,87 @@ window.LAUF_DATEN = {
       "Varianz statt Standardabweichung gewählt",
       "Erwartungswert gewählt",
       "Faktor \\(1-p\\) vergessen"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(n=[[n]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(\\sigma\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "sqrt(mu*(1-mu/n))",
+      "f1": "mu*(1-mu/n)",
+      "f2": "mu",
+      "f3": "sqrt(mu)"
+     },
+     "varianten": [
+      {
+       "n": "9",
+       "mu": "3",
+       "r": "\\sqrt{2}",
+       "f1": "2",
+       "f2": "3",
+       "f3": "\\sqrt{3}"
+      },
+      {
+       "n": "25",
+       "mu": "5",
+       "r": "2",
+       "f1": "4",
+       "f2": "5",
+       "f3": "\\sqrt{5}"
+      },
+      {
+       "n": "16",
+       "mu": "4",
+       "r": "\\sqrt{3}",
+       "f1": "3",
+       "f2": "4",
+       "f3": "2"
+      },
+      {
+       "n": "20",
+       "mu": "10",
+       "r": "\\sqrt{5}",
+       "f1": "5",
+       "f2": "10",
+       "f3": "\\sqrt{10}"
+      },
+      {
+       "n": "18",
+       "mu": "6",
+       "r": "2",
+       "f1": "4",
+       "f2": "6",
+       "f3": "\\sqrt{6}"
+      },
+      {
+       "n": "12",
+       "mu": "6",
+       "r": "\\sqrt{3}",
+       "f1": "3",
+       "f2": "6",
+       "f3": "\\sqrt{6}"
+      },
+      {
+       "n": "36",
+       "mu": "6",
+       "r": "\\sqrt{5}",
+       "f1": "5",
+       "f2": "6",
+       "f3": "\\sqrt{6}"
+      },
+      {
+       "n": "100",
+       "mu": "10",
+       "r": "3",
+       "f1": "9",
+       "f2": "10",
+       "f3": "\\sqrt{10}"
+      }
      ]
     },
     {
@@ -1023,6 +3038,87 @@ window.LAUF_DATEN = {
       "\\(\\mu p\\) statt \\(\\mu/p\\) berechnet",
       "Erwartungswert übernommen",
       "\\(\\mu(1-p)\\) statt \\(\\mu/p\\) berechnet"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(n\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "mu/p",
+      "f1": "mu*p",
+      "f2": "mu",
+      "f3": "mu*(1-p)"
+     },
+     "varianten": [
+      {
+       "p": "0{,}2",
+       "mu": "5",
+       "r": "25",
+       "f1": "1",
+       "f2": "5",
+       "f3": "4"
+      },
+      {
+       "p": "0{,}25",
+       "mu": "5",
+       "r": "20",
+       "f1": "1{,}25",
+       "f2": "5",
+       "f3": "3{,}75"
+      },
+      {
+       "p": "0{,}1",
+       "mu": "3",
+       "r": "30",
+       "f1": "0{,}3",
+       "f2": "3",
+       "f3": "2{,}7"
+      },
+      {
+       "p": "0{,}2",
+       "mu": "10",
+       "r": "50",
+       "f1": "2",
+       "f2": "10",
+       "f3": "8"
+      },
+      {
+       "p": "0{,}4",
+       "mu": "8",
+       "r": "20",
+       "f1": "3{,}2",
+       "f2": "8",
+       "f3": "4{,}8"
+      },
+      {
+       "p": "0{,}25",
+       "mu": "8",
+       "r": "32",
+       "f1": "2",
+       "f2": "8",
+       "f3": "6"
+      },
+      {
+       "p": "0{,}2",
+       "mu": "4",
+       "r": "20",
+       "f1": "0{,}8",
+       "f2": "4",
+       "f3": "3{,}2"
+      },
+      {
+       "p": "0{,}1",
+       "mu": "5",
+       "r": "50",
+       "f1": "0{,}5",
+       "f2": "5",
+       "f3": "4{,}5"
+      }
      ]
     },
     {
@@ -1037,6 +3133,87 @@ window.LAUF_DATEN = {
       "Varianz statt Standardabweichung gewählt",
       "Erwartungswert gewählt",
       "Faktor \\(1-p\\) vergessen"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(\\sigma\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "sqrt(mu*(1-p))",
+      "f1": "mu*(1-p)",
+      "f2": "mu",
+      "f3": "sqrt(mu)"
+     },
+     "varianten": [
+      {
+       "p": "0{,}5",
+       "mu": "8",
+       "r": "2",
+       "f1": "4",
+       "f2": "8",
+       "f3": "\\sqrt{8}"
+      },
+      {
+       "p": "0{,}2",
+       "mu": "5",
+       "r": "2",
+       "f1": "4",
+       "f2": "5",
+       "f3": "\\sqrt{5}"
+      },
+      {
+       "p": "0{,}5",
+       "mu": "18",
+       "r": "3",
+       "f1": "9",
+       "f2": "18",
+       "f3": "\\sqrt{18}"
+      },
+      {
+       "p": "0{,}1",
+       "mu": "10",
+       "r": "3",
+       "f1": "9",
+       "f2": "10",
+       "f3": "\\sqrt{10}"
+      },
+      {
+       "p": "0{,}2",
+       "mu": "20",
+       "r": "4",
+       "f1": "16",
+       "f2": "20",
+       "f3": "\\sqrt{20}"
+      },
+      {
+       "p": "0{,}5",
+       "mu": "32",
+       "r": "4",
+       "f1": "16",
+       "f2": "32",
+       "f3": "\\sqrt{32}"
+      },
+      {
+       "p": "0{,}25",
+       "mu": "12",
+       "r": "3",
+       "f1": "9",
+       "f2": "12",
+       "f3": "\\sqrt{12}"
+      },
+      {
+       "p": "0{,}75",
+       "mu": "36",
+       "r": "3",
+       "f1": "9",
+       "f2": "36",
+       "f3": "6"
+      }
      ]
     }
    ]
@@ -1087,6 +3264,71 @@ window.LAUF_DATEN = {
       "\\(\\sigma^2/\\mu\\) als \\(p\\) statt als \\(1-p\\) verwendet",
       "\\(\\sigma/\\mu\\) statt \\(1-\\sigma^2/\\mu\\) berechnet",
       "Varianz als Wahrscheinlichkeit verwendet"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(\\mu=[[mu]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(p\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "1-sigma**2/mu",
+      "f1": "sigma**2/mu",
+      "f2": "sigma/mu",
+      "f3": "sigma**2"
+     },
+     "varianten": [
+      {
+       "mu": "5",
+       "sigma": "2",
+       "r": "0{,}2",
+       "f1": "0{,}8",
+       "f2": "0{,}4",
+       "f3": "4"
+      },
+      {
+       "mu": "10",
+       "sigma": "3",
+       "r": "0{,}1",
+       "f1": "0{,}9",
+       "f2": "0{,}3",
+       "f3": "9"
+      },
+      {
+       "mu": "20",
+       "sigma": "2",
+       "r": "0{,}8",
+       "f1": "0{,}2",
+       "f2": "0{,}1",
+       "f3": "4"
+      },
+      {
+       "mu": "40",
+       "sigma": "6",
+       "r": "0{,}1",
+       "f1": "0{,}9",
+       "f2": "0{,}15",
+       "f3": "36"
+      },
+      {
+       "mu": "80",
+       "sigma": "8",
+       "r": "0{,}2",
+       "f1": "0{,}8",
+       "f2": "0{,}1",
+       "f3": "64"
+      },
+      {
+       "mu": "80",
+       "sigma": "4",
+       "r": "0{,}8",
+       "f1": "0{,}2",
+       "f2": "0{,}05",
+       "f3": "16"
+      }
      ]
     },
     {
@@ -1101,6 +3343,71 @@ window.LAUF_DATEN = {
       "Erwartungswert übernommen",
       "Mit \\(\\sigma\\) multipliziert statt durch \\(p\\) geteilt",
       "Varianz als Versuchsanzahl verwendet"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(\\mu=[[mu]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "mu/(1-sigma**2/mu)",
+      "f1": "mu",
+      "f2": "mu*sigma",
+      "f3": "sigma**2"
+     },
+     "varianten": [
+      {
+       "mu": "5",
+       "sigma": "2",
+       "r": "25",
+       "f1": "5",
+       "f2": "10",
+       "f3": "4"
+      },
+      {
+       "mu": "10",
+       "sigma": "3",
+       "r": "100",
+       "f1": "10",
+       "f2": "30",
+       "f3": "9"
+      },
+      {
+       "mu": "20",
+       "sigma": "2",
+       "r": "25",
+       "f1": "20",
+       "f2": "40",
+       "f3": "4"
+      },
+      {
+       "mu": "40",
+       "sigma": "6",
+       "r": "400",
+       "f1": "40",
+       "f2": "240",
+       "f3": "36"
+      },
+      {
+       "mu": "80",
+       "sigma": "8",
+       "r": "400",
+       "f1": "80",
+       "f2": "640",
+       "f3": "64"
+      },
+      {
+       "mu": "80",
+       "sigma": "4",
+       "r": "100",
+       "f1": "80",
+       "f2": "320",
+       "f3": "16"
+      }
      ]
     },
     {
@@ -1129,6 +3436,71 @@ window.LAUF_DATEN = {
       "Erwartungswert übernommen",
       "Varianz als Versuchsanzahl verwendet",
       "Mit \\(1/p\\) doppelt multipliziert"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(\\mu=[[mu]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "mu/(1-sigma**2/mu)",
+      "f1": "mu",
+      "f2": "sigma**2",
+      "f3": "mu/(1-sigma**2/mu)**2"
+     },
+     "varianten": [
+      {
+       "mu": "8",
+       "sigma": "2",
+       "r": "16",
+       "f1": "8",
+       "f2": "4",
+       "f3": "32"
+      },
+      {
+       "mu": "18",
+       "sigma": "3",
+       "r": "36",
+       "f1": "18",
+       "f2": "9",
+       "f3": "72"
+      },
+      {
+       "mu": "32",
+       "sigma": "4",
+       "r": "64",
+       "f1": "32",
+       "f2": "16",
+       "f3": "128"
+      },
+      {
+       "mu": "50",
+       "sigma": "5",
+       "r": "100",
+       "f1": "50",
+       "f2": "25",
+       "f3": "200"
+      },
+      {
+       "mu": "2",
+       "sigma": "1",
+       "r": "4",
+       "f1": "2",
+       "f2": "1",
+       "f3": "8"
+      },
+      {
+       "mu": "5",
+       "sigma": "2",
+       "r": "25",
+       "f1": "5",
+       "f2": "4",
+       "f3": "125"
+      }
      ]
     },
     {
@@ -1143,6 +3515,71 @@ window.LAUF_DATEN = {
       "Nur durch \\(p\\) geteilt",
       "Standardabweichung als Versuchsanzahl übernommen",
       "\\(p(1-p)\\) statt Quotient berechnet"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "sigma**2/(p*(1-p))",
+      "f1": "sigma**2/p",
+      "f2": "sigma",
+      "f3": "p*(1-p)"
+     },
+     "varianten": [
+      {
+       "p": "0{,}5",
+       "sigma": "1",
+       "r": "4",
+       "f1": "2",
+       "f2": "1",
+       "f3": "0{,}25"
+      },
+      {
+       "p": "0{,}5",
+       "sigma": "2",
+       "r": "16",
+       "f1": "8",
+       "f2": "2",
+       "f3": "0{,}25"
+      },
+      {
+       "p": "0{,}5",
+       "sigma": "3",
+       "r": "36",
+       "f1": "18",
+       "f2": "3",
+       "f3": "0{,}25"
+      },
+      {
+       "p": "0{,}2",
+       "sigma": "2",
+       "r": "25",
+       "f1": "20",
+       "f2": "2",
+       "f3": "0{,}16"
+      },
+      {
+       "p": "0{,}1",
+       "sigma": "3",
+       "r": "100",
+       "f1": "90",
+       "f2": "3",
+       "f3": "0{,}09"
+      },
+      {
+       "p": "0{,}2",
+       "sigma": "4",
+       "r": "100",
+       "f1": "80",
+       "f2": "4",
+       "f3": "0{,}16"
+      }
      ]
     },
     {
@@ -1157,6 +3594,79 @@ window.LAUF_DATEN = {
       "Versuchsanzahl übernommen",
       "Varianz statt Erwartungswert gewählt",
       "Standardabweichung übernommen"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(\\mu\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "sigma**2/(1-p)",
+      "f1": "sigma**2/(p*(1-p))",
+      "f2": "sigma**2",
+      "f3": "sigma"
+     },
+     "varianten": [
+      {
+       "p": "0{,}5",
+       "sigma": "2",
+       "r": "8",
+       "f1": "16",
+       "f2": "4",
+       "f3": "2"
+      },
+      {
+       "p": "0{,}5",
+       "sigma": "3",
+       "r": "18",
+       "f1": "36",
+       "f2": "9",
+       "f3": "3"
+      },
+      {
+       "p": "0{,}2",
+       "sigma": "2",
+       "r": "5",
+       "f1": "25",
+       "f2": "4",
+       "f3": "2"
+      },
+      {
+       "p": "0{,}1",
+       "sigma": "3",
+       "r": "10",
+       "f1": "100",
+       "f2": "9",
+       "f3": "3"
+      },
+      {
+       "p": "0{,}2",
+       "sigma": "4",
+       "r": "20",
+       "f1": "100",
+       "f2": "16",
+       "f3": "4"
+      },
+      {
+       "p": "0{,}5",
+       "sigma": "4",
+       "r": "32",
+       "f1": "64",
+       "f2": "16",
+       "f3": "4"
+      },
+      {
+       "p": "0{,}8",
+       "sigma": "2",
+       "r": "20",
+       "f1": "25",
+       "f2": "4",
+       "f3": "2"
+      }
      ]
     },
     {
@@ -1171,6 +3681,79 @@ window.LAUF_DATEN = {
       "Durch \\(p\\) geteilt, aber \\(1-p\\) vergessen",
       "Späteren Erwartungswert statt \\(n\\) gewählt",
       "Varianz als Versuchsanzahl übernommen"
+     ],
+     "vorlage": {
+      "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\sigma=[[sigma]]\\). Wie groß ist \\(n\\)?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[f2]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "sigma**2/(p*(1-p))",
+      "f1": "sigma**2/p",
+      "f2": "sigma**2/(1-p)",
+      "f3": "sigma**2"
+     },
+     "varianten": [
+      {
+       "p": "0{,}2",
+       "sigma": "2",
+       "r": "25",
+       "f1": "20",
+       "f2": "5",
+       "f3": "4"
+      },
+      {
+       "p": "0{,}1",
+       "sigma": "3",
+       "r": "100",
+       "f1": "90",
+       "f2": "10",
+       "f3": "9"
+      },
+      {
+       "p": "0{,}2",
+       "sigma": "4",
+       "r": "100",
+       "f1": "80",
+       "f2": "20",
+       "f3": "16"
+      },
+      {
+       "p": "0{,}8",
+       "sigma": "2",
+       "r": "25",
+       "f1": "5",
+       "f2": "20",
+       "f3": "4"
+      },
+      {
+       "p": "0{,}25",
+       "sigma": "3",
+       "r": "48",
+       "f1": "36",
+       "f2": "12",
+       "f3": "9"
+      },
+      {
+       "p": "0{,}9",
+       "sigma": "3",
+       "r": "100",
+       "f1": "10",
+       "f2": "90",
+       "f3": "9"
+      },
+      {
+       "p": "0{,}75",
+       "sigma": "3",
+       "r": "48",
+       "f1": "12",
+       "f2": "36",
+       "f3": "9"
+      }
      ]
     },
     {
@@ -1207,6 +3790,76 @@ window.LAUF_DATEN = {
       "Grenzen bereits nach außen gerundet",
       "Abweichung 2 als untere Grenze verwendet",
       "Nur die obere Hälfte der Umgebung betrachtet"
+     ],
+     "vorlage": {
+      "frage": "Es ist \\(\\mu=[[mu]]\\). Welche reelle absolute Umgebung beschreibt „Abweichung höchstens [[d]]“?",
+      "antworten": [
+       "\\([[a]]\\leq X\\leq[[b]]\\)",
+       "\\([[fa]]\\leq X\\leq[[fb]]\\)",
+       "\\([[d]]\\leq X\\leq[[mu]]\\)",
+       "\\([[mu]]\\leq X\\leq[[b]]\\)"
+      ],
+      "fehler": [
+       "Grenzen bereits nach außen gerundet",
+       "Abweichung [[d]] als untere Grenze verwendet",
+       "Nur die obere Hälfte der Umgebung betrachtet"
+      ]
+     },
+     "rechnung": {
+      "a": "mu-d",
+      "b": "mu+d",
+      "fa": "floor(mu-d)",
+      "fb": "ceil(mu+d)"
+     },
+     "varianten": [
+      {
+       "mu": "7{,}5",
+       "d": "2",
+       "a": "5{,}5",
+       "b": "9{,}5",
+       "fa": "5",
+       "fb": "10"
+      },
+      {
+       "mu": "12{,}5",
+       "d": "3",
+       "a": "9{,}5",
+       "b": "15{,}5",
+       "fa": "9",
+       "fb": "16"
+      },
+      {
+       "mu": "4{,}5",
+       "d": "2",
+       "a": "2{,}5",
+       "b": "6{,}5",
+       "fa": "2",
+       "fb": "7"
+      },
+      {
+       "mu": "10{,}5",
+       "d": "4",
+       "a": "6{,}5",
+       "b": "14{,}5",
+       "fa": "6",
+       "fb": "15"
+      },
+      {
+       "mu": "8{,}5",
+       "d": "3",
+       "a": "5{,}5",
+       "b": "11{,}5",
+       "fa": "5",
+       "fb": "12"
+      },
+      {
+       "mu": "15{,}5",
+       "d": "2",
+       "a": "13{,}5",
+       "b": "17{,}5",
+       "fa": "13",
+       "fb": "18"
+      }
      ]
     },
     {
@@ -1221,6 +3874,71 @@ window.LAUF_DATEN = {
       "Beide reellen Grenzen nach außen gerundet",
       "Obere Grenze nach außen gerundet",
       "Untere Grenze nach außen gerundet"
+     ],
+     "vorlage": {
+      "frage": "Es ist \\(\\mu=[[mu]]\\). Welche ganzzahlige Umgebung gehört zur absoluten Abweichung höchstens \\([[d]]\\)?",
+      "antworten": [
+       "\\([[a]]\\leq X\\leq[[b]]\\)",
+       "\\([[am]]\\leq X\\leq[[bp]]\\)",
+       "\\([[a]]\\leq X\\leq[[bp]]\\)",
+       "\\([[am]]\\leq X\\leq[[b]]\\)"
+      ]
+     },
+     "rechnung": {
+      "a": "ceil(mu-d)",
+      "b": "floor(mu+d)",
+      "am": "ceil(mu-d)-1",
+      "bp": "floor(mu+d)+1"
+     },
+     "varianten": [
+      {
+       "mu": "8{,}2",
+       "d": "1{,}5",
+       "a": "7",
+       "b": "9",
+       "am": "6",
+       "bp": "10"
+      },
+      {
+       "mu": "12{,}4",
+       "d": "2{,}5",
+       "a": "10",
+       "b": "14",
+       "am": "9",
+       "bp": "15"
+      },
+      {
+       "mu": "5{,}6",
+       "d": "1{,}5",
+       "a": "5",
+       "b": "7",
+       "am": "4",
+       "bp": "8"
+      },
+      {
+       "mu": "20{,}3",
+       "d": "2{,}5",
+       "a": "18",
+       "b": "22",
+       "am": "17",
+       "bp": "23"
+      },
+      {
+       "mu": "9{,}7",
+       "d": "2{,}5",
+       "a": "8",
+       "b": "12",
+       "am": "7",
+       "bp": "13"
+      },
+      {
+       "mu": "14{,}6",
+       "d": "3{,}5",
+       "a": "12",
+       "b": "18",
+       "am": "11",
+       "bp": "19"
+      }
      ]
     },
     {
@@ -1235,6 +3953,64 @@ window.LAUF_DATEN = {
       "Prozentsatz ohne Multiplikation mit \\(\\mu\\) übernommen",
       "Erwartungswert statt Anteil gewählt",
       "Prozentangabe ohne Division durch 100 multipliziert"
+     ],
+     "vorlage": {
+      "frage": "Es ist \\(\\mu=[[mu]]\\). Wie groß ist der Radius einer relativen \\([[pr]]\\,\\%\\)-Umgebung?",
+      "antworten": [
+       "\\([[r]]\\)",
+       "\\([[f1]]\\)",
+       "\\([[mu]]\\)",
+       "\\([[f3]]\\)"
+      ]
+     },
+     "rechnung": {
+      "r": "mu*pr/100",
+      "f1": "pr/100",
+      "f3": "mu*pr"
+     },
+     "varianten": [
+      {
+       "mu": "7{,}5",
+       "pr": "10",
+       "r": "0{,}75",
+       "f1": "0{,}10",
+       "f3": "75"
+      },
+      {
+       "mu": "12",
+       "pr": "20",
+       "r": "2{,}4",
+       "f1": "0{,}20",
+       "f3": "240"
+      },
+      {
+       "mu": "40",
+       "pr": "5",
+       "r": "2",
+       "f1": "0{,}05",
+       "f3": "200"
+      },
+      {
+       "mu": "8",
+       "pr": "25",
+       "r": "2",
+       "f1": "0{,}25",
+       "f3": "200"
+      },
+      {
+       "mu": "15",
+       "pr": "10",
+       "r": "1{,}5",
+       "f1": "0{,}10",
+       "f3": "150"
+      },
+      {
+       "mu": "30",
+       "pr": "20",
+       "r": "6",
+       "f1": "0{,}20",
+       "f3": "600"
+      }
      ]
     },
     {
@@ -1249,6 +4025,90 @@ window.LAUF_DATEN = {
       "Reelle Grenzen 6,75 und 8,25 nach außen gerundet",
       "Obere Grenze nach außen gerundet",
       "Untere Grenze nach außen gerundet"
+     ],
+     "vorlage": {
+      "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen bei \\(\\mu=[[mu]]\\) und höchstens \\([[pr]]\\,\\%\\) Abweichung?",
+      "antworten": [
+       "\\([[a]]\\leq X\\leq[[b]]\\)",
+       "\\([[am]]\\leq X\\leq[[bp]]\\)",
+       "\\([[a]]\\leq X\\leq[[bp]]\\)",
+       "\\([[am]]\\leq X\\leq[[b]]\\)"
+      ],
+      "fehler": [
+       "Reelle Grenzen [[ra]] und [[rb]] nach außen gerundet",
+       "Obere Grenze nach außen gerundet",
+       "Untere Grenze nach außen gerundet"
+      ]
+     },
+     "rechnung": {
+      "a": "ceil(mu*(1-pr/100))",
+      "b": "floor(mu*(1+pr/100))",
+      "am": "ceil(mu*(1-pr/100))-1",
+      "bp": "floor(mu*(1+pr/100))+1",
+      "ra": "mu*(1-pr/100)",
+      "rb": "mu*(1+pr/100)"
+     },
+     "varianten": [
+      {
+       "mu": "7{,}5",
+       "pr": "10",
+       "a": "7",
+       "b": "8",
+       "am": "6",
+       "bp": "9",
+       "ra": "6,75",
+       "rb": "8,25"
+      },
+      {
+       "mu": "12",
+       "pr": "20",
+       "a": "10",
+       "b": "14",
+       "am": "9",
+       "bp": "15",
+       "ra": "9,6",
+       "rb": "14,4"
+      },
+      {
+       "mu": "15",
+       "pr": "10",
+       "a": "14",
+       "b": "16",
+       "am": "13",
+       "bp": "17",
+       "ra": "13,5",
+       "rb": "16,5"
+      },
+      {
+       "mu": "22",
+       "pr": "10",
+       "a": "20",
+       "b": "24",
+       "am": "19",
+       "bp": "25",
+       "ra": "19,8",
+       "rb": "24,2"
+      },
+      {
+       "mu": "8",
+       "pr": "20",
+       "a": "7",
+       "b": "9",
+       "am": "6",
+       "bp": "10",
+       "ra": "6,4",
+       "rb": "9,6"
+      },
+      {
+       "mu": "25",
+       "pr": "10",
+       "a": "23",
+       "b": "27",
+       "am": "22",
+       "bp": "28",
+       "ra": "22,5",
+       "rb": "27,5"
+      }
      ]
     },
     {
@@ -1277,6 +4137,92 @@ window.LAUF_DATEN = {
       "Nur eine Standardabweichung verwendet",
       "Drei statt zwei Standardabweichungen verwendet",
       "Faktoren und Kennzahlen als Grenzen verwendet"
+     ],
+     "vorlage": {
+      "frage": "Es ist \\(\\mu=[[mu]]\\) und \\(\\sigma=[[sigma]]\\). Welche Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+      "antworten": [
+       "\\([[a]]\\leq X\\leq[[b]]\\)",
+       "\\([[a1]]\\leq X\\leq[[b1]]\\)",
+       "\\([[a3]]\\leq X\\leq[[b3]]\\)",
+       "\\(2\\leq X\\leq[[m2]]\\)"
+      ]
+     },
+     "rechnung": {
+      "a": "mu-2*sigma",
+      "b": "mu+2*sigma",
+      "a1": "mu-sigma",
+      "b1": "mu+sigma",
+      "a3": "mu-3*sigma",
+      "b3": "mu+3*sigma",
+      "m2": "2*mu"
+     },
+     "varianten": [
+      {
+       "mu": "10",
+       "sigma": "2",
+       "a": "6",
+       "b": "14",
+       "a1": "8",
+       "b1": "12",
+       "a3": "4",
+       "b3": "16",
+       "m2": "20"
+      },
+      {
+       "mu": "20",
+       "sigma": "3",
+       "a": "14",
+       "b": "26",
+       "a1": "17",
+       "b1": "23",
+       "a3": "11",
+       "b3": "29",
+       "m2": "40"
+      },
+      {
+       "mu": "15",
+       "sigma": "4",
+       "a": "7",
+       "b": "23",
+       "a1": "11",
+       "b1": "19",
+       "a3": "3",
+       "b3": "27",
+       "m2": "30"
+      },
+      {
+       "mu": "30",
+       "sigma": "5",
+       "a": "20",
+       "b": "40",
+       "a1": "25",
+       "b1": "35",
+       "a3": "15",
+       "b3": "45",
+       "m2": "60"
+      },
+      {
+       "mu": "12",
+       "sigma": "3",
+       "a": "6",
+       "b": "18",
+       "a1": "9",
+       "b1": "15",
+       "a3": "3",
+       "b3": "21",
+       "m2": "24"
+      },
+      {
+       "mu": "25",
+       "sigma": "4",
+       "a": "17",
+       "b": "33",
+       "a1": "21",
+       "b1": "29",
+       "a3": "13",
+       "b3": "37",
+       "m2": "50"
+      }
      ]
     },
     {
@@ -1291,6 +4237,71 @@ window.LAUF_DATEN = {
       "Beide Grenzen nach außen gerundet",
       "Obere Grenze nach außen gerundet",
       "Untere Grenze nach außen gerundet"
+     ],
+     "vorlage": {
+      "frage": "Für ganzzahliges \\(X\\): Welche Grenzen folgen aus \\([[x]]\\leq X\\leq[[y]]\\)?",
+      "antworten": [
+       "\\([[a]]\\leq X\\leq[[b]]\\)",
+       "\\([[am]]\\leq X\\leq[[bp]]\\)",
+       "\\([[a]]\\leq X\\leq[[bp]]\\)",
+       "\\([[am]]\\leq X\\leq[[b]]\\)"
+      ]
+     },
+     "rechnung": {
+      "a": "ceil(x)",
+      "b": "floor(y)",
+      "am": "floor(x)",
+      "bp": "ceil(y)"
+     },
+     "varianten": [
+      {
+       "x": "2{,}92",
+       "y": "12{,}08",
+       "a": "3",
+       "b": "12",
+       "am": "2",
+       "bp": "13"
+      },
+      {
+       "x": "4{,}37",
+       "y": "15{,}63",
+       "a": "5",
+       "b": "15",
+       "am": "4",
+       "bp": "16"
+      },
+      {
+       "x": "7{,}4",
+       "y": "18{,}6",
+       "a": "8",
+       "b": "18",
+       "am": "7",
+       "bp": "19"
+      },
+      {
+       "x": "1{,}25",
+       "y": "8{,}75",
+       "a": "2",
+       "b": "8",
+       "am": "1",
+       "bp": "9"
+      },
+      {
+       "x": "10{,}62",
+       "y": "21{,}38",
+       "a": "11",
+       "b": "21",
+       "am": "10",
+       "bp": "22"
+      },
+      {
+       "x": "5{,}81",
+       "y": "14{,}19",
+       "a": "6",
+       "b": "14",
+       "am": "5",
+       "bp": "15"
+      }
      ]
     },
     {
@@ -1305,6 +4316,90 @@ window.LAUF_DATEN = {
       "Reelle Grenzen 9,5 und 15,5 nach außen gerundet",
       "Obere Grenze nach außen gerundet",
       "Untere Grenze nach außen gerundet"
+     ],
+     "vorlage": {
+      "frage": "Es ist \\(\\mu=[[mu]]\\) und \\(\\sigma=[[sigma]]\\). Welche ganzzahligen Grenzen hat die \\(2\\sigma\\)-Umgebung?",
+      "antworten": [
+       "\\([[a]]\\leq X\\leq[[b]]\\)",
+       "\\([[am]]\\leq X\\leq[[bp]]\\)",
+       "\\([[a]]\\leq X\\leq[[bp]]\\)",
+       "\\([[am]]\\leq X\\leq[[b]]\\)"
+      ],
+      "fehler": [
+       "Reelle Grenzen [[ra]] und [[rb]] nach außen gerundet",
+       "Obere Grenze nach außen gerundet",
+       "Untere Grenze nach außen gerundet"
+      ]
+     },
+     "rechnung": {
+      "a": "ceil(mu-2*sigma)",
+      "b": "floor(mu+2*sigma)",
+      "am": "ceil(mu-2*sigma)-1",
+      "bp": "floor(mu+2*sigma)+1",
+      "ra": "mu-2*sigma",
+      "rb": "mu+2*sigma"
+     },
+     "varianten": [
+      {
+       "mu": "12{,}5",
+       "sigma": "1{,}5",
+       "a": "10",
+       "b": "15",
+       "am": "9",
+       "bp": "16",
+       "ra": "9,5",
+       "rb": "15,5"
+      },
+      {
+       "mu": "20{,}4",
+       "sigma": "2{,}5",
+       "a": "16",
+       "b": "25",
+       "am": "15",
+       "bp": "26",
+       "ra": "15,4",
+       "rb": "25,4"
+      },
+      {
+       "mu": "8{,}5",
+       "sigma": "1{,}5",
+       "a": "6",
+       "b": "11",
+       "am": "5",
+       "bp": "12",
+       "ra": "5,5",
+       "rb": "11,5"
+      },
+      {
+       "mu": "16{,}2",
+       "sigma": "3{,}5",
+       "a": "10",
+       "b": "23",
+       "am": "9",
+       "bp": "24",
+       "ra": "9,2",
+       "rb": "23,2"
+      },
+      {
+       "mu": "30{,}5",
+       "sigma": "4{,}5",
+       "a": "22",
+       "b": "39",
+       "am": "21",
+       "bp": "40",
+       "ra": "21,5",
+       "rb": "39,5"
+      },
+      {
+       "mu": "11{,}8",
+       "sigma": "2{,}5",
+       "a": "7",
+       "b": "16",
+       "am": "6",
+       "bp": "17",
+       "ra": "6,8",
+       "rb": "16,8"
+      }
      ]
     },
     {
@@ -1319,6 +4414,71 @@ window.LAUF_DATEN = {
       "innerhalb statt außerhalb der Grenzen",
       "Grenzen fälschlich ausgeschlossen",
       "nur eine Seite betrachtet"
+     ],
+     "vorlage": {
+      "frage": "Es ist \\(\\mu=[[mu]]\\). Welche ganzzahligen Werte gehören zu „um mindestens [[d]] vom Erwartungswert abweichen“?",
+      "antworten": [
+       "\\(X\\leq[[a]]\\) oder \\(X\\geq[[b]]\\)",
+       "\\([[a]]\\leq X\\leq[[b]]\\)",
+       "\\(X\\leq[[am]]\\) oder \\(X\\geq[[bp]]\\)",
+       "\\(X\\geq[[b]]\\)"
+      ]
+     },
+     "rechnung": {
+      "a": "mu-d",
+      "b": "mu+d",
+      "am": "mu-d-1",
+      "bp": "mu+d+1"
+     },
+     "varianten": [
+      {
+       "mu": "10",
+       "d": "3",
+       "a": "7",
+       "b": "13",
+       "am": "6",
+       "bp": "14"
+      },
+      {
+       "mu": "20",
+       "d": "4",
+       "a": "16",
+       "b": "24",
+       "am": "15",
+       "bp": "25"
+      },
+      {
+       "mu": "15",
+       "d": "2",
+       "a": "13",
+       "b": "17",
+       "am": "12",
+       "bp": "18"
+      },
+      {
+       "mu": "12",
+       "d": "5",
+       "a": "7",
+       "b": "17",
+       "am": "6",
+       "bp": "18"
+      },
+      {
+       "mu": "25",
+       "d": "6",
+       "a": "19",
+       "b": "31",
+       "am": "18",
+       "bp": "32"
+      },
+      {
+       "mu": "8",
+       "d": "3",
+       "a": "5",
+       "b": "11",
+       "am": "4",
+       "bp": "12"
+      }
      ]
     },
     {
@@ -1333,6 +4493,37 @@ window.LAUF_DATEN = {
       "Randwerte 4 fälschlich beiden Ereignissen zugeordnet",
       "Inneres Ereignis nur streng formuliert",
       "Nur die Randwerte statt des gesamten Gegenereignisses gewählt"
+     ],
+     "vorlage": {
+      "frage": "Welches Ereignis ist das Gegenereignis zu \\(|X-\\mu|\\leq[[d]]\\)?",
+      "antworten": [
+       "\\(|X-\\mu|>[[d]]\\)",
+       "\\(|X-\\mu|\\geq[[d]]\\)",
+       "\\(|X-\\mu|<[[d]]\\)",
+       "\\(|X-\\mu|=[[d]]\\)"
+      ],
+      "fehler": [
+       "Randwerte [[d]] fälschlich beiden Ereignissen zugeordnet",
+       "Inneres Ereignis nur streng formuliert",
+       "Nur die Randwerte statt des gesamten Gegenereignisses gewählt"
+      ]
+     },
+     "varianten": [
+      {
+       "d": "4"
+      },
+      {
+       "d": "3"
+      },
+      {
+       "d": "5"
+      },
+      {
+       "d": "2"
+      },
+      {
+       "d": "6"
+      }
      ]
     }
    ]

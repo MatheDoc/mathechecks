@@ -13,17 +13,59 @@
         {
             "frage": "Gegeben sind \\(f(x)=x+1\\) und \\(g(x)=-x+5\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
             "antworten": ["\\(2\\)", "\\(-2\\)", "\\(3\\)", "\\(4\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Y-Koordinate des Schnittpunkts vermutet", "Differenz der y-Achsenabschnitte ohne Division durch \\(2\\) übernommen"]
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Y-Koordinate des Schnittpunkts vermutet", "Differenz der y-Achsenabschnitte ohne Division durch \\(2\\) übernommen"],
+            "vorlage": {
+                "frage": "Gegeben sind \\(f(x)=x+[[b]]\\) und \\(g(x)=-x+[[c]]\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
+                "antworten": ["\\([[r]]\\)","\\([[n]]\\)","\\([[y]]\\)","\\([[d]]\\)"]
+            },
+            "rechnung": {"c": "2*r+b", "n": "-r", "y": "r+b", "d": "2*r"},
+            "varianten": [
+                {"b": "1", "r": "2", "c": "5", "n": "-2", "y": "3", "d": "4"},
+                {"b": "2", "r": "3", "c": "8", "n": "-3", "y": "5", "d": "6"},
+                {"b": "1", "r": "3", "c": "7", "n": "-3", "y": "4", "d": "6"},
+                {"b": "3", "r": "1", "c": "5", "n": "-1", "y": "4", "d": "2"},
+                {"b": "2", "r": "4", "c": "10", "n": "-4", "y": "6", "d": "8"},
+                {"b": "1", "r": "4", "c": "9", "n": "-4", "y": "5", "d": "8"},
+                {"b": "3", "r": "2", "c": "7", "n": "-2", "y": "5", "d": "4"},
+                {"b": "4", "r": "1", "c": "6", "n": "-1", "y": "5", "d": "2"}
+            ]
         },
         {
             "frage": "Der Graph von \\(f(x)=x+1\\) schneidet eine andere Gerade bei \\(x_S=2\\). Wie groß ist die y-Koordinate \\(y_S\\) des Schnittpunkts?",
             "antworten": ["\\(3\\)", "\\(2\\)", "\\(1\\)", "\\(4\\)"],
-            "fehler": ["x-Koordinate direkt als y-Koordinate übernommen", "Nur den y-Achsenabschnitt angegeben", "Zuerst addiert und dann nochmals \\(1\\) addiert"]
+            "fehler": ["x-Koordinate direkt als y-Koordinate übernommen", "Nur den y-Achsenabschnitt angegeben", "Zuerst addiert und dann nochmals \\(1\\) addiert"],
+            "vorlage": {
+                "frage": "Der Graph von \\(f(x)=x+1\\) schneidet eine andere Gerade bei \\(x_S=[[x]]\\). Wie groß ist die y-Koordinate \\(y_S\\) des Schnittpunkts?",
+                "antworten": ["\\([[r]]\\)","\\([[x]]\\)","\\(1\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "x+1", "f3": "x+2"},
+            "varianten": [
+                {"x": "2", "r": "3", "f3": "4"},
+                {"x": "3", "r": "4", "f3": "5"},
+                {"x": "4", "r": "5", "f3": "6"},
+                {"x": "5", "r": "6", "f3": "7"},
+                {"x": "6", "r": "7", "f3": "8"},
+                {"x": "7", "r": "8", "f3": "9"}
+            ]
         },
         {
             "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+3\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
             "antworten": ["\\(3\\)", "\\(-3\\)", "\\(1\\)", "\\(6\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Differenz der Steigungen als Schnittstelle angegeben", "Steigung \\(2\\) mit dem y-Achsenabschnitt \\(3\\) multipliziert"]
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Differenz der Steigungen als Schnittstelle angegeben", "Steigung \\(2\\) mit dem y-Achsenabschnitt \\(3\\) multipliziert"],
+            "vorlage": {
+                "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+[[c]]\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
+                "antworten": ["\\([[c]]\\)","\\([[n]]\\)","\\(1\\)","\\([[d]]\\)"],
+                "fehler": ["Vorzeichen beim Auflösen vertauscht","Differenz der Steigungen als Schnittstelle angegeben","Steigung \\(2\\) mit dem y-Achsenabschnitt \\([[c]]\\) multipliziert"]
+            },
+            "rechnung": {"n": "-c", "d": "2*c"},
+            "varianten": [
+                {"c": "3", "n": "-3", "d": "6"},
+                {"c": "2", "n": "-2", "d": "4"},
+                {"c": "4", "n": "-4", "d": "8"},
+                {"c": "5", "n": "-5", "d": "10"},
+                {"c": "6", "n": "-6", "d": "12"},
+                {"c": "7", "n": "-7", "d": "14"}
+            ]
         },
         {
             "frage": "Gegeben sind \\(f(x)=2x+1\\) und \\(g(x)=2x-3\\). Wie viele Schnittpunkte haben die Graphen?",
@@ -43,7 +85,19 @@
         {
             "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=4\\). Es gilt \\(m_f=2\\) und \\(m_g=1\\). Wo gilt \\(f(x)>g(x)\\)?",
             "antworten": ["Für \\(x>4\\)", "Für \\(x<4\\)", "Nur für \\(x=4\\)", "Für alle \\(x\\)"],
-            "fehler": ["Größere Steigung links statt rechts vom Schnittpunkt oben eingeordnet", "Am Schnittpunkt größer statt gleich angenommen", "Schnittpunkt und Seitenwechsel ignoriert"]
+            "fehler": ["Größere Steigung links statt rechts vom Schnittpunkt oben eingeordnet", "Am Schnittpunkt größer statt gleich angenommen", "Schnittpunkt und Seitenwechsel ignoriert"],
+            "vorlage": {
+                "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=[[s]]\\). Es gilt \\(m_f=2\\) und \\(m_g=1\\). Wo gilt \\(f(x)>g(x)\\)?",
+                "antworten": ["Für \\(x>[[s]]\\)","Für \\(x<[[s]]\\)","Nur für \\(x=[[s]]\\)","Für alle \\(x\\)"]
+            },
+            "varianten": [
+                {"s": "4"},
+                {"s": "3"},
+                {"s": "5"},
+                {"s": "2"},
+                {"s": "6"},
+                {"s": "-1"}
+            ]
         },
         {
             "frage": "Gegeben sind \\(f(x)=-2x+6\\) und \\(g(x)=-x+3\\). Beide Graphen schneiden sich bei \\(x_S=3\\). Wo gilt \\(f(x)>g(x)\\)?",

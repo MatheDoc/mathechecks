@@ -60,6 +60,7 @@ Erster Arcade-MVP auf den Testfragen, allein spielbar, hier mit der Binomialvert
 - **Auswertung:** Galtonbrett, dessen Stufen die Fragen des Laufs sind (Treffer rechts, Niete links): 2 000 ratende Schatten gegen den eigenen Pfad, darunter Häufigkeiten und Bernoulli-Formel im Vergleich, dazu $\mu$, $\sigma$ und $P(X \geq k)$ der Ratenden. Ein Satz erklärt, warum die Schatten binomialverteilt sind, man selbst aber nicht (Check 1). Darunter Treffer je Check und ein Link ins Training des schwächsten Checks.
 - **Daten:** `build_fragen.py` erzeugt `fragen.js` aus `test/` und `_data/checks.json`; mit anderem Gebiet und Lernbereich als Argument läuft dieselbe Hülle für jeden Lernbereich.
 - **Prüfen:** Logik ohne DOM am Anfang des Skripts; Sprungmarke `#finale` (oder `#finale=36`) zeigt die Auswertung mit ausgewürfeltem Lauf.
+- **Aufbau:** `docs/prototypen/lauf/README.md` (Dateien, Phasen des Spiels, Stellschrauben, Speicher, bekannte Lücken); wer am Prototyp arbeitet, liest sie zuerst und pflegt sie mit.
 
 Offen am Lauf: mit Lernenden nicht erprobt; Balancing (Lesezeit, Abklingen, Sprinttempo) nur grob gesetzt; lange Antworten sind am Handy eng; der Sprint trägt selbst keine Mathematik; der Link führt bisher nur auf die Trainingsseite des Lernbereichs, nicht zum Check.
 
@@ -84,7 +85,7 @@ Offen am Lauf: mit Lernenden nicht erprobt; Balancing (Lesezeit, Abklingen, Spri
 ### Folgen des Kurzfragen-Pools für Arcade-Spiele
 
 - Testfragen sind auf 10 bis 20 Sekunden ausgelegt: Ein Spiel kann nicht im Sekundentakt fragen. Das Tempo liegt zwischen den Fragen.
-- Zehn Fragen je Check: Nach einigen Runden sind die Antworten bekannt. Für Begriffe und Notation ist das erwünschter Abruf, für kleine Rechnungen Auswendiglernen. Vorerst gesehene Fragen seltener ziehen; später ein Kurzmodus der Generatoren mit kopfrechenbaren Zahlen.
+- Zehn Fragen je Check: Nach einigen Runden sind die Antworten bekannt. Für Begriffe und Notation ist das erwünschter Abruf, für kleine Rechnungen Auswendiglernen. Gesehene Fragen werden seltener gezogen; Rechenfragen bekommen Varianten mit anderen Zahlen direkt in den Testdateien (`test/README.md`, Abschnitt „Varianten“, erprobt an Binomialverteilung 07). Nach grober Auszählung sind rund 240 der 1 360 Testfragen reine Rechenfragen (Stochastik 36 %, Lineare Algebra 18 %, Analysis 12 %, Finanzmathematik 2 %); 61 der 136 Checks haben keine.
 
 ## Nächste Schritte
 

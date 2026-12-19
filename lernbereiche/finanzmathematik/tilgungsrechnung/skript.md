@@ -49,13 +49,13 @@ Für Mara: $A = \frac{60\,000 \cdot 1{,}05^{10} \cdot 0{,}05}{1{,}05^{10} - 1} \
 
 Mit der Annuität lässt sich die Rückzahlung Jahr für Jahr in einem **Tilgungsplan** verfolgen. Jede Zeile folgt demselben Schema:
 
-| Jahr | Restschuld (Anfang) | Zinsen | Tilgung | Annuität | Restschuld (Ende) |
+| Jahr | Restschuld (Jahresanfang) | Zinsen | Tilgung | Annuität | Restschuld (Jahresende) |
 |---|---|---|---|---|---|
 | $k$ | $RK_{k-1}$ | $Z_k = RK_{k-1} \cdot \frac{p}{100}$ | $T_k = A - Z_k$ | $A$ | $RK_k = RK_{k-1} - T_k$ |
 
 Für Maras Darlehen lauten die ersten beiden Zeilen (Beträge in €):
 
-| Jahr | Restschuld (Anfang) | Zinsen | Tilgung | Annuität | Restschuld (Ende) |
+| Jahr | Restschuld (Jahresanfang) | Zinsen | Tilgung | Annuität | Restschuld (Jahresende) |
 |---|---|---|---|---|---|
 | 1 | 60 000,00 | 3 000,00 | 4 770,27 | 7 770,27 | 55 229,73 |
 | 2 | 55 229,73 | 2 761,49 | 5 008,78 | 7 770,27 | 50 220,95 |

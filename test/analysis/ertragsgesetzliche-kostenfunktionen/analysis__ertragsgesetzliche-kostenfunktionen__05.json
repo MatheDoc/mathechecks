@@ -26,20 +26,46 @@
                 "Grenzkosten \\(K'(4)=0\\) statt Wendestelle \\(K''(4)=0\\) angesetzt",
                 "Betriebsminimum \\(k_v'(4)=0\\) statt Wendestelle angesetzt",
                 "Faktor \\(6\\) in \\(K''(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"
+            ],
+            "vorlage": {
+                "frage": "Bei \\([[m]]\\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung folgt für \\(K(x)=ax^3+bx^2+cx+d\\)?",
+                "antworten": ["\\([[A]]a+2b=0\\)","\\([[B]]a+[[C]]b+c=0\\)","\\([[C]]a+b=0\\)","\\([[E]]a+2b=0\\)"],
+                "fehler": ["Grenzkosten \\(K'([[m]])=0\\) statt Wendestelle \\(K''([[m]])=0\\) angesetzt","Betriebsminimum \\(k_v'([[m]])=0\\) statt Wendestelle angesetzt","Faktor \\(6\\) in \\(K''(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"]
+            },
+            "rechnung": {"A": "6*m", "B": "3*m*m", "C": "2*m", "E": "3*m"},
+            "varianten": [
+                {"m": "4", "A": "24", "B": "48", "C": "8", "E": "12"},
+                {"m": "2", "A": "12", "B": "12", "C": "4", "E": "6"},
+                {"m": "3", "A": "18", "B": "27", "C": "6", "E": "9"},
+                {"m": "5", "A": "30", "B": "75", "C": "10", "E": "15"},
+                {"m": "6", "A": "36", "B": "108", "C": "12", "E": "18"},
+                {"m": "8", "A": "48", "B": "192", "C": "16", "E": "24"}
             ]
         },
         {
-            "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) betragen die Fixkosten \\(48\\) GE. Welche Gleichung folgt?",
+            "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) betragen die Fixkosten \\(60\\) GE. Welche Gleichung folgt?",
             "antworten": [
-                "\\(d=48\\)",
-                "\\(c=48\\)",
-                "\\(a+b+c+d=48\\)",
-                "\\(3a+2b+c=48\\)"
+                "\\(d=60\\)",
+                "\\(c=60\\)",
+                "\\(a+b+c+d=60\\)",
+                "\\(3a+2b+c=60\\)"
             ],
             "fehler": [
                 "Linearen Koeffizienten statt konstanten Terms als Fixkosten verwendet",
                 "Kosten bei \\(x=1\\) statt bei \\(x=0\\) angesetzt",
                 "Grenzkosten bei \\(x=1\\) statt Fixkosten angesetzt"
+            ],
+            "vorlage": {
+                "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) betragen die Fixkosten \\([[F]]\\) GE. Welche Gleichung folgt?",
+                "antworten": ["\\(d=[[F]]\\)","\\(c=[[F]]\\)","\\(a+b+c+d=[[F]]\\)","\\(3a+2b+c=[[F]]\\)"]
+            },
+            "varianten": [
+                {"F": "60"},
+                {"F": "30"},
+                {"F": "64"},
+                {"F": "120"},
+                {"F": "75"},
+                {"F": "90"}
             ]
         },
         {
@@ -54,6 +80,21 @@
                 "Statt \\(K(2)\\) fälschlich \\(K'(2)\\) eingesetzt",
                 "Kubischen Term beim Einsetzen fälschlich mit \\(2^2\\) statt \\(2^3\\) berechnet",
                 "Konstanten Term \\(d\\) beim Einsetzen in \\(K\\) weggelassen"
+            ],
+            "vorlage": {
+                "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K([[m]])=[[v]]\\). Welche Gleichung folgt?",
+                "antworten": ["\\([[P3]]a+[[P2]]b+[[m]]c+d=[[v]]\\)","\\([[D1]]a+[[D2]]b+c=[[v]]\\)","\\([[P2]]a+[[P2]]b+[[m]]c+d=[[v]]\\)","\\([[P3]]a+[[P2]]b+[[m]]c=[[v]]\\)"],
+                "fehler": ["Statt \\(K([[m]])\\) fälschlich \\(K'([[m]])\\) eingesetzt","Kubischen Term beim Einsetzen fälschlich mit \\([[m]]^2\\) statt \\([[m]]^3\\) berechnet","Konstanten Term \\(d\\) beim Einsetzen in \\(K\\) weggelassen"]
+            },
+            "rechnung": {"P3": "m**3", "P2": "m*m", "D1": "3*m*m", "D2": "2*m"},
+            "varianten": [
+                {"m": "2", "v": "20", "P3": "8", "P2": "4", "D1": "12", "D2": "4"},
+                {"m": "3", "v": "45", "P3": "27", "P2": "9", "D1": "27", "D2": "6"},
+                {"m": "4", "v": "100", "P3": "64", "P2": "16", "D1": "48", "D2": "8"},
+                {"m": "5", "v": "150", "P3": "125", "P2": "25", "D1": "75", "D2": "10"},
+                {"m": "6", "v": "180", "P3": "216", "P2": "36", "D1": "108", "D2": "12"},
+                {"m": "2", "v": "36", "P3": "8", "P2": "4", "D1": "12", "D2": "4"},
+                {"m": "3", "v": "60", "P3": "27", "P2": "9", "D1": "27", "D2": "6"}
             ]
         },
         {
@@ -96,6 +137,20 @@
                 "Faktor \\(2\\) in \\(k_v'(3)\\) vergessen",
                 "Konstanten Term aus \\(k_v\\) beim Ableiten beibehalten",
                 "Betriebsminimum als Nullstelle von \\(K\\) statt Extremstelle von \\(k_v\\) behandelt"
+            ],
+            "vorlage": {
+                "frage": "Das Betriebsminimum liegt bei \\(x=[[m]]\\). Welche LGS-Gleichung folgt aus \\(k_v'(x)=2ax+b\\)?",
+                "antworten": ["\\([[A]]a+b=0\\)","\\([[m]]a+b=0\\)","\\([[A]]a+b+c=0\\)","\\([[P3]]a+[[P2]]b+[[m]]c+d=0\\)"],
+                "fehler": ["Faktor \\(2\\) in \\(k_v'([[m]])\\) vergessen","Konstanten Term aus \\(k_v\\) beim Ableiten beibehalten","Betriebsminimum als Nullstelle von \\(K\\) statt Extremstelle von \\(k_v\\) behandelt"]
+            },
+            "rechnung": {"A": "2*m", "P3": "m**3", "P2": "m*m"},
+            "varianten": [
+                {"m": "3", "A": "6", "P3": "27", "P2": "9"},
+                {"m": "2", "A": "4", "P3": "8", "P2": "4"},
+                {"m": "4", "A": "8", "P3": "64", "P2": "16"},
+                {"m": "5", "A": "10", "P3": "125", "P2": "25"},
+                {"m": "6", "A": "12", "P3": "216", "P2": "36"},
+                {"m": "8", "A": "16", "P3": "512", "P2": "64"}
             ]
         },
         {
@@ -124,6 +179,21 @@
                 "Kostenwert \\(K(2)\\) statt Grenzkostenwert \\(K'(2)\\) angesetzt",
                 "Quadrat \\(2^2\\) im Term \\(3a\\cdot 2^2\\) fälschlich als \\(2\\) berechnet",
                 "Konstanten Term \\(d\\) fälschlich in die Grenzkosten übernommen"
+            ],
+            "vorlage": {
+                "frage": "Für \\(K(x)=ax^3+bx^2+cx+d\\) gilt \\(K'([[m]])=[[v]]\\). Welche Gleichung folgt?",
+                "antworten": ["\\([[D1]]a+[[D2]]b+c=[[v]]\\)","\\([[P3]]a+[[P2]]b+[[m]]c+d=[[v]]\\)","\\([[E]]a+[[D2]]b+c=[[v]]\\)","\\([[D1]]a+[[D2]]b+c+d=[[v]]\\)"],
+                "fehler": ["Kostenwert \\(K([[m]])\\) statt Grenzkostenwert \\(K'([[m]])\\) angesetzt","Quadrat \\([[m]]^2\\) im Term \\(3a\\cdot [[m]]^2\\) fälschlich als \\([[m]]\\) berechnet","Konstanten Term \\(d\\) fälschlich in die Grenzkosten übernommen"]
+            },
+            "rechnung": {"D1": "3*m*m", "D2": "2*m", "P3": "m**3", "P2": "m*m", "E": "3*m"},
+            "varianten": [
+                {"m": "2", "v": "11", "D1": "12", "D2": "4", "P3": "8", "P2": "4", "E": "6"},
+                {"m": "3", "v": "20", "D1": "27", "D2": "6", "P3": "27", "P2": "9", "E": "9"},
+                {"m": "4", "v": "30", "D1": "48", "D2": "8", "P3": "64", "P2": "16", "E": "12"},
+                {"m": "5", "v": "40", "D1": "75", "D2": "10", "P3": "125", "P2": "25", "E": "15"},
+                {"m": "6", "v": "25", "D1": "108", "D2": "12", "P3": "216", "P2": "36", "E": "18"},
+                {"m": "2", "v": "15", "D1": "12", "D2": "4", "P3": "8", "P2": "4", "E": "6"},
+                {"m": "3", "v": "8", "D1": "27", "D2": "6", "P3": "27", "P2": "9", "E": "9"}
             ]
         },
         {

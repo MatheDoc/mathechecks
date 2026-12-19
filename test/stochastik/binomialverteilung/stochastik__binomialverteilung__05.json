@@ -3,42 +3,148 @@
         {
             "frage": "Ein kumulierter Balken bei \\(k=4\\) hat die Höhe \\(0{,}70\\). Was bedeutet sie?",
             "antworten": ["\\(P(X\\leq4)=0{,}70\\)","\\(P(X=4)=0{,}70\\)","\\(P(X\\geq4)=0{,}70\\)","\\(P(X<4)=0{,}70\\)"],
-            "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","Kumulierte Unterseite als Oberseite gedeutet","Wert 4 fälschlich ausgeschlossen"]
+            "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","Kumulierte Unterseite als Oberseite gedeutet","Wert 4 fälschlich ausgeschlossen"],
+            "vorlage": {
+                "frage": "Ein kumulierter Balken bei \\(k=[[k]]\\) hat die Höhe \\([[h]]\\). Was bedeutet sie?",
+                "antworten": ["\\(P(X\\leq[[k]])=[[h]]\\)","\\(P(X=[[k]])=[[h]]\\)","\\(P(X\\geq[[k]])=[[h]]\\)","\\(P(X<[[k]])=[[h]]\\)"],
+                "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","Kumulierte Unterseite als Oberseite gedeutet","Wert [[k]] fälschlich ausgeschlossen"]
+            },
+            "varianten": [
+                {"k": "4", "h": "0{,}70"},
+                {"k": "3", "h": "0{,}55"},
+                {"k": "6", "h": "0{,}85"},
+                {"k": "2", "h": "0{,}30"},
+                {"k": "5", "h": "0{,}64"}
+            ]
         },
         {
             "frage": "Kumulierte Höhen: bei \\(k=3\\) \\(0{,}55\\), bei \\(k=4\\) \\(0{,}75\\). Wie groß ist \\(P(X=4)\\)?",
             "antworten": ["\\(0{,}20\\)","\\(0{,}75\\)","\\(0{,}55\\)","\\(1{,}30\\)"],
-            "fehler": ["Kumulierte Höhe bei 4 direkt als Einzelwert verwendet","Vorherige kumulierte Höhe als Einzelwert verwendet","Kumulierte Höhen addiert"]
+            "fehler": ["Kumulierte Höhe bei 4 direkt als Einzelwert verwendet","Vorherige kumulierte Höhe als Einzelwert verwendet","Kumulierte Höhen addiert"],
+            "vorlage": {
+                "frage": "Kumulierte Höhen: bei \\(k=[[k]]\\) \\([[a]]\\), bei \\(k=[[kp]]\\) \\([[b]]\\). Wie groß ist \\(P(X=[[kp]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[a]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Kumulierte Höhe bei [[kp]] direkt als Einzelwert verwendet","Vorherige kumulierte Höhe als Einzelwert verwendet","Kumulierte Höhen addiert"]
+            },
+            "rechnung": {"kp": "k+1", "r": "b-a", "f3": "a+b"},
+            "varianten": [
+                {"k": "3", "a": "0{,}55", "b": "0{,}75", "kp": "4", "r": "0{,}20", "f3": "1{,}30"},
+                {"k": "2", "a": "0{,}30", "b": "0{,}55", "kp": "3", "r": "0{,}25", "f3": "0{,}85"},
+                {"k": "5", "a": "0{,}60", "b": "0{,}82", "kp": "6", "r": "0{,}22", "f3": "1{,}42"},
+                {"k": "1", "a": "0{,}15", "b": "0{,}40", "kp": "2", "r": "0{,}25", "f3": "0{,}55"},
+                {"k": "4", "a": "0{,}48", "b": "0{,}70", "kp": "5", "r": "0{,}22", "f3": "1{,}18"},
+                {"k": "6", "a": "0{,}72", "b": "0{,}90", "kp": "7", "r": "0{,}18", "f3": "1{,}62"}
+            ]
         },
         {
             "frage": "Die kumulierte Höhe bei \\(k=5\\) ist \\(0{,}82\\). Wie groß ist \\(P(X\\geq6)\\)?",
             "antworten": ["\\(0{,}18\\)","\\(0{,}82\\)","\\(0{,}23\\)","\\(1\\)"],
-            "fehler": ["Kumulierte Wahrscheinlichkeit statt Gegenwahrscheinlichkeit gewählt","\\(1-0{,}82\\) falsch berechnet","Mindestens 6 als sicher angenommen"]
+            "fehler": ["Kumulierte Wahrscheinlichkeit statt Gegenwahrscheinlichkeit gewählt","\\(1-0{,}82\\) falsch berechnet","Mindestens 6 als sicher angenommen"],
+            "vorlage": {
+                "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Wie groß ist \\(P(X\\geq[[kp]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[h]]\\)","\\([[f2]]\\)","\\(1\\)"],
+                "fehler": ["Kumulierte Wahrscheinlichkeit statt Gegenwahrscheinlichkeit gewählt","\\(1-[[h]]\\) falsch berechnet","Mindestens [[kp]] als sicher angenommen"]
+            },
+            "rechnung": {"kp": "k+1", "r": "1-h", "f2": "1-h+0.05"},
+            "varianten": [
+                {"k": "5", "h": "0{,}82", "kp": "6", "r": "0{,}18", "f2": "0{,}23"},
+                {"k": "3", "h": "0{,}64", "kp": "4", "r": "0{,}36", "f2": "0{,}41"},
+                {"k": "7", "h": "0{,}91", "kp": "8", "r": "0{,}09", "f2": "0{,}14"},
+                {"k": "4", "h": "0{,}73", "kp": "5", "r": "0{,}27", "f2": "0{,}32"},
+                {"k": "6", "h": "0{,}88", "kp": "7", "r": "0{,}12", "f2": "0{,}17"},
+                {"k": "2", "h": "0{,}46", "kp": "3", "r": "0{,}54", "f2": "0{,}59"}
+            ]
         },
         {
             "frage": "Kumulierte Höhen: bei \\(k=1\\) \\(0{,}25\\), bei \\(k=4\\) \\(0{,}80\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
             "antworten": ["\\(0{,}55\\)","\\(1{,}05\\)","\\(0{,}80\\)","\\(0{,}25\\)"],
-            "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur abzuziehende untere Höhe verwendet"]
+            "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur abzuziehende untere Höhe verwendet"],
+            "vorlage": {
+                "frage": "Kumulierte Höhen: bei \\(k=[[k1]]\\) \\([[a]]\\), bei \\(k=[[k2]]\\) \\([[b]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"]
+            },
+            "rechnung": {"ku": "k1+1", "r": "b-a", "f1": "a+b"},
+            "varianten": [
+                {"k1": "1", "k2": "4", "a": "0{,}25", "b": "0{,}80", "ku": "2", "r": "0{,}55", "f1": "1{,}05"},
+                {"k1": "2", "k2": "5", "a": "0{,}30", "b": "0{,}75", "ku": "3", "r": "0{,}45", "f1": "1{,}05"},
+                {"k1": "1", "k2": "3", "a": "0{,}20", "b": "0{,}65", "ku": "2", "r": "0{,}45", "f1": "0{,}85"},
+                {"k1": "3", "k2": "6", "a": "0{,}40", "b": "0{,}90", "ku": "4", "r": "0{,}50", "f1": "1{,}30"},
+                {"k1": "2", "k2": "6", "a": "0{,}35", "b": "0{,}85", "ku": "3", "r": "0{,}50", "f1": "1{,}20"},
+                {"k1": "0", "k2": "3", "a": "0{,}10", "b": "0{,}70", "ku": "1", "r": "0{,}60", "f1": "0{,}80"}
+            ]
         },
         {
             "frage": "Welche Höhen braucht man für \\(P(X=7)\\) in einer kumulierten Darstellung?",
             "antworten": ["Die Höhen bei \\(7\\) und \\(6\\)","Nur die Höhe bei \\(7\\)","Die Höhen bei \\(8\\) und \\(7\\)","Die Höhen bei \\(7\\) und \\(0\\)"],
-            "fehler": ["Kumulierten Wert direkt als Einzelwert verwendet","Einzelwahrscheinlichkeit für 8 vorbereitet","Falsche Ausgangshöhe 0 gewählt"]
+            "fehler": ["Kumulierten Wert direkt als Einzelwert verwendet","Einzelwahrscheinlichkeit für 8 vorbereitet","Falsche Ausgangshöhe 0 gewählt"],
+            "vorlage": {
+                "frage": "Welche Höhen braucht man für \\(P(X=[[k]])\\) in einer kumulierten Darstellung?",
+                "antworten": ["Die Höhen bei \\([[k]]\\) und \\([[km]]\\)","Nur die Höhe bei \\([[k]]\\)","Die Höhen bei \\([[kp]]\\) und \\([[k]]\\)","Die Höhen bei \\([[k]]\\) und \\(0\\)"],
+                "fehler": ["Kumulierten Wert direkt als Einzelwert verwendet","Einzelwahrscheinlichkeit für [[kp]] vorbereitet","Falsche Ausgangshöhe 0 gewählt"]
+            },
+            "rechnung": {"km": "k-1", "kp": "k+1"},
+            "varianten": [
+                {"k": "7", "km": "6", "kp": "8"},
+                {"k": "4", "km": "3", "kp": "5"},
+                {"k": "9", "km": "8", "kp": "10"},
+                {"k": "5", "km": "4", "kp": "6"},
+                {"k": "12", "km": "11", "kp": "13"}
+            ]
         },
         {
             "frage": "Die kumulierte Höhe bei \\(k=2\\) ist \\(0{,}40\\). Wie groß ist \\(P(X>2)\\)?",
             "antworten": ["\\(0{,}60\\)","\\(0{,}40\\)","\\(0{,}20\\)","\\(1\\)"],
-            "fehler": ["Kumulierten Anteil unverändert übernommen","Gegenwahrscheinlichkeit falsch berechnet","Mehr als 2 als sicher angenommen"]
+            "fehler": ["Kumulierten Anteil unverändert übernommen","Gegenwahrscheinlichkeit falsch berechnet","Mehr als 2 als sicher angenommen"],
+            "vorlage": {
+                "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Wie groß ist \\(P(X>[[k]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[h]]\\)","\\([[f2]]\\)","\\(1\\)"],
+                "fehler": ["Kumulierten Anteil unverändert übernommen","Gegenwahrscheinlichkeit falsch berechnet","Mehr als [[k]] als sicher angenommen"]
+            },
+            "rechnung": {"r": "1-h", "f2": "h/2"},
+            "varianten": [
+                {"k": "2", "h": "0{,}40", "r": "0{,}60", "f2": "0{,}20"},
+                {"k": "3", "h": "0{,}30", "r": "0{,}70", "f2": "0{,}15"},
+                {"k": "4", "h": "0{,}60", "r": "0{,}40", "f2": "0{,}30"},
+                {"k": "1", "h": "0{,}20", "r": "0{,}80", "f2": "0{,}10"},
+                {"k": "5", "h": "0{,}70", "r": "0{,}30", "f2": "0{,}35"},
+                {"k": "6", "h": "0{,}80", "r": "0{,}20", "f2": "0{,}40"}
+            ]
         },
         {
             "frage": "Kumulierte Höhen: bei \\(k=0\\) \\(0{,}10\\), bei \\(k=1\\) \\(0{,}35\\). Wie groß ist \\(P(X=1)\\)?",
             "antworten": ["\\(0{,}25\\)","\\(0{,}35\\)","\\(0{,}10\\)","\\(0{,}45\\)"],
-            "fehler": ["Höhe bei 1 direkt verwendet","Höhe bei 0 statt Differenz verwendet","Kumulierte Höhen addiert"]
+            "fehler": ["Höhe bei 1 direkt verwendet","Höhe bei 0 statt Differenz verwendet","Kumulierte Höhen addiert"],
+            "vorlage": {
+                "frage": "Kumulierte Höhen: bei \\(k=0\\) \\([[a]]\\), bei \\(k=1\\) \\([[b]]\\). Wie groß ist \\(P(X=1)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[a]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "b-a", "f3": "a+b"},
+            "varianten": [
+                {"a": "0{,}10", "b": "0{,}35", "r": "0{,}25", "f3": "0{,}45"},
+                {"a": "0{,}20", "b": "0{,}50", "r": "0{,}30", "f3": "0{,}70"},
+                {"a": "0{,}05", "b": "0{,}30", "r": "0{,}25", "f3": "0{,}35"},
+                {"a": "0{,}15", "b": "0{,}55", "r": "0{,}40", "f3": "0{,}70"},
+                {"a": "0{,}25", "b": "0{,}60", "r": "0{,}35", "f3": "0{,}85"},
+                {"a": "0{,}10", "b": "0{,}45", "r": "0{,}35", "f3": "0{,}55"}
+            ]
         },
         {
             "frage": "Kumulierte Höhen: bei \\(k=4\\) \\(0{,}60\\), bei \\(k=8\\) \\(0{,}95\\). Wie groß ist \\(P(5\\leq X\\leq8)\\)?",
             "antworten": ["\\(0{,}35\\)","\\(1{,}55\\)","\\(0{,}95\\)","\\(0{,}60\\)"],
-            "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur untere kumulierte Höhe verwendet"]
+            "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur untere kumulierte Höhe verwendet"],
+            "vorlage": {
+                "frage": "Kumulierte Höhen: bei \\(k=[[k1]]\\) \\([[a]]\\), bei \\(k=[[k2]]\\) \\([[b]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"]
+            },
+            "rechnung": {"ku": "k1+1", "r": "b-a", "f1": "a+b"},
+            "varianten": [
+                {"k1": "4", "k2": "8", "a": "0{,}60", "b": "0{,}95", "ku": "5", "r": "0{,}35", "f1": "1{,}55"},
+                {"k1": "3", "k2": "7", "a": "0{,}40", "b": "0{,}85", "ku": "4", "r": "0{,}45", "f1": "1{,}25"},
+                {"k1": "5", "k2": "9", "a": "0{,}55", "b": "0{,}90", "ku": "6", "r": "0{,}35", "f1": "1{,}45"},
+                {"k1": "2", "k2": "6", "a": "0{,}25", "b": "0{,}70", "ku": "3", "r": "0{,}45", "f1": "0{,}95"},
+                {"k1": "6", "k2": "10", "a": "0{,}50", "b": "0{,}92", "ku": "7", "r": "0{,}42", "f1": "1{,}42"},
+                {"k1": "4", "k2": "7", "a": "0{,}45", "b": "0{,}80", "ku": "5", "r": "0{,}35", "f1": "1{,}25"}
+            ]
         },
         {
             "frage": "Warum nehmen kumulierte Balkenhöhen mit wachsendem \\(k\\) nicht ab?",
@@ -48,7 +154,19 @@
         {
             "frage": "Die kumulierte Höhe bei \\(k=6\\) ist \\(0{,}92\\). Welcher Ausdruck liefert \\(P(X\\geq7)\\)?",
             "antworten": ["\\(1-0{,}92\\)","\\(0{,}92\\)","\\(1+0{,}92\\)","\\(0{,}92-1\\)"],
-            "fehler": ["Kumulierten unteren Anteil direkt übernommen","Gegenwahrscheinlichkeit addiert statt subtrahiert","Subtraktionsreihenfolge vertauscht"]
+            "fehler": ["Kumulierten unteren Anteil direkt übernommen","Gegenwahrscheinlichkeit addiert statt subtrahiert","Subtraktionsreihenfolge vertauscht"],
+            "vorlage": {
+                "frage": "Die kumulierte Höhe bei \\(k=[[k]]\\) ist \\([[h]]\\). Welcher Ausdruck liefert \\(P(X\\geq[[kp]])\\)?",
+                "antworten": ["\\(1-[[h]]\\)","\\([[h]]\\)","\\(1+[[h]]\\)","\\([[h]]-1\\)"]
+            },
+            "rechnung": {"kp": "k+1"},
+            "varianten": [
+                {"k": "6", "h": "0{,}92", "kp": "7"},
+                {"k": "4", "h": "0{,}75", "kp": "5"},
+                {"k": "8", "h": "0{,}96", "kp": "9"},
+                {"k": "3", "h": "0{,}58", "kp": "4"},
+                {"k": "5", "h": "0{,}81", "kp": "6"}
+            ]
         }
     ]
 }

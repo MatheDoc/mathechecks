@@ -3,7 +3,22 @@
         {
             "frage": "Die \\(2\\times2\\)-Matrix \\(A\\) hat die Einträge \\(a_{ij}=i+2j\\). Welchen Wert hat \\(a_{21}\\)?",
             "antworten": ["\\(4\\)", "\\(5\\)", "\\(3\\)", "\\(6\\)"],
-            "fehler": ["Zeilen- und Spaltenindex vertauscht", "Faktor \\(2\\) vor \\(j\\) vergessen", "Faktor \\(2\\) auf \\(i+j\\) angewendet"]
+            "fehler": ["Zeilen- und Spaltenindex vertauscht", "Faktor \\(2\\) vor \\(j\\) vergessen", "Faktor \\(2\\) auf \\(i+j\\) angewendet"],
+            "vorlage": {
+                "frage": "Die \\(2\\times2\\)-Matrix \\(A\\) hat die Einträge \\(a_{ij}=i+[[c]]j\\). Welchen Wert hat \\(a_{[[i]][[j]]}\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Zeilen- und Spaltenindex vertauscht","Faktor \\([[c]]\\) vor \\(j\\) vergessen","Faktor \\([[c]]\\) auf \\(i+j\\) angewendet"]
+            },
+            "rechnung": {"r": "i+c*j", "f1": "j+c*i", "f2": "i+j", "f3": "c*(i+j)"},
+            "varianten": [
+                {"c": "2", "i": "2", "j": "1", "r": "4", "f1": "5", "f2": "3", "f3": "6"},
+                {"c": "3", "i": "2", "j": "1", "r": "5", "f1": "7", "f2": "3", "f3": "9"},
+                {"c": "2", "i": "1", "j": "2", "r": "5", "f1": "4", "f2": "3", "f3": "6"},
+                {"c": "3", "i": "1", "j": "2", "r": "7", "f1": "5", "f2": "3", "f3": "9"},
+                {"c": "4", "i": "2", "j": "1", "r": "6", "f1": "9", "f2": "3", "f3": "12"},
+                {"c": "4", "i": "1", "j": "2", "r": "9", "f1": "6", "f2": "3", "f3": "12"},
+                {"c": "5", "i": "2", "j": "1", "r": "7", "f1": "11", "f2": "3", "f3": "15"}
+            ]
         },
         {
             "frage": "Welche \\(3\\times3\\)-Matrix hat die Einträge \\(a_{ij}=1\\) für \\(i=j\\) und \\(a_{ij}=0\\) für \\(i\\neq j\\)?",
@@ -28,7 +43,20 @@
         {
             "frage": "Wie viele Einträge hat eine \\(3\\times4\\)-Matrix?",
             "antworten": ["\\(12\\)", "\\(7\\)", "\\(3\\)", "\\(4\\)"],
-            "fehler": ["Zeilen- und Spaltenzahl addiert", "Nur die Zeilen gezählt", "Nur die Spalten gezählt"]
+            "fehler": ["Zeilen- und Spaltenzahl addiert", "Nur die Zeilen gezählt", "Nur die Spalten gezählt"],
+            "vorlage": {
+                "frage": "Wie viele Einträge hat eine \\([[m]]\\times[[n]]\\)-Matrix?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "m*n", "f1": "m+n", "f2": "m", "f3": "n"},
+            "varianten": [
+                {"m": "3", "n": "4", "r": "12", "f1": "7", "f2": "3", "f3": "4"},
+                {"m": "2", "n": "5", "r": "10", "f1": "7", "f2": "2", "f3": "5"},
+                {"m": "4", "n": "6", "r": "24", "f1": "10", "f2": "4", "f3": "6"},
+                {"m": "5", "n": "3", "r": "15", "f1": "8", "f2": "5", "f3": "3"},
+                {"m": "2", "n": "7", "r": "14", "f1": "9", "f2": "2", "f3": "7"},
+                {"m": "6", "n": "4", "r": "24", "f1": "10", "f2": "6", "f3": "4"}
+            ]
         },
         {
             "frage": "Welche Matrix ist quadratisch?",

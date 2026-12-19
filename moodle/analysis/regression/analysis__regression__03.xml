@@ -179,7 +179,7 @@
       <text>analysis__regression__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Modell lautet \(K(t)=2t+5\). Welchen Wert prognostiziert es für \(t=3\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Modell lautet \(f(x)=2x+5\). Welchen Wert prognostiziert es für \(x=3\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -217,7 +217,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur \(t+5\) berechnet und den Faktor \(2\) vergessen</p>]]></text>
+        <text><![CDATA[<p>Nur \(x+5\) berechnet und den Faktor \(2\) vergessen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -232,7 +232,7 @@
       <text>analysis__regression__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(K(t)\) beschreibt eine Konzentration in mg/l. Welche Einheit hat der Wert \(K(4)\)?</p>]]></text>
+      <text><![CDATA[<p>\(h(t)\) beschreibt die Höhe einer Pflanze in cm, \(t\) in Wochen. Welche Einheit hat der Wert \(h(4)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -256,27 +256,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>mg/l</p>]]></text>
+      <text><![CDATA[<p>cm</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Stunden</p>]]></text>
+      <text><![CDATA[<p>Wochen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheit der Eingabegröße statt der Ausgabegröße gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>mg</p>]]></text>
+      <text><![CDATA[<p>cm pro Woche</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Einheit der Konzentration unvollständig angegeben</p>]]></text>
+        <text><![CDATA[<p>Eine Änderungsrate statt einer Höhe angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Liter pro Stunde</p>]]></text>
+      <text><![CDATA[<p>cm²</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Änderungsrate statt einer Konzentration angegeben</p>]]></text>
+        <text><![CDATA[<p>Flächeneinheit statt Längeneinheit angegeben</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -285,7 +285,7 @@
       <text>analysis__regression__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gleichung \(K(t)=25\) hat die Lösungen \(t=2\) und \(t=6\). Gesucht ist der Zeitpunkt, an dem die fallende Konzentration wieder \(25\) erreicht. Welche Lösung passt?</p>]]></text>
+      <text><![CDATA[<p>Ein Modell \(f\) steigt zunächst und fällt dann. Die Gleichung \(f(x)=40\) hat die Lösungen \(x=3\) und \(x=9\). Wann erreicht \(f\) in der fallenden Phase den Wert \(40\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -309,25 +309,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t=6\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=9\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=2\)</p>]]></text>
+      <text><![CDATA[<p>bei \(x=3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Lösung aus der steigenden Phase gewählt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Beide Zeitpunkte gleichzeitig</p>]]></text>
+      <text><![CDATA[<p>bei beiden Werten</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die geforderte fallende Phase nicht zur Auswahl einer Lösung genutzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Keine der beiden Lösungen</p>]]></text>
+      <text><![CDATA[<p>bei keinem der beiden Werte</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Beide mathematischen Lösungen trotz passender später Lösung verworfen</p>]]></text>
       </feedback>
@@ -444,7 +444,7 @@
       <text>analysis__regression__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Modell für eine Konzentration liefert \(-3\) mg/l. Wie ist dieser Wert im Sachkontext zu beurteilen?</p>]]></text>
+      <text><![CDATA[<p>Ein Modell für die täglich verkauften Eintrittskarten (\(t\) in Tagen) liefert den Wert \(-30\). Wie ist dieser Wert im Sachkontext zu beurteilen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,19 +468,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Er ist für eine Konzentration unplausibel.</p>]]></text>
+      <text><![CDATA[<p>Er ist für eine Anzahl unplausibel.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er ist immer eine besonders genaue Prognose.</p>]]></text>
+      <text><![CDATA[<p>Er ist eine besonders genaue Prognose.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Negatives Ergebnis fälschlich als Gütezeichen gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Er bedeutet \(3\) Stunden.</p>]]></text>
+      <text><![CDATA[<p>Er bedeutet \(30\) Tage.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ausgabegröße und Eingabegröße verwechselt</p>]]></text>
       </feedback>
@@ -497,7 +497,7 @@
       <text>analysis__regression__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einem Modell ist \(t\) die Zeit in Stunden nach Einnahme eines Medikaments. Was bedeutet \(t=0\)?</p>]]></text>
+      <text><![CDATA[<p>In einem Modell ist \(t\) die Zeit in Tagen seit Beginn einer Messreihe. Was bedeutet \(t=0\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>den Zeitpunkt der Einnahme</p>]]></text>
+      <text><![CDATA[<p>den Beginn der Messreihe</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Stunde nach der Einnahme</p>]]></text>
+      <text><![CDATA[<p>einen Tag nach Beginn der Messreihe</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeitwert \(0\) fälschlich als eine Stunde gedeutet</p>]]></text>
+        <text><![CDATA[<p>Zeitwert \(0\) fälschlich als einen Tag gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>das Ende der Wirkung</p>]]></text>
+      <text><![CDATA[<p>das Ende der Messreihe</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ohne Modellinformation das Wirkungsende angenommen</p>]]></text>
+        <text><![CDATA[<p>Ohne Modellinformation das Ende der Messreihe angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>eine Konzentration von null mg/l</p>]]></text>
+      <text><![CDATA[<p>einen Messwert von null</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eingabewert fälschlich als Konzentrationswert gedeutet</p>]]></text>
+        <text><![CDATA[<p>Eingabewert fälschlich als Messwert gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

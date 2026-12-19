@@ -8,7 +8,20 @@
         {
             "frage": "In einer Wahrscheinlichkeitsverteilung fehlen nur \\(x\\) und \\(y\\), die bekannten Wahrscheinlichkeiten summieren sich zu \\(0{,}5\\). Welche Gleichung folgt?",
             "antworten": ["\\(x+y=0{,}5\\)", "\\(x+y=1\\)", "\\(xy=0{,}5\\)", "\\(x-y=0{,}5\\)"],
-            "fehler": ["Bekannte Wahrscheinlichkeiten bei der Gesamtsumme ignoriert", "Fehlende Wahrscheinlichkeiten multipliziert", "Ohne Grundlage eine Differenz gebildet"]
+            "fehler": ["Bekannte Wahrscheinlichkeiten bei der Gesamtsumme ignoriert", "Fehlende Wahrscheinlichkeiten multipliziert", "Ohne Grundlage eine Differenz gebildet"],
+            "vorlage": {
+                "frage": "In einer Wahrscheinlichkeitsverteilung fehlen nur \\(x\\) und \\(y\\), die bekannten Wahrscheinlichkeiten summieren sich zu \\([[s]]\\). Welche Gleichung folgt?",
+                "antworten": ["\\(x+y=[[r]]\\)","\\(x+y=1\\)","\\(xy=[[r]]\\)","\\(x-y=[[r]]\\)"]
+            },
+            "rechnung": {"r": "1-s"},
+            "varianten": [
+                {"s": "0{,}5", "r": "0{,}5"},
+                {"s": "0{,}6", "r": "0{,}4"},
+                {"s": "0{,}3", "r": "0{,}7"},
+                {"s": "0{,}45", "r": "0{,}55"},
+                {"s": "0{,}7", "r": "0{,}3"},
+                {"s": "0{,}2", "r": "0{,}8"}
+            ]
         },
         {
             "frage": "Die fehlende Wahrscheinlichkeit \\(x\\) gehört zum Wert \\(-1\\), die fehlende Wahrscheinlichkeit \\(y\\) zum Wert \\(4\\). Welche Terme stehen in der Erwartungswertgleichung?",
@@ -18,7 +31,20 @@
         {
             "frage": "Wie groß ist \\((-4)\\cdot0{,}15+(-2)\\cdot0{,}27+1\\cdot0{,}08\\)?",
             "antworten": ["\\(-1{,}06\\)", "\\(-1{,}14\\)", "\\(1{,}22\\)", "\\(-0{,}46\\)"],
-            "fehler": ["Positiven Beitrag 0,08 ausgelassen", "Vorzeichen der negativen Beiträge verloren", "Ersten Beitrag \\(-0{,}6\\) ausgelassen"]
+            "fehler": ["Positiven Beitrag 0,08 ausgelassen", "Vorzeichen der negativen Beiträge verloren", "Ersten Beitrag \\(-0{,}6\\) ausgelassen"],
+            "vorlage": {
+                "frage": "Wie groß ist \\(([[x1]])\\cdot[[p1]]+([[x2]])\\cdot[[p2]]+[[x3]]\\cdot[[p3]]\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Positiven Beitrag [[b3]] ausgelassen","Vorzeichen der negativen Beiträge verloren","Ersten Beitrag \\([[b1]]\\) ausgelassen"]
+            },
+            "rechnung": {"r": "x1*p1+x2*p2+x3*p3", "f1": "x1*p1+x2*p2", "f2": "-x1*p1-x2*p2+x3*p3", "f3": "x2*p2+x3*p3", "b1": "x1*p1", "b3": "x3*p3"},
+            "varianten": [
+                {"x1": "-4", "p1": "0{,}15", "x2": "-2", "p2": "0{,}27", "x3": "1", "p3": "0{,}08", "r": "-1{,}06", "f1": "-1{,}14", "f2": "1{,}22", "f3": "-0{,}46", "b1": "-0{,}6", "b3": "0,08"},
+                {"x1": "-3", "p1": "0{,}2", "x2": "-1", "p2": "0{,}25", "x3": "2", "p3": "0{,}1", "r": "-0{,}65", "f1": "-0{,}85", "f2": "1{,}05", "f3": "-0{,}05", "b1": "-0{,}6", "b3": "0,2"},
+                {"x1": "-5", "p1": "0{,}1", "x2": "-2", "p2": "0{,}2", "x3": "3", "p3": "0{,}1", "r": "-0{,}60", "f1": "-0{,}90", "f2": "1{,}20", "f3": "-0{,}10", "b1": "-0{,}5", "b3": "0,3"},
+                {"x1": "-2", "p1": "0{,}3", "x2": "-1", "p2": "0{,}15", "x3": "4", "p3": "0{,}05", "r": "-0{,}55", "f1": "-0{,}75", "f2": "0{,}95", "f3": "0{,}05", "b1": "-0{,}6", "b3": "0,2"},
+                {"x1": "-6", "p1": "0{,}05", "x2": "-3", "p2": "0{,}1", "x3": "2", "p3": "0{,}25", "r": "-0{,}10", "f1": "-0{,}60", "f2": "1{,}10", "f3": "0{,}20", "b1": "-0{,}3", "b3": "0,5"}
+            ]
         },
         {
             "frage": "Die Erwartungswertgleichung lautet \\(0{,}29=-1{,}06-x+4y\\). Welche Gleichung entsteht nach Zusammenfassen der Zahlen?",
@@ -48,7 +74,20 @@
         {
             "frage": "Es gilt \\(x+y=0{,}5\\) und \\(y=0{,}37\\). Welchen Wert hat \\(x\\)?",
             "antworten": ["\\(0{,}13\\)", "\\(0{,}87\\)", "\\(0{,}185\\)", "\\(-0{,}13\\)"],
-            "fehler": ["Werte addiert statt subtrahiert", "Werte multipliziert", "Subtraktionsreihenfolge vertauscht"]
+            "fehler": ["Werte addiert statt subtrahiert", "Werte multipliziert", "Subtraktionsreihenfolge vertauscht"],
+            "vorlage": {
+                "frage": "Es gilt \\(x+y=[[s]]\\) und \\(y=[[y]]\\). Welchen Wert hat \\(x\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "s-y", "f1": "s+y", "f2": "s*y", "f3": "y-s"},
+            "varianten": [
+                {"s": "0{,}5", "y": "0{,}37", "r": "0{,}13", "f1": "0{,}87", "f2": "0{,}185", "f3": "-0{,}13"},
+                {"s": "0{,}4", "y": "0{,}15", "r": "0{,}25", "f1": "0{,}55", "f2": "0{,}06", "f3": "-0{,}25"},
+                {"s": "0{,}6", "y": "0{,}22", "r": "0{,}38", "f1": "0{,}82", "f2": "0{,}132", "f3": "-0{,}38"},
+                {"s": "0{,}3", "y": "0{,}12", "r": "0{,}18", "f1": "0{,}42", "f2": "0{,}036", "f3": "-0{,}18"},
+                {"s": "0{,}7", "y": "0{,}45", "r": "0{,}25", "f1": "1{,}15", "f2": "0{,}315", "f3": "-0{,}25"},
+                {"s": "0{,}45", "y": "0{,}2", "r": "0{,}25", "f1": "0{,}65", "f2": "0{,}09", "f3": "-0{,}25"}
+            ]
         }
     ]
 }

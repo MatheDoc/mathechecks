@@ -3,7 +3,23 @@
         {
             "frage": "Gegeben ist \\(f(x)=x^2+2\\). Wie groß ist \\(f(3)\\)?",
             "antworten": ["\\(11\\)", "\\(7\\)", "\\(5\\)", "\\(25\\)"],
-            "fehler": ["Konstanten Term \\(2\\) vom Quadrat abgezogen", "Nur \\(3+2\\) berechnet", "Zuerst \\(3+2\\) addiert und anschließend quadriert"]
+            "fehler": ["Konstanten Term \\(2\\) vom Quadrat abgezogen", "Nur \\(3+2\\) berechnet", "Zuerst \\(3+2\\) addiert und anschließend quadriert"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=x^2+[[c]]\\). Wie groß ist \\(f([[x]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Konstanten Term \\([[c]]\\) vom Quadrat abgezogen","Nur \\([[x]]+[[c]]\\) berechnet","Zuerst \\([[x]]+[[c]]\\) addiert und anschließend quadriert"]
+            },
+            "rechnung": {"r": "x*x+c", "f1": "x*x-c", "f2": "x+c", "f3": "(x+c)*(x+c)"},
+            "varianten": [
+                {"c": "2", "x": "3", "r": "11", "f1": "7", "f2": "5", "f3": "25"},
+                {"c": "1", "x": "4", "r": "17", "f1": "15", "f2": "5", "f3": "25"},
+                {"c": "3", "x": "2", "r": "7", "f1": "1", "f2": "5", "f3": "25"},
+                {"c": "5", "x": "3", "r": "14", "f1": "4", "f2": "8", "f3": "64"},
+                {"c": "4", "x": "5", "r": "29", "f1": "21", "f2": "9", "f3": "81"},
+                {"c": "3", "x": "4", "r": "19", "f1": "13", "f2": "7", "f3": "49"},
+                {"c": "1", "x": "5", "r": "26", "f1": "24", "f2": "6", "f3": "36"},
+                {"c": "6", "x": "2", "r": "10", "f1": "-2", "f2": "8", "f3": "64"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=2x^2-1\\). Wie groß ist \\(f(2)\\)?",
@@ -18,12 +34,42 @@
         {
             "frage": "Für welche \\(x\\) gilt \\((x-2)^2=4\\)?",
             "antworten": ["\\(x=0\\) oder \\(x=4\\)", "\\(x=-2\\) oder \\(x=2\\)", "\\(x=-2\\) oder \\(x=6\\)", "Nur \\(x=4\\)"],
-            "fehler": ["Verschiebung um \\(2\\) nach dem Wurzelziehen nicht berücksichtigt", "Abstand \\(4\\) statt \\(\\sqrt{4}=2\\) verwendet", "Minus-Zweig nach dem Wurzelziehen übersehen"]
+            "fehler": ["Verschiebung um \\(2\\) nach dem Wurzelziehen nicht berücksichtigt", "Abstand \\(4\\) statt \\(\\sqrt{4}=2\\) verwendet", "Minus-Zweig nach dem Wurzelziehen übersehen"],
+            "vorlage": {
+                "frage": "Für welche \\(x\\) gilt \\((x-[[d]])^2=[[q]]\\)?",
+                "antworten": ["\\(x=[[a]]\\) oder \\(x=[[b]]\\)","\\(x=[[nw]]\\) oder \\(x=[[w]]\\)","\\(x=[[u]]\\) oder \\(x=[[v]]\\)","Nur \\(x=[[b]]\\)"],
+                "fehler": ["Verschiebung um \\([[d]]\\) nach dem Wurzelziehen nicht berücksichtigt","Abstand \\([[q]]\\) statt \\(\\sqrt{[[q]]}=[[w]]\\) verwendet","Minus-Zweig nach dem Wurzelziehen übersehen"]
+            },
+            "rechnung": {"q": "w*w", "a": "d-w", "b": "d+w", "nw": "-w", "u": "d-w*w", "v": "d+w*w"},
+            "varianten": [
+                {"d": "2", "w": "2", "q": "4", "a": "0", "b": "4", "nw": "-2", "u": "-2", "v": "6"},
+                {"d": "3", "w": "2", "q": "4", "a": "1", "b": "5", "nw": "-2", "u": "-1", "v": "7"},
+                {"d": "1", "w": "3", "q": "9", "a": "-2", "b": "4", "nw": "-3", "u": "-8", "v": "10"},
+                {"d": "4", "w": "3", "q": "9", "a": "1", "b": "7", "nw": "-3", "u": "-5", "v": "13"},
+                {"d": "5", "w": "2", "q": "4", "a": "3", "b": "7", "nw": "-2", "u": "1", "v": "9"},
+                {"d": "2", "w": "3", "q": "9", "a": "-1", "b": "5", "nw": "-3", "u": "-7", "v": "11"},
+                {"d": "1", "w": "2", "q": "4", "a": "-1", "b": "3", "nw": "-2", "u": "-3", "v": "5"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=x^2-4\\). Für welche \\(x\\) gilt \\(f(x)=5\\)?",
             "antworten": ["\\(x=-3\\) oder \\(x=3\\)", "\\(x=-1\\) oder \\(x=1\\)", "\\(x=-9\\) oder \\(x=9\\)", "Nur \\(x=3\\)"],
-            "fehler": ["Beim Umstellen \\(-4\\) nicht auf die andere Seite gebracht", "Nicht die Wurzel aus \\(9\\), sondern \\(9\\) verwendet", "Negativen Wert beim Wurzelziehen übersehen"]
+            "fehler": ["Beim Umstellen \\(-4\\) nicht auf die andere Seite gebracht", "Nicht die Wurzel aus \\(9\\), sondern \\(9\\) verwendet", "Negativen Wert beim Wurzelziehen übersehen"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=x^2-[[c]]\\). Für welche \\(x\\) gilt \\(f(x)=[[y]]\\)?",
+                "antworten": ["\\(x=[[nw]]\\) oder \\(x=[[w]]\\)","\\(x=[[nv]]\\) oder \\(x=[[v]]\\)","\\(x=[[nq]]\\) oder \\(x=[[q]]\\)","Nur \\(x=[[w]]\\)"],
+                "fehler": ["Beim Umstellen \\(-[[c]]\\) nicht auf die andere Seite gebracht","Nicht die Wurzel aus \\([[q]]\\), sondern \\([[q]]\\) verwendet","Negativen Wert beim Wurzelziehen übersehen"]
+            },
+            "rechnung": {"y": "w*w-c", "q": "w*w", "nw": "-w", "v": "sqrt(w*w-2*c)", "nv": "-sqrt(w*w-2*c)", "nq": "-w*w"},
+            "varianten": [
+                {"c": "4", "w": "3", "y": "5", "q": "9", "nw": "-3", "v": "1", "nv": "-1", "nq": "-9"},
+                {"c": "8", "w": "5", "y": "17", "q": "25", "nw": "-5", "v": "3", "nv": "-3", "nq": "-25"},
+                {"c": "6", "w": "4", "y": "10", "q": "16", "nw": "-4", "v": "2", "nv": "-2", "nq": "-16"},
+                {"c": "12", "w": "5", "y": "13", "q": "25", "nw": "-5", "v": "1", "nv": "-1", "nq": "-25"},
+                {"c": "16", "w": "6", "y": "20", "q": "36", "nw": "-6", "v": "2", "nv": "-2", "nq": "-36"},
+                {"c": "20", "w": "7", "y": "29", "q": "49", "nw": "-7", "v": "3", "nv": "-3", "nq": "-49"},
+                {"c": "24", "w": "7", "y": "25", "q": "49", "nw": "-7", "v": "1", "nv": "-1", "nq": "-49"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=x^2+1\\). Für welche \\(x\\) gilt \\(f(x)=-3\\)?",

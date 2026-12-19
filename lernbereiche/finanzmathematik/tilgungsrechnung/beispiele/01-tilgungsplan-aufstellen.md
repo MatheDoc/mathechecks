@@ -10,14 +10,6 @@ $$
 A = \frac{18\,000 \cdot 1{,}035^6 \cdot 0{,}035}{1{,}035^6 - 1} \approx 3\,378{,}03\,\text{€}
 $$
 
-**Vorgehen pro Zeile**
-
-1. Zinsen aus der Restschuld zu Jahresbeginn: $Z_k = RK_{k-1} \cdot 0{,}035$
-2. Tilgung als Rest der Annuität: $T_k = A - Z_k$
-3. Neue Restschuld: $RK_k = RK_{k-1} - T_k$
-
-Jede Zelle wird auf Cent gerundet; mit den gerundeten Werten wird weitergerechnet.
-
 **Zeile 1**
 
 Zu Beginn ist die Restschuld die Darlehenssumme:
@@ -40,7 +32,7 @@ RK_2 &= 15\,251{,}97 - 2\,844{,}21 = 12\,407{,}76
 
 **Tilgungsplan (Auszug, Beträge in €)**
 
-| Jahr | Restschuld (Anfang) | Zinsen | Tilgung | Annuität | Restschuld (Ende) |
+| Jahr | Restschuld (Jahresanfang) | Zinsen | Tilgung | Annuität | Restschuld (Jahresende) |
 | 1 | 18 000,00 | 630,00 | 2 748,03 | 3 378,03 | 15 251,97 |
 | 2 | 15 251,97 | 533,82 | 2 844,21 | 3 378,03 | 12 407,76 |
 

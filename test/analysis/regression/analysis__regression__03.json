@@ -16,19 +16,46 @@
             "fehler": ["Zielwert als x-Wert eingesetzt statt als Funktionswert", "Nullstelle statt Erreichen des Zielwerts gesucht", "Zielwert fälschlich mit der Variablen multipliziert"]
         },
         {
-            "frage": "Ein Modell lautet \\(K(t)=2t+5\\). Welchen Wert prognostiziert es für \\(t=3\\)?",
+            "frage": "Ein Modell lautet \\(f(x)=2x+5\\). Welchen Wert prognostiziert es für \\(x=3\\)?",
             "antworten": ["\\(11\\)", "\\(10\\)", "\\(8\\)", "\\(21\\)"],
-            "fehler": ["Die Multiplikation \\(2\\cdot3\\) fälschlich als Addition \\(2+3\\) ausgeführt", "Nur \\(t+5\\) berechnet und den Faktor \\(2\\) vergessen", "Zuerst \\(2+5\\) addiert und danach mit \\(3\\) multipliziert"]
+            "fehler": ["Die Multiplikation \\(2\\cdot3\\) fälschlich als Addition \\(2+3\\) ausgeführt", "Nur \\(x+5\\) berechnet und den Faktor \\(2\\) vergessen", "Zuerst \\(2+5\\) addiert und danach mit \\(3\\) multipliziert"],
+            "vorlage": {
+                "frage": "Ein Modell lautet \\(f(x)=[[T]]\\). Welchen Wert prognostiziert es für \\(x=[[x]]\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Die Multiplikation \\([[m]]\\cdot[[x]]\\) fälschlich als Addition \\([[m]]+[[x]]\\) ausgeführt","Nur \\(x+[[c]]\\) berechnet und den Faktor \\([[m]]\\) vergessen","Zuerst \\([[m]]+[[c]]\\) addiert und danach mit \\([[x]]\\) multipliziert"]
+            },
+            "rechnung": {"T": "term(m,c)", "r": "m*x+c", "f1": "m+x+c", "f2": "x+c", "f3": "(m+c)*x"},
+            "varianten": [
+                {"m": "2", "c": "5", "x": "3", "T": "2x+5", "r": "11", "f1": "10", "f2": "8", "f3": "21"},
+                {"m": "3", "c": "4", "x": "2", "T": "3x+4", "r": "10", "f1": "9", "f2": "6", "f3": "14"},
+                {"m": "4", "c": "1", "x": "3", "T": "4x+1", "r": "13", "f1": "8", "f2": "4", "f3": "15"},
+                {"m": "2", "c": "7", "x": "4", "T": "2x+7", "r": "15", "f1": "13", "f2": "11", "f3": "36"},
+                {"m": "5", "c": "2", "x": "3", "T": "5x+2", "r": "17", "f1": "10", "f2": "5", "f3": "21"},
+                {"m": "3", "c": "6", "x": "5", "T": "3x+6", "r": "21", "f1": "14", "f2": "11", "f3": "45"},
+                {"m": "4", "c": "3", "x": "2", "T": "4x+3", "r": "11", "f1": "9", "f2": "5", "f3": "14"}
+            ]
         },
         {
-            "frage": "\\(K(t)\\) beschreibt eine Konzentration in mg/l. Welche Einheit hat der Wert \\(K(4)\\)?",
-            "antworten": ["mg/l", "Stunden", "mg", "Liter pro Stunde"],
-            "fehler": ["Einheit der Eingabegröße statt der Ausgabegröße gewählt", "Einheit der Konzentration unvollständig angegeben", "Eine Änderungsrate statt einer Konzentration angegeben"]
+            "frage": "\\(h(t)\\) beschreibt die Höhe einer Pflanze in cm, \\(t\\) in Wochen. Welche Einheit hat der Wert \\(h(4)\\)?",
+            "antworten": ["cm", "Wochen", "cm pro Woche", "cm²"],
+            "fehler": ["Einheit der Eingabegröße statt der Ausgabegröße gewählt", "Eine Änderungsrate statt einer Höhe angegeben", "Flächeneinheit statt Längeneinheit angegeben"]
         },
         {
-            "frage": "Die Gleichung \\(K(t)=25\\) hat die Lösungen \\(t=2\\) und \\(t=6\\). Gesucht ist der Zeitpunkt, an dem die fallende Konzentration wieder \\(25\\) erreicht. Welche Lösung passt?",
-            "antworten": ["\\(t=6\\)", "\\(t=2\\)", "Beide Zeitpunkte gleichzeitig", "Keine der beiden Lösungen"],
-            "fehler": ["Lösung aus der steigenden Phase gewählt", "Die geforderte fallende Phase nicht zur Auswahl einer Lösung genutzt", "Beide mathematischen Lösungen trotz passender später Lösung verworfen"]
+            "frage": "Ein Modell \\(f\\) steigt zunächst und fällt dann. Die Gleichung \\(f(x)=40\\) hat die Lösungen \\(x=3\\) und \\(x=9\\). Wann erreicht \\(f\\) in der fallenden Phase den Wert \\(40\\)?",
+            "antworten": ["bei \\(x=9\\)", "bei \\(x=3\\)", "bei beiden Werten", "bei keinem der beiden Werte"],
+            "fehler": ["Lösung aus der steigenden Phase gewählt", "Die geforderte fallende Phase nicht zur Auswahl einer Lösung genutzt", "Beide mathematischen Lösungen trotz passender später Lösung verworfen"],
+            "vorlage": {
+                "frage": "Ein Modell \\(f\\) steigt zunächst und fällt dann. Die Gleichung \\(f(x)=[[v]]\\) hat die Lösungen \\(x=[[a]]\\) und \\(x=[[b]]\\). Wann erreicht \\(f\\) in der fallenden Phase den Wert \\([[v]]\\)?",
+                "antworten": ["bei \\(x=[[b]]\\)","bei \\(x=[[a]]\\)","bei beiden Werten","bei keinem der beiden Werte"]
+            },
+            "varianten": [
+                {"a": "3", "b": "9", "v": "40"},
+                {"a": "2", "b": "6", "v": "25"},
+                {"a": "1", "b": "5", "v": "12"},
+                {"a": "4", "b": "10", "v": "30"},
+                {"a": "2", "b": "8", "v": "50"},
+                {"a": "5", "b": "11", "v": "20"}
+            ]
         },
         {
             "frage": "Eine Prognose liegt innerhalb des Bereichs der gemessenen x-Werte. Wie heißt das?",
@@ -41,14 +68,14 @@
             "fehler": ["Extrapolation fälschlich als exakte Vorhersage angesehen", "Datenbereich mit der Funktionsart verwechselt", "Ohne Begründung einen festen Prognosewert angenommen"]
         },
         {
-            "frage": "Ein Modell für eine Konzentration liefert \\(-3\\) mg/l. Wie ist dieser Wert im Sachkontext zu beurteilen?",
-            "antworten": ["Er ist für eine Konzentration unplausibel.", "Er ist immer eine besonders genaue Prognose.", "Er bedeutet \\(3\\) Stunden.", "Er beweist, dass keine Regression durchgeführt wurde."],
+            "frage": "Ein Modell für die täglich verkauften Eintrittskarten (\\(t\\) in Tagen) liefert den Wert \\(-30\\). Wie ist dieser Wert im Sachkontext zu beurteilen?",
+            "antworten": ["Er ist für eine Anzahl unplausibel.", "Er ist eine besonders genaue Prognose.", "Er bedeutet \\(30\\) Tage.", "Er beweist, dass keine Regression durchgeführt wurde."],
             "fehler": ["Negatives Ergebnis fälschlich als Gütezeichen gedeutet", "Ausgabegröße und Eingabegröße verwechselt", "Unplausibles Modellergebnis fälschlich als Beweis gegen jede Regression gedeutet"]
         },
         {
-            "frage": "In einem Modell ist \\(t\\) die Zeit in Stunden nach Einnahme eines Medikaments. Was bedeutet \\(t=0\\)?",
-            "antworten": ["den Zeitpunkt der Einnahme", "eine Stunde nach der Einnahme", "das Ende der Wirkung", "eine Konzentration von null mg/l"],
-            "fehler": ["Zeitwert \\(0\\) fälschlich als eine Stunde gedeutet", "Ohne Modellinformation das Wirkungsende angenommen", "Eingabewert fälschlich als Konzentrationswert gedeutet"]
+            "frage": "In einem Modell ist \\(t\\) die Zeit in Tagen seit Beginn einer Messreihe. Was bedeutet \\(t=0\\)?",
+            "antworten": ["den Beginn der Messreihe", "einen Tag nach Beginn der Messreihe", "das Ende der Messreihe", "einen Messwert von null"],
+            "fehler": ["Zeitwert \\(0\\) fälschlich als einen Tag gedeutet", "Ohne Modellinformation das Ende der Messreihe angenommen", "Eingabewert fälschlich als Messwert gedeutet"]
         }
     ]
 }

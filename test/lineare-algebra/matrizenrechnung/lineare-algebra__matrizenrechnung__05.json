@@ -18,7 +18,19 @@
         {
             "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) lauten die ersten Einträge der Zeilen \\(Z_1,Z_2,Z_3\\) links \\(1,1,3\\). Welche Umformung eliminiert den ersten Eintrag in \\(Z_3\\)?",
             "antworten": ["\\(Z_3\\leftarrow Z_3-3Z_1\\)", "\\(Z_3\\leftarrow Z_3-Z_1\\)", "\\(Z_1\\leftarrow Z_1-3Z_3\\)", "\\(Z_3\\leftarrow 3Z_3-Z_1\\)"],
-            "fehler": ["Falsches Vielfaches von \\(Z_1\\) verwendet", "Falsche Zielzeile verändert", "Linearkombination eliminiert den Eintrag nicht"]
+            "fehler": ["Falsches Vielfaches von \\(Z_1\\) verwendet", "Falsche Zielzeile verändert", "Linearkombination eliminiert den Eintrag nicht"],
+            "vorlage": {
+                "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) lauten die ersten Einträge der Zeilen \\(Z_1,Z_2,Z_3\\) links \\(1,1,[[k]]\\). Welche Umformung eliminiert den ersten Eintrag in \\(Z_3\\)?",
+                "antworten": ["\\(Z_3\\leftarrow Z_3-[[k]]Z_1\\)","\\(Z_3\\leftarrow Z_3-Z_1\\)","\\(Z_1\\leftarrow Z_1-[[k]]Z_3\\)","\\(Z_3\\leftarrow [[k]]Z_3-Z_1\\)"]
+            },
+            "varianten": [
+                {"k": "3"},
+                {"k": "2"},
+                {"k": "4"},
+                {"k": "5"},
+                {"k": "6"},
+                {"k": "7"}
+            ]
         },
         {
             "frage": "Eine 3×3-Matrix wird durch Vorwärtselimination in obere Dreiecksform gebracht. Welches Nullmuster ist das Ziel?",

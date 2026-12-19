@@ -33,12 +33,40 @@
         {
             "frage": "Ein Taxi verlangt \\(5\\) € Grundgebühr und \\(2\\) € pro Kilometer. Wie viel kosten \\(3\\) km?",
             "antworten": ["\\(11\\) €", "\\(6\\) €", "\\(10\\) €", "\\(7\\) €"],
-            "fehler": ["Nur die Kilometerkosten berechnet", "Grundgebühr mit dem Kilometerpreis multipliziert", "Grundgebühr und Kilometerpreis nur einmal addiert"]
+            "fehler": ["Nur die Kilometerkosten berechnet", "Grundgebühr mit dem Kilometerpreis multipliziert", "Grundgebühr und Kilometerpreis nur einmal addiert"],
+            "vorlage": {
+                "frage": "Ein Taxi verlangt \\([[g]]\\) € Grundgebühr und \\([[k]]\\) € pro Kilometer. Wie viel kosten \\([[n]]\\) km?",
+                "antworten": ["\\([[r]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"r": "g+k*n", "f1": "k*n", "f2": "g*k", "f3": "g+k"},
+            "varianten": [
+                {"g": "5", "k": "2", "n": "3", "r": "11", "f1": "6", "f2": "10", "f3": "7"},
+                {"g": "4", "k": "2", "n": "5", "r": "14", "f1": "10", "f2": "8", "f3": "6"},
+                {"g": "3", "k": "2", "n": "4", "r": "11", "f1": "8", "f2": "6", "f3": "5"},
+                {"g": "6", "k": "3", "n": "2", "r": "12", "f1": "6", "f2": "18", "f3": "9"},
+                {"g": "5", "k": "3", "n": "4", "r": "17", "f1": "12", "f2": "15", "f3": "8"},
+                {"g": "2", "k": "3", "n": "5", "r": "17", "f1": "15", "f2": "6", "f3": "5"},
+                {"g": "4", "k": "3", "n": "3", "r": "13", "f1": "9", "f2": "12", "f3": "7"}
+            ]
         },
         {
             "frage": "Ein Wasservorrat in Litern wird durch \\(V(t)=-5t+30\\) beschrieben, mit \\(t\\) in Stunden. Wie viele Liter sind nach \\(4\\) Stunden vorhanden?",
             "antworten": ["\\(10\\) Liter", "\\(20\\) Liter", "\\(50\\) Liter", "\\(6\\) Liter"],
-            "fehler": ["Nur den Abfluss nach vier Stunden angegeben", "Vorzeichen der Abnahme vertauscht", "Anfangswert durch die Abnahmerate geteilt: \\(30:5=6\\)"]
+            "fehler": ["Nur den Abfluss nach vier Stunden angegeben", "Vorzeichen der Abnahme vertauscht", "Anfangswert durch die Abnahmerate geteilt: \\(30:5=6\\)"],
+            "vorlage": {
+                "frage": "Ein Wasservorrat in Litern wird durch \\(V(t)=-5t+[[b]]\\) beschrieben, mit \\(t\\) in Stunden. Wie viele Liter sind nach \\(4\\) Stunden vorhanden?",
+                "antworten": ["\\([[r]]\\) Liter","\\(20\\) Liter","\\([[s]]\\) Liter","\\([[q]]\\) Liter"],
+                "fehler": ["Nur den Abfluss nach vier Stunden angegeben","Vorzeichen der Abnahme vertauscht","Anfangswert durch die Abnahmerate geteilt: \\([[b]]:5=[[q]]\\)"]
+            },
+            "rechnung": {"r": "b-20", "s": "b+20", "q": "b/5"},
+            "varianten": [
+                {"b": "30", "r": "10", "s": "50", "q": "6"},
+                {"b": "50", "r": "30", "s": "70", "q": "10"},
+                {"b": "45", "r": "25", "s": "65", "q": "9"},
+                {"b": "35", "r": "15", "s": "55", "q": "7"},
+                {"b": "60", "r": "40", "s": "80", "q": "12"},
+                {"b": "55", "r": "35", "s": "75", "q": "11"}
+            ]
         },
         {
             "frage": "Beim Kauf von Heften entstehen Kosten, die durch \\(K(x)=3x+6\\) beschrieben werden. Wofür steht \\(x\\) in diesem Modell?",
@@ -48,7 +76,22 @@
         {
             "frage": "Eine Füllmenge wird durch \\(F(t)=3t+10\\) beschrieben. Wie groß ist \\(F(2)\\)?",
             "antworten": ["\\(16\\)", "\\(13\\)", "\\(20\\)", "\\(8\\)"],
-            "fehler": ["Die Zeit nicht mit der Änderungsrate multipliziert", "Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \\(10\\cdot2=20\\)", "Zeit vom Anfangswert abgezogen: \\(10-2=8\\)"]
+            "fehler": ["Die Zeit nicht mit der Änderungsrate multipliziert", "Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \\(10\\cdot2=20\\)", "Zeit vom Anfangswert abgezogen: \\(10-2=8\\)"],
+            "vorlage": {
+                "frage": "Eine Füllmenge wird durch \\(F(t)=[[m]]t+[[b]]\\) beschrieben. Wie groß ist \\(F(2)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[fb]]\\)","\\([[fc]]\\)"],
+                "fehler": ["Die Zeit nicht mit der Änderungsrate multipliziert","Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \\([[b]]\\cdot2=[[fb]]\\)","Zeit vom Anfangswert abgezogen: \\([[b]]-2=[[fc]]\\)"]
+            },
+            "rechnung": {"r": "2*m+b", "f1": "m+b", "fb": "2*b", "fc": "b-2"},
+            "varianten": [
+                {"m": "3", "b": "10", "r": "16", "f1": "13", "fb": "20", "fc": "8"},
+                {"m": "4", "b": "7", "r": "15", "f1": "11", "fb": "14", "fc": "5"},
+                {"m": "5", "b": "6", "r": "16", "f1": "11", "fb": "12", "fc": "4"},
+                {"m": "2", "b": "9", "r": "13", "f1": "11", "fb": "18", "fc": "7"},
+                {"m": "4", "b": "12", "r": "20", "f1": "16", "fb": "24", "fc": "10"},
+                {"m": "6", "b": "5", "r": "17", "f1": "11", "fb": "10", "fc": "3"},
+                {"m": "3", "b": "8", "r": "14", "f1": "11", "fb": "16", "fc": "6"}
+            ]
         }
     ]
 }

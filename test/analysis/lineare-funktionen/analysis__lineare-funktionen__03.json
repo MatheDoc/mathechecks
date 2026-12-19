@@ -3,32 +3,111 @@
         {
             "frage": "Ein Graph steigt pro Einheit nach rechts um \\(2\\) Einheiten nach oben. Welche Steigung hat er?",
             "antworten": ["\\(m=2\\)", "\\(m=-2\\)", "\\(m=1\\)", "\\(m=0\\)"],
-            "fehler": ["Vorzeichen der Steigung vertauscht", "Schrittweite nach rechts statt Höhenänderung verwendet", "Horizontale Gerade angenommen"]
+            "fehler": ["Vorzeichen der Steigung vertauscht", "Schrittweite nach rechts statt Höhenänderung verwendet", "Horizontale Gerade angenommen"],
+            "vorlage": {
+                "frage": "Ein Graph steigt pro Einheit nach rechts um \\([[m]]\\) Einheiten nach oben. Welche Steigung hat er?",
+                "antworten": ["\\(m=[[m]]\\)","\\(m=[[n]]\\)","\\(m=1\\)","\\(m=0\\)"]
+            },
+            "rechnung": {"n": "-m"},
+            "varianten": [
+                {"m": "2", "n": "-2"},
+                {"m": "3", "n": "-3"},
+                {"m": "4", "n": "-4"},
+                {"m": "5", "n": "-5"},
+                {"m": "6", "n": "-6"}
+            ]
         },
         {
             "frage": "Ein Graph fällt pro Einheit nach rechts um \\(3\\) Einheiten nach unten. Welche Steigung hat er?",
             "antworten": ["\\(m=-3\\)", "\\(m=3\\)", "\\(m=-1\\)", "\\(m=0\\)"],
-            "fehler": ["Betrag ohne negatives Vorzeichen verwendet", "Schrittweite nach rechts statt Höhenänderung verwendet", "Horizontale Gerade angenommen"]
+            "fehler": ["Betrag ohne negatives Vorzeichen verwendet", "Schrittweite nach rechts statt Höhenänderung verwendet", "Horizontale Gerade angenommen"],
+            "vorlage": {
+                "frage": "Ein Graph fällt pro Einheit nach rechts um \\([[k]]\\) Einheiten nach unten. Welche Steigung hat er?",
+                "antworten": ["\\(m=[[r]]\\)","\\(m=[[k]]\\)","\\(m=-1\\)","\\(m=0\\)"]
+            },
+            "rechnung": {"r": "-k"},
+            "varianten": [
+                {"k": "3", "r": "-3"},
+                {"k": "2", "r": "-2"},
+                {"k": "4", "r": "-4"},
+                {"k": "5", "r": "-5"},
+                {"k": "6", "r": "-6"}
+            ]
         },
         {
             "frage": "Ein Graph schneidet die y-Achse bei \\((0\\mid 4)\\). Wie groß ist \\(b\\) in \\(f(x)=mx+b\\)?",
             "antworten": ["\\(b=4\\)", "\\(b=0\\)", "\\(b=-4\\)", "\\(b=1\\)"],
-            "fehler": ["x-Koordinate statt y-Koordinate verwendet", "Vorzeichen des Achsenabschnitts vertauscht", "Steigung \\(1\\) ohne Angabe angenommen"]
+            "fehler": ["x-Koordinate statt y-Koordinate verwendet", "Vorzeichen des Achsenabschnitts vertauscht", "Steigung \\(1\\) ohne Angabe angenommen"],
+            "vorlage": {
+                "frage": "Ein Graph schneidet die y-Achse bei \\((0\\mid [[b]])\\). Wie groß ist \\(b\\) in \\(f(x)=mx+b\\)?",
+                "antworten": ["\\(b=[[b]]\\)","\\(b=0\\)","\\(b=[[n]]\\)","\\(b=1\\)"]
+            },
+            "rechnung": {"n": "-b"},
+            "varianten": [
+                {"b": "4", "n": "-4"},
+                {"b": "3", "n": "-3"},
+                {"b": "5", "n": "-5"},
+                {"b": "2", "n": "-2"},
+                {"b": "6", "n": "-6"},
+                {"b": "7", "n": "-7"}
+            ]
         },
         {
             "frage": "Ein Graph schneidet die y-Achse bei \\((0\\mid -2)\\). Wie groß ist \\(b\\) in \\(f(x)=mx+b\\)?",
             "antworten": ["\\(b=-2\\)", "\\(b=2\\)", "\\(b=0\\)", "\\(b=-1\\)"],
-            "fehler": ["Vorzeichen des Achsenabschnitts vertauscht", "x-Koordinate statt y-Koordinate verwendet", "Steigung mit y-Achsenabschnitt verwechselt"]
+            "fehler": ["Vorzeichen des Achsenabschnitts vertauscht", "x-Koordinate statt y-Koordinate verwendet", "Steigung mit y-Achsenabschnitt verwechselt"],
+            "vorlage": {
+                "frage": "Ein Graph schneidet die y-Achse bei \\((0\\mid [[b]])\\). Wie groß ist \\(b\\) in \\(f(x)=mx+b\\)?",
+                "antworten": ["\\(b=[[b]]\\)","\\(b=[[p]]\\)","\\(b=0\\)","\\(b=-1\\)"]
+            },
+            "rechnung": {"p": "-b"},
+            "varianten": [
+                {"b": "-2", "p": "2"},
+                {"b": "-3", "p": "3"},
+                {"b": "-4", "p": "4"},
+                {"b": "-5", "p": "5"},
+                {"b": "-6", "p": "6"}
+            ]
         },
         {
             "frage": "Ein Graph schneidet die y-Achse bei \\(1\\) und steigt pro Einheit nach rechts um \\(3\\). Welche Gleichung gehört zum Graphen?",
             "antworten": ["\\(f(x)=3x+1\\)", "\\(f(x)=x+3\\)", "\\(f(x)=-3x+1\\)", "\\(f(x)=3x-1\\)"],
-            "fehler": ["Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
+            "fehler": ["Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen der Steigung vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
+            "vorlage": {
+                "frage": "Ein Graph schneidet die y-Achse bei \\([[b]]\\) und steigt pro Einheit nach rechts um \\([[m]]\\). Welche Gleichung gehört zum Graphen?",
+                "antworten": ["\\(f(x)=[[T]]\\)","\\(f(x)=[[Ta]]\\)","\\(f(x)=[[Tb]]\\)","\\(f(x)=[[Tc]]\\)"]
+            },
+            "rechnung": {"T": "term(m,b)", "Ta": "term(b,m)", "Tb": "term(-m,b)", "Tc": "term(m,-b)"},
+            "varianten": [
+                {"b": "1", "m": "3", "T": "3x+1", "Ta": "x+3", "Tb": "-3x+1", "Tc": "3x-1"},
+                {"b": "2", "m": "3", "T": "3x+2", "Ta": "2x+3", "Tb": "-3x+2", "Tc": "3x-2"},
+                {"b": "4", "m": "2", "T": "2x+4", "Ta": "4x+2", "Tb": "-2x+4", "Tc": "2x-4"},
+                {"b": "1", "m": "2", "T": "2x+1", "Ta": "x+2", "Tb": "-2x+1", "Tc": "2x-1"},
+                {"b": "3", "m": "5", "T": "5x+3", "Ta": "3x+5", "Tb": "-5x+3", "Tc": "5x-3"},
+                {"b": "5", "m": "4", "T": "4x+5", "Ta": "5x+4", "Tb": "-4x+5", "Tc": "4x-5"},
+                {"b": "2", "m": "4", "T": "4x+2", "Ta": "2x+4", "Tb": "-4x+2", "Tc": "4x-2"},
+                {"b": "1", "m": "5", "T": "5x+1", "Ta": "x+5", "Tb": "-5x+1", "Tc": "5x-1"}
+            ]
         },
         {
             "frage": "Ein Graph schneidet die y-Achse bei \\(5\\) und fällt pro Einheit nach rechts um \\(2\\). Welche Gleichung gehört zum Graphen?",
             "antworten": ["\\(g(x)=-2x+5\\)", "\\(g(x)=2x+5\\)", "\\(g(x)=-5x+2\\)", "\\(g(x)=-2x-5\\)"],
-            "fehler": ["Steigung mit falschem Vorzeichen verwendet", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
+            "fehler": ["Steigung mit falschem Vorzeichen verwendet", "Steigung und y-Achsenabschnitt vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
+            "vorlage": {
+                "frage": "Ein Graph schneidet die y-Achse bei \\([[b]]\\) und fällt pro Einheit nach rechts um \\([[k]]\\). Welche Gleichung gehört zum Graphen?",
+                "antworten": ["\\(g(x)=[[T]]\\)","\\(g(x)=[[Ta]]\\)","\\(g(x)=[[Tb]]\\)","\\(g(x)=[[Tc]]\\)"]
+            },
+            "rechnung": {"T": "term(-k,b)", "Ta": "term(k,b)", "Tb": "term(-b,k)", "Tc": "term(-k,-b)"},
+            "varianten": [
+                {"b": "5", "k": "2", "T": "-2x+5", "Ta": "2x+5", "Tb": "-5x+2", "Tc": "-2x-5"},
+                {"b": "4", "k": "3", "T": "-3x+4", "Ta": "3x+4", "Tb": "-4x+3", "Tc": "-3x-4"},
+                {"b": "6", "k": "2", "T": "-2x+6", "Ta": "2x+6", "Tb": "-6x+2", "Tc": "-2x-6"},
+                {"b": "3", "k": "4", "T": "-4x+3", "Ta": "4x+3", "Tb": "-3x+4", "Tc": "-4x-3"},
+                {"b": "1", "k": "3", "T": "-3x+1", "Ta": "3x+1", "Tb": "-x+3", "Tc": "-3x-1"},
+                {"b": "2", "k": "5", "T": "-5x+2", "Ta": "5x+2", "Tb": "-2x+5", "Tc": "-5x-2"},
+                {"b": "3", "k": "2", "T": "-2x+3", "Ta": "2x+3", "Tb": "-3x+2", "Tc": "-2x-3"},
+                {"b": "1", "k": "4", "T": "-4x+1", "Ta": "4x+1", "Tb": "-x+4", "Tc": "-4x-1"}
+            ]
         },
         {
             "frage": "Ein horizontaler Graph verläuft durch \\((0\\mid 3)\\). Welche Gleichung gehört zum Graphen?",

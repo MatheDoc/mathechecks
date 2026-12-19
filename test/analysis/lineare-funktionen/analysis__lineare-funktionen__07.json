@@ -8,7 +8,27 @@
         {
             "frage": "Gegeben ist \\(f(x)=2x-6\\). Wo liegt die Nullstelle?",
             "antworten": ["\\(x_0=3\\)", "\\(x_0=-3\\)", "\\(x_0=6\\)", "\\(x_0=2\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Konstanten Term ohne Division durch \\(2\\) übernommen", "Steigung statt Nullstelle angegeben"]
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Konstanten Term ohne Division durch \\(2\\) übernommen", "Steigung statt Nullstelle angegeben"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\). Wo liegt die Nullstelle?",
+                "antworten": ["\\(x_0=[[r]]\\)","\\(x_0=[[n]]\\)","\\(x_0=[[p]]\\)","\\(x_0=[[m]]\\)"],
+                "fehler": ["Vorzeichen beim Auflösen vertauscht","Konstanten Term ohne Division durch \\([[m]]\\) übernommen","Steigung statt Nullstelle angegeben"]
+            },
+            "rechnung": {"T": "term(m,-m*r)", "n": "-r", "p": "m*r"},
+            "varianten": [
+                {"m": "2", "r": "3", "T": "2x-6", "n": "-3", "p": "6"},
+                {"m": "3", "r": "2", "T": "3x-6", "n": "-2", "p": "6"},
+                {"m": "2", "r": "4", "T": "2x-8", "n": "-4", "p": "8"},
+                {"m": "4", "r": "2", "T": "4x-8", "n": "-2", "p": "8"},
+                {"m": "5", "r": "2", "T": "5x-10", "n": "-2", "p": "10"},
+                {"m": "2", "r": "5", "T": "2x-10", "n": "-5", "p": "10"},
+                {"m": "3", "r": "4", "T": "3x-12", "n": "-4", "p": "12"},
+                {"m": "4", "r": "3", "T": "4x-12", "n": "-3", "p": "12"},
+                {"m": "2", "r": "6", "T": "2x-12", "n": "-6", "p": "12"},
+                {"m": "5", "r": "3", "T": "5x-15", "n": "-3", "p": "15"},
+                {"m": "3", "r": "5", "T": "3x-15", "n": "-5", "p": "15"},
+                {"m": "6", "r": "2", "T": "6x-12", "n": "-2", "p": "12"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=-x+4\\). Wo liegt die Nullstelle?",
@@ -18,12 +38,46 @@
         {
             "frage": "Gegeben ist \\(f(x)=0{,}5x+2\\). Wo liegt die Nullstelle?",
             "antworten": ["\\(x_0=-4\\)", "\\(x_0=4\\)", "\\(x_0=-2\\)", "\\(x_0=2{,}5\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Nach \\(0{,}5x=-2\\) nicht durch \\(0{,}5\\) geteilt", "Koeffizient und y-Achsenabschnitt addiert"]
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Nach \\(0{,}5x=-2\\) nicht durch \\(0{,}5\\) geteilt", "Koeffizient und y-Achsenabschnitt addiert"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=0{,}5x+[[b]]\\). Wo liegt die Nullstelle?",
+                "antworten": ["\\(x_0=[[r]]\\)","\\(x_0=[[f1]]\\)","\\(x_0=[[nb]]\\)","\\(x_0=[[f3]]\\)"],
+                "fehler": ["Vorzeichen beim Auflösen vertauscht","Nach \\(0{,}5x=[[nb]]\\) nicht durch \\(0{,}5\\) geteilt","Koeffizient und y-Achsenabschnitt addiert"]
+            },
+            "rechnung": {"r": "-2*b", "f1": "2*b", "nb": "-b", "f3": "0.5+b"},
+            "varianten": [
+                {"b": "2", "r": "-4", "f1": "4", "nb": "-2", "f3": "2{,}5"},
+                {"b": "1", "r": "-2", "f1": "2", "nb": "-1", "f3": "1{,}5"},
+                {"b": "3", "r": "-6", "f1": "6", "nb": "-3", "f3": "3{,}5"},
+                {"b": "4", "r": "-8", "f1": "8", "nb": "-4", "f3": "4{,}5"},
+                {"b": "5", "r": "-10", "f1": "10", "nb": "-5", "f3": "5{,}5"},
+                {"b": "6", "r": "-12", "f1": "12", "nb": "-6", "f3": "6{,}5"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=3x+6\\). Wo liegt die Nullstelle?",
             "antworten": ["\\(x_0=-2\\)", "\\(x_0=2\\)", "\\(x_0=-6\\)", "\\(x_0=3\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Konstanten Term ohne Division durch \\(3\\) übernommen", "Steigung statt Nullstelle angegeben"]
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Konstanten Term ohne Division durch \\(3\\) übernommen", "Steigung statt Nullstelle angegeben"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\). Wo liegt die Nullstelle?",
+                "antworten": ["\\(x_0=[[r]]\\)","\\(x_0=[[k]]\\)","\\(x_0=[[p]]\\)","\\(x_0=[[m]]\\)"],
+                "fehler": ["Vorzeichen beim Auflösen vertauscht","Konstanten Term ohne Division durch \\([[m]]\\) übernommen","Steigung statt Nullstelle angegeben"]
+            },
+            "rechnung": {"T": "term(m,m*k)", "r": "-k", "p": "-m*k"},
+            "varianten": [
+                {"m": "3", "k": "2", "T": "3x+6", "r": "-2", "p": "-6"},
+                {"m": "2", "k": "3", "T": "2x+6", "r": "-3", "p": "-6"},
+                {"m": "2", "k": "4", "T": "2x+8", "r": "-4", "p": "-8"},
+                {"m": "4", "k": "2", "T": "4x+8", "r": "-2", "p": "-8"},
+                {"m": "5", "k": "2", "T": "5x+10", "r": "-2", "p": "-10"},
+                {"m": "2", "k": "5", "T": "2x+10", "r": "-5", "p": "-10"},
+                {"m": "3", "k": "4", "T": "3x+12", "r": "-4", "p": "-12"},
+                {"m": "4", "k": "3", "T": "4x+12", "r": "-3", "p": "-12"},
+                {"m": "2", "k": "6", "T": "2x+12", "r": "-6", "p": "-12"},
+                {"m": "5", "k": "3", "T": "5x+15", "r": "-3", "p": "-15"},
+                {"m": "3", "k": "5", "T": "3x+15", "r": "-5", "p": "-15"},
+                {"m": "6", "k": "2", "T": "6x+12", "r": "-2", "p": "-12"}
+            ]
         },
         {
             "frage": "Eine lineare Funktion hat \\(m>0\\) und die Nullstelle \\(x_0=2\\). Wo gilt \\(f(x)>0\\)?",
@@ -43,12 +97,41 @@
         {
             "frage": "Gegeben ist \\(f(x)=2x-6\\). In welchem Punkt schneidet der Graph die y-Achse?",
             "antworten": ["\\((0\\mid -6)\\)", "\\((3\\mid 0)\\)", "\\((-6\\mid 0)\\)", "\\((0\\mid 6)\\)"],
-            "fehler": ["Schnittpunkt mit der x-Achse angegeben", "Koordinaten vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"]
+            "fehler": ["Schnittpunkt mit der x-Achse angegeben", "Koordinaten vertauscht", "Vorzeichen des y-Achsenabschnitts vertauscht"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\). In welchem Punkt schneidet der Graph die y-Achse?",
+                "antworten": ["\\((0\\mid [[b]])\\)","\\(([[r]]\\mid 0)\\)","\\(([[b]]\\mid 0)\\)","\\((0\\mid [[p]])\\)"]
+            },
+            "rechnung": {"T": "term(m,-m*r)", "b": "-m*r", "p": "m*r"},
+            "varianten": [
+                {"m": "2", "r": "3", "T": "2x-6", "b": "-6", "p": "6"},
+                {"m": "3", "r": "2", "T": "3x-6", "b": "-6", "p": "6"},
+                {"m": "2", "r": "4", "T": "2x-8", "b": "-8", "p": "8"},
+                {"m": "4", "r": "2", "T": "4x-8", "b": "-8", "p": "8"},
+                {"m": "5", "r": "2", "T": "5x-10", "b": "-10", "p": "10"},
+                {"m": "3", "r": "4", "T": "3x-12", "b": "-12", "p": "12"},
+                {"m": "2", "r": "5", "T": "2x-10", "b": "-10", "p": "10"},
+                {"m": "4", "r": "3", "T": "4x-12", "b": "-12", "p": "12"}
+            ]
         },
         {
             "frage": "Gegeben ist \\(f(x)=-2x+4\\). Für welchen Bereich gilt \\(f(x)>0\\)?",
             "antworten": ["Für \\(x<2\\)", "Für \\(x>2\\)", "Für \\(x<4\\)", "Für \\(x>4\\)"],
-            "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "Y-Achsenabschnitt statt Nullstelle als Grenze verwendet", "Y-Achsenabschnitt als Grenze verwendet und zusätzlich die Seite vertauscht"]
+            "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "Y-Achsenabschnitt statt Nullstelle als Grenze verwendet", "Y-Achsenabschnitt als Grenze verwendet und zusätzlich die Seite vertauscht"],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f(x)=[[T]]\\). Für welchen Bereich gilt \\(f(x)>0\\)?",
+                "antworten": ["Für \\(x<[[r]]\\)","Für \\(x>[[r]]\\)","Für \\(x<[[b]]\\)","Für \\(x>[[b]]\\)"]
+            },
+            "rechnung": {"T": "term(-k,k*r)", "b": "k*r"},
+            "varianten": [
+                {"k": "2", "r": "2", "T": "-2x+4", "b": "4"},
+                {"k": "2", "r": "3", "T": "-2x+6", "b": "6"},
+                {"k": "3", "r": "2", "T": "-3x+6", "b": "6"},
+                {"k": "4", "r": "2", "T": "-4x+8", "b": "8"},
+                {"k": "2", "r": "5", "T": "-2x+10", "b": "10"},
+                {"k": "3", "r": "3", "T": "-3x+9", "b": "9"},
+                {"k": "5", "r": "2", "T": "-5x+10", "b": "10"}
+            ]
         }
     ]
 }

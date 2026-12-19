@@ -68,6 +68,21 @@
                 "\\(x_G\\) statt \\(x_G^2\\) abgezogen",
                 "Quadrat von \\(3\\) falsch berechnet",
                 "Vorzeichen des x-Terms vertauscht"
+            ],
+            "vorlage": {
+                "frage": "Die Gleichgewichtsmenge ist \\(x_G=[[x]]\\) und \\(p_N(x)=[[c]]-x^2\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
+                "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\([[f3]]\\) GE/ME"],
+                "fehler": ["\\(x_G\\) statt \\(x_G^2\\) abgezogen","Quadrat von \\([[x]]\\) falsch berechnet","Vorzeichen des x-Terms vertauscht"]
+            },
+            "rechnung": {"r": "c-x*x", "f1": "c-x", "f2": "c-2*x", "f3": "c+x*x"},
+            "varianten": [
+                {"x": "3", "c": "18", "r": "9", "f1": "15", "f2": "12", "f3": "27"},
+                {"x": "4", "c": "30", "r": "14", "f1": "26", "f2": "22", "f3": "46"},
+                {"x": "5", "c": "40", "r": "15", "f1": "35", "f2": "30", "f3": "65"},
+                {"x": "3", "c": "25", "r": "16", "f1": "22", "f2": "19", "f3": "34"},
+                {"x": "4", "c": "20", "r": "4", "f1": "16", "f2": "12", "f3": "36"},
+                {"x": "6", "c": "50", "r": "14", "f1": "44", "f2": "38", "f3": "86"},
+                {"x": "3", "c": "12", "r": "3", "f1": "9", "f2": "6", "f3": "21"}
             ]
         },
         {
@@ -82,6 +97,19 @@
                 "Gleichgewichtsmenge und Gleichgewichtspreis addiert",
                 "Differenz statt Produkt berechnet",
                 "Gleichgewichtspreis quadriert statt mit der Gleichgewichtsmenge multipliziert"
+            ],
+            "vorlage": {
+                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\) ME und \\(p_G=[[p]]\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
+                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+            },
+            "rechnung": {"r": "x*p", "f1": "x+p", "f2": "p-x", "f3": "p*p"},
+            "varianten": [
+                {"x": "4", "p": "7", "r": "28", "f1": "11", "f2": "3", "f3": "49"},
+                {"x": "5", "p": "8", "r": "40", "f1": "13", "f2": "3", "f3": "64"},
+                {"x": "3", "p": "9", "r": "27", "f1": "12", "f2": "6", "f3": "81"},
+                {"x": "6", "p": "10", "r": "60", "f1": "16", "f2": "4", "f3": "100"},
+                {"x": "2", "p": "11", "r": "22", "f1": "13", "f2": "9", "f3": "121"},
+                {"x": "8", "p": "12", "r": "96", "f1": "20", "f2": "4", "f3": "144"}
             ]
         },
         {
@@ -138,6 +166,19 @@
                 "Art des Überschusses vertauscht",
                 "Mengen addiert statt subtrahiert",
                 "Art vertauscht und Mengen addiert"
+            ],
+            "vorlage": {
+                "frage": "Bei einem festgelegten Preis werden \\([[n]]\\) ME nachgefragt und \\([[a]]\\) ME angeboten. Was liegt vor?",
+                "antworten": ["Nachfrageüberschuss von \\([[d]]\\) ME","Angebotsüberschuss von \\([[d]]\\) ME","Nachfrageüberschuss von \\([[s]]\\) ME","Angebotsüberschuss von \\([[s]]\\) ME"]
+            },
+            "rechnung": {"d": "n-a", "s": "n+a"},
+            "varianten": [
+                {"n": "30", "a": "22", "d": "8", "s": "52"},
+                {"n": "25", "a": "18", "d": "7", "s": "43"},
+                {"n": "40", "a": "31", "d": "9", "s": "71"},
+                {"n": "18", "a": "11", "d": "7", "s": "29"},
+                {"n": "50", "a": "36", "d": "14", "s": "86"},
+                {"n": "28", "a": "15", "d": "13", "s": "43"}
             ]
         }
     ]

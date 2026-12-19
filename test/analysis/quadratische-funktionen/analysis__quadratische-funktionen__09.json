@@ -23,7 +23,22 @@
         {
             "frage": "Welche Normalform gehört zu \\(f(x)=(x-2)^2+1\\)?",
             "antworten": ["\\(f(x)=x^2-4x+5\\)", "\\(f(x)=x^2-4x+3\\)", "\\(f(x)=x^2-2x+5\\)", "\\(f(x)=x^2+4x+5\\)"],
-            "fehler": ["Beim Ausmultiplizieren den konstanten Term \\(4\\) fälschlich um \\(1\\) vermindert", "Den mittleren Term von \\((x-2)^2\\) als \\(-2x\\) statt \\(-4x\\) gebildet", "Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht"]
+            "fehler": ["Beim Ausmultiplizieren den konstanten Term \\(4\\) fälschlich um \\(1\\) vermindert", "Den mittleren Term von \\((x-2)^2\\) als \\(-2x\\) statt \\(-4x\\) gebildet", "Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht"],
+            "vorlage": {
+                "frage": "Welche Normalform gehört zu \\(f(x)=(x-[[d]])^2+[[e]]\\)?",
+                "antworten": ["\\(f(x)=[[N]]\\)","\\(f(x)=[[Na]]\\)","\\(f(x)=[[Nb]]\\)","\\(f(x)=[[Nc]]\\)"],
+                "fehler": ["Beim Ausmultiplizieren den konstanten Term \\([[q]]\\) fälschlich um \\([[e]]\\) vermindert","Den mittleren Term von \\((x-[[d]])^2\\) als \\(-[[d]]x\\) statt \\(-[[z]]x\\) gebildet","Vorzeichen des mittleren Terms beim Quadrieren der Differenz vertauscht"]
+            },
+            "rechnung": {"q": "d*d", "z": "2*d", "N": "term(1,-2*d,d*d+e)", "Na": "term(1,-2*d,d*d-e)", "Nb": "term(1,-d,d*d+e)", "Nc": "term(1,2*d,d*d+e)"},
+            "varianten": [
+                {"d": "2", "e": "1", "q": "4", "z": "4", "N": "x^2-4x+5", "Na": "x^2-4x+3", "Nb": "x^2-2x+5", "Nc": "x^2+4x+5"},
+                {"d": "3", "e": "2", "q": "9", "z": "6", "N": "x^2-6x+11", "Na": "x^2-6x+7", "Nb": "x^2-3x+11", "Nc": "x^2+6x+11"},
+                {"d": "4", "e": "1", "q": "16", "z": "8", "N": "x^2-8x+17", "Na": "x^2-8x+15", "Nb": "x^2-4x+17", "Nc": "x^2+8x+17"},
+                {"d": "3", "e": "4", "q": "9", "z": "6", "N": "x^2-6x+13", "Na": "x^2-6x+5", "Nb": "x^2-3x+13", "Nc": "x^2+6x+13"},
+                {"d": "2", "e": "3", "q": "4", "z": "4", "N": "x^2-4x+7", "Na": "x^2-4x+1", "Nb": "x^2-2x+7", "Nc": "x^2+4x+7"},
+                {"d": "5", "e": "2", "q": "25", "z": "10", "N": "x^2-10x+27", "Na": "x^2-10x+23", "Nb": "x^2-5x+27", "Nc": "x^2+10x+27"},
+                {"d": "2", "e": "5", "q": "4", "z": "4", "N": "x^2-4x+9", "Na": "x^2-4x-1", "Nb": "x^2-2x+9", "Nc": "x^2+4x+9"}
+            ]
         },
         {
             "frage": "Welche Normalform gehört zu \\(f(x)=(x-1)(x+3)\\)?",
@@ -33,17 +48,59 @@
         {
             "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=x^2+4x+1\\)?",
             "antworten": ["\\(f(x)=(x+2)^2-3\\)", "\\(f(x)=(x+2)^2+1\\)", "\\(f(x)=(x-2)^2-3\\)", "\\(f(x)=(x+4)^2-15\\)"],
-            "fehler": ["Die bei der quadratischen Ergänzung hinzugefügte \\(4\\) nicht wieder ausgeglichen", "Vorzeichen in der binomischen Klammer vertauscht", "Den linearen Koeffizienten nicht halbiert"]
+            "fehler": ["Die bei der quadratischen Ergänzung hinzugefügte \\(4\\) nicht wieder ausgeglichen", "Vorzeichen in der binomischen Klammer vertauscht", "Den linearen Koeffizienten nicht halbiert"],
+            "vorlage": {
+                "frage": "Welche Scheitelpunktform gehört zu \\(f(x)=[[T]]\\)?",
+                "antworten": ["\\(f(x)=(x+[[h]])^2[[va]]\\)","\\(f(x)=(x+[[h]])^2[[vb]]\\)","\\(f(x)=(x-[[h]])^2[[va]]\\)","\\(f(x)=(x+[[hh]])^2[[vc]]\\)"],
+                "fehler": ["Die bei der quadratischen Ergänzung hinzugefügte \\([[q]]\\) nicht wieder ausgeglichen","Vorzeichen in der binomischen Klammer vertauscht","Den linearen Koeffizienten nicht halbiert"]
+            },
+            "rechnung": {"T": "term(1,2*h,c)", "q": "h*h", "hh": "2*h", "va": "vz(c-h*h)", "vb": "vz(c)", "vc": "vz(c-4*h*h)"},
+            "varianten": [
+                {"h": "2", "c": "1", "T": "x^2+4x+1", "q": "4", "hh": "4", "va": "-3", "vb": "+1", "vc": "-15"},
+                {"h": "3", "c": "4", "T": "x^2+6x+4", "q": "9", "hh": "6", "va": "-5", "vb": "+4", "vc": "-32"},
+                {"h": "1", "c": "3", "T": "x^2+2x+3", "q": "1", "hh": "2", "va": "+2", "vb": "+3", "vc": "-1"},
+                {"h": "2", "c": "7", "T": "x^2+4x+7", "q": "4", "hh": "4", "va": "+3", "vb": "+7", "vc": "-9"},
+                {"h": "3", "c": "2", "T": "x^2+6x+2", "q": "9", "hh": "6", "va": "-7", "vb": "+2", "vc": "-34"},
+                {"h": "4", "c": "10", "T": "x^2+8x+10", "q": "16", "hh": "8", "va": "-6", "vb": "+10", "vc": "-54"},
+                {"h": "1", "c": "-2", "T": "x^2+2x-2", "q": "1", "hh": "2", "va": "-3", "vb": "-2", "vc": "-6"}
+            ]
         },
         {
             "frage": "Welche Zahl ergänzt \\(x^2-6x\\) zu einem vollständigen Quadrat?",
             "antworten": ["\\(9\\)", "\\(3\\)", "\\(6\\)", "\\(36\\)"],
-            "fehler": ["Den halbierten linearen Koeffizienten nicht quadriert", "Den Betrag des linearen Koeffizienten unverändert übernommen", "Den linearen Koeffizienten quadriert, ohne ihn vorher zu halbieren"]
+            "fehler": ["Den halbierten linearen Koeffizienten nicht quadriert", "Den Betrag des linearen Koeffizienten unverändert übernommen", "Den linearen Koeffizienten quadriert, ohne ihn vorher zu halbieren"],
+            "vorlage": {
+                "frage": "Welche Zahl ergänzt \\(x^2-[[b]]x\\) zu einem vollständigen Quadrat?",
+                "antworten": ["\\([[q]]\\)","\\([[h]]\\)","\\([[b]]\\)","\\([[v]]\\)"]
+            },
+            "rechnung": {"b": "2*h", "q": "h*h", "v": "4*h*h"},
+            "varianten": [
+                {"h": "3", "b": "6", "q": "9", "v": "36"},
+                {"h": "4", "b": "8", "q": "16", "v": "64"},
+                {"h": "5", "b": "10", "q": "25", "v": "100"},
+                {"h": "6", "b": "12", "q": "36", "v": "144"},
+                {"h": "7", "b": "14", "q": "49", "v": "196"},
+                {"h": "8", "b": "16", "q": "64", "v": "256"},
+                {"h": "10", "b": "20", "q": "100", "v": "400"}
+            ]
         },
         {
             "frage": "Welche faktorisierte Form gehört zu \\(f(x)=x^2-5x+6\\)?",
             "antworten": ["\\(f(x)=(x-2)(x-3)\\)", "\\(f(x)=(x+2)(x+3)\\)", "\\(f(x)=(x-1)(x-6)\\)", "\\(f(x)=(x-2)(x+3)\\)"],
-            "fehler": ["Vorzeichen beider Nullstellenfaktoren vertauscht", "Zahlen mit passendem Produkt, aber falscher Summe gewählt", "Nur einen Faktor mit passendem Vorzeichen gewählt"]
+            "fehler": ["Vorzeichen beider Nullstellenfaktoren vertauscht", "Zahlen mit passendem Produkt, aber falscher Summe gewählt", "Nur einen Faktor mit passendem Vorzeichen gewählt"],
+            "vorlage": {
+                "frage": "Welche faktorisierte Form gehört zu \\(f(x)=[[T]]\\)?",
+                "antworten": ["\\(f(x)=(x-[[a]])(x-[[b]])\\)","\\(f(x)=(x+[[a]])(x+[[b]])\\)","\\(f(x)=(x-1)(x-[[ab]])\\)","\\(f(x)=(x-[[a]])(x+[[b]])\\)"]
+            },
+            "rechnung": {"T": "term(1,-(a+b),a*b)", "ab": "a*b"},
+            "varianten": [
+                {"a": "2", "b": "3", "T": "x^2-5x+6", "ab": "6"},
+                {"a": "2", "b": "5", "T": "x^2-7x+10", "ab": "10"},
+                {"a": "3", "b": "4", "T": "x^2-7x+12", "ab": "12"},
+                {"a": "2", "b": "7", "T": "x^2-9x+14", "ab": "14"},
+                {"a": "3", "b": "5", "T": "x^2-8x+15", "ab": "15"},
+                {"a": "2", "b": "4", "T": "x^2-6x+8", "ab": "8"}
+            ]
         },
         {
             "frage": "Wann lässt sich eine quadratische Normalform über reelle Nullstellen faktorisieren?",

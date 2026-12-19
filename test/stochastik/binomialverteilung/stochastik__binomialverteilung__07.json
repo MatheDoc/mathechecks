@@ -13,12 +13,42 @@
         {
             "frage": "Für \\(X\\sim B(4;0{,}5)\\): Wie groß ist \\(\\mu\\)?",
             "antworten": ["\\(2\\)","\\(4\\)","\\(0{,}5\\)","\\(8\\)"],
-            "fehler": ["Versuchsanzahl unverändert übernommen","Trefferwahrscheinlichkeit statt Erwartungswert gewählt","Durch \\(p\\) geteilt statt mit \\(p\\) multipliziert"]
+            "fehler": ["Versuchsanzahl unverändert übernommen","Trefferwahrscheinlichkeit statt Erwartungswert gewählt","Durch \\(p\\) geteilt statt mit \\(p\\) multipliziert"],
+            "vorlage": {
+                "frage": "Für \\(X\\sim B([[n]];[[p]])\\): Wie groß ist \\(\\mu\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "n*p", "f1": "n", "f2": "p", "f3": "n/p"},
+            "varianten": [
+                {"n": "4", "p": "0{,}5", "r": "2", "f1": "4", "f2": "0{,}5", "f3": "8"},
+                {"n": "10", "p": "0{,}2", "r": "2", "f1": "10", "f2": "0{,}2", "f3": "50"},
+                {"n": "20", "p": "0{,}5", "r": "10", "f1": "20", "f2": "0{,}5", "f3": "40"},
+                {"n": "20", "p": "0{,}25", "r": "5", "f1": "20", "f2": "0{,}25", "f3": "80"},
+                {"n": "30", "p": "0{,}1", "r": "3", "f1": "30", "f2": "0{,}1", "f3": "300"},
+                {"n": "50", "p": "0{,}2", "r": "10", "f1": "50", "f2": "0{,}2", "f3": "250"},
+                {"n": "40", "p": "0{,}25", "r": "10", "f1": "40", "f2": "0{,}25", "f3": "160"},
+                {"n": "10", "p": "0{,}4", "r": "4", "f1": "10", "f2": "0{,}4", "f3": "25"}
+            ]
         },
         {
             "frage": "Für \\(X\\sim B(25;0{,}2)\\): Wie groß ist \\(\\sigma\\)?",
             "antworten": ["\\(2\\)","\\(4\\)","\\(5\\)","\\(\\sqrt{5}\\)"],
-            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert statt Standardabweichung gewählt","Faktor \\(1-p\\) vergessen"]
+            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert statt Standardabweichung gewählt","Faktor \\(1-p\\) vergessen"],
+            "vorlage": {
+                "frage": "Für \\(X\\sim B([[n]];[[p]])\\): Wie groß ist \\(\\sigma\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "sqrt(n*p*(1-p))", "f1": "n*p*(1-p)", "f2": "n*p", "f3": "sqrt(n*p)"},
+            "varianten": [
+                {"n": "25", "p": "0{,}2", "r": "2", "f1": "4", "f2": "5", "f3": "\\sqrt{5}"},
+                {"n": "100", "p": "0{,}5", "r": "5", "f1": "25", "f2": "50", "f3": "\\sqrt{50}"},
+                {"n": "100", "p": "0{,}2", "r": "4", "f1": "16", "f2": "20", "f3": "\\sqrt{20}"},
+                {"n": "100", "p": "0{,}1", "r": "3", "f1": "9", "f2": "10", "f3": "\\sqrt{10}"},
+                {"n": "16", "p": "0{,}5", "r": "2", "f1": "4", "f2": "8", "f3": "\\sqrt{8}"},
+                {"n": "36", "p": "0{,}5", "r": "3", "f1": "9", "f2": "18", "f3": "\\sqrt{18}"},
+                {"n": "48", "p": "0{,}25", "r": "3", "f1": "9", "f2": "12", "f3": "\\sqrt{12}"},
+                {"n": "64", "p": "0{,}5", "r": "4", "f1": "16", "f2": "32", "f3": "\\sqrt{32}"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung sind \\(n\\) und \\(\\mu\\) bekannt. Welche Formel liefert \\(p\\)?",
@@ -28,12 +58,42 @@
         {
             "frage": "Für eine Binomialverteilung gilt \\(n=25\\), \\(\\mu=5\\). Wie groß ist \\(p\\)?",
             "antworten": ["\\(0{,}2\\)","\\(5\\)","\\(0{,}8\\)","\\(0{,}04\\)"],
-            "fehler": ["Erwartungswert als Wahrscheinlichkeit verwendet","Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit gewählt","Kehrwert von \\(n\\) statt \\(\\mu/n\\) gebildet"]
+            "fehler": ["Erwartungswert als Wahrscheinlichkeit verwendet","Nietenwahrscheinlichkeit statt Trefferwahrscheinlichkeit gewählt","Kehrwert von \\(n\\) statt \\(\\mu/n\\) gebildet"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(n=[[n]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(p\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "mu/n", "f1": "mu", "f2": "1-mu/n", "f3": "1/n"},
+            "varianten": [
+                {"n": "25", "mu": "5", "r": "0{,}2", "f1": "5", "f2": "0{,}8", "f3": "0{,}04"},
+                {"n": "10", "mu": "2", "r": "0{,}2", "f1": "2", "f2": "0{,}8", "f3": "0{,}1"},
+                {"n": "20", "mu": "5", "r": "0{,}25", "f1": "5", "f2": "0{,}75", "f3": "0{,}05"},
+                {"n": "50", "mu": "10", "r": "0{,}2", "f1": "10", "f2": "0{,}8", "f3": "0{,}02"},
+                {"n": "10", "mu": "4", "r": "0{,}4", "f1": "4", "f2": "0{,}6", "f3": "0{,}1"},
+                {"n": "20", "mu": "4", "r": "0{,}2", "f1": "4", "f2": "0{,}8", "f3": "0{,}05"},
+                {"n": "10", "mu": "3", "r": "0{,}3", "f1": "3", "f2": "0{,}7", "f3": "0{,}1"},
+                {"n": "40", "mu": "10", "r": "0{,}25", "f1": "10", "f2": "0{,}75", "f3": "0{,}025"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(n=9\\), \\(\\mu=3\\). Wie groß ist \\(\\sigma\\)?",
             "antworten": ["\\(\\sqrt{2}\\)","\\(2\\)","\\(3\\)","\\(\\sqrt{3}\\)"],
-            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"]
+            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(n=[[n]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(\\sigma\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "sqrt(mu*(1-mu/n))", "f1": "mu*(1-mu/n)", "f2": "mu", "f3": "sqrt(mu)"},
+            "varianten": [
+                {"n": "9", "mu": "3", "r": "\\sqrt{2}", "f1": "2", "f2": "3", "f3": "\\sqrt{3}"},
+                {"n": "25", "mu": "5", "r": "2", "f1": "4", "f2": "5", "f3": "\\sqrt{5}"},
+                {"n": "16", "mu": "4", "r": "\\sqrt{3}", "f1": "3", "f2": "4", "f3": "2"},
+                {"n": "20", "mu": "10", "r": "\\sqrt{5}", "f1": "5", "f2": "10", "f3": "\\sqrt{10}"},
+                {"n": "18", "mu": "6", "r": "2", "f1": "4", "f2": "6", "f3": "\\sqrt{6}"},
+                {"n": "12", "mu": "6", "r": "\\sqrt{3}", "f1": "3", "f2": "6", "f3": "\\sqrt{6}"},
+                {"n": "36", "mu": "6", "r": "\\sqrt{5}", "f1": "5", "f2": "6", "f3": "\\sqrt{6}"},
+                {"n": "100", "mu": "10", "r": "3", "f1": "9", "f2": "10", "f3": "\\sqrt{10}"}
+            ]
         },
         {
             "frage": "Wie wird \\(\\mu=np\\) nach \\(n\\) umgestellt?",
@@ -43,12 +103,42 @@
         {
             "frage": "Für eine Binomialverteilung gilt \\(p=0{,}2\\), \\(\\mu=5\\). Wie groß ist \\(n\\)?",
             "antworten": ["\\(25\\)","\\(1\\)","\\(5\\)","\\(4\\)"],
-            "fehler": ["\\(\\mu p\\) statt \\(\\mu/p\\) berechnet","Erwartungswert übernommen","\\(\\mu(1-p)\\) statt \\(\\mu/p\\) berechnet"]
+            "fehler": ["\\(\\mu p\\) statt \\(\\mu/p\\) berechnet","Erwartungswert übernommen","\\(\\mu(1-p)\\) statt \\(\\mu/p\\) berechnet"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(n\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "mu/p", "f1": "mu*p", "f2": "mu", "f3": "mu*(1-p)"},
+            "varianten": [
+                {"p": "0{,}2", "mu": "5", "r": "25", "f1": "1", "f2": "5", "f3": "4"},
+                {"p": "0{,}25", "mu": "5", "r": "20", "f1": "1{,}25", "f2": "5", "f3": "3{,}75"},
+                {"p": "0{,}1", "mu": "3", "r": "30", "f1": "0{,}3", "f2": "3", "f3": "2{,}7"},
+                {"p": "0{,}2", "mu": "10", "r": "50", "f1": "2", "f2": "10", "f3": "8"},
+                {"p": "0{,}4", "mu": "8", "r": "20", "f1": "3{,}2", "f2": "8", "f3": "4{,}8"},
+                {"p": "0{,}25", "mu": "8", "r": "32", "f1": "2", "f2": "8", "f3": "6"},
+                {"p": "0{,}2", "mu": "4", "r": "20", "f1": "0{,}8", "f2": "4", "f3": "3{,}2"},
+                {"p": "0{,}1", "mu": "5", "r": "50", "f1": "0{,}5", "f2": "5", "f3": "4{,}5"}
+            ]
         },
         {
             "frage": "Für eine Binomialverteilung gilt \\(p=0{,}5\\), \\(\\mu=8\\). Wie groß ist \\(\\sigma\\)?",
             "antworten": ["\\(2\\)","\\(4\\)","\\(8\\)","\\(\\sqrt{8}\\)"],
-            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"]
+            "fehler": ["Varianz statt Standardabweichung gewählt","Erwartungswert gewählt","Faktor \\(1-p\\) vergessen"],
+            "vorlage": {
+                "frage": "Für eine Binomialverteilung gilt \\(p=[[p]]\\), \\(\\mu=[[mu]]\\). Wie groß ist \\(\\sigma\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "sqrt(mu*(1-p))", "f1": "mu*(1-p)", "f2": "mu", "f3": "sqrt(mu)"},
+            "varianten": [
+                {"p": "0{,}5", "mu": "8", "r": "2", "f1": "4", "f2": "8", "f3": "\\sqrt{8}"},
+                {"p": "0{,}2", "mu": "5", "r": "2", "f1": "4", "f2": "5", "f3": "\\sqrt{5}"},
+                {"p": "0{,}5", "mu": "18", "r": "3", "f1": "9", "f2": "18", "f3": "\\sqrt{18}"},
+                {"p": "0{,}1", "mu": "10", "r": "3", "f1": "9", "f2": "10", "f3": "\\sqrt{10}"},
+                {"p": "0{,}2", "mu": "20", "r": "4", "f1": "16", "f2": "20", "f3": "\\sqrt{20}"},
+                {"p": "0{,}5", "mu": "32", "r": "4", "f1": "16", "f2": "32", "f3": "\\sqrt{32}"},
+                {"p": "0{,}25", "mu": "12", "r": "3", "f1": "9", "f2": "12", "f3": "\\sqrt{12}"},
+                {"p": "0{,}75", "mu": "36", "r": "3", "f1": "9", "f2": "36", "f3": "6"}
+            ]
         }
     ]
 }

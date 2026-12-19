@@ -3,22 +3,73 @@
         {
             "frage": "Ein Einzelwahrscheinlichkeits-Histogramm hat bei \\(k=3\\) die Balkenhöhe \\(0{,}24\\). Was ist \\(P(X=3)\\)?",
             "antworten": ["\\(0{,}24\\)","\\(0{,}76\\)","\\(0{,}48\\)","\\(0{,}08\\)"],
-            "fehler": ["Gegenwahrscheinlichkeit gebildet","Balkenhöhe verdoppelt","Balkenhöhe durch Trefferzahl geteilt"]
+            "fehler": ["Gegenwahrscheinlichkeit gebildet","Balkenhöhe verdoppelt","Balkenhöhe durch Trefferzahl geteilt"],
+            "vorlage": {
+                "frage": "Ein Einzelwahrscheinlichkeits-Histogramm hat bei \\(k=[[k]]\\) die Balkenhöhe \\([[h]]\\). Was ist \\(P(X=[[k]])\\)?",
+                "antworten": ["\\([[h]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"f1": "1-h", "f2": "2*h", "f3": "h/k"},
+            "varianten": [
+                {"k": "3", "h": "0{,}24", "f1": "0{,}76", "f2": "0{,}48", "f3": "0{,}08"},
+                {"k": "2", "h": "0{,}36", "f1": "0{,}64", "f2": "0{,}72", "f3": "0{,}18"},
+                {"k": "4", "h": "0{,}28", "f1": "0{,}72", "f2": "0{,}56", "f3": "0{,}07"},
+                {"k": "5", "h": "0{,}15", "f1": "0{,}85", "f2": "0{,}30", "f3": "0{,}03"},
+                {"k": "2", "h": "0{,}14", "f1": "0{,}86", "f2": "0{,}28", "f3": "0{,}07"},
+                {"k": "3", "h": "0{,}12", "f1": "0{,}88", "f2": "0{,}24", "f3": "0{,}04"}
+            ]
         },
         {
             "frage": "Die Einzelbalken bei \\(k=2,3,4\\) haben die Höhen \\(0{,}15;0{,}25;0{,}20\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
             "antworten": ["\\(0{,}60\\)","\\(0{,}25\\)","\\(0{,}40\\)","\\(0{,}10\\)"],
-            "fehler": ["Nur den mittleren Balken verwendet","Balken bei 4 vergessen","Größten und kleinsten Balken subtrahiert"]
+            "fehler": ["Nur den mittleren Balken verwendet","Balken bei 4 vergessen","Größten und kleinsten Balken subtrahiert"],
+            "vorlage": {
+                "frage": "Die Einzelbalken bei \\(k=[[k1]],[[k2]],[[k3]]\\) haben die Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P([[k1]]\\leq X\\leq[[k3]])\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Nur den mittleren Balken verwendet","Balken bei [[k3]] vergessen","Größten und kleinsten Balken subtrahiert"]
+            },
+            "rechnung": {"k2": "k1+1", "k3": "k1+2", "r": "a+b+c", "f2": "a+b", "f3": "max(a,b,c)-min(a,b,c)"},
+            "varianten": [
+                {"k1": "2", "a": "0{,}15", "b": "0{,}25", "c": "0{,}20", "k2": "3", "k3": "4", "r": "0{,}60", "f2": "0{,}40", "f3": "0{,}10"},
+                {"k1": "3", "a": "0{,}10", "b": "0{,}30", "c": "0{,}25", "k2": "4", "k3": "5", "r": "0{,}65", "f2": "0{,}40", "f3": "0{,}20"},
+                {"k1": "1", "a": "0{,}20", "b": "0{,}35", "c": "0{,}15", "k2": "2", "k3": "3", "r": "0{,}70", "f2": "0{,}55", "f3": "0{,}20"},
+                {"k1": "4", "a": "0{,}12", "b": "0{,}28", "c": "0{,}18", "k2": "5", "k3": "6", "r": "0{,}58", "f2": "0{,}40", "f3": "0{,}16"},
+                {"k1": "5", "a": "0{,}22", "b": "0{,}24", "c": "0{,}14", "k2": "6", "k3": "7", "r": "0{,}60", "f2": "0{,}46", "f3": "0{,}10"}
+            ]
         },
         {
             "frage": "Die Einzelbalken bei \\(k=5,6,7\\) sind \\(0{,}18;0{,}12;0{,}05\\). Wie groß ist \\(P(X\\geq6)\\), wenn für größere \\(k\\) keine Balkenhöhe mehr positiv ist?",
             "antworten": ["\\(0{,}17\\)","\\(0{,}30\\)","\\(0{,}12\\)","\\(0{,}95\\)"],
-            "fehler": ["Balken bei 5 statt bei 7 einbezogen","Nur den Balken bei 6 verwendet","Gegenwahrscheinlichkeit zum Balken bei 7 gebildet"]
+            "fehler": ["Balken bei 5 statt bei 7 einbezogen","Nur den Balken bei 6 verwendet","Gegenwahrscheinlichkeit zum Balken bei 7 gebildet"],
+            "vorlage": {
+                "frage": "Die Einzelbalken bei \\(k=[[k1]],[[k2]],[[k3]]\\) sind \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X\\geq[[k2]])\\), wenn für größere \\(k\\) keine Balkenhöhe mehr positiv ist?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[f3]]\\)"],
+                "fehler": ["Balken bei [[k1]] statt bei [[k3]] einbezogen","Nur den Balken bei [[k2]] verwendet","Gegenwahrscheinlichkeit zum Balken bei [[k3]] gebildet"]
+            },
+            "rechnung": {"k2": "k1+1", "k3": "k1+2", "r": "b+c", "f1": "a+b", "f3": "1-c"},
+            "varianten": [
+                {"k1": "5", "a": "0{,}18", "b": "0{,}12", "c": "0{,}05", "k2": "6", "k3": "7", "r": "0{,}17", "f1": "0{,}30", "f3": "0{,}95"},
+                {"k1": "3", "a": "0{,}20", "b": "0{,}10", "c": "0{,}04", "k2": "4", "k3": "5", "r": "0{,}14", "f1": "0{,}30", "f3": "0{,}96"},
+                {"k1": "6", "a": "0{,}15", "b": "0{,}08", "c": "0{,}03", "k2": "7", "k3": "8", "r": "0{,}11", "f1": "0{,}23", "f3": "0{,}97"},
+                {"k1": "4", "a": "0{,}25", "b": "0{,}15", "c": "0{,}06", "k2": "5", "k3": "6", "r": "0{,}21", "f1": "0{,}40", "f3": "0{,}94"},
+                {"k1": "7", "a": "0{,}12", "b": "0{,}07", "c": "0{,}02", "k2": "8", "k3": "9", "r": "0{,}09", "f1": "0{,}19", "f3": "0{,}98"}
+            ]
         },
         {
             "frage": "Die Einzelbalken bei \\(k=0,1,2\\) sind \\(0{,}10;0{,}30;0{,}40\\). Wie groß ist \\(P(X<2)\\)?",
             "antworten": ["\\(0{,}40\\)","\\(0{,}80\\)","\\(0{,}30\\)","\\(0{,}20\\)"],
-            "fehler": ["Balken bei 2 trotz strenger Grenze einbezogen","Nur den Balken bei 1 verwendet","Restwahrscheinlichkeit statt Balkensumme gebildet"]
+            "fehler": ["Balken bei 2 trotz strenger Grenze einbezogen","Nur den Balken bei 1 verwendet","Restwahrscheinlichkeit statt Balkensumme gebildet"],
+            "vorlage": {
+                "frage": "Die Einzelbalken bei \\(k=0,1,2\\) sind \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X<2)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f1": "a+b+c", "f3": "1-(a+b+c)"},
+            "varianten": [
+                {"a": "0{,}10", "b": "0{,}30", "c": "0{,}40", "r": "0{,}40", "f1": "0{,}80", "f3": "0{,}20"},
+                {"a": "0{,}15", "b": "0{,}35", "c": "0{,}30", "r": "0{,}50", "f1": "0{,}80", "f3": "0{,}20"},
+                {"a": "0{,}20", "b": "0{,}30", "c": "0{,}25", "r": "0{,}50", "f1": "0{,}75", "f3": "0{,}25"},
+                {"a": "0{,}10", "b": "0{,}20", "c": "0{,}30", "r": "0{,}30", "f1": "0{,}60", "f3": "0{,}40"},
+                {"a": "0{,}05", "b": "0{,}20", "c": "0{,}35", "r": "0{,}25", "f1": "0{,}60", "f3": "0{,}40"}
+            ]
         },
         {
             "frage": "Was gibt die Höhe eines Balkens über \\(k\\) in einem Histogramm der Einzelwahrscheinlichkeiten an?",
@@ -28,27 +79,90 @@
         {
             "frage": "Einzelbalken: bei \\(k=1\\) Höhe \\(0{,}2\\), bei \\(k=2\\) Höhe \\(0{,}3\\). Wie groß ist \\(P(1\\leq X<3)\\)?",
             "antworten": ["\\(0{,}5\\)","\\(0{,}3\\)","\\(0{,}1\\)","\\(0{,}06\\)"],
-            "fehler": ["Nur den Balken bei 2 verwendet","Balkenhöhen subtrahiert","Balkenhöhen multipliziert"]
+            "fehler": ["Nur den Balken bei 2 verwendet","Balkenhöhen subtrahiert","Balkenhöhen multipliziert"],
+            "vorlage": {
+                "frage": "Einzelbalken: bei \\(k=1\\) Höhe \\([[a]]\\), bei \\(k=2\\) Höhe \\([[b]]\\). Wie groß ist \\(P(1\\leq X<3)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f2": "b-a", "f3": "a*b"},
+            "varianten": [
+                {"a": "0{,}2", "b": "0{,}3", "r": "0{,}5", "f2": "0{,}1", "f3": "0{,}06"},
+                {"a": "0{,}1", "b": "0{,}4", "r": "0{,}5", "f2": "0{,}3", "f3": "0{,}04"},
+                {"a": "0{,}3", "b": "0{,}4", "r": "0{,}7", "f2": "0{,}1", "f3": "0{,}12"},
+                {"a": "0{,}2", "b": "0{,}5", "r": "0{,}7", "f2": "0{,}3", "f3": "0{,}1"},
+                {"a": "0{,}1", "b": "0{,}3", "r": "0{,}4", "f2": "0{,}2", "f3": "0{,}03"},
+                {"a": "0{,}3", "b": "0{,}5", "r": "0{,}8", "f2": "0{,}2", "f3": "0{,}15"}
+            ]
         },
         {
             "frage": "Einzelbalken: \\(P(X=0)=0{,}1\\), \\(P(X=1)=0{,}4\\), \\(P(X=2)=0{,}3\\). Wie groß ist \\(P(X\\leq1)\\)?",
             "antworten": ["\\(0{,}5\\)","\\(0{,}4\\)","\\(0{,}8\\)","\\(0{,}3\\)"],
-            "fehler": ["Nur den Balken bei 1 verwendet","Balken bei 2 zusätzlich einbezogen","Nur den Balken bei 2 verwendet"]
+            "fehler": ["Nur den Balken bei 1 verwendet","Balken bei 2 zusätzlich einbezogen","Nur den Balken bei 2 verwendet"],
+            "vorlage": {
+                "frage": "Einzelbalken: \\(P(X=0)=[[a]]\\), \\(P(X=1)=[[b]]\\), \\(P(X=2)=[[c]]\\). Wie groß ist \\(P(X\\leq1)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[f2]]\\)","\\([[c]]\\)"]
+            },
+            "rechnung": {"r": "a+b", "f2": "a+b+c"},
+            "varianten": [
+                {"a": "0{,}1", "b": "0{,}4", "c": "0{,}3", "r": "0{,}5", "f2": "0{,}8"},
+                {"a": "0{,}2", "b": "0{,}3", "c": "0{,}4", "r": "0{,}5", "f2": "0{,}9"},
+                {"a": "0{,}1", "b": "0{,}2", "c": "0{,}5", "r": "0{,}3", "f2": "0{,}8"},
+                {"a": "0{,}3", "b": "0{,}4", "c": "0{,}2", "r": "0{,}7", "f2": "0{,}9"},
+                {"a": "0{,}2", "b": "0{,}5", "c": "0{,}1", "r": "0{,}7", "f2": "0{,}8"}
+            ]
         },
         {
             "frage": "Einzelbalken bei \\(k=3\\) und \\(k=4\\) haben die Höhen \\(0{,}22\\) und \\(0{,}18\\). Welche Summe liefert \\(P(3\\leq X\\leq4)\\)?",
             "antworten": ["\\(0{,}22+0{,}18\\)","\\(0{,}22-0{,}18\\)","\\(1-0{,}22\\)","\\(0{,}22\\cdot0{,}18\\)"],
-            "fehler": ["Einzelbalken subtrahiert","Gegenwahrscheinlichkeit eines Balkens gebildet","Einzelbalken multipliziert"]
+            "fehler": ["Einzelbalken subtrahiert","Gegenwahrscheinlichkeit eines Balkens gebildet","Einzelbalken multipliziert"],
+            "vorlage": {
+                "frage": "Einzelbalken bei \\(k=[[k]]\\) und \\(k=[[kp]]\\) haben die Höhen \\([[a]]\\) und \\([[b]]\\). Welche Summe liefert \\(P([[k]]\\leq X\\leq[[kp]])\\)?",
+                "antworten": ["\\([[a]]+[[b]]\\)","\\([[a]]-[[b]]\\)","\\(1-[[a]]\\)","\\([[a]]\\cdot[[b]]\\)"]
+            },
+            "rechnung": {"kp": "k+1"},
+            "varianten": [
+                {"k": "3", "a": "0{,}22", "b": "0{,}18", "kp": "4"},
+                {"k": "2", "a": "0{,}25", "b": "0{,}15", "kp": "3"},
+                {"k": "5", "a": "0{,}12", "b": "0{,}08", "kp": "6"},
+                {"k": "4", "a": "0{,}20", "b": "0{,}16", "kp": "5"},
+                {"k": "6", "a": "0{,}14", "b": "0{,}09", "kp": "7"}
+            ]
         },
         {
             "frage": "Die einzigen positiven Einzelbalken liegen bei \\(k=0,1,2\\) mit Höhen \\(0{,}25;0{,}50;0{,}25\\). Wie groß ist \\(P(X>0)\\)?",
             "antworten": ["\\(0{,}75\\)","\\(0{,}25\\)","\\(0{,}50\\)","\\(1\\)"],
-            "fehler": ["Nur den ausgeschlossenen Balken bei 0 gewählt","Nur den Balken bei 1 gewählt","Balken bei 0 trotz strenger Grenze einbezogen"]
+            "fehler": ["Nur den ausgeschlossenen Balken bei 0 gewählt","Nur den Balken bei 1 gewählt","Balken bei 0 trotz strenger Grenze einbezogen"],
+            "vorlage": {
+                "frage": "Die einzigen positiven Einzelbalken liegen bei \\(k=0,1,2\\) mit Höhen \\([[a]];[[b]];[[c]]\\). Wie groß ist \\(P(X>0)\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[a]]\\)","\\([[b]]\\)","\\(1\\)"]
+            },
+            "rechnung": {"r": "b+c"},
+            "varianten": [
+                {"a": "0{,}25", "b": "0{,}50", "c": "0{,}25", "r": "0{,}75"},
+                {"a": "0{,}10", "b": "0{,}60", "c": "0{,}30", "r": "0{,}90"},
+                {"a": "0{,}20", "b": "0{,}50", "c": "0{,}30", "r": "0{,}80"},
+                {"a": "0{,}15", "b": "0{,}45", "c": "0{,}40", "r": "0{,}85"},
+                {"a": "0{,}30", "b": "0{,}50", "c": "0{,}20", "r": "0{,}70"},
+                {"a": "0{,}36", "b": "0{,}48", "c": "0{,}16", "r": "0{,}64"}
+            ]
         },
         {
             "frage": "Welche Balken werden für \\(P(2<X\\leq5)\\) in einer Einzeldarstellung addiert?",
             "antworten": ["Die Balken bei \\(3,4,5\\)","Die Balken bei \\(2,3,4,5\\)","Die Balken bei \\(3,4\\)","Nur der Balken bei \\(5\\)"],
-            "fehler": ["Ausgeschlossene Untergrenze 2 einbezogen","Eingeschlossene Obergrenze 5 ausgelassen","Intervallwahrscheinlichkeit auf einen Einzelbalken reduziert"]
+            "fehler": ["Ausgeschlossene Untergrenze 2 einbezogen","Eingeschlossene Obergrenze 5 ausgelassen","Intervallwahrscheinlichkeit auf einen Einzelbalken reduziert"],
+            "vorlage": {
+                "frage": "Welche Balken werden für \\(P([[a]]<X\\leq[[b]])\\) in einer Einzeldarstellung addiert?",
+                "antworten": ["Die Balken bei \\([[a1]],[[a2]],[[b]]\\)","Die Balken bei \\([[a]],[[a1]],[[a2]],[[b]]\\)","Die Balken bei \\([[a1]],[[a2]]\\)","Nur der Balken bei \\([[b]]\\)"],
+                "fehler": ["Ausgeschlossene Untergrenze [[a]] einbezogen","Eingeschlossene Obergrenze [[b]] ausgelassen","Intervallwahrscheinlichkeit auf einen Einzelbalken reduziert"]
+            },
+            "rechnung": {"a1": "a+1", "a2": "a+2", "b": "a+3"},
+            "varianten": [
+                {"a": "2", "a1": "3", "a2": "4", "b": "5"},
+                {"a": "4", "a1": "5", "a2": "6", "b": "7"},
+                {"a": "1", "a1": "2", "a2": "3", "b": "4"},
+                {"a": "6", "a1": "7", "a2": "8", "b": "9"},
+                {"a": "3", "a1": "4", "a2": "5", "b": "6"}
+            ]
         }
     ]
 }

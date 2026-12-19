@@ -40,6 +40,26 @@
                 "Vorzeichen beim Lösen von \\(6x-12=0\\) vertauscht",
                 "Koeffizienten \\(6\\) als Lösung übernommen",
                 "Konstanten Term \\(12\\) als Lösung übernommen"
+            ],
+            "vorlage": {
+                "frage": "Gegeben ist \\(f^{\\prime\\prime}(x)=[[T]]\\). Welche Stelle erfüllt die notwendige Wendebedingung?",
+                "antworten": ["\\(x=[[r]]\\)","\\(x=[[f1]]\\)","\\(x=[[a]]\\)","\\(x=[[b]]\\)"],
+                "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Koeffizienten \\([[a]]\\) als Lösung übernommen","Konstanten Term \\([[b]]\\) als Lösung übernommen"]
+            },
+            "rechnung": {"b": "a*r", "T": "term(a,-a*r)", "f1": "-r"},
+            "varianten": [
+                {"a": "6", "r": "2", "b": "12", "T": "6x-12", "f1": "-2"},
+                {"a": "4", "r": "3", "b": "12", "T": "4x-12", "f1": "-3"},
+                {"a": "3", "r": "4", "b": "12", "T": "3x-12", "f1": "-4"},
+                {"a": "2", "r": "5", "b": "10", "T": "2x-10", "f1": "-5"},
+                {"a": "6", "r": "3", "b": "18", "T": "6x-18", "f1": "-3"},
+                {"a": "4", "r": "2", "b": "8", "T": "4x-8", "f1": "-2"},
+                {"a": "3", "r": "2", "b": "6", "T": "3x-6", "f1": "-2"},
+                {"a": "5", "r": "3", "b": "15", "T": "5x-15", "f1": "-3"},
+                {"a": "2", "r": "3", "b": "6", "T": "2x-6", "f1": "-3"},
+                {"a": "8", "r": "2", "b": "16", "T": "8x-16", "f1": "-2"},
+                {"a": "6", "r": "4", "b": "24", "T": "6x-24", "f1": "-4"},
+                {"a": "4", "r": "5", "b": "20", "T": "4x-20", "f1": "-5"}
             ]
         },
         {
