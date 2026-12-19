@@ -16,27 +16,27 @@
             "fehler": ["Zeilenzahl angenommen", "Erweiterte Spalte mitgezählt", "Spaltenzahl von \\(A\\) nicht genutzt"]
         },
         {
-            "frage": "Welche Rangbedingung bedeutet: genau eine Lösung?",
+            "frage": "Ein LGS hat \\(n\\) Unbekannte. Welche Rangbedingung bedeutet: genau eine Lösung?",
             "antworten": ["\\(\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=n\\)", "\\(\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)<n\\)", "\\(\\operatorname{rg}(A)<\\operatorname{rg}(A\\mid y)\\)", "\\(\\operatorname{rg}(A)>\\operatorname{rg}(A\\mid y)\\)"],
             "fehler": ["Bedingung für unendlich viele Lösungen", "Bedingung für keine Lösung", "Für eine Erweiterung unmögliche Rangrelation"]
         },
         {
-            "frage": "Welche Rangbedingung bedeutet: unendlich viele Lösungen?",
+            "frage": "Ein LGS hat \\(n\\) Unbekannte. Welche Rangbedingung bedeutet: unendlich viele Lösungen?",
             "antworten": ["\\(\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)<n\\)", "\\(\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=n\\)", "\\(\\operatorname{rg}(A)<\\operatorname{rg}(A\\mid y)\\)", "\\(\\operatorname{rg}(A\\mid y)<\\operatorname{rg}(A)\\)"],
             "fehler": ["Bedingung für genau eine Lösung", "Bedingung für keine Lösung", "Für eine Erweiterung unmögliche Rangrelation"]
         },
         {
-            "frage": "Welche Rangbedingung bedeutet: keine Lösung?",
+            "frage": "Ein LGS hat \\(n\\) Unbekannte. Welche Rangbedingung bedeutet: keine Lösung?",
             "antworten": ["\\(\\operatorname{rg}(A)<\\operatorname{rg}(A\\mid y)\\)", "\\(\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)=n\\)", "\\(\\operatorname{rg}(A)=\\operatorname{rg}(A\\mid y)<n\\)", "\\(\\operatorname{rg}(A)>n\\)"],
             "fehler": ["Bedingung für genau eine Lösung", "Bedingung für unendlich viele Lösungen", "Rang einer Matrix kann ihre Spaltenzahl nicht übersteigen"]
         },
         {
-            "frage": "Es gilt \\(\\operatorname{rg}(A)=3\\), \\(\\operatorname{rg}(A\\mid y)=3\\) und \\(n=3\\). Wie viele Lösungen besitzt das LGS?",
+            "frage": "Es gilt \\(\\operatorname{rg}(A)=3\\), \\(\\operatorname{rg}(A\\mid y)=3\\) und \\(n=3\\) Unbekannte. Wie viele Lösungen besitzt das LGS?",
             "antworten": ["Genau eine", "Keine", "Unendlich viele", "Genau drei"],
             "fehler": ["Gleiche Ränge übersehen", "Vergleich mit \\(n\\) übersehen", "Rang als Lösungsanzahl gedeutet"]
         },
         {
-            "frage": "Es gilt \\(\\operatorname{rg}(A)=2\\), \\(\\operatorname{rg}(A\\mid y)=2\\) und \\(n=4\\). Wie viele Lösungen besitzt das LGS?",
+            "frage": "Es gilt \\(\\operatorname{rg}(A)=2\\), \\(\\operatorname{rg}(A\\mid y)=2\\) und \\(n=4\\) Unbekannte. Wie viele Lösungen besitzt das LGS?",
             "antworten": ["Unendlich viele", "Genau eine", "Keine", "Genau zwei"],
             "fehler": ["Ranggleichheit mit Eindeutigkeit verwechselt", "Gleiche Ränge übersehen", "Rang als Lösungsanzahl gedeutet"]
         },

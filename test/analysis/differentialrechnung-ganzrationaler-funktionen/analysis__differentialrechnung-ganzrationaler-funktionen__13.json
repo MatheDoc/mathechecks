@@ -31,8 +31,8 @@
             "fehler": ["Randwert als globales Minimum behandelt, obwohl \\(f(x)\\to-\\infty\\) gilt", "Kleineren Randwert fälschlich als globales Maximum gewählt", "Vorhandenes Scheitelmaximum bei \\(x=1\\) übersehen"]
         },
         {
-            "frage": "Es gilt \\(f(x)\\to-\\infty\\) für \\(x\\to\\infty\\). Was folgt für ein globales Minimum?",
-            "antworten": ["Auf diesem unbeschränkten Weg wird kein globales Minimum angenommen.", "Der Grenzwert \\(-\\infty\\) ist das globale Minimum.", "Am linken Rand liegt immer das globale Minimum.", "Es existiert deshalb immer ein globales Maximum."],
+            "frage": "Die Funktion \\(f\\) ist auf \\([0;\\infty)\\) definiert, und es gilt \\(f(x)\\to-\\infty\\) für \\(x\\to\\infty\\). Was folgt für ein globales Minimum auf \\([0;\\infty)\\)?",
+            "antworten": ["Es gibt kein globales Minimum.", "Der Grenzwert \\(-\\infty\\) ist das globale Minimum.", "Am linken Rand liegt immer das globale Minimum.", "Es existiert deshalb immer ein globales Maximum."],
             "fehler": ["\\(-\\infty\\) fälschlich als angenommenen Funktionswert behandelt", "Unendlichkeitsverhalten ignoriert und den Rand pauschal gewählt", "Aus fehlender unterer Schranke ohne weitere Prüfung ein Maximum gefolgert"]
         },
         {

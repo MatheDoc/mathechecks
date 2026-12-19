@@ -11,17 +11,17 @@
             "fehler": ["Nur die Nullstelle von \\(f\\) angesetzt", "Nur die Nullstelle von \\(g\\) angesetzt", "Minuszeichen im Funktionsterm von \\(g\\) verloren"]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x+1\\) und \\(g(x)=-x+5\\). Wie groß ist \\(x_S\\)?",
+            "frage": "Gegeben sind \\(f(x)=x+1\\) und \\(g(x)=-x+5\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
             "antworten": ["\\(2\\)", "\\(-2\\)", "\\(3\\)", "\\(4\\)"],
             "fehler": ["Vorzeichen beim Auflösen vertauscht", "Y-Koordinate des Schnittpunkts vermutet", "Differenz der y-Achsenabschnitte ohne Division durch \\(2\\) übernommen"]
         },
         {
-            "frage": "Für einen Schnittpunkt gilt \\(x_S=2\\) und \\(f(x)=x+1\\). Wie groß ist \\(y_S\\)?",
+            "frage": "Der Graph von \\(f(x)=x+1\\) schneidet eine andere Gerade bei \\(x_S=2\\). Wie groß ist die y-Koordinate \\(y_S\\) des Schnittpunkts?",
             "antworten": ["\\(3\\)", "\\(2\\)", "\\(1\\)", "\\(4\\)"],
             "fehler": ["x-Koordinate direkt als y-Koordinate übernommen", "Nur den y-Achsenabschnitt angegeben", "Zuerst addiert und dann nochmals \\(1\\) addiert"]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+3\\). Wie groß ist \\(x_S\\)?",
+            "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+3\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
             "antworten": ["\\(3\\)", "\\(-3\\)", "\\(1\\)", "\\(6\\)"],
             "fehler": ["Vorzeichen beim Auflösen vertauscht", "Differenz der Steigungen als Schnittstelle angegeben", "Steigung \\(2\\) mit dem y-Achsenabschnitt \\(3\\) multipliziert"]
         },

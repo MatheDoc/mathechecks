@@ -1,27 +1,27 @@
 {
     "fragen": [
         {
-            "frage": "Welche Größe beschreibt den jährlichen Umsatz nach 4 Jahren?",
-            "antworten": ["\\(u(4)\\)", "\\(\\int_0^4 u(t)\\,dt\\)", "\\(4\\cdot u(4)\\)", "\\(u'(4)\\)"],
-            "fehler": ["Gesamtumsatz der ersten vier Jahre statt jährlichen Umsatz gewählt", "Funktionswert ohne Grund mit der Zeit multipliziert", "Änderungsrate statt jährlichen Umsatz gewählt"]
+            "frage": "\\(u(t)\\) ist der Umsatz in GE/Jahr, \\(t\\) in Jahren. Welcher Ausdruck hat die Einheit GE?",
+            "antworten": ["\\(\\int_0^4 u(t)\\,dt\\)", "\\(u(4)\\)", "\\(u'(4)\\)", "\\(\\frac{u(4)}{4}\\)"],
+            "fehler": ["Funktionswert hat die Einheit GE/Jahr", "Ableitung hat die Einheit GE/Jahr²", "Funktionswert durch Zeit hat die Einheit GE/Jahr²"]
         },
         {
-            "frage": "Welche Formel gibt den Gesamtumsatz vom Ende des 2. bis zum Ende des 5. Jahres an?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Welche Formel gibt den Gesamtumsatz vom Ende des 2. bis zum Ende des 5. Jahres an?",
             "antworten": ["\\(\\int_2^5 u(t)\\,dt\\)", "\\(\\int_0^5 u(t)\\,dt\\)", "\\(u(5)-u(2)\\)", "\\(\\frac{1}{3}\\int_2^5 u(t)\\,dt\\)"],
             "fehler": ["Umsatz ab Beginn statt ab Ende des zweiten Jahres erfasst", "Differenz zweier Jahresumsätze statt Gesamtumsatz gebildet", "Durchschnittlichen statt gesamten Umsatz gewählt"]
         },
         {
-            "frage": "Welche Formel gibt den Gesamtumsatz in den ersten 7 Jahren an?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Welche Formel gibt den Gesamtumsatz in den ersten 7 Jahren an?",
             "antworten": ["\\(\\int_0^7 u(t)\\,dt\\)", "\\(\\int_1^7 u(t)\\,dt\\)", "\\(\\int_0^6 u(t)\\,dt\\)", "\\(u(7)\\)"],
             "fehler": ["Erstes Jahr durch die falsche Untergrenze ausgelassen", "Obergrenze um ein Jahr zu früh gewählt", "Jährlichen Umsatz nach sieben Jahren statt Gesamtumsatz gewählt"]
         },
         {
-            "frage": "Welche Formel gibt den durchschnittlichen jährlichen Umsatz im Zeitraum \\(\\lbrack a;b\\rbrack\\) an?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Welche Formel gibt den durchschnittlichen jährlichen Umsatz im Zeitraum \\(\\lbrack a;b\\rbrack\\) an?",
             "antworten": ["\\(\\frac{1}{b-a}\\int_a^b u(t)\\,dt\\)", "\\(\\int_a^b u(t)\\,dt\\)", "\\(\\frac{1}{a+b}\\int_a^b u(t)\\,dt\\)", "\\(\\frac{u(a)+u(b)}{b-a}\\)"],
             "fehler": ["Gesamtumsatz nicht durch die Zeitspanne geteilt", "Durch die Summe der Grenzen statt durch die Intervalllänge geteilt", "Randwerte statt Gesamtumsatz zur Durchschnittsbildung verwendet"]
         },
         {
-            "frage": "Es gilt \\(\\int_1^4 u(t)\\,dt=60\\). Wie groß ist der durchschnittliche jährliche Umsatz in diesem Zeitraum?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Es gilt \\(\\int_1^4 u(t)\\,dt=60\\). Wie groß ist der durchschnittliche jährliche Umsatz in diesem Zeitraum?",
             "antworten": ["\\(20\\)", "\\(60\\)", "\\(15\\)", "\\(240\\)"],
             "fehler": ["Gesamtumsatz statt Durchschnitt angegeben", "Durch die obere Grenze 4 statt durch die Zeitspanne 3 geteilt", "Integralwert mit der Zeitspanne multipliziert statt durch sie geteilt"]
         },
@@ -31,12 +31,12 @@
             "fehler": ["monatlichen Absatz statt Gesamtabsatz gleichgesetzt", "Zielwert und obere Grenze vertauscht", "Änderungsrate statt Gesamtabsatz gleichgesetzt"]
         },
         {
-            "frage": "Der Produktlebenszyklus endet bei \\(t=T\\). Welche Formel gibt den Gesamtumsatz des gesamten Lebenszyklus an?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Der Produktlebenszyklus endet bei \\(t=T\\). Welche Formel gibt den Gesamtumsatz des gesamten Lebenszyklus an?",
             "antworten": ["\\(\\int_0^T u(t)\\,dt\\)", "\\(u(T)\\)", "\\(\\int_1^T u(t)\\,dt\\)", "\\(\\frac{1}{T}u(T)\\)"],
             "fehler": ["Jährlichen Umsatz am Lebenszyklusende statt Gesamtumsatz gewählt", "Beginn des Lebenszyklus durch die Untergrenze 1 ausgelassen", "Endwert geteilt statt Umsatz über den gesamten Zeitraum aufsummiert"]
         },
         {
-            "frage": "Es gilt \\(\\int_3^8 u(t)\\,dt=75\\). Wie groß ist der Gesamtumsatz in diesem Zeitraum?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Es gilt \\(\\int_3^8 u(t)\\,dt=75\\). Wie groß ist der Gesamtumsatz in diesem Zeitraum?",
             "antworten": ["\\(75\\)", "\\(15\\)", "\\(375\\)", "\\(11\\)"],
             "fehler": ["Gesamtumsatz unnötig durch die Zeitspanne 5 geteilt", "Integralwert unnötig mit der Zeitspanne 5 multipliziert", "Intervallgrenzen addiert statt den gegebenen Integralwert zu verwenden"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Funktionswert mit dem Gesamtumsatz eines Zeitraums verwechselt", "Funktionswert mit dem Durchschnitt eines Zeitraums verwechselt", "Funktionswert mit einer Änderungsrate verwechselt"]
         },
         {
-            "frage": "Welche Formel gehört zum Umsatz vom Ende des 4. bis zum Ende des 9. Jahres?",
+            "frage": "\\(u(t)\\) ist der jährliche Umsatz nach \\(t\\) Jahren. Welche Formel gehört zum Umsatz vom Ende des 4. bis zum Ende des 9. Jahres?",
             "antworten": ["\\(\\int_4^9 u(t)\\,dt\\)", "\\(\\int_0^9 u(t)\\,dt\\)", "\\(\\int_4^5 u(t)\\,dt\\)", "\\(u(9)-u(4)\\)"],
             "fehler": ["Untere Grenze 0 statt 4 gewählt", "Zeitspanne 5 fälschlich als obere Grenze eingesetzt", "Differenz der Randwerte statt Umsatz im Zeitraum gebildet"]
         }

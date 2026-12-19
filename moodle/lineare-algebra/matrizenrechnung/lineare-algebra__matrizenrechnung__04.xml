@@ -126,7 +126,7 @@
       <text>lineare-algebra__matrizenrechnung__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A=\begin{pmatrix}1&2\\2&3\end{pmatrix}\): Welcher linke Zeilenteil entsteht aus \(Z_2\leftarrow Z_2-2Z_1\)?</p>]]></text>
+      <text><![CDATA[<p>Gauß-Jordan-Ansatz \((A\mid E_2)\) mit \(A=\begin{pmatrix}1&2\\2&3\end{pmatrix}\): Welcher linke Teil der zweiten Zeile entsteht aus \(Z_2\leftarrow Z_2-2Z_1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>lineare-algebra__matrizenrechnung__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die zweite Zeile beginnt links mit \((0\;-1)\). Welche Umformung macht daraus \((0\;1)\)?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Verfahren mit \((A\mid E_2)\) beginnt die zweite Zeile links mit \((0\;-1)\). Welche Umformung macht daraus \((0\;1)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>lineare-algebra__matrizenrechnung__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Links steht \(\begin{pmatrix}1&2\\0&1\end{pmatrix}\). Welche Umformung macht den Eintrag über dem zweiten Diagonaleintrag zu null?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Verfahren mit \((A\mid E_2)\) steht links \(\begin{pmatrix}1&2\\0&1\end{pmatrix}\). Welche Umformung macht den Eintrag über dem zweiten Diagonaleintrag zu null?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

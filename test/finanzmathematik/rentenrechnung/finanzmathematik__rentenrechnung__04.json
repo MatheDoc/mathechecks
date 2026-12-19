@@ -6,7 +6,7 @@
             "fehler": ["Minus gilt beim Kapitalabbau", "Das Startkapital muss aufgezinst werden", "Die Raten werden nicht alle \\(n\\) Jahre verzinst"]
         },
         {
-            "frage": "\\(E_n\\) und \\(K_0\\) sind gegeben, \\(r\\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?",
+            "frage": "Endkapital \\(E_n\\) und Startkapital \\(K_0\\) sind gegeben, die Rate \\(r\\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?",
             "antworten": ["\\(r = \\dfrac{(E_n - K_0 \\cdot q^n)\\cdot(q-1)}{q^n-1}\\)", "\\(r = \\dfrac{(E_n + K_0 \\cdot q^n)\\cdot(q-1)}{q^n-1}\\)", "\\(r = \\dfrac{(E_n - K_0)\\cdot(q-1)}{q^n-1}\\)", "\\(r = \\dfrac{(E_n - K_0 \\cdot q^n)\\cdot(q^n-1)}{q-1}\\)"],
             "fehler": ["Beim Kapitalaufbau wird der Zinseszinsanteil abgezogen, nicht addiert", "Das Startkapital muss aufgezinst werden", "Durch den Faktor vor \\(r\\) teilen heißt mit seinem Kehrwert multiplizieren"]
         },
@@ -26,7 +26,7 @@
             "fehler": ["Das Startkapital muss zuerst aufgezinst werden: 1 100 − 100", "Die Entnahme wurde vergessen", "Die nachschüssige Entnahme wurde wie eine vorschüssige mitverzinst: 1 100 − 110"]
         },
         {
-            "frage": "\\(E_n\\) und \\(r\\) sind gegeben, \\(K_0\\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?",
+            "frage": "Endkapital \\(E_n\\) und Rate \\(r\\) sind gegeben, das Startkapital \\(K_0\\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?",
             "antworten": ["\\(K_0 = \\dfrac{E_n - R_n}{q^n}\\)", "\\(K_0 = \\dfrac{E_n + R_n}{q^n}\\)", "\\(K_0 = (E_n - R_n) \\cdot q^n\\)", "\\(K_0 = E_n - R_n\\)"],
             "fehler": ["Plus gilt beim Kapitalabbau", "Es muss abgezinst werden, nicht aufgezinst", "Das Abzinsen fehlt"]
         },

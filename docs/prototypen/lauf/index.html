@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lauf mit Spuren · Prototyp</title>
+<script>
+  window.MathJax = { options: { enableMenu: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="fragen.js"></script>
+<style>
+  :root {
+    --bg: #04050b; --glas: rgba(10, 13, 26, .78); --rand: rgba(160, 180, 255, .16);
+    --text: #eef1fb; --body: #c3c9de; --dim: #8089a6;
+    --s0: #38e1ff; --s1: #b28dff; --s2: #ffc24a; --s3: #ff6fae;
+    --gut: #5dffa0; --schlecht: #ff4d5e; --r: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--body); font: 15px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3 { margin: 0; color: var(--text); font-weight: 650; letter-spacing: -.01em; }
+  p { margin: 0 0 10px; }
+  a { color: var(--s0); }
+  mjx-container { font-weight: 400; }
+  canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .aus { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
+
+  /* Kopfzeile */
+  #hud { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 22px; padding: 8px 16px; font-size: 12px; color: var(--dim); background: linear-gradient(rgba(4,5,11,.85), rgba(4,5,11,0)); transition: opacity .3s; z-index: 3; }
+  #hud .h { display: flex; flex-direction: column; line-height: 1.15; min-width: 54px; }
+  #hud b { color: var(--text); font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #hud .bar { width: 84px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); margin-top: 3px; overflow: hidden; }
+  #hud .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--s0), #fff); transition: width .15s; }
+  #hEnergie { display: flex; gap: 5px; height: 22px; align-items: center; }
+  #hEnergie i { width: 11px; height: 11px; transform: rotate(45deg); background: var(--gut); box-shadow: 0 0 8px var(--gut); }
+  #hEnergie i.leer { background: transparent; box-shadow: none; outline: 1px solid rgba(255,255,255,.25); }
+  #hud .platz { margin-left: auto; text-align: right; }
+  #hud button { background: rgba(255,255,255,.06); border: 1px solid var(--rand); border-radius: 8px; padding: 5px 10px; color: var(--body); }
+  #hud button:hover { background: rgba(255,255,255,.12); }
+
+  /* Frage */
+  #frage { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); width: min(880px, calc(100% - 24px)); padding: 12px 18px 14px; background: var(--glas); border: 1px solid var(--rand); border-radius: var(--r); backdrop-filter: blur(8px); transition: opacity .25s, transform .25s; z-index: 2; }
+  #frage.aus { transform: translateX(-50%) translateY(-12px); }
+  #frage .sektor { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+  #frage .text { color: var(--text); font-size: clamp(16px, 2.1vw, 21px); font-weight: 550; line-height: 1.35; }
+  #frage .halt { height: 3px; margin-top: 10px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+  #frage .halt i { display: block; height: 100%; width: 100%; background: var(--s0); transform-origin: left; }
+  #frage .halt.leer i { background: var(--s2); }
+  #frage .haltText { font-size: 11px; color: var(--dim); margin-top: 4px; }
+
+  /* Antwortkarten = Spuren */
+  #unten { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(1120px, 100%); padding: 0 12px calc(12px + env(safe-area-inset-bottom)); transition: opacity .25s, transform .25s; z-index: 2; }
+  #unten.aus { transform: translateX(-50%) translateY(16px); }
+  #karten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .karte { --f: var(--s0); position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 104px; padding: 10px 12px 12px; text-align: left; background: var(--glas); border: 1px solid var(--rand); border-top: 3px solid var(--f); border-radius: 12px; color: var(--text); font-size: 15px; line-height: 1.35; backdrop-filter: blur(8px); transition: transform .15s, box-shadow .15s, background .15s; }
+  .karte[data-spur="1"] { --f: var(--s1); } .karte[data-spur="2"] { --f: var(--s2); } .karte[data-spur="3"] { --f: var(--s3); }
+  .karte .bst { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--f); }
+  .karte.gewaehlt { transform: translateY(-8px); background: rgba(22, 28, 52, .92); box-shadow: 0 0 0 1px var(--f), 0 0 26px -4px var(--f); }
+  .karte.richtig { --f: var(--gut); box-shadow: 0 0 0 2px var(--gut), 0 0 30px -4px var(--gut); }
+  .karte.falsch { --f: var(--schlecht); box-shadow: 0 0 0 2px var(--schlecht); opacity: .85; }
+  .karte.blass { opacity: .4; }
+  #leiste { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--dim); }
+  #bSchub { padding: 9px 26px; border-radius: 999px; border: 1px solid var(--rand); background: #eef1fb; color: #05060d; font-weight: 650; }
+  #bSchub:disabled { opacity: .4; }
+  kbd { display: inline-block; padding: 0 5px; border: 1px solid var(--rand); border-radius: 4px; font: 11px/1.6 system-ui; color: var(--body); }
+
+  #banner { position: fixed; left: 0; right: 0; top: 24%; text-align: center; pointer-events: none; transition: opacity .5s; z-index: 2; }
+  #banner .k { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--s0); }
+  #banner .g { font-size: clamp(26px, 5vw, 52px); font-weight: 700; color: var(--text); letter-spacing: -.02em; text-shadow: 0 0 40px rgba(56,225,255,.5); }
+  #banner .z { max-width: 640px; margin: 4px auto 0; padding: 0 16px; color: var(--body); }
+
+  /* Überlagerungen */
+  .lage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4,5,11,.55); transition: opacity .3s; overflow: auto; z-index: 5; }
+  .tafel { width: min(720px, 100%); max-height: 100%; overflow: auto; padding: 26px 28px; background: var(--glas); border: 1px solid var(--rand); border-radius: 18px; backdrop-filter: blur(10px); user-select: text; }
+  .tafel.breit { width: min(980px, 100%); }
+  .tafel h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1; letter-spacing: -.03em; }
+  .tafel h1 span i { font-style: normal; color: var(--body); }
+  .tafel h1 span { display: block; font-size: .36em; font-weight: 500; letter-spacing: .02em; color: var(--s0); margin-top: 8px; }
+  .tafel h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--dim); margin: 18px 0 8px; }
+  .regeln { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .regeln li { padding-left: 16px; position: relative; }
+  .regeln li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; transform: rotate(45deg); background: var(--s0); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--rand); background: transparent; color: var(--dim); font-size: 13px; }
+  .chip.an { background: rgba(56,225,255,.12); border-color: rgba(56,225,255,.5); color: var(--text); }
+  .gross { margin-top: 20px; padding: 12px 30px; border-radius: 999px; border: 0; background: #eef1fb; color: #05060d; font-size: 16px; font-weight: 650; }
+  .gross:hover { background: #fff; box-shadow: 0 0 30px rgba(255,255,255,.35); }
+  .zweit { margin: 20px 0 0 10px; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--rand); background: transparent; color: var(--body); }
+  .klein { font-size: 12px; color: var(--dim); margin-top: 14px; }
+  #feedback { background: rgba(40, 4, 10, .35); align-items: flex-start; padding-top: 18vh; }
+  #feedback .tafel { border-color: rgba(255,77,94,.5); width: min(620px, 100%); }
+  #feedback h2 { color: var(--schlecht); font-size: 26px; }
+  #feedback dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+  #feedback dt { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+  #feedback dd { margin: 0; color: var(--text); }
+  .werte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
+  .werte div { padding: 10px 12px; border: 1px solid var(--rand); border-radius: 12px; font-size: 12px; color: var(--dim); }
+  .werte b { display: block; color: var(--text); font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #galton { display: block; width: 100%; height: 380px; margin: 4px 0; }
+  .urteil { padding: 12px 14px; border-left: 3px solid var(--s0); background: rgba(56,225,255,.07); border-radius: 0 10px 10px 0; color: var(--text); }
+  table.checks { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.checks td { padding: 5px 8px 5px 0; border-top: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
+  table.checks .q { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text); }
+  table.checks .b { width: 30%; }
+  table.checks .b i { display: block; height: 5px; border-radius: 3px; background: var(--gut); }
+  table.checks .b div { background: rgba(255,255,255,.09); border-radius: 3px; }
+
+  @media (max-width: 760px) {
+    #hud { gap: 12px; padding: 6px 10px; } #hud b { font-size: 16px; } #hud .bar { width: 56px; } #hud .nurBreit { display: none; }
+    #frage { top: 50px; padding: 9px 12px 10px; }
+    #karten { grid-template-columns: 1fr; gap: 6px; }
+    .karte { min-height: 0; flex-direction: row; align-items: baseline; gap: 10px; padding: 8px 10px; border-top-width: 1px; border-left: 4px solid var(--f); font-size: 14px; }
+    .karte.gewaehlt { transform: translateX(6px); }
+    #leiste .tasten { display: none; }
+    .tafel { padding: 18px 16px; } .werte { grid-template-columns: repeat(2, 1fr); } #galton { height: 300px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="aus">
+  <div class="h"><b id="hStrecke">0</b><span>m Strecke</span></div>
+  <div class="h"><b id="hSchwung">×1,0</b><span>Schwung</span><div class="bar"><i id="hSchwungBar"></i></div></div>
+  <div class="h"><div id="hEnergie"></div><span>Energie</span></div>
+  <div class="h"><b id="hTreffer">0 / 0</b><span>Treffer</span></div>
+  <div class="h platz"><b id="hPlatz">1</b><span id="hPlatzVon">von 61</span></div>
+  <button id="bTon" class="nurBreit" title="Ton an/aus (M)">Ton an</button>
+  <button id="bPause" title="Pause (Esc)">Pause</button>
+</div>
+
+<div id="frage" class="aus">
+  <div class="sektor" id="fSektor"></div>
+  <div class="text" id="fText"></div>
+  <div class="halt" id="fHalt"><i></i></div>
+  <div class="haltText" id="fHaltText"></div>
+</div>
+
+<div id="unten" class="aus">
+  <div id="karten">
+    <button class="karte" data-spur="0"><span class="bst">A</span><span class="txt"></span></button>
+    <button class="karte" data-spur="1"><span class="bst">B</span><span class="txt"></span></button>
+    <button class="karte" data-spur="2"><span class="bst">C</span><span class="txt"></span></button>
+    <button class="karte" data-spur="3"><span class="bst">D</span><span class="txt"></span></button>
+  </div>
+  <div id="leiste">
+    <span class="tasten">Spur <kbd>←</kbd> <kbd>→</kbd> oder <kbd>1</kbd>–<kbd>4</kbd></span>
+    <button id="bSchub">Durchstarten</button>
+    <span class="tasten"><kbd>Leertaste</kbd> oder gewählte Karte erneut anklicken</span>
+  </div>
+</div>
+
+<div id="banner" class="aus"><div class="k" id="bnK"></div><div class="g" id="bnG"></div><div class="z" id="bnZ"></div></div>
+
+<div id="feedback" class="lage aus">
+  <div class="tafel">
+    <h2>Niete.</h2>
+    <dl>
+      <dt>Richtig</dt><dd id="fbRichtig"></dd>
+      <dt>Dein Fehler</dt><dd id="fbFehler"></dd>
+    </dl>
+    <p class="klein" id="fbFolge"></p>
+    <button class="gross" id="bWeiter">Weiter</button>
+  </div>
+</div>
+
+<div id="pause" class="lage aus">
+  <div class="tafel">
+    <h2>Pause</h2>
+    <p class="klein">Der Lauf steht. Nichts klingt ab.</p>
+    <button class="gross" id="bFort">Weiterlaufen</button>
+    <button class="zweit" id="bEnde">Lauf beenden und auswerten</button>
+  </div>
+</div>
+
+<div id="menu" class="lage">
+  <div class="tafel">
+    <h1>Lauf mit Spuren<span>Dem Zufall davon · <i id="mTitel"></i></span></h1>
+    <ul class="regeln">
+      <li><b>Vier Spuren, vier Antworten.</b> Zur Frage schaltet der Lauf in Zeitlupe: Spur wählen, durchstarten. Niemand drängt dich.</li>
+      <li><b>Treffer bringen Schwung.</b> Wer lange zögert, verliert ihn nach und nach. Eine Niete kostet den ganzen Schwung und einen Punkt Energie: Falsch ist teurer als langsam.</li>
+      <li><b>60 Schatten laufen mit.</b> Sie raten jede Frage, treffen also mit \(p = 0{,}25\). Am Horizont wächst ihr Rateberg: die Binomialverteilung ihrer Trefferzahlen. Dein Lichtstrahl zeigt, wo du stehst.</li>
+      <li><b>Zwischen den Fragen</b> wird gesprintet: Funken einsammeln, Sperren ausweichen.</li>
+    </ul>
+    <h3>Stoffauswahl</h3>
+    <div class="chips" id="mChips"></div>
+    <button class="gross" id="bStart">Lauf starten</button>
+    <p class="klein" id="mBest"></p>
+    <p class="klein">Prototyp. Tastatur: <kbd>←</kbd> <kbd>→</kbd> Spur, <kbd>Leertaste</kbd> durchstarten, <kbd>Esc</kbd> Pause, <kbd>M</kbd> Ton. Am Handy: Karte antippen, im Sprint links oder rechts tippen.</p>
+  </div>
+</div>
+
+<div id="finale" class="lage aus">
+  <div class="tafel breit">
+    <h3 style="margin-top:0">Auswertung</h3>
+    <h2 id="eTitel"></h2>
+    <div class="werte" id="eWerte"></div>
+    <h3>Dein Pfad gegen 2 000 ratende Schatten</h3>
+    <canvas id="galton"></canvas>
+    <p class="klein" style="margin-top:0">Jede Frage ist eine Stufe: Treffer nach rechts, Niete nach links. Helle Wege wurden von vielen Schatten gelaufen. Unten: wie viele Schatten bei \(k\) Treffern landen (Balken) und was die Bernoulli-Formel dafür vorhersagt (Punkte).</p>
+    <div class="urteil" id="eUrteil"></div>
+    <h3>Deine Checks</h3>
+    <table class="checks" id="eChecks"></table>
+    <p id="eAnschluss" style="margin-top:12px"></p>
+    <button class="gross" id="bNeu">Noch ein Lauf</button>
+    <button class="zweit" id="bMenu">Stoffauswahl</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Teil 1: Spiellogik ohne DOM
+   ===================================================================== */
+const P_RATEN = 0.25;          // vier Antworten, eine richtig
+const N_SCHATTEN = 60;         // Verfolger auf der Strecke
+const N_SCHWARM = 2000;        // Schatten in der Auswertung
+const FRAGEN_JE_SEKTOR = 4;
+const ENERGIE_START = 3, ENERGIE_MAX = 5, SERIE_BONUS = 5;
+const SCHWUNG_MAX = 4;
+
+function binomPmf(n, p) {
+  const a = new Array(n + 1), lp = Math.log(p), lq = Math.log(1 - p);
+  let lc = 0;
+  for (let k = 0; k <= n; k++) {
+    if (k > 0) lc += Math.log(n - k + 1) - Math.log(k);
+    a[k] = Math.exp(lc + k * lp + (n - k) * lq);
+  }
+  return a;
+}
+function mindestens(pmf, k) {           // P(X >= k)
+  let s = 0;
+  for (let i = pmf.length - 1; i >= k; i--) s += pmf[i];
+  return Math.min(1, s);
+}
+function mische(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+/* Zieht eine Frage eines Checks: in diesem Lauf noch nicht gestellt, bevorzugt selten gesehen. */
+function zieheFrage(check, benutzt, gesehen) {
+  let frei = check.fragen.map((_, i) => i).filter(i => !benutzt.has(check.id + '#' + i));
+  if (!frei.length) { check.fragen.forEach((_, i) => benutzt.delete(check.id + '#' + i)); frei = check.fragen.map((_, i) => i); }
+  const min = Math.min(...frei.map(i => gesehen[check.id + '#' + i] || 0));
+  const kand = frei.filter(i => (gesehen[check.id + '#' + i] || 0) === min);
+  const i = kand[Math.floor(Math.random() * kand.length)];
+  const key = check.id + '#' + i, q = check.fragen[i];
+  benutzt.add(key); gesehen[key] = (gesehen[key] || 0) + 1;
+  const ordnung = mische([0, 1, 2, 3]);
+  return {
+    key, check, text: q.frage,
+    antworten: ordnung.map(o => q.antworten[o]),
+    fehler: ordnung.map(o => o > 0 && q.fehler ? q.fehler[o - 1] : null),
+    richtig: ordnung.indexOf(0),
+    lesezeit: 6 + (q.frage.length + q.antworten.join('').length) / 30,   // Sekunden, in denen der Schwung hält
+  };
+}
+/* Schwarm ratender Schatten: Kantenzählungen eines Galtonbretts mit n Stufen. */
+function simuliereSchwarm(n, m) {
+  const rechts = [], links = [], faecher = new Array(n + 1).fill(0);
+  for (let l = 0; l < n; l++) { rechts.push(new Array(l + 1).fill(0)); links.push(new Array(l + 1).fill(0)); }
+  for (let i = 0; i < m; i++) {
+    let h = 0;
+    for (let l = 0; l < n; l++) { if (Math.random() < P_RATEN) { rechts[l][h]++; h++; } else links[l][h]++; }
+    faecher[h]++;
+  }
+  return { rechts, links, faecher };
+}
+function zahl(x, nks = 0) {             // deutsche Schreibweise, Tausendergruppen mit geschütztem Leerzeichen
+  const [g, d] = Math.abs(x).toFixed(nks).split('.');
+  const gr = g.length > 3 ? g.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : g;
+  return (x < 0 ? '−' : '') + gr + (d ? ',' + d : '');
+}
+function tex(x, nks) { return zahl(x, nks).replace(',', '{,}').replace(/\u00a0/g, '\\,'); }
+
+/* =====================================================================
+   Teil 2: Zustand und Ablauf
+   ===================================================================== */
+const DATEN = window.LAUF_DATEN;
+const $ = id => document.getElementById(id);
+const SPEICHER = 'lauf-mit-spuren-proto-v1';
+let merk = { best: 0, gesehen: {} };
+try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
+
+const ZP = 6, ZTOR = 12, ZFERN = 70;
+const FARBEN = ['#38e1ff', '#b28dff', '#ffc24a', '#ff6fae'];
+const GUT = '#5dffa0', SCHLECHT = '#ff4d5e';
+const spurX = i => i - 1.5;
+
+let auswahl = new Set(DATEN.checks.map(c => c.id));
+const G = { phase: 'menu', pausiert: false };
+
+function neuerLauf() {
+  const checks = DATEN.checks.filter(c => auswahl.has(c.id));
+  Object.assign(G, {
+    phase: 'sprint', pausiert: false, checks, t: 0, tp: 0, dist: 0, meter: 0, v: 4,
+    schwung: 1, energie: ENERGIE_START, serie: 0, k: 0, n: 0, sektor: 0, imSektor: 0,
+    spur: 1, px: spurX(1), spurHist: new Array(18).fill(spurX(1)), histT: 0,
+    reihen: [], tor: null, frage: null, pfad: [], proCheck: {}, benutzt: new Set(),
+    partikel: [], schweber: [], beben: 0, blitz: null, pmf: null,
+    schatten: Array.from({ length: N_SCHATTEN }, () => ({
+      treffer: 0, d: 0, spur: Math.floor(Math.random() * 4), x: spurX(Math.floor(Math.random() * 4)),
+      jx: (Math.random() - .5) * 1.1, jz: (Math.random() - .5) * .3, warte: 0, zuck: 0,
+    })),
+  });
+  $('menu').classList.add('aus'); $('finale').classList.add('aus'); $('hud').classList.remove('aus');
+  zeigeBanner(); starteSprint(); hud();
+}
+const aktCheck = () => G.checks[G.sektor % G.checks.length];
+const platz = () => 1 + G.schatten.filter(s => s.treffer > G.k).length;
+function tempo() { return Math.min(24, (9 + .7 * Math.min(G.sektor, 12)) * (.6 + .4 * G.schwung)); }
+
+function starteSprint() {
+  G.phase = 'sprint'; G.tp = 0; G.tor = null; G.frage = null;
+  $('frage').classList.add('aus'); $('unten').classList.add('aus');
+  const v = tempo(), abstand = Math.max(7, v * .45), anzahl = Math.max(5, Math.min(10, Math.round(4.5 * v / abstand)));
+  const maxSperren = G.sektor < 2 ? 1 : G.sektor < G.checks.length ? 2 : 3;
+  G.reihen = [];
+  let frei = G.spur;
+  for (let i = 0; i < anzahl; i++) {
+    const z = ZP + v * 1.6 + i * abstand;
+    if (Math.random() < .55) {
+      // Sperren: eine Spur in Reichweite der zuletzt freien bleibt offen
+      frei = Math.max(0, Math.min(3, frei + Math.floor(Math.random() * 3) - 1));
+      const zu = mische([0, 1, 2, 3].filter(s => s !== frei)).slice(0, 1 + Math.floor(Math.random() * maxSperren));
+      G.reihen.push({ z, typ: 'sperre', spuren: zu, durch: false });
+    } else {
+      G.reihen.push({ z, typ: 'funke', spuren: [Math.floor(Math.random() * 4)], durch: false, weg: false });
+    }
+  }
+}
+
+function starteFrage() {
+  const f = zieheFrage(aktCheck(), G.benutzt, merk.gesehen); sichere();
+  G.frage = f; G.phase = 'bremsen'; G.tp = 0; G.tFrage = 0;
+  G.tor = { z: ZFERN, zustand: 'offen' }; G.reihen = [];
+  G.schatten.forEach(s => { s.rate = Math.floor(Math.random() * 4); s.warte = .6 + Math.random() * 5; });
+  $('fSektor').textContent = 'Sektor ' + (G.sektor + 1) + ' · ' + f.check.kurz + ' · Frage ' + (G.imSektor + 1) + ' von ' + FRAGEN_JE_SEKTOR;
+  $('fText').textContent = f.text;
+  document.querySelectorAll('.karte').forEach((k, i) => {
+    k.className = 'karte'; k.querySelector('.txt').textContent = f.antworten[i];
+  });
+  $('bSchub').disabled = false;
+  $('frage').classList.remove('aus'); $('unten').classList.remove('aus');
+  markiereKarte(); setze([$('frage'), $('karten')]);
+}
+
+function durchstarten() {
+  if (G.phase !== 'frage' || G.pausiert || G.tp < .35) return;
+  G.phase = 'sprung'; G.tp = 0; $('bSchub').disabled = true;
+  klang(180, .45, 'sawtooth', .05, 720);
+}
+
+function werteAus() {
+  const f = G.frage, richtig = G.spur === f.richtig;
+  G.n++; G.pfad.push(richtig);
+  const pc = G.proCheck[f.check.id] = G.proCheck[f.check.id] || { r: 0, n: 0 };
+  pc.n++;
+  G.schatten.forEach(s => { s.spur = s.rate; if (s.rate === f.richtig) { s.treffer++; s.zuck = 1; } });
+  G.pmf = binomPmf(G.n, P_RATEN);
+  G.tor.zustand = richtig ? 'richtig' : 'falsch';
+  document.querySelectorAll('.karte').forEach((k, i) => {
+    k.classList.remove('gewaehlt');
+    k.classList.add(i === f.richtig ? 'richtig' : i === G.spur ? 'falsch' : 'blass');
+  });
+  const p0 = proj(G.px, ZP);
+  if (richtig) {
+    G.k++; pc.r++; G.serie++;
+    G.schwung = Math.min(SCHWUNG_MAX, G.schwung + .5);
+    const plus = 50 * G.schwung; G.meter += plus;
+    schwebe('+' + zahl(plus) + '\u00a0m', p0.x, p0.y - 60, GUT);
+    if (G.serie % SERIE_BONUS === 0 && G.energie < ENERGIE_MAX) { G.energie++; schwebe('+1 Energie', p0.x, p0.y - 90, GUT); }
+    funken(p0.x, p0.y - 30, GUT, 46); funken(p0.x, p0.y - 30, FARBEN[G.spur], 30);
+    G.blitz = { farbe: GUT, a: .22 };
+    [523, 659, 784, 1047].forEach((fr, i) => klang(fr, .16, 'triangle', .07, 0, i * .06));
+    G.phase = 'nach'; G.tp = 0;
+  } else {
+    G.energie--; G.serie = 0; G.schwung = 1;
+    funken(p0.x, p0.y - 30, SCHLECHT, 60); G.beben = 1; G.blitz = { farbe: SCHLECHT, a: .4 };
+    klang(140, .5, 'sawtooth', .1, 40); klang(90, .5, 'square', .06, 30);
+    G.phase = 'rueckmeldung'; G.tp = 0;
+    $('fbRichtig').textContent = f.antworten[f.richtig];
+    $('fbFehler').textContent = f.fehler[G.spur] || 'Diese Antwort passt nicht zur Frage.';
+    $('fbFolge').textContent = G.energie > 0
+      ? 'Schwung zurück auf ×1,0. Energie: noch ' + G.energie + '.'
+      : 'Keine Energie mehr: Der Lauf endet hier.';
+    $('bWeiter').textContent = G.energie > 0 ? 'Weiter' : 'Zur Auswertung';
+    setTimeout(() => { if (G.phase === 'rueckmeldung') { $('feedback').classList.remove('aus'); setze([$('feedback')]); } }, 650);
+  }
+  hud();
+}
+
+function nachFrage() {
+  $('feedback').classList.add('aus');
+  if (G.energie <= 0) return beende();
+  G.imSektor++;
+  if (G.imSektor >= FRAGEN_JE_SEKTOR) { G.imSektor = 0; G.sektor++; zeigeBanner(); }
+  starteSprint();
+}
+
+function zeigeBanner() {
+  const c = aktCheck(), runde = Math.floor(G.sektor / G.checks.length);
+  $('bnK').textContent = 'Sektor ' + (G.sektor + 1) + (runde ? ' · Runde ' + (runde + 1) : '');
+  $('bnG').textContent = c.kurz;
+  $('bnZ').textContent = 'Ich kann ' + c.kann;
+  $('banner').classList.remove('aus');
+  clearTimeout(zeigeBanner.t); zeigeBanner.t = setTimeout(() => $('banner').classList.add('aus'), 2600);
+}
+
+function beende() {
+  G.phase = 'finale';
+  ['frage', 'unten', 'feedback', 'pause', 'hud', 'banner'].forEach(id => $(id).classList.add('aus'));
+  const neuBest = G.meter > merk.best; if (neuBest) merk.best = Math.round(G.meter); sichere();
+  zeigeFinale(neuBest);
+}
+
+/* ---------- Eingabe ---------- */
+function setzeSpur(i) {
+  if (!['sprint', 'bremsen', 'frage'].includes(G.phase) || G.pausiert) return;
+  i = Math.max(0, Math.min(3, i));
+  if (i !== G.spur) { G.spur = i; klang(420 + i * 60, .04, 'sine', .03); markiereKarte(); }
+}
+function markiereKarte() {
+  document.querySelectorAll('.karte').forEach((k, i) => k.classList.toggle('gewaehlt', i === G.spur && (G.phase === 'frage' || G.phase === 'bremsen')));
+}
+function pause(an) {
+  if (['menu', 'finale', 'rueckmeldung'].includes(G.phase)) return;
+  G.pausiert = an; $('pause').classList.toggle('aus', !an);
+}
+addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'm' || k === 'M') return schalteTon();
+  if (G.phase === 'menu') { if (k === 'Enter') neuerLauf(); return; }
+  if (G.phase === 'finale') return;
+  if (k === 'Escape' || k === 'p' || k === 'P') return pause(!G.pausiert);
+  if (G.pausiert) return;
+  if (G.phase === 'rueckmeldung') { if ((k === ' ' || k === 'Enter') && G.tp > .9) { e.preventDefault(); nachFrage(); } return; }
+  if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); setzeSpur(G.spur - 1); }
+  else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); setzeSpur(G.spur + 1); }
+  else if (k >= '1' && k <= '4') setzeSpur(+k - 1);
+  else if (k === ' ' || k === 'Enter' || k === 'ArrowUp' || k === 'w' || k === 'W') { e.preventDefault(); durchstarten(); }
+});
+document.querySelectorAll('.karte').forEach((k, i) => k.addEventListener('click', () => {
+  if (G.phase !== 'frage' && G.phase !== 'bremsen') return;
+  if (G.spur === i) durchstarten(); else setzeSpur(i);
+}));
+$('c').addEventListener('pointerdown', e => { if (G.phase === 'sprint') setzeSpur(G.spur + (e.clientX < innerWidth / 2 ? -1 : 1)); });
+$('bSchub').onclick = durchstarten;
+$('bWeiter').onclick = () => { if (G.tp > .5) nachFrage(); };
+$('bPause').onclick = () => pause(true);
+$('bFort').onclick = () => pause(false);
+$('bEnde').onclick = () => { pause(false); beende(); };
+$('bStart').onclick = neuerLauf;
+$('bNeu').onclick = neuerLauf;
+$('bMenu').onclick = zeigeMenu;
+$('bTon').onclick = schalteTon;
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+
+/* ---------- Ton ---------- */
+let ac = null, ton = true;
+function klang(f, dauer = .12, typ = 'sine', laut = .06, f2 = 0, spaeter = 0) {
+  if (!ton) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + spaeter, o = ac.createOscillator(), g = ac.createGain();
+    o.type = typ; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dauer);
+    g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(.0001, t + dauer);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dauer + .02);
+  } catch (e) {}
+}
+function schalteTon() { ton = !ton; $('bTon').textContent = ton ? 'Ton an' : 'Ton aus'; }
+
+/* ---------- Kopfzeile, MathJax ---------- */
+function setze(els) { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(els).catch(() => {}); }
+function hud() {
+  $('hStrecke').textContent = zahl(G.meter);
+  $('hSchwung').textContent = '×' + zahl(G.schwung, 1);
+  $('hSchwungBar').style.width = ((G.schwung - 1) / (SCHWUNG_MAX - 1) * 100) + '%';
+  $('hTreffer').textContent = G.k + ' / ' + G.n;
+  $('hPlatz').textContent = 'Platz ' + platz();
+  $('hPlatzVon').textContent = 'von ' + (N_SCHATTEN + 1);
+  let e = ''; for (let i = 0; i < Math.max(ENERGIE_START, G.energie); i++) e += '<i' + (i < G.energie ? '' : ' class="leer"') + '></i>';
+  $('hEnergie').innerHTML = e;
+}
+
+/* =====================================================================
+   Teil 3: Zeichnen
+   ===================================================================== */
+const cv = $('c'), cx = cv.getContext('2d');
+const V = { w: 0, h: 0, mx: 0, hy: 0, py: 0, sb: 0, dpr: 1 };
+function passeAn() {
+  V.dpr = Math.min(2, devicePixelRatio || 1);
+  V.w = innerWidth; V.h = innerHeight;
+  cv.width = V.w * V.dpr; cv.height = V.h * V.dpr;
+  V.mx = V.w / 2; V.hy = Math.max(V.h * .3, 170); V.py = V.hy + (V.h - V.hy) * .42;
+  V.sb = Math.max(50, Math.min(132, V.w * .15));     // Spurbreite auf Höhe der Läuferin
+}
+addEventListener('resize', passeAn); passeAn();
+function proj(x, z) { const s = ZP / z; return { x: V.mx + x * V.sb * s, y: V.hy + (V.py - V.hy) * s, s }; }
+const zNah = () => ZP * (V.py - V.hy) / (V.h - V.hy + 40);
+
+const STERNE = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + .3, f: Math.random() * 6 }));
+const STREIFEN = Array.from({ length: 46 }, () => ({ a: Math.random() * Math.PI * 2, r: Math.random(), l: .05 + Math.random() * .12 }));
+
+function funken(x, y, farbe, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 420;
+    G.partikel.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, l: .5 + Math.random() * .6, farbe });
+  }
+}
+function schwebe(txt, x, y, farbe) { G.schweber.push({ txt, x, y, l: 1.3, farbe }); }
+
+function schritt(dt) {
+  G.t += dt; G.tp += dt;
+  // Läuferin gleitet zur Spur
+  G.px += (spurX(G.spur) - G.px) * Math.min(1, dt * 16);
+  G.histT += dt; while (G.histT > 1 / 60) { G.histT -= 1 / 60; G.spurHist.unshift(G.px); G.spurHist.pop(); }
+
+  if (G.phase === 'sprint') {
+    const ziel = tempo(); G.v += (ziel - G.v) * Math.min(1, dt * 3);
+    G.meter += G.v * dt * 5;
+    for (const r of G.reihen) {
+      r.z -= G.v * dt;
+      if (!r.durch && r.z <= ZP) {
+        r.durch = true;
+        const hier = Math.round(G.px + 1.5), p = proj(G.px, ZP);
+        if (r.spuren.includes(hier)) {
+          if (r.typ === 'sperre') {
+            G.schwung = Math.max(1, G.schwung - .5); G.beben = .6; G.v *= .5;
+            funken(p.x, p.y - 20, SCHLECHT, 26); schwebe('−0,5 Schwung', p.x, p.y - 60, SCHLECHT);
+            klang(110, .25, 'square', .07, 50);
+          } else {
+            r.weg = true; const plus = 20 * G.schwung; G.meter += plus;
+            funken(p.x, p.y - 20, '#fff3b0', 14); schwebe('+' + zahl(plus), p.x, p.y - 50, '#fff3b0');
+            klang(1250, .09, 'sine', .05, 1900);
+          }
+        }
+      }
+    }
+    if (G.reihen.every(r => r.z < ZP - 1.5)) starteFrage();
+    if (Math.random() < dt * 3) { const s = G.schatten[Math.floor(Math.random() * N_SCHATTEN)]; s.spur = Math.floor(Math.random() * 4); }
+  } else if (G.phase === 'bremsen') {
+    const a = Math.min(1, G.tp / .9), e = 1 - Math.pow(1 - a, 3);
+    G.v += (.6 - G.v) * Math.min(1, dt * 4);
+    G.tor.z = ZFERN + (ZTOR - ZFERN) * e;
+    if (a >= 1) { G.phase = 'frage'; G.tp = 0; }
+  } else if (G.phase === 'frage') {
+    G.v += (.6 - G.v) * Math.min(1, dt * 4);
+    G.tFrage += dt;
+    const rest = G.frage.lesezeit - G.tFrage, halt = $('fHalt');
+    if (rest > 0) {
+      halt.classList.remove('leer'); halt.firstElementChild.style.transform = 'scaleX(' + (rest / G.frage.lesezeit) + ')';
+      $('fHaltText').textContent = G.schwung > 1 ? 'Dein Schwung hält noch ' + Math.ceil(rest) + '\u00a0s.' : 'Kein Zeitdruck: Du hast keinen Schwung zu verlieren.';
+    } else {
+      halt.classList.add('leer'); halt.firstElementChild.style.transform = 'scaleX(' + ((G.schwung - 1) / (SCHWUNG_MAX - 1)) + ')';
+      if (G.schwung > 1) { G.schwung = Math.max(1, G.schwung - .12 * dt); $('fHaltText').textContent = 'Der Schwung klingt ab. Eine Niete wäre trotzdem teurer.'; hud(); }
+      else $('fHaltText').textContent = 'Schwung verbraucht. Nimm dir die Zeit, die du brauchst.';
+    }
+    for (const s of G.schatten) { if (s.warte > 0) { s.warte -= dt; if (s.warte <= 0) s.spur = s.rate; } }
+  } else if (G.phase === 'sprung') {
+    const a = Math.min(1, G.tp / .42);
+    G.v = 6 + 40 * a; G.tor.z = ZTOR + (ZP - ZTOR) * a * a;
+    for (const s of G.schatten) s.spur = s.rate;
+    if (a >= 1) werteAus();
+  } else if (G.phase === 'nach') {
+    G.v += (tempo() - G.v) * Math.min(1, dt * 3); G.tor.z -= G.v * dt;
+    if (G.tp > .95) nachFrage();
+  } else if (G.phase === 'rueckmeldung') {
+    G.v += (.3 - G.v) * Math.min(1, dt * 5);
+  }
+  G.dist += G.v * dt;
+
+  for (const s of G.schatten) {
+    s.x += (spurX(s.spur) + s.jx * .5 - s.x) * Math.min(1, dt * 5);
+    s.d += (s.treffer - G.k - s.d) * Math.min(1, dt * 2.2);
+    s.zuck = Math.max(0, s.zuck - dt * 1.5);
+  }
+  for (const p of G.partikel) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; p.l -= dt; }
+  G.partikel = G.partikel.filter(p => p.l > 0);
+  for (const s of G.schweber) { s.y -= 40 * dt; s.l -= dt; }
+  G.schweber = G.schweber.filter(s => s.l > 0);
+  G.beben = Math.max(0, G.beben - dt * 2.2);
+  if (G.blitz) { G.blitz.a -= dt * .9; if (G.blitz.a <= 0) G.blitz = null; }
+  if (G.phase === 'sprint' && Math.floor(G.t * 8) !== Math.floor((G.t - dt) * 8)) hud();
+}
+
+function zeichne() {
+  const c = cx, { w, h, mx, hy } = V;
+  c.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
+  // Himmel
+  const hg = c.createLinearGradient(0, 0, 0, h);
+  hg.addColorStop(0, '#04050b'); hg.addColorStop(hy / h, '#0a0e2a'); hg.addColorStop(Math.min(1, hy / h + .12), '#05060f'); hg.addColorStop(1, '#020308');
+  c.fillStyle = hg; c.fillRect(0, 0, w, h);
+  if (G.phase === 'menu' && !G.schatten) return;
+  c.save();
+  if (G.beben > 0) c.translate((Math.random() - .5) * 22 * G.beben, (Math.random() - .5) * 16 * G.beben);
+
+  for (const s of STERNE) {
+    c.globalAlpha = .35 + .3 * Math.sin(G.t * 1.3 + s.f);
+    c.fillStyle = '#cfd8ff'; c.fillRect(s.x * w, s.y * hy * .95, s.r, s.r);
+  }
+  c.globalAlpha = 1;
+  zeichneRateberg();
+
+  // Horizontglühen
+  c.save(); c.translate(mx, hy); c.scale(1, .22);
+  const gl = c.createRadialGradient(0, 0, 0, 0, 0, w * .55);
+  gl.addColorStop(0, 'rgba(90,120,255,.3)'); gl.addColorStop(1, 'rgba(90,120,255,0)');
+  c.fillStyle = gl; c.beginPath(); c.arc(0, 0, w * .55, 0, 7); c.fill(); c.restore();
+
+  // Fahrbahn
+  const zn = zNah(), fern = proj(0, ZFERN), frageNah = G.phase === 'frage' || G.phase === 'bremsen' || G.phase === 'sprung';
+  for (let i = 0; i < 4; i++) {
+    const a = proj(i - 2, ZFERN), b = proj(i - 1, ZFERN), d = proj(i - 1, zn), e = proj(i - 2, zn);
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.closePath();
+    c.fillStyle = '#070917'; c.fill();
+    const lg = c.createLinearGradient(0, fern.y, 0, h);
+    const st = (frageNah ? .26 : .1) * (i === G.spur ? 1.7 : 1);
+    lg.addColorStop(0, hexA(FARBEN[i], 0)); lg.addColorStop(.35, hexA(FARBEN[i], st)); lg.addColorStop(1, hexA(FARBEN[i], st * .5));
+    c.fillStyle = lg; c.fill();
+  }
+  // Querlinien und Pfosten tragen das Tempo
+  const takt = 4, versatz = G.dist % takt;
+  for (let z = takt - versatz + Math.floor(zn / takt) * takt; z < ZFERN; z += takt) {
+    if (z < zn) continue;
+    const l = proj(-2, z), r = proj(2, z), al = Math.min(1, 9 / z);
+    c.strokeStyle = 'rgba(170,190,255,' + (.22 * al) + ')'; c.lineWidth = Math.max(.5, 1.6 * l.s);
+    c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(r.x, r.y); c.stroke();
+    if (Math.round((z + G.dist) / takt) % 2 === 0) for (const seite of [-2.35, 2.35]) {
+      const p = proj(seite, z); c.strokeStyle = 'rgba(120,160,255,' + (.8 * al) + ')'; c.lineWidth = Math.max(1, 3 * p.s);
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x, p.y - 70 * p.s); c.stroke();
+    }
+  }
+  for (let i = 0; i <= 4; i++) {
+    const a = proj(i - 2, ZFERN), b = proj(i - 2, zn);
+    c.strokeStyle = i % 4 === 0 ? 'rgba(200,215,255,.7)' : 'rgba(200,215,255,.22)'; c.lineWidth = i % 4 === 0 ? 2 : 1;
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+  }
+  // Fahrtlinien bei hohem Tempo
+  const zug = Math.max(0, Math.min(1, (G.v - 11) / 16));
+  if (zug > 0) {
+    c.strokeStyle = 'rgba(210,225,255,' + (.5 * zug) + ')'; c.lineWidth = 1.2;
+    const R = Math.hypot(w, h) * .6;
+    for (const s of STREIFEN) {
+      s.r += .9 * zug * .016 + s.r * .05; if (s.r > 1) s.r = .08 + Math.random() * .1;
+      const r1 = s.r * R, r2 = (s.r + s.l * s.r) * R;
+      c.beginPath(); c.moveTo(mx + Math.cos(s.a) * r1, hy + Math.sin(s.a) * r1 * .7); c.lineTo(mx + Math.cos(s.a) * r2, hy + Math.sin(s.a) * r2 * .7); c.stroke();
+    }
+  }
+
+  // Dinge auf der Strecke, von fern nach nah
+  const dinge = [];
+  for (const r of G.reihen) if (r.z > zn && r.z < ZFERN && !r.weg) dinge.push({ z: r.z, f: () => zeichneReihe(r) });
+  if (G.tor && G.tor.z > zn * .8) dinge.push({ z: G.tor.z, f: zeichneTor });
+  for (const s of G.schatten) { const z = ZP * Math.exp(s.d * .2 + s.jz); if (z > zn && z < ZFERN) dinge.push({ z, f: () => zeichneSchatten(s, z) }); }
+  dinge.sort((a, b) => b.z - a.z).forEach(d => d.f());
+  zeichneLaeuferin();
+
+  c.globalCompositeOperation = 'lighter';
+  for (const p of G.partikel) { c.globalAlpha = Math.min(1, p.l * 2); c.fillStyle = p.farbe; c.fillRect(p.x - 2, p.y - 2, 4, 4); }
+  c.globalCompositeOperation = 'source-over';
+  c.textAlign = 'center'; c.font = '650 20px system-ui, sans-serif';
+  for (const s of G.schweber) { c.globalAlpha = Math.min(1, s.l * 1.5); c.fillStyle = s.farbe; c.fillText(s.txt, s.x, s.y); }
+  c.globalAlpha = 1;
+  c.restore();
+  if (G.blitz) { c.fillStyle = hexA(G.blitz.farbe, Math.max(0, G.blitz.a)); c.fillRect(0, 0, w, h); }
+}
+function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+
+/* Der Rateberg: B(n; 0,25) der Schatten über dem Horizont, dazu der eigene Lichtstrahl bei k. */
+function zeichneRateberg() {
+  const c = cx, n = G.n;
+  if (!n || !G.pmf) return;
+  const breit = Math.min(V.w * .86, 980), x0 = V.mx - breit / 2, bb = breit / (n + 1), hoch = V.hy * .62;
+  const max = Math.max(...G.pmf);
+  const anz = new Array(n + 1).fill(0); for (const s of G.schatten) anz[Math.min(n, s.treffer)]++;
+  for (let k = 0; k <= n; k++) {
+    const x = x0 + k * bb, hh = G.pmf[k] / max * hoch;
+    if (hh < .5) continue;
+    const g = c.createLinearGradient(0, V.hy - hh, 0, V.hy);
+    g.addColorStop(0, 'rgba(175,190,240,.75)'); g.addColorStop(1, 'rgba(120,135,200,.08)');
+    c.fillStyle = g; c.fillRect(x + bb * .1, V.hy - hh, bb * .8, hh);
+    // die 60 Verfolger als Punkte in ihrem Balken
+    c.fillStyle = 'rgba(8,10,24,.75)';
+    const pr = Math.min(3, bb * .18);
+    for (let i = 0; i < anz[k]; i++) { c.beginPath(); c.arc(x + bb * .5, V.hy - 5 - i * (pr * 2 + 1.5), pr, 0, 7); c.fill(); }
+  }
+  const xk = x0 + (G.k + .5) * bb, puls = .75 + .25 * Math.sin(G.t * 4);
+  const sg = c.createLinearGradient(0, 0, 0, V.hy);
+  sg.addColorStop(0, 'rgba(56,225,255,0)'); sg.addColorStop(1, 'rgba(56,225,255,' + puls + ')');
+  c.fillStyle = sg; c.fillRect(xk - Math.max(1.5, bb * .18), 0, Math.max(3, bb * .36), V.hy);
+  c.font = '600 11px system-ui, sans-serif'; c.textAlign = 'center';
+  c.fillStyle = '#38e1ff'; c.fillText('du: ' + G.k, xk, V.hy - hoch - 22);
+  const gipfel = G.pmf.indexOf(max);
+  c.fillStyle = 'rgba(190,200,240,.8)';
+  c.fillText('Rateberg  B(' + n + '; 0,25)', x0 + (gipfel + .5) * bb, V.hy - hoch - 8);
+}
+
+function zeichneReihe(r) {
+  const c = cx;
+  for (const sp of r.spuren) {
+    const p = proj(spurX(sp), r.z), b = V.sb * p.s;
+    if (r.typ === 'sperre') {
+      const hh = b * .5;
+      c.fillStyle = 'rgba(255,77,94,.16)'; c.strokeStyle = SCHLECHT; c.lineWidth = Math.max(1, 2.5 * p.s);
+      c.fillRect(p.x - b * .44, p.y - hh, b * .88, hh); c.strokeRect(p.x - b * .44, p.y - hh, b * .88, hh);
+      c.beginPath(); c.moveTo(p.x - b * .44, p.y - hh); c.lineTo(p.x + b * .44, p.y); c.moveTo(p.x + b * .44, p.y - hh); c.lineTo(p.x - b * .44, p.y); c.stroke();
+    } else {
+      const y = p.y - b * (.35 + .06 * Math.sin(G.t * 6 + r.z)), q = b * .15;
+      c.save(); c.translate(p.x, y); c.rotate(Math.PI / 4 + G.t * 2);
+      c.shadowColor = '#ffe27a'; c.shadowBlur = 14 * p.s; c.fillStyle = '#fff3b0'; c.fillRect(-q, -q, q * 2, q * 2);
+      c.restore();
+    }
+  }
+}
+
+function zeichneTor() {
+  const c = cx, t = G.tor, f = G.frage;
+  for (let i = 0; i < 4; i++) {
+    const p = proj(spurX(i), t.z), b = V.sb * p.s * .86, hh = V.sb * p.s * 1.25;
+    let farbe = FARBEN[i], fuell = .12, dick = 2.5;
+    if (t.zustand !== 'offen') {
+      if (i === f.richtig) { farbe = GUT; fuell = .4; dick = 4; }
+      else if (i === G.spur) { farbe = SCHLECHT; fuell = .35; dick = 4; }
+      else fuell = .03;
+    } else if (i === G.spur) { fuell = .3 + .1 * Math.sin(G.t * 6); dick = 4; }
+    const g = c.createLinearGradient(0, p.y - hh, 0, p.y);
+    g.addColorStop(0, hexA(farbe, fuell)); g.addColorStop(1, hexA(farbe, fuell * .25));
+    c.fillStyle = g; c.fillRect(p.x - b / 2, p.y - hh, b, hh);
+    c.save(); c.shadowColor = farbe; c.shadowBlur = 16 * Math.min(2, p.s * 2);
+    c.strokeStyle = farbe; c.lineWidth = Math.max(1, dick * p.s * 1.6);
+    c.beginPath(); c.moveTo(p.x - b / 2, p.y); c.lineTo(p.x - b / 2, p.y - hh); c.lineTo(p.x + b / 2, p.y - hh); c.lineTo(p.x + b / 2, p.y); c.stroke();
+    c.restore();
+    if (p.s > .12 && p.s < 1.2) {
+      c.fillStyle = farbe; c.textAlign = 'center'; c.font = '700 ' + Math.max(9, 30 * p.s) + 'px system-ui, sans-serif';
+      c.fillText('ABCD'[i], p.x, p.y - hh - 8 * p.s);
+    }
+  }
+}
+
+function zeichneSchatten(s, z) {
+  const c = cx, p = proj(s.x, z), r = V.sb * Math.min(p.s, 1.5) * .075;
+  const nah = Math.min(1, 14 / z), al = .5 * nah * (z < ZP ? Math.max(.35, z / ZP) : 1);
+  c.strokeStyle = 'rgba(140,152,200,' + (al * .5) + ')'; c.lineWidth = r * .9; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(p.x, p.y - r * 1.2); const q = proj(s.x, z * .86); c.lineTo(q.x, q.y - r); c.stroke();
+  c.fillStyle = s.zuck > 0 ? 'rgba(210,225,255,' + (al + .3 * s.zuck) + ')' : 'rgba(150,162,210,' + al + ')';
+  c.beginPath(); c.ellipse(p.x, p.y - r * 2, r, r * 1.9, 0, 0, 7); c.fill();
+  c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(p.x, p.y, r * 1.1, r * .3, 0, 0, 7); c.fill();
+}
+
+function zeichneLaeuferin() {
+  const c = cx, farbe = FARBEN[G.spur];
+  // Leuchtspur: die letzten Spurwechsel bleiben als Linie stehen
+  c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+  const laenge = .035 + Math.min(.05, G.v * .0025);
+  for (let i = 0; i < G.spurHist.length - 1; i++) {
+    const a = proj(G.spurHist[i], ZP / (1 + i * laenge)), b = proj(G.spurHist[i + 1], ZP / (1 + (i + 1) * laenge));
+    const al = 1 - i / G.spurHist.length;
+    c.strokeStyle = hexA(farbe, al * .6); c.lineWidth = V.sb * .16 * a.s * al + 1;
+    c.beginPath(); c.moveTo(a.x, a.y - V.sb * .2); c.lineTo(b.x, b.y - V.sb * .2 * b.s); c.stroke();
+  }
+  const p = proj(G.px, ZP), r = V.sb * .2, y = p.y - V.sb * .26 + Math.sin(G.t * 9) * 2;
+  const g = c.createRadialGradient(p.x, y, 0, p.x, y, r * 3.2);
+  g.addColorStop(0, hexA(farbe, .9)); g.addColorStop(.35, hexA(farbe, .28)); g.addColorStop(1, hexA(farbe, 0));
+  c.fillStyle = g; c.beginPath(); c.arc(p.x, y, r * 3.2, 0, 7); c.fill();
+  c.restore();
+  c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(p.x, p.y, r * 1.2, r * .32, 0, 0, 7); c.fill();
+  c.fillStyle = '#fff'; c.beginPath();
+  c.moveTo(p.x, y - r * 1.25); c.lineTo(p.x + r * .8, y + r * .7); c.lineTo(p.x, y + r * .3); c.lineTo(p.x - r * .8, y + r * .7); c.closePath(); c.fill();
+}
+
+let zuletzt = 0;
+function bild(ms) {
+  const dt = Math.min(.05, (ms - zuletzt) / 1000 || 0); zuletzt = ms;
+  if (G.phase !== 'menu' && G.phase !== 'finale' && !G.pausiert) schritt(dt);
+  else if (G.schatten) { G.t += dt; G.dist += 5 * dt; }      // Kulisse läuft hinter Menü und Auswertung weiter
+  if (G.schatten) zeichne();
+  requestAnimationFrame(bild);
+}
+
+/* =====================================================================
+   Teil 4: Menü und Auswertung
+   ===================================================================== */
+function zeigeMenu() {
+  $('finale').classList.add('aus'); $('hud').classList.add('aus'); $('menu').classList.remove('aus');
+  G.phase = 'menu';
+  $('mTitel').textContent = DATEN.titel;
+  $('mBest').textContent = merk.best ? 'Deine beste Strecke: ' + zahl(merk.best) + '\u00a0m' : '';
+  const ch = $('mChips'); ch.innerHTML = '';
+  DATEN.checks.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (auswahl.has(c.id) ? ' an' : ''); b.textContent = c.nr + ' · ' + c.kurz; b.title = 'Ich kann ' + c.kann;
+    b.onclick = () => {
+      if (auswahl.has(c.id)) { if (auswahl.size > 1) auswahl.delete(c.id); } else auswahl.add(c.id);
+      b.classList.toggle('an', auswahl.has(c.id));
+    };
+    ch.appendChild(b);
+  });
+}
+
+function zeigeFinale(neuBest) {
+  const n = G.n, k = G.k;
+  $('finale').classList.remove('aus'); $('finale').scrollTop = 0;
+  $('eTitel').textContent = n === 0 ? 'Kein Lauf, keine Daten.'
+    : k === n ? 'Fehlerfrei. Kein Schatten kam mit.'
+    : 'Platz ' + platz() + ' von ' + (N_SCHATTEN + 1) + (neuBest ? ' · neue Bestweite' : '');
+  $('eWerte').innerHTML =
+    '<div><b>' + zahl(G.meter) + '\u00a0m</b>Strecke</div>' +
+    '<div><b>' + k + ' / ' + n + '</b>Treffer</div>' +
+    '<div><b>' + (n ? zahl(k / n * 100) + '\u00a0%' : '–') + '</b>Trefferquote</div>' +
+    '<div><b>' + (G.sektor + 1) + '</b>Sektoren erreicht</div>';
+
+  let urteil;
+  if (n < 4) urteil = 'Für ein Urteil sind das zu wenige Fragen. Lauf weiter als vier Fragen, dann lässt sich dein Ergebnis mit dem Zufall vergleichen.';
+  else {
+    const pmf = binomPmf(n, P_RATEN), pw = mindestens(pmf, k), mu = n * P_RATEN, sigma = Math.sqrt(n * P_RATEN * (1 - P_RATEN));
+    const pTex = pw < .00005 ? '< 0{,}0001' : (Math.abs(pw - 1) < 1e-12 ? '= 1' : '\\approx ' + tex(pw, 4));
+    urteil = 'Wer jede Frage rät, trifft mit \\(p = 0{,}25\\). Die Trefferzahl \\(X\\) der Schatten ist binomialverteilt mit \\(n = ' + n + '\\): ' +
+      '\\(\\mu = n \\cdot p = ' + tex(mu, 2) + '\\), \\(\\sigma = \\sqrt{n \\cdot p \\cdot (1-p)} \\approx ' + tex(sigma, 2) + '\\).<br>' +
+      'Du hast ' + k + ' Treffer. Mindestens so viele schafft ein Schatten mit \\(P(X \\geq ' + k + ') ' + pTex + '\\). ';
+    urteil += pw < .05
+      ? '<b>Mit Raten ist dein Ergebnis kaum zu erklären.</b> Du hast den Rateberg hinter dir gelassen.'
+      : '<b>Das schafft der Zufall noch in etwa ' + zahl(pw * 100, pw < .1 ? 1 : 0) + '\u00a0% der Läufe.</b> Noch hast du dich vom Rateberg nicht abgesetzt.';
+    urteil += '<br><span class="klein">Warum die Schatten binomialverteilt sind, du aber nicht: Für sie ist jede Frage ein Versuch mit derselben Trefferwahrscheinlichkeit, unabhängig von der Frage davor. Für dich hängt die Trefferwahrscheinlichkeit von der Frage ab.</span>';
+  }
+  $('eUrteil').innerHTML = urteil;
+
+  const tb = $('eChecks'); tb.innerHTML = '';
+  let schwach = null;
+  DATEN.checks.forEach(c => {
+    const pc = G.proCheck[c.id]; if (!pc) return;
+    const q = pc.r / pc.n;
+    if (pc.r < pc.n && (!schwach || q < schwach.q)) schwach = { c, q };
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + c.nr + '</td><td></td><td class="q">' + pc.r + ' / ' + pc.n + '</td><td class="b"><div><i style="width:' + (q * 100) + '%"></i></div></td>';
+    tr.children[1].textContent = c.kurz; tb.appendChild(tr);
+  });
+  const an = $('eAnschluss'); an.textContent = '';
+  if (schwach) {
+    an.append('Am meisten liegen geblieben ist bei Check ' + schwach.c.nr + ' („' + schwach.c.kurz + '“): Ich kann ' + schwach.c.kann + ' ');
+    const a = document.createElement('a'); a.href = DATEN.url + 'training.html'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Zum Training';
+    an.append(a);
+  } else if (n) an.textContent = 'Keine Niete in diesem Lauf.';
+  setze([$('finale')]);
+  zeichneGalton(n, G.pfad.slice());
+}
+
+/* Galtonbrett: Stufen sind die Fragen des Laufs, rechts = Treffer. */
+function zeichneGalton(n, pfad) {
+  const el = $('galton'), c = el.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  const w = el.clientWidth, h = el.clientHeight; el.width = w * dpr; el.height = h * dpr;
+  const marke = zeichneGalton.marke = (zeichneGalton.marke || 0) + 1;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  if (!n) return;
+  const sw = simuliereSchwarm(n, N_SCHWARM), pmf = binomPmf(n, P_RATEN);
+  const mx = w / 2, y0 = 14, yb = h - 128, dy = (yb - y0) / n, dx = Math.min(30, (w - 50) / (n + 1));
+  const X = (l, t) => mx + (t - l / 2) * dx, Y = l => y0 + l * dy;
+  const basis = h - 24, bhMax = 84, maxAnz = Math.max(...sw.faecher, N_SCHWARM * Math.max(...pmf));
+  const k = pfad.filter(Boolean).length, dauer = Math.min(4.2, 1.2 + n * .12), start = performance.now();
+
+  (function rahmen(jetzt) {
+    if (marke !== zeichneGalton.marke || G.phase !== 'finale') return;
+    const t = (jetzt - start) / 1000, stufe = Math.min(n, t / dauer * n), fb = Math.max(0, Math.min(1, (t - dauer) / .8));
+    c.clearRect(0, 0, w, h);
+    c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    for (let l = 0; l < Math.ceil(stufe); l++) {
+      const teil = Math.min(1, stufe - l);
+      for (let tr = 0; tr <= l; tr++) for (const [anz, ziel] of [[sw.links[l][tr], tr], [sw.rechts[l][tr], tr + 1]]) {
+        if (!anz) continue;
+        const x1 = X(l, tr), y1 = Y(l), x2 = x1 + (X(l + 1, ziel) - x1) * teil, y2 = y1 + dy * teil;
+        c.strokeStyle = 'rgba(150,165,225,' + Math.min(.95, .13 + anz / N_SCHWARM * 5) + ')';
+        c.lineWidth = Math.min(dx * .5, .6 + anz / N_SCHWARM * 9);
+        c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+      }
+    }
+    // eigener Pfad
+    c.strokeStyle = '#38e1ff'; c.lineWidth = 2.6; c.shadowColor = '#38e1ff'; c.shadowBlur = 12; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(X(0, 0), Y(0));
+    let tr = 0, ex = X(0, 0), ey = Y(0);
+    for (let l = 0; l < Math.ceil(stufe); l++) {
+      const teil = Math.min(1, stufe - l), nt = tr + (pfad[l] ? 1 : 0);
+      ex = X(l, tr) + (X(l + 1, nt) - X(l, tr)) * teil; ey = Y(l) + dy * teil; c.lineTo(ex, ey); tr = nt;
+    }
+    c.stroke(); c.shadowBlur = 0;
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(ex, ey, 4, 0, 7); c.fill();
+    c.globalCompositeOperation = 'source-over';
+
+    // Fächer
+    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(n, 0) - dx, basis); c.lineTo(X(n, n) + dx, basis); c.stroke();
+    c.font = '11px system-ui, sans-serif'; c.textAlign = 'center';
+    const jeder = Math.ceil(26 / dx);
+    for (let i = 0; i <= n; i++) {
+      const x = X(n, i), bh = sw.faecher[i] / maxAnz * bhMax * fb;
+      c.fillStyle = i === k ? 'rgba(56,225,255,.9)' : 'rgba(150,165,225,.55)';
+      c.fillRect(x - dx * .38, basis - bh, dx * .76, bh);
+      if (fb > 0) { c.fillStyle = 'rgba(255,255,255,' + fb + ')'; c.beginPath(); c.arc(x, basis - N_SCHWARM * pmf[i] / maxAnz * bhMax, 2, 0, 7); c.fill(); }
+      if (i % jeder === 0 || i === k) { c.fillStyle = i === k ? '#38e1ff' : 'rgba(190,200,230,.7)'; c.fillText(i, x, basis + 14); }
+    }
+    if (fb >= 1) {
+      c.fillStyle = '#38e1ff'; c.font = '600 12px system-ui, sans-serif';
+      const bh = sw.faecher[k] / maxAnz * bhMax;
+      c.fillText('du', X(n, k), basis - bh - 8);
+      c.fillStyle = 'rgba(190,200,230,.8)'; c.font = '11px system-ui, sans-serif'; c.textAlign = 'left';
+      c.fillText(zahl(sw.faecher[k]) + ' von ' + zahl(N_SCHWARM) + ' Schatten mit genau ' + k + ' Treffern, ' +
+        zahl(sw.faecher.slice(k).reduce((a, b) => a + b, 0)) + ' mit mindestens ' + k, 6, 12);
+      return;
+    }
+    requestAnimationFrame(rahmen);
+  })(start);
+}
+
+/* ---------- Start ---------- */
+zeigeMenu();
+// Kulisse hinter dem Menü: ein stiller Lauf mit Schatten
+(function kulisse() {
+  const sel = auswahl; neuerLauf(); auswahl = sel; G.reihen = []; G.v = 5; G.phase = 'menu';
+  $('hud').classList.add('aus'); $('banner').classList.add('aus'); $('menu').classList.remove('aus');
+})();
+// Sprungmarke zum Prüfen: #finale zeigt eine Auswertung mit ausgewürfeltem Lauf (#finale=30 für 30 Fragen)
+if (location.hash.startsWith('#finale')) {
+  neuerLauf();
+  const n = +(location.hash.split('=')[1] || 24);
+  for (let i = 0; i < n; i++) {
+    const c = G.checks[Math.floor(i / FRAGEN_JE_SEKTOR) % G.checks.length], r = Math.random() < .65;
+    const pc = G.proCheck[c.id] = G.proCheck[c.id] || { r: 0, n: 0 }; pc.n++; if (r) { pc.r++; G.k++; }
+    G.n++; G.pfad.push(r); G.schatten.forEach(s => { if (Math.random() < P_RATEN) s.treffer++; });
+  }
+  G.sektor = Math.floor((n - 1) / FRAGEN_JE_SEKTOR); G.meter = 2400 + n * 310; G.pmf = binomPmf(n, P_RATEN);
+  beende();
+}
+requestAnimationFrame(bild);
+</script>
+</body>
+</html>

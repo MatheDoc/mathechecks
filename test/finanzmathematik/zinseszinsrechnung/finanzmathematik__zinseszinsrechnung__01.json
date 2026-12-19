@@ -46,9 +46,9 @@
             "fehler": ["Das Anfangskapital ist bereits gegeben", "Die Laufzeit ist bereits gegeben", "Der Zinssatz ist bereits gegeben"]
         },
         {
-            "frage": "Wie viele Nachkommastellen sollte \\(q^n\\) beim Weiterrechnen mindestens haben, damit das Ergebnis bei großen Beträgen genau bleibt?",
-            "antworten": ["mindestens 4", "1 reicht aus", "2 reichen immer aus", "Nachkommastellen sind unerheblich"],
-            "fehler": ["Eine Stelle führt zu Abweichungen im Prozentbereich", "Bei Beträgen über 100 000 € ergeben 2 Stellen Fehler von mehreren hundert Euro", "Rundungsfehler bei Zwischenwerten verfälschen das Ergebnis erheblich"]
+            "frage": "Ein Kapital \\(K_0\\) wird \\(n\\) Jahre mit Zinseszins angelegt. Was gibt \\(K_0 \\cdot q^n - K_0\\) an?",
+            "antworten": ["die gesamten Zinsen in \\(n\\) Jahren", "die Zinsen im \\(n\\)-ten Jahr", "das Endkapital \\(K_n\\)", "den Zinsfaktor \\(q\\)"],
+            "fehler": ["Gesamtzinsen mit den Zinsen eines einzelnen Jahres verwechselt", "Das Startkapital ist bereits abgezogen", "Der Zinsfaktor ist keine Geldgröße"]
         }
     ]
 }

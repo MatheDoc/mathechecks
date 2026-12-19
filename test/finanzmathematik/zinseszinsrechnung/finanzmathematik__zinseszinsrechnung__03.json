@@ -6,7 +6,7 @@
             "fehler": ["Zinsfaktoren werden nicht addiert", "Die Phasen bauen aufeinander auf und werden multipliziert, nicht addiert", "Jeder Faktor gilt nur für seine eigene Phasendauer"]
         },
         {
-            "frage": "Was ist das Anfangskapital der zweiten Zinsphase?",
+            "frage": "Ein Kapital wird in zwei Phasen mit unterschiedlichen Zinssätzen verzinst. Was ist das Anfangskapital der zweiten Phase?",
             "antworten": ["Das Endkapital der ersten Zinsphase", "Das ursprüngliche Anfangskapital \\(K_0\\)", "Die Zinsen der ersten Phase", "Der Durchschnitt aus \\(K_0\\) und \\(K_n\\)"],
             "fehler": ["Das Kapital ist in der ersten Phase bereits gewachsen", "Es wird das gesamte Kapital weiterverzinst, nicht nur die Zinsen", "Ein Durchschnitt hat hier keine Bedeutung"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Multiplikation ist kommutativ", "Multiplikation ist kommutativ", "Das Anfangskapital ist in beiden Fällen ein gemeinsamer Faktor"]
         },
         {
-            "frage": "Nach der ersten Phase beträgt das Kapital 15 600 €. In der zweiten Phase gilt \\(q_2 = 1{,}025\\), \\(n_2 = 4\\). Welcher Ansatz liefert das Endkapital \\(K_{10}\\)?",
+            "frage": "Ein Kapital wird zuerst 6 Jahre und danach 4 Jahre mit \\(q_2 = 1{,}025\\) verzinst. Nach den ersten 6 Jahren beträgt es 15 600 €. Welcher Ansatz liefert das Endkapital \\(K_{10}\\)?",
             "antworten": ["\\(K_{10} = 15\\,600 \\cdot 1{,}025^4\\)", "\\(K_{10} = 15\\,600 \\cdot 1{,}025 \\cdot 4\\)", "\\(K_{10} = 15\\,600 + 1{,}025^4\\)", "\\(K_{10} = 15\\,600 \\cdot 1{,}025^{10}\\)"],
             "fehler": ["Das wäre lineare Verzinsung", "Zinsfaktor wird multipliziert, nicht addiert", "Der zweite Zinsfaktor gilt nur für 4 Jahre"]
         }

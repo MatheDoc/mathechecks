@@ -11,7 +11,7 @@
             "fehler": ["900 / 20 000 = 0,045", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
         },
         {
-            "frage": "Zinsen 750 € und Tilgung 4 250 € einer Zeile sind bekannt. Wie hoch ist die Annuität?",
+            "frage": "In einer Zeile eines Tilgungsplans stehen Zinsen von 750 € und eine Tilgung von 4 250 €. Wie hoch ist die Annuität?",
             "antworten": ["\\(5\\,000\\) €", "\\(3\\,500\\) €", "\\(4\\,250\\) €", "\\(750\\) €"],
             "fehler": ["Zinsen und Tilgung werden addiert, nicht subtrahiert", "Das ist nur die Tilgung", "Das sind nur die Zinsen"]
         },
@@ -31,7 +31,7 @@
             "fehler": ["Die Annuität muss berücksichtigt werden", "Es geht um eine einzelne Zeile, nicht um eine Rente", "Sie ergibt sich direkt aus den Zeilenzusammenhängen"]
         },
         {
-            "frage": "Mit welcher Zeile sollte man beim Vervollständigen beginnen?",
+            "frage": "Ein lückenhafter Tilgungsplan soll vervollständigt werden. Mit welcher Zeile sollte man beginnen?",
             "antworten": ["Mit der Zeile, in der die meisten Werte bekannt sind", "Immer mit der ersten Zeile", "Immer mit der letzten Zeile", "Das ist egal"],
             "fehler": ["Die erste Zeile kann unvollständig sein", "Die letzte Zeile kann unvollständig sein", "Die Reihenfolge bestimmt, ob man weiterrechnen kann"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["600 / 0,03 = 20 000", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
         },
         {
-            "frage": "Beim Rückwärtsrechnen weicht das Ergebnis um einen Cent vom Originalplan ab. Woran liegt das?",
+            "frage": "Beim Rückwärtsrechnen in einem Tilgungsplan weicht das Ergebnis um einen Cent vom Originalplan ab. Woran liegt das?",
             "antworten": ["Am zeilenweisen Runden im Originalplan", "An einem falschen Zinssatz", "An einer falschen Formel", "Das kann nicht passieren"],
             "fehler": ["Der Zinssatz ist korrekt", "Die Formel ist korrekt, nur die Rundung wirkt sich aus", "Rundung erzeugt kleine Abweichungen"]
         }

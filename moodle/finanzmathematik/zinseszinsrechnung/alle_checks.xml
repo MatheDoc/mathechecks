@@ -497,7 +497,7 @@
       <text>finanzmathematik__zinseszinsrechnung__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie viele Nachkommastellen sollte \(q^n\) beim Weiterrechnen mindestens haben, damit das Ergebnis bei großen Beträgen genau bleibt?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital \(K_0\) wird \(n\) Jahre mit Zinseszins angelegt. Was gibt \(K_0 \cdot q^n - K_0\) an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>mindestens 4</p>]]></text>
+      <text><![CDATA[<p>die gesamten Zinsen in \(n\) Jahren</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>1 reicht aus</p>]]></text>
+      <text><![CDATA[<p>die Zinsen im \(n\)-ten Jahr</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eine Stelle führt zu Abweichungen im Prozentbereich</p>]]></text>
+        <text><![CDATA[<p>Gesamtzinsen mit den Zinsen eines einzelnen Jahres verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>2 reichen immer aus</p>]]></text>
+      <text><![CDATA[<p>das Endkapital \(K_n\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bei Beträgen über 100 000 € ergeben 2 Stellen Fehler von mehreren hundert Euro</p>]]></text>
+        <text><![CDATA[<p>Das Startkapital ist bereits abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nachkommastellen sind unerheblich</p>]]></text>
+      <text><![CDATA[<p>den Zinsfaktor \(q\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rundungsfehler bei Zwischenwerten verfälschen das Ergebnis erheblich</p>]]></text>
+        <text><![CDATA[<p>Der Zinsfaktor ist keine Geldgröße</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1143,7 +1143,7 @@
       <text>finanzmathematik__zinseszinsrechnung__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was ist das Anfangskapital der zweiten Zinsphase?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital wird in zwei Phasen mit unterschiedlichen Zinssätzen verzinst. Was ist das Anfangskapital der zweiten Phase?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>finanzmathematik__zinseszinsrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach der ersten Phase beträgt das Kapital 15 600 €. In der zweiten Phase gilt \(q_2 = 1{,}025\), \(n_2 = 4\). Welcher Ansatz liefert das Endkapital \(K_{10}\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Kapital wird zuerst 6 Jahre und danach 4 Jahre mit \(q_2 = 1{,}025\) verzinst. Nach den ersten 6 Jahren beträgt es 15 600 €. Welcher Ansatz liefert das Endkapital \(K_{10}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

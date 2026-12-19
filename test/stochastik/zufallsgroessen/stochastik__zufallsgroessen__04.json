@@ -6,7 +6,7 @@
             "fehler": ["Mögliche Werte mit Wahrscheinlichkeiten verwechselt", "Erwartungswert ohne Grundlage festgelegt", "Summenbedingung auf eine Einzelwahrscheinlichkeit übertragen"]
         },
         {
-            "frage": "Gegebene Wahrscheinlichkeiten summieren sich zu \\(0{,}91\\). Wie groß ist die fehlende Wahrscheinlichkeit \\(y\\)?",
+            "frage": "In einer Wahrscheinlichkeitsverteilung fehlt nur die Wahrscheinlichkeit \\(y\\), die übrigen summieren sich zu \\(0{,}91\\). Wie groß ist \\(y\\)?",
             "antworten": ["\\(0{,}09\\)", "\\(0{,}91\\)", "\\(1{,}91\\)", "\\(0{,}009\\)"],
             "fehler": ["Bekannte Summe als fehlenden Wert übernommen", "Bekannte Summe zu 1 addiert", "Dezimalstelle bei der Ergänzung verschoben"]
         },
@@ -36,7 +36,7 @@
             "fehler": ["Vorzeichen beim Dividieren verloren", "Beide Seiten multipliziert statt dividiert", "Koeffizient subtrahiert statt dividiert"]
         },
         {
-            "frage": "Warum wird die fehlende Wahrscheinlichkeit vor dem fehlenden Wert bestimmt?",
+            "frage": "In einer Verteilung fehlen eine Wahrscheinlichkeit und ein Wert \\(x\\), \\(E(X)\\) ist gegeben. Warum wird zuerst die fehlende Wahrscheinlichkeit bestimmt?",
             "antworten": ["Sie wird für den zugehörigen Term der Erwartungswertgleichung benötigt", "Der Erwartungswert darf vorher nicht bekannt sein", "Wahrscheinlichkeiten müssen ganzzahlig sein", "Der fehlende Wert ist immer gleich der Wahrscheinlichkeit"],
             "fehler": ["Gegebenen Erwartungswert fälschlich als Hindernis angesehen", "Wahrscheinlichkeiten fälschlich auf ganze Zahlen beschränkt", "Wert und Wahrscheinlichkeit gleichgesetzt"]
         },

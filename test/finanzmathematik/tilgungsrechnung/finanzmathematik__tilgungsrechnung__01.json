@@ -26,7 +26,7 @@
             "fehler": ["Tilgung verringert die Schuld", "Nur die Tilgung wird abgezogen, nicht die Annuität", "Die Tilgung wurde nicht berücksichtigt"]
         },
         {
-            "frage": "Wie entwickeln sich Zinsen und Tilgung im Verlauf eines Tilgungsplans?",
+            "frage": "Wie entwickeln sich Zinsen und Tilgung im Tilgungsplan eines Annuitätendarlehens?",
             "antworten": ["Zinsen sinken, Tilgung steigt", "Zinsen steigen, Tilgung sinkt", "Beide bleiben konstant", "Beide sinken"],
             "fehler": ["Die Restschuld sinkt, also sinken die Zinsen", "Nur die Annuität bleibt konstant", "Die Tilgung steigt, weil A konstant bleibt"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Die ganze Annuität abgezogen statt nur der Tilgung", "Die Zinsen statt der Tilgung abgezogen", "Zinsen addiert, Zahlung vergessen"]
         },
         {
-            "frage": "Woher stammt der Wert in der Spalte „Restschuld (Jahresanfang)“ der zweiten Zeile?",
+            "frage": "Woher stammt in einem Tilgungsplan der Wert in der Spalte „Restschuld (Jahresanfang)“ der zweiten Zeile?",
             "antworten": ["Aus der Spalte „Restschuld (Jahresende)“ der ersten Zeile", "Aus der Darlehenssumme", "Aus der Annuität", "Aus der Tilgung der zweiten Zeile"],
             "fehler": ["Das gilt nur für die erste Zeile", "Die Annuität ist eine Zahlung, keine Schuld", "Die Tilgung wird erst in dieser Zeile berechnet"]
         }

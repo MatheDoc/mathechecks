@@ -1,17 +1,17 @@
 {
     "fragen": [
         {
-            "frage": "Es gilt \\(m_3=t\\). Welche Gleichung beschreibt die Bedingung „Von E3 werden 12 ME produziert“?",
+            "frage": "Für die Produktionsmenge von E3 gilt \\(m_3=t\\). Welche Gleichung beschreibt die Bedingung „Von E3 werden 12 ME produziert“?",
             "antworten": ["\\(t=12\\)", "\\(3t=12\\)", "\\(t+3=12\\)", "\\(m_3=3\\)"],
             "fehler": ["Produktnummer als Faktor verwendet", "Produktnummer zum Parameter addiert", "Produktnummer als Mengenwert verwendet"]
         },
         {
-            "frage": "Es gilt \\(m_1=10+t\\) und \\(m_2=8-t\\). Welche Gleichung bedeutet „Von E1 doppelt so viel wie von E2“?",
+            "frage": "Für die Produktionsmengen von E1 und E2 gilt \\(m_1=10+t\\) und \\(m_2=8-t\\). Welche Gleichung bedeutet „Von E1 doppelt so viel wie von E2“?",
             "antworten": ["\\(10+t=2(8-t)\\)", "\\(2(10+t)=8-t\\)", "\\(10+t=8-t+2\\)", "\\(10+t=\\frac{1}{2}(8-t)\\)"],
             "fehler": ["Doppelte Menge dem falschen Produkt zugeordnet", "Verhältnis als Differenz übersetzt", "Verhältnis umgekehrt"]
         },
         {
-            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}4+t\\\\7-2t\\\\t\\end{pmatrix}\\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?",
+            "frage": "Für den Produktionsvektor gilt \\(\\vec{m}=\\begin{pmatrix}4+t\\\\7-2t\\\\t\\end{pmatrix}\\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?",
             "antworten": ["\\((4+t)+(7-2t)+t=15\\)", "\\((4+t)(7-2t)t=15\\)", "\\(4+t=15\\)", "\\(4+7=15\\)"],
             "fehler": ["Gesamtmenge als Produkt der Komponenten gebildet", "Nur erste Produktmenge berücksichtigt", "Parameteranteile vor dem Aufstellen weggelassen"]
         },
@@ -36,7 +36,7 @@
             "fehler": ["Vorzeichen beim Zusammenfassen vertauscht", "Nur die Differenz der Konstanten verwendet", "Durch den falschen Koeffizienten geteilt"]
         },
         {
-            "frage": "Es gilt \\(\\vec{m}=\\begin{pmatrix}5+t\\\\9-2t\\\\t\\end{pmatrix}\\). Für welche zulässigen \\(t\\) beträgt die Gesamtmenge 14 ME?",
+            "frage": "Für den Produktionsvektor gilt \\(\\vec{m}=\\begin{pmatrix}5+t\\\\9-2t\\\\t\\end{pmatrix}\\). Für welche zulässigen \\(t\\) beträgt die Gesamtmenge 14 ME?",
             "antworten": ["Für jedes zulässige \\(t\\)", "Nur für \\(t=0\\)", "Nur für \\(t=14\\)", "Für kein \\(t\\)"],
             "fehler": ["Identisch erfüllte Gleichung auf einen Randwert beschränkt", "Zielwert direkt als Parameter eingesetzt", "Konstante Gesamtmenge nicht erkannt"]
         },

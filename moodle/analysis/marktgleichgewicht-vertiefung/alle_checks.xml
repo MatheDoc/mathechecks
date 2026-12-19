@@ -608,7 +608,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__02-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt 1 ME = 1000 Stück und 1 GE = 1000 €. Der Gleichgewichtspreis beträgt \(107\) GE/ME. Was kostet ein Stück?</p>]]></text>
+      <text><![CDATA[<p>Es gilt 1 ME = 1 000 Stück und 1 GE = 1 000 €. Der Gleichgewichtspreis beträgt \(107\) GE/ME. Was kostet ein Stück?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -646,7 +646,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}107\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>nur die Mengeneinheit umgerechnet (durch 1000 geteilt)</p>]]></text>
+        <text><![CDATA[<p>nur die Mengeneinheit umgerechnet (durch 1 000 geteilt)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -767,7 +767,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gleichgewichtsmenge ist \(x_G=3\) und \(p_N(x)=18-x^2\). Wie groß ist \(p_G\)?</p>]]></text>
+      <text><![CDATA[<p>Die Gleichgewichtsmenge ist \(x_G=3\) und \(p_N(x)=18-x^2\). Wie groß ist der Gleichgewichtspreis \(p_G\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -979,7 +979,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__02-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gleichung \(p_A(x)=10\) hat die Lösungen \(x=-16\) und \(x=15\). Welche Menge wird angeboten?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Preis von 10 GE/ME liefert \(p_A(x)=10\) die Lösungen \(x=-16\) und \(x=15\). Welche Menge wird angeboten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1514,7 +1514,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Das Dreieck für die Konsumentenrente ergibt \(80\) GE. Der Graph von \(p_N\) verläuft über der schrägen Dreieckskante. Was folgt daraus?</p>]]></text>
+      <text><![CDATA[<p>Die Konsumentenrente wird durch ein Dreieck mit dem Flächeninhalt \(80\) GE angenähert. Der Graph von \(p_N\) verläuft über der schrägen Dreieckskante. Was folgt daraus?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(KR\approx 90\) GE und \(PR\approx 40\) GE. Welche Aussage stimmt?</p>]]></text>
+      <text><![CDATA[<p>Für die Konsumentenrente gilt \(KR\approx 90\) GE, für die Produzentenrente \(PR\approx 40\) GE. Welche Aussage stimmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_G=3\), \(p_G=4\) und \(\int_0^{x_G}p_N(x)\,dx=18\). Wie groß ist \(KR\)?</p>]]></text>
+      <text><![CDATA[<p>Im Marktgleichgewicht gilt \(x_G=3\), \(p_G=4\) und \(\int_0^{x_G}p_N(x)\,dx=18\). Wie groß ist die Konsumentenrente \(KR\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1943,7 +1943,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(x_G=3\), \(p_G=4\) und \(\int_0^{x_G}p_A(x)\,dx=7\). Wie groß ist \(PR\)?</p>]]></text>
+      <text><![CDATA[<p>Im Marktgleichgewicht gilt \(x_G=3\), \(p_G=4\) und \(\int_0^{x_G}p_A(x)\,dx=7\). Wie groß ist die Produzentenrente \(PR\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In welcher Reihenfolge werden die Größen für \(KR\) subtrahiert?</p>]]></text>
+      <text><![CDATA[<p>In welcher Reihenfolge werden die Größen für die Konsumentenrente \(KR\) subtrahiert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2102,7 +2102,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bis zu welcher Obergrenze wird bei der Berechnung von \(KR\) integriert?</p>]]></text>
+      <text><![CDATA[<p>Bis zu welcher Obergrenze wird bei der Berechnung der Konsumentenrente \(KR\) integriert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2160,7 +2160,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Gleichung bestimmt die Teilmarktmenge \(x_2\) bei gegebenem Preis \(p_2\)?</p>]]></text>
+      <text><![CDATA[<p>Bei Preisdifferenzierung wird ein Teilmarkt zum höheren Preis \(p_2\) bedient. Welche Gleichung bestimmt die zugehörige Menge \(x_2\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2213,7 +2213,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(x_2\) Einheiten wird statt \(p_G\) der höhere Preis \(p_2\) verlangt. Welche Formel liefert den zusätzlichen Erlös \(A\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(x_2\) Einheiten wird statt des Gleichgewichtspreises \(p_G\) der höhere Preis \(p_2\) verlangt. Welche Formel liefert den zusätzlichen Erlös \(A\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche notwendige Bedingung muss eine innere Maximalstelle von \(A\) erfüllen?</p>]]></text>
+      <text><![CDATA[<p>\(A(x_2)\) beschreibt den zusätzlichen Erlös bei Preisdifferenzierung. Welche notwendige Bedingung muss eine innere Maximalstelle von \(A\) erfüllen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die optimale Teilmarktmenge \(x_2\) ist bestimmt. Wie erhält man danach den Teilmarktpreis?</p>]]></text>
+      <text><![CDATA[<p>Bei Preisdifferenzierung ist die optimale Teilmarktmenge \(x_2\) bestimmt. Wie erhält man danach den Teilmarktpreis?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3066,7 +3066,7 @@
       <text>analysis__marktgleichgewicht-vertiefung__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für welchen Wert von \(w\) soll die Gleichgewichtsmenge \(5\) ME betragen? Welcher Ansatz passt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(p_N\) und \(p_{A,w}\). Für welchen Wert von \(w\) soll die Gleichgewichtsmenge \(5\) ME betragen? Welcher Ansatz passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

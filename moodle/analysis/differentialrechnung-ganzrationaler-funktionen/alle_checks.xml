@@ -3495,7 +3495,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kandidatenstelle \(x=1\) gilt \(f''(1)=-6\). Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(1)=0\) und \(f^{\prime\prime}(1)=-6\). Was folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3548,7 +3548,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für eine Kandidatenstelle \(x=-2\) gilt \(f''(-2)=5\). Was folgt?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(-2)=0\) und \(f^{\prime\prime}(-2)=5\). Was folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4189,7 +4189,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__08-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Testwert liefert in einem Prüfintervall \(f'(x)=-7\). Welche Monotonie gilt dort?</p>]]></text>
+      <text><![CDATA[<p>Zwischen zwei benachbarten Nullstellen von \(f'\) liefert ein Testwert \(f'(x)=-7\). Welche Monotonie hat \(f\) in diesem Intervall?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4512,7 +4512,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Links und rechts von \(x_0\) ist \(f'>0\), außerdem gilt \(f'(x_0)=0\). Was liegt im Spezialfall vor?</p>]]></text>
+      <text><![CDATA[<p>Links und rechts von \(x_0\) ist \(f'>0\), außerdem gilt \(f'(x_0)=0\). Was liegt bei \(x_0\) vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4565,7 +4565,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Links und rechts von \(x_0\) ist \(f'<0\), außerdem gilt \(f'(x_0)=0\). Was liegt im Spezialfall vor?</p>]]></text>
+      <text><![CDATA[<p>Links und rechts von \(x_0\) ist \(f'<0\), außerdem gilt \(f'(x_0)=0\). Was liegt bei \(x_0\) vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5476,7 +5476,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wozu bestimmt man zuerst die Nullstellen von \(f^{\prime\prime}\)?</p>]]></text>
+      <text><![CDATA[<p>Wozu bestimmt man bei einer Krümmungsuntersuchung zuerst die Nullstellen von \(f^{\prime\prime}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5847,7 +5847,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__11-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welcher Schritt folgt direkt auf das Bestimmen der Nullstellen von \(f^{\prime\prime}\)?</p>]]></text>
+      <text><![CDATA[<p>Bei einer Krümmungsuntersuchung sind die Nullstellen von \(f^{\prime\prime}\) bestimmt. Welcher Schritt folgt direkt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5958,7 +5958,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__12-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wann liegt im Spezialfall sicher eine Wendestelle bei \(x_0\) vor?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f^{\prime\prime}(x_0)=0\) und \(f^{\prime\prime\prime}(x_0)=0\). Wann liegt sicher eine Wendestelle bei \(x_0\) vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6758,7 +6758,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__13-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f(x)\to-\infty\) für \(x\to\infty\). Was folgt für ein globales Minimum?</p>]]></text>
+      <text><![CDATA[<p>Die Funktion \(f\) ist auf \([0;\infty)\) definiert, und es gilt \(f(x)\to-\infty\) für \(x\to\infty\). Was folgt für ein globales Minimum auf \([0;\infty)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -6782,7 +6782,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Auf diesem unbeschränkten Weg wird kein globales Minimum angenommen.</p>]]></text>
+      <text><![CDATA[<p>Es gibt kein globales Minimum.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>

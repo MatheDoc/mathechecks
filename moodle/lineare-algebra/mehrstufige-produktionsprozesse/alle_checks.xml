@@ -1143,7 +1143,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(RE=\begin{pmatrix}2&1\\0&3\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}2\\1\end{pmatrix}\). Wie groß ist \(\vec{r}\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(RE=\begin{pmatrix}2&1\\0&3\end{pmatrix}\) und der Produktionsvektor \(\vec{m}=\begin{pmatrix}2\\1\end{pmatrix}\). Wie groß ist der Rohstoffbedarf \(\vec{r}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1196,7 +1196,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(RE\) ist quadratisch und invertierbar. Welche Formel liefert bei vollständiger Lagerräumung \(\vec{m}\) aus \(\vec{r}\)?</p>]]></text>
+      <text><![CDATA[<p>\(RE\) ist quadratisch und invertierbar. Welche Formel liefert bei vollständiger Lagerräumung den Produktionsvektor \(\vec{m}\) aus dem Rohstoffbestand \(\vec{r}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(ZE\) ist quadratisch und invertierbar. Welche Formel liefert \(\vec{m}\) aus \(\vec{z}\)?</p>]]></text>
+      <text><![CDATA[<p>\(ZE\) ist quadratisch und invertierbar. Welche Formel liefert die Endproduktmengen \(\vec{m}\) aus den Zwischenproduktmengen \(\vec{z}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1302,7 +1302,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(RE=\begin{pmatrix}2&0\\0&4\end{pmatrix}\) und \(\vec{r}=\begin{pmatrix}6\\8\end{pmatrix}\). Welcher Produktionsvektor räumt das Lager vollständig?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(RE=\begin{pmatrix}2&0\\0&4\end{pmatrix}\) und der Rohstoffbestand \(\vec{r}=\begin{pmatrix}6\\8\end{pmatrix}\). Welcher Produktionsvektor räumt das Lager vollständig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1514,7 +1514,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei Produktion im Verhältnis beträgt der Rohstoffbedarf \(\begin{pmatrix}5x\\4x\end{pmatrix}\), im Lager liegen \(\begin{pmatrix}100\\60\end{pmatrix}\). Wie groß ist \(x\) höchstens?</p>]]></text>
+      <text><![CDATA[<p>Bei Produktion in einem festen Verhältnis beträgt der Rohstoffbedarf \(\begin{pmatrix}5x\\4x\end{pmatrix}\), im Lager liegen \(\begin{pmatrix}100\\60\end{pmatrix}\). Wie groß ist \(x\) höchstens?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1625,7 +1625,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel beschreibt den Vektor der variablen Stückkosten?</p>]]></text>
+      <text><![CDATA[<p>\(\vec{k}_R\), \(\vec{k}_Z\), \(\vec{k}_E\) sind die variablen Kosten je ME der Rohstoffe, Zwischen- und Endprodukte. Welche Formel beschreibt den Vektor der variablen Stückkosten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1678,7 +1678,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(\vec{k}_v=\begin{pmatrix}3&5\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}2\\4\end{pmatrix}\). Wie groß sind die gesamten variablen Kosten \(K_v\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind die variablen Stückkosten \(\vec{k}_v=\begin{pmatrix}3&5\end{pmatrix}\) und der Produktionsvektor \(\vec{m}=\begin{pmatrix}2\\4\end{pmatrix}\). Wie groß sind die gesamten variablen Kosten \(K_v\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1731,7 +1731,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(\vec{p}=\begin{pmatrix}8&6\end{pmatrix}\) und \(\vec{m}=\begin{pmatrix}3\\2\end{pmatrix}\). Wie groß ist der Erlös \(E\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind der Preisvektor \(\vec{p}=\begin{pmatrix}8&6\end{pmatrix}\) und der Absatzvektor \(\vec{m}=\begin{pmatrix}3\\2\end{pmatrix}\). Wie groß ist der Erlös \(E\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1784,7 +1784,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(\vec{p}=\begin{pmatrix}10&9\end{pmatrix}\) und \(\vec{k}_v=\begin{pmatrix}6&4\end{pmatrix}\). Wie lautet \(\vec{db}\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind die Stückpreise \(\vec{p}=\begin{pmatrix}10&9\end{pmatrix}\) und die variablen Stückkosten \(\vec{k}_v=\begin{pmatrix}6&4\end{pmatrix}\). Wie lautet der Vektor \(\vec{db}\) der Stückdeckungsbeiträge?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Erlös beträgt \(E=90\), die gesamten variablen Kosten betragen \(K_v=55\). Wie groß ist \(DB\)?</p>]]></text>
+      <text><![CDATA[<p>Der Erlös beträgt \(E=90\), die gesamten variablen Kosten betragen \(K_v=55\). Wie groß ist der Deckungsbeitrag \(DB\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gelten \(\vec{k}_R\cdot RE=\begin{pmatrix}4&6\end{pmatrix}\), \(\vec{k}_Z\cdot ZE=\begin{pmatrix}3&2\end{pmatrix}\) und \(\vec{k}_E=\begin{pmatrix}1&5\end{pmatrix}\). Wie lautet \(\vec{k}_v\)?</p>]]></text>
+      <text><![CDATA[<p>Es gelten \(\vec{k}_R\cdot RE=\begin{pmatrix}4&6\end{pmatrix}\), \(\vec{k}_Z\cdot ZE=\begin{pmatrix}3&2\end{pmatrix}\) und \(\vec{k}_E=\begin{pmatrix}1&5\end{pmatrix}\). Wie lautet der Vektor \(\vec{k}_v\) der variablen Stückkosten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2160,7 +2160,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(\vec{m}=\begin{pmatrix}t\\6-t\end{pmatrix}\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?</p>]]></text>
+      <text><![CDATA[<p>Für den Produktionsvektor \(\vec{m}=\begin{pmatrix}t\\6-t\end{pmatrix}\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(\vec{m}=\begin{pmatrix}4+t\\8-2t\\t\end{pmatrix}\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?</p>]]></text>
+      <text><![CDATA[<p>Für den Produktionsvektor \(\vec{m}=\begin{pmatrix}4+t\\8-2t\\t\end{pmatrix}\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2584,7 +2584,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\vec{m}=\begin{pmatrix}5+t\\7-t\end{pmatrix}\) und \(\vec{k}_v=\begin{pmatrix}2&3\end{pmatrix}\). Wie lautet \(K_v(t)\)?</p>]]></text>
+      <text><![CDATA[<p>Für den Produktionsvektor \(\vec{m}=\begin{pmatrix}5+t\\7-t\end{pmatrix}\) und die variablen Stückkosten \(\vec{k}_v=\begin{pmatrix}2&3\end{pmatrix}\): Wie lauten die gesamten variablen Kosten \(K_v(t)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2695,7 +2695,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(m_3=t\). Welche Gleichung beschreibt die Bedingung „Von E3 werden 12 ME produziert“?</p>]]></text>
+      <text><![CDATA[<p>Für die Produktionsmenge von E3 gilt \(m_3=t\). Welche Gleichung beschreibt die Bedingung „Von E3 werden 12 ME produziert“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2748,7 +2748,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(m_1=10+t\) und \(m_2=8-t\). Welche Gleichung bedeutet „Von E1 doppelt so viel wie von E2“?</p>]]></text>
+      <text><![CDATA[<p>Für die Produktionsmengen von E1 und E2 gilt \(m_1=10+t\) und \(m_2=8-t\). Welche Gleichung bedeutet „Von E1 doppelt so viel wie von E2“?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2801,7 +2801,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\vec{m}=\begin{pmatrix}4+t\\7-2t\\t\end{pmatrix}\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?</p>]]></text>
+      <text><![CDATA[<p>Für den Produktionsvektor gilt \(\vec{m}=\begin{pmatrix}4+t\\7-2t\\t\end{pmatrix}\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3066,7 +3066,7 @@
       <text>lineare-algebra__mehrstufige-produktionsprozesse__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\vec{m}=\begin{pmatrix}5+t\\9-2t\\t\end{pmatrix}\). Für welche zulässigen \(t\) beträgt die Gesamtmenge 14 ME?</p>]]></text>
+      <text><![CDATA[<p>Für den Produktionsvektor gilt \(\vec{m}=\begin{pmatrix}5+t\\9-2t\\t\end{pmatrix}\). Für welche zulässigen \(t\) beträgt die Gesamtmenge 14 ME?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

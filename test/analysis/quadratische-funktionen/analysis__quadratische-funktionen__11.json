@@ -1,22 +1,22 @@
 {
     "fragen": [
         {
-            "frage": "Ein Tor ist am Boden \\(8\\) m breit. Der Ursprung liegt am linken Fußpunkt auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
+            "frage": "Ein parabelförmiges Tor ist am Boden \\(8\\) m breit. Der Ursprung liegt am linken Fußpunkt auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
             "antworten": ["\\(x_1=0\\) und \\(x_2=8\\)", "\\(x_1=-4\\) und \\(x_2=4\\)", "\\(x_1=0\\) und \\(x_2=4\\)", "\\(x=8\\)"],
             "fehler": ["Ursprung in der Mitte angenommen", "halbe Breite als zweite Nullstelle", "Nullstelle im Ursprung vergessen"]
         },
         {
-            "frage": "Ein Tor ist am Boden \\(8\\) m breit. Der Ursprung liegt in der Mitte auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
+            "frage": "Ein parabelförmiges Tor ist am Boden \\(8\\) m breit. Der Ursprung liegt in der Mitte auf dem Boden. Welche Nullstellen hat die Funktion des Tors?",
             "antworten": ["\\(x_1=-4\\) und \\(x_2=4\\)", "\\(x_1=0\\) und \\(x_2=8\\)", "\\(x_1=-8\\) und \\(x_2=8\\)", "\\(x=4\\)"],
             "fehler": ["Ursprung am linken Rand angenommen", "volle statt halbe Breite", "linke Nullstelle vergessen"]
         },
         {
-            "frage": "Ein Bogen ist \\(6\\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Welcher Ansatz passt?",
+            "frage": "Ein parabelförmiger Bogen ist \\(6\\) m hoch. Der Ursprung liegt in der Mitte auf dem Boden. Welcher Ansatz passt?",
             "antworten": ["\\(f(x)=ax^2+6\\)", "\\(f(x)=a(x-6)^2\\)", "\\(f(x)=ax^2-6\\)", "\\(f(x)=a(x+6)^2\\)"],
             "fehler": ["Höhe als Verschiebung nach rechts gedeutet", "Vorzeichen der Höhe falsch", "Höhe als Verschiebung nach links gedeutet"]
         },
         {
-            "frage": "Ein Bogen ist \\(5\\) m hoch, der Ursprung liegt im höchsten Punkt. Welcher Ansatz passt?",
+            "frage": "Ein parabelförmiger Bogen ist \\(5\\) m hoch, der Ursprung liegt im höchsten Punkt. Welcher Ansatz passt?",
             "antworten": ["\\(f(x)=ax^2\\)", "\\(f(x)=ax^2+5\\)", "\\(f(x)=ax^2-5\\)", "\\(f(x)=a(x-5)^2\\)"],
             "fehler": ["Höhe trotz Ursprung im Scheitel addiert", "Fußpunkte statt Scheitel im Ursprung", "Höhe als Verschiebung nach rechts gedeutet"]
         },

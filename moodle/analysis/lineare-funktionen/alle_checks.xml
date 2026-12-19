@@ -1196,7 +1196,7 @@
       <text>analysis__lineare-funktionen__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph schneidet die y-Achse bei \((0\mid 4)\). Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Graph schneidet die y-Achse bei \((0\mid 4)\). Wie groß ist \(b\) in \(f(x)=mx+b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1249,7 +1249,7 @@
       <text>analysis__lineare-funktionen__03-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph schneidet die y-Achse bei \((0\mid -2)\). Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Graph schneidet die y-Achse bei \((0\mid -2)\). Wie groß ist \(b\) in \(f(x)=mx+b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1514,7 +1514,7 @@
       <text>analysis__lineare-funktionen__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph steigt pro Einheit nach rechts um \(1\) und schneidet die y-Achse bei \(-3\). Welche Werte haben \(m\) und \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Graph steigt pro Einheit nach rechts um \(1\) und schneidet die y-Achse bei \(-3\). Welche Werte haben \(m\) und \(b\) in \(f(x)=mx+b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>analysis__lineare-funktionen__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Graph fällt pro Einheit nach rechts um \(1\) und schneidet die y-Achse bei \(2\). Welche Werte haben \(m\) und \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Graph fällt pro Einheit nach rechts um \(1\) und schneidet die y-Achse bei \(2\). Welche Werte haben \(m\) und \(b\) in \(f(x)=mx+b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1943,7 +1943,7 @@
       <text>analysis__lineare-funktionen__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,3\) gehören die Werte \(4;\,6;\,8;\,10\) einer linearen Funktion. Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=0;\,1;\,2;\,3\) gehören die Werte \(4;\,6;\,8;\,10\) einer linearen Funktion \(f(x)=mx+b\). Wie groß ist \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1996,7 +1996,7 @@
       <text>analysis__lineare-funktionen__04-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zu \(x=1;\,2;\,3\) gehören die Werte \(5;\,8;\,11\) einer linearen Funktion. Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Zu \(x=1;\,2;\,3\) gehören die Werte \(5;\,8;\,11\) einer linearen Funktion \(f(x)=mx+b\). Wie groß ist \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2102,7 +2102,7 @@
       <text>analysis__lineare-funktionen__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Wertetabelle einer linearen Funktion fehlt die Spalte \(x=0\). Wie findest du \(b\)?</p>]]></text>
+      <text><![CDATA[<p>In einer Wertetabelle einer linearen Funktion \(f(x)=mx+b\) fehlt die Spalte \(x=0\). Wie findest du \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2304,13 +2304,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur den Nenner mit negativem Vorzeichen übernommen</p>]]></text>
+        <text><![CDATA[<p>Differenzen addiert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-12\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Differenzen addiert statt dividiert</p>]]></text>
+        <text><![CDATA[<p>Differenzen subtrahiert statt dividiert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2319,7 +2319,7 @@
       <text>analysis__lineare-funktionen__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gerade geht durch \(P(1\mid 5)\) und hat \(m=2\). Welcher Ansatz bestimmt \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Die Gerade \(y=mx+b\) geht durch \(P(1\mid 5)\) und hat \(m=2\). Welcher Ansatz bestimmt \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2372,7 +2372,7 @@
       <text>analysis__lineare-funktionen__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gerade geht durch \(P(2\mid 7)\) und hat \(m=3\). Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Die Gerade \(y=mx+b\) geht durch \(P(2\mid 7)\) und hat \(m=3\). Wie groß ist \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2425,7 +2425,7 @@
       <text>analysis__lineare-funktionen__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Gerade geht durch \(P(1\mid -1)\) und hat \(m=-2\). Wie groß ist \(b\)?</p>]]></text>
+      <text><![CDATA[<p>Die Gerade \(y=mx+b\) geht durch \(P(1\mid -1)\) und hat \(m=-2\). Wie groß ist \(b\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>analysis__lineare-funktionen__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Nach der Berechnung von \(m\) und \(b\) gilt \(m=-1\) und \(b=3\). Welche Funktionsgleichung folgt?</p>]]></text>
+      <text><![CDATA[<p>Für die lineare Funktion \(k(x)=mx+b\) gilt \(m=-1\) und \(b=3\). Welche Funktionsgleichung folgt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3871,7 +3871,7 @@
       <text>analysis__lineare-funktionen__08-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=x+1\) und \(g(x)=-x+5\). Wie groß ist \(x_S\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=x+1\) und \(g(x)=-x+5\). Wie groß ist die x-Koordinate \(x_S\) des Schnittpunkts der Graphen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3924,7 +3924,7 @@
       <text>analysis__lineare-funktionen__08-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für einen Schnittpunkt gilt \(x_S=2\) und \(f(x)=x+1\). Wie groß ist \(y_S\)?</p>]]></text>
+      <text><![CDATA[<p>Der Graph von \(f(x)=x+1\) schneidet eine andere Gerade bei \(x_S=2\). Wie groß ist die y-Koordinate \(y_S\) des Schnittpunkts?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3977,7 +3977,7 @@
       <text>analysis__lineare-funktionen__08-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(f(x)=2x\) und \(g(x)=x+3\). Wie groß ist \(x_S\)?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(f(x)=2x\) und \(g(x)=x+3\). Wie groß ist die x-Koordinate \(x_S\) des Schnittpunkts der Graphen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4671,7 +4671,7 @@
       <text>analysis__lineare-funktionen__09-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Wasservorrat wird durch \(V(t)=-5t+30\) beschrieben. Wie viele Liter sind nach \(4\) Stunden vorhanden?</p>]]></text>
+      <text><![CDATA[<p>Ein Wasservorrat in Litern wird durch \(V(t)=-5t+30\) beschrieben, mit \(t\) in Stunden. Wie viele Liter sind nach \(4\) Stunden vorhanden?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4941,7 +4941,7 @@
       <text>analysis__lineare-funktionen__10-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Modelle \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) liefern bei \(x=4\) gleiche Kosten. Wie hoch sind sie dort?</p>]]></text>
+      <text><![CDATA[<p>Die Kostenmodelle \(K_A(x)=2x+4\) und \(K_B(x)=x+8\) (in €) liefern bei \(x=4\) gleiche Kosten. Wie hoch sind sie dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -5259,7 +5259,7 @@
       <text>analysis__lineare-funktionen__10-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(x=3\) gilt \(K_A(x)=x+6\) und \(K_B(x)=2x+2\). Welche Option ist günstiger?</p>]]></text>
+      <text><![CDATA[<p>Option A kostet \(K_A(x)=x+6\), Option B \(K_B(x)=2x+2\) (in €). Welche Option ist bei \(x=3\) günstiger?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

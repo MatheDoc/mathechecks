@@ -21,12 +21,12 @@
             "fehler": ["7 Jahre sind gegeben", "Die Annuität ist gegeben", "Die Darlehenssumme ist gegeben"]
         },
         {
-            "frage": "Welche Formel wird verwendet, wenn \\(A\\) gesucht ist?",
+            "frage": "Bei einem Annuitätendarlehen ist die Annuität \\(A\\) gesucht. Welche Formel wird verwendet?",
             "antworten": ["Annuitätenformel", "Restschuldformel", "\\(A = T_1 \\cdot q^n\\) nach \\(n\\) aufgelöst", "Zinseszinsformel"],
             "fehler": ["Die Restschuldformel liefert RK_k", "Das liefert die Laufzeit", "Ein Darlehen ist keine Einmalanlage"]
         },
         {
-            "frage": "Welche Formel wird verwendet, wenn \\(n\\) gesucht ist?",
+            "frage": "Bei einem Annuitätendarlehen ist die Laufzeit \\(n\\) gesucht. Welche Formel wird verwendet?",
             "antworten": ["\\(A = T_1 \\cdot q^n\\), nach \\(q^n\\) auflösen und logarithmieren", "Restschuldformel", "Annuitätenformel direkt", "Rentenendwertformel"],
             "fehler": ["Die Restschuldformel setzt k voraus", "Die Annuitätenformel ist nach n schwer aufzulösen", "Es geht um ein Darlehen"]
         },
@@ -41,9 +41,9 @@
             "fehler": ["Das deutet auf RK_k hin", "Das deutet auf n hin", "Das deutet auf p hin"]
         },
         {
-            "frage": "Ein Ergebnis lautet \\(n \\approx 15{,}1\\) Jahre. Wie ist das zu deuten?",
-            "antworten": ["15 volle Annuitäten und eine kleine Restzahlung im 16. Jahr", "Genau 15 Annuitäten", "16 volle Annuitäten", "Das Ergebnis ist ungültig"],
-            "fehler": ["Nach 15 Annuitäten bleibt eine kleine Restschuld", "Die 16. Zahlung ist nur eine Restzahlung", "Nicht-ganzzahlige Laufzeiten sind sinnvoll interpretierbar"]
+            "frage": "Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \\(n\\)?",
+            "antworten": ["mehr als 10 Jahre", "genau 10 Jahre", "weniger als 10 Jahre", "Das Darlehen wird nie getilgt."],
+            "fehler": ["Zinsen vergessen: 100 000 € geteilt durch 10 000 €", "Die Zinsen verlängern die Laufzeit, statt sie zu verkürzen", "Die Annuität liegt über den Zinsen von 5 000 €, die Schuld sinkt also"]
         },
         {
             "frage": "Ein Darlehen über 100 000 € wird mit 15 Annuitäten von je 9 000 € zurückgezahlt. Wie viel Zinsen werden insgesamt gezahlt?",

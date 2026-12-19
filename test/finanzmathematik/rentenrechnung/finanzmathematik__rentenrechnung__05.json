@@ -16,7 +16,7 @@
             "fehler": ["Es wird entnommen, nicht eingezahlt", "Die Entnahmen müssen berücksichtigt werden", "Es liegt kein Darlehen vor"]
         },
         {
-            "frage": "„Wie lange reicht das Kapital?“ Wie wird diese Frage mathematisch übersetzt?",
+            "frage": "Von einem Kapital wird jährlich ein fester Betrag entnommen. „Wie lange reicht das Kapital?“ Wie wird diese Frage mathematisch übersetzt?",
             "antworten": ["Kapitalabbau mit \\(E_n = 0\\), nach \\(n\\) auflösen", "Kapitalaufbau mit \\(E_n = K_0\\)", "Rentenendwert berechnen", "Zinseszinsformel nach \\(K_0\\) auflösen"],
             "fehler": ["Das Kapital soll aufgebraucht werden, nicht wachsen", "Das Startkapital wird ignoriert", "Es geht um regelmäßige Entnahmen"]
         },
@@ -31,7 +31,7 @@
             "fehler": ["30 000 € ist das gegebene Endkapital", "1 500 € ist die gegebene Rate", "10 Jahre sind gegeben"]
         },
         {
-            "frage": "„Welchen Betrag kann sie jährlich entnehmen, damit nach 15 Jahren noch 5 000 € übrig sind?“ Welche Größe ist gesucht?",
+            "frage": "Eine Anlegerin hat ein Kapital angelegt. „Welchen Betrag kann sie jährlich entnehmen, damit nach 15 Jahren noch 5 000 € übrig sind?“ Welche Größe ist gesucht?",
             "antworten": ["\\(r\\)", "\\(E_n\\)", "\\(K_0\\)", "\\(n\\)"],
             "fehler": ["5 000 € ist das gegebene Endkapital", "Das Startkapital steht im Text", "15 Jahre sind gegeben"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Ein negatives Ergebnis kann rechnerisch korrekt sein und zeigt eine Unterdeckung", "Gewachsenes Kapital wäre positiv und größer als K_0", "Zu wenig Entnahme ergibt ein positives Endkapital"]
         },
         {
-            "frage": "Welche Reihenfolge ist beim Lösen sinnvoll?",
+            "frage": "Welche Reihenfolge ist beim Lösen einer Aufgabe zu Kapitalaufbau oder -abbau sinnvoll?",
             "antworten": ["Auf- oder Abbau → Zahlungsweise → Formel → einsetzen → auflösen", "Sofort den Logarithmus anwenden", "Zuerst alle Zahlen addieren", "Erst die Formel nach jeder Größe allgemein umstellen"],
             "fehler": ["Der Logarithmus wird nur bei gesuchtem n gebraucht", "Die Zahlen haben unterschiedliche Bedeutung", "Es wird nur nach der konkret gesuchten Größe aufgelöst"]
         }

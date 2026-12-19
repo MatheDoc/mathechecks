@@ -36,12 +36,12 @@
             "fehler": ["Sättigungsmenge statt Gleichgewichtspunkt gewählt", "Höchstpreis statt Gleichgewichtspunkt gewählt", "Mindestangebotspreis statt Gleichgewichtspunkt gewählt"]
         },
         {
-            "frage": "Die Graphen von \\(p_N\\) und \\(p_A\\) schneiden sich bei \\((6\\mid 22)\\). Wie groß ist \\(x_G\\)?",
+            "frage": "Die Graphen von \\(p_N\\) und \\(p_A\\) schneiden sich bei \\((6\\mid 22)\\). Wie groß ist die Gleichgewichtsmenge \\(x_G\\)?",
             "antworten": ["\\(6\\) ME", "\\(22\\) ME", "\\(6\\) GE/ME", "\\(22\\) GE/ME"],
             "fehler": ["y-Koordinate statt x-Koordinate verwendet", "Richtige Zahl mit der Preiseinheit angegeben", "Gleichgewichtspreis statt Gleichgewichtsmenge angegeben"]
         },
         {
-            "frage": "Die Graphen von \\(p_N\\) und \\(p_A\\) schneiden sich bei \\((6\\mid 22)\\). Wie groß ist \\(p_G\\)?",
+            "frage": "Die Graphen von \\(p_N\\) und \\(p_A\\) schneiden sich bei \\((6\\mid 22)\\). Wie groß ist der Gleichgewichtspreis \\(p_G\\)?",
             "antworten": ["\\(22\\) GE/ME", "\\(6\\) GE/ME", "\\(22\\) ME", "\\(6\\) ME"],
             "fehler": ["x-Koordinate statt y-Koordinate verwendet", "Richtige Zahl mit der Mengeneinheit angegeben", "Gleichgewichtsmenge statt Gleichgewichtspreis angegeben"]
         },

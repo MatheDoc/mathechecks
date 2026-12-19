@@ -232,7 +232,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel wird verwendet, wenn \(A\) gesucht ist?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Annuitätendarlehen ist die Annuität \(A\) gesucht. Welche Formel wird verwendet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel wird verwendet, wenn \(n\) gesucht ist?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Annuitätendarlehen ist die Laufzeit \(n\) gesucht. Welche Formel wird verwendet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -444,7 +444,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Ergebnis lautet \(n \approx 15{,}1\) Jahre. Wie ist das zu deuten?</p>]]></text>
+      <text><![CDATA[<p>Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>15 volle Annuitäten und eine kleine Restzahlung im 16. Jahr</p>]]></text>
+      <text><![CDATA[<p>mehr als 10 Jahre</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau 15 Annuitäten</p>]]></text>
+      <text><![CDATA[<p>genau 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach 15 Annuitäten bleibt eine kleine Restschuld</p>]]></text>
+        <text><![CDATA[<p>Zinsen vergessen: 100 000 € geteilt durch 10 000 €</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>16 volle Annuitäten</p>]]></text>
+      <text><![CDATA[<p>weniger als 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die 16. Zahlung ist nur eine Restzahlung</p>]]></text>
+        <text><![CDATA[<p>Die Zinsen verlängern die Laufzeit, statt sie zu verkürzen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Ergebnis ist ungültig</p>]]></text>
+      <text><![CDATA[<p>Das Darlehen wird nie getilgt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht-ganzzahlige Laufzeiten sind sinnvoll interpretierbar</p>]]></text>
+        <text><![CDATA[<p>Die Annuität liegt über den Zinsen von 5 000 €, die Schuld sinkt also</p>]]></text>
       </feedback>
     </answer>
   </question>

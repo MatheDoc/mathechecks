@@ -31,6 +31,7 @@ test/<gebiet>/<lernbereich>/<check_id>.json
 - `antworten`: genau 4 Einträge, **die erste ist die richtige** (Mischen übernimmt Moodle bzw. das Test-Modul). LaTeX ist auch in Antworten erlaubt.
 - **Antwortlänge:** möglichst ≤ 60 Zeichen (inkl. LaTeX-Markup), hartes Maximum 90 Zeichen – längere Antworten passen nicht in die fix dimensionierten Antwort-Buttons des Test-Moduls und werden von `test/test_coverage.py` als ungültig gemeldet.
 - `fehler` (optional): beschreibt die Distraktoren, `fehler[i]` gehört zu `antworten[i+1]`. Dient der Dokumentation/Selbstkontrolle beim Schreiben und kann später falsch-spezifisches Feedback speisen. Allgemeine Beschreibungen sind zulässig.
+- `kurz` (optional, Boolean, Standard `true`): Die Testfragen bilden zugleich den Kurzfragen-Pool für Karteikarten, „Wo stehe ich?“ und Spiele (`docs/plattform/lernformate.md`, `docs/plattform/spiele.md`), dort gemischt über Lernbereiche. `"kurz": false` nimmt eine Frage aus diesem Pool; im Test-Modul und im Moodle-Export bleibt sie. Nur setzen, wenn sich die Frage nicht sinnvoll eigenständig formulieren lässt (Regel „Eigenständig verständlich“).
 
 
 ## Didaktische Regeln

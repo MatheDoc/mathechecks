@@ -31,7 +31,7 @@
             "fehler": ["Beschreibt eine untere Dreiecksform", "Nullenanzahl ist nicht entscheidend", "Diagonaleinträge müssen nicht 1 sein"]
         },
         {
-            "frage": "Die letzte Zeile lautet \\(2x_3=6\\). Welcher Wert wird zuerst bestimmt?",
+            "frage": "Ein LGS mit drei Unbekannten ist in Dreiecksform, die letzte Zeile lautet \\(2x_3=6\\). Welcher Wert wird zuerst bestimmt?",
             "antworten": ["\\(x_3=3\\)", "\\(x_2=3\\)", "\\(x_3=4\\)", "\\(x_1=3\\)"],
             "fehler": ["Falsche Variable gewählt", "Falsch dividiert", "Mit der ersten Variable begonnen"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Summe der bekannten Werte angegeben", "Einen bekannten Wert addiert statt subtrahiert", "Bekannte Werte addiert statt subtrahiert"]
         },
         {
-            "frage": "Der erste Eintrag der ersten Matrixzeile ist 0, darunter steht eine 1. Was ist ein sinnvoller erster Schritt?",
+            "frage": "Beim Gauß-Algorithmus ist der erste Eintrag der ersten Matrixzeile 0, darunter steht eine 1. Was ist ein sinnvoller erster Schritt?",
             "antworten": ["Die beiden Zeilen vertauschen", "Die erste Zeile mit 0 multiplizieren", "Die erste Spalte streichen", "Zur letzten Zeile springen"],
             "fehler": ["Erzeugt eine Nullzeile", "Verändert das LGS unzulässig", "Oben links bleibt eine 0 stehen"]
         }

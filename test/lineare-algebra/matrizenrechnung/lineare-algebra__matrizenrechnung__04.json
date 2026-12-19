@@ -11,17 +11,17 @@
             "fehler": ["Vorzeichenfehler", "Eintrag \\((AB)_{11}\\) mit \\(0\\) statt \\(1\\) verglichen", "Nur die Diagonale von \\(B\\) betrachtet"]
         },
         {
-            "frage": "Für \\(A=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}\\): Welcher linke Zeilenteil entsteht aus \\(Z_2\\leftarrow Z_2-2Z_1\\)?",
+            "frage": "Gauß-Jordan-Ansatz \\((A\\mid E_2)\\) mit \\(A=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}\\): Welcher linke Teil der zweiten Zeile entsteht aus \\(Z_2\\leftarrow Z_2-2Z_1\\)?",
             "antworten": ["\\((0\\;-1)\\)", "\\((0\\;1)\\)", "\\((1\\;1)\\)", "\\((2\\;-1)\\)"],
             "fehler": ["Subtraktionsvorzeichen beim zweiten Eintrag verloren", "Erste Zeile nur einmal subtrahiert", "Ersten Eintrag nicht eliminiert"]
         },
         {
-            "frage": "Die zweite Zeile beginnt links mit \\((0\\;-1)\\). Welche Umformung macht daraus \\((0\\;1)\\)?",
+            "frage": "Beim Gauß-Jordan-Verfahren mit \\((A\\mid E_2)\\) beginnt die zweite Zeile links mit \\((0\\;-1)\\). Welche Umformung macht daraus \\((0\\;1)\\)?",
             "antworten": ["\\(Z_2\\leftarrow -Z_2\\)", "\\(Z_2\\leftarrow Z_2+Z_1\\)", "\\(Z_1\\leftrightarrow Z_2\\)", "\\(Z_2\\leftarrow 2Z_2\\)"],
             "fehler": ["Addition erzeugt die 1 nicht gezielt", "Zeilentausch ändert das Vorzeichen nicht", "Skalierung mit falschem Faktor"]
         },
         {
-            "frage": "Links steht \\(\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}\\). Welche Umformung macht den Eintrag über dem zweiten Diagonaleintrag zu null?",
+            "frage": "Beim Gauß-Jordan-Verfahren mit \\((A\\mid E_2)\\) steht links \\(\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}\\). Welche Umformung macht den Eintrag über dem zweiten Diagonaleintrag zu null?",
             "antworten": ["\\(Z_1\\leftarrow Z_1-2Z_2\\)", "\\(Z_1\\leftarrow Z_1+2Z_2\\)", "\\(Z_2\\leftarrow Z_2-2Z_1\\)", "\\(Z_1\\leftarrow 2Z_1-Z_2\\)"],
             "fehler": ["Vorzeichen bei der Elimination vertauscht", "Falsche Zielzeile verändert", "Falsche Linearkombination gewählt"]
         },

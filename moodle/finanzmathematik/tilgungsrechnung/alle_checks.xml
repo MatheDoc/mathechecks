@@ -285,7 +285,7 @@
       <text>finanzmathematik__tilgungsrechnung__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie entwickeln sich Zinsen und Tilgung im Verlauf eines Tilgungsplans?</p>]]></text>
+      <text><![CDATA[<p>Wie entwickeln sich Zinsen und Tilgung im Tilgungsplan eines Annuitätendarlehens?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>finanzmathematik__tilgungsrechnung__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Woher stammt der Wert in der Spalte „Restschuld (Jahresanfang)“ der zweiten Zeile?</p>]]></text>
+      <text><![CDATA[<p>Woher stammt in einem Tilgungsplan der Wert in der Spalte „Restschuld (Jahresanfang)“ der zweiten Zeile?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -767,7 +767,7 @@
       <text>finanzmathematik__tilgungsrechnung__02-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Annuitätendarlehen sind \(K_0\), \(p\) und \(A\) bekannt, die Laufzeit ist gesucht. Welche Schritte führen zum Ziel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1302,7 +1302,7 @@
       <text>finanzmathematik__tilgungsrechnung__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie berechnet man die Zinsen im Jahr \(k + 1\), wenn \(RK_k\) bekannt ist?</p>]]></text>
+      <text><![CDATA[<p>Wie berechnet man die Zinsen im Jahr \(k + 1\), wenn die Restschuld \(RK_k\) nach \(k\) Jahren bekannt ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1837,7 +1837,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel wird verwendet, wenn \(A\) gesucht ist?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Annuitätendarlehen ist die Annuität \(A\) gesucht. Welche Formel wird verwendet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel wird verwendet, wenn \(n\) gesucht ist?</p>]]></text>
+      <text><![CDATA[<p>Bei einem Annuitätendarlehen ist die Laufzeit \(n\) gesucht. Welche Formel wird verwendet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2049,7 +2049,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Ergebnis lautet \(n \approx 15{,}1\) Jahre. Wie ist das zu deuten?</p>]]></text>
+      <text><![CDATA[<p>Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2073,27 +2073,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>15 volle Annuitäten und eine kleine Restzahlung im 16. Jahr</p>]]></text>
+      <text><![CDATA[<p>mehr als 10 Jahre</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau 15 Annuitäten</p>]]></text>
+      <text><![CDATA[<p>genau 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach 15 Annuitäten bleibt eine kleine Restschuld</p>]]></text>
+        <text><![CDATA[<p>Zinsen vergessen: 100 000 € geteilt durch 10 000 €</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>16 volle Annuitäten</p>]]></text>
+      <text><![CDATA[<p>weniger als 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die 16. Zahlung ist nur eine Restzahlung</p>]]></text>
+        <text><![CDATA[<p>Die Zinsen verlängern die Laufzeit, statt sie zu verkürzen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Ergebnis ist ungültig</p>]]></text>
+      <text><![CDATA[<p>Das Darlehen wird nie getilgt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht-ganzzahlige Laufzeiten sind sinnvoll interpretierbar</p>]]></text>
+        <text><![CDATA[<p>Die Annuität liegt über den Zinsen von 5 000 €, die Schuld sinkt also</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2266,7 +2266,7 @@
       <text>finanzmathematik__tilgungsrechnung__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Zinsen 750 € und Tilgung 4 250 € einer Zeile sind bekannt. Wie hoch ist die Annuität?</p>]]></text>
+      <text><![CDATA[<p>In einer Zeile eines Tilgungsplans stehen Zinsen von 750 € und eine Tilgung von 4 250 €. Wie hoch ist die Annuität?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>finanzmathematik__tilgungsrechnung__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Mit welcher Zeile sollte man beim Vervollständigen beginnen?</p>]]></text>
+      <text><![CDATA[<p>Ein lückenhafter Tilgungsplan soll vervollständigt werden. Mit welcher Zeile sollte man beginnen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>finanzmathematik__tilgungsrechnung__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Rückwärtsrechnen weicht das Ergebnis um einen Cent vom Originalplan ab. Woran liegt das?</p>]]></text>
+      <text><![CDATA[<p>Beim Rückwärtsrechnen in einem Tilgungsplan weicht das Ergebnis um einen Cent vom Originalplan ab. Woran liegt das?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2748,7 +2748,7 @@
       <text>finanzmathematik__tilgungsrechnung__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Größe übernimmt nach dem Wechsel die Rolle von \(K_0\) in der Annuitätenformel?</p>]]></text>
+      <text><![CDATA[<p>Welche Größe übernimmt nach einem Zinssatzwechsel die Rolle von \(K_0\) in der Annuitätenformel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2801,7 +2801,7 @@
       <text>finanzmathematik__tilgungsrechnung__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Größe übernimmt nach dem Wechsel die Rolle von \(n\) in der Annuitätenformel?</p>]]></text>
+      <text><![CDATA[<p>Welche Größe übernimmt nach einem Zinssatzwechsel die Rolle von \(n\) in der Annuitätenformel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2960,7 +2960,7 @@
       <text>finanzmathematik__tilgungsrechnung__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie werden die Zinsen im ersten Jahr nach dem Wechsel berechnet?</p>]]></text>
+      <text><![CDATA[<p>Wie werden die Zinsen im ersten Jahr nach einem Zinssatzwechsel berechnet?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3013,7 +3013,7 @@
       <text>finanzmathematik__tilgungsrechnung__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Restschuld beim Wechsel 200 000 €, neuer Zinssatz 4,5 %. Wie hoch sind die Zinsen im folgenden Jahr?</p>]]></text>
+      <text><![CDATA[<p>Restschuld beim Zinssatzwechsel 200 000 €, neuer Zinssatz 4,5 %. Wie hoch sind die Zinsen im folgenden Jahr?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3119,7 +3119,7 @@
       <text>finanzmathematik__tilgungsrechnung__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Mit welcher Formel wird die Restschuld zum Zeitpunkt des Wechsels bestimmt?</p>]]></text>
+      <text><![CDATA[<p>Mit welcher Formel wird die Restschuld zum Zeitpunkt eines Zinssatzwechsels bestimmt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3172,7 +3172,7 @@
       <text>finanzmathematik__tilgungsrechnung__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie geht es nach der Berechnung der neuen Annuität weiter?</p>]]></text>
+      <text><![CDATA[<p>Nach einem Zinssatzwechsel ist die neue Annuität berechnet. Wie geht es weiter?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3601,7 +3601,7 @@
       <text>finanzmathematik__tilgungsrechnung__07-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Restschuld 488 000 €, Zinssatz 4 %. Welche Zahlung ist im Pausenjahr zu leisten?</p>]]></text>
+      <text><![CDATA[<p>Restschuld 488 000 €, Zinssatz 4 %. Welche Zahlung ist im Jahr einer Tilgungspause zu leisten?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

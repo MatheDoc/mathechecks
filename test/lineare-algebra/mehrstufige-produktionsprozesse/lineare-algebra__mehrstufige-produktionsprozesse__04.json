@@ -1,27 +1,27 @@
 {
     "fragen": [
         {
-            "frage": "Welche Formel beschreibt den Vektor der variablen Stückkosten?",
+            "frage": "\\(\\vec{k}_R\\), \\(\\vec{k}_Z\\), \\(\\vec{k}_E\\) sind die variablen Kosten je ME der Rohstoffe, Zwischen- und Endprodukte. Welche Formel beschreibt den Vektor der variablen Stückkosten?",
             "antworten": ["\\(\\vec{k}_v=\\vec{k}_R\\cdot RE+\\vec{k}_Z\\cdot ZE+\\vec{k}_E\\)", "\\(K_v=\\vec{k}_R\\cdot RE+\\vec{k}_Z\\cdot ZE+\\vec{k}_E\\)", "\\(\\vec{k}_v=\\vec{k}_R+\\vec{k}_Z+\\vec{k}_E\\)", "\\(\\vec{k}_v=\\vec{k}_R\\cdot RZ+\\vec{k}_Z\\cdot RE+\\vec{k}_E\\)"],
             "fehler": ["Vektor der Stückkosten mit gesamten variablen Kosten verwechselt", "Produktionsbedarf der Kostenanteile ignoriert", "RE und ZE den falschen Kostenstufen zugeordnet"]
         },
         {
-            "frage": "Gegeben sind \\(\\vec{k}_v=\\begin{pmatrix}3&5\\end{pmatrix}\\) und \\(\\vec{m}=\\begin{pmatrix}2\\\\4\\end{pmatrix}\\). Wie groß sind die gesamten variablen Kosten \\(K_v\\)?",
+            "frage": "Gegeben sind die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}3&5\\end{pmatrix}\\) und der Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}2\\\\4\\end{pmatrix}\\). Wie groß sind die gesamten variablen Kosten \\(K_v\\)?",
             "antworten": ["\\(26\\)", "\\(14\\)", "\\(20\\)", "\\(8\\)"],
             "fehler": ["Alle Komponenten nur addiert", "Nur zweite Produktkomponente berücksichtigt", "Nur Stückkosten miteinander addiert"]
         },
         {
-            "frage": "Gegeben sind \\(\\vec{p}=\\begin{pmatrix}8&6\\end{pmatrix}\\) und \\(\\vec{m}=\\begin{pmatrix}3\\\\2\\end{pmatrix}\\). Wie groß ist der Erlös \\(E\\)?",
+            "frage": "Gegeben sind der Preisvektor \\(\\vec{p}=\\begin{pmatrix}8&6\\end{pmatrix}\\) und der Absatzvektor \\(\\vec{m}=\\begin{pmatrix}3\\\\2\\end{pmatrix}\\). Wie groß ist der Erlös \\(E\\)?",
             "antworten": ["\\(36\\)", "\\(19\\)", "\\(40\\)", "\\(14\\)"],
             "fehler": ["Preise und Mengen nur addiert", "Nur ersten Preis mit beiden Mengen multipliziert", "Nur die Preise addiert"]
         },
         {
-            "frage": "Gegeben sind \\(\\vec{p}=\\begin{pmatrix}10&9\\end{pmatrix}\\) und \\(\\vec{k}_v=\\begin{pmatrix}6&4\\end{pmatrix}\\). Wie lautet \\(\\vec{db}\\)?",
+            "frage": "Gegeben sind die Stückpreise \\(\\vec{p}=\\begin{pmatrix}10&9\\end{pmatrix}\\) und die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}6&4\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{db}\\) der Stückdeckungsbeiträge?",
             "antworten": ["\\(\\begin{pmatrix}4&5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}16&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}-4&-5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}5&4\\end{pmatrix}\\)"],
             "fehler": ["Preis und variable Stückkosten addiert", "Subtraktionsreihenfolge vertauscht", "Komponenten vertauscht"]
         },
         {
-            "frage": "Der Erlös beträgt \\(E=90\\), die gesamten variablen Kosten betragen \\(K_v=55\\). Wie groß ist \\(DB\\)?",
+            "frage": "Der Erlös beträgt \\(E=90\\), die gesamten variablen Kosten betragen \\(K_v=55\\). Wie groß ist der Deckungsbeitrag \\(DB\\)?",
             "antworten": ["\\(35\\)", "\\(145\\)", "\\(-35\\)", "\\(55\\)"],
             "fehler": ["Erlös und variable Kosten addiert", "Subtraktionsreihenfolge vertauscht", "Variable Kosten unverändert als Deckungsbeitrag übernommen"]
         },
@@ -41,7 +41,7 @@
             "fehler": ["Stückgröße und Gesamtgröße vertauscht", "Variable Kosten mit Fix- und Gesamtkosten verwechselt", "Kosten mit Preisen und Erlös verwechselt"]
         },
         {
-            "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}4&6\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}3&2\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}1&5\\end{pmatrix}\\). Wie lautet \\(\\vec{k}_v\\)?",
+            "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}4&6\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}3&2\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}1&5\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
             "antworten": ["\\(\\begin{pmatrix}8&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}7&8\\end{pmatrix}\\)", "\\(\\begin{pmatrix}12&60\\end{pmatrix}\\)", "\\(\\begin{pmatrix}13&8\\end{pmatrix}\\)"],
             "fehler": ["Fertigungskosten der zweiten Stufe nicht addiert", "Alle Komponenten miteinander multipliziert", "Komponenten vertauscht"]
         },

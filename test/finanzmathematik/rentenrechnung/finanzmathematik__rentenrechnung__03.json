@@ -46,9 +46,9 @@
             "fehler": ["Diese Fragen sind für die Formelwahl irrelevant", "Ewige Renten werden nicht behandelt", "Zahlungsweise und Bewertungszeitpunkt bestimmen die Formel"]
         },
         {
-            "frage": "Ein Ergebnis lautet \\(n \\approx 12{,}4\\) Jahre Entnahmedauer. Was bedeutet das?",
-            "antworten": ["12 volle Raten sind möglich, die 13. Rate nur noch teilweise", "13 volle Raten sind möglich", "Genau 12 Raten, danach ist das Kapital exakt null", "Das Ergebnis ist ungültig"],
-            "fehler": ["Für 13 volle Raten reicht das Kapital nicht", "Nach 12 Raten ist noch ein Rest vorhanden", "Nicht-ganzzahlige Laufzeiten sind sinnvoll interpretierbar"]
+            "frage": "Von einem Guthaben über 50 000 € werden jährlich nachschüssig 5 000 € entnommen, der Rest wird mit 3 % verzinst. Ohne zu rechnen: Wie lange reicht das Guthaben?",
+            "antworten": ["mehr als 10 Jahre", "genau 10 Jahre", "weniger als 10 Jahre", "unbegrenzt"],
+            "fehler": ["Zinsen vergessen: 50 000 € geteilt durch 5 000 €", "Die Zinsen verlängern die Entnahmedauer, statt sie zu verkürzen", "Die Zinsen von höchstens 1 500 € decken die Entnahme nicht"]
         }
     ]
 }

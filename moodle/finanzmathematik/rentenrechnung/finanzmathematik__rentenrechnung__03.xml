@@ -497,7 +497,7 @@
       <text>finanzmathematik__rentenrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Ergebnis lautet \(n \approx 12{,}4\) Jahre Entnahmedauer. Was bedeutet das?</p>]]></text>
+      <text><![CDATA[<p>Von einem Guthaben über 50 000 € werden jährlich nachschüssig 5 000 € entnommen, der Rest wird mit 3 % verzinst. Ohne zu rechnen: Wie lange reicht das Guthaben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>12 volle Raten sind möglich, die 13. Rate nur noch teilweise</p>]]></text>
+      <text><![CDATA[<p>mehr als 10 Jahre</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>13 volle Raten sind möglich</p>]]></text>
+      <text><![CDATA[<p>genau 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Für 13 volle Raten reicht das Kapital nicht</p>]]></text>
+        <text><![CDATA[<p>Zinsen vergessen: 50 000 € geteilt durch 5 000 €</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau 12 Raten, danach ist das Kapital exakt null</p>]]></text>
+      <text><![CDATA[<p>weniger als 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach 12 Raten ist noch ein Rest vorhanden</p>]]></text>
+        <text><![CDATA[<p>Die Zinsen verlängern die Entnahmedauer, statt sie zu verkürzen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Ergebnis ist ungültig</p>]]></text>
+      <text><![CDATA[<p>unbegrenzt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht-ganzzahlige Laufzeiten sind sinnvoll interpretierbar</p>]]></text>
+        <text><![CDATA[<p>Die Zinsen von höchstens 1 500 € decken die Entnahme nicht</p>]]></text>
       </feedback>
     </answer>
   </question>

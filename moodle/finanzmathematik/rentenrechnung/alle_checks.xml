@@ -444,7 +444,7 @@
       <text>finanzmathematik__rentenrechnung__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Größe wird in der Rentenrechnung nicht durch Umformen bestimmt?</p>]]></text>
+      <text><![CDATA[<p>Welche Größe lässt sich aus der Rentenendwertformel nicht durch Umformen bestimmen?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1567,7 +1567,7 @@
       <text>finanzmathematik__rentenrechnung__03-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Ergebnis lautet \(n \approx 12{,}4\) Jahre Entnahmedauer. Was bedeutet das?</p>]]></text>
+      <text><![CDATA[<p>Von einem Guthaben über 50 000 € werden jährlich nachschüssig 5 000 € entnommen, der Rest wird mit 3 % verzinst. Ohne zu rechnen: Wie lange reicht das Guthaben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1591,27 +1591,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>12 volle Raten sind möglich, die 13. Rate nur noch teilweise</p>]]></text>
+      <text><![CDATA[<p>mehr als 10 Jahre</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>13 volle Raten sind möglich</p>]]></text>
+      <text><![CDATA[<p>genau 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Für 13 volle Raten reicht das Kapital nicht</p>]]></text>
+        <text><![CDATA[<p>Zinsen vergessen: 50 000 € geteilt durch 5 000 €</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Genau 12 Raten, danach ist das Kapital exakt null</p>]]></text>
+      <text><![CDATA[<p>weniger als 10 Jahre</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nach 12 Raten ist noch ein Rest vorhanden</p>]]></text>
+        <text><![CDATA[<p>Die Zinsen verlängern die Entnahmedauer, statt sie zu verkürzen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Das Ergebnis ist ungültig</p>]]></text>
+      <text><![CDATA[<p>unbegrenzt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nicht-ganzzahlige Laufzeiten sind sinnvoll interpretierbar</p>]]></text>
+        <text><![CDATA[<p>Die Zinsen von höchstens 1 500 € decken die Entnahme nicht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1678,7 +1678,7 @@
       <text>finanzmathematik__rentenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(E_n\) und \(K_0\) sind gegeben, \(r\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Endkapital \(E_n\) und Startkapital \(K_0\) sind gegeben, die Rate \(r\) ist gesucht (Kapitalaufbau, nachschüssig). Welche Umformung ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1890,7 +1890,7 @@
       <text>finanzmathematik__rentenrechnung__04-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(E_n\) und \(r\) sind gegeben, \(K_0\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Endkapital \(E_n\) und Rate \(r\) sind gegeben, das Startkapital \(K_0\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>finanzmathematik__rentenrechnung__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>„Wie lange reicht das Kapital?“ Wie wird diese Frage mathematisch übersetzt?</p>]]></text>
+      <text><![CDATA[<p>Von einem Kapital wird jährlich ein fester Betrag entnommen. „Wie lange reicht das Kapital?“ Wie wird diese Frage mathematisch übersetzt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2478,7 +2478,7 @@
       <text>finanzmathematik__rentenrechnung__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>„Welchen Betrag kann sie jährlich entnehmen, damit nach 15 Jahren noch 5 000 € übrig sind?“ Welche Größe ist gesucht?</p>]]></text>
+      <text><![CDATA[<p>Eine Anlegerin hat ein Kapital angelegt. „Welchen Betrag kann sie jährlich entnehmen, damit nach 15 Jahren noch 5 000 € übrig sind?“ Welche Größe ist gesucht?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>finanzmathematik__rentenrechnung__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Reihenfolge ist beim Lösen sinnvoll?</p>]]></text>
+      <text><![CDATA[<p>Welche Reihenfolge ist beim Lösen einer Aufgabe zu Kapitalaufbau oder -abbau sinnvoll?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

@@ -40,7 +40,7 @@ RK_2 &= 15\,251{,}97 - 2\,844{,}21 = 12\,407{,}76
 
 **Tilgungsplan (Auszug, Beträge in €)**
 
-| Jahr | Restschuld Anfang | Zinsen | Tilgung | Annuität | Restschuld Ende |
+| Jahr | Restschuld (Anfang) | Zinsen | Tilgung | Annuität | Restschuld (Ende) |
 | 1 | 18 000,00 | 630,00 | 2 748,03 | 3 378,03 | 15 251,97 |
 | 2 | 15 251,97 | 533,82 | 2 844,21 | 3 378,03 | 12 407,76 |
 

@@ -31,12 +31,12 @@
             "fehler": ["Änderung nicht durch die Schrittweite geteilt", "Schrittweite als Steigung angegeben", "y-Achsenabschnitt als Steigung angegeben"]
         },
         {
-            "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(4;\\,6;\\,8;\\,10\\) einer linearen Funktion. Wie groß ist \\(b\\)?",
+            "frage": "Zu \\(x=0;\\,1;\\,2;\\,3\\) gehören die Werte \\(4;\\,6;\\,8;\\,10\\) einer linearen Funktion \\(f(x)=mx+b\\). Wie groß ist \\(b\\)?",
             "antworten": ["\\(4\\)", "\\(2\\)", "\\(6\\)", "\\(0\\)"],
             "fehler": ["Steigung als y-Achsenabschnitt angegeben", "Wert bei \\(x=1\\) abgelesen", "\\(x\\)-Wert statt Funktionswert abgelesen"]
         },
         {
-            "frage": "Zu \\(x=1;\\,2;\\,3\\) gehören die Werte \\(5;\\,8;\\,11\\) einer linearen Funktion. Wie groß ist \\(b\\)?",
+            "frage": "Zu \\(x=1;\\,2;\\,3\\) gehören die Werte \\(5;\\,8;\\,11\\) einer linearen Funktion \\(f(x)=mx+b\\). Wie groß ist \\(b\\)?",
             "antworten": ["\\(2\\)", "\\(5\\)", "\\(3\\)", "\\(8\\)"],
             "fehler": ["Ersten Tabellenwert als y-Achsenabschnitt genommen", "Steigung als y-Achsenabschnitt angegeben", "Einen Schritt vor statt zurück gerechnet"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Abnahme nicht als negative Steigung erkannt", "Steigung und y-Achsenabschnitt vertauscht", "Wert bei \\(x=1\\) als y-Achsenabschnitt genommen"]
         },
         {
-            "frage": "In einer Wertetabelle einer linearen Funktion fehlt die Spalte \\(x=0\\). Wie findest du \\(b\\)?",
+            "frage": "In einer Wertetabelle einer linearen Funktion \\(f(x)=mx+b\\) fehlt die Spalte \\(x=0\\). Wie findest du \\(b\\)?",
             "antworten": ["Vom ersten Wertepaar schrittweise bis \\(x=0\\) zurückrechnen", "Den ersten Funktionswert der Tabelle nehmen", "Die Änderung von \\(f(x)\\) je Schritt nehmen", "\\(b\\) ist dann immer \\(0\\)."],
             "fehler": ["Ersten Tabellenwert mit dem y-Achsenabschnitt verwechselt", "Steigung mit y-Achsenabschnitt verwechselt", "Fehlende Spalte als fehlenden Achsenabschnitt gedeutet"]
         }

@@ -6,7 +6,7 @@
             "fehler": ["Extremstellenkriterium statt Wendestellenkriterium gewählt", "Wendestelle fälschlich an eine Nullstelle von \\(f\\) gebunden", "Wendestelle fälschlich an eine waagrechte Tangente gebunden"]
         },
         {
-            "frage": "Wann liegt im Spezialfall sicher eine Wendestelle bei \\(x_0\\) vor?",
+            "frage": "Es gilt \\(f^{\\prime\\prime}(x_0)=0\\) und \\(f^{\\prime\\prime\\prime}(x_0)=0\\). Wann liegt sicher eine Wendestelle bei \\(x_0\\) vor?",
             "antworten": ["Wenn \\(f^{\\prime\\prime}\\) bei \\(x_0\\) das Vorzeichen wechselt.", "Wenn \\(f^{\\prime\\prime}(x_0)=0\\) gilt.", "Wenn \\(f^{\\prime\\prime\\prime}(x_0)=0\\) gilt.", "Wenn \\(f'(x_0)\\neq0\\) gilt."],
             "fehler": ["Nur die notwendige Bedingung als hinreichend behandelt", "Unentscheidbaren dritten Ableitungstest als Bestätigung behandelt", "Nicht waagrechte Tangente fälschlich als Wendekriterium verwendet"]
         },

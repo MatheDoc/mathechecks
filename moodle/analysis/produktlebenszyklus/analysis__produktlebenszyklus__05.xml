@@ -20,7 +20,7 @@
       <text>analysis__produktlebenszyklus__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Größe beschreibt den jährlichen Umsatz nach 4 Jahren?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der Umsatz in GE/Jahr, \(t\) in Jahren. Welcher Ausdruck hat die Einheit GE?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(u(4)\)</p>]]></text>
+      <text><![CDATA[<p>\(\int_0^4 u(t)\,dt\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\int_0^4 u(t)\,dt\)</p>]]></text>
+      <text><![CDATA[<p>\(u(4)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gesamtumsatz der ersten vier Jahre statt jährlichen Umsatz gewählt</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\cdot u(4)\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Funktionswert ohne Grund mit der Zeit multipliziert</p>]]></text>
+        <text><![CDATA[<p>Funktionswert hat die Einheit GE/Jahr</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(u'(4)\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Änderungsrate statt jährlichen Umsatz gewählt</p>]]></text>
+        <text><![CDATA[<p>Ableitung hat die Einheit GE/Jahr²</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(\frac{u(4)}{4}\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Funktionswert durch Zeit hat die Einheit GE/Jahr²</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>analysis__produktlebenszyklus__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel gibt den Gesamtumsatz vom Ende des 2. bis zum Ende des 5. Jahres an?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gibt den Gesamtumsatz vom Ende des 2. bis zum Ende des 5. Jahres an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -126,7 +126,7 @@
       <text>analysis__produktlebenszyklus__05-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel gibt den Gesamtumsatz in den ersten 7 Jahren an?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gibt den Gesamtumsatz in den ersten 7 Jahren an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -179,7 +179,7 @@
       <text>analysis__produktlebenszyklus__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel gibt den durchschnittlichen jährlichen Umsatz im Zeitraum \(\lbrack a;b\rbrack\) an?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gibt den durchschnittlichen jährlichen Umsatz im Zeitraum \(\lbrack a;b\rbrack\) an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>analysis__produktlebenszyklus__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\int_1^4 u(t)\,dt=60\). Wie groß ist der durchschnittliche jährliche Umsatz in diesem Zeitraum?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Es gilt \(\int_1^4 u(t)\,dt=60\). Wie groß ist der durchschnittliche jährliche Umsatz in diesem Zeitraum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>analysis__produktlebenszyklus__05-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Produktlebenszyklus endet bei \(t=T\). Welche Formel gibt den Gesamtumsatz des gesamten Lebenszyklus an?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Der Produktlebenszyklus endet bei \(t=T\). Welche Formel gibt den Gesamtumsatz des gesamten Lebenszyklus an?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -391,7 +391,7 @@
       <text>analysis__produktlebenszyklus__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(\int_3^8 u(t)\,dt=75\). Wie groß ist der Gesamtumsatz in diesem Zeitraum?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Es gilt \(\int_3^8 u(t)\,dt=75\). Wie groß ist der Gesamtumsatz in diesem Zeitraum?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -497,7 +497,7 @@
       <text>analysis__produktlebenszyklus__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Formel gehört zum Umsatz vom Ende des 4. bis zum Ende des 9. Jahres?</p>]]></text>
+      <text><![CDATA[<p>\(u(t)\) ist der jährliche Umsatz nach \(t\) Jahren. Welche Formel gehört zum Umsatz vom Ende des 4. bis zum Ende des 9. Jahres?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

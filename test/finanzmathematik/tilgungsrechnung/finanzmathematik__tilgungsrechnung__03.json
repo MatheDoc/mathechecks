@@ -21,7 +21,7 @@
             "fehler": ["Es sind Annuitäten, nicht nur Zinsen", "Die Restschuld ergibt sich erst durch Subtraktion", "Es ist ein Endwert (aufgezinst), kein Barwert"]
         },
         {
-            "frage": "Wie berechnet man die Zinsen im Jahr \\(k + 1\\), wenn \\(RK_k\\) bekannt ist?",
+            "frage": "Wie berechnet man die Zinsen im Jahr \\(k + 1\\), wenn die Restschuld \\(RK_k\\) nach \\(k\\) Jahren bekannt ist?",
             "antworten": ["\\(Z_{k+1} = RK_k \\cdot \\frac{p}{100}\\)", "\\(Z_{k+1} = A \\cdot \\frac{p}{100}\\)", "\\(Z_{k+1} = K_0 \\cdot \\frac{p}{100}\\)", "\\(Z_{k+1} = RK_k - A\\)"],
             "fehler": ["Zinsen beziehen sich auf die Schuld", "Das wären die Zinsen des ersten Jahres", "Das ist keine Zinsberechnung"]
         },

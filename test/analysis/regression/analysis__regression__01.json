@@ -6,7 +6,7 @@
             "fehler": ["Zähler und Nenner der Regressionsformel vertauscht", "Nur die Differenz der Mittelwerte verwendet", "Quotient der Mittelwerte statt der Regressionsformel verwendet"]
         },
         {
-            "frage": "Welche Formel liefert den y-Achsenabschnitt \\(b\\), wenn \\(m\\), \\(\\bar{x}\\) und \\(\\bar{y}\\) bekannt sind?",
+            "frage": "Welche Formel liefert den y-Achsenabschnitt \\(b\\) einer linearen Regressionsgeraden, wenn \\(m\\), \\(\\bar{x}\\) und \\(\\bar{y}\\) bekannt sind?",
             "antworten": ["\\(b=\\bar{y}-m\\cdot\\bar{x}\\)", "\\(b=\\bar{x}-m\\cdot\\bar{y}\\)", "\\(b=\\bar{y}+m\\cdot\\bar{x}\\)", "\\(b=m-\\bar{x}-\\bar{y}\\)"],
             "fehler": ["x- und y-Mittelwert vertauscht", "Vorzeichen vor \\(m\\cdot\\bar{x}\\) vertauscht", "Größen ohne Bezug zur Schwerpunktgleichung subtrahiert"]
         },
@@ -31,12 +31,12 @@
             "fehler": ["Quadrat einer negativen Zahl fälschlich negativ berechnet", "Nur den Betrag der Abweichung gebildet statt quadriert", "Abweichung ohne Quadrieren übernommen"]
         },
         {
-            "frage": "Es gilt \\(\\sum (x_i-\\bar{x})(y_i-\\bar{y})=8\\) und \\(\\sum (x_i-\\bar{x})^2=4\\). Wie groß ist \\(m\\)?",
+            "frage": "Es gilt \\(\\sum (x_i-\\bar{x})(y_i-\\bar{y})=8\\) und \\(\\sum (x_i-\\bar{x})^2=4\\). Wie groß ist die Steigung \\(m\\) der linearen Regressionsgeraden?",
             "antworten": ["\\(2\\)", "\\(\\frac{1}{2}\\)", "\\(4\\)", "\\(12\\)"],
             "fehler": ["Zähler und Nenner vertauscht", "Nur den Nenner als Steigung übernommen", "Zähler und Nenner addiert statt dividiert"]
         },
         {
-            "frage": "Gegeben sind \\(m=2\\), \\(\\bar{x}=3\\) und \\(\\bar{y}=7\\). Wie groß ist \\(b\\)?",
+            "frage": "Für eine lineare Regressionsgerade \\(y=mx+b\\) gelten \\(m=2\\), \\(\\bar{x}=3\\) und \\(\\bar{y}=7\\). Wie groß ist \\(b\\)?",
             "antworten": ["\\(1\\)", "\\(11\\)", "\\(5\\)", "\\(-1\\)"],
             "fehler": ["\\(m\\cdot\\bar{x}\\) zum y-Mittelwert addiert", "Nur \\(\\bar{y}-m\\) berechnet", "Subtraktionsreihenfolge vertauscht"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Ursprung ohne Begründung als festen Punkt angenommen", "Einen einzelnen Messpunkt fälschlich als sicher getroffen angesehen", "Den letzten Messpunkt fälschlich als sicher getroffen angesehen"]
         },
         {
-            "frage": "Für die berechnete Regressionsgerade gilt \\(\\bar{x}=4\\) und \\(\\bar{y}=9\\). Welche Kontrolle muss stimmen?",
+            "frage": "Für eine lineare Regressionsgerade \\(f\\) gilt \\(\\bar{x}=4\\) und \\(\\bar{y}=9\\). Welche Kontrolle muss stimmen?",
             "antworten": ["\\(f(4)=9\\)", "\\(f(9)=4\\)", "\\(f(0)=9\\)", "\\(f(4)=0\\)"],
             "fehler": ["x- und y-Koordinate des Schwerpunkts vertauscht", "y-Mittelwert fälschlich als y-Achsenabschnitt verwendet", "x-Mittelwert fälschlich als Nullstelle verwendet"]
         }

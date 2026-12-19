@@ -26,7 +26,7 @@
             "fehler": ["Zugehörige Pfade multipliziert statt addiert", "Gesamtheit der zweiten Stufe statt Ereignis \\(A\\) gebildet", "Ereignisse \\(A\\) und \\(B\\) ohne Grundlage als Gegenereignisse behandelt"]
         },
         {
-            "frage": "Die vier Endwahrscheinlichkeiten sind \\(0{,}32\\), \\(0{,}08\\), \\(0{,}18\\) und \\(0{,}42\\). Welche Summe müssen sie ergeben?",
+            "frage": "Ein vollständiges Baumdiagramm hat vier Pfade mit den Endwahrscheinlichkeiten \\(0{,}32\\), \\(0{,}08\\), \\(0{,}18\\) und \\(0{,}42\\). Welche Summe müssen sie ergeben?",
             "antworten": ["\\(1\\)", "\\(0{,}5\\)", "\\(0{,}24\\)", "\\(1{,}2\\)"],
             "fehler": ["Nur eine Hälfte des Baumes addiert", "Mittlere Endwahrscheinlichkeiten addiert", "Rechenfehler bei der Gesamtsumme"]
         },
@@ -36,7 +36,7 @@
             "fehler": ["Pfadendwahrscheinlichkeiten multipliziert", "Differenz statt Summe gebildet", "Nur ersten Pfad berücksichtigt"]
         },
         {
-            "frage": "Unter \\(\\overline{A}\\) enden zwei Pfade mit \\(0{,}18\\) und \\(0{,}42\\). Wie groß ist \\(P(\\overline{A})\\)?",
+            "frage": "In einem Baum mit \\(A\\) und \\(\\overline{A}\\) auf der ersten Stufe haben die beiden Pfade über \\(\\overline{A}\\) die Endwahrscheinlichkeiten \\(0{,}18\\) und \\(0{,}42\\). Wie groß ist \\(P(\\overline{A})\\)?",
             "antworten": ["\\(0{,}6\\)", "\\(0{,}0756\\)", "\\(0{,}24\\)", "\\(0{,}7\\)"],
             "fehler": ["Pfade multipliziert", "Differenz statt Summe gebildet", "Summe falsch berechnet"]
         },

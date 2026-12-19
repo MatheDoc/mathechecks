@@ -11,7 +11,7 @@
             "fehler": ["Vorwärtsprognose mit einer Rückwärtsfrage verwechselt", "y-Achsenabschnitt statt Prognosewert berechnet", "x-Wert fälschlich als Koeffizienten gedeutet"]
         },
         {
-            "frage": "Gesucht ist der Zeitpunkt, zu dem das Modell den Wert \\(20\\) erreicht. Welcher Ansatz passt?",
+            "frage": "Gesucht ist der Zeitpunkt, zu dem das Regressionsmodell \\(f\\) den Wert \\(20\\) erreicht. Welcher Ansatz passt?",
             "antworten": ["\\(f(x)=20\\) lösen", "\\(f(20)\\) berechnen", "\\(f(x)=0\\) lösen", "\\(20x=f(x)\\) lösen"],
             "fehler": ["Zielwert als x-Wert eingesetzt statt als Funktionswert", "Nullstelle statt Erreichen des Zielwerts gesucht", "Zielwert fälschlich mit der Variablen multipliziert"]
         },

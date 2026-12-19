@@ -53,6 +53,8 @@ def validate_source(path: Path) -> list[str]:
         if fehler is not None:
             if not isinstance(fehler, list) or len(fehler) > EXPECTED_ANSWER_COUNT - 1:
                 problems.append(f"Frage {index}: 'fehler' ungültig (max. {EXPECTED_ANSWER_COUNT - 1} Einträge)")
+        if "kurz" in frage and not isinstance(frage["kurz"], bool):
+            problems.append(f"Frage {index}: 'kurz' muss true oder false sein")
 
     return problems
 

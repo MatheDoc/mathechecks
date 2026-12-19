@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Auf \\([2;6]\\) liegt der Graph von \\(a\\) überall über 6 ME/Monat. Was gilt sicher für \\(\\int_2^6 a(t)\\,dt\\)?",
+            "frage": "\\(a(t)\\) ist der monatliche Absatz. Auf \\([2;6]\\) liegt der Graph von \\(a\\) überall über 6 ME/Monat. Was gilt sicher für \\(\\int_2^6 a(t)\\,dt\\)?",
             "antworten": [
                 "mindestens 24 ME",
                 "höchstens 24 ME",
@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "\\(a\\) steigt auf \\([0;3]\\) mit \\(a(1)=2\\), \\(a(2)=4\\) und \\(a(3)=7\\) ME/Monat. Die Monatsbalken mit der Höhe am rechten Rand ergeben zusammen 13 ME. Was folgt für \\(\\int_0^3 a(t)\\,dt\\)?",
+            "frage": "\\(a(t)\\) ist der monatliche Absatz. \\(a\\) steigt auf \\([0;3]\\) mit \\(a(1)=2\\), \\(a(2)=4\\) und \\(a(3)=7\\) ME/Monat. Die Monatsbalken mit der Höhe am rechten Rand ergeben zusammen 13 ME. Was folgt für \\(\\int_0^3 a(t)\\,dt\\)?",
             "antworten": [
                 "kleiner als 13 ME",
                 "größer als 13 ME",
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "frage": "Auf \\([3;7]\\) liegt der Graph von \\(a\\) zwischen 8 und 10 ME/Monat. Welcher Wert kommt für \\(\\int_3^7 a(t)\\,dt\\) in Frage?",
+            "frage": "\\(a(t)\\) ist der monatliche Absatz. Auf \\([3;7]\\) liegt der Graph von \\(a\\) zwischen 8 und 10 ME/Monat. Welcher Wert kommt für \\(\\int_3^7 a(t)\\,dt\\) in Frage?",
             "antworten": [
                 "36 ME",
                 "9 ME",
@@ -85,7 +85,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(\\int_0^5 a(t)\\,dt=40\\) ME. Wie hoch ist ein Rechteck über \\([0;5]\\) mit derselben Fläche?",
+            "frage": "\\(a(t)\\) ist der monatliche Absatz. Es gilt \\(\\int_0^5 a(t)\\,dt=40\\) ME. Wie hoch ist ein Rechteck über \\([0;5]\\) mit derselben Fläche?",
             "antworten": [
                 "8 ME/Monat",
                 "40 ME/Monat",
@@ -113,21 +113,21 @@
             ]
         },
         {
-            "frage": "Welche Schreibweise beschreibt die Fläche unter dem Graphen von \\(a\\) zwischen \\(t=4\\) und \\(t=9\\)?",
+            "frage": "\\(a(t)\\) ist der Absatz in ME/Monat, \\(t\\) in Monaten seit Markteinführung. Welcher Ausdruck gibt den Absatz im 5. Monat an?",
             "antworten": [
-                "\\(\\int_4^9 a(t)\\,dt\\)",
-                "\\(a(9)-a(4)\\)",
-                "\\(\\int_0^9 a(t)\\,dt\\)",
-                "\\(\\int_4^9 a'(t)\\,dt\\)"
+                "\\(\\int_4^5 a(t)\\,dt\\)",
+                "\\(a(5)\\)",
+                "\\(\\int_0^5 a(t)\\,dt\\)",
+                "\\(\\int_5^6 a(t)\\,dt\\)"
             ],
             "fehler": [
-                "Differenz der Funktionswerte statt Fläche",
-                "untere Grenze 0 statt 4 gewählt",
-                "Ableitung statt Absatzfunktion integriert"
+                "Momentaner Absatz zu einem Zeitpunkt statt Absatz im Monat",
+                "Gesamtabsatz der ersten fünf Monate",
+                "Das ist der 6. Monat"
             ]
         },
         {
-            "frage": "Die Fläche unter dem Graphen von \\(a\\) ist über \\([3;6]\\) größer als über \\([0;3]\\). Was folgt daraus?",
+            "frage": "\\(a(t)\\) ist der monatliche Absatz, \\(t\\) in Monaten. Die Fläche unter dem Graphen von \\(a\\) ist über \\([3;6]\\) größer als über \\([0;3]\\). Was folgt daraus?",
             "antworten": [
                 "Im 2. Quartal wird insgesamt mehr abgesetzt als im 1.",
                 "\\(a\\) ist auf \\([3;6]\\) überall größer als auf \\([0;3]\\)",

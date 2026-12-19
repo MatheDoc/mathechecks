@@ -11,7 +11,7 @@
             "fehler": ["Vorzeichen der zweiten Ableitung der falschen Krümmungsrichtung zugeordnet", "Krümmung mit Monotonie verwechselt", "Negative zweite Ableitung fälschlich als steigenden Verlauf gedeutet"]
         },
         {
-            "frage": "Wozu bestimmt man zuerst die Nullstellen von \\(f^{\\prime\\prime}\\)?",
+            "frage": "Wozu bestimmt man bei einer Krümmungsuntersuchung zuerst die Nullstellen von \\(f^{\\prime\\prime}\\)?",
             "antworten": ["Sie zerlegen die Zahlengerade in mögliche Krümmungsintervalle.", "Sie sind immer Nullstellen von \\(f\\).", "Sie geben direkt die Funktionswerte an.", "Sie bestimmen das Vorzeichen von \\(f'\\)."],
             "fehler": ["Nullstellen der zweiten Ableitung mit Nullstellen der Funktion verwechselt", "Stellen mit Funktionswerten verwechselt", "Krümmungsuntersuchung fälschlich auf das Vorzeichen der ersten Ableitung bezogen"]
         },
@@ -46,7 +46,7 @@
             "fehler": ["Positives Vorzeichen der zweiten Ableitung falsch zugeordnet", "Ableitungswert \\(4\\) als Stelle eines Krümmungswechsels gedeutet", "Konstante positive zweite Ableitung fälschlich als fehlende Krümmung gedeutet"]
         },
         {
-            "frage": "Welcher Schritt folgt direkt auf das Bestimmen der Nullstellen von \\(f^{\\prime\\prime}\\)?",
+            "frage": "Bei einer Krümmungsuntersuchung sind die Nullstellen von \\(f^{\\prime\\prime}\\) bestimmt. Welcher Schritt folgt direkt?",
             "antworten": ["Das Vorzeichen von \\(f^{\\prime\\prime}\\) in jedem Teilintervall prüfen.", "Die Nullstellen in \\(f'\\) einsetzen.", "Die Funktionswerte aller Nullstellen gleichsetzen.", "Nur die dritte Ableitung bilden."],
             "fehler": ["Krümmung fälschlich über Werte der ersten Ableitung untersucht", "Statt einer Vorzeichenprüfung unnötig Funktionswerte gleichgesetzt", "Vorzeichenanalyse durch einen nicht allgemein nötigen Ableitungsschritt ersetzt"]
         }

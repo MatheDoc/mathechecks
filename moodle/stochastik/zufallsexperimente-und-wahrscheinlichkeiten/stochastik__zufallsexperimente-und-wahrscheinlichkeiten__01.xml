@@ -20,7 +20,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(X=\{1,2,3,4,5,6\}\) und \(A=\{2,4,6\}\). Wie lautet \(\overline{A}\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\Omega=\{1,2,3,4,5,6\}\) und \(A=\{2,4,6\}\). Wie lautet \(\overline{A}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(X=\{1,2,3,4,5,6\}\), \(A=\{2,4,6\}\) und \(B=\{3,6\}\). Wie lautet \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\Omega=\{1,2,3,4,5,6\}\), \(A=\{2,4,6\}\) und \(B=\{3,6\}\). Wie lautet \(A\cap\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -338,7 +338,7 @@
       <text>stochastik__zufallsexperimente-und-wahrscheinlichkeiten__01-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(X=\{1,2,3,4,5,6\}\), \(A=\{2,4,6\}\) und \(B=\{3,6\}\). Welche Menge beschreibt ‚weder A noch B‘?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(\Omega=\{1,2,3,4,5,6\}\), \(A=\{2,4,6\}\) und \(B=\{3,6\}\). Welche Menge beschreibt ‚weder A noch B‘?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -486,7 +486,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\overline{\overline{A}}=X\)</p>]]></text>
+      <text><![CDATA[<p>\(\overline{\overline{A}}=\Omega\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Doppeltes Komplement immer mit der Grundmenge gleichgesetzt</p>]]></text>
       </feedback>
