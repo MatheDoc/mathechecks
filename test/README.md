@@ -35,7 +35,7 @@ test/<gebiet>/<lernbereich>/<check_id>.json
 
 ## Varianten (Erprobung)
 
-Wo eine Frage eine kleine Rechnung mit konkreten Zahlen ist, droht nach wenigen Durchläufen Auswendiglernen der Antwort. Solche Fragen können mehrere Fassungen mit anderen Zahlen tragen. Für Begriffs-, Notations- und Formelfragen ist das Wiedererkennen erwünscht; sie bekommen keine Varianten. Umgesetzt für die Stochastik und in der Analysis für lineare und quadratische Funktionen; der Rest steht aus.
+Wo eine Frage eine kleine Rechnung mit konkreten Zahlen ist, droht nach wenigen Durchläufen Auswendiglernen der Antwort. Solche Fragen können mehrere Fassungen mit anderen Zahlen tragen. Für Begriffs-, Notations- und Formelfragen ist das Wiedererkennen erwünscht; sie bekommen keine Varianten. Umgesetzt für alle Lernbereiche (Stochastik, Analysis, Lineare Algebra, Finanzmathematik).
 
 ```json
 {

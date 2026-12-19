@@ -8,16 +8,16 @@
         {
             "frage": "Wie lautet die Restschuldformel mit der ersten Tilgung?",
             "antworten": ["\\(RK_k = K_0 - \\dfrac{T_1 \\cdot (q^k - 1)}{q - 1}\\)", "\\(RK_k = K_0 - k \\cdot T_1\\)", "\\(RK_k = K_0 \\cdot q^k - T_1\\)", "\\(RK_k = K_0 - T_1 \\cdot q^k\\)"],
-            "fehler": ["Die Tilgungen wachsen mit q, sind also nicht konstant", "Es werden alle bisherigen Tilgungen abgezogen", "Es werden alle Tilgungen summiert, nicht nur die letzte"]
+            "fehler": ["Die Tilgungen wachsen mit \\(q\\), sind also nicht konstant", "Es werden alle bisherigen Tilgungen abgezogen", "Es werden alle Tilgungen summiert, nicht nur die letzte"]
         },
         {
             "frage": "Was bedeutet der Ausdruck \\(K_0 \\cdot q^k\\) in der Restschuldformel anschaulich?",
-            "antworten": ["Die Schuld, wenn k Jahre lang gar nichts gezahlt worden wäre", "Die Summe der gezahlten Annuitäten", "Die Zinsen des Jahres k", "Die Restschuld nach k Jahren"],
+            "antworten": ["Die Schuld, wenn \\(k\\) Jahre lang gar nichts gezahlt worden wäre", "Die Summe der gezahlten Annuitäten", "Die Zinsen des Jahres \\(k\\)", "Die Restschuld nach \\(k\\) Jahren"],
             "fehler": ["Das ist der zweite Term der Formel", "Zinsen eines Jahres sind viel kleiner", "Die Restschuld ist die Differenz beider Terme"]
         },
         {
             "frage": "Was bedeutet der Ausdruck \\(\\dfrac{A \\cdot (q^k - 1)}{q - 1}\\) in der Restschuldformel?",
-            "antworten": ["Den Endwert der k bisher gezahlten Annuitäten", "Die Summe der Zinsen", "Die Restschuld", "Den Barwert aller Annuitäten"],
+            "antworten": ["Den Endwert der \\(k\\) bisher gezahlten Annuitäten", "Die Summe der Zinsen", "Die Restschuld", "Den Barwert aller Annuitäten"],
             "fehler": ["Es sind Annuitäten, nicht nur Zinsen", "Die Restschuld ergibt sich erst durch Subtraktion", "Es ist ein Endwert (aufgezinst), kein Barwert"]
         },
         {
@@ -33,7 +33,7 @@
         {
             "frage": "Die Restschuld zu Beginn des letzten Jahres ist \\(RK_{n-1}\\). Wie hoch ist die letzte Annuität?",
             "antworten": ["\\(RK_{n-1} \\cdot q\\)", "\\(A\\)", "\\(RK_{n-1}\\)", "\\(RK_{n-1} \\cdot \\frac{p}{100}\\)"],
-            "fehler": ["Die letzte Annuität weicht wegen der Rundung meist etwas von A ab", "Die Zinsen des letzten Jahres fehlen", "Das sind nur die Zinsen, die Tilgung fehlt"]
+            "fehler": ["Die letzte Annuität weicht wegen der Rundung meist etwas von \\(A\\) ab", "Die Zinsen des letzten Jahres fehlen", "Das sind nur die Zinsen, die Tilgung fehlt"]
         },
         {
             "frage": "Warum weicht die letzte Annuität meist um einige Cent von der vereinbarten Annuität \\(A\\) ab?",

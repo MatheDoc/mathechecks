@@ -12,8 +12,23 @@
         },
         {
             "frage": "1 000 € werden 1 Jahr mit 10 % und dann 1 Jahr mit 20 % verzinst. Wie hoch ist das Endkapital?",
-            "antworten": ["\\(1\\,320\\) €", "\\(1\\,300\\) €", "\\(1\\,200\\) €", "\\(1\\,230\\) €"],
-            "fehler": ["Zinssätze addiert statt Faktoren multipliziert", "Nur den zweiten Zinssatz verwendet", "Rechenfehler beim zweiten Faktor"]
+            "antworten": ["\\(1\\,320\\) €", "\\(1\\,300\\) €", "\\(1\\,200\\) €", "\\(1\\,100\\) €"],
+            "fehler": ["Zinssätze addiert statt Faktoren multipliziert", "Nur den zweiten Zinssatz verwendet", "Nur den ersten Zinssatz verwendet"],
+            "vorlage": {
+                "frage": "[[kt]] € werden 1 Jahr mit [[p1]] % und dann 1 Jahr mit [[p2]] % verzinst. Wie hoch ist das Endkapital?",
+                "antworten": ["\\([[r]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"r": "k*(1+p1/100)*(1+p2/100)", "f1": "k*(1+(p1+p2)/100)", "f2": "k*(1+p2/100)", "f3": "k*(1+p1/100)"},
+            "varianten": [
+                {"k": "1\\,000", "p1": "10", "p2": "20", "r": "1\\,320", "f1": "1\\,300", "f2": "1\\,200", "f3": "1\\,100", "kt": "1 000"},
+                {"k": "2\\,000", "p1": "5", "p2": "10", "r": "2\\,310", "f1": "2\\,300", "f2": "2\\,200", "f3": "2\\,100", "kt": "2 000"},
+                {"k": "5\\,000", "p1": "4", "p2": "6", "r": "5\\,512", "f1": "5\\,500", "f2": "5\\,300", "f3": "5\\,200", "kt": "5 000"},
+                {"k": "4\\,000", "p1": "10", "p2": "5", "r": "4\\,620", "f1": "4\\,600", "f2": "4\\,200", "f3": "4\\,400", "kt": "4 000"},
+                {"k": "1\\,000", "p1": "20", "p2": "5", "r": "1\\,260", "f1": "1\\,250", "f2": "1\\,050", "f3": "1\\,200", "kt": "1 000"},
+                {"k": "3\\,000", "p1": "2", "p2": "5", "r": "3\\,213", "f1": "3\\,210", "f2": "3\\,150", "f3": "3\\,060", "kt": "3 000"},
+                {"k": "2\\,000", "p1": "8", "p2": "10", "r": "2\\,376", "f1": "2\\,360", "f2": "2\\,200", "f3": "2\\,160", "kt": "2 000"},
+                {"k": "8\\,000", "p1": "5", "p2": "4", "r": "8\\,736", "f1": "8\\,720", "f2": "8\\,320", "f3": "8\\,400", "kt": "8 000"}
+            ]
         },
         {
             "frage": "Bei einem Zinssatzwechsel ist der Zinssatz der zweiten Phase gesucht. Welcher Rechenweg ist richtig?",
@@ -28,7 +43,20 @@
         {
             "frage": "Ein Kapital wird 2 Jahre mit 2 % und 4 Jahre mit 5 % verzinst. Zwischen welchen Werten liegt der einheitliche Ersatzzinssatz für 6 Jahre?",
             "antworten": ["zwischen 2 % und 5 %, näher an 5 %", "genau bei 3,5 %", "über 5 %", "unter 2 %"],
-            "fehler": ["Die Phasen sind unterschiedlich lang, der Ersatzzinssatz liegt nicht in der Mitte", "Der Ersatzzinssatz kann den höchsten Zinssatz nicht übersteigen", "Der Ersatzzinssatz kann den niedrigsten Zinssatz nicht unterschreiten"]
+            "fehler": ["Die Phasen sind unterschiedlich lang, der Ersatzzinssatz liegt nicht in der Mitte", "Der Ersatzzinssatz kann den höchsten Zinssatz nicht übersteigen", "Der Ersatzzinssatz kann den niedrigsten Zinssatz nicht unterschreiten"],
+            "vorlage": {
+                "frage": "Ein Kapital wird [[n1]] Jahre mit [[p1]] % und [[n2]] Jahre mit [[p2]] % verzinst. Zwischen welchen Werten liegt der einheitliche Ersatzzinssatz für [[n]] Jahre?",
+                "antworten": ["zwischen [[pl]] % und [[ph]] %, näher an [[pn]] %","genau bei [[m]] %","über [[ph]] %","unter [[pl]] %"]
+            },
+            "varianten": [
+                {"n1": "2", "p1": "2", "n2": "4", "p2": "5", "n": "6", "pl": "2", "ph": "5", "pn": "5", "m": "3,5"},
+                {"n1": "3", "p1": "4", "n2": "2", "p2": "2", "n": "5", "pl": "2", "ph": "4", "pn": "4", "m": "3"},
+                {"n1": "2", "p1": "3", "n2": "5", "p2": "6", "n": "7", "pl": "3", "ph": "6", "pn": "6", "m": "4,5"},
+                {"n1": "4", "p1": "1", "n2": "2", "p2": "3", "n": "6", "pl": "1", "ph": "3", "pn": "1", "m": "2"},
+                {"n1": "2", "p1": "6", "n2": "5", "p2": "3", "n": "7", "pl": "3", "ph": "6", "pn": "3", "m": "4,5"},
+                {"n1": "5", "p1": "2", "n2": "3", "p2": "4", "n": "8", "pl": "2", "ph": "4", "pn": "2", "m": "3"},
+                {"n1": "3", "p1": "5", "n2": "6", "p2": "2", "n": "9", "pl": "2", "ph": "5", "pn": "2", "m": "3,5"}
+            ]
         },
         {
             "frage": "Wozu ist beim Zinssatzwechsel ein Zeitstrahl nützlich?",
@@ -48,7 +76,21 @@
         {
             "frage": "Ein Kapital wird zuerst 6 Jahre und danach 4 Jahre mit \\(q_2 = 1{,}025\\) verzinst. Nach den ersten 6 Jahren beträgt es 15 600 €. Welcher Ansatz liefert das Endkapital \\(K_{10}\\)?",
             "antworten": ["\\(K_{10} = 15\\,600 \\cdot 1{,}025^4\\)", "\\(K_{10} = 15\\,600 \\cdot 1{,}025 \\cdot 4\\)", "\\(K_{10} = 15\\,600 + 1{,}025^4\\)", "\\(K_{10} = 15\\,600 \\cdot 1{,}025^{10}\\)"],
-            "fehler": ["Das wäre lineare Verzinsung", "Zinsfaktor wird multipliziert, nicht addiert", "Der zweite Zinsfaktor gilt nur für 4 Jahre"]
+            "fehler": ["Das wäre lineare Verzinsung", "Zinsfaktor wird multipliziert, nicht addiert", "Der zweite Zinsfaktor gilt nur für 4 Jahre"],
+            "vorlage": {
+                "frage": "Ein Kapital wird zuerst [[n1]] Jahre und danach [[n2]] Jahre mit \\(q_2 = [[q]]\\) verzinst. Nach den ersten [[n1]] Jahren beträgt es [[kt]] €. Welcher Ansatz liefert das Endkapital \\(K_{[[n]]}\\)?",
+                "antworten": ["\\(K_{[[n]]} = [[k]] \\cdot [[q]]^[[n2]]\\)","\\(K_{[[n]]} = [[k]] \\cdot [[q]] \\cdot [[n2]]\\)","\\(K_{[[n]]} = [[k]] + [[q]]^[[n2]]\\)","\\(K_{[[n]]} = [[k]] \\cdot [[q]]^{[[n]]}\\)"],
+                "fehler": ["Das wäre lineare Verzinsung","Zinsfaktor wird multipliziert, nicht addiert","Der zweite Zinsfaktor gilt nur für [[n2]] Jahre"]
+            },
+            "rechnung": {"n": "n1+n2"},
+            "varianten": [
+                {"n1": "6", "k": "15\\,600", "n2": "4", "q": "1{,}025", "n": "10", "kt": "15 600"},
+                {"n1": "5", "k": "12\\,400", "n2": "3", "q": "1{,}03", "n": "8", "kt": "12 400"},
+                {"n1": "4", "k": "8\\,250", "n2": "6", "q": "1{,}02", "n": "10", "kt": "8 250"},
+                {"n1": "7", "k": "21\\,300", "n2": "5", "q": "1{,}035", "n": "12", "kt": "21 300"},
+                {"n1": "3", "k": "6\\,800", "n2": "2", "q": "1{,}04", "n": "5", "kt": "6 800"},
+                {"n1": "8", "k": "10\\,900", "n2": "4", "q": "1{,}015", "n": "12", "kt": "10 900"}
+            ]
         }
     ]
 }

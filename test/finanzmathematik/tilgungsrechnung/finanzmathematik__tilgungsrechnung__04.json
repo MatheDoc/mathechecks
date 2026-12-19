@@ -33,7 +33,20 @@
         {
             "frage": "Ein Darlehen von 50 000 € zu 4 % soll mit 2 000 € jährlich getilgt werden. Was ist das Problem?",
             "antworten": ["Die Annuität deckt genau die Zinsen, die Schuld sinkt nie", "Die Annuität ist zu hoch", "Es gibt kein Problem", "Der Zinssatz ist zu niedrig"],
-            "fehler": ["Die Annuität ist zu niedrig", "Die Zinsen im ersten Jahr betragen 2 000 €, es bleibt nichts zur Tilgung", "Der Zinssatz ist nicht das Problem"]
+            "fehler": ["Die Annuität ist zu niedrig", "Die Zinsen im ersten Jahr betragen 2 000 €, es bleibt nichts zur Tilgung", "Der Zinssatz ist nicht das Problem"],
+            "vorlage": {
+                "frage": "Ein Darlehen von [[kt]] € zu [[pt]] % soll mit [[at]] € jährlich getilgt werden. Was ist das Problem?",
+                "antworten": ["Die Annuität deckt genau die Zinsen, die Schuld sinkt nie","Die Annuität ist zu hoch","Es gibt kein Problem","Der Zinssatz ist zu niedrig"],
+                "fehler": ["Die Annuität ist zu niedrig","Die Zinsen im ersten Jahr betragen [[at]] €, es bleibt nichts zur Tilgung","Der Zinssatz ist nicht das Problem"]
+            },
+            "varianten": [
+                {"kt": "50 000", "pt": "4", "at": "2 000"},
+                {"kt": "80 000", "pt": "5", "at": "4 000"},
+                {"kt": "40 000", "pt": "3", "at": "1 200"},
+                {"kt": "120 000", "pt": "2,5", "at": "3 000"},
+                {"kt": "60 000", "pt": "6", "at": "3 600"},
+                {"kt": "200 000", "pt": "3,5", "at": "7 000"}
+            ]
         },
         {
             "frage": "Was ist ein Signalwort für die Annuität im Aufgabentext?",
@@ -41,14 +54,43 @@
             "fehler": ["Das deutet auf RK_k hin", "Das deutet auf n hin", "Das deutet auf p hin"]
         },
         {
-            "frage": "Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \\(n\\)?",
+            "frage": "Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \\(n\\)?",
             "antworten": ["mehr als 10 Jahre", "genau 10 Jahre", "weniger als 10 Jahre", "Das Darlehen wird nie getilgt."],
-            "fehler": ["Zinsen vergessen: 100 000 € geteilt durch 10 000 €", "Die Zinsen verlängern die Laufzeit, statt sie zu verkürzen", "Die Annuität liegt über den Zinsen von 5 000 €, die Schuld sinkt also"]
+            "fehler": ["Zinsen vergessen: 100 000 € geteilt durch 10 000 €", "Die Zinsen verlängern die Laufzeit, statt sie zu verkürzen", "Die Annuität liegt über den Zinsen von 5 000 €, die Schuld sinkt also"],
+            "vorlage": {
+                "frage": "Ein Annuitätendarlehen über [[kt]] € zu [[pt]] % wird mit einer Annuität von [[at]] € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \\(n\\)?",
+                "antworten": ["mehr als [[m]] Jahre","genau [[m]] Jahre","weniger als [[m]] Jahre","Das Darlehen wird nie getilgt."],
+                "fehler": ["Zinsen vergessen: [[kt]] € geteilt durch [[at]] €","Die Zinsen verlängern die Laufzeit, statt sie zu verkürzen","Die Annuität liegt über den Zinsen von [[zt]] €, die Schuld sinkt also"]
+            },
+            "rechnung": {"m": "k/a"},
+            "varianten": [
+                {"k": "100\\,000", "a": "10\\,000", "kt": "100 000", "pt": "5", "at": "10 000", "zt": "5 000", "m": "10"},
+                {"k": "80\\,000", "a": "5\\,000", "kt": "80 000", "pt": "4", "at": "5 000", "zt": "3 200", "m": "16"},
+                {"k": "60\\,000", "a": "6\\,000", "kt": "60 000", "pt": "3", "at": "6 000", "zt": "1 800", "m": "10"},
+                {"k": "150\\,000", "a": "10\\,000", "kt": "150 000", "pt": "4", "at": "10 000", "zt": "6 000", "m": "15"},
+                {"k": "200\\,000", "a": "20\\,000", "kt": "200 000", "pt": "5", "at": "20 000", "zt": "10 000", "m": "10"},
+                {"k": "120\\,000", "a": "8\\,000", "kt": "120 000", "pt": "2,5", "at": "8 000", "zt": "3 000", "m": "15"},
+                {"k": "90\\,000", "a": "9\\,000", "kt": "90 000", "pt": "6", "at": "9 000", "zt": "5 400", "m": "10"}
+            ]
         },
         {
             "frage": "Ein Darlehen über 100 000 € wird mit 15 Annuitäten von je 9 000 € zurückgezahlt. Wie viel Zinsen werden insgesamt gezahlt?",
             "antworten": ["\\(35\\,000\\) €", "\\(135\\,000\\) €", "\\(9\\,000\\) €", "\\(6\\,667\\) €"],
-            "fehler": ["Das ist die Gesamtzahlung, die Darlehenssumme muss abgezogen werden", "Das ist eine einzelne Annuität", "Darlehenssumme durch Laufzeit geteilt, das ist keine Zinsgröße"]
+            "fehler": ["Das ist die Gesamtzahlung, die Darlehenssumme muss abgezogen werden", "Das ist eine einzelne Annuität", "Darlehenssumme durch Laufzeit geteilt, das ist keine Zinsgröße"],
+            "vorlage": {
+                "frage": "Ein Darlehen über [[kt]] € wird mit [[n]] Annuitäten von je [[at]] € zurückgezahlt. Wie viel Zinsen werden insgesamt gezahlt?",
+                "antworten": ["\\([[z]]\\) €","\\([[f1]]\\) €","\\([[a]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"z": "n*a-k", "f1": "n*a", "f3": "round(k/n)"},
+            "varianten": [
+                {"k": "100\\,000", "n": "15", "a": "9\\,000", "kt": "100 000", "at": "9 000", "z": "35\\,000", "f1": "135\\,000", "f3": "6\\,667"},
+                {"k": "80\\,000", "n": "10", "a": "10\\,000", "kt": "80 000", "at": "10 000", "z": "20\\,000", "f1": "100\\,000", "f3": "8\\,000"},
+                {"k": "50\\,000", "n": "8", "a": "7\\,500", "kt": "50 000", "at": "7 500", "z": "10\\,000", "f1": "60\\,000", "f3": "6\\,250"},
+                {"k": "120\\,000", "n": "12", "a": "12\\,500", "kt": "120 000", "at": "12 500", "z": "30\\,000", "f1": "150\\,000", "f3": "10\\,000"},
+                {"k": "60\\,000", "n": "6", "a": "11\\,500", "kt": "60 000", "at": "11 500", "z": "9\\,000", "f1": "69\\,000", "f3": "10\\,000"},
+                {"k": "200\\,000", "n": "20", "a": "14\\,500", "kt": "200 000", "at": "14 500", "z": "90\\,000", "f1": "290\\,000", "f3": "10\\,000"},
+                {"k": "40\\,000", "n": "5", "a": "9\\,000", "kt": "40 000", "at": "9 000", "z": "5\\,000", "f1": "45\\,000", "f3": "8\\,000"}
+            ]
         }
     ]
 }

@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Konzept und Ideensammlung, Stand 2026-12-18, aus einem ersten Gespräch. Gebaut sind zwei Prototypen ohne Anbindung an die Plattform: das Planspiel „Die Bude“ (`docs/prototypen/bude/index.html`) und der Arcade-MVP „Lauf mit Spuren“ (`docs/prototypen/lauf/index.html`). Was unter **Grundsätze** steht, hat der Autor so festgelegt; alles unter **Ideen** und **Offene Fragen** ist Vorschlag.
+Konzept und Ideensammlung, Stand 2026-12-19. Gebaut sind drei Prototypen ohne Anbindung an die Plattform: das Planspiel „Die Bude“ (`docs/prototypen/bude/index.html`) und die Arcade-MVPs „Lauf mit Spuren“ (`docs/prototypen/lauf/index.html`) und „Revier“ (`docs/prototypen/revier/index.html`). Was unter **Grundsätze** steht, hat der Autor so festgelegt; alles unter **Ideen** und **Offene Fragen** ist Vorschlag.
 
 - Lernformate, Player, Meine Checks: `lernformate.md`.
 - Kurzfragen-Pool (gemeinsam mit Karteikarten und Wo stehe ich?): `lernformate.md`, Abschnitt „Karteikarten“.
@@ -28,10 +28,19 @@ Spiele auf dem Niveau der Sekundarstufe II, die es auf klassischen Lernplattform
 | | Planspiele | Arcade und Quiz |
 |---|---|---|
 | Prinzip | Entscheidungen in einem Szenario, die man ausrechnen kann | Kurzfragen in einer Spielhülle |
-| Inhalt | fest an einen Lernbereich gebunden | jede Stoffauswahl (Liste von `check_id`s) |
+| Inhalt | feste Kapitel, jedes mit seinen Checks (siehe „Zuschnitt der Planspiele“) | jede Stoffauswahl (Liste von `check_id`s) |
 | Aufwand | hoch je Spiel (Modell, Balancing) | einmal je Hülle, danach für alle Checks |
 | Voraussetzung | keine | Kurzfragen-Pool |
 | Bildschirm | breit (Laptop, Tablet quer) | je nach Hülle, auch Handy |
+
+## Zuschnitt der Planspiele (Vorschlag)
+
+Bei Planspielen bestimmt das Szenario die Mathematik. Eine allgemeine Regel wie „ein Spiel je Lernbereich“ gibt es deshalb nicht; ein Spiel deckt ab, was sein Szenario trägt, mal einen Lernbereich, mal mehrere. Gemeinsam ist allen die Gliederung:
+
+- **Kapitel als Einheit.** Jedes Planspiel besteht aus Kapiteln (Tag, Quartal, Stufe), und jedes Kapitel nennt die `check_id`s, die es braucht. Bei der Bude: Tage 1 und 2 Zufallsgrößen, Abendshow Binomialverteilung. Die Plattform muss nur diese Liste kennen (Anzeige in der Übersicht, Sperre, Rücksprung ins Training). Kombinationen konfiguriert niemand.
+- **Checks herausnehmen** geht nicht frei wie bei Arcade, weil die Mathematik der Spielzug ist. Zwei gröbere Wege: Kapitel auslassen, deren Checks nicht zur Stoffauswahl gehören; oder einen Rechenschritt vom Spiel übernehmen lassen (an der Bude schon so: $\sigma(X)$ ist freiwillig).
+- **Mehrere Lernbereiche über die Progression.** Spätere Stufen bringen den späteren Lernbereich mit (Schulfest: Zufallsgrößen, Oktoberfest: Binomialverteilung, Las Vegas: Hypothesentest). Wer im Unterricht noch nicht so weit ist, spielt die frühen Stufen vollständig.
+- **Gebietsübergreifend** nicht als ein großes Spiel, sondern als Verbund einzeln spielbarer Planspiele in einer Welt (ein Unternehmen mit Abteilungen: Vertrieb Analysis, Produktion Lineare Algebra, Qualitätssicherung Stochastik, Finanzen Finanzmathematik), dünn gekoppelt über eine gemeinsame Kasse. Entscheidung erst, wenn mehrere Planspiele stehen.
 
 ## Prototyp: Die Bude
 
@@ -64,6 +73,22 @@ Erster Arcade-MVP auf den Testfragen, allein spielbar, hier mit der Binomialvert
 
 Offen am Lauf: mit Lernenden nicht erprobt; Balancing (Lesezeit, Abklingen, Sprinttempo) nur grob gesetzt; lange Antworten sind am Handy eng; der Sprint trägt selbst keine Mathematik; der Link führt bisher nur auf die Trainingsseite des Lernbereichs, nicht zum Check.
 
+## Prototyp: Revier
+
+Zweiter Arcade-MVP auf den Testfragen, als Gegenstück zum Lauf: rundenbasiert, ohne Zeitdruck, mit eigener Wahl des Checks und einer Computergegnerin. Voreingestellt sind Zufallsgrößen und Binomialverteilung (14 Checks, 140 Fragen) als zwei Kontinente einer Karte. Per Doppelklick lauffähig; gespeichert werden der beste Endstand je Stufe und wie oft eine Frage schon gestellt wurde.
+
+- **Karte:** Sechseckfelder, jede Region ist ein Check mit fünf Feldern, jeder Lernbereich ein Kontinent. Das eigene Heimfeld liegt unten in der Mitte, das der Gegenseite oben.
+- **Zug:** Feld an der eigenen Grenze wählen (und damit den Check), Frage beantworten, dann den Einsatz wählen. Danach zieht die Gegenseite.
+- **Einsatz:** Vorposten (Treffer +1, Niete ±0), Lager (+2, −1), Festung (+3, −3). Ein Treffer baut das Feld in dieser Stärke; eine Niete kostet Stärke der eigenen Felder nahe am Ziel. Ein gegnerisches Feld fällt nur, wenn der Einsatz mindestens seine Stärke hat, sonst wird es geschwächt.
+- **Wertung:** Summe der Feldstärken, dazu 3 Punkte je vollständig gehaltener Region. Gespielt werden je nach Kartengröße 8 bis 24 Runden.
+- **Gegenseite mit offenen Regeln:** drei Stufen mit fester Trefferwahrscheinlichkeit und festem Einsatz (40 % und 60 % mit Lager, 75 % mit Festung). Sie würfelt, statt Fragen zu beantworten, vervollständigt eigene Regionen und bricht deine auf.
+- **Die Idee dahinter:** Jeder Einsatz ist eine Zufallsgröße. Mit Trefferwahrscheinlichkeit $p$ bringt der Vorposten im Mittel $p$, das Lager $3p - 1$, die Festung $6p - 3$; das Lager lohnt ab $p > \tfrac12$, die Festung ab $p > \tfrac23$, und wer rät, verliert mit jedem höheren Einsatz. Das Spiel nennt die Schwellen vorher nicht; wer sie ausrechnet und seine Sicherheit ehrlich einschätzt, schneidet besser ab. Die Idee „Sicher oder nicht?“ ist damit hier aufgegangen.
+- **Rückmeldung bei einer Niete:** richtige Antwort und der zum gewählten Distraktor hinterlegte Fehler; das Spiel wartet.
+- **Auswertung:** Kalibrierung je Einsatz (wie oft gesetzt, Trefferquote, Urteil gegen die Schwelle), die drei Erwartungswerte als Geraden mit den eigenen Quoten als Punkten und der Herleitung, „dieselben Antworten, anderer Einsatz“ (was immer Vorposten, immer Lager, immer Festung gebracht hätte), Tabelle je Check mit Link ins Training des schwächsten Checks und der Liste der nie angegriffenen Checks.
+- **Aufbau und Prüfen:** `docs/prototypen/revier/README.md` (Sprungmarken `#test` für den Balancing-Selbsttest, `#auto` für einen automatischen Durchlauf, `#finale`).
+
+Offen am Revier: von Hand und mit Lernenden nicht gespielt; Balancing nur über den Selbsttest gesetzt; braucht Breite (Handy eng); am Anfang kostet ein hoher Einsatz nichts, weil noch keine Felder zu verlieren sind; man kann schwachen Checks ausweichen (die Auswertung nennt sie, das Spiel erzwingt nichts).
+
 ## Ideen
 
 ### Planspiele
@@ -77,7 +102,7 @@ Offen am Lauf: mit Lernenden nicht erprobt; Balancing (Lesezeit, Abklingen, Spri
 
 - **Lauf mit Spuren:** Endlos-Lauf, die Spuren sind die Antworten. Für die Frage bremst das Spiel ab; eine falsche Antwort kostet mehr als eine langsame.
 - **Die Leiter:** Quiz mit steigendem Einsatz und Sicherheitsstufen; Joker sind die Werkzeuge der Plattform (Tipp, Beispiel, Rechner). Kommt ohne Zeitdruck aus, Kandidat für den ersten Arcade-MVP.
-- **Sicher oder nicht?:** Vor der Antwort Punkte auf die eigene Sicherheit setzen; belohnt ehrliche Selbsteinschätzung.
+- **Sicher oder nicht?:** Vor der Antwort Punkte auf die eigene Sicherheit setzen; belohnt ehrliche Selbsteinschätzung. Als Einsatz im Revier umgesetzt.
 - **Rotstift:** Lösungsschritt erscheint, „stimmt“ oder „Fehler“ wischen. Material: Fehlerlösungen der Arbeitsblätter. Das Format fürs Handy.
 - **Aufgabe des Tages:** eine Aufgabe täglich, für alle dieselbe, Ergebnis teilbar.
 - **Klassenquiz an der Tafel:** Stoffauswahl als Link, alle antworten am Handy. Mehrspieler, daher später.
@@ -90,13 +115,13 @@ Offen am Lauf: mit Lernenden nicht erprobt; Balancing (Lesezeit, Abklingen, Spri
 ## Nächste Schritte
 
 1. Testfragen auf Eigenständigkeit durchsehen und nachbessern (Grundlage des Pools, `lernformate.md`).
-2. Erster Arcade-MVP auf den Testfragen: „Lauf mit Spuren“ ist als Prototyp gebaut; als zweite Hülle bietet sich Die Leiter an (ohne Zeitdruck).
+2. Arcade-MVPs auf den Testfragen: „Lauf mit Spuren“ und „Revier“ sind als Prototypen gebaut; als dritte, kleine Hülle bleibt Die Leiter.
 3. Weitere Planspiel-MVPs für andere Lernbereiche (Vorschlag: Zeitraffer, dann Velotec).
 4. Bude mit Lernenden erproben; danach über Ausbau (Optik, Progression, Anschluss an Checks) entscheiden.
 
 ## Offene Fragen
 
 1. Wo die Spiele in der Oberfläche liegen (eigener Bereich, Spalte der Übersicht, Start aus Meine Checks) und ob sie in Quoten, XP oder Gutschriften zählen.
-2. Wie ein Spiel an Checks gebunden wird (Planspiel: feste Liste von Checks; Arcade: Stoffauswahl) und wie der Anschluss in die Module aussieht.
+2. Wie ein Spiel an Checks gebunden wird (Planspiel: Kapitel mit Checkliste, siehe „Zuschnitt der Planspiele“; Arcade: Stoffauswahl) und wie der Anschluss in die Module aussieht.
 3. Gemeinsame Gestaltung des Spielbereichs (eigene Optik, gemeinsame Bausteine für Auswertung und Progression).
 4. Speicherung von Spielständen und Progression (ohne Konto im Browser, mit Konto dauerhaft; vgl. Format-Ereignisse in `lernformate.md`).

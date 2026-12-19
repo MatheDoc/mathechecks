@@ -1340,7 +1340,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\vec{m}=\begin{pmatrix}4\\4\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Rohstoffmengen durch falsche Werte geteilt</p>]]></text>
+        <text><![CDATA[<p>Diagonaleinträge abgezogen statt durch sie geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2081,7 +2081,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(\begin{pmatrix}7&8\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Fertigungskosten der zweiten Stufe nicht addiert</p>]]></text>
+        <text><![CDATA[<p>Kosten \(\vec{k}_E\) der Endprodukte nicht addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2408,7 +2408,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(10\)</p>]]></text>
+      <text><![CDATA[<p>\(6\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Konstantenanteil nicht addiert</p>]]></text>
       </feedback>
@@ -2416,7 +2416,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Parameter und Funktionswert addiert</p>]]></text>
+        <text><![CDATA[<p>Koeffizienten von \(t\) nicht berücksichtigt</p>]]></text>
       </feedback>
     </answer>
   </question>

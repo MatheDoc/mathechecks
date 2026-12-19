@@ -23,7 +23,21 @@
         {
             "frage": "Bei 1 000 € Startkapital, 10 % Zinsen und jährlicher Entnahme von 100 € am Jahresende: Wie entwickelt sich das Kapital?",
             "antworten": ["Es bleibt bei 1 000 €, weil die Entnahme genau den Zinsen entspricht", "Es sinkt jedes Jahr um 100 €", "Es wächst jedes Jahr um 100 €", "Es ist nach 10 Jahren aufgebraucht"],
-            "fehler": ["Die Zinsen gleichen die Entnahme aus", "Entnahme und Zinsen heben sich auf", "Das Kapital bleibt konstant"]
+            "fehler": ["Die Zinsen gleichen die Entnahme aus", "Entnahme und Zinsen heben sich auf", "Das Kapital bleibt konstant"],
+            "vorlage": {
+                "frage": "Bei [[kt]] € Startkapital, [[pt]] % Zinsen und jährlicher Entnahme von [[rt]] € am Jahresende: Wie entwickelt sich das Kapital?",
+                "antworten": ["Es bleibt bei [[kt]] €, weil die Entnahme genau den Zinsen entspricht","Es sinkt jedes Jahr um [[rt]] €","Es wächst jedes Jahr um [[rt]] €","Es ist nach [[m]] Jahren aufgebraucht"]
+            },
+            "rechnung": {"m": "100/p"},
+            "varianten": [
+                {"p": "10", "kt": "1 000", "pt": "10", "rt": "100", "m": "10"},
+                {"p": "4", "kt": "20 000", "pt": "4", "rt": "800", "m": "25"},
+                {"p": "5", "kt": "50 000", "pt": "5", "rt": "2 500", "m": "20"},
+                {"p": "2{,}5", "kt": "8 000", "pt": "2,5", "rt": "200", "m": "40"},
+                {"p": "2", "kt": "30 000", "pt": "2", "rt": "600", "m": "50"},
+                {"p": "5", "kt": "12 000", "pt": "5", "rt": "600", "m": "20"},
+                {"p": "4", "kt": "60 000", "pt": "4", "rt": "2 400", "m": "25"}
+            ]
         },
         {
             "frage": "„Welcher Betrag muss heute zusätzlich angelegt werden, damit mit jährlichen Einzahlungen von 1 500 € nach 10 Jahren 30 000 € erreicht werden?“ Welche Größe ist gesucht?",

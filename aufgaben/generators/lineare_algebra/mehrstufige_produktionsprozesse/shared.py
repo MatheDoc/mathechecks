@@ -228,9 +228,9 @@ def einleitung_text(sz: ProduktionsSzenario, kontext: Kontext, mit_bereich: bool
         f"{kontext.betrieb} stellt die {s3.plural} {aufzaehlung(s3.namen(4))} her. "
         f"Das Lager der {s1.plural} soll vollständig geräumt werden. Dafür ergibt "
         f"sich der mehrdeutige Produktionsvektor "
-        f"\\( \\vec{{m}}(t) = {m_latex} \\){bereich}. "
+        f"\\( \\vec{{m}}(t) = {m_latex} \\){bereich} (Mengen in ME). "
         f"Gegeben sind außerdem der Vektor der variablen Stückkosten "
         f"\\( \\vec{{k}}_v = {kv_latex} \\) "
         f"und der Preisvektor "
-        f"\\( \\vec{{p}} = {p_latex} \\)."
+        f"\\( \\vec{{p}} = {p_latex} \\), jeweils in GE/ME."
     )

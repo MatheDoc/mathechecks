@@ -8,7 +8,21 @@
         {
             "frage": "Ein Angebot lautet: „8 Jahreszahlungen von je 4 500 €, die erste in einem Jahr.“ Wie wird der Barwert berechnet?",
             "antworten": ["Nachschüssiger Rentenbarwert mit \\(r = 4\\,500\\), \\(n = 8\\)", "Vorschüssiger Rentenbarwert mit \\(r = 4\\,500\\), \\(n = 8\\)", "Nachschüssiger Rentenendwert", "\\(8 \\cdot 4\\,500 = 36\\,000\\) €"],
-            "fehler": ["Die erste Zahlung erfolgt am Ende des ersten Jahres, also nachschüssig", "Gesucht ist der Barwert", "Die Summe ignoriert die Zinsen"]
+            "fehler": ["Die erste Zahlung erfolgt am Ende des ersten Jahres, also nachschüssig", "Gesucht ist der Barwert", "Die Summe ignoriert die Zinsen"],
+            "vorlage": {
+                "frage": "Ein Angebot lautet: „[[n]] Jahreszahlungen von je [[rt]] €, die erste in einem Jahr.“ Wie wird der Barwert berechnet?",
+                "antworten": ["Nachschüssiger Rentenbarwert mit \\(r = [[r]]\\), \\(n = [[n]]\\)","Vorschüssiger Rentenbarwert mit \\(r = [[r]]\\), \\(n = [[n]]\\)","Nachschüssiger Rentenendwert","\\([[n]] \\cdot [[r]] = [[s]]\\) €"]
+            },
+            "rechnung": {"s": "n*r"},
+            "varianten": [
+                {"n": "8", "r": "4\\,500", "s": "36\\,000", "rt": "4 500"},
+                {"n": "5", "r": "3\\,000", "s": "15\\,000", "rt": "3 000"},
+                {"n": "10", "r": "2\\,000", "s": "20\\,000", "rt": "2 000"},
+                {"n": "6", "r": "5\\,500", "s": "33\\,000", "rt": "5 500"},
+                {"n": "12", "r": "1\\,500", "s": "18\\,000", "rt": "1 500"},
+                {"n": "4", "r": "7\\,500", "s": "30\\,000", "rt": "7 500"},
+                {"n": "7", "r": "2\\,500", "s": "17\\,500", "rt": "2 500"}
+            ]
         },
         {
             "frage": "Ein Angebot lautet: „6 Jahreszahlungen von je 3 000 €, die erste sofort.“ Welche Formel passt?",
@@ -18,17 +32,56 @@
         {
             "frage": "Eine nachschüssige Rente beginnt erst in 4 Jahren (erste Zahlung am Ende des 4. Jahres). Wie wird der Barwert bestimmt?",
             "antworten": ["Rentenbarwert \\(R_0\\) berechnen und zusätzlich durch \\(q^3\\) teilen", "Rentenbarwert \\(R_0\\) berechnen und zusätzlich durch \\(q^4\\) teilen", "Rentenbarwert \\(R_0\\) berechnen, fertig", "Rentenendwert berechnen"],
-            "fehler": ["\\(R_0\\) bewertet die Rente ein Jahr vor der ersten Zahlung, also zum Zeitpunkt 3", "Die Verschiebung gegenüber dem Normalfall beträgt 3 Jahre", "Die Verschiebung muss berücksichtigt werden"]
+            "fehler": ["\\(R_0\\) bewertet die Rente ein Jahr vor der ersten Zahlung, also zum Zeitpunkt 3", "Die Verschiebung gegenüber dem Normalfall beträgt 3 Jahre", "Die Verschiebung muss berücksichtigt werden"],
+            "vorlage": {
+                "frage": "Eine nachschüssige Rente beginnt erst in [[k]] Jahren (erste Zahlung am Ende des [[k]]. Jahres). Wie wird der Barwert bestimmt?",
+                "antworten": ["Rentenbarwert \\(R_0\\) berechnen und zusätzlich durch \\(q^[[a]]\\) teilen","Rentenbarwert \\(R_0\\) berechnen und zusätzlich durch \\(q^[[k]]\\) teilen","Rentenbarwert \\(R_0\\) berechnen, fertig","Rentenendwert berechnen"],
+                "fehler": ["\\(R_0\\) bewertet die Rente ein Jahr vor der ersten Zahlung, also zum Zeitpunkt [[a]]","Die Verschiebung gegenüber dem Normalfall beträgt [[a]] Jahre","Die Verschiebung muss berücksichtigt werden"]
+            },
+            "rechnung": {"a": "k-1"},
+            "varianten": [
+                {"k": "4", "a": "3"},
+                {"k": "3", "a": "2"},
+                {"k": "5", "a": "4"},
+                {"k": "6", "a": "5"},
+                {"k": "7", "a": "6"},
+                {"k": "8", "a": "7"},
+                {"k": "9", "a": "8"}
+            ]
         },
         {
             "frage": "Der Empfänger vergleicht: A = 30 000 € sofort, B = Rente mit Barwert 31 500 €, C = Einmalzahlung mit Barwert 29 800 €. Welches Angebot wählt er?",
             "antworten": ["B", "A", "C", "Alle gleichwertig"],
-            "fehler": ["B hat einen höheren Barwert", "C hat den niedrigsten Barwert", "Die Barwerte unterscheiden sich"]
+            "fehler": ["B hat einen höheren Barwert", "C hat den niedrigsten Barwert", "Die Barwerte unterscheiden sich"],
+            "vorlage": {
+                "frage": "Der Empfänger vergleicht: A = [[at]] € sofort, B = Rente mit Barwert [[bt]] €, C = Einmalzahlung mit Barwert [[ct]] €. Welches Angebot wählt er?",
+                "antworten": ["B","A","C","Alle gleichwertig"]
+            },
+            "varianten": [
+                {"at": "30 000", "bt": "31 500", "ct": "29 800"},
+                {"at": "25 000", "bt": "26 200", "ct": "24 300"},
+                {"at": "40 000", "bt": "41 800", "ct": "38 900"},
+                {"at": "18 000", "bt": "18 750", "ct": "17 600"},
+                {"at": "50 000", "bt": "52 300", "ct": "48 700"},
+                {"at": "12 000", "bt": "12 450", "ct": "11 800"}
+            ]
         },
         {
             "frage": "Der Zahler vergleicht: A = 30 000 € sofort, B = Rente mit Barwert 31 500 €, C = Einmalzahlung mit Barwert 29 800 €. Welche Variante wählt er?",
             "antworten": ["C", "B", "A", "Alle gleichwertig"],
-            "fehler": ["B ist für den Zahler am teuersten", "A ist teurer als C", "Die Barwerte unterscheiden sich"]
+            "fehler": ["B ist für den Zahler am teuersten", "A ist teurer als C", "Die Barwerte unterscheiden sich"],
+            "vorlage": {
+                "frage": "Der Zahler vergleicht: A = [[at]] € sofort, B = Rente mit Barwert [[bt]] €, C = Einmalzahlung mit Barwert [[ct]] €. Welche Variante wählt er?",
+                "antworten": ["C","B","A","Alle gleichwertig"]
+            },
+            "varianten": [
+                {"at": "30 000", "bt": "31 500", "ct": "29 800"},
+                {"at": "25 000", "bt": "26 200", "ct": "24 300"},
+                {"at": "40 000", "bt": "41 800", "ct": "38 900"},
+                {"at": "18 000", "bt": "18 750", "ct": "17 600"},
+                {"at": "50 000", "bt": "52 300", "ct": "48 700"},
+                {"at": "12 000", "bt": "12 450", "ct": "11 800"}
+            ]
         },
         {
             "frage": "Was ist beim Vergleich von Einmalzahlung und Rente auf jeden Fall gleich zu wählen?",
@@ -38,7 +91,20 @@
         {
             "frage": "Ein Angebot besteht aus 10 000 € sofort und einer nachschüssigen Rente von 5 Raten je 2 000 €. Wie wird der Barwert berechnet?",
             "antworten": ["\\(10\\,000 + R_0\\) der Rente", "\\(\\dfrac{10\\,000 + R_0}{q^5}\\)", "\\(10\\,000 + 5 \\cdot 2\\,000\\)", "\\(R_0\\) der Rente allein"],
-            "fehler": ["Die sofortige Zahlung wird nicht abgezinst", "Die Rente muss abgezinst werden", "Die Einmalzahlung darf nicht fehlen"]
+            "fehler": ["Die sofortige Zahlung wird nicht abgezinst", "Die Rente muss abgezinst werden", "Die Einmalzahlung darf nicht fehlen"],
+            "vorlage": {
+                "frage": "Ein Angebot besteht aus [[at]] € sofort und einer nachschüssigen Rente von [[n]] Raten je [[rt]] €. Wie wird der Barwert berechnet?",
+                "antworten": ["\\([[a]] + R_0\\) der Rente","\\(\\dfrac{[[a]] + R_0}{q^[[n]]}\\)","\\([[a]] + [[n]] \\cdot [[r]]\\)","\\(R_0\\) der Rente allein"]
+            },
+            "varianten": [
+                {"a": "10\\,000", "n": "5", "r": "2\\,000", "at": "10 000", "rt": "2 000"},
+                {"a": "5\\,000", "n": "4", "r": "3\\,000", "at": "5 000", "rt": "3 000"},
+                {"a": "20\\,000", "n": "6", "r": "1\\,500", "at": "20 000", "rt": "1 500"},
+                {"a": "8\\,000", "n": "8", "r": "2\\,500", "at": "8 000", "rt": "2 500"},
+                {"a": "15\\,000", "n": "3", "r": "4\\,000", "at": "15 000", "rt": "4 000"},
+                {"a": "12\\,000", "n": "9", "r": "1\\,000", "at": "12 000", "rt": "1 000"},
+                {"a": "6\\,000", "n": "7", "r": "2\\,000", "at": "6 000", "rt": "2 000"}
+            ]
         },
         {
             "frage": "Warum ist die Summe aller Raten kein geeignetes Vergleichskriterium?",

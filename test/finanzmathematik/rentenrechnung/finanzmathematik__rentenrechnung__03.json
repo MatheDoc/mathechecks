@@ -28,12 +28,40 @@
         {
             "frage": "Jemand zahlt 5 Jahre lang jeweils am Jahresende 1 000 € ein. Wie lange wird die erste Rate verzinst?",
             "antworten": ["4 Jahre", "5 Jahre", "1 Jahr", "gar nicht"],
-            "fehler": ["Bei nachschüssiger Zahlung wird die erste Rate n − 1 Jahre verzinst", "Das gilt für die vorletzte Rate", "Das gilt für die letzte Rate"]
+            "fehler": ["Bei nachschüssiger Zahlung wird die erste Rate n − 1 Jahre verzinst", "Das gilt für die vorletzte Rate", "Das gilt für die letzte Rate"],
+            "vorlage": {
+                "frage": "Jemand zahlt [[n]] Jahre lang jeweils am Jahresende [[rt]] € ein. Wie lange wird die erste Rate verzinst?",
+                "antworten": ["[[m]] Jahre","[[n]] Jahre","1 Jahr","gar nicht"]
+            },
+            "rechnung": {"m": "n-1"},
+            "varianten": [
+                {"n": "5", "rt": "1 000", "m": "4"},
+                {"n": "6", "rt": "1 200", "m": "5"},
+                {"n": "8", "rt": "500", "m": "7"},
+                {"n": "10", "rt": "2 000", "m": "9"},
+                {"n": "4", "rt": "1 500", "m": "3"},
+                {"n": "12", "rt": "800", "m": "11"},
+                {"n": "7", "rt": "2 500", "m": "6"}
+            ]
         },
         {
             "frage": "Jemand zahlt 5 Jahre lang jeweils zu Jahresbeginn 1 000 € ein. Wie lange wird die letzte Rate bis zum Ende des 5. Jahres verzinst?",
             "antworten": ["1 Jahr", "gar nicht", "5 Jahre", "4 Jahre"],
-            "fehler": ["Vorschüssig wird auch die letzte Rate noch ein Jahr verzinst", "Das gilt für die erste Rate", "Das gilt für die zweite Rate"]
+            "fehler": ["Vorschüssig wird auch die letzte Rate noch ein Jahr verzinst", "Das gilt für die erste Rate", "Das gilt für die zweite Rate"],
+            "vorlage": {
+                "frage": "Jemand zahlt [[n]] Jahre lang jeweils zu Jahresbeginn [[rt]] € ein. Wie lange wird die letzte Rate bis zum Ende des [[n]]. Jahres verzinst?",
+                "antworten": ["1 Jahr","gar nicht","[[n]] Jahre","[[m]] Jahre"]
+            },
+            "rechnung": {"m": "n-1"},
+            "varianten": [
+                {"n": "5", "rt": "1 000", "m": "4"},
+                {"n": "6", "rt": "1 200", "m": "5"},
+                {"n": "8", "rt": "500", "m": "7"},
+                {"n": "10", "rt": "2 000", "m": "9"},
+                {"n": "4", "rt": "1 500", "m": "3"},
+                {"n": "12", "rt": "800", "m": "11"},
+                {"n": "7", "rt": "2 500", "m": "6"}
+            ]
         },
         {
             "frage": "„Statt einer Rente von 10 Jahreszahlungen wird ein Einmalbetrag heute angeboten.“ Welcher Wert macht die beiden vergleichbar?",
@@ -46,9 +74,24 @@
             "fehler": ["Diese Fragen sind für die Formelwahl irrelevant", "Ewige Renten werden nicht behandelt", "Zahlungsweise und Bewertungszeitpunkt bestimmen die Formel"]
         },
         {
-            "frage": "Von einem Guthaben über 50 000 € werden jährlich nachschüssig 5 000 € entnommen, der Rest wird mit 3 % verzinst. Ohne zu rechnen: Wie lange reicht das Guthaben?",
+            "frage": "Von einem Guthaben über 50 000 € werden jährlich nachschüssig 5 000 € entnommen, der Rest wird mit 3 % verzinst. Ohne zu rechnen: Wie lange reicht das Guthaben?",
             "antworten": ["mehr als 10 Jahre", "genau 10 Jahre", "weniger als 10 Jahre", "unbegrenzt"],
-            "fehler": ["Zinsen vergessen: 50 000 € geteilt durch 5 000 €", "Die Zinsen verlängern die Entnahmedauer, statt sie zu verkürzen", "Die Zinsen von höchstens 1 500 € decken die Entnahme nicht"]
+            "fehler": ["Zinsen vergessen: 50 000 € geteilt durch 5 000 €", "Die Zinsen verlängern die Entnahmedauer, statt sie zu verkürzen", "Die Zinsen von höchstens 1 500 € decken die Entnahme nicht"],
+            "vorlage": {
+                "frage": "Von einem Guthaben über [[kt]] € werden jährlich nachschüssig [[rt]] € entnommen, der Rest wird mit [[pt]] % verzinst. Ohne zu rechnen: Wie lange reicht das Guthaben?",
+                "antworten": ["mehr als [[m]] Jahre","genau [[m]] Jahre","weniger als [[m]] Jahre","unbegrenzt"],
+                "fehler": ["Zinsen vergessen: [[kt]] € geteilt durch [[rt]] €","Die Zinsen verlängern die Entnahmedauer, statt sie zu verkürzen","Die Zinsen von höchstens [[zt]] € decken die Entnahme nicht"]
+            },
+            "rechnung": {"m": "k/r"},
+            "varianten": [
+                {"k": "50\\,000", "r": "5\\,000", "kt": "50 000", "rt": "5 000", "pt": "3", "zt": "1 500", "m": "10"},
+                {"k": "60\\,000", "r": "6\\,000", "kt": "60 000", "rt": "6 000", "pt": "2", "zt": "1 200", "m": "10"},
+                {"k": "40\\,000", "r": "5\\,000", "kt": "40 000", "rt": "5 000", "pt": "4", "zt": "1 600", "m": "8"},
+                {"k": "80\\,000", "r": "10\\,000", "kt": "80 000", "rt": "10 000", "pt": "2,5", "zt": "2 000", "m": "8"},
+                {"k": "36\\,000", "r": "4\\,000", "kt": "36 000", "rt": "4 000", "pt": "3", "zt": "1 080", "m": "9"},
+                {"k": "90\\,000", "r": "7\\,500", "kt": "90 000", "rt": "7 500", "pt": "4", "zt": "3 600", "m": "12"},
+                {"k": "24\\,000", "r": "3\\,000", "kt": "24 000", "rt": "3 000", "pt": "2", "zt": "480", "m": "8"}
+            ]
         }
     ]
 }

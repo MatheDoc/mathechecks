@@ -109,6 +109,7 @@ Der Titel steht in der Quelldatei, weil `Schlagwort` für Dateinamen und Videoti
 ### Erarbeitungsaufgabe (6a)
 
 - Optional, direkt nach dem Infotext und vor dem Musterbeispiel: eine Aufgabe, mit der ein Zusammenhang erarbeitet wird (Herleitung, Muster entdecken), z. B. die Druckvariante eines Widgets, dessen Arbeitsauftrag eine Herleitung ist (Zinseszins: Kapital Jahr für Jahr → $K_n=K_0\cdot q^n$).
+- Eher weglassen, wenn die Formel im Alltag nur eingesetzt wird und die Aufgabe sie bloß an einem Zahlenbeispiel bestätigt (Rückmeldung 2026-12-19, Tilgungsrechnung 03: Restschuldformel für $k=2$ gegen den Tilgungsplan nachgerechnet, gestrichen). Die Zeit gehört dem Üben.
 
 ### Überblick (6b)
 
@@ -229,6 +230,7 @@ Vom Fachautor entschieden. Die unabhängige Prüfung meldet diese Punkte nicht, 
 - **Trainingspool LGS mit Parameter:** immer $x_3=t$ ist eintönig, bleibt aber so (2026-12-17).
 - **Finanzmathematik:** $q=1+\frac{p}{100}$ gilt als bekannt; Generator-Einleitungen und Aufgaben müssen es nicht eigens erklären (2026-12-17).
 - **Baumdiagramme in Trainingsaufgaben:** Die eigene Lösung nennt die Stellen mit Kreisziffern ①–⑩, auch wenn der Aufgabenbaum nur leere Kästchen zeigt (2026-12-18). Antwortlabels A)–D) im Abschlusscheck neben Ereignissen $A$, $B$ bleiben vorerst (2026-12-18). Der Generator-Hinweis „(auf 4 NKS gerundet)“ ist systemweit offen, nicht je Blatt melden.
+- **Trainingspool Lagerräumung (mehrstufige Produktionsprozesse):** Der Bereich beginnt immer bei $t=0$, weil die vierte Komponente $t$ selbst ist; bleibt so. Der mehrzeilige Produktionsvektor steht in Trainingsaufgaben als Spaltenvektor im Fließtext, auch wenn er die Zeile aufreißt; keine Zeilenschreibweise mit Transponiert-Zeichen (2026-12-19).
 - **Trainingspool Tilgungsplan aufstellen:** immer die ersten beiden Zeilen bei gegebener Annuität; so gewollt für den ersten Check des Lernbereichs (2026-12-19).
 - **Sternchenaufgabe:** darf etwas über den Stoff des Checks hinausgehen (z. B. ewige Rente als Grenzfall), solange sie für sich lösbar ist (2026-12-17).
 

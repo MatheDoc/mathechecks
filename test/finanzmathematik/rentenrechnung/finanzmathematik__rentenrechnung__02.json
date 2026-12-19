@@ -23,12 +23,40 @@
         {
             "frage": "\\(r = 1\\,000\\) €, \\(q = 1{,}1\\), \\(n = 1\\), nachschüssig. Wie groß ist \\(R_0\\)?",
             "antworten": ["etwa \\(909{,}09\\) €", "\\(1\\,000\\) €", "\\(1\\,100\\) €", "\\(100\\) €"],
-            "fehler": ["Die Rate muss um ein Jahr abgezinst werden", "Das wäre aufgezinst", "Das sind nur die Zinsen"]
+            "fehler": ["Die Rate muss um ein Jahr abgezinst werden", "Das wäre aufgezinst", "Das sind nur die Zinsen"],
+            "vorlage": {
+                "frage": "\\(r = [[r]]\\) €, \\(q = [[q]]\\), \\(n = 1\\), nachschüssig. Wie groß ist \\(R_0\\)?",
+                "antworten": ["etwa \\([[b]]\\) €","\\([[r]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"b": "round(r/q,2)", "f2": "r*q", "f3": "r*(q-1)"},
+            "varianten": [
+                {"r": "1\\,000", "q": "1{,}1", "b": "909{,}09", "f2": "1\\,100", "f3": "100"},
+                {"r": "2\\,000", "q": "1{,}05", "b": "1\\,904{,}76", "f2": "2\\,100", "f3": "100"},
+                {"r": "500", "q": "1{,}04", "b": "480{,}77", "f2": "520", "f3": "20"},
+                {"r": "3\\,000", "q": "1{,}06", "b": "2\\,830{,}19", "f2": "3\\,180", "f3": "180"},
+                {"r": "1\\,500", "q": "1{,}08", "b": "1\\,388{,}89", "f2": "1\\,620", "f3": "120"},
+                {"r": "4\\,000", "q": "1{,}03", "b": "3\\,883{,}50", "f2": "4\\,120", "f3": "120"},
+                {"r": "2\\,500", "q": "1{,}07", "b": "2\\,336{,}45", "f2": "2\\,675", "f3": "175"}
+            ]
         },
         {
             "frage": "\\(r = 1\\,000\\) €, \\(q = 1{,}1\\), \\(n = 1\\), vorschüssig. Wie groß ist \\(\\overline{R}_0\\)?",
             "antworten": ["\\(1\\,000\\) €", "etwa \\(909{,}09\\) €", "\\(1\\,100\\) €", "\\(0\\) €"],
-            "fehler": ["Die vorschüssige Rate wird sofort gezahlt und nicht abgezinst", "Aufzinsen ist hier falsch", "Die Rate hat ihren vollen Wert"]
+            "fehler": ["Die vorschüssige Rate wird sofort gezahlt und nicht abgezinst", "Aufzinsen ist hier falsch", "Die Rate hat ihren vollen Wert"],
+            "vorlage": {
+                "frage": "\\(r = [[r]]\\) €, \\(q = [[q]]\\), \\(n = 1\\), vorschüssig. Wie groß ist \\(\\overline{R}_0\\)?",
+                "antworten": ["\\([[r]]\\) €","etwa \\([[b]]\\) €","\\([[f2]]\\) €","\\(0\\) €"]
+            },
+            "rechnung": {"b": "round(r/q,2)", "f2": "r*q"},
+            "varianten": [
+                {"r": "1\\,000", "q": "1{,}1", "b": "909{,}09", "f2": "1\\,100"},
+                {"r": "2\\,000", "q": "1{,}05", "b": "1\\,904{,}76", "f2": "2\\,100"},
+                {"r": "500", "q": "1{,}04", "b": "480{,}77", "f2": "520"},
+                {"r": "3\\,000", "q": "1{,}06", "b": "2\\,830{,}19", "f2": "3\\,180"},
+                {"r": "1\\,500", "q": "1{,}08", "b": "1\\,388{,}89", "f2": "1\\,620"},
+                {"r": "4\\,000", "q": "1{,}03", "b": "3\\,883{,}50", "f2": "4\\,120"},
+                {"r": "2\\,500", "q": "1{,}07", "b": "2\\,336{,}45", "f2": "2\\,675"}
+            ]
         },
         {
             "frage": "Der nachschüssige Rentenbarwert ist gegeben, gesucht ist \\(r\\). Welcher Schritt ist richtig?",
@@ -43,7 +71,22 @@
         {
             "frage": "Eine Rente mit \\(r = 5\\,000\\) € soll aus \\(R_0 = 40\\,000\\) € bei 2,5 % gezahlt werden. Was ist über \\(n\\) sicher?",
             "antworten": ["\\(n\\) ist größer als 8", "\\(n\\) ist genau 8", "\\(n\\) ist kleiner als 8", "\\(n\\) ist unendlich"],
-            "fehler": ["Ohne Zinsen wären es genau 8 Raten; die Zinsen verlängern die Dauer", "Die Zinsen ermöglichen mehr als 8 Raten", "Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht"]
+            "fehler": ["Ohne Zinsen wären es genau 8 Raten; die Zinsen verlängern die Dauer", "Die Zinsen ermöglichen mehr als 8 Raten", "Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht"],
+            "vorlage": {
+                "frage": "Eine Rente mit \\(r = [[r]]\\) € soll aus \\(R_0 = [[k]]\\) € bei [[pt]] % gezahlt werden. Was ist über \\(n\\) sicher?",
+                "antworten": ["\\(n\\) ist größer als [[m]]","\\(n\\) ist genau [[m]]","\\(n\\) ist kleiner als [[m]]","\\(n\\) ist unendlich"],
+                "fehler": ["Ohne Zinsen wären es genau [[m]] Raten; die Zinsen verlängern die Dauer","Die Zinsen ermöglichen mehr als [[m]] Raten","Die Rate übersteigt die Zinsen deutlich, das Kapital wird aufgebraucht"]
+            },
+            "rechnung": {"m": "k/r"},
+            "varianten": [
+                {"r": "5\\,000", "k": "40\\,000", "pt": "2,5", "m": "8"},
+                {"r": "4\\,000", "k": "36\\,000", "pt": "3", "m": "9"},
+                {"r": "2\\,000", "k": "30\\,000", "pt": "2", "m": "15"},
+                {"r": "6\\,000", "k": "48\\,000", "pt": "4", "m": "8"},
+                {"r": "3\\,000", "k": "45\\,000", "pt": "1,5", "m": "15"},
+                {"r": "10\\,000", "k": "120\\,000", "pt": "3,5", "m": "12"},
+                {"r": "2\\,500", "k": "25\\,000", "pt": "2", "m": "10"}
+            ]
         },
         {
             "frage": "Was passiert mit \\(R_0\\), wenn der Zinssatz steigt (bei gleichem \\(r\\) und \\(n\\))?",

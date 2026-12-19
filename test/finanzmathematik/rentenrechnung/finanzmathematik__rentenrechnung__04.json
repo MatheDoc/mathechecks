@@ -18,12 +18,41 @@
         {
             "frage": "\\(K_0 = 1\\,000\\) €, \\(r = 100\\) € nachschüssig, \\(q = 1{,}1\\), \\(n = 1\\), Kapitalaufbau. Wie groß ist \\(E_1\\)?",
             "antworten": ["\\(1\\,200\\) €", "\\(1\\,210\\) €", "\\(1\\,100\\) €", "\\(1\\,110\\) €"],
-            "fehler": ["Die nachschüssige Rate wird im ersten Jahr nicht verzinst", "Die Rate wurde vergessen", "Rate und Zinsen falsch kombiniert"]
+            "fehler": ["Die nachschüssige Rate wird im ersten Jahr nicht verzinst", "Die Rate wurde vergessen", "Rate und Zinsen falsch kombiniert"],
+            "vorlage": {
+                "frage": "\\(K_0 = [[k]]\\) €, \\(r = [[r]]\\) € nachschüssig, \\(q = [[q]]\\), \\(n = 1\\), Kapitalaufbau. Wie groß ist \\(E_1\\)?",
+                "antworten": ["\\([[e]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"e": "k*q+r", "f1": "(k+r)*q", "f2": "k*q", "f3": "k+r*q"},
+            "varianten": [
+                {"k": "1\\,000", "r": "100", "q": "1{,}1", "e": "1\\,200", "f1": "1\\,210", "f2": "1\\,100", "f3": "1\\,110"},
+                {"k": "2\\,000", "r": "300", "q": "1{,}05", "e": "2\\,400", "f1": "2\\,415", "f2": "2\\,100", "f3": "2\\,315"},
+                {"k": "5\\,000", "r": "400", "q": "1{,}04", "e": "5\\,600", "f1": "5\\,616", "f2": "5\\,200", "f3": "5\\,416"},
+                {"k": "3\\,000", "r": "500", "q": "1{,}1", "e": "3\\,800", "f1": "3\\,850", "f2": "3\\,300", "f3": "3\\,550"},
+                {"k": "4\\,000", "r": "200", "q": "1{,}05", "e": "4\\,400", "f1": "4\\,410", "f2": "4\\,200", "f3": "4\\,210"},
+                {"k": "1\\,500", "r": "200", "q": "1{,}2", "e": "2\\,000", "f1": "2\\,040", "f2": "1\\,800", "f3": "1\\,740"},
+                {"k": "8\\,000", "r": "600", "q": "1{,}03", "e": "8\\,840", "f1": "8\\,858", "f2": "8\\,240", "f3": "8\\,618"}
+            ]
         },
         {
             "frage": "\\(K_0 = 1\\,000\\) €, \\(r = 100\\) € nachschüssig, \\(q = 1{,}1\\), \\(n = 1\\), Kapitalabbau. Wie groß ist \\(E_1\\)?",
             "antworten": ["\\(1\\,000\\) €", "\\(900\\) €", "\\(1\\,100\\) €", "\\(990\\) €"],
-            "fehler": ["Das Startkapital muss zuerst aufgezinst werden: 1 100 − 100", "Die Entnahme wurde vergessen", "Die nachschüssige Entnahme wurde wie eine vorschüssige mitverzinst: 1 100 − 110"]
+            "fehler": ["Das Startkapital muss zuerst aufgezinst werden: 1 100 − 100", "Die Entnahme wurde vergessen", "Die nachschüssige Entnahme wurde wie eine vorschüssige mitverzinst: 1 100 − 110"],
+            "vorlage": {
+                "frage": "\\(K_0 = [[k]]\\) €, \\(r = [[r]]\\) € nachschüssig, \\(q = [[q]]\\), \\(n = 1\\), Kapitalabbau. Wie groß ist \\(E_1\\)?",
+                "antworten": ["\\([[e]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"],
+                "fehler": ["Das Startkapital muss zuerst aufgezinst werden: [[at]] − [[rt]]","Die Entnahme wurde vergessen","Die nachschüssige Entnahme wurde wie eine vorschüssige mitverzinst: [[at]] − [[rqt]]"]
+            },
+            "rechnung": {"e": "k*q-r", "f1": "k-r", "f2": "k*q", "f3": "k*q-r*q"},
+            "varianten": [
+                {"k": "1\\,000", "r": "100", "q": "1{,}1", "e": "1\\,000", "f1": "900", "f2": "1\\,100", "f3": "990", "at": "1 100", "rt": "100", "rqt": "110"},
+                {"k": "2\\,000", "r": "300", "q": "1{,}05", "e": "1\\,800", "f1": "1\\,700", "f2": "2\\,100", "f3": "1\\,785", "at": "2 100", "rt": "300", "rqt": "315"},
+                {"k": "5\\,000", "r": "400", "q": "1{,}04", "e": "4\\,800", "f1": "4\\,600", "f2": "5\\,200", "f3": "4\\,784", "at": "5 200", "rt": "400", "rqt": "416"},
+                {"k": "3\\,000", "r": "500", "q": "1{,}1", "e": "2\\,800", "f1": "2\\,500", "f2": "3\\,300", "f3": "2\\,750", "at": "3 300", "rt": "500", "rqt": "550"},
+                {"k": "4\\,000", "r": "200", "q": "1{,}05", "e": "4\\,000", "f1": "3\\,800", "f2": "4\\,200", "f3": "3\\,990", "at": "4 200", "rt": "200", "rqt": "210"},
+                {"k": "1\\,500", "r": "200", "q": "1{,}2", "e": "1\\,600", "f1": "1\\,300", "f2": "1\\,800", "f3": "1\\,560", "at": "1 800", "rt": "200", "rqt": "240"},
+                {"k": "8\\,000", "r": "600", "q": "1{,}03", "e": "7\\,640", "f1": "7\\,400", "f2": "8\\,240", "f3": "7\\,622", "at": "8 240", "rt": "600", "rqt": "618"}
+            ]
         },
         {
             "frage": "Endkapital \\(E_n\\) und Rate \\(r\\) sind gegeben, das Startkapital \\(K_0\\) ist gesucht (Kapitalaufbau). Welche Umformung ist richtig?",

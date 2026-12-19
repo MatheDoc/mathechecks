@@ -7,18 +7,60 @@
         },
         {
             "frage": "Restschuld zu Jahresbeginn 20 000 €, Zinsen 900 €. Wie hoch ist der Zinssatz?",
-            "antworten": ["\\(4{,}5\\,\\%\\)", "\\(9\\,\\%\\)", "\\(0{,}45\\,\\%\\)", "\\(45\\,\\%\\)"],
-            "fehler": ["900 / 20 000 = 0,045", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
+            "antworten": ["\\(4{,}5\\,\\%\\)", "\\(0{,}045\\,\\%\\)", "\\(0{,}45\\,\\%\\)", "\\(45\\,\\%\\)"],
+            "fehler": ["Nicht mit 100 multipliziert", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"],
+            "vorlage": {
+                "frage": "Restschuld zu Jahresbeginn [[kt]] €, Zinsen [[zt]] €. Wie hoch ist der Zinssatz?",
+                "antworten": ["\\([[p]]\\,\\%\\)","\\([[f1]]\\,\\%\\)","\\([[f2]]\\,\\%\\)","\\([[f3]]\\,\\%\\)"]
+            },
+            "rechnung": {"p": "z/k*100", "f1": "z/k", "f2": "z/k*10", "f3": "z/k*1000"},
+            "varianten": [
+                {"k": "20\\,000", "z": "900", "kt": "20 000", "zt": "900", "p": "4{,}5", "f1": "0{,}045", "f2": "0{,}45", "f3": "45"},
+                {"k": "30\\,000", "z": "1\\,200", "kt": "30 000", "zt": "1 200", "p": "4", "f1": "0{,}04", "f2": "0{,}4", "f3": "40"},
+                {"k": "50\\,000", "z": "1\\,750", "kt": "50 000", "zt": "1 750", "p": "3{,}5", "f1": "0{,}035", "f2": "0{,}35", "f3": "35"},
+                {"k": "40\\,000", "z": "2\\,200", "kt": "40 000", "zt": "2 200", "p": "5{,}5", "f1": "0{,}055", "f2": "0{,}55", "f3": "55"},
+                {"k": "80\\,000", "z": "2\\,000", "kt": "80 000", "zt": "2 000", "p": "2{,}5", "f1": "0{,}025", "f2": "0{,}25", "f3": "25"},
+                {"k": "25\\,000", "z": "1\\,500", "kt": "25 000", "zt": "1 500", "p": "6", "f1": "0{,}06", "f2": "0{,}6", "f3": "60"},
+                {"k": "60\\,000", "z": "2\\,700", "kt": "60 000", "zt": "2 700", "p": "4{,}5", "f1": "0{,}045", "f2": "0{,}45", "f3": "45"}
+            ]
         },
         {
             "frage": "In einer Zeile eines Tilgungsplans stehen Zinsen von 750 € und eine Tilgung von 4 250 €. Wie hoch ist die Annuität?",
             "antworten": ["\\(5\\,000\\) €", "\\(3\\,500\\) €", "\\(4\\,250\\) €", "\\(750\\) €"],
-            "fehler": ["Zinsen und Tilgung werden addiert, nicht subtrahiert", "Das ist nur die Tilgung", "Das sind nur die Zinsen"]
+            "fehler": ["Zinsen und Tilgung werden addiert, nicht subtrahiert", "Das ist nur die Tilgung", "Das sind nur die Zinsen"],
+            "vorlage": {
+                "frage": "In einer Zeile eines Tilgungsplans stehen Zinsen von [[zt]] € und eine Tilgung von [[tt]] €. Wie hoch ist die Annuität?",
+                "antworten": ["\\([[a]]\\) €","\\([[f1]]\\) €","\\([[t]]\\) €","\\([[z]]\\) €"]
+            },
+            "rechnung": {"a": "z+t", "f1": "t-z"},
+            "varianten": [
+                {"z": "750", "t": "4\\,250", "zt": "750", "tt": "4 250", "a": "5\\,000", "f1": "3\\,500"},
+                {"z": "1\\,200", "t": "3\\,800", "zt": "1 200", "tt": "3 800", "a": "5\\,000", "f1": "2\\,600"},
+                {"z": "900", "t": "5\\,100", "zt": "900", "tt": "5 100", "a": "6\\,000", "f1": "4\\,200"},
+                {"z": "2\\,400", "t": "4\\,600", "zt": "2 400", "tt": "4 600", "a": "7\\,000", "f1": "2\\,200"},
+                {"z": "600", "t": "2\\,900", "zt": "600", "tt": "2 900", "a": "3\\,500", "f1": "2\\,300"},
+                {"z": "1\\,500", "t": "6\\,500", "zt": "1 500", "tt": "6 500", "a": "8\\,000", "f1": "5\\,000"},
+                {"z": "3\\,000", "t": "5\\,000", "zt": "3 000", "tt": "5 000", "a": "8\\,000", "f1": "2\\,000"}
+            ]
         },
         {
             "frage": "Restschuld am Jahresende 30 000 € und Tilgung 5 000 € sind bekannt. Wie hoch war die Restschuld zu Jahresbeginn?",
             "antworten": ["\\(35\\,000\\) €", "\\(25\\,000\\) €", "\\(30\\,000\\) €", "\\(5\\,000\\) €"],
-            "fehler": ["Rückwärts wird die Tilgung addiert", "Die Tilgung hat die Schuld bereits verringert", "Das ist die Tilgung"]
+            "fehler": ["Rückwärts wird die Tilgung addiert", "Die Tilgung hat die Schuld bereits verringert", "Das ist die Tilgung"],
+            "vorlage": {
+                "frage": "Restschuld am Jahresende [[rt]] € und Tilgung [[tt]] € sind bekannt. Wie hoch war die Restschuld zu Jahresbeginn?",
+                "antworten": ["\\([[a]]\\) €","\\([[f1]]\\) €","\\([[r]]\\) €","\\([[t]]\\) €"]
+            },
+            "rechnung": {"a": "r+t", "f1": "r-t"},
+            "varianten": [
+                {"r": "30\\,000", "t": "5\\,000", "rt": "30 000", "tt": "5 000", "a": "35\\,000", "f1": "25\\,000"},
+                {"r": "45\\,000", "t": "6\\,000", "rt": "45 000", "tt": "6 000", "a": "51\\,000", "f1": "39\\,000"},
+                {"r": "18\\,000", "t": "3\\,500", "rt": "18 000", "tt": "3 500", "a": "21\\,500", "f1": "14\\,500"},
+                {"r": "72\\,000", "t": "8\\,000", "rt": "72 000", "tt": "8 000", "a": "80\\,000", "f1": "64\\,000"},
+                {"r": "24\\,000", "t": "4\\,500", "rt": "24 000", "tt": "4 500", "a": "28\\,500", "f1": "19\\,500"},
+                {"r": "56\\,000", "t": "7\\,000", "rt": "56 000", "tt": "7 000", "a": "63\\,000", "f1": "49\\,000"},
+                {"r": "12\\,000", "t": "2\\,500", "rt": "12 000", "tt": "2 500", "a": "14\\,500", "f1": "9\\,500"}
+            ]
         },
         {
             "frage": "Bekannt sind Annuität \\(A\\), Zinssatz und die Restschuld am Jahresende \\(RK_k\\). Wie erhält man die Restschuld am Jahresanfang \\(RK_{k-1}\\)?",
@@ -42,8 +84,22 @@
         },
         {
             "frage": "Zinsen 600 €, Zinssatz 3 %. Wie hoch war die Restschuld zu Jahresbeginn?",
-            "antworten": ["\\(20\\,000\\) €", "\\(18\\,000\\) €", "\\(2\\,000\\) €", "\\(200\\,000\\) €"],
-            "fehler": ["600 / 0,03 = 20 000", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
+            "antworten": ["\\(20\\,000\\) €", "\\(1\\,800\\) €", "\\(2\\,000\\) €", "\\(200\\,000\\) €"],
+            "fehler": ["Zinsen mit dem Zinssatz multipliziert statt durch ihn geteilt", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"],
+            "vorlage": {
+                "frage": "Zinsen [[zt]] €, Zinssatz [[pt]] %. Wie hoch war die Restschuld zu Jahresbeginn?",
+                "antworten": ["\\([[k]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"k": "z/p*100", "f1": "z*p", "f2": "z/p*10", "f3": "z/p*1000"},
+            "varianten": [
+                {"z": "600", "p": "3", "zt": "600", "pt": "3", "k": "20\\,000", "f1": "1\\,800", "f2": "2\\,000", "f3": "200\\,000"},
+                {"z": "1\\,200", "p": "4", "zt": "1 200", "pt": "4", "k": "30\\,000", "f1": "4\\,800", "f2": "3\\,000", "f3": "300\\,000"},
+                {"z": "750", "p": "2{,}5", "zt": "750", "pt": "2,5", "k": "30\\,000", "f1": "1\\,875", "f2": "3\\,000", "f3": "300\\,000"},
+                {"z": "2\\,000", "p": "5", "zt": "2 000", "pt": "5", "k": "40\\,000", "f1": "10\\,000", "f2": "4\\,000", "f3": "400\\,000"},
+                {"z": "1\\,500", "p": "6", "zt": "1 500", "pt": "6", "k": "25\\,000", "f1": "9\\,000", "f2": "2\\,500", "f3": "250\\,000"},
+                {"z": "840", "p": "3{,}5", "zt": "840", "pt": "3,5", "k": "24\\,000", "f1": "2\\,940", "f2": "2\\,400", "f3": "240\\,000"},
+                {"z": "2\\,700", "p": "4{,}5", "zt": "2 700", "pt": "4,5", "k": "60\\,000", "f1": "12\\,150", "f2": "6\\,000", "f3": "600\\,000"}
+            ]
         },
         {
             "frage": "Beim Rückwärtsrechnen in einem Tilgungsplan weicht das Ergebnis um einen Cent vom Originalplan ab. Woran liegt das?",

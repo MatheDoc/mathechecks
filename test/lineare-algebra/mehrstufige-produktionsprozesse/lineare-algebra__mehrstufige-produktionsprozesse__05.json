@@ -3,27 +3,96 @@
         {
             "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}t\\\\6-t\\end{pmatrix}\\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?",
             "antworten": ["\\(0\\le t\\le6\\)", "\\(t\\ge6\\)", "\\(t\\le0\\)", "\\(-6\\le t\\le0\\)"],
-            "fehler": ["Nur die zweite Nichtnegativitätsbedingung mit falscher Ungleichungsrichtung verwendet", "Nur die erste Bedingung mit falscher Richtung verwendet", "Vorzeichen beider Grenzen vertauscht"]
+            "fehler": ["Nur die zweite Nichtnegativitätsbedingung mit falscher Ungleichungsrichtung verwendet", "Nur die erste Bedingung mit falscher Richtung verwendet", "Vorzeichen beider Grenzen vertauscht"],
+            "vorlage": {
+                "frage": "Für den Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}t\\\\[[c]]-t\\end{pmatrix}\\) müssen alle Mengen nichtnegativ sein. Welcher Bereich ist zulässig?",
+                "antworten": ["\\(0\\le t\\le[[c]]\\)","\\(t\\ge[[c]]\\)","\\(t\\le0\\)","\\([[nc]]\\le t\\le0\\)"]
+            },
+            "rechnung": {"nc": "-c"},
+            "varianten": [
+                {"c": "6", "nc": "-6"},
+                {"c": "8", "nc": "-8"},
+                {"c": "5", "nc": "-5"},
+                {"c": "10", "nc": "-10"},
+                {"c": "12", "nc": "-12"},
+                {"c": "9", "nc": "-9"},
+                {"c": "4", "nc": "-4"}
+            ]
         },
         {
             "frage": "Aus \\(2t-4\\ge0\\) und \\(10-t\\ge0\\) folgt welcher zulässige Bereich?",
             "antworten": ["\\(2\\le t\\le10\\)", "\\(-2\\le t\\le10\\)", "\\(t\\ge10\\)", "\\(0\\le t\\le8\\)"],
-            "fehler": ["Untere Grenze mit falschem Vorzeichen berechnet", "Ungleichungsrichtung der zweiten Bedingung vertauscht", "Konstanten ohne Lösen der Ungleichungen kombiniert"]
+            "fehler": ["Untere Grenze mit falschem Vorzeichen berechnet", "Ungleichungsrichtung der zweiten Bedingung vertauscht", "Konstanten ohne Lösen der Ungleichungen kombiniert"],
+            "vorlage": {
+                "frage": "Aus \\([[k]]t-[[ku]]\\ge0\\) und \\([[o]]-t\\ge0\\) folgt welcher zulässige Bereich?",
+                "antworten": ["\\([[u]]\\le t\\le[[o]]\\)","\\([[nu]]\\le t\\le[[o]]\\)","\\(t\\ge[[o]]\\)","\\(0\\le t\\le[[d]]\\)"]
+            },
+            "rechnung": {"ku": "k*u", "nu": "-u", "d": "o-u"},
+            "varianten": [
+                {"k": "2", "u": "2", "o": "10", "ku": "4", "nu": "-2", "d": "8"},
+                {"k": "3", "u": "1", "o": "8", "ku": "3", "nu": "-1", "d": "7"},
+                {"k": "2", "u": "3", "o": "9", "ku": "6", "nu": "-3", "d": "6"},
+                {"k": "4", "u": "2", "o": "12", "ku": "8", "nu": "-2", "d": "10"},
+                {"k": "5", "u": "1", "o": "7", "ku": "5", "nu": "-1", "d": "6"},
+                {"k": "3", "u": "2", "o": "10", "ku": "6", "nu": "-2", "d": "8"},
+                {"k": "2", "u": "4", "o": "11", "ku": "8", "nu": "-4", "d": "7"}
+            ]
         },
         {
             "frage": "Die Zielgröße lautet \\(Z(t)=12+3t\\) für \\(0\\le t\\le4\\). Wo liegt das Maximum?",
             "antworten": ["Bei \\(t=4\\)", "Bei \\(t=0\\)", "Bei \\(t=3\\)", "Bei jedem \\(t\\)"],
-            "fehler": ["Falschen Randpunkt für eine steigende Funktion gewählt", "Steigung mit optimalem Parameter verwechselt", "Positive Steigung als konstante Funktion gedeutet"]
+            "fehler": ["Falschen Randpunkt für eine steigende Funktion gewählt", "Steigung mit optimalem Parameter verwechselt", "Positive Steigung als konstante Funktion gedeutet"],
+            "vorlage": {
+                "frage": "Die Zielgröße lautet \\(Z(t)=[[c]]+[[m]]t\\) für \\(0\\le t\\le[[b]]\\). Wo liegt das Maximum?",
+                "antworten": ["Bei \\(t=[[b]]\\)","Bei \\(t=0\\)","Bei \\(t=[[m]]\\)","Bei jedem \\(t\\)"]
+            },
+            "varianten": [
+                {"c": "12", "m": "3", "b": "4"},
+                {"c": "8", "m": "2", "b": "5"},
+                {"c": "20", "m": "5", "b": "3"},
+                {"c": "15", "m": "4", "b": "6"},
+                {"c": "10", "m": "6", "b": "2"},
+                {"c": "30", "m": "2", "b": "7"},
+                {"c": "5", "m": "3", "b": "8"}
+            ]
         },
         {
             "frage": "Die Zielgröße lautet \\(Z(t)=20-2t\\) für \\(1\\le t\\le5\\). Wo liegt das Minimum?",
             "antworten": ["Bei \\(t=5\\)", "Bei \\(t=1\\)", "Bei \\(t=2\\)", "Bei \\(t=0\\)"],
-            "fehler": ["Falschen Randpunkt für eine fallende Funktion gewählt", "Betrag der Steigung als Parameter gewählt", "Randpunkt außerhalb des zulässigen Bereichs gewählt"]
+            "fehler": ["Falschen Randpunkt für eine fallende Funktion gewählt", "Betrag der Steigung als Parameter gewählt", "Randpunkt außerhalb des zulässigen Bereichs gewählt"],
+            "vorlage": {
+                "frage": "Die Zielgröße lautet \\(Z(t)=[[c]]-[[m]]t\\) für \\([[lo]]\\le t\\le[[hi]]\\). Wo liegt das Minimum?",
+                "antworten": ["Bei \\(t=[[hi]]\\)","Bei \\(t=[[lo]]\\)","Bei \\(t=[[m]]\\)","Bei \\(t=0\\)"]
+            },
+            "varianten": [
+                {"c": "20", "m": "2", "lo": "1", "hi": "5"},
+                {"c": "30", "m": "3", "lo": "2", "hi": "6"},
+                {"c": "25", "m": "4", "lo": "1", "hi": "3"},
+                {"c": "40", "m": "5", "lo": "2", "hi": "7"},
+                {"c": "18", "m": "2", "lo": "3", "hi": "6"},
+                {"c": "50", "m": "6", "lo": "1", "hi": "4"},
+                {"c": "24", "m": "3", "lo": "1", "hi": "5"}
+            ]
         },
         {
             "frage": "Wie groß ist das Maximum von \\(Z(t)=5+2t\\) auf \\([0;3]\\)?",
             "antworten": ["\\(11\\)", "\\(5\\)", "\\(6\\)", "\\(8\\)"],
-            "fehler": ["Wert am unteren Randpunkt verwendet", "Konstantenanteil nicht addiert", "Koeffizienten von \\(t\\) nicht berücksichtigt"]
+            "fehler": ["Wert am unteren Randpunkt verwendet", "Konstantenanteil nicht addiert", "Koeffizienten von \\(t\\) nicht berücksichtigt"],
+            "vorlage": {
+                "frage": "Wie groß ist das Maximum von \\(Z(t)=[[c]]+[[m]]t\\) auf \\([0;[[b]]]\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[c]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "c+m*b", "f2": "m*b", "f3": "c+b"},
+            "varianten": [
+                {"c": "5", "m": "2", "b": "3", "r": "11", "f2": "6", "f3": "8"},
+                {"c": "4", "m": "3", "b": "5", "r": "19", "f2": "15", "f3": "9"},
+                {"c": "10", "m": "2", "b": "6", "r": "22", "f2": "12", "f3": "16"},
+                {"c": "7", "m": "5", "b": "2", "r": "17", "f2": "10", "f3": "9"},
+                {"c": "3", "m": "4", "b": "4", "r": "19", "f2": "16", "f3": "7"},
+                {"c": "8", "m": "3", "b": "6", "r": "26", "f2": "18", "f3": "14"},
+                {"c": "6", "m": "2", "b": "7", "r": "20", "f2": "14", "f3": "13"},
+                {"c": "12", "m": "5", "b": "4", "r": "32", "f2": "20", "f3": "16"}
+            ]
         },
         {
             "frage": "Die Zielgröße lautet \\(Z(t)=18\\) für \\(2\\le t\\le7\\). Wo wird das Maximum erreicht?",
@@ -48,7 +117,20 @@
         {
             "frage": "\\(G(t)=40-5t\\) gilt auf \\([2;6]\\). Bei welchem Randpunkt ist der Gewinn maximal?",
             "antworten": ["Bei \\(t=2\\)", "Bei \\(t=6\\)", "Bei \\(t=5\\)", "Bei \\(t=0\\)"],
-            "fehler": ["Falschen Randpunkt für eine fallende Funktion gewählt", "Betrag der Steigung als Parameter gewählt", "Unzulässigen Randpunkt verwendet"]
+            "fehler": ["Falschen Randpunkt für eine fallende Funktion gewählt", "Betrag der Steigung als Parameter gewählt", "Unzulässigen Randpunkt verwendet"],
+            "vorlage": {
+                "frage": "\\(G(t)=[[c]]-[[m]]t\\) gilt auf \\([[[lo]];[[hi]]]\\). Bei welchem Randpunkt ist der Gewinn maximal?",
+                "antworten": ["Bei \\(t=[[lo]]\\)","Bei \\(t=[[hi]]\\)","Bei \\(t=[[m]]\\)","Bei \\(t=0\\)"]
+            },
+            "varianten": [
+                {"c": "40", "m": "5", "lo": "2", "hi": "6"},
+                {"c": "60", "m": "4", "lo": "1", "hi": "8"},
+                {"c": "30", "m": "3", "lo": "2", "hi": "5"},
+                {"c": "50", "m": "6", "lo": "3", "hi": "7"},
+                {"c": "80", "m": "7", "lo": "2", "hi": "9"},
+                {"c": "45", "m": "2", "lo": "3", "hi": "6"},
+                {"c": "70", "m": "8", "lo": "1", "hi": "5"}
+            ]
         }
     ]
 }

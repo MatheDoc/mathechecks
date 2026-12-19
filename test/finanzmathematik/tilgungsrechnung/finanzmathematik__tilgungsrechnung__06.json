@@ -32,8 +32,22 @@
         },
         {
             "frage": "Restschuld beim Zinssatzwechsel 200 000 €, neuer Zinssatz 4,5 %. Wie hoch sind die Zinsen im folgenden Jahr?",
-            "antworten": ["\\(9\\,000\\) €", "\\(4\\,500\\) €", "\\(90\\,000\\) €", "\\(900\\) €"],
-            "fehler": ["200 000 · 0,045 = 9 000", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"]
+            "antworten": ["\\(9\\,000\\) €", "\\(900\\,000\\) €", "\\(90\\,000\\) €", "\\(900\\) €"],
+            "fehler": ["Zinssatz nicht durch 100 geteilt", "Kommastelle falsch gesetzt", "Kommastelle falsch gesetzt"],
+            "vorlage": {
+                "frage": "Restschuld beim Zinssatzwechsel [[kt]] €, neuer Zinssatz [[pt]] %. Wie hoch sind die Zinsen im folgenden Jahr?",
+                "antworten": ["\\([[z]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"z": "k*p/100", "f1": "k*p", "f2": "k*p/10", "f3": "k*p/1000"},
+            "varianten": [
+                {"k": "200\\,000", "p": "4{,}5", "kt": "200 000", "pt": "4,5", "z": "9\\,000", "f1": "900\\,000", "f2": "90\\,000", "f3": "900"},
+                {"k": "150\\,000", "p": "3", "kt": "150 000", "pt": "3", "z": "4\\,500", "f1": "450\\,000", "f2": "45\\,000", "f3": "450"},
+                {"k": "180\\,000", "p": "2{,}5", "kt": "180 000", "pt": "2,5", "z": "4\\,500", "f1": "450\\,000", "f2": "45\\,000", "f3": "450"},
+                {"k": "120\\,000", "p": "4", "kt": "120 000", "pt": "4", "z": "4\\,800", "f1": "480\\,000", "f2": "48\\,000", "f3": "480"},
+                {"k": "250\\,000", "p": "3{,}5", "kt": "250 000", "pt": "3,5", "z": "8\\,750", "f1": "875\\,000", "f2": "87\\,500", "f3": "875"},
+                {"k": "90\\,000", "p": "5", "kt": "90 000", "pt": "5", "z": "4\\,500", "f1": "450\\,000", "f2": "45\\,000", "f3": "450"},
+                {"k": "160\\,000", "p": "3{,}25", "kt": "160 000", "pt": "3,25", "z": "5\\,200", "f1": "520\\,000", "f2": "52\\,000", "f3": "520"}
+            ]
         },
         {
             "frage": "Was bleibt beim Zinssatzwechsel typischerweise unverändert?",

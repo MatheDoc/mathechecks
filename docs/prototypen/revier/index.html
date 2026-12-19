@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revier – Prototyp</title>
+<script>
+  window.MathJax = { options: { enableMenu: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="fragen.js"></script>
+<style>
+  :root {
+    --bg: #0a0f1e; --flaeche: #131a2e; --flaeche2: #1b2440; --linie: #2b3760;
+    --text: #e9edf7; --leise: #94a0bf;
+    --du: #ffb020; --du-dunkel: #5a3c00; --geg: #e2459c; --geg-dunkel: #5a123c;
+    --gut: #47d18c; --schlecht: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(1200px 700px at 30% 20%, #16204a 0%, var(--bg) 60%);
+    color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .4; }
+  a { color: var(--du); }
+  h1, h2, h3 { margin: 0; line-height: 1.2; }
+
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #hud {
+    display: flex; align-items: center; gap: 18px; padding: 10px 18px;
+    background: rgba(10, 15, 30, .8); border-bottom: 1px solid var(--linie);
+  }
+  #hud .marke { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  #hud .runde { color: var(--leise); }
+  #hud .stand { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+  .wert { display: flex; align-items: baseline; gap: 7px; padding: 4px 12px; border-radius: 999px; background: var(--flaeche2); }
+  .wert b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .wert.du b { color: var(--du); } .wert.geg b { color: var(--geg); }
+  .wert small { color: var(--leise); }
+  .knopf-klein { background: none; border: 1px solid var(--linie); border-radius: 8px; padding: 4px 10px; color: var(--leise); }
+  .knopf-klein:hover { color: var(--text); border-color: var(--leise); }
+
+  main { flex: 1; display: flex; min-height: 0; }
+  #karteWrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  #karte { width: 100%; height: 100%; }
+  #panel {
+    width: 400px; flex: none; overflow-y: auto; padding: 18px;
+    background: rgba(19, 26, 46, .92); border-left: 1px solid var(--linie);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  @media (max-width: 860px) {
+    body { overflow: auto; }
+    #app { height: auto; min-height: 100%; }
+    main { flex-direction: column; }
+    #karteWrap { height: 46vh; flex: none; }
+    #panel { width: auto; border-left: 0; border-top: 1px solid var(--linie); overflow: visible; }
+    #hud { flex-wrap: wrap; gap: 8px 14px; }
+  }
+
+  /* ---------- Karte ---------- */
+  .feld .hex { stroke: rgba(0, 0, 0, .35); stroke-width: 1; transition: fill .35s, fill-opacity .35s; }
+  .feld.b0.lb0 .hex { fill: #1c3550; } .feld.b0.lb1 .hex { fill: #2c2a5c; }
+  .feld.b0.lb2 .hex { fill: #1d4038; } .feld.b0.lb3 .hex { fill: #47332b; }
+  .feld.b1 .hex { fill: var(--du); } .feld.b2 .hex { fill: var(--geg); }
+  .feld.b0.h1 .hex { filter: brightness(1.22); } .feld.b0.h2 .hex { filter: brightness(.8); }
+  .feld.s1 .hex { fill-opacity: .42; } .feld.s2 .hex { fill-opacity: .7; } .feld.s3 .hex { fill-opacity: 1; }
+  .feld .wall { fill: none; stroke: #fff; stroke-width: 2.5; stroke-opacity: 0; transition: stroke-opacity .35s; }
+  .feld.s3 .wall { stroke-opacity: .85; }
+  .feld .nr { fill: #fff; fill-opacity: .5; font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+  .feld.b1 .nr, .feld.b2 .nr { fill-opacity: .9; }
+  .feld .pips { display: none; pointer-events: none; }
+  .feld .pips circle { fill: #fff; stroke: rgba(0, 0, 0, .55); stroke-width: 1.2; }
+  .feld.s1 .k1, .feld.s2 .k2, .feld.s3 .k3 { display: block; }
+  .feld.heim .hex { fill-opacity: 1; stroke: #fff; stroke-width: 2.5; }
+  .feld .haus { fill: #10131f; font-size: 26px; text-anchor: middle; pointer-events: none; }
+  .feld.grenze { cursor: pointer; }
+  .feld.grenze .hex { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 5; animation: lauf 1.2s linear infinite; }
+  .feld.grenze:hover .hex { filter: brightness(1.6); }
+  .feld.wahl .hex { stroke: #fff; stroke-width: 4; stroke-dasharray: none; filter: brightness(1.5); }
+  .feld.ziel .hex { stroke: var(--geg); stroke-width: 4; filter: brightness(1.5); }
+  .feld.licht .hex { filter: brightness(1.7); }
+  .feld.pop { animation: pop .5s ease-out; transform-box: fill-box; transform-origin: center; }
+  .feld.bruch { animation: bruch .5s ease-in-out; transform-box: fill-box; transform-origin: center; }
+  @keyframes lauf { to { stroke-dashoffset: -22; } }
+  @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  @keyframes bruch { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .rand { fill: none; stroke: rgba(255, 255, 255, .34); stroke-width: 2.6; stroke-linecap: round; pointer-events: none; transition: stroke .4s; }
+  .rand.voll1 { stroke: var(--du); stroke-width: 5; filter: drop-shadow(0 0 6px var(--du)); }
+  .rand.voll2 { stroke: var(--geg); stroke-width: 5; filter: drop-shadow(0 0 6px var(--geg)); }
+  .kontinent { fill: #fff; fill-opacity: .4; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; text-anchor: middle; }
+
+  /* ---------- Seitenfeld ---------- */
+  .karte-box { background: var(--flaeche2); border: 1px solid var(--linie); border-radius: 14px; padding: 14px 16px; }
+  .ober { color: var(--leise); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+  .kann { color: var(--leise); margin: 6px 0 0; }
+  .frage { font-size: 1.08rem; margin: 8px 0 12px; }
+  .antworten { display: grid; gap: 8px; }
+  .antwort {
+    text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--flaeche);
+    border: 2px solid var(--linie); display: flex; gap: 10px; align-items: baseline;
+  }
+  .antwort:hover:not(:disabled) { border-color: var(--leise); }
+  .antwort .taste { color: var(--leise); font-weight: 700; font-size: .85rem; }
+  .antwort.gewaehlt { border-color: #fff; background: #26315a; }
+  .antwort.richtig { border-color: var(--gut); } .antwort.falsch { border-color: var(--schlecht); }
+  .antwort:disabled { opacity: 1; }
+  .einsatz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .einsatz button {
+    padding: 9px 4px; border-radius: 10px; border: 2px solid var(--du-dunkel); background: #2a2110;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .einsatz button:not(:disabled):hover { border-color: var(--du); background: #3a2c10; }
+  .einsatz b { color: var(--du); } .einsatz small { color: var(--leise); font-variant-numeric: tabular-nums; }
+  .hinweis { color: var(--leise); font-size: .9rem; margin: 10px 0 0; }
+  .haupt { background: var(--du); color: #1a1200; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; }
+  .haupt:hover { filter: brightness(1.1); }
+  .neben { background: none; border: 1px solid var(--linie); border-radius: 10px; padding: 10px 14px; color: var(--leise); }
+  .reihe { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .urteil { font-weight: 700; font-size: 1.1rem; } .urteil.gut { color: var(--gut); } .urteil.schlecht { color: var(--schlecht); }
+  .urteil.geg { color: var(--geg); }
+  .liste { display: grid; gap: 2px; }
+  .liste .kopf { color: var(--leise); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 8px 0 2px; }
+  .zeile { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 6px; font-size: .9rem; }
+  .zeile:hover { background: var(--flaeche2); }
+  .zeile .n { width: 1.4em; color: var(--leise); font-weight: 700; text-align: right; }
+  .zeile .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kaestchen { display: flex; gap: 2px; }
+  .kaestchen i { width: 9px; height: 9px; border-radius: 2px; background: #33406a; }
+  .kaestchen i.b1 { background: var(--du); } .kaestchen i.b2 { background: var(--geg); }
+  .log { color: var(--leise); font-size: .85rem; display: grid; gap: 3px; margin-top: auto; }
+  .log div:first-child { color: var(--text); }
+
+  /* ---------- Ebenen: Menü und Auswertung ---------- */
+  .ebene { position: fixed; inset: 0; overflow-y: auto; background: rgba(8, 12, 24, .94); display: none; padding: 28px 16px 60px; z-index: 5; }
+  .ebene.an { display: block; }
+  .blatt { max-width: 860px; margin: 0 auto; display: grid; gap: 18px; }
+  .titel { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 900; letter-spacing: .16em; text-transform: uppercase;
+    background: linear-gradient(90deg, var(--du), #fff 45%, var(--geg)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .unter { color: var(--leise); font-size: 1.1rem; margin: 0; }
+  .regeln { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .regeln p { margin: 6px 0 0; color: var(--leise); font-size: .93rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip { border: 2px solid var(--linie); background: var(--flaeche); border-radius: 999px; padding: 5px 13px; font-size: .9rem; color: var(--leise); }
+  .chip.an { border-color: var(--du); color: var(--text); background: #2a2110; }
+  .chip.gruppe { font-weight: 700; border-style: dashed; }
+  .chip.stufe.an { border-color: var(--geg); background: #2d1024; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linie); }
+  th { color: var(--leise); font-weight: 600; font-size: .85rem; }
+  td.z, th.z { text-align: right; }
+  .gross { display: flex; gap: 22px; flex-wrap: wrap; align-items: baseline; }
+  .gross .p { font-size: 3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .gross .p.du { color: var(--du); } .gross .p.geg { color: var(--geg); }
+  .balken { height: 12px; border-radius: 6px; background: var(--du); min-width: 2px; }
+  .balken.neg { background: var(--schlecht); }
+  #kurve text { fill: var(--leise); font-size: 12px; }
+  #kurve .achse { stroke: var(--linie); stroke-width: 1; }
+  #test { white-space: pre-wrap; font: 13px/1.4 ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header id="hud">
+    <span class="marke">Revier</span>
+    <span class="runde" id="hudRunde"></span>
+    <div class="stand">
+      <span class="wert du"><small>Du</small><b id="hudDu">0</b><small id="hudDuR"></small></span>
+      <span class="wert geg"><small id="hudName">Gegenseite</small><b id="hudGeg">0</b><small id="hudGegR"></small></span>
+      <button class="knopf-klein" id="tonKnopf" title="Ton an/aus (M)">Ton an</button>
+      <button class="knopf-klein" id="endeKnopf" title="Partie abbrechen">Menü</button>
+    </div>
+  </header>
+  <main>
+    <div id="karteWrap"><svg id="karte" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <aside id="panel"></aside>
+  </main>
+</div>
+
+<div id="menu" class="ebene">
+  <div class="blatt">
+    <div>
+      <h1 class="titel">Revier</h1>
+      <p class="unter">Erobere die Karte, Feld für Feld. Jede Region ist ein Check, jedes Feld eine Frage. Und vor jeder Antwort entscheidest du, wie viel du auf sie setzt.</p>
+    </div>
+    <div class="regeln">
+      <div class="karte-box"><h3>Dein Zug</h3><p>Wähle ein Feld an deiner Grenze und damit den Check, beantworte die Frage und lege mit dem Einsatz fest, was du darauf baust. Danach zieht die Gegenseite.</p></div>
+      <div class="karte-box"><h3>Der Einsatz</h3><p><b>Vorposten:</b> Treffer +1, Niete ±0.<br><b>Lager:</b> Treffer +2, Niete −1.<br><b>Festung:</b> Treffer +3, Niete −3.<br>Verluste treffen deine Felder nahe am Ziel. Ab welcher Sicherheit sich welcher Einsatz lohnt, lässt sich ausrechnen.</p></div>
+      <div class="karte-box"><h3>Die Wertung</h3><p>Jedes Feld zählt seine Stärke. Eine vollständig gehaltene Region bringt 3&nbsp;Punkte extra. Ein gegnerisches Feld fällt nur, wenn dein Einsatz mindestens so groß ist wie seine Stärke; sonst schwächst du es.</p></div>
+    </div>
+    <div class="karte-box">
+      <h3>Stoff</h3>
+      <div id="stoff"></div>
+      <p class="hinweis" id="stoffInfo"></p>
+    </div>
+    <div class="karte-box">
+      <h3>Gegenseite</h3>
+      <div class="chips" id="stufen"></div>
+      <p class="hinweis" id="stufeInfo"></p>
+    </div>
+    <div class="reihe"><button class="haupt" id="start">Partie beginnen</button><span class="hinweis" id="bestInfo"></span></div>
+  </div>
+</div>
+
+<div id="finale" class="ebene"><div class="blatt" id="finaleInhalt"></div></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Teil 1: Reine Logik (ohne DOM)
+   ===================================================================== */
+const FELDER_JE_REGION = 5;
+const REGION_BONUS = 3;
+const EINSATZ = [
+  { name: 'Vorposten', gewinn: 1, verlust: 0 },
+  { name: 'Lager', gewinn: 2, verlust: 1 },
+  { name: 'Festung', gewinn: 3, verlust: 3 },
+];
+/* Gegenseite mit offenen Regeln: Trefferwahrscheinlichkeit und fester Einsatz. */
+const STUFEN = [
+  { name: 'Zauderin', p: 0.4, einsatz: 1 },
+  { name: 'Taktikerin', p: 0.6, einsatz: 1 },
+  { name: 'Strategin', p: 0.75, einsatz: 2 },
+];
+const DU = 1, GEG = 2;
+
+function mische(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const grenzen = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+function rundenFuer(nFelder) { return grenzen(Math.round(0.4 * nFelder), 8, 24); }
+
+/* Fragen mit Varianten (test/README.md): eine Wertezeile in die Vorlage einsetzen. */
+function fassung(q) {
+  if (!q.vorlage || !q.varianten || !q.varianten.length) return q;
+  const zeile = q.varianten[Math.floor(Math.random() * q.varianten.length)];
+  const fuelle = t => t.replace(/\[\[(\w+)\]\]/g, (p, name) => name in zeile ? zeile[name] : p);
+  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle), fehler: q.vorlage.fehler ? q.vorlage.fehler.map(fuelle) : q.fehler };
+}
+/* Zieht eine Frage eines Checks: in dieser Partie noch nicht gestellt, bevorzugt selten gesehen. */
+function zieheFrage(check, benutzt, gesehen) {
+  let frei = check.fragen.map((_, i) => i).filter(i => !benutzt.has(check.id + '#' + i));
+  if (!frei.length) { check.fragen.forEach((_, i) => benutzt.delete(check.id + '#' + i)); frei = check.fragen.map((_, i) => i); }
+  const min = Math.min(...frei.map(i => gesehen[check.id + '#' + i] || 0));
+  const kand = frei.filter(i => (gesehen[check.id + '#' + i] || 0) === min);
+  const i = kand[Math.floor(Math.random() * kand.length)];
+  const key = check.id + '#' + i, q = fassung(check.fragen[i]);
+  benutzt.add(key); gesehen[key] = (gesehen[key] || 0) + 1;
+  const ordnung = mische([0, 1, 2, 3]);
+  return {
+    key, check, text: q.frage,
+    antworten: ordnung.map(o => q.antworten[o]),
+    fehler: ordnung.map(o => o > 0 && q.fehler ? q.fehler[o - 1] : null),
+    richtig: ordnung.indexOf(0),
+  };
+}
+
+/* ---------- Sechseckraster (versetzte Zeilen, ungerade Zeilen nach rechts) ---------- */
+const zk = (c, r) => c + ',' + r;
+/* Reihenfolge der Nachbarn: O, SO, SW, W, NW, NO (passt zu den Kanten in hexEcken). */
+function nachbarn(c, r) {
+  return r & 1
+    ? [[c + 1, r], [c + 1, r + 1], [c, r + 1], [c - 1, r], [c, r - 1], [c + 1, r - 1]]
+    : [[c + 1, r], [c, r + 1], [c - 1, r + 1], [c - 1, r], [c - 1, r - 1], [c, r - 1]];
+}
+const hexX = (c, r) => c + 0.5 * (r & 1);
+
+/* Karte: ein Band aus Zeilen, das von links nach rechts mit Regionen zu je fünf Feldern gefüllt wird.
+   Die Reihenfolge der Checks ist die Reihenfolge der Regionen; das eigene Heimfeld liegt unten in der Mitte. */
+function versucheKarte(checks) {
+  const n = checks.length * FELDER_JE_REGION;
+  const zeilen = grenzen(Math.round(Math.sqrt(n / 2.2)), 3, 7);
+  const belegt = new Map(), leer = new Set();
+  const frei = (c, r) => r >= 0 && r < zeilen && c >= 0 && !belegt.has(zk(c, r)) && !leer.has(zk(c, r));
+  const regionen = [];
+  let wache = 0;
+  while (regionen.length < checks.length && wache++ < 500) {
+    let saat = null;
+    for (let c = 0; !saat && c < 200; c++) {
+      const kand = [];
+      for (let r = 0; r < zeilen; r++) if (frei(c, r)) kand.push([c, r]);
+      if (kand.length) saat = kand.sort((a, b) => hexX(...a) - hexX(...b) + (Math.random() - 0.5) * 0.4)[0];
+    }
+    const zellen = [saat];
+    belegt.set(zk(...saat), regionen.length);
+    while (zellen.length < FELDER_JE_REGION) {
+      const kand = new Map();
+      for (const [c, r] of zellen) for (const [nc, nr] of nachbarn(c, r)) if (frei(nc, nr)) {
+        const k = zk(nc, nr), alt = kand.get(k);
+        kand.set(k, { z: [nc, nr], nah: (alt ? alt.nah : 0) + 1 });
+      }
+      if (!kand.size) break;
+      const beste = [...kand.values()].sort((a, b) =>
+        (hexX(...a.z) - 0.8 * a.nah + Math.random() * 0.5) - (hexX(...b.z) - 0.8 * b.nah + Math.random() * 0.5))[0];
+      zellen.push(beste.z); belegt.set(zk(...beste.z), regionen.length);
+    }
+    if (zellen.length < FELDER_JE_REGION) {                     // eingeschlossene Tasche: wird See
+      for (const z of zellen) { belegt.delete(zk(...z)); leer.add(zk(...z)); }
+    } else regionen.push(zellen);
+  }
+  if (regionen.length < checks.length) return null;
+
+  const felder = [], idVon = new Map();
+  regionen.forEach((zellen, ri) => zellen.forEach(([c, r]) => {
+    idVon.set(zk(c, r), felder.length);
+    felder.push({ id: felder.length, c, r, region: ri, besitzer: 0, staerke: 0, heim: false });
+  }));
+  /* Heimfelder unter und über der Mitte des Bandes: Von beiden aus sind alle Kontinente erreichbar. */
+  const mitteX = felder.reduce((s, f) => s + hexX(f.c, f.r), 0) / felder.length;
+  const naechste = r => felder.filter(f => f.r === r).sort((a, b) => Math.abs(hexX(a.c, a.r) - mitteX) - Math.abs(hexX(b.c, b.r) - mitteX))[0];
+  const unten = naechste(zeilen - 1), oben = naechste(0);
+  if (!unten || !oben) return null;
+  const heime = [[unten.c, zeilen, DU], [oben.c, -1, GEG]];
+  for (const [c, r, wer] of heime) {
+    idVon.set(zk(c, r), felder.length);
+    felder.push({ id: felder.length, c, r, region: -1, besitzer: wer, staerke: 3, heim: true });
+  }
+  const nb = felder.map(f => nachbarn(f.c, f.r).map(([c, r]) => idVon.has(zk(c, r)) ? idVon.get(zk(c, r)) : -1));
+  /* Zusammenhang prüfen */
+  const gesehen = new Set([0]), schlange = [0];
+  while (schlange.length) for (const j of nb[schlange.pop()]) if (j >= 0 && !gesehen.has(j)) { gesehen.add(j); schlange.push(j); }
+  if (gesehen.size < felder.length) return null;
+  return {
+    felder, nb, zeilen, seen: leer.size,
+    regionen: regionen.map((_, ri) => ({ check: checks[ri], felder: felder.filter(f => f.region === ri).map(f => f.id) })),
+  };
+}
+function baueKarte(checks) {
+  let beste = null;
+  for (let i = 0; i < 40; i++) {
+    const k = versucheKarte(checks);
+    if (k && (!beste || k.seen < beste.seen)) beste = k;
+    if (beste && beste.seen === 0 && i >= 5) break;
+  }
+  return beste;
+}
+
+/* ---------- Spielregeln auf dem Zustand S = { felder, nb, regionen } ---------- */
+/* Angreifbare Felder: fremd, kein Heimfeld, Nachbar eines eigenen Feldes. */
+function grenze(S, wer) {
+  const an = S.felder.filter(f => f.besitzer !== wer && !f.heim && S.nb[f.id].some(j => j >= 0 && S.felder[j].besitzer === wer));
+  if (an.length) return an.map(f => f.id);
+  const neutral = S.felder.filter(f => f.besitzer === 0);
+  return (neutral.length ? neutral : S.felder.filter(f => f.besitzer !== wer && !f.heim)).map(f => f.id);
+}
+function abstaende(S, start) {
+  const d = new Array(S.felder.length).fill(Infinity); d[start] = 0;
+  const schlange = [start];
+  for (let i = 0; i < schlange.length; i++) for (const j of S.nb[schlange[i]]) if (j >= 0 && d[j] === Infinity) { d[j] = d[schlange[i]] + 1; schlange.push(j); }
+  return d;
+}
+/* Wendet einen Zug an. e ist der Index in EINSATZ. Rückgabe beschreibt, was auf der Karte geschah. */
+function wendeAn(S, wer, id, e, treffer) {
+  const f = S.felder[id], g = EINSATZ[e].gewinn;
+  if (treffer) {
+    if (f.besitzer === 0 || g >= f.staerke) {
+      const von = f.besitzer;
+      f.besitzer = wer; f.staerke = g;
+      return { art: 'erobert', von, geaendert: [id] };
+    }
+    f.staerke -= g;
+    return { art: 'geschwaecht', geaendert: [id] };
+  }
+  let v = EINSATZ[e].verlust;
+  const d = abstaende(S, id), geaendert = [];
+  const eigene = S.felder.filter(x => x.besitzer === wer && !x.heim).sort((a, b) => d[a.id] - d[b.id] || a.staerke - b.staerke);
+  for (const x of eigene) {
+    if (v <= 0) break;
+    const ab = Math.min(v, x.staerke);
+    x.staerke -= ab; v -= ab; geaendert.push(x.id);
+    if (x.staerke === 0) x.besitzer = 0;
+  }
+  return { art: 'niete', verloren: EINSATZ[e].verlust - v, geaendert };
+}
+function volleRegionen(S, wer) {
+  return S.regionen.filter(R => R.felder.every(i => S.felder[i].besitzer === wer)).length;
+}
+function punkte(S, wer) {
+  return S.felder.reduce((s, f) => s + (f.besitzer === wer && !f.heim ? f.staerke : 0), 0) + REGION_BONUS * volleRegionen(S, wer);
+}
+/* Zielwahl der Gegenseite: Wert eines Treffers plus etwas Zufall. */
+function gegnerZiel(S, stufe) {
+  const g = EINSATZ[stufe.einsatz].gewinn;
+  let bestes = -1, bw = -Infinity;
+  for (const id of grenze(S, GEG)) {
+    const f = S.felder[id], R = S.regionen[f.region];
+    const eigen = R.felder.filter(i => S.felder[i].besitzer === GEG).length;
+    let w = Math.random() * 1.2 + 0.7 * eigen;
+    if (f.besitzer === 0) w += g + (eigen === FELDER_JE_REGION - 1 ? REGION_BONUS : 0);
+    else if (g >= f.staerke) w += g + f.staerke + (R.felder.every(i => S.felder[i].besitzer === DU) ? REGION_BONUS : 0) + (eigen === FELDER_JE_REGION - 1 ? REGION_BONUS : 0);
+    else w += 0.6 * g;
+    if (w > bw) { bw = w; bestes = id; }
+  }
+  return bestes;
+}
+
+/* ---------- Erwartungswert eines Einsatzes und Kalibrierung ---------- */
+const erwartung = (e, p) => EINSATZ[e].gewinn * p - EINSATZ[e].verlust * (1 - p);     // p, 3p − 1, 6p − 3
+const SCHWELLE_LAGER = 1 / 2, SCHWELLE_FESTUNG = 2 / 3;
+function besterEinsatz(p) { return p > SCHWELLE_FESTUNG ? 2 : p > SCHWELLE_LAGER ? 1 : 0; }
+/* Auswertung der eigenen Züge: je Einsatz Anzahl, Treffer, Wertung; dazu „immer derselbe Einsatz“. */
+function werteZuege(zuege) {
+  const je = EINSATZ.map(() => ({ n: 0, k: 0 }));
+  let ist = 0;
+  for (const z of zuege) { je[z.einsatz].n++; if (z.treffer) je[z.einsatz].k++; ist += z.treffer ? EINSATZ[z.einsatz].gewinn : -EINSATZ[z.einsatz].verlust; }
+  const k = zuege.filter(z => z.treffer).length, m = zuege.length - k;
+  return { je, ist, k, n: zuege.length, immer: EINSATZ.map(E => E.gewinn * k - E.verlust * m) };
+}
+function kalibrierung(e, n, k) {
+  if (n < 3) return 'zu wenige Züge für ein Urteil';
+  const q = k / n;
+  if (e === 0) return q > SCHWELLE_FESTUNG ? 'du warst sicherer, als du gesetzt hast' : q > SCHWELLE_LAGER ? 'ein Lager hätte sich gelohnt' : 'passt';
+  if (e === 1) return q < SCHWELLE_LAGER ? 'zu hoch gesetzt' : q > SCHWELLE_FESTUNG ? 'eine Festung hätte sich gelohnt' : 'passt';
+  return q < SCHWELLE_FESTUNG ? 'zu hoch gesetzt' : 'passt';
+}
+
+/* ---------- Ganze Partie ohne Oberfläche (für #finale und #test) ---------- */
+function simulierePartie(checks, stufe, p, politik) {
+  const S = baueKarte(checks), zuege = [];
+  const runden = rundenFuer(S.felder.length - 2);
+  for (let r = 0; r < runden; r++) {
+    const ziele = grenze(S, DU), id = ziele[Math.floor(Math.random() * ziele.length)];
+    const e = politik === 'best' ? besterEinsatz(p) : politik === 'zufall' ? Math.floor(Math.random() * 3) : politik;
+    const treffer = Math.random() < p;
+    wendeAn(S, DU, id, e, treffer);
+    zuege.push({ check: S.regionen[S.felder[id].region].check, einsatz: e, treffer });
+    const gz = gegnerZiel(S, stufe);
+    if (gz >= 0) wendeAn(S, GEG, gz, stufe.einsatz, Math.random() < stufe.p);
+  }
+  return { S, zuege, runden };
+}
+function selbsttest(checks, n = 300) {
+  const zeilen = [];
+  for (const stufe of STUFEN) for (const p of [0.25, 0.5, 0.7, 0.9]) for (const politik of ['best', 0, 1, 2]) {
+    let siege = 0, du = 0, geg = 0;
+    for (let i = 0; i < n; i++) {
+      const { S } = simulierePartie(checks, stufe, p, politik);
+      const a = punkte(S, DU), b = punkte(S, GEG);
+      du += a; geg += b; if (a > b) siege++;
+    }
+    zeilen.push(`${stufe.name.padEnd(11)} p=${p.toFixed(2)} Einsatz=${String(politik === 'best' ? 'best' : EINSATZ[politik].name).padEnd(9)} Siege ${(100 * siege / n).toFixed(0).padStart(3)} %  Du ${(du / n).toFixed(1).padStart(5)}  Gegenseite ${(geg / n).toFixed(1).padStart(5)}`);
+  }
+  return zeilen.join('\n');
+}
+
+function zahl(x, nks = 0) {             // deutsche Schreibweise
+  const [g, d] = Math.abs(x).toFixed(nks).split('.');
+  return (x < 0 ? '−' : '') + g + (d ? ',' + d : '');
+}
+const vz = x => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x);
+const prozent = q => zahl(100 * q) + '\u00a0%';
+
+/* =====================================================================
+   Teil 2: Zustand und Ablauf
+   ===================================================================== */
+const DATEN = window.REVIER_DATEN;
+const ALLE = DATEN.lernbereiche.flatMap((lb, li) => lb.checks.map(c => ({ ...c, lb, li })));
+const SPEICHER = 'revier-proto-v1';
+let merk = { best: {}, gesehen: {}, ton: true };
+try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
+
+const auswahl = new Set(ALLE.map(c => c.id));
+let stufeIdx = 1;
+let G = null;        // laufende Partie
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function setze(els) { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(els).catch(() => {}); }
+
+/* ---------- Ton ---------- */
+let audio = null;
+function klang(art) {
+  if (!merk.ton) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const toene = { treffer: [[523, 0], [659, .08], [784, .16]], niete: [[220, 0], [165, .12]], gegner: [[330, 0], [294, .1]], wahl: [[440, 0]], ende: [[392, 0], [523, .12], [659, .24], [784, .36]] }[art] || [];
+    for (const [f, t] of toene) {
+      const o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime + t;
+      o.type = art === 'niete' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.08, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+      o.connect(g).connect(audio.destination); o.start(t0); o.stop(t0 + 0.25);
+    }
+  } catch (e) {}
+}
+
+/* ---------- Partie ---------- */
+function neuePartie() {
+  const checks = ALLE.filter(c => auswahl.has(c.id));
+  const karte = baueKarte(checks);
+  G = {
+    ...karte, checks, stufe: STUFEN[stufeIdx],
+    runde: 1, runden: rundenFuer(karte.felder.length - 2),
+    phase: 'wahl', feld: -1, frage: null, antwort: -1,
+    benutzt: new Set(), zuege: [], log: [], letzte: null,
+  };
+  $('menu').classList.remove('an'); $('finale').classList.remove('an');
+  $('hudName').textContent = G.stufe.name;
+  baueKartenbild(); maleKarte(); malePanel();
+}
+function checkVon(f) { return G.regionen[f.region].check; }
+function ort(c) { return new Set(G.checks.map(x => x.li)).size > 1 ? `${c.lb.titel} ${c.nr}` : `Check ${c.nr}`; }
+function logge(t) { G.log.unshift(t); G.log.length = Math.min(G.log.length, 5); }
+
+function waehleFeld(id) {
+  if (G.phase !== 'wahl' && G.phase !== 'feld') return;
+  if (!grenze(G, DU).includes(id)) return;
+  G.feld = id; G.phase = 'feld'; klang('wahl');
+  maleKarte(); malePanel();
+}
+function abwaehlen() { if (G.phase === 'feld') { G.feld = -1; G.phase = 'wahl'; maleKarte(); malePanel(); } }
+function holeFrage() {
+  if (G.phase !== 'feld') return;
+  G.frage = zieheFrage(checkVon(G.felder[G.feld]), G.benutzt, merk.gesehen); sichere();
+  G.antwort = -1; G.phase = 'frage';
+  maleKarte(); malePanel();
+}
+function waehleAntwort(i) { if (G.phase === 'frage') { G.antwort = i; malePanel(); } }
+function setzeEin(e) {
+  if (G.phase !== 'frage' || G.antwort < 0) return;
+  const treffer = G.antwort === G.frage.richtig, f = G.felder[G.feld];
+  const erg = wendeAn(G, DU, G.feld, e, treffer);
+  G.zuege.push({ check: checkVon(f), einsatz: e, treffer });
+  G.letzte = { treffer, einsatz: e, erg };
+  const c = checkVon(f);
+  if (treffer) {
+    logge(erg.art === 'erobert' ? `Du: ${EINSATZ[e].name} in ${ort(c)}` : `Du schwächst ein Feld in ${ort(c)}`);
+    klang('treffer');
+  } else {
+    logge(`Du: Niete in ${ort(c)}` + (erg.verloren ? `, ${erg.verloren} Stärke verloren` : ''));
+    klang('niete');
+  }
+  G.phase = 'rueck';
+  maleKarte(erg.geaendert, treffer ? 'pop' : 'bruch'); malePanel();
+  if (treffer) G.warte = setTimeout(weiter, 1100);
+}
+function weiter() {
+  if (G.phase !== 'rueck') return;
+  clearTimeout(G.warte);
+  G.feld = -1; G.frage = null; G.phase = 'gegner'; G.gegner = null;
+  const ziel = gegnerZiel(G, G.stufe);
+  if (ziel < 0) return nachGegner();
+  G.gegner = { ziel };
+  maleKarte(); malePanel();
+  G.warte = setTimeout(() => {
+    const treffer = Math.random() < G.stufe.p, f = G.felder[ziel], c = checkVon(f), deins = f.besitzer === DU;
+    const erg = wendeAn(G, GEG, ziel, G.stufe.einsatz, treffer);
+    G.gegner = { ziel, treffer, erg, deins, c };
+    const E = EINSATZ[G.stufe.einsatz].name;
+    logge(!treffer ? `${G.stufe.name}: Niete in ${ort(c)}` + (erg.verloren ? `, ${erg.verloren} Stärke verloren` : '')
+      : erg.art === 'geschwaecht' ? `${G.stufe.name} schwächt dein Feld in ${ort(c)}`
+      : `${G.stufe.name}: ${E} in ${ort(c)}` + (deins ? ' (von dir erobert)' : ''));
+    klang('gegner');
+    maleKarte(erg.geaendert, treffer ? 'pop' : 'bruch'); malePanel();
+    G.warte = setTimeout(nachGegner, 1300);
+  }, 900);
+}
+function nachGegner() {
+  G.gegner = null;
+  if (G.runde >= G.runden) return beende();
+  G.runde++; G.phase = 'wahl';
+  maleKarte(); malePanel();
+}
+function beende() {
+  G.phase = 'finale';
+  const du = punkte(G, DU), geg = punkte(G, GEG);
+  const alt = merk.best[G.stufe.name];
+  G.rekord = alt === undefined || du > alt;
+  if (G.rekord) { merk.best[G.stufe.name] = du; sichere(); }
+  klang('ende');
+  maleKarte(); malePanel(); zeigeFinale(du, geg);
+}
+
+/* =====================================================================
+   Teil 3: Darstellung
+   ===================================================================== */
+const GR = 40;                                   // Kantenlänge eines Sechsecks
+const NS = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs, text) {
+  const el = document.createElementNS(NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+const pix = f => [GR * Math.sqrt(3) * hexX(f.c, f.r), GR * 1.5 * f.r];
+function hexEcken(x, y, s) {                     // Ecke i und i+1 begrenzen die Kante zum Nachbarn i (O, SO, SW, W, NW, NO)
+  const e = [];
+  for (let i = 0; i < 6; i++) { const w = Math.PI / 180 * (60 * i - 30); e.push([x + s * Math.cos(w), y + s * Math.sin(w)]); }
+  return e;
+}
+const punkteText = e => e.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+
+function baueKartenbild() {
+  const k = $('karte'); k.innerHTML = '';
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const f of G.felder) { const [x, y] = pix(f); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const mehrere = new Set(G.checks.map(c => c.li)).size > 1;
+  const oben = mehrere ? 34 : 0;
+  k.setAttribute('viewBox', `${x0 - GR - 8} ${y0 - GR - 8 - oben} ${x1 - x0 + 2 * GR + 16} ${y1 - y0 + 2 * GR + 16 + oben}`);
+  const gFelder = svg('g', {}), gRand = svg('g', {});
+  for (const f of G.felder) {
+    const [x, y] = pix(f), c = f.heim ? null : checkVon(f);
+    const g = svg('g', { 'data-id': f.id });
+    g.appendChild(svg('polygon', { class: 'hex', points: punkteText(hexEcken(x, y, GR - 1.5)) }));
+    if (f.heim) g.appendChild(svg('text', { class: 'haus', x, y: y + 9 }, f.besitzer === DU ? '⌂' : '♛'));
+    else {
+      g.appendChild(svg('polygon', { class: 'wall', points: punkteText(hexEcken(x, y, GR - 8)) }));
+      g.appendChild(svg('text', { class: 'nr', x, y: y - 6 }, c.nr));
+      [[0], [-7, 7], [-12, 0, 12]].forEach((xs, i) => {
+        const p = svg('g', { class: 'pips k' + (i + 1) });
+        for (const dx of xs) p.appendChild(svg('circle', { cx: x + dx, cy: y + 11, r: 4 }));
+        g.appendChild(p);
+      });
+      g.appendChild(svg('title', {}, `${c.lb.titel}, Check ${c.nr}: ${c.kurz}`));
+    }
+    g.addEventListener('click', () => waehleFeld(f.id));
+    f.el = g; gFelder.appendChild(g);
+  }
+  /* Regionsgrenzen: alle Kanten zu Feldern anderer Regionen */
+  G.regionen.forEach(R => {
+    let d = '';
+    for (const id of R.felder) {
+      const f = G.felder[id], [x, y] = pix(f), e = hexEcken(x, y, GR);
+      G.nb[id].forEach((j, i) => {
+        if (j >= 0 && G.felder[j].region === f.region) return;
+        const a = e[i], b = e[(i + 1) % 6];
+        d += `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+      });
+    }
+    R.el = svg('path', { class: 'rand', d }); gRand.appendChild(R.el);
+  });
+  k.appendChild(gFelder); k.appendChild(gRand);
+  if (mehrere) for (const li of new Set(G.checks.map(c => c.li))) {
+    const xs = G.felder.filter(f => !f.heim && checkVon(f).li === li).map(f => pix(f)[0]);
+    k.appendChild(svg('text', { class: 'kontinent', x: (Math.min(...xs) + Math.max(...xs)) / 2, y: y0 - GR - 14 }, DATEN.lernbereiche[li].titel));
+  }
+}
+function maleKarte(bewegt, effekt) {
+  const offen = G.phase === 'wahl' || G.phase === 'feld' ? new Set(grenze(G, DU)) : new Set();
+  for (const f of G.felder) {
+    const li = f.heim ? 0 : checkVon(f).li % 4;
+    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? ' grenze' : '')
+      + (f.id === G.feld ? ' wahl' : '') + (G.gegner && G.gegner.ziel === f.id ? ' ziel' : '')
+      + (bewegt && bewegt.includes(f.id) ? ' ' + effekt : ''));
+  }
+  for (const R of G.regionen) {
+    const wer = [DU, GEG].find(w => R.felder.every(i => G.felder[i].besitzer === w));
+    R.el.setAttribute('class', 'rand' + (wer ? ' voll' + wer : ''));
+  }
+  const du = volleRegionen(G, DU), geg = volleRegionen(G, GEG);
+  $('hudDu').textContent = punkte(G, DU); $('hudGeg').textContent = punkte(G, GEG);
+  $('hudDuR').textContent = du ? `${du} Region${du > 1 ? 'en' : ''}` : '';
+  $('hudGegR').textContent = geg ? `${geg} Region${geg > 1 ? 'en' : ''}` : '';
+  $('hudRunde').textContent = `Runde ${Math.min(G.runde, G.runden)} von ${G.runden}`;
+}
+function beleuchte(ri, an) { for (const id of G.regionen[ri].felder) G.felder[id].el.classList.toggle('licht', an); }
+
+function regionenListe() {
+  let h = '<div class="liste">', letzter = -1;
+  G.regionen.forEach((R, ri) => {
+    const c = R.check;
+    if (c.li !== letzter) { h += `<div class="kopf">${esc(c.lb.titel)}</div>`; letzter = c.li; }
+    const k = R.felder.map(i => `<i class="b${G.felder[i].besitzer}"></i>`).sort().reverse().join('');
+    h += `<div class="zeile" data-ri="${ri}"><span class="n">${c.nr}</span><span class="t">${esc(c.kurz)}</span><span class="kaestchen">${k}</span></div>`;
+  });
+  return h + '</div>';
+}
+function logHtml() { return G.log.length ? '<div class="log">' + G.log.map(t => `<div>${esc(t)}</div>`).join('') + '</div>' : ''; }
+const BUCHST = ['1', '2', '3', '4'];
+
+function malePanel() {
+  const p = $('panel');
+  let h = '';
+  if (G.phase === 'wahl') {
+    h = `<div class="karte-box"><div class="ober">Dein Zug</div><h2>Wähle ein Feld an deiner Grenze</h2>
+      <p class="hinweis">Die Zahl im Feld ist der Check. Angreifbare Felder sind gestrichelt umrandet.</p></div>` + regionenListe() + logHtml();
+  } else if (G.phase === 'feld') {
+    const f = G.felder[G.feld], c = checkVon(f), R = G.regionen[f.region];
+    const eigen = R.felder.filter(i => G.felder[i].besitzer === DU).length;
+    const lage = f.besitzer === GEG
+      ? `Hier steht ${['', 'ein Vorposten', 'ein Lager', 'eine Festung'][f.staerke]} der Gegenseite (Stärke ${f.staerke}). ` + (f.staerke > 1 ? `Mit weniger als ${EINSATZ[f.staerke - 1].name} schwächst du das Feld nur.` : 'Jeder Treffer erobert es.')
+      : 'Das Feld ist frei.';
+    h = `<div class="karte-box"><div class="ober">${esc(c.lb.titel)} · Check ${c.nr}</div><h2>${esc(c.kurz)}</h2>
+      <p class="kann">Ich kann ${esc(c.kann)}</p>
+      <p class="hinweis">${lage} Du hältst ${eigen} von ${R.felder.length} Feldern dieser Region.</p>
+      <div class="reihe"><button class="haupt" id="bFrage">Frage holen</button><button class="neben" id="bZurueck">Anderes Feld</button></div></div>` + regionenListe() + logHtml();
+  } else if (G.phase === 'frage' || G.phase === 'rueck') {
+    const q = G.frage, c = q.check, fertig = G.phase === 'rueck';
+    h = `<div class="karte-box"><div class="ober">${esc(c.lb.titel)} · Check ${c.nr} · ${esc(c.kurz)}</div>
+      <div class="frage">${esc(q.text)}</div><div class="antworten">`;
+    q.antworten.forEach((a, i) => {
+      const kl = fertig ? (i === q.richtig ? ' richtig' : i === G.antwort ? ' falsch' : '') : (i === G.antwort ? ' gewaehlt' : '');
+      h += `<button class="antwort${kl}" data-a="${i}"${fertig ? ' disabled' : ''}><span class="taste">${BUCHST[i]}</span><span>${esc(a)}</span></button>`;
+    });
+    h += '</div>';
+    if (!fertig) {
+      h += '<div class="einsatz">' + EINSATZ.map((E, e) =>
+        `<button data-e="${e}"${G.antwort < 0 ? ' disabled' : ''}><b>${E.name}</b><small>${vz(E.gewinn)} / ${vz(-E.verlust)}</small></button>`).join('') + '</div>'
+        + `<p class="hinweis">${G.antwort < 0 ? 'Erst antworten, dann setzen.' : 'Wie sicher bist du? Der Einsatz gilt sofort.'}</p>`;
+    } else {
+      const L = G.letzte, E = EINSATZ[L.einsatz];
+      if (L.treffer) h += `<p class="urteil gut">Treffer. ${L.erg.art === 'erobert' ? E.name + ' errichtet.' : 'Feld geschwächt.'}</p>`;
+      else {
+        const ft = q.fehler[G.antwort];
+        h += `<p class="urteil schlecht">Niete${L.erg.verloren ? `: ${L.erg.verloren} Stärke verloren` : E.verlust ? ' (nichts zu verlieren)' : ''}.</p>`
+          + (ft ? `<p class="hinweis">Dein Fehler: ${esc(ft)}</p>` : '')
+          + '<div class="reihe"><button class="haupt" id="bWeiter">Weiter</button></div>';
+      }
+    }
+    h += '</div>' + logHtml();
+  } else if (G.phase === 'gegner') {
+    const g = G.gegner;
+    let t = '<p class="hinweis">wählt ihr Ziel …</p>';
+    if (g && g.erg) {
+      const E = EINSATZ[G.stufe.einsatz];
+      t = !g.treffer ? `<p class="urteil gut">Niete${g.erg.verloren ? `: Sie verliert ${g.erg.verloren} Stärke` : ''}.</p>`
+        : g.erg.art === 'geschwaecht' ? '<p class="urteil geg">Treffer. Dein Feld ist geschwächt.</p>'
+        : `<p class="urteil geg">Treffer. ${E.name} in ${ort(g.c)}${g.deins ? ', dein Feld ist gefallen' : ''}.</p>`;
+    }
+    h = `<div class="karte-box"><div class="ober">Gegenseite</div><h2>${esc(G.stufe.name)} zieht</h2>${t}</div>` + regionenListe() + logHtml();
+  } else if (G.phase === 'finale') {
+    h = `<div class="karte-box"><div class="ober">Partie beendet</div><h2>Endstand auf der Karte</h2>
+      <div class="reihe"><button class="haupt" id="bAuswertung">Zur Auswertung</button></div></div>` + regionenListe() + logHtml();
+  }
+  p.innerHTML = h;
+  const an = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  an('bFrage', holeFrage); an('bZurueck', abwaehlen); an('bWeiter', weiter);
+  an('bAuswertung', () => $('finale').classList.add('an'));
+  p.querySelectorAll('.antwort').forEach(b => b.addEventListener('click', () => waehleAntwort(+b.dataset.a)));
+  p.querySelectorAll('.einsatz button').forEach(b => b.addEventListener('click', () => setzeEin(+b.dataset.e)));
+  p.querySelectorAll('.zeile').forEach(z => {
+    z.addEventListener('mouseenter', () => beleuchte(+z.dataset.ri, true));
+    z.addEventListener('mouseleave', () => beleuchte(+z.dataset.ri, false));
+  });
+  setze([p]);
+}
+
+/* ---------- Eingabe ---------- */
+document.addEventListener('keydown', ev => {
+  const k = ev.key.toLowerCase();
+  if (k === 'm') return schalteTon();
+  if (!G || $('menu').classList.contains('an') || $('finale').classList.contains('an')) return;
+  if (G.phase === 'frage') {
+    if ('1234'.includes(k)) waehleAntwort(+k - 1);
+    else if (k === 'v') setzeEin(0); else if (k === 'l') setzeEin(1); else if (k === 'f') setzeEin(2);
+  } else if (G.phase === 'feld') {
+    if (k === 'enter' || k === ' ') { ev.preventDefault(); holeFrage(); } else if (k === 'escape') abwaehlen();
+  } else if (G.phase === 'rueck' && (k === 'enter' || k === ' ')) { ev.preventDefault(); weiter(); }
+});
+function schalteTon() { merk.ton = !merk.ton; sichere(); $('tonKnopf').textContent = merk.ton ? 'Ton an' : 'Ton aus'; }
+$('tonKnopf').addEventListener('click', schalteTon);
+$('tonKnopf').textContent = merk.ton ? 'Ton an' : 'Ton aus';
+$('endeKnopf').addEventListener('click', () => { if (G) clearTimeout(G.warte); zeigeMenu(); });
+
+/* =====================================================================
+   Teil 4: Menü und Auswertung
+   ===================================================================== */
+function zeigeMenu() {
+  $('finale').classList.remove('an'); $('menu').classList.add('an');
+  const s = $('stoff'); s.innerHTML = '';
+  DATEN.lernbereiche.forEach((lb, li) => {
+    const reihe = document.createElement('div'); reihe.className = 'chips';
+    const alle = lb.checks.every(c => auswahl.has(c.id));
+    const kopf = document.createElement('button'); kopf.className = 'chip gruppe' + (alle ? ' an' : ''); kopf.textContent = lb.titel;
+    kopf.addEventListener('click', () => { lb.checks.forEach(c => alle ? auswahl.delete(c.id) : auswahl.add(c.id)); zeigeMenu(); });
+    reihe.appendChild(kopf);
+    for (const c of lb.checks) {
+      const b = document.createElement('button'); b.className = 'chip' + (auswahl.has(c.id) ? ' an' : ''); b.textContent = `${c.nr} ${c.kurz}`;
+      b.addEventListener('click', () => { auswahl.has(c.id) ? auswahl.delete(c.id) : auswahl.add(c.id); zeigeMenu(); });
+      reihe.appendChild(b);
+    }
+    s.appendChild(reihe);
+  });
+  const n = auswahl.size, felder = n * FELDER_JE_REGION;
+  $('stoffInfo').textContent = n < 2 ? 'Wähle mindestens zwei Checks.' : `${n} Regionen, ${felder} Felder, ${rundenFuer(felder)} Runden.`;
+  $('start').disabled = n < 2;
+  const st = $('stufen'); st.innerHTML = '';
+  STUFEN.forEach((S, i) => {
+    const b = document.createElement('button'); b.className = 'chip stufe' + (i === stufeIdx ? ' an' : ''); b.textContent = S.name;
+    b.addEventListener('click', () => { stufeIdx = i; zeigeMenu(); });
+    st.appendChild(b);
+  });
+  const S = STUFEN[stufeIdx];
+  $('stufeInfo').textContent = `Trifft mit ${prozent(S.p)} und baut immer: ${EINSATZ[S.einsatz].name}.`
+    + (S.einsatz < 2 ? ' Deine Festungen kann sie nur schwächen.' : '');
+  const best = merk.best[S.name];
+  $('bestInfo').textContent = best === undefined ? '' : `Dein bester Endstand gegen die ${S.name}: ${best} Punkte`;
+}
+$('start').addEventListener('click', neuePartie);
+
+function zeigeFinale(du, geg) {
+  const W = werteZuege(G.zuege);
+  const kopf = du > geg ? 'Das Revier gehört dir.' : du === geg ? 'Unentschieden.' : `Die ${G.stufe.name} hält das größere Revier.`;
+  let h = `<div><div class="ober">Auswertung nach ${G.runden} Runden</div><h1>${kopf}</h1></div>
+    <div class="karte-box"><div class="gross">
+      <div><div class="ober">Du</div><div class="p du">${du}</div></div>
+      <div><div class="ober">${esc(G.stufe.name)}</div><div class="p geg">${geg}</div></div>
+      <div><div class="ober">Treffer</div><div class="p">${W.k}<small style="font-size:1.2rem;color:var(--leise)"> von ${W.n}</small></div></div>
+    </div><p class="hinweis">Regionen vollständig: du ${volleRegionen(G, DU)}, Gegenseite ${volleRegionen(G, GEG)}.${G.rekord ? ' Neuer bester Endstand gegen diese Gegenseite.' : ''}</p></div>`;
+
+  /* Kalibrierung */
+  h += `<div class="karte-box"><h3>Wie gut kennst du deine Sicherheit?</h3>
+    <table><tr><th>Einsatz</th><th class="z">gesetzt</th><th class="z">Treffer</th><th class="z">Quote</th><th>lohnt sich ab</th><th>Urteil</th></tr>`;
+  const ab = ['immer möglich', 'p > 1/2', 'p > 2/3'];
+  EINSATZ.forEach((E, e) => {
+    const j = W.je[e];
+    h += `<tr><td>${E.name}</td><td class="z">${j.n}</td><td class="z">${j.k}</td><td class="z">${j.n ? prozent(j.k / j.n) : '–'}</td><td>${ab[e]}</td><td>${j.n ? kalibrierung(e, j.n, j.k) : '–'}</td></tr>`;
+  });
+  h += `</table><p class="hinweis">Jeder Einsatz ist eine Zufallsgröße. Triffst du mit Wahrscheinlichkeit \\(p\\), dann bringt er im Mittel:</p>
+    <p>Vorposten: \\(E = 1\\cdot p + 0\\cdot(1-p) = p\\)<br>
+       Lager: \\(E = 2\\cdot p - 1\\cdot(1-p) = 3p - 1\\)<br>
+       Festung: \\(E = 3\\cdot p - 3\\cdot(1-p) = 6p - 3\\)</p>
+    <svg id="kurve" viewBox="0 0 520 322" style="width:100%;max-width:560px"></svg>
+    <p class="hinweis">Das Lager schlägt den Vorposten ab \\(p > \\tfrac12\\), die Festung schlägt das Lager ab \\(p > \\tfrac23\\). Wer nur rät (\\(p = 0{,}25\\)), gewinnt mit dem Vorposten im Mittel \\(0{,}25\\) Punkte je Zug, verliert mit dem Lager \\(0{,}25\\) und mit der Festung \\(1{,}5\\). Die Punkte im Bild sind deine Quoten je Einsatz.</p></div>`;
+
+  /* Was wäre wenn */
+  const reihen = [['Deine Einsätze', W.ist], ...EINSATZ.map((E, e) => ['Immer ' + E.name, W.immer[e]])];
+  const max = Math.max(1, ...reihen.map(r => Math.abs(r[1])));
+  h += `<div class="karte-box"><h3>Dieselben Antworten, anderer Einsatz</h3><table>`
+    + reihen.map(([t, w]) => `<tr><td>${t}</td><td class="z">${vz(w)}</td><td style="width:50%"><div class="balken${w < 0 ? ' neg' : ''}" style="width:${100 * Math.abs(w) / max}%"></div></td></tr>`).join('')
+    + `</table><p class="hinweis">Gezählt ist nur die Wertung der Einsätze (Treffer und Nieten wie in deiner Partie), nicht die Lage auf der Karte.</p></div>`;
+
+  /* Je Check */
+  const je = new Map();
+  for (const z of G.zuege) { const s = je.get(z.check.id) || { c: z.check, n: 0, k: 0 }; s.n++; if (z.treffer) s.k++; je.set(z.check.id, s); }
+  h += `<div class="karte-box"><h3>Deine Regionen</h3><table><tr><th>Check</th><th class="z">Felder</th><th class="z">Treffer</th></tr>`;
+  G.regionen.forEach(R => {
+    const s = je.get(R.check.id), eigen = R.felder.filter(i => G.felder[i].besitzer === DU).length;
+    h += `<tr><td>${esc(R.check.lb.titel)} ${R.check.nr}: ${esc(R.check.kurz)}</td><td class="z">${eigen} von ${R.felder.length}</td><td class="z">${s ? `${s.k} von ${s.n}` : '–'}</td></tr>`;
+  });
+  h += '</table>';
+  const schwach = [...je.values()].filter(s => s.k < s.n).sort((a, b) => a.k / a.n - b.k / b.n || b.n - a.n)[0];
+  if (schwach) h += `<p class="hinweis">Am meisten liegen gelassen hast du in ${ort(schwach.c)} (${esc(schwach.c.kurz)}). <a href="${schwach.c.lb.url}training.html" target="_blank" rel="noopener">Zum Training</a></p>`;
+  const nie = DATEN.lernbereiche.map(lb => [lb.titel, G.regionen.filter(R => R.check.lb === lb && !je.has(R.check.id)).map(R => R.check.nr)]).filter(x => x[1].length);
+  if (nie.length) h += `<p class="hinweis">Nie angegriffen: ${nie.map(([t, nr]) => `${esc(t)} ${nr.join(', ')}`).join('; ')}. Ausgewichen oder nicht hingekommen?</p>`;
+  h += `</div><div class="reihe"><button class="haupt" id="bNeu">Noch eine Partie</button><button class="neben" id="bKarte">Karte ansehen</button><button class="neben" id="bMenu">Menü</button></div>`;
+
+  const f = $('finaleInhalt'); f.innerHTML = h; $('finale').classList.add('an'); $('finale').scrollTop = 0;
+  $('bNeu').addEventListener('click', neuePartie);
+  $('bKarte').addEventListener('click', () => $('finale').classList.remove('an'));
+  $('bMenu').addEventListener('click', zeigeMenu);
+  zeichneKurve(W); setze([f]);
+}
+/* Erwartungswert der drei Einsätze über p, mit den eigenen Quoten als Punkten. */
+function zeichneKurve(W) {
+  const k = $('kurve'), X = p => 50 + p * 440, Y = e => 150 - e * 40;
+  const farbe = ['#7fb2ff', '#ffb020', '#ff6b6b'];
+  k.appendChild(svg('line', { class: 'achse', x1: X(0), y1: Y(0), x2: X(1), y2: Y(0) }));
+  k.appendChild(svg('line', { class: 'achse', x1: X(0), y1: Y(-3), x2: X(0), y2: Y(3) }));
+  for (const e of [-3, -2, -1, 1, 2, 3]) k.appendChild(svg('text', { x: X(0) - 8, y: Y(e) + 4, 'text-anchor': 'end' }, vz(e)));
+  for (const [p, t] of [[0.25, 'Raten'], [0.5, '1/2'], [2 / 3, '2/3'], [1, '1']]) {
+    k.appendChild(svg('line', { class: 'achse', x1: X(p), y1: Y(-3), x2: X(p), y2: Y(3), 'stroke-dasharray': '3 4' }));
+    k.appendChild(svg('text', { x: X(p), y: Y(-3) + 16, 'text-anchor': 'middle' }, t));
+  }
+  k.appendChild(svg('text', { x: X(0.5), y: Y(-3) + 38, 'text-anchor': 'middle' }, 'Trefferwahrscheinlichkeit p'));
+  EINSATZ.forEach((E, e) => {
+    k.appendChild(svg('line', { x1: X(0), y1: Y(erwartung(e, 0)), x2: X(1), y2: Y(erwartung(e, 1)), stroke: farbe[e], 'stroke-width': 2.5 }));
+    k.appendChild(svg('text', { x: X(1) - 4, y: Y(erwartung(e, 1)) + (e === 0 ? 16 : -6), 'text-anchor': 'end', style: 'fill:' + farbe[e] }, E.name));
+    const j = W.je[e];
+    if (j.n) { const q = j.k / j.n; k.appendChild(svg('circle', { cx: X(q), cy: Y(erwartung(e, q)), r: 6, fill: farbe[e], stroke: '#fff', 'stroke-width': 2 })); }
+  });
+}
+
+/* ---------- Start und Sprungmarken zum Prüfen ---------- */
+(function start() {
+  const marke = location.hash.slice(1);
+  if (marke === 'test') {                                   // Balancing ohne Oberfläche
+    document.body.style.overflow = 'auto';
+    document.body.innerHTML = '<pre id="test">rechne …</pre>';
+    setTimeout(() => { $('test').textContent = selbsttest(ALLE.filter(c => c.li === DATEN.lernbereiche.length - 1)); }, 30);
+    return;
+  }
+  zeigeMenu();
+  if (marke === 'spiel') neuePartie();
+  if (marke.startsWith('auto')) {                           // spielt über die echten Zugfunktionen; #auto=6 hält in Runde 6 bei der Frage
+    const halt = +marke.split('=')[1] || 0;
+    neuePartie();
+    const takt = setInterval(() => {
+      if (G.phase === 'wahl') { const z = grenze(G, DU); waehleFeld(z[Math.floor(Math.random() * z.length)]); }
+      else if (G.phase === 'feld') holeFrage();
+      else if (G.phase === 'frage') {
+        waehleAntwort(Math.random() < 0.7 ? G.frage.richtig : (G.frage.richtig + 1) % 4);
+        if (G.runde === halt) return clearInterval(takt);
+        setzeEin(Math.floor(Math.random() * 3));
+      } else if (G.phase === 'rueck') weiter();
+      else if (G.phase === 'finale') clearInterval(takt);
+    }, 60);
+  }
+  if (marke.startsWith('finale')) {                         // ausgewürfelte Partie, direkt zur Auswertung
+    neuePartie();
+    const sim = simulierePartie(G.checks, G.stufe, 0.7, 'zufall');
+    Object.assign(G, sim.S, { zuege: sim.zuege, runde: sim.runden, runden: sim.runden });
+    baueKartenbild(); beende();
+  }
+})();
+</script>
+</body>
+</html>

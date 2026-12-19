@@ -1,6 +1,6 @@
 [
   {
-    "einleitung": "Ein Spielwarenhersteller stellt die Sets S1, S2, S3 und S4 her. Das Lager der Bausteine soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}66-3t\\\\79-2t\\\\10+2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&12&4&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}10&25&23&42\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Spielwarenhersteller stellt die Sets S1, S2, S3 und S4 her. Das Lager der Bausteine soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}66-3t\\\\79-2t\\\\10+2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&12&4&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}10&25&23&42\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von S2 produziert werden müsste.",
@@ -13,7 +13,7 @@
     ]
   },
   {
-    "einleitung": "Ein Möbelhersteller stellt die Schränke S1, S2, S3 und S4 her. Das Lager der Hölzer soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}62-4t\\\\80+2t\\\\60-4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&13&12&12\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}18&27&35&32\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Möbelhersteller stellt die Schränke S1, S2, S3 und S4 her. Das Lager der Hölzer soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}62-4t\\\\80+2t\\\\60-4t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&13&12&12\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}18&27&35&32\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von S2 produziert werden könnte.",
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "einleitung": "Ein Getränkehersteller stellt die Limonaden L1, L2, L3 und L4 her. Das Lager der Aromen soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}92-4t\\\\60-4t\\\\52+2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}8&15&5&13\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}28&38&21&38\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Getränkehersteller stellt die Limonaden L1, L2, L3 und L4 her. Das Lager der Aromen soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}92-4t\\\\60-4t\\\\52+2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}8&15&5&13\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}28&38&21&38\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von L1 produziert werden könnte.",
@@ -39,7 +39,7 @@
     ]
   },
   {
-    "einleitung": "Ein Textilunternehmen stellt die Stoffe S1, S2, S3 und S4 her. Das Lager der Fasern soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}28-2t\\\\54+4t\\\\28+5t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&8&3&11\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}20&32&27&37\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Textilunternehmen stellt die Stoffe S1, S2, S3 und S4 her. Das Lager der Fasern soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}28-2t\\\\54+4t\\\\28+5t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&8&3&11\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}20&32&27&37\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von S2 produziert werden müsste.",
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "einleitung": "Ein Safthersteller stellt die Smoothies S1, S2, S3 und S4 her. Das Lager der Früchte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}33+t\\\\19-t\\\\55-2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}11&5&13&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}27&17&37&31\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Safthersteller stellt die Smoothies S1, S2, S3 und S4 her. Das Lager der Früchte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}33+t\\\\19-t\\\\55-2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}11&5&13&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}27&17&37&31\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von S3 produziert werden müsste.",
@@ -65,7 +65,7 @@
     ]
   },
   {
-    "einleitung": "Ein Papierhersteller stellt die Kartonagen K1, K2, K3 und K4 her. Das Lager der Faserstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}80+4t\\\\44-2t\\\\73+2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}13&12&3&8\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}26&42&14&19\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Papierhersteller stellt die Kartonagen K1, K2, K3 und K4 her. Das Lager der Faserstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}80+4t\\\\44-2t\\\\73+2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}13&12&3&8\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}26&42&14&19\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von K3 produziert werden könnte.",
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "einleitung": "Ein Farbenhersteller stellt die Lacke L1, L2, L3 und L4 her. Das Lager der Pigmente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}37+4t\\\\44-t\\\\13-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}7&6&2&9\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}17&36&31&35\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Farbenhersteller stellt die Lacke L1, L2, L3 und L4 her. Das Lager der Pigmente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}37+4t\\\\44-t\\\\13-t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}7&6&2&9\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}17&36&31&35\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von L3 produziert werden könnte.",
@@ -91,7 +91,7 @@
     ]
   },
   {
-    "einleitung": "Eine Großbäckerei stellt die Brote B1, B2, B3 und B4 her. Das Lager der Mehlsorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}71+3t\\\\77-3t\\\\38-2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&11&10&8\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}10&27&27&18\\end{matrix}\\right) \\).",
+    "einleitung": "Eine Großbäckerei stellt die Brote B1, B2, B3 und B4 her. Das Lager der Mehlsorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}71+3t\\\\77-3t\\\\38-2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}4&11&10&8\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}10&27&27&18\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von B1 produziert werden müsste.",
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "einleitung": "Ein Elektronikhersteller stellt die Steuergeräte S1, S2, S3 und S4 her. Das Lager der Bauelemente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}37-t\\\\88-3t\\\\76-4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}12&3&7&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}40&22&34&25\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Elektronikhersteller stellt die Steuergeräte S1, S2, S3 und S4 her. Das Lager der Bauelemente soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}37-t\\\\88-3t\\\\76-4t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}12&3&7&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}40&22&34&25\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von S2 produziert werden müsste.",
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "einleitung": "Ein Bootshersteller stellt die Schlauchboote S1, S2, S3 und S4 her. Das Lager der Kunststoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}54-2t\\\\28-2t\\\\64+5t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}3&9&11&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}23&37&27&16\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Bootshersteller stellt die Schlauchboote S1, S2, S3 und S4 her. Das Lager der Kunststoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}54-2t\\\\28-2t\\\\64+5t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}3&9&11&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}23&37&27&16\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von S3 produziert werden könnte.",
@@ -130,7 +130,7 @@
     ]
   },
   {
-    "einleitung": "Ein Tierfutterhersteller stellt die Futtersorten F1, F2, F3 und F4 her. Das Lager der Nährstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}49+2t\\\\10-t\\\\58-4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}2&11&9&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}9&35&27&42\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Tierfutterhersteller stellt die Futtersorten F1, F2, F3 und F4 her. Das Lager der Nährstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}49+2t\\\\10-t\\\\58-4t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}2&11&9&15\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}9&35&27&42\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von F2 produziert werden könnte.",
@@ -143,7 +143,7 @@
     ]
   },
   {
-    "einleitung": "Ein Kosmetikhersteller stellt die Cremes C1, C2, C3 und C4 her. Das Lager der Pflanzenextrakte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}75+t\\\\38+t\\\\46-2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}11&4&11&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}36&33&25&22\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Kosmetikhersteller stellt die Cremes C1, C2, C3 und C4 her. Das Lager der Pflanzenextrakte soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}75+t\\\\38+t\\\\46-2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}11&4&11&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}36&33&25&22\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von C2 produziert werden müsste.",
@@ -156,7 +156,7 @@
     ]
   },
   {
-    "einleitung": "Ein Düngemittelhersteller stellt die Dünger D1, D2, D3 und D4 her. Das Lager der Nährsalze soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}16-t\\\\22-2t\\\\62+4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}15&9&8&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}35&19&13&22\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Düngemittelhersteller stellt die Dünger D1, D2, D3 und D4 her. Das Lager der Nährsalze soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}16-t\\\\22-2t\\\\62+4t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}15&9&8&14\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}35&19&13&22\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von D1 produziert werden müsste.",
@@ -169,7 +169,7 @@
     ]
   },
   {
-    "einleitung": "Ein Müslihersteller stellt die Müslis M1, M2, M3 und M4 her. Das Lager der Getreidesorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}51+t\\\\28-2t\\\\55-2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&3&8&13\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}34&32&29&41\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Müslihersteller stellt die Müslis M1, M2, M3 und M4 her. Das Lager der Getreidesorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}51+t\\\\28-2t\\\\55-2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&3&8&13\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}34&32&29&41\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von M1 produziert werden könnte.",
@@ -182,7 +182,7 @@
     ]
   },
   {
-    "einleitung": "Eine Schokoladenfabrik stellt die Tafeln T1, T2, T3 und T4 her. Das Lager der Kakaosorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}44-4t\\\\22-t\\\\45-t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}15&5&11&10\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}35&30&30&18\\end{matrix}\\right) \\).",
+    "einleitung": "Eine Schokoladenfabrik stellt die Tafeln T1, T2, T3 und T4 her. Das Lager der Kakaosorten soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}44-4t\\\\22-t\\\\45-t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}15&5&11&10\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}35&30&30&18\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von T2 produziert werden könnte.",
@@ -195,7 +195,7 @@
     ]
   },
   {
-    "einleitung": "Ein Sportartikelhersteller stellt die Trikots T1, T2, T3 und T4 her. Das Lager der Garne soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}65+4t\\\\15+4t\\\\48-4t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}10&6&2&8\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}18&16&17&20\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Sportartikelhersteller stellt die Trikots T1, T2, T3 und T4 her. Das Lager der Garne soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}65+4t\\\\15+4t\\\\48-4t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}10&6&2&8\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}18&16&17&20\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von T1 produziert werden müsste.",
@@ -208,7 +208,7 @@
     ]
   },
   {
-    "einleitung": "Ein Teehersteller stellt die Teesorten T1, T2, T3 und T4 her. Das Lager der Kräuter soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}54+3t\\\\17-t\\\\89-3t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&8&9&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}15&33&34&28\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Teehersteller stellt die Teesorten T1, T2, T3 und T4 her. Das Lager der Kräuter soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}54+3t\\\\17-t\\\\89-3t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}5&8&9&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}15&33&34&28\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von T3 produziert werden müsste.",
@@ -221,7 +221,7 @@
     ]
   },
   {
-    "einleitung": "Ein Pharmaunternehmen stellt die Tabletten T1, T2, T3 und T4 her. Das Lager der Wirkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}45+3t\\\\43+2t\\\\38-2t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&13&9&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}28&32&30&18\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Pharmaunternehmen stellt die Tabletten T1, T2, T3 und T4 her. Das Lager der Wirkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}45+3t\\\\43+2t\\\\38-2t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&13&9&5\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}28&32&30&18\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von T2 produziert werden könnte.",
@@ -234,7 +234,7 @@
     ]
   },
   {
-    "einleitung": "Ein Fahrradhersteller stellt die Fahrräder F1, F2, F3 und F4 her. Das Lager der Werkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}71+5t\\\\62+4t\\\\63-3t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&3&5&7\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}17&18&13&35\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Fahrradhersteller stellt die Fahrräder F1, F2, F3 und F4 her. Das Lager der Werkstoffe soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}71+5t\\\\62+4t\\\\63-3t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}6&3&5&7\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}17&18&13&35\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die maximale Menge, die von F3 produziert werden könnte.",
@@ -247,7 +247,7 @@
     ]
   },
   {
-    "einleitung": "Ein Kofferhersteller stellt die Koffer K1, K2, K3 und K4 her. Das Lager der Granulate soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}45+t\\\\56-4t\\\\55-3t\\\\t\\end{matrix}\\right) \\). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}8&7&15&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}30&28&32&25\\end{matrix}\\right) \\).",
+    "einleitung": "Ein Kofferhersteller stellt die Koffer K1, K2, K3 und K4 her. Das Lager der Granulate soll vollständig geräumt werden. Dafür ergibt sich der mehrdeutige Produktionsvektor \\( \\vec{m}(t) = \\left(\\begin{matrix}45+t\\\\56-4t\\\\55-3t\\\\t\\end{matrix}\\right) \\) (Mengen in ME). Gegeben sind außerdem der Vektor der variablen Stückkosten \\( \\vec{k}_v = \\left(\\begin{matrix}8&7&15&4\\end{matrix}\\right) \\) und der Preisvektor \\( \\vec{p} = \\left(\\begin{matrix}30&28&32&25\\end{matrix}\\right) \\), jeweils in GE/ME.",
     "fragen": [
       "Bestimme den ökonomisch sinnvollen Bereich \\( [t_{min};\\,t_{max}] \\) für \\( t \\).",
       "Bestimme die minimale Menge, die von K1 produziert werden müsste.",

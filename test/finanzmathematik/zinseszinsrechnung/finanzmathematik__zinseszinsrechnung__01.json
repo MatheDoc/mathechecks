@@ -3,7 +3,22 @@
         {
             "frage": "Wie lautet der Zinsfaktor \\(q\\) bei einem Zinssatz von \\(p = 3{,}5\\,\\%\\)?",
             "antworten": ["\\(q = 1{,}035\\)", "\\(q = 1{,}35\\)", "\\(q = 0{,}035\\)", "\\(q = 3{,}5\\)"],
-            "fehler": ["Prozent durch 10 statt durch 100 geteilt", "Die 1 für das Anfangskapital vergessen", "Zinssatz direkt als Zinsfaktor übernommen"]
+            "fehler": ["Prozent durch 10 statt durch 100 geteilt", "Die 1 für das Anfangskapital vergessen", "Zinssatz direkt als Zinsfaktor übernommen"],
+            "vorlage": {
+                "frage": "Wie lautet der Zinsfaktor \\(q\\) bei einem Zinssatz von \\(p = [[p]]\\,\\%\\)?",
+                "antworten": ["\\(q = [[q]]\\)","\\(q = [[f1]]\\)","\\(q = [[f2]]\\)","\\(q = [[p]]\\)"]
+            },
+            "rechnung": {"q": "1+p/100", "f1": "1+p/10", "f2": "p/100"},
+            "varianten": [
+                {"p": "3{,}5", "q": "1{,}035", "f1": "1{,}35", "f2": "0{,}035"},
+                {"p": "2{,}5", "q": "1{,}025", "f1": "1{,}25", "f2": "0{,}025"},
+                {"p": "4{,}5", "q": "1{,}045", "f1": "1{,}45", "f2": "0{,}045"},
+                {"p": "1{,}5", "q": "1{,}015", "f1": "1{,}15", "f2": "0{,}015"},
+                {"p": "5{,}5", "q": "1{,}055", "f1": "1{,}55", "f2": "0{,}055"},
+                {"p": "2{,}8", "q": "1{,}028", "f1": "1{,}28", "f2": "0{,}028"},
+                {"p": "4{,}2", "q": "1{,}042", "f1": "1{,}42", "f2": "0{,}042"},
+                {"p": "3{,}2", "q": "1{,}032", "f1": "1{,}32", "f2": "0{,}032"}
+            ]
         },
         {
             "frage": "Welche Formel beschreibt die Zinseszinsrechnung?",
@@ -13,7 +28,21 @@
         {
             "frage": "Ein Kapital von \\(1\\,000\\) € wird 2 Jahre lang mit \\(10\\,\\%\\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist \\(K_2\\)?",
             "antworten": ["\\(1\\,210\\) €", "\\(1\\,200\\) €", "\\(1\\,100\\) €", "\\(1\\,020{,}10\\) €"],
-            "fehler": ["Zinseszins im zweiten Jahr nicht berücksichtigt", "Nur ein Jahr verzinst", "Zinssatz als Faktor 1,01 statt 1,1 verwendet"]
+            "fehler": ["Zinseszins im zweiten Jahr nicht berücksichtigt", "Nur ein Jahr verzinst", "Zinssatz durch 1 000 statt durch 100 geteilt"],
+            "vorlage": {
+                "frage": "Ein Kapital von \\([[k]]\\) € wird 2 Jahre lang mit \\([[p]]\\,\\%\\) pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Wie hoch ist \\(K_2\\)?",
+                "antworten": ["\\([[r]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"r": "k*(1+p/100)**2", "f1": "k*(1+2*p/100)", "f2": "k*(1+p/100)", "f3": "k*(1+p/1000)**2"},
+            "varianten": [
+                {"k": "1\\,000", "p": "10", "r": "1\\,210", "f1": "1\\,200", "f2": "1\\,100", "f3": "1\\,020{,}10"},
+                {"k": "2\\,000", "p": "5", "r": "2\\,205", "f1": "2\\,200", "f2": "2\\,100", "f3": "2\\,020{,}05"},
+                {"k": "5\\,000", "p": "4", "r": "5\\,408", "f1": "5\\,400", "f2": "5\\,200", "f3": "5\\,040{,}08"},
+                {"k": "4\\,000", "p": "10", "r": "4\\,840", "f1": "4\\,800", "f2": "4\\,400", "f3": "4\\,080{,}40"},
+                {"k": "2\\,500", "p": "8", "r": "2\\,916", "f1": "2\\,900", "f2": "2\\,700", "f3": "2\\,540{,}16"},
+                {"k": "8\\,000", "p": "5", "r": "8\\,820", "f1": "8\\,800", "f2": "8\\,400", "f3": "8\\,080{,}20"},
+                {"k": "6\\,000", "p": "5", "r": "6\\,615", "f1": "6\\,600", "f2": "6\\,300", "f3": "6\\,060{,}15"}
+            ]
         },
         {
             "frage": "Gesucht ist \\(K_0\\) bei bekanntem \\(K_n\\), \\(q\\) und \\(n\\). Welche Umformung ist richtig?",
@@ -33,12 +62,40 @@
         {
             "frage": "Ein Kapital verdoppelt sich in 10 Jahren. Was gilt für den Zinsfaktor \\(q\\)?",
             "antworten": ["\\(q^{10} = 2\\)", "\\(10 \\cdot q = 2\\)", "\\(q = 2^{10}\\)", "\\(q^2 = 10\\)"],
-            "fehler": ["Lineare statt exponentielle Verzinsung angenommen", "Basis und Exponent vertauscht", "Laufzeit und Faktor vertauscht"]
+            "fehler": ["Lineare statt exponentielle Verzinsung angenommen", "Basis und Exponent vertauscht", "Laufzeit und Faktor vertauscht"],
+            "vorlage": {
+                "frage": "Ein Kapital verdoppelt sich in [[n]] Jahren. Was gilt für den Zinsfaktor \\(q\\)?",
+                "antworten": ["\\(q^{[[n]]} = 2\\)","\\([[n]] \\cdot q = 2\\)","\\(q = 2^{[[n]]}\\)","\\(q^2 = [[n]]\\)"]
+            },
+            "varianten": [
+                {"n": "10"},
+                {"n": "12"},
+                {"n": "8"},
+                {"n": "15"},
+                {"n": "20"},
+                {"n": "9"},
+                {"n": "25"}
+            ]
         },
         {
             "frage": "Aus \\(q = 1{,}0425\\) ergibt sich welcher Zinssatz \\(p\\)?",
             "antworten": ["\\(4{,}25\\,\\%\\)", "\\(1{,}0425\\,\\%\\)", "\\(42{,}5\\,\\%\\)", "\\(0{,}0425\\,\\%\\)"],
-            "fehler": ["Zinsfaktor direkt als Zinssatz gelesen", "Um eine Stelle zu viel verschoben", "Nicht mit 100 multipliziert"]
+            "fehler": ["Zinsfaktor direkt als Zinssatz gelesen", "Um eine Stelle zu viel verschoben", "Nicht mit 100 multipliziert"],
+            "vorlage": {
+                "frage": "Aus \\(q = [[q]]\\) ergibt sich welcher Zinssatz \\(p\\)?",
+                "antworten": ["\\([[p]]\\,\\%\\)","\\([[q]]\\,\\%\\)","\\([[f2]]\\,\\%\\)","\\([[f3]]\\,\\%\\)"]
+            },
+            "rechnung": {"p": "(q-1)*100", "f2": "(q-1)*1000", "f3": "q-1"},
+            "varianten": [
+                {"q": "1{,}0425", "p": "4{,}25", "f2": "42{,}5", "f3": "0{,}0425"},
+                {"q": "1{,}035", "p": "3{,}5", "f2": "35", "f3": "0{,}035"},
+                {"q": "1{,}0275", "p": "2{,}75", "f2": "27{,}5", "f3": "0{,}0275"},
+                {"q": "1{,}0612", "p": "6{,}12", "f2": "61{,}2", "f3": "0{,}0612"},
+                {"q": "1{,}0185", "p": "1{,}85", "f2": "18{,}5", "f3": "0{,}0185"},
+                {"q": "1{,}052", "p": "5{,}2", "f2": "52", "f3": "0{,}052"},
+                {"q": "1{,}0375", "p": "3{,}75", "f2": "37{,}5", "f3": "0{,}0375"},
+                {"q": "1{,}0225", "p": "2{,}25", "f2": "22{,}5", "f3": "0{,}0225"}
+            ]
         },
         {
             "frage": "\\(K_0 = 5\\,000\\) €, \\(q = 1{,}04\\), \\(n = 8\\). Welche Größe ist gesucht, wenn gefragt wird: „Über welchen Betrag kann man nach 8 Jahren verfügen?“",

@@ -18,7 +18,23 @@
         {
             "frage": "Es gilt \\(K_v(t)=50+4t\\). Für welchen Wert von \\(t\\) betragen die gesamten variablen Kosten 70 GE?",
             "antworten": ["\\(t=5\\)", "\\(t=20\\)", "\\(t=17{,}5\\)", "\\(t=4\\)"],
-            "fehler": ["Zielwert und Konstantenanteil nur subtrahiert, aber nicht durch 4 geteilt", "Konstantenanteil vor dem Teilen nicht abgezogen", "Koeffizient direkt als Parameter übernommen"]
+            "fehler": ["Zielwert und Konstantenanteil nur subtrahiert, aber nicht durch 4 geteilt", "Konstantenanteil vor dem Teilen nicht abgezogen", "Koeffizient direkt als Parameter übernommen"],
+            "vorlage": {
+                "frage": "Es gilt \\(K_v(t)=[[c]]+[[m]]t\\). Für welchen Wert von \\(t\\) betragen die gesamten variablen Kosten [[z]] GE?",
+                "antworten": ["\\(t=[[r]]\\)","\\(t=[[f1]]\\)","\\(t=[[f2]]\\)","\\(t=[[m]]\\)"],
+                "fehler": ["Zielwert und Konstantenanteil nur subtrahiert, aber nicht durch [[m]] geteilt","Konstantenanteil vor dem Teilen nicht abgezogen","Koeffizient direkt als Parameter übernommen"]
+            },
+            "rechnung": {"r": "(z-c)/m", "f1": "z-c", "f2": "z/m"},
+            "varianten": [
+                {"c": "50", "m": "4", "z": "70", "r": "5", "f1": "20", "f2": "17{,}5"},
+                {"c": "30", "m": "5", "z": "60", "r": "6", "f1": "30", "f2": "12"},
+                {"c": "40", "m": "2", "z": "56", "r": "8", "f1": "16", "f2": "28"},
+                {"c": "80", "m": "4", "z": "100", "r": "5", "f1": "20", "f2": "25"},
+                {"c": "36", "m": "3", "z": "48", "r": "4", "f1": "12", "f2": "16"},
+                {"c": "60", "m": "8", "z": "100", "r": "5", "f1": "40", "f2": "12{,}5"},
+                {"c": "45", "m": "5", "z": "85", "r": "8", "f1": "40", "f2": "17"},
+                {"c": "90", "m": "2", "z": "110", "r": "10", "f1": "20", "f2": "55"}
+            ]
         },
         {
             "frage": "Aus einer Bedingung folgt \\(t=7\\), zulässig ist aber nur \\(0\\le t\\le5\\). Was ist das Ergebnis?",
@@ -33,7 +49,21 @@
         {
             "frage": "Es gilt \\(m_1=10+t\\) und \\(m_2=8-t\\). Für welches \\(t\\) gilt \\(m_1=2m_2\\)?",
             "antworten": ["\\(t=2\\)", "\\(t=-2\\)", "\\(t=6\\)", "\\(t=1\\)"],
-            "fehler": ["Vorzeichen beim Zusammenfassen vertauscht", "Nur die Differenz der Konstanten verwendet", "Durch den falschen Koeffizienten geteilt"]
+            "fehler": ["Vorzeichen beim Zusammenfassen vertauscht", "Nur die Differenz der Konstanten verwendet", "Durch den falschen Koeffizienten geteilt"],
+            "vorlage": {
+                "frage": "Es gilt \\(m_1=[[a]]+t\\) und \\(m_2=[[b]]-t\\). Für welches \\(t\\) gilt \\(m_1=2m_2\\)?",
+                "antworten": ["\\(t=[[r]]\\)","\\(t=[[f1]]\\)","\\(t=[[f2]]\\)","\\(t=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "(2*b-a)/3", "f1": "(a-2*b)/3", "f2": "2*b-a", "f3": "(2*b-a)/6"},
+            "varianten": [
+                {"a": "10", "b": "8", "r": "2", "f1": "-2", "f2": "6", "f3": "1"},
+                {"a": "4", "b": "8", "r": "4", "f1": "-4", "f2": "12", "f3": "2"},
+                {"a": "6", "b": "12", "r": "6", "f1": "-6", "f2": "18", "f3": "3"},
+                {"a": "12", "b": "15", "r": "6", "f1": "-6", "f2": "18", "f3": "3"},
+                {"a": "2", "b": "7", "r": "4", "f1": "-4", "f2": "12", "f3": "2"},
+                {"a": "14", "b": "16", "r": "6", "f1": "-6", "f2": "18", "f3": "3"},
+                {"a": "8", "b": "10", "r": "4", "f1": "-4", "f2": "12", "f3": "2"}
+            ]
         },
         {
             "frage": "Für den Produktionsvektor gilt \\(\\vec{m}=\\begin{pmatrix}5+t\\\\9-2t\\\\t\\end{pmatrix}\\). Für welche zulässigen \\(t\\) beträgt die Gesamtmenge 14 ME?",
@@ -43,12 +73,41 @@
         {
             "frage": "Es gilt \\(E(t)=100+5t\\) und \\(0\\le t\\le8\\). Für welchen zulässigen Wert beträgt der Erlös 130 GE?",
             "antworten": ["\\(t=6\\)", "\\(t=30\\)", "\\(t=26\\)", "\\(t=8\\)"],
-            "fehler": ["Nach dem Subtrahieren nicht durch 5 geteilt", "Zielwert durch 5 geteilt, ohne 100 abzuziehen", "Obere Intervallgrenze statt Gleichungslösung gewählt"]
+            "fehler": ["Nach dem Subtrahieren nicht durch 5 geteilt", "Zielwert durch 5 geteilt, ohne 100 abzuziehen", "Obere Intervallgrenze statt Gleichungslösung gewählt"],
+            "vorlage": {
+                "frage": "Es gilt \\(E(t)=[[c]]+[[m]]t\\) und \\(0\\le t\\le[[h]]\\). Für welchen zulässigen Wert beträgt der Erlös [[z]] GE?",
+                "antworten": ["\\(t=[[r]]\\)","\\(t=[[f1]]\\)","\\(t=[[f2]]\\)","\\(t=[[h]]\\)"],
+                "fehler": ["Nach dem Subtrahieren nicht durch [[m]] geteilt","Zielwert durch [[m]] geteilt, ohne [[c]] abzuziehen","Obere Intervallgrenze statt Gleichungslösung gewählt"]
+            },
+            "rechnung": {"r": "(z-c)/m", "f1": "z-c", "f2": "z/m"},
+            "varianten": [
+                {"c": "100", "m": "5", "h": "8", "z": "130", "r": "6", "f1": "30", "f2": "26"},
+                {"c": "80", "m": "4", "h": "10", "z": "108", "r": "7", "f1": "28", "f2": "27"},
+                {"c": "60", "m": "3", "h": "12", "z": "84", "r": "8", "f1": "24", "f2": "28"},
+                {"c": "200", "m": "10", "h": "9", "z": "250", "r": "5", "f1": "50", "f2": "25"},
+                {"c": "150", "m": "5", "h": "10", "z": "180", "r": "6", "f1": "30", "f2": "36"},
+                {"c": "120", "m": "8", "h": "7", "z": "160", "r": "5", "f1": "40", "f2": "20"},
+                {"c": "90", "m": "2", "h": "15", "z": "110", "r": "10", "f1": "20", "f2": "55"}
+            ]
         },
         {
             "frage": "Für \\(\\vec{m}=\\begin{pmatrix}2+t\\\\10-t\\end{pmatrix}\\) wurde \\(t=4\\) bestimmt. Welcher Produktionsvektor folgt?",
             "antworten": ["\\(\\vec{m}=\\begin{pmatrix}6\\\\6\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}4\\\\4\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}6\\\\14\\end{pmatrix}\\)", "\\(\\vec{m}=\\begin{pmatrix}-2\\\\6\\end{pmatrix}\\)"],
-            "fehler": ["Parameter direkt als beide Komponenten übernommen", "Vorzeichen in der zweiten Komponente vertauscht", "Vorzeichen in der ersten Komponente vertauscht"]
+            "fehler": ["Parameter direkt als beide Komponenten übernommen", "Vorzeichen in der zweiten Komponente vertauscht", "Vorzeichen in der ersten Komponente vertauscht"],
+            "vorlage": {
+                "frage": "Für \\(\\vec{m}=\\begin{pmatrix}[[a]]+t\\\\[[b]]-t\\end{pmatrix}\\) wurde \\(t=[[t]]\\) bestimmt. Welcher Produktionsvektor folgt?",
+                "antworten": ["\\(\\vec{m}=\\begin{pmatrix}[[r1]]\\\\[[r2]]\\end{pmatrix}\\)","\\(\\vec{m}=\\begin{pmatrix}[[t]]\\\\[[t]]\\end{pmatrix}\\)","\\(\\vec{m}=\\begin{pmatrix}[[r1]]\\\\[[f2]]\\end{pmatrix}\\)","\\(\\vec{m}=\\begin{pmatrix}[[f3]]\\\\[[r2]]\\end{pmatrix}\\)"]
+            },
+            "rechnung": {"r1": "a+t", "r2": "b-t", "f2": "b+t", "f3": "a-t"},
+            "varianten": [
+                {"a": "2", "b": "10", "t": "4", "r1": "6", "r2": "6", "f2": "14", "f3": "-2"},
+                {"a": "3", "b": "12", "t": "5", "r1": "8", "r2": "7", "f2": "17", "f3": "-2"},
+                {"a": "5", "b": "9", "t": "2", "r1": "7", "r2": "7", "f2": "11", "f3": "3"},
+                {"a": "1", "b": "15", "t": "6", "r1": "7", "r2": "9", "f2": "21", "f3": "-5"},
+                {"a": "4", "b": "11", "t": "3", "r1": "7", "r2": "8", "f2": "14", "f3": "1"},
+                {"a": "6", "b": "14", "t": "5", "r1": "11", "r2": "9", "f2": "19", "f3": "1"},
+                {"a": "2", "b": "8", "t": "3", "r1": "5", "r2": "5", "f2": "11", "f3": "-1"}
+            ]
         }
     ]
 }

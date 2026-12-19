@@ -8,32 +8,118 @@
         {
             "frage": "Gegeben sind die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}3&5\\end{pmatrix}\\) und der Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}2\\\\4\\end{pmatrix}\\). Wie groß sind die gesamten variablen Kosten \\(K_v\\)?",
             "antworten": ["\\(26\\)", "\\(14\\)", "\\(20\\)", "\\(8\\)"],
-            "fehler": ["Alle Komponenten nur addiert", "Nur zweite Produktkomponente berücksichtigt", "Nur Stückkosten miteinander addiert"]
+            "fehler": ["Alle Komponenten nur addiert", "Nur zweite Produktkomponente berücksichtigt", "Nur Stückkosten miteinander addiert"],
+            "vorlage": {
+                "frage": "Gegeben sind die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\) und der Produktionsvektor \\(\\vec{m}=\\begin{pmatrix}[[x]]\\\\[[y]]\\end{pmatrix}\\). Wie groß sind die gesamten variablen Kosten \\(K_v\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*x+b*y", "f1": "a+b+x+y", "f2": "b*y", "f3": "a+b"},
+            "varianten": [
+                {"a": "3", "b": "5", "x": "2", "y": "4", "r": "26", "f1": "14", "f2": "20", "f3": "8"},
+                {"a": "4", "b": "2", "x": "3", "y": "5", "r": "22", "f1": "14", "f2": "10", "f3": "6"},
+                {"a": "6", "b": "3", "x": "2", "y": "4", "r": "24", "f1": "15", "f2": "12", "f3": "9"},
+                {"a": "2", "b": "7", "x": "5", "y": "1", "r": "17", "f1": "15", "f2": "7", "f3": "9"},
+                {"a": "5", "b": "4", "x": "3", "y": "6", "r": "39", "f1": "18", "f2": "24", "f3": "9"},
+                {"a": "8", "b": "3", "x": "2", "y": "5", "r": "31", "f1": "18", "f2": "15", "f3": "11"},
+                {"a": "3", "b": "6", "x": "4", "y": "3", "r": "30", "f1": "16", "f2": "18", "f3": "9"}
+            ]
         },
         {
             "frage": "Gegeben sind der Preisvektor \\(\\vec{p}=\\begin{pmatrix}8&6\\end{pmatrix}\\) und der Absatzvektor \\(\\vec{m}=\\begin{pmatrix}3\\\\2\\end{pmatrix}\\). Wie groß ist der Erlös \\(E\\)?",
             "antworten": ["\\(36\\)", "\\(19\\)", "\\(40\\)", "\\(14\\)"],
-            "fehler": ["Preise und Mengen nur addiert", "Nur ersten Preis mit beiden Mengen multipliziert", "Nur die Preise addiert"]
+            "fehler": ["Preise und Mengen nur addiert", "Nur ersten Preis mit beiden Mengen multipliziert", "Nur die Preise addiert"],
+            "vorlage": {
+                "frage": "Gegeben sind der Preisvektor \\(\\vec{p}=\\begin{pmatrix}[[a]]&[[b]]\\end{pmatrix}\\) und der Absatzvektor \\(\\vec{m}=\\begin{pmatrix}[[x]]\\\\[[y]]\\end{pmatrix}\\). Wie groß ist der Erlös \\(E\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "a*x+b*y", "f1": "a+b+x+y", "f2": "a*(x+y)", "f3": "a+b"},
+            "varianten": [
+                {"a": "8", "b": "6", "x": "3", "y": "2", "r": "36", "f1": "19", "f2": "40", "f3": "14"},
+                {"a": "5", "b": "9", "x": "4", "y": "2", "r": "38", "f1": "20", "f2": "30", "f3": "14"},
+                {"a": "12", "b": "7", "x": "2", "y": "3", "r": "45", "f1": "24", "f2": "60", "f3": "19"},
+                {"a": "6", "b": "10", "x": "5", "y": "3", "r": "60", "f1": "24", "f2": "48", "f3": "16"},
+                {"a": "9", "b": "4", "x": "2", "y": "5", "r": "38", "f1": "20", "f2": "63", "f3": "13"},
+                {"a": "15", "b": "8", "x": "3", "y": "4", "r": "77", "f1": "30", "f2": "105", "f3": "23"},
+                {"a": "7", "b": "11", "x": "6", "y": "2", "r": "64", "f1": "26", "f2": "56", "f3": "18"}
+            ]
         },
         {
             "frage": "Gegeben sind die Stückpreise \\(\\vec{p}=\\begin{pmatrix}10&9\\end{pmatrix}\\) und die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}6&4\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{db}\\) der Stückdeckungsbeiträge?",
             "antworten": ["\\(\\begin{pmatrix}4&5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}16&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}-4&-5\\end{pmatrix}\\)", "\\(\\begin{pmatrix}5&4\\end{pmatrix}\\)"],
-            "fehler": ["Preis und variable Stückkosten addiert", "Subtraktionsreihenfolge vertauscht", "Komponenten vertauscht"]
+            "fehler": ["Preis und variable Stückkosten addiert", "Subtraktionsreihenfolge vertauscht", "Komponenten vertauscht"],
+            "vorlage": {
+                "frage": "Gegeben sind die Stückpreise \\(\\vec{p}=\\begin{pmatrix}[[p1]]&[[p2]]\\end{pmatrix}\\) und die variablen Stückkosten \\(\\vec{k}_v=\\begin{pmatrix}[[k1]]&[[k2]]\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{db}\\) der Stückdeckungsbeiträge?",
+                "antworten": ["\\(\\begin{pmatrix}[[d1]]&[[d2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[s1]]&[[s2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[n1]]&[[n2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[d2]]&[[d1]]\\end{pmatrix}\\)"]
+            },
+            "rechnung": {"d1": "p1-k1", "d2": "p2-k2", "s1": "p1+k1", "s2": "p2+k2", "n1": "k1-p1", "n2": "k2-p2"},
+            "varianten": [
+                {"p1": "10", "p2": "9", "k1": "6", "k2": "4", "d1": "4", "d2": "5", "s1": "16", "s2": "13", "n1": "-4", "n2": "-5"},
+                {"p1": "12", "p2": "8", "k1": "7", "k2": "5", "d1": "5", "d2": "3", "s1": "19", "s2": "13", "n1": "-5", "n2": "-3"},
+                {"p1": "15", "p2": "11", "k1": "9", "k2": "4", "d1": "6", "d2": "7", "s1": "24", "s2": "15", "n1": "-6", "n2": "-7"},
+                {"p1": "9", "p2": "14", "k1": "5", "k2": "8", "d1": "4", "d2": "6", "s1": "14", "s2": "22", "n1": "-4", "n2": "-6"},
+                {"p1": "20", "p2": "13", "k1": "12", "k2": "10", "d1": "8", "d2": "3", "s1": "32", "s2": "23", "n1": "-8", "n2": "-3"},
+                {"p1": "11", "p2": "16", "k1": "8", "k2": "9", "d1": "3", "d2": "7", "s1": "19", "s2": "25", "n1": "-3", "n2": "-7"},
+                {"p1": "18", "p2": "10", "k1": "11", "k2": "6", "d1": "7", "d2": "4", "s1": "29", "s2": "16", "n1": "-7", "n2": "-4"}
+            ]
         },
         {
             "frage": "Der Erlös beträgt \\(E=90\\), die gesamten variablen Kosten betragen \\(K_v=55\\). Wie groß ist der Deckungsbeitrag \\(DB\\)?",
             "antworten": ["\\(35\\)", "\\(145\\)", "\\(-35\\)", "\\(55\\)"],
-            "fehler": ["Erlös und variable Kosten addiert", "Subtraktionsreihenfolge vertauscht", "Variable Kosten unverändert als Deckungsbeitrag übernommen"]
+            "fehler": ["Erlös und variable Kosten addiert", "Subtraktionsreihenfolge vertauscht", "Variable Kosten unverändert als Deckungsbeitrag übernommen"],
+            "vorlage": {
+                "frage": "Der Erlös beträgt \\(E=[[e]]\\), die gesamten variablen Kosten betragen \\(K_v=[[k]]\\). Wie groß ist der Deckungsbeitrag \\(DB\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[k]]\\)"]
+            },
+            "rechnung": {"r": "e-k", "f1": "e+k", "f2": "k-e"},
+            "varianten": [
+                {"e": "90", "k": "55", "r": "35", "f1": "145", "f2": "-35"},
+                {"e": "120", "k": "70", "r": "50", "f1": "190", "f2": "-50"},
+                {"e": "85", "k": "40", "r": "45", "f1": "125", "f2": "-45"},
+                {"e": "150", "k": "95", "r": "55", "f1": "245", "f2": "-55"},
+                {"e": "64", "k": "28", "r": "36", "f1": "92", "f2": "-36"},
+                {"e": "110", "k": "65", "r": "45", "f1": "175", "f2": "-45"},
+                {"e": "75", "k": "50", "r": "25", "f1": "125", "f2": "-25"},
+                {"e": "140", "k": "80", "r": "60", "f1": "220", "f2": "-60"}
+            ]
         },
         {
             "frage": "Es werden 10 ME von E1 verkauft. Um wie viel GE muss der Preis von E1 steigen, damit der Gewinn um 50 GE wächst?",
             "antworten": ["\\(5\\)", "\\(50\\)", "\\(500\\)", "\\(0{,}2\\)"],
-            "fehler": ["Gewinnänderung direkt als Preisänderung übernommen", "mit der Menge multipliziert statt dividiert", "Menge durch Gewinnänderung geteilt"]
+            "fehler": ["Gewinnänderung direkt als Preisänderung übernommen", "mit der Menge multipliziert statt dividiert", "Menge durch Gewinnänderung geteilt"],
+            "vorlage": {
+                "frage": "Es werden [[m]] ME von E1 verkauft. Um wie viel GE muss der Preis von E1 steigen, damit der Gewinn um [[g]] GE wächst?",
+                "antworten": ["\\([[r]]\\)","\\([[g]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
+            },
+            "rechnung": {"r": "g/m", "f2": "g*m", "f3": "m/g"},
+            "varianten": [
+                {"m": "10", "g": "50", "r": "5", "f2": "500", "f3": "0{,}2"},
+                {"m": "5", "g": "40", "r": "8", "f2": "200", "f3": "0{,}125"},
+                {"m": "4", "g": "32", "r": "8", "f2": "128", "f3": "0{,}125"},
+                {"m": "8", "g": "64", "r": "8", "f2": "512", "f3": "0{,}125"},
+                {"m": "6", "g": "24", "r": "4", "f2": "144", "f3": "0{,}25"},
+                {"m": "12", "g": "48", "r": "4", "f2": "576", "f3": "0{,}25"},
+                {"m": "20", "g": "40", "r": "2", "f2": "800", "f3": "0{,}5"},
+                {"m": "8", "g": "40", "r": "5", "f2": "320", "f3": "0{,}2"}
+            ]
         },
         {
             "frage": "Der Erlös beträgt \\(E=120\\), die Gesamtkosten betragen \\(K=95\\). Wie groß ist der Gewinn \\(G\\)?",
             "antworten": ["\\(25\\)", "\\(215\\)", "\\(-25\\)", "\\(95\\)"],
-            "fehler": ["Erlös und Kosten addiert", "Subtraktionsreihenfolge vertauscht", "Gesamtkosten als Gewinn übernommen"]
+            "fehler": ["Erlös und Kosten addiert", "Subtraktionsreihenfolge vertauscht", "Gesamtkosten als Gewinn übernommen"],
+            "vorlage": {
+                "frage": "Der Erlös beträgt \\(E=[[e]]\\), die Gesamtkosten betragen \\(K=[[k]]\\). Wie groß ist der Gewinn \\(G\\)?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[k]]\\)"]
+            },
+            "rechnung": {"r": "e-k", "f1": "e+k", "f2": "k-e"},
+            "varianten": [
+                {"e": "120", "k": "95", "r": "25", "f1": "215", "f2": "-25"},
+                {"e": "150", "k": "110", "r": "40", "f1": "260", "f2": "-40"},
+                {"e": "200", "k": "145", "r": "55", "f1": "345", "f2": "-55"},
+                {"e": "90", "k": "62", "r": "28", "f1": "152", "f2": "-28"},
+                {"e": "175", "k": "130", "r": "45", "f1": "305", "f2": "-45"},
+                {"e": "80", "k": "45", "r": "35", "f1": "125", "f2": "-35"},
+                {"e": "240", "k": "185", "r": "55", "f1": "425", "f2": "-55"}
+            ]
         },
         {
             "frage": "Welche Zuordnung ist fachlich richtig?",
@@ -43,12 +129,40 @@
         {
             "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}4&6\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}3&2\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}1&5\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
             "antworten": ["\\(\\begin{pmatrix}8&13\\end{pmatrix}\\)", "\\(\\begin{pmatrix}7&8\\end{pmatrix}\\)", "\\(\\begin{pmatrix}12&60\\end{pmatrix}\\)", "\\(\\begin{pmatrix}13&8\\end{pmatrix}\\)"],
-            "fehler": ["Kosten \\(\\vec{k}_E\\) der Endprodukte nicht addiert", "Alle Komponenten miteinander multipliziert", "Komponenten vertauscht"]
+            "fehler": ["Kosten \\(\\vec{k}_E\\) der Endprodukte nicht addiert", "Alle Komponenten miteinander multipliziert", "Komponenten vertauscht"],
+            "vorlage": {
+                "frage": "Es gelten \\(\\vec{k}_R\\cdot RE=\\begin{pmatrix}[[a1]]&[[a2]]\\end{pmatrix}\\), \\(\\vec{k}_Z\\cdot ZE=\\begin{pmatrix}[[b1]]&[[b2]]\\end{pmatrix}\\) und \\(\\vec{k}_E=\\begin{pmatrix}[[c1]]&[[c2]]\\end{pmatrix}\\). Wie lautet der Vektor \\(\\vec{k}_v\\) der variablen Stückkosten?",
+                "antworten": ["\\(\\begin{pmatrix}[[r1]]&[[r2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[s1]]&[[s2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[p1]]&[[p2]]\\end{pmatrix}\\)","\\(\\begin{pmatrix}[[r2]]&[[r1]]\\end{pmatrix}\\)"]
+            },
+            "rechnung": {"r1": "a1+b1+c1", "r2": "a2+b2+c2", "s1": "a1+b1", "s2": "a2+b2", "p1": "a1*b1*c1", "p2": "a2*b2*c2"},
+            "varianten": [
+                {"a1": "4", "a2": "6", "b1": "3", "b2": "2", "c1": "1", "c2": "5", "r1": "8", "r2": "13", "s1": "7", "s2": "8", "p1": "12", "p2": "60"},
+                {"a1": "5", "a2": "3", "b1": "2", "b2": "4", "c1": "3", "c2": "1", "r1": "10", "r2": "8", "s1": "7", "s2": "7", "p1": "30", "p2": "12"},
+                {"a1": "6", "a2": "2", "b1": "1", "b2": "5", "c1": "4", "c2": "3", "r1": "11", "r2": "10", "s1": "7", "s2": "7", "p1": "24", "p2": "30"},
+                {"a1": "3", "a2": "5", "b1": "4", "b2": "2", "c1": "2", "c2": "6", "r1": "9", "r2": "13", "s1": "7", "s2": "7", "p1": "24", "p2": "60"},
+                {"a1": "7", "a2": "4", "b1": "2", "b2": "3", "c1": "1", "c2": "2", "r1": "10", "r2": "9", "s1": "9", "s2": "7", "p1": "14", "p2": "24"},
+                {"a1": "2", "a2": "6", "b1": "5", "b2": "1", "c1": "3", "c2": "4", "r1": "10", "r2": "11", "s1": "7", "s2": "7", "p1": "30", "p2": "24"},
+                {"a1": "4", "a2": "3", "b1": "6", "b2": "2", "c1": "2", "c2": "5", "r1": "12", "r2": "10", "s1": "10", "s2": "5", "p1": "48", "p2": "30"}
+            ]
         },
         {
             "frage": "Der Deckungsbeitrag beträgt \\(DB=50\\), die Fixkosten betragen \\(K_f=18\\). Wie groß ist der Gewinn?",
             "antworten": ["\\(32\\)", "\\(68\\)", "\\(-32\\)", "\\(50\\)"],
-            "fehler": ["Fixkosten zum Deckungsbeitrag addiert", "Subtraktionsreihenfolge vertauscht", "Fixkosten nicht berücksichtigt"]
+            "fehler": ["Fixkosten zum Deckungsbeitrag addiert", "Subtraktionsreihenfolge vertauscht", "Fixkosten nicht berücksichtigt"],
+            "vorlage": {
+                "frage": "Der Deckungsbeitrag beträgt \\(DB=[[d]]\\), die Fixkosten betragen \\(K_f=[[k]]\\). Wie groß ist der Gewinn?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[d]]\\)"]
+            },
+            "rechnung": {"r": "d-k", "f1": "d+k", "f2": "k-d"},
+            "varianten": [
+                {"d": "50", "k": "18", "r": "32", "f1": "68", "f2": "-32"},
+                {"d": "80", "k": "35", "r": "45", "f1": "115", "f2": "-45"},
+                {"d": "120", "k": "45", "r": "75", "f1": "165", "f2": "-75"},
+                {"d": "64", "k": "24", "r": "40", "f1": "88", "f2": "-40"},
+                {"d": "95", "k": "40", "r": "55", "f1": "135", "f2": "-55"},
+                {"d": "70", "k": "28", "r": "42", "f1": "98", "f2": "-42"},
+                {"d": "150", "k": "62", "r": "88", "f1": "212", "f2": "-88"}
+            ]
         }
     ]
 }

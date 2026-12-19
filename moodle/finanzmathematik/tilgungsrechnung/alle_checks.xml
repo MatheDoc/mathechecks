@@ -232,7 +232,7 @@
       <text>finanzmathematik__tilgungsrechnung__01-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Restschuld zu Jahresbeginn 10 000 €, Tilgung 2 000 €. Wie hoch ist die Restschuld am Jahresende?</p>]]></text>
+      <text><![CDATA[<p>Restschuld zu Jahresbeginn 10 000 €, Annuität 2 500 €, Tilgung 2 000 €. Wie hoch ist die Restschuld am Jahresende?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -587,7 +587,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A = \dfrac{K_0 \cdot (q^n - 1)}{q^n \cdot (q-1)}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Das ist die Barwertformel mit K_0 statt r</p>]]></text>
+        <text><![CDATA[<p>Das ist die Barwertformel mit \(K_0\) statt \(r\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -652,7 +652,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A = \dfrac{T_1}{q^n}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>T_1 wird aufgezinst, nicht abgezinst</p>]]></text>
+        <text><![CDATA[<p>\(T_1\) wird aufgezinst, nicht abgezinst</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -758,7 +758,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Den Logarithmus bilden</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Der Logarithmus wird bei gesuchtem n gebraucht</p>]]></text>
+        <text><![CDATA[<p>Der Logarithmus wird bei gesuchtem \(n\) gebraucht</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1175,7 +1175,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(RK_k = K_0 - k \cdot T_1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Tilgungen wachsen mit q, sind also nicht konstant</p>]]></text>
+        <text><![CDATA[<p>Die Tilgungen wachsen mit \(q\), sind also nicht konstant</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1220,7 +1220,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Schuld, wenn k Jahre lang gar nichts gezahlt worden wäre</p>]]></text>
+      <text><![CDATA[<p>Die Schuld, wenn \(k\) Jahre lang gar nichts gezahlt worden wäre</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1232,13 +1232,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Zinsen des Jahres k</p>]]></text>
+      <text><![CDATA[<p>Die Zinsen des Jahres \(k\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zinsen eines Jahres sind viel kleiner</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Restschuld nach k Jahren</p>]]></text>
+      <text><![CDATA[<p>Die Restschuld nach \(k\) Jahren</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die Restschuld ist die Differenz beider Terme</p>]]></text>
       </feedback>
@@ -1273,7 +1273,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Den Endwert der k bisher gezahlten Annuitäten</p>]]></text>
+      <text><![CDATA[<p>Den Endwert der \(k\) bisher gezahlten Annuitäten</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1440,7 +1440,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(A\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die letzte Annuität weicht wegen der Rundung meist etwas von A ab</p>]]></text>
+        <text><![CDATA[<p>Die letzte Annuität weicht wegen der Rundung meist etwas von \(A\) ab</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2049,7 +2049,7 @@
       <text>finanzmathematik__tilgungsrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \(n\)?</p>]]></text>
+      <text><![CDATA[<p>Ein Annuitätendarlehen über 100 000 € zu 5 % wird mit einer Annuität von 10 000 € getilgt. Ohne zu rechnen: Was gilt für die Laufzeit \(n\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2093,7 +2093,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Das Darlehen wird nie getilgt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Annuität liegt über den Zinsen von 5 000 €, die Schuld sinkt also</p>]]></text>
+        <text><![CDATA[<p>Die Annuität liegt über den Zinsen von 5 000 €, die Schuld sinkt also</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2243,9 +2243,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(9\,\%\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}045\,\%\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>900 / 20 000 = 0,045</p>]]></text>
+        <text><![CDATA[<p>Nicht mit 100 multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2614,9 +2614,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(18\,000\) €</p>]]></text>
+      <text><![CDATA[<p>\(1\,800\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>600 / 0,03 = 20 000</p>]]></text>
+        <text><![CDATA[<p>Zinsen mit dem Zinssatz multipliziert statt durch ihn geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -3043,9 +3043,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(4\,500\) €</p>]]></text>
+      <text><![CDATA[<p>\(900\,000\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>200 000 · 0,045 = 9 000</p>]]></text>
+        <text><![CDATA[<p>Zinssatz nicht durch 100 geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
