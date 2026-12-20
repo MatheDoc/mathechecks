@@ -2219,42 +2219,44 @@ background: var(--bg);
   color: color-mix(in srgb, var(--dcc-accent, var(--amber)) 80%, var(--text));
 }
 
-/* ── KI arbeitet: rotierender Licht-Rand um die Karte + Button-Shimmer ── */
+/* ── KI arbeitet: rotierender Licht-Rand um die Karte ──
+   Systemfarbe --accent (wie Hauptknöpfe), nicht --dcc-accent: der ist in den Lernmodulen grau. */
+
+@property --ai-busy-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 
 .check-card--ai-busy {
-  box-shadow: var(--shadow-card, none), 0 0 42px color-mix(in srgb, var(--dcc-accent, var(--amber)) 24%, transparent);
+  border-color: transparent;
+  box-shadow: var(--shadow-card, none), 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .check-card--ai-busy::after {
   content: "";
   position: absolute;
-  inset: -3px;
-  border-radius: calc(var(--dcc-radius, 24px) + 3px);
-  padding: 3px;
+  inset: -1px;
+  border-radius: 24px;
+  padding: 2px;
   background: conic-gradient(from var(--ai-busy-angle),
-      transparent 0deg,
-      color-mix(in srgb, var(--dcc-accent, var(--amber)) 60%, transparent) 40deg,
-      color-mix(in srgb, var(--dcc-accent, var(--amber)) 88%, white) 70deg,
-      color-mix(in srgb, var(--dcc-accent, var(--amber)) 60%, transparent) 100deg,
-      transparent 140deg 360deg);
+      color-mix(in srgb, var(--accent) 18%, transparent) 0deg,
+      color-mix(in srgb, var(--accent) 70%, transparent) 50deg,
+      var(--accent) 80deg,
+      color-mix(in srgb, var(--accent) 70%, transparent) 110deg,
+      color-mix(in srgb, var(--accent) 18%, transparent) 160deg 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
   z-index: 4;
-  animation: ai-busy-rotate 1.4s linear infinite;
+  animation: ai-busy-rotate 1.8s linear infinite;
 }
 
 @keyframes ai-busy-rotate {
   to {
     --ai-busy-angle: 360deg;
-  }
-}
-
-@keyframes ai-busy-sweep {
-  to {
-    transform: translateX(100%);
   }
 }
 
