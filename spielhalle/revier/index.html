@@ -8,6 +8,7 @@
   window.MathJax = { options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../../assets/js/spielstand.js"></script>
 <script src="../stoff.js"></script>
 <style>
   :root {
@@ -526,10 +527,19 @@ const prozent = q => zahl(100 * q) + '\u00a0%';
 const DATEN = await Stoff.lade();
 const ALLE = DATEN.lernbereiche.flatMap((lb, li) => lb.checks.map(c => ({ ...c, lb, li })));
 const SPEICHER = 'revier-proto-v1';
-let merk = { best: {}, gesehen: {}, ton: true, verlauf: [] };
+let merk = { gesehen: {}, ton: true, verlauf: [] };
 try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
-for (const k of Object.keys(merk.best)) if (k !== RIVALIN) delete merk.best[k];   // Bestwerte der früheren festen Stufen
 function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
+/* Ergebnisse je Partie gegen die Rivalin über Spielstand (Browser, mit Konto auch Supabase; assets/js/spielstand.js); Bestwerte werden daraus berechnet.
+   Läufe der Sprungmarken zum Prüfen zählen nicht. */
+const FORMAT = 'arcade:revier', PROBE = /^#(auto|finale)/.test(location.hash);
+if (merk.best && merk.best[RIVALIN] !== undefined) Spielstand.melde(FORMAT, { result: { stand: merk.best[RIVALIN], alt: true } });   // Bestwert aus der Zeit vor den Ergebnissen
+if ('best' in merk) { delete merk.best; sichere(); }
+function bestwert() {   // bester Endstand gegen die Rivalin, null ohne Partie (der Stand kann negativ sein)
+  const w = Spielstand.laeufe(FORMAT).map(z => +z.result.stand).filter(Number.isFinite);
+  return w.length ? Math.max(...w) : null;
+}
+Spielstand.beiAenderung(() => { if ($('menu').classList.contains('an')) zeigeMenu(); });
 
 let zuZweit = false;  // Menüwahl „Zu zweit“: zwei Menschen an einem Gerät, abwechselnd
 let G = null;        // laufende Partie
@@ -683,9 +693,18 @@ function beende() {
   G.phase = 'finale';
   const du = punkte(G, DU), geg = punkte(G, GEG);
   if (!G.zwei) {
-    const alt = merk.best[RIVALIN];
-    G.rekord = alt === undefined || du > alt;
-    if (G.rekord) { merk.best[RIVALIN] = du; sichere(); }
+    const alt = bestwert();
+    G.rekord = alt === null || du > alt;
+    if (!PROBE) {
+      const je = new Map(), einsatz = [[0, 0], [0, 0], [0, 0]];   // Treffer je Check und je Einsatz als [richtig, gesamt]
+      for (const zg of G.zuege.filter(z => z.wer === DU)) {
+        const e = je.get(zg.check.id) || [0, 0];
+        const s = einsatz[zg.einsatz] || [0, 0];
+        e[1]++; s[1]++; if (zg.treffer) { e[0]++; s[0]++; }
+        je.set(zg.check.id, e);
+      }
+      Spielstand.melde(FORMAT, { checks: [...je.keys()], result: { stand: du, gegner: geg, treffer: [...je.values()], einsatz } });
+    }
   }
   klang('ende');
   maleKarte(); malePanel(); zeigeFinale(du, geg);
@@ -924,8 +943,8 @@ function zeigeMenu() {
   const j = staerke(merk.verlauf);
   $('stufeInfo').textContent = `Die Rivalin wächst mit dir: Sie trifft ungefähr so oft wie du bei deinen letzten ${FENSTER} Antworten, gedämpft und zwischen ${prozent(P_MIN)} und ${prozent(P_MAX)}, und setzt passend dazu. `
     + (j.n ? `Deine letzten ${j.n}: ${j.k} richtig, sie startet mit ${prozent(j.p)}.` : `Sie startet mit ${prozent(j.p)}.`);
-  const best = merk.best[RIVALIN];
-  $('bestInfo').textContent = best === undefined ? '' : `Dein bester Endstand gegen die Rivalin: ${zahl(best)} ${best === 1 ? 'Punkt' : 'Punkte'}`;
+  const best = bestwert();
+  $('bestInfo').textContent = best === null ? '' : `Dein bester Endstand gegen die Rivalin: ${zahl(best)} ${best === 1 ? 'Punkt' : 'Punkte'}`;
 }
 $('start').addEventListener('click', neuePartie);
 

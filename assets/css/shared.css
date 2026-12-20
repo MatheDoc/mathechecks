@@ -509,32 +509,6 @@ body.module-fullscreen .topbar {
   display: none;
 }
 
-.topbar-feed-launcher__icon .feed-card-menu__svg {
-  width: 18px;
-  height: 18px;
-}
-
-.topbar-feed-launcher__badge {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--rose);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.01em;
-}
-
-.topbar-feed-launcher__badge[hidden] {
-  display: none;
-}
-
 .topbar-actions-menu {
   display: block;
   position: relative;
@@ -542,23 +516,6 @@ body.module-fullscreen .topbar {
 
 .topbar-actions-menu>summary {
   position: relative;
-}
-
-.topbar-actions-menu__dot {
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  z-index: 1;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--rose);
-  box-shadow: 0 0 0 2px var(--bg, #111);
-  pointer-events: none;
-}
-
-.topbar-actions-menu__dot[hidden] {
-  display: none;
 }
 
 .topbar-dots-vertical {
@@ -1538,99 +1495,62 @@ body.module-fullscreen .topbar {
 /* ═══════════════ Material Context Styles ═══════════════ */
 /* Material-spezifische Ergaenzungen */
 
-/* Material-Kacheln */
+/* Kacheln der Lernbereichsseite (_includes/material/content.html): neutral, Farbe tragen nur die Bilder */
 .material-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
 }
 
 .mat-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: transform .18s ease, box-shadow .18s ease;
-  cursor: pointer;
-  text-decoration: none;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
   color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease;
 }
 
 .mat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .25);
+  border-color: color-mix(in srgb, var(--text) 35%, transparent);
+  background: var(--surface-hi);
 }
 
-.mat-card-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.2;
+.mat-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.mat-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.68rem;
-  line-height: 1.1;
-  padding: 4px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface-hi) 88%, transparent);
-  color: var(--text-dim);
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
-}
-
-.gebiet-badge {
-  border-color: color-mix(in srgb, currentColor 28%, var(--border));
-  box-shadow: 0 10px 24px color-mix(in srgb, currentColor 8%, transparent), inset 0 1px 0 rgba(255, 255, 255, .04);
-}
-
-/* Compact material grid (Lernbereich overview) */
-.material-grid--compact {
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 14px;
-}
-
-.mat-card--compact {
-  --hero-accent: var(--accent);
-  background:
-    radial-gradient(ellipse 100% 120% at 50% 90%, color-mix(in srgb, var(--hero-accent) 12%, transparent), transparent 70%),
-    var(--surface);
-  border-color: color-mix(in srgb, var(--hero-accent) 18%, transparent);
-  padding: 14px;
-  gap: 8px;
-  align-items: center;
-  text-align: center;
-}
-
-.mat-card--compact .mat-card-img {
+.mat-card-img {
   width: 64px;
   height: 64px;
   object-fit: contain;
-  border-radius: 8px;
 }
 
-.mat-card--compact .mat-card-title {
-  font-size: 0.85rem;
+.mat-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 @media (max-width: 500px) {
-  .material-grid--compact {
+  .material-grid {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 10px;
   }
 
-  .mat-card--compact {
+  .mat-card {
     padding: 10px;
   }
 
-  .mat-card--compact .mat-card-img {
+  .mat-card-img {
     width: 48px;
     height: 48px;
   }
@@ -3604,7 +3524,7 @@ body.page-home .shell-main {
   align-items: center;
   text-align: center;
   gap: 1rem;
-  max-width: 640px;
+  width: min(100%, 820px);
 }
 
 .site-home__title {
@@ -3622,18 +3542,71 @@ body.page-home .shell-main {
   color: var(--text-dim);
 }
 
-.site-home__flow {
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
-  margin: 0 0 1.25rem;
+.site-home__wege {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 1.5rem;
 }
 
-.site-home__actions {
+.site-home__weg {
   display: flex;
-  justify-content: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text-dim);
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.site-home__weg:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--surface-hi);
+}
+
+.site-home__weg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-home__weg-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.site-home__weg-icon {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+.site-home__weg:hover .site-home__weg-icon {
+  color: var(--accent);
+}
+
+.site-home__weg-text {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .site-home__wege {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .site-home__wege {
+    grid-template-columns: 1fr;
+  }
 }
 
 .site-home__footer {
@@ -3649,14 +3622,6 @@ body.page-home .shell-main {
   font-size: 0.74rem;
   color: var(--text-dim);
   letter-spacing: 0.02em;
-}
-
-.site-home__methods {
-  margin: 2rem 0 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-  opacity: 0.8;
 }
 
 .site-home__copyright {
@@ -3683,10 +3648,6 @@ body.page-home .shell-main {
   .site-home__footer {
     justify-content: center;
     text-align: center;
-  }
-
-  .site-home__methods {
-    display: none;
   }
 }
 

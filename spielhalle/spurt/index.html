@@ -8,6 +8,7 @@
   window.MathJax = { options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../../assets/js/spielstand.js"></script>
 <script src="../stoff.js"></script>
 <style>
   :root {
@@ -299,9 +300,16 @@ const DATEN = {
 };
 const $ = id => document.getElementById(id);
 const SPEICHER = 'lauf-mit-spuren-proto-v1';
-let merk = { best: 0, gesehen: {} };
+let merk = { gesehen: {} };
 try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
 function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
+/* Ergebnisse je Lauf über Spielstand (Browser, mit Konto auch Supabase; assets/js/spielstand.js); Bestwerte werden daraus berechnet.
+   Läufe der Sprungmarken zum Prüfen zählen nicht. */
+const FORMAT = 'arcade:spurt', PROBE = location.hash.startsWith('#finale');
+if (merk.best) Spielstand.melde(FORMAT, { result: { meter: merk.best, alt: true } });   // Bestwert aus der Zeit vor den Ergebnissen
+if ('best' in merk) { delete merk.best; sichere(); }
+const bestwert = () => Math.max(0, ...Spielstand.laeufe(FORMAT).map(z => +z.result.meter || 0));
+Spielstand.beiAenderung(() => { if (G.phase === 'menu') zeigeMenu(); });
 
 const ZP = 6, ZTOR = 12, ZFERN = 70;
 const FARBEN = ['#38e1ff', '#b28dff', '#ffc24a', '#ff6fae'];
@@ -429,7 +437,11 @@ function zeigeBanner() {
 function beende() {
   G.phase = 'finale';
   ['frage', 'unten', 'feedback', 'pause', 'hud', 'banner'].forEach(id => $(id).classList.add('aus'));
-  const neuBest = G.meter > merk.best; if (neuBest) merk.best = Math.round(G.meter); sichere();
+  const neuBest = G.meter > bestwert();
+  if (!PROBE) {
+    const checks = Object.keys(G.proCheck);
+    Spielstand.melde(FORMAT, { checks, result: { meter: Math.round(G.meter), fragen: G.n, richtig: G.k, treffer: checks.map(id => [G.proCheck[id].r, G.proCheck[id].n]) } });
+  }
   zeigeFinale(neuBest);
 }
 
@@ -804,7 +816,8 @@ function bild(ms) {
 function zeigeMenu() {
   $('finale').classList.add('aus'); $('hud').classList.add('aus'); $('menu').classList.remove('aus');
   G.phase = 'menu';
-  $('mBest').textContent = merk.best ? 'Deine beste Strecke: ' + zahl(merk.best) + '\u00a0m' : '';
+  const best = bestwert();
+  $('mBest').textContent = best ? 'Deine beste Strecke: ' + zahl(best) + '\u00a0m' : '';
   $('mStoff').textContent = Stoff.beschreibe(FRAGEN) + '.';
   $('mStoffLink').href = Stoff.spielhalle('spurt');
 }

@@ -1,0 +1,284 @@
+/* Meine Checks (meine-checks/index.html).
+   Baut auf dem Raster der Übersicht (.ub-*, uebersicht.css) und der Stoffauswahl der Spielhalle (.sh-*) auf;
+   hier steht nur, was dazukommt.
+   Farbe nur für Bewertung (grün, orange, rot) und für die Hauptaktion (--accent). */
+
+.mc {
+    --mc-gut: var(--green);
+    --mc-mittel: var(--amber);
+    --mc-schwach: var(--rose);
+}
+
+.mc-laden {
+    margin: 0;
+    color: var(--text-dim);
+}
+
+.mc-fehler {
+    color: var(--rose);
+}
+
+/* ── Begrüßung (aus dem bisherigen Dashboard): Satz nach Tageszeit, Datum, Streak ── */
+.mc-gruss {
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mc-gruss .ub-kopf__titel {
+    margin-bottom: 6px;
+}
+
+.mc-gruss__zeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin: 0;
+    color: var(--text-dim);
+}
+
+.mc-streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.mc-streak i {
+    color: var(--amber);
+}
+
+/* Streak läuft noch, heute aber noch nichts gemacht */
+.mc-streak--offen,
+.mc-streak--offen i {
+    color: var(--text-dim);
+}
+
+/* ── Kopf der Auswahl ── */
+.mc-kopf {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+
+.mc-kopf__titel {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.mc-kopf__meta {
+    margin: 0;
+    color: var(--text-dim);
+}
+
+.mc-knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.mc-knoepfe--eng {
+    margin-top: 0;
+}
+
+/* ── Checks je Lernbereich: Zeile und Raster unverändert aus uebersicht.css ── */
+.mc-lb {
+    margin-top: 18px;
+}
+
+.mc-lb .ub-checks__titel a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.mc-lb .ub-checks__titel a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── Formate über die Auswahl: schmale Leiste direkt unter dem Kopf ── */
+.mc-formate {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0 22px;
+}
+
+.mc-format {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+    color: var(--text-body);
+    text-decoration: none;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.mc-format i {
+    grid-row: 1 / 3;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+}
+
+a.mc-format:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background: var(--surface-hi);
+}
+
+a.mc-format:hover i {
+    color: var(--accent);
+}
+
+a.mc-format:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.mc-format__name {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.mc-format__text {
+    overflow: hidden;
+    color: var(--text-dim);
+    font-size: .8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mc-format--geplant {
+    border-style: dashed;
+    background: transparent;
+    opacity: .65;
+}
+
+/* ── Fortschritt der Auswahl: Module nach Bewertungsfarbe, Zahl links, Legende rechts, Balken darunter ── */
+.mc-stand {
+    margin-bottom: 10px;
+}
+
+.mc-stand__kopf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 18px;
+    margin-bottom: 6px;
+}
+
+.mc-stand__zahl {
+    margin: 0;
+    color: var(--text-body);
+    font-size: .92rem;
+}
+
+.mc-stand__zahl strong {
+    color: var(--text);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.mc-stand__balken {
+    display: flex;
+    gap: 3px;
+    height: 8px;
+}
+
+.mc-stand__teil {
+    flex-basis: 0;
+    border-radius: 3px;
+    background: var(--surface-hi);
+}
+
+.mc-stand__legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin: 0;
+    color: var(--text-dim);
+    font-size: .8rem;
+}
+
+.mc-stand__legende span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.mc-stand__teil[data-ton="gut"],
+.mc-stand__legende [data-ton="gut"]::before {
+    background: var(--mc-gut);
+}
+
+.mc-stand__teil[data-ton="mittel"],
+.mc-stand__legende [data-ton="mittel"]::before {
+    background: var(--mc-mittel);
+}
+
+.mc-stand__teil[data-ton="schwach"],
+.mc-stand__legende [data-ton="schwach"]::before {
+    background: var(--mc-schwach);
+}
+
+/* ── Auswahl bearbeiten ── */
+.mc-felder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.mc-feld {
+    display: grid;
+    gap: 4px;
+    color: var(--text-dim);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.mc-feld input {
+    height: 38px;
+    min-width: 220px;
+    padding: 0 12px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-bg);
+    color: var(--text);
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 400;
+}
+
+.mc-feld input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+@media (max-width: 860px) {
+    .mc-kopf {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mc-formate {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

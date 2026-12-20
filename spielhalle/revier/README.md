@@ -69,7 +69,7 @@ Feld anklicken, „Frage holen“ (Enter), Antwort mit Klick oder 1–4, Einsatz
 
 ## Speicher
 
-`localStorage`, Schlüssel `revier-proto-v1`: `best` (bester Endstand gegen die Rivalin, zu zweit nicht; Bestwerte der früheren festen Stufen werden beim Laden gelöscht), `verlauf` (die letzten 10 eigenen Antworten gegen den Computer als 1/0, über Partien hinweg; Grundlage der Rivalin), `gesehen` (wie oft jede Frage gestellt wurde, Schlüssel `<check_id>#<Index>`), `ton`.
+Ergebnis je Partie gegen die Rivalin über `assets/js/spielstand.js` (Format `arcade:revier`: Endstand, Stand der Rivalin, Treffer je Check und je Einsatz; im Browser und mit Konto in Supabase); der beste Endstand wird daraus berechnet. Partien zu zweit und die Sprungmarken `#auto` und `#finale` zählen nicht. Nur im Browser: `localStorage`, Schlüssel `revier-proto-v1`: `verlauf` (die letzten 10 eigenen Antworten gegen den Computer als 1/0, über Partien hinweg; Grundlage der Rivalin), `gesehen` (wie oft jede Frage gestellt wurde, Schlüssel `<check_id>#<Index>`), `ton`.
 
 ## Prüfen
 

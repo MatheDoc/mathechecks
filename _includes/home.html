@@ -1,16 +1,29 @@
+{% comment %}
+  Startseite: vier Wege, dieselben wie im Menü der Kopfleiste (_includes/topbar.html), in derselben Reihenfolge.
+  Das alte Dashboard bleibt unter /dashboard.html erreichbar, ist aber nicht mehr verlinkt.
+{% endcomment %}
 <div class="site-home">
     <section class="site-home__hero">
         <div class="site-home__hero-inner">
             <h1 class="site-home__title">Mathe<br><em>checken.</em></h1>
-            <p class="site-home__flow">Analysis &middot; Stochastik &middot; Lineare Algebra</p>
-            <div class="site-home__actions">
-                <a href="{{ '/material.html' | relative_url }}" class="btn-ghost">Lernbereiche</a>
-                <a href="{{ '/dashboard.html' | relative_url }}" class="btn-ghost">Dashboard</a>
-            </div>
-            <p class="site-home__methods">
-                Interaktive Aufgaben &middot; KI-Agenten &middot; Active Recall &middot; Feynman
-                &middot; Skripte
-            </p>
+            <nav class="site-home__wege" aria-label="Bereiche">
+                <a class="site-home__weg" href="{{ '/meine-checks/' | relative_url }}">
+                    <span class="site-home__weg-name"><i class="site-home__weg-icon fa-solid fa-list-check" aria-hidden="true"></i> Meine Checks</span>
+                    <span class="site-home__weg-text">Deine Check-Auswahl mit Quoten und Fortschritt.</span>
+                </a>
+                <a class="site-home__weg" href="{{ '/material.html' | relative_url }}">
+                    <span class="site-home__weg-name"><i class="site-home__weg-icon fa-solid fa-layer-group" aria-hidden="true"></i> Lernbereiche</span>
+                    <span class="site-home__weg-text">Analysis, Stochastik, Lineare Algebra, Finanzmathematik.</span>
+                </a>
+                <a class="site-home__weg" href="{{ '/spielhalle/' | relative_url }}">
+                    <span class="site-home__weg-name"><i class="site-home__weg-icon fa-solid fa-gamepad" aria-hidden="true"></i> Spielhalle</span>
+                    <span class="site-home__weg-text">Kurzfragen aus deinem Stoff, verpackt in ein Spiel.</span>
+                </a>
+                <a class="site-home__weg" href="{{ '/planspiele/' | relative_url }}">
+                    <span class="site-home__weg-name"><i class="site-home__weg-icon fa-solid fa-chess-knight" aria-hidden="true"></i> Planspiele</span>
+                    <span class="site-home__weg-text">Führ ein Geschäft und rechne jede Entscheidung selbst durch.</span>
+                </a>
+            </nav>
         </div>
     </section>
 

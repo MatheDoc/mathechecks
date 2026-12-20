@@ -8,6 +8,7 @@
   window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../../assets/js/spielstand.js"></script>
 <script src="../kasse.js"></script>
 <style>
   /* Farben setzt der Schauplatz (SCHAUPLAETZE im Skript) als --<name>; hier stehen nur Rückfallwerte.
@@ -225,23 +226,23 @@ const START_KASSE = 30, BONUS_EX = 10, BONUS_SD = 10, BONUS_VERT = 10, EPS = 1e-
 const geld = x => x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0€';
 const ZAHLWORT = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs'];
 const SOLO = [
-  { nr: 1, type: 'bude', title: 'Kindertag', mix: [200, 40, 60], kurz: 'Ein fertiges Rad übernehmen, kalkulieren und verbessern.', checks: { zug: [ZG(2)], vor: [] },
+  { key: 'kindertag', nr: 1, type: 'bude', title: 'Kindertag', mix: [200, 40, 60], kurz: 'Ein fertiges Rad übernehmen, kalkulieren und verbessern.', checks: { zug: [ZG(2)], vor: [] },
     /* start: das übernommene Rad (ohne Angabe das aus startDesign) */
     varianten: [{}, { mix: [220, 40, 40], start: { e: 1, cats: [{ n: 5, a: 1 }, { n: 1, a: 2.5 }, { n: 0, a: 5 }] } }, { mix: [180, 60, 60], start: { e: 1.5, cats: [{ n: 4, a: 1.5 }, { n: 1, a: 3 }, { n: 0, a: 5 }] } }, { mix: [210, 30, 60], start: { e: 1, cats: [{ n: 3, a: 1 }, { n: 2, a: 2 }, { n: 0, a: 5 }] } }],
     text: 'Du übernimmst die Bude der Abschlussklasse samt ihrem Rad. Heute ist Kindertag auf dem Schulfest: Es kommen vor allem Familien. Kalkuliere das Rad, wie es ist, oder bau es vorher um.' },
-  { nr: 2, type: 'bude', title: 'Die Auflage', kurz: 'Die Schulleitung verlangt eine Mindestquote bei der Auszahlung.', mix: [100, 120, 80], minQuote: 0.6, fine: 40, checks: { zug: [ZG(2), ZG(4)], vor: [] },
+  { key: 'auflage', nr: 2, type: 'bude', title: 'Die Auflage', kurz: 'Die Schulleitung verlangt eine Mindestquote bei der Auszahlung.', mix: [100, 120, 80], minQuote: 0.6, fine: 40, checks: { zug: [ZG(2), ZG(4)], vor: [] },
     varianten: [{}, { minQuote: 0.65 }, { minQuote: 0.55, mix: [110, 110, 80] }, { mix: [90, 130, 80], fine: 50 }],
     text: d => `Die Schulleitung hat Beschwerden gehört und verlangt ab heute eine Auszahlungsquote von mindestens ${Math.round(d.minQuote * 100)}\u00a0%. Am Abend wird kontrolliert; ein Verstoß kostet ${geld(d.fine).replace(',00', '')}.` },
   /* fest: Einsatz und zwei Preise sind vorgegeben, nur die Felderzahlen sind frei; der Zuschuss fließt, wenn Felderzahl und Quote genau stimmen */
-  { nr: 3, type: 'bude', title: 'Der Sponsor', kurz: 'Zwei Preise und die Auszahlungsquote stehen fest. Wie viele Felder bekommt jeder Preis?', mix: [150, 150, 20],
+  { key: 'sponsor', nr: 3, type: 'bude', title: 'Der Sponsor', kurz: 'Zwei Preise und die Auszahlungsquote stehen fest. Wie viele Felder bekommt jeder Preis?', mix: [150, 150, 20],
     fest: { name: 'Getränke Brandt', e: 2, a: [2, 5], felder: 6, quote: 0.75, zuschuss: 40 }, checks: { zug: [ZG(5)], vor: [ZG(2)] },
     varianten: [{}, { fest: { name: 'Getränke Brandt', e: 2, a: [1, 4], felder: 6, quote: 0.75, zuschuss: 40 } }, { fest: { name: 'Getränke Brandt', e: 2, a: [2, 6], felder: 5, quote: 0.75, zuschuss: 40 } }, { fest: { name: 'Getränke Brandt', e: 2, a: [3, 5], felder: 4, quote: 0.75, zuschuss: 40 } }],
     text: d => `Getränke Brandt sponsert heute deine Bude. Das Rad, der Einsatz von ${geld(d.fest.e)} und die beiden Preise sind vorgegeben, und die Plakate hängen schon. Du legst nur noch fest, wie viele Felder jeder Preis bekommt. Hält das Rad, was das Plakat verspricht, zahlt Brandt ${geld(d.fest.zuschuss)} Zuschuss.` },
   /* doppel: zwei Drehs je Spiel, Auszahlung nach der Zahl der Sterne; Entwurf { e, t, a1, a2 } */
-  { nr: 4, type: 'bude', doppel: true, title: 'Der Doppeldreh', kurz: 'Zwei Drehs je Spiel, ausgezahlt wird nach der Zahl der Sterne.', mix: [140, 140, 40], checks: { zug: [ZG(1)], vor: [MZ(5), ZG(2)] },
+  { key: 'doppeldreh', nr: 4, type: 'bude', doppel: true, title: 'Der Doppeldreh', kurz: 'Zwei Drehs je Spiel, ausgezahlt wird nach der Zahl der Sterne.', mix: [140, 140, 40], checks: { zug: [ZG(1)], vor: [MZ(5), ZG(2)] },
     varianten: [{}, { mix: [150, 130, 40], start: { e: 1, t: 4, a1: 1, a2: 3 } }, { mix: [130, 150, 40], start: { e: 1.5, t: 3, a1: 1.5, a2: 5 } }, { mix: [150, 140, 40], start: { e: 1, t: 3, a1: 1.5, a2: 3 } }],
     text: 'Neues Spiel an deiner Bude: Wer spielt, zahlt den Einsatz und dreht zweimal. Ausgezahlt wird nach der Zahl der Sterne, die dabei fallen. Du legst fest, wie viele der 12 Felder einen Stern tragen und was ein Stern und was zwei Sterne bringen. Die Gruppen wollen dasselbe wie immer, nur zählen jetzt Wahrscheinlichkeiten statt Felder.' },
-  { nr: 5, type: 'bude', title: 'Das Finale', mix: [100, 100, 300], kurz: 'Viele Zocker, hohe Auszahlungen und eine Konkurrenzbude nebenan.', checks: { zug: [ZG(2)], vor: [ZG(3)] },
+  { key: 'finale', nr: 5, type: 'bude', title: 'Das Finale', mix: [100, 100, 300], kurz: 'Viele Zocker, hohe Auszahlungen und eine Konkurrenzbude nebenan.', checks: { zug: [ZG(2)], vor: [ZG(3)] },
     rival: { name: 'Krauses Glückseck', design: { e: 3, cats: [{ n: 0, a: 0.5 }, { n: 0, a: 0.5 }, { n: 1, a: 24 }] } },
     varianten: [{}, { mix: [100, 120, 280], rival: { name: 'Krauses Glückseck', design: { e: 2.5, cats: [{ n: 0, a: 0.5 }, { n: 0, a: 0.5 }, { n: 1, a: 20 }] } } },
       { mix: [120, 100, 280], rival: { name: 'Krauses Glückseck', design: { e: 3, cats: [{ n: 0, a: 0.5 }, { n: 0, a: 0.5 }, { n: 2, a: 15 }] } } },
@@ -252,19 +253,19 @@ const SOLO = [
    show: kleinste Bestellung b (mit Abbruch), zelt: μ, σ und schmalstes Intervall [μ−c; μ+c], live: kleinste Zahl der Drehs n,
    histo: kleinste Bestellung b (ohne Abbruch, nur Histogramme) und eine Wette auf P(a ≤ X ≤ b). */
 const WIESN = [
-  { nr: 1, type: 'show', title: 'Die Abendshow', kurz: 'Plüschbären bestellen: so wenige wie möglich, so viele wie nötig.', n: 60, hit: 2, level: 0.95, gage: 100, cost: 2, bonus: 20,
+  { key: 'abendshow', nr: 1, type: 'show', title: 'Die Abendshow', kurz: 'Plüschbären bestellen: so wenige wie möglich, so viele wie nötig.', n: 60, hit: 2, level: 0.95, gage: 100, cost: 2, bonus: 20,
     varianten: [{}, { n: 48 }, { n: 72 }, { n: 54, hit: 3, level: 0.9 }, { n: 66, hit: 3 }],
     checks: { zug: [BV(6)], vor: [BV(2), BV(3)] },
     text: 'Deine Bude hat es aufs Oktoberfest geschafft. Zum Einstand bist du für die Abendshow im Festzelt gebucht: Ausgeloste Gäste drehen auf der Bühne je einmal am Rad. Bleibt es auf einem Bärenfeld stehen, gibt es einen Plüschbären. Die Bären musst du vorher bestellen.' },
-  { nr: 2, type: 'zelt', title: 'Das große Zelt', kurz: 'Lebkuchenherzen zusagen: ein Intervall um den Erwartungswert, so schmal wie möglich.', n: 600, hit: 1, level: 0.95, gage: 100, cost: 1, fine: 60, bonus: 20,
+  { key: 'zelt', nr: 2, type: 'zelt', title: 'Das große Zelt', kurz: 'Lebkuchenherzen zusagen: ein Intervall um den Erwartungswert, so schmal wie möglich.', n: 600, hit: 1, level: 0.95, gage: 100, cost: 1, fine: 60, bonus: 20,
     varianten: [{}, { n: 480 }, { n: 540 }, { n: 660 }],
     checks: { zug: [BV(7), BV(9)], vor: [BV(1)] },
     text: d => `Heute steht dein Rad einen ganzen Tag im großen Festzelt; erfahrungsgemäß wird ${d.n}-mal gedreht. Eines der 12 Felder ist der Hauptgewinn, ein großes Lebkuchenherz. Der Lebkuchenbäcker will vorab wissen, wie viele Herzen er backen soll. Du sagst ihm ein Intervall zu, symmetrisch um den Erwartungswert.` },
-  { nr: 3, type: 'live', title: 'Hauptgewinn live', kurz: 'Wie oft muss gedreht werden, damit vor dem Mikrofon ein Hauptgewinn fällt?', hit: 1, level: 0.9, gage: 100, cost: 1.5, bonus: 20, nMax: 120,
+  { key: 'live', nr: 3, type: 'live', title: 'Hauptgewinn live', kurz: 'Wie oft muss gedreht werden, damit vor dem Mikrofon ein Hauptgewinn fällt?', hit: 1, level: 0.9, gage: 100, cost: 1.5, bonus: 20, nMax: 120,
     varianten: [{}, { level: 0.85 }, { level: 0.8 }, { level: 0.95, cost: 1 }],
     checks: { zug: [BV(6)], vor: [BV(2)] },
     text: 'Ein Radiosender überträgt live aus dem Festzelt und will in der Sendung einen Hauptgewinn erleben. Du legst fest, wie oft auf der Bühne gedreht wird. Jeder Dreh kostet dich einen kleinen Lebkuchen als Trostpreis für den Gast.' },
-  { nr: 4, type: 'histo', title: 'Stromausfall', kurz: 'Kein Rechner, nur zwei Histogramme: Bären bestellen und über eine Wette entscheiden.', n: 36, hit: 2, level: 0.9, gage: 100, cost: 2, bonus: 20,
+  { key: 'stromausfall', nr: 4, type: 'histo', title: 'Stromausfall', kurz: 'Kein Rechner, nur zwei Histogramme: Bären bestellen und über eine Wette entscheiden.', n: 36, hit: 2, level: 0.9, gage: 100, cost: 2, bonus: 20,
     wette: { a: 4, b: 8, win: 20, loss: 40 }, checks: { zug: [BV(5), BV(4)], vor: [BV(2)] },
     varianten: [{}, { n: 30, wette: { a: 3, b: 7, win: 15, loss: 40 } }, { n: 42, wette: { a: 6, b: 9, win: 20, loss: 40 } }, { level: 0.95, wette: { a: 5, b: 8, win: 30, loss: 30 } }, { n: 42, level: 0.95, wette: { a: 5, b: 9, win: 10, loss: 40 } }],
     text: d => `Kurz vor der Show fällt im Zelt der Strom aus und mit ihm dein Binomial-Rechner. Auf der Bühne wird bei Kerzenlicht ${d.n}-mal gedreht; ${ZAHLWORT[d.hit]} der 12 Felder bringen einen Plüschbären. Geblieben sind dir zwei ausgedruckte Histogramme.` },
@@ -274,15 +275,15 @@ const WIESN = [
    regel: Grenze k frei (gesucht: größter erwarteter Ertrag), dazu α und β der eigenen Regel; niveau: Seite und k zum Signifikanzniveau `level` (sonst `fine`);
    umfang: n in Schritten `nStep` (k setzt die Aufsicht zu `level`), die Versicherung trägt den Schaden nur bei β ≤ betaMax; `cost` je Schritt. */
 const VEGAS = [
-  { nr: 1, type: 'regel', title: 'Der Tipp', kurz: 'Zwei von zehn Rädern sollen manipuliert sein. Ab wie vielen Hauptgewinnen im Probelauf legst du ein Rad still?',
+  { key: 'tipp', nr: 1, type: 'regel', title: 'Der Tipp', kurz: 'Zwei von zehn Rädern sollen manipuliert sein. Ab wie vielen Hauptgewinnen im Probelauf legst du ein Rad still?',
     n: 120, hit: 1, hit1: 2, raeder: 10, faul: 2, ertrag: 60, schaden: 200, bonus: 20, checks: { zug: [HT(1)], vor: [BV(3)] },
     varianten: [{}, { n: 96, schaden: 250 }, { n: 108 }, { n: 132, schaden: 300 }, { n: 144, schaden: 250 }],
     text: d => `Aus der Bude ist ein Betrieb geworden: Im Casino Silver Dune laufen zehn deiner Glücksräder, jedes mit eigenem Croupier. Aus der Nachtschicht kommt ein Tipp: Zwei der zehn sollen ihr Rad mit einem Magneten präpariert haben, sodass der Hauptgewinn doppelt so oft fällt und Komplizen abräumen. Welche zwei, weiß niemand. Vor dem Öffnen lässt du jedes Rad ${d.n}-mal zur Probe drehen und zählst die Hauptgewinne.` },
-  { nr: 2, type: 'niveau', title: 'Die Aufsicht', kurz: 'Die Spielaufsicht gibt das Signifikanzniveau vor. Die Entscheidungsregel dazu stellst du selbst auf.',
+  { key: 'aufsicht', nr: 2, type: 'niveau', title: 'Die Aufsicht', kurz: 'Die Spielaufsicht gibt das Signifikanzniveau vor. Die Entscheidungsregel dazu stellst du selbst auf.',
     n: 240, hit: 1, hit1: 2, raeder: 10, faul: 2, ertrag: 60, schaden: 800, level: 0.05, fine: 80, bonus: 20, checks: { zug: [HT(2)], vor: [HT(1), BV(3)] },
     varianten: [{}, { n: 180 }, { n: 204 }, { n: 276 }, { n: 300 }],
     text: d => `High-Roller-Nacht: Die Hauptgewinne sind vervierfacht, ein manipuliertes Rad wird richtig teuer. Zwei deiner zehn Räder sollen wieder präpariert sein. Zugleich hat sich die Gewerkschaft der Croupiers bei der Spielaufsicht beschwert: Wer ehrlich arbeitet, darf nicht leichtfertig stillgelegt werden. Die Aufsicht schreibt deshalb das Signifikanzniveau vor. Geprüft wird heute mit ${d.n} Probedrehs je Rad.` },
-  { nr: 3, type: 'umfang', title: 'Die Versicherung', kurz: 'Beide Fehler zugleich klein halten kostet Probedrehs. Wie viele kaufst du?',
+  { key: 'versicherung', nr: 3, type: 'umfang', title: 'Die Versicherung', kurz: 'Beide Fehler zugleich klein halten kostet Probedrehs. Wie viele kaufst du?',
     hit: 1, hit1: 2, raeder: 10, faul: 2, ertrag: 60, schaden: 800, level: 0.05, betaMax: 0.1, cost: 6, nMin: 60, nMax: 240, nStep: 12, bonus: 20, checks: { zug: [HT(3)], vor: [HT(2), BV(3)] },
     varianten: [{}, { level: 0.1 }, { betaMax: 0.05 }, { level: 0.1, betaMax: 0.05 }],
     text: 'Eine Versicherung bietet an, den Schaden durch manipulierte Räder zu übernehmen, die dein Test übersieht. Ihre Bedingung: Der Test darf ein manipuliertes Rad nur selten durchlassen. Die Entscheidungsregel setzt inzwischen die Aufsicht fest, passend zu deinem Stichprobenumfang. Dir bleibt eine Stellschraube: wie oft jedes Rad zur Probe gedreht wird. Die Probedrehs kosten Zeit am Tisch und damit Geld.' },
@@ -832,15 +833,17 @@ if (typeof document !== 'undefined') (function () {
     if (neu) app.querySelectorAll('[data-zaehl]').forEach(el => zaehle(el, 0, +el.dataset.zaehl, el.dataset.fmt === 'eur' ? eur : sgn, 1100));
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([app]).catch(() => {});
   }
+  /* Kommt der Stand aus dem Konto nach (anderes Gerät, Anmeldung), die Startseite neu zeichnen */
+  Kasse.beiAenderung(() => { if (!S) render(); });
   /* Alle Kapitel in Spielreihenfolge, für Schlösser und Stand (../kasse.js) */
-  const FOLGE = STUFEN.flatMap(st => st.kapitel.map(k => ({ stufe: st.key, kapitel: k.nr, title: k.title })));
+  const FOLGE = STUFEN.flatMap(st => st.kapitel.map(k => ({ key: k.key, stufe: st.key, kapitel: k.nr, title: k.title })));
   /* Kapitel einzeln abgeschlossen: Ergebnis festhalten. Gemeistert heißt: die Rechnung des Kapitels stimmt im ersten Versuch
      (Schulfest: E(X), dazu Auflage eingehalten, Plakat getroffen bzw. Verteilung richtig; Oktoberfest und Las Vegas: genau die richtige Wahl). */
   function meldeKapitel() {
     if (!S.einzeln || S.mode !== 'solo' || S.test) return;
     const d = S.days[0], p = S.players[0], R = S.result, r = R.rows && R.rows[0];
     const ok = R.show ? R.show.bonus > 0 : r.ok.ex && !S.wdh && !r.fine && (!d.fest || r.sponsor > 0) && (!d.doppel || r.ok.vert);
-    Kasse.melde({ spiel: 'bude', stufe: d.stufe, kapitel: d.nr, betrag: p.total, best: p.best, einheit: '€', gemeistert: ok });
+    Kasse.melde({ spiel: 'bude', key: d.key, betrag: p.total, best: p.best, einheit: '€', gemeistert: ok });
   }
   function home() {
     const U = Kasse.uebersicht('bude', FOLGE), u = (s, i) => U[FOLGE.findIndex(k => k.stufe === STUFEN[s].key && k.kapitel === STUFEN[s].kapitel[i].nr)];

@@ -20,7 +20,7 @@
       <text>analysis__produktlebenszyklus__03-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben ist \(u(t)=2t+5\). Wie hoch ist der Umsatz bei der Produkteinführung?</p>]]></text>
+      <text><![CDATA[<p>Gegeben ist \(u(t)=(2t+5)\cdot e^{-t}+3\). Welchem Wert nähert sich der Umsatz langfristig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(u(0)=5\) GE</p>]]></text>
+      <text><![CDATA[<p>\(3\) GE/Jahr</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u(0)=2\) GE</p>]]></text>
+      <text><![CDATA[<p>\(8\) GE/Jahr</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten statt konstanten Term verwendet</p>]]></text>
+        <text><![CDATA[<p>Anfangswert \(u(0)\) statt Grenzwert angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u(5)=0\) GE</p>]]></text>
+      <text><![CDATA[<p>\(0\) GE/Jahr</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert und Nullstelle vertauscht</p>]]></text>
+        <text><![CDATA[<p>konstanten Summanden übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u'(0)=5\) GE</p>]]></text>
+      <text><![CDATA[<p>Der Umsatz wächst unbegrenzt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Funktionswert mit Ableitungswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>angenommen, der Polynomanteil wachse unbegrenzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -97,25 +97,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(3\) GE</p>]]></text>
+      <text><![CDATA[<p>\(3\) GE/Jahr</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0\) GE</p>]]></text>
+      <text><![CDATA[<p>\(0\) GE/Jahr</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktor \(t+3\) bei \(t=0\) zu null gesetzt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\) GE</p>]]></text>
+      <text><![CDATA[<p>\(1\) GE/Jahr</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>nur \(e^0=1\) berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-3\) GE</p>]]></text>
+      <text><![CDATA[<p>\(-3\) GE/Jahr</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstelle des linearen Faktors statt Anfangswert verwendet</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>analysis__produktlebenszyklus__03-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(u\) ist die Umsatzfunktion. Welche Gleichung muss für den Zeitpunkt des Marktaustritts gelöst werden?</p>]]></text>
+      <text><![CDATA[<p>Für \(u(t)=p(t)\cdot e^{-ct}+d\) mit einem Polynom \(p\), \(c>0\) und \(d>0\): Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -150,27 +150,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(u(t)=0\) mit \(t>0\)</p>]]></text>
+      <text><![CDATA[<p>Langfristig nähert sich \(u(t)\) dem Wert \(d\).</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u'(t)=0\)</p>]]></text>
+      <text><![CDATA[<p>Ist \(p\) vom Grad 2, wächst \(u(t)\) unbegrenzt.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für Extremstellen gewählt</p>]]></text>
+        <text><![CDATA[<p>angenommen, das Polynom wachse schneller, als \(e^{-ct}\) abnimmt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u^{\prime\prime}(t)=0\)</p>]]></text>
+      <text><![CDATA[<p>Langfristig nähert sich \(u(t)\) dem Wert \(p(0)+d\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Bedingung für Wendestellen gewählt</p>]]></text>
+        <text><![CDATA[<p>Grenzwert mit dem Anfangswert \(u(0)\) verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(u(0)=0\)</p>]]></text>
+      <text><![CDATA[<p>Hat \(p\) eine positive Nullstelle \(T\), endet der Zyklus bei \(T\).</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Produkteinführung statt positiver Nullstelle betrachtet</p>]]></text>
+        <text><![CDATA[<p>Nullstelle von \(p\) trotz \(d>0\) als Marktaustritt gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>

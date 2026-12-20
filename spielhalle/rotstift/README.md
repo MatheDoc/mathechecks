@@ -61,7 +61,7 @@ Wischen nach rechts oder Knopf „Stimmt“ (Pfeil rechts, S): abhaken. Wischen 
 
 ## Speicher
 
-`localStorage`, Schlüssel `rotstift-proto-v1`: `best` (beste Punktzahl), `stapel` (Zahl der korrigierten Stapel), `tafel` (die vier Felder über alle Stapel), `gesehen` (wie oft jede Frage gestellt wurde, Schlüssel `<check_id>#<Index>`), `ton`.
+Ergebnis je Stapel über `assets/js/spielstand.js` (Format `arcade:rotstift`: Punkte, vier Felder, Treffer je Check; im Browser und mit Konto in Supabase); Bestwert, Zahl der Stapel und die Tafel über alle Stapel werden daraus berechnet. Nur im Browser: `localStorage`, Schlüssel `rotstift-proto-v1`: `gesehen` (wie oft jede Frage gestellt wurde, Schlüssel `<check_id>#<Index>`), `ton`.
 
 ## Prüfen
 

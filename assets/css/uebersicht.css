@@ -195,6 +195,19 @@ a.ub-modul:focus-visible {
     line-height: 16px;
 }
 
+/* Quote in Bewertungsfarbe (data-ton setzt uebersicht.js; auch auf „Meine Checks“) */
+.ub-modul__quote[data-ton="gut"] {
+    color: var(--green);
+}
+
+.ub-modul__quote[data-ton="mittel"] {
+    color: var(--amber);
+}
+
+.ub-modul__quote[data-ton="schwach"] {
+    color: var(--rose);
+}
+
 /* ── Podcast ────────────────────────────────────────── */
 
 .ub-podcast {

@@ -63,7 +63,7 @@ Bei Planspielen bestimmt das Szenario die Mathematik. Eine allgemeine Regel wie 
 Mit dem Autor besprochen und gebaut am 2026-12-20 (Sichtung offen). Die Planspiele werden getrennt entwickelt; gemeinsam ist ein kleiner Baustein (`planspiele/kasse.js`, Aufbau in `planspiele/README.md`).
 
 - **In jedem Planspiel läuft eine Kasse mit**, rechts oben, in allen Planspielen gleich gestaltet. Jedes Spiel behält seine Währung (Bude €, Velotec GE) und seine Startkasse je Kapitel; jedes Planspiel steht für sich.
-- **Je abgeschlossenem Kapitel wird eine Zeile festgehalten:** Spiel, Stufe, Kapitel, verdienter Betrag und bestmöglicher Betrag in Spielwährung, gemeistert (ja/nein), Zeitpunkt. Vorerst im Browser; mit Konto später als Tabelle nach dem Muster der Format-Ereignisse (`lernformate.md`).
+- **Je abgeschlossenem Kapitel wird eine Zeile festgehalten:** Spiel, Stufe, Kapitel, verdienter Betrag und bestmöglicher Betrag in Spielwährung, gemeistert (ja/nein), Zeitpunkt. Im Browser und mit Konto in der Tabelle der Format-Ereignisse (siehe „Speicherung: Browser und Konto“).
 - **Vergleichbar ist der Anteil am Bestmöglichen** (Betrag durch bestmöglichen Betrag, 0 bis 1), nicht der Betrag. Eine Gesamtkasse über alle Planspiele ist damit später möglich (Zukunft, nicht entschieden).
 - **Wiederholungen:** Jeder Lauf wird aufbewahrt; angezeigt wird das beste Ergebnis nach Anteil. Gemeistert bleibt gemeistert. Keine Summe über Läufe, sie würde Spielzeit belohnen.
 - **Aufstieg über Schlösser, einheitlich für alle Planspiele:** Offen ist das erste Kapitel und jedes, dessen Vorgänger gemeistert ist, über die Stufen hinweg (Las Vegas erreicht nur, wer Schulfest und Oktoberfest gemeistert hat). Das ist die schlanke Fassung der Stempel-Idee: Der Stempel ist „gemeistert“, eine eigene Prüfung je Stufe gibt es nicht.
@@ -71,7 +71,47 @@ Mit dem Autor besprochen und gebaut am 2026-12-20 (Sichtung offen). Die Planspie
 - **Spätere Kapitel dürfen Früheres wieder aufgreifen** (Autor, 2026-12-20, ausdrücklich erwünscht): Fragen zu Vorgängerkapiteln und -stufen sind erlaubt und bringen Mischung in die Fragearten.
 - **Alles öffnen:** `?frei` an der Adresse eines Spiels öffnet alle Kapitel (zum Prüfen und als Link für eine Klasse, die später einsteigt) und bleibt im Browser gemerkt; `?frei=0` nimmt es zurück.
 
-Offen: ob die Kette zu streng ist (Velotec verlangt jede Entscheidung höchstens 2 % unter der besten; wer hängen bleibt, kommt nur über `?frei` weiter); bei vier bis fünf Varianten je Kapitel wiederholt sich eine Lösung nach einigen Versuchen; die Kennung eines Kapitels ist Stufe plus Nummer, beim Umsortieren von Kapiteln verfällt der Stand; Seitenkapitel (nicht in der Kette) gibt es noch nicht; Gesamtkasse, Statistik und Übernahme ins Konto.
+Offen: ob die Kette zu streng ist (Velotec verlangt jede Entscheidung höchstens 2 % unter der besten; wer hängen bleibt, kommt nur über `?frei` weiter); bei vier bis fünf Varianten je Kapitel wiederholt sich eine Lösung nach einigen Versuchen; die Kennung eines Kapitels ist Stufe plus Nummer, Seitenkapitel (nicht in der Kette) gibt es noch nicht; Gesamtkasse, Statistik und Übernahme ins Konto.
+
+## Speicherung: Browser und Konto
+
+Entschieden und gebaut am 2026-12-20 für Spielhalle und Planspiele (Baustein `assets/js/spielstand.js`, Tabelle `format_runs`, Migration eingespielt). Geprüft ist der Abgleich mit einer nachgestellten Datenbank und das Speichern als Gast im Browser; mit einem echten Konto hat es noch niemand durchgespielt.
+
+- **Drei Klassen von Daten:**
+  - *Einstellungen* bleiben im Browser: zuletzt gewähltes Spiel, Ton, `?frei`, letzte freie Stoffauswahl (`spielhalle-stoff`).
+  - *Ergebnisse* gehen mit Konto in die Datenbank: eine Zeile je abgeschlossenem Kapitel bzw. je beendeter Partie, nur angehängt, nie überschrieben.
+  - *Stände* werden nicht gespeichert, sondern aus den Ergebnissen berechnet: gemeistert, Schlösser, Bestwert, Rotstift-Tafel über alle Stapel (wie heute schon in `kasse.js`).
+- **Je Spiel:**
+
+| | Ergebnis (mit Konto dauerhaft) | nur Browser | flüchtig |
+|---|---|---|---|
+| Planspiele | Lauf je Kapitel wie in der Kasse (Spiel, Kapitel, Betrag, bestmöglicher Betrag, gemeistert, Zeitpunkt) | `?frei`, gewähltes Spiel | Stand mitten im Kapitel |
+| Spurt | je Lauf: Stoff, Strecke, Treffer je Check | `gesehen` | laufende Partie |
+| Revier | je Partie: Stoff, Endstand, Treffer je Check und Einsatz | `gesehen`, `verlauf` (Rivalin), `ton` | laufende Partie |
+| Rotstift | je Stapel: Stoff, Punkte, vier Felder, Treffer je Check | `gesehen`, `ton` | laufender Stapel |
+
+- **Kein Spielstand mitten im Kapitel oder in der Partie:** Kapitel sind kurz, jeder Start zieht andere Zahlen. Der Spielstand eines Planspiels über mehrere Kapitel ist die Liste der gemeisterten Kapitel.
+- **`gesehen` bleibt im Browser:** Der Schlüssel hängt am Index der Frage in der Testdatei, stabile Frage-IDs gibt es nicht. Auf einem neuen Gerät beginnt die Mischung von vorn.
+- **Quoten bleiben unberührt.** Arcade-Antworten entstehen unter Spielmechanik (Zeitdruck, Einsatz, im Rotstift ein Urteil statt einer Antwort), Planspiel-Entscheidungen gehören zu keinem einzelnen Check. Die Treffer je Check stehen im Ergebnis und können in Meine Checks später als Hinweis erscheinen, nicht als Quote.
+- **XP: vorerst keine.** Vorgemerkt: einmalig je erstmals gemeistertem Planspiel-Kapitel (nicht farmbar); lässt sich aus den gespeicherten Ergebnissen nachziehen. Keine XP je Arcade-Treffer (belohnt Raten und Dauerspielen).
+- **Gäste und Angemeldete, eine Regel:**
+  - *Gast:* Ergebnisse liegen im Browser.
+  - *Angemeldet:* Die Datenbank gilt. Der Browser hält nur eine Kopie für schnelles Anzeigen und für Ausfälle; nicht Gesendetes wird beim nächsten Laden nachgereicht.
+  - *Anmelden:* Gast-Ergebnisse dieses Browsers werden ins Konto übernommen und aus dem Gast-Bestand entfernt. Weil nur angehängt wird, gibt es keinen Konflikt; jede Zeile trägt eine ID vom Entstehen an, doppeltes Senden verdoppelt nichts. Gemeistert bleibt gemeistert, gleich von welchem Gerät.
+  - *Abmelden:* Die Konto-Kopie im Browser wird gelöscht, der Browser ist wieder ein leerer Gast (Schulrechner: Der Nächste erbt keine offenen Kapitel).
+  - *Gerätewechsel:* Der Stand kommt aus dem Konto; Einstellungen und `gesehen` wandern nicht mit.
+- **Eine Tabelle gemeinsam mit den Format-Ereignissen** (`format_runs`, `lernformate.md`): wer, Format bzw. Spiel, Einheit (Kapitel) oder Stoff, Ergebnis als JSON, Zeitpunkt, ID vom Client. Schreiben über eine RPC, Lesen per RLS (`datenbank.md`, „Sicherheit“). Die Übernahme beim Anmelden wird damit einmal gelöst, für Spiele und Formate.
+- **Stoffauswahl und Meine Checks:** Im Konto gibt es genau eine Auswahl, die von Meine Checks, als Liste von `check_id`s. Das Textformat `lernbereich:1-5` ist nur Transport in der URL (es hängt an Check-Nummern). Die Spielhalle speichert keine Auswahl im Konto: Es gilt die URL, sonst die letzte Auswahl im Browser. Meine Checks übergibt die Auswahl per `?stoff=…`; Angemeldete mit Auswahl bekommen in der Spielhalle einen Knopf „Meine Checks“ als Vorbelegung. Ein Start aus Meine Checks überschreibt die letzte Auswahl im Browser.
+
+Verworfen: ein Zustands-Blob je Spiel, bei dem die neuere Fassung gewinnt (wie bei den Notizen; zwei Geräte überschreiben sich, keine Statistik); Speichern nur mit Konto (nimmt Gästen die Schlösser); alles im Browser lassen (kein Gerätewechsel).
+
+Umsetzung (2026-12-20, vom Autor freigestellt):
+
+- **Kennung je Kapitel:** Jedes Kapitel hat einen festen `key` (kurzes Wort, z. B. `kindertag`), der beim Umsortieren und Umbenennen bleiben muss; ein Ergebnis nennt Spiel und `key`, nicht mehr Stufe plus Nummer. Ältere Zeilen im Browser (`planspiele-kasse`) und die alten Bestwerte der Arcade-Spiele werden beim ersten Laden einmal übersetzt.
+- **Ein Baustein für beide Familien** (`assets/js/spielstand.js`, `Spielstand.melde`, `.laeufe`, `.beiAenderung`): hält Ergebnisse im Browser, sendet sie mit Konto, übernimmt beim Anmelden und räumt beim Abmelden auf. Die Kasse der Planspiele und die Arcade-Spiele rufen ihn auf; die Spiele selbst kennen Supabase nicht. Ohne Server (Doppelklick) arbeitet er nur mit dem Browser. Gäste laden die Supabase-Bibliothek nicht. Kommt der Stand aus dem Konto nach, zeichnet das Spiel sein Startbild neu.
+- **Formate:** `planspiel:<spiel>` mit dem Kapitel-`key` als Einheit und dem Ergebnis `{ betrag, best, einheit, gemeistert }`; `arcade:spurt` (`meter`, `fragen`, `richtig`), `arcade:revier` (`stand`, `gegner`, `einsatz`; nur gegen die Rivalin), `arcade:rotstift` (`punkte`, `max`, `tafel`), jeweils mit `treffer` als Paaren [richtig, gesamt] parallel zu den Checks. Läufe der Sprungmarken zum Prüfen werden nicht festgehalten.
+- **Grenzen:** Je Format hält der Browser und lädt das Konto die neuesten 300 Ergebnisse; wer ein Arcade-Spiel öfter gespielt hat, dessen Bestwert rechnet nur über diese. Auf einem gemeinsam genutzten Rechner gehen Ergebnisse, die jemand als Gast erspielt hat, an das Konto, das sich dort als Nächstes anmeldet.
+- **Felder von `format_runs`:** `id` (UUID, vom Client beim Entstehen vergeben), `user_id`, `format_key` (z. B. `planspiel:bude`, `arcade:spurt`), `unit_key` (Kapitel-`key`, sonst leer), `check_ids` (die in der Partie gefragten Checks, sonst leer; nicht die ganze Stoffauswahl), `result` (JSON, in der Größe begrenzt), `finished_at`. Geschrieben wird über die RPC `record_format_runs`, die eine schon vorhandene `id` und ungültige Einträge still übergeht (`datenbank.md`).
 
 ## Prototyp: Die Bude
 
@@ -411,7 +451,7 @@ Verworfen als Rahmen: Auftragsfertiger „Schicht“ (dem Autor zu schlicht), La
 
 - **Bezüge der Planspiele zur übrigen Plattform** (Link ins Training oder zum Lernbereich, wann er erscheint): noch nicht entschieden, soll am Ende für alle Planspiele gleich sein. Bis dahin bleiben die Links in Bude und Velotec, wie sie sind; sie hängen je Spiel an einer Funktion (`lernLink`) und lassen sich dort gemeinsam ändern oder entfernen.
 
-1. Wo die Spiele in der Oberfläche liegen (Arcade: Spielhalle im Drei-Punkte-Menü, siehe oben; Planspiele vorläufig auf eigener Seite `/planspiele/` darunter, Aufbau in `planspiele/README.md`) und ob sie in Quoten, XP oder Gutschriften zählen.
+1. Wo die Spiele in der Oberfläche liegen (Arcade: Spielhalle im Drei-Punkte-Menü, siehe oben; Planspiele vorläufig auf eigener Seite `/planspiele/` darunter, Aufbau in `planspiele/README.md`). Quoten und XP: entschieden, siehe „Speicherung: Browser und Konto“.
 2. Wie ein Spiel an Checks gebunden wird (Planspiel: Kapitel mit Checkliste, siehe „Zuschnitt der Planspiele“; Arcade: Stoffauswahl) und wie der Anschluss in die Module aussieht.
 3. Gemeinsame Gestaltung des Spielbereichs (eigene Optik, gemeinsame Bausteine für Auswertung und Progression).
-4. Speicherung von Spielständen und Progression: für die Planspiele im Browser gebaut (siehe „Kasse und Aufstieg der Planspiele“); offen sind das Konto (vgl. Format-Ereignisse in `lernformate.md`), eine Gesamtkasse und die Arcade-Spiele.
+4. Speicherung von Spielständen und Progression: für die Planspiele im Browser gebaut (siehe „Kasse und Aufstieg der Planspiele“); Konto und Arcade-Spiele sind gebaut (siehe „Speicherung: Browser und Konto“, mit echtem Konto noch nicht erprobt). Offen bleibt eine Gesamtkasse.

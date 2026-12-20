@@ -1,38 +1,47 @@
 /* Gemeinsamer Baustein aller Planspiele: Kasse, Stand je Kapitel, Aufstieg (planspiele/README.md, „Kasse und Aufstieg“).
-   Jedes Spiel bindet die Datei mit <script src="../kasse.js"></script> ein und nutzt:
+   Jedes Spiel bindet davor ../../assets/js/spielstand.js und dann diese Datei ein und nutzt:
      Kasse.anzeige(label, wert, attr)  Kassenanzeige der Kopfzeile, in allen Planspielen gleich
      Kasse.melde(lauf)                 ein abgeschlossenes Kapitel festhalten
      Kasse.uebersicht(spiel, folge)    je Kapitel: offen, gemeistert, Marke und Hinweis für die Kapitelkarte
      Kasse.fortschritt(spiel, folge)   „3 von 12 Kapiteln gemeistert“
-     Kasse.laeufe(), Kasse.stand(spiel), Kasse.anteil(lauf), Kasse.frei
-   Ein Lauf ist { spiel, stufe, kapitel, betrag, best, einheit, gemeistert }; v und zeit kommen hier dazu.
-   Der Stand liegt im Browser (localStorage); später tritt an die Stelle von lesen/schreiben das Konto. */
+     Kasse.beiAenderung(fn)            fn läuft, wenn der Abgleich mit dem Konto den Stand geändert hat (Startseite neu zeichnen)
+     Kasse.laeufe(spiel), Kasse.stand(spiel), Kasse.anteil(lauf), Kasse.frei
+   Ein Lauf ist { spiel, key, betrag, best, einheit, gemeistert }; key ist die feste Kennung des Kapitels, die Zeit kommt dazu.
+   Gespeichert wird über Spielstand (Browser, mit Konto auch Supabase), Format 'planspiel:<spiel>', Einheit = key. */
 window.Kasse = (function () {
-  const KEY = 'planspiele-kasse', KEY_FREI = 'planspiele-frei', V = 1;
-  let speicher = null, fluechtig = [];   /* ohne Browser-Speicher gilt der Stand bis zum Neuladen */
-  try { speicher = window.localStorage; speicher.getItem(KEY); } catch (e) { speicher = null; }
+  const KEY_ALT = 'planspiele-kasse', KEY_FREI = 'planspiele-frei';
+  let speicher = null;
+  try { speicher = window.localStorage; speicher.getItem(KEY_FREI); } catch (e) { speicher = null; }
+  const format = spiel => 'planspiel:' + spiel;
 
-  function laeufe() {
-    if (!speicher) return fluechtig;
-    try { const d = JSON.parse(speicher.getItem(KEY)); return d && d.v === V && Array.isArray(d.laeufe) ? d.laeufe : []; } catch (e) { return []; }
+  function laeufe(spiel) {
+    return Spielstand.laeufe(format(spiel)).map(z => ({ spiel, key: z.unit, betrag: z.result.betrag, best: z.result.best, einheit: z.result.einheit, gemeistert: z.result.gemeistert, zeit: z.zeit }));
   }
   const r2 = x => Math.round(x * 100) / 100;
-  function melde(l) {
-    const zeile = { spiel: l.spiel, stufe: l.stufe, kapitel: l.kapitel, betrag: r2(l.betrag), best: r2(l.best), einheit: l.einheit,
-      gemeistert: l.gemeistert == null ? null : !!l.gemeistert, zeit: new Date().toISOString() };
-    const alle = laeufe().concat([zeile]);
-    if (speicher) try { speicher.setItem(KEY, JSON.stringify({ v: V, laeufe: alle })); return zeile; } catch (e) { speicher = null; }
-    fluechtig = alle;
-    return zeile;
+  function melde(l, zeit) {
+    Spielstand.melde(format(l.spiel), { unit: l.key, zeit, result: { betrag: r2(l.betrag), best: r2(l.best), einheit: l.einheit, gemeistert: l.gemeistert == null ? null : !!l.gemeistert } });
+  }
+  /* Stände aus der Zeit vor den festen Kennungen (Schlüssel planspiele-kasse, Kapitel als Stufe plus Nummer) einmal übersetzen */
+  function uebersetzeAlt(spiel, folge) {
+    if (!speicher) return;
+    try {
+      const d = JSON.parse(speicher.getItem(KEY_ALT) || 'null');
+      if (!d || !Array.isArray(d.laeufe)) return;
+      const rest = d.laeufe.filter(l => l.spiel !== spiel);
+      d.laeufe.filter(l => l.spiel === spiel).forEach(l => {
+        const k = folge.find(f => f.stufe === l.stufe && f.kapitel === l.kapitel);
+        if (k) melde({ ...l, key: k.key }, l.zeit);
+      });
+      if (rest.length) speicher.setItem(KEY_ALT, JSON.stringify({ v: d.v, laeufe: rest })); else speicher.removeItem(KEY_ALT);
+    } catch (e) { /* dann bleibt der alte Stand liegen */ }
   }
   /* Anteil am Bestmöglichen, 0 bis 1: die Größe, in der Spiele mit verschiedenen Währungen vergleichbar sind */
   const anteil = l => l.best > 0 ? Math.max(0, Math.min(1, l.betrag / l.best)) : 0;
-  const kennung = l => l.stufe + '/' + l.kapitel;
-  /* Stand eines Spiels je Kapitel („stufe/nr“): Zahl der Läufe, bestes (nach Anteil) und letztes Ergebnis; gemeistert bleibt gemeistert */
+  /* Stand eines Spiels je Kapitel (key): Zahl der Läufe, bestes (nach Anteil) und letztes Ergebnis; gemeistert bleibt gemeistert */
   function stand(spiel) {
     const s = {};
-    laeufe().filter(l => l.spiel === spiel).forEach(l => {
-      const e = s[kennung(l)] || (s[kennung(l)] = { n: 0, gemeistert: false, bestes: l, letztes: l });
+    laeufe(spiel).forEach(l => {
+      const e = s[l.key] || (s[l.key] = { n: 0, gemeistert: false, bestes: l, letztes: l });
       e.n++; e.letztes = l; if (l.gemeistert) e.gemeistert = true; if (anteil(l) > anteil(e.bestes)) e.bestes = l;
     });
     return s;
@@ -47,13 +56,14 @@ window.Kasse = (function () {
   const SCHLOSS = '<svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true"><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="currentColor"/></svg>';
   const HAKEN = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 6.5l2.8 2.8L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const prozent = a => Math.round(a * 100) + '\u00a0%';
-  /* folge: alle Kapitel des Spiels in Spielreihenfolge als { stufe, kapitel, title }.
+  /* folge: alle Kapitel des Spiels in Spielreihenfolge als { key, stufe, kapitel, title }.
      Offen ist das erste Kapitel und jedes, dessen Vorgänger gemeistert ist; mit ?frei alle. */
   function uebersicht(spiel, folge) {
+    uebersetzeAlt(spiel, folge);
     const s = stand(spiel);
     return folge.map((k, i) => {
-      const e = s[kennung(k)] || null, vor = i > 0 ? folge[i - 1] : null;
-      const offen = frei || !vor || !!(s[kennung(vor)] && s[kennung(vor)].gemeistert);
+      const e = s[k.key] || null, vor = i > 0 ? folge[i - 1] : null;
+      const offen = frei || !vor || !!(s[vor.key] && s[vor.key].gemeistert);
       const marke = e && e.gemeistert ? `<span class="ps-marke ok">${HAKEN}gemeistert</span>`
         : !offen ? `<span class="ps-marke zu">${SCHLOSS}gesperrt</span>`
         : e ? `<span class="ps-marke teil">bisher ${prozent(anteil(e.bestes))}</span>` : '';
@@ -80,5 +90,5 @@ window.Kasse = (function () {
   button:disabled:has(.ps-marke.zu) { cursor: not-allowed; filter: saturate(.35) brightness(.8); transform: none !important; box-shadow: none !important; }`;
   document.head.appendChild(css);
 
-  return { melde, laeufe, stand, anteil, uebersicht, fortschritt, anzeige, frei };
+  return { melde, laeufe, stand, anteil, uebersicht, fortschritt, anzeige, frei, beiAenderung: Spielstand.beiAenderung };
 })();

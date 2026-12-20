@@ -34,6 +34,7 @@ Ist-Stand der persistenten Plattform: welche Tabelle und welche RPC wofür da is
 | `learning_activity_attempts` | frühere Recall-/Feynman-Entscheidungen (`can_do`/`repeat`); nur noch Historie, wird nicht mehr geschrieben |
 | `user_ai_request_counters` | KI-Anfragen je Nutzer und Tag |
 | `user_check_notes` | eigene Notiz je Nutzer und Check (Text, höchstens 20 000 Zeichen, `updated_at`); Werkzeug „Notizen“. Lesen per RLS, Schreiben nur über `save_check_note`. Bei Umnummerierung von Checks mit umschlüsseln |
+| `format_runs` | Ergebnisse von Spielen und (später) Formaten, nur angehängt: eine Zeile je abgeschlossenem Planspiel-Kapitel bzw. beendeter Arcade-Partie (`format_key` wie `planspiel:bude`, `unit_key` = Kapitel, `check_ids` = gefragte Checks, `result` als JSON, `id` vom Client). Kein Einfluss auf Quoten, XP oder Gutschriften; Stände berechnet der Client. Lesen per RLS, Schreiben nur über `record_format_runs`. Bei Umnummerierung von Checks `check_ids` mit umschlüsseln. Regeln: `spiele.md`, „Speicherung: Browser und Konto“ |
 | `system_settings` | zentrale Systemwerte mit Kurzbeschreibung (`feed.*`, `proficiency.*`, `xp.*` …) |
 
 ## RPCs für angemeldete Nutzer
@@ -42,6 +43,7 @@ Ist-Stand der persistenten Plattform: welche Tabelle und welche RPC wofür da is
 |---|---|
 | Konto | `update_own_profile`, `delete_current_user_account` |
 | Notizen | `save_check_note` (speichert, leerer Text löscht; ältere Fassung überschreibt keine neuere) |
+| Spiele und Formate | `record_format_runs` (hängt eigene Ergebnisse an; vorhandene `id` und ungültige Einträge werden übergangen) |
 | Session | `save_active_learning_session`, `delete_active_learning_session`, `create_shared_session`, `get_shared_session` |
 | Aktivität | `record_user_activity` (alle Module), `complete_session_start` (Start eines Lernbereichs), `award_xp` |
 | Feed | `get_feed_recommendation`, `feed_attention_summary` |
@@ -58,6 +60,7 @@ Interne Hilfsfunktionen ohne Nutzer-Freigabe, u. a.: `credit_session_activity` (
 - **Aktivität abschließen:** Das Modul ruft `record_user_activity` auf (Start: `complete_session_start`). Das schreibt das Ereignis und, falls die Aktivität zur aktiven Session gehört, die Gutschrift.
 - **XP:** `award_xp` sofort je richtiger Teilantwort bzw. KI-Auswertung.
 - **Notizen:** `assets/js/modules/ui/notes-store.js` speichert jede Notiz im Browser und mit Konto über `save_check_note`. Beim Öffnen werden Browser- und Konto-Fassung verglichen, die neuere gewinnt (auch ein geleerter Stand). Ohne Konto bleiben Notizen im Browser.
+- **Spielergebnisse:** `assets/js/spielstand.js` hält jedes Ergebnis im Browser und sendet es mit Konto über `record_format_runs`. Beim Laden eines Spiels wird Offenes nachgereicht und der Stand des Formats aus dem Konto geholt; beim Anmelden gehen Gast-Ergebnisse ins Konto über, beim Abmelden wird die Kopie im Browser gelöscht. Die Spielseiten haben keinen Jekyll-Kopf und lesen die Supabase-Werte aus `assets/js/platform/supabase-config.json`.
 
 ## Offene Fragen
 

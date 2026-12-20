@@ -114,7 +114,7 @@ function getAccountRedirectUrl() {
 }
 
 function getDashboardRedirectUrl() {
-  return buildAccountUrl("/dashboard.html");
+  return buildAccountUrl("/meine-checks/");
 }
 
 function getPostAuthRedirectUrl(fallbackPath = "") {
@@ -574,7 +574,7 @@ async function handleCredentialAuth(event, supabase) {
     setStatus("Anmeldung erfolgreich.", "success");
     form?.reset();
     redirectAfterSuccessfulAuth({
-      fallbackPath: "/dashboard.html",
+      fallbackPath: "/meine-checks/",
       replace: false,
     });
     return;
@@ -865,7 +865,7 @@ async function initKontoPage() {
       if (event === "SIGNED_IN" && arrivedFromAuthRedirect && !recoveryMode) {
         arrivedFromAuthRedirect = false;
         cleanupAuthUrl();
-        if (redirectAfterSuccessfulAuth({ fallbackPath: "/dashboard.html" })) {
+        if (redirectAfterSuccessfulAuth({ fallbackPath: "/meine-checks/" })) {
           return;
         }
       }
@@ -910,7 +910,7 @@ async function initKontoPage() {
   currentUser = state.user || null;
   applyUiState(currentUser, recoveryMode);
 
-  if (state.user && arrivedFromAuthRedirect && !recoveryMode && redirectAfterSuccessfulAuth({ fallbackPath: "/dashboard.html" })) {
+  if (state.user && arrivedFromAuthRedirect && !recoveryMode && redirectAfterSuccessfulAuth({ fallbackPath: "/meine-checks/" })) {
     return;
   }
 

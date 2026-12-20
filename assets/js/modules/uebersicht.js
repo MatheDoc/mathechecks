@@ -88,6 +88,10 @@ export async function initUebersichtModule({ root = document.querySelector(".ub"
     raten[key] = ergebnisse[i]?.ok ? rateJeCheck(ergebnisse[i].data) : new Map();
   });
 
+  // Module ohne Quote (Video, Skript, Arbeitsblatt) tragen einen Strich, sobald Quoten erscheinen:
+  // Dort fehlt nichts, es gibt nur keine Quote.
+  root.querySelectorAll("a.ub-modul .ub-modul__quote:not([data-quote])").forEach((slot) => { slot.textContent = "–"; });
+
   root.querySelectorAll(".ub-check[data-check-id]").forEach((row) => {
     const checkId = row.dataset.checkId;
     row.querySelectorAll("[data-quote]").forEach((slot) => {
@@ -95,6 +99,8 @@ export async function initUebersichtModule({ root = document.querySelector(".ub"
       if (!Number.isFinite(rate)) return;
       const text = `${Math.round(rate)} %`;
       slot.textContent = text;
+      // Bewertungsfarbe wie überall: ab 80 % grün, ab 50 % orange, darunter rot (uebersicht.css)
+      slot.dataset.ton = rate >= 80 ? "gut" : rate >= 50 ? "mittel" : "schwach";
       const link = slot.closest("a");
       if (link) link.setAttribute("aria-label", `${link.getAttribute("aria-label")}, Quote ${text}`);
     });

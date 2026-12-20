@@ -8,6 +8,7 @@
   window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../../assets/js/spielstand.js"></script>
 <script src="../kasse.js"></script>
 <style>
   :root {
@@ -902,6 +903,8 @@ if (typeof document !== 'undefined') (function () {
     ({ home, plan, lauf, bericht, bilanz })[S ? S.phase : 'home']();
     satz(app); if (neu) scrollTo(0, 0);
   }
+  /* Kommt der Stand aus dem Konto nach (anderes Gerät, Anmeldung), die Startseite neu zeichnen */
+  Kasse.beiAenderung(() => { if (!S) render(); });
   const marke = () => '<span class="brand">Außen<b>posten</b></span>';
   const imKapitel = () => S.liste.filter(r => r.kap === q().kap);
   function topbar() {
@@ -1067,7 +1070,7 @@ if (typeof document !== 'undefined') (function () {
   }
   function meldeKapitel() {
     if (S.test) return; const kap = q().kap, Z = S.log.filter(l => l.kap === kap);
-    Kasse.melde({ spiel: 'aussenposten', stufe: kap.stufe, kapitel: kap.nr, betrag: sum(Z.map(l => l.netto)), best: sum(Z.map(l => l.best)), einheit: 'Cr', gemeistert: gemeistert(Z) });
+    Kasse.melde({ spiel: 'aussenposten', key: kap.key, betrag: sum(Z.map(l => l.netto)), best: sum(Z.map(l => l.best)), einheit: 'Cr', gemeistert: gemeistert(Z) });
   }
   function bilanz() {
     const kap = q().kap, Z = S.log.filter(l => l.kap === kap), ok = gemeistert(Z), nK = sum(Z.map(l => l.kalkOk)), aK = sum(Z.map(l => l.kalkN)), offen = [...new Set(Z.filter(l => !l.ok || l.kalkOk < l.kalkN).map(l => l.r.check))], mehr = S.nr < S.liste.length - 1;

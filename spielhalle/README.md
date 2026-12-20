@@ -25,10 +25,11 @@ Eine Auswahl ist Text: je Lernbereich (Slug) die Nummern der Checks, Bereiche mi
 ## Ein Spiel aufnehmen
 
 1. Ordner `spielhalle/<name>/` mit `index.html` (ohne Jekyll-Kopf) und `README.md`.
-2. Im Spiel `<script src="../stoff.js"></script>` laden und im Hauptskript (`<script type="module">`) `const DATEN = await Stoff.lade();`. Die Checks für die Fragen kommen aus `Stoff.reihum(...)`. Das Spiel wählt keinen Stoff selbst; es zeigt `Stoff.beschreibe(DATEN)` und einen Link `Stoff.spielhalle('<name>')` („Stoff ändern“).
+2. Im Spiel `<script src="../../assets/js/spielstand.js"></script>` und `<script src="../stoff.js"></script>` laden und im Hauptskript (`<script type="module">`) `const DATEN = await Stoff.lade();`. Die Checks für die Fragen kommen aus `Stoff.reihum(...)`. Das Spiel wählt keinen Stoff selbst; es zeigt `Stoff.beschreibe(DATEN)` und einen Link `Stoff.spielhalle('<name>')` („Stoff ändern“).
 3. Ausgänge zur Spielhalle (`../?spiel=<name>`): im Startbild oben links „← Spielhalle“, während des Spiels ein ✕ in der Kopfzeile, in der Auswertung ein Knopf „Zur Spielhalle“ (Spurt zusätzlich in der Pause).
    Während einer Partie fragt der Browser beim Verlassen nach (`Stoff.schuetze(() => <Partie läuft>)`, Ereignis `beforeunload`); Startbild und Auswertung lassen sich ohne Rückfrage verlassen.
-4. Kachel in `index.html` ergänzen: `data-spiel` (Ordnername), `data-min` (Mindestzahl an Checks, darunter ist „Los“ gesperrt), optional `data-gut-ab` (darunter erscheint ein Hinweis), Vorschaubild als SVG in der Optik des Spiels, ein Satz zum Spiel, ein Merkmal.
+4. Am Ende einer Partie das Ergebnis festhalten: `Spielstand.melde('arcade:<name>', { checks, result })` mit den gefragten Checks (`check_id`s) und in `result` den Punkten sowie `treffer` als Paaren [richtig, gesamt] parallel zu `checks`. Bestwerte nicht selbst speichern, sondern aus `Spielstand.laeufe('arcade:<name>')` berechnen; das Menü über `Spielstand.beiAenderung` neu zeichnen. Im Browser bleiben nur Einstellungen und `gesehen`. Regeln: `docs/plattform/spiele.md`, „Speicherung: Browser und Konto“.
+5. Kachel in `index.html` ergänzen: `data-spiel` (Ordnername), `data-min` (Mindestzahl an Checks, darunter ist „Los“ gesperrt), optional `data-gut-ab` (darunter erscheint ein Hinweis), Vorschaubild als SVG in der Optik des Spiels, ein Satz zum Spiel, ein Merkmal.
 
 ## Prüfen
 

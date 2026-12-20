@@ -92,7 +92,7 @@ karten:
       - typ: aufdecken
         frage: '<strong>Fläche abschätzen</strong>'
         knopf: 'Schätzen'
-        text: '<p>Auf $[6;12]$ liegt der Graph zwischen ca. $10{,}2$ und $11{,}7$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:</p>$$6\cdot 10{,}2\approx 61 \quad&lt;\quad \int_6^{12} a(t)\,dt\quad&lt;\quad 6\cdot 11{,}7\approx 70$$<p>Ein guter Schätzwert ist $6\cdot 11{,}2\approx 67$ ME. Genau sind es ca. $67{,}36$ ME.</p>'
+        text: '<p>Am Gitter liest man ab: Auf $[6;12]$ liegt der Graph überall zwischen $10$ und $12$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:</p>$$6\cdot 10=60 \quad&lt;\quad \int_6^{12} a(t)\,dt\quad&lt;\quad 6\cdot 12=72$$<p>Ein Schätzwert ist der Mittelwert aus Unter- und Obergrenze: $\frac{60+72}{2}=66$ ME. Genau sind es ca. $67{,}36$ ME.</p>'
       - typ: eingabe
         frage: '<strong>Durchschnittlicher monatlicher Absatz</strong> im zweiten Halbjahr: Fläche geteilt durch Breite, $\frac{67{,}36}{6}$.'
         felder:
@@ -117,13 +117,13 @@ karten:
       xAchse: 't in Monaten'
       yAchse: 'ME/Monat'
       flaechen:
-        - { id: r1, term: '7.251', von: 0, bis: 3, farbe: 'rgba(255,127,14,0.35)' }
-        - { id: r2, term: '11.033', von: 3, bis: 6, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: r1, term: '7.5', von: 0, bis: 3, farbe: 'rgba(255,127,14,0.35)' }
+        - { id: r2, term: '11.5', von: 3, bis: 6, farbe: 'rgba(255,127,14,0.35)' }
         - { id: f06, term: 'x^2*exp(-0.25*x)+3', von: 0, bis: 6, farbe: 'rgba(31,119,180,0.35)' }
     schritte:
       - typ: aufdecken
         knopf: 'Rechtecke zeigen'
-        text: '<p>Auf $[0;6]$ steigt $a$. Zwei Rechtecke der Breite $3$ mit der Höhe am <strong>rechten</strong> Rand ragen über den Graphen. Ihre Fläche ist also größer als der Gesamtabsatz. Jede Höhe mal Breite $3$:</p>$$\int_0^6 a(t)\,dt&lt;3\cdot 7{,}3+3\cdot 11{,}0=54{,}9$$'
+        text: '<p>Auf $[0;6]$ steigt $a$. Zwei Rechtecke der Breite $3$ mit der Höhe am <strong>rechten</strong> Rand ragen über den Graphen. Ihre Fläche ist also größer als der Gesamtabsatz. Am Gitter liegt $a(3)$ zwischen $7$ und $7{,}5$, $a(6)$ knapp über $11$. Mit den aufgerundeten Höhen $7{,}5$ und $11{,}5$ liegen die Rechtecke sicher darüber. Jede Höhe mal Breite $3$:</p>$$\int_0^6 a(t)\,dt&lt;3\cdot 7{,}5+3\cdot 11{,}5=57$$'
         zeige: { flaechen: [f06, r1, r2] }
       - typ: auswahl
         frage: 'Ist die Aussage „mindestens $60$ ME“ wahr oder falsch?'
@@ -133,7 +133,7 @@ karten:
         korrekt: 1
         mischen: false
         hinweis: 'Schon die zu großen Rechtecke ergeben weniger als $60$.'
-        danach: '<p>Der Gesamtabsatz ist kleiner als $54{,}9$ ME, also sicher kleiner als $60$ ME: Die Aussage ist <strong>falsch</strong>.</p>'
+        danach: '<p>Der Gesamtabsatz ist kleiner als $57$ ME, also sicher kleiner als $60$ ME: Die Aussage ist <strong>falsch</strong>.</p>'
 
   # ── Phase C: Mitmachen ────────────────────────────────────
   - phase: mitmachen

@@ -1,10 +1,10 @@
 {
     "fragen": [
-        {"frage": "Gegeben ist \\(u(t)=2t+5\\). Wie hoch ist der Umsatz bei der Produkteinführung?", "antworten": ["\\(u(0)=5\\) GE", "\\(u(0)=2\\) GE", "\\(u(5)=0\\) GE", "\\(u'(0)=5\\) GE"], "fehler": ["Koeffizienten statt konstanten Term verwendet", "Funktionswert und Nullstelle vertauscht", "Funktionswert mit Ableitungswert verwechselt"]},
-        {"frage": "Gegeben ist \\(u(t)=(t+3)\\cdot e^{-t}\\). Wie hoch ist der Umsatz bei der Produkteinführung?", "antworten": ["\\(3\\) GE", "\\(0\\) GE", "\\(1\\) GE", "\\(-3\\) GE"], "fehler": ["Faktor \\(t+3\\) bei \\(t=0\\) zu null gesetzt", "nur \\(e^0=1\\) berücksichtigt", "Nullstelle des linearen Faktors statt Anfangswert verwendet"],
+        {"frage": "Gegeben ist \\(u(t)=(2t+5)\\cdot e^{-t}+3\\). Welchem Wert nähert sich der Umsatz langfristig?", "antworten": ["\\(3\\) GE/Jahr", "\\(8\\) GE/Jahr", "\\(0\\) GE/Jahr", "Der Umsatz wächst unbegrenzt"], "fehler": ["Anfangswert \\(u(0)\\) statt Grenzwert angegeben", "konstanten Summanden übersehen", "angenommen, der Polynomanteil wachse unbegrenzt"], "vorlage": {"frage": "Gegeben ist \\(u(t)=([[m]]t+[[k]])\\cdot e^{-t}+[[d]]\\). Welchem Wert nähert sich der Umsatz langfristig?", "antworten": ["\\([[d]]\\) GE/Jahr", "\\([[s]]\\) GE/Jahr", "\\(0\\) GE/Jahr", "Der Umsatz wächst unbegrenzt"]}, "rechnung": {"s": "k+d"}, "varianten": [{"m": "2", "k": "5", "d": "3", "s": "8"}, {"m": "3", "k": "2", "d": "4", "s": "6"}, {"m": "4", "k": "1", "d": "2", "s": "3"}, {"m": "2", "k": "3", "d": "5", "s": "8"}, {"m": "5", "k": "4", "d": "1", "s": "5"}, {"m": "3", "k": "6", "d": "2", "s": "8"}]},
+        {"frage": "Gegeben ist \\(u(t)=(t+3)\\cdot e^{-t}\\). Wie hoch ist der Umsatz bei der Produkteinführung?", "antworten": ["\\(3\\) GE/Jahr", "\\(0\\) GE/Jahr", "\\(1\\) GE/Jahr", "\\(-3\\) GE/Jahr"], "fehler": ["Faktor \\(t+3\\) bei \\(t=0\\) zu null gesetzt", "nur \\(e^0=1\\) berücksichtigt", "Nullstelle des linearen Faktors statt Anfangswert verwendet"],
             "vorlage": {
                 "frage": "Gegeben ist \\(u(t)=(t+[[k]])\\cdot e^{-t}\\). Wie hoch ist der Umsatz bei der Produkteinführung?",
-                "antworten": ["\\([[k]]\\) GE","\\(0\\) GE","\\(1\\) GE","\\([[nk]]\\) GE"],
+                "antworten": ["\\([[k]]\\) GE/Jahr","\\(0\\) GE/Jahr","\\(1\\) GE/Jahr","\\([[nk]]\\) GE/Jahr"],
                 "fehler": ["Faktor \\(t+[[k]]\\) bei \\(t=0\\) zu null gesetzt","nur \\(e^0=1\\) berücksichtigt","Nullstelle des linearen Faktors statt Anfangswert verwendet"]
             },
             "rechnung": {"nk": "-k"},
@@ -17,7 +17,7 @@
                 {"k": "8", "nk": "-8"}
             ]
         },
-        {"frage": "\\(u\\) ist die Umsatzfunktion. Welche Gleichung muss für den Zeitpunkt des Marktaustritts gelöst werden?", "antworten": ["\\(u(t)=0\\) mit \\(t>0\\)", "\\(u'(t)=0\\)", "\\(u^{\\prime\\prime}(t)=0\\)", "\\(u(0)=0\\)"], "fehler": ["Bedingung für Extremstellen gewählt", "Bedingung für Wendestellen gewählt", "Produkteinführung statt positiver Nullstelle betrachtet"]},
+        {"frage": "Für \\(u(t)=p(t)\\cdot e^{-ct}+d\\) mit einem Polynom \\(p\\), \\(c>0\\) und \\(d>0\\): Welche Aussage ist richtig?", "antworten": ["Langfristig nähert sich \\(u(t)\\) dem Wert \\(d\\).", "Ist \\(p\\) vom Grad 2, wächst \\(u(t)\\) unbegrenzt.", "Langfristig nähert sich \\(u(t)\\) dem Wert \\(p(0)+d\\).", "Hat \\(p\\) eine positive Nullstelle \\(T\\), endet der Zyklus bei \\(T\\)."], "fehler": ["angenommen, das Polynom wachse schneller, als \\(e^{-ct}\\) abnimmt", "Grenzwert mit dem Anfangswert \\(u(0)\\) verwechselt", "Nullstelle von \\(p\\) trotz \\(d>0\\) als Marktaustritt gedeutet"]},
         {"frage": "Gegeben ist \\(u(t)=t(8-t)\\cdot e^{-t}\\). Wann erfolgt der Marktaustritt?", "antworten": ["Bei \\(t=8\\)", "Bei \\(t=0\\)", "Bei \\(t=-8\\)", "Es gibt keinen Marktaustritt"], "fehler": ["Produkteinführung statt positiver Nullstelle gewählt", "Vorzeichen beim Lösen von \\(8-t=0\\) vertauscht", "positive Nullstelle des Polynomanteils übersehen"],
             "vorlage": {
                 "frage": "Gegeben ist \\(u(t)=t([[k]]-t)\\cdot e^{-t}\\). Wann erfolgt der Marktaustritt?",

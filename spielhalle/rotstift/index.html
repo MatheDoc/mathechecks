@@ -8,6 +8,7 @@
   window.MathJax = { options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../../assets/js/spielstand.js"></script>
 <script src="../stoff.js"></script>
 <style>
   :root {
@@ -379,9 +380,24 @@ if (typeof document !== 'undefined') {
 const DATEN = await Stoff.lade();
 const ALLE = DATEN.lernbereiche.flatMap((lb, li) => lb.checks.map(c => ({ ...c, lb, li })));
 const SPEICHER = 'rotstift-proto-v1';
-let merk = { best: 0, stapel: 0, tafel: [0, 0, 0, 0], gesehen: {}, ton: true };
+let merk = { gesehen: {}, ton: true };
 try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
 function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
+/* Ergebnisse je Stapel über Spielstand (Browser, mit Konto auch Supabase; assets/js/spielstand.js); Bestwerte werden daraus berechnet.
+   Läufe der Sprungmarken zum Prüfen zählen nicht. */
+const FORMAT = 'arcade:rotstift';
+if (merk.stapel) Spielstand.melde(FORMAT, { result: { punkte: merk.best || 0, tafel: merk.tafel || [0, 0, 0, 0], stapel: merk.stapel, alt: true } });   // Stand aus der Zeit vor den Ergebnissen
+if ('stapel' in merk) { delete merk.best; delete merk.stapel; delete merk.tafel; sichere(); }
+let stand = null;      // Bestwert, Zahl der Stapel und Vier-Felder-Tafel über alle Stapel
+function leseStand() {
+  stand = { best: 0, stapel: 0, tafel: [0, 0, 0, 0] };
+  for (const z of Spielstand.laeufe(FORMAT)) {
+    stand.best = Math.max(stand.best, +z.result.punkte || 0); stand.stapel += +z.result.stapel || 1;
+    (z.result.tafel || []).forEach((x, k) => { if (k < 4) stand.tafel[k] += +x || 0; });
+  }
+}
+leseStand();
+Spielstand.beiAenderung(() => { leseStand(); if (!$('menu').hidden) zeigeMenu(); });
 
 let G = null;          // laufender Stapel
 Stoff.schuetze(() => G && G.phase !== 'finale' && document.getElementById('menu').hidden);
@@ -459,9 +475,14 @@ function weiter() {
 function beende() {
   G.phase = 'finale';
   if (G.zaehlt) {
-    merk.best = Math.max(merk.best, G.punkte); merk.stapel++;
-    tafel(G.zuege).forEach((x, k) => { merk.tafel[k] += x; });
-    sichere();
+    const je = new Map();
+    for (const zg of G.zuege) {
+      const e = je.get(zg.zettel.check.id) || [0, 0];
+      e[1]++; if (zg.urteilOk && zg.stufe2Ok !== false) e[0]++;
+      je.set(zg.zettel.check.id, e);
+    }
+    Spielstand.melde(FORMAT, { checks: [...je.keys()], result: { punkte: G.punkte, max: G.max, tafel: tafel(G.zuege), treffer: [...je.values()] } });
+    leseStand();
   }
   klang('ende');
   zeigeFinale();
@@ -588,7 +609,7 @@ function zeigeMenu() {
       <li><b>3</b><span>Richtiges Urteil ${PUNKTE.urteil} Punkte (in Serie mehr), Korrektur ${PUNKTE.stufe2}. Wer eine richtige Antwort anstreicht, verliert ${-PUNKTE.fehlalarm}. Es läuft keine Uhr.</span></li>
     </ul></section>
     <section class="blatt"><h2>Stoff</h2><p class="stoffzeile">${esc(Stoff.beschreibe(DATEN))}. <a href="${Stoff.spielhalle('rotstift')}">Stoff ändern</a></p></section>
-    ${merk.stapel ? `<p class="unter">Bisher ${merk.stapel} ${'Stapel'} korrigiert, Bestwert ${merk.best} Punkte.</p>` : ''}
+    ${stand.stapel ? `<p class="unter">Bisher ${stand.stapel} ${'Stapel'} korrigiert, Bestwert ${stand.best} Punkte.</p>` : ''}
   </div>
   <div class="start"><div><button class="haupt" id="bStart">Stapel korrigieren</button></div></div>`;
   $('bStart').onclick = neuerStapel;
@@ -641,14 +662,14 @@ function zeigeFinale() {
   // Checks mit mindestens einem Fehlurteil oder einer falschen Korrektur
   const schwach = new Map();
   for (const zg of G.zuege) if (!zg.urteilOk || zg.stufe2Ok === false) schwach.set(zg.zettel.check.id, zg.zettel.check);
-  const gesamt = merk.stapel >= 2 && G.zaehlt;
+  const gesamt = stand.stapel >= 2 && G.zaehlt;
 
   f.innerHTML = `<div class="spalte">
     <div><h1 class="titel">Korrigiert.</h1></div>
     <section class="blatt"><div class="note"><div class="kreis">${G.punkte}<small>\u00a0/\u00a0${G.max}</small></div>
-      <div><b>${rang(quote)}</b><span class="klein">${t[0] + t[3]} von ${G.zuege.length} Urteilen richtig${s2.length ? `, ${s2ok} von ${s2.length} Korrekturen` : ''}.${G.zaehlt ? ` Bestwert ${merk.best}.` : ''}</span></div></div></section>
+      <div><b>${rang(quote)}</b><span class="klein">${t[0] + t[3]} von ${G.zuege.length} Urteilen richtig${s2.length ? `, ${s2ok} von ${s2.length} Korrekturen` : ''}.${G.zaehlt ? ` Bestwert ${stand.best}.` : ''}</span></div></div></section>
     <section class="blatt"><h2>Deine Korrektur als Vier-Felder-Tafel</h2>
-      ${gesamt ? `<div class="umschalter"><button class="an" id="uDieser">Dieser Stapel</button><button id="uAlle">Alle ${merk.stapel} Stapel</button></div>` : ''}
+      ${gesamt ? `<div class="umschalter"><button class="an" id="uDieser">Dieser Stapel</button><button id="uAlle">Alle ${stand.stapel} Stapel</button></div>` : ''}
       <div id="tafelfeld"></div></section>
     <section class="blatt"><h2>Die Idee dahinter</h2>
       <p>Wer würfelt, streicht falsche und richtige Antworten gleich oft an: \\(P_A(B)=P_{\\overline{A}}(B)\\). Dann sind \\(A\\) und \\(B\\) stochastisch unabhängig, und ein Strich sagt nichts: \\(P_B(A)=P(A)\\).</p>
@@ -667,7 +688,7 @@ function zeigeFinale() {
   maleTafel(t, true);
   if (gesamt) {
     $('uDieser').onclick = () => { $('uDieser').className = 'an'; $('uAlle').className = ''; maleTafel(t, true); };
-    $('uAlle').onclick = () => { $('uAlle').className = 'an'; $('uDieser').className = ''; maleTafel(merk.tafel, false); };
+    $('uAlle').onclick = () => { $('uAlle').className = 'an'; $('uDieser').className = ''; maleTafel(stand.tafel, false); };
   }
   $('bNoch').onclick = neuerStapel;
 }

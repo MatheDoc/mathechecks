@@ -6,7 +6,7 @@ page_context: Lernbereich
 nav: dashboard
 body_class: page-module
 module_key: uebersicht
-page_css: /assets/css/uebersicht.css?v=20261213-podcast2
+page_css: /assets/css/uebersicht.css?v=20261220-farbe
 published: true
 lernbereich: mehrstufige-produktionsprozesse
 gebiet: lineare-algebra

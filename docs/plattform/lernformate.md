@@ -232,6 +232,13 @@ Eine Klausur aus der Stoffauswahl, als PDF erzeugt, mit Musterlösung und Selbst
 
 ## Vorhaben: Meine Checks
 
+Umgesetzt am 2026-12-20: `meine-checks/` (Seite `/meine-checks/`), im Menü und auf der Startseite anstelle des Dashboards verlinkt; nach dem Anmelden führt die Konto-Seite dorthin. Das alte Dashboard (`/dashboard.html`) ist nicht mehr verlinkt und wird mit dem Feed abgebaut.
+
+- **Daten:** allein aus der Datenbank, nichts im Browser. Die Auswahl ist die aktive Session des Kontos (`learning_sessions` mit Name und Zieldatum, `session_lernbereiche`, `session_check_exclusions`), gespeichert über `save_active_learning_session` wie bisher im Dashboard. Quoten je Modul aus denselben Abfragen wie die Übersicht, Streak aus `get_user_activity_overview`. Ohne Anmeldung nur die Einladung zum Anmelden; `?demo=1` zeigt Beispieldaten zum Prüfen des Layouts.
+- **Aufbau:** Begrüßung nach Tageszeit mit Datum und Streak (aus dem bisherigen Dashboard); Name der Auswahl mit Umfang und Termin, „Auswahl bearbeiten“; in einer Zeile die Formate über die Auswahl (Spielhalle mit der Auswahl als Stoff, geplant: Wo stehe ich?, Karteikarten, Probeklausur); Fortschrittsbalken über alle Module der Auswahl nach Bewertungsfarbe; dann die Checks je Lernbereich mit derselben Zeile und denselben Spalten wie die Übersicht.
+- **Quoten:** in Bewertungsfarbe (ab 80 % grün, ab 50 % orange, darunter rot), Module ohne Quote (Video, Skript, Arbeitsblatt) mit Strich; beides auch in der Übersicht.
+- **Entschieden (2026-12-20):** Die Seite gilt nur der Auswahl; eine kontoweite Statistik gehört nicht hierher (kein Filter Plattform/Auswahl). Keine Schwelle „sicher“ und keine Check-Quote (nie entschieden). „Wie geht es weiter?“ (Link oder Knopf im Kopf) ist vorerst draußen, als Idee für später vorgemerkt.
+
 Die Seite für eine längerfristige Stoffauswahl (z. B. Stoff der nächsten Klausur), optional mit Termin („Meine Checks · Klausur 14. Januar“). Löst Session, Dashboard (Session-Ansicht) und Kompetenzliste ab. Braucht ein Konto.
 
 - **Liste der Checks** mit dem Stand je Check (siehe unten) und je Check dem passenden nächsten Modul.
@@ -293,7 +300,7 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 ## Offene Fragen
 
 1. **Modulabschluss:** Empfehlungen nach Erprobung schärfen (erster Vorschlag umgesetzt 2026-12-14).
-2. **Format-Ereignisse:** Tabelle `format_runs` (Felder, Übernahme aus dem Browser beim Anmelden); Regel für „fällig“; Stand je Check in Meine Checks.
+2. **Format-Ereignisse:** Tabelle `format_runs` (Felder; die Regel für Browser und Konto samt Übernahme beim Anmelden ist für die Spiele entschieden und gilt hier mit: `spiele.md`, „Speicherung: Browser und Konto“; die Spiele nutzen dieselbe Tabelle); Regel für „fällig“; Stand je Check in Meine Checks.
 3. **Session-Ablösung:** Übernahme bestehender Sessions in Meine Checks, Abbau von Session-Fortschritt und Retention (Strang E).
 4. **Suche:** Wie wird die Eingabe verarbeitet (Synonyme, Tippfehler, Kompetenztexte), und welche Formatknöpfe stehen neben dem Feld?
 5. **Probeklausur:** Ablageformat der Teilaufgaben im öffentlichen Repo (je Lernbereich, Zuordnung zu `check_id`), Punkte je Teilaufgabe, Erzeugung des PDF (Druck-CSS im Browser oder beim Build).

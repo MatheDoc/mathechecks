@@ -60,17 +60,25 @@
                     {% endfor %}
                 </div>
             </details>
-            {% if current_mt and current_lb %}
+            {% comment %} Modulwähler auf allen Modulseiten und auf der Übersicht (dort steht „Übersicht“ als aktueller Eintrag) {% endcomment %}
+            {% assign is_uebersicht = false %}
+            {% if page.module_key == 'uebersicht' %}{% assign is_uebersicht = true %}{% endif %}
+            {% assign picker_mt_name = 'Übersicht' %}
+            {% assign picker_mt_icon = 'fa-table-list' %}
+            {% if current_mt %}{% assign picker_mt_name = current_mt.name %}{% assign picker_mt_icon = current_mt.fa_icon %}{% endif %}
+            {% assign show_mt_picker = false %}
+            {% if current_mt or is_uebersicht %}{% assign show_mt_picker = true %}{% endif %}
+            {% if show_mt_picker and current_lb %}
             {% assign module_base = '/lernbereiche/' | append: current_lb.gebiet | append: '/' | append: current_lb.slug | append: '/' %}
             <details class="topbar-picker topbar-picker--module" data-topbar-picker>
                 <summary class="topbar-picker__trigger"
-                    aria-label="Modul wechseln (aktuell: {{ current_mt.name }})" title="Modul wechseln">
-                    <i class="topbar-picker__icon fa-solid {{ current_mt.fa_icon }}" aria-hidden="true"></i>
-                    <span class="topbar-picker__label">{{ current_mt.name }}</span>
+                    aria-label="Modul wechseln (aktuell: {{ picker_mt_name }})" title="Modul wechseln">
+                    <i class="topbar-picker__icon fa-solid {{ picker_mt_icon }}" aria-hidden="true"></i>
+                    <span class="topbar-picker__label">{{ picker_mt_name }}</span>
                     {{ picker_chevron }}
                 </summary>
                 <div class="menu topbar-picker__popover topbar-picker__popover--module">
-                    <a class="menu__item" href="{{ module_base | relative_url }}">
+                    <a class="menu__item{% if is_uebersicht %} is-active{% endif %}" href="{{ module_base | relative_url }}"{% if is_uebersicht %} aria-current="page"{% endif %}>
                         <i class="menu__icon fa-solid fa-table-list" aria-hidden="true"></i>
                         <span>Übersicht</span>
                     </a>
@@ -151,27 +159,12 @@
                     <span class="dot"></span>
                 </span>
                 <span class="visually-hidden">Weitere Aktionen</span>
-                <span class="topbar-actions-menu__dot" data-feed-launcher-dot hidden aria-hidden="true"></span>
             </summary>
             <div class="menu topbar-actions-popover" role="menu" aria-label="Schnellaktionen">
-                <a class="menu__item topbar-feed-launcher" id="feedLaunchBtn"
-                    href="{{ '/dashboard.html' | relative_url }}" role="menuitem"
-                    aria-label="Aktuelles Feed-Element öffnen" title="Aktuelles Feed-Element öffnen">
-                    <span class="menu__icon topbar-feed-launcher__icon" aria-hidden="true">
-                        <svg class="feed-card-menu__svg" viewBox="0 0 24 24" focusable="false">
-                            <path d="M4 12h3l2-5 4 10 2-5h5"></path>
-                            <circle cx="19" cy="5" r="2"></circle>
-                        </svg>
-                    </span>
-                    <span>Feed</span>
-                    <span class="topbar-feed-launcher__badge" data-feed-launcher-badge hidden aria-hidden="true"></span>
-                    <span class="visually-hidden" data-feed-launcher-label>Aktuelles Feed-Element öffnen</span>
-                </a>
-                <a class="menu__item {% if page.nav==" dashboard" and page.module_key==nil %}is-active{% endif %}"
-                    role="menuitem" data-dashboard-nav-item
-                    data-dashboard-href="{{ '/dashboard.html' | relative_url }}" aria-disabled="true" tabindex="-1">
-                    <i class="menu__icon fa-solid fa-chart-column" aria-hidden="true"></i>
-                    <span>Dashboard</span>
+                <a class="menu__item {% if page.nav == "meine-checks" %}is-active{% endif %}"
+                    href="{{ '/meine-checks/' | relative_url }}" role="menuitem">
+                    <i class="menu__icon fa-solid fa-list-check" aria-hidden="true"></i>
+                    <span>Meine Checks</span>
                 </a>
                 <a class="menu__item {% if page.nav==" material" and page.module_key==nil %}is-active{% endif %}"
                     href="{{ '/material.html' | relative_url }}" role="menuitem">
@@ -236,33 +229,5 @@
 
 <span class="visually-hidden" data-auth-status>Auth nicht konfiguriert</span>
 
-<script id="gebiete-data" type="application/json">{{ site.data.gebiete | jsonify }}</script>
 <script id="gebiete-feed-data" type="application/json">{{ site.data.gebiete | jsonify }}</script>
 <script id="lernbereiche-feed-data" type="application/json">{{ site.data.lernbereiche | jsonify }}</script>
-<script>
-    (() => {
-        const dataNode = document.getElementById('gebiete-data');
-        if (!dataNode) return;
-        let gebiete = [];
-        try {
-            gebiete = JSON.parse(dataNode.textContent || '[]');
-        } catch (err) {
-            console.error('gebiete konnten nicht geparst werden', err);
-            return;
-        }
-
-        const rules = [];
-        gebiete.forEach((g) => {
-            if (!g || !g.key) return;
-            rules.push(`.mat-badge.gebiet-badge[data-gebiet="${g.key}"] { background: ${g.icon_bg}; color: ${g.icon_color}; }`);
-            rules.push(`.mat-card--compact[data-gebiet="${g.key}"] { --hero-accent: ${g.chip_color}; }`);
-            rules.push(`html.light .mat-badge.gebiet-badge[data-gebiet="${g.key}"] { background: ${g.icon_bg}; color: ${g.icon_color}; }`);
-        });
-
-        if (!rules.length) return;
-        const style = document.createElement('style');
-        style.id = 'gebiete-runtime-styles';
-        style.textContent = rules.join('\n');
-        document.head.appendChild(style);
-    })();
-</script>

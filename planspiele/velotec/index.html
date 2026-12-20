@@ -8,6 +8,7 @@
   window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../../assets/js/spielstand.js"></script>
 <script src="../kasse.js"></script>
 <style>
   :root {
@@ -826,6 +827,8 @@ if (typeof document !== 'undefined') (function () {
     ({ home, plan, lauf, bericht, bilanz, finale })[S ? S.phase : 'home']();
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([app]).catch(() => {});
   }
+  /* Kommt der Stand aus dem Konto nach (anderes Gerät, Anmeldung), die Startseite neu zeichnen */
+  Kasse.beiAenderung(() => { if (!S) render(); });
   const marke = () => '<span class="brand">Velo<i>tec</i> führen</span>';
   function topbar(extra = '') {
     const Q_ = q();
@@ -841,7 +844,7 @@ if (typeof document !== 'undefined') (function () {
   function meldeKapitel() {
     if (S.test) return;
     const kap = q().kap, zeilen = S.log.filter(l => l.q.kap === kap);
-    Kasse.melde({ spiel: 'velotec', stufe: kap.stufe, kapitel: kap.nr, betrag: zeilen.reduce((a, l) => a + l.netto, 0), best: zeilen.reduce((a, l) => a + l.best, 0), einheit: 'GE', gemeistert: gemeistert(zeilen) });
+    Kasse.melde({ spiel: 'velotec', key: kap.key, betrag: zeilen.reduce((a, l) => a + l.netto, 0), best: zeilen.reduce((a, l) => a + l.best, 0), einheit: 'GE', gemeistert: gemeistert(zeilen) });
   }
   function home() {
     const U = Kasse.uebersicht('velotec', FOLGE), u = k => U[FOLGE.findIndex(f => f.key === k.key)];

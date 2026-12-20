@@ -1,0 +1,9 @@
+---
+layout: null
+---
+{
+  "url": {{ site.supabase_url | default: '' | jsonify }},
+  "anonKey": {{ site.supabase_anon_key | default: '' | jsonify }},
+  "authStorageKey": {{ site.supabase_auth_storage_key | default: '' | jsonify }},
+  "accountPath": {{ '/konto.html' | relative_url | jsonify }}
+}

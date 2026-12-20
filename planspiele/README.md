@@ -17,25 +17,26 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 1. Ordner `planspiele/<name>/` mit `index.html` (ohne Jekyll-Kopf) und `README.md`.
 2. Im Startbild des Spiels einen Link `<a class="zurueck" href="../?spiel=<name>">← Planspiele</a>`.
 3. Links ins Training über `PLATTFORM = ''` (Pfade ab der Wurzel, dieselbe Seite).
-4. `<script src="../kasse.js"></script>` einbinden und die vier Aufrufe aus „Kasse und Aufstieg“ setzen.
+4. `<script src="../../assets/js/spielstand.js"></script>` und danach `<script src="../kasse.js"></script>` einbinden und die Aufrufe aus „Kasse und Aufstieg“ setzen. Jedes Kapitel braucht einen festen `key`, der sich nie mehr ändert (daran hängt der gespeicherte Stand).
 5. In `index.html` Kachel (`data-spiel` = Ordnername, Vorschaubild als SVG in der Optik des Spiels, ein Satz, Merkmal „Gebiet · Stufen, Kapitel“) und Abschnitt `data-detail` ergänzen. Stufen, Themen und Kapitel von Hand aus `STUFEN` und den Kapiteln des Spiels übernehmen und bei Umbauten mitpflegen.
 
 ## Kasse und Aufstieg
 
-Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in `docs/plattform/spiele.md`, „Kasse und Aufstieg“). Ein Spiel braucht vier Aufrufe:
+Die Planspiele bleiben getrennt; gemeinsam ist nur `kasse.js` (Entscheidungen in `docs/plattform/spiele.md`, „Kasse und Aufstieg“). Ein Spiel braucht fünf Aufrufe:
 
 | Aufruf | Wo im Spiel |
 |---|---|
 | `Kasse.anzeige(label, wert, attr)` | Kopfzeile rechts: die Kassenanzeige, in allen Planspielen gleich (Klasse `.ps-kasse`, Farben fest in `kasse.js`, nicht aus dem Schauplatz). |
-| `Kasse.melde({ spiel, stufe, kapitel, betrag, best, einheit, gemeistert })` | Einmal am Ende eines einzeln gespielten Kapitels. `stufe` = `STUFEN[i].key`, `kapitel` = `nr`, `betrag` = im Kapitel verdient (ohne Startkasse), `best` = bestmöglich, beides in Spielwährung; `gemeistert` nach dem Kriterium des Spiels. |
-| `Kasse.uebersicht(spiel, folge)` | Startseite: `folge` sind alle Kapitel in Spielreihenfolge (`{ stufe, kapitel, title }`). Liefert je Kapitel `offen`, `gemeistert`, `marke` (in die Zeile „Kapitel N“), `hinweis` (unter den Kurztext) und `attr` (`disabled` für die Karte). |
+| `Kasse.melde({ spiel, key, betrag, best, einheit, gemeistert })` | Einmal am Ende eines einzeln gespielten Kapitels. `key` = feste Kennung des Kapitels, `betrag` = im Kapitel verdient (ohne Startkasse), `best` = bestmöglich, beides in Spielwährung; `gemeistert` nach dem Kriterium des Spiels. |
+| `Kasse.uebersicht(spiel, folge)` | Startseite: `folge` sind alle Kapitel in Spielreihenfolge (`{ key, stufe, kapitel, title }`). Liefert je Kapitel `offen`, `gemeistert`, `marke` (in die Zeile „Kapitel N“), `hinweis` (unter den Kurztext) und `attr` (`disabled` für die Karte). |
 | `Kasse.fortschritt(spiel, folge)` | Startseite: „3 von 12 Kapiteln gemeistert“. |
+| `Kasse.beiAenderung(fn)` | Einmal beim Start: `fn` zeichnet die Startseite neu, wenn der Stand aus dem Konto nachkommt. |
 
-- **Stand:** `localStorage` `planspiele-kasse`, `{ v: 1, laeufe: [...] }`, eine Zeile je abgeschlossenem Kapitel mit Zeitpunkt. Ausgewertet wird beim Lesen (`Kasse.stand(spiel)`: Zahl der Läufe, bestes Ergebnis nach Anteil, letztes, gemeistert). Vergleichbar über Spiele hinweg ist der Anteil am Bestmöglichen (`Kasse.anteil`), nicht der Betrag. Ohne Browser-Speicher gilt der Stand bis zum Neuladen.
+- **Stand:** eine Zeile je abgeschlossenem Kapitel mit Zeitpunkt, gespeichert über `assets/js/spielstand.js` (Format `planspiel:<spiel>`, Einheit = `key`): im Browser (`localStorage` `mathechecks.spielstand.v1`) und mit Konto in Supabase (`format_runs`); Regeln für Gäste, Anmelden und Abmelden in `docs/plattform/spiele.md`, „Speicherung: Browser und Konto“. Zeilen aus dem früheren Schlüssel `planspiele-kasse` (Kapitel als Stufe plus Nummer) werden beim ersten Laden übersetzt. Ausgewertet wird beim Lesen (`Kasse.stand(spiel)`: Zahl der Läufe, bestes Ergebnis nach Anteil, letztes, gemeistert). Vergleichbar über Spiele hinweg ist der Anteil am Bestmöglichen (`Kasse.anteil`), nicht der Betrag. Ohne Browser-Speicher gilt der Stand bis zum Neuladen.
 - **Schlösser:** Offen ist das erste Kapitel eines Spiels und jedes, dessen Vorgänger gemeistert ist, über Stufen hinweg. Gemeistert bleibt gemeistert; gemeisterte Kapitel sind beliebig wiederholbar.
 - **Alles öffnen (Prüfen, Unterricht):** `?frei` an der Adresse eines Spiels öffnet alle Kapitel aller Planspiele und bleibt in diesem Browser gemerkt; `?frei=0` nimmt es zurück. Die Sprungmarken der Spiele umgehen die Schlösser ohnehin.
 - **Nicht gemeldet** werden abgebrochene Kapitel, Läufe am Stück (Team, Duell) und vorausgefüllte oder automatische Läufe der Sprungmarken.
-- **Stand ansehen oder löschen:** in der Konsole `Kasse.stand('bude')`, `Kasse.laeufe()`, `localStorage.removeItem('planspiele-kasse')`.
+- **Stand ansehen oder löschen:** in der Konsole `Kasse.stand('bude')`, `Kasse.laeufe('bude')`; löschen als Gast mit `localStorage.removeItem('mathechecks.spielstand.v1')` (im Konto bleibt der Stand).
 
 ## Prüfen
 

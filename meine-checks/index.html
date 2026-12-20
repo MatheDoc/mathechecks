@@ -1,0 +1,27 @@
+---
+layout: shell
+title: Meine Checks
+description: "Deine Check-Auswahl mit Quoten je Modul und Fortschritt."
+page_context: Meine Checks
+nav: meine-checks
+body_class: page-meine-checks
+page_css: /assets/css/uebersicht.css?v=20261220-farbe
+page_css_extra:
+  - /spielhalle/spielhalle.css
+  - /meine-checks/meine-checks.css?v=20261220-konto
+module_script: /meine-checks/meine-checks.js?v=20261220-konto
+noindex: true
+sitemap: false
+permalink: /meine-checks/
+---
+{% comment %}
+  Meine Checks: die Seite zur eigenen Check-Auswahl (Konzept: docs/plattform/lernformate.md, „Vorhaben: Meine Checks“).
+  Inhalt und Daten kommen aus meine-checks.js: Auswahl = aktive Session des Kontos (Supabase), Quoten je Modul wie in
+  der Übersicht, dazu Begrüßung mit Streak. Ohne Anmeldung nur die Einladung zum Anmelden; ?demo=1 zeigt Beispieldaten.
+  Bausteine: Raster der Übersicht (.ub-*, uebersicht.css), Stoffauswahl der Spielhalle (.sh-*, spielhalle.css).
+{% endcomment %}
+<div class="ub mc" id="mc" style="--ub-cols: 8;">
+    <div id="mcInhalt" aria-live="polite"><p class="mc-laden">Lade deine Checks …</p></div>
+</div>
+
+<script id="mcWarmups" type="text/plain">{% for g in site.data.warmup %}{% for lb in g[1] %}{% for w in lb[1] %}{{ lb[0] }}:{{ w[0] | slice: 0, 2 }}|{% endfor %}{% endfor %}{% endfor %}</script>

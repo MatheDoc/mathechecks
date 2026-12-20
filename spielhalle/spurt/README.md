@@ -66,7 +66,7 @@ Spur: Pfeiltasten oder A/D, Ziffern 1–4, Klick auf eine Antwortkarte, im Sprin
 
 ## Speicher
 
-`localStorage`, Schlüssel `lauf-mit-spuren-proto-v1`: `best` (beste Strecke) und `gesehen` (wie oft jede Frage gestellt wurde, Schlüssel `<check_id>#<Index>`). Der Index hängt an der Reihenfolge in der Testdatei; stabile Frage-IDs gibt es noch nicht.
+Ergebnis je Lauf über `assets/js/spielstand.js` (Format `arcade:spurt`: Strecke, Fragen, Treffer je Check; im Browser und mit Konto in Supabase); die beste Strecke wird daraus berechnet. Der Lauf der Sprungmarke `#finale` zählt nicht. Nur im Browser: `localStorage`, Schlüssel `lauf-mit-spuren-proto-v1` mit `gesehen` (wie oft jede Frage gestellt wurde, Schlüssel `<check_id>#<Index>`). Der Index hängt an der Reihenfolge in der Testdatei; stabile Frage-IDs gibt es noch nicht.
 
 ## Prüfen
 

@@ -1,27 +1,37 @@
+{% comment %}
+  Lernbereichsseite: Lernbereiche nach Gebiet gruppiert, in didaktischer Reihenfolge. Graustufen wie die übrige
+  Plattform; Farbe tragen nur die Bilder. Kopf und Gebietstitel teilen die Bausteine der Spielhalle (.sh-*).
+{% endcomment %}
 {% assign page_urls_joined = site.pages | map: 'url' | join: '|' %}
 {% assign page_urls_index = '|' | append: page_urls_joined | append: '|' %}
+{% assign gebiete_sorted = site.data.gebiete | sort: "order" %}
 
-<div class="material-grid material-grid--compact">
-    {% for lb in site.data.lernbereiche %}
-    {% assign start_url = '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/'
-    %}
-    {% assign start_key = '|' | append: start_url | append: '|' %}
-    {% if page_urls_index contains start_key %}
-    {% assign gebiet_label = lb.gebiet %}
-    {% for g in site.data.gebiete %}
-    {% if g.key == lb.gebiet %}
-    {% assign gebiet_label = g.name %}
-    {% endif %}
-    {% endfor %}
-    <a class="mat-card mat-card--compact" href="{{ start_url | relative_url }}" data-gebiet="{{ lb.gebiet }}">
-        {% if lb.bild %}
-        <img class="mat-card-img" src="{{ '/assets/img/start/' | append: lb.bild | relative_url }}" alt=""
-            loading="lazy">
-        {% endif %}
-        <span class="mat-badge gebiet-badge" data-gebiet="{{ lb.gebiet }}">{{ gebiet_label }}</span>
-        <div class="mat-card-title">{{ lb.name }}</div>
+<div class="spielhalle">
+    <header class="sh-kopf">
+        <h1>Lernbereiche</h1>
+        <p>Jeder Lernbereich ist in Checks gegliedert. Zu jedem Check gibt es Video, Warm-Up, Training, Test, Recall und Feynman, dazu ein Skript je Lernbereich.</p>
+    </header>
 
-    </a>
+    {% for g in gebiete_sorted %}
+    {% assign g_lbs = site.data.lernbereiche | where: "gebiet", g.key | sort: "didactic_order" %}
+    {% if g_lbs.size > 0 %}
+    <section class="sh-block" aria-labelledby="lbGebiet-{{ g.key }}">
+        <h2 class="sh-gebiet__titel" id="lbGebiet-{{ g.key }}"><i class="fa-solid {{ g.fa_icon }}" aria-hidden="true"></i> {{ g.name }}</h2>
+        <div class="material-grid">
+            {% for lb in g_lbs %}
+            {% assign start_url = '/lernbereiche/' | append: lb.gebiet | append: '/' | append: lb.slug | append: '/' %}
+            {% assign start_key = '|' | append: start_url | append: '|' %}
+            {% if page_urls_index contains start_key %}
+            <a class="mat-card" href="{{ start_url | relative_url }}">
+                {% if lb.bild %}
+                <img class="mat-card-img" src="{{ '/assets/img/start/' | append: lb.bild | relative_url }}" alt="" loading="lazy">
+                {% endif %}
+                <span class="mat-card-title">{{ lb.name }}</span>
+            </a>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </section>
     {% endif %}
     {% endfor %}
 </div>

@@ -130,7 +130,7 @@ Ob tatsächlich ein Hochpunkt bzw. eine Wendestelle vorliegt, zeigt der **Vorzei
 
 Den **langfristigen Absatz** erhält man über den Grenzwert $\lim\limits_{t\to\infty} a(t)$, den **Marktaustritt** über die positive Nullstelle von $p(t)$.
 
-Häufig wird auch nach einem Zeitraum gefragt, in dem der Absatz über einem Schwellenwert $c$ liegt, etwa weil ab $10$ ME/Monat zusätzliches Personal nötig ist. Dazu löst man $a(t)=c$ mit dem Rechner. Zwischen den beiden Lösungen liegt der Absatz über $c$, sofern das Maximum größer als $c$ ist. Bei der Spielkonsole ergibt $a(t)=10$ die Lösungen $t_1\approx 4{,}06$ und $t_2\approx 14{,}33$.
+Häufig wird auch nach einem Zeitraum gefragt, in dem der Absatz über einem Schwellenwert $s$ liegt, etwa weil ab $10$ ME/Monat zusätzliches Personal nötig ist. Dazu löst man $a(t)=s$ mit dem Rechner. Zwischen den beiden Lösungen liegt der Absatz über $s$, sofern das Maximum größer als $s$ ist. Bei der Spielkonsole ergibt $a(t)=10$ die Lösungen $t_1\approx 4{,}06$ und $t_2\approx 14{,}33$.
 
 {% include check-anker.html nummer="3" %}
 

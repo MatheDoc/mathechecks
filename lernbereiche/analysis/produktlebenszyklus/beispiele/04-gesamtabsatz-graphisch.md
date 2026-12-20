@@ -18,6 +18,8 @@ Ein Unternehmen hat ein neues Fitnessarmband auf den Markt gebracht. Der monatli
    xmax=24
    ymin=0
    ymax=13
+   xdtick=3
+   ydtick=1
 %}
 
 - **Fläche deuten:** Die markierte Fläche unter dem Graphen von $a$ über $[6;12]$ entspricht
@@ -28,22 +30,22 @@ Ein Unternehmen hat ein neues Fitnessarmband auf den Markt gebracht. Der monatli
 
     dem Gesamtabsatz (in ME) vom Ende des 6. bis zum Ende des 12. Monats, also im zweiten Halbjahr. Gemeint ist die Fläche zwischen dem Graphen und der $t$-Achse; Rechtecke liefern dafür nur Näherungswerte.
 
-- **Fläche abschätzen:** Auf $[6;12]$ liegt der Graph zwischen ca. $10{,}2$ und $11{,}7$ ME/Monat. Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:
+- **Fläche abschätzen:** Am Gitter liest man ab: Auf $[6;12]$ liegt der Graph überall zwischen $10$ und $12$ ME/Monat (am tiefsten bei $t=12$ knapp über $10$, am höchsten bei $t=8$ etwas über $11{,}5$). Die Fläche liegt also zwischen zwei Rechtecken der Breite $6$:
 
     $$
-    6\cdot 10{,}2 \approx 61 \text{ ME} \quad<\quad \int_6^{12} a(t)\,dt \quad<\quad 6\cdot 11{,}7\approx 70 \text{ ME}
+    6\cdot 10=60 \text{ ME} \quad<\quad \int_6^{12} a(t)\,dt \quad<\quad 6\cdot 12=72 \text{ ME}
     $$
 
-    Ein guter Schätzwert ist $6\cdot 11{,}2\approx 67$ ME. Der genaue Wert beträgt $\int_6^{12} a(t)\,dt\approx 67{,}36$ ME.
+    Ein Schätzwert ist der Mittelwert aus Unter- und Obergrenze: $\frac{60+72}{2}=66$ ME. Der genaue Wert beträgt $\int_6^{12} a(t)\,dt\approx 67{,}36$ ME.
 
 - **Durchschnitt deuten:** Ein Rechteck der Breite $6$ mit gleicher Fläche hat die Höhe $\frac{67{,}36}{6}\approx 11{,}23$. Im zweiten Halbjahr werden also durchschnittlich ca. $11{,}2$ ME pro Monat abgesetzt.
 
 - **Aussage prüfen:** „Im ersten Halbjahr werden mindestens $60$ ME abgesetzt.“
 
-    Auf $[0;6]$ steigt $a$. Zwei Rechtecke der Breite $3$ mit der Höhe am rechten Rand ragen deshalb über den Graphen hinaus, ihre Fläche ist größer als der Gesamtabsatz. Jede Höhe wird mit der Breite $3$ multipliziert:
+    Auf $[0;6]$ steigt $a$. Zwei Rechtecke der Breite $3$ mit der Höhe am rechten Rand ragen deshalb über den Graphen hinaus, ihre Fläche ist größer als der Gesamtabsatz. Am Gitter liegt $a(3)$ zwischen $7$ und $7{,}5$, $a(6)$ knapp über $11$. Mit den aufgerundeten Höhen $7{,}5$ und $11{,}5$ liegen die Rechtecke sicher über dem Graphen. Jede Höhe wird mit der Breite $3$ multipliziert:
 
     $$
-    \int_0^6 a(t)\,dt < 3\cdot a(3)+3\cdot a(6)\approx 3\cdot 7{,}3+3\cdot 11{,}0 = 54{,}9 \text{ ME}
+    \int_0^6 a(t)\,dt < 3\cdot 7{,}5+3\cdot 11{,}5 = 57 \text{ ME}
     $$
 
     Die Aussage ist falsch.

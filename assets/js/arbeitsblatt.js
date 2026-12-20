@@ -92,7 +92,8 @@ async function beispiel(host) {
 /* ---- Trainingsaufgabe ---- */
 // Lückenfelder im Moodle-Cloze-Format, auch mehrere in einer Antwort mit Text dazwischen
 // (z. B. „\( x_1=\){1:NUMERICAL:=7:0} \( x_2=\){1:NUMERICAL:=8:0}“).
-const CLOZE = /\{\d+:(MC|MULTICHOICE|NUMERICAL|SHORTANSWER):([^}]*)\}/g;
+// Inhalt darf geschweifte Klammern bis zur Tiefe 2 enthalten (z. B. MC-Option $\int_{13}^{21} a(t)\,dt$).
+const CLOZE = /\{\d+:(MC|MULTICHOICE|NUMERICAL|SHORTANSWER):((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g;
 
 function numerischeFelder(text) {
     return [...String(text).matchAll(CLOZE)]
@@ -491,7 +492,9 @@ function graphenBeschriften(wurzel) {
             let k0 = idx - 1;
             while (k0 >= 0 && tr.y[k0] == null) k0--;
             const faellt = k0 >= 0 && tr.y[idx] < tr.y[k0];
-            const seite = vorgabe.beschriftung_seite || (faellt ? "rechts" : "links");
+            // Fallende Linie, die am rechten Rand endet: rechts daneben wäre die Beschriftung abgeschnitten, also links darunter.
+            const amRand = vorgabe.beschriftung_x === undefined && tr.x[idx] >= xr[1] - 0.02 * (xr[1] - xr[0]);
+            const seite = vorgabe.beschriftung_seite || (faellt ? (amRand ? "links_unten" : "rechts") : "links");
             const lage = lagen[seite] || {};
             anmerkungen.push({
                 x: tr.x[idx], y: tr.y[idx], xref: "x", yref: "y", text: tr.name, showarrow: false,
@@ -504,9 +507,13 @@ function graphenBeschriften(wurzel) {
         if (pIdx >= 0 && Array.isArray(punkte) && punkte.some((pt) => pt.ohne_punkt)) {
             window.Plotly.restyle(div, { "marker.opacity": [punkte.map((pt) => (pt.ohne_punkt ? 0 : 1))] }, [pIdx]);
         }
-        if (!ausblenden.length && anmerkungen.length === (div.layout.annotations || []).length) return;
+        // Dezimalkomma an den Achsen (z. B. Zeitachse in Schritten von 0,5 Jahren)
+        if (!ausblenden.length && anmerkungen.length === (div.layout.annotations || []).length) {
+            window.Plotly.relayout(div, { separators: ", " });
+            return;
+        }
         if (ausblenden.length) window.Plotly.restyle(div, { showlegend: false }, ausblenden);
-        window.Plotly.relayout(div, { annotations: anmerkungen, showlegend: false });
+        window.Plotly.relayout(div, { annotations: anmerkungen, showlegend: false, separators: ", " });
     });
 }
 
