@@ -23,7 +23,8 @@ KANDIDATEN = [
 
 TEST = r"""
 const out = [], zeige = d => 'Einsatz ' + d.e + ' | ' + (d.t != null ? d.t + ' Sternfelder, 1 Stern ' + d.a1 + ', 2 Sterne ' + d.a2 : d.cats.filter(c => c.n).map(c => c.n + ' x ' + c.a).join(', ') || 'nur Nieten');
-const tage = [...SOLO.filter(d => d.type === 'bude').map(d => ['Woche', d]), ...DUEL.map(d => ['Duell', d])];
+const alleVar = k => (k.varianten || [{}]).map((_, i) => varianteOf(k, i));
+const tage = [...SOLO.filter(d => d.type === 'bude').flatMap(alleVar).map(d => ['Woche', d]), ...DUEL.map(d => ['Duell', d])];
 for (const [art, d] of tage) {
   const rv = d.rival ? statsOf(d.rival.design) : null, s0 = statsOf(startDesign(d));
   const b = bestDesign(d.mix, tagOpt(d, { rival: rv, kasse: START_KASSE }));
@@ -33,14 +34,14 @@ for (const [art, d] of tage) {
     const bo = [{ stats: b.stats, kasse: START_KASSE }]; if (rv) bo.push({ stats: rv, kasse: 1e6 });
     const r = simulateDay(d.mix, bo); g += r.end[0].kasse - START_KASSE + b.plus; ru += r.end[0].ruinAt >= 0;
   }
-  out.push(art + ' ' + d.title + ' ' + JSON.stringify(d.mix));
+  out.push(art + ' ' + d.title + (d.varianten ? ' (Variante ' + d.variante + (d.fest ? ': ' + JSON.stringify(d.fest) : '') + (d.minQuote ? ', Quote ' + d.minQuote : '') + (d.rival ? ', Krause ' + zeige(d.rival.design) : '') + ')' : '') + ' ' + JSON.stringify(d.mix));
   out.push('   bestes Angebot: ' + zeige(b.design) + ' | Zug ' + b.stats.zug.join(' / ') + ' | ' + n.toFixed(1) + ' Spiele | E(X) ' + b.stats.EX.toFixed(4) + ', Quote ' + b.stats.quote.toFixed(4));
   out.push('   erwartet ' + b.exp.toFixed(2) + ' | mit Pleite gerechnet ' + b.profit.toFixed(2) + ' (Risiko ' + (100 * b.ruin).toFixed(1) + ' %) | simuliert ' + (g / N).toFixed(2) + ' (Pleite ' + (100 * ru / N).toFixed(1) + ' %)');
   out.push('   Start: ' + zeige(startDesign(d)) + ' | E(X) ' + s0.EX.toFixed(4) + ', sigma ' + s0.sd.toFixed(4) + ', Zug ' + s0.zug.join(' / ') + ' | ' + p0.toFixed(2) + ' = ' + (100 * p0 / b.profit).toFixed(0) + ' % davon');
   if (d.fest || d.doppel) {
     const L = bestDesign(d.mix, tagOpt(d, { kasse: START_KASSE, alle: true }));
     out.push('   naechste: ' + L.slice(1, 5).map(x => zeige(x.design) + ' -> ' + x.profit.toFixed(2)).join(' || '));
-    if (d.fest) out.push('   Plakat getroffen von ' + L.filter(x => x.plus > 0).length + ' Aufteilung(en)');
+    if (d.fest) { const tr = L.filter(x => x.plus > 0), lo = festLoesung(d.fest); out.push('   Plakat getroffen von ' + tr.length + ' Aufteilung(en)' + (tr.length === 1 && L[0].plus > 0 && L[0].design.cats[0].n === lo[0] && L[0].design.cats[2].n === lo[1] ? ', das ist das beste Angebot und festLoesung' : ' FEHLER') + ' | Vorschlag trifft: ' + sponsorOk(d.fest, s0)); }
     if (d.doppel) {
       /* wer nicht rechnet: beste Wahl unter den Angeboten, die nach der Fehlvorstellung P(1 Stern) = p(1-p) genauso aussaehen */
       const st = b.stats, pv = st.aus.map(x => x.p);
@@ -57,9 +58,9 @@ for (const [art, d] of tage) {
   }
 }
 const zeigeW = w => Object.entries(w).filter(([, v]) => v != null).map(([k, v]) => k + ' ' + (typeof v === 'number' ? +v.toFixed(4) : v)).join(', ');
-for (const d of [...WIESN, ...VEGAS]) {
+for (const d of [...WIESN, ...VEGAS].flatMap(alleVar)) {
   const L = rangliste(d), z = zielOf(d), best = L[0];
-  out.push(STUFEN.find(s => s.key === d.stufe).name + ' ' + d.nr + ' ' + d.title + ': Ziel ' + zeigeW(z) + (zeigeW(best.w) === zeigeW(z) ? ' = beste Wahl' : ' WEICHT AB von der besten Wahl ' + zeigeW(best.w)));
+  out.push(STUFEN.find(s => s.key === d.stufe).name + ' ' + d.nr + ' ' + d.title + ' (Variante ' + d.variante + ': ' + JSON.stringify(d.varianten[d.variante]) + '): Ziel ' + zeigeW(z) + (zeigeW(best.w) === zeigeW(z) ? ' = beste Wahl' : ' WEICHT AB von der besten Wahl ' + zeigeW(best.w)));
   out.push('   erwartet ' + best.wert.toFixed(2) + ' | naechste: ' + L.slice(1, 4).map(x => zeigeW(x.w) + ' -> ' + x.wert.toFixed(2)).join(' | '));
   let g = 0; const N = 4000; for (let i = 0; i < N; i++) g += abrechnungOf(d, best.w, simulateShow(d, best.w)).delta;
   out.push('   simuliert ' + (g / N).toFixed(2));

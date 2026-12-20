@@ -82,8 +82,8 @@
   .feld.b0.lb0 .hex { fill: #27527a; } .feld.b0.lb1 .hex { fill: #443f8c; }
   .feld.b0.lb2 .hex { fill: #2a6052; } .feld.b0.lb3 .hex { fill: #6b4c3f; }
   .feld.b1 .hex { fill: var(--du); } .feld.b2 .hex { fill: var(--geg); }
-  .feld.b0.h1 .hex { filter: brightness(1.2); } .feld.b0.h2 .hex { filter: brightness(.82); }
-  .feld.s1 .hex { fill-opacity: .42; } .feld.s2 .hex { fill-opacity: .7; } .feld.s3 .hex { fill-opacity: 1; }
+  /* Helligkeit bedeutet nur eines: jetzt wählbar oder nicht. Regionen trennt allein die Grenzlinie (.rand). */
+  .feld.s1 .hex { fill-opacity: .6; } .feld.s2 .hex { fill-opacity: .8; } .feld.s3 .hex { fill-opacity: 1; }
   .feld .wall { fill: none; stroke: #fff; stroke-width: 2.5; stroke-opacity: 0; transition: stroke-opacity .35s; }
   .feld.s3 .wall { stroke-opacity: .85; }
   .feld .nr { fill: #fff; fill-opacity: .72; font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
@@ -94,11 +94,10 @@
   .feld.heim .hex { fill-opacity: 1; stroke: #fff; stroke-width: 2.5; }
   .feld .haus { fill: #10131f; font-size: 26px; text-anchor: middle; pointer-events: none; }
   .feld.grenze { cursor: pointer; }
-  /* Wählbare Felder bleiben klar und bekommen einen ruhigen Rand, alle anderen treten zurück. */
+  /* Während der Feldwahl: Abgedunkelt sind nur die Felder der Gegenseite, die man gerade nicht erreicht. */
   .feld { transition: opacity .25s; }
-  .feld.matt { opacity: .42; }
-  .feld.grenze .hex { stroke: rgba(255, 255, 255, .75); stroke-width: 1.6; }
-  .feld.grenze:hover .hex { stroke: #fff; stroke-width: 3; filter: brightness(1.5); }
+  .feld.matt { opacity: .32; }
+  .feld.grenze:hover .hex { stroke: #fff; stroke-width: 3; filter: brightness(1.4); }
   .feld.wahl .hex { stroke: #fff; stroke-width: 4; filter: brightness(1.5); }
   .feld.ziel .hex { stroke: var(--geg); stroke-width: 4; filter: brightness(1.5); }
   .feld.licht .hex { filter: brightness(1.7); }
@@ -106,7 +105,7 @@
   .feld.bruch { animation: bruch .5s ease-in-out; transform-box: fill-box; transform-origin: center; }
   @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
   @keyframes bruch { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-  .rand { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 3; stroke-linecap: round; pointer-events: none; transition: stroke .4s; }
+  .rand { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 2.5; stroke-linecap: round; pointer-events: none; transition: stroke .4s; }
   .rand.voll1 { stroke: var(--du); stroke-width: 5; filter: drop-shadow(0 0 6px var(--du)); }
   .rand.voll2 { stroke: var(--geg); stroke-width: 5; filter: drop-shadow(0 0 6px var(--geg)); }
   .kontinent { fill: #fff; fill-opacity: .4; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; text-anchor: middle; }
@@ -211,7 +210,7 @@
       <p class="unter">Erobere die Karte, Feld für Feld. Jede Region ist ein Check, jedes Feld eine Frage. Und vor jeder Antwort entscheidest du, wie viel du auf sie setzt.</p>
     </div>
     <div class="regeln">
-      <div class="karte-box"><h3>Dein Zug</h3><p>Wähle ein Feld an deiner Grenze oder ein freies Feld in einer Region, in der du noch kein Feld hältst, und damit den Check. Beantworte die Frage und lege mit dem Einsatz fest, was du darauf baust. Danach zieht die Gegenseite.</p></div>
+      <div class="karte-box"><h3>Dein Zug</h3><p>Wähle ein freies Feld irgendwo auf der Karte oder ein Feld der Gegenseite, das an eines deiner Felder grenzt, und damit den Check. Beantworte die Frage und lege mit dem Einsatz fest, was du darauf baust. Danach zieht die Gegenseite.</p></div>
       <div class="karte-box"><h3>Der Einsatz</h3><p><b>Vorposten:</b> Treffer +1, Niete ±0.<br><b>Lager:</b> Treffer +2, Niete −1.<br><b>Festung:</b> Treffer +3, Niete −3.<br>Eine Niete kostet Stärke deiner Felder nahe am Ziel; was sie nicht decken, wird dir als Abzug angerechnet. Ab welcher Sicherheit sich welcher Einsatz lohnt, lässt sich ausrechnen.</p></div>
       <div class="karte-box"><h3>Die Wertung</h3><p>Jedes Feld zählt seine Stärke. Jede Region, in der du mindestens ein Feld hältst, bringt 2&nbsp;Punkte extra, eine vollständig gehaltene weitere 3. Ein gegnerisches Feld fällt nur, wenn dein Einsatz mindestens so groß ist wie seine Stärke; sonst schwächst du es. Dabei läuft die Uhr: Je stärker das Feld, desto knapper die Zeit.</p></div>
     </div>
@@ -382,12 +381,11 @@ function baueKarte(checks) {
 }
 
 /* ---------- Spielregeln auf dem Zustand S = { felder, nb, regionen } ---------- */
-/* Angreifbare Felder: fremd, kein Heimfeld, und entweder Nachbar eines eigenen Feldes
-   oder frei und in einer Region, in der man noch kein Feld hält (jeder Check bleibt erreichbar, solange dort ein Feld frei ist). */
+/* Angreifbare Felder: kein Heimfeld, und entweder frei (überall auf der Karte, jeder Check bleibt erreichbar,
+   solange dort ein Feld frei ist) oder ein Feld der Gegenseite neben einem eigenen Feld. */
 function grenze(S, wer) {
-  const besetzt = new Set(S.felder.filter(f => f.besitzer === wer && !f.heim).map(f => f.region));
   const an = S.felder.filter(f => f.besitzer !== wer && !f.heim
-    && ((f.besitzer === 0 && !besetzt.has(f.region)) || S.nb[f.id].some(j => j >= 0 && S.felder[j].besitzer === wer)));
+    && (f.besitzer === 0 || S.nb[f.id].some(j => j >= 0 && S.felder[j].besitzer === wer)));
   return (an.length ? an : S.felder.filter(f => f.besitzer !== wer && !f.heim)).map(f => f.id);
 }
 function abstaende(S, start) {
@@ -763,7 +761,7 @@ function maleKarte(bewegt, effekt) {
   const am = G.amZug, offen = G.phase === 'wahl' || G.phase === 'feld' ? new Set(grenze(G, am)) : new Set();
   for (const f of G.felder) {
     const li = f.heim ? 0 : checkVon(f).li % 4;
-    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? ' grenze' : offen.size ? ' matt' : '')
+    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? ' grenze' : offen.size && f.besitzer !== am ? ' matt' : '')
       + (f.id === G.feld ? ' wahl' : '') + (G.gegner && G.gegner.ziel === f.id ? ' ziel' : '')
       + (bewegt && bewegt.includes(f.id) ? ' ' + effekt : ''));
   }
@@ -810,7 +808,7 @@ function malePanel() {
   let h = '';
   if (G.phase === 'wahl') {
     h = `<div class="karte-box"><div class="ober">${G.zwei ? 'Zug von ' + name(G.amZug) : 'Dein Zug'}</div><h2>${G.zwei ? name(G.amZug) + ', wähle ein Feld' : 'Wähle ein Feld'}</h2>
-      <p class="hinweis">Die Zahl im Feld ist der Check. Hell umrandet sind die Felder, die du jetzt angreifen kannst: Nachbarn deiner Felder und freie Felder in Regionen, in denen du noch kein Feld hältst.</p></div>` + regionenListe() + logHtml();
+      <p class="hinweis">Die Zahl im Feld ist der Check. Jede umrandete Region gehört zu einem Check; wer sie ganz hält, bekommt einen Bonus. Freie Felder kannst du überall besetzen, Felder der Gegenseite nur von einem deiner Felder nebenan angreifen; die übrigen sind abgedunkelt.</p></div>` + regionenListe() + logHtml();
   } else if (G.phase === 'feld') {
     const f = G.felder[G.feld], c = checkVon(f), R = G.regionen[f.region];
     const eigen = R.felder.filter(i => G.felder[i].besitzer === G.amZug).length;

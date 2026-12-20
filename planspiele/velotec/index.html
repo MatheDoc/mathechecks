@@ -8,6 +8,7 @@
   window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../kasse.js"></script>
 <style>
   :root {
     --bg: #0b1016; --panel: rgba(20,28,38,.92); --panel-hi: #1d2835; --border: rgba(160,200,230,.14);
@@ -35,8 +36,7 @@
   .quartale { display: flex; gap: 4px; }
   .quartale i { width: 18px; height: 6px; border-radius: 3px; background: var(--muted); }
   .quartale i.vorbei { background: var(--erloes); } .quartale i.jetzt { background: var(--akzent); box-shadow: 0 0 10px var(--akzent); }
-  .konto { font: 700 17px/1 ui-monospace, Consolas, monospace; padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: #06090d; color: var(--akzent); }
-  .konto small { color: var(--dim); font: 12px system-ui; margin-right: 8px; }
+  /* Die Kassenanzeige (.ps-kasse) kommt aus ../kasse.js und sieht in allen Planspielen gleich aus. */
   .quit { background: none; border: 0; color: var(--dim); font-size: 20px; line-height: 1; padding: 4px 8px; }
   .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 18px 20px; backdrop-filter: blur(7px); box-shadow: 0 18px 44px -22px #000, inset 0 1px 0 rgba(255,255,255,.05); }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
@@ -109,34 +109,59 @@
    Einheiten: 1 ME = 100 Anhänger, 1 GE = 1 000 €.
    K(x) = a x^3 - b x^2 + c x + d. Die Koeffizienten sind einfach, die Lösungen bewusst krumm:
    Runde Werte lassen sich raten. */
-const SAETZE = [
+/* Die Zahlen eines Starts bestehen aus drei Teilen, die nichts voneinander wissen und je Start getrennt gezogen werden
+   (satzAus): KOSTEN für die Anhänger (Lehrjahr, Polypol, Preiskampf, Patent, Aluminium), ZYKLEN für den Lebenszyklus,
+   MAERKTE für die Stufe Helmmarkt. Welcher Teil zu einem Kapitel gehört, steht in KAPITEL (zahlen). */
+const KOSTEN = [
   /* a, b, c, d: Kostenfunktion; p1, p2: Marktpreise im Polypol; cap: Kapazitätsgrenze;
-     m, n: Preis-Absatz-Funktion p(x) = -m x + n; n2: Achsenabschnitt mit Kampagne.
-     lz: Lebenszyklus a(t) = (A t^2 - B t^3) e^(-c t), c0: Rate der ersten groben Prognose, m1: Monate der ersten Bestellung.
-     hm: Helmmarkt. E: Stadthelme p_N = A e^(-k x) + C, p_A = m x + w; Q: Kinderhelme p_N = A e^(-k x) + C, p_A = a x^2 + b x + c, deckel: staatlicher Höchstpreis dafür;
+     m, n: Preis-Absatz-Funktion p(x) = -m x + n; n2: Achsenabschnitt mit Kampagne. */
+  { a: 0.5, b: 6, c: 30, d: 48, p1: 32, p2: 45, cap: 12, m: 8, n: 110, n2: 130 },
+  { a: 1, b: 8, c: 28, d: 60, p1: 42, p2: 60, cap: 10, m: 4, n: 90, n2: 120 },
+  { a: 1, b: 10, c: 40, d: 70, p1: 48, p2: 70, cap: 11, m: 10, n: 150, n2: 190 },
+  { a: 0.5, b: 5, c: 28, d: 40, p1: 32, p2: 45, cap: 11, m: 6, n: 95, n2: 115 },
+  { a: 0.5, b: 7, c: 39, d: 50, p1: 30, p2: 44, cap: 12, m: 5, n: 95, n2: 115 },
+  { a: 1, b: 9, c: 35, d: 60, p1: 40, p2: 54, cap: 9, m: 8, n: 120, n2: 140 },
+  { a: 1, b: 11, c: 46, d: 50, p1: 35, p2: 47, cap: 10, m: 10, n: 130, n2: 150 },
+  { a: 1, b: 13, c: 63, d: 60, p1: 39, p2: 53, cap: 11, m: 6, n: 100, n2: 120 },
+];
+const ZYKLEN = [
+  /* Lebenszyklus a(t) = (A t^2 - B t^3) e^(-c t), c0: Rate der ersten groben Prognose, m1: Monate der ersten Bestellung. */
+  { A: 0.4, B: 0.02, c: 0.25, c0: 0.2, m1: 9 },
+  { A: 0.3, B: 0.01, c: 0.2, c0: 0.25, m1: 12 },
+  { A: 0.5, B: 0.02, c: 0.25, c0: 0.2, m1: 12 },
+  { A: 0.6, B: 0.03, c: 0.3, c0: 0.25, m1: 9 },
+  { A: 0.6, B: 0.02, c: 0.25, c0: 0.4, m1: 10 },
+  { A: 0.8, B: 0.05, c: 0.25, c0: 0.2, m1: 8 },
+  { A: 0.9, B: 0.05, c: 0.3, c0: 0.4, m1: 9 },
+  { A: 0.4, B: 0.02, c: 0.2, c0: 0.3, m1: 10 },
+];
+const MAERKTE = [
+  /* E: Stadthelme p_N = A e^(-k x) + C, p_A = m x + w; Q: Kinderhelme p_N = A e^(-k x) + C, p_A = a x^2 + b x + c, deckel: staatlicher Höchstpreis dafür;
      S: Rennradhelme p_N = a x^2 + b x + c, p_A = m x + n; R: drei Regionen [Art von p_N, Koeffizienten, p_A = m x + n],
      die dritte hat jeweils die größte Konsumentenrente (die Reihenfolge wird je Start gemischt). */
-  { a: 0.5, b: 6, c: 30, d: 48, p1: 32, p2: 45, cap: 12, m: 8, n: 110, n2: 130,
-    lz: { A: 0.4, B: 0.02, c: 0.25, c0: 0.2, m1: 9 },
-    hm: { E: [460, 0.4, -70, 30, 60], Q: [300, 0.5, -20, 5, 10, 30], deckel: 55, S: [-10, -20, 300, 30, 50],
-      R: [['lin', [-120, 320], [25, 40]], ['lin', [-20, 180], [20, 50]], ['exp', [320, 0.3, -40], [15, 30]]] } },
-  { a: 1, b: 8, c: 28, d: 60, p1: 42, p2: 60, cap: 10, m: 4, n: 90, n2: 120,
-    lz: { A: 0.3, B: 0.01, c: 0.2, c0: 0.25, m1: 12 },
-    hm: { E: [400, 0.25, -80, 20, 55], Q: [240, 0.4, -30, 4, 8, 20], deckel: 40, S: [-5, -10, 200, 20, 40],
-      R: [['lin', [-80, 340], [40, 60]], ['lin', [-20, 200], [15, 70]], ['quad', [-10, 0, 240], [20, 40]]] } },
-  { a: 1, b: 10, c: 40, d: 70, p1: 48, p2: 70, cap: 11, m: 10, n: 150, n2: 190,
-    lz: { A: 0.5, B: 0.02, c: 0.25, c0: 0.2, m1: 12 },
-    hm: { E: [500, 0.5, -60, 40, 60], Q: [280, 0.5, -40, 10, 10, 40], deckel: 55, S: [-8, -10, 240, 25, 30],
-      R: [['lin', [-100, 360], [40, 40]], ['lin', [-15, 180], [20, 50]], ['quad', [-10, 0, 240], [20, 30]]] } },
-  { a: 0.5, b: 5, c: 28, d: 40, p1: 32, p2: 45, cap: 11, m: 6, n: 95, n2: 115,
-    lz: { A: 0.6, B: 0.03, c: 0.3, c0: 0.25, m1: 9 },
-    hm: { E: [360, 0.3, -40, 25, 45], Q: [200, 0.25, -40, 2, 6, 25], deckel: 40, S: [-4, -12, 180, 15, 45],
-      R: [['lin', [-120, 340], [30, 50]], ['lin', [-15, 200], [20, 40]], ['exp', [360, 0.25, -80], [15, 30]]] } },
+  { E: [460, 0.4, -70, 30, 60], Q: [300, 0.5, -20, 5, 10, 30], deckel: 55, S: [-10, -20, 300, 30, 50],
+    R: [['lin', [-120, 320], [25, 40]], ['lin', [-20, 180], [20, 50]], ['exp', [320, 0.3, -40], [15, 30]]] },
+  { E: [400, 0.25, -80, 20, 55], Q: [240, 0.4, -30, 4, 8, 20], deckel: 40, S: [-5, -10, 200, 20, 40],
+    R: [['lin', [-80, 340], [40, 60]], ['lin', [-20, 200], [15, 70]], ['quad', [-10, 0, 240], [20, 40]]] },
+  { E: [500, 0.5, -60, 40, 60], Q: [280, 0.5, -40, 10, 10, 40], deckel: 55, S: [-8, -10, 240, 25, 30],
+    R: [['lin', [-100, 360], [40, 40]], ['lin', [-15, 180], [20, 50]], ['quad', [-10, 0, 240], [20, 30]]] },
+  { E: [360, 0.3, -40, 25, 45], Q: [200, 0.25, -40, 2, 6, 25], deckel: 40, S: [-4, -12, 180, 15, 45],
+    R: [['lin', [-120, 340], [30, 50]], ['lin', [-15, 200], [20, 40]], ['exp', [360, 0.25, -80], [15, 30]]] },
+  { E: [420, 0.4, -50, 20, 55], Q: [260, 0.4, -30, 6, 10, 25], deckel: 50, S: [-6, -5, 260, 25, 60],
+    R: [['lin', [-120, 300], [50, 40]], ['lin', [-20, 220], [15, 70]], ['exp', [320, 0.25, -60], [15, 20]]] },
+  { E: [440, 0.5, -40, 35, 55], Q: [250, 0.3, -40, 5, 6, 15], deckel: 40, S: [-8, 0, 220, 15, 60],
+    R: [['lin', [-110, 340], [50, 60]], ['lin', [-20, 220], [15, 40]], ['quad', [-10, 0, 260], [25, 30]]] },
+  { E: [400, 0.3, -60, 35, 50], Q: [320, 0.5, -30, 5, 8, 20], deckel: 40, S: [-12, -10, 250, 20, 45],
+    R: [['lin', [-110, 300], [50, 30]], ['lin', [-25, 220], [15, 50]], ['quad', [-12, 0, 260], [20, 40]]] },
+  { E: [480, 0.25, -100, 30, 65], Q: [280, 0.4, -20, 8, 5, 30], deckel: 60, S: [-4, -8, 200, 15, 50],
+    R: [['lin', [-140, 320], [50, 60]], ['lin', [-25, 220], [20, 50]], ['exp', [340, 0.25, -80], [15, 20]]] },
 ];
+const TEILE = { k: KOSTEN, lz: ZYKLEN, hm: MAERKTE };
+const satzAus = (k, l, h) => ({ ...KOSTEN[k], lz: ZYKLEN[l], hm: MAERKTE[h] });
 const SAUBER = 20;   /* Prämie für ein Limit-Quartal ohne Fehlwoche */
 const START_KONTO = 100, PRAEMIE = 10, GEBUEHR = 2, TOL = 0.051, EPS = 1e-9;
 /* Kapitel und Checks, gleiche Form wie in der Bude: nr, title, kurz, checks mit Spielzug-Checks (zug, dorthin führt der Bericht)
-   und Voraussetzungen (vor) als check_ids. */
+   und Voraussetzungen (vor) als check_ids. zahlen: der Teil der Zahlen, mit dem das Kapitel rechnet (k, lz, hm; Schlüssel von TEILE). */
 const PLATTFORM = '';   // Links ins Training auf derselben Seite (Spiel liegt unter /planspiele/)
 const OF = n => 'analysis__ganzrationale-oekonomische-funktionen__0' + n, EK = n => 'analysis__ertragsgesetzliche-kostenfunktionen__0' + n;
 const PLZ = n => 'analysis__produktlebenszyklus__0' + n, MGV = n => 'analysis__marktgleichgewicht-vertiefung__0' + n;
@@ -167,31 +192,31 @@ const BEREICH = { 'ganzrationale-oekonomische-funktionen': 'Ökonomische Funktio
 const checkName = id => { const [, lb, nr] = id.split('__'); return BEREICH[lb] + ' ' + +nr; };
 function trainingUrl(id) { const [g, lb, nr] = id.split('__'); return `${PLATTFORM}/lernbereiche/${g}/${lb}/training.html#check-${+nr}`; }
 const KAPITEL = [
-  { key: 'lehrjahr', nr: 1, title: 'Lehrjahr', stufe: 'werkstatt',
+  { key: 'lehrjahr', zahlen: 'k', nr: 1, title: 'Lehrjahr', stufe: 'werkstatt',
     kurz: 'Noch gibt es kein Controlling, nur Kurven. Du liest ab, was die Werkstatt produziert.',
     checks: { zug: [OF(2), OF(3), EK(3)], vor: [] } },
-  { key: 'polypol', nr: 2, title: 'Polypol', stufe: 'werkstatt',
+  { key: 'polypol', zahlen: 'k', nr: 2, title: 'Polypol', stufe: 'werkstatt',
     kurz: 'Viele Anbieter, ein Marktpreis. Du bestimmst nur die Menge.',
     checks: { zug: [OF(4)], vor: [OF(1)] } },
-  { key: 'preiskampf', nr: 3, title: 'Preiskampf', stufe: 'werkstatt',
+  { key: 'preiskampf', zahlen: 'k', nr: 3, title: 'Preiskampf', stufe: 'werkstatt',
     kurz: 'Der Marktpreis bricht ein. Produzieren, drosseln oder stillstehen?',
     checks: { zug: [EK(4)], vor: [OF(4)] } },
-  { key: 'patent', nr: 1, title: 'Das Patent', stufe: 'patent',
+  { key: 'patent', zahlen: 'k', nr: 1, title: 'Das Patent', stufe: 'patent',
     kurz: 'Der Faltanhänger gehört dir allein. Jetzt setzt du den Preis.',
     checks: { zug: [OF(5)], vor: [OF(4)] } },
-  { key: 'zyklus', nr: 2, title: 'Der Lebenszyklus', stufe: 'patent',
+  { key: 'zyklus', zahlen: 'lz', nr: 2, title: 'Der Lebenszyklus', stufe: 'patent',
     kurz: 'Kein Produkt verkauft sich ewig. Du planst Spitze, Kapazität und Auflage des Faltanhängers.',
     checks: { zug: [PLZ(2), PLZ(3), PLZ(4), PLZ(5)], vor: [PLZ(1), OF(5)] } },
-  { key: 'aluminium', nr: 1, title: 'Aluminium', stufe: 'konzern',
+  { key: 'aluminium', zahlen: 'k', nr: 1, title: 'Aluminium', stufe: 'konzern',
     kurz: 'Der Aluminiumpreis schwankt. Du rechnest mit einem Parameter und legst Grenzen fest.',
     checks: { zug: [OF(6), EK(6)], vor: [OF(4), EK(4)] } },
-  { key: 'marktpreis', nr: 1, title: 'Der Marktpreis', stufe: 'markt',
+  { key: 'marktpreis', zahlen: 'hm', nr: 1, title: 'Der Marktpreis', stufe: 'markt',
     kurz: 'Bei Helmen macht der Markt den Preis. Du musst ihn kennen, bevor der Katalog in Druck geht.',
     checks: { zug: [MGV(1), MGV(2)], vor: [] } },
-  { key: 'renten', nr: 2, title: 'Renten und Sonderedition', stufe: 'markt',
+  { key: 'renten', zahlen: 'hm', nr: 2, title: 'Renten und Sonderedition', stufe: 'markt',
     kurz: 'Wer spart am Markt wie viel? Du verdienst an der Konsumentenrente und schöpfst sie ab.',
     checks: { zug: [MGV(3), MGV(4), MGV(5)], vor: [MGV(2)] } },
-  { key: 'kunststoff', nr: 3, title: 'Kunststoff', stufe: 'markt',
+  { key: 'kunststoff', zahlen: 'hm', nr: 3, title: 'Kunststoff', stufe: 'markt',
     kurz: 'Der Kunststoffpreis verschiebt das Angebot. Du rechnest mit einem Parameter im Marktmodell.',
     checks: { zug: [MGV(6)], vor: [MGV(2), MGV(4)] } },
 ];
@@ -582,7 +607,7 @@ function funktionen(M, q) {
   if (q.typ === 'kampagne') L.push({ key: 'EK', tex: 'E_K', f: x => (q.n2 - M.m * x) * x }, { key: 'GK', tex: 'G_K', f: x => (q.n2 - M.m * x) * x - K(x) });
   return L;
 }
-if (typeof module !== 'undefined') module.exports = { loese, funktionen, integral, stellen, markt, zyklus, bestWert, rechne, SAETZE, KAPITEL, STUFEN, CHECKS, checkName, trainingUrl, modell, quartale, werte, bestPoly, bestMonopol, gewinnPoly, gewinnMono, absatz, kalkOk, zahl, gemeistert };
+if (typeof module !== 'undefined') module.exports = { loese, funktionen, integral, stellen, markt, zyklus, bestWert, rechne, KOSTEN, ZYKLEN, MAERKTE, TEILE, satzAus, KAPITEL, STUFEN, CHECKS, checkName, trainingUrl, modell, quartale, werte, bestPoly, bestMonopol, gewinnPoly, gewinnMono, absatz, kalkOk, zahl, gemeistert };
 
 /* ================= Oberfläche ================= */
 if (typeof document !== 'undefined') (function () {
@@ -617,8 +642,9 @@ if (typeof document !== 'undefined') (function () {
   const fname = f => ({ kv: 'kᵥ', EK: 'E_K', GK: 'G_K', a1: "a'", a2: "a''", pN: 'p_N', pA: 'p_A' }[f.key] || f.key);
 
   function start(keys) {
-    const satz = SAETZE[(Q.match(/satz=(\d)/) || [])[1] ?? Math.floor(Math.random() * SAETZE.length)];
-    const M = modell(satz);
+    /* je Teil ein Eintrag, getrennt gezogen; ?satz=5 legt alle drei auf Eintrag 5 fest, ?satz=5.0.7 Kosten, Lebenszyklus und Helmmarkt einzeln */
+    const fest = Q.match(/satz=(\d+)(?:\.(\d+)\.(\d+))?/) || [], zieh = (L, i) => i != null ? +i % L.length : Math.floor(Math.random() * L.length);
+    const M = modell(satzAus(zieh(KOSTEN, fest[1]), zieh(ZYKLEN, fest[2] ?? fest[1]), zieh(MAERKTE, fest[3] ?? fest[1])));
     const liste = []; keys.forEach(k => quartale(k, M).forEach((q, i) => liste.push({ ...q, kap: KAPITEL.find(c => c.key === k), i })));
     S = { M, liste, nr: 0, konto: START_KONTO, phase: 'plan', log: [], ein: {} };
     render();
@@ -808,16 +834,26 @@ if (typeof document !== 'undefined') (function () {
     const Q_ = q();
     return `<div class="top">${marke()}<span class="quartale">${S.liste.map((_, i) => `<i class="${i < S.nr ? 'vorbei' : i === S.nr ? 'jetzt' : ''}"></i>`).join('')}</span>
       <span class="dim">${stufeOf(Q_.kap).name} · Kapitel ${Q_.kap.nr} · ${Q_.kap.title} · Quartal ${S.nr + 1} von ${S.liste.length}</span><span class="sp"></span>${extra}
-      <span class="konto"><small>Konto</small>${ge(S.konto)}</span><button class="quit" data-act="quit" title="Beenden">✕</button></div>`;
+      ${Kasse.anzeige('Kasse', ge(S.konto))}<button class="quit" data-act="quit" title="Beenden">✕</button></div>`;
   }
   const checkText = id => `${checkName(id)}: ${CHECKS[id]}`;
   const lernLink = id => `<a class="lern" href="${trainingUrl(id)}" target="_blank" rel="noopener">Training ${checkText(id)}</a>`;
+  /* Alle Kapitel in Spielreihenfolge, für Schlösser und Stand (../kasse.js) */
+  const FOLGE = STUFEN.flatMap(st => st.kapitel.map(k => ({ stufe: st.key, kapitel: k.nr, title: k.title, key: k.key })));
+  /* Kapitel abgeschlossen (Kapitelbilanz): Ergebnis festhalten */
+  function meldeKapitel() {
+    if (S.test) return;
+    const kap = q().kap, zeilen = S.log.filter(l => l.q.kap === kap);
+    Kasse.melde({ spiel: 'velotec', stufe: kap.stufe, kapitel: kap.nr, betrag: zeilen.reduce((a, l) => a + l.netto, 0), best: zeilen.reduce((a, l) => a + l.best, 0), einheit: 'GE', gemeistert: gemeistert(zeilen) });
+  }
   function home() {
+    const U = Kasse.uebersicht('velotec', FOLGE), u = k => U[FOLGE.findIndex(f => f.key === k.key)];
     app.innerHTML = `<div class="hero"><a class="zurueck" href="../?spiel=velotec">← Planspiele</a><div class="sub">Planspiel · Analysis</div><h1>Velo<span style="color:var(--akzent)">tec</span> führen</h1>
       <p style="margin-top:18px">Du leitest die Velotec GmbH, Herstellerin von Fahrradanhängern. Jedes Quartal triffst du eine Entscheidung, die sich nicht zurücknehmen lässt: Menge, Preis, Stillstand, Vertrag, Limit, Kapazität, Auflage.</p>
-      <p class="dim">Das Spiel nennt dir Funktionen, aber keine Kennzahl. Gewinnmaximum, Preisuntergrenzen, Cournotscher Punkt, Gesamtabsatz, Gleichgewichtspreis und Renten sind deine Spielzüge. Einen Taschenrechner brauchst du nicht: Der Controlling-Rechner löst Gleichungen kostenlos und berechnet Funktionswerte und Integrale gegen eine kleine Gebühr. Welche Gleichung du aufstellst, ist deine Sache; ein Zettel hilft. Gerechnet wird in Mengeneinheiten (1 ME = 100 Anhänger) und Geldeinheiten (1 GE = 1 000 €).</p></div>
+      <p class="dim">Das Spiel nennt dir Funktionen, aber keine Kennzahl. Gewinnmaximum, Preisuntergrenzen, Cournotscher Punkt, Gesamtabsatz, Gleichgewichtspreis und Renten sind deine Spielzüge. Einen Taschenrechner brauchst du nicht: Der Controlling-Rechner löst Gleichungen kostenlos und berechnet Funktionswerte und Integrale gegen eine kleine Gebühr. Welche Gleichung du aufstellst, ist deine Sache; ein Zettel hilft. Gerechnet wird in Mengeneinheiten (1 ME = 100 Anhänger) und Geldeinheiten (1 GE = 1 000 €).</p>
+      <p>${Kasse.fortschritt('velotec', FOLGE)}</p></div>
       ${STUFEN.map((st, i) => `<div class="stufe-kopf"><h2>Stufe ${i + 1} · ${st.name}</h2><span class="dim">${st.thema}</span></div>
-      <div class="modes">${st.kapitel.map(k => `<button class="mode" data-act="kap" data-k="${k.key}"><div class="tag">Kapitel ${k.nr}</div><h2>${k.title}</h2><p>${k.kurz}</p>
+      <div class="modes">${st.kapitel.map(k => `<button class="mode" data-act="kap" data-k="${k.key}"${u(k).attr}><div class="tag">Kapitel ${k.nr}${u(k).marke}</div><h2>${k.title}</h2><p>${k.kurz}${u(k).hinweis}</p>
         <div class="checks"><b>Gerechnet wird:</b> ${k.checks.zug.map(checkText).join('; ')}${k.checks.vor.length ? '<br><b>Vorausgesetzt:</b> ' + k.checks.vor.map(checkText).join('; ') : ''}</div></button>`).join('')}</div>`).join('')}
       <p class="dim small" style="margin-top:18px">Bei jedem Start bekommt Velotec andere Zahlen.</p>`;
   }
@@ -1386,7 +1422,7 @@ if (typeof document !== 'undefined') (function () {
         <table><tr><td>Deine Entscheidung: ${deins}</td><td class="n">${sgn(w.G)}</td></tr>
           ${L.kalk.map(k => `<tr><td>${k.label}: ${k.eingabe == null ? '<span class="pill">nicht kalkuliert</span>' : `${zahl(k.eingabe, 2)} <span class="pill ${k.ok ? 'ok' : 'no'}">${k.ok ? 'richtig' + (k.tol ? ', genau ' + zahl(k.soll, 2) : '') : 'falsch, richtig wäre ' + zahl(k.soll, 2)}</span>`}</td><td class="n">${sgn(k.ok ? PRAEMIE : 0, 0)}</td></tr>`).join('')}
           ${L.gebuehr ? `<tr><td>Anfragen ans Controlling: ${L.gebuehr / GEBUEHR} × ${GEBUEHR}\u00a0GE</td><td class="n">${sgn(-L.gebuehr, 0)}</td></tr>` : ''}
-          <tr class="summe"><td>Konto ${ge(L.vor)} →</td><td class="n">${ge(L.nach)}</td></tr></table>
+          <tr class="summe"><td>Kasse ${ge(L.vor)} →</td><td class="n">${ge(L.nach)}</td></tr></table>
         <p class="note">${diff < 0.05 ? 'Besser ging es in diesem Quartal nicht.' : `Die beste Entscheidung wäre gewesen: ${bestes}. Das hätte ${sgn(w.bestG)} gebracht, also ${ge(diff)} mehr.`}</p>
         <canvas id="cg" style="height:230px"></canvas>
         <p class="small dim" style="margin:0"><i class="lg" style="background:#fff;margin-left:0"></i>deine Entscheidung<i class="lg" style="background:${F.akzent}"></i>beste Entscheidung</p></div>
@@ -1491,7 +1527,7 @@ if (typeof document !== 'undefined') (function () {
     const titel = gem === kaps ? 'Geschäftsführung mit Durchblick' : anteil >= 0.75 ? 'Solide geführt' : sum > 0 ? 'Lehrgeld gezahlt' : 'Sanierungsfall';
     app.innerHTML = `<div class="top">${marke()}<span class="sp"></span></div><div class="panel finale"><div class="hero" style="padding:0;margin:0 auto"><div class="sub">Endstand</div></div><h1 style="font-size:40px">${titel}</h1>
       <p class="big" style="margin:18px 0;color:var(--akzent)">${ge(S.konto)}</p>
-      <p>Verdient: <b>${sgn(sum)}</b> in ${S.log.length} Quartalen (Startkonto ${ge(START_KONTO, 0)}). Mit den besten Entscheidungen und allen Prämien wären ${sgn(best)} möglich gewesen.</p>
+      <p>Verdient: <b>${sgn(sum)}</b> in ${S.log.length} Quartalen (Startkasse ${ge(START_KONTO, 0)}). Mit den besten Entscheidungen und allen Prämien wären ${sgn(best)} möglich gewesen.</p>
       <p class="dim">${gem} von ${kaps} Kapiteln gemeistert.</p>
       <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" data-act="heim">Zur Auswahl</button></div></div>`;
   }
@@ -1520,15 +1556,16 @@ if (typeof document !== 'undefined') (function () {
     if (act === 'los') return los();
     if (act === 'tempo') { if (anim) anim.speed = +b.dataset.v; document.querySelectorAll('[data-act=tempo]').forEach(x => x.classList.toggle('on', x === b)); return; }
     if (act === 'bericht') { buche(); S.phase = 'bericht'; return render(); }
-    if (act === 'weiter') { const kapEnde = S.nr === S.liste.length - 1 || S.liste[S.nr + 1].kap !== q().kap; if (kapEnde) { S.phase = 'bilanz'; return render(); } S.nr++; S.ein = {}; S.phase = 'plan'; return render(); }
+    if (act === 'weiter') { const kapEnde = S.nr === S.liste.length - 1 || S.liste[S.nr + 1].kap !== q().kap; if (kapEnde) { meldeKapitel(); S.phase = 'bilanz'; return render(); } S.nr++; S.ein = {}; S.phase = 'plan'; return render(); }
     if (act === 'nachbilanz') { if (S.nr === S.liste.length - 1) { S.phase = 'finale'; return render(); } S.nr++; S.ein = {}; S.phase = 'plan'; return render(); }
   });
 
   /* Sprungmarken zum Prüfen: #plan=<n>, #lauf=<n>, #bericht=<n> (n: Quartal 1 bis 26), #bilanz=<n>, #finale.
-     Schalter: ?fast, ?satz=<0 bis 3>, ?demo (füllt bei #plan Eingaben und Rechner); ?gut spielt die übersprungenen Quartale bestmöglich, sonst mit festen mäßigen Eingaben. */
+     Schalter: ?fast, ?satz=<0 bis 7> oder ?satz=<Kosten>.<Lebenszyklus>.<Helmmarkt>, ?demo (füllt bei #plan Eingaben und Rechner); ?gut spielt die übersprungenen Quartale bestmöglich, sonst mit festen mäßigen Eingaben. */
   const h = location.hash.slice(1).split('=');
   if (h[0]) {
     start(KAPITEL.map(k => k.key));
+    S.test = true;   /* automatische Läufe werden nicht festgehalten */
     const ziel = h[0] === 'finale' ? S.liste.length : Math.max(1, Math.min(S.liste.length, +h[1] || 1)), gut = /gut/.test(Q);
     const auto = () => { const Q_ = q(), M = S.M, mono = Q_.typ === 'preis' || Q_.typ === 'kampagne';
       const b = werte(M, Q_, { x: 1, preis: 1, option: 'an', limit: 0, a: 0 });
