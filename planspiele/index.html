@@ -46,8 +46,8 @@ permalink: /planspiele/
                     <path d="M120 20l-5 -8h10z" fill="#ff4f79" />
                 </svg>
                 <span class="sh-spiel__name">Die Bude</span>
-                <span class="sh-spiel__text">Betreib eine Glücksrad-Bude: erst auf dem Schulfest, dann auf dem Oktoberfest.</span>
-                <span class="sh-spiel__merkmal">Stochastik · 2 Stufen, 7 Kapitel</span>
+                <span class="sh-spiel__text">Betreib eine Glücksrad-Bude: vom Schulfest übers Oktoberfest bis nach Las Vegas.</span>
+                <span class="sh-spiel__merkmal">Stochastik · 3 Stufen, 12 Kapitel</span>
             </button>
             <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="velotec">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -59,8 +59,8 @@ permalink: /planspiele/
                     <circle cx="89" cy="72" r="3" fill="#ffd24a" /><circle cx="157" cy="24.2" r="3" fill="#ffd24a" />
                 </svg>
                 <span class="sh-spiel__name">Velotec führen</span>
-                <span class="sh-spiel__text">Leite eine Herstellerin von Fahrradanhängern: Menge, Preis, Stillstand, Vertrag.</span>
-                <span class="sh-spiel__merkmal">Analysis · 3 Stufen, 5 Kapitel</span>
+                <span class="sh-spiel__text">Leite eine Herstellerin von Fahrradanhängern: Menge, Preis, Lebenszyklus, Helmmarkt.</span>
+                <span class="sh-spiel__merkmal">Analysis · 4 Stufen, 9 Kapitel</span>
             </button>
         </div>
     </section>
@@ -68,29 +68,35 @@ permalink: /planspiele/
     <section class="sh-block ps-detail" data-detail="bude" aria-labelledby="psBudeTitel" hidden>
         <p class="ps-detail__kenn">Planspiel · Stochastik</p>
         <h2 class="ps-detail__titel" id="psBudeTitel">Die Bude</h2>
-        <p>Du bestimmst Einsatz, Felder und Auszahlungen deines Glücksrads und auf dem Oktoberfest, wie viele Preise du bestellst. Dann öffnet die Bude, und die Besucher drehen. Wer nur rät, zahlt drauf; wer rechnet, verdient.</p>
+        <p>Du bestimmst Einsatz, Felder und Auszahlungen deines Glücksrads, auf dem Oktoberfest, wie viele Preise du bestellst, und in Las Vegas, welches deiner Räder du stilllegst, weil es manipuliert sein könnte. Wer nur rät, zahlt drauf; wer rechnet, verdient.</p>
         <ol class="ps-stufen">
             <li>
                 <span class="ps-stufe__name">Stufe 1 · Schulfest</span>
-                <span class="ps-stufe__thema">Zufallsgrößen: Erwartungswert und Standardabweichung</span>
-                <span class="ps-stufe__kapitel">Kindertag · Die Auflage · Das Finale</span>
+                <span class="ps-stufe__thema">Zufallsgrößen: Verteilung, Erwartungswert und Standardabweichung</span>
+                <span class="ps-stufe__kapitel">Kindertag · Die Auflage · Der Sponsor · Der Doppeldreh · Das Finale</span>
             </li>
             <li>
                 <span class="ps-stufe__name">Stufe 2 · Oktoberfest</span>
                 <span class="ps-stufe__thema">Binomialverteilung</span>
                 <span class="ps-stufe__kapitel">Die Abendshow · Das große Zelt · Hauptgewinn live · Stromausfall</span>
             </li>
+            <li>
+                <span class="ps-stufe__name">Stufe 3 · Las Vegas</span>
+                <span class="ps-stufe__thema">Hypothesentests</span>
+                <span class="ps-stufe__kapitel">Der Tipp · Die Aufsicht · Die Versicherung</span>
+            </li>
         </ol>
         <p class="ps-detail__hinweis">Jedes Kapitel ist einzeln spielbar. Leg dir Taschenrechner und Zettel bereit.</p>
         <p class="ps-detail__lb">Aus den Lernbereichen
-            <a href="{{ '/lernbereiche/stochastik/zufallsgroessen/' | relative_url }}">Zufallsgrößen</a> und
-            <a href="{{ '/lernbereiche/stochastik/binomialverteilung/' | relative_url }}">Binomialverteilung</a></p>
+            <a href="{{ '/lernbereiche/stochastik/zufallsgroessen/' | relative_url }}">Zufallsgrößen</a>,
+            <a href="{{ '/lernbereiche/stochastik/binomialverteilung/' | relative_url }}">Binomialverteilung</a> und
+            <a href="{{ '/lernbereiche/stochastik/hypothesentests/' | relative_url }}">Hypothesentests</a></p>
     </section>
 
     <section class="sh-block ps-detail" data-detail="velotec" aria-labelledby="psVelotecTitel" hidden>
         <p class="ps-detail__kenn">Planspiel · Analysis</p>
         <h2 class="ps-detail__titel" id="psVelotecTitel">Velotec führen</h2>
-        <p>Du leitest die Velotec GmbH. Jedes Quartal triffst du eine Entscheidung, die sich nicht zurücknehmen lässt, und siehst im Quartalsbericht, was sie gebracht hat. Gewinnmaximum, Preisuntergrenzen und Cournotscher Punkt sind deine Spielzüge.</p>
+        <p>Du leitest die Velotec GmbH. Jedes Quartal triffst du eine Entscheidung, die sich nicht zurücknehmen lässt, und siehst im Quartalsbericht, was sie gebracht hat. Gewinnmaximum, Preisuntergrenzen, Cournotscher Punkt, Lebenszyklus und Marktgleichgewicht sind deine Spielzüge.</p>
         <ol class="ps-stufen">
             <li>
                 <span class="ps-stufe__name">Stufe 1 · Werkstatt</span>
@@ -99,19 +105,26 @@ permalink: /planspiele/
             </li>
             <li>
                 <span class="ps-stufe__name">Stufe 2 · Patentinhaberin</span>
-                <span class="ps-stufe__thema">Monopol: Preis setzen</span>
-                <span class="ps-stufe__kapitel">Das Patent</span>
+                <span class="ps-stufe__thema">Monopol: Preis setzen, Lebenszyklus planen</span>
+                <span class="ps-stufe__kapitel">Das Patent · Der Lebenszyklus</span>
             </li>
             <li>
                 <span class="ps-stufe__name">Stufe 3 · Konzern</span>
                 <span class="ps-stufe__thema">Funktionen mit Parameter</span>
                 <span class="ps-stufe__kapitel">Aluminium</span>
             </li>
+            <li>
+                <span class="ps-stufe__name">Stufe 4 · Helmmarkt</span>
+                <span class="ps-stufe__thema">Marktgleichgewicht, Renten, Abschöpfung</span>
+                <span class="ps-stufe__kapitel">Der Marktpreis · Renten und Sonderedition · Kunststoff</span>
+            </li>
         </ol>
         <p class="ps-detail__hinweis">Jedes Kapitel ist einzeln spielbar. Einen Taschenrechner brauchst du nicht: Das Spiel bringt einen Controlling-Rechner mit. Bei jedem Start bekommt Velotec andere Zahlen.</p>
         <p class="ps-detail__lb">Aus den Lernbereichen
-            <a href="{{ '/lernbereiche/analysis/ganzrationale-oekonomische-funktionen/' | relative_url }}">Ganzrationale ökonomische Funktionen</a> und
-            <a href="{{ '/lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/' | relative_url }}">Ertragsgesetzliche Kostenfunktionen</a></p>
+            <a href="{{ '/lernbereiche/analysis/ganzrationale-oekonomische-funktionen/' | relative_url }}">Ganzrationale ökonomische Funktionen</a>,
+            <a href="{{ '/lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/' | relative_url }}">Ertragsgesetzliche Kostenfunktionen</a>,
+            <a href="{{ '/lernbereiche/analysis/produktlebenszyklus/' | relative_url }}">Produktlebenszyklus</a> und
+            <a href="{{ '/lernbereiche/analysis/marktgleichgewicht-vertiefung/' | relative_url }}">Marktgleichgewicht Vertiefung</a></p>
     </section>
 
     <div class="sh-los">

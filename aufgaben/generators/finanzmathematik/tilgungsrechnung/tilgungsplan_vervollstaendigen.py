@@ -23,6 +23,13 @@ from aufgaben.generators.finanzmathematik.szenarien import szenario_folge
 
 _ALLE = {"rk_anfang", "zinsen", "tilgung", "annuitaet", "rk_ende"}
 
+# Vorwärts: gegebene Werte im Jahr k (je zwei Größen bestimmen die Zeile, der Zinssatz folgt aus Z_k / RK_{k-1}).
+_VORWAERTS_GEGEBEN = (
+    {"rk_anfang", "zinsen", "annuitaet"},  # Tilgung und Restschuld (Ende) vorwärts
+    {"zinsen", "tilgung", "rk_ende"},  # Annuität = Z + T, Restschuld (Anfang) = RK_k + T
+    {"rk_anfang", "annuitaet", "rk_ende"},  # Tilgung = Differenz der Restschulden, Zinsen = A - T
+)
+
 
 def _rueckwaerts(value: float) -> str:
     # Rückwärtsrechnung (RK_{k-1} = (RK_k + A)/q) trifft den zeilenweise gerundeten Plan nur bis auf wenige Cent.
@@ -47,10 +54,12 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
             vorwaerts = index % 2 == 0
 
             if vorwaerts:
-                # Gegeben: Restschuld, Zinsen und Annuität im Jahr k; der Zinssatz ergibt sich beim Ausfüllen.
+                # Gegeben: drei Werte im Jahr k (Form wechselt); der Zinssatz ergibt sich beim Ausfüllen.
+                gegeben = _VORWAERTS_GEGEBEN[(index // 2) % len(_VORWAERTS_GEGEBEN)]
                 visual, antworten = tilgungsplan_visual(
-                    [(z1, _ALLE - {"rk_anfang", "zinsen", "annuitaet"}), (z2, _ALLE)],
+                    [(z1, _ALLE - gegeben), (z2, _ALLE)],
                     lambda zeile, spalte: numerical_finanz_tilgungsplan(getattr(zeile, spalte)),
+                    euro=False,
                 )
                 intro = (
                     f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen zurück. "
@@ -67,6 +76,7 @@ class TilgungsplanVervollstaendigenGenerator(TaskGenerator):
                 visual, antworten = tilgungsplan_visual(
                     [(z1, _ALLE), (z2, _ALLE - {"rk_anfang", "annuitaet"})],
                     antwort,
+                    euro=False,
                 )
                 intro = (
                     f"{sz.subjekt} zahlt {sz.zweck_darlehen} ein Annuitätendarlehen mit einem Zinssatz von {prozent(p)} zurück. "

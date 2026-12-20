@@ -47,7 +47,11 @@ Gesucht ist $RK_2$, die Restschuld zu Beginn des 3. Jahres. Für Zeile 3 gilt $R
 
 $$\begin{aligned}
 RK_3 &= RK_2 - (A - 0{,}045 \cdot RK_2) = 1{,}045 \cdot RK_2 - A \\
-RK_2 &= \frac{RK_3 + A}{1{,}045} = \frac{44\,682{,}76 + 7\,582{,}73}{1{,}045} \approx 50\,014{,}82\,\text{€}
+RK_2 &= \frac{RK_3 + A}{1{,}045} = \frac{44\,682{,}76 + 7\,582{,}73}{1{,}045} \approx 50\,014{,}82
 \end{aligned}$$
 
-Merkregel für die Rückwärtsrechnung: Restschuld am Jahresanfang $= \dfrac{\text{Restschuld am Jahresende} + A}{q}$.
+Zu Beginn des 3. Jahres betrug die Restschuld etwa 50 014,82 €.
+
+Merkregel für die Rückwärtsrechnung:
+
+$$\text{Restschuld am Jahresanfang} = \frac{\text{Restschuld am Jahresende} + A}{q}$$

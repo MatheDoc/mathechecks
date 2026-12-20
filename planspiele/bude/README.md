@@ -1,6 +1,6 @@
 # Prototyp „Die Bude“
 
-Planspiel zu Zufallsgrößen und Binomialverteilung: eine Glücksrad-Bude entwerfen, kalkulieren und über mehrere Tage betreiben, in Stufen vom Schulfest (Zufallsgrößen) aufs Oktoberfest (Binomialverteilung). Im Mittelpunkt steht das Spiel allein; Team und Duell an einem Rechner sind aufbewahrt und nur mit dem Schalter `?zuzweit` in der Auswahl. Ohne Anbindung an die Plattform. Idee, Spielregeln und didaktischer Sinn stehen in `docs/plattform/spiele.md` (Abschnitt „Prototyp: Die Bude“); diese Datei beschreibt nur den Aufbau.
+Planspiel zu Zufallsgrößen, Binomialverteilung und Hypothesentests: eine Glücksrad-Bude entwerfen, kalkulieren und über mehrere Tage betreiben, in Stufen vom Schulfest (Zufallsgrößen) übers Oktoberfest (Binomialverteilung) nach Las Vegas (Hypothesentests). Im Mittelpunkt steht das Spiel allein; Team und Duell an einem Rechner sind aufbewahrt und nur mit dem Schalter `?zuzweit` in der Auswahl. Ohne Anbindung an die Plattform. Idee, Spielregeln und didaktischer Sinn stehen in `docs/plattform/spiele.md` (Abschnitt „Prototyp: Die Bude“); diese Datei beschreibt nur den Aufbau.
 
 Diese README ist eine Landkarte, keine Nacherzählung des Codes. Bei Umbauten am Prototyp mitpflegen: Stufen, Phasen, Stellschrauben, Schauplätze, Sprungmarken, Kapitel und Checks.
 
@@ -9,7 +9,7 @@ Diese README ist eine Landkarte, keine Nacherzählung des Codes. Bei Umbauten am
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Das ganze Spiel: CSS, HTML-Gerüst, JavaScript. Erreichbar über die Startseite `/planspiele/` (`planspiele/README.md`), mit „← Planspiele“ im Startbild. Per Doppelklick lauffähig (Links ins Training und zurück dann ohne Ziel, `PLATTFORM` ist leer), lädt nur MathJax vom CDN. Nichts wird gespeichert. |
-| `pruefe_logik.py` | Rechnet das Balancing nach: schneidet die Spiellogik aus `index.html` und führt sie in einem Headless-Browser aus (bestes Angebot je Tag, Pleiterisiko gegen Simulation, Startrad; je Oktoberfest-Kapitel Ziel gegen beste Wahl, nächstbeste Wahlen, Simulation; Checks ohne Kurztext). Läuft rund zwei Minuten. |
+| `pruefe_logik.py` | Rechnet das Balancing nach: schneidet die Spiellogik aus `index.html` und führt sie in einem Headless-Browser aus (bestes Angebot je Tag, Pleiterisiko gegen Simulation, Startentwurf; am Sponsorentag und beim Doppeldreh die nächstbesten Angebote, beim Doppeldreh zusätzlich das Angebot dessen, der „genau ein Stern“ mit nur einem Pfad rechnet; je Oktoberfest- und Las-Vegas-Kapitel Ziel gegen beste Wahl, nächstbeste Wahlen, Simulation, in Las Vegas $\alpha$, $\beta$ und Ertrag der Nachbarregeln; Checks ohne Kurztext). Läuft unter einer Minute. |
 
 ## Aufbau von `index.html`
 
@@ -18,33 +18,39 @@ Das Skript ist durch Kommentarblöcke in drei Teile geteilt. Die Trennung ist Ab
 **1. Spiellogik (ohne DOM, am Anfang, per Node prüfbar).**
 
 - `GROUPS`, `TEIL`: Besuchergruppen mit zwei Stufen je Gruppe (`stufen`: ab der unteren kommen 60 % der Gruppe, ab der oberen alle).
-- `STUFEN`: die Stufen des Aufstiegs, je Stufe `key`, `name`, Schauplatz (`ort`), Name für den Lauf am Stück (`alle`, im Endstand; `alleText` derzeit ungenutzt), `thema` und `kapitel`. Bisher Schulfest (`SOLO`) und Oktoberfest (`WIESN`). Jedes Kapitel bekommt daraus das Feld `stufe` (wie bei Velotec). Die Gliederung Spiel, Stufe, Kapitel, Checks gilt für alle Planspiele (`spiele.md`, „Zuschnitt der Planspiele“).
-- `SOLO`, `WIESN`, `DUEL`: die Tage der Budenwoche, der Festwoche und des Duells. Jeder Tag einer Stufe ist ein Kapitel (`nr`, `title`, `kurz` für die Karte in der Auswahl) und nennt unter `checks` seine Spielzug-Checks (`zug`) und Voraussetzungen (`vor`) als `check_id`s; `CHECKS` hält die Kurztexte, `trainingUrl(id)` den Link ins Training (`PLATTFORM`). Schulfest-Tage haben `type: 'bude'` (Besuchermix, Auflage, Konkurrenzbude), Oktoberfest-Tage einen der Binomial-Typen (siehe unten).
-- `fieldsOf(design)`: verteilt die Preisfelder auf die 12 Felder des Rads. Ein Entwurf ist `{ e, cats: [{ n, a }, { n, a }, { n, a }] }` (Einsatz, drei Preisstufen mit Anzahl und Auszahlung).
-- `statsOf(design)`: alle Kennzahlen eines Entwurfs ($E(A)$, $E(X)$, Varianz, $\sigma$, Quote, Hauptgewinn-Faktor) und `zug`, der Anteil je Gruppe, der überhaupt kommt (0, 0,6 oder 1).
+- `STUFEN`: die Stufen des Aufstiegs, je Stufe `key`, `name`, Schauplatz (`ort`), Name für den Lauf am Stück (`alle`, im Endstand; `alleText` derzeit ungenutzt), `thema` und `kapitel`. Schulfest (`SOLO`), Oktoberfest (`WIESN`) und Las Vegas (`VEGAS`). Jedes Kapitel bekommt daraus das Feld `stufe` (wie bei Velotec). Die Gliederung Spiel, Stufe, Kapitel, Checks gilt für alle Planspiele (`spiele.md`, „Zuschnitt der Planspiele“).
+- `SOLO`, `WIESN`, `VEGAS`, `DUEL`: die Tage der Budenwoche, der Festwoche, der Casino-Nächte und des Duells. Jeder Tag einer Stufe ist ein Kapitel (`nr`, `title`, `kurz` für die Karte in der Auswahl) und nennt unter `checks` seine Spielzug-Checks (`zug`) und Voraussetzungen (`vor`) als `check_id`s; `CHECKS` hält die Kurztexte, `trainingUrl(id)` den Link ins Training (`PLATTFORM`). Schulfest-Tage haben `type: 'bude'` (Besuchermix, Auflage, Konkurrenzbude; dazu `fest` am Sponsorentag und `doppel` beim Doppeldreh), Oktoberfest-Tage einen der Binomial-Typen, Las-Vegas-Nächte einen der Test-Typen (siehe unten).
+- `fieldsOf(design)`: verteilt die Preisfelder auf die 12 Felder des Rads. Ein Entwurf ist `{ e, cats: [{ n, a }, { n, a }, { n, a }] }` (Einsatz, drei Preisstufen mit Anzahl und Auszahlung), beim Doppeldreh `{ e, t, a1, a2 }` (Einsatz, Sternfelder, Auszahlung bei einem und bei zwei Sternen). `startDesign(d)` ist der Entwurf, mit dem ein Tag beginnt.
+- `ausOf(design, fields)`: die Ausgänge eines Spiels mit Wahrscheinlichkeit (12 Felder bzw. 0, 1, 2 Sterne). Alles Weitere rechnet darauf, nicht auf den Feldern.
+- `statsOf(design)`: alle Kennzahlen eines Entwurfs ($E(A)$, $E(X)$, Varianz, $\sigma$, Quote, Hauptgewinn-Faktor, `chance` = Wahrscheinlichkeit, mindestens den Einsatz zurückzubekommen) und `zug`, der Anteil je Gruppe, der überhaupt kommt (0, 0,6 oder 1).
+- Sponsorentag: `festDesign(fest, x, y)` baut das Rad aus den vorgegebenen Preisen, `sponsorOk(fest, stats)` prüft das Plakat (Zahl der Preisfelder und Quote genau). Nur dann fließt der Zuschuss.
 - `share`, `alloc`, `expectDay`: Anteil der Spielenden je Gruppe, Aufteilung zwischen zwei Buden, erwartete Spielzahl und erwarteter Tagesgewinn.
 - `riskOf(stats, n, kasse)`: Pleiterisiko und mittlerer Tagesgewinn einschließlich Pleite, gerechnet über die Verteilung der Kasse (keine Simulation).
-- `bestDesign(mix, opt)`: bestes Angebot des Tages per Durchprobieren, bewertet mit `riskOf` für die Kasse des Spielers (rund 0,5 s je Aufruf).
+- `bestDesign(mix, opt)`: bestes Angebot des Tages per Durchprobieren, bewertet mit `riskOf` für die Kasse des Spielers (rund 0,5 s je Aufruf). `tagOpt(d, extra)` liefert die Optionen eines Tages (`minQuote`, `fest`, `doppel`); mit `fest` werden nur die Felderzahlen durchprobiert und der Zuschuss mitgerechnet, mit `doppel` Einsatz, Sternfelder und beide Auszahlungen; `alle: true` gibt alle Angebote nach Wert zurück (fürs Nachrechnen).
 - `fehlerbild(design, ex, sd)`: erkennt typische Fehler der Kalkulation ($E(A)$ statt $E(X)$, Vorzeichen, Nieten vergessen, Varianz statt $\sigma$, $E(A)^2$ nicht abgezogen).
 - `simulateDay(mix, booths)`: ein Tag, Besucher für Besucher, mit Kassenstand und Schließung bei leerer Kasse.
-- `binomPmf`, `binomCdf`, `minOrder`, `intervallP`: Binomialverteilung.
+- `binomPmf` (mit Zwischenspeicher), `binomCdf`, `minOrder`, `intervallP`: Binomialverteilung.
 - Oktoberfest: Jedes Kapitel dreht ein Rad mit `hit` Trefferfeldern von 12. Der Typ legt fest, was gewählt wird (`w`): `show` die Bestellung `b` (Abbruch, wenn ein Bär fehlt), `zelt` $\mu$, $\sigma$ und den Spielraum `c` des Intervalls $[\mu-c;\,\mu+c]$, `live` die Zahl der Drehs `n`, `histo` die Bestellung `b` (ohne Abbruch) und die Wette (`wette`). `zielOf(d)` ist die eine richtige Wahl (dafür gibt es die Prämie), `wertOf(d, w)` der erwartete Ertrag einer Wahl, `rangliste(d)` alle Wahlen nach Wert, `simulateShow(d, w)` die Drehs, `abrechnungOf(d, w, res)` der tatsächliche Ertrag aufgeschlüsselt. Hilfen: `kennzahlen`, `minDrehs`, `minSpielraum`, `zeltGrenzen`, `kalkOk`, `wetteP`.
+- Las Vegas: `raeder` Glücksräder, davon `faul` manipuliert (Hauptgewinn mit `hit1`/12 statt `hit`/12). Jedes Rad wird $n$-mal zur Probe gedreht; liegt die Zahl der Hauptgewinne im Ablehnungsbereich, wird es stillgelegt. Ein ehrliches Rad, das läuft, bringt `ertrag`, ein manipuliertes, das läuft, kostet `schaden`. Der Typ legt die Wahl fest: `regel` die Grenze `k` (dazu die eingetragenen Fehlerwahrscheinlichkeiten `al`, `be`), `niveau` Seite und `k` (`seite`: `'r'` oder `'l'`), `umfang` den Stichprobenumfang `n` (die Grenze setzt das Spiel zum Signifikanzniveau). `regelOf(d, w)` ist die Regel `{ n, k, seite }`, `fehlerOf(d, r)` liefert $\alpha$ und $\beta$, `testGrund(d, w)` den erwarteten Ertrag ohne Prämien, `testZiel(d)` die richtige Wahl (regel: größter erwarteter Ertrag; niveau: größter Ablehnungsbereich mit $\alpha \le$ `level`; umfang: kleinstes $n$ mit $\beta \le$ `betaMax`), `simulateNacht` und `testAbrechnung` die Nacht. `zielOf`, `wertOf`, `rangliste`, `simulateShow`, `abrechnungOf` gelten für Oktoberfest und Las Vegas gleichermaßen.
 - Nachrechnen: `python planspiele/bude/pruefe_logik.py`. Das `module.exports` am Ende des Teils erlaubt dasselbe mit Node (Logikteil herausschneiden).
 
 **2. Schauplätze (nur Aussehen).** `SCHAUPLAETZE` hält je Schauplatz Name, Farben (`farben`, werden als CSS-Variablen `--<name>` gesetzt und von den Canvas-Zeichnungen gelesen), die Farben der Lichterketten (`birnen`) und den Namen der Kulisse. `KULISSEN` (im dritten Teil) enthält je Kulisse eine Zeichenfunktion für die Silhouette am Horizont. Siehe „Schauplatz austauschen“.
 
-**3. Oberfläche.** `S` hält den Spielstand (`mode`, `stufe`, `einzeln`, `days`, `day`, `cur`, `phase`, `players` mit `kasse`, `design`, `calc`, `total`, `best`; an Oktoberfest-Tagen die Eingaben `w`; während eines Tages `result`; `wdh`, solange ein Tag wiederholt wird). `start(mode, names, stufe, nur)` setzt auch den Schauplatz der Stufe (`wechsleOrt`). `render()` schreibt je Phase den ganzen Bildschirm neu.
+**3. Oberfläche.** `S` hält den Spielstand (`mode`, `stufe`, `einzeln`, `days`, `day`, `cur`, `phase`, `players` mit `kasse`, `design`, `calc`, `total`, `best`; an Oktoberfest- und Las-Vegas-Tagen die Eingaben `w`; während eines Tages `result`; `wdh`, solange ein Tag wiederholt wird). `start(mode, names, stufe, nur)` setzt auch den Schauplatz der Stufe (`wechsleOrt`). `render()` schreibt je Phase den ganzen Bildschirm neu.
 
 | `S.phase` | Bildschirm | Weiter durch |
 |---|---|---|
 | (kein `S`) | `home`: Kennzeile „Planspiel · Stochastik“, Schild, Einleitung, je Stufe die Kopfzeile „Stufe N · Name“ mit Thema und die Kapitelkarten samt Checks (Name und Kurztext, `checkText`); kein „alle am Stück“ (nur noch für das Team und über Sprungmarken); mit `?zuzweit` zusätzlich Team und Duell | `start(mode, names, stufe, nur)`; `nur` ist der Index des einzeln gespielten Kapitels |
 | `handover` | nur Duell: Übergabe an die andere Bude | „Ich bin …“ |
-| `design` | Lage des Tages, Marktforschung, Rad mit Reglern, Probedrehen, Kalkulation | „Bude öffnen“ |
+| `design` | Lage des Tages, Marktforschung, Rad mit Reglern, Probedrehen, Kalkulation; am Sponsorentag das Plakat und nur zwei Regler (Felderzahlen), beim Doppeldreh Regler für Sternfelder und zwei Auszahlungen, in der Kalkulation die Verteilung (drei Wahrscheinlichkeiten) statt $\sigma$ | „Bude öffnen“ |
 | `sim` | Festplatz mit Besucherstrom, Rad, Kasse, Kassenverlauf mit Prognose | „Zur Abrechnung“ → `settle()` |
 | `report` | Abrechnung je Bude: Gruppen, Rechnung als Formel, Hinweis zur Kalkulation mit Link ins Training (`lernHinweis`), Pleiterisiko, Prämie, bestes Angebot | „Nächster Tag“ → `beginDay()`; nach falscher Kalkulation einmal „Tag wiederholen“ → zurück zu `design` |
 | `showplan` | Oktoberfest-Tag: Bedingungen und Regel, Bühnenrad mit Eingabe (Bestellung, $\mu$/$\sigma$/Spielraum, Drehs, Wette), Werkzeug (Binomial-Rechner, im Zelt mit $P(a \le X \le b)$, beim Stromausfall nur zwei Histogramme) | „Bestellen …“, „Zusagen und öffnen“, „Sendung starten“; gesperrt, bis die Wette gewählt bzw. $\mu$ eingetragen ist (`planFertig`) |
 | `showsim` | Bühnenrad, Bärenvorrat oder Zähler, Treffer gegen $n \cdot p$ und $\pm 2\sigma$ mit Marken (Bestellung, Intervallgrenzen, ein Hauptgewinn); im Zelt Erwartung nur bei richtigem $\mu$, Band nur bei richtigem $\sigma$ | „Zur Abrechnung“ → `settleShow()` |
 | `showreport` | Rechnung als Formel, Tabelle rund um Wahl und Ziel (`nahTabelle`), bei falscher Wahl Hinweis und Links ins Training, Posten, beste Wahl im Mittel | „Nächster Tag“ |
+| `testplan` | Las-Vegas-Nacht: Lage und Regel, Diagramm beider Verteilungen mit der Grenze (`maleTest`), Eingabe (Grenze und $\alpha$, $\beta$; Seite und Grenze; Stichprobenumfang), Binomial-Rechner mit $P(X \le k)$ und $P(X \ge k)$ | „Probelauf starten“; gesperrt, bis in „Die Aufsicht“ die Seite gewählt ist (`testFertig`) |
+| `testsim` | Probelauf Rad für Rad: Die Trefferzahl läuft in die Verteilung unter $H_0$, jedes Rad bleibt als Marke über seiner Trefferzahl stehen; danach deckt die Nacht auf, welche Räder manipuliert waren (ihre Marken wandern ins untere Diagramm), Kacheln je Rad | „Zur Abrechnung“ → `settleShow()` |
+| `testreport` | Hypothesen, Regel, $\alpha$, $\beta$ und erwarteter Ertrag als Formel, Tabelle der Nachbarregeln, Hinweis mit Link ins Training, Posten je Ausgang (richtig, Fehler 1. Art, Fehler 2. Art) | „Nächster Tag“ |
 | `final` | Endstand, Urteil bzw. Sieger | „Zur Auswahl“ |
 
 Bausteine der Oberfläche:
@@ -58,7 +64,7 @@ Bausteine der Oberfläche:
 
 ## Anschluss an die Hauptinhalte
 
-War $E(X)$ falsch oder fehlt, zeigt die Abrechnung drei Dinge (`lernHinweis`): das erkannte Fehlerbild in einem Satz (Texte in `FEHLER`), einen Link ins Training des ersten Spielzug-Checks des Tages (neuer Tab, `…/training.html#check-<N>`), und in der Budenwoche den Knopf „Tag wiederholen“. Die Wiederholung gibt es einmal je Tag; sie setzt Kasse und Wertung auf den Stand vor dem Tag zurück und verlangt ein Rad mit anderem Erwartungswert, weil die Abrechnung die Rechnung für das alte Rad schon gezeigt hat. Eine verfehlte Auflage verlinkt zusätzlich den zweiten Spielzug-Check.
+War $E(X)$ falsch oder fehlt, zeigt die Abrechnung drei Dinge (`lernHinweis`): das erkannte Fehlerbild in einem Satz (Texte in `FEHLER`), einen Link ins Training des ersten Spielzug-Checks des Tages (neuer Tab, `…/training.html#check-<N>`), und in der Budenwoche den Knopf „Tag wiederholen“. Die Wiederholung gibt es einmal je Tag; sie setzt Kasse und Wertung auf den Stand vor dem Tag zurück und verlangt ein Rad mit anderem Erwartungswert, weil die Abrechnung die Rechnung für das alte Rad schon gezeigt hat. Eine verfehlte Auflage verlinkt zusätzlich den zweiten Spielzug-Check. Der Link zu $E(X)$ und $\sigma(X)$ führt immer zu Zufallsgrößen 2; ein verfehltes Plakat verlinkt Zufallsgrößen 5, eine falsche Verteilung beim Doppeldreh Zufallsgrößen 1 (mit eigenem Fehlerbild, wenn bei „genau ein Stern“ nur ein Pfad gezählt wurde). Am Sponsorentag gibt es keine Wiederholung, weil die Abrechnung die Lösung zeigt. In Las Vegas nennt die Abrechnung, in welche Richtung die Regel danebenlag (zu streng, zu vorsichtig, Signifikanzniveau überschritten, falsche Seite, vertauschte Fehler), und verlinkt den Spielzug-Check.
 
 ## Animationen und was sie zeigen sollen
 
@@ -71,6 +77,10 @@ War $E(X)$ falsch oder fehlt, zeigt die Abrechnung drei Dinge (`lernHinweis`): d
 | Kleines Rad in der Bude auf dem Festplatz mit den echten Feldern, Münzen zur Bude und zurück | Wer spielt und was es kostet, bleibt im Strom sichtbar; Gruppen an Farbe und Kopfform erkennbar |
 | Bärenvorrat leert sich, Linie nähert sich der Bestellmenge | Die Bestellung ist ein Quantil der Binomialverteilung |
 | Großes Zelt: 600 Drehs, Trefferlinie im Band $\mu \pm 2\sigma$ zwischen den zugesagten Grenzen | Die $2\sigma$-Umgebung enthält rund 95 % der Fälle |
+| Doppeldreh: Das Rad dreht je Spiel zweimal nacheinander, im Probedrehen mit Ansage nach dem ersten Dreh | Ein Spiel ist ein zweistufiges Zufallsexperiment; der Wert von $X$ hängt an beiden Stufen |
+| Las Vegas, Planung: zwei Histogramme übereinander (Rad ehrlich, Rad manipuliert), die Grenze der Regel läuft durch beide; gefärbt sind oben der Ablehnungsbereich, unten der Annahmebereich | Fehler 1. Art und Fehler 2. Art sind Flächen in zwei verschiedenen Verteilungen; wer die Grenze verschiebt, tauscht den einen gegen den anderen |
+| Las Vegas, Probelauf: Die Trefferzahl des laufenden Rads wandert als Marke nach rechts in die Verteilung unter $H_0$ und bleibt über ihrem Wert stehen | Entschieden wird nach dem Bereich, in dem das Stichprobenergebnis landet, nicht nach der Wahrheit |
+| Las Vegas, Aufdecken: Die Marken der manipulierten Räder fallen ins untere Diagramm, richtige Entscheidungen werden grün, Fehler rot | Ein ehrliches Rad im Ablehnungsbereich ist der Fehler 1. Art, ein manipuliertes im Annahmebereich der Fehler 2. Art; beide kommen auch bei der besten Regel vor |
 
 Erwartungsgerade und Band erscheinen weiterhin nur, wenn $E(X)$ richtig kalkuliert wurde.
 
@@ -78,13 +88,13 @@ Rein schmückend (kein Inhalt): Lichterketten, Sterne, Silhouette, Lichterkranz 
 
 ## Schauplatz austauschen
 
-Geplant ist ein Aufstieg vom Schulfest übers Oktoberfest nach Las Vegas. Angelegt ist dafür:
+Der Aufstieg führt vom Schulfest übers Oktoberfest nach Las Vegas. Angelegt ist dafür:
 
 - **Ein Schauplatz ist ein Eintrag in `SCHAUPLAETZE`**: `name`, `farben` (Himmel `nacht1` bis `nacht3`, `schatten`, Glasflächen, Text, die drei Leuchtfarben `licht`, `akzent`, `kuehl`, Radfarben `rad0` bis `rad3` mit Schriftfarben `radt0` bis `radt3`, Markise `mark1`, `mark2`), `birnen`, `kulisse`.
 - `setzeSchauplatz(key)` setzt die CSS-Variablen und die Objekte `ORT` und `F`, aus denen alle Canvas-Zeichnungen ihre Farben nehmen. Im CSS und in den Zeichenfunktionen stehen deshalb keine festen Schauplatzfarben; nur Gewinn-Grün und Verlust-Rot sind überall gleich (`--gain`, `--loss`, in `setzeSchauplatz` als `F.gain`, `F.loss`).
 - Gruppen und Buden nehmen ihre Farben aus den Leuchtfarben: Familien `licht`, Rechner `kuehl`, Zocker `akzent`; im Duell Bude A `licht`, Bude B `kuehl`.
-- Ausgearbeitet ist `schulfest`. `oktoberfest` ist der Schauplatz der zweiten Stufe (Farben und Kulisse noch grob: Zelte, Riesenrad), `vegas` nur eine Farbprobe. Mit `?ort=oktoberfest` oder `?ort=vegas` lässt sich jeder Schauplatz über alle Stufen legen.
-- Der Schauplatz hängt an der Stufe (`STUFEN[i].ort`); `start` setzt ihn, „Zur Auswahl“ setzt das Schulfest zurück. Die Texte der Tage stehen je Stufe in `SOLO` bzw. `WIESN`.
+- Ausgearbeitet ist `schulfest`. `oktoberfest` ist der Schauplatz der zweiten Stufe (Farben und Kulisse noch grob: Zelte, Riesenrad), `vegas` der der dritten (Farben und Kulisse der früheren Farbprobe: Hochhäuser, Suchscheinwerfer). Mit `?ort=oktoberfest` oder `?ort=vegas` lässt sich jeder Schauplatz über alle Stufen legen.
+- Der Schauplatz hängt an der Stufe (`STUFEN[i].ort`); `start` setzt ihn, „Zur Auswahl“ setzt das Schulfest zurück. Die Texte der Tage stehen je Stufe in `SOLO`, `WIESN` bzw. `VEGAS`.
 
 ## Stellschrauben
 
@@ -94,13 +104,14 @@ Regeln und Zahlen (Spiellogik):
 |---|---|
 | `FELDER` | Anzahl der Felder (12); steckt auch in Texten und in der Geometrie des Rads (30° je Feld) |
 | `GROUPS`, `TEIL` | je Gruppe `max` (Anteil der Spielenden $1 - e/\text{max}$), `stufen` (Familien 4 und 6 Felder, Rechner Quote 60 % und 75 %, Zocker 5- und 8-facher Einsatz) und Regeltext; `TEIL` = 0,6 ist der Anteil auf der unteren Stufe. Die Zusatzregel der Familien (ein Feld mit dem doppelten Einsatz) steht in `statsOf`. Regeltexte von Hand anpassen, wenn sich Stufen ändern |
-| `START_KASSE`, `BONUS_EX`, `BONUS_SD` | Startkasse 30 €, Prämien je 10 € |
-| `SOLO`, `DUEL` | Tage am Schulfest: Besuchermix, `minQuote`/`fine`, `rival`, `checks` |
+| `START_KASSE`, `BONUS_EX`, `BONUS_SD`, `BONUS_VERT` | Startkasse 30 €, Prämien je 10 € ($E(X)$, $\sigma(X)$, Verteilung beim Doppeldreh; in Las Vegas $\alpha$ und $\beta$) |
+| `SOLO`, `DUEL` | Tage am Schulfest: Besuchermix, `minQuote`/`fine`, `rival`, `checks`; Sponsor: `fest` (`e`, `a` = die zwei Preise, `felder`, `quote`, `zuschuss`, `name`; der Plakattext steht in `design()`); Doppeldreh: `doppel` |
+| `startDesign()` | das übernommene Rad (1 € Einsatz, 4 × 1 €, 2 × 2 €), der Vorschlag am Sponsorentag (3 × 2 €, 1 × 5 €) und beim Doppeldreh (1 €, 3 Sternfelder, 1 € und 4 €) |
+| `VEGAS` | Nächte in Las Vegas: `n` (Probedrehs), `hit`/`hit1` (Hauptgewinnfelder ehrlich/manipuliert), `raeder`, `faul`, `ertrag`, `schaden`, `bonus`; Aufsicht: `level`, `fine`; Versicherung: `level`, `betaMax`, `cost` (je Schritt), `nMin`, `nMax`, `nStep` |
 | `WIESN` | Tage am Oktoberfest: `n` (Drehs), `hit` (Trefferfelder), `level` (verlangte Wahrscheinlichkeit), `gage`, `cost` (je Bär, je Herz Spielraum, je Dreh), `bonus` (Prämie für genau das Ziel), `fine` (Zelt), `nMax` (Live), `wette` (`a`, `b`, `win`, `loss`; Stromausfall), `checks` |
-| `newDesign()` (Oberfläche) | das übernommene Rad am ersten Tag: 1 € Einsatz, 4 × 1 €, 2 × 2 € |
 | `riskOf()`: `cap` | Grenze, ab der die Kasse als sicher gilt (Kasse plus sechs Hauptgewinne) |
 | `alloc()` | Aufteilung 70/30 zwischen zwei Buden |
-| `bestDesign()` | Suchraum des besten Angebots (Einsatz bis 5,50 €, zwei Preisstufen) |
+| `bestDesign()` | Suchraum des besten Angebots (Einsatz bis 5,50 €, zwei Preisstufen; Doppeldreh: 1 bis 6 Sternfelder, ein Stern bis zum 3-Fachen, zwei Sterne bis zum 12-Fachen des Einsatzes) |
 
 Aussehen und Tempo (Oberfläche):
 
@@ -109,6 +120,9 @@ Aussehen und Tempo (Oberfläche):
 | `SCHAUPLAETZE` | Farben, Lichterketten, Kulisse je Schauplatz |
 | `runSim()`: `gap`, `v`, Startwert von `anim.speed` | Abstand der Besucher (ein Tag dauert bei 1× rund 40 s), Gehtempo, Starttempo 4× |
 | `showsim()`: `dt` | Sekunden je Dreh bei 1×: 0,4, ab 100 Drehs 0,04 (Zelt rund 24 s) |
+| `testsim()`: `jeRad`, `pause`, `auf` | Sekunden je Rad im Probelauf bei 1× (1,5), Pause vor dem Aufdecken, Dauer des Aufdeckens |
+| `maleTest()` | Ausschnitt der Histogramme ($n p_0 - 4\sigma$ bis $n p_1 + 4\sigma$), Farben der Fehler, Größe der Marken |
+| `calcOk()`, `testKalk()` | Toleranz der Wahrscheinlichkeiten (vier Nachkommastellen; Verteilung auch als Bruch) |
 | `histogramm()` | Ausschnitt $k = 0$ bis 16 und Gitterlinien der Ausdrucke (Einzel: 0,01, kumuliert: 0,05) |
 | `probedrehen()` | Dauer des Probedrehens (3,2 s, vier Umdrehungen) |
 | `maleBude()`, `BUDE_GROSS` | Aussehen und Größe der Bude auf dem Festplatz |
@@ -122,8 +136,10 @@ Sprungmarken (jede startet einen Spielstand mit festem Entwurf):
 | Adresse | Zeigt |
 |---|---|
 | `index.html` | Startbildschirm |
-| `#kapitel=1` bis `#kapitel=3` | ein Schulfest-Kapitel einzeln, von Anfang an (Startkasse 30 €, übernommenes Rad) |
+| `#kapitel=1` bis `#kapitel=5` | ein Schulfest-Kapitel einzeln, von Anfang an (Startkasse 30 €, Startentwurf); bei Sponsor (3) und Doppeldreh (4) mit `/sim` oder `/report` dahinter gleich mit dem besten Angebot und richtiger Kalkulation, mit `?falsch` knapp daneben (5 und 1 Feld; Verteilung mit nur einem Pfad) |
 | `#oktoberfest/kapitel=1` bis `=4` | ein Oktoberfest-Kapitel einzeln; mit `/sim` oder `/report` dahinter gleich mit der richtigen Wahl, mit `?falsch` knapp daneben (eins weniger, Wette verkehrt, Varianz statt $\sigma$) |
+| `#vegas/kapitel=1` bis `=3` | ein Las-Vegas-Kapitel einzeln; mit `/sim` oder `/report` gleich mit der richtigen Wahl, mit `?falsch` knapp daneben (Grenze eins zu hoch und $\alpha$, $\beta$ vertauscht; Signifikanzniveau überschritten; eine Stufe zu wenig Probedrehs) |
+| `#vegas` | Casino-Nächte am Stück, Planung der ersten Nacht |
 | `#design` | Entwurf, Tag 1 |
 | `#sim` | Budentag läuft (Entwurf: Einsatz 1,50 €, 5 Felder mit 1,50 €, 1 Feld mit 3 €; Kalkulation richtig, also mit Prognose) |
 | `#report` | Abrechnung dieses Tages; mit `?falsch#report` nach falscher Kalkulation (Hinweis, Link, „Tag wiederholen“) |
@@ -135,7 +151,7 @@ Sprungmarken (jede startet einen Spielstand mit festem Entwurf):
 
 Schalter in der Adresse, vor der Sprungmarke und mit `&` kombinierbar: `?fast` lässt die Simulation sofort durchlaufen und überspringt Zählanimationen; `?ort=oktoberfest` oder `?ort=vegas` legt einen Schauplatz über alle Stufen; `?falsch` siehe oben; `?zuzweit` zeigt Team und Duell in der Auswahl.
 
-Bisher geprüft (Headless-Browser, 1400 × 850, ohne Fehler in der Konsole): alle Sprungmarken mit Bildschirmfotos, je ein Klick-Durchlauf durch Budenwoche und Duell mit `?fast`, Probedrehen, ein Tag mit leerer Kasse, die beiden Farbproben am Startbildschirm, Entwurf und Budentag. Nach dem inhaltlichen Umbau vom 2026-12-19 (Stufen je Gruppe, Pleiterisiko, Anschluss ans Training) geprüft: `pruefe_logik.py` (Rechnung und Simulation stimmen überein), alle Sprungmarken ohne Fehler in der Konsole, ein Klick-Durchlauf durch die Budenwoche mit falscher Kalkulation, Wiederholung und Sperre bei gleichem Erwartungswert. Die Kapitelauswahl ist am Startbildschirm (Bildschirmfoto) und über `#kapitel=3`, `#kapitel=4` geprüft. Stufe Oktoberfest (2026-12-20): `pruefe_logik.py` (in allen vier Kapiteln ist das Ziel die beste Wahl, Rechnung und Simulation stimmen überein), Bildschirmfotos von Startbildschirm, allen vier Planungen, Zelttag, allen vier Abrechnungen richtig und knapp daneben, ohne Fehler in der Konsole; ein automatischer Klick-Durchlauf durch die ganze Festwoche bis zum Endstand und zurück zur Auswahl. Nicht geprüft: Bildschirmfotos der übrigen Schulfest-Bildschirme nach dem Umbau vom 2026-12-19, von Hand durchgespielt, Tablet, Spiel mit Lernenden, ob die Trainingslinks online beim richtigen Check landen.
+Bisher geprüft (Headless-Browser, 1400 × 850, ohne Fehler in der Konsole): alle Sprungmarken mit Bildschirmfotos, je ein Klick-Durchlauf durch Budenwoche und Duell mit `?fast`, Probedrehen, ein Tag mit leerer Kasse, die beiden Farbproben am Startbildschirm, Entwurf und Budentag. Nach dem inhaltlichen Umbau vom 2026-12-19 (Stufen je Gruppe, Pleiterisiko, Anschluss ans Training) geprüft: `pruefe_logik.py` (Rechnung und Simulation stimmen überein), alle Sprungmarken ohne Fehler in der Konsole, ein Klick-Durchlauf durch die Budenwoche mit falscher Kalkulation, Wiederholung und Sperre bei gleichem Erwartungswert. Die Kapitelauswahl ist am Startbildschirm (Bildschirmfoto) und über `#kapitel=3`, `#kapitel=4` geprüft. Stufe Oktoberfest (2026-12-20): `pruefe_logik.py` (in allen vier Kapiteln ist das Ziel die beste Wahl, Rechnung und Simulation stimmen überein), Bildschirmfotos von Startbildschirm, allen vier Planungen, Zelttag, allen vier Abrechnungen richtig und knapp daneben, ohne Fehler in der Konsole; ein automatischer Klick-Durchlauf durch die ganze Festwoche bis zum Endstand und zurück zur Auswahl. Ausbau vom 2026-12-20 (Sponsor, Doppeldreh, Stufe Las Vegas): `pruefe_logik.py` (in allen sieben Oktoberfest- und Las-Vegas-Kapiteln ist das Ziel die beste Wahl, am Sponsorentag trifft genau eine Aufteilung das Plakat, Rechnung und Simulation stimmen überein); Bildschirmfotos von Startbildschirm, Entwurf und Abrechnung von Sponsor und Doppeldreh (richtig und mit falscher Verteilung), Budentag des Doppeldrehs, allen drei Las-Vegas-Planungen, Probelauf (laufend und aufgedeckt) und drei Abrechnungen (richtig und knapp daneben), ohne Fehler in der Konsole; ein automatischer Klick-Durchlauf mit `?fast` durch alle zwölf Kapitel einzeln (mit Wiederholung der Schulfest-Tage), durch die Budenwoche als Team und durch Festwoche und Casino-Nächte am Stück bis zurück zur Auswahl, ohne Skriptfehler. Nicht geprüft: Bildschirmfotos der übrigen Schulfest-Bildschirme nach dem Umbau vom 2026-12-19, von Hand durchgespielt, Tablet, Spiel mit Lernenden, ob die Trainingslinks online beim richtigen Check landen.
 
 ## Bekannte Lücken
 
@@ -143,7 +159,10 @@ Bisher geprüft (Headless-Browser, 1400 × 850, ohne Fehler in der Konsole): all
 - Braucht Breite (mindestens rund 1000 px); auf dem Handy nicht spielbar.
 - Jeder Klick im Entwurf schreibt den Bildschirm neu und lässt MathJax neu setzen (kurzes Flackern der Formeln).
 - Ohne Ton.
-- Inhaltlich offen (siehe `spiele.md`): die Stufe Las Vegas, weitere Kapitel am Schulfest (Sponsor, Doppeldreh); zurückgestellt: Sperren von Kapiteln und Aufstieg über Stempel.
+- Inhaltlich zurückgestellt (siehe `spiele.md`): Sperren von Kapiteln und Aufstieg über Stempel; das Finale hat noch keine Prüfungsrolle.
+- Doppeldreh: Mehrere Angebote liegen dicht hinter dem besten. Der Abstand zwischen Rechnen und Probieren entsteht dort über die Schwellen der Gruppen und die Prämien, nicht über einen einzelnen richtigen Entwurf.
+- Las Vegas: Der Probelauf zeigt je Rad nur die Trefferzahl, nicht die einzelnen Drehs (120 bis 240 je Rad). Die Kasse spielt wie am Oktoberfest kaum eine Rolle; die Beträge sind größer als in den ersten Stufen, die Endstände der Stufen sind nicht vergleichbar. Kulisse und Farben sind die frühere Farbprobe.
+- Die Regler für Grenze und Stichprobenumfang gehen in Einerschritten bzw. 12er-Schritten; wer weit vom Startwert weg will, klickt oft.
 - Oktoberfest: Kulisse und Farben sind noch die grobe Farbprobe. Die Kasse spielt dort kaum eine Rolle (kein Pleiterisiko); die Wertung läuft über die Prämien.
 - Die Eingaben im Zelt verlieren beim Klick auf den Spielraum-Regler den Fokus (der Bildschirm wird neu geschrieben).
 - Team und Duell laufen mit den neuen Regeln, sind aber seit dem inhaltlichen Umbau nicht ganz durchgeklickt.

@@ -250,12 +250,14 @@ def tilgungsplan_visual(
     zeilen: list[tuple[PlanZeile, set[str]]],
     antwort,
     auslassung: bool = False,
+    euro: bool = True,
 ) -> tuple[dict, list[str]]:
     """Tilgungsplan als ``visual`` (``tabelle``, breit) mit Eingaben in den offenen Zellen.
 
     ``zeilen``: (Planzeile, offene Spalten aus ``PLAN_SPALTEN``). ``antwort(zeile, spalte)`` liefert den
     Cloze-Text einer offenen Zelle. Gibt das Visual und die Antworten (zeilenweise, links nach rechts) zurück.
     ``auslassung`` hängt eine Zeile „…“ an (der Plan geht weiter).
+    ``euro=False`` lässt das €-Zeichen in den Zellen weg (wenn die Einleitung „Beträge in €“ sagt).
     """
     werte: list[list] = []
     felder: dict[str, int] = {}
@@ -268,7 +270,8 @@ def tilgungsplan_visual(
                 antworten.append(antwort(zeile, name))
                 reihe.append(None)
             else:
-                reihe.append(geld(getattr(zeile, name), cents=True))
+                betrag = geld(getattr(zeile, name), cents=True)
+                reihe.append(betrag if euro else betrag.removesuffix("\u00a0€"))
         werte.append(reihe)
     if auslassung:
         werte.append(["…"] * 6)

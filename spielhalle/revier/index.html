@@ -94,15 +94,16 @@
   .feld.heim .hex { fill-opacity: 1; stroke: #fff; stroke-width: 2.5; }
   .feld .haus { fill: #10131f; font-size: 26px; text-anchor: middle; pointer-events: none; }
   .feld.grenze { cursor: pointer; }
-  .feld.grenze .hex { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 5; animation: lauf 1.2s linear infinite; }
-  .feld.grenze.fern .hex { stroke: rgba(255, 255, 255, .75); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; animation: none; }
-  .feld.grenze:hover .hex { filter: brightness(1.6); }
-  .feld.wahl .hex { stroke: #fff; stroke-width: 4; stroke-dasharray: none; filter: brightness(1.5); }
+  /* Wählbare Felder bleiben klar und bekommen einen ruhigen Rand, alle anderen treten zurück. */
+  .feld { transition: opacity .25s; }
+  .feld.matt { opacity: .42; }
+  .feld.grenze .hex { stroke: rgba(255, 255, 255, .75); stroke-width: 1.6; }
+  .feld.grenze:hover .hex { stroke: #fff; stroke-width: 3; filter: brightness(1.5); }
+  .feld.wahl .hex { stroke: #fff; stroke-width: 4; filter: brightness(1.5); }
   .feld.ziel .hex { stroke: var(--geg); stroke-width: 4; filter: brightness(1.5); }
   .feld.licht .hex { filter: brightness(1.7); }
   .feld.pop { animation: pop .5s ease-out; transform-box: fill-box; transform-origin: center; }
   .feld.bruch { animation: bruch .5s ease-in-out; transform-box: fill-box; transform-origin: center; }
-  @keyframes lauf { to { stroke-dashoffset: -22; } }
   @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
   @keyframes bruch { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
   .rand { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 3; stroke-linecap: round; pointer-events: none; transition: stroke .4s; }
@@ -125,6 +126,10 @@
   .antwort.gewaehlt { border-color: #fff; background: #26315a; }
   .antwort.richtig { border-color: var(--gut); } .antwort.falsch { border-color: var(--schlecht); }
   .antwort:disabled { opacity: 1; }
+  .uhr { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .uhr .bahn { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+  .uhr .bahn i { display: block; height: 100%; background: var(--akzent, #fff); transform-origin: left; transition: transform .1s linear; }
+  .uhr.knapp { color: var(--schlecht); } .uhr.knapp .bahn i { background: var(--schlecht); }
   .einsatz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
   .einsatz button {
     padding: 9px 4px; border-radius: 10px; border: 2px solid var(--akzent-dunkel); background: var(--akzent-bg);
@@ -208,7 +213,7 @@
     <div class="regeln">
       <div class="karte-box"><h3>Dein Zug</h3><p>Wähle ein Feld an deiner Grenze oder ein freies Feld in einer Region, in der du noch kein Feld hältst, und damit den Check. Beantworte die Frage und lege mit dem Einsatz fest, was du darauf baust. Danach zieht die Gegenseite.</p></div>
       <div class="karte-box"><h3>Der Einsatz</h3><p><b>Vorposten:</b> Treffer +1, Niete ±0.<br><b>Lager:</b> Treffer +2, Niete −1.<br><b>Festung:</b> Treffer +3, Niete −3.<br>Eine Niete kostet Stärke deiner Felder nahe am Ziel; was sie nicht decken, wird dir als Abzug angerechnet. Ab welcher Sicherheit sich welcher Einsatz lohnt, lässt sich ausrechnen.</p></div>
-      <div class="karte-box"><h3>Die Wertung</h3><p>Jedes Feld zählt seine Stärke. Jede Region, in der du mindestens ein Feld hältst, bringt 2&nbsp;Punkte extra, eine vollständig gehaltene weitere 3. Ein gegnerisches Feld fällt nur, wenn dein Einsatz mindestens so groß ist wie seine Stärke; sonst schwächst du es.</p></div>
+      <div class="karte-box"><h3>Die Wertung</h3><p>Jedes Feld zählt seine Stärke. Jede Region, in der du mindestens ein Feld hältst, bringt 2&nbsp;Punkte extra, eine vollständig gehaltene weitere 3. Ein gegnerisches Feld fällt nur, wenn dein Einsatz mindestens so groß ist wie seine Stärke; sonst schwächst du es. Dabei läuft die Uhr: Je stärker das Feld, desto knapper die Zeit.</p></div>
     </div>
     <div class="karte-box">
       <h3>Stoff</h3>
@@ -239,18 +244,29 @@ const EINSATZ = [
   { name: 'Lager', gewinn: 2, verlust: 1 },
   { name: 'Festung', gewinn: 3, verlust: 3 },
 ];
-/* Gegenseite mit offenen Regeln: Trefferwahrscheinlichkeit und Gewichte, mit denen sie Vorposten, Lager, Festung setzt. */
-const STUFEN = [
-  { name: 'Zauderin', p: 0.45, mix: [3, 1, 0], setzt: 'meist Vorposten, manchmal ein Lager' },
-  { name: 'Taktikerin', p: 0.6, mix: [1, 2, 1], setzt: 'meist ein Lager, manchmal Vorposten oder Festung' },
-  { name: 'Strategin', p: 0.7, mix: [0, 1, 1], setzt: 'Lager und Festung gleich oft' },
-];
+/* Gegenseite mit offenen Regeln, die Rivalin: Sie würfelt Treffer und Einsatz und wächst mit dem Menschen.
+   Trefferwahrscheinlichkeit: geglättete Quote seiner letzten FENSTER Antworten (wie VORLAUF gedachte Antworten mit Quote PRIOR dazu),
+   begrenzt auf P_MIN bis P_MAX. Gewichte mix für Vorposten, Lager, Festung passend zur Quote (bis 1/2 meist Vorposten,
+   bis 2/3 meist Lager, darüber Lager und Festung gleich oft). */
+const RIVALIN = 'Rivalin';
+const FENSTER = 10, VORLAUF = 4, PRIOR = 0.6, P_MIN = 0.35, P_MAX = 0.85;
+function staerke(verlauf) {
+  const v = verlauf.slice(-FENSTER), k = v.filter(Boolean).length;
+  const p = Math.min(P_MAX, Math.max(P_MIN, (k + VORLAUF * PRIOR) / (v.length + VORLAUF)));
+  return { p, mix: p <= SCHWELLE_LAGER ? [3, 1, 0] : p <= SCHWELLE_FESTUNG ? [1, 2, 1] : [0, 1, 1], k, n: v.length };
+}
+/* Verteidigung: Die Stärke eines Feldes schützt es. Ein Mensch, der ein gegnerisches Feld angreift, antwortet gegen die Uhr
+   (Lesezeit der Frage plus RECHENZEIT je Stärke, in Sekunden); läuft sie ab, ist der Angriff abgewehrt und kostet nichts.
+   Für die Rivalin und die Simulation steht dafür DURCH: Anteil der Treffer, die ein Feld dieser Stärke nicht abwehrt. */
+const RECHENZEIT = [0, 40, 25, 14], DURCH = [1, 1, 0.8, 0.6];
+const lesezeit = q => 6 + (q.text.length + q.antworten.join('').length) / 30;
+const wehrtAb = (f, wer) => f.besitzer !== 0 && f.besitzer !== wer && Math.random() > DURCH[f.staerke];
+function merkeAntwort(verlauf, treffer) { verlauf.push(treffer ? 1 : 0); verlauf.splice(0, Math.max(0, verlauf.length - FENSTER)); }
 function zieheEinsatz(stufe) {
   let x = Math.random() * stufe.mix.reduce((a, b) => a + b, 0);
   for (let e = 0; e < stufe.mix.length; e++) if ((x -= stufe.mix[e]) < 0) return e;
   return stufe.mix.length - 1;
 }
-const ZWEI = STUFEN.length;     // Menüwahl „Zu zweit“: zwei Menschen an einem Gerät, abwechselnd
 const DU = 1, GEG = 2;
 
 function mische(a) {
@@ -457,44 +473,44 @@ function kalibrierung(e, n, k) {
 
 /* ---------- Ganze Partie ohne Oberfläche (für #finale und #test) ---------- */
 /* politik: 'best', 'zufall' oder ein fester Einsatz; klug: Zielwahl mit besteZiel statt zufällig. */
-function simulierePartie(checks, stufe, p, politik, klug) {
-  const S = baueKarte(checks), zuege = [];
+function simulierePartie(checks, p, politik, klug) {
+  const S = baueKarte(checks), zuege = [], verlauf = [];
   const runden = rundenFuer(S.felder.length - 2);
   for (let r = 0; r < runden; r++) {
     const ziele = grenze(S, DU), id = klug ? besteZiel(S, DU, 2) : ziele[Math.floor(Math.random() * ziele.length)];
     const e = politik === 'best' ? besterEinsatz(p) : politik === 'zufall' ? Math.floor(Math.random() * 3) : politik;
-    const treffer = Math.random() < p;
-    wendeAn(S, DU, id, e, treffer);
-    zuege.push({ wer: DU, check: S.regionen[S.felder[id].region].check, einsatz: e, treffer });
-    const ge = zieheEinsatz(stufe), gz = besteZiel(S, GEG, EINSATZ[ge].gewinn);
-    if (gz >= 0) wendeAn(S, GEG, gz, ge, Math.random() < stufe.p);
+    const treffer = Math.random() < p, ab = treffer && wehrtAb(S.felder[id], DU);       // abgewehrt: wie abgelaufene Zeit
+    if (!ab) { wendeAn(S, DU, id, e, treffer); zuege.push({ wer: DU, check: S.regionen[S.felder[id].region].check, einsatz: e, treffer }); }
+    merkeAntwort(verlauf, treffer);
+    const st = staerke(verlauf), ge = zieheEinsatz(st), gz = besteZiel(S, GEG, EINSATZ[ge].gewinn);
+    if (gz >= 0) { const t = Math.random() < st.p; if (!(t && wehrtAb(S.felder[gz], GEG))) wendeAn(S, GEG, gz, ge, t); }
   }
   return { S, zuege, runden };
 }
-function mittel(checks, stufe, p, politik, klug, n) {
+function mittel(checks, p, politik, klug, n) {
   let siege = 0, du = 0, geg = 0;
   for (let i = 0; i < n; i++) {
-    const { S } = simulierePartie(checks, stufe, p, politik, klug);
+    const { S } = simulierePartie(checks, p, politik, klug);
     const a = punkte(S, DU), b = punkte(S, GEG);
     du += a; geg += b; if (a > b) siege++;
   }
   return { siege: 100 * siege / n, du: du / n, geg: geg / n };
 }
-/* Teil 1: Siegquote je Stufe bei bestem Einsatz (zufällige und kluge Zielwahl).
+/* Teil 1: Siegquote gegen die Rivalin bei bestem Einsatz (zufällige und kluge Zielwahl).
    Teil 2: Trägt die Karte die Schwellen 1/2 und 2/3? Vorsprung (Du minus Gegenseite) je festem Einsatz. */
 function selbsttest(checks, n = 300) {
   const zeilen = ['Siegquote bei bestem Einsatz: zufällige Zielwahl | kluge Zielwahl (mittlere Punkte Du : Gegenseite)'];
   const ps = [0.25, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
-  for (const stufe of STUFEN) for (const p of ps) {
-    const a = mittel(checks, stufe, p, 'best', false, n), b = mittel(checks, stufe, p, 'best', true, n);
+  for (const p of ps) {
+    const a = mittel(checks, p, 'best', false, n), b = mittel(checks, p, 'best', true, n);
     const t = x => `${x.siege.toFixed(0).padStart(3)} % (${x.du.toFixed(0).padStart(3)} : ${x.geg.toFixed(0).padStart(2)})`;
-    zeilen.push(`${stufe.name.padEnd(11)} p=${p.toFixed(2)}  ${t(a)} | ${t(b)}`);
+    zeilen.push(`p=${p.toFixed(2)}  ${t(a)} | ${t(b)}`);
   }
   zeilen.push('', 'Schwellen auf der Karte: Vorsprung je festem Einsatz (Vorposten, Lager, Festung), kluge Zielwahl; * = bester Einsatz');
-  for (const stufe of STUFEN) for (const p of [0.4, 0.45, 0.55, 0.6, 0.7, 0.75]) {
-    const v = [0, 1, 2].map(e => { const x = mittel(checks, stufe, p, e, true, 2 * n); return x.du - x.geg; });
+  for (const p of [0.4, 0.45, 0.55, 0.6, 0.7, 0.75]) {
+    const v = [0, 1, 2].map(e => { const x = mittel(checks, p, e, true, 2 * n); return x.du - x.geg; });
     const max = Math.max(...v);
-    zeilen.push(`${stufe.name.padEnd(11)} p=${p.toFixed(2)}  ` + v.map(x => (x.toFixed(1) + (x === max ? '*' : ' ')).padStart(8)).join('') + `   erwartet: ${EINSATZ[besterEinsatz(p)].name}`);
+    zeilen.push(`p=${p.toFixed(2)}  ` + v.map(x => (x.toFixed(1) + (x === max ? '*' : ' ')).padStart(8)).join('') + `   erwartet: ${EINSATZ[besterEinsatz(p)].name}`);
   }
   return zeilen.join('\n');
 }
@@ -512,11 +528,12 @@ const prozent = q => zahl(100 * q) + '\u00a0%';
 const DATEN = await Stoff.lade();
 const ALLE = DATEN.lernbereiche.flatMap((lb, li) => lb.checks.map(c => ({ ...c, lb, li })));
 const SPEICHER = 'revier-proto-v1';
-let merk = { best: {}, gesehen: {}, ton: true };
+let merk = { best: {}, gesehen: {}, ton: true, verlauf: [] };
 try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+for (const k of Object.keys(merk.best)) if (k !== RIVALIN) delete merk.best[k];   // Bestwerte der früheren festen Stufen
 function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
 
-let stufeIdx = 1;
+let zuZweit = false;  // Menüwahl „Zu zweit“: zwei Menschen an einem Gerät, abwechselnd
 let G = null;        // laufende Partie
 Stoff.schuetze(() => G && G.phase !== 'finale' && !document.getElementById('menu').classList.contains('an'));
 const $ = id => document.getElementById(id);
@@ -542,9 +559,9 @@ function klang(art) {
 /* ---------- Partie ---------- */
 function neuePartie() {
   const checks = ALLE;
-  const karte = baueKarte(checks), zwei = stufeIdx === ZWEI;
+  const karte = baueKarte(checks), zwei = zuZweit;
   G = {
-    ...karte, checks, zwei, stufe: zwei ? null : STUFEN[stufeIdx], amZug: DU,
+    ...karte, checks, zwei, amZug: DU,
     runde: 1, runden: rundenFuer(karte.felder.length - 2),
     phase: 'wahl', feld: -1, frage: null, antwort: -1,
     benutzt: new Set(), zuege: [], log: [], letzte: null,
@@ -554,8 +571,8 @@ function neuePartie() {
   baueKartenbild(); maleKarte(); malePanel();
   zeigeFeld(heimVon(DU));
 }
-/* Name einer Seite: gegen den Computer „Du“ und die Stufe, zu zweit die Farben. */
-function name(wer) { return G.zwei ? (wer === DU ? 'Gelb' : 'Pink') : wer === DU ? 'Du' : G.stufe.name; }
+/* Name einer Seite: gegen den Computer „Du“ und die Rivalin, zu zweit die Farben. */
+function name(wer) { return G.zwei ? (wer === DU ? 'Gelb' : 'Pink') : wer === DU ? 'Du' : RIVALIN; }
 const heimVon = wer => G.felder.find(f => f.heim && f.besitzer === wer).id;
 function checkVon(f) { return G.regionen[f.region].check; }
 function ort(c) { return new Set(G.checks.map(x => x.li)).size > 1 ? `${c.lb.titel} ${c.nr}` : `Check ${c.nr}`; }
@@ -579,14 +596,43 @@ function holeFrage() {
   if (G.phase !== 'feld') return;
   G.frage = zieheFrage(checkVon(G.felder[G.feld]), G.benutzt, merk.gesehen); sichere();
   G.antwort = -1; G.phase = 'frage';
+  const f = G.felder[G.feld];
+  if (f.besitzer !== 0 && f.besitzer !== G.amZug) {        // Angriff auf ein gegnerisches Feld: gegen die Uhr
+    const dauer = 1000 * (lesezeit(G.frage) + RECHENZEIT[f.staerke]);
+    G.uhr = { dauer, ende: performance.now() + dauer, takt: setInterval(tickeUhr, 100) };
+  }
   maleKarte(); malePanel(); zeigeFeld(G.feld);
+}
+function stoppeUhr() { if (G && G.uhr) { clearInterval(G.uhr.takt); G.uhr = null; } }
+const uhrRest = () => Math.max(0, G.uhr.ende - performance.now());
+function tickeUhr() {
+  if (!G.uhr || G.phase !== 'frage') return stoppeUhr();
+  const rest = uhrRest(), el = $('uhr');
+  if (el) {
+    el.classList.toggle('knapp', rest < 8000);
+    el.querySelector('i').style.transform = `scaleX(${rest / G.uhr.dauer})`;
+    el.querySelector('span').textContent = Math.ceil(rest / 1000) + '\u00a0s';
+  }
+  if (rest <= 0) zeitAb();
+}
+function zeitAb() {
+  if (G.phase !== 'frage') return;
+  stoppeUhr();
+  const c = checkVon(G.felder[G.feld]);
+  G.letzte = { zeit: true };                               // zählt weder als Zug noch für die Stärke der Rivalin
+  logge(`${name(G.amZug)}: Angriff in ${ort(c)} abgewehrt (Zeit)`);
+  klang('niete');
+  G.phase = 'rueck';
+  maleKarte(); malePanel();
 }
 function waehleAntwort(i) { if (G.phase === 'frage') { G.antwort = i; malePanel(); } }
 function setzeEin(e) {
   if (G.phase !== 'frage' || G.antwort < 0) return;
+  stoppeUhr();
   const treffer = G.antwort === G.frage.richtig, f = G.felder[G.feld], wer = G.amZug;
   const erg = wendeAn(G, wer, G.feld, e, treffer);
   G.zuege.push({ wer, check: checkVon(f), einsatz: e, treffer });
+  if (!G.zwei) { merkeAntwort(merk.verlauf, treffer); sichere(); }
   G.letzte = { treffer, einsatz: e, erg };
   const c = checkVon(f);
   if (treffer) {
@@ -609,20 +655,22 @@ function weiter() {
     G.amZug = DU; return nachGegner();
   }
   G.phase = 'gegner'; G.gegner = null;
-  const e = zieheEinsatz(G.stufe), ziel = besteZiel(G, GEG, EINSATZ[e].gewinn);
+  G.jetzt = staerke(merk.verlauf);
+  const e = zieheEinsatz(G.jetzt), ziel = besteZiel(G, GEG, EINSATZ[e].gewinn);
   if (ziel < 0) return nachGegner();
   G.gegner = { ziel, e };
   maleKarte(); malePanel();
   G.warte = setTimeout(() => {
-    const treffer = Math.random() < G.stufe.p, f = G.felder[ziel], c = checkVon(f), deins = f.besitzer === DU;
-    const erg = wendeAn(G, GEG, ziel, e, treffer);
+    const treffer = Math.random() < G.jetzt.p, f = G.felder[ziel], c = checkVon(f), deins = f.besitzer === DU;
+    const ab = treffer && wehrtAb(f, GEG);
+    const erg = ab ? { art: 'abgewehrt', geaendert: [ziel] } : wendeAn(G, GEG, ziel, e, treffer);
     G.gegner = { ziel, e, treffer, erg, deins, c };
     const E = EINSATZ[e].name;
-    logge(!treffer ? `${G.stufe.name}: Niete in ${ort(c)}` + kosten(erg, ', ')
-      : erg.art === 'geschwaecht' ? `${G.stufe.name} schwächt dein Feld in ${ort(c)}`
-      : `${G.stufe.name}: ${E} in ${ort(c)}` + (deins ? ' (von dir erobert)' : ''));
+    logge(ab ? `${RIVALIN}: Angriff in ${ort(c)} abgewehrt` : !treffer ? `${RIVALIN}: Niete in ${ort(c)}` + kosten(erg, ', ')
+      : erg.art === 'geschwaecht' ? `${RIVALIN} schwächt dein Feld in ${ort(c)}`
+      : `${RIVALIN}: ${E} in ${ort(c)}` + (deins ? ' (von dir erobert)' : ''));
     klang('gegner');
-    maleKarte(erg.geaendert, treffer ? 'pop' : 'bruch'); malePanel();
+    maleKarte(erg.geaendert, treffer && !ab ? 'pop' : 'bruch'); malePanel();
     G.warte = setTimeout(nachGegner, 1300);
   }, 900);
 }
@@ -637,9 +685,9 @@ function beende() {
   G.phase = 'finale';
   const du = punkte(G, DU), geg = punkte(G, GEG);
   if (!G.zwei) {
-    const alt = merk.best[G.stufe.name];
+    const alt = merk.best[RIVALIN];
     G.rekord = alt === undefined || du > alt;
-    if (G.rekord) { merk.best[G.stufe.name] = du; sichere(); }
+    if (G.rekord) { merk.best[RIVALIN] = du; sichere(); }
   }
   klang('ende');
   maleKarte(); malePanel(); zeigeFinale(du, geg);
@@ -715,10 +763,13 @@ function maleKarte(bewegt, effekt) {
   const am = G.amZug, offen = G.phase === 'wahl' || G.phase === 'feld' ? new Set(grenze(G, am)) : new Set();
   for (const f of G.felder) {
     const li = f.heim ? 0 : checkVon(f).li % 4;
-    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? (G.nb[f.id].some(j => j >= 0 && G.felder[j].besitzer === am) ? ' grenze' : ' grenze fern') : '')
+    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? ' grenze' : offen.size ? ' matt' : '')
       + (f.id === G.feld ? ' wahl' : '') + (G.gegner && G.gegner.ziel === f.id ? ' ziel' : '')
       + (bewegt && bewegt.includes(f.id) ? ' ' + effekt : ''));
   }
+  /* Wählbare Felder nach oben holen, damit Nachbarn ihren Rand nicht überdecken; das gewählte zuletzt. */
+  for (const f of G.felder) if (offen.has(f.id) && f.id !== G.feld) f.el.parentNode.appendChild(f.el);
+  if (G.feld != null && G.feld >= 0 && G.felder[G.feld]) G.felder[G.feld].el.parentNode.appendChild(G.felder[G.feld].el);
   for (const R of G.regionen) {
     const wer = [DU, GEG].find(w => R.felder.every(i => G.felder[i].besitzer === w));
     R.el.setAttribute('class', 'rand' + (wer ? ' voll' + wer : ''));
@@ -759,12 +810,13 @@ function malePanel() {
   let h = '';
   if (G.phase === 'wahl') {
     h = `<div class="karte-box"><div class="ober">${G.zwei ? 'Zug von ' + name(G.amZug) : 'Dein Zug'}</div><h2>${G.zwei ? name(G.amZug) + ', wähle ein Feld' : 'Wähle ein Feld'}</h2>
-      <p class="hinweis">Die Zahl im Feld ist der Check. Gestrichelt: Felder an deiner Grenze. Gepunktet: freie Felder in Regionen, in denen du noch kein Feld hältst.</p></div>` + regionenListe() + logHtml();
+      <p class="hinweis">Die Zahl im Feld ist der Check. Hell umrandet sind die Felder, die du jetzt angreifen kannst: Nachbarn deiner Felder und freie Felder in Regionen, in denen du noch kein Feld hältst.</p></div>` + regionenListe() + logHtml();
   } else if (G.phase === 'feld') {
     const f = G.felder[G.feld], c = checkVon(f), R = G.regionen[f.region];
     const eigen = R.felder.filter(i => G.felder[i].besitzer === G.amZug).length;
     const lage = f.besitzer && f.besitzer !== G.amZug
-      ? `Hier steht ${['', 'ein Vorposten', 'ein Lager', 'eine Festung'][f.staerke]} der Gegenseite (Stärke ${f.staerke}). ` + (f.staerke > 1 ? `Mit weniger als ${EINSATZ[f.staerke - 1].name} schwächst du das Feld nur.` : 'Jeder Treffer erobert es.')
+      ? `Hier steht ${['', 'ein Vorposten', 'ein Lager', 'eine Festung'][f.staerke]} der Gegenseite (Stärke ${f.staerke}). ` + (f.staerke > 1 ? `Mit weniger als ${EINSATZ[f.staerke - 1].name} schwächst du das Feld nur. ` : 'Jeder Treffer erobert es. ')
+        + `Du antwortest gegen die Uhr${['', ', die Zeit ist reichlich', ', die Zeit ist begrenzt', ', die Zeit ist knapp'][f.staerke]}.`
       : 'Das Feld ist frei.';
     h = `<div class="karte-box"><div class="ober">${G.zwei ? name(G.amZug) + ' · ' : ''}${esc(c.lb.titel)} · Check ${c.nr}</div><h2>${esc(c.kurz)}</h2>
       <p class="kann">Ich kann ${esc(c.kann)}</p>
@@ -779,13 +831,16 @@ function malePanel() {
       h += `<button class="antwort${kl}" data-a="${i}"${fertig ? ' disabled' : ''}><span class="taste">${BUCHST[i]}</span><span>${esc(a)}</span></button>`;
     });
     h += '</div>';
+    if (!fertig && G.uhr) h += `<div class="uhr${uhrRest() < 8000 ? ' knapp' : ''}" id="uhr"><div class="bahn"><i style="transform:scaleX(${uhrRest() / G.uhr.dauer})"></i></div><span>${Math.ceil(uhrRest() / 1000)}\u00a0s</span></div>`;
     if (!fertig) {
       h += '<div class="einsatz">' + EINSATZ.map((E, e) =>
         `<button data-e="${e}"${G.antwort < 0 ? ' disabled' : ''}><b>${E.name}</b><small>${vz(E.gewinn)} / ${vz(-E.verlust)}</small></button>`).join('') + '</div>'
-        + `<p class="hinweis">${G.antwort < 0 ? 'Erst antworten, dann setzen.' : 'Wie sicher bist du? Der Einsatz gilt sofort.'}</p>`;
+        + `<p class="hinweis">${G.antwort < 0 ? 'Erst antworten, dann setzen.' : 'Wie sicher bist du? Der Einsatz gilt sofort.'}${G.uhr ? ' Die Uhr läuft, bis du gesetzt hast.' : ''}</p>`;
     } else {
       const L = G.letzte, E = EINSATZ[L.einsatz];
-      if (L.treffer) h += `<p class="urteil gut">Treffer. ${L.erg.art === 'erobert' ? E.name + ' errichtet.' : 'Feld geschwächt.'}</p>`;
+      if (L.zeit) h += '<p class="urteil schlecht">Zeit abgelaufen.</p><p class="hinweis">Das Feld hat gehalten. Der Angriff kostet dich nichts.</p>'
+        + '<div class="reihe"><button class="haupt" id="bWeiter">Weiter</button></div>';
+      else if (L.treffer) h += `<p class="urteil gut">Treffer. ${L.erg.art === 'erobert' ? E.name + ' errichtet.' : 'Feld geschwächt.'}</p>`;
       else {
         const ft = q.fehler[G.antwort];
         h += `<p class="urteil schlecht">Niete${kosten(L.erg, ': ')}.</p>`
@@ -799,11 +854,13 @@ function malePanel() {
     let t = g ? `<p class="hinweis">setzt auf ${EINSATZ[g.e].name} und wählt ihr Ziel …</p>` : '';
     if (g && g.erg) {
       const E = EINSATZ[g.e];
-      t = !g.treffer ? `<p class="urteil gut">Niete mit ${E.name}${kosten(g.erg, ': ')}.</p>`
+      t = g.erg.art === 'abgewehrt' ? `<p class="urteil gut">Dein Feld in ${ort(g.c)} hält, der Angriff ist abgewehrt.</p>`
+        : !g.treffer ? `<p class="urteil gut">Niete mit ${E.name}${kosten(g.erg, ': ')}.</p>`
         : g.erg.art === 'geschwaecht' ? '<p class="urteil geg">Treffer. Dein Feld ist geschwächt.</p>'
         : `<p class="urteil geg">Treffer. ${E.name} in ${ort(g.c)}${g.deins ? ', dein Feld ist gefallen' : ''}.</p>`;
     }
-    h = `<div class="karte-box"><div class="ober">Gegenseite</div><h2>${esc(G.stufe.name)} zieht</h2>${t}</div>` + regionenListe() + logHtml();
+    const quote = G.jetzt ? `<p class="hinweis">Trifft gerade mit ${prozent(G.jetzt.p)}${G.jetzt.n ? `, du hattest zuletzt ${G.jetzt.k} von ${G.jetzt.n} richtig` : ''}.</p>` : '';
+    h = `<div class="karte-box"><div class="ober">Gegenseite</div><h2>${RIVALIN} zieht</h2>${quote}${t}</div>` + regionenListe() + logHtml();
   } else if (G.phase === 'finale') {
     h = `<div class="karte-box"><div class="ober">Partie beendet</div><h2>Endstand auf der Karte</h2>
       <div class="reihe"><button class="haupt" id="bAuswertung">Zur Auswertung</button></div></div>` + regionenListe() + logHtml();
@@ -841,6 +898,7 @@ $('tonKnopf').textContent = merk.ton ? 'Ton an' : 'Ton aus';
 $('endeKnopf').addEventListener('click', () => {
   if (G && G.phase !== 'finale' && !confirm('Die laufende Partie abbrechen und zum Startbild?')) return;
   if (G) clearTimeout(G.warte);
+  stoppeUhr();
   zeigeMenu();
 });
 
@@ -855,27 +913,28 @@ function zeigeMenu() {
   $('stoffInfo').textContent = n < 2 ? 'Das Revier braucht mindestens zwei Checks.' : `${n} Regionen, ${felder} Felder, ${rundenFuer(felder)} Runden.`;
   $('start').disabled = n < 2;
   const st = $('stufen'); st.innerHTML = '';
-  [...STUFEN.map(S => S.name), 'Zu zweit'].forEach((t, i) => {
-    const b = document.createElement('button'); b.className = 'chip stufe' + (i === stufeIdx ? ' an' : ''); b.textContent = t;
-    b.addEventListener('click', () => { stufeIdx = i; zeigeMenu(); });
+  [RIVALIN, 'Zu zweit'].forEach((t, i) => {
+    const b = document.createElement('button'); b.className = 'chip stufe' + (i === +zuZweit ? ' an' : ''); b.textContent = t;
+    b.addEventListener('click', () => { zuZweit = i === 1; zeigeMenu(); });
     st.appendChild(b);
   });
-  if (stufeIdx === ZWEI) {
+  if (zuZweit) {
     $('stufeInfo').textContent = 'Zwei Menschen an einem Gerät: Gelb startet unten, Pink oben. Ihr zieht abwechselnd, beantwortet eure Fragen und wählt euren Einsatz selbst.';
     $('bestInfo').textContent = '';
     return;
   }
-  const S = STUFEN[stufeIdx];
-  $('stufeInfo').textContent = `Trifft mit ${prozent(S.p)} und setzt ${S.setzt}.`;
-  const best = merk.best[S.name];
-  $('bestInfo').textContent = best === undefined ? '' : `Dein bester Endstand gegen die ${S.name}: ${zahl(best)} Punkte`;
+  const j = staerke(merk.verlauf);
+  $('stufeInfo').textContent = `Die Rivalin wächst mit dir: Sie trifft ungefähr so oft wie du bei deinen letzten ${FENSTER} Antworten, gedämpft und zwischen ${prozent(P_MIN)} und ${prozent(P_MAX)}, und setzt passend dazu. `
+    + (j.n ? `Deine letzten ${j.n}: ${j.k} richtig, sie startet mit ${prozent(j.p)}.` : `Sie startet mit ${prozent(j.p)}.`);
+  const best = merk.best[RIVALIN];
+  $('bestInfo').textContent = best === undefined ? '' : `Dein bester Endstand gegen die Rivalin: ${zahl(best)} ${best === 1 ? 'Punkt' : 'Punkte'}`;
 }
 $('start').addEventListener('click', neuePartie);
 
 function zeigeFinale(du, geg) {
   const spieler = G.zwei ? [DU, GEG] : [DU];
   const kopf = G.zwei ? (du > geg ? 'Gelb gewinnt das Revier.' : du === geg ? 'Unentschieden.' : 'Pink gewinnt das Revier.')
-    : du > geg ? 'Das Revier gehört dir.' : du === geg ? 'Unentschieden.' : `Die ${G.stufe.name} hält das größere Revier.`;
+    : du > geg ? 'Das Revier gehört dir.' : du === geg ? 'Unentschieden.' : `Die ${RIVALIN} hält das größere Revier.`;
   const treffer = wer => { const W = werteZuege(G.zuege.filter(z => z.wer === wer)); return `${W.k}<small style="font-size:1.2rem;color:var(--leise)"> von ${W.n}</small>`; };
   let h = `<div><div class="ober">Auswertung nach ${G.runden} Runden</div><h1>${kopf}</h1></div>
     <div class="karte-box"><div class="gross">
@@ -976,7 +1035,7 @@ function zeichneKurve(k, W) {
 /* ---------- Start und Sprungmarken zum Prüfen ---------- */
 (function start() {
   const marke = location.hash.slice(1);
-  if (marke.includes('zwei')) stufeIdx = ZWEI;               // #spiel-zwei, #auto-zwei: Partie zu zweit
+  if (marke.includes('zwei')) zuZweit = true;               // #spiel-zwei, #auto-zwei: Partie zu zweit
   if (marke === 'test') {                                   // Balancing ohne Oberfläche
     document.body.style.overflow = 'auto';
     document.body.innerHTML = '<pre id="test">rechne …</pre>';
@@ -986,14 +1045,15 @@ function zeichneKurve(k, W) {
   zeigeMenu();
   if (marke === 'spiel') neuePartie();
   if (marke.startsWith('auto')) {                           // spielt über die echten Zugfunktionen; #auto=6 hält in Runde 6 bei der Frage
-    const halt = +marke.split('=')[1] || 0;
+    const ziel = marke.split('=')[1] || '', halt = parseInt(ziel, 10) || 0, vorWahl = ziel.endsWith('w');   // #auto=6w hält in Runde 6 vor der Feldwahl
     neuePartie();
     const takt = setInterval(() => {
+      if (G.phase === 'wahl' && vorWahl && G.runde === halt) return clearInterval(takt);
       if (G.phase === 'wahl') { const z = grenze(G, G.amZug); waehleFeld(z[Math.floor(Math.random() * z.length)]); }
       else if (G.phase === 'feld') holeFrage();
       else if (G.phase === 'frage') {
         waehleAntwort(Math.random() < 0.7 ? G.frage.richtig : (G.frage.richtig + 1) % 4);
-        if (G.runde === halt) return clearInterval(takt);
+        if (G.runde === halt && !vorWahl) return clearInterval(takt);
         setzeEin(Math.floor(Math.random() * 3));
       } else if (G.phase === 'rueck') weiter();
       else if (G.phase === 'finale') clearInterval(takt);
@@ -1001,7 +1061,7 @@ function zeichneKurve(k, W) {
   }
   if (marke.startsWith('finale')) {                         // ausgewürfelte Partie, direkt zur Auswertung
     neuePartie();
-    const sim = simulierePartie(G.checks, G.stufe || STUFEN[1], 0.7, 'zufall', true);
+    const sim = simulierePartie(G.checks, 0.7, 'zufall', true);
     Object.assign(G, sim.S, { zuege: sim.zuege, runde: sim.runden, runden: sim.runden });
     baueKartenbild(); beende();
   }

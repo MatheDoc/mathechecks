@@ -65,7 +65,7 @@
         {
             "frage": "Bekannt sind Annuität \\(A\\), Zinssatz und die Restschuld am Jahresende \\(RK_k\\). Wie erhält man die Restschuld am Jahresanfang \\(RK_{k-1}\\)?",
             "antworten": ["\\(RK_{k-1} = \\dfrac{RK_k + A}{q}\\)", "\\(RK_{k-1} = RK_k + A\\)", "\\(RK_{k-1} = (RK_k + A) \\cdot q\\)", "\\(RK_{k-1} = RK_k - A\\)"],
-            "fehler": ["Die Zinsen des Jahres müssen herausgerechnet werden", "Es muss durch q geteilt werden, nicht multipliziert", "Rückwärts wird addiert, nicht subtrahiert"]
+            "fehler": ["Die Zinsen des Jahres müssen herausgerechnet werden", "Es muss durch \\(q\\) geteilt werden, nicht multipliziert", "Rückwärts wird addiert, nicht subtrahiert"]
         },
         {
             "frage": "Woher stammt die Beziehung \\(RK_k = q \\cdot RK_{k-1} - A\\)?",

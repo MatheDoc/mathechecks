@@ -149,6 +149,14 @@
   .bear::before, .bear::after { content: ""; position: absolute; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
   .bear::before { left: -2px; } .bear::after { right: -2px; }
   .bear.gone { background: rgba(255,255,255,.14); box-shadow: none; transform: scale(.8); opacity: .6; }
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
+  .tile { border: 1px solid var(--rand); border-radius: 10px; background: rgba(0,0,0,.34); padding: 7px 6px; text-align: center; font-size: 12px; line-height: 1.35; color: var(--dim); min-height: 74px; transition: border-color .3s, box-shadow .3s; }
+  .tile b { display: block; color: var(--text); font: 700 12px/1.3 var(--schau); letter-spacing: .08em; text-transform: uppercase; }
+  .tile.dran { border-color: var(--licht); box-shadow: 0 0 16px -4px var(--licht); }
+  .tile.zu { border-style: dashed; }
+  .tile.gut { border-color: var(--gain); } .tile.fehler { border-color: var(--loss); box-shadow: 0 0 16px -4px var(--loss); }
+  .plakat { border: 2px solid var(--licht); border-radius: 12px; padding: 12px 14px; background: rgba(0,0,0,.4); text-align: center; font: 800 17px/1.35 var(--schau); letter-spacing: .04em; text-transform: uppercase; color: var(--text); text-shadow: 0 0 12px var(--akzent); }
+  #tv { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.34); }
   #scene { display: block; width: 100%; height: 320px; }
   #chart { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.34); }
 
@@ -175,18 +183,26 @@ const FELDER = 12;
 const TEIL = 0.6; /* Anteil einer Gruppe, der schon auf der unteren Stufe kommt */
 const GROUPS = [
   { key: 'F', name: 'Familien', max: 3, stufen: [4 / 12, 6 / 12], einheit: f => Math.round(f * 12) + ' von 12 Feldern',
-    rule: 'wollen oft gewinnen. Zahlen mindestens 4 der 12 Felder mindestens den Einsatz aus, kommen 60\u00a0% von ihnen, ab 6 Feldern alle. Mindestens ein Feld muss das Doppelte des Einsatzes bringen.' },
+    rule: 'wollen oft gewinnen. Zahlen mindestens 4 der 12 Felder mindestens den Einsatz aus, kommen 60\u00a0% von ihnen, ab 6 Feldern alle. Mindestens ein Feld muss das Doppelte des Einsatzes bringen.',
+    ruleD: 'wollen oft gewinnen. Ist die Wahrscheinlichkeit, mindestens den Einsatz zurückzubekommen, mindestens $\\frac{1}{3}$, kommen 60\u00a0% von ihnen, ab $\\frac{1}{2}$ alle. Mindestens eine Auszahlung muss das Doppelte des Einsatzes betragen.' },
   { key: 'R', name: 'Rechner', max: 5, stufen: [0.6, 0.75],
     rule: 'rechnen nach. Ab einer Auszahlungsquote $\\frac{E(A)}{e}$ von 60\u00a0% kommen 60\u00a0% von ihnen, ab 75\u00a0% alle.' },
   { key: 'Z', name: 'Zocker', max: 6, stufen: [5, 8],
-    rule: 'wollen den großen Gewinn. Ab einem Hauptgewinn vom 5-Fachen des Einsatzes kommen 60\u00a0% von ihnen, ab dem 8-Fachen alle.' },
+    rule: 'wollen den großen Gewinn. Ab einem Hauptgewinn vom 5-Fachen des Einsatzes kommen 60\u00a0% von ihnen, ab dem 8-Fachen alle.',
+    ruleD: 'wollen den großen Gewinn. Ab einer höchsten Auszahlung vom 5-Fachen des Einsatzes kommen 60\u00a0% von ihnen, ab dem 8-Fachen alle.' },
 ];
 /* Kapitel und Checks: Jeder Tag nennt seine Spielzug-Checks (zug, dorthin führt die Abrechnung) und Voraussetzungen (vor). */
 const PLATTFORM = '';   // Links ins Training auf derselben Seite (Spiel liegt unter /planspiele/)
 const CHECKS = {
+  'stochastik__mehrstufige-zufallsexperimente__05': 'Baumdiagramme zu komplexen Sachverhalten aufstellen und auswerten',
+  stochastik__zufallsgroessen__01: 'die Wahrscheinlichkeitsverteilung einer Zufallsgröße aus einem Baumdiagramm aufstellen',
   stochastik__zufallsgroessen__02: 'Erwartungswert und Standardabweichung einer Zufallsgröße berechnen',
   stochastik__zufallsgroessen__03: 'Erwartungswert und Standardabweichung im Sachzusammenhang interpretieren',
   stochastik__zufallsgroessen__04: 'bei gegebenem Erwartungswert einen fehlenden Wert bestimmen',
+  stochastik__zufallsgroessen__05: 'bei gegebenem Erwartungswert zwei fehlende Wahrscheinlichkeiten bestimmen',
+  stochastik__hypothesentests__01: 'die Entscheidungsregel eines einseitigen Hypothesentests anwenden und die Wahrscheinlichkeiten für den Fehler 1. und 2. Art bestimmen',
+  stochastik__hypothesentests__02: 'die Entscheidungsregel eines einseitigen Hypothesentests zu einem gegebenen Signifikanzniveau herleiten',
+  stochastik__hypothesentests__03: 'aus einer gegebenen Fehlerwahrscheinlichkeit einen unbekannten Parameter eines Hypothesentests bestimmen',
   stochastik__binomialverteilung__01: 'die Bedingungen einer binomialverteilten Zufallsgröße überprüfen',
   stochastik__binomialverteilung__02: 'Parameter der Bernoulli-Formel im Sachzusammenhang interpretieren',
   stochastik__binomialverteilung__03: 'Intervallwahrscheinlichkeiten der Binomialverteilung berechnen',
@@ -196,18 +212,26 @@ const CHECKS = {
   stochastik__binomialverteilung__07: 'Erwartungswert und Standardabweichung einer Binomialverteilung berechnen',
   stochastik__binomialverteilung__09: 'Wahrscheinlichkeiten für Umgebungen des Erwartungswerts berechnen',
 };
-const BEREICH = { zufallsgroessen: 'Zufallsgrößen', binomialverteilung: 'Binomialverteilung' };
+const BEREICH = { zufallsgroessen: 'Zufallsgrößen', binomialverteilung: 'Binomialverteilung', hypothesentests: 'Hypothesentests', 'mehrstufige-zufallsexperimente': 'Mehrstufige Zufallsexperimente' };
 const checkName = id => { const [, lb, nr] = id.split('__'); return BEREICH[lb] + ' ' + +nr; };
 const ZG = n => 'stochastik__zufallsgroessen__0' + n, BV = n => 'stochastik__binomialverteilung__0' + n;
+const HT = n => 'stochastik__hypothesentests__0' + n, MZ = n => 'stochastik__mehrstufige-zufallsexperimente__0' + n;
 function trainingUrl(id) { const [g, lb, nr] = id.split('__'); return `${PLATTFORM}/lernbereiche/${g}/${lb}/training.html#check-${+nr}`; }
-const START_KASSE = 30, BONUS_EX = 10, BONUS_SD = 10, EPS = 1e-9;
+const START_KASSE = 30, BONUS_EX = 10, BONUS_SD = 10, BONUS_VERT = 10, EPS = 1e-9;
 
 const SOLO = [
   { nr: 1, type: 'bude', title: 'Kindertag', mix: [200, 40, 60], kurz: 'Ein fertiges Rad übernehmen, kalkulieren und verbessern.', checks: { zug: [ZG(2)], vor: [] },
     text: 'Du übernimmst die Bude der Abschlussklasse samt ihrem Rad. Heute ist Kindertag auf dem Schulfest: Es kommen vor allem Familien. Kalkuliere das Rad, wie es ist, oder bau es vorher um.' },
   { nr: 2, type: 'bude', title: 'Die Auflage', kurz: 'Die Schulleitung verlangt eine Auszahlungsquote von mindestens 60\u00a0%.', mix: [100, 120, 80], minQuote: 0.6, fine: 40, checks: { zug: [ZG(2), ZG(4)], vor: [] },
     text: 'Die Schulleitung hat Beschwerden gehört und verlangt ab heute eine Auszahlungsquote von mindestens 60\u00a0%. Am Abend wird kontrolliert; ein Verstoß kostet 40\u00a0€.' },
-  { nr: 3, type: 'bude', title: 'Das Finale', mix: [100, 100, 300], kurz: 'Viele Zocker, hohe Auszahlungen und eine Konkurrenzbude nebenan.', checks: { zug: [ZG(2)], vor: [ZG(3)] },
+  /* fest: Einsatz und zwei Preise sind vorgegeben, nur die Felderzahlen sind frei; der Zuschuss fließt, wenn Felderzahl und Quote genau stimmen */
+  { nr: 3, type: 'bude', title: 'Der Sponsor', kurz: 'Zwei Preise und die Auszahlungsquote stehen fest. Wie viele Felder bekommt jeder Preis?', mix: [150, 150, 20],
+    fest: { name: 'Getränke Brandt', e: 2, a: [2, 5], felder: 6, quote: 0.75, zuschuss: 40 }, checks: { zug: [ZG(5)], vor: [ZG(2)] },
+    text: 'Getränke Brandt sponsert heute deine Bude. Das Rad, der Einsatz von 2\u00a0€ und die beiden Preise sind vorgegeben, und die Plakate hängen schon. Du legst nur noch fest, wie viele Felder jeder Preis bekommt. Hält das Rad, was das Plakat verspricht, zahlt Brandt 40\u00a0€ Zuschuss.' },
+  /* doppel: zwei Drehs je Spiel, Auszahlung nach der Zahl der Sterne; Entwurf { e, t, a1, a2 } */
+  { nr: 4, type: 'bude', doppel: true, title: 'Der Doppeldreh', kurz: 'Zwei Drehs je Spiel, ausgezahlt wird nach der Zahl der Sterne.', mix: [140, 140, 40], checks: { zug: [ZG(1)], vor: [MZ(5), ZG(2)] },
+    text: 'Neues Spiel an deiner Bude: Wer spielt, zahlt den Einsatz und dreht zweimal. Ausgezahlt wird nach der Zahl der Sterne, die dabei fallen. Du legst fest, wie viele der 12 Felder einen Stern tragen und was ein Stern und was zwei Sterne bringen. Die Gruppen wollen dasselbe wie immer, nur zählen jetzt Wahrscheinlichkeiten statt Felder.' },
+  { nr: 5, type: 'bude', title: 'Das Finale', mix: [100, 100, 300], kurz: 'Viele Zocker, hohe Auszahlungen und eine Konkurrenzbude nebenan.', checks: { zug: [ZG(2)], vor: [ZG(3)] },
     rival: { name: 'Krauses Glückseck', design: { e: 3, cats: [{ n: 0, a: 0.5 }, { n: 0, a: 0.5 }, { n: 1, a: 24 }] } },
     text: 'Letzter Abend, volles Haus, viele Zocker. Nebenan hat Herr Krause seine Bude aufgebaut. Gefällt einer Gruppe beides, gehen von denen, die zu dir kämen, 70\u00a0% zum besseren Angebot und 30\u00a0% zum anderen (bei Gleichstand halbe-halbe).' },
 ];
@@ -228,10 +252,26 @@ const WIESN = [
     wette: { a: 4, b: 8, win: 20, loss: 40 }, checks: { zug: [BV(5), BV(4)], vor: [BV(2)] },
     text: 'Kurz vor der Show fällt im Zelt der Strom aus und mit ihm dein Binomial-Rechner. Auf der Bühne wird bei Kerzenlicht 36-mal gedreht; zwei der 12 Felder bringen einen Plüschbären. Geblieben sind dir zwei ausgedruckte Histogramme.' },
 ];
+/* Las Vegas: Hypothesentest. `raeder` Glücksräder, davon `faul` manipuliert (Hauptgewinn mit hit1/12 statt hit/12). Jedes Rad wird n-mal zur Probe gedreht,
+   X = Zahl der Hauptgewinne; im Ablehnungsbereich wird es stillgelegt. Ein ehrliches Rad, das läuft, bringt `ertrag`; ein manipuliertes, das läuft, kostet `schaden`.
+   regel: Grenze k frei (gesucht: größter erwarteter Ertrag), dazu α und β der eigenen Regel; niveau: Seite und k zum Signifikanzniveau `level` (sonst `fine`);
+   umfang: n in Schritten `nStep` (k setzt die Aufsicht zu `level`), die Versicherung trägt den Schaden nur bei β ≤ betaMax; `cost` je Schritt. */
+const VEGAS = [
+  { nr: 1, type: 'regel', title: 'Der Tipp', kurz: 'Zwei von zehn Rädern sollen manipuliert sein. Ab wie vielen Hauptgewinnen im Probelauf legst du ein Rad still?',
+    n: 120, hit: 1, hit1: 2, raeder: 10, faul: 2, ertrag: 60, schaden: 200, bonus: 20, checks: { zug: [HT(1)], vor: [BV(3)] },
+    text: 'Aus der Bude ist ein Betrieb geworden: Im Casino Silver Dune laufen zehn deiner Glücksräder, jedes mit eigenem Croupier. Aus der Nachtschicht kommt ein Tipp: Zwei der zehn sollen ihr Rad mit einem Magneten präpariert haben, sodass der Hauptgewinn doppelt so oft fällt und Komplizen abräumen. Welche zwei, weiß niemand. Vor dem Öffnen lässt du jedes Rad 120-mal zur Probe drehen und zählst die Hauptgewinne.' },
+  { nr: 2, type: 'niveau', title: 'Die Aufsicht', kurz: 'Die Spielaufsicht gibt das Signifikanzniveau vor. Die Entscheidungsregel dazu stellst du selbst auf.',
+    n: 240, hit: 1, hit1: 2, raeder: 10, faul: 2, ertrag: 60, schaden: 800, level: 0.05, fine: 80, bonus: 20, checks: { zug: [HT(2)], vor: [HT(1), BV(3)] },
+    text: 'High-Roller-Nacht: Die Hauptgewinne sind vervierfacht, ein manipuliertes Rad wird richtig teuer. Zwei deiner zehn Räder sollen wieder präpariert sein. Zugleich hat sich die Gewerkschaft der Croupiers bei der Spielaufsicht beschwert: Wer ehrlich arbeitet, darf nicht leichtfertig stillgelegt werden. Die Aufsicht schreibt deshalb das Signifikanzniveau vor. Geprüft wird heute mit 240 Probedrehs je Rad.' },
+  { nr: 3, type: 'umfang', title: 'Die Versicherung', kurz: 'Beide Fehler zugleich klein halten kostet Probedrehs. Wie viele kaufst du?',
+    hit: 1, hit1: 2, raeder: 10, faul: 2, ertrag: 60, schaden: 800, level: 0.05, betaMax: 0.1, cost: 6, nMin: 60, nMax: 240, nStep: 12, bonus: 20, checks: { zug: [HT(3)], vor: [HT(2), BV(3)] },
+    text: 'Eine Versicherung bietet an, den Schaden durch manipulierte Räder zu übernehmen, die dein Test übersieht. Ihre Bedingung: Der Test darf ein manipuliertes Rad nur selten durchlassen. Die Entscheidungsregel setzt inzwischen die Aufsicht fest, passend zu deinem Stichprobenumfang. Dir bleibt eine Stellschraube: wie oft jedes Rad zur Probe gedreht wird. Die Probedrehs kosten Zeit am Tisch und damit Geld.' },
+];
 /* Stufen des Aufstiegs: je Stufe ein Schauplatz und ihre Kapitel (einzeln oder alle am Stück spielbar) */
 const STUFEN = [
-  { key: 'schulfest', name: 'Schulfest', ort: 'schulfest', alle: 'Budenwoche', alleText: 'Drei Tage, eine Kasse: Kindertag, eine Auflage der Schulleitung und das Finale gegen Krauses Glückseck.', thema: 'Zufallsgrößen', kapitel: SOLO },
+  { key: 'schulfest', name: 'Schulfest', ort: 'schulfest', alle: 'Budenwoche', alleText: 'Fünf Tage, eine Kasse: Kindertag, Auflage, Sponsor, Doppeldreh und das Finale gegen Krauses Glückseck.', thema: 'Zufallsgrößen: Verteilung, Erwartungswert und Standardabweichung', kapitel: SOLO },
   { key: 'oktoberfest', name: 'Oktoberfest', ort: 'oktoberfest', alle: 'Festwoche', alleText: 'Vier Tage, eine Kasse: Abendshow, großes Zelt, Live-Sendung und ein Abend ohne Strom.', thema: 'Binomialverteilung', kapitel: WIESN },
+  { key: 'vegas', name: 'Las Vegas', ort: 'vegas', alle: 'Casino-Nächte', alleText: 'Drei Nächte, eine Kasse: der Tipp, die Aufsicht und die Versicherung.', thema: 'Hypothesentests', kapitel: VEGAS },
 ];
 STUFEN.forEach(st => st.kapitel.forEach(k => { k.stufe = st.key; })); /* jedes Kapitel kennt seine Stufe (wie bei Velotec) */
 const DUEL = [
@@ -240,23 +280,32 @@ const DUEL = [
   { type: 'bude', title: 'Lange Nacht', mix: [80, 60, 220], checks: { zug: [ZG(2)], vor: [] }, text: 'Letzter Abend. Die Zocker sind da, und die Kasse muss große Auszahlungen aushalten.' },
 ];
 
+const festDesign = (fe, x, y) => ({ e: fe.e, cats: [{ n: x, a: fe.a[0] }, { n: 0, a: 0.5 }, { n: y, a: fe.a[1] }] });
+const sponsorOk = (fe, s) => Math.round(s.gewinnfelder) === fe.felder && Math.abs(s.quote - fe.quote) < 1e-6;
 function fieldsOf(design) {
   const list = [];
-  for (let c = 2; c >= 0; c--) for (let i = 0; i < design.cats[c].n; i++) list.push({ a: design.cats[c].a, cat: c + 1 });
+  if (design.t != null) for (let i = 0; i < design.t; i++) list.push({ a: 0, cat: 3, stern: true });
+  else for (let c = 2; c >= 0; c--) for (let i = 0; i < design.cats[c].n; i++) list.push({ a: design.cats[c].a, cat: c + 1 });
   while (list.length < FELDER) list.push({ a: 0, cat: 0 });
   const out = new Array(FELDER);
   list.forEach((f, j) => { out[(j * 5) % FELDER] = f; });
   return out;
 }
+/* Ausgänge eines Spiels mit Wahrscheinlichkeit: beim einfachen Rad die 12 Felder, beim Doppeldreh 0, 1 oder 2 Sterne */
+function ausOf(design, f) {
+  if (design.t == null) return f.map(x => ({ a: x.a, p: 1 / FELDER }));
+  const p = design.t / FELDER, q = 1 - p;
+  return [{ a: 0, p: q * q }, { a: design.a1, p: 2 * p * q }, { a: design.a2, p: p * p }];
+}
 function statsOf(design) {
-  const e = design.e, f = fieldsOf(design);
-  let s1 = 0, s2 = 0, ok = 0, top = 0;
-  for (const x of f) { s1 += x.a; s2 += x.a * x.a; if (x.a > 0 && x.a >= e - EPS) ok++; if (x.a > top) top = x.a; }
-  const EA = s1 / FELDER, varX = s2 / FELDER - EA * EA;
-  const chance = ok / FELDER, quote = EA / e, factor = top / e, pref = [chance, quote, factor];
+  const e = design.e, f = fieldsOf(design), aus = ausOf(design, f), doppel = design.t != null;
+  let EA = 0, s2 = 0, chance = 0, top = 0, gewinnfelder = 0;
+  for (const x of aus) { EA += x.a * x.p; s2 += x.a * x.a * x.p; if (x.a > 0) gewinnfelder += x.p * FELDER; if (x.a > 0 && x.a >= e - EPS) chance += x.p; if (x.a > top) top = x.a; }
+  const varX = s2 - EA * EA;
+  const quote = EA / e, factor = top / e, pref = [chance, quote, factor];
   /* zug: Anteil der Gruppe, der überhaupt kommt (0, TEIL oder 1); Familien brauchen zusätzlich ein Feld mit dem doppelten Einsatz */
   const zug = pref.map((v, g) => g === 0 && factor < 2 - EPS ? 0 : v >= GROUPS[g].stufen[1] - EPS ? 1 : v >= GROUPS[g].stufen[0] - EPS ? TEIL : 0);
-  return { e, fields: f, EA, EX: e - EA, varX, sd: Math.sqrt(Math.max(varX, 0)), chance, quote, factor, top, zug, qual: zug.map(z => z > 0), pref };
+  return { e, fields: f, aus, doppel, gewinnfelder, EA, EX: e - EA, varX, sd: Math.sqrt(Math.max(varX, 0)), chance, quote, factor, top, zug, qual: zug.map(z => z > 0), pref };
 }
 const share = (g, e) => Math.max(0, 1 - e / GROUPS[g].max);
 function alloc(g, me, other) {
@@ -277,7 +326,7 @@ function riskOf(s, n, kasse) {
   const u = x => Math.round(x * 2), plays = Math.round(n), e = u(s.e), top = u(s.top), k0 = u(kasse);
   if (plays <= 0) return { ruin: 0, profit: 0 };
   if (top <= e) return { ruin: 0, profit: n * s.EX };
-  const out = new Map(); for (const f of s.fields) out.set(u(f.a), (out.get(u(f.a)) || 0) + 1 / FELDER);
+  const out = new Map(); for (const f of s.aus) out.set(u(f.a), (out.get(u(f.a)) || 0) + f.p);
   const cap = k0 + 6 * top; let dist = new Float64Array(cap + 1), ruin = 0, val = 0; dist[k0] = 1;
   for (let t = 0; t < plays; t++) {
     const nx = new Float64Array(cap + 1);
@@ -294,17 +343,21 @@ function riskOf(s, n, kasse) {
    Die Pleite kann den Gewinn nur senken: Kandidaten nach Erwartung absteigend prüfen, bis keiner mehr vorbeikommen kann. */
 function bestDesign(mix, opt = {}) {
   const kand = [], kasse = opt.kasse == null ? START_KASSE : opt.kasse;
-  for (let e = 0.5; e <= 5.5 + EPS; e += 0.5) {
+  /* plus: Zuschuss des Sponsors, wenn das Rad das Plakat genau trifft */
+  const add = d => { const s = statsOf(d); if (opt.minQuote && s.quote < opt.minQuote - EPS) return;
+    const x = expectDay(s, opt.rival || null, mix), plus = opt.fest && sponsorOk(opt.fest, s) ? opt.fest.zuschuss : 0;
+    if (x.profit + plus > 0) kand.push({ design: d, stats: s, exp: x.profit + plus, n: x.n, plus }); };
+  if (opt.fest) { for (let x = 0; x <= FELDER; x++) for (let y = 0; x + y <= FELDER; y++) add(festDesign(opt.fest, x, y)); }
+  else if (opt.doppel) {
+    for (let e = 0.5; e <= 5.5 + EPS; e += 0.5) for (let t = 1; t <= 6; t++)
+      for (let a1 = 0; a1 <= 3 * e + EPS; a1 += 0.5) for (let a2 = Math.max(0.5, a1); a2 <= 12 * e + EPS; a2 += 0.5) add({ e, t, a1, a2 });
+  }
+  else for (let e = 0.5; e <= 5.5 + EPS; e += 0.5) {
     for (let c1 = 0; c1 <= 11; c1++) {
       for (let a1 = 0.5; a1 <= e + EPS; a1 += 0.5) {
         for (let c2 = 0; c2 <= Math.min(4, FELDER - c1); c2++) {
           for (let a2 = e; a2 <= 10 * e + EPS; a2 += 0.5) {
-            const d = { e, cats: [{ n: c1, a: a1 }, { n: 0, a: 0.5 }, { n: c2, a: a2 }] };
-            const s = statsOf(d);
-            if (!(opt.minQuote && s.quote < opt.minQuote - EPS)) {
-              const x = expectDay(s, opt.rival || null, mix);
-              if (x.profit > 0) kand.push({ design: d, stats: s, exp: x.profit, n: x.n });
-            }
+            add({ e, cats: [{ n: c1, a: a1 }, { n: 0, a: 0.5 }, { n: c2, a: a2 }] });
             if (c2 === 0) break;
           }
         }
@@ -313,18 +366,24 @@ function bestDesign(mix, opt = {}) {
     }
   }
   kand.sort((a, b) => b.exp - a.exp);
-  let best = null;
+  let best = null; const liste = [];
   for (const k of kand) {
-    if (best && k.exp <= best.profit + 1e-9) break;
-    const r = riskOf(k.stats, k.n, kasse);
-    if (!best || r.profit > best.profit + 1e-6) best = { design: k.design, stats: k.stats, profit: r.profit, ruin: r.ruin, exp: k.exp };
+    if (best && !opt.alle && k.exp <= best.profit + 1e-9) break;
+    const r = riskOf(k.stats, k.n, kasse), x = { design: k.design, stats: k.stats, profit: r.profit + k.plus, ruin: r.ruin, exp: k.exp, plus: k.plus };
+    if (opt.alle) liste.push(x);
+    if (!best || x.profit > best.profit + 1e-6) best = x;
   }
-  return best || { design: { e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }, stats: statsOf({ e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }), profit: 0, ruin: 0, exp: 0 };
+  if (opt.alle) return liste.sort((a, b) => b.profit - a.profit);   /* fürs Nachrechnen: alle Angebote nach Wert */
+  return best || { design: { e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }, stats: statsOf({ e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }), profit: 0, ruin: 0, exp: 0, plus: 0 };
 }
+/* Entwurf, mit dem ein Tag beginnt: das übernommene Rad (Familien spielen, E(X) = 0,33 €), am Sponsorentag und beim Doppeldreh ein Vorschlag, der läuft, aber nicht passt */
+function startDesign(d) { return d && d.fest ? festDesign(d.fest, 3, 1) : d && d.doppel ? { e: 1, t: 3, a1: 1, a2: 4 } : { e: 1, cats: [{ n: 4, a: 1 }, { n: 2, a: 2 }, { n: 0, a: 5 }] }; }
+/* Optionen von bestDesign für einen Tag */
+const tagOpt = (d, extra = {}) => ({ minQuote: d.minQuote, fest: d.fest, doppel: d.doppel, ...extra });
 /* Typische Fehler in der Kalkulation erkennen (Eingaben als Zahl oder null); liefert je Größe einen Schlüssel oder null */
 function fehlerbild(design, a, b) {
   const s = statsOf(design), nah = (x, y) => Math.abs(x - y) <= 0.0051;
-  const used = design.cats.reduce((t, c) => t + c.n, 0), sum = s.EA * FELDER;
+  const used = s.doppel ? 0 : design.cats.reduce((t, c) => t + c.n, 0), sum = s.EA * FELDER;
   let ex = null, sd = null;
   if (a != null && !nah(a, s.EX)) {
     if (nah(a, s.EA)) ex = 'auszahlung';
@@ -354,7 +413,9 @@ function simulateDay(mix, booths, rnd = Math.random) {
     v.booth = pick;
     const b = booths[pick].stats;
     if (rnd() >= share(g, b.e)) return v;
-    v.plays = true; v.field = Math.floor(rnd() * FELDER); v.payout = b.fields[v.field].a;
+    v.plays = true; v.field = Math.floor(rnd() * FELDER);
+    if (b.doppel) { v.field1 = v.field; v.field = Math.floor(rnd() * FELDER); v.payout = b.aus[(b.fields[v.field1].stern ? 1 : 0) + (b.fields[v.field].stern ? 1 : 0)].a; }
+    else v.payout = b.fields[v.field].a;
     const s = st[pick]; s.games++; s.by[g]++;
     if (v.payout > s.kasse + b.e + EPS) { s.kasse = 0; s.open = false; s.ruinAt = i; v.ruin = true; }
     else s.kasse += b.e - v.payout;
@@ -364,7 +425,8 @@ function simulateDay(mix, booths, rnd = Math.random) {
   return { visitors, end: st };
 }
 /* Binomialverteilung */
-function binomPmf(n, p) { const out = []; for (let k = 0; k <= n; k++) { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; out.push(c * Math.pow(p, k) * Math.pow(1 - p, n - k)); } return out; }
+const PMF = new Map();
+function binomPmf(n, p) { const key = n + '/' + p; if (PMF.has(key)) return PMF.get(key); const out = []; PMF.set(key, out); for (let k = 0; k <= n; k++) { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; out.push(c * Math.pow(p, k) * Math.pow(1 - p, n - k)); } return out; }
 function binomCdf(n, p) { const pm = binomPmf(n, p); let s = 0; return pm.map(x => (s += x)); }
 function minOrder(n, p, level) { const F = binomCdf(n, p); return F.findIndex(x => x >= level - EPS); }
 function intervallP(n, p, a, b) { const pm = binomPmf(n, p); let s = 0; for (let k = Math.max(0, a); k <= Math.min(n, b); k++) s += pm[k]; return s; }
@@ -379,8 +441,64 @@ function minSpielraum(d) { const { p, mu } = kennzahlen(d); let c = 0; while (in
 const zeltGrenzen = w => ({ a: Math.ceil(w.mu - w.c - EPS), b: Math.floor(w.mu + w.c + EPS) });
 function kalkOk(d, w) { const k = kennzahlen(d); return { mu: w.mu != null && Math.abs(w.mu - k.mu) <= 0.0051, sd: w.sd != null && Math.abs(w.sd - k.sd) <= 0.0051 }; }
 function wetteP(d) { return intervallP(d.n, pHit(d), d.wette.a, d.wette.b); }
+/* Las Vegas. Eine Wahl w ist { k, al, be } (regel; al, be: eingetragene Fehlerwahrscheinlichkeiten oder null), { seite, k } (niveau; seite 'r' oder 'l') oder { n } (umfang).
+   Eine Regel r ist { n, k, seite }: rechtsseitig Ablehnungsbereich {k, …, n}, linksseitig {0, …, k}. */
+const TEST = ['regel', 'niveau', 'umfang'];
+const p1Of = d => d.hit1 / FELDER;
+function tailGe(n, p, k) { return k <= 0 ? 1 : k > n ? 0 : 1 - binomCdf(n, p)[k - 1]; }
+function kAlpha(n, p0, level) { let k = 0; while (tailGe(n, p0, k) > level + EPS) k++; return k; }
+function regelOf(d, w) { return d.type === 'umfang' ? { n: w.n, k: kAlpha(w.n, pHit(d), d.level), seite: 'r' } : { n: d.n, k: w.k, seite: d.type === 'niveau' ? w.seite : 'r' }; }
+const stillgelegt = (r, x) => r.seite === 'l' ? x <= r.k : x >= r.k;
+/* Fehler 1. Art: Ablehnungsbereich mit p0; Fehler 2. Art: Annahmebereich mit p1 */
+function fehlerOf(d, r) {
+  const a = tailGe(r.n, pHit(d), r.seite === 'l' ? r.k + 1 : r.k), b = tailGe(r.n, p1Of(d), r.seite === 'l' ? r.k + 1 : r.k);
+  return r.seite === 'l' ? { alpha: 1 - a, beta: b } : { alpha: a, beta: 1 - b };
+}
+const versichert = (d, f) => d.type === 'umfang' && f.beta <= d.betaMax + EPS;
+const testKosten = (d, w) => d.type === 'umfang' ? d.cost * w.n / d.nStep : 0;
+const testStrafe = (d, f) => d.type === 'niveau' && f.alpha > d.level + EPS ? d.fine : 0;
+/* erwarteter Ertrag einer Regel ohne Prämien */
+function testGrund(d, w) {
+  const f = fehlerOf(d, regelOf(d, w));
+  return (d.raeder - d.faul) * (1 - f.alpha) * d.ertrag - (versichert(d, f) ? 0 : d.faul * f.beta * d.schaden) - testStrafe(d, f) - testKosten(d, w);
+}
+function testKalk(d, w) {
+  if (d.type !== 'regel') return { al: false, be: false };
+  const f = fehlerOf(d, regelOf(d, w)), nah = (x, y) => x != null && Math.abs(x - y) <= 0.00051;
+  return { al: nah(w.al, f.alpha), be: nah(w.be, f.beta) };
+}
+const ZIEL = new Map();
+function testZiel(d) {
+  if (ZIEL.has(d)) return ZIEL.get(d);
+  let z;
+  if (d.type === 'regel') { let best = -Infinity; for (let k = 0; k <= d.n + 1; k++) { const v = testGrund(d, { k }); if (v > best + EPS) { best = v; z = { k }; } } const f = fehlerOf(d, regelOf(d, z)); z.al = f.alpha; z.be = f.beta; }
+  else if (d.type === 'niveau') z = { seite: 'r', k: kAlpha(d.n, pHit(d), d.level) };
+  else for (let n = d.nMin; n <= d.nMax && !z; n += d.nStep) if (versichert(d, fehlerOf(d, regelOf(d, { n })))) z = { n };
+  ZIEL.set(d, z); return z;
+}
+const testTrifft = (d, w) => { const z = testZiel(d); return d.type === 'umfang' ? w.n === z.n : w.k === z.k && (d.type !== 'niveau' || w.seite === 'r'); };
+function testWert(d, w) { const ok = testKalk(d, w); return testGrund(d, w) + (testTrifft(d, w) ? d.bonus : 0) + (ok.al ? BONUS_EX : 0) + (ok.be ? BONUS_SD : 0); }
+/* eine Nacht: je Rad n Probedrehs (hitsAt: Nummern der Drehs mit Hauptgewinn), Entscheidung nach der Regel */
+function simulateNacht(d, w, rnd = Math.random) {
+  const r = regelOf(d, w), faul = new Set(shuffle([...Array(d.raeder).keys()], rnd).slice(0, d.faul));
+  const raeder = [...Array(d.raeder).keys()].map(j => {
+    const p = faul.has(j) ? p1Of(d) : pHit(d), hitsAt = [];
+    for (let i = 0; i < r.n; i++) if (rnd() < p) hitsAt.push(i);
+    return { faul: faul.has(j), hitsAt, x: hitsAt.length, stop: stillgelegt(r, hitsAt.length) };
+  });
+  return { raeder, regel: r, N: r.n };
+}
+function testAbrechnung(d, w, res) {
+  const f = fehlerOf(d, res.regel), z = { ok: 0, f1: 0, weg: 0, f2: 0 }, ok = testKalk(d, w);
+  for (const x of res.raeder) z[x.faul ? (x.stop ? 'weg' : 'f2') : (x.stop ? 'f1' : 'ok')]++;
+  const r = { gage: z.ok * d.ertrag, schaden: versichert(d, f) ? 0 : z.f2 * d.schaden, kosten: testKosten(d, w), strafe: testStrafe(d, f), bonus: testTrifft(d, w) ? d.bonus : 0,
+    kalk: (ok.al ? BONUS_EX : 0) + (ok.be ? BONUS_SD : 0), wette: 0, zahl: z, versichert: versichert(d, f) };
+  r.delta = r.gage - r.schaden - r.kosten - r.strafe + r.bonus + r.kalk;
+  return r;
+}
 /* Ziel des Kapitels (die eine richtige Wahl, für die es die Prämie gibt) */
 function zielOf(d) {
+  if (TEST.includes(d.type)) return testZiel(d);
   if (d.type === 'live') return { n: minDrehs(d) };
   if (d.type === 'zelt') { const k = kennzahlen(d); return { mu: k.mu, sd: k.sd, c: minSpielraum(d) }; }
   const b = minOrder(d.n, pHit(d), d.level);
@@ -388,6 +506,7 @@ function zielOf(d) {
 }
 /* erwarteter Ertrag einer Wahl (ohne Zufall), einschließlich Prämien */
 function wertOf(d, w) {
+  if (TEST.includes(d.type)) return testWert(d, w);
   const p = pHit(d), z = zielOf(d);
   if (d.type === 'live') { const q = Math.pow(1 - p, w.n); return d.gage * (1 - q) + d.gage / 2 * q - d.cost * w.n + (w.n === z.n ? d.bonus : 0); }
   if (d.type === 'zelt') {
@@ -402,13 +521,17 @@ function wertOf(d, w) {
 /* alle Wahlmöglichkeiten nach Wert sortiert (fürs Nachrechnen); die erste ist die beste */
 function rangliste(d) {
   const z = zielOf(d), L = [];
-  if (d.type === 'live') for (let n = 1; n <= d.nMax; n++) L.push({ n });
+  if (d.type === 'regel') for (let k = 0; k <= d.n + 1; k++) { const f = fehlerOf(d, regelOf(d, { k })); L.push({ k, al: f.alpha, be: f.beta }); }
+  else if (d.type === 'niveau') for (let k = 0; k <= d.n; k++) { L.push({ seite: 'r', k }); L.push({ seite: 'l', k }); }
+  else if (d.type === 'umfang') for (let n = d.nMin; n <= d.nMax; n += d.nStep) L.push({ n });
+  else if (d.type === 'live') for (let n = 1; n <= d.nMax; n++) L.push({ n });
   else if (d.type === 'zelt') for (let c = 0; c <= 40; c++) L.push({ mu: z.mu, sd: z.sd, c });
   else for (let b = 0; b <= d.n; b++) { if (d.type === 'histo') { L.push({ b, wette: true }); L.push({ b, wette: false }); } else L.push({ b }); }
   return L.map(w => ({ w, wert: wertOf(d, w) })).sort((x, y) => y.wert - x.wert);
 }
 /* Drehs simulieren; bei show bricht die Show ab, wenn ein Bär fehlt, bei histo läuft sie weiter (fehlt zählt mit) */
 function simulateShow(d, w, rnd = Math.random) {
+  if (TEST.includes(d.type)) return simulateNacht(d, w, rnd);
   const N = drehsOf(d, w), order = d.type === 'show' || d.type === 'histo' ? w.b : Infinity, spins = [];
   let hits = 0, given = 0, fehlt = 0, stoppedAt = -1;
   for (let i = 0; i < N; i++) {
@@ -424,6 +547,7 @@ function simulateShow(d, w, rnd = Math.random) {
 }
 /* tatsächlicher Ertrag nach der Simulation, aufgeschlüsselt */
 function abrechnungOf(d, w, res) {
+  if (TEST.includes(d.type)) return testAbrechnung(d, w, res);
   const z = zielOf(d), r = { gage: 0, kosten: 0, bonus: 0, strafe: 0, wette: 0, kalk: 0 };
   if (d.type === 'live') { r.gage = res.hits > 0 ? d.gage : d.gage / 2; r.kosten = d.cost * w.n; r.bonus = w.n === z.n ? d.bonus : 0; }
   else if (d.type === 'zelt') {
@@ -437,12 +561,12 @@ function abrechnungOf(d, w, res) {
   r.delta = r.gage - r.kosten + r.bonus - r.strafe + r.wette + r.kalk;
   return r;
 }
-if (typeof module !== 'undefined') module.exports = { SOLO, WIESN, STUFEN, DUEL, GROUPS, CHECKS, checkName, statsOf, expectDay, riskOf, bestDesign, fehlerbild, trainingUrl, simulateDay, binomCdf, binomPmf, minOrder, intervallP, kennzahlen, zielOf, wertOf, rangliste, simulateShow, abrechnungOf, share };
+if (typeof module !== 'undefined') module.exports = { startDesign, VEGAS, TEST, festDesign, sponsorOk, tagOpt, regelOf, fehlerOf, testGrund, kAlpha, SOLO, WIESN, STUFEN, DUEL, GROUPS, CHECKS, checkName, statsOf, expectDay, riskOf, bestDesign, fehlerbild, trainingUrl, simulateDay, binomCdf, binomPmf, minOrder, intervallP, kennzahlen, zielOf, wertOf, rangliste, simulateShow, abrechnungOf, share };
 
 /* ================= Schauplätze (nur Aussehen, keine Regeln) =================
    Ein Schauplatz = Name, Farben, Lichterketten, Kulisse. `farben` wird als CSS-Variablen --<name> gesetzt
    und von allen Canvas-Zeichnungen gelesen (Farben sechsstellig hex, außer glas, glas2, rand).
-   Ausgearbeitet ist das Schulfest; Oktoberfest und Las Vegas sind Farbproben (?ort=oktoberfest, ?ort=vegas). */
+   Jede Stufe hat ihren Schauplatz (STUFEN[i].ort); mit ?ort=<schauplatz> lässt sich einer über alle Stufen legen. */
 const SCHAUPLAETZE = {
   schulfest: { name: 'Schulfest', kulisse: 'schulhof', birnen: ['#ffc94d', '#ff4f79', '#35e0d0', '#fff6e2'],
     farben: { nacht1: '#080720', nacht2: '#1c0f40', nacht3: '#4d1c58', schatten: '#0b0820',
@@ -492,12 +616,11 @@ if (typeof document !== 'undefined') (function () {
   const ORT_Q = (Q.match(/ort=(\w+)/) || [])[1];  /* Farbprobe: überschreibt den Schauplatz der Stufe */
   setzeSchauplatz(ORT_Q || 'schulfest');
 
-  const newDesign = () => ({ e: 1, cats: [{ n: 4, a: 1 }, { n: 2, a: 2 }, { n: 0, a: 5 }] }); /* übernommenes Rad: Familien spielen, E(X) = 0,33 € */
   /* stufe: Index in STUFEN; nur: Index eines Kapitels dieser Stufe, das einzeln gespielt wird (sonst alle am Stück). Das Duell spielt am Schulfest. */
   function start(mode, names, stufe = 0, nur = null) {
     const kap = STUFEN[stufe].kapitel;
     S = { mode, stufe, einzeln: nur != null, days: mode === 'duel' ? DUEL : nur != null ? [kap[nur]] : kap, day: 0, cur: 0, phase: '',
-      players: names.map(n => ({ name: n, kasse: START_KASSE, design: newDesign(), calc: { ex: '', sd: '' }, total: 0, best: 0 })) };
+      players: names.map(n => ({ name: n, kasse: START_KASSE, design: startDesign(null), calc: { ex: '', sd: '', p: ['', '', ''] }, total: 0, best: 0 })) };
     for (const k in gezeigt) delete gezeigt[k];
     wechsleOrt(ORT_Q || STUFEN[stufe].ort);
     beginDay();
@@ -505,8 +628,11 @@ if (typeof document !== 'undefined') (function () {
   const BINOM = ['show', 'zelt', 'live', 'histo'];
   function beginDay() {
     const d = S.days[S.day]; S.cur = 0; S.wdh = null;
-    S.players.forEach(p => { p.calc = { ex: '', sd: '' }; if (p.kasse < 10) { p.kasse = 10; p.loan = true; } else p.loan = false; });
-    if (BINOM.includes(d.type)) { S.w = { b: 10, wette: null, c: 5, n: 10, mu: '', sd: '' }; S.phase = 'showplan'; }
+    /* Sponsorentag und Doppeldreh bringen ihren eigenen Entwurf mit; danach steht wieder das übernommene Rad da */
+    S.players.forEach(p => { if (d.fest || d.doppel || p.sonder) p.design = startDesign(d); p.sonder = !!(d.fest || d.doppel); });
+    S.players.forEach(p => { p.calc = { ex: '', sd: '', p: ['', '', ''] }; if (p.kasse < 10) { p.kasse = 10; p.loan = true; } else p.loan = false; });
+    if (TEST.includes(d.type)) { S.w = { k: 20, seite: null, tn: 96, al: '', be: '' }; S.phase = 'testplan'; }
+    else if (BINOM.includes(d.type)) { S.w = { b: 10, wette: null, c: 5, n: 10, mu: '', sd: '' }; S.phase = 'showplan'; }
     else S.phase = S.mode === 'duel' ? 'handover' : 'design';
     render();
   }
@@ -598,7 +724,7 @@ if (typeof document !== 'undefined') (function () {
       : `<path d="M${h} 0L${s} ${h}L${h} ${s}L0 ${h}Z" fill="${f}"/>`;
     return `<svg class="glyph" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${shape}</svg>`;
   }
-  function wheelSvg(fields, size = 300, id = '', label = f => (f.a ? num(f.a).replace(',00', '') : ''), cls = '') {
+  function wheelSvg(fields, size = 300, id = '', label = f => (f.stern ? '★' : f.a ? num(f.a).replace(',00', '') : ''), cls = '') {
     let w = '', birnen = '';
     const p = (a, r) => `${(150 + r * Math.cos(a)).toFixed(2)} ${(150 + r * Math.sin(a)).toFixed(2)}`;
     fields.forEach((f, i) => {
@@ -648,7 +774,7 @@ if (typeof document !== 'undefined') (function () {
   function mixPanel(d) {
     const total = d.mix.reduce((a, b) => a + b, 0);
     return `<div class="panel"><h3>Marktforschung · ${total} Besucher</h3>
-      ${GROUPS.map((g, i) => `<div class="group">${glyph(i)}<div><b>${g.name}</b> ${g.rule}<br><span class="dim small">Bei einem Einsatz von $e$\u00a0€ spielt von denen, die kommen, der Anteil $1-\\frac{e}{${g.max}}$.</span></div><div class="zahl" style="color:${GF[i]}">${d.mix[i]}</div></div>`).join('')}
+      ${GROUPS.map((g, i) => `<div class="group">${glyph(i)}<div><b>${g.name}</b> ${d.doppel ? g.ruleD || g.rule : g.rule}<br><span class="dim small">Bei einem Einsatz von $e$\u00a0€ spielt von denen, die kommen, der Anteil $1-\\frac{e}{${g.max}}$.</span></div><div class="zahl" style="color:${GF[i]}">${d.mix[i]}</div></div>`).join('')}
     </div>`;
   }
 
@@ -658,7 +784,7 @@ if (typeof document !== 'undefined') (function () {
     probe++; fxLauf++;
     const key = S ? S.phase + '/' + S.day + '/' + S.cur : 'home', neu = key !== letzte; letzte = key;
     app.classList.toggle('neu', neu);
-    const R = { home, handover, design, sim, report, showplan, showsim, showreport, final };
+    const R = { home, handover, design, sim, report, showplan, showsim, showreport, testplan, testsim, testreport, final };
     (S ? R[S.phase] : home)();
     app.querySelectorAll('[data-kasse]').forEach(el => {
       const i = el.dataset.kasse, v = +el.dataset.v;
@@ -671,8 +797,8 @@ if (typeof document !== 'undefined') (function () {
   function home() {
     const deko = fieldsOf({ e: 1, cats: [{ n: 4, a: 1 }, { n: 2, a: 2 }, { n: 1, a: 5 }] });
     app.innerHTML = `<div class="buehne"><div class="hero"><a class="zurueck" href="../?spiel=bude">← Planspiele</a><span class="ort">Planspiel · Stochastik</span><br><div class="schild"><h1>Die Bude</h1></div>
-      <p>Du betreibst eine Glücksrad-Bude: erst auf dem Schulfest, dann auf dem Oktoberfest. Du bestimmst Einsatz, Felder, Auszahlungen und Bestellungen. Wer nur rät, zahlt drauf. Wer rechnet, verdient.</p>
-      <p class="dim">Die Bude rechnet nichts für dich aus: Erwartungswert, Standardabweichung und Binomialverteilung sind deine Spielzüge. Leg dir Taschenrechner und Zettel bereit.</p></div>
+      <p>Du betreibst eine Glücksrad-Bude: erst auf dem Schulfest, dann auf dem Oktoberfest, am Ende in Las Vegas. Du bestimmst Einsatz, Felder, Auszahlungen, Bestellungen und zuletzt, welchem Rad du noch traust. Wer nur rät, zahlt drauf. Wer rechnet, verdient.</p>
+      <p class="dim">Die Bude entscheidet nichts für dich: Erwartungswert, Standardabweichung, Binomialverteilung und Hypothesentest sind deine Spielzüge. Leg dir Taschenrechner und Zettel bereit.</p></div>
       <div class="deko">${wheelSvg(deko, 340, '', undefined, 'idle')}</div></div>
       ${STUFEN.map((st, s) => `<div class="row" style="margin:22px 0 10px;align-items:baseline;gap:14px"><h3>Stufe ${s + 1} · ${st.name}</h3><span class="dim">${st.thema}</span></div>
       <div class="modes" style="grid-template-columns:repeat(4,1fr)">
@@ -695,8 +821,25 @@ if (typeof document !== 'undefined') (function () {
   }
   function design() {
     const d = S.days[S.day], p = S.players[S.cur], ds = p.design, f = fieldsOf(ds);
-    const used = ds.cats.reduce((a, c) => a + c.n, 0), wdh = S.wdh && S.wdh.day === S.day ? S.wdh : null;
+    const fe = d.fest, dp = !!d.doppel;
+    const used = dp ? 0 : ds.cats.reduce((a, c) => a + c.n, 0), wdh = S.wdh && S.wdh.day === S.day ? S.wdh : null;
     probeTurn = 0;
+    const plakat = fe ? `<div class="panel"><h3>Das Plakat von ${fe.name}</h3><div class="plakat" style="margin-top:10px">Jedes zweite Feld gewinnt!<br>${pct0(fe.quote)} aller Einsätze gehen zurück an euch!</div>
+      <p class="small" style="margin:10px 0 0">Brandt nimmt das genau: ${fe.felder} der 12 Felder sind Preisfelder, nicht mehr und nicht weniger, und die Auszahlungsquote $\\frac{E(A)}{e}$ beträgt genau ${pct0(fe.quote)}. Nur dann zahlt er die ${eur(fe.zuschuss)}.</p></div>` : '';
+    const felderPanel = dp ? `<div class="panel"><h3>Sterne und Auszahlungen</h3>
+          <table style="margin-top:6px"><tr><td class="lab"><span class="sw" style="background:var(--rad3)"></span>Sternfelder</td><td>${stepper('dt', ds.t + ' von 12')}</td></tr>
+          <tr><td class="lab">Kein Stern</td><td style="padding-left:48px">0,00\u00a0€</td></tr>
+          <tr><td class="lab">Genau ein Stern</td><td>${stepper('da1', eur(ds.a1))}</td></tr>
+          <tr><td class="lab">Zwei Sterne</td><td>${stepper('da2', eur(ds.a2))}</td></tr></table></div>`
+      : `<div class="panel"><h3>Felder und Auszahlungen</h3>
+          <table style="margin-top:6px"><tr><th>Feld</th><th>Anzahl</th><th>Auszahlung</th></tr>
+          ${(fe ? [2, 0] : [2, 1, 0]).map(c => `<tr><td class="lab"><span class="sw" style="background:var(--rad${c + 1})"></span>${fe ? (c ? 'Preis 2' : 'Preis 1') : CATNAME[c + 1]}</td><td>${stepper('n' + c, ds.cats[c].n)}</td><td${fe ? ' style="padding-left:48px"' : ''}>${fe ? eur(ds.cats[c].a) : stepper('a' + c, eur(ds.cats[c].a))}</td></tr>`).join('')}
+          <tr><td><span class="sw" style="background:var(--rad0)"></span>Niete</td><td style="padding-left:48px">${FELDER - used}</td><td style="padding-left:48px">0,00\u00a0€</td></tr></table></div>`;
+    const feldP = (i, name) => `<tr><td>$P(\\text{${name}})$</td><td class="feld"><input type="text" id="cp${i}" value="${esc(p.calc.p[i])}" placeholder="z. B. 1/4" style="width:110px"></td>`;
+    const kalkZeilen = dp ? `${feldP(0, 'kein Stern')}<td class="n gain" rowspan="3" style="vertical-align:middle">+${BONUS_VERT}\u00a0€</td></tr>${feldP(1, 'genau ein Stern')}</tr>${feldP(2, 'zwei Sterne')}</tr>
+          <tr><td>Erwartungswert $E(X)$</td><td class="feld"><input type="text" id="cex" value="${esc(p.calc.ex)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n gain">+${BONUS_EX}\u00a0€</td></tr>`
+      : `<tr><td>Erwartungswert $E(X)$</td><td class="feld"><input type="text" id="cex" value="${esc(p.calc.ex)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n gain">+${BONUS_EX}\u00a0€</td></tr>
+          <tr><td>Standardabweichung $\\sigma(X)$<br><span class="dim small">freiwillig</span></td><td class="feld"><input type="text" id="csd" value="${esc(p.calc.sd)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n gain">+${BONUS_SD}\u00a0€</td></tr>`;
     const rivalBox = d.rival ? (() => { const r = d.rival.design, hi = r.cats[2];
       return `<div class="panel"><h3>Nebenan: ${d.rival.name}</h3><p style="margin-top:8px">Einsatz ${eur(r.e)}, ${hi.n} von 12 Feldern mit ${eur(hi.a)}, sonst Nieten.</p><p class="dim small">Rechne aus, welche Gruppen bei Krause spielen und ob du sie ihm abnehmen willst.</p></div>`; })() : '';
     app.innerHTML = topbar() + `<div class="grid3">
@@ -705,38 +848,40 @@ if (typeof document !== 'undefined') (function () {
           ${p.loan ? '<p class="note small">Deine Kasse war fast leer. Die SV hat sie auf 10,00\u00a0€ aufgefüllt.</p>' : ''}
           ${wdh ? `<p class="note small">Wiederholung: Die Abrechnung hat dir die Rechnung für dein altes Rad gezeigt. Bau deshalb ein Rad mit einem anderen Erwartungswert und kalkuliere es neu.${wdh.stop ? ' <b class="loss">Dieses Rad hat denselben Erwartungswert wie das alte.</b>' : ''}</p>` : ''}
           <p class="note small" style="margin-bottom:0">Kannst du eine Auszahlung nicht aus der Kasse bezahlen, schließt deine Bude für den Rest des Tages und die Kasse ist leer.</p></div>
-        ${mixPanel(d)}${rivalBox}
+        ${plakat}${mixPanel(d)}${rivalBox}
       </div>
       <div class="panel wheelwrap">
-        <h3>Dein Glücksrad · 12 gleich große Felder</h3>
+        <h3>${dp ? 'Dein Glücksrad · zwei Drehs je Spiel' : 'Dein Glücksrad · 12 gleich große Felder'}</h3>
         ${wheelSvg(f, 300, 'wd')}
-        <div class="row"><span>Einsatz $e$</span>${stepper('e', eur(ds.e))}</div>
-        <p class="dim small center" style="margin:0">Jeder Spieler zahlt den Einsatz, dreht einmal und bekommt die Auszahlung $A$ des Feldes.</p>
+        <div class="row"><span>Einsatz $e$</span>${fe ? `<b style="color:var(--text)">${eur(ds.e)}</b><span class="dim small">vorgegeben</span>` : stepper('e', eur(ds.e))}</div>
+        <p class="dim small center" style="margin:0">${dp ? 'Jeder Spieler zahlt den Einsatz, dreht zweimal und bekommt die Auszahlung $A$ nach der Zahl der Sterne.' : 'Jeder Spieler zahlt den Einsatz, dreht einmal und bekommt die Auszahlung $A$ des Feldes.'}</p>
         <button class="btn ghost" data-act="probe">Probedrehen</button>
         <div id="probe" class="small center dim">Ein Dreh, ein Wert von $X$. Zählt nicht.</div>
       </div>
       <div class="stack">
-        <div class="panel"><h3>Felder und Auszahlungen</h3>
-          <table style="margin-top:6px"><tr><th>Feld</th><th>Anzahl</th><th>Auszahlung</th></tr>
-          ${[2, 1, 0].map(c => `<tr><td class="lab"><span class="sw" style="background:var(--rad${c + 1})"></span>${CATNAME[c + 1]}</td><td>${stepper('n' + c, ds.cats[c].n)}</td><td>${stepper('a' + c, eur(ds.cats[c].a))}</td></tr>`).join('')}
-          <tr><td><span class="sw" style="background:var(--rad0)"></span>Niete</td><td style="padding-left:48px">${FELDER - used}</td><td style="padding-left:48px">0,00\u00a0€</td></tr></table></div>
+        ${felderPanel}
         <div class="panel"><h3>Kalkulation</h3>
-          <p class="small" style="margin-top:8px">$X$ ist dein Gewinn je Spiel in €, also $X=e-A$. Die Sparkasse zahlt eine Prämie für saubere Kalkulation, und nur dann siehst du beim Öffnen die Prognose für deine Kasse.</p>
-          <table><tr><td>Erwartungswert $E(X)$</td><td class="feld"><input type="text" id="cex" value="${esc(p.calc.ex)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n gain">+${BONUS_EX}\u00a0€</td></tr>
-          <tr><td>Standardabweichung $\\sigma(X)$<br><span class="dim small">freiwillig</span></td><td class="feld"><input type="text" id="csd" value="${esc(p.calc.sd)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n gain">+${BONUS_SD}\u00a0€</td></tr></table>
-          <p class="dim small">Auf Cent gerundet. Ein Versuch.</p>
+          <p class="small" style="margin-top:8px">$X$ ist dein Gewinn je Spiel in €, also $X=e-A$. Die Sparkasse zahlt eine Prämie für saubere Kalkulation, und nur dann siehst du beim Öffnen die Prognose für deine Kasse.${dp ? ' Heute gehört die Verteilung dazu: Zeichne das Baumdiagramm der zwei Drehs.' : ''}</p>
+          <table>${kalkZeilen}</table>
+          <p class="dim small">${dp ? 'Wahrscheinlichkeiten als Bruch oder auf vier Nachkommastellen, $E(X)$ auf Cent gerundet. Ein Versuch.' : 'Auf Cent gerundet. Ein Versuch.'}</p>
           <div class="row"><span class="sp"></span><button class="btn" data-act="open">${S.mode === 'duel' && S.cur === 0 ? 'Angebot festlegen' : 'Bude öffnen'}</button></div></div>
       </div></div>`;
   }
   /* Probedrehen im Entwurf: ein Dreh mit Auslauf, zeigt A und X. Ändert nichts am Spielstand. */
   function probedrehen() {
     const ds = S.players[S.cur].design, f = fieldsOf(ds), k = Math.floor(Math.random() * FELDER), my = ++probe, out = document.getElementById('probe');
-    const dauer = FAST || RUHIG ? 0 : 3.2, x = ds.e - f[k].a;
+    const dp = ds.t != null, dauer = FAST || RUHIG ? 0 : dp ? 2 : 3.2;
     probeTurn += 4; markiere('wd', -1); spinTo('wd', k, probeTurn, dauer); out.textContent = '\u00a0';
+    const fertig = (a, vor) => { const x = ds.e - a; out.innerHTML = `${vor}Auszahlung ${eur(a)} · Gewinn der Bude <b class="${x >= 0 ? 'gain' : 'loss'}">${sgn(x)}</b>`; };
     setTimeout(() => {
       if (my !== probe) return;
       markiere('wd', k);
-      out.innerHTML = `Auszahlung ${eur(f[k].a)} · Gewinn der Bude <b class="${x >= 0 ? 'gain' : 'loss'}">${sgn(x)}</b>`;
+      if (!dp) return fertig(f[k].a, '');
+      /* Doppeldreh: zweiter Dreh, dann zählen */
+      const k2 = Math.floor(Math.random() * FELDER), n = (f[k].stern ? 1 : 0) + (f[k2].stern ? 1 : 0);
+      out.textContent = `1. Dreh: ${f[k].stern ? 'Stern' : 'kein Stern'} …`;
+      setTimeout(() => { if (my !== probe) return; probeTurn += 4; markiere('wd', -1); spinTo('wd', k2, probeTurn, dauer); }, dauer ? 500 : 0);
+      setTimeout(() => { if (my !== probe) return; markiere('wd', k2); fertig([0, ds.a1, ds.a2][n], `${n === 1 ? 'Ein Stern' : n ? 'Zwei Sterne' : 'Kein Stern'} · `); }, dauer * 1000 + (dauer ? 600 : 20));
     }, dauer * 1000 + 80);
   }
 
@@ -838,13 +983,16 @@ if (typeof document !== 'undefined') (function () {
             const gross = !r.ruin && r.payout >= 4 * e;
             floats.push({ x: bx[i] + (gain >= 0 && !r.ruin ? 1 : -1) * (76 * BUDE_GROSS + 40 + games[i] % 3 * 58), y: radY + 30, t0: t, gross: gross || r.ruin, txt: r.ruin ? 'Kasse leer!' : sgn(gain), col: gain >= 0 && !r.ruin ? F.gain : F.loss });
             teil.push({ x0: xb, y0: by + 20, x1: bx[i], y1: by, t0: t, col: F.licht });
-            if (r.payout > 0 && !r.ruin) { const n = Math.min(6, Math.ceil(r.payout / e)), col = F['rad' + booths[i].stats.fields[r.field].cat];
+            if (r.payout > 0 && !r.ruin) { const n = Math.min(6, Math.ceil(r.payout / e)), col = booths[i].stats.doppel ? F.rad3 : F['rad' + booths[i].stats.fields[r.field].cat];
               for (let k = 0; k < n; k++) teil.push({ x0: bx[i], y0: radY, x1: xb + (k - (n - 1) / 2) * 5, y1: by + 20, t0: t + .15 + k * .04, col }); }
             if (gross) blitz[i] = t;
             turn[i]++; ziel[i] = (turn[i] * 360 - (r.field * 30 + 15)) * Math.PI / 180;
             if (!booths[i].rival) {
               const schnell = anim.speed > 4, kEl = document.getElementById('k' + i);
-              spinTo('w' + i, r.field, turn[i], schnell ? .08 : .28); if (!schnell) markiere('w' + i, r.field);
+              if (r.field1 != null && !schnell) { /* Doppeldreh: erst der eine, dann der andere Dreh */
+                const t1 = turn[i]; turn[i]++; const t2 = turn[i]; spinTo('w' + i, r.field1, t1, .12);
+                setTimeout(() => { if (document.getElementById('w' + i)) { spinTo('w' + i, r.field, t2, .14); markiere('w' + i, r.field); } }, 150);
+              } else { spinTo('w' + i, r.field, turn[i], schnell ? .08 : .28); if (!schnell) markiere('w' + i, r.field); }
               kEl.textContent = eur(r.kasse);
               document.getElementById('g' + i).textContent = games[i] + ' Spiele' + (r.ruin ? ' · geschlossen' : ` · im Mittel ${sgn((r.kasse - booths[i].kasse) / games[i])} je Spiel`);
               if (!FAST && kEl.animate && now - flash[i] > 90) { flash[i] = now; const col = gain >= 0 && !r.ruin ? F.gain : F.loss;
@@ -911,7 +1059,10 @@ if (typeof document !== 'undefined') (function () {
       x.shadowBlur = 0; });
   }
   function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1e-6)))); const m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
-  function calcOk(p) { const s = statsOf(p.design), a = parse(p.calc.ex), b = parse(p.calc.sd); return { ex: a != null && Math.abs(a - s.EX) <= 0.0051, sd: b != null && Math.abs(b - s.sd) <= 0.0051 }; }
+  /* Wahrscheinlichkeit aus einer Eingabe: Bruch, Dezimalzahl oder Prozent */
+  function parseP(t) { t = String(t ?? ''); if (t.includes('/')) { const [x, y] = t.split('/').map(parse); return x != null && y ? x / y : null; } const v = parse(t); return v == null ? null : t.includes('%') ? v / 100 : v; }
+  function calcOk(p) { const s = statsOf(p.design), a = parse(p.calc.ex), b = parse(p.calc.sd), pv = p.calc.p.map(parseP);
+    return { ex: a != null && Math.abs(a - s.EX) <= 0.0051, sd: !s.doppel && b != null && Math.abs(b - s.sd) <= 0.0051, vert: s.doppel && pv.every((x, i) => x != null && Math.abs(x - s.aus[i].p) <= 0.00051) }; }
 
   /* ---------- Abrechnung Budentag ---------- */
   function settle() {
@@ -921,22 +1072,26 @@ if (typeof document !== 'undefined') (function () {
       const other = booths.length > 1 ? booths[1 - i].stats : null;
       const ex = expectDay(s, other, d.mix);
       const gain = end.kasse - p.kasse, fine = d.minQuote && s.quote < d.minQuote - EPS ? d.fine : 0;
-      const bonus = (ok.ex ? BONUS_EX : 0) + (ok.sd ? BONUS_SD : 0);
-      const best = bestDesign(d.mix, { minQuote: d.minQuote, rival: S.mode === 'duel' ? null : other, kasse: p.kasse });
+      const bonus = (ok.ex ? BONUS_EX : 0) + (ok.sd ? BONUS_SD : 0) + (ok.vert ? BONUS_VERT : 0);
+      const sponsor = d.fest && sponsorOk(d.fest, s) ? d.fest.zuschuss : 0;
+      const best = bestDesign(d.mix, tagOpt(d, { rival: S.mode === 'duel' ? null : other, kasse: p.kasse }));
       const risk = riskOf(s, ex.n, p.kasse), bestAdd = best.profit + BONUS_EX + BONUS_SD;
-      const row = { s, end, ok, ex, risk, gain, fine, bonus, best, bestAdd, before: p.kasse, delta: gain + bonus - fine };
+      const row = { s, end, ok, ex, risk, gain, fine, bonus, sponsor, best, bestAdd, before: p.kasse, delta: gain + bonus + sponsor - fine };
       p.kasse = Math.round((p.kasse + row.delta) * 100) / 100; p.total += row.delta; p.best += bestAdd;
       return row;
     });
   }
   const merged = ds => { const m = new Map(); ds.cats.forEach(c => { if (c.n > 0) m.set(c.a, (m.get(c.a) || 0) + c.n); }); return [...m].sort((x, y) => x[0] - y[0]).map(([a, n]) => ({ n, a })); };
-  const describe = ds => `Einsatz ${eur(ds.e)}, ` + (merged(ds).map(c => `${c.n}\u00a0Feld${c.n > 1 ? 'er' : ''} mit ${eur(c.a)}`).join(', ') || 'nur Nieten') + ', sonst Nieten';
+  const describe = ds => ds.t != null ? `Einsatz ${eur(ds.e)}, ${ds.t} Sternfeld${ds.t > 1 ? 'er' : ''}, ein Stern ${eur(ds.a1)}, zwei Sterne ${eur(ds.a2)}` : `Einsatz ${eur(ds.e)}, ` + (merged(ds).map(c => `${c.n}\u00a0Feld${c.n > 1 ? 'er' : ''} mit ${eur(c.a)}`).join(', ') || 'nur Nieten') + ', sonst Nieten';
   const FEHLER = {
     auszahlung: 'Du hast $E(A)$ eingetragen, die mittlere Auszahlung. Gesucht war dein Gewinn je Spiel: $E(X)=e-E(A)$.',
     vorzeichen: 'Der Betrag stimmt, das Vorzeichen nicht: $X$ ist der Gewinn der Bude, also $e-A$ und nicht $A-e$.',
     nieten: 'Du hast nur durch die Zahl der Preisfelder geteilt. Auch Nieten sind Felder: Jedes der 12 Felder hat die Wahrscheinlichkeit $\\frac{1}{12}$.',
     varianz: 'Bei $\\sigma(X)$ hast du die Varianz eingetragen. Die Standardabweichung ist die Wurzel daraus.',
     quadrat: 'Bei $\\sigma(X)$ fehlt der Abzug von $E(A)^2$ unter der Wurzel.',
+    pfad: 'Bei „genau ein Stern“ hast du nur einen Pfad gezählt. Im Baumdiagramm führen zwei Pfade dorthin: erst Stern, dann keiner, und umgekehrt. Ihre Wahrscheinlichkeiten werden addiert.',
+    summe: 'Deine drei Wahrscheinlichkeiten ergeben zusammen nicht 1. Die Pfade des Baumdiagramms decken alle Fälle ab.',
+    vert: 'Die Verteilung stimmt nicht. Entlang eines Pfades wird multipliziert, Pfade mit gleicher Sternzahl werden addiert.',
   };
   const lernLink = id => `<a class="btn ghost" href="${trainingUrl(id)}" target="_blank" rel="noopener">Training: ${CHECKS[id]}</a>`;
   /* Anschluss an die Hauptinhalte: Fehlerbild benennen, ins Training des Spielzug-Checks führen, Tag einmal wiederholen lassen */
@@ -946,34 +1101,53 @@ if (typeof document !== 'undefined') (function () {
     else if (fb.ex) teile.push(FEHLER[fb.ex] || 'Dein $E(X)$ stimmt nicht. Vergleiche deine Rechnung Schritt für Schritt mit der Formel oben.');
     if (fb.sd) teile.push(FEHLER[fb.sd] || 'Dein $\\sigma(X)$ stimmt nicht. Vergleiche deine Rechnung mit der Formel oben.');
     const links = [];
-    if (teile.length) links.push(lernLink(zug[0]));
+    if (teile.length) links.push(lernLink(ZG(2)));
+    if (d.doppel && !r.ok.vert) {
+      const pv = p.calc.p.map(parseP), q = p.design.t / FELDER;
+      teile.unshift(pv.some(x => x == null) ? 'Du hast die Verteilung nicht vollständig eingetragen. Sie ist heute die Grundlage: Ohne sie lassen sich weder Quote noch Gewinnchance bestimmen.'
+        : Math.abs(pv[1] - q * (1 - q)) <= 0.00051 ? FEHLER.pfad : Math.abs(pv[0] + pv[1] + pv[2] - 1) > 0.002 ? FEHLER.summe : FEHLER.vert);
+      links.unshift(lernLink(zug[0]));
+    }
+    if (d.fest && !r.sponsor) {
+      teile.push(`Das Plakat hast du nicht getroffen. Zwei Unbekannte brauchen zwei Gleichungen: die Summe der Felder (bzw. der Wahrscheinlichkeiten) und den Erwartungswert der Auszahlung.`); links.push(lernLink(zug[0]));
+    }
     if (r.fine && zug[1]) { teile.push('Die Auflage hast du verfehlt. Eine Auszahlung so zu wählen, dass die Quote genau passt, heißt: einen fehlenden Wert bei gegebenem Erwartungswert bestimmen.'); links.push(lernLink(zug[1])); }
     if (!teile.length) return '';
-    const redo = S.mode !== 'duel' && !r.ok.ex && !(S.wdh && S.wdh.day === S.day);
+    const redo = S.mode !== 'duel' && !d.fest && !r.ok.ex && !(S.wdh && S.wdh.day === S.day);
     return `<div class="note small">${teile.join('<br>')}
       <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${links.join('')}${redo ? '<button class="btn ghost" data-act="redo">Tag wiederholen</button>' : ''}</div>
       ${redo ? '<p class="dim" style="margin:6px 0 0">Wiederholen geht einmal: mit einem anderen Rad und neuer Kalkulation. Das Ergebnis von eben verfällt dann.</p>' : ''}</div>`;
   }
   function reportCard(p, r, d, i) {
-    const s = r.s, cats = merged(p.design);
+    const s = r.s, dp = s.doppel, cats = dp ? [] : merged(p.design), fe = d.fest;
     const sum = cats.map(c => `${c.n}\\cdot ${tex(c.a)}`).join('+') || '0';
     const sum2 = cats.map(c => `${c.n}\\cdot ${tex(c.a)}^2`).join('+') || '0';
     const pill = (ok, given) => given ? `<span class="pill ${ok ? 'ok' : 'no'}">${ok ? 'richtig' : 'falsch'}</span>` : '<span class="pill">nicht kalkuliert</span>';
     return `<div class="panel stack"><div class="row"><h2 ${S.mode === 'duel' ? `style="color:${[F.licht, F.kuehl][i]}"` : ''}>${esc(p.name)}</h2><span class="sp"></span><span class="big ${r.delta >= 0 ? 'gain' : 'loss'}" data-zaehl="${r.delta}">${sgn(r.delta)}</span></div>
       <p class="dim small" style="margin-top:2px">${describe(p.design)}</p>
       <table><tr><th>Gruppe</th><th>Dein Rad</th><th class="n">erwartet</th><th class="n">gespielt</th></tr>
-      ${GROUPS.map((g, i) => `<tr><td>${glyph(i, 11)} ${g.name}</td><td>${s.zug[i] === 1 ? '<span class="gain">alle kommen</span>' : s.zug[i] > 0 ? `<span class="gain">${pct(TEIL).replace(',0', '')} kommen</span>` : '<span class="dim">kommen nicht</span>'} <span class="dim small">(${i === 0 ? `${Math.round(s.chance * 12)} von 12 Feldern${s.factor < 2 - EPS ? ', kein Feld mit doppeltem Einsatz' : ''}` : i === 1 ? 'Quote ' + pct(s.quote) : num(s.factor, 1) + '-fach'})</span></td><td class="n">${num(r.ex.by[i], 1)}</td><td class="n">${r.end.by[i]}</td></tr>`).join('')}</table>
-      <div class="formula small">$E(A)=\\dfrac{${sum}}{12}=${tex(s.EA, 4)}$<br>$E(X)=e-E(A)=${tex(s.e)}-${tex(s.EA, 4)}=${tex(s.EX, 4)}$ &nbsp; ${pill(r.ok.ex, parse(p.calc.ex) != null)}<br>
-        $\\sigma(X)=\\sqrt{\\dfrac{${sum2}}{12}-${tex(s.EA, 4)}^2}=${tex(s.sd, 4)}$ &nbsp; ${pill(r.ok.sd, parse(p.calc.sd) != null)}</div>
+      ${GROUPS.map((g, i) => `<tr><td>${glyph(i, 11)} ${g.name}</td><td>${s.zug[i] === 1 ? '<span class="gain">alle kommen</span>' : s.zug[i] > 0 ? `<span class="gain">${pct(TEIL).replace(',0', '')} kommen</span>` : '<span class="dim">kommen nicht</span>'} <span class="dim small">(${i === 0 ? (dp ? `Einsatz zurück mit ${pct(s.chance)}${s.factor < 2 - EPS ? ', keine Auszahlung mit doppeltem Einsatz' : ''}` : `${Math.round(s.chance * 12)} von 12 Feldern${s.factor < 2 - EPS ? ', kein Feld mit doppeltem Einsatz' : ''}`) : i === 1 ? 'Quote ' + pct(s.quote) : num(s.factor, 1) + '-fach'})</span></td><td class="n">${num(r.ex.by[i], 1)}</td><td class="n">${r.end.by[i]}</td></tr>`).join('')}</table>
+      ${dp ? (() => { const t = p.design.t, a = `\\frac{${t}}{12}`, b = `\\frac{${12 - t}}{12}`, P = s.aus.map(x => x.p), T = x => tex(x, 4);
+        return `<div class="formula small">Baumdiagramm der zwei Drehs, Stern mit $p=${a}$: &nbsp; ${pill(r.ok.vert, p.calc.p.some(x => parseP(x) != null))}<br>
+          $P(\\text{kein Stern})=${b}\\cdot${b}=${T(P[0])}$, &nbsp; $P(\\text{genau ein Stern})=${a}\\cdot${b}+${b}\\cdot${a}=${T(P[1])}$, &nbsp; $P(\\text{zwei Sterne})=${a}\\cdot${a}=${T(P[2])}$<br>
+          $E(A)=0\\cdot${T(P[0])}+${tex(p.design.a1)}\\cdot${T(P[1])}+${tex(p.design.a2)}\\cdot${T(P[2])}=${T(s.EA)}$<br>
+          $E(X)=e-E(A)=${tex(s.e)}-${T(s.EA)}=${T(s.EX)}$ &nbsp; ${pill(r.ok.ex, parse(p.calc.ex) != null)} &nbsp; $\\sigma(X)=${T(s.sd)}$</div>`; })()
+      : `<div class="formula small">$E(A)=\\dfrac{${sum}}{12}=${tex(s.EA, 4)}$<br>$E(X)=e-E(A)=${tex(s.e)}-${tex(s.EA, 4)}=${tex(s.EX, 4)}$ &nbsp; ${pill(r.ok.ex, parse(p.calc.ex) != null)}<br>
+        $\\sigma(X)=\\sqrt{\\dfrac{${sum2}}{12}-${tex(s.EA, 4)}^2}=${tex(s.sd, 4)}$ &nbsp; ${pill(r.ok.sd, parse(p.calc.sd) != null)}</div>`}
+      ${fe ? (() => { const S12 = fe.quote * fe.e * FELDER, y = (S12 - fe.a[0] * fe.felder) / (fe.a[1] - fe.a[0]), T = x => tex(x).replace('{,}00', '');
+        return `<div class="formula small">Plakat: $x$ Felder mit ${eur(fe.a[0])}, $y$ Felder mit ${eur(fe.a[1])}. &nbsp; ${r.sponsor ? '<span class="pill ok">getroffen</span>' : '<span class="pill no">verfehlt</span>'}<br>
+          Felder: $x+y=${fe.felder}$ &nbsp; Quote: $\\dfrac{${T(fe.a[0])}x+${T(fe.a[1])}y}{12}=${tex(fe.quote)}\\cdot${T(fe.e)}$, also $${T(fe.a[0])}x+${T(fe.a[1])}y=${T(S12)}$<br>
+          Mit $x=${fe.felder}-y$: &nbsp; $${T(fe.a[0] * fe.felder)}+${T(fe.a[1] - fe.a[0])}y=${T(S12)}$, also $y=${T(y)}$ und $x=${T(fe.felder - y)}$</div>`; })() : ''}
       ${lernHinweis(p, r, d)}
       <table>
         <tr><td>Erwarteter Tagesgewinn: ${num(r.ex.n, 1)} Spiele · ${num(s.EX, 4)}\u00a0€</td><td class="n">${sgn(r.ex.profit)}</td></tr>
         ${r.risk.ruin >= 0.0005 ? `<tr><td>Pleiterisiko mit ${eur(r.before)} in der Kasse: ${pct(r.risk.ruin)}; im Mittel bleiben deshalb</td><td class="n">${sgn(r.risk.profit)}</td></tr>` : ''}
         <tr><td>Tatsächlich: ${r.end.games} Spiele${r.end.ruinAt >= 0 ? ' · <span class="loss">Kasse leer, Bude geschlossen</span>' : ''}</td><td class="n">${sgn(r.gain)}</td></tr>
         <tr><td>Sparkassen-Prämie für die Kalkulation</td><td class="n">${sgn(r.bonus)}</td></tr>
+        ${fe ? `<tr><td>Zuschuss von ${fe.name} (dein Rad: ${Math.round(s.gewinnfelder)} Preisfelder, Quote ${pct(s.quote)})</td><td class="n">${r.sponsor ? sgn(r.sponsor) : '<span class="loss">entfällt</span>'}</td></tr>` : ''}
         ${d.minQuote ? `<tr><td>Kontrolle der Auflage (Quote ${pct(s.quote)}, verlangt ${pct(d.minQuote)})</td><td class="n">${r.fine ? '<span class="loss">' + sgn(-r.fine) + '</span>' : 'bestanden'}</td></tr>` : ''}
         <tr class="summe"><td>Kasse ${eur(r.before)} → </td><td class="n">${eur(p.kasse)}</td></tr></table>
-      ${S.mode !== 'duel' ? `<p class="note small">Das beste Angebot für heute hätte mit deiner Kasse im Mittel ${sgn(r.best.profit)} gebracht${r.best.ruin >= 0.0005 ? ` (Pleiterisiko ${pct(r.best.ruin)} eingerechnet)` : ''}: ${describe(r.best.design)}. Dein Angebot erreicht im Mittel ${r.best.profit > 0 ? pct(Math.max(0, r.risk.profit) / r.best.profit) : '–'} davon.</p>` : ''}
+      ${S.mode !== 'duel' ? `<p class="note small">Das beste Angebot für heute hätte mit deiner Kasse im Mittel ${sgn(r.best.profit)} gebracht${fe ? ' (mit Zuschuss)' : ''}${r.best.ruin >= 0.0005 ? ` (Pleiterisiko ${pct(r.best.ruin)} eingerechnet)` : ''}: ${describe(r.best.design)}. Dein Angebot erreicht im Mittel ${r.best.profit > 0 ? pct(Math.max(0, r.risk.profit + r.sponsor) / r.best.profit) : '–'} davon.</p>` : ''}
     </div>`;
   }
   function report() {
@@ -1015,11 +1189,12 @@ if (typeof document !== 'undefined') (function () {
     const iv = S.days[S.day].type === 'zelt', n = parse(S.bn ?? ''), k = parse(S.bk ?? ''), a = iv ? parse(S.ba ?? '') : 0;
     let p = null; const ps = String(S.bp ?? '');
     if (ps.includes('/')) { const [x, y] = ps.split('/').map(parse); if (x != null && y) p = x / y; } else p = parse(ps);
-    const leer = iv ? 'P(a ≤ X ≤ b) erscheint hier.' : 'P(X = k) und P(X ≤ k) erscheinen hier.';
+    const ge = TEST.includes(S.days[S.day].type);
+    const leer = iv ? 'P(a ≤ X ≤ b) erscheint hier.' : ge ? 'P(X ≤ k) und P(X ≥ k) erscheinen hier.' : 'P(X = k) und P(X ≤ k) erscheinen hier.';
     if (n == null || k == null || a == null || p == null || n < 1 || n > 1000 || n % 1 || k % 1 || a % 1 || k < 0 || k > n || a < 0 || a > k || p < 0 || p > 1) { o.textContent = leer; return; }
     if (iv) { o.innerHTML = `P(${a} ≤ X ≤ ${k}) = <b>${num(intervallP(n, p, a, k), 4)}</b>`; return; }
     const pm = binomPmf(n, p), Fk = binomCdf(n, p);
-    o.innerHTML = `P(X = ${k}) = <b>${num(pm[k], 4)}</b><br>P(X ≤ ${k}) = <b>${num(Fk[k], 4)}</b>`;
+    o.innerHTML = ge ? `P(X ≤ ${k}) = <b>${num(Fk[k], 4)}</b><br>P(X ≥ ${k}) = <b>${num(k ? 1 - Fk[k - 1] : 1, 4)}</b>` : `P(X = ${k}) = <b>${num(pm[k], 4)}</b><br>P(X ≤ ${k}) = <b>${num(Fk[k], 4)}</b>`;
   }
   /* Histogramm zum Ablesen (Stromausfall): feine Gitterlinien, keine Zahlenwerte an den Balken */
   function histogramm(d, kum) {
@@ -1181,6 +1356,205 @@ if (typeof document !== 'undefined') (function () {
       <p class="note small">Mit der besten Wahl wären im Mittel ${sgn(r.best.wert)} möglich gewesen; deine Wahl bringt im Mittel ${sgn(r.wert)}.</p>
       <div class="row"><span class="sp"></span><button class="btn" data-act="next">${last ? (S.einzeln ? 'Kapitel abschließen' : 'Zum Endstand') : 'Nächster Tag'}</button></div></div>`;
   }
+  /* ---------- Las Vegas: Der Tipp, Die Aufsicht, Die Versicherung (Hypothesentest) ----------
+     testplan (Lage, Diagramm beider Verteilungen, Regel, Rechner), testsim (Probelauf Rad für Rad, dann die Nacht), testreport (Abrechnung). */
+  const bruch = (a, b) => { const g = (x, y) => y ? g(y, x % y) : x, t = g(a, b); return `\\frac{${a / t}}{${b / t}}`; };
+  const bruchText = (a, b) => { const g = (x, y) => y ? g(y, x % y) : x, t = g(a, b); return `${a / t}/${b / t}`; };
+  function testwahl() { const w = S.w, d = S.days[S.day]; return { k: w.k, seite: d.type === 'niveau' ? w.seite : 'r', n: w.tn, al: parseP(w.al), be: parseP(w.be) }; }
+  function testFertig() { return S.days[S.day].type !== 'niveau' || S.w.seite != null; }
+  const bereichText = r => r.seite === 'l' ? `{0, …, ${r.k}}` : r.k > r.n ? '{ } (nie)' : `{${r.k}, …, ${r.n}}`;
+  const bereichTex = r => r.seite === 'l' ? `\\{0,\\ldots,${r.k}\\}` : `\\{${r.k},\\ldots,${r.n}\\}`;
+  /* Beide Verteilungen der Trefferzahl mit der Grenze der Regel: oben ehrliches Rad (H0), unten manipuliertes. Gefärbt sind die Fehler:
+     oben der Ablehnungsbereich (Fehler 1. Art), unten der Annahmebereich (Fehler 2. Art). Ohne Zahlenwerte an den Balken.
+     o: { d, r, chips: [{ nr, x, faul, stop }], lauf: { nr, x } oder null, auf: 0 bis 1 (Aufdecken: manipulierte Räder wandern nach unten) } */
+  function maleTest(c, o) {
+    const dpr = devicePixelRatio || 1; if (c.width !== Math.round(c.clientWidth * dpr)) { c.width = Math.round(c.clientWidth * dpr); c.height = Math.round(c.clientHeight * dpr); }
+    const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = c.clientWidth, H = c.clientHeight, d = o.d, r = o.r, n = r.n, p0 = pHit(d), p1 = p1Of(d), P0 = binomPmf(n, p0), P1 = binomPmf(n, p1);
+    const lo = Math.max(0, Math.floor(n * p0 - 4 * Math.sqrt(n * p0 * (1 - p0)))), hi = Math.min(n, Math.ceil(n * p1 + 4 * Math.sqrt(n * p1 * (1 - p1))));
+    const L = 14, R = 14, T = 40, B = 24, gap = 52, hh = (H - T - B - gap) / 2, bw = (W - L - R) / (hi - lo + 1);
+    let top = 0; for (let k = lo; k <= hi; k++) top = Math.max(top, P0[k], P1[k]);
+    const X = k => L + (Math.max(lo, Math.min(hi, k)) - lo + .5) * bw, base = [T + hh, T + hh + gap + hh], hoehe = v => v / top * (hh - 6);
+    x.clearRect(0, 0, W, H);
+    [P0, P1].forEach((P, z) => {
+      for (let k = lo; k <= hi; k++) {
+        const fehler = z === 0 ? stillgelegt(r, k) : !stillgelegt(r, k);
+        x.fillStyle = fehler ? hexa(z ? F.licht : F.akzent, .9) : hexa(F.dim, .38);
+        x.fillRect(X(k) - bw / 2 + 1, base[z] - hoehe(P[k]), Math.max(1, bw - 2), hoehe(P[k]));
+      }
+      x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 1; x.beginPath(); x.moveTo(L, base[z] + .5); x.lineTo(W - R, base[z] + .5); x.stroke();
+      x.font = '10px system-ui'; x.fillStyle = F.dim; x.textAlign = 'center';
+      const st = niceStep((hi - lo) / 9); for (let k = Math.ceil(lo / st) * st; k <= hi; k += st) x.fillText(k, X(k), base[z] + 13);
+      x.font = '600 12px system-ui'; x.textAlign = 'left'; x.fillStyle = F.text;
+      x.fillText(z ? `Rad manipuliert: p = ${bruchText(d.hit1, FELDER)}` : `Rad ehrlich: p = ${bruchText(d.hit, FELDER)}`, L, base[z] - hh - 6 + (z ? 0 : -14));
+      x.font = '11px system-ui'; x.textAlign = 'right'; x.fillStyle = z ? F.licht : F.akzent;
+      x.fillText(z ? '■ manipuliertes Rad läuft weiter: Fehler 2. Art' : '■ ehrliches Rad wird stillgelegt: Fehler 1. Art', W - R, base[z] - hh - 6 + (z ? 0 : -14));
+    });
+    /* Grenze der Regel durch beide Diagramme */
+    const gk = r.seite === 'l' ? r.k + .5 : r.k - .5;
+    if (gk > lo - .6 && gk < hi + .6) {
+      const gx = L + (gk - lo + .5) * bw, links = r.seite === 'l';
+      x.strokeStyle = F.text; x.lineWidth = 1.5; x.setLineDash([5, 4]); x.beginPath(); x.moveTo(gx, T - 12); x.lineTo(gx, base[1]); x.stroke(); x.setLineDash([]);
+      x.font = '700 12px system-ui'; x.fillStyle = F.text; x.textAlign = links ? 'right' : 'left';
+      x.fillText(links ? `← stilllegen bis ${r.k}` : `stilllegen ab ${r.k} →`, gx + (links ? -6 : 6), T - 4);
+    }
+    /* Räder als Marken: gestapelt über ihrer Trefferzahl; beim Aufdecken wandern die manipulierten ins untere Diagramm */
+    const rad = Math.max(6, Math.min(9, bw * .62)), stapel = [{}, {}], auf = o.auf || 0;
+    const marke = (cx, cy, nr, col, ring) => {
+      x.fillStyle = col; x.beginPath(); x.arc(cx, cy, rad, 0, 7); x.fill();
+      if (ring) { x.strokeStyle = ring; x.lineWidth = 2; x.stroke(); }
+      x.fillStyle = '#0b0712'; x.font = `800 ${rad < 8 ? 9 : 10}px system-ui`; x.textAlign = 'center'; x.fillText(nr, cx, cy + 3.5);
+    };
+    for (const ch of o.chips || []) {
+      const k = Math.max(lo, Math.min(hi, ch.x)), i0 = stapel[0][k] = (stapel[0][k] || 0) + 1, y0 = base[0] - rad - 2 - (i0 - 1) * (2 * rad + 2);
+      let cy = y0;
+      if (ch.faul && auf > 0) { const i1 = stapel[1][k] = (stapel[1][k] || 0) + 1, y1 = base[1] - rad - 2 - (i1 - 1) * (2 * rad + 2), a = 1 - Math.pow(1 - auf, 3); cy = y0 + (y1 - y0) * a; }
+      const richtig = ch.faul === ch.stop;
+      marke(X(ch.x), cy, ch.nr, auf > 0 ? (richtig ? F.gain : F.loss) : ch.stop ? hexa(F.text, .55) : F.text, ch.stop ? F.akzent : null);
+    }
+    if (o.lauf) {
+      const cx = X(o.lauf.x);
+      x.strokeStyle = hexa(F.kuehl, .55); x.lineWidth = 2; x.beginPath(); x.moveTo(cx, T + 4); x.lineTo(cx, base[0]); x.stroke();
+      x.shadowColor = F.kuehl; x.shadowBlur = 12; marke(cx, T + 4, o.lauf.nr, F.kuehl, null); x.shadowBlur = 0;
+    }
+  }
+  function testplan() {
+    const d = S.days[S.day], t = d.type, w = S.w, wa = testwahl(), r = regelOf(d, wa), ehrlich = d.raeder - d.faul;
+    const zeilen = [['Glücksräder im Saal', d.raeder], ['davon laut Tipp manipuliert', d.faul],
+      ['Hauptgewinn an einem ehrlichen Rad', `$p=${bruch(d.hit, FELDER)}$`], ['Hauptgewinn an einem manipulierten Rad', `$p=${bruch(d.hit1, FELDER)}$`],
+      t === 'umfang' ? null : ['Probedrehs je Rad', d.n],
+      ['Ehrliches Rad läuft durch die Nacht', '+' + eur(d.ertrag)], ['Manipuliertes Rad läuft durch die Nacht', '−' + eur(d.schaden)], ['Stillgelegtes Rad', eur(0)],
+      t === 'niveau' ? ['Signifikanzniveau der Aufsicht', pct0(d.level)] : null, t === 'niveau' ? ['Strafe, wenn deine Regel es überschreitet', eur(d.fine)] : null,
+      t === 'umfang' ? ['Signifikanzniveau der Aufsicht', pct0(d.level)] : null, t === 'umfang' ? ['Fehler 2. Art laut Versicherung höchstens', pct0(d.betaMax)] : null,
+      t === 'umfang' ? [`Je ${d.nStep} Probedrehs an allen Rädern`, eur(d.cost)] : null].filter(Boolean);
+    const h0 = `$H_0\\colon p\\le${bruch(d.hit, FELDER)}$ (Rad ehrlich) gegen $H_1\\colon p>${bruch(d.hit, FELDER)}$ (Rad manipuliert)`;
+    const regel = {
+      regel: () => `Du testest jedes Rad für sich: ${h0}. $X$ ist die Zahl der Hauptgewinne im Probelauf; ab $k$ Hauptgewinnen legst du das Rad für die Nacht still. Ein niedriges $k$ trifft oft ehrliche Räder (Fehler 1. Art), ein hohes lässt manipulierte laufen (Fehler 2. Art). Beides kostet. Für genau die Regel mit dem größten erwarteten Ertrag der Nacht zahlt das Casino ${eur(d.bonus)} Prämie; für jede richtig angegebene Fehlerwahrscheinlichkeit deiner Regel gibt es ${eur(BONUS_EX)}.`,
+      niveau: () => `Die Aufsicht verlangt: Ein ehrliches Rad darf mit höchstens ${pct0(d.level)} Wahrscheinlichkeit stillgelegt werden. Überschreitet deine Regel dieses Signifikanzniveau, kostet das ${eur(d.fine)} Strafe. Innerhalb der Vorgabe willst du so viele manipulierte Räder erwischen wie möglich, denn die sind heute teuer. Du legst fest, was der Test nachweisen soll, und die Grenze $k$. Für genau den größten Ablehnungsbereich, den das Signifikanzniveau zulässt, zahlt das Casino ${eur(d.bonus)} Prämie.`,
+      umfang: () => `Die Aufsicht setzt zu jedem Stichprobenumfang $n$ die Regel fest: Stillgelegt wird ab dem kleinsten $k$ mit $P(X\\ge k)\\le ${tex(d.level)}$ (gerechnet mit $p_0=${bruch(d.hit, FELDER)}$). Die Versicherung trägt den Schaden nur, wenn der Test ein manipuliertes Rad mit höchstens ${pct0(d.betaMax)} Wahrscheinlichkeit weiterlaufen lässt; sonst zahlst du selbst. Für genau den kleinsten Stichprobenumfang, der die Bedingung erfüllt, gibt es ${eur(d.bonus)} Prämie. Vorsicht: Mit $n$ springt auch die Grenze $k$, mehr Drehs helfen deshalb nicht in jedem Schritt.`,
+    }[t]();
+    const eingabe = {
+      regel: () => `<div class="row"><span>Rad stilllegen ab</span>${stepper('wk', w.k + ' Hauptgewinnen')}</div>
+        <div class="small dim center">Ablehnungsbereich ${bereichText(r)}</div>
+        <table><tr><td>Fehler 1. Art: Wahrscheinlichkeit $\\alpha$ deiner Regel</td><td class="feld"><input type="text" id="tal" value="${esc(w.al)}" placeholder="0,0000" inputmode="decimal"></td><td class="n gain">+${BONUS_EX}\u00a0€</td></tr>
+        <tr><td>Fehler 2. Art: Wahrscheinlichkeit $\\beta$ deiner Regel</td><td class="feld"><input type="text" id="tbe" value="${esc(w.be)}" placeholder="0,0000" inputmode="decimal"></td><td class="n gain">+${BONUS_SD}\u00a0€</td></tr></table>
+        <p class="dim small" style="margin:0">Auf vier Nachkommastellen, freiwillig. Ein Versuch.</p>`,
+      niveau: () => `<div class="row" style="flex-wrap:wrap;justify-content:center">${[['r', `Nachweisen: $p>${bruch(d.hit, FELDER)}$ · stilllegen bei mindestens $k$`], ['l', `Nachweisen: $p<${bruch(d.hit, FELDER)}$ · stilllegen bei höchstens $k$`]].map(([v, txt]) => `<button class="btn ghost ${w.seite === v ? 'on' : ''}" data-act="wseite" data-v="${v}" style="font:600 13px/1.3 system-ui;letter-spacing:0;text-transform:none">${txt}</button>`).join('')}</div>
+        <div class="row"><span>Grenze $k$</span>${stepper('wk', w.k)}</div>
+        <div class="small dim center">${w.seite ? 'Ablehnungsbereich ' + bereichText(r) : 'Wähl zuerst, was der Test nachweisen soll.'}</div>`,
+      umfang: () => `<div class="row"><span>Probedrehs je Rad</span>${stepper('wtn', w.tn)}</div>
+        <div class="small dim center">Kosten ${eur(testKosten(d, wa))} · Regel der Aufsicht dazu: stilllegen ab ${r.k} Hauptgewinnen, Ablehnungsbereich ${bereichText(r)}</div>`,
+    }[t]();
+    app.innerHTML = topbar() + `<div class="grid2">
+      <div class="stack"><div class="panel"><h2>${d.title}</h2><p style="margin-top:8px">${d.text}</p>
+        <table>${zeilen.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('')}</table>
+        <p class="note small" style="margin:10px 0 0">${regel}</p></div></div>
+      <div class="stack"><div class="panel stack"><div class="row"><h3>Trefferzahl im Probelauf: zwei mögliche Verteilungen</h3></div>
+          <canvas id="tv" style="height:300px"></canvas>
+          <p class="dim small" style="margin:0">Je Rad weißt du nicht, welche der beiden Verteilungen gilt. Die Grenze teilt die Trefferzahlen in Annahme- und Ablehnungsbereich; die gefärbten Balken sind die beiden möglichen Fehler.</p>
+          ${eingabe}
+          <div class="row"><span class="sp"></span><button class="btn" data-act="testgo" ${testFertig() ? '' : 'disabled'}>Probelauf starten</button></div></div>
+        ${rechner(false)}</div></div>`;
+    binomOut();
+    maleTest(document.getElementById('tv'), { d, r: t === 'niveau' && !w.seite ? { n: d.n, k: d.n + 1, seite: 'r' } : r });
+  }
+  function testsim() {
+    const d = S.days[S.day], w = testwahl(), res = simulateShow(d, w), r = res.regel, felder = showFields(d);
+    S.result = { res, w };
+    const hitIdx = felder.map((f, i) => f.cat === 3 ? i : -1).filter(i => i >= 0), other = felder.map((f, i) => f.cat !== 3 ? i : -1).filter(i => i >= 0);
+    app.innerHTML = topbar(tempo(1)) + `<div class="grid2" style="grid-template-columns:.8fr 1.2fr">
+      <div class="panel wheelwrap"><h3 id="sn">Probelauf</h3>${wheelSvg(felder, 200, 'w0', f => f.cat === 3 ? '★' : '')}
+        <div class="tiles">${res.raeder.map((_, j) => `<div class="tile" id="rt${j}"><b>Rad ${j + 1}</b><span>wartet</span></div>`).join('')}</div>
+        <div class="big" id="smsg" style="font-size:19px;white-space:normal;text-align:center;min-height:46px">&nbsp;</div></div>
+      <div class="panel stack"><div class="row"><h3>Wo landet die Trefferzahl?</h3><span class="sp"></span><span class="dim small">Regel: stilllegen bei ${r.seite === 'l' ? 'höchstens' : 'mindestens'} ${r.k} von ${r.n}</span></div>
+        <canvas id="tv" style="height:430px"></canvas>
+        <div class="row"><span class="dim small">Jede Marke ist ein Rad, sie steht über seiner Trefferzahl. Rand: stillgelegt.</span><span class="sp"></span><button class="btn" data-act="to-showreport">Zur Abrechnung</button></div></div></div>`;
+    const cv = document.getElementById('tv'), chips = [], jeRad = 1.5, pause = .7, auf = 1.3, ende = d.raeder * jeRad + pause + auf;
+    let fertig = 0, letzt = -1, turn = 0, gesagt = false;
+    anim = { speed: FAST || 1, t: 0, last: performance.now(), raf: 0 };
+    const kachel = (j, cls, text) => { const el = document.getElementById('rt' + j); if (!el) return; el.className = 'tile ' + cls; el.lastElementChild.innerHTML = text; };
+    function frame(now) {
+      anim.t = Math.min(ende, anim.t + Math.max(0, Math.min(.05, (now - anim.last) / 1000)) * anim.speed); anim.last = now;
+      const t = anim.t, j = Math.min(d.raeder, Math.floor(t / jeRad));
+      while (fertig < j) { const q = res.raeder[fertig]; chips.push({ nr: fertig + 1, x: q.x, faul: q.faul, stop: q.stop });
+        kachel(fertig, q.stop ? 'zu' : '', `${q.x} Treffer<br>${q.stop ? '<b style="color:var(--akzent)">stillgelegt</b>' : 'läuft'}`); fertig++; }
+      let lauf = null;
+      if (j < d.raeder) {
+        const q = res.raeder[j], drehs = Math.min(r.n, Math.floor((t - j * jeRad) / (jeRad * .92) * r.n)), xk = q.hitsAt.filter(i => i < drehs).length;
+        lauf = { nr: j + 1, x: xk };
+        if (drehs !== letzt) {
+          const treffer = q.hitsAt.includes(drehs - 1), pool = treffer ? hitIdx : other;
+          if (!FAST) spinTo('w0', pool[Math.floor(Math.random() * pool.length)], ++turn, .06);
+          letzt = drehs; kachel(j, 'dran', `Dreh ${drehs}<br>${xk} Treffer`);
+          document.getElementById('sn').textContent = `Rad ${j + 1} · Dreh ${drehs} von ${r.n}`;
+        }
+      }
+      const a = Math.max(0, Math.min(1, (t - d.raeder * jeRad - pause) / auf));
+      if (j >= d.raeder && !gesagt && a > 0) {
+        gesagt = true; document.getElementById('sn').textContent = 'Die Nacht deckt auf';
+        const z = { ok: 0, f1: 0, weg: 0, f2: 0 };
+        res.raeder.forEach((q, i) => { z[q.faul ? (q.stop ? 'weg' : 'f2') : (q.stop ? 'f1' : 'ok')]++;
+          kachel(i, q.faul === q.stop ? 'gut' : 'fehler', `${q.x} Treffer<br>${q.faul ? 'manipuliert' : 'ehrlich'}<br>${q.faul ? (q.stop ? '<span class="gain">erwischt</span>' : '<span class="loss">Fehler 2. Art</span>') : (q.stop ? '<span class="loss">Fehler 1. Art</span>' : '<span class="gain">läuft</span>')}`); });
+        document.getElementById('smsg').innerHTML = z.f1 + z.f2 === 0 ? '<span class="gain">Alle zehn richtig entschieden.</span>'
+          : `<span class="loss">${[z.f1 ? `${z.f1} ehrliche${z.f1 > 1 ? ' Räder' : 's Rad'} zu Unrecht stillgelegt` : '', z.f2 ? `${z.f2} manipulierte${z.f2 > 1 ? ' Räder laufen' : 's Rad läuft'} weiter` : ''].filter(Boolean).join(' · ')}</span>`;
+      }
+      maleTest(cv, { d, r, chips, lauf, auf: a });
+      if (t < ende) anim.raf = requestAnimationFrame(frame);
+    }
+    anim.raf = requestAnimationFrame(frame);
+  }
+  function testreport() {
+    const d = S.days[S.day], t = d.type, p = S.players[0], r = S.result.show, { res, w } = S.result, z = r.ziel, rg = res.regel, f = fehlerOf(d, rg), last = S.day === S.days.length - 1;
+    const ehrlich = d.raeder - d.faul, T4 = v => tex(v, 4), b0 = bruch(d.hit, FELDER), b1 = bruch(d.hit1, FELDER), links = rg.seite === 'l', hinweis = [], lk = [];
+    const pill = (o, given) => given ? `<span class="pill ${o ? 'ok' : 'no'}">${o ? 'richtig' : 'falsch'}</span>` : '<span class="pill">nicht angegeben</span>';
+    const kalk = testKalk(d, w), vers = versichert(d, f);
+    let rechnung = `$X$: Anzahl der Hauptgewinne bei $n=${rg.n}$ Probedrehs. &nbsp; ${links ? `$H_0\\colon p\\ge${b0}$, $H_1\\colon p<${b0}$` : `$H_0\\colon p\\le${b0}$ (Rad ehrlich), $H_1\\colon p>${b0}$ (Rad manipuliert)`}<br>
+      ${t === 'umfang' ? 'Regel der Aufsicht' : 'Deine Regel'}: $\\overline{A}=${bereichTex(rg)}$, also $H_0$ verwerfen (Rad stilllegen) bei ${links ? 'höchstens' : 'mindestens'} ${rg.k} Hauptgewinnen.<br>
+      Fehler 1. Art, gerechnet mit $p_0=${b0}$: &nbsp; $\\alpha=P(X${links ? '\\le' : '\\ge'}${rg.k})=${T4(f.alpha)}$${t === 'regel' ? ' &nbsp; ' + pill(kalk.al, w.al != null) : ''}<br>
+      Fehler 2. Art, gerechnet mit $p_1=${b1}$: &nbsp; $\\beta=P(X${links ? '\\ge' + (rg.k + 1) : '\\le' + (rg.k - 1)})=${T4(f.beta)}$${t === 'regel' ? ' &nbsp; ' + pill(kalk.be, w.be != null) : ''}<br>
+      Erwarteter Ertrag der Nacht: $${ehrlich}\\cdot(1-${T4(f.alpha)})\\cdot${d.ertrag}${vers ? '' : `-${d.faul}\\cdot${T4(f.beta)}\\cdot${d.schaden}`}${testStrafe(d, f) ? '-' + d.fine : ''}${t === 'umfang' ? '-' + tex(testKosten(d, w)) : ''}=${tex(testGrund(d, w))}$\u00a0€`;
+    /* Tabelle rund um Wahl und Ziel */
+    const zeile = (wx, mein, ziel, zielText) => { const rx = regelOf(d, wx), fx = fehlerOf(d, rx);
+      return `<tr><td>${t === 'umfang' ? `$n=${rx.n}$, ab ${rx.k}` : `ab ${rx.k}`}${mein ? ' <span class="pill">deine Wahl</span>' : ''}${ziel ? ` <span class="pill ok">${zielText}</span>` : ''}</td><td class="n">${num(fx.alpha, 4)}</td><td class="n">${num(fx.beta, 4)}</td><td class="n">${sgn(testGrund(d, wx))}</td></tr>`; };
+    const zielText = t === 'regel' ? 'größter Ertrag' : t === 'niveau' ? 'größter Bereich mit α ≤ ' + pct0(d.level) : 'kleinstes n mit β ≤ ' + pct0(d.betaMax);
+    let rows = '';
+    if (t === 'umfang') { const a = Math.max(d.nMin, Math.min(w.n, z.n) - 2 * d.nStep), b = Math.min(d.nMax, Math.max(w.n, z.n) + 2 * d.nStep); for (let n = a; n <= b; n += d.nStep) rows += zeile({ n }, n === w.n, n === z.n, zielText); }
+    else { const mk = links ? z.k : w.k, a = Math.max(0, Math.min(mk, z.k) - 2), b = Math.min(d.n, Math.max(mk, z.k) + 2); for (let k = a; k <= b; k++) rows += zeile({ k, seite: 'r' }, !links && k === w.k, k === z.k, zielText); }
+    const tabelle = `<table><tr><th>Regel: stilllegen</th><th class="n"><span style="text-transform:none">α</span> (Fehler 1. Art)</th><th class="n"><span style="text-transform:none">β</span> (Fehler 2. Art)</th><th class="n">erwarteter Ertrag</th></tr>${rows}</table>`;
+    if (t === 'regel') {
+      if (w.k !== z.k) hinweis.push(`${w.k > z.k ? 'Deine Grenze war zu vorsichtig gegenüber den Croupiers: Mit $\\beta=' + T4(f.beta) + '$ laufen manipulierte Räder zu oft weiter, und jedes kostet ' + eur(d.schaden) : 'Deine Grenze war zu streng: Mit $\\alpha=' + T4(f.alpha) + '$ legst du zu oft ehrliche Räder still, und jedes kostet ' + eur(d.ertrag) + ' Einnahmen'}. Am meisten bleibt bei „ab ${z.k}“. Die Tabelle zeigt, wie $\\alpha$ fällt und $\\beta$ steigt, wenn die Grenze nach rechts rückt.`);
+      if ((w.al != null && !kalk.al) || (w.be != null && !kalk.be)) hinweis.push(w.al != null && w.be != null && Math.abs(w.al - f.beta) <= 0.00051 && Math.abs(w.be - f.alpha) <= 0.00051 ? 'Du hast die beiden Fehler vertauscht: Der Fehler 1. Art ist das Stilllegen eines ehrlichen Rads (Ablehnungsbereich, gerechnet mit $p_0$), der Fehler 2. Art das Weiterlaufen eines manipulierten (Annahmebereich, gerechnet mit $p_1$).'
+        : 'Mindestens eine Fehlerwahrscheinlichkeit stimmt nicht: Fehler 1. Art ist die Wahrscheinlichkeit des Ablehnungsbereichs mit $p_0$, Fehler 2. Art die des Annahmebereichs mit $p_1$.');
+      if (hinweis.length) lk.push(d.checks.zug[0]);
+    } else if (t === 'niveau') {
+      if (links) hinweis.push(`Nachgewiesen werden soll, dass ein Rad zu oft trifft; das gehört in die Gegenhypothese: $H_1\\colon p>${b0}$. Der Ablehnungsbereich liegt dann am oberen Ende. Deine Regel legt Räder mit auffällig wenigen Hauptgewinnen still und lässt die manipulierten fast sicher laufen.`);
+      else if (w.k < z.k) hinweis.push(`Deine Regel überschreitet das Signifikanzniveau: $P(X\\ge${w.k})=${T4(f.alpha)}>${tex(d.level)}$. Gesucht ist das kleinste $k$ mit $P(X\\ge k)\\le${tex(d.level)}$, gerechnet mit $p_0$: Das ist $k=${z.k}$.`);
+      else if (w.k > z.k) hinweis.push(`Deine Regel hält das Signifikanzniveau ein, verschenkt aber Ablehnungsbereich: Schon ab ${z.k} gilt $P(X\\ge${z.k})=${T4(fehlerOf(d, regelOf(d, z)).alpha)}\\le${tex(d.level)}$. Je größer der Ablehnungsbereich, desto kleiner der Fehler 2. Art.`);
+      if (hinweis.length) lk.push(d.checks.zug[0]);
+    } else if (w.n !== z.n) {
+      hinweis.push(`${vers ? 'Die Versicherung zahlt, aber du hast mehr Probedrehs gekauft als nötig' : 'Die Versicherung zahlt nicht: Mit $\\beta=' + T4(f.beta) + '$ lässt dein Test ein manipuliertes Rad zu oft durch'}. Der kleinste Stichprobenumfang mit $\\beta\\le${tex(d.betaMax)}$ ist $n=${z.n}$. Finden lässt er sich nur durch Probieren: zu jedem $n$ die Grenze der Aufsicht nehmen und $P(X\\le k-1)$ mit $p_1$ berechnen.`);
+      lk.push(d.checks.zug[0]);
+    }
+    const Z = r.zahl, rd = (n, art) => n === 1 ? `1 ${art}s Rad` : `${n} ${art} Räder`, posten = [
+      [`${rd(Z.ok, 'ehrliche')} ${Z.ok === 1 ? 'lief' : 'liefen'} durch die Nacht`, r.gage],
+      [`${rd(Z.f1, 'ehrliche')} zu Unrecht stillgelegt (Fehler 1. Art)`, Z.f1 ? `<span class="loss">${eur(Z.f1 * d.ertrag)} entgangen</span>` : '–'],
+      [`${rd(Z.weg, 'manipulierte')} erwischt und stillgelegt`, '–'],
+      [`${rd(Z.f2, 'manipulierte')} ${Z.f2 === 1 ? 'lief' : 'liefen'} weiter (Fehler 2. Art)`, Z.f2 ? (r.versichert ? 'zahlt die Versicherung' : -r.schaden) : '–'],
+      t === 'umfang' ? [`${rg.n} Probedrehs je Rad`, -r.kosten] : null,
+      t === 'umfang' ? [`Versicherung: $\\beta=${T4(f.beta)}$, verlangt höchstens $${tex(d.betaMax)}$`, r.versichert ? 'Schutz besteht' : '<span class="loss">kein Schutz</span>'] : null,
+      t === 'niveau' ? [`Kontrolle der Aufsicht: $\\alpha=${T4(f.alpha)}$, erlaubt höchstens $${tex(d.level)}$`, r.strafe ? -r.strafe : 'eingehalten'] : null,
+      t === 'regel' ? ['Prämie für $\\alpha$ und $\\beta$', r.kalk] : null,
+      [`Prämie des Casinos (genau ${t === 'umfang' ? '$n=' + z.n + '$' : '„ab ' + z.k + '“'})`, r.bonus]].filter(Boolean);
+    const lernen = hinweis.length ? `<div class="note small">${hinweis.join('<br>')}<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${[...new Set(lk)].map(lernLink).join('')}</div></div>` : '';
+    app.innerHTML = topbar() + `<div class="panel stack" style="max-width:860px;margin:0 auto"><div class="row"><h2>Abrechnung: ${d.title}</h2><span class="sp"></span><span class="big ${r.delta >= 0 ? 'gain' : 'loss'}" data-zaehl="${r.delta}">${sgn(r.delta)}</span></div>
+      <div class="formula small">${rechnung}</div>
+      ${tabelle}
+      ${lernen}
+      <table>${posten.map(([a, v]) => `<tr><td>${a}</td><td class="n">${typeof v === 'number' ? (v < 0 ? `<span class="loss">${sgn(v)}</span>` : sgn(v)) : v}</td></tr>`).join('')}
+        <tr class="summe"><td>Kasse ${eur(r.before)} → </td><td class="n">${eur(p.kasse)}</td></tr></table>
+      <p class="note small">Mit der besten Wahl wären im Mittel ${sgn(r.best.wert)} möglich gewesen; deine Wahl bringt im Mittel ${sgn(r.wert)}. Was die Nacht tatsächlich bringt, hängt am Zufall: Auch die beste Regel irrt sich manchmal.</p>
+      <div class="row"><span class="sp"></span><button class="btn" data-act="next">${last ? (S.einzeln ? 'Kapitel abschließen' : 'Zum Endstand') : 'Nächster Tag'}</button></div></div>`;
+  }
   function final() {
     let body, feier;
     if (S.mode === 'duel') {
@@ -1216,6 +1590,8 @@ if (typeof document !== 'undefined') (function () {
   app.addEventListener('input', e => {
     const id = e.target.id, p = S && S.players[S.cur];
     if (id === 'cex') p.calc.ex = e.target.value; else if (id === 'csd') p.calc.sd = e.target.value;
+    else if (/^cp[012]$/.test(id)) p.calc.p[+id[2]] = e.target.value;
+    else if (id === 'tal' || id === 'tbe') S.w[id.slice(1)] = e.target.value;
     else if (['bn', 'bp', 'bk', 'ba'].includes(id)) { S[id] = e.target.value; binomOut(); }
     else if (id === 'zmu' || id === 'zsd') { S.w[id.slice(1)] = e.target.value; zeltIntervall(); }
   });
@@ -1235,13 +1611,17 @@ if (typeof document !== 'undefined') (function () {
     if (act === 'wc') { S.w.c = Math.max(0, Math.min(60, S.w.c + dir)); return render(); }
     if (act === 'wn') { S.w.n = Math.max(1, Math.min(S.days[S.day].nMax, S.w.n + dir)); return render(); }
     if (act === 'wette') { S.w.wette = b.dataset.v === '1'; return render(); }
+    if (act === 'wk') { S.w.k = Math.max(0, Math.min(S.days[S.day].n, S.w.k + dir)); return render(); }
+    if (act === 'wtn') { const d = S.days[S.day]; S.w.tn = Math.max(d.nMin, Math.min(d.nMax, S.w.tn + dir * d.nStep)); return render(); }
+    if (act === 'wseite') { S.w.seite = b.dataset.v; return render(); }
+    if (act === 'testgo') { if (!testFertig()) return; S.phase = 'testsim'; return render(); }
     if (act === 'showgo') { if (!planFertig()) return; S.phase = 'showsim'; return render(); }
-    if (act === 'to-showreport') { settleShow(); S.phase = 'showreport'; return render(); }
+    if (act === 'to-showreport') { settleShow(); S.phase = TEST.includes(S.days[S.day].type) ? 'testreport' : 'showreport'; return render(); }
     if (act === 'to-report') { settle(); S.phase = 'report'; return render(); }
     if (act === 'next') { if (S.day === S.days.length - 1) { S.phase = 'final'; return render(); } S.day++; return beginDay(); }
     if (act === 'redo') {
       const p = S.players[0], r = S.result.rows[0];
-      p.kasse = r.before; p.total -= r.delta; p.best -= r.bestAdd; p.calc = { ex: '', sd: '' };
+      p.kasse = r.before; p.total -= r.delta; p.best -= r.bestAdd; p.calc = { ex: '', sd: '', p: ['', '', ''] };
       S.wdh = { day: S.day, ex: r.s.EX }; S.phase = 'design'; return render();
     }
     if (act === 'open') {
@@ -1249,21 +1629,42 @@ if (typeof document !== 'undefined') (function () {
       if (S.mode === 'duel' && S.cur === 0) { S.cur = 1; S.phase = 'handover'; } else S.phase = 'sim';
       return render();
     }
-    const ds = S.players[S.cur].design;
-    if (act === 'e') ds.e = Math.max(0.5, Math.min(5.5, ds.e + dir * 0.5));
+    const ds = S.players[S.cur].design, fest = S.days[S.day].fest;
+    if (act === 'dt') ds.t = Math.max(1, Math.min(6, ds.t + dir));
+    else if (act === 'da1') ds.a1 = Math.max(0, Math.min(60, ds.a1 + dir * 0.5));
+    else if (act === 'da2') ds.a2 = Math.max(0.5, Math.min(60, ds.a2 + dir * 0.5));
+    else if (fest && act !== 'n0' && act !== 'n2') return;
+    else if (act === 'e') ds.e = Math.max(0.5, Math.min(5.5, ds.e + dir * 0.5));
     else if (act[0] === 'n') { const c = ds.cats[+act[1]], rest = FELDER - ds.cats.reduce((a, x) => a + x.n, 0); c.n = Math.max(0, Math.min(c.n + rest, c.n + dir)); }
     else if (act[0] === 'a') { const c = ds.cats[+act[1]]; c.a = Math.max(0.5, Math.min(60, c.a + dir * 0.5)); }
     else return;
     render();
   });
 
-  /* Sprungmarken zum Prüfen: #kapitel=1 bis 3 (Schulfest, ein Kapitel einzeln), #oktoberfest/kapitel=1 bis 4 (mit /sim oder /report:
-     gleich mit der richtigen Wahl, mit ?falsch knapp daneben), #design, #sim, #report, #show, #showsim, #showreport, #duel (mit ?r: Abrechnung), #final.
+  /* Sprungmarken zum Prüfen: #kapitel=1 bis 5 (Schulfest, ein Kapitel einzeln), #oktoberfest/kapitel=1 bis 4 und #vegas/kapitel=1 bis 3 (mit /sim oder /report:
+     gleich mit der richtigen Wahl, mit ?falsch knapp daneben), #vegas (Casino-Nächte am Stück), #design, #sim, #report, #show, #showsim, #showreport, #duel (mit ?r: Abrechnung), #final.
      Schalter davor: ?fast, ?ort=<schauplatz>, ?falsch, kombinierbar mit & */
   const h = location.hash.slice(1), kap = /^(?:(\w+)\/)?kapitel=(\d)(?:\/(sim|report))?$/.exec(h), FALSCH = /falsch/.test(Q);
   const stufeKap = kap && STUFEN.findIndex(st => st.key === (kap[1] || 'schulfest'));
   if (kap && stufeKap >= 0 && STUFEN[stufeKap].kapitel[kap[2] - 1]) {
     start('solo', ['Deine Bude'], stufeKap, kap[2] - 1);
+    if (kap[3] && S.phase === 'design' && (S.days[0].fest || S.days[0].doppel)) {
+      /* Sponsor und Doppeldreh mit dem besten Angebot; mit ?falsch knapp daneben */
+      const d = S.days[0], p = S.players[0];
+      if (d.fest) { p.design = FALSCH ? festDesign(d.fest, 5, 1) : festDesign(d.fest, 4, 2); p.calc.ex = FALSCH ? '0,75' : '0,50'; }
+      else { p.design = { e: 2, t: 4, a1: 2, a2: 5.5 }; p.calc.p = FALSCH ? ['0,6667', '0,2222', '0,1111'] : ['4/9', '4/9', '1/9']; p.calc.ex = FALSCH ? '0,94' : '0,50'; }
+      S.phase = 'sim'; render();
+      if (kap[3] === 'report') { settle(); S.phase = 'report'; render(); }
+    }
+    if (kap[3] && S.phase === 'testplan') {
+      /* richtige Wahl; mit ?falsch: Grenze eins daneben und Fehler vertauscht, Niveau überschritten, eine Stufe zu wenig Drehs */
+      const d = S.days[0], z = zielOf(d), f = FALSCH ? 1 : 0, T = x => num(x, 4);
+      if (d.type === 'regel') { const fx = fehlerOf(d, regelOf(d, { k: z.k + f })); Object.assign(S.w, { k: z.k + f, al: T(f ? fx.beta : fx.alpha), be: T(f ? fx.alpha : fx.beta) }); }
+      else if (d.type === 'niveau') Object.assign(S.w, { seite: 'r', k: z.k - f });
+      else S.w.tn = z.n - f * d.nStep;
+      S.phase = 'testsim'; render();
+      if (kap[3] === 'report') { settleShow(); S.phase = 'testreport'; render(); }
+    }
     if (kap[3] && S.phase === 'showplan') {
       const z = zielOf(S.days[0]), f = FALSCH ? 1 : 0;
       Object.assign(S.w, { b: (z.b ?? 10) - f, n: (z.n ?? 10) - f, c: (z.c ?? 5) - f, wette: z.wette == null ? null : f ? !z.wette : z.wette,
@@ -1274,7 +1675,7 @@ if (typeof document !== 'undefined') (function () {
   }
   else if (h) {
     const okt = ['show', 'showsim', 'showreport'].includes(h);
-    start(h === 'duel' ? 'duel' : 'solo', h === 'duel' ? ['Bude A', 'Bude B'] : ['Deine Bude'], okt ? 1 : 0);
+    start(h === 'duel' ? 'duel' : 'solo', h === 'duel' ? ['Bude A', 'Bude B'] : ['Deine Bude'], okt ? 1 : h === 'vegas' ? 2 : 0);
     if (h === 'duel') { S.players[1].design = { e: 1.5, cats: [{ n: 5, a: 1.5 }, { n: 1, a: 3 }, { n: 0, a: 5 }] }; S.players[0].calc.ex = '0,33'; S.phase = 'sim'; render(); if (/[?&]r(&|$)/.test(Q)) { settle(); S.phase = 'report'; render(); } }
     if (h === 'sim' || h === 'report') { S.players[0].design = { e: 1.5, cats: [{ n: 5, a: 1.5 }, { n: 1, a: 3 }, { n: 0, a: 5 }] }; S.players[0].calc.ex = FALSCH ? '0,88' : '0,63'; S.phase = 'sim'; render(); if (h === 'report') { settle(); S.phase = 'report'; render(); } }
     if (okt && h !== 'show') { S.w.b = 14; S.phase = 'showsim'; render(); if (h === 'showreport') { settleShow(); S.phase = 'showreport'; render(); } }
