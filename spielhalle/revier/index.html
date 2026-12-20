@@ -15,7 +15,10 @@
     --text: #e9edf7; --leise: #94a0bf;
     --du: #ffb020; --du-dunkel: #5a3c00; --geg: #e2459c; --geg-dunkel: #5a123c;
     --gut: #47d18c; --schlecht: #ff6b6b;
+    --akzent: var(--du); --akzent-dunkel: var(--du-dunkel); --akzent-bg: #2a2110; --akzent-hover: #3a2c10;
   }
+  /* Zu zweit: Knöpfe in der Farbe der Seite, die am Zug ist */
+  body[data-zug="2"] { --akzent: var(--geg); --akzent-dunkel: var(--geg-dunkel); --akzent-bg: #2d1024; --akzent-hover: #3d1530; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
@@ -124,13 +127,13 @@
   .antwort:disabled { opacity: 1; }
   .einsatz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
   .einsatz button {
-    padding: 9px 4px; border-radius: 10px; border: 2px solid var(--du-dunkel); background: #2a2110;
+    padding: 9px 4px; border-radius: 10px; border: 2px solid var(--akzent-dunkel); background: var(--akzent-bg);
     display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
-  .einsatz button:not(:disabled):hover { border-color: var(--du); background: #3a2c10; }
-  .einsatz b { color: var(--du); } .einsatz small { color: var(--leise); font-variant-numeric: tabular-nums; }
+  .einsatz button:not(:disabled):hover { border-color: var(--akzent); background: var(--akzent-hover); }
+  .einsatz b { color: var(--akzent); } .einsatz small { color: var(--leise); font-variant-numeric: tabular-nums; }
   .hinweis { color: var(--leise); font-size: .9rem; margin: 10px 0 0; }
-  .haupt { background: var(--du); color: #1a1200; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; }
+  .haupt { background: var(--akzent); color: #1a1200; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; }
   .haupt:hover { filter: brightness(1.1); }
   .neben { background: none; border: 1px solid var(--linie); border-radius: 10px; padding: 10px 14px; color: var(--leise); }
   .reihe { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
@@ -170,8 +173,8 @@
   .gross .p.du { color: var(--du); } .gross .p.geg { color: var(--geg); }
   .balken { height: 12px; border-radius: 6px; background: var(--du); min-width: 2px; }
   .balken.neg { background: var(--schlecht); }
-  #kurve text { fill: var(--leise); font-size: 12px; }
-  #kurve .achse { stroke: var(--linie); stroke-width: 1; }
+  .kurve text { fill: var(--leise); font-size: 12px; }
+  .kurve .achse { stroke: var(--linie); stroke-width: 1; }
   #test { white-space: pre-wrap; font: 13px/1.4 ui-monospace, Consolas, monospace; }
 </style>
 </head>
@@ -182,7 +185,7 @@
     <span class="marke">Revier</span>
     <span class="runde" id="hudRunde"></span>
     <div class="stand">
-      <span class="wert du"><small>Du</small><b id="hudDu">0</b><small id="hudDuR"></small></span>
+      <span class="wert du"><small id="hudDuName">Du</small><b id="hudDu">0</b><small id="hudDuR"></small></span>
       <span class="wert geg"><small id="hudName">Gegenseite</small><b id="hudGeg">0</b><small id="hudGegR"></small></span>
       <button class="knopf-klein" id="tonKnopf" title="Ton an/aus (M)">Ton an</button>
       <button class="knopf-klein" id="endeKnopf" title="Partie abbrechen, zum Startbild">Menü</button>
@@ -247,6 +250,7 @@ function zieheEinsatz(stufe) {
   for (let e = 0; e < stufe.mix.length; e++) if ((x -= stufe.mix[e]) < 0) return e;
   return stufe.mix.length - 1;
 }
+const ZWEI = STUFEN.length;     // Menüwahl „Zu zweit“: zwei Menschen an einem Gerät, abwechselnd
 const DU = 1, GEG = 2;
 
 function mische(a) {
@@ -461,7 +465,7 @@ function simulierePartie(checks, stufe, p, politik, klug) {
     const e = politik === 'best' ? besterEinsatz(p) : politik === 'zufall' ? Math.floor(Math.random() * 3) : politik;
     const treffer = Math.random() < p;
     wendeAn(S, DU, id, e, treffer);
-    zuege.push({ check: S.regionen[S.felder[id].region].check, einsatz: e, treffer });
+    zuege.push({ wer: DU, check: S.regionen[S.felder[id].region].check, einsatz: e, treffer });
     const ge = zieheEinsatz(stufe), gz = besteZiel(S, GEG, EINSATZ[ge].gewinn);
     if (gz >= 0) wendeAn(S, GEG, gz, ge, Math.random() < stufe.p);
   }
@@ -538,18 +542,21 @@ function klang(art) {
 /* ---------- Partie ---------- */
 function neuePartie() {
   const checks = ALLE;
-  const karte = baueKarte(checks);
+  const karte = baueKarte(checks), zwei = stufeIdx === ZWEI;
   G = {
-    ...karte, checks, stufe: STUFEN[stufeIdx],
+    ...karte, checks, zwei, stufe: zwei ? null : STUFEN[stufeIdx], amZug: DU,
     runde: 1, runden: rundenFuer(karte.felder.length - 2),
     phase: 'wahl', feld: -1, frage: null, antwort: -1,
     benutzt: new Set(), zuege: [], log: [], letzte: null,
   };
   $('menu').classList.remove('an'); $('finale').classList.remove('an');
-  $('hudName').textContent = G.stufe.name;
+  $('hudDuName').textContent = name(DU); $('hudName').textContent = name(GEG);
   baueKartenbild(); maleKarte(); malePanel();
-  zeigeFeld(G.felder.find(f => f.heim && f.besitzer === DU).id);
+  zeigeFeld(heimVon(DU));
 }
+/* Name einer Seite: gegen den Computer „Du“ und die Stufe, zu zweit die Farben. */
+function name(wer) { return G.zwei ? (wer === DU ? 'Gelb' : 'Pink') : wer === DU ? 'Du' : G.stufe.name; }
+const heimVon = wer => G.felder.find(f => f.heim && f.besitzer === wer).id;
 function checkVon(f) { return G.regionen[f.region].check; }
 function ort(c) { return new Set(G.checks.map(x => x.li)).size > 1 ? `${c.lb.titel} ${c.nr}` : `Check ${c.nr}`; }
 /* Was eine Niete gekostet hat, als Text: Stärke von Feldern und, was sie nicht decken, Punkte Abzug. */
@@ -563,7 +570,7 @@ function logge(t) { G.log.unshift(t); G.log.length = Math.min(G.log.length, 5); 
 
 function waehleFeld(id) {
   if (G.phase !== 'wahl' && G.phase !== 'feld') return;
-  if (!grenze(G, DU).includes(id)) return;
+  if (!grenze(G, G.amZug).includes(id)) return;
   G.feld = id; G.phase = 'feld'; klang('wahl');
   maleKarte(); malePanel();
 }
@@ -577,16 +584,16 @@ function holeFrage() {
 function waehleAntwort(i) { if (G.phase === 'frage') { G.antwort = i; malePanel(); } }
 function setzeEin(e) {
   if (G.phase !== 'frage' || G.antwort < 0) return;
-  const treffer = G.antwort === G.frage.richtig, f = G.felder[G.feld];
-  const erg = wendeAn(G, DU, G.feld, e, treffer);
-  G.zuege.push({ check: checkVon(f), einsatz: e, treffer });
+  const treffer = G.antwort === G.frage.richtig, f = G.felder[G.feld], wer = G.amZug;
+  const erg = wendeAn(G, wer, G.feld, e, treffer);
+  G.zuege.push({ wer, check: checkVon(f), einsatz: e, treffer });
   G.letzte = { treffer, einsatz: e, erg };
   const c = checkVon(f);
   if (treffer) {
-    logge(erg.art === 'erobert' ? `Du: ${EINSATZ[e].name} in ${ort(c)}` : `Du schwächst ein Feld in ${ort(c)}`);
+    logge(erg.art === 'erobert' ? `${name(wer)}: ${EINSATZ[e].name} in ${ort(c)}` : `${G.zwei ? name(wer) + ' schwächt' : 'Du schwächst'} ein Feld in ${ort(c)}`);
     klang('treffer');
   } else {
-    logge(`Du: Niete in ${ort(c)}` + kosten(erg, ', '));
+    logge(`${name(wer)}: Niete in ${ort(c)}` + kosten(erg, ', '));
     klang('niete');
   }
   G.phase = 'rueck';
@@ -596,7 +603,12 @@ function setzeEin(e) {
 function weiter() {
   if (G.phase !== 'rueck') return;
   clearTimeout(G.warte);
-  G.feld = -1; G.frage = null; G.phase = 'gegner'; G.gegner = null;
+  G.feld = -1; G.frage = null;
+  if (G.zwei) {                                            // zu zweit: Gelb, dann Pink, dann nächste Runde
+    if (G.amZug === DU) { G.amZug = GEG; G.phase = 'wahl'; maleKarte(); malePanel(); return zeigeFeld(heimVon(GEG)); }
+    G.amZug = DU; return nachGegner();
+  }
+  G.phase = 'gegner'; G.gegner = null;
   const e = zieheEinsatz(G.stufe), ziel = besteZiel(G, GEG, EINSATZ[e].gewinn);
   if (ziel < 0) return nachGegner();
   G.gegner = { ziel, e };
@@ -619,13 +631,16 @@ function nachGegner() {
   if (G.runde >= G.runden) return beende();
   G.runde++; G.phase = 'wahl';
   maleKarte(); malePanel();
+  if (G.zwei) zeigeFeld(heimVon(DU));
 }
 function beende() {
   G.phase = 'finale';
   const du = punkte(G, DU), geg = punkte(G, GEG);
-  const alt = merk.best[G.stufe.name];
-  G.rekord = alt === undefined || du > alt;
-  if (G.rekord) { merk.best[G.stufe.name] = du; sichere(); }
+  if (!G.zwei) {
+    const alt = merk.best[G.stufe.name];
+    G.rekord = alt === undefined || du > alt;
+    if (G.rekord) { merk.best[G.stufe.name] = du; sichere(); }
+  }
   klang('ende');
   maleKarte(); malePanel(); zeigeFinale(du, geg);
 }
@@ -697,10 +712,10 @@ function baueKartenbild() {
   }
 }
 function maleKarte(bewegt, effekt) {
-  const offen = G.phase === 'wahl' || G.phase === 'feld' ? new Set(grenze(G, DU)) : new Set();
+  const am = G.amZug, offen = G.phase === 'wahl' || G.phase === 'feld' ? new Set(grenze(G, am)) : new Set();
   for (const f of G.felder) {
     const li = f.heim ? 0 : checkVon(f).li % 4;
-    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? (G.nb[f.id].some(j => j >= 0 && G.felder[j].besitzer === DU) ? ' grenze' : ' grenze fern') : '')
+    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? (G.nb[f.id].some(j => j >= 0 && G.felder[j].besitzer === am) ? ' grenze' : ' grenze fern') : '')
       + (f.id === G.feld ? ' wahl' : '') + (G.gegner && G.gegner.ziel === f.id ? ' ziel' : '')
       + (bewegt && bewegt.includes(f.id) ? ' ' + effekt : ''));
   }
@@ -743,21 +758,21 @@ function malePanel() {
   const p = $('panel');
   let h = '';
   if (G.phase === 'wahl') {
-    h = `<div class="karte-box"><div class="ober">Dein Zug</div><h2>Wähle ein Feld</h2>
+    h = `<div class="karte-box"><div class="ober">${G.zwei ? 'Zug von ' + name(G.amZug) : 'Dein Zug'}</div><h2>${G.zwei ? name(G.amZug) + ', wähle ein Feld' : 'Wähle ein Feld'}</h2>
       <p class="hinweis">Die Zahl im Feld ist der Check. Gestrichelt: Felder an deiner Grenze. Gepunktet: freie Felder in Regionen, in denen du noch kein Feld hältst.</p></div>` + regionenListe() + logHtml();
   } else if (G.phase === 'feld') {
     const f = G.felder[G.feld], c = checkVon(f), R = G.regionen[f.region];
-    const eigen = R.felder.filter(i => G.felder[i].besitzer === DU).length;
-    const lage = f.besitzer === GEG
+    const eigen = R.felder.filter(i => G.felder[i].besitzer === G.amZug).length;
+    const lage = f.besitzer && f.besitzer !== G.amZug
       ? `Hier steht ${['', 'ein Vorposten', 'ein Lager', 'eine Festung'][f.staerke]} der Gegenseite (Stärke ${f.staerke}). ` + (f.staerke > 1 ? `Mit weniger als ${EINSATZ[f.staerke - 1].name} schwächst du das Feld nur.` : 'Jeder Treffer erobert es.')
       : 'Das Feld ist frei.';
-    h = `<div class="karte-box"><div class="ober">${esc(c.lb.titel)} · Check ${c.nr}</div><h2>${esc(c.kurz)}</h2>
+    h = `<div class="karte-box"><div class="ober">${G.zwei ? name(G.amZug) + ' · ' : ''}${esc(c.lb.titel)} · Check ${c.nr}</div><h2>${esc(c.kurz)}</h2>
       <p class="kann">Ich kann ${esc(c.kann)}</p>
       <p class="hinweis">${lage} Du hältst ${eigen} von ${R.felder.length} Feldern dieser Region.</p>
       <div class="reihe"><button class="haupt" id="bFrage">Frage holen</button><button class="neben" id="bZurueck">Anderes Feld</button></div></div>` + regionenListe() + logHtml();
   } else if (G.phase === 'frage' || G.phase === 'rueck') {
     const q = G.frage, c = q.check, fertig = G.phase === 'rueck';
-    h = `<div class="karte-box"><div class="ober">${esc(c.lb.titel)} · Check ${c.nr} · ${esc(c.kurz)}</div>
+    h = `<div class="karte-box"><div class="ober">${G.zwei ? name(G.amZug) + ' · ' : ''}${esc(c.lb.titel)} · Check ${c.nr} · ${esc(c.kurz)}</div>
       <div class="frage">${esc(q.text)}</div><div class="antworten">`;
     q.antworten.forEach((a, i) => {
       const kl = fertig ? (i === q.richtig ? ' richtig' : i === G.antwort ? ' falsch' : '') : (i === G.antwort ? ' gewaehlt' : '');
@@ -795,6 +810,7 @@ function malePanel() {
   }
   p.innerHTML = h;
   document.body.dataset.phase = G.phase;
+  document.body.dataset.zug = G.amZug;
   const an = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
   an('bFrage', holeFrage); an('bZurueck', abwaehlen); an('bWeiter', weiter);
   an('bAuswertung', () => $('finale').classList.add('an'));
@@ -833,16 +849,22 @@ $('endeKnopf').addEventListener('click', () => {
    ===================================================================== */
 function zeigeMenu() {
   $('finale').classList.remove('an'); $('menu').classList.add('an');
+  document.body.dataset.zug = DU;
   $('stoff').innerHTML = `${esc(Stoff.beschreibe(DATEN))}. <a href="${Stoff.spielhalle('revier')}">Stoff ändern</a>`;
   const n = ALLE.length, felder = n * FELDER_JE_REGION;
   $('stoffInfo').textContent = n < 2 ? 'Das Revier braucht mindestens zwei Checks.' : `${n} Regionen, ${felder} Felder, ${rundenFuer(felder)} Runden.`;
   $('start').disabled = n < 2;
   const st = $('stufen'); st.innerHTML = '';
-  STUFEN.forEach((S, i) => {
-    const b = document.createElement('button'); b.className = 'chip stufe' + (i === stufeIdx ? ' an' : ''); b.textContent = S.name;
+  [...STUFEN.map(S => S.name), 'Zu zweit'].forEach((t, i) => {
+    const b = document.createElement('button'); b.className = 'chip stufe' + (i === stufeIdx ? ' an' : ''); b.textContent = t;
     b.addEventListener('click', () => { stufeIdx = i; zeigeMenu(); });
     st.appendChild(b);
   });
+  if (stufeIdx === ZWEI) {
+    $('stufeInfo').textContent = 'Zwei Menschen an einem Gerät: Gelb startet unten, Pink oben. Ihr zieht abwechselnd, beantwortet eure Fragen und wählt euren Einsatz selbst.';
+    $('bestInfo').textContent = '';
+    return;
+  }
   const S = STUFEN[stufeIdx];
   $('stufeInfo').textContent = `Trifft mit ${prozent(S.p)} und setzt ${S.setzt}.`;
   const best = merk.best[S.name];
@@ -851,73 +873,89 @@ function zeigeMenu() {
 $('start').addEventListener('click', neuePartie);
 
 function zeigeFinale(du, geg) {
-  const W = werteZuege(G.zuege);
-  const kopf = du > geg ? 'Das Revier gehört dir.' : du === geg ? 'Unentschieden.' : `Die ${G.stufe.name} hält das größere Revier.`;
+  const spieler = G.zwei ? [DU, GEG] : [DU];
+  const kopf = G.zwei ? (du > geg ? 'Gelb gewinnt das Revier.' : du === geg ? 'Unentschieden.' : 'Pink gewinnt das Revier.')
+    : du > geg ? 'Das Revier gehört dir.' : du === geg ? 'Unentschieden.' : `Die ${G.stufe.name} hält das größere Revier.`;
+  const treffer = wer => { const W = werteZuege(G.zuege.filter(z => z.wer === wer)); return `${W.k}<small style="font-size:1.2rem;color:var(--leise)"> von ${W.n}</small>`; };
   let h = `<div><div class="ober">Auswertung nach ${G.runden} Runden</div><h1>${kopf}</h1></div>
     <div class="karte-box"><div class="gross">
-      <div><div class="ober">Du</div><div class="p du">${zahl(du)}</div></div>
-      <div><div class="ober">${esc(G.stufe.name)}</div><div class="p geg">${zahl(geg)}</div></div>
-      <div><div class="ober">Treffer</div><div class="p">${W.k}<small style="font-size:1.2rem;color:var(--leise)"> von ${W.n}</small></div></div>
-    </div>${G.rekord ? '<p class="hinweis">Neuer bester Endstand gegen diese Gegenseite.</p>' : ''}</div>`;
+      <div><div class="ober">${esc(name(DU))}</div><div class="p du">${zahl(du)}</div></div>
+      <div><div class="ober">${esc(name(GEG))}</div><div class="p geg">${zahl(geg)}</div></div>`
+    + spieler.map(wer => `<div><div class="ober">Treffer${G.zwei ? ' ' + name(wer) : ''}</div><div class="p">${treffer(wer)}</div></div>`).join('')
+    + `</div>${G.rekord ? '<p class="hinweis">Neuer bester Endstand gegen diese Gegenseite.</p>' : ''}</div>`;
 
   /* Wertung in ihren Teilen */
   const wd = wertung(G, DU), wg = wertung(G, GEG);
   const wz = (t, a, b) => `<tr><td>${t}</td><td class="z">${a}</td><td class="z">${b}</td></tr>`;
   h += `<div class="karte-box"><h3>So setzt sich der Endstand zusammen</h3>
-    <table><tr><th></th><th class="z">Du</th><th class="z">${esc(G.stufe.name)}</th></tr>`
+    <table><tr><th></th><th class="z">${esc(name(DU))}</th><th class="z">${esc(name(GEG))}</th></tr>`
     + wz('Stärke der Felder', wd.felder, wg.felder)
     + wz(`Regionen mit eigenem Feld (je ${PRAESENZ_BONUS})`, `${wd.besetzt} · ${PRAESENZ_BONUS} = ${PRAESENZ_BONUS * wd.besetzt}`, `${wg.besetzt} · ${PRAESENZ_BONUS} = ${PRAESENZ_BONUS * wg.besetzt}`)
     + wz(`Vollständige Regionen (je ${REGION_BONUS} dazu)`, `${wd.voll} · ${REGION_BONUS} = ${REGION_BONUS * wd.voll}`, `${wg.voll} · ${REGION_BONUS} = ${REGION_BONUS * wg.voll}`)
     + wz('Abzug aus Nieten, die die eigenen Felder nicht decken konnten', wd.abzug ? zahl(-wd.abzug) : '0', wg.abzug ? zahl(-wg.abzug) : '0')
     + wz('<b>Endstand</b>', `<b>${zahl(wd.summe)}</b>`, `<b>${zahl(wg.summe)}</b>`)
-    + '</table>' + (wd.besetzt < G.regionen.length ? `<p class="hinweis">In ${G.regionen.length - wd.besetzt} von ${G.regionen.length} Regionen hältst du kein Feld; jede davon hätte ${PRAESENZ_BONUS} Punkte gebracht.</p>` : '') + '</div>';
+    + '</table>';
+  for (const wer of spieler) {
+    const w = wertung(G, wer), wem = G.zwei ? 'hält ' + name(wer) : 'hältst du';
+    if (w.besetzt < G.regionen.length) h += `<p class="hinweis">In ${G.regionen.length - w.besetzt} von ${G.regionen.length} Regionen ${wem} kein Feld; jede davon hätte ${PRAESENZ_BONUS} Punkte gebracht.</p>`;
+  }
+  h += '</div>';
 
-  /* Kalibrierung */
-  h += `<div class="karte-box"><h3>Wie gut kennst du deine Sicherheit?</h3>
+  /* Zu zweit: Erwartungswerte einmal vorweg, danach je Seite ein eigener Block. */
+  const herleitung = `<p class="hinweis">Jeder Einsatz ist eine Zufallsgröße. Triffst du mit Wahrscheinlichkeit \\(p\\), dann bringt er im Mittel:</p>
+    <p>Vorposten: \\(E = 1\\cdot p + 0\\cdot(1-p) = p\\)<br>
+       Lager: \\(E = 2\\cdot p - 1\\cdot(1-p) = 3p - 1\\)<br>
+       Festung: \\(E = 3\\cdot p - 3\\cdot(1-p) = 6p - 3\\)</p>`;
+  const schwellen = `<p class="hinweis">Das Lager schlägt den Vorposten ab \\(p > \\tfrac12\\), die Festung schlägt das Lager ab \\(p > \\tfrac23\\). Wer nur rät (\\(p = 0{,}25\\)), gewinnt mit dem Vorposten im Mittel \\(0{,}25\\) Punkte je Zug, verliert mit dem Lager \\(0{,}25\\) und mit der Festung \\(1{,}5\\). Die Punkte im Bild sind ${G.zwei ? 'die Quoten je Einsatz' : 'deine Quoten je Einsatz'}.</p>`;
+  if (G.zwei) h += `<div class="karte-box"><h3>Was ein Einsatz im Mittel bringt</h3>${herleitung}${schwellen}</div>`;
+  for (const wer of spieler) h += abschnitt(wer, G.zwei ? '' : herleitung, G.zwei ? '' : schwellen);
+  h += `<div class="reihe"><button class="haupt" id="bNeu">Noch eine Partie</button><button class="neben" id="bKarte">Karte ansehen</button><button class="neben" id="bMenu">Menü</button><a class="neben" href="../?spiel=revier">Zur Spielhalle</a></div>`;
+
+  const f = $('finaleInhalt'); f.innerHTML = h; $('finale').classList.add('an'); $('finale').scrollTop = 0;
+  $('bNeu').addEventListener('click', neuePartie);
+  $('bKarte').addEventListener('click', () => $('finale').classList.remove('an'));
+  $('bMenu').addEventListener('click', zeigeMenu);
+  f.querySelectorAll('.kurve').forEach(k => zeichneKurve(k, werteZuege(G.zuege.filter(z => z.wer === +k.dataset.wer))));
+  setze([f]);
+}
+/* Kalibrierung, „anderer Einsatz“ und Tabelle je Check für eine Seite. Zu zweit mit dem Namen in der Überschrift. */
+function abschnitt(wer, herleitung, schwellen) {
+  const W = werteZuege(G.zuege.filter(z => z.wer === wer)), vor = G.zwei ? name(wer) + ': ' : '';
+  let h = `<div class="karte-box"><h3>${vor}Wie gut kennst du deine Sicherheit?</h3>
     <table class="breit"><tr><th>Einsatz</th><th class="z">gesetzt</th><th class="z">Treffer</th><th class="z">Quote</th><th>lohnt sich ab</th><th>Urteil</th></tr>`;
   const ab = ['immer möglich', 'p > 1/2', 'p > 2/3'];
   EINSATZ.forEach((E, e) => {
     const j = W.je[e];
     h += `<tr><td>${E.name}</td><td class="z">${j.n}</td><td class="z">${j.k}</td><td class="z">${j.n ? prozent(j.k / j.n) : '–'}</td><td>${ab[e]}</td><td>${j.n ? kalibrierung(e, j.n, j.k) : '–'}</td></tr>`;
   });
-  h += `</table><p class="hinweis">Jeder Einsatz ist eine Zufallsgröße. Triffst du mit Wahrscheinlichkeit \\(p\\), dann bringt er im Mittel:</p>
-    <p>Vorposten: \\(E = 1\\cdot p + 0\\cdot(1-p) = p\\)<br>
-       Lager: \\(E = 2\\cdot p - 1\\cdot(1-p) = 3p - 1\\)<br>
-       Festung: \\(E = 3\\cdot p - 3\\cdot(1-p) = 6p - 3\\)</p>
-    <svg id="kurve" viewBox="0 0 520 322" style="width:100%;max-width:560px"></svg>
-    <p class="hinweis">Das Lager schlägt den Vorposten ab \\(p > \\tfrac12\\), die Festung schlägt das Lager ab \\(p > \\tfrac23\\). Wer nur rät (\\(p = 0{,}25\\)), gewinnt mit dem Vorposten im Mittel \\(0{,}25\\) Punkte je Zug, verliert mit dem Lager \\(0{,}25\\) und mit der Festung \\(1{,}5\\). Die Punkte im Bild sind deine Quoten je Einsatz.</p></div>`;
+  h += `</table>${herleitung}
+    <svg class="kurve" data-wer="${wer}" viewBox="0 0 520 322" style="width:100%;max-width:560px"></svg>${schwellen}</div>`;
 
   /* Was wäre wenn */
-  const reihen = [['Deine Einsätze', W.ist], ...EINSATZ.map((E, e) => ['Immer ' + E.name, W.immer[e]])];
+  const reihen = [[G.zwei ? 'Gewählte Einsätze' : 'Deine Einsätze', W.ist], ...EINSATZ.map((E, e) => ['Immer ' + E.name, W.immer[e]])];
   const max = Math.max(1, ...reihen.map(r => Math.abs(r[1])));
-  h += `<div class="karte-box"><h3>Dieselben Antworten, anderer Einsatz</h3><table>`
+  h += `<div class="karte-box"><h3>${vor}Dieselben Antworten, anderer Einsatz</h3><table>`
     + reihen.map(([t, w]) => `<tr><td>${t}</td><td class="z">${vz(w)}</td><td style="width:50%"><div class="balken${w < 0 ? ' neg' : ''}" style="width:${100 * Math.abs(w) / max}%"></div></td></tr>`).join('')
-    + `</table><p class="hinweis">Gezählt ist nur die Wertung der Einsätze (Treffer und Nieten wie in deiner Partie), nicht die Lage auf der Karte und nicht die Punkte für Regionen.</p></div>`;
+    + `</table><p class="hinweis">Gezählt ist nur die Wertung der Einsätze (Treffer und Nieten wie in der Partie), nicht die Lage auf der Karte und nicht die Punkte für Regionen.</p></div>`;
 
   /* Je Check */
   const je = new Map();
-  for (const z of G.zuege) { const s = je.get(z.check.id) || { c: z.check, n: 0, k: 0 }; s.n++; if (z.treffer) s.k++; je.set(z.check.id, s); }
-  h += `<div class="karte-box"><h3>Deine Regionen</h3><table><tr><th>Check</th><th class="z">Felder</th><th class="z">Treffer</th></tr>`;
+  for (const z of G.zuege) if (z.wer === wer) { const s = je.get(z.check.id) || { c: z.check, n: 0, k: 0 }; s.n++; if (z.treffer) s.k++; je.set(z.check.id, s); }
+  h += `<div class="karte-box"><h3>${G.zwei ? 'Regionen von ' + name(wer) : 'Deine Regionen'}</h3><table><tr><th>Check</th><th class="z">Felder</th><th class="z">Treffer</th></tr>`;
   G.regionen.forEach(R => {
-    const s = je.get(R.check.id), eigen = R.felder.filter(i => G.felder[i].besitzer === DU).length;
+    const s = je.get(R.check.id), eigen = R.felder.filter(i => G.felder[i].besitzer === wer).length;
     h += `<tr><td>${esc(R.check.lb.titel)} ${R.check.nr}: ${esc(R.check.kurz)}</td><td class="z">${eigen} von ${R.felder.length}</td><td class="z">${s ? `${s.k} von ${s.n}` : '–'}</td></tr>`;
   });
   h += '</table>';
   const schwach = [...je.values()].filter(s => s.k < s.n).sort((a, b) => a.k / a.n - b.k / b.n || b.n - a.n)[0];
-  if (schwach) h += `<p class="hinweis">Am meisten liegen gelassen hast du in ${ort(schwach.c)} (${esc(schwach.c.kurz)}). <a href="${schwach.c.lb.url}training.html" target="_blank" rel="noopener">Zum Training</a></p>`;
+  if (schwach) h += `<p class="hinweis">Am meisten liegen gelassen ${G.zwei ? 'hat ' + name(wer) : 'hast du'} in ${ort(schwach.c)} (${esc(schwach.c.kurz)}). <a href="${schwach.c.lb.url}training.html" target="_blank" rel="noopener">Zum Training</a></p>`;
   const nie = DATEN.lernbereiche.map(lb => [lb.titel, G.regionen.filter(R => R.check.lb === lb && !je.has(R.check.id)).map(R => R.check.nr)]).filter(x => x[1].length);
   if (nie.length) h += `<p class="hinweis">Nie angegriffen: ${nie.map(([t, nr]) => `${esc(t)} ${nr.join(', ')}`).join('; ')}. Ausgewichen oder nicht hingekommen?</p>`;
-  h += `</div><div class="reihe"><button class="haupt" id="bNeu">Noch eine Partie</button><button class="neben" id="bKarte">Karte ansehen</button><button class="neben" id="bMenu">Menü</button><a class="neben" href="../?spiel=revier">Zur Spielhalle</a></div>`;
-
-  const f = $('finaleInhalt'); f.innerHTML = h; $('finale').classList.add('an'); $('finale').scrollTop = 0;
-  $('bNeu').addEventListener('click', neuePartie);
-  $('bKarte').addEventListener('click', () => $('finale').classList.remove('an'));
-  $('bMenu').addEventListener('click', zeigeMenu);
-  zeichneKurve(W); setze([f]);
+  return h + '</div>';
 }
 /* Erwartungswert der drei Einsätze über p, mit den eigenen Quoten als Punkten. */
-function zeichneKurve(W) {
-  const k = $('kurve'), X = p => 50 + p * 440, Y = e => 150 - e * 40;
+function zeichneKurve(k, W) {
+  const X = p => 50 + p * 440, Y = e => 150 - e * 40;
   const farbe = ['#7fb2ff', '#ffb020', '#ff6b6b'];
   k.appendChild(svg('line', { class: 'achse', x1: X(0), y1: Y(0), x2: X(1), y2: Y(0) }));
   k.appendChild(svg('line', { class: 'achse', x1: X(0), y1: Y(-3), x2: X(0), y2: Y(3) }));
@@ -938,6 +976,7 @@ function zeichneKurve(W) {
 /* ---------- Start und Sprungmarken zum Prüfen ---------- */
 (function start() {
   const marke = location.hash.slice(1);
+  if (marke.includes('zwei')) stufeIdx = ZWEI;               // #spiel-zwei, #auto-zwei: Partie zu zweit
   if (marke === 'test') {                                   // Balancing ohne Oberfläche
     document.body.style.overflow = 'auto';
     document.body.innerHTML = '<pre id="test">rechne …</pre>';
@@ -950,7 +989,7 @@ function zeichneKurve(W) {
     const halt = +marke.split('=')[1] || 0;
     neuePartie();
     const takt = setInterval(() => {
-      if (G.phase === 'wahl') { const z = grenze(G, DU); waehleFeld(z[Math.floor(Math.random() * z.length)]); }
+      if (G.phase === 'wahl') { const z = grenze(G, G.amZug); waehleFeld(z[Math.floor(Math.random() * z.length)]); }
       else if (G.phase === 'feld') holeFrage();
       else if (G.phase === 'frage') {
         waehleAntwort(Math.random() < 0.7 ? G.frage.richtig : (G.frage.richtig + 1) % 4);
@@ -962,7 +1001,7 @@ function zeichneKurve(W) {
   }
   if (marke.startsWith('finale')) {                         // ausgewürfelte Partie, direkt zur Auswertung
     neuePartie();
-    const sim = simulierePartie(G.checks, G.stufe, 0.7, 'zufall', true);
+    const sim = simulierePartie(G.checks, G.stufe || STUFEN[1], 0.7, 'zufall', true);
     Object.assign(G, sim.S, { zuege: sim.zuege, runde: sim.runden, runden: sim.runden });
     baueKartenbild(); beende();
   }
