@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Konzept und Ideensammlung, Stand 2026-12-20. Gebaut sind sechs Prototypen: die Planspiele „Die Bude“ (`planspiele/bude/index.html`), „Velotec führen“ (`planspiele/velotec/index.html`) und „Deadstock“ (`planspiele/deadstock/index.html`, seit 2026-12-20, Sichtung offen), seit 2026-12-20 über die Seite Planspiele (`planspiele/`, im Drei-Punkte-Menü) erreichbar, sonst ohne Anbindung an die Plattform (seit 2026-12-20 mit gemeinsamer Kasse und Schlössern im Browser, siehe „Kasse und Aufstieg der Planspiele“), und die Arcade-MVPs „Spurt“, „Revier“ und „Rotstift“, die seit 2026-12-20 über die Spielhalle (`spielhalle/`, im Drei-Punkte-Menü) erreichbar sind, sonst aber ebenfalls ohne Anbindung (kein Login, kein Fortschritt). Ein viertes Planspiel, „Außenposten“, ist als Konzept beschrieben, nicht gebaut. Was unter **Grundsätze** steht, hat der Autor so festgelegt; alles unter **Ideen** und **Offene Fragen** ist Vorschlag.
+Konzept und Ideensammlung, Stand 2026-12-20. Gebaut sind sieben Prototypen: die Planspiele „Die Bude“ (`planspiele/bude/index.html`), „Velotec führen“ (`planspiele/velotec/index.html`), „Deadstock“ (`planspiele/deadstock/index.html`, seit 2026-12-20, Sichtung offen) und „Außenposten“ (`planspiele/aussenposten/index.html`, seit 2026-12-20, Sichtung offen), seit 2026-12-20 über die Seite Planspiele (`planspiele/`, im Drei-Punkte-Menü) erreichbar, sonst ohne Anbindung an die Plattform (seit 2026-12-20 mit gemeinsamer Kasse und Schlössern im Browser, siehe „Kasse und Aufstieg der Planspiele“), und die Arcade-MVPs „Spurt“, „Revier“ und „Rotstift“, die seit 2026-12-20 über die Spielhalle (`spielhalle/`, im Drei-Punkte-Menü) erreichbar sind, sonst aber ebenfalls ohne Anbindung (kein Login, kein Fortschritt). Was unter **Grundsätze** steht, hat der Autor so festgelegt; alles unter **Ideen** und **Offene Fragen** ist Vorschlag.
 
 - Lernformate, Player, Meine Checks: `lernformate.md`.
 - Kurzfragen-Pool (gemeinsam mit Karteikarten und Wo stehe ich?): `lernformate.md`, Abschnitt „Karteikarten“.
@@ -299,7 +299,7 @@ Stufen und Kapitel (ZE = `stochastik__zufallsexperimente-und-wahrscheinlichkeite
 | | 3 Das Indiz | Ein Hinweisgeber verkauft drei Merkmale, nur Text und Tafelblatt: kaufen nur, was vom Fälschungsstatus abhängt; danach Schadenersatz aus einer bedingten Wahrscheinlichkeit ansetzen | BW 02, BW 06 | BW 03 |
 | | 4 Der Großkunde | Reklamation: bei welcher der drei Quellen Regress fordern; danach den Anteil einer Quelle so festlegen, dass eine zugesagte Fälschungsquote hält | BW 07 | BW 03 |
 
-Erscheinungsbild je Stufe: eigene Flächenfarben und eine gemalte Kulisse je Stufe, Flohmarkt (Buden mit Lichterketten, warmes Braun), Online-Shop (Lagerregale, kühles Blau), Prüfzentrum (UV-Licht und Raster, Violett). Datenfarben, Marke und die Sohlenabdrücke am unteren Rand bleiben gleich.
+Erscheinungsbild je Stufe: eigene Flächenfarben und eine gemalte Kulisse je Stufe, Flohmarkt (Stände im Morgengrauen mit warmen Lampen, Petrol), Online-Shop (Lagerregale, kühles Blau), Prüfzentrum (UV-Licht und Raster, Violett). Datenfarben, Marke und die Sohlenabdrücke am unteren Rand bleiben gleich.
 
 Beispiele für die Schwellen aus dem Konzept (im Spiel werden die Zahlen gezogen, die Muster sind dieselben; anders als im Scanner-Beispiel gewinnt im Prototyp bei den Paaren ohne Alarm das ungeprüfte Verkaufen):
 
@@ -315,9 +315,9 @@ Offen an Deadstock: von Hand und mit Lernenden nicht gespielt, Klickwege (Lagerf
 
 Verworfen für diese Lernbereiche: „Eilmeldung“ (Nachrichtenredaktion; die zweite Quelle braucht dreistufige Bäume mit Umkehrung, über BW 07 hinaus, ZE findet keinen Platz). „Nachtschicht“ steht unter den Ideen.
 
-## Konzept: Außenposten
+## Prototyp: Außenposten
 
-Planspiel zur Linearen Algebra, Lernbereich mehrstufige Produktionsprozesse (MPP). Mit dem Autor besprochen am 2026-12-20, Szenario, zwei Stufen und Name von ihm gewählt (Ordner `planspiele/aussenposten/`). Noch nichts gebaut; Zahlen unten sind nachgerechnete Beispiele mit den Matrizen des Skripts, keine festen Zahlensätze. Eigenständiges Spiel, kein Kapitel von Velotec; die dortige Idee des Seitenkapitels „Stückliste“ geht hierin auf.
+Planspiel zur Linearen Algebra, Lernbereich mehrstufige Produktionsprozesse (MPP). Mit dem Autor besprochen am 2026-12-20, Szenario, zwei Stufen und Name von ihm gewählt (Ordner `planspiele/aussenposten/`). Gebaut am 2026-12-20 in `planspiele/aussenposten/index.html`: zwei Stufen, neun Kapitel, 20 Entscheidungen, alle einzeln anwählbar, mit Kasse und Schlössern (Schlüssel `aussenposten`). Aufbau des Ordners: `planspiele/aussenposten/README.md`. Die Zahlen in der Liste unten sind nachgerechnete Beispiele mit den Matrizen des Skripts; im Spiel werden die Zahlen gezogen, die Muster sind dieselben. Eigenständiges Spiel, kein Kapitel von Velotec; die dortige Idee des Seitenkapitels „Stückliste“ geht hierin auf.
 
 - **Szenario:** Du leitest die Fertigung einer Raumstation. Mehrstufige Produktion ist ein Crafting-Baum, wie ihn die Zielgruppe aus Aufbau- und Survival-Spielen kennt: Erz wird zu Bauteilen, Bauteile werden zu Modulen. Das Verflechtungsdiagramm ist das Rezeptbuch, die Matrix seine kompakte Form. Ton nüchtern wie in einem Raumfahrtfilm, nicht bunt.
 - **Das geschlossene System begründet jede Regel:**
@@ -352,7 +352,21 @@ Stufen und Kapitel (MPP = `lineare-algebra__mehrstufige-produktionsprozesse__NN`
 
 Abiturtypen, die damit getroffen sind: dritte Matrix, Lager reicht oder Nachbestellung, Höchstmenge im Verhältnis, ein Bestand restlos, variable Stückkosten mit Parameter, Preis für einen Deckungsbeitrag oder Gewinn, Lösbarkeit, $\vec m(t)$ mit Ganzzahligkeit bzw. Gebinden.
 
-Offen an Außenposten: Güter und Währung der Station; Erscheinungsbild je Stufe; Zahlensätze je Kapitel mit Nachweis „beste gegen nächstbeste Wahl“. Eine dritte Stufe (Rezepte mit Parameter, quadratisch in $t$, Optimum im Inneren; Abitur 2023 erhöht 3.2, 2025 erhöht 3.2.3 und 3.2.4) kommt nur, wenn der Lernbereich dafür einen Check bekommt; dorthin gehörte auch LGS 05.
+Festlegungen des Prototyps (vom Autor freigestellt, Sichtung offen):
+
+- **Güter und Währung:** Credits (Cr), Mengen in ME. Rohstoffe R1 Erz, R2 Eis, R3 Silikat; Bauteile Z1 Träger, Z2 Zelle, Z3 Paneel; Module E1 Wohnmodul, E2 Labormodul, E3 Solarmodul, im Gürtel dazu E4 Dockmodul (dessen Stückzahl ist der Parameter $t$ der Räumung). Zwei Nebenlinien mit eigenen Gütern: die Sondenlinie der Werft (2×2: Gehäuse, Antenne; Späher, Relais) und die alte Linie im Gürtel mit Kombimodul (Rang 2, nicht invertierbar).
+- **Erscheinungsbild je Stufe:** Mondwerft in kühlem Blaugrau (Erde am Himmel, Kraterhorizont, Werftgerüst mit Kran und roten Positionslichtern); Asteroidengürtel in dunklem Violett und Rost (treibende Brocken, Bohrturm, wartender Frachter). In beiden zieht oben eine Kapsel durchs Bild; Marke und Datenfarben bleiben gleich.
+- **Matrizen:** Einträge 0 bis 3, Lösungen krumm (Bestellungen wie 158 und 103 ME, Engpass auf zwei Nachkommastellen, Grenzen wie $t\le 6{,}5$). Die Räumung im Gürtel hat drei Rohstoffe und vier Module, also $\vec m(t)=\vec m_0+t\cdot\vec n$ mit $t$ = Zahl der Dockmodule.
+- **Rechenwerk:** eine Eingabezeile statt einzelner Felder. Namen aus dem Speicher der Runde, eigene Matrix `[1 2; 3 4]`, Produkt, Summe, Vielfaches, Inverse `A^-1`, `A | b` löst das Gleichungssystem mit Stufenform (keine, eine, unendlich viele Lösungen mit Parameter). Es rechnet exakt mit Brüchen.
+- **Geld:** Startkasse 500 Cr je Kapitel, 20 Cr je richtigem Kalkulationswert, 15 Cr je Probelauf (drei Runden haben einen), 200 Cr Strafe, wenn der Frachter am Boden bleibt. Gemeistert ist ein Kapitel, wenn jede Entscheidung höchstens 2 % unter der besten liegt (Programme aus $\vec m(t)$: genau die beste) und die halbe Kalkulation stimmt.
+
+Die 20 Entscheidungen stehen mit Check in der README. Fallen je Runde sind die Irrtümer des Lernbereichs: Zeile und Spalte vertauscht, $ZE\cdot RZ$ statt $RZ\cdot ZE$, Inverse auf der falschen Seite, Bedarf statt Fehlmenge bestellt, kleinster Bestand als Engpass, Fertigungskosten vergessen, Rand des zulässigen Bereichs auf der falschen Seite, lukrativstes Produkt maximiert, umgedrehtes Verhältnis.
+
+Abweichungen vom Konzept und schwache Stellen: Die Animation zeigt Tanks, die sich leeren, und Modulzähler; das Diagramm, durch das der Auftrag zieht und an dessen Knoten „Zeile mal Spalte“ aufläuft, ist nicht gebaut (das Verflechtungsdiagramm steht mit Pfeildicken in den Unterlagen). Das Rechenwerk nimmt Text entgegen, was ohne Tastatur mühsam ist. Kapitel 4 des Gürtels wiederholt die Rundentypen Nachbestellung und Preis mit der 3×4-Matrix. MPP 02 trägt drei Runden (Kapitel 2 und 3 der Werft), MPP 06 zwei.
+
+Geprüft: `planspiele/aussenposten/pruefe_logik.py` zieht je Kapitel 300 Zahlensätze, lässt die Spiellogik in Edge ohne Fenster laufen und prüft für jede Entscheidung, dass das Ziel die beste Wahl ist, dass die nächstbeste Wahl und jede Falle über der Meisterungsgrenze dahinter liegen, dass jede Falle eine Rückmeldung hat und dass das Rechenwerk mit dem Speicher der Runde den Lösungsweg liefert (0 Fehler); Python rechnet dieselben 3 000 Zahlensätze mit Brüchen nach (14 550 Vergleiche, 0 Fehler). Alle Bildschirme laden über die Sprungmarken ohne Skriptfehler.
+
+Offen an Außenposten: von Hand und mit Lernenden nicht gespielt, Layout, Kulissen, Animation und Bedienung des Rechenwerks nur automatisch und aus dem Code geprüft; die Animation im Diagramm; ob die Texteingabe des Rechenwerks trägt oder Felder braucht; Länge und Schwierigkeit je Kapitel. Eine dritte Stufe (Rezepte mit Parameter, quadratisch in $t$, Optimum im Inneren; Abitur 2023 erhöht 3.2, 2025 erhöht 3.2.3 und 3.2.4) kommt nur, wenn der Lernbereich dafür einen Check bekommt; dorthin gehörte auch LGS 05.
 
 Verworfen als Rahmen: Auftragsfertiger „Schicht“ (dem Autor zu schlicht), Lageraufkäufer „Restwert“ (begänne mit dem Schwersten), „Rezeptur“ (nur als mögliche dritte Stufe); als Welten Feuerwerk und Streetwear-Label.
 
@@ -360,7 +374,7 @@ Verworfen als Rahmen: Auftragsfertiger „Schicht“ (dem Autor zu schlicht), La
 
 ### Planspiele
 
-- **Außenposten** (mehrstufige Produktionsprozesse): Konzept steht, siehe „Konzept: Außenposten“.
+- **Außenposten** (mehrstufige Produktionsprozesse): als viertes Planspiel gebaut, siehe „Prototyp: Außenposten“.
 
 - **Deadstock** (Zufallsexperimente, mehrstufige Zufallsexperimente, bedingte Wahrscheinlichkeiten): als drittes Planspiel gebaut, siehe „Prototyp: Deadstock“.
 - **Nachtschicht** (Angriffe abwehren): Du leitest die IT-Sicherheit eines Unternehmens; Angriffe laufen als Ketten (Mail kommt durch, jemand klickt, Schadcode läuft), Filter und Alarme sind unsichere Signale. Entscheidungen: an welcher Stelle der Kette das Budget einsetzen, welche Alarme untersuchen. Dem Autor gefällt die Grundidee (2026-12-20); ob mit Stochastik oder einem anderen Gebiet, ist offen. Zu lösen: Die Kasse kennt dort nur Schaden und Budget, keinen Verdienst.
@@ -390,6 +404,7 @@ Verworfen als Rahmen: Auftragsfertiger „Schicht“ (dem Autor zu schlicht), La
 2. Arcade-MVPs auf den Testfragen: „Spurt“, „Revier“ und „Rotstift“ sind als Prototypen gebaut; als kleine Hülle bleibt Die Leiter. Die Spielhalle als gemeinsamer Einstieg ist gebaut (2026-12-20, Sichtung offen).
 3. „Velotec führen“ sichten (alle neun Kapitel sind gebaut; Lebenszyklus und die Stufe Helmmarkt seit 2026-12-20, dort zuerst Diagramme, Läufe und Beträge ansehen) und mit Lernenden erproben.
 4. „Deadstock“ sichten (alle neun Kapitel gebaut am 2026-12-20; zuerst Werkzeuge, Läufe und Beträge ansehen, dann Länge und Schwierigkeit je Kapitel) und mit Lernenden erproben.
+5. „Außenposten“ sichten (alle neun Kapitel gebaut am 2026-12-20; zuerst Rechenwerk, Läufe und Beträge ansehen, dann Länge und Schwierigkeit je Kapitel) und mit Lernenden erproben.
 5. Bude: Optik, Balancing (Stufen je Gruppe, Pleiterisiko) und Anschluss ans Training sind überarbeitet (2026-12-19). Kapitel sind einzeln anwählbar. Die Stufe Oktoberfest ist gebaut (2026-12-20, Abendshow vom Schulfest dorthin verschoben, Sichtung offen), ebenso die Schulfest-Kapitel Sponsor und Doppeldreh und die Stufe Las Vegas (2026-12-20, Sichtung offen): Die Bude deckt damit Zufallsgrößen, Binomialverteilung und Hypothesentests ab. Als Nächstes sichten, daneben die Kulissen von Oktoberfest und Las Vegas ausarbeiten. Schlösser und gemeinsame Kasse sind gebaut (2026-12-20, „Kasse und Aufstieg der Planspiele“, Sichtung offen), der Prüfungstag je Stufe ist zurückgestellt; daneben mit Lernenden erproben.
 
 ## Offene Fragen

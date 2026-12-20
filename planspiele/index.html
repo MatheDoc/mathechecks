@@ -64,7 +64,7 @@ permalink: /planspiele/
             </button>
             <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="deadstock">
                 <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                    <rect width="240" height="110" fill="#140d09" />
+                    <rect width="240" height="110" fill="#06181c" />
                     <path d="M40 55L104 27M40 55L104 83M104 27L176 15M104 27L176 41M104 83L176 69M104 83L176 97" fill="none" stroke="#b9a999" stroke-opacity=".55" stroke-width="1.4" />
                     <circle cx="40" cy="55" r="5" fill="#f3ebe2" />
                     <circle cx="104" cy="27" r="4.5" fill="#ff7a2f" /><circle cx="104" cy="83" r="4.5" fill="#49b6ff" />
@@ -76,6 +76,24 @@ permalink: /planspiele/
                 <span class="sh-spiel__name">Deadstock</span>
                 <span class="sh-spiel__text">Handle mit gebrauchten Sneakern: vom Flohmarkttisch über den Online-Shop zum Prüfzentrum.</span>
                 <span class="sh-spiel__merkmal">Stochastik · 3 Stufen, 9 Kapitel</span>
+            </button>
+            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="aussenposten">
+                <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <rect width="240" height="110" fill="#060a12" />
+                    <circle cx="14" cy="12" r=".9" fill="#fff" fill-opacity=".7" /><circle cx="52" cy="30" r=".7" fill="#fff" fill-opacity=".5" /><circle cx="96" cy="9" r=".9" fill="#fff" fill-opacity=".6" /><circle cx="150" cy="20" r=".7" fill="#fff" fill-opacity=".5" /><circle cx="226" cy="44" r=".9" fill="#fff" fill-opacity=".6" /><circle cx="30" cy="58" r=".7" fill="#fff" fill-opacity=".4" />
+                    <circle cx="204" cy="22" r="12" fill="#2c5f9c" /><circle cx="210" cy="25" r="12.6" fill="#060a12" fill-opacity=".75" />
+                    <path d="M0 96Q60 86 120 92T240 88V110H0z" fill="#171c24" />
+                    <path d="M58 40L112 32M58 40L112 56M58 40L112 80M58 60L112 56M58 60L112 80M58 80L112 32M58 80L112 80M112 32L166 40M112 32L166 60M112 56L166 40M112 56L166 80M112 80L166 60M112 80L166 80" fill="none" stroke="#9fb3c8" stroke-opacity=".5" stroke-width="1.2" />
+                    <circle cx="58" cy="40" r="4.5" fill="#6fd3ff" /><circle cx="58" cy="60" r="4.5" fill="#6fd3ff" /><circle cx="58" cy="80" r="4.5" fill="#6fd3ff" />
+                    <circle cx="112" cy="32" r="4.5" fill="#e8eef5" /><circle cx="112" cy="56" r="4.5" fill="#e8eef5" /><circle cx="112" cy="80" r="4.5" fill="#e8eef5" />
+                    <circle cx="166" cy="40" r="4.5" fill="#ffa63d" /><circle cx="166" cy="60" r="4.5" fill="#ffa63d" /><circle cx="166" cy="80" r="4.5" fill="#ffa63d" />
+                    <rect x="188" y="52" width="10" height="34" rx="2" fill="none" stroke="#9fb3c8" stroke-opacity=".7" /><rect x="189.5" y="66" width="7" height="18.5" fill="#ffa63d" />
+                    <rect x="204" y="52" width="10" height="34" rx="2" fill="none" stroke="#9fb3c8" stroke-opacity=".7" /><rect x="205.5" y="76" width="7" height="8.5" fill="#ffa63d" fill-opacity=".7" />
+                    <rect x="220" y="52" width="10" height="34" rx="2" fill="none" stroke="#9fb3c8" stroke-opacity=".7" /><rect x="221.5" y="59" width="7" height="25.5" fill="#ffa63d" fill-opacity=".45" />
+                </svg>
+                <span class="sh-spiel__name">Außenposten</span>
+                <span class="sh-spiel__text">Leite die Fertigung einer Raumstation: vom Erz über Bauteile zum Modul, auf dem Mond und im Asteroidengürtel.</span>
+                <span class="sh-spiel__merkmal">Lineare Algebra · 2 Stufen, 9 Kapitel</span>
             </button>
         </div>
     </section>
@@ -168,6 +186,29 @@ permalink: /planspiele/
             <a href="{{ '/lernbereiche/stochastik/zufallsexperimente-und-wahrscheinlichkeiten/' | relative_url }}">Zufallsexperimente und Wahrscheinlichkeiten</a>,
             <a href="{{ '/lernbereiche/stochastik/mehrstufige-zufallsexperimente/' | relative_url }}">Mehrstufige Zufallsexperimente</a> und
             <a href="{{ '/lernbereiche/stochastik/bedingte-wahrscheinlichkeiten/' | relative_url }}">Bedingte Wahrscheinlichkeiten</a></p>
+    </section>
+
+    <section class="sh-block ps-detail" data-detail="aussenposten" aria-labelledby="psAussenpostenTitel" hidden>
+        <p class="ps-detail__kenn">Planspiel · Lineare Algebra</p>
+        <h2 class="ps-detail__titel" id="psAussenpostenTitel">Außenposten</h2>
+        <p>Du leitest die Fertigung einer Raumstation. Aus Erz, Eis und Silikat werden Träger, Zellen und Paneele, aus ihnen Module. Nachschub kommt nur mit der nächsten Kapsel, und ein leerer Tank stoppt die Linie. Wer die richtigen Matrizen in der richtigen Reihenfolge verknüpft, weiß, was zu bestellen ist, welche Aufträge zusammenpassen und welches Lager sich restlos verbauen lässt.</p>
+        <ol class="ps-stufen">
+            <li>
+                <span class="ps-stufe__name">Stufe 1 · Mondwerft</span>
+                <span class="ps-stufe__thema">Vorwärts: Rezepte, Mengen, Geld</span>
+                <span class="ps-stufe__kapitel">Das Rezeptbuch · Die Versorgungskapsel · Das beschädigte Logbuch · Zwei Funksprüche · Die Frachtrate</span>
+            </li>
+            <li>
+                <span class="ps-stufe__name">Stufe 2 · Asteroidengürtel</span>
+                <span class="ps-stufe__thema">Rückwärts: vom Lager zur Produktion</span>
+                <span class="ps-stufe__kapitel">Die Ausbeute · Das Abflugfenster · Die Bestellung der Kolonie · Der letzte Flug</span>
+            </li>
+        </ol>
+        <p class="ps-detail__hinweis">Jedes Kapitel ist einzeln spielbar. Einen Taschenrechner brauchst du nicht: Das Rechenwerk multipliziert Matrizen, bildet Inverse und löst Gleichungssysteme. Welche Rechnung zur Frage passt, entscheidest du. Bei jedem Start bekommt die Station andere Zahlen.</p>
+        <p class="ps-detail__lb">Aus dem Lernbereich
+            <a href="{{ '/lernbereiche/lineare-algebra/mehrstufige-produktionsprozesse/' | relative_url }}">Mehrstufige Produktionsprozesse</a>, vorausgesetzt werden
+            <a href="{{ '/lernbereiche/lineare-algebra/matrizenrechnung/' | relative_url }}">Matrizenrechnung</a> und
+            <a href="{{ '/lernbereiche/lineare-algebra/lineare-gleichungssysteme/' | relative_url }}">Lineare Gleichungssysteme</a></p>
     </section>
 
     <div class="sh-los">

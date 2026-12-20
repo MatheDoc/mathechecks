@@ -650,7 +650,7 @@ if (typeof document !== 'undefined') (function () {
     render();
   }
   const q = () => S.liste[S.nr];
-  /* ---------- Kulisse je Stufe (rein schmückend, Muster wie in der Bude): Himmel, Sterne, Gespann, Silhouette mit etwas, das sich dreht.
+  /* ---------- Kulisse je Stufe (rein schmückend, Muster wie in der Bude): Himmel, Gespann, Silhouette mit etwas, das sich dreht.
      Werkstatt: Werkhalle mit Sheddach, Schornstein und Radschild; Patentinhaberin: Blaupause mit Getriebe; Konzern: Bürotürme mit Firmenrad. ---------- */
   const ORTE = {
     werkstatt: { himmel: ['#0d0906', '#26170c', '#62371a'], schatten: '#070403', linie: '#ffc890', birnen: ['#ffd24a', '#ff9a3c', '#fff1d6'] },
@@ -786,9 +786,6 @@ if (typeof document !== 'undefined') (function () {
   function maleKulisse(t) {
     const g = kx.createLinearGradient(0, 0, 0, KH); g.addColorStop(0, ORT.himmel[0]); g.addColorStop(.62, ORT.himmel[1]); g.addColorStop(1, ORT.himmel[2]);
     kx.fillStyle = g; kx.fillRect(0, 0, KW, KH);
-    kx.fillStyle = '#fff';
-    for (let i = 0; i < 110; i++) { kx.globalAlpha = .2 + .6 * (.5 + .5 * Math.sin(t * (.5 + zufall(i + 900)) + i)); kx.fillRect(zufall(i) * KW, 30 + zufall(i + 500) * KH * .7, 1.6, 1.6); }
-    kx.globalAlpha = 1;
     kx.save(); KULISSEN[stufeJetzt || 'werkstatt'](kx, KW, KH, t); kx.restore();
     gespann(kx, KW, KH, t);
   }

@@ -11,7 +11,7 @@
 <script src="../kasse.js"></script>
 <style>
   :root {
-    --bg: #0f0a06; --panel: rgba(34,24,16,.92); --panel-hi: #33261a; --border: rgba(255,196,140,.18); --papier: #120c07;
+    --bg: #051114; --panel: rgba(11,32,37,.92); --panel-hi: #173e46; --border: rgba(150,225,232,.18); --papier: #040d10;
     --text: #f7f1ea; --body: #d2c7bb; --dim: #9a8c7e; --muted: #5a4f45;
     --gain: #5fe39a; --loss: #ff6b7d; --akzent: #ff7a2f; --kuehl: #5cc8ff; --gold: #ffd24a; --r: 12px;
   }
@@ -19,7 +19,7 @@
   html, body { min-height: 100%; }
   body { margin: 0; color: var(--body); font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); transition: background-color .6s; }
   /* Stufen: nur Flächenfarben; Himmel und Silhouette zeichnet die Kulisse (ORTE im Skript). Datenfarben bleiben gleich. */
-  body.st-flohmarkt { --bg: #0f0a06; --panel: rgba(34,24,16,.92); --panel-hi: #33261a; --border: rgba(255,196,140,.18); --papier: #120c07; }
+  body.st-flohmarkt { --bg: #051114; --panel: rgba(11,32,37,.92); --panel-hi: #173e46; --border: rgba(150,225,232,.18); --papier: #040d10; }
   body.st-shop { --bg: #070b18; --panel: rgba(14,21,44,.92); --panel-hi: #1a2752; --border: rgba(150,185,255,.2); --papier: #060913; }
   body.st-labor { --bg: #08040f; --panel: rgba(24,13,42,.92); --panel-hi: #2c1a4d; --border: rgba(200,160,255,.2); --papier: #07030d; }
   h1, h2, h3 { color: var(--text); margin: 0; font-weight: 700; letter-spacing: -.01em; }
@@ -749,7 +749,7 @@ if (typeof document !== 'undefined') (function () {
 
   /* ---------- Kulisse je Stufe: Himmel, Silhouette, dazu Sohlenabdrücke, die unten durchs Bild laufen ---------- */
   const ORTE = {
-    flohmarkt: { h: ['#3b1d0b', '#1c0f07', '#0b0604'], schatten: '#070403', licht: '#ffb061' },
+    flohmarkt: { h: ['#0e4651', '#08222a', '#030b0e'], schatten: '#020708', licht: '#ffb061' },
     shop: { h: ['#13204a', '#0a1128', '#050814'], schatten: '#03050c', licht: '#7fb4ff' },
     labor: { h: ['#220d40', '#0e0622', '#05020c'], schatten: '#020106', licht: '#b98cff' } };
   const kul = document.getElementById('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, ORT = ORTE.flohmarkt, stufeJetzt = '', kLetzt = 0;

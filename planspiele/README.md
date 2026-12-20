@@ -10,7 +10,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `planspiele.js` | Wahl des Spiels: Kachel markieren, Erläuterung zeigen, „Spielen“ verlinken. Die Wahl steht in der URL (`?spiel=bude`) und im Browser (`localStorage` `planspiele-spiel`). |
 | `planspiele.css` | Nur der Prototyp-Hinweis und die Erläuterung; alles andere aus `spielhalle.css`. |
 | `kasse.js` | Gemeinsamer Baustein aller Planspiele: Kassenanzeige, Stand je Kapitel, Schlösser (siehe „Kasse und Aufstieg“). |
-| `<spiel>/index.html` | Je Spiel eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`), Aufbau in `<spiel>/README.md`. |
+| `<spiel>/index.html` | Je Spiel eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`, `aussenposten`), Aufbau in `<spiel>/README.md`. |
 
 ## Ein Planspiel aufnehmen
 
