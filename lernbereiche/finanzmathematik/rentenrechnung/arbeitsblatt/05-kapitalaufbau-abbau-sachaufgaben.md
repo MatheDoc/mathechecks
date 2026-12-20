@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Kapitalauf- und -abbau im Sachkontext lösen"
 check_id: finanzmathematik__rentenrechnung__05
 gebiet: finanzmathematik

@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Kennzahlen graphisch bestimmen"
 check_id: analysis__marktgleichgewicht-grundlagen__01
 gebiet: analysis

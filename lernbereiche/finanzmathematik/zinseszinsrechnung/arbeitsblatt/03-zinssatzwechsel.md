@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Zinseszins mit Zinssatzwechsel"
 check_id: finanzmathematik__zinseszinsrechnung__03
 gebiet: finanzmathematik

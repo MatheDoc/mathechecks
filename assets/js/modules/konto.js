@@ -1,4 +1,4 @@
-import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20260520-feed-loading";
+import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-strang-e";
 
 function setStatus(message, tone = "neutral") {
   document.querySelectorAll("[data-konto-notice]").forEach((statusNode) => {
@@ -113,8 +113,8 @@ function getAccountRedirectUrl() {
   return buildAccountUrl(getRequestedNextPath());
 }
 
-function getDashboardRedirectUrl() {
-  return buildAccountUrl("/meine-checks/");
+function getMeineChecksRedirectUrl() {
+  return buildAccountUrl(getRequestedNextPath() || "/meine-checks/");
 }
 
 function getPostAuthRedirectUrl(fallbackPath = "") {
@@ -583,7 +583,7 @@ async function handleCredentialAuth(event, supabase) {
   setStatus("Konto wird erstellt ...");
 
   const signUpOptions = {
-    emailRedirectTo: getDashboardRedirectUrl(),
+    emailRedirectTo: getMeineChecksRedirectUrl(),
     data: {
       consent_min_age_16: true,
       consent_privacy_accepted_at: new Date().toISOString(),

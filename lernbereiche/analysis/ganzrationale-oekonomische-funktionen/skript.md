@@ -3,7 +3,6 @@ layout: module
 title: "Ganzrationale ökonomische Funktionen erklärt – Kennzahlen und Berechnungen"
 description: "Ganzrationale ökonomische Funktionen erklärt: Preis-Absatz-, Erlös-, Kosten- und Gewinnfunktion im Angebotspolypol und Angebotsmonopol, Kennzahlen graphisch und rechnerisch bestimmen – mit interaktivem Widget und Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

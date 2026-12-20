@@ -3,7 +3,6 @@ layout: module
 title: Produktlebenszyklus - Vertiefung
 description: Lernbereich Produktlebenszyklus, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

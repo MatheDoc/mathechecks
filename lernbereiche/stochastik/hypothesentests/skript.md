@@ -3,7 +3,6 @@ layout: module
 title: "Hypothesentests erklärt – Entscheidungsregel und Fehlerwahrscheinlichkeiten"
 description: "Hypothesentests erklärt: Grundbegriffe, Entscheidungsregel herleiten, Testparameter aus Fehlerwahrscheinlichkeiten rekonstruieren – Schritt für Schritt."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

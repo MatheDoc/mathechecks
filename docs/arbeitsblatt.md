@@ -168,7 +168,7 @@ Die Aufgaben führen auf den Typ der Trainingsaufgabe hin, nicht auf deren konkr
 - 5 der 10 Test-Fragen zum Ankreuzen, **je Blatt gewählt** (2026-12-14; `data-ab-test="0,3,4,7,9"`, Index 0-basiert): Die Auswahl deckt die Teile des Lernziels und die zentrale Fehlvorstellung des Blatts ab, über die Progression verteilt. Die frühere feste Regel (Fragen 1, 3, 5, 7, 9, `auto`) traf oft nicht den Kern. Antwortreihenfolge fest gemischt, damit Blatt und Lösungsblatt zusammenpassen.
 - Das Lösungsblatt nennt zu jeder falschen Antwort die Fehlvorstellung (Test-Feld `fehler`, automatisch).
 - Mängel der Testfragen selbst (schwache Distraktoren, richtige Antwort am längsten, Verteilung der Buchstaben) sind Sache des Moduls Test, nicht des Blatts; bei der Auswahl schwache Fragen meiden.
-- Keine Selbsteinschätzung auf dem Blatt (entschieden 2026-12-10): Am Ende eines Arbeitsblatts wirkt sie verloren. Ihr Platz ist später „Meine Checks“, wenn Dashboard und Kompetenzliste umgestellt sind. Das Lernziel oben bleibt.
+- Keine Selbsteinschätzung auf dem Blatt (entschieden 2026-12-10): Am Ende eines Arbeitsblatts wirkt sie verloren. Ihr Platz ist später „Meine Checks“. Das Lernziel oben bleibt.
 
 ### Graphen
 

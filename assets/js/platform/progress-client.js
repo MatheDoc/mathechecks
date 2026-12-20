@@ -1,20 +1,10 @@
-import { getSupabaseClient, getSupabaseRuntimeConfig } from "./supabase-client.js?v=20260520-feed-loading";
+import { getSupabaseClient, getSupabaseRuntimeConfig } from "./supabase-client.js?v=20261221-strang-e";
 
 export const ACTIVITY_RECORDED_EVENT = "mathechecks:activity-recorded";
 export const XP_AWARDED_EVENT = "mathechecks:xp-awarded";
-export const FEED_UPDATED_EVENT = "mathechecks:feed-updated";
 
 function normalizeText(value) {
   return String(value || "").trim();
-}
-
-function notifyFeedUpdated() {
-  if (typeof window === "undefined") return;
-  try {
-    window.dispatchEvent(new CustomEvent(FEED_UPDATED_EVENT));
-  } catch {
-    // Ohne Event aktualisiert sich der Feed-Badge erst beim nächsten Fokus.
-  }
 }
 
 function notifyActivityRecorded(row, activityType) {
@@ -26,8 +16,6 @@ function notifyActivityRecorded(row, activityType) {
   } catch {
     // Ohne Event bleibt nur die XP-Anzeige unverändert.
   }
-  // Jede Aktivität kann serverseitig einen Session-Schritt abschließen.
-  notifyFeedUpdated();
 }
 
 async function getAuthenticatedSupabaseClient() {
@@ -93,34 +81,6 @@ export async function recordUserActivity({
     return { ok: true, data };
   } catch (error) {
     console.warn("MatheChecks: Unerwarteter Fehler beim Speichern der Nutzeraktivität.", error);
-    return { ok: false, error };
-  }
-}
-
-// Start-Aktivität eines Lernbereichs für die aktive Session abschließen (idempotent).
-export async function completeSessionStart({ lernbereichSlug }) {
-  const normalizedLernbereichSlug = normalizeText(lernbereichSlug);
-  if (!normalizedLernbereichSlug) {
-    return { ok: false, skipped: true, reason: "missing-input" };
-  }
-
-  try {
-    const auth = await getAuthenticatedSupabaseClient();
-    if (!auth.ok) return auth;
-
-    const { data, error } = await auth.supabase.rpc("complete_session_start", {
-      p_lernbereich_slug: normalizedLernbereichSlug,
-    });
-
-    if (error) {
-      console.warn("MatheChecks: Start-Aktivität konnte nicht abgeschlossen werden.", error);
-      return { ok: false, error };
-    }
-
-    notifyFeedUpdated();
-    return { ok: true, data: Boolean(data) };
-  } catch (error) {
-    console.warn("MatheChecks: Unerwarteter Fehler beim Abschließen der Start-Aktivität.", error);
     return { ok: false, error };
   }
 }

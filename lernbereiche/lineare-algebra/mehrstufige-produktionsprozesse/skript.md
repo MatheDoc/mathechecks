@@ -3,7 +3,6 @@ layout: module
 title: "Mehrstufige Produktionsprozesse erklärt – Produktionsmatrizen und Mengen"
 description: "Mehrstufige Produktionsprozesse erklärt: Verflechtungsdiagramm und Produktionsmatrizen, Input- und Output-Mengen, Lagerprüfung, Kosten, Erlöse und Gewinn, Lagerräumung mit Parameter – mit Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

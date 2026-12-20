@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Die Zinseszinsformel anwenden und umstellen"
 check_id: finanzmathematik__zinseszinsrechnung__01
 gebiet: finanzmathematik

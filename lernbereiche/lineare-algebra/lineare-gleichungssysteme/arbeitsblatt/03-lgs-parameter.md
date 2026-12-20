@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Ein LGS mit unendlich vielen Lösungen lösen"
 check_id: lineare-algebra__lineare-gleichungssysteme__03
 gebiet: lineare-algebra

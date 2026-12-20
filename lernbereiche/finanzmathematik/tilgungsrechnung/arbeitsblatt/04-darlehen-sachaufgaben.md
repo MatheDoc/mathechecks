@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Sachaufgaben zu Annuitätendarlehen"
 check_id: finanzmathematik__tilgungsrechnung__04
 gebiet: finanzmathematik

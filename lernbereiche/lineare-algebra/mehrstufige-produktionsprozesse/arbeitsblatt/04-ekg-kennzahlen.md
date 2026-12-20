@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Kosten, Erlös, Deckungsbeitrag und Gewinn"
 check_id: lineare-algebra__mehrstufige-produktionsprozesse__04
 gebiet: lineare-algebra

@@ -2,12 +2,12 @@
 // Alle Videos des Lernbereichs stehen untereinander (eine Karte pro Check, wie in Training/Recall/Feynman).
 // Zunächst nur das eigene Vorschaubild; erst der Klick lädt den YouTube-Player (youtube-nocookie) und startet ihn.
 // Es läuft höchstens ein Video: Startet ein anderes oder scrollt es aus dem Bild, pausiert es.
-// Kein Fortschritt, kein Feed, keine XP. Einbindung und Datenschutz: videos/README.md
+// Kein Fortschritt, keine XP. Einbindung und Datenschutz: videos/README.md
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261214-abschluss";
+import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-strang-e";
+import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261221-strang-e";
 
 const JUMP_NAV_ID = "video-jump-nav";
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;

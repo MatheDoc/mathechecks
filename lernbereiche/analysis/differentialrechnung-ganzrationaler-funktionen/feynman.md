@@ -3,7 +3,6 @@ layout: module
 title: Differentialrechnung ganzrationaler Funktionen - Feynman
 description: Lernbereich Differentialrechnung ganzrationaler Funktionen, Modul Feynman.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: feynman
 published: true

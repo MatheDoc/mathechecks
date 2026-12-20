@@ -18,7 +18,7 @@ import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261215-
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261217-papier";
 import { enhanceCheckJumpNav } from "./modules/ui/check-jump-nav.js";
-import { getChecksByLernbereich } from "./data/checks-repo.js?v=20260523-checks-url-fix";
+import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-strang-e";
 
 const body = document.body;
 const dokument = document.getElementById("ab-dokument");

@@ -3,7 +3,6 @@ layout: module
 title: Quadratische Funktionen - Vertiefung
 description: Lernbereich Quadratische Funktionen, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

@@ -3,7 +3,6 @@ layout: module
 title: Bedingte Wahrscheinlichkeiten - Vertiefung
 description: Lernbereich Bedingte Wahrscheinlichkeiten, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

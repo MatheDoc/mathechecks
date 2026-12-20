@@ -3,7 +3,6 @@ layout: module
 title: "Marktgleichgewicht erklärt – Gleichgewichtspreis und -menge berechnen"
 description: "Marktgleichgewicht erklärt: Angebots- und Nachfragefunktion, Gleichgewichtspreis und -menge graphisch und rechnerisch bestimmen, Nachfrage- und Angebotsüberschuss bei festgelegtem Preis – mit interaktivem Widget und Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Baumdiagramme vervollständigen mit der Pfadadditionsregel"
 check_id: stochastik__mehrstufige-zufallsexperimente__03
 gebiet: stochastik

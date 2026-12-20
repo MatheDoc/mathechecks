@@ -3,7 +3,6 @@ layout: module
 title: "Zufallsexperimente und Wahrscheinlichkeiten erklärt – mit Beispielen"
 description: "Zufallsexperimente und Wahrscheinlichkeiten erklärt: Ereignisse in Mengenschreibweise, Laplace-Regel, relative Häufigkeiten, Gesetz der großen Zahlen, Satz von Sylvester und Venn-Diagramme."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

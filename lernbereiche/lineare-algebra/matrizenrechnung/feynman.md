@@ -3,7 +3,6 @@ layout: module
 title: Matrizenrechnung - Feynman
 description: Lernbereich Matrizenrechnung, Modul Feynman.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: feynman
 published: true

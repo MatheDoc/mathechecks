@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Die Anzahl der Lösungen mit dem Rangkriterium bestimmen"
 check_id: lineare-algebra__lineare-gleichungssysteme__04
 gebiet: lineare-algebra

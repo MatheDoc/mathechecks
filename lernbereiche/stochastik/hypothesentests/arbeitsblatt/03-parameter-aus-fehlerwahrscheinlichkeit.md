@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Testparameter aus Fehlerwahrscheinlichkeiten bestimmen"
 check_id: stochastik__hypothesentests__03
 gebiet: stochastik

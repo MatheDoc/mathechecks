@@ -3,7 +3,6 @@ layout: module
 title: "Lineare Gleichungssysteme erklärt – Lösungsverfahren und Lösungsarten"
 description: "Lineare Gleichungssysteme erklärt: Lösungsverfahren Schritt für Schritt, Lösungsarten, Rangkriterium und LGS mit Parameter – mit Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

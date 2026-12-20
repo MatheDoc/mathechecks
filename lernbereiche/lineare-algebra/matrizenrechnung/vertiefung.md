@@ -3,7 +3,6 @@ layout: module
 title: Matrizenrechnung - Vertiefung
 description: Lernbereich Matrizenrechnung, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

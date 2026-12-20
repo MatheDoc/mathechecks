@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Lagerräumung: Produktionsvektor zu einer Vorgabe"
 check_id: lineare-algebra__mehrstufige-produktionsprozesse__06
 gebiet: lineare-algebra

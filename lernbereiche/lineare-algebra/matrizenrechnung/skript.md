@@ -3,7 +3,6 @@ layout: module
 title: "Matrizenrechnung erklärt – Multiplikation, Inverse, Matrizengleichungen"
 description: "Matrizenrechnung erklärt: Addition, Multiplikation mit einer Zahl, Matrizenmultiplikation, inverse Matrix mit dem Gauß-Jordan-Algorithmus und Matrizengleichungen – Schritt für Schritt mit Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

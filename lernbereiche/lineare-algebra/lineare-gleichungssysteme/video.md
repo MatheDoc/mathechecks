@@ -3,7 +3,6 @@ layout: module
 title: Lineare Gleichungssysteme - Video
 description: Lernbereich Lineare Gleichungssysteme, Modul Video.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: video
 published: true

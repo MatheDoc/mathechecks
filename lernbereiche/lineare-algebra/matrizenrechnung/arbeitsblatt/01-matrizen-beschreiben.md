@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Matrizen beschreiben"
 check_id: lineare-algebra__matrizenrechnung__01
 gebiet: lineare-algebra

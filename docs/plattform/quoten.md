@@ -4,7 +4,6 @@
 
 Diese Datei ist die kanonische Spezifikation für die check-, lernbereichs- und gebietsübergreifende Trefferquote in MatheChecks. Sie beschreibt den umgesetzten Stand; Änderungen am Verhalten werden hier mitgepflegt.
 
-- Feed-Mechanik (Session-Fortschritt, Empfehlung, Tagesziel) bleibt in `docs/plattform/feed.md`.
 - Tabellen- und RPC-Grenzen zum produktiven System bleiben in `docs/plattform/datenbank.md`.
 - Begriffe in `docs/glossary.md`.
 
@@ -15,7 +14,7 @@ Die Quote ist ein didaktisches Instrument für Kompetenzerleben, keine Zeugnisno
 ## Grundprinzipien
 
 - Es gibt genau **eine** persistente, user-scoped Quotenquelle pro Check (`check_id`).
-- Lernbereichs-, Session- und Gesamtquote sind **Kompositionen** dieser Check-Quote über verschiedene Check-Mengen, kein eigener Rechenweg.
+- Lernbereichs-, Auswahl- und Gesamtquote sind **Kompositionen** dieser Check-Quote über verschiedene Check-Mengen, kein eigener Rechenweg.
 - Die Quote ist ein **Read-Model** über `user_activity_events`; es gibt keine eigene Quoten-Tabelle und keinen materialisierten Quoten-Zustand.
 - Alle Stellschrauben liegen zentral in `public.system_settings` und werden serverseitig gelesen.
 
@@ -80,10 +79,10 @@ Beispiel mit `N = 3`, `d = 0.5`, Taskscores alt→neu `0, 1, 1`:
 
 - **Check-Quote:** wie oben, pro `check_id`.
 - **Lernbereichs-Quote:** Mittel der Check-Quoten **nur der trainierten** Checks dieses Lernbereichs. Untrainierte Checks zählen nicht (Abdeckung/Quantität hat eine eigene Anzeige).
-- **Session-Quote:** Mittel der Check-Quoten der Checks in der aktiven Session (View-Filter auf dieselbe Check-Quote).
+- **Auswahl-Quote:** Mittel der Check-Quoten der Checks in der Auswahl von Meine Checks (View-Filter auf dieselbe Check-Quote).
 - **Gesamt-/Lebenszeitquote:** Mittel der Check-Quoten aller trainierten Checks. Sie nutzt dasselbe Modell und ersetzt die frühere kumulative Micro-Average.
 
-Da nur `check_id` zählt, hebt **jedes** Training eines Checks die Quote — frei oder im Feed, innerhalb oder außerhalb der Session.
+Da nur `check_id` zählt, hebt **jedes** Training eines Checks die Quote, innerhalb oder außerhalb der Auswahl.
 
 ## Erfassung im Event
 
@@ -102,12 +101,11 @@ Der Taskscore wird **serverseitig** aus diesen Rohdaten und `proficiency.retry_p
 
 Seit 2026-12-14 ersetzt der **Modulabschluss** das Abschluss-Popup (`assets/js/modules/ui/modul-abschluss.js`, `assets/css/modul-abschluss.css`; Konzept `lernformate.md`, „Modulabschluss“).
 
-- **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Punkte erkannt oder aufgedeckt sind, Feynman wenn die KI-Auswertung vollständig vorliegt. Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote, Session-Gutschrift), unabhängig davon, ob der Abschluss geöffnet wird.
+- **Fertig** ist ein Modul wie zuvor: Warm-Up nach der letzten Karte, Training wenn jedes Feld richtig oder aufgelöst ist, Test nach der letzten Frage (Auswertungsseite), Recall wenn alle Punkte erkannt oder aufgedeckt sind, Feynman wenn die KI-Auswertung vollständig vorliegt. Der Durchgang wird in diesem Moment gespeichert (Ereignis, Quote), unabhängig davon, ob der Abschluss geöffnet wird.
 - Dann wird der **Hauptknopf unten rechts** im Kartenfuß zu „Zum Abschluss →“. Erst der Klick zeigt die **Abschlussansicht in derselben Karte** (Kopf und Kartenmaß bleiben, kein Overlay): Ergebnis dieses Durchgangs in Prozent (ohne Konto lokal nach derselben Formel wie auf dem Server; Recall und Feynman ohne Konto ohne Zahl), mit Konto die Modulquote mit Tendenz („Trainings-Quote für diesen Check: 72 % → 85 % +13“, Zuwachs grün, Rückgang sachlich), eine Empfehlung mit Hauptknopf und höchstens einer Alternative, im Fuß „← Zurück“ (zur Karte, etwa um Lösungen zu lesen), „Wiederholen“ und „Zur Übersicht“.
 - **Ohne KI-Auswertung** (kein Konto, Tageslimit) heißt der Hauptknopf in Recall und Feynman „Zum Abschluss“ statt „Mit KI auswerten“ und führt ohne Wertung zum Abschluss. Der Anmelde- bzw. Limit-Hinweis steht von Anfang an im Kartenfuß.
 - **Video:** keine Abschlussansicht; das Endbild zeigt „Nochmal“ und die Empfehlung.
-- **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis. Ein solcher Durchgang zählt auch nicht für den Session-Fortschritt.
-- Der Feed-Schritt `start` gilt beim Öffnen der Übersicht als durchgemacht (still).
+- **Ungewerteter Durchgang:** Wurde „Alle Lösungen zeigen“ gewählt, bevor irgendein Feld geprüft war, zählt der **ganze Versuch nicht**. Es wird kein Trainings-Event geschrieben, die Quote bleibt unverändert, und der Abschluss zeigt statt des Ergebnisses einen kurzen Hinweis.
 - Eine neue Trainingsaufgabe wählt man auch am Abzeichen „#n“ im Kartenkopf („Zufällige Aufgabe“ oder Nummer).
 
 ### Ablauf im Training
@@ -125,14 +123,9 @@ Eine Trainingsaufgabe hat eine **Prüfzeile als Kartenfuß** (fest unter dem scr
 
 **Numerische Eingaben:** Ein nicht-numerischer Anhang ohne weitere Ziffern oder Rechenzeichen (Einheiten wie `5 ME`, `12 %`, Sprach-Rauschen) wird toleriert, die Zahl davor gewertet. Folgen nach der Zahl weitere Ziffern oder Rechenzeichen (`2/3`, `3-4`, `5.3.2`), gilt die Eingabe als nicht interpretierbar und wird als falsch gewertet (zählt als Versuch).
 
-### Dashboard-Worklist
+### Anzeige
 
-- Eine Box listet die Session-Checks (oder wahlweise alle Checks) als sortierte Fortschrittsbalken, die schwächsten oben.
-- Klick auf einen Check öffnet das Training dieses Checks. Ein abgeschlossenes Training zählt für den Session-Fortschritt und hebt die Session-Quote, weil diese nur ein View-Filter auf die Check-Quote ist.
-
-### Session-Hervorhebung
-
-Auf Modulseiten gibt es keinen Session-Marker. Der Session-Fokus wird allein über die Dashboard-Worklist transportiert.
+Die Quoten je Modul und Check zeigen die Übersicht eines Lernbereichs und Meine Checks (Bewertungsfarben: `lernformate.md`, „Vorhaben: Meine Checks“). Auf Modulseiten werden Karten von Checks außerhalb der Auswahl abgeschwächt (`ui/session-card-scope.js`).
 
 ## Systemwerte
 
@@ -145,7 +138,7 @@ Neue `public.system_settings`-Schlüssel:
 ## Serverseitige Operationen (Zielbild)
 
 - `get_user_activity_overview()`: liefert u. a. die Gesamtquote als Komposition der Check-Quoten.
-- Eine Worklist-/Proficiency-Projektion liefert pro Check (und je Lernbereich) die aktuelle Quote für Dashboard und Modulabschluss, inklusive vorigem Wert für das Delta.
+- Eine Worklist-/Proficiency-Projektion liefert pro Check (und je Lernbereich) die aktuelle Quote für Übersicht, Meine Checks und Modulabschluss, inklusive vorigem Wert für das Delta.
 
 Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (`user_activity_events`) und abgeleiteter Quote (Read-Model).
 
@@ -156,7 +149,7 @@ Namen sind teils Platzhalter; maßgeblich ist die Trennung zwischen Rohversuch (
 3. Die Lösung eines Felds setzt nur dieses Feld auf `0`; „Alle Lösungen zeigen“ nur die noch offenen. Bereits korrekt geprüfte Felder behalten ihre Scores.
 4. Drei aufeinanderfolgende perfekte Varianten heben die Check-Quote auf `100 %`, auch nach schwachem Start.
 5. Ein alter schwacher Taskscore verliert mit jeder neuen Variante an Gewicht und fällt nach `N` Varianten aus dem Fenster.
-6. Freies Training eines Session-Checks hebt die Session-Quote und zählt als Session-Aktivität.
+6. Training eines Checks der Auswahl hebt die Auswahl-Quote.
 7. Die Lernbereichs-Quote berücksichtigt nur trainierte Checks.
 8. Der Modulabschluss zeigt nach jedem Training mit Konto die Tendenz der Quote; aufwärts motivierend, abwärts sachlich.
 9. `recall`/`feynman` erzeugen keine Quote und kein Delta **in diesem Training-Quote-Modell**. Beide haben eigene, separate Read-Models und ändern nichts am Training-Quote-Verhalten.

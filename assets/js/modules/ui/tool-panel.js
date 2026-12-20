@@ -12,7 +12,7 @@
 
 import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
 import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261219-qf";
-import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261130-notizen";
+import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261221-strang-e";
 
 // Sperren je Modul mit Grund (Tooltip). Test und Recall: Abruf ohne Hilfen; der Rechner bleibt frei.
 const WITHOUT_HELP = (what) => ({

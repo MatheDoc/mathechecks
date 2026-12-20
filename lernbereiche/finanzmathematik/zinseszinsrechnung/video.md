@@ -3,7 +3,6 @@ layout: module
 title: Zinseszinsrechnung - Video
 description: Lernbereich Zinseszinsrechnung, Modul Video.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: video
 published: true

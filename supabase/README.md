@@ -109,61 +109,19 @@ Im aktuellen Projekt lief der MVP bewusst remote-first, weil Docker lokal noch f
 
 ## Aktueller Stand in diesem Repo
 
-- `supabase init` ist bereits erledigt.
-- `supabase link` gegen das Remote-Projekt ist bereits ausgeführt.
-- Die erste MVP-Migration ist bereits in das gehostete Projekt gepusht.
-- Die Folge-Migration `migrations/20260515103000_save_active_learning_session.sql` ist bereits im Remote-Projekt aktiv und ergänzt den Session-Schreibpfad um `create-or-replace` für die aktive Session.
-- Die nächste Migration `migrations/20260515140000_learning_activity_attempts.sql` ergänzt einen ersten Fortschritts-Log für explizite Recall-/Feynman-Abschlüsse.
-- Die Folge-Migration `migrations/20260516093000_session_check_state_v1.sql` führt `session_check_state`, `complete_current_training_step(...)` und die erste echte Check-Pipeline-Projektion ein.
-- Dieselbe Migration erweitert `save_active_learning_session(...)` um `p_included_check_ids`, damit Session-Umfang und Check-State-Zeilen gemeinsam synchronisiert werden.
-- Die Folge-Migration `migrations/20260516101500_delete_active_learning_session.sql` ergänzt `delete_active_learning_session()` für das vollständige Löschen der aktiven Session samt zugehöriger Session-Projektionen.
-- Die Folge-Migration `migrations/20260516130000_flashcards_feed_rounds.sql` ergänzt `session_activity_state`, serverseitige Flashcard-Durchgänge und die RPCs `get_or_create_flashcard_round(...)`, `record_flashcard_review(...)` und `resolve_flashcard_round(...)`.
-- Die Folge-Migration `migrations/20260516143000_fix_flashcard_round_rpc_ambiguity.sql` ersetzt `get_or_create_flashcard_round(...)` mit eindeutig qualifizierten Spaltennamen, damit Flashcard-Durchgänge im Feed zuverlässig geladen werden.
-- Die Folge-Migration `migrations/20260517110000_delete_current_user_account.sql` ergänzt `delete_current_user_account(...)` für die bestätigte Selbstlöschung des aktuell angemeldeten Auth-Users samt kaskadierender Plattformdaten.
-- Die Folge-Migration `migrations/20260518170000_fix_save_active_learning_session_lernbereich_slug_ambiguity.sql` behebt die Laufzeitmehrdeutigkeit in `save_active_learning_session(...)`, damit das Speichern aktiver Sessions trotz Feed-/Flashcard-Sync wieder zuverlässig funktioniert.
-- `_config.yml` enthält `supabase_url` und `supabase_anon_key`; Topbar und `konto.html` lesen diese Werte zur Laufzeit.
-- `konto.html` deckt aktuell E-Mail-/Passwort-Anmeldung, Registrierung, OAuth-Anmeldung über konfigurierte externe Provider, lokalen Logout, Passwortänderung und bestätigte Kontolöschung ab.
-- `dashboard.html` liest, speichert und löscht die aktive Lern-Session über Supabase; die primäre Feed-Karte zeigt die Empfehlung aus `get_feed_recommendation(...)`, der Session-Fortschritt kommt aus `session_activity_completions`.
-- Die Migration `migrations/20261121120000_feed_simplification.sql` vereinfacht den Feed: jede abgeschlossene Aktivität zählt über `record_user_activity(...)` bzw. `complete_session_start(...)` für die Session; Cursor, Lock und Zeitfenster entfallen (Spezifikation: `docs/plattform/feed.md`); `migrations/20261121130000_feed_legacy_cleanup.sql` entfernt die zugehörigen Tabellen, Spalten, Funktionen und Systemwerte.
-- `supabase start` ist noch nicht möglich, weil Docker lokal fehlt.
-
-## Aktueller MVP-Stand
-
-- Die erste Migration für Benutzerverwaltung und Lern-Sessions liegt in `migrations/20260514170000_benutzerverwaltung_mvp.sql`.
-- Die aktive Folge-Migration liegt in `migrations/20260515103000_save_active_learning_session.sql` und führt `save_active_learning_session(...)` für das Anlegen, Ersetzen oder Leeren der aktiven Session ein.
-- Die nächste Folge-Migration liegt in `migrations/20260515140000_learning_activity_attempts.sql` und führt `learning_activity_attempts` plus `record_check_module_attempt(...)` für Recall-/Feynman-Abschlüsse ein.
-- Die Folge-Migration `migrations/20260516093000_session_check_state_v1.sql` führt `session_check_state` plus `complete_current_training_step(...)` für den ersten serverseitigen Trainingsübergang ein.
-- Die Folge-Migration `migrations/20260516101500_delete_active_learning_session.sql` führt `delete_active_learning_session()` für das vollständige Löschen der aktiven Session ein.
-- Die Folge-Migration `migrations/20260516130000_flashcards_feed_rounds.sql` führt die erste lernbereichsweite Feed-Projektion und serverseitige Flashcard-Runden ein.
-- Die Folge-Migration `migrations/20260516143000_fix_flashcard_round_rpc_ambiguity.sql` behebt die RPC-Laufzeitmehrdeutigkeit beim Erzeugen/Laden eines Flashcard-Durchgangs.
-- Die Folge-Migration `migrations/20260517110000_delete_current_user_account.sql` führt `delete_current_user_account(...)` für die bestätigte Kontolöschung ein.
-- Die Folge-Migration `migrations/20260518170000_fix_save_active_learning_session_lernbereich_slug_ambiguity.sql` behebt die RPC-Laufzeitmehrdeutigkeit beim Speichern der aktiven Session.
-- Schreibzugriffe laufen im MVP über RPCs statt über freie Tabellen-CRUDs.
-- Lokale Auth-Redirects sind auf den Jekyll-Dev-Server unter `http://127.0.0.1:4001` bzw. `http://localhost:4001` ausgerichtet.
-- Die Frontend-Brücke liest optionale Jekyll-Werte `supabase_url` und `supabase_anon_key` und aktiviert damit Topbar und `konto.html`.
-- Die Frontend-Brücke liest `supabase_oauth_providers` aus `_config.yml`; aktuell werden `google` und `apple` als OAuth-Buttons in `konto.html` gerendert.
-- E-Mail-Link-, OAuth- und Recovery-Redirects führen auf `konto.html` zurück; ein separater Auth-Callback ist nicht nötig.
-- `dashboard.html` lädt, speichert und löscht die aktive Lern-Session inzwischen über Supabase; die Session-Auswahl arbeitet dort mit stabilen `check_id`-Werten.
-- Feed-Links öffnen Module normal (`?check_id=…`); es gibt keinen Feed-Kontext mehr.
-
-## Aktuelle Frontend-Feed-Semantik
-
-- `activity_key` identifiziert eine Session-Aktivität, zum Beispiel `check:<check_id>:training` oder `lernbereich:<slug>:start`.
-- Session-Aktivitäten haben keinen eigenen Feed-Kontext mehr; Abschluss läuft überall über das Haken-Icon und das einheitliche Abschluss-Popup.
-
-## Noch offen
-
-- Docker ist lokal noch nicht installiert; `supabase start` funktioniert erst danach.
-- Die primäre checkbezogene Dashboard-Feed-Karte ist angebunden; vollständige Feed-Liste, Sidebar-Projektion und Fortschrittskarten lesen noch nicht vollständig aus persistenten Plattformdaten.
-- Automatisierte Trainingsversuche auf Fragenebene und das Warm-Up pro Check (`warmup`) werden noch nicht persistiert.
-- Gehostete Auth-Einstellungen wie SMTP, Redirect-URLs und Rate Limits liegen aktuell im Supabase-Dashboard und nicht versioniert im Repo.
+- `supabase init` und `supabase link` gegen das Remote-Projekt sind erledigt; `supabase start` geht erst mit Docker, das lokal fehlt. Gearbeitet wird remote-first.
+- Was welche Tabelle und RPC leistet, steht in `docs/plattform/datenbank.md`; verbindlich sind die Migrationen (die neueste Definition gilt).
+- `_config.yml` enthält `supabase_url`, `supabase_anon_key` und `supabase_oauth_providers` (aktuell `google`, `apple`); Topbar und `konto.html` lesen diese Werte zur Laufzeit. E-Mail-Link-, OAuth- und Recovery-Redirects führen auf `konto.html` zurück; lokal auf den Jekyll-Dev-Server unter `http://127.0.0.1:4001` bzw. `http://localhost:4001`.
+- Schreibzugriffe laufen über RPCs statt über freie Tabellen-CRUDs.
+- Die Lern-Session ist nur noch die Auswahl von Meine Checks (`/meine-checks/`): Name, Zieltermin, Lernbereiche, abgewählte Checks, gespeichert über `save_active_learning_session`. Feed, Session-Fortschritt, geteilte Sessions und Dashboard sind mit `migrations/20261221120000_feed_und_dashboard_entfernen.sql` entfernt; Flashcards und Retention schon mit `migrations/20261213120000_flashcards_und_retention_entfernen.sql`.
+- Gehostete Auth-Einstellungen wie SMTP, Redirect-URLs und Rate Limits liegen im Supabase-Dashboard und nicht versioniert im Repo.
 
 ## Remote-first: Aktueller Stand
 
 - Die Supabase Project URL ist in `_config.yml` verdrahtet.
 - Der publishable anon key ist in `_config.yml` verdrahtet.
 - Der Project Ref ist lokal per `supabase link` hinterlegt.
-- Die bisherigen Datenbankmigrationen bis einschließlich `20260518170000_fix_save_active_learning_session_lernbereich_slug_ambiguity.sql` sind bereits im Remote-Projekt aktiv.
+- Welche Migrationen im Remote-Projekt aktiv sind, zeigt `supabase migration list --remote`.
 - Für weitere Remote-Deploys kann direkt `& .\supabase\deploy-remote.ps1` verwendet werden; das Skript führt Datenbankmigrationen und die beiden Edge-Function-Deploys aus. Falls nötig wird die CLI über `-SupabaseExe` explizit angegeben.
 - Das SMTP-Setup für das gehostete Projekt wird im Supabase-Dashboard gepflegt.
 

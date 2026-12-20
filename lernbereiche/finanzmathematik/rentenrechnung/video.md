@@ -3,7 +3,6 @@ layout: module
 title: Rentenrechnung - Video
 description: Lernbereich Rentenrechnung, Modul Video.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: video
 published: true

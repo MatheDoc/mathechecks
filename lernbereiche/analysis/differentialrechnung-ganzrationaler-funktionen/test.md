@@ -3,7 +3,6 @@ layout: module
 title: Differentialrechnung ganzrationaler Funktionen - Test
 description: Lernbereich Differentialrechnung ganzrationaler Funktionen, Modul Test.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: test
 published: true

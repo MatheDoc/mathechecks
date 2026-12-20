@@ -3,7 +3,6 @@ layout: module
 title: Zufallsexperimente und Wahrscheinlichkeiten - Training
 description: Lernbereich Zufallsexperimente und Wahrscheinlichkeiten, Modul Training.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: training
 published: true

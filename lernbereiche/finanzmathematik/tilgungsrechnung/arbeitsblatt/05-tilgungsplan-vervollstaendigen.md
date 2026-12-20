@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Tilgungsplan vervollständigen"
 check_id: finanzmathematik__tilgungsrechnung__05
 gebiet: finanzmathematik

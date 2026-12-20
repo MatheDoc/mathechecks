@@ -3,7 +3,6 @@ layout: module
 title: Zufallsexperimente und Wahrscheinlichkeiten - Vertiefung
 description: Lernbereich Zufallsexperimente und Wahrscheinlichkeiten, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

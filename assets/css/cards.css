@@ -271,59 +271,6 @@
     position: relative;
 }
 
-.check-card__actions-trigger {
-    list-style: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 28px;
-    min-height: var(--dcc-header-action-size);
-    border: 0;
-    background: transparent;
-    color: var(--dcc-accent, var(--text));
-    cursor: pointer;
-    padding: 0px 0px;
-    border-radius: 12px;
-    transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-}
-
-.check-card__actions-trigger:hover {
-    color: var(--dcc-accent, var(--text));
-    background: color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, var(--surface-hi));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--dcc-accent, var(--text)) 10%, transparent);
-}
-
-.check-card__actions-trigger:focus-visible {
-    outline: none;
-    color: var(--dcc-accent, var(--text));
-    background: color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, var(--surface-hi));
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dcc-accent, var(--text)) 18%, transparent);
-}
-
-.check-card__actions-trigger::-webkit-details-marker {
-    display: none;
-}
-
-.check-card__actions-menu[open] .check-card__actions-trigger {
-    color: var(--dcc-accent, var(--text));
-    background: color-mix(in srgb, var(--dcc-accent, var(--text)) 12%, var(--surface-hi));
-}
-
-.check-card__actions-dots {
-    display: inline-grid;
-    grid-auto-flow: row;
-    gap: 2.5px;
-    align-items: center;
-    justify-items: center;
-}
-
-.check-card__actions-dots .dot {
-    width: 3.5px;
-    height: 3.5px;
-    border-radius: 50%;
-    background: currentColor;
-}
-
 .check-card__actions-popover {
     top: calc(100% + 6px);
     right: 0;
@@ -420,27 +367,6 @@
 .check-card__task-picker-btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
-}
-
-.feed-card-menu__svg {
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.menu__item--disabled,
-.menu__item--disabled:disabled {
-    cursor: not-allowed;
-    opacity: 0.46;
-}
-
-.menu__item--disabled:hover {
-    background: transparent;
-    color: var(--text-body);
 }
 
 .menu__item--pending .check-card__actions-icon {

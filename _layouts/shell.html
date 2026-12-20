@@ -7,7 +7,7 @@
     {% include supabase-runtime-config.html %}
 </head>
 
-<body class="page-shell {{ page.body_class | default: 'page-dashboard' }}"
+<body class="page-shell {{ page.body_class }}"
     data-lernbereich="{{ page.lernbereich | default: '' | escape }}"
     data-module-key="{{ page.module_key | default: '' | escape }}"
     data-prototype-key="{{ page.prototype_key | default: '' | escape }}"
@@ -40,7 +40,7 @@
     <script type="module" src="{{ page.module_script | relative_url }}"></script>
     {% endif %}
     {% include theme-script.html %}
-    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261215-zahlformat' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261221-strang-e' | relative_url }}"></script>
     {{ page.after_scripts }}
 </body>
 

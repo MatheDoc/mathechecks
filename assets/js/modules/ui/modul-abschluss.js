@@ -4,7 +4,7 @@
 // Karte (zeigeModulAbschluss): Ergebnis dieses Durchgangs, mit Konto die Modulquote mit Tendenz, eine
 // Empfehlung (Regeln in empfehlungFuer) und schlicht „Wiederholen“ und „Zur Übersicht“.
 // „Zurück“ blendet die Karte wieder ein (z. B. um Lösungen nachzulesen).
-import { getChecksByLernbereich } from "../../data/checks-repo.js?v=20260523-checks-url-fix";
+import { getChecksByLernbereich } from "../../data/checks-repo.js?v=20261221-strang-e";
 
 const MODULE = {
   video: { name: "Video", quote: null },

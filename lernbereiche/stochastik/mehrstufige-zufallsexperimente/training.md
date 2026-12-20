@@ -3,7 +3,6 @@ layout: module
 title: Mehrstufige Zufallsexperimente - Training
 description: Lernbereich Mehrstufige Zufallsexperimente, Modul Training.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: training
 published: true

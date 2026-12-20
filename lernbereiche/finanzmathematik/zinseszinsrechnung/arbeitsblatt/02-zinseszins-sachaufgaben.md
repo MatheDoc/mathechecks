@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Sachaufgaben zur Zinseszinsrechnung"
 check_id: finanzmathematik__zinseszinsrechnung__02
 gebiet: finanzmathematik

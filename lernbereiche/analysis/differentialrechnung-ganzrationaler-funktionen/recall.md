@@ -3,7 +3,6 @@ layout: module
 title: Differentialrechnung ganzrationaler Funktionen - Recall
 description: Lernbereich Differentialrechnung ganzrationaler Funktionen, Modul Recall.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: recall
 published: true

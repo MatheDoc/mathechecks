@@ -3,7 +3,6 @@ layout: module
 title: Quadratische Funktionen - Training
 description: Lernbereich Quadratische Funktionen, Modul Training.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: training
 published: true

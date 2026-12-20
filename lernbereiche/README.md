@@ -6,7 +6,7 @@ Einstieg ist die **Übersicht** (`index.md`, erreichbar unter der Ordner-URL `/l
 
 Verbindliche Modultypen pro Lernbereich, in der Reihenfolge der Navigation (`_data/moduletypen.yml`): `video`, `warmup`, `training`, `test`, `recall`, `feynman`, `skript`, wo vorhanden `arbeitsblatt` (eine Seite je Check, `arbeitsblatt/NN-<sammlung>.md`, Regeln: `docs/arbeitsblatt.md`).
 
-Die sechs Module von `video` bis `feynman` gibt es pro Check, in dieser didaktischen Reihenfolge. Training, Test, Recall und Feynman bilden zugleich die Kette, nach der der Feed empfiehlt (`docs/plattform/feed.md`); Video und Warm-Up sind optionale Einstiege ohne Feed.
+Die sechs Module von `video` bis `feynman` gibt es pro Check, in dieser didaktischen Reihenfolge. Video und Warm-Up sind optionale Einstiege.
 
 `video` und `warmup` sind in jedem Lernbereich als Reiter vorhanden, enthalten aber nur die Checks mit vorhandenem Video bzw. Warm-Up-Daten (→ `videos/README.md`, `_data/warmup/README.md`).
 

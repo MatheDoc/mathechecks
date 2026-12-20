@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Entscheidungsregel anwenden und Fehlerwahrscheinlichkeiten bestimmen"
 check_id: stochastik__hypothesentests__01
 gebiet: stochastik

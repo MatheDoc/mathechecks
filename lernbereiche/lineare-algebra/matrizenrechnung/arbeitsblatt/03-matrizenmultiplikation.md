@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Matrizen multiplizieren"
 check_id: lineare-algebra__matrizenrechnung__03
 gebiet: lineare-algebra

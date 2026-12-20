@@ -3,7 +3,6 @@ layout: module
 title: "Bedingte Wahrscheinlichkeiten erklärt – Baumdiagramme und Vier-Felder-Tafeln"
 description: "Bedingte Wahrscheinlichkeiten erklärt: Berechnung mit Baumdiagrammen und Vier-Felder-Tafeln, und stochastische Unabhängigkeit."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

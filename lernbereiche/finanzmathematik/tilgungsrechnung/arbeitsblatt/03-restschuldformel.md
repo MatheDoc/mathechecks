@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Restschuld und letzte Annuität berechnen"
 check_id: finanzmathematik__tilgungsrechnung__03
 gebiet: finanzmathematik

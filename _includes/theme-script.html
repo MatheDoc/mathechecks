@@ -105,57 +105,6 @@
     })();
 
     (function () {
-        const feedSidebar = document.getElementById('feedSidebar');
-        if (!feedSidebar) return;
-
-        const feedCards = Array.from(feedSidebar.querySelectorAll('.action-card[data-feed-slot]'));
-        if (feedCards.length === 0) return;
-
-        const searchParams = new URLSearchParams(window.location.search);
-        const lernbereich =
-            (typeof window.lernbereich === 'string' && window.lernbereich.trim()) ||
-            searchParams.get('lernbereich') ||
-            document.body?.dataset?.lernbereich ||
-            '';
-
-        if (!lernbereich) return;
-
-        fetch('/checks.json')
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error('checks.json konnte nicht geladen werden');
-                }
-                return response.json();
-            })
-            .then((entries) => {
-                if (!Array.isArray(entries)) return;
-
-                const checks = entries
-                    .filter((entry) => entry && entry.Lernbereich === lernbereich)
-                    .sort((a, b) => (Number(a.Nummer) || 0) - (Number(b.Nummer) || 0));
-
-                if (checks.length === 0) return;
-
-                feedCards.forEach((card, index) => {
-                    const titleNode = card.querySelector('.action-title');
-                    if (!titleNode) return;
-
-                    const slot = Number(card.dataset.feedSlot) || index + 1;
-                    const check = checks[slot - 1] || checks[index];
-                    if (!check) return;
-
-                    const schlagwort = typeof check.Schlagwort === 'string' ? check.Schlagwort.trim() : '';
-                    if (schlagwort) {
-                        titleNode.textContent = schlagwort;
-                    }
-                });
-            })
-            .catch(() => {
-                // Keep the hardcoded fallback labels when dynamic feed data is unavailable.
-            });
-    })();
-
-    (function () {
         const analyticsState = window.MatheChecksAnalytics;
         if (!analyticsState || !analyticsState.measurementId) return;
 

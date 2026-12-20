@@ -18,7 +18,7 @@
     color: var(--rose);
 }
 
-/* ── Begrüßung (aus dem bisherigen Dashboard): Satz nach Tageszeit, Datum, Streak ── */
+/* ── Begrüßung: Satz nach Tageszeit, Datum, Streak ── */
 .mc-gruss {
     margin-bottom: 26px;
     padding-bottom: 22px;
@@ -88,6 +88,29 @@
 
 .mc-knoepfe--eng {
     margin-top: 0;
+}
+
+/* ── Geöffneter Teilen-Link ── */
+.mc-geteilt {
+    margin-bottom: 18px;
+}
+
+.mc-geteilt__marke {
+    margin: 0 0 8px;
+    color: var(--text-dim);
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.mc-geteilt .mc-kopf__titel {
+    font-size: 1.6rem;
+}
+
+.mc-geteilt__hinweis {
+    margin: 12px 0 14px;
+    color: var(--text-body);
 }
 
 /* ── Checks je Lernbereich: Zeile und Raster unverändert aus uebersicht.css ── */

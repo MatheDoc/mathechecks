@@ -33,10 +33,10 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 |---|---|
 | `docs/datenmodell.md` | Wo welche Inhalte liegen, Feldsemantik von `checks.json` |
 | `docs/inhalte.md` | Inhaltsstandards für Checks, Skript, Beispiele, Tipps, Abiturbezug |
-| `docs/glossary.md` | Begriffe (Session, Feed, Quote, XP …) |
+| `docs/glossary.md` | Begriffe (Session, Quote, XP …) |
 | `docs/widgets.md` | Skript-Widgets |
 | `docs/rechner-architektur.md` | Taschenrechner |
-| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept); Spiele und Gamification (`spiele.md`, Konzept, Planspiel-Prototypen mit Startseite in `planspiele/`, Arcade-Spiele mit Startseite in `spielhalle/`, jeweils mit README zum Aufbau) |
+| `docs/plattform/` | Quoten, Datenbank und Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept); Spiele und Gamification (`spiele.md`, Konzept, Planspiel-Prototypen mit Startseite in `planspiele/`, Arcade-Spiele mit Startseite in `spielhalle/`, jeweils mit README zum Aufbau) |
 | `docs/arbeitsblatt.md` | Modul Arbeitsblatt: Gerüst, Regeln je Baustein, Umsetzung (Skill `/arbeitsblatt-erstellen`) |
 
 ## LaTeX-Konvention

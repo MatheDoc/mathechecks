@@ -3,7 +3,6 @@ layout: module
 title: Lineare Gleichungssysteme - Recall
 description: Lernbereich Lineare Gleichungssysteme, Modul Recall.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: recall
 published: true

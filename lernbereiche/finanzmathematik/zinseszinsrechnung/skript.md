@@ -3,7 +3,6 @@ layout: module
 title: "Zinseszinsrechnung erklärt – Zinseszinsformel, Zinssatzwechsel und Kapitalvergleich"
 description: "Zinseszinsrechnung Schritt für Schritt: Zinsfaktor bilden, Zinseszinsformel nach jeder Größe umformen, Sachaufgaben lösen, Zinssatzwechsel berechnen und Angebote über Barwerte vergleichen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

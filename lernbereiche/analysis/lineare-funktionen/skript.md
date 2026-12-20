@@ -3,7 +3,6 @@ layout: module
 title: "Lineare Funktionen erklärt – Geradengleichung, Steigung, Anwendungen"
 description: "Lineare Funktionen erklärt: Darstellungsformen, Rechnen mit Geradengleichungen und Anwendungen – Schritt für Schritt mit Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

@@ -3,7 +3,6 @@ layout: module
 title: Mehrstufige Zufallsexperimente - Video
 description: Lernbereich Mehrstufige Zufallsexperimente, Modul Video.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: video
 published: true

@@ -3,7 +3,6 @@ layout: module
 title: "Differentialrechnung erklärt – Ableitung, Extrempunkte, Wendepunkte"
 description: "Differentialrechnung ganzrationaler Funktionen: Änderungsrate, Tangente, Ableitungsgraph, Extrem- und Wendepunkte, Monotonie und Steckbriefaufgaben – anschaulich erklärt."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

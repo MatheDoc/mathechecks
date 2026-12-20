@@ -1,10 +1,10 @@
 ---
 layout: shell
 title: "Konzept"
-description: "Die Lernarchitektur von MatheChecks: Check-Ketten aus Training, Recall, Feynman und Test, Erfolgsquoten, KI-Rückmeldung mit vorbereitetem Kontext und Spaced Repetition."
+description: "Die Lernarchitektur von MatheChecks: Checks mit Training, Recall, Feynman und Test, Erfolgsquoten, KI-Rückmeldung mit vorbereitetem Kontext und eigene Check-Auswahl."
 permalink: /konzept.html
 body_class: page-legal page-static-narrow page-konzept
-page_css: /assets/css/info-pages.css?v=20261213-ohne-modulfarben
+page_css: /assets/css/info-pages.css?v=20261221-strang-e
 show_footer: true
 ---
 
@@ -63,47 +63,14 @@ Zwei weitere Seiten ergänzen die Checks in jedem Lernbereich:
 </div>
 
 
-# Feed-unterstütztes Lernen
+# Meine Checks
 
-Nach der Registrierung stellst du dir eine individuelle Lernsession zusammen, die aus Lernbereichen und Checks deiner Wahl besteht. MatheChecks führt dich anschließend über einen intelligenten Feed durch deine Session und zeigt dir dabei deinen quantitativen und qualitativen Lernfortschritt. So entsteht mit der Zeit ein verlässlicher Überblick über den eigenen Lernstand und die eigene Kompetenzentwicklung.
-
-
-## Quantitativer Fortschritt
-
-Jeder Check durchläuft eine Kette aus vier Aktivitäten: Training, Recall, Feynman und Test. Der Feed gibt jederzeit eindeutig vor, welche dieser Aktivitäten als Nächstes ansteht. So wird die Session zeitlich strukturiert und kann bis zum gewünschten Zieldatum Schritt für Schritt absolviert werden.
-
-Die Ketten mehrerer Checks laufen zeitlich leicht versetzt und überlappen sich. So wechseln sich verschiedene Kompetenzen immer wieder ab, statt in Blöcken trainiert zu werden. Zudem liegen die Glieder einer Kette mit zeitlichem Abstand auseinander. Zwischen den Aktivitäten kann somit ein Teil des Gelernten wieder verblassen, denn gerade das erneute Erinnern trägt dazu bei, Wissen nachhaltig zu verankern.
-
-## Qualitativer Fortschritt
-
-Für Training, Recall, Feynman und Test wird jeweils eine Erfolgsquote ermittelt. Sie wird übersichtlich im Dashboard dargestellt und lässt sich jederzeit und unabhängig vom quantitativen Fortschritt verbessern. Auch hier gibt MatheChecks Hinweise, wann sich eine Wiederholung lohnt.
-
-## Übersicht
-
-<div class="konzept-panel">
-    <div class="konzept-controls">
-        <button class="konzept-play" id="konzeptPlayBtn" type="button">▶ Ablauf abspielen</button>
-        <span class="konzept-status" id="konzeptStatus">bereit</span>
-    </div>
-    <div class="konzept-scroll">
-        <svg class="konzept-svg" id="konzeptSvg" viewBox="0 0 726 597" role="img"
-            aria-label="Animierte Grafik: drei zeitlich versetzte Check-Ketten aus Training, Recall, Feynman und Test, darunter vier beispielhafte Erfolgsquoten-Ringe"></svg>
-    </div>
-    <div class="konzept-legend">
-        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">T</span> Training</div>
-        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">R</span> Recall</div>
-        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">F</span> Feynman</div>
-        <div class="konzept-legend__item"><span class="konzept-legend__kuerzel">Te</span> Test</div>
-    </div>
-    <p class="konzept-note">Oben: drei Check-Ketten im zeitlichen Ablauf. Unten: vier beispielhafte Erfolgsquoten. Sie füllen sich, sobald der Ablauf ihren Knoten passiert, und steigen danach unabhängig weiter. Klick auf einen Ring: erneut üben.</p>
-</div>
+Nach der Anmeldung stellst du dir unter [Meine Checks]({{ '/meine-checks/' | relative_url }}) eine eigene Auswahl aus Lernbereichen und Checks zusammen, zum Beispiel für die nächste Klausur, auf Wunsch mit Namen und Zieltermin. Zu jedem Check siehst du dort deine Erfolgsquoten in Warm-Up, Training, Test, Recall und Feynman und springst direkt in jedes Modul. Die Quoten stützen sich auf deine letzten Durchgänge, jüngere zählen stärker. So erkennst du jederzeit, wo du sicher bist und wo sich eine Wiederholung lohnt.
 
 
 
-# Lernen ohne Feed
+# Freies Lernen
 
-Der Feed führt dich strukturiert durch deine Session. Du kannst MatheChecks aber auch unabhängig vom Feed nutzen, zum Beispiel um gezielt einzelne Aufgaben zu bearbeiten oder im Skript etwas nachzulesen.
+Du kannst MatheChecks auch ohne eigene Auswahl nutzen, zum Beispiel um gezielt einzelne Aufgaben zu bearbeiten oder im Skript etwas nachzulesen.
 
 Außerdem kannst du vorbereitete KI-Lernpartner in einen KI-Chat deiner Wahl übernehmen. Bei den Trainingsaufgaben hilft dir die KI, die konkrete Aufgabe Schritt für Schritt bis zur Lösung durchzurechnen. Beim Feynman-Check ist sie dein Sparringspartner, dem du das Konzept möglichst genau und kleinschrittig erklärst. In beiden Rollen ist die KI mit dem pädagogischen und fachlichen Kontext des Checks ausgestattet.
-
-<script src="{{ '/assets/js/konzept-grafik.js?v=20260827-test-ring' | relative_url }}" defer></script>

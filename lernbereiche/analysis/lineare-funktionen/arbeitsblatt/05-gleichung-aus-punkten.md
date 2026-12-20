@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Gleichung einer linearen Funktion aus zwei Punkten"
 check_id: analysis__lineare-funktionen__05
 gebiet: analysis

@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Angebote mit Renten über Barwerte vergleichen"
 check_id: finanzmathematik__rentenrechnung__06
 gebiet: finanzmathematik

@@ -3,7 +3,6 @@ layout: module
 title: "Zufallsgrößen erklärt – Erwartungswert, Standardabweichung, Verteilungen"
 description: "Zufallsgrößen erklärt: Wahrscheinlichkeitsverteilungen aufstellen, Erwartungswert und Standardabweichung berechnen und interpretieren – mit Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

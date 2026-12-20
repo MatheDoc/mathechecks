@@ -1,14 +1,16 @@
-import { getSupabaseClient, getSupabaseRuntimeConfig } from "../../platform/supabase-client.js?v=20260520-feed-loading";
+import { getSupabaseClient, getSupabaseRuntimeConfig } from "../../platform/supabase-client.js?v=20261221-strang-e";
 
 const CARD_SELECTOR = ".check-card";
 const REFRESH_MIN_INTERVAL_MS = 30000;
 
-let sessionCheckIds = null;
+let sessionSelection = null;
 let observer = null;
 let scanScheduled = false;
 let lastLoadAt = 0;
 
-async function loadSessionCheckIds() {
+// Auswahl aus Meine Checks: Lernbereiche der aktiven Session ohne abgewählte Checks.
+// Liefert null, wenn keine Auswahl besteht (dann wird nichts markiert).
+async function loadSessionSelection() {
   if (!getSupabaseRuntimeConfig().configured) return null;
   const supabase = await getSupabaseClient();
   if (!supabase) return null;
@@ -27,16 +29,27 @@ async function loadSessionCheckIds() {
   const sessionId = Array.isArray(sessions) ? sessions[0]?.id : null;
   if (!sessionId) return null;
 
-  const { data: rows, error: rowsError } = await supabase
-    .from("session_check_state")
-    .select("check_id")
-    .eq("session_id", sessionId);
-  if (rowsError) throw rowsError;
+  const [lernbereiche, ausschluesse] = await Promise.all([
+    supabase.from("session_lernbereiche").select("lernbereich_slug").eq("session_id", sessionId),
+    supabase.from("session_check_exclusions").select("check_id").eq("session_id", sessionId),
+  ]);
+  if (lernbereiche.error) throw lernbereiche.error;
+  if (ausschluesse.error) throw ausschluesse.error;
 
-  const ids = new Set(
-    (Array.isArray(rows) ? rows : []).map((row) => String(row?.check_id || "").trim()).filter(Boolean),
+  const slugs = new Set(
+    (lernbereiche.data || []).map((row) => String(row?.lernbereich_slug || "").trim()).filter(Boolean),
   );
-  return ids.size ? ids : null;
+  if (!slugs.size) return null;
+  const excluded = new Set(
+    (ausschluesse.data || []).map((row) => String(row?.check_id || "").trim()).filter(Boolean),
+  );
+  return { slugs, excluded };
+}
+
+// check_id hat die Form <gebiet>__<lernbereich>__<NN>.
+function isInSelection(checkId) {
+  const slug = checkId.split("__")[1] || "";
+  return sessionSelection.slugs.has(slug) && !sessionSelection.excluded.has(checkId);
 }
 
 function resolveCardCheckId(card) {
@@ -45,7 +58,7 @@ function resolveCardCheckId(card) {
 
 function applyScope(card) {
   const checkId = resolveCardCheckId(card);
-  const outside = Boolean(sessionCheckIds && checkId && !sessionCheckIds.has(checkId));
+  const outside = Boolean(sessionSelection && checkId && !isInSelection(checkId));
   if (outside) {
     if (card.dataset.sessionScope !== "outside") card.dataset.sessionScope = "outside";
   } else if (card.hasAttribute("data-session-scope")) {
@@ -76,25 +89,25 @@ function ensureObserver() {
   });
 }
 
-async function refreshSessionCheckIds() {
+async function refreshSessionSelection() {
   lastLoadAt = Date.now();
   try {
-    sessionCheckIds = await loadSessionCheckIds();
+    sessionSelection = await loadSessionSelection();
   } catch (error) {
     console.warn("MatheChecks: Session-Checks für Kartenmarkierung konnten nicht geladen werden.", error);
-    sessionCheckIds = null;
+    sessionSelection = null;
   }
-  if (sessionCheckIds) ensureObserver();
+  if (sessionSelection) ensureObserver();
   scheduleScan();
 }
 
 export function initSessionCardScope() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
 
-  void refreshSessionCheckIds();
+  void refreshSessionSelection();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible") return;
     if (Date.now() - lastLoadAt < REFRESH_MIN_INTERVAL_MS) return;
-    void refreshSessionCheckIds();
+    void refreshSessionSelection();
   });
 }

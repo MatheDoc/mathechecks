@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Kennzahlen kubischer Funktionen berechnen"
 check_id: analysis__ganzrationale-oekonomische-funktionen__04
 gebiet: analysis

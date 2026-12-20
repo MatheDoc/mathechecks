@@ -3,7 +3,6 @@ layout: module
 title: Mehrstufige Zufallsexperimente - Vertiefung
 description: Lernbereich Mehrstufige Zufallsexperimente, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

@@ -3,7 +3,6 @@ layout: module
 title: "Mehrstufige Zufallsexperimente erklärt – Baumdiagramme und Pfadregeln"
 description: "Mehrstufige Zufallsexperimente erklärt: Baumdiagramme aufstellen, vervollständigen und interpretieren – mit Beispielen und Pfadregeln."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

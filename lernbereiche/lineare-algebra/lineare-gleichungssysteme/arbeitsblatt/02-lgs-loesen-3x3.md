@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Ein LGS mit drei Unbekannten lösen"
 check_id: lineare-algebra__lineare-gleichungssysteme__02
 gebiet: lineare-algebra

@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Annuität, Darlehenssumme und Laufzeit bestimmen"
 check_id: finanzmathematik__tilgungsrechnung__02
 gebiet: finanzmathematik

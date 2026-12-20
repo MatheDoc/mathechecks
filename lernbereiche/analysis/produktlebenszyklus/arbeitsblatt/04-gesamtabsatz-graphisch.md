@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Gesamtabsatz als Fläche unter dem Graphen"
 check_id: analysis__produktlebenszyklus__04
 gebiet: analysis

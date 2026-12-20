@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Angebote über Barwerte vergleichen"
 check_id: finanzmathematik__zinseszinsrechnung__04
 gebiet: finanzmathematik

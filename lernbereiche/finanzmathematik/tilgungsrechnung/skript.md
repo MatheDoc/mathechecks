@@ -3,7 +3,6 @@ layout: module
 title: "Tilgungsrechnung erklärt – Tilgungsplan, Annuitätenformel und Restschuld"
 description: "Annuitätentilgung Schritt für Schritt: Tilgungsplan aufstellen, Annuität, Laufzeit und Restschuld berechnen, lückenhafte Tilgungspläne vervollständigen, Zinssatzwechsel, Sondertilgung und Tilgungspause."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

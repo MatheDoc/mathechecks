@@ -4,9 +4,6 @@ function resolveChecksUrl() {
   const bodyUrl = String(document.body?.dataset?.checksUrl || "").trim();
   if (bodyUrl) return bodyUrl;
 
-  const dashboardUrl = String(document.querySelector("[data-dashboard-root]")?.dataset?.dashboardChecksUrl || "").trim();
-  if (dashboardUrl) return dashboardUrl;
-
   return "/checks.json";
 }
 

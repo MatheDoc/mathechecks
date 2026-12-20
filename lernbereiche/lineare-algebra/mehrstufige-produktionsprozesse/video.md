@@ -3,7 +3,6 @@ layout: module
 title: Mehrstufige Produktionsprozesse - Video
 description: Lernbereich Mehrstufige Produktionsprozesse, Modul Video.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: video
 published: true

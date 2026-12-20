@@ -3,7 +3,6 @@ layout: module
 title: Lineare Gleichungssysteme - Vertiefung
 description: Lernbereich Lineare Gleichungssysteme, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

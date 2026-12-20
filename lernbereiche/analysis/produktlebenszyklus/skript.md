@@ -3,7 +3,6 @@ layout: module
 title: "Produktlebenszyklus erklärt – Absatz, Kennzahlen und Gesamtabsatz"
 description: "Produktlebenszyklus mathematisch erklärt: Phasen, Kennzahlen graphisch und rechnerisch bestimmen, Gesamtabsatz als Fläche unter dem Graphen deuten und mit Integralen berechnen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

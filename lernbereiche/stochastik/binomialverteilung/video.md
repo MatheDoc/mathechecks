@@ -3,7 +3,6 @@ layout: module
 title: Binomialverteilung - Video
 description: Lernbereich Binomialverteilung, Modul Video.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: video
 published: true

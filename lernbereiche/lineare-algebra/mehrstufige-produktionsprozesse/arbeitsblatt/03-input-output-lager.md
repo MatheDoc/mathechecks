@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Input, Output und Lagerbestand"
 check_id: lineare-algebra__mehrstufige-produktionsprozesse__03
 gebiet: lineare-algebra

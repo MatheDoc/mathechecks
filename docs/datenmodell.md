@@ -6,7 +6,7 @@ Dieses Dokument beschreibt, wo Inhalte gespeichert sind und welche Module sie nu
 
 Jede Art von Inhalt wird **genau einmal** hinterlegt. Module sind Konsumenten, keine Eigentümer von Daten.
 
-Persistente Plattformdaten sind davon getrennt: Lern-Sessions, Check-Pipeline und Feed-Aktivitäten liegen in Supabase. Das Repo bleibt Source of Truth für Lernbereiche, Checks und Aufgabenpools; Supabase speichert nur persönliche Zustände, Durchgänge und Bewertungen.
+Persistente Plattformdaten sind davon getrennt: Check-Auswahl (Meine Checks), Ereignisse und XP liegen in Supabase. Das Repo bleibt Source of Truth für Lernbereiche, Checks und Aufgabenpools; Supabase speichert nur persönliche Zustände, Durchgänge und Bewertungen.
 
 
 ## Datenquellen
@@ -58,7 +58,7 @@ Das Bild für die Materialkarte eines Lernbereichs steht im Feld `bild` in `_dat
 
 ## Persistente Plattformdaten
 
-Nutzerbezogene Daten liegen in Supabase: Lern-Sessions, Gutschriften (Session-Fortschritt), ein Ereignis-Log je Durchgang (Grundlage für Quoten und Aktivitätsübersicht) und XP-Vergaben. Aufgabeninhalte bleiben in `aufgaben/exports/json/`; gespeichert werden nur IDs und Ergebnisse.
+Nutzerbezogene Daten liegen in Supabase: die Check-Auswahl von Meine Checks (Lern-Session), ein Ereignis-Log je Durchgang (Grundlage für Quoten und Aktivitätsübersicht) und XP-Vergaben. Aufgabeninhalte bleiben in `aufgaben/exports/json/`; gespeichert werden nur IDs und Ergebnisse.
 
 Tabellen, RPCs und Regeln: `docs/plattform/datenbank.md`. XP-Anzeige im Client: `assets/js/platform/xp-indicator.js`, Vergabe: `assets/js/platform/xp-awards.js`.
 

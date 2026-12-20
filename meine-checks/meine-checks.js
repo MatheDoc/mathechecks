@@ -2,21 +2,25 @@
 
    Quelle ist allein die Datenbank (Supabase), im Browser wird nichts gespeichert:
    - Auswahl = die aktive Session des Kontos (learning_sessions mit Name und Zieldatum, session_lernbereiche,
-     session_check_exclusions); gespeichert wird über save_active_learning_session, wie bisher im Dashboard.
+     session_check_exclusions); gespeichert wird über save_active_learning_session.
    - Quoten je Modul aus denselben Abfragen wie die Übersicht eines Lernbereichs (progress-client.js).
    - Streak aus get_user_activity_overview, Name aus dem Konto.
    Ohne Anmeldung zeigt die Seite nur die Einladung zum Anmelden.
 
    ?demo=1 zeigt die Seite ohne Konto mit erfundenen, je Check festen Quoten (zum Prüfen des Layouts; speichert nichts).
-   Die Auswahl geht im Format der Spielhalle (spielhalle/stoff.js) als ?stoff=… an die Formate. */
-import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient } from "/assets/js/platform/supabase-client.js?v=20260520-feed-loading";
+   Die Auswahl geht im Format der Spielhalle (spielhalle/stoff.js) als ?stoff=… an die Formate.
+
+   Teilen: „Link teilen“ kopiert /meine-checks/?stoff=…&name=…&termin=… (die Auswahl steckt ganz im Link, nichts in der
+   Datenbank). Wer den Link öffnet, sieht die geteilte Auswahl auch ohne Konto mit allen Modulen; mit Konto lässt sie
+   sich als eigene Auswahl übernehmen (ersetzt die bisherige). */
+import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient } from "/assets/js/platform/supabase-client.js?v=20261221-strang-e";
 import {
   getUserCheckProficiency,
   getUserFeynmanProficiency,
   getUserRecallProficiency,
   getUserTestProficiency,
   getUserWarmupProficiency,
-} from "/assets/js/platform/progress-client.js?v=20261214-abschluss";
+} from "/assets/js/platform/progress-client.js?v=20261221-strang-e";
 
 const NBSP = "\u00a0";
 const SEITE = "/meine-checks/";
@@ -39,7 +43,8 @@ const DEMO = {
 };
 const STANDARDNAME = "Meine Checks";
 
-const demo = new URLSearchParams(location.search).get("demo") === "1";
+const parameter = new URLSearchParams(location.search);
+const demo = parameter.get("demo") === "1";
 const wurzel = document.getElementById("mc");
 const inhalt = document.getElementById("mcInhalt");
 
@@ -48,6 +53,7 @@ let supabase = null, nutzer = null;
 /* auswahl: Map Lernbereich-Slug → Set der Check-Nummern */
 const stand = { name: "", termin: "", auswahl: new Map(), quoten: {}, streak: { tage: 0, heute: false }, vorname: "" };
 let entwurf = null; // beim Bearbeiten: { name, termin, auswahl }, sonst null
+let geteilt = null; // geöffneter Teilen-Link: { name, termin, auswahl }, sonst null
 let meldung = "", speichert = false;
 
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (z) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[z]));
@@ -104,6 +110,36 @@ function ausStoff(text) {
   return karte;
 }
 
+/* Nur Checks, die es gibt (ein Link kann älter sein als die Checks) */
+function bereinigt(karte) {
+  const sauber = new Map();
+  for (const [slug, menge] of karte) {
+    const da = new Set(checksVon(slug).map((c) => c.Nummer).filter((n) => menge.has(n)));
+    if (da.size) sauber.set(slug, da);
+  }
+  return sauber;
+}
+
+/* Link zum Teilen; : ; , bleiben lesbar */
+function teilenLink() {
+  const wert = (t) => encodeURIComponent(t).replace(/%3A/gi, ":").replace(/%3B/gi, ";").replace(/%2C/gi, ",");
+  const teile = [`stoff=${wert(alsStoff(stand.auswahl))}`];
+  if (stand.name) teile.push(`name=${wert(stand.name)}`);
+  if (stand.termin && stand.termin >= datumText(new Date())) teile.push(`termin=${stand.termin}`);
+  return `${location.origin}${SEITE}?${teile.join("&")}`;
+}
+
+function liesGeteilt() {
+  const stoff = parameter.get("stoff");
+  if (stoff === null) return null;
+  const termin = String(parameter.get("termin") || "");
+  return {
+    name: String(parameter.get("name") || "").trim().slice(0, 80),
+    termin: /^\d{4}-\d{2}-\d{2}$/.test(termin) && termin >= datumText(new Date()) ? termin : "",
+    auswahl: bereinigt(ausStoff(stoff)),
+  };
+}
+
 /* ── Datenbank ── */
 async function ladeAuswahl() {
   const { data: sessions, error } = await supabase
@@ -148,7 +184,7 @@ async function ladeQuoten() {
   });
 }
 
-/* Streak wie im bisherigen Dashboard: aufeinanderfolgende aktive Tage bis zum letzten aktiven Tag;
+/* Streak: aufeinanderfolgende aktive Tage bis zum letzten aktiven Tag;
    er zählt, wenn dieser Tag heute oder gestern ist. */
 async function ladeStreak() {
   stand.streak = { tage: 0, heute: false };
@@ -170,21 +206,16 @@ async function ladeStreak() {
   else if (letzter === datumText(gestern)) stand.streak = { tage: laenge, heute: false };
 }
 
-async function speichere() {
-  const karte = entwurf.auswahl;
+async function speichere(quelle) {
+  const karte = quelle.auswahl;
   const gr = gruppen(karte);
-  const ein = [], aus = [];
-  for (const { lb } of gr) for (const c of checksVon(lb.slug)) (karte.get(lb.slug).has(c.Nummer) ? ein : aus).push(c.check_id);
-  const rang = new Map(gebiete.map((g) => [g.key, g.order ?? 999]));
+  const aus = [];
+  for (const { lb } of gr) for (const c of checksVon(lb.slug)) if (!karte.get(lb.slug).has(c.Nummer)) aus.push(c.check_id);
   const { error } = await supabase.rpc("save_active_learning_session", {
+    p_name: quelle.name || STANDARDNAME,
+    p_target_date: quelle.termin || null,
     p_lernbereiche: gr.map((g) => g.lb.slug),
     p_excluded_check_ids: aus,
-    p_activities_per_day: null,
-    p_included_check_ids: ein,
-    p_target_date: entwurf.termin || null,
-    p_target_source: entwurf.termin ? "explicit" : null,
-    p_lernbereiche_meta: gr.map((g) => ({ slug: g.lb.slug, gebiet: g.lb.gebiet, gebiet_order: rang.get(g.lb.gebiet) ?? 999, sort_index: g.lb.didactic_order ?? 0 })),
-    p_name: entwurf.name || STANDARDNAME,
   });
   if (error) throw error;
 }
@@ -259,7 +290,7 @@ function zeile(check, spalten) {
   </li>`;
 }
 
-/* Begrüßung wie im bisherigen Dashboard: Satz nach Tageszeit, Datum, Streak */
+/* Begrüßung: Satz nach Tageszeit, Datum, Streak */
 function begruessung() {
   const jetzt = new Date(), h = jetzt.getHours();
   const texte = h >= 4 && h < 12 ? ["Grüß dich, {name}!", "Guten Morgen, {name}.", "Was steht heute an, {name}?"]
@@ -278,9 +309,9 @@ function begruessung() {
   </header>`;
 }
 
-function terminText() {
-  if (!stand.termin) return "";
-  const t = new Date(`${stand.termin}T00:00:00`);
+function terminText(termin = stand.termin) {
+  if (!termin) return "";
+  const t = new Date(`${termin}T00:00:00`);
   if (Number.isNaN(t.getTime())) return "";
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   const tage = Math.round((t - heute) / 86400000);
@@ -290,8 +321,8 @@ function terminText() {
 }
 
 /* Formate über die ganze Auswahl, direkt unter dem Kopf: die Auswahl geht als Stoff mit (Spielhalle: ?stoff=…) */
-function formate() {
-  const stoff = encodeURIComponent(alsStoff(stand.auswahl));
+function formate(auswahl = stand.auswahl) {
+  const stoff = encodeURIComponent(alsStoff(auswahl));
   const geplant = (icon, name, text) => `<span class="mc-format mc-format--geplant" title="Geplant"><i class="fa-solid ${icon}" aria-hidden="true"></i>
     <span class="mc-format__name">${name}</span><span class="mc-format__text">${text} · geplant</span></span>`;
   return `<nav class="mc-formate" aria-label="Mit dieser Auswahl">
@@ -324,8 +355,9 @@ function fortschritt(checks) {
 }
 
 /* ── Ansichten ── */
-function ansichtAuswahl() {
-  const gr = gruppen(stand.auswahl);
+/* Checks je Lernbereich, Zeilen wie in der Übersicht */
+function checkBloecke(auswahl) {
+  const gr = gruppen(auswahl);
   const checks = gr.flatMap((g) => g.checks);
   /* Spalten wie in der Übersicht: nur Module, die mindestens ein Check der Auswahl hat; auf der ganzen Seite dieselben */
   const spalten = MODULE.filter((m) => checks.some((c) => hatModul(c, m.key)));
@@ -339,16 +371,57 @@ function ansichtAuswahl() {
     </div>
     <ol class="ub-liste">${g.checks.map((c) => zeile(c, spalten)).join("")}</ol>
   </section>`).join("");
+  const umfang = `${checks.length === 1 ? "1 Check" : checks.length + " Checks"} aus ${gr.length === 1 ? "einem Lernbereich" : gr.length + " Lernbereichen"}`;
+  return { checks, bloecke, umfang };
+}
+
+function ansichtAuswahl() {
+  const { checks, bloecke, umfang } = checkBloecke(stand.auswahl);
   return `${begruessung()}
     <div class="mc-kopf">
       <div>
         <h2 class="mc-kopf__titel">${esc(stand.name || STANDARDNAME)}</h2>
-        <p class="mc-kopf__meta">${checks.length === 1 ? "1 Check" : checks.length + " Checks"} aus ${gr.length === 1 ? "einem Lernbereich" : gr.length + " Lernbereichen"}${terminText()}</p>
+        <p class="mc-kopf__meta">${umfang}${terminText()}</p>
       </div>
-      <button class="knopf" type="button" data-aktion="bearbeiten"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Auswahl bearbeiten</button>
+      <div class="mc-knoepfe mc-knoepfe--eng">
+        <button class="knopf" type="button" data-aktion="teilen" title="Link zu dieser Auswahl kopieren, etwa für deine Klasse"><i class="fa-solid fa-link" aria-hidden="true"></i> <span data-teilen-text>Link teilen</span></button>
+        <button class="knopf" type="button" data-aktion="bearbeiten"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Auswahl bearbeiten</button>
+      </div>
     </div>
     ${formate()}
     ${fortschritt(checks)}
+    ${bloecke}`;
+}
+
+/* Geöffneter Teilen-Link: die Auswahl eines anderen, mit eigenen Quoten (falls angemeldet) */
+function ansichtGeteilt() {
+  if (anzahl(geteilt.auswahl) === 0) {
+    return `<header class="ub-kopf">
+      <h1 class="ub-kopf__titel">Dieser Link enthält keine Checks</h1>
+      <div class="ub-kopf__intro"><p>Vielleicht ist er unvollständig oder die Checks gibt es nicht mehr. Frag am besten nach einem neuen Link.</p></div>
+      <div class="mc-knoepfe"><a class="knopf" href="${SEITE}">Zu Meine Checks</a><a class="knopf" href="/material.html">Lernbereiche ansehen</a></div>
+    </header>`;
+  }
+  const { checks, bloecke, umfang } = checkBloecke(geteilt.auswahl);
+  const eigene = anzahl(stand.auswahl) > 0;
+  const hinweis = meldung
+    ? `<p class="mc-geteilt__hinweis mc-fehler" role="status">${esc(meldung)}</p>`
+    : nutzer || demo
+      ? `<p class="mc-geteilt__hinweis">${eigene ? `Übernehmen ersetzt deine bisherige Auswahl „${esc(stand.name || STANDARDNAME)}“.` : "Übernimm sie als deine Auswahl, dann siehst du hier jederzeit deinen Stand."}</p>`
+      : `<p class="mc-geteilt__hinweis">Alle Module kannst du direkt öffnen. Mit einem Konto übernimmst du die Auswahl und siehst deine Quoten.</p>`;
+  const knoepfe = nutzer || demo
+    ? `<button class="knopf knopf--haupt" type="button" data-aktion="uebernehmen"${speichert ? " disabled" : ""}>${speichert ? "Übernehme …" : "Als meine Auswahl übernehmen"}</button>
+       <a class="knopf" href="${SEITE}${demo ? "?demo=1" : ""}">${eigene ? "Zu meiner Auswahl" : "Nicht übernehmen"}</a>`
+    : `<a class="knopf knopf--haupt" href="${esc(buildAccountUrl(location.pathname + location.search))}">Anmelden und übernehmen</a>`;
+  return `<header class="mc-geteilt">
+      <p class="mc-geteilt__marke"><i class="fa-solid fa-link" aria-hidden="true"></i> Geteilte Auswahl</p>
+      <h1 class="mc-kopf__titel">${esc(geteilt.name || "Checks für dich")}</h1>
+      <p class="mc-kopf__meta">${umfang}${terminText(geteilt.termin)}</p>
+      ${hinweis}
+      <div class="mc-knoepfe mc-knoepfe--eng">${knoepfe}</div>
+    </header>
+    ${formate(geteilt.auswahl)}
+    ${nutzer || demo ? fortschritt(checks) : ""}
     ${bloecke}`;
 }
 
@@ -417,7 +490,8 @@ function ansichtBearbeiten() {
 /* ── Zeichnen und Bedienen ── */
 function zeichne() {
   inhalt.innerHTML = entwurf ? ansichtBearbeiten()
-    : !nutzer && !demo ? ansichtGast()
+    : geteilt ? ansichtGeteilt()
+      : !nutzer && !demo ? ansichtGast()
       : anzahl(stand.auswahl) === 0 ? ansichtLeer() : ansichtAuswahl();
 }
 
@@ -453,7 +527,7 @@ async function fertig() {
     speichert = true;
     zeichneBaum();
     try {
-      await speichere();
+      await speichere(entwurf);
       await ladeAuswahl();
     } catch (fehler) {
       console.warn("MatheChecks: Auswahl konnte nicht gespeichert werden.", fehler);
@@ -469,8 +543,52 @@ async function fertig() {
   window.scrollTo(0, 0);
 }
 
+async function teilen(knopf) {
+  const link = teilenLink();
+  const text = knopf.querySelector("[data-teilen-text]");
+  try {
+    await navigator.clipboard.writeText(link);
+    if (text) text.textContent = "Link kopiert";
+  } catch {
+    /* Ohne Zwischenablage (z. B. unsichere Verbindung): Link zum Kopieren anzeigen */
+    window.prompt("Link zu dieser Auswahl:", link);
+    return;
+  }
+  setTimeout(() => { if (text?.isConnected) text.textContent = "Link teilen"; }, 2500);
+}
+
+/* Teilen-Link als eigene Auswahl speichern; danach die eigene Seite ohne Parameter */
+async function uebernehmen() {
+  meldung = "";
+  if (demo) {
+    Object.assign(stand, { name: geteilt.name, termin: geteilt.termin, auswahl: kopie(geteilt.auswahl) });
+    demoQuoten();
+  } else {
+    speichert = true;
+    zeichne();
+    try {
+      await speichere(geteilt);
+      await ladeAuswahl();
+    } catch (fehler) {
+      console.warn("MatheChecks: Geteilte Auswahl konnte nicht übernommen werden.", fehler);
+      speichert = false;
+      meldung = "Die Auswahl konnte nicht übernommen werden. Versuch es noch einmal.";
+      zeichne();
+      return;
+    }
+    speichert = false;
+  }
+  geteilt = null;
+  history.replaceState(null, "", `${SEITE}${demo ? "?demo=1" : ""}`);
+  zeichne();
+  window.scrollTo(0, 0);
+}
+
 function klick(ev) {
-  const aktion = ev.target.closest("[data-aktion]")?.dataset.aktion;
+  const ziel = ev.target.closest("[data-aktion]");
+  const aktion = ziel?.dataset.aktion;
+  if (aktion === "teilen") { void teilen(ziel); return; }
+  if (aktion === "uebernehmen") { void uebernehmen(); return; }
   if (aktion === "bearbeiten") {
     entwurf = { name: stand.name, termin: stand.termin, auswahl: kopie(stand.auswahl) };
     meldung = "";
@@ -509,8 +627,8 @@ function taste(ev) {
 
 async function start() {
   const lies = (id) => { try { return JSON.parse(document.getElementById(id)?.textContent || "[]"); } catch (e) { return []; } };
-  lernbereiche = lies("lernbereiche-feed-data");
-  gebiete = lies("gebiete-feed-data");
+  lernbereiche = lies("lernbereiche-data");
+  gebiete = lies("gebiete-data");
   warmups = new Set((document.getElementById("mcWarmups")?.textContent || "").split("|").filter(Boolean));
   wurzel.addEventListener("click", klick);
   wurzel.addEventListener("keydown", taste);
@@ -525,6 +643,7 @@ async function start() {
     blaetter = blatt;
     /* Nur Lernbereiche mit Checks zählen */
     lernbereiche = lernbereiche.filter((lb) => alleChecks.some((c) => c.Lernbereich === lb.slug));
+    geteilt = liesGeteilt();
 
     if (demo) {
       fuelleDemo();

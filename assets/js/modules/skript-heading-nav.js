@@ -1,4 +1,4 @@
-import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
+import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-strang-e";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 
 const skriptHeadingNavCleanup = new WeakMap();

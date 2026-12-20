@@ -190,7 +190,7 @@ Das öffnet eine lokale Seite im Browser (beim ersten Mal das Mikrofon freigeben
 
 ## Einbindung in die Website
 
-Modul „Video“ in jedem Lernbereich (`lernbereiche/<gebiet>/<lb>/video.md`, Reiter zwischen Kompetenzliste und Warm-Up). Es zeigt nur Checks mit Feld `video` in `_data/checks.json`, eine Karte pro Check untereinander (Anker `#check-<Nummer>`). Es läuft höchstens ein Video: Startet ein anderes oder scrollt es aus dem Bild, pausiert es. Kein Feed, keine Quote, keine XP.
+Modul „Video“ in jedem Lernbereich (`lernbereiche/<gebiet>/<lb>/video.md`, Reiter zwischen Kompetenzliste und Warm-Up). Es zeigt nur Checks mit Feld `video` in `_data/checks.json`, eine Karte pro Check untereinander (Anker `#check-<Nummer>`). Es läuft höchstens ein Video: Startet ein anderes oder scrollt es aus dem Bild, pausiert es. Keine Quote, keine XP.
 
 | Datei | Rolle |
 |---|---|

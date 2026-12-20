@@ -1,13 +1,12 @@
 // Übersicht eines Lernbereichs: Das Raster ist statisch (Liquid). Hier kommen nur für
 // Angemeldete die Quoten je Modul dazu; der Platz ist reserviert, Gäste sehen ihn leer.
 import {
-  completeSessionStart,
   getUserCheckProficiency,
   getUserTestProficiency,
   getUserRecallProficiency,
   getUserFeynmanProficiency,
   getUserWarmupProficiency,
-} from "../platform/progress-client.js?v=20261214-abschluss";
+} from "../platform/progress-client.js?v=20261221-strang-e";
 
 const QUELLEN = {
   warmup: getUserWarmupProficiency,
@@ -71,12 +70,9 @@ function initPodcast(root) {
   anzeigen();
 }
 
-export async function initUebersichtModule({ root = document.querySelector(".ub"), lernbereich = "" } = {}) {
+export async function initUebersichtModule({ root = document.querySelector(".ub") } = {}) {
   if (!root) return;
   initPodcast(root);
-
-  // Feed-Schritt „start“ (bis zum Abbau des Feeds): Wer die Übersicht öffnet, hat sich orientiert (idempotent, still).
-  if (lernbereich) void completeSessionStart({ lernbereichSlug: lernbereich });
 
   const modulKeys = Object.keys(QUELLEN);
   const ergebnisse = await Promise.all(modulKeys.map((key) => QUELLEN[key]()));

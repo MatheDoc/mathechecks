@@ -1,4 +1,4 @@
-// Warm-Up: geführter Einstieg in einen Check mit Fading (Modul-Reiter, kein Feed).
+// Warm-Up: geführter Einstieg in einen Check mit Fading (Modul-Reiter).
 // Bei Abschluss wird ein Ereignis 'warmup' mit den Versuchen je bewertetem Schritt gespeichert (Quote, XP).
 // Daten: lernbereiche/<gebiet>/<lb>/warmup-data.json mit allen Warm-Ups des Lernbereichs
 // (aus _data/warmup/<gebiet>/<lernbereich>/*.yml), einziger Ladeweg
@@ -16,9 +16,9 @@ import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?
 import { createKopfVerlauf, renderKopfPhasen } from "./ui/kopf-verlauf.js?v=20261212-feinschliff";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { getChecksByLernbereich } from "../data/checks-repo.js?v=20260523-checks-url-fix";
-import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261214-abschluss";
-import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261214-abschluss";
+import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-strang-e";
+import { awardXp, extractWarmupProficiencyRate, getUserWarmupProficiency, recordUserActivity } from "../platform/progress-client.js?v=20261221-strang-e";
+import { abschlussKnopf, lokalerScore, zeigeModulAbschluss } from "./ui/modul-abschluss.js?v=20261221-strang-e";
 import { attachSpeechInput } from "./ui/speech-input.js?v=20261212-spalten";
 import { zahlDe } from "../utils/zahlformat.js";
 

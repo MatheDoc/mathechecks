@@ -3,7 +3,6 @@ layout: module
 title: Zufallsexperimente und Wahrscheinlichkeiten - Video
 description: Lernbereich Zufallsexperimente und Wahrscheinlichkeiten, Modul Video.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: video
 published: true

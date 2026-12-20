@@ -5,7 +5,7 @@
 // Abgrenzung zum Stift: Stift-Striche sind flüchtige Markierungen auf dem Seiteninhalt und werden
 // nicht gespeichert (docs/rechner-architektur.md, Werkzeugleiste).
 
-import { getCurrentAuthState, getSupabaseClient } from "../../platform/supabase-client.js?v=20260520-feed-loading";
+import { getCurrentAuthState, getSupabaseClient } from "../../platform/supabase-client.js?v=20261221-strang-e";
 
 const STORAGE_KEY = "mathechecks.notes.v1";
 const MAX_LENGTH = 20000;

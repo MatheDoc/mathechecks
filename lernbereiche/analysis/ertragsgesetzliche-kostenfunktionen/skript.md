@@ -3,7 +3,6 @@ layout: module
 title: "Ertragsgesetzliche Kostenfunktionen erklärt – Nachweis und Kennzahlen"
 description: "Ertragsgesetzliche Kostenfunktionen erklärt: rechnerischer Nachweis, Kostenkennzahlen graphisch und rechnerisch, Steckbriefaufgaben und Kostenfunktionen mit Parameter."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

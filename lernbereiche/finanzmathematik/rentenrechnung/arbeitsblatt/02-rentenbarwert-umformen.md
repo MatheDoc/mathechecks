@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Die Rentenbarwertformel anwenden und umformen"
 check_id: finanzmathematik__rentenrechnung__02
 gebiet: finanzmathematik

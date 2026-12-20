@@ -6,8 +6,7 @@
 @import "../../../aufgaben/runtime/baum.css?v=20261214-baum9";
 @import "./modul-abschluss.css?v=20261214-abschluss2";
 @import "./knopf.css?v=20261213-aufraeumen";
-@import "./cards.css?v=20261215-start";
-@import "./dashboard.css?v=20261214-menue2";
+@import "./cards.css?v=20261221-strang-e";
 @import "./speech-input.css?v=20261213-aufraeumen";
 
 /* ─────────────────────── Global scrollbar ──────────────────── */
@@ -66,7 +65,7 @@
   --nav-tab-text-active: #f3f3fb;
   --dropdown-bg: #1d1d2a;
   --dropdown-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  /* Menüs (Kopfzeile, Kartenmenüs, Dashboard): Überfahren hellgrau, aktive Option etwas kräftiger */
+  /* Menüs (Kopfzeile, Kartenmenüs): Überfahren hellgrau, aktive Option etwas kräftiger */
   --menu-hover: var(--surface-hi);
   --menu-active: rgba(255, 255, 255, 0.11);
   --menu-text: var(--text-body);
@@ -150,14 +149,6 @@ html.light .card {
 
 html.light .card:hover {
   border-color: rgba(0, 0, 0, 0.14);
-}
-
-html.light .skill-track {
-  background: rgba(0, 0, 0, 0.06);
-}
-
-html.light .action-card:hover {
-  background: rgba(0, 0, 0, 0.03);
 }
 
 /* ─────────────────────── Reset ─────────────────────── */
@@ -802,7 +793,7 @@ body.module-fullscreen .topbar {
   }
 }
 
-/* ─────────────── Menüs (Kopfzeile, Taschenrechner, Kartenmenüs, Dashboard) ─────────────── */
+/* ─────────────── Menüs (Kopfzeile, Taschenrechner, Kartenmenüs) ─────────────── */
 /* Kasten unter dem Auslöser; Kontexte setzen nur Seite und Breite */
 .menu {
   position: absolute;
@@ -917,98 +908,6 @@ body.module-fullscreen .topbar {
   box-shadow: 0 6px 24px rgba(124, 106, 255, 0.5);
 }
 
-/* ─────────────────────── Greeting ─────────────────────── */
-.greeting {
-  margin-bottom: 18px;
-}
-
-.greeting h2 {
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  margin-bottom: 4px;
-}
-
-.greeting h2[data-dashboard-greeting-ready="false"] {
-  visibility: hidden;
-}
-
-.greeting h2 span {
-  background: linear-gradient(90deg, var(--accent), var(--teal));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.greeting__date-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.greeting__date-row p {
-  color: var(--text-dim);
-  font-size: 0.92rem;
-  margin: 0;
-}
-
-/* Streak-Badge */
-.greeting__streak-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  user-select: none;
-}
-
-/* Flamme: Sättigung + Opacity je Zustand */
-.greeting__streak-flame {
-  font-size: 1rem;
-  line-height: 1;
-  transition: opacity 400ms ease, filter 400ms ease;
-}
-
-.greeting__streak-count {
-  color: var(--text);
-  transition: opacity 400ms ease;
-}
-
-/* done – heute aktiv: voll gesättigt, warmer Glow */
-.greeting__streak-badge[data-streak-state="done"] .greeting__streak-flame {
-  opacity: 1;
-  filter: saturate(1.2) drop-shadow(0 0 4px rgba(245, 120, 40, 0.45));
-}
-.greeting__streak-badge[data-streak-state="done"] .greeting__streak-count {
-  opacity: 1;
-}
-
-/* pending – gestern aktiv, heute noch nichts: gedämpft + leises Pulsieren */
-.greeting__streak-badge[data-streak-state="pending"] .greeting__streak-flame {
-  opacity: 1;
-  filter: saturate(1.2);
-  animation: streak-pulse 2s ease-in-out infinite;
-}
-.greeting__streak-badge[data-streak-state="pending"] .greeting__streak-count {
-  opacity: 0.55;
-}
-
-/* none – kein Streak: graue Flamme, keine Zahl */
-.greeting__streak-badge[data-streak-state="none"] .greeting__streak-flame {
-  opacity: 0.22;
-  filter: saturate(0) brightness(0.9);
-}
-.greeting__streak-badge[data-streak-state="none"] .greeting__streak-count {
-  display: none;
-}
-
-@keyframes streak-pulse {
-  0%, 100% { opacity: 0.45; filter: saturate(0.6); }
-  50%       { opacity: 0.62; filter: saturate(0.85); }
-}
-
 /* ─────────────────────── Bento Grid ─────────────────────── */
 .bento {
   display: grid;
@@ -1043,220 +942,6 @@ body.module-fullscreen .topbar {
   color: var(--text-dim);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-}
-
-/* ─────────────────────── Aktionsliste ─────────────────────── */
-
-.action-list {
-  list-style: none;
-  display: grid;
-  gap: 12px;
-}
-
-.action-card {
-  --action-accent: var(--accent);
-  --action-accent-soft: var(--accent-soft);
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--action-accent) 16%, transparent), transparent 46%),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--action-accent) 12%, var(--surface)) 0%,
-      color-mix(in srgb, var(--action-accent) 5%, var(--surface)) 100%
-    );
-  border: 1px solid color-mix(in srgb, var(--action-accent) 24%, var(--border));
-  cursor: pointer;
-  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-  position: relative;
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--action-accent) 8%, transparent);
-}
-
-.action-card:hover {
-  background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--action-accent) 22%, transparent), transparent 48%),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--action-accent) 16%, var(--surface-hi)) 0%,
-      color-mix(in srgb, var(--action-accent) 7%, var(--surface)) 100%
-    );
-  border-color: color-mix(in srgb, var(--action-accent) 34%, var(--border));
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px color-mix(in srgb, var(--action-accent) 12%, transparent);
-}
-
-.action-card[data-type="feed"] {
-  --action-accent: var(--accent);
-  --action-accent-soft: var(--accent-soft);
-}
-
-.action-card[data-type="start"] {
-  --action-accent: var(--accent);
-  --action-accent-soft: var(--accent-soft);
-}
-
-.action-card[data-type="checkliste"] {
-  --action-accent: var(--green);
-  --action-accent-soft: var(--green-soft);
-}
-
-.action-card[data-type="skript"] {
-  --action-accent: var(--rose);
-  --action-accent-soft: var(--rose-soft);
-}
-
-.action-card[data-type="quiz"] {
-  --action-accent: var(--amber);
-  --action-accent-soft: var(--amber-soft);
-}
-
-.action-card[data-type="klausur"] {
-  --action-accent: var(--accent);
-  --action-accent-soft: var(--accent-soft);
-}
-
-.action-body {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.action-title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.action-badges {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.action-badge {
-  font-size: 0.68rem;
-  line-height: 1.1;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface-hi) 88%, transparent);
-  color: var(--text-dim);
-  white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.action-badge[class*="type-"] {
-  border-color: color-mix(in srgb, var(--action-badge-accent, var(--action-accent)) 32%, var(--border));
-  background: color-mix(in srgb, var(--action-badge-accent, var(--action-accent)) 14%, transparent);
-  color: var(--action-badge-accent, var(--action-accent));
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--action-badge-accent, var(--action-accent)) 8%, transparent), inset 0 1px 0 rgba(255, 255, 255, .04);
-}
-
-.action-badge.type-start {
-  --action-badge-accent: var(--accent);
-}
-
-.action-badge.type-checkliste {
-  --action-badge-accent: var(--green);
-}
-
-.action-badge.type-skript {
-  --action-badge-accent: var(--rose);
-}
-
-.action-badge.type-klausur {
-  --action-badge-accent: var(--accent);
-}
-
-.action-badge.type-quiz {
-  --action-badge-accent: var(--amber);
-}
-
-.action-badge.type-overdue {
-  --action-badge-accent: var(--rose);
-}
-
-.action-badge.type-due {
-  --action-badge-accent: var(--amber);
-}
-
-.action-badge.type-available {
-  --action-badge-accent: var(--accent);
-}
-
-/* ─────────────────────── Kompetenz-Karte ──────────────────── */
-.skills-area {
-  grid-column: span 4;
-}
-
-.skill-rows {
-  display: grid;
-  gap: 16px;
-}
-
-.skill-row {
-  display: grid;
-  gap: 6px;
-}
-
-.skill-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.skill-name {
-  font-size: 0.86rem;
-  font-weight: 500;
-}
-
-.skill-pct {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-dim);
-}
-
-.skill-track {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-}
-
-.skill-fill {
-  height: 100%;
-  border-radius: inherit;
-  width: 0;
-  transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.skill-fill.gradient-1 {
-  background: linear-gradient(90deg, var(--accent), #b18cff);
-}
-
-.skill-fill.gradient-2 {
-  background: linear-gradient(90deg, var(--teal), #7df4e6);
-}
-
-.skill-fill.gradient-3 {
-  background: linear-gradient(90deg, var(--amber), #ffd280);
-}
-
-.skill-fill.gradient-4 {
-  background: linear-gradient(90deg, var(--rose), #ffb0b0);
 }
 
 .card,
@@ -1344,7 +1029,6 @@ body.module-fullscreen .topbar {
 .topbar-picker--module {
   flex-shrink: 0;
 }
-
 
 .topbar-picker__trigger {
   list-style: none;
@@ -1448,7 +1132,6 @@ body.module-fullscreen .topbar {
   letter-spacing: .06em;
   text-transform: uppercase;
 }
-
 
 @media (max-width: 680px) {
   .topbar-left {
@@ -3714,25 +3397,14 @@ body.page-legal .shell-main a:hover {
 }
 
 /* ─────────────────────── Responsive ─────────────────────────── */
-@media (max-width: 1100px) {
-
-  .skills-area {
-    grid-column: span 12;
-  }
-}
 
 @media (max-width: 680px) {
 
-  
   .topbar {
     flex-direction: row;
     align-items: center;
     padding: 10px var(--page-pad-inline) 12px;
     min-height: var(--sticky-topbar-h-mobile);
-  }
-
-  .greeting h2 {
-    margin-top: 16px;
   }
 
   .bento {

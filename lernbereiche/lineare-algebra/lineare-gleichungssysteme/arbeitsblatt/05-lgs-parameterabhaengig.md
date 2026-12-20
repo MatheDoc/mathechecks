@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Die Lösbarkeit eines LGS mit Parameter untersuchen"
 check_id: lineare-algebra__lineare-gleichungssysteme__05
 gebiet: lineare-algebra

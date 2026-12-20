@@ -3,7 +3,6 @@ layout: module
 title: "Rentenrechnung erklärt – vor- und nachschüssige Renten, Endwert, Barwert und Kapitalauf- und -abbau"
 description: "Rentenrechnung Schritt für Schritt: Zahlungszeitpunkte am Zeitstrahl, die vier Rentenformeln, Rate und Laufzeit bestimmen, Kapitalauf- und -abbau als Kombination mit der Zinseszinsformel, Kapitalvergleich über Barwerte."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

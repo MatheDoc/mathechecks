@@ -3,7 +3,6 @@ layout: module
 title: "Konsumentenrente und Produzentenrente erklärt – mit Beispielen"
 description: "Marktgleichgewicht mit nichtlinearen Funktionen, Konsumentenrente und Produzentenrente graphisch und rechnerisch, Abschöpfung der Konsumentenrente durch einen Teilmarkt – mit Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

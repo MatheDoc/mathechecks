@@ -3,7 +3,6 @@ layout: module
 title: "Quadratische Funktionen erklärt – Parabel, Scheitelpunkt, Nullstellen, Anwendungen"
 description: "Quadratische Funktionen erklärt: quadratische Zusammenhänge erkennen, Darstellungsformen, Nullstellen mit und ohne pq-Formel, Schnittpunkte, Gleichungen aufstellen und Optimierung – Schritt für Schritt mit Beispielen."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

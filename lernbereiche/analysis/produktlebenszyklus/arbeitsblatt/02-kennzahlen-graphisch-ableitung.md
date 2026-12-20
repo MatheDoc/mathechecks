@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Graph der Ableitung einer Produktlebenszyklusfunktion interpretieren"
 check_id: analysis__produktlebenszyklus__02
 gebiet: analysis

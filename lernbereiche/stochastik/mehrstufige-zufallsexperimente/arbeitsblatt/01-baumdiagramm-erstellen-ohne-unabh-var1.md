@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Baumdiagramme vervollständigen mit der Pfadmultiplikationsregel"
 check_id: stochastik__mehrstufige-zufallsexperimente__01
 gebiet: stochastik

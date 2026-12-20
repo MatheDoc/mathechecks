@@ -3,7 +3,6 @@ layout: module
 title: Quadratische Funktionen - Recall
 description: Lernbereich Quadratische Funktionen, Modul Recall.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: recall
 published: true

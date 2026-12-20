@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Rentenaufgaben im Sachkontext lösen"
 check_id: finanzmathematik__rentenrechnung__03
 gebiet: finanzmathematik

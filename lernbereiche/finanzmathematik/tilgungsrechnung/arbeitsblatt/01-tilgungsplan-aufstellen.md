@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Tilgungsplan aufstellen"
 check_id: finanzmathematik__tilgungsrechnung__01
 gebiet: finanzmathematik

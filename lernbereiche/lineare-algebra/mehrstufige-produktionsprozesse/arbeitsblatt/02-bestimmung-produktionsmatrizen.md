@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Die dritte Produktionsmatrix berechnen"
 check_id: lineare-algebra__mehrstufige-produktionsprozesse__02
 gebiet: lineare-algebra

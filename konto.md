@@ -4,12 +4,11 @@ title: Konto
 description: Anmeldung, Registrierung, externe Anmeldung und Kontoverwaltung.
 page_context: Konto
 topbar_status: true
-nav: dashboard
-body_class: page-dashboard
+body_class: page-konto
 published: true
 noindex: true
 permalink: /konto.html
-module_script: /assets/js/modules/konto.js?v=20261220-meine-checks
+module_script: /assets/js/modules/konto.js?v=20261221-teilen
 page_css: /assets/css/konto.css?v=20261007-password-toggle
 ---
 

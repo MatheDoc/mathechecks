@@ -3,7 +3,6 @@ layout: module
 title: Regression - Warm-Up
 description: Lernbereich Regression, Modul Warm-Up.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: warmup
 published: true

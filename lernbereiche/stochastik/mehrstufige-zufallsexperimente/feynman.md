@@ -3,7 +3,6 @@ layout: module
 title: Mehrstufige Zufallsexperimente - Feynman
 description: Lernbereich Mehrstufige Zufallsexperimente, Modul Feynman.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: feynman
 published: true

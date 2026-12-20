@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Verflechtungsdiagramm und Produktionsmatrizen"
 check_id: lineare-algebra__mehrstufige-produktionsprozesse__01
 gebiet: lineare-algebra

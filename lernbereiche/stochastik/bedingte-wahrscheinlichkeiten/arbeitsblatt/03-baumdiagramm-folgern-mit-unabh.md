@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Baumdiagramme interpretieren (mit bedingten Wahrscheinlichkeiten)"
 check_id: stochastik__bedingte-wahrscheinlichkeiten__03
 gebiet: stochastik

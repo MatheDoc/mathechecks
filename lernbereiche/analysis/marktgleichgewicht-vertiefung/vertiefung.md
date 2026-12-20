@@ -3,7 +3,6 @@ layout: module
 title: Marktgleichgewicht - Vertiefung - Zusatzmodul
 description: Lernbereich Marktgleichgewicht - Vertiefung, Zusatzmodul für weiterführende Fragen.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

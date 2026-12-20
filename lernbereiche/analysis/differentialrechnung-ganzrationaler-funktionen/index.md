@@ -3,7 +3,6 @@ layout: module
 title: "Ableitung üben – Aufgaben zu Extrempunkten und Wendepunkten"
 description: "Ableitungen ganzrationaler Funktionen üben: Aufgaben mit Lösungen zu Extrempunkten, Wendepunkten und Monotonie – kostenlos für die Oberstufe."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: uebersicht
 page_css: /assets/css/uebersicht.css?v=20261220-farbe

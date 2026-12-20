@@ -3,7 +3,6 @@ layout: module
 title: Binomialverteilung - Vertiefung
 description: Lernbereich Binomialverteilung, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

@@ -3,7 +3,6 @@ layout: shell
 title: "Warm-Ups – Übersicht"
 description: Übersicht der Warm-Ups pro Check (nicht verlinkt).
 page_context: Warm-Up
-nav: dashboard
 body_class: page-module
 noindex: true
 published: true
@@ -20,7 +19,7 @@ Reihenfolge: Lernbereiche wie in _data/lernbereiche.yml, darin nach Check-Nummer
     <header class="cw-index-head">
       <div><span class="cw-chip">Warm-Up pro Check</span> <span class="cw-proto">nicht verlinkt</span></div>
       <h1>Geführter Einstieg in einen Check</h1>
-      <p class="cw-goal"><span class="cw-goal__text">Drei Phasen: <strong>Idee</strong> → <strong>Zuschauen</strong> (vorgerechnetes Beispiel) → <strong>Mitmachen</strong> (Fading nach Rechenmuster), danach weiter ins Training. Nicht im Feed und nirgends verlinkt.</span></p>
+      <p class="cw-goal"><span class="cw-goal__text">Drei Phasen: <strong>Idee</strong> → <strong>Zuschauen</strong> (vorgerechnetes Beispiel) → <strong>Mitmachen</strong> (Fading nach Rechenmuster), danach weiter ins Training. Nirgends verlinkt.</span></p>
     </header>
 
     <ul class="cw-index">

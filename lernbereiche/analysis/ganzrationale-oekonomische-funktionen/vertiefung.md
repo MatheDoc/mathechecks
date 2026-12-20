@@ -3,7 +3,6 @@ layout: module
 title: Ganzrationale ökonomische Funktionen - Vertiefung
 description: Lernbereich Ganzrationale ökonomische Funktionen, Modul Vertiefung.
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: vertiefung
 published: true

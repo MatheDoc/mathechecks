@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Lagerräumung: zulässiger Bereich und Optimierung"
 check_id: lineare-algebra__mehrstufige-produktionsprozesse__05
 gebiet: lineare-algebra

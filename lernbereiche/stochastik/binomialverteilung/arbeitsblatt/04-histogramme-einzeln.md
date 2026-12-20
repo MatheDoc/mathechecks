@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Intervallwahrscheinlichkeiten im Histogramm der Einzelwahrscheinlichkeiten"
 check_id: stochastik__binomialverteilung__04
 gebiet: stochastik

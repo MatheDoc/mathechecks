@@ -2,7 +2,7 @@
 
 ## Dokumentstatus
 
-Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang), geändert 2026-12-13: **Lernformate gibt es nur über mehrere Checks**; die Formate zu einem Check (Neu lernen, Festigen, Erklären) sind gestrichen, das Arbeitsblatt ist ein Modul (siehe „Module statt Formate zu einem Check“). Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Der umgesetzte Feed steht in `feed.md`, die Quoten in `quoten.md`.
+Zielbild, Stand 2026-12-02 (nach dem Grundsatzgespräch zu Modul und Format, Stoffauswahl und Zugang), geändert 2026-12-13: **Lernformate gibt es nur über mehrere Checks**; die Formate zu einem Check (Neu lernen, Festigen, Erklären) sind gestrichen, das Arbeitsblatt ist ein Modul (siehe „Module statt Formate zu einem Check“). Was davon schon gebaut ist, steht am Ende unter **Umsetzungsstand**; alles andere ist Konzept. Die Quoten stehen in `quoten.md`. Feed, Session-Fortschritt und Dashboard sind seit 2026-12-21 abgebaut.
 
 Jedes Format bekommt ein eigenes Dokument in `lernformate/<format-key>.md` (bisher keins). Das Modul Arbeitsblatt steht in `docs/arbeitsblatt.md`. Dieses Dokument behält das Gemeinsame (Schichten, Player, Regler, Zugang) und je Format eine Kurzbeschreibung mit Verweis.
 
@@ -88,7 +88,7 @@ Die Schnittstelle ist ein kleiner **Katalog von Reglern**, die jedes Modul anbie
 | Abschluss | eigener Modulabschluss / meldet an das Format | jedes Format: meldet |
 
 - **Regler sind Aufrufparameter, kein Zustand.** Das Format übergibt je Schritt eine Konfiguration (etwa `renderTest(check, { feedback: 'end', task: 'pool' })`). Jedes Modul erklärt, welche Werte es kann; verlangt ein Format einen Wert, den ein Modul nicht kann, startet das Format nicht, statt still zurückzufallen.
-- **Ergebnisse speichert nur das Modul.** Lösungen, Wertung, Quoten und Gutschriften gibt es nur an einer Stelle; ein Modul wird einmal gebaut und gilt in allen Formaten. Das Format setzt nur den `context_key`.
+- **Ergebnisse speichert nur das Modul.** Lösungen, Wertung und Quoten gibt es nur an einer Stelle; ein Modul wird einmal gebaut und gilt in allen Formaten. Das Format setzt nur den `context_key`.
 - **Format-Ereignisse** (Diagnoseergebnis, Selbstkorrektur der Probeklausur) speichert das Format selbst: ohne Konto im Browser, mit Konto dauerhaft in einer eigenen kleinen Tabelle (Arbeitstitel `format_runs`). Sie tragen Meine Checks und „Weiterlernen“.
 - **„Fertig“ meldet das Modul, „Ende“ entscheidet das Format.** Das Modul meldet nur, dass die Aktivität fertig ist und mit welchem Ergebnis; ob die Einheit damit vorbei ist, entscheidet das Format.
 - Neue Formate entstehen vor allem durch Kombination. Eine neue Aktivitätsart entsteht nur, wenn kein Modul mit Reglern reicht (die Diagnose-Frage ist das Testmodul mit Reglern, kein eigenes Modul); sie steht dann allen Formaten zur Verfügung.
@@ -232,10 +232,11 @@ Eine Klausur aus der Stoffauswahl, als PDF erzeugt, mit Musterlösung und Selbst
 
 ## Vorhaben: Meine Checks
 
-Umgesetzt am 2026-12-20: `meine-checks/` (Seite `/meine-checks/`), im Menü und auf der Startseite anstelle des Dashboards verlinkt; nach dem Anmelden führt die Konto-Seite dorthin. Das alte Dashboard (`/dashboard.html`) ist nicht mehr verlinkt und wird mit dem Feed abgebaut.
+Umgesetzt am 2026-12-20: `meine-checks/` (Seite `/meine-checks/`), im Menü und auf der Startseite anstelle des Dashboards verlinkt; nach dem Anmelden führt die Konto-Seite dorthin. Dashboard und Feed sind am 2026-12-21 vollständig abgebaut (Frontend und Datenbank, `supabase/migrations/20261221120000_feed_und_dashboard_entfernen.sql`).
 
-- **Daten:** allein aus der Datenbank, nichts im Browser. Die Auswahl ist die aktive Session des Kontos (`learning_sessions` mit Name und Zieldatum, `session_lernbereiche`, `session_check_exclusions`), gespeichert über `save_active_learning_session` wie bisher im Dashboard. Quoten je Modul aus denselben Abfragen wie die Übersicht, Streak aus `get_user_activity_overview`. Ohne Anmeldung nur die Einladung zum Anmelden; `?demo=1` zeigt Beispieldaten zum Prüfen des Layouts.
+- **Daten:** allein aus der Datenbank, nichts im Browser. Die Auswahl ist die aktive Session des Kontos (`learning_sessions` mit Name und Zieldatum, `session_lernbereiche`, `session_check_exclusions`), gespeichert über `save_active_learning_session(p_name, p_target_date, p_lernbereiche, p_excluded_check_ids)`. Quoten je Modul aus denselben Abfragen wie die Übersicht, Streak aus `get_user_activity_overview`. Ohne Anmeldung nur die Einladung zum Anmelden; `?demo=1` zeigt Beispieldaten zum Prüfen des Layouts.
 - **Aufbau:** Begrüßung nach Tageszeit mit Datum und Streak (aus dem bisherigen Dashboard); Name der Auswahl mit Umfang und Termin, „Auswahl bearbeiten“; in einer Zeile die Formate über die Auswahl (Spielhalle mit der Auswahl als Stoff, geplant: Wo stehe ich?, Karteikarten, Probeklausur); Fortschrittsbalken über alle Module der Auswahl nach Bewertungsfarbe; dann die Checks je Lernbereich mit derselben Zeile und denselben Spalten wie die Übersicht.
+- **Teilen (2026-12-21):** „Link teilen“ neben „Auswahl bearbeiten“ kopiert `/meine-checks/?stoff=…&name=…&termin=…` (Stoff-Format der Spielhalle). Die Auswahl steckt ganz im Link, nichts in der Datenbank. Wer den Link öffnet, sieht die geteilte Auswahl auch ohne Konto mit allen Modulen und der Spielhalle; mit Konto „Als meine Auswahl übernehmen“ (ersetzt die bisherige), ohne Konto „Anmelden und übernehmen“ (Rücksprung auf den Link). Gedacht für Lehrkräfte, die ihrer Klasse den Stoff schicken.
 - **Quoten:** in Bewertungsfarbe (ab 80 % grün, ab 50 % orange, darunter rot), Module ohne Quote (Video, Skript, Arbeitsblatt) mit Strich; beides auch in der Übersicht.
 - **Entschieden (2026-12-20):** Die Seite gilt nur der Auswahl; eine kontoweite Statistik gehört nicht hierher (kein Filter Plattform/Auswahl). Keine Schwelle „sicher“ und keine Check-Quote (nie entschieden). „Wie geht es weiter?“ (Link oder Knopf im Kopf) ist vorerst draußen, als Idee für später vorgemerkt.
 
@@ -243,7 +244,7 @@ Die Seite für eine längerfristige Stoffauswahl (z. B. Stoff der nächsten Klau
 
 - **Liste der Checks** mit dem Stand je Check (siehe unten) und je Check dem passenden nächsten Modul.
 - **Formate über die ganze Auswahl:** Wo stehe ich?, Karteikarten, Probeklausur.
-- **Wiederholung mit Abstand**, ohne eigenes Format: „fällig“ aus letzter Bearbeitung und Sicherheit; die Empfehlungslogik des Feeds (Prioritätsklassen, Abstand `G`) bleibt nutzbar. Ersetzt Auffrischen und die automatische Retention.
+- **Wiederholung mit Abstand**, ohne eigenes Format: „fällig“ aus letzter Bearbeitung und Sicherheit; Vorbild ist die Empfehlungslogik des abgebauten Feeds (Prioritätsklassen, Abstand `G`; nachzulesen in `session_feed_recommendations`, Migration `20261213120000_flashcards_und_retention_entfernen.sql`). Ersetzt Auffrischen und die automatische Retention.
 - **„Weiterlernen“:** ein Klick öffnet die sinnvollste nächste Einheit aus Meine Checks.
 - Lebendig und interaktiv (Fortschritt sichtbar, Selbsteinschätzung direkt in der Liste), keine Filter.
 - Erst einmal **genau eine** Auswahl je Nutzer. Ein geteilter Link fragt: „In Meine Checks übernehmen?“
@@ -256,18 +257,18 @@ Die früher vorgeschlagenen **Stationen** Gelernt / Gefestigt / Erklärt hingen 
 
 ### Statistik
 
-Eigene Seite mit kontoweiten Daten: Durchschnittsquoten, XP, Stufe, Aktivität über die Zeit (das, was heute in der rechten Spalte des Dashboards steht). Keine Filter nach Session oder Auswahl; die auswahlbezogene Sicht ist Meine Checks.
+Eigene Seite mit kontoweiten Daten: Durchschnittsquoten, XP, Stufe, Aktivität über die Zeit (das, was früher in der rechten Spalte des Dashboards stand). Keine Filter nach Session oder Auswahl; die auswahlbezogene Sicht ist Meine Checks.
 
 ## Zugang
 
 - **Startseite** mit drei Wegen:
-  - **Meine Checks** (heute Dashboard): die eigene aktuelle Situation, mit „Weiterlernen“.
+  - **Meine Checks** (umgesetzt 2026-12-20, ersetzt das Dashboard): die eigene aktuelle Situation, mit „Weiterlernen“.
   - **Lernbereiche**: Stöbern in der Bibliothek, gezielt anwählen.
   - **Suchfeld** „Was willst du lernen?“: Die Eingabe wird klug verarbeitet und trifft Checks (über die Kompetenztexte) und Lernbereiche. Ein Check-Treffer führt zum Check (Zeile in der Übersicht oder erstes Modul, offen); das muss vor dem Klick erkennbar sein. Die Treffer sind Inhalte, nicht Kombinationen aus Inhalt und Modul oder Format.
 - **Übersicht:** Checks mit allen Modulen, später Formate über den Lernbereich und „zu Meine Checks hinzufügen“ (siehe Bibliothek).
 - **Einzelne Module und Formate sind immer direkt aufrufbar**, ohne Konto und ohne Meine Checks: aus der Suche, der Übersicht, Links von Lehrkräften.
 - Gestaltung und Namen sollen Fremde auf Anhieb überzeugen: motivierend, nicht kindisch oder oberflächlich (Strang D).
-- Feed und Session verschwinden aus der Navigation, sobald Meine Checks steht.
+- Feed und Session sind aus der Navigation verschwunden (Dashboard und Feed abgebaut 2026-12-21).
 
 ## Konto
 
@@ -288,20 +289,20 @@ Die KI-Auswertung bleibt kontogebunden (Kontrolle, Tageslimit). Die Anmeldung wi
 
 | Bestand | Künftig |
 |---|---|
-| Feed (`get_feed_recommendation`) | entfällt als Architektur; die Empfehlungslogik (Prioritätsklassen, Abstand `G`) speist „fällig“ und „Weiterlernen“ in Meine Checks |
-| Session | geht in Meine Checks auf (`session_check_state` ist schon heute reine Mitgliedschaft); der Zähler „einmal durchgemacht“ (`session_activity_completions`) entfällt, Fortschritt wird aus Quoten und Format-Ereignissen abgeleitet. Datenmodell erst nach eigener Entscheidung anfassen |
-| Dashboard | Meine Checks (auswahlbezogen) und Statistik (kontoweit) |
+| Feed (`get_feed_recommendation`) | abgebaut 2026-12-21; die frühere Empfehlungslogik (Prioritätsklassen, Abstand `G`) dient als Vorbild für „fällig“ und „Weiterlernen“ in Meine Checks |
+| Session | ist die Auswahl von Meine Checks (Name, Zieldatum, Lernbereiche, Ausschlüsse); Mitgliedschaft (`session_check_state`), Zähler „einmal durchgemacht“ (`session_activity_completions`), Planungsspalten und geteilte Sessions sind abgebaut (2026-12-21). Fortschritt wird aus Quoten und Format-Ereignissen abgeleitet |
+| Dashboard | abgebaut 2026-12-21; ersetzt durch Meine Checks (auswahlbezogen) und Statistik (kontoweit, offen) |
 | Retention-Flashcards, Auffrischen | entfallen zugunsten von „fällig“ in Meine Checks und Karteikarten |
 | Kompetenzliste, Start | Übersicht (umgesetzt 2026-12-13) |
 | Flashcards-Modul | Format Karteikarten |
 | Abschluss-Popup | ersetzt durch den Modulabschluss in der Karte (umgesetzt 2026-12-14) |
-| Gutschriften, Quoten, XP | bleiben unverändert: was bearbeitet wurde (Gutschrift), wie gut ein Check sitzt (Quoten je Aktivitätstyp), wie viel gelernt wurde (XP). Jede im Player erledigte Aktivität zählt voll wie heute (entschieden 2026-11-29) |
+| Quoten, XP | bleiben unverändert: wie gut ein Check sitzt (Quoten je Aktivitätstyp), wie viel gelernt wurde (XP). Jede im Player erledigte Aktivität zählt voll wie heute (entschieden 2026-11-29) |
 
 ## Offene Fragen
 
 1. **Modulabschluss:** Empfehlungen nach Erprobung schärfen (erster Vorschlag umgesetzt 2026-12-14).
 2. **Format-Ereignisse:** Tabelle `format_runs` (Felder; die Regel für Browser und Konto samt Übernahme beim Anmelden ist für die Spiele entschieden und gilt hier mit: `spiele.md`, „Speicherung: Browser und Konto“; die Spiele nutzen dieselbe Tabelle); Regel für „fällig“; Stand je Check in Meine Checks.
-3. **Session-Ablösung:** Übernahme bestehender Sessions in Meine Checks, Abbau von Session-Fortschritt und Retention (Strang E).
+3. **Session-Ablösung:** erledigt 2026-12-21 (Strang E): Bestehende Sessions sind die Auswahl in Meine Checks; Feed, Session-Fortschritt, geteilte Sessions und Dashboard sind abgebaut.
 4. **Suche:** Wie wird die Eingabe verarbeitet (Synonyme, Tippfehler, Kompetenztexte), und welche Formatknöpfe stehen neben dem Feld?
 5. **Probeklausur:** Ablageformat der Teilaufgaben im öffentlichen Repo (je Lernbereich, Zuordnung zu `check_id`), Punkte je Teilaufgabe, Erzeugung des PDF (Druck-CSS im Browser oder beim Build).
 6. **Kurzfragen-Pool:** Form der Markierung in Tipps, Test- und Trainingsdaten; Darstellung einer Trainingsaufgabe als Karteikarte; Ableitung der Karteikarten-Antwort aus einer Testfrage ohne Auswahl.
@@ -319,15 +320,16 @@ Außerdem umgesetzt:
 - Bühne für alle Bibliotheksmodule mit Checks (Training, Test, Recall, Feynman, Video, Warm-Up; `ui/check-stage.js`, seit 2026-11-30): ein Check zur Zeit, Wechsel über die Reiter. Die Seite scrollt nicht; alle Karten sind gleich hoch und breit und beginnen an derselben Stelle; gescrollt wird in der Karte. Navigation innerhalb einer Aktivität ist Fußzeile der Karte; unter der Karte ist keine Aktionszeile reserviert (`--stage-actions-h: 0`). Das Video skaliert auf die Kartenhöhe. Maße als Tokens `--stage-gap`, `--stage-actions-h` in `shared.css`.
 - Werkzeugleiste überall gleich (`ui/tool-panel.js`): Tipps, Beispiel, KI-Hilfe, Notizen, Rechner, Vollbild, Stift; Sperren je Modul (`MODULE_LOCKS`).
 - Modulabschluss in der Karte statt Popup, mit Empfehlung (2026-12-14); Warm-Up-Quote (2026-12-14); kein Haken-Icon in Kartenköpfen.
+- Feed, Session-Fortschritt, geteilte Sessions und Dashboard abgebaut (2026-12-21, `20261221120000_feed_und_dashboard_entfernen.sql`); die Session ist nur noch die Auswahl von Meine Checks.
 - Skript als Lesetext mit Beispielen, Check-Anker nur Beispiel (2026-11-30); Notizen je Check.
 
 ## Nächste Schritte
 
 | Strang | Inhalt | Abhängigkeit |
 |---|---|---|
-| A Lernformate | Grundsatzgespräch geführt (2026-12-02). Formate zu einem Check gestrichen, Arbeitsblatt ist Modul (2026-12-13). 1. Modulabschluss (umgesetzt 2026-12-14, Empfehlungen nach Erprobung schärfen). 2. Startseite mit Suchfeld; Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik (lösen Session und Dashboard ab). 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen. Später: Zusammenhang der Formate, einheitliches Layout des Abschlusses | 3 vor Ablösung von Feed und Session; 6 braucht F; 7 braucht B |
+| A Lernformate | Grundsatzgespräch geführt (2026-12-02). Formate zu einem Check gestrichen, Arbeitsblatt ist Modul (2026-12-13). 1. Modulabschluss (umgesetzt 2026-12-14, Empfehlungen nach Erprobung schärfen). 2. Startseite mit Suchfeld; Test mit Lernenden. 3. Format-Ereignisse, Meine Checks mit Stand je Check, Statistik. 4. Wo stehe ich?. 5. Karteikarten. 6. Probeklausur. 7. Skript lernen. Später: Zusammenhang der Formate, einheitliches Layout des Abschlusses | 6 braucht F; 7 braucht B |
 | B Skript | Zielstruktur festgelegt (`docs/inhalte.md`, „Gliederung nach Checks“: `##` Themenblock, `###` je Check mit Anker, `### Exkurs: …`; Prüfskript `lernbereiche/validate_skript.py`, 2026-12-01). Umgestellt: Produktlebenszyklus, Hypothesentests, Zinseszins-, Renten-, Tilgungsrechnung, Lineare Gleichungssysteme (Check 4×4 gestrichen, neuer Check „Parameterabhängige LGS“), Matrizenrechnung (Checks Inverse 4×4, Transponierte und Determinanten gestrichen, Determinante als Exkurs; Check „Matrizen beschreiben“ abgetrennt; 6 Checks). Offen: übrige Lernbereiche (Auswertung, dann Überarbeitung mit `/lernbereich-erstellen`) | Voraussetzung für Skript lernen und Arbeitsblatt (Modul) |
 | C KI-Agent | KI-Hilfe in der Werkzeugleiste live (Edge Function wie Recall/Feynman), Limits, Kosten, Datenschutz bei Minderjährigen; später rollenspezifische Agenten je Modul | unabhängig |
 | D Design | einheitliches Farbschema statt vieler Modulfarben (Vorbild Video), Icons statt Emojis, motivierende Gestaltung der Einstiege, eigene Gestaltung der Karteikarten, Feinschliff | am Ende |
-| E Aufräumen | Feed, Session, Retention und Dashboard nach Meine Checks abbauen (Kartensteuerung), Ladezeit großer Lernbereiche | mit A |
+| E Aufräumen | Feed, Session-Fortschritt und Dashboard abgebaut (2026-12-21, Frontend und Datenbank); Retention schon am 2026-12-13. Offen: Ladezeit großer Lernbereiche | mit A |
 | F Klausuraufgaben | Je Check eine Klausur-Teilaufgabe (Szenario je angewandtem Lernbereich, Kontrollergebnisse, Musterlösung mit Punkten), mit dem Klausur-Skill erzeugt, im öffentlichen Repo | Voraussetzung für Probeklausur |

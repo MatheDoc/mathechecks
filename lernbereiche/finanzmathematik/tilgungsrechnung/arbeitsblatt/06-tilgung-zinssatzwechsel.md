@@ -2,7 +2,6 @@
 layout: arbeitsblatt
 module_key: arbeitsblatt
 page_context: Lernbereich
-nav: dashboard
 title: "Zinssatzwechsel im Annuitätendarlehen"
 check_id: finanzmathematik__tilgungsrechnung__06
 gebiet: finanzmathematik

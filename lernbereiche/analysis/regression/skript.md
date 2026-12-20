@@ -3,7 +3,6 @@ layout: module
 title: "Regression erklärt – passende Funktionen zu Daten finden"
 description: "Regression Schritt für Schritt erklärt: Regressionsgerade rechnerisch berechnen, quadratische und kubische Regression über lineare Gleichungssysteme, Prognosen im Sachkontext und Regression mit dem GTR."
 page_context: Lernbereich
-nav: dashboard
 body_class: page-module
 module_key: skript
 published: true

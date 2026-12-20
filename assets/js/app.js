@@ -1,15 +1,15 @@
-import { initTrainingModule } from "./modules/training.js?v=20261219-qf";
-import { initRecallModule } from "./modules/recall.js?v=20261215-start";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261219-qf";
-import { initTestModule } from "./modules/test.js?v=20261219-varianten";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261219-qf";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20260523-checks-url-fix";
+import { initTrainingModule } from "./modules/training.js?v=20261221-strang-e";
+import { initRecallModule } from "./modules/recall.js?v=20261221-strang-e";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261221-strang-e";
+import { initTestModule } from "./modules/test.js?v=20261221-strang-e";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261221-strang-e";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261221-strang-e";
 import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261219-qf";
-import { initUebersichtModule } from "./modules/uebersicht.js?v=20261220-strich";
-import { initWarmupModule } from "./modules/warmup.js?v=20261217-bcd";
-import { initVideoModule } from "./modules/video.js?v=20261213-spalte";
-import "./modules/ui/tool-panel.js?v=20261219-qf"; // Werkzeugleiste aller Modulseiten
-import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261213-ohne-flashcards";
+import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-strang-e";
+import { initWarmupModule } from "./modules/warmup.js?v=20261221-strang-e";
+import { initVideoModule } from "./modules/video.js?v=20261221-strang-e";
+import "./modules/ui/tool-panel.js?v=20261221-strang-e"; // Werkzeugleiste aller Modulseiten
+import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-strang-e";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
@@ -398,7 +398,7 @@ async function bootstrap() {
   }
 
   if (context.moduleKey === "uebersicht") {
-    await initUebersichtModule({ lernbereich: context.lernbereich });
+    await initUebersichtModule();
     return;
   }
 
