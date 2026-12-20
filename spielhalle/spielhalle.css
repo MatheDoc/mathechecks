@@ -1,0 +1,307 @@
+/* Spielhalle: Einstieg der Arcade-Spiele (spielhalle/index.html). Graustufen wie die übrige Plattform;
+   Farbe tragen nur die Vorschaubilder der Spiele, in deren eigener Optik. */
+
+.spielhalle {
+    width: min(100%, 960px);
+    margin: 0 auto;
+    padding: var(--page-pad-top) var(--page-pad-inline) 0;
+}
+
+.sh-kopf h1 {
+    margin: 8px 0 6px;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    color: var(--text);
+}
+
+.sh-kopf p {
+    margin: 0;
+    color: var(--text-dim);
+}
+
+.sh-block {
+    margin-top: 28px;
+}
+
+.sh-block__kopf {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sh-block__titel {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    color: var(--text);
+}
+
+/* ── Spiele ── */
+.sh-spiele {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.sh-spiel {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 0 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+    color: var(--text-body);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.sh-spiel:hover {
+    border-color: color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+.sh-spiel:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sh-spiel[aria-checked="true"] {
+    border-color: var(--text);
+    box-shadow: 0 0 0 1px var(--text);
+}
+
+.sh-spiel__bild {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+.sh-spiel__name,
+.sh-spiel__text,
+.sh-spiel__merkmal {
+    padding: 0 14px;
+}
+
+.sh-spiel__name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sh-spiel__text {
+    font-size: .92rem;
+    line-height: 1.4;
+}
+
+.sh-spiel__merkmal {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: .8rem;
+    color: var(--text-dim);
+}
+
+/* ── Stoff ── */
+.sh-gebiet + .sh-gebiet {
+    margin-top: 22px;
+}
+
+.sh-gebiet__titel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.sh-lb {
+    border-bottom: 1px solid var(--border);
+}
+
+.sh-lb__kopf {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 2px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--text-body);
+}
+
+.sh-lb__kopf::-webkit-details-marker {
+    display: none;
+}
+
+.sh-lb.is-gewaehlt .sh-lb__name {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.sh-lb__zahl {
+    margin-left: auto;
+    font-size: .85rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+.sh-lb__pfeil {
+    font-size: .75rem;
+    color: var(--text-dim);
+    transition: transform 150ms ease;
+}
+
+.sh-lb[open] .sh-lb__pfeil {
+    transform: rotate(180deg);
+}
+
+/* Haken für den ganzen Lernbereich: leer, teilweise (Strich), alle (Haken) */
+.sh-haken {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid color-mix(in srgb, var(--text) 45%, transparent);
+    border-radius: 5px;
+    font-size: .7rem;
+    color: transparent;
+    cursor: pointer;
+}
+
+.sh-haken:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sh-haken[aria-checked="true"] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+}
+
+.sh-haken[aria-checked="mixed"] {
+    border-color: var(--text);
+}
+
+.sh-haken[aria-checked="mixed"] i {
+    display: none;
+}
+
+.sh-haken[aria-checked="mixed"]::after {
+    content: "";
+    width: 10px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--text);
+}
+
+.sh-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 0 14px 34px;
+}
+
+.sh-check {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sh-check:hover {
+    background: var(--surface-hi);
+}
+
+.sh-check:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sh-check[aria-pressed="true"] {
+    border-color: var(--text);
+    background: var(--surface-hi);
+    color: var(--text);
+}
+
+.sh-check__nr {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* ── Leiste unten ── */
+.sh-los {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 14px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.sh-los__text {
+    margin: 0;
+    font-size: .92rem;
+    color: var(--text-body);
+}
+
+.sh-los .knopf {
+    min-width: 96px;
+}
+
+/* Schmal: Kacheln als Zeilen, Bild links */
+@media (max-width: 600px) {
+    .sh-spiel {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        grid-template-rows: auto auto auto;
+        column-gap: 12px;
+        row-gap: 2px;
+        padding: 0 12px 0 0;
+    }
+
+    .sh-spiel__bild {
+        grid-row: 1 / 4;
+        width: 112px;
+        height: 100%;
+        min-height: 96px;
+        margin: 0;
+    }
+
+    .sh-spiel__name,
+    .sh-spiel__text,
+    .sh-spiel__merkmal {
+        padding: 0;
+    }
+
+    .sh-spiel__name {
+        padding-top: 10px;
+    }
+
+    .sh-spiel__merkmal {
+        padding: 2px 0 10px;
+    }
+
+    .sh-checks {
+        padding-left: 0;
+    }
+}

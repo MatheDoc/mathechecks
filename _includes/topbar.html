@@ -178,6 +178,16 @@
                     <i class="menu__icon fa-solid fa-layer-group" aria-hidden="true"></i>
                     <span>Lernbereiche</span>
                 </a>
+                <a class="menu__item {% if page.nav == "spielhalle" %}is-active{% endif %}"
+                    href="{{ '/spielhalle/' | relative_url }}" role="menuitem">
+                    <i class="menu__icon fa-solid fa-gamepad" aria-hidden="true"></i>
+                    <span>Spielhalle</span>
+                </a>
+                <a class="menu__item {% if page.nav == "planspiele" %}is-active{% endif %}"
+                    href="{{ '/planspiele/' | relative_url }}" role="menuitem">
+                    <i class="menu__icon fa-solid fa-chess-knight" aria-hidden="true"></i>
+                    <span>Planspiele</span>
+                </a>
                 {% if page.module_key %}
                 {% comment %} Werkzeuge zum Check, nur schmal sichtbar (breit: Werkzeugleiste); gesperrte ausgegraut: ui/tool-panel.js {% endcomment %}
                 <button class="menu__item topbar-tool-item" data-tool-menu="tipps" type="button" role="menuitem">

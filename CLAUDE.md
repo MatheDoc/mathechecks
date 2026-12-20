@@ -36,7 +36,7 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 | `docs/glossary.md` | Begriffe (Session, Feed, Quote, XP …) |
 | `docs/widgets.md` | Skript-Widgets |
 | `docs/rechner-architektur.md` | Taschenrechner |
-| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept); Spiele und Gamification (`spiele.md`, Konzept, Prototypen `docs/prototypen/bude/`, `docs/prototypen/lauf/` und `docs/prototypen/revier/`, in den beiden letzten README zum Aufbau) |
+| `docs/plattform/` | Feed, Quoten, Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept); Spiele und Gamification (`spiele.md`, Konzept, Planspiel-Prototypen mit Startseite in `planspiele/`, Arcade-Spiele mit Startseite in `spielhalle/`, jeweils mit README zum Aufbau) |
 | `docs/arbeitsblatt.md` | Modul Arbeitsblatt: Gerüst, Regeln je Baustein, Umsetzung (Skill `/arbeitsblatt-erstellen`) |
 
 ## LaTeX-Konvention

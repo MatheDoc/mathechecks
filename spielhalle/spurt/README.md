@@ -1,6 +1,6 @@
-# Prototyp „Lauf mit Spuren“
+# Prototyp „Spurt“
 
-Arcade-MVP auf den Testfragen, allein spielbar, ohne Anbindung an die Plattform. Idee, Spielregeln und didaktischer Sinn stehen in `docs/plattform/spiele.md` (Abschnitt „Prototyp: Lauf mit Spuren“); diese Datei beschreibt nur den Aufbau.
+Arcade-MVP auf den Testfragen, allein spielbar, über die Spielhalle erreichbar, sonst ohne Anbindung an die Plattform. Idee, Spielregeln und didaktischer Sinn stehen in `docs/plattform/spiele.md` (Abschnitt „Prototyp: Spurt“); diese Datei beschreibt nur den Aufbau.
 
 Diese README ist eine Landkarte, keine Nacherzählung des Codes. Bei Umbauten am Prototyp mitpflegen: Phasen, Stellschrauben, Abschnitte.
 
@@ -8,17 +8,9 @@ Diese README ist eine Landkarte, keine Nacherzählung des Codes. Bei Umbauten am
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Das ganze Spiel: CSS, HTML-Gerüst, JavaScript. Per Doppelklick lauffähig, lädt MathJax vom CDN und `fragen.js`. |
-| `build_fragen.py` | Erzeugt `fragen.js` aus `test/<gebiet>/<lernbereich>/` und `_data/checks.json`. |
-| `fragen.js` | Erzeugt, nicht von Hand bearbeiten. Setzt `window.LAUF_DATEN` (Lernbereich, Checks mit `kurz`, `kann`, `fragen`). |
+| `index.html` | Das ganze Spiel: CSS, HTML-Gerüst, JavaScript. Lädt MathJax vom CDN und `../stoff.js`; das Hauptskript ist ein Modul und wartet mit `await Stoff.lade()` auf die Fragen. |
 
-Fragen neu erzeugen (aus dem Repo-Wurzelverzeichnis), nötig nach jeder Änderung an den Testfragen:
-
-```
-python docs/prototypen/lauf/build_fragen.py [gebiet] [lernbereich]
-```
-
-Ohne Argumente: `stochastik binomialverteilung`. Die Fragen werden unverändert durchgereicht, einschließlich `vorlage`/`varianten` (Format: `test/README.md`).
+Den Stoff wählt die Spielhalle (`spielhalle/README.md`). Das Spiel bekommt ihn als `?stoff=…` und lädt die Fragen zur Laufzeit aus `test/` (Fragen mit `"kurz": false` bleiben draußen, `vorlage`/`varianten` werden durchgereicht, Format: `test/README.md`). Ohne Stoff in URL und Browser geht es zur Spielhalle. Läuft nur über einen Webserver (Jekyll), nicht per Doppelklick.
 
 ## Aufbau von `index.html`
 
@@ -36,7 +28,7 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 
 | `G.phase` | Was passiert | Weiter durch |
 |---|---|---|
-| `menu` | Stoffauswahl (Checks als Chips) | `neuerLauf()` |
+| `menu` | Regeln und gewählter Stoff (Link „Stoff ändern“ zur Spielhalle) | `neuerLauf()` |
 | `sprint` | Funken sammeln, Sperren ausweichen; Reihen entstehen in `starteSprint()` | alle Reihen passiert → `starteFrage()` |
 | `bremsen` | Abbremsen in Zeitlupe, Tor fährt heran | nach 0,9 s → `frage` |
 | `frage` | Spur wählen; Schwung hält die Lesezeit, klingt danach ab | `durchstarten()` → `sprung` |
@@ -45,7 +37,7 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 | `rueckmeldung` | Niete: richtige Antwort und Fehlertext, das Spiel wartet | „Weiter“ → `nachFrage()` |
 | `finale` | Auswertung | `beende()` → `zeigeFinale()` |
 
-`werteAus()` ist die zentrale Stelle für Punkte, Schwung, Energie und die Treffer der Schatten. `nachFrage()` zählt Sektoren weiter (ein Sektor = mehrere Fragen eines Checks, Reihenfolge nach Stoffauswahl, danach von vorn mit höherem Tempo). Eingabe (Tastatur, Karten, Zeiger), Ton (`klang`, Web Audio) und Kopfzeile (`hud`) stehen im selben Abschnitt.
+`werteAus()` ist die zentrale Stelle für Punkte, Schwung, Energie und die Treffer der Schatten. `nachFrage()` zählt Sektoren weiter (ein Sektor = `FRAGEN_JE_SEKTOR` Fragen; die Checks kommen gemischt aus `G.folge = Stoff.reihum(...)`, das Tempo steigt je Sektor). Eingabe (Tastatur, Karten, Zeiger), Ton (`klang`, Web Audio) und Kopfzeile (`hud`) stehen im selben Abschnitt.
 
 **3. Darstellung (Canvas).** `schritt(dt)` rechnet einen Zeitschritt für alle Phasen, `zeichne()` malt das Bild, `bild(ms)` ist die Schleife. Pseudo-3D über `proj(x, z)`; Einzelteile: `zeichneRateberg()` (Verteilung $B(n;\,0{,}25)$ am Horizont), `zeichneReihe()`, `zeichneTor()`, `zeichneSchatten()`, `zeichneLaeuferin()`. Frage, Antwortkarten, Rückmeldung, Pause, Menü und Auswertung sind HTML-Ebenen über dem Canvas (`#frage`, `#unten`, `#feedback`, `#pause`, `#menu`, `#finale`).
 
@@ -57,11 +49,11 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 |---|---|
 | `P_RATEN` | Ratewahrscheinlichkeit der Schatten (0,25) |
 | `N_SCHATTEN`, `N_SCHWARM` | Schatten auf der Strecke (60) und in der Auswertung (2 000) |
-| `FRAGEN_JE_SEKTOR` | Fragen je Check, bevor der nächste Sektor beginnt (4) |
+| `FRAGEN_JE_SEKTOR` | Fragen je Sektor (4) |
 | `ENERGIE_START`, `ENERGIE_MAX`, `SERIE_BONUS` | Energie zu Beginn (3), Obergrenze (5), Treffer in Folge für einen Punkt zurück (5) |
 | `SCHWUNG_MAX` | Obergrenze des Schwungs (×4) |
 | `tempo()` | Sprinttempo aus Sektor und Schwung |
-| `starteSprint()` | Zahl, Abstand und Art der Reihen; Anteil Sperren zu Funken |
+| `starteSprint()` | Zahl, Abstand und Art der Reihen; Anteil Sperren zu Funken; höchstens 1 gesperrte Spur je Reihe in Sektor 1–2, 2 in Sektor 3–6, danach 3 |
 | `lesezeit` in `zieheFrage()` | Sekunden, in denen der Schwung während der Frage hält (6 s plus Textlänge) |
 | `schritt()`, Zweig `frage` | Abklingen des Schwungs nach der Lesezeit |
 | `werteAus()` | Schwunggewinn und Strecke je Treffer, Kosten einer Niete |
@@ -78,13 +70,14 @@ Spur: Pfeiltasten oder A/D, Ziffern 1–4, Klick auf eine Antwortkarte, im Sprin
 
 ## Prüfen
 
+- Sprungmarken hängen an die Adresse mit Stoff, z. B. `/spielhalle/spurt/?stoff=zufallsgroessen:1-5;binomialverteilung:1,3,4#finale`.
 - Sprungmarke `index.html#finale` zeigt die Auswertung mit ausgewürfeltem Lauf, `#finale=36` mit 36 Fragen.
 - Die Logik aus Abschnitt 1 lässt sich in der Browserkonsole direkt aufrufen.
 - Bisher geprüft: automatischer Durchlauf im Browser (Desktop und Handybreite) ohne Konsolenfehler. Nicht geprüft: Ton, Spiel mit Lernenden.
+- Stand 2026-12-20 (Umzug in die Spielhalle, Stoff aus der URL): Menü, `#finale` mit zwei Lernbereichen im Browser geprüft, Links ins Training zeigen auf die Seite des jeweiligen Lernbereichs.
 
 ## Bekannte Lücken
 
-- Nur Stoff eines Lernbereichs je `fragen.js`; keine Mischung über Lernbereiche.
 - Keine Anbindung an die Plattform (kein Login, kein Fortschritt, keine XP); der Link der Auswertung führt auf die Trainingsseite des Lernbereichs, nicht zum Check.
 - Balancing (Lesezeit, Abklingen, Sprinttempo) nur grob gesetzt.
 - Lange Antworten sind am Handy eng.

@@ -1,7 +1,7 @@
 {
     "fragen": [
         {
-            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f''(x_0)=0\\). Welche Aussage ist richtig?",
+            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f^{\\prime\\prime}(x_0)=0\\). Welche Aussage ist richtig?",
             "antworten": [
                 "Der Test mit der zweiten Ableitung entscheidet nicht über eine Extremstelle.",
                 "Bei \\(x_0\\) liegt sicher ein Hochpunkt.",
@@ -15,12 +15,12 @@
             ]
         },
         {
-            "frage": "Was prüfst du bei \\(f'(x_0)=0\\) und \\(f''(x_0)=0\\) als Nächstes?",
+            "frage": "Was prüfst du bei \\(f'(x_0)=0\\) und \\(f^{\\prime\\prime}(x_0)=0\\) als Nächstes?",
             "antworten": [
                 "den Vorzeichenwechsel von \\(f'\\) bei \\(x_0\\)",
                 "das Vorzeichen von \\(f(x_0)\\)",
                 "ob \\(f(x_0)=0\\) gilt",
-                "nur den Wert \\(f''(x_0)\\) erneut"
+                "nur den Wert \\(f^{\\prime\\prime}(x_0)\\) erneut"
             ],
             "fehler": [
                 "Vorzeichen des Funktionswerts statt des Ableitungsverlaufs geprüft",
@@ -127,7 +127,7 @@
             ]
         },
         {
-            "frage": "Bei \\(x=1\\) gilt \\(f'(1)=f''(1)=0\\), und \\(f'\\) ist auf beiden Seiten positiv. Wie verläuft \\(f\\) dort?",
+            "frage": "Bei \\(x=1\\) gilt \\(f'(1)=f^{\\prime\\prime}(1)=0\\), und \\(f'\\) ist auf beiden Seiten positiv. Wie verläuft \\(f\\) dort?",
             "antworten": [
                 "\\(f\\) bleibt wachsend und hat bei \\(x=1\\) eine waagrechte Tangente.",
                 "\\(f\\) wechselt vom Wachsen zum Fallen.",

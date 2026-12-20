@@ -7,8 +7,8 @@
         },
         {
             "frage": "Für die Produktionsmengen von E1 und E2 gilt \\(m_1=10+t\\) und \\(m_2=8-t\\). Welche Gleichung bedeutet „Von E1 doppelt so viel wie von E2“?",
-            "antworten": ["\\(10+t=2(8-t)\\)", "\\(2(10+t)=8-t\\)", "\\(10+t=8-t+2\\)", "\\(10+t=\\frac{1}{2}(8-t)\\)"],
-            "fehler": ["Doppelte Menge dem falschen Produkt zugeordnet", "Verhältnis als Differenz übersetzt", "Verhältnis umgekehrt"]
+            "antworten": ["\\(10+t=2(8-t)\\)", "\\(2(10+t)=8-t\\)", "\\(10+t=8-t+2\\)", "\\(10+t=2\\cdot 8-t\\)"],
+            "fehler": ["Verhältnis umgekehrt: Faktor an der falschen Menge", "Verhältnis als Differenz übersetzt", "Klammer vergessen: nur die Konstante verdoppelt"]
         },
         {
             "frage": "Für den Produktionsvektor gilt \\(\\vec{m}=\\begin{pmatrix}4+t\\\\7-2t\\\\t\\end{pmatrix}\\). Welche Gleichung beschreibt eine Gesamtproduktion von 15 ME?",

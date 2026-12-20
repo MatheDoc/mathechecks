@@ -5,7 +5,7 @@
             "antworten": [
                 "\\(f'(x_0)=0\\)",
                 "\\(f(x_0)=0\\)",
-                "\\(f''(x_0)=0\\)",
+                "\\(f^{\\prime\\prime}(x_0)=0\\)",
                 "\\(f'(x_0)=1\\)"
             ],
             "fehler": [
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f''(x_0)>0\\). Welche Art von Extrempunkt liegt vor?",
+            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f^{\\prime\\prime}(x_0)>0\\). Welche Art von Extrempunkt liegt vor?",
             "antworten": [
                 "ein Tiefpunkt",
                 "ein Hochpunkt",
@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f''(x_0)<0\\). Welche Art von Extrempunkt liegt vor?",
+            "frage": "Es gilt \\(f'(x_0)=0\\) und \\(f^{\\prime\\prime}(x_0)<0\\). Welche Art von Extrempunkt liegt vor?",
             "antworten": [
                 "ein Hochpunkt",
                 "ein Tiefpunkt",
@@ -123,7 +123,7 @@
             "antworten": [
                 "\\(x_0\\) in \\(f(x)\\) einsetzen",
                 "\\(x_0\\) in \\(f'(x)\\) einsetzen",
-                "\\(x_0\\) in \\(f''(x)\\) einsetzen",
+                "\\(x_0\\) in \\(f^{\\prime\\prime}(x)\\) einsetzen",
                 "die Gleichung \\(f(x)=0\\) lösen"
             ],
             "fehler": [
@@ -133,7 +133,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(f(2)=3\\), \\(f'(2)=0\\) und \\(f''(2)<0\\). Welcher Extrempunkt liegt vor?",
+            "frage": "Es gilt \\(f(2)=3\\), \\(f'(2)=0\\) und \\(f^{\\prime\\prime}(2)<0\\). Welcher Extrempunkt liegt vor?",
             "antworten": [
                 "\\(H(2|3)\\)",
                 "\\(T(2|3)\\)",
@@ -146,7 +146,7 @@
                 "Ableitungswert null als y-Koordinate des Extrempunkts verwendet"
             ],
             "vorlage": {
-                "frage": "Es gilt \\(f([[x]])=[[y]]\\), \\(f'([[x]])=0\\) und \\(f''([[x]])<0\\). Welcher Extrempunkt liegt vor?",
+                "frage": "Es gilt \\(f([[x]])=[[y]]\\), \\(f'([[x]])=0\\) und \\(f^{\\prime\\prime}([[x]])<0\\). Welcher Extrempunkt liegt vor?",
                 "antworten": ["\\(H([[x]]|[[y]])\\)","\\(T([[x]]|[[y]])\\)","\\(H([[y]]|[[x]])\\)","\\(H([[x]]|0)\\)"]
             },
             "varianten": [
@@ -161,10 +161,10 @@
         {
             "frage": "In welcher Reihenfolge bestimmst du einen einfachen Extrempunkt?",
             "antworten": [
-                "\\(f'(x)=0\\) lösen, mit \\(f''\\) prüfen, y-Wert mit \\(f\\) berechnen",
-                "\\(f(x)=0\\) lösen, mit \\(f'\\) prüfen, y-Wert mit \\(f''\\) berechnen",
+                "\\(f'(x)=0\\) lösen, mit \\(f^{\\prime\\prime}\\) prüfen, y-Wert mit \\(f\\) berechnen",
+                "\\(f(x)=0\\) lösen, mit \\(f'\\) prüfen, y-Wert mit \\(f^{\\prime\\prime}\\) berechnen",
                 "y-Wert mit \\(f\\) berechnen, dann \\(f'(x)=0\\) lösen",
-                "\\(f''(x)=0\\) lösen, dann \\(f'(x)\\) als y-Wert verwenden"
+                "\\(f^{\\prime\\prime}(x)=0\\) lösen, dann \\(f'(x)\\) als y-Wert verwenden"
             ],
             "fehler": [
                 "Nullstellenverfahren und Rollen der Ableitungen vertauscht",

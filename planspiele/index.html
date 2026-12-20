@@ -1,0 +1,122 @@
+---
+layout: shell
+title: Planspiele
+page_context: Planspiele
+nav: planspiele
+body_class: page-planspiele
+page_css: /spielhalle/spielhalle.css
+page_css_extra:
+  - /planspiele/planspiele.css
+permalink: /planspiele/
+---
+{% comment %}
+  Einstieg der Planspiele: Spiel wählen, kurz erläutert, spielen (Aufbau: planspiele/README.md).
+  Kacheln wie in der Spielhalle (Klassen .sh-* aus spielhalle/spielhalle.css), Erläuterung je Spiel in einem
+  Abschnitt data-detail; Logik in planspiele/planspiele.js. Ein Planspiel neu aufnehmen: Kachel und Abschnitt ergänzen.
+{% endcomment %}
+<div class="spielhalle planspiele">
+    <header class="sh-kopf">
+        <h1>Planspiele</h1>
+        <p>Du führst ein Geschäft über mehrere Kapitel. Jede Entscheidung rechnest du selbst durch, dann zeigt der Lauf, ob sie sich gelohnt hat.</p>
+        <p class="ps-prototyp"><i class="fa-solid fa-flask" aria-hidden="true"></i> Prototypen: Es wird noch nichts gespeichert, und die Spiele sind für einen breiten Bildschirm gebaut.</p>
+    </header>
+
+    <section class="sh-block" aria-labelledby="psSpielTitel">
+        <h2 class="sh-block__titel" id="psSpielTitel">Planspiel</h2>
+        <div class="sh-spiele" role="radiogroup" aria-labelledby="psSpielTitel">
+            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="bude">
+                <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <rect width="240" height="110" fill="#080720" />
+                    <polyline points="0,10 20,15.7 40,18 60,15.7 80,10 100,15.7 120,18 140,15.7 160,10 180,15.7 200,18 220,15.7 240,10" fill="none" stroke="#a39ac6" stroke-opacity=".5" stroke-width="1" />
+                    <circle cx="0" cy="10" r="2.2" fill="#ffc94d" /><circle cx="20" cy="15.7" r="2.2" fill="#ff4f79" /><circle cx="40" cy="18" r="2.2" fill="#35e0d0" /><circle cx="60" cy="15.7" r="2.2" fill="#ffc94d" /><circle cx="80" cy="10" r="2.2" fill="#ff4f79" /><circle cx="100" cy="15.7" r="2.2" fill="#35e0d0" /><circle cx="140" cy="15.7" r="2.2" fill="#ff4f79" /><circle cx="160" cy="10" r="2.2" fill="#35e0d0" /><circle cx="180" cy="15.7" r="2.2" fill="#ffc94d" /><circle cx="200" cy="18" r="2.2" fill="#ff4f79" /><circle cx="220" cy="15.7" r="2.2" fill="#35e0d0" /><circle cx="240" cy="10" r="2.2" fill="#ffc94d" />
+                    <path d="M120 64L120 26A38 38 0 0 1 139 31.1z" fill="#1fb8ad" />
+                    <path d="M120 64L139 31.1A38 38 0 0 1 152.9 45z" fill="#1b1740" />
+                    <path d="M120 64L152.9 45A38 38 0 0 1 158 64z" fill="#ff7a3d" />
+                    <path d="M120 64L158 64A38 38 0 0 1 152.9 83z" fill="#1b1740" />
+                    <path d="M120 64L152.9 83A38 38 0 0 1 139 96.9z" fill="#1fb8ad" />
+                    <path d="M120 64L139 96.9A38 38 0 0 1 120 102z" fill="#1b1740" />
+                    <path d="M120 64L120 102A38 38 0 0 1 101 96.9z" fill="#ffc94d" />
+                    <path d="M120 64L101 96.9A38 38 0 0 1 87.1 83z" fill="#1b1740" />
+                    <path d="M120 64L87.1 83A38 38 0 0 1 82 64z" fill="#1fb8ad" />
+                    <path d="M120 64L82 64A38 38 0 0 1 87.1 45z" fill="#1b1740" />
+                    <path d="M120 64L87.1 45A38 38 0 0 1 101 31.1z" fill="#ff7a3d" />
+                    <path d="M120 64L101 31.1A38 38 0 0 1 120 26z" fill="#1fb8ad" />
+                    <circle cx="120" cy="64" r="38" fill="none" stroke="#ffc94d" stroke-width="2.5" />
+                    <circle cx="120" cy="64" r="5" fill="#ffc94d" />
+                    <path d="M120 20l-5 -8h10z" fill="#ff4f79" />
+                </svg>
+                <span class="sh-spiel__name">Die Bude</span>
+                <span class="sh-spiel__text">Betreib eine Glücksrad-Bude: erst auf dem Schulfest, dann auf dem Oktoberfest.</span>
+                <span class="sh-spiel__merkmal">Stochastik · 2 Stufen, 7 Kapitel</span>
+            </button>
+            <button class="sh-spiel" type="button" role="radio" aria-checked="false" data-spiel="velotec">
+                <svg class="sh-spiel__bild" viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <rect width="240" height="110" fill="#0b1016" />
+                    <path d="M30 14V96H226" fill="none" stroke="#8496a6" stroke-opacity=".6" stroke-width="1.2" />
+                    <path d="M30 96L220 19" fill="none" stroke="#38c8e8" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M30 69.6L39.5 62.1L49 56.1L58.5 51.3L68 47.6L77.5 44.7L87 42.4L96.5 40.5L106 38.8L115.5 37.1L125 35.2L134.5 32.9L144 30L153.5 26.3L163 21.5L172.5 15.5" fill="none" stroke="#ff9a3c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M89 72V96M157 24V96" stroke="#5fe39a" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <circle cx="89" cy="72" r="3" fill="#ffd24a" /><circle cx="157" cy="24.2" r="3" fill="#ffd24a" />
+                </svg>
+                <span class="sh-spiel__name">Velotec führen</span>
+                <span class="sh-spiel__text">Leite eine Herstellerin von Fahrradanhängern: Menge, Preis, Stillstand, Vertrag.</span>
+                <span class="sh-spiel__merkmal">Analysis · 3 Stufen, 5 Kapitel</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="sh-block ps-detail" data-detail="bude" aria-labelledby="psBudeTitel" hidden>
+        <p class="ps-detail__kenn">Planspiel · Stochastik</p>
+        <h2 class="ps-detail__titel" id="psBudeTitel">Die Bude</h2>
+        <p>Du bestimmst Einsatz, Felder und Auszahlungen deines Glücksrads und auf dem Oktoberfest, wie viele Preise du bestellst. Dann öffnet die Bude, und die Besucher drehen. Wer nur rät, zahlt drauf; wer rechnet, verdient.</p>
+        <ol class="ps-stufen">
+            <li>
+                <span class="ps-stufe__name">Stufe 1 · Schulfest</span>
+                <span class="ps-stufe__thema">Zufallsgrößen: Erwartungswert und Standardabweichung</span>
+                <span class="ps-stufe__kapitel">Kindertag · Die Auflage · Das Finale</span>
+            </li>
+            <li>
+                <span class="ps-stufe__name">Stufe 2 · Oktoberfest</span>
+                <span class="ps-stufe__thema">Binomialverteilung</span>
+                <span class="ps-stufe__kapitel">Die Abendshow · Das große Zelt · Hauptgewinn live · Stromausfall</span>
+            </li>
+        </ol>
+        <p class="ps-detail__hinweis">Jedes Kapitel ist einzeln spielbar. Leg dir Taschenrechner und Zettel bereit.</p>
+        <p class="ps-detail__lb">Aus den Lernbereichen
+            <a href="{{ '/lernbereiche/stochastik/zufallsgroessen/' | relative_url }}">Zufallsgrößen</a> und
+            <a href="{{ '/lernbereiche/stochastik/binomialverteilung/' | relative_url }}">Binomialverteilung</a></p>
+    </section>
+
+    <section class="sh-block ps-detail" data-detail="velotec" aria-labelledby="psVelotecTitel" hidden>
+        <p class="ps-detail__kenn">Planspiel · Analysis</p>
+        <h2 class="ps-detail__titel" id="psVelotecTitel">Velotec führen</h2>
+        <p>Du leitest die Velotec GmbH. Jedes Quartal triffst du eine Entscheidung, die sich nicht zurücknehmen lässt, und siehst im Quartalsbericht, was sie gebracht hat. Gewinnmaximum, Preisuntergrenzen und Cournotscher Punkt sind deine Spielzüge.</p>
+        <ol class="ps-stufen">
+            <li>
+                <span class="ps-stufe__name">Stufe 1 · Werkstatt</span>
+                <span class="ps-stufe__thema">Polypol: Menge und Preisuntergrenzen</span>
+                <span class="ps-stufe__kapitel">Lehrjahr · Polypol · Preiskampf</span>
+            </li>
+            <li>
+                <span class="ps-stufe__name">Stufe 2 · Patentinhaberin</span>
+                <span class="ps-stufe__thema">Monopol: Preis setzen</span>
+                <span class="ps-stufe__kapitel">Das Patent</span>
+            </li>
+            <li>
+                <span class="ps-stufe__name">Stufe 3 · Konzern</span>
+                <span class="ps-stufe__thema">Funktionen mit Parameter</span>
+                <span class="ps-stufe__kapitel">Aluminium</span>
+            </li>
+        </ol>
+        <p class="ps-detail__hinweis">Jedes Kapitel ist einzeln spielbar. Einen Taschenrechner brauchst du nicht: Das Spiel bringt einen Controlling-Rechner mit. Bei jedem Start bekommt Velotec andere Zahlen.</p>
+        <p class="ps-detail__lb">Aus den Lernbereichen
+            <a href="{{ '/lernbereiche/analysis/ganzrationale-oekonomische-funktionen/' | relative_url }}">Ganzrationale ökonomische Funktionen</a> und
+            <a href="{{ '/lernbereiche/analysis/ertragsgesetzliche-kostenfunktionen/' | relative_url }}">Ertragsgesetzliche Kostenfunktionen</a></p>
+    </section>
+
+    <div class="sh-los">
+        <p class="sh-los__text" id="psStatus" aria-live="polite">Wähl ein Planspiel.</p>
+        <a class="knopf knopf--haupt" id="psLos" href="#" hidden>Spielen</a>
+    </div>
+</div>
+<script src="{{ '/planspiele/planspiele.js' | relative_url }}"></script>

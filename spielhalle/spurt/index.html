@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lauf mit Spuren · Prototyp</title>
+<title>Spurt · Prototyp</title>
 <script>
   window.MathJax = { options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
-<script src="fragen.js"></script>
+<script src="../stoff.js"></script>
 <style>
   :root {
     --bg: #04050b; --glas: rgba(10, 13, 26, .78); --rand: rgba(160, 180, 255, .16);
@@ -39,6 +39,11 @@
   #hud .platz { margin-left: auto; text-align: right; }
   #hud button { background: rgba(255,255,255,.06); border: 1px solid var(--rand); border-radius: 8px; padding: 5px 10px; color: var(--body); }
   #hud button:hover { background: rgba(255,255,255,.12); }
+  #hud .knopf { background: rgba(255,255,255,.06); border: 1px solid var(--rand); border-radius: 8px; padding: 5px 10px; color: var(--body); text-decoration: none; line-height: 1.2; }
+  #hud .knopf:hover { background: rgba(255,255,255,.12); }
+  .raus { position: absolute; top: 14px; left: 18px; color: var(--dim); text-decoration: none; font-size: 14px; }
+  .raus:hover { color: var(--text); }
+  a.zweit { display: inline-block; text-decoration: none; }
 
   /* Frage */
   #frage { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); width: min(880px, calc(100% - 24px)); padding: 12px 18px 14px; background: var(--glas); border: 1px solid var(--rand); border-radius: var(--r); backdrop-filter: blur(8px); transition: opacity .25s, transform .25s; z-index: 2; }
@@ -76,15 +81,12 @@
   .tafel { width: min(720px, 100%); max-height: 100%; overflow: auto; padding: 26px 28px; background: var(--glas); border: 1px solid var(--rand); border-radius: 18px; backdrop-filter: blur(10px); user-select: text; }
   .tafel.breit { width: min(980px, 100%); }
   .tafel h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1; letter-spacing: -.03em; }
-  .tafel h1 span i { font-style: normal; color: var(--body); }
-  .tafel h1 span { display: block; font-size: .36em; font-weight: 500; letter-spacing: .02em; color: var(--s0); margin-top: 8px; }
   .tafel h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--dim); margin: 18px 0 8px; }
   .regeln { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
   .regeln li { padding-left: 16px; position: relative; }
   .regeln li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; transform: rotate(45deg); background: var(--s0); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--rand); background: transparent; color: var(--dim); font-size: 13px; }
-  .chip.an { background: rgba(56,225,255,.12); border-color: rgba(56,225,255,.5); color: var(--text); }
+  .stoff { color: var(--body); font-size: 14px; }
+  .stoff a { color: var(--s0); white-space: nowrap; }
   .gross { margin-top: 20px; padding: 12px 30px; border-radius: 999px; border: 0; background: #eef1fb; color: #05060d; font-size: 16px; font-weight: 650; }
   .gross:hover { background: #fff; box-shadow: 0 0 30px rgba(255,255,255,.35); }
   .zweit { margin: 20px 0 0 10px; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--rand); background: transparent; color: var(--body); }
@@ -129,6 +131,7 @@
   <div class="h platz"><b id="hPlatz">1</b><span id="hPlatzVon">von 61</span></div>
   <button id="bTon" class="nurBreit" title="Ton an/aus (M)">Ton an</button>
   <button id="bPause" title="Pause (Esc)">Pause</button>
+  <a class="knopf" id="bRaus" href="../?spiel=spurt" title="Spiel verlassen, zur Spielhalle" aria-label="Spiel verlassen, zur Spielhalle">✕</a>
 </div>
 
 <div id="frage" class="aus">
@@ -172,20 +175,22 @@
     <p class="klein">Der Lauf steht. Nichts klingt ab.</p>
     <button class="gross" id="bFort">Weiterlaufen</button>
     <button class="zweit" id="bEnde">Lauf beenden und auswerten</button>
+    <a class="zweit" href="../?spiel=spurt">Zur Spielhalle</a>
   </div>
 </div>
 
 <div id="menu" class="lage">
+  <a class="raus" href="../?spiel=spurt">← Spielhalle</a>
   <div class="tafel">
-    <h1>Lauf mit Spuren<span>Dem Zufall davon · <i id="mTitel"></i></span></h1>
+    <h1>Spurt</h1>
     <ul class="regeln">
       <li><b>Vier Spuren, vier Antworten.</b> Zur Frage schaltet der Lauf in Zeitlupe: Spur wählen, durchstarten. Niemand drängt dich.</li>
       <li><b>Treffer bringen Schwung.</b> Wer lange zögert, verliert ihn nach und nach. Eine Niete kostet den ganzen Schwung und einen Punkt Energie: Falsch ist teurer als langsam.</li>
       <li><b>60 Schatten laufen mit.</b> Sie raten jede Frage, treffen also mit \(p = 0{,}25\). Am Horizont wächst ihr Rateberg: die Binomialverteilung ihrer Trefferzahlen. Dein Lichtstrahl zeigt, wo du stehst.</li>
       <li><b>Zwischen den Fragen</b> wird gesprintet: Funken einsammeln, Sperren ausweichen.</li>
     </ul>
-    <h3>Stoffauswahl</h3>
-    <div class="chips" id="mChips"></div>
+    <h3>Stoff</h3>
+    <p class="stoff"><span id="mStoff"></span> <a id="mStoffLink">Stoff ändern</a></p>
     <button class="gross" id="bStart">Lauf starten</button>
     <p class="klein" id="mBest"></p>
     <p class="klein">Prototyp. Tastatur: <kbd>←</kbd> <kbd>→</kbd> Spur, <kbd>Leertaste</kbd> durchstarten, <kbd>Esc</kbd> Pause, <kbd>M</kbd> Ton. Am Handy: Karte antippen, im Sprint links oder rechts tippen.</p>
@@ -205,11 +210,12 @@
     <table class="checks" id="eChecks"></table>
     <p id="eAnschluss" style="margin-top:12px"></p>
     <button class="gross" id="bNeu">Noch ein Lauf</button>
-    <button class="zweit" id="bMenu">Stoffauswahl</button>
+    <button class="zweit" id="bMenu">Zum Start</button>
+    <a class="zweit" href="../?spiel=spurt">Zur Spielhalle</a>
   </div>
 </div>
 
-<script>
+<script type="module">
 'use strict';
 /* =====================================================================
    Teil 1: Spiellogik ohne DOM
@@ -286,7 +292,11 @@ function tex(x, nks) { return zahl(x, nks).replace(',', '{,}').replace(/\u00a0/g
 /* =====================================================================
    Teil 2: Zustand und Ablauf
    ===================================================================== */
-const DATEN = window.LAUF_DATEN;
+const FRAGEN = await Stoff.lade();
+const DATEN = {
+  mehrere: FRAGEN.lernbereiche.length > 1,
+  checks: FRAGEN.lernbereiche.flatMap(lb => lb.checks.map(c => ({ ...c, lb }))),
+};
 const $ = id => document.getElementById(id);
 const SPEICHER = 'lauf-mit-spuren-proto-v1';
 let merk = { best: 0, gesehen: {} };
@@ -298,16 +308,16 @@ const FARBEN = ['#38e1ff', '#b28dff', '#ffc24a', '#ff6fae'];
 const GUT = '#5dffa0', SCHLECHT = '#ff4d5e';
 const spurX = i => i - 1.5;
 
-let auswahl = new Set(DATEN.checks.map(c => c.id));
 const G = { phase: 'menu', pausiert: false };
+Stoff.schuetze(() => G.phase !== 'menu' && G.phase !== 'finale');
 
 function neuerLauf() {
-  const checks = DATEN.checks.filter(c => auswahl.has(c.id));
+  const checks = DATEN.checks;
   Object.assign(G, {
     phase: 'sprint', pausiert: false, checks, t: 0, tp: 0, dist: 0, meter: 0, v: 4,
     schwung: 1, energie: ENERGIE_START, serie: 0, k: 0, n: 0, sektor: 0, imSektor: 0,
     spur: 1, px: spurX(1), spurHist: new Array(18).fill(spurX(1)), histT: 0,
-    reihen: [], tor: null, frage: null, pfad: [], proCheck: {}, benutzt: new Set(),
+    reihen: [], tor: null, frage: null, pfad: [], proCheck: {}, benutzt: new Set(), folge: Stoff.reihum(checks),
     partikel: [], schweber: [], beben: 0, blitz: null, pmf: null,
     schatten: Array.from({ length: N_SCHATTEN }, () => ({
       treffer: 0, d: 0, spur: Math.floor(Math.random() * 4), x: spurX(Math.floor(Math.random() * 4)),
@@ -317,7 +327,6 @@ function neuerLauf() {
   $('menu').classList.add('aus'); $('finale').classList.add('aus'); $('hud').classList.remove('aus');
   zeigeBanner(); starteSprint(); hud();
 }
-const aktCheck = () => G.checks[G.sektor % G.checks.length];
 const platz = () => 1 + G.schatten.filter(s => s.treffer > G.k).length;
 function tempo() { return Math.min(24, (9 + .7 * Math.min(G.sektor, 12)) * (.6 + .4 * G.schwung)); }
 
@@ -325,7 +334,7 @@ function starteSprint() {
   G.phase = 'sprint'; G.tp = 0; G.tor = null; G.frage = null;
   $('frage').classList.add('aus'); $('unten').classList.add('aus');
   const v = tempo(), abstand = Math.max(7, v * .45), anzahl = Math.max(5, Math.min(10, Math.round(4.5 * v / abstand)));
-  const maxSperren = G.sektor < 2 ? 1 : G.sektor < G.checks.length ? 2 : 3;
+  const maxSperren = G.sektor < 2 ? 1 : G.sektor < 6 ? 2 : 3;
   G.reihen = [];
   let frei = G.spur;
   for (let i = 0; i < anzahl; i++) {
@@ -342,11 +351,11 @@ function starteSprint() {
 }
 
 function starteFrage() {
-  const f = zieheFrage(aktCheck(), G.benutzt, merk.gesehen); sichere();
+  const f = zieheFrage(G.folge.naechster(), G.benutzt, merk.gesehen); sichere();
   G.frage = f; G.phase = 'bremsen'; G.tp = 0; G.tFrage = 0;
   G.tor = { z: ZFERN, zustand: 'offen' }; G.reihen = [];
   G.schatten.forEach(s => { s.rate = Math.floor(Math.random() * 4); s.warte = .6 + Math.random() * 5; });
-  $('fSektor').textContent = 'Sektor ' + (G.sektor + 1) + ' · ' + f.check.kurz + ' · Frage ' + (G.imSektor + 1) + ' von ' + FRAGEN_JE_SEKTOR;
+  $('fSektor').textContent = 'Sektor ' + (G.sektor + 1) + ' · Frage ' + (G.imSektor + 1) + ' von ' + FRAGEN_JE_SEKTOR + ' · ' + f.check.kurz;
   $('fText').textContent = f.text;
   document.querySelectorAll('.karte').forEach((k, i) => {
     k.className = 'karte'; k.querySelector('.txt').textContent = f.antworten[i];
@@ -410,10 +419,9 @@ function nachFrage() {
 }
 
 function zeigeBanner() {
-  const c = aktCheck(), runde = Math.floor(G.sektor / G.checks.length);
-  $('bnK').textContent = 'Sektor ' + (G.sektor + 1) + (runde ? ' · Runde ' + (runde + 1) : '');
-  $('bnG').textContent = c.kurz;
-  $('bnZ').textContent = 'Ich kann ' + c.kann;
+  $('bnK').textContent = FRAGEN_JE_SEKTOR + ' Fragen, gemischt aus deinem Stoff';
+  $('bnG').textContent = 'Sektor ' + (G.sektor + 1);
+  $('bnZ').textContent = G.sektor === 0 ? Stoff.beschreibe(FRAGEN) : G.sektor <= 12 ? 'Das Tempo steigt.' : 'Volles Tempo.';
   $('banner').classList.remove('aus');
   clearTimeout(zeigeBanner.t); zeigeBanner.t = setTimeout(() => $('banner').classList.add('aus'), 2600);
 }
@@ -796,18 +804,9 @@ function bild(ms) {
 function zeigeMenu() {
   $('finale').classList.add('aus'); $('hud').classList.add('aus'); $('menu').classList.remove('aus');
   G.phase = 'menu';
-  $('mTitel').textContent = DATEN.titel;
   $('mBest').textContent = merk.best ? 'Deine beste Strecke: ' + zahl(merk.best) + '\u00a0m' : '';
-  const ch = $('mChips'); ch.innerHTML = '';
-  DATEN.checks.forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (auswahl.has(c.id) ? ' an' : ''); b.textContent = c.nr + ' · ' + c.kurz; b.title = 'Ich kann ' + c.kann;
-    b.onclick = () => {
-      if (auswahl.has(c.id)) { if (auswahl.size > 1) auswahl.delete(c.id); } else auswahl.add(c.id);
-      b.classList.toggle('an', auswahl.has(c.id));
-    };
-    ch.appendChild(b);
-  });
+  $('mStoff').textContent = Stoff.beschreibe(FRAGEN) + '.';
+  $('mStoffLink').href = Stoff.spielhalle('spurt');
 }
 
 function zeigeFinale(neuBest) {
@@ -844,13 +843,14 @@ function zeigeFinale(neuBest) {
     const q = pc.r / pc.n;
     if (pc.r < pc.n && (!schwach || q < schwach.q)) schwach = { c, q };
     const tr = document.createElement('tr');
+    tr.title = c.lb.titel + ', Check ' + c.nr;
     tr.innerHTML = '<td>' + c.nr + '</td><td></td><td class="q">' + pc.r + ' / ' + pc.n + '</td><td class="b"><div><i style="width:' + (q * 100) + '%"></i></div></td>';
     tr.children[1].textContent = c.kurz; tb.appendChild(tr);
   });
   const an = $('eAnschluss'); an.textContent = '';
   if (schwach) {
-    an.append('Am meisten liegen geblieben ist bei Check ' + schwach.c.nr + ' („' + schwach.c.kurz + '“): Ich kann ' + schwach.c.kann + ' ');
-    const a = document.createElement('a'); a.href = DATEN.url + 'training.html'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Zum Training';
+    an.append('Am meisten liegen geblieben ist bei ' + (DATEN.mehrere ? schwach.c.lb.titel + ', ' : '') + 'Check ' + schwach.c.nr + ' („' + schwach.c.kurz + '“): Ich kann ' + schwach.c.kann + ' ');
+    const a = document.createElement('a'); a.href = schwach.c.lb.url + 'training.html'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Zum Training';
     an.append(a);
   } else if (n) an.textContent = 'Keine Niete in diesem Lauf.';
   setze([$('finale')]);
@@ -925,7 +925,7 @@ function zeichneGalton(n, pfad) {
 zeigeMenu();
 // Kulisse hinter dem Menü: ein stiller Lauf mit Schatten
 (function kulisse() {
-  const sel = auswahl; neuerLauf(); auswahl = sel; G.reihen = []; G.v = 5; G.phase = 'menu';
+  neuerLauf(); G.reihen = []; G.v = 5; G.phase = 'menu';
   $('hud').classList.add('aus'); $('banner').classList.add('aus'); $('menu').classList.remove('aus');
 })();
 // Sprungmarke zum Prüfen: #finale zeigt eine Auswertung mit ausgewürfeltem Lauf (#finale=30 für 30 Fragen)
@@ -933,7 +933,7 @@ if (location.hash.startsWith('#finale')) {
   neuerLauf();
   const n = +(location.hash.split('=')[1] || 24);
   for (let i = 0; i < n; i++) {
-    const c = G.checks[Math.floor(i / FRAGEN_JE_SEKTOR) % G.checks.length], r = Math.random() < .65;
+    const c = G.folge.naechster(), r = Math.random() < .65;
     const pc = G.proCheck[c.id] = G.proCheck[c.id] || { r: 0, n: 0 }; pc.n++; if (r) { pc.r++; G.k++; }
     G.n++; G.pfad.push(r); G.schatten.forEach(s => { if (Math.random() < P_RATEN) s.treffer++; });
   }

@@ -8,7 +8,7 @@
   window.MathJax = { options: { enableMenu: false } };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
-<script src="fragen.js"></script>
+<script src="../stoff.js"></script>
 <style>
   :root {
     --bg: #0a0f1e; --flaeche: #131a2e; --flaeche2: #1b2440; --linie: #2b3760;
@@ -42,6 +42,9 @@
   .wert small { color: var(--leise); }
   .knopf-klein { background: none; border: 1px solid var(--linie); border-radius: 8px; padding: 4px 10px; color: var(--leise); }
   .knopf-klein:hover { color: var(--text); border-color: var(--leise); }
+  a.knopf-klein, a.neben { text-decoration: none; display: inline-block; }
+  .raus { justify-self: start; color: var(--leise); text-decoration: none; font-size: .95rem; }
+  .raus:hover { color: var(--text); }
 
   main { flex: 1; display: flex; min-height: 0; }
   #karteWrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
@@ -55,21 +58,32 @@
     body { overflow: auto; }
     #app { height: auto; min-height: 100%; }
     main { flex-direction: column; }
-    #karteWrap { height: 46vh; flex: none; }
-    #panel { width: auto; border-left: 0; border-top: 1px solid var(--linie); overflow: visible; }
-    #hud { flex-wrap: wrap; gap: 8px 14px; }
+    /* Karte: Höhe fest, Breite folgt dem Seitenverhältnis (in baueKartenbild gesetzt); zu breite Karten werden geschoben. */
+    #karteWrap { height: 46vh; flex: none; overflow-x: auto; justify-content: safe center; padding: 8px; transition: height .25s; }
+    #karte { width: auto; flex: none; }
+    body[data-phase="frage"] #karteWrap, body[data-phase="rueck"] #karteWrap { height: 26vh; }
+    #panel { width: auto; border-left: 0; border-top: 1px solid var(--linie); overflow: visible; padding: 12px; }
+    #hud { flex-wrap: wrap; gap: 6px 12px; padding: 8px 12px; }
+    #hud .stand { margin-left: 0; flex-wrap: wrap; gap: 6px 8px; width: 100%; }
+    #hud .wert, #hud .knopf-klein { white-space: nowrap; }
+    #hud .wert { padding: 3px 10px; }
+    table.breit { min-width: 540px; }
+    .einsatz { position: sticky; bottom: 0; margin: 12px -8px 0; padding: 8px; background: var(--flaeche2); border-radius: 12px; box-shadow: 0 -8px 16px rgba(10, 15, 30, .6); }
+    .ebene { padding: 18px 10px 48px; }
+    .blatt .karte-box { overflow-x: auto; padding: 12px; }
+    th, td { padding: 5px 6px; font-size: .88rem; }
   }
 
   /* ---------- Karte ---------- */
   .feld .hex { stroke: rgba(0, 0, 0, .35); stroke-width: 1; transition: fill .35s, fill-opacity .35s; }
-  .feld.b0.lb0 .hex { fill: #1c3550; } .feld.b0.lb1 .hex { fill: #2c2a5c; }
-  .feld.b0.lb2 .hex { fill: #1d4038; } .feld.b0.lb3 .hex { fill: #47332b; }
+  .feld.b0.lb0 .hex { fill: #27527a; } .feld.b0.lb1 .hex { fill: #443f8c; }
+  .feld.b0.lb2 .hex { fill: #2a6052; } .feld.b0.lb3 .hex { fill: #6b4c3f; }
   .feld.b1 .hex { fill: var(--du); } .feld.b2 .hex { fill: var(--geg); }
-  .feld.b0.h1 .hex { filter: brightness(1.22); } .feld.b0.h2 .hex { filter: brightness(.8); }
+  .feld.b0.h1 .hex { filter: brightness(1.2); } .feld.b0.h2 .hex { filter: brightness(.82); }
   .feld.s1 .hex { fill-opacity: .42; } .feld.s2 .hex { fill-opacity: .7; } .feld.s3 .hex { fill-opacity: 1; }
   .feld .wall { fill: none; stroke: #fff; stroke-width: 2.5; stroke-opacity: 0; transition: stroke-opacity .35s; }
   .feld.s3 .wall { stroke-opacity: .85; }
-  .feld .nr { fill: #fff; fill-opacity: .5; font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+  .feld .nr { fill: #fff; fill-opacity: .72; font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
   .feld.b1 .nr, .feld.b2 .nr { fill-opacity: .9; }
   .feld .pips { display: none; pointer-events: none; }
   .feld .pips circle { fill: #fff; stroke: rgba(0, 0, 0, .55); stroke-width: 1.2; }
@@ -78,6 +92,7 @@
   .feld .haus { fill: #10131f; font-size: 26px; text-anchor: middle; pointer-events: none; }
   .feld.grenze { cursor: pointer; }
   .feld.grenze .hex { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 5; animation: lauf 1.2s linear infinite; }
+  .feld.grenze.fern .hex { stroke: rgba(255, 255, 255, .75); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; animation: none; }
   .feld.grenze:hover .hex { filter: brightness(1.6); }
   .feld.wahl .hex { stroke: #fff; stroke-width: 4; stroke-dasharray: none; filter: brightness(1.5); }
   .feld.ziel .hex { stroke: var(--geg); stroke-width: 4; filter: brightness(1.5); }
@@ -87,7 +102,7 @@
   @keyframes lauf { to { stroke-dashoffset: -22; } }
   @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
   @keyframes bruch { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-  .rand { fill: none; stroke: rgba(255, 255, 255, .34); stroke-width: 2.6; stroke-linecap: round; pointer-events: none; transition: stroke .4s; }
+  .rand { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 3; stroke-linecap: round; pointer-events: none; transition: stroke .4s; }
   .rand.voll1 { stroke: var(--du); stroke-width: 5; filter: drop-shadow(0 0 6px var(--du)); }
   .rand.voll2 { stroke: var(--geg); stroke-width: 5; filter: drop-shadow(0 0 6px var(--geg)); }
   .kontinent { fill: #fff; fill-opacity: .4; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; text-anchor: middle; }
@@ -136,7 +151,7 @@
   /* ---------- Ebenen: Menü und Auswertung ---------- */
   .ebene { position: fixed; inset: 0; overflow-y: auto; background: rgba(8, 12, 24, .94); display: none; padding: 28px 16px 60px; z-index: 5; }
   .ebene.an { display: block; }
-  .blatt { max-width: 860px; margin: 0 auto; display: grid; gap: 18px; }
+  .blatt { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .titel { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 900; letter-spacing: .16em; text-transform: uppercase;
     background: linear-gradient(90deg, var(--du), #fff 45%, var(--geg)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .unter { color: var(--leise); font-size: 1.1rem; margin: 0; }
@@ -145,7 +160,6 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .chip { border: 2px solid var(--linie); background: var(--flaeche); border-radius: 999px; padding: 5px 13px; font-size: .9rem; color: var(--leise); }
   .chip.an { border-color: var(--du); color: var(--text); background: #2a2110; }
-  .chip.gruppe { font-weight: 700; border-style: dashed; }
   .chip.stufe.an { border-color: var(--geg); background: #2d1024; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linie); }
@@ -171,7 +185,8 @@
       <span class="wert du"><small>Du</small><b id="hudDu">0</b><small id="hudDuR"></small></span>
       <span class="wert geg"><small id="hudName">Gegenseite</small><b id="hudGeg">0</b><small id="hudGegR"></small></span>
       <button class="knopf-klein" id="tonKnopf" title="Ton an/aus (M)">Ton an</button>
-      <button class="knopf-klein" id="endeKnopf" title="Partie abbrechen">Menü</button>
+      <button class="knopf-klein" id="endeKnopf" title="Partie abbrechen, zum Startbild">Menü</button>
+      <a class="knopf-klein" href="../?spiel=revier" title="Spiel verlassen, zur Spielhalle" aria-label="Spiel verlassen, zur Spielhalle">✕</a>
     </div>
   </header>
   <main>
@@ -182,14 +197,15 @@
 
 <div id="menu" class="ebene">
   <div class="blatt">
+    <a class="raus" href="../?spiel=revier">← Spielhalle</a>
     <div>
       <h1 class="titel">Revier</h1>
       <p class="unter">Erobere die Karte, Feld für Feld. Jede Region ist ein Check, jedes Feld eine Frage. Und vor jeder Antwort entscheidest du, wie viel du auf sie setzt.</p>
     </div>
     <div class="regeln">
-      <div class="karte-box"><h3>Dein Zug</h3><p>Wähle ein Feld an deiner Grenze und damit den Check, beantworte die Frage und lege mit dem Einsatz fest, was du darauf baust. Danach zieht die Gegenseite.</p></div>
-      <div class="karte-box"><h3>Der Einsatz</h3><p><b>Vorposten:</b> Treffer +1, Niete ±0.<br><b>Lager:</b> Treffer +2, Niete −1.<br><b>Festung:</b> Treffer +3, Niete −3.<br>Verluste treffen deine Felder nahe am Ziel. Ab welcher Sicherheit sich welcher Einsatz lohnt, lässt sich ausrechnen.</p></div>
-      <div class="karte-box"><h3>Die Wertung</h3><p>Jedes Feld zählt seine Stärke. Eine vollständig gehaltene Region bringt 3&nbsp;Punkte extra. Ein gegnerisches Feld fällt nur, wenn dein Einsatz mindestens so groß ist wie seine Stärke; sonst schwächst du es.</p></div>
+      <div class="karte-box"><h3>Dein Zug</h3><p>Wähle ein Feld an deiner Grenze oder ein freies Feld in einer Region, in der du noch kein Feld hältst, und damit den Check. Beantworte die Frage und lege mit dem Einsatz fest, was du darauf baust. Danach zieht die Gegenseite.</p></div>
+      <div class="karte-box"><h3>Der Einsatz</h3><p><b>Vorposten:</b> Treffer +1, Niete ±0.<br><b>Lager:</b> Treffer +2, Niete −1.<br><b>Festung:</b> Treffer +3, Niete −3.<br>Eine Niete kostet Stärke deiner Felder nahe am Ziel; was sie nicht decken, wird dir als Abzug angerechnet. Ab welcher Sicherheit sich welcher Einsatz lohnt, lässt sich ausrechnen.</p></div>
+      <div class="karte-box"><h3>Die Wertung</h3><p>Jedes Feld zählt seine Stärke. Jede Region, in der du mindestens ein Feld hältst, bringt 2&nbsp;Punkte extra, eine vollständig gehaltene weitere 3. Ein gegnerisches Feld fällt nur, wenn dein Einsatz mindestens so groß ist wie seine Stärke; sonst schwächst du es.</p></div>
     </div>
     <div class="karte-box">
       <h3>Stoff</h3>
@@ -207,24 +223,30 @@
 
 <div id="finale" class="ebene"><div class="blatt" id="finaleInhalt"></div></div>
 
-<script>
+<script type="module">
 'use strict';
 /* =====================================================================
    Teil 1: Reine Logik (ohne DOM)
    ===================================================================== */
 const FELDER_JE_REGION = 5;
-const REGION_BONUS = 3;
+const REGION_BONUS = 3;        // vollständig gehaltene Region
+const PRAESENZ_BONUS = 2;      // Region, in der man mindestens ein Feld hält
 const EINSATZ = [
   { name: 'Vorposten', gewinn: 1, verlust: 0 },
   { name: 'Lager', gewinn: 2, verlust: 1 },
   { name: 'Festung', gewinn: 3, verlust: 3 },
 ];
-/* Gegenseite mit offenen Regeln: Trefferwahrscheinlichkeit und fester Einsatz. */
+/* Gegenseite mit offenen Regeln: Trefferwahrscheinlichkeit und Gewichte, mit denen sie Vorposten, Lager, Festung setzt. */
 const STUFEN = [
-  { name: 'Zauderin', p: 0.4, einsatz: 1 },
-  { name: 'Taktikerin', p: 0.6, einsatz: 1 },
-  { name: 'Strategin', p: 0.75, einsatz: 2 },
+  { name: 'Zauderin', p: 0.45, mix: [3, 1, 0], setzt: 'meist Vorposten, manchmal ein Lager' },
+  { name: 'Taktikerin', p: 0.6, mix: [1, 2, 1], setzt: 'meist ein Lager, manchmal Vorposten oder Festung' },
+  { name: 'Strategin', p: 0.7, mix: [0, 1, 1], setzt: 'Lager und Festung gleich oft' },
 ];
+function zieheEinsatz(stufe) {
+  let x = Math.random() * stufe.mix.reduce((a, b) => a + b, 0);
+  for (let e = 0; e < stufe.mix.length; e++) if ((x -= stufe.mix[e]) < 0) return e;
+  return stufe.mix.length - 1;
+}
 const DU = 1, GEG = 2;
 
 function mische(a) {
@@ -325,7 +347,7 @@ function versucheKarte(checks) {
   while (schlange.length) for (const j of nb[schlange.pop()]) if (j >= 0 && !gesehen.has(j)) { gesehen.add(j); schlange.push(j); }
   if (gesehen.size < felder.length) return null;
   return {
-    felder, nb, zeilen, seen: leer.size,
+    felder, nb, zeilen, seen: leer.size, schuld: [0, 0, 0],
     regionen: regionen.map((_, ri) => ({ check: checks[ri], felder: felder.filter(f => f.region === ri).map(f => f.id) })),
   };
 }
@@ -340,12 +362,13 @@ function baueKarte(checks) {
 }
 
 /* ---------- Spielregeln auf dem Zustand S = { felder, nb, regionen } ---------- */
-/* Angreifbare Felder: fremd, kein Heimfeld, Nachbar eines eigenen Feldes. */
+/* Angreifbare Felder: fremd, kein Heimfeld, und entweder Nachbar eines eigenen Feldes
+   oder frei und in einer Region, in der man noch kein Feld hält (jeder Check bleibt erreichbar, solange dort ein Feld frei ist). */
 function grenze(S, wer) {
-  const an = S.felder.filter(f => f.besitzer !== wer && !f.heim && S.nb[f.id].some(j => j >= 0 && S.felder[j].besitzer === wer));
-  if (an.length) return an.map(f => f.id);
-  const neutral = S.felder.filter(f => f.besitzer === 0);
-  return (neutral.length ? neutral : S.felder.filter(f => f.besitzer !== wer && !f.heim)).map(f => f.id);
+  const besetzt = new Set(S.felder.filter(f => f.besitzer === wer && !f.heim).map(f => f.region));
+  const an = S.felder.filter(f => f.besitzer !== wer && !f.heim
+    && ((f.besitzer === 0 && !besetzt.has(f.region)) || S.nb[f.id].some(j => j >= 0 && S.felder[j].besitzer === wer)));
+  return (an.length ? an : S.felder.filter(f => f.besitzer !== wer && !f.heim)).map(f => f.id);
 }
 function abstaende(S, start) {
   const d = new Array(S.felder.length).fill(Infinity); d[start] = 0;
@@ -353,7 +376,8 @@ function abstaende(S, start) {
   for (let i = 0; i < schlange.length; i++) for (const j of S.nb[schlange[i]]) if (j >= 0 && d[j] === Infinity) { d[j] = d[schlange[i]] + 1; schlange.push(j); }
   return d;
 }
-/* Wendet einen Zug an. e ist der Index in EINSATZ. Rückgabe beschreibt, was auf der Karte geschah. */
+/* Wendet einen Zug an. e ist der Index in EINSATZ. Rückgabe beschreibt, was auf der Karte geschah.
+   Eine Niete kostet immer den vollen Verlust: zuerst Stärke eigener Felder nahe am Ziel, der Rest als Abzug (S.schuld). */
 function wendeAn(S, wer, id, e, treffer) {
   const f = S.felder[id], g = EINSATZ[e].gewinn;
   if (treffer) {
@@ -374,24 +398,33 @@ function wendeAn(S, wer, id, e, treffer) {
     x.staerke -= ab; v -= ab; geaendert.push(x.id);
     if (x.staerke === 0) x.besitzer = 0;
   }
-  return { art: 'niete', verloren: EINSATZ[e].verlust - v, geaendert };
+  S.schuld[wer] += v;                    // was die Felder nicht decken, bleibt als Abzug stehen
+  return { art: 'niete', verloren: EINSATZ[e].verlust - v, schuld: v, geaendert };
 }
 function volleRegionen(S, wer) {
   return S.regionen.filter(R => R.felder.every(i => S.felder[i].besitzer === wer)).length;
 }
-function punkte(S, wer) {
-  return S.felder.reduce((s, f) => s + (f.besitzer === wer && !f.heim ? f.staerke : 0), 0) + REGION_BONUS * volleRegionen(S, wer);
+function besetzteRegionen(S, wer) {
+  return S.regionen.filter(R => R.felder.some(i => S.felder[i].besitzer === wer)).length;
 }
-/* Zielwahl der Gegenseite: Wert eines Treffers plus etwas Zufall. */
-function gegnerZiel(S, stufe) {
-  const g = EINSATZ[stufe.einsatz].gewinn;
+/* Wertung in ihren Teilen: Feldstärken, Regionen mit eigenem Feld, vollständige Regionen, Abzug. */
+function wertung(S, wer) {
+  const felder = S.felder.reduce((s, f) => s + (f.besitzer === wer && !f.heim ? f.staerke : 0), 0);
+  const besetzt = besetzteRegionen(S, wer), voll = volleRegionen(S, wer), abzug = S.schuld[wer];
+  return { felder, besetzt, voll, abzug, summe: felder + PRAESENZ_BONUS * besetzt + REGION_BONUS * voll - abzug };
+}
+function punkte(S, wer) { return wertung(S, wer).summe; }
+/* Zielwahl nach dem Wert eines Treffers mit Gewinn g, plus etwas Zufall. Für die Gegenseite und für den Selbsttest. */
+function besteZiel(S, wer, g) {
+  const gegner = wer === DU ? GEG : DU;
   let bestes = -1, bw = -Infinity;
-  for (const id of grenze(S, GEG)) {
+  for (const id of grenze(S, wer)) {
     const f = S.felder[id], R = S.regionen[f.region];
-    const eigen = R.felder.filter(i => S.felder[i].besitzer === GEG).length;
-    let w = Math.random() * 1.2 + 0.7 * eigen;
+    const eigen = R.felder.filter(i => S.felder[i].besitzer === wer).length;
+    const fremd = R.felder.filter(i => S.felder[i].besitzer === gegner).length;
+    let w = Math.random() * 1.2 + 0.7 * eigen + (eigen === 0 ? PRAESENZ_BONUS : 0);
     if (f.besitzer === 0) w += g + (eigen === FELDER_JE_REGION - 1 ? REGION_BONUS : 0);
-    else if (g >= f.staerke) w += g + f.staerke + (R.felder.every(i => S.felder[i].besitzer === DU) ? REGION_BONUS : 0) + (eigen === FELDER_JE_REGION - 1 ? REGION_BONUS : 0);
+    else if (g >= f.staerke) w += g + f.staerke + (fremd === FELDER_JE_REGION ? REGION_BONUS : 0) + (fremd === 1 ? PRAESENZ_BONUS : 0) + (eigen === FELDER_JE_REGION - 1 ? REGION_BONUS : 0);
     else w += 0.6 * g;
     if (w > bw) { bw = w; bestes = id; }
   }
@@ -419,30 +452,45 @@ function kalibrierung(e, n, k) {
 }
 
 /* ---------- Ganze Partie ohne Oberfläche (für #finale und #test) ---------- */
-function simulierePartie(checks, stufe, p, politik) {
+/* politik: 'best', 'zufall' oder ein fester Einsatz; klug: Zielwahl mit besteZiel statt zufällig. */
+function simulierePartie(checks, stufe, p, politik, klug) {
   const S = baueKarte(checks), zuege = [];
   const runden = rundenFuer(S.felder.length - 2);
   for (let r = 0; r < runden; r++) {
-    const ziele = grenze(S, DU), id = ziele[Math.floor(Math.random() * ziele.length)];
+    const ziele = grenze(S, DU), id = klug ? besteZiel(S, DU, 2) : ziele[Math.floor(Math.random() * ziele.length)];
     const e = politik === 'best' ? besterEinsatz(p) : politik === 'zufall' ? Math.floor(Math.random() * 3) : politik;
     const treffer = Math.random() < p;
     wendeAn(S, DU, id, e, treffer);
     zuege.push({ check: S.regionen[S.felder[id].region].check, einsatz: e, treffer });
-    const gz = gegnerZiel(S, stufe);
-    if (gz >= 0) wendeAn(S, GEG, gz, stufe.einsatz, Math.random() < stufe.p);
+    const ge = zieheEinsatz(stufe), gz = besteZiel(S, GEG, EINSATZ[ge].gewinn);
+    if (gz >= 0) wendeAn(S, GEG, gz, ge, Math.random() < stufe.p);
   }
   return { S, zuege, runden };
 }
+function mittel(checks, stufe, p, politik, klug, n) {
+  let siege = 0, du = 0, geg = 0;
+  for (let i = 0; i < n; i++) {
+    const { S } = simulierePartie(checks, stufe, p, politik, klug);
+    const a = punkte(S, DU), b = punkte(S, GEG);
+    du += a; geg += b; if (a > b) siege++;
+  }
+  return { siege: 100 * siege / n, du: du / n, geg: geg / n };
+}
+/* Teil 1: Siegquote je Stufe bei bestem Einsatz (zufällige und kluge Zielwahl).
+   Teil 2: Trägt die Karte die Schwellen 1/2 und 2/3? Vorsprung (Du minus Gegenseite) je festem Einsatz. */
 function selbsttest(checks, n = 300) {
-  const zeilen = [];
-  for (const stufe of STUFEN) for (const p of [0.25, 0.5, 0.7, 0.9]) for (const politik of ['best', 0, 1, 2]) {
-    let siege = 0, du = 0, geg = 0;
-    for (let i = 0; i < n; i++) {
-      const { S } = simulierePartie(checks, stufe, p, politik);
-      const a = punkte(S, DU), b = punkte(S, GEG);
-      du += a; geg += b; if (a > b) siege++;
-    }
-    zeilen.push(`${stufe.name.padEnd(11)} p=${p.toFixed(2)} Einsatz=${String(politik === 'best' ? 'best' : EINSATZ[politik].name).padEnd(9)} Siege ${(100 * siege / n).toFixed(0).padStart(3)} %  Du ${(du / n).toFixed(1).padStart(5)}  Gegenseite ${(geg / n).toFixed(1).padStart(5)}`);
+  const zeilen = ['Siegquote bei bestem Einsatz: zufällige Zielwahl | kluge Zielwahl (mittlere Punkte Du : Gegenseite)'];
+  const ps = [0.25, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+  for (const stufe of STUFEN) for (const p of ps) {
+    const a = mittel(checks, stufe, p, 'best', false, n), b = mittel(checks, stufe, p, 'best', true, n);
+    const t = x => `${x.siege.toFixed(0).padStart(3)} % (${x.du.toFixed(0).padStart(3)} : ${x.geg.toFixed(0).padStart(2)})`;
+    zeilen.push(`${stufe.name.padEnd(11)} p=${p.toFixed(2)}  ${t(a)} | ${t(b)}`);
+  }
+  zeilen.push('', 'Schwellen auf der Karte: Vorsprung je festem Einsatz (Vorposten, Lager, Festung), kluge Zielwahl; * = bester Einsatz');
+  for (const stufe of STUFEN) for (const p of [0.4, 0.45, 0.55, 0.6, 0.7, 0.75]) {
+    const v = [0, 1, 2].map(e => { const x = mittel(checks, stufe, p, e, true, 2 * n); return x.du - x.geg; });
+    const max = Math.max(...v);
+    zeilen.push(`${stufe.name.padEnd(11)} p=${p.toFixed(2)}  ` + v.map(x => (x.toFixed(1) + (x === max ? '*' : ' ')).padStart(8)).join('') + `   erwartet: ${EINSATZ[besterEinsatz(p)].name}`);
   }
   return zeilen.join('\n');
 }
@@ -457,16 +505,16 @@ const prozent = q => zahl(100 * q) + '\u00a0%';
 /* =====================================================================
    Teil 2: Zustand und Ablauf
    ===================================================================== */
-const DATEN = window.REVIER_DATEN;
+const DATEN = await Stoff.lade();
 const ALLE = DATEN.lernbereiche.flatMap((lb, li) => lb.checks.map(c => ({ ...c, lb, li })));
 const SPEICHER = 'revier-proto-v1';
 let merk = { best: {}, gesehen: {}, ton: true };
 try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
 function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
 
-const auswahl = new Set(ALLE.map(c => c.id));
 let stufeIdx = 1;
 let G = null;        // laufende Partie
+Stoff.schuetze(() => G && G.phase !== 'finale' && !document.getElementById('menu').classList.contains('an'));
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function setze(els) { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(els).catch(() => {}); }
@@ -489,7 +537,7 @@ function klang(art) {
 
 /* ---------- Partie ---------- */
 function neuePartie() {
-  const checks = ALLE.filter(c => auswahl.has(c.id));
+  const checks = ALLE;
   const karte = baueKarte(checks);
   G = {
     ...karte, checks, stufe: STUFEN[stufeIdx],
@@ -500,9 +548,17 @@ function neuePartie() {
   $('menu').classList.remove('an'); $('finale').classList.remove('an');
   $('hudName').textContent = G.stufe.name;
   baueKartenbild(); maleKarte(); malePanel();
+  zeigeFeld(G.felder.find(f => f.heim && f.besitzer === DU).id);
 }
 function checkVon(f) { return G.regionen[f.region].check; }
 function ort(c) { return new Set(G.checks.map(x => x.li)).size > 1 ? `${c.lb.titel} ${c.nr}` : `Check ${c.nr}`; }
+/* Was eine Niete gekostet hat, als Text: Stärke von Feldern und, was sie nicht decken, Punkte Abzug. */
+function kosten(erg, vor) {
+  const t = [];
+  if (erg.verloren) t.push(`${erg.verloren} Stärke verloren`);
+  if (erg.schuld) t.push(`${erg.schuld} ${erg.schuld === 1 ? 'Punkt' : 'Punkte'} Abzug`);
+  return t.length ? vor + t.join(', ') : '';
+}
 function logge(t) { G.log.unshift(t); G.log.length = Math.min(G.log.length, 5); }
 
 function waehleFeld(id) {
@@ -516,7 +572,7 @@ function holeFrage() {
   if (G.phase !== 'feld') return;
   G.frage = zieheFrage(checkVon(G.felder[G.feld]), G.benutzt, merk.gesehen); sichere();
   G.antwort = -1; G.phase = 'frage';
-  maleKarte(); malePanel();
+  maleKarte(); malePanel(); zeigeFeld(G.feld);
 }
 function waehleAntwort(i) { if (G.phase === 'frage') { G.antwort = i; malePanel(); } }
 function setzeEin(e) {
@@ -530,7 +586,7 @@ function setzeEin(e) {
     logge(erg.art === 'erobert' ? `Du: ${EINSATZ[e].name} in ${ort(c)}` : `Du schwächst ein Feld in ${ort(c)}`);
     klang('treffer');
   } else {
-    logge(`Du: Niete in ${ort(c)}` + (erg.verloren ? `, ${erg.verloren} Stärke verloren` : ''));
+    logge(`Du: Niete in ${ort(c)}` + kosten(erg, ', '));
     klang('niete');
   }
   G.phase = 'rueck';
@@ -541,16 +597,16 @@ function weiter() {
   if (G.phase !== 'rueck') return;
   clearTimeout(G.warte);
   G.feld = -1; G.frage = null; G.phase = 'gegner'; G.gegner = null;
-  const ziel = gegnerZiel(G, G.stufe);
+  const e = zieheEinsatz(G.stufe), ziel = besteZiel(G, GEG, EINSATZ[e].gewinn);
   if (ziel < 0) return nachGegner();
-  G.gegner = { ziel };
+  G.gegner = { ziel, e };
   maleKarte(); malePanel();
   G.warte = setTimeout(() => {
     const treffer = Math.random() < G.stufe.p, f = G.felder[ziel], c = checkVon(f), deins = f.besitzer === DU;
-    const erg = wendeAn(G, GEG, ziel, G.stufe.einsatz, treffer);
-    G.gegner = { ziel, treffer, erg, deins, c };
-    const E = EINSATZ[G.stufe.einsatz].name;
-    logge(!treffer ? `${G.stufe.name}: Niete in ${ort(c)}` + (erg.verloren ? `, ${erg.verloren} Stärke verloren` : '')
+    const erg = wendeAn(G, GEG, ziel, e, treffer);
+    G.gegner = { ziel, e, treffer, erg, deins, c };
+    const E = EINSATZ[e].name;
+    logge(!treffer ? `${G.stufe.name}: Niete in ${ort(c)}` + kosten(erg, ', ')
       : erg.art === 'geschwaecht' ? `${G.stufe.name} schwächt dein Feld in ${ort(c)}`
       : `${G.stufe.name}: ${E} in ${ort(c)}` + (deins ? ' (von dir erobert)' : ''));
     klang('gegner');
@@ -599,7 +655,9 @@ function baueKartenbild() {
   for (const f of G.felder) { const [x, y] = pix(f); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   const mehrere = new Set(G.checks.map(c => c.li)).size > 1;
   const oben = mehrere ? 34 : 0;
-  k.setAttribute('viewBox', `${x0 - GR - 8} ${y0 - GR - 8 - oben} ${x1 - x0 + 2 * GR + 16} ${y1 - y0 + 2 * GR + 16 + oben}`);
+  const breite = x1 - x0 + 2 * GR + 16, hoehe = y1 - y0 + 2 * GR + 16 + oben;
+  k.setAttribute('viewBox', `${x0 - GR - 8} ${y0 - GR - 8 - oben} ${breite} ${hoehe}`);
+  k.style.aspectRatio = `${breite} / ${hoehe}`;                 // schmale Bildschirme: Breite folgt der Höhe
   const gFelder = svg('g', {}), gRand = svg('g', {});
   for (const f of G.felder) {
     const [x, y] = pix(f), c = f.heim ? null : checkVon(f);
@@ -642,7 +700,7 @@ function maleKarte(bewegt, effekt) {
   const offen = G.phase === 'wahl' || G.phase === 'feld' ? new Set(grenze(G, DU)) : new Set();
   for (const f of G.felder) {
     const li = f.heim ? 0 : checkVon(f).li % 4;
-    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? ' grenze' : '')
+    f.el.setAttribute('class', `feld b${f.besitzer} s${f.staerke} lb${li} h${f.heim ? 0 : f.region % 3}` + (f.heim ? ' heim' : '') + (offen.has(f.id) ? (G.nb[f.id].some(j => j >= 0 && G.felder[j].besitzer === DU) ? ' grenze' : ' grenze fern') : '')
       + (f.id === G.feld ? ' wahl' : '') + (G.gegner && G.gegner.ziel === f.id ? ' ziel' : '')
       + (bewegt && bewegt.includes(f.id) ? ' ' + effekt : ''));
   }
@@ -650,11 +708,21 @@ function maleKarte(bewegt, effekt) {
     const wer = [DU, GEG].find(w => R.felder.every(i => G.felder[i].besitzer === w));
     R.el.setAttribute('class', 'rand' + (wer ? ' voll' + wer : ''));
   }
-  const du = volleRegionen(G, DU), geg = volleRegionen(G, GEG);
-  $('hudDu').textContent = punkte(G, DU); $('hudGeg').textContent = punkte(G, GEG);
-  $('hudDuR').textContent = du ? `${du} Region${du > 1 ? 'en' : ''}` : '';
-  $('hudGegR').textContent = geg ? `${geg} Region${geg > 1 ? 'en' : ''}` : '';
+  for (const [wer, pid, rid] of [[DU, 'hudDu', 'hudDuR'], [GEG, 'hudGeg', 'hudGegR']]) {
+    const w = wertung(G, wer);
+    $(pid).textContent = zahl(w.summe);
+    $(rid).textContent = [w.voll ? `${w.voll} Region${w.voll > 1 ? 'en' : ''}` : '', w.abzug ? `Abzug ${w.abzug}` : ''].filter(Boolean).join(' · ');
+  }
   $('hudRunde').textContent = `Runde ${Math.min(G.runde, G.runden)} von ${G.runden}`;
+}
+/* Schmale Bildschirme: Die Karte lässt sich waagrecht schieben; das Feld in die Mitte holen. */
+function zeigeFeld(id) {
+  const w = $('karteWrap');
+  if (w.scrollWidth <= w.clientWidth) return;
+  requestAnimationFrame(() => {
+    const a = G.felder[id].el.getBoundingClientRect(), b = w.getBoundingClientRect();
+    w.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+  });
 }
 function beleuchte(ri, an) { for (const id of G.regionen[ri].felder) G.felder[id].el.classList.toggle('licht', an); }
 
@@ -675,8 +743,8 @@ function malePanel() {
   const p = $('panel');
   let h = '';
   if (G.phase === 'wahl') {
-    h = `<div class="karte-box"><div class="ober">Dein Zug</div><h2>Wähle ein Feld an deiner Grenze</h2>
-      <p class="hinweis">Die Zahl im Feld ist der Check. Angreifbare Felder sind gestrichelt umrandet.</p></div>` + regionenListe() + logHtml();
+    h = `<div class="karte-box"><div class="ober">Dein Zug</div><h2>Wähle ein Feld</h2>
+      <p class="hinweis">Die Zahl im Feld ist der Check. Gestrichelt: Felder an deiner Grenze. Gepunktet: freie Felder in Regionen, in denen du noch kein Feld hältst.</p></div>` + regionenListe() + logHtml();
   } else if (G.phase === 'feld') {
     const f = G.felder[G.feld], c = checkVon(f), R = G.regionen[f.region];
     const eigen = R.felder.filter(i => G.felder[i].besitzer === DU).length;
@@ -705,7 +773,7 @@ function malePanel() {
       if (L.treffer) h += `<p class="urteil gut">Treffer. ${L.erg.art === 'erobert' ? E.name + ' errichtet.' : 'Feld geschwächt.'}</p>`;
       else {
         const ft = q.fehler[G.antwort];
-        h += `<p class="urteil schlecht">Niete${L.erg.verloren ? `: ${L.erg.verloren} Stärke verloren` : E.verlust ? ' (nichts zu verlieren)' : ''}.</p>`
+        h += `<p class="urteil schlecht">Niete${kosten(L.erg, ': ')}.</p>`
           + (ft ? `<p class="hinweis">Dein Fehler: ${esc(ft)}</p>` : '')
           + '<div class="reihe"><button class="haupt" id="bWeiter">Weiter</button></div>';
       }
@@ -713,10 +781,10 @@ function malePanel() {
     h += '</div>' + logHtml();
   } else if (G.phase === 'gegner') {
     const g = G.gegner;
-    let t = '<p class="hinweis">wählt ihr Ziel …</p>';
+    let t = g ? `<p class="hinweis">setzt auf ${EINSATZ[g.e].name} und wählt ihr Ziel …</p>` : '';
     if (g && g.erg) {
-      const E = EINSATZ[G.stufe.einsatz];
-      t = !g.treffer ? `<p class="urteil gut">Niete${g.erg.verloren ? `: Sie verliert ${g.erg.verloren} Stärke` : ''}.</p>`
+      const E = EINSATZ[g.e];
+      t = !g.treffer ? `<p class="urteil gut">Niete mit ${E.name}${kosten(g.erg, ': ')}.</p>`
         : g.erg.art === 'geschwaecht' ? '<p class="urteil geg">Treffer. Dein Feld ist geschwächt.</p>'
         : `<p class="urteil geg">Treffer. ${E.name} in ${ort(g.c)}${g.deins ? ', dein Feld ist gefallen' : ''}.</p>`;
     }
@@ -726,6 +794,7 @@ function malePanel() {
       <div class="reihe"><button class="haupt" id="bAuswertung">Zur Auswertung</button></div></div>` + regionenListe() + logHtml();
   }
   p.innerHTML = h;
+  document.body.dataset.phase = G.phase;
   const an = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
   an('bFrage', holeFrage); an('bZurueck', abwaehlen); an('bWeiter', weiter);
   an('bAuswertung', () => $('finale').classList.add('an'));
@@ -753,29 +822,20 @@ document.addEventListener('keydown', ev => {
 function schalteTon() { merk.ton = !merk.ton; sichere(); $('tonKnopf').textContent = merk.ton ? 'Ton an' : 'Ton aus'; }
 $('tonKnopf').addEventListener('click', schalteTon);
 $('tonKnopf').textContent = merk.ton ? 'Ton an' : 'Ton aus';
-$('endeKnopf').addEventListener('click', () => { if (G) clearTimeout(G.warte); zeigeMenu(); });
+$('endeKnopf').addEventListener('click', () => {
+  if (G && G.phase !== 'finale' && !confirm('Die laufende Partie abbrechen und zum Startbild?')) return;
+  if (G) clearTimeout(G.warte);
+  zeigeMenu();
+});
 
 /* =====================================================================
    Teil 4: Menü und Auswertung
    ===================================================================== */
 function zeigeMenu() {
   $('finale').classList.remove('an'); $('menu').classList.add('an');
-  const s = $('stoff'); s.innerHTML = '';
-  DATEN.lernbereiche.forEach((lb, li) => {
-    const reihe = document.createElement('div'); reihe.className = 'chips';
-    const alle = lb.checks.every(c => auswahl.has(c.id));
-    const kopf = document.createElement('button'); kopf.className = 'chip gruppe' + (alle ? ' an' : ''); kopf.textContent = lb.titel;
-    kopf.addEventListener('click', () => { lb.checks.forEach(c => alle ? auswahl.delete(c.id) : auswahl.add(c.id)); zeigeMenu(); });
-    reihe.appendChild(kopf);
-    for (const c of lb.checks) {
-      const b = document.createElement('button'); b.className = 'chip' + (auswahl.has(c.id) ? ' an' : ''); b.textContent = `${c.nr} ${c.kurz}`;
-      b.addEventListener('click', () => { auswahl.has(c.id) ? auswahl.delete(c.id) : auswahl.add(c.id); zeigeMenu(); });
-      reihe.appendChild(b);
-    }
-    s.appendChild(reihe);
-  });
-  const n = auswahl.size, felder = n * FELDER_JE_REGION;
-  $('stoffInfo').textContent = n < 2 ? 'Wähle mindestens zwei Checks.' : `${n} Regionen, ${felder} Felder, ${rundenFuer(felder)} Runden.`;
+  $('stoff').innerHTML = `${esc(Stoff.beschreibe(DATEN))}. <a href="${Stoff.spielhalle('revier')}">Stoff ändern</a>`;
+  const n = ALLE.length, felder = n * FELDER_JE_REGION;
+  $('stoffInfo').textContent = n < 2 ? 'Das Revier braucht mindestens zwei Checks.' : `${n} Regionen, ${felder} Felder, ${rundenFuer(felder)} Runden.`;
   $('start').disabled = n < 2;
   const st = $('stufen'); st.innerHTML = '';
   STUFEN.forEach((S, i) => {
@@ -784,10 +844,9 @@ function zeigeMenu() {
     st.appendChild(b);
   });
   const S = STUFEN[stufeIdx];
-  $('stufeInfo').textContent = `Trifft mit ${prozent(S.p)} und baut immer: ${EINSATZ[S.einsatz].name}.`
-    + (S.einsatz < 2 ? ' Deine Festungen kann sie nur schwächen.' : '');
+  $('stufeInfo').textContent = `Trifft mit ${prozent(S.p)} und setzt ${S.setzt}.`;
   const best = merk.best[S.name];
-  $('bestInfo').textContent = best === undefined ? '' : `Dein bester Endstand gegen die ${S.name}: ${best} Punkte`;
+  $('bestInfo').textContent = best === undefined ? '' : `Dein bester Endstand gegen die ${S.name}: ${zahl(best)} Punkte`;
 }
 $('start').addEventListener('click', neuePartie);
 
@@ -796,14 +855,26 @@ function zeigeFinale(du, geg) {
   const kopf = du > geg ? 'Das Revier gehört dir.' : du === geg ? 'Unentschieden.' : `Die ${G.stufe.name} hält das größere Revier.`;
   let h = `<div><div class="ober">Auswertung nach ${G.runden} Runden</div><h1>${kopf}</h1></div>
     <div class="karte-box"><div class="gross">
-      <div><div class="ober">Du</div><div class="p du">${du}</div></div>
-      <div><div class="ober">${esc(G.stufe.name)}</div><div class="p geg">${geg}</div></div>
+      <div><div class="ober">Du</div><div class="p du">${zahl(du)}</div></div>
+      <div><div class="ober">${esc(G.stufe.name)}</div><div class="p geg">${zahl(geg)}</div></div>
       <div><div class="ober">Treffer</div><div class="p">${W.k}<small style="font-size:1.2rem;color:var(--leise)"> von ${W.n}</small></div></div>
-    </div><p class="hinweis">Regionen vollständig: du ${volleRegionen(G, DU)}, Gegenseite ${volleRegionen(G, GEG)}.${G.rekord ? ' Neuer bester Endstand gegen diese Gegenseite.' : ''}</p></div>`;
+    </div>${G.rekord ? '<p class="hinweis">Neuer bester Endstand gegen diese Gegenseite.</p>' : ''}</div>`;
+
+  /* Wertung in ihren Teilen */
+  const wd = wertung(G, DU), wg = wertung(G, GEG);
+  const wz = (t, a, b) => `<tr><td>${t}</td><td class="z">${a}</td><td class="z">${b}</td></tr>`;
+  h += `<div class="karte-box"><h3>So setzt sich der Endstand zusammen</h3>
+    <table><tr><th></th><th class="z">Du</th><th class="z">${esc(G.stufe.name)}</th></tr>`
+    + wz('Stärke der Felder', wd.felder, wg.felder)
+    + wz(`Regionen mit eigenem Feld (je ${PRAESENZ_BONUS})`, `${wd.besetzt} · ${PRAESENZ_BONUS} = ${PRAESENZ_BONUS * wd.besetzt}`, `${wg.besetzt} · ${PRAESENZ_BONUS} = ${PRAESENZ_BONUS * wg.besetzt}`)
+    + wz(`Vollständige Regionen (je ${REGION_BONUS} dazu)`, `${wd.voll} · ${REGION_BONUS} = ${REGION_BONUS * wd.voll}`, `${wg.voll} · ${REGION_BONUS} = ${REGION_BONUS * wg.voll}`)
+    + wz('Abzug aus Nieten, die die eigenen Felder nicht decken konnten', wd.abzug ? zahl(-wd.abzug) : '0', wg.abzug ? zahl(-wg.abzug) : '0')
+    + wz('<b>Endstand</b>', `<b>${zahl(wd.summe)}</b>`, `<b>${zahl(wg.summe)}</b>`)
+    + '</table>' + (wd.besetzt < G.regionen.length ? `<p class="hinweis">In ${G.regionen.length - wd.besetzt} von ${G.regionen.length} Regionen hältst du kein Feld; jede davon hätte ${PRAESENZ_BONUS} Punkte gebracht.</p>` : '') + '</div>';
 
   /* Kalibrierung */
   h += `<div class="karte-box"><h3>Wie gut kennst du deine Sicherheit?</h3>
-    <table><tr><th>Einsatz</th><th class="z">gesetzt</th><th class="z">Treffer</th><th class="z">Quote</th><th>lohnt sich ab</th><th>Urteil</th></tr>`;
+    <table class="breit"><tr><th>Einsatz</th><th class="z">gesetzt</th><th class="z">Treffer</th><th class="z">Quote</th><th>lohnt sich ab</th><th>Urteil</th></tr>`;
   const ab = ['immer möglich', 'p > 1/2', 'p > 2/3'];
   EINSATZ.forEach((E, e) => {
     const j = W.je[e];
@@ -821,7 +892,7 @@ function zeigeFinale(du, geg) {
   const max = Math.max(1, ...reihen.map(r => Math.abs(r[1])));
   h += `<div class="karte-box"><h3>Dieselben Antworten, anderer Einsatz</h3><table>`
     + reihen.map(([t, w]) => `<tr><td>${t}</td><td class="z">${vz(w)}</td><td style="width:50%"><div class="balken${w < 0 ? ' neg' : ''}" style="width:${100 * Math.abs(w) / max}%"></div></td></tr>`).join('')
-    + `</table><p class="hinweis">Gezählt ist nur die Wertung der Einsätze (Treffer und Nieten wie in deiner Partie), nicht die Lage auf der Karte.</p></div>`;
+    + `</table><p class="hinweis">Gezählt ist nur die Wertung der Einsätze (Treffer und Nieten wie in deiner Partie), nicht die Lage auf der Karte und nicht die Punkte für Regionen.</p></div>`;
 
   /* Je Check */
   const je = new Map();
@@ -836,7 +907,7 @@ function zeigeFinale(du, geg) {
   if (schwach) h += `<p class="hinweis">Am meisten liegen gelassen hast du in ${ort(schwach.c)} (${esc(schwach.c.kurz)}). <a href="${schwach.c.lb.url}training.html" target="_blank" rel="noopener">Zum Training</a></p>`;
   const nie = DATEN.lernbereiche.map(lb => [lb.titel, G.regionen.filter(R => R.check.lb === lb && !je.has(R.check.id)).map(R => R.check.nr)]).filter(x => x[1].length);
   if (nie.length) h += `<p class="hinweis">Nie angegriffen: ${nie.map(([t, nr]) => `${esc(t)} ${nr.join(', ')}`).join('; ')}. Ausgewichen oder nicht hingekommen?</p>`;
-  h += `</div><div class="reihe"><button class="haupt" id="bNeu">Noch eine Partie</button><button class="neben" id="bKarte">Karte ansehen</button><button class="neben" id="bMenu">Menü</button></div>`;
+  h += `</div><div class="reihe"><button class="haupt" id="bNeu">Noch eine Partie</button><button class="neben" id="bKarte">Karte ansehen</button><button class="neben" id="bMenu">Menü</button><a class="neben" href="../?spiel=revier">Zur Spielhalle</a></div>`;
 
   const f = $('finaleInhalt'); f.innerHTML = h; $('finale').classList.add('an'); $('finale').scrollTop = 0;
   $('bNeu').addEventListener('click', neuePartie);
@@ -870,7 +941,7 @@ function zeichneKurve(W) {
   if (marke === 'test') {                                   // Balancing ohne Oberfläche
     document.body.style.overflow = 'auto';
     document.body.innerHTML = '<pre id="test">rechne …</pre>';
-    setTimeout(() => { $('test').textContent = selbsttest(ALLE.filter(c => c.li === DATEN.lernbereiche.length - 1)); }, 30);
+    setTimeout(() => { $('test').textContent = selbsttest(ALLE); }, 30);
     return;
   }
   zeigeMenu();
@@ -891,7 +962,7 @@ function zeichneKurve(W) {
   }
   if (marke.startsWith('finale')) {                         // ausgewürfelte Partie, direkt zur Auswertung
     neuePartie();
-    const sim = simulierePartie(G.checks, G.stufe, 0.7, 'zufall');
+    const sim = simulierePartie(G.checks, G.stufe, 0.7, 'zufall', true);
     Object.assign(G, sim.S, { zuege: sim.zuege, runde: sim.runden, runden: sim.runden });
     baueKartenbild(); beende();
   }

@@ -1,0 +1,89 @@
+/* Planspiele: Ergänzungen zur Spielhalle (planspiele/index.html lädt spielhalle/spielhalle.css mit).
+   Kacheln, Abschnitte und Leiste kommen von dort; hier nur der Hinweis und die Erläuterung je Spiel. */
+
+.sh-kopf .ps-prototyp {
+    margin-top: 8px;
+    font-size: .88rem;
+}
+
+.ps-prototyp i {
+    margin-right: 4px;
+}
+
+.ps-detail {
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+    color: var(--text-body);
+}
+
+.ps-detail p {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.ps-detail .ps-detail__kenn {
+    margin-bottom: 2px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.ps-detail__titel {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    color: var(--text);
+}
+
+.ps-stufen {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.ps-stufen li {
+    display: grid;
+    grid-template-columns: minmax(170px, auto) 1fr;
+    gap: 2px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.ps-stufe__name {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.ps-stufe__kapitel {
+    grid-column: 2;
+    font-size: .88rem;
+    color: var(--text-dim);
+}
+
+.ps-detail__hinweis,
+.ps-detail__lb {
+    font-size: .9rem;
+    color: var(--text-dim);
+}
+
+.ps-detail .ps-detail__lb {
+    margin-bottom: 0;
+}
+
+.ps-detail__lb a {
+    color: var(--text);
+}
+
+@media (max-width: 600px) {
+    .ps-stufen li {
+        grid-template-columns: 1fr;
+    }
+
+    .ps-stufe__kapitel {
+        grid-column: 1;
+    }
+}

@@ -149,7 +149,7 @@
             ]
         },
         {
-            "frage": "Für die Wendestelle gilt \\(K''(x)=6x-12\\). Welche Menge ist \\(x_w\\)?",
+            "frage": "Für die Wendestelle gilt \\(K^{\\prime\\prime}(x)=6x-12\\). Welche Menge ist \\(x_w\\)?",
             "antworten": [
                 "\\(2\\)",
                 "\\(-2\\)",
@@ -162,7 +162,7 @@
                 "Koeffizienten von \\(x\\) als Lösung übernommen"
             ],
             "vorlage": {
-                "frage": "Für die Wendestelle gilt \\(K''(x)=[[T]]\\). Welche Menge ist \\(x_w\\)?",
+                "frage": "Für die Wendestelle gilt \\(K^{\\prime\\prime}(x)=[[T]]\\). Welche Menge ist \\(x_w\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"],
                 "fehler": ["Vorzeichen beim Lösen von \\([[T]]=0\\) vertauscht","Konstanten Term ohne Division durch \\([[a]]\\) übernommen","Koeffizienten von \\(x\\) als Lösung übernommen"]
             },

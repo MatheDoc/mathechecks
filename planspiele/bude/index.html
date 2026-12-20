@@ -9,111 +9,235 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
 <style>
+  /* Farben setzt der Schauplatz (SCHAUPLAETZE im Skript) als --<name>; hier stehen nur Rückfallwerte.
+     Feste Schauplatzfarben gehören nicht ins CSS. */
   :root {
-    --bg: #0f0f14; --panel: #181820; --panel-hi: #20202b; --border: rgba(255,255,255,.09);
-    --text: #e4e4e8; --body: #c4c4cf; --dim: #8d8d9c; --muted: #5a5a6e;
-    --gain: #5fd08a; --loss: #f07a7a; --r: 14px;
+    --nacht1: #080720; --glas: rgba(18,14,46,.8); --glas2: rgba(44,32,92,.86); --rand: rgba(255,214,140,.22);
+    --text: #fff6e2; --body: #d9d0ec; --dim: #a39ac6; --licht: #ffc94d; --akzent: #ff4f79; --kuehl: #35e0d0;
+    --rad0: #1b1740; --rad1: #1fb8ad; --rad2: #ff7a3d; --rad3: #ffc94d; --radt0: #fff; --radt1: #062b28; --radt2: #3a1400; --radt3: #3a2600;
+    --gain: #5fe39a; --loss: #ff6b7d; --r: 16px;
+    --schau: "Bahnschrift", "DIN Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+    --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--body); font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--nacht1); color: var(--body); font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+  #kulisse { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .zurueck { display: block; margin-bottom: 10px; color: var(--dim); font-size: 14px; text-decoration: none; }
+  .zurueck:hover { color: var(--text); }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
   h1, h2, h3 { color: var(--text); margin: 0; font-weight: 650; letter-spacing: -.01em; }
-  h1 { font-size: 44px; } h2 { font-size: 22px; } h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 600; }
+  h1 { font-size: 44px; } h2 { font-size: 23px; }
+  h3 { font: 700 14px/1.3 var(--schau); text-transform: uppercase; letter-spacing: .12em; color: var(--licht); }
   p { margin: 0 0 10px; }
   button { font: inherit; color: inherit; cursor: pointer; }
-  .narrow { display: none; padding: 10px 16px; background: var(--panel-hi); text-align: center; font-size: 13px; }
+  .narrow { display: none; padding: 10px 16px; background: var(--glas2); text-align: center; font-size: 13px; }
   @media (max-width: 1040px) { .narrow { display: block; } }
   #app { max-width: 1320px; min-width: 1000px; margin: 0 auto; padding: 14px 24px 28px; }
-  .top { display: flex; align-items: center; gap: 18px; padding: 6px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
-  .top .brand { font-weight: 700; color: var(--text); letter-spacing: .02em; }
-  .top .day { color: var(--dim); }
+
+  /* ---------- Kopfzeile ---------- */
+  .top { display: flex; align-items: center; gap: 16px; padding: 6px 0 16px; }
+  .brand { font: 800 27px/1 var(--schau); font-stretch: 75%; letter-spacing: .1em; text-transform: uppercase; color: var(--text); text-shadow: 0 0 10px var(--licht), 0 0 30px var(--akzent); }
+  .ort { font: 700 11px/1 var(--schau); letter-spacing: .16em; text-transform: uppercase; color: var(--licht); border: 1px solid var(--rand); border-radius: 999px; padding: 5px 11px; background: rgba(0,0,0,.3); }
+  .tage { display: inline-flex; gap: 7px; }
+  .tage i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.16); }
+  .tage i.vorbei { background: var(--dim); }
+  .tage i.heute { background: var(--licht); box-shadow: 0 0 10px 2px var(--licht); animation: puls 1.6s ease-in-out infinite; }
+  .top .day { color: var(--body); } .top .day b { color: var(--text); }
   .top .sp { flex: 1; }
-  .kasse { font-variant-numeric: tabular-nums; padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; }
-  .kasse b { color: var(--text); }
+  .kasse { display: inline-flex; align-items: baseline; gap: 9px; padding: 6px 14px; border-radius: 10px; background: rgba(0,0,0,.5); border: 1px solid var(--rand); color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+  .kasse b, .led { font-family: var(--mono); font-weight: 700; color: var(--licht); text-shadow: 0 0 12px var(--licht); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .kasse b { font-size: 19px; line-height: 1; }
+  .led { display: inline-block; font-size: 30px; line-height: 1; padding: 10px 18px; border-radius: 12px; background: rgba(0,0,0,.55); border: 1px solid var(--rand); box-shadow: inset 0 0 18px rgba(0,0,0,.6); }
   .quit { background: none; border: 0; color: var(--dim); font-size: 20px; line-height: 1; padding: 4px 8px; }
-  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 18px 20px; }
+  .quit:hover { color: var(--text); }
+
+  /* ---------- Flächen und Raster ---------- */
+  .panel { background: var(--glas); border: 1px solid var(--rand); border-radius: var(--r); padding: 18px 20px; backdrop-filter: blur(7px); box-shadow: 0 18px 44px -22px #000, inset 0 1px 0 rgba(255,255,255,.07); }
+  .neu .panel, .neu .mode, .neu .hero, .neu .deko { animation: herein .45s cubic-bezier(.2,.7,.2,1) backwards; }
+  .neu .grid3 > :nth-child(2), .neu .grid2 > :nth-child(2), .neu .modes > :nth-child(2) { animation-delay: .07s; }
+  .neu .grid3 > :nth-child(3), .neu .modes > :nth-child(3) { animation-delay: .14s; }
   .grid3 { display: grid; grid-template-columns: 1.05fr 1fr 1.05fr; gap: 18px; align-items: start; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
   .stack > * + * { margin-top: 14px; }
-  .btn { background: var(--text); color: #111; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 650; }
-  .btn:hover { background: #fff; }
-  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn.ghost:hover { background: var(--panel-hi); }
-  .btn.on { background: var(--panel-hi); border-color: var(--dim); }
   .row { display: flex; align-items: center; gap: 10px; }
   .row .sp { flex: 1; }
   .dim { color: var(--dim); } .small { font-size: 13px; }
   .gain { color: var(--gain); } .loss { color: var(--loss); }
+  .center { text-align: center; }
+  .big { font: 700 30px/1.1 var(--mono); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big.gain { color: var(--gain); text-shadow: 0 0 18px var(--gain); } .big.loss { color: var(--loss); text-shadow: 0 0 18px var(--loss); }
+
+  /* ---------- Knöpfe, Regler, Eingaben ---------- */
+  .btn { background: var(--licht); color: #1c1200; border: 0; border-radius: 12px; padding: 10px 20px; font: 800 15px/1.2 var(--schau); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 26px -8px var(--licht), inset 0 -3px 0 rgba(0,0,0,.22); transition: transform .12s, filter .12s, box-shadow .12s; }
+  .btn:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 0 34px -6px var(--licht), inset 0 -3px 0 rgba(0,0,0,.22); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; filter: none; }
+  .btn.ghost { background: rgba(0,0,0,.3); color: var(--text); border: 1px solid var(--rand); box-shadow: none; }
+  a.btn { display: inline-block; text-decoration: none; font: 600 13px/1.3 system-ui; letter-spacing: 0; text-transform: none; padding: 7px 12px; }
+  .btn.ghost:hover { border-color: var(--licht); }
+  .btn.ghost.on { background: var(--glas2); border-color: var(--licht); color: var(--licht); }
+  .step { display: inline-flex; align-items: center; border: 1px solid var(--rand); border-radius: 999px; overflow: hidden; background: rgba(0,0,0,.35); }
+  .step button { background: var(--glas2); border: 0; width: 32px; height: 32px; font-size: 17px; color: var(--licht); }
+  .step button:hover { background: var(--licht); color: #1c1200; }
+  .step span { min-width: 62px; padding: 0 4px; text-align: center; color: var(--text); font-variant-numeric: tabular-nums; font-weight: 600; }
+  input[type=text] { background: rgba(0,0,0,.5); border: 1px solid var(--rand); color: var(--text); border-radius: 9px; padding: 7px 10px; width: 96px; font: inherit; font-variant-numeric: tabular-nums; }
+  input[type=text]:focus { outline: 2px solid var(--licht); outline-offset: 1px; }
+  .feld { white-space: nowrap; }
+
+  /* ---------- Tabellen, Hinweise ---------- */
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 600; }
   td.n, th.n { text-align: right; white-space: nowrap; }
+  td.lab { white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
-  .step { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
-  .step button { background: var(--panel-hi); border: 0; width: 30px; height: 32px; font-size: 17px; }
-  .step button:hover { background: #2b2b38; }
-  .step span { min-width: 62px; text-align: center; color: var(--text); font-variant-numeric: tabular-nums; }
-  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(255,255,255,.25); }
-  input[type=text] { background: #12121a; border: 1px solid rgba(255,255,255,.16); color: var(--text); border-radius: 9px; padding: 7px 10px; width: 110px; font: inherit; font-variant-numeric: tabular-nums; }
-  input[type=text]:focus { outline: 2px solid rgba(255,255,255,.35); outline-offset: 1px; }
-  .wheelwrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .wheel g.rot { transform-origin: 150px 150px; transition: transform .28s cubic-bezier(.2,.7,.2,1); }
-  .group { display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  tr.summe td { border-top: 1px solid var(--rand); color: var(--text); font-weight: 650; }
+  tr.summe td.n { font-family: var(--mono); color: var(--licht); text-shadow: 0 0 10px var(--licht); font-size: 17px; }
+  .sw { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(255,255,255,.4); }
+  .note { border-left: 2px solid var(--licht); background: rgba(255,255,255,.04); border-radius: 0 8px 8px 0; padding: 6px 10px 6px 12px; color: var(--body); }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--rand); font-size: 12px; color: var(--dim); }
+  .pill.ok { color: var(--gain); border-color: var(--gain); }
+  .pill.no { color: var(--loss); border-color: var(--loss); }
+  .formula { background: rgba(0,0,0,.34); border-radius: 10px; padding: 10px 12px; overflow-x: auto; line-height: 2.3; }
+  #bout { line-height: 1.6; }
+  .group { display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   .group:last-child { border-bottom: 0; }
   .group b { color: var(--text); }
-  .glyph { width: 14px; height: 14px; margin-top: 4px; }
-  .note { border-left: 2px solid var(--dim); padding: 2px 0 2px 12px; color: var(--body); }
-  .hero { padding: 54px 0 30px; max-width: 760px; }
+  .group .zahl { font: 700 21px/1.2 var(--mono); }
+  .glyph { vertical-align: -2px; } .group .glyph { margin-top: 5px; }
+  .lg { display: inline-block; width: 16px; height: 0; border-top: 3px solid var(--licht); vertical-align: middle; margin-right: 5px; }
+  .lg.strich { border-top-style: dashed; border-top-width: 2px; }
+  .lg.band { height: 10px; border: 1px solid var(--kuehl); background: var(--kuehl); opacity: .45; }
+
+  /* ---------- Rad ---------- */
+  .wheelwrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .wheelwrap h3 { text-align: center; letter-spacing: .08em; }
+  .wheel { overflow: visible; filter: drop-shadow(0 14px 26px rgba(0,0,0,.6)); }
+  .wheel g.rot { transform-origin: 150px 150px; transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+  .wheel.idle g.rot { animation: dreh 60s linear infinite; }
+  .wheel path { transition: filter .15s; }
+  .wheel path.hit { filter: brightness(1.55) saturate(1.2); }
+  .wheel .b1, .wheel .b2 { fill: var(--licht); animation: birne 1.1s steps(1) infinite; }
+  .wheel .b2 { animation-delay: .55s; }
+  .wheel .zeiger { transform-box: view-box; transform-origin: 150px 8px; }
+  #probe { min-height: 22px; }
+
+  /* ---------- Startbildschirm ---------- */
+  .buehne { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 30px 10px 34px; }
+  .hero { max-width: 700px; }
   .hero p { font-size: 18px; color: var(--body); }
+  .schild { position: relative; display: inline-block; margin: 16px 0 26px; padding: 26px 40px 22px; border-radius: 20px; border: 2px solid var(--licht); background: rgba(0,0,0,.42); box-shadow: 0 0 46px -8px var(--licht), inset 0 0 36px -12px var(--akzent); }
+  .schild h1 { font: 800 96px/.95 var(--schau); font-stretch: 75%; letter-spacing: .07em; text-transform: uppercase; color: var(--text); text-shadow: 0 0 14px var(--licht), 0 0 46px var(--akzent), 0 0 90px var(--akzent); animation: flacker 7s linear infinite; }
+  .schild::before, .schild::after { content: ""; position: absolute; left: 14px; right: 14px; height: 8px; background: radial-gradient(circle at 4px 4px, var(--licht) 0 3px, transparent 3.6px) 0 0 / 24px 8px repeat-x; filter: drop-shadow(0 0 4px var(--licht)); animation: birne 1.1s steps(1) infinite; }
+  .schild::before { top: 8px; } .schild::after { bottom: 8px; animation-delay: .55s; }
   .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .mode { text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; }
-  .mode:hover { background: var(--panel-hi); border-color: var(--dim); }
-  .mode h2 { margin-bottom: 6px; }
-  .mode .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
-  canvas { display: block; width: 100%; border-radius: 10px; background: #12121a; }
-  .big { font-size: 30px; color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
-  .center { text-align: center; }
-  .handover { max-width: 560px; margin: 90px auto; text-align: center; }
-  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--dim); }
-  .pill.ok { color: var(--gain); border-color: rgba(95,208,138,.4); }
-  .pill.no { color: var(--loss); border-color: rgba(240,122,122,.4); }
-  .formula { background: #12121a; border-radius: 10px; padding: 10px 12px; overflow-x: auto; line-height: 2.3; }
-  #bout { line-height: 1.6; }
-  td.lab { white-space: nowrap; }
-  .bears { display: flex; flex-wrap: wrap; gap: 5px; min-height: 22px; }
-  .bear { width: 16px; height: 16px; border-radius: 50% 50% 45% 45%; background: var(--text); }
-  .bear.gone { background: transparent; border: 1px solid var(--muted); }
+  .mode { --f: var(--licht); position: relative; overflow: hidden; text-align: left; background: linear-gradient(160deg, var(--glas2), var(--glas)); border: 1px solid var(--rand); border-radius: var(--r); padding: 22px 22px 18px 34px; backdrop-filter: blur(7px); transition: transform .18s, box-shadow .18s, border-color .18s; }
+  .mode:nth-child(2) { --f: var(--kuehl); } .mode:nth-child(3) { --f: var(--akzent); }
+  .mode::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--f); -webkit-mask: radial-gradient(circle at 0 9px, transparent 4px, #000 4.5px) 0 0 / 12px 18px; mask: radial-gradient(circle at 0 9px, transparent 4px, #000 4.5px) 0 0 / 12px 18px; }
+  .mode:hover { transform: translateY(-5px); border-color: var(--f); box-shadow: 0 16px 46px -16px var(--f); }
+  .mode h2 { margin: 4px 0 8px; font: 800 28px/1.1 var(--schau); font-stretch: 80%; letter-spacing: .04em; text-transform: uppercase; }
+  .mode .tag { font: 700 12px/1.2 var(--schau); text-transform: uppercase; letter-spacing: .14em; color: var(--f); }
+  .mode p { margin: 0; }
+
+  /* ---------- Übergabe, Endstand, Abendshow ---------- */
+  .handover { max-width: 600px; margin: 80px auto; text-align: center; padding: 34px 30px; box-shadow: 0 0 60px -20px var(--licht), 0 18px 44px -22px #000; }
+  .finale h1 { font: 800 64px/1 var(--schau); font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 0 14px var(--licht), 0 0 46px var(--akzent); }
+  .finale .led { margin: 16px 0 12px; font-size: 40px; }
+  .bears { display: flex; flex-wrap: wrap; gap: 9px 8px; min-height: 26px; padding-top: 5px; justify-content: center; max-width: 400px; }
+  .bear { position: relative; width: 18px; height: 16px; border-radius: 50% 50% 46% 46%; background: var(--licht); box-shadow: 0 0 10px -2px var(--licht); transition: transform .25s, opacity .25s; }
+  .bear::before, .bear::after { content: ""; position: absolute; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+  .bear::before { left: -2px; } .bear::after { right: -2px; }
+  .bear.gone { background: rgba(255,255,255,.14); box-shadow: none; transform: scale(.8); opacity: .6; }
+  #scene { display: block; width: 100%; height: 320px; }
+  #chart { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.34); }
+
+  @keyframes puls { 50% { opacity: .45; } }
+  @keyframes birne { 0% { opacity: 1; } 50% { opacity: .22; } }
+  @keyframes dreh { to { transform: rotate(360deg); } }
+  @keyframes herein { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes flacker { 0%, 91%, 93.5%, 96%, 100% { opacity: 1; } 92%, 95% { opacity: .72; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="narrow">Die Bude ist für einen breiten Bildschirm gebaut (Laptop, Tablet quer).</div>
+<canvas id="kulisse"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="glanz" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+</defs></svg>
 <div id="app"></div>
+<canvas id="fx"></canvas>
 <script>
 'use strict';
 /* ================= Spiellogik (ohne DOM, per Node prüfbar) ================= */
 const FELDER = 12;
+const TEIL = 0.6; /* Anteil einer Gruppe, der schon auf der unteren Stufe kommt */
 const GROUPS = [
-  { key: 'F', name: 'Familien', max: 3, rule: 'spielen nur, wenn mindestens die Hälfte der Felder mindestens den Einsatz auszahlt.', pref: 'mehr solcher Felder' },
-  { key: 'R', name: 'Rechner', max: 5, rule: 'spielen nur, wenn die Auszahlungsquote $\\frac{E(A)}{e}$ mindestens 75\u00a0% beträgt.', pref: 'die höhere Auszahlungsquote' },
-  { key: 'Z', name: 'Zocker', max: 6, rule: 'spielen nur, wenn der Hauptgewinn mindestens das 8-Fache des Einsatzes ist.', pref: 'der höhere Hauptgewinn je Euro Einsatz' },
+  { key: 'F', name: 'Familien', max: 3, stufen: [4 / 12, 6 / 12], einheit: f => Math.round(f * 12) + ' von 12 Feldern',
+    rule: 'wollen oft gewinnen. Zahlen mindestens 4 der 12 Felder mindestens den Einsatz aus, kommen 60\u00a0% von ihnen, ab 6 Feldern alle. Mindestens ein Feld muss das Doppelte des Einsatzes bringen.' },
+  { key: 'R', name: 'Rechner', max: 5, stufen: [0.6, 0.75],
+    rule: 'rechnen nach. Ab einer Auszahlungsquote $\\frac{E(A)}{e}$ von 60\u00a0% kommen 60\u00a0% von ihnen, ab 75\u00a0% alle.' },
+  { key: 'Z', name: 'Zocker', max: 6, stufen: [5, 8],
+    rule: 'wollen den großen Gewinn. Ab einem Hauptgewinn vom 5-Fachen des Einsatzes kommen 60\u00a0% von ihnen, ab dem 8-Fachen alle.' },
 ];
+/* Kapitel und Checks: Jeder Tag nennt seine Spielzug-Checks (zug, dorthin führt die Abrechnung) und Voraussetzungen (vor). */
+const PLATTFORM = '';   // Links ins Training auf derselben Seite (Spiel liegt unter /planspiele/)
+const CHECKS = {
+  stochastik__zufallsgroessen__02: 'Erwartungswert und Standardabweichung einer Zufallsgröße berechnen',
+  stochastik__zufallsgroessen__03: 'Erwartungswert und Standardabweichung im Sachzusammenhang interpretieren',
+  stochastik__zufallsgroessen__04: 'bei gegebenem Erwartungswert einen fehlenden Wert bestimmen',
+  stochastik__binomialverteilung__01: 'die Bedingungen einer binomialverteilten Zufallsgröße überprüfen',
+  stochastik__binomialverteilung__02: 'Parameter der Bernoulli-Formel im Sachzusammenhang interpretieren',
+  stochastik__binomialverteilung__03: 'Intervallwahrscheinlichkeiten der Binomialverteilung berechnen',
+  stochastik__binomialverteilung__04: 'Intervallwahrscheinlichkeiten aus einem Histogramm der Einzelwahrscheinlichkeiten bestimmen',
+  stochastik__binomialverteilung__05: 'Intervallwahrscheinlichkeiten aus einem Histogramm der kumulierten Wahrscheinlichkeiten bestimmen',
+  stochastik__binomialverteilung__06: 'Versuchsanzahl oder Trefferanzahl zu einer vorgegebenen Wahrscheinlichkeit bestimmen',
+  stochastik__binomialverteilung__07: 'Erwartungswert und Standardabweichung einer Binomialverteilung berechnen',
+  stochastik__binomialverteilung__09: 'Wahrscheinlichkeiten für Umgebungen des Erwartungswerts berechnen',
+};
+const BEREICH = { zufallsgroessen: 'Zufallsgrößen', binomialverteilung: 'Binomialverteilung' };
+const checkName = id => { const [, lb, nr] = id.split('__'); return BEREICH[lb] + ' ' + +nr; };
+const ZG = n => 'stochastik__zufallsgroessen__0' + n, BV = n => 'stochastik__binomialverteilung__0' + n;
+function trainingUrl(id) { const [g, lb, nr] = id.split('__'); return `${PLATTFORM}/lernbereiche/${g}/${lb}/training.html#check-${+nr}`; }
 const START_KASSE = 30, BONUS_EX = 10, BONUS_SD = 10, EPS = 1e-9;
 
 const SOLO = [
-  { type: 'bude', title: 'Kindertag', mix: [200, 40, 60],
-    text: 'Heute ist Kindertag auf dem Schulfest: Es kommen vor allem Familien. Baue ein Glücksrad, das sich für dich rechnet.' },
-  { type: 'bude', title: 'Die Auflage', mix: [100, 120, 80], minQuote: 0.6, fine: 40,
+  { nr: 1, type: 'bude', title: 'Kindertag', mix: [200, 40, 60], kurz: 'Ein fertiges Rad übernehmen, kalkulieren und verbessern.', checks: { zug: [ZG(2)], vor: [] },
+    text: 'Du übernimmst die Bude der Abschlussklasse samt ihrem Rad. Heute ist Kindertag auf dem Schulfest: Es kommen vor allem Familien. Kalkuliere das Rad, wie es ist, oder bau es vorher um.' },
+  { nr: 2, type: 'bude', title: 'Die Auflage', kurz: 'Die Schulleitung verlangt eine Auszahlungsquote von mindestens 60\u00a0%.', mix: [100, 120, 80], minQuote: 0.6, fine: 40, checks: { zug: [ZG(2), ZG(4)], vor: [] },
     text: 'Die Schulleitung hat Beschwerden gehört und verlangt ab heute eine Auszahlungsquote von mindestens 60\u00a0%. Am Abend wird kontrolliert; ein Verstoß kostet 40\u00a0€.' },
-  { type: 'show', title: 'Die Abendshow', n: 60, bearFields: 2, gage: 100, bearCost: 2, bonus: 20,
-    text: 'Du bist für die Abendshow gebucht. Auf der Bühne drehen ausgeloste Gäste je einmal am Rad. Bleibt es auf einem Bärenfeld stehen, gibt es einen Plüschbären. Die Bären musst du vorher bestellen.' },
-  { type: 'bude', title: 'Das Finale', mix: [100, 100, 300],
+  { nr: 3, type: 'bude', title: 'Das Finale', mix: [100, 100, 300], kurz: 'Viele Zocker, hohe Auszahlungen und eine Konkurrenzbude nebenan.', checks: { zug: [ZG(2)], vor: [ZG(3)] },
     rival: { name: 'Krauses Glückseck', design: { e: 3, cats: [{ n: 0, a: 0.5 }, { n: 0, a: 0.5 }, { n: 1, a: 24 }] } },
-    text: 'Letzter Abend, volles Haus, viele Zocker. Nebenan hat Herr Krause seine Bude aufgebaut. Gefällt einer Gruppe beides, gehen 70\u00a0% zum besseren Angebot und 30\u00a0% zum anderen (bei Gleichstand halbe-halbe).' },
+    text: 'Letzter Abend, volles Haus, viele Zocker. Nebenan hat Herr Krause seine Bude aufgebaut. Gefällt einer Gruppe beides, gehen von denen, die zu dir kämen, 70\u00a0% zum besseren Angebot und 30\u00a0% zum anderen (bei Gleichstand halbe-halbe).' },
 ];
+/* Oktoberfest: Binomialverteilung. Alle Kapitel drehen ein Rad mit `hit` Trefferfeldern von 12; gesucht ist je nach Typ
+   show: kleinste Bestellung b (mit Abbruch), zelt: μ, σ und schmalstes Intervall [μ−c; μ+c], live: kleinste Zahl der Drehs n,
+   histo: kleinste Bestellung b (ohne Abbruch, nur Histogramme) und eine Wette auf P(a ≤ X ≤ b). */
+const WIESN = [
+  { nr: 1, type: 'show', title: 'Die Abendshow', kurz: 'Plüschbären bestellen: so wenige wie möglich, so viele wie nötig.', n: 60, hit: 2, level: 0.95, gage: 100, cost: 2, bonus: 20,
+    checks: { zug: [BV(6)], vor: [BV(2), BV(3)] },
+    text: 'Deine Bude hat es aufs Oktoberfest geschafft. Zum Einstand bist du für die Abendshow im Festzelt gebucht: Ausgeloste Gäste drehen auf der Bühne je einmal am Rad. Bleibt es auf einem Bärenfeld stehen, gibt es einen Plüschbären. Die Bären musst du vorher bestellen.' },
+  { nr: 2, type: 'zelt', title: 'Das große Zelt', kurz: 'Lebkuchenherzen zusagen: ein Intervall um den Erwartungswert, so schmal wie möglich.', n: 600, hit: 1, level: 0.95, gage: 100, cost: 1, fine: 60, bonus: 20,
+    checks: { zug: [BV(7), BV(9)], vor: [BV(1)] },
+    text: 'Heute steht dein Rad einen ganzen Tag im großen Festzelt; erfahrungsgemäß wird 600-mal gedreht. Eines der 12 Felder ist der Hauptgewinn, ein großes Lebkuchenherz. Der Lebkuchenbäcker will vorab wissen, wie viele Herzen er backen soll. Du sagst ihm ein Intervall zu, symmetrisch um den Erwartungswert.' },
+  { nr: 3, type: 'live', title: 'Hauptgewinn live', kurz: 'Wie oft muss gedreht werden, damit vor dem Mikrofon ein Hauptgewinn fällt?', hit: 1, level: 0.9, gage: 100, cost: 1.5, bonus: 20, nMax: 120,
+    checks: { zug: [BV(6)], vor: [BV(2)] },
+    text: 'Ein Radiosender überträgt live aus dem Festzelt und will in der Sendung einen Hauptgewinn erleben. Du legst fest, wie oft auf der Bühne gedreht wird. Jeder Dreh kostet dich einen kleinen Lebkuchen als Trostpreis für den Gast.' },
+  { nr: 4, type: 'histo', title: 'Stromausfall', kurz: 'Kein Rechner, nur zwei Histogramme: Bären bestellen und über eine Wette entscheiden.', n: 36, hit: 2, level: 0.9, gage: 100, cost: 2, bonus: 20,
+    wette: { a: 4, b: 8, win: 20, loss: 40 }, checks: { zug: [BV(5), BV(4)], vor: [BV(2)] },
+    text: 'Kurz vor der Show fällt im Zelt der Strom aus und mit ihm dein Binomial-Rechner. Auf der Bühne wird bei Kerzenlicht 36-mal gedreht; zwei der 12 Felder bringen einen Plüschbären. Geblieben sind dir zwei ausgedruckte Histogramme.' },
+];
+/* Stufen des Aufstiegs: je Stufe ein Schauplatz und ihre Kapitel (einzeln oder alle am Stück spielbar) */
+const STUFEN = [
+  { key: 'schulfest', name: 'Schulfest', ort: 'schulfest', alle: 'Budenwoche', alleText: 'Drei Tage, eine Kasse: Kindertag, eine Auflage der Schulleitung und das Finale gegen Krauses Glückseck.', thema: 'Zufallsgrößen', kapitel: SOLO },
+  { key: 'oktoberfest', name: 'Oktoberfest', ort: 'oktoberfest', alle: 'Festwoche', alleText: 'Vier Tage, eine Kasse: Abendshow, großes Zelt, Live-Sendung und ein Abend ohne Strom.', thema: 'Binomialverteilung', kapitel: WIESN },
+];
+STUFEN.forEach(st => st.kapitel.forEach(k => { k.stufe = st.key; })); /* jedes Kapitel kennt seine Stufe (wie bei Velotec) */
 const DUEL = [
-  { type: 'bude', title: 'Familientag', mix: [160, 60, 80], text: 'Zwei Buden, ein Besucherstrom. Gefällt einer Gruppe beides, gehen 70\u00a0% zum besseren Angebot und 30\u00a0% zum anderen (bei Gleichstand halbe-halbe).' },
-  { type: 'bude', title: 'Mathe-Olympiade zu Gast', mix: [60, 180, 60], text: 'Heute sind die Teams der Mathe-Olympiade auf dem Fest. Die rechnen nach.' },
-  { type: 'bude', title: 'Lange Nacht', mix: [80, 60, 220], text: 'Letzter Abend. Die Zocker sind da, und die Kasse muss große Auszahlungen aushalten.' },
+  { type: 'bude', title: 'Familientag', mix: [160, 60, 80], checks: { zug: [ZG(2)], vor: [] }, text: 'Zwei Buden, ein Besucherstrom. Gefällt einer Gruppe beides, gehen von denen, die zu dir kämen, 70\u00a0% zum besseren Angebot und 30\u00a0% zum anderen (bei Gleichstand halbe-halbe).' },
+  { type: 'bude', title: 'Mathe-Olympiade zu Gast', mix: [60, 180, 60], checks: { zug: [ZG(2)], vor: [] }, text: 'Heute sind die Teams der Mathe-Olympiade auf dem Fest. Die rechnen nach.' },
+  { type: 'bude', title: 'Lange Nacht', mix: [80, 60, 220], checks: { zug: [ZG(2)], vor: [] }, text: 'Letzter Abend. Die Zocker sind da, und die Kasse muss große Auszahlungen aushalten.' },
 ];
 
 function fieldsOf(design) {
@@ -129,16 +253,17 @@ function statsOf(design) {
   let s1 = 0, s2 = 0, ok = 0, top = 0;
   for (const x of f) { s1 += x.a; s2 += x.a * x.a; if (x.a > 0 && x.a >= e - EPS) ok++; if (x.a > top) top = x.a; }
   const EA = s1 / FELDER, varX = s2 / FELDER - EA * EA;
-  const chance = ok / FELDER, quote = EA / e, factor = top / e;
-  return { e, fields: f, EA, EX: e - EA, varX, sd: Math.sqrt(Math.max(varX, 0)), chance, quote, factor, top,
-    qual: [chance >= 0.5 - EPS, quote >= 0.75 - EPS, factor >= 8 - EPS], pref: [chance, quote, factor] };
+  const chance = ok / FELDER, quote = EA / e, factor = top / e, pref = [chance, quote, factor];
+  /* zug: Anteil der Gruppe, der überhaupt kommt (0, TEIL oder 1); Familien brauchen zusätzlich ein Feld mit dem doppelten Einsatz */
+  const zug = pref.map((v, g) => g === 0 && factor < 2 - EPS ? 0 : v >= GROUPS[g].stufen[1] - EPS ? 1 : v >= GROUPS[g].stufen[0] - EPS ? TEIL : 0);
+  return { e, fields: f, EA, EX: e - EA, varX, sd: Math.sqrt(Math.max(varX, 0)), chance, quote, factor, top, zug, qual: zug.map(z => z > 0), pref };
 }
 const share = (g, e) => Math.max(0, 1 - e / GROUPS[g].max);
 function alloc(g, me, other) {
   if (!me.qual[g]) return 0;
-  if (!other || !other.qual[g]) return 1;
+  if (!other || !other.qual[g]) return me.zug[g];
   const d = me.pref[g] - other.pref[g];
-  return Math.abs(d) < EPS ? 0.5 : d > 0 ? 0.7 : 0.3;
+  return me.zug[g] * (Math.abs(d) < EPS ? 0.5 : d > 0 ? 0.7 : 0.3);
 }
 /* erwartete Spielzahl und erwarteter Tagesgewinn einer Bude */
 function expectDay(me, other, mix) {
@@ -146,9 +271,29 @@ function expectDay(me, other, mix) {
   for (let g = 0; g < 3; g++) { const k = mix[g] * alloc(g, me, other) * share(g, me.e); by.push(k); n += k; }
   return { n, by, profit: n * me.EX };
 }
-/* bestes Angebot per Durchprobieren (zwei Preisstufen genügen) */
+/* Pleiterisiko und mittlerer Tagesgewinn einschließlich Pleite: Verteilung der Kasse über round(n) Spiele in Schritten von 0,50 €.
+   Ab der Grenze cap (Startkasse plus sechs Hauptgewinne) gilt die Kasse als sicher; gegen Simulation geprüft. */
+function riskOf(s, n, kasse) {
+  const u = x => Math.round(x * 2), plays = Math.round(n), e = u(s.e), top = u(s.top), k0 = u(kasse);
+  if (plays <= 0) return { ruin: 0, profit: 0 };
+  if (top <= e) return { ruin: 0, profit: n * s.EX };
+  const out = new Map(); for (const f of s.fields) out.set(u(f.a), (out.get(u(f.a)) || 0) + 1 / FELDER);
+  const cap = k0 + 6 * top; let dist = new Float64Array(cap + 1), ruin = 0, val = 0; dist[k0] = 1;
+  for (let t = 0; t < plays; t++) {
+    const nx = new Float64Array(cap + 1);
+    for (let k = 0; k <= cap; k++) { const pk = dist[k]; if (!pk) continue;
+      for (const [a, pr] of out) { const w = pk * pr, k2 = k + e - a;
+        if (k2 < 0) ruin += w; else if (k2 >= cap) val += w * ((k2 - k0) / 2 + (plays - t - 1) * s.EX); else nx[k2] += w; } }
+    dist = nx;
+  }
+  for (let k = 0; k <= cap; k++) val += dist[k] * (k - k0) / 2;
+  val -= ruin * kasse;
+  return ruin < 1e-12 ? { ruin: 0, profit: n * s.EX } : { ruin, profit: val * n / plays };
+}
+/* bestes Angebot per Durchprobieren (zwei Preisstufen genügen), bewertet nach dem mittleren Tagesgewinn einschließlich Pleite.
+   Die Pleite kann den Gewinn nur senken: Kandidaten nach Erwartung absteigend prüfen, bis keiner mehr vorbeikommen kann. */
 function bestDesign(mix, opt = {}) {
-  let best = null;
+  const kand = [], kasse = opt.kasse == null ? START_KASSE : opt.kasse;
   for (let e = 0.5; e <= 5.5 + EPS; e += 0.5) {
     for (let c1 = 0; c1 <= 11; c1++) {
       for (let a1 = 0.5; a1 <= e + EPS; a1 += 0.5) {
@@ -157,8 +302,8 @@ function bestDesign(mix, opt = {}) {
             const d = { e, cats: [{ n: c1, a: a1 }, { n: 0, a: 0.5 }, { n: c2, a: a2 }] };
             const s = statsOf(d);
             if (!(opt.minQuote && s.quote < opt.minQuote - EPS)) {
-              const x = expectDay(s, opt.rival || null, mix).profit;
-              if (!best || x > best.profit + 1e-6) best = { design: d, stats: s, profit: x };
+              const x = expectDay(s, opt.rival || null, mix);
+              if (x.profit > 0) kand.push({ design: d, stats: s, exp: x.profit, n: x.n });
             }
             if (c2 === 0) break;
           }
@@ -167,7 +312,32 @@ function bestDesign(mix, opt = {}) {
       }
     }
   }
-  return best;
+  kand.sort((a, b) => b.exp - a.exp);
+  let best = null;
+  for (const k of kand) {
+    if (best && k.exp <= best.profit + 1e-9) break;
+    const r = riskOf(k.stats, k.n, kasse);
+    if (!best || r.profit > best.profit + 1e-6) best = { design: k.design, stats: k.stats, profit: r.profit, ruin: r.ruin, exp: k.exp };
+  }
+  return best || { design: { e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }, stats: statsOf({ e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }), profit: 0, ruin: 0, exp: 0 };
+}
+/* Typische Fehler in der Kalkulation erkennen (Eingaben als Zahl oder null); liefert je Größe einen Schlüssel oder null */
+function fehlerbild(design, a, b) {
+  const s = statsOf(design), nah = (x, y) => Math.abs(x - y) <= 0.0051;
+  const used = design.cats.reduce((t, c) => t + c.n, 0), sum = s.EA * FELDER;
+  let ex = null, sd = null;
+  if (a != null && !nah(a, s.EX)) {
+    if (nah(a, s.EA)) ex = 'auszahlung';
+    else if (nah(a, -s.EX)) ex = 'vorzeichen';
+    else if (used > 0 && used < FELDER && (nah(a, s.e - sum / used) || nah(a, sum / used))) ex = 'nieten';
+    else ex = 'sonst';
+  }
+  if (b != null && !nah(b, s.sd)) {
+    if (nah(b, s.varX)) sd = 'varianz';
+    else if (nah(b, Math.sqrt(s.varX + s.EA * s.EA))) sd = 'quadrat';
+    else sd = 'sonst';
+  }
+  return { ex, sd };
 }
 function shuffle(a, rnd = Math.random) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 /* Tag simulieren: booths = [{stats, kasse}], liefert Besucherliste mit Ergebnissen */
@@ -176,9 +346,9 @@ function simulateDay(mix, booths, rnd = Math.random) {
   const st = booths.map(b => ({ kasse: b.kasse, open: true, games: 0, by: [0, 0, 0], ruinAt: -1 }));
   const visitors = types.map((g, i) => {
     const v = { g, booth: -1, plays: false, field: -1, payout: 0, kasse: 0 };
-    const S = booths.map((b, k) => st[k].open ? b.stats : { qual: [false, false, false], pref: [0, 0, 0] });
+    const S = booths.map((b, k) => st[k].open ? b.stats : { qual: [false, false, false], zug: [0, 0, 0], pref: [0, 0, 0] });
     let pick = -1;
-    if (booths.length === 1) { if (S[0].qual[g]) pick = 0; }
+    if (booths.length === 1) { if (rnd() < alloc(g, S[0], null)) pick = 0; }
     else { const p0 = alloc(g, S[0], S[1]), p1 = alloc(g, S[1], S[0]), r = rnd(); if (r < p0) pick = 0; else if (r < p0 + p1) pick = 1; }
     if (pick < 0) return v;
     v.booth = pick;
@@ -197,17 +367,102 @@ function simulateDay(mix, booths, rnd = Math.random) {
 function binomPmf(n, p) { const out = []; for (let k = 0; k <= n; k++) { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; out.push(c * Math.pow(p, k) * Math.pow(1 - p, n - k)); } return out; }
 function binomCdf(n, p) { const pm = binomPmf(n, p); let s = 0; return pm.map(x => (s += x)); }
 function minOrder(n, p, level) { const F = binomCdf(n, p); return F.findIndex(x => x >= level - EPS); }
-function simulateShow(day, order, rnd = Math.random) {
-  const spins = []; let given = 0, stoppedAt = -1;
-  for (let i = 0; i < day.n; i++) {
-    const hit = rnd() < day.bearFields / FELDER;
-    if (hit && given >= order) { stoppedAt = i; spins.push({ hit, given, fail: true }); break; }
-    if (hit) given++;
-    spins.push({ hit, given });
-  }
-  return { spins, given, stoppedAt, complete: stoppedAt < 0 };
+function intervallP(n, p, a, b) { const pm = binomPmf(n, p); let s = 0; for (let k = Math.max(0, a); k <= Math.min(n, b); k++) s += pm[k]; return s; }
+
+/* Oktoberfest-Kapitel. Eine Wahl w ist je nach Typ { b } (show), { b, wette } (histo), { mu, sd, c } (zelt) oder { n } (live);
+   mu und sd sind die eingetragenen Zahlen (oder null). */
+const pHit = d => d.hit / FELDER;
+const drehsOf = (d, w) => d.type === 'live' ? w.n : d.n;
+function kennzahlen(d) { const p = pHit(d), mu = d.n * d.hit / FELDER; return { p, mu, sd: Math.sqrt(d.n * p * (1 - p)) }; }
+function minDrehs(d) { const q = 1 - pHit(d); let n = 1; while (1 - Math.pow(q, n) < d.level - EPS) n++; return n; }
+function minSpielraum(d) { const { p, mu } = kennzahlen(d); let c = 0; while (intervallP(d.n, p, mu - c, mu + c) < d.level - EPS) c++; return c; }
+const zeltGrenzen = w => ({ a: Math.ceil(w.mu - w.c - EPS), b: Math.floor(w.mu + w.c + EPS) });
+function kalkOk(d, w) { const k = kennzahlen(d); return { mu: w.mu != null && Math.abs(w.mu - k.mu) <= 0.0051, sd: w.sd != null && Math.abs(w.sd - k.sd) <= 0.0051 }; }
+function wetteP(d) { return intervallP(d.n, pHit(d), d.wette.a, d.wette.b); }
+/* Ziel des Kapitels (die eine richtige Wahl, für die es die Prämie gibt) */
+function zielOf(d) {
+  if (d.type === 'live') return { n: minDrehs(d) };
+  if (d.type === 'zelt') { const k = kennzahlen(d); return { mu: k.mu, sd: k.sd, c: minSpielraum(d) }; }
+  const b = minOrder(d.n, pHit(d), d.level);
+  return d.type === 'histo' ? { b, wette: d.wette.win * wetteP(d) > d.wette.loss * (1 - wetteP(d)) } : { b };
 }
-if (typeof module !== 'undefined') module.exports = { SOLO, DUEL, GROUPS, statsOf, expectDay, bestDesign, simulateDay, binomCdf, binomPmf, minOrder, simulateShow, share };
+/* erwarteter Ertrag einer Wahl (ohne Zufall), einschließlich Prämien */
+function wertOf(d, w) {
+  const p = pHit(d), z = zielOf(d);
+  if (d.type === 'live') { const q = Math.pow(1 - p, w.n); return d.gage * (1 - q) + d.gage / 2 * q - d.cost * w.n + (w.n === z.n ? d.bonus : 0); }
+  if (d.type === 'zelt') {
+    const g = zeltGrenzen(w), P = intervallP(d.n, p, g.a, g.b), ok = kalkOk(d, w);
+    return d.gage - d.cost * Math.max(0, g.b - g.a) - d.fine * (1 - P) + (P >= d.level - EPS && g.b - g.a <= 2 * z.c ? d.bonus : 0) + (ok.mu ? BONUS_EX : 0) + (ok.sd ? BONUS_SD : 0);
+  }
+  const F = binomCdf(d.n, p), P = F[Math.min(w.b, d.n)];
+  let v = d.gage * P + d.gage / 2 * (1 - P) - d.cost * w.b + (w.b === z.b ? d.bonus : 0);
+  if (d.type === 'histo' && w.wette) { const Pw = wetteP(d); v += d.wette.win * Pw - d.wette.loss * (1 - Pw); }
+  return v;
+}
+/* alle Wahlmöglichkeiten nach Wert sortiert (fürs Nachrechnen); die erste ist die beste */
+function rangliste(d) {
+  const z = zielOf(d), L = [];
+  if (d.type === 'live') for (let n = 1; n <= d.nMax; n++) L.push({ n });
+  else if (d.type === 'zelt') for (let c = 0; c <= 40; c++) L.push({ mu: z.mu, sd: z.sd, c });
+  else for (let b = 0; b <= d.n; b++) { if (d.type === 'histo') { L.push({ b, wette: true }); L.push({ b, wette: false }); } else L.push({ b }); }
+  return L.map(w => ({ w, wert: wertOf(d, w) })).sort((x, y) => y.wert - x.wert);
+}
+/* Drehs simulieren; bei show bricht die Show ab, wenn ein Bär fehlt, bei histo läuft sie weiter (fehlt zählt mit) */
+function simulateShow(d, w, rnd = Math.random) {
+  const N = drehsOf(d, w), order = d.type === 'show' || d.type === 'histo' ? w.b : Infinity, spins = [];
+  let hits = 0, given = 0, fehlt = 0, stoppedAt = -1;
+  for (let i = 0; i < N; i++) {
+    const hit = rnd() < pHit(d);
+    if (hit) {
+      hits++;
+      if (given >= order) { fehlt++; if (d.type === 'show') { stoppedAt = i; spins.push({ hit, given, hits, fail: true }); break; } spins.push({ hit, given, hits, fehlt: true }); continue; }
+      given++;
+    }
+    spins.push({ hit, given, hits });
+  }
+  return { spins, hits, given, fehlt, stoppedAt, complete: stoppedAt < 0, N };
+}
+/* tatsächlicher Ertrag nach der Simulation, aufgeschlüsselt */
+function abrechnungOf(d, w, res) {
+  const z = zielOf(d), r = { gage: 0, kosten: 0, bonus: 0, strafe: 0, wette: 0, kalk: 0 };
+  if (d.type === 'live') { r.gage = res.hits > 0 ? d.gage : d.gage / 2; r.kosten = d.cost * w.n; r.bonus = w.n === z.n ? d.bonus : 0; }
+  else if (d.type === 'zelt') {
+    const g = zeltGrenzen(w), P = intervallP(d.n, pHit(d), g.a, g.b), ok = kalkOk(d, w);
+    r.gage = d.gage; r.kosten = d.cost * Math.max(0, g.b - g.a); r.strafe = res.hits < g.a || res.hits > g.b ? d.fine : 0;
+    r.bonus = P >= d.level - EPS && g.b - g.a <= 2 * z.c ? d.bonus : 0; r.kalk = (ok.mu ? BONUS_EX : 0) + (ok.sd ? BONUS_SD : 0);
+  } else {
+    r.gage = (d.type === 'show' ? res.complete : res.fehlt === 0) ? d.gage : d.gage / 2; r.kosten = d.cost * w.b; r.bonus = w.b === z.b ? d.bonus : 0;
+    if (d.type === 'histo' && w.wette) r.wette = res.hits >= d.wette.a && res.hits <= d.wette.b ? d.wette.win : -d.wette.loss;
+  }
+  r.delta = r.gage - r.kosten + r.bonus - r.strafe + r.wette + r.kalk;
+  return r;
+}
+if (typeof module !== 'undefined') module.exports = { SOLO, WIESN, STUFEN, DUEL, GROUPS, CHECKS, checkName, statsOf, expectDay, riskOf, bestDesign, fehlerbild, trainingUrl, simulateDay, binomCdf, binomPmf, minOrder, intervallP, kennzahlen, zielOf, wertOf, rangliste, simulateShow, abrechnungOf, share };
+
+/* ================= Schauplätze (nur Aussehen, keine Regeln) =================
+   Ein Schauplatz = Name, Farben, Lichterketten, Kulisse. `farben` wird als CSS-Variablen --<name> gesetzt
+   und von allen Canvas-Zeichnungen gelesen (Farben sechsstellig hex, außer glas, glas2, rand).
+   Ausgearbeitet ist das Schulfest; Oktoberfest und Las Vegas sind Farbproben (?ort=oktoberfest, ?ort=vegas). */
+const SCHAUPLAETZE = {
+  schulfest: { name: 'Schulfest', kulisse: 'schulhof', birnen: ['#ffc94d', '#ff4f79', '#35e0d0', '#fff6e2'],
+    farben: { nacht1: '#080720', nacht2: '#1c0f40', nacht3: '#4d1c58', schatten: '#0b0820',
+      glas: 'rgba(18,14,46,.8)', glas2: 'rgba(44,32,92,.86)', rand: 'rgba(255,214,140,.22)',
+      text: '#fff6e2', body: '#d9d0ec', dim: '#a39ac6', licht: '#ffc94d', akzent: '#ff4f79', kuehl: '#35e0d0',
+      rad0: '#1b1740', rad1: '#1fb8ad', rad2: '#ff7a3d', rad3: '#ffc94d', radt0: '#ffffff', radt1: '#062b28', radt2: '#3a1400', radt3: '#3a2600',
+      mark1: '#ff4f79', mark2: '#fff6e2' } },
+  oktoberfest: { name: 'Oktoberfest', kulisse: 'festzelt', birnen: ['#ffd166', '#ffffff', '#4da3ff'],
+    farben: { nacht1: '#050f26', nacht2: '#0e2850', nacht3: '#34588c', schatten: '#050d1f',
+      glas: 'rgba(8,22,48,.82)', glas2: 'rgba(22,48,94,.88)', rand: 'rgba(190,220,255,.26)',
+      text: '#f4f8ff', body: '#cfdcf2', dim: '#8fa6c9', licht: '#ffd166', akzent: '#f0606a', kuehl: '#7fd6ff',
+      rad0: '#0d2450', rad1: '#4da3ff', rad2: '#f4f8ff', rad3: '#ffd166', radt0: '#ffffff', radt1: '#04162f', radt2: '#04162f', radt3: '#3a2600',
+      mark1: '#4da3ff', mark2: '#ffffff' } },
+  vegas: { name: 'Las Vegas', kulisse: 'skyline', birnen: ['#ffd23f', '#ff2fb3', '#19e6ff'],
+    farben: { nacht1: '#040406', nacht2: '#12061f', nacht3: '#3c0a3e', schatten: '#020203',
+      glas: 'rgba(12,8,18,.84)', glas2: 'rgba(40,16,52,.9)', rand: 'rgba(255,90,210,.32)',
+      text: '#ffffff', body: '#e2d6ee', dim: '#a493b8', licht: '#ffd23f', akzent: '#ff2fb3', kuehl: '#19e6ff',
+      rad0: '#15101d', rad1: '#19e6ff', rad2: '#ff2fb3', rad3: '#ffd23f', radt0: '#ffffff', radt1: '#00252b', radt2: '#2b0020', radt3: '#3a2600',
+      mark1: '#ff2fb3', mark2: '#19e6ff' } },
+};
 
 /* ================= Oberfläche ================= */
 if (typeof document !== 'undefined') (function () {
@@ -219,118 +474,270 @@ if (typeof document !== 'undefined') (function () {
   const pct = x => num(x * 100, 1) + '\u00a0%';
   const tex = (x, d = 2) => num(x, d).replace(',', '{,}');
   const parse = s => { const v = parseFloat(String(s).replace(',', '.').replace(/[^0-9.\-]/g, '')); return isFinite(v) ? v : null; };
-  const CAT = ['#16161d', '#3a3a49', '#77778c', '#ececf2'];
+  const hexa = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
   const CATNAME = ['Niete', 'Preis 1', 'Preis 2', 'Preis 3'];
+  const Q = location.search;
+  const FAST = /fast/.test(Q) ? 300 : 0; /* nur zum Prüfen */
+  const ZUZWEIT = /zuzweit/.test(Q);      /* Team und Duell sind aufbewahrt, aber nur mit diesem Schalter in der Auswahl */
+  const RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let S = null, anim = null;
-  const FAST = /fast/.test(location.search) ? 300 : 0; /* nur zum Prüfen */
+  let ORT = null, F = null, GF = [];            /* Schauplatz, seine Farben, Farben der drei Gruppen */
+  let letzte = '', probe = 0, probeTurn = 0, fxLauf = 0;
+  const gezeigt = {};                            /* zuletzt angezeigte Kasse je Bude, für das Zählen */
 
-  const newDesign = () => ({ e: 1, cats: [{ n: 3, a: 1 }, { n: 0, a: 2 }, { n: 1, a: 5 }] });
-  function start(mode, names) {
-    S = { mode, days: mode === 'duel' ? DUEL : SOLO, day: 0, cur: 0, phase: '',
+  function setzeSchauplatz(key) {
+    ORT = SCHAUPLAETZE[key] || SCHAUPLAETZE.schulfest; F = { gain: '#5fe39a', loss: '#ff6b7d', ...ORT.farben }; GF = [F.licht, F.kuehl, F.akzent];
+    for (const k in ORT.farben) document.documentElement.style.setProperty('--' + k, F[k]);
+  }
+  const ORT_Q = (Q.match(/ort=(\w+)/) || [])[1];  /* Farbprobe: überschreibt den Schauplatz der Stufe */
+  setzeSchauplatz(ORT_Q || 'schulfest');
+
+  const newDesign = () => ({ e: 1, cats: [{ n: 4, a: 1 }, { n: 2, a: 2 }, { n: 0, a: 5 }] }); /* übernommenes Rad: Familien spielen, E(X) = 0,33 € */
+  /* stufe: Index in STUFEN; nur: Index eines Kapitels dieser Stufe, das einzeln gespielt wird (sonst alle am Stück). Das Duell spielt am Schulfest. */
+  function start(mode, names, stufe = 0, nur = null) {
+    const kap = STUFEN[stufe].kapitel;
+    S = { mode, stufe, einzeln: nur != null, days: mode === 'duel' ? DUEL : nur != null ? [kap[nur]] : kap, day: 0, cur: 0, phase: '',
       players: names.map(n => ({ name: n, kasse: START_KASSE, design: newDesign(), calc: { ex: '', sd: '' }, total: 0, best: 0 })) };
+    for (const k in gezeigt) delete gezeigt[k];
+    wechsleOrt(ORT_Q || STUFEN[stufe].ort);
     beginDay();
   }
+  const BINOM = ['show', 'zelt', 'live', 'histo'];
   function beginDay() {
-    const d = S.days[S.day]; S.cur = 0;
+    const d = S.days[S.day]; S.cur = 0; S.wdh = null;
     S.players.forEach(p => { p.calc = { ex: '', sd: '' }; if (p.kasse < 10) { p.kasse = 10; p.loan = true; } else p.loan = false; });
-    if (d.type === 'show') { S.order = 10; S.phase = 'showplan'; }
+    if (BINOM.includes(d.type)) { S.w = { b: 10, wette: null, c: 5, n: 10, mu: '', sd: '' }; S.phase = 'showplan'; }
     else S.phase = S.mode === 'duel' ? 'handover' : 'design';
     render();
   }
 
+  /* ---------- Kulisse: Himmel, Sterne, Silhouette, Lichterketten (rein schmückend) ---------- */
+  const kul = document.getElementById('kulisse'), kx = kul.getContext('2d');
+  let KW = 0, KH = 0, kLetzt = 0;
+  const zufall = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  function fenster(c, x, y, w, h, sx, sy, seed, farben) {
+    let k = 0;
+    for (let yy = y; yy < y + h - sy * .5; yy += sy) for (let xx = x; xx < x + w - sx * .5; xx += sx) {
+      const z = zufall(seed + ++k);
+      if (z > .45) { c.fillStyle = hexa(farben[k % farben.length], .2 + z * .6); c.fillRect(xx, yy, sx * .55, sy * .5); }
+    }
+  }
+  const KULISSEN = {
+    schulhof(c, W, H) {
+      const x0 = W * .05, w = Math.min(560, W * .42);
+      c.fillStyle = F.schatten; c.fillRect(x0, H - 150, w, 150); c.fillRect(x0 + w * .36, H - 200, w * .28, 60);
+      fenster(c, x0 + 18, H - 132, w - 30, 112, 34, 34, 7, [F.licht]);
+      fenster(c, x0 + w * .36 + 14, H - 188, w * .28 - 20, 34, 30, 30, 90, [F.licht]);
+      c.fillStyle = F.schatten;
+      [[.56, 1], [.65, 1.35], [.9, 1.15], [.98, .9]].forEach(([u, s]) => {
+        const x = W * u; c.fillRect(x - 4 * s, H - 70 * s, 8 * s, 70 * s);
+        [[0, -98, 44], [-30, -72, 34], [30, -74, 36]].forEach(([dx, dy, r]) => { c.beginPath(); c.arc(x + dx * s, H + dy * s, r * s, 0, 7); c.fill(); });
+      });
+      const bx = W * .78; c.fillRect(bx, H - 124, 5, 124); c.fillRect(bx - 36, H - 142, 42, 30);
+      c.strokeStyle = F.akzent; c.lineWidth = 2; c.beginPath(); c.ellipse(bx - 30, H - 108, 12, 3, 0, 0, 7); c.stroke();
+    },
+    festzelt(c, W, H, t) {
+      [[.05, 440, 160], [.42, 300, 120]].forEach(([u, w, h]) => {
+        const x = W * u; c.fillStyle = F.schatten; c.beginPath(); c.moveTo(x, H); c.lineTo(x, H - h * .5); c.lineTo(x + w * .5, H - h); c.lineTo(x + w, H - h * .5); c.lineTo(x + w, H); c.fill();
+        fenster(c, x + 16, H - h * .4, w - 24, h * .3, 42, 40, u * 100, [F.licht]);
+      });
+      const mx = W * .83, my = H - 175, R = 145;
+      c.strokeStyle = F.schatten; c.lineWidth = 6; c.beginPath(); c.arc(mx, my, R, 0, 7); c.moveTo(mx - 64, H); c.lineTo(mx, my); c.lineTo(mx + 64, H); c.stroke();
+      c.lineWidth = 2;
+      for (let k = 0; k < 12; k++) {
+        const a = t * .1 + k * Math.PI / 6, x = mx + R * Math.cos(a), y = my + R * Math.sin(a);
+        c.beginPath(); c.moveTo(mx, my); c.lineTo(x, y); c.stroke();
+        c.fillStyle = ORT.birnen[k % ORT.birnen.length]; c.beginPath(); c.arc(x, y + 8, 5, 0, 7); c.fill();
+      }
+    },
+    skyline(c, W, H, t) {
+      [[.28, 0], [.72, 2]].forEach(([u, ph]) => {
+        const a = -Math.PI / 2 + Math.sin(t * .4 + ph) * .5, x = W * u, L = H * 1.2;
+        const g = c.createLinearGradient(x, H, x + Math.cos(a) * L, H + Math.sin(a) * L); g.addColorStop(0, hexa(F.kuehl, .26)); g.addColorStop(1, hexa(F.kuehl, 0));
+        c.fillStyle = g; c.beginPath(); c.moveTo(x, H); c.lineTo(x + Math.cos(a - .06) * L, H + Math.sin(a - .06) * L); c.lineTo(x + Math.cos(a + .06) * L, H + Math.sin(a + .06) * L); c.fill();
+      });
+      for (let x = 0, k = 0; x < W; k++) {
+        const w = 50 + zufall(k) * 80, h = 90 + zufall(k + 40) * 190;
+        c.fillStyle = F.schatten; c.fillRect(x, H - h, w - 4, h);
+        c.strokeStyle = hexa([F.akzent, F.kuehl, F.licht][k % 3], .85); c.lineWidth = 2; c.beginPath(); c.moveTo(x, H - h); c.lineTo(x + w - 4, H - h); c.stroke();
+        fenster(c, x + 8, H - h + 12, w - 16, h - 16, 14, 18, k * 31, [F.licht, F.kuehl, F.akzent]);
+        x += w;
+      }
+    },
+  };
+  function maleKulisse(t) {
+    const g = kx.createLinearGradient(0, 0, 0, KH); g.addColorStop(0, F.nacht1); g.addColorStop(.62, F.nacht2); g.addColorStop(1, F.nacht3);
+    kx.fillStyle = g; kx.fillRect(0, 0, KW, KH);
+    kx.fillStyle = '#fff';
+    for (let i = 0; i < 110; i++) { kx.globalAlpha = .2 + .6 * (.5 + .5 * Math.sin(t * (.5 + zufall(i + 900)) + i)); kx.fillRect(zufall(i) * KW, 30 + zufall(i + 500) * KH * .7, 1.6, 1.6); }
+    kx.globalAlpha = 1;
+    KULISSEN[ORT.kulisse](kx, KW, KH, t);
+    [[0, 12, 14, 0], [14, -2, 20, 1.7]].forEach(([y0, y1, sag, ph], k) => {
+      const n = Math.max(8, Math.round(KW / 46)), P = u => [u * KW, y0 + (y1 - y0) * u + sag * 4 * u * (1 - u)];
+      kx.strokeStyle = 'rgba(255,255,255,.22)'; kx.lineWidth = 1; kx.beginPath();
+      for (let j = 0; j <= 40; j++) { const [x, y] = P(j / 40); if (j) kx.lineTo(x, y); else kx.moveTo(x, y); }
+      kx.stroke();
+      for (let j = 0; j <= n; j++) {
+        const [x, y] = P((j + k * .5) / n), col = ORT.birnen[(j + k) % ORT.birnen.length], hell = .6 + .4 * Math.sin(t * 2.2 + j * 1.9 + ph);
+        kx.fillStyle = hexa(col, .16 * hell); kx.beginPath(); kx.arc(x, y + 4, 11, 0, 7); kx.fill();
+        kx.fillStyle = hexa(col, .45 + .55 * hell); kx.beginPath(); kx.arc(x, y + 4, 3, 0, 7); kx.fill();
+      }
+    });
+  }
+  function passeKulisse() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; kx.setTransform(r, 0, 0, r, 0, 0); maleKulisse(performance.now() / 1000); }
+  function kulisseLauf(now) { if (now - kLetzt > 45) { kLetzt = now; maleKulisse(now / 1000); } requestAnimationFrame(kulisseLauf); }
+  function wechsleOrt(key) { if (ORT === SCHAUPLAETZE[key]) return; setzeSchauplatz(key); maleKulisse(performance.now() / 1000); }
+  addEventListener('resize', passeKulisse); passeKulisse();
+  if (!RUHIG) requestAnimationFrame(kulisseLauf);
+
   /* ---------- Bausteine ---------- */
   function glyph(g, size = 14) {
-    const s = size, h = s / 2;
-    const shape = g === 0 ? `<circle cx="${h}" cy="${h}" r="${h - 1}" fill="#d7d7da"/>`
-      : g === 1 ? `<rect x="1.5" y="1.5" width="${s - 3}" height="${s - 3}" fill="none" stroke="#d7d7da" stroke-width="2"/>`
-      : `<path d="M${h} 0L${s} ${h}L${h} ${s}L0 ${h}Z" fill="#8d8d9c"/>`;
+    const s = size, h = s / 2, f = ['var(--licht)', 'var(--kuehl)', 'var(--akzent)'][g];
+    const shape = g === 0 ? `<circle cx="${h}" cy="${h}" r="${h - 1}" fill="${f}"/>`
+      : g === 1 ? `<rect x="1.5" y="1.5" width="${s - 3}" height="${s - 3}" fill="${f}"/>`
+      : `<path d="M${h} 0L${s} ${h}L${h} ${s}L0 ${h}Z" fill="${f}"/>`;
     return `<svg class="glyph" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${shape}</svg>`;
   }
-  function wheelSvg(fields, size = 300, id = '', label = f => (f.a ? num(f.a).replace(',00', '') : '')) {
-    let w = '';
+  function wheelSvg(fields, size = 300, id = '', label = f => (f.a ? num(f.a).replace(',00', '') : ''), cls = '') {
+    let w = '', birnen = '';
+    const p = (a, r) => `${(150 + r * Math.cos(a)).toFixed(2)} ${(150 + r * Math.sin(a)).toFixed(2)}`;
     fields.forEach((f, i) => {
       const a0 = (i * 30 - 90) * Math.PI / 180, a1 = ((i + 1) * 30 - 90) * Math.PI / 180, am = (a0 + a1) / 2;
-      const p = (a, r) => `${(150 + r * Math.cos(a)).toFixed(2)} ${(150 + r * Math.sin(a)).toFixed(2)}`;
-      w += `<path data-f="${i}" d="M150 150L${p(a0, 140)}A140 140 0 0 1 ${p(a1, 140)}Z" fill="${CAT[f.cat]}" stroke="#0f0f14" stroke-width="2"/>`;
+      w += `<path data-f="${i}" d="M150 150L${p(a0, 133)}A133 133 0 0 1 ${p(a1, 133)}Z" fill="var(--rad${f.cat})" stroke="rgba(0,0,0,.55)" stroke-width="2"/>`;
       const t = label(f);
-      if (t) w += `<text x="${(150 + 104 * Math.cos(am)).toFixed(1)}" y="${(150 + 104 * Math.sin(am) + 5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="600" fill="${f.cat === 3 ? '#111' : '#e4e4e8'}">${t}</text>`;
+      if (t) w += `<text x="${(150 + 100 * Math.cos(am)).toFixed(1)}" y="${(150 + 100 * Math.sin(am) + 5.5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="800" fill="var(--radt${f.cat})">${t}</text>`;
     });
-    return `<svg class="wheel" ${id ? `id="${id}"` : ''} width="${size}" height="${size}" viewBox="0 0 300 300"><g class="rot">${w}<circle cx="150" cy="150" r="20" fill="#0f0f14" stroke="#5a5a6e"/></g><path d="M150 22L141 2h18Z" fill="#fff"/></svg>`;
+    for (let k = 0; k < 24; k++) birnen += `<circle class="b${k % 2 + 1}" cx="${(150 + 141 * Math.cos(k * Math.PI / 12)).toFixed(1)}" cy="${(150 + 141 * Math.sin(k * Math.PI / 12)).toFixed(1)}" r="3.3"/>`;
+    return `<svg class="wheel ${cls}" ${id ? `id="${id}"` : ''} width="${size}" height="${size}" viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="149" fill="rgba(0,0,0,.72)" stroke="var(--licht)" stroke-opacity=".55" stroke-width="1.5"/>
+      <g class="rot">${w}<circle cx="150" cy="150" r="22" fill="var(--licht)" stroke="rgba(0,0,0,.5)" stroke-width="2"/><circle cx="150" cy="150" r="7" fill="rgba(0,0,0,.6)"/></g>
+      <circle cx="150" cy="150" r="133" fill="url(#glanz)" pointer-events="none"/>
+      <g>${birnen}</g>
+      <path class="zeiger" d="M150 36L137 3h26Z" fill="var(--akzent)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   }
-  function spinTo(id, field, turn) {
+  function spinTo(id, field, turn, dauer = .28) {
     const g = document.querySelector(`#${id} g.rot`); if (!g) return;
+    g.style.transitionDuration = dauer + 's';
+    g.style.transitionTimingFunction = dauer > 1 ? 'cubic-bezier(.12,.6,.08,1)' : '';
     g.style.transform = `rotate(${turn * 360 - (field * 30 + 15)}deg)`;
   }
+  function markiere(id, field) {
+    const w = document.getElementById(id); if (!w) return;
+    w.querySelectorAll('path.hit').forEach(x => x.classList.remove('hit'));
+    if (field >= 0) w.querySelector(`path[data-f="${field}"]`).classList.add('hit');
+    const z = w.querySelector('.zeiger'); if (z.animate && !RUHIG) z.animate([{ transform: 'rotate(-13deg)' }, { transform: 'rotate(0deg)' }], { duration: 170, easing: 'ease-out' });
+  }
+  /* Zahl von `von` nach `bis` zählen lassen */
+  function zaehle(el, von, bis, fmt, ms = 900) {
+    if (FAST || RUHIG) { el.textContent = fmt(bis); return; }
+    const t0 = performance.now();
+    (function f(now) { const a = Math.min(1, (now - t0) / ms); el.textContent = fmt(von + (bis - von) * (1 - Math.pow(1 - a, 3))); if (a < 1 && el.isConnected) requestAnimationFrame(f); })(t0);
+  }
   const stepper = (act, text) => `<span class="step"><button data-act="${act}" data-d="-1" aria-label="weniger">−</button><span>${text}</span><button data-act="${act}" data-d="1" aria-label="mehr">+</button></span>`;
+  const checkText = id => `${checkName(id)}: ${CHECKS[id]}`;  /* wie bei Velotec: Name und Kurztext */
+  const marke = () => `<span class="brand">Die Bude</span><span class="ort">${ORT.name}</span>`;
   function topbar(extra = '') {
     const d = S.days[S.day];
-    const k = S.phase === 'design' ? `<span class="kasse">Kasse ${esc(S.players[S.cur].name)}: <b>${eur(S.players[S.cur].kasse)}</b></span>`
-      : S.players.map(p => `<span class="kasse">${S.mode === 'duel' ? esc(p.name) + ': ' : 'Kasse: '}<b>${eur(p.kasse)}</b></span>`).join('');
-    return `<div class="top"><span class="brand">Die Bude</span><span class="day">Tag ${S.day + 1} von ${S.days.length} · ${d.title}</span><span class="sp"></span>${extra}${k}<button class="quit" data-act="quit" title="Beenden">✕</button></div>`;
+    const anzeige = (i, lab) => `<span class="kasse">${lab}<b data-kasse="${i}" data-v="${S.players[i].kasse}">${eur(S.players[i].kasse)}</b></span>`;
+    const k = S.phase === 'design' ? anzeige(S.cur, 'Kasse ' + esc(S.players[S.cur].name))
+      : S.players.map((p, i) => anzeige(i, S.mode === 'duel' ? esc(p.name) : 'Kasse')).join('');
+    const tage = S.days.map((_, i) => `<i class="${i < S.day ? 'vorbei' : i === S.day ? 'heute' : ''}"></i>`).join('');
+    return `<div class="top">${marke()}${S.einzeln ? `<span class="day">Kapitel ${d.nr} · <b>${d.title}</b></span>` : `<span class="tage">${tage}</span><span class="day">Tag ${S.day + 1} von ${S.days.length} · <b>${d.title}</b></span>`}<span class="sp"></span>${extra}${k}<button class="quit" data-act="quit" title="Beenden">✕</button></div>`;
   }
+  const tempo = an => `<span class="row" style="gap:6px"><span class="dim small">Tempo</span>${[1, 4, 16].map(x => `<button class="btn ghost ${x === an ? 'on' : ''}" data-act="speed" data-v="${x}" style="padding:5px 11px;font:700 13px/1.2 system-ui;letter-spacing:0">${x}×</button>`).join('')}</span>`;
   function mixPanel(d) {
     const total = d.mix.reduce((a, b) => a + b, 0);
     return `<div class="panel"><h3>Marktforschung · ${total} Besucher</h3>
-      ${GROUPS.map((g, i) => `<div class="group">${glyph(i)}<div><b>${g.name}</b> ${g.rule}<br><span class="dim small">Davon spielt der Anteil $1-\\frac{e}{${g.max}}$ ($e$: Einsatz in €).</span></div><div class="big" style="font-size:20px">${d.mix[i]}</div></div>`).join('')}
+      ${GROUPS.map((g, i) => `<div class="group">${glyph(i)}<div><b>${g.name}</b> ${g.rule}<br><span class="dim small">Bei einem Einsatz von $e$\u00a0€ spielt von denen, die kommen, der Anteil $1-\\frac{e}{${g.max}}$.</span></div><div class="zahl" style="color:${GF[i]}">${d.mix[i]}</div></div>`).join('')}
     </div>`;
   }
 
   /* ---------- Bildschirme ---------- */
   function render() {
     if (anim) { cancelAnimationFrame(anim.raf); anim = null; }
+    probe++; fxLauf++;
+    const key = S ? S.phase + '/' + S.day + '/' + S.cur : 'home', neu = key !== letzte; letzte = key;
+    app.classList.toggle('neu', neu);
     const R = { home, handover, design, sim, report, showplan, showsim, showreport, final };
     (S ? R[S.phase] : home)();
+    app.querySelectorAll('[data-kasse]').forEach(el => {
+      const i = el.dataset.kasse, v = +el.dataset.v;
+      if (gezeigt[i] != null && Math.abs(gezeigt[i] - v) > .004) zaehle(el, gezeigt[i], v, eur);
+      gezeigt[i] = v;
+    });
+    if (neu) app.querySelectorAll('[data-zaehl]').forEach(el => zaehle(el, 0, +el.dataset.zaehl, el.dataset.fmt === 'eur' ? eur : sgn, 1100));
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([app]).catch(() => {});
   }
   function home() {
-    app.innerHTML = `<div class="hero"><h1>Die Bude</h1>
-      <p>Schulfest. Du betreibst die Glücksrad-Bude und bestimmst Einsatz, Felder und Auszahlungen. Dann kommen die Besucher. Wer nur rät, zahlt drauf. Wer rechnet, verdient.</p>
+    const deko = fieldsOf({ e: 1, cats: [{ n: 4, a: 1 }, { n: 2, a: 2 }, { n: 1, a: 5 }] });
+    app.innerHTML = `<div class="buehne"><div class="hero"><a class="zurueck" href="../?spiel=bude">← Planspiele</a><span class="ort">Planspiel · Stochastik</span><br><div class="schild"><h1>Die Bude</h1></div>
+      <p>Du betreibst eine Glücksrad-Bude: erst auf dem Schulfest, dann auf dem Oktoberfest. Du bestimmst Einsatz, Felder, Auszahlungen und Bestellungen. Wer nur rät, zahlt drauf. Wer rechnet, verdient.</p>
       <p class="dim">Die Bude rechnet nichts für dich aus: Erwartungswert, Standardabweichung und Binomialverteilung sind deine Spielzüge. Leg dir Taschenrechner und Zettel bereit.</p></div>
-      <div class="modes">
-        <button class="mode" data-act="solo"><div class="tag">Allein · 4 Tage</div><h2>Budenwoche</h2><p>Vier Tage, vier Lagen: Kindertag, eine Auflage der Schulleitung, die Abendshow mit Plüschbären und das Finale gegen Krauses Glückseck.</p></button>
+      <div class="deko">${wheelSvg(deko, 340, '', undefined, 'idle')}</div></div>
+      ${STUFEN.map((st, s) => `<div class="row" style="margin:22px 0 10px;align-items:baseline;gap:14px"><h3>Stufe ${s + 1} · ${st.name}</h3><span class="dim">${st.thema}</span></div>
+      <div class="modes" style="grid-template-columns:repeat(4,1fr)">
+        ${st.kapitel.map((d, i) => `<button class="mode" data-act="kap" data-s="${s}" data-v="${i}" style="display:flex;flex-direction:column;justify-content:flex-start"><div class="tag">Kapitel ${d.nr}</div><h2 style="font-size:22px">${d.title}</h2><p>${d.kurz}</p>
+          <p class="dim small" style="margin-top:auto;padding-top:10px"><b>Gerechnet wird:</b> ${d.checks.zug.map(checkText).join('; ')}${d.checks.vor.length ? '<br><b>Vorausgesetzt:</b> ' + d.checks.vor.map(checkText).join('; ') : ''}</p></button>`).join('')}
+      </div>`).join('')}
+      ${ZUZWEIT ? `<h3 style="margin:22px 0 10px">Zu zweit</h3><div class="modes" style="grid-template-columns:repeat(2,1fr)">
         <button class="mode" data-act="team"><div class="tag">Zu zweit · gemeinsam</div><h2>Eine Bude, zwei Köpfe</h2><p>Dieselbe Budenwoche als Team an einem Rechner: Einer entwirft das Rad, der andere rechnet nach. Vor dem Öffnen müsst ihr euch einig sein.</p></button>
         <button class="mode" data-act="duel"><div class="tag">Zu zweit · gegeneinander · 3 Tage</div><h2>Budenduell</h2><p>Zwei Buden nebeneinander, ein Besucherstrom. Ihr entwerft verdeckt nacheinander, dann öffnen beide zugleich. Das bessere Angebot zieht die Leute.</p></button>
-      </div>
+      </div>` : ''}
       <div id="names" class="panel" style="margin-top:18px;display:none"><div class="row"><span>Namen der beiden Buden:</span>
         <input type="text" id="n1" value="Bude A" maxlength="14" style="width:150px"><input type="text" id="n2" value="Bude B" maxlength="14" style="width:150px">
         <button class="btn" data-act="duelgo">Duell starten</button></div></div>`;
   }
   function handover() {
     const p = S.players[S.cur], o = S.players[1 - S.cur];
-    app.innerHTML = topbar() + `<div class="handover panel"><h2>${esc(p.name)} ist dran</h2>
+    app.innerHTML = topbar() + `<div class="handover panel"><h2 style="color:${[F.licht, F.kuehl][S.cur]}">${esc(p.name)} ist dran</h2>
       <p style="margin-top:10px">${esc(o.name)} schaut jetzt weg. Das Angebot bleibt geheim, bis beide Buden öffnen.</p>
-      <button class="btn" data-act="go-design">Ich bin ${esc(p.name)}</button></div>`;
+      <button class="btn" data-act="go-design" style="margin-top:8px">Ich bin ${esc(p.name)}</button></div>`;
   }
   function design() {
     const d = S.days[S.day], p = S.players[S.cur], ds = p.design, f = fieldsOf(ds);
-    const used = ds.cats.reduce((a, c) => a + c.n, 0);
+    const used = ds.cats.reduce((a, c) => a + c.n, 0), wdh = S.wdh && S.wdh.day === S.day ? S.wdh : null;
+    probeTurn = 0;
     const rivalBox = d.rival ? (() => { const r = d.rival.design, hi = r.cats[2];
       return `<div class="panel"><h3>Nebenan: ${d.rival.name}</h3><p style="margin-top:8px">Einsatz ${eur(r.e)}, ${hi.n} von 12 Feldern mit ${eur(hi.a)}, sonst Nieten.</p><p class="dim small">Rechne aus, welche Gruppen bei Krause spielen und ob du sie ihm abnehmen willst.</p></div>`; })() : '';
     app.innerHTML = topbar() + `<div class="grid3">
       <div class="stack">
         <div class="panel"><h2>${d.title}</h2><p style="margin-top:8px">${d.text}</p>
           ${p.loan ? '<p class="note small">Deine Kasse war fast leer. Die SV hat sie auf 10,00\u00a0€ aufgefüllt.</p>' : ''}
-          <p class="note small">Kannst du eine Auszahlung nicht aus der Kasse bezahlen, schließt deine Bude für den Rest des Tages und die Kasse ist leer.</p></div>
+          ${wdh ? `<p class="note small">Wiederholung: Die Abrechnung hat dir die Rechnung für dein altes Rad gezeigt. Bau deshalb ein Rad mit einem anderen Erwartungswert und kalkuliere es neu.${wdh.stop ? ' <b class="loss">Dieses Rad hat denselben Erwartungswert wie das alte.</b>' : ''}</p>` : ''}
+          <p class="note small" style="margin-bottom:0">Kannst du eine Auszahlung nicht aus der Kasse bezahlen, schließt deine Bude für den Rest des Tages und die Kasse ist leer.</p></div>
         ${mixPanel(d)}${rivalBox}
       </div>
       <div class="panel wheelwrap">
         <h3>Dein Glücksrad · 12 gleich große Felder</h3>
-        ${wheelSvg(f)}
+        ${wheelSvg(f, 300, 'wd')}
         <div class="row"><span>Einsatz $e$</span>${stepper('e', eur(ds.e))}</div>
-        <p class="dim small center">Jeder Spieler zahlt den Einsatz, dreht einmal und bekommt die Auszahlung $A$ des Feldes.</p>
+        <p class="dim small center" style="margin:0">Jeder Spieler zahlt den Einsatz, dreht einmal und bekommt die Auszahlung $A$ des Feldes.</p>
+        <button class="btn ghost" data-act="probe">Probedrehen</button>
+        <div id="probe" class="small center dim">Ein Dreh, ein Wert von $X$. Zählt nicht.</div>
       </div>
       <div class="stack">
         <div class="panel"><h3>Felder und Auszahlungen</h3>
           <table style="margin-top:6px"><tr><th>Feld</th><th>Anzahl</th><th>Auszahlung</th></tr>
-          ${[2, 1, 0].map(c => `<tr><td class="lab"><span class="sw" style="background:${CAT[c + 1]}"></span>${CATNAME[c + 1]}</td><td>${stepper('n' + c, ds.cats[c].n)}</td><td>${stepper('a' + c, eur(ds.cats[c].a))}</td></tr>`).join('')}
-          <tr><td><span class="sw" style="background:${CAT[0]}"></span>Niete</td><td style="padding-left:46px">${FELDER - used}</td><td style="padding-left:46px">0,00\u00a0€</td></tr></table></div>
+          ${[2, 1, 0].map(c => `<tr><td class="lab"><span class="sw" style="background:var(--rad${c + 1})"></span>${CATNAME[c + 1]}</td><td>${stepper('n' + c, ds.cats[c].n)}</td><td>${stepper('a' + c, eur(ds.cats[c].a))}</td></tr>`).join('')}
+          <tr><td><span class="sw" style="background:var(--rad0)"></span>Niete</td><td style="padding-left:48px">${FELDER - used}</td><td style="padding-left:48px">0,00\u00a0€</td></tr></table></div>
         <div class="panel"><h3>Kalkulation</h3>
           <p class="small" style="margin-top:8px">$X$ ist dein Gewinn je Spiel in €, also $X=e-A$. Die Sparkasse zahlt eine Prämie für saubere Kalkulation, und nur dann siehst du beim Öffnen die Prognose für deine Kasse.</p>
-          <table><tr><td>Erwartungswert $E(X)$</td><td><input type="text" id="cex" value="${esc(p.calc.ex)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n dim">+${BONUS_EX}\u00a0€</td></tr>
-          <tr><td>Standardabweichung $\\sigma(X)$<br><span class="dim small">freiwillig</span></td><td><input type="text" id="csd" value="${esc(p.calc.sd)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n dim">+${BONUS_SD}\u00a0€</td></tr></table>
+          <table><tr><td>Erwartungswert $E(X)$</td><td class="feld"><input type="text" id="cex" value="${esc(p.calc.ex)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n gain">+${BONUS_EX}\u00a0€</td></tr>
+          <tr><td>Standardabweichung $\\sigma(X)$<br><span class="dim small">freiwillig</span></td><td class="feld"><input type="text" id="csd" value="${esc(p.calc.sd)}" placeholder="0,00" inputmode="decimal"> €</td><td class="n gain">+${BONUS_SD}\u00a0€</td></tr></table>
           <p class="dim small">Auf Cent gerundet. Ein Versuch.</p>
           <div class="row"><span class="sp"></span><button class="btn" data-act="open">${S.mode === 'duel' && S.cur === 0 ? 'Angebot festlegen' : 'Bude öffnen'}</button></div></div>
       </div></div>`;
+  }
+  /* Probedrehen im Entwurf: ein Dreh mit Auslauf, zeigt A und X. Ändert nichts am Spielstand. */
+  function probedrehen() {
+    const ds = S.players[S.cur].design, f = fieldsOf(ds), k = Math.floor(Math.random() * FELDER), my = ++probe, out = document.getElementById('probe');
+    const dauer = FAST || RUHIG ? 0 : 3.2, x = ds.e - f[k].a;
+    probeTurn += 4; markiere('wd', -1); spinTo('wd', k, probeTurn, dauer); out.textContent = '\u00a0';
+    setTimeout(() => {
+      if (my !== probe) return;
+      markiere('wd', k);
+      out.innerHTML = `Auszahlung ${eur(f[k].a)} · Gewinn der Bude <b class="${x >= 0 ? 'gain' : 'loss'}">${sgn(x)}</b>`;
+    }, dauer * 1000 + 80);
   }
 
   /* ---------- Simulation Budentag ---------- */
@@ -340,19 +747,59 @@ if (typeof document !== 'undefined') (function () {
     if (d.rival) booths.push({ name: d.rival.name, stats: statsOf(d.rival.design), kasse: 200, rival: true });
     const res = simulateDay(d.mix, booths);
     S.result = { booths, res, N };
-    app.innerHTML = topbar(`<span class="row" style="gap:6px"><span class="dim small">Tempo</span>${[1, 4, 16].map(x => `<button class="btn ghost ${x === 4 ? 'on' : ''}" data-act="speed" data-v="${x}" style="padding:4px 10px">${x}×</button>`).join('')}</span>`) + `
-      <div class="stack"><canvas id="scene" height="250"></canvas>
+    const duel = S.mode === 'duel';
+    app.innerHTML = topbar(tempo(4)) + `
+      <div class="stack"><canvas id="scene"></canvas>
       <div class="grid2">
-        <div class="panel"><div class="row" style="justify-content:space-around">${booths.filter(b => !b.rival).map((b, i) => `<div class="wheelwrap"><h3>${esc(b.name)}</h3>${wheelSvg(b.stats.fields, 190, 'w' + i)}<div class="big" id="k${i}">${eur(b.kasse)}</div><div class="dim small" id="g${i}">0 Spiele</div></div>`).join('')}</div></div>
-        <div class="panel"><div class="row"><h3>Kasse im Tagesverlauf</h3><span class="sp"></span><span class="dim small" id="legend"></span></div><canvas id="chart" height="250" style="margin-top:10px"></canvas>
+        <div class="panel"><div class="row" style="justify-content:space-around">${booths.filter(b => !b.rival).map((b, i) => `<div class="wheelwrap"><h3 ${duel ? `style="color:${[F.licht, F.kuehl][i]}"` : ''}>${esc(b.name)}</h3>${wheelSvg(b.stats.fields, duel ? 190 : 220, 'w' + i)}<div class="led" id="k${i}">${eur(b.kasse)}</div><div class="dim small" id="g${i}">0 Spiele</div></div>`).join('')}</div></div>
+        <div class="panel"><div class="row"><h3>Kasse im Tagesverlauf</h3><span class="sp"></span><span class="dim small" id="legend"></span></div><canvas id="chart" style="height:${duel ? 250 : 280}px;margin-top:10px"></canvas>
           <div class="row" style="margin-top:12px"><span class="dim small">${GROUPS.map((g, i) => glyph(i, 11) + ' ' + g.name).join(' &nbsp; ')}</span><span class="sp"></span><button class="btn" data-act="to-report">Zur Abrechnung</button></div></div>
       </div></div>`;
     runSim(d, booths, res, N);
   }
+  /* Bude auf dem Festplatz; das kleine Rad zeigt die echten Felder */
+  const BUDE_GROSS = 1.4;
+  function maleBude(c, x0, y0, b, zu, spiele, uhr, winkel, blitz) {
+    const x = 0, by = -16;                       /* gezeichnet um den Fußpunkt der Bude, dann vergrößert */
+    c.save(); c.translate(x0, y0 + 16); c.scale(BUDE_GROSS, BUDE_GROSS);
+    if (!zu) {
+      c.save(); c.translate(x, by + 36); c.scale(1, .4);
+      const g = c.createRadialGradient(0, 0, 4, 0, 0, 170); g.addColorStop(0, hexa(F.licht, .3)); g.addColorStop(1, hexa(F.licht, 0));
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 170, 0, 7); c.fill(); c.restore();
+    }
+    c.fillStyle = zu ? '#0a0912' : F.schatten; c.fillRect(x - 70, by - 50, 140, 66);
+    if (!zu) { const g = c.createLinearGradient(0, by - 50, 0, by + 8); g.addColorStop(0, hexa(F.licht, .42)); g.addColorStop(1, hexa(F.licht, .06)); c.fillStyle = g; c.fillRect(x - 66, by - 50, 132, 56); }
+    const r = 20, cy = by - 22;
+    b.stats.fields.forEach((f, k) => {
+      const a0 = winkel + (k * 30 - 90) * Math.PI / 180;
+      c.beginPath(); c.moveTo(x, cy); c.arc(x, cy, r, a0, a0 + Math.PI / 6); c.closePath(); c.fillStyle = zu ? (k % 2 ? '#1d1b28' : '#252332') : F['rad' + f.cat]; c.fill();
+    });
+    c.strokeStyle = zu ? '#3a384a' : F.licht; c.lineWidth = 1.6; c.beginPath(); c.arc(x, cy, r, 0, 7); c.stroke();
+    c.fillStyle = zu ? '#4a485a' : F.akzent; c.beginPath(); c.moveTo(x, cy - r + 5); c.lineTo(x - 4.5, cy - r - 4); c.lineTo(x + 4.5, cy - r - 4); c.fill();
+    c.fillStyle = zu ? '#16141f' : hexa(F.mark1, .9); c.fillRect(x - 75, by + 6, 150, 10);
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x - 75, by + 12, 150, 4);
+    for (let k = 0; k < 7; k++) {
+      c.fillStyle = zu ? (k % 2 ? '#2b2939' : '#211f2d') : k % 2 ? F.mark2 : F.mark1;
+      const x0 = x - 77 + k * 22; c.fillRect(x0, by - 66, 22, 13); c.beginPath(); c.arc(x0 + 11, by - 53, 11, 0, Math.PI); c.fill();
+    }
+    for (let k = 0; k < 8; k++) {
+      const an = !zu && (Math.floor(uhr * 3) + k) % 2 === 0, bx = x - 77 + k * 22;
+      if (an) { c.fillStyle = hexa(F.licht, .22); c.beginPath(); c.arc(bx, by - 68, 7, 0, 7); c.fill(); }
+      c.fillStyle = zu ? '#35334a' : hexa(F.licht, an ? 1 : .35); c.beginPath(); c.arc(bx, by - 68, 2.6, 0, 7); c.fill();
+    }
+    c.textAlign = 'center';
+    c.font = '700 15px Bahnschrift, "Arial Narrow", system-ui'; c.fillStyle = zu ? F.dim : F.text;
+    if (!zu) { c.shadowColor = F.licht; c.shadowBlur = 10; }
+    c.fillText(b.name.toUpperCase(), x, by - 94); c.shadowBlur = 0;
+    c.font = '12px system-ui'; c.fillStyle = zu ? F.loss : F.dim;
+    c.fillText(zu ? 'Kasse leer · geschlossen' : `Einsatz ${eur(b.stats.e)} · ${spiele} Spiele`, x, by - 78);
+    if (blitz >= 0 && blitz < .9) { c.strokeStyle = hexa(F.licht, 1 - blitz / .9); c.lineWidth = 3; c.beginPath(); c.arc(x, cy, r + 6 + blitz * 90, 0, 7); c.stroke(); }
+    c.restore();
+  }
   function runSim(d, booths, res, N) {
     const sc = document.getElementById('scene'), ch = document.getElementById('chart');
     const fit = c => { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; };
-    const cx = fit(sc), W = sc.clientWidth, H = sc.clientHeight, lane = H - 42, by = 96;
+    const cx = fit(sc), W = sc.clientWidth, H = sc.clientHeight, lane = H - 40, by = 164, radY = by + 16 - 38 * BUDE_GROSS;
     const bx = booths.map((b, i) => W * (booths.length === 1 ? 0.5 : i === 0 ? 0.33 : 0.67));
     const v = W / 7, gap = 30 / N;
     const vis = res.visitors.map((r, i) => ({ r, i, s: i * gap, dy: (Math.random() - .5) * 26, dx: (Math.random() - .5) * 26, done: false }));
@@ -360,22 +807,20 @@ if (typeof document !== 'undefined') (function () {
       const pp = e.n / N, mu = pp * b.stats.EX; return { mu, va: pp * (b.stats.varX + b.stats.EX * b.stats.EX) - mu * mu }; });
     const okCalc = booths.map(b => b.player && calcOk(b.player).ex);
     const series = booths.map(b => [[0, b.kasse]]), games = booths.map(() => 0), turn = booths.map(() => 0), closed = booths.map(() => false);
-    const floats = [];
-    const lg = document.getElementById('legend');
-    lg.textContent = (S.mode === 'duel' ? `weiß: ${booths[0].name} · grau: ${booths[1].name} · ` : '') + (okCalc.some(Boolean) ? (S.mode === 'duel' ? 'gestrichelt: Erwartung bei richtiger Kalkulation' : 'gestrichelt: Erwartung · grau: Prognose μ ± 2σ') : 'Keine Prognose: Kalkulation fehlt oder stimmt nicht.');
+    const farbe = booths.map((b, i) => [F.licht, F.kuehl][i] || F.dim);
+    const floats = [], teil = [], winkel = booths.map(() => 0), ziel = booths.map(() => 0), blitz = booths.map(() => -9), flash = booths.map(() => 0);
+    const lg = document.getElementById('legend'), duel = S.mode === 'duel';
+    lg.innerHTML = (duel ? booths.map((b, i) => `<i class="lg" style="border-color:${farbe[i]}"></i>${esc(b.name)}`).join(' &nbsp; ') + ' &nbsp; ' : '')
+      + (okCalc.some(Boolean) ? (duel ? '<i class="lg strich"></i>Erwartung bei richtiger Kalkulation' : '<i class="lg strich"></i>Erwartung &nbsp; <i class="lg band"></i>Prognose μ ± 2σ') : 'Keine Prognose: Kalkulation fehlt oder stimmt nicht.');
     anim = { speed: FAST || 4, t: 0, last: performance.now(), raf: 0 };
     const total = (N - 1) * gap + 7 + 2;
     function frame(now) {
-      const dt = Math.min(0.05, (now - anim.last) / 1000); anim.last = now; anim.t += dt * anim.speed; const t = anim.t;
+      const dt = Math.min(0.05, (now - anim.last) / 1000); anim.last = now; anim.t = Math.min(total, anim.t + dt * anim.speed); const t = anim.t;
       cx.clearRect(0, 0, W, H);
-      cx.strokeStyle = 'rgba(255,255,255,.07)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(0, lane + 24); cx.lineTo(W, lane + 24); cx.moveTo(0, lane - 24); cx.lineTo(W, lane - 24); cx.stroke();
-      booths.forEach((b, i) => {
-        const x = bx[i];
-        cx.fillStyle = closed[i] ? '#15151c' : '#22222d'; cx.fillRect(x - 70, by - 46, 140, 62);
-        for (let k = 0; k < 7; k++) { cx.fillStyle = closed[i] ? '#2a2a35' : k % 2 ? '#ececf2' : '#77778c'; cx.fillRect(x - 77 + k * 22, by - 62, 22, 16); }
-        cx.fillStyle = '#e4e4e8'; cx.font = '600 13px system-ui'; cx.textAlign = 'center'; cx.fillText(b.name, x, by - 72);
-        cx.fillStyle = '#8d8d9c'; cx.font = '12px system-ui'; cx.fillText(closed[i] ? 'geschlossen' : `Einsatz ${eur(b.stats.e)} · ${games[i]} Spiele`, x, by - 18);
-      });
+      const gb = cx.createLinearGradient(0, by - 14, 0, H); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(.3, 'rgba(0,0,0,.42)'); gb.addColorStop(1, 'rgba(0,0,0,.66)');
+      cx.fillStyle = gb; cx.fillRect(0, by - 14, W, H - by + 14);
+      cx.strokeStyle = hexa(F.licht, .2); cx.lineWidth = 1; cx.setLineDash([2, 10]); cx.beginPath(); cx.moveTo(0, lane + 27); cx.lineTo(W, lane + 27); cx.moveTo(0, lane - 27); cx.lineTo(W, lane - 27); cx.stroke(); cx.setLineDash([]);
+      booths.forEach((b, i) => { winkel[i] += (ziel[i] - winkel[i]) * Math.min(1, dt * anim.speed * 6); maleBude(cx, bx[i], by, b, closed[i], games[i], now / 1000, winkel[i], t - blitz[i]); });
       for (const p of vis) {
         const tau = t - p.s; if (tau < 0) break;
         const r = p.r; let x, y = lane + p.dy;
@@ -387,52 +832,83 @@ if (typeof document !== 'undefined') (function () {
           else if (tau < tA + 1.3) { x = xb; y = by + 26 + (lane + p.dy - by - 26) * ((tau - tA - .9) / .4); }
           else x = xb + (tau - tA - 1.3) * v;
           if (!p.done && tau >= tA + .5) {
-            p.done = true; const i = r.booth, gain = booths[i].stats.e - r.payout;
+            p.done = true; const i = r.booth, e = booths[i].stats.e, gain = e - r.payout;
             games[i]++; series[i].push([p.i + 1, r.kasse]);
             if (r.ruin) closed[i] = true;
-            floats.push({ x: xb, y: by + 8, t0: t, txt: r.ruin ? 'Kasse leer!' : sgn(gain), col: gain >= 0 && !r.ruin ? '#5fd08a' : '#f07a7a' });
-            if (!booths[i].rival) { turn[i]++; spinTo('w' + i, r.field, turn[i]); document.getElementById('k' + i).textContent = eur(r.kasse); document.getElementById('g' + i).textContent = games[i] + ' Spiele' + (r.ruin ? ' · geschlossen' : ''); }
+            const gross = !r.ruin && r.payout >= 4 * e;
+            floats.push({ x: bx[i] + (gain >= 0 && !r.ruin ? 1 : -1) * (76 * BUDE_GROSS + 40 + games[i] % 3 * 58), y: radY + 30, t0: t, gross: gross || r.ruin, txt: r.ruin ? 'Kasse leer!' : sgn(gain), col: gain >= 0 && !r.ruin ? F.gain : F.loss });
+            teil.push({ x0: xb, y0: by + 20, x1: bx[i], y1: by, t0: t, col: F.licht });
+            if (r.payout > 0 && !r.ruin) { const n = Math.min(6, Math.ceil(r.payout / e)), col = F['rad' + booths[i].stats.fields[r.field].cat];
+              for (let k = 0; k < n; k++) teil.push({ x0: bx[i], y0: radY, x1: xb + (k - (n - 1) / 2) * 5, y1: by + 20, t0: t + .15 + k * .04, col }); }
+            if (gross) blitz[i] = t;
+            turn[i]++; ziel[i] = (turn[i] * 360 - (r.field * 30 + 15)) * Math.PI / 180;
+            if (!booths[i].rival) {
+              const schnell = anim.speed > 4, kEl = document.getElementById('k' + i);
+              spinTo('w' + i, r.field, turn[i], schnell ? .08 : .28); if (!schnell) markiere('w' + i, r.field);
+              kEl.textContent = eur(r.kasse);
+              document.getElementById('g' + i).textContent = games[i] + ' Spiele' + (r.ruin ? ' · geschlossen' : ` · im Mittel ${sgn((r.kasse - booths[i].kasse) / games[i])} je Spiel`);
+              if (!FAST && kEl.animate && now - flash[i] > 90) { flash[i] = now; const col = gain >= 0 && !r.ruin ? F.gain : F.loss;
+                kEl.animate([{ boxShadow: `0 0 24px 2px ${col}`, borderColor: col }, { boxShadow: '0 0 0 0 rgba(0,0,0,0)' }], { duration: 340 }); }
+            }
           }
         } else x = tau * v;
         if (x > W + 10) continue;
-        const g = r.g; cx.fillStyle = g === 2 ? '#8d8d9c' : '#d7d7da'; cx.strokeStyle = '#d7d7da'; cx.lineWidth = 1.6;
-        if (g === 0) { cx.beginPath(); cx.arc(x, y, 4.5, 0, 7); cx.fill(); }
-        else if (g === 1) cx.strokeRect(x - 4, y - 4, 8, 8);
-        else { cx.beginPath(); cx.moveTo(x, y - 6); cx.lineTo(x + 6, y); cx.lineTo(x, y + 6); cx.lineTo(x - 6, y); cx.closePath(); cx.fill(); }
+        const g = r.g, col = GF[g]; y += Math.sin(tau * 10 + p.i) * 1.1;
+        cx.fillStyle = hexa(col, .7); cx.beginPath(); if (cx.roundRect) cx.roundRect(x - 4.5, y - 1, 9, 11, 3.5); else cx.rect(x - 4.5, y - 1, 9, 11); cx.fill();
+        cx.fillStyle = col;
+        if (g === 0) { cx.beginPath(); cx.arc(x, y - 6, 4.2, 0, 7); cx.fill(); }
+        else if (g === 1) cx.fillRect(x - 3.8, y - 9.8, 7.6, 7.6);
+        else { cx.beginPath(); cx.moveTo(x, y - 11.5); cx.lineTo(x + 5.2, y - 6); cx.lineTo(x, y - .5); cx.lineTo(x - 5.2, y - 6); cx.closePath(); cx.fill(); }
       }
-      cx.font = '600 13px system-ui'; cx.textAlign = 'center';
-      for (const f of floats) { const a = (t - f.t0) / 1.4; if (a > 1) continue; cx.globalAlpha = 1 - a; cx.fillStyle = f.col; cx.fillText(f.txt, f.x, f.y - a * 26); cx.globalAlpha = 1; }
+      for (const q of teil) { const a = (t - q.t0) / .35; if (a < 0 || a > 1) continue;
+        cx.fillStyle = q.col; cx.beginPath(); cx.arc(q.x0 + (q.x1 - q.x0) * a, q.y0 + (q.y1 - q.y0) * a - Math.sin(a * Math.PI) * 16, 2.7, 0, 7); cx.fill(); }
+      if (teil.length > 500) teil.splice(0, 250);
+      cx.textAlign = 'center';
+      for (const f of floats) { const a = (t - f.t0) / 1.4; if (a > 1) continue; cx.font = f.gross ? '800 19px system-ui' : '700 13px system-ui';
+        cx.globalAlpha = 1 - a; cx.fillStyle = f.col; cx.shadowColor = f.col; cx.shadowBlur = f.gross ? 14 : 0; cx.fillText(f.txt, f.x, f.y - a * 44); cx.globalAlpha = 1; cx.shadowBlur = 0; }
+      if (floats.length > 500) floats.splice(0, 250);
       const shown = Math.min(N, Math.floor(t / gap));
-      drawChart(ch, { N, series: series.map((s, i) => ({ pts: s, rival: booths[i].rival, dash: i === 1 })).filter(s => !s.rival),
-        bands: booths.map((b, i) => okCalc[i] ? { k0: b.kasse, mu: exp[i].mu, va: exp[i].va, band: S.mode !== 'duel' } : null).filter((x, i) => !booths[i].rival), xNow: shown, xlabel: 'Besucher' });
-      if (t < total) anim.raf = requestAnimationFrame(frame);
+      drawChart(ch, { N, series: series.map((s, i) => ({ pts: s, rival: booths[i].rival, col: duel ? farbe[i] : F.text })).filter(s => !s.rival),
+        bands: booths.map((b, i) => okCalc[i] ? { k0: b.kasse, mu: exp[i].mu, va: exp[i].va, band: !duel, col: duel ? farbe[i] : F.licht } : null).filter((x, i) => !booths[i].rival), xNow: shown, xlabel: 'Besucher' });
+      anim.raf = requestAnimationFrame(frame);
     }
     anim.raf = requestAnimationFrame(frame);
   }
+  /* Verlauf als Treppenlinie, dazu Erwartungsgerade und Band μ ± 2σ (o.bands), waagerechte Marken (o.hlines: [{ v, label }]) */
   function drawChart(c, o) {
     const r = devicePixelRatio || 1; if (c.width !== c.clientWidth * r) { c.width = c.clientWidth * r; c.height = c.clientHeight * r; }
-    const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); const W = c.clientWidth, H = c.clientHeight, L = 50, R = 12, T = 12, B = 26;
+    const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); const W = c.clientWidth, H = c.clientHeight, L = 54, R = 14, T = 14, B = 28;
     let lo = 0, hi = 10;
     o.series.forEach(s => s.pts.forEach(p => { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }));
     (o.bands || []).forEach(b => { if (!b) return; const m = b.k0 + o.N * b.mu, w = b.band ? 2 * Math.sqrt(o.N * b.va) : 0; hi = Math.max(hi, m + w, b.k0); lo = Math.min(lo, m - w); });
-    if (o.hline != null) hi = Math.max(hi, o.hline + 1);
+    (o.hlines || []).forEach(h => { hi = Math.max(hi, h.v + 1); });
     const pad = (hi - lo) * .06; hi += pad; if (lo < 0) lo -= pad;
     const X = v => L + (W - L - R) * v / o.N, Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
-    x.clearRect(0, 0, W, H); x.font = '11px system-ui'; x.fillStyle = '#8d8d9c'; x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1;
+    x.clearRect(0, 0, W, H); x.font = '11px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1;
     const stepY = niceStep((hi - lo) / 4);
     x.textAlign = 'right';
     for (let v = Math.ceil(lo / stepY) * stepY; v <= hi; v += stepY) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - R, Y(v)); x.stroke(); x.fillText(num(v, 0) + (o.unit ?? ' €'), L - 6, Y(v) + 4); }
-    x.textAlign = 'center'; x.fillText('0', L, H - 8); x.fillText(o.N + ' ' + o.xlabel, W - R - 30, H - 8);
+    x.textAlign = 'center'; x.fillText('0', L, H - 9); x.fillText(o.N + ' ' + o.xlabel, W - R - 32, H - 9);
     (o.bands || []).forEach(b => { if (!b) return;
-      if (b.band) { x.fillStyle = 'rgba(255,255,255,.07)'; x.beginPath();
-        for (let i = 0; i <= o.N; i += o.N / 60) x.lineTo(X(i), Y(b.k0 + i * b.mu + 2 * Math.sqrt(i * b.va)));
-        for (let i = o.N; i >= 0; i -= o.N / 60) x.lineTo(X(i), Y(b.k0 + i * b.mu - 2 * Math.sqrt(Math.max(i, 0) * b.va)));
-        x.closePath(); x.fill(); }
-      x.strokeStyle = 'rgba(255,255,255,.35)'; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(X(0), Y(b.k0)); x.lineTo(X(o.N), Y(b.k0 + o.N * b.mu)); x.stroke(); x.setLineDash([]); });
-    if (o.hline != null) { x.strokeStyle = '#f07a7a'; x.setLineDash([2, 3]); x.beginPath(); x.moveTo(L, Y(o.hline)); x.lineTo(W - R, Y(o.hline)); x.stroke(); x.setLineDash([]); x.fillStyle = '#f07a7a'; x.textAlign = 'left'; x.fillText(o.hlabel, L + 6, Y(o.hline) - 5); }
-    o.series.forEach(s => { x.strokeStyle = s.dash ? '#8d8d9c' : '#ffffff'; x.lineWidth = 2; x.beginPath(); let py = null;
-      s.pts.forEach((p, i) => { if (i === 0) x.moveTo(X(p[0]), Y(p[1])); else { x.lineTo(X(p[0]), Y(py)); x.lineTo(X(p[0]), Y(p[1])); } py = p[1]; });
-      if (py != null && o.xNow != null) x.lineTo(X(Math.max(o.xNow, s.pts[s.pts.length - 1][0])), Y(py)); x.stroke(); });
+      const col = b.col || F.licht, ob = i => b.k0 + i * b.mu + 2 * Math.sqrt(Math.max(i, 0) * b.va), un = i => b.k0 + i * b.mu - 2 * Math.sqrt(Math.max(i, 0) * b.va);
+      if (b.band) {
+        x.fillStyle = hexa(F.kuehl, .15); x.beginPath();
+        for (let k = 0; k <= 60; k++) x.lineTo(X(o.N * k / 60), Y(ob(o.N * k / 60)));
+        for (let k = 60; k >= 0; k--) x.lineTo(X(o.N * k / 60), Y(un(o.N * k / 60)));
+        x.closePath(); x.fill();
+        x.strokeStyle = hexa(F.kuehl, .6); x.lineWidth = 1;
+        [ob, un].forEach(fn => { x.beginPath(); for (let k = 0; k <= 60; k++) x.lineTo(X(o.N * k / 60), Y(fn(o.N * k / 60))); x.stroke(); });
+        x.fillStyle = F.kuehl; x.textAlign = 'right'; x.fillText('μ + 2σ', X(o.N) - 5, Y(ob(o.N)) + 13); x.fillText('μ − 2σ', X(o.N) - 5, Y(un(o.N)) - 6);
+        x.fillStyle = col; x.textAlign = 'center'; x.fillText('Erwartung', X(o.N * .6), Y(b.k0 + o.N * .6 * b.mu) - 6);
+      }
+      x.strokeStyle = hexa(col, .85); x.lineWidth = 1.5; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(X(0), Y(b.k0)); x.lineTo(X(o.N), Y(b.k0 + o.N * b.mu)); x.stroke(); x.setLineDash([]); });
+    (o.hlines || []).forEach(h => { x.strokeStyle = F.akzent; x.lineWidth = 1.5; x.setLineDash([2, 4]); x.beginPath(); x.moveTo(L, Y(h.v)); x.lineTo(W - R, Y(h.v)); x.stroke(); x.setLineDash([]); x.fillStyle = F.akzent; x.textAlign = 'left'; x.fillText(h.label, L + 6, Y(h.v) - 6); });
+    o.series.forEach(s => { const col = s.col || F.text; x.strokeStyle = col; x.lineWidth = 2.2; x.shadowColor = col; x.shadowBlur = 9; x.beginPath(); let py = null, px = 0;
+      s.pts.forEach((p, i) => { if (i === 0) x.moveTo(X(p[0]), Y(p[1])); else { x.lineTo(X(p[0]), Y(py)); x.lineTo(X(p[0]), Y(p[1])); } py = p[1]; px = p[0]; });
+      if (py != null && o.xNow != null) { px = Math.max(o.xNow, px); x.lineTo(X(px), Y(py)); }
+      x.stroke();
+      if (py != null) { x.fillStyle = hexa(col, .25); x.beginPath(); x.arc(X(px), Y(py), 8, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(X(px), Y(py), 3.2, 0, 7); x.fill(); }
+      x.shadowBlur = 0; });
   }
   function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1e-6)))); const m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
   function calcOk(p) { const s = statsOf(p.design), a = parse(p.calc.ex), b = parse(p.calc.sd); return { ex: a != null && Math.abs(a - s.EX) <= 0.0051, sd: b != null && Math.abs(b - s.sd) <= 0.0051 }; }
@@ -446,154 +922,330 @@ if (typeof document !== 'undefined') (function () {
       const ex = expectDay(s, other, d.mix);
       const gain = end.kasse - p.kasse, fine = d.minQuote && s.quote < d.minQuote - EPS ? d.fine : 0;
       const bonus = (ok.ex ? BONUS_EX : 0) + (ok.sd ? BONUS_SD : 0);
-      const best = bestDesign(d.mix, { minQuote: d.minQuote, rival: S.mode === 'duel' ? null : other });
-      const row = { s, end, ok, ex, gain, fine, bonus, best, before: p.kasse, delta: gain + bonus - fine };
-      p.kasse = Math.round((p.kasse + row.delta) * 100) / 100; p.total += row.delta; p.best += best.profit + BONUS_EX + BONUS_SD;
+      const best = bestDesign(d.mix, { minQuote: d.minQuote, rival: S.mode === 'duel' ? null : other, kasse: p.kasse });
+      const risk = riskOf(s, ex.n, p.kasse), bestAdd = best.profit + BONUS_EX + BONUS_SD;
+      const row = { s, end, ok, ex, risk, gain, fine, bonus, best, bestAdd, before: p.kasse, delta: gain + bonus - fine };
+      p.kasse = Math.round((p.kasse + row.delta) * 100) / 100; p.total += row.delta; p.best += bestAdd;
       return row;
     });
   }
   const merged = ds => { const m = new Map(); ds.cats.forEach(c => { if (c.n > 0) m.set(c.a, (m.get(c.a) || 0) + c.n); }); return [...m].sort((x, y) => x[0] - y[0]).map(([a, n]) => ({ n, a })); };
   const describe = ds => `Einsatz ${eur(ds.e)}, ` + (merged(ds).map(c => `${c.n}\u00a0Feld${c.n > 1 ? 'er' : ''} mit ${eur(c.a)}`).join(', ') || 'nur Nieten') + ', sonst Nieten';
-  function reportCard(p, r, d) {
+  const FEHLER = {
+    auszahlung: 'Du hast $E(A)$ eingetragen, die mittlere Auszahlung. Gesucht war dein Gewinn je Spiel: $E(X)=e-E(A)$.',
+    vorzeichen: 'Der Betrag stimmt, das Vorzeichen nicht: $X$ ist der Gewinn der Bude, also $e-A$ und nicht $A-e$.',
+    nieten: 'Du hast nur durch die Zahl der Preisfelder geteilt. Auch Nieten sind Felder: Jedes der 12 Felder hat die Wahrscheinlichkeit $\\frac{1}{12}$.',
+    varianz: 'Bei $\\sigma(X)$ hast du die Varianz eingetragen. Die Standardabweichung ist die Wurzel daraus.',
+    quadrat: 'Bei $\\sigma(X)$ fehlt der Abzug von $E(A)^2$ unter der Wurzel.',
+  };
+  const lernLink = id => `<a class="btn ghost" href="${trainingUrl(id)}" target="_blank" rel="noopener">Training: ${CHECKS[id]}</a>`;
+  /* Anschluss an die Hauptinhalte: Fehlerbild benennen, ins Training des Spielzug-Checks führen, Tag einmal wiederholen lassen */
+  function lernHinweis(p, r, d) {
+    const a = parse(p.calc.ex), fb = fehlerbild(p.design, a, parse(p.calc.sd)), zug = d.checks.zug, teile = [];
+    if (a == null) teile.push('Du hast $E(X)$ nicht kalkuliert. Ohne Kalkulation gibt es weder Prämie noch Prognose.');
+    else if (fb.ex) teile.push(FEHLER[fb.ex] || 'Dein $E(X)$ stimmt nicht. Vergleiche deine Rechnung Schritt für Schritt mit der Formel oben.');
+    if (fb.sd) teile.push(FEHLER[fb.sd] || 'Dein $\\sigma(X)$ stimmt nicht. Vergleiche deine Rechnung mit der Formel oben.');
+    const links = [];
+    if (teile.length) links.push(lernLink(zug[0]));
+    if (r.fine && zug[1]) { teile.push('Die Auflage hast du verfehlt. Eine Auszahlung so zu wählen, dass die Quote genau passt, heißt: einen fehlenden Wert bei gegebenem Erwartungswert bestimmen.'); links.push(lernLink(zug[1])); }
+    if (!teile.length) return '';
+    const redo = S.mode !== 'duel' && !r.ok.ex && !(S.wdh && S.wdh.day === S.day);
+    return `<div class="note small">${teile.join('<br>')}
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${links.join('')}${redo ? '<button class="btn ghost" data-act="redo">Tag wiederholen</button>' : ''}</div>
+      ${redo ? '<p class="dim" style="margin:6px 0 0">Wiederholen geht einmal: mit einem anderen Rad und neuer Kalkulation. Das Ergebnis von eben verfällt dann.</p>' : ''}</div>`;
+  }
+  function reportCard(p, r, d, i) {
     const s = r.s, cats = merged(p.design);
     const sum = cats.map(c => `${c.n}\\cdot ${tex(c.a)}`).join('+') || '0';
     const sum2 = cats.map(c => `${c.n}\\cdot ${tex(c.a)}^2`).join('+') || '0';
     const pill = (ok, given) => given ? `<span class="pill ${ok ? 'ok' : 'no'}">${ok ? 'richtig' : 'falsch'}</span>` : '<span class="pill">nicht kalkuliert</span>';
-    return `<div class="panel stack"><div class="row"><h2>${esc(p.name)}</h2><span class="sp"></span><span class="big ${r.delta >= 0 ? 'gain' : 'loss'}">${sgn(r.delta)}</span></div>
+    return `<div class="panel stack"><div class="row"><h2 ${S.mode === 'duel' ? `style="color:${[F.licht, F.kuehl][i]}"` : ''}>${esc(p.name)}</h2><span class="sp"></span><span class="big ${r.delta >= 0 ? 'gain' : 'loss'}" data-zaehl="${r.delta}">${sgn(r.delta)}</span></div>
       <p class="dim small" style="margin-top:2px">${describe(p.design)}</p>
-      <table><tr><th>Gruppe</th><th>Bedingung</th><th class="n">erwartet</th><th class="n">gespielt</th></tr>
-      ${GROUPS.map((g, i) => `<tr><td>${glyph(i, 11)} ${g.name}</td><td>${s.qual[i] ? '<span class="gain">erfüllt</span>' : '<span class="dim">nicht erfüllt</span>'} <span class="dim small">(${i === 0 ? `${Math.round(s.chance * 12)} von 12 Feldern` : i === 1 ? 'Quote ' + pct(s.quote) : num(s.factor, 1) + '-fach'})</span></td><td class="n">${num(r.ex.by[i], 1)}</td><td class="n">${r.end.by[i]}</td></tr>`).join('')}</table>
+      <table><tr><th>Gruppe</th><th>Dein Rad</th><th class="n">erwartet</th><th class="n">gespielt</th></tr>
+      ${GROUPS.map((g, i) => `<tr><td>${glyph(i, 11)} ${g.name}</td><td>${s.zug[i] === 1 ? '<span class="gain">alle kommen</span>' : s.zug[i] > 0 ? `<span class="gain">${pct(TEIL).replace(',0', '')} kommen</span>` : '<span class="dim">kommen nicht</span>'} <span class="dim small">(${i === 0 ? `${Math.round(s.chance * 12)} von 12 Feldern${s.factor < 2 - EPS ? ', kein Feld mit doppeltem Einsatz' : ''}` : i === 1 ? 'Quote ' + pct(s.quote) : num(s.factor, 1) + '-fach'})</span></td><td class="n">${num(r.ex.by[i], 1)}</td><td class="n">${r.end.by[i]}</td></tr>`).join('')}</table>
       <div class="formula small">$E(A)=\\dfrac{${sum}}{12}=${tex(s.EA, 4)}$<br>$E(X)=e-E(A)=${tex(s.e)}-${tex(s.EA, 4)}=${tex(s.EX, 4)}$ &nbsp; ${pill(r.ok.ex, parse(p.calc.ex) != null)}<br>
         $\\sigma(X)=\\sqrt{\\dfrac{${sum2}}{12}-${tex(s.EA, 4)}^2}=${tex(s.sd, 4)}$ &nbsp; ${pill(r.ok.sd, parse(p.calc.sd) != null)}</div>
+      ${lernHinweis(p, r, d)}
       <table>
         <tr><td>Erwarteter Tagesgewinn: ${num(r.ex.n, 1)} Spiele · ${num(s.EX, 4)}\u00a0€</td><td class="n">${sgn(r.ex.profit)}</td></tr>
+        ${r.risk.ruin >= 0.0005 ? `<tr><td>Pleiterisiko mit ${eur(r.before)} in der Kasse: ${pct(r.risk.ruin)}; im Mittel bleiben deshalb</td><td class="n">${sgn(r.risk.profit)}</td></tr>` : ''}
         <tr><td>Tatsächlich: ${r.end.games} Spiele${r.end.ruinAt >= 0 ? ' · <span class="loss">Kasse leer, Bude geschlossen</span>' : ''}</td><td class="n">${sgn(r.gain)}</td></tr>
         <tr><td>Sparkassen-Prämie für die Kalkulation</td><td class="n">${sgn(r.bonus)}</td></tr>
         ${d.minQuote ? `<tr><td>Kontrolle der Auflage (Quote ${pct(s.quote)}, verlangt ${pct(d.minQuote)})</td><td class="n">${r.fine ? '<span class="loss">' + sgn(-r.fine) + '</span>' : 'bestanden'}</td></tr>` : ''}
-        <tr><td><b style="color:var(--text)">Kasse</b> ${eur(r.before)} → </td><td class="n"><b style="color:var(--text)">${eur(p.kasse)}</b></td></tr></table>
-      ${S.mode !== 'duel' ? `<p class="note small">Das beste Angebot für heute hätte im Mittel ${sgn(r.best.profit)} gebracht: ${describe(r.best.design)}. Dein Angebot erreicht im Mittel ${r.best.profit > 0 ? pct(Math.max(0, r.ex.profit) / r.best.profit) : '–'} davon.</p>` : ''}
+        <tr class="summe"><td>Kasse ${eur(r.before)} → </td><td class="n">${eur(p.kasse)}</td></tr></table>
+      ${S.mode !== 'duel' ? `<p class="note small">Das beste Angebot für heute hätte mit deiner Kasse im Mittel ${sgn(r.best.profit)} gebracht${r.best.ruin >= 0.0005 ? ` (Pleiterisiko ${pct(r.best.ruin)} eingerechnet)` : ''}: ${describe(r.best.design)}. Dein Angebot erreicht im Mittel ${r.best.profit > 0 ? pct(Math.max(0, r.risk.profit) / r.best.profit) : '–'} davon.</p>` : ''}
     </div>`;
   }
   function report() {
     const d = S.days[S.day], rows = S.result.rows, last = S.day === S.days.length - 1;
     const rivalNote = d.rival ? (() => { const i = S.players.length, b = S.result.booths[i], e = S.result.res.end[i]; return `<p class="dim small">${b.name}: ${e.games} Spiele (${e.by.map((n, g) => GROUPS[g].name + ' ' + n).join(', ')}).</p>`; })() : '';
-    app.innerHTML = topbar() + `<div class="${rows.length > 1 ? 'grid2' : ''}" style="${rows.length > 1 ? '' : 'max-width:820px;margin:0 auto'}">${S.players.map((p, i) => reportCard(p, rows[i], d)).join('')}</div>
-      <div class="row" style="max-width:${rows.length > 1 ? 'none' : '820px'};margin:16px auto 0">${rivalNote}<span class="sp"></span><button class="btn" data-act="next">${last ? 'Zum Endstand' : 'Nächster Tag'}</button></div>`;
+    app.innerHTML = topbar() + `<div class="${rows.length > 1 ? 'grid2' : ''}" style="${rows.length > 1 ? '' : 'max-width:820px;margin:0 auto'}">${S.players.map((p, i) => reportCard(p, rows[i], d, i)).join('')}</div>
+      <div class="row" style="max-width:${rows.length > 1 ? 'none' : '820px'};margin:16px auto 0">${rivalNote}<span class="sp"></span><button class="btn" data-act="next">${last ? (S.einzeln ? 'Kapitel abschließen' : 'Zum Endstand') : 'Nächster Tag'}</button></div>`;
   }
 
-  /* ---------- Abendshow (Binomialverteilung) ---------- */
-  function showFields(d) { return fieldsOf({ e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 1 }, { n: d.bearFields, a: 1 }] }); }
-  function showplan() {
-    const d = S.days[S.day];
-    app.innerHTML = topbar() + `<div class="grid3">
-      <div class="stack"><div class="panel"><h2>${d.title}</h2><p style="margin-top:8px">${d.text}</p>
-        <table><tr><td>Spiele auf der Bühne</td><td class="n">${d.n}</td></tr><tr><td>Bärenfelder</td><td class="n">${d.bearFields} von 12</td></tr>
-        <tr><td>Gage, wenn die Show durchläuft</td><td class="n">${eur(d.gage)}</td></tr><tr><td>Gage, wenn ein Bär fehlt (Abbruch)</td><td class="n">${eur(d.gage / 2)}</td></tr>
-        <tr><td>Kosten je bestelltem Bären</td><td class="n">${eur(d.bearCost)}</td></tr></table>
-        <p class="note small" style="margin-top:10px">Der Veranstalter verlangt, dass die Bären mit mindestens 95\u00a0% Wahrscheinlichkeit reichen. Triffst du genau die kleinste Bestellmenge, die das erfüllt, zahlt die Sparkasse ${d.bonus}\u00a0€ Prämie. Übrige Bären sind verloren.</p></div></div>
-      <div class="panel wheelwrap"><h3>Das Bühnenrad</h3>${wheelSvg(showFields(d), 300, '', f => f.cat === 3 ? 'Bär' : '')}
-        <div class="row"><span>Bestellung</span>${stepper('order', S.order + ' Bären')}</div>
-        <div class="row"><span class="dim small">Kosten ${eur(S.order * d.bearCost)}</span></div>
-        <button class="btn" data-act="showgo">Bestellen und Show starten</button></div>
-      <div class="panel"><h3>Binomial-Rechner</h3><p class="small" style="margin-top:8px">$X$: Anzahl der Treffer bei $n$ Versuchen mit Trefferwahrscheinlichkeit $p$.</p>
-        <table><tr><td>$n$</td><td><input type="text" id="bn" value="${esc(S.bn ?? '')}" inputmode="numeric"></td></tr><tr><td>$p$</td><td><input type="text" id="bp" value="${esc(S.bp ?? '')}" placeholder="z. B. 1/4"></td></tr><tr><td>$k$</td><td><input type="text" id="bk" value="${esc(S.bk ?? '')}" inputmode="numeric"></td></tr></table>
-        <div class="formula" id="bout" style="margin-top:10px;min-height:66px">$P(X=k)$ und $P(X\\le k)$ erscheinen hier.</div>
-        <p class="dim small" style="margin-top:10px">Welche Werte du einsetzt und was du daraus schließt, ist deine Sache.</p></div></div>`;
-    binomOut();
+  /* ---------- Oktoberfest: Abendshow, großes Zelt, Hauptgewinn live, Stromausfall (Binomialverteilung) ----------
+     Ein Satz Bildschirme für alle: showplan (Lage, Rad, Eingabe, Werkzeug), showsim (Drehs mit Verlauf), showreport (Abrechnung). */
+  const DING = { show: ['Bär', 'Bären', 'Bärenfelder'], histo: ['Bär', 'Bären', 'Bärenfelder'], zelt: ['Herz', 'Herzen', 'Hauptgewinnfelder'], live: ['Herz', 'Hauptgewinne', 'Hauptgewinnfelder'] };
+  const pct0 = x => Math.round(x * 100) + '\u00a0%';
+  const texP = d => `\\frac{${d.hit}}{12}`;
+  function showFields(d) { return fieldsOf({ e: 1, cats: [{ n: 0, a: 1 }, { n: 0, a: 1 }, { n: d.hit, a: 1 }] }); }
+  const radLabel = d => f => f.cat === 3 ? DING[d.type][0] : '';
+  /* Eingaben als Zahlen */
+  function wahl() { const w = S.w; return { b: w.b, wette: w.wette, c: w.c, n: w.n, mu: parse(w.mu), sd: parse(w.sd) }; }
+  function planFertig() { const d = S.days[S.day]; return d.type === 'histo' ? S.w.wette != null : d.type === 'zelt' ? parse(S.w.mu) != null : true; }
+  function zeltIntervall() {
+    const o = document.getElementById('zint'), go = document.querySelector('[data-act=showgo]');
+    if (go) go.disabled = !planFertig();
+    if (!o) return;
+    const w = wahl(), d = S.days[S.day];
+    if (w.mu == null) { o.innerHTML = '<span class="dim">Trag zuerst μ ein; dein Intervall liegt symmetrisch darum.</span>'; return; }
+    const g = zeltGrenzen(w), raum = Math.max(0, g.b - g.a);
+    o.innerHTML = `Dein Intervall: <b>[${g.a}; ${g.b}]</b><br><span class="dim">Spielraum ${raum} Herzen · Aufschlag ${eur(d.cost * raum)}</span>`;
+  }
+  function rechner(intervall) {
+    const feld = (id, ph = '') => `<input type="text" id="${id}" value="${esc(S[id] ?? '')}" ${ph ? `placeholder="${ph}"` : 'inputmode="numeric"'}>`;
+    return `<div class="panel"><h3>Binomial-Rechner</h3><p class="small" style="margin-top:8px">$X$: Anzahl der Treffer bei $n$ Versuchen mit Trefferwahrscheinlichkeit $p$.</p>
+      <table><tr><td>$n$</td><td>${feld('bn')}</td></tr><tr><td>$p$</td><td>${feld('bp', 'z. B. 1/4')}</td></tr>
+      ${intervall ? `<tr><td>untere Grenze $a$</td><td>${feld('ba')}</td></tr><tr><td>obere Grenze $b$</td><td>${feld('bk')}</td></tr>` : `<tr><td>$k$</td><td>${feld('bk')}</td></tr>`}</table>
+      <div class="formula" id="bout" style="margin-top:10px;min-height:66px"></div>
+      <p class="dim small" style="margin-top:10px">Welche Werte du einsetzt und was du daraus schließt, ist deine Sache.</p></div>`;
   }
   function binomOut() {
     const o = document.getElementById('bout'); if (!o) return;
-    const n = parse(S.bn ?? ''), k = parse(S.bk ?? ''); let p = null; const ps = String(S.bp ?? '');
-    if (ps.includes('/')) { const [a, b] = ps.split('/').map(parse); if (a != null && b) p = a / b; } else p = parse(ps);
-    if (n == null || k == null || p == null || n < 1 || n > 500 || n % 1 || k % 1 || k < 0 || k > n || p < 0 || p > 1) { o.textContent = 'P(X = k) und P(X ≤ k) erscheinen hier.'; return; }
-    const pm = binomPmf(n, p), F = binomCdf(n, p);
-    o.innerHTML = `P(X = ${k}) = <b>${num(pm[k], 4)}</b><br>P(X ≤ ${k}) = <b>${num(F[k], 4)}</b>`;
+    const iv = S.days[S.day].type === 'zelt', n = parse(S.bn ?? ''), k = parse(S.bk ?? ''), a = iv ? parse(S.ba ?? '') : 0;
+    let p = null; const ps = String(S.bp ?? '');
+    if (ps.includes('/')) { const [x, y] = ps.split('/').map(parse); if (x != null && y) p = x / y; } else p = parse(ps);
+    const leer = iv ? 'P(a ≤ X ≤ b) erscheint hier.' : 'P(X = k) und P(X ≤ k) erscheinen hier.';
+    if (n == null || k == null || a == null || p == null || n < 1 || n > 1000 || n % 1 || k % 1 || a % 1 || k < 0 || k > n || a < 0 || a > k || p < 0 || p > 1) { o.textContent = leer; return; }
+    if (iv) { o.innerHTML = `P(${a} ≤ X ≤ ${k}) = <b>${num(intervallP(n, p, a, k), 4)}</b>`; return; }
+    const pm = binomPmf(n, p), Fk = binomCdf(n, p);
+    o.innerHTML = `P(X = ${k}) = <b>${num(pm[k], 4)}</b><br>P(X ≤ ${k}) = <b>${num(Fk[k], 4)}</b>`;
+  }
+  /* Histogramm zum Ablesen (Stromausfall): feine Gitterlinien, keine Zahlenwerte an den Balken */
+  function histogramm(d, kum) {
+    const p = pHit(d), vals = kum ? binomCdf(d.n, p) : binomPmf(d.n, p), K = 16, W = 400, H = 200, L = 38, R = 6, T = 8, B = 24;
+    const top = kum ? 1 : 0.2, fein = kum ? 0.05 : 0.01, lab = kum ? 0.1 : 0.05, bw = (W - L - R) / (K + 1), Y = v => T + (H - T - B) * (1 - v / top);
+    let g = '', bars = '';
+    for (let j = 0; j * fein <= top + EPS; j++) {
+      const v = j * fein, stark = Math.abs(v / lab - Math.round(v / lab)) < 1e-6;
+      g += `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="rgba(255,255,255,${stark ? .32 : .12})" stroke-width="1"/>`;
+      if (stark) g += `<text x="${L - 5}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--dim)">${num(v, 2)}</text>`;
+    }
+    for (let k = 0; k <= K; k++) {
+      const x = L + k * bw;
+      bars += `<rect x="${(x + 2).toFixed(1)}" y="${Y(vals[k]).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(Y(0) - Y(vals[k])).toFixed(1)}" fill="var(${kum ? '--kuehl' : '--licht'})" fill-opacity=".8"/>`;
+      bars += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--dim)">${k}</text>`;
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${bars}${g}</svg>`;
+  }
+  function showplan() {
+    const d = S.days[S.day], t = d.type, D = DING[t], w = S.w;
+    const zeilen = {
+      show: () => [['Drehs auf der Bühne', d.n], [D[2], d.hit + ' von 12'], ['Gage, wenn die Show durchläuft', eur(d.gage)], ['Gage, wenn ein Bär fehlt (Abbruch)', eur(d.gage / 2)], ['Kosten je bestelltem Bären', eur(d.cost)]],
+      histo: () => [['Drehs auf der Bühne', d.n], [D[2], d.hit + ' von 12'], ['Gage, wenn die Bären reichen', eur(d.gage)], ['Gage, wenn ein Bär fehlt', eur(d.gage / 2)], ['Kosten je bestelltem Bären', eur(d.cost)]],
+      zelt: () => [['Drehs am Tag', d.n], [D[2], d.hit + ' von 12'], ['Gage des Wirts', eur(d.gage)], ['Aufschlag je Herz Spielraum (obere minus untere Grenze)', eur(d.cost)], ['Vertragsstrafe, wenn die Zahl außerhalb liegt', eur(d.fine)]],
+      live: () => [[D[2], d.hit + ' von 12'], ['Gage mit Hauptgewinn in der Sendung', eur(d.gage)], ['Gage ohne Hauptgewinn', eur(d.gage / 2)], ['Kosten je Dreh', eur(d.cost)]],
+    }[t]();
+    const regel = {
+      show: () => `Der Veranstalter verlangt, dass die Bären mit mindestens ${pct0(d.level)} Wahrscheinlichkeit reichen. Triffst du genau die kleinste Bestellmenge, die das erfüllt, zahlt die Sparkasse ${eur(d.bonus)} Prämie. Übrige Bären sind verloren.`,
+      histo: () => `Diesmal genügen ${pct0(d.level)}: Die Bären sollen mit mindestens dieser Wahrscheinlichkeit reichen. Genau die kleinste solche Bestellung bringt ${eur(d.bonus)} Prämie. Fehlt ein Bär, läuft die Show weiter, aber du bekommst nur die halbe Gage.`,
+      zelt: () => `Der Bäcker verlangt, dass die Zahl der vergebenen Herzen mit mindestens ${pct0(d.level)} Wahrscheinlichkeit in deinem Intervall liegt. Für das schmalste solche Intervall zahlt die Sparkasse ${eur(d.bonus)} Prämie. Vorher kalkulierst du $\\mu$ und $\\sigma$ der Anzahl der Herzen: Jede richtige Kennzahl bringt ${eur(BONUS_EX)} und zeigt dir im Verlauf Erwartung und Band.`,
+      live: () => `Der Sender verlangt, dass mit mindestens ${pct0(d.level)} Wahrscheinlichkeit mindestens ein Hauptgewinn fällt. Triffst du genau die kleinste Zahl von Drehs, die das erfüllt, zahlt die Sparkasse ${eur(d.bonus)} Prämie.`,
+    }[t]();
+    const bestellung = `<div class="row"><span>Bestellung</span>${stepper('wb', w.b + ' Bären')}</div><div class="row"><span class="dim small">Kosten ${eur(w.b * d.cost)}</span></div>`;
+    const eingabe = {
+      show: () => bestellung,
+      histo: () => bestellung + `<div class="note small" style="margin:0">Der Wirt bietet dir eine Wette an: Werden zwischen ${d.wette.a} und ${d.wette.b} Bären gewonnen (beide eingeschlossen, gezählt wird jeder Treffer), zahlt er dir ${eur(d.wette.win)}; sonst zahlst du ihm ${eur(d.wette.loss)}.</div>
+        <div class="row">${[[1, 'annehmen'], [0, 'ablehnen']].map(([v, x]) => `<button class="btn ghost ${w.wette === (v === 1) ? 'on' : ''}" data-act="wette" data-v="${v}">Wette ${x}</button>`).join('')}</div>`,
+      zelt: () => `<table><tr><td>$\\mu$ der Herzen</td><td><input type="text" id="zmu" value="${esc(w.mu)}" inputmode="decimal"></td></tr><tr><td>$\\sigma$ der Herzen <span class="dim small">(freiwillig)</span></td><td><input type="text" id="zsd" value="${esc(w.sd)}" inputmode="decimal"></td></tr></table>
+        <div class="row"><span>Spielraum um $\\mu$</span>${stepper('wc', '± ' + w.c)}</div><div class="small center" id="zint"></div>`,
+      live: () => `<div class="row"><span>Drehs in der Sendung</span>${stepper('wn', w.n + ' Drehs')}</div><div class="row"><span class="dim small">Kosten ${eur(w.n * d.cost)}</span></div>`,
+    }[t]();
+    const werkzeug = t === 'histo'
+      ? `<div class="panel stack"><h3>Ausdrucke</h3><p class="small" style="margin:0">Der Rechner ist aus. $X$: Anzahl der Treffer bei $n=${d.n}$ und $p=${texP(d)}$.</p>
+          <div><p class="small" style="margin:0 0 4px">Einzelwahrscheinlichkeiten $P(X=k)$</p>${histogramm(d, false)}</div>
+          <div><p class="small" style="margin:0 0 4px">Kumulierte Wahrscheinlichkeiten $P(X\\le k)$</p>${histogramm(d, true)}</div></div>`
+      : rechner(t === 'zelt');
+    app.innerHTML = topbar() + `<div class="grid3">
+      <div class="stack"><div class="panel"><h2>${d.title}</h2><p style="margin-top:8px">${d.text}</p>
+        <table>${zeilen.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('')}</table>
+        <p class="note small" style="margin:10px 0 0">${regel}</p></div></div>
+      <div class="panel wheelwrap"><h3>Das Bühnenrad</h3>${wheelSvg(showFields(d), t === 'zelt' || t === 'histo' ? 230 : 280, '', radLabel(d))}
+        ${eingabe}
+        <button class="btn" data-act="showgo" ${planFertig() ? '' : 'disabled'}>${t === 'zelt' ? 'Zusagen und öffnen' : t === 'live' ? 'Sendung starten' : 'Bestellen und Show starten'}</button></div>
+      ${werkzeug}</div>`;
+    binomOut(); zeltIntervall();
   }
   function showsim() {
-    const d = S.days[S.day], p = S.players[0], res = simulateShow(d, S.order);
-    S.result = { res };
-    app.innerHTML = topbar(`<span class="row" style="gap:6px"><span class="dim small">Tempo</span>${[1, 4, 16].map(x => `<button class="btn ghost ${x === 1 ? 'on' : ''}" data-act="speed" data-v="${x}" style="padding:4px 10px">${x}×</button>`).join('')}</span>`) + `<div class="grid2">
-      <div class="panel wheelwrap"><h3 id="sn">Spiel 0 von ${d.n}</h3>${wheelSvg(showFields(d), 260, 'w0', f => f.cat === 3 ? 'Bär' : '')}
-        <div><h3 class="center" style="margin-bottom:8px">Deine Bären</h3><div class="bears" id="bears">${'<span class="bear"></span>'.repeat(S.order)}</div></div><div class="big" id="smsg">&nbsp;</div></div>
-      <div class="panel"><h3>Vergebene Bären</h3><canvas id="chart" height="330" style="margin-top:10px"></canvas>
-        <div class="row" style="margin-top:12px"><span class="dim small">gestrichelt: Erwartung $n\\cdot p$, grau: $\\pm2\\sigma$</span><span class="sp"></span><button class="btn" data-act="to-showreport">Zur Abrechnung</button></div></div></div>`;
-    const ch = document.getElementById('chart'), pr = d.bearFields / FELDER, bearFieldsIdx = showFields(d).map((f, i) => f.cat === 3 ? i : -1).filter(i => i >= 0), other = showFields(d).map((f, i) => f.cat !== 3 ? i : -1).filter(i => i >= 0);
-    const pts = [[0, 0]]; let i = 0;
+    const d = S.days[S.day], t = d.type, w = wahl(), res = simulateShow(d, w), pr = pHit(d);
+    S.result = { res, w };
+    const ok = t === 'zelt' ? kalkOk(d, w) : null, g = t === 'zelt' ? zeltGrenzen(w) : null, bestellt = t === 'show' || t === 'histo';
+    const status = bestellt ? `<div><h3 class="center" style="margin-bottom:8px">Deine Bären</h3><div class="bears" id="bears">${'<span class="bear"></span>'.repeat(w.b)}</div></div>`
+      : `<div class="center"><h3 style="margin-bottom:8px">${t === 'zelt' ? 'Vergebene Herzen' : 'Hauptgewinne'}</h3><div class="led" id="zahl">0</div>${g ? `<p class="dim small" style="margin:8px 0 0">zugesagt: ${g.a} bis ${g.b}</p>` : ''}</div>`;
+    const bands = t === 'zelt' ? (ok.mu ? [{ k0: 0, mu: pr, va: pr * (1 - pr), band: ok.sd }] : []) : [{ k0: 0, mu: pr, va: pr * (1 - pr), band: t !== 'live' }];
+    const hlines = bestellt ? [{ v: w.b, label: 'bestellt: ' + w.b }] : g ? [{ v: g.a, label: 'untere Grenze ' + g.a }, { v: g.b, label: 'obere Grenze ' + g.b }] : [{ v: 1, label: 'ein Hauptgewinn' }];
+    app.innerHTML = topbar(tempo(1)) + `<div class="grid2">
+      <div class="panel wheelwrap"><h3 id="sn">Dreh 0 von ${res.N}</h3>${wheelSvg(showFields(d), 260, 'w0', radLabel(d))}
+        ${status}<div class="big" id="smsg">&nbsp;</div></div>
+      <div class="panel"><h3>${bestellt ? 'Gewonnene Bären' : t === 'zelt' ? 'Vergebene Herzen' : 'Hauptgewinne'}</h3><canvas id="chart" style="height:340px;margin-top:10px"></canvas>
+        <div class="row" style="margin-top:12px"><span class="dim small">${bands.length ? `<i class="lg strich"></i>Erwartung $n\\cdot p$${bands[0].band ? ' &nbsp; <i class="lg band"></i>$\\pm2\\sigma$' : ''}` : 'Ohne richtiges $\\mu$ keine Prognose'}</span><span class="sp"></span><button class="btn" data-act="to-showreport">Zur Abrechnung</button></div></div></div>`;
+    const ch = document.getElementById('chart'), felder = showFields(d), hitIdx = felder.map((f, i) => f.cat === 3 ? i : -1).filter(i => i >= 0), other = felder.map((f, i) => f.cat !== 3 ? i : -1).filter(i => i >= 0);
+    const dt = res.N > 100 ? 0.04 : 0.4, pts = [[0, 0]]; let i = 0;
     anim = { speed: FAST || 1, t: 0, last: performance.now(), raf: 0 };
     function frame(now) {
       anim.t += Math.min(.05, (now - anim.last) / 1000) * anim.speed; anim.last = now;
-      while (i < res.spins.length && anim.t > (i + 1) * 0.4) {
+      let feld = -1;
+      while (i < res.spins.length && anim.t > (i + 1) * dt) {
         const s = res.spins[i]; i++;
-        const pool = s.hit ? bearFieldsIdx : other; spinTo('w0', pool[Math.floor(Math.random() * pool.length)], i);
-        document.getElementById('sn').textContent = `Spiel ${i} von ${d.n}`;
-        if (s.hit && !s.fail) { pts.push([i, s.given]); const b = document.querySelectorAll('#bears .bear:not(.gone)'); if (b.length) b[b.length - 1].classList.add('gone'); }
+        const pool = s.hit ? hitIdx : other; feld = pool[Math.floor(Math.random() * pool.length)];
         const m = document.getElementById('smsg');
-        if (s.fail) { m.innerHTML = '<span class="loss">Kein Bär mehr da. Abbruch.</span>'; }
-        else if (i === d.n) m.innerHTML = '<span class="gain">Die Show ist durch.</span>';
+        if (s.hit) {
+          pts.push([i, s.hits]);
+          if (bestellt && !s.fail && !s.fehlt) { const b = document.querySelectorAll('#bears .bear:not(.gone)'); if (b.length) b[b.length - 1].classList.add('gone'); }
+          if (!bestellt) document.getElementById('zahl').textContent = s.hits;
+          if (s.fail) m.innerHTML = '<span class="loss">Kein Bär mehr da. Abbruch.</span>';
+          else if (s.fehlt) m.innerHTML = '<span class="loss">Ein Bär fehlt!</span>';
+          else if (t === 'live' && s.hits === 1) m.innerHTML = '<span class="gain">Hauptgewinn!</span>';
+        }
+        if (i === res.N) m.innerHTML = t === 'zelt' ? (s.hits >= g.a && s.hits <= g.b ? '<span class="gain">Im Intervall.</span>' : '<span class="loss">Außerhalb des Intervalls.</span>')
+          : t === 'live' ? (s.hits ? '<span class="gain">Sendung gelaufen.</span>' : '<span class="loss">Kein Hauptgewinn in der Sendung.</span>')
+          : res.fehlt ? '<span class="loss">Show durch, Bären haben gefehlt.</span>' : '<span class="gain">Die Show ist durch.</span>';
       }
-      drawChart(ch, { N: d.n, series: [{ pts }], bands: [{ k0: 0, mu: pr, va: pr * (1 - pr), band: true }], xNow: i, xlabel: 'Spiele', hline: S.order, hlabel: 'bestellt: ' + S.order, unit: '' });
+      if (feld >= 0) { const schnell = anim.speed > 4 || dt < 0.1; spinTo('w0', feld, i, schnell ? .06 : Math.min(.34, .36 / anim.speed)); if (!schnell) markiere('w0', feld); document.getElementById('sn').textContent = `Dreh ${i} von ${res.N}`; }
+      drawChart(ch, { N: res.N, series: [{ pts }], bands, xNow: i, xlabel: 'Drehs', hlines, unit: '' });
       if (i < res.spins.length) anim.raf = requestAnimationFrame(frame);
     }
     anim.raf = requestAnimationFrame(frame);
   }
   function settleShow() {
-    const d = S.days[S.day], p = S.players[0], res = S.result.res, pr = d.bearFields / FELDER;
-    const b95 = minOrder(d.n, pr, 0.95), F = binomCdf(d.n, pr);
-    const gage = res.complete ? d.gage : d.gage / 2, cost = S.order * d.bearCost, bonus = S.order === b95 ? d.bonus : 0;
-    const delta = gage - cost + bonus, before = p.kasse;
-    p.kasse += delta; p.total += delta; p.best += d.gage * F[b95] + d.gage / 2 * (1 - F[b95]) - b95 * d.bearCost + d.bonus;
-    S.result.show = { b95, F, gage, cost, bonus, delta, before, pr };
+    const d = S.days[S.day], p = S.players[0], { res, w } = S.result, r = abrechnungOf(d, w, res), before = p.kasse, best = rangliste(d)[0];
+    p.kasse = Math.round((p.kasse + r.delta) * 100) / 100; p.total += r.delta; p.best += best.wert;
+    S.result.show = { ...r, before, best, ziel: zielOf(d), wert: wertOf(d, w) };
+  }
+  /* Tabelle rund um Wahl und Ziel: Zeilen [Wert, Wahrscheinlichkeit] */
+  function nahTabelle(kopf, von, bis, wert, P, mein, ziel, zielText) {
+    let rows = ''; for (let v = von; v <= bis; v++) rows += `<tr><td>${wert(v)}${v === mein ? ' <span class="pill">deine Wahl</span>' : ''}${v === ziel ? ` <span class="pill ok">${zielText}</span>` : ''}</td><td class="n">${num(P(v), 4)}</td></tr>`;
+    return `<table><tr><th>${kopf[0]}</th><th class="n">${kopf[1]}</th></tr>${rows}</table>`;
   }
   function showreport() {
-    const d = S.days[S.day], p = S.players[0], r = S.result.show, res = S.result.res;
-    const lo = Math.max(0, Math.min(S.order, r.b95) - 2), hi = Math.min(d.n, Math.max(S.order, r.b95) + 2);
-    let rows = ''; for (let b = lo; b <= hi; b++) rows += `<tr><td>${b}${b === S.order ? ' <span class="pill">deine Bestellung</span>' : ''}${b === r.b95 ? ' <span class="pill ok">kleinste mit 95\u00a0%</span>' : ''}</td><td class="n">${num(r.F[b], 4)}</td></tr>`;
-    app.innerHTML = topbar() + `<div class="panel stack" style="max-width:820px;margin:0 auto"><div class="row"><h2>Abrechnung der Abendshow</h2><span class="sp"></span><span class="big ${r.delta >= 0 ? 'gain' : 'loss'}">${sgn(r.delta)}</span></div>
-      <div class="formula small">$X$: Anzahl der vergebenen Bären, binomialverteilt mit $n=${d.n}$ und $p=\\frac{${d.bearFields}}{12}=${tex(r.pr, 4)}$.<br>
-        $E(X)=n\\cdot p=${tex(d.n * r.pr)}$, &nbsp; $\\sigma(X)=\\sqrt{n\\cdot p\\cdot(1-p)}=${tex(Math.sqrt(d.n * r.pr * (1 - r.pr)), 4)}$<br>Gesucht ist das kleinste $b$ mit $P(X\\le b)\\ge 0{,}95$.</div>
-      <table><tr><th>Bestellung</th><th class="n">Wahrscheinlichkeit, dass sie reicht</th></tr>${rows}</table>
-      <table><tr><td>${res.complete ? `Show durchgelaufen, ${res.given} Bären vergeben, ${S.order - res.given} übrig` : `<span class="loss">Abbruch in Spiel ${res.stoppedAt + 1}: Der ${S.order + 1}. Bär fehlte</span>`}</td><td class="n">${sgn(r.gage)}</td></tr>
-        <tr><td>${S.order} Bären zu je ${eur(d.bearCost)}</td><td class="n">${sgn(-r.cost)}</td></tr>
-        <tr><td>Sparkassen-Prämie (genau ${r.b95} Bären bestellt)</td><td class="n">${sgn(r.bonus)}</td></tr>
-        <tr><td><b style="color:var(--text)">Kasse</b> ${eur(r.before)} → </td><td class="n"><b style="color:var(--text)">${eur(p.kasse)}</b></td></tr></table>
-      <div class="row"><span class="sp"></span><button class="btn" data-act="next">Nächster Tag</button></div></div>`;
+    const d = S.days[S.day], t = d.type, p = S.players[0], r = S.result.show, { res, w } = S.result, z = r.ziel, pr = pHit(d), last = S.day === S.days.length - 1;
+    const F = t === 'live' ? null : binomCdf(d.n, pr), posten = [], hinweis = [], links = [];
+    let rechnung = '', tabelle = '';
+    if (t === 'show' || t === 'histo') {
+      rechnung = `$X$: Anzahl der Treffer, binomialverteilt mit $n=${d.n}$ und $p=${texP(d)}$.<br>Gesucht ist das kleinste $b$ mit $P(X\\le b)\\ge ${tex(d.level)}$.`;
+      tabelle = nahTabelle(['Bestellung', 'Wahrscheinlichkeit, dass sie reicht'], Math.max(0, Math.min(w.b, z.b) - 2), Math.min(d.n, Math.max(w.b, z.b) + 2), v => v, v => F[v], w.b, z.b, 'kleinste mit ' + pct0(d.level));
+      posten.push([t === 'show' ? (res.complete ? `Show durchgelaufen, ${res.given} Bären vergeben, ${w.b - res.given} übrig` : `<span class="loss">Abbruch in Dreh ${res.stoppedAt + 1}: Der ${w.b + 1}. Bär fehlte</span>`)
+        : res.fehlt ? `<span class="loss">${res.hits} Treffer, ${res.fehlt} ${res.fehlt === 1 ? 'Bär fehlte' : 'Bären fehlten'}: halbe Gage</span>` : `${res.hits} Treffer, ${w.b - res.given} Bären übrig`, r.gage]);
+      posten.push([`${w.b} Bären zu je ${eur(d.cost)}`, -r.kosten]);
+      if (w.b !== z.b) {
+        hinweis.push(`Deine Bestellung war ${w.b < z.b ? 'zu klein: Sie reicht nur mit ' + pct(F[w.b]) + ' Wahrscheinlichkeit' : 'größer als nötig: Schon ' + z.b + ' Bären reichen mit ' + pct(F[z.b]) + ' Wahrscheinlichkeit'}.${t === 'histo' ? ' Im kumulierten Histogramm ist das der erste Balken, der die Linie ' + tex(d.level).replace('{,}', ',') + ' erreicht.' : ''}`);
+        links.push(d.checks.zug[0]);
+      }
+      if (t === 'histo') {
+        const Pw = wetteP(d), ew = d.wette.win * Pw - d.wette.loss * (1 - Pw);
+        rechnung += `<br>Wette: $P(${d.wette.a}\\le X\\le ${d.wette.b})=P(X=${d.wette.a})+\\ldots+P(X=${d.wette.b})=${tex(Pw, 4)}$, &nbsp; Erwartung $${d.wette.win}\\cdot ${tex(Pw, 4)}-${d.wette.loss}\\cdot ${tex(1 - Pw, 4)}=${tex(ew)}$\u00a0€`;
+        posten.push([w.wette ? `Wette angenommen: ${res.hits} Treffer` : 'Wette abgelehnt', r.wette]);
+        if (w.wette !== z.wette) { hinweis.push(`Die Wette ${z.wette ? 'lohnt sich' : 'lohnt sich nicht'}: Die Summe der Balken von ${d.wette.a} bis ${d.wette.b} ist ${num(Pw, 3)}, die Wette bringt im Mittel ${sgn(ew)}.`); links.push(d.checks.zug[1]); }
+      }
+      if (t === 'show') rechnung += `<br>$E(X)=n\\cdot p=${tex(d.n * pr)}$, &nbsp; $\\sigma(X)=\\sqrt{n\\cdot p\\cdot(1-p)}=${tex(Math.sqrt(d.n * pr * (1 - pr)), 4)}$`;
+    } else if (t === 'zelt') {
+      const k = kennzahlen(d), ok = kalkOk(d, w), g = zeltGrenzen(w), raum = Math.max(0, g.b - g.a);
+      const pill = (o, given) => given ? `<span class="pill ${o ? 'ok' : 'no'}">${o ? 'richtig' : 'falsch'}</span>` : '<span class="pill">nicht kalkuliert</span>';
+      rechnung = `$X$: Anzahl der Herzen, binomialverteilt mit $n=${d.n}$ und $p=${texP(d)}$.<br>
+        $\\mu=n\\cdot p=${d.n}\\cdot ${texP(d)}=${tex(k.mu)}$ &nbsp; ${pill(ok.mu, w.mu != null)}<br>
+        $\\sigma=\\sqrt{n\\cdot p\\cdot(1-p)}=\\sqrt{${d.n}\\cdot ${texP(d)}\\cdot\\frac{${12 - d.hit}}{12}}=${tex(k.sd, 4)}$ &nbsp; ${pill(ok.sd, w.sd != null)}<br>
+        Gesucht ist das kleinste $c$ mit $P(\\mu-c\\le X\\le \\mu+c)\\ge ${tex(d.level)}$; die $2\\sigma$-Regel liefert $c\\approx ${tex(2 * k.sd)}$.`;
+      const zw = ok.mu ? w.c : null;
+      tabelle = nahTabelle(['Intervall', 'Wahrscheinlichkeit'], Math.max(0, Math.min(zw ?? z.c, z.c) - 2), Math.max(zw ?? z.c, z.c) + 2, c => `[${k.mu - c}; ${k.mu + c}]`, c => intervallP(d.n, pr, k.mu - c, k.mu + c), zw, z.c, 'schmalstes mit ' + pct0(d.level));
+      if (!ok.mu) tabelle += `<p class="small" style="margin:6px 0 0">Dein Intervall [${g.a}; ${g.b}] liegt nicht um $\\mu$ und hält nur mit ${pct(intervallP(d.n, pr, g.a, g.b))} Wahrscheinlichkeit.</p>`;
+      posten.push(['Gage des Wirts', r.gage], [`Aufschlag für ${raum} Herzen Spielraum`, -r.kosten]);
+      posten.push([`${res.hits} Herzen vergeben, zugesagt ${g.a} bis ${g.b}`, r.strafe ? -r.strafe : 'eingehalten']);
+      posten.push(['Prämie für $\\mu$ und $\\sigma$', r.kalk]);
+      if (!ok.mu || (w.sd != null && !ok.sd)) { hinweis.push(`${!ok.mu ? 'Dein $\\mu$ stimmt nicht' : Math.abs(w.sd - k.sd * k.sd) <= 0.0051 ? 'Bei $\\sigma$ hast du die Varianz eingetragen; die Standardabweichung ist die Wurzel daraus' : 'Dein $\\sigma$ stimmt nicht'}. Bei der Binomialverteilung ist $\\mu=n\\cdot p$ und $\\sigma=\\sqrt{n\\cdot p\\cdot(1-p)}$.`); links.push(d.checks.zug[0]); }
+      if (!(ok.mu && w.c === z.c)) { hinweis.push(`Das schmalste Intervall mit mindestens ${pct0(d.level)} ist [${k.mu - z.c}; ${k.mu + z.c}] (${pct(intervallP(d.n, pr, k.mu - z.c, k.mu + z.c))}). Die $2\\sigma$-Regel führt fast immer dorthin; prüfen lässt es sich mit dem Rechner.`); links.push(d.checks.zug[1]); }
+    } else {
+      const q = 1 - pr, P = n => 1 - Math.pow(q, n);
+      rechnung = `$X$: Anzahl der Hauptgewinne bei $n$ Drehs, $p=${texP(d)}$.<br>$P(X\\ge 1)=1-P(X=0)=1-\\left(\\frac{${12 - d.hit}}{12}\\right)^n\\ge ${tex(d.level)}$ &nbsp; ergibt &nbsp; $n\\ge\\log_{\\frac{${12 - d.hit}}{12}}(${tex(1 - d.level)})\\approx ${tex(Math.log(1 - d.level) / Math.log(q))}$, also $n=${z.n}$.`;
+      tabelle = nahTabelle(['Drehs', 'Wahrscheinlichkeit für mindestens einen Hauptgewinn'], Math.max(1, Math.min(w.n, z.n) - 2), Math.max(w.n, z.n) + 2, v => v, P, w.n, z.n, 'kleinste mit ' + pct0(d.level));
+      posten.push([res.hits ? `${res.hits} ${res.hits === 1 ? 'Hauptgewinn' : 'Hauptgewinne'} in der Sendung` : '<span class="loss">Kein Hauptgewinn in der Sendung: halbe Gage</span>', r.gage], [`${w.n} Drehs zu je ${eur(d.cost)}`, -r.kosten]);
+      if (w.n !== z.n) { hinweis.push(`${w.n < z.n ? 'Zu wenige Drehs: Mit ' + w.n + ' fällt nur mit ' + pct(P(w.n)) + ' Wahrscheinlichkeit ein Hauptgewinn' : 'Mehr Drehs als nötig: Schon ' + z.n + ' reichen für ' + pct(P(z.n))}.`); links.push(d.checks.zug[0]); }
+    }
+    posten.push([`Sparkassen-Prämie (genau ${t === 'zelt' ? 'das schmalste Intervall' : t === 'live' ? z.n + ' Drehs' : z.b + ' Bären'})`, r.bonus]);
+    const lernen = hinweis.length ? `<div class="note small">${hinweis.join('<br>')}<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${[...new Set(links)].map(lernLink).join('')}</div></div>` : '';
+    app.innerHTML = topbar() + `<div class="panel stack" style="max-width:820px;margin:0 auto"><div class="row"><h2>Abrechnung: ${d.title}</h2><span class="sp"></span><span class="big ${r.delta >= 0 ? 'gain' : 'loss'}" data-zaehl="${r.delta}">${sgn(r.delta)}</span></div>
+      <div class="formula small">${rechnung}</div>
+      ${tabelle}
+      ${lernen}
+      <table>${posten.map(([a, v]) => `<tr><td>${a}</td><td class="n">${typeof v === 'number' ? (v < 0 ? `<span class="loss">${sgn(v)}</span>` : sgn(v)) : v}</td></tr>`).join('')}
+        <tr class="summe"><td>Kasse ${eur(r.before)} → </td><td class="n">${eur(p.kasse)}</td></tr></table>
+      <p class="note small">Mit der besten Wahl wären im Mittel ${sgn(r.best.wert)} möglich gewesen; deine Wahl bringt im Mittel ${sgn(r.wert)}.</p>
+      <div class="row"><span class="sp"></span><button class="btn" data-act="next">${last ? (S.einzeln ? 'Kapitel abschließen' : 'Zum Endstand') : 'Nächster Tag'}</button></div></div>`;
   }
   function final() {
-    let body;
+    let body, feier;
     if (S.mode === 'duel') {
       const [a, b] = S.players, w = Math.abs(a.kasse - b.kasse) < 0.005 ? null : a.kasse > b.kasse ? a : b;
-      body = `<h1>${w ? esc(w.name) + ' gewinnt' : 'Unentschieden'}</h1><p style="margin-top:12px">${S.players.map(p => `${esc(p.name)}: <b>${eur(p.kasse)}</b>`).join(' &nbsp;·&nbsp; ')}</p>`;
+      feier = !!w;
+      body = `<h1>${w ? esc(w.name) + ' gewinnt' : 'Unentschieden'}</h1><p style="margin-top:16px">${S.players.map(p => `${esc(p.name)}: <b>${eur(p.kasse)}</b>`).join(' &nbsp;·&nbsp; ')}</p>`;
     } else {
       const p = S.players[0], q = p.best > 0 ? Math.max(0, p.total) / p.best : 0;
       const title = q >= 0.8 ? 'Budenprofi' : q >= 0.45 ? 'Solide Bude' : p.total > 0 ? 'Lehrgeld gezahlt' : 'Pleite mit Ansage';
-      body = `<h1>${title}</h1><p style="margin-top:12px">Endstand der Kasse: <b>${eur(p.kasse)}</b> (Start ${eur(START_KASSE)}).</p>
+      feier = q >= 0.45;
+      body = `<p class="dim" style="margin:0 0 6px">${STUFEN[S.stufe].name} · ${S.einzeln ? `Kapitel ${S.days[0].nr} · ${S.days[0].title}` : STUFEN[S.stufe].alle}</p><h1>${title}</h1><div class="led" data-zaehl="${p.kasse}" data-fmt="eur">${eur(p.kasse)}</div><p>Endstand der Kasse: <b>${eur(p.kasse)}</b> (Start ${eur(START_KASSE)}).</p>
         <p class="dim">Verdient: ${sgn(p.total)}. Mit dem jeweils besten Angebot und allen Prämien wären im Mittel ${sgn(p.best)} möglich gewesen; du hast ${pct(q)} davon erreicht.</p>`;
     }
-    app.innerHTML = `<div class="top"><span class="brand">Die Bude</span><span class="sp"></span></div><div class="handover panel">${body}<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" data-act="quit-now">Zur Auswahl</button></div></div>`;
+    app.innerHTML = `<div class="top">${marke()}<span class="sp"></span></div><div class="handover panel finale">${body}<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" data-act="quit-now">Zur Auswahl</button></div></div>`;
+    if (feier && !RUHIG) konfetti();
+  }
+  function konfetti() {
+    const c = document.getElementById('fx'), x = c.getContext('2d'), r = devicePixelRatio || 1, W = innerWidth, H = innerHeight, my = fxLauf;
+    c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0);
+    const P = Array.from({ length: 150 }, (_, i) => ({ x: Math.random() * W, y: -20 - Math.random() * H * .7, vx: (Math.random() - .5) * 70, vy: 130 + Math.random() * 170, w: 6 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * 9, col: ORT.birnen[i % ORT.birnen.length] }));
+    let last = performance.now();
+    (function f(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now; x.clearRect(0, 0, W, H);
+      if (my !== fxLauf) return;
+      let lebt = false;
+      for (const p of P) { p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; if (p.y < H + 20) lebt = true;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.col; x.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); x.restore(); }
+      if (lebt) requestAnimationFrame(f);
+    })(last);
   }
 
   /* ---------- Eingaben ---------- */
   app.addEventListener('input', e => {
     const id = e.target.id, p = S && S.players[S.cur];
     if (id === 'cex') p.calc.ex = e.target.value; else if (id === 'csd') p.calc.sd = e.target.value;
-    else if (id === 'bn' || id === 'bp' || id === 'bk') { S[id] = e.target.value; binomOut(); }
+    else if (['bn', 'bp', 'bk', 'ba'].includes(id)) { S[id] = e.target.value; binomOut(); }
+    else if (id === 'zmu' || id === 'zsd') { S.w[id.slice(1)] = e.target.value; zeltIntervall(); }
   });
   app.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act, dir = +b.dataset.d || 0;
-    if (act === 'solo' || act === 'team') return start('solo', [act === 'team' ? 'Eure Bude' : 'Deine Bude']);
+    if (act === 'solo' || act === 'team') return start('solo', [act === 'team' ? 'Eure Bude' : 'Deine Bude'], +(b.dataset.s || 0));
+    if (act === 'kap') return start('solo', ['Deine Bude'], +b.dataset.s, +b.dataset.v);
     if (act === 'duel') { document.getElementById('names').style.display = ''; document.getElementById('n1').focus(); return; }
     if (act === 'duelgo') return start('duel', [document.getElementById('n1').value.trim() || 'Bude A', document.getElementById('n2').value.trim() || 'Bude B']);
-    if (act === 'quit') { if (confirm('Spiel beenden?')) { S = null; render(); } return; }
-    if (act === 'quit-now') { S = null; return render(); }
+    if (act === 'quit') { if (confirm('Spiel beenden?')) { S = null; wechsleOrt(ORT_Q || 'schulfest'); render(); } return; }
+    if (act === 'quit-now') { S = null; wechsleOrt(ORT_Q || 'schulfest'); return render(); }
     if (act === 'go-design') { S.phase = 'design'; return render(); }
+    if (act === 'probe') return probedrehen();
     if (act === 'speed') { if (anim) anim.speed = +b.dataset.v; document.querySelectorAll('[data-act=speed]').forEach(x => x.classList.toggle('on', x === b)); return; }
-    if (act === 'order') { S.order = Math.max(0, Math.min(S.days[S.day].n, S.order + dir)); return render(); }
-    if (act === 'showgo') { S.phase = 'showsim'; return render(); }
+    if (act === 'wb') { S.w.b = Math.max(0, Math.min(S.days[S.day].n, S.w.b + dir)); return render(); }
+    if (act === 'wc') { S.w.c = Math.max(0, Math.min(60, S.w.c + dir)); return render(); }
+    if (act === 'wn') { S.w.n = Math.max(1, Math.min(S.days[S.day].nMax, S.w.n + dir)); return render(); }
+    if (act === 'wette') { S.w.wette = b.dataset.v === '1'; return render(); }
+    if (act === 'showgo') { if (!planFertig()) return; S.phase = 'showsim'; return render(); }
     if (act === 'to-showreport') { settleShow(); S.phase = 'showreport'; return render(); }
     if (act === 'to-report') { settle(); S.phase = 'report'; return render(); }
     if (act === 'next') { if (S.day === S.days.length - 1) { S.phase = 'final'; return render(); } S.day++; return beginDay(); }
+    if (act === 'redo') {
+      const p = S.players[0], r = S.result.rows[0];
+      p.kasse = r.before; p.total -= r.delta; p.best -= r.bestAdd; p.calc = { ex: '', sd: '' };
+      S.wdh = { day: S.day, ex: r.s.EX }; S.phase = 'design'; return render();
+    }
     if (act === 'open') {
+      if (S.wdh && S.wdh.day === S.day && Math.abs(statsOf(S.players[S.cur].design).EX - S.wdh.ex) < 0.005) { S.wdh.stop = true; return render(); }
       if (S.mode === 'duel' && S.cur === 0) { S.cur = 1; S.phase = 'handover'; } else S.phase = 'sim';
       return render();
     }
@@ -605,13 +1257,27 @@ if (typeof document !== 'undefined') (function () {
     render();
   });
 
-  /* Sprungmarken zum Prüfen: #design, #sim, #report, #show, #showreport, #duel, #final */
-  const h = location.hash.slice(1);
-  if (h) {
-    start(h === 'duel' ? 'duel' : 'solo', h === 'duel' ? ['Bude A', 'Bude B'] : ['Deine Bude']);
-    if (h === 'duel') { S.players[1].design = { e: 1.5, cats: [{ n: 6, a: 1.5 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }; S.players[0].calc.ex = '0,33'; S.phase = 'sim'; render(); if (location.search === '?r') { settle(); S.phase = 'report'; render(); } }
-    if (h === 'sim' || h === 'report') { S.players[0].design = { e: 1.5, cats: [{ n: 6, a: 1.5 }, { n: 0, a: 2 }, { n: 0, a: 5 }] }; S.players[0].calc.ex = '0,75'; S.phase = 'sim'; render(); if (h === 'report') { settle(); S.phase = 'report'; render(); } }
-    if (h === 'show' || h === 'showreport') { S.day = 2; beginDay(); if (h === 'showreport') { S.order = 14; S.phase = 'showsim'; render(); settleShow(); S.phase = 'showreport'; render(); } }
+  /* Sprungmarken zum Prüfen: #kapitel=1 bis 3 (Schulfest, ein Kapitel einzeln), #oktoberfest/kapitel=1 bis 4 (mit /sim oder /report:
+     gleich mit der richtigen Wahl, mit ?falsch knapp daneben), #design, #sim, #report, #show, #showsim, #showreport, #duel (mit ?r: Abrechnung), #final.
+     Schalter davor: ?fast, ?ort=<schauplatz>, ?falsch, kombinierbar mit & */
+  const h = location.hash.slice(1), kap = /^(?:(\w+)\/)?kapitel=(\d)(?:\/(sim|report))?$/.exec(h), FALSCH = /falsch/.test(Q);
+  const stufeKap = kap && STUFEN.findIndex(st => st.key === (kap[1] || 'schulfest'));
+  if (kap && stufeKap >= 0 && STUFEN[stufeKap].kapitel[kap[2] - 1]) {
+    start('solo', ['Deine Bude'], stufeKap, kap[2] - 1);
+    if (kap[3] && S.phase === 'showplan') {
+      const z = zielOf(S.days[0]), f = FALSCH ? 1 : 0;
+      Object.assign(S.w, { b: (z.b ?? 10) - f, n: (z.n ?? 10) - f, c: (z.c ?? 5) - f, wette: z.wette == null ? null : f ? !z.wette : z.wette,
+        mu: z.mu != null ? num(z.mu, 0) : '', sd: z.sd != null ? (f ? num(z.sd * z.sd, 2) : num(z.sd, 2)) : '' });
+      S.phase = 'showsim'; render();
+      if (kap[3] === 'report') { settleShow(); S.phase = 'showreport'; render(); }
+    }
+  }
+  else if (h) {
+    const okt = ['show', 'showsim', 'showreport'].includes(h);
+    start(h === 'duel' ? 'duel' : 'solo', h === 'duel' ? ['Bude A', 'Bude B'] : ['Deine Bude'], okt ? 1 : 0);
+    if (h === 'duel') { S.players[1].design = { e: 1.5, cats: [{ n: 5, a: 1.5 }, { n: 1, a: 3 }, { n: 0, a: 5 }] }; S.players[0].calc.ex = '0,33'; S.phase = 'sim'; render(); if (/[?&]r(&|$)/.test(Q)) { settle(); S.phase = 'report'; render(); } }
+    if (h === 'sim' || h === 'report') { S.players[0].design = { e: 1.5, cats: [{ n: 5, a: 1.5 }, { n: 1, a: 3 }, { n: 0, a: 5 }] }; S.players[0].calc.ex = FALSCH ? '0,88' : '0,63'; S.phase = 'sim'; render(); if (h === 'report') { settle(); S.phase = 'report'; render(); } }
+    if (okt && h !== 'show') { S.w.b = 14; S.phase = 'showsim'; render(); if (h === 'showreport') { settleShow(); S.phase = 'showreport'; render(); } }
     if (h === 'final') { S.players[0].total = 180; S.players[0].best = 300; S.players[0].kasse = 210; S.phase = 'final'; render(); }
   } else render();
 })();

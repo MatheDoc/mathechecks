@@ -21,7 +21,7 @@ c) Wie viel Zinsen zahlt der Betrieb für das Darlehen aus a) über die gesamte 
 
 **Lösung zu a): Annuität**
 
-$$A = \frac{80\,000 \cdot 1{,}04^{10} \cdot 0{,}04}{1{,}04^{10} - 1} = \frac{80\,000 \cdot 1{,}4802 \cdot 0{,}04}{0{,}4802} \approx 9\,863{,}28\,\text{€}$$
+$$A = \frac{80\,000 \cdot 1{,}04^{10} \cdot 0{,}04}{1{,}04^{10} - 1} = \frac{80\,000 \cdot 1{,}48024428 \cdot 0{,}04}{0{,}48024428} \approx 9\,863{,}28\,\text{€}$$
 
 Der Betrieb zahlt jährlich rund $9\,863{,}28$ €.
 
@@ -34,7 +34,7 @@ T_1 &= 10\,000 - 120\,000 \cdot 0{,}03 = 10\,000 - 3\,600 = 6\,400\,\text{€} \
 n &= \log_{1{,}03}(1{,}5625) \approx 15{,}10
 \end{aligned}$$
 
-Das Darlehen ist nach etwa $15{,}1$ Jahren getilgt: 15 volle Annuitäten und eine kleine Restzahlung im 16. Jahr.
+Das Darlehen ist nach etwa $15{,}10$ Jahren getilgt.
 
 Kontrolle: Die Annuität muss größer sein als die Zinsen des ersten Jahres ($3\,600$ €), sonst würde die Schuld nie sinken.
 

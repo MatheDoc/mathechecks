@@ -23,14 +23,14 @@
                 "\\(12a+2b=0\\)"
             ],
             "fehler": [
-                "Grenzkosten \\(K'(4)=0\\) statt Wendestelle \\(K''(4)=0\\) angesetzt",
+                "Grenzkosten \\(K'(4)=0\\) statt Wendestelle \\(K^{\\prime\\prime}(4)=0\\) angesetzt",
                 "Betriebsminimum \\(k_v'(4)=0\\) statt Wendestelle angesetzt",
-                "Faktor \\(6\\) in \\(K''(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"
+                "Faktor \\(6\\) in \\(K^{\\prime\\prime}(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"
             ],
             "vorlage": {
                 "frage": "Bei \\([[m]]\\) ME geht der degressive in den progressiven Kostenanstieg über. Welche Gleichung folgt für \\(K(x)=ax^3+bx^2+cx+d\\)?",
                 "antworten": ["\\([[A]]a+2b=0\\)","\\([[B]]a+[[C]]b+c=0\\)","\\([[C]]a+b=0\\)","\\([[E]]a+2b=0\\)"],
-                "fehler": ["Grenzkosten \\(K'([[m]])=0\\) statt Wendestelle \\(K''([[m]])=0\\) angesetzt","Betriebsminimum \\(k_v'([[m]])=0\\) statt Wendestelle angesetzt","Faktor \\(6\\) in \\(K''(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"]
+                "fehler": ["Grenzkosten \\(K'([[m]])=0\\) statt Wendestelle \\(K^{\\prime\\prime}([[m]])=0\\) angesetzt","Betriebsminimum \\(k_v'([[m]])=0\\) statt Wendestelle angesetzt","Faktor \\(6\\) in \\(K^{\\prime\\prime}(x)=6ax+2b\\) fälschlich als \\(3\\) gerechnet"]
             },
             "rechnung": {"A": "6*m", "B": "3*m*m", "C": "2*m", "E": "3*m"},
             "varianten": [

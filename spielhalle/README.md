@@ -1,0 +1,44 @@
+# Spielhalle
+
+Einstieg der Arcade-Spiele unter `/spielhalle/`, verlinkt im Drei-Punkte-Menü der Kopfzeile. Man wählt ein Spiel und den Stoff (Checks aus allen Gebieten), dann startet das Spiel. Idee und Entscheidungen stehen in `docs/plattform/spiele.md` (Abschnitt „Spielhalle“); diese Datei beschreibt den Aufbau. Die Planspiele (Bude, Velotec) gehören nicht hierher, sie haben eine eigene Startseite unter `/planspiele/` (`planspiele/README.md`).
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Startseite (Jekyll, Layout `shell`): Spielkacheln, Stoffauswahl aus `_data/checks.json` (Gebiet, Lernbereich, Checks), Leiste mit „Los“. |
+| `spielhalle.js` | Logik der Startseite: Auswahl, Hinweise je Spiel, Abgleich mit URL und Browser, Start. |
+| `spielhalle.css` | Gestaltung der Startseite (Graustufen; Farbe nur in den Vorschaubildern der Spiele). |
+| `stoff.js` | Gemeinsam für Startseite und Spiele: Format der Stoffauswahl, Speichern, Laden der Fragen. |
+| `<spiel>/index.html` | Je Spiel eine eigenständige Seite ohne Jekyll-Kopf (`spurt`, `revier`, `rotstift`), Aufbau in `<spiel>/README.md`. |
+
+## Stoffauswahl
+
+Eine Auswahl ist Text: je Lernbereich (Slug) die Nummern der Checks, Bereiche mit Bindestrich, Lernbereiche mit Semikolon getrennt, z. B. `zufallsgroessen:1-5;binomialverteilung:1,3,4`. Die Startseite schreibt die Lernbereiche wie in der Navigation (Gebiet, dann didaktische Reihenfolge); diese Reihenfolge bestimmt nur die Anordnung (Revier: Kontinente), nicht die Reihenfolge der Fragen.
+
+- **Reihenfolge der Fragen:** in allen Spielen gleich über `Stoff.reihum(checks)`: jeder Check einmal je Runde in zufälliger Reihenfolge, dann neu gemischt, nie derselbe Check zweimal direkt hintereinander. Ein neues Spiel nimmt seine Checks darüber.
+
+- **URL:** Startseite `/spielhalle/?spiel=revier&stoff=…`, Spiel `/spielhalle/revier/?stoff=…`. Beides ist teilbar.
+- **Browser:** `localStorage` `spielhalle-stoff` (letzte Auswahl) und `spielhalle-spiel`. Ein Spiel ohne `?stoff=` nimmt die letzte Auswahl; gibt es keine, geht es zur Startseite.
+- **Laden:** `Stoff.lade()` holt `/checks.json` und je Check `/test/<gebiet>/<lernbereich>/<check_id>.json` und liefert `{ text, lernbereiche: [{ gebiet, lernbereich, titel, url, checks: [{ id, nr, kurz, kann, fragen }] }] }`. Fragen mit `"kurz": false` und Checks ohne Fragen fallen weg. Es gibt keinen Erzeugungsschritt: Änderungen an den Testfragen sind nach dem Jekyll-Build im Spiel.
+
+## Ein Spiel aufnehmen
+
+1. Ordner `spielhalle/<name>/` mit `index.html` (ohne Jekyll-Kopf) und `README.md`.
+2. Im Spiel `<script src="../stoff.js"></script>` laden und im Hauptskript (`<script type="module">`) `const DATEN = await Stoff.lade();`. Die Checks für die Fragen kommen aus `Stoff.reihum(...)`. Das Spiel wählt keinen Stoff selbst; es zeigt `Stoff.beschreibe(DATEN)` und einen Link `Stoff.spielhalle('<name>')` („Stoff ändern“).
+3. Ausgänge zur Spielhalle (`../?spiel=<name>`): im Startbild oben links „← Spielhalle“, während des Spiels ein ✕ in der Kopfzeile, in der Auswertung ein Knopf „Zur Spielhalle“ (Spurt zusätzlich in der Pause).
+   Während einer Partie fragt der Browser beim Verlassen nach (`Stoff.schuetze(() => <Partie läuft>)`, Ereignis `beforeunload`); Startbild und Auswertung lassen sich ohne Rückfrage verlassen.
+4. Kachel in `index.html` ergänzen: `data-spiel` (Ordnername), `data-min` (Mindestzahl an Checks, darunter ist „Los“ gesperrt), optional `data-gut-ab` (darunter erscheint ein Hinweis), Vorschaubild als SVG in der Optik des Spiels, ein Satz zum Spiel, ein Merkmal.
+
+## Prüfen
+
+Die Spiele laden über `fetch` und laufen deshalb nicht per Doppelklick. Ablauf:
+
+```
+bundle exec jekyll build
+python -m http.server 8765 --directory _site
+```
+
+Dann `http://localhost:8765/spielhalle/` im Browser, ohne Fenster z. B. `msedge --headless --virtual-time-budget=10000 --dump-dom <url>`. Sprungmarken der Spiele hängen an die Adresse mit Stoff (siehe deren README).
+
+Stand 2026-12-20: Startseite bei 1280 px und in einem 390 px breiten Rahmen geprüft (Bildschirmfotos), Auswahl aus URL und Browser, Weiterleitung ohne Stoff, alle drei Spiele mit zwei Lernbereichen (Menü, Auswertung, Links ins Training), Selbsttest des Reviers. Nicht geprüft: am echten Handy, Bedienung mit der Tastatur.

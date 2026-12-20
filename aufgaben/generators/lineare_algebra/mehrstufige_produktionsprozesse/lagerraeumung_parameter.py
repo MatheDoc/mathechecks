@@ -1,7 +1,8 @@
 """Check 6: Bestimmung konkreter Produktionsvektoren bei Lagerräumung.
 
 Drei Teilfragen zum mehrdeutigen Produktionsvektor m(t):
-  1. Mengenvorgabe:    von E_i genau w ME
+  1. Mengenvorgabe:    von E_i genau w ME, insgesamt w ME oder von E_i und E_j
+                       zusammen w ME (Varianten zyklisch)
   2. Mengenverhältnis: von E_i k-mal so viele ME wie von E_j
   3. Geldvorgabe:      variable Kosten, Erlös oder Deckungsbeitrag betragen w GE
 """
@@ -19,6 +20,7 @@ from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.shared 
     koeff_erloes,
     koeff_variable_kosten,
     komponente,
+    summe_komponenten,
     numerical_int,
 )
 from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenarien import (
@@ -26,6 +28,34 @@ from aufgaben.generators.lineare_algebra.mehrstufige_produktionsprozesse.szenari
 )
 
 _VIELFACHES = {2: "doppelt so viele", 3: "dreimal so viele"}
+_MENGEN_VARIANTEN = ("einzeln", "gesamt", "paar")
+
+
+def _verb_menge(wert: int) -> str:
+    return "wird" if wert == 1 else "werden"
+
+
+def _mengenfrage(sz: ProduktionsSzenario, gut, variante: str, t: int,
+                 rng: random.Random) -> str | None:
+    """Teilfrage zur Mengenvorgabe für den Zielwert t, None wenn nicht möglich."""
+    if variante == "einzeln":
+        idx = rng.choice([i for i in range(4) if sz.b[i] != 0])
+        wert = komponente(sz, idx, t)
+        return (f"Bestimme \\( t \\) so, dass von {gut.name(idx)} genau {wert} ME "
+                f"produziert {_verb_menge(wert)}.")
+    if variante == "gesamt":
+        if sum(sz.b) == 0:
+            return None
+        wert = summe_komponenten(sz, t)
+        return (f"Bestimme \\( t \\) so, dass insgesamt genau {wert} ME "
+                f"produziert {_verb_menge(wert)}.")
+    paare = [(i, j) for i in range(4) for j in range(i + 1, 4) if sz.b[i] + sz.b[j] != 0]
+    if not paare:
+        return None
+    i, j = rng.choice(paare)
+    wert = komponente(sz, i, t) + komponente(sz, j, t)
+    return (f"Bestimme \\( t \\) so, dass von {gut.name(i)} und {gut.name(j)} zusammen "
+            f"genau {wert} ME produziert {_verb_menge(wert)}.")
 
 
 def _szenario_signatur(sz: ProduktionsSzenario) -> tuple:
@@ -61,7 +91,8 @@ class LagerraeumungParameterGenerator(TaskGenerator):
         tasks: list[Task] = []
         seen: set[tuple] = set()
 
-        for kontext in kontext_folge(seed, count):
+        for nr, kontext in enumerate(kontext_folge(seed, count)):
+            variante = _MENGEN_VARIANTEN[nr % len(_MENGEN_VARIANTEN)]
             gut = kontext.stufen[2]
             for _ in range(300):
                 sz = erzeuge_szenario(rng)
@@ -73,9 +104,10 @@ class LagerraeumungParameterGenerator(TaskGenerator):
                 inner_max = sz.t_max - 1 if sz.t_max - sz.t_min > 2 else sz.t_max
 
                 # --- Frage 1: Mengenvorgabe ---
-                idx1 = rng.choice([i for i in range(4) if sz.b[i] != 0])
                 t1 = rng.randint(inner_min, inner_max)
-                wert1 = komponente(sz, idx1, t1)
+                frage1 = _mengenfrage(sz, gut, variante, t1, rng)
+                if frage1 is None:
+                    continue
 
                 # --- Frage 2: Mengenverhältnis ---
                 kandidaten = _verhaeltnis_kandidaten(sz)
@@ -98,7 +130,7 @@ class LagerraeumungParameterGenerator(TaskGenerator):
 
                 seen.add(sig)
                 fragen = [
-                    f"Bestimme \\( t \\) so, dass von {gut.name(idx1)} genau {wert1} ME produziert werden.",
+                    frage1,
                     f"Bestimme \\( t \\) so, dass von {gut.name(i2)} {_VIELFACHES[k2]} ME "
                     f"produziert werden wie von {gut.name(j2)}.",
                     f"Bestimme \\( t \\) so, dass {groesse} {wert3} GE {verb}.",

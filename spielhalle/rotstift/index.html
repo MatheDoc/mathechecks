@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rotstift – Prototyp</title>
+<script>
+  window.MathJax = { options: { enableMenu: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<script src="../stoff.js"></script>
+<style>
+  :root {
+    --tisch: #1a100a; --holz: #5a3819; --papier: #f7f2e4; --papier2: #ece5d0; --karo: rgba(60, 110, 190, .14);
+    --schrift: #1d2233; --blass: #6a6f80; --tinte: #1b3fa8;
+    --rot: #d92626; --rot-hell: #ff6a5c; --gruen: #15874a; --gruen-hell: #4fd08a;
+    --creme: #f3e9d2; --leise: #b9a88c; --linie: rgba(243, 233, 210, .18);
+    --hand: "Segoe Print", "Bradley Hand", "Noteworthy", "Marker Felt", cursive;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(900px 620px at 50% -8%, var(--holz) 0%, #2d1c10 46%, var(--tisch) 100%) fixed;
+    color: var(--creme); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden; overscroll-behavior: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: var(--rot); }
+  [hidden] { display: none !important; }
+
+  /* ---------- Gerüst: eine Handybreite, auf großen Schirmen mittig ---------- */
+  #app { height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; }
+  #hud { display: flex; align-items: center; gap: 10px; padding: 10px 14px 6px; flex: none; }
+  #hud .marke { font-family: var(--hand); font-weight: 700; font-size: 1.15rem; color: var(--rot-hell); transform: rotate(-3deg); }
+  #pips { flex: 1; display: flex; gap: 4px; justify-content: center; }
+  #pips i { width: 100%; max-width: 18px; height: 7px; border-radius: 3px; background: var(--linie); transition: background .3s, transform .3s; }
+  #pips i.jetzt { background: var(--creme); transform: scaleY(1.5); }
+  #pips i.ok { background: var(--gruen-hell); } #pips i.halb { background: #e9b949; } #pips i.nein { background: var(--rot-hell); }
+  #punkte { font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; min-width: 2.4em; text-align: right; }
+  #punkte.puls { animation: puls .45s ease-out; }
+  @keyframes puls { 40% { transform: scale(1.35); color: var(--gruen-hell); } }
+  #serie { font-size: .8rem; color: var(--leise); min-width: 3.2em; text-align: right; }
+  .rund { background: none; border: 1px solid var(--linie); border-radius: 999px; width: 32px; height: 32px; color: var(--leise); flex: none; padding: 0; }
+  a.rund { display: inline-grid; place-items: center; text-decoration: none; font-size: .9rem; }
+  a.neben { display: inline-flex; align-items: center; text-decoration: none; }
+  .raus { justify-self: start; color: var(--leise); text-decoration: none; font-size: .95rem; }
+  .raus:hover { color: var(--creme); }
+
+  /* ---------- Tisch und Zettel ---------- */
+  #tisch { flex: 1; min-height: 0; position: relative; padding: 10px 16px 8px; display: flex; align-items: center; justify-content: center; }
+  .unterlage { position: absolute; left: 22px; right: 22px; top: 22px; bottom: 16px; border-radius: 6px; background: var(--papier2); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+  .unterlage.u1 { transform: rotate(-2.2deg); } .unterlage.u2 { transform: rotate(1.6deg); background: #f1ebd9; }
+  #zettel {
+    position: relative; width: 100%; min-height: 58%; max-height: 100%; overflow-y: auto; touch-action: pan-y; user-select: none;
+    border-radius: 6px; padding: 14px 16px 18px 38px; color: var(--schrift);
+    background-color: var(--papier);
+    background-image: linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px);
+    background-size: 18px 18px; background-position: -1px -1px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .55);
+    transition: transform .28s cubic-bezier(.2, .8, .3, 1), opacity .25s;
+  }
+  #zettel::before { content: ""; position: absolute; left: 26px; top: 0; bottom: 0; width: 2px; background: rgba(217, 38, 38, .35); }
+  #zettel.zieht { transition: none; cursor: grabbing; }
+  #zettel.rein { animation: rein .32s cubic-bezier(.2, .8, .3, 1); }
+  #zettel.weg-l { transform: translateX(-130%) rotate(-16deg); opacity: 0; }
+  #zettel.weg-r { transform: translateX(130%) rotate(16deg); opacity: 0; }
+  @keyframes rein { from { transform: scale(.9) translateY(14px) rotate(1.5deg); opacity: .3; } }
+  #zettel.ruettel { animation: ruettel .4s; }
+  @keyframes ruettel { 20%, 60% { transform: translateX(-7px) rotate(-1deg); } 40%, 80% { transform: translateX(7px) rotate(1deg); } }
+  .kopf { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blass); }
+  .aufgabe { font-size: 1.06rem; margin: 10px 0 14px; }
+  .antwortfeld { position: relative; display: inline-block; min-width: 150px; max-width: calc(100% + 8px); padding: 6px 12px 10px; margin: 0 -4px; }
+  .antwortfeld .lbl { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blass); }
+  .tinte { font-family: var(--hand); color: var(--tinte); font-size: 1.22rem; line-height: 1.35; padding-right: 34px; }
+  .kringel, .haken { position: absolute; pointer-events: none; overflow: visible; }
+  .kringel { inset: 6px -2px -2px -4px; width: calc(100% + 6px); height: calc(100% - 4px); }
+  .haken { right: 0; top: 50%; width: 40px; height: 40px; margin-top: -18px; }
+  .kringel path, .haken path { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .kringel path { stroke: var(--rot); } .haken path { stroke: var(--gruen); stroke-width: 4.5; }
+  /* Der Strich wird von links nach rechts aufgedeckt (Strichmuster vertragen sich nicht mit non-scaling-stroke). */
+  .kringel, .haken { clip-path: inset(-12px 112% -12px -12px); }
+  .an .kringel, .ab .haken { animation: zeichne .5s ease-out forwards; }
+  @keyframes zeichne { to { clip-path: inset(-12px -12px -12px -12px); } }
+  .randnotiz { margin-top: 10px; display: grid; gap: 6px; }
+  .randnotiz p { font-family: var(--hand); font-size: 1rem; line-height: 1.35; animation: schreib .35s ease-out; }
+  .randnotiz .rot { color: var(--rot); } .randnotiz .gruen { color: var(--gruen); }
+  .randnotiz small { display: block; font-family: system-ui, sans-serif; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  @keyframes schreib { from { opacity: 0; transform: translateX(-8px); } }
+  .stempel {
+    position: absolute; top: 34%; padding: 4px 14px; border: 4px solid; border-radius: 8px; font-weight: 900; font-size: 1.5rem;
+    letter-spacing: .12em; text-transform: uppercase; opacity: 0; pointer-events: none; background: rgba(247, 242, 228, .82);
+  }
+  .stempel.ja { right: 14px; color: var(--gruen); transform: rotate(12deg); }
+  .stempel.nein { left: 34px; color: var(--rot); transform: rotate(-12deg); }
+
+  /* ---------- Fuß: Urteil, Stufe 2, Weiter ---------- */
+  #fuss { flex: none; padding: 6px 16px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+  .urteil { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .urteil button {
+    border: 0; border-radius: 16px; padding: 14px 8px; font-weight: 800; font-size: 1.05rem; color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 5px 0 rgba(0, 0, 0, .35);
+  }
+  .urteil button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+  .urteil .nein { background: linear-gradient(#ee3b3b, #b81818); } .urteil .ja { background: linear-gradient(#22a35f, #0f6e3a); }
+  .urteil svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tipp { text-align: center; font-size: .8rem; color: var(--leise); }
+  .stufe2 h3 { font-family: var(--hand); color: var(--rot-hell); font-size: 1.05rem; margin-bottom: 6px; }
+  .stufe2 { display: grid; gap: 7px; animation: hoch .3s ease-out; }
+  @keyframes hoch { from { transform: translateY(22px); opacity: 0; } }
+  .opt {
+    text-align: left; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--linie); background: rgba(20, 12, 8, .72);
+    display: flex; gap: 10px; align-items: baseline; color: var(--creme);
+  }
+  .opt .nr { color: var(--leise); font-weight: 700; font-size: .85rem; }
+  .opt:not(:disabled):hover { border-color: var(--rot-hell); }
+  .ergebnis { display: flex; align-items: center; gap: 12px; }
+  .ergebnis .text { flex: 1; font-weight: 700; }
+  .ergebnis .text small { display: block; font-weight: 400; color: var(--leise); }
+  .ergebnis .text.gut { color: var(--gruen-hell); } .ergebnis .text.schlecht { color: var(--rot-hell); } .ergebnis .text.halb { color: #e9b949; }
+  .haupt { background: var(--creme); color: #24160c; border: 0; border-radius: 14px; padding: 13px 22px; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+  .haupt:active { transform: translateY(2px); }
+  .neben { background: none; border: 1px solid var(--linie); border-radius: 14px; padding: 12px 16px; color: var(--creme); }
+
+  /* ---------- Ebenen: Menü und Auswertung ---------- */
+  .ebene { position: fixed; inset: 0; overflow-y: auto; z-index: 5; background: radial-gradient(900px 620px at 50% -8%, var(--holz) 0%, #2d1c10 46%, var(--tisch) 100%); }
+  .spalte { max-width: 480px; margin: 0 auto; padding: 22px 16px calc(96px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+  .titel { font-family: var(--hand); font-size: 3rem; line-height: 1; color: var(--rot-hell); transform: rotate(-4deg); margin: 10px 0 4px; text-shadow: 0 3px 0 rgba(0, 0, 0, .4); }
+  .unter { color: var(--leise); }
+  .blatt {
+    position: relative; border-radius: 6px; padding: 14px 16px 16px; color: var(--schrift); background-color: var(--papier);
+    background-image: linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px);
+    background-size: 18px 18px; background-position: -1px -1px; box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+  }
+  .blatt:nth-child(odd) { transform: rotate(-.35deg); } .blatt:nth-child(even) { transform: rotate(.3deg); }
+  .blatt h2 { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blass); margin-bottom: 8px; }
+  .blatt p + p { margin-top: 8px; }
+  .regeln { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .regeln li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
+  .regeln li b:first-child { font-family: var(--hand); color: var(--rot); font-size: 1.2rem; line-height: 1.1; }
+  .stoffzeile { margin: 0; }
+  .stoffzeile a { font-weight: 700; white-space: nowrap; }
+  .start { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--tisch) 40%); z-index: 6; }
+  .start div { max-width: 448px; margin: 0 auto; display: flex; gap: 10px; }
+  .start .haupt { flex: 1; background: linear-gradient(#ee3b3b, #b81818); color: #fff; font-size: 1.05rem; }
+  .start .haupt:disabled { opacity: .45; }
+
+  .note { display: flex; align-items: center; gap: 14px; }
+  .note .kreis { font-family: var(--hand); color: var(--rot); font-size: 2.3rem; line-height: 1; border: 3px solid var(--rot); border-radius: 50% 46% 52% 48%; padding: 12px 14px; transform: rotate(-6deg); white-space: nowrap; }
+  .note .kreis small { font-size: 1rem; }
+  .note b { display: block; font-size: 1.15rem; }
+  .umschalter { display: inline-flex; border: 1.5px solid rgba(29, 34, 51, .3); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+  .umschalter button { border: 0; background: none; padding: 4px 12px; font-size: .84rem; color: var(--blass); }
+  .umschalter button.an { background: var(--schrift); color: var(--papier); }
+  table.vft { width: 100%; border-collapse: collapse; table-layout: fixed; background: rgba(255, 255, 255, .55); }
+  .vft th, .vft td { border: 1.5px solid rgba(29, 34, 51, .55); padding: 6px 4px; text-align: center; vertical-align: top; font-weight: 400; }
+  .vft th { font-size: .8rem; background: rgba(29, 34, 51, .06); }
+  .vft th small, .vft td small { display: block; color: var(--blass); font-size: .72rem; line-height: 1.2; }
+  .vft td b { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+  .vft td.gut b { color: var(--gruen); } .vft td.schlecht b { color: var(--rot); }
+  .vft td.summe b, .vft td.summe { color: var(--blass); }
+  .mini { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; min-height: 15px; margin: 2px 0; }
+  .mini i { width: 10px; height: 13px; border-radius: 2px; background: var(--gruen); opacity: 0; animation: flieg .45s cubic-bezier(.2, .9, .3, 1.3) forwards; }
+  .schlecht .mini i { background: var(--rot); }
+  @keyframes flieg { from { opacity: 0; transform: translateY(-46px) rotate(40deg) scale(1.8); } to { opacity: 1; transform: none; } }
+  .balken { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; margin-top: 10px; }
+  .balken .spur { grid-column: 1 / -1; height: 14px; border-radius: 7px; background: rgba(29, 34, 51, .12); overflow: hidden; }
+  .balken .spur i { display: block; height: 100%; width: 0; border-radius: 7px; transition: width 1s cubic-bezier(.2, .8, .3, 1) .3s; }
+  .balken.gut .spur i { background: var(--gruen); } .balken.schlecht .spur i { background: var(--rot); }
+  .balken b { font-variant-numeric: tabular-nums; }
+  .abstand { margin-top: 10px; font-family: var(--hand); color: var(--rot); }
+  .klein { font-size: .88rem; color: var(--blass); }
+  .fall { border-top: 1.5px dashed rgba(29, 34, 51, .25); padding-top: 10px; margin-top: 10px; }
+  .fall:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .fall .wo { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blass); }
+  .fall .tinte { font-size: 1.05rem; padding: 0; display: inline; }
+  .fall .durch { text-decoration: line-through; text-decoration-color: var(--rot); text-decoration-thickness: 2px; }
+  .fall .rot { font-family: var(--hand); color: var(--rot); } .fall .gruen { font-family: var(--hand); color: var(--gruen); }
+  .nachlegen { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .nachlegen li { display: flex; gap: 10px; align-items: baseline; }
+  .nachlegen a { margin-left: auto; white-space: nowrap; font-weight: 700; }
+  #test { position: fixed; inset: 0; z-index: 9; margin: 0; padding: 16px; overflow: auto; background: #111; color: #ddd; font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <span class="marke">Rotstift</span>
+    <div id="pips"></div>
+    <span id="serie"></span>
+    <span id="punkte">0</span>
+    <button class="rund" id="ton" title="Ton (M)">♪</button>
+    <a class="rund" href="../?spiel=rotstift" title="Spiel verlassen, zur Spielhalle" aria-label="Spiel verlassen, zur Spielhalle">✕</a>
+  </header>
+  <main id="tisch">
+    <div class="unterlage u1"></div><div class="unterlage u2"></div>
+    <article id="zettel"></article>
+  </main>
+  <footer id="fuss"></footer>
+</div>
+<div id="menu" class="ebene"></div>
+<div id="finale" class="ebene" hidden></div>
+<pre id="test" hidden></pre>
+
+<script type="module">
+'use strict';
+/* =====================================================================
+   Teil 1: Reine Logik (ohne DOM)
+   ===================================================================== */
+const ZETTEL_JE_STAPEL = 12;
+const ANTEIL_FALSCH = [0.42, 0.58];        // je Stapel gleichverteilt gezogen: bei 12 Zetteln 5 bis 7 falsche
+const PUNKTE = { urteil: 10, stufe2: 15, fehlalarm: -5, serie: 2, serieMax: 5 };
+const RAENGE = [[0, 'Zweitkorrektur nötig'], [0.5, 'Korrekturassistenz'], [0.7, 'Fachlehrkraft'], [0.85, 'Fachleitung'], [0.95, 'Prüfungsvorsitz']];
+
+function mische(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+/* Zieht bei Fragen mit Varianten eine Wertezeile und füllt die Vorlage (Format: test/README.md). */
+function fassung(q) {
+  if (!q.vorlage || !q.varianten || !q.varianten.length) return q;
+  const zeile = q.varianten[Math.floor(Math.random() * q.varianten.length)];
+  const fuelle = t => t.replace(/\[\[(\w+)\]\]/g, (p, name) => name in zeile ? zeile[name] : p);
+  return { frage: fuelle(q.vorlage.frage), antworten: q.vorlage.antworten.map(fuelle), fehler: q.vorlage.fehler ? q.vorlage.fehler.map(fuelle) : q.fehler };
+}
+
+/* Lässt sich die Antwort ohne die drei anderen beurteilen? Nicht, wenn die Frage die Auswahl selbst
+   vergleicht ("Welcher der vier Graphen verläuft am steilsten?"). Solche Fragen bleiben draußen. */
+const BRAUCHT_AUSWAHL = /\bder (vier|drei|folgenden|genannten)\b|\bfolgende[nrs]?\b/i;
+const einzelnBeurteilbar = q => !BRAUCHT_AUSWAHL.test(q.frage);
+
+/* Zieht eine Frage des Checks (im Stapel noch nicht gestellt, bevorzugt selten gesehen) und macht daraus
+   einen Zettel mit genau einer Antwort. falsch = true zeigt einen der drei Distraktoren und legt Stufe 2 fest:
+   die Korrektur (richtige Antwort aus den drei übrigen wählen). Der fehler-Text des Distraktors ist die Auflösung. */
+function zieheZettel(check, benutzt, gesehen, falsch) {
+  let pool = check.fragen.map((_, i) => i).filter(i => einzelnBeurteilbar(check.fragen[i]));
+  if (!pool.length) pool = check.fragen.map((_, i) => i);
+  let frei = pool.filter(i => !benutzt.has(check.id + '#' + i));
+  if (!frei.length) { pool.forEach(i => benutzt.delete(check.id + '#' + i)); frei = pool; }
+  const min = Math.min(...frei.map(i => gesehen[check.id + '#' + i] || 0));
+  const kand = frei.filter(i => (gesehen[check.id + '#' + i] || 0) === min);
+  const i = kand[Math.floor(Math.random() * kand.length)];
+  const key = check.id + '#' + i, q = fassung(check.fragen[i]);
+  benutzt.add(key); gesehen[key] = (gesehen[key] || 0) + 1;
+  const z = { key, check, text: q.frage, richtig: q.antworten[0], gezeigt: q.antworten[0], istFalsch: !!falsch, fehler: null, stufe2: null };
+  if (falsch) {
+    const d = Math.floor(Math.random() * 3);
+    z.gezeigt = q.antworten[d + 1];
+    z.fehler = q.fehler ? q.fehler[d] : null;
+    const o = mische([0, 1, 2, 3].filter(j => j !== d + 1));
+    z.stufe2 = { optionen: o.map(j => q.antworten[j]), richtig: o.indexOf(0) };
+  }
+  return z;
+}
+/* Ein Stapel: n Zettel, Checks reihum in zufälliger Reihenfolge (Stoff.reihum; folge läuft über mehrere Stapel weiter),
+   knapp die Hälfte bis gut die Hälfte falsch. */
+function baueStapel(checks, benutzt, gesehen, n = ZETTEL_JE_STAPEL, folge = Stoff.reihum(checks)) {
+  const gew = folge.nimm(n);
+  const nf = Math.round(n * (ANTEIL_FALSCH[0] + Math.random() * (ANTEIL_FALSCH[1] - ANTEIL_FALSCH[0])));
+  const falsch = mische(gew.map((_, i) => i < nf));
+  return gew.map((c, i) => zieheZettel(c, benutzt, gesehen, falsch[i]));
+}
+
+/* Wertung. Urteil richtig: 10 Punkte plus 2 je Zettel der laufenden Serie (höchstens +10).
+   Fehlalarm (richtige Antwort angestrichen): −5. Fehler durchgewinkt: 0. Stufe 2 richtig: +15. */
+function bewerteUrteil(z, angestrichen, serie) {
+  const ok = angestrichen === z.istFalsch;
+  const s = ok ? serie + 1 : 0;
+  const punkte = ok ? PUNKTE.urteil + PUNKTE.serie * Math.min(s - 1, PUNKTE.serieMax) : (angestrichen ? PUNKTE.fehlalarm : 0);
+  return { ok, serie: s, punkte };
+}
+function bewerteStufe2(z, wahl) {
+  const ok = wahl === z.stufe2.richtig;
+  return { ok, punkte: ok ? PUNKTE.stufe2 : 0 };
+}
+function maxPunkte(stapel) {
+  return stapel.reduce((s, z, i) => s + PUNKTE.urteil + PUNKTE.serie * Math.min(i, PUNKTE.serieMax) + (z.istFalsch ? PUNKTE.stufe2 : 0), 0);
+}
+function rang(quote) {
+  let r = RAENGE[0][1];
+  for (const [ab, name] of RAENGE) if (quote >= ab) r = name;
+  return r;
+}
+
+/* Vier-Felder-Tafel der eigenen Korrektur. A: Antwort ist falsch (Spalten), B: angestrichen (Zeilen).
+   Reihenfolge wie in docs/inhalte.md: [A∩B, A∩B̄, Ā∩B, Ā∩B̄]. */
+function tafel(zuege) {
+  const t = [0, 0, 0, 0];
+  for (const zg of zuege) t[(zg.zettel.istFalsch ? 0 : 2) + (zg.angestrichen ? 0 : 1)]++;
+  return t;
+}
+function quoten(t) {
+  const [ab, anb, nab, nanb] = t, n = ab + anb + nab + nanb, a = ab + anb, na = nab + nanb, b = ab + nab;
+  const q = (z, nn) => nn > 0 ? z / nn : null;
+  return {
+    n, a, na, b, nb: anb + nanb,
+    pA: q(a, n), pB: q(b, n),
+    pAB: q(ab, a),          // P_A(B): Anteil der gefundenen Fehler
+    pNAB: q(nab, na),       // P_Ā(B): Fehlalarmquote
+    pBA: q(ab, b),          // P_B(A): Wie oft ein Strich wirklich einen Fehler trifft
+    abstand: a > 0 && na > 0 ? ab / a - nab / na : null,
+  };
+}
+/* Tendenz der Korrektur: mehr Fehlalarme als übersehene Fehler heißt streng, umgekehrt milde. */
+function tendenz(t) {
+  const [, anb, nab] = t;
+  if (anb + nab === 0) return 'fehlerfrei';
+  if (nab >= anb + 2) return 'streng';
+  if (anb >= nab + 2) return 'milde';
+  return 'ausgewogen';
+}
+
+/* Ein Stapel ohne Oberfläche. wissen: Wahrscheinlichkeit, einen Zettel (und Stufe 2) sicher zu können;
+   sonst: was ohne Wissen geschieht ('wuerfeln', 'an' = alles anstreichen, 'ab' = alles abhaken). */
+function simuliereStapel(checks, wissen, sonst) {
+  const stapel = baueStapel(checks, new Set(), {});
+  let punkte = 0, serie = 0; const zuege = [];
+  for (const z of stapel) {
+    const weiss = Math.random() < wissen;
+    const an = weiss ? z.istFalsch : sonst === 'an' ? true : sonst === 'ab' ? false : Math.random() < 0.5;
+    const u = bewerteUrteil(z, an, serie); serie = u.serie; punkte += u.punkte;
+    const zg = { zettel: z, angestrichen: an, urteilOk: u.ok, wahl: -1, stufe2Ok: null };
+    if (z.istFalsch && an) {
+      zg.wahl = Math.random() < wissen ? z.stufe2.richtig : Math.floor(Math.random() * 3);
+      const s = bewerteStufe2(z, zg.wahl); zg.stufe2Ok = s.ok; punkte += s.punkte;
+    }
+    zuege.push(zg);
+  }
+  return { stapel, zuege, punkte: Math.max(0, punkte), max: maxPunkte(stapel) };
+}
+function selbsttest(lernbereiche, laeufe = 2000) {
+  const aus = [];
+  const alle = lernbereiche.flatMap(lb => lb.checks);
+  // 1. Jede Frage mehrfach als falscher Zettel ziehen und die Stufe 2 prüfen.
+  let fehler = 0;
+  for (const lb of lernbereiche) {
+    let n = 0;
+    for (const c of lb.checks) for (let i = 0; i < c.fragen.length; i++) {
+      if (!einzelnBeurteilbar(c.fragen[i])) { aus.push(`ausgelassen (braucht die Auswahl): ${c.id} Frage ${i + 1}`); continue; }
+      n++;
+      for (let w = 0; w < 12; w++) {
+        const z = zieheZettel({ id: c.id, fragen: [c.fragen[i]] }, new Set(), {}, true), s = z.stufe2;
+        const melde = was => { fehler++; aus.push(`FEHLER ${c.id} Frage ${i + 1}: ${was}`); };
+        if (z.gezeigt === z.richtig) melde('gezeigte falsche Antwort gleicht der richtigen');
+        if (s.optionen.length !== 3 || new Set(s.optionen).size !== 3) melde('Stufe 2 ohne drei verschiedene Optionen');
+        if (s.optionen[s.richtig] !== z.richtig) melde('Korrektur zeigt nicht auf die richtige Antwort');
+        if (s.optionen.includes(z.gezeigt)) melde('Korrektur enthält die gezeigte Antwort');
+      }
+    }
+    aus.push(`${lb.titel}: ${n} Fragen`);
+  }
+  aus.push(fehler ? `${fehler} Fehler in den Zetteln` : 'Alle Zettel in Ordnung.', '');
+  // 2. Strategien: Wer rechnet, muss besser abschneiden als wer probiert.
+  aus.push(`Strategien, je ${laeufe} Stapel (Mittelwerte):`, 'Strategie                      Punkte  Anteil   P_A(B)  P_nA(B)  P_B(A)');
+  const reihen = [['würfelt', 0, 'wuerfeln'], ['streicht alles an', 0, 'an'], ['hakt alles ab', 0, 'ab'], ['kann 50 %, würfelt sonst', 0.5, 'wuerfeln'], ['kann 75 %, würfelt sonst', 0.75, 'wuerfeln'], ['kann 75 %, hakt sonst ab', 0.75, 'ab'], ['kann 75 %, streicht sonst an', 0.75, 'an'], ['kann alles', 1, 'wuerfeln']];
+  for (const [name, w, sonst] of reihen) {
+    let p = 0, anteil = 0; const t = [0, 0, 0, 0];
+    for (let l = 0; l < laeufe; l++) {
+      const r = simuliereStapel(alle, w, sonst); p += r.punkte; anteil += r.punkte / r.max;
+      tafel(r.zuege).forEach((x, k) => { t[k] += x; });
+    }
+    const q = quoten(t), f = x => x === null ? '   –  ' : (100 * x).toFixed(1).padStart(5) + ' %';
+    aus.push(`${name.padEnd(30)} ${(p / laeufe).toFixed(1).padStart(6)}  ${f(anteil / laeufe)}  ${f(q.pAB)}  ${f(q.pNAB)}  ${f(q.pBA)}`);
+  }
+  return aus.join('\n');
+}
+
+function zahl(x, nks = 0) {             // deutsche Schreibweise
+  const [g, d] = Math.abs(x).toFixed(nks).split('.');
+  return (x < 0 ? '−' : '') + g + (d ? ',' + d : '');
+}
+const prozent = q => q === null ? '–' : zahl(100 * q) + '\u00a0%';
+const vz = x => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x);
+
+/* =====================================================================
+   Teil 2: Zustand und Ablauf
+   ===================================================================== */
+if (typeof document !== 'undefined') {
+const DATEN = await Stoff.lade();
+const ALLE = DATEN.lernbereiche.flatMap((lb, li) => lb.checks.map(c => ({ ...c, lb, li })));
+const SPEICHER = 'rotstift-proto-v1';
+let merk = { best: 0, stapel: 0, tafel: [0, 0, 0, 0], gesehen: {}, ton: true };
+try { merk = Object.assign(merk, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(merk)); } catch (e) {} }
+
+let G = null;          // laufender Stapel
+Stoff.schuetze(() => G && G.phase !== 'finale' && document.getElementById('menu').hidden);
+let auto = null;       // automatischer Durchlauf (Sprungmarke #auto)
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function setze(els) { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(els).catch(() => {}); }
+
+let audio = null;
+function klang(art) {
+  if (!merk.ton) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const toene = { gut: [[523, 0], [784, .09]], sehrgut: [[523, 0], [659, .08], [784, .16], [1047, .24]], schlecht: [[196, 0], [147, .12]], strich: [[330, 0]], ende: [[392, 0], [523, .12], [659, .24], [784, .36]] }[art] || [];
+    for (const [f, t] of toene) {
+      const o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime + t;
+      o.type = art === 'schlecht' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.07, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+      o.connect(g).connect(audio.destination); o.start(t0); o.stop(t0 + 0.25);
+    }
+  } catch (e) {}
+}
+
+let FOLGE = null;   // Reihenfolge der Checks, läuft über die Stapel einer Sitzung weiter
+function neuerStapel() {
+  const checks = ALLE;
+  const benutzt = new Set();
+  FOLGE = FOLGE || Stoff.reihum(checks);
+  const stapel = baueStapel(checks, benutzt, merk.gesehen, ZETTEL_JE_STAPEL, FOLGE);
+  G = { stapel, i: 0, phase: 'urteil', punkte: 0, serie: 0, zuege: [], max: maxPunkte(stapel), zaehlt: true };
+  sichere();
+  $('menu').hidden = true; $('finale').hidden = true;
+  zeigeZettel(true);
+}
+
+/* Stufe 1: abhaken (angestrichen = false) oder anstreichen (true). */
+function urteile(angestrichen) {
+  if (!G || G.phase !== 'urteil') return;
+  const z = G.stapel[G.i], u = bewerteUrteil(z, angestrichen, G.serie);
+  const zg = { zettel: z, angestrichen, urteilOk: u.ok, wahl: -1, stufe2Ok: null, punkte: u.punkte };
+  G.zuege.push(zg); G.serie = u.serie; G.punkte = Math.max(0, G.punkte + u.punkte);
+  const el = $('zettel'); el.style.transform = ''; el.classList.remove('zieht');
+  el.querySelectorAll('.stempel').forEach(s => { s.style.opacity = 0; });
+  el.querySelector('.antwortfeld').classList.add(z.istFalsch ? 'an' : 'ab');   // gezeichnet wird die Wahrheit
+  if (!u.ok) { el.classList.remove('ruettel'); void el.offsetWidth; el.classList.add('ruettel'); }
+  if (z.istFalsch && angestrichen) {
+    G.phase = 'stufe2'; klang('strich');
+  } else {
+    G.phase = 'rueck'; klang(u.ok ? 'gut' : 'schlecht');
+    if (!u.ok) schreibeRand(zg);
+  }
+  hud(u.punkte > 0); maleFuss();
+  if (G.phase === 'rueck' && u.ok && !auto) G.timer = setTimeout(weiter, 950);
+}
+/* Stufe 2: korrigieren (richtige Antwort aus drei wählen). */
+function waehle(i) {
+  if (!G || G.phase !== 'stufe2') return;
+  const zg = G.zuege[G.zuege.length - 1], s = bewerteStufe2(zg.zettel, i);
+  zg.wahl = i; zg.stufe2Ok = s.ok; zg.punkte += s.punkte; G.punkte += s.punkte;
+  G.phase = 'rueck'; klang(s.ok ? 'sehrgut' : 'schlecht');
+  schreibeRand(zg); hud(s.ok); maleFuss();
+}
+function weiter() {
+  if (!G || G.phase !== 'rueck') return;
+  clearTimeout(G.timer);
+  const zg = G.zuege[G.zuege.length - 1], el = $('zettel');
+  G.phase = 'wechsel';
+  el.classList.add(zg.angestrichen ? 'weg-l' : 'weg-r');
+  setTimeout(() => {
+    G.i++;
+    if (G.i >= G.stapel.length) return beende();
+    G.phase = 'urteil'; zeigeZettel(true);
+  }, 240);
+}
+function beende() {
+  G.phase = 'finale';
+  if (G.zaehlt) {
+    merk.best = Math.max(merk.best, G.punkte); merk.stapel++;
+    tafel(G.zuege).forEach((x, k) => { merk.tafel[k] += x; });
+    sichere();
+  }
+  klang('ende');
+  zeigeFinale();
+}
+
+/* =====================================================================
+   Teil 3: Darstellung
+   ===================================================================== */
+const KRINGEL = 'M9,24 C4,8 34,2 62,3 C92,4 99,18 94,27 C88,38 44,40 20,36 C4,33 3,20 14,11';
+function zeigeZettel(neu) {
+  const z = G.stapel[G.i], el = $('zettel');
+  el.className = neu ? 'rein' : ''; el.style.transform = ''; el.scrollTop = 0;
+  el.innerHTML =
+    `<div class="kopf"><span>${esc(z.check.lb.titel)}</span><span>Check ${z.check.nr}: ${esc(z.check.kurz)}</span></div>
+     <p class="aufgabe">${esc(z.text)}</p>
+     <div class="antwortfeld"><span class="lbl">Antwort</span><div class="tinte">${esc(z.gezeigt)}</div>
+       <svg class="kringel" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${KRINGEL}"/></svg>
+       <svg class="haken" viewBox="0 0 40 40"><path d="M5,22 L15,33 L36,6"/></svg>
+     </div>
+     <div class="randnotiz" id="rand"></div>
+     <div class="stempel ja">stimmt</div><div class="stempel nein">Fehler</div>`;
+  setze([el]); hud(false); maleFuss();
+}
+/* Rotstift am Rand: was übersehen, falsch angestrichen oder in Stufe 2 gewählt wurde. */
+function schreibeRand(zg) {
+  const z = zg.zettel, r = $('rand'); let h = '';
+  if (!z.istFalsch) {
+    h = `<p class="gruen"><small>Fehlalarm</small>Die Antwort stimmt.</p>`;
+  } else {
+    if (!zg.angestrichen) h += `<p class="rot"><small>Fehler übersehen</small>${esc(z.fehler || 'Die Antwort ist falsch.')}</p>`;
+    else if (z.fehler) h += `<p class="rot"><small>Zum Fehler</small>${esc(z.fehler)}</p>`;
+    h += `<p class="gruen"><small>Richtig</small>${esc(z.richtig)}</p>`;
+  }
+  r.innerHTML = h; setze([r]);
+  requestAnimationFrame(() => { const el = $('zettel'); el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); });
+}
+function hud(puls) {
+  $('pips').innerHTML = G.stapel.map((_, i) => {
+    const zg = G.zuege[i];
+    const k = !zg ? (i === G.i ? 'jetzt' : '') : !zg.urteilOk ? 'nein' : zg.stufe2Ok === false ? 'halb' : 'ok';
+    return `<i class="${k}"></i>`;
+  }).join('');
+  const p = $('punkte'); p.textContent = G.punkte;
+  if (puls) { p.classList.remove('puls'); void p.offsetWidth; p.classList.add('puls'); }
+  $('serie').textContent = G.serie >= 2 ? `${G.serie}\u00a0in Folge` : '';
+  $('ton').style.opacity = merk.ton ? 1 : .4;
+}
+function maleFuss() {
+  const f = $('fuss'), z = G.stapel[G.i];
+  if (G.phase === 'urteil') {
+    f.innerHTML = `<div class="urteil">
+        <button class="nein" id="bNein"><svg viewBox="0 0 24 24"><path d="M5,5 L19,19 M19,5 L5,19"/></svg>Fehler</button>
+        <button class="ja" id="bJa">Stimmt<svg viewBox="0 0 24 24"><path d="M4,13 L10,19 L21,5"/></svg></button>
+      </div><p class="tipp">Wischen oder tippen. Keine Uhr: Rechne in Ruhe nach.</p>`;
+    $('bNein').onclick = () => urteile(true); $('bJa').onclick = () => urteile(false);
+  } else if (G.phase === 'stufe2') {
+    f.innerHTML = `<div class="stufe2"><h3>Richtig angestrichen. Was wäre richtig?</h3>
+      ${z.stufe2.optionen.map((o, i) => `<button class="opt" data-i="${i}"><span class="nr">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+    f.querySelectorAll('.opt').forEach(b => { b.onclick = () => waehle(+b.dataset.i); });
+    setze([f]);
+  } else if (G.phase === 'rueck') {
+    const zg = G.zuege[G.zuege.length - 1];
+    let k = 'gut', t = 'Zu Recht abgehakt', u = '';
+    if (!zg.urteilOk) { k = 'schlecht'; t = zg.angestrichen ? 'Fehlalarm' : 'Fehler durchgewinkt'; u = zg.angestrichen ? 'Die Antwort war richtig.' : 'Die Antwort war falsch.'; }
+    else if (zg.stufe2Ok === true) { t = 'Fehler gefunden und korrigiert'; }
+    else if (zg.stufe2Ok === false) { k = 'halb'; t = 'Fehler gefunden'; u = 'Die Korrektur stimmt nicht.'; }
+    f.innerHTML = `<div class="ergebnis"><div class="text ${k}">${t} <span>${vz(zg.punkte)}</span>${u ? `<small>${u}</small>` : ''}</div>
+      <button class="haupt" id="bWeiter">${G.i + 1 < G.stapel.length ? 'Weiter' : 'Auswertung'}</button></div>`;
+    $('bWeiter').onclick = weiter;
+  }
+}
+
+/* ---------- Eingabe: Wischen, Tasten ---------- */
+(function () {
+  const el = $('zettel'); let start = null, dx = 0;
+  const stempel = () => {
+    const ja = el.querySelector('.stempel.ja'), nein = el.querySelector('.stempel.nein');
+    if (ja) ja.style.opacity = Math.max(0, Math.min(1, dx / 90)); if (nein) nein.style.opacity = Math.max(0, Math.min(1, -dx / 90));
+  };
+  el.addEventListener('pointerdown', e => {
+    if (!G || G.phase !== 'urteil') return;
+    start = e.clientX; dx = 0; el.classList.add('zieht'); el.classList.remove('rein');
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  el.addEventListener('pointermove', e => {
+    if (start === null) return;
+    dx = e.clientX - start; el.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`; stempel();
+  });
+  const ende = abbruch => {
+    if (start === null) return;
+    start = null; el.classList.remove('zieht');
+    if (!abbruch && Math.abs(dx) > 80) urteile(dx < 0);
+    else { el.style.transform = ''; dx = 0; stempel(); }
+  };
+  el.addEventListener('pointerup', () => ende(false));
+  el.addEventListener('pointercancel', () => ende(true));
+})();
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 'm') { merk.ton = !merk.ton; sichere(); if (G) hud(false); return; }
+  if (!G || !$('menu').hidden || !$('finale').hidden) return;
+  if (G.phase === 'urteil') {
+    if (k === 'arrowleft' || k === 'f') urteile(true);
+    if (k === 'arrowright' || k === 's') urteile(false);
+  } else if (G.phase === 'stufe2') {
+    if (k >= '1' && k <= '3') waehle(+k - 1);
+  } else if (G.phase === 'rueck') {
+    if (k === 'enter' || k === ' ') { e.preventDefault(); weiter(); }
+  }
+});
+$('ton').onclick = () => { merk.ton = !merk.ton; sichere(); if (G) hud(false); };
+
+/* =====================================================================
+   Teil 4: Menü und Auswertung
+   ===================================================================== */
+function zeigeMenu() {
+  const m = $('menu'); m.hidden = false; $('finale').hidden = true;
+  m.innerHTML = `<div class="spalte">
+    <a class="raus" href="../?spiel=rotstift">← Spielhalle</a>
+    <div><h1 class="titel">Rotstift</h1><p class="unter">Du korrigierst. Ein Stapel hat ${ZETTEL_JE_STAPEL} Zettel und dauert etwa drei Minuten.</p></div>
+    <section class="blatt"><h2>So geht es</h2><ul class="regeln">
+      <li><b>1</b><span>Auf jedem Zettel steht eine Frage mit <b>einer</b> Antwort. Stimmt sie, hakst du ab (nach rechts). Stimmt sie nicht, streichst du an (nach links).</span></li>
+      <li><b>2</b><span>Hast du einen Fehler gefunden, korrigierst du ihn: Welche von drei Antworten wäre richtig? Danach schreibt der Rotstift an den Rand, welcher Fehler dahintersteckt.</span></li>
+      <li><b>3</b><span>Richtiges Urteil ${PUNKTE.urteil} Punkte (in Serie mehr), Korrektur ${PUNKTE.stufe2}. Wer eine richtige Antwort anstreicht, verliert ${-PUNKTE.fehlalarm}. Es läuft keine Uhr.</span></li>
+    </ul></section>
+    <section class="blatt"><h2>Stoff</h2><p class="stoffzeile">${esc(Stoff.beschreibe(DATEN))}. <a href="${Stoff.spielhalle('rotstift')}">Stoff ändern</a></p></section>
+    ${merk.stapel ? `<p class="unter">Bisher ${merk.stapel} ${'Stapel'} korrigiert, Bestwert ${merk.best} Punkte.</p>` : ''}
+  </div>
+  <div class="start"><div><button class="haupt" id="bStart">Stapel korrigieren</button></div></div>`;
+  $('bStart').onclick = neuerStapel;
+}
+const mini = n => `<div class="mini">${Array.from({ length: Math.min(n, 24) }, (_, i) => `<i style="animation-delay:${(0.25 + i * 0.07).toFixed(2)}s"></i>`).join('')}</div>`;
+function maleTafel(t, mitZetteln) {
+  const q = quoten(t), [ab, anb, nab, nanb] = t, m = n => mitZetteln ? mini(n) : '';
+  const balken = (k, name, wert) => `<div class="balken ${k}"><span>${name}</span><b>${prozent(wert)}</b><div class="spur"><i data-w="${wert === null ? 0 : 100 * wert}"></i></div></div>`;
+  let urteil;
+  if (q.abstand === null) urteil = 'Für den Vergleich braucht es falsche und richtige Antworten im Stapel.';
+  else if (q.abstand >= 0.75) urteil = `Abstand ${zahl(100 * q.abstand)} Prozentpunkte: Dein Rotstift trennt falsch von richtig sehr sicher.`;
+  else if (q.abstand >= 0.4) urteil = `Abstand ${zahl(100 * q.abstand)} Prozentpunkte: Dein Rotstift trennt falsch von richtig deutlich, aber nicht sicher.`;
+  else if (q.abstand > 0.1) urteil = `Abstand ${zahl(100 * q.abstand)} Prozentpunkte: Dein Rotstift ist nur wenig besser als ein Würfel.`;
+  else urteil = `Abstand ${zahl(100 * q.abstand)} Prozentpunkte: Von einem Würfel ist dein Rotstift hier nicht zu unterscheiden.`;
+  const el = $('tafelfeld');
+  el.innerHTML = `<table class="vft">
+      <tr><th></th><th>\\(A\\)<small>Antwort falsch</small></th><th>\\(\\overline{A}\\)<small>Antwort richtig</small></th><th>Summe</th></tr>
+      <tr><th>\\(B\\)<small>angestrichen</small></th><td class="gut"><b>${ab}</b>${m(ab)}<small>Fehler gefunden</small></td><td class="schlecht"><b>${nab}</b>${m(nab)}<small>Fehlalarm</small></td><td class="summe"><b>${q.b}</b></td></tr>
+      <tr><th>\\(\\overline{B}\\)<small>abgehakt</small></th><td class="schlecht"><b>${anb}</b>${m(anb)}<small>durchgewinkt</small></td><td class="gut"><b>${nanb}</b>${m(nanb)}<small>zu Recht</small></td><td class="summe"><b>${q.nb}</b></td></tr>
+      <tr><th>Summe</th><td class="summe"><b>${q.a}</b></td><td class="summe"><b>${q.na}</b></td><td class="summe"><b>${q.n}</b></td></tr>
+    </table>
+    ${balken('gut', 'Fehler gefunden: \\(P_A(B)\\)', q.pAB)}
+    ${balken('schlecht', 'Fehlalarm: \\(P_{\\overline{A}}(B)\\)', q.pNAB)}
+    <p class="abstand">${urteil}</p>
+    <p class="klein">Falsch waren ${q.a} von ${q.n} Antworten, \\(P(A)=${zahl(100 * (q.pA || 0))}\\,\\%\\). ${q.pBA === null
+      ? 'Du hast nichts angestrichen, deshalb gibt es \\(P_B(A)\\) nicht.'
+      : `Unter deinen ${q.b} Strichen waren ${ab} echte Fehler: \\(P_B(A)=${zahl(100 * q.pBA)}\\,\\%\\).`}</p>`;
+  setze([el]);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.spur i').forEach(i => { i.style.width = i.dataset.w + '%'; })));
+}
+function zeigeFinale() {
+  const f = $('finale'); f.hidden = false; f.scrollTop = 0;
+  const t = tafel(G.zuege), quote = G.max ? G.punkte / G.max : 0;
+  const s2 = G.zuege.filter(z => z.stufe2Ok !== null), s2ok = s2.filter(z => z.stufe2Ok).length;
+  const ten = { fehlerfrei: 'Kein einziges Fehlurteil in diesem Stapel.', streng: 'Du korrigierst eher zu streng: Du streichst Richtiges an. Rechne nach, bevor du anstreichst.', milde: 'Du korrigierst eher zu milde: Du winkst Fehler durch. Was plausibel aussieht, ist noch nicht richtig.', ausgewogen: 'Deine Fehlurteile verteilen sich auf beide Seiten: weder zu streng noch zu milde.' }[tendenz(t)];
+  const wo = z => `${esc(z.check.lb.titel)}, Check ${z.check.nr}: ${esc(z.check.kurz)}`;
+  const durch = G.zuege.filter(z => z.zettel.istFalsch && !z.angestrichen), alarm = G.zuege.filter(z => !z.zettel.istFalsch && z.angestrichen), s2falsch = s2.filter(z => !z.stufe2Ok);
+  const fall = (zg, art) => {
+    const z = zg.zettel;
+    let h = `<div class="fall"><p class="wo">${wo(z)}</p><p>${esc(z.text)}</p>`;
+    if (art === 'alarm') h += `<p><span class="tinte">${esc(z.gezeigt)}</span></p><p class="gruen">Das stimmt. Du hast es angestrichen.</p>`;
+    else {
+      h += `<p><span class="tinte durch">${esc(z.gezeigt)}</span></p>`;
+      if (z.fehler) h += `<p class="rot">${esc(z.fehler)}</p>`;
+      if (art === 's2') h += `<p class="klein">Deine Korrektur: ${esc(z.stufe2.optionen[zg.wahl])}</p>`;
+      h += `<p class="gruen">Richtig: ${esc(z.richtig)}</p>`;
+    }
+    return h + '</div>';
+  };
+  // Checks mit mindestens einem Fehlurteil oder einer falschen Korrektur
+  const schwach = new Map();
+  for (const zg of G.zuege) if (!zg.urteilOk || zg.stufe2Ok === false) schwach.set(zg.zettel.check.id, zg.zettel.check);
+  const gesamt = merk.stapel >= 2 && G.zaehlt;
+
+  f.innerHTML = `<div class="spalte">
+    <div><h1 class="titel">Korrigiert.</h1></div>
+    <section class="blatt"><div class="note"><div class="kreis">${G.punkte}<small>\u00a0/\u00a0${G.max}</small></div>
+      <div><b>${rang(quote)}</b><span class="klein">${t[0] + t[3]} von ${G.zuege.length} Urteilen richtig${s2.length ? `, ${s2ok} von ${s2.length} Korrekturen` : ''}.${G.zaehlt ? ` Bestwert ${merk.best}.` : ''}</span></div></div></section>
+    <section class="blatt"><h2>Deine Korrektur als Vier-Felder-Tafel</h2>
+      ${gesamt ? `<div class="umschalter"><button class="an" id="uDieser">Dieser Stapel</button><button id="uAlle">Alle ${merk.stapel} Stapel</button></div>` : ''}
+      <div id="tafelfeld"></div></section>
+    <section class="blatt"><h2>Die Idee dahinter</h2>
+      <p>Wer würfelt, streicht falsche und richtige Antworten gleich oft an: \\(P_A(B)=P_{\\overline{A}}(B)\\). Dann sind \\(A\\) und \\(B\\) stochastisch unabhängig, und ein Strich sagt nichts: \\(P_B(A)=P(A)\\).</p>
+      <p>Je weiter deine beiden Quoten auseinanderliegen, desto mehr ist dein Rotstift wert. ${ZETTEL_JE_STAPEL} Zettel sind eine kleine Stichprobe; über mehrere Stapel werden die Quoten verlässlicher.</p>
+      <p><b>${ten}</b></p>
+      ${s2.length ? `<p class="klein">Korrekturen: ${s2ok} von ${s2.length} richtig. Wer nur rät, trifft hier ein Drittel.</p>` : ''}</section>
+    ${durch.length ? `<section class="blatt"><h2>Durchgewinkt (${durch.length})</h2><p class="klein">Diese Fehler hast du für richtig gehalten. Gut möglich, dass du sie selbst machst.</p>${durch.map(z => fall(z, 'durch')).join('')}</section>` : ''}
+    ${alarm.length ? `<section class="blatt"><h2>Fehlalarm (${alarm.length})</h2>${alarm.map(z => fall(z, 'alarm')).join('')}</section>` : ''}
+    ${s2falsch.length ? `<section class="blatt"><h2>Gefunden, aber falsch korrigiert (${s2falsch.length})</h2>${s2falsch.map(z => fall(z, 's2')).join('')}</section>` : ''}
+    <section class="blatt"><h2>Hier nachlegen</h2>${schwach.size
+      ? `<ul class="nachlegen">${[...schwach.values()].map(c => `<li><span>${esc(c.lb.titel)}, Check ${c.nr}: ${esc(c.kurz)}</span><a href="${c.lb.url}training.html" target="_blank" rel="noopener">Training</a></li>`).join('')}</ul>`
+      : '<p>Nichts offen. Nimm beim nächsten Stapel mehr Checks dazu.</p>'}</section>
+  </div>
+  <div class="start"><div><a class="neben" href="../?spiel=rotstift">Spielhalle</a><button class="haupt" id="bNoch">Nächster Stapel</button></div></div>`;
+  setze([f]);
+  maleTafel(t, true);
+  if (gesamt) {
+    $('uDieser').onclick = () => { $('uDieser').className = 'an'; $('uAlle').className = ''; maleTafel(t, true); };
+    $('uAlle').onclick = () => { $('uAlle').className = 'an'; $('uDieser').className = ''; maleTafel(merk.tafel, false); };
+  }
+  $('bNoch').onclick = neuerStapel;
+}
+
+/* ---------- Start und Sprungmarken zum Prüfen ----------
+   #test            Selbsttest der Logik (Zettel, Strategien)
+   #spiel           ohne Menü in den ersten Stapel
+   #korrektur       erster Zettel steht schon in Stufe 2
+   #auto, #auto=5   spielt einen Stapel automatisch (hält vor Zettel 5 an)
+   #finale          ausgewürfelter Stapel, direkt zur Auswertung (zählt nicht für den Speicher) */
+function automat(haltBei) {
+  auto = setInterval(() => {
+    if (!G || G.phase === 'finale') { clearInterval(auto); auto = null; return; }
+    if (haltBei && G.i + 1 >= haltBei && G.phase === 'urteil') { clearInterval(auto); auto = null; return; }
+    const z = G.stapel[G.i], weiss = Math.random() < 0.75;
+    if (G.phase === 'urteil') urteile(weiss ? z.istFalsch : Math.random() < 0.5);
+    else if (G.phase === 'stufe2') waehle(weiss ? z.stufe2.richtig : Math.floor(Math.random() * 3));
+    else if (G.phase === 'rueck') weiter();
+  }, 350);
+}
+const marke = location.hash.slice(1).split('=');
+if (marke[0] === 'test') {
+  $('test').hidden = false; $('test').textContent = 'Selbsttest läuft …';
+  setTimeout(() => { $('test').textContent = selbsttest(DATEN.lernbereiche); }, 30);
+} else if (marke[0] === 'finale') {
+  const r = simuliereStapel(ALLE, 0.7, 'wuerfeln');
+  G = { stapel: r.stapel, i: r.stapel.length, phase: 'finale', punkte: r.punkte, serie: 0, zuege: r.zuege, max: r.max, zaehlt: false };
+  $('menu').hidden = true; zeigeFinale();
+} else if (marke[0] === 'korrektur') {
+  neuerStapel(); G.zaehlt = false;
+  const k = G.stapel.findIndex(z => z.istFalsch);
+  [G.stapel[0], G.stapel[k]] = [G.stapel[k], G.stapel[0]];
+  G.max = maxPunkte(G.stapel); zeigeZettel(false);
+  urteile(true);
+} else if (marke[0] === 'spiel' || marke[0] === 'auto') {
+  neuerStapel();
+  if (marke[0] === 'auto') { G.zaehlt = false; automat(+marke[1] || 0); }
+} else {
+  zeigeMenu();
+}
+}
+if (typeof module !== 'undefined') module.exports = { fassung, einzelnBeurteilbar, zieheZettel, baueStapel, bewerteUrteil, bewerteStufe2, maxPunkte, rang, tafel, quoten, tendenz, simuliereStapel, selbsttest };
+</script>
+</body>
+</html>

@@ -1550,7 +1550,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>die zweite Ableitung \(f''(2)\)</p>]]></text>
+      <text><![CDATA[<p>die zweite Ableitung \(f^{\prime\prime}(2)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zweite Ableitung fälschlich zur Berechnung der y-Koordinate verwendet</p>]]></text>
       </feedback>
@@ -3266,7 +3266,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f''(x_0)=0\)</p>]]></text>
+      <text><![CDATA[<p>\(f^{\prime\prime}(x_0)=0\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Notwendige Extremstellenbedingung mit einer Wendestellenbedingung verwechselt</p>]]></text>
       </feedback>
@@ -3336,7 +3336,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f''(x_0)>0\). Welche Art von Extrempunkt liegt vor?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f^{\prime\prime}(x_0)>0\). Welche Art von Extrempunkt liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3389,7 +3389,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f''(x_0)<0\). Welche Art von Extrempunkt liegt vor?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f^{\prime\prime}(x_0)<0\). Welche Art von Extrempunkt liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3637,7 +3637,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(x_0\) in \(f''(x)\) einsetzen</p>]]></text>
+      <text><![CDATA[<p>\(x_0\) in \(f^{\prime\prime}(x)\) einsetzen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Krümmungswert statt der y-Koordinate berechnet</p>]]></text>
       </feedback>
@@ -3654,7 +3654,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__07-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f(2)=3\), \(f'(2)=0\) und \(f''(2)<0\). Welcher Extrempunkt liegt vor?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f(2)=3\), \(f'(2)=0\) und \(f^{\prime\prime}(2)<0\). Welcher Extrempunkt liegt vor?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3731,13 +3731,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(f'(x)=0\) lösen, mit \(f''\) prüfen, y-Wert mit \(f\) berechnen</p>]]></text>
+      <text><![CDATA[<p>\(f'(x)=0\) lösen, mit \(f^{\prime\prime}\) prüfen, y-Wert mit \(f\) berechnen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f(x)=0\) lösen, mit \(f'\) prüfen, y-Wert mit \(f''\) berechnen</p>]]></text>
+      <text><![CDATA[<p>\(f(x)=0\) lösen, mit \(f'\) prüfen, y-Wert mit \(f^{\prime\prime}\) berechnen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nullstellenverfahren und Rollen der Ableitungen vertauscht</p>]]></text>
       </feedback>
@@ -3749,7 +3749,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(f''(x)=0\) lösen, dann \(f'(x)\) als y-Wert verwenden</p>]]></text>
+      <text><![CDATA[<p>\(f^{\prime\prime}(x)=0\) lösen, dann \(f'(x)\) als y-Wert verwenden</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Wendestellenansatz gewählt und Ableitungswert als y-Koordinate verwendet</p>]]></text>
       </feedback>
@@ -4300,7 +4300,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f''(x_0)=0\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(f'(x_0)=0\) und \(f^{\prime\prime}(x_0)=0\). Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4353,7 +4353,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Was prüfst du bei \(f'(x_0)=0\) und \(f''(x_0)=0\) als Nächstes?</p>]]></text>
+      <text><![CDATA[<p>Was prüfst du bei \(f'(x_0)=0\) und \(f^{\prime\prime}(x_0)=0\) als Nächstes?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -4395,7 +4395,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>nur den Wert \(f''(x_0)\) erneut</p>]]></text>
+      <text><![CDATA[<p>nur den Wert \(f^{\prime\prime}(x_0)\) erneut</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bereits unentschiedenen Zweite-Ableitung-Test ohne neue Information wiederholt</p>]]></text>
       </feedback>
@@ -4777,7 +4777,7 @@
       <text>analysis__differentialrechnung-ganzrationaler-funktionen__09-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(x=1\) gilt \(f'(1)=f''(1)=0\), und \(f'\) ist auf beiden Seiten positiv. Wie verläuft \(f\) dort?</p>]]></text>
+      <text><![CDATA[<p>Bei \(x=1\) gilt \(f'(1)=f^{\prime\prime}(1)=0\), und \(f'\) ist auf beiden Seiten positiv. Wie verläuft \(f\) dort?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

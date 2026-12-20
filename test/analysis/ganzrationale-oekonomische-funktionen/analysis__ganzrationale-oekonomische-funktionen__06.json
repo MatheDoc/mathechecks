@@ -26,7 +26,7 @@
         },
         {
             "frage": "Die gewinnmaximale Menge \\(x_0\\) ist vorgegeben, gesucht ist der Parameter \\(a\\). Welcher Ansatz passt?",
-            "antworten": ["\\(G_a'(x_0)=0\\) nach \\(a\\) auflösen", "\\(G_a(x_0)=0\\) nach \\(a\\) auflösen", "\\(G_a'(a)=0\\) nach \\(x\\) auflösen", "\\(G_a''(x_0)=0\\) nach \\(a\\) auflösen"],
+            "antworten": ["\\(G_a'(x_0)=0\\) nach \\(a\\) auflösen", "\\(G_a(x_0)=0\\) nach \\(a\\) auflösen", "\\(G_a'(a)=0\\) nach \\(x\\) auflösen", "\\(G_a^{\\prime\\prime}(x_0)=0\\) nach \\(a\\) auflösen"],
             "fehler": ["Gewinn statt Grenzgewinn null gesetzt", "Menge und Parameter vertauscht", "Zweite statt erste Ableitung verwendet"]
         },
         {
@@ -60,7 +60,7 @@
             "fehler": ["Richtung der Ungleichung nicht geprüft", "Grenze mit dem Bereich verwechselt", "Grenze falsch berechnet"]
         },
         {
-            "frage": "Es gilt \\(K_a''(x)=6x-2a\\). Bei welcher Menge liegt der Übergang vom degressiven zum progressiven Kostenwachstum?",
+            "frage": "Es gilt \\(K_a^{\\prime\\prime}(x)=6x-2a\\). Bei welcher Menge liegt der Übergang vom degressiven zum progressiven Kostenwachstum?",
             "antworten": ["\\(x_w=\\frac{a}{3}\\)", "\\(x_w=3a\\)", "\\(x_w=\\frac{a}{6}\\)", "\\(x_w=-\\frac{a}{3}\\)"],
             "fehler": ["Kehrwert beim Auflösen gebildet", "Faktor 2 vor dem Parameter übersehen", "Vorzeichenfehler beim Auflösen"]
         },

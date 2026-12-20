@@ -1,4 +1,14 @@
-"""Check 04 – Darlehen im Sachkontext (fünf Teilfragen: A, K_0, n, RK_k, Gesamtzinsen; zufällige Reihenfolge)."""
+"""Check 04 – Darlehen im Sachkontext.
+
+Die Einleitung nennt Zweck und ein Angebot der Bank (Darlehenssumme, Zinssatz, Laufzeit). Fünf Teilfragen
+greifen je einen anderen Aspekt dieses Angebots auf, in zufälliger Reihenfolge:
+
+- Annuität des Angebots,
+- Zinsen über die gesamte Laufzeit (mit der auf Cent gerundeten Annuität),
+- Restschuld nach k Jahren (ebenso),
+- Laufzeit, wenn statt der vereinbarten Rate eine höhere gezahlt wird,
+- mögliche Darlehenssumme bei gleichem Zinssatz und gleicher Laufzeit, wenn nur eine kleinere Rate tragbar ist.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +22,7 @@ from aufgaben.generators.finanzmathematik.shared import (
     annuitaet_k0,
     annuitaet_n,
     geld,
+    jahren,
     mische_teilfragen,
     prozent,
     q_of,
@@ -22,31 +33,39 @@ from aufgaben.generators.finanzmathematik.shared import (
 )
 from aufgaben.generators.finanzmathematik.szenarien import Szenario, szenario_folge
 
+_ANGEBOT = (
+    "Ein Angebot der Bank sieht ein Annuitätendarlehen über {k0} zu {p} mit einer Laufzeit von {n} vor.",
+    "Die Bank bietet ein Annuitätendarlehen über {k0} zu {p} an, das in {n} vollständig getilgt sein soll.",
+)
 _T_A = (
-    "{S} nimmt {zweck} ein Darlehen über {k0} zu {p} auf, das in {n} Jahren durch gleich hohe Jahresraten getilgt werden soll. Wie hoch ist die jährliche Rate?",
-    "{S} finanziert eine Investition {zweck} mit einem Darlehen über {k0}. Die Bank verlangt {p} Zinsen; die Rückzahlung erfolgt durch Annuitätentilgung über {n} Jahre. Welcher Betrag ist jährlich für Zins und Tilgung zu zahlen?",
+    "Wie hoch ist die jährliche Rate für Zins und Tilgung?",
+    "Welcher Betrag ist jedes Jahr an die Bank zu überweisen?",
 )
-_T_K0 = (
-    "{S} kann {zweck} jährlich höchstens {a} für Zins und Tilgung aufbringen. Welche Darlehenssumme ist bei {p} und einer Laufzeit von {n} Jahren möglich?",
-    "{S} möchte {zweck} ein Darlehen aufnehmen und dafür {n} Jahre lang jährlich {a} zahlen. Welchen Betrag kann die Bank bei einem Zinssatz von {p} auszahlen?",
-)
-_T_N = (
-    "{S} nimmt {zweck} ein Darlehen über {k0} zu {p} auf und zahlt jährlich eine Annuität von {a}. Nach wie vielen Jahren ist das Darlehen getilgt?",
-    "{S} tilgt ein Darlehen über {k0} ({p}) mit jährlichen Zahlungen von {a}. Wie lange dauert die Rückzahlung?",
+_T_ZG = (
+    "Wie viel Zinsen fallen über die gesamte Laufzeit an?",
+    "Was kostet das Darlehen insgesamt an Zinsen?",
 )
 _T_RK = (
-    "{S} tilgt ein Darlehen über {k0} zu {p} mit einer jährlichen Annuität von {a}. Welche Restschuld besteht nach {k} Jahren?",
-    "{S} hat {zweck} ein Darlehen über {k0} aufgenommen ({p}) und zahlt jährlich {a}. Wie hoch ist die Restschuld nach der {k}. Zahlung?",
+    "Wie hoch ist die Restschuld nach {k}?",
+    "Welcher Betrag ist nach der {k_ord}. Rate noch zu tilgen?",
 )
-
-_T_ZG = (
-    "{S} nimmt {zweck} ein Darlehen über {k0} zu {p} auf, das in {n} Jahren durch gleich hohe Annuitäten getilgt wird. Wie viel Zinsen zahlt {pron} über die gesamte Laufzeit?",
-    "{S} nimmt {zweck} ein Annuitätendarlehen über {k0} auf ({p}, Laufzeit {n} Jahre). Wie hoch sind die Zinsen insgesamt?",
+_T_N = (
+    "{S} überlegt, statt der vereinbarten Rate jährlich {a} zu zahlen. Nach wie vielen Jahren wäre das Darlehen dann getilgt?",
+    "Mit einer höheren Rate von {a} pro Jahr wäre {S_im} früher schuldenfrei. Wie lange würde die Rückzahlung dann dauern?",
+)
+_T_K0 = (
+    "Angenommen, {S_im} kann jährlich höchstens {a} aufbringen. Welche Darlehenssumme wäre bei gleichem Zinssatz und gleicher Laufzeit möglich?",
+    "Wie hoch dürfte die Darlehenssumme zu denselben Konditionen höchstens sein, wenn die jährliche Rate {a} nicht übersteigen soll?",
 )
 
 
 def _fill(template: str, sz: Szenario, **werte) -> str:
-    return template.format(S=sz.subjekt, pron=sz.pron, zweck=sz.zweck_darlehen, **werte)
+    return template.format(S=sz.subjekt, S_im=sz.subjekt_im_satz, **werte)
+
+
+def _nicht_ganzzahlig(n: float) -> bool:
+    """Laufzeiten wie 4,00 Jahre wirken konstruiert; mindestens 0,05 Abstand zur nächsten ganzen Zahl."""
+    return abs(n - round(n)) >= 0.05
 
 
 class DarlehenSachaufgabenGenerator(TaskGenerator):
@@ -56,59 +75,42 @@ class DarlehenSachaufgabenGenerator(TaskGenerator):
         rng = random.Random(seed)
         tasks: list[Task] = []
 
-        for sz in szenario_folge(rng, count, darlehen_jahre=(4, 30)):
+        for sz in szenario_folge(rng, count, darlehen_jahre=(5, 30)):
             stufe = sz.stufe
-            paare: list[tuple[str, str]] = []
 
-            # A gesucht
-            k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
-            paare.append((
-                _fill(rng.choice(_T_A), sz, k0=geld(k0), p=prozent(p), n=n),
-                numerical_finanz_geld(annuitaet(k0, q_of(p), n)),
-            ))
-
-            # K_0 gesucht
-            k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
-            a = schoen(annuitaet(k0, q_of(p), n), stufe)
-            paare.append((
-                _fill(rng.choice(_T_K0), sz, a=geld(a), p=prozent(p), n=n),
-                numerical_finanz_geld(annuitaet_k0(a, q_of(p), n)),
-            ))
-
-            # n gesucht
             while True:
-                k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
-                a = schoen(annuitaet(k0, q_of(p), n), stufe)
-                n_antwort = annuitaet_n(k0, a, q_of(p))
-                if n_antwort is not None and n_antwort > 1.0:
+                k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 5, 30)
+                q = q_of(p)
+                a = rund2(annuitaet(k0, q, n))
+
+                # höhere Rate → kürzere Laufzeit
+                a_hoch = schoen(a * rng.uniform(1.15, 1.5), stufe)
+                n_hoch = annuitaet_n(k0, a_hoch, q) if a_hoch > a else None
+
+                # kleinere tragbare Rate → kleinere Darlehenssumme
+                a_tief = schoen(a * rng.uniform(0.6, 0.9), stufe)
+
+                if (
+                    n_hoch is not None
+                    and 2.0 < n_hoch < n - 0.5
+                    and _nicht_ganzzahlig(n_hoch)
+                    and 0 < a_tief < a
+                ):
                     break
-            paare.append((
-                _fill(rng.choice(_T_N), sz, k0=geld(k0), p=prozent(p), a=geld(a)),
-                numerical_finanz_laufzeit(n_antwort),
-            ))
 
-            # RK_k gesucht
-            while True:
-                k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
-                a = schoen(annuitaet(k0, q_of(p), n), stufe)
-                k = rng.randint(2, n - 2)
-                rk = restschuld(k0, a, q_of(p), k)
-                if 0 < rk < k0:
-                    break
-            paare.append((
-                _fill(rng.choice(_T_RK), sz, k0=geld(k0), p=prozent(p), a=geld(a), k=k),
-                numerical_finanz_geld(rk),
-            ))
+            k = rng.randint(2, n - 2)
+            rk = restschuld(k0, a, q, k)
 
-            # Gesamtzinsen gesucht (Annuität zuerst bestimmen, auf Cent gerundet)
-            k0, p, n = sz.darlehen(rng), sample_zinssatz(rng), sz.laufzeit(rng, 4, 30)
-            a = rund2(annuitaet(k0, q_of(p), n))
-            paare.append((
-                _fill(rng.choice(_T_ZG), sz, k0=geld(k0), p=prozent(p), n=n),
-                numerical_finanz_geld(n * a - k0),
-            ))
-
+            paare = [
+                (_fill(rng.choice(_T_A), sz), numerical_finanz_geld(a)),
+                (_fill(rng.choice(_T_ZG), sz), numerical_finanz_geld(n * a - k0)),
+                (_fill(rng.choice(_T_RK), sz, k=jahren(k), k_ord=k), numerical_finanz_geld(rk)),
+                (_fill(rng.choice(_T_N), sz, a=geld(a_hoch)), numerical_finanz_laufzeit(n_hoch)),
+                (_fill(rng.choice(_T_K0), sz, a=geld(a_tief)), numerical_finanz_geld(annuitaet_k0(a_tief, q, n))),
+            ]
             fragen, antworten = mische_teilfragen(rng, paare)
-            tasks.append(Task(einleitung=sz.intro_darlehen, fragen=fragen, antworten=antworten))
+
+            angebot = rng.choice(_ANGEBOT).format(k0=geld(k0), p=prozent(p), n=jahren(n))
+            tasks.append(Task(einleitung=f"{sz.intro_darlehen} {angebot}", fragen=fragen, antworten=antworten))
 
         return tasks

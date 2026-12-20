@@ -18,7 +18,11 @@ $$
 80 - 3t = 50 \quad\Rightarrow\quad 3t = 30 \quad\Rightarrow\quad t = 10
 $$
 
-Probe: $t = 10 \in [0;\,15]$ ✓
+Probe: $t = 10$ liegt im zulässigen Bereich $[0;\,15]$. Eingesetzt ergibt sich der Produktionsvektor
+
+$$
+\vec{m} = \begin{pmatrix} 50 + 2\cdot 10 \\ 80 - 3\cdot 10 \\ 30 - 2\cdot 10 \\ 10 \end{pmatrix} = \begin{pmatrix} 70 \\ 50 \\ 10 \\ 10 \end{pmatrix}.
+$$
 
 **Frage:** Bestimme $t$ so, dass von E4 doppelt so viele ME wie von E3 hergestellt werden.
 
@@ -28,7 +32,7 @@ $$
 t = 2(30 - 2t) = 60 - 4t \quad\Rightarrow\quad 5t = 60 \quad\Rightarrow\quad t = 12
 $$
 
-Probe: $t = 12 \in [0;\,15]$ ✓, dann ist $m_3 = 6$ und $m_4 = 12$.
+Probe: $t = 12$ liegt im zulässigen Bereich $[0;\,15]$. Dann ist $m_3 = 6$ und $m_4 = 12$.
 
 **Frage:** Bestimme $t$ so, dass die variablen Kosten 2 020 GE betragen.
 
@@ -47,4 +51,4 @@ $$
 2\,300 - 35t = 2\,020 \quad\Rightarrow\quad 35t = 280 \quad\Rightarrow\quad t = 8
 $$
 
-Probe: $t = 8 \in [0;\,15]$ ✓
+Probe: $t = 8$ liegt im zulässigen Bereich $[0;\,15]$.
