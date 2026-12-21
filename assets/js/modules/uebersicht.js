@@ -6,7 +6,7 @@ import {
   getUserRecallProficiency,
   getUserFeynmanProficiency,
   getUserWarmupProficiency,
-} from "../platform/progress-client.js?v=20261221-sd";
+} from "../platform/progress-client.js?v=20261221-blatt";
 
 const QUELLEN = {
   warmup: getUserWarmupProficiency,

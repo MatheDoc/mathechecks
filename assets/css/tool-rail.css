@@ -2,6 +2,7 @@
    Werkzeugleiste am rechten Rand und Werkzeug-Spalte (Präfix tool-)
    Markup: _includes/tool-rail.html, _includes/calculator.html (Spalte)
    Logik: assets/js/modules/ui/tool-panel.js
+   Auf allen Seiten außer der Startseite (Layouts module und shell); ohne Check sind die Check-Werkzeuge gesperrt.
    Breit (≥ 681 px): feste Leiste rechts unter der Kopfzeile, Spalte (Rechner, Tipps, Beispiel, KI)
    öffnet links daneben. Schmal: keine Leiste, Werkzeuge im ⋮-Menü der Kopfzeile, Spalte als Vollbild.
    ════════════════════════════════════════════════════════════ */
@@ -92,9 +93,8 @@
         color: #fff;
     }
 
-    /* Rechner und Vollbild stehen in der Leiste; im ⋮-Menü nur schmal */
-    html:has(.tool-rail) #calculatorToggleMenu,
-    .topbar-tool-item {
+    /* Werkzeuge stehen in der Leiste; ihre Gruppe im ⋮-Menü nur schmal */
+    html:has(.tool-rail) .topbar-tools {
         display: none;
     }
 }
@@ -120,7 +120,10 @@
 /* ─── Spalte: Tipps, Beispiel, KI ─────────────────────────── */
 
 .calculator-overlay .calculator-container[hidden],
-.tool-ref[hidden] {
+.tool-ref[hidden],
+.tool-ref__body[hidden],
+.tool-ref__blatt[hidden],
+.tool-ref__close[hidden] {
     display: none;
 }
 
@@ -231,6 +234,21 @@
 .tool-ref__body mjx-container[display="true"] {
     overflow-x: auto;
     overflow-y: hidden;
+}
+
+/* Blatt: kariert wie ein Rechenheft (5 mm ≈ 19 px), füllt die Spalte; Striche malt pen-overlay.js darüber */
+.tool-ref__blatt {
+    --karo: 19px;
+    --karo-linie: color-mix(in srgb, var(--text) 9%, transparent);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--karo-linie) 1px, transparent 1px),
+        linear-gradient(90deg, var(--karo-linie) 1px, transparent 1px);
+    background-size: var(--karo) var(--karo);
+    background-position: -1px -1px;
 }
 
 /* KI: Hinweis und Knopf zum Kopieren des Prompts */

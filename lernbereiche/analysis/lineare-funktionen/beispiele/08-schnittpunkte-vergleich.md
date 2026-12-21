@@ -36,5 +36,5 @@ Das passt zu den Steigungen: $f$ hat die größere Steigung und liegt deshalb re
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"x+1"},{"name":"g(x)", "term":"-2*x+7"}]'
    punkte='[{"x":2,"y":3,"text":"S(2 | 3)"}]'
-   xmin=-2 xmax=6 ymin=-2 ymax=9
+   xmin=-2.5 xmax=6 ymin=-2 ymax=9
 %}

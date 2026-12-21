@@ -14,6 +14,17 @@
   touch-action: none;
 }
 
+/* Zweite Leinwand in der Werkzeug-Spalte (#toolRef, legt pen-overlay.js an): über Beispiel, Tipps und Blatt */
+.pen-canvas-spalte {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: none;
+}
+
 /* ── Toolbar ── */
 #pen-toolbar {
   position: fixed;
@@ -241,9 +252,15 @@ body:not(.module-fullscreen) #fullscreenExitBtn { display: none; }
    Im Stiftmodus zeichnet Maus/Stylus, Finger-Touch scrollt weiterhin.
    Daher KEIN pointer-events:none auf dem Inhalt (das würde Touch-Scroll
    blockieren) – nur Textauswahl unterbinden und den Stift-Cursor zeigen.
-   Der Cursor-Wert kommt dynamisch (farbabhängig) per JS über --pen-cursor. */
+   Der Cursor-Wert kommt dynamisch (farbabhängig) per JS über --pen-cursor.
+   Inhalt: .mod-content (Modulseiten) bzw. .shell-main (übrige Seiten), wie ANCHOR_ROOT_SEL in pen-overlay.js. */
 body.pen-active .mod-content,
-body.pen-active .mod-content * {
+body.pen-active .mod-content *,
+body.pen-active .shell-main,
+body.pen-active .shell-main *,
+body.pen-active .tool-ref__body,
+body.pen-active .tool-ref__body *,
+body.pen-active .tool-ref__blatt {
   cursor: var(--pen-cursor, crosshair) !important;
   user-select: none;
   -webkit-user-select: none;
@@ -255,8 +272,24 @@ body.pen-active .mod-content * {
    touch-action unberührt. */
 body.pen-active.pen-input-active .mod-main,
 body.pen-active.pen-input-active .mod-content,
-body.pen-active.pen-input-active .mod-content * {
+body.pen-active.pen-input-active .mod-content *,
+body.pen-active.pen-input-active .shell-main,
+body.pen-active.pen-input-active .shell-main *,
+body.pen-active.pen-input-active .tool-ref__body,
+body.pen-active.pen-input-active .tool-ref__body *,
+body.pen-active.pen-input-active .tool-ref__blatt {
   touch-action: none !important;
+}
+
+/* Notizen und KI-Auftrag in der Spalte bleiben auch im Stiftmodus normal bedienbar (pen-overlay.js, NO_DRAW_SEL) */
+body.pen-active .tool-notes,
+body.pen-active .tool-notes *,
+body.pen-active .tool-ki,
+body.pen-active .tool-ki * {
+  cursor: auto !important;
+  user-select: auto;
+  -webkit-user-select: auto;
+  touch-action: auto !important;
 }
 
 /* ── Light-Mode ── */

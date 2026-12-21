@@ -1,7 +1,7 @@
 {% comment %}
-Werkzeugleiste am rechten Rand (Modulseiten, Player), überall gleich: oben die Werkzeuge zum sichtbaren Check,
-darunter die allgemeinen (Rechner, Vollbild, Stift). Wo ein Werkzeug nicht passt, ist es gesperrt und nennt den Grund. Stift = flüchtige Markierung auf dem Seiteninhalt (nicht gespeichert),
-Notizen = dauerhafter eigener Text zum Check (gespeichert); der Stift wirkt nie in Leiste und Spalte. Sperren legt das Modul fest, ein Lernformat darf nur weiter sperren: assets/js/modules/ui/tool-panel.js. Tipps, Beispiel, KI und Rechner öffnen die Spalte
+Werkzeugleiste am rechten Rand (alle Seiten außer der Startseite: Layouts module und shell), überall gleich: oben die Werkzeuge zum sichtbaren Check,
+darunter die allgemeinen (Rechner, Blatt, Vollbild, Stift). Wo ein Werkzeug nicht passt, ist es gesperrt und nennt den Grund. Stift = flüchtige Markierung auf dem Seiteninhalt (nicht gespeichert),
+Notizen = dauerhafter eigener Text zum Check (gespeichert); der Stift wirkt im Inhalt und in Beispiel, Tipps und Blatt der Spalte, nie in Leiste, Rechner, Notizen. Sperren legt das Modul fest, ein Lernformat darf nur weiter sperren: assets/js/modules/ui/tool-panel.js. Tipps, Beispiel, KI und Rechner öffnen die Spalte
 neben der Leiste (_includes/calculator.html). Schmal (≤ 680 px): keine Leiste, Werkzeuge im ⋮-Menü der Kopfzeile.
 {% endcomment %}
 <aside class="tool-rail" id="toolRail" aria-label="Werkzeuge">
@@ -13,6 +13,7 @@ neben der Leiste (_includes/calculator.html). Schmal (≤ 680 px): keine Leiste,
   </div>
   <div class="tool-rail__sep" aria-hidden="true"></div>
   <button type="button" class="pen-fab tool-rail__btn" data-tool="rechner" aria-pressed="false" title="Taschenrechner" aria-label="Taschenrechner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button>
+  <button type="button" class="pen-fab tool-rail__btn" data-tool="blatt" aria-pressed="false" title="Blatt: kariert, zum Schreiben mit dem Stift (bleibt bis zum Neuladen)" aria-label="Blatt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M4 8.7h16"/><path d="M4 15.3h16"/><path d="M9.3 2v20"/><path d="M14.7 2v20"/></svg></button>
   <div id="pen-toolbar" role="toolbar" aria-label="Stift-Werkzeuge">
     <!-- Toggle: immer sichtbar -->
     <button class="pen-fab" id="pen-btn-toggle" title="Stift: auf der Seite markieren (wird nicht gespeichert)" aria-pressed="false">

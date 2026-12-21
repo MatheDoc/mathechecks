@@ -1,15 +1,15 @@
-import { initTrainingModule } from "./modules/training.js?v=20261221-sd";
-import { initRecallModule } from "./modules/recall.js?v=20261221-sd";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261221-sd";
-import { initTestModule } from "./modules/test.js?v=20261221-sd";
-import { initCheckAnker } from "./modules/check-anker.js?v=20261221-sd";
-import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261221-sd";
-import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261221-sd";
-import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-sd";
-import { initWarmupModule } from "./modules/warmup.js?v=20261221-sd";
-import { initVideoModule } from "./modules/video.js?v=20261221-sd";
-import "./modules/ui/tool-panel.js?v=20261221-sd"; // Werkzeugleiste aller Modulseiten
-import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-sd";
+import { initTrainingModule } from "./modules/training.js?v=20261221-blatt";
+import { initRecallModule } from "./modules/recall.js?v=20261221-blatt";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261221-blatt";
+import { initTestModule } from "./modules/test.js?v=20261221-blatt";
+import { initCheckAnker } from "./modules/check-anker.js?v=20261221-blatt";
+import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261221-blatt";
+import { initSkriptVisuals, refreshSkriptTables } from "./modules/skript-visuals.js?v=20261221-blatt";
+import { initUebersichtModule } from "./modules/uebersicht.js?v=20261221-blatt";
+import { initWarmupModule } from "./modules/warmup.js?v=20261221-blatt";
+import { initVideoModule } from "./modules/video.js?v=20261221-blatt";
+import "./modules/ui/tool-panel.js?v=20261221-blatt"; // Werkzeugleiste aller Modulseiten
+import { initSessionCardScope } from "./modules/ui/session-card-scope.js?v=20261221-blatt";
 
 const SCROLL_STORAGE_PREFIX = "mathechecks.scrollPositions.v2";
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";

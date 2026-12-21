@@ -22,8 +22,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('pen-ca
 if (!canvas) throw new Error('pen-canvas fehlt');
 const ctx = canvas.getContext('2d');
 
-// Scroll-Container: .mod-main hat overflow-y: auto auf Modulseiten
-const scrollEl = document.querySelector('.mod-main')
+// Scroll-Container: .mod-main (Modulseiten) bzw. .shell-main (übrige Seiten) hat overflow-y: auto
+const scrollEl = document.querySelector('.mod-main, .shell-main')
                || document.scrollingElement
                || document.documentElement;
 
@@ -216,6 +216,51 @@ function syncSize() {
   redraw();
 }
 
+// ─── Zweite Zeichenfläche: Werkzeug-Spalte (Beispiel, Tipps, Blatt) ──────────
+// Die Spalte (#toolRef, calculator.html) liegt über dem Inhalt und damit über #pen-canvas. Striche, die in
+// ihr beginnen, malt eine eigene Leinwand in der Spalte. Sie zeichnet ebenfalls in Viewport-Koordinaten
+// (Transformation um die Lage der Spalte verschoben), damit Anker, Clipping und Lasso unverändert bleiben.
+const SPALTE_SEL = '#toolRef';
+const spalteEl = document.querySelector(SPALTE_SEL);
+let spalteCanvas = null;
+let spalteCtx = null;
+if (spalteEl) {
+  spalteCanvas = document.createElement('canvas');
+  spalteCanvas.className = 'pen-canvas-spalte';
+  spalteCanvas.setAttribute('aria-hidden', 'true');
+  spalteEl.appendChild(spalteCanvas);
+  spalteCtx = spalteCanvas.getContext('2d');
+  new ResizeObserver(() => requestRedraw()).observe(spalteEl);
+  // Werkzeugwechsel blendet Rechner, Körper oder Blatt per hidden um
+  new MutationObserver(() => requestRedraw()).observe(spalteEl, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+}
+
+/** Passt die Spalten-Leinwand an Lage und Größe der Spalte an; false, wenn die Spalte nicht sichtbar ist. */
+function syncSpalte() {
+  if (!spalteCanvas) return false;
+  const r = spalteEl.getBoundingClientRect();
+  if (r.width < 1 || r.height < 1) return false;
+  const w = Math.round(r.width * dpr);
+  const h = Math.round(r.height * dpr);
+  if (spalteCanvas.width !== w || spalteCanvas.height !== h) {
+    spalteCanvas.width = w;
+    spalteCanvas.height = h;
+  }
+  spalteCtx.setTransform(dpr, 0, 0, dpr, -r.left * dpr, -r.top * dpr);
+  spalteCtx.clearRect(r.left, r.top, r.width, r.height);
+  return true;
+}
+
+/** Leinwand, auf der ein Strich (oder das Lasso) liegt. */
+function ctxFor(surface) {
+  return surface === 'spalte' && spalteCtx ? spalteCtx : ctx;
+}
+
+/** Fläche zu einem Element: Spalte oder Seiteninhalt. */
+function surfaceOf(el) {
+  return el?.closest?.(SPALTE_SEL) ? 'spalte' : 'inhalt';
+}
+
 window.addEventListener('resize', syncSize, { passive: true });
 new ResizeObserver(syncSize).observe(document.documentElement);
 syncSize();
@@ -236,7 +281,9 @@ function onAnyScroll() {
 // Dieses Element liegt innerhalb evtl. scrollender Karten-Bodys und wandert
 // daher per getBoundingClientRect() korrekt mit Scroll (auch verschachtelt),
 // Zoom und Fenstergrößen-Änderung mit.
-const ANCHOR_ROOT_SEL = '.mod-content';
+// Seiteninhalt sowie in der Spalte das Beispiel, die Tipps und das Blatt (nicht Rechner, Notizen, KI-Auftrag).
+const ANCHOR_ROOT_SEL = '.mod-content, .shell-main, .tool-ref__body, .tool-ref__blatt';
+const NO_DRAW_SEL = '.check-jump-nav-wrap, .tool-notes, .tool-ki';
 
 /**
  * Findet das tiefste hit-testbare Inhaltselement an einer Viewport-Position.
@@ -331,13 +378,14 @@ function computeStrokeClip(s) {
     if (r.right  < right)  right  = r.right;
     if (r.bottom < bottom) bottom = r.bottom;
   }
-  if (_clipTop > top) top = _clipTop;
+  // Sticky-Leisten des Inhalts betreffen die Spalte nicht (dort clippt der Spaltenkörper)
+  if (s.surface !== 'spalte' && _clipTop > top) top = _clipTop;
   if (right <= left || bottom <= top) return null; // nichts sichtbar
   return { left, top, right, bottom };
 }
 
 // Inhaltswechsel (z. B. neue Trainingsaufgabe) → verwaiste Striche entfernen.
-const _contentRoot = document.querySelector('.mod-content') || document.body;
+const _contentRoot = document.querySelector('.mod-content, .shell-main') || document.body;
 let _pruneScheduled = false;
 const _contentObserver = new MutationObserver(() => {
   if (_pruneScheduled) return;
@@ -348,6 +396,10 @@ const _contentObserver = new MutationObserver(() => {
   });
 });
 _contentObserver.observe(_contentRoot, { childList: true, subtree: true });
+// Spalte: neuer Check oder anderes Werkzeug ersetzt den Spaltenkörper → dortige Striche entfallen.
+// Das Blatt (.tool-ref__blatt) bleibt im DOM und behält seine Striche bis zum Neuladen.
+const _spalteBody = document.getElementById('toolRefBody');
+if (_spalteBody) _contentObserver.observe(_spalteBody, { childList: true, subtree: true });
 
 // Ein-/Ausblenden und Verschieben ohne Scroll (Check-Wechsel auf der Bühne, Schritt im Player,
 // geöffnete Werkzeugspalte) → neu zeichnen, damit Striche ihrem Inhalt folgen.
@@ -369,14 +421,16 @@ function pruneOrphanStrokes() {
 // ─── Rendering ────────────────────────────────────────────────────────────────
 function redraw() {
   ctx.clearRect(0, 0, viewW, viewH);
+  const spalteSichtbar = syncSpalte();
   _clipTop = contentClipTop();
 
   for (let i = 0; i < strokes.length; i++) {
     const s = strokes[i];
     if (isStrokeHidden(s)) continue; // verwaist oder ausgeblendet → nicht zeichnen
-    renderStroke(ctx, s, selectedIds.has(i));
+    if (s.surface === 'spalte' && !spalteSichtbar) continue;
+    renderStroke(ctxFor(s.surface), s, selectedIds.has(i));
   }
-  if (liveStroke && liveStroke.tool !== 'laser') renderStroke(ctx, liveStroke, false);
+  if (liveStroke && liveStroke.tool !== 'laser') renderStroke(ctxFor(liveStroke.surface), liveStroke, false);
   renderLaserLayer();
   if (lassoPoints.length > 1) renderLasso();
 }
@@ -400,9 +454,9 @@ function renderLaserLayer() {
   for (const s of laserStrokes) {
     if (isStrokeHidden(s)) continue;
     const t = s.fadeStart === null ? 0 : (now - s.fadeStart) / LASER_FADE_MS;
-    renderStroke(ctx, s, false, 1 - t * t * (3 - 2 * t)); // weiches Ausblenden
+    renderStroke(ctxFor(s.surface), s, false, 1 - t * t * (3 - 2 * t)); // weiches Ausblenden
   }
-  if (live) renderStroke(ctx, live, false, 1);
+  if (live) renderStroke(ctxFor(live.surface), live, false, 1);
 
   // Animation am Laufen halten, bis alles ausgeblendet ist.
   if (laserStrokes.length || live) requestRedraw();
@@ -554,7 +608,10 @@ function renderEraser(c, pts) {
   c.restore();
 }
 
+let lassoSurface = 'inhalt';
+
 function renderLasso() {
+  const ctx = ctxFor(lassoSurface);
   ctx.save();
   ctx.strokeStyle = 'rgba(124,106,255,0.88)';
   ctx.fillStyle   = 'rgba(124,106,255,0.07)';
@@ -612,7 +669,7 @@ function onPointerProbe(e) {
 /** Liegt das Ziel in der Stift-UI (Toolbar/Hinweis)? Dann nicht zeichnen. */
 function isPenUiTarget(e) {
   const t = e.target;
-  return !!(t && t.closest && t.closest('#pen-toolbar, #pen-lasso-hint'));
+  return !!(t && t.closest && t.closest('#pen-toolbar, #pen-lasso-hint, .tool-rail'));
 }
 
 /**
@@ -655,8 +712,8 @@ function onDown(e) {
   // Der Stift wirkt nur auf dem Seiteninhalt: Werkzeugleiste, Spalte (Rechner, Tipps, Beispiel, Notizen)
   // und Kopfzeile bleiben im Stiftmodus normal bedienbar.
   if (!e.target?.closest?.(ANCHOR_ROOT_SEL)) return;
-  // Reiterleiste (Checks, Schritte im Player) ist Bedienung, kein Inhalt
-  if (e.target.closest('.check-jump-nav-wrap')) return;
+  // Reiterleiste (Checks, Schritte im Player), Notizen und KI-Auftrag sind Bedienung, kein Inhalt
+  if (e.target.closest(NO_DRAW_SEL)) return;
   e.preventDefault();
   suppressNextClick = true;
   capturePointer(e);                     // Scroll-Geste für Pen/Maus unterdrücken
@@ -670,6 +727,7 @@ function onDown(e) {
     }
     // Neue Lasso-Selektion (Viewport-Koordinaten)
     clearSelection();
+    lassoSurface = surfaceOf(e.target);
     lassoPoints = [{ x: e.clientX, y: e.clientY }];
     lassoClosed = false;
     drawing = true;
@@ -682,7 +740,7 @@ function onDown(e) {
               : penColor;
   const anchorEl = findAnchorEl(e.clientX, e.clientY);
   const clipEls = collectClipAncestors(anchorEl);
-  liveStroke = { tool: activeTool, color, points: [], anchorEl, clipEls };
+  liveStroke = { tool: activeTool, color, points: [], anchorEl, clipEls, surface: surfaceOf(anchorEl) };
   appendPoint(e);
   redraw();
 }
@@ -729,6 +787,9 @@ function onUp(e) {
   if (_activePid !== null && e.pointerId !== _activePid) return;
   _activePid = null;
   releaseCapturedPointer();
+  // Der Klick zum Strich folgt direkt auf pointerup. Endet der Strich auf einem anderen Element als er begann,
+  // kommt gar keiner: dann darf die Sperre nicht den nächsten echten Klick (z. B. in der Leiste) schlucken.
+  if (suppressNextClick) setTimeout(() => { suppressNextClick = false; }, 0);
   if (dragState) {
     finishDrag();
     return;
@@ -1119,6 +1180,27 @@ function clearAll() {
   clearSelection();
   redraw();
 }
+
+/** Striche in einem Bereich entfernen (Blatt leeren), mit Undo-Schritt. */
+function clearWithin(root) {
+  if (!root) return;
+  const inside = s => Boolean(s.anchorEl) && root.contains(s.anchorEl);
+  if (strokes.some(inside)) pushHistory();
+  strokes = strokes.filter(s => !inside(s));
+  laserStrokes = laserStrokes.filter(s => !inside(s));
+  if (liveStroke && inside(liveStroke)) liveStroke = null;
+  clearSelection();
+  redraw();
+}
+
+// Schnittstelle für die Werkzeugspalte (ui/tool-panel.js):
+// pen:blatt  → Blatt geöffnet: Stift an, Laser (verblasst) durch Stift ersetzen
+// pen:leeren → Striche im übergebenen Bereich löschen
+window.addEventListener('pen:blatt', () => {
+  if (!penMode) setPenMode(true);
+  if (activeTool === 'laser') setTool('pen');
+});
+window.addEventListener('pen:leeren', e => clearWithin(e.detail?.root));
 
 // ─── Stiftmodus ───────────────────────────────────────────────────────────────
 function setPenMode(on) {

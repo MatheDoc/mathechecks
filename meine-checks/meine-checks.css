@@ -295,7 +295,7 @@ a.mc-format:focus-visible {
     outline-offset: 1px;
 }
 
-@media (max-width: 860px) {
+@container ub (max-width: 780px) {
     .mc-kopf {
         flex-direction: column;
         align-items: flex-start;

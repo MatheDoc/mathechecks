@@ -37,6 +37,7 @@ Referenzdokumente in `docs/`, bei Bedarf lesen:
 | `docs/widgets.md` | Skript-Widgets |
 | `docs/rechner-architektur.md` | Taschenrechner |
 | `docs/plattform/` | Quoten, Datenbank und Benutzerverwaltung (Supabase); Zielbild Lernformate über mehrere Checks und Modulabschluss (`lernformate.md`, Konzept); Spiele und Gamification (`spiele.md`, Konzept, Planspiel-Prototypen mit Startseite in `planspiele/`, Arcade-Spiele mit Startseite in `spielhalle/`, jeweils mit README zum Aufbau) |
+| `docs/plattform/spiele-pruefen.md` | Spiele prüfen: Kriterien, Schwere, was nicht gemeldet wird, Berichte (Skill `/spiel-pruefen`) |
 | `docs/arbeitsblatt.md` | Modul Arbeitsblatt: Gerüst, Regeln je Baustein, Umsetzung (Skill `/arbeitsblatt-erstellen`) |
 
 ## LaTeX-Konvention
@@ -57,6 +58,7 @@ Skills liegen in `.claude/skills/<name>/SKILL.md`. Claude zieht sie selbst heran
 - `/lernbereich-erstellen`: Lernbereich anlegen, überarbeiten oder gezielt ändern, mit Abgleich gegen die Musterprüfungen
 - `/video-erstellen`: Erklärvideo für einen Check
 - `/arbeitsblatt-erstellen`: druckfertiges Arbeitsblatt zu einem Check (Einheit, Fehlerlösung, Rendern, unabhängige Prüfung)
+- `/spiel-pruefen`: ein Kapitel eines Planspiels oder ein Arcade-Spiel prüfen (Bildschirme messen, unabhängige Prüfer, Balancing, Bericht)
 - `/prompt-klausur-erstellen`: Klausur aus `klausuren/<slug>/config.yml` (Regeln: `systemprompt-klausur`)
 - `/pruefung-pdf-zu-md-konvertieren`: Abitur-Musterprüfung (PDF) nach Markdown
 

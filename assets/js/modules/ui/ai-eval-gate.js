@@ -3,7 +3,7 @@
 // Grundprinzip: Nicht angemeldete Nutzer (oder Nutzer am Tageslimit) sehen
 // statt der Antwort-Textfelder einen Hinweis und koennen gar nicht erst
 // Antworten verfassen, die anschliessend nicht auswertbar waeren.
-import { buildAccountUrl, getCurrentAuthState, getSupabaseClient } from "../../platform/supabase-client.js?v=20261221-sd";
+import { buildAccountUrl, getCurrentAuthState, getSupabaseClient } from "../../platform/supabase-client.js?v=20261221-blatt";
 
 const ACCESS_CHECK_TIMEOUT_MS = 3000;
 

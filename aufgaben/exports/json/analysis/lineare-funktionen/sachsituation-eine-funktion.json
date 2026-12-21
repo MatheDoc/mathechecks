@@ -132,10 +132,10 @@
     ]
   },
   {
-    "einleitung": "Eine Wechselstube verkauft US-Dollar gegen Euro. Zwei Umtauschvorgänge sind bekannt:\n\nFür 230 US−Dollar bezahlt man 246,80 €, für 340 US−Dollar sind es 363,40 €.",
+    "einleitung": "Eine Wechselstube verkauft US-Dollar gegen Euro. Zwei Umtauschvorgänge sind bekannt:\n\nFür 230 US-Dollar bezahlt man 246,80 €, für 340 US-Dollar sind es 363,40 €.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $K(x)$, die den zu zahlenden Betrag in Euro in Abhängigkeit vom gekauften Betrag $x$ in US-Dollar angibt.",
-      "Berechne, wie viel Euro man für 80 US−Dollar bezahlt.",
+      "Berechne, wie viel Euro man für 80 US-Dollar bezahlt.",
       "Bestimme, wie viele US-Dollar man für 554,20 € erhält."
     ],
     "antworten": [
@@ -158,11 +158,11 @@
     ]
   },
   {
-    "einleitung": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zweimal wurde seine Entfernung erfasst:\n\nNach 1 Stunde ist es 135 km vom Lager entfernt, nach 3 Stunden bereits 325 km.",
+    "einleitung": "Ein Lieferfahrzeug fährt mit konstanter Geschwindigkeit vom Lager weg. Die Beobachtung beginnt, als es bereits unterwegs ist. Zweimal wurde seine Entfernung vom Lager erfasst:\n\n1 Stunde nach Beobachtungsbeginn ist es 135 km vom Lager entfernt, nach 3 Stunden bereits 325 km.",
     "fragen": [
-      "Bestimme die Gleichung der Funktion $s(t)$, die die Entfernung vom Lager in Kilometern in Abhängigkeit von der Fahrzeit $t$ in Stunden angibt.",
+      "Bestimme die Gleichung der Funktion $s(t)$, die die Entfernung vom Lager in Kilometern in Abhängigkeit von der Zeit $t$ in Stunden seit Beobachtungsbeginn angibt.",
       "Berechne die Entfernung vom Lager nach 4 Stunden.",
-      "Bestimme die Fahrzeit, nach der das Fahrzeug 230 km vom Lager entfernt ist."
+      "Bestimme, wie lange nach Beobachtungsbeginn das Fahrzeug 230 km vom Lager entfernt ist."
     ],
     "antworten": [
       "$ s(t) = ${1:NUMERICAL:=95,00:0,01}$ \\cdot t + ${1:NUMERICAL:=40,00:0,01}",
@@ -174,27 +174,27 @@
     "einleitung": "Eine zylindrische Kerze ist zu Beginn 20 cm hoch. Sie brennt gleichmäßig ab, ihre Höhe nimmt pro Stunde um 2,5 cm ab.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $h(t)$, die die Kerzenhöhe in Zentimetern in Abhängigkeit von der Brenndauer $t$ in Stunden angibt.",
-      "Berechne die Höhe der Kerze nach 8 Stunden.",
-      "Bestimme die Brenndauer, bei der die Kerze noch 10 cm hoch ist.",
+      "Berechne die Höhe der Kerze nach 5 Stunden.",
+      "Bestimme die Brenndauer, bei der die Kerze noch 17,5 cm hoch ist.",
       "Bestimme, nach wie vielen Stunden die Kerze rechnerisch abgebrannt ist."
     ],
     "antworten": [
       "$ h(t) = ${1:NUMERICAL:=-2,50:0,01}$ \\cdot t + ${1:NUMERICAL:=20,00:0,01}",
-      "$ h(8) = ${1:NUMERICAL:=0,00:0,01}",
-      "$ t = ${1:NUMERICAL:=4,00:0,01}",
+      "$ h(5) = ${1:NUMERICAL:=7,50:0,01}",
+      "$ t = ${1:NUMERICAL:=1,00:0,01}",
       "$ t = ${1:NUMERICAL:=8,00:0,01}"
     ]
   },
   {
-    "einleitung": "In einer Baumschule wächst eine junge Linde annähernd gleichmäßig. Zwei Messungen liegen vor:\n\nNach 3 Jahren ist sie 53 cm hoch, nach 12 Jahren bereits 107 cm.",
+    "einleitung": "In einer Baumschule wächst eine junge Linde annähernd gleichmäßig. Zwei Messungen liegen vor:\n\nNach 3 Jahren ist sie 63 cm hoch, nach 12 Jahren bereits 117 cm.",
     "fragen": [
       "Bestimme die Gleichung der Funktion $h(t)$, die die Baumhöhe in Zentimetern in Abhängigkeit von der Zeit $t$ in Jahren angibt.",
       "Berechne die Höhe der Linde nach 10 Jahren.",
-      "Bestimme, nach wie vielen Jahren die Linde eine Höhe von 83 cm erreicht."
+      "Bestimme, nach wie vielen Jahren die Linde eine Höhe von 93 cm erreicht."
     ],
     "antworten": [
-      "$ h(t) = ${1:NUMERICAL:=6,00:0,01}$ \\cdot t + ${1:NUMERICAL:=35,00:0,01}",
-      "$ h(10) = ${1:NUMERICAL:=95,00:0,01}",
+      "$ h(t) = ${1:NUMERICAL:=6,00:0,01}$ \\cdot t + ${1:NUMERICAL:=45,00:0,01}",
+      "$ h(10) = ${1:NUMERICAL:=105,00:0,01}",
       "$ t = ${1:NUMERICAL:=8,00:0,01}"
     ]
   },

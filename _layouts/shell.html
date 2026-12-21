@@ -5,6 +5,13 @@
     {% include head.html %}
     {% include mathjax.html %}
     {% include supabase-runtime-config.html %}
+    {% comment %} Werkzeugleiste rechts wie auf den Modulseiten (Rechner, Vollbild, Stift; Check-Werkzeuge gesperrt),
+       nur nicht auf der Startseite (werkzeugleiste: false) {% endcomment %}
+    {% assign werkzeugleiste = true %}{% if page.werkzeugleiste == false %}{% assign werkzeugleiste = false %}{% endif %}
+    {% if werkzeugleiste %}
+    <link rel="stylesheet" href="{{ '/assets/css/pen-overlay.css?v=20261221-blatt' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tool-rail.css?v=20261221-blatt' | relative_url }}">
+    {% endif %}
 </head>
 
 <body class="page-shell {{ page.body_class }}"
@@ -21,7 +28,9 @@
         {% include site-footer.html %}
         {% endif %}
         {% include calculator.html %}
+        {% if werkzeugleiste %}{% include tool-rail.html %}{% endif %}
     </div>
+    {% if werkzeugleiste %}{% include pen-overlay.html %}{% endif %}
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
     <script type="module"
@@ -39,8 +48,11 @@
     {% if page.module_script %}
     <script type="module" src="{{ page.module_script | relative_url }}"></script>
     {% endif %}
+    {% if werkzeugleiste %}
+    <script type="module" src="{{ '/assets/js/modules/ui/tool-panel.js?v=20261221-blatt' | relative_url }}"></script>
+    {% endif %}
     {% include theme-script.html %}
-    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261221-sd' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/modules/auth-shell.js?v=20261221-blatt' | relative_url }}"></script>
     {{ page.after_scripts }}
 </body>
 

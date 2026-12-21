@@ -646,16 +646,22 @@
             </div>
         </section>
     </div>
-    <!-- Werkzeuge zum Check (Tipps, Beispiel, KI) in derselben Spalte wie der Rechner; Auswahl über die
-         Werkzeugleiste (_includes/tool-rail.html, assets/js/modules/ui/tool-panel.js). -->
+    <!-- Werkzeuge zum Check (Tipps, Beispiel, KI, Notizen) und das Blatt in derselben Spalte wie der Rechner;
+         Auswahl über die Werkzeugleiste (_includes/tool-rail.html, assets/js/modules/ui/tool-panel.js).
+         Das Blatt bleibt im DOM (nur hidden), damit seine Striche bis zum Neuladen erhalten bleiben (pen-overlay.js). -->
     <section class="tool-ref" id="toolRef" role="region" aria-labelledby="toolRefTitle" hidden>
         <div class="tool-ref__head">
             <p class="tool-ref__title" id="toolRefTitle"></p>
+            <button type="button" class="tool-ref__close" id="toolRefLeeren" aria-label="Blatt leeren" title="Blatt leeren" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
             <button type="button" class="tool-ref__close" id="toolRefClose" aria-label="Spalte schließen" title="Schließen">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
         </div>
         <div class="tool-ref__body" id="toolRefBody"></div>
+        <div class="tool-ref__blatt" id="toolRefBlatt" role="img" aria-label="Kariertes Blatt zum Schreiben mit dem Stift" hidden></div>
     </section>
 </div>

@@ -3,22 +3,36 @@
         {
             "frage": "Taxikosten in Euro werden durch \\(K(x)=2x+4\\) beschrieben, wobei \\(x\\) die gefahrenen Kilometer angibt. Was bedeutet \\(m=2\\)?",
             "antworten": ["Jeder Kilometer kostet zusätzlich \\(2\\) €.", "Die Grundgebühr beträgt \\(2\\) €.", "Nach \\(2\\) km kostet die Fahrt \\(4\\) €.", "Die Fahrt kostet immer \\(2\\) €."],
-            "fehler": ["Steigung mit der Grundgebühr verwechselt", "Steigung als konkrete Kilometerzahl gedeutet", "Änderungsrate als konstanten Gesamtpreis gedeutet"]
+            "fehler": ["Änderungsrate mit der Grundgebühr verwechselt", "Änderungsrate als konkrete Kilometerzahl gedeutet", "Änderungsrate als konstanten Gesamtpreis gedeutet"]
         },
         {
-            "frage": "Die Taxikosten in Euro sind \\(K(x)=2x+4\\), mit \\(x\\) in km. Was bedeutet \\(b=4\\)?",
-            "antworten": ["Die Grundgebühr beträgt \\(4\\) €.", "Jeder Kilometer kostet \\(4\\) €.", "Nach \\(4\\) km ist die Fahrt kostenlos.", "Die Fahrtstrecke beträgt immer \\(4\\) km."],
-            "fehler": ["Y-Achsenabschnitt mit der Änderungsrate verwechselt", "Y-Achsenabschnitt als Nullstelle gedeutet", "Kostenwert als feste Eingabegröße gedeutet"]
+            "frage": "Ein linearer Tarif: \\(2\\) Stunden kosten \\(10\\) €, \\(5\\) Stunden kosten \\(19\\) €. Wie viel kostet jede weitere Stunde?",
+            "antworten": ["\\(3\\) €", "\\(9\\) €", "\\(5\\) €", "\\(3{,}80\\) €"],
+            "fehler": ["Nur die Preisdifferenz genommen, nicht durch die Stundendifferenz geteilt", "Preis der ersten Rechnung durch ihre Stunden geteilt, Grundgebühr übersehen", "Preis der zweiten Rechnung durch ihre Stunden geteilt, Grundgebühr übersehen"],
+            "vorlage": {
+                "frage": "Ein linearer Tarif: \\([[a]]\\) Stunden kosten \\([[ka]]\\) €, \\([[b]]\\) Stunden kosten \\([[kb]]\\) €. Wie viel kostet jede weitere Stunde?",
+                "antworten": ["\\([[r]]\\) €","\\([[f1]]\\) €","\\([[f2]]\\) €","\\([[f3]]\\) €"]
+            },
+            "rechnung": {"r": "(kb-ka)/(b-a)", "f1": "kb-ka", "f2": "ka/a", "f3": "kb/b"},
+            "varianten": [
+                {"a": "2", "ka": "10", "b": "5", "kb": "19", "r": "3", "f1": "9", "f2": "5", "f3": "3{,}80"},
+                {"a": "2", "ka": "13", "b": "4", "kb": "19", "r": "3", "f1": "6", "f2": "6{,}50", "f3": "4{,}75"},
+                {"a": "1", "ka": "12", "b": "5", "kb": "28", "r": "4", "f1": "16", "f2": "12", "f3": "5{,}60"},
+                {"a": "4", "ka": "19", "b": "7", "kb": "28", "r": "3", "f1": "9", "f2": "4{,}75", "f3": "4"},
+                {"a": "1", "ka": "10", "b": "4", "kb": "25", "r": "5", "f1": "15", "f2": "10", "f3": "6{,}25"},
+                {"a": "1", "ka": "7", "b": "4", "kb": "13", "r": "2", "f1": "6", "f2": "7", "f3": "3{,}25"},
+                {"a": "4", "ka": "15", "b": "7", "kb": "21", "r": "2", "f1": "6", "f2": "3{,}75", "f3": "3"}
+            ]
         },
         {
             "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet \\(m=-5\\)?",
             "antworten": ["Der Vorrat nimmt pro Stunde um \\(5\\) Liter ab.", "Zu Beginn sind \\(5\\) Liter vorhanden.", "Der Vorrat nimmt pro Stunde um \\(5\\) Liter zu.", "Nach \\(5\\) Stunden ist der Vorrat leer."],
-            "fehler": ["Steigung mit dem Anfangswert verwechselt", "Vorzeichen der Änderungsrate übersehen", "Änderungsrate als Zeitpunkt der Leerung gedeutet"]
+            "fehler": ["Änderungsrate mit dem Startwert verwechselt", "Vorzeichen der Änderungsrate übersehen", "Änderungsrate als Zeitpunkt der Leerung gedeutet"]
         },
         {
             "frage": "Ein Wasservorrat in Litern ist \\(V(t)=-5t+40\\), mit \\(t\\) in Stunden. Was bedeutet \\(b=40\\)?",
-            "antworten": ["Zu Beginn sind \\(40\\) Liter vorhanden.", "Pro Stunde fließen \\(40\\) Liter ab.", "Nach \\(40\\) Stunden ist der Vorrat leer.", "Der Vorrat nimmt auf \\(40\\) Liter pro Stunde zu."],
-            "fehler": ["Anfangswert mit der Änderungsrate verwechselt", "Anfangswert als Zeitpunkt gedeutet", "Anfangswert als Änderungsrate gedeutet"]
+            "antworten": ["Zu Beginn sind \\(40\\) Liter vorhanden.", "Pro Stunde fließen \\(40\\) Liter ab.", "Nach \\(40\\) Stunden ist der Vorrat leer.", "Der Vorrat nimmt pro Stunde um \\(40\\) Liter zu."],
+            "fehler": ["Startwert mit der Änderungsrate verwechselt", "Startwert als Zeitpunkt gedeutet", "Startwert als Änderungsrate gedeutet"]
         },
         {
             "frage": "Eine Größe startet bei \\(3\\) und wächst pro Zeiteinheit um \\(2\\). Welches Modell passt?",
@@ -28,7 +42,7 @@
         {
             "frage": "Ein Vorrat beträgt anfangs \\(20\\) Liter und sinkt pro Stunde um \\(4\\) Liter. Welches Modell passt?",
             "antworten": ["\\(V(t)=-4t+20\\)", "\\(V(t)=4t+20\\)", "\\(V(t)=-20t+4\\)", "\\(V(t)=20t-4\\)"],
-            "fehler": ["Abnahme mit positiver Steigung modelliert", "Anfangswert und Änderungsrate vertauscht", "Anfangswert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet"]
+            "fehler": ["Abnahme mit positiver Änderungsrate modelliert", "Startwert und Änderungsrate vertauscht", "Startwert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet"]
         },
         {
             "frage": "Ein Taxi verlangt \\(5\\) € Grundgebühr und \\(2\\) € pro Kilometer. Wie viel kosten \\(3\\) km?",
@@ -52,11 +66,11 @@
         {
             "frage": "Ein Wasservorrat in Litern wird durch \\(V(t)=-5t+30\\) beschrieben, mit \\(t\\) in Stunden. Wie viele Liter sind nach \\(4\\) Stunden vorhanden?",
             "antworten": ["\\(10\\) Liter", "\\(20\\) Liter", "\\(50\\) Liter", "\\(6\\) Liter"],
-            "fehler": ["Nur den Abfluss nach vier Stunden angegeben", "Vorzeichen der Abnahme vertauscht", "Anfangswert durch die Abnahmerate geteilt: \\(30:5=6\\)"],
+            "fehler": ["Nur den Abfluss nach vier Stunden angegeben", "Vorzeichen der Abnahme vertauscht", "Startwert durch die Abnahmerate geteilt: \\(30:5=6\\)"],
             "vorlage": {
                 "frage": "Ein Wasservorrat in Litern wird durch \\(V(t)=-5t+[[b]]\\) beschrieben, mit \\(t\\) in Stunden. Wie viele Liter sind nach \\(4\\) Stunden vorhanden?",
                 "antworten": ["\\([[r]]\\) Liter","\\(20\\) Liter","\\([[s]]\\) Liter","\\([[q]]\\) Liter"],
-                "fehler": ["Nur den Abfluss nach vier Stunden angegeben","Vorzeichen der Abnahme vertauscht","Anfangswert durch die Abnahmerate geteilt: \\([[b]]:5=[[q]]\\)"]
+                "fehler": ["Nur den Abfluss nach vier Stunden angegeben","Vorzeichen der Abnahme vertauscht","Startwert durch die Abnahmerate geteilt: \\([[b]]:5=[[q]]\\)"]
             },
             "rechnung": {"r": "b-20", "s": "b+20", "q": "b/5"},
             "varianten": [
@@ -71,26 +85,30 @@
         {
             "frage": "Beim Kauf von Heften entstehen Kosten, die durch \\(K(x)=3x+6\\) beschrieben werden. Wofür steht \\(x\\) in diesem Modell?",
             "antworten": ["Für die Anzahl der Hefte", "Für die Gesamtkosten in Euro", "Für den Preis pro Heft", "Für die Grundkosten"],
-            "fehler": ["Eingabegröße mit der Ausgabegröße verwechselt", "Eingabegröße mit der Steigung verwechselt", "Eingabegröße mit dem y-Achsenabschnitt verwechselt"]
+            "fehler": ["Eingabegröße mit der Ausgabegröße verwechselt", "Eingabegröße mit der Änderungsrate verwechselt", "Eingabegröße mit dem Startwert verwechselt"]
         },
         {
-            "frage": "Eine Füllmenge wird durch \\(F(t)=3t+10\\) beschrieben. Wie groß ist \\(F(2)\\)?",
-            "antworten": ["\\(16\\)", "\\(13\\)", "\\(20\\)", "\\(8\\)"],
-            "fehler": ["Die Zeit nicht mit der Änderungsrate multipliziert", "Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \\(10\\cdot2=20\\)", "Zeit vom Anfangswert abgezogen: \\(10-2=8\\)"],
+            "frage": "Die Kosten in € für \\(x\\) Stück sind \\(K(x)=4x+8\\). Für wie viele Stück betragen die Kosten \\(36\\) €?",
+            "antworten": ["\\(7\\)", "\\(152\\)", "\\(9\\)", "\\(11\\)"],
+            "fehler": ["Den gegebenen Wert für \\(x\\) eingesetzt statt die Gleichung zu lösen", "Startwert vergessen, nur durch die Änderungsrate geteilt", "Startwert addiert statt subtrahiert"],
             "vorlage": {
-                "frage": "Eine Füllmenge wird durch \\(F(t)=[[m]]t+[[b]]\\) beschrieben. Wie groß ist \\(F(2)\\)?",
-                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[fb]]\\)","\\([[fc]]\\)"],
-                "fehler": ["Die Zeit nicht mit der Änderungsrate multipliziert","Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \\([[b]]\\cdot2=[[fb]]\\)","Zeit vom Anfangswert abgezogen: \\([[b]]-2=[[fc]]\\)"]
+                "frage": "Die Kosten in € für \\(x\\) Stück sind \\(K(x)=[[m]]x+[[g]]\\). Für wie viele Stück betragen die Kosten \\([[w]]\\) €?",
+                "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"]
             },
-            "rechnung": {"r": "2*m+b", "f1": "m+b", "fb": "2*b", "fc": "b-2"},
+            "rechnung": {"r": "(w-g)/m", "f1": "m*w+g", "f2": "w/m", "f3": "(w+g)/m"},
             "varianten": [
-                {"m": "3", "b": "10", "r": "16", "f1": "13", "fb": "20", "fc": "8"},
-                {"m": "4", "b": "7", "r": "15", "f1": "11", "fb": "14", "fc": "5"},
-                {"m": "5", "b": "6", "r": "16", "f1": "11", "fb": "12", "fc": "4"},
-                {"m": "2", "b": "9", "r": "13", "f1": "11", "fb": "18", "fc": "7"},
-                {"m": "4", "b": "12", "r": "20", "f1": "16", "fb": "24", "fc": "10"},
-                {"m": "6", "b": "5", "r": "17", "f1": "11", "fb": "10", "fc": "3"},
-                {"m": "3", "b": "8", "r": "14", "f1": "11", "fb": "16", "fc": "6"}
+                {"m": "4", "g": "8", "w": "36", "r": "7", "f1": "152", "f2": "9", "f3": "11"},
+                {"m": "3", "g": "9", "w": "30", "r": "7", "f1": "99", "f2": "10", "f3": "13"},
+                {"m": "4", "g": "12", "w": "52", "r": "10", "f1": "220", "f2": "13", "f3": "16"},
+                {"m": "2", "g": "12", "w": "30", "r": "9", "f1": "72", "f2": "15", "f3": "21"},
+                {"m": "2", "g": "10", "w": "26", "r": "8", "f1": "62", "f2": "13", "f3": "18"},
+                {"m": "5", "g": "10", "w": "40", "r": "6", "f1": "210", "f2": "8", "f3": "10"},
+                {"m": "4", "g": "12", "w": "40", "r": "7", "f1": "172", "f2": "10", "f3": "13"},
+                {"m": "4", "g": "12", "w": "48", "r": "9", "f1": "204", "f2": "12", "f3": "15"},
+                {"m": "3", "g": "6", "w": "27", "r": "7", "f1": "87", "f2": "9", "f3": "11"},
+                {"m": "5", "g": "5", "w": "45", "r": "8", "f1": "230", "f2": "9", "f3": "10"},
+                {"m": "2", "g": "8", "w": "28", "r": "10", "f1": "64", "f2": "14", "f3": "18"},
+                {"m": "3", "g": "12", "w": "42", "r": "10", "f1": "138", "f2": "14", "f3": "18"}
             ]
         }
     ]

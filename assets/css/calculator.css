@@ -89,7 +89,9 @@ html.light .calculator-overlay {
     }
 }
 
-@media (max-width: 799px) {
+/* Ab 681 px steht die Stiftleiste in der Werkzeugleiste und bleibt neben der offenen Spalte bedienbar
+   (Stift wirkt auch in Beispiel, Tipps und Blatt) */
+@media (max-width: 680px) {
     html.calculator-open #pen-toolbar {
         display: none;
     }

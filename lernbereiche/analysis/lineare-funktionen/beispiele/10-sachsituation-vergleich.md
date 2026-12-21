@@ -10,9 +10,9 @@ Für einen Streaming-Dienst stehen zwei Abomodelle zur Auswahl:
 
 **a) Modellierung**
 
-$$K_B(x) = 0{,}3x + 5 \qquad K_P(x) = 0{,}1x + 15$$
+$x$: Anzahl der heruntergeladenen Filme pro Monat, $K(x)$: monatliche Kosten in Euro. Die Grundgebühr ist der Startwert, der Preis pro Film die Änderungsrate:
 
-Dabei ist $x$ die Anzahl der Filme und $K(x)$ die monatlichen Kosten in Euro.
+$$K_B(x) = 0{,}3x + 5 \qquad K_P(x) = 0{,}1x + 15$$
 
 **b) Stelle gleicher Kosten**
 
@@ -38,4 +38,4 @@ Ein Wert links der Stelle, z. B. $x = 20$: $K_B(20) = 11$ und $K_P(20) = 17$.
 - Für weniger als $50$ Filme ist $K_B(x) < K_P(x)$: Abo Basis ist günstiger.
 - Für mehr als $50$ Filme ist $K_B(x) > K_P(x)$: Abo Premium ist günstiger.
 
-Das passt zu den Steigungen: Bei Abo Basis kostet jeder Film mehr ($0{,}3 > 0{,}1$), seine Kosten wachsen also schneller.
+Das passt zu den Steigungen, hier den Preisen pro Film: Bei Abo Basis kostet jeder Film mehr ($0{,}3 > 0{,}1$), seine Kosten wachsen also schneller.

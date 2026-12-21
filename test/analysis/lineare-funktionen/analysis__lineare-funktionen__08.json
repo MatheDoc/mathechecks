@@ -6,16 +6,16 @@
             "fehler": ["Nullstelle von \\(f\\) statt Schnittpunkt gesucht", "Nullstelle von \\(g\\) statt Schnittpunkt gesucht", "Funktionswerte an verschiedenen Stellen verglichen"]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x+1\\) und \\(g(x)=-x+5\\). Welche Gleichung liefert die x-Koordinate des Schnittpunkts?",
+            "frage": "Gegeben sind \\(f(x)=x+1\\) und \\(g(x)=-x+5\\). Welche Gleichung liefert die \\(x\\)-Koordinate des Schnittpunkts?",
             "antworten": ["\\(x+1=-x+5\\)", "\\(x+1=0\\)", "\\(-x+5=0\\)", "\\(x+1=x+5\\)"],
             "fehler": ["Nur die Nullstelle von \\(f\\) angesetzt", "Nur die Nullstelle von \\(g\\) angesetzt", "Minuszeichen im Funktionsterm von \\(g\\) verloren"]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=x+1\\) und \\(g(x)=-x+5\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
+            "frage": "Gegeben sind \\(f(x)=x+1\\) und \\(g(x)=-x+5\\). Wie groß ist die \\(x\\)-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
             "antworten": ["\\(2\\)", "\\(-2\\)", "\\(3\\)", "\\(4\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Y-Koordinate des Schnittpunkts vermutet", "Differenz der y-Achsenabschnitte ohne Division durch \\(2\\) übernommen"],
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "\\(y\\)-Koordinate des Schnittpunkts angegeben", "Differenz der \\(y\\)-Achsenabschnitte ohne Division durch \\(2\\) übernommen"],
             "vorlage": {
-                "frage": "Gegeben sind \\(f(x)=x+[[b]]\\) und \\(g(x)=-x+[[c]]\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
+                "frage": "Gegeben sind \\(f(x)=x+[[b]]\\) und \\(g(x)=-x+[[c]]\\). Wie groß ist die \\(x\\)-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
                 "antworten": ["\\([[r]]\\)","\\([[n]]\\)","\\([[y]]\\)","\\([[d]]\\)"]
             },
             "rechnung": {"c": "2*r+b", "n": "-r", "y": "r+b", "d": "2*r"},
@@ -31,11 +31,11 @@
             ]
         },
         {
-            "frage": "Der Graph von \\(f(x)=x+1\\) schneidet eine andere Gerade bei \\(x_S=2\\). Wie groß ist die y-Koordinate \\(y_S\\) des Schnittpunkts?",
+            "frage": "Der Graph von \\(f(x)=x+1\\) schneidet eine andere Gerade bei \\(x_S=2\\). Wie groß ist die \\(y\\)-Koordinate \\(y_S\\) des Schnittpunkts?",
             "antworten": ["\\(3\\)", "\\(2\\)", "\\(1\\)", "\\(4\\)"],
-            "fehler": ["x-Koordinate direkt als y-Koordinate übernommen", "Nur den y-Achsenabschnitt angegeben", "Zuerst addiert und dann nochmals \\(1\\) addiert"],
+            "fehler": ["\\(x\\)-Koordinate direkt als \\(y\\)-Koordinate übernommen", "Nur den \\(y\\)-Achsenabschnitt angegeben", "Zuerst addiert und dann nochmals \\(1\\) addiert"],
             "vorlage": {
-                "frage": "Der Graph von \\(f(x)=x+1\\) schneidet eine andere Gerade bei \\(x_S=[[x]]\\). Wie groß ist die y-Koordinate \\(y_S\\) des Schnittpunkts?",
+                "frage": "Der Graph von \\(f(x)=x+1\\) schneidet eine andere Gerade bei \\(x_S=[[x]]\\). Wie groß ist die \\(y\\)-Koordinate \\(y_S\\) des Schnittpunkts?",
                 "antworten": ["\\([[r]]\\)","\\([[x]]\\)","\\(1\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "x+1", "f3": "x+2"},
@@ -49,13 +49,13 @@
             ]
         },
         {
-            "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+3\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
+            "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+3\\). Wie groß ist die \\(x\\)-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
             "antworten": ["\\(3\\)", "\\(-3\\)", "\\(1\\)", "\\(6\\)"],
-            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Differenz der Steigungen als Schnittstelle angegeben", "Steigung \\(2\\) mit dem y-Achsenabschnitt \\(3\\) multipliziert"],
+            "fehler": ["Vorzeichen beim Auflösen vertauscht", "Differenz der Steigungen als Schnittstelle angegeben", "Steigung \\(2\\) mit dem \\(y\\)-Achsenabschnitt \\(3\\) multipliziert"],
             "vorlage": {
-                "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+[[c]]\\). Wie groß ist die x-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
+                "frage": "Gegeben sind \\(f(x)=2x\\) und \\(g(x)=x+[[c]]\\). Wie groß ist die \\(x\\)-Koordinate \\(x_S\\) des Schnittpunkts der Graphen?",
                 "antworten": ["\\([[c]]\\)","\\([[n]]\\)","\\(1\\)","\\([[d]]\\)"],
-                "fehler": ["Vorzeichen beim Auflösen vertauscht","Differenz der Steigungen als Schnittstelle angegeben","Steigung \\(2\\) mit dem y-Achsenabschnitt \\([[c]]\\) multipliziert"]
+                "fehler": ["Vorzeichen beim Auflösen vertauscht","Differenz der Steigungen als Schnittstelle angegeben","Steigung \\(2\\) mit dem \\(y\\)-Achsenabschnitt \\([[c]]\\) multipliziert"]
             },
             "rechnung": {"n": "-c", "d": "2*c"},
             "varianten": [
@@ -73,21 +73,21 @@
             "fehler": ["Gleiche Steigung übersehen", "Zwei Geraden mit zwei Schnittpunkten angenommen", "Parallele mit identischen Geraden verwechselt"]
         },
         {
-            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Es gilt \\(m_f=1\\) und \\(m_g=-1\\). Welche Aussage stimmt für \\(x>2\\)?",
+            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Die Steigung von \\(f\\) ist \\(1\\), die von \\(g\\) ist \\(-1\\). Welche Aussage stimmt für \\(x>2\\)?",
             "antworten": ["\\(f(x)>g(x)\\)", "\\(f(x)<g(x)\\)", "\\(f(x)=g(x)\\)", "Beide Funktionswerte sind negativ."],
             "fehler": ["Steigungsreihenfolge rechts vom Schnittpunkt vertauscht", "Gleichheit fälschlich über den Schnittpunkt hinaus angenommen", "Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet"]
         },
         {
-            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Es gilt \\(m_f=1\\) und \\(m_g=-1\\). Welche Aussage stimmt für \\(x<2\\)?",
+            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=2\\). Die Steigung von \\(f\\) ist \\(1\\), die von \\(g\\) ist \\(-1\\). Welche Aussage stimmt für \\(x<2\\)?",
             "antworten": ["\\(f(x)<g(x)\\)", "\\(f(x)>g(x)\\)", "\\(f(x)=g(x)\\)", "Beide Funktionswerte sind positiv."],
             "fehler": ["Steigungsreihenfolge links vom Schnittpunkt vertauscht", "Gleichheit fälschlich über den Schnittpunkt hinaus angenommen", "Aus den Steigungen ein Vorzeichen der Funktionswerte abgeleitet"]
         },
         {
-            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=4\\). Es gilt \\(m_f=2\\) und \\(m_g=1\\). Wo gilt \\(f(x)>g(x)\\)?",
+            "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=4\\). Die Steigung von \\(f\\) ist \\(2\\), die von \\(g\\) ist \\(1\\). Wo gilt \\(f(x)>g(x)\\)?",
             "antworten": ["Für \\(x>4\\)", "Für \\(x<4\\)", "Nur für \\(x=4\\)", "Für alle \\(x\\)"],
-            "fehler": ["Größere Steigung links statt rechts vom Schnittpunkt oben eingeordnet", "Am Schnittpunkt größer statt gleich angenommen", "Schnittpunkt und Seitenwechsel ignoriert"],
+            "fehler": ["Größere Steigung links statt rechts vom Schnittpunkt oben eingeordnet", "Ungleichung mit der Gleichheit am Schnittpunkt verwechselt", "Schnittpunkt und Seitenwechsel ignoriert"],
             "vorlage": {
-                "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=[[s]]\\). Es gilt \\(m_f=2\\) und \\(m_g=1\\). Wo gilt \\(f(x)>g(x)\\)?",
+                "frage": "Die Graphen von \\(f\\) und \\(g\\) schneiden sich bei \\(x_S=[[s]]\\). Die Steigung von \\(f\\) ist \\(2\\), die von \\(g\\) ist \\(1\\). Wo gilt \\(f(x)>g(x)\\)?",
                 "antworten": ["Für \\(x>[[s]]\\)","Für \\(x<[[s]]\\)","Nur für \\(x=[[s]]\\)","Für alle \\(x\\)"]
             },
             "varianten": [
@@ -102,7 +102,7 @@
         {
             "frage": "Gegeben sind \\(f(x)=-2x+6\\) und \\(g(x)=-x+3\\). Beide Graphen schneiden sich bei \\(x_S=3\\). Wo gilt \\(f(x)>g(x)\\)?",
             "antworten": ["Für \\(x<3\\)", "Für \\(x>3\\)", "Nur für \\(x=3\\)", "Für alle \\(x\\)"],
-            "fehler": ["Vergleichsbereiche der beiden fallenden Geraden vertauscht", "Am Schnittpunkt größer statt gleich angenommen", "Schnittpunkt und Seitenwechsel ignoriert"]
+            "fehler": ["Vergleichsbereiche der beiden fallenden Geraden vertauscht", "Ungleichung mit der Gleichheit am Schnittpunkt verwechselt", "Schnittpunkt und Seitenwechsel ignoriert"]
         }
     ]
 }

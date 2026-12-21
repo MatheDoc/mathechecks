@@ -17,7 +17,7 @@
 window.Spielstand = (function () {
   const KEY = 'mathechecks.spielstand.v1';
   const MAX = 300;                       /* Ergebnisse je Format, im Browser und beim Laden aus dem Konto */
-  const CLIENT = '/assets/js/platform/supabase-client.js?v=20261221-sd';
+  const CLIENT = '/assets/js/platform/supabase-client.js?v=20261221-blatt';
   const KONFIG = '/assets/js/platform/supabase-config.json';
 
   let speicher = null;

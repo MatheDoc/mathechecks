@@ -3,11 +3,11 @@
         {
             "frage": "Gegeben ist \\(f(x)=2x+1\\). Wie groß ist \\(f(3)\\)?",
             "antworten": ["\\(7\\)", "\\(6\\)", "\\(4\\)", "\\(8\\)"],
-            "fehler": ["Nur \\(2\\cdot 3\\) berechnet und den y-Achsenabschnitt vergessen", "\\(x\\)-Wert und y-Achsenabschnitt addiert", "Zuerst addiert und dann mit \\(2\\) multipliziert"],
+            "fehler": ["Nur \\(2\\cdot 3\\) berechnet und den y-Achsenabschnitt vergessen", "x-Wert und y-Achsenabschnitt addiert", "Zuerst addiert und dann mit \\(2\\) multipliziert"],
             "vorlage": {
                 "frage": "Gegeben ist \\(f(x)=[[T]]\\). Wie groß ist \\(f([[x]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[f2]]\\)","\\([[f3]]\\)"],
-                "fehler": ["Nur \\([[m]]\\cdot [[x]]\\) berechnet und den y-Achsenabschnitt vergessen","\\(x\\)-Wert und y-Achsenabschnitt addiert","Zuerst addiert und dann mit \\([[m]]\\) multipliziert"]
+                "fehler": ["Nur \\([[m]]\\cdot [[x]]\\) berechnet und den y-Achsenabschnitt vergessen","x-Wert und y-Achsenabschnitt addiert","Zuerst addiert und dann mit \\([[m]]\\) multipliziert"]
             },
             "rechnung": {"T": "term(m,b)", "r": "m*x+b", "f1": "m*x", "f2": "x+b", "f3": "(x+b)*m"},
             "varianten": [
@@ -75,11 +75,11 @@
         {
             "frage": "Gegeben ist \\(f(x)=2x-1\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=7\\). Welcher Ansatz passt?",
             "antworten": ["\\(2x-1=7\\)", "\\(2\\cdot 7-1=x\\)", "\\(2x-1=0\\)", "\\(2x=7\\)"],
-            "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt", "Nullstellenansatz statt \\(f(x)=7\\) gewählt", "Y-Achsenabschnitt im Ansatz weggelassen"],
+            "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt", "Nullstellenansatz statt \\(f(x)=7\\) gewählt", "y-Achsenabschnitt im Ansatz weggelassen"],
             "vorlage": {
                 "frage": "Gegeben ist \\(f(x)=[[T]]\\), gesucht ist die Stelle \\(x\\) mit \\(f(x)=[[y]]\\). Welcher Ansatz passt?",
                 "antworten": ["\\([[T]]=[[y]]\\)","\\([[m]]\\cdot [[y]][[vb]]=x\\)","\\([[T]]=0\\)","\\([[m]]x=[[y]]\\)"],
-                "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt","Nullstellenansatz statt \\(f(x)=[[y]]\\) gewählt","Y-Achsenabschnitt im Ansatz weggelassen"]
+                "fehler": ["Den gegebenen Funktionswert als x-Wert eingesetzt","Nullstellenansatz statt \\(f(x)=[[y]]\\) gewählt","y-Achsenabschnitt im Ansatz weggelassen"]
             },
             "rechnung": {"T": "term(m,b)", "vb": "vz(b)"},
             "varianten": [
@@ -94,18 +94,18 @@
         },
         {
             "frage": "Für die Punktprobe von \\(P(2\\mid 5)\\) bei \\(f(x)=2x+1\\): Welchen Funktionswert vergleichst du mit \\(5\\)?",
-            "antworten": ["\\(f(2)=5\\)", "\\(f(5)=11\\)", "\\(f(2)=4\\)", "\\(f(5)=2\\)"],
-            "fehler": ["y-Koordinate statt x-Koordinate eingesetzt", "y-Achsenabschnitt nicht addiert", "Koordinaten und Funktionswert vertauscht"]
+            "antworten": ["\\(f(2)=5\\)", "\\(f(5)=11\\)", "\\(f(2)=4\\)", "\\(f(0)=1\\)"],
+            "fehler": ["y-Koordinate statt x-Koordinate eingesetzt", "y-Achsenabschnitt nicht addiert", "y-Achsenabschnitt statt des Funktionswerts an der Stelle des Punktes verwendet"]
         },
         {
             "frage": "Es gilt \\(f(2)=4\\). Wo liegt \\(P(2\\mid 6)\\) relativ zum Graphen von \\(f\\)?",
-            "antworten": ["oberhalb des Graphen", "auf dem Graphen", "unterhalb des Graphen", "auf der x-Achse"],
-            "fehler": ["Ungleiche y-Werte als gleich behandelt", "Vergleichsrichtung vertauscht", "Positive y-Koordinate mit der x-Achse verwechselt"]
+            "antworten": ["oberhalb des Graphen", "auf dem Graphen", "unterhalb des Graphen", "ohne Funktionsgleichung nicht entscheidbar"],
+            "fehler": ["Ungleiche y-Werte als gleich behandelt", "Vergleichsrichtung vertauscht", "Übersehen, dass der Funktionswert \\(f(2)\\) schon gegeben ist"]
         },
         {
             "frage": "Es gilt \\(f(-1)=3\\). Wo liegt \\(P(-1\\mid 1)\\) relativ zum Graphen von \\(f\\)?",
-            "antworten": ["unterhalb des Graphen", "auf dem Graphen", "oberhalb des Graphen", "auf der y-Achse"],
-            "fehler": ["Ungleiche y-Werte als gleich behandelt", "Vergleichsrichtung vertauscht", "Negative x-Koordinate mit der y-Achse verwechselt"]
+            "antworten": ["unterhalb des Graphen", "auf dem Graphen", "oberhalb des Graphen", "ohne Funktionsgleichung nicht entscheidbar"],
+            "fehler": ["Ungleiche y-Werte als gleich behandelt", "Vergleichsrichtung vertauscht", "Übersehen, dass der Funktionswert \\(f(-1)\\) schon gegeben ist"]
         },
         {
             "frage": "Liegt \\(P(1\\mid 4)\\) auf dem Graphen von \\(f(x)=3x+1\\)?",

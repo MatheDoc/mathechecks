@@ -181,8 +181,10 @@
                     <i class="menu__icon fa-solid fa-chess-knight" aria-hidden="true"></i>
                     <span>Planspiele</span>
                 </a>
-                {% if page.module_key %}
-                {% comment %} Werkzeuge zum Check, nur schmal sichtbar (breit: Werkzeugleiste); gesperrte ausgegraut: ui/tool-panel.js {% endcomment %}
+                {% comment %} Werkzeuge als eigene Gruppe: breit stehen sie in der Werkzeugleiste (tool-rail.css blendet die
+                   Gruppe dann aus), schmal hier; gesperrte ausgegraut (ui/tool-panel.js). Ohne Leiste (Startseite) nur der Rechner. {% endcomment %}
+                <div class="menu__gruppe topbar-tools" role="group" aria-label="Werkzeuge">
+                {% unless page.werkzeugleiste == false %}
                 <button class="menu__item topbar-tool-item" data-tool-menu="tipps" type="button" role="menuitem">
                     <i class="menu__icon fa-solid fa-lightbulb" aria-hidden="true"></i>
                     <span>Tipps zum Check</span>
@@ -199,19 +201,20 @@
                     <i class="menu__icon fa-solid fa-pen-to-square" aria-hidden="true"></i>
                     <span>Meine Notizen zum Check</span>
                 </button>
-                {% endif %}
+                {% endunless %}
                 <button class="menu__item" id="calculatorToggleMenu" type="button" role="menuitem"
                     aria-label="Taschenrechner">
                     <i class="menu__icon fa-solid fa-calculator" aria-hidden="true"></i>
                     <span>Taschenrechner</span>
                 </button>
-                {% if page.module_key %}
+                {% unless page.werkzeugleiste == false %}
                 <button class="menu__item topbar-fullscreen-item" data-fullscreen-enter="true" type="button"
                     role="menuitem" aria-label="Vollbild">
                     <i class="menu__icon fa-solid fa-expand" aria-hidden="true"></i>
                     <span>Vollbild</span>
                 </button>
-                {% endif %}
+                {% endunless %}
+                </div>
                 <button class="menu__item" id="themeToggleMenu" data-theme-toggle="true" type="button"
                     role="menuitem" aria-label="Light / Dark Mode wechseln">
                     <i class="menu__icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i>

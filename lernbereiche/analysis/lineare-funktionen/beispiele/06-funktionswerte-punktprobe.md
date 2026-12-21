@@ -33,6 +33,6 @@ Der Punkt $P$ liegt **oberhalb** des Graphen.
 
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"-0.5*x+4"}]'
-   punkte='[{"x":6,"y":1,"text":"(6 | 1)"},{"x":-6,"y":7,"text":"(−6 | 7)"},{"x":2,"y":5,"text":"P(2 | 5)"}]'
+   punkte='[{"x":6,"y":1,"text":"(6 | 1)","label":"(6 | 1)","label_seite":"oben"},{"x":-6,"y":7,"text":"(−6 | 7)","label":"(−6 | 7)","label_seite":"oben"},{"x":2,"y":5,"text":"P(2 | 5)","label":"P(2 | 5)","label_seite":"oben"}]'
    xmin=-8 xmax=8 ymin=-1 ymax=9
 %}

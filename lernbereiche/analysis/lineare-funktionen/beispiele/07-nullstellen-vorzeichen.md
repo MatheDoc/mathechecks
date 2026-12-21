@@ -32,6 +32,6 @@ Die Steigung ist $m = 2 > 0$, der Graph steigt also.
 
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"2*x-5"}]'
-   punkte='[{"x":2.5,"y":0,"text":"N(2,5 | 0)"},{"x":0,"y":-5,"text":"S_y(0 | −5)"}]'
+   punkte='[{"x":2.5,"y":0,"text":"N(2,5 | 0)","label":"N(2,5 | 0)","label_seite":"rechts_unten"},{"x":0,"y":-5,"text":"S_y(0 | −5)","label":"S<sub>y</sub>(0 | −5)","label_seite":"rechts"}]'
    xmin=-2 xmax=6 ymin=-7 ymax=5
 %}

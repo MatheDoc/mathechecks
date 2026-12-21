@@ -1,4 +1,4 @@
-import { getSupabaseClient, getSupabaseRuntimeConfig } from "../../platform/supabase-client.js?v=20261221-sd";
+import { getSupabaseClient, getSupabaseRuntimeConfig } from "../../platform/supabase-client.js?v=20261221-blatt";
 
 const CARD_SELECTOR = ".check-card";
 const REFRESH_MIN_INTERVAL_MS = 30000;

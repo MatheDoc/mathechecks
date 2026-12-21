@@ -3,10 +3,11 @@ layout: null
 permalink: /lernbereiche/analysis/lineare-funktionen/beispiele/09-sachsituation-eine-funktion.html
 ---
 
-Ein Wasserreservoir in einem Dorf fasst zu Beginn der Messung 200 Liter. Durch einen gleichmäßigen Abfluss verliert das Reservoir pro Stunde genau 15 Liter Wasser. Die Gemeinde möchte wissen, wann das Reservoir leer sein wird.
+Ein Wasserreservoir in einem Dorf enthält zu Beginn der Messung 200 Liter. Durch einen gleichmäßigen Abfluss verliert das Reservoir pro Stunde genau 15 Liter Wasser. Die Gemeinde möchte wissen, wann das Reservoir leer sein wird.
 
 **a) Modellierung: Gleichung $ V(t) = m \cdot t + b $**
 
+- Größen: $t$ ist die Zeit in Stunden, $V(t)$ die Wassermenge in Litern
 - Änderungsrate: $-15$ Liter pro Stunde → $m = -15$
 - Startwert (bei $t = 0$ Stunden): $200$ Liter → $b = 200$
 

@@ -49,7 +49,8 @@ def _fmt_wert(value: float, unit: str) -> str:
     if unit in _UNIT_LANGFORM:
         singular, plural = _UNIT_LANGFORM[unit]
         unit = singular if value == 1 else plural
-    return f"{_fmt_dez(value)} {unit}".strip().replace("-", "−")
+    # Minuszeichen nur vor der Zahl, nicht im Bindestrich der Einheit (US-Dollar)
+    return f"{_fmt_dez(value).replace('-', '−')} {unit}".strip()
 
 
 def _r(low: float, high: float, step: float) -> list[float]:
@@ -523,7 +524,7 @@ _SZENARIEN_EINZELN: list[dict] = [
         ),
         "var": "t",
         "func_name": "s",
-        "x_beschreibung": "der Fahrzeit $t$ in Stunden",
+        "x_beschreibung": "der Zeit $t$ in Stunden seit Beobachtungsbeginn",
         "y_beschreibung": "die Entfernung vom Lager in Kilometern",
         "x_unit": "h",
         "y_unit": "km",
@@ -534,10 +535,10 @@ _SZENARIEN_EINZELN: list[dict] = [
         "x_choices": _r(1, 6, 1),
         "inverse_choices": _r(1, 7, 1),
         "fw_frage": "Berechne die Entfernung vom Lager nach {x_text}.",
-        "uw_frage": "Bestimme die Fahrzeit, nach der das Fahrzeug {y_text} vom Lager entfernt ist.",
+        "uw_frage": "Bestimme, wie lange nach Beobachtungsbeginn das Fahrzeug {y_text} vom Lager entfernt ist.",
         "punkte": {
-            "intro": "Ein Lieferfahrzeug entfernt sich mit konstanter Geschwindigkeit vom Lager. Zweimal wurde seine Entfernung erfasst:",
-            "satz": "Nach {x1_text} ist es {y1_text} vom Lager entfernt, nach {x2_text} bereits {y2_text}.",
+            "intro": "Ein Lieferfahrzeug fährt mit konstanter Geschwindigkeit vom Lager weg. Die Beobachtung beginnt, als es bereits unterwegs ist. Zweimal wurde seine Entfernung vom Lager erfasst:",
+            "satz": "{x1_text} nach Beobachtungsbeginn ist es {y1_text} vom Lager entfernt, nach {x2_text} bereits {y2_text}.",
         },
     },
     {
@@ -1091,6 +1092,8 @@ _SZENARIEN_VERGLEICH: list[dict] = [
         "links_frage": "Entscheide, welches Becken nach {x_left_text} mehr Wasser enthält.",
         "rechts_frage": "Entscheide, welches Becken nach {x_right_text} mehr Wasser enthält.",
         "x_unit": "h",
+        # Gefragt ist der größere Wert, nicht der günstigere.
+        "groesser_besser": True,
     },
 ]
 
@@ -1150,8 +1153,11 @@ class SachsituationEineFunktionGenerator(TaskGenerator):
 
             x0 = (-b / m) if m != 0 else None
 
+            # Der Funktionswert darf nicht an der Nullstelle liegen, sonst verrät
+            # er die Antwort der Nullstellen-Frage (z. B. Kerze: h(8)=0).
+            fw_exclude = set(used_x) | ({x0} if x0 is not None else set())
             try:
-                x_fw = _choose_x(rng, sz["x_choices"], m, b, y_min, y_max, exclude=used_x)
+                x_fw = _choose_x(rng, sz["x_choices"], m, b, y_min, y_max, exclude=fw_exclude)
             except ValueError:
                 x_fw = _choose_x(rng, sz["x_choices"], m, b, y_min, y_max)
             y_fw = m * x_fw + b
@@ -1267,7 +1273,8 @@ class SachsituationVergleichGenerator(TaskGenerator):
                 y2 = m2 * x_value + b2
                 if y1 == y2:
                     raise ValueError("Konkreter Vergleichswert darf nicht am Schnittpunkt liegen.")
-                return 0 if y1 < y2 else 1
+                kleiner = 0 if y1 < y2 else 1
+                return 1 - kleiner if sz.get("groesser_besser") else kleiner
 
             # Nur eine Entscheidungsfrage: mal links, mal rechts vom Schnittpunkt,
             # damit die richtige Wahl zwischen beiden Angeboten wechselt.

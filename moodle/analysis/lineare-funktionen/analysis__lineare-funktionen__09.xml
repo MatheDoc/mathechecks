@@ -52,13 +52,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Die Grundgebühr beträgt \(2\) €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung mit der Grundgebühr verwechselt</p>]]></text>
+        <text><![CDATA[<p>Änderungsrate mit der Grundgebühr verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nach \(2\) km kostet die Fahrt \(4\) €.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung als konkrete Kilometerzahl gedeutet</p>]]></text>
+        <text><![CDATA[<p>Änderungsrate als konkrete Kilometerzahl gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -73,7 +73,7 @@
       <text>analysis__lineare-funktionen__09-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Taxikosten in Euro sind \(K(x)=2x+4\), mit \(x\) in km. Was bedeutet \(b=4\)?</p>]]></text>
+      <text><![CDATA[<p>Ein linearer Tarif: \(2\) Stunden kosten \(10\) €, \(5\) Stunden kosten \(19\) €. Wie viel kostet jede weitere Stunde?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,27 +97,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Grundgebühr beträgt \(4\) €.</p>]]></text>
+      <text><![CDATA[<p>\(3\) €</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Jeder Kilometer kostet \(4\) €.</p>]]></text>
+      <text><![CDATA[<p>\(9\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt mit der Änderungsrate verwechselt</p>]]></text>
+        <text><![CDATA[<p>Nur die Preisdifferenz genommen, nicht durch die Stundendifferenz geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nach \(4\) km ist die Fahrt kostenlos.</p>]]></text>
+      <text><![CDATA[<p>\(5\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Y-Achsenabschnitt als Nullstelle gedeutet</p>]]></text>
+        <text><![CDATA[<p>Preis der ersten Rechnung durch ihre Stunden geteilt, Grundgebühr übersehen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Die Fahrtstrecke beträgt immer \(4\) km.</p>]]></text>
+      <text><![CDATA[<p>\(3{,}80\) €</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kostenwert als feste Eingabegröße gedeutet</p>]]></text>
+        <text><![CDATA[<p>Preis der zweiten Rechnung durch ihre Stunden geteilt, Grundgebühr übersehen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -158,7 +158,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Zu Beginn sind \(5\) Liter vorhanden.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Steigung mit dem Anfangswert verwechselt</p>]]></text>
+        <text><![CDATA[<p>Änderungsrate mit dem Startwert verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -211,19 +211,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Pro Stunde fließen \(40\) Liter ab.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert mit der Änderungsrate verwechselt</p>]]></text>
+        <text><![CDATA[<p>Startwert mit der Änderungsrate verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Nach \(40\) Stunden ist der Vorrat leer.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert als Zeitpunkt gedeutet</p>]]></text>
+        <text><![CDATA[<p>Startwert als Zeitpunkt gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Der Vorrat nimmt auf \(40\) Liter pro Stunde zu.</p>]]></text>
+      <text><![CDATA[<p>Der Vorrat nimmt pro Stunde um \(40\) Liter zu.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert als Änderungsrate gedeutet</p>]]></text>
+        <text><![CDATA[<p>Startwert als Änderungsrate gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -317,19 +317,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(V(t)=4t+20\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Abnahme mit positiver Steigung modelliert</p>]]></text>
+        <text><![CDATA[<p>Abnahme mit positiver Änderungsrate modelliert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(V(t)=-20t+4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert und Änderungsrate vertauscht</p>]]></text>
+        <text><![CDATA[<p>Startwert und Änderungsrate vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(V(t)=20t-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Startwert und Änderungsrate vertauscht und Vorzeichen falsch zugeordnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -435,7 +435,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(6\) Liter</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert durch die Abnahmerate geteilt: \(30:5=6\)</p>]]></text>
+        <text><![CDATA[<p>Startwert durch die Abnahmerate geteilt: \(30:5=6\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -482,13 +482,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Für den Preis pro Heft</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eingabegröße mit der Steigung verwechselt</p>]]></text>
+        <text><![CDATA[<p>Eingabegröße mit der Änderungsrate verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>Für die Grundkosten</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eingabegröße mit dem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Eingabegröße mit dem Startwert verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__lineare-funktionen__09-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Füllmenge wird durch \(F(t)=3t+10\) beschrieben. Wie groß ist \(F(2)\)?</p>]]></text>
+      <text><![CDATA[<p>Die Kosten in € für \(x\) Stück sind \(K(x)=4x+8\). Für wie viele Stück betragen die Kosten \(36\) €?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(16\)</p>]]></text>
+      <text><![CDATA[<p>\(7\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(13\)</p>]]></text>
+      <text><![CDATA[<p>\(152\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Die Zeit nicht mit der Änderungsrate multipliziert</p>]]></text>
+        <text><![CDATA[<p>Den gegebenen Wert für \(x\) eingesetzt statt die Gleichung zu lösen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(20\)</p>]]></text>
+      <text><![CDATA[<p>\(9\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Anfangswert mit der Zeit multipliziert und die Änderungsrate ignoriert: \(10\cdot2=20\)</p>]]></text>
+        <text><![CDATA[<p>Startwert vergessen, nur durch die Änderungsrate geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(8\)</p>]]></text>
+      <text><![CDATA[<p>\(11\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeit vom Anfangswert abgezogen: \(10-2=8\)</p>]]></text>
+        <text><![CDATA[<p>Startwert addiert statt subtrahiert</p>]]></text>
       </feedback>
     </answer>
   </question>

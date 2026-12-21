@@ -2,8 +2,8 @@
     "fragen": [
         {
             "frage": "Welcher Ansatz bestimmt die Nullstelle einer linearen Funktion \\(f\\)?",
-            "antworten": ["\\(f(x)=0\\)", "\\(x=0\\)", "\\(f(x)=x\\)", "\\(f(0)=1\\)"],
-            "fehler": ["y-Achsenabschnitt statt Nullstelle betrachtet", "Schnittpunkt mit der Winkelhalbierenden gesucht", "Beliebigen Funktionswert statt null vorgegeben"]
+            "antworten": ["\\(f(x)=0\\)", "\\(x=0\\)", "\\(f(x)=x\\)", "\\(f(0)=0\\)"],
+            "fehler": ["y-Achsenabschnitt statt Nullstelle betrachtet", "Schnittpunkt mit der Winkelhalbierenden gesucht", "Stelle und Funktionswert verwechselt: die Stelle \\(0\\) eingesetzt statt den Funktionswert \\(0\\) gefordert"]
         },
         {
             "frage": "Gegeben ist \\(f(x)=2x-6\\). Wo liegt die Nullstelle?",
@@ -117,7 +117,7 @@
         {
             "frage": "Gegeben ist \\(f(x)=-2x+4\\). Für welchen Bereich gilt \\(f(x)>0\\)?",
             "antworten": ["Für \\(x<2\\)", "Für \\(x>2\\)", "Für \\(x<4\\)", "Für \\(x>4\\)"],
-            "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "Y-Achsenabschnitt statt Nullstelle als Grenze verwendet", "Y-Achsenabschnitt als Grenze verwendet und zusätzlich die Seite vertauscht"],
+            "fehler": ["Vorzeichenbereiche einer steigenden Funktion verwendet", "y-Achsenabschnitt statt Nullstelle als Grenze verwendet", "y-Achsenabschnitt als Grenze verwendet und zusätzlich die Seite vertauscht"],
             "vorlage": {
                 "frage": "Gegeben ist \\(f(x)=[[T]]\\). Für welchen Bereich gilt \\(f(x)>0\\)?",
                 "antworten": ["Für \\(x<[[r]]\\)","Für \\(x>[[r]]\\)","Für \\(x<[[b]]\\)","Für \\(x>[[b]]\\)"]

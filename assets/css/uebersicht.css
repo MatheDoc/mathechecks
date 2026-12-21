@@ -7,6 +7,9 @@
     --ub-info: minmax(0, 1fr);
     max-width: 1040px;
     margin: 0 auto;
+    /* Umbrüche richten sich nach der Breite der Übersicht, nicht des Fensters:
+       mit offenem Rechner oder Werkzeugbereich bleibt weniger Platz */
+    container: ub / inline-size;
     padding: 28px var(--page-pad-inline) 64px;
     color: var(--text-body);
 }
@@ -304,7 +307,7 @@ a.ub-modul:focus-visible {
 
 /* ── Schmal: Zeile wird Block, Module mit Namen ─────── */
 
-@media (max-width: 860px) {
+@container ub (max-width: 780px) {
     .ub-checks__kopf {
         position: static;
         grid-template-columns: minmax(0, 1fr);
@@ -342,7 +345,7 @@ a.ub-modul:focus-visible {
     }
 }
 
-@media (max-width: 480px) {
+@container ub (max-width: 430px) {
     .ub-check .ub-raster {
         padding-left: 0;
     }

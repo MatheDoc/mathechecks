@@ -6,8 +6,8 @@
 import { formatCheckNumber, renderCheckMetaRowMarkup } from "./ui/check-meta.js?v=20261213-quote";
 import { enhanceCheckJumpNav } from "./ui/check-jump-nav.js";
 import { initCheckStage } from "./ui/check-stage.js?v=20261130-buehne";
-import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-sd";
-import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261221-sd";
+import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-blatt";
+import { empfehlungFuer } from "./ui/modul-abschluss.js?v=20261221-blatt";
 
 const JUMP_NAV_ID = "video-jump-nav";
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;

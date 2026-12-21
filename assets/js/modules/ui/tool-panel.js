@@ -1,9 +1,12 @@
 // Werkzeugleiste (_includes/tool-rail.html) und Werkzeug-Spalte (_includes/calculator.html).
 // Abgrenzung: Notizen sind dauerhafter eigener Text zum Check (gespeichert); der Stift (pen-overlay.js) ist eine
 // flüchtige Markierung auf dem Seiteninhalt und wirkt nie in Leiste oder Spalte.
-// Oben die Werkzeuge zum sichtbaren Check (Tipps, Beispiel, KI), darunter die allgemeinen (Rechner; Stift und
-// Vollbild steuern pen-overlay.js bzw. theme-script). Tipps, Beispiel, KI und Rechner öffnen die Spalte neben
-// der Leiste; erneuter Klick schließt sie. Schmal (≤ 680 px): dieselben Werkzeuge im ⋮-Menü der Kopfzeile.
+// Oben die Werkzeuge zum sichtbaren Check (Tipps, Beispiel, KI, Notizen), darunter die allgemeinen (Rechner, Blatt;
+// Stift und Vollbild steuern pen-overlay.js bzw. theme-script). Alle außer Stift und Vollbild öffnen die Spalte
+// neben der Leiste; erneuter Klick schließt sie. Schmal (≤ 680 px): dieselben Werkzeuge im ⋮-Menü der Kopfzeile,
+// ohne Blatt (dort ist der Stift aus).
+// Blatt: kariert, ohne Check-Bezug, nur zum Schreiben mit dem Stift; nichts wird gespeichert, die Striche
+// bleiben bis zum Neuladen der Seite (das Blatt bleibt im DOM, pen-overlay.js zeichnet in der Spalte).
 //
 // Die Leiste ist überall gleich (alle Werkzeuge, gleiche Reihenfolge). Wo ein Werkzeug didaktisch nicht passt,
 // ist es gesperrt und nennt den Grund (MODULE_LOCKS). KI-Hilfe gibt es, wo die sichtbare Karte einen Auftrag
@@ -11,8 +14,8 @@
 // Öffnen/Andocken der Spalte: assets/js/calculator/dock.js (window.toggleCalculatorOverlay).
 
 import { fetchBeispielHtml } from "../beispiel-loader.js?v=20261127-venn";
-import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261221-sd";
-import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261221-sd";
+import { initSkriptVisuals, refreshSkriptTables } from "../skript-visuals.js?v=20261221-blatt";
+import { loadNote, NOTE_MAX_LENGTH, saveNote } from "./notes-store.js?v=20261221-blatt";
 
 // Sperren je Modul mit Grund (Tooltip). Test und Recall: Abruf ohne Hilfen; der Rechner bleibt frei.
 const WITHOUT_HELP = (what) => ({
@@ -29,7 +32,9 @@ const MODULE_LOCKS = {
   },
 };
 const CHECK_TOOLS = new Set(["tipps", "beispiel", "ki", "notizen"]);
-const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Taschenrechner" };
+const TOOL_LABELS = { tipps: "Tipps", beispiel: "Beispiel", ki: "KI-Hilfe", notizen: "Meine Notizen", rechner: "Taschenrechner", blatt: "Blatt" };
+// Schmal ist der Stift aus (pen-overlay.css), ein Blatt hätte dort keinen Zweck
+const SCHMAL = window.matchMedia("(max-width: 680px)");
 const BEISPIEL_CACHE = new Map();
 const kiPrompts = new Map();
 
@@ -93,6 +98,7 @@ function checkId(check) {
 function lockReason(tool) {
   const locked = MODULE_LOCKS[moduleKey]?.[tool];
   if (locked) return locked;
+  if (tool === "blatt" && SCHMAL.matches) return "Das Blatt gibt es auf größeren Bildschirmen";
   if (!CHECK_TOOLS.has(tool)) return "";
   if (!currentCheck) return "Kein Check ausgewählt";
   if (tool === "tipps" && !getTipps(currentCheck).length) return "Für diesen Check gibt es noch keine Tipps";
@@ -278,9 +284,18 @@ function showTool(tool) {
   if (!overlay || !container || !ref) return;
   if (tool !== activeTool) flushNote();
   activeTool = tool;
+  const blatt = tool === "blatt";
   container.hidden = tool !== "rechner";
   ref.hidden = tool === "rechner";
-  if (tool !== "rechner") void renderReference(tool);
+  if ($("toolRefBody")) $("toolRefBody").hidden = blatt;
+  if ($("toolRefBlatt")) $("toolRefBlatt").hidden = !blatt;
+  if ($("toolRefLeeren")) $("toolRefLeeren").hidden = !blatt;
+  if (blatt) {
+    setTitle(tool);
+    window.dispatchEvent(new CustomEvent("pen:blatt"));
+  } else if (tool !== "rechner") {
+    void renderReference(tool);
+  }
   sync();
 }
 
@@ -342,6 +357,14 @@ function bind() {
     selectTool("rechner");
   }, { capture: true });
   $("toolRefClose")?.addEventListener("click", closeColumn);
+  $("toolRefLeeren")?.addEventListener("click", () => {
+    window.dispatchEvent(new CustomEvent("pen:leeren", { detail: { root: $("toolRefBlatt") } }));
+  });
+  // Fenster wird schmal, während das Blatt offen ist: schließen (Stift ist dort aus)
+  SCHMAL.addEventListener("change", () => {
+    if (SCHMAL.matches && isOpen() && activeTool === "blatt") closeColumn();
+    sync();
+  });
 
   window.addEventListener("calculator:visibility", (event) => {
     if (event.detail?.open) {

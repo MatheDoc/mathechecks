@@ -50,23 +50,22 @@ class NullstellenVorzeichenGenerator(TaskGenerator):
             x0 = -b / m
             eq = linear_latex(m, b)
 
-            options_vz = ["positiv", "negativ"]
-            idx_links = 1 if m > 0 else 0
-            idx_rechts = 1 - idx_links
+            # Eine Auswahl genügt: Die Seite mit f(x) > 0 legt die andere fest.
+            # Symbolisch x_0, damit die Auswahl die Nullstelle nicht verrät.
+            options_bereich = ["für $ x < x_0 $", "für $ x > x_0 $"]
+            idx_positiv = 1 if m > 0 else 0
 
             tasks.append(Task(
                 einleitung=f"Gegeben ist die lineare Funktion $ f $ mit{display_eq(eq)}",
                 fragen=[
                     "Berechne die Nullstelle.",
                     "Gib den Schnittpunkt des Graphen mit der $ y $-Achse an.",
-                    "Gib an, welches Vorzeichen $ f(x) $ links der Nullstelle hat.",
-                    "Gib an, welches Vorzeichen $ f(x) $ rechts der Nullstelle hat.",
+                    "Gib an, für welche $ x $ der Graph oberhalb der $ x $-Achse verläuft.",
                 ],
                 antworten=[
                     f"$ x_0 = ${numerical_analysis_calc(x0)}",
                     punkt_eingabe("S_y", numerical_analysis_calc(0), numerical_analysis_calc(b)),
-                    mc(options_vz, idx_links),
-                    mc(options_vz, idx_rechts),
+                    mc(options_bereich, idx_positiv),
                 ],
             ))
 
@@ -106,7 +105,7 @@ class SchnittpunkteVergleichGenerator(TaskGenerator):
             )
             frage_s = (
                 "Bestimme den Schnittpunkt der beiden Graphen. "
-                "Gibt es keinen, wähle „existiert nicht“."
+                "Gibt es keinen, kreuze „existiert nicht“ an."
             )
 
             if parallel:
@@ -127,21 +126,21 @@ class SchnittpunkteVergleichGenerator(TaskGenerator):
             x_s = (b2 - b1) / (m1 - m2)
             y_s = m1 * x_s + b1
 
-            # f(x) - g(x) = (m1 - m2)(x - x_s): bei m1 > m2 links f < g, rechts f > g
-            options_vergleich = ["$ f(x) < g(x) $", "$ f(x) > g(x) $"]
-            idx_links = 0 if m1 > m2 else 1
+            # f(x) - g(x) = (m1 - m2)(x - x_s): bei m1 > m2 liegt f rechts der Schnittstelle oben.
+            # Eine Auswahl genügt, die andere Seite folgt daraus; symbolisch x_S,
+            # damit die Auswahl die Schnittstelle nicht verrät.
+            options_bereich = ["für $ x < x_S $", "für $ x > x_S $"]
+            idx_f_oben = 1 if m1 > m2 else 0
 
             tasks.append(Task(
                 einleitung=einleitung,
                 fragen=[
                     frage_s,
-                    "Gib an, was links der Schnittstelle gilt.",
-                    "Gib an, was rechts der Schnittstelle gilt.",
+                    "Gib an, für welche $ x $ der Graph von $ f $ oberhalb des Graphen von $ g $ verläuft.",
                 ],
                 antworten=[
                     punkt_eingabe("S", numerical_opt_analysis(x_s), numerical_opt_analysis(y_s)),
-                    mc(options_vergleich, idx_links),
-                    mc(options_vergleich, 1 - idx_links),
+                    mc(options_bereich, idx_f_oben),
                 ],
             ))
 

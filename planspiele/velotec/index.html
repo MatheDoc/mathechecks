@@ -22,7 +22,7 @@
     background: var(--bg); }
   h1, h2, h3 { color: var(--text); margin: 0; font-weight: 700; letter-spacing: -.01em; }
   h1 { font: 800 56px/1 Bahnschrift, "Arial Narrow", system-ui; letter-spacing: .01em; text-transform: uppercase; }
-  h2 { font-size: 22px; } h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 600; }
+  h2 { font-size: 22px; } h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 600; }
   p { margin: 0 0 10px; }
   button { font: inherit; color: inherit; cursor: pointer; }
   .zurueck { display: block; margin-bottom: 12px; color: var(--dim); font-size: 14px; text-decoration: none; }
@@ -50,7 +50,7 @@
   .btn.ghost:hover, .btn.ghost.on { background: var(--panel-hi); border-color: var(--dim); }
   .btn.ghost.on { border-color: var(--akzent); color: var(--akzent); }
   .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .dim { color: var(--dim); } .small { font-size: 13px; }
+  .dim { color: var(--dim); } .small { font-size: 14px; }
   .gain { color: var(--gain); } .loss { color: var(--loss); } .ce { color: var(--erloes); } .ck { color: var(--kosten); }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -62,6 +62,7 @@
   input[type=text]:focus { outline: 2px solid var(--akzent); outline-offset: 1px; }
   input.gross { width: 150px; font-size: 22px; padding: 10px 12px; color: var(--akzent); }
   .note { border-left: 2px solid var(--akzent); padding: 2px 0 2px 12px; }
+  .auftrag { margin: 10px 0 14px; padding: 3px 0 3px 12px; border-left: 3px solid var(--akzent); color: var(--text); font-size: 17px; line-height: 1.4; font-weight: 600; }
   .akte { background: #06090d; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; line-height: 2.1; }
   .hero { padding: 46px 0 26px; max-width: 800px; }
   .hero p { font-size: 18px; }
@@ -114,16 +115,16 @@
    (satzAus): KOSTEN für die Anhänger (Lehrjahr, Polypol, Preiskampf, Patent, Aluminium), ZYKLEN für den Lebenszyklus,
    MAERKTE für die Stufe Helmmarkt. Welcher Teil zu einem Kapitel gehört, steht in KAPITEL (zahlen). */
 const KOSTEN = [
-  /* a, b, c, d: Kostenfunktion; p1, p2: Marktpreise im Polypol; cap: Kapazitätsgrenze;
+  /* a, b, c, d: Kostenfunktion; p1, p2: Marktpreise im Polypol; cap: Kapazitätsgrenze (über der Gewinngrenze des Lehrjahrs, damit sie ablesbar ist);
      m, n: Preis-Absatz-Funktion p(x) = -m x + n; n2: Achsenabschnitt mit Kampagne. */
-  { a: 0.5, b: 6, c: 30, d: 48, p1: 32, p2: 45, cap: 12, m: 8, n: 110, n2: 130 },
-  { a: 1, b: 8, c: 28, d: 60, p1: 42, p2: 60, cap: 10, m: 4, n: 90, n2: 120 },
-  { a: 1, b: 10, c: 40, d: 70, p1: 48, p2: 70, cap: 11, m: 10, n: 150, n2: 190 },
-  { a: 0.5, b: 5, c: 28, d: 40, p1: 32, p2: 45, cap: 11, m: 6, n: 95, n2: 115 },
-  { a: 0.5, b: 7, c: 39, d: 50, p1: 30, p2: 44, cap: 12, m: 5, n: 95, n2: 115 },
-  { a: 1, b: 9, c: 35, d: 60, p1: 40, p2: 54, cap: 9, m: 8, n: 120, n2: 140 },
-  { a: 1, b: 11, c: 46, d: 50, p1: 35, p2: 47, cap: 10, m: 10, n: 130, n2: 150 },
-  { a: 1, b: 13, c: 63, d: 60, p1: 39, p2: 53, cap: 11, m: 6, n: 100, n2: 120 },
+  { a: 0.5, b: 6, c: 30, d: 48, p1: 32, p2: 45, cap: 14, m: 8, n: 110, n2: 130 },
+  { a: 1, b: 8, c: 28, d: 60, p1: 42, p2: 60, cap: 11, m: 4, n: 90, n2: 120 },
+  { a: 1, b: 10, c: 40, d: 70, p1: 48, p2: 70, cap: 13, m: 10, n: 150, n2: 190 },
+  { a: 0.5, b: 5, c: 28, d: 40, p1: 32, p2: 45, cap: 13, m: 6, n: 95, n2: 115 },
+  { a: 0.5, b: 7, c: 39, d: 50, p1: 30, p2: 44, cap: 15, m: 5, n: 95, n2: 115 },
+  { a: 1, b: 9, c: 35, d: 60, p1: 40, p2: 54, cap: 11, m: 8, n: 120, n2: 140 },
+  { a: 1, b: 11, c: 46, d: 50, p1: 35, p2: 47, cap: 12, m: 10, n: 130, n2: 150 },
+  { a: 1, b: 13, c: 63, d: 60, p1: 39, p2: 53, cap: 12, m: 6, n: 100, n2: 120 },
 ];
 const ZYKLEN = [
   /* Lebenszyklus a(t) = (A t^2 - B t^3) e^(-c t), c0: Rate der ersten groben Prognose, m1: Monate der ersten Bestellung. */
@@ -278,6 +279,8 @@ function modell(satz, rnd = Math.random) {
   M.hw = w => { const x = stellen(t => M.hE.N.f(t) - h.E[3] * t - w, 0, M.hE.xS)[0]; return x == null ? null : { x, p: h.E[3] * x + w }; };
   M.kV = Math.ceil(M.hE.pG / 10) * 10 + 10; M.xV = stellen(t => M.hE.N.f(t) - M.kV, 0, M.hE.xS)[0]; M.wStern = M.kV - h.E[3] * M.xV;
   M.pfad3 = pfad(M.wStern, 1.6, rnd);
+  /* Auswahl der Kalkulationsfragen (Lehrjahr): zuletzt gezogen, damit alles davor unverändert bleibt */
+  M.mix = [rnd(), rnd(), rnd(), rnd(), rnd(), rnd()];
   return M;
 }
 /* ---------- Bausteine für Lebenszyklus und Helmmarkt ---------- */
@@ -354,17 +357,35 @@ function bestMonopol(M, n, fix = M.d) {
 /* Quartale eines Kapitels. Jedes Quartal: Lage, Eingaben, Kalkulationsfelder, Auswertung. */
 function quartale(key, M) {
   if (key === 'lehrjahr') {
-    const gs = loese(-M.a, M.b, M.pA - M.c, -M.d).filter(x => x > 0)[0];
+    const nst = loese(-M.a, M.b, M.pA - M.c, -M.d).filter(x => x > 0), gs = nst[0], gg = nst[1], G1 = x => gewinnPoly(M, M.pA, x);
+    const xw = M.b / (3 * M.a), n1 = Math.round(gs) + 2, n2 = 2, n3 = Math.max(2, Math.round(M.xBO) - 2);
+    /* Fragenvorrat der Kalkulation: je Quartal werden zwei gezogen (M.mix), damit ein neuer Start nicht nur andere Zahlen bringt */
+    const zwei = (vorrat, r1, r2) => { const i = Math.floor(r1 * vorrat.length) % vorrat.length; let j = Math.floor(r2 * (vorrat.length - 1)) % (vorrat.length - 1); if (j >= i) j++; return [vorrat[i], vorrat[j]].sort((u, v) => vorrat.indexOf(u) - vorrat.indexOf(v)); };
+    const v1 = [{ id: 'fix', label: 'Fixkosten', einheit: 'GE', soll: M.d, tol: 4 },
+      { id: 'mp', label: 'Marktpreis je ME', einheit: 'GE/ME', soll: M.pA, tol: 1.5 },
+      { id: 'gs', label: 'Gewinnschwelle', einheit: 'ME', soll: gs, tol: 0.3 },
+      { id: 'gg', label: 'Gewinngrenze', einheit: 'ME', soll: gg, tol: 0.3 },
+      { id: 'gn', label: `Gewinn bei ${n1} ME`, einheit: 'GE', soll: G1(n1), tol: 6 },
+      { id: 'gmax', label: 'Maximaler Gewinn', einheit: 'GE', soll: bestPoly(M, M.pA).G, tol: 8 }];
+    const v2 = [{ id: 'kmin', label: 'Menge mit den niedrigsten Grenzkosten', einheit: 'ME', soll: xw, tol: 0.3 },
+      { id: 'ksmin', label: 'Niedrigste Grenzkosten', einheit: 'GE/ME', soll: M.Ks(xw), tol: 0.8 },
+      { id: 'ks0', label: 'Grenzkosten zu Beginn ($x=0$)', einheit: 'GE/ME', soll: M.Ks(0), tol: 1 },
+      { id: 'ksn', label: `Grenzkosten bei ${n2} ME`, einheit: 'GE/ME', soll: M.Ks(n2), tol: 1 }];
+    const v3 = [{ id: 'bm', label: 'Kurzfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BM, tol: 0.8 },
+      { id: 'bo', label: 'Langfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BO, tol: 0.8 },
+      { id: 'xbm', label: 'Betriebsminimum (Menge)', einheit: 'ME', soll: M.xBM, tol: 0.3 },
+      { id: 'xbo', label: 'Betriebsoptimum (Menge)', einheit: 'ME', soll: M.xBO, tol: 0.3 },
+      { id: 'kn', label: `Stückkosten bei ${n3} ME`, einheit: 'GE/ME', soll: M.K(n3) / n3, tol: 1 }];
     return [
-      { typ: 'menge', graph: 'ek', ohneRechner: true, titel: 'Die erste Bestellung', p: M.pA, fix: M.d,
-        text: `Velotec ist noch eine Werkstatt mit zwölf Leuten. Ein Controlling gibt es nicht, nur die Kurven, die die Buchhalterin aus den letzten Jahren gezeichnet hat. Anhänger kosten am Markt ${zahl(M.pA)} GE/ME. Lies ab, bei welcher Menge am meisten übrig bleibt.`,
-        kalk: [{ id: 'gs', label: 'Gewinnschwelle', einheit: 'ME', soll: gs, tol: 0.3 }, { id: 'gmax', label: 'Maximaler Gewinn', einheit: 'GE', soll: bestPoly(M, M.pA).G, tol: 12 }] },
-      { typ: 'menge', graph: 'grenz', ohneRechner: true, titel: 'Nur die Grenzkurven', p: M.pB, fix: M.d,
-        text: `Die Buchhalterin ist im Urlaub und hat ein einziges Blatt dagelassen: Grenzerlös $E'$ und Grenzkosten $K'$. Der Marktpreis liegt bei ${zahl(M.pB)} GE/ME. Lies ab, wie viel die Werkstatt in diesem Quartal produzieren soll.`,
-        kalk: [{ id: 'kmin', label: 'Menge mit den niedrigsten Grenzkosten', einheit: 'ME', soll: M.b / (3 * M.a), tol: 0.3 }] },
-      { typ: 'menge', graph: 'stueck', ohneRechner: true, titel: 'Ein knausriger Großhändler', p: M.pC, fix: M.d,
-        text: `Im letzten Quartal des Lehrjahrs zahlt der einzige Abnehmer nur ${zahl(M.pC)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen in jedem Fall weiter. Auf dem Blatt stehen Grenzkosten $K'$, Stückkosten $k$ und variable Stückkosten $k_v$. Produzieren (und wie viel) oder stillstehen (Menge 0)?`,
-        kalk: [{ id: 'bm', label: 'Kurzfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BM, tol: 0.8 }, { id: 'bo', label: 'Langfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BO, tol: 0.8 }] },
+      { typ: 'menge', graph: 'ek', ohneRechner: true, titel: 'Die erste Bestellung', p: M.pA, fix: M.d, akte: ['cap'],
+        text: `Velotec ist noch eine Werkstatt mit zwölf Leuten. Ein Controlling gibt es nicht, nur die Kurven, die die Buchhalterin aus den letzten Jahren gezeichnet hat: Erlös und Kosten je nach Menge.`, auftrag: 'Lies ab: Bei welcher Menge ist der Gewinn am größten?',
+        kalk: zwei(v1, M.mix[0], M.mix[1]) },
+      { typ: 'menge', graph: 'grenz', ohneRechner: true, titel: 'Nur die Grenzkurven', p: M.pB, fix: M.d, akte: ['p', 'cap'],
+        text: `Die Buchhalterin ist im Urlaub und hat ein einziges Blatt dagelassen: Grenzerlös $E'$ und Grenzkosten $K'$. Der Marktpreis liegt bei ${zahl(M.pB)} GE/ME.`, auftrag: 'Lies an den Grenzkurven ab: Bei welcher Menge ist der Gewinn am größten?',
+        kalk: zwei(v2, M.mix[2], M.mix[3]) },
+      { typ: 'menge', graph: 'stueck', ohneRechner: true, titel: 'Ein knausriger Großhändler', p: M.pC, fix: M.d, akte: ['p', 'cap', 'fix'],
+        text: `Im letzten Quartal des Lehrjahrs zahlt der einzige Abnehmer nur ${zahl(M.pC)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen in jedem Fall weiter. Auf dem Blatt stehen Grenzkosten $K'$, Stückkosten $k$ und variable Stückkosten $k_v$.`, auftrag: 'Produzieren oder stillstehen? Trage die Menge mit dem besten Ergebnis ein: größter Gewinn oder kleinster Verlust.',
+        kalk: zwei(v3, M.mix[4], M.mix[5]) },
     ];
   }
   if (key === 'aluminium') {
@@ -373,32 +394,32 @@ function quartale(key, M) {
     return [
       { typ: 'limit', art: 'schicht', titel: 'Die Zusatzschicht', pfad: M.pfad1, stern: M.aSchicht, fLo: al => M.Ga(M.s2, al) - M.zuschlag, fHi: al => M.Ga(M.s1, al), n: M.n, fix: M.d,
         lo: `Zusatzschicht (${M.s2} ME)`, hi: `Normalschicht (${M.s1} ME)`,
-        text: `Velotec ist gewachsen und kauft Aluminium jede Woche zum Börsenpreis. Der Preis steckt als Parameter $a$ in der Kostenfunktion. Normal fertigt das Werk auf das Quartal gerechnet ${M.s1} ME, mit Zusatzschicht ${M.s2} ME; die Zuschläge dafür kosten im Quartal ${zahl(M.zuschlag)} GE. Lege fest, bis zu welchem Aluminiumpreis die Zusatzschicht gefahren wird: In jeder der zwölf Wochen gilt sie, wenn $a$ höchstens dein Limit ist. Läuft in allen zwölf Wochen die Schicht, die mehr Gewinn bringt, zahlt die Hausbank ${SAUBER} GE Prämie.`,
+        text: `Velotec ist gewachsen und kauft Aluminium jede Woche zum Börsenpreis. Der Preis steckt als Parameter $a$ in der Kostenfunktion. Normal fertigt das Werk auf das Quartal gerechnet ${M.s1} ME, mit Zusatzschicht ${M.s2} ME; die Zuschläge dafür kosten im Quartal ${zahl(M.zuschlag)} GE. In jeder der zwölf Wochen läuft die Zusatzschicht, wenn $a$ höchstens dein Limit ist. Läuft in allen zwölf Wochen die Schicht, die mehr Gewinn bringt, zahlt die Hausbank ${SAUBER} GE Prämie.`, auftrag: 'Lege das Limit fest: Bis zu welchem Aluminiumpreis $a$ bringt die Zusatzschicht mehr Gewinn als die Normalschicht?',
         kalk: [{ id: 'as', label: `Wert von $a$, für den das Gewinnmaximum bei ${zahl(M.s1 + 0.5)} ME liegt`, einheit: '', soll: gmaxBei(M.s1 + 0.5) }] },
       { typ: 'limit', art: 'fertigen', titel: 'Aluminium wird knapp', pfad: M.pfad2, stern: M.aLimit, fLo: al => M.Ga(M.x0, al), fHi: () => 0, n: M.n, fix: M.d,
         lo: `Velotec fertigt (${M.x0} ME)`, hi: 'Lizenzfertiger',
-        text: `Ein Hüttenwerk fällt aus, der Aluminiumpreis schießt nach oben. Velotec hat dem Handel für das Quartal ${M.x0} ME zugesagt. Liegt $a$ in einer Woche über deinem Limit, übernimmt in dieser Woche ein Lizenzfertiger: Velotec macht dann weder Gewinn noch Verlust. Sonst fertigt Velotec selbst. Lege das Limit fest. Fällt in allen zwölf Wochen die bessere Wahl, zahlt die Hausbank wieder ${SAUBER} GE Prämie.`,
+        text: `Ein Hüttenwerk fällt aus, der Aluminiumpreis schießt nach oben. Velotec hat dem Handel für das Quartal ${M.x0} ME zugesagt. Liegt $a$ in einer Woche über deinem Limit, übernimmt in dieser Woche ein Lizenzfertiger: Velotec macht dann weder Gewinn noch Verlust. Sonst fertigt Velotec selbst. Fällt in allen zwölf Wochen die bessere Wahl, zahlt die Hausbank wieder ${SAUBER} GE Prämie.`, auftrag: 'Lege das Limit fest: Bis zu welchem Aluminiumpreis $a$ lohnt es sich, selbst zu fertigen?',
         kalk: [{ id: 'ax', label: `Gewinnmaximale Menge für $a=${zahl(aW)}$`, einheit: 'ME', soll: loese(0, -3 * M.a, 2 * (M.b - M.m), M.n - aW).filter(x => x > 0)[0] }] },
       { typ: 'stufe', titel: 'Die Modernisierung', P: M.P, a0: M.b, amax: M.amax, rate: M.rate, bonus: M.bonus, fix: M.d,
-        text: `Ein Konkurrent bietet Anhänger für ${zahl(M.P)} GE/ME an. Eine Handelskette schließt mit Velotec nur dann einen Rahmenvertrag (${zahl(M.bonus)} GE), wenn Velotecs kurzfristige Preisuntergrenze höchstens ${zahl(M.P)} GE/ME beträgt. Das Controlling beschreibt die Fertigung mit einem Parameter $a$ vor $x^2$: Heute ist $a=${zahl(M.b)}$, eine Modernisierung erhöht ihn. Jede Einheit, um die $a$ steigt, kostet ${zahl(M.rate)} GE. Lege fest, auf welchen Wert $a$ steigt (zwei Nachkommastellen, höchstens ${zahl(M.amax)}).`,
+        text: `Ein Konkurrent bietet Anhänger für ${zahl(M.P)} GE/ME an. Eine Handelskette schließt mit Velotec nur dann einen Rahmenvertrag (${zahl(M.bonus)} GE), wenn Velotecs kurzfristige Preisuntergrenze höchstens ${zahl(M.P)} GE/ME beträgt. Das Controlling beschreibt die Fertigung mit einem Parameter $a$ vor $x^2$: Heute ist $a=${zahl(M.b)}$, eine Modernisierung erhöht ihn. Jede Einheit, um die $a$ steigt, kostet ${zahl(M.rate)} GE.`, auftrag: `Lege fest, auf welchen Wert $a$ steigt (zwei Nachkommastellen, höchstens ${zahl(M.amax)}). Ziel: der größte Überschuss aus Rahmenvertrag minus Modernisierung.`,
         kalk: [{ id: 'kpu', label: `Kurzfristige Preisuntergrenze für $a=${zahl(M.b + 0.5).replace(',', '{,}')}$`, einheit: 'GE/ME', soll: M.c - (M.b + 0.5) ** 2 / (4 * M.a) }] },
     ];
   }
   if (key === 'polypol') return [1, 2].map(i => {
     const p = i === 1 ? M.p1 : M.p2;
     return { typ: 'menge', titel: i === 1 ? 'Der Marktpreis steht' : 'Die Nachfrage zieht an', p, fix: M.d,
-      text: i === 1 ? `Fahrradanhänger kosten überall ${zahl(p)} GE/ME. Wer teurer ist, verkauft nichts. Lege fest, wie viel Velotec in diesem Quartal produziert.`
-        : `Der Sommer war gut, Anhänger sind gefragt: Der Marktpreis steigt auf ${zahl(p)} GE/ME. Lege die Menge für dieses Quartal neu fest.`,
+      text: i === 1 ? `Fahrradanhänger kosten überall ${zahl(p)} GE/ME. Wer teurer ist, verkauft nichts.`
+        : `Der Sommer war gut, Anhänger sind gefragt: Der Marktpreis steigt auf ${zahl(p)} GE/ME.`, auftrag: 'Lege die Menge fest, bei der der Gewinn am größten ist.',
       kalk: [{ id: 'gmax', label: 'Maximaler Gewinn $G_{max}$', einheit: 'GE', soll: bestPoly(M, p).G }] };
   });
   if (key === 'preiskampf') return [
     { typ: 'menge', titel: 'Ein Importeur drückt die Preise', p: M.p3, fix: M.d,
-      text: `Ein Importeur überschwemmt den Markt, der Preis fällt auf ${zahl(M.p3)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen in jedem Fall weiter. Du kannst produzieren oder das Werk in diesem Quartal stillstehen lassen (Menge 0).`,
+      text: `Ein Importeur überschwemmt den Markt, der Preis fällt auf ${zahl(M.p3)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen in jedem Fall weiter. Du kannst produzieren oder das Werk in diesem Quartal stillstehen lassen (Menge 0).`, auftrag: 'Produzieren oder stillstehen? Trage die Menge mit dem besten Ergebnis ein: größter Gewinn oder kleinster Verlust.',
       kalk: [{ id: 'bm', label: 'Kurzfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BM }, { id: 'bo', label: 'Langfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BO }] },
     { typ: 'menge', titel: 'Es geht noch tiefer', p: M.p4, fix: M.d,
-      text: `Der Preiskampf eskaliert: nur noch ${zahl(M.p4)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen weiter. Produzieren oder stillstehen (Menge 0)?`, kalk: [] },
+      text: `Der Preiskampf eskaliert: nur noch ${zahl(M.p4)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen weiter.`, auftrag: 'Produzieren oder stillstehen? Trage die Menge mit dem besten Ergebnis ein: größter Gewinn oder kleinster Verlust.', kalk: [] },
     { typ: 'vertrag', titel: 'Ein Angebot für das ganze Jahr', p: M.z, fix: M.d, dauer: 4,
-      text: `Eine Handelskette bietet einen Festpreis von ${zahl(M.z)} GE/ME für die nächsten vier Quartale; die Menge je Quartal legst du jetzt einmal fest. Die Alternative: Du verpachtest das Werk für diese Zeit. Dann entfallen auch die Fixkosten, und Velotec macht weder Gewinn noch Verlust.`, kalk: [] },
+      text: `Eine Handelskette bietet einen Festpreis von ${zahl(M.z)} GE/ME für die nächsten vier Quartale; die Menge je Quartal legst du jetzt einmal fest. Die Alternative: Du verpachtest das Werk für diese Zeit. Dann entfallen auch die Fixkosten, und Velotec macht weder Gewinn noch Verlust.`, auftrag: 'Annehmen oder verpachten? Wenn du annimmst: mit der Menge je Quartal, bei der der Gewinn am größten ist.', kalk: [] },
   ];
   if (key === 'zyklus') {
     const z0 = M.lz0, z = M.lz, T = z.T, m1 = M.m1, r1 = v => Math.round(v * 10) / 10;
@@ -407,23 +428,23 @@ function quartale(key, M) {
     const fa = [{ key: 'a', tex: 'a', f: z.a }, { key: 'a1', tex: "a'", f: z.a1 }, { key: 'a2', tex: "a''", f: z.a2 }];
     return [
       { typ: 'wert', welt: 'lz', art: 'spitze', ohneRechner: true, check: PLZ(2), titel: 'Nur der Trendbericht', z: z0, wS, fixS,
-        text: `Der Faltanhänger geht in Serie. Die Marktforschung erwartet einen Lebenszyklus von ${zahl(z0.T)} Monaten, liefert vorab aber nur ein Blatt: die Änderungsrate $a'$ des monatlichen Absatzes. Für einen einzigen Monat kannst du eine Sonderschicht buchen, die die Auslieferung dieses Monats verdoppelt. Sie kostet ${zahl(fixS)} GE und bringt ${zahl(wS)} GE je ME/Monat, die zu diesem Zeitpunkt abgesetzt wird. Buche sie für den Zeitpunkt mit dem höchsten Absatz.`,
+        text: `Der Faltanhänger geht in Serie. Die Marktforschung erwartet einen Lebenszyklus von ${zahl(z0.T)} Monaten, liefert vorab aber nur ein Blatt: die Änderungsrate $a'$ des monatlichen Absatzes. Für einen einzigen Monat kannst du eine Sonderschicht buchen, die die Auslieferung dieses Monats verdoppelt. Sie kostet ${zahl(fixS)} GE und bringt ${zahl(wS)} GE je ME/Monat, die zu diesem Zeitpunkt abgesetzt wird.`, auftrag: 'Lies ab: Zu welchem Zeitpunkt ist der Absatz am höchsten? Buche die Sonderschicht für diesen Monat.',
         eingabe: { label: 'Zeitpunkt $t=$', einheit: 'Monate', schritt: 0.1, lo: 0, hi: z0.T }, g: v => wS * z0.a(v) - fixS, stern: z0.tH, mies: r1(z0.tW1),
         sag: v => `Sonderschicht nach ${zahl(v)} Monaten`,
         kalk: [{ id: 'tw1', label: 'Zeitpunkt des stärksten Anstiegs', einheit: 'Monate', soll: z0.tW1, tol: 0.5 }, { id: 'tw2', label: 'Zeitpunkt des stärksten Rückgangs', einheit: 'Monate', soll: z0.tW2, tol: 0.6 }] },
       { typ: 'wert', welt: 'lz', art: 'kapaz', check: PLZ(3), titel: 'Die Linie auslegen', z, rate, bonus, fns: fa, varName: 't',
-        text: `Das Controlling hat die Prognose verfeinert und rechnet jetzt mit Termen. Der Faltanhänger bekommt eine eigene Linie; jede 0,1 ME/Monat Kapazität kostet ${zahl(rate / 10)} GE. Der Fachhandel schließt einen Rahmenvertrag über ${zahl(bonus)} GE nur, wenn Velotec in jedem Monat des Lebenszyklus die volle Nachfrage liefern kann. Lege die Kapazität fest (in Schritten von 0,1 ME/Monat).`,
+        text: `Das Controlling hat die Prognose verfeinert und rechnet jetzt mit Termen. Der Faltanhänger bekommt eine eigene Linie; jede 0,1 ME/Monat Kapazität kostet ${zahl(rate / 10)} GE. Der Fachhandel schließt einen Rahmenvertrag über ${zahl(bonus)} GE nur, wenn Velotec in jedem Monat des Lebenszyklus die volle Nachfrage liefern kann.`, auftrag: 'Lege die Kapazität fest (in Schritten von 0,1 ME/Monat): so klein wie möglich, aber in jedem Monat ausreichend.',
         eingabe: { label: 'Kapazität', einheit: 'ME/Monat', schritt: 0.1, lo: 0, hi: 10 }, g: v => (v >= z.aMax - 1e-9 ? bonus : 0) - rate * v, stern: z.aMax, mies: r1(z.aMax + 0.6),
         sag: v => `Kapazität ${zahl(v)} ME/Monat`,
         kalk: [{ id: 'th', label: 'Zeitpunkt des höchsten Absatzes', einheit: 'Monate', soll: z.tH }, { id: 'tw2', label: 'Zeitpunkt des stärksten Rückgangs', einheit: 'Monate', soll: z.tW2 }] },
       { typ: 'wert', welt: 'lz', art: 'auflage', ohneRechner: true, check: PLZ(4), titel: 'Kupplungen auf Vorrat', z, von: 0, bis: m1, kul, base: 60, cHi: 3, cLo: 6,
-        text: `Die patentierte Kupplung fertigt ein Zulieferer, und er will jetzt wissen, wie viele Velotec in den ersten ${m1} Monaten abnimmt: je ME Anhänger eine ME Kupplungen. Das Controlling ist auf Klausurtagung, du hast nur den Graphen von $a$. Jede ME zu viel kostet 3 GE Lager, jede fehlende ME 6 GE entgangenen Gewinn; bis zu ${zahl(kul)} ME Abweichung gleicht der Zulieferer kostenlos aus. Die pünktliche Belieferung des Handels bringt 60 GE.`,
+        text: `Die patentierte Kupplung fertigt ein Zulieferer, und er will jetzt wissen, wie viele Velotec in den ersten ${m1} Monaten abnimmt: je ME Anhänger eine ME Kupplungen. Das Controlling ist auf Klausurtagung, du hast nur den Graphen von $a$. Jede ME zu viel kostet 3 GE Lager, jede fehlende ME 6 GE entgangenen Gewinn; bis zu ${zahl(kul)} ME Abweichung gleicht der Zulieferer kostenlos aus. Die pünktliche Belieferung des Handels bringt 60 GE.`, auftrag: `Schätze am Graphen: Wie viele ME setzt Velotec in den ersten ${m1} Monaten ab? Bestelle diese Menge.`,
         eingabe: { label: 'Bestellmenge', einheit: 'ME', schritt: 0.1, lo: 0, hi: 99 }, g: v => 60 - 3 * Math.max(0, v - S1 - kul) - 6 * Math.max(0, S1 - v - kul), stern: S1, mies: Math.round(S1 * 1.3),
         sag: v => `${zahl(v)} ME Kupplungen bestellt`,
         kalk: [{ id: 's6', label: 'Gesamtabsatz in den ersten 6 Monaten', einheit: 'ME', soll: z.S(0, 6), tol: Math.max(0.6, z.S(0, 6) * 0.08) }, { id: 'avg', label: `Durchschnittlicher monatlicher Absatz in den ersten ${m1} Monaten`, einheit: 'ME/Monat', soll: S1 / m1, tol: 0.12 }] },
       { typ: 'wert', welt: 'lz', art: 'auflage', check: PLZ(5), titel: 'Die Schlussauflage', z, von: m1, bis: T, kul: 0, base: 80, cHi: 4, cLo: 8, X,
         fns: [fa[0]], varName: 't', gl: [{ key: 'A', tex: 'A', f: z.kum }], int: [fa[0]], neben: true, xMax: T,
-        text: `Nach ${m1} Monaten läuft der Faltanhänger wie vorhergesagt. Der Zulieferer stellt die Kupplung ein und bietet eine letzte Auflage an: Sie muss vom Ende des ${m1}. Monats bis zum Marktaustritt reichen. Jede ME, die übrig bleibt, ist wertlos (4 GE), jede fehlende kostet 8 GE entgangenen Gewinn. Trifft die Auflage, bringt sie 80 GE. Lege die Menge fest (auf 0,01 ME).`,
+        text: `Nach ${m1} Monaten läuft der Faltanhänger wie vorhergesagt. Der Zulieferer stellt die Kupplung ein und bietet eine letzte Auflage an: Sie muss vom Ende des ${m1}. Monats bis zum Marktaustritt reichen. Jede ME, die übrig bleibt, ist wertlos (4 GE), jede fehlende kostet 8 GE entgangenen Gewinn. Trifft die Auflage, bringt sie 80 GE.`, auftrag: `Berechne den Absatz vom Ende des ${m1}. Monats bis zum Marktaustritt und bestelle genau diese Menge (auf 0,01 ME).`,
         eingabe: { label: 'Schlussauflage', einheit: 'ME', schritt: 0.01, lo: 0, hi: 99 }, g: v => 80 - 4 * Math.max(0, v - S2) - 8 * Math.max(0, S2 - v), stern: S2, mies: r1(S2 * 0.7),
         sag: v => `${zahl(v, 2)} ME Kupplungen bestellt`,
         kalk: [{ id: 'avg', label: 'Durchschnittlicher monatlicher Absatz über den gesamten Lebenszyklus', einheit: 'ME/Monat', soll: ges / T },
@@ -436,19 +457,19 @@ function quartale(key, M) {
     const fm = [{ key: 'pN', tex: 'p_N', f: Qm.N.f }, { key: 'pA', tex: 'p_A', f: Qm.A.f }];
     return [
       { typ: 'wert', welt: 'hm', art: 'katalog', ohneRechner: true, check: MGV(1), titel: 'Der erste Katalog', m: E, sorte: 'Stadthelme', menge: q1, kosten: k1, fail,
-        text: `Velotec nimmt Fahrradhelme ins Programm. Stadthelme bieten viele Hersteller an, und die Läden kaufen dort, wo es am günstigsten ist: Den Preis macht der Markt. Velotec hat ${q1} ME gefertigt (1 ME = 1 000 Helme), die Stückkosten betragen ${zahl(k1)} GE/ME, also ${zahl(k1)} € je Helm. Der Katalogpreis muss heute in Druck, in Schritten von 10 GE/ME. Liegt er über dem Gleichgewichtspreis der Saison, bestellt niemand, die Helme gehen zum Selbstkostenpreis an einen Restpostenhändler, und der Katalog (${fail} GE) war umsonst. Liegt er darunter, verschenkst du Marge. Die Marktstudie besteht aus einem Diagramm.`,
+        text: `Velotec nimmt Fahrradhelme ins Programm. Stadthelme bieten viele Hersteller an, und die Läden kaufen dort, wo es am günstigsten ist: Den Preis macht der Markt. Velotec hat ${q1} ME gefertigt (1 ME = 1 000 Helme), die Stückkosten betragen ${zahl(k1)} GE/ME, also ${zahl(k1)} € je Helm. Der Katalogpreis muss heute in Druck, in Schritten von 10 GE/ME. Liegt er über dem Gleichgewichtspreis der Saison, bestellt niemand, die Helme gehen zum Selbstkostenpreis an einen Restpostenhändler, und der Katalog (${fail} GE) war umsonst. Liegt er darunter, verschenkst du Marge. Die Marktstudie besteht aus einem Diagramm.`, auftrag: 'Lies den Gleichgewichtspreis ab und setze den höchsten Katalogpreis, der nicht darüber liegt (in Schritten von 10 GE/ME).',
         eingabe: { label: 'Katalogpreis', einheit: 'GE/ME', schritt: 10, lo: 0, hi: Math.ceil(E.hoechst) }, g: v => v <= E.pG + 1e-9 ? q1 * (v - k1) : -fail, stern: E.pG, mies: Math.floor(E.pG / 10) * 10 + 20,
         sag: v => `Katalogpreis ${zahl(v)} GE/ME`,
         kalk: [{ id: 'hp', label: 'Höchstpreis', einheit: 'GE/ME', soll: E.hoechst, tol: 8 }, { id: 'xs', label: 'Sättigungsmenge', einheit: 'ME', soll: E.xS, tol: 0.25 }, { id: 'um', label: 'Umsatz im Marktgleichgewicht', einheit: 'GE', soll: E.U, tol: E.U * 0.1 }] },
       { typ: 'wert', welt: 'hm', art: 'katalog', check: MGV(2), titel: 'Kinderhelme', m: Qm, sorte: 'Kinderhelme', menge: q2, kosten: k2, fail,
         fns: fm, gl: fm, neben: true, xMax: Qm.xS,
-        text: `Im Jahr darauf folgen Kinderhelme, ein eigener Markt mit eigenen Preisen. Diesmal liefert die Marktstudie Funktionsterme. Velotec hat ${q2} ME zu Stückkosten von ${zahl(k2)} GE/ME gefertigt. Der Katalog steht jetzt im Netz, der Preis lässt sich auf 0,1 GE/ME genau setzen. Sonst gilt dasselbe: Über dem Gleichgewichtspreis bestellt niemand (${fail} GE Verlust), darunter verschenkst du Marge.`,
+        text: `Im Jahr darauf folgen Kinderhelme, ein eigener Markt mit eigenen Preisen. Diesmal liefert die Marktstudie Funktionsterme. Velotec hat ${q2} ME zu Stückkosten von ${zahl(k2)} GE/ME gefertigt. Der Katalog steht jetzt im Netz, der Preis lässt sich auf 0,1 GE/ME genau setzen. Sonst gilt dasselbe: Über dem Gleichgewichtspreis bestellt niemand (${fail} GE Verlust), darunter verschenkst du Marge.`, auftrag: 'Berechne den Gleichgewichtspreis und setze den höchsten Katalogpreis, der nicht darüber liegt (auf 0,1 GE/ME).',
         eingabe: { label: 'Katalogpreis', einheit: 'GE/ME', schritt: 0.1, lo: 0, hi: Math.ceil(Qm.hoechst) }, g: v => v <= Qm.pG + 1e-9 ? q2 * (v - k2) : -fail, stern: Qm.pG, mies: Math.round(Qm.pG * 1.08),
         sag: v => `Katalogpreis ${zahl(v)} GE/ME`,
         kalk: [{ id: 'xg', label: 'Gleichgewichtsmenge', einheit: 'ME', soll: Qm.xG }, { id: 'um', label: 'Umsatz im Marktgleichgewicht', einheit: 'GE', soll: Qm.U, tol: 0.1 }, { id: 'xs', label: 'Sättigungsmenge', einheit: 'ME', soll: Qm.xS }] },
       { typ: 'wert', welt: 'hm', art: 'luecke', check: MGV(2), titel: 'Der Preisdeckel', m: Qm, sorte: 'Kinderhelme', P, kI, xN, xA,
         fns: fm, gl: fm, neben: true, xMax: Qm.xS,
-        text: `Die Regierung führt die Helmpflicht für Kinder ein und deckelt den Preis für Kinderhelme auf ${zahl(P)} GE/ME. Zu diesem Preis wollen mehr Familien kaufen, als die Hersteller anbieten. Velotec kann die Lücke mit Importhelmen füllen: Einkauf ${zahl(kI)} GE/ME, Verkauf zum Deckelpreis. Was über die Lücke hinausgeht, bleibt unverkauft liegen. Lege die Importmenge fest (auf 0,01 ME).`,
+        text: `Die Regierung führt die Helmpflicht für Kinder ein und deckelt den Preis für Kinderhelme auf ${zahl(P)} GE/ME. Zu diesem Preis wollen mehr Familien kaufen, als die Hersteller anbieten. Velotec kann die Lücke mit Importhelmen füllen: Einkauf ${zahl(kI)} GE/ME, Verkauf zum Deckelpreis. Was über die Lücke hinausgeht, bleibt unverkauft liegen.`, auftrag: 'Lege die Importmenge fest (auf 0,01 ME): genau die Lücke zwischen Nachfrage und Angebot beim Deckelpreis.',
         eingabe: { label: 'Importmenge', einheit: 'ME', schritt: 0.01, lo: 0, hi: 9 }, g: v => (P - kI) * Math.min(v, gap) - kI * Math.max(0, v - gap), stern: gap, mies: Math.round(gap * 1.5 * 10) / 10,
         sag: v => `${zahl(v, 2)} ME importiert`,
         kalk: [{ id: 'xa', label: 'Angebotene Menge beim Deckelpreis', einheit: 'ME', soll: xA }] },
@@ -463,17 +484,17 @@ function quartale(key, M) {
     return [
       { typ: 'wahl', welt: 'hm', art: 'region', ohneRechner: true, check: MGV(3), titel: 'Drei Regionen',
         optionen: M.hR.map(r => ({ name: 'Region ' + r.name, m: r, G: r.KR / 4 })),
-        text: 'Die Fahrradläden einer Region wollen ihre Helme künftig gemeinsam einkaufen, und Velotec soll die Einkaufsgemeinschaft aufbauen. Als Honorar gibt es ein Viertel dessen, was die Käufer der Region am Markt gegenüber ihrer Zahlungsbereitschaft sparen. Velotec kann nur eine Region übernehmen. Zu jeder gibt es ein Marktdiagramm, mehr nicht.',
+        text: 'Die Fahrradläden einer Region wollen ihre Helme künftig gemeinsam einkaufen, und Velotec soll die Einkaufsgemeinschaft aufbauen. Als Honorar gibt es ein Viertel dessen, was die Käufer der Region am Markt gegenüber ihrer Zahlungsbereitschaft sparen. Velotec kann nur eine Region übernehmen. Zu jeder gibt es ein Marktdiagramm, mehr nicht.', auftrag: 'Wähle die Region, die Velotec das größte Honorar bringt.',
         kalk: [{ id: 'kr', label: `Konsumentenrente der Region ${R0.name}`, einheit: 'GE', soll: R0.KR, tol: R0.KR * 0.12 }, { id: 'pr', label: `Produzentenrente der Region ${R0.name}`, einheit: 'GE', soll: R0.PR, tol: R0.PR * 0.12 }] },
       { typ: 'wert', welt: 'hm', art: 'pauschale', check: MGV(4), titel: 'Die Pauschale', m: Qm, sorte: 'Kinderhelme', F,
         fns: fq, gl: fq, int: fq, neben: true, xMax: Qm.xS,
-        text: `Die Händler für Kinderhelme schlagen einen anderen Vertrag vor: Sie kaufen weiter zum Gleichgewichtspreis und zahlen Velotec für den Aufbau der Einkaufsgemeinschaft einmalig eine Pauschale. Zustimmen werden sie jeder Pauschale, die höchstens so groß ist wie die gesamte Ersparnis der Käufer gegenüber ihrer Zahlungsbereitschaft. Verlangst du mehr, platzt der Vertrag. Der Aufbau kostet Velotec in jedem Fall ${zahl(F)} GE. Lege die Pauschale fest (in vollen GE).`,
+        text: `Die Händler für Kinderhelme schlagen einen anderen Vertrag vor: Sie kaufen weiter zum Gleichgewichtspreis und zahlen Velotec für den Aufbau der Einkaufsgemeinschaft einmalig eine Pauschale. Zustimmen werden sie jeder Pauschale, die höchstens so groß ist wie die gesamte Ersparnis der Käufer gegenüber ihrer Zahlungsbereitschaft. Verlangst du mehr, platzt der Vertrag. Der Aufbau kostet Velotec in jedem Fall ${zahl(F)} GE.`, auftrag: 'Lege die höchste Pauschale fest, der die Händler noch zustimmen (in vollen GE).',
         eingabe: { label: 'Pauschale', einheit: 'GE', schritt: 1, lo: 0, hi: 999 }, g: v => (v <= Qm.KR + 1e-9 ? v : 0) - F, stern: Qm.KR, mies: Math.round(Qm.ZB),
         sag: v => `Pauschale ${zahl(v)} GE`,
         kalk: [{ id: 'pr', label: 'Produzentenrente', einheit: 'GE', soll: Qm.PR }, { id: 'zb', label: 'Zahlungsbereitschaft der Konsumenten bis zur Gleichgewichtsmenge', einheit: 'GE', soll: Qm.ZB }] },
       { typ: 'wert', welt: 'hm', art: 'edition', check: MGV(5), titel: 'Die Sonderedition', m: Sm, sorte: 'Rennradhelme', x2von, x2s, p2s, Amax, opt: { kosten: FE },
         fns: fs, gl: fs, neben: true, xMax: Sm.xS,
-        text: `Rennradhelme sind ein dritter Markt. Velotec könnte das neue Modell zuerst als Sonderedition zu einem höheren Preis $p_2$ herausbringen: Auf diesem Teilmarkt kaufen alle, die mindestens $p_2$ zu zahlen bereit sind, danach gilt der Gleichgewichtspreis. Velotec gewinnt je ME der Sonderedition den Aufpreis gegenüber dem Gleichgewichtspreis. Verpackung und Kampagne kosten ${zahl(FE)} GE. Sonderedition auflegen oder nicht, und zu welchem Preis?`,
+        text: `Rennradhelme sind ein dritter Markt. Velotec könnte das neue Modell zuerst als Sonderedition zu einem höheren Preis $p_2$ herausbringen: Auf diesem Teilmarkt kaufen alle, die mindestens $p_2$ zu zahlen bereit sind, danach gilt der Gleichgewichtspreis. Velotec gewinnt je ME der Sonderedition den Aufpreis gegenüber dem Gleichgewichtspreis. Verpackung und Kampagne kosten ${zahl(FE)} GE.`, auftrag: 'Sonderedition auflegen oder nicht? Wenn ja: zum Preis $p_2$ mit dem größten Gewinn aus den Aufpreisen.',
         eingabe: { label: 'Teilmarktpreis $p_2=$', einheit: 'GE/ME', schritt: 0.01, lo: 0, hi: Sm.hoechst }, g: v => x2von(v) * (v - Sm.pG), stern: p2s, mies: Math.round(Sm.hoechst * 0.92),
         sag: (v, an) => an ? `Sonderedition zu ${zahl(v, 2)} GE/ME` : 'Keine Sonderedition',
         kalk: [{ id: 'x2', label: 'Teilmarktmenge $x_2$ bei maximaler Abschöpfung', einheit: 'ME', soll: x2s }, { id: 'am', label: 'Größter abschöpfbarer Betrag', einheit: 'GE', soll: Amax }] },
@@ -487,11 +508,11 @@ function quartale(key, M) {
       { typ: 'limit', welt: 'hm', art: 'kunststoff', check: MGV(6), titel: 'Kunststoff wird teurer', m: E, par: 'w', parWort: 'Kunststoffpreis', kV: M.kV, qV, xV: M.xV,
         pfad: M.pfad3, stern: M.wStern, fLo: () => 0, fHi: w => qV * (M.hw(w).p - M.kV), lo: 'Linie ruht', hi: `Velotec fertigt (${qV} ME)`,
         fns: fw, gl: fw, neben: true, xMax: E.xS,
-        text: `Die anderen Hersteller von Stadthelmen brauchen neuen Kunststoff, und dessen Preis schwankt jede Woche. Er steckt als Parameter $w$ in ihrer Angebotsfunktion. Velotec fertigt aus Recyclingmaterial zu festen Stückkosten von ${zahl(M.kV)} GE/ME und könnte im Quartal ${qV} ME liefern, verkauft als kleiner Anbieter aber wie alle zum Gleichgewichtspreis der Woche. Lege fest, ab welchem Kunststoffpreis die Linie läuft: In jeder der zwölf Wochen ruht sie, wenn $w$ höchstens dein Limit ist; darüber fertigt Velotec. Fällt in allen zwölf Wochen die bessere Wahl, zahlt die Hausbank ${SAUBER} GE Prämie.`,
+        text: `Die anderen Hersteller von Stadthelmen brauchen neuen Kunststoff, und dessen Preis schwankt jede Woche. Er steckt als Parameter $w$ in ihrer Angebotsfunktion. Velotec fertigt aus Recyclingmaterial zu festen Stückkosten von ${zahl(M.kV)} GE/ME und könnte im Quartal ${qV} ME liefern, verkauft als kleiner Anbieter aber wie alle zum Gleichgewichtspreis der Woche. In jeder der zwölf Wochen ruht die Linie, wenn $w$ höchstens dein Limit ist; darüber fertigt Velotec. Fällt in allen zwölf Wochen die bessere Wahl, zahlt die Hausbank ${SAUBER} GE Prämie.`, auftrag: 'Lege das Limit fest: Ab welchem Kunststoffpreis $w$ lohnt es sich für Velotec zu fertigen?',
         kalk: [{ id: 'xw', label: `Gleichgewichtsmenge für $w=${zahl(wK)}$`, einheit: 'ME', soll: M.hw(wK).x }] },
       { typ: 'wert', welt: 'hm', art: 'ziel', check: MGV(6), titel: 'Der Sammeleinkauf', m: E, sorte: 'Stadthelme', par: 'w', x0, w0, rate, bonus, mE,
         fns: fw, gl: fw, int: fw, neben: true, xMax: E.xS,
-        text: `Die Stadt will mehr Helme auf den Köpfen sehen und zahlt dem Herstellerverband ${zahl(bonus)} GE, wenn auf dem Markt für Stadthelme im Gleichgewicht mindestens ${zahl(x0)} ME abgesetzt werden. Velotec führt den Verband und kann über einen Sammeleinkauf den Kunststoffpreis $w$ verändern: Heute ist $w=${zahl(w0)}$, jede GE/ME weniger kostet ${zahl(rate)} GE. Lege fest, auf welchen Wert $w$ sinkt (auf 0,1 genau).`,
+        text: `Die Stadt will mehr Helme auf den Köpfen sehen und zahlt dem Herstellerverband ${zahl(bonus)} GE, wenn auf dem Markt für Stadthelme im Gleichgewicht mindestens ${zahl(x0)} ME abgesetzt werden. Velotec führt den Verband und kann über einen Sammeleinkauf den Kunststoffpreis $w$ verändern: Heute ist $w=${zahl(w0)}$, jede GE/ME weniger kostet ${zahl(rate)} GE.`, auftrag: 'Lege fest, auf welchen Wert $w$ sinkt (auf 0,1 genau): so wenig wie möglich, aber genug für die Zielmenge.',
         eingabe: { label: 'Neuer Wert $w=$', einheit: '', schritt: 0.1, lo: 0, hi: w0 }, g: v => (v <= wZ + 1e-9 ? bonus : 0) - rate * (w0 - v), stern: wZ, mies: Math.round(wZ + (w0 - wZ) * 0.4),
         sag: v => `$w$ auf ${zahl(v)} gesenkt`,
         kalk: [{ id: 'wm', label: 'Wert von $w$, ab dem es kein Marktgleichgewicht mehr gibt', einheit: '', soll: E.hoechst }, { id: 'kr', label: `Konsumentenrente für $w=${zahl(w0)}$`, einheit: 'GE', soll: E.KR }] },
@@ -500,13 +521,13 @@ function quartale(key, M) {
   const c0 = bestMonopol(M, M.n), c2 = bestMonopol(M, M.n2, M.d + M.miete);
   return [
     { typ: 'preis', titel: 'Alleinige Anbieterin', n: M.n, fix: M.d,
-      text: 'Der faltbare Lastenanhänger mit patentierter Kupplung ist fertig. Niemand sonst darf ihn anbieten: Du legst den Preis fest, die Marktforschung liefert die Preis-Absatz-Funktion.',
+      text: 'Der faltbare Lastenanhänger mit patentierter Kupplung ist fertig. Niemand sonst darf ihn anbieten: Du legst den Preis fest, die Marktforschung liefert die Preis-Absatz-Funktion.', auftrag: 'Lege den Preis fest, bei dem der Gewinn am größten ist.',
       kalk: [{ id: 'xc', label: 'Gewinnmaximale Menge', einheit: 'ME', soll: c0.x }, { id: 'gmax', label: 'Maximaler Gewinn $G_{max}$', einheit: 'GE', soll: c0.G }] },
     { typ: 'preis', titel: 'Die Miete steigt', n: M.n, fix: M.d + M.miete,
-      text: `Der Vermieter der Fertigungshalle erhöht die Miete: Die Fixkosten steigen um ${zahl(M.miete)} GE auf ${zahl(M.d + M.miete)} GE je Quartal. Dein Vertriebsleiter rät, die Mehrkosten über einen höheren Preis hereinzuholen. Lege den Preis für dieses Quartal fest.`,
+      text: `Der Vermieter der Fertigungshalle erhöht die Miete: Die Fixkosten steigen um ${zahl(M.miete)} GE auf ${zahl(M.d + M.miete)} GE je Quartal. Dein Vertriebsleiter rät, die Mehrkosten über einen höheren Preis hereinzuholen.`, auftrag: 'Lege den Preis fest, bei dem der Gewinn am größten ist.',
       kalk: [{ id: 'gmax', label: 'Neuer maximaler Gewinn $G_{max}$', einheit: 'GE', soll: c0.G - M.miete }] },
     { typ: 'kampagne', titel: 'Die Kampagne', n: M.n, n2: M.n2, fix: M.d + M.miete, kosten: M.kampagne,
-      text: `Eine Agentur bietet eine Kampagne für ${zahl(M.kampagne)} GE an. Sie verschiebt die Nachfrage für dieses Quartal: Zu jeder Menge ließe sich ein höherer Preis erzielen. Buchen oder nicht? Den Preis setzt du in beiden Fällen selbst.`,
+      text: `Eine Agentur bietet eine Kampagne für ${zahl(M.kampagne)} GE an. Sie verschiebt die Nachfrage für dieses Quartal: Zu jeder Menge ließe sich ein höherer Preis erzielen. Den Preis setzt du in beiden Fällen selbst.`, auftrag: 'Kampagne buchen oder nicht? Setze den Preis mit dem größten Gewinn.',
       kalk: [{ id: 'zuw', label: 'Zuwachs von $G_{max}$ durch die Kampagne (ohne ihre Kosten)', einheit: 'GE', soll: c2.G - (c0.G - M.miete) }] },
   ];
 }
@@ -619,7 +640,7 @@ if (typeof document !== 'undefined') (function () {
   const tex = (x, d) => (d === 2 ? zahl(r2(x)) : zahl(x, d)).replace(',', '{,}').replace(/\u00a0/g, '\\,');
   const parse = s => { const t = String(s).replace(/\s/g, '').replace(',', '.'); if (!/^-?\d*\.?\d+$/.test(t)) return null; const v = parseFloat(t); return isFinite(v) ? v : null; };
   const Q = location.search, FAST = /fast/.test(Q), RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const F = { erloes: '#38c8e8', kosten: '#ff9a3c', gain: '#5fe39a', loss: '#ff6b7d', akzent: '#ffd24a', dim: '#8496a6', text: '#eef4f8' };
+  const F = { erloes: '#38c8e8', kosten: '#ff9a3c', gain: '#5fe39a', loss: '#ff6b7d', akzent: '#ffd24a', dim: '#8496a6', text: '#eef4f8', kv: '#b79cff' };
   let S = null, anim = null, letzte = '';
 
   /* Term mit Vorzeichen: Koeffizient 1 weglassen, Dezimalkomma */
@@ -644,8 +665,12 @@ if (typeof document !== 'undefined') (function () {
 
   function start(keys) {
     /* je Teil ein Eintrag, getrennt gezogen; ?satz=5 legt alle drei auf Eintrag 5 fest, ?satz=5.0.7 Kosten, Lebenszyklus und Helmmarkt einzeln */
-    const fest = Q.match(/satz=(\d+)(?:\.(\d+)\.(\d+))?/) || [], zieh = (L, i) => i != null ? +i % L.length : Math.floor(Math.random() * L.length);
-    const M = modell(satzAus(zieh(KOSTEN, fest[1]), zieh(ZYKLEN, fest[2] ?? fest[1]), zieh(MAERKTE, fest[3] ?? fest[1])));
+    const fest = Q.match(/satz=(\d+)(?:\.(\d+)\.(\d+))?/) || [], letzte = (() => { try { return JSON.parse(localStorage.getItem('velotec-satz')) || []; } catch (e) { return []; } })();
+    /* ohne Schalter: nicht derselbe Eintrag wie beim letzten Start */
+    const zieh = (L, i, t) => { if (i != null) return +i % L.length; let k; do k = Math.floor(Math.random() * L.length); while (L.length > 1 && k === letzte[t]); return k; };
+    const wahl = [zieh(KOSTEN, fest[1], 0), zieh(ZYKLEN, fest[2] ?? fest[1], 1), zieh(MAERKTE, fest[3] ?? fest[1], 2)];
+    try { localStorage.setItem('velotec-satz', JSON.stringify(wahl)); } catch (e) { /* ohne Speicher wird nur gezogen */ }
+    const M = modell(satzAus(...wahl));
     const liste = []; keys.forEach(k => quartale(k, M).forEach((q, i) => liste.push({ ...q, kap: KAPITEL.find(c => c.key === k), i })));
     S = { M, liste, nr: 0, konto: START_KONTO, phase: 'plan', log: [], ein: {} };
     render();
@@ -833,7 +858,7 @@ if (typeof document !== 'undefined') (function () {
   function topbar(extra = '') {
     const Q_ = q();
     return `<div class="top">${marke()}<span class="quartale">${S.liste.map((_, i) => `<i class="${i < S.nr ? 'vorbei' : i === S.nr ? 'jetzt' : ''}"></i>`).join('')}</span>
-      <span class="dim">${stufeOf(Q_.kap).name} · Kapitel ${Q_.kap.nr} · ${Q_.kap.title} · Quartal ${S.nr + 1} von ${S.liste.length}</span><span class="sp"></span>${extra}
+      <span class="dim">${stufeOf(Q_.kap).name} · Kapitel ${Q_.kap.nr} · ${Q_.kap.title} · ${S.phase === 'bilanz' ? 'Kapitelbilanz' : `Quartal ${S.nr + 1} von ${S.liste.length}`}</span><span class="sp"></span>${extra}
       ${Kasse.anzeige('Kasse', ge(S.konto))}<button class="quit" data-act="quit" title="Beenden">✕</button></div>`;
   }
   const checkText = id => `${checkName(id)}: ${CHECKS[id]}`;
@@ -863,7 +888,7 @@ if (typeof document !== 'undefined') (function () {
     const Q_ = q(), M = S.M, e = S.ein, mono = Q_.typ === 'preis' || Q_.typ === 'kampagne', par = Q_.typ === 'limit' || Q_.typ === 'stufe' || !!Q_.par;
     const kub = poly([[M.a, 'x^3'], [-M.b, 'x^2']]), neu = Q_.welt ? ansicht(Q_, M) : null, vn = Q_.varName || 'x', pn = Q_.par || 'a';
     const unterlagen = neu ? neu.akte : Q_.ohneRechner
-      ? `Marktpreis: $${tex(Q_.p)}$ GE/ME<br>Kapazitätsgrenze: $${tex(M.cap)}$ ME<br>Fixkosten: $${tex(Q_.fix)}$ GE<br><span class="dim small">Funktionsterme gibt es in der Werkstatt noch nicht.</span>`
+      ? `${(Q_.akte || ['p', 'cap', 'fix']).map(k => k === 'p' ? `Marktpreis: $${tex(Q_.p)}$ GE/ME` : k === 'cap' ? `Kapazitätsgrenze: $${tex(M.cap)}$ ME` : `Fixkosten: $${tex(Q_.fix)}$ GE`).join('<br>')}<br><span class="dim small">Funktionsterme gibt es in der Werkstatt noch nicht.</span>`
       : Q_.typ === 'limit' ? `Preis-Absatz-Funktion: $p(x)=${texP(M, M.n)}$<br>Kosten: $K_a(x)=${kub}+ax+${tex(M.d)}$<br>Gewinn: $G_a(x)=${poly([[-M.a, 'x^3'], [M.b - M.m, 'x^2']])}+(${tex(M.n)}-a)x-${tex(M.d)}$<br><span class="dim small">$a$: Aluminiumpreis der Woche. Abgeleitet wird nach $x$.</span>`
       : Q_.typ === 'stufe' ? `Kosten: $K_a(x)=${poly([[M.a, 'x^3']])}-ax^2+${tex(M.c)}x+${tex(M.d)}$<br>Variable Stückkosten: $k_{v,a}(x)=${poly([[M.a, 'x^2']])}-ax+${tex(M.c)}$<br>Heute: $a=${tex(Q_.a0)}$, zulässig bis $a=${tex(Q_.amax)}$`
       : mono
@@ -875,16 +900,16 @@ if (typeof document !== 'undefined') (function () {
     if (Q_.typ === 'kampagne') wahl = `<div class="wahl">${opt('an', 'Kampagne buchen', `Kostet ${ge(Q_.kosten, 0)}, es gilt $p_K$.`)}${opt('ab', 'Ohne Kampagne', 'Es gilt weiter $p$.')}</div>`;
     if (Q_.typ === 'wahl') wahl = `<div class="wahl">${Q_.optionen.map((o, i) => opt(String(i), o.name, 'Velotec baut hier die Einkaufsgemeinschaft auf.')).join('')}</div>`;
     if (Q_.opt) wahl = `<div class="wahl">${opt('an', 'Sonderedition auflegen', `Kostet ${ge(Q_.opt.kosten, 0)}.`)}${opt('ab', 'Keine Sonderedition', 'Alle kaufen zum Gleichgewichtspreis.')}</div>`;
-    const eing = (id, vor, nach) => `<div class="row" style="margin-top:12px"><span>${vor}</span><input type="text" class="gross" id="e-${id}" value="${esc(e[id] ?? '')}" placeholder="0,00" inputmode="decimal"><span>${nach}</span></div>`;
+    const eing = (id, vor, nach) => `<div class="row" style="margin-top:12px"><span>${vor}</span><input type="text" class="gross" id="e-${id}" value="${esc(e[id] ?? '')}" placeholder="${Q_.ohneRechner ? '0,0' : '0,00'}" inputmode="decimal"><span>${nach}</span></div>`;
     const feld = Q_.typ === 'wahl' ? '' : Q_.typ === 'wert' ? (!Q_.opt || e.option === 'an' ? eing('v', Q_.eingabe.label, Q_.eingabe.einheit) : '')
       : Q_.typ === 'limit' ? eing('limit', `Limit: $${pn}\\le$`, '') : Q_.typ === 'stufe' ? eing('a', 'Neuer Wert $a=$', '')
       : mono ? eing('preis', 'Preis', 'GE/ME') : (Q_.typ !== 'vertrag' || e.option === 'an') ? eing('x', 'Menge' + (Q_.typ === 'vertrag' ? ' je Quartal' : ''), 'ME') : '';
     const hinweis = neu && neu.hinweis != null ? neu.hinweis : Q_.typ === 'limit' ? `Bis zum Limit: ${Q_.lo}. Darüber: ${Q_.hi}.` : Q_.typ === 'stufe' ? 'Abgerechnet wird in diesem Quartal nur dieses Projekt: Rahmenvertrag minus Modernisierung.'
-      : Q_.ohneRechner ? 'Ablesen genügt, eine Nachkommastelle reicht. Menge 0 heißt: Die Werkstatt steht still.'
+      : Q_.ohneRechner ? 'Fahre mit dem Zeiger über das Diagramm: Es zeigt dir die Werte an jeder Stelle. Menge 0 heißt: Die Werkstatt steht still.'
       : mono ? 'Abgesetzt wird genau die Menge, die zu deinem Preis nachgefragt wird.' : Q_.typ === 'vertrag' ? '' : 'Menge 0 heißt: Das Werk steht still. Verkauft wird alles, was du produzierst.';
     const lesen = Q_.ohneRechner;
     const kalk = Q_.kalk.length ? `<div class="panel"><h3>Kalkulation · freiwillig</h3>
-        <p class="small" style="margin-top:8px">${lesen ? 'Die Hausbank zahlt eine Prämie für jeden sauber abgelesenen Wert. Kleine Abweichungen lässt sie gelten. Ein Versuch.' : 'Die Hausbank zahlt eine Prämie für jede saubere Kalkulation. Auf zwei Nachkommastellen, ein Versuch.'}</p>
+        <p class="small" style="margin-top:8px">${lesen ? 'Die Hausbank zahlt eine Prämie für jeden sauber abgelesenen Wert. Kleine Abweichungen lässt sie gelten. Ein Versuch je Wert.' : 'Die Hausbank zahlt eine Prämie für jede saubere Kalkulation. Auf zwei Nachkommastellen, ein Versuch.'}</p>
         <table>${Q_.kalk.map(k => `<tr><td>${k.label}</td><td class="n"><input type="text" id="k-${k.id}" value="${esc(e['k-' + k.id] ?? '')}" placeholder="0,00" inputmode="decimal"> ${k.einheit}</td><td class="n gain">+${PRAEMIE}\u00a0GE</td></tr>`).join('')}</table></div>` : '';
     const fs = funktionen(M, Q_), fk = (fs.find(f => f.key === e['t-f']) || fs[0] || {}).key, ko = id => `<input type="text" class="ko" id="t-${id}" value="${esc(e['t-' + id] ?? '')}" inputmode="decimal">`;
     /* Werkzeuge der neuen Kapitel: Gleichung mit Funktionen (numerisch, kostenlos), Integral (Gebühr), Nebenrechnung (kostenlos) */
@@ -916,7 +941,7 @@ if (typeof document !== 'undefined') (function () {
         <p class="dim small" style="margin:6px 0 0">Leere Felder zählen als 0.${par ? ` Die Unbekannte heißt hier immer $x$, auch wenn du nach $${pn}$ auflöst.` : vn !== 'x' ? ` Die Unbekannte heißt hier $x$, auch wenn du nach $${vn}$ auflöst.` : ''}</p></div>${tGl}${tInt}${tNeb}</div>`;
     const bild = neu ? neu.bild : Q_.graph === 'ek' ? ['Erlös und Kosten', `<i class="lg" style="background:${F.erloes};margin-left:0"></i>Erlös $E$<i class="lg" style="background:${F.kosten}"></i>Kosten $K$`]
       : Q_.graph === 'grenz' ? ['Grenzerlös und Grenzkosten', `<i class="lg" style="background:${F.erloes};margin-left:0"></i>Grenzerlös $E'$<i class="lg" style="background:${F.kosten}"></i>Grenzkosten $K'$`]
-      : Q_.graph === 'stueck' ? ['Grenzkosten und Stückkosten', `<i class="lg" style="background:${F.kosten};margin-left:0"></i>Grenzkosten $K'$<i class="lg" style="background:${F.text}"></i>Stückkosten $k$<i class="lg" style="background:${F.erloes}"></i>variable Stückkosten $k_v$`]
+      : Q_.graph === 'stueck' ? ['Grenzkosten und Stückkosten', `<i class="lg" style="background:${F.kosten};margin-left:0"></i>Grenzkosten $K'$<i class="lg" style="background:${F.text}"></i>Stückkosten $k$<i class="lg" style="background:${F.kv}"></i>variable Stückkosten $k_v$<i class="lg" style="background:${F.erloes}"></i>Preis $p$`]
       : Q_.typ === 'limit' ? ['Gewinn für vier Aluminiumpreise', `$G_a$ für ${scharWerte(Q_).map((v, i) => `<i class="lg" style="background:${SCHAR[i]}${i ? '' : ';margin-left:0'}"></i>$a=${tex(v)}$`).join('')}`]
       : Q_.typ === 'stufe' ? ['Variable Stückkosten für drei Werte von a', `$k_{v,a}$ für ${stufenWerte(Q_).map((v, i) => `<i class="lg" style="background:${SCHAR[i]}${i ? '' : ';margin-left:0'}"></i>$a=${tex(v)}$`).join('')} &nbsp;· gestrichelt: ${zahl(Q_.P)} GE/ME`]
       : ['Erlös und Kosten', `<i class="lg" style="background:${F.erloes};margin-left:0"></i>Erlös $E$${Q_.typ === 'kampagne' ? ' (gestrichelt: mit Kampagne)' : ''}<i class="lg" style="background:${F.kosten}"></i>Kosten $K$`];
@@ -926,13 +951,13 @@ if (typeof document !== 'undefined') (function () {
     const diagramm = h => Q_.art === 'region'
       ? `<div class="panel"><h3>${bild[0]}</h3>${Q_.optionen.map((o, i) => `<p class="small" style="margin:12px 0 4px"><b>${o.name}</b></p><canvas id="cp${i || ''}" style="height:230px"></canvas>`).join('')}<p class="small dim" style="margin:8px 0 0">${bild[1]}</p></div>`
       : `<div class="panel"><h3>${bild[0]}</h3><canvas id="cp" style="height:${h}px;margin-top:10px"></canvas><p class="small dim" style="margin:8px 0 0">${bild[1]}</p></div>`;
-    const wahlPanel = `<div class="panel"><h3>Deine Entscheidung</h3><div style="margin-top:10px">${wahl}${feld}</div>
+    const wahlPanel = `<div class="panel"><h3>Deine Entscheidung</h3>${Q_.auftrag ? `<p class="auftrag">${Q_.auftrag}</p>` : ''}<div style="margin-top:10px">${wahl}${feld}</div>
         <p class="dim small" style="margin-top:12px" id="absatz">${hinweis}</p>
         <p id="fehler" class="loss small"></p>
         <div class="row"><span class="sp"></span><button class="btn" data-act="los">Quartal starten</button></div></div>`;
     app.innerHTML = topbar() + (Q_.ohneRechner
       ? `<div class="grid3" style="grid-template-columns:1fr 1.8fr 1fr"><div class="stack">${lage}</div><div class="stack">${diagramm(470)}</div><div class="stack">${wahlPanel}${kalk}</div></div>`
-      : `<div class="grid3"><div class="stack">${lage}</div><div class="stack">${diagramm(250)}${wahlPanel}</div><div class="stack">${rechner}${kalk}</div></div>`);
+      : `<div class="grid3"><div class="stack">${lage}</div><div class="stack">${diagramm(215)}${wahlPanel}</div><div class="stack">${rechner}${kalk}</div></div>`);
     werkzeug();
   }
   const SCHAR = ['#9fe8f7', '#38c8e8', '#2a8fb0', '#1f5f7a'];
@@ -1037,9 +1062,9 @@ if (typeof document !== 'undefined') (function () {
     if (Q_.welt) return zeichnePlan(Q_, M);
     /* Diagramm: fest, ohne Marke an der Eingabe (sonst tastet man sich ohne Rechnen heran) */
     const c = document.getElementById('cp'), K = t => M.K(t, Q_.fix), Ks = M.Ks;
-    if (Q_.graph === 'ek') return maleKurven(c, fit(c), { kurven: [{ f: t => Q_.p * t, col: F.erloes }, { f: K, col: F.kosten }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * M.cap, K(M.cap)) * 1.04, einheit: 'GE', fein: true });
-    if (Q_.graph === 'grenz') return maleKurven(c, fit(c), { kurven: [{ f: () => Q_.p, col: F.erloes }, { f: Ks, col: F.kosten }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * 1.6, Ks(0) * 1.3), einheit: 'GE/ME', fein: true });
-    if (Q_.graph === 'stueck') return maleKurven(c, fit(c), { kurven: [{ f: Ks, col: F.kosten }, { f: t => K(t) / t, col: F.text }, { f: t => (K(t) - Q_.fix) / t, col: F.erloes }], x0: 0.4, xM: M.cap, lo: 0, hi: Math.ceil(M.BO * 2.2 / 10) * 10, einheit: 'GE/ME', fein: true });
+    if (Q_.graph === 'ek') return lesehilfe(c, { kurven: [{ f: t => Q_.p * t, col: F.erloes, n: 'E' }, { f: K, col: F.kosten, n: 'K' }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * M.cap, K(M.cap)) * 1.04, einheit: 'GE', fein: true });
+    if (Q_.graph === 'grenz') return lesehilfe(c, { kurven: [{ f: () => Q_.p, col: F.erloes, n: "E'" }, { f: Ks, col: F.kosten, n: "K'" }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * 1.6, Ks(0) * 1.3), einheit: 'GE/ME', fein: true });
+    if (Q_.graph === 'stueck') return lesehilfe(c, { kurven: [{ f: () => Q_.p, col: F.erloes, n: 'p' }, { f: Ks, col: F.kosten, n: "K'" }, { f: t => K(t) / t, col: F.text, n: 'k' }, { f: t => (K(t) - Q_.fix) / t, col: F.kv, n: 'k_v' }], x0: 0.4, xM: M.cap, lo: 0, hi: Math.ceil(M.BO * 2.2 / 10) * 10, einheit: 'GE/ME', fein: true });
     if (Q_.typ === 'limit') { const W = scharWerte(Q_), xM = 11; let lo = 0, hi = 1; W.forEach(a => { for (let i = 0; i <= 40; i++) { const g = M.Ga(xM * i / 40, a); lo = Math.min(lo, g); hi = Math.max(hi, g); } });
       return maleKurven(c, fit(c), { kurven: W.map((a, i) => ({ f: t => M.Ga(t, a), col: SCHAR[i] })), xM, lo: Math.max(lo, -hi), hi: hi * 1.08, einheit: 'GE', null: true }); }
     if (Q_.typ === 'stufe') return maleKurven(c, fit(c), { kurven: stufenWerte(Q_).map((a, i) => ({ f: t => M.a * t * t - a * t + M.c, col: SCHAR[i] })), xM: Math.ceil(Q_.amax / M.a) , lo: 0, hi: M.c * 1.25, einheit: 'GE/ME', hline: Q_.P });
@@ -1060,6 +1085,30 @@ if (typeof document !== 'undefined') (function () {
     x.restore();
     return A;
   }
+  /* Ablesediagramm mit Ablesehilfe: Unter dem Zeiger erscheinen die Menge (auf 0,1) und die Werte aller Kurven dort.
+     Die Hilfe folgt dem Zeiger, nicht der Eingabe, und bewertet nichts: Abstand bilden und entscheiden bleibt beim Spieler. */
+  function lesehilfe(c, o) {
+    const L = 46, zeichne = () => maleKurven(c, fit(c), o);
+    const zeige = ev => {
+      const A = zeichne(), r = c.getBoundingClientRect(), W = c.clientWidth, H = c.clientHeight, x0 = o.x0 || 0;
+      const t = Math.round((ev.clientX - r.left - L) / (W - L - 12) * o.xM * 10) / 10;
+      if (t < x0 - EPS || t > o.xM + EPS) return;
+      const x = c.getContext('2d'); x.save();
+      x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 1; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(A.X(t), 22); x.lineTo(A.X(t), H - 26); x.stroke(); x.setLineDash([]);
+      const zeilen = [{ t: `x = ${zahl(t, 1)} ${o.xe || 'ME'}`, col: F.text }];
+      o.kurven.forEach(k => { const v = k.f(t); if (!isFinite(v) || v > o.hi || v < o.lo) return;
+        x.fillStyle = k.col; x.beginPath(); x.arc(A.X(t), A.Y(v), 4.5, 0, 7); x.fill();
+        zeilen.push({ t: `${k.n} = ${zahl(v, 1)} ${o.einheit}`, col: k.col }); });
+      x.font = '600 14px system-ui'; const bw = Math.max(...zeilen.map(z => x.measureText(z.t).width)) + 20, bh = zeilen.length * 20 + 12;
+      const bx = A.X(t) + 12 + bw > W - 12 ? A.X(t) - 12 - bw : A.X(t) + 12, by = 30;
+      x.fillStyle = 'rgba(5,10,16,.92)'; x.strokeStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.rect(bx, by, bw, bh); x.fill(); x.stroke();
+      x.textAlign = 'left'; zeilen.forEach((z, i) => { x.fillStyle = z.col; x.fillText(z.t, bx + 10, by + 22 + i * 20); });
+      x.restore();
+    };
+    c.style.cursor = 'crosshair'; c.style.touchAction = 'none';
+    c.onpointermove = zeige; c.onpointerdown = zeige; c.onpointerleave = zeichne;
+    return zeichne();
+  }
   /* Ausschnitt für Erlös und Kosten: so weit, bis die Kostenkurve den Rahmen verlässt */
   function rahmen(E, K, xLim) {
     let eMax = 1; for (let i = 0; i <= 100; i++) eMax = Math.max(eMax, E(xLim * i / 100));
@@ -1069,7 +1118,7 @@ if (typeof document !== 'undefined') (function () {
   }
   function fit(c) { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; }
   function achsen(x, W, H, L, B, lo, hiY, xM, einheit, fein, xe = 'ME', fx) {
-    x.clearRect(0, 0, W, H); x.font = '11px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1;
+    x.clearRect(0, 0, W, H); x.font = '12.5px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1;
     const Y = v => 22 + (H - 22 - B) * (1 - (v - lo) / (hiY - lo)), X = v => L + (W - L - 12) * v / xM;
     const st = niceStep((hiY - lo) / (fein ? 12 : 5)), nk = st < 0.1 - EPS ? 2 : st < 1 - EPS ? 1 : 0; x.textAlign = 'right';
     for (let v = Math.ceil(lo / st - EPS) * st; v <= hiY + EPS; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - 12, Y(v)); x.stroke(); x.fillText((v < -EPS ? '−' : '') + zahl(Math.abs(v), nk), L - 6, Y(v) + 4); }
@@ -1286,8 +1335,12 @@ if (typeof document !== 'undefined') (function () {
         let gTop = -1e9, xTop = 0;
         for (let i = 0; i < 80; i++) { const xa = x * i / 80, xb = x * (i + 1) / 80, ga = G(xa), gb = G(xb); if (ga > gTop) { gTop = ga; xTop = xa; }
           a2.strokeStyle = gb >= ga ? F.gain : F.loss; a2.lineWidth = 3; a2.beginPath(); a2.moveTo(A.X(xa), A.Y(ga)); a2.lineTo(A.X(xb), A.Y(gb)); a2.stroke(); }
-        if (g < gTop - 0.05 && !still) { a2.fillStyle = F.akzent; a2.beginPath(); a2.arc(A.X(xTop), A.Y(gTop), 4, 0, 7); a2.fill(); a2.textAlign = 'center'; a2.fillText('höchster Stand ' + zahl(gTop, 1), A.X(xTop), A.Y(gTop) - 9);
-          document.getElementById('hinweis').textContent = 'Der Gewinn fällt wieder: Die Kosten wachsen jetzt schneller als der Erlös.'; }
+        /* Hinweis folgt dem Verlauf: Der Gewinn fällt am Anfang (Grenzkosten über dem Preis) und hinter dem Maximum, dazwischen steigt er */
+        const steigt = G(x) >= G(x * 79 / 80), vorbei = g < gTop - 0.05 && xTop > EPS;
+        if (vorbei) { a2.fillStyle = F.akzent; a2.beginPath(); a2.arc(A.X(xTop), A.Y(gTop), 4, 0, 7); a2.fill(); a2.textAlign = 'center'; a2.fillText('höchster Stand ' + zahl(gTop, 1), A.X(xTop), A.Y(gTop) - 9); }
+        if (!still && x > EPS) document.getElementById('hinweis').textContent = vorbei ? 'Der Gewinn fällt wieder: Die Kosten wachsen jetzt schneller als der Erlös.'
+          : !steigt ? 'Die ersten Einheiten kosten mehr, als sie einbringen.'
+          : g < 0 ? 'Jede weitere Einheit bringt mehr ein, als sie kostet: Der Verlust schrumpft.' : 'Die Gewinnschwelle ist überschritten: Jede weitere Einheit vergrößert den Gewinn.';
         a2.fillStyle = '#fff'; a2.shadowColor = g >= 0 ? F.gain : F.loss; a2.shadowBlur = 14; a2.beginPath(); a2.arc(A.X(x), A.Y(g), 5, 0, 7); a2.fill(); a2.shadowBlur = 0;
       }
       if (u < 1) anim.raf = requestAnimationFrame(frame);
@@ -1388,7 +1441,7 @@ if (typeof document !== 'undefined') (function () {
     if (w.typ === 'menge') {
       if (Q_.graph === 'ek') z.push(`Der Gewinn ist der senkrechte Abstand zwischen Erlösgerade und Kostenkurve. Am größten ist er dort, wo beide gleich steil verlaufen: bei etwa $${tex(b.x, 2)}$ ME, der Abstand beträgt dort etwa $${tex(b.G, 2)}$ GE. An der Gewinnschwelle schneiden sich die Kurven.`);
       else if (Q_.graph === 'grenz') { const erst = (M.b - Math.sqrt(M.b * M.b - 3 * M.a * (M.c - w.p))) / (3 * M.a);
-        z.push(`Solange der Grenzerlös über den Grenzkosten liegt, bringt jede weitere Einheit mehr ein, als sie kostet. Gewinnmaximal ist der zweite Schnittpunkt von $E'$ und $K'$ bei etwa $${tex(b.x, 2)}$ ME.${erst > 0 ? ` Am ersten Schnittpunkt (etwa $${tex(erst, 2)}$ ME) ist der Verlust am größten.` : ''} Die Grenzkosten sind im Tiefpunkt von $K'$ am kleinsten, bei $${tex(M.b / (3 * M.a), 2)}$ ME; dort wechselt der Kostenanstieg von degressiv zu progressiv.`); }
+        z.push(`Solange der Grenzerlös über den Grenzkosten liegt, bringt jede weitere Einheit mehr ein, als sie kostet. Gewinnmaximal ist ${erst > 0.005 ? 'der zweite Schnittpunkt' : 'der Schnittpunkt'} von $E'$ und $K'$ bei etwa $${tex(b.x, 2)}$ ME: Dort steigen die Grenzkosten über den Grenzerlös.${erst > 0.005 ?` Am ersten Schnittpunkt (etwa $${tex(erst, 2)}$ ME) ist der Verlust am größten.` : ''} Die Grenzkosten sind im Tiefpunkt von $K'$ am kleinsten, bei $${tex(M.b / (3 * M.a), 2)}$ ME; dort wechselt der Kostenanstieg von degressiv zu progressiv.`); }
       else if (Q_.graph === 'stueck') z.push(`Die Grenzkostenkurve schneidet $k_v$ und $k$ jeweils in deren Tiefpunkt. Produziert wird, wo $K'$ den Preis $${tex(w.p)}$ erreicht: bei etwa $${tex(b.x, 2)}$ ME.`);
       else if (b.x > 0) z.push(`Beste Menge im Polypol: $G'(x)=0$, also $K'(x)=${tex(w.p)}$. Das ergibt $x=${tex(b.x, 2)}$ ME mit $G(${tex(b.x, 2)})=${tex(b.G, 2)}$ GE.`);
       if (w.p < M.BO) {
@@ -1426,8 +1479,7 @@ if (typeof document !== 'undefined') (function () {
         <p class="note">${diff < 0.05 ? 'Besser ging es in diesem Quartal nicht.' : `Die beste Entscheidung wäre gewesen: ${bestes}. Das hätte ${sgn(w.bestG)} gebracht, also ${ge(diff)} mehr.`}</p>
         <canvas id="cg" style="height:230px"></canvas>
         <p class="small dim" style="margin:0"><i class="lg" style="background:#fff;margin-left:0"></i>deine Entscheidung<i class="lg" style="background:${F.akzent}"></i>beste Entscheidung</p></div>
-      <div class="panel stack"><h3>${Q_.ohneRechner ? 'So liest man das ab' : 'So rechnet das Controlling'}</h3><div class="akte small">${erklaere(Q_, w, M).join('<br>')}</div>
-        <p class="dim small">Zum Üben: ${(Q_.check ? [Q_.check] : Q_.kap.checks.zug).map(lernLink).join('; ')}.</p>
+      <div class="panel stack"><h3>${Q_.ohneRechner ? 'So liest man das ab' : 'So rechnet das Controlling'}</h3><div class="akte" style="font-size:16px;line-height:1.55">${erklaere(Q_, w, M).join('<br>')}</div>
         <div class="row"><span class="sp"></span><button class="btn" data-act="weiter">${kapEnde ? 'Zur Kapitelbilanz' : 'Nächstes Quartal'}</button></div></div></div>`;
     const cg = document.getElementById('cg');
     if (w.typ === 'wert') maleWert(cg, w, Q_); else if (w.typ === 'wahl') maleWahl(cg, w, Q_); else if (w.typ === 'limit') maleLimit(cg, w, Q_); else if (w.typ === 'stufe') maleStufe(cg, w, Q_, M); else maleG(cg, w, M);
@@ -1436,7 +1488,7 @@ if (typeof document !== 'undefined') (function () {
   function maleLimit(c, w, Q_) {
     const x = fit(c), W = c.clientWidth, H = c.clientHeight, D = al => Q_.fLo(al) - Q_.fHi(al), as = w.wochen.map(v => v.a);
     const lo = Math.min(...as, w.limit, w.stern) - 2, hi = Math.max(...as, w.limit, w.stern) + 2, dLo = Math.min(D(lo), D(hi), 0), dHi = Math.max(D(lo), D(hi), 1), pad = (dHi - dLo) * .1;
-    x.clearRect(0, 0, W, H); x.font = '11px system-ui'; const L = 50, B = 24, X = v => L + (W - L - 12) * (v - lo) / (hi - lo), Y = v => 14 + (H - 14 - B) * (1 - (v - dLo + pad) / (dHi - dLo + 2 * pad));
+    x.clearRect(0, 0, W, H); x.font = '12.5px system-ui'; const L = 50, B = 24, X = v => L + (W - L - 12) * (v - lo) / (hi - lo), Y = v => 14 + (H - 14 - B) * (1 - (v - dLo + pad) / (dHi - dLo + 2 * pad));
     x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.textAlign = 'right'; const st = niceStep((dHi - dLo) / 4);
     for (let v = Math.ceil(dLo / st) * st; v <= dHi; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - 12, Y(v)); x.stroke(); x.fillText(zahl(v, 0), L - 6, Y(v) + 4); }
     x.textAlign = 'center'; const sx = niceStep((hi - lo) / 6); for (let v = Math.ceil(lo / sx) * sx; v <= hi; v += sx) if (X(v) < W - 30) x.fillText(zahl(v, 0), X(v), H - 7); x.textAlign = 'right'; x.fillText(Q_.par || 'a', W - 4, H - 7);
@@ -1452,7 +1504,7 @@ if (typeof document !== 'undefined') (function () {
     const sp = Math.max(Math.abs(w.v - w.vBest) * 1.4, Math.abs(Q_.stern) * 0.3, E.schritt * 8), lo = Math.max(E.lo, Q_.stern - sp), hi = Math.min(E.hi, Q_.stern + sp), n = 240;
     const ys = []; for (let k = 0; k <= n; k++) ys.push(g(lo + (hi - lo) * k / n));
     const yLo = Math.min(0, ...ys), yHi = Math.max(1, ...ys), pad = (yHi - yLo) * .1, X = v => L + (W - L - 16) * (v - lo) / (hi - lo), Y = v => 18 + (H - 18 - B) * (1 - (v - yLo + pad) / (yHi - yLo + 2 * pad));
-    x.clearRect(0, 0, W, H); x.font = '11px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1; x.textAlign = 'right';
+    x.clearRect(0, 0, W, H); x.font = '12.5px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1; x.textAlign = 'right';
     const st = niceStep((yHi - yLo) / 4); for (let v = Math.ceil(yLo / st) * st; v <= yHi; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - 16, Y(v)); x.stroke(); x.fillText((v < 0 ? '−' : '') + zahl(Math.abs(v), 0), L - 6, Y(v) + 4); }
     x.textAlign = 'center'; const sx = niceStep((hi - lo) / 5); for (let v = Math.ceil(lo / sx - EPS) * sx; v <= hi - sx * .3; v += sx) x.fillText(zahl(v, sx < 0.1 ? 2 : sx < 1 ? 1 : 0), X(v), H - 7);
     x.textAlign = 'right'; x.fillText(E.einheit || Q_.par || '', W - 4, H - 7); x.textAlign = 'left'; x.fillStyle = F.gain; x.fillText('Ergebnis in GE über: ' + E.label.replace(/\$[^$]*\$/g, '').trim() + (Q_.par ? ' ' + Q_.par : ''), L + 6, 12);
@@ -1475,7 +1527,7 @@ if (typeof document !== 'undefined') (function () {
     const x = fit(c), W = c.clientWidth, H = c.clientHeight, kpu = a => M.c - a * a / (4 * M.a), L = 50, B = 24;
     const lo = Q_.a0, hi = Q_.amax, yLo = Math.floor(kpu(hi) - 1), yHi = Math.ceil(kpu(lo) + 1);
     const X = v => L + (W - L - 16) * (v - lo) / (hi - lo), Y = v => 18 + (H - 18 - B) * (1 - (v - yLo) / (yHi - yLo));
-    x.clearRect(0, 0, W, H); x.font = '11px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1; x.textAlign = 'right';
+    x.clearRect(0, 0, W, H); x.font = '12.5px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1; x.textAlign = 'right';
     const st = niceStep((yHi - yLo) / 4); for (let v = Math.ceil(yLo / st) * st; v <= yHi; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - 16, Y(v)); x.stroke(); x.fillText(zahl(v, 0), L - 6, Y(v) + 4); }
     x.textAlign = 'center'; const sx = niceStep((hi - lo) / 5); for (let v = Math.ceil(lo / sx - EPS) * sx; v <= hi - sx * .4; v += sx) x.fillText(zahl(v, sx < 1 ? 1 : 0), X(v), H - 7);
     x.textAlign = 'right'; x.fillText('a', W - 4, H - 7); x.textAlign = 'left'; x.fillStyle = F.gain; x.fillText('Kurzfristige Preisuntergrenze in GE/ME', L + 6, 12);
@@ -1494,7 +1546,7 @@ if (typeof document !== 'undefined') (function () {
     let lo = 0, hi = 1; for (let i = 0; i <= 80; i++) { const g = G(xM * i / 80); lo = Math.min(lo, g); hi = Math.max(hi, g); }
     lo = Math.max(lo, -Math.max(hi, w.fix) * 1.6);
     const pad = (hi - lo) * .1, X = v => L + (W - L - 12) * v / xM, Y = v => 10 + (H - 10 - B) * (1 - (v - lo + pad) / (hi - lo + 2 * pad));
-    x.font = '11px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.textAlign = 'right';
+    x.font = '12.5px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.textAlign = 'right';
     const st = niceStep((hi - lo) / 4); for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - 12, Y(v)); x.stroke(); x.fillText(zahl(v, 0), L - 6, Y(v) + 4); }
     x.textAlign = 'center'; const sx = niceStep(xM / 6); for (let v = 0; v <= xM + EPS; v += sx) x.fillText(zahl(v, 0), X(v), H - 7);
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(L, Y(0)); x.lineTo(W - 12, Y(0)); x.stroke(); x.setLineDash([]);
@@ -1518,8 +1570,9 @@ if (typeof document !== 'undefined') (function () {
       <table><tr><th>Quartal</th><th class="n">Ergebnis</th><th class="n">bestmöglich</th><th class="n">Kalkulation</th></tr>
       ${zeilen.map(l => `<tr><td>${l.q.titel}</td><td class="n ${l.netto >= 0 ? 'gain' : 'loss'}">${sgn(l.netto)}</td><td class="n">${sgn(l.best)}</td><td class="n">${l.kalk.length ? l.kalk.filter(k => k.ok).length + ' von ' + l.kalk.length : '–'}</td></tr>`).join('')}
       <tr class="summe"><td>Summe</td><td class="n">${sgn(sum)}</td><td class="n">${sgn(best)}</td><td class="n">${kN ? kOk + ' von ' + kN : '–'}</td></tr></table>
-      <p class="note small">Gemeistert ist ein Kapitel, wenn jede Entscheidung höchstens 2 % (oder 2 GE) unter der besten liegt und mindestens die Hälfte der Kalkulationen stimmt. ${ok ? '' : 'Zum Üben: ' + kap.checks.zug.map(lernLink).join('; ') + '.'}</p>
-      <div class="row"><span class="sp"></span><button class="btn" data-act="nachbilanz">${letztes ? 'Zum Endstand' : 'Nächstes Kapitel: ' + S.liste[S.nr + 1].kap.title}</button></div></div>`;
+      <p class="note small">Ergebnis und bestmöglich enthalten die Prämien der Kalkulation. Gemeistert ist ein Kapitel, wenn jede Entscheidung höchstens 2 % unter der besten liegt (bei kleinen Beträgen bis zu 2 GE) und mindestens die Hälfte der Kalkulationen stimmt.</p>
+      ${ok ? '' : `<p style="margin:0">Ohne Spiel drumherum üben: ${kap.checks.zug.map(lernLink).join('; ')}.</p>`}
+      <div class="row"><span class="sp"></span><button class="btn ghost" data-act="kap" data-k="${kap.key}">Kapitel noch einmal spielen</button><button class="btn" data-act="nachbilanz">${letztes ? 'Zum Endstand' : 'Nächstes Kapitel: ' + S.liste[S.nr + 1].kap.title}</button></div></div>`;
   }
   function finale() {
     const sum = S.log.reduce((a, l) => a + l.netto, 0), best = S.log.reduce((a, l) => a + l.best, 0), anteil = best > 0 ? Math.max(0, sum) / best : 0;
