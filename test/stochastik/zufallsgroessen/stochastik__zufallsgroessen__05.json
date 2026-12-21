@@ -26,7 +26,7 @@
         {
             "frage": "Die fehlende Wahrscheinlichkeit \\(x\\) gehört zum Wert \\(-1\\), die fehlende Wahrscheinlichkeit \\(y\\) zum Wert \\(4\\). Welche Terme stehen in der Erwartungswertgleichung?",
             "antworten": ["\\(-x+4y\\)", "\\(x+y\\)", "\\(-4x+y\\)", "\\(4x-y\\)"],
-            "fehler": ["Werte der Zufallsgröße nicht als Gewichte verwendet", "Werte -1 und 4 den falschen Wahrscheinlichkeiten zugeordnet", "Vorzeichen und Zuordnung vertauscht"]
+            "fehler": ["Werte der Zufallsgröße nicht als Gewichte verwendet", "Werte −1 und 4 den falschen Wahrscheinlichkeiten zugeordnet", "Vorzeichen und Zuordnung vertauscht"]
         },
         {
             "frage": "Wie groß ist \\((-4)\\cdot0{,}15+(-2)\\cdot0{,}27+1\\cdot0{,}08\\)?",
@@ -49,7 +49,7 @@
         {
             "frage": "Die Erwartungswertgleichung lautet \\(0{,}29=-1{,}06-x+4y\\). Welche Gleichung entsteht nach Zusammenfassen der Zahlen?",
             "antworten": ["\\(-x+4y=1{,}35\\)", "\\(-x+4y=-0{,}77\\)", "\\(x+y=1{,}35\\)", "\\(-x+4y=0{,}29\\)"],
-            "fehler": ["Bekannte Beiträge addiert statt auf die andere Seite gebracht", "Gewichte -1 und 4 ausgelassen", "Bekannte Beiträge in der Gleichung ignoriert"]
+            "fehler": ["Bekannte Beiträge addiert statt auf die andere Seite gebracht", "Gewichte −1 und 4 ausgelassen", "Bekannte Beiträge in der Gleichung ignoriert"]
         },
         {
             "frage": "Wie wird \\(x+y=0{,}5\\) nach \\(x\\) aufgelöst?",
@@ -59,7 +59,7 @@
         {
             "frage": "Wie wird \\(-x+4y=1{,}35\\) nach \\(x\\) aufgelöst?",
             "antworten": ["\\(x=4y-1{,}35\\)", "\\(x=1{,}35-4y\\)", "\\(x=4y+1{,}35\\)", "\\(x=\\frac{1{,}35}{4y}\\)"],
-            "fehler": ["Vorzeichen beim Multiplizieren mit -1 nicht vollständig geändert", "Konstante mit falschem Vorzeichen übernommen", "Lineare Gleichung fälschlich durch den Variablenterm dividiert"]
+            "fehler": ["Vorzeichen beim Multiplizieren mit −1 nicht vollständig geändert", "Konstante mit falschem Vorzeichen übernommen", "Lineare Gleichung fälschlich durch den Variablenterm dividiert"]
         },
         {
             "frage": "Welche Gleichung entsteht durch Gleichsetzen von \\(x=0{,}5-y\\) und \\(x=4y-1{,}35\\)?",

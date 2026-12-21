@@ -19,7 +19,7 @@ f(2) &= -2 \cdot 2 + 3 = -1
 \end{align*}
 $$
 
-Kontrolle am Muster: Von Spalte zu Spalte ändern sich die Werte $7;\ 5;\ 3;\ 1;\ -1$ jeweils um $-2$, also um die Steigung.
+Kontrolle am Muster: Von Spalte zu Spalte ändern sich die Werte $7;\ 5;\ 3;\ 1;\ {-1}$ jeweils um $-2$, also um die Steigung.
 
 **b) Von der Tabelle zur Gleichung:** Die Wertetabelle gehört zu einer linearen Funktion $g$. Ergänze die fehlenden Werte und gib die Funktionsgleichung an.
 

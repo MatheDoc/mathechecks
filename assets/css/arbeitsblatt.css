@@ -308,6 +308,10 @@
 .ab-training-visual .js-plotly-plot, .ab-training-visual > div { max-width: 100%; }
 /* Eingabe in der Darstellung (visual.spec.felder): leere Zelle mit Platz für Handschrift */
 .ab-training-visual .feld-host { display: inline-block; min-width: 20mm; min-height: 7mm; vertical-align: middle; }
+/* Wertetabelle mit Eingaben (nicht spec.breit): feste, gleiche Spaltenbreiten wie .ab-ausfuelltabelle */
+.ab-training-visual table.daten-tabelle:has(.feld-host):not(.daten-tabelle--breit) { table-layout: fixed; width: auto; }
+.ab-training-visual table.daten-tabelle:has(.feld-host):not(.daten-tabelle--breit) col { width: auto !important; }
+.ab-training-visual table.daten-tabelle:has(.feld-host):not(.daten-tabelle--breit) :is(th, td) { width: 22mm; min-width: 22mm; max-width: 22mm; }
 
 /* Schreiblücke im Text: Höhe für Handschrift (Leerblock sitzt auf der Grundlinie und hebt die Zeile an).
    Gegenstück in Formeln: MathJax-Makro \luecke im Layout. */

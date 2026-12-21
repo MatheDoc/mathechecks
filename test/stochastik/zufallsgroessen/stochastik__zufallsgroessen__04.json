@@ -116,9 +116,22 @@
             "fehler": ["Gegebenen Erwartungswert fälschlich als Hindernis angesehen", "Wahrscheinlichkeiten fälschlich auf ganze Zahlen beschränkt", "Wert und Wahrscheinlichkeit gleichgesetzt"]
         },
         {
-            "frage": "Welche Bedingung muss jede berechnete Wahrscheinlichkeit erfüllen?",
-            "antworten": ["\\(0\\leq p\\leq1\\)", "\\(p>1\\)", "\\(p<0\\)", "\\(p\\) muss ganzzahlig sein"],
-            "fehler": ["Wahrscheinlichkeitsbereich nach oben verletzt", "Wahrscheinlichkeitsbereich nach unten verletzt", "Wahrscheinlichkeiten fälschlich auf ganze Zahlen beschränkt"]
+            "frage": "Der Betreiber eines Glücksspiels nimmt pro Spiel im Mittel \\(0{,}35\\) € ein. Welche Gleichung gilt für den Gewinn \\(X\\) der Spielenden in €?",
+            "antworten": ["\\(E(X)=-0{,}35\\)", "\\(E(X)=0{,}35\\)", "\\(E(X)=0\\)", "\\(E(X)=0{,}65\\)"],
+            "fehler": ["Einnahme des Betreibers als Gewinn der Spielenden übernommen", "Vorgabe übergangen, faires Spiel angenommen", "Einnahme wie eine Gegenwahrscheinlichkeit von 1 abgezogen"],
+            "vorlage": {
+                "frage": "Der Betreiber eines Glücksspiels nimmt pro Spiel im Mittel \\([[c]]\\) € ein. Welche Gleichung gilt für den Gewinn \\(X\\) der Spielenden in €?",
+                "antworten": ["\\(E(X)=[[r]]\\)","\\(E(X)=[[f1]]\\)","\\(E(X)=0\\)","\\(E(X)=[[f3]]\\)"]
+            },
+            "rechnung": {"r": "-c", "f1": "c", "f3": "1-c"},
+            "varianten": [
+                {"c": "0{,}35", "r": "-0{,}35", "f1": "0{,}35", "f3": "0{,}65"},
+                {"c": "0{,}15", "r": "-0{,}15", "f1": "0{,}15", "f3": "0{,}85"},
+                {"c": "0{,}45", "r": "-0{,}45", "f1": "0{,}45", "f3": "0{,}55"},
+                {"c": "0{,}2", "r": "-0{,}2", "f1": "0{,}2", "f3": "0{,}8"},
+                {"c": "0{,}3", "r": "-0{,}3", "f1": "0{,}3", "f3": "0{,}7"},
+                {"c": "0{,}55", "r": "-0{,}55", "f1": "0{,}55", "f3": "0{,}45"}
+            ]
         },
         {
             "frage": "Eine Verteilung hat die Wahrscheinlichkeiten \\(0{,}2\\), \\(0{,}3\\) und \\(y\\). Wie groß ist \\(y\\)?",

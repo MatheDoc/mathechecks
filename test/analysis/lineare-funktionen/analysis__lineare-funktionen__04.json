@@ -23,7 +23,7 @@
         {
             "frage": "Für \\(f(x)=-2x+5\\) steht in einer Wertetabelle \\(x=-1\\). Welcher Funktionswert fehlt?",
             "antworten": ["\\(7\\)", "\\(3\\)", "\\(-7\\)", "\\(6\\)"],
-            "fehler": ["Minus mal Minus als Minus gerechnet", "Vorzeichen des Ergebnisses vertauscht", "\\(-2\\) nicht mit \\(-1\\) multipliziert, sondern \\(1\\) addiert"]
+            "fehler": ["Minus mal Minus als Minus gerechnet", "Vorzeichen des Ergebnisses vertauscht", "\\(-2\\cdot(-1)\\) als \\(1\\) statt \\(2\\) gerechnet"]
         },
         {
             "frage": "In der Wertetabelle von \\(f(x)=3x-2\\) wächst \\(x\\) von Spalte zu Spalte um \\(1\\). Wie ändert sich \\(f(x)\\)?",
@@ -144,7 +144,7 @@
         },
         {
             "frage": "In einer Wertetabelle einer linearen Funktion \\(f(x)=mx+b\\) fehlt die Spalte \\(x=0\\). Wie findest du \\(b\\)?",
-            "antworten": ["Vom ersten Wertepaar schrittweise bis \\(x=0\\) zurückrechnen", "Den ersten Funktionswert der Tabelle nehmen", "Die Änderung von \\(f(x)\\) je Schritt nehmen", "\\(b\\) ist dann immer \\(0\\)."],
+            "antworten": ["Von einem Wertepaar aus schrittweise bis \\(x=0\\) rechnen", "Den ersten Funktionswert der Tabelle nehmen", "Die Änderung von \\(f(x)\\) je Schritt nehmen", "\\(b\\) ist dann immer \\(0\\)."],
             "fehler": ["Ersten Tabellenwert mit dem y-Achsenabschnitt verwechselt", "Steigung mit y-Achsenabschnitt verwechselt", "Fehlende Spalte als fehlenden Achsenabschnitt gedeutet"]
         }
     ]

@@ -2,7 +2,7 @@
 
 02  Zuordnung Graphen ↔ Gleichungen    (zuordnung-graphen)
 03  Graph → Gleichung                  (graph-zu-gleichung)
-04  Wertetabelle ↔ Gleichung           (wertetabelle-gleichung)
+04  Wertetabelle → fehlende Werte und Gleichung (wertetabelle-gleichung)
 05  Punkte → Gleichung                 (gleichung-aus-punkten)
 """
 
@@ -86,9 +86,9 @@ def _wertetabelle(x_vals: list[int], y_vals: list[float], hidden_indices: list[i
     zeile: list = ["$ f(x) $"] + [None if i in hidden_indices else _zahl(y) for i, y in enumerate(y_vals)]
     spec = {
         "type": "tabelle",
-        "kopf": ["$ x $"] + [_zahl(x) for x in x_vals],
-        "zeilen": [zeile],
-        "felder": {f"z0s{i + 1}": k for k, i in enumerate(hidden_indices)},
+        # x-Zeile als Datenzeile, nicht als (fette) Kopfzeile: wie die Wertetabellen in Skript und Beispiel
+        "zeilen": [["$ x $"] + [_zahl(x) for x in x_vals], zeile],
+        "felder": {f"z1s{i + 1}": k for k, i in enumerate(hidden_indices)},
     }
     return {"type": "plot", "spec": spec}
 
@@ -100,7 +100,11 @@ _X_GROSS = [[0, 5, 10, 15, 20], [0, 10, 20, 30, 40]]
 
 
 class WertetabelleGleichungGenerator(TaskGenerator):
-    """Im Wechsel: Tabelle zur Gleichung ergänzen bzw. lückenhafte Tabelle ergänzen und Gleichung angeben."""
+    """Lückenhafte Wertetabelle ergänzen und die Funktionsgleichung angeben.
+
+    Die Richtung Gleichung → Tabelle steckt darin (fehlende Werte durch Einsetzen oder über das Muster);
+    reine Einsetzaufgaben übt Check 06 (Funktionswerte).
+    """
 
     generator_key = "analysis.lineare_funktionen.wertetabelle_gleichung"
 
@@ -113,35 +117,18 @@ class WertetabelleGleichungGenerator(TaskGenerator):
             m, b = sample_linear(rng)
             if (m, b) in used:
                 continue
-            aus_tabelle = len(tasks) % 2 == 1
-
-            if aus_tabelle:
-                x_vals = rng.choice(_X_MIT_NULL + _X_OHNE_NULL)
-            else:
-                x_vals = rng.choice(_X_MIT_NULL + _X_OHNE_NULL + _X_GROSS)
+            x_vals = rng.choice(_X_MIT_NULL + _X_OHNE_NULL + _X_GROSS)
             y_vals = [m * x + b for x in x_vals]
             if any(abs(y) > 60 for y in y_vals):
                 continue
             used.add((m, b))
 
-            if not aus_tabelle:
-                # Gleichung gegeben, drei Werte fehlen
-                hidden = sorted(rng.sample(range(5), 3))
-                tasks.append(Task(
-                    einleitung=f"Gegeben ist die lineare Funktion $ f $ mit{display_eq(linear_latex(m, b))}",
-                    auftrag="Vervollständige die Wertetabelle.",
-                    fragen=[""] * 3,
-                    antworten=[numerical_analysis_calc(y_vals[i]) for i in hidden],
-                    visual=_wertetabelle(x_vals, y_vals, hidden),
-                ))
-                continue
-
-            # Tabelle gegeben (zwei Lücken, der Wert bei x = 0 fehlt oder kommt gar nicht vor)
+            # Zwei Lücken; kommt x = 0 vor, fehlt dort der Wert (sonst stünde b in der Tabelle).
             kandidaten = [i for i in range(5) if x_vals[i] != 0]
-            hidden = sorted(rng.sample(kandidaten, 1) + ([x_vals.index(0)] if 0 in x_vals else rng.sample(kandidaten, 2)[:1]))
-            hidden = sorted(set(hidden))
-            while len(hidden) < 2:
-                hidden = sorted(set(hidden + [rng.choice(kandidaten)]))
+            if 0 in x_vals:
+                hidden = sorted([x_vals.index(0), rng.choice(kandidaten)])
+            else:
+                hidden = sorted(rng.sample(kandidaten, 2))
             tasks.append(Task(
                 einleitung="Die Wertetabelle gehört zu einer linearen Funktion $ f $.",
                 auftrag="Ergänze die fehlenden Werte.",

@@ -1,52 +1,52 @@
 {
     "fragen": [
         {
-            "frage": "Aus \\(AX=B\\) folgt für invertierbares \\(A\\):",
-            "antworten": ["\\(X=A^{-1}B\\)", "\\(X=BA^{-1}\\)", "\\(X=AB^{-1}\\)", "\\(X=B^{-1}A\\)"],
+            "frage": "Aus \\(A\\cdot X=B\\) folgt für invertierbares \\(A\\):",
+            "antworten": ["\\(X=A^{-1}\\cdot B\\)", "\\(X=B\\cdot A^{-1}\\)", "\\(X=A\\cdot B^{-1}\\)", "\\(X=B^{-1}\\cdot A\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Falsche Matrix invertiert", "Falsche Matrix invertiert und Reihenfolge vertauscht"]
         },
         {
-            "frage": "Aus \\(XA=B\\) folgt für invertierbares \\(A\\):",
-            "antworten": ["\\(X=BA^{-1}\\)", "\\(X=A^{-1}B\\)", "\\(X=B^{-1}A\\)", "\\(X=AB^{-1}\\)"],
+            "frage": "Aus \\(X\\cdot A=B\\) folgt für invertierbares \\(A\\):",
+            "antworten": ["\\(X=B\\cdot A^{-1}\\)", "\\(X=A^{-1}\\cdot B\\)", "\\(X=B^{-1}\\cdot A\\)", "\\(X=A\\cdot B^{-1}\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Falsche Matrix invertiert", "Falsche Matrix invertiert und Reihenfolge vertauscht"]
         },
         {
-            "frage": "Wie wird \\(AX+C=B\\) zuerst nach dem Produkt mit \\(X\\) umgestellt?",
-            "antworten": ["\\(AX=B-C\\)", "\\(AX=B+C\\)", "\\(AX=C-B\\)", "\\(AX=BC\\)"],
+            "frage": "Wie wird \\(A\\cdot X+C=B\\) zuerst nach dem Produkt mit \\(X\\) umgestellt?",
+            "antworten": ["\\(A\\cdot X=B-C\\)", "\\(A\\cdot X=B+C\\)", "\\(A\\cdot X=C-B\\)", "\\(A\\cdot X=B\\cdot C\\)"],
             "fehler": ["Vorzeichen beim Umstellen nicht geändert", "Subtraktionsreihenfolge vertauscht", "Addition durch Multiplikation ersetzt"]
         },
         {
-            "frage": "Welche Lösung gehört zu \\(AX+C=B\\), wenn \\(A\\) invertierbar ist?",
-            "antworten": ["\\(X=A^{-1}(B-C)\\)", "\\(X=(B-C)A^{-1}\\)", "\\(X=A(B-C)\\)", "\\(X=A^{-1}(B+C)\\)"],
+            "frage": "Welche Lösung gehört zu \\(A\\cdot X+C=B\\), wenn \\(A\\) invertierbar ist?",
+            "antworten": ["\\(X=A^{-1}\\cdot (B-C)\\)", "\\(X=(B-C)\\cdot A^{-1}\\)", "\\(X=A\\cdot (B-C)\\)", "\\(X=A^{-1}\\cdot (B+C)\\)"],
             "fehler": ["Inverse wegen der Faktorposition rechts multipliziert", "Mit \\(A\\) statt mit \\(A^{-1}\\) multipliziert", "Vorzeichen beim Umstellen nicht geändert"]
         },
         {
-            "frage": "Welche Lösung gehört zu \\(XA+C=B\\), wenn \\(A\\) invertierbar ist?",
-            "antworten": ["\\(X=(B-C)A^{-1}\\)", "\\(X=A^{-1}(B-C)\\)", "\\(X=(B+C)A^{-1}\\)", "\\(X=(B-C)A\\)"],
+            "frage": "Welche Lösung gehört zu \\(X\\cdot A+C=B\\), wenn \\(A\\) invertierbar ist?",
+            "antworten": ["\\(X=(B-C)\\cdot A^{-1}\\)", "\\(X=A^{-1}\\cdot (B-C)\\)", "\\(X=(B+C)\\cdot A^{-1}\\)", "\\(X=(B-C)\\cdot A\\)"],
             "fehler": ["Inverse auf der falschen Seite multipliziert", "Vorzeichen beim Umstellen nicht geändert", "Mit \\(A\\) statt mit \\(A^{-1}\\) multipliziert"]
         },
         {
-            "frage": "Warum darf man aus \\(AX=B\\) nicht allgemein \\(X=BA^{-1}\\) folgern?",
-            "antworten": ["Weil \\(A^{-1}\\) links von \\(AX\\) multipliziert werden muss.", "Weil Matrizen nie invertierbar sind.", "Weil \\(AX\\) immer gleich \\(XA\\) ist.", "Weil \\(B\\) zuerst invertiert werden muss."],
+            "frage": "Warum darf man aus \\(A\\cdot X=B\\) nicht allgemein \\(X=B\\cdot A^{-1}\\) folgern?",
+            "antworten": ["Weil \\(A^{-1}\\) von links an \\(A\\cdot X\\) multipliziert werden muss.", "Weil Matrizen nie invertierbar sind.", "Weil \\(A\\cdot X\\) immer gleich \\(X\\cdot A\\) ist.", "Weil \\(B\\) zuerst invertiert werden muss."],
             "fehler": ["Existenz invertierbarer Matrizen verneint", "Nichtkommutativität ins Gegenteil verkehrt", "Inverse der falschen Matrix für nötig gehalten"]
         },
         {
-            "frage": "Welche Probe passt zur Lösung von \\(XA=B\\)?",
-            "antworten": ["Den berechneten Wert für \\(X\\) in \\(XA\\) einsetzen und mit \\(B\\) vergleichen", "Nur \\(A^{-1}A\\) berechnen", "\\(AX\\) berechnen und mit \\(B\\) vergleichen", "\\(X+A\\) berechnen und mit \\(B\\) vergleichen"],
+            "frage": "Welche Probe passt zur Lösung von \\(X\\cdot A=B\\)?",
+            "antworten": ["Den berechneten Wert für \\(X\\) in \\(X\\cdot A\\) einsetzen und mit \\(B\\) vergleichen", "Nur \\(A^{-1}\\cdot A\\) berechnen", "\\(A\\cdot X\\) berechnen und mit \\(B\\) vergleichen", "\\(X+A\\) berechnen und mit \\(B\\) vergleichen"],
             "fehler": ["Nur die Inverse, nicht die Gleichung kontrolliert", "Faktorreihenfolge der Ausgangsgleichung vertauscht", "Addition statt Multiplikation geprüft"]
         },
         {
-            "frage": "Es gilt \\(2X=A\\). Welche Matrix ist \\(X\\)?",
-            "antworten": ["\\(\\frac12 A\\)", "\\(2A\\)", "\\(A^{-1}\\)", "\\(A-2E\\)"],
+            "frage": "Es gilt \\(2\\cdot X=A\\). Welche Matrix ist \\(X\\)?",
+            "antworten": ["\\(\\frac{1}{2}\\cdot A\\)", "\\(2\\cdot A\\)", "\\(A^{-1}\\)", "\\(A-2\\cdot E\\)"],
             "fehler": ["Mit zwei multipliziert statt durch zwei geteilt", "Skalargleichung unnötig mit Matrixinverser gelöst", "Skalar fälschlich als Matrixterm subtrahiert"]
         },
         {
-            "frage": "Wie lässt sich \\(AX+X=B\\) durch Ausklammern umschreiben?",
-            "antworten": ["\\((A+E)X=B\\)", "\\((A+1)X=B\\)", "\\(X(A+E)=B\\)", "\\(AX^2=B\\)"],
+            "frage": "Wie lässt sich \\(A\\cdot X+X=B\\) durch Ausklammern umschreiben?",
+            "antworten": ["\\((A+E)\\cdot X=B\\)", "\\((A+1)\\cdot X=B\\)", "\\(X\\cdot (A+E)=B\\)", "\\(A\\cdot X^2=B\\)"],
             "fehler": ["Zahl \\(1\\) statt Einheitsmatrix addiert", "\\(X\\) auf der falschen Seite ausgeklammert", "Summe mit Produkt verwechselt"]
         },
         {
-            "frage": "Welche Voraussetzung braucht die Auflösung \\(X=A^{-1}B\\)?",
+            "frage": "Welche Voraussetzung braucht die Auflösung \\(X=A^{-1}\\cdot B\\)?",
             "antworten": ["\\(A\\) ist invertierbar.", "\\(B\\) ist invertierbar.", "\\(A=B\\).", "\\(A\\) ist eine Nullmatrix."],
             "fehler": ["Inverse der falschen Matrix vorausgesetzt", "Gleichheit der Matrizen unnötig verlangt", "Nullmatrix fälschlich als invertierbar angesehen"]
         }

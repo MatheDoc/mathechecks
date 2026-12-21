@@ -2695,7 +2695,7 @@
       <text>lineare-algebra__matrizenrechnung__06-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(AX=B\) folgt für invertierbares \(A\):</p>]]></text>
+      <text><![CDATA[<p>Aus \(A\cdot X=B\) folgt für invertierbares \(A\):</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2719,25 +2719,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(X=A^{-1}B\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=BA^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(X=B\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=AB^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A\cdot B^{-1}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Falsche Matrix invertiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=B^{-1}A\)</p>]]></text>
+      <text><![CDATA[<p>\(X=B^{-1}\cdot A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Falsche Matrix invertiert und Reihenfolge vertauscht</p>]]></text>
       </feedback>
@@ -2748,7 +2748,7 @@
       <text>lineare-algebra__matrizenrechnung__06-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Aus \(XA=B\) folgt für invertierbares \(A\):</p>]]></text>
+      <text><![CDATA[<p>Aus \(X\cdot A=B\) folgt für invertierbares \(A\):</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2772,25 +2772,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(X=BA^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(X=B\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=A^{-1}B\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=B^{-1}A\)</p>]]></text>
+      <text><![CDATA[<p>\(X=B^{-1}\cdot A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Falsche Matrix invertiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=AB^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A\cdot B^{-1}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Falsche Matrix invertiert und Reihenfolge vertauscht</p>]]></text>
       </feedback>
@@ -2801,7 +2801,7 @@
       <text>lineare-algebra__matrizenrechnung__06-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie wird \(AX+C=B\) zuerst nach dem Produkt mit \(X\) umgestellt?</p>]]></text>
+      <text><![CDATA[<p>Wie wird \(A\cdot X+C=B\) zuerst nach dem Produkt mit \(X\) umgestellt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2825,25 +2825,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(AX=B-C\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot X=B-C\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(AX=B+C\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot X=B+C\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(AX=C-B\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot X=C-B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Subtraktionsreihenfolge vertauscht</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(AX=BC\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot X=B\cdot C\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Addition durch Multiplikation ersetzt</p>]]></text>
       </feedback>
@@ -2854,7 +2854,7 @@
       <text>lineare-algebra__matrizenrechnung__06-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung gehört zu \(AX+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
+      <text><![CDATA[<p>Welche Lösung gehört zu \(A\cdot X+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2878,25 +2878,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(X=A^{-1}(B-C)\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot (B-C)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=(B-C)A^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(X=(B-C)\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inverse wegen der Faktorposition rechts multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=A(B-C)\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A\cdot (B-C)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Mit \(A\) statt mit \(A^{-1}\) multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=A^{-1}(B+C)\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot (B+C)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
@@ -2907,7 +2907,7 @@
       <text>lineare-algebra__matrizenrechnung__06-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Lösung gehört zu \(XA+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
+      <text><![CDATA[<p>Welche Lösung gehört zu \(X\cdot A+C=B\), wenn \(A\) invertierbar ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2931,25 +2931,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(X=(B-C)A^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(X=(B-C)\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=A^{-1}(B-C)\)</p>]]></text>
+      <text><![CDATA[<p>\(X=A^{-1}\cdot (B-C)\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inverse auf der falschen Seite multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=(B+C)A^{-1}\)</p>]]></text>
+      <text><![CDATA[<p>\(X=(B+C)\cdot A^{-1}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Vorzeichen beim Umstellen nicht geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X=(B-C)A\)</p>]]></text>
+      <text><![CDATA[<p>\(X=(B-C)\cdot A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Mit \(A\) statt mit \(A^{-1}\) multipliziert</p>]]></text>
       </feedback>
@@ -2960,7 +2960,7 @@
       <text>lineare-algebra__matrizenrechnung__06-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Warum darf man aus \(AX=B\) nicht allgemein \(X=BA^{-1}\) folgern?</p>]]></text>
+      <text><![CDATA[<p>Warum darf man aus \(A\cdot X=B\) nicht allgemein \(X=B\cdot A^{-1}\) folgern?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2984,7 +2984,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Weil \(A^{-1}\) links von \(AX\) multipliziert werden muss.</p>]]></text>
+      <text><![CDATA[<p>Weil \(A^{-1}\) von links an \(A\cdot X\) multipliziert werden muss.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -2996,7 +2996,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Weil \(AX\) immer gleich \(XA\) ist.</p>]]></text>
+      <text><![CDATA[<p>Weil \(A\cdot X\) immer gleich \(X\cdot A\) ist.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nichtkommutativität ins Gegenteil verkehrt</p>]]></text>
       </feedback>
@@ -3013,7 +3013,7 @@
       <text>lineare-algebra__matrizenrechnung__06-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Probe passt zur Lösung von \(XA=B\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Probe passt zur Lösung von \(X\cdot A=B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3037,19 +3037,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Den berechneten Wert für \(X\) in \(XA\) einsetzen und mit \(B\) vergleichen</p>]]></text>
+      <text><![CDATA[<p>Den berechneten Wert für \(X\) in \(X\cdot A\) einsetzen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(A^{-1}A\) berechnen</p>]]></text>
+      <text><![CDATA[<p>Nur \(A^{-1}\cdot A\) berechnen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur die Inverse, nicht die Gleichung kontrolliert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(AX\) berechnen und mit \(B\) vergleichen</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot X\) berechnen und mit \(B\) vergleichen</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Faktorreihenfolge der Ausgangsgleichung vertauscht</p>]]></text>
       </feedback>
@@ -3066,7 +3066,7 @@
       <text>lineare-algebra__matrizenrechnung__06-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(2X=A\). Welche Matrix ist \(X\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(2\cdot X=A\). Welche Matrix ist \(X\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3090,13 +3090,13 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\frac12 A\)</p>]]></text>
+      <text><![CDATA[<p>\(\frac{1}{2}\cdot A\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(2A\)</p>]]></text>
+      <text><![CDATA[<p>\(2\cdot A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Mit zwei multipliziert statt durch zwei geteilt</p>]]></text>
       </feedback>
@@ -3108,7 +3108,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(A-2E\)</p>]]></text>
+      <text><![CDATA[<p>\(A-2\cdot E\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Skalar fälschlich als Matrixterm subtrahiert</p>]]></text>
       </feedback>
@@ -3119,7 +3119,7 @@
       <text>lineare-algebra__matrizenrechnung__06-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Wie lässt sich \(AX+X=B\) durch Ausklammern umschreiben?</p>]]></text>
+      <text><![CDATA[<p>Wie lässt sich \(A\cdot X+X=B\) durch Ausklammern umschreiben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -3143,25 +3143,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((A+E)X=B\)</p>]]></text>
+      <text><![CDATA[<p>\((A+E)\cdot X=B\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((A+1)X=B\)</p>]]></text>
+      <text><![CDATA[<p>\((A+1)\cdot X=B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zahl \(1\) statt Einheitsmatrix addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(X(A+E)=B\)</p>]]></text>
+      <text><![CDATA[<p>\(X\cdot (A+E)=B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>\(X\) auf der falschen Seite ausgeklammert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(AX^2=B\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot X^2=B\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Summe mit Produkt verwechselt</p>]]></text>
       </feedback>
@@ -3172,7 +3172,7 @@
       <text>lineare-algebra__matrizenrechnung__06-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Voraussetzung braucht die Auflösung \(X=A^{-1}B\)?</p>]]></text>
+      <text><![CDATA[<p>Welche Voraussetzung braucht die Auflösung \(X=A^{-1}\cdot B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

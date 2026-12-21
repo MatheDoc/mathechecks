@@ -2049,7 +2049,7 @@
       <text>stochastik__zufallsgroessen__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Bedingung muss jede berechnete Wahrscheinlichkeit erfüllen?</p>]]></text>
+      <text><![CDATA[<p>Der Betreiber eines Glücksspiels nimmt pro Spiel im Mittel \(0{,}35\) € ein. Welche Gleichung gilt für den Gewinn \(X\) der Spielenden in €?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2073,27 +2073,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0\leq p\leq1\)</p>]]></text>
+      <text><![CDATA[<p>\(E(X)=-0{,}35\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p>1\)</p>]]></text>
+      <text><![CDATA[<p>\(E(X)=0{,}35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeitsbereich nach oben verletzt</p>]]></text>
+        <text><![CDATA[<p>Einnahme des Betreibers als Gewinn der Spielenden übernommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p<0\)</p>]]></text>
+      <text><![CDATA[<p>\(E(X)=0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeitsbereich nach unten verletzt</p>]]></text>
+        <text><![CDATA[<p>Vorgabe übergangen, faires Spiel angenommen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(p\) muss ganzzahlig sein</p>]]></text>
+      <text><![CDATA[<p>\(E(X)=0{,}65\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wahrscheinlichkeiten fälschlich auf ganze Zahlen beschränkt</p>]]></text>
+        <text><![CDATA[<p>Einnahme wie eine Gegenwahrscheinlichkeit von 1 abgezogen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2304,7 +2304,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(-4x+y\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Werte -1 und 4 den falschen Wahrscheinlichkeiten zugeordnet</p>]]></text>
+        <text><![CDATA[<p>Werte −1 und 4 den falschen Wahrscheinlichkeiten zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2410,7 +2410,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x+y=1{,}35\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Gewichte -1 und 4 ausgelassen</p>]]></text>
+        <text><![CDATA[<p>Gewichte −1 und 4 ausgelassen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2510,7 +2510,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(x=1{,}35-4y\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen beim Multiplizieren mit -1 nicht vollständig geändert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen beim Multiplizieren mit −1 nicht vollständig geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
