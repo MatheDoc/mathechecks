@@ -22,18 +22,18 @@ karten:
       - typ: aufdecken
         frage: '1. Unter der Diagonalen eine $0$'
         knopf: 'Umformen'
-        text: '<p>$II-2\cdot I$, und zwar für die <strong>ganze</strong> Zeile, links und rechts vom Strich.</p>'
-        zeige: { werte: [[2, 1, 1, 0], [0, 1, -2, 1]], ops: ['', '$II-2\cdot I$'], zeilen: [1] }
+        text: '<p>$\mathrm{II}-2\cdot \mathrm{I}$, und zwar für die <strong>ganze</strong> Zeile, links und rechts vom Strich.</p>'
+        zeige: { werte: [[2, 1, 1, 0], [0, 1, -2, 1]], ops: ['', '$\mathrm{II}-2\cdot \mathrm{I}$'], zeilen: [1] }
       - typ: aufdecken
         frage: '2. Über der Diagonalen eine $0$'
         knopf: 'Umformen'
-        text: '<p>$I-II$, denn $1-1=0$.</p>'
-        zeige: { werte: [[2, 0, 3, -1], [0, 1, -2, 1]], ops: ['$I-II$', ''], zeilen: [0] }
+        text: '<p>$\mathrm{I}-\mathrm{II}$, denn $1-1=0$.</p>'
+        zeige: { werte: [[2, 0, 3, -1], [0, 1, -2, 1]], ops: ['$\mathrm{I}-\mathrm{II}$', ''], zeilen: [0] }
       - typ: aufdecken
         frage: '3. Diagonale auf $1$ bringen'
         knopf: 'Umformen'
-        text: '<p>Zeile $I$ durch $2$ teilen.</p>'
-        zeige: { werte: [[1, 0, 1.5, -0.5], [0, 1, -2, 1]], ops: ['$I:2$', ''], zeilen: [0] }
+        text: '<p>Zeile $\mathrm{I}$ durch $2$ teilen.</p>'
+        zeige: { werte: [[1, 0, 1.5, -0.5], [0, 1, -2, 1]], ops: ['$\tfrac{1}{2}\cdot \mathrm{I}$', ''], zeilen: [0] }
       - typ: auswahl
         frage: 'Links steht jetzt $E$. Schau ins Bild: Was ist $A^{-1}$?'
         optionen:
@@ -61,26 +61,26 @@ karten:
       - typ: auswahl
         frage: 'Unter der Diagonalen soll eine $0$ entstehen. Welche Umformung passt?'
         optionen:
-          - '$II-2\cdot I$'
-          - '$II-I$'
-          - '$I-2\cdot II$'
+          - '$\mathrm{II}-2\cdot \mathrm{I}$'
+          - '$\mathrm{II}-\mathrm{I}$'
+          - '$\mathrm{I}-2\cdot \mathrm{II}$'
         korrekt: 0
-        hinweis: 'In Zeile $II$ steht vorne eine $2$. Es soll $2-2\cdot 1=0$ herauskommen.'
-        zeige: { werte: [[1, 2, 1, 0], [0, -1, -2, 1]], ops: ['', '$II-2\cdot I$'], zeilen: [1] }
+        hinweis: 'In Zeile $\mathrm{II}$ steht vorne eine $2$. Es soll $2-2\cdot 1=0$ herauskommen.'
+        zeige: { werte: [[1, 2, 1, 0], [0, -1, -2, 1]], ops: ['', '$\mathrm{II}-2\cdot \mathrm{I}$'], zeilen: [1] }
       - typ: aufdecken
         frage: 'Die $-1$ auf der Diagonalen soll $1$ werden.'
         knopf: 'Umformen'
-        text: '<p>Zeile $II$ mit $-1$ multiplizieren. Die Diagonale darf man auch schon vor der letzten $0$ auf $1$ bringen.</p>'
-        zeige: { werte: [[1, 2, 1, 0], [0, 1, 2, -1]], ops: ['', '$II\cdot(-1)$'], zeilen: [1] }
+        text: '<p>Zeile $\mathrm{II}$ mit $-1$ multiplizieren. Die Diagonale darf man auch schon vor der letzten $0$ auf $1$ bringen.</p>'
+        zeige: { werte: [[1, 2, 1, 0], [0, 1, 2, -1]], ops: ['', '$(-1)\cdot \mathrm{II}$'], zeilen: [1] }
       - typ: auswahl
         frage: 'Jetzt über der Diagonalen eine $0$. Welche Umformung passt?'
         optionen:
-          - '$I-2\cdot II$'
-          - '$I-II$'
-          - '$II-2\cdot I$'
+          - '$\mathrm{I}-2\cdot \mathrm{II}$'
+          - '$\mathrm{I}-\mathrm{II}$'
+          - '$\mathrm{II}-2\cdot \mathrm{I}$'
         korrekt: 0
         hinweis: 'Oben in Spalte $2$ steht eine $2$, darunter eine $1$. Es soll $2-2\cdot 1=0$ herauskommen.'
-        zeige: { werte: [[1, 0, -3, 2], [0, 1, 2, -1]], ops: ['$I-2\cdot II$', ''], zeilen: [0] }
+        zeige: { werte: [[1, 0, -3, 2], [0, 1, 2, -1]], ops: ['$\mathrm{I}-2\cdot \mathrm{II}$', ''], zeilen: [0] }
         danach: '<p>Links steht $E$, also</p>$$A^{-1}=\begin{pmatrix}-3&2\\2&-1\end{pmatrix}$$<p>Probe: $A\cdot A^{-1}=E$.</p>'
 
   - phase: vormachen
@@ -115,22 +115,22 @@ karten:
         - [4, 4, 0, 1]
     schritte:
       - typ: eingabe
-        frage: '$II-2\cdot I$ ergibt links $(0\;\;2)$. Was steht rechts vom Strich?'
+        frage: '$\mathrm{II}-2\cdot \mathrm{I}$ ergibt links $\begin{pmatrix}0&2\end{pmatrix}$. Was steht rechts vom Strich?'
         layout: zeile
         felder:
           - { label: '$\mid$', loesung: -2, aria: 'rechts 1' }
           - { loesung: 1, aria: 'rechts 2' }
-        hinweis: 'Rechts in $II$ steht $(0\;\;1)$, rechts in $I$ $(1\;\;0)$. Spaltenweise: $0-2\cdot 1$ und $1-2\cdot 0$.'
-        zeige: { werte: [[2, 1, 1, 0], [0, 2, -2, 1]], ops: ['', '$II-2\cdot I$'], zeilen: [1] }
+        hinweis: 'Rechts in $\mathrm{II}$ steht $\begin{pmatrix}0&1\end{pmatrix}$, rechts in $\mathrm{I}$ $\begin{pmatrix}1&0\end{pmatrix}$. Spaltenweise: $0-2\cdot 1$ und $1-2\cdot 0$.'
+        zeige: { werte: [[2, 1, 1, 0], [0, 2, -2, 1]], ops: ['', '$\mathrm{II}-2\cdot \mathrm{I}$'], zeilen: [1] }
       - typ: auswahl
         frage: 'Jetzt über der Diagonalen eine $0$. Welche Umformung passt ohne Brüche?'
         optionen:
-          - '$2\cdot I-II$'
-          - '$I-II$'
-          - '$I-2\cdot II$'
+          - '$2\cdot \mathrm{I}-\mathrm{II}$'
+          - '$\mathrm{I}-\mathrm{II}$'
+          - '$\mathrm{I}-2\cdot \mathrm{II}$'
         korrekt: 0
         hinweis: 'In Spalte $2$ steht oben eine $1$, unten eine $2$. Mache daraus zwei gleich große Zahlen.'
-        zeige: { werte: [[4, 0, 4, -1], [0, 2, -2, 1]], ops: ['$2\cdot I-II$', ''], zeilen: [0] }
+        zeige: { werte: [[4, 0, 4, -1], [0, 2, -2, 1]], ops: ['$2\cdot \mathrm{I}-\mathrm{II}$', ''], zeilen: [0] }
       - typ: eingabe
         frage: 'Teile jede Zeile durch ihren Diagonaleintrag und lies $A^{-1}$ ab.'
         felder:
@@ -138,8 +138,8 @@ karten:
           - { label: 'Zeile 1, Spalte 2:', loesung: -0.25 }
           - { label: 'Zeile 2, Spalte 1:', loesung: -1 }
           - { label: 'Zeile 2, Spalte 2:', loesung: 0.5 }
-        hinweis: 'Zeile $I$ durch $4$, Zeile $II$ durch $2$, auch rechts vom Strich.'
-        zeige: { werte: [[1, 0, 1, -0.25], [0, 1, -1, 0.5]], ops: ['$I:4$', '$II:2$'] }
+        hinweis: 'Zeile $\mathrm{I}$ durch $4$, Zeile $\mathrm{II}$ durch $2$, auch rechts vom Strich.'
+        zeige: { werte: [[1, 0, 1, -0.25], [0, 1, -1, 0.5]], ops: ['$\tfrac{1}{4}\cdot \mathrm{I}$', '$\tfrac{1}{2}\cdot \mathrm{II}$'] }
         danach: '$$A^{-1}=\begin{pmatrix}1&-0{,}25\\-1&0{,}5\end{pmatrix}$$'
 
   - phase: mitmachen

@@ -12,53 +12,47 @@ $$
 Wir starten mit der erweiterten Matrix $(A\mid E_2)$ und formen diese mit Hilfe der elementaren Zeilenumformungen zu $(E_2\mid A^{-1})$ um:
 
 $$
-\begin{pmatrix}
-1 & 2 & \mid & 1 & 0 \\
-2 & 3 & \mid & 0 & 1
-\end{pmatrix}
+\left(\begin{array}{cc|cc}
+1 & 2 & 1 & 0 \\
+2 & 3 & 0 & 1
+\end{array}\right)
 \quad
-\begin{array}{l}
+\begin{matrix}
 \\
-II-2\cdot I
-\end{array}
+\mathrm{II}-2\cdot\mathrm{I}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 2 & \mid & 1 & 0 \\
-0 & -1 & \mid & -2 & 1
-\end{pmatrix}
+\left(\begin{array}{cc|cc}
+1 & 2 & 1 & 0 \\
+0 & -1 & -2 & 1
+\end{array}\right)
 \quad
-\begin{array}{l}
+\begin{matrix}
 \\
-\cdot (-1)\quad\quad\\
-\end{array}
+(-1)\cdot\mathrm{II}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 2 & \mid & 1 & 0 \\
-0 & 1 & \mid & 2 & -1
-\end{pmatrix}
+\left(\begin{array}{cc|cc}
+1 & 2 & 1 & 0 \\
+0 & 1 & 2 & -1
+\end{array}\right)
 \quad
-\begin{array}{l}
-I-2\cdot II\\
+\begin{matrix}
+\mathrm{I}-2\cdot\mathrm{II}\\
 \\
-\end{array}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 0 & \mid & -3 & 2 \\
-0 & 1 & \mid & 2 & -1
-\end{pmatrix}
-\quad
-\begin{array}{l}
-\quad\quad\quad\\
-\\
-\end{array}
+\left(\begin{array}{cc|cc}
+1 & 0 & -3 & 2 \\
+0 & 1 & 2 & -1
+\end{array}\right)
 $$
-
 
 Damit ist
 
@@ -69,7 +63,9 @@ $$
 Zur Kontrolle berechnen wir:
 
 $$
+A \cdot A^{-1} =
 \begin{pmatrix}1 & 2 \\ 2 & 3\end{pmatrix}
+\cdot
 \begin{pmatrix}-3 & 2 \\ 2 & -1\end{pmatrix}
 =
 \begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix}

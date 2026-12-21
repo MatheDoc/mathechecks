@@ -1,5 +1,5 @@
-import { formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-strang-e";
-import { syncXpIndicator } from "../platform/xp-indicator.js?v=20261221-strang-e";
+import { formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-sd";
+import { syncXpIndicator } from "../platform/xp-indicator.js?v=20261221-sd";
 
 const TAB_SCOPE_SESSION_KEY = "mathechecks.tabScope.v1";
 const TAB_USER_SESSION_KEY = "mathechecks.tabUser.v1";

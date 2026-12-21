@@ -235,6 +235,7 @@ Vom Fachautor entschieden. Die unabhängige Prüfung meldet diese Punkte nicht, 
 - **Trainingspool Zinssatzwechsel (Tilgungsrechnung):** immer dieselben drei Teilfragen in derselben Reihenfolge (ursprüngliche Annuität, Restschuld beim Wechsel, neue Annuität); das ist das Lösungsschema des Checks und bleibt so (2026-12-20).
 - **Diagramme in Trainingsaufgaben:** fehlende Achsentitel und ein grobes Gitter, an dem Werte nur abgeschätzt werden können, sind in Ordnung (2026-12-20).
 - **Musterbeispiel und Sonderfälle:** Das Musterbeispiel muss nicht jeden Sonderfall des Checks (z. B. Randstellen) selbst zeigen; ein allgemeiner Hinweis darin genügt (2026-12-20).
+- **Trainingspool Lineare Zusammenhänge erkennen:** Die Sachsituationen lassen sich meist am Signalwort lösen („je“, „%“, „verdoppelt“, „aufgeteilt“); das ist in Ordnung (2026-12-21).
 - **Sternchenaufgabe:** darf etwas über den Stoff des Checks hinausgehen (z. B. ewige Rente als Grenzfall), solange sie für sich lösbar ist (2026-12-17).
 
 ## Ablage und Erstellung

@@ -1,4 +1,4 @@
-import { getSupabaseClient, getSupabaseRuntimeConfig } from "./supabase-client.js?v=20261221-strang-e";
+import { getSupabaseClient, getSupabaseRuntimeConfig } from "./supabase-client.js?v=20261221-sd";
 
 export const ACTIVITY_RECORDED_EVENT = "mathechecks:activity-recorded";
 export const XP_AWARDED_EVENT = "mathechecks:xp-awarded";

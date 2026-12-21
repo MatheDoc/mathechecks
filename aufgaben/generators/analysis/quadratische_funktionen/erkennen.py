@@ -197,8 +197,11 @@ class QuadratischErkennenGenerator(TaskGenerator):
                 xs, ys, soll = _tabelle(rng, art)
                 assert art_der_tabelle(ys) == soll, (art, ys)
                 bloecke.append({
-                    "kopf": ["$ x $"] + [_zahl(x) for x in xs],
-                    "zeilen": [[f"$ {name}(x) $"] + [_zahl(y) for y in ys]],
+                    # x-Zeile als Datenzeile, nicht als (fette) Kopfzeile: wie die Wertetabellen in Skript und Beispiel
+                    "zeilen": [
+                        ["$ x $"] + [_zahl(x) for x in xs],
+                        [f"$ {name}(x) $"] + [_zahl(y) for y in ys],
+                    ],
                 })
                 antworten.append(mc(_OPT, soll))
 

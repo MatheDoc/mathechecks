@@ -206,7 +206,7 @@ Klicke auf „weiter“ und achte darauf, in welcher Reihenfolge links die Nulle
   matrix='[[2,1,1,0],[4,3,0,1]]'
   split="2"
   done="Links steht die Einheitsmatrix, rechts die Inverse."
-  steps='[{"title":"unter der Diagonale eine Null erzeugen","ops":[["addMul",1,0,-2,"II-2\\cdot I"]]},{"title":"über der Diagonale eine Null erzeugen","ops":[["addMul",0,1,-1,"I-II"]]},{"title":"Diagonaleintrag auf 1 bringen","ops":[["scale",0,0.5,"\\tfrac{1}{2}\\cdot I"]]}]'
+  steps='[{"title":"unter der Diagonale eine Null erzeugen","ops":[["addMul",1,0,-2,"\\mathrm{II}-2\\cdot \\mathrm{I}"]]},{"title":"über der Diagonale eine Null erzeugen","ops":[["addMul",0,1,-1,"\\mathrm{I}-\\mathrm{II}"]]},{"title":"Diagonaleintrag auf 1 bringen","ops":[["scale",0,0.5,"\\tfrac{1}{2}\\cdot \\mathrm{I}"]]}]'
 %}
 
 Rechts steht am Ende
@@ -234,7 +234,7 @@ und schon der erste Eintrag des Produkts mit $A$ ist $2 \cdot \frac{1}{2} + 1 \c
   A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}
   $$
 
-  liefert $II - 2 \cdot I$ links die Zeile $\begin{pmatrix} 0 & 0 \end{pmatrix}$. Der Grund: Die zweite Zeile ist ein Vielfaches der ersten, die Matrix hat keinen vollen Rang.
+  liefert $\mathrm{II} - 2 \cdot \mathrm{I}$ links die Zeile $\begin{pmatrix} 0 & 0 \end{pmatrix}$. Der Grund: Die zweite Zeile ist ein Vielfaches der ersten, die Matrix hat keinen vollen Rang.
 
 {% include check-anker.html nummer="4" %}
 
@@ -262,7 +262,7 @@ bestimmt. Verfolge, in welcher Spalte die jeweils neue Null entsteht. Warum ist 
   matrix='[[1,2,0,1,0,0],[0,1,1,0,1,0],[1,2,1,0,0,1]]'
   split="3"
   done="Links steht die Einheitsmatrix, rechts die Inverse."
-  steps='[{"title":"unterhalb der Diagonale Nullen erzeugen","ops":[["addMul",2,0,-1,"III-I"]]},{"title":"oberhalb der Diagonale: dritte Spalte","ops":[["addMul",1,2,-1,"II-III"]]},{"title":"oberhalb der Diagonale: zweite Spalte","ops":[["addMul",0,1,-2,"I-2\\cdot II"]]}]'
+  steps='[{"title":"unterhalb der Diagonale Nullen erzeugen","ops":[["addMul",2,0,-1,"\\mathrm{III}-\\mathrm{I}"]]},{"title":"oberhalb der Diagonale: dritte Spalte","ops":[["addMul",1,2,-1,"\\mathrm{II}-\\mathrm{III}"]]},{"title":"oberhalb der Diagonale: zweite Spalte","ops":[["addMul",0,1,-2,"\\mathrm{I}-2\\cdot \\mathrm{II}"]]}]'
 %}
 
 Hier stehen nach dem Erzeugen der Nullen auf der Diagonale bereits Einsen, deshalb entfällt Schritt 3. Rechts steht

@@ -57,7 +57,7 @@
             ]
         },
         {
-            "frage": "Der Gewinn \\(X\\) der Spielenden hat \\(E(X)=-0{,}2\\) (in €). Was nimmt der Betreiber bei 100 Spielen im Mittel ein?",
+            "frage": "Der Gewinn \\(X\\) der Spielenden hat \\(E(X)=-0{,}2\\) (in €). Welchen Gewinn erzielt der Betreiber bei 100 Spielen im Mittel?",
             "antworten": [
                 "\\(20\\) €",
                 "\\(-20\\) €",
@@ -70,7 +70,7 @@
                 "Falsch hochgerechnet"
             ],
             "vorlage": {
-                "frage": "Der Gewinn \\(X\\) der Spielenden hat \\(E(X)=-[[e]]\\) (in €). Was nimmt der Betreiber bei [[n]] Spielen im Mittel ein?",
+                "frage": "Der Gewinn \\(X\\) der Spielenden hat \\(E(X)=-[[e]]\\) (in €). Welchen Gewinn erzielt der Betreiber bei [[n]] Spielen im Mittel?",
                 "antworten": ["\\([[r]]\\) €","\\(-[[r]]\\) €","\\([[e]]\\) €","\\([[f3]]\\) €"]
             },
             "rechnung": {"r": "e*n", "f3": "e*n/10"},
@@ -84,12 +84,12 @@
             ]
         },
         {
-            "frage": "Eine Zufallsgröße \\(X\\) hat \\(E(X)=1{,}5\\) und \\(\\sigma(X)=0{,}5\\). Welches Intervall ergibt die Faustregel \\(E(X)\\pm\\sigma(X)\\)?",
+            "frage": "Eine Zufallsgröße \\(X\\) hat \\(E(X)=10\\) und \\(\\sigma(X)=3\\). Welches Intervall ergibt die Faustregel \\(E(X)\\pm\\sigma(X)\\)?",
             "antworten": [
-                "\\([1;2]\\)",
-                "\\([1;1{,}5]\\)",
-                "\\([1{,}5;2]\\)",
-                "\\([-1;2]\\)"
+                "\\([7;13]\\)",
+                "\\([7;10]\\)",
+                "\\([10;13]\\)",
+                "\\([-7;13]\\)"
             ],
             "fehler": [
                 "Nur untere Intervallhälfte angegeben",
@@ -102,11 +102,11 @@
             },
             "rechnung": {"a": "m-s", "b": "m+s", "v": "s-m"},
             "varianten": [
+                {"m": "10", "s": "3", "a": "7", "b": "13", "v": "-7"},
                 {"m": "1{,}5", "s": "0{,}5", "a": "1", "b": "2", "v": "-1"},
                 {"m": "4", "s": "1{,}5", "a": "2{,}5", "b": "5{,}5", "v": "-2{,}5"},
                 {"m": "2{,}5", "s": "0{,}5", "a": "2", "b": "3", "v": "-2"},
                 {"m": "6", "s": "2", "a": "4", "b": "8", "v": "-4"},
-                {"m": "10", "s": "3", "a": "7", "b": "13", "v": "-7"},
                 {"m": "3{,}5", "s": "1{,}5", "a": "2", "b": "5", "v": "-2"}
             ]
         },
@@ -125,7 +125,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(E(X)=1{,}5\\), \\(\\sigma(X)=0{,}5\\). Wo liegt der Wert 3 relativ zur Ein-Sigma-Umgebung?",
+            "frage": "Es gilt \\(E(X)=4\\), \\(\\sigma(X)=1{,}5\\). Wo liegt der Wert 6 relativ zur Ein-Sigma-Umgebung?",
             "antworten": [
                 "Oberhalb der Umgebung",
                 "Innerhalb der Umgebung",
@@ -139,7 +139,7 @@
             ]
         },
         {
-            "frage": "Es gilt \\(E(X)=2{,}5\\), \\(\\sigma(X)=2\\). Wo liegt der Wert 2 relativ zur Ein-Sigma-Umgebung?",
+            "frage": "Es gilt \\(E(X)=6\\), \\(\\sigma(X)=4\\). Wo liegt der Wert 4 relativ zur Ein-Sigma-Umgebung?",
             "antworten": [
                 "Innerhalb der Umgebung",
                 "Unterhalb der Umgebung",

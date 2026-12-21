@@ -108,8 +108,8 @@ def _losbude(rng: random.Random) -> Kontext:
     p = _anteile(rng, [(50, 70), (15, 30), (5, 15), (1, 4)])
     return Kontext(
         einleitung=(
-            f"Bei einer Losbude kostet ein Los {_euro(einsatz)} €. Es gibt Nieten, zwei kleinere Gewinne von "
-            f"{preise[0]} € und {preise[1]} € sowie einen Hauptgewinn von {haupt} €. "
+            f"Bei einer Losbude kostet ein Los {_euro(einsatz)} €. Ein Los ist eine Niete oder zahlt "
+            f"{preise[0]} €, {preise[1]} € oder als Hauptgewinn {haupt} € aus. "
             "Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person pro Los "
             "(Auszahlung minus Einsatz) in €."
         ),

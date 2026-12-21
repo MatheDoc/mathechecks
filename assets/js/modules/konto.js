@@ -1,4 +1,4 @@
-import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-strang-e";
+import { buildAccountUrl, formatAuthDisplayName, getCurrentAuthState, getSupabaseClient, getSupabaseRuntimeConfig } from "../platform/supabase-client.js?v=20261221-sd";
 
 function setStatus(message, tone = "neutral") {
   document.querySelectorAll("[data-konto-notice]").forEach((statusNode) => {

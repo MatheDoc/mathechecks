@@ -1,6 +1,6 @@
-import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-strang-e";
+import { getChecksByLernbereich } from "../data/checks-repo.js?v=20261221-sd";
 import { fetchBeispielHtml } from "./beispiel-loader.js?v=20261127-venn";
-import { initSkriptVisuals, refreshSkriptTables } from "./skript-visuals.js?v=20261219-qf";
+import { initSkriptVisuals, refreshSkriptTables } from "./skript-visuals.js?v=20261221-sd";
 import { createCheckMetaRowNode, formatCheckNumber } from "./ui/check-meta.js?v=20261213-quote";
 
 const CHECK_ANKER_BEISPIEL_CACHE = new Map();

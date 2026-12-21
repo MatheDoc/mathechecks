@@ -32,19 +32,19 @@ $$
 **Schritt 3:** $A^{-1}$ mit dem Gauß-Jordan-Algorithmus bestimmen
 
 $$
-\left(\begin{array}{rr|rr} 1 & 2 & 1 & 0 \\ 3 & 5 & 0 & 1 \end{array}\right)
+\left(\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 3 & 5 & 0 & 1 \end{array}\right)
 \quad
-\begin{array}{l} \\ II - 3 \cdot I \end{array}
+\begin{matrix} \\ \mathrm{II} - 3 \cdot \mathrm{I} \end{matrix}
 $$
 
 $$
-\left(\begin{array}{rr|rr} 1 & 2 & 1 & 0 \\ 0 & -1 & -3 & 1 \end{array}\right)
+\left(\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 0 & -1 & -3 & 1 \end{array}\right)
 \quad
-\begin{array}{l} I + 2 \cdot II \\ \cdot (-1) \end{array}
+\begin{matrix} \mathrm{I} + 2 \cdot \mathrm{II} \\ (-1) \cdot \mathrm{II} \end{matrix}
 $$
 
 $$
-\left(\begin{array}{rr|rr} 1 & 0 & -5 & 2 \\ 0 & 1 & 3 & -1 \end{array}\right)
+\left(\begin{array}{cc|cc} 1 & 0 & -5 & 2 \\ 0 & 1 & 3 & -1 \end{array}\right)
 \qquad \Rightarrow \qquad
 A^{-1} = \begin{pmatrix} -5 & 2 \\ 3 & -1 \end{pmatrix}
 $$

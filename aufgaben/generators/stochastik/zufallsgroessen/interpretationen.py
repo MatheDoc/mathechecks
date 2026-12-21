@@ -5,7 +5,7 @@ Zwei Aufgabentypen im Wechsel:
 A) Vergleich zweier Zufallsgrößen (vier MC-Fragen):
   1. Welche der beiden Zufallsgrößen hat den höheren (oder niedrigeren) Erwartungswert?
   2. Welche Zufallsgröße ist konstanter (kleinere Standardabweichung)?
-  3./4. Ist ein gegebener Messwert für A bzw. B eine ungewöhnliche Abweichung?
+  3./4. Einordnung eines Messwerts für A bzw. B (unter σ, σ bis 2σ, über 2σ)
 
 B) Fair oder lohnend? (Spiel, Versicherung, Garantie, Überbuchung):
   1. Deutung des Erwartungswerts (MC)
@@ -55,71 +55,45 @@ def _gen_cat_value(mu: float, sigma: float, cat: int,
     frac = rng.uniform(lo, hi)
     direction = rng.choice([-1, 1])
     x = round(mu + direction * frac * sigma, dec)
-    # Physikalisch sinnvoll: Wert ≥ 0 (außer Temperatur, aber deren μ >> 3σ)
+    if x <= 0:
+        # Größen wie Anzahlen, Dauern, Mengen sind positiv: Abweichung nach oben
+        x = round(mu + frac * sigma, dec)
     return x
 
 
-# ── MC-Optionen für Q3/Q4 (σ-Abstandskategorien, drei Varianten-Sets) ────
+# ── MC-Optionen für Q3/Q4 (σ-Abstandskategorien) ─────────────────────────
 
-_Q34_OPTION_SETS: tuple[tuple[str, str, str], ...] = (
-    (
-        "Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung"
-        " vom Erwartungswert.",
-        "Leicht erhöhte Abweichung, der Wert liegt ein bis zwei"
-        " Standardabweichungen vom Erwartungswert entfernt.",
-        "Deutliche Abweichung, der Wert liegt mehr als zwei"
-        " Standardabweichungen vom Erwartungswert entfernt.",
-    ),
-    (
-        "Normaler Bereich, der Abstand zum Erwartungswert beträgt weniger als"
-        " eine Standardabweichung.",
-        "Erhöhte, aber noch übliche Abweichung, zwischen einer und zwei"
-        " Standardabweichungen vom Erwartungswert.",
-        "Ungewöhnlicher Wert, der Abstand zum Erwartungswert überschreitet"
-        " zwei Standardabweichungen.",
-    ),
-    (
-        "Keine deutliche Abweichung, der Wert liegt im Bereich"
-        " $ \\mu \\pm \\sigma $.",
-        "Moderate Abweichung, der Wert liegt ein bis zwei Standardabweichungen"
-        " außerhalb des Erwartungswerts.",
-        "Starke Abweichung, der Abstand zum Erwartungswert übersteigt zwei"
-        " Standardabweichungen.",
-    ),
+_Q34_OPTIONEN: tuple[str, str, str] = (
+    "Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine"
+    " Standardabweichung.",
+    "Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert"
+    " liegt zwischen einer und zwei Standardabweichungen.",
+    "Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei"
+    " Standardabweichungen.",
 )
 
 
-# ── Einleitungstemplates (drei Varianten) ────────────────────────────────
-# Platzhalter: {sym}, {var_name}, {unit}, {ea}, {eb}, {ma}, {sa}, {mb}, {sb}
+# ── Einleitung ───────────────────────────────────────────────────────────
+# Platzhalter: {sym}, {var_text}, {ea}, {eb}, {ia}, {ib}, {ma}, {sa}, {mb}, {sb}
 
-_INTRO_TPLS: tuple[str, ...] = (
-    (
-        "Zufallsgröße $ {sym} $: {var_name} in {unit}. "
-        "{ea}: $ E({sym}_A) = {ma} $, $ \\sigma({sym}_A) = {sa} $; "
-        "{eb}: $ E({sym}_B) = {mb} $, $ \\sigma({sym}_B) = {sb} $."
-    ),
-    (
-        "{var_name} in {unit} wird für {ea} und {eb} als Zufallsgröße"
-        " $ {sym} $ modelliert. "
-        "Für {ea}: $ E({sym}_A) = {ma} $, $ \\sigma({sym}_A) = {sa} $. "
-        "Für {eb}: $ E({sym}_B) = {mb} $, $ \\sigma({sym}_B) = {sb} $."
-    ),
-    (
-        "Für den Vergleich von {ea} und {eb} liegen folgende Kennzahlen der"
-        " Zufallsgröße $ {sym} $ ({var_name}, in {unit}) vor: "
-        "$ E({sym}_A) = {ma} $, $ \\sigma({sym}_A) = {sa} $, "
-        "$ E({sym}_B) = {mb} $, $ \\sigma({sym}_B) = {sb} $."
-    ),
+_INTRO_TPL = (
+    "Die Zufallsgröße $ {sym} $ beschreibt {var_text}. "
+    "Für {ea} gilt $ E({sym}_{ia}) = {ma} $ und $ \\sigma({sym}_{ia}) = {sa} $, "
+    "für {eb} gilt $ E({sym}_{ib}) = {mb} $ und $ \\sigma({sym}_{ib}) = {sb} $."
 )
+
+
+def _index(entity: str) -> str:
+    """Index der Zufallsgröße aus dem Namen: „Anlage A“ → A, „Filiale Nord“ → N."""
+    return entity.split()[-1][0]
 
 
 # ── Szenario-Datenklasse ─────────────────────────────────────────────────
 
 @dataclass(frozen=True)
 class VarScenario:
-    var_symbol: str          # LaTeX-Buchstabe, z.B. „E"
-    var_name: str            # z.B. „Stromertrag pro Tag"
-    unit: str                # z.B. „kWh"
+    var_symbol: str          # LaTeX-Buchstabe, z. B. „S"
+    var_text: str            # mit Artikel und Einheit, z. B. „den Stromertrag pro Tag in kWh"
     entity_a: str            # z.B. „Anlage A"
     entity_b: str            # z.B. „Anlage B"
     mu_center: float         # typischer Mittelwert
@@ -141,9 +115,8 @@ SCENARIOS: list[VarScenario] = [
 
     # 1) Solaranlagen
     VarScenario(
-        var_symbol="E",
-        var_name="Stromertrag pro Tag",
-        unit="kWh",
+        var_symbol="S",
+        var_text="den Stromertrag pro Tag in kWh",
         entity_a="Anlage A",
         entity_b="Anlage B",
         mu_center=400.0, mu_step=20.0, sigma_base=30.0, decimals=0,
@@ -160,13 +133,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Anlagen haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag produzierte Anlage A {x} kWh."
-            " Handelt es sich um eine ungewöhnliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "Anlage A erzielte an einem Tag einen Ertrag von {x} kWh."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "An einem Tag produzierte Anlage B {x} kWh."
-            " Handelt es sich um eine ungewöhnliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "Anlage B erzielte an einem Tag einen Ertrag von {x} kWh."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -175,8 +148,7 @@ SCENARIOS: list[VarScenario] = [
     # 2) Investitionsfonds
     VarScenario(
         var_symbol="G",
-        var_name="tägliche Rendite",
-        unit="€",
+        var_text="die Rendite pro Tag in €",
         entity_a="Fonds X",
         entity_b="Fonds Y",
         mu_center=800.0, mu_step=50.0, sigma_base=100.0, decimals=0,
@@ -193,23 +165,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Fonds haben die gleiche Streuung.",
         q3_templates=(
             "Fonds X erzielte an einem Tag eine Rendite von {x} €."
-            " Handelt es sich um einen ungewöhnlichen Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Handelstag erwirtschaftete Fonds X {x} €."
-            " Wie ist dies im Kontext der Verteilung einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Fonds Y erzielte an einem Tag eine Rendite von {x} €."
-            " Handelt es sich um einen ungewöhnlichen Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Handelstag erwirtschaftete Fonds Y {x} €."
-            " Wie ist dies im Kontext der Verteilung einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 3) Produktionslinien
     VarScenario(
         var_symbol="P",
-        var_name="Tagesproduktion",
-        unit="Stück",
+        var_text="die Tagesproduktion in Stück",
         entity_a="Linie A",
         entity_b="Linie B",
         mu_center=2500.0, mu_step=100.0, sigma_base=200.0, decimals=0,
@@ -226,23 +197,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Linien haben die gleiche Standardabweichung.",
         q3_templates=(
             "Linie A fertigte an einem Tag {x} Stück."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Arbeitstag produzierte Linie A {x} Stück."
-            " Wie würdest du diesen Wert einordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Linie B fertigte an einem Tag {x} Stück."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Arbeitstag produzierte Linie B {x} Stück."
-            " Wie würdest du diesen Wert einordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 4) Paketdienstleister (q1_seeks_lower: kürzere Lieferzeit ist besser)
     VarScenario(
         var_symbol="L",
-        var_name="Lieferzeit",
-        unit="h",
+        var_text="die Lieferzeit in h",
         entity_a="Anbieter A",
         entity_b="Anbieter B",
         mu_center=48.0, mu_step=2.0, sigma_base=5.0, decimals=1,
@@ -259,23 +229,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Anbieter haben die gleiche Standardabweichung.",
         q3_templates=(
             "Eine Lieferung von Anbieter A traf nach {x} h ein."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Anbieter A hatte bei einer Lieferung eine Lieferzeit von {x} h."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Eine Lieferung von Anbieter B traf nach {x} h ein."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Anbieter B hatte bei einer Lieferung eine Lieferzeit von {x} h."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 5) Filialen – Tagesumsatz
     VarScenario(
         var_symbol="U",
-        var_name="Tagesumsatz",
-        unit="€",
+        var_text="den Tagesumsatz in €",
         entity_a="Filiale Nord",
         entity_b="Filiale Süd",
         mu_center=12000.0, mu_step=500.0, sigma_base=1200.0, decimals=0,
@@ -292,23 +261,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Filialen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Filiale Nord erzielte an einem Tag einen Umsatz von {x} €."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Verkaufstag erwirtschaftete Filiale Nord {x} €."
-            " Wie ist dieser Wert zu bewerten?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Filiale Süd erzielte an einem Tag einen Umsatz von {x} €."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Verkaufstag erwirtschaftete Filiale Süd {x} €."
-            " Wie ist dieser Wert zu bewerten?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 6) Museen / Ausstellungsorte – Besucherzahl
     VarScenario(
         var_symbol="B",
-        var_name="tägliche Besucherzahl",
-        unit="Personen",
+        var_text="die Anzahl der Besucher pro Tag",
         entity_a="Standort A",
         entity_b="Standort B",
         mu_center=500.0, mu_step=25.0, sigma_base=60.0, decimals=0,
@@ -325,13 +293,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Standorte haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag besuchten {x} Personen Standort A."
-            " Ist das ein ungewöhnlicher Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "Standort A zählte an einem Tag {x} Besucher."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "An einem Tag besuchten {x} Personen Standort B."
-            " Ist das ein ungewöhnlicher Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "Standort B zählte an einem Tag {x} Besucher."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -340,8 +308,7 @@ SCENARIOS: list[VarScenario] = [
     # 7) Prüfungsgruppen – Punktzahl
     VarScenario(
         var_symbol="N",
-        var_name="Prüfungspunktzahl",
-        unit="Punkte",
+        var_text="die erreichte Punktzahl in einer Prüfung",
         entity_a="Gruppe A",
         entity_b="Gruppe B",
         mu_center=65.0, mu_step=3.0, sigma_base=8.0, decimals=0,
@@ -358,23 +325,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Gruppen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Eine Schülerin aus Gruppe A erzielte {x} Punkte."
-            " Ist das ein ungewöhnliches Ergebnis?",
+            " Wie ist dieser Wert einzuordnen?",
             "Ein Schüler aus Gruppe A erreichte {x} Punkte."
-            " Wie ist dieses Ergebnis einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Eine Schülerin aus Gruppe B erzielte {x} Punkte."
-            " Ist das ein ungewöhnliches Ergebnis?",
+            " Wie ist dieser Wert einzuordnen?",
             "Ein Schüler aus Gruppe B erreichte {x} Punkte."
-            " Wie ist dieses Ergebnis einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 8) Industriemaschinen – Vorgangsdauer (seeks_lower: kürzere Dauer besser)
     VarScenario(
         var_symbol="D",
-        var_name="Vorgangsdauer",
-        unit="s",
+        var_text="die Dauer eines Arbeitsvorgangs in s",
         entity_a="Maschine A",
         entity_b="Maschine B",
         mu_center=30.0, mu_step=1.0, sigma_base=2.5, decimals=1,
@@ -391,23 +357,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Maschinen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Ein Vorgang an Maschine A dauerte {x} s."
-            " Handelt es sich um eine deutliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Maschine A benötigte für einen Vorgang {x} s."
-            " Ist das ein ungewöhnlicher Wert?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Ein Vorgang an Maschine B dauerte {x} s."
-            " Handelt es sich um eine deutliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Maschine B benötigte für einen Vorgang {x} s."
-            " Ist das ein ungewöhnlicher Wert?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 9) Online-Shops – Tagesbestellungen
     VarScenario(
         var_symbol="K",
-        var_name="Anzahl der Tagesbestellungen",
-        unit="Bestellungen",
+        var_text="die Anzahl der Bestellungen pro Tag",
         entity_a="Shop A",
         entity_b="Shop B",
         mu_center=850.0, mu_step=40.0, sigma_base=100.0, decimals=0,
@@ -424,23 +389,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Shops haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag gingen bei Shop A {x} Bestellungen ein."
-            " Ist das eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Shop A verzeichnete an einem Tag {x} Bestellungen."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "An einem Tag gingen bei Shop B {x} Bestellungen ein."
-            " Ist das eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Shop B verzeichnete an einem Tag {x} Bestellungen."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 10) Landwirtschaftliche Betriebe – Tagesertrag
     VarScenario(
         var_symbol="M",
-        var_name="tägliche Ernte",
-        unit="kg",
+        var_text="die Erntemenge pro Tag in kg",
         entity_a="Betrieb A",
         entity_b="Betrieb B",
         mu_center=1200.0, mu_step=50.0, sigma_base=150.0, decimals=0,
@@ -457,23 +421,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Betriebe haben die gleiche Standardabweichung.",
         q3_templates=(
             "Betrieb A erntete an einem Tag {x} kg."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Erntetag brachte Betrieb A {x} kg ein."
-            " Wie ist dieser Wert zu bewerten?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Betrieb B erntete an einem Tag {x} kg."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Erntetag brachte Betrieb B {x} kg ein."
-            " Wie ist dieser Wert zu bewerten?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 11) Wetterstationen – Tageshöchsttemperatur
     VarScenario(
         var_symbol="T",
-        var_name="Tageshöchsttemperatur",
-        unit="°C",
+        var_text="die Tageshöchsttemperatur in °C",
         entity_a="Station A",
         entity_b="Station B",
         mu_center=18.0, mu_step=0.5, sigma_base=2.5, decimals=1,
@@ -490,23 +453,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Stationen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Station A maß an einem Tag eine Höchsttemperatur von {x} °C."
-            " Handelt es sich um einen ungewöhnlichen Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Tag betrug die Höchsttemperatur an Station A {x} °C."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Station B maß an einem Tag eine Höchsttemperatur von {x} °C."
-            " Handelt es sich um einen ungewöhnlichen Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Tag betrug die Höchsttemperatur an Station B {x} °C."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 12) Kassenschalter – Wartezeit (seeks_lower: kürzere Wartezeit besser)
     VarScenario(
         var_symbol="W",
-        var_name="Wartezeit",
-        unit="min",
+        var_text="die Wartezeit in min",
         entity_a="Schalter A",
         entity_b="Schalter B",
         mu_center=8.0, mu_step=0.5, sigma_base=1.5, decimals=1,
@@ -523,23 +485,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Schalter haben die gleiche Standardabweichung.",
         q3_templates=(
             "Ein Kunde wartete an Schalter A genau {x} min."
-            " Handelt es sich um eine ungewöhnlich lange Wartezeit?",
+            " Wie ist dieser Wert einzuordnen?",
             "An Schalter A betrug die Wartezeit einmal {x} min."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Ein Kunde wartete an Schalter B genau {x} min."
-            " Handelt es sich um eine ungewöhnlich lange Wartezeit?",
+            " Wie ist dieser Wert einzuordnen?",
             "An Schalter B betrug die Wartezeit einmal {x} min."
-            " Wie ist dies einzuordnen?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 13) Stromverbrauch – Maschinen
     VarScenario(
-        var_symbol="S",
-        var_name="täglicher Stromverbrauch",
-        unit="kWh",
+        var_symbol="V",
+        var_text="den Stromverbrauch pro Tag in kWh",
         entity_a="Maschine X",
         entity_b="Maschine Y",
         mu_center=36.0, mu_step=2.0, sigma_base=4.0, decimals=1,
@@ -556,13 +517,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Maschinen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Maschine X verbrauchte an einem Tag {x} kWh."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Tag lag der Stromverbrauch von Maschine X bei {x} kWh."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Maschine Y verbrauchte an einem Tag {x} kWh."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Tag lag der Stromverbrauch von Maschine Y bei {x} kWh."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -571,8 +532,7 @@ SCENARIOS: list[VarScenario] = [
     # 14) Wöchentliche Verkäufe – Produkte
     VarScenario(
         var_symbol="V",
-        var_name="wöchentliche Verkaufszahl",
-        unit="Einheiten",
+        var_text="die Anzahl der verkauften Einheiten pro Woche",
         entity_a="Produkt A",
         entity_b="Produkt B",
         mu_center=850.0, mu_step=30.0, sigma_base=120.0, decimals=0,
@@ -589,13 +549,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Produkte haben die gleiche Standardabweichung.",
         q3_templates=(
             "In einer Woche wurden von Produkt A {x} Einheiten verkauft."
-            " Ist das eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Produkt A erzielte in einer Woche {x} Verkäufe."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "In einer Woche wurden von Produkt B {x} Einheiten verkauft."
-            " Ist das eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Produkt B erzielte in einer Woche {x} Verkäufe."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -604,8 +564,7 @@ SCENARIOS: list[VarScenario] = [
     # 15) Fahrdienst – Tageskilometer
     VarScenario(
         var_symbol="F",
-        var_name="täglich zurückgelegte Strecke",
-        unit="km",
+        var_text="die pro Tag zurückgelegte Strecke in km",
         entity_a="Fahrer A",
         entity_b="Fahrer B",
         mu_center=280.0, mu_step=10.0, sigma_base=35.0, decimals=0,
@@ -622,23 +581,22 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Fahrer haben die gleiche Standardabweichung.",
         q3_templates=(
             "Fahrer A legte an einem Tag {x} km zurück."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Arbeitstag fuhr Fahrer A {x} km."
-            " Wie ist dieser Wert zu bewerten?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Fahrer B legte an einem Tag {x} km zurück."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Arbeitstag fuhr Fahrer B {x} km."
-            " Wie ist dieser Wert zu bewerten?",
+            " Wie ist dieser Wert einzuordnen?",
         ),
     ),
 
     # 16) Klinik – Behandlungsdauer (seeks_lower: kürzere Dauer besser)
     VarScenario(
         var_symbol="H",
-        var_name="Behandlungsdauer",
-        unit="min",
+        var_text="die Dauer einer Behandlung in min",
         entity_a="Abteilung A",
         entity_b="Abteilung B",
         mu_center=45.0, mu_step=2.0, sigma_base=8.0, decimals=0,
@@ -655,13 +613,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Abteilungen haben die gleiche Standardabweichung.",
         q3_templates=(
             "Eine Behandlung in Abteilung A dauerte {x} min."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "In Abteilung A betrug die Behandlungsdauer einmal {x} min."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Eine Behandlung in Abteilung B dauerte {x} min."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "In Abteilung B betrug die Behandlungsdauer einmal {x} min."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -669,9 +627,8 @@ SCENARIOS: list[VarScenario] = [
 
     # 17) Mitarbeiter – bearbeitete Aufträge pro Tag
     VarScenario(
-        var_symbol="A",
-        var_name="Anzahl bearbeiteter Aufträge pro Tag",
-        unit="Aufträge",
+        var_symbol="J",
+        var_text="die Anzahl der bearbeiteten Aufträge pro Tag",
         entity_a="Mitarbeiter A",
         entity_b="Mitarbeiter B",
         mu_center=22.0, mu_step=1.0, sigma_base=3.0, decimals=0,
@@ -688,13 +645,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Mitarbeiter haben die gleiche Standardabweichung.",
         q3_templates=(
             "Mitarbeiter A bearbeitete an einem Tag {x} Aufträge."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Arbeitstag erledigte Mitarbeiter A {x} Aufträge."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Mitarbeiter B bearbeitete an einem Tag {x} Aufträge."
-            " Ist das eine deutliche Abweichung vom Erwartungswert?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Arbeitstag erledigte Mitarbeiter B {x} Aufträge."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -703,8 +660,7 @@ SCENARIOS: list[VarScenario] = [
     # 18) Sportzentrum – Trainingseinheiten pro Tag
     VarScenario(
         var_symbol="R",
-        var_name="Anzahl der Trainingseinheiten pro Tag",
-        unit="Einheiten",
+        var_text="die Anzahl der Trainingseinheiten pro Tag",
         entity_a="Zentrum A",
         entity_b="Zentrum B",
         mu_center=38.0, mu_step=2.0, sigma_base=5.0, decimals=0,
@@ -721,13 +677,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Zentren haben die gleiche Standardabweichung.",
         q3_templates=(
             "An einem Tag bot Zentrum A {x} Trainingseinheiten an."
-            " Ist das ein ungewöhnlicher Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "Zentrum A verzeichnete an einem Tag {x} Trainingseinheiten."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "An einem Tag bot Zentrum B {x} Trainingseinheiten an."
-            " Ist das ein ungewöhnlicher Wert?",
+            " Wie ist dieser Wert einzuordnen?",
             "Zentrum B verzeichnete an einem Tag {x} Trainingseinheiten."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -736,8 +692,7 @@ SCENARIOS: list[VarScenario] = [
     # 19) Logistik – täglicher Lagerbestand
     VarScenario(
         var_symbol="Z",
-        var_name="täglicher Lagerbestand",
-        unit="Einheiten",
+        var_text="den Lagerbestand am Ende eines Tages in Stück",
         entity_a="Lager Nord",
         entity_b="Lager Süd",
         mu_center=3500.0, mu_step=100.0, sigma_base=400.0, decimals=0,
@@ -754,13 +709,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Lager haben die gleiche Standardabweichung.",
         q3_templates=(
             "Lager Nord verzeichnete an einem Tag einen Bestand von {x} Einheiten."
-            " Ist das eine deutliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Tag lag der Bestand in Lager Nord bei {x} Einheiten."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Lager Süd verzeichnete an einem Tag einen Bestand von {x} Einheiten."
-            " Ist das eine deutliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "An einem Tag lag der Bestand in Lager Süd bei {x} Einheiten."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -769,8 +724,7 @@ SCENARIOS: list[VarScenario] = [
     # 20) Callcenter – Gesprächsdauer (seeks_lower: kürzere Dauer effizienter)
     VarScenario(
         var_symbol="C",
-        var_name="durchschnittliche Gesprächsdauer",
-        unit="min",
+        var_text="die Dauer eines Gesprächs in min",
         entity_a="Team A",
         entity_b="Team B",
         mu_center=6.5, mu_step=0.2, sigma_base=1.0, decimals=1,
@@ -787,13 +741,13 @@ SCENARIOS: list[VarScenario] = [
         q2_equal_text="Beide Teams haben die gleiche Standardabweichung.",
         q3_templates=(
             "Ein Gespräch in Team A dauerte {x} min."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Team A hatte ein Gespräch mit einer Dauer von {x} min."
             " Wie ist dieser Wert einzuordnen?",
         ),
         q4_templates=(
             "Ein Gespräch in Team B dauerte {x} min."
-            " Handelt es sich um eine ungewöhnliche Abweichung?",
+            " Wie ist dieser Wert einzuordnen?",
             "Team B hatte ein Gespräch mit einer Dauer von {x} min."
             " Wie ist dieser Wert einzuordnen?",
         ),
@@ -842,19 +796,18 @@ def _vergleich(rng: random.Random, sc: VarScenario) -> Task:
         sigma_b = sigma_a
 
     # ── Einleitung ─────────────────────────────────────────────
-    intro_tpl = rng.choice(_INTRO_TPLS)
-    einleitung_raw = intro_tpl.format(
+    einleitung = _INTRO_TPL.format(
         sym=sc.var_symbol,
-        var_name=sc.var_name,
-        unit=sc.unit,
+        var_text=sc.var_text,
         ea=sc.entity_a,
         eb=sc.entity_b,
+        ia=_index(sc.entity_a),
+        ib=_index(sc.entity_b),
         ma=_fmt(mu_a, dec),
         sa=_fmt(sigma_a, dec),
         mb=_fmt(mu_b, dec),
         sb=_fmt(sigma_b, dec),
     )
-    einleitung = einleitung_raw[0].upper() + einleitung_raw[1:]
 
     # ── Q1: Erwartungswert ─────────────────────────────────────
     q1_text = rng.choice(sc.q1_variants)
@@ -871,13 +824,11 @@ def _vergleich(rng: random.Random, sc: VarScenario) -> Task:
     cat_a = rng.choices([0, 1, 2], weights=[5, 4, 3])[0]
     x_a = _gen_cat_value(mu_a, sigma_a, cat_a, rng, dec)
     q3_text = rng.choice(sc.q3_templates).format(x=_fmt_plain(x_a, dec))
-    opt_set_3 = rng.choice(_Q34_OPTION_SETS)
 
     # ── Q4: Messwert für B einordnen ───────────────────────────
     cat_b = rng.choices([0, 1, 2], weights=[5, 4, 3])[0]
     x_b = _gen_cat_value(mu_b, sigma_b, cat_b, rng, dec)
     q4_text = rng.choice(sc.q4_templates).format(x=_fmt_plain(x_b, dec))
-    opt_set_4 = rng.choice(_Q34_OPTION_SETS)
 
     return Task(
         einleitung=einleitung,
@@ -885,8 +836,8 @@ def _vergleich(rng: random.Random, sc: VarScenario) -> Task:
         antworten=[
             mc(q1_opts, correct_index=q1_correct),
             mc(q2_opts, correct_index=q2_correct),
-            mc(list(opt_set_3), correct_index=cat_a),
-            mc(list(opt_set_4), correct_index=cat_b),
+            mc(list(_Q34_OPTIONEN), correct_index=cat_a),
+            mc(list(_Q34_OPTIONEN), correct_index=cat_b),
         ],
     )
 
@@ -919,9 +870,9 @@ _FAIR_SZENARIEN = [
         einheit_n="Spielen", spiel=True, preise=(50, 100, 150, 200), n_werte=(200, 300, 500),
     ),
     FairScenario(
-        einleitung=("Ein Glücksrad auf einem Schulfest kostet {preis} € pro Drehung. Die Zufallsgröße $ A $ beschreibt "
-                    "die Auszahlung pro Drehung in €. Es gilt $ E(A) = {ew} $."),
-        zahl_name="die Auszahlung", zahl_verb="beträgt", pro="pro Drehung", anbieter="die Stufe als Betreiber", anbieter_akk="die Stufe",
+        einleitung=("Die Abiturstufe betreibt auf dem Schulfest ein Glücksrad, eine Drehung kostet {preis} €. "
+                    "Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Drehung in €. Es gilt $ E(A) = {ew} $."),
+        zahl_name="die Auszahlung", zahl_verb="beträgt", pro="pro Drehung", anbieter="die Abiturstufe", anbieter_akk="die Abiturstufe",
         einheit_n="Drehungen", spiel=True, preise=(100, 150, 200, 300), n_werte=(150, 250, 400),
     ),
     FairScenario(
@@ -980,7 +931,7 @@ def _fair(rng: random.Random, sc: FairScenario) -> Task:
     n = rng.choice(sc.n_werte)
     gewinn = n * (preis - ew)
     q3 = (f"Bestimme den Gewinn, den {sc.anbieter} bei {n} {sc.einheit_n} im Mittel erzielt "
-          "(ein Verlust ist negativ einzugeben).")
+          "(einen Verlust gibst du als negative Zahl an).")
     return Task(
         einleitung=einleitung,
         fragen=[q1, q2, q3],

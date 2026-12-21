@@ -111,12 +111,12 @@ def _produktion(rng: random.Random, idx: int) -> Task:
     )
     einleitung = (
         f"Eine Manufaktur stellt {plural} her. In der Produktion hat {singular} mit der Wahrscheinlichkeit "
-        f"{_dez(p1)} {f1_text} ({f1}) und unabhängig davon mit der Wahrscheinlichkeit {_dez(p2)} "
-        f"{f2_text} ({f2}).<br>"
+        f"{_dez(p1)} {f1_text} ($ {f1} $) und unabhängig davon mit der Wahrscheinlichkeit {_dez(p2)} "
+        f"{f2_text} ($ {f2} $).<br>"
         f"Einwandfreie Stücke werden für {_euro(preis_a)} € verkauft, Stücke mit genau einem Fehler als "
         f"B-Ware für {_euro(preis_b)} €. Stücke mit beiden Fehlern sind unverkäuflich.{entsorg_txt} "
         f"Die variablen Stückkosten betragen {_euro(kosten)} €.<br>"
-        "Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück (Erlös minus variable Kosten "
+        "Die Zufallsgröße $ X $ beschreibt den Deckungsbeitrag pro Stück in € (Erlös minus variable Kosten "
         "und gegebenenfalls Entsorgungskosten)."
     )
     gruppen = [
@@ -138,6 +138,9 @@ def _gewinnspiel(rng: random.Random, idx: int) -> Task:
     einsatz = Fraction(rng.choice([1, 2, 2, 3, 5]))
     zwei = Fraction(rng.choice([4, 5, 6, 8, 10, 15, 20])) * einsatz
     eins = Fraction(rng.choice([5, 10, 15, 20]), 10) * einsatz
+    if (q1, q2) == (_q(30), _q(40)):
+        # Baum des Musterbeispiels (0,3/0,4) meiden, ohne zusätzlichen Zufallszug (Pool bleibt sonst gleich)
+        q2 = _q(25)
 
     baum = [
         _kante("G", q1, [_kante("G", q2), _kante("G" + _STRICH, 1 - q2)]),
@@ -145,11 +148,11 @@ def _gewinnspiel(rng: random.Random, idx: int) -> Task:
     ]
     einleitung = (
         f"Bei einem Spiel auf {_ORTE[idx % len(_ORTE)]} werden nacheinander zwei Glücksräder gedreht. "
-        f"Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit {_dez(q1)} auf einem Gewinnfeld (G), "
+        f"Beim ersten Rad landet der Zeiger mit der Wahrscheinlichkeit {_dez(q1)} auf einem Gewinnfeld ($ G $), "
         f"beim zweiten mit der Wahrscheinlichkeit {_dez(q2)}.<br>"
         f"Der Einsatz beträgt {_euro(einsatz)} €. Landet der Zeiger zweimal auf einem Gewinnfeld, werden "
         f"{_euro(zwei)} € ausgezahlt, bei genau einem Gewinnfeld {_euro(eins)} €, sonst nichts.<br>"
-        "Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person (Auszahlung minus Einsatz)."
+        "Die Zufallsgröße $ X $ beschreibt den Gewinn einer spielenden Person in € (Auszahlung minus Einsatz)."
     )
     gruppen = [
         ("zwei Gewinnfelder", zwei - einsatz, q1 * q2),
@@ -163,9 +166,9 @@ def _gewinnspiel(rng: random.Random, idx: int) -> Task:
 
 _HANDEL = [
     # (Einleitung, Art 1 (Text, Label), Art 2 (Text, Label), Gewinnbereich Art 1, Gewinnbereiche Art 2 je Kategorie)
-    ("Ein Elektronikfachmarkt verkauft Laptops mit Windows (W) oder macOS (M).",
+    ("Ein Elektronikfachmarkt verkauft Laptops mit Windows ($ W $) oder macOS ($ M $).",
      ("ein Windows-Laptop", "W"), ("ein macOS-Laptop", "M"), (150, 200), ((110, 140), (190, 230), (260, 320))),
-    ("Ein Fahrradladen verkauft Cityräder (C) und E-Bikes (B).",
+    ("Ein Fahrradladen verkauft Cityräder ($ C $) und E-Bikes ($ B $).",
      ("ein Cityrad", "C"), ("ein E-Bike", "B"), (90, 130), ((150, 200), (240, 300), (350, 450))),
 ]
 _KATEGORIEN = [("Einsteiger", "E"), ("Mittelklasse", "K"), ("Premium", "P")]
@@ -197,14 +200,14 @@ def _fachhandel(rng: random.Random, idx: int) -> Task:
         _kante(l1, p_art1, zweig(anteile1)),
         _kante(l2, 1 - p_art1, zweig(anteile2)),
     ]
-    kat_txt = ", ".join(f"{name} ({lab})" for name, lab in _KATEGORIEN)
+    kat_txt = ", ".join(f"{name} ($ {lab} $)" for name, lab in _KATEGORIEN)
     einleitung = (
         f"{intro} Außerdem wird die Gerätekategorie erfasst: {kat_txt}. "
         "Das Baumdiagramm zeigt die Anteile an den Verkäufen.<br>"
         f"Der Gewinn beträgt für {t1} unabhängig von der Kategorie {_euro(g_art1)} €. "
         f"Für {t2} beträgt er {_euro(g_art2[0])} € (Einsteiger), {_euro(g_art2[1])} € (Mittelklasse) "
         f"und {_euro(g_art2[2])} € (Premium).<br>"
-        "Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät."
+        "Die Zufallsgröße $ X $ beschreibt den Gewinn pro verkauftem Gerät in €."
     )
     art1, art2 = t1.removeprefix("ein "), t2.removeprefix("ein ")
     gruppen = [(art1, g_art1, p_art1)] + [
@@ -227,12 +230,12 @@ def _lernapp(rng: random.Random) -> Task:
     baum = [
         _kante("P", pro, [_kante("V", v_pro), _kante("U", 1 - v_pro)]),
         _kante("S", starter, [_kante("V", v_starter), _kante("U", 1 - v_starter)]),
-        _kante("k", keine),
+        _kante("K", keine),
     ]
     einleitung = (
-        "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version (P) oder die "
-        "Starter-Version (S) einer Lern-App nutzen oder keine Lern-App (k). Wer eine App nutzt, wurde gefragt, "
-        "ob er sie vor allem zur Vorbereitung auf Prüfungen (V) oder zur Unterhaltung (U) verwendet.<br>"
+        "In einer Befragung gaben Abiturientinnen und Abiturienten an, ob sie die Pro-Version ($ P $) oder die "
+        "Starter-Version ($ S $) einer Lern-App nutzen oder keine Lern-App ($ K $). Wer eine App nutzt, wurde gefragt, "
+        "ob er sie vor allem zur Vorbereitung auf Prüfungen ($ V $) oder zur Unterhaltung ($ U $) verwendet.<br>"
         f"In der Abiturprüfung erreichen Personen, die mit der Pro-Version gezielt lernen, im Mittel "
         f"{_dez(pkt_pro, 1)} Punkte, mit der Starter-Version {_dez(pkt_starter, 1)} Punkte. Wer die App "
         f"(egal welche Version) zur Unterhaltung nutzt, erreicht im Mittel {_dez(pkt_unterhaltung, 1)} Punkte, "
@@ -263,12 +266,12 @@ def _fitness(rng: random.Random) -> Task:
     ]
     probe_txt = "zahlen nichts" if probe_wert == 0 else f"zahlen {_euro(probe_wert)} €"
     einleitung = (
-        "Ein Fitnessstudio wertet die Verträge seiner Mitglieder aus: Komfort-Tarif (K), Basis-Tarif (B) oder "
-        "Probemonat (T). Mitglieder mit Komfort- oder Basis-Tarif können ein Kurspaket (Z) dazubuchen.<br>"
+        "Ein Fitnessstudio wertet die Verträge seiner Mitglieder aus: Komfort-Tarif ($ K $), Basis-Tarif ($ B $) oder "
+        "Probemonat ($ T $). Mitglieder mit Komfort- oder Basis-Tarif können ein Kurspaket ($ Z $) dazubuchen.<br>"
         f"Der Komfort-Tarif kostet {_euro(beitrag_k)} € im Monat, der Basis-Tarif {_euro(beitrag_b)} €. "
         f"Das Kurspaket kostet bei beiden Tarifen zusätzlich {_euro(kurs)} €. Mitglieder im Probemonat "
         f"{probe_txt}.<br>"
-        "Die Zufallsgröße $ X $ beschreibt die monatliche Zahlung eines zufällig ausgewählten Mitglieds."
+        "Die Zufallsgröße $ X $ beschreibt die monatliche Zahlung eines zufällig ausgewählten Mitglieds in €."
     )
     gruppen = [
         ("Komfort mit Kurspaket", beitrag_k + kurs, komfort * kurs_k),

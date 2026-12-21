@@ -33,6 +33,8 @@ $$
 \end{align*}
 $$
 
+Die Standardabweichung beträgt etwa 5,03&nbsp;€.
+
 **Hochrechnung:** Pro Bestellung sind im Mittel 9,10&nbsp;€ Gewinn zu erwarten, bei 2&nbsp;000 Bestellungen also
 
 $$

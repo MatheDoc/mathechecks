@@ -8,7 +8,8 @@ Gegeben ist der Graph einer linearen Funktion $f$. Bestimme die Funktionsgleichu
 {% include graph.html
    funktionen='[{"name":"f(x)", "term":"2*x+1"}]'
    punkte='[{"x":0,"y":1,"text":"(0 | 1)"},{"x":2,"y":5,"text":"(2 | 5)"}]'
-   xmin=-1 xmax=5 ymin=-1 ymax=7
+   steigungsdreiecke='[{"x":0,"y":1,"dx":2,"dy":4}]'
+   xmin=-1 xmax=5 ymin=-1 ymax=7 xdtick=1 ydtick=1
 %}
 
 - $y$-Achsenabschnitt ablesen
@@ -23,7 +24,7 @@ Gegeben ist der Graph einer linearen Funktion $f$. Bestimme die Funktionsgleichu
 
     $$m = \frac{\Delta y}{\Delta x} = \frac{5 - 1}{2 - 0} = \frac{4}{2} = 2$$
 
-    Alternativ: Vom Gitter ablesen — ein Kästchen nach rechts, zwei Kästchen nach oben.
+    Alternativ am Gitter: 1 Einheit nach rechts, 2 Einheiten nach oben.
 
 - Funktionsgleichung aufstellen
 

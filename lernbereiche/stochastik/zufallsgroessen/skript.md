@@ -160,7 +160,7 @@ Für den Gewinn beim Glücksrad der Abiturstufe gilt $E(X_A) = E(X_B) = -0{,}4$ 
 
 Was die Spielenden im Mittel verlieren, nimmt die Stufe im Mittel ein: $0{,}40$&nbsp;€ pro Spiel. Bei $500$ Spielen erwartet die Stufe also etwa $500 \cdot 0{,}40 = 200$&nbsp;€ Einnahmen. Ein Spiel heißt **fair**, wenn der Erwartungswert des Gewinns $0$ ist, die Auszahlung also im Mittel genau dem Einsatz entspricht. Das Glücksrad ist nicht fair, es begünstigt die Stufe. Ebenso beurteilt man wirtschaftliche Entscheidungen: Eine Maßnahme lohnt sich im Mittel, wenn der Erwartungswert des Gewinns (bzw. des Deckungsbeitrags) positiv ist.
 
-**Standardabweichung:** Eine präzise Interpretation der Standardabweichung ist an dieser Stelle nicht unmittelbar möglich. Vereinfacht gesagt, liegt ein Großteil der Werte in einem Intervall von etwa einer Standardabweichung um den Erwartungswert. Dieses Intervall umfasst also die „gewöhnlichen“ Werte der Zufallsgröße.
+**Standardabweichung:** Eine präzise Interpretation der Standardabweichung ist an dieser Stelle nicht unmittelbar möglich. Vereinfacht gesagt, liegt ein Großteil der Werte in einem Intervall von etwa einer Standardabweichung um den Erwartungswert. Dieses Intervall umfasst also die „gewöhnlichen“ Werte der Zufallsgröße. Liegt ein Wert zwischen einer und zwei Standardabweichungen vom Erwartungswert entfernt, ist das eine erhöhte, aber noch übliche Abweichung. Als ungewöhnlich gilt ein Wert erst, wenn sein Abstand zum Erwartungswert größer als zwei Standardabweichungen ist.
 
 Für Variante A gilt:
 
@@ -180,7 +180,7 @@ E(X_B) + \sigma(X_B) &\approx -0{,}4 + 3{,}93 = 3{,}53
 \end{align*}
 $$
 
-Bei A liegen die Gewinne $-2$&nbsp;€ und $0$&nbsp;€ im Intervall, der Gewinn von $3$&nbsp;€ liegt außerhalb. Bei B liegt der Jackpot mit $18$&nbsp;€ sehr weit außerhalb des Intervalls, er ist ein ausgesprochen ungewöhnlicher Wert.
+Bei A liegen die Gewinne $-2$&nbsp;€ und $0$&nbsp;€ im Intervall, der Gewinn von $3$&nbsp;€ liegt außerhalb. Sein Abstand zum Erwartungswert beträgt $3-(-0{,}4)=3{,}4$ und liegt zwischen $\sigma(X_A)\approx 1{,}91$ und $2\sigma(X_A)\approx 3{,}82$: eine erhöhte, aber noch übliche Abweichung. Bei B liegt der Jackpot mit $18$&nbsp;€ sehr weit außerhalb des Intervalls; sein Abstand $18{,}4$ ist mehr als viermal so groß wie $\sigma(X_B)$, er ist ein ausgesprochen ungewöhnlicher Wert.
 
 Welche Variante ist nun die „bessere“? Diese Frage lässt sich nicht pauschal beantworten. Die Erwartungswerte sind gleich, die Spielenden verlieren also im Mittel gleich viel. Die Standardabweichung zeigt aber, dass die Gewinne bei Variante B stärker schwanken als bei Variante A. Das kann je nach Blickwinkel unterschiedliche Bedeutung haben:
 

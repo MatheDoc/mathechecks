@@ -23,13 +23,13 @@ karten:
       - typ: aufdecken
         frage: '1. Unter der Diagonalen, Spalte für Spalte von links'
         knopf: 'Umformen'
-        text: '<p>Spalte $1$: In $II$ steht schon eine $0$, für $III$ hilft $III-I$. In Spalte $2$ ist unter der Diagonalen danach bereits alles $0$.</p>'
-        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, 0, 1, 0], [0, 0, 1, -1, 0, 1]], ops: ['', '', '$III-I$'], zeilen: [2] }
+        text: '<p>Spalte $1$: In $\mathrm{II}$ steht schon eine $0$, für $\mathrm{III}$ hilft $\mathrm{III}-\mathrm{I}$. In Spalte $2$ ist unter der Diagonalen danach bereits alles $0$.</p>'
+        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, 0, 1, 0], [0, 0, 1, -1, 0, 1]], ops: ['', '', '$\mathrm{III}-\mathrm{I}$'], zeilen: [2] }
       - typ: aufdecken
         frage: '2. Über der Diagonalen, jetzt von der letzten Spalte aus'
         knopf: 'Umformen'
-        text: '<p>Spalte $3$: $II-III$. Danach Spalte $2$: $I-2\cdot II$ mit der neuen Zeile $II$.</p>'
-        zeige: { werte: [[1, 0, 0, -1, -2, 2], [0, 1, 0, 1, 1, -1], [0, 0, 1, -1, 0, 1]], ops: ['$I-2\cdot II$', '$II-III$', ''], zeilen: [0, 1] }
+        text: '<p>Spalte $3$: $\mathrm{II}-\mathrm{III}$. Danach Spalte $2$: $\mathrm{I}-2\cdot \mathrm{II}$ mit der neuen Zeile $\mathrm{II}$.</p>'
+        zeige: { werte: [[1, 0, 0, -1, -2, 2], [0, 1, 0, 1, 1, -1], [0, 0, 1, -1, 0, 1]], ops: ['$\mathrm{I}-2\cdot \mathrm{II}$', '$\mathrm{II}-\mathrm{III}$', ''], zeilen: [0, 1] }
       - typ: auswahl
         frage: '3. wäre: jede Zeile durch ihren Diagonaleintrag teilen. Schau ins Bild: Warum entfällt das hier?'
         optionen:
@@ -58,36 +58,36 @@ karten:
       - typ: auswahl
         frage: '<strong>Unten, Spalte 1:</strong> Welche Umformungen erzeugen die Nullen unter der $1$?'
         optionen:
-          - '$II-I$ und $III-3\cdot I$'
-          - '$II-I$ und $III-3\cdot II$'
-          - '$I-II$ und $III-3\cdot I$'
+          - '$\mathrm{II}-\mathrm{I}$ und $\mathrm{III}-3\cdot \mathrm{I}$'
+          - '$\mathrm{II}-\mathrm{I}$ und $\mathrm{III}-3\cdot \mathrm{II}$'
+          - '$\mathrm{I}-\mathrm{II}$ und $\mathrm{III}-3\cdot \mathrm{I}$'
         korrekt: 0
-        hinweis: 'In Spalte $1$ wird nur mit Zeile $I$ gerechnet. Es soll $1-1=0$ und $3-3\cdot 1=0$ herauskommen.'
-        zeige: { werte: [[1, 5, 8, 1, 0, 0], [0, -1, -1, -1, 1, 0], [0, -5, -6, -3, 0, 1]], ops: ['', '$II-I$', '$III-3\cdot I$'], zeilen: [1, 2] }
+        hinweis: 'In Spalte $1$ wird nur mit Zeile $\mathrm{I}$ gerechnet. Es soll $1-1=0$ und $3-3\cdot 1=0$ herauskommen.'
+        zeige: { werte: [[1, 5, 8, 1, 0, 0], [0, -1, -1, -1, 1, 0], [0, -5, -6, -3, 0, 1]], ops: ['', '$\mathrm{II}-\mathrm{I}$', '$\mathrm{III}-3\cdot \mathrm{I}$'], zeilen: [1, 2] }
       - typ: aufdecken
         frage: '<strong>Unten, Spalte 2:</strong> Unter der $-1$ steht eine $-5$.'
         knopf: 'Umformen'
-        text: '<p>$III-5\cdot II$, denn $-5-5\cdot(-1)=0$. Gerechnet wird mit Zeile $II$, damit die $0$ in Spalte $1$ erhalten bleibt.</p>'
-        zeige: { werte: [[1, 5, 8, 1, 0, 0], [0, -1, -1, -1, 1, 0], [0, 0, -1, 2, -5, 1]], ops: ['', '', '$III-5\cdot II$'], zeilen: [2] }
+        text: '<p>$\mathrm{III}-5\cdot \mathrm{II}$, denn $-5-5\cdot(-1)=0$. Gerechnet wird mit Zeile $\mathrm{II}$, damit die $0$ in Spalte $1$ erhalten bleibt.</p>'
+        zeige: { werte: [[1, 5, 8, 1, 0, 0], [0, -1, -1, -1, 1, 0], [0, 0, -1, 2, -5, 1]], ops: ['', '', '$\mathrm{III}-5\cdot \mathrm{II}$'], zeilen: [2] }
       - typ: auswahl
         frage: '<strong>Oben, Spalte 3:</strong> Über der $-1$ unten rechts sollen Nullen entstehen. Welche Umformungen passen?'
         optionen:
-          - '$I+8\cdot III$ und $II-III$'
-          - '$I-8\cdot III$ und $II+III$'
-          - '$I+8\cdot II$ und $II-III$'
+          - '$\mathrm{I}+8\cdot \mathrm{III}$ und $\mathrm{II}-\mathrm{III}$'
+          - '$\mathrm{I}-8\cdot \mathrm{III}$ und $\mathrm{II}+\mathrm{III}$'
+          - '$\mathrm{I}+8\cdot \mathrm{II}$ und $\mathrm{II}-\mathrm{III}$'
         korrekt: 0
-        hinweis: 'Rechne mit Zeile $III$: $8+8\cdot(-1)=0$ und $-1-(-1)=0$.'
-        zeige: { werte: [[1, 5, 0, 17, -40, 8], [0, -1, 0, -3, 6, -1], [0, 0, -1, 2, -5, 1]], ops: ['$I+8\cdot III$', '$II-III$', ''], zeilen: [0, 1] }
+        hinweis: 'Rechne mit Zeile $\mathrm{III}$: $8+8\cdot(-1)=0$ und $-1-(-1)=0$.'
+        zeige: { werte: [[1, 5, 0, 17, -40, 8], [0, -1, 0, -3, 6, -1], [0, 0, -1, 2, -5, 1]], ops: ['$\mathrm{I}+8\cdot \mathrm{III}$', '$\mathrm{II}-\mathrm{III}$', ''], zeilen: [0, 1] }
       - typ: aufdecken
         frage: '<strong>Oben, Spalte 2</strong>'
         knopf: 'Umformen'
-        text: '<p>$I+5\cdot II$, denn $5+5\cdot(-1)=0$.</p>'
-        zeige: { werte: [[1, 0, 0, 2, -10, 3], [0, -1, 0, -3, 6, -1], [0, 0, -1, 2, -5, 1]], ops: ['$I+5\cdot II$', '', ''], zeilen: [0] }
+        text: '<p>$\mathrm{I}+5\cdot \mathrm{II}$, denn $5+5\cdot(-1)=0$.</p>'
+        zeige: { werte: [[1, 0, 0, 2, -10, 3], [0, -1, 0, -3, 6, -1], [0, 0, -1, 2, -5, 1]], ops: ['$\mathrm{I}+5\cdot \mathrm{II}$', '', ''], zeilen: [0] }
       - typ: aufdecken
         frage: '<strong>Teilen</strong>'
         knopf: 'Umformen'
-        text: '<p>$II$ und $III$ durch $-1$ teilen, also mit $-1$ multiplizieren:</p>$$A^{-1}=\begin{pmatrix}2&-10&3\\3&-6&1\\-2&5&-1\end{pmatrix}$$'
-        zeige: { werte: [[1, 0, 0, 2, -10, 3], [0, 1, 0, 3, -6, 1], [0, 0, 1, -2, 5, -1]], ops: ['', '$II\cdot(-1)$', '$III\cdot(-1)$'], zeilen: [1, 2] }
+        text: '<p>$\mathrm{II}$ und $\mathrm{III}$ durch $-1$ teilen, also mit $-1$ multiplizieren:</p>$$A^{-1}=\begin{pmatrix}2&-10&3\\3&-6&1\\-2&5&-1\end{pmatrix}$$'
+        zeige: { werte: [[1, 0, 0, 2, -10, 3], [0, 1, 0, 3, -6, 1], [0, 0, 1, -2, 5, -1]], ops: ['', '$(-1)\cdot \mathrm{II}$', '$(-1)\cdot \mathrm{III}$'], zeilen: [1, 2] }
 
   # ── Phase C: Mitmachen ─────────────────────────────────────
   - phase: mitmachen
@@ -106,21 +106,21 @@ karten:
       - typ: auswahl
         frage: '<strong>Unten, Spalte 1:</strong> Welche Umformungen passen?'
         optionen:
-          - '$II-I$ und $III-2\cdot I$'
-          - '$II-I$ und $III-2\cdot II$'
-          - '$II+I$ und $III+2\cdot I$'
+          - '$\mathrm{II}-\mathrm{I}$ und $\mathrm{III}-2\cdot \mathrm{I}$'
+          - '$\mathrm{II}-\mathrm{I}$ und $\mathrm{III}-2\cdot \mathrm{II}$'
+          - '$\mathrm{II}+\mathrm{I}$ und $\mathrm{III}+2\cdot \mathrm{I}$'
         korrekt: 0
-        hinweis: 'Rechne nur mit Zeile $I$: $1-1=0$ und $2-2\cdot 1=0$.'
-        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, -1, 1, 0], [0, 1, 2, -2, 0, 1]], ops: ['', '$II-I$', '$III-2\cdot I$'], zeilen: [1, 2] }
+        hinweis: 'Rechne nur mit Zeile $\mathrm{I}$: $1-1=0$ und $2-2\cdot 1=0$.'
+        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, -1, 1, 0], [0, 1, 2, -2, 0, 1]], ops: ['', '$\mathrm{II}-\mathrm{I}$', '$\mathrm{III}-2\cdot \mathrm{I}$'], zeilen: [1, 2] }
       - typ: eingabe
-        frage: '<strong>Unten, Spalte 2:</strong> $III-II$ ergibt links $(0\;\;0\;\;1)$. Was steht rechts vom Strich?'
+        frage: '<strong>Unten, Spalte 2:</strong> $\mathrm{III}-\mathrm{II}$ ergibt links $\begin{pmatrix}0&0&1\end{pmatrix}$. Was steht rechts vom Strich?'
         layout: zeile
         felder:
           - { label: '$\mid$', loesung: -1, aria: 'rechts 1' }
           - { loesung: -1, aria: 'rechts 2' }
           - { loesung: 1, aria: 'rechts 3' }
-        hinweis: 'Im Bild: rechts in $III$ steht $(-2\;\;0\;\;1)$, rechts in $II$ $(-1\;\;1\;\;0)$. Spaltenweise abziehen, z. B. $-2-(-1)$.'
-        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, -1, 1, 0], [0, 0, 1, -1, -1, 1]], ops: ['', '', '$III-II$'], zeilen: [2] }
+        hinweis: 'Im Bild: rechts in $\mathrm{III}$ steht $\begin{pmatrix}-2&0&1\end{pmatrix}$, rechts in $\mathrm{II}$ $\begin{pmatrix}-1&1&0\end{pmatrix}$. Spaltenweise abziehen, z. B. $-2-(-1)$.'
+        zeige: { werte: [[1, 2, 0, 1, 0, 0], [0, 1, 1, -1, 1, 0], [0, 0, 1, -1, -1, 1]], ops: ['', '', '$\mathrm{III}-\mathrm{II}$'], zeilen: [2] }
       - typ: eingabe
         frage: 'Erzeuge jetzt die Nullen über der Diagonalen. Wie lautet die erste Zeile von $A^{-1}$?'
         layout: zeile
@@ -128,6 +128,6 @@ karten:
           - { label: '$($', loesung: 1, aria: 'Eintrag 1' }
           - { loesung: -4, aria: 'Eintrag 2' }
           - { loesung: 2, einheit: '$)$', aria: 'Eintrag 3' }
-        hinweis: 'Erst Spalte $3$: $II-III$. Dann Spalte $2$: $I-2\cdot II$ mit der neuen Zeile $II$.'
-        zeige: { werte: [[1, 0, 0, 1, -4, 2], [0, 1, 0, 0, 2, -1], [0, 0, 1, -1, -1, 1]], ops: ['$I-2\cdot II$', '$II-III$', ''], zeilen: [0, 1] }
+        hinweis: 'Erst Spalte $3$: $\mathrm{II}-\mathrm{III}$. Dann Spalte $2$: $\mathrm{I}-2\cdot \mathrm{II}$ mit der neuen Zeile $\mathrm{II}$.'
+        zeige: { werte: [[1, 0, 0, 1, -4, 2], [0, 1, 0, 0, 2, -1], [0, 0, 1, -1, -1, 1]], ops: ['$\mathrm{I}-2\cdot \mathrm{II}$', '$\mathrm{II}-\mathrm{III}$', ''], zeilen: [0, 1] }
         danach: '<p>Die Diagonale besteht schon aus Einsen, Teilen entfällt:</p>$$A^{-1}=\begin{pmatrix}1&-4&2\\0&2&-1\\-1&-1&1\end{pmatrix}$$'

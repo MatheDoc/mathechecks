@@ -13,6 +13,7 @@ export function buildGraphFigure({
     punkte = null,
     flaechen = null,
     hilfslinien = null,
+    steigungsdreiecke = null,
     titel = "",
     xAchse = "",
     yAchse = "",
@@ -158,6 +159,34 @@ export function buildGraphFigure({
                     text: h.yLabel, showarrow: false, font: { color: themeTextColor() },
                 });
             }
+        });
+    }
+
+    // Steigungsdreiecke: von (x, y) waagerecht um dx, dann senkrecht um dy;
+    // Beschriftung „Δx = …“ an der waagerechten, „Δy = …“ an der senkrechten Kathete.
+    if (Array.isArray(steigungsdreiecke)) {
+        const zahl = (v) => String(Math.round(v * 100) / 100).replace(".", ",").replace("-", "−");
+        steigungsdreiecke.forEach((d) => {
+            const x0 = Number(d.x), y0 = Number(d.y), dx = Number(d.dx), dy = Number(d.dy);
+            if (![x0, y0, dx, dy].every(Number.isFinite)) return;
+            const x1 = x0 + dx, y1 = y0 + dy;
+            const lineStyle = { color: d.farbe || themeTextColor(), width: 1.5 };
+            helperShapes.push(
+                { type: "line", x0, x1, y0, y1: y0, line: lineStyle },
+                { type: "line", x0: x1, x1, y0, y1, line: lineStyle }
+            );
+            const font = { color: d.farbe || themeTextColor() };
+            // Δx unterhalb der Kathete, wenn das Dreieck nach oben geht, sonst darüber
+            helperAnnotations.push({
+                x: (x0 + x1) / 2, y: y0, xref: "x", yref: "y",
+                yanchor: dy >= 0 ? "top" : "bottom", yshift: dy >= 0 ? -2 : 2,
+                text: d.dxLabel ?? `Δx = ${zahl(dx)}`, showarrow: false, font,
+            });
+            helperAnnotations.push({
+                x: x1, y: (y0 + y1) / 2, xref: "x", yref: "y",
+                xanchor: "left", xshift: 4,
+                text: d.dyLabel ?? `Δy = ${zahl(dy)}`, showarrow: false, font,
+            });
         });
     }
 

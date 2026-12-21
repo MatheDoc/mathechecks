@@ -128,8 +128,11 @@ class LinearErkennenGenerator(TaskGenerator):
                 xs, ys = _tabelle(rng, art)
                 assert ist_linear(xs, ys) == (art in _LINEAR)
                 bloecke.append({
-                    "kopf": ["$ x $"] + [_zahl(x) for x in xs],
-                    "zeilen": [[f"$ {name}(x) $"] + [_zahl(y) for y in ys]],
+                    # x-Zeile als Datenzeile, nicht als (fette) Kopfzeile: wie die Wertetabellen in Skript und Beispiel
+                    "zeilen": [
+                        ["$ x $"] + [_zahl(x) for x in xs],
+                        [f"$ {name}(x) $"] + [_zahl(y) for y in ys],
+                    ],
                 })
                 tab_antworten.append(mc(_OPTIONEN, 0 if art in _LINEAR else 1))
 

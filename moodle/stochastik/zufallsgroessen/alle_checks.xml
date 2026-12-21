@@ -1302,7 +1302,7 @@
       <text>stochastik__zufallsgroessen__03-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Der Gewinn \(X\) der Spielenden hat \(E(X)=-0{,}2\) (in €). Was nimmt der Betreiber bei 100 Spielen im Mittel ein?</p>]]></text>
+      <text><![CDATA[<p>Der Gewinn \(X\) der Spielenden hat \(E(X)=-0{,}2\) (in €). Welchen Gewinn erzielt der Betreiber bei 100 Spielen im Mittel?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1355,7 +1355,7 @@
       <text>stochastik__zufallsgroessen__03-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat \(E(X)=1{,}5\) und \(\sigma(X)=0{,}5\). Welches Intervall ergibt die Faustregel \(E(X)\pm\sigma(X)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Zufallsgröße \(X\) hat \(E(X)=10\) und \(\sigma(X)=3\). Welches Intervall ergibt die Faustregel \(E(X)\pm\sigma(X)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1379,25 +1379,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\([1;2]\)</p>]]></text>
+      <text><![CDATA[<p>\([7;13]\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([1;1{,}5]\)</p>]]></text>
+      <text><![CDATA[<p>\([7;10]\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur untere Intervallhälfte angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([1{,}5;2]\)</p>]]></text>
+      <text><![CDATA[<p>\([10;13]\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur obere Intervallhälfte angegeben</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\([-1;2]\)</p>]]></text>
+      <text><![CDATA[<p>\([-7;13]\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erwartungswert und Standardabweichung vertauscht</p>]]></text>
       </feedback>
@@ -1461,7 +1461,7 @@
       <text>stochastik__zufallsgroessen__03-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(E(X)=1{,}5\), \(\sigma(X)=0{,}5\). Wo liegt der Wert 3 relativ zur Ein-Sigma-Umgebung?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(E(X)=4\), \(\sigma(X)=1{,}5\). Wo liegt der Wert 6 relativ zur Ein-Sigma-Umgebung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1514,7 +1514,7 @@
       <text>stochastik__zufallsgroessen__03-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(E(X)=2{,}5\), \(\sigma(X)=2\). Wo liegt der Wert 2 relativ zur Ein-Sigma-Umgebung?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(E(X)=6\), \(\sigma(X)=4\). Wo liegt der Wert 4 relativ zur Ein-Sigma-Umgebung?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

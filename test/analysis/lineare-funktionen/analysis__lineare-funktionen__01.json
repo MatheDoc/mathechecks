@@ -49,7 +49,7 @@
         },
         {
             "frage": "Zu \\(x=0;\\,1;\\,2;\\,4\\) gehören die Werte \\(3;\\,5;\\,7;\\,9\\). Ist der Zusammenhang linear?",
-            "antworten": ["Nein, der letzte Schritt in \\(x\\) ist doppelt so groß.", "Ja, die Werte wachsen jeweils um \\(2\\).", "Ja, weil alle Werte ungerade sind.", "Nein, weil der Startwert nicht \\(0\\) ist."],
+            "antworten": ["Nein, der letzte Schritt in \\(x\\) ist doppelt so groß, die Änderung aber nicht.", "Ja, die Werte wachsen jeweils um \\(2\\).", "Ja, weil alle Werte ungerade sind.", "Nein, weil der Startwert nicht \\(0\\) ist."],
             "fehler": ["Ungleiche Schritte in \\(x\\) übersehen", "Zahleneigenschaft statt Änderung betrachtet", "Richtige Entscheidung mit falscher Begründung"]
         },
         {
@@ -87,7 +87,7 @@
         },
         {
             "frage": "Ein Vorrat wächst pro Tag um \\(10\\,\\%\\) des jeweiligen Bestands. Warum ist das nicht linear?",
-            "antworten": ["Der tägliche Zuwachs wird immer größer.", "Weil Prozentangaben nie zu Funktionen gehören.", "Weil der Vorrat wächst statt abnimmt.", "Weil der Zuwachs jeden Tag gleich groß ist."],
+            "antworten": ["Weil der tägliche Zuwachs immer größer wird.", "Weil Prozentangaben nie linear sind.", "Weil der Vorrat wächst statt abnimmt.", "Weil der Zuwachs jeden Tag gleich groß ist."],
             "fehler": ["Prozentangaben pauschal ausgeschlossen", "Richtung der Änderung statt ihrer Gleichmäßigkeit betrachtet", "Prozentualen mit absolutem Zuwachs verwechselt"]
         }
     ]

@@ -2,7 +2,7 @@ import { buildAbBaum, buildBaum, parseBaumKurzform } from "../visuals/baumdiagra
 import { buildBaumdiagrammBinomialFigure } from "../visuals/baumdiagramm-binomial.js?v=20261208-baum";
 import { buildHistogrammEinzelnFigure, buildHistogrammKumuliertFigure, binomialIntervalProbability } from "../visuals/histogramm.js";
 import { buildHistogrammAllgemeinFigure } from "../visuals/histogramm-allgemein.js?v=20261208-baum";
-import { buildGraphFigure } from "../visuals/graph.js?v=20261025-graph-dtick";
+import { buildGraphFigure } from "../visuals/graph.js?v=20261221-steigungsdreieck";
 import { buildHMethodeAbleitungFigure } from "../visuals/h-methode-ableitung.js";
 import { buildPunktwolkeRegressionFigure, createPunktwolkeRegressionScenario } from "../visuals/punktwolke-regression.js";
 import { buildRegressionMinimierungFigure, leastSquaresFit, sumSquaredErrors, REGRESSION_MINIMIERUNG_PUNKTE } from "../visuals/regression-minimierung.js";
@@ -1825,12 +1825,14 @@ export function initSkriptVisuals(root) {
         const punkte = div.dataset.punkte ? JSON.parse(div.dataset.punkte) : null;
         const flaechen = div.dataset.flaechen ? JSON.parse(div.dataset.flaechen) : null;
         const hilfslinien = div.dataset.hilfslinien ? JSON.parse(div.dataset.hilfslinien) : null;
+        const steigungsdreiecke = div.dataset.steigungsdreiecke ? JSON.parse(div.dataset.steigungsdreiecke) : null;
 
         const figure = buildGraphFigure({
             funktionen,
             punkte,
             flaechen,
             hilfslinien,
+            steigungsdreiecke,
             titel: div.dataset.titel || "",
             xAchse: div.dataset.xachse || "",
             yAchse: div.dataset.yachse || "",

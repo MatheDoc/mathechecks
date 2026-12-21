@@ -809,7 +809,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(1\)</p>]]></text>
+      <text><![CDATA[<p>\(-4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Falschen Eintrag verwendet</p>]]></text>
       </feedback>
@@ -1678,7 +1678,7 @@
       <text>lineare-algebra__matrizenrechnung__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Für \(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\) und \(B=\begin{pmatrix}1&-1\\t&2\end{pmatrix}\): Für welches \(t\) ist \(B\) die Inverse von \(A\)?</p>]]></text>
+      <text><![CDATA[<p>Für \(A=\begin{pmatrix}2&1\\1&1\end{pmatrix}\) und \(B=\begin{pmatrix}1&t-1\\-1&2-t\end{pmatrix}\): Für welches \(t\) ist \(B\) die Inverse von \(A\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1702,27 +1702,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(t=-1\)</p>]]></text>
+      <text><![CDATA[<p>\(t=0\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
+      <text><![CDATA[<p>für jedes \(t\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Nur die Diagonale von \(A\cdot B=\begin{pmatrix}1&t\\0&1\end{pmatrix}\) mit \(E_2\) verglichen</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
       <text><![CDATA[<p>\(t=1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichenfehler</p>]]></text>
+        <text><![CDATA[<p>\(B\) selbst statt \(A\cdot B\) mit \(E_2\) verglichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=-2\)</p>]]></text>
+      <text><![CDATA[<p>\(t=2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Eintrag \((AB)_{11}\) mit \(0\) statt \(1\) verglichen</p>]]></text>
-      </feedback>
-    </answer>
-    <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(t=0\)</p>]]></text>
-      <feedback format="html">
-        <text><![CDATA[<p>Nur die Diagonale von \(B\) betrachtet</p>]]></text>
+        <text><![CDATA[<p>Eintrag \(t-1\) mit \(1\) statt \(0\) gleichgesetzt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1731,7 +1731,7 @@
       <text>lineare-algebra__matrizenrechnung__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gauß-Jordan-Ansatz \((A\mid E_2)\) mit \(A=\begin{pmatrix}1&2\\2&3\end{pmatrix}\): Welcher linke Teil der zweiten Zeile entsteht aus \(Z_2\leftarrow Z_2-2Z_1\)?</p>]]></text>
+      <text><![CDATA[<p>Gauß-Jordan-Ansatz \((A\mid E_2)\) mit \(A=\begin{pmatrix}1&2\\2&3\end{pmatrix}\): Welcher linke Teil der zweiten Zeile entsteht aus \(\mathrm{II}-2\cdot\mathrm{I}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1755,27 +1755,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\((0\;-1)\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}0&-1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((0\;1)\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}0&1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Subtraktionsvorzeichen beim zweiten Eintrag verloren</p>]]></text>
+        <text><![CDATA[<p>Beim zweiten Eintrag \(4-3\) statt \(3-4\) gerechnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((1\;1)\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}1&1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Zeile nur einmal subtrahiert</p>]]></text>
+        <text><![CDATA[<p>\(\mathrm{I}\) nur einfach statt doppelt abgezogen: \(\mathrm{II}-\mathrm{I}\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\((2\;-1)\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}2&-1\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ersten Eintrag nicht eliminiert</p>]]></text>
+        <text><![CDATA[<p>Ersten Eintrag nicht umgeformt, nur den zweiten</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1784,7 +1784,7 @@
       <text>lineare-algebra__matrizenrechnung__04-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Verfahren mit \((A\mid E_2)\) beginnt die zweite Zeile links mit \((0\;-1)\). Welche Umformung macht daraus \((0\;1)\)?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Verfahren mit \((A\mid E_2)\) beginnt die zweite Zeile links mit \(\begin{pmatrix}0&-1\end{pmatrix}\). Welche Umformung macht daraus \(\begin{pmatrix}0&1\end{pmatrix}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1808,27 +1808,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(Z_2\leftarrow -Z_2\)</p>]]></text>
+      <text><![CDATA[<p>\((-1)\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_2\leftarrow Z_2+Z_1\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{II}+\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Addition erzeugt die 1 nicht gezielt</p>]]></text>
+        <text><![CDATA[<p>Addieren von \(\mathrm{I}\) zerstört die Null vorne</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_1\leftrightarrow Z_2\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}\leftrightarrow\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Zeilentausch ändert das Vorzeichen nicht</p>]]></text>
+        <text><![CDATA[<p>Zeilentausch ändert kein Vorzeichen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_2\leftarrow 2Z_2\)</p>]]></text>
+      <text><![CDATA[<p>\(2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Skalierung mit falschem Faktor</p>]]></text>
+        <text><![CDATA[<p>Mit \(2\) statt mit \(-1\) multipliziert, ergibt \(\begin{pmatrix}0&-2\end{pmatrix}\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1861,27 +1861,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(Z_1\leftarrow Z_1-2Z_2\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_1\leftarrow Z_1+2Z_2\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}+2\cdot\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen bei der Elimination vertauscht</p>]]></text>
+        <text><![CDATA[<p>Addiert statt abgezogen: oben rechts entsteht \(4\) statt \(0\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_2\leftarrow Z_2-2Z_1\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{II}-2\cdot\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Zielzeile verändert</p>]]></text>
+        <text><![CDATA[<p>Falsche Zeile verändert: die Null unten links geht verloren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_1\leftarrow 2Z_1-Z_2\)</p>]]></text>
+      <text><![CDATA[<p>\(2\cdot\mathrm{I}-\mathrm{II}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Linearkombination gewählt</p>]]></text>
+        <text><![CDATA[<p>Faktor an die falsche Zeile gesetzt: oben rechts entsteht \(3\)</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1967,7 +1967,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(AB=E_2\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot B=E_2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1979,7 +1979,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(AB=O\)</p>]]></text>
+      <text><![CDATA[<p>\(A\cdot B=O\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Einheitsmatrix mit Nullmatrix verwechselt</p>]]></text>
       </feedback>
@@ -2049,7 +2049,7 @@
       <text>lineare-algebra__matrizenrechnung__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei der Reduktion von \((A\mid E_2)\) entsteht links eine Nullzeile. Welche Folgerung ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Beim Umformen von \((A\mid E_2)\) entsteht links eine Nullzeile. Welche Folgerung ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2319,7 +2319,7 @@
       <text>lineare-algebra__matrizenrechnung__05-04</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) lauten die ersten Einträge der Zeilen \(Z_1,Z_2,Z_3\) links \(1,1,3\). Welche Umformung eliminiert den ersten Eintrag in \(Z_3\)?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) lauten die ersten Einträge der Zeilen \(\mathrm{I},\mathrm{II},\mathrm{III}\) links \(1,1,3\). Welche Umformung macht den ersten Eintrag in \(\mathrm{III}\) zu null?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2343,27 +2343,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(Z_3\leftarrow Z_3-3Z_1\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{III}-3\cdot\mathrm{I}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_3\leftarrow Z_3-Z_1\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{III}-\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsches Vielfaches von \(Z_1\) verwendet</p>]]></text>
+        <text><![CDATA[<p>\(\mathrm{I}\) nur einfach abgezogen, vorne entsteht keine Null</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_1\leftarrow Z_1-3Z_3\)</p>]]></text>
+      <text><![CDATA[<p>\(\mathrm{I}-3\cdot\mathrm{III}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Falsche Zielzeile verändert</p>]]></text>
+        <text><![CDATA[<p>Falsche Zeile verändert: \(\mathrm{I}\) statt \(\mathrm{III}\)</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(Z_3\leftarrow 3Z_3-Z_1\)</p>]]></text>
+      <text><![CDATA[<p>\(3\cdot\mathrm{III}-\mathrm{I}\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Linearkombination eliminiert den Eintrag nicht</p>]]></text>
+        <text><![CDATA[<p>Faktor an die falsche Zeile gesetzt, vorne entsteht keine Null</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2402,7 +2402,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\begin{pmatrix}*&0&0\\*&*&0\\*&*&*\end{pmatrix}\)</p>]]></text>
+      <text><![CDATA[<p>\(\begin{pmatrix}*&0&0\\ *&*&0\\ *&*&*\end{pmatrix}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Obere statt untere Einträge eliminiert</p>]]></text>
       </feedback>
@@ -2425,7 +2425,7 @@
       <text>lineare-algebra__matrizenrechnung__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) ist der dritte Diagonaleintrag links \(-1\). Welcher Mikroschritt normiert ihn?</p>]]></text>
+      <text><![CDATA[<p>Beim Gauß-Jordan-Ansatz \((A\mid E_3)\) ist der dritte Diagonaleintrag links \(-1\). Welche Umformung macht ihn zu \(1\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2531,7 +2531,7 @@
       <text>lineare-algebra__matrizenrechnung__05-08</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei der Kontrolle \(AB=E_3\): Welchen Wert muss der Eintrag \((AB)_{23}\) haben?</p>]]></text>
+      <text><![CDATA[<p>Bei der Kontrolle \(A\cdot B=E_3\): Welchen Wert muss der Eintrag \((A\cdot B)_{23}\) haben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2563,7 +2563,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(1\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nebendiagonale mit Hauptdiagonale verwechselt</p>]]></text>
+        <text><![CDATA[<p>Eintrag außerhalb der Diagonale für einen Diagonaleintrag gehalten</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2584,7 +2584,7 @@
       <text>lineare-algebra__matrizenrechnung__05-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Beobachtung bei vollständiger Reduktion zeigt, dass \(A\) nicht invertierbar ist?</p>]]></text>
+      <text><![CDATA[<p>Welche Beobachtung beim Umformen von \((A\mid E_3)\) zeigt, dass \(A\) nicht invertierbar ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2637,7 +2637,7 @@
       <text>lineare-algebra__matrizenrechnung__05-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Rechnung liefert den Eintrag \((AB)_{31}\) bei der Inversenkontrolle?</p>]]></text>
+      <text><![CDATA[<p>Welche Rechnung liefert den Eintrag \((A\cdot B)_{31}\) bei der Kontrolle einer Inversen \(B\) von \(A\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

@@ -1012,6 +1012,10 @@
                 "response": "zwischen \\(E(X) - \\sigma(X)\\) und \\(E(X) + \\sigma(X)\\)"
             },
             {
+                "cue": "ungewöhnlicher Wert",
+                "response": "Abstand zum Erwartungswert größer als \\(2\\sigma(X)\\)"
+            },
+            {
                 "cue": "faires Spiel",
                 "response": "Erwartungswert des Gewinns ist \\(0\\)"
             },
@@ -2867,7 +2871,7 @@
         "Nummer": 4,
         "check_id": "lineare-algebra__matrizenrechnung__04",
         "video": "qGgWiub4spA",
-        "Ich kann": "prüfen, ob zwei Matrizen zueinander invers sind, und die Inverse einer 2x2-Matrix berechnen.",
+        "Ich kann": "prüfen, ob zwei Matrizen zueinander invers sind, und die Inverse einer 2×2-Matrix berechnen.",
         "Sammlung": "inverse-2x2",
         "Schlagwort": "Inverse 2x2",
         "Flashtyp": "gruppiert",
@@ -2896,7 +2900,7 @@
         "Nummer": 5,
         "check_id": "lineare-algebra__matrizenrechnung__05",
         "video": "qCGoAigZtjg",
-        "Ich kann": "die Inverse einer 3x3-Matrix berechnen.",
+        "Ich kann": "die Inverse einer 3×3-Matrix berechnen.",
         "Sammlung": "inverse-3x3",
         "Schlagwort": "Inverse 3x3",
         "Flashtyp": "gruppiert",

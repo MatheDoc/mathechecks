@@ -16,12 +16,12 @@
             "fehler": ["Eine Spalte ausgelassen", "Trennspalte mitgezählt", "Spalten beider Hälften gezählt"]
         },
         {
-            "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) lauten die ersten Einträge der Zeilen \\(Z_1,Z_2,Z_3\\) links \\(1,1,3\\). Welche Umformung eliminiert den ersten Eintrag in \\(Z_3\\)?",
-            "antworten": ["\\(Z_3\\leftarrow Z_3-3Z_1\\)", "\\(Z_3\\leftarrow Z_3-Z_1\\)", "\\(Z_1\\leftarrow Z_1-3Z_3\\)", "\\(Z_3\\leftarrow 3Z_3-Z_1\\)"],
-            "fehler": ["Falsches Vielfaches von \\(Z_1\\) verwendet", "Falsche Zielzeile verändert", "Linearkombination eliminiert den Eintrag nicht"],
+            "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) lauten die ersten Einträge der Zeilen \\(\\mathrm{I},\\mathrm{II},\\mathrm{III}\\) links \\(1,1,3\\). Welche Umformung macht den ersten Eintrag in \\(\\mathrm{III}\\) zu null?",
+            "antworten": ["\\(\\mathrm{III}-3\\cdot\\mathrm{I}\\)", "\\(\\mathrm{III}-\\mathrm{I}\\)", "\\(\\mathrm{I}-3\\cdot\\mathrm{III}\\)", "\\(3\\cdot\\mathrm{III}-\\mathrm{I}\\)"],
+            "fehler": ["\\(\\mathrm{I}\\) nur einfach abgezogen, vorne entsteht keine Null", "Falsche Zeile verändert: \\(\\mathrm{I}\\) statt \\(\\mathrm{III}\\)", "Faktor an die falsche Zeile gesetzt, vorne entsteht keine Null"],
             "vorlage": {
-                "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) lauten die ersten Einträge der Zeilen \\(Z_1,Z_2,Z_3\\) links \\(1,1,[[k]]\\). Welche Umformung eliminiert den ersten Eintrag in \\(Z_3\\)?",
-                "antworten": ["\\(Z_3\\leftarrow Z_3-[[k]]Z_1\\)","\\(Z_3\\leftarrow Z_3-Z_1\\)","\\(Z_1\\leftarrow Z_1-[[k]]Z_3\\)","\\(Z_3\\leftarrow [[k]]Z_3-Z_1\\)"]
+                "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) lauten die ersten Einträge der Zeilen \\(\\mathrm{I},\\mathrm{II},\\mathrm{III}\\) links \\(1,1,[[k]]\\). Welche Umformung macht den ersten Eintrag in \\(\\mathrm{III}\\) zu null?",
+                "antworten": ["\\(\\mathrm{III}-[[k]]\\cdot\\mathrm{I}\\)","\\(\\mathrm{III}-\\mathrm{I}\\)","\\(\\mathrm{I}-[[k]]\\cdot\\mathrm{III}\\)","\\([[k]]\\cdot\\mathrm{III}-\\mathrm{I}\\)"]
             },
             "varianten": [
                 {"k": "3"},
@@ -34,11 +34,11 @@
         },
         {
             "frage": "Eine 3×3-Matrix wird durch Vorwärtselimination in obere Dreiecksform gebracht. Welches Nullmuster ist das Ziel?",
-            "antworten": ["\\(\\begin{pmatrix}*&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&0&0\\\\*&*&0\\\\*&*&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}0&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&*&0\\\\0&*&0\\\\0&0&0\\end{pmatrix}\\)"],
+            "antworten": ["\\(\\begin{pmatrix}*&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&0&0\\\\ *&*&0\\\\ *&*&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}0&*&*\\\\0&*&*\\\\0&0&*\\end{pmatrix}\\)", "\\(\\begin{pmatrix}*&*&0\\\\0&*&0\\\\0&0&0\\end{pmatrix}\\)"],
             "fehler": ["Obere statt untere Einträge eliminiert", "Ersten Diagonaleintrag fälschlich zu null gemacht", "Dritten Diagonaleintrag fälschlich als null vorausgesetzt"]
         },
         {
-            "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) ist der dritte Diagonaleintrag links \\(-1\\). Welcher Mikroschritt normiert ihn?",
+            "frage": "Beim Gauß-Jordan-Ansatz \\((A\\mid E_3)\\) ist der dritte Diagonaleintrag links \\(-1\\). Welche Umformung macht ihn zu \\(1\\)?",
             "antworten": ["Die gesamte dritte Zeile mit \\(-1\\) multiplizieren", "Nur den linken Diagonaleintrag durch \\(-1\\) teilen", "Die dritte Spalte mit \\(-1\\) multiplizieren", "Die dritte Zeile zur ersten addieren"],
             "fehler": ["Zeilenumformung nicht auf die rechte Hälfte angewendet", "Spaltenoperation statt Zeilenoperation verwendet", "Diagonaleintrag nicht normiert"]
         },
@@ -48,17 +48,17 @@
             "fehler": ["Nur eine Spalte statt der ganzen Inversen abgelesen", "Einheitsmatrix statt Inverse abgelesen", "Nur Diagonaleinträge statt der Matrix abgelesen"]
         },
         {
-            "frage": "Bei der Kontrolle \\(AB=E_3\\): Welchen Wert muss der Eintrag \\((AB)_{23}\\) haben?",
+            "frage": "Bei der Kontrolle \\(A\\cdot B=E_3\\): Welchen Wert muss der Eintrag \\((A\\cdot B)_{23}\\) haben?",
             "antworten": ["\\(0\\)", "\\(1\\)", "\\(2\\)", "\\(3\\)"],
-            "fehler": ["Nebendiagonale mit Hauptdiagonale verwechselt", "Zeilenindex als Wert verwendet", "Spaltenindex als Wert verwendet"]
+            "fehler": ["Eintrag außerhalb der Diagonale für einen Diagonaleintrag gehalten", "Zeilenindex als Wert verwendet", "Spaltenindex als Wert verwendet"]
         },
         {
-            "frage": "Welche Beobachtung bei vollständiger Reduktion zeigt, dass \\(A\\) nicht invertierbar ist?",
+            "frage": "Welche Beobachtung beim Umformen von \\((A\\mid E_3)\\) zeigt, dass \\(A\\) nicht invertierbar ist?",
             "antworten": ["In der linken Hälfte bleibt eine Nullzeile; \\(E_3\\) ist nicht erreichbar.", "In der rechten Hälfte tritt eine Null auf.", "Ein Diagonaleintrag ist vor der Normierung nicht \\(1\\).", "Eine Zeile wird getauscht."],
             "fehler": ["Einzelne Null rechts fälschlich als Ausschlusskriterium verwendet", "Nicht normierten Diagonaleintrag fälschlich als endgültiges Hindernis angesehen", "Zulässigen Zeilentausch fälschlich als Nichtinvertierbarkeit gedeutet"]
         },
         {
-            "frage": "Welche Rechnung liefert den Eintrag \\((AB)_{31}\\) bei der Inversenkontrolle?",
+            "frage": "Welche Rechnung liefert den Eintrag \\((A\\cdot B)_{31}\\) bei der Kontrolle einer Inversen \\(B\\) von \\(A\\)?",
             "antworten": ["3. Zeile von \\(A\\) mal 1. Spalte von \\(B\\)", "3. Spalte von \\(A\\) mal 1. Zeile von \\(B\\)", "1. Zeile von \\(A\\) mal 3. Spalte von \\(B\\)", "3. Zeile von \\(B\\) mal 1. Spalte von \\(A\\)"],
             "fehler": ["Zeile und Spalte vertauscht", "Indizes vertauscht", "Faktorreihenfolge vertauscht"]
         }

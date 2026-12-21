@@ -16,81 +16,81 @@ $$
 Wir starten mit der erweiterten Matrix $(A\mid E_3)$ und formen diese mit Hilfe der elementaren Zeilenumformungen zu $(E_3\mid A^{-1})$ um:
 
 $$
-\begin{pmatrix}
-1 & 5 & 8 & \mid & 1 & 0 & 0\\
-1 & 4 & 7 & \mid & 0 & 1 & 0\\
-3 & 10 & 18 & \mid & 0 & 0 & 1
-\end{pmatrix}
+\left(\begin{array}{ccc|ccc}
+1 & 5 & 8 & 1 & 0 & 0\\
+1 & 4 & 7 & 0 & 1 & 0\\
+3 & 10 & 18 & 0 & 0 & 1
+\end{array}\right)
 \quad
-\begin{array}{l}
-\\
-II-I\\
-III-3\cdot I
-\end{array}
+\begin{matrix}
+ \\
+\mathrm{II} - \mathrm{I} \\
+\mathrm{III} - 3 \cdot \mathrm{I}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 5  & 8  & \mid & 1  & 0 & 0\\
-0 & -1 & -1 & \mid & -1 & 1 & 0\\
-0 & -5 & -6 & \mid & -3 & 0 & 1
-\end{pmatrix}
+\left(\begin{array}{ccc|ccc}
+1 & 5 & 8 & 1 & 0 & 0\\
+0 & -1 & -1 & -1 & 1 & 0\\
+0 & -5 & -6 & -3 & 0 & 1
+\end{array}\right)
 \quad
-\begin{array}{l}
-\\
-\\
-III-5\cdot II
-\end{array}
+\begin{matrix}
+ \\
+ \\
+\mathrm{III} - 5 \cdot \mathrm{II}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 5  & 8  & \mid & 1  & 0 & 0\\
-0 & -1 & -1 & \mid & -1 & 1 & 0\\
-0 & 0  & -1  & \mid & 2 & -5 & 1
-\end{pmatrix}
+\left(\begin{array}{ccc|ccc}
+1 & 5 & 8 & 1 & 0 & 0\\
+0 & -1 & -1 & -1 & 1 & 0\\
+0 & 0 & -1 & 2 & -5 & 1
+\end{array}\right)
 \quad
-\begin{array}{l}
-I+8\cdot III\\
-II -III\\
-\quad\quad\quad
-\end{array}
+\begin{matrix}
+\mathrm{I} + 8 \cdot \mathrm{III} \\
+\mathrm{II} - \mathrm{III} \\
+\phantom{0}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 5 & 0 & \mid & 17 & -40 & 8\\
-0 & -1 & 0 & \mid & -3 & 6  & -1\\
-0 & 0 & -1 & \mid & 2 & -5 & 1
-\end{pmatrix}
+\left(\begin{array}{ccc|ccc}
+1 & 5 & 0 & 17 & -40 & 8\\
+0 & -1 & 0 & -3 & 6 & -1\\
+0 & 0 & -1 & 2 & -5 & 1
+\end{array}\right)
 \quad
-\begin{array}{l}
-I + 5\cdot II\\
-\\
-\quad\quad\quad
-\end{array}
+\begin{matrix}
+\mathrm{I} + 5 \cdot \mathrm{II} \\
+ \\
+\phantom{0}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 0 & 0 & \mid & 2 & -10 & 3\\
-0 & -1 & 0 & \mid & -3 & 6 & -1\\
-0 & 0 & -1 & \mid & 2 & -5 & 1
-\end{pmatrix}
+\left(\begin{array}{ccc|ccc}
+1 & 0 & 0 & 2 & -10 & 3\\
+0 & -1 & 0 & -3 & 6 & -1\\
+0 & 0 & -1 & 2 & -5 & 1
+\end{array}\right)
 \quad
-\begin{array}{l}
-\\
-\cdot (-1)\\
-\cdot (-1)\quad
-\end{array}
+\begin{matrix}
+ \\
+(-1) \cdot \mathrm{II} \\
+(-1) \cdot \mathrm{III}
+\end{matrix}
 $$
 
 $$
-\begin{pmatrix}
-1 & 0 & 0 & \mid & 2 & -10 & 3\\
-0 & 1 & 0 & \mid & 3 & -6 & 1\\
-0 & 0 & 1 & \mid & -2 & 5 & -1
-\end{pmatrix}.
+\left(\begin{array}{ccc|ccc}
+1 & 0 & 0 & 2 & -10 & 3\\
+0 & 1 & 0 & 3 & -6 & 1\\
+0 & 0 & 1 & -2 & 5 & -1
+\end{array}\right).
 $$
 
 Damit ist

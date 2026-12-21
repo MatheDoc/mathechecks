@@ -1,282 +1,282 @@
 [
   {
-    "einleitung": "Für den Vergleich von Anlage A und Anlage B liegen folgende Kennzahlen der Zufallsgröße $ E $ (Stromertrag pro Tag, in kWh) vor: $ E(E_A) = 440 $, $ \\sigma(E_A) = 15 $, $ E(E_B) = 440 $, $ \\sigma(E_B) = 45 $.",
+    "einleitung": "Die Zufallsgröße $ S $ beschreibt den Stromertrag pro Tag in kWh. Für Anlage A gilt $ E(S_A) = 440 $ und $ \\sigma(S_A) = 15 $, für Anlage B gilt $ E(S_B) = 440 $ und $ \\sigma(S_B) = 45 $.",
     "fragen": [
       "Bei welcher Anlage ist der durchschnittliche Tagesertrag größer?",
       "Bei welcher Anlage sind die täglichen Schwankungen im Stromertrag geringer?",
       "Anlage A erzielte an einem Tag einen Ertrag von 462 kWh. Wie ist dieser Wert einzuordnen?",
-      "An einem Tag produzierte Anlage B 504 kWh. Handelt es sich um eine ungewöhnliche Abweichung vom Erwartungswert?"
+      "Anlage B erzielte an einem Tag einen Ertrag von 408 kWh. Wie ist dieser Wert einzuordnen?"
     ],
     "antworten": [
       "{1:MC:~Anlage A.~Anlage B.~=Beide Anlagen haben den gleichen mittleren Stromertrag.}",
       "{1:MC:~=Anlage A.~Anlage B.~Beide Anlagen haben die gleiche Standardabweichung.}",
-      "{1:MC:~Normaler Bereich, der Abstand zum Erwartungswert beträgt weniger als eine Standardabweichung.~=Erhöhte, aber noch übliche Abweichung, zwischen einer und zwei Standardabweichungen vom Erwartungswert.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert überschreitet zwei Standardabweichungen.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~=Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}"
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~=Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~=Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
     ]
   },
   {
-    "einleitung": "Bei einer Würfelbude beträgt der Einsatz 1 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Spiel in €. Es gilt $ E(A) = 0{,}95 $.",
+    "einleitung": "Bei einer Würfelbude beträgt der Einsatz 0,50 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Spiel in €. Es gilt $ E(A) = 0{,}40 $.",
     "fragen": [
       "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
       "Beurteile, ob das Spiel fair ist.",
-      "Bestimme den Gewinn, den der Betreiber bei 300 Spielen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
+      "Bestimme den Gewinn, den der Betreiber bei 500 Spielen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
     ],
     "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 0,95 € pro Spiel.~In jedem einzelnen Fall beträgt die Auszahlung genau 0,95 €.~Die Auszahlung beträgt höchstens 0,95 €.}",
-      "{1:MC:~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
-      "{1:NUMERICAL:=15,00:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Tägliche Rendite in € wird für Fonds X und Fonds Y als Zufallsgröße $ G $ modelliert. Für Fonds X: $ E(G_A) = 800 $, $ \\sigma(G_A) = 75 $. Für Fonds Y: $ E(G_B) = 600 $, $ \\sigma(G_B) = 38 $.",
-    "fragen": [
-      "Bei welchem Fonds ist die mittlere Tagesrendite größer?",
-      "Welcher Fonds ist die stabilere Anlage?",
-      "An einem Handelstag erwirtschaftete Fonds X 826 €. Wie ist dies im Kontext der Verteilung einzuordnen?",
-      "Fonds Y erzielte an einem Tag eine Rendite von 657 €. Handelt es sich um einen ungewöhnlichen Wert?"
-    ],
-    "antworten": [
-      "{1:MC:~=Fonds X.~Fonds Y.~Beide Fonds haben im Mittel die gleiche Rendite.}",
-      "{1:MC:~Fonds X.~=Fonds Y.~Beide Fonds haben die gleiche Streuung.}",
-      "{1:MC:~=Normaler Bereich, der Abstand zum Erwartungswert beträgt weniger als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, zwischen einer und zwei Standardabweichungen vom Erwartungswert.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert überschreitet zwei Standardabweichungen.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~=Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Glücksrad auf einem Schulfest kostet 1,50 € pro Drehung. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Drehung in €. Es gilt $ E(A) = 1{,}50 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
-      "Beurteile, ob das Spiel fair ist.",
-      "Bestimme den Gewinn, den die Stufe als Betreiber bei 250 Drehungen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 1,50 € pro Drehung.~In jedem einzelnen Fall beträgt die Auszahlung genau 1,50 €.~Die Auszahlung beträgt höchstens 1,50 €.}",
-      "{1:MC:~Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~=Das Spiel ist fair.}",
-      "{1:NUMERICAL:=0,00:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Tagesproduktion in Stück wird für Linie A und Linie B als Zufallsgröße $ P $ modelliert. Für Linie A: $ E(P_A) = 2\\,200 $, $ \\sigma(P_A) = 250 $. Für Linie B: $ E(P_B) = 2\\,000 $, $ \\sigma(P_B) = 125 $.",
-    "fragen": [
-      "Bei welcher Linie ist die durchschnittliche Tagesproduktion höher?",
-      "Welche Linie produziert konstanter?",
-      "An einem Arbeitstag produzierte Linie A 2 125 Stück. Wie würdest du diesen Wert einordnen?",
-      "Linie B fertigte an einem Tag 1 652 Stück. Ist das eine deutliche Abweichung vom Erwartungswert?"
-    ],
-    "antworten": [
-      "{1:MC:~=Linie A.~Linie B.~Beide Linien haben die gleiche mittlere Tagesproduktion.}",
-      "{1:MC:~Linie A.~=Linie B.~Beide Linien haben die gleiche Standardabweichung.}",
-      "{1:MC:~=Keine deutliche Abweichung, der Wert liegt im Bereich $ \\mu \\pm \\sigma $.~Moderate Abweichung, der Wert liegt ein bis zwei Standardabweichungen außerhalb des Erwartungswerts.~Starke Abweichung, der Abstand zum Erwartungswert übersteigt zwei Standardabweichungen.}",
-      "{1:MC:~Keine deutliche Abweichung, der Wert liegt im Bereich $ \\mu \\pm \\sigma $.~Moderate Abweichung, der Wert liegt ein bis zwei Standardabweichungen außerhalb des Erwartungswerts.~=Starke Abweichung, der Abstand zum Erwartungswert übersteigt zwei Standardabweichungen.}"
-    ]
-  },
-  {
-    "einleitung": "Eine Handyversicherung kostet 120 € pro Jahr. Die Zufallsgröße $ S $ beschreibt die Schadenzahlung der Versicherung für einen Vertrag in einem Jahr in €. Es gilt $ E(S) = 114 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(S) $ richtig deutet.",
-      "Beurteile, ob sich das Angebot für die Versicherung im Mittel lohnt.",
-      "Bestimme den Gewinn, den die Versicherung bei 2 000 Verträgen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 114 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 114 €.~Die Schadenzahlung beträgt höchstens 114 €.}",
-      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
-      "{1:NUMERICAL:=12000,00:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Für den Vergleich von Anbieter A und Anbieter B liegen folgende Kennzahlen der Zufallsgröße $ L $ (Lieferzeit, in h) vor: $ E(L_A) = 54{,}0 $, $ \\sigma(L_A) = 3{,}8 $, $ E(L_B) = 56{,}0 $, $ \\sigma(L_B) = 7{,}6 $.",
-    "fragen": [
-      "Bei welchem Anbieter ist die durchschnittliche Lieferzeit kürzer?",
-      "Welcher Anbieter liefert zuverlässiger (geringere Schwankungen)?",
-      "Anbieter A hatte bei einer Lieferung eine Lieferzeit von 63,2 h. Wie ist dies einzuordnen?",
-      "Anbieter B hatte bei einer Lieferung eine Lieferzeit von 62,1 h. Wie ist dies einzuordnen?"
-    ],
-    "antworten": [
-      "{1:MC:~=Anbieter A.~Anbieter B.~Beide Anbieter haben die gleiche durchschnittliche Lieferzeit.}",
-      "{1:MC:~=Anbieter A.~Anbieter B.~Beide Anbieter haben die gleiche Standardabweichung.}",
-      "{1:MC:~Normaler Bereich, der Abstand zum Erwartungswert beträgt weniger als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, zwischen einer und zwei Standardabweichungen vom Erwartungswert.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert überschreitet zwei Standardabweichungen.}",
-      "{1:MC:~=Keine deutliche Abweichung, der Wert liegt im Bereich $ \\mu \\pm \\sigma $.~Moderate Abweichung, der Wert liegt ein bis zwei Standardabweichungen außerhalb des Erwartungswerts.~Starke Abweichung, der Abstand zum Erwartungswert übersteigt zwei Standardabweichungen.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Elektronikhändler verkauft zu Waschmaschinen eine Garantieverlängerung für 49 €. Die Zufallsgröße $ R $ beschreibt die Reparaturkosten, die der Händler pro Garantie in der verlängerten Zeit übernimmt, in €. Es gilt $ E(R) = 48{,}80 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(R) $ richtig deutet.",
-      "Beurteile, ob sich das Angebot für den Händler im Mittel lohnt.",
-      "Bestimme den Gewinn, den der Händler bei 200 verkauften Garantien im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht betragen die Reparaturkosten im Mittel 48,80 € pro Garantie.~In jedem einzelnen Fall betragen die Reparaturkosten genau 48,80 €.~Die Reparaturkosten betragen höchstens 48,80 €.}",
-      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
-      "{1:NUMERICAL:=40,00:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Tagesumsatz in € wird für Filiale Nord und Filiale Süd als Zufallsgröße $ U $ modelliert. Für Filiale Nord: $ E(U_A) = 11\\,500 $, $ \\sigma(U_A) = 1\\,200 $. Für Filiale Süd: $ E(U_B) = 9\\,500 $, $ \\sigma(U_B) = 1\\,800 $.",
-    "fragen": [
-      "Welche Filiale erzielt im Durchschnitt den höheren Tagesumsatz?",
-      "Bei welcher Filiale schwankt der Tagesumsatz weniger?",
-      "Filiale Nord erzielte an einem Tag einen Umsatz von 9 487 €. Handelt es sich um eine ungewöhnliche Abweichung?",
-      "An einem Verkaufstag erwirtschaftete Filiale Süd 10 410 €. Wie ist dieser Wert zu bewerten?"
-    ],
-    "antworten": [
-      "{1:MC:~=Filiale Nord.~Filiale Süd.~Beide Filialen haben den gleichen mittleren Tagesumsatz.}",
-      "{1:MC:~=Filiale Nord.~Filiale Süd.~Beide Filialen haben die gleiche Standardabweichung.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~=Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}",
-      "{1:MC:~=Normaler Bereich, der Abstand zum Erwartungswert beträgt weniger als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, zwischen einer und zwei Standardabweichungen vom Erwartungswert.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert überschreitet zwei Standardabweichungen.}"
-    ]
-  },
-  {
-    "einleitung": "Bei einer Würfelbude beträgt der Einsatz 1,50 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Spiel in €. Es gilt $ E(A) = 1{,}75 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
-      "Beurteile, ob das Spiel fair ist.",
-      "Bestimme den Gewinn, den der Betreiber bei 500 Spielen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 1,75 € pro Spiel.~In jedem einzelnen Fall beträgt die Auszahlung genau 1,75 €.~Die Auszahlung beträgt höchstens 1,75 €.}",
-      "{1:MC:~Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
-      "{1:NUMERICAL:=-125,00:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Zufallsgröße $ B $: tägliche Besucherzahl in Personen. Standort A: $ E(B_A) = 450 $, $ \\sigma(B_A) = 60 $; Standort B: $ E(B_B) = 375 $, $ \\sigma(B_B) = 180 $.",
-    "fragen": [
-      "Bei welchem Standort ist die durchschnittliche Besucherzahl größer?",
-      "Bei welchem Standort sind die Besucherzahlen stabiler?",
-      "Standort A zählte an einem Tag 375 Besucher. Wie ist dieser Wert einzuordnen?",
-      "Standort B zählte an einem Tag -116 Besucher. Wie ist dieser Wert einzuordnen?"
-    ],
-    "antworten": [
-      "{1:MC:~=Standort A.~Standort B.~Beide Standorte haben die gleiche mittlere Besucherzahl.}",
-      "{1:MC:~=Standort A.~Standort B.~Beide Standorte haben die gleiche Standardabweichung.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~=Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~=Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Glücksrad auf einem Schulfest kostet 1 € pro Drehung. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Drehung in €. Es gilt $ E(A) = 1{,}05 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
-      "Beurteile, ob das Spiel fair ist.",
-      "Bestimme den Gewinn, den die Stufe als Betreiber bei 150 Drehungen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 1,05 € pro Drehung.~In jedem einzelnen Fall beträgt die Auszahlung genau 1,05 €.~Die Auszahlung beträgt höchstens 1,05 €.}",
-      "{1:MC:~Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
-      "{1:NUMERICAL:=-7,50:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Prüfungspunktzahl in Punkte wird für Gruppe A und Gruppe B als Zufallsgröße $ N $ modelliert. Für Gruppe A: $ E(N_A) = 59 $, $ \\sigma(N_A) = 4 $. Für Gruppe B: $ E(N_B) = 56 $, $ \\sigma(N_B) = 1 $.",
-    "fragen": [
-      "Bei welcher Gruppe ist die mittlere Prüfungspunktzahl höher?",
-      "Welche Gruppe schneidet gleichmäßiger ab?",
-      "Ein Schüler aus Gruppe A erreichte 53 Punkte. Wie ist dieses Ergebnis einzuordnen?",
-      "Eine Schülerin aus Gruppe B erzielte 56 Punkte. Ist das ein ungewöhnliches Ergebnis?"
-    ],
-    "antworten": [
-      "{1:MC:~=Gruppe A.~Gruppe B.~Beide Gruppen haben die gleiche mittlere Punktzahl.}",
-      "{1:MC:~Gruppe A.~=Gruppe B.~Beide Gruppen haben die gleiche Standardabweichung.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~=Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}",
-      "{1:MC:~=Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}"
-    ]
-  },
-  {
-    "einleitung": "Eine Handyversicherung kostet 90 € pro Jahr. Die Zufallsgröße $ S $ beschreibt die Schadenzahlung der Versicherung für einen Vertrag in einem Jahr in €. Es gilt $ E(S) = 89{,}10 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(S) $ richtig deutet.",
-      "Beurteile, ob sich das Angebot für die Versicherung im Mittel lohnt.",
-      "Bestimme den Gewinn, den die Versicherung bei 5 000 Verträgen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 89,10 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 89,10 €.~Die Schadenzahlung beträgt höchstens 89,10 €.}",
-      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
-      "{1:NUMERICAL:=4500,00:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Zufallsgröße $ D $: Vorgangsdauer in s. Maschine A: $ E(D_A) = 28{,}0 $, $ \\sigma(D_A) = 1{,}2 $; Maschine B: $ E(D_B) = 30{,}0 $, $ \\sigma(D_B) = 3{,}6 $.",
-    "fragen": [
-      "Welche Maschine hat im Mittel eine kürzere Vorgangsdauer?",
-      "Welche Maschine arbeitet präziser (geringere Streuung)?",
-      "Ein Vorgang an Maschine A dauerte 26,4 s. Handelt es sich um eine deutliche Abweichung?",
-      "Ein Vorgang an Maschine B dauerte 19,6 s. Handelt es sich um eine deutliche Abweichung?"
-    ],
-    "antworten": [
-      "{1:MC:~=Maschine A.~Maschine B.~Beide Maschinen haben die gleiche mittlere Vorgangsdauer.}",
-      "{1:MC:~=Maschine A.~Maschine B.~Beide Maschinen haben die gleiche Standardabweichung.}",
-      "{1:MC:~Normaler Bereich, der Abstand zum Erwartungswert beträgt weniger als eine Standardabweichung.~=Erhöhte, aber noch übliche Abweichung, zwischen einer und zwei Standardabweichungen vom Erwartungswert.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert überschreitet zwei Standardabweichungen.}",
-      "{1:MC:~Keine deutliche Abweichung, der Wert liegt im Bereich $ \\mu \\pm \\sigma $.~Moderate Abweichung, der Wert liegt ein bis zwei Standardabweichungen außerhalb des Erwartungswerts.~=Starke Abweichung, der Abstand zum Erwartungswert übersteigt zwei Standardabweichungen.}"
-    ]
-  },
-  {
-    "einleitung": "Ein Elektronikhändler verkauft zu Waschmaschinen eine Garantieverlängerung für 99 €. Die Zufallsgröße $ R $ beschreibt die Reparaturkosten, die der Händler pro Garantie in der verlängerten Zeit übernimmt, in €. Es gilt $ E(R) = 94{,}50 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(R) $ richtig deutet.",
-      "Beurteile, ob sich das Angebot für den Händler im Mittel lohnt.",
-      "Bestimme den Gewinn, den der Händler bei 200 verkauften Garantien im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht betragen die Reparaturkosten im Mittel 94,50 € pro Garantie.~In jedem einzelnen Fall betragen die Reparaturkosten genau 94,50 €.~Die Reparaturkosten betragen höchstens 94,50 €.}",
-      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
-      "{1:NUMERICAL:=900,00:0,01} €"
-    ]
-  },
-  {
-    "einleitung": "Für den Vergleich von Shop A und Shop B liegen folgende Kennzahlen der Zufallsgröße $ K $ (Anzahl der Tagesbestellungen, in Bestellungen) vor: $ E(K_A) = 770 $, $ \\sigma(K_A) = 125 $, $ E(K_B) = 610 $, $ \\sigma(K_B) = 125 $.",
-    "fragen": [
-      "Bei welchem Shop ist die mittlere Anzahl an Tagesbestellungen höher?",
-      "Bei welchem Shop schwankt die Anzahl der Tagesbestellungen weniger?",
-      "Shop A verzeichnete an einem Tag 988 Bestellungen. Wie ist dies einzuordnen?",
-      "An einem Tag gingen bei Shop B 547 Bestellungen ein. Ist das eine ungewöhnliche Abweichung?"
-    ],
-    "antworten": [
-      "{1:MC:~=Shop A.~Shop B.~Beide Shops haben die gleiche mittlere Anzahl an Tagesbestellungen.}",
-      "{1:MC:~Shop A.~Shop B.~=Beide Shops haben die gleiche Standardabweichung.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~=Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}",
-      "{1:MC:~=Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}"
-    ]
-  },
-  {
-    "einleitung": "Bei einer Würfelbude beträgt der Einsatz 1,50 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Spiel in €. Es gilt $ E(A) = 1{,}25 $.",
-    "fragen": [
-      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
-      "Beurteile, ob das Spiel fair ist.",
-      "Bestimme den Gewinn, den der Betreiber bei 200 Spielen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
-    ],
-    "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 1,25 € pro Spiel.~In jedem einzelnen Fall beträgt die Auszahlung genau 1,25 €.~Die Auszahlung beträgt höchstens 1,25 €.}",
+      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 0,40 € pro Spiel.~In jedem einzelnen Fall beträgt die Auszahlung genau 0,40 €.~Die Auszahlung beträgt höchstens 0,40 €.}",
       "{1:MC:~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
       "{1:NUMERICAL:=50,00:0,01} €"
     ]
   },
   {
-    "einleitung": "Tägliche Ernte in kg wird für Betrieb A und Betrieb B als Zufallsgröße $ M $ modelliert. Für Betrieb A: $ E(M_A) = 1\\,100 $, $ \\sigma(M_A) = 225 $. Für Betrieb B: $ E(M_B) = 1\\,250 $, $ \\sigma(M_B) = 151 $.",
+    "einleitung": "Die Zufallsgröße $ G $ beschreibt die Rendite pro Tag in €. Für Fonds X gilt $ E(G_X) = 950 $ und $ \\sigma(G_X) = 75 $, für Fonds Y gilt $ E(G_Y) = 750 $ und $ \\sigma(G_Y) = 25 $.",
     "fragen": [
-      "Bei welchem Betrieb ist der mittlere Tagesertrag größer?",
-      "Bei welchem Betrieb ist der Tagesertrag konstanter?",
-      "Betrieb A erntete an einem Tag 1 637 kg. Ist das eine deutliche Abweichung vom Erwartungswert?",
-      "An einem Erntetag brachte Betrieb B 1 472 kg ein. Wie ist dieser Wert zu bewerten?"
+      "Bei welchem Fonds ist die mittlere Tagesrendite größer?",
+      "Welcher Fonds ist die stabilere Anlage?",
+      "An einem Handelstag erwirtschaftete Fonds X 766 €. Wie ist dieser Wert einzuordnen?",
+      "An einem Handelstag erwirtschaftete Fonds Y 767 €. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~=Fonds X.~Fonds Y.~Beide Fonds haben im Mittel die gleiche Rendite.}",
+      "{1:MC:~Fonds X.~=Fonds Y.~Beide Fonds haben die gleiche Streuung.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~=Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Die Abiturstufe betreibt auf dem Schulfest ein Glücksrad, eine Drehung kostet 3 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Drehung in €. Es gilt $ E(A) = 2{,}90 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
+      "Beurteile, ob das Spiel fair ist.",
+      "Bestimme den Gewinn, den die Abiturstufe bei 150 Drehungen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 2,90 € pro Drehung.~In jedem einzelnen Fall beträgt die Auszahlung genau 2,90 €.~Die Auszahlung beträgt höchstens 2,90 €.}",
+      "{1:MC:~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
+      "{1:NUMERICAL:=15,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ P $ beschreibt die Tagesproduktion in Stück. Für Linie A gilt $ E(P_A) = 2\\,200 $ und $ \\sigma(P_A) = 250 $, für Linie B gilt $ E(P_B) = 2\\,400 $ und $ \\sigma(P_B) = 500 $.",
+    "fragen": [
+      "Bei welcher Linie ist die durchschnittliche Tagesproduktion höher?",
+      "Bei welcher Linie schwankt die Tagesproduktion weniger?",
+      "Linie A fertigte an einem Tag 1 607 Stück. Wie ist dieser Wert einzuordnen?",
+      "An einem Arbeitstag produzierte Linie B 3 758 Stück. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~Linie A.~=Linie B.~Beide Linien haben die gleiche mittlere Tagesproduktion.}",
+      "{1:MC:~=Linie A.~Linie B.~Beide Linien haben die gleiche Standardabweichung.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Eine Handyversicherung kostet 75 € pro Jahr. Die Zufallsgröße $ S $ beschreibt die Schadenzahlung der Versicherung für einen Vertrag in einem Jahr in €. Es gilt $ E(S) = 75 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(S) $ richtig deutet.",
+      "Beurteile, ob sich das Angebot für die Versicherung im Mittel lohnt.",
+      "Bestimme den Gewinn, den die Versicherung bei 1 000 Verträgen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 75 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 75 €.~Die Schadenzahlung beträgt höchstens 75 €.}",
+      "{1:MC:~Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~=Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:NUMERICAL:=0,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ L $ beschreibt die Lieferzeit in h. Für Anbieter A gilt $ E(L_A) = 50{,}0 $ und $ \\sigma(L_A) = 6{,}2 $, für Anbieter B gilt $ E(L_B) = 58{,}0 $ und $ \\sigma(L_B) = 4{,}2 $.",
+    "fragen": [
+      "Welcher Anbieter liefert im Mittel schneller?",
+      "Welcher Anbieter liefert zuverlässiger (geringere Schwankungen)?",
+      "Eine Lieferung von Anbieter A traf nach 47,7 h ein. Wie ist dieser Wert einzuordnen?",
+      "Anbieter B hatte bei einer Lieferung eine Lieferzeit von 46,4 h. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~=Anbieter A.~Anbieter B.~Beide Anbieter haben die gleiche durchschnittliche Lieferzeit.}",
+      "{1:MC:~Anbieter A.~=Anbieter B.~Beide Anbieter haben die gleiche Standardabweichung.}",
+      "{1:MC:~=Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Ein Elektronikhändler verkauft zu Waschmaschinen eine Garantieverlängerung für 79 €. Die Zufallsgröße $ R $ beschreibt die Reparaturkosten, die der Händler pro Garantie in der verlängerten Zeit übernimmt, in €. Es gilt $ E(R) = 77{,}25 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(R) $ richtig deutet.",
+      "Beurteile, ob sich das Angebot für den Händler im Mittel lohnt.",
+      "Bestimme den Gewinn, den der Händler bei 500 verkauften Garantien im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht betragen die Reparaturkosten im Mittel 77,25 € pro Garantie.~In jedem einzelnen Fall betragen die Reparaturkosten genau 77,25 €.~Die Reparaturkosten betragen höchstens 77,25 €.}",
+      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:NUMERICAL:=875,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ U $ beschreibt den Tagesumsatz in €. Für Filiale Nord gilt $ E(U_N) = 12\\,000 $ und $ \\sigma(U_N) = 1\\,200 $, für Filiale Süd gilt $ E(U_S) = 10\\,500 $ und $ \\sigma(U_S) = 600 $.",
+    "fragen": [
+      "Bei welcher Filiale ist der mittlere Tagesumsatz größer?",
+      "Bei welcher Filiale schwankt der Tagesumsatz weniger?",
+      "An einem Verkaufstag erwirtschaftete Filiale Nord 9 176 €. Wie ist dieser Wert einzuordnen?",
+      "Filiale Süd erzielte an einem Tag einen Umsatz von 9 038 €. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~=Filiale Nord.~Filiale Süd.~Beide Filialen haben den gleichen mittleren Tagesumsatz.}",
+      "{1:MC:~Filiale Nord.~=Filiale Süd.~Beide Filialen haben die gleiche Standardabweichung.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Bei einer Würfelbude beträgt der Einsatz 2 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Spiel in €. Es gilt $ E(A) = 2{,}05 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
+      "Beurteile, ob das Spiel fair ist.",
+      "Bestimme den Gewinn, den der Betreiber bei 500 Spielen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 2,05 € pro Spiel.~In jedem einzelnen Fall beträgt die Auszahlung genau 2,05 €.~Die Auszahlung beträgt höchstens 2,05 €.}",
+      "{1:MC:~Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
+      "{1:NUMERICAL:=-25,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ B $ beschreibt die Anzahl der Besucher pro Tag. Für Standort A gilt $ E(B_A) = 575 $ und $ \\sigma(B_A) = 45 $, für Standort B gilt $ E(B_B) = 600 $ und $ \\sigma(B_B) = 45 $.",
+    "fragen": [
+      "Bei welchem Standort ist die durchschnittliche Besucherzahl größer?",
+      "Bei welchem Standort sind die Besucherzahlen stabiler?",
+      "Standort A zählte an einem Tag 645 Besucher. Wie ist dieser Wert einzuordnen?",
+      "An einem Tag besuchten 709 Personen Standort B. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~Standort A.~=Standort B.~Beide Standorte haben die gleiche mittlere Besucherzahl.}",
+      "{1:MC:~Standort A.~Standort B.~=Beide Standorte haben die gleiche Standardabweichung.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~=Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Die Abiturstufe betreibt auf dem Schulfest ein Glücksrad, eine Drehung kostet 2 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Drehung in €. Es gilt $ E(A) = 2 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
+      "Beurteile, ob das Spiel fair ist.",
+      "Bestimme den Gewinn, den die Abiturstufe bei 250 Drehungen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 2 € pro Drehung.~In jedem einzelnen Fall beträgt die Auszahlung genau 2 €.~Die Auszahlung beträgt höchstens 2 €.}",
+      "{1:MC:~Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~=Das Spiel ist fair.}",
+      "{1:NUMERICAL:=0,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ N $ beschreibt die erreichte Punktzahl in einer Prüfung. Für Gruppe A gilt $ E(N_A) = 62 $ und $ \\sigma(N_A) = 4 $, für Gruppe B gilt $ E(N_B) = 50 $ und $ \\sigma(N_B) = 4 $.",
+    "fragen": [
+      "Bei welcher Gruppe ist die mittlere Prüfungspunktzahl höher?",
+      "Welche Gruppe schneidet gleichmäßiger ab?",
+      "Ein Schüler aus Gruppe A erreichte 57 Punkte. Wie ist dieser Wert einzuordnen?",
+      "Eine Schülerin aus Gruppe B erzielte 53 Punkte. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~=Gruppe A.~Gruppe B.~Beide Gruppen haben die gleiche mittlere Punktzahl.}",
+      "{1:MC:~Gruppe A.~Gruppe B.~=Beide Gruppen haben die gleiche Standardabweichung.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~=Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~=Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Eine Handyversicherung kostet 120 € pro Jahr. Die Zufallsgröße $ S $ beschreibt die Schadenzahlung der Versicherung für einen Vertrag in einem Jahr in €. Es gilt $ E(S) = 119{,}40 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(S) $ richtig deutet.",
+      "Beurteile, ob sich das Angebot für die Versicherung im Mittel lohnt.",
+      "Bestimme den Gewinn, den die Versicherung bei 1 000 Verträgen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht beträgt die Schadenzahlung im Mittel 119,40 € pro Vertrag.~In jedem einzelnen Fall beträgt die Schadenzahlung genau 119,40 €.~Die Schadenzahlung beträgt höchstens 119,40 €.}",
+      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:NUMERICAL:=600,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ D $ beschreibt die Dauer eines Arbeitsvorgangs in s. Für Maschine A gilt $ E(D_A) = 27{,}0 $ und $ \\sigma(D_A) = 3{,}8 $, für Maschine B gilt $ E(D_B) = 25{,}0 $ und $ \\sigma(D_B) = 11{,}4 $.",
+    "fragen": [
+      "Welche Maschine hat im Mittel eine kürzere Vorgangsdauer?",
+      "Bei welcher Maschine ist die Vorgangsdauer konstanter?",
+      "Ein Vorgang an Maschine A dauerte 35,7 s. Wie ist dieser Wert einzuordnen?",
+      "Maschine B benötigte für einen Vorgang 50,8 s. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~Maschine A.~=Maschine B.~Beide Maschinen haben die gleiche mittlere Vorgangsdauer.}",
+      "{1:MC:~=Maschine A.~Maschine B.~Beide Maschinen haben die gleiche Standardabweichung.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Ein Elektronikhändler verkauft zu Waschmaschinen eine Garantieverlängerung für 69 €. Die Zufallsgröße $ R $ beschreibt die Reparaturkosten, die der Händler pro Garantie in der verlängerten Zeit übernimmt, in €. Es gilt $ E(R) = 67{,}20 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(R) $ richtig deutet.",
+      "Beurteile, ob sich das Angebot für den Händler im Mittel lohnt.",
+      "Bestimme den Gewinn, den der Händler bei 500 verkauften Garantien im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht betragen die Reparaturkosten im Mittel 67,20 € pro Garantie.~In jedem einzelnen Fall betragen die Reparaturkosten genau 67,20 €.~Die Reparaturkosten betragen höchstens 67,20 €.}",
+      "{1:MC:~=Ja, im Mittel ist der Preis höher als die Zahlungen.~Nein, im Mittel sind die Zahlungen höher als der Preis.~Weder noch, Preis und Zahlungen gleichen sich im Mittel aus.}",
+      "{1:NUMERICAL:=900,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ K $ beschreibt die Anzahl der Bestellungen pro Tag. Für Shop A gilt $ E(K_A) = 810 $ und $ \\sigma(K_A) = 125 $, für Shop B gilt $ E(K_B) = 890 $ und $ \\sigma(K_B) = 188 $.",
+    "fragen": [
+      "Welcher Shop erhält im Mittel mehr Bestellungen pro Tag?",
+      "Bei welchem Shop schwankt die Anzahl der Tagesbestellungen weniger?",
+      "An einem Tag gingen bei Shop A 530 Bestellungen ein. Wie ist dieser Wert einzuordnen?",
+      "An einem Tag gingen bei Shop B 645 Bestellungen ein. Wie ist dieser Wert einzuordnen?"
+    ],
+    "antworten": [
+      "{1:MC:~Shop A.~=Shop B.~Beide Shops haben die gleiche mittlere Anzahl an Tagesbestellungen.}",
+      "{1:MC:~=Shop A.~Shop B.~Beide Shops haben die gleiche Standardabweichung.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~=Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
+    ]
+  },
+  {
+    "einleitung": "Bei einer Würfelbude beträgt der Einsatz 1,50 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Spiel in €. Es gilt $ E(A) = 1{,}50 $.",
+    "fragen": [
+      "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
+      "Beurteile, ob das Spiel fair ist.",
+      "Bestimme den Gewinn, den der Betreiber bei 200 Spielen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
+    ],
+    "antworten": [
+      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 1,50 € pro Spiel.~In jedem einzelnen Fall beträgt die Auszahlung genau 1,50 €.~Die Auszahlung beträgt höchstens 1,50 €.}",
+      "{1:MC:~Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~=Das Spiel ist fair.}",
+      "{1:NUMERICAL:=0,00:0,01} €"
+    ]
+  },
+  {
+    "einleitung": "Die Zufallsgröße $ M $ beschreibt die Erntemenge pro Tag in kg. Für Betrieb A gilt $ E(M_A) = 1\\,100 $ und $ \\sigma(M_A) = 112 $, für Betrieb B gilt $ E(M_B) = 1\\,300 $ und $ \\sigma(M_B) = 37 $.",
+    "fragen": [
+      "Welcher Betrieb erntet im Durchschnitt mehr?",
+      "Welcher Betrieb weist geringere Schwankungen im Ernteertrag auf?",
+      "An einem Erntetag brachte Betrieb A 1 387 kg ein. Wie ist dieser Wert einzuordnen?",
+      "An einem Erntetag brachte Betrieb B 1 364 kg ein. Wie ist dieser Wert einzuordnen?"
     ],
     "antworten": [
       "{1:MC:~Betrieb A.~=Betrieb B.~Beide Betriebe haben den gleichen mittleren Tagesertrag.}",
       "{1:MC:~Betrieb A.~=Betrieb B.~Beide Betriebe haben die gleiche Standardabweichung.}",
-      "{1:MC:~Keine deutliche Abweichung, der Wert liegt im Bereich $ \\mu \\pm \\sigma $.~Moderate Abweichung, der Wert liegt ein bis zwei Standardabweichungen außerhalb des Erwartungswerts.~=Starke Abweichung, der Abstand zum Erwartungswert übersteigt zwei Standardabweichungen.}",
-      "{1:MC:~Kein ungewöhnlicher Wert, er liegt innerhalb einer Standardabweichung vom Erwartungswert.~=Leicht erhöhte Abweichung, der Wert liegt ein bis zwei Standardabweichungen vom Erwartungswert entfernt.~Deutliche Abweichung, der Wert liegt mehr als zwei Standardabweichungen vom Erwartungswert entfernt.}"
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~=Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}",
+      "{1:MC:~Gewöhnlicher Wert, der Abstand zum Erwartungswert ist kleiner als eine Standardabweichung.~=Erhöhte, aber noch übliche Abweichung, der Abstand zum Erwartungswert liegt zwischen einer und zwei Standardabweichungen.~Ungewöhnlicher Wert, der Abstand zum Erwartungswert ist größer als zwei Standardabweichungen.}"
     ]
   },
   {
-    "einleitung": "Ein Glücksrad auf einem Schulfest kostet 1 € pro Drehung. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Drehung in €. Es gilt $ E(A) = 1{,}25 $.",
+    "einleitung": "Die Abiturstufe betreibt auf dem Schulfest ein Glücksrad, eine Drehung kostet 1 €. Die Zufallsgröße $ A $ beschreibt die Auszahlung pro Drehung in €. Es gilt $ E(A) = 0{,}75 $.",
     "fragen": [
       "Gib an, welche Aussage den Erwartungswert $ E(A) $ richtig deutet.",
       "Beurteile, ob das Spiel fair ist.",
-      "Bestimme den Gewinn, den die Stufe als Betreiber bei 400 Drehungen im Mittel erzielt (ein Verlust ist negativ einzugeben)."
+      "Bestimme den Gewinn, den die Abiturstufe bei 150 Drehungen im Mittel erzielt (einen Verlust gibst du als negative Zahl an)."
     ],
     "antworten": [
-      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 1,25 € pro Drehung.~In jedem einzelnen Fall beträgt die Auszahlung genau 1,25 €.~Die Auszahlung beträgt höchstens 1,25 €.}",
-      "{1:MC:~Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
-      "{1:NUMERICAL:=-100,00:0,01} €"
+      "{1:MC:~=Auf lange Sicht beträgt die Auszahlung im Mittel 0,75 € pro Drehung.~In jedem einzelnen Fall beträgt die Auszahlung genau 0,75 €.~Die Auszahlung beträgt höchstens 0,75 €.}",
+      "{1:MC:~=Das Spiel ist nicht fair, es begünstigt auf lange Sicht den Betreiber.~Das Spiel ist nicht fair, es begünstigt auf lange Sicht die Spielenden.~Das Spiel ist fair.}",
+      "{1:NUMERICAL:=37,50:0,01} €"
     ]
   }
 ]
