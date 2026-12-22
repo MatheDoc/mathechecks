@@ -37,7 +37,7 @@ Das Oktoberfest-Kapitel „Die Abendshow“ als eigenständigen Prototyp in dies
 
 **Ereignis:** mehr Gäste auf der Bühne (n wächst) oder ein Trefferfeld mehr (p wächst). Dann neue Fragen.
 
-**Entscheidung 2, Wette mit Umschlag:** Der Moderator wettet: Gehen mindestens g Bären weg, zahlt er dir den Betrag im Umschlag, sonst zahlst du ihm 100 €. Du nennst zuerst den kleinsten Betrag, zu dem du mitmachst. Die Grenze ist der faire Betrag 100 · (1 − P)/P.
+**Entscheidung 2, Wette mit Umschlag (entschieden):** Der Moderator wettet: Gehen mindestens g Bären weg, zahlt er dir den Betrag im Umschlag, sonst zahlst du ihm 100 €. Du nennst zuerst den kleinsten Betrag, zu dem du mitmachst. Die Grenze ist der faire Betrag 100 · (1 − P)/P.
 
 **Nachgerechnete Beispielpartie** (Plüschbär):
 
@@ -60,10 +60,10 @@ Raten hilft kaum: „Erwartungswert plus zwei σ, aufgerundet“ trifft die klei
 - **Diagramm:** Histogramm; ablesbar nur grob.
 - **Optik** von der Bude übernehmen (Festzelt, Bühnenrad), Aufteilung des Bildschirms aus dem Preiskampf.
 
-## Offen, vor dem Bauen kurz mit dem Autor klären
+## Entschieden (Autor, 2026-12-22)
 
-1. Passt die Wette ins Festzelt, oder soll Entscheidung 2 näher an den Bären bleiben (Nachbestellung zum Aufpreis)?
-2. Soll „zu wenig bestellt“ weiter zum Abbruch der Show führen?
+1. **Entscheidung 2 ist die Wette mit dem Moderator**, mit Umschlag wie oben beschrieben.
+2. **Die Show wird nie abgebrochen**, auch wenn die Bären ausgehen (anders als im heutigen Kapitel). Fehlende Bären sieht man im Lauf, die Show geht weiter. Vorschlag für die Folge: Wer leer ausgeht, bekommt einen Gutschein, der mehr kostet als ein Bär.
 
 ## Startnachricht für den neuen Chat
 

@@ -47,7 +47,7 @@ Punkte sind vom Geld im Szenario getrennt: Ein Kapitel kann mit Verlust enden un
 | kleine Frage | +50 | +25 | −50 |
 | große Frage | +100 | +50 | −100 |
 
-- Entscheidung: sehr gut 100, brauchbar 50, daneben 0. Es gilt der erste Versuch, nie Abzug, danach geht es weiter.
+- Entscheidung: sehr gut 100, brauchbar 50, daneben 0. Es gilt der erste Versuch, nie Abzug, danach geht es weiter. Eine schlechte Entscheidung bricht ein Kapitel nie ab (Autor, 2026-12-22); ihre Folgen zeigt der Lauf.
 - Startguthaben 500 je Spiel. Es zählt der beste Durchgang je Kapitel. Minus ist erlaubt, soll aber nur entstehen, wer viel Beratung kauft.
 
 ## Bildschirm
