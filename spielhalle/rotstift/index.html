@@ -138,9 +138,7 @@
   .blatt p + p { margin-top: 8px; }
   .regeln { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
   .regeln li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
-  .regeln li b:first-child { font-family: var(--hand); color: var(--rot); font-size: 1.2rem; line-height: 1.1; }
-  .stoffzeile { margin: 0; }
-  .stoffzeile a { font-weight: 700; white-space: nowrap; }
+  .regeln li > b { font-family: var(--hand); color: var(--rot); font-size: 1.2rem; line-height: 1.1; }
   .start { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--tisch) 40%); z-index: 6; }
   .start div { max-width: 448px; margin: 0 auto; display: flex; gap: 10px; }
   .start .haupt { flex: 1; background: linear-gradient(#ee3b3b, #b81818); color: #fff; font-size: 1.05rem; }
@@ -608,7 +606,7 @@ function zeigeMenu() {
       <li><b>2</b><span>Hast du einen Fehler gefunden, korrigierst du ihn: Welche von drei Antworten wäre richtig? Danach schreibt der Rotstift an den Rand, welcher Fehler dahintersteckt.</span></li>
       <li><b>3</b><span>Richtiges Urteil ${PUNKTE.urteil} Punkte (in Serie mehr), Korrektur ${PUNKTE.stufe2}. Wer eine richtige Antwort anstreicht, verliert ${-PUNKTE.fehlalarm}. Es läuft keine Uhr.</span></li>
     </ul></section>
-    <section class="blatt"><h2>Stoff</h2><p class="stoffzeile">${esc(Stoff.beschreibe(DATEN))}. <a href="${Stoff.spielhalle('rotstift')}">Stoff ändern</a></p></section>
+    <p class="unter">Dein Stoff: ${esc(Stoff.beschreibe(DATEN))}.</p>
     ${stand.stapel ? `<p class="unter">Bisher ${stand.stapel} ${'Stapel'} korrigiert, Bestwert ${stand.best} Punkte.</p>` : ''}
   </div>
   <div class="start"><div><button class="haupt" id="bStart">Stapel korrigieren</button></div></div>`;

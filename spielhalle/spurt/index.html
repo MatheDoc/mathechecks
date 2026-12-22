@@ -83,11 +83,11 @@
   .tafel.breit { width: min(980px, 100%); }
   .tafel h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1; letter-spacing: -.03em; }
   .tafel h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--dim); margin: 18px 0 8px; }
-  .regeln { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .unter { margin: 10px 0 0; }
+  .regeln { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
   .regeln li { padding-left: 16px; position: relative; }
   .regeln li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; transform: rotate(45deg); background: var(--s0); }
-  .stoff { color: var(--body); font-size: 14px; }
-  .stoff a { color: var(--s0); white-space: nowrap; }
+  .stoff { color: var(--dim); font-size: 14px; margin: 18px 0 0; }
   .gross { margin-top: 20px; padding: 12px 30px; border-radius: 999px; border: 0; background: #eef1fb; color: #05060d; font-size: 16px; font-weight: 650; }
   .gross:hover { background: #fff; box-shadow: 0 0 30px rgba(255,255,255,.35); }
   .zweit { margin: 20px 0 0 10px; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--rand); background: transparent; color: var(--body); }
@@ -184,17 +184,18 @@
   <a class="raus" href="../?spiel=spurt">← Spielhalle</a>
   <div class="tafel">
     <h1>Spurt</h1>
+    <p class="unter">Wähl mit deiner Spur die Antwort und halt das Tempo hoch.</p>
+    <h3>So geht es</h3>
     <ul class="regeln">
       <li><b>Vier Spuren, vier Antworten.</b> Zur Frage schaltet der Lauf in Zeitlupe: Spur wählen, durchstarten. Niemand drängt dich.</li>
       <li><b>Treffer bringen Schwung.</b> Wer lange zögert, verliert ihn nach und nach. Eine Niete kostet den ganzen Schwung und einen Punkt Energie: Falsch ist teurer als langsam.</li>
       <li><b>60 Schatten laufen mit.</b> Sie raten jede Frage, treffen also mit \(p = 0{,}25\). Am Horizont wächst ihr Rateberg: die Binomialverteilung ihrer Trefferzahlen. Dein Lichtstrahl zeigt, wo du stehst.</li>
       <li><b>Zwischen den Fragen</b> wird gesprintet: Funken einsammeln, Sperren ausweichen.</li>
     </ul>
-    <h3>Stoff</h3>
-    <p class="stoff"><span id="mStoff"></span> <a id="mStoffLink">Stoff ändern</a></p>
+    <p class="stoff" id="mStoff"></p>
     <button class="gross" id="bStart">Lauf starten</button>
     <p class="klein" id="mBest"></p>
-    <p class="klein">Prototyp. Tastatur: <kbd>←</kbd> <kbd>→</kbd> Spur, <kbd>Leertaste</kbd> durchstarten, <kbd>Esc</kbd> Pause, <kbd>M</kbd> Ton. Am Handy: Karte antippen, im Sprint links oder rechts tippen.</p>
+    <p class="klein">Tastatur: <kbd>←</kbd> <kbd>→</kbd> Spur, <kbd>Leertaste</kbd> durchstarten, <kbd>Esc</kbd> Pause, <kbd>M</kbd> Ton. Am Handy: Karte antippen, im Sprint links oder rechts tippen.</p>
   </div>
 </div>
 
@@ -818,8 +819,7 @@ function zeigeMenu() {
   G.phase = 'menu';
   const best = bestwert();
   $('mBest').textContent = best ? 'Deine beste Strecke: ' + zahl(best) + '\u00a0m' : '';
-  $('mStoff').textContent = Stoff.beschreibe(FRAGEN) + '.';
-  $('mStoffLink').href = Stoff.spielhalle('spurt');
+  $('mStoff').textContent = 'Dein Stoff: ' + Stoff.beschreibe(FRAGEN) + '.';
 }
 
 function zeigeFinale(neuBest) {

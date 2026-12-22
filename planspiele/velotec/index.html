@@ -908,10 +908,10 @@ if (typeof document !== 'undefined') (function () {
   /* Kommt der Stand aus dem Konto nach (anderes Gerät, Anmeldung), die Startseite neu zeichnen */
   Kasse.beiAenderung(() => { if (!S) render(); });
   const marke = () => '<span class="brand">Velo<i>tec</i> führen</span>';
-  function topbar(extra = '') {
+  function topbar() {
     const Q_ = q();
     return `<div class="top">${marke()}<span class="quartale">${S.liste.map((_, i) => `<i class="${i < S.nr ? 'vorbei' : i === S.nr ? 'jetzt' : ''}"></i>`).join('')}</span>
-      <span class="dim">${stufeOf(Q_.kap).name} · Kapitel ${Q_.kap.nr} · ${Q_.kap.title} · ${S.phase === 'bilanz' ? 'Kapitelbilanz' : `Quartal ${S.nr + 1} von ${S.liste.length}`}</span><span class="sp"></span>${extra}
+      <span class="dim">${stufeOf(Q_.kap).name} · Kapitel ${Q_.kap.nr} · ${Q_.kap.title} · ${S.phase === 'bilanz' ? 'Kapitelbilanz' : `Quartal ${S.nr + 1} von ${S.liste.length}`}</span><span class="sp"></span>
       ${Kasse.anzeige('Kasse', ge(S.konto))}<button class="quit" data-act="quit" title="Beenden">✕</button></div>`;
   }
   const checkText = id => `${checkName(id)}: ${CHECKS[id]}`;
@@ -1233,11 +1233,12 @@ if (typeof document !== 'undefined') (function () {
   }
 
   /* ---------- Das Quartal läuft: Einheit für Einheit ---------- */
-  const tempoKnopf = () => `<span class="row" style="gap:6px"><span class="dim small">Tempo</span>${[1, 4].map(v => `<button class="btn ghost ${v === 1 ? 'on' : ''}" data-act="tempo" data-v="${v}" style="padding:5px 11px">${v}×</button>`).join('')}</span>`;
+  /* Jeder Lauf dauert gleich lang (Sekunden), ohne Tempowahl */
+  const LAUF = 6;
   /* Zwölf Wochen: Aluminiumpreis gegen das Limit, darunter der Wochengewinn */
   function laufLimit() {
     const Q_ = q(), w = S.w, N = w.wochen.length;
-    app.innerHTML = topbar(tempoKnopf()) + `<div class="stack"><div class="zaehler" style="grid-template-columns:repeat(5,1fr)">
+    app.innerHTML = topbar() + `<div class="stack"><div class="zaehler" style="grid-template-columns:repeat(5,1fr)">
         <div><span class="dim small">Woche</span><b id="z-w">0 von ${N}</b></div>
         <div><span class="dim small">${Q_.parWort || 'Aluminiumpreis'} $${Q_.par || 'a'}$</span><b id="z-a" class="ck">–</b></div>
         <div><span class="dim small">Diese Woche</span><b id="z-t" style="font-size:16px;line-height:1.7">–</b></div>
@@ -1250,11 +1251,11 @@ if (typeof document !== 'undefined') (function () {
           <div class="row" style="margin-top:10px"><span class="small dim">Jede Woche zählt mit einem Zwölftel des Quartalsgewinns.</span><span class="sp"></span><button class="btn" data-act="bericht">Zum Quartalsbericht</button></div></div></div></div>`;
     const c1 = document.getElementById('c1'), c2 = document.getElementById('c2'), a1 = fit(c1), a2 = fit(c2);
     const as = w.wochen.map(v => v.a), aLo = Math.min(...as, w.limit), aHi = Math.max(...as, w.limit), pad = (aHi - aLo) * .12 + 1;
-    const gs = w.wochen.map(v => v.g), gLo = Math.min(0, ...gs), gHi = Math.max(1, ...gs), dauer = FAST || RUHIG ? 0.01 : N * 0.55;
-    anim = { t: 0, speed: 1, last: performance.now(), raf: 0 };
+    const gs = w.wochen.map(v => v.g), gLo = Math.min(0, ...gs), gHi = Math.max(1, ...gs), dauer = FAST || RUHIG ? 0.01 : LAUF;
+    anim = { t: 0, last: performance.now(), raf: 0 };
     const set = (id, t, cls) => { const el = document.getElementById(id); el.textContent = t; if (cls != null) el.className = cls; };
     function frame(now) {
-      anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (now - anim.last) / 1000)) * anim.speed); anim.last = now;
+      anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (now - anim.last) / 1000))); anim.last = now;
       const k = Math.min(N, Math.floor(anim.t / dauer * N + 1e-6)), bisher = w.wochen.slice(0, k).reduce((u, v) => u + v.g, 0);
       set('z-w', `${k} von ${N}`); set('z-g', sgn(bisher), bisher >= 0 ? 'gain' : 'loss');
       if (k) { const v = w.wochen[k - 1]; set('z-a', zahl(v.a, 1)); set('z-t', v.unter ? Q_.lo : Q_.hi); }
@@ -1273,18 +1274,18 @@ if (typeof document !== 'undefined') (function () {
   /* Modernisierung: die Kurve der variablen Stückkosten wandert, ihr Tiefpunkt ist die kurzfristige Preisuntergrenze */
   function laufStufe() {
     const Q_ = q(), M = S.M, w = S.w;
-    app.innerHTML = topbar(tempoKnopf()) + `<div class="stack"><div class="zaehler">
+    app.innerHTML = topbar() + `<div class="stack"><div class="zaehler">
         <div><span class="dim small">Parameter $a$</span><b id="z-a">${zahl(Q_.a0, 2)}</b></div>
         <div><span class="dim small">Kurzfristige Preisuntergrenze</span><b id="z-k" class="ce">–</b></div>
         <div><span class="dim small">Modernisierung</span><b id="z-m" class="ck">0,00 GE</b></div>
         <div><span class="dim small">Rahmenvertrag</span><b id="z-g">–</b></div></div>
       <div class="panel"><h3>Variable Stückkosten während der Modernisierung</h3><canvas id="c1" style="height:340px;margin-top:10px"></canvas>
         <div class="row" style="margin-top:10px"><span class="small dim"><i class="lg" style="background:${F.erloes};margin-left:0"></i>$k_{v,a}$<i class="lg" style="background:${F.akzent}"></i>Preis des Konkurrenten ${zahl(Q_.P)} GE/ME &nbsp;· Der Tiefpunkt ist die kurzfristige Preisuntergrenze.</span><span class="sp"></span><button class="btn" data-act="bericht">Zum Quartalsbericht</button></div></div></div>`;
-    const c1 = document.getElementById('c1'), a1 = fit(c1), dauer = FAST || RUHIG ? 0.01 : 4, xM = Math.ceil(Q_.amax / M.a);
-    anim = { t: 0, speed: 1, last: performance.now(), raf: 0 };
+    const c1 = document.getElementById('c1'), a1 = fit(c1), dauer = FAST || RUHIG ? 0.01 : LAUF, xM = Math.ceil(Q_.amax / M.a);
+    anim = { t: 0, last: performance.now(), raf: 0 };
     const set = (id, t, cls) => { const el = document.getElementById(id); el.textContent = t; if (cls != null) el.className = cls; };
     function frame(now) {
-      anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (now - anim.last) / 1000)) * anim.speed); anim.last = now;
+      anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (now - anim.last) / 1000))); anim.last = now;
       const u = anim.t / dauer, a = Q_.a0 + (w.a - Q_.a0) * u, kpu = M.c - a * a / (4 * M.a), xb = a / (2 * M.a);
       set('z-a', zahl(a, 2)); set('z-k', zahl(kpu, 2) + ' GE/ME'); set('z-m', ge(Q_.rate * (a - Q_.a0)));
       if (u >= 1) set('z-g', w.ok ? sgn(Q_.bonus, 0) : 'kommt nicht zustande', w.ok ? 'gain' : 'loss');
@@ -1295,19 +1296,19 @@ if (typeof document !== 'undefined') (function () {
     anim.raf = requestAnimationFrame(frame);
   }
   const setze = (id, t, cls) => { const el = document.getElementById(id); el.textContent = t; if (cls != null) el.className = cls; };
-  const takt = dauer => { anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (performance.now() - anim.last) / 1000)) * anim.speed); anim.last = performance.now(); return anim.t / dauer; };
+  const takt = dauer => { anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (performance.now() - anim.last) / 1000))); anim.last = performance.now(); return anim.t / dauer; };
   /* Lebenszyklus: der Absatz läuft Monat für Monat, die Fläche unter dem Graphen ist die abgesetzte Menge */
   function laufZyklus() {
     const Q_ = q(), w = S.w, z = Q_.z, T = z.T, art = Q_.art, v = w.v, auf = art === 'auflage', von = auf ? Q_.von : 0, bis = auf ? Q_.bis : T;
-    app.innerHTML = topbar(tempoKnopf()) + `<div class="stack"><div class="zaehler">
+    app.innerHTML = topbar() + `<div class="stack"><div class="zaehler">
         <div><span class="dim small">Monat</span><b id="z-t">0,0</b></div>
         <div><span class="dim small">Absatz $a(t)$</span><b id="z-a" class="ce">0,00 ME/Monat</b></div>
         <div><span class="dim small">${auf ? 'Abgesetzt im Zeitraum' : 'Gesamtabsatz bisher'}</span><b id="z-s" class="gain">0,00 ME</b></div>
         <div><span class="dim small">${art === 'spitze' ? 'Sonderschicht' : art === 'kapaz' ? 'Rahmenvertrag' : 'Bestellt: ' + zahl(v, 2) + ' ME'}</span><b id="z-g" style="font-size:16px;line-height:1.7">–</b></div></div>
       <div class="panel"><h3>Der Lebenszyklus läuft</h3><canvas id="c1" style="height:340px;margin-top:10px"></canvas>
         <div class="row" style="margin-top:10px"><span class="small dim">${lgd(F.erloes, 'Absatz $a$ in ME/Monat', 1)}${lgd(F.gain, 'Fläche: abgesetzte Menge in ME')}${art === 'kapaz' ? lgd(F.akzent, 'deine Kapazität') + lgd(F.loss, 'Nachfrage über der Kapazität') : art === 'spitze' ? lgd(F.akzent, 'deine Sonderschicht') : ''}</span><span class="sp"></span><button class="btn" data-act="bericht">Zum Quartalsbericht</button></div></div></div>`;
-    const c1 = document.getElementById('c1'), a1 = fit(c1), dauer = FAST || RUHIG ? 0.01 : 7, hi = Math.max(z.aMax, art === 'kapaz' ? v : 0) * 1.15;
-    anim = { t: 0, speed: 1, last: performance.now(), raf: 0 };
+    const c1 = document.getElementById('c1'), a1 = fit(c1), dauer = FAST || RUHIG ? 0.01 : LAUF, hi = Math.max(z.aMax, art === 'kapaz' ? v : 0) * 1.15;
+    anim = { t: 0, last: performance.now(), raf: 0 };
     function frame() {
       const u = takt(dauer), t = T * u, t1 = Math.max(von, Math.min(t, bis));
       setze('z-t', zahl(t, 1)); setze('z-a', zahl(z.a(t), 2) + ' ME/Monat'); setze('z-s', zahl(z.S(von, t1), 2) + ' ME');
@@ -1335,15 +1336,15 @@ if (typeof document !== 'undefined') (function () {
     const xK = deckel ? Q_.xA + Math.min(w.v, luecke) : m.xG, xEnd = deckel ? Math.max(Q_.xN, Q_.xA + w.v) : m.xG;
     const xM = Math.max(xEnd * 1.08, Math.min(m.xS || xEnd * 1.6, xEnd * 1.6)), hi = m.hoechst * 1.05, x2 = art === 'edition' && w.an ? Q_.x2von(w.v) : 0;
     const kopf = { katalog: 'Dein Katalogpreis', luecke: 'Importe', region: 'Honorar', pauschale: 'Pauschale', edition: 'Sonderedition', ziel: 'Gleichgewichtsmenge' }[art];
-    app.innerHTML = topbar(tempoKnopf()) + `<div class="stack"><div class="zaehler">
+    app.innerHTML = topbar() + `<div class="stack"><div class="zaehler">
         <div><span class="dim small">Gehandelte Menge</span><b id="z-x">0,00 ME</b></div>
         <div><span class="dim small">Konsumentenrente bisher</span><b id="z-kr" class="ce">0,00 GE</b></div>
         <div><span class="dim small">Produzentenrente bisher</span><b id="z-pr" class="ck">0,00 GE</b></div>
         <div><span class="dim small">${kopf}</span><b id="z-g" style="font-size:16px;line-height:1.7">–</b></div></div>
       <div class="panel"><h3>${art === 'region' ? Q_.optionen[w.i].name : 'Markt für ' + Q_.sorte}</h3><canvas id="c1" style="height:340px;margin-top:10px"></canvas>
         <div class="row" style="margin-top:10px"><span class="small dim">${lgd(F.erloes, 'Nachfrage $p_N$, Fläche: Konsumentenrente', 1)}${lgd(F.kosten, 'Angebot $p_A$, Fläche: Produzentenrente')}${art === 'katalog' ? lgd(F.akzent, 'dein Katalogpreis') : art === 'edition' && w.an ? lgd(F.akzent, 'abgeschöpfter Betrag') : art === 'ziel' ? lgd(F.akzent, 'Ziel der Stadt') : deckel ? lgd(F.akzent, 'Deckelpreis') + lgd(F.gain, 'verkaufte Importe') + lgd(F.loss, 'unverkauft') : ''}</span><span class="sp"></span><button class="btn" data-act="bericht">Zum Quartalsbericht</button></div></div></div>`;
-    const c1 = document.getElementById('c1'), a1 = fit(c1), dauer = FAST || RUHIG ? 0.01 : 6;
-    anim = { t: 0, speed: 1, last: performance.now(), raf: 0 };
+    const c1 = document.getElementById('c1'), a1 = fit(c1), dauer = FAST || RUHIG ? 0.01 : LAUF;
+    anim = { t: 0, last: performance.now(), raf: 0 };
     function frame() {
       const u = takt(dauer), x = xEnd * u, xk = Math.min(x, xK), xp = Math.min(x, xT);
       setze('z-x', zahl(Math.min(x, xK), 2) + ' ME'); setze('z-kr', ge(integral(N, 0, xk, 60) - pL * xk)); setze('z-pr', ge(pL * xp - integral(A_, 0, xp, 60)));
@@ -1370,13 +1371,14 @@ if (typeof document !== 'undefined') (function () {
      und ist grün oder rot; die Fläche über ihr (zwischen E und K bzw. zwischen Preis und K') ist genau dieses Ergebnis. */
   function laufFuhren() {
     const Q_ = q(), M = S.M, w = S.w, p = w.p, K = t => M.K(t, w.fix), Ks = M.Ks, xM = M.cap, menge = w.x, still = menge < EPS;
-    const ek = Q_.graph === 'ek', DELTA = 0.5, T = 0.5, NEUTRAL = '#d8c9a8';
+    const ek = Q_.graph === 'ek', DELTA = 0.5, NEUTRAL = '#d8c9a8';
     const hi = ek ? Math.max(p * xM, K(xM)) * 1.04 : Q_.graph === 'grenz' ? Math.max(p * 1.6, Ks(0) * 1.3) : Math.ceil(M.BO * 2.2 / 10) * 10;
     const fuhren = []; for (let x0 = 0; x0 < menge - EPS;) { const x1 = Math.min(menge, x0 + DELTA), e = p * (x1 - x0), k = K(x1) - K(x0); fuhren.push({ x0, x1, e, k, n: e - k }); x0 = x1; }
+    const T = Math.min(0.8, LAUF / Math.max(1, fuhren.length));
     const lg = (col, t, erst) => `<i class="lg" style="background:${col}${erst ? ';margin-left:0' : ''}"></i>${t}`;
     const legende = ek ? lg(F.erloes, 'Erlös $E$', 1) + lg(F.kosten, 'Kosten $K$') : Q_.graph === 'grenz' ? lg(F.erloes, "Grenzerlös $E'$", 1) + lg(F.kosten, "Grenzkosten $K'$")
       : lg(F.erloes, 'Preis $p$', 1) + lg(F.kosten, "Grenzkosten $K'$") + lg(F.text, 'Stückkosten $k$') + lg(F.kv, 'variable Stückkosten $k_v$');
-    app.innerHTML = topbar(tempoKnopf()) + `
+    app.innerHTML = topbar() + `
       <div class="stack"><div class="zaehler">
         <div><span class="dim small">Produziert</span><b id="z-x"></b></div>
         <div><span class="dim small">Erlös</span><b id="z-e" class="ce"></b></div>
@@ -1387,7 +1389,7 @@ if (typeof document !== 'undefined') (function () {
         <p id="fuhre" style="font-size:16px;color:var(--text);min-height:24px;margin:10px 0 2px"></p>
         <div class="row"><span class="small dim" id="hinweis"></span><span class="sp"></span><button class="btn" data-act="bericht">${kalkOffen() ? 'Kalkulation verbessern' : 'Zum Quartalsbericht'}</button></div></div></div>`;
     const c = document.getElementById('c1'), ende = fuhren.length * T, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u), pm = (v, n) => (v >= 0 ? '+' : '−') + zahl(Math.abs(v), n);
-    anim = { t: FAST || RUHIG ? ende : 0, speed: 1, last: performance.now(), raf: 0 };
+    anim = { t: FAST || RUHIG ? ende : 0, last: performance.now(), raf: 0 };
     const A = anim; let zeig = -1;
     const L = 150, R = 16, yTop = 22;
     function anhaenger(x, cx, y, b0, col, label) { const b = Math.max(8, b0 - 5);
@@ -1457,7 +1459,7 @@ if (typeof document !== 'undefined') (function () {
         : gDone + cur.n < 0 ? 'Jede Fuhre bringt jetzt mehr ein, als sie kostet: Der Verlust schrumpft.' : 'Die Gewinnschwelle ist überschritten: Jede solche Fuhre vergrößert den Gewinn.';
     }
     function frame(now) {
-      A.t = Math.min(ende, A.t + Math.max(0, Math.min(.05, (now - A.last) / 1000)) * A.speed); A.last = now;
+      A.t = Math.min(ende, A.t + Math.max(0, Math.min(.05, (now - A.last) / 1000))); A.last = now;
       male(); A.raf = A.t < ende ? requestAnimationFrame(frame) : 0;
     }
     /* nach dem Lauf: Zeiger auf eine Fuhre zeigt ihre Zahlen */
@@ -1475,7 +1477,7 @@ if (typeof document !== 'undefined') (function () {
     if (w.typ === 'limit') return laufLimit();
     if (w.typ === 'stufe') return laufStufe();
     const still = w.x < EPS;
-    app.innerHTML = topbar(tempoKnopf()) + `
+    app.innerHTML = topbar() + `
       <div class="stack"><div class="zaehler">
         <div><span class="dim small">Produziert</span><b id="z-x">0,00 ME</b></div>
         <div><span class="dim small">Erlös</span><b id="z-e" class="ce">0,00 GE</b></div>
@@ -1493,12 +1495,12 @@ if (typeof document !== 'undefined') (function () {
     const xMax = Math.max(w.x, 1), mono = w.typ === 'preis' || w.typ === 'kampagne';
     const R = rahmen(E, K, mono ? w.n / M.m : M.cap); R.xM = Math.max(R.xM, w.x); R.yMax = Math.max(R.yMax, K(w.x) * 1.06, E(w.x) * 1.06);
     let gLo = Math.min(0, G(0)), gHi = 1; for (let i = 0; i <= 60; i++) { const g = G(w.x * i / 60); gLo = Math.min(gLo, g); gHi = Math.max(gHi, g); }
-    const dauer = FAST || RUHIG || still ? 0.01 : Math.max(4, w.x * 1.1);
-    anim = { t: 0, speed: 1, last: performance.now(), raf: 0 };
+    const dauer = FAST || RUHIG || still ? 0.01 : LAUF;
+    anim = { t: 0, last: performance.now(), raf: 0 };
     const set = (id, t, cls) => { const el = document.getElementById(id); el.textContent = t; if (cls != null) el.className = cls; };
     const c1 = document.getElementById('c1'), c2 = document.getElementById('c2'), a1 = fit(c1), a2 = fit(c2);
     function frame(now) {
-      anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (now - anim.last) / 1000)) * anim.speed); anim.last = now;
+      anim.t = Math.min(dauer, anim.t + Math.max(0, Math.min(.05, (now - anim.last) / 1000))); anim.last = now;
       const u = anim.t / dauer, x = w.x * u, g = G(x);
       set('z-x', zahl(x, 2) + ' ME'); set('z-e', ge(still ? 0 : E(x))); set('z-k', ge(w.typ === 'vertrag' && !w.an ? 0 : K(x))); set('z-g', sgn(g), g >= 0 ? 'gain' : 'loss');
       maleEK(c1, a1, { E, K, xM: R.xM, yMax: R.yMax, bis: still ? 0 : x });
@@ -1824,7 +1826,6 @@ if (typeof document !== 'undefined') (function () {
     if (act === 'if') { S.ein['i-f'] = b.dataset.v; return render(); }
     if (act === 'iw') return integralAnfrage();
     if (act === 'los') return los();
-    if (act === 'tempo') { if (anim) anim.speed = +b.dataset.v; document.querySelectorAll('[data-act=tempo]').forEach(x => x.classList.toggle('on', x === b)); return; }
     if (act === 'pruefen') return pruefeNach();
     if (act === 'bericht') { if (kalkOffen()) { S.phase = 'nach'; return render(); } buche(); S.phase = 'bericht'; return render(); }
     if (act === 'weiter') { const kapEnde = S.nr === S.liste.length - 1 || S.liste[S.nr + 1].kap !== q().kap; if (kapEnde) { meldeKapitel(); S.phase = 'bilanz'; return render(); } S.nr++; S.ein = {}; S.phase = 'plan'; return render(); }

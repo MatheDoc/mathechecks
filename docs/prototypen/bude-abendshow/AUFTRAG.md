@@ -1,6 +1,6 @@
 # Auftrag: Abendshow der Bude nach dem Kapitelmuster
 
-Vorbereitet am 2026-12-22 für eine neue Sitzung. Hier ist noch nichts gebaut.
+Vorbereitet am 2026-12-22, am selben Tag gebaut. Stand und Aufbau: `README.md`. Dieser Text bleibt als Begründung der Entscheidungen stehen.
 
 ## Ziel
 
@@ -53,7 +53,7 @@ Raten hilft kaum: „Erwartungswert plus zwei σ, aufgerundet“ trifft die klei
 
 ## Darauf kommt es an
 
-- **Die Entscheidung wird gewertet, nicht das Glück.** Die Stufe (sehr gut, brauchbar, daneben) hängt nur an der Wahrscheinlichkeit. Der Lauf zeigt erst den einen Abend, dann viele Abende im Zeitraffer; sonst wirkt eine richtige Entscheidung nach einem Pechabend falsch.
+- **Die Entscheidung wird gewertet, nicht das Glück.** Die Stufe (sehr gut, brauchbar, daneben) hängt nur an der Wahrscheinlichkeit. Der Lauf zeigt erst den einen Abend, dann viele Abende im Zeitraffer; sonst wirkt eine richtige Entscheidung nach einem Pechabend falsch. (Nach der ersten Sichtung ersetzt, siehe `README.md`, „Wertung und Zufall“.)
 - **Stückzahlen sind ganz und klein.** Ein Fenster von 2 % wie im Preiskampf passt nicht. Vorschlag: genau getroffen ist sehr gut, bis zu zwei zu viel ist brauchbar, zu wenig ist daneben.
 - **Eingaben in Prozent** brauchen eine klare Rundungsangabe und Toleranz.
 - **Werkzeug:** statt des Gleichungslösers ein Binomial-Rechner. Er rechnet, die Grenzen wählt der Spieler. Die Schwelle durch Ausprobieren zu finden, ist hier der richtige Weg.

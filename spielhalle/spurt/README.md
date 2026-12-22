@@ -28,7 +28,7 @@ Das Skript ist durch Kommentarblöcke in vier Abschnitte geteilt.
 
 | `G.phase` | Was passiert | Weiter durch |
 |---|---|---|
-| `menu` | Regeln und gewählter Stoff (Link „Stoff ändern“ zur Spielhalle) | `neuerLauf()` |
+| `menu` | Regeln und gewählter Stoff (nur Anzeige) | `neuerLauf()` |
 | `sprint` | Funken sammeln, Sperren ausweichen; Reihen entstehen in `starteSprint()` | alle Reihen passiert → `starteFrage()` |
 | `bremsen` | Abbremsen in Zeitlupe, Tor fährt heran | nach 0,9 s → `frage` |
 | `frage` | Spur wählen; Schwung hält die Lesezeit, klingt danach ab | `durchstarten()` → `sprung` |

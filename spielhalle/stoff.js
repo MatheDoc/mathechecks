@@ -63,10 +63,20 @@
     document.body.appendChild(box);
   }
 
+  /* Lädt eine JSON-Datei. Bei Netz- oder Serverfehlern bis zu zwei weitere Versuche nach kurzer Pause;
+     fehlt die Datei (404), gibt es sofort null. */
   async function holeJson(url) {
-    const r = await fetch(url, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(`${url}: ${r.status}`);
-    return r.json();
+    for (let versuch = 1; ; versuch++) {
+      try {
+        const r = await fetch(url, { cache: 'no-cache' });
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error(`${url}: ${r.status}`);
+        return await r.json();
+      } catch (e) {
+        if (versuch === 3) throw e;
+        await new Promise(weiter => setTimeout(weiter, 400 * versuch));
+      }
+    }
   }
 
   /* Lädt die Auswahl. Ohne Stoff geht es zur Spielhalle (das Versprechen bleibt dann offen). */
@@ -76,13 +86,14 @@
     if (!liste.length) { location.replace(spielhalle(spielName())); return new Promise(() => {}); }
     try {
       const alle = await holeJson('/checks.json');
+      if (!alle) throw new Error('/checks.json fehlt');
       const lernbereiche = [];
       for (const { lb, nrs } of liste) {
         const eintraege = alle.filter(c => c.Lernbereich === lb && nrs.includes(c.Nummer)).sort((a, b) => a.Nummer - b.Nummer);
         if (!eintraege.length) continue;
         const gebiet = eintraege[0].Gebiet;
         const checks = await Promise.all(eintraege.map(async c => {
-          const test = await holeJson(`/test/${gebiet}/${lb}/${c.check_id}.json`).catch(() => ({ fragen: [] }));
+          const test = await holeJson(`/test/${gebiet}/${lb}/${c.check_id}.json`) || {};     // Check ohne Test: fällt weg
           return { id: c.check_id, nr: c.Nummer, kurz: c.Schlagwort, kann: c['Ich kann'], fragen: (test.fragen || []).filter(f => f.kurz !== false) };
         }));
         const mitFragen = checks.filter(c => c.fragen.length);
@@ -91,11 +102,12 @@
           url: `/lernbereiche/${gebiet}/${lb}/`, checks: mitFragen,
         });
       }
-      if (!lernbereiche.length) throw new Error('Zu dieser Auswahl gibt es keine Fragen.');
+      if (!lernbereiche.length) { fehler('Zu dieser Auswahl gibt es keine Fragen.'); return new Promise(() => {}); }
       merke(text);
       return { text, lernbereiche };
     } catch (e) {
-      fehler('Die Fragen ließen sich nicht laden. Die Spiele laufen nur über die Website, nicht als Datei.');
+      fehler(location.protocol === 'file:' ? 'Die Spiele laufen nur über die Website, nicht als Datei.'
+        : 'Die Fragen ließen sich nicht vollständig laden. Prüf deine Verbindung und <a style="color:#9db0ff" href="">versuch es noch einmal</a>.');
       throw e;
     }
   }

@@ -20,7 +20,7 @@ Punkte sind vom Geld im Szenario getrennt. Start mit 500, es zählt der beste Du
 | kleine Frage | +50 | +25 | −50 |
 | große Frage | +100 | +50 | −100 |
 
-- Eine Frage ist erledigt, wenn die richtige Antwort dasteht, notfalls gekauft. Falsche Versuche kosten nichts.
+- Eine Frage ist erledigt, wenn die richtige Antwort dasteht, notfalls gekauft. Der erste falsche Versuch blendet den Tipp ein, damit gilt der halbe Bonus. Weitere falsche Versuche kosten nichts.
 - Eine Entscheidung zählt beim ersten Versuch: sehr gut 100, brauchbar 50, daneben 0, nie Abzug. Danach geht es immer weiter.
 - Höchstens 750 Punkte. Wer alles kauft und beide Male danebenliegt, landet bei −50.
 

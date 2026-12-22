@@ -32,7 +32,7 @@ Die Logik ist am Dateiende als `module.exports` verfügbar; Teil 2 bis 4 laufen 
 
 | `G.phase` | Was passiert | Weiter durch |
 |---|---|---|
-| (Menü) | Regeln und gewählter Stoff (Link „Stoff ändern“ zur Spielhalle) | `neuerStapel()` |
+| (Menü) | Regeln und gewählter Stoff (nur Anzeige) | `neuerStapel()` |
 | `urteil` | Zettel liegt oben: abhaken oder anstreichen | `urteile(angestrichen)` |
 | `stufe2` | nur nach richtig angestrichenem Fehler: korrigieren (richtige Antwort aus drei) | `waehle(i)` |
 | `rueck` | Rotstift am Rand (Fehlertext, richtige Antwort). Zu Recht abgehakt: läuft nach 1 s weiter, sonst wartet das Spiel | `weiter()` |

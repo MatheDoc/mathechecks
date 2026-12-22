@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Außenposten: Zwei Funksprüche · Prototyp</title>
+<script>window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<style>
+  :root { --bg: #070a10; --panel: rgba(15,21,31,.95); --panel-hi: #1b2a3e; --border: rgba(170,200,235,.2); --tief: #060a11;
+    --text: #f2f6fb; --body: #c9d5e4; --dim: #93a5bb; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffb454; }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body { margin: 0; color: var(--body); background: var(--bg); font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+  h1, h2, h3, p { margin: 0; } h1, h2 { color: var(--text); letter-spacing: -.01em; }
+  h1 { font: 800 54px/1 Bahnschrift, "Arial Narrow", system-ui; text-transform: uppercase; }
+  h2 { font-size: 21px; line-height: 1.25; } h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 600; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+  .narrow { display: none; padding: 10px 16px; background: var(--panel-hi); text-align: center; font-size: 14px; }
+  @media (max-width: 1040px) { .narrow { display: block; } }
+  #kulisse { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  #app { max-width: 1320px; min-width: 1000px; margin: 0 auto; padding: 10px 24px 24px; }
+  .top { display: flex; align-items: center; gap: 16px; padding: 4px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .brand { font: 800 19px/1 Bahnschrift, "Arial Narrow", system-ui; color: var(--text); letter-spacing: .08em; text-transform: uppercase; } .brand i { color: var(--akzent); font-style: normal; }
+  .sp { flex: 1; } .dim { color: var(--dim); } .small { font-size: 14px; } .gain { color: var(--gain); } .loss { color: var(--loss); } .hell { color: var(--text); }
+  .schritte { display: flex; gap: 5px; align-items: center; }
+  .schritte i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.2); } .schritte i.e { width: 24px; border-radius: 5px; }
+  .schritte i.allein, .schritte i.gut { background: var(--gain); } .schritte i.tipp, .schritte i.brauchbar { background: var(--akzent); } .schritte i.kauf, .schritte i.daneben { background: var(--loss); }
+  .schritte i.jetzt { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  .punkte { display: inline-flex; align-items: baseline; gap: 9px; padding: 7px 14px; border-radius: 10px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18); font-size: 13px; color: var(--dim); }
+  .punkte b { font: 700 20px/1 Consolas, ui-monospace, monospace; color: var(--akzent); min-width: 48px; text-align: right; }
+  .punkte.minus b { color: var(--loss); }
+  .quit { background: none; border: 0; color: var(--dim); font-size: 20px; line-height: 1; padding: 6px 8px; min-height: 32px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; box-shadow: 0 18px 44px -22px #000; }
+  .buero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.3fr) minmax(0, 1.22fr); gap: 16px; align-items: start; }
+  .stack > * + * { margin-top: 14px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn { background: var(--akzent); color: #1a1400; border: 0; border-radius: 9px; padding: 10px 18px; font-weight: 700; min-height: 42px; } .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(190,220,255,.35); font-weight: 600; } .btn.ghost:hover { background: var(--panel-hi); }
+  .btn.klein { min-height: 32px; padding: 4px 12px; font-size: 14px; }
+  input[type=text] { background: var(--tief); border: 1px solid rgba(190,220,255,.35); color: var(--text); border-radius: 8px; padding: 8px 10px; font: 600 15px Consolas, ui-monospace, monospace; }
+  input.gross { width: 108px; font-size: 22px; padding: 9px 12px; color: var(--akzent); text-align: right; }
+  input.ko { width: 100%; padding: 6px 7px; text-align: right; }
+  .notiz { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; line-height: 1.4; } .notiz li { padding: 2px 0 2px 11px; border-left: 2px solid var(--akzent); margin-bottom: 6px; } .notiz li.wichtig { color: var(--text); font-weight: 600; }
+  .person { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: start; } .person svg { width: 92px; height: 92px; display: block; }
+  .rede { position: relative; background: #e6eef7; color: #101a26; border-radius: 14px; padding: 13px 17px; font-size: 19px; line-height: 1.42; font-weight: 500; }
+  .rede::before { content: ""; position: absolute; left: -9px; top: 32px; border: 9px solid transparent; border-left: 0; border-right-color: #e6eef7; }
+  .rede b.wer { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #3a5c80; margin-bottom: 3px; }
+  .rede.kurz { font-size: 16px; padding: 9px 14px; } .rede.kurz::before { top: 18px; } .person.kurz { grid-template-columns: 52px 1fr; gap: 14px; } .person.kurz svg { width: 52px; height: 52px; }
+  .antwort { margin: 16px 0 0 108px; } .antwort .row { min-height: 46px; }
+  .kasten { margin-top: 12px; padding: 9px 13px; border-radius: 9px; background: var(--panel-hi); border-left: 3px solid var(--akzent); color: var(--text); } .kasten b.t { display: block; font-size: 13px; color: var(--akzent); }
+  .kasten.falsch { border-color: var(--loss); } .kasten.falsch b.t { color: var(--loss); } .kasten.richtig { border-color: var(--gain); } .kasten.richtig b.t { color: var(--gain); }
+  .meldung { min-height: 22px; margin-top: 6px; font-size: 14px; color: var(--loss); }
+  .auftrag { color: var(--text); font-size: 19px; font-weight: 650; line-height: 1.35; padding-left: 13px; border-left: 3px solid var(--akzent); }
+  .lg { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 5px 0 12px; vertical-align: -1px; } .lg.e { margin-left: 0; }
+  canvas { display: block; width: 100%; } .bild { background: var(--tief); border-radius: 10px; }
+  .aus { font: 600 15px Consolas, ui-monospace, monospace; color: var(--akzent); min-height: 24px; margin-top: 6px; }
+  .werk { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 11px; }
+  details summary { cursor: pointer; color: var(--dim); font-size: 14px; } details[open] summary { color: var(--text); margin-bottom: 6px; }
+  .modelle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .modell { display: flex; flex-direction: column; align-items: flex-start; text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; transition: transform .15s, border-color .15s; } .modell:hover, .modell:focus-visible { border-color: var(--akzent); transform: translateY(-3px); }
+  .modell canvas { width: 100%; height: 170px; } .modell h2 { font: 800 27px/1.1 Bahnschrift, "Arial Narrow", system-ui; text-transform: uppercase; } .modell .best { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--akzent); }
+  .hero { padding: 26px 0 4px; max-width: 830px; } .hero p { font-size: 18px; margin-top: 12px; } .hero .sub { font: 600 13px system-ui; letter-spacing: .18em; text-transform: uppercase; color: var(--akzent); margin-bottom: 9px; }
+  .zaehler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .zaehler > div { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; } .zaehler b { display: block; font: 700 23px/1.25 Consolas, ui-monospace, monospace; color: var(--text); } .zaehler b.gain { color: var(--gain); } .zaehler b.loss { color: var(--loss); }
+  .bericht { display: grid; grid-template-columns: 1fr .85fr 2fr; gap: 24px; margin-top: 10px; font-size: 15px; } .bericht h3 { margin-bottom: 4px; } .bericht td { padding: 3px 8px; } .bericht td:first-child { padding-left: 6px; } .bericht td:nth-child(n+3) { text-align: right; white-space: nowrap; } .bericht table + p { margin-top: 6px; }
+  .bericht tr.deine td { background: rgba(255,180,84,.16); color: var(--text); font-weight: 650; } .bericht tr.deine td:first-child { box-shadow: inset 3px 0 var(--akzent); } .bericht tr.sgut td, .bericht tr.sschlecht td { font-weight: 700; color: var(--gain); } .bericht tr.sschlecht td { color: var(--loss); }
+  .stempel { display: inline-block; padding: 5px 13px; border-radius: 8px; font-weight: 700; border: 2px solid currentColor; white-space: nowrap; } .stempel.gut { color: var(--gain); } .stempel.brauchbar { color: var(--akzent); } .stempel.daneben { color: var(--dim); }
+  table { border-collapse: collapse; width: 100%; } td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; } td.n { text-align: right; white-space: nowrap; font: 700 16px Consolas, ui-monospace, monospace; } tr.summe td { border-bottom: 0; border-top: 2px solid var(--dim); color: var(--text); font-weight: 700; }
+  .plus { position: fixed; right: 90px; top: 54px; font: 800 28px Bahnschrift, system-ui; pointer-events: none; animation: hoch 1.3s ease-out forwards; z-index: 5; } @keyframes hoch { from { opacity: 0; transform: translateY(18px); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-14px); } }
+  #app.neu .frisch { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { #app.neu .frisch, .plus { animation-duration: .01s; } .plus { display: none; } .modell { transition: none; } }
+  .zaehler { grid-template-columns: repeat(4, 1fr); }
+  .dl { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; font-size: 15px; } .dl b { color: var(--text); text-align: right; font-weight: 650; }
+  .panel.eng { padding: 12px 16px; } .ut { margin-top: 4px; font-size: 15px; } .ut + .ut { margin-top: 6px; } .ut td, .ut th { padding: 1px 0; border: 0; text-align: right; white-space: nowrap; } .ut td:first-child { text-align: left; } .ut td { color: var(--text); font-weight: 650; } .ut td:first-child, .ut td:nth-child(3) { color: var(--body); font-weight: 400; } .ut th { font-size: 13px; font-weight: 600; color: var(--dim); } .ut s { color: var(--dim); font-weight: 400; margin-right: 6px; }
+  .felder { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; } .felder label { display: block; font-size: 14px; color: var(--text); } .felder .f { display: flex; align-items: center; gap: 6px; margin-top: 3px; } .felder input.gross { width: 92px; }
+  .goz { display: block; width: 100%; background: var(--tief); border-radius: 10px; touch-action: manipulation; } .goz text { font: 600 13px system-ui; fill: var(--text); } .goz .pf { stroke: #6f8fb3; stroke-width: 1.5; } .goz .pk { fill: var(--tief); } .goz .pw { font: 700 13px Consolas, ui-monospace, monospace; fill: var(--akzent); }
+  .goz .kn rect { fill: #1b2a3e; stroke: rgba(170,200,235,.45); } .goz .kn { cursor: pointer; } .goz.wahl .weg { opacity: .16; } .goz.wahl .weg.an { opacity: 1; } .goz.wahl .weg.an .pf { stroke: var(--akzent); stroke-width: 2.2; }
+  .mats { display: flex; justify-content: space-around; gap: 8px; margin-top: 8px; } .mats button { background: none; border: 0; padding: 0; border-radius: 8px; } .mats button:hover { background: var(--panel-hi); }
+  .mat { display: inline-grid; align-items: stretch; vertical-align: middle; } .mat b { font: 600 15px/1.35 Consolas, ui-monospace, monospace; color: var(--text); text-align: right; padding: 0 8px; white-space: nowrap; } .mat i { font: 500 12px/1.5 system-ui; color: var(--dim); padding: 0 6px; text-align: center; } .mat i.zl { text-align: right; align-self: center; } .mat i.nm { font: italic 600 15px/1.2 Cambria, Georgia, serif; color: var(--text); }
+  .mat b.l { border-left: 2px solid var(--dim); } .mat b.r { border-right: 2px solid var(--dim); } .mat b.l.o { border-top-left-radius: 8px; } .mat b.l.u { border-bottom-left-radius: 8px; } .mat b.r.o { border-top-right-radius: 8px; } .mat b.r.u { border-bottom-right-radius: 8px; }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; } .chip { background: var(--tief); border: 1px solid rgba(170,200,235,.35); border-radius: 7px; padding: 2px 9px; min-height: 28px; font-size: 14px; color: var(--text); } .chip:hover { background: var(--panel-hi); } .chip em { font: italic 600 15px Cambria, Georgia, serif; }
+  .mr { display: flex; align-items: center; gap: 7px; min-height: 78px; margin-top: 7px; } .slot { min-width: 62px; min-height: 72px; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(170,200,235,.4); border-radius: 8px; padding: 3px 4px; background: none; font-size: 13px; color: var(--dim); } button.slot:hover { background: var(--panel-hi); } .slot.voll { border-style: solid; border-color: rgba(170,200,235,.2); }
+  .slot .vek { display: grid; gap: 2px; } .slot .vek input { width: 54px; padding: 1px 5px; font-size: 14px; text-align: right; border-radius: 5px; } .mr .op { font-size: 20px; color: var(--text); } .mr .btn { min-width: 36px; padding: 4px 10px; min-height: 34px; } .mr .hinw { font-size: 13px; line-height: 1.35; color: var(--loss); }
+  .bericht { grid-template-columns: 1fr .8fr 2.1fr; } .bericht td:nth-child(n+2), .bericht th:nth-child(n+2) { text-align: right; white-space: nowrap; } .bericht th { font-size: 13px; font-weight: 600; color: var(--dim); padding: 0 8px 3px; border-bottom: 1px solid var(--border); } .bericht tr td { font-weight: 400; } .bericht tr.sgut td, .bericht tr.sschlecht td, .bericht tr.sgelb td { color: var(--body); font-weight: 400; } .bericht tr.sgut td:last-child { color: var(--gain); font-weight: 700; } .bericht tr.sschlecht td:last-child { color: var(--loss); font-weight: 700; } .bericht tr.sgelb td:last-child { color: var(--akzent); font-weight: 700; } .bericht tr td:first-child { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="narrow">Das Spiel ist für einen breiten Bildschirm gebaut (Laptop, Tablet quer).</div>
+<canvas id="kulisse" aria-hidden="true"></canvas>
+<div id="app"></div>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const P = Funksprueche, { NB, zahl, t, und, LEUTE, STATIONEN, ROH, TEILE, MODULE, module, mod, sum } = P, app = document.getElementById('app');
+  const Q = new URLSearchParams(location.search), RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches, FAST = Q.has('fast') || RUHIG;
+  const F = { blau: '#58a6e8', gain: '#5fe39a', loss: '#ff7a8a', akzent: '#ffb454', dim: '#93a5bb', text: '#f2f6fb', nacht: '#020305', wohn: '#7cc4ff', labor: '#c9a4ff', roh: ['#c98a5e', '#9fdcf5', '#d9d3b0'] };
+  const LAGER = 'prototyp-funksprueche';
+  const lies = () => { try { return JSON.parse(localStorage.getItem(LAGER)) || {}; } catch (e) { return {}; } }, merke = d => { try { localStorage.setItem(LAGER, JSON.stringify(d)); } catch (e) { /* ohne Speicher gilt der Stand bis zum Neuladen */ } };
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* Ablauf: fünf Fragen, Bestellung, Lauf, drei Fragen (vor der letzten kommt das Ereignis), Zusage, Lauf, Bilanz */
+  const ABLAUF = [0, 1, 2, 3, 4].map(i => ({ typ: 'frage', i })).concat({ typ: 'bestellung' }, { typ: 'laufEins' }, [5, 6, 7].map(i => ({ typ: 'frage', i })), { typ: 'zusage' }, { typ: 'laufZwei' }, { typ: 'bilanz' });
+  let S = null, raf = 0, letzter = '';
+  const saetze = n => `${zahl(n)} ${n === 1 ? 'Satz' : 'Sätze'}`, moduleD = v => v.map((n, j) => `${n} ${n === 1 ? MODULE[j].e : MODULE[j].d}`).join(' und ');
+
+  /* ================= Bilder: Module, Stationen, Leute, Kulisse ================= */
+  /* Modul mit Mittelpunkt (x, y), Größe s; art leer: nur der Umriss, fehlt: roter Umriss */
+  function modul(c, x, y, s, j, art) {
+    c.save(); c.translate(x, y); c.scale(s / 24, s / 24); c.lineWidth = 1.6; c.lineJoin = 'round'; const voll = !art, col = j ? F.labor : F.wohn; c.strokeStyle = art === 'fehlt' ? F.loss : art ? 'rgba(170,200,235,.38)' : '#0a121c'; c.fillStyle = col; c.beginPath();
+    if (j) { c.moveTo(-6, -9); c.lineTo(6, -9); c.lineTo(10, 0); c.lineTo(6, 9); c.lineTo(-6, 9); c.lineTo(-10, 0); c.closePath(); } else { c.moveTo(-10, 8); c.lineTo(-10, 1); c.arc(0, 1, 10, Math.PI, 0); c.lineTo(10, 8); c.closePath(); }
+    if (voll) c.fill(); c.stroke(); if (voll) { c.fillStyle = '#0a121c'; if (j) { c.beginPath(); c.arc(0, 0, 3.6, 0, 7); c.fill(); } else { c.beginPath(); c.roundRect(-2.6, 1, 5.2, 7, [2.6, 2.6, 0, 0]); c.fill(); c.fillRect(-4, -5, 8, 2); } } c.restore();
+  }
+  function kuppel(c, x, y, r, licht) { c.fillStyle = '#2a3a4e'; c.strokeStyle = '#7e97b4'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r, Math.PI, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = licht; const n = Math.max(1, Math.round(r / 9)); for (let i = 0; i < n; i++) c.fillRect(x + (i - (n - 1) / 2) * 11 - 3, y - r * .42, 6, 5); }
+  function station(c, W, H, key) {
+    const y = H - 34, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0a1322'); g.addColorStop(1, '#04070c'); c.fillStyle = g; c.beginPath(); c.roundRect(0, 0, W, H, 9); c.fill(); c.save(); c.clip();
+    c.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { c.globalAlpha = .25 + .6 * wirr(i); c.fillRect(wirr(i + 50) * W, wirr(i + 90) * (H - 50), 1.5, 1.5); } c.globalAlpha = 1;
+    c.fillStyle = '#39424e'; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 12) c.lineTo(x, y + 4 * Math.sin(x / 47)); c.lineTo(W, H); c.fill(); const L = '#ffd58a', m = W / 2;
+    if (key === 'farside') { kuppel(c, m - 74, y + 3, 24, L); c.strokeStyle = '#7e97b4'; c.fillStyle = '#dbe6f2'; c.lineWidth = 3; c.beginPath(); c.moveTo(m + 34, y + 2); c.lineTo(m + 48, y - 42); c.lineTo(m + 62, y + 2); c.stroke(); c.save(); c.translate(m + 48, y - 52); c.rotate(-.55); c.beginPath(); c.moveTo(-46, -8); c.quadraticCurveTo(0, 40, 46, -8); c.closePath(); c.fill(); c.strokeStyle = '#4a6078'; c.lineWidth = 1.5; c.stroke(); c.beginPath(); c.moveTo(0, 12); c.lineTo(0, -34); c.stroke(); c.fillStyle = F.akzent; c.beginPath(); c.arc(0, -35, 4, 0, 7); c.fill(); c.restore(); }
+    else if (key === 'tycho') { [[-104, 20], [-52, 32], [14, 42], [78, 27], [120, 17]].forEach(([d, r]) => kuppel(c, m + d, y + 4, r, L)); c.strokeStyle = '#7e97b4'; c.beginPath(); c.moveTo(m + 14, y - 38); c.lineTo(m + 14, y - 66); c.stroke(); c.fillStyle = F.loss; c.beginPath(); c.arc(m + 14, y - 67, 3, 0, 7); c.fill(); }
+    else { for (let i = 0; i < 13; i++) kuppel(c, (i + .5) * W / 13, y - 6, 14 + 12 * wirr(i + 7), '#ffd58a'); [[-90, 86], [-58, 60], [-8, 108], [28, 74], [88, 92]].forEach(([d, h]) => { c.fillStyle = '#243346'; c.strokeStyle = '#7e97b4'; c.beginPath(); c.roundRect(m + d - 12, y - h, 24, h + 6, [12, 12, 0, 0]); c.fill(); c.stroke(); c.fillStyle = L; for (let k = 0; k * 13 < h - 24; k++) { c.fillRect(m + d - 6, y - h + 16 + k * 13, 4, 5); c.fillRect(m + d + 2, y - h + 16 + k * 13, 4, 5); } }); for (let i = 0; i < 9; i++) kuppel(c, (i + .3) * W / 8.6, y + 9, 13 + 13 * wirr(i + 31), L); }
+    c.restore();
+  }
+  /* Leute: gleiche Büste wie in den anderen Prototypen, je Rolle Hautton, Haar, Kleidung und ein Merkmal */
+  const BUESTE = { chefin: ['#c98f68', '#2b2019', '#1f3d63', 'dutt'], lager: ['#e9b58c', '#7d6a58', '#7a5a2c', 'bart'], technik: ['#8a5a3c', '#1b1310', '#c2622e', 'helm'], funk: ['#f0c9a4', '#a8643a', '#3f6f5f', 'funk'], pilot: ['#e8b88f', '#3a2a20', '#56437f', 'brille'] };
+  function kopf(wer) {
+    const [h, haar, k, m] = BUESTE[wer], o = '#101a26';
+    const extra = { brille: `<g fill="none" stroke="${o}" stroke-width="2"><circle cx="41" cy="45" r="6.5"/><circle cx="59" cy="45" r="6.5"/><path d="M47.500 45h5"/></g>`, helm: `<path d="M27 38c0-28 46-28 46 0z" fill="#ffb454"/><path d="M24 36h52v5H24z" fill="#d98a2b"/>`, bart: `<path d="M32 50c2 24 34 24 36 0-6 8-30 8-36 0z" fill="${haar}"/>`,
+      dutt: `<circle cx="50" cy="16" r="9" fill="${haar}"/><path d="M38 78l12 10 12-10" fill="none" stroke="#ffb454" stroke-width="3"/>`, funk: `<path d="M29 46c-2-32 44-32 42 0" fill="none" stroke="#dbe6f2" stroke-width="4"/><rect x="25" y="42" width="8" height="14" rx="4" fill="#dbe6f2"/><rect x="67" y="42" width="8" height="14" rx="4" fill="#dbe6f2"/><path d="M29 55q4 13 15 9" fill="none" stroke="#dbe6f2" stroke-width="2.500"/>` }[m];
+    const frisur = m === 'helm' ? '' : `<path d="M30 46c-4-34 44-34 40 0-2-10-8-15-14-16-9 3-20 3-24 6-1 3-1 6-2 10z" fill="${haar}"/>`, lang = wer === 'pilot' ? `<path d="M29 42c-6 30 2 32 4 32h34c2 0 10-2 4-32z" fill="${haar}"/>` : '';
+    return `<svg viewBox="0 0 100 100" role="img" aria-label="${LEUTE[wer]}"><defs><clipPath id="kr-${wer}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="#2c4a6b"/><g clip-path="url(#kr-${wer})">${lang}<path d="M14 104c0-24 16-32 36-32s36 8 36 32z" fill="${k}"/><path d="M43 60h14v14q-7 7-14 0z" fill="${h}"/><ellipse cx="50" cy="46" rx="19" ry="22" fill="${h}"/>${frisur}<g fill="${o}"><circle cx="42" cy="46" r="2"/><circle cx="58" cy="46" r="2"/></g>${m === 'bart' ? extra : ''}<path d="M44 57q6 4 12 0" fill="none" stroke="${o}" stroke-width="2" stroke-linecap="round"/>${m === 'bart' ? '' : extra}</g></svg>`;
+  }
+  const rede = (wer, text, kurz) => `<div class="person ${kurz ? 'kurz' : 'frisch'}">${kopf(wer)}<div class="rede ${kurz ? 'kurz' : ''}"><b class="wer">${LEUTE[wer]}</b>${text}</div></div>`;
+
+  const kul = document.getElementById('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0;
+  const wirr = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  /* Mondwerft wie in planspiele/aussenposten: Erde am Himmel, Horizont mit Kratern, Werftgerüst mit Kran, oben eine Kapsel */
+  function maleKulisse(z) {
+    const c = kx, W = KW, H = KH, h = c.createLinearGradient(0, 0, 0, H); ['#0a1322', '#060a12', '#020305'].forEach((f, i) => h.addColorStop(i / 2, f)); c.fillStyle = h; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 150; i++) { c.fillStyle = `rgba(255,255,255,${.25 + .6 * wirr(i + 300) * (.75 + .25 * Math.sin(z * (.6 + wirr(i)) + i))})`; c.fillRect(wirr(i) * W, wirr(i + 100) * (H - 120), 1 + wirr(i + 200), 1 + wirr(i + 200)); }
+    const y = H - 86, ex = W * .93, ey = 118, g = c.createRadialGradient(ex - 12, ey - 12, 4, ex, ey, 46); g.addColorStop(0, '#7db6ea'); g.addColorStop(.6, '#2c5f9c'); g.addColorStop(1, '#0c2140'); c.fillStyle = g; c.beginPath(); c.arc(ex, ey, 44, 0, 7); c.fill(); c.fillStyle = 'rgba(2,3,5,.72)'; c.beginPath(); c.arc(ex + 20, ey + 10, 47, 0, 7); c.fill();
+    c.fillStyle = '#171c24'; c.beginPath(); c.moveTo(0, y + 14); for (let x = 0; x <= W; x += 40) c.lineTo(x, y + 8 * Math.sin(x / 190) + 5 * Math.sin(x / 61)); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 9; i++) { c.beginPath(); c.ellipse(wirr(i) * W, y + 34 + wirr(i + 5) * 40, 26 + wirr(i + 2) * 50, 5 + wirr(i + 3) * 6, 0, 0, 7); c.fill(); }
+    c.strokeStyle = c.fillStyle = F.nacht; c.lineWidth = 3; const G = W * .08;
+    for (let k = 0; k < 2; k++) { const x0 = G + k * 210, b = 190 - k * 40; c.strokeRect(x0, y - b + 6, 46, b); for (let j = 0; j < b / 38; j++) { c.beginPath(); c.moveTo(x0, y - j * 38 + 6); c.lineTo(x0 + 46, y - (j + 1) * 38 + 6); c.moveTo(x0 + 46, y - j * 38 + 6); c.lineTo(x0, y - (j + 1) * 38 + 6); c.stroke(); } }
+    c.fillRect(G - 30, y - 196, 330, 9); c.fillRect(G + 120, y - 187, 3, 70); c.fillRect(G + 104, y - 118, 36, 22); c.fillRect(G + 300, y - 60, 150, 66); c.beginPath(); c.arc(G + 375, y - 60, 75, Math.PI, 0); c.fill();
+    c.fillStyle = `rgba(255,90,90,${.25 + .7 * (.5 + .5 * Math.sin(z * 2.2))})`; [[23, 190], [233, 150]].forEach(([a, b]) => { c.beginPath(); c.arc(G + a, y - b, 3.5, 0, 7); c.fill(); }); c.fillStyle = 'rgba(159,196,238,.5)'; for (let i = 0; i < 5; i++) c.fillRect(G + 322 + i * 24, y - 40, 10, 6);
+    const x = (z * 22 + 700) % (W + 260) - 130, ky = 40 + 8 * Math.sin(z / 3); c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(x - 5, ky - 3, 10, 6); c.fillStyle = 'rgba(111,211,255,.45)'; c.fillRect(x - 21, ky - 2, 13, 4); c.fillRect(x + 8, ky - 2, 13, 4);
+  }
+  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; kx.setTransform(r, 0, 0, r, 0, 0); maleKulisse(performance.now() / 1000); if (S && S.zeichne) S.zeichne(); }
+  addEventListener('resize', passe);
+  if (!RUHIG) requestAnimationFrame(function lauf(now) { if (now - kLetzt > 50) { kLetzt = now; maleKulisse(now / 1000); } requestAnimationFrame(lauf); });
+
+  /* ================= Gerüst ================= */
+  const satz = el => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {}); };
+  const summe = () => S.log.reduce((a, l) => a + l.punkte, 0), stand = () => P.START + (S ? summe() : 0);
+  function render() {
+    cancelAnimationFrame(raf); raf = 0; const key = S ? S.nr + '' : 'home'; app.classList.toggle('neu', key !== letzter); if (key !== letzter) scrollTo(0, 0); letzter = key;
+    if (S) S.zeichne = null;
+    ({ home, frage, bestellung, zusage, laufEins, laufZwei, bilanz })[S ? ABLAUF[S.nr].typ : 'home'](); satz(app);
+  }
+  const ENTSCHEIDUNG = ['bestellung', 'zusage'], zwei = () => S.nr > 6, nachher = () => S.nr > 8;
+  function topbar() {
+    const aktiv = ABLAUF[S.nr], punkte = ABLAUF.map((a, i) => { if (a.typ !== 'frage' && !ENTSCHEIDUNG.includes(a.typ)) return ''; const l = S.log.find(v => v.nr === i); return `<i class="${a.typ === 'frage' ? '' : 'e'} ${l ? l.wie : ''} ${i === S.nr || (/^lauf/.test(aktiv.typ) && i === S.nr - 1) ? 'jetzt' : ''}"></i>`; }).join('');
+    return `<div class="top"><span class="brand">Außen<i>posten</i></span><span class="schritte" title="Fragen und Entscheidungen">${punkte}</span><span class="dim small">Zwei Funksprüche · ${aktiv.typ === 'bilanz' ? 'Bilanz' : zwei() ? 'der zweite' : 'der erste'}</span><span class="sp"></span><span class="punkte ${stand() < 0 ? 'minus' : ''}">Punkte <b>${zahl(stand(), 0)}</b></span><button class="quit" data-act="ende" title="Beenden" aria-label="Beenden">✕</button></div>`;
+  }
+  function buche(eintrag) {
+    S.log.push({ nr: S.nr, ...eintrag });
+    if (!RUHIG && eintrag.punkte && !S.still) { const d = document.createElement('div'); d.className = 'plus ' + (eintrag.punkte > 0 ? 'gain' : 'loss'); d.textContent = (eintrag.punkte > 0 ? '+' : '−') + Math.abs(eintrag.punkte); document.body.append(d); setTimeout(() => d.remove(), 1300); }
+  }
+  const pkt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + zahl(Math.abs(v), 0);
+
+  /* ================= Startseite ================= */
+  function home() {
+    const d = lies(), b = d.best || {}, alle = Object.values(b);
+    app.innerHTML = `<div class="hero"><div class="sub">Mondwerft · Kapitel Zwei Funksprüche</div><h1>Wer funkt zuerst?</h1>
+      <p>Du leitest die Mondwerft. Aus Erz, Eis und Silikat werden Bauteile, aus den Bauteilen Module. Such dir aus, welche Station den ersten Auftrag schickt. Danach kommt deine Crew mit Fragen, und du entscheidest.</p></div>
+      <div class="modelle">${STATIONEN.map(m => `<button class="modell" data-act="start" data-k="${m.key}"><canvas data-bild="${m.key}"></canvas><h2 style="margin-top:12px">${m.name}</h2><p class="hell">${m.groesse}</p><p style="margin-top:6px">${m.text}</p>${b[m.key] != null ? `<span class="best">Bestes Ergebnis: ${pkt(b[m.key])} Punkte</span>` : ''}</button>`).join('')}</div>
+      <p class="dim" style="margin-top:18px">${alle.length ? `Dein Stand: <b class="hell">${zahl(P.START + Math.max(...alle), 0)} Punkte</b>. Es zählt immer dein bestes Ergebnis. ` : `Du startest mit ${P.START} Punkten. `}Rechner sind eingebaut, ein Zettel hilft. Jede Partie bringt neue Zahlen.</p>`;
+    app.querySelectorAll('[data-bild]').forEach(c => station(fit(c), c.clientWidth, c.clientHeight, c.dataset.bild));
+  }
+  function start(key, seed, wunsch) {
+    const d = lies(), sd = seed || Math.floor(Math.random() * 2e9) + 1, s = P.partie(key, sd, wunsch, d.letzte || ''), au = Q.get('ausfall'); if (['teile', 'bedarf', 'saetze'].includes(au)) s.ausfall = au;
+    merke({ ...d, letzte: [s.lage, s.ereignis, s.engpass].join() });
+    S = { s, F: P.fragen(s), nr: 0, log: [], ein: ['', '', ''], tipp: false, fehler: '', zeichne: null, notiz: [], r: '', mr: { a: '', b: '', va: ['', '', ''], vb: ['', '', ''], aus: null, hinweis: '', erg: [], zahl: 0 } };
+  }
+
+  /* ================= Büro: links Lage, rechts Baupläne und Rechner ================= */
+  /* Angaben über einzelne Bauteile und Module gelten auch beim zweiten Funkspruch weiter */
+  const BLEIBT = ['ersatz', 'probe', 'gewicht', 'steckt', 'mehr', 'masse'];
+  function links() {
+    const { s } = S, z = zwei(), nach = nachher(), K = s.st.kurz, K2 = s.st.zwei.kurz, v = nach ? s.v1 : s.v0, T = nach ? s.T1 : s.T0;
+    const lage = !z ? `<h2>${s.st.name} braucht Module</h2><p style="margin-top:5px">Gebaut wird aus den Tanks. Was fehlt, kommt mit der Kapsel von der Erde.</p>`
+      : nach && s.leck >= 0 ? `<h2>Leck im ${ROH[s.leck].tank}</h2><p style="margin-top:7px">Das Leck ist dicht, aber ein Teil ist weg. ${K2} will weiter so viele vollständige Sätze wie möglich.</p>`
+      : nach ? `<h2>${K2} ändert den Satz</h2><p style="margin-top:7px">Ein Satz besteht jetzt aus <b class="hell">${moduleD(v)}</b>. Die Tanks sind noch unberührt.</p>`
+      : `<h2>${K2} will ausbauen</h2><p style="margin-top:7px">${s.st.zwei.name} nimmt so viele vollständige Sätze, wie du liefern kannst. Die Tanks sind neu gefüllt, Nachschub kommt vorher nicht.</p>`;
+    const alt = (a, b) => nach && a !== b ? `<s>${a}</s>${b}` : b, menge = z ? v : s.m, tank = z ? T : s.lager;
+    const mt = `<table class="ut"><tr><th></th><th>${z ? 'je Satz' : 'Auftrag'}</th><th>Stellplätze</th></tr>${MODULE.map((m, j) => `<tr><td>${z ? m.e : m.m}</td><td>${z ? alt(s.v0[j], menge[j]) : menge[j]}</td><td>je ${s.platz[j]}</td></tr>`).join('')}</table>`, rt = `<table class="ut"><tr><th></th><th>im Tank</th></tr>${ROH.map((r, i) => `<tr><td>${r.n}</td><td>${z ? alt(t(s.T0[i]), t(tank[i])) : t(tank[i])}</td></tr>`).join('')}</table>`;
+    const notiz = S.notiz.filter(n => !z || n.zwei || BLEIBT.includes(n.id)).slice().reverse();
+    return `<div class="stack"><div class="panel eng">${lage}</div>
+      <div class="panel eng"><h3>Unterlagen</h3>${mt}${rt}</div>
+      <div class="panel eng"><h3>Dein Notizblock</h3>${notiz.length ? `<ul class="notiz">${notiz.map(n => `<li class="${n.wichtig ? 'wichtig' : ''}">${n.t}${nach && s.ereignis === 'verh' && /Satz|Sätze/.test(n.t) && !n.nach ? ' <span class="dim" style="font-weight:400">(alter Satz)</span>' : ''}</li>`).join('')}</ul>` : '<p class="small dim" style="margin-top:6px">Hier sammelt sich, was du herausfindest.</p>'}</div></div>`;
+  }
+  /* Verflechtungsdiagramm. Antippen eines Kastens hebt die Pfeile hervor, die zu ihm führen oder von ihm ausgehen. */
+  function gozinto(RZ, ZE) {
+    const H = 184, X = [[6, 58], [160, 58], [292, 92]], Y = [[24, 92, 160], [24, 92, 160], [58, 126]], namen = [ROH.map(r => r.n), TEILE.map(p => p.e), MODULE.map(m => m.e)]; let p = '', w = '', k = '';
+    [RZ, ZE].forEach((M, e) => M.forEach((r, i) => r.forEach((v, j) => { if (!v) return; const x0 = X[e][0] + X[e][1], x1 = X[e + 1][0] - 3, y0 = Y[e][i], y1 = Y[e + 1][j], f = .25, x = x0 + f * (x1 - x0), y = y0 + f * (y1 - y0), d = `data-a="${e}-${i}" data-b="${e + 1}-${j}"`;
+      p += `<g class="weg" ${d}><line class="pf" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" marker-end="url(#pfeil)"/></g>`; w += `<g class="weg" ${d}><circle class="pk" cx="${x}" cy="${y}" r="8"/><text class="pw" x="${x}" y="${y + 4.5}" text-anchor="middle">${v}</text></g>`; })));
+    namen.forEach((L, e) => L.forEach((n, i) => { k += `<g class="kn" data-kn="${e}-${i}"><rect x="${X[e][0]}" y="${Y[e][i] - 14}" width="${X[e][1]}" height="28" rx="7"/><text x="${X[e][0] + X[e][1] / 2}" y="${Y[e][i] + 4.5}" text-anchor="middle">${n}</text></g>`; }));
+    return `<svg class="goz" viewBox="0 0 390 ${H}" role="img" aria-label="Verflechtungsdiagramm: Rohstoffe, Bauteile, Module"><defs><marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${p}${w}${k}</svg>`;
+  }
+  /* Matrix mit Klammern; mit Zeilen- und Spaltenköpfen steht der Name in der Ecke */
+  function matHtml(M, o = {}) {
+    const zn = M.length, sn = M[0].length; let h = `<span class="mat" style="grid-template-columns:${o.zeilen ? 'auto ' : ''}repeat(${sn}, auto)">`;
+    if (o.spalten) h += `<i class="nm">${o.name}</i>` + o.spalten.map(x => `<i>${x}</i>`).join('');
+    M.forEach((r, i) => { if (o.zeilen) h += `<i class="zl">${o.zeilen[i]}</i>`; h += r.map((x, j) => `<b class="${[j ? '' : 'l', j === sn - 1 ? 'r' : '', i ? '' : 'o', i === zn - 1 ? 'u' : ''].join(' ')}">${zahl(x)}</b>`).join(''); });
+    return h + '</span>';
+  }
+  const ausfall = () => ABLAUF[S.nr].typ === 'frage' && !!S.F[ABLAUF[S.nr].i].ausfall;
+  function rechts() {
+    const { s } = S;
+    return `<div class="stack"><div class="panel" style="padding:12px 14px"><h3>Baupläne</h3><div style="margin-top:7px">${gozinto(s.RZ, s.ZE)}</div>
+        <div class="mats"><button data-act="mr" data-k="RZ" title="In den Matrizenrechner">${matHtml(s.RZ, { name: 'RZ', zeilen: ROH.map(r => r.n), spalten: TEILE.map(p => p.e) })}</button><button data-act="mr" data-k="ZE" title="In den Matrizenrechner">${matHtml(s.ZE, { name: 'ZE', zeilen: TEILE.map(p => p.e), spalten: ['Wohnm.', 'Laborm.'] })}</button></div>
+        <p class="small dim" style="margin-top:5px;line-height:1.35">Je Stück: Rohstoffe in Tonnen, Bauteile als Anzahl.</p></div>
+      <div class="panel" style="padding:12px 14px"><h3>Matrizenrechner</h3><div id="mr"></div>
+        <div class="werk"><h3>Taschenrechner</h3><div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" id="r-t" aria-label="Rechnung" value="${esc(S.r)}" placeholder="z. B. 12*7-30" style="width:58%;padding:6px 10px" autocomplete="off"><div class="aus" id="aus-t" style="margin:0"></div></div></div></div></div>`;
+  }
+  /* Matrizenrechner: zwei Plätze, angeklickt statt getippt. Er prüft nur, ob die Formate passen, nicht, ob das Produkt sinnvoll ist. */
+  const wertVon = k => k === 'RZ' ? S.s.RZ : k === 'ZE' ? S.s.ZE : (S.mr.erg.find(e => e.name === k) || {}).M;
+  function maleMr() {
+    const el = document.getElementById('mr'), m = S.mr; if (!el) return;
+    if (ausfall()) { el.innerHTML = '<div class="kasten falsch" style="margin-top:8px;min-height:113px"><b class="t">Außer Betrieb</b>Der Matrizenrechner startet neu. Bis dahin helfen das Diagramm und der Taschenrechner. Tippe im Diagramm auf einen Kasten, um seine Pfeile zu sehen.</div>'; return; }
+    const slot = p => { const k = m[p]; return !k ? '<span class="slot">leer</span>' : k === 'v' ? `<span class="slot voll"><span class="vek">${[0, 1, 2].map(i => `<input type="text" id="v${p}-${i}" value="${esc(m['v' + p][i])}" aria-label="Zeile ${i + 1}" autocomplete="off">`).join('')}</span></span>` : `<button class="slot voll" data-act="mrweg" data-k="${p}" title="Herausnehmen">${matHtml(wertVon(k))}</button>`; };
+    el.innerHTML = `<div class="chips"><button class="chip" data-act="mr" data-k="RZ"><em>RZ</em></button><button class="chip" data-act="mr" data-k="ZE"><em>ZE</em></button><button class="chip" data-act="mr" data-k="v">eigene Spalte</button>${m.erg.map(e => `<button class="chip" data-act="mr" data-k="${e.name}">${e.name}</button>`).join('')}${m.a || m.b ? '<button class="chip dim" data-act="mrleer" aria-label="Plätze leeren">✕</button>' : ''}</div>
+      <div class="mr">${slot('a')}<span class="op">·</span>${slot('b')}<button class="btn" data-act="mrlos" aria-label="Ausrechnen">=</button>${m.hinweis ? `<span class="hinw">${m.hinweis}</span>` : m.aus ? `<span style="text-align:center">${matHtml(m.aus.M)}<br><span class="small dim">${m.aus.name}</span></span>` : ''}</div>`;
+  }
+  function mrWaehle(k) {
+    if (ausfall()) return; const m = S.mr; if (m.a && m.b) { m.a = m.b = ''; } const p = m.a ? 'b' : 'a'; m[p] = k; if (k === 'v') m['v' + p] = ['', '', '']; m.aus = null; m.hinweis = ''; maleMr(); const f = k === 'v' && document.getElementById(`v${p}-0`); if (f) f.focus();
+  }
+  function mrRechne() {
+    const m = S.mr, hol = p => { if (m[p] !== 'v') return wertVon(m[p]); const L = m['v' + p].map(x => x.trim()); while (L.length && !L[L.length - 1]) L.pop(); const W = L.map(x => P.rechne(x)); return L.length < 2 || W.some(x => x == null) ? null : W.map(x => [x]); };
+    m.aus = null; m.hinweis = ''; if (!m.a || !m.b) m.hinweis = 'Fülle beide Plätze.'; else { const A = hol('a'), B = hol('b'); if (!A || !B) m.hinweis = 'Trage zwei oder drei Zahlen ein, von oben nach unten.'; else { const e = P.produkt(A, B); if (e.fehler) m.hinweis = e.fehler; else { const da = m.erg.find(x => x.M.join(';') === e.M.join(';')); if (da) m.aus = da; else { m.aus = { name: 'Erg. ' + ++m.zahl, M: e.M }; m.erg.push(m.aus); if (m.erg.length > 3) m.erg.shift(); } } } }
+    maleMr();
+  }
+  function rechner() { const a = document.getElementById('aus-t'); if (!a) return; const v = P.rechne(S.r); let x = v == null ? '' : zahl(v, 4); if (x.includes(',')) x = x.replace(/0+$/, '').replace(/,$/, ''); a.textContent = S.r.trim() ? (v == null ? 'unvollständig' : '= ' + x) : ''; }
+  function fit(c) { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; }
+  function buero(mitte) { app.innerHTML = topbar() + `<div class="buero">${links()}<div class="stack">${mitte}</div>${rechts()}</div>`; maleMr(); rechner(); }
+
+  /* ================= Fragen ================= */
+  const wertText = q => q.felder ? und(q.soll.map((x, i) => `${zahl(x)} ${q.felder[i]}`)) : zahl(q.soll[0]) + NB + (q.einheit === 'Sätze' && q.soll[0] === 1 ? 'Satz' : q.einheit);
+  const eingabe = (namen, einheit) => namen.length < 2 ? `<input type="text" class="gross" id="ein-0" aria-label="Deine Antwort" value="${esc(S.ein[0])}" autocomplete="off"><span class="hell">${einheit}</span>`
+    : `<div class="felder">${namen.map((n, i) => `<div><label for="ein-${i}">${n}</label><span class="f"><input type="text" class="gross" id="ein-${i}" value="${esc(S.ein[i])}" autocomplete="off">${einheit ? `<span class="hell">${einheit}</span>` : ''}</span></div>`).join('')}</div>`;
+  /* Der Funkspruch bzw. Alarm vor der Frage. Er weicht, sobald der Tipp Platz braucht; die Angaben stehen auch links. */
+  function auftakt(i) {
+    const { s } = S, K2 = s.st.zwei.kurz, r = (w, x) => rede(w, x, true) + '<div style="height:14px"></div>';
+    return i === 0 ? r('funk', `Funkspruch: „Hier ${s.st.name}. Wir brauchen ${module(s.m)}.“`) : i === 5 ? r('funk', `Funkspruch: „Hier ${s.st.zwei.name}. Schickt so viele vollständige Sätze, wie ihr könnt! Ein Satz besteht aus ${moduleD(s.v0)}.“`)
+      : i !== 7 ? '' : s.leck >= 0 ? r('chefin', `Alarm! Der ${ROH[s.leck].tank} hat ein Leck. Statt ${t(s.T0[s.leck])} sind nur noch ${t(s.T1[s.leck])} da.`) : r('funk', `${K2} funkt noch einmal: „Wir haben umgeplant. Ein Satz soll jetzt aus ${moduleD(s.v1)} bestehen.“`);
+  }
+  function frage() {
+    const i = ABLAUF[S.nr].i, q = S.F[i], l = S.log.find(v => v.nr === S.nr), wert = S.tipp ? q.wert / 2 : q.wert;
+    const tipp = S.tipp && !(l && l.wie === 'kauf') ? `<div class="kasten"><b class="t">Aus dem Leitstand</b>${q.tipp}</div>` : '', wtr = '<div class="row" style="margin-top:14px"><button class="btn" data-act="weiter" id="weiter">Weiter</button></div>';
+    let unten;
+    if (l) unten = l.wie === 'kauf' ? `<div class="kasten"><b class="t">Die Ingenieurin · ${pkt(l.punkte)} Punkte</b><p>${q.weg}</p><p style="margin-top:6px">Antwort: <b>${wertText(q)}</b></p></div>${wtr}`
+      : `<div class="kasten richtig"><b class="t">Stimmt · ${pkt(l.punkte)} Punkte</b><b>${wertText(q)}</b><details style="margin-top:4px"><summary>Rechenweg ansehen</summary>${q.weg}</details></div>${wtr}`;
+    else unten = `<div class="row"${q.felder ? ' style="align-items:end"' : ''}>${eingabe(q.felder || [''], q.felder ? '' : q.einheit)}<button class="btn" data-act="antwort">Antworten</button><span class="gain small"${q.felder ? ' style="padding-bottom:10px"' : ''}>+${wert}</span></div>
+      <p class="meldung" id="meldung" role="status"></p>
+      ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
+      <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">Ingenieurin beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">Im Leitstand nachfragen</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
+    buero(`<div class="panel" style="min-height:430px">${S.tipp ? '' : auftakt(i)}${rede(q.wer, q.frage)}<div class="antwort" ${q.felder ? 'style="margin-left:0"' : ''}>${unten}</div></div>`);
+    const f = document.getElementById(l ? 'weiter' : 'ein-0'); if (f) f.focus({ preventScroll: true });
+  }
+  /* Alle Größen in diesem Kapitel sind ganze Zahlen. Eine Kommazahl oder ein leeres Feld ist kein falscher Versuch. */
+  function liesEingabe(n, was) {
+    const v = S.ein.slice(0, n).map(x => P.parse(x)), m = document.getElementById('meldung');
+    if (v.some(x => x == null)) { m.textContent = n > 1 ? 'Fülle alle drei Felder mit einer Zahl.' : 'Trage eine Zahl ein.'; return null; }
+    if (v.some(x => Math.abs(x - Math.round(x)) > 1e-9 || x < 0)) { m.textContent = was; return null; }
+    return v.map(Math.round);
+  }
+  function antworte() {
+    const q = S.F[ABLAUF[S.nr].i], v = liesEingabe(q.soll.length, q.runden ? 'Nur vollständige Sätze zählen, also eine ganze Zahl.' : 'Gesucht ist eine ganze Zahl ab 0.'); if (!v) return;
+    if (P.stimmt(q, v)) return loese(q, S.tipp ? 'tipp' : 'allein');
+    S.falsch = v.length > 1 ? 'Noch nicht richtig' : `${zahl(v[0])} stimmt nicht`; S.fehler = P.rueckmeldung(q, v); S.tipp = true; if (v.length < 2) S.ein = ['', '', '']; render();
+  }
+  const notiere = q => S.notiz.push({ t: q.merke, id: q.id, wichtig: q.wert === P.GROSS, zwei: !!q.zwei, nach: !!q.nach });
+  function loese(q, wie) { buche({ id: q.id, wie, punkte: P.punkteFrage(q.wert, wie), was: q, art: 'frage' }); notiere(q); render(); }
+  function weiter() { S.nr++; S.ein = ['', '', '']; S.tipp = false; S.fehler = ''; render(); }
+
+  /* ================= Entscheidungen ================= */
+  function entscheide(vorher, auftrag, ziel, felder, los) {
+    buero(`<div class="panel" style="min-height:430px">${vorher}<div style="margin-top:20px"><p class="auftrag">${auftrag}</p><p style="margin:9px 0 14px 16px">${ziel}</p>
+      <div class="row" style="margin-left:16px${/felder/.test(felder) ? ';align-items:end' : ''}">${felder}<button class="btn" data-act="los">${los}</button></div><p class="meldung" id="meldung" role="status" style="margin-left:16px"></p>
+      <p class="small dim" style="margin-left:16px">Bis zu +100 Punkte, nie Abzug. Es gilt der erste Versuch.</p></div></div>`);
+    document.getElementById('ein-0').focus({ preventScroll: true });
+  }
+  function bestellung() {
+    entscheide(rede('chefin', `Heute geht die Bestellung zur Erde raus. Was fehlt uns für ${S.s.st.kurz}? Jede Tonne Fracht ist teuer, aber wenn etwas ausgeht, steht die Linie.`), 'Wie viel bestellst du von jedem Rohstoff nach?', 'Ziel: so wenig wie möglich, aber der Auftrag muss fertig werden. 0 heißt: Davon ist genug da.', eingabe(ROH.map(r => r.n), 't'), 'Bestellen');
+  }
+  function zusage() {
+    const K = S.s.st.zwei.kurz; entscheide(rede('funk', `${K} wartet auf Antwort. Was du zusagst, planen sie fest ein. Was soll ich funken?`), `Wie viele Sätze sagst du ${K} zu?`, 'Ziel: so viele wie möglich, aber jeder zugesagte Satz muss aus den Tanks zu bauen sein.', eingabe([''], 'Sätze'), 'Zusagen');
+  }
+  function los() {
+    const { s } = S, eins = ABLAUF[S.nr].typ === 'bestellung', v = liesEingabe(eins ? 3 : 1, eins ? 'Nur ganze Tonnen, mindestens 0.' : 'Nur vollständige Sätze, also eine ganze Zahl.'); if (!v) return; const m = document.getElementById('meldung');
+    if (eins && v.some(x => x > 3 * Math.max(...s.bedarf))) { m.textContent = 'So viel passt nicht in die Kapsel.'; return; }
+    if (!eins && v[0] > 10 * s.soll) { m.textContent = 'So viele Sätze passen in keinen Frachter.'; return; }
+    entschieden(eins ? v : v[0]); S.nr++; S.ein = ['', '', '']; render();
+  }
+  /* Die Punkte werden erst nach dem Lauf angezeigt (verbucht in zeigeBericht), damit er spannend bleibt */
+  function entschieden(v) {
+    const { s } = S, eins = ABLAUF[S.nr].typ === 'bestellung', e = eins ? P.werteBestellung(s, v) : P.werteZusage(s, v); if (eins) S.e1 = e; else S.e2 = e;
+    S.offen = { nr: S.nr, art: eins ? 'bestellung' : 'zusage', wie: e.stufe, punkte: P.STUFEN[e.stufe], text: eins ? (sum(v) ? `Bestellt: ${und(v.map((x, i) => x ? `${t(x)} ${ROH[i].n}` : '').filter(Boolean))}` : 'Nichts bestellt') : `${saetze(v)} zugesagt` };
+  }
+  const WORT = { gut: 'Sehr gut', brauchbar: 'Brauchbar', daneben: 'Daneben' };
+  function zeigeBericht(b, stufe, titel) {
+    if (S.offen) { const o = S.offen; S.offen = null; buche(o); S.log[S.log.length - 1].nr = o.nr; const el = app.querySelector('.top'); if (el) el.outerHTML = topbar(); }
+    const el = document.getElementById('bericht'); if (!el || el.dataset.da) return; el.dataset.da = 1;
+    el.innerHTML = `<div class="row"><span class="stempel ${stufe}">${WORT[stufe]} · ${pkt(P.STUFEN[stufe])}</span><h2>${b.kopf}</h2><span class="sp"></span><button class="btn" data-act="weiter" id="weiter">Weiter</button></div>
+      <div class="bericht"><div><h3>Deine Entscheidung</h3><p>${b.wahl}</p></div><div><h3>${titel}</h3><p>${b.satz}</p></div>
+      <div><h3>${b.titel}</h3><table><tr>${b.spalten.map(x => `<th>${x}</th>`).join('')}</tr>${b.zeilen.map(z => `<tr class="${z[6]}">${z.slice(0, 6).map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table><p>${b.rechnung}</p></div></div>`;
+    satz(el); document.getElementById('weiter').focus({ preventScroll: true });
+  }
+
+  /* ================= Läufe: Tanks leeren sich, Module werden fertig, der Frachter hebt ab ================= */
+  const teil = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));
+  const set = (id, x, cl) => { const el = document.getElementById(id); el.textContent = x; el.className = cl || ''; };
+  /* Drei Tanks. Jeder hat seine eigene Skala: Voll ist, was da ist (oder gebraucht wird). So sieht man, welcher sich am schnellsten leert. */
+  function tanks(x, H, L) {
+    const B = 82, y0 = 34, h = H - 78;
+    L.forEach((k, i) => { const X = 14 + i * 104, y = v => y0 + h * (1 - Math.max(0, Math.min(1, v / k.voll))); x.fillStyle = '#04070c'; x.beginPath(); x.roundRect(X, y0, B, h, 9); x.fill(); x.save(); x.clip();
+      x.fillStyle = F.roh[i]; x.fillRect(X, y(k.stand), B, h); if (k.neu > 0) { x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(X, y(k.stand), B, y(k.stand - k.neu) - y(k.stand)); } x.restore();
+      x.strokeStyle = k.alarm ? F.loss : '#7e97b4'; x.lineWidth = k.alarm ? 3 : 1.5; x.beginPath(); x.roundRect(X, y0, B, h, 9); x.stroke();
+      x.textAlign = 'center'; x.fillStyle = k.alarm ? F.loss : F.text; x.font = '700 15px Consolas, monospace'; x.fillText(t(Math.round(k.stand)), X + B / 2, 24); x.fillStyle = F.text; x.font = '600 15px system-ui'; x.fillText(ROH[i].n, X + B / 2, H - 25); x.fillStyle = k.alarm ? F.loss : F.dim; x.font = '13px system-ui'; x.fillText(k.unten, X + B / 2, H - 7); });
+    x.textAlign = 'left';
+  }
+  function linie(x, H, laeuft, steht, u) {
+    const y = H / 2; x.strokeStyle = '#4a6078'; x.lineWidth = 6; x.beginPath(); x.moveTo(308, y); x.lineTo(338, y); x.moveTo(420, y); x.lineTo(446, y); x.stroke(); x.fillStyle = '#1b2a3e'; x.strokeStyle = steht ? F.loss : '#7e97b4'; x.lineWidth = steht ? 3 : 1.5; x.beginPath(); x.roundRect(338, y - 34, 82, 68, 9); x.fill(); x.stroke();
+    x.save(); x.translate(379, y - 8); x.rotate(laeuft ? u * 40 : 0); x.strokeStyle = steht ? F.loss : F.akzent; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 9, 0, 7); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; x.moveTo(9 * Math.cos(a), 9 * Math.sin(a)); x.lineTo(15 * Math.cos(a), 15 * Math.sin(a)); } x.stroke(); x.restore();
+    x.textAlign = 'center'; x.font = '600 13px system-ui'; x.fillStyle = steht ? F.loss : F.text; x.fillText(steht ? 'steht' : 'Linie', 379, y + 26); x.textAlign = 'left';
+  }
+  function frachter(x, W, H, hoch, flug) {
+    const X = W - 92, Y = H - 42 - hoch * 48; x.strokeStyle = '#4a6078'; x.lineWidth = 3; x.beginPath(); x.moveTo(W - 160, H - 14); x.lineTo(W - 24, H - 14); x.stroke(); x.save(); x.translate(X, Y);
+    if (flug) { x.fillStyle = F.akzent; [-26, 26].forEach(d => { x.beginPath(); x.moveTo(d - 9, 18); x.lineTo(d, 48); x.lineTo(d + 9, 18); x.fill(); }); }
+    x.fillStyle = '#c9d5e4'; x.strokeStyle = '#0a121c'; x.lineWidth = 2; x.beginPath(); x.moveTo(-46, 18); x.lineTo(-46, -50); x.quadraticCurveTo(-42, -108, 0, -132); x.quadraticCurveTo(42, -108, 46, -50); x.lineTo(46, 18); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#2c4a6b'; x.beginPath(); x.arc(0, -88, 13, 0, 7); x.fill(); x.stroke(); x.fillStyle = '#93a5bb'; x.fillRect(-32, -56, 64, 56); x.strokeRect(-32, -56, 64, 56); x.fillStyle = '#c2622e'; [-1, 1].forEach(d => { x.beginPath(); x.moveTo(46 * d, -16); x.lineTo(66 * d, 26); x.lineTo(46 * d, 18); x.fill(); x.stroke(); }); x.restore();
+  }
+  /* so viele Spalten, dass n Felder mit Seitenverhältnis q in B × H passen */
+  function raster(n, B, H, q, max) { let g = { w: 0 }; for (let sp = 1; sp <= n; sp++) { const w = Math.min(B / sp, max, H * q / Math.ceil(n / sp)); if (w > g.w + 1e-9 || (w === max && sp * max <= B)) g = { sp, w, h: w / q }; } return g; }
+  function spiele(male, fertig, art) {
+    let u = FAST || S.log.some(l => l.art === art) ? 1 : 0, t0 = 0; const DAUER = 6, zeichne = () => male(u), ende = () => { cancelAnimationFrame(raf); raf = 0; u = 1; zeichne(); fertig(); }; S.zeichne = zeichne;
+    if (u >= 1) return ende();
+    zeichne(); raf = requestAnimationFrame(function tick(now) { if (!t0) t0 = now; u = Math.min(1, (now - t0) / 1000 / DAUER); if (u >= 1) return ende(); zeichne(); raf = requestAnimationFrame(tick); });
+  }
+  const geruest = (titel, warten) => { app.innerHTML = topbar() + `<div class="stack"><div class="zaehler">${titel.map((x, i) => `<div><span class="small dim">${x}</span><b id="z${i + 1}"></b></div>`).join('')}</div><div class="panel"><canvas id="lauf" style="height:238px"></canvas></div><div class="panel" id="bericht" style="min-height:190px"><p class="dim">${warten}</p></div></div>`; };
+
+  function laufEins() {
+    const { s, e1: e } = S, { schritte: St, eng } = e.bau, N = St.length - 1, ges = sum(s.m), ber = P.berichtBestellung(s, e), folge = St.slice(1).map((v, i) => v.n[0] > St[i].n[0] ? 0 : 1), offen = s.m.flatMap((n, j) => Array(n - e.bau.n[j]).fill(j)), alle = folge.concat(offen);
+    geruest([MODULE[0].m, MODULE[1].m, 'Kapsel von der Erde', 'Fertigungslinie'], 'Die Linie läuft an. Reicht, was in den Tanks ist?'); const c = document.getElementById('lauf');
+    spiele(u => {
+      const x = fit(c), W = c.clientWidth, H = c.clientHeight, an = teil(u, .06, .2), p = teil(u, .22, .86), i = Math.min(N, Math.floor(p * N)), r = p * N - i, a = St[i], b = St[Math.min(N, i + 1)], aus = p >= 1, steht = aus && eng.length > 0, flug = teil(u, .9, 1);
+      tanks(x, H, ROH.map((_, k) => { const neu = e.x[k] * an, stand = p > 0 ? a.da[k] + (b.da[k] - a.da[k]) * r : s.lager[k] + neu; return { voll: Math.max(e.da[k], s.bedarf[k]) || 1, stand, neu: p > 0 ? 0 : neu, alarm: steht && eng.includes(k), unten: steht && eng.includes(k) ? 'reicht nicht' : aus ? (stand < .5 ? 'leer' : 'übrig') : e.x[k] && p <= 0 ? `+ ${t(e.x[k])}` : '' }; }));
+      linie(x, H, p > 0 && !aus, steht, u);
+      const X0 = 470, B = W - X0 - 190, g = raster(ges, B, H - 40, 1, 64); x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Auftrag für ${s.st.kurz}`, X0, 18);
+      alle.forEach((j, k) => modul(x, X0 + (k % g.sp + .5) * g.w, 34 + (Math.floor(k / g.sp) + .5) * g.h, g.w * .86, j, k < i ? '' : steht ? 'fehlt' : 'leer'));
+      frachter(x, W, H, eng.length ? 0 : flug * flug, !eng.length && flug > 0);
+      set('z1', `${a.n[0]} von ${s.m[0]}`, aus ? (a.n[0] < s.m[0] ? 'loss' : 'gain') : ''); set('z2', `${a.n[1]} von ${s.m[1]}`, aus ? (a.n[1] < s.m[1] ? 'loss' : 'gain') : ''); set('z3', sum(e.x) ? (an < 1 ? 'im Anflug' : t(sum(e.x))) : 'nichts bestellt'); set('z4', steht ? 'steht' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
+    }, () => zeigeBericht(ber, e.stufe, 'Der Bau'), 'bestellung');
+  }
+
+  function laufZwei() {
+    const { s, e2: e } = S, N = e.gebaut, ber = P.berichtZusage(s, e), zuviel = e.x > s.soll, K = s.st.zwei.kurz;
+    geruest(['Zugesagte Sätze', 'Fertige Sätze', 'Am knappsten', 'Fertigungslinie'], 'Die Linie läuft an. Welcher Tank ist zuerst leer?'); const c = document.getElementById('lauf');
+    spiele(u => {
+      const x = fit(c), W = c.clientWidth, H = c.clientHeight, p = teil(u, .06, .84), n = Math.min(N, Math.floor(p * N + 1e-9)), aus = p >= 1, steht = aus && zuviel, flug = teil(u, .9, 1), zeig = u > .86;
+      tanks(x, H, ROH.map((_, k) => ({ voll: s.T1[k], stand: s.T1[k] - p * N * s.satz1[k], alarm: zeig && k === s.eng, unten: zeig ? `reicht für ${zahl(s.q1[k], 2)}` : '' })));
+      linie(x, H, p > 0 && !aus, steht, u);
+      /* ein Kasten je Satz, darin die Module; ab 130 Kästen wird abgeschnitten */
+      const X0 = 470, B = W - X0 - 190, zeigt = Math.min(130, e.x), k = sum(s.v1), g = raster(Math.max(zeigt, 1), B, H - 40, 1.15, 74), sp = Math.ceil(Math.sqrt(k)), ze = Math.ceil(k / sp), z = Math.min(g.w * .86 / sp, g.h * .84 / ze); x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Sätze für ${K}${e.x > zeigt ? ` (die ersten ${zeigt})` : ''}`, X0, 18);
+      for (let i = 0; i < zeigt; i++) { const gx = X0 + i % g.sp * g.w, gy = 32 + Math.floor(i / g.sp) * g.h, da = i < n, art = da ? '' : steht ? 'fehlt' : 'leer'; x.strokeStyle = da ? '#7e97b4' : steht ? F.loss : 'rgba(170,200,235,.25)'; x.lineWidth = 1.2; x.fillStyle = da ? '#1b2a3e' : 'transparent'; x.beginPath(); x.roundRect(gx + 1.5, gy + 1.5, g.w - 4, g.h - 4, 5); x.fill(); x.stroke();
+        for (let m = 0; m < k; m++) modul(x, gx + g.w / 2 + (m % sp - (sp - 1) / 2) * z, gy + g.h / 2 + (Math.floor(m / sp) - (ze - 1) / 2) * z, z * .88, m < s.v1[0] ? 0 : 1, art); }
+      frachter(x, W, H, N ? flug * flug : 0, N && flug > 0);
+      set('z1', zahl(e.x)); set('z2', zahl(n), aus ? (steht ? 'loss' : 'gain') : ''); set('z3', zeig ? ROH[s.eng].n : '…'); set('z4', steht ? 'steht' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
+    }, () => zeigeBericht(ber, e.stufe, 'Der Bau'), 'zusage');
+  }
+
+  /* ================= Bilanz ================= */
+  function bilanz() {
+    const { s } = S, su = summe(), max = S.F.reduce((a, q) => a + q.wert, 0) + 2 * P.STUFEN.gut, kauf = S.log.filter(l => l.wie === 'kauf');
+    if (!S.fertig) { S.fertig = true; const d = lies(), b = d.best || {}, alt = b[s.st.key]; S.standVor = Object.values(b).length ? Math.max(...Object.values(b)) : null; if (!S.still) merke({ ...d, best: { ...b, [s.st.key]: alt == null ? su : Math.max(alt, su) } }); }
+    const zaehlt = Math.max(su, S.standVor == null ? -1e9 : S.standVor), art = { allein: 'allein', tipp: 'mit Tipp', kauf: 'Ingenieurin' }, farbe = v => v > 0 ? 'gain' : v < 0 ? 'loss' : 'dim', andere = STATIONEN.filter(m => m !== s.st);
+    app.innerHTML = topbar() + `<div class="panel frisch" style="max-width:1020px;margin:0 auto"><h3>Kapitel geschafft</h3><h2 style="font-size:28px;margin-top:3px">Zwei Funksprüche, ${s.st.kurz} und ${s.st.zwei.kurz}</h2>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:26px;margin-top:8px"><table>${S.log.map(l => l.art === 'frage' ? `<tr><td>${LEUTE[l.was.wer]}: ${l.was.merke}</td><td class="small dim" style="white-space:nowrap">${art[l.wie]}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>` : `<tr><td class="hell"><b>${l.text}</b></td><td class="small dim" style="white-space:nowrap">${WORT[l.wie].toLowerCase()}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>`).join('')}<tr class="summe"><td>Kapitel</td><td></td><td class="n">${pkt(su)}</td></tr></table>
+      <div class="stack"><div><p class="dim">Von ${max} möglichen Punkten</p><p style="font:800 44px/1.1 Bahnschrift,system-ui;color:${su >= 0 ? F.akzent : F.loss}">${pkt(su)}</p><p style="margin-top:4px">Dein Stand: <b class="hell">${zahl(P.START + zaehlt, 0)}</b>${zaehlt > su ? ', denn es zählt dein bestes Ergebnis.' : '.'}</p></div>
+        ${kauf.length ? `<p>${kauf.length === 1 ? 'Eine Lösung kam' : `${kauf.length} Lösungen kamen`} von der Ingenieurin. Im nächsten Durchgang kannst du dir die Punkte zurückholen.</p>` : ''}
+        <p>Funkt zuerst ${andere[0].kurz} oder ${andere[1].kurz}, sieht es anders aus: andere Baupläne, andere Tanks, ein anderer Zwischenfall.</p>
+        <div class="row"><button class="btn" data-act="heim" id="weiter">Andere Station wählen</button><button class="btn ghost" data-act="start" data-k="${s.st.key}">Noch einmal: ${s.st.kurz}</button></div></div></div></div>`;
+  }
+
+  /* ================= Eingaben ================= */
+  function zeigeWege(kn) { const g = app.querySelector('.goz'); if (!g) return; g.classList.toggle('wahl', !!kn); g.querySelectorAll('.weg').forEach(w => w.classList.toggle('an', w.dataset.a === kn || w.dataset.b === kn)); }
+  ['pointerover', 'pointerdown'].forEach(n => app.addEventListener(n, e => { const k = e.target.closest && e.target.closest('[data-kn]'); if (k) zeigeWege(k.dataset.kn); else if (n === 'pointerdown' || e.pointerType === 'mouse') zeigeWege(''); }));
+  app.addEventListener('input', e => { if (!S) return; const id = e.target.id, v = e.target.value; if (/^ein-/.test(id)) { S.ein[+id.slice(4)] = v; const m = document.getElementById('meldung'); if (m) m.textContent = ''; } else if (id === 'r-t') { S.r = v; rechner(); } else if (/^v[ab]-/.test(id)) S.mr[id.slice(0, 2)][+id.slice(3)] = v; });
+  app.addEventListener('keydown', e => { if (e.key !== 'Enter' || !S) return; const id = e.target.id || ''; if (/^v[ab]-/.test(id)) { e.preventDefault(); return mrRechne(); } if (!/^ein-/.test(id)) return; e.preventDefault(); const leer = [...app.querySelectorAll('[id^=ein-]')].find(f => !f.value.trim()); if (leer && leer !== e.target) return leer.focus(); ABLAUF[S.nr].typ === 'frage' ? antworte() : los(); });
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+    if (a === 'start') { start(b.dataset.k, +Q.get('seed') || 0, WUNSCH); return render(); }
+    if (a === 'heim') { S = null; return render(); }
+    if (a === 'ende') { if (S.fertig || confirm('Kapitel abbrechen? Dieser Durchgang zählt dann nicht.')) { S = null; render(); } return; }
+    if (a === 'mr') return mrWaehle(b.dataset.k);
+    if (a === 'mrweg') { S.mr[b.dataset.k] = ''; S.mr.aus = null; S.mr.hinweis = ''; return maleMr(); }
+    if (a === 'mrleer') { S.mr.a = S.mr.b = ''; S.mr.aus = null; S.mr.hinweis = ''; return maleMr(); }
+    if (a === 'mrlos') return mrRechne();
+    if (a === 'antwort') return antworte();
+    if (a === 'tipp') { S.tipp = true; return render(); }
+    if (a === 'kauf') return loese(S.F[ABLAUF[S.nr].i], 'kauf');
+    if (a === 'los') return los();
+    if (a === 'weiter') return weiter();
+  });
+
+  /* Zum Prüfen: ?seed=7&lage=A|B|C&ereignis=leck|harmlos|verh&engpass=klein|anders legt die Partie fest; ?station=tycho#schritt=n (0 bis 12) springt hinein,
+     davor wird richtig geantwortet, mit &falsch wird gekauft und schlecht entschieden. ?fast: ohne Animation. ?ausfall=teile|bedarf|saetze. */
+  const WUNSCH = { lage: Q.get('lage'), ereignis: Q.get('ereignis'), engpass: Q.get('engpass') };
+  const h = /schritt=(\d+)/.exec(location.hash);
+  if (h) {
+    start(Q.get('station') || 'tycho', +Q.get('seed') || 7, WUNSCH); S.still = true; const ziel = Math.min(12, +h[1]), schlecht = Q.has('falsch');
+    while (S.nr < ziel) { const a = ABLAUF[S.nr], { s } = S; if (a.typ === 'frage') { const q = S.F[a.i], wie = schlecht ? 'kauf' : a.i === 4 ? 'tipp' : 'allein'; S.log.push({ nr: S.nr, id: q.id, wie, punkte: P.punkteFrage(q.wert, wie), was: q, art: 'frage' }); notiere(q); }
+      else if (a.typ === 'bestellung') entschieden(schlecht ? (sum(s.fehlt) ? [0, 0, 0] : s.bedarf) : s.fehlt);
+      else if (a.typ === 'zusage') entschieden(schlecht ? s.soll + Math.max(3, Math.round(s.soll * .3)) : s.soll);
+      else if (S.offen) { S.log.push(S.offen); S.offen = null; }
+      S.nr++; }
+  }
+  passe(); render();
+})();
+</script>
+</body>
+</html>

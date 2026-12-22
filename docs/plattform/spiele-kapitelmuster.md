@@ -35,7 +35,7 @@ Richtwert aus dem Preiskampf: acht Fragen (fünf kleine, drei große) und zwei E
 - **Stufe 1, Tipp** („Im Büro nachfragen“): nennt die gesuchte Kennzahl, halbiert den Bonus.
 - **Stufe 2, Beratung**: Lösung und Rechenweg gegen Punkte.
 - Die Namen gehören ins Szenario (Büro, Gutachten, Funkspruch).
-- Falsche Versuche kosten nichts. Weiter geht es, wenn die Antwort stimmt, notfalls gekauft. Eine andere Sperre gibt es nicht.
+- Der erste falsche Versuch blendet den Tipp ein, damit gilt der halbe Bonus. Weitere falsche Versuche kosten nichts. Weiter geht es, wenn die Antwort stimmt, notfalls gekauft. Eine andere Sperre gibt es nicht.
 - **Fehlerrückmeldung automatisch**, keine eigenen Texte je Frage: falsches Vorzeichen, knapp daneben, Wert ist im Kapitel etwas anderes, sonst ein allgemeiner Satz.
 
 ## Punkte
@@ -57,16 +57,38 @@ Punkte sind vom Geld im Szenario getrennt: Ein Kapitel kann mit Verlust enden un
 - **Rechts Werkzeuge:** Diagramm und Rechner.
 - Rechner: zuerst ein normaler Taschenrechner; ein Feld für x erscheint nur, wenn die Eingabe ein x enthält.
 - Diagramme nennen in der Legende, was sie zeigen (auch zu welchem Preis), und lassen sich mit Maus oder Finger ablesen, aber nur so genau, dass die Rechenfragen nötig bleiben.
+- **Läufe** dauern fest ein paar Sekunden (Richtwert 6), ohne Tempowahl und ohne „Überspringen“ (Autor, 2026-12-22).
+- **Bericht nach dem Lauf:** zeigt Szenario, eigene Entscheidung und Mathematik zusammen, etwa als Tabelle der Möglichkeiten mit der eigenen Wahl darin (Vorbild: Abendshow, im Preiskampf noch nicht umgesetzt).
 - Alles passt bei 1366 × 768 ohne Scrollen.
 
 ## Prüfen
 
 Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lässt. Je Kapitel: viele Partien über alle Lagen, beste Entscheidung gegen Durchprobieren, Sollwerte in Python gegengerechnet, Ertrag einfacher Ratestrategien, Bildschirme aufgenommen, ein Durchlauf geklickt. Vorbild: `pruefe_logik.js` im Prototyp.
 
+## Erfahrungen aus den Prototypen
+
+- **Rolle und Anlass müssen zusammenpassen.** „Wie viele Bären trage ich?“ aus dem Mund einer Kellnerin irritierte; als Bühnenhelferin, die Gewinne überreicht, ist die Frage klar.
+- **Die aktuelle Lage bleibt sichtbar**, bis entschieden ist (Rad mit zwei Gewinnfeldern auch bei der Wette).
+- **Kein unmotivierter Wechsel der Perspektive** im Lauf („derselbe Abend 10 000-mal“). Besser läuft das Ereignis in dem Diagramm mit, das man schon kennt.
+- **Abwechslung über das Werkzeug:** Fällt der Rechner bei einer Frage aus, muss das Diagramm gelesen werden.
+- **Wahrscheinlichkeiten ausschreiben:** „mit einer Wahrscheinlichkeit von mindestens 90 %“, nicht „mit mindestens 90 %“.
+- **Weniger Einstellungen:** Was sich fest wählen lässt, wird nicht zur Option.
+- **Technik:** Spalten mit `minmax(0, …)`, sonst dehnen lange Formeln das Layout. Höhe mit guten und schlechten Eingaben messen, auch nach Fehlversuch und gekaufter Lösung.
+
+## Wie es weitergeht
+
+Schritt 1 ist mit dem Autor vereinbart (2026-12-22), die weiteren sind vorgeschlagen.
+
+1. Dritter Prototyp: Außenposten, „Zwei Funksprüche“ (`docs/prototypen/aussenposten-funksprueche/`), weil Vektoren und Matrizen neue Anforderungen stellen. Gebaut am 2026-12-22, Sichtung durch den Autor offen.
+2. Gemeinsamen Baustein herauslösen, dabei Avatare und Kulissen aufwerten und den Bericht des Preiskampfs angleichen.
+3. Planspiele einzeln umstellen, zuerst Velotec und Bude. Die Tempowahl in Bude, Deadstock und Außenposten könnte dabei wegfallen (Frage an den Autor offen).
+
+Empfohlen vor Schritt 3: die Prototypen mit einigen Lernenden spielen.
+
 ## Offen
 
-- Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude (`docs/prototypen/bude-abendshow/AUFTRAG.md`).
+- Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude, als Prototyp gebaut am 2026-12-22 (`docs/prototypen/bude-abendshow/`). Erster Eindruck des Autors: „richtig gut“. Der Zeitraffer mit 10 000 Abenden wirkte unvermittelt, stattdessen läuft der Abend jetzt in der Verteilung mit. Der Autor hält beide Prototypen in Logik, Mathematik und Zahlenziehung für sehr gut (2026-12-22).
 - Erprobung mit Lernenden: Länge, Härte der Wertung, Verständlichkeit des Umschlags (Mindestpreis nennen, bevor das Angebot aufgedeckt wird). Den Umschlag will der Autor weiterverfolgen.
 - Avatare realistischer und professioneller gestalten (Autor, später).
-- Gemeinsamer Baustein für Punkte, Hilfen, Rückmeldung und Bildschirmgerüst: erst herauslösen, wenn das zweite Kapitel steht.
+- Gemeinsamer Baustein für Punkte, Hilfen, Rückmeldung und Bildschirmgerüst: erst herauslösen, wenn das dritte Kapitel steht (siehe „Wie es weitergeht“).
 - Anbindung an `planspiele/kasse.js` und die Schlösser (heute Beträge in Spielwährung und „gemeistert“). Summe über alle Spiele.

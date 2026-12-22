@@ -290,8 +290,8 @@
     const { s, e1: e } = S, { f, p, cap, modell: m } = s, gr = Math.max(1, schritt(cap / 18)), G = x => f.G(x, p);
     const gruppen = []; for (let a = 0; a < e.x; a += gr) { const b = Math.min(e.x, a + gr); gruppen.push({ a, b, n: p * (b - a) - (f.K(b) - f.K(a)) }); }
     app.innerHTML = topbar() + `<div class="stack"><div class="zaehler"><div><span class="small dim">Gebaut und verkauft</span><b id="z1"></b></div><div><span class="small dim">Bringt ein, abzüglich Material und Lohn</span><b id="z2"></b></div><div><span class="small dim">Ergebnis im Quartal</span><b id="z3"></b></div></div>
-      <div class="panel"><canvas id="lauf" style="height:276px"></canvas><p class="small dim" id="text" style="margin-top:6px;min-height:22px"></p></div><div class="panel" id="bericht" style="min-height:150px"><button class="btn ghost" data-act="springe">Überspringen</button></div></div>`;
-    const c = document.getElementById('lauf'), dauer = e.x ? Math.min(9, 1.2 + gruppen.length * .5) : 1.6, ber = P.berichtMenge(s, e);
+      <div class="panel"><canvas id="lauf" style="height:276px"></canvas><p class="small dim" id="text" style="margin-top:6px;min-height:22px"></p></div><div class="panel" id="bericht" style="min-height:150px"><p class="dim">Das Quartal läuft. Lohnt sich deine Stückzahl?</p></div></div>`;
+    const c = document.getElementById('lauf'), dauer = e.x ? 6 : 1.6, ber = P.berichtMenge(s, e);
     const xs = [0, e.x, e.best.x], werte = xs.map(G).concat(0, -f.d), spanne = Math.max(...werte) - Math.min(...werte), lo = Math.min(...werte) - .14 * spanne, hi = Math.max(...werte) + .16 * spanne; let t0 = 0, u = FAST ? 1 : 0;
     function male() {
       const x = fit(c), W = c.clientWidth, H = c.clientHeight, hof = 74, A = achsen(x, W, H - hof, { xM: cap, lo, hi, L: 58, nx: 9 }), xn = Math.round(e.x * u), fertig = u >= 1;
@@ -312,7 +312,7 @@
       const rot = gruppen.filter(g => g.n < 0).length;
       document.getElementById('text').textContent = !e.x ? 'Die festen Kosten laufen trotzdem weiter.' : `Jeder Anhänger im Bild steht für ${gr === 1 ? 'einen gebauten' : 'bis zu ' + zahl(gr)}. Grün: bringt mehr ein, als er zusätzlich kostet. Rot: kostet mehr.` + (fertig && rot === gruppen.length ? ' Hier war keine Gruppe im Plus.' : '');
     }
-    const ende = () => { raf = 0; u = 1; male(); zeigeBericht(ber, e.stufe); }; S.springe = () => { cancelAnimationFrame(raf); raf = 0; ende(); }; S.zeichne = male;
+    const ende = () => { raf = 0; u = 1; male(); zeigeBericht(ber, e.stufe); }; S.zeichne = male;
     if (S.log.some(l => l.art === 'menge') || FAST) return ende();
     male(); raf = requestAnimationFrame(function tick(now) { if (!t0) t0 = now; u = Math.min(1, (now - t0) / 1000 / dauer); if (u >= 1) return ende(); male(); raf = requestAnimationFrame(tick); });
   }
@@ -320,8 +320,8 @@
   /* ---------- Lauf 2: Der Umschlag geht auf, danach die vier Quartale ---------- */
   function laufVertrag() {
     const { s, e2: e } = S, { g, pU, v } = s, ber = P.berichtVertrag(s, e);
-    app.innerHTML = topbar() + `<div class="stack"><div class="panel"><canvas id="lauf" style="height:380px"></canvas></div><div class="panel" id="bericht" style="min-height:150px"><button class="btn ghost" data-act="springe">Überspringen</button></div></div>`;
-    const c = document.getElementById('lauf'), dauer = 6.5; let t0 = 0, u = FAST ? 1 : 0; const teil = (a, b) => { const w = Math.max(0, Math.min(1, (u - a) / (b - a))); return w * w * (3 - 2 * w); };
+    app.innerHTML = topbar() + `<div class="stack"><div class="panel"><canvas id="lauf" style="height:380px"></canvas></div><div class="panel" id="bericht" style="min-height:150px"><p class="dim">Der Umschlag geht auf. Kommt der Vertrag zustande?</p></div></div>`;
+    const c = document.getElementById('lauf'), dauer = 6; let t0 = 0, u = FAST ? 1 : 0; const teil = (a, b) => { const w = Math.max(0, Math.min(1, (u - a) / (b - a))); return w * w * (3 - 2 * w); };
     function male() {
       const x = fit(c), W = c.clientWidth, H = c.clientHeight, auf = teil(.12, .32), zeig = teil(.32, .48), jahr = teil(.52, 1); x.clearRect(0, 0, W, H); x.textAlign = 'center';
       /* Umschlag */
@@ -344,7 +344,7 @@
           if (an >= 1 && (e.an || fertig)) { x.fillStyle = e.an ? F.text : F.dim; x.font = '600 14px system-ui'; x.fillText((e.an ? '' : 'wäre: ') + sgn(v.G), bx + 6, v.G >= 0 ? by + 18 : by - 8); } } }
       if (e.an && zeig >= 1) for (let k = 0; k < 2; k++) anhaenger(x, 96 + k * 110, H - 30, 1.15, s.modell.key, F.akzent);
     }
-    const ende = () => { raf = 0; u = 1; male(); zeigeBericht(ber, e.stufe); }; S.springe = () => { cancelAnimationFrame(raf); raf = 0; ende(); }; S.zeichne = male;
+    const ende = () => { raf = 0; u = 1; male(); zeigeBericht(ber, e.stufe); }; S.zeichne = male;
     if (S.log.some(l => l.art === 'vertrag') || FAST) return ende();
     male(); raf = requestAnimationFrame(function tick(now) { if (!t0) t0 = now; u = Math.min(1, (now - t0) / 1000 / dauer); if (u >= 1) return ende(); male(); raf = requestAnimationFrame(tick); });
   }
@@ -378,7 +378,6 @@
     if (a === 'tipp') { S.tipp = true; return render(); }
     if (a === 'kauf') return loese(S.F[ABLAUF[S.nr].i], 'kauf');
     if (a === 'los') return los();
-    if (a === 'springe') return S.springe();
     if (a === 'kx') { const k = zweit() && neuBekannt() ? S.s.g : S.s.f; S.r.t = k.text; document.getElementById('r-t').value = S.r.t; rechner(); return document.getElementById('r-x').focus(); }
     if (a === 'weiter') return weiter();
   });
