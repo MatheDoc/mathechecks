@@ -8,7 +8,7 @@
         {
             "frage": "Welche Schreibweise bedeutet: Wahrscheinlichkeit von \\(A\\) unter der Bedingung \\(B\\)?",
             "antworten": ["\\(P_B(A)\\)", "\\(P_A(B)\\)", "\\(P(A\\cap B)\\)", "\\(P(A\\cup B)\\)"],
-            "fehler": ["Bedingung und betrachtetes Ereignis vertauscht", "Das Wort ‚unter‘ fälschlich als Schnittmenge gedeutet", "Das gemeinsame Auftreten fälschlich als Oder-Ereignis gedeutet"]
+            "fehler": ["Bedingung und betrachtetes Ereignis vertauscht", "Das Wort ‚unter‘ fälschlich als Schnittmenge gedeutet", "Bedingte Wahrscheinlichkeit als Oder-Ereignis gedeutet"]
         },
         {
             "frage": "Was beschreibt \\(P_{\\overline{A}}(B)\\)?",
@@ -16,7 +16,7 @@
             "fehler": ["Bedingung, Ereignis und Komplement vertauscht", "Komplement der Bedingung fälschlich auf beide Ereignisse übertragen", "Bedingte Wahrscheinlichkeit mit Vereinigungsmenge verwechselt"]
         },
         {
-            "frage": "Welche Schreibweise passt zu: \\(B\\) tritt ein, obwohl als Bedingung \\(A\\) nicht eingetreten ist?",
+            "frage": "Welche Schreibweise bedeutet: Wahrscheinlichkeit, dass \\(B\\) eintritt, wenn \\(A\\) nicht eingetreten ist?",
             "antworten": ["\\(P_{\\overline{A}}(B)\\)", "\\(P_A(\\overline{B})\\)", "\\(P_B(\\overline{A})\\)", "\\(P(\\overline{A}\\cap\\overline{B})\\)"],
             "fehler": ["Das Komplement dem betrachteten Ereignis statt der Bedingung zugeordnet", "Bedingung und betrachtetes Ereignis vertauscht", "Das Eintreten von B fälschlich durch sein Komplement ersetzt"]
         },
@@ -43,7 +43,7 @@
         {
             "frage": "Was bedeutet \\(P_B(\\overline{A})\\)?",
             "antworten": ["Wahrscheinlichkeit, dass \\(A\\) nicht eintritt, unter der Bedingung \\(B\\)", "Wahrscheinlichkeit, dass \\(B\\) nicht eintritt, unter der Bedingung \\(A\\)", "Wahrscheinlichkeit, dass \\(A\\) und \\(B\\) nicht eintreten", "Wahrscheinlichkeit, dass \\(A\\) nicht eintritt oder \\(B\\) eintritt"],
-            "fehler": ["Bedingung und betrachtetes Gegenereignis vertauscht", "Bedingte Wahrscheinlichkeit mit dem gemeinsamen Gegenereignis verwechselt", "Bedingte Wahrscheinlichkeit als Oder-Ereignis gedeutet"]
+            "fehler": ["Rollen von \\(A\\) und \\(B\\) vertauscht", "Bedingte Wahrscheinlichkeit mit dem gemeinsamen Gegenereignis verwechselt", "Bedingte Wahrscheinlichkeit als Oder-Ereignis gedeutet"]
         },
         {
             "frage": "Welche Schreibweise bedeutet: \\(A\\) und \\(B\\) treten beide ein?",

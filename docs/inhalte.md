@@ -128,7 +128,7 @@ Gilt in allen Modulen (Skript, Beispiele, Training, Test, Warm-Up, Video, Arbeit
 
 Gilt in allen Modulen (Skript, Beispiele, Widgets, Training, Test, Warm-Up, Video, Arbeitsblatt):
 
-- **Vier-Felder-Tafel:** erstes Ereignis ($A$, im Baum die erste Stufe) in den Spalten, zweites ($B$) in den Zeilen, Summen in letzter Spalte und letzter Zeile. Felder einheitlich nummeriert (Slots der Aufgabengeneratoren, Warm-Up, Video; im Training stehen die Eingaben direkt in den Zellen): ① $A\cap B$, ② $A\cap\overline{B}$, ③ $\overline{A}\cap B$, ④ $\overline{A}\cap\overline{B}$, ⑤ $P(A)$, ⑥ $P(\overline{A})$, ⑦ $P(B)$, ⑧ $P(\overline{B})$.
+- **Vier-Felder-Tafel:** Köpfe sind die Ereignisse selbst, ohne $P$ ($A$, $\overline{A}$, $B$, $\overline{B}$, für die Summen $\Sigma$; wie in den Abiturprüfungen, 2026-12-23), denn innen stehen $P(A\cap B)$ usw., nicht $P(A)$; alle Zellen zentriert. Erstes Ereignis ($A$, im Baum die erste Stufe) in den Spalten, zweites ($B$) in den Zeilen, Summen in letzter Spalte und letzter Zeile. Felder einheitlich nummeriert (Slots der Aufgabengeneratoren, Warm-Up, Video; im Training stehen die Eingaben direkt in den Zellen): ① $A\cap B$, ② $A\cap\overline{B}$, ③ $\overline{A}\cap B$, ④ $\overline{A}\cap\overline{B}$, ⑤ $P(A)$, ⑥ $P(\overline{A})$, ⑦ $P(B)$, ⑧ $P(\overline{B})$.
 
   |                | $A$ | $\overline{A}$ | $\Sigma$ |
   | -------------- | --- | -------------- | -------- |

@@ -742,26 +742,26 @@ function buildVftTable(spec) {
         <thead>
         <tr>
             <th></th>
-            <th>\\(P(A)\\)</th>
-            <th>\\(P(\\overline{A})\\)</th>
-            <th class="vft-sum"></th>
+            <th>\\(A\\)</th>
+            <th>\\(\\overline{A}\\)</th>
+            <th class="vft-sum">\\(\\Sigma\\)</th>
         </tr>
         </thead>
         <tbody>
         <tr>
-            <td>\\(P(B)\\)</td>
+            <td>\\(B\\)</td>
             <td>${cell(1)}</td>
             <td>${cell(3)}</td>
             <td class="vft-sum">${cell(7)}</td>
         </tr>
         <tr>
-            <td>\\(P(\\overline{B})\\)</td>
+            <td>\\(\\overline{B}\\)</td>
             <td>${cell(2)}</td>
             <td>${cell(4)}</td>
             <td class="vft-sum">${cell(8)}</td>
         </tr>
         <tr class="vft-sum-row">
-            <td></td>
+            <td>\\(\\Sigma\\)</td>
             <td>${cell(5)}</td>
             <td>${cell(6)}</td>
             <td class="vft-sum">1</td>

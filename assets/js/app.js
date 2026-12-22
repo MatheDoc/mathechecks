@@ -1,6 +1,6 @@
-import { initTrainingModule } from "./modules/training.js?v=20261221-blatt";
+import { initTrainingModule } from "./modules/training.js?v=20261223-vft";
 import { initRecallModule } from "./modules/recall.js?v=20261221-blatt";
-import { initFeynmanModule } from "./modules/feynman.js?v=20261221-blatt";
+import { initFeynmanModule } from "./modules/feynman.js?v=20261223-vft";
 import { initTestModule } from "./modules/test.js?v=20261221-blatt";
 import { initCheckAnker } from "./modules/check-anker.js?v=20261221-blatt";
 import { initSkriptHeadingNav } from "./modules/skript-heading-nav.js?v=20261221-blatt";

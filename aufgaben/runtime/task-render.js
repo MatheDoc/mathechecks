@@ -1,5 +1,5 @@
 import { answerPartSolutions, answerToPreview, evaluateAnswerFields, noneCheckboxOf } from "./answers.js?v=20261216-gruppe";
-import { renderVisual } from "./task-visuals.js?v=20261215-zahlformat";
+import { renderVisual } from "./task-visuals.js?v=20261223-vft";
 import { stopActiveSpeechInput } from "../../assets/js/modules/ui/speech-input.js?v=20261212-spalten";
 import { gruppiereZahltext } from "../../assets/js/utils/zahlformat.js";
 

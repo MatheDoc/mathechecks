@@ -486,6 +486,9 @@
     vertical-align: middle;
 }
 
+/* Vier-Felder-Tafeln (Blatt, Training, Lösungsblatt) zentriert wie in der App */
+.ab-dokument table.vft-table tr > :is(th, td) { text-align: center; }
+
 /* Schreibraum bleibt bei seinem Auftrag: kein Umbruch zwischen Auftrag und Karofläche */
 .ab-inhalt :has(+ .ab-raum) { break-after: avoid; break-inside: avoid; }
 .ab-teilaufgaben > li { break-inside: avoid; }

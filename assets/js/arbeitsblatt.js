@@ -14,7 +14,7 @@
 //   [data-ab-test="i,j,…"|"auto"]      Abschlusscheck (Indizes 0-basiert, je Blatt gewählt); auto = Fragen 1, 3, 5, 7, 9
 //   .ab-loesung[data-titel]            Lösung im Text der Quelldatei, wandert ins Lösungsblatt
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261221-blatt";
-import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261215-zahlformat";
+import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261223-vft";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261217-papier";
 import { enhanceCheckJumpNav } from "./modules/ui/check-jump-nav.js";
@@ -95,6 +95,9 @@ async function beispiel(host) {
 // Inhalt darf geschweifte Klammern bis zur Tiefe 2 enthalten (z. B. MC-Option $\int_{13}^{21} a(t)\,dt$).
 const CLOZE = /\{\d+:(MC|MULTICHOICE|NUMERICAL_OPT|NUMERICAL|SHORTANSWER):((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g;
 
+// Auswahlfelder mit mehr Optionen stehen nicht als Kästchen auf dem Blatt, sondern als Karofläche.
+const MAX_KREUZE = 16;
+
 function numerischeFelder(text) {
     return [...String(text).matchAll(CLOZE)]
         .filter((m) => m[1] === "NUMERICAL")
@@ -161,12 +164,18 @@ function clozeDruck(text, mitDiagramm = false) {
     let rechnen = false;
     let optional = false;
     let keine = false;
+    let formulieren = false;
     const ersetze = (druck) =>
         roh.replace(CLOZE, (m, typ, inhalt) => {
             if (typ === "MC" || typ === "MULTICHOICE") {
                 auswahl = true;
                 const optionen = inhalt.split("~").filter(Boolean);
                 if (!druck) return optionen.find((o) => o.startsWith("="))?.slice(1) ?? "";
+                // Sehr lange Auswahllisten (Deutungen mit 24 Optionen) werden auf Papier frei formuliert.
+                if (optionen.length > MAX_KREUZE) {
+                    formulieren = true;
+                    return "";
+                }
                 const kaesten = optionen.map((o) => `<span class="ab-kreuz">${o.replace(/^=/, "")}</span>`).join("");
                 return `<span class="ab-optionen">${kaesten}</span>`;
             }
@@ -200,7 +209,7 @@ function clozeDruck(text, mitDiagramm = false) {
         html += '<span class="ab-optionen"><span class="ab-kreuz">existiert nicht</span></span>';
         if (keine) loesung = "existiert nicht";
     }
-    const raum = rechnen ? 4 : ablesen ? 1 : auswahl ? 0 : 2;
+    const raum = rechnen ? 4 : ablesen ? 1 : formulieren ? 2 : auswahl ? 0 : 2;
     return { html, loesung, raum };
 }
 
