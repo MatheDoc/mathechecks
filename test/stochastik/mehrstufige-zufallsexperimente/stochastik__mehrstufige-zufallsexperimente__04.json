@@ -2,7 +2,7 @@
     "fragen": [
         {
             "frage": "Welche Ergebnismenge gehört zu einem zweistufigen Baum mit \\(A,\\overline{A}\\) und danach \\(B,\\overline{B}\\)?",
-            "antworten": ["\\(\\{AB,A\\overline{B},\\overline{A}B,\\overline{A}\\overline{B}\\}\\)", "\\(\\{A,\\overline{A},B,\\overline{B}\\}\\)", "\\(\\{AB,\\overline{A}\\overline{B}\\}\\)", "\\(\\{A\\cap\\overline{A},B\\cap\\overline{B}\\}\\)"],
+            "antworten": ["\\(\\{AB,A\\overline{B},\\overline{A}B,\\overline{A}\\,\\overline{B}\\}\\)", "\\(\\{A,\\overline{A},B,\\overline{B}\\}\\)", "\\(\\{AB,\\overline{A}\\,\\overline{B}\\}\\)", "\\(\\{A\\cap\\overline{A},B\\cap\\overline{B}\\}\\)"],
             "fehler": ["Einzelne Stufen statt vollständige Ergebnisse aufgelistet", "Nur zwei von vier Pfaden aufgenommen", "Unmögliche Schnitte von Ereignis und Gegenereignis gewählt"]
         },
         {
@@ -24,8 +24,8 @@
             ]
         },
         {
-            "frage": "Es gilt \\(P(A\\cap B)=0{,}2\\) und \\(P(\\overline{A}\\cap B)=0{,}05\\). Wie groß ist \\(P(B)\\)?",
-            "antworten": ["\\(0{,}25\\)", "\\(0{,}2\\)", "\\(0{,}01\\)", "\\(0{,}15\\)"],
+            "frage": "Es gilt \\(P(A\\cap B)=0{,}3\\) und \\(P(\\overline{A}\\cap B)=0{,}1\\). Wie groß ist \\(P(B)\\)?",
+            "antworten": ["\\(0{,}4\\)", "\\(0{,}3\\)", "\\(0{,}03\\)", "\\(0{,}2\\)"],
             "fehler": ["Nur einen der beiden B-Pfade berücksichtigt", "Pfade multipliziert", "Differenz statt Summe gebildet"],
             "vorlage": {
                 "frage": "Es gilt \\(P(A\\cap B)=[[a]]\\) und \\(P(\\overline{A}\\cap B)=[[b]]\\). Wie groß ist \\(P(B)\\)?",
@@ -33,8 +33,8 @@
             },
             "rechnung": {"r": "a+b", "f2": "a*b", "f3": "a-b"},
             "varianten": [
-                {"a": "0{,}2", "b": "0{,}05", "r": "0{,}25", "f2": "0{,}01", "f3": "0{,}15"},
                 {"a": "0{,}3", "b": "0{,}1", "r": "0{,}4", "f2": "0{,}03", "f3": "0{,}2"},
+                {"a": "0{,}2", "b": "0{,}05", "r": "0{,}25", "f2": "0{,}01", "f3": "0{,}15"},
                 {"a": "0{,}4", "b": "0{,}1", "r": "0{,}5", "f2": "0{,}04", "f3": "0{,}3"},
                 {"a": "0{,}35", "b": "0{,}15", "r": "0{,}5", "f2": "0{,}0525", "f3": "0{,}2"},
                 {"a": "0{,}12", "b": "0{,}08", "r": "0{,}2", "f2": "0{,}0096", "f3": "0{,}04"}
@@ -42,22 +42,22 @@
         },
         {
             "frage": "Welcher Teil des Baumdiagramms entspricht \\(A\\cap B\\)?",
-            "antworten": ["Der vollständige Pfad AB", "Alle Pfade, auf denen A oder B vorkommt", "Nur der erste Ast A", "Die Pfade \\(A\\overline{B}\\) und \\(\\overline{A}B\\)"],
+            "antworten": ["Der vollständige Pfad \\(AB\\)", "Alle Pfade, auf denen \\(A\\) oder \\(B\\) vorkommt", "Nur der erste Ast \\(A\\)", "Die Pfade \\(A\\overline{B}\\) und \\(\\overline{A}B\\)"],
             "fehler": ["Schnittmenge mit Vereinigung verwechselt", "Nur eine Stufe statt des gemeinsamen Ereignisses betrachtet", "Ereignis ‚genau eines‘ gewählt"]
         },
         {
-            "frage": "Die Pfadwahrscheinlichkeiten sind \\(P(AB)=0{,}2\\), \\(P(A\\overline{B})=0{,}3\\), \\(P(\\overline{A}B)=0{,}05\\), \\(P(\\overline{A}\\overline{B})=0{,}45\\). Wie groß ist \\(P(A\\cup B)\\)?",
-            "antworten": ["\\(0{,}55\\)", "\\(0{,}2\\)", "\\(0{,}35\\)", "\\(0{,}45\\)"],
+            "frage": "Die Pfadwahrscheinlichkeiten sind \\(P(AB)=0{,}15\\), \\(P(A\\overline{B})=0{,}25\\), \\(P(\\overline{A}B)=0{,}35\\), \\(P(\\overline{A}\\,\\overline{B})=0{,}25\\). Wie groß ist \\(P(A\\cup B)\\)?",
+            "antworten": ["\\(0{,}75\\)", "\\(0{,}15\\)", "\\(0{,}6\\)", "\\(0{,}25\\)"],
             "fehler": ["Nur Schnittmenge berücksichtigt", "Nur Pfade mit genau einem Ereignis addiert", "Gegenereignis der Vereinigung gewählt"],
             "vorlage": {
-                "frage": "Die Pfadwahrscheinlichkeiten sind \\(P(AB)=[[a]]\\), \\(P(A\\overline{B})=[[b]]\\), \\(P(\\overline{A}B)=[[c]]\\), \\(P(\\overline{A}\\overline{B})=[[d]]\\). Wie groß ist \\(P(A\\cup B)\\)?",
+                "frage": "Die Pfadwahrscheinlichkeiten sind \\(P(AB)=[[a]]\\), \\(P(A\\overline{B})=[[b]]\\), \\(P(\\overline{A}B)=[[c]]\\), \\(P(\\overline{A}\\,\\overline{B})=[[d]]\\). Wie groß ist \\(P(A\\cup B)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[a]]\\)","\\([[f2]]\\)","\\([[d]]\\)"]
             },
             "rechnung": {"d": "1-a-b-c", "r": "a+b+c", "f2": "b+c"},
             "varianten": [
+                {"a": "0{,}15", "b": "0{,}25", "c": "0{,}35", "d": "0{,}25", "r": "0{,}75", "f2": "0{,}6"},
                 {"a": "0{,}2", "b": "0{,}3", "c": "0{,}05", "d": "0{,}45", "r": "0{,}55", "f2": "0{,}35"},
                 {"a": "0{,}1", "b": "0{,}4", "c": "0{,}2", "d": "0{,}3", "r": "0{,}7", "f2": "0{,}6"},
-                {"a": "0{,}15", "b": "0{,}25", "c": "0{,}35", "d": "0{,}25", "r": "0{,}75", "f2": "0{,}6"},
                 {"a": "0{,}25", "b": "0{,}15", "c": "0{,}2", "d": "0{,}4", "r": "0{,}6", "f2": "0{,}35"},
                 {"a": "0{,}12", "b": "0{,}28", "c": "0{,}2", "d": "0{,}4", "r": "0{,}6", "f2": "0{,}48"},
                 {"a": "0{,}3", "b": "0{,}3", "c": "0{,}15", "d": "0{,}25", "r": "0{,}75", "f2": "0{,}45"}
@@ -65,13 +65,13 @@
         },
         {
             "frage": "Welche Pfade gehören zu \\(A\\cup B\\)?",
-            "antworten": ["\\(AB,A\\overline{B},\\overline{A}B\\)", "Nur \\(AB\\)", "\\(A\\overline{B},\\overline{A}B\\)", "Nur \\(\\overline{A}\\overline{B}\\)"],
+            "antworten": ["\\(AB,A\\overline{B},\\overline{A}B\\)", "Nur \\(AB\\)", "\\(A\\overline{B},\\overline{A}B\\)", "Nur \\(\\overline{A}\\,\\overline{B}\\)"],
             "fehler": ["Vereinigung mit Schnittmenge verwechselt", "Fall, in dem beide Ereignisse eintreten, ausgelassen", "Gegenereignis der Vereinigung gewählt"]
         },
         {
-            "frage": "Es gilt \\(P(A\\overline{B})=0{,}3\\) und \\(P(\\overline{A}B)=0{,}05\\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
-            "antworten": ["\\(0{,}35\\)", "\\(0{,}015\\)", "\\(0{,}25\\)", "\\(0{,}5\\)"],
-            "fehler": ["Die beiden Pfade multipliziert", "Differenz statt Summe gebildet", "Erste Pfadwahrscheinlichkeit zum ersten Ast addiert"]
+            "frage": "Es gilt \\(P(A\\overline{B})=0{,}25\\) und \\(P(\\overline{A}B)=0{,}15\\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \\(A\\) und \\(B\\) eintritt?",
+            "antworten": ["\\(0{,}4\\)", "\\(0{,}0375\\)", "\\(0{,}1\\)", "\\(0{,}6\\)"],
+            "fehler": ["Die beiden Pfade multipliziert", "Differenz statt Summe gebildet", "Gegenwahrscheinlichkeit statt Summe der beiden Pfade berechnet"]
         },
         {
             "frage": "Wie groß ist \\(P(A\\cup\\overline{A})\\)?",
@@ -84,8 +84,8 @@
             "fehler": ["Unmögliches Ereignis mit sicherem Ereignis verwechselt", "Gegenereignis nicht berücksichtigt", "Gleichverteilung ohne Grundlage angenommen"]
         },
         {
-            "frage": "Am zweiten Ast von \\(A\\) zu \\(B\\) steht \\(0{,}4\\), insgesamt gilt aber \\(P(B)=0{,}25\\). Welche Aussage ist richtig?",
-            "antworten": ["Die Astwahrscheinlichkeit \\(0{,}4\\) ist nicht automatisch \\(P(B)\\)", "Es muss \\(P(B)=0{,}4\\) gelten", "Es muss \\(P(B)=0{,}1\\) gelten", "Die zweite Stufe darf keine Wahrscheinlichkeiten enthalten"],
+            "frage": "Am zweiten Ast von \\(A\\) zu \\(B\\) steht \\(0{,}8\\), insgesamt gilt aber \\(P(B)=0{,}35\\). Welche Aussage ist richtig?",
+            "antworten": ["Die Astwahrscheinlichkeit \\(0{,}8\\) ist nicht automatisch \\(P(B)\\)", "Es muss \\(P(B)=0{,}8\\) gelten", "Es muss \\(P(B)=0{,}28\\) gelten", "Die zweite Stufe darf keine Wahrscheinlichkeiten enthalten"],
             "fehler": ["Zweite Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit von B verwechselt", "Ast- und Gesamtwahrscheinlichkeit ohne passende Regel multipliziert", "Baumstruktur fälschlich als unzulässig angesehen"]
         }
     ]

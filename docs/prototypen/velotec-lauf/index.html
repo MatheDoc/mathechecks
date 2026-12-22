@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec · Entwurf Lauf</title>
+<style>
+  :root {
+    --bg: #0d0906; --panel: rgba(30,23,17,.9); --panel-hi: #2c241b; --border: rgba(255,200,140,.17);
+    --text: #eef4f8; --body: #c3ced8; --dim: #8496a6;
+    --erloes: #38c8e8; --kosten: #ff9a3c; --gain: #5fe39a; --loss: #ff6b7d; --akzent: #ffd24a; --r: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--body); font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); }
+  #app { max-width: 1320px; min-width: 1000px; margin: 0 auto; padding: 12px 24px 24px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 600; margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 4px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .brand { font: 800 19px/1 Bahnschrift, "Arial Narrow", system-ui; color: var(--text); letter-spacing: .08em; text-transform: uppercase; }
+  .brand i { color: var(--akzent); font-style: normal; }
+  .sp { flex: 1; }
+  .row { display: flex; align-items: center; gap: 6px; }
+  .dim { color: var(--dim); } .small { font-size: 14px; }
+  .btn { background: var(--akzent); color: #1a1400; border: 0; border-radius: 9px; padding: 7px 14px; font-weight: 700; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); font-weight: 600; padding: 5px 11px; }
+  .btn.ghost:hover { background: var(--panel-hi); }
+  .btn.ghost.on { border-color: var(--akzent); color: var(--akzent); background: var(--panel-hi); }
+  input[type=text] { background: #06090d; border: 1px solid rgba(160,200,230,.3); color: var(--akzent); border-radius: 8px; padding: 6px 8px; width: 70px; font: 600 15px ui-monospace, Consolas, monospace; text-align: right; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 16px; }
+  .zaehler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  .zaehler > div { background: #06090d; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+  .zaehler b { display: block; font: 700 22px/1.2 ui-monospace, Consolas, monospace; color: var(--text); }
+  .gain { color: var(--gain) !important; } .loss { color: var(--loss) !important; } .ce { color: var(--erloes) !important; } .ck { color: var(--kosten) !important; }
+  canvas { display: block; width: 100%; height: 452px; border-radius: 10px; background: #06090d; margin-top: 8px; }
+  .lg { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 5px 0 12px; vertical-align: -1px; }
+  #fuhre { font-size: 16px; color: var(--text); min-height: 24px; margin: 10px 0 2px; }
+  #hinweis { min-height: 22px; margin: 0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <span class="brand">Velo<i>tec</i> · Entwurf Lauf</span>
+    <span class="row"><span class="dim small">Quartal</span><span id="qs" class="row"></span></span>
+    <span class="row"><span class="dim small">Menge</span><span id="ms" class="row"></span><input type="text" id="menge" inputmode="decimal"><span class="small">ME</span></span>
+    <button class="btn" id="start">Quartal starten</button>
+    <span class="sp"></span>
+    <span class="row"><span class="dim small">Tempo</span><button class="btn ghost on" data-tempo="1">1×</button><button class="btn ghost" data-tempo="4">4×</button></span>
+  </div>
+  <div class="zaehler">
+    <div><span class="dim small">Produziert</span><b id="z-x"></b></div>
+    <div><span class="dim small">Erlös</span><b id="z-e" class="ce"></b></div>
+    <div><span class="dim small">Kosten</span><b id="z-k" class="ck"></b></div>
+    <div><span class="dim small">Gewinn</span><b id="z-g"></b></div>
+  </div>
+  <div class="panel">
+    <div class="row"><h3 id="titel"></h3><span class="sp"></span><span class="small dim" id="legende"></span></div>
+    <canvas id="c"></canvas>
+    <p id="fuhre"></p>
+    <p id="hinweis" class="small dim"></p>
+  </div>
+  <p class="small dim" style="margin:12px 0 0">Entwurf zum Ansehen, nicht ans Spiel angeschlossen. Zahlen der Ausgangslage (Satz 0), Lehrjahr. Eine Fuhre sind 50 Anhänger (0,5 ME). Nach dem Lauf: Zeiger auf eine Fuhre zeigt ihre Zahlen.</p>
+</div>
+<script>
+'use strict';
+/* Entwurf: Lauf eines Quartals im Lehrjahr von „Velotec führen“ (docs/plattform/spiele.md, „Lauf von Velotec“).
+   (a) Die Anhänger rollen Fuhre für Fuhre aus der Werkstatt; jede zeigt, was sie einbringt und kostet,
+       und wird rot, wenn sie mehr kostet, als sie einbringt.
+   (b) Das Blatt des Planbildschirms läuft mit: Die Fuhren stehen unter der Mengenachse des eigenen Diagramms. */
+const KO = { a: 0.5, b: 6, c: 30, d: 48, cap: 14 };
+const K = x => KO.a * x ** 3 - KO.b * x * x + KO.c * x + KO.d, Ks = x => 3 * KO.a * x * x - 2 * KO.b * x + KO.c;
+const QUARTALE = [
+  { titel: 'Die erste Bestellung', p: 39, blatt: 'ek', mengen: [6, 8.7, 11.5] },
+  { titel: 'Nur die Grenzkurven', p: 28, blatt: 'grenz', mengen: [5, 7.8, 10.5] },
+  { titel: 'Ein knausriger Großhändler', p: 17, blatt: 'stueck', mengen: [0, 6.7, 9] },
+];
+const F = { erloes: '#38c8e8', kosten: '#ff9a3c', gain: '#5fe39a', loss: '#ff6b7d', akzent: '#ffd24a', dim: '#8496a6', text: '#eef4f8', kv: '#b79cff', neutral: '#d8c9a8' };
+const NB = '\u00a0', DELTA = 0.5, T = 0.6, EPS = 1e-9;
+const zahl = (v, n = 2) => (v < -EPS ? '−' : '') + Math.abs(v).toFixed(n).replace('.', ',');
+const sgn = (v, n = 2) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(n).replace('.', ',');
+const $ = id => document.getElementById(id);
+
+let qi = 1, menge = 7.8, fuhren = [], t = 0, speed = 1, last = 0, raf = 0, zeig = -1;
+
+function baueFuhren(x, p) {
+  const f = []; let x0 = 0;
+  while (x0 < x - EPS) { const x1 = Math.min(x, x0 + DELTA), e = p * (x1 - x0), k = K(x1) - K(x0); f.push({ x0, x1, e, k, n: e - k }); x0 = x1; }
+  return f;
+}
+function fit(c) { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; }
+const ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+
+function anhaenger(x, cx, y, w, col, label) {
+  const b = Math.max(8, w - 5);
+  x.fillStyle = col; x.beginPath(); x.roundRect(cx - b / 2, y - 32, b, 24, 5); x.fill();
+  x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.moveTo(cx + b / 2, y - 13); x.lineTo(cx + b / 2 + 4, y - 13); x.stroke();
+  x.fillStyle = '#06090d'; x.beginPath(); x.arc(cx, y - 6, 6.5, 0, 7); x.fill();
+  x.strokeStyle = '#9aa7b3'; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, y - 6, 5.5, 0, 7); x.stroke();
+  if (label && b >= 28) { x.fillStyle = '#0b1016'; x.font = '700 12px system-ui'; x.textAlign = 'center'; x.fillText(label, cx, y - 16); }
+}
+function werkstatt(x, L, yHof, yStr) {
+  const x0 = 12, x1 = L - 22, y0 = yHof - 30, w = x1 - x0;
+  x.fillStyle = '#2c241b'; x.strokeStyle = 'rgba(255,200,140,.35)'; x.lineWidth = 1;
+  x.beginPath(); x.moveTo(x0, yStr); x.lineTo(x0, y0);
+  for (let i = 0; i < 3; i++) { x.lineTo(x0 + w * (i + 1) / 3, y0 - 16); x.lineTo(x0 + w * (i + 1) / 3, y0); }
+  x.lineTo(x1, yStr); x.closePath(); x.fill(); x.stroke();
+  x.fillStyle = '#0d0906'; x.fillRect(x1 - 34, yStr - 36, 34, 36);
+  x.strokeStyle = F.akzent; x.globalAlpha = .7; x.strokeRect(x1 - 34, yStr - 36, 34, 36); x.globalAlpha = 1;
+  x.textAlign = 'left'; x.fillStyle = F.akzent; x.font = '800 13px Bahnschrift, system-ui'; x.fillText('VELOTEC', x0 + 9, y0 + 20);
+  x.fillStyle = F.dim; x.font = '12px system-ui'; x.fillText('Fixkosten', x0 + 9, y0 + 40); x.fillStyle = F.loss; x.font = '600 12.5px system-ui'; x.fillText(`${zahl(KO.d, 0)}${NB}GE`, x0 + 9, y0 + 56);
+}
+
+function male() {
+  const Q = QUARTALE[qi], p = Q.p, c = $('c'), x = fit(c), W = c.clientWidth, H = c.clientHeight;
+  const L = 150, R = 16, yTop = 22, yAx = 300, yHof = 366, yStr = 432, xM = KO.cap;
+  const ek = Q.blatt === 'ek', hi = ek ? 600 : Q.blatt === 'grenz' ? 50 : 50, st = ek ? 100 : 10;
+  const X = v => L + (W - L - R) * v / xM, Y = v => yTop + (yAx - yTop) * (1 - v / hi);
+  const n = fuhren.length, done = Math.min(n, Math.floor(t / T + EPS)), cur = fuhren[done], u = cur ? (t - done * T) / T : 0;
+  const xNow = cur ? cur.x0 + (cur.x1 - cur.x0) * ease(u / 0.6) : menge;
+  x.clearRect(0, 0, W, H);
+  /* Gitter und Achsen */
+  x.font = '12.5px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1; x.textAlign = 'right';
+  for (let v = 0; v <= hi + EPS; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - R, Y(v)); x.stroke(); x.fillText(zahl(v, 0), L - 6, Y(v) + 4); }
+  x.textAlign = 'center';
+  for (let v = 0; v <= xM + EPS; v++) { x.beginPath(); x.moveTo(X(v), yAx); x.lineTo(X(v), yTop); x.stroke(); if (v < xM) x.fillText(zahl(v, 0), X(v), yAx + 16); }
+  x.textAlign = 'left'; x.fillText(ek ? 'GE' : 'GE/ME', L - 44, 12); x.textAlign = 'right'; x.fillText('ME', W - 2, yAx + 16);
+  /* Fuhrengrenzen: verbinden das Blatt mit dem Hof */
+  x.strokeStyle = 'rgba(255,255,255,.09)'; x.setLineDash([2, 4]);
+  fuhren.forEach(f => { x.beginPath(); x.moveTo(X(f.x1), yAx + 22); x.lineTo(X(f.x1), yHof); x.stroke(); }); x.setLineDash([]);
+  x.save(); x.beginPath(); x.rect(L, yTop, W - L - R, yAx - yTop); x.clip();
+  /* Fläche bis zur laufenden Menge: zwischen E und K bzw. zwischen Preis und Grenzkosten */
+  const oben = v => ek ? p * v : p, unten = v => ek ? K(v) : Ks(v), N = 140;
+  for (let i = 0; i < N; i++) { const a = xNow * i / N, b = xNow * (i + 1) / N, gut = oben((a + b) / 2) >= unten((a + b) / 2);
+    x.fillStyle = gut ? 'rgba(95,227,154,.3)' : 'rgba(255,107,125,.32)'; x.beginPath(); x.moveTo(X(a), Y(oben(a))); x.lineTo(X(b) + .6, Y(oben(b))); x.lineTo(X(b) + .6, Y(unten(b))); x.lineTo(X(a), Y(unten(a))); x.fill(); }
+  /* laufende oder angezeigte Fuhre als Spalte */
+  const mark = zeig >= 0 ? fuhren[zeig] : cur;
+  if (mark) { x.fillStyle = 'rgba(255,255,255,.09)'; x.fillRect(X(mark.x0), yTop, X(mark.x1) - X(mark.x0), yAx - yTop); }
+  const kurve = (f, col, x0 = 0, breit = 2.5) => { x.strokeStyle = col; x.lineWidth = breit; x.beginPath(); for (let i = 0; i <= 160; i++) { const v = x0 + (xM - x0) * i / 160; x.lineTo(X(v), Y(Math.min(f(v), hi * 3))); } x.stroke(); };
+  if (ek) { kurve(v => p * v, F.erloes); kurve(K, F.kosten); }
+  else { kurve(() => p, F.erloes); kurve(Ks, F.kosten);
+    if (Q.blatt === 'stueck') { kurve(v => K(v) / v, F.text, 0.4, 2); kurve(v => (K(v) - KO.d) / v, F.kv, 0.4, 2); } }
+  x.restore();
+  /* deine Menge */
+  if (menge > EPS) { x.strokeStyle = F.akzent; x.lineWidth = 1.5; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(X(menge), yTop); x.lineTo(X(menge), yHof); x.stroke(); x.setLineDash([]);
+    x.font = '600 12.5px system-ui'; const txt = `deine Menge: ${zahl(menge, 1)}${NB}ME`, tw = x.measureText(txt).width, li = X(menge) > W - 150, tx = X(menge) + (li ? -8 - tw : 8);
+    x.fillStyle = 'rgba(6,9,13,.85)'; x.fillRect(tx - 4, yTop + 1, tw + 8, 17); x.fillStyle = F.akzent; x.textAlign = 'left'; x.fillText(txt, tx, yTop + 14); }
+  /* Hof und Straße */
+  x.strokeStyle = 'rgba(255,200,140,.3)'; x.lineWidth = 1; x.beginPath(); x.moveTo(L, yHof + .5); x.lineTo(W - R, yHof + .5); x.moveTo(0, yStr + .5); x.lineTo(W, yStr + .5); x.stroke();
+  x.fillStyle = F.dim; x.font = '12.5px system-ui'; x.textAlign = 'right'; x.fillText('Hof: fertige Fuhren, jede unter ihrer Menge', W - R, yHof + 17); x.fillText('Straße', W - R, yStr + 16);
+  werkstatt(x, L, yHof, yStr);
+  const etikett = f => sgn(f.n, Math.abs(f.n) < 9.95 ? 1 : 0);
+  fuhren.forEach((f, i) => { if (i >= done) return; const cx = (X(f.x0) + X(f.x1)) / 2, w = X(f.x1) - X(f.x0);
+    if (i === zeig) { x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.strokeRect(X(f.x0) + 1, yHof - 36, w - 2, 36); }
+    anhaenger(x, cx, yHof, w, f.n >= 0 ? F.gain : F.loss, etikett(f)); });
+  if (cur) { const cx = (X(cur.x0) + X(cur.x1)) / 2, w = X(cur.x1) - X(cur.x0), a = ease(u / 0.6), b = ease((u - 0.6) / 0.4), gx = L - 40;
+    anhaenger(x, gx + (cx - gx) * a, yStr + (yHof - yStr) * b, w, F.neutral, ''); }
+  /* Zähler und Texte */
+  const still = menge < EPS, g = p * xNow - K(xNow);
+  $('z-x').textContent = `${zahl(xNow, 2)}${NB}ME`; $('z-e').textContent = `${zahl(p * xNow)}${NB}GE`; $('z-k').textContent = `${zahl(K(xNow))}${NB}GE`;
+  $('z-g').textContent = `${sgn(g)}${NB}GE`; $('z-g').className = g >= 0 ? 'gain' : 'loss';
+  const f = zeig >= 0 ? fuhren[zeig] : cur, nr = zeig >= 0 ? zeig : done;
+  if (f) $('fuhre').innerHTML = `<b>Fuhre ${nr + 1}</b> <span class="dim">(${zahl(f.x0, 1)} bis ${zahl(f.x1, 1)}${NB}ME)</span>: bringt <span class="ce">${zahl(f.e)}${NB}GE</span> ein, kostet <span class="ck">${zahl(f.k)}${NB}GE</span>, macht <b class="${f.n >= 0 ? 'gain' : 'loss'}">${sgn(f.n)}${NB}GE</b>`;
+  else { const rot = fuhren.filter(v => v.n < 0).length;
+    $('fuhre').innerHTML = still ? 'Kein Anhänger verlässt die Werkstatt.' : `<b>${n} Fuhren:</b> <span class="gain">${n - rot} bringen mehr ein, als sie kosten</span>, <span class="loss">${rot} kosten mehr, als sie einbringen</span>. Ergebnis mit Fixkosten: <b class="${g >= 0 ? 'gain' : 'loss'}">${sgn(g)}${NB}GE</b>`; }
+  const vorher = fuhren.slice(0, done), warGruen = vorher.some(v => v.n >= 0), gDone = cur ? p * cur.x0 - K(cur.x0) : g;
+  $('hinweis').textContent = still ? 'Die Werkstatt steht still. Die Fixkosten laufen weiter.'
+    : !cur ? (ek ? 'Der Abstand zwischen Erlös und Kosten ist der Gewinn.' : 'Die Fläche zwischen Preis und Grenzkosten über einer Fuhre ist das, was sie einbringt, minus das, was sie kostet.')
+    : cur.n < 0 && warGruen ? 'Diese Fuhre kostet mehr, als sie einbringt: Das Ergebnis fällt wieder.'
+    : cur.n < 0 ? 'Die ersten Fuhren kosten mehr, als sie einbringen.'
+    : gDone + cur.n < 0 ? 'Jede Fuhre bringt jetzt mehr ein, als sie kostet: Der Verlust schrumpft.' : 'Die Gewinnschwelle ist überschritten: Jede solche Fuhre vergrößert den Gewinn.';
+}
+function frame(now) {
+  const ende = fuhren.length * T;
+  t = Math.min(ende, t + Math.max(0, Math.min(.05, (now - last) / 1000)) * speed); last = now;
+  male();
+  raf = t < ende ? requestAnimationFrame(frame) : 0;
+}
+function los(fertig) {
+  const Q = QUARTALE[qi], v = parseFloat($('menge').value.replace(',', '.'));
+  menge = isFinite(v) ? Math.max(0, Math.min(KO.cap, Math.round(v * 10) / 10)) : 0; $('menge').value = zahl(menge, 1);
+  fuhren = baueFuhren(menge, Q.p); zeig = -1; t = fertig ? fuhren.length * T : 0; last = performance.now();
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+}
+function kopf() {
+  const Q = QUARTALE[qi], lg = (col, txt, erst) => `<i class="lg" style="background:${col}${erst ? ';margin-left:0' : ''}"></i>${txt}`;
+  $('qs').innerHTML = QUARTALE.map((q, i) => `<button class="btn ghost ${i === qi ? 'on' : ''}" data-q="${i}">${i + 1}</button>`).join('');
+  $('ms').innerHTML = Q.mengen.map(m => `<button class="btn ghost" data-m="${m}">${zahl(m, 1)}</button>`).join('');
+  $('titel').textContent = `Quartal ${qi + 1} · ${Q.titel} · Preis ${zahl(Q.p, 0)}${NB}GE/ME`;
+  $('legende').innerHTML = Q.blatt === 'ek' ? lg(F.erloes, 'Erlös E', 1) + lg(F.kosten, 'Kosten K')
+    : Q.blatt === 'grenz' ? lg(F.erloes, 'Grenzerlös E′', 1) + lg(F.kosten, 'Grenzkosten K′')
+    : lg(F.erloes, 'Preis p', 1) + lg(F.kosten, 'Grenzkosten K′') + lg(F.text, 'Stückkosten k') + lg(F.kv, 'variable Stückkosten k<sub>v</sub>');
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.q != null) { qi = +b.dataset.q; kopf(); $('menge').value = zahl(QUARTALE[qi].mengen[1], 1); los(); }
+  else if (b.dataset.m != null) { $('menge').value = zahl(+b.dataset.m, 1); los(); }
+  else if (b.dataset.tempo) { speed = +b.dataset.tempo; document.querySelectorAll('[data-tempo]').forEach(k => k.classList.toggle('on', k === b)); }
+  else if (b.id === 'start') los();
+});
+$('menge').addEventListener('keydown', ev => { if (ev.key === 'Enter') los(); });
+$('c').addEventListener('pointermove', ev => {
+  const c = $('c'), r = c.getBoundingClientRect(), v = (ev.clientX - r.left - 150) / (c.clientWidth - 166) * KO.cap;
+  const done = Math.min(fuhren.length, Math.floor(t / T + EPS)), i = fuhren.findIndex(f => v >= f.x0 && v < f.x1), neu = i >= 0 && i < done ? i : -1;
+  if (neu !== zeig) { zeig = neu; if (!raf) male(); }
+});
+$('c').addEventListener('pointerleave', () => { if (zeig !== -1) { zeig = -1; if (!raf) male(); } });
+addEventListener('resize', () => { if (!raf) male(); });
+/* Zum Prüfen: ?q=1..3, ?x=Menge, ?ende zeigt das Schlussbild */
+const PAR = new URLSearchParams(location.search);
+if (PAR.get('q')) qi = Math.max(0, Math.min(2, +PAR.get('q') - 1));
+kopf(); $('menge').value = PAR.get('x') || zahl(QUARTALE[qi].mengen[1], 1); los(PAR.has('ende'));
+</script>
+</body>
+</html>

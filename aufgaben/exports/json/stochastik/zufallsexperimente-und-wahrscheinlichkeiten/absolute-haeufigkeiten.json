@@ -51,13 +51,13 @@
     ]
   },
   {
-    "einleitung": "Ein angeblich verzauberter Würfel wird geworfen. Bevor man wirft, kann man einen Zauberspruch aufsagen. In einer Erhebung wurden insgesamt 207 Fälle beobachtet: 48 Fälle, in denen eine Sechs geworfen und ein Zauberspruch aufgesagt wird; 74 Fälle, in denen eine Sechs geworfen und kein Zauberspruch aufgesagt wird; 35 Fälle, in denen keine Sechs geworfen und ein Zauberspruch aufgesagt wird; 50 Fälle, in denen keine Sechs geworfen und kein Zauberspruch aufgesagt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. In einer Erhebung wurden insgesamt 207 Fälle beobachtet: 48 Fälle, in denen ein Paket als Expresssendung verschickt und am Tag nach der Abgabe zugestellt wird; 74 Fälle, in denen ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird; 35 Fälle, in denen ein Paket als Standardsendung verschickt und am Tag nach der Abgabe zugestellt wird; 50 Fälle, in denen ein Paket als Standardsendung verschickt und nicht am Tag nach der Abgabe zugestellt wird. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "ein Zauberspruch aufgesagt wird.",
-      "eine Sechs geworfen und kein Zauberspruch aufgesagt wird.",
-      "eine Sechs geworfen oder kein Zauberspruch aufgesagt wird.",
-      "entweder eine Sechs geworfen wird oder ein Zauberspruch aufgesagt wird.",
-      "weder eine Sechs geworfen noch ein Zauberspruch aufgesagt wird."
+      "ein Paket am Tag nach der Abgabe zugestellt wird.",
+      "ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird.",
+      "ein Paket als Expresssendung verschickt oder nicht am Tag nach der Abgabe zugestellt wird.",
+      "entweder ein Paket als Expresssendung verschickt wird oder ein Paket am Tag nach der Abgabe zugestellt wird.",
+      "ein Paket weder als Expresssendung verschickt noch am Tag nach der Abgabe zugestellt wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,4010:0,0010}",
@@ -119,13 +119,13 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. In einer Erhebung wurden insgesamt 268 Fälle beobachtet: 29 Fälle, in denen sie ein Spiel gewinnt und dopt; 71 Fälle, in denen sie ein Spiel gewinnt und nicht dopt; 85 Fälle, in denen sie ein Spiel verliert und dopt; 83 Fälle, in denen sie ein Spiel verliert und nicht dopt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
+    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. In einer Erhebung wurden insgesamt 268 Fälle beobachtet: 29 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt; 71 Fälle, in denen ein Spiel ein Heimspiel ist und die Mannschaft es nicht gewinnt; 85 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es gewinnt; 83 Fälle, in denen ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt. Ein Fall wird zufällig ausgewählt. Berechne die Wahrscheinlichkeit, dass",
     "fragen": [
-      "sie in einem Spiel nicht dopt.",
-      "sie ein Spiel gewinnt und nicht dopt.",
-      "sie ein Spiel verliert oder nicht dopt.",
-      "entweder sie ein Spiel gewinnt oder sie in einem Spiel nicht dopt.",
-      "sie ein Spiel weder gewinnt noch in dem Spiel dopt."
+      "die Mannschaft ein Spiel nicht gewinnt.",
+      "ein Spiel ein Heimspiel ist und die Mannschaft es nicht gewinnt.",
+      "ein Spiel ein Auswärtsspiel ist oder die Mannschaft es nicht gewinnt.",
+      "entweder ein Spiel ein Heimspiel ist oder die Mannschaft ein Spiel nicht gewinnt.",
+      "ein Spiel weder ein Heimspiel ist noch von der Mannschaft gewonnen wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,5746:0,0010}",

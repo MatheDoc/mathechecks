@@ -33,14 +33,14 @@
     ]
   },
   {
-    "einleitung": "Ein angeblich verzauberter Würfel wird geworfen. Bevor man wirft, kann man einen Zauberspruch aufsagen. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine Sechs geworfen.</li><li>$B$: Es wird ein Zauberspruch aufgesagt.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}23 $, dass $ P(B) = 0{,}2636 $ und dass die Wahrscheinlichkeit, dass eine Sechs geworfen und ein Zauberspruch aufgesagt wird, 11,73 % beträgt. Berechne (auf 4 NKS gerundet)",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}11 $, dass $ P(B) = 0{,}564 $ und dass die Wahrscheinlichkeit, dass ein Paket als Expresssendung verschickt und am Tag nach der Abgabe zugestellt wird, 10,12 % beträgt. Berechne (auf 4 NKS gerundet)",
     "fragen": [
       "$ P(A\\cup B) $.",
-      "die Wahrscheinlichkeit, dass kein Zauberspruch aufgesagt wird."
+      "die Wahrscheinlichkeit, dass ein Paket nicht am Tag nach der Abgabe zugestellt wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3763:0,0001}",
-      "{1:NUMERICAL:=0,7364:0,0001}"
+      "{1:NUMERICAL:=0,5728:0,0001}",
+      "{1:NUMERICAL:=0,4360:0,0001}"
     ]
   },
   {
@@ -77,14 +77,14 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. Wir betrachten die Ereignisse:<ul><li>$A$: Sie gewinnt ein Spiel.</li><li>$B$: Sie dopt in einem Spiel.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass sie in einem Spiel dopt, 49,04 % beträgt, dass $ P(A\\cap B) = 0{,}2852 $ und dass $ P(A\\cup B) = 0{,}8252 $. Berechne (auf 4 NKS gerundet)",
+    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Es ist bekannt, dass die Wahrscheinlichkeit, dass die Mannschaft ein Spiel gewinnt, 47,72 % beträgt, dass $ P(A\\cap B) = 0{,}2756 $ und dass $ P(A\\cup B) = 0{,}7216 $. Berechne (auf 4 NKS gerundet)",
     "fragen": [
-      "die Wahrscheinlichkeit, dass sie ein Spiel gewinnt.",
-      "die Wahrscheinlichkeit, dass sie ein Spiel verliert."
+      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist.",
+      "die Wahrscheinlichkeit, dass ein Spiel ein Auswärtsspiel ist."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6200:0,0001}",
-      "{1:NUMERICAL:=0,3800:0,0001}"
+      "{1:NUMERICAL:=0,5200:0,0001}",
+      "{1:NUMERICAL:=0,4800:0,0001}"
     ]
   },
   {
@@ -187,14 +187,14 @@
     ]
   },
   {
-    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft Neuware.</li><li>$B$: Ein Kunde reklamiert das Produkt.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}27 $, dass $ P(A\\cap B) = 0{,}2025 $ und dass $ P(A\\cup B) = 0{,}6496 $. Berechne (auf 4 NKS gerundet)",
+    "einleitung": "Ein Unternehmen verkauft neue und gebrauchte Beamer. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Kunde kauft Neuware.</li><li>$B$: Ein Kunde reklamiert das Produkt.</li></ul>Es ist bekannt, dass $ P(A) = 0{,}45 $, dass $ P(A\\cap B) = 0{,}0405 $ und dass $ P(A\\cup B) = 0{,}5215 $. Berechne (auf 4 NKS gerundet)",
     "fragen": [
       "die Wahrscheinlichkeit, dass ein Kunde ein Produkt reklamiert.",
       "die Wahrscheinlichkeit, dass ein Kunde Gebrauchtware kauft."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,5821:0,0001}",
-      "{1:NUMERICAL:=0,7300:0,0001}"
+      "{1:NUMERICAL:=0,1120:0,0001}",
+      "{1:NUMERICAL:=0,5500:0,0001}"
     ]
   },
   {

@@ -60,10 +60,12 @@
   tr.summe td { border-top: 2px solid var(--dim); color: var(--text); font-weight: 700; }
   input[type=text] { background: #06090d; border: 1px solid rgba(160,200,230,.3); color: var(--text); border-radius: 8px; padding: 8px 10px; width: 110px; font: 600 15px ui-monospace, Consolas, monospace; text-align: right; }
   input[type=text]:focus { outline: 2px solid var(--akzent); outline-offset: 1px; }
+  input.leer { border-color: var(--loss); }
+  .kfrage { margin-top: 12px; } .kalk-teil { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); } .kfrage p { margin: 0 0 6px; line-height: 1.4; }
   input.gross { width: 150px; font-size: 22px; padding: 10px 12px; color: var(--akzent); }
   .note { border-left: 2px solid var(--akzent); padding: 2px 0 2px 12px; }
   .auftrag { margin: 10px 0 14px; padding: 3px 0 3px 12px; border-left: 3px solid var(--akzent); color: var(--text); font-size: 17px; line-height: 1.4; font-weight: 600; }
-  .akte { background: #06090d; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; line-height: 2.1; }
+  .akte { background: #06090d; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; line-height: 2.1; } .akte .small { display: block; line-height: 1.4; margin-top: 4px; }
   .hero { padding: 46px 0 26px; max-width: 800px; }
   .hero p { font-size: 18px; }
   .hero .sub { font: 600 13px system-ui; letter-spacing: .2em; text-transform: uppercase; color: var(--akzent); margin-bottom: 10px; }
@@ -359,33 +361,47 @@ function quartale(key, M) {
   if (key === 'lehrjahr') {
     const nst = loese(-M.a, M.b, M.pA - M.c, -M.d).filter(x => x > 0), gs = nst[0], gg = nst[1], G1 = x => gewinnPoly(M, M.pA, x);
     const xw = M.b / (3 * M.a), n1 = Math.round(gs) + 2, n2 = 2, n3 = Math.max(2, Math.round(M.xBO) - 2);
-    /* Fragenvorrat der Kalkulation: je Quartal werden zwei gezogen (M.mix), damit ein neuer Start nicht nur andere Zahlen bringt */
+    /* Fragenvorrat der Kalkulation: je Quartal werden zwei gezogen (M.mix), damit ein neuer Start nicht nur andere Zahlen bringt.
+       Gefragt wird die Lage oder die Vorarbeit zur Entscheidung, nie die Entscheidung selbst oder ihr Ergebnis (kein G_max).
+       frage: Anlass im Szenario (Planbildschirm), ohne den Fachbegriff als Frage; label: kurzer Name (Bericht). */
     const zwei = (vorrat, r1, r2) => { const i = Math.floor(r1 * vorrat.length) % vorrat.length; let j = Math.floor(r2 * (vorrat.length - 1)) % (vorrat.length - 1); if (j >= i) j++; return [vorrat[i], vorrat[j]].sort((u, v) => vorrat.indexOf(u) - vorrat.indexOf(v)); };
-    const v1 = [{ id: 'fix', label: 'Fixkosten', einheit: 'GE', soll: M.d, tol: 4 },
-      { id: 'mp', label: 'Marktpreis je ME', einheit: 'GE/ME', soll: M.pA, tol: 1.5 },
-      { id: 'gs', label: 'Gewinnschwelle', einheit: 'ME', soll: gs, tol: 0.3 },
-      { id: 'gg', label: 'Gewinngrenze', einheit: 'ME', soll: gg, tol: 0.3 },
-      { id: 'gn', label: `Gewinn bei ${n1} ME`, einheit: 'GE', soll: G1(n1), tol: 6 },
-      { id: 'gmax', label: 'Maximaler Gewinn', einheit: 'GE', soll: bestPoly(M, M.pA).G, tol: 8 }];
-    const v2 = [{ id: 'kmin', label: 'Menge mit den niedrigsten Grenzkosten', einheit: 'ME', soll: xw, tol: 0.3 },
-      { id: 'ksmin', label: 'Niedrigste Grenzkosten', einheit: 'GE/ME', soll: M.Ks(xw), tol: 0.8 },
-      { id: 'ks0', label: 'Grenzkosten zu Beginn ($x=0$)', einheit: 'GE/ME', soll: M.Ks(0), tol: 1 },
-      { id: 'ksn', label: `Grenzkosten bei ${n2} ME`, einheit: 'GE/ME', soll: M.Ks(n2), tol: 1 }];
-    const v3 = [{ id: 'bm', label: 'Kurzfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BM, tol: 0.8 },
-      { id: 'bo', label: 'Langfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BO, tol: 0.8 },
-      { id: 'xbm', label: 'Betriebsminimum (Menge)', einheit: 'ME', soll: M.xBM, tol: 0.3 },
-      { id: 'xbo', label: 'Betriebsoptimum (Menge)', einheit: 'ME', soll: M.xBO, tol: 0.3 },
-      { id: 'kn', label: `Stückkosten bei ${n3} ME`, einheit: 'GE/ME', soll: M.K(n3) / n3, tol: 1 }];
+    const v1 = [{ id: 'fix', label: 'Fixkosten', einheit: 'GE', soll: M.d, tol: 4,
+        frage: 'Die Vermieterin der Halle will wissen, ob Velotec die Miete auch in einem Quartal ohne Aufträge trägt: Welche Kosten fallen an, wenn kein einziger Anhänger gebaut wird?' },
+      { id: 'mp', label: 'Marktpreis', einheit: 'GE/ME', soll: M.pA, tol: 1.5,
+        frage: 'Für den Kreditantrag fragt die Hausbank: Wie viel nimmt Velotec je ME ein?' },
+      { id: 'gs', label: 'Gewinnschwelle', einheit: 'ME', soll: gs, tol: 0.3,
+        frage: 'Der Meister fragt: Wie viel muss die Werkstatt mindestens bauen, damit kein Verlust entsteht?' },
+      { id: 'gg', label: 'Gewinngrenze', einheit: 'ME', soll: gg, tol: 0.3,
+        frage: 'Die Halle gibt mehr her, als sich lohnt. Der Meister fragt: Ab welcher Menge führen zusätzliche Anhänger in den Verlust?' },
+      { id: 'gn', label: `Gewinn bei ${n1} ME`, einheit: 'GE', soll: G1(n1), tol: 6,
+        frage: `Im Vorjahr hat Velotec ${n1} ME gebaut. Die Buchhalterin fragt: Welcher Gewinn bliebe heute bei dieser Menge?` }];
+    const v2 = [{ id: 'kmin', label: 'Menge mit den niedrigsten Grenzkosten', einheit: 'ME', soll: xw, tol: 0.3,
+        frage: 'Der Meister fragt: Bis zu welcher Menge wird jede weitere ME billiger als die vorige?' },
+      { id: 'ksmin', label: 'Niedrigste Grenzkosten', einheit: 'GE/ME', soll: M.Ks(xw), tol: 0.8,
+        frage: 'Ein Großkunde verhandelt über Rabatt und fragt: Was kostet Velotec eine zusätzliche ME im günstigsten Fall?' },
+      { id: 'ks0', label: 'Grenzkosten zu Beginn', einheit: 'GE/ME', soll: M.Ks(0), tol: 1,
+        frage: 'Die Entwicklung plant eine kleine Vorserie und fragt: Was kostet eine zusätzliche ME ganz am Anfang der Fertigung?' },
+      { id: 'ksn', label: `Grenzkosten bei ${n2} ME`, einheit: 'GE/ME', soll: M.Ks(n2), tol: 1,
+        frage: `Ein Händler nimmt bisher ${n2} ME ab und möchte etwas mehr. Er fragt: Was kostet Velotec dort eine zusätzliche ME?` }];
+    const v3 = [{ id: 'bm', label: 'Kurzfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BM, tol: 0.8,
+        frage: 'Die Hausbank fragt: Welchen Preis braucht Velotec mindestens, damit wenigstens die variablen Kosten gedeckt sind?' },
+      { id: 'bo', label: 'Langfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BO, tol: 0.8,
+        frage: 'Die Gesellschafter fragen: Welchen Preis braucht Velotec mindestens, damit auf Dauer alle Kosten gedeckt sind, auch die Fixkosten?' },
+      /* Betriebsminimum und -optimum als Menge fehlen bewusst: Sie liegen in allen Sätzen weniger als 0,5 ME neben der besten Menge */
+      { id: 'kn', label: `Stückkosten bei ${n3} ME`, einheit: 'GE/ME', soll: M.K(n3) / n3, tol: 1,
+        frage: `Die Buchhalterin rechnet ein Angebot über ${n3} ME durch: Was kostet eine ME bei dieser Menge im Schnitt?` },
+      { id: 'kvn', label: `Variable Stückkosten bei ${n3} ME`, einheit: 'GE/ME', soll: M.a * n3 * n3 - M.b * n3 + M.c, tol: 1,
+        frage: `Der Einkauf fragt nach Material und Lohn, ohne die Fixkosten: Was kostet eine ME im Schnitt, wenn Velotec ${n3} ME baut?` }];
     return [
       { typ: 'menge', graph: 'ek', ohneRechner: true, titel: 'Die erste Bestellung', p: M.pA, fix: M.d, akte: ['cap'],
         text: `Velotec ist noch eine Werkstatt mit zwölf Leuten. Ein Controlling gibt es nicht, nur die Kurven, die die Buchhalterin aus den letzten Jahren gezeichnet hat: Erlös und Kosten je nach Menge.`, auftrag: 'Lies ab: Bei welcher Menge ist der Gewinn am größten?',
-        kalk: zwei(v1, M.mix[0], M.mix[1]) },
+        kalk: zwei(v1, M.mix[0], M.mix[1]), vorrat: v1 },
       { typ: 'menge', graph: 'grenz', ohneRechner: true, titel: 'Nur die Grenzkurven', p: M.pB, fix: M.d, akte: ['p', 'cap'],
         text: `Die Buchhalterin ist im Urlaub und hat ein einziges Blatt dagelassen: Grenzerlös $E'$ und Grenzkosten $K'$. Der Marktpreis liegt bei ${zahl(M.pB)} GE/ME.`, auftrag: 'Lies an den Grenzkurven ab: Bei welcher Menge ist der Gewinn am größten?',
-        kalk: zwei(v2, M.mix[2], M.mix[3]) },
+        kalk: zwei(v2, M.mix[2], M.mix[3]), vorrat: v2 },
       { typ: 'menge', graph: 'stueck', ohneRechner: true, titel: 'Ein knausriger Großhändler', p: M.pC, fix: M.d, akte: ['p', 'cap', 'fix'],
         text: `Im letzten Quartal des Lehrjahrs zahlt der einzige Abnehmer nur ${zahl(M.pC)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen in jedem Fall weiter. Auf dem Blatt stehen Grenzkosten $K'$, Stückkosten $k$ und variable Stückkosten $k_v$.`, auftrag: 'Produzieren oder stillstehen? Trage die Menge mit dem besten Ergebnis ein: größter Gewinn oder kleinster Verlust.',
-        kalk: zwei(v3, M.mix[4], M.mix[5]) },
+        kalk: zwei(v3, M.mix[4], M.mix[5]), vorrat: v3 },
     ];
   }
   if (key === 'aluminium') {
@@ -905,12 +921,15 @@ if (typeof document !== 'undefined') (function () {
       : Q_.typ === 'limit' ? eing('limit', `Limit: $${pn}\\le$`, '') : Q_.typ === 'stufe' ? eing('a', 'Neuer Wert $a=$', '')
       : mono ? eing('preis', 'Preis', 'GE/ME') : (Q_.typ !== 'vertrag' || e.option === 'an') ? eing('x', 'Menge' + (Q_.typ === 'vertrag' ? ' je Quartal' : ''), 'ME') : '';
     const hinweis = neu && neu.hinweis != null ? neu.hinweis : Q_.typ === 'limit' ? `Bis zum Limit: ${Q_.lo}. Darüber: ${Q_.hi}.` : Q_.typ === 'stufe' ? 'Abgerechnet wird in diesem Quartal nur dieses Projekt: Rahmenvertrag minus Modernisierung.'
-      : Q_.ohneRechner ? 'Fahre mit dem Zeiger über das Diagramm: Es zeigt dir die Werte an jeder Stelle. Menge 0 heißt: Die Werkstatt steht still.'
+      : Q_.ohneRechner ? (Q_.graph === 'ek' ? 'Fahre mit dem Zeiger über das Diagramm: Es zeigt dir die Werte an jeder Stelle. ' : '') + 'Menge 0 heißt: Die Werkstatt steht still.'
       : mono ? 'Abgesetzt wird genau die Menge, die zu deinem Preis nachgefragt wird.' : Q_.typ === 'vertrag' ? '' : 'Menge 0 heißt: Das Werk steht still. Verkauft wird alles, was du produzierst.';
     const lesen = Q_.ohneRechner;
-    const kalk = Q_.kalk.length ? `<div class="panel"><h3>Kalkulation · freiwillig</h3>
-        <p class="small" style="margin-top:8px">${lesen ? 'Die Hausbank zahlt eine Prämie für jeden sauber abgelesenen Wert. Kleine Abweichungen lässt sie gelten. Ein Versuch je Wert.' : 'Die Hausbank zahlt eine Prämie für jede saubere Kalkulation. Auf zwei Nachkommastellen, ein Versuch.'}</p>
-        <table>${Q_.kalk.map(k => `<tr><td>${k.label}</td><td class="n"><input type="text" id="k-${k.id}" value="${esc(e['k-' + k.id] ?? '')}" placeholder="0,00" inputmode="decimal"> ${k.einheit}</td><td class="n gain">+${PRAEMIE}\u00a0GE</td></tr>`).join('')}</table></div>` : '';
+    /* Kalkulation: Pflicht vor dem Start (pruefe), je richtigem Wert Prämie, zählt zur Meisterregel.
+       Im Lehrjahr steht sie mit der Entscheidung in einem Kasten über dem Startknopf, sonst als eigener Kasten. */
+    const kalkInhalt = Q_.kalk.length ? `<h3>Kalkulation</h3>
+        <p class="small dim" style="margin:8px 0 0">${lesen ? '' : 'Auf zwei Nachkommastellen. '}Ein Versuch je Wert. Für „gemeistert“ muss mindestens die Hälfte stimmen.</p>
+        ${Q_.kalk.map(k => `<div class="kfrage"><p class="small">${k.frage || k.label}</p><div class="row"><input type="text" id="k-${k.id}" value="${esc(e['k-' + k.id] ?? '')}" placeholder="${lesen ? '0,0' : '0,00'}" inputmode="decimal"><span>${k.einheit}</span><span class="sp"></span><span class="gain small">+${PRAEMIE}\u00a0GE</span></div></div>`).join('')}` : '';
+    const kalk = kalkInhalt && !lesen ? `<div class="panel kalk">${kalkInhalt}</div>` : '';
     const fs = funktionen(M, Q_), fk = (fs.find(f => f.key === e['t-f']) || fs[0] || {}).key, ko = id => `<input type="text" class="ko" id="t-${id}" value="${esc(e['t-' + id] ?? '')}" inputmode="decimal">`;
     /* Werkzeuge der neuen Kapitel: Gleichung mit Funktionen (numerisch, kostenlos), Integral (Gebühr), Nebenrechnung (kostenlos) */
     const chips = (liste, act, sel) => liste.map(f => `<button class="btn ghost chip ${f.key === sel ? 'on' : ''}" data-act="${act}" data-v="${f.key}">$${f.tex}$</button>`).join('');
@@ -947,16 +966,17 @@ if (typeof document !== 'undefined') (function () {
       : ['Erlös und Kosten', `<i class="lg" style="background:${F.erloes};margin-left:0"></i>Erlös $E$${Q_.typ === 'kampagne' ? ' (gestrichelt: mit Kampagne)' : ''}<i class="lg" style="background:${F.kosten}"></i>Kosten $K$`];
     const lage = `<div class="panel"><h3>Die Lage</h3><h2 style="margin:6px 0 10px">${Q_.titel}</h2><p style="margin:0">${Q_.text}</p></div>
         <div class="panel"><h3>${Q_.ohneRechner ? (neu ? 'Was vorliegt' : 'Was die Werkstatt weiß') : 'Unterlagen des Controllings'}</h3><div class="akte" style="margin-top:10px">${unterlagen}</div>
-        <p class="dim small" style="margin:10px 0 0">${neu ? neu.einheiten : '$x$ in ME, Preise in GE/ME, Kosten in GE.'}</p></div>`;
+        ${neu || !Q_.ohneRechner ? `<p class="dim small" style="margin:10px 0 0">${neu ? neu.einheiten : '$x$ in ME, Preise in GE/ME, Kosten in GE.'}</p>` : ''}</div>`;
     const diagramm = h => Q_.art === 'region'
       ? `<div class="panel"><h3>${bild[0]}</h3>${Q_.optionen.map((o, i) => `<p class="small" style="margin:12px 0 4px"><b>${o.name}</b></p><canvas id="cp${i || ''}" style="height:230px"></canvas>`).join('')}<p class="small dim" style="margin:8px 0 0">${bild[1]}</p></div>`
       : `<div class="panel"><h3>${bild[0]}</h3><canvas id="cp" style="height:${h}px;margin-top:10px"></canvas><p class="small dim" style="margin:8px 0 0">${bild[1]}</p></div>`;
     const wahlPanel = `<div class="panel"><h3>Deine Entscheidung</h3>${Q_.auftrag ? `<p class="auftrag">${Q_.auftrag}</p>` : ''}<div style="margin-top:10px">${wahl}${feld}</div>
         <p class="dim small" style="margin-top:12px" id="absatz">${hinweis}</p>
+        ${kalkInhalt && lesen ? `<div class="kalk kalk-teil">${kalkInhalt}</div>` : ''}
         <p id="fehler" class="loss small"></p>
         <div class="row"><span class="sp"></span><button class="btn" data-act="los">Quartal starten</button></div></div>`;
     app.innerHTML = topbar() + (Q_.ohneRechner
-      ? `<div class="grid3" style="grid-template-columns:1fr 1.8fr 1fr"><div class="stack">${lage}</div><div class="stack">${diagramm(470)}</div><div class="stack">${wahlPanel}${kalk}</div></div>`
+      ? `<div class="grid3" style="grid-template-columns:1fr 1.8fr 1fr"><div class="stack">${lage}</div><div class="stack">${diagramm(470)}</div><div class="stack">${wahlPanel}</div></div>`
       : `<div class="grid3"><div class="stack">${lage}</div><div class="stack">${diagramm(215)}${wahlPanel}</div><div class="stack">${rechner}${kalk}</div></div>`);
     werkzeug();
   }
@@ -1147,7 +1167,14 @@ if (typeof document !== 'undefined') (function () {
       [[e, F.erloes], [k, F.kosten]].forEach(([v, cc]) => { x.fillStyle = cc; x.beginPath(); x.arc(A.X(m), A.Y(v), 4.5, 0, 7); x.fill(); }); }
     x.restore();
   }
+  /* Startprüfung: erst die Entscheidung, dann die Kalkulation (Pflicht: jedes Feld ausgefüllt) */
+  const kalkLeer = () => q().kalk.filter(k => parse(S.ein['k-' + k.id] ?? '') == null);
   function pruefe() {
+    const f = pruefeEntscheidung(); if (f) return f;
+    const n = kalkLeer().length;
+    return n ? (n === 1 ? 'Ein Feld der Kalkulation ist noch leer. ' : `${n} Felder der Kalkulation sind noch leer. `) + 'Fülle sie vor dem Start aus.' : '';
+  }
+  function pruefeEntscheidung() {
     const Q_ = q(), M = S.M, e = S.ein, mono = Q_.typ === 'preis' || Q_.typ === 'kampagne';
     if (Q_.typ === 'wahl') return e.option == null ? 'Wähle zuerst eine Region.' : '';
     if (Q_.typ === 'wert') { const E = Q_.eingabe, v = parse(e.v ?? '');
@@ -1295,8 +1322,111 @@ if (typeof document !== 'undefined') (function () {
     }
     anim.raf = requestAnimationFrame(frame);
   }
+  /* Lauf des Lehrjahrs: Das Blatt des Planbildschirms läuft mit, darunter rollen die Anhänger in Fuhren zu 0,5 ME aus der Werkstatt
+     und parken auf dem Hof unter ihrem Abschnitt der Mengenachse. Eine Fuhre trägt ihr Ergebnis (Erlös minus zusätzliche Kosten)
+     und ist grün oder rot; die Fläche über ihr (zwischen E und K bzw. zwischen Preis und K') ist genau dieses Ergebnis. */
+  function laufFuhren() {
+    const Q_ = q(), M = S.M, w = S.w, p = w.p, K = t => M.K(t, w.fix), Ks = M.Ks, xM = M.cap, menge = w.x, still = menge < EPS;
+    const ek = Q_.graph === 'ek', DELTA = 0.5, T = 0.5, NEUTRAL = '#d8c9a8';
+    const hi = ek ? Math.max(p * xM, K(xM)) * 1.04 : Q_.graph === 'grenz' ? Math.max(p * 1.6, Ks(0) * 1.3) : Math.ceil(M.BO * 2.2 / 10) * 10;
+    const fuhren = []; for (let x0 = 0; x0 < menge - EPS;) { const x1 = Math.min(menge, x0 + DELTA), e = p * (x1 - x0), k = K(x1) - K(x0); fuhren.push({ x0, x1, e, k, n: e - k }); x0 = x1; }
+    const lg = (col, t, erst) => `<i class="lg" style="background:${col}${erst ? ';margin-left:0' : ''}"></i>${t}`;
+    const legende = ek ? lg(F.erloes, 'Erlös $E$', 1) + lg(F.kosten, 'Kosten $K$') : Q_.graph === 'grenz' ? lg(F.erloes, "Grenzerlös $E'$", 1) + lg(F.kosten, "Grenzkosten $K'$")
+      : lg(F.erloes, 'Preis $p$', 1) + lg(F.kosten, "Grenzkosten $K'$") + lg(F.text, 'Stückkosten $k$') + lg(F.kv, 'variable Stückkosten $k_v$');
+    app.innerHTML = topbar(tempoKnopf()) + `
+      <div class="stack"><div class="zaehler">
+        <div><span class="dim small">Produziert</span><b id="z-x"></b></div>
+        <div><span class="dim small">Erlös</span><b id="z-e" class="ce"></b></div>
+        <div><span class="dim small">Kosten</span><b id="z-k" class="ck"></b></div>
+        <div><span class="dim small">Gewinn</span><b id="z-g"></b></div></div>
+      <div class="panel"><div class="row"><h3>Dein Blatt und der Hof</h3><span class="sp"></span><span class="small dim">${legende}</span></div>
+        <canvas id="c1" style="height:400px;margin-top:8px"></canvas>
+        <p id="fuhre" style="font-size:16px;color:var(--text);min-height:24px;margin:10px 0 2px"></p>
+        <div class="row"><span class="small dim" id="hinweis"></span><span class="sp"></span><button class="btn" data-act="bericht">Zum Quartalsbericht</button></div></div></div>`;
+    const c = document.getElementById('c1'), ende = fuhren.length * T, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u), pm = (v, n) => (v >= 0 ? '+' : '−') + zahl(Math.abs(v), n);
+    anim = { t: FAST || RUHIG ? ende : 0, speed: 1, last: performance.now(), raf: 0 };
+    const A = anim; let zeig = -1;
+    const L = 150, R = 16, yTop = 22;
+    function anhaenger(x, cx, y, b0, col, label) { const b = Math.max(8, b0 - 5);
+      x.fillStyle = col; x.beginPath(); x.roundRect(cx - b / 2, y - 32, b, 24, 5); x.fill();
+      x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.moveTo(cx + b / 2, y - 13); x.lineTo(cx + b / 2 + 4, y - 13); x.stroke();
+      x.fillStyle = '#06090d'; x.beginPath(); x.arc(cx, y - 6, 6.5, 0, 7); x.fill();
+      x.strokeStyle = '#9aa7b3'; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, y - 6, 5.5, 0, 7); x.stroke();
+      if (label && b >= 28) { x.fillStyle = '#0b1016'; x.font = '700 12px system-ui'; x.textAlign = 'center'; x.fillText(label, cx, y - 16); } }
+    function male() {
+      const x = fit(c), W = c.clientWidth, H = c.clientHeight, yStr = H - 20, yHof = H - 86, yAx = H - 152;
+      const X = v => L + (W - L - R) * v / xM, Y = v => yTop + (yAx - yTop) * (1 - v / hi);
+      const n = fuhren.length, done = Math.min(n, Math.floor(A.t / T + EPS)), cur = fuhren[done], u = cur ? (A.t - done * T) / T : 0;
+      const xNow = cur ? cur.x0 + (cur.x1 - cur.x0) * ease(u / 0.6) : menge;
+      x.clearRect(0, 0, W, H);
+      /* Gitter und Achsen */
+      const st = niceStep(hi / 6);
+      x.font = '12.5px system-ui'; x.fillStyle = F.dim; x.strokeStyle = 'rgba(160,200,230,.1)'; x.lineWidth = 1; x.textAlign = 'right';
+      for (let v = 0; v <= hi + EPS; v += st) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - R, Y(v)); x.stroke(); x.fillText(zahl(v, 0), L - 6, Y(v) + 4); }
+      x.textAlign = 'center';
+      for (let v = 0; v <= xM + EPS; v++) { x.beginPath(); x.moveTo(X(v), yAx); x.lineTo(X(v), yTop); x.stroke(); if (v < xM) x.fillText(zahl(v, 0), X(v), yAx + 16); }
+      x.textAlign = 'left'; x.fillText(ek ? 'GE' : 'GE/ME', L - 44, 12); x.textAlign = 'right'; x.fillText('ME', W - 2, yAx + 16);
+      /* Fuhrengrenzen: verbinden das Blatt mit dem Hof */
+      x.strokeStyle = 'rgba(255,255,255,.09)'; x.setLineDash([2, 4]);
+      fuhren.forEach(f => { x.beginPath(); x.moveTo(X(f.x1), yAx + 22); x.lineTo(X(f.x1), yHof); x.stroke(); }); x.setLineDash([]);
+      x.save(); x.beginPath(); x.rect(L, yTop, W - L - R, yAx - yTop); x.clip();
+      /* Fläche bis zur laufenden Menge: zwischen E und K bzw. zwischen Preis und Grenzkosten */
+      const oben = v => ek ? p * v : p, unten = v => ek ? K(v) : Ks(v), N = 140;
+      for (let i = 0; i < N; i++) { const a = xNow * i / N, b = xNow * (i + 1) / N, gut = oben((a + b) / 2) >= unten((a + b) / 2);
+        x.fillStyle = gut ? 'rgba(95,227,154,.3)' : 'rgba(255,107,125,.32)'; x.beginPath(); x.moveTo(X(a), Y(oben(a))); x.lineTo(X(b) + .6, Y(oben(b))); x.lineTo(X(b) + .6, Y(unten(b))); x.lineTo(X(a), Y(unten(a))); x.fill(); }
+      const mark = zeig >= 0 ? fuhren[zeig] : cur;
+      if (mark) { x.fillStyle = 'rgba(255,255,255,.09)'; x.fillRect(X(mark.x0), yTop, X(mark.x1) - X(mark.x0), yAx - yTop); }
+      const kurve = (f, col, x0 = 0, breit = 2.5) => { x.strokeStyle = col; x.lineWidth = breit; x.beginPath(); for (let i = 0; i <= 160; i++) { const v = x0 + (xM - x0) * i / 160; x.lineTo(X(v), Y(Math.min(f(v), hi * 3))); } x.stroke(); };
+      if (ek) { kurve(v => p * v, F.erloes); kurve(K, F.kosten); }
+      else { kurve(() => p, F.erloes); kurve(Ks, F.kosten);
+        if (Q_.graph === 'stueck') { kurve(v => K(v) / v, F.text, 0.4, 2); kurve(v => (K(v) - w.fix) / v, F.kv, 0.4, 2); } }
+      x.restore();
+      /* deine Menge */
+      if (!still) { x.strokeStyle = F.akzent; x.lineWidth = 1.5; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(X(menge), yTop); x.lineTo(X(menge), yHof); x.stroke(); x.setLineDash([]);
+        x.font = '600 12.5px system-ui'; const txt = `deine Menge: ${zahl(menge)}\u00a0ME`, tw = x.measureText(txt).width, tx = X(menge) + (X(menge) > W - 150 ? -8 - tw : 8);
+        x.fillStyle = 'rgba(6,9,13,.85)'; x.fillRect(tx - 4, yTop + 1, tw + 8, 17); x.fillStyle = F.akzent; x.textAlign = 'left'; x.fillText(txt, tx, yTop + 14); }
+      /* Hof, Straße, Werkstatt */
+      x.strokeStyle = 'rgba(255,200,140,.3)'; x.lineWidth = 1; x.beginPath(); x.moveTo(L, yHof + .5); x.lineTo(W - R, yHof + .5); x.moveTo(0, yStr + .5); x.lineTo(W, yStr + .5); x.stroke();
+      x.fillStyle = F.dim; x.font = '12.5px system-ui'; x.textAlign = 'right'; x.fillText('Hof: fertige Fuhren, jede unter ihrer Menge', W - R, yHof + 17);
+      { const wx0 = 12, wx1 = L - 22, wy = yHof - 30, ww = wx1 - wx0;
+        x.fillStyle = '#2c241b'; x.strokeStyle = 'rgba(255,200,140,.35)'; x.beginPath(); x.moveTo(wx0, yStr); x.lineTo(wx0, wy);
+        for (let i = 0; i < 3; i++) { x.lineTo(wx0 + ww * (i + 1) / 3, wy - 16); x.lineTo(wx0 + ww * (i + 1) / 3, wy); }
+        x.lineTo(wx1, yStr); x.closePath(); x.fill(); x.stroke();
+        x.fillStyle = '#0d0906'; x.fillRect(wx1 - 34, yStr - 36, 34, 36); x.strokeStyle = F.akzent; x.globalAlpha = .7; x.strokeRect(wx1 - 34, yStr - 36, 34, 36); x.globalAlpha = 1;
+        x.textAlign = 'left'; x.fillStyle = F.akzent; x.font = '800 13px Bahnschrift, system-ui'; x.fillText('VELOTEC', wx0 + 9, wy + 20);
+        x.fillStyle = F.dim; x.font = '12px system-ui'; x.fillText('Fixkosten', wx0 + 9, wy + 40); x.fillStyle = F.loss; x.font = '600 12.5px system-ui'; x.fillText(ge(w.fix, 0), wx0 + 9, wy + 56); }
+      fuhren.forEach((f, i) => { if (i >= done) return; const cx = (X(f.x0) + X(f.x1)) / 2, b = X(f.x1) - X(f.x0);
+        if (i === zeig) { x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.strokeRect(X(f.x0) + 1, yHof - 36, b - 2, 36); }
+        anhaenger(x, cx, yHof, b, f.n >= 0 ? F.gain : F.loss, pm(f.n, Math.abs(f.n) < 9.95 ? 1 : 0)); });
+      if (cur) { const cx = (X(cur.x0) + X(cur.x1)) / 2, a = ease(u / 0.6), b = ease((u - 0.6) / 0.4), gx = L - 40;
+        anhaenger(x, gx + (cx - gx) * a, yStr + (yHof - yStr) * b, X(cur.x1) - X(cur.x0), NEUTRAL, ''); }
+      /* Zähler und Texte */
+      const g = p * xNow - K(xNow), set = (id, t, cls) => { const el = document.getElementById(id); el.textContent = t; if (cls != null) el.className = cls; };
+      set('z-x', zahl(xNow, 2) + '\u00a0ME'); set('z-e', ge(p * xNow)); set('z-k', ge(K(xNow))); set('z-g', sgn(g), g >= 0 ? 'gain' : 'loss');
+      const f = zeig >= 0 ? fuhren[zeig] : cur, nr = zeig >= 0 ? zeig : done, rot = fuhren.filter(v => v.n < 0).length;
+      document.getElementById('fuhre').innerHTML = f ? `<b>Fuhre ${nr + 1}</b> <span class="dim">(${zahl(f.x0, 1)} bis ${zahl(f.x1, 1)}\u00a0ME)</span>: bringt <span class="ce">${ge(f.e)}</span> ein, kostet <span class="ck">${ge(f.k)}</span>, macht <b class="${f.n >= 0 ? 'gain' : 'loss'}">${sgn(f.n)}</b>`
+        : still ? 'Kein Anhänger verlässt die Werkstatt.' : `<b>${n} Fuhren:</b> <span class="gain">${n - rot} bringen mehr ein, als sie kosten</span>, <span class="loss">${rot} ${rot === 1 ? 'kostet' : 'kosten'} mehr, als sie ${rot === 1 ? 'einbringt' : 'einbringen'}</span>. Ergebnis mit Fixkosten: <b class="${g >= 0 ? 'gain' : 'loss'}">${sgn(g)}</b>`;
+      const warGruen = fuhren.slice(0, done).some(v => v.n >= 0), gDone = cur ? p * cur.x0 - K(cur.x0) : g;
+      document.getElementById('hinweis').textContent = still ? 'Die Werkstatt steht still. Die Fixkosten laufen weiter.'
+        : !cur ? (ek ? 'Der Abstand zwischen Erlös und Kosten ist der Gewinn. Zeiger auf eine Fuhre: ihre Zahlen.' : 'Die Fläche zwischen Preis und Grenzkosten über einer Fuhre ist ihr Ergebnis. Zeiger auf eine Fuhre: ihre Zahlen.')
+        : cur.n < 0 && warGruen ? 'Diese Fuhre kostet mehr, als sie einbringt: Das Ergebnis fällt wieder.'
+        : cur.n < 0 ? 'Die ersten Fuhren kosten mehr, als sie einbringen.'
+        : gDone + cur.n < 0 ? 'Jede Fuhre bringt jetzt mehr ein, als sie kostet: Der Verlust schrumpft.' : 'Die Gewinnschwelle ist überschritten: Jede solche Fuhre vergrößert den Gewinn.';
+    }
+    function frame(now) {
+      A.t = Math.min(ende, A.t + Math.max(0, Math.min(.05, (now - A.last) / 1000)) * A.speed); A.last = now;
+      male(); A.raf = A.t < ende ? requestAnimationFrame(frame) : 0;
+    }
+    /* nach dem Lauf: Zeiger auf eine Fuhre zeigt ihre Zahlen */
+    c.onpointermove = ev => { const r = c.getBoundingClientRect(), v = (ev.clientX - r.left - L) / (c.clientWidth - L - R) * xM;
+      const done = Math.min(fuhren.length, Math.floor(A.t / T + EPS)), i = fuhren.findIndex(f => v >= f.x0 && v < f.x1), nz = i >= 0 && i < done ? i : -1;
+      if (nz !== zeig) { zeig = nz; if (!A.raf) male(); } };
+    c.onpointerleave = () => { if (zeig !== -1) { zeig = -1; if (!A.raf) male(); } };
+    A.raf = requestAnimationFrame(frame);
+  }
   function lauf() {
     const Q_ = q(), M = S.M, w = S.w;
+    if (Q_.graph && w.typ === 'menge') return laufFuhren();
     if (Q_.welt === 'lz') return laufZyklus();
     if (Q_.welt === 'hm' && w.typ !== 'limit') return laufMarkt();
     if (w.typ === 'limit') return laufLimit();
@@ -1473,7 +1603,8 @@ if (typeof document !== 'undefined') (function () {
     app.innerHTML = topbar() + `<div class="grid2">
       <div class="panel stack"><div class="row"><h2>Quartalsbericht</h2><span class="sp"></span><span class="big ${L.netto >= 0 ? 'gain' : 'loss'}">${sgn(L.netto)}</span></div>
         <table><tr><td>Deine Entscheidung: ${deins}</td><td class="n">${sgn(w.G)}</td></tr>
-          ${L.kalk.map(k => `<tr><td>${k.label}: ${k.eingabe == null ? '<span class="pill">nicht kalkuliert</span>' : `${zahl(k.eingabe, 2)} <span class="pill ${k.ok ? 'ok' : 'no'}">${k.ok ? 'richtig' + (k.tol ? ', genau ' + zahl(k.soll, 2) : '') : 'falsch, richtig wäre ' + zahl(k.soll, 2)}</span>`}</td><td class="n">${sgn(k.ok ? PRAEMIE : 0, 0)}</td></tr>`).join('')}
+          ${L.kalk.map(k => { const mit = v => zahl(v, 2) + (k.einheit ? '\u00a0' + k.einheit : '');
+            return `<tr><td>${k.label}: ${k.eingabe == null ? '<span class="pill">nicht kalkuliert</span>' : `${mit(k.eingabe)} <span class="pill ${k.ok ? 'ok' : 'no'}">${k.ok ? 'richtig' + (k.tol ? ', genau ' + mit(k.soll) : '') : 'falsch, richtig wäre ' + mit(k.soll)}</span>`}</td><td class="n">${sgn(k.ok ? PRAEMIE : 0, 0)}</td></tr>`; }).join('')}
           ${L.gebuehr ? `<tr><td>Anfragen ans Controlling: ${L.gebuehr / GEBUEHR} × ${GEBUEHR}\u00a0GE</td><td class="n">${sgn(-L.gebuehr, 0)}</td></tr>` : ''}
           <tr class="summe"><td>Kasse ${ge(L.vor)} →</td><td class="n">${ge(L.nach)}</td></tr></table>
         <p class="note">${diff < 0.05 ? 'Besser ging es in diesem Quartal nicht.' : `Die beste Entscheidung wäre gewesen: ${bestes}. Das hätte ${sgn(w.bestG)} gebracht, also ${ge(diff)} mehr.`}</p>
@@ -1586,11 +1717,13 @@ if (typeof document !== 'undefined') (function () {
   }
 
   /* ---------- Eingaben ---------- */
-  app.addEventListener('input', e => { if (S && e.target.id) { S.ein[e.target.id.replace(/^e-/, '')] = e.target.value; werkzeug(); } });
+  app.addEventListener('input', e => { if (S && e.target.id) { S.ein[e.target.id.replace(/^e-/, '')] = e.target.value; e.target.classList.remove('leer'); werkzeug(); } });
   app.addEventListener('keydown', e => { if (e.key !== 'Enter' || !S || S.phase !== 'plan') return; if (/^e-/.test(e.target.id)) los(); else if (e.target.id === 't-x' || e.target.id === 't-al') anfrage(); else if (e.target.id === 'i-u' || e.target.id === 'i-o') integralAnfrage(); });
   const eingabe = () => ({ v: parse(S.ein.v ?? ''), x: parse(S.ein.x ?? ''), preis: parse(S.ein.preis ?? ''), limit: parse(S.ein.limit ?? ''), a: parse(S.ein.a ?? ''), option: S.ein.option });
   function los() {
-    const f = pruefe(); if (f) { document.getElementById('fehler').textContent = f; return; }
+    const f = pruefe();
+    const leer = kalkLeer().map(k => k.id); document.querySelectorAll('.kalk input').forEach(i => i.classList.toggle('leer', !pruefeEntscheidung() && leer.includes(i.id.slice(2))));
+    if (f) { document.getElementById('fehler').textContent = f; return; }
     S.w = werte(S.M, q(), eingabe());
     S.phase = 'lauf'; render();
   }

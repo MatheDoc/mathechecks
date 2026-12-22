@@ -108,26 +108,26 @@
     }
   },
   {
-    "einleitung": "Ein angeblich verzauberter Würfel wird geworfen. Bevor man wirft, kann man einen Zauberspruch aufsagen. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine Sechs geworfen.</li><li>$B$: Es wird ein Zauberspruch aufgesagt.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
-      "die Wahrscheinlichkeit, dass eine Sechs geworfen wird",
+      "die Wahrscheinlichkeit, dass ein Paket als Expresssendung verschickt wird",
       "$P(A \\cap B)$.",
       "$P(\\overline{A} \\cup \\overline{B})$.",
       "$P(A \\cap \\overline{A})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6500:0,0001}",
-      "{1:NUMERICAL:=0,3315:0,0001}",
-      "{1:NUMERICAL:=0,6685:0,0001}",
+      "{1:NUMERICAL:=0,2900:0,0001}",
+      "{1:NUMERICAL:=0,2668:0,0001}",
+      "{1:NUMERICAL:=0,7332:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.65,
-        "pba": 0.51,
-        "pbna": 0.74,
+        "pa": 0.29,
+        "pba": 0.92,
+        "pbna": 0.8,
         "givenSlots": [
           1,
           2,
@@ -252,26 +252,26 @@
     }
   },
   {
-    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. Wir betrachten die Ereignisse:<ul><li>$A$: Sie gewinnt ein Spiel.</li><li>$B$: Sie dopt in einem Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
+    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
-      "die Wahrscheinlichkeit, dass sie in einem Spiel nicht dopt",
-      "die Wahrscheinlichkeit, dass sie ein Spiel gewinnt und dopt",
-      "die Wahrscheinlichkeit, dass sie ein Spiel gewinnt oder dopt",
+      "die Wahrscheinlichkeit, dass die Mannschaft ein Spiel nicht gewinnt",
+      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist und die Mannschaft es gewinnt",
+      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist oder die Mannschaft es gewinnt",
       "$P(B \\cap \\overline{B})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2830:0,0001}",
-      "{1:NUMERICAL:=0,2838:0,0001}",
-      "{1:NUMERICAL:=0,8632:0,0001}",
+      "{1:NUMERICAL:=0,4361:0,0001}",
+      "{1:NUMERICAL:=0,3038:0,0001}",
+      "{1:NUMERICAL:=0,7501:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.43,
-        "pba": 0.66,
-        "pbna": 0.76,
+        "pa": 0.49,
+        "pba": 0.62,
+        "pbna": 0.51,
         "givenSlots": [
           1,
           2,
@@ -620,18 +620,18 @@
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3200:0,0001}",
-      "{1:NUMERICAL:=0,0992:0,0001}",
-      "{1:NUMERICAL:=0,9008:0,0001}",
-      "{1:NUMERICAL:=0,5412:0,0001}"
+      "{1:NUMERICAL:=0,2800:0,0001}",
+      "{1:NUMERICAL:=0,2324:0,0001}",
+      "{1:NUMERICAL:=0,7676:0,0001}",
+      "{1:NUMERICAL:=0,2900:0,0001}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.68,
-        "pba": 0.65,
-        "pbna": 0.69,
+        "pa": 0.72,
+        "pba": 0.08,
+        "pbna": 0.17,
         "givenSlots": [
           1,
           2,

@@ -54,7 +54,7 @@ Vor dem Schreiben für sich festlegen, ohne Rückfrage:
 - **Alle Zahlen per Python**, auch die der Lösungen. Zwischenergebnisse gerundet, aber jede Zeile mit den angegebenen Zahlen nachrechenbar.
 - **Schreibraum** nach der Tabelle im Regeldokument; Lücken mit `\luecke[Breite]` (5 mm je Zeichen, mindestens 15 mm); Ausfülltabellen mit `{: .ab-ausfuelltabelle}`; `data-raum` für lange Rechnungen.
 - Geschützte Leerzeichen (Zahl–Einheit, `z. B.`); im Zweifel mit `schuetze_leerzeichen` aus `aufgaben/core/typografie.py` nachziehen.
-- Vorhandene Skripte, Beispiele, Exporte und Tests nicht ändern, nur um das Blatt passend zu machen. Ein klarer Fehler dort wird korrigiert und in der Übergabe genannt; alles andere erst nach Rückfrage.
+- Quellen nicht verbiegen, nur damit das Blatt passt. Kleine Mängel in Test, Beispiel und Generator aber selbst beheben, ohne Rückfrage (Abschnitt „Mängel in Quellen selbst beheben“).
 
 ## 4. Rendern und selbst prüfen
 
@@ -92,16 +92,27 @@ Die Prüfungs-KI sieht nur das Papier (Seitenbilder, `blatt.txt`, `loesungen.txt
    - berechtigte Befunde abarbeiten (Zahlen per Python, neu bauen und rendern);
    - Befunde aus „Das Blatt als Ganzes“ zuerst: Sie wiegen schwerer als Einzelstellen;
    - Geschmacksfragen und Befunde gegen eine entschiedene Regel verwerfen, mit kurzem Grund; nicht im Kleinklein verlieren. Was der Nutzer bei der Sichtung grundsätzlich verwirft, kommt in den Abschnitt „Entschieden, nicht melden“ des Regeldokuments, damit die nächste Prüfung es nicht wieder meldet;
-   - Befunde zu Quelldaten (Export, Test, Beispiel, Skript): klare Fehler korrigieren, alles andere nicht ändern, sondern in der Übergabe nennen (Quellen wirken über das Blatt hinaus);
+   - Befunde zu Quelldaten (Export, Test, Beispiel, Generator): selbst beheben nach „Mängel in Quellen selbst beheben“; Größeres (Skript, Zuschnitt eines Checks) in der Übergabe nennen;
    - nach dem Einarbeiten neu bauen, rendern und die Übersichtsbilder selbst prüfen wie in Abschnitt 4;
    - nach größeren Änderungen eine zweite Runde mit dem passenden Auftrag; danach keine weitere, offene Befunde gehen in die Übergabe.
 4. Befunde, die offen bleiben, nach `docs/arbeitsblatt/pruefberichte/<name>.md` (Kopf mit Datum und Stand wie bei den vorhandenen Berichten). Nur offene Befunde, keine Liste des Eingearbeiteten oder Verworfenen; bleibt nichts offen, entsteht keine Datei.
 
 ## 6. Übergabe
 
-Kurz, als Grundlage für die Sichtung durch den Nutzer: was entstanden oder geändert ist, selbst behobene Inkonsistenzen in Quellen (Beispiel, Test, Export), gemiedene Trainingsaufgaben mit Generatormängeln, betroffene Dateien, Seitenzahl je Blatt, Pfad zum PDF, wie geprüft (Build, Render ohne Fehlerhinweise, Übersichtsbilder, Prüfrunden). Keine Planentscheidungen und keine Befundlisten; Zwischenüberlegungen der beiden KIs nur, wenn etwas Ungewöhnliches auffällt (z. B. Fehler in Quelldaten, ein Befund gegen eine Regel des Regeldokuments, der die Regel selbst in Frage stellt).
+Kurz, als Grundlage für die Sichtung durch den Nutzer: was entstanden oder geändert ist, selbst behobene Mängel in Quellen (Beispiel, Test, Generator, je ein Satz), betroffene Dateien, Seitenzahl je Blatt, Pfad zum PDF, wie geprüft (Build, Render ohne Fehlerhinweise, Übersichtsbilder, Prüfrunden). Keine Planentscheidungen und keine Befundlisten; Zwischenüberlegungen der beiden KIs nur, wenn etwas Ungewöhnliches auffällt (z. B. Fehler in Quelldaten, ein Befund gegen eine Regel des Regeldokuments, der die Regel selbst in Frage stellt).
 
-Unter „Offen“ kurz Feedback zu den beteiligten Kontexten, wenn dort etwas nicht optimal ist, vor allem zu den Aufgaben-Generatoren, aber auch zu Test und Beispiel (unrealistisches Szenario, Typografie, holprige Formulierung, ungünstige Zahlen u. Ä.): je Punkt Datei bzw. Generator und Problem in einem Satz, ohne dort etwas zu ändern.
+Unter „Offen“ nur, was über die Befugnis aus „Mängel in Quellen selbst beheben“ hinausgeht (Skript, Zuschnitt eines Checks, eine Testfrage inhaltlich ersetzen, Umbau eines Generators): je Punkt Datei bzw. Generator und Problem in einem Satz.
+
+## Mängel in Quellen selbst beheben
+
+Was beim Erstellen oder in der Prüfung an kleinen Mängeln in den beteiligten Quellen auffällt, behebt die Kontext-KI selbst, ohne Rückfrage, und nennt es in der Übergabe (Rückmeldung 2026-12-21). Es gilt auch für Mängel, die frühere Blätter schon gemeldet haben. Dazu gehört:
+
+- **Test:** Formelsatz (Formel statt Text, $\overline{A}\,\overline{B}$), Typografie, schwache oder unsinnige Distraktoren samt `fehler`, Grundfassung mit den Zahlen des Musterbeispiels (andere Zahlen bzw. andere Wertezeile zuerst; die Grundfassung entspricht der ersten Wertezeile). Danach `python test/test_coverage.py`.
+- **Beispiel:** Typografie, Satzzeichen, Formelsatz, Rechenfehler.
+- **Generator:** unplausible Szenarien oder Werte (Szenario ersetzen oder Wertebereich begrenzen, z. B. `bereiche` in `aufgaben/generators/stochastik/methoden/textbausteine.py`), holprige oder falsche Formulierungen, uneinheitliche Begriffe (mal „Steigung“, mal „Änderungsrate“). Danach den Generator laufen lassen (`python aufgaben/run.py <filter>`), die Exporte vorher und nachher vergleichen und jedes Arbeitsblatt prüfen, das eine geänderte Aufgabe per `data-ab-training` verwendet (Lösung nachziehen oder Index wechseln). Gemeinsame Textbausteine wirken auf mehrere Lernbereiche.
+- Nicht ohne Rückfrage: `check_id` und Zuschnitt der Checks, Skripttext über Typografie hinaus, Fragen streichen oder inhaltlich ersetzen, Generatoren umbauen (neue Aufgabentypen, andere Teilfragen).
+
+Was der Nutzer als in Ordnung bestätigt hat, steht im Regeldokument unter „Entschieden, nicht melden“ und wird nicht geändert.
 
 Neue Regeln oder Entscheidungen ins Regeldokument, nicht in diesen Skill.
 

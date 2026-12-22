@@ -135,7 +135,7 @@
     }
   },
   {
-    "einleitung": "Ein angeblich verzauberter Würfel wird geworfen. Bevor man wirft, kann man einen Zauberspruch aufsagen. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine Sechs geworfen.</li><li>$B$: Es wird ein Zauberspruch aufgesagt.</li></ul>",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>",
     "fragen": [
       "",
       "",
@@ -146,22 +146,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,3500:0,0001}",
-      "{1:NUMERICAL:=0,6500:0,0001}",
-      "{1:NUMERICAL:=0,8300:0,0001}",
-      "{1:NUMERICAL:=0,1700:0,0001}",
-      "{1:NUMERICAL:=0,6700:0,0001}",
-      "{1:NUMERICAL:=0,2145:0,0001}",
-      "{1:NUMERICAL:=0,4355:0,0001}"
+      "{1:NUMERICAL:=0,1600:0,0001}",
+      "{1:NUMERICAL:=0,8400:0,0001}",
+      "{1:NUMERICAL:=0,9800:0,0001}",
+      "{1:NUMERICAL:=0,0200:0,0001}",
+      "{1:NUMERICAL:=0,4100:0,0001}",
+      "{1:NUMERICAL:=0,4956:0,0001}",
+      "{1:NUMERICAL:=0,3444:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.35,
-        "pba": 0.83,
-        "pbna": 0.33,
+        "pa": 0.16,
+        "pba": 0.98,
+        "pbna": 0.59,
         "givenSlots": [
           5,
           7,
@@ -315,7 +315,7 @@
     }
   },
   {
-    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. Wir betrachten die Ereignisse:<ul><li>$A$: Sie gewinnt ein Spiel.</li><li>$B$: Sie dopt in einem Spiel.</li></ul>",
+    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>",
     "fragen": [
       "",
       "",
@@ -326,22 +326,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2700:0,0001}",
-      "{1:NUMERICAL:=0,7300:0,0001}",
-      "{1:NUMERICAL:=0,5800:0,0001}",
-      "{1:NUMERICAL:=0,7600:0,0001}",
-      "{1:NUMERICAL:=0,2400:0,0001}",
-      "{1:NUMERICAL:=0,1134:0,0001}",
-      "{1:NUMERICAL:=0,1566:0,0001}"
+      "{1:NUMERICAL:=0,4600:0,0001}",
+      "{1:NUMERICAL:=0,5400:0,0001}",
+      "{1:NUMERICAL:=0,4800:0,0001}",
+      "{1:NUMERICAL:=0,5100:0,0001}",
+      "{1:NUMERICAL:=0,4900:0,0001}",
+      "{1:NUMERICAL:=0,2392:0,0001}",
+      "{1:NUMERICAL:=0,2208:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.27,
-        "pba": 0.42,
-        "pbna": 0.76,
+        "pa": 0.46,
+        "pba": 0.52,
+        "pbna": 0.51,
         "givenSlots": [
           3,
           9,
@@ -776,22 +776,22 @@
       ""
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4400:0,0001}",
       "{1:NUMERICAL:=0,5600:0,0001}",
-      "{1:NUMERICAL:=0,8000:0,0001}",
-      "{1:NUMERICAL:=0,2000:0,0001}",
-      "{1:NUMERICAL:=0,7500:0,0001}",
-      "{1:NUMERICAL:=0,4200:0,0001}",
-      "{1:NUMERICAL:=0,1400:0,0001}"
+      "{1:NUMERICAL:=0,4400:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,9100:0,0001}",
+      "{1:NUMERICAL:=0,1800:0,0001}",
+      "{1:NUMERICAL:=0,0792:0,0001}",
+      "{1:NUMERICAL:=0,3608:0,0001}"
     ],
     "auftrag": "Vervollständige das Baumdiagramm (auf 4 NKS gerundet).",
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.44,
-        "pba": 0.8,
-        "pbna": 0.75,
+        "pa": 0.56,
+        "pba": 0.09,
+        "pbna": 0.18,
         "givenSlots": [
           6,
           7,

@@ -133,11 +133,11 @@
             ]
         },
         {
-            "frage": "Im Marktgleichgewicht gilt \\(x_G=5\\) ME und \\(p_G=6\\) GE. Wie groß ist der Umsatz \\(U_G\\)?",
+            "frage": "Im Marktgleichgewicht gilt \\(x_G=5\\) ME und \\(p_G=6\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
             "antworten": ["\\(30\\) GE", "\\(11\\) GE", "\\(1\\) GE", "\\(60\\) GE"],
             "fehler": ["Gleichgewichtsmenge und Gleichgewichtspreis addiert", "Differenz statt Produkt berechnet", "Produkt ohne Anlass verdoppelt"],
             "vorlage": {
-                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\) ME und \\(p_G=[[p]]\\) GE. Wie groß ist der Umsatz \\(U_G\\)?",
+                "frage": "Im Marktgleichgewicht gilt \\(x_G=[[x]]\\) ME und \\(p_G=[[p]]\\) GE/ME. Wie groß ist der Umsatz \\(U_G\\)?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
             },
             "rechnung": {"r": "x*p", "f1": "x+p", "f2": "p-x", "f3": "2*x*p"},

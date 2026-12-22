@@ -57,14 +57,14 @@
     ]
   },
   {
-    "einleitung": "Ein angeblich verzauberter Würfel wird geworfen. Bevor man wirft, kann man einen Zauberspruch aufsagen. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine Sechs geworfen.</li><li>$B$: Es wird ein Zauberspruch aufgesagt.</li></ul>Die Wahrscheinlichkeit, dass keine Sechs geworfen und ein Zauberspruch aufgesagt wird, beträgt 15 %. Die Wahrscheinlichkeit, dass ein Zauberspruch aufgesagt wurde, wenn keine Sechs geworfen wird, beträgt 50 %. Die Wahrscheinlichkeit, dass eine Sechs geworfen und kein Zauberspruch aufgesagt wird, beträgt 42 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt und am Tag nach der Abgabe zugestellt wird, beträgt 15 %. Die Wahrscheinlichkeit, dass eine Standardsendung am Tag nach der Abgabe zugestellt wird, beträgt 50 %. Die Wahrscheinlichkeit, dass ein Paket als Expresssendung verschickt und nicht am Tag nach der Abgabe zugestellt wird, beträgt 42 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass ein Zauberspruch aufgesagt wurde, wenn keine Sechs geworfen wird, beträgt 50 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass kein Zauberspruch aufgesagt wurde, wenn eine Sechs geworfen wird.",
-      "Bestimme die Wahrscheinlichkeit, dass eine Sechs geworfen wird, wenn ein Zauberspruch aufgesagt wurde.",
-      "Bestimme die Wahrscheinlichkeit, dass keine Sechs geworfen und kein Zauberspruch aufgesagt wird.",
-      "Überprüfe die folgende Behauptung: Der Zauberspruch wirkt.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass keine Sechs geworfen wird, wenn ein Zauberspruch aufgesagt wurde, beträgt 50,0 %."
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass eine Standardsendung am Tag nach der Abgabe zugestellt wird, beträgt 50 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass eine Expresssendung nicht am Tag nach der Abgabe zugestellt wird.",
+      "Bestimme die Wahrscheinlichkeit, dass ein am Tag nach der Abgabe zugestelltes Paket eine Expresssendung ist.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt und nicht am Tag nach der Abgabe zugestellt wird.",
+      "Überprüfe die folgende Behauptung: Ob ein Paket als Expresssendung verschickt wird, hat einen Einfluss darauf, ob es am Tag nach der Abgabe zugestellt wird.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass ein am Tag nach der Abgabe zugestelltes Paket eine Standardsendung ist, beträgt 50,0 %."
     ],
     "antworten": [
       "{1:MC:~$P(B)$~=$P_{\\overline{A}}(B)$~$P_{B}(\\overline{A})$~$P(\\overline{A}\\cap B)$}",
@@ -133,14 +133,14 @@
     ]
   },
   {
-    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. Wir betrachten die Ereignisse:<ul><li>$A$: Sie gewinnt ein Spiel.</li><li>$B$: Sie dopt in einem Spiel.</li></ul>Die Wahrscheinlichkeit, dass sie in einem gewonnenen Spiel gedopt hat, beträgt 90 %. Die Wahrscheinlichkeit, dass sie in einem Spiel nicht dopt, beträgt 17,5 %. Die Wahrscheinlichkeit, dass sie ein Spiel, in dem sie nicht gedopt hat, verliert, beträgt 60 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
+    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel gewinnt, beträgt 90 %. Die Wahrscheinlichkeit, dass die Mannschaft ein Spiel nicht gewinnt, beträgt 17,5 %. Die Wahrscheinlichkeit, dass ein nicht gewonnenes Spiel ein Auswärtsspiel ist, beträgt 60 %. Stelle ein Baumdiagramm oder eine Vier-Felder-Tafel auf. Runde Ergebnisse auf 4 NKS.",
     "fragen": [
-      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass sie in einem gewonnenen Spiel gedopt hat, beträgt 90 %.“ beschrieben wird.",
-      "Bestimme die Wahrscheinlichkeit, dass sie in einem gewonnenen Spiel nicht gedopt hat.",
-      "Bestimme die Wahrscheinlichkeit, dass sie unter Dopingeinfluss ein Spiel verliert.",
-      "Bestimme die Wahrscheinlichkeit, dass sie ein Spiel verliert und nicht dopt.",
-      "Überprüfe die folgende Behauptung: Doping hat einen Einfluss auf die Leistung der Fußballspielerin.",
-      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass sie in einem verlorenen Spiel nicht gedopt hat, beträgt 60,0 %."
+      "Gib an, welche Wahrscheinlichkeit in der Angabe „Die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel gewinnt, beträgt 90 %.“ beschrieben wird.",
+      "Bestimme die Wahrscheinlichkeit, dass die Mannschaft ein Heimspiel nicht gewinnt.",
+      "Bestimme die Wahrscheinlichkeit, dass ein gewonnenes Spiel ein Auswärtsspiel ist.",
+      "Bestimme die Wahrscheinlichkeit, dass ein Spiel ein Auswärtsspiel ist und die Mannschaft es nicht gewinnt.",
+      "Überprüfe die folgende Behauptung: Ob ein Spiel ein Heimspiel ist, hat einen Einfluss darauf, ob die Mannschaft es gewinnt.",
+      "Überprüfe die folgende Behauptung: Die Wahrscheinlichkeit, dass die Mannschaft ein Auswärtsspiel nicht gewinnt, beträgt 60,0 %."
     ],
     "antworten": [
       "{1:MC:~$P(B)$~$P(A\\cap B)$~$P_{B}(A)$~=$P_A(B)$}",

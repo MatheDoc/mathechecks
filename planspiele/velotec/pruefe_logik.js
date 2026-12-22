@@ -35,6 +35,18 @@ TEILE.forEach(teil => V.TEILE[teil].forEach((_, si) => [0.1, 0.9].forEach(rv => 
       /* Schwellen: Der beste Wert darf nicht knapp an einer Rundungskante liegen, sonst entscheidet die Rundung der Werkzeuge */
       if (['katalog', 'pauschale', 'ziel', 'kapaz'].includes(q.art) && (fr < 0.05 || fr > 0.95)) console.log('WARNUNG Rundungskante', was, q.stern);
       if (q.art === 'luecke' && Math.abs(q.stern * 10 - Math.round(q.stern * 10)) < 0.03) console.log('WARNUNG runde Lösung', was, q.stern); }
+    /* Kalkulation: Sollwerte endlich, Felder eindeutig; wo ein Fragenvorrat besteht (Lehrjahr): jede Frage im Szenario verdrahtet,
+       Mengen im Diagramm, und keine Menge, die als Entscheidung durchginge (gefragt wird die Lage, nicht die Entscheidung) */
+    const kfehl = t => { n++; fehler++; console.log('FEHLER Kalkulation', was, t); };
+    q.kalk.forEach(k => { if (!Number.isFinite(k.soll)) kfehl(`${k.id}: Sollwert ${k.soll}`); });
+    if (new Set(q.kalk.map(k => k.id)).size !== q.kalk.length) kfehl('Feld doppelt');
+    if (q.vorrat) { const xb = V.werte(M, q, { x: 1 }).best.x;
+      if (q.kalk.length !== 2 || q.kalk.some(k => !q.vorrat.includes(k))) kfehl('Auswahl nicht aus dem Vorrat');
+      q.vorrat.forEach(k => { n++;
+        if (!k.frage || !/\?$/.test(k.frage)) kfehl(`${k.id}: keine Frage im Szenario`);
+        if (!Number.isFinite(k.soll)) kfehl(`${k.id}: Sollwert ${k.soll}`);
+        if (k.einheit === 'ME' && (k.soll <= 0 || k.soll > M.cap)) kfehl(`${k.id}: ${k.soll} ME liegt nicht im Diagramm`);
+        if (k.einheit === 'ME' && Math.abs(k.soll - xb) < 0.5) kfehl(`${k.id}: ${k.soll.toFixed(2)} ME liegt zu nah an der besten Menge ${xb.toFixed(2)}`); }); }
     if (laut && rv < 0.5) console.log(`${was}: bestG ${wert.bestG.toFixed(2)}` + (q.typ === 'wert' ? `, bester Wert ${wert.vBest}, Stelle ${q.stern.toFixed(4)}, mäßig (${q.mies}): ${V.werte(M, q, { v: q.mies, option: 'an' }).G.toFixed(2)}` : '')
       + (q.kalk.length ? ` | Kalkulation: ${q.kalk.map(k => k.soll.toFixed(3)).join('; ')}` : ''));
   }));

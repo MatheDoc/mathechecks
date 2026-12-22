@@ -141,23 +141,23 @@
     }
   },
   {
-    "einleitung": "Ein angeblich verzauberter Würfel wird geworfen. Bevor man wirft, kann man einen Zauberspruch aufsagen. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine Sechs geworfen.</li><li>$B$: Es wird ein Zauberspruch aufgesagt.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
     "fragen": [
       "$P(B)$.",
-      "die Wahrscheinlichkeit, dass keine Sechs geworfen und kein Zauberspruch aufgesagt wird",
+      "die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt und nicht am Tag nach der Abgabe zugestellt wird",
       "$P(A \\cup B)$.",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass ein Zauberspruch aufgesagt wurde, wenn keine Sechs geworfen wird",
-      "die Wahrscheinlichkeit, dass eine Sechs geworfen wird, wenn ein Zauberspruch aufgesagt wurde",
-      "Überprüfe die folgende Behauptung: Der Zauberspruch wirkt."
+      "die Wahrscheinlichkeit, dass eine Standardsendung am Tag nach der Abgabe zugestellt wird",
+      "die Wahrscheinlichkeit, dass ein am Tag nach der Abgabe zugestelltes Paket eine Expresssendung ist",
+      "Überprüfe die folgende Behauptung: Ob ein Paket als Expresssendung verschickt wird, hat einen Einfluss darauf, ob es am Tag nach der Abgabe zugestellt wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,6028:0,0001}",
-      "{1:NUMERICAL:=0,1920:0,0001}",
-      "{1:NUMERICAL:=0,8080:0,0001}",
-      "{1:NUMERICAL:=0,7468:0,0001}",
-      "{1:NUMERICAL:=0,2000:0,0001}",
-      "{1:NUMERICAL:=0,9204:0,0001}",
+      "{1:NUMERICAL:=0,6652:0,0001}",
+      "{1:NUMERICAL:=0,3216:0,0001}",
+      "{1:NUMERICAL:=0,6784:0,0001}",
+      "{1:NUMERICAL:=0,6384:0,0001}",
+      "{1:NUMERICAL:=0,5200:0,0001}",
+      "{1:NUMERICAL:=0,4762:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
@@ -165,14 +165,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.5548,
-          "2": 0.2052,
-          "3": 0.048,
-          "4": 0.192,
-          "5": 0.76,
-          "6": 0.24,
-          "7": 0.6028,
-          "8": 0.3972
+          "1": 0.3168,
+          "2": 0.0132,
+          "3": 0.3484,
+          "4": 0.3216,
+          "5": 0.33,
+          "6": 0.67,
+          "7": 0.6652,
+          "8": 0.3348
         },
         "givenSlots": [
           1,
@@ -329,7 +329,7 @@
     }
   },
   {
-    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. Wir betrachten die Ereignisse:<ul><li>$A$: Sie gewinnt ein Spiel.</li><li>$B$: Sie dopt in einem Spiel.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
+    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand der Vier-Felder-Tafel auf 4 NKS gerundet",
     "fragen": [
       "$P(A)$.",
       "$P(\\overline{A} \\cap \\overline{B})$.",
@@ -337,7 +337,7 @@
       "$P(B \\cup \\overline{B})$.",
       "$P_A(\\overline{B})$.",
       "$P_B(A)$.",
-      "Überprüfe die folgende Behauptung: Doping hat einen Einfluss auf die Leistung der Fußballspielerin."
+      "Überprüfe die folgende Behauptung: Ob ein Spiel ein Heimspiel ist, hat einen Einfluss darauf, ob die Mannschaft es gewinnt."
     ],
     "antworten": [
       "{1:NUMERICAL:=0,7000:0,0001}",
@@ -810,12 +810,12 @@
       "Überprüfe die folgende Behauptung: Ob ein Produkt Neu- oder Gebrauchtware ist, hat keinen Einfluss darauf, ob es reklamiert wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,7500:0,0001}",
-      "{1:NUMERICAL:=0,4425:0,0001}",
-      "{1:NUMERICAL:=0,5575:0,0001}",
-      "{1:NUMERICAL:=0,5675:0,0001}",
-      "{1:NUMERICAL:=0,5900:0,0001}",
-      "{1:NUMERICAL:=0,7797:0,0001}",
+      "{1:NUMERICAL:=0,7700:0,0001}",
+      "{1:NUMERICAL:=0,7315:0,0001}",
+      "{1:NUMERICAL:=0,2685:0,0001}",
+      "{1:NUMERICAL:=0,7614:0,0001}",
+      "{1:NUMERICAL:=0,9500:0,0001}",
+      "{1:NUMERICAL:=0,7852:0,0001}",
       "{1:MC:~Richtig~=Falsch}"
     ],
     "visual": {
@@ -823,14 +823,14 @@
       "spec": {
         "type": "vft",
         "slots": {
-          "1": 0.3075,
-          "2": 0.4425,
-          "3": 0.125,
-          "4": 0.125,
-          "5": 0.75,
-          "6": 0.25,
-          "7": 0.4325,
-          "8": 0.5675
+          "1": 0.0385,
+          "2": 0.7315,
+          "3": 0.0299,
+          "4": 0.2001,
+          "5": 0.77,
+          "6": 0.23,
+          "7": 0.0684,
+          "8": 0.9316
         },
         "givenSlots": [
           1,

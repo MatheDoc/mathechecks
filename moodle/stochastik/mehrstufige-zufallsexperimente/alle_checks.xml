@@ -1649,7 +1649,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(\{AB,A\overline{B},\overline{A}B,\overline{A}\overline{B}\}\)</p>]]></text>
+      <text><![CDATA[<p>\(\{AB,A\overline{B},\overline{A}B,\overline{A}\,\overline{B}\}\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -1661,7 +1661,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(\{AB,\overline{A}\overline{B}\}\)</p>]]></text>
+      <text><![CDATA[<p>\(\{AB,\overline{A}\,\overline{B}\}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur zwei von vier Pfaden aufgenommen</p>]]></text>
       </feedback>
@@ -1731,7 +1731,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A\cap B)=0{,}2\) und \(P(\overline{A}\cap B)=0{,}05\). Wie groß ist \(P(B)\)?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(A\cap B)=0{,}3\) und \(P(\overline{A}\cap B)=0{,}1\). Wie groß ist \(P(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1755,25 +1755,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur einen der beiden B-Pfade berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}01\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}03\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Pfade multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Differenz statt Summe gebildet</p>]]></text>
       </feedback>
@@ -1808,19 +1808,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Der vollständige Pfad AB</p>]]></text>
+      <text><![CDATA[<p>Der vollständige Pfad \(AB\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Alle Pfade, auf denen A oder B vorkommt</p>]]></text>
+      <text><![CDATA[<p>Alle Pfade, auf denen \(A\) oder \(B\) vorkommt</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Schnittmenge mit Vereinigung verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur der erste Ast A</p>]]></text>
+      <text><![CDATA[<p>Nur der erste Ast \(A\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur eine Stufe statt des gemeinsamen Ereignisses betrachtet</p>]]></text>
       </feedback>
@@ -1837,7 +1837,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die Pfadwahrscheinlichkeiten sind \(P(AB)=0{,}2\), \(P(A\overline{B})=0{,}3\), \(P(\overline{A}B)=0{,}05\), \(P(\overline{A}\overline{B})=0{,}45\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
+      <text><![CDATA[<p>Die Pfadwahrscheinlichkeiten sind \(P(AB)=0{,}15\), \(P(A\overline{B})=0{,}25\), \(P(\overline{A}B)=0{,}35\), \(P(\overline{A}\,\overline{B})=0{,}25\). Wie groß ist \(P(A\cup B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1861,25 +1861,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}55\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}75\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}15\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur Schnittmenge berücksichtigt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}35\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur Pfade mit genau einem Ereignis addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}45\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenereignis der Vereinigung gewählt</p>]]></text>
       </feedback>
@@ -1932,7 +1932,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Nur \(\overline{A}\overline{B}\)</p>]]></text>
+      <text><![CDATA[<p>Nur \(\overline{A}\,\overline{B}\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gegenereignis der Vereinigung gewählt</p>]]></text>
       </feedback>
@@ -1943,7 +1943,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Es gilt \(P(A\overline{B})=0{,}3\) und \(P(\overline{A}B)=0{,}05\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \(A\) und \(B\) eintritt?</p>]]></text>
+      <text><![CDATA[<p>Es gilt \(P(A\overline{B})=0{,}25\) und \(P(\overline{A}B)=0{,}15\). Wie groß ist die Wahrscheinlichkeit, dass genau eines von \(A\) und \(B\) eintritt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -1967,27 +1967,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}35\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}015\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}0375\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Die beiden Pfade multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Differenz statt Summe gebildet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erste Pfadwahrscheinlichkeit zum ersten Ast addiert</p>]]></text>
+        <text><![CDATA[<p>Gegenwahrscheinlichkeit statt Summe der beiden Pfade berechnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -2102,7 +2102,7 @@
       <text>stochastik__mehrstufige-zufallsexperimente__04-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am zweiten Ast von \(A\) zu \(B\) steht \(0{,}4\), insgesamt gilt aber \(P(B)=0{,}25\). Welche Aussage ist richtig?</p>]]></text>
+      <text><![CDATA[<p>Am zweiten Ast von \(A\) zu \(B\) steht \(0{,}8\), insgesamt gilt aber \(P(B)=0{,}35\). Welche Aussage ist richtig?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -2126,19 +2126,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Die Astwahrscheinlichkeit \(0{,}4\) ist nicht automatisch \(P(B)\)</p>]]></text>
+      <text><![CDATA[<p>Die Astwahrscheinlichkeit \(0{,}8\) ist nicht automatisch \(P(B)\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es muss \(P(B)=0{,}4\) gelten</p>]]></text>
+      <text><![CDATA[<p>Es muss \(P(B)=0{,}8\) gelten</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Zweite Astwahrscheinlichkeit mit Gesamtwahrscheinlichkeit von B verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Es muss \(P(B)=0{,}1\) gelten</p>]]></text>
+      <text><![CDATA[<p>Es muss \(P(B)=0{,}28\) gelten</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Ast- und Gesamtwahrscheinlichkeit ohne passende Regel multipliziert</p>]]></text>
       </feedback>

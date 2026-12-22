@@ -24,7 +24,7 @@ Jedes Kriterium nennt, woran man es erkennt. Schwellen sind Richtwerte aus der e
 
 - **Auftrag sofort erkennbar.** Wer den Planbildschirm zum ersten Mal sieht, kann nach kurzem Hinsehen sagen: was ist zu entscheiden, wo trage ich es ein, woraus bekomme ich die Antwort. Messung: Blicktest; der Auftrag steht als eigene, hervorgehobene Zeile und nicht als letzter Satz eines Erzähltexts.
 - **Wenig Text vor dem ersten Zug.** Richtwert für ein Einstiegskapitel: höchstens etwa 120 Wörter auf dem Planbildschirm, die Lage in zwei bis drei Sätzen. Spätere Kapitel dürfen mehr brauchen; dann gliedern (Lage, Auftrag, Unterlagen) statt verlängern.
-- **Komplexität wächst schrittweise.** Der erste Bildschirm eines Spiels verlangt eine Sache. Freiwilliges (Kalkulation, Werkzeuge) ist als freiwillig erkennbar und konkurriert nicht mit dem Auftrag.
+- **Komplexität wächst schrittweise.** Der erste Bildschirm eines Spiels verlangt eine Sache. Freiwilliges (Werkzeuge, Zusatzfrage) ist als freiwillig erkennbar; die Kalkulation ist Pflicht vor dem Start, steht aber nachrangig. Beides konkurriert nicht mit dem Auftrag.
 - **Lesbarkeit.** Fließtext und Beschriftungen mindestens 14 px bei 1366 × 768, Diagrammachsen mindestens 12 px. Messung: `anteil_unter_14px` und `beispiele_klein` aus `spielbild.py`; Überschriften in Versalien und Einheiten dürfen kleiner sein, Text, den man zum Lösen lesen muss, nicht.
 - **Alles Nötige im Fenster.** Auftrag, Diagramm, Eingabe und Startknopf sind bei 1366 × 768 ohne Scrollen sichtbar.
 
@@ -69,7 +69,7 @@ Jedes Kriterium nennt, woran man es erkennt. Schwellen sind Richtwerte aus der e
 
 - Informationen dürfen doppelt vorliegen (Text und Unterlagen), und es darf Angaben geben, die man nicht braucht.
 - Keine Marke oder Anzeige, die der Eingabe folgt; Kennzahlen nennt das Spiel nicht.
-- Werkzeuge, mit denen man sich herantasten kann, kosten Spielgeld. Kalkulation: freiwillig, ein Versuch.
+- Werkzeuge, mit denen man sich herantasten kann, kosten Spielgeld. Kalkulation: Pflicht vor dem Start, ein Versuch, Prämie je richtigem Wert, zählt zur Meisterregel; sie fragt die Lage oder die Vorarbeit, nicht die Entscheidung (`spiele.md`, „Rolle der Kalkulation“).
 - Krumme Lösungen bei einfachen Koeffizienten sind gewollt.
 - Kein Zeitdruck, wo gerechnet wird.
 - Nicht jeder Check eines Lernbereichs kommt vor; Früheres kehrt wieder.

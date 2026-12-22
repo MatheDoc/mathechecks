@@ -126,32 +126,32 @@
     }
   },
   {
-    "einleitung": "Ein angeblich verzauberter Würfel wird geworfen. Bevor man wirft, kann man einen Zauberspruch aufsagen. Wir betrachten die Ereignisse:<ul><li>$A$: Es wird eine Sechs geworfen.</li><li>$B$: Es wird ein Zauberspruch aufgesagt.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
+    "einleitung": "Ein Paketdienst verschickt Pakete als Standard- oder als Expresssendung. Erfasst wird, ob ein Paket am Tag nach der Abgabe zugestellt wird. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Paket wird als Expresssendung verschickt.</li><li>$B$: Ein Paket wird am Tag nach der Abgabe zugestellt.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "$P(\\overline{A})$.",
-      "die Wahrscheinlichkeit, dass keine Sechs geworfen und ein Zauberspruch aufgesagt wird",
-      "die Wahrscheinlichkeit, dass keine Sechs geworfen oder kein Zauberspruch aufgesagt wird",
+      "die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt und am Tag nach der Abgabe zugestellt wird",
+      "die Wahrscheinlichkeit, dass ein Paket als Standardsendung verschickt oder nicht am Tag nach der Abgabe zugestellt wird",
       "$P(A \\cap B) + P(\\overline{A} \\cap \\overline{B})$.",
       "$P_{\\overline{A}}(\\overline{B})$.",
       "$P_B(\\overline{A})$.",
-      "Überprüfe die folgende Behauptung: Der Zauberspruch wirkt nicht."
+      "Überprüfe die folgende Behauptung: Ob ein Paket als Expresssendung verschickt wird, hat keinen Einfluss darauf, ob es am Tag nach der Abgabe zugestellt wird."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,4500:0,0001}",
-      "{1:NUMERICAL:=0,1350:0,0001}",
-      "{1:NUMERICAL:=0,6700:0,0001}",
-      "{1:NUMERICAL:=0,6450:0,0001}",
-      "{1:NUMERICAL:=0,7000:0,0001}",
-      "{1:NUMERICAL:=0,2903:0,0001}",
+      "{1:NUMERICAL:=0,7500:0,0001}",
+      "{1:NUMERICAL:=0,4350:0,0001}",
+      "{1:NUMERICAL:=0,7675:0,0001}",
+      "{1:NUMERICAL:=0,5475:0,0001}",
+      "{1:NUMERICAL:=0,4200:0,0001}",
+      "{1:NUMERICAL:=0,6517:0,0001}",
       "{1:MC:~Richtig~=Falsch}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.55,
-        "pba": 0.6,
-        "pbna": 0.3,
+        "pa": 0.25,
+        "pba": 0.93,
+        "pbna": 0.58,
         "givenSlots": [
           1,
           2,
@@ -294,32 +294,32 @@
     }
   },
   {
-    "einleitung": "Eine Fußballspielerin nimmt vor einigen Spielen Doping ein. Spiele können entweder gewonnen oder verloren werden. Wir betrachten die Ereignisse:<ul><li>$A$: Sie gewinnt ein Spiel.</li><li>$B$: Sie dopt in einem Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
+    "einleitung": "Eine Fußballmannschaft bestreitet in einer Saison Heim- und Auswärtsspiele. Ein Spiel kann sie gewinnen oder nicht gewinnen. Wir betrachten die Ereignisse:<ul><li>$A$: Ein Spiel ist ein Heimspiel.</li><li>$B$: Die Mannschaft gewinnt ein Spiel.</li></ul>Bestimme anhand des Baumdiagramms auf 4 NKS gerundet",
     "fragen": [
       "$P(A)$.",
       "$P(\\overline{A} \\cap \\overline{B})$.",
-      "die Wahrscheinlichkeit, dass sie ein Spiel gewinnt oder nicht dopt",
+      "die Wahrscheinlichkeit, dass ein Spiel ein Heimspiel ist oder die Mannschaft es nicht gewinnt",
       "$P(A \\cap \\overline{A})$.",
-      "die Wahrscheinlichkeit, dass sie in einem verlorenen Spiel nicht gedopt hat",
+      "die Wahrscheinlichkeit, dass die Mannschaft ein Auswärtsspiel nicht gewinnt",
       "$P_{\\overline{B}}(A)$.",
-      "Überprüfe die folgende Behauptung: Doping hat einen Einfluss auf die Leistung der Fußballspielerin."
+      "Überprüfe die folgende Behauptung: Ob ein Spiel ein Heimspiel ist, hat einen Einfluss darauf, ob die Mannschaft es gewinnt."
     ],
     "antworten": [
-      "{1:NUMERICAL:=0,2100:0,0001}",
-      "{1:NUMERICAL:=0,2528:0,0001}",
-      "{1:NUMERICAL:=0,4628:0,0001}",
+      "{1:NUMERICAL:=0,4500:0,0001}",
+      "{1:NUMERICAL:=0,2860:0,0001}",
+      "{1:NUMERICAL:=0,7360:0,0001}",
       "{1:NUMERICAL:=0,0000:0,0001}",
-      "{1:NUMERICAL:=0,3200:0,0001}",
-      "{1:NUMERICAL:=0,3213:0,0001}",
+      "{1:NUMERICAL:=0,5200:0,0001}",
+      "{1:NUMERICAL:=0,4303:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
       "type": "plot",
       "spec": {
         "type": "ab-tree",
-        "pa": 0.21,
-        "pba": 0.43,
-        "pbna": 0.68,
+        "pa": 0.45,
+        "pba": 0.52,
+        "pbna": 0.48,
         "givenSlots": [
           1,
           2,
@@ -726,11 +726,11 @@
     ],
     "antworten": [
       "{1:NUMERICAL:=0,8000:0,0001}",
-      "{1:NUMERICAL:=0,1680:0,0001}",
-      "{1:NUMERICAL:=0,8320:0,0001}",
-      "{1:NUMERICAL:=0,7620:0,0001}",
-      "{1:NUMERICAL:=0,7900:0,0001}",
-      "{1:NUMERICAL:=0,0997:0,0001}",
+      "{1:NUMERICAL:=0,7280:0,0001}",
+      "{1:NUMERICAL:=0,2720:0,0001}",
+      "{1:NUMERICAL:=0,2540:0,0001}",
+      "{1:NUMERICAL:=0,0900:0,0001}",
+      "{1:NUMERICAL:=0,2000:0,0001}",
       "{1:MC:~=Richtig~Falsch}"
     ],
     "visual": {
@@ -738,8 +738,8 @@
       "spec": {
         "type": "ab-tree",
         "pa": 0.8,
-        "pba": 0.79,
-        "pbna": 0.35,
+        "pba": 0.09,
+        "pbna": 0.09,
         "givenSlots": [
           1,
           2,
