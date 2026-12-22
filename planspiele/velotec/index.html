@@ -196,7 +196,8 @@ const BEREICH = { 'ganzrationale-oekonomische-funktionen': 'Ökonomische Funktio
 const checkName = id => { const [, lb, nr] = id.split('__'); return BEREICH[lb] + ' ' + +nr; };
 function trainingUrl(id) { const [g, lb, nr] = id.split('__'); return `${PLATTFORM}/lernbereiche/${g}/${lb}/training.html#check-${+nr}`; }
 const KAPITEL = [
-  { key: 'lehrjahr', zahlen: 'k', nr: 1, title: 'Lehrjahr', stufe: 'werkstatt',
+  /* korrektur: falsche Werte der Kalkulation werden nach dem Lauf verbessert (nach), das Kapitel ist geschafft, wenn alle stimmen */
+  { key: 'lehrjahr', zahlen: 'k', nr: 1, title: 'Lehrjahr', stufe: 'werkstatt', korrektur: true,
     kurz: 'Noch gibt es kein Controlling, nur Kurven. Du liest ab, was die Werkstatt produziert.',
     checks: { zug: [OF(2), OF(3), EK(3)], vor: [] } },
   { key: 'polypol', zahlen: 'k', nr: 2, title: 'Polypol', stufe: 'werkstatt',
@@ -360,48 +361,80 @@ function bestMonopol(M, n, fix = M.d) {
 function quartale(key, M) {
   if (key === 'lehrjahr') {
     const nst = loese(-M.a, M.b, M.pA - M.c, -M.d).filter(x => x > 0), gs = nst[0], gg = nst[1], G1 = x => gewinnPoly(M, M.pA, x);
-    const xw = M.b / (3 * M.a), n1 = Math.round(gs) + 2, n2 = 2, n3 = Math.max(2, Math.round(M.xBO) - 2);
-    /* Fragenvorrat der Kalkulation: je Quartal werden zwei gezogen (M.mix), damit ein neuer Start nicht nur andere Zahlen bringt.
-       Gefragt wird die Lage oder die Vorarbeit zur Entscheidung, nie die Entscheidung selbst oder ihr Ergebnis (kein G_max).
-       frage: Anlass im Szenario (Planbildschirm), ohne den Fachbegriff als Frage; label: kurzer Name (Bericht). */
-    const zwei = (vorrat, r1, r2) => { const i = Math.floor(r1 * vorrat.length) % vorrat.length; let j = Math.floor(r2 * (vorrat.length - 1)) % (vorrat.length - 1); if (j >= i) j++; return [vorrat[i], vorrat[j]].sort((u, v) => vorrat.indexOf(u) - vorrat.indexOf(v)); };
-    const v1 = [{ id: 'fix', label: 'Fixkosten', einheit: 'GE', soll: M.d, tol: 4,
-        frage: 'Die Vermieterin der Halle will wissen, ob Velotec die Miete auch in einem Quartal ohne Aufträge trägt: Welche Kosten fallen an, wenn kein einziger Anhänger gebaut wird?' },
-      { id: 'mp', label: 'Marktpreis', einheit: 'GE/ME', soll: M.pA, tol: 1.5,
-        frage: 'Für den Kreditantrag fragt die Hausbank: Wie viel nimmt Velotec je ME ein?' },
-      { id: 'gs', label: 'Gewinnschwelle', einheit: 'ME', soll: gs, tol: 0.3,
-        frage: 'Der Meister fragt: Wie viel muss die Werkstatt mindestens bauen, damit kein Verlust entsteht?' },
-      { id: 'gg', label: 'Gewinngrenze', einheit: 'ME', soll: gg, tol: 0.3,
-        frage: 'Die Halle gibt mehr her, als sich lohnt. Der Meister fragt: Ab welcher Menge führen zusätzliche Anhänger in den Verlust?' },
-      { id: 'gn', label: `Gewinn bei ${n1} ME`, einheit: 'GE', soll: G1(n1), tol: 6,
-        frage: `Im Vorjahr hat Velotec ${n1} ME gebaut. Die Buchhalterin fragt: Welcher Gewinn bliebe heute bei dieser Menge?` }];
-    const v2 = [{ id: 'kmin', label: 'Menge mit den niedrigsten Grenzkosten', einheit: 'ME', soll: xw, tol: 0.3,
-        frage: 'Der Meister fragt: Bis zu welcher Menge wird jede weitere ME billiger als die vorige?' },
-      { id: 'ksmin', label: 'Niedrigste Grenzkosten', einheit: 'GE/ME', soll: M.Ks(xw), tol: 0.8,
-        frage: 'Ein Großkunde verhandelt über Rabatt und fragt: Was kostet Velotec eine zusätzliche ME im günstigsten Fall?' },
-      { id: 'ks0', label: 'Grenzkosten zu Beginn', einheit: 'GE/ME', soll: M.Ks(0), tol: 1,
-        frage: 'Die Entwicklung plant eine kleine Vorserie und fragt: Was kostet eine zusätzliche ME ganz am Anfang der Fertigung?' },
-      { id: 'ksn', label: `Grenzkosten bei ${n2} ME`, einheit: 'GE/ME', soll: M.Ks(n2), tol: 1,
-        frage: `Ein Händler nimmt bisher ${n2} ME ab und möchte etwas mehr. Er fragt: Was kostet Velotec dort eine zusätzliche ME?` }];
-    const v3 = [{ id: 'bm', label: 'Kurzfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BM, tol: 0.8,
-        frage: 'Die Hausbank fragt: Welchen Preis braucht Velotec mindestens, damit wenigstens die variablen Kosten gedeckt sind?' },
-      { id: 'bo', label: 'Langfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BO, tol: 0.8,
-        frage: 'Die Gesellschafter fragen: Welchen Preis braucht Velotec mindestens, damit auf Dauer alle Kosten gedeckt sind, auch die Fixkosten?' },
-      /* Betriebsminimum und -optimum als Menge fehlen bewusst: Sie liegen in allen Sätzen weniger als 0,5 ME neben der besten Menge */
-      { id: 'kn', label: `Stückkosten bei ${n3} ME`, einheit: 'GE/ME', soll: M.K(n3) / n3, tol: 1,
-        frage: `Die Buchhalterin rechnet ein Angebot über ${n3} ME durch: Was kostet eine ME bei dieser Menge im Schnitt?` },
-      { id: 'kvn', label: `Variable Stückkosten bei ${n3} ME`, einheit: 'GE/ME', soll: M.a * n3 * n3 - M.b * n3 + M.c, tol: 1,
-        frage: `Der Einkauf fragt nach Material und Lohn, ohne die Fixkosten: Was kostet eine ME im Schnitt, wenn Velotec ${n3} ME baut?` }];
+    const xw = M.b / (3 * M.a), n1 = Math.round(gs) + 2, n2 = 2, n3 = Math.max(2, Math.round(M.xBO) - 2), n4 = 2;   /* n4 weit genug vor dem Betriebsminimum, sonst gleicht die Antwort der Kernfrage */
+    /* Kalkulation: je Quartal zwei Fragen, eine aus dem Vorrat (v1 bis v3, Auswahl über M.mix) und danach die feste Kernfrage (k1 bis k3).
+       Die Kernfrage lässt sich nur beantworten, wenn man die Idee des Quartals verstanden hat; so kommt niemand am Thema vorbei.
+       frage: Anlass im Szenario (Planbildschirm), ohne den Fachbegriff als Frage; label: kurzer Name (Bericht).
+       Fürs Verbessern: tipp nach dem ersten Fehler; weg nach dem zweiten, bis zum letzten Schritt, dazu stelle (Marke im Diagramm). */
+    const t = (x, n) => zahl(x, n).replace(',', '{,}').replace(/\u00a0/g, '\\,'), E1 = x => M.pA * x;
+    const zieh = (vorrat, z) => vorrat[Math.floor(z * vorrat.length) % vorrat.length], g1 = bestPoly(M, M.pA);
+    const v1 = [{ id: 'fix', label: 'Fixkosten', einheit: 'GE', soll: M.d, tol: 4, stelle: 0,
+        frage: 'Die Vermieterin der Halle will wissen, ob Velotec die Miete auch in einem Quartal ohne Aufträge trägt: Welche Kosten fallen an, wenn kein einziger Anhänger gebaut wird?',
+        tipp: 'Kein einziger Anhänger heißt Menge 0. Welche Kosten bleiben dann?',
+        weg: 'Die Kostenkurve beginnt nicht bei null. Lies ganz links, bei 0 ME (Marke), den Wert von $K$ ab.' },
+      { id: 'mp', label: 'Marktpreis', einheit: 'GE/ME', soll: M.pA, tol: 1.5, stelle: 10,
+        frage: 'Für den Kreditantrag fragt die Hausbank: Wie viel nimmt Velotec je ME ein?',
+        tipp: 'Der Erlös ist Preis mal Menge. Lies an einer Stelle Menge und Erlös ab.',
+        weg: `Bei 10 ME (Marke) beträgt der Erlös $${t(E1(10), 1)}$ GE. Teile ihn durch die 10 ME.` },
+      { id: 'gs', label: 'Gewinnschwelle', einheit: 'ME', soll: gs, tol: 0.3, stelle: gs,
+        frage: 'Der Meister fragt: Wie viel muss die Werkstatt mindestens bauen, damit kein Verlust entsteht?',
+        tipp: 'Kein Verlust heißt: Der Erlös deckt die Kosten. Bei welcher Menge ist das zum ersten Mal so?',
+        weg: 'Links von der Marke liegen die Kosten über dem Erlös, rechts davon darunter. Lies die Menge an der Marke ab.' },
+      { id: 'gg', label: 'Gewinngrenze', einheit: 'ME', soll: gg, tol: 0.3, stelle: gg,
+        frage: 'Die Halle gibt mehr her, als sich lohnt. Der Meister fragt: Ab welcher Menge führen zusätzliche Anhänger in den Verlust?',
+        tipp: 'In einem Bereich liegt der Erlös über den Kosten. Gesucht ist die Menge, bei der dieser Bereich endet.',
+        weg: 'Links von der Marke liegt der Erlös noch über den Kosten, rechts davon darunter. Lies die Menge an der Marke ab.' },
+      { id: 'gn', label: `Gewinn bei ${n1} ME`, einheit: 'GE', soll: G1(n1), tol: 6, stelle: n1,
+        frage: `Im Vorjahr hat Velotec ${n1} ME gebaut. Die Buchhalterin fragt: Welcher Gewinn bliebe heute bei dieser Menge?`,
+        tipp: `Gewinn ist Erlös minus Kosten. Lies beide Werte bei ${n1} ME ab.`,
+        weg: `Bei ${n1} ME (Marke) ist $E\\approx ${t(E1(n1), 1)}$ GE und $K\\approx ${t(M.K(n1), 1)}$ GE. Der Gewinn ist die Differenz.` }];
+    const k1 = { id: 'gmax', label: 'Größter möglicher Gewinn', einheit: 'GE', soll: g1.G, tol: 3, stelle: g1.x,
+        frage: 'Die Gesellschafter wollen wissen, was im besten Fall möglich ist: Wie viel Gewinn kann Velotec in diesem Quartal höchstens machen?',
+        tipp: 'Der Gewinn ist der Abstand zwischen Erlös und Kosten. Wo liegt der Erlös am weitesten über den Kosten?',
+        weg: `Am größten ist der Abstand bei etwa ${zahl(g1.x, 1)} ME (Marke). Dort ist $E\\approx ${t(E1(g1.x), 1)}$ GE und $K\\approx ${t(M.K(g1.x), 1)}$ GE. Der Gewinn ist die Differenz.` };
+    const v2 = [{ id: 'kmin', label: 'Menge mit den niedrigsten Grenzkosten', einheit: 'ME', soll: xw, tol: 0.3, stelle: xw,
+        frage: 'Die Entwicklung plant neue Maschinen und fragt: Bis zu welcher Menge wird jede weitere ME billiger als die vorige?',
+        tipp: 'Solange jede weitere ME billiger wird, fallen die Grenzkosten.',
+        weg: "Die Kurve $K'$ fällt bis zur Marke und steigt danach. Lies die Menge an der Marke ab." },
+      { id: 'ks0', label: 'Grenzkosten zu Beginn', einheit: 'GE/ME', soll: M.Ks(0), tol: 1, stelle: 0,
+        frage: 'Die Entwicklung plant eine kleine Vorserie und fragt: Was kostet eine zusätzliche ME ganz am Anfang der Fertigung?',
+        tipp: 'Ganz am Anfang heißt Menge 0. Was eine zusätzliche ME kostet, zeigen die Grenzkosten.',
+        weg: "Lies ganz links, bei 0 ME (Marke), den Wert von $K'$ ab." },
+      { id: 'ksn', label: `Grenzkosten bei ${n2} ME`, einheit: 'GE/ME', soll: M.Ks(n2), tol: 1, stelle: n2,
+        frage: `Ein Händler nimmt bisher ${n2} ME ab und möchte etwas mehr. Er fragt: Was kostet Velotec dort eine zusätzliche ME?`,
+        tipp: 'Was eine zusätzliche ME kostet, zeigen die Grenzkosten, nicht der Grenzerlös.',
+        weg: `Gehe bei ${n2} ME (Marke) senkrecht bis zur Kurve $K'$ und lies dort ihren Wert ab.` }];
+    const k2 = { id: 'gz', label: 'Zusätzlicher Gewinn je ME bei den niedrigsten Grenzkosten', einheit: 'GE/ME', soll: M.pB - M.Ks(xw), tol: 1, stelle: xw,
+        frage: 'Der Meister will die Fertigung dort stoppen, wo eine zusätzliche ME am wenigsten kostet. Wie viel Gewinn brächte eine zusätzliche ME an dieser Stelle noch?',
+        tipp: 'Suche zuerst die Menge mit den kleinsten Grenzkosten. Vergleiche dort, was eine zusätzliche ME einbringt und was sie kostet.',
+        weg: `Am Tiefpunkt von $K'$ (Marke) bringt eine zusätzliche ME $${t(M.pB, 1)}$ GE ein und kostet etwa $${t(M.Ks(xw), 1)}$ GE. Der zusätzliche Gewinn ist die Differenz.` };
+    /* Betriebsminimum und -optimum als Menge fehlen: Sie liegen in allen Sätzen weniger als 0,5 ME neben der besten Menge */
+    const v3 = [{ id: 'bo', label: 'Langfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BO, tol: 0.8, stelle: M.xBO,
+        frage: 'Die Gesellschafter fragen: Welchen Preis braucht Velotec mindestens, damit auf Dauer alle Kosten gedeckt sind, auch die Fixkosten?',
+        tipp: 'Alle Kosten je ME zeigt eine der Kurven. Gesucht ist ihr kleinster Wert.',
+        weg: 'Alle Kosten sind gedeckt, wenn der Preis mindestens so hoch ist wie der kleinste Wert von $k$. Lies $k$ an der Marke ab.' },
+      { id: 'kn', label: `Stückkosten bei ${n3} ME`, einheit: 'GE/ME', soll: M.K(n3) / n3, tol: 1, stelle: n3,
+        frage: `Die Buchhalterin rechnet ein Angebot über ${n3} ME durch: Was kostet eine ME bei dieser Menge im Schnitt?`,
+        tipp: 'Im Schnitt heißt: alle Kosten auf die ME verteilt. Welche Kurve zeigt das?',
+        weg: `Die Kosten je ME im Schnitt sind die Stückkosten. Lies bei ${n3} ME (Marke) den Wert von $k$ ab.` },
+      { id: 'kvn', label: `Variable Stückkosten bei ${n4} ME`, einheit: 'GE/ME', soll: M.a * n4 * n4 - M.b * n4 + M.c, tol: 1, stelle: n4,
+        frage: `Der Einkauf fragt nach Material und Lohn, ohne die Fixkosten: Was kostet eine ME im Schnitt, wenn Velotec nur ${n4} ME baut?`,
+        tipp: 'Ohne Fixkosten bleiben die variablen Kosten. Welche Kurve verteilt sie auf die ME?',
+        weg: `Gefragt sind die variablen Stückkosten. Lies bei ${n4} ME (Marke) den Wert von $k_v$ ab.` }];
+    const k3 = { id: 'bm', label: 'Kurzfristige Preisuntergrenze', einheit: 'GE/ME', soll: M.BM, tol: 0.8, stelle: M.xBM,
+        frage: 'Die Hausbank fragt: Welchen Preis braucht Velotec mindestens, damit wenigstens die variablen Kosten gedeckt sind?',
+        tipp: 'Die variablen Kosten je ME zeigt eine der Kurven. Gesucht ist ihr kleinster Wert.',
+        weg: 'Die variablen Kosten sind gedeckt, wenn der Preis mindestens so hoch ist wie der kleinste Wert von $k_v$. Lies $k_v$ an der Marke ab.' };
     return [
       { typ: 'menge', graph: 'ek', ohneRechner: true, titel: 'Die erste Bestellung', p: M.pA, fix: M.d, akte: ['cap'],
-        text: `Velotec ist noch eine Werkstatt mit zwölf Leuten. Ein Controlling gibt es nicht, nur die Kurven, die die Buchhalterin aus den letzten Jahren gezeichnet hat: Erlös und Kosten je nach Menge.`, auftrag: 'Lies ab: Bei welcher Menge ist der Gewinn am größten?',
-        kalk: zwei(v1, M.mix[0], M.mix[1]), vorrat: v1 },
+        text: `Velotec ist noch eine Werkstatt mit zwölf Leuten. Ein Controlling gibt es nicht, nur die Kurven, die die Buchhalterin aus den letzten Jahren gezeichnet hat: Erlös und Kosten je nach Menge.`, auftrag: 'Wie viele ME lässt du bauen? Ziel: möglichst viel Gewinn.',
+        kalk: [zieh(v1, M.mix[0]), k1], vorrat: v1, kern: k1 },
       { typ: 'menge', graph: 'grenz', ohneRechner: true, titel: 'Nur die Grenzkurven', p: M.pB, fix: M.d, akte: ['p', 'cap'],
-        text: `Die Buchhalterin ist im Urlaub und hat ein einziges Blatt dagelassen: Grenzerlös $E'$ und Grenzkosten $K'$. Der Marktpreis liegt bei ${zahl(M.pB)} GE/ME.`, auftrag: 'Lies an den Grenzkurven ab: Bei welcher Menge ist der Gewinn am größten?',
-        kalk: zwei(v2, M.mix[2], M.mix[3]), vorrat: v2 },
+        text: `Die Buchhalterin ist im Urlaub und hat ein einziges Blatt dagelassen: Grenzerlös $E'$ und Grenzkosten $K'$. Der Marktpreis liegt bei ${zahl(M.pB)} GE/ME.`, auftrag: 'Wie viele ME lässt du bauen? Ziel: möglichst viel Gewinn.',
+        kalk: [zieh(v2, M.mix[2]), k2], vorrat: v2, kern: k2 },
       { typ: 'menge', graph: 'stueck', ohneRechner: true, titel: 'Ein knausriger Großhändler', p: M.pC, fix: M.d, akte: ['p', 'cap', 'fix'],
-        text: `Im letzten Quartal des Lehrjahrs zahlt der einzige Abnehmer nur ${zahl(M.pC)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen in jedem Fall weiter. Auf dem Blatt stehen Grenzkosten $K'$, Stückkosten $k$ und variable Stückkosten $k_v$.`, auftrag: 'Produzieren oder stillstehen? Trage die Menge mit dem besten Ergebnis ein: größter Gewinn oder kleinster Verlust.',
-        kalk: zwei(v3, M.mix[4], M.mix[5]), vorrat: v3 },
+        text: `Im letzten Quartal des Lehrjahrs zahlt der einzige Abnehmer nur ${zahl(M.pC)} GE/ME. Die Fixkosten von ${zahl(M.d)} GE laufen in jedem Fall weiter. Auf dem Blatt stehen Grenzkosten $K'$, Stückkosten $k$ und variable Stückkosten $k_v$.`, auftrag: 'Lässt du bauen oder steht die Werkstatt still? Lege die Menge fest. Ziel: möglichst viel Gewinn oder möglichst wenig Verlust.',
+        kalk: [zieh(v3, M.mix[4]), k3], vorrat: v3, kern: k3 },
     ];
   }
   if (key === 'aluminium') {
@@ -589,8 +622,12 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v == null || !isFinite(v)
 const kalkOk = (feld, eingabe) => eingabe != null && Math.abs(eingabe - feld.soll) <= (feld.tol || TOL);
 function zahl(x, d) { const n = d != null ? d : Math.abs(x - Math.round(x)) < 1e-6 ? 0 : Math.abs(x * 10 - Math.round(x * 10)) < 1e-6 ? 1 : 2;
   return (Math.round(x * 10 ** n) / 10 ** n).toLocaleString('de-DE', { minimumFractionDigits: n, maximumFractionDigits: n }).replace(/\./g, '\u00a0'); }
-/* gemeistert: jede Entscheidung höchstens 2 % (oder 2 GE) unter der besten, mindestens die Hälfte der Kalkulationen richtig */
+/* Prämie eines Werts: voll im ersten Versuch, halb im zweiten, keine, sobald der Rechenweg gezeigt wurde */
+const praemieFuer = k => !k.ok ? 0 : (k.versuche || 1) === 1 ? PRAEMIE : k.versuche === 2 ? PRAEMIE / 2 : 0;
+/* gemeistert, Kapitel mit korrektur: alle Werte der Kalkulation stimmen am Ende; die Entscheidung bestimmt nur die Kasse.
+   Übrige Kapitel (alte Regel): jede Entscheidung höchstens 2 % (oder 2 GE) unter der besten, mindestens die Hälfte der Kalkulationen richtig */
 function gemeistert(zeilen) {
+  if (zeilen[0].q.kap.korrektur) return zeilen.every(l => l.kalk.every(k => k.ok));
   const kN = zeilen.reduce((a, l) => a + l.kalk.length, 0), kOk = zeilen.reduce((a, l) => a + l.kalk.filter(k => k.ok).length, 0);
   return zeilen.every(l => l.w.bestG - l.w.G <= Math.max(2, Math.abs(l.w.bestG) * 0.02)) && kOk >= Math.ceil(kN * 0.5);
 }
@@ -645,7 +682,7 @@ function funktionen(M, q) {
   if (q.typ === 'kampagne') L.push({ key: 'EK', tex: 'E_K', f: x => (q.n2 - M.m * x) * x }, { key: 'GK', tex: 'G_K', f: x => (q.n2 - M.m * x) * x - K(x) });
   return L;
 }
-if (typeof module !== 'undefined') module.exports = { loese, funktionen, integral, stellen, markt, zyklus, bestWert, rechne, KOSTEN, ZYKLEN, MAERKTE, TEILE, satzAus, KAPITEL, STUFEN, CHECKS, checkName, trainingUrl, modell, quartale, werte, bestPoly, bestMonopol, gewinnPoly, gewinnMono, absatz, kalkOk, zahl, gemeistert };
+if (typeof module !== 'undefined') module.exports = { loese, funktionen, integral, stellen, markt, zyklus, bestWert, rechne, KOSTEN, ZYKLEN, MAERKTE, TEILE, satzAus, KAPITEL, STUFEN, CHECKS, checkName, trainingUrl, modell, quartale, werte, bestPoly, bestMonopol, gewinnPoly, gewinnMono, absatz, kalkOk, praemieFuer, zahl, gemeistert };
 
 /* ================= Oberfläche ================= */
 if (typeof document !== 'undefined') (function () {
@@ -865,7 +902,7 @@ if (typeof document !== 'undefined') (function () {
     const key = S ? S.phase + '/' + S.nr : 'home', neu = key !== letzte; letzte = key;
     app.classList.toggle('neu', neu);
     zeigeStufe(S ? q().kap.stufe : STUFEN[0].key);
-    ({ home, plan, lauf, bericht, bilanz, finale })[S ? S.phase : 'home']();
+    ({ home, plan, lauf, nach, bericht, bilanz, finale })[S ? S.phase : 'home']();
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([app]).catch(() => {});
   }
   /* Kommt der Stand aus dem Konto nach (anderes Gerät, Anmeldung), die Startseite neu zeichnen */
@@ -925,9 +962,11 @@ if (typeof document !== 'undefined') (function () {
       : mono ? 'Abgesetzt wird genau die Menge, die zu deinem Preis nachgefragt wird.' : Q_.typ === 'vertrag' ? '' : 'Menge 0 heißt: Das Werk steht still. Verkauft wird alles, was du produzierst.';
     const lesen = Q_.ohneRechner;
     /* Kalkulation: Pflicht vor dem Start (pruefe), je richtigem Wert Prämie, zählt zur Meisterregel.
+       In Kapiteln mit korrektur verbessert man falsche Werte nach dem Lauf (nach).
        Im Lehrjahr steht sie mit der Entscheidung in einem Kasten über dem Startknopf, sonst als eigener Kasten. */
-    const kalkInhalt = Q_.kalk.length ? `<h3>Kalkulation</h3>
-        <p class="small dim" style="margin:8px 0 0">${lesen ? '' : 'Auf zwei Nachkommastellen. '}Ein Versuch je Wert. Für „gemeistert“ muss mindestens die Hälfte stimmen.</p>
+    const korr = Q_.kap.korrektur, kopf = (name, rolle) => korr ? `<div class="row"><h3>${name}</h3><span class="sp"></span><span class="pill">${rolle}</span></div>` : `<h3>${name}</h3>`;
+    const kalkInhalt = Q_.kalk.length ? `${kopf('Kalkulation', 'bringt dich weiter')}
+        <p class="small dim" style="margin:8px 0 0">${lesen ? '' : 'Auf zwei Nachkommastellen. '}${korr ? 'Was nicht stimmt, verbesserst du nach dem Lauf.' : 'Ein Versuch je Wert. Für „gemeistert“ muss mindestens die Hälfte stimmen.'}</p>
         ${Q_.kalk.map(k => `<div class="kfrage"><p class="small">${k.frage || k.label}</p><div class="row"><input type="text" id="k-${k.id}" value="${esc(e['k-' + k.id] ?? '')}" placeholder="${lesen ? '0,0' : '0,00'}" inputmode="decimal"><span>${k.einheit}</span><span class="sp"></span><span class="gain small">+${PRAEMIE}\u00a0GE</span></div></div>`).join('')}` : '';
     const kalk = kalkInhalt && !lesen ? `<div class="panel kalk">${kalkInhalt}</div>` : '';
     const fs = funktionen(M, Q_), fk = (fs.find(f => f.key === e['t-f']) || fs[0] || {}).key, ko = id => `<input type="text" class="ko" id="t-${id}" value="${esc(e['t-' + id] ?? '')}" inputmode="decimal">`;
@@ -970,7 +1009,7 @@ if (typeof document !== 'undefined') (function () {
     const diagramm = h => Q_.art === 'region'
       ? `<div class="panel"><h3>${bild[0]}</h3>${Q_.optionen.map((o, i) => `<p class="small" style="margin:12px 0 4px"><b>${o.name}</b></p><canvas id="cp${i || ''}" style="height:230px"></canvas>`).join('')}<p class="small dim" style="margin:8px 0 0">${bild[1]}</p></div>`
       : `<div class="panel"><h3>${bild[0]}</h3><canvas id="cp" style="height:${h}px;margin-top:10px"></canvas><p class="small dim" style="margin:8px 0 0">${bild[1]}</p></div>`;
-    const wahlPanel = `<div class="panel"><h3>Deine Entscheidung</h3>${Q_.auftrag ? `<p class="auftrag">${Q_.auftrag}</p>` : ''}<div style="margin-top:10px">${wahl}${feld}</div>
+    const wahlPanel = `<div class="panel">${kopf('Deine Entscheidung', 'bringt Geld')}${Q_.auftrag ? `<p class="auftrag">${Q_.auftrag}</p>` : ''}<div style="margin-top:10px">${wahl}${feld}</div>
         <p class="dim small" style="margin-top:12px" id="absatz">${hinweis}</p>
         ${kalkInhalt && lesen ? `<div class="kalk kalk-teil">${kalkInhalt}</div>` : ''}
         <p id="fehler" class="loss small"></p>
@@ -1062,7 +1101,7 @@ if (typeof document !== 'undefined') (function () {
     merke('int|' + name + '|' + u + '|' + o, `∫ ${name} von ${kurz(u)} bis ${kurz(o)} = ${genau(integral(t => f.f(t, al), u, o))}`, true);
   }
   function werkzeug() {
-    if (!S || S.phase !== 'plan' || !document.getElementById('cp')) return;
+    if (!S || (S.phase !== 'plan' && S.phase !== 'nach') || !document.getElementById('cp')) return;
     const Q_ = q(), M = S.M, e = S.ein, mono = Q_.typ === 'preis' || Q_.typ === 'kampagne', lsg = document.getElementById('t-lsg');
     if (lsg) {
       const roh = ['a', 'b', 'c', 'd'].map(k => e['t-' + k] ?? ''), ko = roh.map(v => String(v).trim() === '' ? 0 : parse(v));
@@ -1082,9 +1121,11 @@ if (typeof document !== 'undefined') (function () {
     if (Q_.welt) return zeichnePlan(Q_, M);
     /* Diagramm: fest, ohne Marke an der Eingabe (sonst tastet man sich ohne Rechnen heran) */
     const c = document.getElementById('cp'), K = t => M.K(t, Q_.fix), Ks = M.Ks;
-    if (Q_.graph === 'ek') return lesehilfe(c, { kurven: [{ f: t => Q_.p * t, col: F.erloes, n: 'E' }, { f: K, col: F.kosten, n: 'K' }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * M.cap, K(M.cap)) * 1.04, einheit: 'GE', fein: true });
-    if (Q_.graph === 'grenz') return lesehilfe(c, { kurven: [{ f: () => Q_.p, col: F.erloes, n: "E'" }, { f: Ks, col: F.kosten, n: "K'" }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * 1.6, Ks(0) * 1.3), einheit: 'GE/ME', fein: true });
-    if (Q_.graph === 'stueck') return lesehilfe(c, { kurven: [{ f: () => Q_.p, col: F.erloes, n: 'p' }, { f: Ks, col: F.kosten, n: "K'" }, { f: t => K(t) / t, col: F.text, n: 'k' }, { f: t => (K(t) - Q_.fix) / t, col: F.kv, n: 'k_v' }], x0: 0.4, xM: M.cap, lo: 0, hi: Math.ceil(M.BO * 2.2 / 10) * 10, einheit: 'GE/ME', fein: true });
+    /* Nachrechnen: Marke an der Stelle, von der der gezeigte Rechenweg spricht */
+    const marken = S.phase === 'nach' ? S.kalk.filter(zeigtWeg).map((k, i, L) => ({ x: k.stelle, nr: L.length > 1 ? i + 1 : 0 })) : [];
+    if (Q_.graph === 'ek') return lesehilfe(c, { kurven: [{ f: t => Q_.p * t, col: F.erloes, n: 'E' }, { f: K, col: F.kosten, n: 'K' }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * M.cap, K(M.cap)) * 1.04, einheit: 'GE', fein: true, marken });
+    if (Q_.graph === 'grenz') return lesehilfe(c, { kurven: [{ f: () => Q_.p, col: F.erloes, n: "E'" }, { f: Ks, col: F.kosten, n: "K'" }], xM: M.cap, lo: 0, hi: Math.max(Q_.p * 1.6, Ks(0) * 1.3), einheit: 'GE/ME', fein: true, marken });
+    if (Q_.graph === 'stueck') return lesehilfe(c, { kurven: [{ f: () => Q_.p, col: F.erloes, n: 'p' }, { f: Ks, col: F.kosten, n: "K'" }, { f: t => K(t) / t, col: F.text, n: 'k' }, { f: t => (K(t) - Q_.fix) / t, col: F.kv, n: 'k_v' }], x0: 0.4, xM: M.cap, lo: 0, hi: Math.ceil(M.BO * 2.2 / 10) * 10, einheit: 'GE/ME', fein: true, marken });
     if (Q_.typ === 'limit') { const W = scharWerte(Q_), xM = 11; let lo = 0, hi = 1; W.forEach(a => { for (let i = 0; i <= 40; i++) { const g = M.Ga(xM * i / 40, a); lo = Math.min(lo, g); hi = Math.max(hi, g); } });
       return maleKurven(c, fit(c), { kurven: W.map((a, i) => ({ f: t => M.Ga(t, a), col: SCHAR[i] })), xM, lo: Math.max(lo, -hi), hi: hi * 1.08, einheit: 'GE', null: true }); }
     if (Q_.typ === 'stufe') return maleKurven(c, fit(c), { kurven: stufenWerte(Q_).map((a, i) => ({ f: t => M.a * t * t - a * t + M.c, col: SCHAR[i] })), xM: Math.ceil(Q_.amax / M.a) , lo: 0, hi: M.c * 1.25, einheit: 'GE/ME', hline: Q_.P });
@@ -1094,12 +1135,14 @@ if (typeof document !== 'undefined') (function () {
     if (mono) { const pr = parse(e.preis ?? ''); if (pr != null && pr >= 0 && pr <= nSel) document.getElementById('absatz').textContent = `Zu diesem Preis werden ${zahl(r2((nSel - pr) / M.m))} ME nachgefragt und abgesetzt.`; }
     maleEK(c, fit(c), { E: E2 && e.option === 'an' ? E2 : E, E2: E2 && e.option !== 'an' ? E2 : (E2 ? E : null), K, xM: R.xM, yMax: R.yMax });
   }
-  /* mehrere Kurven in einem Rahmen; o.fein: enges Gitter zum Ablesen, o.hline: waagerechte Marke, o.null: Nulllinie */
+  /* mehrere Kurven in einem Rahmen; o.fein: enges Gitter zum Ablesen, o.marken: senkrechte Marken, o.hline: waagerechte Marke, o.null: Nulllinie */
   function maleKurven(c, x, o) {
     const W = c.clientWidth, H = c.clientHeight, L = 46, B = 26, A = achsen(x, W, H, L, B, o.lo, o.hi, o.xM, o.einheit, o.fein, o.xe, o.fx);
     x.save(); x.beginPath(); x.rect(L, 22, W - L - 12, H - B - 22); x.clip();
     if (o.null) { x.strokeStyle = 'rgba(255,255,255,.35)'; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(L, A.Y(0)); x.lineTo(W - 12, A.Y(0)); x.stroke(); x.setLineDash([]); }
     if (o.hline != null) { x.strokeStyle = F.akzent; x.lineWidth = 1.5; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(L, A.Y(o.hline)); x.lineTo(W - 12, A.Y(o.hline)); x.stroke(); x.setLineDash([]); }
+    (o.marken || []).forEach(v => { x.strokeStyle = F.akzent; x.lineWidth = 2; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(A.X(v.x), 22); x.lineTo(A.X(v.x), H - B); x.stroke(); x.setLineDash([]);
+      if (v.nr) { x.font = '700 15px system-ui'; x.fillStyle = F.akzent; x.textAlign = v.nr === 1 && v.x > 0 ? 'right' : 'left'; x.fillText(v.nr, A.X(v.x) + (v.nr === 1 && v.x > 0 ? -6 : 6), 38); } });
     o.kurven.forEach(k => { x.strokeStyle = k.col; x.lineWidth = k.breit || 2.5; x.setLineDash(k.dash || []); x.beginPath(); const x0 = o.x0 || 0;
       for (let i = 0; i <= 160; i++) { const t = x0 + (o.xM - x0) * i / 160; x.lineTo(A.X(t), A.Y(Math.min(k.f(t), o.hi * 3))); } x.stroke(); x.setLineDash([]); });
     x.restore();
@@ -1342,7 +1385,7 @@ if (typeof document !== 'undefined') (function () {
       <div class="panel"><div class="row"><h3>Dein Blatt und der Hof</h3><span class="sp"></span><span class="small dim">${legende}</span></div>
         <canvas id="c1" style="height:400px;margin-top:8px"></canvas>
         <p id="fuhre" style="font-size:16px;color:var(--text);min-height:24px;margin:10px 0 2px"></p>
-        <div class="row"><span class="small dim" id="hinweis"></span><span class="sp"></span><button class="btn" data-act="bericht">Zum Quartalsbericht</button></div></div></div>`;
+        <div class="row"><span class="small dim" id="hinweis"></span><span class="sp"></span><button class="btn" data-act="bericht">${kalkOffen() ? 'Kalkulation verbessern' : 'Zum Quartalsbericht'}</button></div></div></div>`;
     const c = document.getElementById('c1'), ende = fuhren.length * T, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u), pm = (v, n) => (v >= 0 ? '+' : '−') + zahl(Math.abs(v), n);
     anim = { t: FAST || RUHIG ? ende : 0, speed: 1, last: performance.now(), raf: 0 };
     const A = anim; let zeig = -1;
@@ -1479,11 +1522,50 @@ if (typeof document !== 'undefined') (function () {
   }
   function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1e-6)))); const m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
 
+  /* ---------- Kalkulation verbessern (nur Kapitel mit korrektur): zwischen Lauf und Bericht, bis jeder Wert stimmt ----------
+     S.kalk: die Fragen des Quartals mit eingabe (letzter Wert), versuche und ok. Erster Fehler: tipp, ab dem zweiten: weg und Marke. */
+  const werteKalk = () => q().kalk.map(k => { const v = parse(S.ein['k-' + k.id] ?? ''); return { ...k, eingabe: v, versuche: 1, ok: kalkOk(k, v) }; });
+  const kalkOffen = () => q().kap.korrektur ? S.kalk.filter(k => !k.ok).length : 0;
+  const zeigtWeg = k => k.versuche > 1 && !k.ok;
+  const mitEinheit = (k, v) => zahl(v) + (k.einheit ? '\u00a0' + k.einheit : '');
+  const versuchText = k => k.versuche === 1 ? 'richtig' : k.versuche === 2 ? 'richtig im zweiten Versuch' : 'richtig mit Hilfe';
+  function nach() {
+    const Q_ = q(), offen = kalkOffen(), bild = { ek: 'Erlös und Kosten', grenz: 'Grenzerlös und Grenzkosten', stueck: 'Grenzkosten und Stückkosten' }[Q_.graph];
+    const legende = { ek: lgd(F.erloes, 'Erlös $E$', 1) + lgd(F.kosten, 'Kosten $K$'), grenz: lgd(F.erloes, "Grenzerlös $E'$", 1) + lgd(F.kosten, "Grenzkosten $K'$"),
+      stueck: lgd(F.kosten, "Grenzkosten $K'$", 1) + lgd(F.text, 'Stückkosten $k$') + lgd(F.kv, 'variable Stückkosten $k_v$') + lgd(F.erloes, 'Preis $p$') }[Q_.graph];
+    /* zwei Rechenwege zugleich: Marken im Diagramm und im Text nummeriert */
+    const mitWeg = S.kalk.filter(zeigtWeg), wegText = k => mitWeg.length > 1 ? k.weg.replace('Marke', 'Marke ' + (mitWeg.indexOf(k) + 1)) : k.weg;
+    const karte = k => {
+      if (k.ok) return `<div class="kfrage"><p class="small dim">${k.frage}</p><div class="row"><b>${mitEinheit(k, k.eingabe)}</b><span class="pill ok">${versuchText(k)}</span><span class="sp"></span><span class="${praemieFuer(k) ? 'gain' : 'dim'} small">${sgn(praemieFuer(k), 0)}</span></div></div>`;
+      const knapp = Math.abs(k.eingabe - k.soll) <= 3 * k.tol, naechste = praemieFuer({ ok: true, versuche: k.versuche + 1 });
+      return `<div class="kfrage"><p>${k.frage}</p><p class="small"><span class="pill no">${mitEinheit(k, k.eingabe)} stimmt nicht</span>${knapp ? ' Das ist knapp daneben.' : ''}</p>
+        <p class="note small">${zeigtWeg(k) ? `<b>So geht es:</b> ${wegText(k)}` : `<b>Tipp:</b> ${k.tipp}`}</p>
+        <div class="row"><input type="text" id="v-${k.id}" value="${esc(S.ein['v-' + k.id] ?? '')}" placeholder="0,0" inputmode="decimal"><span>${k.einheit}</span><span class="sp"></span><span class="${naechste ? 'gain' : 'dim'} small">${naechste ? sgn(naechste, 0) : 'keine Prämie mehr'}</span></div></div>`; };
+    app.innerHTML = topbar() + `<div class="grid2" style="grid-template-columns:1.5fr 1fr">
+      <div class="panel"><h3>${bild}</h3><canvas id="cp" style="height:470px;margin-top:10px"></canvas><p class="small dim" style="margin:8px 0 0">${legende}</p></div>
+      <div class="panel"><h2>${offen ? 'Kalkulation verbessern' : 'Die Kalkulation stimmt'}</h2>
+        <p class="small dim" style="margin:8px 0 0">${offen ? 'Das Quartal ist gelaufen, an deiner Entscheidung ändert sich nichts mehr. Weiter geht es, sobald jeder Wert stimmt.' : 'Jetzt kannst du den Quartalsbericht lesen.'}</p>
+        ${S.kalk.map(karte).join('')}
+        <p id="fehler" class="loss small" style="margin:12px 0 0"></p>
+        <div class="row" style="margin-top:10px"><span class="sp"></span>${offen ? '<button class="btn" data-act="pruefen">Prüfen</button>' : '<button class="btn" data-act="bericht">Zum Quartalsbericht</button>'}</div></div></div>`;
+    werkzeug();
+    const erstes = app.querySelector('.kfrage input'); if (erstes) erstes.focus({ preventScroll: true });
+  }
+  /* Ein leeres Feld oder derselbe falsche Wert noch einmal zählt nicht als Versuch */
+  function pruefeNach() {
+    let neu = 0, gleich = 0;
+    S.kalk = S.kalk.map(k => { if (k.ok) return k; const v = parse(S.ein['v-' + k.id] ?? '');
+      if (v == null) return k; if (v === k.eingabe) { gleich++; return k; }
+      neu++; S.ein['v-' + k.id] = ''; return { ...k, eingabe: v, versuche: k.versuche + 1, ok: kalkOk(k, v) }; });
+    if (neu) return render();
+    document.getElementById('fehler').textContent = gleich ? 'Diesen Wert hattest du schon.' : 'Trage zuerst einen neuen Wert ein.';
+  }
+
   /* ---------- Quartalsbericht ---------- */
   function buche() {
     const Q_ = q(), w = S.w;
-    const kalk = Q_.kalk.map(k => { const v = parse(S.ein['k-' + k.id] ?? ''); return { ...k, eingabe: v, ok: kalkOk(k, v) }; });
-    const praemie = kalk.filter(k => k.ok).length * PRAEMIE, gebuehr = S.ein.gebuehr || 0, vor = r2(S.konto + gebuehr);
+    const kalk = (Q_.kap.korrektur ? S.kalk : werteKalk()).map(k => ({ ...k, praemie: praemieFuer(k) }));
+    const praemie = kalk.reduce((a, k) => a + k.praemie, 0), gebuehr = S.ein.gebuehr || 0, vor = r2(S.konto + gebuehr);
     S.konto = r2(S.konto + w.G + praemie);
     S.log.push({ q: Q_, w, kalk, praemie, gebuehr, netto: w.G + praemie - gebuehr, vor, nach: S.konto, best: w.bestG + Q_.kalk.length * PRAEMIE });
   }
@@ -1604,7 +1686,7 @@ if (typeof document !== 'undefined') (function () {
       <div class="panel stack"><div class="row"><h2>Quartalsbericht</h2><span class="sp"></span><span class="big ${L.netto >= 0 ? 'gain' : 'loss'}">${sgn(L.netto)}</span></div>
         <table><tr><td>Deine Entscheidung: ${deins}</td><td class="n">${sgn(w.G)}</td></tr>
           ${L.kalk.map(k => { const mit = v => zahl(v, 2) + (k.einheit ? '\u00a0' + k.einheit : '');
-            return `<tr><td>${k.label}: ${k.eingabe == null ? '<span class="pill">nicht kalkuliert</span>' : `${mit(k.eingabe)} <span class="pill ${k.ok ? 'ok' : 'no'}">${k.ok ? 'richtig' + (k.tol ? ', genau ' + mit(k.soll) : '') : 'falsch, richtig wäre ' + mit(k.soll)}</span>`}</td><td class="n">${sgn(k.ok ? PRAEMIE : 0, 0)}</td></tr>`; }).join('')}
+            return `<tr><td>${k.label}: ${k.eingabe == null ? '<span class="pill">nicht kalkuliert</span>' : `${mit(k.eingabe)} <span class="pill ${k.ok ? 'ok' : 'no'}">${k.ok ? versuchText(k) + (k.tol ? ', genau ' + mit(k.soll) : '') : 'falsch, richtig wäre ' + mit(k.soll)}</span>`}</td><td class="n">${sgn(k.praemie, 0)}</td></tr>`; }).join('')}
           ${L.gebuehr ? `<tr><td>Anfragen ans Controlling: ${L.gebuehr / GEBUEHR} × ${GEBUEHR}\u00a0GE</td><td class="n">${sgn(-L.gebuehr, 0)}</td></tr>` : ''}
           <tr class="summe"><td>Kasse ${ge(L.vor)} →</td><td class="n">${ge(L.nach)}</td></tr></table>
         <p class="note">${diff < 0.05 ? 'Besser ging es in diesem Quartal nicht.' : `Die beste Entscheidung wäre gewesen: ${bestes}. Das hätte ${sgn(w.bestG)} gebracht, also ${ge(diff)} mehr.`}</p>
@@ -1694,21 +1776,23 @@ if (typeof document !== 'undefined') (function () {
   function bilanz() {
     const kap = q().kap, zeilen = S.log.filter(l => l.q.kap === kap);
     const sum = zeilen.reduce((a, l) => a + l.netto, 0), best = zeilen.reduce((a, l) => a + l.best, 0);
-    const kN = zeilen.reduce((a, l) => a + l.kalk.length, 0), kOk = zeilen.reduce((a, l) => a + l.kalk.filter(k => k.ok).length, 0);
-    const ok = gemeistert(zeilen);
+    const kN = zeilen.reduce((a, l) => a + l.kalk.length, 0), kOk = () => zeilen.reduce((a, l) => a + anzahl(l), 0);
+    const ok = gemeistert(zeilen), korr = kap.korrektur, anzahl = l => l.kalk.filter(k => k.ok && (!korr || k.versuche === 1)).length, mehr = best - sum;
+    const hilfe = korr && zeilen.some(l => l.kalk.some(k => k.versuche > 2));
     const letztes = S.nr === S.liste.length - 1;
     app.innerHTML = topbar() + `<div class="panel stack" style="max-width:860px;margin:0 auto"><div class="row"><h2>Kapitelbilanz · ${kap.title}</h2><span class="sp"></span><span class="pill ${ok ? 'ok' : 'no'}" style="font-size:14px;padding:4px 12px">${ok ? 'gemeistert' : 'noch nicht gemeistert'}</span></div>
-      <table><tr><th>Quartal</th><th class="n">Ergebnis</th><th class="n">bestmöglich</th><th class="n">Kalkulation</th></tr>
-      ${zeilen.map(l => `<tr><td>${l.q.titel}</td><td class="n ${l.netto >= 0 ? 'gain' : 'loss'}">${sgn(l.netto)}</td><td class="n">${sgn(l.best)}</td><td class="n">${l.kalk.length ? l.kalk.filter(k => k.ok).length + ' von ' + l.kalk.length : '–'}</td></tr>`).join('')}
-      <tr class="summe"><td>Summe</td><td class="n">${sgn(sum)}</td><td class="n">${sgn(best)}</td><td class="n">${kN ? kOk + ' von ' + kN : '–'}</td></tr></table>
-      <p class="note small">Ergebnis und bestmöglich enthalten die Prämien der Kalkulation. Gemeistert ist ein Kapitel, wenn jede Entscheidung höchstens 2 % unter der besten liegt (bei kleinen Beträgen bis zu 2 GE) und mindestens die Hälfte der Kalkulationen stimmt.</p>
-      ${ok ? '' : `<p style="margin:0">Ohne Spiel drumherum üben: ${kap.checks.zug.map(lernLink).join('; ')}.</p>`}
+      <table><tr><th>Quartal</th><th class="n">Ergebnis</th><th class="n">bestmöglich</th><th class="n">${korr ? 'Kalkulation auf Anhieb' : 'Kalkulation'}</th></tr>
+      ${zeilen.map(l => `<tr><td>${l.q.titel}</td><td class="n ${l.netto >= 0 ? 'gain' : 'loss'}">${sgn(l.netto)}</td><td class="n">${sgn(l.best)}</td><td class="n">${l.kalk.length ? anzahl(l) + ' von ' + l.kalk.length : '–'}</td></tr>`).join('')}
+      <tr class="summe"><td>Summe</td><td class="n">${sgn(sum)}</td><td class="n">${sgn(best)}</td><td class="n">${kN ? kOk() + ' von ' + kN : '–'}</td></tr></table>
+      ${korr ? `<p class="note">Deine Kalkulation stimmt, das Kapitel ist geschafft. ${mehr < 0.5 ? 'Mehr Geld war nicht drin.' : `In der Kasse waren noch ${ge(mehr)} mehr drin. Wenn du es noch einmal spielst, bekommst du neue Zahlen und zum Teil andere Fragen.`}</p>`
+        : `<p class="note small">Ergebnis und bestmöglich enthalten die Prämien der Kalkulation. Gemeistert ist ein Kapitel, wenn jede Entscheidung höchstens 2 % unter der besten liegt (bei kleinen Beträgen bis zu 2 GE) und mindestens die Hälfte der Kalkulationen stimmt.</p>`}
+      ${ok && !hilfe ? '' : `<p style="margin:0">Ohne Spiel drumherum üben: ${kap.checks.zug.map(lernLink).join('; ')}.</p>`}
       <div class="row"><span class="sp"></span><button class="btn ghost" data-act="kap" data-k="${kap.key}">Kapitel noch einmal spielen</button><button class="btn" data-act="nachbilanz">${letztes ? 'Zum Endstand' : 'Nächstes Kapitel: ' + S.liste[S.nr + 1].kap.title}</button></div></div>`;
   }
   function finale() {
     const sum = S.log.reduce((a, l) => a + l.netto, 0), best = S.log.reduce((a, l) => a + l.best, 0), anteil = best > 0 ? Math.max(0, sum) / best : 0;
     const kapListe = [...new Set(S.log.map(l => l.q.kap))], kaps = kapListe.length, gem = kapListe.filter(k => gemeistert(S.log.filter(l => l.q.kap === k))).length;
-    const titel = gem === kaps ? 'Geschäftsführung mit Durchblick' : anteil >= 0.75 ? 'Solide geführt' : sum > 0 ? 'Lehrgeld gezahlt' : 'Sanierungsfall';
+    const titel = gem === kaps && (anteil >= 0.9 || !kapListe.some(k => k.korrektur)) ? 'Geschäftsführung mit Durchblick' : anteil >= 0.75 ? 'Solide geführt' : sum > 0 ? 'Lehrgeld gezahlt' : 'Sanierungsfall';
     app.innerHTML = `<div class="top">${marke()}<span class="sp"></span></div><div class="panel finale"><div class="hero" style="padding:0;margin:0 auto"><div class="sub">Endstand</div></div><h1 style="font-size:40px">${titel}</h1>
       <p class="big" style="margin:18px 0;color:var(--akzent)">${ge(S.konto)}</p>
       <p>Verdient: <b>${sgn(sum)}</b> in ${S.log.length} Quartalen (Startkasse ${ge(START_KONTO, 0)}). Mit den besten Entscheidungen und allen Prämien wären ${sgn(best)} möglich gewesen.</p>
@@ -1718,13 +1802,13 @@ if (typeof document !== 'undefined') (function () {
 
   /* ---------- Eingaben ---------- */
   app.addEventListener('input', e => { if (S && e.target.id) { S.ein[e.target.id.replace(/^e-/, '')] = e.target.value; e.target.classList.remove('leer'); werkzeug(); } });
-  app.addEventListener('keydown', e => { if (e.key !== 'Enter' || !S || S.phase !== 'plan') return; if (/^e-/.test(e.target.id)) los(); else if (e.target.id === 't-x' || e.target.id === 't-al') anfrage(); else if (e.target.id === 'i-u' || e.target.id === 'i-o') integralAnfrage(); });
+  app.addEventListener('keydown', e => { if (e.key !== 'Enter' || !S) return; if (S.phase === 'nach' && /^v-/.test(e.target.id)) return pruefeNach(); if (S.phase !== 'plan') return; if (/^e-/.test(e.target.id)) los(); else if (e.target.id === 't-x' || e.target.id === 't-al') anfrage(); else if (e.target.id === 'i-u' || e.target.id === 'i-o') integralAnfrage(); });
   const eingabe = () => ({ v: parse(S.ein.v ?? ''), x: parse(S.ein.x ?? ''), preis: parse(S.ein.preis ?? ''), limit: parse(S.ein.limit ?? ''), a: parse(S.ein.a ?? ''), option: S.ein.option });
   function los() {
     const f = pruefe();
     const leer = kalkLeer().map(k => k.id); document.querySelectorAll('.kalk input').forEach(i => i.classList.toggle('leer', !pruefeEntscheidung() && leer.includes(i.id.slice(2))));
     if (f) { document.getElementById('fehler').textContent = f; return; }
-    S.w = werte(S.M, q(), eingabe());
+    S.w = werte(S.M, q(), eingabe()); S.kalk = werteKalk();
     S.phase = 'lauf'; render();
   }
   app.addEventListener('click', e => {
@@ -1741,12 +1825,13 @@ if (typeof document !== 'undefined') (function () {
     if (act === 'iw') return integralAnfrage();
     if (act === 'los') return los();
     if (act === 'tempo') { if (anim) anim.speed = +b.dataset.v; document.querySelectorAll('[data-act=tempo]').forEach(x => x.classList.toggle('on', x === b)); return; }
-    if (act === 'bericht') { buche(); S.phase = 'bericht'; return render(); }
+    if (act === 'pruefen') return pruefeNach();
+    if (act === 'bericht') { if (kalkOffen()) { S.phase = 'nach'; return render(); } buche(); S.phase = 'bericht'; return render(); }
     if (act === 'weiter') { const kapEnde = S.nr === S.liste.length - 1 || S.liste[S.nr + 1].kap !== q().kap; if (kapEnde) { meldeKapitel(); S.phase = 'bilanz'; return render(); } S.nr++; S.ein = {}; S.phase = 'plan'; return render(); }
     if (act === 'nachbilanz') { if (S.nr === S.liste.length - 1) { S.phase = 'finale'; return render(); } S.nr++; S.ein = {}; S.phase = 'plan'; return render(); }
   });
 
-  /* Sprungmarken zum Prüfen: #plan=<n>, #lauf=<n>, #bericht=<n> (n: Quartal 1 bis 26), #bilanz=<n>, #finale.
+  /* Sprungmarken zum Prüfen: #plan=<n>, #lauf=<n>, #nach=<n> (Kalkulation verbessern, Quartal 1 bis 3; mit ?weg samt Rechenweg), #bericht=<n> (n: Quartal 1 bis 26), #bilanz=<n>, #finale.
      Schalter: ?fast, ?satz=<0 bis 7> oder ?satz=<Kosten>.<Lebenszyklus>.<Helmmarkt>, ?demo (füllt bei #plan Eingaben und Rechner); ?gut spielt die übersprungenen Quartale bestmöglich, sonst mit festen mäßigen Eingaben. */
   const h = location.hash.slice(1).split('=');
   if (h[0]) {
@@ -1762,7 +1847,7 @@ if (typeof document !== 'undefined') (function () {
       else if (gut) S.ein = mono ? { option: Q_.typ === 'kampagne' ? (b.bestMit ? 'an' : 'ab') : undefined, preis: String(r2((b.bestAlle || bestMonopol(M, Q_.n, Q_.fix)).preis)) } : { option: Q_.typ === 'vertrag' ? (b.bestAn ? 'an' : 'ab') : undefined, x: String(r2(b.best.x)) };
       else S.ein = mono ? { option: 'an', preis: String(Math.round(Q_.n * 0.7)) } : { option: 'an', x: String(M.cap - 1) };
       if (gut) Q_.kalk.forEach(k => { S.ein['k-' + k.id] = String(r2(k.soll)); });
-      S.w = werte(M, Q_, eingabe()); };
+      S.w = werte(M, Q_, eingabe()); S.kalk = Q_.kalk.map(k => ({ ...k, eingabe: r2(k.soll), versuche: gut ? 1 : 3, ok: true })); };
     for (let i = 0; i < ziel; i++) {
       S.nr = i; S.ein = {};
       const letzter = i === ziel - 1;
@@ -1770,6 +1855,7 @@ if (typeof document !== 'undefined') (function () {
         'g-r': '100', 'i-u': '0', 'i-o': '6', 'n-t': '2,5 * (120 - 80)' }; break; }
       auto();
       if (letzter && h[0] === 'lauf') { S.phase = 'lauf'; break; }
+      if (letzter && h[0] === 'nach' && q().kap.korrektur) { S.phase = 'nach'; S.kalk = q().kalk.map(k => ({ ...k, eingabe: r2(k.soll * 1.5 + 5), versuche: /weg/.test(Q) ? 2 : 1, ok: false })); break; }
       buche();
       if (letzter) S.phase = h[0] === 'finale' ? 'finale' : h[0] === 'bilanz' ? 'bilanz' : 'bericht';
     }

@@ -41,8 +41,12 @@ TEILE.forEach(teil => V.TEILE[teil].forEach((_, si) => [0.1, 0.9].forEach(rv => 
     q.kalk.forEach(k => { if (!Number.isFinite(k.soll)) kfehl(`${k.id}: Sollwert ${k.soll}`); });
     if (new Set(q.kalk.map(k => k.id)).size !== q.kalk.length) kfehl('Feld doppelt');
     if (q.vorrat) { const xb = V.werte(M, q, { x: 1 }).best.x;
-      if (q.kalk.length !== 2 || q.kalk.some(k => !q.vorrat.includes(k))) kfehl('Auswahl nicht aus dem Vorrat');
-      q.vorrat.forEach(k => { n++;
+      if (q.kalk.length !== 2 || !q.vorrat.includes(q.kalk[0]) || q.kalk[1] !== q.kern) kfehl('nicht: eine Frage aus dem Vorrat, dann die Kernfrage');
+      /* Jede Frage des Vorrats muss eine andere Antwort haben als die Kernfrage, sonst fragt das Quartal zweimal dasselbe */
+      q.vorrat.forEach(k => { n++; if (k.einheit === q.kern.einheit && Math.abs(k.soll - q.kern.soll) <= k.tol + q.kern.tol) kfehl(`${k.id}: ${k.soll.toFixed(2)} fast gleich der Kernfrage ${q.kern.soll.toFixed(2)}`); });
+      [...q.vorrat, q.kern].forEach(k => { n++;
+        if (!k.tipp || !k.weg) kfehl(`${k.id}: Tipp oder Rechenweg fehlt`);
+        if (!(k.stelle >= 0 && k.stelle <= M.cap)) kfehl(`${k.id}: Marke bei ${k.stelle} liegt nicht im Diagramm`);
         if (!k.frage || !/\?$/.test(k.frage)) kfehl(`${k.id}: keine Frage im Szenario`);
         if (!Number.isFinite(k.soll)) kfehl(`${k.id}: Sollwert ${k.soll}`);
         if (k.einheit === 'ME' && (k.soll <= 0 || k.soll > M.cap)) kfehl(`${k.id}: ${k.soll} ME liegt nicht im Diagramm`);
@@ -63,5 +67,9 @@ let kombi = 0;
   })));
 });
 console.log(`${TEILE.map(t => `${V.TEILE[t].length} × ${NAMEN[t]}`).join(', ')}; ${kombi / 2} Kombinationen`);
+/* Regel der Kapitel mit korrektur: Prämie nach Versuch, geschafft ist das Kapitel mit richtiger Kalkulation, unabhängig von der Entscheidung */
+[[1, true, 10], [2, true, 5], [3, true, 0], [1, false, 0]].forEach(([versuche, ok, soll]) => gleich(V.praemieFuer({ versuche, ok }), soll, `Prämie, Versuch ${versuche}`));
+{ const kap = V.KAPITEL.find(k => k.korrektur), zeile = ok => [{ q: { kap }, w: { G: -50, bestG: 100 }, kalk: [{ ok: true }, { ok }] }];
+  gleich(+V.gemeistert(zeile(true)), 1, 'geschafft trotz schlechter Entscheidung'); gleich(+V.gemeistert(zeile(false)), 0, 'nicht geschafft mit offenem Wert'); }
 console.log(`${n} Prüfungen, ${fehler} Fehler`);
 if (fehler) Deno.exit(1);

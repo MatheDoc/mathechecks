@@ -69,7 +69,7 @@ Jedes Kriterium nennt, woran man es erkennt. Schwellen sind Richtwerte aus der e
 
 - Informationen dürfen doppelt vorliegen (Text und Unterlagen), und es darf Angaben geben, die man nicht braucht.
 - Keine Marke oder Anzeige, die der Eingabe folgt; Kennzahlen nennt das Spiel nicht.
-- Werkzeuge, mit denen man sich herantasten kann, kosten Spielgeld. Kalkulation: Pflicht vor dem Start, ein Versuch, Prämie je richtigem Wert, zählt zur Meisterregel; sie fragt die Lage oder die Vorarbeit, nicht die Entscheidung (`spiele.md`, „Rolle der Kalkulation“).
+- Werkzeuge, mit denen man sich herantasten kann, kosten Spielgeld. Kalkulation: Pflicht vor dem Start, falsche Werte werden nach dem Lauf verbessert (Prämie abgestuft), und nur sie öffnet das nächste Kapitel; je Entscheidung eine feste Kernfrage, dazu Fragen zur Lage. Die Entscheidung ist als Handlung formuliert und wirkt nur auf die Kasse (`spiele.md`, „Entscheidung bringt Geld, Kalkulation bringt weiter“; umgestellt ist bisher nur das Lehrjahr von Velotec).
 - Krumme Lösungen bei einfachen Koeffizienten sind gewollt.
 - Kein Zeitdruck, wo gerechnet wird.
 - Nicht jeder Check eines Lernbereichs kommt vor; Früheres kehrt wieder.
