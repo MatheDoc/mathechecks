@@ -20,8 +20,8 @@ def bilder(ziel, ordner):
     ziel.mkdir(parents=True, exist_ok=True)
     seite = (WURZEL / ordner / 'index.html').as_uri()
     # Startseite, jeder Schritt gut und schlecht vorbelegt, Meldungen (ohne &gelesen) vor den Schritten 5 und 7
-    auf = [('start', '')] + [(f'{n:02}-{art}', f'&gelesen{zusatz}#schritt={n}') for n in range(13) for art, zusatz in (('gut', ''), ('falsch', '&falsch')) if art == 'gut' or n in (6, 11, 12)]
-    auf += [(f'{n:02}-meldung', f'#schritt={n}') for n in (5, 7)]
+    auf = [('start', '')] + [(f'{n:02}-{art}', f'&gelesen{zusatz}#schritt={n}') for n in range(14) for art, zusatz in (('gut', ''), ('falsch', '&falsch')) if art == 'gut' or n in (6, 7, 11, 12, 13)]
+    auf += [(f'{n:02}-meldung', f'#schritt={n}') for n in (5, 7, 8)]
     def eins(a):
         subprocess.run(edge('--window-size=1366,768', '--hide-scrollbars', '--virtual-time-budget=9000', f'--screenshot={ziel / (ordner + "-" + a[0] + ".png")}', f'{seite}?fast{a[1]}'), capture_output=True, timeout=60)
     with ThreadPoolExecutor(4) as p:

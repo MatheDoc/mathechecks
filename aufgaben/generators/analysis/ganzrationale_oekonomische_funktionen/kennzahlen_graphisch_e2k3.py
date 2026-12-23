@@ -215,7 +215,7 @@ def monopol_graph_task(rng: random.Random, used_params: set, satz: str, variante
     auswahl = _select_kennzahlen_items(items, "monopol", variante)
 
     intro = (
-        f"{satz} Das Diagramm zeigt die Preis-Absatz-, Erlös-, Kosten- und Gewinnfunktion. "
+        f"{satz} Das Diagramm zeigt die Preis-Absatz-, Erlös-, Kosten- und Gewinnfunktion (Menge in ME, Beträge in GE, Preise in GE/ME). "
         "Lies die Werte so genau wie möglich ab."
     )
 

@@ -8,12 +8,12 @@ const Patent = (() => {
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: x => zahl(x), nah: (q, x, b) => q.fein ? 0.004 : Math.max(q.einheit === 'Stück' ? 0 : 0.6, Math.abs(b) * 0.0005),
     knapp: (q, x) => q.rand && Math.abs(x - q.soll) <= 1 ? 'Das ist knapp daneben. Prüfe, in welche Richtung hier gerundet werden muss.' : Math.abs(x - q.soll) <= Math.abs(q.soll) * 0.02 ? 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.' : '' });
 
-  /* Alle Namen sind männlich (der Falter, einen Falter); mz: Mehrzahl.
+  /* Alle Namen sind männlich (der Froschkönig, einen Froschkönig); mz: Mehrzahl.
      a, xw (Wendestelle von K), c, d, m, n: Bereiche der Zahlen */
   const MODELLE = [
-    { key: 'falter', name: 'Falter', mz: 'Falter', unter: 'Faltbarer Einkaufsanhänger', text: 'Große Stückzahlen, niedriger Preis. Passt zusammengeklappt unter jede Garderobe.', a: [.0001, .0002], xw: reihe(300, 600, 50), c: reihe(60, 160, 5), d: reihe(20000, 60000, 2000), m: [.1, .2, .25], n: reihe(250, 450, 10) },
-    { key: 'pendler', name: 'Pendler', mz: 'Pendler', unter: 'Faltbarer Lastenanhänger', text: 'Mittlere Serie. Morgens voller Werkzeug, abends flach im Zug.', a: [.0005, .001], xw: reihe(150, 300, 25), c: reihe(120, 320, 10), d: reihe(20000, 60000, 2000), m: [.4, .5, .8, 1.25], n: reihe(500, 900, 10) },
-    { key: 'sieben', name: 'Siebenschläfer', mz: 'Siebenschläfer', unter: 'Schlafanhänger fürs Rad', text: 'Wenige Stück, viel Handarbeit, hoher Preis. Bett, Dach und Leselampe inklusive.', a: [.01, .02], xw: reihe(40, 90, 10), c: reihe(400, 1000, 20), d: reihe(20000, 60000, 2000), m: [4, 6, 8], n: reihe(1800, 3000, 20) },
+    { key: 'frosch', name: 'Froschkönig', mz: 'Froschkönige', unter: 'Anhänger, der schwimmen kann', text: 'Rollt hinter dem Rad zum See und fährt dort als Boot weiter. Der günstigste der drei.', a: [.004, .005, .008, .01], xw: reihe(75, 150, 25), c: reihe(250, 600, 10), d: reihe(20000, 60000, 2000), m: [2, 2.5, 4], n: reihe(900, 1500, 10) },
+    { key: 'sieben', name: 'Siebenschläfer', mz: 'Siebenschläfer', unter: 'Anhänger, in dem man schläft', text: 'Bett, Dach und Leselampe für die Radreise. Viel Handarbeit, hoher Preis.', a: [.01, .02], xw: reihe(40, 90, 10), c: reihe(400, 1000, 20), d: reihe(20000, 60000, 2000), m: [4, 6, 8], n: reihe(1800, 3000, 20) },
+    { key: 'barista', name: 'Barista', mz: 'Baristas', unter: 'Anhänger, der zum Café wird', text: 'Markise auf, Tresen raus, Espresso marsch. Kleine Serie, sehr hoher Preis.', a: [.2, .25, .4, .5], xw: reihe(20, 60, 5), c: reihe(1200, 3000, 50), d: reihe(30000, 90000, 2000), m: [12, 16, 24, 32], n: reihe(4500, 9000, 20) },
   ];
   const FAELLE = { ereignis: ['miete', 'material', 'nachfrage'], richtung: ['rauf', 'runter'] };
 
@@ -72,12 +72,14 @@ const Patent = (() => {
       const r = f.rand, r2 = g.rand; if (r.length !== 2 || r2.length !== 2) continue;
       if ([...r, ...r2].some(v => Math.abs(v - Math.round(v)) < .03)) continue;
       Object.assign(s, { ab: Math.ceil(r[0]), bis: Math.floor(r[1]), ab2: Math.ceil(r2[0]), bis2: Math.floor(r2[1]) }); if (s.ab === s.ab2 || s.bis === s.bis2 || s.ab < 5) continue;
-      /* Stückzahlen für die kleinen Fragen: Zehner mit ganzem Preis, abseits der Kennzahlen */
-      const frei = reihe(10, Math.floor(1.35 * x / 10) * 10, 10).filter(q => q >= .35 * x && glatt(f.p(q)) && [w.x, w2.x, e.x, s.ab, s.bis].every(y => neben(q, y) >= .08) && neben(f.p(q), w2.p) > .02);
+      /* Stückzahlen für die kleinen Fragen: Zehner (bei kleiner Serie auch Fünfer) mit ganzem Preis, abseits der Kennzahlen */
+      const frei = reihe(10, Math.floor(1.35 * x / 10) * 10, x < 90 ? 5 : 10).filter(q => q >= .35 * x && glatt(f.p(q)) && [w.x, w2.x, e.x, s.ab, s.bis].every(y => neben(q, y) >= .08) && neben(f.p(q), w2.p) > .02);
       if (frei.length < 3) continue;
       const n0 = z.einer(frei), n1 = z.einer(frei.filter(q => q !== n0)), n2 = z.einer(frei.filter(q => q !== n0 && q !== n1));
       const xM = Math.ceil(1.08 * Math.max(r[1], r2[1], e.x, g.n / (2 * m)) / 10) * 10;
-      return Object.assign(s, { n0, n1, n2, xM, wahl: [z.aus(0, 2), z.aus(0, 2), z.aus(0, 1), z.aus(0, 1)] });
+      /* Höhe des Bilds: Die Kosten dürfen oben hinauslaufen, sonst ist der Bereich mit Gewinn zu flach */
+      const Em = Math.max(e.E, g.E(g.n / (2 * m))), hoch = 1.05 * Math.min(Math.max(f.f.K(xM), g.f.K(xM), Em), 1.4 * Em);
+      return Object.assign(s, { n0, n1, n2, xM, hoch, wahl: [z.aus(0, 2), z.aus(0, 2), z.aus(0, 1), z.aus(0, 1), z.aus(0, 1)] });
     }
     throw new Error('Kein Zahlensatz: ' + [modell, ereignis, richtung, seed]);
   }
@@ -85,7 +87,7 @@ const Patent = (() => {
   const LEUTE = { buch: 'Buchhalterin', meister: 'Meister', vertrieb: 'Vertriebsleiterin', chefin: 'Gesellschafterin', bank: 'Hausbank', markt: 'Marktforscherin', miete: 'Vermieterin', stahl: 'Stahlhändler', einkauf: 'Einkäufer' };
   const N = n => zahl(n, 0), E0 = x => eur(Math.round(x), 0);
 
-  /* Die acht Fragen des Kapitels. frage: Anlass im Szenario, ohne Fachbegriff. tipp: nennt, was gesucht ist. weg: vollständiger Rechenweg. merke: Zeile im Notizblock. */
+  /* Die neun Fragen des Kapitels. frage: Anlass im Szenario, ohne Fachbegriff. tipp: nennt, was gesucht ist. weg: vollständiger Rechenweg. merke: Zeile im Notizblock. */
   function fragen(s) {
     const { f, g, w, dl, vz, n0, n1, n2, alt, modell: { name, mz } } = s, h = f.f, k = g.f, m = f.m, p0 = f.p(n0), p1 = f.p(n1), p2 = f.p(n2), T = [], miete = s.ereignis === 'miete', mat = s.ereignis === 'material';
     const setze = (q, n) => `${tz(q.a)}\\cdot ${tz(n)}^3-${tz(q.b)}\\cdot ${tz(n)}^2+${tz(q.c)}\\cdot ${tz(n)}+${tz(q.d)}`, stueck = n => `${N(n)} Stück`;
@@ -96,30 +98,35 @@ const Patent = (() => {
       [s.ab, 'die Grenze vor der Änderung'], [s.bis, 'die Grenze vor der Änderung'], [s.ab2, 'die untere Grenze, nicht die obere'], [s.bis2, 'die obere Grenze, nicht die untere'], ...bek];
     const neu = (id, o) => T.push({ id, wert: KLEIN, tol: o.einheit === 'Stück' ? 0 : 1, einheit: '€', hinweis: o.einheit === 'Stück' ? 'Ganze Stückzahl.' : 'Auf ganze Euro gerundet genügt.', bekannt: (o.zwei ? bek2 : bek).map(([wert, name]) => ({ wert, name })), ...o });
 
+    /* leichter Einstieg: ablesen oder ganz kurz rechnen */
+    [() => neu('fest', { wer: 'buch', betrag: true, soll: h.d, frage: `Noch haben wir keinen ${name} gebaut, die Halle steht aber schon bereit. Welche Kosten haben wir im Quartal selbst dann, wenn wir gar nichts bauen?`,
+        tipp: 'Sie fragt nach den Fixkosten. Was bleibt von $K(x)$ übrig, wenn die Stückzahl 0 ist?', weg: `$K(0)=${tz(h.d)}$. Dieser Teil fällt immer an.`, merke: `Kosten ohne Produktion: ${eur(h.d)}` }),
+     () => neu('schaetzen', { wer: 'chefin', soll: h.K(n2), tol: Math.max(2000, .03 * h.K(n2)), hinweis: 'In ganzen Euro, zum Beispiel 95 000. Auf 3 % genau genügt.', frage: `Nur grob, damit ich eine Vorstellung habe: Wie viel kosten uns ${N(n2)} ${mz} ungefähr? Ein Blick ins Diagramm genügt.`,
+        tipp: 'Fahr im Diagramm auf der Kurve der Kosten zu dieser Stückzahl. Die Achse zählt in Tausend Euro.', weg: `Am Graphen von $K$ liest man bei $x=${tz(n2)}$ etwa ${N(Math.round(h.K(n2) / 1000))} Tausend Euro ab.`, merke: `${stueck(n2)} kosten etwa ${eur(Math.round(h.K(n2) / 1000) * 1000, 0)}` }),
+     () => neu('reicht', { wer: 'meister', einheit: 'Stück', soll: n2, tol: Math.max(3, Math.ceil(.08 * n2)), hinweis: 'Ungefähr genügt.', frage: `Für das erste Quartal sind ${N(Math.round(h.K(n2) / 1000))} 000 € eingeplant. Wie viele ${mz} kann ich damit ungefähr bauen? Lies es im Diagramm ab.`,
+        tipp: 'Such auf der Kurve der Kosten die Stelle mit diesem Betrag. Die Stückzahl steht unten auf der Achse.', weg: `Der Graph von $K$ erreicht ${N(Math.round(h.K(n2) / 1000))} Tausend Euro bei etwa $x=${tz(n2)}$.`, merke: `Etwa ${N(Math.round(h.K(n2) / 1000))} Tausend Euro reichen für ${stueck(n2)}` })][s.wahl[0]]();
     neu('steigung', { wer: 'vertrieb', fein: true, betrag: true, tol: .004, soll: m, hinweis: 'Ein Betrag in €, wenn nötig mit Nachkommastellen.',
       frage: `Laut Marktforschung kauft ab ${eur(f.n)} niemand mehr einen ${name}. Bei ${eur(p0)} wären es ${N(n0)}, dazwischen geht es gleichmäßig. Um wie viel muss der Preis sinken, damit einer mehr gekauft wird?`,
       bekannt: [[1 / m, 'die Zahl der Käufer, die je Euro dazukommen'], [f.n - p0, 'der Unterschied der beiden Preise'], [f.n, 'der Preis, ab dem niemand mehr kauft'], [p0, 'der Preis aus der Marktforschung'], [n0, 'die Stückzahl aus der Marktforschung'], [p0 / n0, 'der Preis geteilt durch die Stückzahl']].map(([wert, na]) => ({ wert, name: na })),
       tipp: 'Gesucht ist die Steigung der Preis-Absatz-Funktion. Zwei Punkte kennst du, einer hat 0 Stück.',
       weg: `Von 0 auf ${stueck(n0)} fällt der Preis um $${tz(f.n)}-${tz(p0)}=${tz(f.n - p0)}$, je Stück also um $\\frac{${tz(f.n - p0)}}{${tz(n0)}}=${tz(m)}$. Damit ist $p(x)=${f.pTex}$.`, merke: `Je ${eur(m)} weniger kauft einer mehr` });
 
-    /* Block 2: Preis und Absatz */
+    /* Preis und Absatz */
     [() => neu('absatz', { wer: 'meister', einheit: 'Stück', frage: `Angenommen, im Katalog stehen ${eur(p1)}. Wie viele ${mz} muss ich dann für das Quartal einplanen?`, soll: n1,
         tipp: 'Er kennt den Preis und sucht die Absatzmenge. Setz die Preis-Absatz-Funktion gleich diesem Preis.', weg: `Aus $${f.pTex}=${tz(p1)}$ folgt $x=\\frac{${tz(f.n)}-${tz(p1)}}{${tz(m)}}=${tz(n1)}$.`, merke: `Zu ${eur(p1)} verkaufen wir ${stueck(n1)}` }),
      () => neu('preis', { wer: 'meister', frage: `Ohne Überstunden schaffe ich ${N(n1)} ${mz} im Quartal. Was dürfen wir höchstens verlangen, damit alle weggehen?`, soll: p1,
         tipp: 'Er kennt die Stückzahl und sucht den Preis dazu. Den liefert die Preis-Absatz-Funktion.', weg: `$p(${tz(n1)})=${tz(f.n)}-${tz(m)}\\cdot ${tz(n1)}=${tz(p1)}$`, merke: `${stueck(n1)} gehen zu höchstens ${eur(p1)} weg` }),
      () => neu('einnahme', { wer: 'chefin', frage: `Nehmen wir an, wir wollen genau ${N(n1)} ${mz} loswerden und verlangen so viel, wie dafür möglich ist. Wie viel Geld kommt herein?`, soll: f.E(n1),
-        tipp: 'Sie fragt nach dem Erlös: Preis mal Stückzahl. Den Preis zu dieser Stückzahl liefert die Preis-Absatz-Funktion.', weg: `$p(${tz(n1)})=${tz(f.n)}-${tz(m)}\\cdot ${tz(n1)}=${tz(p1)}$, also $E(${tz(n1)})=${tz(p1)}\\cdot ${tz(n1)}=${tz(f.E(n1))}$.`, merke: `${stueck(n1)} bringen ${eur(f.E(n1))} ein` })][s.wahl[0]]();
-    /* Block 3: Kosten und Ergebnis */
-    [() => neu('gesamt', { wer: 'buch', frage: `Für die Planung brauche ich eine Summe: Was kosten uns ${N(n2)} ${mz} im Quartal, alles zusammen?`, soll: h.K(n2),
-        tipp: 'Sie braucht die Gesamtkosten. Setz die Stückzahl in die Kostenfunktion ein.', weg: `$K(${tz(n2)})=${setze(h, n2)}=${tz(h.K(n2), 2)}$`, merke: `${stueck(n2)} kosten ${eur(h.K(n2))}` }),
-     () => neu('schnitt', { wer: 'buch', frage: `Wenn wir ${N(n2)} ${mz} bauen: Was kostet uns einer im Schnitt, alles eingerechnet?`, soll: h.k(n2),
+        tipp: 'Sie fragt nach dem Erlös: Preis mal Stückzahl. Den Preis zu dieser Stückzahl liefert die Preis-Absatz-Funktion.', weg: `$p(${tz(n1)})=${tz(f.n)}-${tz(m)}\\cdot ${tz(n1)}=${tz(p1)}$, also $E(${tz(n1)})=${tz(p1)}\\cdot ${tz(n1)}=${tz(f.E(n1))}$.`, merke: `${stueck(n1)} bringen ${eur(f.E(n1))} ein` })][s.wahl[1]]();
+    /* Kosten und Ergebnis */
+    [() => neu('schnitt', { wer: 'buch', frage: `Wenn wir ${N(n2)} ${mz} bauen: Was kostet uns einer im Schnitt, alles eingerechnet?`, soll: h.k(n2),
         tipp: 'Sie meint die Stückkosten: die Gesamtkosten, verteilt auf alle gebauten Anhänger.', weg: `$k(${tz(n2)})=\\frac{K(${tz(n2)})}{${tz(n2)}}=\\frac{${tz(h.K(n2), 2)}}{${tz(n2)}}\\approx ${tz(h.k(n2), 2)}$`, merke: `Bei ${stueck(n2)} kostet einer im Schnitt ${eur(h.k(n2))}` }),
      () => neu('ergebnis', { wer: 'chefin', frage: `Angenommen, wir verkaufen ${N(n2)} ${mz} zu ${eur(p2)}. Was bleibt nach Abzug aller Kosten übrig? Einen Verlust bitte mit Minus.`, soll: f.G(n2),
-        tipp: 'Sie fragt nach dem Gewinn: Erlös minus Gesamtkosten.', weg: `$G(${tz(n2)})=${tz(p2)}\\cdot ${tz(n2)}-K(${tz(n2)})=${tz(f.E(n2))}-${tz(h.K(n2), 2)}=${tz(f.G(n2), 2)}$`, merke: `Ergebnis bei ${stueck(n2)}: ${eur(f.G(n2))}` })][s.wahl[1]]();
+        tipp: 'Sie fragt nach dem Gewinn: Erlös minus Gesamtkosten.', weg: `$G(${tz(n2)})=${tz(p2)}\\cdot ${tz(n2)}-K(${tz(n2)})=${tz(f.E(n2))}-${tz(h.K(n2), 2)}=${tz(f.G(n2), 2)}$`, merke: `Ergebnis bei ${stueck(n2)}: ${eur(f.G(n2))}` })][s.wahl[2]]();
 
     /* Gewinnschwelle und Gewinngrenze: G(x) = 0 */
     const Gtex = M => poly([[-M.f.a, 'x^3'], [M.f.b - M.m, 'x^2'], [M.n - M.f.c, 'x'], [-M.f.d, '']]);
-    const wegRand = (M, unten) => { const [u, o] = M.rand; return `$G(x)=p(x)\\cdot x-K(x)=${Gtex(M)}$. Aus $G(x)=0$ folgen die positiven Lösungen $x_1\\approx ${tz(u, 2)}$ und $x_2\\approx ${tz(o, 2)}$. Dazwischen ist $G(x)>0$. ` + (unten ? `Die kleinste ganze Zahl über $x_1$ ist ${N(Math.ceil(u))}.` : `Die größte ganze Zahl unter $x_2$ ist ${N(Math.floor(o))}.`); };
+    const wegRand = (M, unten) => { const [u, o] = M.rand; return `Der Gewinn $G(x)=p(x)\\cdot x-K(x)$, zusammengefasst $${Gtex(M)}$, hat die positiven Nullstellen $x_1\\approx ${tz(u, 2)}$ und $x_2\\approx ${tz(o, 2)}$. Dazwischen ist $G(x)>0$. ` + (unten ? `Die kleinste ganze Zahl über $x_1$ ist ${N(Math.ceil(u))}.` : `Die größte ganze Zahl unter $x_2$ ist ${N(Math.floor(o))}.`); };
     neu('schwelle', { wert: GROSS, wer: 'bank', einheit: 'Stück', rand: true, soll: s.ab, frage: `Bevor wir den Kredit für den ${name} bewilligen: Wie viele müsst ihr im Quartal mindestens verkaufen, damit überhaupt etwas übrig bleibt?`,
       tipp: 'Die Bank fragt nach der Gewinnschwelle: Ab welcher Stückzahl sind die Einnahmen größer als die Kosten? Der Preis zur Stückzahl ist $p(x)$.', weg: wegRand(f, true), merke: `Gewinn ab ${stueck(s.ab)}` });
     neu('erloes', { wert: GROSS, wer: 'vertrieb', soll: f.n / 2, frage: 'Mein Team will vor allem Umsatz sehen. Bei welchem Preis nehmen wir am meisten ein?',
@@ -137,8 +144,8 @@ const Patent = (() => {
      () => s.ereignis === 'nachfrage' ? neu('absatz2', { zwei: true, wer: 'meister', einheit: 'Stück', soll: alt.x, frage: bleib + `Wie viele ${mz} muss ich dann bauen?`,
         tipp: 'Er sucht die Absatzmenge zu diesem Preis, jetzt mit der neuen Preis-Absatz-Funktion.', weg: `Aus $${g.pTex}=${tz(w.p)}$ folgt $x=\\frac{${tz(g.n)}-${tz(w.p)}}{${tz(m)}}=${tz(alt.x)}$.`, merke: `Zu ${eur(w.p)} verkaufen wir jetzt ${stueck(alt.x)}` })
       : neu('kosten2', { zwei: true, wer: 'buch', soll: alt.K, frage: bleib + `Was kosten uns die ${mz}, die wir dann verkaufen, jetzt zusammen?`,
-        tipp: 'Sie fragt nach den Gesamtkosten mit den neuen Zahlen. Bestimme zuerst, wie viele sich zu diesem Preis verkaufen.', weg: `Aus $${g.pTex}=${tz(w.p)}$ folgt $x=${tz(alt.x)}$. $K(${tz(alt.x)})=${setze(k, alt.x)}=${tz(alt.K, 2)}$`, merke: `${stueck(alt.x)} kosten jetzt ${eur(alt.K)}` })][s.wahl[2]]();
-    s.wahl[3] ? neu('grenze2', { zwei: true, wert: GROSS, wer: 'meister', einheit: 'Stück', rand: true, soll: s.bis2, frage: 'Mit einem niedrigen Preis könnten wir sehr viele verkaufen. Bis zu welcher Stückzahl bleibt mit den neuen Zahlen noch etwas übrig?',
+        tipp: 'Sie fragt nach den Gesamtkosten mit den neuen Zahlen. Bestimme zuerst, wie viele sich zu diesem Preis verkaufen.', weg: `Aus $${g.pTex}=${tz(w.p)}$ folgt $x=${tz(alt.x)}$. $K(${tz(alt.x)})=${setze(k, alt.x)}=${tz(alt.K, 2)}$`, merke: `${stueck(alt.x)} kosten jetzt ${eur(alt.K)}` })][s.wahl[3]]();
+    s.wahl[4] ? neu('grenze2', { zwei: true, wert: GROSS, wer: 'meister', einheit: 'Stück', rand: true, soll: s.bis2, frage: 'Mit einem niedrigen Preis könnten wir sehr viele verkaufen. Bis zu welcher Stückzahl bleibt mit den neuen Zahlen noch etwas übrig?',
         tipp: 'Er sucht die Gewinngrenze: die größte Stückzahl, bei der die Einnahmen noch über den Kosten liegen.', weg: wegRand(g, false), merke: `Gewinn jetzt bis ${stueck(s.bis2)}` })
       : neu('schwelle2', { zwei: true, wert: GROSS, wer: 'bank', einheit: 'Stück', rand: true, soll: s.ab2, frage: `Unsere Zahl von damals gilt nicht mehr. Wie viele ${mz} müsst ihr jetzt im Quartal mindestens verkaufen, damit etwas übrig bleibt?`,
         tipp: 'Die Bank fragt wieder nach der Gewinnschwelle, jetzt mit den neuen Zahlen.', weg: wegRand(g, true), merke: `Gewinn jetzt ab ${stueck(s.ab2)}` });
@@ -155,12 +162,13 @@ const Patent = (() => {
       nachfrage: vz > 0 ? { wer: 'markt', rede: `Der ${name} ist Testsieger! Wer sich für ihn interessiert, würde jetzt ${eur(dl)} mehr zahlen als bisher.`, titel: `Der ${name} ist Testsieger`, text: `Laut Marktforschung würden alle, die sich für ihn interessieren, jetzt ${D} mehr</b> zahlen als bisher.` }
         : { wer: 'markt', rede: `Im Netz gibt es jetzt einen billigen Nachbau, der euer Patent knapp umgeht. Wer sich für den ${name} interessiert, würde jetzt ${eur(dl)} weniger zahlen als bisher.`, titel: 'Ein Nachbau ist auf dem Markt', text: `Er umgeht das Patent knapp. Laut Marktforschung würden alle, die sich für den ${name} interessieren, jetzt ${D} weniger</b> zahlen als bisher.` } }[s.ereignis];
   }
-  /* Rat der Vertriebsleiterin vor Entscheidung 2, immer falsch: Miete umlegen, Material voll weitergeben, bei neuer Nachfrage nichts tun */
+  /* Vorschlag der Vertriebsleiterin vor Entscheidung 2, immer falsch: Miete umlegen, Material voll weitergeben, bei neuer Nachfrage nichts tun */
   function rat(s) {
     const { dl, vz, w, rat: r, modell: { name } } = s;
-    return s.ereignis === 'miete' ? `${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'} Miete, das sind bei ${N(w.x)} Stück rund ${E0(dl / w.x)} für jeden ${name}. ${vz > 0 ? 'Die schlagen wir auf den Preis auf' : 'So viel können wir im Preis nachlassen'}: ${eur(r)} statt ${eur(w.p)}. Einverstanden?`
-      : s.ereignis === 'material' ? `Jeder ${name} kostet uns ${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'}. Das geben wir genau so weiter: ${eur(r)} statt ${eur(w.p)}. Einverstanden?`
-      : vz > 0 ? `Die Leute reißen uns den ${name} aus den Händen. Am Preis würde ich nichts ändern: Bei ${eur(r)} verkaufen wir jetzt einfach mehr. Einverstanden?` : `Von einem Nachbau lassen wir uns nicht treiben. Ich würde bei ${eur(r)} bleiben, auch wenn dann weniger gekauft werden. Einverstanden?`;
+    const frage = ' Oder hältst du einen anderen Preis für besser?';
+    return (s.ereignis === 'miete' ? `${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'} Miete, das sind bei ${N(w.x)} Stück rund ${E0(dl / w.x)} für jeden ${name}. Mein Vorschlag: Wir ${vz > 0 ? 'schlagen das auf den Preis auf' : 'lassen das im Preis nach'} und verlangen ${eur(r)} statt ${eur(w.p)}.`
+      : s.ereignis === 'material' ? `Jeder ${name} kostet uns ${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'}. Mein Vorschlag: Wir geben das genau so weiter und verlangen ${eur(r)} statt ${eur(w.p)}.`
+      : vz > 0 ? `Der ${name} ist gefragt wie nie. Mein Vorschlag: Wir bleiben bei ${eur(r)} und verkaufen dafür mehr Stück als bisher.` : `Von einem Nachbau lassen wir uns nicht treiben. Mein Vorschlag: Wir bleiben bei ${eur(r)}, auch wenn dann weniger gekauft werden.`) + frage;
   }
 
   /* ---------- Entscheidungen und Berichte ---------- */
@@ -173,7 +181,7 @@ const Patent = (() => {
     const grund = gleich ? 'Mehr war in diesem Quartal nicht zu holen.' : e.stufe === 'gut' ? `Mit ${eur(b.p)} wären es nur ${mehr} mehr gewesen.`
       : (e.stufe === 'daneben' && (nahe(x) || nahe(b.x)) ? `${N(e.p)} passt zur besten Stückzahl, nicht zum besten Preis. Es fehlt der letzte Schritt: die Stückzahl in $p(x)$ einsetzen.`
         : e.stufe === 'daneben' && nahe(M.n / 2) ? 'Hier sind die Einnahmen am höchsten. Es zählt aber, was nach Abzug der Kosten übrig bleibt.'
-        : !eins && s.ereignis !== 'miete' && nahe(s.w.p) ? 'Das war der beste Preis vor der Änderung.' : !eins && e.p === s.rat ? 'Das war der Rat der Vertriebsleiterin.'
+        : !eins && s.ereignis !== 'miete' && nahe(s.w.p) ? 'Das war der beste Preis vor der Änderung.' : !eins && e.p === s.rat ? 'Das war der Vorschlag der Vertriebsleiterin.'
         : !e.x ? `Ab ${eur(M.n)} ist der ${name} allen zu teuer.` : e.p < b.p ? 'Du verkaufst zwar mehr, aber die zusätzlichen Anhänger kosten mehr, als sie einbringen.' : 'Jeder einzelne bringt zwar mehr ein, aber du verkaufst zu wenige.') + ` Mit ${eur(b.p)} wären es ${mehr} mehr gewesen.`;
     const wahl = `Du hast ${eur(e.p)} verlangt. ${grund}`, delta = Math.abs(s.w2.p - s.w.p);
     const verkauft = e.x ? `Zu ${eur(e.p)} ${e.x === 1 ? 'wurde ein ' + name : `wurden ${N(e.x)} ${mz}`} gekauft.` : `Zu ${eur(e.p)} wurde kein ${name} gekauft, die festen Kosten laufen weiter.`;
@@ -182,7 +190,7 @@ const Patent = (() => {
       : s.ereignis === 'material' ? `Das Material kostet ${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'}, der beste Preis ${vz > 0 ? 'steigt' : 'sinkt'} nur um ${eur(delta)}. ${vz > 0 ? 'Jeder Euro Aufschlag vertreibt Käufer, deshalb trägt Velotec den größeren Teil selbst.' : 'Jeder Euro Nachlass bringt zwar Käufer, aber alle zahlen dann weniger. Deshalb behält Velotec den größeren Teil.'}`
       : `Alle würden ${eur(dl)} ${vz > 0 ? 'mehr' : 'weniger'} zahlen, der beste Preis ${vz > 0 ? 'steigt' : 'sinkt'} um ${eur(delta)}. ${vz > 0 ? 'So wächst beides: der Preis und die Stückzahl.' : 'So verteilt sich der Rückgang auf beides: den Preis und die Stückzahl.'}`;
     /* Tabelle: gleiche Preise in einer Zeile */
-    const L = [[e.p, 'dein Preis'], [b.p, 'bester Preis'], ...(eins ? [[s.erl.p, 'höchste Einnahmen']] : [[s.w.p, 'alter Preis'], [s.rat, 'Rat']])], R = [];
+    const L = [[e.p, 'dein Preis'], [b.p, 'bester Preis'], ...(eins ? [[s.erl.p, 'höchste Einnahmen']] : [[s.w.p, 'alter Preis'], [s.rat, 'Vorschlag']])], R = [];
     L.forEach(([p, n]) => { const r = R.find(q => q.p === p); if (r) r.n.push(n); else R.push({ p, n: [n] }); });
     const zeilen = R.sort((u, v) => u.p - v.p).map(({ p, n }) => { const q = M.bei(p); return [n.join(', '), eur(p), N(q.x), E0(q.E), E0(q.K), sgn(Math.round(q.G)), n.includes('dein Preis') ? 'deine' : n.includes('bester Preis') ? 'sgut' : '']; });
     const pg = M.p(x), rechnung = `$G(x)=p(x)\\cdot x-K(x)$. Aus $G'(x)=${M.dG}=0$ folgt als positive Lösung $x\\approx ${tz(x, 1)}$, dort hat $G$ das Maximum. Der Preis dazu ist $p(${tz(x, 1)})\\approx ${tz(pg, 2)}$.`

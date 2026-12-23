@@ -18,6 +18,8 @@
   .mat { display: inline-grid; align-items: stretch; vertical-align: middle; } .mat b { font: 600 15px/1.35 Consolas, ui-monospace, monospace; color: var(--text); text-align: right; padding: 0 8px; white-space: nowrap; } .mat i { font: 500 12px/1.5 system-ui; color: var(--dim); padding: 0 6px; text-align: center; } .mat i.zl { text-align: right; align-self: center; } .mat i.nm { font: italic 600 15px/1.2 Cambria, Georgia, serif; color: var(--text); }
   .mat b.l { border-left: 2px solid var(--dim); } .mat b.r { border-right: 2px solid var(--dim); } .mat b.l.o { border-top-left-radius: 8px; } .mat b.l.u { border-bottom-left-radius: 8px; } .mat b.r.o { border-top-right-radius: 8px; } .mat b.r.u { border-bottom-right-radius: 8px; }
   .chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; } .chip { background: var(--tief); border: 1px solid rgba(170,200,235,.35); border-radius: 7px; padding: 2px 9px; min-height: 28px; font-size: 14px; color: var(--text); } .chip:hover { background: var(--panel-hi); } .chip em { font: italic 600 15px Cambria, Georgia, serif; }
+  .chips.kopf { margin-top: 0; align-items: center; } .chips.kopf h3 { margin: 0 6px 0 0; }
+  .erg { flex-wrap: nowrap; } .erg .wert { flex: none; } .erg .lang small { width: 0; min-width: 100%; max-width: none; }
   .mr { display: flex; align-items: center; gap: 7px; min-height: 78px; margin-top: 7px; } .slot { min-width: 62px; min-height: 72px; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(170,200,235,.4); border-radius: 8px; padding: 3px 4px; background: none; font-size: 13px; color: var(--dim); } button.slot:hover { background: var(--panel-hi); } .slot.voll { border-style: solid; border-color: rgba(170,200,235,.2); }
   .slot .vek { display: grid; gap: 2px; } .slot .vek input { width: 54px; padding: 1px 5px; font-size: 14px; text-align: right; border-radius: 5px; } .mr .op { font-size: 20px; color: var(--text); } .mr .btn { min-width: 36px; padding: 4px 10px; min-height: 34px; } .mr .hinw { font-size: 13px; line-height: 1.35; color: var(--loss); }
   .bericht { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 2.1fr); } .bericht td:nth-child(n+2), .bericht th:nth-child(n+2) { text-align: right; white-space: nowrap; } .bericht tr td { font-weight: 400; } .bericht tr.sgut td, .bericht tr.sschlecht td, .bericht tr.sgelb td { color: var(--body); font-weight: 400; } .bericht tr.sgut td:last-child { color: var(--gain); font-weight: 700; } .bericht tr.sschlecht td:last-child { color: var(--loss); font-weight: 700; } .bericht tr.sgelb td:last-child { color: var(--akzent); font-weight: 700; } .bericht tr td:first-child { color: var(--text); font-weight: 600; }
@@ -102,19 +104,22 @@
     return `<div class="panel" style="padding:12px 14px"><h3>Baupläne</h3><div style="margin-top:7px">${gozinto(s.RZ, s.ZE)}</div>
         <div class="mats"><button data-act="mr" data-k="RZ" title="In den Matrizenrechner">${matHtml(s.RZ, { name: 'RZ', zeilen: ROH.map(r => r.n), spalten: TEILE.map(p => p.e) })}</button><button data-act="mr" data-k="ZE" title="In den Matrizenrechner">${matHtml(s.ZE, { name: 'ZE', zeilen: TEILE.map(p => p.e), spalten: ['Wohnm.', 'Laborm.'] })}</button></div>
         <p class="small dim" style="margin-top:5px;line-height:1.35">Je Stück: Rohstoffe in Tonnen, Bauteile als Anzahl.</p></div>
-      <div class="panel" style="padding:12px 14px"><h3>Matrizenrechner</h3><div id="mr"></div>
-        <div class="werk"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 12*7-30', { zeile: true })}</div></div>`;
+      <div class="panel" style="padding:12px 14px"><div id="mr"></div>
+        <div class="werk">${K.taschenrechner('z. B. 12*7-30', { zeile: true })}</div></div>`;
   }
   /* Matrizenrechner: zwei Plätze, angeklickt statt getippt. Er prüft nur, ob die Formate passen, nicht, ob das Produkt sinnvoll ist. */
   const wertVon = k => k === 'RZ' ? K.S.s.RZ : k === 'ZE' ? K.S.s.ZE : (K.S.mr.erg.find(e => e.name === k) || {}).M;
   function maleMr() {
     const el = K.el('mr'), m = K.S.mr; if (!el) return;
-    if (ausfall()) { el.innerHTML = '<div class="kasten falsch" style="margin-top:8px;min-height:113px"><b class="t">Außer Betrieb</b>Der Matrizenrechner startet neu. Bis dahin helfen das Diagramm und der Taschenrechner. Tippe im Diagramm auf einen Kasten, um seine Pfeile zu sehen.</div>'; return; }
+    if (ausfall()) { el.innerHTML = '<h3>Matrizenrechner</h3><div class="kasten falsch" style="margin-top:8px;min-height:113px"><b class="t">Außer Betrieb</b>Der Matrizenrechner startet neu. Bis dahin helfen das Diagramm und der Taschenrechner. Tippe im Diagramm auf einen Kasten, um seine Pfeile zu sehen.</div>'; return; }
     const slot = p => { const k = m[p]; return !k ? '<span class="slot">leer</span>' : SPALTE[k] ? `<span class="slot voll"><span class="vek">${m['v' + p].map((x, i) => `<input type="text" id="v${p}-${i}" value="${esc(x)}" aria-label="Zeile ${i + 1}" autocomplete="off">`).join('')}</span></span>` : `<button class="slot voll" data-act="mrweg" data-k="${p}" title="Herausnehmen">${matHtml(wertVon(k))}</button>`; };
     const chip = (k, x, titel = '') => `<button class="chip" data-act="mr" data-k="${k}"${titel ? ` title="${titel}"` : ''}>${x}</button>`;
-    el.innerHTML = `<div class="chips">${chip('RZ', '<em>RZ</em>')}${chip('ZE', '<em>ZE</em>')}${chip('v2', '2er-Spalte', 'eigene Spalte mit zwei Zeilen')}${chip('v3', '3er-Spalte', 'eigene Spalte mit drei Zeilen')}${m.a || m.b ? '<button class="chip dim" data-act="mrleer" aria-label="Plätze leeren">✕</button>' : ''}</div>
-      ${m.erg.length ? `<div class="chips"><span class="small dim" style="align-self:center">Ergebnisse</span>${m.erg.map(e => chip(e.name, e.name)).join('')}</div>` : ''}
+    /* oben die Rechnung, unten was herauskam: bei Spalten die Zahlen, sonst das Format. Alles in einer Zeile: Reicht die Breite nicht, zeigen ältere Spalten nur ihr Format. */
+    const ergChip = (e, lang) => { const sp = lang && e.M[0].length === 1, zeilen = e.M.map(r => r.map(v => zahl(v)).join('   ')).join('\n'); return `<button class="wert${sp ? ' lang' : ''}" data-act="mr" data-k="${e.name}" title="${e.name} =\n${zeilen}"><small>${e.name}</small>${sp ? `(${e.M.map(r => zahl(r[0])).join(' | ')})` : e.M[0].length === 1 ? `${e.M.length}er-Spalte` : `${e.M.length}×${e.M[0].length}-Matrix`}</button>`; };
+    el.innerHTML = `<div class="chips kopf"><h3>Matrizen</h3>${chip('RZ', '<em>RZ</em>')}${chip('ZE', '<em>ZE</em>')}${chip('v2', '2er-Spalte', 'eigene Spalte mit zwei Zeilen')}${chip('v3', '3er-Spalte', 'eigene Spalte mit drei Zeilen')}${m.a || m.b ? '<button class="chip dim" data-act="mrleer" aria-label="Plätze leeren">✕</button>' : ''}</div>
+      ${m.erg.length ? `<div class="chips erg" aria-label="Ergebnisse"></div>` : ''}
       <div class="mr">${slot('a')}<span class="op">·</span>${slot('b')}<button class="btn" data-act="mrlos" aria-label="Ausrechnen">=</button>${m.hinweis ? `<span class="hinw">${m.hinweis}</span>` : m.aus ? matHtml(m.aus.M) : ''}</div>`;
+    const z = el.querySelector('.erg'); if (z) for (let kurz = 0; kurz <= m.erg.length; kurz++) { z.innerHTML = m.erg.map((e, i) => ergChip(e, i >= kurz)).join(''); if (z.scrollWidth <= z.clientWidth) break; }
   }
   const SPALTE = { v2: 2, v3: 3 };
   function mrWaehle(k) {

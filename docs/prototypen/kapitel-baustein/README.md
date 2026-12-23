@@ -9,7 +9,7 @@ Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (do
 | `bude-abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
 | `aussenposten-funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`) |
 
-Die Velotec-Kapitel teilen sich `velotec-gemeinsam/`: Kostenfunktion und Gleichungen (`kosten.js`), Rechnerkarte und Diagramm mit Ablesen (`werkzeug.js`), Aussehen (`velotec.css`).
+Die Velotec-Kapitel teilen sich `velotec-gemeinsam/`: Kostenfunktion und Gleichungen (`kosten.js`), Rechnerkarte mit zweiseitigem Gleichungslöser und Diagramm mit Ablesen (`werkzeug.js`), Aussehen (`velotec.css`).
 
 Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
 
@@ -160,6 +160,8 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 
 **Bericht:** `kopf`, `wahl` (deine Entscheidung), `satz` (Szenario), `titel`, `spalten`, `zeilen`, `rechnung`. Der letzte Eintrag jeder Zeile ist ihre Klasse: `deine`, `sgut`, `sschlecht` oder `''`.
 
+**Taschenrechner und Zwischenergebnisse:** `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
+
 **Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
 
 ## Farben
@@ -169,7 +171,7 @@ Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt 
 ## Prüfen
 
 - **Logik:** `pruefe_logik.js` im Kapitel lädt mit `lade(import.meta.url)` aus `pruefe.js` den Kern und die eigene Logik (weitere Skripte als zusätzliche Angaben), Vorlage in den Prototypen. Aufruf: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json`. Die Sollwerte danach in Python gegenrechnen.
-- **Oberfläche:** `python kapitel-baustein/pruefe_bild.py [ordner …]` (aus `docs/prototypen/`) spielt jeden Fall mindestens zweimal, einmal alles richtig, einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ein einzelnes Kapitel verteilt sich auf drei Fenster. Ohne Ordner laufen alle Kapitel gleichzeitig, je eines pro Fenster.
+- **Oberfläche:** `python kapitel-baustein/pruefe_bild.py [ordner …]` (aus `docs/prototypen/`) spielt jeden Fall mindestens zweimal, einmal alles richtig (ab der ersten Frage mit gefüllten Rechnern), einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ein einzelnes Kapitel verteilt sich auf drei Fenster. Ohne Ordner laufen alle Kapitel gleichzeitig, je eines pro Fenster.
 - **Aufnahmen:** `python kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
 - **Einzelne Stelle:** `index.html?seed=7&wahl=<key>&<merkmal>=<wert>#schritt=5`. Merkmale sind die Namen aus `FAELLE`. Schritte zählen ab 0, eine Entscheidung und ihr Lauf sind je einer. `&fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht, `&gelesen` überspringt die Meldung.
 

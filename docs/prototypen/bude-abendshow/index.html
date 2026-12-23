@@ -90,7 +90,7 @@
   function rechner() {
     if (ausfall()) return;
     const L = ['n', 'p', 'a', 'b'], W = L.map(k => Kern.rechne(K.feld(k))), [n, p, a, b] = W;
-    K.el('aus-b').textContent = L.every(k => !K.feld(k).trim()) ? '' : W.some(x => x == null) ? 'Vier Angaben nötig' : !ganz(n) || n < 1 || n > 1000 ? 'n: ganze Zahl bis 1000' : p <= 0 || p >= 1 ? 'p liegt zwischen 0 und 1' : !ganz(a) || !ganz(b) ? 'Grenzen: ganze Zahlen' : a > b ? '„von“ ist größer als „bis“' : `P(${zahl(a)} ≤ X ≤ ${zahl(b)}) ≈ ${zahl(P.verteilung(n, p).zwischen(Math.max(0, a), b), 4)}`;
+    K.el('aus-b').innerHTML = L.every(k => !K.feld(k).trim()) ? '' : W.some(x => x == null) ? 'Vier Angaben nötig' : !ganz(n) || n < 1 || n > 1000 ? 'n: ganze Zahl bis 1000' : p <= 0 || p >= 1 ? 'p liegt zwischen 0 und 1' : !ganz(a) || !ganz(b) ? 'Grenzen: ganze Zahlen' : a > b ? '„von“ ist größer als „bis“' : K.wertknopf(`P(${zahl(a)} ≤ X ≤ ${zahl(b)}) ≈`, P.verteilung(n, p).zwischen(Math.max(0, a), b));
   }
   /* Rahmen eines Säulendiagramms: Bereich von etwa vier σ um den Erwartungswert */
   function saeulen(x, o) {

@@ -2,20 +2,20 @@
 layout: null
 permalink: /lernbereiche/stochastik/binomialverteilung/beispiele/01-pruefung-binomial.html
 ---
-Was können wir als binomialverteilte Zufallsgröße auffassen?
+Welche der Zufallsgrößen sind binomialverteilt?
 
-- 10 maliges Ziehen mit Zurücklegen von Losen (Treffer/Niete)
+- **10-maliges Ziehen mit Zurücklegen** aus einer Box mit Losen (Treffer/Niete), gezählt werden die Treffer
 
-    ✅ alle Bedingungen der Binomialverteilung sind erfüllt: feste Anzahl von Versuchen (10), nur zwei mögliche Ergebnisse (Treffer/Niete) und konstante Wahrscheinlichkeit für Treffer bei jedem Ziehen (da mit Zurücklegen)
+    **Binomialverteilt:** Alle Bedingungen sind erfüllt: feste Anzahl von Versuchen (10), nur zwei mögliche Ergebnisse (Treffer/Niete) und gleiche Trefferwahrscheinlichkeit bei jedem Ziehen (da mit Zurücklegen).
 
-- 20 maliges Ziehen ohne Zurücklegen von Losen (Treffer/Niete)
+- **20-maliges Ziehen ohne Zurücklegen** aus einer Box mit Losen (Treffer/Niete), gezählt werden die Treffer
 
-    ❌ nicht binomialverteilt, da die Wahrscheinlichkeit für einen Treffer sich bei jedem Ziehen ändert (ohne Zurücklegen)
+    **Nicht binomialverteilt,** da sich die Wahrscheinlichkeit für einen Treffer bei jedem Ziehen ändert (ohne Zurücklegen).
 
-- 3 maliges Werfen eines Würfels
+- **3-maliges Werfen eines Würfels,** addiert werden die Augenzahlen
 
-    ❌ nicht binomialverteilt, da es mehr als zwei mögliche Ergebnisse gibt (1-6)
+    **Nicht binomialverteilt,** da keine Treffer gezählt, sondern Augenzahlen addiert werden: Für die Summe zählt jede der sechs Augenzahlen, nicht nur Treffer oder Niete.
 
-- Eingabe eines Passworts (richtig/falsch) bis man das richtige Passwort eingibt 
+- **Eingabe eines Passworts** (richtig/falsch), bis das richtige Passwort eingegeben ist, gezählt werden die Eingaben
 
-    ❌ nicht binomialverteilt, da die Anzahl der Versuche nicht fest ist
+    **Nicht binomialverteilt,** da die Anzahl der Versuche nicht fest ist.

@@ -160,7 +160,7 @@
     bild(x, W, H, m) { x.fillStyle = 'rgba(255,200,140,.12)'; x.beginPath(); x.ellipse(W / 2, H - 14, 105, 9, 0, 0, 7); x.fill(); anhaenger(x, W / 2, H - 14, 2.6, m.key, F.akzent); },
     kulisse, links, rechts, rechner, male: maleBild, meldung,
     wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && q.id !== 'term' ? ' (gerundet)' : ''),
-    aktionen: { kx: () => uebernimm((neuBekannt() ? K.S.s.g : K.S.s.f).text) },
+    aktionen: { kx: () => uebernimm((neuBekannt() ? K.S.s.g : K.S.s.f).text, neuBekannt() ? 'neu: K' : 'K') },
     bilanz(s) {
       const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
       return { titel: `Preiskampf überstanden, mit dem ${m.name}`, name: m.name, knopf: 'Anderes Modell wählen', bild: (x, W, H) => anhaenger(x, 60, H - 4, 1.35, m.key, F.akzent), saetze: [`Mit dem ${a.name} oder dem ${b.name} sieht der Preiskampf anders aus: andere Kosten, andere Lage, andere Entscheidung.`] };

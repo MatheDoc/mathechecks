@@ -354,8 +354,12 @@ def _bereich_antwort(s: _Schar, richtig: str, grenze: Fraction) -> str:
     return f"$ {s.sym} $ {{1:MC:~{optionen}}} " + _num_tol(float(grenze), _p_tol(float(grenze)))
 
 
-def _f_bereich_kpu(s: _Schar, rng, belegt):
-    """Parameterbereich, in dem die KPU unter einem Konkurrenzpreis liegt (Abitur 2024)."""
+def _gegenteil(richtung: str) -> str:
+    return "kleiner als" if richtung == "größer als" else "größer als"
+
+
+def _f_bereich_kpu(s: _Schar, rng, belegt, lage: str = "unter"):
+    """Parameterbereich, in dem die KPU unter bzw. über einem Konkurrenzpreis liegt (Abitur 2024: unter)."""
     for p, a in _kpu_kandidaten(s, rng):
         if a in belegt["a"] or not s.im_bereich(a):
             continue
@@ -363,9 +367,11 @@ def _f_bereich_kpu(s: _Schar, rng, belegt):
         belegt["thema"].add(KPU)
         # KPU fällt (Q) bzw. steigt (L) mit dem Parameter
         richtig = "größer als" if EINFLUSS[s.art][KPU] == ABNAHME else "kleiner als"
+        if lage == "über":
+            richtig = _gegenteil(richtig)
         return (
             f"Ein Konkurrent bietet das Produkt für {_fmt(p)} GE/ME an. Bestimme die Werte von "
-            f"${s.sym}$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+            f"${s.sym}$, für die die kurzfristige Preisuntergrenze {lage} diesem Preis liegt.",
             _bereich_antwort(s, richtig, a),
         )
     return None
@@ -400,7 +406,7 @@ def _f_param_bo(s: _Schar, rng, belegt):
     return None
 
 
-def _f_bereich_lpu(s: _Schar, rng, belegt):
+def _f_bereich_lpu(s: _Schar, rng, belegt, lage: str = "unter"):
     """F: LPU < P ⇔ x_BO < x1 mit K'(x1) = P ⇔ a < x1²·(2k3·x1 + k2)."""
     bo_lo, bo_hi = sorted((s.bo(s.lo), s.bo(s.hi)))
     kandidaten = _raster(bo_lo, bo_hi)
@@ -416,8 +422,8 @@ def _f_bereich_lpu(s: _Schar, rng, belegt):
         belegt["thema"].add(LPU)
         return (
             f"Der Marktpreis beträgt {_fmt(p)} GE/ME. Bestimme die Werte von ${s.sym}$, für die "
-            f"die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
-            _bereich_antwort(s, "kleiner als", a),
+            f"die langfristige Preisuntergrenze {lage} dem Marktpreis liegt.",
+            _bereich_antwort(s, "kleiner als" if lage == "unter" else "größer als", a),
         )
     return None
 
@@ -476,15 +482,22 @@ def _einfluss_frage(nummer: int):
     return frage
 
 
+def _bereich(frage, lage: str):
+    return lambda s, rng, belegt: frage(s, rng, belegt, lage)
+
+
 def _fragen_auswahl(art: str, n: int, index: int) -> list:
+    # Bereichsfragen wechseln je Schar zwischen „unter“ und „über“ dem Preis. Sonst stünde die Richtung
+    # („größer als“ bei Q, „kleiner als“ bei L und F) mit der Lage des Parameters schon fest.
     if art == "Q":
         if n % 2 == 0:
             return [_f_bm_term, _f_param_kpu, _f_param_bo, _einfluss_frage(index), _einfluss_frage(index + 1)]
-        return [_f_kpu_term, _f_param_bm, _f_bereich_kpu, _f_param_bo, _einfluss_frage(index)]
+        lage = "über" if n % 4 == 1 else "unter"
+        return [_f_kpu_term, _f_param_bm, _bereich(_f_bereich_kpu, lage), _f_param_bo, _einfluss_frage(index)]
     if art == "L":
-        dritte = _f_bereich_kpu if n % 2 == 0 else _f_param_kpu
+        dritte = _bereich(_f_bereich_kpu, "unter" if n % 4 == 0 else "über") if n % 2 == 0 else _f_param_kpu
         return [_f_bm_wert, _f_kpu_term, dritte, _f_lpu_fest, _einfluss_frage(index)]
-    return [_f_kpu_wert, _f_param_bo, _f_bereich_lpu, _einfluss_frage(index), _einfluss_frage(index + 1)]
+    return [_f_kpu_wert, _f_param_bo, _bereich(_f_bereich_lpu, "unter" if n % 2 == 0 else "über"), _einfluss_frage(index), _einfluss_frage(index + 1)]
 
 
 # ── Einleitung ───────────────────────────────────────────────────────────────

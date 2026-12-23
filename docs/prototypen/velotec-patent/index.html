@@ -31,16 +31,17 @@
   /* Anhänger wie in einer technischen Zeichnung, Radaufstandspunkt (x, y), Breite etwa 60·s; rechts die Deichsel */
   function anhaenger(c, x, y, s, key, col, strich = '#04122b', a = 0, reifen = '#cfe4fb', dick = 1.8) {
     c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = c.lineCap = 'round'; c.fillStyle = col; c.strokeStyle = strich; c.lineWidth = dick;
-    if (key === 'falter') {   /* Stofftasche auf Scherengestell, Griff zum Ziehen */
-      c.beginPath(); c.moveTo(-17, -12); c.lineTo(-20, -46); c.lineTo(12, -46); c.lineTo(15, -12); c.closePath(); c.fill(); c.stroke();
-      c.beginPath(); c.moveTo(-20, -40); c.lineTo(12, -40); c.moveTo(-17, -14); c.lineTo(11, -38); c.moveTo(-18, -38); c.lineTo(15, -14); c.stroke();
-      c.strokeStyle = col; c.lineWidth = dick + .8; c.beginPath(); c.moveTo(14, -14); c.lineTo(30, -54); c.lineTo(38, -54); c.stroke(); c.strokeStyle = strich; c.lineWidth = dick;
-      c.beginPath(); c.arc(-3, -26, 2.6, 0, 7); c.fill(); c.stroke();
-    } else if (key === 'pendler') {   /* Ladefläche mit klappbarer Bordwand, Werkzeugkiste */
-      c.beginPath(); c.moveTo(28, -15); c.lineTo(42, -15); c.strokeStyle = col; c.lineWidth = dick + .8; c.stroke(); c.strokeStyle = strich; c.lineWidth = dick;
-      c.fillRect(-9, -47, 25, 17); c.strokeRect(-9, -47, 25, 17); c.beginPath(); c.moveTo(-9, -40); c.lineTo(16, -40); c.moveTo(-1, -47); c.lineTo(-1, -52); c.lineTo(8, -52); c.lineTo(8, -47); c.stroke();
-      c.beginPath(); c.roundRect(-31, -32, 61, 19, 2); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-10, -32); c.lineTo(-10, -13); c.moveTo(10, -32); c.lineTo(10, -13); c.stroke();
-      [-31, 30].forEach(q => { c.beginPath(); c.arc(q, -14, 2.8, 0, 7); c.fill(); c.stroke(); });
+    if (key === 'frosch') {   /* Bootsrumpf mit Froschaugen, Paddel */
+      c.beginPath(); c.moveTo(28, -16); c.lineTo(43, -13); c.strokeStyle = col; c.lineWidth = dick + .8; c.stroke(); c.strokeStyle = strich; c.lineWidth = dick;
+      c.strokeStyle = col; c.lineWidth = dick + .8; c.beginPath(); c.moveTo(-30, -48); c.lineTo(-2, -32); c.stroke(); c.strokeStyle = strich; c.lineWidth = dick; c.beginPath(); c.ellipse(-33, -50, 7, 3.6, .5, 0, 7); c.fill(); c.stroke();
+      [6, 22].forEach(q => { c.beginPath(); c.arc(q, -38, 6.5, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.arc(q + 1, -39, 1.6, 0, 7); c.stroke(); });
+      c.beginPath(); c.moveTo(-36, -34); c.lineTo(38, -34); c.quadraticCurveTo(32, -11, 14, -11); c.lineTo(-24, -11); c.quadraticCurveTo(-34, -14, -36, -34); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(-34, -27); c.lineTo(35, -27); c.stroke();
+    } else if (key === 'barista') {   /* Tresen mit Markise und Tasse */
+      c.beginPath(); c.moveTo(28, -14); c.lineTo(42, -14); c.strokeStyle = col; c.lineWidth = dick + .8; c.stroke(); c.strokeStyle = strich; c.lineWidth = dick;
+      c.fillRect(-28, -28, 56, 16); c.strokeRect(-28, -28, 56, 16); c.strokeStyle = col; c.beginPath(); c.moveTo(-25, -29); c.lineTo(-25, -50); c.moveTo(25, -29); c.lineTo(25, -50); c.moveTo(6, -36); c.quadraticCurveTo(12, -33, 5, -30); c.stroke(); c.strokeStyle = strich;
+      c.beginPath(); c.moveTo(-26, -58); c.lineTo(26, -58); c.lineTo(33, -46); for (let i = 0; i < 5; i++) c.arc(26.4 - i * 13.2, -46, 6.6, 0, Math.PI); c.closePath(); c.fill(); c.stroke(); c.beginPath(); [-13, 0, 13].forEach(q => { c.moveTo(q * .8, -58); c.lineTo(q, -46); }); c.stroke();
+      c.beginPath(); c.moveTo(-6, -37); c.lineTo(7, -37); c.lineTo(5, -28); c.lineTo(-4, -28); c.closePath(); c.fill(); c.stroke();
     } else {   /* Tropfenform mit Tür, Fenster und Mond */
       c.beginPath(); c.moveTo(28, -13); c.lineTo(42, -13); c.strokeStyle = col; c.lineWidth = dick + .8; c.stroke(); c.strokeStyle = strich; c.lineWidth = dick;
       c.beginPath(); c.moveTo(-34, -12); c.quadraticCurveTo(-30, -36, -4, -46); c.quadraticCurveTo(30, -52, 30, -20); c.lineTo(29, -12); c.closePath(); c.fill(); c.stroke();
@@ -76,7 +77,7 @@
   }
 
   /* ================= Links Lage, rechts Diagramm und Rechner ================= */
-  const zweit = () => K.ab(5), neuBekannt = () => K.geloest(5), pBekannt = () => K.geloest(0), jetzt = () => neuBekannt() ? K.S.s.g : K.S.s.f;   /* Frage 5 fragt nach der geänderten Zahl */
+  const s0 = () => K.S.s, zweit = () => K.ab(6), neuBekannt = () => K.geloest(6), pBekannt = () => K.geloest(1), jetzt = () => neuBekannt() ? K.S.s.g : K.S.s.f;   /* Frage 6 fragt nach der geänderten Zahl */
   function links(s) {
     const z = zweit(), neu = z && neuBekannt(), M = neu ? s.g : s.f, { name, mz } = s.modell, e = P.ereignis(s), nf = s.ereignis === 'nachfrage';
     const lage = !z ? `<h2>Das Patent ist erteilt</h2><p style="margin-top:7px">Nur Velotec darf den ${name} bauen. Kein Konkurrent drückt den Preis, <b class="hell">du legst ihn fest</b>. Gebaut wird genau, was sich zu diesem Preis verkauft.</p>`
@@ -94,22 +95,21 @@
       ${rechnerkarte(`<span class="row" style="gap:6px">${knopf('kx', 'K(x)', 'Kostenfunktion')}${pBekannt() ? knopf('px', 'p(x)', 'Preis-Absatz-Funktion') : ''}</span>`)}`;
   }
   /* gemeinsame Höhe der Achsen vor und nach der Änderung, damit sich nur die Kurve bewegt */
-  const hoehe = (s, xM) => 1.05 * Math.max(...[s.f, s.g].flatMap(M => [M.f.K(xM), M.E(M.n / (2 * M.m))]));
   function maleBild() {
-    const c = K.el('bild'), x = fit(c), { s } = K.S, W = c.clientWidth, H = c.clientHeight, neu = zweit() && neuBekannt(), M = jetzt(), xM = s.xM, A = achsen(x, W, H, { xM, lo: 0, hi: hoehe(s, xM) });
-    x.save(); x.beginPath(); x.rect(A.L, 0, W - A.L - A.R, H - A.B); x.clip();
+    const c = K.el('bild'), x = fit(c), { s } = K.S, W = c.clientWidth, H = c.clientHeight, neu = zweit() && neuBekannt(), M = jetzt(), xM = s.xM, A = achsen(x, W, H, { xM, lo: 0, hi: s.hoch });
+    x.save(); x.beginPath(); x.rect(A.L, 20, W - A.L - A.R, H - A.B - 20); x.clip();
     if (neu) s.ereignis === 'nachfrage' ? kurve(x, A, v => s.f.E(v), xM, F.erloes, [6, 5]) : kurve(x, A, v => s.f.f.K(v), xM, F.kosten, [6, 5]);
     if (pBekannt()) kurve(x, A, v => M.E(v), xM, F.erloes); kurve(x, A, v => M.f.K(v), xM, F.kosten); x.restore();
     ablesen(x, A, W, H, xM, [...(pBekannt() ? [['Einnahmen', v => M.E(v), F.erloes]] : []), ['Kosten', v => M.f.K(v), F.kosten]]);
   }
-  const meldung = (was, s) => { if (was !== 5) return null; const e = P.ereignis(s); return [e.wer, e.rede]; };
+  const meldung = (was, s) => { if (was !== 6) return null; const e = P.ereignis(s); return [e.wer, e.rede]; };
 
   /* ---------- Lauf: Kundschaft läuft am Preisschild vorbei, im bekannten Diagramm wandert die verkaufte Stückzahl mit ---------- */
   function lauf(s, e) {
     const M = e.nr === 1 ? s.f : s.g, key = s.modell.key, ANZ = 14, v = e.p;
     /* Zahlungsbereitschaft gleichmäßig verteilt, wie es p(x) sagt; i·5 mischt die Reihenfolge */
     const leute = Array.from({ length: ANZ }, (_, i) => { const w = M.n * ((i * 5 + 2) % ANZ + .5) / ANZ; return { w, kauft: w >= v, da: .06 + .84 * i / (ANZ - 1) }; }), kaeufer = leute.filter(l => l.kauft).length;
-    const xM = Math.max(s.xM, Math.ceil(1.04 * e.x)), hi = Math.max(hoehe(s, xM), 1.05 * e.E), gross = zahl(Math.round(M.n / M.m / ANZ / 5) * 5 || 5);
+    const xM = Math.max(s.xM, Math.ceil(1.04 * e.x)), hi = Math.max(s.hoch, 1.05 * e.E, 1.05 * e.K), gross = zahl(Math.round(M.n / M.m / ANZ / 5) * 5 || 5);
     return { zaehler: ['Verkauft', 'Ergebnis im Quartal'], warten: `Der Katalog ist draußen. Wer mindestens so viel zahlen will, wie auf dem Schild steht, kauft.<br>Jede Figur steht für etwa ${gross} Interessierte.`, hoehe: 216, dauer: 6, titel: 'Das Quartal', bericht: P.bericht(s, e), male(u, x, W, H) {
       const fertig = u >= 1, B = Math.round(W * .53), boden = H - 30, vorbei = leute.filter(l => l.kauft && l.da <= u).length, q = fertig ? e.x : Math.floor(e.x * (kaeufer ? vorbei / kaeufer : u)), G = v * q - M.f.K(q);
       set('z1', `${zahl(q)} ${q === 1 ? s.modell.name : s.modell.mz}`); set('z2', sgn(Math.round(G)), G >= 0 ? 'gain' : 'loss');
@@ -128,7 +128,7 @@
       }
       x.restore();
       /* Diagramm: der Umsatz wächst mit jedem Verkauf um den Preis und endet auf der Kurve der Einnahmen */
-      x.save(); x.translate(B, 0); const D = W - B, A = achsen(x, D, H, { xM, lo: 0, hi, L: 52 }); x.globalAlpha = .55; kurve(x, A, w => Math.max(0, M.E(w)), xM, F.erloes); kurve(x, A, w => M.f.K(w), xM, F.kosten); x.globalAlpha = 1;
+      x.save(); x.translate(B, 0); const D = W - B, A = achsen(x, D, H, { xM, lo: 0, hi, L: 52 }); x.save(); x.beginPath(); x.rect(A.L, 22, D - A.L - A.R, H - A.B - 22); x.clip(); x.globalAlpha = .55; kurve(x, A, w => Math.max(0, M.E(w)), xM, F.erloes); kurve(x, A, w => M.f.K(w), xM, F.kosten); x.restore();
       const px = A.X(q), yE = A.Y(v * q), yK = A.Y(M.f.K(q)); x.strokeStyle = F.erloes; x.lineWidth = 2; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(A.X(0), A.Y(0)); x.lineTo(px, yE); x.stroke(); x.setLineDash([]);
       if (fertig && e.best.p !== e.p) { const bx = A.X(e.best.x); x.strokeStyle = F.text; x.lineWidth = 2; x.setLineDash([5, 4]); x.beginPath(); x.moveTo(bx, A.Y(e.best.E)); x.lineTo(bx, A.Y(e.best.K)); x.stroke(); x.setLineDash([]); x.font = '600 13px system-ui'; const lt = `am besten: ${eur(e.best.p)}`, lw = x.measureText(lt).width + 12, lx = Math.max(A.L + 2, Math.min(D - A.R - lw, bx - lw / 2)), ly = Math.min(H - A.B - 24, A.Y(Math.min(e.best.K, e.best.E)) + 10); x.fillStyle = F.grund; x.fillRect(lx, ly, lw, 20); x.fillStyle = F.text; x.textAlign = 'left'; x.fillText(lt, lx + 6, ly + 15); }
       x.strokeStyle = G >= 0 ? F.gain : F.loss; x.lineWidth = 7; x.lineCap = 'butt'; x.beginPath(); x.moveTo(px, yE); x.lineTo(px, yK); x.stroke();
@@ -145,13 +145,13 @@
     beste: s => s.w.p, schlecht: s => s.erl.p,
   });
   const neuerPreis = entscheidung('neu', 2, {
-    stelle: s => ({ rede: ['vertrieb', P.rat(s)], auftrag: 'Welcher Preis gilt ab jetzt?', ziel: 'Ziel: wieder möglichst viel Gewinn im Quartal. Der Preis darf sich ändern oder bleiben, wie er ist.', einheit: '€', knopf: 'Preis festlegen', leer: 'Trage einen Preis ein.' }),
+    stelle: s => ({ rede: ['vertrieb', P.rat(s)], auftrag: 'Welchen Preis legst du fest?', ziel: 'Du entscheidest, ob du dem Vorschlag folgst oder einen anderen Preis nimmst. Ziel: wieder möglichst viel Gewinn im Quartal.', einheit: '€', knopf: 'Preis festlegen', leer: 'Trage einen Preis ein.' }),
     beste: s => s.w2.p, schlecht: s => s.rat,
   });
 
   K.starte({
     schluessel: 'prototyp-patent', guthaben: 500, logik: P, auswahl: MODELLE,
-    ablauf: [0, 1, 2, 3, 4, preis, 5, 6, 7, neuerPreis],
+    ablauf: [0, 1, 2, 3, 4, 5, preis, 6, 7, 8, neuerPreis],
     texte: {
       marke: 'Velo<i>tec</i>', kapitel: 'Das Patent', teil: s => `mit dem ${s.modell.name}`,
       start: { ueber: 'Velotec führen · Kapitel Das Patent', titel: 'Welche Neuheit bringst du heraus?', text: 'Drei Erfindungen sind patentiert, niemand sonst darf sie bauen. Such dir eine aus. Danach kommen deine Leute mit Fragen, und du legst den Preis fest.' },
@@ -163,10 +163,10 @@
     kulisse, links, rechts, rechner, male: maleBild, meldung,
     pruefeAntwort: (q, [v]) => q.einheit === 'Stück' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Stückzahl.' : '',
     wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && !q.fein && q.id !== 'term' ? ' (gerundet)' : ''),
-    aktionen: { kx: () => uebernimm(jetzt().f.text), px: () => uebernimm(jetzt().pText) },
+    aktionen: { kx: () => uebernimm(jetzt().f.text, neuBekannt() && s0().ereignis !== 'nachfrage' ? 'neu: K' : 'K'), px: () => uebernimm(jetzt().pText, neuBekannt() && s0().ereignis === 'nachfrage' ? 'neu: p' : 'p') },
     bilanz(s) {
       const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
-      return { titel: `Der ${m.name} ist auf dem Markt`, name: m.name, knopf: 'Andere Neuheit wählen', bild: (x, W, H) => anhaenger(x, 60, H - 4, 1.35, m.key, F.akzent), saetze: [`Beim ${a.name} und beim ${b.name} kosten die Teile anders, und beim nächsten Mal ändert sich vielleicht etwas anderes: Miete, Material oder Nachfrage.`] };
+      return { titel: `Der ${m.name} ist auf dem Markt`, name: m.name, knopf: 'Andere Neuheit wählen', bild: (x, W, H) => anhaenger(x, 60, H - 4, 1.35, m.key, F.akzent), saetze: [`Beim ${a.name} und beim ${b.name} sind Kosten und Preise ganz andere, und beim nächsten Mal ändert sich vielleicht etwas anderes: Miete, Material oder Nachfrage.`] };
     },
   });
 })();

@@ -2,6 +2,8 @@
 
 Vorbereitet am 2026-12-23. Der Autor möchte, dass direkt gebaut wird: keine Partie vorab im Chat, keine Freigabe abwarten. Das Kapitel und seine zwei Entscheidungen stammen aus dem besprochenen Plan (`docs/plattform/velotec-kapitelplan.md`). Fragen, Modelle, Zahlenbereiche und Schwellen unten sind ein Vorschlag, den der Autor noch nicht gesehen hat; Besseres ist erlaubt, Abweichungen in der Übergabe nennen.
 
+> Nach der ersten Sichtung (2026-12-23) geändert: andere Modelle und Zahlenbereiche, leichte erste Frage, Rechner mit Zwischenergebnissen. Es gilt die `README.md`.
+
 ## Ziel
 
 Eigenständiger Prototyp in diesem Ordner auf dem gemeinsamen Baustein, spielbar per Doppelklick. `planspiele/velotec/` bleibt unverändert.

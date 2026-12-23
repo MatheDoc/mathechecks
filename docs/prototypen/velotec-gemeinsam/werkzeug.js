@@ -6,13 +6,15 @@ const VeloWerkzeug = F => {
   /* knopf: Schaltflächen neben der Überschrift, etwa „K(x) übernehmen“ */
   const rechnerkarte = knopf => `<div class="panel"><div class="row" style="justify-content:space-between"><h3>Rechner</h3>${knopf}</div>
         ${K.taschenrechner('z. B. (80-65)*120', { x: true })}
-        <div class="werk"><span class="small">Gleichung lösen</span><div class="gl">${[['a', 'x³ +'], ['b', 'x² +'], ['c', 'x +'], ['d', '= 0']].map(([k, t]) => `${K.rechenfeld(k, `class="ko" aria-label="Zahl vor ${t}"`)}<span>${t}</span>`).join('')}</div><div class="aus" id="aus-g"></div></div></div>`;
+        <div class="werk" style="margin-top:6px;padding-top:6px"><div class="gl"><span class="gt">Gleichung lösen</span>${['l', 'r'].map(s => [3, 2, 1, 0].map(g => `${K.rechenfeld(s + g, `class="ko" aria-label="${s === 'l' ? 'links' : 'rechts'}, ${g ? 'Zahl vor ' + ['', 'x', 'x²', 'x³'][g] : 'Zahl ohne x'}"`)}<span>${g ? ['', 'x', 'x²', 'x³'][g] + '+' : s === 'l' ? '=' : ''}</span>`).join('')).join('')}</div><div class="werte" id="aus-g"></div></div></div>`;
+  /* Gleichungslöser: links und rechts je ein Term bis Grad 3, leere Felder zählen 0. So lassen sich Koeffizienten abschreiben, ohne sie im Kopf zusammenzufassen; den Ansatz liefert er nicht. */
   function rechner() {
-    const L = ['a', 'b', 'c', 'd'], W = L.map(k => K.feld(k).trim() ? Kern.rechne(K.feld(k)) : 0), leer = L.slice(0, 3).every(k => !K.feld(k).trim());
-    K.el('aus-g').textContent = leer ? '' : W.some(k => k == null) ? 'Eingabe unvollständig' : (L => L.length ? L.map((x, i) => (L.length > 1 ? `x${'₁₂₃'[i]}` : 'x') + ' ≈ ' + K.kurz(x)).join('   ') : 'keine Lösung')(Velotec.loese(...W));
+    const T = ['l', 'r'].flatMap(s => [3, 2, 1, 0].map(g => K.feld(s + g))), W = T.map(t => t.trim() ? Kern.rechne(t) : 0), D = [0, 1, 2, 3].map(i => W[i] - W[i + 4]), leer = T.every((t, i) => i % 4 === 3 || !t.trim()), text = t => `<span class="small dim">${t}</span>`;
+    const L = leer || W.some(k => k == null) ? [] : Velotec.loese(...D);
+    K.el('aus-g').innerHTML = leer ? '' : W.some(k => k == null) ? text('Eingabe unvollständig') : L.length ? L.map((x, i) => K.wertknopf(L.length > 1 ? `x${'₁₂₃'[i]} ≈` : 'x ≈', x)).join('') : text('keine Lösung');
   }
-  /* Term in den Rechner setzen, danach steht der Zeiger im Feld für x */
-  function uebernimm(text) { K.S.r.t = text; const f = K.el('r-t'); f.value = text; f.dispatchEvent(new Event('input', { bubbles: true })); K.el('r-x').focus(); }
+  /* Term in den Rechner setzen, danach steht der Zeiger im Feld für x; name: wie Ergebnisse heißen, etwa K */
+  function uebernimm(text, name) { K.S.fn = { text, name }; K.setzeFeld(K.el('r-t'), text); K.el('r-x').focus(); K.el('r-x').select(); }
   const schritt = v => { const p = 10 ** Math.floor(Math.log10(Math.max(v, 1e-6))), m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
   /* Achsen mit Gitter; y in Tausend € */
   function achsen(x, W, H, o) {

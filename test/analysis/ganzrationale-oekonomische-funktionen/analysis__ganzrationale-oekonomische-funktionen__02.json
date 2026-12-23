@@ -3,10 +3,10 @@
         {
             "frage": "Im Polypol verläuft die Erlösgerade durch \\((0\\mid 0)\\) und \\((4\\mid 20)\\). Wie groß ist der Marktpreis?",
             "antworten": [
-                "\\(5\\) GE pro ME",
-                "\\(4\\) GE pro ME",
-                "\\(20\\) GE pro ME",
-                "\\(24\\) GE pro ME"
+                "\\(5\\) GE/ME",
+                "\\(4\\) GE/ME",
+                "\\(20\\) GE/ME",
+                "\\(24\\) GE/ME"
             ],
             "fehler": [
                 "Nur die Mengenkoordinate des zweiten Punkts abgelesen",
@@ -15,7 +15,7 @@
             ],
             "vorlage": {
                 "frage": "Im Polypol verläuft die Erlösgerade durch \\((0\\mid 0)\\) und \\(([[x]]\\mid [[E]])\\). Wie groß ist der Marktpreis?",
-                "antworten": ["\\([[r]]\\) GE pro ME","\\([[x]]\\) GE pro ME","\\([[E]]\\) GE pro ME","\\([[f3]]\\) GE pro ME"]
+                "antworten": ["\\([[r]]\\) GE/ME","\\([[x]]\\) GE/ME","\\([[E]]\\) GE/ME","\\([[f3]]\\) GE/ME"]
             },
             "rechnung": {"E": "x*r", "f3": "x+x*r"},
             "varianten": [
@@ -43,7 +43,7 @@
             ]
         },
         {
-            "frage": "Im Polypol gilt \\(p=6\\) GE pro ME und die Kapazitätsgrenze liegt bei \\(8\\) ME. Wie groß ist der maximale Erlös?",
+            "frage": "Im Polypol gilt \\(p=6\\) GE/ME und die Kapazitätsgrenze liegt bei \\(8\\) ME. Wie groß ist der maximale Erlös?",
             "antworten": [
                 "\\(48\\) GE",
                 "\\(14\\) GE",
@@ -56,7 +56,7 @@
                 "Kapazitätsgrenze durch den Preis geteilt"
             ],
             "vorlage": {
-                "frage": "Im Polypol gilt \\(p=[[p]]\\) GE pro ME und die Kapazitätsgrenze liegt bei \\([[c]]\\) ME. Wie groß ist der maximale Erlös?",
+                "frage": "Im Polypol gilt \\(p=[[p]]\\) GE/ME und die Kapazitätsgrenze liegt bei \\([[c]]\\) ME. Wie groß ist der maximale Erlös?",
                 "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
             },
             "rechnung": {"r": "p*c", "f1": "p+c", "f2": "c-p", "f3": "c/p"},
@@ -71,11 +71,11 @@
             ]
         },
         {
-            "frage": "Im Monopol schneidet \\(p(x)\\) die \\(y\\)-Achse bei \\(50\\) GE. Wie groß ist der Höchstpreis?",
+            "frage": "Im Monopol schneidet \\(p(x)\\) die \\(y\\)-Achse bei \\(50\\) GE/ME. Wie groß ist der Höchstpreis?",
             "antworten": [
-                "\\(50\\) GE pro ME",
-                "\\(0\\) GE pro ME",
-                "\\(1\\) GE pro ME",
+                "\\(50\\) GE/ME",
+                "\\(0\\) GE/ME",
+                "\\(1\\) GE/ME",
                 "Nicht am \\(y\\)-Achsenabschnitt ablesbar"
             ],
             "fehler": [
@@ -126,11 +126,11 @@
             ]
         },
         {
-            "frage": "Die Wendestelle von \\(K\\) liegt bei \\(x=4\\) ME. Wo geht das degressive in progressives Kostenwachstum über?",
+            "frage": "Die Wendestelle von \\(K\\) liegt bei \\(x=7\\) ME. Wo geht das degressive in progressives Kostenwachstum über?",
             "antworten": [
-                "bei \\(4\\) ME",
+                "bei \\(7\\) ME",
                 "bei \\(0\\) ME",
-                "bei \\(8\\) ME",
+                "bei \\(14\\) ME",
                 "an einer Nullstelle von \\(K\\)"
             ],
             "fehler": [
@@ -168,12 +168,12 @@
             ]
         },
         {
-            "frage": "Der Hochpunkt von \\(G\\) ist \\((6\\mid 20)\\). Welche Menge ist gewinnmaximal?",
+            "frage": "Der Hochpunkt von \\(G\\) ist \\((5\\mid 30)\\). Welche Menge ist gewinnmaximal?",
             "antworten": [
-                "\\(6\\) ME",
-                "\\(20\\) ME",
-                "\\(14\\) ME",
-                "\\(26\\) ME"
+                "\\(5\\) ME",
+                "\\(30\\) ME",
+                "\\(25\\) ME",
+                "\\(35\\) ME"
             ],
             "fehler": [
                 "y-Wert des Hochpunkts statt x-Wert abgelesen",
@@ -186,21 +186,21 @@
             },
             "rechnung": {"f2": "y-x", "f3": "x+y"},
             "varianten": [
+                {"x": "5", "y": "30", "f2": "25", "f3": "35"},
                 {"x": "6", "y": "20", "f2": "14", "f3": "26"},
                 {"x": "4", "y": "50", "f2": "46", "f3": "54"},
-                {"x": "5", "y": "30", "f2": "25", "f3": "35"},
                 {"x": "3", "y": "40", "f2": "37", "f3": "43"},
                 {"x": "8", "y": "25", "f2": "17", "f3": "33"},
                 {"x": "7", "y": "60", "f2": "53", "f3": "67"}
             ]
         },
         {
-            "frage": "Der Hochpunkt von \\(G\\) ist \\((6\\mid 20)\\). Wie groß ist der maximale Gewinn?",
+            "frage": "Der Hochpunkt von \\(G\\) ist \\((5\\mid 30)\\). Wie groß ist der maximale Gewinn?",
             "antworten": [
-                "\\(20\\) GE",
-                "\\(6\\) GE",
-                "\\(14\\) GE",
-                "\\(26\\) GE"
+                "\\(30\\) GE",
+                "\\(5\\) GE",
+                "\\(25\\) GE",
+                "\\(35\\) GE"
             ],
             "fehler": [
                 "x-Wert des Hochpunkts statt y-Wert abgelesen",
@@ -213,9 +213,9 @@
             },
             "rechnung": {"f2": "y-x", "f3": "x+y"},
             "varianten": [
+                {"x": "5", "y": "30", "f2": "25", "f3": "35"},
                 {"x": "6", "y": "20", "f2": "14", "f3": "26"},
                 {"x": "4", "y": "50", "f2": "46", "f3": "54"},
-                {"x": "5", "y": "30", "f2": "25", "f3": "35"},
                 {"x": "3", "y": "40", "f2": "37", "f3": "43"},
                 {"x": "8", "y": "25", "f2": "17", "f3": "33"},
                 {"x": "7", "y": "60", "f2": "53", "f3": "67"}

@@ -43,6 +43,10 @@ input.ko { width: 100%; padding: 6px 7px; text-align: right; }
 canvas { display: block; width: 100%; } .bild { background: var(--tief); border-radius: 10px; }
 .lg { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 5px 0 12px; vertical-align: -1px; } .lg.e { margin-left: 0; }
 .aus { font: 600 15px Consolas, ui-monospace, monospace; color: var(--akzent); min-height: 24px; margin-top: 6px; }
+.tr { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .tr input { flex: 1; min-width: 0; } .tr .btn { flex: none; min-height: 36px; font-size: 17px; } .tr .aus { flex: 0 1 40%; margin: 0; }
+.tr.zwei { min-height: 36px; margin-top: 5px; } .tr.zwei label { flex: none; white-space: nowrap; } .tr.zwei input { width: 84px; margin-left: 4px; } .tr.zwei .aus { flex: 1; }
+.werte { display: flex; gap: 6px; min-height: 42px; margin-top: 5px; align-items: center; } .wert { flex: 0 1 auto; min-width: 0; text-align: left; background: var(--panel-hi); border: 1px solid var(--border); border-radius: 7px; padding: 2px 8px 3px; color: var(--akzent); font: 600 14px/1.25 Consolas, ui-monospace, monospace; white-space: nowrap; overflow: hidden; } .wert:hover { border-color: var(--akzent); }
+.wert small { display: block; max-width: 110px; overflow: hidden; text-overflow: ellipsis; font: 12px/1.25 system-ui; color: var(--dim); }
 .werk { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 11px; }
 .dl { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; font-size: 15px; } .dl b { color: var(--text); text-align: right; font-weight: 650; }
 details summary { cursor: pointer; color: var(--dim); font-size: 14px; } details[open] summary { color: var(--text); margin-bottom: 6px; }

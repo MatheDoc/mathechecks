@@ -11,19 +11,19 @@
             "fehler": ["Feste Versuchsanzahl statt Zweiteilung genannt","Konstante Trefferwahrscheinlichkeit statt Zweiteilung genannt","Nummerierung der Versuche mit Versuchsausgängen verwechselt"]
         },
         {
-            "frage": "Es werden fünf Karten ohne Zurücklegen gezogen. Welche Binomialbedingung ist im Allgemeinen verletzt?",
+            "frage": "Es werden fünf Karten ohne Zurücklegen gezogen. Welche Bedingung der Binomialverteilung ist verletzt?",
             "antworten": ["Die Trefferwahrscheinlichkeit bleibt nicht konstant.","Die Anzahl der Ziehungen ist nicht fest.","Es gibt nie Treffer und Nieten.","Die Zufallsgröße kann keine Treffer zählen."],
             "fehler": ["Trotz vorgegebener Ziehungszahl eine variable Versuchsanzahl behauptet","Treffer und Niete beim Kartenziehen ausgeschlossen","Eine Zählvariable fälschlich ausgeschlossen"]
         },
         {
-            "frage": "Ein Würfel wird zwölfmal geworfen; Treffer bedeutet „eine Sechs“. Ist die Treffer-Niete-Bedingung erfüllt?",
+            "frage": "Ein Würfel wird zwölfmal geworfen; Treffer bedeutet „eine Sechs“. Ist die Bedingung „zwei Ausgänge pro Versuch“ erfüllt?",
             "antworten": ["Ja, jeder Wurf wird in Sechs und Nicht-Sechs eingeteilt.","Nein, ein Würfel hat sechs Seiten.","Nein, zwölf ist keine Wahrscheinlichkeit.","Ja, weil genau sechs Treffer auftreten."],
             "fehler": ["Physische Würfelergebnisse statt der festgelegten Treffer-Einteilung gezählt","Versuchsanzahl mit Wahrscheinlichkeit verwechselt","Aus der Trefferdefinition eine feste Trefferzahl gefolgert"]
         },
         {
-            "frage": "Ein Passwort wird so oft eingegeben, bis es stimmt. Welche Binomialbedingung fehlt?",
-            "antworten": ["Eine feste Versuchsanzahl.","Zwei mögliche Ausgänge pro Eingabe.","Eine Trefferwahrscheinlichkeit.","Eine Definition für Treffer."],
-            "fehler": ["Richtig/falsch als zwei Ausgänge übersehen","Vorhandene Erfolgswahrscheinlichkeit bestritten","„Passwort stimmt“ als Trefferdefinition übersehen"]
+            "frage": "Aus einer Urne wird mit Zurücklegen gezogen, bis die erste rote Kugel erscheint. Welche Bedingung der Binomialverteilung fehlt?",
+            "antworten": ["Eine feste Versuchsanzahl.","Zwei mögliche Ausgänge pro Zug.","Eine Trefferwahrscheinlichkeit.","Eine Definition für Treffer."],
+            "fehler": ["Rot/nicht rot als zwei Ausgänge übersehen","Vorhandene Trefferwahrscheinlichkeit bestritten","„Rote Kugel“ als Trefferdefinition übersehen"]
         },
         {
             "frage": "Bei 30 unabhängigen Schüssen ist die Trefferchance jedes Mal \\(0{,}4\\). Welche Aussage prüft die Konstanz?",

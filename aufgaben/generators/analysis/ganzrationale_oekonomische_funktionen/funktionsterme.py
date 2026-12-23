@@ -58,6 +58,9 @@ def _polypol_funktionen(rng: random.Random) -> tuple[tuple, dict[str, str], dict
         if abs(g1) < 1e-9 or not _has_max_sig_digits(g1, max_digits=2):
             continue
         g3, g2, g0 = -k3, -k2, -k0
+        # Plausibel nur, wenn das Unternehmen bei einer üblichen Menge Gewinn macht.
+        if max(g3 * x**3 + g2 * x**2 + g1 * x + g0 for x in range(1, 41)) < 0.2 * k0:
+            continue
         terme = {
             "p": _preis_latex(price),
             "E": _erlös_latex(price),

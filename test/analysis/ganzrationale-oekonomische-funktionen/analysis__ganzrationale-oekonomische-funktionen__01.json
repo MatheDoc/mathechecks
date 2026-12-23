@@ -59,19 +59,19 @@
         {
             "frage": "Bei \\(x=5\\) ME beträgt der Erlös \\(35\\) GE. Wie groß ist der Marktpreis?",
             "antworten": [
-                "\\(7\\) GE pro ME",
-                "\\(40\\) GE pro ME",
-                "\\(30\\) GE pro ME",
-                "\\(175\\) GE pro ME"
+                "\\(7\\) GE/ME",
+                "\\(40\\) GE/ME",
+                "\\(30\\) GE/ME",
+                "\\(175\\) GE/ME"
             ],
             "fehler": [
                 "Erlös und Menge addiert statt dividiert",
-                "Menge vom Erlös abgezogen statt den Erlös zu teilen",
+                "Menge vom Erlös abgezogen statt den Erlös durch die Menge zu teilen",
                 "Erlös und Menge multipliziert statt dividiert"
             ],
             "vorlage": {
                 "frage": "Bei \\(x=[[x]]\\) ME beträgt der Erlös \\([[E]]\\) GE. Wie groß ist der Marktpreis?",
-                "antworten": ["\\([[r]]\\) GE pro ME","\\([[f1]]\\) GE pro ME","\\([[f2]]\\) GE pro ME","\\([[f3]]\\) GE pro ME"]
+                "antworten": ["\\([[r]]\\) GE/ME","\\([[f1]]\\) GE/ME","\\([[f2]]\\) GE/ME","\\([[f3]]\\) GE/ME"]
             },
             "rechnung": {"E": "x*r", "f1": "x*r+x", "f2": "x*r-x", "f3": "x*r*x"},
             "varianten": [
@@ -122,7 +122,7 @@
             ],
             "fehler": [
                 "Multiplikation der Preis-Absatz-Funktion mit \\(x\\) weggelassen",
-                "Menge additiv abgezogen statt mit der Preis-Absatz-Funktion multipliziert",
+                "Menge vom Preis abgezogen statt Preis und Menge zu multiplizieren",
                 "Preis-Absatz-Funktion durch die Menge geteilt statt multipliziert"
             ],
             "vorlage": {
@@ -168,59 +168,57 @@
             ]
         },
         {
-            "frage": "Bei einer Menge gilt \\(E=25\\) GE und \\(G=7\\) GE. Wie groß sind die Kosten?",
+            "frage": "Gegeben sind \\(E(x)=10x\\) und \\(G(x)=-x^3+3x^2+6x-2\\). Welcher Kostenterm passt?",
             "antworten": [
-                "\\(18\\) GE",
-                "\\(32\\) GE",
-                "\\(-18\\) GE",
-                "\\(175\\) GE"
+                "\\(K(x)=x^3-3x^2+4x+2\\)",
+                "\\(K(x)=-x^3+3x^2+16x-2\\)",
+                "\\(K(x)=-x^3+3x^2-4x-2\\)",
+                "\\(K(x)=x^3-3x^2+16x+2\\)"
             ],
             "fehler": [
                 "Gewinn zum Erlös addiert statt abgezogen",
-                "Reihenfolge der Subtraktion vertauscht",
-                "Erlös und Gewinn multipliziert"
+                "Reihenfolge \\(G-E\\) statt \\(E-G\\) verwendet",
+                "Vorzeichen des linearen Terms beim Subtrahieren nicht geändert"
             ],
             "vorlage": {
-                "frage": "Bei einer Menge gilt \\(E=[[e]]\\) GE und \\(G=[[g]]\\) GE. Wie groß sind die Kosten?",
-                "antworten": ["\\([[r]]\\) GE","\\([[f1]]\\) GE","\\([[f2]]\\) GE","\\([[f3]]\\) GE"]
+                "frage": "Gegeben sind \\(E(x)=[[p]]x\\) und \\(G(x)=[[G]]\\). Welcher Kostenterm passt?",
+                "antworten": ["\\(K(x)=[[r]]\\)","\\(K(x)=[[f1]]\\)","\\(K(x)=[[f2]]\\)","\\(K(x)=[[f3]]\\)"]
             },
-            "rechnung": {"r": "e-g", "f1": "e+g", "f2": "g-e", "f3": "e*g"},
+            "rechnung": {"G": "term(-1,q,p-c,-d)", "r": "term(1,-q,c,d)", "f1": "term(-1,q,2*p-c,-d)", "f2": "term(-1,q,-c,-d)", "f3": "term(1,-q,2*p-c,d)"},
             "varianten": [
-                {"e": "25", "g": "7", "r": "18", "f1": "32", "f2": "-18", "f3": "175"},
-                {"e": "30", "g": "12", "r": "18", "f1": "42", "f2": "-18", "f3": "360"},
-                {"e": "40", "g": "15", "r": "25", "f1": "55", "f2": "-25", "f3": "600"},
-                {"e": "18", "g": "5", "r": "13", "f1": "23", "f2": "-13", "f3": "90"},
-                {"e": "50", "g": "20", "r": "30", "f1": "70", "f2": "-30", "f3": "1\\,000"},
-                {"e": "36", "g": "9", "r": "27", "f1": "45", "f2": "-27", "f3": "324"},
-                {"e": "28", "g": "11", "r": "17", "f1": "39", "f2": "-17", "f3": "308"}
+                {"p": "10", "q": "3", "c": "4", "d": "2", "G": "-x^3+3x^2+6x-2", "r": "x^3-3x^2+4x+2", "f1": "-x^3+3x^2+16x-2", "f2": "-x^3+3x^2-4x-2", "f3": "x^3-3x^2+16x+2"},
+                {"p": "12", "q": "3", "c": "5", "d": "6", "G": "-x^3+3x^2+7x-6", "r": "x^3-3x^2+5x+6", "f1": "-x^3+3x^2+19x-6", "f2": "-x^3+3x^2-5x-6", "f3": "x^3-3x^2+19x+6"},
+                {"p": "9", "q": "3", "c": "3", "d": "4", "G": "-x^3+3x^2+6x-4", "r": "x^3-3x^2+3x+4", "f1": "-x^3+3x^2+15x-4", "f2": "-x^3+3x^2-3x-4", "f3": "x^3-3x^2+15x+4"},
+                {"p": "20", "q": "6", "c": "12", "d": "5", "G": "-x^3+6x^2+8x-5", "r": "x^3-6x^2+12x+5", "f1": "-x^3+6x^2+28x-5", "f2": "-x^3+6x^2-12x-5", "f3": "x^3-6x^2+28x+5"},
+                {"p": "15", "q": "3", "c": "6", "d": "8", "G": "-x^3+3x^2+9x-8", "r": "x^3-3x^2+6x+8", "f1": "-x^3+3x^2+24x-8", "f2": "-x^3+3x^2-6x-8", "f3": "x^3-3x^2+24x+8"},
+                {"p": "18", "q": "6", "c": "13", "d": "10", "G": "-x^3+6x^2+5x-10", "r": "x^3-6x^2+13x+10", "f1": "-x^3+6x^2+23x-10", "f2": "-x^3+6x^2-13x-10", "f3": "x^3-6x^2+23x+10"}
             ]
         },
         {
-            "frage": "Gegeben sind \\(E(x)=-x^2+8x\\) und \\(K(x)=2x+3\\). Welcher Gewinnterm passt?",
+            "frage": "Gegeben sind \\(E(x)=12x\\) und \\(K(x)=x^3-3x^2+5x+4\\). Welcher Gewinnterm passt?",
             "antworten": [
-                "\\(G(x)=-x^2+6x-3\\)",
-                "\\(G(x)=-x^2+10x+3\\)",
-                "\\(G(x)=x^2-6x+3\\)",
-                "\\(G(x)=-x^2+6x+3\\)"
+                "\\(G(x)=-x^3+3x^2+7x-4\\)",
+                "\\(G(x)=-x^3-3x^2+17x+4\\)",
+                "\\(G(x)=x^3-3x^2-7x+4\\)",
+                "\\(G(x)=-x^3+3x^2+17x-4\\)"
             ],
             "fehler": [
-                "Kosten zum Erlös addiert statt abgezogen",
+                "Beim Subtrahieren nur das Vorzeichen des ersten Terms geändert",
                 "Reihenfolge \\(K-E\\) statt \\(E-K\\) verwendet",
-                "Vorzeichen des konstanten Kostenterms beim Subtrahieren nicht geändert"
+                "Vorzeichen des linearen Terms beim Subtrahieren nicht geändert"
             ],
             "vorlage": {
-                "frage": "Gegeben sind \\(E(x)=[[E]]\\) und \\(K(x)=[[K]]\\). Welcher Gewinnterm passt?",
+                "frage": "Gegeben sind \\(E(x)=[[p]]x\\) und \\(K(x)=[[K]]\\). Welcher Gewinnterm passt?",
                 "antworten": ["\\(G(x)=[[r]]\\)","\\(G(x)=[[f1]]\\)","\\(G(x)=[[f2]]\\)","\\(G(x)=[[f3]]\\)"]
             },
-            "rechnung": {"E": "term(-q,b,0)", "K": "term(m,c)", "r": "term(-q,b-m,-c)", "f1": "term(-q,b+m,c)", "f2": "term(q,m-b,c)", "f3": "term(-q,b-m,c)"},
+            "rechnung": {"K": "term(1,-q,c,d)", "r": "term(-1,q,p-c,-d)", "f1": "term(-1,-q,p+c,d)", "f2": "term(1,-q,c-p,d)", "f3": "term(-1,q,p+c,-d)"},
             "varianten": [
-                {"q": "1", "b": "8", "m": "2", "c": "3", "E": "-x^2+8x", "K": "2x+3", "r": "-x^2+6x-3", "f1": "-x^2+10x+3", "f2": "x^2-6x+3", "f3": "-x^2+6x+3"},
-                {"q": "2", "b": "20", "m": "4", "c": "10", "E": "-2x^2+20x", "K": "4x+10", "r": "-2x^2+16x-10", "f1": "-2x^2+24x+10", "f2": "2x^2-16x+10", "f3": "-2x^2+16x+10"},
-                {"q": "1", "b": "12", "m": "3", "c": "5", "E": "-x^2+12x", "K": "3x+5", "r": "-x^2+9x-5", "f1": "-x^2+15x+5", "f2": "x^2-9x+5", "f3": "-x^2+9x+5"},
-                {"q": "3", "b": "30", "m": "6", "c": "20", "E": "-3x^2+30x", "K": "6x+20", "r": "-3x^2+24x-20", "f1": "-3x^2+36x+20", "f2": "3x^2-24x+20", "f3": "-3x^2+24x+20"},
-                {"q": "1", "b": "15", "m": "5", "c": "12", "E": "-x^2+15x", "K": "5x+12", "r": "-x^2+10x-12", "f1": "-x^2+20x+12", "f2": "x^2-10x+12", "f3": "-x^2+10x+12"},
-                {"q": "2", "b": "16", "m": "6", "c": "9", "E": "-2x^2+16x", "K": "6x+9", "r": "-2x^2+10x-9", "f1": "-2x^2+22x+9", "f2": "2x^2-10x+9", "f3": "-2x^2+10x+9"},
-                {"q": "1", "b": "9", "m": "4", "c": "6", "E": "-x^2+9x", "K": "4x+6", "r": "-x^2+5x-6", "f1": "-x^2+13x+6", "f2": "x^2-5x+6", "f3": "-x^2+5x+6"}
+                {"p": "12", "q": "3", "c": "5", "d": "4", "K": "x^3-3x^2+5x+4", "r": "-x^3+3x^2+7x-4", "f1": "-x^3-3x^2+17x+4", "f2": "x^3-3x^2-7x+4", "f3": "-x^3+3x^2+17x-4"},
+                {"p": "10", "q": "3", "c": "3", "d": "6", "K": "x^3-3x^2+3x+6", "r": "-x^3+3x^2+7x-6", "f1": "-x^3-3x^2+13x+6", "f2": "x^3-3x^2-7x+6", "f3": "-x^3+3x^2+13x-6"},
+                {"p": "14", "q": "3", "c": "4", "d": "5", "K": "x^3-3x^2+4x+5", "r": "-x^3+3x^2+10x-5", "f1": "-x^3-3x^2+18x+5", "f2": "x^3-3x^2-10x+5", "f3": "-x^3+3x^2+18x-5"},
+                {"p": "20", "q": "6", "c": "14", "d": "8", "K": "x^3-6x^2+14x+8", "r": "-x^3+6x^2+6x-8", "f1": "-x^3-6x^2+34x+8", "f2": "x^3-6x^2-6x+8", "f3": "-x^3+6x^2+34x-8"},
+                {"p": "25", "q": "6", "c": "15", "d": "10", "K": "x^3-6x^2+15x+10", "r": "-x^3+6x^2+10x-10", "f1": "-x^3-6x^2+40x+10", "f2": "x^3-6x^2-10x+10", "f3": "-x^3+6x^2+40x-10"},
+                {"p": "11", "q": "3", "c": "4", "d": "3", "K": "x^3-3x^2+4x+3", "r": "-x^3+3x^2+7x-3", "f1": "-x^3-3x^2+15x+3", "f2": "x^3-3x^2-7x+3", "f3": "-x^3+3x^2+15x-3"}
             ]
         }
     ]

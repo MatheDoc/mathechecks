@@ -73,13 +73,32 @@ const Kapitel = (() => {
   /* ================= Rechner: Felder mit id r-…, ihr Text bleibt in S.r ================= */
   const feld = n => S.r[n] || '', rechenfeld = (n, attr) => `<input type="text" id="r-${n}" value="${esc(feld(n))}" autocomplete="off" ${attr}>`;
   const kurz = v => { const t = zahl(v, Math.abs(v) >= 1000 ? 2 : 4); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; };
-  /* o.zeile: Ergebnis neben statt unter dem Feld; o.x: Feld für x, sobald die Rechnung ein x enthält */
-  const taschenrechner = (platz, o = {}) => { const f = b => rechenfeld('t', `aria-label="Rechnung" placeholder="${platz}" style="width:${b}"`), aus = '<div class="aus" id="aus-t"></div>';
-    return o.zeile ? `<div class="row" style="flex-wrap:nowrap;margin-top:6px">${f('58%')}${aus}</div>` : `<div style="margin-top:8px">${f('100%')}</div>${o.x ? `<div style="min-height:72px"><label class="row small" id="r-fuer" style="gap:8px;margin-top:6px">für x = ${rechenfeld('x', 'style="width:96px"')}</label>${aus}</div>` : aus}`; };
+  /* Taschenrechner. „=“ oder Enter merkt das Ergebnis; die letzten drei stehen als Knöpfe darunter und heißen wie ihre Rechnung.
+     o.zeile: Ergebnis neben statt unter dem Feld; o.x: Feld für x, sobald die Rechnung ein x enthält */
+  const taschenrechner = (platz, o = {}) => { const oben = rechenfeld('t', `aria-label="Rechnung" placeholder="${platz}"`) + '<button class="btn ghost klein" data-act="merke" title="Ausrechnen und Ergebnis merken (Enter)" aria-label="Ausrechnen und merken">=</button>', aus = '<div class="aus" id="aus-t"></div>';
+    return `<div class="tr">${oben}${o.zeile ? aus : ''}</div>${o.zeile ? '' : `<div class="tr zwei">${o.x ? `<label class="small" id="r-fuer">für x = ${rechenfeld('x', '')}</label>` : ''}${aus}</div>`}<div class="werte" id="merk"></div>`; };
+  /* Zahl zum Anklicken: Sie landet im zuletzt benutzten Feld, im Rechner ungerundet */
+  const wertknopf = (name, v) => `<button class="wert" data-act="wert" data-v="${v}" title="${esc(name)}: in das zuletzt benutzte Feld einsetzen"><small>${esc(name)}</small>${kurz(v)}</button>`;
+  const alsText = (v, n) => { const t = v.toFixed(n).replace('.', ','); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; }, imTerm = v => v < 0 ? `(${alsText(v, 10)})` : alsText(v, 10);
+  const maleMerk = () => { const e = el('merk'); if (e) e.innerHTML = S.merk.map(m => wertknopf(m.name, m.v)).join('') || '<span class="small dim">„=“ merkt das Ergebnis.</span>'; };
+  const setzeFeld = (f, t, stelle = t.length) => { f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); f.focus(); f.setSelectionRange(stelle, stelle); };
+  /* fn { text, name }: der zuletzt übernommene Term, damit das Ergebnis K(520) heißt */
+  function merkeErgebnis() {
+    const t = feld('t').trim(), mitX = /x/i.test(t), x = el('r-x') ? Kern.parse(feld('x')) : null, v = Kern.rechne(t, x); if (mitX && x == null && el('r-x')) return el('r-x').focus(); if (v == null) return;
+    const name = S.fn && S.fn.text === t ? `${S.fn.name}(${zahl(x, Number.isInteger(x) ? 0 : 2)})` : mitX ? t.replace(/x/gi, `(${kurz(x)})`) : t;
+    if (!/^\(?-?[\d,]+\)?$/.test(t)) { S.merk = S.merk.filter(m => m.name !== name).concat({ name, v }).slice(-3); maleMerk(); }
+    /* wie am Taschenrechner: Ein Rechenzeichen rechnet mit dem Ergebnis weiter, eine Ziffer beginnt neu */
+    const f = el('r-t'); f.focus(); f.select(); S.frisch = v;
+  }
+  function setzeWert(b) {
+    const v = +b.dataset.v, f = el(S.letzt) || el('r-t'); if (!f) return;
+    if (!/^r-/.test(f.id)) return setzeFeld(f, alsText(v, 2)); if (f.id === 'r-x') return setzeFeld(f, alsText(v, 10));
+    const a = f.selectionStart, t = imTerm(v); setzeFeld(f, f.value.slice(0, a) + t + f.value.slice(f.selectionEnd), a + t.length);
+  }
   function rechner() {
     const a = el('aus-t'), fx = el('r-fuer'), t = feld('t'), mitX = /x/i.test(t); if (!a) return; if (fx) fx.style.display = mitX ? '' : 'none';
     const x = fx ? Kern.parse(feld('x')) : null, v = Kern.rechne(t, x); a.textContent = !t.trim() ? '' : v != null ? '= ' + kurz(v) : fx && mitX && x == null ? 'Welchen Wert hat x?' : 'unvollständig';
-    if (k.rechner) k.rechner();
+    maleMerk(); if (k.rechner) k.rechner();
   }
 
   /* ================= Startseite ================= */
@@ -93,7 +112,7 @@ const Kapitel = (() => {
   function start(key, seed, wunsch = {}) {
     const d = lies(), s = k.logik.partie(key, seed || Math.floor(Math.random() * 2e9) + 1, wunsch, d.letzte || ''), eigen = k.neu ? k.neu(s) : {};
     merke({ ...d, letzte: Object.keys(k.logik.FAELLE).map(n => s[n]).join() });
-    S = { s, key, F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], e: {}, offen: null, r: {}, maus: null, zeichne: null, ...eigen };
+    S = { s, key, F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], e: {}, offen: null, r: {}, merk: [], fn: null, frisch: null, letzt: '', maus: null, zeichne: null, ...eigen };
   }
 
   /* ================= Fragen ================= */
@@ -118,7 +137,7 @@ const Kapitel = (() => {
       ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
       <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">${B.wer} beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">${T.knopf}</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
     buero(`${rede(q.wer, q.frage)}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
-    el(l ? 'weiter' : 'ein-0').focus({ preventScroll: true });
+    el(l ? 'weiter' : 'ein-0').focus({ preventScroll: true }); S.letzt = '';
   }
   /* n Felder lesen. Ein leeres Feld oder ein Hinweis von pruefe (Text oder '') zählt nicht als Versuch. */
   function liesEingabe(n, pruefe, leer) {
@@ -141,7 +160,7 @@ const Kapitel = (() => {
     buero(`${rede(...o.rede)}<div style="margin-top:20px"><p class="auftrag">${o.auftrag}</p><p style="margin:9px 0 14px 16px">${o.ziel}</p>
       <div class="row" style="margin-left:16px${o.felder ? ';align-items:end' : ''}">${eingabe(o.felder, o.einheit)}<button class="btn" data-act="los">${o.knopf}</button></div><p class="meldung" id="meldung" role="status" style="margin-left:16px"></p>
       <p class="small dim" style="margin-left:16px">Bis zu +${STUFEN.gut} Punkte, nie Abzug. Es gilt der erste Versuch.</p></div>`);
-    el('ein-0').focus({ preventScroll: true });
+    el('ein-0').focus({ preventScroll: true }); S.letzt = '';
   }
   function los() { const { e } = akt(), o = e.stelle(S.s), v = liesEingabe(o.felder ? o.felder.length : 1, w => e.pruefe(S.s, w), o.leer); if (!v) return; entschieden(v); naechster(); render(); }
   /* Die Punkte werden erst nach dem Lauf angezeigt (verbucht in zeigeBericht), damit er spannend bleibt */
@@ -182,11 +201,15 @@ const Kapitel = (() => {
   const AKTION = {
     start: b => { start(b.dataset.k, +Q.get('seed') || 0, wunsch()); render(); }, heim: () => { S = null; render(); },
     ende: () => { if (S.fertig || confirm('Kapitel abbrechen? Dieser Durchgang zählt dann nicht.')) { S = null; render(); } },
-    gelesen: () => { S.gelesen.push(akt().was); render(); }, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, weiter: () => { naechster(); render(); },
+    gelesen: () => { S.gelesen.push(akt().was); render(); }, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, merke: merkeErgebnis, wert: setzeWert, weiter: () => { naechster(); render(); },
   };
   app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const f = AKTION[b.dataset.act] || k.aktionen[b.dataset.act]; f(b); });
-  app.addEventListener('input', e => { if (!S) return; const { id, value } = e.target; if (/^ein-/.test(id)) { S.ein[+id.slice(4)] = value; el('meldung').textContent = ''; } else if (/^r-/.test(id)) { S.r[id.slice(2)] = value; rechner(); } });
-  app.addEventListener('keydown', e => { if (e.key !== 'Enter' || !S || !/^ein-/.test(e.target.id)) return; e.preventDefault(); const leer = [...app.querySelectorAll('[id^=ein-]')].find(f => !f.value.trim()); if (leer && leer !== e.target) return leer.focus(); akt().typ === 'frage' ? antworte() : los(); });
+  app.addEventListener('input', e => { if (!S) return; const { id, value } = e.target; S.letzt = id; S.frisch = null; if (/^ein-/.test(id)) { S.ein[+id.slice(4)] = value; el('meldung').textContent = ''; } else if (/^r-/.test(id)) { S.r[id.slice(2)] = value; rechner(); } });
+  app.addEventListener('focusin', e => { if (S && e.target.matches('input[type=text]')) S.letzt = e.target.id; });
+  app.addEventListener('beforeinput', e => { if (!S || S.frisch == null || e.target.id !== 'r-t' || !/^[-+*/^:·×÷−]$/.test(e.data || '')) return; const f = e.target; if (f.selectionEnd - f.selectionStart < f.value.length) return; e.preventDefault(); setzeFeld(f, imTerm(S.frisch) + e.data); });
+  /* ^ ist auf deutschen Tastaturen eine tote Taste und würde das markierte Ergebnis überschreiben: vorher das Ergebnis einsetzen, das ^ kommt dahinter */
+  app.addEventListener('keydown', e => { const f = e.target; if (S && S.frisch != null && f.id === 'r-t' && e.key === 'Dead' && f.selectionEnd - f.selectionStart === f.value.length) setzeFeld(f, imTerm(S.frisch)); });
+  app.addEventListener('keydown', e => { if (e.key === 'Enter' && S && /^r-[tx]$/.test(e.target.id)) { e.preventDefault(); return merkeErgebnis(); } if (e.key !== 'Enter' || !S || !/^ein-/.test(e.target.id)) return; e.preventDefault(); const leer = [...app.querySelectorAll('[id^=ein-]')].find(f => !f.value.trim()); if (leer && leer !== e.target) return leer.focus(); akt().typ === 'frage' ? antworte() : los(); });
   /* Ablesen mit Maus oder Finger: S.maus ist die Stelle im Diagramm (#bild) oder im Lauf (#lauf), sonst null */
   const zeige = e => { if (!S || !S.zeichne) return; const c = e.target, da = c.id === 'bild' || c.id === 'lauf'; if (!da && S.maus == null) return; S.maus = da && e.type !== 'pointerout' ? e.clientX - c.getBoundingClientRect().left : null; if (!raf) S.zeichne(); };
   ['pointermove', 'pointerdown', 'pointerout'].forEach(t => app.addEventListener(t, zeige));
@@ -208,5 +231,5 @@ const Kapitel = (() => {
     addEventListener('resize', passe); if (!RUHIG) requestAnimationFrame(function weiter(now) { if (now - kLetzt > 50) { kLetzt = now; maleKulisse(now); } requestAnimationFrame(weiter); });
   }
 
-  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, kurz };
+  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, wertknopf, setzeFeld, kurz };
 })();

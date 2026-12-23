@@ -256,25 +256,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(7\) GE pro ME</p>]]></text>
+      <text><![CDATA[<p>\(7\) GE/ME</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(40\) GE pro ME</p>]]></text>
+      <text><![CDATA[<p>\(40\) GE/ME</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erlös und Menge addiert statt dividiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(30\) GE pro ME</p>]]></text>
+      <text><![CDATA[<p>\(30\) GE/ME</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Menge vom Erlös abgezogen statt den Erlös zu teilen</p>]]></text>
+        <text><![CDATA[<p>Menge vom Erlös abgezogen statt den Erlös durch die Menge zu teilen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(175\) GE pro ME</p>]]></text>
+      <text><![CDATA[<p>\(175\) GE/ME</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Erlös und Menge multipliziert statt dividiert</p>]]></text>
       </feedback>
@@ -376,7 +376,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(E(x)=10-2x\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Menge additiv abgezogen statt mit der Preis-Absatz-Funktion multipliziert</p>]]></text>
+        <text><![CDATA[<p>Menge vom Preis abgezogen statt Preis und Menge zu multiplizieren</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -444,7 +444,7 @@
       <text>analysis__ganzrationale-oekonomische-funktionen__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei einer Menge gilt \(E=25\) GE und \(G=7\) GE. Wie groß sind die Kosten?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(E(x)=10x\) und \(G(x)=-x^3+3x^2+6x-2\). Welcher Kostenterm passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -468,27 +468,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(18\) GE</p>]]></text>
+      <text><![CDATA[<p>\(K(x)=x^3-3x^2+4x+2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(32\) GE</p>]]></text>
+      <text><![CDATA[<p>\(K(x)=-x^3+3x^2+16x-2\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Gewinn zum Erlös addiert statt abgezogen</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(-18\) GE</p>]]></text>
+      <text><![CDATA[<p>\(K(x)=-x^3+3x^2-4x-2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Reihenfolge der Subtraktion vertauscht</p>]]></text>
+        <text><![CDATA[<p>Reihenfolge \(G-E\) statt \(E-G\) verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(175\) GE</p>]]></text>
+      <text><![CDATA[<p>\(K(x)=x^3-3x^2+16x+2\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Erlös und Gewinn multipliziert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen des linearen Terms beim Subtrahieren nicht geändert</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -497,7 +497,7 @@
       <text>analysis__ganzrationale-oekonomische-funktionen__01-10</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Gegeben sind \(E(x)=-x^2+8x\) und \(K(x)=2x+3\). Welcher Gewinnterm passt?</p>]]></text>
+      <text><![CDATA[<p>Gegeben sind \(E(x)=12x\) und \(K(x)=x^3-3x^2+5x+4\). Welcher Gewinnterm passt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -521,27 +521,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(G(x)=-x^2+6x-3\)</p>]]></text>
+      <text><![CDATA[<p>\(G(x)=-x^3+3x^2+7x-4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(G(x)=-x^2+10x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(G(x)=-x^3-3x^2+17x+4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Kosten zum Erlös addiert statt abgezogen</p>]]></text>
+        <text><![CDATA[<p>Beim Subtrahieren nur das Vorzeichen des ersten Terms geändert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(G(x)=x^2-6x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(G(x)=x^3-3x^2-7x+4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Reihenfolge \(K-E\) statt \(E-K\) verwendet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(G(x)=-x^2+6x+3\)</p>]]></text>
+      <text><![CDATA[<p>\(G(x)=-x^3+3x^2+17x-4\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Vorzeichen des konstanten Kostenterms beim Subtrahieren nicht geändert</p>]]></text>
+        <text><![CDATA[<p>Vorzeichen des linearen Terms beim Subtrahieren nicht geändert</p>]]></text>
       </feedback>
     </answer>
   </question>

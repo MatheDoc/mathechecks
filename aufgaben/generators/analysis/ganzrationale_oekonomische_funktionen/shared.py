@@ -77,6 +77,7 @@ def _build_intro(given_expressions: list[str], satz: str = "") -> str:
     return (
         prefix
         + f"{equations}"
+        + "Dabei ist $x$ die Menge in ME, Preise sind in GE/ME und Beträge in GE angegeben. "
         + "Gib die Koeffizienten der gesuchten Funktionen an."
     )
 

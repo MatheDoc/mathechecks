@@ -38,14 +38,14 @@
     "fragen": [
       "Bestimme die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
       "Das Betriebsminimum soll bei 6,5 ME liegen. Bestimme den zugehörigen Wert von $c$.",
-      "Ein Konkurrent bietet das Produkt für 4,5 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Ein Konkurrent bietet das Produkt für 4,5 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze über diesem Preis liegt.",
       "Das Betriebsoptimum soll bei 10 ME liegen. Bestimme den zugehörigen Wert von $c$.",
       "Gib an, wie sich die langfristige Preisuntergrenze verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:MC:~=\\( KPU=9,4-\\frac{5}{2}c^2 \\)~\\( KPU=9,4-5c \\)~\\( KPU=9,4+\\frac{5}{2}c^2 \\)~\\( KPU=9,4-5c^2 \\)}",
       "{1:NUMERICAL:=1,3:0,01}",
-      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=1,4:0,01}",
+      "$ c $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=1,4:0,01}",
       "{1:NUMERICAL:=1:0,01}",
       "{1:MC:~Zunahme~=Abnahme~keine Änderung}"
     ]
@@ -123,14 +123,14 @@
     "fragen": [
       "Bestimme die kurzfristige Preisuntergrenze.",
       "Das Betriebsoptimum soll bei 14 ME liegen. Bestimme den zugehörigen Wert von $t$.",
-      "Der Marktpreis beträgt 21,6 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
+      "Der Marktpreis beträgt 21,6 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze über dem Marktpreis liegt.",
       "Gib an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
       "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,275:0,05}",
       "{1:NUMERICAL:=254,8:0,764}",
-      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=185,9:0,558}",
+      "$ t $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=185,9:0,558}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
@@ -157,14 +157,14 @@
     "fragen": [
       "Bestimme das Betriebsminimum.",
       "Bestimme die kurzfristige Preisuntergrenze in Abhängigkeit von $a$.",
-      "Ein Konkurrent bietet das Produkt für 7 GE/ME an. Bestimme die Werte von $a$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Ein Konkurrent bietet das Produkt für 7 GE/ME an. Bestimme die Werte von $a$, für die die kurzfristige Preisuntergrenze über diesem Preis liegt.",
       "Bestimme die langfristige Preisuntergrenze für $a=8{,}4$.",
       "Gib an, wie sich das Betriebsoptimum verändert, wenn $a$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=3:0,1}",
       "{1:MC:~\\( KPU=4,5-a \\)~=\\( KPU=a-4,5 \\)~\\( KPU=a-9 \\)~\\( KPU=a+4,5 \\)}",
-      "$ a $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=11,5:0,035}",
+      "$ a $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=11,5:0,035}",
       "{1:NUMERICAL:=43,2751:0,13}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
@@ -174,14 +174,14 @@
     "fragen": [
       "Bestimme die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
       "Das Betriebsminimum soll bei 18,5 ME liegen. Bestimme den zugehörigen Wert von $c$.",
-      "Ein Konkurrent bietet das Produkt für 218 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Ein Konkurrent bietet das Produkt für 218 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze über diesem Preis liegt.",
       "Das Betriebsoptimum soll bei 20 ME liegen. Bestimme den zugehörigen Wert von $c$.",
       "Gib an, wie sich die langfristige Preisuntergrenze verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:MC:~\\( KPU=290+\\frac{c^2}{2} \\)~\\( KPU=290-c \\)~\\( KPU=290-c^2 \\)~=\\( KPU=290-\\frac{c^2}{2} \\)}",
       "{1:NUMERICAL:=18,5:0,056}",
-      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=12:0,036}",
+      "$ c $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=12:0,036}",
       "{1:NUMERICAL:=19,3:0,058}",
       "{1:MC:~Zunahme~=Abnahme~keine Änderung}"
     ]
@@ -259,14 +259,14 @@
     "fragen": [
       "Bestimme die kurzfristige Preisuntergrenze.",
       "Das Betriebsoptimum soll bei 9 ME liegen. Bestimme den zugehörigen Wert von $t$.",
-      "Der Marktpreis beträgt 14 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze unter dem Marktpreis liegt.",
+      "Der Marktpreis beträgt 14 GE/ME. Bestimme die Werte von $t$, für die die langfristige Preisuntergrenze über dem Marktpreis liegt.",
       "Gib an, wie sich das Betriebsminimum verändert, wenn $t$ größer wird.",
       "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $t$ größer wird."
     ],
     "antworten": [
       "{1:NUMERICAL:=4,4:0,05}",
       "{1:NUMERICAL:=48,6:0,146}",
-      "$ t $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=80:0,24}",
+      "$ t $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=80:0,24}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}",
       "{1:MC:~Zunahme~Abnahme~=keine Änderung}"
     ]
@@ -310,14 +310,14 @@
     "fragen": [
       "Bestimme die kurzfristige Preisuntergrenze in Abhängigkeit von $c$.",
       "Das Betriebsminimum soll bei 9,5 ME liegen. Bestimme den zugehörigen Wert von $c$.",
-      "Ein Konkurrent bietet das Produkt für 136 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze unter diesem Preis liegt.",
+      "Ein Konkurrent bietet das Produkt für 136 GE/ME an. Bestimme die Werte von $c$, für die die kurzfristige Preisuntergrenze über diesem Preis liegt.",
       "Das Betriebsoptimum soll bei 8 ME liegen. Bestimme den zugehörigen Wert von $c$.",
       "Gib an, wie sich die Menge beim Übergang vom degressiven zum progressiven Kostenanstieg verändert, wenn $c$ größer wird."
     ],
     "antworten": [
       "{1:MC:~\\( KPU=200-\\frac{c^2}{2} \\)~\\( KPU=200-\\frac{c}{2} \\)~=\\( KPU=200-\\frac{c^2}{4} \\)~\\( KPU=200+\\frac{c^2}{4} \\)}",
       "{1:NUMERICAL:=19:0,057}",
-      "$ c $ {1:MC:~kleiner als~=größer als} {1:NUMERICAL:=16:0,048}",
+      "$ c $ {1:MC:~=kleiner als~größer als} {1:NUMERICAL:=16:0,048}",
       "{1:NUMERICAL:=14,5:0,044}",
       "{1:MC:~=Zunahme~Abnahme~keine Änderung}"
     ]

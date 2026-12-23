@@ -3,7 +3,7 @@
 # Format und Leitlinien: _data/warmup/README.md
 # Kern: X ist binomialverteilt, wenn X die Treffer einer Bernoulli-Kette zählt: feste Anzahl n,
 # pro Versuch zwei Ausgänge (Treffer/Niete), p in jedem Versuch gleich.
-# Training (20 Situationen, je 4 Fragen richtig/falsch bzw. ja/nein): 8 binomialverteilt,
+# Training (20 Situationen, je 4 Fragen ja/nein): 8 binomialverteilt,
 # 6 mit sich änderndem p (ohne Zurücklegen, versteckt: Ermüdung, adaptiver Test, Warmlaufen),
 # 3 ohne feste Anzahl („bis zum …“), 3 mit Summe oder Ähnlichem. Falle: Würfel, aber nur die 6 zählt.
 # Zahlen Karte 2: 5 Lose, davon 2 Gewinne: 2/5 = 40 %, nach einem Gewinn 1/4 = 25 %.
@@ -89,21 +89,21 @@ karten:
 
   - phase: mitmachen
     titel: 'Genau hinschauen'
-    text: '<p>Im Training wird jede Bedingung einzeln abgefragt, mit „richtig“ oder „falsch“.</p>'
+    text: '<p>Im Training wird jede Bedingung einzeln abgefragt, mit „ja“ oder „nein“.</p>'
     schritte:
       - typ: auswahl
         frage: 'Ein Würfel wird $15$-mal geworfen, gezählt wird, wie oft eine 1 fällt. <em>„Gibt es pro Versuch genau zwei mögliche Ausgänge?“</em>'
         optionen:
-          - 'richtig: 1 oder keine 1'
-          - 'falsch: ein Würfel hat sechs Augenzahlen'
+          - 'ja: 1 oder keine 1'
+          - 'nein: ein Würfel hat sechs Augenzahlen'
         korrekt: 0
         mischen: false
         hinweis: 'Entscheidend ist, was $X$ zählt, nicht wie viele Seiten der Würfel hat.'
       - typ: auswahl
         frage: 'Ein Basketballspieler wirft $30$ Freiwürfe. Mit zunehmender Müdigkeit trifft er seltener. <em>„Ist die Trefferwahrscheinlichkeit in allen Versuchen konstant?“</em>'
         optionen:
-          - 'richtig'
-          - 'falsch'
+          - 'ja'
+          - 'nein'
         korrekt: 1
         mischen: false
         hinweis: 'Was bedeutet „trifft seltener“ für $p$?'

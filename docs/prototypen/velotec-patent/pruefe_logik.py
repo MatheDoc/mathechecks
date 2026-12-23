@@ -53,7 +53,7 @@ for datei in sys.argv[1:]:
         plus = [x for x in range(f.xmax + 1) if f.g(x) > 0]
         plus2 = [x for x in range(g.xmax + 1) if g.g(x) > 0]
         soll = {'steigung': (f.p(0) - f.p(n0)) / n0, 'absatz': f.bei(int(f.p(n1)))[0], 'preis': f.p(n1), 'einnahme': f.p(n1) * n1,
-                'gesamt': f.K(n2), 'schnitt': f.K(n2) / n2, 'ergebnis': f.G(n2), 'schwelle': plus[0], 'erloes': max(f.preise(), key=lambda v: v * max(0, (f.n - v * S) // f.m)),
+                'fest': f.K(0), 'schaetzen': f.K(n2), 'reicht': n2, 'schnitt': f.K(n2) / n2, 'ergebnis': f.G(n2), 'schwelle': plus[0], 'erloes': max(f.preise(), key=lambda v: v * max(0, (f.n - v * S) // f.m)),
                 'term': B([g.a, g.b, g.c, g.d, g.n][stelle], S), 'ergebnis2': Ga, 'absatz2': xa, 'kosten2': Ka, 'grenze2': plus2[-1], 'schwelle2': plus2[0]}
         for k, v in s['fragen']:
             gleich(f'{wo} {k}', v, soll[k])

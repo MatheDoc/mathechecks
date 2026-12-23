@@ -69,9 +69,8 @@ const Preiskampf = (() => {
         tipp: 'Sie braucht die Gesamtkosten. Setz die Stückzahl in die Kostenfunktion ein.', weg: `$K(${tz(n1)})=${setze(f, n1)}+${tz(f.d)}=${tz(f.K(n1), 2)}$`, merke: `${N(n1)} Stück kosten ${eur(f.K(n1))}` }),
      () => neu('fest', { wer: 'miete', frage: 'Man hört, die Preise fallen. Angenommen, ihr baut ein Quartal lang nichts: Welche Kosten hättet ihr trotzdem?', soll: f.d, betrag: true,
         tipp: 'Sie fragt nach den Fixkosten. Welcher Teil der Kostenfunktion bleibt übrig, wenn die Stückzahl 0 ist?', weg: `$K(0)=${tz(f.d)}$. Dieser Teil fällt auch bei Stillstand an.`, merke: `Kosten bei Stillstand: ${eur(f.d)}` }),
-     () => neu('budget', { wer: 'einkauf', frage: `Für Material und Lohn sind ${eur(f.Kv(n1), 0)} freigegeben. Wie viele ${mz} können wir damit bauen?`, soll: n1, einheit: 'Stück',
-        tipp: 'Material und Lohn sind die variablen Kosten: die Kostenfunktion ohne den festen Teil. Sie sollen genau diesen Betrag ergeben.',
-        weg: `$K_v(x)=${KvTex}$. Aus $K_v(x)=${tz(f.Kv(n1), 0)}$ wird $${KvTex}-${tz(f.Kv(n1), 0)}=0$ mit der einzigen Lösung $x\\approx ${tz(n1)}$.`, merke: `${eur(f.Kv(n1), 0)} Material und Lohn reichen für ${N(n1)} Stück` })][s.wahl[0]]();
+     () => neu('schaetzen', { wer: 'einkauf', frage: `Nur grob, für ein Gespräch gleich: Wie viel kosten uns ${N(n1)} ${mz} ungefähr? Ein Blick ins Diagramm genügt.`, soll: f.K(n1), tol: Math.max(2000, .03 * f.K(n1)), hinweis: 'In ganzen Euro, zum Beispiel 95 000. Auf 3 % genau genügt.',
+        tipp: 'Fahr im Diagramm auf der Kurve der Kosten zu dieser Stückzahl. Die Achse zählt in Tausend Euro.', weg: `Am Graphen von $K$ liest man bei $x=${tz(n1)}$ etwa ${N(Math.round(f.K(n1) / 1000))} Tausend Euro ab.`, merke: `${N(n1)} Stück kosten etwa ${eur(Math.round(f.K(n1) / 1000) * 1000, 0)}` })][s.wahl[0]]();
     /* Block 2: der neue Preis */
     [() => neu('einnahme', { wer: 'vertrieb', frage: `Angenommen, wir verkaufen ${N(n1)} ${mz} zum neuen Preis. Wie viel nehmen wir ein?`, soll: p * n1,
         tipp: 'Sie fragt nach dem Erlös: Preis mal Stückzahl.', weg: `$E(${tz(n1)})=${tz(p)}\\cdot ${tz(n1)}=${tz(p * n1)}$`, merke: `${N(n1)} Stück bringen ${eur(p * n1)} ein` }),

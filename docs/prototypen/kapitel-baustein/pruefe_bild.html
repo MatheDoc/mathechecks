@@ -10,6 +10,11 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     const K = w.eval('Kapitel'), Kern = w.eval('Kern'), setze = () => w.MathJax.typesetPromise();
     const klick = async x => { const e = d.querySelector(x); if (!e) throw new Error('fehlt: ' + x); e.click(); await setze(); };
     const trage = v => Kern.liste(v).forEach((x, j) => { const e = d.getElementById('ein-' + j); e.value = String(x).replace('.', ','); e.dispatchEvent(new w.Event('input', { bubbles: true })); });
+    /* Rechner mit gemerkten Ergebnissen füllen, danach sind alle folgenden Bildschirme am höchsten */
+    const fuelle = () => { const e = d.getElementById('r-t'); if (!e) return; for (const x of ['12345*6', '(80-65,5)*1200', '98765,4/3']) { e.value = x; e.dispatchEvent(new w.Event('input', { bubbles: true })); e.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }
+      const tippe = q => { const b = d.querySelector(q); if (b) b.click(); return !!b; }; if (!tippe('.chip[data-k=RZ]')) return; tippe('.chip[data-k=ZE]'); tippe('[data-act=mrlos]');
+      for (const k of ['.wert[data-act=mr]', '.chip[data-k=ZE]']) { tippe(k); tippe('.chip[data-k=v2]'); [1234, 5678].forEach((v, j) => { const f = d.getElementById('vb-' + j); f.value = v; f.dispatchEvent(new w.Event('input', { bubbles: true })); }); tippe('[data-act=mrlos]'); }
+      if (d.querySelectorAll('.wert[data-act=mr]').length !== 3) R.fehler.push('Matrizenrechner nicht gefüllt'); };
     const miss = n => { const h = d.documentElement.scrollHeight, raus = (e, um) => Math.round(e.getBoundingClientRect().right - um.getBoundingClientRect().right); R.bilder++; R.max = Math.max(R.max, h); if (h > 768) R.hoch.push(n + ': ' + h);
       /* nichts ragt seitlich heraus: Seite, Karten, Formeln und Tabellen */
       if (d.documentElement.scrollWidth > 1366) R.breit.push(n); d.querySelectorAll('.panel').forEach(p => { if (p.scrollWidth > p.clientWidth) R.breit.push(n + ': Karte ' + (p.scrollWidth - p.clientWidth)); });
@@ -18,11 +23,11 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     await setze(); miss('Start'); const { auswahl, logik } = K.kapitel, faelle = Kern.alleFaelle(logik.FAELLE), N = Math.max(24, 2 * faelle.length);
     /* jeder Fall kommt mindestens zweimal vor: einmal alles richtig, einmal alles falsch, gekauft und schlecht entschieden */
     for (let i = teil; i < N; i += teile) {   /* mehrere Fenster teilen sich die Partien */
-      const gut = i < N / 2, fall = faelle[i % faelle.length], key = auswahl[(i + (gut ? 0 : 1)) % 3].key, name = [key, ...Object.values(fall), i + 1, gut ? 'gut' : 'schlecht'].join('/'); K.start(key, i + 1, fall); K.render(); await setze();
+      const gut = i < N / 2, fall = faelle[i % faelle.length], key = auswahl[(i + (gut ? 0 : 1)) % 3].key, name = [key, ...Object.values(fall), i + 1, gut ? 'gut' : 'schlecht'].join('/'); let voll = false; K.start(key, i + 1, fall); K.render(); await setze();
       for (;;) {
         const { typ, was, e } = K.schritt, n = `${name} ${typ} ${was ?? ''}`, S = K.S;
         if (d.querySelector('[data-act=gelesen]')) { miss(n + ' Meldung'); await klick('[data-act=gelesen]'); }
-        if (typ === 'frage') { const q = K.frageJetzt(), runde = Kern.liste(q.soll).map(x => Math.round(x * 100) / 100); miss(n);
+        if (typ === 'frage') { const q = K.frageJetzt(), runde = Kern.liste(q.soll).map(x => Math.round(x * 100) / 100); miss(n); if (gut && !voll) { voll = true; fuelle(); miss(n + ' Rechner voll'); }
           if (gut) { trage(runde); await klick('[data-act=antwort]'); const x = d.querySelector('details'); if (!x) throw new Error(n + ' nicht angenommen: ' + runde); x.open = true; }
           else { trage(runde.map((x, j) => j ? x : x * 2 + 9)); await klick('[data-act=antwort]'); if (!d.querySelector('.kasten.falsch')) throw new Error(n + ' falsche Antwort ohne Rückmeldung'); miss(n + ' falsch'); await klick('[data-act=kauf]'); } }
         if (typ === 'entscheidung') { miss(n); trage(e[gut ? 'beste' : 'schlecht'](S.s)); await klick('[data-act=los]'); continue; }

@@ -16,6 +16,7 @@
 import { initSkriptVisuals } from "./modules/skript-visuals.js?v=20261221-blatt";
 import { renderVisual } from "../../aufgaben/runtime/task-visuals.js?v=20261223-vft";
 import { shuffleQuestionsInTask } from "./utils/task-order.js";
+import { dezimalkommaInFormeln } from "./utils/zahlformat.js?v=20261223-komma";
 import { plotsAufPapier } from "./visuals/plotly-defaults.js?v=20261217-papier";
 import { enhanceCheckJumpNav } from "./modules/ui/check-jump-nav.js";
 import { getChecksByLernbereich } from "./data/checks-repo.js?v=20261221-blatt";
@@ -169,7 +170,7 @@ function clozeDruck(text, mitDiagramm = false) {
         roh.replace(CLOZE, (m, typ, inhalt) => {
             if (typ === "MC" || typ === "MULTICHOICE") {
                 auswahl = true;
-                const optionen = inhalt.split("~").filter(Boolean);
+                const optionen = dezimalkommaInFormeln(inhalt).split("~").filter(Boolean);
                 if (!druck) return optionen.find((o) => o.startsWith("="))?.slice(1) ?? "";
                 // Sehr lange Auswahllisten (Deutungen mit 24 Optionen) werden auf Papier frei formuliert.
                 if (optionen.length > MAX_KREUZE) {

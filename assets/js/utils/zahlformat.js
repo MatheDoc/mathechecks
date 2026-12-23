@@ -20,6 +20,13 @@ export function zahlTex(formatiert) {
     return String(formatiert).replace(",", "{,}").replace(/ /g, "\\,");
 }
 
+// Dezimalkomma in den Formeln eines Textes (\(…\), $…$): 9,4 -> 9{,}4, sonst setzt MathJax eine Lücke hinter
+// das Komma. Auswahlantworten der Aufgaben-Exporte enthalten keine {,}, weil Klammern das Cloze-Format stören.
+// Aufzählungen mit Leerzeichen (\lbrace 1, 3 \rbrace) bleiben unverändert.
+export function dezimalkommaInFormeln(text) {
+    return String(text ?? "").replace(/\\\([\s\S]*?\\\)|\$[^$]*\$/g, (formel) => formel.replace(/(\d),(?=\d)/g, "$1{,}"));
+}
+
 // Zahl als Text ("3090,77", "-12500") gruppieren; anderes bleibt unverändert.
 export function gruppiereZahltext(text) {
     const s = String(text ?? "");

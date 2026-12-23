@@ -1,3 +1,4 @@
+import { dezimalkommaInFormeln } from "../../assets/js/utils/zahlformat.js?v=20261223-komma";
 export function escapeHtml(text) {
     return String(text)
         .replaceAll("&", "&amp;")
@@ -324,7 +325,7 @@ export function answerToPreview(answerText) {
         const options = parseMcOptions(raw)
             .map((option) => {
                 const latexLabel = unescapeMoodleText(option.label);
-                const encodedLatex = encodeURIComponent(latexLabel);
+                const encodedLatex = encodeURIComponent(dezimalkommaInFormeln(latexLabel));
                 return `<option value="${escapeHtmlAttribute(latexLabel)}" data-latex="${escapeHtmlAttribute(encodedLatex)}">${escapeHtml(latexLabel)}</option>`;
             })
             .join("");
@@ -398,7 +399,7 @@ export function answerToSolution(answerText) {
         if (!correct) {
             return '<span class="solution-badge">MC</span>';
         }
-        return `<span class="solution-badge">${escapeHtml(unescapeMoodleText(correct.label))}</span>`;
+        return `<span class="solution-badge">${escapeHtml(dezimalkommaInFormeln(unescapeMoodleText(correct.label)))}</span>`;
     }).replaceAll('</span><span class="solution-badge">', '</span>, <span class="solution-badge">')
         .replaceAll('</span></span><span class="matrix-zeile">', '</span></span>; <span class="matrix-zeile">');
 }

@@ -11,7 +11,7 @@ Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokum
 3. **Ereignis**, das eine Größe ändert, dann wieder Fragen, Entscheidung und Lauf.
 4. **Bilanz:** jede Frage und Entscheidung mit Punkten und Lösungsweg-Stufe (allein, Tipp, Beratung).
 
-Richtwert aus dem Preiskampf: acht Fragen (fünf kleine, drei große) und zwei Entscheidungen.
+Richtwert aus dem Preiskampf: acht Fragen (fünf kleine, drei große) und zwei Entscheidungen. Das ist keine Grenze: Gibt das Szenario mehr her und ist es mathematisch interessant, dürfen es etwas mehr sein (Autor, 2026-12-23; Das Patent hat neun).
 
 ## Zufall
 
@@ -24,6 +24,7 @@ Richtwert aus dem Preiskampf: acht Fragen (fünf kleine, drei große) und zwei E
 - Jede Frage stellt eine Person aus dem Szenario, mit Bild und Sprechblase und mit einem Anlass.
 - Der Fachbegriff steht nicht in der Frage, erst im Tipp. Die Bedingung steckt in der Alltagssprache („wenigstens für ein Quartal“ für kurzfristig).
 - Fragen dürfen an frühere anknüpfen („Und meine Grenze vom letzten Mal?“).
+- **Leichter Einstieg** (Autor, 2026-12-23): Die erste Frage eines Kapitels ist mit Ablesen oder einer sehr kurzen Rechnung zu beantworten, etwa x einsetzen und Erlös, Kosten oder Gewinn berechnen.
 - Einfache, szenariospezifische Fragen gehören dazu (Kosten bei Menge x), nicht nur die großen Kennzahlen.
 - Vergleiche eindeutig machen: „mehr als bisher“ statt nur „mehr“.
 - Konkrete Einheiten (€, Stück, in Las Vegas Dollar), nicht GE und ME.
@@ -57,6 +58,8 @@ Punkte sind vom Geld im Szenario getrennt: Ein Kapitel kann mit Verlust enden un
 - **Mitte:** Person, Frage, Eingabe, Hilfen, Entscheidung.
 - **Rechts Werkzeuge:** Diagramm und Rechner.
 - Rechner: zuerst ein normaler Taschenrechner; ein Feld für x erscheint nur, wenn die Eingabe ein x enthält.
+- **Zwischenergebnisse, überall gleich** (Autor, 2026-12-23): „=“ oder Enter merkt das Ergebnis. Die letzten drei stehen als Knöpfe darunter, benannt nach ihrer Rechnung („K(520)“). Ein Klick setzt den Wert in das zuletzt benutzte Feld, auch in die Antwort. Ein Rechenzeichen direkt nach dem Ergebnis rechnet damit weiter. Auch Lösungen anderer Rechner (Gleichung, Binomialverteilung) sind solche Knöpfe. Matrizen zeigen unter der Rechnung ihr Format („3×2“), Spalten ihre Zahlen, solange der Platz reicht; die ganze Matrix erscheint beim Zeigen und beim Einsetzen.
+- **Werkzeuge nehmen Schreibarbeit ab, nicht den Ansatz:** Der Gleichungslöser hat zwei Seiten, sodass sich Koeffizienten abschreiben lassen; die Felder stehen vor x³, x² und x wie in der Formel. Dass Einnahmen und Kosten (oder ihre Ableitungen) gleichzusetzen sind, sagt er nicht.
 - Diagramme nennen in der Legende, was sie zeigen (auch zu welchem Preis), und lassen sich mit Maus oder Finger ablesen, aber nur so genau, dass die Rechenfragen nötig bleiben.
 - **Läufe** dauern fest ein paar Sekunden (Richtwert 6), ohne Tempowahl und ohne „Überspringen“ (Autor, 2026-12-22).
 - **Bericht nach dem Lauf:** zeigt Szenario, eigene Entscheidung und Mathematik zusammen, etwa als Tabelle der Möglichkeiten mit der eigenen Wahl darin (Vorbild: Abendshow).
@@ -75,6 +78,8 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 - **Wahrscheinlichkeiten ausschreiben:** „mit einer Wahrscheinlichkeit von mindestens 90 %“, nicht „mit mindestens 90 %“.
 - **In der Mitte spricht immer nur eine Person.** Neue Lage (Funkspruch, Alarm) erst allein zeigen, dann links ablegen, dann die Frage stellen. Aus der Frage geht hervor, worauf sie sich bezieht („der ganze Auftrag für Tycho“).
 - **Zwischenergebnisse der Werkzeuge** nach ihrer Herkunft benennen, nicht durchnummerieren.
+- **Rat vor einer Entscheidung** als Vorschlag formulieren und die Entscheidung klar an die Spielenden geben. „Ich würde nichts ändern. Einverstanden?“ und danach „Welcher Preis gilt?“ wirkte widersprüchlich.
+- **Zahlen auch gefühlt plausibel:** „50 Cent weniger, damit einer mehr kauft“ stimmte rechnerisch, wirkte aber zu klein.
 - **Alte Werte** ausschreiben („vorher 2“), nicht durchstreichen: Eine durchgestrichene 2 sieht aus wie ein Z.
 - **Weniger Einstellungen:** Was sich fest wählen lässt, wird nicht zur Option.
 - **Technik:** Spalten mit `minmax(0, …)`, sonst dehnen lange Formeln das Layout. Höhe mit guten und schlechten Eingaben messen, auch nach Fehlversuch und gekaufter Lösung.

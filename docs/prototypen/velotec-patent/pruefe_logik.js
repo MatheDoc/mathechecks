@@ -1,7 +1,7 @@
 /* Prüft die Spiellogik ohne Browser: deno run --allow-read --allow-write docs/prototypen/velotec-patent/pruefe_logik.js [zahlen.json] [modell]
-   Mit Dateinamen schreibt es Rohdaten und Sollwerte für die Gegenrechnung in Python (pruefe_logik.py). Mit Modell (falter, pendler, sieben) läuft nur dieses, so lassen sich alle drei gleichzeitig prüfen. */
+   Mit Dateinamen schreibt es Rohdaten und Sollwerte für die Gegenrechnung in Python (pruefe_logik.py). Mit Modell (frosch, sieben, barista) läuft nur dieses, so lassen sich alle drei gleichzeitig prüfen. */
 import { lade, pruefer } from '../kapitel-baustein/pruefe.js';
-const { Kern, P } = lade(import.meta.url, '../velotec-gemeinsam/kosten.js'), { fehler, ok, textOk, schluss } = pruefer(/\b1 (Falter|Pendler|Siebenschläfer)\b|[^\d]0,00 €/), JE = 150, roh = [], ids = {}, nur = Deno.args[1];
+const { Kern, P } = lade(import.meta.url, '../velotec-gemeinsam/kosten.js'), { fehler, ok, textOk, schluss } = pruefer(/\b1 (Froschkönige|Baristas)\b|[^\d]0,00 €/), JE = 150, roh = [], ids = {}, nur = Deno.args[1];
 const pkt = Kern.STUFEN, neben = (u, v) => Math.abs(u - v) / v; let n = 0;
 for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Kern.alleFaelle(P.FAELLE)) {
   const summe = {}, plus = (k, v) => { summe[k] = (summe[k] || 0) + v; }, xs = [], ps = [], verh = [], t0 = performance.now();
@@ -18,8 +18,10 @@ for (const m of P.MODELLE.filter(v => !nur || v.key === nur)) for (const l of Ke
     const D = Math.abs(w2.p - w.p), Dg = Math.abs(g.p(g.genau) - f.p(f.genau));
     if (l.ereignis === 'miete') ok(D === 0 && Dg < 1e-6 && neben(s.rat, w.p) >= .03, wo + ' Miete'); else { verh.push(Dg / s.dl); ok(D >= .04 * w.p && w2.G - s.alt.G >= .03 * w2.G && neben(s.rat, w2.p) >= .03, wo + ' Änderung');
       ok(Math.sign(w2.p - w.p) === s.vz && (l.ereignis === 'material' ? Dg < s.dl / 2 && D < s.dl / 2 : Dg > s.dl / 2 && Dg < s.dl && D > s.dl / 2 && D < s.dl), wo + ' Aussage des Kapitels'); }
+    /* Im Bild der ganze Bereich mit Gewinn und alle Stückzahlen zum Ablesen */
+    ok([f, g].every(M => M.f.K(M === f ? s.bis : s.bis2) < s.hoch && M.f.K(s.n2) < s.hoch), wo + ' Bildhöhe');
     /* Fragen */
-    const F = P.fragen(s); ok(F.length === 8 && F.filter(q => q.wert === Kern.GROSS).length === 3, wo + ' Fragen');
+    const F = P.fragen(s); ok(F.length === 9 && F.filter(q => q.wert === Kern.GROSS).length === 3, wo + ' Fragen');
     for (const q of F) { ids[q.id] = (ids[q.id] || 0) + 1; ok(isFinite(q.soll) && Kern.stimmt(q, q.soll) && Kern.stimmt(q, Math.round(q.soll * 100) / 100), wo + ' ' + q.id + ' ' + q.soll); if (q.einheit === 'Stück') ok(Number.isInteger(q.soll), wo + ' ganze ' + q.id);
       ['frage', 'tipp', 'weg', 'merke'].forEach(k => textOk(q[k], wo + ' ' + q.id + ' ' + k)); q.bekannt.forEach(b => textOk(P.rueckmeldung(q, b.wert), wo + ' ' + q.id)); textOk(P.rueckmeldung(q, q.soll * 1.5 + 9), wo); }
     Object.values(P.ereignis(s)).forEach(t => textOk(t, wo)); textOk(P.rat(s), wo + ' Rat');
