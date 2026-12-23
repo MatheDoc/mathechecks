@@ -147,7 +147,11 @@
     color: var(--ab-gedaempft);
 }
 
-.ab-kopf__bereich { flex: 1; }
+/* Lernbereich immer einzeilig; bei langen Namen wird die Namenslinie kürzer */
+.ab-kopf__bereich { flex: 1 0 auto; white-space: nowrap; }
+.ab-kopf__name { display: flex; flex: 0 1 auto; gap: 1mm; align-items: baseline; min-width: 0; }
+.ab-kopf__name .ab-schreiblinie { flex: 0 1 45mm; min-width: 0; }
+.ab-kopf__datum { white-space: nowrap; }
 
 /* Marke: klein in der Kopfzeile, braucht keine eigene Zeile */
 .ab-kopf__marke {

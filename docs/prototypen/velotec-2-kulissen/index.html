@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec 2: Kulissen zum Ansehen</title>
+<!-- Schauseite, bis die ersten Kapitel von planspiele/velotec-2/ stehen. Danach löschen. Aufruf auch mit #fabrik-frage, #konzern-auswahl usw. -->
+<link rel="stylesheet" href="../../../planspiele/kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../../planspiele/velotec-gemeinsam/velotec.css">
+<link rel="stylesheet" href="../../../planspiele/velotec-2/velotec-2.css">
+<style>
+  .wahl { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; } .wahl .btn { white-space: nowrap; background: var(--panel); } .wahl .an.btn { background: var(--akzent); color: #1a1400; }
+  #app { padding-top: 58px; }
+</style>
+</head>
+<body>
+<nav class="wahl" aria-label="Ansicht"></nav>
+<script src="../../../planspiele/kapitel-baustein/kern.js"></script>
+<script src="../../../planspiele/kapitel-baustein/leute.js"></script>
+<script src="../../../planspiele/kapitel-baustein/kapitel.js"></script>
+<script src="../../../planspiele/velotec-gemeinsam/bilder.js"></script>
+<script src="../../../planspiele/velotec-2/bilder.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, { fabrik, konzern, karte } = VeloBilder2, nav = document.querySelector('.wahl');
+  const STUFEN = {
+    fabrik: { name: 'Fabrik', male: fabrik, modell: 'kolibri', wer: 'meister', rolle: 'Werkmeister', satz: 'Die Linie läuft. Hier steht später eine Frage aus dem Kapitel.', titel: 'Was bringst du auf den Markt?', karten: [['kolibri', 'Kolibri'], ['sieben', 'Modell Sieben'], ['barista', 'Barista']] },
+    konzern: { name: 'Konzern', male: konzern, modell: 'stadt', wer: 'vertrieb', rolle: 'Vertrieb', satz: 'Von hier oben sieht man halb Europa fahren. Hier steht später eine Frage aus dem Kapitel.', titel: 'Welchen Helm nimmst du ins Programm?', karten: [['stadt', 'Stadthelm'], ['kinder', 'Kinderhelm'], ['renn', 'Rennradhelm']] },
+  };
+  const ANSICHT = { auswahl: 'Auswahl', frage: 'Frage', leer: 'nur Kulisse' };
+  function zeige() {
+    const [a, b] = location.hash.slice(1).split('-'), st = STUFEN[a] ? a : 'fabrik', an = ANSICHT[b] ? b : 'auswahl', s = STUFEN[st];
+    nav.innerHTML = Object.keys(STUFEN).flatMap(x => Object.keys(ANSICHT).map(y => `<a class="btn ghost klein ${x === st && y === an ? 'an' : ''}" href="#${x}-${y}">${STUFEN[x].name}: ${ANSICHT[y]}</a>`)).join('');
+    K.app.innerHTML = an === 'auswahl' ? `<div class="hero"><div class="sub">Stufe ${s.name}</div><h1>${s.name}</h1><p>${s.titel}</p></div><div class="modelle">${s.karten.map(([k, n]) => `<button class="modell"><canvas data-bild="${k}"></canvas><h2>${n}</h2><p>Beispieltext der Auswahl</p></button>`).join('')}</div>`
+      : an === 'frage' ? `<div class="buero"><div class="panel"><h2>Unterlagen</h2><p>Platz für Angaben und Notizen.</p></div><div class="panel mitte"><div class="person">${Leute.kopf(VeloBilder.LEUTE[s.wer], s.rolle, 'neutral')}<div class="rede"><b class="wer">${s.rolle}</b>${s.satz}</div></div><div class="antwort"><div class="row"><input class="gross" type="text" aria-label="Antwort"><button class="btn">Antworten</button></div></div></div><div class="panel"><h3>Taschenrechner</h3><p>Platz für das Werkzeug.</p></div></div>` : '';
+    const bilder = () => K.app.querySelectorAll('[data-bild]').forEach(c => karte(K.fit(c), c.clientWidth, c.clientHeight, c.dataset.bild)); bilder();
+    K.kulisse((c, W, H, t) => s.male(c, W, H, t, { modell: an === 'auswahl' ? undefined : s.modell }), bilder);
+  }
+  addEventListener('hashchange', zeige); zeige();
+})();
+</script>
+</body>
+</html>

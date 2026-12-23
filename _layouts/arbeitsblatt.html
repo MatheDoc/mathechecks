@@ -38,7 +38,7 @@ layout: module
         <header class="ab-kopf">
             <div class="ab-kopf__zeile">
                 <span class="ab-kopf__marke"><img src="{{ '/assets/img/logo-dark-mode.svg' | relative_url }}" alt="MatheChecks"></span>
-                <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename }} · Check {{ check.Nummer }}</span>
+                <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename | replace: 'ökonomische', 'ökon.' }} · Check {{ check.Nummer }}</span>
                 <span class="ab-kopf__name">Name: <span class="ab-schreiblinie"></span></span>
                 <span class="ab-kopf__datum">Datum: <span class="ab-schreiblinie ab-schreiblinie--kurz"></span></span>
             </div>
@@ -55,7 +55,7 @@ layout: module
         <header class="ab-kopf">
             <div class="ab-kopf__zeile">
                 <span class="ab-kopf__marke"><img src="{{ '/assets/img/logo-dark-mode.svg' | relative_url }}" alt="MatheChecks"></span>
-                <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename }} · Check {{ check.Nummer }}</span>
+                <span class="ab-kopf__bereich">{{ check.LernbereichAnzeigename | replace: 'ökonomische', 'ökon.' }} · Check {{ check.Nummer }}</span>
             </div>
             <h1>Lösungen: {{ page.title }}</h1>
         </header>

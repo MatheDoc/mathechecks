@@ -105,6 +105,7 @@ window.Kasse = (function () {
       });
     },
     fortschritt(spiel, folge) {
+      if (!folge.length) return '';   // noch kein Kapitel gebaut
       const n = punkte.uebersicht(spiel, folge).filter(x => x.abgeschlossen).length;
       return `<span class="ps-fortschritt">${n} von ${folge.length} Kapiteln abgeschlossen${frei ? ' · alle Kapitel freigeschaltet' : ''}</span>`;
     },

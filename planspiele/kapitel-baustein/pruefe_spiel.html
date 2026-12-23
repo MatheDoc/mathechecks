@@ -14,9 +14,9 @@ let wo = ''; setTimeout(() => { if (!fertig) R.fehler.push('Zeitlimit, zuletzt: 
     w.confirm = () => true; w.onerror = m => { R.fehler.push(pfad + ': ' + m); }; return w;
   }
   const hier = () => w.location.pathname.replace(`/${spiel}/`, ''), text = q => { const e = d.querySelector(q); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
-  const miss = n => { const h = d.documentElement.scrollHeight; R.max = Math.max(R.max, h); ok(h <= 768, `${n}: ${h} px hoch`); ok(d.documentElement.scrollWidth <= 1366, n + ': zu breit'); ok(!/undefined|NaN|\[object/.test(d.body.innerText), n + ': Text'); };
+  const miss = (n, scrollt) => { const h = d.documentElement.scrollHeight; if (!scrollt) R.max = Math.max(R.max, h); ok(scrollt || h <= 768, `${n}: ${h} px hoch`); ok(d.documentElement.scrollWidth <= 1366, n + ': zu breit'); ok(!/undefined|NaN|\[object/.test(d.body.innerText), n + ': Text'); };
   const zeilen = () => (JSON.parse(localStorage.getItem('mathechecks.spielstand.v1')) || { zeilen: [] }).zeilen, zahl = v => w.eval('Kern').zahl(v, 0).replace(/\s/g, ' '), klick = q => { const e = d.querySelector(q); if (!e) throw new Error('fehlt: ' + q); e.click(); };
-  const start = async n => { await lade('index.html'); miss('Startseite ' + n); };
+  const start = async n => { await lade('index.html'); miss('Startseite ' + n, true);   /* Stufen untereinander, die Startseite darf scrollen */ };
   const karte = k => d.querySelector(`[data-kapitel="${k.key}"]`), offen = k => karte(k).matches('a');
   const trage = v => [v].flat().forEach((x, j) => { const e = d.getElementById('ein-' + j); e.value = String(x).replace('.', ','); e.dispatchEvent(new w.Event('input', { bubbles: true })); });
   /* spielt das geladene Kapitel ab der Auswahl bis zur Bilanz, gibt die Punkte zurück */

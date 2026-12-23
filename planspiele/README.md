@@ -12,6 +12,7 @@ Einstieg der Planspiele unter `/planspiele/`, verlinkt im Drei-Punkte-Menü der 
 | `kasse.js` | Gemeinsamer Baustein aller Planspiele: Kassenanzeige, Stand je Kapitel, Schlösser (siehe „Kasse und Aufstieg“). |
 | `kapitel-baustein/` | Baustein für Spiele nach dem Kapitelmuster: Oberfläche der Kapitel, Rahmen des Spiels, Prüfskripte. Aufbau in dessen `README.md`. |
 | `velotec-1/` | „Velotec: Gründerjahre“, das erste Spiel auf dem Baustein: Startseite, `plan.js` und je Kapitel ein Ordner. |
+| `velotec-2/` | „Velotec: Global Player“, bisher nur Startseite und Grafik, noch nicht auf `/planspiele/` verlinkt. |
 | `velotec-gemeinsam/` | Kostenfunktion, Rechner und Aussehen für die Kapitel beider neuen Velotec-Spiele. |
 | `<spiel>/index.html` | Die älteren Spiele, je eine eigenständige Seite ohne Jekyll-Kopf (`bude`, `velotec`, `deadstock`, `aussenposten`), Aufbau in `<spiel>/README.md`. `velotec` ist die alte Fassung und bleibt, bis die neuen Spiele seine Kapitel ersetzt haben. |
 

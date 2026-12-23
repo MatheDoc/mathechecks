@@ -43,11 +43,14 @@ const Kapitel = (() => {
 
   /* ================= Kulisse ================= */
   const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0, malt = null;
-  const maleKulisse = ms => malt(kx, KW, KH, ms / 1000);
-  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; kx.setTransform(r, 0, 0, r, 0, 0); maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
-  /* Hintergrund setzen und bewegen, auch für die Startseite des Spiels */
-  function kulisse(male) {
-    const erste = !malt; malt = male; passe(); if (!erste) return;
+  const maleKulisse = ms => { const r = devicePixelRatio || 1; kx.setTransform(r, 0, 0, r, 0, 0); malt(kx, KW, KH, ms / 1000); };
+  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
+  /* Der Browser kann den Grafikspeicher jederzeit verwerfen: Dann sind alle Zeichenflächen leer und ihr Maßstab weg. Danach alles neu zeichnen, ohne Eingaben zu verlieren. */
+  let stehend = null, frist = 0;
+  document.addEventListener('contextrestored', () => { clearTimeout(frist); frist = setTimeout(() => { if (!malt) return; passe(); if (stehend) stehend(); else if (k && (!S || S.fertig)) render(); }, 250); }, true);
+  /* Hintergrund setzen und bewegen, auch für die Startseite des Spiels; bilder() zeichnet dort die stehenden Bilder neu */
+  function kulisse(male, bilder = null) {
+    const erste = !malt; malt = male; stehend = bilder; passe(); if (!erste) return;
     addEventListener('resize', passe); if (!RUHIG) requestAnimationFrame(function weiter(now) { if (now - kLetzt > 50) { kLetzt = now; maleKulisse(now); } requestAnimationFrame(weiter); });
   }
 

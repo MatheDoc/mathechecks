@@ -132,7 +132,7 @@ def _b_tragbare_fixkosten(m: _Modell, rng):
     k_f_max = m.k0 + m.g_max
     return [
         ("Bestimme, wie hoch die Fixkosten höchstens sein dürfen, damit das Unternehmen "
-         "noch Gewinn erzielen kann.",
+         "keinen Verlust machen muss.",
          _num_tol(k_f_max, _y_tol(k_f_max))),
         (f"Bestimme den maximalen Gewinn, wenn die Fixkosten um {_fmt(delta)} GE steigen.",
          _num_tol(m.g_max - delta, _y_tol(m.g_max - delta))),
@@ -236,7 +236,7 @@ def _b_patent(m: _Modell, rng):
         return None
     verlust = m.g_max - g_p
     return [
-        (f"Nach Ablauf des Patents bieten weitere Unternehmen das Produkt an. Der Marktpreis liegt dann "
+        (f"Nach einiger Zeit bieten auch andere Unternehmen das Produkt an. Der Marktpreis liegt dann "
          f"bei {_fmt(p_markt)} GE/ME, die Kosten bleiben gleich. Bestimme die neue gewinnmaximale Menge.",
          _num_tol(x_p, X_TOL)),
         ("Bestimme, um wie viel GE der maximale Gewinn gegenüber dem Monopol sinkt.",

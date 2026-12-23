@@ -1,0 +1,5 @@
+/* Farben und Aussehen von Velotec, Spiel 2: blaue Stunde statt Werkstattbraun. Nach ../velotec-gemeinsam/velotec.css laden. */
+:root { --bg: #050a13; --panel: #0e1a29; --panel-hi: #17283c; --border: rgba(150,205,255,.2); --tief: #060d17;
+  --text: #f1f6fb; --body: #c6d3e0; --dim: #8fa2b5; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a; --rand: rgba(170,215,255,.38);
+  --kopf: #1d4258; --blase: #eef5fb; --blase-text: #10202f; --blase-wer: #22627f; }
+.karten .modell.zu canvas { filter: none; }   /* hier folgt noch alles, da sollen die Bilder leuchten */

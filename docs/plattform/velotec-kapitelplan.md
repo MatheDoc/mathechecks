@@ -55,11 +55,11 @@ Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichung
 
 1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`planspiele/velotec-1/patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `planspiele/velotec-gemeinsam/`.
 2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`: gebaut am 2026-12-23 mit Preiskampf und Patent (`planspiele/velotec-1/`), vom Autor gesichtet.
-3. Grafik: gebaut am 2026-12-23 (Stil „Abendlicht“, `planspiele/velotec-1/README.md`), Sichtung offen. Für Spiel 2 wünscht sich der Autor etwas Spektakuläreres, an dem man das Wachstum der Firma sieht.
+3. Grafik: gebaut am 2026-12-23 (Stil „Abendlicht“, `planspiele/velotec-1/README.md`), Sichtung offen. Für Spiel 2 wünschte sich der Autor etwas Spektakuläreres, an dem man das Wachstum der Firma sieht: Startseite, Kulissen, Helme und Kartenbilder gebaut am 2026-12-23 (Stil „Blaue Stunde“, `planspiele/velotec-2/README.md`), Sichtung offen.
 4. Nächster Schritt: Lehrjahr, danach Aluminium, beide direkt dort (Anleitung in `planspiele/kapitel-baustein/README.md`), damit ist Spiel 1 vollständig.
 5. Spiel 2.
 
 ## Offen
 
-- Namen der Spiele (auf der Website steht vorläufig „Velotec: Gründerjahre“). Vorschlag: „Velotec: Gründerjahre“ und „Velotec: Großserie“, ohne Nummern, damit niemand glaubt, erst Teil 1 spielen zu müssen.
+- Name von Spiel 1: auf der Website steht vorläufig „Velotec: Gründerjahre“. Spiel 2 heißt „Velotec: Global Player“ (Autor, 2026-12-23). Keine Nummern, damit niemand glaubt, erst Teil 1 spielen zu müssen.
 - Falls gekürzt werden soll: zuerst Kunststoff (dann fehlt MGV 06).

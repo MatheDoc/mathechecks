@@ -30,6 +30,8 @@ Vorbild ist `planspiele/velotec-1/`. Ein Spiel bringt nur mit:
 
 - **`plan.js`:** `const SPIEL = Spiel({ … })` mit `key` (Ordnername, Kennung im Speicher), `marke` (Kopfzeile), `titel`, `gebiet`, `guthaben`, `text`, `stufen` (`name`, `thema`, `kapitel`) und `checks` (Texte der Links ins Training je `check_id`). Ein Kapitel hat `key` (zugleich sein Ordner), `title`, `kurz` und `checks`. Mit `folgt: true` ist es nur angekündigt: Es steht auf der Startseite, zählt nicht zur Kette und sperrt nichts. Kennungen aus Kleinbuchstaben, Ziffern und Bindestrichen, höchstens 30 Zeichen; sie ändern sich nie.
 - **`index.html`:** die Startseite. Setzt die Farben, lädt `spielstand.js`, `kasse.js`, `kern.js`, `leute.js`, `kapitel.js`, `spiel.js`, `plan.js` und ruft `SPIEL.startseite({ kulisse, bilder })` auf. `bilder` zeichnet je Kapitel die Karte. `kulisse(c, W, H, t, { boden, links })` bekommt zusätzlich den freien Platz rechts neben dem Text: `boden` ist seine Unterkante, `links` sein linker Rand. Dorthin gehört ein Blickfang.
+- **Startseite:** Stufen untereinander, je Stufe eine Zeile mit bis zu drei Kapiteln nebeneinander (Autor, 2026-12-23). Sie darf scrollen, die Kulisse scrollt mit dem Kopf weg.
+- **Karten der Startseite** nennen unter dem Kurztext klein die Kompetenzen, gebildet aus `checks` (Form „Lernbereich Nummer: Kompetenz“).
 - **je Kapitel ein Ordner** wie unten beschrieben. Bilder, die mehrere Kapitel oder die Startseite brauchen, stehen in einem gemeinsamen Ordner (Vorbild `velotec-gemeinsam/bilder.js`).
 
 Ein Kapitel ans Spiel anschließen: dieselben Skripte vor `logik.js` laden und `Kapitel.starte` statt `schluessel` und `guthaben` die Angabe `spiel: SPIEL.kapitel('<key>')` geben. `texte.marke`, `texte.kapitel` und `texte.start.ueber` kommen dann aus dem Plan. Das Übrige macht der Rahmen:
@@ -183,6 +185,8 @@ if (typeof module !== 'undefined') module.exports = Limostand;
 **Taschenrechner und Zwischenergebnisse:** `taschenrechner` bringt „=“, Enter und die letzten drei Ergebnisse schon mit. Eigene Rechner zeigen Ergebnisse mit `wertknopf(name, wert)` im selben Aussehen (Behälter mit Klasse `werte`), ein Klick setzt sie ins zuletzt benutzte Feld. Wer einen Term per Knopf übernimmt, setzt `S.fn = { text, name }`, dann heißt das Ergebnis `K(520)`.
 
 **Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
+
+**Verlorener Grafikspeicher:** Der Browser kann ihn jederzeit verwerfen, dann sind alle Zeichenflächen leer und ihr Maßstab weg. `kapitel.js` zeichnet danach Kulisse und Bilder neu. Wer Bilder selbst zwischenspeichert, meldet sie bei `contextlost` ab (Vorbild `flaeche` in `velotec-gemeinsam/bilder.js`).
 
 ## Leute
 

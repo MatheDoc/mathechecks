@@ -3,11 +3,11 @@
         {
             "frage": "Ein kumulierter Balken bei \\(k=4\\) hat die Höhe \\(0{,}70\\). Was bedeutet sie?",
             "antworten": ["\\(P(X\\leq4)=0{,}70\\)","\\(P(X=4)=0{,}70\\)","\\(P(X\\geq4)=0{,}70\\)","\\(P(X<4)=0{,}70\\)"],
-            "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","Kumulierte Unterseite als Oberseite gedeutet","Wert 4 fälschlich ausgeschlossen"],
+            "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","„Höchstens“ mit „mindestens“ verwechselt","Wert 4 fälschlich ausgeschlossen"],
             "vorlage": {
                 "frage": "Ein kumulierter Balken bei \\(k=[[k]]\\) hat die Höhe \\([[h]]\\). Was bedeutet sie?",
                 "antworten": ["\\(P(X\\leq[[k]])=[[h]]\\)","\\(P(X=[[k]])=[[h]]\\)","\\(P(X\\geq[[k]])=[[h]]\\)","\\(P(X<[[k]])=[[h]]\\)"],
-                "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","Kumulierte Unterseite als Oberseite gedeutet","Wert [[k]] fälschlich ausgeschlossen"]
+                "fehler": ["Kumulierte mit Einzelwahrscheinlichkeit verwechselt","„Höchstens“ mit „mindestens“ verwechselt","Wert [[k]] fälschlich ausgeschlossen"]
             },
             "varianten": [
                 {"k": "4", "h": "0{,}70"},
@@ -18,11 +18,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: bei \\(k=3\\) \\(0{,}55\\), bei \\(k=4\\) \\(0{,}75\\). Wie groß ist \\(P(X=4)\\)?",
+            "frage": "Kumulierte Höhen: \\(0{,}55\\) bei \\(k=3\\) und \\(0{,}75\\) bei \\(k=4\\). Wie groß ist \\(P(X=4)\\)?",
             "antworten": ["\\(0{,}20\\)","\\(0{,}75\\)","\\(0{,}55\\)","\\(1{,}30\\)"],
             "fehler": ["Kumulierte Höhe bei 4 direkt als Einzelwert verwendet","Vorherige kumulierte Höhe als Einzelwert verwendet","Kumulierte Höhen addiert"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: bei \\(k=[[k]]\\) \\([[a]]\\), bei \\(k=[[kp]]\\) \\([[b]]\\). Wie groß ist \\(P(X=[[kp]])\\)?",
+                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=[[k]]\\) und \\([[b]]\\) bei \\(k=[[kp]]\\). Wie groß ist \\(P(X=[[kp]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[a]]\\)","\\([[f3]]\\)"],
                 "fehler": ["Kumulierte Höhe bei [[kp]] direkt als Einzelwert verwendet","Vorherige kumulierte Höhe als Einzelwert verwendet","Kumulierte Höhen addiert"]
             },
@@ -56,11 +56,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: bei \\(k=1\\) \\(0{,}25\\), bei \\(k=4\\) \\(0{,}80\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
+            "frage": "Kumulierte Höhen: \\(0{,}25\\) bei \\(k=1\\) und \\(0{,}80\\) bei \\(k=4\\). Wie groß ist \\(P(2\\leq X\\leq4)\\)?",
             "antworten": ["\\(0{,}55\\)","\\(1{,}05\\)","\\(0{,}80\\)","\\(0{,}25\\)"],
             "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur abzuziehende untere Höhe verwendet"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: bei \\(k=[[k1]]\\) \\([[a]]\\), bei \\(k=[[k2]]\\) \\([[b]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=[[k1]]\\) und \\([[b]]\\) bei \\(k=[[k2]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"]
             },
             "rechnung": {"ku": "k1+1", "r": "b-a", "f1": "a+b"},
@@ -111,11 +111,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: bei \\(k=0\\) \\(0{,}10\\), bei \\(k=1\\) \\(0{,}35\\). Wie groß ist \\(P(X=1)\\)?",
+            "frage": "Kumulierte Höhen: \\(0{,}10\\) bei \\(k=0\\) und \\(0{,}35\\) bei \\(k=1\\). Wie groß ist \\(P(X=1)\\)?",
             "antworten": ["\\(0{,}25\\)","\\(0{,}35\\)","\\(0{,}10\\)","\\(0{,}45\\)"],
             "fehler": ["Höhe bei 1 direkt verwendet","Höhe bei 0 statt Differenz verwendet","Kumulierte Höhen addiert"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: bei \\(k=0\\) \\([[a]]\\), bei \\(k=1\\) \\([[b]]\\). Wie groß ist \\(P(X=1)\\)?",
+                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=0\\) und \\([[b]]\\) bei \\(k=1\\). Wie groß ist \\(P(X=1)\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[b]]\\)","\\([[a]]\\)","\\([[f3]]\\)"]
             },
             "rechnung": {"r": "b-a", "f3": "a+b"},
@@ -129,11 +129,11 @@
             ]
         },
         {
-            "frage": "Kumulierte Höhen: bei \\(k=4\\) \\(0{,}60\\), bei \\(k=8\\) \\(0{,}95\\). Wie groß ist \\(P(5\\leq X\\leq8)\\)?",
+            "frage": "Kumulierte Höhen: \\(0{,}60\\) bei \\(k=4\\) und \\(0{,}95\\) bei \\(k=8\\). Wie groß ist \\(P(5\\leq X\\leq8)\\)?",
             "antworten": ["\\(0{,}35\\)","\\(1{,}55\\)","\\(0{,}95\\)","\\(0{,}60\\)"],
             "fehler": ["Kumulierte Höhen addiert","Nur obere kumulierte Höhe verwendet","Nur untere kumulierte Höhe verwendet"],
             "vorlage": {
-                "frage": "Kumulierte Höhen: bei \\(k=[[k1]]\\) \\([[a]]\\), bei \\(k=[[k2]]\\) \\([[b]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
+                "frage": "Kumulierte Höhen: \\([[a]]\\) bei \\(k=[[k1]]\\) und \\([[b]]\\) bei \\(k=[[k2]]\\). Wie groß ist \\(P([[ku]]\\leq X\\leq[[k2]])\\)?",
                 "antworten": ["\\([[r]]\\)","\\([[f1]]\\)","\\([[b]]\\)","\\([[a]]\\)"]
             },
             "rechnung": {"ku": "k1+1", "r": "b-a", "f1": "a+b"},

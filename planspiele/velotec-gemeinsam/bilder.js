@@ -10,12 +10,14 @@ const VeloBilder = (() => {
   const zug = (c, ...p) => { c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); };
   /* bei jedem Laden gleiche „Zufallszahl“ zwischen 0 und 1 */
   const wirr = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  /* Zeichenfläche für den Zwischenspeicher. Verwirft der Browser ihren Inhalt, meldet weg() sie ab, damit sie neu gezeichnet wird. */
+  const flaeche = (b, h, weg) => { const l = document.createElement('canvas'); l.width = Math.ceil(b); l.height = Math.ceil(h); l.addEventListener('contextlost', weg); return l; };
   /* Unbewegtes einmal zeichnen und danach nur noch kopieren. Neu gezeichnet wird nur, wenn sich Größe, Auflösung oder Lage (p) ändern. */
   function speicher(male) {
     const alle = new Map();
     return (c, W, H, ...p) => {
       const f = Math.abs(c.getTransform().a) || 1, key = [W, H, f.toFixed(3), ...p].join();
-      if (!alle.has(key)) { if (alle.size) alle.clear(); const l = document.createElement('canvas'); l.width = Math.ceil(W * f); l.height = Math.ceil(H * f); const x = l.getContext('2d'); x.scale(f, f); male(x, W, H, ...p); alle.set(key, l); }
+      if (!alle.has(key)) { if (alle.size) alle.clear(); const l = flaeche(W * f, H * f, () => alle.delete(key)); const x = l.getContext('2d'); x.scale(f, f); male(x, W, H, ...p); alle.set(key, l); }
       c.drawImage(alle.get(key), 0, 0, W, H);
     };
   }
@@ -261,7 +263,7 @@ const VeloBilder = (() => {
     const f = Math.abs(c.getTransform().a) || 1, key = [art, s.toFixed(3), farbe, f].join(), b = 100 * s, h = 72 * s, u = h - 6;
     if (!fertige.has(key)) {
       if (fertige.size > 24) fertige.clear();
-      const l = document.createElement('canvas'), z = l.getContext('2d'); l.width = Math.ceil(b * f); l.height = Math.ceil(h * f); z.scale(f, f); z.translate(b / 2, u);
+      const l = flaeche(b * f, h * f, () => fertige.delete(key)), z = l.getContext('2d'); z.scale(f, f); z.translate(b / 2, u);
       z.fillStyle = lin(z, 0, -52 * s, 0, 0, [0, farbe + '00'], [1, farbe + '80']); z.fillRect(-34 * s, -52 * s, 68 * s, 52 * s); anhaenger(z, 0, 0, s, art); z.fillStyle = farbe; z.fillRect(-34 * s, 0, 68 * s, Math.max(3, 4 * s)); fertige.set(key, l);
     }
     const l = fertige.get(key); c.drawImage(l, x - b / 2, y - u, l.width / f, l.height / f);
@@ -285,5 +287,6 @@ const VeloBilder = (() => {
     kette: { haut: '#ecc19a', haar: '#241c18', kleid: '#1f6f5c', augen: '#4c6a55', frisur: 'scheitel', tracht: 'anzug', krawatte: '#e0a63a' },
     markt: { haut: '#cf966e', haar: '#2a1c16', kleid: '#3f8f86', weich: true, frisur: 'bob', brille: '#a8382c', tracht: 'pulli' },
   };
-  return { anhaenger, markiert, karte, werkstatt, konstruktion, mensch, LEUTE };
+  /* stift: Werkzeug für die Bilder von Spiel 2 (../velotec-2/bilder.js) */
+  return { anhaenger, markiert, karte, werkstatt, konstruktion, mensch, LEUTE, stift: { lin, rad, kreis, zug, wirr, speicher, flaeche, gespann, bau, FAHR, ALLE } };
 })();

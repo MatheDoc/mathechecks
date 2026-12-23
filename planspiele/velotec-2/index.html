@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Global Player</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../velotec-gemeinsam/velotec.css">
+<link rel="stylesheet" href="velotec-2.css">
+</head>
+<body>
+<script src="../../assets/js/spielstand.js"></script>
+<script src="../kasse.js"></script>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/leute.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="../kapitel-baustein/spiel.js"></script>
+<script src="plan.js"></script>
+<script src="../velotec-gemeinsam/bilder.js"></script>
+<script src="bilder.js"></script>
+<script>
+'use strict';
+(() => {
+  const { karte, zentrale } = VeloBilder2, bild = art => (x, W, H) => karte(x, W, H, art);
+  SPIEL.startseite({
+    kulisse: (c, W, H, t, { boden, links }) => zentrale(c, W, H, t, { G: boden, x: links }),
+    bilder: { markteinfuehrung: bild('premiere'), auflage: bild('kupplung'), marktpreis: bild('stadt'), sonderedition: bild('gold'), kunststoff: bild('kunststoff') },
+  });
+})();
+</script>
+</body>
+</html>

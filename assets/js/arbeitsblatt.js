@@ -431,15 +431,17 @@ function histogrammeAblesbar(wurzel) {
         if (!Array.isArray(div.data)) return;
         const balken = div.data.find((tr) => tr.type === "bar" && /^P\(X\s*[=≤]/.test(tr.name || ""));
         if (!balken) {
-            // Leeres Diagramm zum Einzeichnen eines Histogramms (graph.html mit y-Achse „P(X = k)“): gleiches Gitter
-            const yTitel = div.layout?.yaxis?.title;
-            if (/^P\(X\s*=/.test(typeof yTitel === "string" ? yTitel : yTitel?.text || "")) {
+            // Leeres Diagramm zum Einzeichnen eines Histogramms (graph.html mit y-Achse „P(X = k)“ oder „P(X ≤ k)“):
+            // gleiches Gitter
+            const yAchse = div.layout?.yaxis?.title;
+            const yTitel = typeof yAchse === "string" ? yAchse : yAchse?.text || "";
+            if (/^P\(X\s*[=≤]/.test(yTitel)) {
                 window.Plotly.relayout(div, {
                     separators: ", ",
                     "xaxis.zeroline": false,
                     "yaxis.tickformat": ".2f",
                     "yaxis.gridcolor": "#999",
-                    "yaxis.minor": { dtick: 0.01, showgrid: true, gridcolor: "#ddd" },
+                    "yaxis.minor": { dtick: yTitel.includes("≤") ? 0.02 : 0.01, showgrid: true, gridcolor: "#ddd" },
                 });
             }
             return;

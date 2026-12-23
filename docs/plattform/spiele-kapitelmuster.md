@@ -63,7 +63,7 @@ Punkte sind vom Geld im Szenario getrennt: Ein Kapitel kann mit Verlust enden un
 - Diagramme nennen in der Legende, was sie zeigen (auch zu welchem Preis), und lassen sich mit Maus oder Finger ablesen, aber nur so genau, dass die Rechenfragen nötig bleiben.
 - **Läufe** dauern fest ein paar Sekunden (Richtwert 6), ohne Tempowahl und ohne „Überspringen“ (Autor, 2026-12-22).
 - **Bericht nach dem Lauf:** zeigt Szenario, eigene Entscheidung und Mathematik zusammen, etwa als Tabelle der Möglichkeiten mit der eigenen Wahl darin (Vorbild: Abendshow).
-- Alles passt bei 1366 × 768 ohne Scrollen.
+- Alles passt bei 1366 × 768 ohne Scrollen, nur die Startseite eines Spiels darf länger sein.
 
 ## Prüfen
 
@@ -85,6 +85,17 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 - **Diagramme** dürfen Kurven oben hinauslaufen lassen, damit der interessante Bereich groß genug ist. Immer übersichtlich müssen sie nicht sein: Rechnen darf der genauere Weg sein (Autor, 2026-12-23).
 - **Technik:** Spalten mit `minmax(0, …)`, sonst dehnen lange Formeln das Layout. Höhe mit guten und schlechten Eingaben messen, auch nach Fehlversuch, nach gekaufter Lösung und mit gefüllten Rechnern.
 
+## Aussehen: was gleich ist und was verschieden (Autor, 2026-12-23)
+
+| Ebene | Aussehen |
+|---|---|
+| Planspiel | eigenes Farbschema und eigene Welt |
+| Stufe | ein eigener Ort, deutlich anders als die Stufe davor; der Unterschied zeigt den Fortschritt (Global Player: geschlossene Halle am Boden, dann oberste Etage mit Blick über die Stadt) |
+| Kapitel | innerhalb einer Stufe dieselbe Kulisse, kein merklicher Unterschied |
+| Startseite | die Welt von außen, mit einem Vorgeschmack auf alle Stufen |
+
+Während der Fragen tritt die Kulisse zurück: Vorn steht das Gewählte still, bewegt wird nur Kleines im Hintergrund, der obere Teil bleibt leer.
+
 ## Umstellung der Planspiele
 
 Fertig sind das Muster, vier Kapitel (Preiskampf und Das Patent im Spiel, Abendshow und Zwei Funksprüche als Prototypen) und der gemeinsame Baustein mit Spielrahmen (`planspiele/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
@@ -94,7 +105,7 @@ Fertig sind das Muster, vier Kapitel (Preiskampf und Das Patent im Spiel, Abends
 Vorgehen (Reihenfolge am 2026-12-23 mit dem Autor besprochen): ein Spiel nach dem anderen, je Schritt ein eigener Chat, Kapitel nicht mehr als Prototyp, sondern gleich in `planspiele/`.
 
 1. **Spielrahmen** mit Preiskampf und Patent: gebaut am 2026-12-23 in `planspiele/velotec-1/`, vom Autor gesichtet: „Macht soweit einen guten Eindruck“. Aufbau in `planspiele/kapitel-baustein/README.md` („Ein Planspiel aus Kapiteln“), Speichern und Schlösser in `planspiele/README.md` („Spiele mit Punkten“). Ein weiteres Spiel bringt nur noch `plan.js`, Startseite und Kapitel mit.
-2. **Grafik**: gebaut am 2026-12-23. Der Autor wählte aus drei Richtungen „Abendlicht“ (`docs/prototypen/grafik-stilprobe/`), das Bräunliche und Werkstattmäßige passt zu den Gründerjahren. Avatare mit Ausdruck stehen im Baustein (`leute.js`), Anhänger, Kulissen und Personen von Velotec in `planspiele/velotec-gemeinsam/bilder.js`. Sichtung durch den Autor offen. Velotec, Spiel 2 darf spektakulärer aussehen: Man soll sehen, dass die Firma groß geworden ist.
+2. **Grafik**: gebaut am 2026-12-23. Der Autor wählte aus drei Richtungen „Abendlicht“ (`docs/prototypen/grafik-stilprobe/`), das Bräunliche und Werkstattmäßige passt zu den Gründerjahren. Avatare mit Ausdruck stehen im Baustein (`leute.js`), Anhänger, Kulissen und Personen von Velotec in `planspiele/velotec-gemeinsam/bilder.js`. Sichtung durch den Autor offen. Velotec, Spiel 2 darf spektakulärer aussehen: Man soll sehen, dass die Firma groß geworden ist; gebaut am 2026-12-23 (`planspiele/velotec-2/`), Sichtung offen.
 3. **Velotec, Spiel 1** vervollständigen (nächster Schritt): Lehrjahr und Aluminium (`velotec-kapitelplan.md`). Danach mit einigen Lernenden spielen.
 4. **Bude, Außenposten, Deadstock** (Vorschlag: mit der Bude beginnen, die Abendshow ist als Prototyp da): je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
 5. **Velotec, Spiel 2** (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht). Danach entfällt die alte Fassung von Velotec.

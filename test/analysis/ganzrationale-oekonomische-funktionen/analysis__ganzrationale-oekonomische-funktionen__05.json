@@ -48,11 +48,11 @@
             "fehler": ["Richtung der Verschiebung des Graphen von G vertauscht", "Gewinnzone mit der gewinnmaximalen Menge verwechselt", "Senkrechte Verschiebung von G als waagerechte gedeutet"]
         },
         {
-            "frage": "Bisher betragen die Fixkosten \\(40\\) GE und es gilt \\(G_{max}=25\\) GE. Wie hoch dürfen die Fixkosten höchstens sein, damit noch Gewinn möglich ist?",
+            "frage": "Bisher betragen die Fixkosten \\(40\\) GE und es gilt \\(G_{max}=25\\) GE. Wie hoch dürfen die Fixkosten höchstens sein, damit kein Verlust entstehen muss?",
             "antworten": ["\\(65\\) GE", "\\(25\\) GE", "\\(15\\) GE", "\\(40\\) GE"],
             "fehler": ["Nur den maximalen Gewinn statt Fixkosten plus maximalen Gewinn angegeben", "Maximalen Gewinn von den Fixkosten abgezogen", "Bisherige Fixkosten als Obergrenze angenommen"],
             "vorlage": {
-                "frage": "Bisher betragen die Fixkosten \\([[F]]\\) GE und es gilt \\(G_{max}=[[g]]\\) GE. Wie hoch dürfen die Fixkosten höchstens sein, damit noch Gewinn möglich ist?",
+                "frage": "Bisher betragen die Fixkosten \\([[F]]\\) GE und es gilt \\(G_{max}=[[g]]\\) GE. Wie hoch dürfen die Fixkosten höchstens sein, damit kein Verlust entstehen muss?",
                 "antworten": ["\\([[r]]\\) GE","\\([[g]]\\) GE","\\([[f2]]\\) GE","\\([[F]]\\) GE"]
             },
             "rechnung": {"r": "F+g", "f2": "F-g"},
