@@ -1,6 +1,6 @@
 # Auftrag: Gemeinsamer Baustein für Kapitel nach dem Kapitelmuster
 
-Vorbereitet am 2026-12-23, noch nicht begonnen.
+Vorbereitet und umgesetzt am 2026-12-23, Sichtung durch den Autor offen. Ergebnis: `README.md`.
 
 ## Ziel
 

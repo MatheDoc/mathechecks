@@ -1,0 +1,175 @@
+# Baustein für Planspiel-Kapitel
+
+Gemeinsamer Teil aller Kapitel nach `docs/plattform/spiele-kapitelmuster.md` (dort stehen die Regeln, hier die Technik). Auf dem Baustein laufen drei Prototypen, die zugleich Vorlagen sind:
+
+| Kapitel | Ansehen für |
+|---|---|
+| `velotec-preiskampf/` | Kurven, Taschenrechner mit x, Tabelle mit mehreren Größen im Bericht |
+| `bude-abendshow/` | Diagramm mit Ablesen, eigener Rechner, Ausfall eines Werkzeugs, Zufall im Lauf |
+| `aussenposten-funksprueche/` | mehrere Zahlen als Antwort, eigener Stand und eigene Knöpfe (`neu`, `aktionen`) |
+
+Kein Build: Alles sind klassische Skripte mit relativen Pfaden, `index.html` startet per Doppelklick. Formeln kommen von MathJax (CDN).
+
+| Datei | Inhalt |
+|---|---|
+| `kern.js` | `Kern`: Zufall, Zahlen, Taschenrechner, Punkte, Rückmeldung. Ohne Browser nutzbar. |
+| `kapitel.js` | `Kapitel`: Startseite, Fragen, Entscheidungen, Lauf, Bericht, Bilanz, Punktestand, Avatare |
+| `kapitel.css` | Gerüst und Bausteine, ohne Farben |
+| `pruefe.js` | gemeinsamer Teil der Logikprüfungen (Deno) |
+| `pruefe_bild.py`, `pruefe_bild.html` | spielt Kapitel in Edge durch und misst jeden Bildschirm |
+
+## Neues Kapitel anlegen
+
+1. Ordner neben `kapitel-baustein/` anlegen, darin `logik.js` und `index.html` wie unten. Das Beispiel läuft so, wie es hier steht.
+2. Zahlenziehung, Fragen und Wertung in `logik.js` fertigstellen und mit `pruefe_logik.js` prüfen, erst danach die Oberfläche bauen.
+3. `pruefe_bild.py` laufen lassen und von jedem Bildschirmtyp eine Aufnahme ansehen.
+4. Kurze `README.md` im Kapitel: Ablauf, Fälle, Wertung, Besonderheiten.
+
+`logik.js`:
+
+```js
+'use strict';
+const Limostand = (() => {
+  const { zufall, zahl, ganz, KLEIN, GROSS } = Kern;
+  const LEUTE = { wirtin: 'Wirtin', fahrer: 'Fahrer' };
+  const FAELLE = { wetter: ['kuehl', 'heiss'], kiste: ['klein', 'gross'] };
+  const STAENDE = [
+    { key: 'hof', name: 'Schulhof', unter: 'Klein', text: 'Verkauft wird in der großen Pause.', g: [50, 80] },
+    { key: 'park', name: 'Stadtpark', unter: 'Mittel', text: 'Am Sonntag gut besucht.', g: [90, 140] },
+    { key: 'see', name: 'Badesee', unter: 'Groß', text: 'Schlange bis zum Steg.', g: [180, 290] },
+  ];
+  function partie(key, seed, wunsch, letzte) {
+    const f = Kern.fall(FAELLE, seed, wunsch, letzte), stand = STAENDE.find(a => a.key === key), z = zufall(seed);
+    const gaeste = z.aus(...stand.g), je = 2, mehr = f.wetter === 'heiss' ? 3 : 1, inhalt = f.kiste === 'klein' ? 24 : 40;
+    return { ...f, stand, gaeste, je, mehr, inhalt, soll: Math.ceil(gaeste * mehr / inhalt) };
+  }
+  function fragen(s) {
+    const bekannt = [[s.gaeste, 'die Zahl der Gäste'], [s.inhalt, 'der Inhalt einer Kiste']].map(([wert, name]) => ({ wert, name })), n = s.gaeste * s.je;
+    return [
+      { id: 'glaeser', wer: 'wirtin', wert: KLEIN, einheit: 'Gläser', soll: n, tol: 0, bekannt, frage: `Wie viele Gläser schenken wir aus, wenn jeder Gast ${s.je} trinkt?`,
+        tipp: 'Gesucht ist die Zahl der Gläser für alle Gäste.', weg: `$${s.gaeste}\\cdot ${s.je}=${n}$`, merke: `Bei ${s.je} Gläsern je Gast: ${zahl(n)} Gläser` },
+      { id: 'kisten', wer: 'fahrer', wert: GROSS, einheit: 'Kisten', soll: Math.ceil(n / s.inhalt), tol: 0, bekannt, frage: `Wie viele Kisten zu je ${s.inhalt} Gläsern sind das mindestens?`,
+        tipp: 'Teile und überlege, in welche Richtung gerundet wird.', weg: `$${n}:${s.inhalt}\\approx ${Kern.tz(n / s.inhalt, 2)}$, aufgerundet ${Math.ceil(n / s.inhalt)} Kisten.`, merke: `Dafür nötig: ${Math.ceil(n / s.inhalt)} Kisten` },
+    ];
+  }
+  const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: x => zahl(x), nah: () => 0, knapp: () => '' });
+  const werte = (s, k) => ({ k, stufe: k === s.soll ? 'gut' : k === s.soll + 1 ? 'brauchbar' : 'daneben' });
+  function bericht(s, w) {
+    const n = s.gaeste * s.mehr, zeile = (name, k, art) => [name, k, zahl(k * s.inhalt), zahl(n), art];
+    return { kopf: w.k < s.soll ? 'Die Limo ging aus.' : 'Alle haben etwas bekommen.', wahl: `Du hast ${w.k} Kisten bestellt.`, satz: `Getrunken wurden ${zahl(n)} Gläser.`,
+      titel: 'Reicht die Bestellung?', spalten: ['', 'Kisten', 'Gläser', 'nötig'], zeilen: [zeile('deine Wahl', w.k, 'deine'), ...(w.k === s.soll ? [] : [zeile('am besten', s.soll, 'sgut')])],
+      rechnung: `$${s.gaeste}\\cdot ${s.mehr}=${n}$ Gläser, geteilt durch ${s.inhalt} und aufgerundet.` };
+  }
+  return { LEUTE, FAELLE, STAENDE, partie, fragen, rueckmeldung, werte, bericht, ganz };
+})();
+if (typeof module !== 'undefined') module.exports = Limostand;
+```
+
+`index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limostand</title>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
+<style>
+  :root { --bg: #0a1a14; --panel: #12261e; --panel-hi: #1b382c; --border: rgba(180,255,215,.18); --tief: #07120e;
+    --text: #effaf4; --body: #c9dcd2; --dim: #8fa89b; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
+    --rand: rgba(200,255,225,.35); --kopf: #28503f; --blase: #eef7e6; --blase-text: #14231b; --blase-wer: #4d6b2c; }
+</style>
+</head>
+<body>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Limostand, F = K.farben();
+  const kiste = (x, a, b, g) => { x.fillStyle = F.akzent; x.fillRect(a, b, g, g * .7); };
+  const kisten = {
+    id: 'kisten',
+    stelle: s => ({ rede: ['wirtin', `Heute kommen ${s.gaeste} Gäste. Es darf niemand leer ausgehen.`], auftrag: 'Wie viele Kisten bestellst du?', ziel: 'Ziel: so wenige wie möglich, aber es muss reichen.', einheit: 'Kisten', knopf: 'Bestellen' }),
+    pruefe: (s, [v]) => P.ganz(v) ? '' : 'Gesucht ist eine ganze Zahl ab 0.',
+    werte: (s, [v]) => P.werte(s, v), text: (s, e) => `Bestellt: ${e.k} Kisten`, beste: s => s.soll, schlecht: () => 0,
+    lauf: (s, e) => ({ zaehler: ['Gäste bedient'], warten: 'Der Stand ist offen …', hoehe: 200, dauer: 6, titel: 'Der Tag', bericht: P.bericht(s, e),
+      male(u, x, W, H) {
+        const satt = Math.min(s.gaeste, Math.floor(e.k * s.inhalt / s.mehr)), n = Math.min(satt, Math.floor(u * s.gaeste));
+        x.clearRect(0, 0, W, H); K.set('z1', `${n} von ${s.gaeste}`, u >= 1 && satt < s.gaeste ? 'loss' : '');
+        for (let i = 0; i < Math.min(12, e.k); i++) kiste(x, 20 + i * 60, H - 60, 48);
+      } }),
+  };
+  K.starte({
+    schluessel: 'beispiel-limostand', guthaben: 500, logik: P, auswahl: P.STAENDE, ablauf: [0, 1, kisten],
+    texte: { marke: 'Limo<i>stand</i>', kapitel: 'Der erste Tag', teil: s => s.stand.name,
+      start: { ueber: 'Beispiel', titel: 'Wo baust du auf?', text: 'Such dir einen Platz aus.' }, tipp: { von: 'Von nebenan', knopf: 'Nebenan nachfragen' }, kauf: { wer: 'Beraterin' } },
+    leute: { wirtin: ['#e8b88f', '#5a3a22', '#4f7f8f', 'dutt'], fahrer: ['#8a5a3c', '#1b1310', '#c4563f', 'kappe'] },
+    bild: (x, W, H, m) => kiste(x, W / 2 - 40, H / 2 - 28, 80), kulisse: (c, W, H) => c.clearRect(0, 0, W, H),
+    meldung: (was, s) => was === 'kisten' ? ['fahrer', `Es wird ${s.wetter === 'heiss' ? 'heiß' : 'kühl'}. Rechne heute mit ${s.mehr === 1 ? 'einem Glas' : s.mehr + ' Gläsern'} je Gast.`] : null,
+    links: s => `<div class="panel"><h2>${s.stand.name}</h2><div class="dl"><span>Gäste</span><b>${s.gaeste}</b><span>Gläser je Kiste</span><b>${s.inhalt}</b><span>Gläser je Gast</span><b>${K.ab('kisten') && K.S.gelesen.includes('kisten') ? `<span class="small dim">vorher ${s.je}</span> ${s.mehr}` : s.je}</b></div></div>
+      <div class="panel">${K.notizblock(K.S.notiz.map(q => ({ t: q.merke, wichtig: q.wert === Kern.GROSS })))}</div>`,
+    rechts: () => `<div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 12*7-30')}</div>`, male() {},
+    bilanz: s => ({ titel: `Geschafft: ${s.stand.name}`, name: s.stand.name, knopf: 'Anderen Platz wählen', saetze: ['An einem anderen Platz sieht es anders aus.'] }),
+  });
+})();
+</script>
+</body>
+</html>
+```
+
+## Was `logik.js` liefert
+
+| Name | Bedeutung |
+|---|---|
+| `LEUTE` | `{ kennung: 'Rolle' }`, alle, die sprechen |
+| `FAELLE` | Merkmale mit ihren Werten. `partie` gibt sie im Szenario unter demselben Namen zurück, daraus merkt sich der Baustein den letzten Fall. |
+| `partie(key, seed, wunsch, letzte)` | Szenario `s`. Dieselbe Startzahl ergibt dieselbe Partie. Den Fall zieht `Kern.fall`. |
+| `fragen(s)` | Liste der Fragen in Spielreihenfolge |
+| `rueckmeldung(f, v)` | Text zur falschen Antwort, meist ein Aufruf von `Kern.rueckmeldung` mit `nah`, `knapp`, `schreibe` |
+
+**Frage:** `id`, `wer`, `frage`, `soll` (Zahl oder Liste), `wert` (`KLEIN` oder `GROSS`), `einheit`, `tol` (erlaubte Abweichung), `bekannt` (Liste aus `{ wert, name }` für „250 ist hier …“), `tipp`, `weg`, `merke` (Zeile für Notizblock und Bilanz). Bei Bedarf `felder` (Beschriftungen bei mehreren Zahlen), `feld` (andere Einheit am Eingabefeld), `hinweis` (Zeile unter dem Feld), `betrag` (Vorzeichen egal). Weitere eigene Merkmale sind erlaubt.
+
+## Was `Kapitel.starte` bekommt
+
+| Angabe | Bedeutung |
+|---|---|
+| `schluessel`, `guthaben` | Schlüssel im `localStorage` und Startpunkte, je Kapitel eigene. Gespeichert werden der letzte Fall und das beste Ergebnis je Auswahl. |
+| `logik`, `auswahl` | Objekt aus `logik.js`; drei Karten der Startseite mit `key`, `name`, `unter`, `text` |
+| `ablauf` | Nummern der Fragen und Entscheidungen, etwa `[0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag]` |
+| `texte`, `leute` | wie im Beispiel. Avatar: Haut, Haar, Kleidung, Merkmal, auf Wunsch `'lang'`. Merkmale: `brille`, `kappe`, `locken`, `bart`, `kette`, `krawatte`, `dutt`, `kragen`, `helm`, `funk` |
+| `bild(x, W, H, m)`, `kulisse(c, W, H, t)` | zeichnen Auswahlkarte und Hintergrund (`t` in Sekunden) |
+| `links(s)`, `rechts(s)`, `male()` | HTML der Seitenspalten; `male` zeichnet danach die Bilder darin |
+| `meldung(was, s)` | `[wer, text]`, wenn sich vor dieser Frage (Nummer) oder Entscheidung (`id`) die Lage ändert, sonst `null` |
+| `bilanz(s)` | `titel`, `name`, `knopf`, `saetze`, auf Wunsch `bild(x, W, H)` |
+| nur bei Bedarf | `neu(s)`: eigener Stand, landet in `Kapitel.S`, läuft vor `fragen`. `rechner()`: eigene Rechner nach jeder Eingabe. `pruefeAntwort(q, v)`: Hinweis, der nicht als Fehlversuch zählt, sonst `''`. `wertText(q)`: Schreibweise der Lösung. `aktionen`: Knöpfe mit eigenem `data-act`. |
+
+**Entscheidung:**
+
+- `id`, `beste(s)`, `schlecht(s)` (die letzten beiden nur zum Prüfen und Springen)
+- `stelle(s)`: `rede`, `auftrag`, `ziel`, `einheit`, `knopf`, bei Bedarf `felder` und `leer` (Hinweis bei leerem Feld)
+- `pruefe(s, v)`: Hinweis bei unzulässiger Eingabe, sonst `''`; `v` ist immer eine Liste
+- `werte(s, v)`: Ergebnis mit `stufe` (`gut`, `brauchbar`, `daneben`), geht als `e` an die nächsten beiden
+- `text(s, e)`: Zeile für die Bilanz
+- `lauf(s, e)`: `zaehler` (Überschriften, Werte setzt `K.set('z1', …)`), `warten`, `hoehe`, `dauer` in Sekunden, `titel`, `bericht`, `male(u, x, W, H)` mit `u` von 0 bis 1
+
+**Bericht:** `kopf`, `wahl` (deine Entscheidung), `satz` (Szenario), `titel`, `spalten`, `zeilen`, `rechnung`. Der letzte Eintrag jeder Zeile ist ihre Klasse: `deine`, `sgut`, `sschlecht` oder `''`.
+
+**Helfer für die Oberfläche:** `Kapitel.S` ist der Stand der Partie (`s`, `F` Fragen, `notiz` gelöste Fragen, `gelesen`, `maus`). Dazu `ab(was)` (Schritt erreicht?), `geloest(i)`, `frageJetzt()`, `notizblock`, `taschenrechner(platz, { zeile, x })`, `rechenfeld(n, attr)` und `feld(n)` für eigene Rechnerfelder, `fit(canvas)`, `set(id, text, klasse)`, `farben()`, `anteil(u, a, b)`, `wirr(i)`. Diagramme zum Ablesen heißen `id="bild"`, `S.maus` ist dann die Stelle des Zeigers.
+
+## Farben
+
+Das Kapitel setzt in `:root` alle Variablen aus dem Beispiel. `--akzent` trägt Knöpfe, Punkte und Hervorhebungen, `--gain` und `--loss` stehen nur für gut und schlecht, `--blase…` färbt die Sprechblase, `--kopf` den Avatarhintergrund.
+
+## Prüfen
+
+- **Logik:** `pruefe_logik.js` im Kapitel lädt mit `lade(import.meta.url)` aus `pruefe.js` den Kern und die eigene Logik, Vorlage in den Prototypen. Aufruf: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json`. Die Sollwerte danach in Python gegenrechnen.
+- **Oberfläche:** `python kapitel-baustein/pruefe_bild.py [ordner …]` (aus `docs/prototypen/`) spielt jeden Fall mindestens zweimal, einmal alles richtig, einmal alles falsch und gekauft. Gemeldet werden Bildschirme über 768 Pixel Höhe, seitlicher Überlauf, Skript- und Formelfehler und eine zweite Sprechblase. Ohne Ordner laufen alle Kapitel, zusammen etwa eine halbe Minute.
+- **Aufnahmen:** `python kapitel-baustein/pruefe_bild.py --bilder ziel ordner`
+- **Einzelne Stelle:** `index.html?seed=7&wahl=<key>&<merkmal>=<wert>#schritt=5`. Merkmale sind die Namen aus `FAELLE`. Schritte zählen ab 0, eine Entscheidung und ihr Lauf sind je einer. `&fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht, `&gelesen` überspringt die Meldung.
+
+## Noch nicht enthalten
+
+Anbindung an `planspiele/kasse.js` und Schlösser, bessere Avatare und Kulissen. Die Planspiele unter `planspiele/` nutzen den Baustein noch nicht.

@@ -1,21 +1,21 @@
 {
     "fragen": [
         {
-            "frage": "Der Graph von \\(p_N\\) verläuft gekrümmt und trifft die x-Achse bei \\(x=24\\). Welche Kennzahl beträgt \\(24\\) ME?",
+            "frage": "Der Graph von \\(p_N\\) verläuft gekrümmt und trifft die \\(x\\)-Achse bei \\(x=24\\). Welche Kennzahl beträgt \\(24\\) ME?",
             "antworten": [
                 "Sättigungsmenge",
                 "Höchstpreis",
                 "Mindestangebotspreis",
-                "Gleichgewichtspreis"
+                "Gleichgewichtsmenge"
             ],
             "fehler": [
-                "y-Achsenabschnitt von \\(p_N\\) statt Nullstelle gewählt",
+                "\\(y\\)-Achsenabschnitt von \\(p_N\\) statt Nullstelle gewählt",
                 "Kennzahl der Angebotsfunktion statt Nullstelle von \\(p_N\\) gewählt",
-                "Preis am Schnittpunkt statt x-Koordinate der Nullstelle gewählt"
+                "\\(x\\)-Koordinate des Schnittpunkts statt Nullstelle von \\(p_N\\) gewählt"
             ]
         },
         {
-            "frage": "Der fallende Graph von \\(p_N\\) trifft die y-Achse bei \\(p=20\\). Welche Kennzahl beträgt \\(20\\) GE/ME?",
+            "frage": "Der fallende Graph von \\(p_N\\) trifft die \\(y\\)-Achse bei \\(p=20\\). Welche Kennzahl beträgt \\(20\\) GE/ME?",
             "antworten": [
                 "Höchstpreis",
                 "Sättigungsmenge",
@@ -23,13 +23,13 @@
                 "Gleichgewichtsmenge"
             ],
             "fehler": [
-                "Nullstelle von \\(p_N\\) statt y-Achsenabschnitt gewählt",
-                "y-Achsenabschnitt der Angebotsfunktion statt der Nachfragefunktion gewählt",
-                "x-Koordinate des Gleichgewichtspunkts statt y-Achsenabschnitt gewählt"
+                "Nullstelle von \\(p_N\\) statt \\(y\\)-Achsenabschnitt gewählt",
+                "\\(y\\)-Achsenabschnitt der Angebotsfunktion statt der Nachfragefunktion gewählt",
+                "\\(x\\)-Koordinate des Marktgleichgewichts statt \\(y\\)-Achsenabschnitt gewählt"
             ]
         },
         {
-            "frage": "Der gekrümmte Graph von \\(p_A\\) beginnt an der y-Achse bei \\(p=6\\) und steigt danach. Welche Kennzahl beträgt \\(6\\) GE/ME?",
+            "frage": "Der gekrümmte Graph von \\(p_A\\) beginnt an der \\(y\\)-Achse bei \\(p=6\\) und steigt danach. Welche Kennzahl beträgt \\(6\\) GE/ME?",
             "antworten": [
                 "Mindestangebotspreis",
                 "Höchstpreis",
@@ -37,9 +37,9 @@
                 "Gleichgewichtspreis"
             ],
             "fehler": [
-                "y-Achsenabschnitt von \\(p_N\\) statt von \\(p_A\\) gewählt",
-                "Nullstelle von \\(p_N\\) statt y-Achsenabschnitt von \\(p_A\\) gewählt",
-                "Preis am Schnittpunkt statt y-Achsenabschnitt von \\(p_A\\) gewählt"
+                "\\(y\\)-Achsenabschnitt von \\(p_N\\) statt von \\(p_A\\) gewählt",
+                "Nullstelle von \\(p_N\\) statt \\(y\\)-Achsenabschnitt von \\(p_A\\) gewählt",
+                "Preis am Schnittpunkt statt \\(y\\)-Achsenabschnitt von \\(p_A\\) gewählt"
             ]
         },
         {
@@ -51,8 +51,8 @@
                 "\\(15\\) GE/ME"
             ],
             "fehler": [
-                "y-Koordinate des Schnittpunkts als Menge verwendet",
-                "x-Koordinate mit der Preiseinheit angegeben",
+                "\\(y\\)-Koordinate des Schnittpunkts als Menge verwendet",
+                "\\(x\\)-Koordinate mit der Preiseinheit angegeben",
                 "Gleichgewichtspreis statt Gleichgewichtsmenge angegeben"
             ]
         },
@@ -65,37 +65,37 @@
                 "\\(8\\) ME"
             ],
             "fehler": [
-                "x-Koordinate des Schnittpunkts als Preis verwendet",
-                "y-Koordinate mit der Mengeneinheit angegeben",
+                "\\(x\\)-Koordinate des Schnittpunkts als Preis verwendet",
+                "\\(y\\)-Koordinate mit der Mengeneinheit angegeben",
                 "Gleichgewichtsmenge statt Gleichgewichtspreis angegeben"
             ]
         },
         {
-            "frage": "Welche vollständig beschriebene Stelle zeigt die Sättigungsmenge?",
+            "frage": "Welche Stelle im Diagramm zeigt die Sättigungsmenge?",
             "antworten": [
                 "Die Nullstelle des Nachfragegraphen \\(p_N\\)",
-                "Der y-Achsenabschnitt des Nachfragegraphen \\(p_N\\)",
-                "Der y-Achsenabschnitt des Angebotsgraphen \\(p_A\\)",
+                "Der \\(y\\)-Achsenabschnitt des Nachfragegraphen \\(p_N\\)",
+                "Der \\(y\\)-Achsenabschnitt des Angebotsgraphen \\(p_A\\)",
                 "Der Schnittpunkt der Graphen von \\(p_N\\) und \\(p_A\\)"
             ],
             "fehler": [
                 "Höchstpreis statt Sättigungsmenge gewählt",
                 "Mindestangebotspreis statt Sättigungsmenge gewählt",
-                "Gleichgewichtspunkt statt Sättigungsmenge gewählt"
+                "Marktgleichgewicht statt Sättigungsmenge gewählt"
             ]
         },
         {
-            "frage": "Welche vollständig beschriebene Stelle zeigt den Höchstpreis?",
+            "frage": "Welche Stelle im Diagramm zeigt den Höchstpreis?",
             "antworten": [
-                "Der y-Achsenabschnitt des Nachfragegraphen \\(p_N\\)",
+                "Der \\(y\\)-Achsenabschnitt des Nachfragegraphen \\(p_N\\)",
                 "Die Nullstelle des Nachfragegraphen \\(p_N\\)",
-                "Der y-Achsenabschnitt des Angebotsgraphen \\(p_A\\)",
+                "Der \\(y\\)-Achsenabschnitt des Angebotsgraphen \\(p_A\\)",
                 "Der Schnittpunkt der Graphen von \\(p_N\\) und \\(p_A\\)"
             ],
             "fehler": [
                 "Sättigungsmenge statt Höchstpreis gewählt",
                 "Mindestangebotspreis statt Höchstpreis gewählt",
-                "Gleichgewichtspunkt statt Höchstpreis gewählt"
+                "Marktgleichgewicht statt Höchstpreis gewählt"
             ]
         },
         {
@@ -107,9 +107,9 @@
                 "die Fläche zwischen \\(p_N\\) und \\(p_A\\)"
             ],
             "fehler": [
-                "Umsatz mit der Zahlungsbereitschaft verwechselt",
-                "Umsatz mit der Angebotsbereitschaft verwechselt",
-                "Umsatz mit der Summe der Renten verwechselt"
+                "Fläche unter dem Graphen von \\(p_N\\) statt des Rechtecks gewählt",
+                "Fläche unter dem Graphen von \\(p_A\\) statt des Rechtecks gewählt",
+                "Fläche zwischen den Graphen statt des Rechtecks gewählt"
             ]
         },
         {

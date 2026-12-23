@@ -1,0 +1,212 @@
+'use strict';
+/* Gemeinsame Oberfläche der Planspiel-Kapitel. Aufruf Kapitel.starte({ … }), alle Angaben stehen in README.md. Braucht kern.js und kapitel.css.
+   Kapitel.S ist der Stand der laufenden Partie, auf der Startseite null. */
+window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };
+const Kapitel = (() => {
+  const { NB, zahl, STUFEN, GROSS, liste } = Kern, Q = new URLSearchParams(location.search), RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches, FAST = Q.has('fast') || RUHIG;
+  document.head.append(Object.assign(document.createElement('script'), { src: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', async: true }));
+  document.body.insertAdjacentHTML('afterbegin', '<div class="narrow">Das Spiel ist für einen breiten Bildschirm gebaut (Laptop, Tablet quer).</div><canvas id="kulisse" aria-hidden="true"></canvas><div id="app"></div>');
+  const el = id => document.getElementById(id), app = el('app'), esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let k = null, S = null, ABLAUF = [], raf = 0, letzter = '';
+
+  /* ================= Speicher: je Kapitel ein Schlüssel, darin bestes Ergebnis je Auswahl und letzter Fall ================= */
+  const lies = () => { try { return JSON.parse(localStorage.getItem(k.schluessel)) || {}; } catch (e) { return {}; } }, merke = d => { try { localStorage.setItem(k.schluessel, JSON.stringify(d)); } catch (e) { /* ohne Speicher gilt der Stand bis zum Neuladen */ } };
+
+  /* ================= Helfer, auch für das Kapitel ================= */
+  const farben = () => { const c = getComputedStyle(document.documentElement); return Object.fromEntries(['gain', 'loss', 'akzent', 'dim', 'text'].map(n => [n, c.getPropertyValue('--' + n).trim()])); };
+  const wirr = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   /* feste Zufallszahl zu i, für Sterne und Fenster */
+  const anteil = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));   /* wie weit u zwischen a und b ist, 0 bis 1 */
+  const set = (id, t, cl) => { const e = el(id); e.textContent = t; e.className = cl || ''; };
+  function fit(c) { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; }
+  const pkt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + zahl(Math.abs(v), 0);
+  const satz = e => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([e]).catch(() => {}); };
+  /* MathJax bricht Formeln im Fließtext nicht um. Lange werden deshalb vor = und ≈ geteilt, sehr lange auch vor +; Klammern bleiben zusammen. Ein Satzzeichen bleibt an der Formel. */
+  const umbrechbar = html => html.replace(/\$([^$]+)\$([.,;:]?)/g, (_, f, zeichen) => {
+    const T = ['']; let tiefe = 0;
+    if (f.length < 24) T[0] = f; else for (const s of f.match(/\\(?:[a-zA-Z]+|.)|./g)) {
+      if (/^([({]|\\begin)$/.test(s)) tiefe++; if (/^([)}]|\\end)$/.test(s)) tiefe--; const lang = T[T.length - 1].length;
+      if (!tiefe && lang && /^(=|\\approx)$/.test(s)) T.push(s); else if (!tiefe && lang > 45 && s === '+') T.push('{}+'); else T[T.length - 1] += s;
+    }
+    const ende = T.pop(); return T.map(x => `$${x}$ `).join('') + (zeichen ? `<span style="white-space:nowrap">$${ende}$${zeichen}</span>` : `$${ende}$`); });
+  /* was: Nummer der Frage oder Kennung der Entscheidung */
+  const akt = () => ABLAUF[S.nr], ab = was => S.nr >= ABLAUF.findIndex(a => a.was === was), geloest = i => S.log.some(l => l.was === S.F[i]);
+  const frageJetzt = () => akt().typ === 'frage' ? S.F[akt().was] : null;
+
+  /* ================= Leute: gleiche Büste, je Rolle [Haut, Haar, Kleidung, Merkmal, 'lang' für lange Haare] ================= */
+  function kopf(wer) {
+    const [haut, haar, kleid, m, lang] = k.leute[wer], o = '#1a1712', bart = m === 'bart', akz = 'style="fill:var(--akzent)"';
+    const kr = '<path d="M50 74l-10-6v10zM50 74l10-6v10z" fill="#f6f0e8"/><path d="M50 75l-4 6 4 17 4-17z" fill="#c4563f"/>', dutt = `<circle cx="50" cy="16" r="9" fill="${haar}"/>`;
+    const extra = { brille: `<g fill="none" stroke="${o}" stroke-width="2"><circle cx="41" cy="45" r="6.5"/><circle cx="59" cy="45" r="6.5"/><path d="M47.5 45h5"/></g>`, kappe: '<path d="M28 37c0-24 44-24 44 0z" fill="#d9482f"/><path d="M50 34h32c2 0 2 5-2 5H50z" fill="#b8371f"/>',
+      locken: `<g fill="${haar}">${[[31, 34], [36, 25], [46, 20], [57, 21], [66, 27], [70, 36], [28, 45], [72, 47]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8"/>`).join('')}</g>`, bart: `<path d="M32 50c2 24 34 24 36 0-6 8-30 8-36 0z" fill="${haar}"/>`,
+      kette: '<path d="M38 74q12 13 24 0" fill="none" stroke="#f3e3c0" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>', krawatte: kr, dutt, kragen: dutt + '<path d="M38 78l12 10 12-10" fill="none" stroke="#ffb454" stroke-width="3"/>',
+      helm: `<path d="M26 37c0-28 48-28 48 0z" ${akz}/><path d="M22 36h56v5H22z" ${akz}/><path d="M22 36h56v5H22z" fill="rgba(0,0,0,.18)"/>`,
+      funk: '<path d="M29 46c-2-32 44-32 42 0" fill="none" stroke="#dbe6f2" stroke-width="4"/><rect x="25" y="42" width="8" height="14" rx="4" fill="#dbe6f2"/><rect x="67" y="42" width="8" height="14" rx="4" fill="#dbe6f2"/><path d="M29 55q4 13 15 9" fill="none" stroke="#dbe6f2" stroke-width="2.5"/>' }[m];
+    const frisur = ['kappe', 'helm', 'locken'].includes(m) ? '' : `<path d="M30 46c-4-34 44-34 40 0-2-10-8-15-14-16-9 3-20 3-24 6-1 3-1 6-2 10z" fill="${haar}"/>`, mehr = lang ? `<path d="M29 42c-6 30 2 32 4 32h34c2 0 10-2 4-32z" fill="${haar}"/>` : '';
+    return `<svg viewBox="0 0 100 100" role="img" aria-label="${k.logik.LEUTE[wer]}"><defs><clipPath id="kr-${wer}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" style="fill:var(--kopf)"/><g clip-path="url(#kr-${wer})">${mehr}<path d="M14 104c0-24 16-32 36-32s36 8 36 32z" fill="${kleid}"/><path d="M43 60h14v14q-7 7-14 0z" fill="${haut}"/><ellipse cx="50" cy="46" rx="19" ry="22" fill="${haut}"/>${frisur}<g fill="${o}"><circle cx="42" cy="46" r="2"/><circle cx="58" cy="46" r="2"/></g>${bart ? extra : ''}<path d="M44 57q6 4 12 0" fill="none" stroke="${o}" stroke-width="2" stroke-linecap="round"/>${bart ? '' : extra}</g></svg>`;
+  }
+  const rede = (wer, text) => `<div class="person frisch">${kopf(wer)}<div class="rede"><b class="wer">${k.logik.LEUTE[wer]}</b>${text}</div></div>`;
+
+  /* ================= Kulisse ================= */
+  const kul = el('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0;
+  const maleKulisse = ms => k.kulisse(kx, KW, KH, ms / 1000);
+  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; kx.setTransform(r, 0, 0, r, 0, 0); maleKulisse(performance.now()); if (S && S.zeichne) S.zeichne(); }
+
+  /* ================= Gerüst ================= */
+  const summe = () => S.log.reduce((a, l) => a + l.punkte, 0), stand = () => k.guthaben + summe();
+  function render() {
+    cancelAnimationFrame(raf); raf = 0; const key = S ? S.nr + '' : 'home'; app.classList.toggle('neu', key !== letzter); if (key !== letzter) scrollTo(0, 0); letzter = key;
+    if (S) S.maus = S.zeichne = null;
+    ({ home, frage, entscheidung, lauf, bilanz })[S ? akt().typ : 'home'](); satz(app);
+  }
+  function topbar() {
+    const { typ } = akt(), t = k.texte, punkte = ABLAUF.map((a, i) => { if (a.typ !== 'frage' && a.typ !== 'entscheidung') return ''; const l = S.log.find(v => v.nr === i); return `<i class="${a.typ === 'frage' ? '' : 'e'} ${l ? l.wie : ''} ${i === S.nr || (typ === 'lauf' && i === S.nr - 1) ? 'jetzt' : ''}"></i>`; }).join('');
+    return `<div class="top"><span class="brand">${t.marke}</span><span class="schritte" title="Fragen und Entscheidungen">${punkte}</span><span class="dim small">${t.kapitel} · ${typ === 'bilanz' ? 'Bilanz' : t.teil(S.s)}</span><span class="sp"></span><span class="punkte ${stand() < 0 ? 'minus' : ''}">Punkte <b>${zahl(stand(), 0)}</b></span><button class="quit" data-act="ende" title="Beenden" aria-label="Beenden">✕</button></div>`;
+  }
+  function buche(eintrag) {
+    S.log.push({ nr: S.nr, ...eintrag });
+    if (!RUHIG && eintrag.punkte && !S.still) { const d = document.createElement('div'); d.className = 'plus ' + (eintrag.punkte > 0 ? 'gain' : 'loss'); d.textContent = pkt(eintrag.punkte); document.body.append(d); setTimeout(() => d.remove(), 1300); }
+  }
+  function buero(mitte) { app.innerHTML = topbar() + `<div class="buero"><div class="stack">${k.links(S.s)}</div><div class="panel mitte">${mitte}</div><div class="stack">${k.rechts(S.s)}</div></div>`; S.zeichne = k.male; k.male(); rechner(); }
+  /* Liste aus { t, wichtig }, die jüngste Zeile oben */
+  const notizblock = L => `<h3>Dein Notizblock</h3>${L.length ? `<ul class="notiz">${L.slice().reverse().map(n => `<li class="${n.wichtig ? 'wichtig' : ''}">${n.t}</li>`).join('')}</ul>` : '<p class="small dim" style="margin-top:6px">Hier sammelt sich, was du herausfindest.</p>'}`;
+
+  /* ================= Rechner: Felder mit id r-…, ihr Text bleibt in S.r ================= */
+  const feld = n => S.r[n] || '', rechenfeld = (n, attr) => `<input type="text" id="r-${n}" value="${esc(feld(n))}" autocomplete="off" ${attr}>`;
+  const kurz = v => { const t = zahl(v, Math.abs(v) >= 1000 ? 2 : 4); return t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; };
+  /* o.zeile: Ergebnis neben statt unter dem Feld; o.x: Feld für x, sobald die Rechnung ein x enthält */
+  const taschenrechner = (platz, o = {}) => { const f = b => rechenfeld('t', `aria-label="Rechnung" placeholder="${platz}" style="width:${b}"`), aus = '<div class="aus" id="aus-t"></div>';
+    return o.zeile ? `<div class="row" style="flex-wrap:nowrap;margin-top:6px">${f('58%')}${aus}</div>` : `<div style="margin-top:8px">${f('100%')}</div>${o.x ? `<div style="min-height:72px"><label class="row small" id="r-fuer" style="gap:8px;margin-top:6px">für x = ${rechenfeld('x', 'style="width:96px"')}</label>${aus}</div>` : aus}`; };
+  function rechner() {
+    const a = el('aus-t'), fx = el('r-fuer'), t = feld('t'), mitX = /x/i.test(t); if (!a) return; if (fx) fx.style.display = mitX ? '' : 'none';
+    const x = fx ? Kern.parse(feld('x')) : null, v = Kern.rechne(t, x); a.textContent = !t.trim() ? '' : v != null ? '= ' + kurz(v) : fx && mitX && x == null ? 'Welchen Wert hat x?' : 'unvollständig';
+    if (k.rechner) k.rechner();
+  }
+
+  /* ================= Startseite ================= */
+  function home() {
+    const b = lies().best || {}, alle = Object.values(b), t = k.texte;
+    app.innerHTML = `<div class="hero"><div class="sub">${t.start.ueber}</div><h1>${t.start.titel}</h1><p>${t.start.text}</p></div>
+      <div class="modelle">${k.auswahl.map(m => `<button class="modell" data-act="start" data-k="${m.key}"><canvas data-bild="${m.key}"></canvas><h2>${m.name}</h2><p class="hell">${m.unter}</p><p style="margin-top:6px">${m.text}</p>${b[m.key] != null ? `<span class="best">Bestes Ergebnis: ${pkt(b[m.key])} Punkte</span>` : ''}</button>`).join('')}</div>
+      <p class="dim" style="margin-top:18px">${alle.length ? `Dein Stand: <b class="hell">${zahl(k.guthaben + Math.max(...alle), 0)} Punkte</b>. Es zählt immer dein bestes Ergebnis. ` : `Du startest mit ${zahl(k.guthaben)} Punkten. `}Rechner sind eingebaut, ein Zettel hilft. Jede Partie bringt neue Zahlen.</p>`;
+    app.querySelectorAll('[data-bild]').forEach(c => k.bild(fit(c), c.clientWidth, c.clientHeight, k.auswahl.find(m => m.key === c.dataset.bild)));
+  }
+  function start(key, seed, wunsch = {}) {
+    const d = lies(), s = k.logik.partie(key, seed || Math.floor(Math.random() * 2e9) + 1, wunsch, d.letzte || ''), eigen = k.neu ? k.neu(s) : {};
+    merke({ ...d, letzte: Object.keys(k.logik.FAELLE).map(n => s[n]).join() });
+    S = { s, key, F: k.logik.fragen(s), nr: 0, log: [], ein: [], tipp: false, fehler: '', falsch: '', notiz: [], gelesen: [], e: {}, offen: null, r: {}, maus: null, zeichne: null, ...eigen };
+  }
+
+  /* ================= Fragen ================= */
+  const einheit = q => q.feld != null ? q.feld : q.einheit;
+  const wertText = q => k.wertText ? k.wertText(q) : q.felder ? Kern.und(q.soll.map((x, i) => `${zahl(x)} ${q.felder[i]}`)) : zahl(liste(q.soll)[0]) + (einheit(q) ? NB + einheit(q) : '');
+  const eingabe = (felder, eh) => !felder ? `<input type="text" class="gross" id="ein-0" aria-label="Deine Antwort" value="${esc(S.ein[0])}" autocomplete="off"><span class="hell">${eh}</span>`
+    : `<div class="felder">${felder.map((n, i) => `<div><label for="ein-${i}">${n}</label><span class="f"><input type="text" class="gross" id="ein-${i}" value="${esc(S.ein[i])}" autocomplete="off">${eh ? `<span class="hell">${eh}</span>` : ''}</span></div>`).join('')}</div>`;
+  /* Eine neue Lage kommt vor der Frage oder Entscheidung auf einem eigenen Bild: In der Mitte spricht immer nur eine Person. Danach steht sie links. */
+  function meldung() {
+    const { was } = akt(), m = !S.gelesen.includes(was) && k.meldung(was, S.s); if (!m) return false;
+    buero(`${rede(...m)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">Verstanden</button></div>`); el('weiter').focus({ preventScroll: true }); return true;
+  }
+  function frage() {
+    if (meldung()) return;
+    const q = frageJetzt(), { tipp: T, kauf: B } = k.texte, l = S.log.find(v => v.nr === S.nr), wert = S.tipp ? q.wert / 2 : q.wert;
+    const tipp = S.tipp && !(l && l.wie === 'kauf') ? `<div class="kasten"><b class="t">${T.von}</b>${q.tipp}</div>` : '', wtr = '<div class="row" style="margin-top:14px"><button class="btn" data-act="weiter" id="weiter">Weiter</button></div>';
+    let unten;
+    if (l) unten = l.wie === 'kauf' ? `<div class="kasten"><b class="t">Die ${B.wer} · ${pkt(l.punkte)} Punkte</b><p>${umbrechbar(q.weg)}</p><p style="margin-top:6px">Antwort: <b>${wertText(q)}</b></p></div>${wtr}`
+      : `<div class="kasten richtig"><b class="t">Stimmt · ${pkt(l.punkte)} Punkte</b><b>${wertText(q)}</b><details style="margin-top:4px"><summary>Rechenweg ansehen</summary>${umbrechbar(q.weg)}</details></div>${wtr}`;
+    else unten = `<div class="row"${q.felder ? ' style="align-items:end"' : ''}>${eingabe(q.felder, q.felder ? '' : einheit(q))}<button class="btn" data-act="antwort">Antworten</button><span class="gain small"${q.felder ? ' style="padding-bottom:10px"' : ''}>+${wert}</span></div>
+      ${q.hinweis ? `<p class="small dim" style="margin-top:4px">${q.hinweis}</p>` : ''}<p class="meldung" id="meldung" role="status"></p>
+      ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
+      <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">${B.wer} beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">${T.knopf}</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
+    buero(`${rede(q.wer, q.frage)}<div class="antwort ${q.felder || l ? 'breit' : ''}">${unten}</div>`);
+    el(l ? 'weiter' : 'ein-0').focus({ preventScroll: true });
+  }
+  /* n Felder lesen. Ein leeres Feld oder ein Hinweis von pruefe (Text oder '') zählt nicht als Versuch. */
+  function liesEingabe(n, pruefe, leer) {
+    const v = Array.from({ length: n }, (_, i) => Kern.parse(S.ein[i])), m = v.some(x => x == null) ? leer || (n > 1 ? 'Fülle alle Felder mit einer Zahl.' : 'Trage eine Zahl ein.') : pruefe ? pruefe(v) : '';
+    if (m) { el('meldung').textContent = m; return null; } return v;
+  }
+  function antworte() {
+    const q = frageJetzt(), v = liesEingabe(liste(q.soll).length, k.pruefeAntwort && (w => k.pruefeAntwort(q, w))); if (!v) return;
+    if (Kern.stimmt(q, v)) return loese(q, S.tipp ? 'tipp' : 'allein');
+    S.falsch = v.length > 1 ? 'Noch nicht richtig' : `${S.ein[0].trim()} stimmt nicht`; S.fehler = k.logik.rueckmeldung(q, v); S.tipp = true; if (v.length < 2) S.ein = []; render();
+  }
+  function bucheFrage(q, wie) { buche({ wie, punkte: Kern.punkteFrage(q.wert, wie), was: q, art: 'frage' }); S.notiz.push(q); }
+  function loese(q, wie) { bucheFrage(q, wie); render(); }
+  function naechster() { S.nr++; S.ein = []; S.tipp = false; S.fehler = ''; }
+
+  /* ================= Entscheidungen, Läufe, Bericht ================= */
+  function entscheidung() {
+    if (meldung()) return;
+    const o = akt().e.stelle(S.s);
+    buero(`${rede(...o.rede)}<div style="margin-top:20px"><p class="auftrag">${o.auftrag}</p><p style="margin:9px 0 14px 16px">${o.ziel}</p>
+      <div class="row" style="margin-left:16px${o.felder ? ';align-items:end' : ''}">${eingabe(o.felder, o.einheit)}<button class="btn" data-act="los">${o.knopf}</button></div><p class="meldung" id="meldung" role="status" style="margin-left:16px"></p>
+      <p class="small dim" style="margin-left:16px">Bis zu +${STUFEN.gut} Punkte, nie Abzug. Es gilt der erste Versuch.</p></div>`);
+    el('ein-0').focus({ preventScroll: true });
+  }
+  function los() { const { e } = akt(), o = e.stelle(S.s), v = liesEingabe(o.felder ? o.felder.length : 1, w => e.pruefe(S.s, w), o.leer); if (!v) return; entschieden(v); naechster(); render(); }
+  /* Die Punkte werden erst nach dem Lauf angezeigt (verbucht in zeigeBericht), damit er spannend bleibt */
+  function entschieden(v) { const { e } = akt(), w = S.e[e.id] = e.werte(S.s, liste(v)); S.offen = { nr: S.nr, art: e.id, wie: w.stufe, punkte: STUFEN[w.stufe], text: e.text(S.s, w) }; }
+  function lauf() {
+    const { e } = akt(), w = S.e[e.id], L = e.lauf(S.s, w); let u = FAST || S.log.some(l => l.art === e.id) ? 1 : 0, t0 = 0;
+    app.innerHTML = topbar() + `<div class="stack">${L.zaehler ? `<div class="zaehler">${L.zaehler.map((x, i) => `<div><span class="small dim">${x}</span><b id="z${i + 1}"></b></div>`).join('')}</div>` : ''}<div class="panel"><canvas id="lauf" style="height:${L.hoehe}px"></canvas></div><div class="panel" id="bericht"><p class="dim">${L.warten}</p></div></div>`;
+    const c = el('lauf'), zeichne = S.zeichne = () => L.male(u, fit(c), c.clientWidth, c.clientHeight), ende = () => { raf = 0; u = 1; zeichne(); zeigeBericht(L, w.stufe); };
+    if (u) return ende();
+    zeichne(); raf = requestAnimationFrame(function tick(now) { if (!t0) t0 = now; u = Math.min(1, (now - t0) / 1000 / L.dauer); if (u >= 1) return ende(); zeichne(); raf = requestAnimationFrame(tick); });
+  }
+  const WORT = { gut: 'Sehr gut', brauchbar: 'Brauchbar', daneben: 'Daneben' };
+  /* drei Spalten: Entscheidung, Szenario, Mathematik. Die Tabelle vergleicht die Möglichkeiten; der letzte Eintrag jeder Zeile ist ihre Klasse (deine, sgut, sschlecht oder eine eigene). */
+  function zeigeBericht(L, stufe) {
+    if (S.offen) { const o = S.offen; S.offen = null; buche(o); app.querySelector('.top').outerHTML = topbar(); }
+    const b = L.bericht, d = el('bericht');
+    d.innerHTML = `<div class="row"><span class="stempel ${stufe}">${WORT[stufe]} · ${pkt(STUFEN[stufe])}</span><h2>${b.kopf}</h2><span class="sp"></span><button class="btn" data-act="weiter" id="weiter">Weiter</button></div>
+      <div class="bericht"><div><h3>Deine Entscheidung</h3><p>${b.wahl}</p></div><div><h3>${L.titel}</h3><p>${b.satz}</p></div>
+      <div><h3>${b.titel}</h3><table>${b.spalten ? `<tr>${b.spalten.map(x => `<th>${x}</th>`).join('')}</tr>` : ''}${b.zeilen.map(z => `<tr class="${z[z.length - 1]}">${z.slice(0, -1).map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table><p>${umbrechbar(b.rechnung)}</p></div></div>`;
+    satz(d); el('weiter').focus({ preventScroll: true });
+  }
+
+  /* ================= Bilanz ================= */
+  function bilanz() {
+    const su = summe(), max = S.F.reduce((a, q) => a + q.wert, 0) + ABLAUF.filter(a => a.typ === 'entscheidung').length * STUFEN.gut, kauf = S.log.filter(l => l.wie === 'kauf').length, B = k.bilanz(S.s), wer = k.texte.kauf.wer;
+    if (!S.fertig) { S.fertig = true; const d = lies(), b = d.best || {}, alt = b[S.key], alle = Object.values(b); S.standVor = alle.length ? Math.max(...alle) : null; if (!S.still) merke({ ...d, best: { ...b, [S.key]: alt == null ? su : Math.max(alt, su) } }); }
+    const zaehlt = S.standVor == null ? su : Math.max(su, S.standVor), art = { allein: 'allein', tipp: 'mit Tipp', kauf: wer }, farbe = v => v > 0 ? 'gain' : v < 0 ? 'loss' : 'dim';
+    app.innerHTML = topbar() + `<div class="panel frisch" style="max-width:1020px;margin:0 auto"><div class="row"><div><h3>Kapitel geschafft</h3><h2 style="font-size:28px;margin-top:3px">${B.titel}</h2></div><span class="sp"></span>${B.bild ? '<canvas id="ding" style="width:130px;height:80px"></canvas>' : ''}</div>
+      <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:26px;margin-top:8px"><table>${S.log.map(l => `<tr>${l.art === 'frage' ? `<td>${k.logik.LEUTE[l.was.wer]}: ${l.was.merke}</td>` : `<td class="hell"><b>${l.text}</b></td>`}<td class="small dim" style="white-space:nowrap">${art[l.wie] || WORT[l.wie].toLowerCase()}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>`).join('')}<tr class="summe"><td>Kapitel</td><td></td><td class="n">${pkt(su)}</td></tr></table>
+      <div class="stack"><div><p class="dim">Von ${max} möglichen Punkten</p><p id="ergebnis" class="${su < 0 ? 'loss' : ''}" style="font:800 44px/1.1 Bahnschrift,system-ui${su < 0 ? '' : ';color:var(--akzent)'}">${pkt(su)}</p><p style="margin-top:4px">Dein Stand: <b class="hell">${zahl(k.guthaben + zaehlt, 0)}</b>${zaehlt > su ? ', denn es zählt dein bestes Ergebnis.' : '.'}</p></div>
+        ${kauf ? `<p>${kauf === 1 ? 'Eine Lösung kam' : `${kauf} Lösungen kamen`} von der ${wer}. Im nächsten Durchgang kannst du dir die Punkte zurückholen.</p>` : ''}${B.saetze.map(x => `<p>${x}</p>`).join('')}
+        <div class="row"><button class="btn" data-act="heim" id="weiter">${B.knopf}</button><button class="btn ghost" data-act="start" data-k="${S.key}">Noch einmal: ${B.name}</button></div></div></div></div>`;
+    if (B.bild) { const c = el('ding'); B.bild(fit(c), c.clientWidth, c.clientHeight); }
+  }
+
+  /* ================= Eingaben ================= */
+  const wunsch = () => Object.fromEntries(Object.keys(k.logik.FAELLE).map(n => [n, Q.get(n)]));
+  const AKTION = {
+    start: b => { start(b.dataset.k, +Q.get('seed') || 0, wunsch()); render(); }, heim: () => { S = null; render(); },
+    ende: () => { if (S.fertig || confirm('Kapitel abbrechen? Dieser Durchgang zählt dann nicht.')) { S = null; render(); } },
+    gelesen: () => { S.gelesen.push(akt().was); render(); }, antwort: antworte, tipp: () => { S.tipp = true; render(); }, kauf: () => loese(frageJetzt(), 'kauf'), los, weiter: () => { naechster(); render(); },
+  };
+  app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const f = AKTION[b.dataset.act] || k.aktionen[b.dataset.act]; f(b); });
+  app.addEventListener('input', e => { if (!S) return; const { id, value } = e.target; if (/^ein-/.test(id)) { S.ein[+id.slice(4)] = value; el('meldung').textContent = ''; } else if (/^r-/.test(id)) { S.r[id.slice(2)] = value; rechner(); } });
+  app.addEventListener('keydown', e => { if (e.key !== 'Enter' || !S || !/^ein-/.test(e.target.id)) return; e.preventDefault(); const leer = [...app.querySelectorAll('[id^=ein-]')].find(f => !f.value.trim()); if (leer && leer !== e.target) return leer.focus(); akt().typ === 'frage' ? antworte() : los(); });
+  /* Ablesen mit Maus oder Finger: S.maus ist die Stelle im Diagramm (#bild) oder im Lauf (#lauf), sonst null */
+  const zeige = e => { if (!S || !S.zeichne) return; const c = e.target, da = c.id === 'bild' || c.id === 'lauf'; if (!da && S.maus == null) return; S.maus = da && e.type !== 'pointerout' ? e.clientX - c.getBoundingClientRect().left : null; if (!raf) S.zeichne(); };
+  ['pointermove', 'pointerdown', 'pointerout'].forEach(t => app.addEventListener(t, zeige));
+
+  /* ================= Start ================= */
+  /* Zum Prüfen: ?seed=7&wahl=…&lage=… legt die Partie fest, #schritt=n springt hinein. Davor wird richtig geantwortet, mit &falsch gekauft und schlecht entschieden.
+     &gelesen überspringt die Meldung vor dem Schritt, &fast lässt die Animation weg. */
+  function springe(ziel) {
+    const schlecht = Q.has('falsch'); start(Q.get('wahl') || k.auswahl[1].key, +Q.get('seed') || 7, wunsch()); S.still = true;
+    while (S.nr < Math.min(ziel, ABLAUF.length - 1)) { const a = akt(); if (a.typ === 'frage') bucheFrage(frageJetzt(), schlecht ? 'kauf' : a.was === 4 ? 'tipp' : 'allein'); else if (a.typ === 'entscheidung') entschieden(a.e[schlecht ? 'schlecht' : 'beste'](S.s)); else { buche(S.offen); S.offen = null; } naechster(); }
+    if (Q.has('gelesen')) S.gelesen.push(akt().was);
+  }
+  let bereit = false;
+  function starte(kapitel) {
+    k = { aktionen: {}, meldung: () => null, ...kapitel }; S = null; letzter = '';
+    ABLAUF = k.ablauf.flatMap(a => typeof a === 'number' ? [{ typ: 'frage', was: a }] : [{ typ: 'entscheidung', was: a.id, e: a }, { typ: 'lauf', e: a }]).concat({ typ: 'bilanz' });
+    const h = /schritt=(\d+)/.exec(location.hash); if (h) springe(+h[1]);
+    passe(); render(); if (bereit) return; bereit = true;
+    addEventListener('resize', passe); if (!RUHIG) requestAnimationFrame(function weiter(now) { if (now - kLetzt > 50) { kLetzt = now; maleKulisse(now); } requestAnimationFrame(weiter); });
+  }
+
+  return { starte, start, render, get S() { return S; }, get schritt() { return akt(); }, get kapitel() { return k; }, app, el, esc, farben, wirr, anteil, set, fit, ab, geloest, frageJetzt, notizblock, feld, rechenfeld, taschenrechner, kurz };
+})();

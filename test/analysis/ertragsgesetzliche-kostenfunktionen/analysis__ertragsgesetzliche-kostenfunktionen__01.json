@@ -1,17 +1,17 @@
 {
     "fragen": [
         {
-            "frage": "Welchen Grad hat eine ertragsgesetzliche Kostenfunktion?",
+            "frage": "Für eine Funktion \\(K\\) dritten Grades ergibt \\(K'(x)=0\\) die Lösungen \\(x_{1,2}=8\\pm\\sqrt{3}\\). Was folgt daraus?",
             "antworten": [
-                "Grad \\(3\\)",
-                "Grad \\(2\\)",
-                "Grad \\(1\\)",
-                "Grad \\(4\\)"
+                "\\(K\\) fällt in einem Bereich.",
+                "\\(K\\) wächst monoton.",
+                "\\(K\\) hat keine Extremstellen.",
+                "\\(K\\) hat zwei Wendestellen."
             ],
             "fehler": [
-                "Ertragsgesetzliche Kostenfunktion mit ihrer quadratischen Grenzkostenfunktion verwechselt",
-                "Ertragsgesetzliche Kostenfunktion mit einer linearen Funktion verwechselt",
-                "Grad der Kostenfunktion um eins zu hoch angesetzt"
+                "Positive Nullstellen von \\(K'\\) fälschlich als erfülltes Monotoniekriterium gedeutet",
+                "Positiven Term unter der Wurzel wie einen negativen gedeutet",
+                "Nullstellen von \\(K'\\) mit Wendestellen verwechselt"
             ]
         },
         {
@@ -29,16 +29,16 @@
             ]
         },
         {
-            "frage": "Welche Bedingung an \\(K'\\) sichert einen monoton wachsenden Kostenverlauf?",
+            "frage": "Welche Bedingung muss für alle \\(x\\) gelten, damit \\(K\\) monoton wachsend ist?",
             "antworten": [
                 "\\(K'(x)\\geq 0\\)",
                 "\\(K'(x)\\leq 0\\)",
-                "\\(K'(x)=0\\) für alle \\(x\\)",
+                "\\(K''(x)\\geq 0\\)",
                 "\\(K(x)\\geq 0\\)"
             ],
             "fehler": [
                 "Vorzeichenbedingung für Wachstum umgekehrt",
-                "Monotones Wachstum fälschlich mit konstanten Kosten gleichgesetzt",
+                "Zunehmende Steigung mit positiver Steigung verwechselt",
                 "Positive Kostenwerte mit monotonem Wachstum verwechselt"
             ]
         },
@@ -53,7 +53,7 @@
             "fehler": [
                 "Vorzeichen der geforderten Wendestelle vertauscht",
                 "Positive Wendestelle fälschlich als Wendestelle im Ursprung gedeutet",
-                "Wendestelle mit positivem y-Achsenabschnitt verwechselt"
+                "Wendestelle mit positivem \\(y\\)-Achsenabschnitt verwechselt"
             ]
         },
         {
@@ -65,7 +65,7 @@
                 "\\(K\\) besitzt zu viele Wendestellen."
             ],
             "fehler": [
-                "Positiven y-Achsenabschnitt \\(K(0)=8\\) falsch bewertet",
+                "Positiven \\(y\\)-Achsenabschnitt \\(K(0)=8\\) falsch bewertet",
                 "Positiven Leitkoeffizienten \\(2\\) falsch bewertet",
                 "Fehlenden Grad drei fälschlich als mehrere Wendestellen gedeutet"
             ]
@@ -73,7 +73,7 @@
         {
             "frage": "An welchem Kriterium scheitert \\(K(x)=x^3-3x^2+5x-4\\) sofort?",
             "antworten": [
-                "positiver y-Achsenabschnitt",
+                "positiver \\(y\\)-Achsenabschnitt",
                 "ganzrationale Funktion dritten Grades",
                 "positiver Leitkoeffizient",
                 "Existenz einer ersten Ableitung"
@@ -88,12 +88,12 @@
             "frage": "Für eine Kostenfunktion gilt \\(K'(2)=-1\\). Welches Kriterium ist damit verletzt?",
             "antworten": [
                 "monoton wachsender Verlauf",
-                "positiver y-Achsenabschnitt",
+                "positiver \\(y\\)-Achsenabschnitt",
                 "Grad drei",
                 "positive Wendestelle"
             ],
             "fehler": [
-                "Ableitungswert mit dem y-Achsenabschnitt verwechselt",
+                "Ableitungswert mit dem \\(y\\)-Achsenabschnitt verwechselt",
                 "Negativen Ableitungswert fälschlich als Aussage über den Grad gedeutet",
                 "Negativen Ableitungswert fälschlich als Lage der Wendestelle gedeutet"
             ]
@@ -102,18 +102,18 @@
             "frage": "Eine Kostenfunktion hat die Wendestelle \\(x_w=-2\\). Welches Kriterium ist verletzt?",
             "antworten": [
                 "positive Wendestelle",
-                "positiver y-Achsenabschnitt",
+                "positiver \\(y\\)-Achsenabschnitt",
                 "monoton wachsender Verlauf",
                 "Grad drei"
             ],
             "fehler": [
-                "Lage der Wendestelle mit dem y-Achsenabschnitt verwechselt",
+                "Lage der Wendestelle mit dem \\(y\\)-Achsenabschnitt verwechselt",
                 "Negative Wendestelle ohne weitere Information als Monotonieverstoß gedeutet",
                 "Negative Wendestelle ohne weitere Information als falschen Grad gedeutet"
             ]
         },
         {
-            "frage": "Bei \\(K(x)=ax^3+bx^2+cx+d\\) entspricht welcher Koeffizient dem y-Achsenabschnitt?",
+            "frage": "Bei \\(K(x)=ax^3+bx^2+cx+d\\) entspricht welcher Koeffizient dem \\(y\\)-Achsenabschnitt?",
             "antworten": [
                 "\\(d\\)",
                 "\\(a\\)",
@@ -121,9 +121,9 @@
                 "\\(c\\)"
             ],
             "fehler": [
-                "Leitkoeffizienten mit dem y-Achsenabschnitt verwechselt",
-                "Koeffizienten des quadratischen Terms mit dem y-Achsenabschnitt verwechselt",
-                "Koeffizienten des linearen Terms mit dem y-Achsenabschnitt verwechselt"
+                "Leitkoeffizienten mit dem \\(y\\)-Achsenabschnitt verwechselt",
+                "Koeffizienten des quadratischen Terms mit dem \\(y\\)-Achsenabschnitt verwechselt",
+                "Koeffizienten des linearen Terms mit dem \\(y\\)-Achsenabschnitt verwechselt"
             ]
         },
         {

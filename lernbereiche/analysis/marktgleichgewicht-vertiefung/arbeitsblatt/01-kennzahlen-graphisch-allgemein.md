@@ -13,7 +13,7 @@ permalink: /lernbereiche/analysis/marktgleichgewicht-vertiefung/arbeitsblatt/01-
 ---
 
 <div class="ab-szenario" markdown="1">
-**Szenario.** Auf dem Markt für Fahrradhelme treffen viele Hersteller auf sehr viele Käuferinnen und Käufer. Die **Nachfragefunktion** $p_N$ gibt an, zu welchem Preis insgesamt $x$ Helme nachgefragt werden, die **Angebotsfunktion** $p_A$, zu welchem Preis insgesamt $x$ Helme angeboten werden. Preise sind in € pro Helm angegeben. Eine Marktstudie liefert
+**Szenario.** Auf dem Markt für Fahrradhelme treffen viele Hersteller auf sehr viele Käuferinnen und Käufer. Die **Nachfragefunktion** $p_N$ gibt an, zu welchem Preis insgesamt $x$ Helme nachgefragt werden, die **Angebotsfunktion** $p_A$, zu welchem Preis insgesamt $x$ Helme angeboten werden. Eine Marktstudie liefert (Preise in € pro Helm)
 
 $$
 p_N(x)=460e^{-0{,}0004x}-70\qquad\text{und}\qquad p_A(x)=0{,}03x+60.
@@ -60,7 +60,7 @@ Richtig oder falsch? Kreuze an.
 </section>
 
 <div class="ab-info" markdown="1">
-Die Kennzahlen eines Marktes sind immer dieselben besonderen Punkte, egal ob die Graphen gerade oder gekrümmt sind. Zum **Höchstpreis** $p_H$ oder darüber kauft niemand mehr. Mehr als die **Sättigungsmenge** $x_S$ wird selbst dann nicht nachgefragt, wenn das Produkt verschenkt würde. Erst über dem **Mindestangebotspreis** $p_M$ bieten die Produzenten überhaupt an. Im **Marktgleichgewicht** stimmen angebotene und nachgefragte Menge überein; seine Koordinaten sind die **Gleichgewichtsmenge** $x_G$ und der **Gleichgewichtspreis** $p_G$. Was die Konsumenten dort insgesamt bezahlen, ist der **Umsatz im Marktgleichgewicht** $U_G$, im Diagramm die Fläche des grauen Rechtecks.
+Auch bei gekrümmten Graphen sind die Kennzahlen besondere Punkte. Ab dem **Höchstpreis** $p_H$ kauft niemand mehr. Mehr als die **Sättigungsmenge** $x_S$ wird selbst dann nicht nachgefragt, wenn das Produkt verschenkt würde. Erst über dem **Mindestangebotspreis** $p_M$ bieten die Produzenten an. Im **Marktgleichgewicht** stimmen Angebot und Nachfrage überein, dort liegen die **Gleichgewichtsmenge** $x_G$ und der **Gleichgewichtspreis** $p_G$. Die Konsumenten bezahlen dort insgesamt den **Umsatz im Marktgleichgewicht** $U_G$.
 
 {% include graph.html
    funktionen='[
@@ -99,11 +99,10 @@ Die Kennzahlen eines Marktes sind immer dieselben besonderen Punkte, egal ob die
 <h3>Überblick</h3>
 
 - **Graphen zuordnen:** Entscheidend ist die Monotonie, nicht die Form. Der fallende Graph gehört zu $p_N$, der steigende zu $p_A$.
-- **An den Achsen ablesen:** Höchstpreis und Sättigungsmenge am Graphen von $p_N$, Mindestangebotspreis am Graphen von $p_A$.
-- **Schnittpunkt ablesen:** Das Marktgleichgewicht schreibt man $(x_G\mid p_G)$, erst die Menge, dann der Preis.
-- **Zwischenwerte schätzen:** Prüfe an jeder Achse, wie viel ein Kästchen bedeutet, und schätze Werte zwischen den Gitterlinien. Abgelesene Werte sind Näherungen („etwa“, $\approx$).
-- **Umsatz berechnen:** $U_G=x_G\cdot p_G$ mit den abgelesenen Werten.
-- **Diagramm beschriften:** waagerecht die Menge $x$ in Mengeneinheiten (ME), senkrecht der Preis $p$ in Geldeinheiten pro Mengeneinheit (GE/ME). Die Skalierung geht in gleichmäßigen Schritten und passt zu bekannten Kennzahlen.
+- **Schnittpunkt ablesen:** Man schreibt $(x_G\mid p_G)$, erst die Menge, dann der Preis.
+- **Zwischenwerte schätzen:** Was bedeutet ein Kästchen? Teile es in Gedanken in Hälften oder Fünftel. Abgelesene Werte sind Näherungen („etwa“, $\approx$).
+- **Umsatz berechnen:** $U_G=x_G\cdot p_G$
+- **Diagramm beschriften:** waagerecht die Menge $x$ in Mengeneinheiten (ME), senkrecht der Preis $p$ in Geldeinheiten pro Mengeneinheit (GE/ME). Skaliert wird in gleichmäßigen Schritten.
 </section>
 
 <div class="ab-beispiel" markdown="1">
@@ -114,7 +113,7 @@ Die Kennzahlen eines Marktes sind immer dieselben besonderen Punkte, egal ob die
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 2</h3>
 
-Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunktion $p_A$ eines Marktes. Vervollständige die Lösung.
+Das Diagramm zeigt die Graphen von $p_N$ und $p_A$ eines Marktes. Vervollständige die Lösung.
 
 {% include graph.html
    funktionen='[
@@ -132,11 +131,11 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
    ydtick=10
 %}
 
-- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $80$. Der Höchstpreis beträgt $80$ GE/ME.
-- **Sättigungsmenge:** Der Graph von $\luecke[15mm]$ schneidet die $x$-Achse bei $\luecke[15mm]$. Die Sättigungsmenge beträgt $\luecke[15mm]\text{ ME}$.
-- **Mindestangebotspreis:** Der Graph von $\luecke[15mm]$ schneidet die $\luecke[15mm]$-Achse bei $\luecke[15mm]$. Der Mindestangebotspreis beträgt $\luecke[15mm]\text{ GE/ME}$.
-- **Marktgleichgewicht:** Die Graphen schneiden sich im Punkt $(\luecke[15mm]\mid\luecke[15mm])$. Die Gleichgewichtsmenge beträgt $\luecke[15mm]\text{ ME}$, der Gleichgewichtspreis $\luecke[15mm]\text{ GE/ME}$.
-- **Umsatz im Marktgleichgewicht:** Schraffiere das zugehörige Rechteck im Diagramm und berechne den Umsatz: $U_G=\luecke[70mm]$
+- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $80$, also $p_H=80$ GE/ME.
+- **Sättigungsmenge:** Der Graph von $\luecke[15mm]$ schneidet die $x$-Achse, also $x_S=\luecke[15mm]\text{ ME}$.
+- **Mindestangebotspreis:** Der Graph von $\luecke[15mm]$ schneidet die $\luecke[15mm]$-Achse, also $p_M=\luecke[15mm]\text{ GE/ME}$.
+- **Marktgleichgewicht:** Die Graphen schneiden sich im Punkt $(\luecke[15mm]\mid\luecke[15mm])$. Also gilt $x_G=\luecke[15mm]\text{ ME}$ und $p_G=\luecke[15mm]\text{ GE/ME}$.
+- **Umsatz im Marktgleichgewicht:** Schraffiere das zugehörige Rechteck und berechne: $U_G=\luecke[50mm]$
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
 - Sättigungsmenge: Der Graph von $p_N$ schneidet die $x$-Achse bei 20. Die Sättigungsmenge beträgt 20 ME.
@@ -225,8 +224,8 @@ b) Der Graph von $p_N$ beginnt an der senkrechten Achse bei der fünften Gitterl
 <text x="24" y="9.4" text-anchor="end">120</text>
 <text x="164" y="97" text-anchor="end">Menge x in ME</text>
 <text x="29" y="4.5">Preis p in GE/ME</text>
-<text x="39" y="34">p<tspan font-size="2.8" dy="1">N</tspan></text><text x="141" y="52.85">p<tspan font-size="2.8" dy="1">A</tspan></text>
-<text x="75.0" y="55.0">Marktgleichgewicht (20 | 40)</text></g>
+<text x="43" y="34">p<tspan font-size="2.8" dy="1">N</tspan></text><text x="141" y="50.25">p<tspan font-size="2.8" dy="1">A</tspan></text>
+<text x="75.0" y="51.5">Marktgleichgewicht (20 | 40)</text></g>
 </svg>
 
 c) Marktgleichgewicht $(20\mid 40)$, also $x_G=20$ ME und $p_G=40$ GE/ME.
@@ -238,38 +237,17 @@ d) Der Mindestangebotspreis beträgt 20 GE/ME, der Umsatz $U_G=20\cdot 40=800$�
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 4</h3>
 
-<div data-ab-training="17" data-titel="Aufgabe 4">
-<div class="ab-training-loesung" data-aufgabe="17" markdown="1">
-a) Der Graph von $p_A$ schneidet die $y$-Achse bei etwa 8. Der Mindestangebotspreis beträgt etwa 8 GE/ME.
-
-b) Der Graph von $p_N$ schneidet die $y$-Achse bei etwa 42. Der Höchstpreis beträgt etwa 42 GE/ME.
-
-c) Der Graph von $p_N$ schneidet die $x$-Achse bei etwa 23. Die Sättigungsmenge beträgt etwa 23 ME.
-
-d) Die Graphen schneiden sich etwa im Punkt $(13\mid 28)$. Die Gleichgewichtsmenge beträgt etwa 13 ME.
-
-e) Die Graphen schneiden sich etwa im Punkt $(13\mid 28)$. Der Gleichgewichtspreis beträgt etwa 28 GE/ME.
-
-f) $U_G=x_G\cdot p_G\approx 13\cdot 28=364$. Der Umsatz beträgt etwa 364 GE.
-
-</div>
-</div>
-</section>
-
-<section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 5</h3>
-
-<div data-ab-training="16" data-titel="Aufgabe 5">
+<div data-ab-training="16" data-titel="Aufgabe 4">
 <div class="ab-training-loesung" data-aufgabe="16" markdown="1">
-a) Der Graph von $p_A$ schneidet die $y$-Achse bei etwa 8. Der Mindestangebotspreis beträgt etwa 8 GE/ME.
+a) Die Graphen schneiden sich etwa im Punkt $(22\mid 11)$. Der Gleichgewichtspreis beträgt etwa 11 GE/ME.
 
-b) Der Graph von $p_N$ schneidet die $y$-Achse bei etwa 33. Der Höchstpreis beträgt etwa 33 GE/ME.
+b) Der Graph von $p_A$ schneidet die $y$-Achse bei etwa 8. Der Mindestangebotspreis beträgt etwa 8 GE/ME.
 
-c) Der Graph von $p_N$ schneidet die $x$-Achse bei etwa 68. Die Sättigungsmenge beträgt etwa 68 ME.
+c) Die Graphen schneiden sich etwa im Punkt $(22\mid 11)$. Die Gleichgewichtsmenge beträgt etwa 22 ME.
 
-d) Die Graphen schneiden sich etwa im Punkt $(22\mid 11)$. Die Gleichgewichtsmenge beträgt etwa 22 ME.
+d) Der Graph von $p_N$ schneidet die $y$-Achse bei etwa 33. Der Höchstpreis beträgt etwa 33 GE/ME.
 
-e) Die Graphen schneiden sich etwa im Punkt $(22\mid 11)$. Der Gleichgewichtspreis beträgt etwa 11 GE/ME.
+e) Der Graph von $p_N$ schneidet die $x$-Achse bei etwa 68. Die Sättigungsmenge beträgt etwa 68 ME.
 
 f) $U_G=x_G\cdot p_G\approx 22\cdot 11=242$. Der Umsatz beträgt etwa 242 GE.
 
@@ -278,7 +256,7 @@ f) $U_G=x_G\cdot p_G\approx 22\cdot 11=242$. Der Umsatz beträgt etwa 242 GE.
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 6</h3>
+<h3>Aufgabe 5</h3>
 
 Für den Markt für Regenjacken ($x$ in ME, Preise in GE/ME) sind einige Werte der Nachfrage- und der Angebotsfunktion bekannt:
 
@@ -304,7 +282,7 @@ Für den Markt für Regenjacken ($x$ in ME, Preise in GE/ME) sind einige Werte d
 
 a) Zeichne die Graphen von $p_N$ und $p_A$ als glatte Kurven in das Diagramm und beschrifte sie.
 
-b) Markiere das Marktgleichgewicht und berechne den Umsatz.
+b) Markiere das Marktgleichgewicht und berechne den zugehörigen Umsatz.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 
@@ -312,7 +290,7 @@ c) Das Material wird teurer. Zu jeder Menge liegt der Angebotspreis jetzt um 25�
 
 <div class="ab-raum" style="--zeilen:3"></div>
 
-<div class="ab-loesung" data-titel="Aufgabe 6" markdown="1">
+<div class="ab-loesung" data-titel="Aufgabe 5" markdown="1">
 a) und c)
 
 {% include graph.html
@@ -343,43 +321,41 @@ c) Der Graph der Angebotsfunktion verschiebt sich um 25 nach oben: Er beginnt be
 </section>
 
 <section class="ab-aufgabe" markdown="1">
-<h3>Aufgabe 7</h3>
+<h3>Aufgabe 6</h3>
 
-<div data-ab-fehler data-raum="3,3,2" data-titel="Aufgabe 7" data-zusatz="Woran hätte man durch einen Vergleich mit den anderen Kennzahlen erkennen können, dass die Lösung nicht stimmen kann?"></div>
+<div data-ab-fehler data-raum="3,2,2" data-titel="Aufgabe 6" data-zusatz="Woran hätte man durch einen Vergleich mit den anderen Kennzahlen erkennen können, dass die Lösung nicht stimmen kann?"></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
-<h3>Aufgabe 8</h3>
+<h3>Aufgabe 7</h3>
 
-Das Diagramm zeigt den Graphen der Nachfragefunktion $p_N(x)=60e^{-0{,}1x}$ eines Marktes ($x$ in ME, $p$ in GE/ME).
+Ein Markt hat die Nachfragefunktion $p_N(x)=60e^{-0{,}1x}$ ($x$ in ME, $p$ in GE/ME). Eine Sättigungsmenge gibt es nicht: Der Graph nähert sich der $x$-Achse, erreicht sie aber nie. Von der Angebotsfunktion ist nur bekannt, dass ihr Graph eine durchgehende, steigende Kurve ist und der Mindestangebotspreis 20 GE/ME beträgt.
+
+Begründe mit einer Skizze, dass es trotzdem genau ein Marktgleichgewicht gibt. In welchem Bereich liegt die Gleichgewichtsmenge?
+
+<div class="ab-raum" style="--zeilen:8"></div>
+
+<div class="ab-loesung" data-titel="Aufgabe 7" markdown="1">
+Bei $x=0$ liegt der Graph von $p_A$ bei 20, also unter dem Höchstpreis 60. Der Graph von $p_N$ fällt bei $x\approx 11$ auf 20 (denn $60e^{-0{,}1\cdot 11}\approx 20$), der Graph von $p_A$ liegt dort schon darüber, weil er von 20 an steigt. Dazwischen müssen sich die Graphen schneiden. Weil $p_N$ nur fällt und $p_A$ nur steigt, gibt es keinen zweiten Schnittpunkt. Die Gleichgewichtsmenge liegt zwischen 0 ME und etwa 11 ME. Die Skizze zeigt als Beispiel eine mögliche Angebotsfunktion.
 
 {% include graph.html
    funktionen='[
-    {"name":"p<sub>N</sub>(x)", "term":"60*exp(-0.1*x)", "beschreibung":"Nachfragefunktion", "color":"#1f77b4", "beschriftung_x":8, "beschriftung_seite":"rechts"}
+    {"name":"p<sub>N</sub>(x)", "term":"60*exp(-0.1*x)", "beschreibung":"Nachfragefunktion", "color":"#1f77b4", "beschriftung_x":3, "beschriftung_seite":"rechts"},
+    {"name":"p<sub>A</sub>(x)", "term":"20+0.8*x", "beschreibung":"Angebotsfunktion", "color":"#d62728"}
    ]'
-   titel="Nachfrage"
+   hilfslinien='[
+    {"x":10.9861,"y":20}
+   ]'
+   titel="Möglicher Verlauf"
    xachse="Menge x in ME"
    yachse="Preis p in GE/ME"
    xmin=0
-   xmax=60
+   xmax=40
    ymin=0
    ymax=70
-   xdtick=10
+   xdtick=5
    ydtick=10
 %}
-
-a) Jemand liest ab: „Die Sättigungsmenge beträgt etwa 60 ME.“ Begründe mit der Funktionsgleichung, dass dieser Markt gar keine Sättigungsmenge hat, und deute das im Sachzusammenhang.
-
-<div class="ab-raum" style="--zeilen:3"></div>
-
-b) Von der Angebotsfunktion ist nur bekannt, dass ihr Graph eine durchgehende, steigende Kurve ist und der Mindestangebotspreis 20 GE/ME beträgt. Begründe am Diagramm, dass es trotzdem genau ein Marktgleichgewicht gibt. In welchem Bereich liegt die Gleichgewichtsmenge?
-
-<div class="ab-raum" style="--zeilen:4"></div>
-
-<div class="ab-loesung" data-titel="Aufgabe 8" markdown="1">
-a) Für jedes $x$ gilt $e^{-0{,}1x}>0$, also auch $p_N(x)>0$. Der Graph nähert sich der $x$-Achse, erreicht sie aber nie: $p_N$ hat keine Nullstelle. Zu jeder noch so großen Menge gibt es also einen (sehr niedrigen) Preis, zu dem sie nachgefragt wird; der Markt ist nie gesättigt.
-
-b) Bei $x=0$ liegt der Graph von $p_A$ bei 20, also unter dem Höchstpreis 60. Der Graph von $p_N$ fällt bei etwa 11 ME auf 20 GE/ME, der Graph von $p_A$ liegt dort schon über 20. Dazwischen müssen sich die Graphen schneiden. Weil $p_N$ nur fällt und $p_A$ nur steigt, gibt es keinen zweiten Schnittpunkt. Die Gleichgewichtsmenge liegt zwischen 0 ME und etwa 11 ME.
 </div>
 </section>
 

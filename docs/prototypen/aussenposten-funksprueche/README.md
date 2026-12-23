@@ -1,6 +1,6 @@
 # Prototyp: Zwei Funksprüche (Außenposten, Stufe Mondwerft)
 
-Drittes Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23. Erste Sichtung durch den Autor (Tycho): „sehr schönes, tragfähiges Szenario“, seine Punkte sind eingearbeitet, die neue Fassung hat er noch nicht gesehen. Dort stehen die allgemeinen Regeln (Ablauf, Punkte, Hilfen), hier nur der Prototyp. Eigenständig: `index.html` per Doppelklick öffnen, Formeln kommen von MathJax (CDN). Nicht mit `planspiele/aussenposten/` verbunden, dort ist nichts geändert. Hintergrund: `AUFTRAG.md`.
+Drittes Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-23. Erste Sichtung durch den Autor (Tycho): „sehr schönes, tragfähiges Szenario“, seine Punkte sind eingearbeitet, die neue Fassung hat er noch nicht gesehen. Dort stehen die allgemeinen Regeln (Ablauf, Punkte, Hilfen), hier nur der Prototyp. Läuft auf dem gemeinsamen Baustein `../kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). `index.html` per Doppelklick öffnen. Nicht mit `planspiele/aussenposten/` verbunden, dort ist nichts geändert. Hintergrund: `AUFTRAG.md`.
 
 ## Ablauf
 
@@ -45,12 +45,12 @@ Das Ereignis kommt anders als in den ersten beiden Prototypen erst nach der sieb
 
 ## Dateien und Prüfen
 
-- `logik.js`: Hilfen (aus der Abendshow übernommen), Rückmeldung, Matrizen und Vorräte, Zahlenziehung, Fragen, Wertung, Berichte. Ohne Oberfläche.
-- `index.html`: Oberfläche.
+- `logik.js`: Rückmeldung, Matrizen und Vorräte, Zahlenziehung, Fragen, Wertung, Berichte. Ohne Oberfläche.
+- `index.html`: Oberfläche des Kapitels (Matrizenrechner, Diagramm, Läufe, Kulisse).
 - `pruefe_logik.js`: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json` prüft 2 160 Partien und schreibt die Werte heraus.
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig nach, die Antworten aus Rohdaten und Fragetext, dazu die Gleichungen in den Rechenwegen.
-- `pruefe_bild.py` (mit `pruefe_bild.html`): `python pruefe_bild.py` klickt 24 ganze Partien in Edge ohne Fenster durch und misst jede Bildschirmhöhe bei 1366 × 768.
+- Oberfläche prüfen, aus `docs/prototypen/`: `python kapitel-baustein/pruefe_bild.py aussenposten-funksprueche`.
 
-Stand 2026-12-23: Logik ohne Fehler, die 24 Partien im Browser je zur Hälfte alles richtig und alles falsch mit gekaufter Lösung: kein Skriptfehler, kein Bildschirm höher als das Fenster.
+Stand 2026-12-23: Logik ohne Fehler, 36 Partien im Browser ohne Befund.
 
-Zum Ansehen einzelner Stellen: `?seed=7&station=tycho&lage=A&ereignis=leck&engpass=anders#schritt=5`. Schritt 0 bis 12: 5 ist die Bestellung, 6 der erste Lauf, 9 Ereignis und Frage danach, 10 die Zusage, 11 der zweite Lauf, 12 die Bilanz. `?ausfall=teile` (oder `bedarf`, `saetze`) legt den Ausfall fest. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.
+Zum Ansehen einzelner Stellen: `?seed=7&wahl=tycho&lage=A&ereignis=leck&engpass=anders#schritt=5`. Schritt 0 bis 12: 5 ist die Bestellung, 6 der erste Lauf, 9 Ereignis und Frage danach, 10 die Zusage, 11 der zweite Lauf, 12 die Bilanz. `?ausfall=teile` (oder `bedarf`, `saetze`) legt den Ausfall fest. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.

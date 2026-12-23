@@ -1,40 +1,17 @@
 'use strict';
-/* Preiskampf, Spiellogik ohne Oberfläche (README.md). Drei Teile:
-   1. Hilfen: Zufall mit Startzahl, Zahlen schreiben und lesen, Rechner
-   2. Punkte: gilt für jedes Kapitel und jedes Planspiel
-   3. Kapitel: Modelle, Lagen, Zahlen ziehen, Fragen, Entscheidungen
+/* Preiskampf, Spiellogik ohne Oberfläche (README.md). Braucht ../kapitel-baustein/kern.js. Zwei Teile:
+   1. Terme, Gleichungen, Rückmeldung
+   2. Kapitel: Modelle, Lagen, Zahlen ziehen, Fragen, Entscheidungen
    Gerechnet wird durchgehend in € und Stück: K(x) = a x^3 - b x^2 + c x + d. */
 const Preiskampf = (() => {
-  const EPS = 1e-9;
+  const { EPS, NB, zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern;
 
-  /* ---------- 1. Hilfen ---------- */
-  function zufall(seed) {
-    let s = seed >>> 0;
-    const r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    return { r, einer: L => L[Math.floor(r() * L.length)], aus: (lo, hi, st = 1) => lo + st * Math.floor(r() * (Math.floor((hi - lo) / st + EPS) + 1)) };
-  }
-  const NB = '\u00a0';
-  function zahl(x, n) {
-    const d = n != null ? n : Math.abs(x - Math.round(x)) < 0.005 ? 0 : 2, [g, k] = Math.abs(x).toFixed(d).split('.');
-    const null_ = Number(Math.abs(x).toFixed(d)) === 0;
-    return (x < 0 && !null_ ? '−' : '') + (g.length > 3 ? g.replace(/\B(?=(\d{3})+$)/g, NB) : g) + (k ? ',' + k : '');
-  }
-  const eur = (x, n) => zahl(x, n) + NB + '€';
+  /* ---------- 1. Terme, Gleichungen, Rückmeldung ---------- */
   const sgn = x => (x > 0 ? '+' : '') + eur(x, 0);
-  /* Zahl im Term: bis zu sechs Nachkommastellen, Dezimalkomma und Tausendergruppen in TeX */
-  function tz(x, n = 6) {
-    const s = String(+Math.abs(x).toFixed(n)).includes('e') ? Math.abs(x).toFixed(n).replace(/0+$/, '') : String(+Math.abs(x).toFixed(n)), [g, k] = s.split('.');
-    return (x < 0 ? '-' : '') + (g.length > 3 ? g.replace(/\B(?=(\d{3})+$)/g, '\\,') : g) + (k ? '{,}' + k : '');
-  }
   function poly(teile) {
     let s = '';
     teile.forEach(([k, v]) => { if (Math.abs(k) < EPS) return; const b = Math.abs(k); s += (k < 0 ? '-' : s ? '+' : '') + (Math.abs(b - 1) < EPS && v ? '' : tz(b)) + v; });
     return s || '0';
-  }
-  function parse(s) {
-    const u = String(s == null ? '' : s).replace(/[\s\u00a0€]/g, '').replace(/Stück/i, '').replace(/−/g, '-').replace(/^\+/, '');
-    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(u)) return parseFloat(u.replace(/\./g, '').replace(',', '.'));   /* 132.000 meint 132000 */
-    return /^-?\d*[.,]?\d+$/.test(u) ? parseFloat(u.replace(',', '.')) : null;
   }
   /* reelle Lösungen von a x^3 + b x^2 + c x + d = 0, aufsteigend */
   function loese(a, b, c, d) {
@@ -55,45 +32,18 @@ const Preiskampf = (() => {
     }
     return out.filter((v, i) => i === 0 || Math.abs(v - out[i - 1]) > 1e-6);
   }
-  /* Term ausrechnen: + - * / ^ mit Klammern, Dezimalkomma, x als Platzhalter; „2x“ heißt 2·x. null bei ungültigem Term */
-  function rechne(text, x) {
-    const s = String(text).replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').toLowerCase();
-    if (!s || /[^0-9.+\-*/()^x]/.test(s) || (/x/.test(s) && x == null)) return null;
-    let i = 0;
-    const basis = () => { if (s[i] === '(') { i++; const v = summe(); if (s[i] !== ')') throw 0; i++; return v; } if (s[i] === 'x') { i++; return x; }
-      const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
-    const potenz = () => { const b = basis(); if (s[i] !== '^') return b; i++; let v = 1; if (s[i] === '-') { i++; v = -1; } return Math.pow(b, v * potenz()); };
-    const vz = () => s[i] === '-' ? (i++, -vz()) : s[i] === '+' ? (i++, vz()) : potenz();
-    const produkt = () => { let v = vz(); for (;;) { if (s[i] === '*') { i++; v *= vz(); } else if (s[i] === '/') { i++; v /= vz(); } else if (s[i] === '(' || s[i] === 'x') v *= potenz(); else return v; } };
-    const summe = () => { let v = produkt(); while (s[i] === '+' || s[i] === '-') { const op = s[i++], w = produkt(); v = op === '+' ? v + w : v - w; } return v; };
-    try { const v = summe(); return i === s.length && isFinite(v) ? v : null; } catch (e) { return null; }
-  }
+  const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: x => zahl(x), nah: (q, x, b) => Math.max(0.6, Math.abs(b) * 0.0005),
+    knapp: (q, x) => Math.abs(x - q.soll) <= Math.abs(q.soll) * 0.02 ? 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.' : '' });
 
-  /* ---------- 2. Punkte ----------
-     Eine Regel für alle Kapitel: Eine Frage ist KLEIN oder GROSS wert. Mit Tipp gibt es die Hälfte, die gekaufte Lösung kostet ihren Wert.
-     Eine Entscheidung bringt 100 (sehr gut), 50 (brauchbar) oder 0; Abzug gibt es dort nie. */
-  const START = 500, KLEIN = 50, GROSS = 100, STUFEN = { gut: 100, brauchbar: 50, daneben: 0 };
-  const punkteFrage = (wert, wie) => wie === 'allein' ? wert : wie === 'tipp' ? wert / 2 : -wert;
-  const stimmt = (f, v) => v != null && Math.abs((f.betrag ? Math.abs(v) : v) - f.soll) <= f.tol;
-  /* Rückmeldung auf einen falschen Wert, ohne eigenen Text je Frage: Vorzeichen, knapp daneben, oder der Wert ist im Kapitel etwas anderes (f.bekannt) */
-  function rueckmeldung(f, v) {
-    if (Math.abs(v + f.soll) <= f.tol) return 'Der Betrag stimmt. Prüfe das Vorzeichen.';
-    const t = f.bekannt.filter(b => Math.abs(b.wert - v) <= Math.max(0.6, Math.abs(b.wert) * 0.0005) && Math.abs(b.wert - f.soll) > f.tol)[0];
-    if (t) return `${zahl(v)} ist hier ${t.name}. Gefragt ist etwas anderes.`;
-    if (Math.abs(v - f.soll) <= Math.abs(f.soll) * 0.02) return 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.';
-    return 'Lies noch einmal, was gefragt ist, und prüfe deinen Ansatz.';
-  }
-
-  /* ---------- 3. Kapitel ---------- */
-  const reihe = (lo, hi, st) => Array.from({ length: Math.round((hi - lo) / st) + 1 }, (_, i) => lo + i * st);
+  /* ---------- 2. Kapitel ---------- */
   /* Alle Namen sind männlich (der Kolibri, einen Kolibri); mz: Mehrzahl, mzD: Mehrzahl im Dativ (mit 300 Packeseln). a, xm (Stückzahl mit den geringsten variablen Stückkosten), bm (kurzfristige Preisuntergrenze), d: Bereiche der Zahlen */
   const MODELLE = [
-    { key: 'kolibri', name: 'Kolibri', mz: 'Kolibris', mzD: 'Kolibris', art: 'Kinderanhänger', text: 'Große Stückzahlen, niedriger Preis. Steht vor jeder zweiten Kita.', a: [0.0002, 0.00025, 0.0004], xm: reihe(700, 1100, 50), bm: reihe(140, 220, 5), d: reihe(90000, 220000, 5000) },
-    { key: 'streuner', name: 'Streuner', mz: 'Streuner', mzD: 'Streunern', art: 'Hundeanhänger', text: 'Mittlere Serie, treue Kundschaft. Wer einen hat, kauft wieder einen.', a: [0.0005, 0.001], xm: reihe(350, 600, 25), bm: reihe(120, 200, 5), d: reihe(30000, 90000, 2000) },
-    { key: 'packesel', name: 'Packesel', mz: 'Packesel', mzD: 'Packeseln', art: 'Lastenanhänger', text: 'Wenige Stück, aufwendige Fertigung, hoher Preis. Trägt eine Waschmaschine.', a: [0.004, 0.005, 0.008], xm: reihe(125, 250, 25), bm: reihe(260, 400, 10), d: reihe(30000, 80000, 2000) },
+    { key: 'kolibri', name: 'Kolibri', mz: 'Kolibris', mzD: 'Kolibris', unter: 'Kinderanhänger', text: 'Große Stückzahlen, niedriger Preis. Steht vor jeder zweiten Kita.', a: [0.0002, 0.00025, 0.0004], xm: reihe(700, 1100, 50), bm: reihe(140, 220, 5), d: reihe(90000, 220000, 5000) },
+    { key: 'streuner', name: 'Streuner', mz: 'Streuner', mzD: 'Streunern', unter: 'Hundeanhänger', text: 'Mittlere Serie, treue Kundschaft. Wer einen hat, kauft wieder einen.', a: [0.0005, 0.001], xm: reihe(350, 600, 25), bm: reihe(120, 200, 5), d: reihe(30000, 90000, 2000) },
+    { key: 'packesel', name: 'Packesel', mz: 'Packesel', mzD: 'Packeseln', unter: 'Lastenanhänger', text: 'Wenige Stück, aufwendige Fertigung, hoher Preis. Trägt eine Waschmaschine.', a: [0.004, 0.005, 0.008], xm: reihe(125, 250, 25), bm: reihe(260, 400, 10), d: reihe(30000, 80000, 2000) },
   ];
   /* Preis gegen die beiden Preisuntergrenzen: A dazwischen, B unter beiden, C über beiden */
-  const LAGEN = ['A', 'B', 'C'], EREIGNISSE = ['miete', 'material'], UMSCHLAG = ['ueber', 'unter'];
+  const FAELLE = { lage: ['A', 'B', 'C'], ereignis: ['miete', 'material'], umschlag: ['ueber', 'unter'] };
 
   class Kosten {
     constructor(a, b, c, d) { Object.assign(this, { a, b, c, d }); }
@@ -162,7 +112,7 @@ const Preiskampf = (() => {
       [f.k(xm), `das, was ein Stück bei ${N(xm)} Stück insgesamt kostet`], [BM, 'die Grenze, ab der Material und Lohn gedeckt sind'], [BO, 'die Grenze, ab der auf Dauer alle Kosten gedeckt sind']];
     const bek2 = [[BM, 'die Grenze vor der Änderung'], [BM + dl / xm, `die alte Grenze, wenn man die Erhöhung auf ${N(xm)} Stück verteilt`], [g.BO, 'die Grenze, ab der auf Dauer alle Kosten gedeckt sind'], [dl, 'nur die Erhöhung'], [miete ? f.d : f.c, 'die Zahl vor der Änderung'],
       [f.K(n3), 'der Betrag vor der Änderung'], ...bek.filter(b => b[0] !== BM)];
-    const neu = (id, o) => T.push({ id, wert: KLEIN, tol: 1, einheit: '€', bekannt: (o.zwei ? bek2 : bek).map(([wert, name]) => ({ wert, name })), ...o });
+    const neu = (id, o) => T.push({ id, wert: KLEIN, tol: 1, einheit: '€', hinweis: { Stück: 'Ganze Stückzahl.', '': '' }[o.einheit] ?? 'Auf ganze Euro gerundet genügt.', bekannt: (o.zwei ? bek2 : bek).map(([wert, name]) => ({ wert, name })), ...o });
     const setze = (h, n) => `${tz(h.a)}\\cdot ${tz(n)}^3-${tz(h.b)}\\cdot ${tz(n)}^2+${tz(h.c)}\\cdot ${tz(n)}`;
 
     /* Block 1: Kosten insgesamt */
@@ -195,7 +145,7 @@ const Preiskampf = (() => {
     neu('lang', { wert: GROSS, wer: 'bank', frage: 'Der Kredit läuft noch Jahre. Welchen Preis braucht Velotec mindestens, damit auf Dauer alle Kosten gedeckt sind?', soll: BO,
       tipp: 'Die Bank fragt nach der langfristigen Preisuntergrenze: dem kleinsten Wert der Stückkosten. Jetzt zählt auch der feste Teil.', weg: wegLang(f), merke: `Auf Dauer alles gedeckt ab ${eur(BO, 0)}` });
     /* nach der Änderung */
-    neu('term', { zwei: true, wer: 'buch', einheit: '', frage: 'Dann stimmt unsere Kostenfunktion nicht mehr. Genau eine Zahl darin ändert sich. Wie lautet sie jetzt?', soll: miete ? g.d : g.c, tol: 0.5,
+    neu('term', { zwei: true, wer: 'buch', einheit: '', frage: `Wenn ${miete ? 'die Miete steigt' : 'das Material teurer wird'}, stimmt unsere Kostenfunktion nicht mehr. Genau eine Zahl darin ändert sich. Wie lautet sie jetzt?`, soll: miete ? g.d : g.c, tol: 0.5,
       tipp: 'Fällt die Erhöhung auch an, wenn nichts gebaut wird, oder nur für jeden gebauten Anhänger?',
       weg: miete ? `Die Miete fällt auch bei Stillstand an, sie gehört zum festen Teil: $${tz(f.d)}+${tz(dl)}=${tz(g.d)}$.` : `Das Material kostet je Anhänger ${eur(dl)} mehr, bei $x$ Stück also $${tz(dl)}x$. Damit ändert sich die Zahl vor $x$: $${tz(f.c)}+${tz(dl)}=${tz(g.c)}$.`, merke: `Neue Zahl in $K(x)$: ${zahl(miete ? g.d : g.c)}` });
     [() => neu('gesamt2', { zwei: true, wer: 'chefin', frage: `Was kosten uns ${N(n3)} ${mz} ab jetzt insgesamt?`, soll: g.K(n3), tipp: 'Sie fragt nach den Gesamtkosten mit der neuen Kostenfunktion.',
@@ -221,23 +171,21 @@ const Preiskampf = (() => {
     const stufe = !bauen ? (x === 0 ? 'gut' : 'daneben') : x > 0 && Math.abs(x - w.x) <= Math.max(1, FENSTER * w.x) ? 'gut' : x > 0 && G >= still + (w.G - still) / 2 ? 'brauchbar' : 'daneben';
     return { x, G, best, still, stufe, bauen };
   }
+  /* wahl: die eigene Entscheidung; satz: was der Preis bedeutet; zeilen: Stillstand, beste und eigene Stückzahl im Vergleich; rechnung: wie man darauf kommt */
   function berichtMenge(s, e) {
-    const { f, p, w, lage, modell: { mz, mzD } } = s, BM = eur(f.BM), BO = eur(f.BO, 0), diff = eur(e.best.G - e.G, 0);
-    const lehre = lage === 'A' ? `Der Preis von ${eur(p)} liegt unter der Grenze der Bank (${BO}), aber über der des Meisters (${BM}). Für ein einzelnes Quartal zählt die des Meisters: Jeder Euro über Material und Lohn trägt einen Teil der festen Kosten, die ohnehin anfallen.`
-      : lage === 'B' ? `Der Preis von ${eur(p)} liegt sogar unter der Grenze des Meisters (${BM}). Bei keiner Stückzahl deckt er Material und Lohn. Dann ist Stillstand das kleinere Übel, auch wenn die festen Kosten weiterlaufen.`
-      : `Der Preis ist gefallen, liegt mit ${eur(p)} aber über beiden Grenzen (${BM} und ${BO}). Auch zu diesem Preis lässt sich Gewinn machen.`;
-    let kopf, satz;
-    if (e.stufe === 'gut') { kopf = 'Besser ging es nicht.'; satz = !e.bauen ? `Der Verlust bleibt bei den festen Kosten von ${eur(f.d)}. Jede Produktion hätte ihn vergrößert.` : `${zahl(e.x, 0)} ${mz} bringen ${eur(p * e.x)} ein, Material und Lohn kosten ${eur(f.Kv(e.x), 0)}. Es bleiben ${eur(p * e.x - f.Kv(e.x), 0)} für die festen Kosten.`; }
-    else if (e.x === 0) { kopf = 'Stillstand war hier die teurere Wahl.'; satz = `Mit ${zahl(w.x, 0)} ${mzD} wäre das Ergebnis um ${diff} besser gewesen.`; }
-    else if (!e.bauen) { kopf = 'Stillstand wäre besser gewesen.'; satz = `Er hätte ${eur(f.d)} gekostet. Mit ${zahl(e.x, 0)} ${mzD} sind es ${eur(-e.G, 0)}, also ${diff} mehr.`; }
-    else { kopf = e.stufe === 'brauchbar' ? 'Bauen war richtig, die Stückzahl noch nicht.' : 'Bauen war richtig, aber nicht mit dieser Stückzahl.';
-      satz = Math.abs(e.x - f.xBO) <= 0.02 * f.xBO ? `${zahl(e.x, 0)} ist die Stückzahl mit den kleinsten Stückkosten. Gesucht war die mit dem besten Ergebnis: ${zahl(w.x, 0)}. Der Unterschied ist mit ${diff} klein.`
-        : Math.abs(e.x - f.xBM) <= 0.02 * f.xBM ? `${zahl(e.x, 0)} ist die Stückzahl, bei der Material und Lohn je Stück am wenigsten kosten. Das beste Ergebnis liegt bei ${zahl(w.x, 0)}, das wären ${diff} mehr gewesen.`
-        : e.x > w.x ? `Die letzten ${mz} haben mehr gekostet, als sie eingebracht haben. Am besten wären ${zahl(w.x, 0)} gewesen, mit einem um ${diff} besseren Ergebnis.`
-        : `Weitere ${mz} hätten noch mehr eingebracht als gekostet. Am besten wären ${zahl(w.x, 0)} gewesen, mit einem um ${diff} besseren Ergebnis.`; }
-    const weg = lage === 'B' ? `Kleinster Wert von $k_v$: ${BM}. Marktpreis: ${eur(p)}. Weil der Preis darunter liegt, bleibt das Werk zu.`
-      : `Ein weiterer Anhänger lohnt sich, solange er weniger kostet, als er einbringt. Am besten ist es dort, wo beides gleich ist: $K'(x)=${tz(p)}$, also $G'(x)=0$. Das führt auf $${poly([[3 * f.a, 'x^2'], [-2 * f.b, 'x'], [f.c - p, '']])}=0$ mit der größeren Lösung $x\\approx ${tz(w.genau, 1)}$, also ${zahl(w.x, 0)} Stück.`;
-    return { kopf, satz, lehre, weg };
+    const { f, p, w, lage, modell: { name, mz } } = s, BM = eur(f.BM), BO = eur(f.BO, 0), unterschied = Math.round(e.best.G - e.G), diff = eur(unterschied), nahe = (x, y) => Math.abs(x - y) <= 0.02 * y;
+    const kopf = e.stufe === 'gut' ? (unterschied ? 'So gut wie perfekt.' : 'Besser ging es nicht.') : !e.x ? 'Stillstand war hier die teurere Wahl.' : !e.bauen ? 'Stillstand wäre besser gewesen.' : e.stufe === 'brauchbar' ? 'Bauen war richtig, die Stückzahl noch nicht.' : 'Bauen war richtig, aber nicht mit dieser Stückzahl.';
+    const grund = e.stufe === 'gut' ? (!e.bauen ? 'Jede Produktion hätte den Verlust vergrößert.' : unterschied ? `Mit ${zahl(w.x)} wären es nur ${diff} mehr gewesen.` : 'Mehr war in diesem Quartal nicht zu holen.')
+      : !e.x ? `Mit ${zahl(w.x)} Stück wäre das Ergebnis um ${diff} besser gewesen.` : !e.bauen ? `Das kostet ${diff} mehr als Stillstand.`
+      : (nahe(e.x, f.xBO) ? 'Dort sind die Stückkosten am kleinsten, gesucht war aber das beste Ergebnis.' : nahe(e.x, f.xBM) ? 'Dort kosten Material und Lohn je Stück am wenigsten, gesucht war aber das beste Ergebnis.' : e.x > w.x ? 'Die letzten Anhänger haben mehr gekostet, als sie eingebracht haben.' : 'Weitere Anhänger hätten noch mehr eingebracht als gekostet.') + ` Mit ${zahl(w.x)} Stück wären es ${diff} mehr gewesen.`;
+    const wahl = `Du hast ${e.x ? `${zahl(e.x)} ${e.x === 1 ? name : mz} bauen lassen` : 'das Werk stillstehen lassen'}. ${grund}`;
+    const satz = lage === 'A' ? `Der Preis von ${eur(p)} liegt unter der Grenze der Bank (${BO}), aber über der des Meisters (${BM}). Für ein Quartal zählt die des Meisters, denn die festen Kosten fallen ohnehin an.`
+      : lage === 'B' ? `Der Preis von ${eur(p)} liegt sogar unter der Grenze des Meisters (${BM}). Er deckt bei keiner Stückzahl Material und Lohn.` : `Der Preis ist gefallen, liegt mit ${eur(p)} aber über den Grenzen des Meisters (${BM}) und der Bank (${BO}).`;
+    /* in Lage B zeigt die Zeile zu w.x, dass selbst die günstigste Produktion mehr kostet als Stillstand */
+    const zeilen = [...new Set([0, w.x, e.x])].sort((a, b) => a - b).map(x => [x ? `${zahl(x)} Stück` : 'Stillstand', eur(p * x), eur(f.Kv(x), 0), eur(f.d), sgn(Math.round(f.G(x, p))), x === e.best.x ? 'am besten' : '', x === e.x ? 'deine' : '']);
+    const rechnung = lage === 'B' ? `Kleinster Wert von $k_v$: ${BM}. Der Marktpreis von ${eur(p)} liegt darunter, also bleibt das Werk zu.`
+      : `Ein weiterer Anhänger lohnt sich, solange er weniger kostet, als er einbringt. Am besten ist es, wo beides gleich ist: $K'(x)=${tz(p)}$, also $${poly([[3 * f.a, 'x^2'], [-2 * f.b, 'x'], [f.c - p, '']])}=0$. Die größere Lösung ist $x\\approx ${tz(w.genau, 1)}$, also ${zahl(w.x)} Stück.`;
+    return { kopf, wahl, satz, titel: 'Welche Stückzahl bringt am meisten?', spalten: ['', 'Einnahmen', 'Material, Lohn', 'feste Kosten', 'Ergebnis', ''], zeilen, rechnung };
   }
 
   /* ---------- Entscheidung 2: Mindestpreis für den Jahresvertrag ----------
@@ -247,23 +195,22 @@ const Preiskampf = (() => {
     return { L, an, sollAn, grenze, G: an ? v.G : 0, jahr: an ? 4 * v.G : 0, vertrag: 4 * v.G, stufe: Math.abs(L - grenze) <= SPIEL ? 'gut' : an === sollAn ? 'brauchbar' : 'daneben' };
   }
   function berichtVertrag(s, e) {
-    const { f, g, pU, v } = s, gr = eur(e.grenze, 0), alt = Math.abs(e.L - f.BO) <= 2, kurz = Math.abs(e.L - g.BM) <= 2;
-    const folge = e.an ? (e.jahr >= 0 ? `Der Vertrag bringt in vier Quartalen ${eur(e.jahr, 0)} Gewinn.` : `Der Vertrag kostet in vier Quartalen ${eur(-e.jahr, 0)}. Verpachten hätte nichts gekostet.`)
-      : e.vertrag > 0 ? `Dir entgehen in vier Quartalen ${eur(e.vertrag, 0)} Gewinn.` : `Zu diesem Preis hättest du im Jahr ${eur(-e.vertrag, 0)} verloren. Verpachten ist besser.`;
+    const { f, g, pU, v, cap } = s, gr = eur(e.grenze, 0), alt = Math.abs(e.L - f.BO) <= 2, kurz = Math.abs(e.L - g.BM) <= 2, jahr = Math.round(Math.abs(e.vertrag));
     const kopf = e.stufe === 'gut' ? 'Deine Grenze stimmt.' : e.stufe === 'brauchbar' ? 'Gut ausgegangen, aber die Grenze stimmt nicht.' : e.an ? 'Dieser Vertrag ist ein Verlustgeschäft.' : 'Ein gutes Angebot ist geplatzt.';
-    const grund = e.stufe === 'gut' ? '' : alt ? `${eur(e.L, 0)} war die Grenze vor der Erhöhung. Jetzt liegt sie bei ${gr}.` : kurz ? `${eur(e.L, 0)} deckt nur Material und Lohn. Über ein ganzes Jahr müssen auch die festen Kosten hereinkommen, denn beim Verpachten entfallen sie. Dafür brauchst du ${gr}.`
+    const grund = e.stufe === 'gut' ? '' : alt ? `${eur(e.L, 0)} war die Grenze vor der Erhöhung. Jetzt liegt sie bei ${gr}.` : kurz ? `${eur(e.L, 0)} deckt nur Material und Lohn. Du brauchst aber ${gr}.`
       : `Die richtige Grenze war ${gr}.` + (e.stufe === 'brauchbar' ? ' Bei einem anderen Preis im Umschlag wäre es schiefgegangen.' : '');
-    const lehre = 'Für ein ganzes Jahr zählt die Grenze der Bank: Weil beim Verpachten auch die festen Kosten entfallen, muss der Preis alle Kosten decken.' + (s.ereignis === 'miete' ? ' Die höhere Miete verschiebt nur diese Grenze, nicht die des Meisters.' : ` Das teurere Material verschiebt beide Grenzen um ${eur(s.dl)}.`);
-    return { kopf, satz: folge + (grund ? ' ' + grund : ''), lehre, weg: wegLang(g) };
+    const wahl = `Du hast mindestens ${eur(e.L)} verlangt, im Umschlag standen ${eur(pU)}. ${e.an ? 'Der Vertrag gilt.' : 'Es gibt keinen Vertrag.'} ${grund}`.trim();
+    const satz = (e.an ? (e.vertrag >= 0 ? `Der Vertrag bringt im Jahr ${eur(jahr)} Gewinn.` : `Der Vertrag kostet im Jahr ${eur(jahr)}. Verpachten hätte nichts gekostet.`) : e.vertrag > 0 ? `Dir entgehen im Jahr ${eur(jahr)} Gewinn.` : `Zu diesem Preis hättest du im Jahr ${eur(jahr)} verloren. Verpachten ist besser.`)
+      + ' Für ein ganzes Jahr zählt die Grenze der Bank, denn beim Verpachten entfallen auch die festen Kosten.';
+    /* je Preis die beste Stückzahl und was sie im Jahr bringt */
+    const zeilen = [[pU, 'Angebot'], [g.BO, 'richtige Grenze'], [e.L, 'dein Mindestpreis']].sort((a, b) => a[0] - b[0]).map(([p, n]) => { const b = g.best(p), x = b && Math.min(b.x, cap), G = b && Math.round(4 * g.G(x, p)), auf0 = n === 'richtige Grenze';
+      return [n, eur(p, auf0 ? 0 : undefined), b ? `${zahl(x)} Stück` : 'keine', auf0 ? eur(0) : b ? sgn(G) : '–', n === 'dein Mindestpreis' ? 'deine' : '']; });
+    const x = tz(g.xBO, 1), rechnung = `Gesucht ist der kleinste Wert der Stückkosten mit den neuen Zahlen: $k'(x)=0$ führt auf $x\\approx ${x}$ und $k(${x})\\approx ${tz(g.BO, 2)}$. ${s.ereignis === 'miete' ? 'Die höhere Miete verschiebt nur diese Grenze, nicht die des Meisters.' : `Das teurere Material verschiebt beide Grenzen um ${eur(s.dl)}.`}`;
+    return { kopf, wahl, satz, titel: 'Was bringt welcher Preis?', spalten: ['', 'Preis je Stück', 'beste Stückzahl', 'Ergebnis im Jahr'], zeilen, rechnung };
   }
 
-  /* Alle Lagen eines Modells; die nächste Partie nimmt nie dieselbe wie die letzte */
-  const alleLagen = () => LAGEN.flatMap(l => EREIGNISSE.flatMap(e => UMSCHLAG.map(u => ({ lage: l, ereignis: e, umschlag: u }))));
-  function partie(modell, seed, wunsch = {}, letzte = '') {
-    const L = alleLagen().filter(v => Object.keys(wunsch).every(k => !wunsch[k] || v[k] === wunsch[k])), M = L.filter(v => Object.values(v).join() !== letzte), z = zufall(seed ^ 0x5bd1e995), v = z.einer(M.length ? M : L);
-    return ziehe(modell, v.lage, v.ereignis, v.umschlag, seed);
-  }
+  function partie(modell, seed, wunsch, letzte) { const v = Kern.fall(FAELLE, seed, wunsch, letzte); return ziehe(modell, v.lage, v.ereignis, v.umschlag, seed); }
 
-  return { zufall, zahl, eur, sgn, tz, poly, parse, loese, rechne, START, KLEIN, GROSS, STUFEN, punkteFrage, stimmt, rueckmeldung, MODELLE, LEUTE, Kosten, alleLagen, ziehe, partie, fragen, werteMenge, berichtMenge, werteVertrag, berichtVertrag, FENSTER, SPIEL };
+  return { sgn, loese, rueckmeldung, MODELLE, LEUTE, FAELLE, ziehe, partie, fragen, werteMenge, berichtMenge, werteVertrag, berichtVertrag };
 })();
 if (typeof module !== 'undefined') module.exports = Preiskampf;

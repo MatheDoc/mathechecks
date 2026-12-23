@@ -95,7 +95,7 @@ Der Teil ist beide Male derselbe, das Ganze nicht. Deshalb sind $P_A(B)$ und $P_
 - **„oder“**, z. B. $P(A\cup B)$: Summe von drei inneren Feldern.
 - **„entweder … oder“**, $P(A\cup B)-P(A\cap B)$ bzw. $P(A\cap\overline{B})+P(\overline{A}\cap B)$: Summe von zwei inneren Feldern.
 - **Bedingte Wahrscheinlichkeit:** $P_A(B)=\frac{P(A\cap B)}{P(A)}$ und $P_B(A)=\frac{P(A\cap B)}{P(B)}$.
-- **Unabhängigkeit prüfen:** Ist $P(A)\cdot P(B)=P(A\cap B)$, so sind $A$ und $B$ stochastisch unabhängig, sonst abhängig. Ein inneres Feld genügt.
+- **Unabhängigkeit prüfen:** Ist $P(A)\cdot P(B)=P(A\cap B)$, so sind $A$ und $B$ stochastisch unabhängig, sonst abhängig. Unabhängig heißt: Ob $A$ eintritt, ändert die Wahrscheinlichkeit von $B$ nicht. Ein inneres Feld genügt.
 - $P(A\cup\overline{A})=1$ (tritt immer ein), $P(A\cap\overline{A})=0$ (tritt nie ein).
 </section>
 
@@ -136,7 +136,7 @@ Die Kreisziffern stehen für die Werte einer vollständig ausgefüllten Vier-Fel
 </div>
 
 <div class="ab-loesung" data-titel="Aufgabe 2" markdown="1">
-- $P(\overline{A}\cup B)=①+③+④$ (alle inneren Felder außer $A\cap\overline{B}$)
+- $P(\overline{A}\cup B)=①+③+④$ (alle inneren Felder außer $A\cap\overline{B}$); auch richtig: $①+⑥$ oder $1-②$
 - $P(A\cup B)-P(A\cap B)=②+③$
 - $P_A(\overline{B})=\frac{②}{⑤}$ (Bedingung $A$: Rand der Spalte $A$)
 - $P_{\overline{B}}(A)=\frac{②}{⑧}$ (Bedingung $\overline{B}$: Rand der Zeile $\overline{B}$)
@@ -156,7 +156,7 @@ Für die Ultraschallprüfung der Fahrradrahmen ($D$: Ein Rahmen hat einen Haarri
 | $\Sigma$ | $0{,}04$ | $0{,}96$ | $1$ |
 {: .vft-table}
 
-Vervollständige die Lösung. Runde auf vier Nachkommastellen.
+Vervollständige die Lösung.
 
 a) Bestimme die Wahrscheinlichkeit, dass sich das Gerät irrt.
 
@@ -168,7 +168,7 @@ $$
 P_D(G)=\frac{P(D\cap G)}{P(\luecke[15mm])}=\frac{\luecke[20mm]}{\luecke[20mm]}=\luecke[20mm]
 $$
 
-c) Bestimme die Wahrscheinlichkeit, dass ein Rahmen, bei dem das Gerät Alarm schlägt, einen Haarriss hat.
+c) Bestimme die Wahrscheinlichkeit, dass ein Rahmen, bei dem das Gerät Alarm schlägt, einen Haarriss hat. Runde auf vier Nachkommastellen.
 
 $$
 \luecke[20mm]=\frac{P(D\cap G)}{P(\luecke[15mm])}=\frac{\luecke[20mm]}{\luecke[20mm]}\approx\luecke[20mm]
@@ -221,7 +221,7 @@ g) Falsch: $P(A)\cdot P(B)=0{,}3\cdot 0{,}54=0{,}162=P(A\cap B)$, die Ereignisse
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 5</h3>
 
-Bei einer Verkehrszählung werden Personen auf dem Fahrrad erfasst. Wir betrachten die Ereignisse $A$: Eine Person trägt einen Helm, und $B$: Eine Person fährt ein E-Bike.
+Bei einer Verkehrszählung werden Personen auf dem Fahrrad erfasst. Wir betrachten die Ereignisse $A$: Eine Person trägt einen Helm, und $B$: Eine Person fährt ein E‑Bike.
 
 |                | $A$ | $\overline{A}$ | $\Sigma$ |
 | --- | --- | --- | --- |
@@ -243,19 +243,19 @@ a) Gib zu jeder Rechnung an, welche Wahrscheinlichkeit damit bestimmt wird, in S
 </tbody>
 </table>
 
-b) In einem Bericht steht: „Wer ein E-Bike fährt, trägt häufiger einen Helm als Personen auf anderen Fahrrädern.“ Beurteile die Aussage mit zwei Werten aus a).
+b) In einem Bericht steht: „Wer ein E‑Bike fährt, trägt häufiger einen Helm als Personen auf anderen Fahrrädern.“ Beurteile die Aussage mit zwei Werten aus a).
 
 <div class="ab-raum" style="--zeilen:3"></div>
 
 <div class="ab-loesung" data-titel="Aufgabe 5" markdown="1">
 a)
 
-- $\frac{0{,}18}{0{,}3}=P_B(A)$: Wahrscheinlichkeit, dass eine Person mit E-Bike einen Helm trägt.
-- $\frac{0{,}18}{0{,}45}=P_A(B)$: Wahrscheinlichkeit, dass eine Person mit Helm ein E-Bike fährt.
-- $0{,}18+0{,}12+0{,}43=P(\overline{A}\cup B)$: Wahrscheinlichkeit, dass eine Person keinen Helm trägt oder ein E-Bike fährt.
-- $\frac{0{,}27}{0{,}7}=P_{\overline{B}}(A)$: Wahrscheinlichkeit, dass eine Person ohne E-Bike einen Helm trägt.
+- $\frac{0{,}18}{0{,}3}=P_B(A)$: Wahrscheinlichkeit, dass eine Person mit E‑Bike einen Helm trägt.
+- $\frac{0{,}18}{0{,}45}=P_A(B)$: Wahrscheinlichkeit, dass eine Person mit Helm ein E‑Bike fährt.
+- $0{,}18+0{,}12+0{,}43=P(\overline{A}\cup B)$: Wahrscheinlichkeit, dass eine Person keinen Helm trägt oder ein E‑Bike fährt.
+- $\frac{0{,}27}{0{,}7}=P_{\overline{B}}(A)$: Wahrscheinlichkeit, dass eine Person ohne E‑Bike einen Helm trägt.
 
-b) Die Aussage stimmt: Mit E-Bike tragen 60&nbsp;% einen Helm ($P_B(A)=0{,}6$), ohne E-Bike nur etwa 38,57&nbsp;% ($P_{\overline{B}}(A)\approx 0{,}3857$). Der Wert $P_A(B)=0{,}4$ hilft hier nicht, er bezieht sich auf die Personen mit Helm.
+b) Die Aussage stimmt: Mit E‑Bike tragen 60&nbsp;% einen Helm ($P_B(A)=0{,}6$), ohne E‑Bike nur etwa 38,57&nbsp;%, denn $P_{\overline{B}}(A)\approx 0{,}3857$. Der Wert $P_A(B)=0{,}4$ hilft hier nicht, er bezieht sich auf die Personen mit Helm.
 </div>
 </section>
 
@@ -273,7 +273,7 @@ Von zwei Ereignissen $A$ und $B$ sind nur die Randwerte $P(A)=0{,}6$ und $P(B)=0
 a) Trage die fehlenden Werte in Abhängigkeit von $x$ in die Vier-Felder-Tafel ein.
 
 <div style="display:flex; align-items:center; gap:8mm">
-<div style="flex:1 1 48%; min-width:0">
+<div style="flex:1 1 62%; min-width:0">
 <table class="ab-ausfuelltabelle vft-table">
 <thead><tr><th></th><th>$A$</th><th>$\overline{A}$</th><th>$\Sigma$</th></tr></thead>
 <tbody>
@@ -283,14 +283,14 @@ a) Trage die fehlenden Werte in Abhängigkeit von $x$ in die Vier-Felder-Tafel e
 </tbody>
 </table>
 </div>
-<div style="flex:1 1 52%; min-width:0" markdown="1">
+<div style="flex:1 1 38%; min-width:0" markdown="1">
 b) Bestimme den Wert von $x$, für den $A$ und $B$ stochastisch unabhängig sind.
 
 <div class="ab-raum" style="--zeilen:2"></div>
 </div>
 </div>
 
-c) Bestimme den größten Wert, den $x$ annehmen kann. Berechne dafür $P_A(B)$ und $P_B(A)$ und erkläre, was der Wert von $P_B(A)$ über die Ereignisse aussagt.
+c) Bestimme den größten Wert, den $x$ annehmen kann. Berechne für diesen Wert von $x$ auch $P_A(B)$ und $P_B(A)$ und erkläre, was der Wert von $P_B(A)$ über die Ereignisse aussagt.
 
 <div class="ab-raum" style="--zeilen:5"></div>
 

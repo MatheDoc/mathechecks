@@ -5,7 +5,7 @@ fehlvorstellung: "Beim Schnittpunkt werden Menge und Preis vertauscht, weil die 
 ---
 ## Aufgabe
 
-Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunktion $p_A$ eines Marktes ($x$ in ME, $p$ in GE/ME). Bestimme anhand des Diagramms den Höchstpreis, die Sättigungsmenge, den Mindestangebotspreis, das Marktgleichgewicht und den Umsatz im Marktgleichgewicht.
+Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunktion $p_A$ eines Marktes ($x$ in ME, $p$ in GE/ME). Bestimme die Kennzahlen und den Umsatz im Marktgleichgewicht.
 
 {% include graph.html
    funktionen='[
@@ -25,10 +25,10 @@ Das Diagramm zeigt die Graphen der Nachfragefunktion $p_N$ und der Angebotsfunkt
 
 ## Fehlerhafte Lösung
 
-- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $90$. Der Höchstpreis beträgt $90$ GE/ME.
-- **Sättigungsmenge:** Der Graph von $p_N$ schneidet die $x$-Achse bei $30$. Die Sättigungsmenge beträgt $30$ ME.
-- **Mindestangebotspreis:** Der Graph von $p_A$ schneidet die $y$-Achse bei $30$. Der Mindestangebotspreis beträgt $30$ GE/ME.
-- **Marktgleichgewicht:** Die Graphen schneiden sich im Punkt $(20\mid 45)$. Wie viel gekauft wird, hängt vom Preis ab, also steht der Preis an erster Stelle: Der Gleichgewichtspreis beträgt $20$ GE/ME, die Gleichgewichtsmenge $45$ ME.
+- **Höchstpreis:** Der Graph von $p_N$ schneidet die $y$-Achse bei $90$, also $p_H=90$ GE/ME.
+- **Sättigungsmenge:** Der Graph von $p_N$ schneidet die $x$-Achse bei $30$, also $x_S=30$ ME.
+- **Mindestangebotspreis:** Der Graph von $p_A$ schneidet die $y$-Achse bei $30$, also $p_M=30$ GE/ME.
+- **Marktgleichgewicht:** Die Graphen schneiden sich im Punkt $(20\mid 45)$. Wie viel gekauft wird, hängt vom Preis ab, also steht der Preis an erster Stelle: $p_G=20$ GE/ME und $x_G=45$ ME.
 - **Umsatz im Marktgleichgewicht:** $U_G=45\cdot 20=900$ GE.
 
 ## Auflösung

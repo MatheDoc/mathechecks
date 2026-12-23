@@ -4,94 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velotec: Preiskampf · Prototyp</title>
-<script>window.MathJax = { tex: { inlineMath: [['$', '$']] }, options: { enableMenu: false } };</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+<link rel="stylesheet" href="../kapitel-baustein/kapitel.css">
 <style>
   :root { --bg: #0d0906; --panel: rgba(30,23,17,.97); --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
-    --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --erloes: #38c8e8; --kosten: #ff9a3c; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a; }
-  * { box-sizing: border-box; }
-  html, body { min-height: 100%; }
-  body { margin: 0; color: var(--body); background: var(--bg); font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
-  h1, h2, h3, p { margin: 0; } h1, h2 { color: var(--text); letter-spacing: -.01em; }
-  h1 { font: 800 54px/1 Bahnschrift, "Arial Narrow", system-ui; text-transform: uppercase; }
-  h2 { font-size: 21px; line-height: 1.25; } h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 600; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
-  .narrow { display: none; padding: 10px 16px; background: var(--panel-hi); text-align: center; font-size: 14px; }
-  @media (max-width: 1040px) { .narrow { display: block; } }
-  #kulisse { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-  #app { max-width: 1320px; min-width: 1000px; margin: 0 auto; padding: 10px 24px 24px; }
-  .top { display: flex; align-items: center; gap: 16px; padding: 4px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-  .brand { font: 800 19px/1 Bahnschrift, "Arial Narrow", system-ui; color: var(--text); letter-spacing: .08em; text-transform: uppercase; } .brand i { color: var(--akzent); font-style: normal; }
-  .sp { flex: 1; } .dim { color: var(--dim); } .small { font-size: 14px; } .gain { color: var(--gain); } .loss { color: var(--loss); } .hell { color: var(--text); }
-  .schritte { display: flex; gap: 5px; align-items: center; }
-  .schritte i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.2); } .schritte i.e { width: 24px; border-radius: 5px; }
-  .schritte i.allein, .schritte i.gut { background: var(--gain); } .schritte i.tipp, .schritte i.brauchbar { background: var(--akzent); } .schritte i.kauf, .schritte i.daneben { background: var(--loss); }
-  .schritte i.jetzt { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
-  .punkte { display: inline-flex; align-items: baseline; gap: 9px; padding: 7px 14px; border-radius: 10px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18); font-size: 13px; color: var(--dim); }
-  .punkte b { font: 700 20px/1 Consolas, ui-monospace, monospace; color: var(--akzent); min-width: 48px; text-align: right; }
-  .punkte.minus b { color: var(--loss); }
-  .quit { background: none; border: 0; color: var(--dim); font-size: 20px; line-height: 1; padding: 6px 8px; min-height: 32px; }
-  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; box-shadow: 0 18px 44px -22px #000; }
-  .buero { display: grid; grid-template-columns: 1fr 1.45fr 1.05fr; gap: 16px; align-items: start; }
-  .stack > * + * { margin-top: 14px; }
-  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .btn { background: var(--akzent); color: #1a1400; border: 0; border-radius: 9px; padding: 10px 18px; font-weight: 700; min-height: 42px; } .btn:hover { filter: brightness(1.1); }
-  .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,220,180,.35); font-weight: 600; } .btn.ghost:hover { background: var(--panel-hi); }
-  .btn.klein { min-height: 32px; padding: 4px 12px; font-size: 14px; }
-  input[type=text] { background: var(--tief); border: 1px solid rgba(255,220,180,.35); color: var(--text); border-radius: 8px; padding: 8px 10px; font: 600 15px Consolas, ui-monospace, monospace; }
-  input.gross { width: 170px; font-size: 22px; padding: 9px 12px; color: var(--akzent); text-align: right; }
-  input.ko { width: 100%; padding: 6px 7px; text-align: right; }
-  .akte { background: var(--tief); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; line-height: 1.75; overflow-x: auto; }
-  .notiz { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; line-height: 1.4; } .notiz li { padding: 2px 0 2px 11px; border-left: 2px solid var(--akzent); margin-bottom: 6px; } .notiz li.wichtig { color: var(--text); font-weight: 600; }
-  .person { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: start; } .person svg { width: 92px; height: 92px; display: block; }
-  .rede { position: relative; background: #f4ead9; color: #22190f; border-radius: 14px; padding: 13px 17px; font-size: 19px; line-height: 1.42; font-weight: 500; }
-  .rede::before { content: ""; position: absolute; left: -9px; top: 32px; border: 9px solid transparent; border-left: 0; border-right-color: #f4ead9; }
-  .rede b.wer { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #7a5a2a; margin-bottom: 3px; }
-  .rede.kurz { font-size: 16px; padding: 9px 14px; } .rede.kurz::before { top: 18px; } .person.kurz { grid-template-columns: 52px 1fr; gap: 14px; } .person.kurz svg { width: 52px; height: 52px; }
-  .antwort { margin: 16px 0 0 108px; } .antwort .row { min-height: 46px; }
-  .kasten { margin-top: 12px; padding: 9px 13px; border-radius: 9px; background: var(--panel-hi); border-left: 3px solid var(--akzent); color: var(--text); } .kasten b.t { display: block; font-size: 13px; color: var(--akzent); }
-  .kasten.falsch { border-color: var(--loss); } .kasten.falsch b.t { color: var(--loss); } .kasten.richtig { border-color: var(--gain); } .kasten.richtig b.t { color: var(--gain); }
-  .meldung { min-height: 22px; margin-top: 6px; font-size: 14px; color: var(--loss); }
-  .auftrag { color: var(--text); font-size: 19px; font-weight: 650; line-height: 1.35; padding-left: 13px; border-left: 3px solid var(--akzent); }
-  .lg { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 5px 0 12px; vertical-align: -1px; } .lg.e { margin-left: 0; }
-  canvas { display: block; width: 100%; } .bild { background: var(--tief); border-radius: 10px; }
-  .aus { font: 600 15px Consolas, ui-monospace, monospace; color: var(--akzent); min-height: 24px; margin-top: 6px; }
+    --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
+    --rand: rgba(255,220,180,.35); --kopf: #4a3926; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
+  .buero { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1.4fr) minmax(0, 1.05fr); }
+  input.gross { width: 170px; }
+  .akte { background: var(--tief); border: 1px solid var(--border); border-radius: 10px; padding: 8px; line-height: 1.65; font-size: 13.5px; }
   .gl { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 5px 5px; align-items: center; margin-top: 8px; font-size: 14px; }
-  .werk { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 11px; }
-  details summary { cursor: pointer; color: var(--dim); font-size: 14px; } details[open] summary { color: var(--text); margin-bottom: 6px; }
-  .modelle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
-  .modell { display: flex; flex-direction: column; align-items: flex-start; text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; transition: transform .15s, border-color .15s; } .modell:hover, .modell:focus-visible { border-color: var(--akzent); transform: translateY(-3px); }
-  .modell canvas { width: 100%; height: 170px; } .modell h2 { font: 800 27px/1.1 Bahnschrift, "Arial Narrow", system-ui; text-transform: uppercase; } .modell .best { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--akzent); }
-  .hero { padding: 26px 0 4px; max-width: 830px; } .hero p { font-size: 18px; margin-top: 12px; } .hero .sub { font: 600 13px system-ui; letter-spacing: .18em; text-transform: uppercase; color: var(--akzent); margin-bottom: 9px; }
-  .zaehler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .zaehler > div { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; } .zaehler b { display: block; font: 700 23px/1.25 Consolas, ui-monospace, monospace; color: var(--text); } .zaehler b.gain { color: var(--gain); } .zaehler b.loss { color: var(--loss); }
-  .bericht { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; } .bericht p + p { margin-top: 8px; }
-  .stempel { display: inline-block; padding: 5px 13px; border-radius: 8px; font-weight: 700; border: 2px solid currentColor; white-space: nowrap; } .stempel.gut { color: var(--gain); } .stempel.brauchbar { color: var(--akzent); } .stempel.daneben { color: var(--dim); }
-  table { border-collapse: collapse; width: 100%; } td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; } td.n { text-align: right; white-space: nowrap; font: 700 16px Consolas, ui-monospace, monospace; } tr.summe td { border-bottom: 0; border-top: 2px solid var(--dim); color: var(--text); font-weight: 700; }
-  .plus { position: fixed; right: 90px; top: 54px; font: 800 28px Bahnschrift, system-ui; pointer-events: none; animation: hoch 1.3s ease-out forwards; z-index: 5; } @keyframes hoch { from { opacity: 0; transform: translateY(18px); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-14px); } }
-  #app.neu .frisch { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { #app.neu .frisch, .plus { animation-duration: .01s; } .plus { display: none; } .modell { transition: none; } }
 </style>
 </head>
 <body>
-<div class="narrow">Das Spiel ist für einen breiten Bildschirm gebaut (Laptop, Tablet quer).</div>
-<canvas id="kulisse" aria-hidden="true"></canvas>
-<div id="app"></div>
+<script src="../kapitel-baustein/kern.js"></script>
+<script src="../kapitel-baustein/kapitel.js"></script>
 <script src="logik.js"></script>
 <script>
 'use strict';
 (() => {
-  const P = Preiskampf, { zahl, eur, sgn, tz, poly, LEUTE, MODELLE } = P, app = document.getElementById('app');
-  const Q = new URLSearchParams(location.search), RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches, FAST = Q.has('fast') || RUHIG;
-  const F = { erloes: '#38c8e8', kosten: '#ff9a3c', gain: '#5fe39a', loss: '#ff7a8a', akzent: '#ffd24a', dim: '#a39686', text: '#f6f0e8' };
-  const LAGER = 'prototyp-preiskampf';
-  const lies = () => { try { return JSON.parse(localStorage.getItem(LAGER)) || {}; } catch (e) { return {}; } }, merke = d => { try { localStorage.setItem(LAGER, JSON.stringify(d)); } catch (e) { /* ohne Speicher gilt der Stand bis zum Neuladen */ } };
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  /* Ablauf: fünf Fragen, Entscheidung, Lauf, drei Fragen, Entscheidung, Lauf, Bilanz */
-  const ABLAUF = [0, 1, 2, 3, 4].map(i => ({ typ: 'frage', i })).concat({ typ: 'menge' }, { typ: 'laufMenge' }, [5, 6, 7].map(i => ({ typ: 'frage', i })), { typ: 'vertrag' }, { typ: 'laufVertrag' }, { typ: 'bilanz' });
-  let S = null, raf = 0, letzter = '';
+  const K = Kapitel, P = Preiskampf, { zahl, eur, ganz, GROSS } = Kern, { sgn, MODELLE } = P, { set, fit } = K;
+  const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c' };
 
-  /* ================= Bilder: Anhänger, Leute, Kulisse ================= */
+  /* ================= Bilder: Anhänger, Kulisse ================= */
   /* Anhänger mit Radaufstandspunkt (x, y), Breite etwa 60·s */
   function anhaenger(c, x, y, s, key, col, linie = '#1a120a') {
     c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = c.lineCap = 'round'; c.fillStyle = col; c.strokeStyle = linie; c.lineWidth = 2;
@@ -107,98 +41,40 @@
       c.fillStyle = '#8fb7c9'; c.beginPath(); c.arc(-2, -33, 8, 0, 7); c.fill(); c.stroke(); c.lineWidth = 1.5; c.beginPath(); c.moveTo(-12, -44); c.lineTo(-6, -44); c.stroke(); }
     c.fillStyle = '#1a120a'; c.strokeStyle = '#d9cdbd'; c.lineWidth = 2; c.beginPath(); c.arc(0, -8, 8.5, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.arc(0, -8, 2, 0, 7); c.stroke(); c.restore();
   }
-  /* Leute: gleiche Büste, je Rolle Hautton, Haar, Kleidung und ein Merkmal */
-  const BUESTE = { buch: ['#e8b88f', '#5a3a22', '#4f7f8f', 'brille'], meister: ['#c98a5e', '#2b2019', '#2f5f9e', 'kappe'], vertrieb: ['#8a5a3c', '#1b1310', '#c4563f', 'locken'], einkauf: ['#f0c9a4', '#b9813f', '#5f7f45', 'bart'], chefin: ['#e9bd98', '#c9c4bd', '#6d4a7d', 'kette'],
-    bank: ['#d9a37a', '#3a2a20', '#2c3444', 'krawatte'], miete: ['#f1cdb0', '#a03c2c', '#8a7340', 'dutt'], stahl: ['#b97f58', '#3b3b3b', '#c7762a', 'helm'], kette: ['#efc6a0', '#1f1a17', '#1f6f5c', 'krawatte'] };
-  function kopf(wer) {
-    const [h, haar, k, m] = BUESTE[wer], o = '#22190f';
-    const extra = { brille: `<g fill="none" stroke="${o}" stroke-width="2"><circle cx="41" cy="45" r="6.5"/><circle cx="59" cy="45" r="6.5"/><path d="M47.500 45h5"/></g>`, kappe: `<path d="M28 37c0-24 44-24 44 0z" fill="#d9482f"/><path d="M50 34h32c2 0 2 5-2 5H50z" fill="#b8371f"/>`,
-      locken: `<g fill="${haar}">${[[31, 34], [36, 25], [46, 20], [57, 21], [66, 27], [70, 36], [28, 45], [72, 47]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8"/>`).join('')}</g>`, bart: `<path d="M32 50c2 24 34 24 36 0-6 8-30 8-36 0z" fill="${haar}"/>`,
-      kette: `<path d="M38 74q12 13 24 0" fill="none" stroke="#f3e3c0" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>`, krawatte: `<path d="M50 74l-10-6v10zM50 74l10-6v10z" fill="#f6f0e8"/><path d="M50 75l-4 6 4 17 4-17z" fill="#c4563f"/>`,
-      dutt: `<circle cx="50" cy="16" r="9" fill="${haar}"/>`, helm: `<path d="M26 37c0-28 48-28 48 0z" fill="#ffd24a"/><path d="M22 36h56v5H22z" fill="#e0b02a"/>` }[m];
-    const frisur = ['kappe', 'helm', 'locken'].includes(m) ? '' : `<path d="M30 46c-4-34 44-34 40 0-2-10-8-15-14-16-9 3-20 3-24 6-1 3-1 6-2 10z" fill="${haar}"/>`, lang = ['buch', 'chefin'].includes(wer) ? `<path d="M29 42c-6 30 2 32 4 32h34c2 0 10-2 4-32z" fill="${haar}"/>` : '';
-    return `<svg viewBox="0 0 100 100" role="img" aria-label="${LEUTE[wer]}"><defs><clipPath id="kr-${wer}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="#4a3926"/><g clip-path="url(#kr-${wer})">${lang}<path d="M14 104c0-24 16-32 36-32s36 8 36 32z" fill="${k}"/><path d="M43 60h14v14q-7 7-14 0z" fill="${h}"/><ellipse cx="50" cy="46" rx="19" ry="22" fill="${h}"/>${frisur}<g fill="${o}"><circle cx="42" cy="46" r="2"/><circle cx="58" cy="46" r="2"/></g>${m === 'bart' ? extra : ''}<path d="M44 57q6 4 12 0" fill="none" stroke="${o}" stroke-width="2" stroke-linecap="round"/>${m === 'bart' ? '' : extra}</g></svg>`;
-  }
-  const rede = (wer, text, kurz) => `<div class="person ${kurz ? 'kurz' : 'frisch'}">${kopf(wer)}<div class="rede ${kurz ? 'kurz' : ''}"><b class="wer">${LEUTE[wer]}</b>${text}</div></div>`;
-
-  const kul = document.getElementById('kulisse'), kx = kul.getContext('2d'); let KW = 0, KH = 0, kLetzt = 0;
-  function maleKulisse(t) {
-    const c = kx, W = KW, H = KH, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d0906'); g.addColorStop(.62, '#26170c'); g.addColorStop(1, '#62371a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  function kulisse(c, W, H, t) {
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d0906'); g.addColorStop(.62, '#26170c'); g.addColorStop(1, '#62371a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const x0 = W * .04, w = Math.min(640, W * .46), n = 6, z = w / n, by = H - 124, sx = x0 + w * .8, dunkel = '#070403';
     for (let k = 0; k < 7; k++) { const u = (t * .05 + k / 7) % 1; c.fillStyle = `rgba(255,222,190,${(.13 * (1 - u)).toFixed(3)})`; c.beginPath(); c.arc(sx + 12 + u * 110 + Math.sin(t * .4 + k) * 7, H - 262 - u * 130, 9 + u * 34, 0, 7); c.fill(); }
     c.fillStyle = dunkel; c.fillRect(sx, H - 256, 24, 150); c.beginPath(); c.moveTo(x0, H); c.lineTo(x0, by); for (let i = 0; i < n; i++) { c.lineTo(x0 + (i + 1) * z, by - 46); c.lineTo(x0 + (i + 1) * z, by); } c.lineTo(x0 + w, H); c.fill();
     c.font = '800 24px Bahnschrift, "Arial Narrow", system-ui'; c.fillStyle = 'rgba(255,210,74,.8)'; c.fillText('V E L O T E C', x0 + 20, by + 34);
-    for (let k = 0; k < 34; k++) { const r = Math.sin(k * 127.1 + 311.7) * 43758.5453, q = r - Math.floor(r); if (q > .4) { c.fillStyle = `rgba(255,190,100,${(.1 + q * .35).toFixed(2)})`; c.fillRect(x0 + 18 + (k % 17) * 36, by + 52 + Math.floor(k / 17) * 32, 21, 16); } }
+    for (let k = 0; k < 34; k++) { const q = K.wirr(k); if (q > .4) { c.fillStyle = `rgba(255,190,100,${(.1 + q * .35).toFixed(2)})`; c.fillRect(x0 + 18 + (k % 17) * 36, by + 52 + Math.floor(k / 17) * 32, 21, 16); } }
     const lx = W * .68, lw = W * .28; c.fillStyle = dunkel; c.fillRect(lx, H - 84, lw, 84); c.beginPath(); c.moveTo(lx - 8, H - 84); c.lineTo(lx + lw / 2, H - 112); c.lineTo(lx + lw + 8, H - 84); c.fill();
-    const key = S ? S.s.modell.key : MODELLE[Math.floor(t / 40) % 3].key, ax = (t * 34) % (W + 500) - 150; anhaenger(c, ax, H - 3, 1.15, key, 'rgba(255,200,144,.75)');
-  }
-  function passe() { const r = devicePixelRatio || 1; KW = innerWidth; KH = innerHeight; kul.width = KW * r; kul.height = KH * r; kx.setTransform(r, 0, 0, r, 0, 0); maleKulisse(performance.now() / 1000); if (S && S.zeichne) S.zeichne(); }
-  addEventListener('resize', passe);
-  if (!RUHIG) requestAnimationFrame(function lauf(now) { if (now - kLetzt > 50) { kLetzt = now; maleKulisse(now / 1000); } requestAnimationFrame(lauf); });
-
-  /* ================= Gerüst ================= */
-  const satz = el => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {}); };
-  const summe = () => S.log.reduce((a, l) => a + l.punkte, 0), stand = () => P.START + (S ? summe() : 0);
-  function render() {
-    cancelAnimationFrame(raf); raf = 0; if (S) S.maus = null; const key = S ? S.nr + '' : 'home'; app.classList.toggle('neu', key !== letzter); if (key !== letzter) scrollTo(0, 0); letzter = key;
-    if (S) S.zeichne = null;
-    ({ home, frage, menge, vertrag, laufMenge, laufVertrag, bilanz })[S ? ABLAUF[S.nr].typ : 'home'](); satz(app);
-  }
-  function topbar() {
-    const aktiv = ABLAUF[S.nr], punkte = ABLAUF.map((a, i) => { if (a.typ !== 'frage' && a.typ !== 'menge' && a.typ !== 'vertrag') return ''; const l = S.log.find(v => v.nr === i); return `<i class="${a.typ === 'frage' ? '' : 'e'} ${l ? l.wie : ''} ${i === S.nr || (/^lauf/.test(aktiv.typ) && i === S.nr - 1) ? 'jetzt' : ''}"></i>`; }).join('');
-    return `<div class="top"><span class="brand">Velo<i>tec</i></span><span class="schritte" title="Fragen und Entscheidungen">${punkte}</span><span class="dim small">Preiskampf mit dem ${S.s.modell.name}</span><span class="sp"></span><span class="punkte ${stand() < 0 ? 'minus' : ''}">Punkte <b>${zahl(stand(), 0)}</b></span><button class="quit" data-act="ende" title="Beenden" aria-label="Beenden">✕</button></div>`;
-  }
-  function buche(eintrag) {
-    S.log.push({ nr: S.nr, ...eintrag });
-    if (!RUHIG && eintrag.punkte && !S.still) { const d = document.createElement('div'); d.className = 'plus ' + (eintrag.punkte > 0 ? 'gain' : 'loss'); d.textContent = (eintrag.punkte > 0 ? '+' : '−') + Math.abs(eintrag.punkte); document.body.append(d); setTimeout(() => d.remove(), 1300); }
-  }
-  const pkt = v => (v > 0 ? '+' : v < 0 ? '−' : '') + zahl(Math.abs(v), 0);
-
-  /* ================= Startseite: Modell wählen ================= */
-  function home() {
-    const d = lies(), b = d.best || {}, alle = Object.values(b);
-    app.innerHTML = `<div class="hero"><div class="sub">Velotec führen · Kapitel Preiskampf</div><h1>Womit gehst du in den Preiskampf?</h1>
-      <p>Ein Importeur drückt die Preise, und du leitest das Werk. Such dir ein Modell aus. Danach kommen deine Leute mit Fragen, und du entscheidest, was gebaut und was unterschrieben wird.</p></div>
-      <div class="modelle">${MODELLE.map(m => `<button class="modell" data-act="start" data-k="${m.key}"><canvas data-bild="${m.key}"></canvas><h2>${m.name}</h2><p class="hell">${m.art}</p><p style="margin-top:6px">${m.text}</p>${b[m.key] != null ? `<span class="best">Bestes Ergebnis: ${pkt(b[m.key])} Punkte</span>` : ''}</button>`).join('')}</div>
-      <p class="dim" style="margin-top:18px">${alle.length ? `Dein Stand: <b class="hell">${zahl(P.START + Math.max(...alle), 0)} Punkte</b>. Es zählt immer dein bestes Ergebnis. ` : `Du startest mit ${P.START} Punkten. `}Ein Rechner ist eingebaut, ein Zettel hilft. Jede Partie bringt neue Zahlen.</p>`;
-    app.querySelectorAll('[data-bild]').forEach(c => { const x = fit(c), W = c.clientWidth, H = c.clientHeight; x.fillStyle = 'rgba(255,200,140,.12)'; x.beginPath(); x.ellipse(W / 2, H - 14, 105, 9, 0, 0, 7); x.fill(); anhaenger(x, W / 2, H - 14, 2.6, c.dataset.bild, F.akzent); });
-  }
-  function start(key, seed, wunsch) {
-    const d = lies(), sd = seed || Math.floor(Math.random() * 2e9) + 1, s = P.partie(key, sd, wunsch, d.letzte || '');
-    merke({ ...d, letzte: [s.lage, s.ereignis, s.umschlag].join() });
-    S = { s, F: P.fragen(s), nr: 0, log: [], ein: '', tipp: false, fehler: '', zeichne: null, notiz: [], r: { t: '', x: '', a: '', b: '', c: '', d: '' } };
+    const key = K.S ? K.S.s.modell.key : MODELLE[Math.floor(t / 40) % 3].key, ax = (t * 34) % (W + 500) - 150; anhaenger(c, ax, H - 3, 1.15, key, 'rgba(255,200,144,.75)');
   }
 
-  /* ================= Büro: linke Spalte Lage, rechte Spalte Diagramm und Rechner ================= */
-  const zweit = () => S.nr > ABLAUF.findIndex(a => a.typ === 'laufMenge');
-  const neuBekannt = () => S.log.some(l => l.id === 'term');
-  function links() {
-    const { s } = S, z = zweit(), k = z && neuBekannt() ? s.g : s.f, name = s.modell.name;
+  /* ================= Links Lage, rechts Diagramm und Rechner ================= */
+  const zweit = () => K.ab(5), neuBekannt = () => K.geloest(5);   /* Frage 5 fragt nach der neuen Kostenfunktion */
+  function links(s) {
+    const z = zweit(), neu = z && neuBekannt(), miete = s.ereignis === 'miete', k = neu ? s.g : s.f, name = s.modell.name;
     const lage = !z ? `<h2>Ein Importeur drückt die Preise</h2><p style="margin-top:7px">Bisher brachte ein ${name} ${eur(s.p0)}. Seit dieser Woche gibt es beim Importeur einen ähnlichen für <b class="hell">${eur(s.p)}</b>. Wer mehr verlangt, verkauft nichts.</p>`
-      : s.ereignis === 'miete' ? `<h2>Die Halle wird teurer</h2><p style="margin-top:7px">Die Vermieterin verlangt ab dem nächsten Quartal <b class="hell">${eur(s.dl)} mehr</b> im Quartal.</p>` : `<h2>Das Material wird teurer</h2><p style="margin-top:7px">Der Stahlhändler hebt die Preise an. Ab dem nächsten Quartal steckt in jedem ${name} Material für <b class="hell">${eur(s.dl)} mehr</b>.</p>`;
-    return `<div class="stack"><div class="panel"><h3 style="margin-bottom:5px">Die Lage</h3>${lage}</div>
-      <div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">${z ? (neuBekannt() ? 'Kosten im Quartal, neu:' : 'Kosten im Quartal, <span class="loss">vor der Erhöhung</span>:') : 'Kosten im Quartal:'}<br>$K(x)=${k.tex}$<br><span class="small dim">$x$: Zahl der Anhänger, $K(x)$ in €</span></div>
-        <p class="small" style="margin-top:8px">${z ? '' : `Preis bisher: ${eur(s.p0)}, jetzt: ${eur(s.p)}<br>`}Höchstens ${zahl(s.cap)} Anhänger im Quartal</p></div>
-      <div class="panel"><h3>Dein Notizblock</h3>${S.notiz.length ? `<ul class="notiz">${S.notiz.filter(n => n.wichtig || !z || n.zwei).reverse().map(n => `<li class="${n.wichtig ? 'wichtig' : ''}">${n.t}</li>`).join('')}</ul>` : '<p class="small dim" style="margin-top:6px">Hier sammelt sich, was du herausfindest.</p>'}</div></div>`;
+      : miete ? `<h2>Die Halle wird teurer</h2><p style="margin-top:7px">Die Vermieterin verlangt ab dem nächsten Quartal <b class="hell">${eur(s.dl)} mehr</b> im Quartal.</p>` : `<h2>Das Material wird teurer</h2><p style="margin-top:7px">Der Stahlhändler hebt die Preise an. Ab dem nächsten Quartal steckt in jedem ${name} Material für <b class="hell">${eur(s.dl)} mehr</b>.</p>`;
+    const notiz = K.S.notiz.filter(q => q.wert === GROSS || !z || q.zwei).map(q => ({ t: (z && !q.zwei ? 'Vorher: ' : '') + q.merke, wichtig: q.wert === GROSS && !!q.zwei === z }));
+    return `<div class="panel">${lage}</div>
+      <div class="panel"><h3>Unterlagen</h3><div class="akte" style="margin-top:8px">Kosten im Quartal${neu ? ', neu' : z ? ', <span class="loss">vor der Erhöhung</span>' : ''}:<br>$K(x)=${k.tex}$<br><span class="small dim">$x$: Zahl der Anhänger, $K(x)$ in €</span>${neu ? `<br><span class="small">Zahl ${miete ? 'ohne' : 'vor'} $x$: ${zahl(miete ? s.g.d : s.g.c)} <span class="dim">(vorher ${zahl(miete ? s.f.d : s.f.c)})</span></span>` : ''}</div>
+        <p class="small" style="margin-top:8px">Höchstens ${zahl(s.cap)} Anhänger im Quartal</p></div>
+      <div class="panel">${K.notizblock(notiz)}</div>`;
   }
-  function rechts() {
-    const r = S.r;
-    return `<div class="stack"><div class="panel"><div class="row"><h3>${zweit() ? 'Kosten' : 'Einnahmen und Kosten'}</h3></div><canvas id="bild" class="bild" style="height:200px;margin-top:8px"></canvas>
-        <p class="small dim" style="margin-top:6px">${zweit() ? (neuBekannt() ? `<i class="lg e" style="background:${F.kosten}"></i>Kosten neu, gestrichelt vorher` : `<i class="lg e" style="background:${F.kosten}"></i>Kosten vor der Erhöhung`) : `<i class="lg e" style="background:${F.erloes}"></i>Einnahmen bei ${eur(S.s.p)} je Stück<i class="lg" style="background:${F.kosten}"></i>Kosten`}</p></div>
+  function rechts(s) {
+    return `<div class="panel"><div class="row"><h3>${zweit() ? 'Kosten' : 'Einnahmen und Kosten'}</h3></div><canvas id="bild" class="bild" style="height:200px;margin-top:8px"></canvas>
+        <p class="small dim" style="margin-top:6px">${zweit() ? (neuBekannt() ? `<i class="lg e" style="background:${F.kosten}"></i>Kosten neu, gestrichelt vorher` : `<i class="lg e" style="background:${F.kosten}"></i>Kosten vor der Erhöhung`) : `<i class="lg e" style="background:${F.erloes}"></i>Einnahmen bei ${eur(s.p)} je Stück<i class="lg" style="background:${F.kosten}"></i>Kosten`}</p></div>
       <div class="panel"><div class="row" style="justify-content:space-between"><h3>Rechner</h3><button class="btn ghost klein" data-act="kx" title="Kostenfunktion in den Rechner übernehmen">K(x) übernehmen</button></div>
-        <input type="text" id="r-t" aria-label="Rechnung" value="${esc(r.t)}" placeholder="z. B. (80-65)*120" style="width:100%;margin-top:8px" autocomplete="off">
-        <div style="min-height:72px"><label class="row small" id="r-fuer" style="gap:8px;margin-top:6px">für x = <input type="text" id="r-x" value="${esc(r.x)}" style="width:96px" autocomplete="off"></label><div class="aus" id="aus-t"></div></div>
-        <div class="werk"><span class="small">Gleichung lösen</span><div class="gl">${[['a', 'x³ +'], ['b', 'x² +'], ['c', 'x +'], ['d', '= 0']].map(([k, t]) => `<input type="text" class="ko" id="r-${k}" aria-label="Zahl vor ${t}" value="${esc(r[k])}" autocomplete="off"><span>${t}</span>`).join('')}</div><div class="aus" id="aus-g"></div></div></div></div>`;
+        ${K.taschenrechner('z. B. (80-65)*120', { x: true })}
+        <div class="werk"><span class="small">Gleichung lösen</span><div class="gl">${[['a', 'x³ +'], ['b', 'x² +'], ['c', 'x +'], ['d', '= 0']].map(([k, t]) => `${K.rechenfeld(k, `class="ko" aria-label="Zahl vor ${t}"`)}<span>${t}</span>`).join('')}</div><div class="aus" id="aus-g"></div></div></div>`;
   }
   function rechner() {
-    const r = S.r, at = document.getElementById('aus-t'), ag = document.getElementById('aus-g'); if (!at) return;
-    const z = v => { const a = Math.abs(v), n = a >= 1000 ? 2 : 4; let t = zahl(v, n); if (t.includes(',')) t = t.replace(/0+$/, '').replace(/,$/, ''); return t; };
-    document.getElementById('r-fuer').style.display = /x/i.test(r.t) ? '' : 'none'; /* das Feld für x erscheint nur, wenn die Rechnung ein x enthält */
-    const v = P.rechne(r.t, P.parse(r.x)); at.textContent = r.t.trim() ? (v == null ? (/x/i.test(r.t) && P.parse(r.x) == null ? 'Welchen Wert hat x?' : 'Rechnung unvollständig') : '= ' + z(v)) : '';
-    const K = ['a', 'b', 'c', 'd'].map(k => r[k].trim() ? P.rechne(r[k]) : 0), leer = ['a', 'b', 'c'].every(k => !r[k].trim());
-    ag.textContent = leer ? '' : K.some(k => k == null) ? 'Eingabe unvollständig' : (L => L.length ? L.map((x, i) => (L.length > 1 ? `x${'₁₂₃'[i]}` : 'x') + ' ≈ ' + z(x)).join('   ') : 'keine Lösung')(P.loese(...K));
+    const L = ['a', 'b', 'c', 'd'], W = L.map(k => K.feld(k).trim() ? Kern.rechne(K.feld(k)) : 0), leer = L.slice(0, 3).every(k => !K.feld(k).trim());
+    K.el('aus-g').textContent = leer ? '' : W.some(k => k == null) ? 'Eingabe unvollständig' : (L => L.length ? L.map((x, i) => (L.length > 1 ? `x${'₁₂₃'[i]}` : 'x') + ' ≈ ' + K.kurz(x)).join('   ') : 'keine Lösung')(P.loese(...W));
   }
-  function fit(c) { const r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return x; }
   const schritt = v => { const p = 10 ** Math.floor(Math.log10(Math.max(v, 1e-6))), m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
   /* Achsen mit Gitter; y in Tausend € */
   function achsen(x, W, H, o) {
@@ -211,90 +87,29 @@
   const kurve = (x, A, f, xM, col, dash) => { x.strokeStyle = col; x.lineWidth = 2.5; x.setLineDash(dash || []); x.beginPath(); for (let i = 0; i <= 120; i++) x.lineTo(A.X(xM * i / 120), A.Y(f(xM * i / 120))); x.stroke(); x.setLineDash([]); };
   /* Ablesen mit Maus oder Finger: Linie an der Stelle, Punkte auf den Kurven, Werte in ganzen Tausend. Zum Schätzen, die Fragen verlangen genauere Werte. */
   function ablesen(x, A, W, H, xM, kurven) {
-    if (S.maus == null) return; const st = schritt(xM / 100), v = Math.max(0, Math.min(xM, Math.round((S.maus - A.L) / (W - A.L - A.R) * xM / st) * st)), px = A.X(v);
+    const { maus } = K.S; if (maus == null) return; const st = schritt(xM / 100), v = Math.max(0, Math.min(xM, Math.round((maus - A.L) / (W - A.L - A.R) * xM / st) * st)), px = A.X(v);
     x.save(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px, A.T); x.lineTo(px, H - A.B); x.stroke();
     const z = [[`${zahl(v)} Stück`, F.text]]; kurven.forEach(([name, f, col]) => { const y = A.Y(f(v)); if (y >= A.T && y <= H - A.B) { x.fillStyle = col; x.beginPath(); x.arc(px, y, 4.5, 0, 7); x.fill(); } z.push([`${name}: ${zahl(Math.round(f(v) / 1000), 0)} Tsd. €`, col]); });
     x.font = '600 13px system-ui'; const w = Math.max(...z.map(l => x.measureText(l[0]).width)) + 16, h = z.length * 18 + 8, bx = px + 10 + w > W ? Math.max(A.L + 1, px - 10 - w) : px + 10, by = bx > px ? H - A.B - h - 6 : A.T;
     x.fillStyle = 'rgba(12,8,5,.92)'; x.fillRect(bx, by, w, h); x.textAlign = 'left'; z.forEach((l, i) => { x.fillStyle = l[1]; x.fillText(l[0], bx + 8, by + 18 + i * 18); }); x.restore();
   }
   function maleBild() {
-    const c = document.getElementById('bild'); if (!c) return; const x = fit(c), { s } = S, z = zweit(), W = c.clientWidth, H = c.clientHeight, hi = Math.max(s.p * s.cap, s.f.K(s.cap), z ? s.g.K(s.cap) : 0) * 1.04;
+    const c = K.el('bild'), x = fit(c), { s } = K.S, z = zweit(), W = c.clientWidth, H = c.clientHeight, hi = Math.max(s.p * s.cap, s.f.K(s.cap), z ? s.g.K(s.cap) : 0) * 1.04;
     const A = achsen(x, W, H, { xM: s.cap, lo: 0, hi }); if (!z) kurve(x, A, v => s.p * v, s.cap, F.erloes); kurve(x, A, v => s.f.K(v), s.cap, F.kosten, z && neuBekannt() ? [6, 5] : null); if (z && neuBekannt()) kurve(x, A, v => s.g.K(v), s.cap, F.kosten);
     ablesen(x, A, W, H, s.cap, !z ? [['Einnahmen', v => s.p * v, F.erloes], ['Kosten', v => s.f.K(v), F.kosten]] : neuBekannt() ? [['neu', v => s.g.K(v), F.kosten], ['vorher', v => s.f.K(v), F.dim]] : [['Kosten', v => s.f.K(v), F.kosten]]);
   }
-  function buero(mitte) {
-    app.innerHTML = topbar() + `<div class="buero">${links()}<div class="stack">${mitte}</div>${rechts()}</div>`; S.zeichne = maleBild; maleBild(); rechner();
-  }
 
-  /* ================= Fragen ================= */
-  function frage() {
-    const q = S.F[ABLAUF[S.nr].i], l = S.log.find(v => v.nr === S.nr), wert = S.tipp ? q.wert / 2 : q.wert;
-    const auftakt = ABLAUF[S.nr].i === 5 ? (S.s.ereignis === 'miete' ? rede('miete', `Die Halle kostet ab dem nächsten Quartal ${eur(S.s.dl)} mehr. Tut mir leid, meine Kosten steigen auch.`, true) : rede('stahl', `Stahl ist knapp. Rechnet bei jedem ${S.s.modell.name} mit ${eur(S.s.dl)} mehr für Material.`, true)) : '';
-    const tipp = S.tipp && !(l && l.wie === 'kauf') ? `<div class="kasten"><b class="t">Aus dem Büro</b>${q.tipp}</div>` : '';
-    let unten;
-    if (l) unten = l.wie === 'kauf'
-      ? `<div class="kasten"><b class="t">Die Beratung · ${pkt(l.punkte)} Punkte</b><p>${q.weg}</p><p style="margin-top:6px">Antwort: <b>${zahl(q.soll)}${q.einheit ? '\u00a0' + q.einheit : ''}</b></p></div><div class="row" style="margin-top:14px"><button class="btn" data-act="weiter" id="weiter">Weiter</button></div>`
-      : `<div class="kasten richtig"><b class="t">Stimmt · ${pkt(l.punkte)} Punkte</b><b>${zahl(q.soll)}${q.einheit ? '\u00a0' + q.einheit : ''}</b>${Math.abs(q.soll - Math.round(q.soll)) > .005 && q.id !== 'term' ? ' (gerundet)' : ''}<details style="margin-top:4px"><summary>Rechenweg ansehen</summary>${q.weg}</details></div><div class="row" style="margin-top:14px"><button class="btn" data-act="weiter" id="weiter">Weiter</button></div>`;
-    else unten = `<div class="row"><input type="text" class="gross" id="ein" aria-label="Deine Antwort" value="${esc(S.ein)}" autocomplete="off"><span class="hell">${q.einheit}</span><button class="btn" data-act="antwort">Antworten</button><span class="gain small">+${wert}</span></div>
-      <p class="small dim" style="margin-top:4px">${q.einheit === '€' ? 'Auf ganze Euro gerundet genügt.' : q.einheit === 'Stück' ? 'Ganze Stückzahl.' : ''}</p><p class="meldung" id="meldung" role="status"></p>
-      ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)} stimmt nicht</b>${S.fehler}</div>` : ''}${tipp}
-      <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">Beratung beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">Im Büro nachfragen</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
-    buero(`<div class="panel" style="min-height:430px">${auftakt ? auftakt + '<div style="height:14px"></div>' : ''}${rede(q.wer, q.frage)}<div class="antwort">${unten}</div></div>`);
-    const f = document.getElementById(l ? 'weiter' : 'ein'); if (f) f.focus({ preventScroll: true });
-  }
-  function antworte() {
-    const q = S.F[ABLAUF[S.nr].i], v = P.parse(S.ein); const m = document.getElementById('meldung');
-    if (v == null) { m.textContent = 'Trage eine Zahl ein.'; return; }
-    if (P.stimmt(q, v)) return loese(q, S.tipp ? 'tipp' : 'allein');
-    S.falsch = S.ein.trim(); S.fehler = P.rueckmeldung(q, v); S.tipp = true; S.ein = ''; render();
-  }
-  function loese(q, wie) { buche({ id: q.id, wie, punkte: P.punkteFrage(q.wert, wie), was: q, art: 'frage' }); S.notiz.push({ t: q.merke, wichtig: q.wert === P.GROSS, zwei: q.zwei }); render(); }
-  function weiter() { S.nr++; S.ein = ''; S.tipp = false; S.fehler = ''; render(); }
-
-  /* ================= Entscheidungen ================= */
-  function entscheide(vorher, auftrag, ziel, einheit, los) {
-    buero(`<div class="panel" style="min-height:430px">${vorher}<div style="margin-top:20px"><p class="auftrag">${auftrag}</p><p style="margin:9px 0 14px 16px">${ziel}</p>
-      <div class="row" style="margin-left:16px"><input type="text" class="gross" id="ein" aria-label="Deine Entscheidung" value="${esc(S.ein)}" autocomplete="off"><span class="hell">${einheit}</span><button class="btn" data-act="los">${los}</button></div><p class="meldung" id="meldung" role="status" style="margin-left:16px"></p>
-      <p class="small dim" style="margin-left:16px">Bis zu +100 Punkte, nie Abzug. Es gilt der erste Versuch.</p></div></div>`);
-    document.getElementById('ein').focus({ preventScroll: true });
-  }
-  function menge() {
-    entscheide(rede('buch', 'Ich fürchte, bei dem Preis legen wir bei jedem Anhänger drauf.', true) + '<div style="height:10px"></div>' + rede('meister', 'Stillstand ist auch teuer. Die Halle kostet weiter, ob wir bauen oder nicht.', true),
-      `Wie viele ${S.s.modell.mz} lässt du in diesem Quartal bauen?`, 'Ziel: möglichst viel Gewinn oder möglichst wenig Verlust. 0 heißt: Das Werk steht still.', 'Stück', 'Bauen lassen');
-  }
-  function vertrag() {
-    entscheide(rede('kette', `Wir kaufen ein Jahr lang ${S.s.modell.mz} zu einem festen Preis. Er steht in diesem Umschlag. Nenn mir zuerst deinen Mindestpreis: Liegt unser Preis nicht darunter, gilt <b>unser</b> Preis. Sonst gehen wir.`),
-      'Welchen Mindestpreis nennst du?', 'Kommt der Vertrag zustande, stellt der Meister in jedem der vier Quartale die beste Stückzahl ein. Sonst verpachtest du das Werk für das Jahr. Dann entfallen alle Kosten, auch die festen: kein Gewinn, kein Verlust.', '€', 'Umschlag öffnen');
-  }
-  function los() {
-    const v = P.parse(S.ein), m = document.getElementById('meldung'), menge_ = ABLAUF[S.nr].typ === 'menge', { s } = S;
-    if (v == null || v < 0) { m.textContent = menge_ ? 'Trage eine Stückzahl ein, 0 für Stillstand.' : 'Trage einen Preis ein.'; return; }
-    if (menge_ && v > s.cap) { m.textContent = `Mehr als ${zahl(s.cap)} schafft das Werk nicht.`; return; }
-    if (menge_ && Math.abs(v - Math.round(v)) > 1e-9) { m.textContent = 'Nur ganze Anhänger.'; return; }
-    const e = menge_ ? P.werteMenge(s, v) : P.werteVertrag(s, v); if (menge_) S.e1 = e; else S.e2 = e;
-    /* Die Punkte werden erst nach dem Lauf angezeigt (verbucht in zeigeBericht), damit er spannend bleibt */
-    S.offen = { nr: S.nr, art: menge_ ? 'menge' : 'vertrag', wie: e.stufe, punkte: P.STUFEN[e.stufe], text: menge_ ? (v ? `${zahl(v)} ${s.modell.mz} gebaut` : 'Stillstand') : `Mindestpreis ${eur(v)}` };
-    S.nr++; S.ein = ''; render();
-  }
-  const WORT = { gut: 'Sehr gut', brauchbar: 'Brauchbar', daneben: 'Daneben' };
-  function zeigeBericht(b, stufe) {
-    if (S.offen) { const o = S.offen; S.offen = null; buche(o); S.log[S.log.length - 1].nr = o.nr; const t = app.querySelector('.top'); if (t) t.outerHTML = topbar(); }
-    const el = document.getElementById('bericht'); if (!el || el.dataset.da) return; el.dataset.da = 1;
-    el.innerHTML = `<div class="bericht"><div><div class="row" style="margin-bottom:8px"><span class="stempel ${stufe}">${WORT[stufe]} · ${pkt(P.STUFEN[stufe])}</span><h2>${b.kopf}</h2></div><p class="hell">${b.satz}</p><p>${b.lehre}</p></div>
-      <div><h3 style="margin-bottom:6px">So rechnet man es</h3><p>${b.weg}</p><div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn" data-act="weiter" id="weiter">Weiter</button></div></div></div>`;
-    satz(el); document.getElementById('weiter').focus({ preventScroll: true });
-  }
+  /* Was neu ist, danach steht es links */
+  const meldung = (was, s) => was !== 5 ? null : s.ereignis === 'miete' ? ['miete', `Die Halle kostet ab dem nächsten Quartal ${eur(s.dl)} mehr. Tut mir leid, meine Kosten steigen auch.`] : ['stahl', `Stahl ist knapp. Rechnet ab dem nächsten Quartal bei jedem ${s.modell.name} mit ${eur(s.dl)} mehr für Material.`];
 
   /* ---------- Lauf 1: Die Anhänger rollen gruppenweise vom Hof, die Firmenkurve steigt oder fällt mit ---------- */
-  function laufMenge() {
-    const { s, e1: e } = S, { f, p, cap, modell: m } = s, gr = Math.max(1, schritt(cap / 18)), G = x => f.G(x, p);
+  function laufMenge(s, e) {
+    const { f, p, cap, modell: m } = s, gr = Math.max(1, schritt(cap / 18)), G = x => f.G(x, p);
     const gruppen = []; for (let a = 0; a < e.x; a += gr) { const b = Math.min(e.x, a + gr); gruppen.push({ a, b, n: p * (b - a) - (f.K(b) - f.K(a)) }); }
-    app.innerHTML = topbar() + `<div class="stack"><div class="zaehler"><div><span class="small dim">Gebaut und verkauft</span><b id="z1"></b></div><div><span class="small dim">Bringt ein, abzüglich Material und Lohn</span><b id="z2"></b></div><div><span class="small dim">Ergebnis im Quartal</span><b id="z3"></b></div></div>
-      <div class="panel"><canvas id="lauf" style="height:276px"></canvas><p class="small dim" id="text" style="margin-top:6px;min-height:22px"></p></div><div class="panel" id="bericht" style="min-height:150px"><p class="dim">Das Quartal läuft. Lohnt sich deine Stückzahl?</p></div></div>`;
-    const c = document.getElementById('lauf'), dauer = e.x ? 6 : 1.6, ber = P.berichtMenge(s, e);
-    const xs = [0, e.x, e.best.x], werte = xs.map(G).concat(0, -f.d), spanne = Math.max(...werte) - Math.min(...werte), lo = Math.min(...werte) - .14 * spanne, hi = Math.max(...werte) + .16 * spanne; let t0 = 0, u = FAST ? 1 : 0;
-    function male() {
-      const x = fit(c), W = c.clientWidth, H = c.clientHeight, hof = 74, A = achsen(x, W, H - hof, { xM: cap, lo, hi, L: 58, nx: 9 }), xn = Math.round(e.x * u), fertig = u >= 1;
+    const legende = !e.x ? 'Die festen Kosten laufen trotzdem weiter.' : `Jeder Anhänger im Bild steht für ${gr === 1 ? 'einen gebauten' : 'bis zu ' + zahl(gr)}. Grün: bringt mehr ein, als er zusätzlich kostet. Rot: kostet mehr.`;
+    const xs = [0, e.x, e.best.x], werte = xs.map(G).concat(0, -f.d), spanne = Math.max(...werte) - Math.min(...werte), lo = Math.min(...werte) - .14 * spanne, hi = Math.max(...werte) + .16 * spanne;
+    return { zaehler: ['Gebaut und verkauft', 'Bringt ein, abzüglich Material und Lohn', 'Ergebnis im Quartal'], warten: 'Das Quartal läuft. Lohnt sich deine Stückzahl?<br>' + legende, hoehe: 234, dauer: e.x ? 6 : 1.6, titel: 'Das Quartal', bericht: P.berichtMenge(s, e), male(u, x, W, H) {
+      const hof = 74, A = achsen(x, W, H - hof, { xM: cap, lo, hi, L: 58, nx: 9 }), xn = Math.round(e.x * u), fertig = u >= 1;
       const waag = (y, col, t) => { x.strokeStyle = col; x.lineWidth = 1.5; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(A.L, A.Y(y)); x.lineTo(W - A.R, A.Y(y)); x.stroke(); x.setLineDash([]); x.fillStyle = col; x.textAlign = 'right'; x.font = '600 13px system-ui'; x.fillText(t, W - A.R - 4, A.Y(y) - 6); };
       waag(0, 'rgba(255,255,255,.6)', 'weder Gewinn noch Verlust'); waag(-f.d, F.loss, 'Stillstand');
       x.save(); x.beginPath(); x.rect(A.L, 4, W - A.L - A.R, H - hof - A.B - 4); x.clip();
@@ -308,22 +123,15 @@
       gruppen.forEach((g, i) => { if (g.a >= e.x * u && !fertig) return; const an = fertig ? 1 : Math.min(1, (e.x * u - g.a) / (g.b - g.a) * 1.3), ziel = (A.X(g.a) + A.X(g.b)) / 2; x.globalAlpha = an; anhaenger(x, ziel - 26 * (1 - an), H - 7, s1, m.key, g.n >= 0 ? F.gain : F.loss); x.globalAlpha = 1; });
       if (fertig) ablesen(x, A, W, H - hof, cap, [['Ergebnis', G, F.akzent]]);
       if (!e.x) { x.fillStyle = F.dim; x.textAlign = 'center'; x.font = '15px system-ui'; x.fillText('Kein Anhänger verlässt den Hof.', W / 2, H - 22); }
-      const set = (id, t, cl) => { const el = document.getElementById(id); el.textContent = t; el.className = cl || ''; }, db = p * xn - f.Kv(xn); set('z1', zahl(xn) + ' ' + (xn === 1 ? m.name : m.mz)); set('z2', sgn(db), db > 0 ? 'gain' : db < 0 ? 'loss' : ''); set('z3', sgn(G(xn)), G(xn) >= 0 ? 'gain' : 'loss');
-      const rot = gruppen.filter(g => g.n < 0).length;
-      document.getElementById('text').textContent = !e.x ? 'Die festen Kosten laufen trotzdem weiter.' : `Jeder Anhänger im Bild steht für ${gr === 1 ? 'einen gebauten' : 'bis zu ' + zahl(gr)}. Grün: bringt mehr ein, als er zusätzlich kostet. Rot: kostet mehr.` + (fertig && rot === gruppen.length ? ' Hier war keine Gruppe im Plus.' : '');
-    }
-    const ende = () => { raf = 0; u = 1; male(); zeigeBericht(ber, e.stufe); }; S.zeichne = male;
-    if (S.log.some(l => l.art === 'menge') || FAST) return ende();
-    male(); raf = requestAnimationFrame(function tick(now) { if (!t0) t0 = now; u = Math.min(1, (now - t0) / 1000 / dauer); if (u >= 1) return ende(); male(); raf = requestAnimationFrame(tick); });
+      const db = p * xn - f.Kv(xn); set('z1', zahl(xn) + ' ' + (xn === 1 ? m.name : m.mz)); set('z2', sgn(db), db > 0 ? 'gain' : db < 0 ? 'loss' : ''); set('z3', sgn(G(xn)), G(xn) >= 0 ? 'gain' : 'loss');
+    } };
   }
 
   /* ---------- Lauf 2: Der Umschlag geht auf, danach die vier Quartale ---------- */
-  function laufVertrag() {
-    const { s, e2: e } = S, { g, pU, v } = s, ber = P.berichtVertrag(s, e);
-    app.innerHTML = topbar() + `<div class="stack"><div class="panel"><canvas id="lauf" style="height:380px"></canvas></div><div class="panel" id="bericht" style="min-height:150px"><p class="dim">Der Umschlag geht auf. Kommt der Vertrag zustande?</p></div></div>`;
-    const c = document.getElementById('lauf'), dauer = 6; let t0 = 0, u = FAST ? 1 : 0; const teil = (a, b) => { const w = Math.max(0, Math.min(1, (u - a) / (b - a))); return w * w * (3 - 2 * w); };
-    function male() {
-      const x = fit(c), W = c.clientWidth, H = c.clientHeight, auf = teil(.12, .32), zeig = teil(.32, .48), jahr = teil(.52, 1); x.clearRect(0, 0, W, H); x.textAlign = 'center';
+  function laufVertrag(s, e) {
+    const { g, pU, v } = s;
+    return { warten: 'Der Umschlag geht auf. Kommt der Vertrag zustande?', hoehe: 326, dauer: 6, titel: 'Das Jahr', bericht: P.berichtVertrag(s, e), male(u, x, W, H) {
+      const teil = (a, b) => { const w = K.anteil(u, a, b); return w * w * (3 - 2 * w); }, auf = teil(.12, .32), zeig = teil(.32, .48), jahr = teil(.52, 1); x.textAlign = 'center';
       /* Umschlag */
       const ux = 170, uy = 96, bw = 230, bh = 138; x.lineWidth = 2;
       x.fillStyle = '#c9b083'; x.beginPath(); x.moveTo(ux - bw / 2, uy); x.lineTo(ux, uy - 82 * auf + 78 * (1 - auf)); x.lineTo(ux + bw / 2, uy); x.closePath(); if (auf > .5) x.fill();
@@ -339,62 +147,49 @@
       if (fertig && e.stufe !== 'gut') fahne(g.BO, `richtige Grenze: ${eur(g.BO, 0)}`, F.text, 88); if (zeig > .5) fahne(pU, `Angebot: ${eur(pU)}`, F.erloes, 58); fahne(e.L, `dein Mindestpreis: ${eur(e.L)}`, F.akzent, 28);
       /* Folge */
       x.textAlign = 'left'; if (zeig >= 1) { x.font = '800 25px Bahnschrift, system-ui'; x.fillStyle = e.an ? F.akzent : F.dim; x.fillText(e.an ? 'VERTRAG' : 'KEIN VERTRAG', ax, 198); x.font = '15px system-ui'; x.fillStyle = F.dim; x.fillText(e.an ? `${zahl(v.x)} ${s.modell.mz} je Quartal zu ${eur(pU)}` : 'Das Werk ist ein Jahr lang verpachtet.', ax + (e.an ? 122 : 178), 197); }
-      const by = 292, h1 = 56, qw = aw / 4, gross = Math.abs(v.G); for (let q = 0; q < 4 && zeig >= 1; q++) { const an = Math.max(0, Math.min(1, jahr * 4 - q)), bx = ax + q * qw; x.fillStyle = F.dim; x.font = '14px system-ui'; x.textAlign = 'left'; x.fillText(`Quartal ${q + 1}`, bx + 6, by + h1 + 24); x.strokeStyle = 'rgba(255,220,180,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + qw - 8, by); x.stroke();
+      const by = 258, h1 = 42, qw = aw / 4, gross = Math.abs(v.G); for (let q = 0; q < 4 && zeig >= 1; q++) { const an = Math.max(0, Math.min(1, jahr * 4 - q)), bx = ax + q * qw; x.fillStyle = F.dim; x.font = '14px system-ui'; x.textAlign = 'left'; x.fillText(`Quartal ${q + 1}`, bx + 6, by + h1 + 20); x.strokeStyle = 'rgba(255,220,180,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + qw - 8, by); x.stroke();
         if (an > 0) { const yy = v.G >= 0 ? by - h1 * an : by; if (e.an) { x.fillStyle = v.G >= 0 ? F.gain : F.loss; x.fillRect(bx + 6, yy, qw - 26, h1 * an); } else if (fertig) { x.strokeStyle = v.G >= 0 ? F.gain : F.loss; x.setLineDash([5, 4]); x.strokeRect(bx + 6, yy, qw - 26, h1 * an); x.setLineDash([]); }
           if (an >= 1 && (e.an || fertig)) { x.fillStyle = e.an ? F.text : F.dim; x.font = '600 14px system-ui'; x.fillText((e.an ? '' : 'wäre: ') + sgn(v.G), bx + 6, v.G >= 0 ? by + 18 : by - 8); } } }
-      if (e.an && zeig >= 1) for (let k = 0; k < 2; k++) anhaenger(x, 96 + k * 110, H - 30, 1.15, s.modell.key, F.akzent);
-    }
-    const ende = () => { raf = 0; u = 1; male(); zeigeBericht(ber, e.stufe); }; S.zeichne = male;
-    if (S.log.some(l => l.art === 'vertrag') || FAST) return ende();
-    male(); raf = requestAnimationFrame(function tick(now) { if (!t0) t0 = now; u = Math.min(1, (now - t0) / 1000 / dauer); if (u >= 1) return ende(); male(); raf = requestAnimationFrame(tick); });
+      if (e.an && zeig >= 1) for (let k = 0; k < 2; k++) anhaenger(x, 96 + k * 110, H - 14, 1.15, s.modell.key, F.akzent);
+    } };
   }
 
-  /* ================= Bilanz ================= */
-  function bilanz() {
-    const { s } = S, sum = summe(), max = S.F.reduce((a, q) => a + q.wert, 0) + 2 * P.STUFEN.gut, fr = S.log.filter(l => l.art === 'frage'), kauf = fr.filter(l => l.wie === 'kauf');
-    if (!S.fertig) { S.fertig = true; const d = lies(), b = d.best || {}; S.vorher = b[s.modell.key]; S.standVor = Object.values(b).length ? Math.max(...Object.values(b)) : null; if (!S.still) merke({ ...d, best: { ...b, [s.modell.key]: S.vorher == null ? sum : Math.max(S.vorher, sum) } }); }
-    const zaehlt = Math.max(sum, S.standVor == null ? -1e9 : S.standVor), art = { allein: 'allein', tipp: 'mit Tipp', kauf: 'Beratung' }, farbe = v => v > 0 ? 'gain' : v < 0 ? 'loss' : 'dim';
-    const andere = MODELLE.filter(m => m.key !== s.modell.key);
-    app.innerHTML = topbar() + `<div class="panel frisch" style="max-width:980px;margin:0 auto"><div class="row"><div><h3>Kapitel geschafft</h3><h2 style="font-size:28px;margin-top:3px">Preiskampf überstanden, mit dem ${s.modell.name}</h2></div><span class="sp"></span><canvas id="ding" style="width:130px;height:86px"></canvas></div>
-      <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:12px"><table>${S.log.map(l => l.art === 'frage' ? `<tr><td>${LEUTE[l.was.wer]}: ${l.was.merke}</td><td class="small dim" style="white-space:nowrap">${art[l.wie]}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>` : `<tr><td class="hell"><b>${l.text}</b></td><td class="small dim" style="white-space:nowrap">${WORT[l.wie].toLowerCase()}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>`).join('')}<tr class="summe"><td>Kapitel</td><td></td><td class="n">${pkt(sum)}</td></tr></table>
-      <div class="stack"><div><p class="dim">Von ${max} möglichen Punkten</p><p style="font:800 44px/1.1 Bahnschrift,system-ui;color:${sum >= 0 ? F.akzent : F.loss}">${pkt(sum)}</p><p style="margin-top:4px">Dein Stand: <b class="hell">${zahl(P.START + zaehlt, 0)}</b>${zaehlt > sum ? ', denn es zählt dein bestes Ergebnis.' : '.'}</p></div>
-        ${kauf.length ? `<p>${kauf.length === 1 ? 'Eine Lösung kam' : `${kauf.length} Lösungen kamen`} von der Beratung. Im nächsten Durchgang kannst du dir die Punkte zurückholen.</p>` : ''}
-        <p>Mit dem ${andere[0].name} oder dem ${andere[1].name} sieht der Preiskampf anders aus: andere Kosten, andere Lage, andere Entscheidung.</p>
-        <div class="row"><button class="btn" data-act="heim" id="weiter">Anderes Modell wählen</button><button class="btn ghost" data-act="start" data-k="${s.modell.key}">Noch einmal: ${s.modell.name}</button></div></div></div></div>`;
-    const c = document.getElementById('ding'); anhaenger(fit(c), 60, 80, 1.35, s.modell.key, F.akzent);
-  }
+  /* ================= Entscheidungen ================= */
+  const menge = {
+    id: 'menge', werte: (s, [x]) => P.werteMenge(s, x), lauf: laufMenge,
+    stelle: s => ({ rede: ['meister', 'Die Buchhaltung fürchtet, dass wir bei dem Preis bei jedem Anhänger drauflegen. Aber Stillstand ist auch teuer: Die Halle kostet weiter, ob wir bauen oder nicht. Was soll ich einplanen?'],
+      auftrag: `Wie viele ${s.modell.mz} lässt du in diesem Quartal bauen?`, ziel: 'Ziel: möglichst viel Gewinn oder möglichst wenig Verlust. 0 heißt: Das Werk steht still.', einheit: 'Stück', knopf: 'Bauen lassen', leer: 'Trage eine Stückzahl ein, 0 für Stillstand.' }),
+    pruefe: (s, [x]) => !ganz(x) ? 'Nur ganze Anhänger, mindestens 0.' : x > s.cap ? `Mehr als ${zahl(s.cap)} schafft das Werk nicht.` : '',
+    text: (s, { x }) => x ? `${zahl(x)} ${x === 1 ? s.modell.name : s.modell.mz} gebaut` : 'Stillstand',
+    beste: s => s.lage === 'B' ? 0 : s.w.x, schlecht: s => s.lage === 'B' ? s.w.x : 0,
+  };
+  const vertrag = {
+    id: 'vertrag', werte: (s, [x]) => P.werteVertrag(s, x), lauf: laufVertrag,
+    stelle: s => ({ rede: ['kette', `Wir kaufen ein Jahr lang ${s.modell.mz} zu einem festen Preis. Er steht in diesem Umschlag. Nenn mir zuerst deinen Mindestpreis: Liegt unser Preis nicht darunter, gilt <b>unser</b> Preis. Sonst gehen wir.`],
+      auftrag: 'Welchen Mindestpreis nennst du?', ziel: 'Kommt der Vertrag zustande, stellt der Meister in jedem der vier Quartale die beste Stückzahl ein. Sonst verpachtest du das Werk für das Jahr. Dann entfallen alle Kosten, auch die festen: kein Gewinn, kein Verlust.', einheit: '€', knopf: 'Umschlag öffnen', leer: 'Trage einen Preis ein.' }),
+    pruefe: (s, [x]) => x < 0 ? 'Trage einen Preis ein.' : '', text: (s, { L }) => `Mindestpreis ${eur(L)}`,
+    beste: s => Math.round(s.g.BO), schlecht: s => Math.round(s.f.BO),
+  };
 
-  /* ================= Eingaben ================= */
-  const zeige = e => { if (!S || !S.zeichne) return; const c = e.target, da = c.id === 'bild' || c.id === 'lauf'; if (!da && S.maus == null) return; S.maus = da && e.type !== 'pointerout' ? e.clientX - c.getBoundingClientRect().left : null; if (!raf) S.zeichne(); };
-  ['pointermove', 'pointerdown', 'pointerout'].forEach(t => app.addEventListener(t, zeige));
-  app.addEventListener('input', e => { if (!S) return; const id = e.target.id; if (id === 'ein') { S.ein = e.target.value; const m = document.getElementById('meldung'); if (m) m.textContent = ''; } else if (/^r-/.test(id)) { S.r[id.slice(2)] = e.target.value; rechner(); } });
-  app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ein') { e.preventDefault(); ABLAUF[S.nr].typ === 'frage' ? antworte() : los(); } });
-  app.addEventListener('click', e => {
-    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-    if (a === 'start') { start(b.dataset.k, +Q.get('seed') || 0, WUNSCH); return render(); }
-    if (a === 'heim') { S = null; return render(); }
-    if (a === 'ende') { if (S.fertig || confirm('Kapitel abbrechen? Dieser Durchgang zählt dann nicht.')) { S = null; render(); } return; }
-    if (a === 'antwort') return antworte();
-    if (a === 'tipp') { S.tipp = true; return render(); }
-    if (a === 'kauf') return loese(S.F[ABLAUF[S.nr].i], 'kauf');
-    if (a === 'los') return los();
-    if (a === 'kx') { const k = zweit() && neuBekannt() ? S.s.g : S.s.f; S.r.t = k.text; document.getElementById('r-t').value = S.r.t; rechner(); return document.getElementById('r-x').focus(); }
-    if (a === 'weiter') return weiter();
+  K.starte({
+    schluessel: 'prototyp-preiskampf', guthaben: 500, logik: P, auswahl: MODELLE,
+    ablauf: [0, 1, 2, 3, 4, menge, 5, 6, 7, vertrag],
+    texte: {
+      marke: 'Velo<i>tec</i>', kapitel: 'Preiskampf', teil: s => `mit dem ${s.modell.name}`,
+      start: { ueber: 'Velotec führen · Kapitel Preiskampf', titel: 'Womit gehst du in den Preiskampf?', text: 'Ein Importeur drückt die Preise, und du leitest das Werk. Such dir ein Modell aus. Danach kommen deine Leute mit Fragen, und du entscheidest, was gebaut und was unterschrieben wird.' },
+      tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: { buch: ['#e8b88f', '#5a3a22', '#4f7f8f', 'brille', 'lang'], meister: ['#c98a5e', '#2b2019', '#2f5f9e', 'kappe'], vertrieb: ['#8a5a3c', '#1b1310', '#c4563f', 'locken'], einkauf: ['#f0c9a4', '#b9813f', '#5f7f45', 'bart'], chefin: ['#e9bd98', '#c9c4bd', '#6d4a7d', 'kette', 'lang'],
+      bank: ['#d9a37a', '#3a2a20', '#2c3444', 'krawatte'], miete: ['#f1cdb0', '#a03c2c', '#8a7340', 'dutt'], stahl: ['#b97f58', '#3b3b3b', '#c7762a', 'helm'], kette: ['#efc6a0', '#1f1a17', '#1f6f5c', 'krawatte'] },
+    bild(x, W, H, m) { x.fillStyle = 'rgba(255,200,140,.12)'; x.beginPath(); x.ellipse(W / 2, H - 14, 105, 9, 0, 0, 7); x.fill(); anhaenger(x, W / 2, H - 14, 2.6, m.key, F.akzent); },
+    kulisse, links, rechts, rechner, male: maleBild, meldung,
+    wertText: q => zahl(q.soll) + (q.einheit ? Kern.NB + q.einheit : '') + (Math.abs(q.soll - Math.round(q.soll)) > .005 && q.id !== 'term' ? ' (gerundet)' : ''),
+    aktionen: { kx() { K.S.r.t = (neuBekannt() ? K.S.s.g : K.S.s.f).text; const f = K.el('r-t'); f.value = K.S.r.t; f.dispatchEvent(new Event('input', { bubbles: true })); K.el('r-x').focus(); } },
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: `Preiskampf überstanden, mit dem ${m.name}`, name: m.name, knopf: 'Anderes Modell wählen', bild: (x, W, H) => anhaenger(x, 60, H - 4, 1.35, m.key, F.akzent), saetze: [`Mit dem ${a.name} oder dem ${b.name} sieht der Preiskampf anders aus: andere Kosten, andere Lage, andere Entscheidung.`] };
+    },
   });
-
-  /* Zum Prüfen: ?seed=7&lage=A|B|C&ereignis=miete|material&umschlag=ueber|unter legt die Partie fest; ?modell=packesel#schritt=n (0 bis 12) springt hinein,
-     davor wird richtig geantwortet, mit &falsch wird gekauft und schlecht entschieden. ?fast: ohne Animation. */
-  const WUNSCH = { lage: Q.get('lage'), ereignis: Q.get('ereignis'), umschlag: Q.get('umschlag') };
-  const h = /schritt=(\d+)/.exec(location.hash);
-  if (h) {
-    start(Q.get('modell') || 'packesel', +Q.get('seed') || 7, WUNSCH); S.still = true; const ziel = Math.min(12, +h[1]), schlecht = Q.has('falsch');
-    while (S.nr < ziel) { const t = ABLAUF[S.nr]; if (t.typ === 'frage') { const q = S.F[t.i], wie = schlecht ? 'kauf' : t.i === 3 ? 'tipp' : 'allein'; S.log.push({ nr: S.nr, id: q.id, wie, punkte: P.punkteFrage(q.wert, wie), was: q, art: 'frage' }); S.notiz.push({ t: q.merke, wichtig: q.wert === P.GROSS, zwei: q.zwei }); }
-      else if (t.typ === 'menge') { S.e1 = P.werteMenge(S.s, schlecht ? (S.s.lage === 'B' ? S.s.w.x : 0) : P.werteMenge(S.s, 0).best.x); S.offen = { nr: S.nr, art: 'menge', wie: S.e1.stufe, punkte: P.STUFEN[S.e1.stufe], text: S.e1.x ? `${zahl(S.e1.x)} ${S.s.modell.mz} gebaut` : 'Stillstand' }; }
-      else if (t.typ === 'vertrag') { S.e2 = P.werteVertrag(S.s, Math.round(schlecht ? S.s.f.BO : S.s.g.BO)); S.offen = { nr: S.nr, art: 'vertrag', wie: S.e2.stufe, punkte: P.STUFEN[S.e2.stufe], text: `Mindestpreis ${eur(S.e2.L)}` }; }
-      else if (S.offen) { S.log.push(S.offen); S.offen = null; }
-      S.nr++; }
-  }
-  passe(); render();
 })();
 </script>
 </body>

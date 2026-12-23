@@ -140,14 +140,14 @@
         {
             "frage": "In einer Vier-Felder-Tafel gilt \\(P(A)=0{,}6\\), \\(P(B)=0{,}2\\) und \\(P(A\\cap B)=0{,}08\\). Was folgt?",
             "antworten": [
-                "\\(A\\) und \\(B\\) sind nicht unabhängig.",
+                "\\(A\\) und \\(B\\) sind abhängig.",
                 "\\(A\\) und \\(B\\) sind unabhängig.",
                 "\\(A\\) und \\(B\\) schließen sich aus.",
                 "\\(P(A\\cap B)=P(A)+P(B)\\) gilt."
             ],
             "fehler": [
                 "Ungleichheit von Produkt und Schnittwahrscheinlichkeit übersehen",
-                "Nichtunabhängigkeit mit gegenseitigem Ausschluss verwechselt",
+                "Abhängigkeit mit gegenseitigem Ausschluss verwechselt",
                 "Schnitt- und Randwahrscheinlichkeiten fälschlich addiert"
             ]
         },

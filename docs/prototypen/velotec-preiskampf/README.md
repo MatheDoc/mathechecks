@@ -1,6 +1,6 @@
 # Prototyp: Preiskampf (Velotec, Stufe „führen“)
 
-Muster für ein Planspiel-Kapitel mit neuer Progression, Stand 2026-12-22. Die allgemeinen Regeln stehen in `docs/plattform/spiele-kapitelmuster.md`, hier nur der Prototyp. Eigenständig: `index.html` per Doppelklick öffnen, Formeln kommen von MathJax (CDN). Nicht mit `planspiele/velotec/` verbunden, dort ist nichts geändert.
+Muster für ein Planspiel-Kapitel mit neuer Progression, Stand 2026-12-23. Die allgemeinen Regeln stehen in `docs/plattform/spiele-kapitelmuster.md`, hier nur der Prototyp. Läuft auf dem gemeinsamen Baustein `../kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). `index.html` per Doppelklick öffnen. Nicht mit `planspiele/velotec/` verbunden, dort ist nichts geändert.
 
 ## Ablauf
 
@@ -10,6 +10,11 @@ Muster für ein Planspiel-Kapitel mit neuer Progression, Stand 2026-12-22. Die a
 4. Bilanz.
 
 Die Lage bestimmt, was richtig ist: Der Marktpreis liegt zwischen den beiden Preisuntergrenzen (A), unter beiden (B, Stillstand) oder über beiden (C). Dazu kommen Ereignis und Umschlag (über oder unter der neuen Grenze), zusammen 12 Fälle je Modell. Beim Neustart wird der letzte Fall nicht wiederholt.
+
+## Darstellung
+
+- In der Mitte spricht immer nur eine Person. Das Ereignis kommt auf einem eigenen Bild mit „Verstanden“, danach steht es links. Geänderte Zahlen tragen dort den alten Wert („vorher …“).
+- Der Bericht hat drei Spalten: deine Entscheidung, das Quartal bzw. das Jahr, die Mathematik. Die Tabelle vergleicht die eigene Wahl mit den anderen Möglichkeiten.
 
 ## Punkte
 
@@ -26,12 +31,13 @@ Punkte sind vom Geld im Szenario getrennt. Start mit 500, es zählt der beste Du
 
 ## Rückmeldung bei falschen Antworten
 
-Keine Texte je Frage. `rueckmeldung` in `logik.js` prüft drei Dinge selbst: falsches Vorzeichen, knapp daneben, oder der Wert ist im Kapitel etwas anderes (Liste `bekannt`, z. B. „250 ist hier eine Stückzahl“). Sonst folgt ein allgemeiner Satz. Je Frage zu schreiben sind nur Frage, Tipp, Rechenweg und Notizzeile.
+Keine Texte je Frage. `Kern.rueckmeldung` im Baustein prüft drei Dinge selbst: falsches Vorzeichen, knapp daneben, oder der Wert ist im Kapitel etwas anderes (Liste `bekannt`, z. B. „250 ist hier eine Stückzahl“). Sonst folgt ein allgemeiner Satz. Je Frage zu schreiben sind nur Frage, Tipp, Rechenweg und Notizzeile.
 
 ## Dateien
 
-- `logik.js`: Punkteregel, Zahlenziehung, Fragen, Wertung und Berichte, ohne Oberfläche. Der Teil „Punkte“ ist kapitelunabhängig.
-- `index.html`: Oberfläche.
+- `logik.js`: Kostenfunktion, Zahlenziehung, Fragen, Wertung und Berichte, ohne Oberfläche.
+- `index.html`: Oberfläche des Kapitels (Kurven, Läufe, Anhänger, Kulisse).
 - `pruefe_logik.js`: `deno run --allow-read pruefe_logik.js` prüft 2 160 Partien. Mit einem Pfad als Argument (und `--allow-write`) schreibt es die Werte zum Nachrechnen als JSON.
+- Oberfläche prüfen, aus `docs/prototypen/`: `python kapitel-baustein/pruefe_bild.py velotec-preiskampf`.
 
-Zum Ansehen einzelner Stellen: `?seed=7&modell=packesel&lage=A&ereignis=miete&umschlag=unter#schritt=5`. Lage A, B, C; Ereignis `miete`, `material`; Umschlag `ueber`, `unter`; Schritt 0 bis 12. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.
+Zum Ansehen einzelner Stellen: `?seed=7&wahl=packesel&lage=A&ereignis=miete&umschlag=unter#schritt=5`. Lage A, B, C; Ereignis `miete`, `material`; Umschlag `ueber`, `unter`; Schritt 0 bis 12. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.

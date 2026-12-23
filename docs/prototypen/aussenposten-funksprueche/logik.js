@@ -1,66 +1,14 @@
 'use strict';
-/* Zwei Funksprüche, Spiellogik ohne Oberfläche (README.md). Vier Teile:
-   1. Hilfen (aus der Abendshow übernommen), 2. Punkte und Rückmeldung, 3. Matrizen und Tanks, 4. Kapitel */
+/* Zwei Funksprüche, Spiellogik ohne Oberfläche (README.md). Braucht ../kapitel-baustein/kern.js. Drei Teile:
+   1. Rückmeldung, 2. Matrizen und Tanks, 3. Kapitel */
 const Funksprueche = (() => {
-  const EPS = 1e-9;
+  const { NB, zufall, zahl, tz, und, KLEIN, GROSS } = Kern;
 
-  /* ---------- 1. Hilfen ---------- */
-  function zufall(seed) {
-    let s = seed >>> 0;
-    const r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    return { r, einer: L => L[Math.floor(r() * L.length)], aus: (lo, hi, st = 1) => lo + st * Math.floor(r() * (Math.floor((hi - lo) / st + EPS) + 1)) };
-  }
-  const NB = '\u00a0';
-  function zahl(x, n) {
-    const d = n != null ? n : Math.abs(x - Math.round(x)) < 0.005 ? 0 : 2, [g, k] = Math.abs(x).toFixed(d).split('.');
-    const null_ = Number(Math.abs(x).toFixed(d)) === 0;
-    return (x < 0 && !null_ ? '−' : '') + (g.length > 3 ? g.replace(/\B(?=(\d{3})+$)/g, NB) : g) + (k ? ',' + k : '');
-  }
-  /* Zahl im Term: bis zu sechs Nachkommastellen, Dezimalkomma und Tausendergruppen in TeX */
-  function tz(x, n = 6) {
-    const s = String(+Math.abs(x).toFixed(n)).includes('e') ? Math.abs(x).toFixed(n).replace(/0+$/, '') : String(+Math.abs(x).toFixed(n)), [g, k] = s.split('.');
-    return (x < 0 ? '-' : '') + (g.length > 3 ? g.replace(/\B(?=(\d{3})+$)/g, '\\,') : g) + (k ? '{,}' + k : '');
-  }
-  function parse(s) {
-    const u = String(s == null ? '' : s).replace(/[\s\u00a0]/g, '').replace(/(t|Tonnen|Stück|Pakete)$/i, '').replace(/−/g, '-').replace(/^\+/, '');
-    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(u)) return parseFloat(u.replace(/\./g, '').replace(',', '.'));   /* 132.000 meint 132000 */
-    return /^-?\d*[.,]?\d+$/.test(u) ? parseFloat(u.replace(',', '.')) : null;
-  }
-  /* Term ausrechnen: + - * / ^ mit Klammern, Dezimalkomma, x als Platzhalter; „2x“ heißt 2·x. null bei ungültigem Term */
-  function rechne(text, x) {
-    const s = String(text).replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').toLowerCase();
-    if (!s || /[^0-9.+\-*/()^x]/.test(s) || (/x/.test(s) && x == null)) return null;
-    let i = 0;
-    const basis = () => { if (s[i] === '(') { i++; const v = summe(); if (s[i] !== ')') throw 0; i++; return v; } if (s[i] === 'x') { i++; return x; }
-      const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
-    const potenz = () => { const b = basis(); if (s[i] !== '^') return b; i++; let v = 1; if (s[i] === '-') { i++; v = -1; } return Math.pow(b, v * potenz()); };
-    const vz = () => s[i] === '-' ? (i++, -vz()) : s[i] === '+' ? (i++, vz()) : potenz();
-    const produkt = () => { let v = vz(); for (;;) { if (s[i] === '*') { i++; v *= vz(); } else if (s[i] === '/') { i++; v /= vz(); } else if (s[i] === '(' || s[i] === 'x') v *= potenz(); else return v; } };
-    const summe = () => { let v = produkt(); while (s[i] === '+' || s[i] === '-') { const op = s[i++], w = produkt(); v = op === '+' ? v + w : v - w; } return v; };
-    try { const v = summe(); return i === s.length && isFinite(v) ? v : null; } catch (e) { return null; }
-  }
+  /* ---------- 1. Rückmeldung ---------- Alle Antworten sind ganze Zahlen, eine oder drei (Bauteile). */
+  const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { nah: () => 0, schreibe: (x, q) => zahl(x) + (q.einheit ? NB + q.einheit : ''),
+    knapp: (q, x) => q.runden && Math.abs(x - q.soll[0]) === 1 ? 'Das ist knapp daneben. Prüfe, ob du richtig gerundet hast.' : Math.abs(x - q.soll[0]) <= Math.max(1, 0.02 * q.soll[0]) ? 'Das ist knapp daneben. Rechne noch einmal nach.' : '' });
 
-  /* ---------- 2. Punkte (wie im Preiskampf) und Rückmeldung ---------- */
-  const START = 500, KLEIN = 50, GROSS = 100, STUFEN = { gut: 100, brauchbar: 50, daneben: 0 };
-  const punkteFrage = (wert, wie) => wie === 'allein' ? wert : wie === 'tipp' ? wert / 2 : -wert;
-  /* v ist immer eine Liste: eine Zahl oder drei (Bauteile). Alle Antworten sind ganze Zahlen. */
-  const stimmt = (f, v) => f.soll.length === v.length && f.soll.every((x, i) => v[i] === x);
-  const mitEinheit = (x, e) => zahl(x) + (e ? NB + e : '');
-  /* Rückmeldung ohne eigenen Text je Frage. Bei drei Zahlen heißt es, wie viele stimmen, aber nicht, welche. */
-  function rueckmeldung(f, v) {
-    const t = f.bekannt.find(b => b.wert.length === v.length && b.wert.every((x, i) => x === v[i]) && !stimmt(f, b.wert));
-    if (v.length > 1) {
-      if (t) return `Das sind hier ${t.name}. Gefragt ist etwas anderes.`;
-      const n = f.soll.filter((x, i) => x === v[i]).length;
-      return n ? `${n === 1 ? 'Eine' : 'Zwei'} der drei Zahlen ${n === 1 ? 'stimmt' : 'stimmen'}. Rechne alle drei noch einmal nach.` : 'Keine der drei Zahlen stimmt. Prüfe deinen Ansatz.';
-    }
-    if (t) return `${mitEinheit(v[0], f.einheit)} ist hier ${t.name}. Gefragt ist etwas anderes.`;
-    if (f.runden && Math.abs(v[0] - f.soll[0]) === 1) return 'Das ist knapp daneben. Prüfe, ob du richtig gerundet hast.';
-    if (Math.abs(v[0] - f.soll[0]) <= Math.max(1, 0.02 * f.soll[0])) return 'Das ist knapp daneben. Rechne noch einmal nach.';
-    return 'Lies noch einmal, was gefragt ist, und prüfe deinen Ansatz.';
-  }
-
-  /* ---------- 3. Matrizen und Tanks ---------- */
+  /* ---------- 2. Matrizen und Tanks ---------- */
   const sum = v => v.reduce((a, b) => a + b, 0), spalte = (M, j) => M.map(r => r[j]);
   const mal = (A, B) => A.map(r => B[0].map((_, j) => sum(r.map((x, k) => x * B[k][j])))), mv = (A, v) => A.map(r => sum(r.map((x, k) => x * v[k])));
   const det3 = M => M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
@@ -80,20 +28,20 @@ const Funksprueche = (() => {
     return { n, da, eng, schritte };
   }
 
-  /* ---------- 4. Kapitel ---------- */
+  /* ---------- 3. Kapitel ---------- */
   const ROH = [{ n: 'Erz', lager: 'Erzlager', tun: 'einschmelzen' }, { n: 'Eis', lager: 'Eislager', tun: 'auftauen' }, { n: 'Silikat', lager: 'Silikatlager', tun: 'trocknen' }];
   const TEILE = [{ e: 'Träger', m: 'Träger' }, { e: 'Zelle', m: 'Zellen' }, { e: 'Paneel', m: 'Paneele' }];
   const MODULE = [{ e: 'Wohnmodul', m: 'Wohnmodule', d: 'Wohnmodulen' }, { e: 'Labormodul', m: 'Labormodule', d: 'Labormodulen' }];
   /* m: Module je Sorte im ersten Auftrag, saetze: höchste Zusage im zweiten, st: Schrittweite der Tanks im zweiten Teil */
   const STATIONEN = [
-    { key: 'farside', name: 'Observatorium Farside', kurz: 'Farside', zwei: { name: 'Basis Tycho', kurz: 'Tycho' }, groesse: 'Eine Handvoll Module', text: 'Ein paar Leute und ein großes Teleskop auf der Rückseite des Mondes.', m: [2, 6], saetze: [6, 12], st: 5 },
-    { key: 'tycho', name: 'Basis Tycho', kurz: 'Tycho', zwei: { name: 'Siedlung Kepler', kurz: 'Kepler' }, groesse: 'Ein bis zwei Dutzend Module', text: 'Forschungsbasis am Kraterrand. Es wird langsam eng.', m: [7, 16], saetze: [13, 28], st: 10 },
-    { key: 'kepler', name: 'Siedlung Kepler', kurz: 'Kepler', zwei: { name: 'Hafen Aurora', kurz: 'Aurora' }, groesse: 'Mehr als fünfzig Module', text: 'Die größte Siedlung auf dem Mond. Hier wird in Straßenzügen bestellt.', m: [28, 70], saetze: [35, 80], st: 50 },
+    { key: 'farside', name: 'Observatorium Farside', kurz: 'Farside', zwei: { name: 'Basis Tycho', kurz: 'Tycho' }, unter: 'Eine Handvoll Module', text: 'Ein paar Leute und ein großes Teleskop auf der Rückseite des Mondes.', m: [2, 6], saetze: [6, 12], st: 5 },
+    { key: 'tycho', name: 'Basis Tycho', kurz: 'Tycho', zwei: { name: 'Siedlung Kepler', kurz: 'Kepler' }, unter: 'Ein bis zwei Dutzend Module', text: 'Forschungsbasis am Kraterrand. Es wird langsam eng.', m: [7, 16], saetze: [13, 28], st: 10 },
+    { key: 'kepler', name: 'Siedlung Kepler', kurz: 'Kepler', zwei: { name: 'Hafen Aurora', kurz: 'Aurora' }, unter: 'Mehr als fünfzig Module', text: 'Die größte Siedlung auf dem Mond. Hier wird in Straßenzügen bestellt.', m: [28, 70], saetze: [35, 80], st: 50 },
   ];
   /* A: zwei Rohstoffe fehlen, B: das Lager reicht, C: einer fehlt.
      leck: der Einschlag senkt die höchste Zusage, harmlos: es ändert sie nicht, verh: anderes Mengenverhältnis.
      klein: der kleinste Bestand ist der Engpass, anders: er ist es nicht. */
-  const LAGEN = ['A', 'B', 'C'], EREIGNISSE = ['leck', 'harmlos', 'verh'], ENGPASS = ['klein', 'anders'];
+  const FAELLE = { lage: ['A', 'B', 'C'], ereignis: ['leck', 'harmlos', 'verh'], engpass: ['klein', 'anders'] };
   const LEUTE = { chefin: 'Kommandantin', lager: 'Lagerist', technik: 'Technikerin', funk: 'Funker', pilot: 'Frachtpilotin' };
   const VERH = [[1, 2], [2, 1], [1, 3], [3, 1], [2, 3], [3, 2]];
   const spielraumBestellung = bedarf => Math.ceil(0.1 * sum(bedarf)), spielraumZusage = s => Math.ceil(0.1 * s);
@@ -147,7 +95,7 @@ const Funksprueche = (() => {
   }
 
   const mod = (n, j) => `${zahl(n)} ${n === 1 ? MODULE[j].e : MODULE[j].m}`, module = v => `${mod(v[0], 0)} und ${mod(v[1], 1)}`, teil = (n, k) => `${zahl(n)} ${n === 1 ? TEILE[k].e : TEILE[k].m}`;
-  const t = x => zahl(x) + NB + 't', und = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' und ' + L[L.length - 1];
+  const t = x => zahl(x) + NB + 't';
   /* Zeile mal Spalte in TeX: 0·2 + 3·1 + 1·3; ohne die Summanden mit 0 */
   const zeile = (a, b) => a.map((x, i) => [x, b[i]]).filter(([x, y]) => x && y).map(([x, y]) => `${tz(x)}\\cdot ${tz(y)}`).join('+');
 
@@ -252,13 +200,12 @@ const Funksprueche = (() => {
     return { kopf, satz, wahl, titel: `Ein Paket: ${module(s.v1)}`, spalten: ['', 'je Paket', 'im Lager', 'reicht für', `bei ${pn(x)}`, ''], zeilen, rechnung };
   }
 
-  const alleLagen = () => LAGEN.flatMap(l => EREIGNISSE.flatMap(e => ENGPASS.map(g => ({ lage: l, ereignis: e, engpass: g }))));
-  /* die nächste Partie nimmt nie denselben Fall wie die letzte. „anders“ kommt doppelt so oft vor wie „klein“: Wer nur auf den kleinsten Bestand schaut, liegt meist falsch. */
-  function partie(station, seed, wunsch = {}, letzte = '') {
-    const L = alleLagen().filter(v => Object.keys(wunsch).every(k => !wunsch[k] || v[k] === wunsch[k])), M = L.filter(v => Object.values(v).join() !== letzte), v = zufall(seed ^ 0x5bd1e995).einer((M.length ? M : L).flatMap(f => f.engpass === 'anders' ? [f, f] : [f]));
+  /* „anders“ kommt doppelt so oft vor wie „klein“: Wer nur auf den kleinsten Bestand schaut, liegt meist falsch. */
+  function partie(station, seed, wunsch, letzte) {
+    const v = Kern.fall(FAELLE, seed, wunsch, letzte, f => f.engpass === 'anders' ? 2 : 1);
     return ziehe(station, v.lage, v.ereignis, v.engpass, seed);
   }
 
-  return { NB, zufall, zahl, tz, t, und, parse, rechne, START, KLEIN, GROSS, STUFEN, ROH, TEILE, MODULE, STATIONEN, LEUTE, punkteFrage, stimmt, rueckmeldung, sum, mv, mal, produkt, baue, module, mod, teil, alleLagen, ziehe, partie, fragen, werteBestellung, berichtBestellung, werteZusage, berichtZusage };
+  return { t, ROH, TEILE, MODULE, STATIONEN, LEUTE, FAELLE, rueckmeldung, sum, mv, produkt, module, ziehe, partie, fragen, werteBestellung, berichtBestellung, werteZusage, berichtZusage };
 })();
 if (typeof module !== 'undefined') module.exports = Funksprueche;

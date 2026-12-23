@@ -20,7 +20,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welchen Grad hat eine ertragsgesetzliche Kostenfunktion?</p>]]></text>
+      <text><![CDATA[<p>Für eine Funktion \(K\) dritten Grades ergibt \(K'(x)=0\) die Lösungen \(x_{1,2}=8\pm\sqrt{3}\). Was folgt daraus?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,27 +44,27 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Grad \(3\)</p>]]></text>
+      <text><![CDATA[<p>\(K\) fällt in einem Bereich.</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Grad \(2\)</p>]]></text>
+      <text><![CDATA[<p>\(K\) wächst monoton.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ertragsgesetzliche Kostenfunktion mit ihrer quadratischen Grenzkostenfunktion verwechselt</p>]]></text>
+        <text><![CDATA[<p>Positive Nullstellen von \(K'\) fälschlich als erfülltes Monotoniekriterium gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Grad \(1\)</p>]]></text>
+      <text><![CDATA[<p>\(K\) hat keine Extremstellen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ertragsgesetzliche Kostenfunktion mit einer linearen Funktion verwechselt</p>]]></text>
+        <text><![CDATA[<p>Positiven Term unter der Wurzel wie einen negativen gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Grad \(4\)</p>]]></text>
+      <text><![CDATA[<p>\(K\) hat zwei Wendestellen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Grad der Kostenfunktion um eins zu hoch angesetzt</p>]]></text>
+        <text><![CDATA[<p>Nullstellen von \(K'\) mit Wendestellen verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -126,7 +126,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Welche Bedingung an \(K'\) sichert einen monoton wachsenden Kostenverlauf?</p>]]></text>
+      <text><![CDATA[<p>Welche Bedingung muss für alle \(x\) gelten, damit \(K\) monoton wachsend ist?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -162,9 +162,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(K'(x)=0\) für alle \(x\)</p>]]></text>
+      <text><![CDATA[<p>\(K''(x)\geq 0\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Monotones Wachstum fälschlich mit konstanten Kosten gleichgesetzt</p>]]></text>
+        <text><![CDATA[<p>Zunehmende Steigung mit positiver Steigung verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -223,7 +223,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>auf der \(y\)-Achse oberhalb des Ursprungs</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Wendestelle mit positivem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Wendestelle mit positivem \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -264,7 +264,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(K(0)\) ist negativ.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Positiven y-Achsenabschnitt \(K(0)=8\) falsch bewertet</p>]]></text>
+        <text><![CDATA[<p>Positiven \(y\)-Achsenabschnitt \(K(0)=8\) falsch bewertet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -309,7 +309,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>positiver y-Achsenabschnitt</p>]]></text>
+      <text><![CDATA[<p>positiver \(y\)-Achsenabschnitt</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -368,9 +368,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>positiver y-Achsenabschnitt</p>]]></text>
+      <text><![CDATA[<p>positiver \(y\)-Achsenabschnitt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Ableitungswert mit dem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Ableitungswert mit dem \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -421,9 +421,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>positiver y-Achsenabschnitt</p>]]></text>
+      <text><![CDATA[<p>positiver \(y\)-Achsenabschnitt</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Lage der Wendestelle mit dem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Lage der Wendestelle mit dem \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -444,7 +444,7 @@
       <text>analysis__ertragsgesetzliche-kostenfunktionen__01-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Bei \(K(x)=ax^3+bx^2+cx+d\) entspricht welcher Koeffizient dem y-Achsenabschnitt?</p>]]></text>
+      <text><![CDATA[<p>Bei \(K(x)=ax^3+bx^2+cx+d\) entspricht welcher Koeffizient dem \(y\)-Achsenabschnitt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -476,19 +476,19 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(a\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Leitkoeffizienten mit dem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Leitkoeffizienten mit dem \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(b\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten des quadratischen Terms mit dem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Koeffizienten des quadratischen Terms mit dem \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(c\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Koeffizienten des linearen Terms mit dem y-Achsenabschnitt verwechselt</p>]]></text>
+        <text><![CDATA[<p>Koeffizienten des linearen Terms mit dem \(y\)-Achsenabschnitt verwechselt</p>]]></text>
       </feedback>
     </answer>
   </question>

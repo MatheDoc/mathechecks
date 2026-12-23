@@ -58,12 +58,12 @@ Punkte sind vom Geld im Szenario getrennt: Ein Kapitel kann mit Verlust enden un
 - Rechner: zuerst ein normaler Taschenrechner; ein Feld für x erscheint nur, wenn die Eingabe ein x enthält.
 - Diagramme nennen in der Legende, was sie zeigen (auch zu welchem Preis), und lassen sich mit Maus oder Finger ablesen, aber nur so genau, dass die Rechenfragen nötig bleiben.
 - **Läufe** dauern fest ein paar Sekunden (Richtwert 6), ohne Tempowahl und ohne „Überspringen“ (Autor, 2026-12-22).
-- **Bericht nach dem Lauf:** zeigt Szenario, eigene Entscheidung und Mathematik zusammen, etwa als Tabelle der Möglichkeiten mit der eigenen Wahl darin (Vorbild: Abendshow, im Preiskampf noch nicht umgesetzt).
+- **Bericht nach dem Lauf:** zeigt Szenario, eigene Entscheidung und Mathematik zusammen, etwa als Tabelle der Möglichkeiten mit der eigenen Wahl darin (Vorbild: Abendshow).
 - Alles passt bei 1366 × 768 ohne Scrollen.
 
 ## Prüfen
 
-Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lässt. Je Kapitel: viele Partien über alle Lagen, beste Entscheidung gegen Durchprobieren, Sollwerte in Python gegengerechnet, Ertrag einfacher Ratestrategien, Bildschirme aufgenommen, ein Durchlauf geklickt. Vorbild: `pruefe_logik.js` im Prototyp.
+Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lässt. Je Kapitel: viele Partien über alle Lagen, beste Entscheidung gegen Durchprobieren, Sollwerte in Python gegengerechnet, Ertrag einfacher Ratestrategien, Bildschirme aufgenommen, ganze Partien geklickt. Vorbild: `pruefe_logik.js` in den Prototypen, die Bildschirme prüft `kapitel-baustein/pruefe_bild.py`.
 
 ## Erfahrungen aus den Prototypen
 
@@ -83,7 +83,7 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 Schritt 1 ist mit dem Autor vereinbart (2026-12-22), die weiteren sind vorgeschlagen.
 
 1. Dritter Prototyp: Außenposten, „Zwei Funksprüche“ (`docs/prototypen/aussenposten-funksprueche/`), weil Vektoren und Matrizen neue Anforderungen stellen. Gebaut am 2026-12-22, vom Autor einmal gespielt und gelobt, seine Anmerkungen am 2026-12-23 eingearbeitet.
-2. Gemeinsamen Baustein herauslösen und die Prototypen aneinander angleichen. Auftrag für einen neuen Chat: `docs/prototypen/kapitel-baustein/AUFTRAG.md`. Avatare und Kulissen danach als eigener Schritt.
+2. Gemeinsamer Baustein: gebaut am 2026-12-23, alle drei Prototypen laufen darauf und sind angeglichen (Sichtung offen). Neues Kapitel anlegen: `docs/prototypen/kapitel-baustein/README.md`. Avatare und Kulissen danach als eigener Schritt.
 3. Planspiele einzeln umstellen, zuerst Velotec und Bude. Die Tempowahl in Bude, Deadstock und Außenposten könnte dabei wegfallen (Frage an den Autor offen).
 
 Empfohlen vor Schritt 3: die Prototypen mit einigen Lernenden spielen. Die vier Planspiele sind selbst noch vorläufig (Autor, 2026-12-23): Vor der Umstellung je Spiel erst den Kapitelplan prüfen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht alle 39 Kapitel eins zu eins übertragen.
@@ -93,5 +93,4 @@ Empfohlen vor Schritt 3: die Prototypen mit einigen Lernenden spielen. Die vier 
 - Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude, als Prototyp gebaut am 2026-12-22 (`docs/prototypen/bude-abendshow/`). Erster Eindruck des Autors: „richtig gut“. Der Zeitraffer mit 10 000 Abenden wirkte unvermittelt, stattdessen läuft der Abend jetzt in der Verteilung mit. Der Autor hält beide Prototypen in Logik, Mathematik und Zahlenziehung für sehr gut (2026-12-22).
 - Erprobung mit Lernenden: Länge, Härte der Wertung, Verständlichkeit des Umschlags (Mindestpreis nennen, bevor das Angebot aufgedeckt wird). Den Umschlag will der Autor weiterverfolgen.
 - Avatare realistischer und professioneller gestalten (Autor, später).
-- Gemeinsamer Baustein für Punkte, Hilfen, Rückmeldung und Bildschirmgerüst: das dritte Kapitel steht, der Auftrag ist vorbereitet (siehe „Wie es weitergeht“).
 - Anbindung an `planspiele/kasse.js` und die Schlösser (heute Beträge in Spielwährung und „gemeistert“). Summe über alle Spiele.

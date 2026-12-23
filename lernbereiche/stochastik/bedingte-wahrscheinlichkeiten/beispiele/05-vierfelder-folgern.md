@@ -15,6 +15,8 @@ und die zugehörige Vier-Felder-Tafel
 | $B$            | $0{,}36$ | $0{,}04$       | $0{,}4$  |
 | $\overline{B}$ | $0{,}44$ | $0{,}16$       | $0{,}6$  |
 | $\Sigma$       | $0{,}8$  | $0{,}2$        | $1$      |
+{: .vft-table}
+
 
 **Direkt ablesen.**
 
@@ -39,4 +41,4 @@ $$
 P(A)\cdot P(B)=0{,}8\cdot 0{,}4=0{,}32\neq 0{,}36=P(A\cap B).
 $$
 
-Die Tafel ist nicht multiplikativ, die Ereignisse $A$ und $B$ sind also stochastisch abhängig.
+Das innere Feld ist nicht das Produkt seiner Randwerte, die Tafel ist also nicht multiplikativ. Die Ereignisse $A$ und $B$ sind stochastisch abhängig.

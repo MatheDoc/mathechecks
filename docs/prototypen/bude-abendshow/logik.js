@@ -1,63 +1,16 @@
 'use strict';
-/* Abendshow, Spiellogik ohne Oberfläche (README.md). Vier Teile:
-   1. Hilfen (aus dem Preiskampf übernommen), 2. Punkte und Rückmeldung, 3. Binomialverteilung, 4. Kapitel */
+/* Abendshow, Spiellogik ohne Oberfläche (README.md). Braucht ../kapitel-baustein/kern.js. Drei Teile:
+   1. Prozent und Rückmeldung, 2. Binomialverteilung, 3. Kapitel */
 const Abendshow = (() => {
-  const EPS = 1e-9;
+  const { NB, zufall, reihe, zahl, eur, tz, ganz, KLEIN, GROSS } = Kern;
 
-  /* ---------- 1. Hilfen ---------- */
-  function zufall(seed) {
-    let s = seed >>> 0;
-    const r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    return { r, einer: L => L[Math.floor(r() * L.length)], aus: (lo, hi, st = 1) => lo + st * Math.floor(r() * (Math.floor((hi - lo) / st + EPS) + 1)) };
-  }
-  const NB = '\u00a0';
-  function zahl(x, n) {
-    const d = n != null ? n : Math.abs(x - Math.round(x)) < 0.005 ? 0 : 2, [g, k] = Math.abs(x).toFixed(d).split('.');
-    const null_ = Number(Math.abs(x).toFixed(d)) === 0;
-    return (x < 0 && !null_ ? '−' : '') + (g.length > 3 ? g.replace(/\B(?=(\d{3})+$)/g, NB) : g) + (k ? ',' + k : '');
-  }
-  const eur = (x, n) => zahl(x, n) + NB + '€';
+  /* ---------- 1. Prozent und Rückmeldung ---------- */
   const pct = (P, n = 1) => (P < 1 && P > 0.9995 ? 'über ' + zahl(99.9, 1) : zahl(100 * P, n)) + NB + '%';
-  /* Zahl im Term: bis zu sechs Nachkommastellen, Dezimalkomma und Tausendergruppen in TeX */
-  function tz(x, n = 6) {
-    const s = String(+Math.abs(x).toFixed(n)).includes('e') ? Math.abs(x).toFixed(n).replace(/0+$/, '') : String(+Math.abs(x).toFixed(n)), [g, k] = s.split('.');
-    return (x < 0 ? '-' : '') + (g.length > 3 ? g.replace(/\B(?=(\d{3})+$)/g, '\\,') : g) + (k ? '{,}' + k : '');
-  }
-  function parse(s) {
-    const u = String(s == null ? '' : s).replace(/[\s\u00a0€%]/g, '').replace(/Stück/i, '').replace(/−/g, '-').replace(/^\+/, '');
-    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(u)) return parseFloat(u.replace(/\./g, '').replace(',', '.'));   /* 132.000 meint 132000 */
-    return /^-?\d*[.,]?\d+$/.test(u) ? parseFloat(u.replace(',', '.')) : null;
-  }
-  /* Term ausrechnen: + - * / ^ mit Klammern, Dezimalkomma, x als Platzhalter; „2x“ heißt 2·x. null bei ungültigem Term */
-  function rechne(text, x) {
-    const s = String(text).replace(/[\s\u00a0]/g, '').replace(/,/g, '.').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').toLowerCase();
-    if (!s || /[^0-9.+\-*/()^x]/.test(s) || (/x/.test(s) && x == null)) return null;
-    let i = 0;
-    const basis = () => { if (s[i] === '(') { i++; const v = summe(); if (s[i] !== ')') throw 0; i++; return v; } if (s[i] === 'x') { i++; return x; }
-      const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
-    const potenz = () => { const b = basis(); if (s[i] !== '^') return b; i++; let v = 1; if (s[i] === '-') { i++; v = -1; } return Math.pow(b, v * potenz()); };
-    const vz = () => s[i] === '-' ? (i++, -vz()) : s[i] === '+' ? (i++, vz()) : potenz();
-    const produkt = () => { let v = vz(); for (;;) { if (s[i] === '*') { i++; v *= vz(); } else if (s[i] === '/') { i++; v /= vz(); } else if (s[i] === '(' || s[i] === 'x') v *= potenz(); else return v; } };
-    const summe = () => { let v = produkt(); while (s[i] === '+' || s[i] === '-') { const op = s[i++], w = produkt(); v = op === '+' ? v + w : v - w; } return v; };
-    try { const v = summe(); return i === s.length && isFinite(v) ? v : null; } catch (e) { return null; }
-  }
+  const mitEinheit = (v, f) => zahl(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : f.einheit === '%' ? 1 : undefined) + NB + f.einheit;
+  const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: mitEinheit, nah: (q, x) => q.einheit === '%' ? (ganz(x) ? 0.5 : 0.1) : q.einheit === '€' ? 0.6 : 0.01,
+    knapp: (q, x) => q.einheit === '%' && Math.abs(x - q.soll) <= 1.5 ? 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.' : q.ganz && Math.abs(x - q.soll) <= 1 ? 'Das ist knapp daneben. Prüfe auch die Zahlen direkt daneben.' : '' });
 
-  /* ---------- 2. Punkte (wie im Preiskampf) ---------- */
-  const START = 500, KLEIN = 50, GROSS = 100, STUFEN = { gut: 100, brauchbar: 50, daneben: 0 };
-  const punkteFrage = (wert, wie) => wie === 'allein' ? wert : wie === 'tipp' ? wert / 2 : -wert;
-  const stimmt = (f, v) => v != null && Math.abs(v - f.soll) <= f.tol + EPS;
-  const mitEinheit = (v, e) => zahl(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : e === '%' ? 1 : undefined) + (e ? NB + e : '');
-  /* Rückmeldung ohne eigenen Text je Frage: Der Wert ist etwas anderes (f.bekannt, nur gleiche Einheit), knapp daneben, sonst allgemein */
-  function rueckmeldung(f, v) {
-    const ganz = Math.abs(v - Math.round(v)) < EPS, nah = f.einheit === '%' ? (ganz ? 0.5 : 0.1) : f.einheit === '€' ? 0.6 : 0.01;
-    const t = f.bekannt.filter(b => Math.abs(b.wert - v) <= nah + EPS && Math.abs(b.wert - f.soll) > f.tol).sort((a, b) => Math.abs(a.wert - v) - Math.abs(b.wert - v))[0];
-    if (t) return `${mitEinheit(v, f.einheit)} ist hier ${t.name}. Gefragt ist etwas anderes.`;
-    if (f.einheit === '%' && Math.abs(v - f.soll) <= 1.5) return 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.';
-    if (f.ganz && Math.abs(v - f.soll) <= 1) return 'Das ist knapp daneben. Prüfe auch die Zahlen direkt daneben.';
-    return 'Lies noch einmal, was gefragt ist, und prüfe deinen Ansatz.';
-  }
-
-  /* ---------- 3. Binomialverteilung ---------- */
+  /* ---------- 2. Binomialverteilung ---------- */
   function verteilung(n, p) {
     const pm = [], F = []; let v = Math.pow(1 - p, n), s = 0;
     for (let k = 0; k <= n; k++) { pm.push(v); s += v; F.push(Math.min(1, s)); v *= (n - k) / (k + 1) * p / (1 - p); }
@@ -65,16 +18,15 @@ const Abendshow = (() => {
     return { n, p, pm, mu: n * p, sd: Math.sqrt(n * p * (1 - p)), bis, genau: k => pm[k] || 0, ab: k => 1 - bis(k - 1), zwischen: (a, b) => b < a ? 0 : bis(b) - bis(a - 1), kleinste: q => F.findIndex(w => w >= q) };
   }
 
-  /* ---------- 4. Kapitel ---------- */
-  const reihe = (lo, hi, st = 1) => Array.from({ length: Math.round((hi - lo) / st) + 1 }, (_, i) => lo + i * st);
+  /* ---------- 3. Kapitel ---------- */
   /* eins, mz: Kurzname; ein: Akkusativ; dat: „mit dem …“. hit: Trefferfelder von 12, erste: Zahl der ersten Gäste in den kleinen Fragen, rand: Breite der Ansage */
   const PREISE = [
-    { key: 'riese', name: 'Riesenbär', eins: 'Bär', mz: 'Bären', ein: 'einen Riesenbären', dat: 'dem Riesenbären', hit: 1, felder: '1 von 12 Feldern', text: 'Selten, aber dann schaut das ganze Zelt hin.', ns: reihe(48, 132, 6), kosten: [28, 30, 35], gut: [60, 70, 80], karton: [2, 3, 4], erste: [6, 12], rand: [1, 3] },
-    { key: 'pluesch', name: 'Plüschbär', eins: 'Bär', mz: 'Bären', ein: 'einen Plüschbären', dat: 'dem Plüschbären', hit: 2, felder: '2 von 12 Feldern', text: 'Der Klassiker. Passt auf dem Heimweg unter jeden Arm.', ns: reihe(48, 96, 6), kosten: [7, 8, 9], gut: [20, 25, 30], karton: [4, 5, 6], erste: [4, 9], rand: [1, 3] },
-    { key: 'herz', name: 'Lebkuchenherz', eins: 'Herz', mz: 'Herzen', ein: 'ein Lebkuchenherz', dat: 'dem Lebkuchenherz', hit: 5, felder: '5 von 12 Feldern', text: 'Fast jeder Zweite geht mit einem Herz um den Hals.', ns: reihe(48, 96, 6), kosten: [3, 4], gut: [10, 12], karton: [6, 8, 10], erste: [2, 4], rand: [2, 5] },
+    { key: 'riese', name: 'Riesenbär', eins: 'Bär', mz: 'Bären', ein: 'einen Riesenbären', dat: 'dem Riesenbären', hit: 1, unter: '1 von 12 Feldern', text: 'Selten, aber dann schaut das ganze Zelt hin.', ns: reihe(48, 132, 6), kosten: [28, 30, 35], gut: [60, 70, 80], karton: [2, 3, 4], erste: [6, 12], rand: [1, 3] },
+    { key: 'pluesch', name: 'Plüschbär', eins: 'Bär', mz: 'Bären', ein: 'einen Plüschbären', dat: 'dem Plüschbären', hit: 2, unter: '2 von 12 Feldern', text: 'Der Klassiker. Passt auf dem Heimweg unter jeden Arm.', ns: reihe(48, 96, 6), kosten: [7, 8, 9], gut: [20, 25, 30], karton: [4, 5, 6], erste: [4, 9], rand: [1, 3] },
+    { key: 'herz', name: 'Lebkuchenherz', eins: 'Herz', mz: 'Herzen', ein: 'ein Lebkuchenherz', dat: 'dem Lebkuchenherz', hit: 5, unter: '5 von 12 Feldern', text: 'Fast jeder Zweite geht mit einem Herz um den Hals.', ns: reihe(48, 96, 6), kosten: [3, 4], gut: [10, 12], karton: [6, 8, 10], erste: [2, 4], rand: [2, 5] },
   ];
   /* A: etwas Restbestand, B: der Restbestand reicht schon, C: Lieferung nur in Kartons */
-  const LAGEN = ['A', 'B', 'C'], EREIGNISSE = ['gaeste', 'feld'], UMSCHLAG = ['ueber', 'unter'], EINSATZ = 100;
+  const FAELLE = { lage: ['A', 'B', 'C'], ereignis: ['gaeste', 'feld'], umschlag: ['ueber', 'unter'] }, EINSATZ = 100;
   const LEUTE = { wirt: 'Festwirt', liefer: 'Lieferant', kellner: 'Bühnenhelferin', mod: 'Moderator', kasse: 'Kassiererin' };
   /* 100 solche Wetten: etwa so viele gewonnen und verloren, Summe in Euro */
   const hundert = (P, pU) => { const g = Math.round(100 * P); return { g, v: 100 - g, summe: g * pU - (100 - g) * EINSATZ }; };
@@ -125,12 +77,12 @@ const Abendshow = (() => {
     /* naheliegende andere Lesarten zu einer Grenze k */
     const les = (V, k, zusatz = '') => [w(V.genau(k), `genau ${st(k)}${zusatz}`), w(V.bis(k), `höchstens ${st(k)}${zusatz}`), w(V.bis(k - 1), `weniger als ${st(k)}${zusatz}`), w(V.ab(k), `mindestens ${st(k)}${zusatz}`), w(V.ab(k + 1), `mehr als ${st(k)}${zusatz}`)];
     const mittel = [{ wert: v.mu, name: 'der Durchschnitt am Freitag', e: 'Stück' }, { wert: n - v.mu, name: 'die durchschnittliche Zahl der Gäste ohne Gewinn', e: 'Stück' }, { wert: n, name: 'die Zahl der Drehs am Freitag', e: 'Stück' }, { wert: hit, name: 'die Zahl der Gewinnfelder am Freitag', e: 'Stück' }];
-    const neu = o => T.push({ wert: KLEIN, einheit: '%', tol: 0.6, hinweis: 'Auf ganze Prozent gerundet genügt.', ...o, bekannt: (o.bekannt || []).filter(x => x.e === (o.einheit || '%')) });
+    const neu = o => T.push({ wert: KLEIN, einheit: '%', tol: 0.6, hinweis: 'Auf ganze Prozent gerundet genügt.', ...(o.einheit === 'Stück' ? { feld: mz } : {}), ...o, bekannt: (o.bekannt || []).filter(x => x.e === (o.einheit || '%')) });
     const STK = { einheit: 'Stück', tol: 0.01, hinweis: 'Eine Kommazahl ist erlaubt.' }, EUR = { einheit: '€', tol: 0.5, hinweis: '' };
 
     [() => neu({ id: 'mittel', ...STK, wer: 'kellner', frage: `Ich überreiche auf der Bühne die gewonnenen ${mz}. Mit wie vielen muss ich an so einem Abend im Schnitt rechnen?`, soll: v.mu, bekannt: mittel,
         tipp: 'Sie fragt nach dem Erwartungswert: Zahl der Drehs mal Trefferwahrscheinlichkeit.', weg: `$\\mu=n\\cdot p=${n}\\cdot ${pt(hit)}=${tz(v.mu)}$`, merke: `Im Schnitt gehen ${st(v.mu)} weg` }),
-     () => neu({ id: 'nieten', ...STK, wer: 'kellner', frage: `Wer nichts gewinnt, bekommt von mir eine Breze zum Trost. Wie viele Brezen brauche ich im Schnitt?`, soll: n - v.mu, bekannt: mittel.concat({ wert: v.mu, name: `die durchschnittliche Zahl der ${mz}`, e: 'Stück' }).slice(1),
+     () => neu({ id: 'nieten', ...STK, feld: 'Brezen', wer: 'kellner', frage: `Wer nichts gewinnt, bekommt von mir eine Breze zum Trost. Wie viele Brezen brauche ich im Schnitt?`, soll: n - v.mu, bekannt: mittel.concat({ wert: v.mu, name: `die durchschnittliche Zahl der ${mz}`, e: 'Stück' }).slice(1),
         tipp: 'Sie fragt nach dem Erwartungswert, aber für die Gäste ohne Gewinn.', weg: `$${n}\\cdot ${pt(12 - hit)}=${tz(n - v.mu)}$`, merke: `Im Schnitt gehen ${zahl(n - v.mu)} Gäste ohne Gewinn von der Bühne` }),
      () => neu({ id: 'einer', wer: 'mod', frage: 'Gleich hole ich den ersten Gast auf die Bühne. Wie wahrscheinlich gewinnt dieser eine Gast?', soll: 100 * hit / 12, bekannt: [w(q, 'eine Niete')],
         tipp: 'Er fragt nach der Trefferwahrscheinlichkeit $p$ bei einem einzelnen Dreh.', weg: `$p=${pt(hit)}\\approx ${tz(100 * hit / 12, 1)}\\,\\%$`, merke: `Ein einzelner Dreh gewinnt mit ${pct(hit / 12)}` })][s.wahl[0]]();
@@ -215,18 +167,13 @@ const Abendshow = (() => {
     return { kopf, satz, wahl, titel: 'Lohnt sich die Wette? 100 solche Abende', zeilen, rechnung };
   }
 
-  const alleLagen = () => LAGEN.flatMap(l => EREIGNISSE.flatMap(e => UMSCHLAG.map(u => ({ lage: l, ereignis: e, umschlag: u }))));
-  /* die nächste Partie nimmt nie denselben Fall wie die letzte */
-  function partie(preis, seed, wunsch = {}, letzte = '') {
-    const L = alleLagen().filter(v => Object.keys(wunsch).every(k => !wunsch[k] || v[k] === wunsch[k])), M = L.filter(v => Object.values(v).join() !== letzte), v = zufall(seed ^ 0x5bd1e995).einer(M.length ? M : L);
-    return ziehe(preis, v.lage, v.ereignis, v.umschlag, seed);
-  }
+  function partie(preis, seed, wunsch, letzte) { const v = Kern.fall(FAELLE, seed, wunsch, letzte); return ziehe(preis, v.lage, v.ereignis, v.umschlag, seed); }
   /* Was an beiden Abenden passiert: jeder Dreh wird einzeln ausgelost, nichts wird geschönt */
   function erlebe(s) {
     const z = zufall(s.seed ^ 0x2545f491), folge = (n, h) => Array.from({ length: n }, () => z.r() < h / 12);
     return { folge1: folge(s.n, s.hit), folge2: folge(s.n2, s.hit2) };
   }
 
-  return { zufall, zahl, eur, pct, tz, parse, rechne, mitEinheit, START, KLEIN, GROSS, STUFEN, EINSATZ, punkteFrage, stimmt, rueckmeldung, verteilung, PREISE, LEUTE, alleLagen, ziehe, partie, erlebe, fragen, werteBestellung, berichtBestellung, werteWette, berichtWette };
+  return { pct, EINSATZ, rueckmeldung, verteilung, PREISE, LEUTE, FAELLE, ziehe, partie, erlebe, fragen, werteBestellung, berichtBestellung, werteWette, berichtWette };
 })();
 if (typeof module !== 'undefined') module.exports = Abendshow;

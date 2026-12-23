@@ -96,7 +96,7 @@ Das Diagramm zeigt die Graphen von drei Funktionen dritten Grades mit positivem 
 
 1. **Ablesen:** Grad 3? Vorzeichen von $a$ und von $K(0)=d$?
 2. **Monotonie:** $K'(x)=0$ mit der $pq$-Formel lösen. Der Term unter der Wurzel entscheidet: Ist er negativ oder null, wächst $K$ monoton. Ist er positiv, hat $K$ zwei Extremstellen, und das Kriterium ist verletzt.
-3. **Wendestelle:** $K^{\prime\prime}(x)=0$ lösen und das Vorzeichen der Lösung prüfen.
+3. **Wendestelle:** $K^{\prime\prime}(x)=0$ lösen und das Vorzeichen der Lösung prüfen. Bei Grad 3 ist sie immer eine Wendestelle, denn $K^{\prime\prime\prime}(x)=6a\neq 0$.
 4. **Urteil:** Ein verletztes Kriterium genügt für „nicht ertragsgesetzlich“. Für „ertragsgesetzlich“ müssen alle vier nachgewiesen sein.
 </section>
 
@@ -116,7 +116,7 @@ a) Verbinde jedes Ergebnis mit seiner Bedeutung für die Kosten.
 <tr><td style="white-space:nowrap">(1) $K(0)=-20$&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;$K$ wächst monoton mit einem Sattelpunkt.</td></tr>
 <tr><td style="white-space:nowrap">(2) $K^{\prime\prime}(x)=0$ ergibt $x=-2$&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;Die Kosten fallen in einem Bereich.</td></tr>
 <tr><td style="white-space:nowrap">(3) $K'(x)=0$ ergibt $x_{1,2}=7\pm\sqrt{9}$&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;Die Fixkosten sind negativ.</td></tr>
-<tr><td style="white-space:nowrap">(4) $K'(x)=0$ ergibt $x_{1,2}=3\pm\sqrt{-2}$&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;Die Kosten steigen für $x\geq 0$ nur progressiv.</td></tr>
+<tr><td style="white-space:nowrap">(4) $K'(x)=0$ ergibt $x_{1,2}=3\pm\sqrt{-2}$&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;Der degressive Kostenanstieg fehlt.</td></tr>
 <tr><td style="white-space:nowrap">(5) $K'(x)=0$ ergibt $x_{1,2}=6\pm\sqrt{0}$&nbsp;&nbsp;●</td><td></td><td>●&nbsp;&nbsp;$K$ wächst monoton ohne Extremstellen.</td></tr>
 </table>
 
@@ -126,7 +126,7 @@ b) Welche der Ergebnisse (1) bis (5) schließen einen ertragsgesetzlichen Verlau
 a)
 
 - (1) Die Fixkosten sind negativ.
-- (2) Die Kosten steigen für $x\geq 0$ nur progressiv: Die Wendestelle ist negativ, die degressive Phase liegt außerhalb der möglichen Mengen.
+- (2) Der degressive Kostenanstieg fehlt: Die Wendestelle ist negativ, für $x\geq 0$ gibt es keine degressive Phase.
 - (3) Die Kosten fallen in einem Bereich, nämlich zwischen den Extremstellen $x_1=4$ und $x_2=10$.
 - (4) $K$ hat keine Extremstellen und wächst monoton.
 - (5) $K$ hat einen Sattelpunkt bei $x=6$ und wächst monoton.
@@ -234,7 +234,7 @@ Wendestelle: $K^{\prime\prime}(x)=12x-10=0$ ergibt $x_w=\frac{5}{6}\approx 0{,}8
 <section class="ab-aufgabe" markdown="1">
 <h3>Aufgabe 7</h3>
 
-<div data-ab-fehler data-raum="2,2,3" data-titel="Aufgabe 7" data-zusatz="Berechne zwei Funktionswerte von K, die deine Korrektur bestätigen."></div>
+<div data-ab-fehler data-raum="2,2,3" data-titel="Aufgabe 7" data-zusatz="Berechne zwei Funktionswerte von $K$, die deine Korrektur bestätigen."></div>
 </section>
 
 <section class="ab-aufgabe ab-zusatz" markdown="1">
@@ -242,9 +242,9 @@ Wendestelle: $K^{\prime\prime}(x)=12x-10=0$ ergibt $x_w=\frac{5}{6}\approx 0{,}8
 
 Von einer Gesamtkostenfunktion $K$ ($x$ in ME, $K(x)$ in GE) ist nur die Ableitung $K'(x)=0{,}75x^2-3x+3$ bekannt.
 
-a) Welche Kriterien eines ertragsgesetzlichen Kostenverlaufs kannst du mithilfe von $K'$ prüfen, welches nicht? Begründe.
+a) Prüfe mithilfe von $K'$ möglichst viele Kriterien eines ertragsgesetzlichen Kostenverlaufs. Welches Kriterium lässt sich so nicht prüfen? Begründe.
 
-<div class="ab-raum" style="--zeilen:5"></div>
+<div class="ab-raum" style="--zeilen:6"></div>
 
 b) Gib zwei verschiedene ertragsgesetzliche Kostenfunktionen mit dieser Ableitung an.
 
@@ -268,5 +268,5 @@ b) $K(x)=0{,}25x^3-1{,}5x^2+3x+d$ mit beliebigem $d>0$, z. B. $K(x)=0{,}25x^3-1
 
 Kreuze jeweils die richtige Antwort an.
 
-<div data-ab-test="2,4,5,6,7" data-titel="Abschlusscheck"></div>
+<div data-ab-test="4,5,2,0,7" data-titel="Abschlusscheck"></div>
 </section>

@@ -43,10 +43,10 @@ Welche Funktionen haben einen ertragsgesetzlichen Verlauf?
     Die hinreichende Bedingung:
 
     $$
-    K_4^{\prime\prime\prime}(-1)=3>0\text{ (minimale Steigung)}
+    K_4^{\prime\prime\prime}(-1)=3>0
     $$
 
-    Die Wendestelle ist also negativ, $K_4(x)$ ist nicht ertragsgesetzlich.
+    Die Steigung ist dort minimal. Die Wendestelle ist also negativ, $K_4(x)$ ist nicht ertragsgesetzlich.
 
 - $K_5(x)=0{,}5x^3-6x^2+30x+48$
 
@@ -54,32 +54,32 @@ Welche Funktionen haben einen ertragsgesetzlichen Verlauf?
     - Der $y$-Achsenabschnitt ist positiv.
     - Wir versuchen die Extremstellen zu berechnen: Es ist $K_5'(x)=1{,}5x^2-12x+30$. Die notwendige Bedingung lautet
 
-    $$
-    \begin{align*}
-    1{,}5x^2-12x+30&=0\quad |:(1{,}5)\\
-    x^2-8x+20&=0\quad |\text{ pq-Formel}\\
-    x_{1,2}&=-\frac{-8}{2}\pm\sqrt{\left(\frac{-8}{2}\right)^2-20}\\
-    x_{1,2}&=4\pm\sqrt{-4}
-    \end{align*}
-    $$
+        $$
+        \begin{align*}
+        1{,}5x^2-12x+30&=0\quad |:(1{,}5)\\
+        x^2-8x+20&=0\quad |\text{ pq-Formel}\\
+        x_{1,2}&=-\frac{-8}{2}\pm\sqrt{\left(\frac{-8}{2}\right)^2-20}\\
+        x_{1,2}&=4\pm\sqrt{-4}
+        \end{align*}
+        $$
 
-    Da der Term unter der Wurzel negativ ist, existieren keine Extremstellen. Die Funktion $K_5(x)$ ist also monoton, und zwar monoton wachsend, weil z. B. der Leitkoeffizient $0{,}5>0$ ist.
+        Da der Term unter der Wurzel negativ ist, existieren keine Extremstellen. Die Funktion $K_5(x)$ ist also monoton, und zwar monoton wachsend, weil z. B. der Leitkoeffizient $0{,}5>0$ ist.
 
     - Wir berechnen die Wendestelle: Es ist $K_5^{\prime\prime}(x)=3x-12$. Die notwendige Bedingung lautet:
 
-    $$
-    \begin{align*}
-    3x-12&=0\\
-    x&=4
-    \end{align*}
-    $$
+        $$
+        \begin{align*}
+        3x-12&=0\\
+        x&=4
+        \end{align*}
+        $$
 
-    Die hinreichende Bedingung:
+        Die hinreichende Bedingung:
 
-    $$
-    K_5^{\prime\prime\prime}(4)=3>0\text{ (minimale Steigung)}
-    $$
+        $$
+        K_5^{\prime\prime\prime}(4)=3>0
+        $$
 
-    Die Wendestelle $x_w$ ist also positiv.
+        Die Steigung ist dort minimal. Die Wendestelle $x_w$ ist also positiv.
 
     Damit sind alle Kriterien erfüllt, $K_5(x)$ ist ertragsgesetzlich.

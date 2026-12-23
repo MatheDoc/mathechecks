@@ -1,6 +1,6 @@
 # Prototyp: Die Abendshow (Bude, Stufe Oktoberfest)
 
-Zweites Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-22. Dort stehen die allgemeinen Regeln (Ablauf, Punkte, Hilfen), hier nur der Prototyp. Eigenständig: `index.html` per Doppelklick öffnen, Formeln kommen von MathJax (CDN). Nicht mit `planspiele/bude/` verbunden, dort ist nichts geändert. Hintergrund der Entscheidungen: `AUFTRAG.md`.
+Zweites Kapitel nach `docs/plattform/spiele-kapitelmuster.md`, Stand 2026-12-22. Dort stehen die allgemeinen Regeln (Ablauf, Punkte, Hilfen), hier nur der Prototyp. Läuft auf dem gemeinsamen Baustein `../kapitel-baustein/` (Aufbau, Angaben und Prüfen in dessen README). `index.html` per Doppelklick öffnen. Nicht mit `planspiele/bude/` verbunden, dort ist nichts geändert. Hintergrund der Entscheidungen: `AUFTRAG.md`.
 
 ## Ablauf
 
@@ -30,6 +30,7 @@ Gewertet wird nur die Entscheidung, nie der Abend.
 
 ## Besonderheiten der Oberfläche
 
+- In der Mitte spricht immer nur eine Person: Vor der Bestellung meldet sich erst der Lieferant („Verstanden“), danach fragt der Festwirt. In Lage C steht die Kartongröße links in den Unterlagen.
 - Rechts steht bis zur Lösung der ersten Frage eines Tages das Rad, danach das Histogramm. Sonst ließe sich der Durchschnitt am höchsten Balken ablesen. Am Samstag steht das Rad danach klein bei der Lage, damit die heutigen Gewinnfelder sichtbar bleiben. Beim Überfahren nennt das Histogramm die Einzelwahrscheinlichkeit, außer solange genau danach gefragt ist.
 - Der Binomial-Rechner braucht n, p und beide Grenzen. Er behält am Samstag die Eingaben von Freitag: Wer n oder p nicht anpasst, rechnet mit den alten Zahlen.
 - Je Partie ist der Binomial-Rechner bei einer großen Frage außer Betrieb, dann hilft nur das Diagramm (`ausfall` in `logik.js`). Der Taschenrechner bleibt nutzbar.
@@ -50,9 +51,10 @@ Gewertet wird nur die Entscheidung, nie der Abend.
 
 ## Dateien
 
-- `logik.js`: Hilfen und Punkte (aus dem Preiskampf übernommen), Binomialverteilung, Zahlenziehung, Fragen, Wertung, Berichte. Ohne Oberfläche.
-- `index.html`: Oberfläche.
+- `logik.js`: Binomialverteilung, Zahlenziehung, Fragen, Wertung, Berichte. Ohne Oberfläche.
+- `index.html`: Oberfläche des Kapitels (Rad, Histogramm, Binomial-Rechner, Läufe, Kulisse).
 - `pruefe_logik.js`: `deno run --allow-read --allow-write pruefe_logik.js zahlen.json` prüft 2 160 Partien und schreibt die Werte heraus.
 - `pruefe_logik.py`: `python pruefe_logik.py zahlen.json` rechnet sie unabhängig mit Brüchen nach.
+- Oberfläche prüfen, aus `docs/prototypen/`: `python kapitel-baustein/pruefe_bild.py bude-abendshow`.
 
-Zum Ansehen einzelner Stellen: `?seed=7&preis=pluesch&lage=A&ereignis=gaeste&umschlag=ueber#schritt=5`. Preis `riese`, `pluesch`, `herz`; Lage A, B, C; Ereignis `gaeste`, `feld`; Umschlag `ueber`, `unter`; Schritt 0 bis 12. `?ausfall=ansage-einzeln` (oder `ansage-summe`, `neuk-summe`) legt den Rechnerausfall fest; die Ansage ist Schritt 3, der neue Bedarf Schritt 9. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.
+Zum Ansehen einzelner Stellen: `?seed=7&wahl=pluesch&lage=A&ereignis=gaeste&umschlag=ueber#schritt=5`. Auswahl `riese`, `pluesch`, `herz`; Lage A, B, C; Ereignis `gaeste`, `feld`; Umschlag `ueber`, `unter`; Schritt 0 bis 12. `?ausfall=ansage-einzeln` (oder `ansage-summe`, `neuk-summe`) legt den Rechnerausfall fest; die Ansage ist Schritt 3, der neue Bedarf Schritt 9. `?fast` lässt die Animation weg, `&falsch` kauft davor alles und entscheidet schlecht.
