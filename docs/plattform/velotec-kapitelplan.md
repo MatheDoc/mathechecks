@@ -8,15 +8,15 @@ OF = `analysis__ganzrationale-oekonomische-funktionen__NN`, EK = `analysis__ertr
 
 | Spiel | Stufe | Kapitel | Entscheidung 1 | Ereignis → Entscheidung 2 | Checks |
 |---|---|---|---|---|---|
-| **1** (ohne Integralrechnung) | Werkstatt | Lehrjahr | Stückzahl aus Erlös- und Kostenkurve ablesen | nur noch das Blatt mit Grenz- und Stückkosten → ein Kunde zahlt einen Sonderpreis: wie viele zusätzlich zum festen Auftrag, oder keinen? | OF 02, 03; EK 03 |
+| **1** (ohne Integralrechnung) | Werkstatt | Lehrjahr (im Spiel) | Stückzahl aus Erlös- und Kostenkurve ablesen | nur noch das Blatt mit Grenz- und Stückkosten → ein Kunde zahlt einen Sonderpreis: wie viele zusätzlich zum festen Auftrag, oder keinen? | OF 02, 03; EK 03 |
 | | | Preiskampf (im Spiel) | Stückzahl oder Stillstand | Miete oder Material teurer → Mindestpreis vor dem Umschlag | OF 04; EK 04 |
 | | Betrieb | Das Patent (im Spiel) | Preis setzen | Miete, Material oder Nachfrage ändert sich → neuer Preis, oder bleibt er? | OF 01, 04, 05 |
-| | | Aluminium | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
-| **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Markteinführung | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
+| | | Eigenbau | Bis zu welchem Aluminiumpreis selbst fertigen? Lauf über zwölf Wochen | ein Konkurrent unterbietet → wie weit modernisieren, oder gar nicht? | OF 06; EK 06 |
+| **2** (mit Integralrechnung ab Kapitel 2) | Fabrik | Der Ansturm | Sonderschicht terminieren, nur mit dem Graphen von $a'$ | Terme liegen vor → Kapazität der Linie | PLZ 01, 02, 03 |
 | | | Die letzte Auflage | Kupplungen für die ersten Monate, am Graphen geschätzt | Zulieferer steigt aus → Schlussauflage berechnen | PLZ 04, 05 |
-| | Konzern | Der Marktpreis | Katalogpreis setzen | Preisdeckel → Importmenge; liegt er über dem Gleichgewichtspreis, ist 0 richtig | MGG 03; MGV 01, 02 |
+| | Konzern | Die Preisfrage | Katalogpreis setzen | Preisdeckel → Importmenge; liegt er über dem Gleichgewichtspreis, ist 0 richtig | MGG 03; MGV 01, 02 |
 | | | Sonderedition | Pauschale für die Händler (Konsumentenrente) | neues Modell → Edition auflegen, und zu welchem Preis? | MGV 03, 04, 05 |
-| | | Kunststoff | Kunststoffpreis per Sammeleinkauf senken, oder reicht der heutige? | neuer Kunststoffpreis angekündigt → Mindestpreis für einen Jahresvertrag, dann Umschlag | MGV 06 |
+| | | Rohstoffpoker | Kunststoffpreis per Sammeleinkauf senken, oder reicht der heutige? | neuer Kunststoffpreis angekündigt → Mindestpreis für einen Jahresvertrag, dann Umschlag | MGV 06 |
 
 Gewinnmaximale Menge: abgelesen im Lehrjahr, berechnet im Preiskampf. Gewinnmaximaler Preis: beide Entscheidungen im Patent. Beides hält der Autor für unverzichtbar.
 
@@ -26,7 +26,8 @@ Gewinnmaximale Menge: abgelesen im Lehrjahr, berechnet im Preiskampf. Gewinnmaxi
 - **Lehrjahr, Quartal 3 entfällt:** nahm den Preiskampf vorweg. Die Preisuntergrenzen bleiben Ablesefragen.
 - **Kampagne** geht als Ereignis „Nachfrage“ im Patent auf, **Zusatzschicht** entfällt (gleiche Idee wie „selbst fertigen“).
 - **Drei Regionen** wird zur Schätzfrage der Sonderedition bei ausgefallenem Rechner (MGV 03).
-- **Limit im Kunststoff** entfällt, diese Entscheidungsform gehört nur noch Aluminium. Der Umschlag kommt nur im Preiskampf und im Kunststoff vor.
+- **Limit im alten Kapitel Kunststoff** entfällt, diese Entscheidungsform gehört nur noch in „Eigenbau“. Der Umschlag kommt nur im Preiskampf und im Rohstoffpoker vor.
+- **Titel** (Autor, 2026-12-23): Sie deuten eine Situation an und nennen nicht bloß Stoff oder Thema. Deshalb Eigenbau statt Aluminium, Der Ansturm statt Markteinführung, Die Preisfrage statt Der Marktpreis, Rohstoffpoker statt Kunststoff.
 - **Ohne Kapitel** bleiben EK 01, 02, 05 (Verlauf prüfen, Funktion aufstellen): als Spielzug schwach.
 
 ## Festlegungen
@@ -55,11 +56,11 @@ Sie sollen vorkommen (Autor). Ein Integralwerkzeug und ein numerischer Gleichung
 
 1. **Das Patent**: als Prototyp gebaut am 2026-12-23 (`planspiele/velotec-1/patent/`), vom Autor gesichtet. Gemeinsame Teile mit dem Preiskampf liegen in `planspiele/velotec-gemeinsam/`.
 2. Umzug nach `planspiele/` mit Spielrahmen und Anbindung an `kasse.js`: gebaut am 2026-12-23 mit Preiskampf und Patent (`planspiele/velotec-1/`), vom Autor gesichtet.
-3. Grafik: gebaut am 2026-12-23 (Stil „Abendlicht“, `planspiele/velotec-1/README.md`), Sichtung offen. Für Spiel 2 wünschte sich der Autor etwas Spektakuläreres, an dem man das Wachstum der Firma sieht: Startseite, Kulissen, Helme und Kartenbilder gebaut am 2026-12-23 (Stil „Blaue Stunde“, `planspiele/velotec-2/README.md`), Sichtung offen.
-4. Nächster Schritt: Lehrjahr, danach Aluminium, beide direkt dort (Anleitung in `planspiele/kapitel-baustein/README.md`), damit ist Spiel 1 vollständig.
+3. Grafik: gebaut am 2026-12-23 (Stil „Abendlicht“, `planspiele/velotec-1/README.md`), Sichtung offen. Für Spiel 2 wünschte sich der Autor etwas Spektakuläreres, an dem man das Wachstum der Firma sieht: Startseite, Kulissen, Helme und Kartenbilder gebaut am 2026-12-23 (Stil „Blaue Stunde“, `planspiele/velotec-2/README.md`), vom Autor am selben Tag gesichtet: „sieht ganz ordentlich aus“.
+4. Lehrjahr: gebaut am 2026-12-23 (`planspiele/velotec-1/lehrjahr/`), Sichtung offen. Nächster Schritt: Eigenbau, ebenfalls direkt dort (Anleitung in `planspiele/kapitel-baustein/README.md`), damit ist Spiel 1 vollständig.
 5. Spiel 2.
 
 ## Offen
 
 - Name von Spiel 1: auf der Website steht vorläufig „Velotec: Gründerjahre“. Spiel 2 heißt „Velotec: Global Player“ (Autor, 2026-12-23). Keine Nummern, damit niemand glaubt, erst Teil 1 spielen zu müssen.
-- Falls gekürzt werden soll: zuerst Kunststoff (dann fehlt MGV 06).
+- Falls gekürzt werden soll: zuerst Rohstoffpoker (dann fehlt MGV 06).

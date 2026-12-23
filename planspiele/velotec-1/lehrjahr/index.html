@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velotec: Lehrjahr</title>
+<link rel="stylesheet" href="../../kapitel-baustein/kapitel.css">
+<link rel="stylesheet" href="../../velotec-gemeinsam/velotec.css">
+<style>
+  :root { --bg: #0d0906; --panel: #1e1711; --panel-hi: #2c241b; --border: rgba(255,200,140,.18); --tief: #0a0705;
+    --text: #f6f0e8; --body: #d6cbbd; --dim: #a39686; --gain: #5fe39a; --loss: #ff7a8a; --akzent: #ffd24a;
+    --rand: rgba(255,220,180,.35); --kopf: #6b4026; --blase: #f4ead9; --blase-text: #22190f; --blase-wer: #7a5a2a; }
+  /* Hier wird abgelesen statt gerechnet: Das Diagramm bekommt den meisten Platz */
+  .buero { grid-template-columns: minmax(0, .82fr) minmax(0, 1.6fr) minmax(0, 1.34fr); }
+</style>
+</head>
+<body>
+<script src="../../../assets/js/spielstand.js"></script>
+<script src="../../kasse.js"></script>
+<script src="../../kapitel-baustein/kern.js"></script>
+<script src="../../kapitel-baustein/leute.js"></script>
+<script src="../../kapitel-baustein/kapitel.js"></script>
+<script src="../../kapitel-baustein/spiel.js"></script>
+<script src="../plan.js"></script>
+<script src="../../velotec-gemeinsam/kosten.js"></script>
+<script src="../../velotec-gemeinsam/werkzeug.js"></script>
+<script src="../../velotec-gemeinsam/bilder.js"></script>
+<script src="logik.js"></script>
+<script>
+'use strict';
+(() => {
+  const K = Kapitel, P = Lehrjahr, { zahl, eur, ganz, GROSS } = Kern, { MODELLE } = P, { sgn } = Velotec, { set, fit } = K, { anhaenger, markiert, werkstatt, karte, LEUTE } = VeloBilder;
+  const F = { ...K.farben(), erloes: '#38c8e8', kosten: '#ff9a3c', stueck: '#f6f0e8', variabel: '#c79bff', gitter: 'rgba(255,220,180,.1)', grund: 'rgba(12,8,5,.92)' };
+  const { schritt, achsen, kurve, ablesen } = VeloWerkzeug(F);
+  const lg = (col, t, erst) => `<i class="lg ${erst ? 'e' : ''}" style="background:${col}"></i>${t}`;
+
+  /* ================= Links Lage und Notizen, rechts das Blatt ================= */
+  const zweit = () => K.ab(4), angebot = () => K.ab('sonder');
+  function links(s) {
+    const z = zweit(), { mz } = s.modell, preis = z || K.geloest(1) && K.S.F[1].id === 'preis';
+    const lage = angebot() ? `<h2>Ein Fahrradverleih fragt an</h2><p style="margin-top:7px">Er zahlt einen Sonderpreis und nimmt so viele ${mz}, wie du willst. Der feste Auftrag wird auf jeden Fall gebaut.</p>`
+      : z ? '<h2>Wasser im Büro</h2><p style="margin-top:7px">Ein Rohr ist geplatzt, das erste Blatt ist hin. Geblieben ist das zweite: Was kostet ein einzelner Anhänger, je nach Stückzahl?</p>'
+      : `<h2>Dein erstes Quartal</h2><p style="margin-top:7px">Gerechnet hat in dieser Werkstatt nie jemand. Es gibt nur ein Blatt der Buchhalterin: Einnahmen und Kosten im Quartal, je nach Stückzahl. Den Preis macht der Markt.</p>`;
+    const daten = [['Kapazität', `${zahl(s.cap)} Stück`], ...(preis ? [['üblicher Preis', eur(s.p)]] : []), ...(angebot() ? [['fester Auftrag', `${zahl(s.x0)} Stück`], ['Sonderpreis', eur(s.q)]] : [])];
+    const notiz = K.S.notiz.filter(q => !z || q.wert === GROSS || K.S.F.indexOf(q) > 3).map(q => ({ t: q.merke, wichtig: q.wert === GROSS }));
+    return `<div class="panel">${lage}</div><div class="panel"><h3>Im Quartal</h3><div class="dl" style="margin-top:6px">${daten.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div></div><div class="panel">${K.notizblock(notiz)}</div>`;
+  }
+  const LEGENDE = [lg(F.erloes, 'Einnahmen $E$', 1) + lg(F.kosten, 'Kosten $K$'), lg(F.kosten, "Grenzkosten $K'$", 1) + lg(F.stueck, 'Stückkosten $k$') + lg(F.variabel, 'variable Stückkosten $k_v$')];
+  const rechts = () => `<div class="panel"><h3>${zweit() ? 'Kosten je Stück' : 'Einnahmen und Kosten'}</h3><canvas id="bild" class="bild" style="height:352px;margin-top:8px"></canvas>
+      <p class="small dim" style="margin-top:6px">${LEGENDE[+zweit()]}</p><p class="small dim">Zeig mit Maus oder Finger ins Diagramm, um Werte abzulesen.</p></div>
+    <div class="panel"><h3>Taschenrechner</h3>${K.taschenrechner('z. B. 95000-72000', { zeile: true })}</div>`;
+
+  const blatt1 = s => [['Einnahmen', v => s.p * v, F.erloes], ['Kosten', v => s.f.K(v), F.kosten]], blatt2 = s => [["K'", v => s.f.Ks(v), F.kosten], ['k', v => v > 0 ? s.f.k(v) : Infinity, F.stueck], ['kᵥ', v => s.f.kv(v), F.variabel]];
+  const hoch1 = s => Math.max(s.p * s.cap, s.f.K(s.cap)) * 1.04;
+  /* Kurven im Rahmen halten: k geht links gegen unendlich, K' läuft rechts oben hinaus */
+  function kurven(x, A, W, H, s, L, ab = 0, blass = () => 1) {
+    x.save(); x.beginPath(); x.rect(A.L, A.T, W - A.L - A.R, H - A.T - A.B); x.clip();
+    L.forEach(([name, f, col]) => { x.globalAlpha = blass(name); kurve(x, A, v => Math.min(1e7, f(Math.max(v, ab))), s.cap, col); }); x.restore();
+  }
+  function schildchen(x, W, A, t, px, y, col) { x.font = '600 13px system-ui'; const w = x.measureText(t).width + 10, l = Math.max(A.L + 2, Math.min(W - A.R - w, px)); x.fillStyle = F.grund; x.fillRect(l, y, w, 19); x.fillStyle = col; x.textAlign = 'left'; x.fillText(t, l + 5, y + 14); }
+  const strich = (x, a, b, c, d, col, breit = 1.5, dash = [6, 5]) => { x.strokeStyle = col; x.lineWidth = breit; x.setLineDash(dash); x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); x.setLineDash([]); };
+  /* fester Auftrag und Sonderpreis im Blatt */
+  function auftrag(x, A, W, H, s) {
+    const X0 = A.X(s.x0), Y = A.Y(s.q); strich(x, X0, A.T, X0, H - A.B, F.dim); strich(x, A.L, Y, W - A.R, Y, F.akzent, 2);
+    schildchen(x, W, A, `Sonderpreis ${eur(s.q)}`, A.L + 4, Y - 23, F.akzent); schildchen(x, W, A, `fester Auftrag: ${zahl(s.x0)}`, X0 - 60, A.T + 2, F.text);
+  }
+  function maleBild() {
+    const c = K.el('bild'), x = fit(c), { s } = K.S, z = zweit(), W = c.clientWidth, H = c.clientHeight, L = z ? blatt2(s) : blatt1(s);
+    const A = achsen(x, W, H, { xM: s.cap, lo: 0, hi: z ? s.hi : hoch1(s), je: z, ny: 7, nx: s.cap < 1000 ? 7 : 5 }); kurven(x, A, W, H, s, L, z ? s.cap / 200 : 0);
+    if (angebot()) auftrag(x, A, W, H, s); ablesen(x, A, W, H, s.cap, L, z);
+  }
+
+  /* ================= Läufe: Oben läuft das bekannte Blatt mit, darunter rollen die Anhänger gruppenweise auf den Hof =================
+     Grün: Die Gruppe bringt mehr ein, als sie zusätzlich kostet. Rot: Sie kostet mehr. Grau: der feste Auftrag. */
+  const HOF = 74;
+  /* ein kleiner Rest kommt zur letzten Gruppe, damit sich die Anhänger nicht überdecken */
+  function gruppen(s, von, bis, preis) { const gr = Math.max(1, schritt(s.cap / 18)), L = []; for (let a = von, b; a < bis; a = b) { b = bis - a < 1.5 * gr ? bis : a + gr; L.push({ a, b, n: preis * (b - a) - (s.f.K(b) - s.f.K(a)) }); } return { gr, L }; }
+  function hof(x, A, W, H, s, G, xn, fertig, farbe) {
+    strich(x, A.L, H - 6, W - A.R, H - 6, 'rgba(255,200,140,.35)', 1, []); const s1 = Math.min(1, (A.X(G.gr) - A.X(0)) / 74);
+    G.L.forEach(g => { if (g.a >= xn && !fertig) return; const an = fertig ? 1 : Math.min(1, (xn - g.a) / (g.b - g.a) * 1.3), m = (A.X(g.a) + A.X(g.b)) / 2; x.globalAlpha = an; markiert(x, m - 26 * (1 - an), H - 7, s1, s.modell.key, farbe || (g.n >= 0 ? F.gain : F.loss)); x.globalAlpha = 1; });
+  }
+  const jeBild = gr => gr === 1 ? 'einen gebauten' : 'etwa ' + zahl(gr);
+
+  function laufMenge(s, e) {
+    const { f, p, cap, modell: m } = s, G = gruppen(s, 0, e.x, p), L = blatt1(s), hi = hoch1(s);
+    return { zaehler: ['Gebaut und verkauft', 'Einnahmen', 'Kosten', 'Ergebnis im Quartal'], warten: `Das Quartal läuft. Jeder Anhänger im Bild steht für ${jeBild(G.gr)}.<br>Grün: bringt mehr ein, als er zusätzlich kostet. Rot: kostet mehr.`, hoehe: 296, dauer: 6, titel: 'Das Quartal', bericht: P.berichtMenge(s, e), male(u, x, W, H) {
+      const D = H - HOF, A = achsen(x, W, D, { xM: cap, lo: 0, hi, L: 58, nx: 9 }), xn = Math.round(e.x * u), fertig = u >= 1, E = p * xn, Kn = f.K(xn), gut = E >= Kn;
+      kurven(x, A, W, D, s, L);
+      /* Der Abstand der Kurven ist das Ergebnis */
+      const stab = (v, col, breit, dash) => strich(x, A.X(v), A.Y(p * v), A.X(v), A.Y(f.K(v)), col, breit, dash);
+      if (fertig && e.stufe !== 'gut') { stab(e.best.x, F.akzent, 3, [6, 4]); schildchen(x, W, A, `am besten: ${zahl(e.best.x)}`, A.X(e.best.x) - 55, Math.min(D - A.B - 22, A.Y(Math.min(p * e.best.x, f.K(e.best.x))) + 8), F.akzent); }
+      stab(xn, gut ? F.gain : F.loss, 7, []); [[E, F.erloes], [Kn, F.kosten]].forEach(([v, col]) => { x.fillStyle = col; x.beginPath(); x.arc(A.X(xn), A.Y(v), 5, 0, 7); x.fill(); });
+      x.font = '13px system-ui'; x.textAlign = 'left'; [['Einnahmen', F.erloes], ['Kosten', F.kosten], [gut ? 'Abstand: Gewinn' : 'Abstand: Verlust', gut ? F.gain : F.loss]].reduce((l, [t, col]) => { x.fillStyle = col; x.fillText(t, l, 15); return l + x.measureText(t).width + 18; }, A.L + 20);
+      hof(x, A, W, H, s, G, xn, fertig); if (fertig) ablesen(x, A, W, D, cap, L);
+      set('z1', `${zahl(xn)} ${xn === 1 ? m.name : m.mz}`); set('z2', eur(E, 0)); set('z3', eur(Kn, 0)); set('z4', sgn(Math.round(E - Kn)), gut ? 'gain' : 'loss');
+    } };
+  }
+
+  function laufSonder(s, e) {
+    const { f, q, x0, cap, modell: m } = s, fest = gruppen(s, 0, x0, s.p), G = gruppen(s, x0, x0 + e.n, q), L = blatt2(s);
+    return { zaehler: ['Fester Auftrag', 'Zusätzlich gebaut', 'Einnahmen daraus', 'Zusätzliche Kosten', 'Ergebnis des Sonderauftrags'], hoehe: 296, dauer: e.n ? 6 : 2.4, titel: 'Der Sonderauftrag', bericht: P.berichtSonder(s, e),
+      warten: `Grau ist der feste Auftrag, danach kommt der Sonderauftrag. Jeder Anhänger im Bild steht für ${jeBild(G.gr)}.<br>Grün: bringt mehr ein, als er zusätzlich kostet. Rot: kostet mehr.`, male(u, x, W, H) {
+        const D = H - HOF, A = achsen(x, W, D, { xM: cap, lo: 0, hi: s.hi, je: true, L: 58, nx: 9 }), fertig = u >= 1, anteil = e.n ? K.anteil(u, .25, 1) : 0, n = Math.round(e.n * anteil), xf = x0 * K.anteil(u, 0, e.n ? .25 : 1);
+        /* Fläche zwischen Sonderpreis und Grenzkosten: das zusätzliche Ergebnis */
+        x.save(); x.beginPath(); x.rect(A.L, A.T, W - A.L - A.R, D - A.T - A.B); x.clip();
+        const flaeche = (a, b, col) => { if (b <= a) return; x.fillStyle = col; x.beginPath(); x.moveTo(A.X(b), A.Y(q)); x.lineTo(A.X(a), A.Y(q)); for (let i = 0; i <= 40; i++) { const v = a + (b - a) * i / 40; x.lineTo(A.X(v), A.Y(f.Ks(v))); } x.fill(); };
+        x.globalAlpha = .38; flaeche(x0, Math.min(x0 + n, e.best.x), F.gain); flaeche(e.best.x, x0 + n, F.loss); x.restore();
+        kurven(x, A, W, D, s, L, cap / 200, name => name === "K'" ? 1 : .4); auftrag(x, A, W, D, s);
+        if (fertig && e.stufe !== 'gut' && e.best.n) { const X = A.X(x0 + e.best.n); strich(x, X, A.T + 24, X, D - A.B, F.akzent, 2.5); schildchen(x, W, A, `am besten: ${zahl(e.best.n)} zusätzlich`, X - 70, D - A.B - 24, F.akzent); }
+        x.font = '13px system-ui'; x.textAlign = 'left'; [['Grenzkosten', F.kosten], ['Stückkosten', F.stueck], ['variable Stückkosten', F.variabel]].reduce((l, [t, col]) => { x.fillStyle = col; x.fillText(t, l, 15); return l + x.measureText(t).width + 18; }, A.L + 34);
+        hof(x, A, W, H, s, fest, xf, fertig || u >= .25 && e.n > 0, '#a39686'); if (e.n && u > .25) hof(x, A, W, H, s, G, x0 + n, fertig);
+        if (fertig) ablesen(x, A, W, D, cap, L, true);
+        const dK = f.K(x0 + n) - f.K(x0), g = q * n - dK; set('z1', `${zahl(x0)} ${m.mz}`); set('z2', zahl(n)); set('z3', eur(q * n, 0)); set('z4', eur(dK, 0)); set('z5', sgn(Math.round(g)), Math.round(g) > 0 ? 'gain' : Math.round(g) < 0 ? 'loss' : '');
+      } };
+  }
+
+  /* ================= Entscheidungen ================= */
+  const menge = {
+    id: 'menge', werte: (s, [x]) => P.werteMenge(s, x), lauf: laufMenge,
+    stelle: s => ({ rede: ['meister', `Die Leute stehen bereit, das Material ist bestellt. Dein Vorgänger hat immer gesagt: Wer viel baut, verdient viel. Stimmt das? Du leitest jetzt die Werkstatt.`],
+      auftrag: `Wie viele ${s.modell.mz} lässt du in diesem Quartal bauen?`, ziel: 'Ziel: möglichst viel Gewinn. Alles, was gebaut wird, verkauft sich zum Marktpreis.', einheit: 'Stück', knopf: 'Bauen lassen', leer: 'Trage eine Stückzahl ein.' }),
+    pruefe: (s, [x]) => !ganz(x) ? 'Nur ganze Anhänger, mindestens 0.' : x > s.cap ? `Mehr als ${zahl(s.cap)} schafft die Werkstatt nicht.` : '',
+    text: (s, { x }) => `${zahl(x)} ${x === 1 ? s.modell.name : s.modell.mz} gebaut`, beste: s => s.w.x, schlecht: s => s.lage === 'voll' ? Math.round(s.gs) : s.cap,
+  };
+  const sonder = {
+    id: 'sonder', werte: (s, [n]) => P.werteSonder(s, n), lauf: laufSonder,
+    stelle: s => ({ rede: ['verleih', `Ihr baut im nächsten Quartal ${zahl(s.x0)} ${s.modell.mz} für den Handel, habe ich gehört. Ich zahle nicht so viel wie der, nur <b>${eur(s.q)}</b> je Stück. Dafür nehme ich so viele, wie du mir zusätzlich baust. Kommen wir ins Geschäft?`],
+      auftrag: `Wie viele ${s.modell.mz} baust du zusätzlich zum festen Auftrag?`, ziel: 'Ziel: möglichst viel Gewinn im Quartal. 0 heißt: Du lehnst ab.', einheit: 'Stück', knopf: 'Antwort geben', leer: 'Trage eine Stückzahl ein, 0 für eine Absage.' }),
+    pruefe: (s, [n]) => !ganz(n) ? 'Nur ganze Anhänger, mindestens 0.' : n > s.frei ? `Neben dem festen Auftrag schafft die Werkstatt höchstens ${zahl(s.frei)}.` : '',
+    text: (s, { n }) => n ? `Sonderauftrag: ${zahl(n)} zusätzlich` : 'Sonderauftrag abgelehnt', beste: s => s.extra.n, schlecht: s => s.sonder === 'ja' ? 0 : s.frei,
+  };
+
+  K.starte({
+    spiel: SPIEL.kapitel('lehrjahr'), logik: P, auswahl: MODELLE,
+    ablauf: [0, 1, 2, 3, menge, 4, 5, 6, 7, sonder],
+    texte: {
+      teil: s => `mit dem ${s.modell.name}`,
+      start: { titel: 'Womit beginnt dein Lehrjahr?', text: 'Velotec ist noch eine kleine Werkstatt, und seit heute leitest du sie. Such dir ein Modell aus. Danach kommen deine Leute mit Fragen. Die Antworten stecken in den Diagrammen der Buchhalterin.' },
+      tipp: { von: 'Aus dem Büro', knopf: 'Im Büro nachfragen' }, kauf: { wer: 'Beratung' },
+    },
+    leute: LEUTE,
+    bild: (x, W, H, m) => karte(x, W, H, m.key), kulisse: (c, W, H, t) => werkstatt(c, W, H, t, K.S ? { modell: K.S.s.modell.key } : { x: W - 580, s: 1, text: true }),
+    links, rechts, male: maleBild,
+    meldung: was => was === 4 ? ['buch', 'Im Büro ist ein Rohr geplatzt, das Blatt mit den Einnahmen und Kosten ist nur noch Brei. Gerettet habe ich ein anderes. Es zeigt, was ein einzelner Anhänger kostet, je nachdem, wie viele wir bauen. Damit müssen wir auskommen.'] : null,
+    pruefeAntwort: (q, [v]) => q.einheit === 'Stück' && !ganz(Math.abs(v)) ? 'Gesucht ist eine ganze Stückzahl.' : P.tausend(q, v),
+    wertText: q => (q.zeigt < 0 ? sgn(q.zeigt) : zahl(q.zeigt, 0) + Kern.NB + q.einheit) + (q.id === 'preis' || q.id === 'fest' ? '' : ' (abgelesen)'),
+    bilanz(s) {
+      const m = s.modell, [a, b] = MODELLE.filter(v => v !== m);
+      return { titel: `Lehrjahr bestanden, mit dem ${m.name}`, name: m.name, knopf: 'Anderes Modell wählen', bild: (x, W, H) => anhaenger(x, 58, H - 4, 1.25, m.key), saetze: [`Beim ${a.name} und beim ${b.name} verlaufen die Kurven anders. Mal lohnt sich die volle Werkstatt, mal nicht, und auch der Sonderauftrag ist nicht immer ein gutes Geschäft.`] };
+    },
+  });
+})();
+</script>
+</body>
+</html>

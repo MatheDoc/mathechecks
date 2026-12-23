@@ -2,17 +2,11 @@
 /* Preiskampf, Spiellogik ohne Oberfläche (README.md). Braucht ../../kapitel-baustein/kern.js und ../../velotec-gemeinsam/kosten.js.
    Gerechnet wird durchgehend in € und Stück: K(x) = a x^3 - b x^2 + c x + d. */
 const Preiskampf = (() => {
-  const { EPS, zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern, { sgn, poly, Kosten } = Velotec;
+  const { EPS, zufall, reihe, zahl, eur, tz, KLEIN, GROSS } = Kern, { sgn, poly, Kosten, MODELLE } = Velotec;
 
   const rueckmeldung = (f, v) => Kern.rueckmeldung(f, v, { schreibe: x => zahl(x), nah: (q, x, b) => Math.max(0.6, Math.abs(b) * 0.0005),
     knapp: (q, x) => Math.abs(x - q.soll) <= Math.abs(q.soll) * 0.02 ? 'Das ist knapp daneben. Rechne genauer oder runde erst am Ende.' : '' });
 
-  /* Alle Namen sind männlich (der Kolibri, einen Kolibri); mz: Mehrzahl, mzD: Mehrzahl im Dativ (mit 300 Packeseln). a, xm (Stückzahl mit den geringsten variablen Stückkosten), bm (kurzfristige Preisuntergrenze), d: Bereiche der Zahlen */
-  const MODELLE = [
-    { key: 'kolibri', name: 'Kolibri', mz: 'Kolibris', mzD: 'Kolibris', unter: 'Kinderanhänger', text: 'Große Stückzahlen, niedriger Preis. Steht vor jeder zweiten Kita.', a: [0.0002, 0.00025, 0.0004], xm: reihe(700, 1100, 50), bm: reihe(140, 220, 5), d: reihe(90000, 220000, 5000) },
-    { key: 'streuner', name: 'Streuner', mz: 'Streuner', mzD: 'Streunern', unter: 'Hundeanhänger', text: 'Mittlere Serie, treue Kundschaft. Wer einen hat, kauft wieder einen.', a: [0.0005, 0.001], xm: reihe(350, 600, 25), bm: reihe(120, 200, 5), d: reihe(30000, 90000, 2000) },
-    { key: 'packesel', name: 'Packesel', mz: 'Packesel', mzD: 'Packeseln', unter: 'Lastenanhänger', text: 'Wenige Stück, aufwendige Fertigung, hoher Preis. Trägt eine Waschmaschine.', a: [0.004, 0.005, 0.008], xm: reihe(125, 250, 25), bm: reihe(260, 400, 10), d: reihe(30000, 80000, 2000) },
-  ];
   /* Preis gegen die beiden Preisuntergrenzen: A dazwischen, B unter beiden, C über beiden */
   const FAELLE = { lage: ['A', 'B', 'C'], ereignis: ['miete', 'material'], umschlag: ['ueber', 'unter'] };
 

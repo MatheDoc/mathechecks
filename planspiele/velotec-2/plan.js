@@ -7,13 +7,13 @@ const SPIEL = Spiel({
   text: 'Aus der kleinen Werkstatt ist ein Konzern geworden. Velotec liefert Fahrradanhänger und Helme in die ganze Welt, und du sitzt in der Zentrale. Was du hier entscheidest, geht in Serie.',
   stufen: [
     { name: 'Fabrik', thema: 'Neue Modelle kommen, alte laufen aus.', kapitel: [
-      { key: 'markteinfuehrung', title: 'Markteinführung', kurz: 'Der Absatz zieht an. Wann braucht die Linie eine Sonderschicht?', checks: [PLZ(1), PLZ(2), PLZ(3)], folgt: true },
+      { key: 'ansturm', title: 'Der Ansturm', kurz: 'Der Absatz zieht an. Wann braucht die Linie eine Sonderschicht?', checks: [PLZ(1), PLZ(2), PLZ(3)], folgt: true },
       { key: 'auflage', title: 'Die letzte Auflage', kurz: 'Ein Zulieferer steigt aus. Wie viele Kupplungen brauchst du noch?', checks: [PLZ(4), PLZ(5)], folgt: true },
     ] },
     { name: 'Konzern', thema: 'Angebot und Nachfrage bestimmen, was ein Helm kostet.', kapitel: [
-      { key: 'marktpreis', title: 'Der Marktpreis', kurz: 'Der Katalog geht in Druck. Welcher Preis hält am Markt?', checks: [MGG(3), MGV(1), MGV(2)], folgt: true },
+      { key: 'preisfrage', title: 'Die Preisfrage', kurz: 'Der Katalog geht in Druck. Welcher Preis hält am Markt?', checks: [MGG(3), MGV(1), MGV(2)], folgt: true },
       { key: 'sonderedition', title: 'Sonderedition', kurz: 'Manche würden mehr bezahlen. Lohnt sich ein Helm nur für sie?', checks: [MGV(3), MGV(4), MGV(5)], folgt: true },
-      { key: 'kunststoff', title: 'Kunststoff', kurz: 'Der Rohstoff wird teurer. Bis zu welchem Preis hältst du mit?', checks: [MGV(6)], folgt: true },
+      { key: 'rohstoffpoker', title: 'Rohstoffpoker', kurz: 'Der Rohstoff wird teurer. Bis zu welchem Preis hältst du mit?', checks: [MGV(6)], folgt: true },
     ] },
   ],
   /* Texte der Links ins Training */

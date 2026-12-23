@@ -1,6 +1,6 @@
 # Kapitelmuster der Planspiele
 
-Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an vier Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent); die ersten drei gefallen dem Autor „richtig gut“, das Patent „soweit ganz gut“ (2026-12-23). Mit Lernenden nicht erprobt. Preiskampf und Das Patent laufen im Planspiel `planspiele/velotec-1/`; in den älteren Spielen gelten bis zum Umbau die alten Regeln (`spiele.md`).
+Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an vier Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche, Das Patent); die ersten drei gefallen dem Autor „richtig gut“, das Patent „soweit ganz gut“ (2026-12-23). Mit Lernenden nicht erprobt. Lehrjahr, Preiskampf und Das Patent laufen im Planspiel `planspiele/velotec-1/`; in den älteren Spielen gelten bis zum Umbau die alten Regeln (`spiele.md`).
 
 Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokument. Es ersetzt dort „Entscheidung bringt Geld, Kalkulation bringt weiter“ und die Wertung in Spielwährung.
 
@@ -98,17 +98,17 @@ Während der Fragen tritt die Kulisse zurück: Vorn steht das Gewählte still, b
 
 ## Umstellung der Planspiele
 
-Fertig sind das Muster, vier Kapitel (Preiskampf und Das Patent im Spiel, Abendshow und Zwei Funksprüche als Prototypen) und der gemeinsame Baustein mit Spielrahmen (`planspiele/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
+Fertig sind das Muster, fünf Kapitel (Lehrjahr, Preiskampf und Das Patent im Spiel, Abendshow und Zwei Funksprüche als Prototypen) und der gemeinsame Baustein mit Spielrahmen (`planspiele/kapitel-baustein/README.md`, dort steht auch, wie man ein Kapitel anlegt).
 
 **Autor, 2026-12-23:** Die Planspiele dürfen jetzt systematisch überarbeitet werden. Sie sind ohnehin vorläufig; läuft auf der Website zwischendurch etwas nicht rund, ist das nicht schlimm.
 
 Vorgehen (Reihenfolge am 2026-12-23 mit dem Autor besprochen): ein Spiel nach dem anderen, je Schritt ein eigener Chat, Kapitel nicht mehr als Prototyp, sondern gleich in `planspiele/`.
 
 1. **Spielrahmen** mit Preiskampf und Patent: gebaut am 2026-12-23 in `planspiele/velotec-1/`, vom Autor gesichtet: „Macht soweit einen guten Eindruck“. Aufbau in `planspiele/kapitel-baustein/README.md` („Ein Planspiel aus Kapiteln“), Speichern und Schlösser in `planspiele/README.md` („Spiele mit Punkten“). Ein weiteres Spiel bringt nur noch `plan.js`, Startseite und Kapitel mit.
-2. **Grafik**: gebaut am 2026-12-23. Der Autor wählte aus drei Richtungen „Abendlicht“ (`docs/prototypen/grafik-stilprobe/`), das Bräunliche und Werkstattmäßige passt zu den Gründerjahren. Avatare mit Ausdruck stehen im Baustein (`leute.js`), Anhänger, Kulissen und Personen von Velotec in `planspiele/velotec-gemeinsam/bilder.js`. Sichtung durch den Autor offen. Velotec, Spiel 2 darf spektakulärer aussehen: Man soll sehen, dass die Firma groß geworden ist; gebaut am 2026-12-23 (`planspiele/velotec-2/`), Sichtung offen.
-3. **Velotec, Spiel 1** vervollständigen (nächster Schritt): Lehrjahr und Aluminium (`velotec-kapitelplan.md`). Danach mit einigen Lernenden spielen.
-4. **Bude, Außenposten, Deadstock** (Vorschlag: mit der Bude beginnen, die Abendshow ist als Prototyp da): je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
-5. **Velotec, Spiel 2** (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht). Danach entfällt die alte Fassung von Velotec.
+2. **Grafik**: gebaut am 2026-12-23. Der Autor wählte aus drei Richtungen „Abendlicht“ (`docs/prototypen/grafik-stilprobe/`), das Bräunliche und Werkstattmäßige passt zu den Gründerjahren. Avatare mit Ausdruck stehen im Baustein (`leute.js`), Anhänger, Kulissen und Personen von Velotec in `planspiele/velotec-gemeinsam/bilder.js`. Sichtung durch den Autor offen. Velotec, Spiel 2 darf spektakulärer aussehen: Man soll sehen, dass die Firma groß geworden ist; gebaut und gesichtet am 2026-12-23 (`planspiele/velotec-2/`).
+3. **Velotec, Spiel 1** vervollständigen (nächster Schritt): Lehrjahr gebaut am 2026-12-23 (Sichtung offen), es fehlt Eigenbau (`velotec-kapitelplan.md`). Danach mit einigen Lernenden spielen.
+4. **Velotec, Spiel 2** (Global Player; am 2026-12-23 mit dem Autor vorgezogen, weil Kapitelplan und Grafik fertig sind) (e-Funktionen: Der Taschenrechner kennt $e$ und $\ln$ noch nicht). Danach entfällt die alte Fassung von Velotec.
+5. **Bude, Außenposten, Deadstock** (Vorschlag: mit der Bude beginnen, die Abendshow ist als Prototyp da): je Spiel zuerst einen Kapitelplan mit dem Autor besprechen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht eins zu eins übertragen. Dann alle Kapitel bauen und das alte Spiel ersetzen.
 
 Das alte Spiel bleibt jeweils online, bis das neue seine Kapitel ersetzt.
 

@@ -26,7 +26,7 @@
   const { karte, werkstatt } = VeloBilder, bild = art => (x, W, H) => karte(x, W, H, art);
   SPIEL.startseite({
     kulisse: (c, W, H, t, { boden, links }) => werkstatt(c, W, H, t, { G: boden, x: Math.max(links + 25, Math.min(W - 610, links + 60)), s: 1, text: true }),
-    bilder: { lehrjahr: bild('rohbau'), preiskampf: bild('packesel'), patent: bild('frosch'), aluminium: bild('alu') },
+    bilder: { lehrjahr: bild('rohbau'), preiskampf: bild('packesel'), patent: bild('frosch'), eigenbau: bild('alu') },
   });
 })();
 </script>

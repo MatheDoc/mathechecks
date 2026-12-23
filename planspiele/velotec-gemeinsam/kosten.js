@@ -1,8 +1,8 @@
 'use strict';
-/* Gemeinsame Rechnung der Velotec-Kapitel, ohne Oberfläche: Terme in TeX, Gleichungen bis Grad 3, ertragsgesetzliche Kostenfunktion.
+/* Gemeinsame Rechnung der Velotec-Kapitel, ohne Oberfläche: Terme in TeX, Gleichungen bis Grad 3, ertragsgesetzliche Kostenfunktion, Anhänger der Stufe Werkstatt.
    Braucht ../kapitel-baustein/kern.js. Gerechnet wird in € und Stück: K(x) = a x^3 - b x^2 + c x + d. */
 const Velotec = (() => {
-  const { EPS, zahl, eur, tz } = Kern;
+  const { EPS, reihe, zahl, eur, tz } = Kern;
   const sgn = x => (x > 0 ? '+' : '') + eur(x, 0);
   function poly(teile) {
     let s = '';
@@ -50,5 +50,12 @@ const Velotec = (() => {
   }
   const zahl0 = x => tz(x).replace('{,}', ',').replace(/\\,/g, '');
 
-  return { sgn, poly, loese, zahl0, Kosten };
+  /* Die drei Anhänger der Stufe Werkstatt (Lehrjahr, Preiskampf). Alle Namen sind männlich (der Kolibri, einen Kolibri); mz: Mehrzahl, mzD: Mehrzahl im Dativ (mit 300 Packeseln). a, xm (Stückzahl mit den geringsten variablen Stückkosten), bm (kurzfristige Preisuntergrenze), d: Bereiche der Zahlen */
+  const MODELLE = [
+    { key: 'kolibri', name: 'Kolibri', mz: 'Kolibris', mzD: 'Kolibris', unter: 'Kinderanhänger', text: 'Große Stückzahlen, niedriger Preis. Steht vor jeder zweiten Kita.', a: [0.0002, 0.00025, 0.0004], xm: reihe(700, 1100, 50), bm: reihe(140, 220, 5), d: reihe(90000, 220000, 5000) },
+    { key: 'streuner', name: 'Streuner', mz: 'Streuner', mzD: 'Streunern', unter: 'Hundeanhänger', text: 'Mittlere Serie, treue Kundschaft. Wer einen hat, kauft wieder einen.', a: [0.0005, 0.001], xm: reihe(350, 600, 25), bm: reihe(120, 200, 5), d: reihe(30000, 90000, 2000) },
+    { key: 'packesel', name: 'Packesel', mz: 'Packesel', mzD: 'Packeseln', unter: 'Lastenanhänger', text: 'Wenige Stück, aufwendige Fertigung, hoher Preis. Trägt eine Waschmaschine.', a: [0.004, 0.005, 0.008], xm: reihe(125, 250, 25), bm: reihe(260, 400, 10), d: reihe(30000, 80000, 2000) },
+  ];
+
+  return { sgn, poly, loese, zahl0, Kosten, MODELLE };
 })();

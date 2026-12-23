@@ -285,6 +285,7 @@ const VeloBilder = (() => {
     miete: { haut: '#efc8aa', haar: '#a4452c', kleid: '#8a7340', augen: '#5f7f55', gesicht: 'rund', weich: true, frisur: 'dutt', tracht: 'pulli', schmuck: 'ohrringe' },
     stahl: { haut: '#ab7450', haar: '#33302e', kleid: '#c7762a', gesicht: 'kantig', frisur: 'seiten', bart: 'stoppeln', kopf: 'helm', deck: '#f0b429', tracht: 'weste' },
     kette: { haut: '#ecc19a', haar: '#241c18', kleid: '#1f6f5c', augen: '#4c6a55', frisur: 'scheitel', tracht: 'anzug', krawatte: '#e0a63a' },
+    verleih: { haut: '#7a4a30', haar: '#1a1210', kleid: '#d08a2e', gesicht: 'oval', frisur: 'kurz', bart: 'voll', tracht: 'pulli' },
     markt: { haut: '#cf966e', haar: '#2a1c16', kleid: '#3f8f86', weich: true, frisur: 'bob', brille: '#a8382c', tracht: 'pulli' },
   };
   /* stift: Werkzeug für die Bilder von Spiel 2 (../velotec-2/bilder.js) */

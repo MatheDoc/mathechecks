@@ -24,7 +24,7 @@
   const { karte, zentrale } = VeloBilder2, bild = art => (x, W, H) => karte(x, W, H, art);
   SPIEL.startseite({
     kulisse: (c, W, H, t, { boden, links }) => zentrale(c, W, H, t, { G: boden, x: links }),
-    bilder: { markteinfuehrung: bild('premiere'), auflage: bild('kupplung'), marktpreis: bild('stadt'), sonderedition: bild('gold'), kunststoff: bild('kunststoff') },
+    bilder: { ansturm: bild('premiere'), auflage: bild('kupplung'), preisfrage: bild('stadt'), sonderedition: bild('gold'), rohstoffpoker: bild('kunststoff') },
   });
 })();
 </script>

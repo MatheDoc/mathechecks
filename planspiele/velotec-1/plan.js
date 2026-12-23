@@ -4,15 +4,15 @@
 const OF = n => 'analysis__ganzrationale-oekonomische-funktionen__0' + n, EK = n => 'analysis__ertragsgesetzliche-kostenfunktionen__0' + n;
 const SPIEL = Spiel({
   key: 'velotec-1', marke: 'Velo<i>tec</i>', titel: 'Velo<i>tec</i>: Gründerjahre', gebiet: 'Analysis', guthaben: 500,
-  text: 'Velotec baut Fahrradanhänger, und du leitest den Betrieb. Deine Leute kommen mit Fragen, die sich mit einer Rechnung beantworten lassen. Danach entscheidest du, und der Lauf zeigt die Folgen.',
+  text: 'Velotec baut Fahrradanhänger, und du leitest den Betrieb. Deine Leute kommen mit Fragen, die sich mit einem Diagramm oder einer Rechnung beantworten lassen. Danach entscheidest du, und der Lauf zeigt die Folgen.',
   stufen: [
     { name: 'Werkstatt', thema: 'Der Markt macht den Preis, du bestimmst die Stückzahl.', kapitel: [
-      { key: 'lehrjahr', title: 'Lehrjahr', kurz: 'Noch rechnet hier niemand. Du liest aus Kurven ab, was die Werkstatt baut.', checks: [OF(2), OF(3), EK(3)], folgt: true },
+      { key: 'lehrjahr', title: 'Lehrjahr', kurz: 'Noch rechnet hier niemand. Du liest aus Kurven ab, was die Werkstatt baut.', checks: [OF(2), OF(3), EK(3)] },
       { key: 'preiskampf', title: 'Preiskampf', kurz: 'Ein Importeur drückt die Preise. Weiterbauen, drosseln oder stillstehen?', checks: [OF(4), EK(4)] },
     ] },
     { name: 'Betrieb', thema: 'Du setzt den Preis und planst mit schwankenden Kosten.', kapitel: [
       { key: 'patent', title: 'Das Patent', kurz: 'Eine Erfindung gehört dir allein. Jetzt legst du den Preis fest.', checks: [OF(1), OF(4), OF(5)] },
-      { key: 'aluminium', title: 'Aluminium', kurz: 'Der Aluminiumpreis schwankt. Bis wohin lohnt es sich, selbst zu fertigen?', checks: [OF(6), EK(6)], folgt: true },
+      { key: 'eigenbau', title: 'Eigenbau', kurz: 'Der Aluminiumpreis schwankt. Bis wohin lohnt es sich, selbst zu fertigen?', checks: [OF(6), EK(6)], folgt: true },
     ] },
   ],
   /* Texte der Links ins Training */
