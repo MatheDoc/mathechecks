@@ -72,7 +72,7 @@
   @media (prefers-reduced-motion: reduce) { #app.neu .frisch, .plus { animation-duration: .01s; } .plus { display: none; } .modell { transition: none; } }
   .zaehler { grid-template-columns: repeat(4, 1fr); }
   .dl { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; font-size: 15px; } .dl b { color: var(--text); text-align: right; font-weight: 650; }
-  .panel.eng { padding: 12px 16px; } .ut { margin-top: 4px; font-size: 15px; } .ut + .ut { margin-top: 6px; } .ut td, .ut th { padding: 1px 0; border: 0; text-align: right; white-space: nowrap; } .ut td:first-child { text-align: left; } .ut td { color: var(--text); font-weight: 650; } .ut td:first-child, .ut td:nth-child(3) { color: var(--body); font-weight: 400; } .ut th { font-size: 13px; font-weight: 600; color: var(--dim); } .ut s { color: var(--dim); font-weight: 400; margin-right: 6px; }
+  .panel.eng { padding: 12px 16px; } .ut { margin-top: 4px; font-size: 15px; } .ut + .ut { margin-top: 6px; } .ut td, .ut th { padding: 1px 0; border: 0; text-align: right; white-space: nowrap; } .ut td:first-child { text-align: left; } .ut td { color: var(--text); font-weight: 650; } .ut td:first-child, .ut td:nth-child(3) { color: var(--body); font-weight: 400; } .ut th { font-size: 13px; font-weight: 600; color: var(--dim); } .ut small { color: var(--dim); font: 400 13px system-ui; margin-right: 8px; }
   .felder { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; } .felder label { display: block; font-size: 14px; color: var(--text); } .felder .f { display: flex; align-items: center; gap: 6px; margin-top: 3px; } .felder input.gross { width: 92px; }
   .goz { display: block; width: 100%; background: var(--tief); border-radius: 10px; touch-action: manipulation; } .goz text { font: 600 13px system-ui; fill: var(--text); } .goz .pf { stroke: #6f8fb3; stroke-width: 1.5; } .goz .pk { fill: var(--tief); } .goz .pw { font: 700 13px Consolas, ui-monospace, monospace; fill: var(--akzent); }
   .goz .kn rect { fill: #1b2a3e; stroke: rgba(170,200,235,.45); } .goz .kn { cursor: pointer; } .goz.wahl .weg { opacity: .16; } .goz.wahl .weg.an { opacity: 1; } .goz.wahl .weg.an .pf { stroke: var(--akzent); stroke-width: 2.2; }
@@ -102,7 +102,7 @@
   /* Ablauf: fünf Fragen, Bestellung, Lauf, drei Fragen (vor der letzten kommt das Ereignis), Zusage, Lauf, Bilanz */
   const ABLAUF = [0, 1, 2, 3, 4].map(i => ({ typ: 'frage', i })).concat({ typ: 'bestellung' }, { typ: 'laufEins' }, [5, 6, 7].map(i => ({ typ: 'frage', i })), { typ: 'zusage' }, { typ: 'laufZwei' }, { typ: 'bilanz' });
   let S = null, raf = 0, letzter = '';
-  const saetze = n => `${zahl(n)} ${n === 1 ? 'Satz' : 'Sätze'}`, moduleD = v => v.map((n, j) => `${n} ${n === 1 ? MODULE[j].e : MODULE[j].d}`).join(' und ');
+  const pakete = n => `${zahl(n)} ${n === 1 ? 'Paket' : 'Pakete'}`, moduleD = v => v.map((n, j) => `${n} ${n === 1 ? MODULE[j].e : MODULE[j].d}`).join(' und ');
 
   /* ================= Bilder: Module, Stationen, Leute, Kulisse ================= */
   /* Modul mit Mittelpunkt (x, y), Größe s; art leer: nur der Umriss, fehlt: roter Umriss */
@@ -182,7 +182,7 @@
   function start(key, seed, wunsch) {
     const d = lies(), sd = seed || Math.floor(Math.random() * 2e9) + 1, s = P.partie(key, sd, wunsch, d.letzte || ''), au = Q.get('ausfall'); if (['teile', 'bedarf', 'saetze'].includes(au)) s.ausfall = au;
     merke({ ...d, letzte: [s.lage, s.ereignis, s.engpass].join() });
-    S = { s, F: P.fragen(s), nr: 0, log: [], ein: ['', '', ''], tipp: false, fehler: '', zeichne: null, notiz: [], r: '', mr: { a: '', b: '', va: ['', '', ''], vb: ['', '', ''], aus: null, hinweis: '', erg: [], zahl: 0 } };
+    S = { s, F: P.fragen(s), nr: 0, log: [], ein: ['', '', ''], tipp: false, fehler: '', zeichne: null, notiz: [], gelesen: [], r: '', mr: { a: '', b: '', va: ['', '', ''], vb: ['', '', ''], aus: null, hinweis: '', erg: [] } };
   }
 
   /* ================= Büro: links Lage, rechts Baupläne und Rechner ================= */
@@ -190,16 +190,16 @@
   const BLEIBT = ['ersatz', 'probe', 'gewicht', 'steckt', 'mehr', 'masse'];
   function links() {
     const { s } = S, z = zwei(), nach = nachher(), K = s.st.kurz, K2 = s.st.zwei.kurz, v = nach ? s.v1 : s.v0, T = nach ? s.T1 : s.T0;
-    const lage = !z ? `<h2>${s.st.name} braucht Module</h2><p style="margin-top:5px">Gebaut wird aus den Tanks. Was fehlt, kommt mit der Kapsel von der Erde.</p>`
-      : nach && s.leck >= 0 ? `<h2>Leck im ${ROH[s.leck].tank}</h2><p style="margin-top:7px">Das Leck ist dicht, aber ein Teil ist weg. ${K2} will weiter so viele vollständige Sätze wie möglich.</p>`
-      : nach ? `<h2>${K2} ändert den Satz</h2><p style="margin-top:7px">Ein Satz besteht jetzt aus <b class="hell">${moduleD(v)}</b>. Die Tanks sind noch unberührt.</p>`
-      : `<h2>${K2} will ausbauen</h2><p style="margin-top:7px">${s.st.zwei.name} nimmt so viele vollständige Sätze, wie du liefern kannst. Die Tanks sind neu gefüllt, Nachschub kommt vorher nicht.</p>`;
-    const alt = (a, b) => nach && a !== b ? `<s>${a}</s>${b}` : b, menge = z ? v : s.m, tank = z ? T : s.lager;
-    const mt = `<table class="ut"><tr><th></th><th>${z ? 'je Satz' : 'Auftrag'}</th><th>Stellplätze</th></tr>${MODULE.map((m, j) => `<tr><td>${z ? m.e : m.m}</td><td>${z ? alt(s.v0[j], menge[j]) : menge[j]}</td><td>je ${s.platz[j]}</td></tr>`).join('')}</table>`, rt = `<table class="ut"><tr><th></th><th>im Tank</th></tr>${ROH.map((r, i) => `<tr><td>${r.n}</td><td>${z ? alt(t(s.T0[i]), t(tank[i])) : t(tank[i])}</td></tr>`).join('')}</table>`;
+    const lage = !z ? `<h2>Auftrag aus ${K}</h2><p style="margin-top:5px"><b class="hell">${module(s.m)}</b>. Gebaut wird mit dem, was im Lager liegt. Was fehlt, kommt mit der Kapsel von der Erde.</p>`
+      : nach && s.leck >= 0 ? `<h2>Einschlag im ${ROH[s.leck].lager}</h2><p style="margin-top:5px">Ein Teil ist weg. ${K2} will weiter so viele vollständige Pakete wie möglich.</p>`
+      : nach ? `<h2>${K2} plant um</h2><p style="margin-top:5px">Ein Paket besteht jetzt aus <b class="hell">${moduleD(v)}</b>. Am Lager ändert sich nichts.</p>`
+      : `<h2>Auftrag aus ${K2}</h2><p style="margin-top:5px">So viele vollständige Pakete wie möglich, jedes aus <b class="hell">${moduleD(v)}</b>. Das Lager ist neu gefüllt, Nachschub kommt vorher nicht.</p>`;
+    const alt = (a, b) => nach && a !== b ? `<small>vorher ${a}</small>${b}` : b, menge = z ? v : s.m, tank = z ? T : s.lager;
+    const mt = `<table class="ut"><tr><th></th><th>${z ? 'je Paket' : 'Auftrag'}</th><th>Stellplätze</th></tr>${MODULE.map((m, j) => `<tr><td>${z ? m.e : m.m}</td><td>${z ? alt(s.v0[j], menge[j]) : menge[j]}</td><td>je ${s.platz[j]}</td></tr>`).join('')}</table>`, rt = `<table class="ut"><tr><th></th><th>im Lager</th></tr>${ROH.map((r, i) => `<tr><td>${r.n}</td><td>${z ? alt(t(s.T0[i]), t(tank[i])) : t(tank[i])}</td></tr>`).join('')}</table>`;
     const notiz = S.notiz.filter(n => !z || n.zwei || BLEIBT.includes(n.id)).slice().reverse();
     return `<div class="stack"><div class="panel eng">${lage}</div>
       <div class="panel eng"><h3>Unterlagen</h3>${mt}${rt}</div>
-      <div class="panel eng"><h3>Dein Notizblock</h3>${notiz.length ? `<ul class="notiz">${notiz.map(n => `<li class="${n.wichtig ? 'wichtig' : ''}">${n.t}${nach && s.ereignis === 'verh' && /Satz|Sätze/.test(n.t) && !n.nach ? ' <span class="dim" style="font-weight:400">(alter Satz)</span>' : ''}</li>`).join('')}</ul>` : '<p class="small dim" style="margin-top:6px">Hier sammelt sich, was du herausfindest.</p>'}</div></div>`;
+      <div class="panel eng"><h3>Dein Notizblock</h3>${notiz.length ? `<ul class="notiz">${notiz.map(n => `<li class="${n.wichtig ? 'wichtig' : ''}">${n.t}${nach && s.ereignis === 'verh' && /Paket/.test(n.t) && !n.nach ? ' <span class="dim" style="font-weight:400">(altes Paket)</span>' : ''}</li>`).join('')}</ul>` : '<p class="small dim" style="margin-top:6px">Hier sammelt sich, was du herausfindest.</p>'}</div></div>`;
   }
   /* Verflechtungsdiagramm. Antippen eines Kastens hebt die Pfeile hervor, die zu ihm führen oder von ihm ausgehen. */
   function gozinto(RZ, ZE) {
@@ -230,16 +230,21 @@
   function maleMr() {
     const el = document.getElementById('mr'), m = S.mr; if (!el) return;
     if (ausfall()) { el.innerHTML = '<div class="kasten falsch" style="margin-top:8px;min-height:113px"><b class="t">Außer Betrieb</b>Der Matrizenrechner startet neu. Bis dahin helfen das Diagramm und der Taschenrechner. Tippe im Diagramm auf einen Kasten, um seine Pfeile zu sehen.</div>'; return; }
-    const slot = p => { const k = m[p]; return !k ? '<span class="slot">leer</span>' : k === 'v' ? `<span class="slot voll"><span class="vek">${[0, 1, 2].map(i => `<input type="text" id="v${p}-${i}" value="${esc(m['v' + p][i])}" aria-label="Zeile ${i + 1}" autocomplete="off">`).join('')}</span></span>` : `<button class="slot voll" data-act="mrweg" data-k="${p}" title="Herausnehmen">${matHtml(wertVon(k))}</button>`; };
-    el.innerHTML = `<div class="chips"><button class="chip" data-act="mr" data-k="RZ"><em>RZ</em></button><button class="chip" data-act="mr" data-k="ZE"><em>ZE</em></button><button class="chip" data-act="mr" data-k="v">eigene Spalte</button>${m.erg.map(e => `<button class="chip" data-act="mr" data-k="${e.name}">${e.name}</button>`).join('')}${m.a || m.b ? '<button class="chip dim" data-act="mrleer" aria-label="Plätze leeren">✕</button>' : ''}</div>
-      <div class="mr">${slot('a')}<span class="op">·</span>${slot('b')}<button class="btn" data-act="mrlos" aria-label="Ausrechnen">=</button>${m.hinweis ? `<span class="hinw">${m.hinweis}</span>` : m.aus ? `<span style="text-align:center">${matHtml(m.aus.M)}<br><span class="small dim">${m.aus.name}</span></span>` : ''}</div>`;
+    const slot = p => { const k = m[p]; return !k ? '<span class="slot">leer</span>' : SPALTE[k] ? `<span class="slot voll"><span class="vek">${m['v' + p].map((x, i) => `<input type="text" id="v${p}-${i}" value="${esc(x)}" aria-label="Zeile ${i + 1}" autocomplete="off">`).join('')}</span></span>` : `<button class="slot voll" data-act="mrweg" data-k="${p}" title="Herausnehmen">${matHtml(wertVon(k))}</button>`; };
+    const chip = (k, x, titel = '') => `<button class="chip" data-act="mr" data-k="${k}"${titel ? ` title="${titel}"` : ''}>${x}</button>`;
+    el.innerHTML = `<div class="chips">${chip('RZ', '<em>RZ</em>')}${chip('ZE', '<em>ZE</em>')}${chip('v2', '2er-Spalte', 'eigene Spalte mit zwei Zeilen')}${chip('v3', '3er-Spalte', 'eigene Spalte mit drei Zeilen')}${m.a || m.b ? '<button class="chip dim" data-act="mrleer" aria-label="Plätze leeren">✕</button>' : ''}</div>
+      ${m.erg.length ? `<div class="chips"><span class="small dim" style="align-self:center">Ergebnisse</span>${m.erg.map(e => chip(e.name, e.name)).join('')}</div>` : ''}
+      <div class="mr">${slot('a')}<span class="op">·</span>${slot('b')}<button class="btn" data-act="mrlos" aria-label="Ausrechnen">=</button>${m.hinweis ? `<span class="hinw">${m.hinweis}</span>` : m.aus ? matHtml(m.aus.M) : ''}</div>`;
   }
+  const SPALTE = { v2: 2, v3: 3 };
   function mrWaehle(k) {
-    if (ausfall()) return; const m = S.mr; if (m.a && m.b) { m.a = m.b = ''; } const p = m.a ? 'b' : 'a'; m[p] = k; if (k === 'v') m['v' + p] = ['', '', '']; m.aus = null; m.hinweis = ''; maleMr(); const f = k === 'v' && document.getElementById(`v${p}-0`); if (f) f.focus();
+    if (ausfall()) return; const m = S.mr; if (m.a && m.b) { m.a = m.b = ''; } const p = m.a ? 'b' : 'a'; m[p] = k; if (SPALTE[k]) m['v' + p] = Array(SPALTE[k]).fill(''); m.aus = null; m.hinweis = ''; maleMr(); const f = SPALTE[k] && document.getElementById(`v${p}-0`); if (f) f.focus();
   }
+  /* Ergebnisse heißen wie ihre Rechnung, etwa RZ·ZE oder ZE·(8 | 14). So bleibt erkennbar, woher sie kommen; die Bedeutung nennt der Rechner nicht. */
   function mrRechne() {
-    const m = S.mr, hol = p => { if (m[p] !== 'v') return wertVon(m[p]); const L = m['v' + p].map(x => x.trim()); while (L.length && !L[L.length - 1]) L.pop(); const W = L.map(x => P.rechne(x)); return L.length < 2 || W.some(x => x == null) ? null : W.map(x => [x]); };
-    m.aus = null; m.hinweis = ''; if (!m.a || !m.b) m.hinweis = 'Fülle beide Plätze.'; else { const A = hol('a'), B = hol('b'); if (!A || !B) m.hinweis = 'Trage zwei oder drei Zahlen ein, von oben nach unten.'; else { const e = P.produkt(A, B); if (e.fehler) m.hinweis = e.fehler; else { const da = m.erg.find(x => x.M.join(';') === e.M.join(';')); if (da) m.aus = da; else { m.aus = { name: 'Erg. ' + ++m.zahl, M: e.M }; m.erg.push(m.aus); if (m.erg.length > 3) m.erg.shift(); } } } }
+    const m = S.mr, eigen = p => m['v' + p].map(x => P.rechne(x)), hol = p => { if (!SPALTE[m[p]]) return wertVon(m[p]); const W = eigen(p); return W.some(x => x == null) ? null : W.map(x => [x]); }, name = p => SPALTE[m[p]] ? `(${eigen(p).map(x => zahl(x)).join(' | ')})` : m[p].includes('·') ? `(${m[p]})` : m[p];
+    m.aus = null; m.hinweis = ''; const A = m.a && hol('a'), B = m.b && hol('b');
+    if (!m.a || !m.b) m.hinweis = 'Fülle beide Plätze.'; else if (!A || !B) m.hinweis = 'In der eigenen Spalte fehlt eine Zahl.'; else { const e = P.produkt(A, B); if (e.fehler) m.hinweis = e.fehler; else { m.aus = { name: `${name('a')}·${name('b')}`, M: e.M }; if (!m.erg.some(x => x.name === m.aus.name)) m.erg.push(m.aus); if (m.erg.length > 3) m.erg.shift(); } }
     maleMr();
   }
   function rechner() { const a = document.getElementById('aus-t'); if (!a) return; const v = P.rechne(S.r); let x = v == null ? '' : zahl(v, 4); if (x.includes(',')) x = x.replace(/0+$/, '').replace(/,$/, ''); a.textContent = S.r.trim() ? (v == null ? 'unvollständig' : '= ' + x) : ''; }
@@ -247,17 +252,20 @@
   function buero(mitte) { app.innerHTML = topbar() + `<div class="buero">${links()}<div class="stack">${mitte}</div>${rechts()}</div>`; maleMr(); rechner(); }
 
   /* ================= Fragen ================= */
-  const wertText = q => q.felder ? und(q.soll.map((x, i) => `${zahl(x)} ${q.felder[i]}`)) : zahl(q.soll[0]) + NB + (q.einheit === 'Sätze' && q.soll[0] === 1 ? 'Satz' : q.einheit);
+  const wertText = q => q.felder ? und(q.soll.map((x, i) => `${zahl(x)} ${q.felder[i]}`)) : zahl(q.soll[0]) + NB + (q.einheit === 'Pakete' && q.soll[0] === 1 ? 'Paket' : q.einheit);
   const eingabe = (namen, einheit) => namen.length < 2 ? `<input type="text" class="gross" id="ein-0" aria-label="Deine Antwort" value="${esc(S.ein[0])}" autocomplete="off"><span class="hell">${einheit}</span>`
     : `<div class="felder">${namen.map((n, i) => `<div><label for="ein-${i}">${n}</label><span class="f"><input type="text" class="gross" id="ein-${i}" value="${esc(S.ein[i])}" autocomplete="off">${einheit ? `<span class="hell">${einheit}</span>` : ''}</span></div>`).join('')}</div>`;
-  /* Der Funkspruch bzw. Alarm vor der Frage. Er weicht, sobald der Tipp Platz braucht; die Angaben stehen auch links. */
-  function auftakt(i) {
-    const { s } = S, K2 = s.st.zwei.kurz, r = (w, x) => rede(w, x, true) + '<div style="height:14px"></div>';
-    return i === 0 ? r('funk', `Funkspruch: „Hier ${s.st.name}. Wir brauchen ${module(s.m)}.“`) : i === 5 ? r('funk', `Funkspruch: „Hier ${s.st.zwei.name}. Schickt so viele vollständige Sätze, wie ihr könnt! Ein Satz besteht aus ${moduleD(s.v0)}.“`)
-      : i !== 7 ? '' : s.leck >= 0 ? r('chefin', `Alarm! Der ${ROH[s.leck].tank} hat ein Leck. Statt ${t(s.T0[s.leck])} sind nur noch ${t(s.T1[s.leck])} da.`) : r('funk', `${K2} funkt noch einmal: „Wir haben umgeplant. Ein Satz soll jetzt aus ${moduleD(s.v1)} bestehen.“`);
+  /* Funkspruch oder Alarm kommt vor der Frage auf einem eigenen Bild: In der Mitte spricht immer nur eine Person. Danach steht der Inhalt links. */
+  function meldung(i) {
+    const { s } = S, K2 = s.st.zwei.kurz;
+    return i === 0 ? ['funk', `${s.st.name} funkt: „Wir brauchen ${module(s.m)}.“<br>Das ist ab jetzt unser Auftrag. Die Crew hat gleich ein paar Fragen dazu.`]
+      : i === 5 ? ['funk', `Der nächste Funkspruch, diesmal von ${s.st.zwei.name}: „Wir nehmen Module nur im Paket. Ein Paket besteht aus ${moduleD(s.v0)}. Schickt so viele vollständige Pakete, wie ihr könnt!“`]
+      : i !== 7 ? null : s.leck >= 0 ? ['chefin', `Alarm! Ein Meteorit hat das ${ROH[s.leck].lager} getroffen. Statt ${t(s.T0[s.leck])} sind nur noch ${t(s.T1[s.leck])} da.`] : ['funk', `${K2} funkt noch einmal: „Wir haben umgeplant. Ein Paket soll jetzt aus ${moduleD(s.v1)} bestehen.“`];
   }
   function frage() {
-    const i = ABLAUF[S.nr].i, q = S.F[i], l = S.log.find(v => v.nr === S.nr), wert = S.tipp ? q.wert / 2 : q.wert;
+    const i = ABLAUF[S.nr].i, q = S.F[i], neu = meldung(i);
+    if (neu && !S.gelesen.includes(i)) { buero(`<div class="panel" style="min-height:430px">${rede(...neu)}<div class="antwort"><button class="btn" data-act="gelesen" id="weiter">Verstanden</button></div></div>`); return document.getElementById('weiter').focus({ preventScroll: true }); }
+    const l = S.log.find(v => v.nr === S.nr), wert = S.tipp ? q.wert / 2 : q.wert;
     const tipp = S.tipp && !(l && l.wie === 'kauf') ? `<div class="kasten"><b class="t">Aus dem Leitstand</b>${q.tipp}</div>` : '', wtr = '<div class="row" style="margin-top:14px"><button class="btn" data-act="weiter" id="weiter">Weiter</button></div>';
     let unten;
     if (l) unten = l.wie === 'kauf' ? `<div class="kasten"><b class="t">Die Ingenieurin · ${pkt(l.punkte)} Punkte</b><p>${q.weg}</p><p style="margin-top:6px">Antwort: <b>${wertText(q)}</b></p></div>${wtr}`
@@ -266,7 +274,7 @@
       <p class="meldung" id="meldung" role="status"></p>
       ${S.fehler ? `<div class="kasten falsch" role="status"><b class="t">${esc(S.falsch)}</b>${S.fehler}</div>` : ''}${tipp}
       <div class="row" style="margin-top:14px">${S.tipp ? `<button class="btn ghost" data-act="kauf">Ingenieurin beauftragen <span class="loss">−${q.wert}</span></button><span class="small dim">Sie liefert Lösung und Rechenweg.</span>` : `<button class="btn ghost" data-act="tipp">Im Leitstand nachfragen</button><span class="small dim">Ein Tipp. Danach gibt es noch +${q.wert / 2}.</span>`}</div>`;
-    buero(`<div class="panel" style="min-height:430px">${S.tipp ? '' : auftakt(i)}${rede(q.wer, q.frage)}<div class="antwort" ${q.felder ? 'style="margin-left:0"' : ''}>${unten}</div></div>`);
+    buero(`<div class="panel" style="min-height:430px">${rede(q.wer, q.frage)}<div class="antwort" ${q.felder ? 'style="margin-left:0"' : ''}>${unten}</div></div>`);
     const f = document.getElementById(l ? 'weiter' : 'ein-0'); if (f) f.focus({ preventScroll: true });
   }
   /* Alle Größen in diesem Kapitel sind ganze Zahlen. Eine Kommazahl oder ein leeres Feld ist kein falscher Versuch. */
@@ -277,7 +285,7 @@
     return v.map(Math.round);
   }
   function antworte() {
-    const q = S.F[ABLAUF[S.nr].i], v = liesEingabe(q.soll.length, q.runden ? 'Nur vollständige Sätze zählen, also eine ganze Zahl.' : 'Gesucht ist eine ganze Zahl ab 0.'); if (!v) return;
+    const q = S.F[ABLAUF[S.nr].i], v = liesEingabe(q.soll.length, q.runden ? 'Nur vollständige Pakete zählen, also eine ganze Zahl.' : 'Gesucht ist eine ganze Zahl ab 0.'); if (!v) return;
     if (P.stimmt(q, v)) return loese(q, S.tipp ? 'tipp' : 'allein');
     S.falsch = v.length > 1 ? 'Noch nicht richtig' : `${zahl(v[0])} stimmt nicht`; S.fehler = P.rueckmeldung(q, v); S.tipp = true; if (v.length < 2) S.ein = ['', '', '']; render();
   }
@@ -293,21 +301,21 @@
     document.getElementById('ein-0').focus({ preventScroll: true });
   }
   function bestellung() {
-    entscheide(rede('chefin', `Heute geht die Bestellung zur Erde raus. Was fehlt uns für ${S.s.st.kurz}? Jede Tonne Fracht ist teuer, aber wenn etwas ausgeht, steht die Linie.`), 'Wie viel bestellst du von jedem Rohstoff nach?', 'Ziel: so wenig wie möglich, aber der Auftrag muss fertig werden. 0 heißt: Davon ist genug da.', eingabe(ROH.map(r => r.n), 't'), 'Bestellen');
+    entscheide(rede('chefin', `Heute geht unsere Bestellung an die Erde raus. Was fehlt uns noch für den Auftrag aus ${S.s.st.kurz}? Jede Tonne kostet Fracht. Geht uns aber ein Rohstoff aus, können wir nicht weiterbauen.`), 'Wie viel bestellst du von jedem Rohstoff nach?', 'Ziel: so wenig wie möglich, aber der Auftrag muss fertig werden. 0 heißt: Davon ist genug da.', eingabe(ROH.map(r => r.n), 't'), 'Bestellen');
   }
   function zusage() {
-    const K = S.s.st.zwei.kurz; entscheide(rede('funk', `${K} wartet auf Antwort. Was du zusagst, planen sie fest ein. Was soll ich funken?`), `Wie viele Sätze sagst du ${K} zu?`, 'Ziel: so viele wie möglich, aber jeder zugesagte Satz muss aus den Tanks zu bauen sein.', eingabe([''], 'Sätze'), 'Zusagen');
+    const K = S.s.st.zwei.kurz; entscheide(rede('funk', `${K} wartet auf Antwort. Was du zusagst, planen sie fest ein. Was soll ich funken?`), `Wie viele Pakete sagst du ${K} zu?`, 'Ziel: so viele wie möglich, aber jedes zugesagte Paket muss sich aus dem Lager bauen lassen.', eingabe([''], 'Pakete'), 'Zusagen');
   }
   function los() {
-    const { s } = S, eins = ABLAUF[S.nr].typ === 'bestellung', v = liesEingabe(eins ? 3 : 1, eins ? 'Nur ganze Tonnen, mindestens 0.' : 'Nur vollständige Sätze, also eine ganze Zahl.'); if (!v) return; const m = document.getElementById('meldung');
+    const { s } = S, eins = ABLAUF[S.nr].typ === 'bestellung', v = liesEingabe(eins ? 3 : 1, eins ? 'Nur ganze Tonnen, mindestens 0.' : 'Nur vollständige Pakete, also eine ganze Zahl.'); if (!v) return; const m = document.getElementById('meldung');
     if (eins && v.some(x => x > 3 * Math.max(...s.bedarf))) { m.textContent = 'So viel passt nicht in die Kapsel.'; return; }
-    if (!eins && v[0] > 10 * s.soll) { m.textContent = 'So viele Sätze passen in keinen Frachter.'; return; }
+    if (!eins && v[0] > 10 * s.soll) { m.textContent = 'So viele Pakete passen in keinen Frachter.'; return; }
     entschieden(eins ? v : v[0]); S.nr++; S.ein = ['', '', '']; render();
   }
   /* Die Punkte werden erst nach dem Lauf angezeigt (verbucht in zeigeBericht), damit er spannend bleibt */
   function entschieden(v) {
     const { s } = S, eins = ABLAUF[S.nr].typ === 'bestellung', e = eins ? P.werteBestellung(s, v) : P.werteZusage(s, v); if (eins) S.e1 = e; else S.e2 = e;
-    S.offen = { nr: S.nr, art: eins ? 'bestellung' : 'zusage', wie: e.stufe, punkte: P.STUFEN[e.stufe], text: eins ? (sum(v) ? `Bestellt: ${und(v.map((x, i) => x ? `${t(x)} ${ROH[i].n}` : '').filter(Boolean))}` : 'Nichts bestellt') : `${saetze(v)} zugesagt` };
+    S.offen = { nr: S.nr, art: eins ? 'bestellung' : 'zusage', wie: e.stufe, punkte: P.STUFEN[e.stufe], text: eins ? (sum(v) ? `Bestellt: ${und(v.map((x, i) => x ? `${t(x)} ${ROH[i].n}` : '').filter(Boolean))}` : 'Nichts bestellt') : `${pakete(v)} zugesagt` };
   }
   const WORT = { gut: 'Sehr gut', brauchbar: 'Brauchbar', daneben: 'Daneben' };
   function zeigeBericht(b, stufe, titel) {
@@ -319,7 +327,7 @@
     satz(el); document.getElementById('weiter').focus({ preventScroll: true });
   }
 
-  /* ================= Läufe: Tanks leeren sich, Module werden fertig, der Frachter hebt ab ================= */
+  /* ================= Läufe: Vorräte schrumpfen, Module werden fertig, der Frachter hebt ab ================= */
   const teil = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));
   const set = (id, x, cl) => { const el = document.getElementById(id); el.textContent = x; el.className = cl || ''; };
   /* Drei Tanks. Jeder hat seine eigene Skala: Voll ist, was da ist (oder gebraucht wird). So sieht man, welcher sich am schnellsten leert. */
@@ -334,7 +342,7 @@
   function linie(x, H, laeuft, steht, u) {
     const y = H / 2; x.strokeStyle = '#4a6078'; x.lineWidth = 6; x.beginPath(); x.moveTo(308, y); x.lineTo(338, y); x.moveTo(420, y); x.lineTo(446, y); x.stroke(); x.fillStyle = '#1b2a3e'; x.strokeStyle = steht ? F.loss : '#7e97b4'; x.lineWidth = steht ? 3 : 1.5; x.beginPath(); x.roundRect(338, y - 34, 82, 68, 9); x.fill(); x.stroke();
     x.save(); x.translate(379, y - 8); x.rotate(laeuft ? u * 40 : 0); x.strokeStyle = steht ? F.loss : F.akzent; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 9, 0, 7); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; x.moveTo(9 * Math.cos(a), 9 * Math.sin(a)); x.lineTo(15 * Math.cos(a), 15 * Math.sin(a)); } x.stroke(); x.restore();
-    x.textAlign = 'center'; x.font = '600 13px system-ui'; x.fillStyle = steht ? F.loss : F.text; x.fillText(steht ? 'steht' : 'Linie', 379, y + 26); x.textAlign = 'left';
+    x.textAlign = 'center'; x.font = '600 13px system-ui'; x.fillStyle = steht ? F.loss : F.text; x.fillText(steht ? 'Stopp' : 'Fertigung', 379, y + 26); x.textAlign = 'left';
   }
   function frachter(x, W, H, hoch, flug) {
     const X = W - 92, Y = H - 42 - hoch * 48; x.strokeStyle = '#4a6078'; x.lineWidth = 3; x.beginPath(); x.moveTo(W - 160, H - 14); x.lineTo(W - 24, H - 14); x.stroke(); x.save(); x.translate(X, Y);
@@ -352,7 +360,7 @@
 
   function laufEins() {
     const { s, e1: e } = S, { schritte: St, eng } = e.bau, N = St.length - 1, ges = sum(s.m), ber = P.berichtBestellung(s, e), folge = St.slice(1).map((v, i) => v.n[0] > St[i].n[0] ? 0 : 1), offen = s.m.flatMap((n, j) => Array(n - e.bau.n[j]).fill(j)), alle = folge.concat(offen);
-    geruest([MODULE[0].m, MODULE[1].m, 'Kapsel von der Erde', 'Fertigungslinie'], 'Die Linie läuft an. Reicht, was in den Tanks ist?'); const c = document.getElementById('lauf');
+    geruest([MODULE[0].m, MODULE[1].m, 'Kapsel von der Erde', 'Fertigung'], 'Der Bau beginnt. Reicht, was im Lager ist?'); const c = document.getElementById('lauf');
     spiele(u => {
       const x = fit(c), W = c.clientWidth, H = c.clientHeight, an = teil(u, .06, .2), p = teil(u, .22, .86), i = Math.min(N, Math.floor(p * N)), r = p * N - i, a = St[i], b = St[Math.min(N, i + 1)], aus = p >= 1, steht = aus && eng.length > 0, flug = teil(u, .9, 1);
       tanks(x, H, ROH.map((_, k) => { const neu = e.x[k] * an, stand = p > 0 ? a.da[k] + (b.da[k] - a.da[k]) * r : s.lager[k] + neu; return { voll: Math.max(e.da[k], s.bedarf[k]) || 1, stand, neu: p > 0 ? 0 : neu, alarm: steht && eng.includes(k), unten: steht && eng.includes(k) ? 'reicht nicht' : aus ? (stand < .5 ? 'leer' : 'übrig') : e.x[k] && p <= 0 ? `+ ${t(e.x[k])}` : '' }; }));
@@ -360,23 +368,23 @@
       const X0 = 470, B = W - X0 - 190, g = raster(ges, B, H - 40, 1, 64); x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Auftrag für ${s.st.kurz}`, X0, 18);
       alle.forEach((j, k) => modul(x, X0 + (k % g.sp + .5) * g.w, 34 + (Math.floor(k / g.sp) + .5) * g.h, g.w * .86, j, k < i ? '' : steht ? 'fehlt' : 'leer'));
       frachter(x, W, H, eng.length ? 0 : flug * flug, !eng.length && flug > 0);
-      set('z1', `${a.n[0]} von ${s.m[0]}`, aus ? (a.n[0] < s.m[0] ? 'loss' : 'gain') : ''); set('z2', `${a.n[1]} von ${s.m[1]}`, aus ? (a.n[1] < s.m[1] ? 'loss' : 'gain') : ''); set('z3', sum(e.x) ? (an < 1 ? 'im Anflug' : t(sum(e.x))) : 'nichts bestellt'); set('z4', steht ? 'steht' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
+      set('z1', `${a.n[0]} von ${s.m[0]}`, aus ? (a.n[0] < s.m[0] ? 'loss' : 'gain') : ''); set('z2', `${a.n[1]} von ${s.m[1]}`, aus ? (a.n[1] < s.m[1] ? 'loss' : 'gain') : ''); set('z3', sum(e.x) ? (an < 1 ? 'im Anflug' : t(sum(e.x))) : 'nichts bestellt'); set('z4', steht ? 'unterbrochen' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
     }, () => zeigeBericht(ber, e.stufe, 'Der Bau'), 'bestellung');
   }
 
   function laufZwei() {
     const { s, e2: e } = S, N = e.gebaut, ber = P.berichtZusage(s, e), zuviel = e.x > s.soll, K = s.st.zwei.kurz;
-    geruest(['Zugesagte Sätze', 'Fertige Sätze', 'Am knappsten', 'Fertigungslinie'], 'Die Linie läuft an. Welcher Tank ist zuerst leer?'); const c = document.getElementById('lauf');
+    geruest(['Zugesagte Pakete', 'Fertige Pakete', 'Am knappsten', 'Fertigung'], 'Der Bau beginnt. Welcher Rohstoff geht zuerst aus?'); const c = document.getElementById('lauf');
     spiele(u => {
       const x = fit(c), W = c.clientWidth, H = c.clientHeight, p = teil(u, .06, .84), n = Math.min(N, Math.floor(p * N + 1e-9)), aus = p >= 1, steht = aus && zuviel, flug = teil(u, .9, 1), zeig = u > .86;
       tanks(x, H, ROH.map((_, k) => ({ voll: s.T1[k], stand: s.T1[k] - p * N * s.satz1[k], alarm: zeig && k === s.eng, unten: zeig ? `reicht für ${zahl(s.q1[k], 2)}` : '' })));
       linie(x, H, p > 0 && !aus, steht, u);
-      /* ein Kasten je Satz, darin die Module; ab 130 Kästen wird abgeschnitten */
-      const X0 = 470, B = W - X0 - 190, zeigt = Math.min(130, e.x), k = sum(s.v1), g = raster(Math.max(zeigt, 1), B, H - 40, 1.15, 74), sp = Math.ceil(Math.sqrt(k)), ze = Math.ceil(k / sp), z = Math.min(g.w * .86 / sp, g.h * .84 / ze); x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Sätze für ${K}${e.x > zeigt ? ` (die ersten ${zeigt})` : ''}`, X0, 18);
+      /* ein Kasten je Paket, darin die Module; ab 130 Kästen wird abgeschnitten */
+      const X0 = 470, B = W - X0 - 190, zeigt = Math.min(130, e.x), k = sum(s.v1), g = raster(Math.max(zeigt, 1), B, H - 40, 1.15, 74), sp = Math.ceil(Math.sqrt(k)), ze = Math.ceil(k / sp), z = Math.min(g.w * .86 / sp, g.h * .84 / ze); x.font = '600 15px system-ui'; x.fillStyle = F.text; x.fillText(`Pakete für ${K}${e.x > zeigt ? ` (die ersten ${zeigt})` : ''}`, X0, 18);
       for (let i = 0; i < zeigt; i++) { const gx = X0 + i % g.sp * g.w, gy = 32 + Math.floor(i / g.sp) * g.h, da = i < n, art = da ? '' : steht ? 'fehlt' : 'leer'; x.strokeStyle = da ? '#7e97b4' : steht ? F.loss : 'rgba(170,200,235,.25)'; x.lineWidth = 1.2; x.fillStyle = da ? '#1b2a3e' : 'transparent'; x.beginPath(); x.roundRect(gx + 1.5, gy + 1.5, g.w - 4, g.h - 4, 5); x.fill(); x.stroke();
         for (let m = 0; m < k; m++) modul(x, gx + g.w / 2 + (m % sp - (sp - 1) / 2) * z, gy + g.h / 2 + (Math.floor(m / sp) - (ze - 1) / 2) * z, z * .88, m < s.v1[0] ? 0 : 1, art); }
       frachter(x, W, H, N ? flug * flug : 0, N && flug > 0);
-      set('z1', zahl(e.x)); set('z2', zahl(n), aus ? (steht ? 'loss' : 'gain') : ''); set('z3', zeig ? ROH[s.eng].n : '…'); set('z4', steht ? 'steht' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
+      set('z1', zahl(e.x)); set('z2', zahl(n), aus ? (steht ? 'loss' : 'gain') : ''); set('z3', zeig ? ROH[s.eng].n : '…'); set('z4', steht ? 'unterbrochen' : aus ? 'fertig' : p > 0 ? 'läuft' : 'wartet', steht ? 'loss' : aus ? 'gain' : '');
     }, () => zeigeBericht(ber, e.stufe, 'Der Bau'), 'zusage');
   }
 
@@ -389,7 +397,7 @@
       <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:26px;margin-top:8px"><table>${S.log.map(l => l.art === 'frage' ? `<tr><td>${LEUTE[l.was.wer]}: ${l.was.merke}</td><td class="small dim" style="white-space:nowrap">${art[l.wie]}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>` : `<tr><td class="hell"><b>${l.text}</b></td><td class="small dim" style="white-space:nowrap">${WORT[l.wie].toLowerCase()}</td><td class="n ${farbe(l.punkte)}">${pkt(l.punkte)}</td></tr>`).join('')}<tr class="summe"><td>Kapitel</td><td></td><td class="n">${pkt(su)}</td></tr></table>
       <div class="stack"><div><p class="dim">Von ${max} möglichen Punkten</p><p style="font:800 44px/1.1 Bahnschrift,system-ui;color:${su >= 0 ? F.akzent : F.loss}">${pkt(su)}</p><p style="margin-top:4px">Dein Stand: <b class="hell">${zahl(P.START + zaehlt, 0)}</b>${zaehlt > su ? ', denn es zählt dein bestes Ergebnis.' : '.'}</p></div>
         ${kauf.length ? `<p>${kauf.length === 1 ? 'Eine Lösung kam' : `${kauf.length} Lösungen kamen`} von der Ingenieurin. Im nächsten Durchgang kannst du dir die Punkte zurückholen.</p>` : ''}
-        <p>Funkt zuerst ${andere[0].kurz} oder ${andere[1].kurz}, sieht es anders aus: andere Baupläne, andere Tanks, ein anderer Zwischenfall.</p>
+        <p>Funkt zuerst ${andere[0].kurz} oder ${andere[1].kurz}, sieht es anders aus: andere Baupläne, andere Vorräte, ein anderer Zwischenfall.</p>
         <div class="row"><button class="btn" data-act="heim" id="weiter">Andere Station wählen</button><button class="btn ghost" data-act="start" data-k="${s.st.key}">Noch einmal: ${s.st.kurz}</button></div></div></div></div>`;
   }
 
@@ -407,6 +415,7 @@
     if (a === 'mrweg') { S.mr[b.dataset.k] = ''; S.mr.aus = null; S.mr.hinweis = ''; return maleMr(); }
     if (a === 'mrleer') { S.mr.a = S.mr.b = ''; S.mr.aus = null; S.mr.hinweis = ''; return maleMr(); }
     if (a === 'mrlos') return mrRechne();
+    if (a === 'gelesen') { S.gelesen.push(ABLAUF[S.nr].i); return render(); }
     if (a === 'antwort') return antworte();
     if (a === 'tipp') { S.tipp = true; return render(); }
     if (a === 'kauf') return loese(S.F[ABLAUF[S.nr].i], 'kauf');

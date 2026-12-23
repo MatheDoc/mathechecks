@@ -8,7 +8,7 @@ const q = (T, b) => T.map((t, i) => t / b[i]), fl = Math.floor;
 const R2 = { 'kleinster Bestand': s => fl(q(s.T1, s.satz1)[s.kl]), 'Summe durch Summe': s => fl(P.sum(s.T1) / P.sum(s.satz1)), 'Stand vor dem Ereignis': s => s.vorher, 'neue Tanks, altes Verhältnis': s => fl(Math.min(...q(s.T1, s.satz0))), 'nur der Rohstoff aus Frage 7': s => fl(q(s.T1, s.satz1)[s.k7]), 'aufgerundet': s => s.soll + 1, 'etwas mehr als in Frage 8': s => s.y + 2 };
 const E1 = {}, E2 = {};
 const ok = (b, t) => { if (!b && fehler.push(t) && fehler.length < 25) console.log('FEHLER', t); };
-const textOk = (t, wo) => ok(!/undefined|NaN|null|Infinity|\+-|--|\b1 (Wohnmodule|Labormodule|Zellen|Paneele|Sätze|Stück)\b|  |\.\.|\. \./.test(t), wo + ': ' + t);
+const textOk = (t, wo) => ok(!/undefined|NaN|null|Infinity|\+-|--|\b1 (Wohnmodule|Labormodule|Zellen|Paneele|Pakete|Paketen|Stück)\b|  |\.\.|\. \./.test(t), wo + ': ' + t);
 for (const m of P.STATIONEN) for (const l of P.alleLagen()) for (let i = 0; i < JE; i++) {
   const s = P.ziehe(m.key, l.lage, l.ereignis, l.engpass, 1000 * i + 17), wo = [m.key, l.lage, l.ereignis, l.engpass, i].join('/'); n++;
   /* Bestellung: nichts darf fehlen, keine Tonne weniger */

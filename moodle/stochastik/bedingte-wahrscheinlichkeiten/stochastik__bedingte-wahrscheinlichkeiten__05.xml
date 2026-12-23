@@ -20,7 +20,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht im inneren Feld der A-Spalte und B-Zeile der Wert \(0{,}08\). Welche Wahrscheinlichkeit beschreibt er?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel steht im inneren Feld der \(A\)-Spalte und \(B\)-Zeile der Wert \(0{,}08\). Welche Wahrscheinlichkeit beschreibt er?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -58,13 +58,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(A)=0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld als A-Spaltensumme gedeutet</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld als \(A\)-Spaltensumme gedeutet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}08\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld als B-Zeilensumme gedeutet</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld als \(B\)-Zeilensumme gedeutet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -73,7 +73,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Am Rand der A-Spalte steht \(0{,}6\). Was bedeutet dieser Wert?</p>]]></text>
+      <text><![CDATA[<p>Am Rand der \(A\)-Spalte steht \(0{,}6\). Was bedeutet dieser Wert?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -105,7 +105,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(\overline{A})=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A-Spaltensumme dem Gegenereignis zugeordnet</p>]]></text>
+        <text><![CDATA[<p>\(A\)-Spaltensumme dem Gegenereignis zugeordnet</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -117,7 +117,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P(B)=0{,}6\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>A-Spaltensumme der B-Zeile zugeordnet</p>]]></text>
+        <text><![CDATA[<p>\(A\)-Spaltensumme der \(B\)-Zeile zugeordnet</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -232,7 +232,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}12\) und den A-Randwert \(P(A)=0{,}4\). Wie groß ist \(P_A(B)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}12\) und den Randwert \(P(A)=0{,}4\). Wie groß ist \(P_A(B)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -285,7 +285,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__05-06</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}15\) und den B-Randwert \(P(B)=0{,}3\). Wie groß ist \(P_B(A)\)?</p>]]></text>
+      <text><![CDATA[<p>Eine Vier-Felder-Tafel enthält \(P(A\cap B)=0{,}15\), \(P(A)=0{,}6\) und \(P(B)=0{,}3\). Wie groß ist \(P_B(A)\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -321,9 +321,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}45\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}25\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnitt- und Randwahrscheinlichkeit addiert</p>]]></text>
+        <text><![CDATA[<p>Durch \(P(A)\) statt durch den Rand der Bedingung \(B\) geteilt</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -423,13 +423,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=0{,}15\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld und A-Randwert multipliziert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld und \(A\)-Randwert multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(P_A(\overline{B})=0{,}8\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Inneres Feld und A-Randwert addiert</p>]]></text>
+        <text><![CDATA[<p>Inneres Feld und \(A\)-Randwert addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">

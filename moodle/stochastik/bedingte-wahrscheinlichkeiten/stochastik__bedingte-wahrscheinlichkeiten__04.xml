@@ -20,7 +20,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-01</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In einer Vier-Felder-Tafel stehen in der A-Spalte innen \(0{,}08\) und \(0{,}52\). Welche Spaltensumme fehlt?</p>]]></text>
+      <text><![CDATA[<p>In einer Vier-Felder-Tafel stehen in der \(A\)-Spalte innen \(0{,}12\) und \(0{,}28\). Welche Spaltensumme fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -44,19 +44,19 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}6\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}44\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}16\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Innere Felder subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}0416\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}0336\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Innere Felder multipliziert</p>]]></text>
       </feedback>
@@ -73,7 +73,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-02</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der B-Zeile beträgt die Zeilensumme \(0{,}2\), das innere Feld \(A\cap B\) ist \(0{,}08\). Welcher Wert fehlt daneben?</p>]]></text>
+      <text><![CDATA[<p>In der \(B\)-Zeile beträgt die Zeilensumme \(0{,}4\), das innere Feld \(A\cap B\) ist \(0{,}15\). Welcher Wert fehlt daneben?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -97,25 +97,25 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}12\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}25\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}28\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}55\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inneres Feld zur Zeilensumme addiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}016\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}06\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Inneres Feld mit Zeilensumme multipliziert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}08\)</p>]]></text>
+      <text><![CDATA[<p>\(P(\overline{A}\cap B)=0{,}15\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Bekanntes inneres Feld übernommen</p>]]></text>
       </feedback>
@@ -126,7 +126,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-03</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In der A-Spalte ist die Summe \(0{,}7\), und \(P(A\cap B)=0{,}3\). Welches zweite innere Feld fehlt?</p>]]></text>
+      <text><![CDATA[<p>In der \(A\)-Spalte ist die Summe \(0{,}7\), und \(P(A\cap B)=0{,}3\). Welches zweite innere Feld fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -232,7 +232,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-05</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Die A-Spaltensumme ist \(0{,}45\), die B-Zeilensumme \(0{,}35\) und das Feld \(A\cap B\) ist \(0{,}2\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
+      <text><![CDATA[<p>Die \(A\)-Spaltensumme ist \(0{,}45\), die \(B\)-Zeilensumme \(0{,}35\) und das Feld \(A\cap B\) ist \(0{,}2\). Welcher Wert steht im Feld \(A\cap\overline{B}\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -274,9 +274,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}09\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2925\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Schnittfeld mit A-Spaltensumme multipliziert</p>]]></text>
+        <text><![CDATA[<p>Randwerte multipliziert, obwohl die Unabhängigkeit nicht gegeben ist</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -338,7 +338,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-07</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \(P(A)=0{,}7\) und \(P(B)=0{,}2\). Welcher Wert gehört in das Feld \(A\cap B\)?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. Die Randwerte einer Vier-Felder-Tafel sind \(P(A)=0{,}5\) und \(P(B)=0{,}4\). Welcher Wert gehört in das Feld \(A\cap B\)?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>
@@ -362,7 +362,7 @@
     </incorrectfeedback>
     <shownumcorrect/>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>\(0{,}14\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
       <feedback format="html">
         <text></text>
       </feedback>
@@ -374,13 +374,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}5\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}1\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Randwahrscheinlichkeiten subtrahiert</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>\(0{,}2\)</p>]]></text>
+      <text><![CDATA[<p>\(0{,}4\)</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Nur den kleineren Randwert übernommen</p>]]></text>
       </feedback>
@@ -435,7 +435,7 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>\(0{,}3\)</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Nur die Wahrscheinlichkeit von Nicht-B übernommen</p>]]></text>
+        <text><![CDATA[<p>Nur den Randwert \(P(\overline{B})\) übernommen</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -444,7 +444,7 @@
       <text>stochastik__bedingte-wahrscheinlichkeiten__04-09</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. In der Tafel gilt \(P(A)=0{,}5\) und \(P(A\cap B)=0{,}2\). Welcher B-Randwert fehlt?</p>]]></text>
+      <text><![CDATA[<p>\(A\) und \(B\) sind unabhängig. In der Tafel gilt \(P(A)=0{,}5\) und \(P(A\cap B)=0{,}2\). Welcher Randwert \(P(B)\) fehlt?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text></text>

@@ -1,6 +1,6 @@
 # Kapitelmuster der Planspiele
 
-Stand 2026-12-22. Gemeinsam mit dem Autor entwickelt und am Prototyp Preiskampf (`docs/prototypen/velotec-preiskampf/`) gebaut; der Autor hat ihn einmal durchgespielt und für sehr gut befunden. Mit Lernenden nicht erprobt, in die Spiele unter `planspiele/` noch nicht übertragen. Dort gelten bis zum Umbau die alten Regeln (`spiele.md`).
+Stand 2026-12-23. Gemeinsam mit dem Autor entwickelt und an drei Prototypen gebaut (Preiskampf, Abendshow, Zwei Funksprüche); alle drei gefallen dem Autor „richtig gut“ (2026-12-23). Mit Lernenden nicht erprobt, in die Spiele unter `planspiele/` noch nicht übertragen. Dort gelten bis zum Umbau die alten Regeln (`spiele.md`).
 
 Bei Widerspruch zu `spiele.md` gilt für neue und umgebaute Kapitel dieses Dokument. Es ersetzt dort „Entscheidung bringt Geld, Kalkulation bringt weiter“ und die Wertung in Spielwährung.
 
@@ -72,6 +72,9 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 - **Kein unmotivierter Wechsel der Perspektive** im Lauf („derselbe Abend 10 000-mal“). Besser läuft das Ereignis in dem Diagramm mit, das man schon kennt.
 - **Abwechslung über das Werkzeug:** Fällt der Rechner bei einer Frage aus, muss das Diagramm gelesen werden.
 - **Wahrscheinlichkeiten ausschreiben:** „mit einer Wahrscheinlichkeit von mindestens 90 %“, nicht „mit mindestens 90 %“.
+- **In der Mitte spricht immer nur eine Person.** Neue Lage (Funkspruch, Alarm) erst allein zeigen, dann links ablegen, dann die Frage stellen. Aus der Frage geht hervor, worauf sie sich bezieht („der ganze Auftrag für Tycho“).
+- **Zwischenergebnisse der Werkzeuge** nach ihrer Herkunft benennen, nicht durchnummerieren.
+- **Alte Werte** ausschreiben („vorher 2“), nicht durchstreichen: Eine durchgestrichene 2 sieht aus wie ein Z.
 - **Weniger Einstellungen:** Was sich fest wählen lässt, wird nicht zur Option.
 - **Technik:** Spalten mit `minmax(0, …)`, sonst dehnen lange Formeln das Layout. Höhe mit guten und schlechten Eingaben messen, auch nach Fehlversuch und gekaufter Lösung.
 
@@ -79,16 +82,16 @@ Logik ohne Oberfläche in eigener Datei, damit sie sich ohne Browser prüfen lä
 
 Schritt 1 ist mit dem Autor vereinbart (2026-12-22), die weiteren sind vorgeschlagen.
 
-1. Dritter Prototyp: Außenposten, „Zwei Funksprüche“ (`docs/prototypen/aussenposten-funksprueche/`), weil Vektoren und Matrizen neue Anforderungen stellen. Gebaut am 2026-12-22, Sichtung durch den Autor offen.
-2. Gemeinsamen Baustein herauslösen, dabei Avatare und Kulissen aufwerten und den Bericht des Preiskampfs angleichen.
+1. Dritter Prototyp: Außenposten, „Zwei Funksprüche“ (`docs/prototypen/aussenposten-funksprueche/`), weil Vektoren und Matrizen neue Anforderungen stellen. Gebaut am 2026-12-22, vom Autor einmal gespielt und gelobt, seine Anmerkungen am 2026-12-23 eingearbeitet.
+2. Gemeinsamen Baustein herauslösen und die Prototypen aneinander angleichen. Auftrag für einen neuen Chat: `docs/prototypen/kapitel-baustein/AUFTRAG.md`. Avatare und Kulissen danach als eigener Schritt.
 3. Planspiele einzeln umstellen, zuerst Velotec und Bude. Die Tempowahl in Bude, Deadstock und Außenposten könnte dabei wegfallen (Frage an den Autor offen).
 
-Empfohlen vor Schritt 3: die Prototypen mit einigen Lernenden spielen.
+Empfohlen vor Schritt 3: die Prototypen mit einigen Lernenden spielen. Die vier Planspiele sind selbst noch vorläufig (Autor, 2026-12-23): Vor der Umstellung je Spiel erst den Kapitelplan prüfen (welche Kapitel bleiben, zusammengelegt werden oder entfallen), nicht alle 39 Kapitel eins zu eins übertragen.
 
 ## Offen
 
 - Trägt das Muster bei Zufallsszenarien? Prüfstein: Abendshow der Bude, als Prototyp gebaut am 2026-12-22 (`docs/prototypen/bude-abendshow/`). Erster Eindruck des Autors: „richtig gut“. Der Zeitraffer mit 10 000 Abenden wirkte unvermittelt, stattdessen läuft der Abend jetzt in der Verteilung mit. Der Autor hält beide Prototypen in Logik, Mathematik und Zahlenziehung für sehr gut (2026-12-22).
 - Erprobung mit Lernenden: Länge, Härte der Wertung, Verständlichkeit des Umschlags (Mindestpreis nennen, bevor das Angebot aufgedeckt wird). Den Umschlag will der Autor weiterverfolgen.
 - Avatare realistischer und professioneller gestalten (Autor, später).
-- Gemeinsamer Baustein für Punkte, Hilfen, Rückmeldung und Bildschirmgerüst: erst herauslösen, wenn das dritte Kapitel steht (siehe „Wie es weitergeht“).
+- Gemeinsamer Baustein für Punkte, Hilfen, Rückmeldung und Bildschirmgerüst: das dritte Kapitel steht, der Auftrag ist vorbereitet (siehe „Wie es weitergeht“).
 - Anbindung an `planspiele/kasse.js` und die Schlösser (heute Beträge in Spielwährung und „gemeistert“). Summe über alle Spiele.
